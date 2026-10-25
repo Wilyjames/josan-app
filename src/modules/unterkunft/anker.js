@@ -69,6 +69,7 @@ export const UNTERKUNFT_ENTSCHEIDUNG_ANKER = Object.freeze([
   "unterkunft-entscheidung.fall.grenze",
   "unterkunft-entscheidung.fall.grund",
   "unterkunft-entscheidung.fall.manuell",
+  "unterkunft-entscheidung.fall.mehr",
   "unterkunft-entscheidung.fall.messen",
   "unterkunft-entscheidung.fall.motiv",
   "unterkunft-entscheidung.fall.naechte",

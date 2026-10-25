@@ -109,8 +109,38 @@ describe("REDESIGN-311 · DATENCENTER", () => {
     expect(w(R, [el("div", ["sec-b"]), el("div", ["kpis"])], 375, "grid-template-columns")).toBe("1fr");
   });
 
-  it("le cadre du tableau ne défile plus en hauteur dans la page", () => {
-    for (const b of [375, 1024, 1440]) expect(w(R, CADRE, b, "max-height"), `à ${b}`).toBe("none");
+  // ------------------------------------------------------------
+  //  25.10.2026, D2 — ÉPINGLE RE-VISÉE, AVEC SA RAISON.
+  //
+  //  Cette clause tenait « none » AUX TROIS LARGEURS depuis le 01.10. Sa
+  //  raison était la « faute 6 de l'étalon » — un cadre qui défile DANS une
+  //  page qui défile — et elle a été mesurée quand le tableau faisait
+  //  1 599 px pour un cadre de 558 (note de styles.js l.16760).
+  //
+  //  MESURE DU 25.10 au navigateur (staging train 12, compte master,
+  //  1440x900, « Ganzes Haus » ouvert) : le tableau porte 340 lignes et
+  //  mesure 53 962 px ; la PAGE fait 55 659 px, soit 61,8 écrans. La faute a
+  //  changé de camp : ce n'est plus le cadre qui défile dans la page, c'est
+  //  la page qui défile de soixante-deux écrans. En remettant la borne, la
+  //  page tombe à 2 236 px (2,5 écrans), et l'ascenseur du cadre devient le
+  //  seul long défilement de l'écran — la faute 6 disparaît au lieu de
+  //  naître.
+  //
+  //  ORDRE DE WILFRID, 25.10 : « repere dans tout l application les zone a
+  //  long defilement et met ce systeme de scrollage ». La question a été
+  //  posée avec sa mesure avant d'être tranchée ; réponse reçue dans la
+  //  fenêtre du lot : « corrige et continu ».
+  //
+  //  CE QUI NE CHANGE PAS : LE TÉLÉPHONE. Sous 620 px les lignes sont des
+  //  CARTES (.tbl-karten) et une lucarne de 60 vh y serait exactement le
+  //  défaut que la clause 311 nommait : à 375 px la clause tient toujours
+  //  « none », et c'est ce que ce banc continue d'exiger.
+  // ------------------------------------------------------------
+  it("le cadre reste déplié au téléphone, et retrouve la borne standard au bureau", () => {
+    // la clause 311, intacte là où elle a été mesurée : les cartes du pouce
+    expect(w(R, CADRE, 375, "max-height"), "à 375").toBe("none");
+    // au bureau, le défilement standard de la maison (== ANKER-D2-LANGE-LISTEN ==)
+    for (const b of [1024, 1440]) expect(w(R, CADRE, b, "max-height"), `à ${b}`).toBe("var(--h-lange-liste)");
     // et seul ce cadre-là : la maison garde ses tableaux bornés ailleurs
     expect(w(R, [el("div", ["sec-b"]), el("div", ["table-scroll"])], 1440, "max-height")).toBe("62vh");
   });
@@ -124,10 +154,28 @@ describe("REDESIGN-311 · DATENCENTER", () => {
     expect(w(R, [el("details", ["dz-erkl"]), el("summary", [])], 375, "min-height")).toBe("var(--tap)");
   });
 
-  it("MUTANT : sans la règle du cadre, le défilement imbriqué revient", () => {
-    const mute = css.replace(".dz-tabelle>.table-scroll{max-height:none}", "");
-    expect(mute).not.toBe(css);
-    expect(w(resolveur(mute), CADRE, 1440, "max-height")).toBe("62vh");
+  it("MUTANT ① : sans la force posée pour les cartes, le cadre du POUCE se borne", () => {
+    // 25.10 — CE MUTANT A CHANGÉ DE CIBLE, ET LA MESURE DIT POURQUOI. Il
+    // retirait `.dz-tabelle>.table-scroll{max-height:none}` (l.16762) et
+    // attendait le retour de la lucarne. Or à 375 px ce n'est PAS cette
+    // ligne qui déplie le cadre : c'est la force posée pour les cartes,
+    // `.table-scroll.tbl-karten{max-height:none!important}` (l.8273, « le
+    // !important ne fait qu'appliquer l'intention déjà écrite trois mille
+    // lignes plus haut »). Le mutant visait donc une ligne inerte à cette
+    // largeur, et il restait vert en retirant le vrai gardien. Il vise
+    // maintenant ce gardien-là : sans lui, les cartes du pouce retombent
+    // dans la lucarne, qui EST le défaut que Wilfrid a photographié.
+    const mute = css.replace(".table-scroll.tbl-karten{max-height:none!important}", "");
+    expect(mute, "la mutation n'a pas pris").not.toBe(css);
+    expect(w(resolveur(mute), CADRE, 375, "max-height")).not.toBe("none");
+  });
+
+  it("MUTANT ② : sans la ligne du 25.10, la page du Datencenter redevient infinie", () => {
+    // 53 962 px de tableau sans borne : c'est la mesure d'avant.
+    const mute = css.replace("\n.dz-tabelle>.table-scroll{\n max-height:var(--h-lange-liste)",
+      "\n.dz-tabelle-abwesend{\n max-height:var(--h-lange-liste)");
+    expect(mute, "la mutation n'a pas pris").not.toBe(css);
+    expect(w(resolveur(mute), CADRE, 1440, "max-height")).toBe("none");
   });
 });
 

@@ -150,7 +150,20 @@ function Fadenliste({ faeden, unread, darf, tt, oeffnen }) {
         {faeden.length === 0 ? (
           <div className="hint">{tt("Diese Woche ist niemand eingeplant — es gibt noch keinen Faden.")}</div>
         ) : (
-          <div className="kf-liste ganz chat-schichtliste">
+          <div className="kf-liste chat-schichtliste">
+          {/* 25.10.2026, D2 — « ici par exemple c'est énorme » (Wilfrid, capture
+              de cet écran). La liste portait `ganz`, et `.ganz` ANNULE
+              nommément la borne de la maison (styles.js l.3533) : elle avait
+              été posée le 04.09 pour les Stellungnahmen et la Noten-Übersicht
+              — « jamais dans une lucarne de 60 vh ». Cette liste-ci n'est ni
+              une Stellungnahme ni une note : elle porte UNE CARTE PAR
+              BAUSTELLE DE LA SEMAINE, donc quarante cartes la semaine où il y
+              a quarante chantiers. Sans `ganz`, elle reprend la borne de
+              `.kf-liste`, qui EST la taille standard d'un bloc d'info ;
+              `.chat-schichtliste` porte la même borne pour les deux autres
+              écrans de fils (== ANKER-D2-LANGE-LISTEN ==). L'ORDRE NE CHANGE
+              PAS : `wochenFaeden` traverse `archivierteNachUnten` en dernier
+              (logic.js l.397), les archivés restent tous en bas. */}
             {faeden.map((f) => (
               <FadenKarte key={f.id} faden={f} ungelesen={unread[f.id] || 0}
                 tt={tt} onOeffnen={oeffnen} />

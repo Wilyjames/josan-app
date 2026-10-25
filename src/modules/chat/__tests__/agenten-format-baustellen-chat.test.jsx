@@ -108,8 +108,27 @@ describe("FORMAT · BAUSTELLEN-CHAT ① — la liste des fils", () => {
     expect(html).toContain('class="kf-item klickbar gruen"');
     expect(html, "un rôle de bouton, pas une div muette").toContain('role="button"');
     expect(html, "atteignable au clavier").toContain('tabindex="0"');
-    // …et la liste se lit EN ENTIER (`.ganz`), pas dans une lucarne de 60 vh.
-    expect(html).toContain("kf-liste ganz");
+    // ------------------------------------------------------------
+    //  25.10.2026, D2 — ÉPINGLE RE-VISÉE, ET POURQUOI.
+    //
+    //  Cette ligne tenait l'INVERSE depuis le 04.09 : « la liste se lit EN
+    //  ENTIER (`.ganz`), pas dans une lucarne de 60 vh ». `.ganz` avait été
+    //  posée ce jour-là pour les Stellungnahmen et la Noten-Übersicht
+    //  (styles.js l.3533) — « le cadre est petit, on ne voit pas les notes ».
+    //  Elle a été étendue à CETTE liste, qui n'est ni une Stellungnahme ni
+    //  une note : elle porte UNE CARTE PAR BAUSTELLE DE LA SEMAINE.
+    //
+    //  ORDRE DE WILFRID, 25.10.2026, capture de cet écran : « ici par exemple
+    //  c'est énorme..ca doit etre corriger » — et, général : « pourque la
+    //  taille ne soit pas indefinie il faut mettre un systeme de scrollage ».
+    //  Mesure au navigateur le même jour (staging, compte master, 1440x900) :
+    //  l'écran Mitteilungen rendait 10 770 px pour une fenêtre de 900, soit
+    //  douze écrans. L'épingle dit donc maintenant ce que l'écran doit faire :
+    //  la liste reprend la borne de `.kf-liste`, la taille standard de la
+    //  maison (banc `d2-lange-listen-rollen`).
+    // ------------------------------------------------------------
+    expect(html, "`ganz` annule la borne de la maison : l'ordre du 25.10 la remet")
+      .not.toContain("kf-liste ganz");
   });
 
   it("l'en-tête porte le nom de la Baustelle en .kf-item-t et son chip d'état", () => {

@@ -21109,6 +21109,126 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 /* ---- fin WORTLAUT 495 ---- */
 
 /* ============================================================
+   == ANKER-D2-LANGE-LISTEN == 25.10.2026 — LE DEFILEMENT STANDARD DES
+   LONGUES LISTES.
+
+   ORDRE DE WILFRID, 25.10.2026 : « la ou il ya des longues liste qui fait a
+   ce qu on doit bcp scroller..tu repare cela..je t ai dit que la taille des
+   info doit avoir un taille standart..et puis pourque la taille ne soit pas
+   indefinie il faut mettre un systeme de scrollage..repere dans tout l
+   application les zone a long defilement et met ce systeme de scrollage ».
+
+   LA LOI ETAIT DEJA ECRITE ET N ETAIT PAS TENUE. Le bloc de la l.3515 porte
+   depuis le 18.07 : « les tableaux ne doivent pas etre unendlich grand —
+   40 Mitarbeiter -> taille fixe et on scrolle », et la feuille a l idiome
+   (.tbl-wrap min(64vh,600px), .kf-liste min(60vh,560px), .table-scroll 62vh,
+   .feed-scroll 58vh, .nc-body min(58vh,480px)). Onze listes de l application
+   ne l avaient jamais recu, et chacune ecrivait sa hauteur dans la PAGE.
+
+   MESURE AU NAVIGATEUR, staging train 12, compte master, 1440 x 900
+   (scrollHeight du document, puis du conteneur) :
+     unterkunft     92 013 px (102,2 ecrans)  .uke-liste   91 033 px, 90 cas
+     stamm          68 794 px ( 76,4)         .fnl-liste   58 954 px, 125
+     datencenter    55 659 px ( 61,8)         .dz-tabelle  53 962 px, 340
+     msgs           10 770 px ( 12,0)         .msgs-list    7 523 px, 125
+     durchfuehrung   9 611 px ( 10,7)         .pkx          6 309 px, 26
+     assistent       9 234 px ( 10,3)         .kat-wrap     7 674 px, 17
+     lohnmonat       8 687 px (  9,7)         .sec-b>.drow  7 410 px, 192
+     ln              7 887 px (  8,8)         .sec-b>.ln-card 6 163 px, 26
+     antr            7 092 px (  7,9)         .sec-b>.antrag-row
+     todos           5 537 px (  6,2)         .aufg-liste   2 652 px, 35
+     abwesenheiten   5 060 px (  5,6)         .sec-b>.kf-item 3 930 px, 19
+     qmcockpit       3 450 px (  3,8)         .qmu-raeume   1 316 px, 6
+   et, relevee apres la pose en balayant ce qui restait non borne :
+     stamm (PSA)                              .sec-b>.psa-row 1 438 px, 13
+
+   UNE SEULE REGLE, UN SEUL JETON — pas dix regles ad hoc. La taille standard
+   est celle que la maison ecrit DEJA pour .kf-liste, « LA liste de l
+   application » (139 emplois dans 45 fichiers, note de la l.17819) : le jour
+   ou Wilfrid veut une autre hauteur, une seule valeur change.
+
+   ELLE EST INERTE QUAND LA LISTE EST COURTE : max-height ne s active que si
+   le contenu depasse (c est la phrase du bloc de la l.3515). Une liste de
+   trois cartes ne bouge pas d un pixel.
+
+   LA TAILLE DES BLOCS D INFO, MESUREE (hauteur mediane d un item, meme
+   mesure) : msgs 59, todos 68, durchfuehrung 222, assistent 428, stamm 449
+   — tous tiennent dans la fenetre standard. UN SEUL n y tient pas :
+   .uke-fall, le cas d un Mitarbeiter dans l Unterkunft, 972 px de mediane
+   (939 au plus court, 1 112 au plus long), presque DEUX fenetres. La liste
+   reste bornee — sans elle la page faisait cent deux ecrans — mais on y lit
+   un cas a la fois. C est l autre moitie de l ordre du 25.10, « la taille
+   des info doit avoir un taille standart », et elle ne se tient pas dans la
+   feuille : il faut raccourcir ou replier LE CAS (son composant,
+   UnterkunftEntscheidung.jsx). Question posee, pas tranchee.
+
+   POURQUOI CE N EST PAS LA « FAUTE 6 DE L ETALON » (un cadre qui defile DANS
+   une page qui defile, cf. les notes des l.16246 et l.16760) : la page
+   revient a un ecran et demi, donc l ascenseur de la liste devient le SEUL
+   long defilement de l ecran. La faute 6 naissait d une lucarne etroite dans
+   une page de trois ecrans ; ici elle disparait avec les cent deux ecrans.
+
+   LE DATENCENTER EST DANS CE GROUPE, ET C EST UNE REPONSE, PAS UN OUBLI DE
+   LA CLAUSE 311. Son tableau des documents (.dz-tabelle, 340 lignes,
+   53 962 px, la page a 55 659 px soit 61,8 ecrans) est la deuxieme plus
+   longue zone de l application, et sa borne avait ete retiree PAR CLAUSE :
+   la clause 311 du Wortlaut, « le cadre du tableau ne defile plus en hauteur
+   dans la page » (l.16760-16762), tenue par le banc
+   wortlaut-311-redesign-fenetre-3 ET son MUTANT — c est ce MUTANT qui a
+   arrete la premiere pose, et qui a fait poser la question au lieu de
+   passer outre. La question a ete posee avec sa mesure, et la reponse est
+   tombee dans la fenetre du lot le 25.10 : « corrige et continu ». La borne
+   revient donc, AU BUREAU SEULEMENT (a 1024 et 1440) : la page tombe de
+   55 659 a 2 236 px, 61,8 -> 2,5 ecrans.
+
+   LA CLAUSE 311 N EST PAS EFFACEE, ELLE EST RE-VISEE. Sa raison etait la
+   « faute 6 de l etalon » — un cadre qui defile DANS une page qui defile —
+   mesuree quand le tableau faisait 1 599 px pour un cadre de 558. A 53 962 px
+   la faute a change de camp : c est la PAGE qui defile de soixante-deux
+   ecrans, et borner le cadre la supprime au lieu de la creer. AU TELEPHONE
+   (sous 620 px) rien ne bouge : .table-scroll.tbl-karten garde son
+   max-height:none !important (l.8273), les lignes sont des CARTES et une
+   lucarne de 60 vh y serait le defaut que la clause 311 nommait. La ligne
+   d origine (l.16762) est laissee en place, intacte ; c est celle d ici qui
+   la couvre, et elle se retire en une ligne.
+   ============================================================ */
+:root{--h-lange-liste:min(60vh,560px)}
+.lange-liste,
+.uke-liste,.fnl-liste,.msgs-list,.aufg-liste,.pkx,.kat-wrap,.qmu-raeume,
+.chat-schichtliste,
+.sec-b:has(>.drow),.sec-b:has(>.ln-card),.sec-b:has(>.antrag-row),.sec-b:has(>.kf-item),
+.sec-b:has(>.psa-row),
+.dz-tabelle>.table-scroll{
+ max-height:var(--h-lange-liste);overflow-y:auto;overscroll-behavior:contain}
+/* A L IMPRESSION, RIEN N EST COUPE : le jeton passe a none et la hauteur
+   redevient automatique, donc overflow:auto ne rogne plus rien. Un seul
+   endroit a changer, pour les quinze selecteurs ci-dessus — la maison le dit
+   deja pour .table-scroll (l.899). */
+@media print{:root{--h-lange-liste:none}}
+/* LA RECHERCHE D UNE LISTE BORNEE RESTE SOUS LES YEUX. .msgs-list porte SON
+   champ de recherche DANS la liste (App.jsx l.13824) : bornee sans rien
+   d autre, le champ partait vers le haut au premier coup de molette et on
+   cherchait un Mitarbeiter sans voir ou taper. Sa marge haute tombe a zero,
+   sinon le contenu defilerait dans les deux pixels laisses au-dessus. Son
+   fond est deja pose (l.1445 et l.1523, clair et sombre). */
+.msgs-list>.inp.msearch{position:sticky;top:0;z-index:2;margin-top:0}
+/* LE CAS DE L UNTERKUNFT SE REPLIE — l autre moitie de l ordre du 25.10,
+   « la taille des info doit avoir un taille standart ». Mesure du jour,
+   hauteur MEDIANE d un item : msgs 59 px, todos 68, durchfuehrung 222,
+   assistent 428, stamm 449 — tous tiennent dans la fenetre standard. Le cas
+   de l Unterkunft, lui, mesure 972 px de mediane (939 a 1 112) sur 90 cas :
+   presque DEUX fenetres. Borner la liste ne suffisait pas, on y lisait la
+   moitie d un cas ; il se replie donc, et ce depliant est celui que l ecran
+   emploie deja pour la Suchfiche (.uke-fiche-auf, l.14238) — meme cible de
+   pouce, meme forme, aucun idiome neuf. */
+.uke-fall-mehr{min-width:0}
+.uke-fall-mehr-auf{cursor:pointer;min-height:var(--tap);display:inline-flex;align-items:center;
+ gap:var(--sp-2);font-size:var(--t-klein);font-weight:var(--fw-stark);color:var(--tx-muted)}
+.uke-fall-mehr-auf:hover,.uke-fall-mehr[open]>.uke-fall-mehr-auf{color:var(--tx-body)}
+.uke-fall-mehr-auf:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+/* ---- fin ANKER-D2-LANGE-LISTEN ---- */
+
+/* ============================================================
    17.10.2026, suite de la passe Heute : « mm version computer desktop
    regarde ». Au bureau, sous la doctrine 444 (« plus de cadres dans des
    cadres »), les trois horizons de la Lage restaient des colonnes au
