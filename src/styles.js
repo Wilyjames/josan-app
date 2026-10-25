@@ -21109,6 +21109,100 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 /* ---- fin WORTLAUT 495 ---- */
 
 /* ============================================================
+   == ANKER-D2-LANGE-LISTEN == 25.10.2026 — LE DEFILEMENT STANDARD DES
+   LONGUES LISTES.
+
+   ORDRE DE WILFRID, 25.10.2026 : « la ou il ya des longues liste qui fait a
+   ce qu on doit bcp scroller..tu repare cela..je t ai dit que la taille des
+   info doit avoir un taille standart..et puis pourque la taille ne soit pas
+   indefinie il faut mettre un systeme de scrollage..repere dans tout l
+   application les zone a long defilement et met ce systeme de scrollage ».
+
+   LA LOI ETAIT DEJA ECRITE ET N ETAIT PAS TENUE. Le bloc de la l.3515 porte
+   depuis le 18.07 : « les tableaux ne doivent pas etre unendlich grand —
+   40 Mitarbeiter -> taille fixe et on scrolle », et la feuille a l idiome
+   (.tbl-wrap min(64vh,600px), .kf-liste min(60vh,560px), .table-scroll 62vh,
+   .feed-scroll 58vh, .nc-body min(58vh,480px)). Onze listes de l application
+   ne l avaient jamais recu, et chacune ecrivait sa hauteur dans la PAGE.
+
+   MESURE AU NAVIGATEUR, staging train 12, compte master, 1440 x 900
+   (scrollHeight du document, puis du conteneur) :
+     unterkunft     92 013 px (102,2 ecrans)  .uke-liste   91 033 px, 90 cas
+     stamm          68 794 px ( 76,4)         .fnl-liste   58 954 px, 125
+     datencenter    55 659 px ( 61,8)         .dz-tabelle  53 962 px, 340
+     msgs           10 770 px ( 12,0)         .msgs-list    7 523 px, 125
+     durchfuehrung   9 611 px ( 10,7)         .pkx          6 309 px, 26
+     assistent       9 234 px ( 10,3)         .kat-wrap     7 674 px, 17
+     lohnmonat       8 687 px (  9,7)         .sec-b>.drow  7 410 px, 192
+     ln              7 887 px (  8,8)         .sec-b>.ln-card 6 163 px, 26
+     antr            7 092 px (  7,9)         .sec-b>.antrag-row
+     todos           5 537 px (  6,2)         .aufg-liste   2 652 px, 35
+     abwesenheiten   5 060 px (  5,6)         .sec-b>.kf-item 3 930 px, 19
+     qmcockpit       3 450 px (  3,8)         .qmu-raeume   1 316 px, 6
+   et, relevee apres la pose en balayant ce qui restait non borne :
+     stamm (PSA)                              .sec-b>.psa-row 1 438 px, 13
+
+   UNE SEULE REGLE, UN SEUL JETON — pas dix regles ad hoc. La taille standard
+   est celle que la maison ecrit DEJA pour .kf-liste, « LA liste de l
+   application » (139 emplois dans 45 fichiers, note de la l.17819) : le jour
+   ou Wilfrid veut une autre hauteur, une seule valeur change.
+
+   ELLE EST INERTE QUAND LA LISTE EST COURTE : max-height ne s active que si
+   le contenu depasse (c est la phrase du bloc de la l.3515). Une liste de
+   trois cartes ne bouge pas d un pixel.
+
+   LA TAILLE DES BLOCS D INFO, MESUREE (hauteur mediane d un item, meme
+   mesure) : msgs 59, todos 68, durchfuehrung 222, assistent 428, stamm 449
+   — tous tiennent dans la fenetre standard. UN SEUL n y tient pas :
+   .uke-fall, le cas d un Mitarbeiter dans l Unterkunft, 972 px de mediane
+   (939 au plus court, 1 112 au plus long), presque DEUX fenetres. La liste
+   reste bornee — sans elle la page faisait cent deux ecrans — mais on y lit
+   un cas a la fois. C est l autre moitie de l ordre du 25.10, « la taille
+   des info doit avoir un taille standart », et elle ne se tient pas dans la
+   feuille : il faut raccourcir ou replier LE CAS (son composant,
+   UnterkunftEntscheidung.jsx). Question posee, pas tranchee.
+
+   POURQUOI CE N EST PAS LA « FAUTE 6 DE L ETALON » (un cadre qui defile DANS
+   une page qui defile, cf. les notes des l.16246 et l.16760) : la page
+   revient a un ecran et demi, donc l ascenseur de la liste devient le SEUL
+   long defilement de l ecran. La faute 6 naissait d une lucarne etroite dans
+   une page de trois ecrans ; ici elle disparait avec les cent deux ecrans.
+
+   LE DATENCENTER N EST PAS DANS CE GROUPE, ET C EST UNE QUESTION POUR
+   WILFRID, PAS UN OUBLI. Son tableau des documents (.dz-tabelle, 340 lignes,
+   53 962 px, la page a 55 659 px soit 61,8 ecrans) est la deuxieme plus
+   longue zone de l application — mais sa borne a ete retiree PAR CLAUSE : la
+   clause 311 du Wortlaut, « le cadre du tableau ne defile plus en hauteur
+   dans la page » (l.16760-16762 ; banc wortlaut-311-redesign-fenetre-3, qui
+   tient aussi un MUTANT contre le retour du defilement imbrique, et c est
+   bien ce MUTANT qui a arrete ma premiere pose). Deux ordres de
+   Wilfrid se croisent la, et ce n est pas a un lot de trancher : la mesure
+   est faite (en remettant la borne, la page tombe a 2 236 px, 2,5 ecrans),
+   la question part a Wilfrid, et la clause 311 reste intacte jusqu a sa
+   reponse.
+   ============================================================ */
+:root{--h-lange-liste:min(60vh,560px)}
+.lange-liste,
+.uke-liste,.fnl-liste,.msgs-list,.aufg-liste,.pkx,.kat-wrap,.qmu-raeume,
+.chat-schichtliste,
+.sec-b:has(>.drow),.sec-b:has(>.ln-card),.sec-b:has(>.antrag-row),.sec-b:has(>.kf-item),
+.sec-b:has(>.psa-row){
+ max-height:var(--h-lange-liste);overflow-y:auto;overscroll-behavior:contain}
+/* A L IMPRESSION, RIEN N EST COUPE : le jeton passe a none et la hauteur
+   redevient automatique, donc overflow:auto ne rogne plus rien. Un seul
+   endroit a changer, pour les quinze selecteurs ci-dessus — la maison le dit
+   deja pour .table-scroll (l.899). */
+@media print{:root{--h-lange-liste:none}}
+/* LA RECHERCHE D UNE LISTE BORNEE RESTE SOUS LES YEUX. .msgs-list porte SON
+   champ de recherche DANS la liste (App.jsx l.13824) : bornee sans rien
+   d autre, le champ partait vers le haut au premier coup de molette et on
+   cherchait un Mitarbeiter sans voir ou taper. Sa marge haute tombe a zero,
+   sinon le contenu defilerait dans les deux pixels laisses au-dessus. Son
+   fond est deja pose (l.1445 et l.1523, clair et sombre). */
+.msgs-list>.inp.msearch{position:sticky;top:0;z-index:2;margin-top:0}
+/* ---- fin ANKER-D2-LANGE-LISTEN ---- */
+
+/* ============================================================
    17.10.2026, suite de la passe Heute : « mm version computer desktop
    regarde ». Au bureau, sous la doctrine 444 (« plus de cadres dans des
    cadres »), les trois horizons de la Lage restaient des colonnes au
