@@ -43,6 +43,24 @@ poussé**, conformément à CONSIGNES-SIM5.md §7. Le détail et le point de
 reprise exact (trouver la grille « Stundensätze je Funktion », capturer
 seulement l'élément de la fonction testée) sont dans `ist/chapitre-02.json`.
 
+## Chapitre 3 — partiel : S011-M01..M05 PASS partiel, S010 à contre-épreuve
+
+`chap3-s010-s011.mjs` rejoué sous `p-rolle-verwaltung`. S011-M01..M05 :
+radar GESPERRT retrouvé pour les cinq, motif correct par fonction
+(150 SA/100 SI), demande envoyée, `POST rpc/glocke_senden` à 200 confirmé
+au journal réseau pour chacune — toast non capturé (fenêtre de lecture
+probablement trop courte), noté `actual: null` sur ce seul sous-point.
+
+S010 reste sans verdict : la lecture d'un type existant marche, mais la
+CRÉATION d'un type neuf ne montre rien à l'écran après le clic de
+confirmation, sans refus ni erreur — une écriture `PATCH app_state` à 200
+est bien dans la fenêtre du geste. Pas assez pour un écart (le sélecteur du
+bouton de confirmation date d'avant le 25.10, à revérifier en premier) ni
+pour un PASS. Détail et prochain geste dans `ist/chapitre-03.json`.
+
+Reste du chapitre 3 (S012, S013, S014, S015, S016 — 24 instances) : scripts
+`chap3-s012.mjs` et `chap3-s013-s022.mjs` déjà écrits, pas encore rejoués.
+
 ## Avant la reprise : le mur rencontré, et la préparation documentaire
 
 ## Le mur rencontré, avant tout geste à l'écran
@@ -107,11 +125,12 @@ conformément à §0 de `CONSIGNES-SIM5.md` (« la preuve d'écran vient avant �
 
 ## Prochaine action exacte
 
-1. Finir S008 (chapitre 2) : localiser la grille « Stundensätze je
+1. Rejouer `chap3-s012.mjs` et `chap3-s013-s022.mjs` (S012, S013-M03..M05,
+   S014, S015, S016 — 24 instances) pour finir le chapitre 3.
+2. Revenir sur S010 (création de type) avec une capture juste après le clic
+   de confirmation, avant de conclure écart ou PASS.
+3. Finir S008 (chapitre 2) : localiser la grille « Stundensätze je
    Funktion » dans `KonditionenTab` (`src/modules/lohn/components/LohnBereich.jsx`,
-   autour de `setLohnSatz`/`sd.loehne`), vérifier si elle est filtrable ou si
-   elle ne porte que les ~16 fonctions (pas les salariés — donc aucun nom
-   réel à masquer), et capturer SCOPÉ à la ligne de la fonction testée.
-2. Chapitre 3 (`LISTE-ORDONNEE-PAR-CHAPITRE.md`) : 29 instances, 7 étapes
-   (S012, S010, S011, S013, S014, S015, S016), scripts existants
-   `chap3-*.mjs` à relire avant réemploi.
+   autour de `setLohnSatz`/`sd.loehne`), capturer SCOPÉ à la ligne de la
+   fonction testée, jamais le roster entier.
+4. Chapitre 4 ensuite (`LISTE-ORDONNEE-PAR-CHAPITRE.md`).
