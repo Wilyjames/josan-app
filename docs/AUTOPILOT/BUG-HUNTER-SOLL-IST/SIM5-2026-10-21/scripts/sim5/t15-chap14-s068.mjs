@@ -8,13 +8,16 @@
 //     LAGERBESTAND (34) »). « + Artikel » ouvre un formulaire de dix
 //     champs (name, kategorie, gruppe, einheit, bestand, mindest,
 //     preis, standort, lager, qrAnzahl) → « Speichern ».
-//   - LE QR N'EST PAS UNE PHOTO À DÉCHIFFRER : `matDeepLink`
-//     (lib/qr.js:14) encode littéralement `<origin>/?mat=<id>&unit=<n>`,
-//     et l'app relit ces deux paramètres au démarrage, côté bureau
-//     (App.jsx:4170) ET côté salarié (App.jsx:19668). Ouvrir cette URL
-//     dans le compte du salarié EST ce que fait un scan — la caméra ne
-//     sert qu'à lire l'URL. Je le dis au lieu de laisser croire que
-//     l'appareil photo a été exercé.
+//   - COMMENT P03 SE MESURE SANS CAMÉRA, PAR UNE PORTE DE L'APP :
+//     `QrCode` n'écrit la valeur nulle part en texte — elle n'existe que
+//     dans la matrice SVG, donc elle n'est pas lisible par un
+//     instrument. Mais l'écran de scan du salarié
+//     (MaterialScan.jsx:130) offre LUI-MÊME « Oder Code manuell
+//     eingeben (steht unter dem QR, z. B. M-AB12CD) » puis « Öffnen ».
+//     Et ce code court est affiché en clair sous le QR côté bureau
+//     (MaterialVerfolgung.jsx:1625). On relève donc le code au bureau et
+//     on l'ouvre par cette porte chez le salarié. LA CAMÉRA ELLE-MÊME
+//     N'EST PAS EXERCÉE : le relevé le dit, il ne le cache pas.
 //   - N01/N02 se mesurent dans le même geste : après avoir « scanné »,
 //     le stock doit être INCHANGÉ et aucun mouvement ne doit naître.
 //
@@ -64,7 +67,7 @@ async function ouvrirBestand(page) {
 const browser = await chromium.launch({ executablePath: resoudreCheminChromium(), headless: true });
 let bureau = null;
 const preuves = dossierPreuve("S068");
-let artikelId = null;
+let codeCourt = null;
 try {
   bureau = await ouvrirCompte(browser, "p-rolle-material", { pfad: "/material" });
   const page = bureau.page;
@@ -79,7 +82,9 @@ try {
   if (!dejaLa) {
     await page.locator('button:has-text("+ Artikel")').first().click();
     await page.waitForTimeout(600);
-    const form = page.locator('[data-anker="mat.inventar"] .fgrid').first();
+    const bloc = page.locator('[data-anker="mat.inventar"] .kf-item.blau').first();
+    await bloc.waitFor({ state: "visible", timeout: 20000 });
+    const form = bloc.locator(".fp-form").first();
     const txt = form.locator('input.inp:not([type="number"])');
     await txt.nth(0).fill(NOM);                 // Name
     await txt.nth(1).fill("T15-EXERCICE");      // Gruppe
@@ -93,7 +98,8 @@ try {
     dire("champs_texte_formulaire", await txt.count());
     dire("champs_nombre_formulaire", await nums.count());
     const av = await toastTexte(page);
-    await form.locator('button:has-text("Speichern")').click();
+    // « Speichern » vit DANS .kf-item.blau mais HORS de .fp-form (App.jsx:15897).
+    await bloc.locator('button:has-text("Speichern")').click();
     dire("toast_apres_speichern", await toastChange(page, av));
   }
 
@@ -117,28 +123,25 @@ try {
   // ---------- P04 : la Bestandslage est LUE avant toute sortie ----------
   R.assertions.P04_bestand_lu_avant_sortie = R.assertions.P01.bestand;
 
-  // ---------- l'id de l'article, pour fabriquer le lien du QR ----------
+  // ---------- le CODE COURT de l'article, affiché sous son QR ----------
   await page.locator('button:has-text("QR-Verfolgung")').click();
-  await page.waitForTimeout(1800);
-  artikelId = await page.evaluate((nom) => {
-    const el = [...document.querySelectorAll("[data-material-key]")]
-      .find((e) => (e.innerText || "").includes(nom));
-    if (el) return el.getAttribute("data-material-key");
-    const b = [...document.querySelectorAll('[data-anker="material-ausgeben-direkt"]')]
-      .map((x) => x.closest("[data-material-key]")).find(Boolean);
-    return b ? b.getAttribute("data-material-key") : null;
-  }, NOM);
-  dire("artikel_id_trouve_dans_la_page", !!artikelId);
+  await page.waitForTimeout(2000);
+  const carteQr = page.locator('.kf-item.mat-qr-karte').filter({ hasText: NOM }).first();
+  const carteVue = await carteQr.waitFor({ state: "visible", timeout: 20000 }).then(() => true).catch(() => false);
+  dire("carte_qr_trouvee", carteVue);
+  const texteCarte = carteVue ? await carteQr.innerText().catch(() => null) : null;
+  R.assertions.carte_qr_texte = texteCarte;
+  if (carteVue) await carteQr.screenshot({ path: join(preuves, "S068-carte-qr-bureau.png") }).catch(() => {});
+  // le code court est de la forme M-XXXXXX, écrit sous le QR
+  codeCourt = texteCarte ? ((texteCarte.match(/\bM-[A-Z0-9]{4,10}\b/) || [])[0] || null) : null;
+  dire("code_court_releve", codeCourt);
 
   // ---------- P02 : une unité suivie individuellement est retrouvée ----------
-  const carte = page.locator("div,tr").filter({ hasText: NOM }).first();
-  const texteCarte = await carte.innerText().catch(() => null);
   R.assertions.P02_einzel_qr = {
     mention_einzel_qr: !!texteCarte && /Einzel-QR aktiv/.test(texteCarte),
     mention_etiketten: !!texteCarte && /Etiketten/.test(texteCarte),
-    extrait: texteCarte ? texteCarte.slice(0, 400) : null,
   };
-  dire("P02_einzel_qr", { ...R.assertions.P02_einzel_qr, extrait: undefined });
+  dire("P02_einzel_qr", R.assertions.P02_einzel_qr);
 
   R.build_servi_fin = await buildServi(page);
 } catch (e) {
@@ -148,39 +151,48 @@ try {
   if (bureau) await fermerCompte(bureau).catch(() => {});
 }
 
-// ---------- P03 + N01/N02 : LE QR OUVRE-T-IL LE BON OBJET CHEZ LE SALARIÉ ? ----------
-if (artikelId) {
+// ---------- P03 + N01/N02 : LE CODE DU QR OUVRE-T-IL LE BON OBJET ? ----------
+if (codeCourt) {
   let c = null;
   try {
-    c = await ouvrirCompte(browser, "p-sim5-m01", { pfad: `/?mat=${encodeURIComponent(artikelId)}&unit=1` });
+    c = await ouvrirCompte(browser, "p-sim5-m01", { pfad: "/ma/material" });
     const p = c.page;
     await p.waitForLoadState("networkidle", { timeout: 60000 }).catch(() => {});
-    await p.waitForTimeout(2500);
+    await p.locator('[data-anker="ma-material-scan"]').first().click();
+    await p.waitForTimeout(1500);
+    const champ = p.locator('input[placeholder="M-XXXXXX"]').first();
+    const laChamp = await champ.waitFor({ state: "visible", timeout: 15000 }).then(() => true).catch(() => false);
+    dire("champ_code_manuel_present", laChamp);
+    if (laChamp) {
+      await champ.fill(codeCourt);
+      await p.locator('button:has-text("Öffnen")').first().click();
+      await p.waitForTimeout(2500);
+    }
     const corps = await p.locator("body").innerText().catch(() => "");
     R.assertions.P03 = {
-      url_ouverte: p.url(),
+      porte_utilisee: "saisie manuelle du code sous le QR (MaterialScan.jsx:130) — la caméra n'est PAS exercée",
+      champ_present: laChamp,
       article_nomme_a_l_ecran: corps.includes(NOM),
-      onglet_material: /material/i.test(p.url()) || corps.includes("MATERIAL"),
     };
     dire("P03", R.assertions.P03);
-    const panneau = p.locator("div").filter({ hasText: NOM }).last();
-    if (await panneau.count()) await panneau.screenshot({ path: join(preuves, "S068-qr-chez-le-salarie.png") }).catch(() => {});
+    const fiche = p.locator("div").filter({ hasText: NOM }).last();
+    if (await fiche.count()) await fiche.screenshot({ path: join(preuves, "S068-code-ouvre-chez-le-salarie.png") }).catch(() => {});
   } catch (e) {
     R.assertions.P03 = { erreur: String(e && e.message || e) };
     console.log("  ERREUR P03 :", String(e && e.message || e));
   } finally { if (c) await fermerCompte(c).catch(() => {}); }
 
-  // N01/N02 : le stock n'a pas bougé et aucun mouvement n'est né du seul « scan »
+  // N01/N02 : ouvrir n'est ni remettre ni sortir — le stock doit être intact
   let b2 = null;
   try {
     b2 = await ouvrirCompte(browser, "p-rolle-material", { pfad: "/material" });
     const page = b2.page;
     await page.waitForLoadState("networkidle", { timeout: 60000 }).catch(() => {});
     await ouvrirBestand(page);
-    await page.waitForTimeout(1000);
+    await page.waitForTimeout(1200);
     const apres = await ligneArticle(page).innerText().catch(() => null);
     R.assertions.N01_N02 = {
-      ligne_apres_scan: apres,
+      ligne_apres_ouverture: apres,
       stock_inchange: !!apres && /\b20\b/.test(apres),
       identique_mot_pour_mot: apres === R.assertions.ligne_relue,
     };
@@ -192,6 +204,5 @@ if (artikelId) {
 }
 
 await browser.close().catch(() => {});
-R.artikel_id_releve = artikelId ? "(relevé, gardé hors du rendu)" : null;
-writeFileSync(new URL("./_t15-chap14-s068-resultat.json", import.meta.url), JSON.stringify({ ...R, artikelId }, null, 2));
+writeFileSync(new URL("./_t15-chap14-s068-resultat.json", import.meta.url), JSON.stringify({ ...R, codeCourt }, null, 2));
 console.log("  build servi (fin) :", R.build_servi_fin);

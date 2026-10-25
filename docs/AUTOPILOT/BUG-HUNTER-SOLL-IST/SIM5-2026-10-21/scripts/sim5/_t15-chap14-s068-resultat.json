@@ -1,0 +1,16 @@
+{
+  "etape": "S068",
+  "quand": "2026-10-25T11:54:42.731Z",
+  "build_servi_debut": "index-BpVJWF4F.js",
+  "build_servi_fin": null,
+  "assertions": {},
+  "journal": [
+    {
+      "article_deja_present": false
+    }
+  ],
+  "refus": [],
+  "erreur_bureau": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-anker=\"mat.inventar\"] .fgrid').first().locator('input.inp:not([type=\"number\"])').first()\u001b[22m\n",
+  "artikel_id_releve": null,
+  "artikelId": null
+}
