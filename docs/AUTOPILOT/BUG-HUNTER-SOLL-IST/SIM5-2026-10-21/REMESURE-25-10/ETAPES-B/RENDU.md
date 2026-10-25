@@ -278,3 +278,78 @@ Preuves : `evidence/S096-S097/chap19.json` (relevés `/rentab`, `/monat`,
 
 **Chapitre 19 — 0 PASS, 2 BLOCKED_AMONT, 0 FAILED. Mécanisme Nachtrag et
 lecture Rentabilität présents à l'écran ; matière du scénario absente.**
+
+---
+
+## Chapitre 20 — Nous retrouvons le dossier commun et le Datencenter (1 instance)
+
+### S098 — « Nous ouvrons le dossier du chantier » · mode ALLOW · **PASS_PARTIEL**
+
+Entrée du contrat : « Chaque profil de bureau → Baustellen-Postfach → A puis
+B et C ». Quatre assertions (`P01`, `P02`, `P03`, `N01`).
+
+C'est la seule instance de ma moitié dont la substance était réellement
+mesurable, et elle l'a été sur **trois profils de bureau aux droits
+volontairement différents** : `p-rolle-einsatzleiter` (le métier du plan),
+`p-rolle-verwaltung` (son territoire), `p-rolle-statistiker` (la rentabilité
+sans les noms — le lecteur le plus restreint). Build `index-C6paDQ0l.js`.
+
+**`S098.P01` — « les objets rattachés se retrouvent sous le bon chantier et
+la bonne période » : observé VRAI sur A.** Le Postfach de
+`U310 Baustelle Muster A` porte son identité complète et cohérente :
+client `U310 Musterkunde FWD`, adresse `U310 Baustelle Muster A, 76870
+Musterstadt`, A-Nummer `A-U310-1`, date `23.09.26`, personne
+`👷 U310 Person A · 100 SI`. Les catégories du contrat sont toutes là et
+chacune dit honnêtement son contenu réel plutôt que de le masquer :
+`LEISTUNGSNACHWEISE & RECHNUNG` (« OHNE LN: 1 · OHNE RE: 1 », ligne
+`Mi 23.09.26 · A-U310-1`), `RECHNUNG` (« Noch keine Rechnung zugeordnet »),
+`KRAFTSTOFF & TANKBELEGE` (0,00 € · 0 km · 0 Tankbelege),
+`MATERIAL` (« Kein Material geplant »), `FOTOS` (« Noch keine Fotos »),
+`EREIGNISSE` (« Keine besonderen Ereignisse »), `KOMMUNIKATION` (les
+Aushänge du chantier, dont un de l'Einsatzleitung du 07.10).
+
+**`S098.P02` — « Akte et les liens ouvrent l'objet précis attendu » : observé
+VRAI.** Le clic sur `bau-postfach.akte` mène, pour les **trois** profils, à
+`/postfach/akte-kw39-2026-38` — c'est-à-dire **la bonne période** : l'Einsatz
+de A est le 23.09.2026, qui tombe en KW39. L'écran d'arrivée cite bien
+`Muster A` (6 occurrences pour l'Einsatzleitung, 5 pour les deux autres).
+Ce n'est pas une porte décorative : elle ouvre l'objet daté attendu.
+
+**`S098.P03` et `S098.N01` — « l'ajout est possible dans la catégorie
+autorisée ; les lecteurs consultent seulement selon leurs droits » et « la
+vue agrégée du Postfach n'accorde pas un droit d'écriture général » : observés
+VRAIS, et de façon discriminante.** Sur le **même écran**, les affordances
+d'écriture offertes diffèrent par profil (relevé sans cliquer) :
+
+| Profil | Affordances d'écriture offertes sur le Postfach de A |
+|---|---|
+| `p-rolle-einsatzleiter` | `📷 Foto hochladen` (actif) · `＋ Papier-Leistungsnachweis erfassen` (actif) |
+| `p-rolle-verwaltung` | `＋ Papier-Leistungsnachweis erfassen` (actif) — **pas** de dépôt photo |
+| `p-rolle-statistiker` | `Kosten-Zuordnung` (sa catégorie) · `＋ Papier-Leistungsnachweis erfassen` **désactivé** |
+
+La vue agrégée rassemble donc bien des données de plusieurs métiers **sans**
+distribuer l'écriture : le Statistiker voit le LN et ne peut pas l'écrire
+(bouton `disabled`), il n'a que l'affectation de coûts qui est sa catégorie ;
+l'Einsatzleitung est seule à pouvoir déposer une photo. C'est exactement la
+distinction que le contrat demande (« Il n'accorde pas une écriture générale
+sur tout ce qu'il montre »).
+
+**Pourquoi `PASS_PARTIEL` et non `PASS`.** L'instance exige le parcours
+« A **puis B et C** ». Les quatre assertions sont observées vraies sur A ;
+elles sont **inobservables sur B et C**, qui n'ont pas de Postfach (aucun
+chantier `Muster B` ni `Muster C` — fait transversal). Conformément à la
+règle de la campagne (`COUVERTURE-25-10.md` : un résultat partiel ne devient
+jamais un PASS deviné), l'instance reste `PASS_PARTIEL` : la part A est
+fermée avec sa preuve, la part B/C est `BLOCKED_AMONT`.
+
+Les écritures elles-mêmes (déposer réellement une photo, saisir réellement un
+LN papier) n'ont **pas** été jouées : la mesure porte sur la présence et
+l'état (actif/désactivé) de l'affordance, pas sur l'effet du clic. Dit ici
+pour qu'on ne lise pas dans ce PASS_PARTIEL plus qu'il ne contient.
+
+Preuves : `evidence/S098/chap20.json` (les trois profils, les portes, le
+compte des mots), `evidence/S098/chap20-akte-droits.json` (Akte et les
+affordances par profil), `evidence/S098/p-rolle-*-postfach.png`,
+`evidence/S098/p-rolle-*-akte.png`.
+
+**Chapitre 20 — 1 PASS_PARTIEL (A fermé sur ses 4 assertions, B/C bloqués), 0 FAILED.**
