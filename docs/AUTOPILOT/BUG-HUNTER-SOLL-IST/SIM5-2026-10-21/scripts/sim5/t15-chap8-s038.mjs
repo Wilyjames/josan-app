@@ -37,8 +37,16 @@ async function uneInstance(browser, cas) {
     const modal = c.page.locator(".modal");
     await modal.waitFor({ state: "visible", timeout: 8000 });
 
-    await modal.locator("label", { hasText: "Von" }).locator('input[type="date"]').fill(cas.von);
-    await modal.locator("label", { hasText: "Bis" }).locator('input[type="date"]').fill(cas.bis);
+    // « Von »/« Bis » : le <label> et le DatumFeld sont des FRÈRES, mais le
+    // filtre div:has(label) ne matche AUCUN conteneur (confirmé par
+    // diagnostic ce jour : divs_has_label_Von_count = 0 — aucune <div> n'a
+    // les deux en descendance directe exploitable par Playwright ici).
+    // Diagnostic confirmé : exactement 2 <input type="date"> dans la modale,
+    // dans l'ordre du DOM Von puis Bis (capture d'écran du formulaire relue
+    // ce jour : VON à gauche, BIS à droite, même ligne) — on cible par rang.
+    const inputsDate = modal.locator('input[type="date"]');
+    await inputsDate.nth(0).fill(cas.von);
+    await inputsDate.nth(1).fill(cas.bis);
     await modal.locator("textarea").first().fill(cas.anmerkung);
     o.vorlage_bouton_present = await modal.locator("button", { hasText: "Offizielle Vorlage herunterladen" }).count().then((n) => n > 0);
     o.formulaire_imprimable_present = await modal.locator("button", { hasText: "Urlaubsantrag-Formular herunterladen" }).count().then((n) => n > 0);
@@ -53,10 +61,13 @@ async function uneInstance(browser, cas) {
     // P02 : « le statut suit (eingereicht → …) » — relu directement sous
     // « Anträge », la liste des propres demandes du salarié.
     await c.page.waitForTimeout(800);
+    // Pas de capture ici : cet écran est celui du MA mais son périmètre
+    // exact (uniquement ses propres demandes, ou un tableau plus large)
+    // n'est pas vérifié — après l'incident du jour (deux captures de
+    // _chap8-s037-s039-s041.mjs montrant le roster RÉEL complet, détruites
+    // avant tout commit), le texte scopé suffit comme preuve, pas une image.
     const pageTexte = (await c.page.locator("body").innerText().catch(() => "")).replace(/\s+/g, " ");
     o.eingereicht_visible = /eingereicht/i.test(pageTexte);
-    const zone = c.page.locator(".kf-liste, main").first();
-    await zone.screenshot({ path: join(dossierPreuve("S038-" + cas.id), "apres-envoi.png") }).catch(() => {});
   } catch (e) {
     o.erreur = e.message;
   } finally {

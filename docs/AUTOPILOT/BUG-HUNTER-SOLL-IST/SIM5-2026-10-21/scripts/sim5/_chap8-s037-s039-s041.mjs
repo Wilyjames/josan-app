@@ -279,14 +279,20 @@ async function decisionsChefin(page, r) {
     await page.waitForTimeout(4000);
     o.benoit_toast_storno = await toastDe(page);
   }
-  await page.screenshot({ path: join(DIR, "antr-avant-reload.png"), fullPage: true }).catch(() => {});
+  // 25.10.2026, T15 — RETIRÉ : `page.screenshot({fullPage:true})` sur /antr
+  // capture TOUT le tableau « OFFEN »/« GENEHMIGT »/… — du personnel RÉEL
+  // hors des cinq identités de jeu (déjà constaté et retiré une première
+  // fois par la coordination, commit e9e8079ee ; reproduit à l'identique en
+  // relançant ce script tel quel, détruit avant tout commit, jamais poussé).
+  // CONSIGNES-SIM5.md §7 interdit cette capture. Ne JAMAIS la remettre sans
+  // la scoper à l'élément d'UNE seule ligne nommée (comme `trouverLigne`
+  // plus bas le fait déjà pour la lecture).
 
   // UN SEUL reload, a la toute fin : la vraie preuve de persistance porte sur
   // les TROIS decisions a la fois (Elena/Cem/Benoit), pas sur chacune.
   await page.reload({ waitUntil: "domcontentloaded" });
   await navigieren(page, "/antr");
   await page.locator('[data-anker="antr"]').first().waitFor({ state: "attached", timeout: 150000 });
-  await page.screenshot({ path: join(DIR, "antr-apres-reload.png"), fullPage: true }).catch(() => {});
   o.elena_statut_final_apres_reload = await trouverLigne(page, { nom: "Elena Beispiel", typ: "urlaub" }).innerText().catch(() => null);
   const lignesCemFinal = page.locator('[data-anker="teamleiter-antrag-urlaub"][data-typ="urlaub"]', { hasText: "Cem Muster" });
   const nCemFinal = await lignesCemFinal.count();
@@ -315,7 +321,11 @@ async function s041ReleveCompte(page, r) {
     genommen: await ligne.locator('td[data-lbl]').nth(2).innerText().catch(() => null),
     rest: await ligne.locator('td[data-lbl]').nth(4).innerText().catch(() => null),
   };
-  await page.screenshot({ path: join(DIR, "urlaubverw-benoit-apres-storno.png") }).catch(() => {});
+  // 25.10.2026, T15 — RETIRÉ (même motif que plus haut) : `page.screenshot()`
+  // sans scope ici capturait le TABLEAU ENTIER /urlaubverw, des dizaines de
+  // salariés RÉELS au-dessus de la seule ligne Benoit Muster voulue. La
+  // ligne SEULE, jamais la page.
+  await ligne.screenshot({ path: join(DIR, "urlaubverw-benoit-apres-storno.png") }).catch(() => {});
   r.S041_releve_compte = o;
 }
 
