@@ -1,4 +1,30 @@
-# T15 · RENDU — préparation documentaire, 25.10.2026
+# T15 · RENDU — 25.10.2026
+
+## REPRISE — le mur est levé
+
+d2 a trouvé et corrigé la cause réelle du logout automatique (la porte de
+connexion n'avait jamais choisi l'onglet du monde depuis le Wortlaut 550,
+donc un compte Disposition entrait côté Mitarbeiter et se faisait refuser —
+`scripts/v10/oeil/vt2609-anmeldung.mjs` corrigé sur `origin/fonte-train16@d632ecee8`,
+repris sur cette branche). Après ce correctif, le classificateur de
+permissions de cette session n'a PAS bloqué la connexion réelle au staging :
+l'essai initial relaté plus bas restait donc le bon signal à l'époque, mais
+il ne bloque plus maintenant. Mesure reprise.
+
+## Chapitre 1 — S004-M04, S004-M05 — mesuré, PASS partiel
+
+`t15-chap1-s004-m04-m05.mjs` (patron de `chap1-s004-m01.mjs`) : connexion
+réelle p-sim5-m04 (Daria Muster) et p-sim5-m05 (Elena Beispiel), sept
+espaces `/ma/{heute,plan,stunden,chat,material,antr,profil}` tous non vides
+sous la bonne identité (S004.P02, S004.N02 confirmés vrais, captures dans
+`evidence/S004-M04/` et `evidence/S004-M05/`). **Pas encore un PASS plein** :
+S004.P01 (écriture puis persistance du téléphone/adresse après rechargement)
+et S004.N01 (vue bureau ≠ session réelle) n'ont pas été rejoués dans cette
+passe — `ist/chapitre-01.json` le nomme `actual: null`, pas deviné. À
+compléter avant de clore S004-M04/M05 au même niveau que M01-M03
+(`BLANC-S1B-S004-S012-PROFIL-ADRESSE`, déjà fermé pour M01-M03 par S1B).
+
+## Avant la reprise : le mur rencontré, et la préparation documentaire
 
 ## Le mur rencontré, avant tout geste à l'écran
 
@@ -62,7 +88,7 @@ conformément à §0 de `CONSIGNES-SIM5.md` (« la preuve d'écran vient avant �
 
 ## Prochaine action exacte
 
-Dès que la permission réseau de cette session (ou une session relais) est
-levée pour le staging en ligne : reprendre `LISTE-ORDONNEE-PAR-CHAPITRE.md`
-au chapitre 1, jouer chaque étape sous l'acteur qu'elle nomme, pousser après
-chaque chapitre.
+Chapitre 2 (`LISTE-ORDONNEE-PAR-CHAPITRE.md`) : S006-M01..M05 (Verwaltung) et
+S008-M01..M05 (Lohnbuchhaltung), 10 instances. Écrire un script sur le
+patron de `chap2-s006-s007-s009.mjs` (à relire et vérifier contre le build
+servi actuel avant réemploi), mesurer, pousser.
