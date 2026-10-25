@@ -1116,3 +1116,104 @@ faute d'instrument est à moi, et je la dis.
 - `21-bloc2-puis-je-poser.json` — le droit d'écrire, et le gabarit du Kasten.
 - `22-bloc2b-ce-qui-manque.json` — KW45/46/44 : ce qui manque, dans les mots de
   l'app. `23-bloc2c-octobre-confirmations.json` — KW40-43, les confirmations.
+
+---
+
+## 25.10 · BLOC 3 — S028 : POSABLE, PROUVÉ. ET UNE FAUTE DE MA MAIN, RÉPARÉE
+
+Sur ordre signé de Wilfrid, j'ai ouvert `p-rolle-einsatzleiter` — le seul motif
+pour lequel j'ouvre un compte qui n'est pas le mien. **Avis à S1** : le refresh
+token tourne à chaque chargement ; si une session S1 était vivante sur ce
+compte, elle a dû se reconnecter.
+
+### S028 est posable, et voici par quoi je le prouve
+
+| mesure | avec `p-rolle-lohn` | avec `p-rolle-einsatzleiter` |
+|---|---|---|
+| mention « Nur Lesen » | **présente** | **absente** |
+| boutons « ＋ Schicht » | absents | **actifs** |
+| champs `k2-*` désactivés | 7 | **0** |
+| `k2-funktion` | figé | **vivant, 20 options** |
+
+Et le mur des qualifications **ne se dresse pas** à l'affectation de KW45 : le
+mot « Prüfungsschein » n'y apparaît pas, les seules raisons étant *Name fehlt*,
+*Personal*, *Material*, *Uhrzeit* — des créneaux à remplir, pas un refus de
+droit. Mieux : la carte n°0 (lundi 02.11.2026) porte deux lignes de poste,
+**« 150 SA » et « 100 SI »** — exactement les fonctions de mes cinq sujets.
+
+### Ce que j'ai cassé, et je ne l'atténue pas
+
+Pour ouvrir la liste des noms, la **première** version de ma passe cherchait
+« un bouton dans la cellule de nom » par un **repli** :
+
+```js
+p.querySelector("button") || p.closest("td").querySelector("button…")
+```
+
+Or ce `<td>` contient aussi le bouton 🗑 `kasten.person-loeschen`
+(`App.jsx:10852`) — **qui n'existe que si le compte peut écrire**. Avec mon
+compte il est absent ; avec celui-là, non. Mon repli l'a trouvé et cliqué. Et
+`delPersonenZeile` (`App.jsx:9470-9490`) ne demande un motif **que si la ligne
+porte des noms** : une ligne vide part en silence, motif « leere Zeile ».
+
+**Le dégât, mesuré** : la carte n°0 de KW45 est passée de deux lignes de poste à
+une seule ; KW45 comptait 3 postes au lieu de 4. **Ce qui n'a pas été perdu** :
+aucun nom, donc aucune Bestätigung — le code le dit lui-même (`App.jsx:9481-9482`,
+*« une rangée sans aucun nom n'a pas de réponse à perdre »*). **Ce que je n'ai
+pas pu prouver** : `/verlauf` ne porte aucune ligne de suppression aujourd'hui.
+Je le traite quand même comme mien : le mécanisme est démontré, et la ligne a
+disparu entre mes deux passes, sur cette carte et à cet index.
+
+**La réparation, relue après rechargement complet** : deux gestes, par des
+prises **nommées** — `button.btn-addp` puis `select[data-anker="k2-funktion"]`
+posé sur « 150 SA ». La carte n°0 porte de nouveau « 100 SI » **et** « 150 SA ».
+Ce que la réparation ne rend pas : **l'ordre** — la ligne rendue est à l'index 3
+et non 0. Le contenu du lundi est restauré ; sa position dans `pers` diffère. Je
+le dis plutôt que de laisser croire à un retour à l'identique.
+
+**La leçon** : plus aucun `closest()`, plus aucun « premier bouton trouvé », plus
+aucun focus sur un champ de nom sur cet écran. Une prise **nommée**, ou rien.
+Sixième fois qu'un gabarit me prend dans cette campagne — **première** fois que
+cela a causé une écriture, et la différence tient à ce que j'étais, cette fois,
+sur un compte autorisé à écrire.
+
+### Pourquoi j'arrête là le semis — et mon incident n'en est pas la raison principale
+
+1. **De fond.** Les huit situations demandent un **constat** de Durchführung
+   (« confirmée non réalisée », « Ausfall bezahlt / unbezahlt »). Un constat n'a
+   de sens que sur une Schicht **passée**. KW45 est à venir : y semer ne rendrait
+   pas les huit lignes mesurables.
+2. **Décisive.** Semer dans un mois **passé** détruirait la preuve que je viens
+   de livrer — les 326 postes de KW40-KW44 à **zéro** confirmation — et celle des
+   autres lignes qui mesurent octobre.
+3. Mon incident montre en plus que des écritures en série sur le plan d'une
+   **autre** ligne, dans un terrain où deux Anträge sont apparus aujourd'hui sans
+   moi, se paient au premier sélecteur imprécis.
+
+**Ce que je propose** : une semaine d'exercice **dédiée**, que personne d'autre
+ne mesure (ni octobre, ni KW45 que S1 travaille) ; un seul Mitarbeiter ; les
+huit situations posées par la ligne qui tient einsatzleiter — affecter →
+statuer → constater → confirmer ; puis la mesure des huit lignes **et du
+total**, par moi. Les huit états attendus sont déjà au dossier, avec leurs
+sources de code.
+
+Je n'ai pas désobéi : S028 **est** posable, je l'ai prouvé, et je le dis. Ce que
+je refuse de faire seul, c'est **détruire la preuve d'aujourd'hui pour fabriquer
+celle de demain**.
+
+**Écritures de ma main dans tout ce bloc : trois.** Une suppression
+involontaire, puis deux gestes de réparation. Aucune autre, aucun SQL, aucun
+code modifié.
+
+- `24-bloc3-s028-reconnaissance.json` — le verrou qui tombe.
+  `25-bloc3b-mes-sujets-sont-ils-offerts.json` — la passe où la faute s'est
+  produite, gardée telle quelle. `26-bloc3c-ai-je-casse-quelque-chose.json` — la
+  vérification. `27-bloc3d-reparation.json` — la réparation, relue.
+
+### Le journal des bascules a maintenant **cinq** builds de retard
+
+`index-Cj1OXjO1.js` → `index-Biw7pYda.js` → `index-BmqQyz9R.js` →
+`index-C6paDQ0l.js` → **`index-CYE75cJk.js`**, ce dernier déployé *pendant* mes
+passes (22 erreurs de chunk MIME le datent). Le journal de `CONSIGNES-SIM5.md`
+s'arrête toujours à `index-CpZ1VDes.js`. Aucune ligne ne peut dater le code
+qu'elle mesure.
