@@ -94,13 +94,24 @@ async function main() {
     // vérifier la persistance. La grille éditable (k2-gemeldet) n'apparaît
     // qu'en densité "Detail" (bouton aria-pressed dans data-anker="wochenplan.dichte").
     try {
-      // 20h09 : "Detail" se révèle être une TROISIÈME vue (type Gantt), pas
-      // la grille éditable. On NE clique plus aucune densité — on cherche
-      // directement la grille dans la vue par défaut (Übersicht/Normal).
+      // 24.10 21h : trouvé en lisant App.jsx — `renderKasten` (le formulaire
+      // k2-*) n'est monté QUE si `openBi` est posé (App.jsx:12205,
+      // `{openBi!=null && …<div className="k2-detail">{renderKasten(...)}}`),
+      // et `openBi` ne se pose QUE par `openKasten(bi,d)`, appelé par
+      // `WochenboardGrid` via sa prop `onOpen={openKasten}` (App.jsx:11972) —
+      // câblée sur le clic de la carte résumée (`data-anker="wochenplan.karte"`,
+      // App.jsx:6708-6711, karteVon). C'était donc "Übersicht/Normal/Detail"
+      // (wm-card, un AUTRE composant) que j'avais sous les yeux, pas le Kasten
+      // réel. On clique la carte d'abord.
+      const dir3 = dossierPreuve("remesure-24-10-chap6-s027-s028");
+      sortie.s028_diag_nb_cartes = await c.page.locator('[data-anker="wochenplan.karte"]').count().catch(() => -1);
+      const carte = c.page.locator('[data-anker="wochenplan.karte"]').first();
+      await carte.click({ timeout: 8000 });
+      await c.page.waitForTimeout(1500);
+      sortie.s028_carte_cliquee = true;
       sortie.s028_diag_nb_k2_gemeldet_wrapper = await c.page.locator('[data-anker="k2-gemeldet"]').count().catch(() => -1);
       sortie.s028_diag_nb_k2_gemeldet_feld = await c.page.locator('[data-anker="k2-gemeldet-feld"]').count().catch(() => -1);
-      const dir3 = dossierPreuve("remesure-24-10-chap6-s027-s028");
-      await c.page.screenshot({ path: `${dir3}/s028-apres-detail-click.png`, fullPage: true }).catch(() => {});
+      await c.page.screenshot({ path: `${dir3}/s028-apres-carte-click.png`, fullPage: true }).catch(() => {});
       const champ = c.page.locator('[data-anker="k2-gemeldet-feld"]').first();
       await champ.waitFor({ timeout: 15000 });
       sortie.s028_cellule_avant = await champ.inputValue().catch(() => null);
@@ -117,14 +128,29 @@ async function main() {
       sortie.s028_cellule_apres_choix = await champ.inputValue().catch(() => null);
       await c.page.screenshot({ path: `${dir2}/s028-apres-choix.png`, fullPage: false }).catch(() => {});
 
-      // Recharger complètement et re-sélectionner KW45 pour juger la persistance.
-      await c.page.goto(STAGING, { waitUntil: "domcontentloaded", timeout: 90000 });
-      await c.page.waitForTimeout(4000);
+      // Recharger complètement SUR /plan (pas la racine, qui retombe sur /lage)
+      // et re-sélectionner KW45 pour juger la persistance.
+      await c.page.goto(`${STAGING}/plan`, { waitUntil: "domcontentloaded", timeout: 90000 });
+      const deadline2 = Date.now() + 60000;
+      let texte2 = "";
+      while (Date.now() < deadline2) {
+        texte2 = await c.page.evaluate(() => (document.body.innerText || "")).catch(() => "");
+        if (texte2 && !/Lädt/i.test(texte2.slice(0, 60))) break;
+        await c.page.waitForTimeout(1000);
+      }
+      sortie.s028_build_apres_reload = await lireBuild(c.page).catch(() => null);
+      sortie.s028_url_apres_reload = c.page.url();
       const wahl2 = c.page.getByLabel(/Woche wählen/i).first();
       await wahl2.click({ timeout: 10000 }).catch(() => {});
       await c.page.waitForTimeout(400);
       await c.page.getByRole("option", { name: /KW\s*45/i }).first().click({ timeout: 10000 }).catch(() => {});
       await c.page.waitForTimeout(2500);
+      // Vérification croisée, SANS rouvrir le Kasten : la carte résumée
+      // (wm-crow) affiche déjà le nom au lieu de "offen" si ça a persisté.
+      sortie.s028_carte_contient_alice_apres_reload = await c.page.locator('[data-anker="wochenplan.besetzung"]').first()
+        .evaluate((el) => el.innerText).then((t) => /Alice Muster/i.test(t)).catch((e) => `ERREUR: ${e.message}`);
+      await c.page.locator('[data-anker="wochenplan.karte"]').first().click({ timeout: 8000 }).catch(() => {});
+      await c.page.waitForTimeout(1500);
       const champApres = c.page.locator('[data-anker="k2-gemeldet-feld"]').first();
       sortie.s028_cellule_apres_reload = await champApres.inputValue({ timeout: 10000 }).catch((e) => `ERREUR: ${e.message}`);
       await c.page.screenshot({ path: `${dir2}/s028-apres-reload.png`, fullPage: false }).catch(() => {});
