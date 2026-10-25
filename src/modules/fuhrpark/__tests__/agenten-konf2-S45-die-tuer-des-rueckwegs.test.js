@@ -261,8 +261,15 @@ describe("S45 · le ROUGE de la confirmation, nommé pour ce qu'il est", () => {
     // Pourquoi « les 10 premières options » ne pouvaient PAS contenir le témoin :
     // `add()` concatène à la FIN, et le select du Fuhrpark rend `mitarbeiter`
     // dans l'ordre reçu, sans tri ni filtre.
-    expect(APP).toContain("const add=()=>{const m=neuerMitarbeiterMitSpur();mitarbeiterSchreiben(frisch=>({...frisch,");
-    expect(APP).toContain("mitarbeiter:[...(frisch.mitarbeiter||[]),m]}))");
+    // 25.10.2026 — BORNE DERIVEE, PLUS RECOPIEE (lecon L01/R22 : une signature
+    // recopiee ment des qu'elle bouge, et ce banc mesure un FAIT, pas un texte).
+    // Le hotfix STAMM-NEUE-FICHE-ZWEIMAL a rendu la mutation idempotente (la
+    // file rejoue le rappel dix fois) : elle n'appende plus aveuglement. LE
+    // FAIT QUE CE BANC MESURE EST INTACT — quand la fiche n'est pas deja la,
+    // elle part EN FIN de liste.
+    expect(APP).toContain("const add=()=>{const m=neuerMitarbeiterMitSpur();");
+    expect(APP, "appendue a la FIN, derriere la garde d'idempotence")
+      .toMatch(/\[\.\.\.\(frisch\.mitarbeiter\|\|\[\]\),m\]/);
     expect(APP, "la fiche naît sans nom propre et se remplit ensuite")
       .toContain('name:"Neuer Mitarbeiter"');
     expect(BEREICH, "aucun tri, aucun filtre : l'ordre du magasin est l'ordre du select")

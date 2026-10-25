@@ -172,7 +172,11 @@ describe("S21 — faux rouge : le bouton de creation existe", () => {
   });
 
   it("⑩ `add` cree une fiche ET sa premiere borne au Verlauf", () => {
-    expect(APP).toMatch(/const add=\(\)=>\{const m=neuerMitarbeiterMitSpur\(\);mitarbeiterSchreiben\(frisch=>\(\{\.\.\.frisch,\s*mitarbeiter:\[\.\.\.\(frisch\.mitarbeiter\|\|\[\]\),m\]\}\)\)/);
+    // 25.10.2026 — borne DERIVEE (lecon L01/R22) : `add` appelle la fabrique
+    // puis ECRIT par `mitarbeiterSchreiben`. La forme exacte de la mutation a
+    // change (hotfix STAMM-NEUE-FICHE-ZWEIMAL : elle est idempotente, la file
+    // rejoue le rappel dix fois) ; les deux faits mesures ici, non.
+    expect(APP).toMatch(/const add=\(\)=>\{const m=neuerMitarbeiterMitSpur\(\);[^\n]*mitarbeiterSchreiben\(frisch=>\(\{\.\.\.frisch,/);
     expect(APP).toMatch(/aktion:"mitarbeiter_angelegt"/);
   });
 });

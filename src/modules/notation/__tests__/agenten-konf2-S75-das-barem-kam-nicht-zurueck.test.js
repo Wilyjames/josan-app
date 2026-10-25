@@ -262,7 +262,7 @@ describe("S75/KONF2 ④ — le « × » de Stammdaten : le bouton était là, la
     // tableau « ([<tr …>, …]) ») : la première garde son `data-ma`.
     // 09.10.2026 : la recherche de Stammdaten filtre la ligne (`!maPasst(...)?null:`)
     // sans toucher à `data-ma`, qui reste posé à côté du champ.
-    expect(APP).toMatch(/<tbody>\{sd\.mitarbeiter\.map\(\(m,i\)=>(?:!maPasst\(m,maSuche\)\?null:)?\(\[?<tr key=\{m\.id\|\|i\} data-ma=\{m\.name\|\|""\}>/);
+    expect(APP).toMatch(/<tbody>\{sd\.mitarbeiter\.map\(\(m,i\)=>(?:!maPasst\(m,maSuche\)\?null:)?\(\[?<tr key=\{m\.id\|\|i\} data-ma=\{m\.name\|\|""\}/);
   });
 
   it("la porte partagée cherche par la VALEUR DU CHAMP, et porte la garde P-KETTE de S21", () => {

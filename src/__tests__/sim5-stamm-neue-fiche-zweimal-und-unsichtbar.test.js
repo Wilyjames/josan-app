@@ -71,8 +71,12 @@ describe("① la mutation de `add` est IDEMPOTENTE — le rejeu de la file ne do
 describe("② le geste se VOIT : le bouton en haut, la recherche vidée, le curseur dans la carte neuve", () => {
   it("« + Mitarbeiter » existe DEUX fois : dans la barre de recherche et sous la table", () => {
     expect(PORTEE.match(/onClick=\{add\}>\{tt\("\+ Mitarbeiter"\)\}/g) || []).toHaveLength(2);
-    expect(PORTEE, "celui du haut est dans la barre de recherche")
-      .toMatch(/Kein Mitarbeiter gefunden[\s\S]{0,120}onClick=\{add\}/);
+    expect(PORTEE, "celui du haut suit le champ de recherche, dans la même barre")
+      .toMatch(/style=\{\{flex:"1 1 auto"\}\}\/><button type="button" className="btn-addp"[^\n]*onClick=\{add\}/);
+    // Et sa ligne ne porte AUCUNE garde : c'est ce que mesure le banc S21 ⑨
+    // (« le bouton de création est rendu, sans garde de rôle »).
+    const i = PORTEE.indexOf('onClick={add}>{tt("+ Mitarbeiter")}');
+    expect(PORTEE.slice(PORTEE.lastIndexOf("\n", i) + 1, i)).not.toMatch(/&&/);
   });
   it("`add` vide la recherche : un filtre en cours cacherait « Neuer Mitarbeiter »", () => {
     expect(ADD).toContain('setMaSuche("")');

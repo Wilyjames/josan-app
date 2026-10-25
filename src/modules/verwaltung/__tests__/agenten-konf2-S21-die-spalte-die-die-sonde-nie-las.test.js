@@ -283,7 +283,10 @@ describe("S21/KONF2 ③ — L5 : pourquoi 100 ne pouvait pas voir le bouton", ()
 
 describe("S21/KONF2 ④ — L6 : le geste de creation est une LIGNE, et il se rejoue a chaque passage", () => {
   it("« + Mitarbeiter » ajoute une ligne « Neuer Mitarbeiter » — ni modal, ni Speichern", () => {
-    const iAdd = APP.indexOf("const add=()=>{const m=neuerMitarbeiterMitSpur();mitarbeiterSchreiben(");
+    // 25.10.2026 — borne DERIVEE (lecon L01/R22). Le fait mesure : le geste
+    // demarre par l'appel direct, sans etape intermediaire. Ce qui suit sur la
+    // ligne a change (hotfix STAMM-NEUE-FICHE-ZWEIMAL) ; le fait, non.
+    const iAdd = APP.indexOf("const add=()=>{const m=neuerMitarbeiterMitSpur();");
     expect(iAdd, "le geste demarre bien par un appel direct, sans etape intermediaire").toBeGreaterThan(-1);
     const finAdd = APP.indexOf("const neuerMitarbeiterMitSpur=()=>{", iAdd);
     const blocAdd = APP.slice(iAdd, finAdd);
