@@ -129,3 +129,78 @@ posé**. Relève donc :
    prouve rien.
 
 Écris ce que tu mesures sur `pose-train25`, **y compris ce qui rougit**.
+
+---
+
+## F. POSÉ AUX DEUX MONDES — fenêtre « UVA deployer », poste de Wilfrid
+
+Ordre de Wilfrid, dans ma fenêtre : « deploie le train 24, 25, 26 usw si c'est
+vert.. deploie sur les 2 mondes ». Le train 24 l'a été à 12:05 (staging) et 12:10
+(production) ; voici le 25.
+
+### F.1 L'en-tête, refait par moi — il tient
+
+| affirmation | ma mesure |
+|---|---|
+| C1, assise `5037cec25` ancêtre de la tête | **oui**, 33 commits |
+| aucune migration | `git diff … -- supabase/` → **0 fichier** |
+| `src/` ne change que des `__tests__` | 6 fichiers, **0 hors `__tests__`** |
+| C1 **contre ce que la production sert** (patch-id) | **0 empreinte manquante** |
+
+### F.2 L'identité de bundle, re-prouvée ICI — et cette fois AVEC `.env`
+
+La preuve du §B a été faite dans un conteneur sans identifiants. Je l'ai refaite
+dans l'arbre qui publie, avec les trois variables cuites au build :
+
+```
+md5 de tous les fichiers de josan-pose-24/dist  (train 24, EN LIGNE)
+md5 de tous les fichiers de josan-pose-25/dist  (train 25, à poser)
+294 fichiers de chaque côté — 0 ligne de différence
+même étampe de Service Worker : build D4ndsxHK
+```
+
+C'est plus fort que la preuve en conteneur : elle montre que **les octets que je
+m'apprêtais à publier sont ceux qui sont déjà servis**, et non seulement que deux
+builds sans identifiants se ressemblent.
+
+`grep -c kein_schluessel dist/assets/push-*.js` → **0**.
+
+### F.3 La pose, et sa SEULE preuve possible
+
+`npm run deploy:beide` **EXIT=0**, depuis `C:\Users\wilfr\josan-pose-25`, arbre
+**détaché sur `d413c4d18`**.
+
+| monde | Version ID |
+|---|---|
+| staging `josan-app-staging` | **`a744c5ec-c608-4a3e-9500-8f479ec0387a`** |
+| production `josan-app` | **`8b45143e-0457-4783-8045-a68057ebc51c`** |
+
+Témoin : « le staging a reçu `index-D4ndsxHK.js` (**`d413c4d18`**) à
+`2026-10-25T14:30:55.186Z` », et la porte de production l'a lu **1 s** plus tard.
+**C'est le témoin qui nomme le train** : le paquet, lui, est muet par
+construction, exactement comme le §C l'annonçait.
+
+### F.4 Non-régression — tout ce que le paquet peut dire
+
+| | index servi | md5 |
+|---|---|---|
+| staging | `index-D4ndsxHK.js` | `015df96e1a12de2d1a4a1969c27aa8fb` |
+| production | `index-D4ndsxHK.js` | `015df96e1a12de2d1a4a1969c27aa8fb` |
+
+Identiques entre eux et à l'avant-pose : **aucune régression, et aucune preuve de
+pose** — les deux moitiés de ce que ce contrôle vaut ici.
+
+### F.5 Ce que je n'ai pas rejoué, et qui reste à son auteur
+
+Les chiffres de chaîne, portes et bancs du train 25 (46/345 et 173/1895) sont
+ceux de la coordination. La pose-sans-portes ne les exige pas et je ne les ai pas
+rejoués ; je ne m'en réclame pas.
+
+### F.6 Pour le train 26 — mesuré, et il ne sera PAS une pose-sans-portes
+
+`origin/fonte-train26` = `16d213db5`. Mesuré par moi : il **contient** le train 25
+(9 commits), aucune migration, et il **touche l'embarqué** —
+`src/lib/verlauf.js` (+96 / −8) et `src/diagnose/seiten-abdeckung.json`
+(372/372). **Le bundle changera : portes complètes obligatoires.**
+Aucun `pose-train26` n'existe au moment où j'écris ; je ne pose pas sans son
+en-tête ou sans avoir joué les portes moi-même.
