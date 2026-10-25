@@ -1,0 +1,98 @@
+{
+  "quand": "2026-10-25T11:29:24.931Z",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mitarbeiter": "Alice Muster",
+  "fonctions_prescrites": [
+    "150 SA",
+    "100 SI",
+    "250 BE"
+  ],
+  "source_fonctions": "paket/03-FIXTURE-5-MA.json → employees[M01].functions",
+  "build_debut": "index-BpVJWF4F.js",
+  "avant": {
+    "docs_actifs": 1,
+    "pruef_present": true,
+    "doc_id": "1151bcc0-350e-4961-8cf5-4656a4e48ab5",
+    "pruef_texte": "⚠ NOCH NICHT KONTROLLIERT ✓ geprüft? unklar✕ ungültig📨 Dokument anfordern",
+    "pruef_classe": "kf-chip orange",
+    "bouton_geprueft_present": true,
+    "fn_texte": "🧩 Funktionen: keine"
+  },
+  "etape14": {
+    "fait": "étape 14 · geprüft",
+    "atteint": true,
+    "secondes": 127.9,
+    "etat": {
+      "docs_actifs": 1,
+      "pruef_present": true,
+      "doc_id": "1151bcc0-350e-4961-8cf5-4656a4e48ab5",
+      "pruef_texte": "✓ GEPRÜFT · P-ROLLE-VERWALTUNG@JOSAN-TEST.INVALID · 25.10.2026, 12:31 ? unklar✕ ungültig📨 Dokument anfordern",
+      "pruef_classe": "kf-chip gruen",
+      "bouton_geprueft_present": false,
+      "fn_texte": "🧩 Funktionen: keine"
+    },
+    "build_apres_geste": "index-BpVJWF4F.js",
+    "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/temps6-etape14-fonctions/A-etape14-apres.png",
+    "persiste": true,
+    "apres_rechargement": {
+      "docs_actifs": 1,
+      "pruef_present": true,
+      "doc_id": "1151bcc0-350e-4961-8cf5-4656a4e48ab5",
+      "pruef_texte": "✓ GEPRÜFT · P-ROLLE-VERWALTUNG@JOSAN-TEST.INVALID · 25.10.2026, 12:31 ? unklar✕ ungültig📨 Dokument anfordern",
+      "pruef_classe": "kf-chip gruen",
+      "bouton_geprueft_present": false,
+      "fn_texte": "🧩 Funktionen: keine"
+    }
+  },
+  "fonctions": {
+    "fait": "affectation des fonctions",
+    "atteint": false,
+    "secondes": 480.9,
+    "etat": {
+      "docs_actifs": 1,
+      "pruef_present": true,
+      "doc_id": "1151bcc0-350e-4961-8cf5-4656a4e48ab5",
+      "pruef_texte": "✓ GEPRÜFT · P-ROLLE-VERWALTUNG@JOSAN-TEST.INVALID · 25.10.2026, 12:31 ? unklar✕ ungültig📨 Dokument anfordern",
+      "pruef_classe": "kf-chip gruen",
+      "bouton_geprueft_present": false,
+      "fn_texte": "🧩 Funktionen: 100 SI · 150 SA · 250 BAE"
+    },
+    "build_apres_geste": "index-BpVJWF4F.js",
+    "capture_err": "locator.screenshot: Node is either not visible or not an HTMLElement\nCall log:\n\u001b[2m  - taking element screenshot\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n\u001b[2m  - attempting scroll into view action\u001b[22m\n\u001b[2m    - waiting for element to be stable\u001b[22m\n",
+    "persiste": false,
+    "apres_rechargement": {
+      "docs_actifs": 1,
+      "pruef_present": true,
+      "doc_id": "1151bcc0-350e-4961-8cf5-4656a4e48ab5",
+      "pruef_texte": "✓ GEPRÜFT · P-ROLLE-VERWALTUNG@JOSAN-TEST.INVALID · 25.10.2026, 12:31 ? unklar✕ ungültig📨 Dokument anfordern",
+      "pruef_classe": "kf-chip gruen",
+      "bouton_geprueft_present": false,
+      "fn_texte": "🧩 Funktionen: 100 SI · 150 SA · 250 BAE"
+    }
+  },
+  "apres": {
+    "docs_actifs": 1,
+    "pruef_present": true,
+    "doc_id": "1151bcc0-350e-4961-8cf5-4656a4e48ab5",
+    "pruef_texte": "✓ GEPRÜFT · P-ROLLE-VERWALTUNG@JOSAN-TEST.INVALID · 25.10.2026, 12:31 ? unklar✕ ungültig📨 Dokument anfordern",
+    "pruef_classe": "kf-chip gruen",
+    "bouton_geprueft_present": false,
+    "fn_texte": "🧩 Funktionen: 100 SI · 150 SA · 250 BAE"
+  },
+  "build_fin": "index-BpVJWF4F.js",
+  "bundle_stable": true,
+  "passe_mixte": false,
+  "verdict_passe": "passe VALIDE — un seul morceau servi du début à la fin",
+  "ecritures_par_clef": {
+    "(sans clef)": 298,
+    "state:notifv2": 26,
+    "state:eventlog_archiv_tag_2026-10-25": 3,
+    "state:eventlog_archiv_stand": 2,
+    "state:eventlog": 18,
+    "state:eventlog_stand": 15,
+    "state:personalakte": 1,
+    "state:verwaltung": 2,
+    "state:sentinelle": 2
+  },
+  "ecritures_total": 367
+}

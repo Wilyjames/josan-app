@@ -158,7 +158,11 @@ try {
       // --- REMISE À L'ÉTAT PRESCRIT (seulement si la pièce est revenue) ----
       if (out.persiste) {
         const k = c.page.locator(S_KASTEN);
-        const sup = k.locator('[data-anker="verwaltung.verwaltung.dokument-loeschen"]').first();
+        // LA PIÈCE RESTAURÉE, PAS « LA PREMIÈRE ». M01 porte désormais une
+        // pièce GEPRÜFT (étape 14, temps ⑥) : un `.first()` aurait pu la
+        // retirer, elle, et défaire le geste que je venais de mesurer. On
+        // vise la pièce par SON identifiant, celui qu'on a restauré.
+        const sup = k.locator(`[data-anker="verwaltung.verwaltung.dokument-loeschen"][data-verwaltung-key="${out.cible_id}"]`).first();
         if (await sup.count()) {
           await sup.click(); await c.page.waitForTimeout(1200);
           const b2 = c.page.locator(".frage-box").first();
