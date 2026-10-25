@@ -620,3 +620,41 @@ son mois autrement que `datum` est exposée, et `abschlussRepository.oeffnen` (f
 `eingabe.monat: "2026-10"`, `tag: "2026-11-26"`) en est une.
 
 **État D2 : 6 des 10 cellules ont un verdict.**
+
+## D2 ③ — `kanalRepository.senden` AUDIT : le canal signe du nom du canal
+
+**Banc** : `src/__tests__/lauf4/gs0-d2-le-canal-signe-du-nom-du-canal.test.js` — 4/4.
+**Preuve** : `BEWEIS-BANC-2026-12-16.jsonl:96` — « aucune entrée au nom de « VT2609 LN-Management ·
+Carla Ihde » (vus : **Kanal**) ». L'entrée EST là, au bon domaine, à la bonne action ; elle est signée
+du nom du tuyau — ni une personne, ni un rôle.
+
+**La porte écrit** (`ln/kanalRepository.js:101`) `akteur: vonName || vonRolle || "Kanal"`, et l'entrée
+du geste ne nomme personne : `{ an, baustelle, text }`, trois champs, aucun `vonName`. Le troisième
+terme du repli gagne.
+
+**Et c'est mot pour mot la cause de D1 ②.** `aufrufer.mjs` n'a aucun adaptateur pour cette porte
+(l'appel tombe au repli `modus: "objet"`, ce que la preuve enregistre) et `SITZUNGSFELD` — la table
+par laquelle la session se glisse dans un champ que la porte lit — connaît `akteur`, `wer`,
+`bearbeiter`, `name`, `rolle`, `drole`, `clientRequestId`, `schreibRechte`… et **pas** `vonName`. La
+main qui parle n'a aucun chemin jusqu'à la porte, exactement comme le `rolle` de
+`backup.backupWiederherstellen`.
+
+**Le littéral coupe la règle de la maison.** `logEreignis` a son propre repli, et il est juste :
+`akteurPerson(akteur) || (AKTEUR && AKTEUR.name) || "System"` — à défaut d'auteur nommé, la personne
+de la session. Mais **mesuré ici** : `akteurPerson("Kanal") === "Kanal"` (ce n'est pas un mot de rôle,
+rien ne l'écarte) tandis que `akteurPerson("lnb") === null`. Le littéral passe donc pour une personne
+et le repli de la maison ne joue jamais. La porte voisine du **même fichier** fait l'inverse, et c'est
+l'idiome : `pinnen` (`:134`) n'écrit aucun `akteur` et laisse la session signer.
+
+**Ce qui ne change pas ici, et pourquoi.** La production ne passe jamais par ce repli : son unique
+appelant (`ln/hooks.js:1300`) calcule `vonName = (m && m.name) || DROLE_LABEL[m.drole] || "—"`, jamais
+vide. Le littéral « Kanal » est du code mort côté maison ; **le retirer serait un nettoyage, pas un
+correctif**, et je ne l'élargis pas au lot.
+
+**Propriétaire du remède : K2**, `banc/aufrufer.mjs` — soit `SITZUNGSFELD` apprend
+`vonName`/`vonRolle`/`vonId`, soit la porte reçoit un `registerTor` avec
+`sitzung: { vonName: "name", vonRolle: "drole" }`. **Aucune ligne de produit ne change.**
+**Note pour la coordination, hors de ce lot** : tant que le littéral reste, une porte qui perdrait son
+`vonName` signerait « Kanal » au lieu de la personne connectée — un auteur qui n'est personne.
+
+**État D2 : 7 des 10 cellules ont un verdict.**
