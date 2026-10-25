@@ -343,3 +343,29 @@ plus haut — il suffit d'ajouter `"rolle"` aux champs et `rolle: "drole"` à `s
 17.10 a fermé — le magasin se remettrait à croire l'écran.
 Les deux portes sœurs du même fichier portent le même `nurMaster(rolle)` ; je ne les joue pas, mais
 cela se vérifie sans rejouer.
+
+## 25.10, D1 ③ — les deux cellules de `kraftstoffRepository.einreichen`
+
+`src/__tests__/lauf4/gs0-d1-le-motif-sappelle-motiv-et-le-verrou-tuev-veut-un-fahrzeugid.test.js`
+(4/4). **Aucune ligne de produit modifiée.**
+
+- **AUDIT** (12-02:32) : la `mesure` de la cellule montre que le journal EST là
+  (`anfrage_eingereicht`, `akteur: "Lukas Brandt"`, `grund: null`). Le contrôle lit
+  `(k.geste.eingabe || {}).grund` **en dur** et exige ce champ dans la colonne `grund` du journal
+  dès que MISSING REASON est verte — or cette colonne est verte **pour un autre champ** : son beleg
+  est `const motivF = motivFehler(anfrage);`, et le motif de cette porte est **`motiv`** (liste
+  fermée, clause 419 ③). Le même fichier du banc possède déjà `MOTIF_FELDER` (qui liste `motiv`) et
+  s'en sert pour MISSING REASON, pas pour AUDIT. De plus le `grund` du geste est l'**étiquette du
+  scénario** (« … → refus »), que la porte range comme texte libre et ne journalise pas.
+  Propriétaire **M4/K12**.
+- **NOTIFICATION** (12-03:33) : la preuve dit `erwartet: "refus"`, `erhalten: "ok"` — **la porte n'a
+  pas refusé**, et l'avis mesuré est l'avis normal d'une demande acceptée. Le refus attendu est
+  nommé par la fiche (« SB-VT 2604 · TÜV abgelaufen seit 03.12.2026 », décision n°11 de Wilfrid) et
+  `tuevTor` interroge `tuevSperreVon(anfrage.fahrzeugId)`, qui sort sur `if (!fzId) return null`.
+  Le geste nomme la voiture par sa **plaque**, jamais par son identifiant. Joué dans les deux sens :
+  avec `fahrzeugId` la porte refuse avec le mot exact de la fiche ; avec la seule plaque elle
+  accepte, et elle a raison de ne pas deviner. **L'écran passe bien l'identifiant**
+  (`KraftstoffAnfrage.jsx:527`) : la production est servie. Propriétaire **K2** (l'adaptateur résout
+  la plaque) ou **M4** (la fiche passe `fahrzeugId`).
+  **Fausse réparation nommée :** fabriquer un interdit depuis une plaque non résolue refuserait du
+  carburant sur un doute — ce que le commentaire de `tuevSperreVon` refuse explicitement.
