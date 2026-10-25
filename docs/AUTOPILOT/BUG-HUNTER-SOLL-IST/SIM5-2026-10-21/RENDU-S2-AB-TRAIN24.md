@@ -510,21 +510,38 @@ AZK y sont **présents avec leur `💬`** là où ils étaient **absents** de sa
 mesure d'avant ; les deux `Sonderfall` restent absents, ce qui est cohérent
 avec mes deux `BLOCKED_ENV` ; `azk_korrektur` est présent et **inchangé**.
 
-**Il appelle cela « la bascule constatée ». Je ne reprends pas ce mot, et
-c'est la seule chose sur laquelle je le freine.** Les deux moitiés de sa
-phrase sont vraies, mais leur assemblage refait exactement l'erreur de mon
-mandat : **« absent » n'est pas « présent sans `💬` »**, et on ne constate pas
+**Il avait appelé cela « la bascule constatée ». Je l'ai freiné sur ce seul
+mot, et il l'a retiré le jour même (§㉚, cinquième rétractation).** Les deux
+moitiés de sa phrase étaient vraies, mais leur assemblage refaisait
+exactement l'erreur de mon mandat : **« absent » n'est pas « présent sans `💬` »**, et on ne constate pas
 une bascule sur des entrées qui n'existaient pas. La jambe manquante est un
 **contrefactuel** — personne n'a provoqué ces quatre gestes sur
 `index-BpVJWF4F` — et elle n'est **plus obtenable**, ce paquet n'étant plus au
 bord. Le « avant » de ces quatre codes n'existera donc jamais comme mesure.
 
-Ce que le dossier établit, et c'est suffisant pour conclure que le correctif
-tient : **une existence** (les entrées créées après la pose portent leur
-motif, sur couverture entière, vérifiée par deux lots aux instruments
-différents) **plus un témoin** (`azk_korrektur` portait déjà son `💬` avant,
-donc l'afficheur n'était pas cassé). Ce n'est pas une transition observée, et
-la différence mérite d'être écrite plutôt que comblée.
+Ce que le dossier établit — et sa reformulation après rétractation est
+meilleure que la mienne, je la reprends telle quelle :
+
+1. **une existence** — les entrées créées après la pose portent leur motif,
+   couverture entière, comptes convergés, deux lots aux instruments
+   différents ;
+2. **un témoin de l'afficheur** — `azk_korrektur`, écrit par un écrivain que
+   le train 24 ne touche pas, portait déjà son `💬` avant et le porte
+   toujours : `{e.grund && …}` fonctionnait, donc une colonne vide n'aurait
+   pas pu s'expliquer par un afficheur cassé ;
+3. **une absence datée** — aucune instance de ces quatre codes avant la pose,
+   en couverture entière, sur deux morceaux.
+
+C'est suffisant pour conclure que le correctif tient. **Ce n'est pas une
+transition observée**, et il faut que ça reste écrit : si l'on demande un jour
+« a-t-on vu le défaut, puis sa disparition ? », la réponse est **non**.
+
+> Sa remarque, que je garde parce qu'elle vaut au-delà de ce rendu : c'est la
+> **même confusion que la coordination avait mise dans mon mandat**, refaite
+> un échange plus tard par celui-là même dont le relevé avait servi à la
+> corriger. « Une absence dit *je n'ai rien trouvé*, un négatif dit *j'ai
+> trouvé que ce n'était pas là*. Le second est une mesure, le premier est
+> l'état d'un monde, et ils se ressemblent trop dans une phrase. »
 
 > **Et il m'a donné l'avertissement qui va avec, que je dois relayer** :
 > chercher un `💬` dans le domaine `lohn` après la pose **ne prouve rien par
@@ -741,7 +758,10 @@ n'efface pas une demande, on dit où elle est allée.
    juste, pas un travail inachevé.**
 3. **S2 (moi), dès que (2) est tranché dans le sens de l'ouverture** — rejouer
    les gestes 3 et 4 sur **novembre**, relire par QM, fermer les deux dernières
-   cases. ~15 min. **La reprise de `p-rolle-qm` passe par la coordination, pas
+   cases. ~15 min. **Le lot QM a laissé une offre ouverte en s'arrêtant** : sa
+   mesure est écrite, elle prend deux minutes, et elle fermerait le dernier
+   quart du témoin. Un mot sur sa session suffit — pas un accord entre nous
+   deux sur les comptes, voir ci-dessous. **La reprise de `p-rolle-qm` passe par la coordination, pas
    par un accord entre lots** : j'avais d'abord écrit que j'attendrais le feu
    vert de `LOT QM train 3`, et il a refusé cette autorité — « deux agents qui
    s'autorisent mutuellement ne respectent pas la règle, ils s'entendent pour
