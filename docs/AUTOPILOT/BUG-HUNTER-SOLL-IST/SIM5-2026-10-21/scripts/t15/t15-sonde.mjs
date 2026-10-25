@@ -52,7 +52,12 @@ try {
   for (const label of LABELS) {
     const l = { voie: "menu", cible: label };
     try {
-      const loc = page.locator("nav.side-nav button, nav.side-nav a").filter({ hasText: new RegExp(`^\\s*${label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*$`) }).first();
+      // Un libellé suivi de « ~ » se cherche en CONTENU (le menu colle un
+      // badge chiffré à certains noms : « Anträge\n15 »), sinon à l'identique.
+      const loose = label.endsWith("~");
+      const base = (loose ? label.slice(0, -1) : label).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const re = loose ? new RegExp(base) : new RegExp(`^\\s*${base}\\s*$`);
+      const loc = page.locator("nav.side-nav button, nav.side-nav a").filter({ hasText: re }).first();
       await loc.waitFor({ state: "visible", timeout: 8000 });
       await loc.click(); await page.waitForTimeout(2800);
       l.etat = await page.evaluate(contenu, CHERCHE);
