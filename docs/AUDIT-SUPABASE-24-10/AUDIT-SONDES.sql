@@ -1,6 +1,8 @@
 -- =============================================================================
 --  AUDIT-SONDES.sql — LES SONDES DE L'AUDIT SUPABASE, EN LECTURE SEULE.
---  Campagne SIM5 · 24.10.2026 · tête lue : pose-deux-lignees 6cea6e7b5
+--  Campagne SIM5 · sondes écrites le 24.10.2026 sur pose-deux-lignees 6cea6e7b5
+--  RECALÉES le 25.10.2026 sur origin/pose-train12 23e1e03b (trains 11 et 12 posés) :
+--  cinq migrations de plus, et les sondes 25/26/28 basculent d'« absent » à « présent ».
 --  Attendu : docs/AUDIT-SUPABASE-24-10/INVENTAIRE-ATTENDU.md
 --  Écarts  : docs/AUDIT-SUPABASE-24-10/TABLEAU-ECART.md
 -- =============================================================================
@@ -45,7 +47,8 @@ select current_database()                        as basis,
 -- =============================================================================
 
 -- SONDE 01 — le registre existe-t-il, et que compte-t-il ?
--- attendu : une ligne. Le dépôt porte 151 migrations ; le registre en
+-- attendu : une ligne. Le dépôt porte 156 migrations (151 + les 5 du 24.10 au
+--           soir, recalage du 25.10) ; le registre en
 --           comptera MOINS (dette connue, mesurée 77 en prod / 103 au jumeau le
 --           08.10.2026 — supabase/migrations/20261008120000_w477_register_luegt_nicht_mehr.sql:10).
 --           Un compte ÉGAL à 151 serait aussi une information : le registre aurait été rattrapé.
@@ -53,7 +56,7 @@ select current_database()                        as basis,
 select count(*)        as zeilen,
        min(version)    as erste,
        max(version)    as letzte,
-       151             as depot_migrationen
+       156             as depot_migrationen
   from supabase_migrations.schema_migrations;
 
 -- SONDE 02 — les migrations du dépôt ABSENTES du registre (dette de registre)
@@ -86,7 +89,10 @@ with depot(version) as (values
     ('20261016170000'), ('20261018110000'), ('20261021225500'), ('20261021234500'), ('20261021235000'), ('20261022000500'),
     ('20261022130000'), ('20261022220000'), ('20261022221000'), ('20261022223000'), ('20261022224000'), ('20261022233000'),
     ('20261023000000'), ('20261023001500'), ('20261023002000'), ('20261023030000'), ('20261023040000'), ('20261024120000'),
-    ('20261024150000')
+    ('20261024150000'),
+    -- RECALAGE 25.10 — les cinq migrations venues avec les trains 11 et 12 :
+    ('20261024180000'), ('20261024181000'), ('20261024182000'), ('20261024220000'),
+    ('20261024230000')
 )
 select d.version
   from depot d
@@ -123,7 +129,10 @@ with depot(version) as (values
     ('20261016170000'), ('20261018110000'), ('20261021225500'), ('20261021234500'), ('20261021235000'), ('20261022000500'),
     ('20261022130000'), ('20261022220000'), ('20261022221000'), ('20261022223000'), ('20261022224000'), ('20261022233000'),
     ('20261023000000'), ('20261023001500'), ('20261023002000'), ('20261023030000'), ('20261023040000'), ('20261024120000'),
-    ('20261024150000')
+    ('20261024150000'),
+    -- RECALAGE 25.10 — les cinq migrations venues avec les trains 11 et 12 :
+    ('20261024180000'), ('20261024181000'), ('20261024182000'), ('20261024220000'),
+    ('20261024230000')
 )
 select r.version, r.name
   from supabase_migrations.schema_migrations r
@@ -131,14 +140,20 @@ select r.version, r.name
  where d.version is null
  order by 1;
 
--- SONDE 04 — les trois fichiers qui portent la version 20261024120000
--- attendu : AU PLUS UNE ligne, et son name doit nommer le teamleiter. Deux lignes
---           sont impossibles (clé primaire) ; une ligne nommant « divergenz »
---           voudrait dire que le train 11 est déjà passé par là.
--- source  : INVENTAIRE-ATTENDU.md §1, « Collision de version »
+-- SONDE 04 — les sept migrations du 24.10, par version (la collision est TRANCHÉE)
+-- attendu : AU PLUS sept lignes, et 20261024120000 doit nommer le TEAMLEITER.
+--           ⚠ RECALAGE 25.10 : la collision de version signalée le 24.10 est
+--           RÉSOLUE À LA SOURCE — `t11_divergenz_gezielt_aufheben` a été
+--           renuméroté 20261024230000 (commit fa86ec7d sur origin/pose-train12,
+--           « après la w477 posée (220000), sinon l'outil la saute en silence »).
+--           Une ligne 20261024120000 nommant « divergenz » serait donc désormais
+--           la pose de l'ANCIEN fichier, celui qu'il ne faut pas poser.
+-- source  : INVENTAIRE-ATTENDU.md §0 bis, « la collision de version, tranchée »
 select version, name
   from supabase_migrations.schema_migrations
- where version in ('20261024120000','20261024150000')
+ where version in ('20261024120000','20261024150000','20261024180000',
+                   '20261024181000','20261024182000','20261024220000',
+                   '20261024230000')
  order by 1;
 
 -- =============================================================================
@@ -147,9 +162,15 @@ select version, name
 
 -- SONDE 05 — le schéma public en neuf nombres
 -- attendu, d'après les sources (INVENTAIRE-ATTENDU.md §0) :
---   tabellen 233 · rls_an 231 · funktionen >= 280 (les surcharges comptent à part)
---   policies 386 · trigger 202 · enums 103 · views 6 · indexe >= 363
---   spalten ~3031 (indicatif : le dépôt pose aussi des colonnes hors `add column`)
+--   RECALÉ 25.10 (origin/pose-train12) — seule 20261024230000 change ces
+--   nombres ; les quatre autres migrations du 24.10 au soir sont des grants ou
+--   des données, sans DDL :
+--   tabellen 233 · rls_an 231 · funktionen >= 282 (+2 : divergenz_marke_aufheben
+--   et divergenz_quelle_aufheben ; les surcharges comptent à part)
+--   policies 386 · trigger 202 · enums 103 · views 6
+--   indexe >= 364 (+1 : divergenz_marken_offen_quelle_idx)
+--   spalten ~3032 (+1 : divergenz_marken.quelle ; indicatif, le dépôt pose aussi
+--   des colonnes hors `add column`)
 -- Un écart de COMPTE n'est pas un verdict : il dit où regarder. Le verdict est
 -- aux sondes nominatives qui suivent.
 select
@@ -1270,6 +1291,15 @@ select pr.proname                                      as funktion,
 --           teamleiter_verboten > 0 = le `delete` du 24.10 n'est pas passé, ou
 --           une des six lignes est revenue : le Teamleiter ÉCRIT ce que l'écran
 --           lui refuse — « la porte écran n'est pas la porte réseau » (n°403).
+--           ⚠ RECALAGE 25.10 : INCHANGÉ. Les trois migrations de données du
+--           24.10 au soir (20261024180000, …181000, …182000) écrivent
+--           `app_state_schreibmatrix` — PAS `app_state_bereich_standard`. Elles
+--           ne touchent donc aucun des trois nombres de cette sonde.
+--           ⚠ TROU DE COUVERTURE NOMMÉ : aucune des 38 sondes ne compte
+--           `app_state_schreibmatrix`. Les trois migrations y déplacent
+--           state:antraege, state:qualis et state:statistik de `abwesenheit` vers
+--           `antraege`, puis réinsèrent la paire (state:antraege, abwesenheit) :
+--           +1 ligne nette, et aucune sonde ne la verra.
 -- source  : supabase/migrations/20261024120000_sim5_teamleiter_nur_lesen_standard.sql:35
 select (select count(*) from public.app_state_bereich_standard)                   as zeilen,
        (select count(*) from public.app_state_bereich_standard
@@ -1286,8 +1316,16 @@ select (select count(*) from public.app_state_bereich_standard)                 
 --           nichtkonformitaet, nichtkonformitaet_abschluss,
 --           nichtkonformitaet_massnahme, nichtkonformitaet_melden, qm_freigabe,
 --           sakra, zeitbefund
---           `material` n'y est PAS aujourd'hui : il revient avec le train 11 (§E).
--- source  : INVENTAIRE-ATTENDU.md §10.2
+--           ⚠ RECALAGE 25.10 : TOUJOURS 17, ET `material` N'EST PAS REVENU.
+--           Le 24.10 on l'attendait « avec le train 11 ». Les trains 11 ET 12
+--           sont posés (origin/pose-train12 23e1e03b) et AUCUNE de leurs
+--           migrations n'écrit `app_state_bereich_standard` : les six seules qui
+--           l'écrivent sont celles du 24.10 midi et avant. L'insert Q5
+--           `('material','teamleiter')` n'a jamais été écrit.
+--           CONSÉQUENCE À NOMMER : `MATERIAL_SCHREIBT` nomme le Teamleiter côté
+--           code (commit 12b30f83e), la matrice serveur ne le nomme pas. L'écran
+--           offre l'écriture, le réseau la refuse — n°403 pris à l'envers.
+-- source  : INVENTAIRE-ATTENDU.md §10.2 et §0 bis
 select bereich
   from public.app_state_bereich_standard
  where drole = 'teamleiter'
@@ -1310,26 +1348,42 @@ select bereich, droles
 -- =============================================================================
 
 -- SONDE 25 — la colonne `quelle` de la marque de divergence
--- attendu : 0 ligne AUJOURD'HUI. Une ligne = le train 11 est déjà passé par là,
---           hors train. Après la pose du train 11 : UNE ligne, type `text`.
--- source  : supabase/migrations/20261024120000_t11_divergenz_gezielt_aufheben.sql:55
---           (sur origin/t11-divergenz-orphelines — PAS dans la tête posée)
+-- attendu : ⚠ RECALÉ 25.10 — L'ATTENDU A BASCULÉ. UNE ligne : `quelle`, `text`.
+--           Le 24.10 l'attendu était 0 ligne (train 11 dehors). Le train 11 est
+--           POSÉ : la migration vit maintenant DANS supabase/migrations/ sous le
+--           numéro 20261024230000. ZÉRO ligne est désormais l'ÉCART, et c'est un
+--           écart TEILWEISE si les portes de la sonde 26 sont là sans la colonne.
+-- source  : supabase/migrations/20261024230000_t11_divergenz_gezielt_aufheben.sql:55
+--           (dans la tête posée depuis le train 12, commit f896dd40)
 select column_name, data_type
   from information_schema.columns
  where table_schema = 'public' and table_name = 'divergenz_marken'
    and column_name = 'quelle';
 
 -- SONDE 26 — les trois portes de levée, par signature
--- attendu AUJOURD'HUI : UNE SEULE ligne —
---           divergenz_aufheben(text, text)
--- attendu APRÈS LE TRAIN 11 : TROIS lignes, et la première a disparu —
---           divergenz_aufheben(text, text, integer)
---           divergenz_marke_aufheben(uuid, text, text)
---           divergenz_quelle_aufheben(text, text, text)
---           Si `divergenz_aufheben(text, text)` SURVIT à côté de la forme bornée,
---           le « lever tout » non borné reste ouvert : c'est le défaut que le
---           train 11 vient fermer.
--- source  : …t11_divergenz_gezielt_aufheben.sql:109, :143, :192, :194
+-- attendu : ⚠ RECALÉ 25.10, ET L'ATTENDU DU 24.10 ÉTAIT FAUX.
+--           Le filtre est `proname like 'divergenz%'` : il rend TOUTES les
+--           fonctions du préfixe, pas seulement les portes de levée. L'attendu
+--           « UNE SEULE ligne » du 24.10 oubliait `divergenz_offen` et
+--           `divergenz_setzen`, qui existent depuis le 12.09 (INVENTAIRE §4,
+--           l. 954-955). Un relevé à trois lignes aurait été lu comme un écart :
+--           c'est un faux rouge, et il est corrigé ici avant la mesure.
+--           ATTENDU AVANT LE TRAIN 11 (pour mémoire) : TROIS lignes —
+--             divergenz_aufheben(text, text) · divergenz_offen(uuid)
+--             divergenz_setzen(text, text, text, jsonb, jsonb)
+--           ATTENDU MAINTENANT (train 11 posé) : CINQ lignes —
+--             divergenz_aufheben(text, text, integer)   ← bornée
+--             divergenz_marke_aufheben(uuid, text, text)
+--             divergenz_offen(…)                        ← inchangée
+--             divergenz_quelle_aufheben(text, text, text)
+--             divergenz_setzen(…)                       ← signature reposée
+--           LE VERDICT SE PREND SUR UNE SEULE LIGNE : si
+--           `divergenz_aufheben(text, text)` SURVIT à côté de la forme à trois
+--           arguments (donc SIX lignes), le « lever tout » non borné reste
+--           ouvert — c'est exactement le défaut que le train 11 vient fermer, et
+--           son `drop function` ne l'a pas emporté.
+-- source  : …20261024230000_t11_divergenz_gezielt_aufheben.sql:109, :143, :192, :194
+--           et INVENTAIRE-ATTENDU.md §4, l. 953-955
 select pr.proname                                 as funktion,
        pg_get_function_identity_arguments(pr.oid) as argumente
   from pg_proc pr
@@ -1339,7 +1393,10 @@ select pr.proname                                 as funktion,
 
 -- SONDE 27 — les marques de divergence OUVERTES
 -- attendu : seize en production (mesure du 24.10, citée par l'en-tête de
---           …t11_divergenz_gezielt_aufheben.sql). Le train 11 n'en lève AUCUNE :
+--           …t11_divergenz_gezielt_aufheben.sql). ⚠ RECALAGE 25.10 : ce nombre
+--           est une mesure de PRODUCTION du 24.10, jamais re-mesurée ; au JUMEAU
+--           il n'a jamais été mesuré du tout, et rien ne dit qu'il vaut seize.
+--           Le train 11 n'en lève AUCUNE :
 --           le même nombre doit se retrouver après la pose. Un nombre qui BAISSE
 --           à la pose = une levée non signée, et c'est précisément ce que la
 --           migration existe pour empêcher.
@@ -1350,22 +1407,26 @@ select count(*) filter (where aufgehoben_am is null) as offen,
   from public.divergenz_marken;
 
 -- SONDE 28 — l'index partiel du train 11
--- attendu : 0 ligne aujourd'hui ; UNE ligne après la pose.
--- source  : …t11_divergenz_gezielt_aufheben.sql:61
+-- attendu : ⚠ RECALÉ 25.10 — UNE ligne. Le train 11 est posé ; 0 ligne est
+--           désormais l'ÉCART. Un index absent pendant que la colonne `quelle`
+--           de la sonde 25 est là = TEILWEISE : la migration a pris à moitié.
+-- source  : …20261024230000_t11_divergenz_gezielt_aufheben.sql:61
 select indexname, indexdef
   from pg_indexes
  where schemaname = 'public'
    and indexname = 'divergenz_marken_offen_quelle_idx';
 
 -- SONDE 29 — le SQL Q5 « teamleiter » : `material` est-il revenu ?
--- attendu : 0 ligne AUJOURD'HUI — la ligne a été retirée le 24.10.
---           UNE ligne après le train 11, parce que le code la nomme déjà
---           (`MATERIAL_SCHREIBT` porte le Teamleiter, commit 12b30f83e sur
---           origin/t11-decisions) et que la matrice serveur doit dire la même
---           chose que roles.js.
---           ⚠ LE FICHIER .sql N'EXISTE NULLE PART au 24.10 : il reste à écrire
---           (origin/t11-decisions RENDU.md:498). Cette sonde EST sa recette.
--- source  : INVENTAIRE-ATTENDU.md §10.2
+-- attendu : ⚠ RECALÉ 25.10 — ENCORE 0 LIGNE, ET L'ATTENDU NE BASCULE PAS.
+--           Le 24.10 on attendait UNE ligne « après le train 11 ». Les trains 11
+--           et 12 sont posés et le fichier .sql n'existe TOUJOURS nulle part :
+--           balayage des 156 migrations de origin/pose-train12, aucune n'insère
+--           ('material','teamleiter') dans app_state_bereich_standard.
+--           0 ligne reste donc l'attendu — mais ce n'est plus « normal » : c'est
+--           une DETTE DE POSE nommée. Le code tranche (MATERIAL_SCHREIBT porte le
+--           Teamleiter, commit 12b30f83e), la matrice serveur dit le contraire.
+--           Cette sonde EST la recette du SQL qui reste à écrire.
+-- source  : INVENTAIRE-ATTENDU.md §10.2 et §0 bis
 select bereich, drole
   from public.app_state_bereich_standard
  where drole = 'teamleiter' and bereich = 'material';
@@ -1424,7 +1485,28 @@ select grantee, table_name, privilege_type
 -- SONDE 34 — `anon` peut-il EXÉCUTER quelque chose ?
 -- attendu : 0 ligne. La révocation du 27.08 retire l'exécution à `anon` sur tout
 --           le schéma public. Une ligne = une fonction rouverte à l'anonyme.
+--           ⚠ RECALAGE 25.10 — W477, TROISIÈME RÉCIDIVE, ET L'ATTENDU N'EST PAS
+--           LE MÊME DANS LES DEUX MONDES :
+--             · JUMEAU (staging)   : 0 ligne. Le correctif
+--               20261024220000_w477_rueckfall_app_state_funktionen.sql est posé
+--               AU STAGING SEULEMENT (commit 73690aba, « POSEE AU STAGING
+--               SEULEMENT »). Une ligne app_state_* au jumeau = le correctif n'a
+--               pas pris, ou a récidivé une QUATRIÈME fois.
+--             · PRODUCTION          : SEPT lignes attendues tant que le correctif
+--               n'y est pas posé — app_state_bereich_droles, app_state_drole,
+--               app_state_lese_urteil, app_state_matrix_urteil,
+--               app_state_override_uebernehmen, app_state_schreibrechte_garde,
+--               app_state_signal_setzen. C'est une ASYMMETRIE CONNUE, pas une
+--               dérive : elle se referme en posant 20261024220000 en production.
+--           Les sept fonctions sont le contrôle que l'en-tête du correctif
+--           demande de rejouer après pose (…w477_rueckfall…sql:52).
+--           ⚠ TROU DE COUVERTURE NOMMÉ : cette sonde ne regarde que `anon`, et la
+--           sonde 32 n'empreinte que les droits de TABLE. Aucune des 38 sondes
+--           n'empreinte les droits d'EXÉCUTION de `authenticated` — or c'est
+--           précisément ce que le correctif w477 accorde. Une perte d'EXECUTE
+--           pour `authenticated` d'un seul côté passerait sous les 38 sondes.
 -- source  : supabase/migrations/20260827140000_anon_execute_widerrufen.sql:178
+--           et supabase/migrations/20261024220000_w477_rueckfall_app_state_funktionen.sql
 select pr.proname as funktion,
        pg_get_function_identity_arguments(pr.oid) as argumente
   from pg_proc pr

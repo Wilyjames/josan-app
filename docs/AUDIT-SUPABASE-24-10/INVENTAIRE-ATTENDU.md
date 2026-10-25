@@ -17,25 +17,144 @@ Ce document ne mesure RIEN. Il dit ce que les sources **exigent**, chaque ligne 
 
 ## 0. Les chiffres
 
-| | attendu |
-|---|---:|
-| fichiers de migration (`supabase/migrations/*.sql`) | 151 |
-| fichier **jumeau seulement** (`supabase/nur-staging/`) | 1 |
-| tables `public` | 233 |
-| tables avec RLS active | 231 |
-| colonnes (toutes) | 3031 |
-| **colonnes clefs** = ajoutées APRÈS la naissance de leur table | 434 (sur 49 tables) |
-| fonctions / RPC `public` | 280 |
-| policies RLS | 386 |
-| triggers (non internes) | 202 |
-| types énumérés | 103 |
-| vues | 6 |
-| index nommés | 363 |
+| | attendu 24.10 (`6cea6e7b5`) | **recalé 25.10** (`origin/pose-train12` `23e1e03b`) |
+|---|---:|---:|
+| fichiers de migration (`supabase/migrations/*.sql`) | 151 | **156** |
+| fichier **jumeau seulement** (`supabase/nur-staging/`) | 1 | 1 |
+| tables `public` | 233 | 233 |
+| tables avec RLS active | 231 | 231 |
+| colonnes (toutes) | 3031 | **3032** |
+| **colonnes clefs** = ajoutées APRÈS la naissance de leur table | 434 (sur 49 tables) | **435 (sur 50 tables)** |
+| fonctions / RPC `public` | 280 | **282** |
+| policies RLS | 386 | 386 |
+| triggers (non internes) | 202 | 202 |
+| types énumérés | 103 | 103 |
+| vues | 6 | 6 |
+| index nommés | 363 | **364** |
+
+La colonne de droite est celle qui vaut pour toute mesure jouée à partir du 25.10 ;
+le détail de chaque écart de nombre est au **§0 bis**, avec le fichier qui le pose.
 
 État net : une table supprimée plus loin ne figure pas, une policy redéposée est citée
 à sa **dernière** pose, une colonne renommée porte son **nom final**.
 
+## 0 bis. RECALAGE DU 25.10.2026 — cinq migrations de plus, et trois attendus qui basculent
+
+Cet inventaire a été écrit le 24.10 sur `pose-deux-lignees 6cea6e7b5`. Les trains 11 et
+12 ont été posés depuis. **Référence de ce recalage : `origin/pose-train12` `23e1e03b`**
+(la tête que le brief nomme, `5dacd70bd`, en est l'ancêtre direct — vérifié par
+`git merge-base --is-ancestor`).
+
+### Les cinq migrations venues depuis `da24137a7`
+
+Diff nominatif `da24137a7 → origin/pose-train12` sur `supabase/migrations/` : **cinq
+ajouts, zéro retrait, zéro modification**.
+
+| version | fichier | nature | ce qu'elle change pour l'attendu |
+|---|---|---|---|
+| `20261024180000` | `…_semis_antraege_suit_le_code.sql` | **données** (1 `update`) | `app_state_schreibmatrix` : `state:antraege` et `state:qualis` passent de `abwesenheit` à `antraege`. **Aucun DDL.** |
+| `20261024181000` | `…_semis_antraege_la_troisieme_paire.sql` | **données** (1 `update`) | `app_state_schreibmatrix` : `state:statistik` passe de `abwesenheit` à `antraege`. **Aucun DDL.** |
+| `20261024182000` | `…_la_porte_abwesenheit_revient.sql` | **données** (1 `insert … on conflict do nothing`) | `app_state_schreibmatrix` : la paire `(state:antraege, abwesenheit)` est réinsérée. **+1 ligne nette. Aucun DDL.** |
+| `20261024220000` | `…_w477_rueckfall_app_state_funktionen.sql` | **droits** (`revoke`/`grant` en boucle) | les 7 fonctions `app_state_*` : `execute` retiré à `public` et `anon`, accordé à `authenticated` et `service_role`. **Aucun DDL, aucune donnée.** |
+| `20261024230000` | `…_t11_divergenz_gezielt_aufheben.sql` | **DDL** | **la seule qui déplace un nombre du §0** — voir ci-dessous. |
+
+### Ce que `20261024230000` change, objet par objet
+
+C'est le fichier qui était au §10.1 comme « écrit, jamais appliqué ». **Il est posé.**
+Il a aussi été **renuméroté** : `20261024120000` → `20261024230000` (commit `fa86ec7d`,
+« après la w477 posée (220000), sinon l'outil la saute en silence »).
+
+| objet | nature | effet sur le §0 |
+|---|---|---|
+| `divergenz_marken.quelle` | colonne `text` (`add column if not exists`) | colonnes 3031 → **3032** ; colonnes clefs 434/49 tables → **435/50 tables** (`divergenz_marken` n'avait aucune colonne clef avant) |
+| `divergenz_marken_offen_quelle_idx` | index partiel (`where aufgehoben_am is null`) | index 363 → **364** |
+| `divergenz_setzen(text,text,text,jsonb,jsonb)` | `drop` puis `create` — signature changée | **±0** (une sortie, une entrée) |
+| `divergenz_marke_aufheben(uuid,text,text)` | RPC **neuve** | fonctions **+1** |
+| `divergenz_quelle_aufheben(text,text,text)` | RPC **neuve** | fonctions **+1** |
+| `divergenz_aufheben(text,text)` | **`drop`** (l'ancienne forme non bornée) | **±0**, remplacée ci-dessous |
+| `divergenz_aufheben(text,text,integer)` | `create` — forme **bornée** | **±0** |
+
+→ fonctions 280 → **282**. Aucune table, policy, trigger, énumération ni vue n'est
+touchée : 233 / 386 / 202 / 103 / 6 **ne bougent pas**.
+
+### La collision de version, TRANCHÉE
+
+Le §1 signalait trois fichiers portant `20261024120000` et nommait le point à trancher.
+**Il a été tranché à la source**, exactement comme le §1 le proposait : `t11_divergenz`
+porte maintenant `20261024230000`, donc après les deux migrations du 24.10 midi et après
+la w477 de 22 h. Reste `20261024120000_t10_divergenz_gezielt_aufheben.sql` sur
+`origin/t10-divergenz-orphelines` — ancêtre, **toujours à ne pas poser**.
+
+### Les trois attendus qui BASCULENT
+
+| sonde | attendu le 24.10 | **attendu à partir du 25.10** |
+|---|---|---|
+| **25** `divergenz_marken.quelle` | 0 ligne (train 11 dehors) | **UNE ligne**, `text` — 0 ligne est maintenant l'écart |
+| **26** les portes de levée | « une seule ligne » (**comptage faux**, voir ci-dessous) | **CINQ lignes**, et `divergenz_aufheben(text,text)` **absente** |
+| **28** l'index partiel | 0 ligne | **UNE ligne** — 0 ligne est maintenant l'écart |
+
+### Un attendu qui NE bascule PAS, et c'est une dette à nommer
+
+La **sonde 29** attendait « UNE ligne après le train 11 » pour
+`('material','teamleiter')`. **Elle en attend encore ZÉRO.** Balayage des 156 migrations
+de `origin/pose-train12` : les seules qui écrivent `app_state_bereich_standard` sont les
+cinq déjà citées au §10.2 plus `20261024182000` (qui ne la nomme qu'en commentaire).
+**L'`insert` Q5 n'a jamais été écrit.** Les comptes de la matrice restent donc
+**175 lignes / 17 teamleiter**, et les sondes 22 et 23 gardent leur attendu du 24.10.
+
+Conséquence, et c'est l'écart le plus net que ce recalage produit sans toucher une base :
+`MATERIAL_SCHREIBT` nomme le Teamleiter côté code (commit `12b30f83e`), la matrice
+serveur ne le nomme pas. **L'écran offre une écriture que le réseau refuse** — le n°403
+pris à l'envers.
+
+### Une erreur de l'inventaire du 24.10, corrigée ici
+
+L'attendu de la **sonde 26** était faux **avant même toute mesure**. Son filtre est
+`proname like 'divergenz%'` : il rend toutes les fonctions du préfixe, pas seulement les
+portes de levée. L'attendu « UNE SEULE ligne » oubliait `divergenz_offen` et
+`divergenz_setzen`, présentes depuis le 12.09 et listées au §4 de ce même document
+(l. 954-955). Un relevé à trois lignes aurait été lu comme un écart : **un faux rouge,
+corrigé avant la mesure et non après.**
+
+### Deux trous de couverture des 38 sondes, nommés
+
+1. **`app_state_schreibmatrix` n'est comptée par aucune sonde.** Trois des cinq
+   migrations neuves n'écrivent que cette table (+1 ligne nette, trois paires
+   déplacées). Les sondes 22 et 23 comptent `app_state_bereich_standard`, pas celle-ci.
+   Les sondes 06 et 36 verront la table et ses colonnes, **jamais son contenu**.
+2. **Aucune sonde n'empreinte les droits d'EXÉCUTION de `authenticated`.** La sonde 32
+   n'empreinte que les droits de **table** ; la sonde 34 ne regarde que `anon`. Or le
+   correctif w477 accorde `execute` à `authenticated` : une perte de ce droit d'un seul
+   côté passerait sous les 38 sondes. **C'est le point aveugle exact de la famille w477,
+   qui a récidivé trois fois.**
+
+### W477 : l'attendu n'est pas le même dans les deux mondes
+
+`20261024220000` est posée **au staging seulement** (commit `73690aba`, « POSEE AU
+STAGING SEULEMENT »). Donc, pour la **sonde 34** :
+
+* **jumeau** — 0 ligne `app_state_*` ; une ligne = le correctif n'a pas pris, ou quatrième récidive ;
+* **production** — **sept lignes attendues** tant que le correctif n'y est pas posé
+  (`app_state_bereich_droles`, `app_state_drole`, `app_state_lese_urteil`,
+  `app_state_matrix_urteil`, `app_state_override_uebernehmen`,
+  `app_state_schreibrechte_garde`, `app_state_signal_setzen`).
+
+**C'est une asymétrie connue, pas une dérive.** Elle se referme en posant
+`20261024220000` en production — geste de pose, hors de cette fenêtre.
+
+### Ce que ce recalage NE fait pas
+
+Il ne re-déroule pas les §1 à §9 ligne à ligne. Les listes nominatives de tables,
+policies, triggers, énumérations, vues et index y restent **exactes** : les cinq
+migrations neuves n'en ajoutent ni n'en retirent aucun membre, sauf les deux RPC et
+l'index nommés ci-dessus. Les trois nombres qui bougent sont ceux du §0, colonne de
+droite.
+
 ## 1. Les 151 migrations, dans l'ordre de pose
+
+> **Recalé 25.10 :** cette liste porte les **151** du 24.10. Les **cinq** de plus sont au
+> §0 bis ; le dépôt en compte donc **156**. Les sondes 01, 02, 03 et 04 ont été recalées
+> en conséquence dans `AUDIT-SONDES.sql`.
 
 | n° | version | fichier |
 |---:|---|---|
@@ -2272,12 +2391,20 @@ Ce sont celles qui dérivent : la table existe des deux côtés, la colonne peut
 | `zuweisungen_mitarbeiter_idx` | `zuweisungen` | `supabase/migrations/20260717000002_tables_kern.sql:209` |
 | `zuweisungen_schicht_idx` | `zuweisungen` | `supabase/migrations/20260717000002_tables_kern.sql:210` |
 
-## 10. ATTENDU-APRÈS-TRAIN-11 — ce qui n'est PAS encore posé
+## 10. ATTENDU-APRÈS-TRAIN-11 — **périmé au 25.10, conservé comme trace**
 
-Rien de cette section n'est attendu en production **aujourd'hui**. Une sonde qui le
-trouve déjà là est une **pose hors train**, à nommer.
+> ⚠ **RECALAGE 25.10 — NE PLUS LIRE CETTE SECTION COMME UN ATTENDU.** Elle décrit
+> l'état du 24.10, quand le train 11 était dehors. Le §0 bis la remplace :
+> **§10.1 est POSÉ** (sous le numéro `20261024230000`, pas `20261024120000`), et
+> **§10.2 ne l'est toujours pas** — ce qui en fait une dette, plus une attente.
+> §10.3 (le fichier jumeau-seulement) est **inchangé et toujours valable**.
+> On la garde telle quelle : c'est la trace de ce qui était attendu, et c'est elle
+> qui permet de dire lequel des deux est arrivé.
 
 ### 10.1 `20261024120000_t11_divergenz_gezielt_aufheben.sql` — `origin/t11-divergenz-orphelines`
+
+> **POSÉ depuis le train 12** (commit `f896dd40`), renuméroté `20261024230000`. Les
+> objets ci-dessous sont désormais **attendus présents** : voir §0 bis.
 
 Fichier écrit, jamais appliqué (son propre en-tête le dit, l. 46-48). Il pose :
 
@@ -2299,6 +2426,11 @@ tirée avant elles. La fonte du train 11 doit les retrouver, et trancher la coll
 de version signalée au §1.
 
 ### 10.2 Le SQL Q5 « teamleiter » — ÉCRIT NULLE PART À CETTE HEURE
+
+> **TOUJOURS VRAI AU 25.10, APRÈS LES TRAINS 11 ET 12.** Balayage des 156 migrations de
+> `origin/pose-train12` : aucune n'insère `('material','teamleiter')`. Le tableau
+> « après train 11 » ci-dessous (**176 / 18**) **n'est donc pas arrivé** : les comptes
+> restent **175 / 17**. Ce n'est plus une attente, c'est une dette de pose — §0 bis.
 
 **Constat, et c'est le seul point où je ne peux pas citer de source :** aucun fichier
 `.sql` nommant `teamleiter` n'existe en dehors de celui **déjà posé**
