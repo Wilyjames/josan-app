@@ -1,0 +1,3147 @@
+{
+  "lot": "sim5-ab-train24-s2",
+  "bloc": "reconnaissance",
+  "erzeugtAm": "2026-10-25T12:27:45.813Z",
+  "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "konto": "p-rolle-lohn",
+  "coffre": "umgebung",
+  "mindest_pflicht_ab": "2026-10-22",
+  "chaine_anfang": {
+    "gelesenAm": "2026-10-25T12:27:47.249Z",
+    "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+    "kopf": "index-D4ndsxHK.js",
+    "kette": [
+      {
+        "rolle": "html",
+        "name": null,
+        "pfad": "/",
+        "ok": true,
+        "status": 200,
+        "oktette": 6032,
+        "md5": "4acdb73929a852cd23a3924c1237378e",
+        "ms": 397,
+        "gelesenAm": "2026-10-25T12:27:46.211Z"
+      },
+      {
+        "rolle": "kopf",
+        "name": "index-D4ndsxHK.js",
+        "pfad": "/assets/index-D4ndsxHK.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 2069576,
+        "md5": "015df96e1a12de2d1a4a1969c27aa8fb",
+        "ms": 257,
+        "gelesenAm": "2026-10-25T12:27:46.468Z",
+        "codes": {
+          "azk_korrektur_gesetzt": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur_zurueckgenommen": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_gesetzt": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_aufgehoben": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          }
+        }
+      },
+      {
+        "rolle": "App",
+        "name": "App-DD-hLah1.js",
+        "pfad": "/assets/App-DD-hLah1.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 2408831,
+        "md5": "ae159873825f09de49b78d4639a4a702",
+        "ms": 306,
+        "gelesenAm": "2026-10-25T12:27:46.787Z",
+        "codes": {
+          "azk_korrektur_gesetzt": {
+            "mal": 1,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          },
+          "azk_korrektur_zurueckgenommen": {
+            "mal": 1,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          },
+          "lohn_sonderfall_gesetzt": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_aufgehoben": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur": {
+            "mal": 5,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          }
+        }
+      },
+      {
+        "rolle": "DiagnoseView",
+        "name": "DiagnoseView-CpFAUBxA.js",
+        "pfad": "/assets/DiagnoseView-CpFAUBxA.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 4184691,
+        "md5": "f67d20f8d799d4466de1a6e47c7f23c3",
+        "ms": 363,
+        "gelesenAm": "2026-10-25T12:27:47.164Z",
+        "codes": {
+          "azk_korrektur_gesetzt": {
+            "mal": 1,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur_zurueckgenommen": {
+            "mal": 1,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_gesetzt": {
+            "mal": 1,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_aufgehoben": {
+            "mal": 1,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur": {
+            "mal": 4,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          }
+        }
+      },
+      {
+        "rolle": "neben:sonderfall",
+        "name": "sonderfall-BANWt52f.js",
+        "pfad": "/assets/sonderfall-BANWt52f.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 2163,
+        "md5": "b4d36e5cc59eb703bcf24efb0750ceb0",
+        "ms": 54,
+        "gelesenAm": "2026-10-25T12:27:47.249Z",
+        "codes": {
+          "azk_korrektur_gesetzt": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur_zurueckgenommen": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_gesetzt": {
+            "mal": 1,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          },
+          "lohn_sonderfall_aufgehoben": {
+            "mal": 1,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          },
+          "azk_korrektur": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          }
+        }
+      }
+    ],
+    "vollstaendig": true,
+    "namen_im_kopf": 186
+  },
+  "chaine_ende": {
+    "gelesenAm": "2026-10-25T12:30:22.931Z",
+    "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+    "kopf": "index-D4ndsxHK.js",
+    "kette": [
+      {
+        "rolle": "html",
+        "name": null,
+        "pfad": "/",
+        "ok": true,
+        "status": 200,
+        "oktette": 6032,
+        "md5": "4acdb73929a852cd23a3924c1237378e",
+        "ms": 159,
+        "gelesenAm": "2026-10-25T12:30:22.314Z"
+      },
+      {
+        "rolle": "kopf",
+        "name": "index-D4ndsxHK.js",
+        "pfad": "/assets/index-D4ndsxHK.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 2069576,
+        "md5": "015df96e1a12de2d1a4a1969c27aa8fb",
+        "ms": 183,
+        "gelesenAm": "2026-10-25T12:30:22.497Z",
+        "codes": {
+          "azk_korrektur_gesetzt": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur_zurueckgenommen": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_gesetzt": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_aufgehoben": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          }
+        }
+      },
+      {
+        "rolle": "App",
+        "name": "App-DD-hLah1.js",
+        "pfad": "/assets/App-DD-hLah1.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 2408831,
+        "md5": "ae159873825f09de49b78d4639a4a702",
+        "ms": 153,
+        "gelesenAm": "2026-10-25T12:30:22.661Z",
+        "codes": {
+          "azk_korrektur_gesetzt": {
+            "mal": 1,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          },
+          "azk_korrektur_zurueckgenommen": {
+            "mal": 1,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          },
+          "lohn_sonderfall_gesetzt": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_aufgehoben": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur": {
+            "mal": 5,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          }
+        }
+      },
+      {
+        "rolle": "DiagnoseView",
+        "name": "DiagnoseView-CpFAUBxA.js",
+        "pfad": "/assets/DiagnoseView-CpFAUBxA.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 4184691,
+        "md5": "f67d20f8d799d4466de1a6e47c7f23c3",
+        "ms": 174,
+        "gelesenAm": "2026-10-25T12:30:22.850Z",
+        "codes": {
+          "azk_korrektur_gesetzt": {
+            "mal": 1,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur_zurueckgenommen": {
+            "mal": 1,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_gesetzt": {
+            "mal": 1,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_aufgehoben": {
+            "mal": 1,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur": {
+            "mal": 4,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          }
+        }
+      },
+      {
+        "rolle": "neben:sonderfall",
+        "name": "sonderfall-BANWt52f.js",
+        "pfad": "/assets/sonderfall-BANWt52f.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 2163,
+        "md5": "b4d36e5cc59eb703bcf24efb0750ceb0",
+        "ms": 59,
+        "gelesenAm": "2026-10-25T12:30:22.931Z",
+        "codes": {
+          "azk_korrektur_gesetzt": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur_zurueckgenommen": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_gesetzt": {
+            "mal": 1,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          },
+          "lohn_sonderfall_aufgehoben": {
+            "mal": 1,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          },
+          "azk_korrektur": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          }
+        }
+      }
+    ],
+    "vollstaendig": true,
+    "namen_im_kopf": 186
+  },
+  "morceau_fenster_anfang": "index-D4ndsxHK",
+  "morceau_fenster_ende": "index-D4ndsxHK",
+  "anmeldung": {
+    "lebt": true,
+    "zustand": "seitenleiste",
+    "grund": "session ouverte pour p-rolle-lohn (barre laterale a l'ecran apres 24 s)",
+    "sekunden": 23.5
+  },
+  "gesten": [
+    {
+      "was": "connexion p-rolle-lohn",
+      "ok": true,
+      "grund": "23.5 s"
+    },
+    {
+      "was": "ouvrir /lohnauto",
+      "ok": true,
+      "grund": "écran /lohnauto"
+    },
+    {
+      "was": "/lohnauto posé",
+      "ok": true,
+      "grund": "0 s · {\"laedt\":false,\"anker\":77,\"fertig\":true}"
+    },
+    {
+      "was": "onglet Nachweis",
+      "ok": true,
+      "grund": "segments : [\"Lohn-Monat\",\"Mitarbeiter-Verlauf\",\"Nachweis\",\"Büro\",\"Abzüge\",\"Klärung\",\"Konditionen\"] → « Nachweis »"
+    },
+    {
+      "was": "Nachweis de Alice Muster",
+      "ok": true,
+      "grund": "panneau AZK présent · 7 ligne(s) de correction"
+    },
+    {
+      "was": "Nachweis de Benoit Muster",
+      "ok": true,
+      "grund": "panneau AZK présent · 7 ligne(s) de correction"
+    },
+    {
+      "was": "Nachweis de Cem Muster",
+      "ok": true,
+      "grund": "panneau AZK présent · 7 ligne(s) de correction"
+    },
+    {
+      "was": "Nachweis de Daria Muster",
+      "ok": true,
+      "grund": "panneau AZK présent · 7 ligne(s) de correction"
+    },
+    {
+      "was": "Nachweis de Elena Beispiel",
+      "ok": true,
+      "grund": "panneau AZK présent · 7 ligne(s) de correction"
+    },
+    {
+      "was": "ouvrir /lohnmonat",
+      "ok": true,
+      "grund": "écran /lohnmonat"
+    },
+    {
+      "was": "/lohnmonat posé",
+      "ok": true,
+      "grund": "0 s"
+    },
+    {
+      "was": "onglet Mitarbeiter-Verlauf",
+      "ok": true,
+      "grund": "segments : [\"Alle Mitarbeiter\",\"Mitarbeiter-Verlauf\",\"Zuschläge & Feiertage\",\"🕐 Zeiterfassung\"] → « Mitarbeiter-Verlauf »"
+    },
+    {
+      "was": "Lohn-Monat de Alice Muster",
+      "ok": true,
+      "grund": "0 bouton(s) Sonderfall · 1 ligne(s) au détail"
+    },
+    {
+      "was": "Lohn-Monat de Benoit Muster",
+      "ok": true,
+      "grund": "0 bouton(s) Sonderfall · 2 ligne(s) au détail"
+    },
+    {
+      "was": "Lohn-Monat de Cem Muster",
+      "ok": true,
+      "grund": "0 bouton(s) Sonderfall · 2 ligne(s) au détail"
+    },
+    {
+      "was": "Lohn-Monat de Daria Muster",
+      "ok": true,
+      "grund": "0 bouton(s) Sonderfall · 3 ligne(s) au détail"
+    },
+    {
+      "was": "Lohn-Monat de Elena Beispiel",
+      "ok": false,
+      "grund": "0 bouton(s) Sonderfall · 0 ligne(s) au détail"
+    }
+  ],
+  "nachweis": {
+    "seg_knoepfe": [
+      "Lohn-Monat",
+      "Mitarbeiter-Verlauf",
+      "Nachweis",
+      "Büro",
+      "Abzüge",
+      "Klärung",
+      "Konditionen"
+    ],
+    "leute_wahl": {
+      "ok": true,
+      "optionen": [
+        {
+          "wert": "",
+          "text": "— Mitarbeiter wählen —✓",
+          "gesperrt": false
+        },
+        {
+          "wert": "Abdel Rahman Karche",
+          "text": "Abdel Rahman Karche",
+          "gesperrt": false
+        },
+        {
+          "wert": "Abdulkader Alhoumadi",
+          "text": "Abdulkader Alhoumadi",
+          "gesperrt": false
+        },
+        {
+          "wert": "Abel Zéphyrin Moffo",
+          "text": "Abel Zéphyrin Moffo",
+          "gesperrt": false
+        },
+        {
+          "wert": "Achile Colins Feunou Fotsing",
+          "text": "Achile Colins Feunou Fotsing",
+          "gesperrt": false
+        },
+        {
+          "wert": "Ahmed Mohamoud Abdullahi",
+          "text": "Ahmed Mohamoud Abdullahi",
+          "gesperrt": false
+        },
+        {
+          "wert": "Alain Pierre Nguemnang",
+          "text": "Alain Pierre Nguemnang",
+          "gesperrt": false
+        },
+        {
+          "wert": "Alex Bolzano Nguefack",
+          "text": "Alex Bolzano Nguefack",
+          "gesperrt": false
+        },
+        {
+          "wert": "Alice Muster",
+          "text": "Alice Muster",
+          "gesperrt": false
+        },
+        {
+          "wert": "Alparslan Kolbasar",
+          "text": "Alparslan Kolbasar",
+          "gesperrt": false
+        },
+        {
+          "wert": "Amer Bervary",
+          "text": "Amer Bervary",
+          "gesperrt": false
+        },
+        {
+          "wert": "Amir Reza Hashemi",
+          "text": "Amir Reza Hashemi",
+          "gesperrt": false
+        },
+        {
+          "wert": "Andrei Popescu",
+          "text": "Andrei Popescu",
+          "gesperrt": false
+        },
+        {
+          "wert": "Annie Flore Begue Kouam",
+          "text": "Annie Flore Begue Kouam",
+          "gesperrt": false
+        },
+        {
+          "wert": "Antoine Tchatchueng Kamdem",
+          "text": "Antoine Tchatchueng Kamdem",
+          "gesperrt": false
+        },
+        {
+          "wert": "Artem Zuentin",
+          "text": "Artem Zuentin",
+          "gesperrt": false
+        },
+        {
+          "wert": "Azem Alija",
+          "text": "Azem Alija",
+          "gesperrt": false
+        },
+        {
+          "wert": "Aziz Daoudi",
+          "text": "Aziz Daoudi",
+          "gesperrt": false
+        },
+        {
+          "wert": "Bashar Alsaleh",
+          "text": "Bashar Alsaleh",
+          "gesperrt": false
+        },
+        {
+          "wert": "BE-Probe Verwaltung",
+          "text": "BE-Probe Verwaltung",
+          "gesperrt": false
+        },
+        {
+          "wert": "Behzad Khairi",
+          "text": "Behzad Khairi",
+          "gesperrt": false
+        },
+        {
+          "wert": "Benoit Muster",
+          "text": "Benoit Muster",
+          "gesperrt": false
+        },
+        {
+          "wert": "Bertan Bogazkaya",
+          "text": "Bertan Bogazkaya",
+          "gesperrt": false
+        },
+        {
+          "wert": "Besjan Berisha",
+          "text": "Besjan Berisha",
+          "gesperrt": false
+        },
+        {
+          "wert": "Brice Tchouami Yaho",
+          "text": "Brice Tchouami Yaho",
+          "gesperrt": false
+        },
+        {
+          "wert": "Burak Şahin",
+          "text": "Burak Şahin",
+          "gesperrt": false
+        },
+        {
+          "wert": "Callicles Merlo Nietcho",
+          "text": "Callicles Merlo Nietcho",
+          "gesperrt": false
+        },
+        {
+          "wert": "Camille Perrin",
+          "text": "Camille Perrin",
+          "gesperrt": false
+        },
+        {
+          "wert": "Cem Muster",
+          "text": "Cem Muster",
+          "gesperrt": false
+        },
+        {
+          "wert": "Christian Nwanchan Tekoh",
+          "text": "Christian Nwanchan Tekoh",
+          "gesperrt": false
+        },
+        {
+          "wert": "Cyrille Dubois Nono Nankap",
+          "text": "Cyrille Dubois Nono Nankap",
+          "gesperrt": false
+        },
+        {
+          "wert": "Daniel Derr",
+          "text": "Daniel Derr",
+          "gesperrt": false
+        },
+        {
+          "wert": "Daria Muster",
+          "text": "Daria Muster",
+          "gesperrt": false
+        },
+        {
+          "wert": "Darious Fonkou Tchoulla",
+          "text": "Darious Fonkou Tchoulla",
+          "gesperrt": false
+        },
+        {
+          "wert": "Deniz Kevin Bubrowski",
+          "text": "Deniz Kevin Bubrowski",
+          "gesperrt": false
+        },
+        {
+          "wert": "Dimitri Prado Deumeni Koungoue",
+          "text": "Dimitri Prado Deumeni Koungoue",
+          "gesperrt": false
+        },
+        {
+          "wert": "Dino Islamovic",
+          "text": "Dino Islamovic",
+          "gesperrt": false
+        },
+        {
+          "wert": "Edem Sleimani",
+          "text": "Edem Sleimani",
+          "gesperrt": false
+        },
+        {
+          "wert": "Edmond Ngano",
+          "text": "Edmond Ngano",
+          "gesperrt": false
+        },
+        {
+          "wert": "Elena Beispiel",
+          "text": "Elena Beispiel",
+          "gesperrt": false
+        },
+        {
+          "wert": "Emmanuel Brice Wafo Fotso",
+          "text": "Emmanuel Brice Wafo Fotso",
+          "gesperrt": false
+        },
+        {
+          "wert": "Emre Kaya",
+          "text": "Emre Kaya",
+          "gesperrt": false
+        },
+        {
+          "wert": "Engin Muhacir",
+          "text": "Engin Muhacir",
+          "gesperrt": false
+        },
+        {
+          "wert": "Epraim Okbai",
+          "text": "Epraim Okbai",
+          "gesperrt": false
+        },
+        {
+          "wert": "Evrey Vaneck Nya Mendjiadeu",
+          "text": "Evrey Vaneck Nya Mendjiadeu",
+          "gesperrt": false
+        },
+        {
+          "wert": "Fahad Ahmad",
+          "text": "Fahad Ahmad",
+          "gesperrt": false
+        },
+        {
+          "wert": "Fidan Berisha",
+          "text": "Fidan Berisha",
+          "gesperrt": false
+        },
+        {
+          "wert": "Flaubert Ngogang Patio",
+          "text": "Flaubert Ngogang Patio",
+          "gesperrt": false
+        },
+        {
+          "wert": "Franck-Victor Nami Tatchou",
+          "text": "Franck-Victor Nami Tatchou",
+          "gesperrt": false
+        },
+        {
+          "wert": "Garcia Lontsi",
+          "text": "Garcia Lontsi",
+          "gesperrt": false
+        },
+        {
+          "wert": "Gaspard Ngameleu",
+          "text": "Gaspard Ngameleu",
+          "gesperrt": false
+        },
+        {
+          "wert": "Georgios Karavasileiadis",
+          "text": "Georgios Karavasileiadis",
+          "gesperrt": false
+        },
+        {
+          "wert": "Gökhan Boybeyi",
+          "text": "Gökhan Boybeyi",
+          "gesperrt": false
+        },
+        {
+          "wert": "Hamza Kaddouri",
+          "text": "Hamza Kaddouri",
+          "gesperrt": false
+        },
+        {
+          "wert": "Hayreddin Öztürk Diyarbakis",
+          "text": "Hayreddin Öztürk Diyarbakis",
+          "gesperrt": false
+        },
+        {
+          "wert": "Hiruy Mehari",
+          "text": "Hiruy Mehari",
+          "gesperrt": false
+        },
+        {
+          "wert": "Hodr Khodr",
+          "text": "Hodr Khodr",
+          "gesperrt": false
+        },
+        {
+          "wert": "Honore Kaptchumen Nzoupet",
+          "text": "Honore Kaptchumen Nzoupet",
+          "gesperrt": false
+        },
+        {
+          "wert": "Ilias Pirzada",
+          "text": "Ilias Pirzada",
+          "gesperrt": false
+        },
+        {
+          "wert": "Ioana Dumitru",
+          "text": "Ioana Dumitru",
+          "gesperrt": false
+        },
+        {
+          "wert": "Ishaq Gran",
+          "text": "Ishaq Gran",
+          "gesperrt": false
+        },
+        {
+          "wert": "Jean Rodrigue Mongo",
+          "text": "Jean Rodrigue Mongo",
+          "gesperrt": false
+        },
+        {
+          "wert": "Jimmy Jevremovic",
+          "text": "Jimmy Jevremovic",
+          "gesperrt": false
+        },
+        {
+          "wert": "Job Franck Njanwouo Ndjampou",
+          "text": "Job Franck Njanwouo Ndjampou",
+          "gesperrt": false
+        },
+        {
+          "wert": "Jojo Marco Taguele Vougmo",
+          "text": "Jojo Marco Taguele Vougmo",
+          "gesperrt": false
+        },
+        {
+          "wert": "Jonas Weber",
+          "text": "Jonas Weber",
+          "gesperrt": false
+        },
+        {
+          "wert": "Jurij Gette",
+          "text": "Jurij Gette",
+          "gesperrt": false
+        },
+        {
+          "wert": "Kaan Yilmazer",
+          "text": "Kaan Yilmazer",
+          "gesperrt": false
+        },
+        {
+          "wert": "Kamal Soulimani",
+          "text": "Kamal Soulimani",
+          "gesperrt": false
+        },
+        {
+          "wert": "Kamil Nowak",
+          "text": "Kamil Nowak",
+          "gesperrt": false
+        },
+        {
+          "wert": "Léa Martin",
+          "text": "Léa Martin",
+          "gesperrt": false
+        },
+        {
+          "wert": "Lili Nidelle Diffo Eya´ane",
+          "text": "Lili Nidelle Diffo Eya´ane",
+          "gesperrt": false
+        },
+        {
+          "wert": "Lukas Brandt",
+          "text": "Lukas Brandt",
+          "gesperrt": false
+        },
+        {
+          "wert": "Lulzim Krasnici",
+          "text": "Lulzim Krasnici",
+          "gesperrt": false
+        },
+        {
+          "wert": "Lutrin Keitchoum Nzouabet",
+          "text": "Lutrin Keitchoum Nzouabet",
+          "gesperrt": false
+        },
+        {
+          "wert": "Maarouf Sali",
+          "text": "Maarouf Sali",
+          "gesperrt": false
+        },
+        {
+          "wert": "Marc Aurel Tatchim Kamgne",
+          "text": "Marc Aurel Tatchim Kamgne",
+          "gesperrt": false
+        },
+        {
+          "wert": "Maslah Yusuf",
+          "text": "Maslah Yusuf",
+          "gesperrt": false
+        },
+        {
+          "wert": "Medard Keitchoum Nyanda",
+          "text": "Medard Keitchoum Nyanda",
+          "gesperrt": false
+        },
+        {
+          "wert": "Mehmet Yıldız",
+          "text": "Mehmet Yıldız",
+          "gesperrt": false
+        },
+        {
+          "wert": "Melih Müfettisoglu",
+          "text": "Melih Müfettisoglu",
+          "gesperrt": false
+        },
+        {
+          "wert": "Mesut Akbas",
+          "text": "Mesut Akbas",
+          "gesperrt": false
+        },
+        {
+          "wert": "Mike Wilhelm",
+          "text": "Mike Wilhelm",
+          "gesperrt": false
+        },
+        {
+          "wert": "Mohamed El-Chafik",
+          "text": "Mohamed El-Chafik",
+          "gesperrt": false
+        },
+        {
+          "wert": "Mohamed Yusuf",
+          "text": "Mohamed Yusuf",
+          "gesperrt": false
+        },
+        {
+          "wert": "Mohammad Aitmad Ahmad Khan",
+          "text": "Mohammad Aitmad Ahmad Khan",
+          "gesperrt": false
+        },
+        {
+          "wert": "Mohammad Haqnwaz Khan",
+          "text": "Mohammad Haqnwaz Khan",
+          "gesperrt": false
+        },
+        {
+          "wert": "Moses Berket",
+          "text": "Moses Berket",
+          "gesperrt": false
+        },
+        {
+          "wert": "Mustafa Ahmed Zaki Al-Baroodi",
+          "text": "Mustafa Ahmed Zaki Al-Baroodi",
+          "gesperrt": false
+        },
+        {
+          "wert": "Nasri Mohamed Obsiye",
+          "text": "Nasri Mohamed Obsiye",
+          "gesperrt": false
+        },
+        {
+          "wert": "Nazarius Ndong Njuhu",
+          "text": "Nazarius Ndong Njuhu",
+          "gesperrt": false
+        },
+        {
+          "wert": "Nick Marvin Müller",
+          "text": "Nick Marvin Müller",
+          "gesperrt": false
+        },
+        {
+          "wert": "Nour Almahdi Mieri",
+          "text": "Nour Almahdi Mieri",
+          "gesperrt": false
+        },
+        {
+          "wert": "Oliver Grant",
+          "text": "Oliver Grant",
+          "gesperrt": false
+        },
+        {
+          "wert": "Patherson Yonkeu Tchuizou",
+          "text": "Patherson Yonkeu Tchuizou",
+          "gesperrt": false
+        },
+        {
+          "wert": "Patrick Simo Tamo",
+          "text": "Patrick Simo Tamo",
+          "gesperrt": false
+        },
+        {
+          "wert": "Piotr Zieliński",
+          "text": "Piotr Zieliński",
+          "gesperrt": false
+        },
+        {
+          "wert": "Reza Ansari",
+          "text": "Reza Ansari",
+          "gesperrt": false
+        },
+        {
+          "wert": "Rodrigue Marc Wandji Nkami",
+          "text": "Rodrigue Marc Wandji Nkami",
+          "gesperrt": false
+        },
+        {
+          "wert": "Roman Sayeedi",
+          "text": "Roman Sayeedi",
+          "gesperrt": false
+        },
+        {
+          "wert": "Romuald Wilfrid Nya",
+          "text": "Romuald Wilfrid Nya",
+          "gesperrt": false
+        },
+        {
+          "wert": "Rudolf Danton Sihombing",
+          "text": "Rudolf Danton Sihombing",
+          "gesperrt": false
+        },
+        {
+          "wert": "Saad Mohammed",
+          "text": "Saad Mohammed",
+          "gesperrt": false
+        },
+        {
+          "wert": "Said Al Shehab",
+          "text": "Said Al Shehab",
+          "gesperrt": false
+        },
+        {
+          "wert": "Saif Mohamed",
+          "text": "Saif Mohamed",
+          "gesperrt": false
+        },
+        {
+          "wert": "Salim Hamdaoui",
+          "text": "Salim Hamdaoui",
+          "gesperrt": false
+        },
+        {
+          "wert": "Sarah Collins",
+          "text": "Sarah Collins",
+          "gesperrt": false
+        },
+        {
+          "wert": "Saron afewerki",
+          "text": "Saron afewerki",
+          "gesperrt": false
+        },
+        {
+          "wert": "Simon Ngosso Ntoumba",
+          "text": "Simon Ngosso Ntoumba",
+          "gesperrt": false
+        },
+        {
+          "wert": "Soufian Benali",
+          "text": "Soufian Benali",
+          "gesperrt": false
+        },
+        {
+          "wert": "Stefan Huber",
+          "text": "Stefan Huber",
+          "gesperrt": false
+        },
+        {
+          "wert": "Thierry Kaka Yaffo",
+          "text": "Thierry Kaka Yaffo",
+          "gesperrt": false
+        },
+        {
+          "wert": "Tobias Reim",
+          "text": "Tobias Reim",
+          "gesperrt": false
+        },
+        {
+          "wert": "Tobie Franck Manga Ndi",
+          "text": "Tobie Franck Manga Ndi",
+          "gesperrt": false
+        },
+        {
+          "wert": "Tugce Krasnici",
+          "text": "Tugce Krasnici",
+          "gesperrt": false
+        },
+        {
+          "wert": "U310 Person A",
+          "text": "U310 Person A",
+          "gesperrt": false
+        },
+        {
+          "wert": "U310 Person B",
+          "text": "U310 Person B",
+          "gesperrt": false
+        },
+        {
+          "wert": "Ulrich Dumez Temgoua Koudjou",
+          "text": "Ulrich Dumez Temgoua Koudjou",
+          "gesperrt": false
+        },
+        {
+          "wert": "Umut Vedat Avsar",
+          "text": "Umut Vedat Avsar",
+          "gesperrt": false
+        },
+        {
+          "wert": "Valery Ngankam",
+          "text": "Valery Ngankam",
+          "gesperrt": false
+        },
+        {
+          "wert": "Yannick Fongang Ngomo",
+          "text": "Yannick Fongang Ngomo",
+          "gesperrt": false
+        },
+        {
+          "wert": "Yasar Yaman",
+          "text": "Yasar Yaman",
+          "gesperrt": false
+        },
+        {
+          "wert": "Yasser Bervary",
+          "text": "Yasser Bervary",
+          "gesperrt": false
+        },
+        {
+          "wert": "Yvan Teddy Noumsi Kamgne",
+          "text": "Yvan Teddy Noumsi Kamgne",
+          "gesperrt": false
+        },
+        {
+          "wert": "Yves Fabrice Ngassom Tchokouassi",
+          "text": "Yves Fabrice Ngassom Tchokouassi",
+          "gesperrt": false
+        },
+        {
+          "wert": "Yves Mendoza Nganwoua Nanwa",
+          "text": "Yves Mendoza Nganwoua Nanwa",
+          "gesperrt": false
+        }
+      ]
+    },
+    "pro_mensch": [
+      {
+        "name": "Alice Muster",
+        "gelesen": true,
+        "sekunden": 0,
+        "fertig": true,
+        "azk_panel_da": true,
+        "buchen_knopf_da": true,
+        "buchen_knopf_gesperrt": true,
+        "felder": {
+          "stunden": true,
+          "grund": true
+        },
+        "korrektur_zeilen": [
+          {
+            "datum": "Sollstunden (Vertrag)",
+            "stunden": "—",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          },
+          {
+            "datum": "Iststunden",
+            "stunden": "0",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          },
+          {
+            "datum": "Überschreitung",
+            "stunden": "—",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          },
+          {
+            "datum": "AZK Vormonat",
+            "stunden": "0",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          },
+          {
+            "datum": "AZK Aufbau (−)",
+            "stunden": "—",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          },
+          {
+            "datum": "AZK Abbau (+)",
+            "stunden": "—",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          },
+          {
+            "datum": "AZK NEU",
+            "stunden": "0",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          }
+        ]
+      },
+      {
+        "name": "Benoit Muster",
+        "gelesen": true,
+        "sekunden": 0,
+        "fertig": true,
+        "azk_panel_da": true,
+        "buchen_knopf_da": true,
+        "buchen_knopf_gesperrt": true,
+        "felder": {
+          "stunden": true,
+          "grund": true
+        },
+        "korrektur_zeilen": [
+          {
+            "datum": "Sollstunden (Vertrag)",
+            "stunden": "—",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          },
+          {
+            "datum": "Iststunden",
+            "stunden": "0",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          },
+          {
+            "datum": "Überschreitung",
+            "stunden": "—",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          },
+          {
+            "datum": "AZK Vormonat",
+            "stunden": "0",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          },
+          {
+            "datum": "AZK Aufbau (−)",
+            "stunden": "—",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          },
+          {
+            "datum": "AZK Abbau (+)",
+            "stunden": "—",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          },
+          {
+            "datum": "AZK NEU",
+            "stunden": "0",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          }
+        ]
+      },
+      {
+        "name": "Cem Muster",
+        "gelesen": true,
+        "sekunden": 0,
+        "fertig": true,
+        "azk_panel_da": true,
+        "buchen_knopf_da": true,
+        "buchen_knopf_gesperrt": true,
+        "felder": {
+          "stunden": true,
+          "grund": true
+        },
+        "korrektur_zeilen": [
+          {
+            "datum": "Sollstunden (Vertrag)",
+            "stunden": "—",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          },
+          {
+            "datum": "Iststunden",
+            "stunden": "0",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          },
+          {
+            "datum": "Überschreitung",
+            "stunden": "—",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          },
+          {
+            "datum": "AZK Vormonat",
+            "stunden": "0",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          },
+          {
+            "datum": "AZK Aufbau (−)",
+            "stunden": "—",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          },
+          {
+            "datum": "AZK Abbau (+)",
+            "stunden": "—",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          },
+          {
+            "datum": "AZK NEU",
+            "stunden": "0",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          }
+        ]
+      },
+      {
+        "name": "Daria Muster",
+        "gelesen": true,
+        "sekunden": 0,
+        "fertig": true,
+        "azk_panel_da": true,
+        "buchen_knopf_da": true,
+        "buchen_knopf_gesperrt": true,
+        "felder": {
+          "stunden": true,
+          "grund": true
+        },
+        "korrektur_zeilen": [
+          {
+            "datum": "Sollstunden (Vertrag)",
+            "stunden": "—",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          },
+          {
+            "datum": "Iststunden",
+            "stunden": "0",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          },
+          {
+            "datum": "Überschreitung",
+            "stunden": "—",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          },
+          {
+            "datum": "AZK Vormonat",
+            "stunden": "0",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          },
+          {
+            "datum": "AZK Aufbau (−)",
+            "stunden": "—",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          },
+          {
+            "datum": "AZK Abbau (+)",
+            "stunden": "—",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          },
+          {
+            "datum": "AZK NEU",
+            "stunden": "0",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          }
+        ]
+      },
+      {
+        "name": "Elena Beispiel",
+        "gelesen": true,
+        "sekunden": 0,
+        "fertig": true,
+        "azk_panel_da": true,
+        "buchen_knopf_da": true,
+        "buchen_knopf_gesperrt": true,
+        "felder": {
+          "stunden": true,
+          "grund": true
+        },
+        "korrektur_zeilen": [
+          {
+            "datum": "Sollstunden (Vertrag)",
+            "stunden": "—",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          },
+          {
+            "datum": "Iststunden",
+            "stunden": "0",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          },
+          {
+            "datum": "Überschreitung",
+            "stunden": "—",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          },
+          {
+            "datum": "AZK Vormonat",
+            "stunden": "0",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          },
+          {
+            "datum": "AZK Aufbau (−)",
+            "stunden": "—",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          },
+          {
+            "datum": "AZK Abbau (+)",
+            "stunden": "—",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          },
+          {
+            "datum": "AZK NEU",
+            "stunden": "0",
+            "grund": "",
+            "autor": "",
+            "status": "",
+            "ruecknahme_knopf": false
+          }
+        ]
+      }
+    ],
+    "spiel_leute_angeboten": [
+      "Alice Muster",
+      "Benoit Muster",
+      "Cem Muster",
+      "Daria Muster",
+      "Elena Beispiel"
+    ],
+    "monate_wahl_roh": {
+      "ok": true,
+      "optionen": [
+        {
+          "wert": "",
+          "text": "— Mitarbeiter wählen —",
+          "gesperrt": false
+        },
+        {
+          "wert": "Abdel Rahman Karche",
+          "text": "Abdel Rahman Karche",
+          "gesperrt": false
+        },
+        {
+          "wert": "Abdulkader Alhoumadi",
+          "text": "Abdulkader Alhoumadi",
+          "gesperrt": false
+        },
+        {
+          "wert": "Abel Zéphyrin Moffo",
+          "text": "Abel Zéphyrin Moffo",
+          "gesperrt": false
+        },
+        {
+          "wert": "Achile Colins Feunou Fotsing",
+          "text": "Achile Colins Feunou Fotsing",
+          "gesperrt": false
+        },
+        {
+          "wert": "Ahmed Mohamoud Abdullahi",
+          "text": "Ahmed Mohamoud Abdullahi",
+          "gesperrt": false
+        },
+        {
+          "wert": "Alain Pierre Nguemnang",
+          "text": "Alain Pierre Nguemnang",
+          "gesperrt": false
+        },
+        {
+          "wert": "Alex Bolzano Nguefack",
+          "text": "Alex Bolzano Nguefack",
+          "gesperrt": false
+        },
+        {
+          "wert": "Alice Muster",
+          "text": "Alice Muster",
+          "gesperrt": false
+        },
+        {
+          "wert": "Alparslan Kolbasar",
+          "text": "Alparslan Kolbasar",
+          "gesperrt": false
+        },
+        {
+          "wert": "Amer Bervary",
+          "text": "Amer Bervary",
+          "gesperrt": false
+        },
+        {
+          "wert": "Amir Reza Hashemi",
+          "text": "Amir Reza Hashemi",
+          "gesperrt": false
+        },
+        {
+          "wert": "Andrei Popescu",
+          "text": "Andrei Popescu",
+          "gesperrt": false
+        },
+        {
+          "wert": "Annie Flore Begue Kouam",
+          "text": "Annie Flore Begue Kouam",
+          "gesperrt": false
+        },
+        {
+          "wert": "Antoine Tchatchueng Kamdem",
+          "text": "Antoine Tchatchueng Kamdem",
+          "gesperrt": false
+        },
+        {
+          "wert": "Artem Zuentin",
+          "text": "Artem Zuentin",
+          "gesperrt": false
+        },
+        {
+          "wert": "Azem Alija",
+          "text": "Azem Alija",
+          "gesperrt": false
+        },
+        {
+          "wert": "Aziz Daoudi",
+          "text": "Aziz Daoudi",
+          "gesperrt": false
+        },
+        {
+          "wert": "Bashar Alsaleh",
+          "text": "Bashar Alsaleh",
+          "gesperrt": false
+        },
+        {
+          "wert": "BE-Probe Verwaltung",
+          "text": "BE-Probe Verwaltung",
+          "gesperrt": false
+        },
+        {
+          "wert": "Behzad Khairi",
+          "text": "Behzad Khairi",
+          "gesperrt": false
+        },
+        {
+          "wert": "Benoit Muster",
+          "text": "Benoit Muster",
+          "gesperrt": false
+        },
+        {
+          "wert": "Bertan Bogazkaya",
+          "text": "Bertan Bogazkaya",
+          "gesperrt": false
+        },
+        {
+          "wert": "Besjan Berisha",
+          "text": "Besjan Berisha",
+          "gesperrt": false
+        },
+        {
+          "wert": "Brice Tchouami Yaho",
+          "text": "Brice Tchouami Yaho",
+          "gesperrt": false
+        },
+        {
+          "wert": "Burak Şahin",
+          "text": "Burak Şahin",
+          "gesperrt": false
+        },
+        {
+          "wert": "Callicles Merlo Nietcho",
+          "text": "Callicles Merlo Nietcho",
+          "gesperrt": false
+        },
+        {
+          "wert": "Camille Perrin",
+          "text": "Camille Perrin",
+          "gesperrt": false
+        },
+        {
+          "wert": "Cem Muster",
+          "text": "Cem Muster",
+          "gesperrt": false
+        },
+        {
+          "wert": "Christian Nwanchan Tekoh",
+          "text": "Christian Nwanchan Tekoh",
+          "gesperrt": false
+        },
+        {
+          "wert": "Cyrille Dubois Nono Nankap",
+          "text": "Cyrille Dubois Nono Nankap",
+          "gesperrt": false
+        },
+        {
+          "wert": "Daniel Derr",
+          "text": "Daniel Derr",
+          "gesperrt": false
+        },
+        {
+          "wert": "Daria Muster",
+          "text": "Daria Muster",
+          "gesperrt": false
+        },
+        {
+          "wert": "Darious Fonkou Tchoulla",
+          "text": "Darious Fonkou Tchoulla",
+          "gesperrt": false
+        },
+        {
+          "wert": "Deniz Kevin Bubrowski",
+          "text": "Deniz Kevin Bubrowski",
+          "gesperrt": false
+        },
+        {
+          "wert": "Dimitri Prado Deumeni Koungoue",
+          "text": "Dimitri Prado Deumeni Koungoue",
+          "gesperrt": false
+        },
+        {
+          "wert": "Dino Islamovic",
+          "text": "Dino Islamovic",
+          "gesperrt": false
+        },
+        {
+          "wert": "Edem Sleimani",
+          "text": "Edem Sleimani",
+          "gesperrt": false
+        },
+        {
+          "wert": "Edmond Ngano",
+          "text": "Edmond Ngano",
+          "gesperrt": false
+        },
+        {
+          "wert": "Elena Beispiel",
+          "text": "Elena Beispiel✓",
+          "gesperrt": false
+        },
+        {
+          "wert": "Emmanuel Brice Wafo Fotso",
+          "text": "Emmanuel Brice Wafo Fotso",
+          "gesperrt": false
+        },
+        {
+          "wert": "Emre Kaya",
+          "text": "Emre Kaya",
+          "gesperrt": false
+        },
+        {
+          "wert": "Engin Muhacir",
+          "text": "Engin Muhacir",
+          "gesperrt": false
+        },
+        {
+          "wert": "Epraim Okbai",
+          "text": "Epraim Okbai",
+          "gesperrt": false
+        },
+        {
+          "wert": "Evrey Vaneck Nya Mendjiadeu",
+          "text": "Evrey Vaneck Nya Mendjiadeu",
+          "gesperrt": false
+        },
+        {
+          "wert": "Fahad Ahmad",
+          "text": "Fahad Ahmad",
+          "gesperrt": false
+        },
+        {
+          "wert": "Fidan Berisha",
+          "text": "Fidan Berisha",
+          "gesperrt": false
+        },
+        {
+          "wert": "Flaubert Ngogang Patio",
+          "text": "Flaubert Ngogang Patio",
+          "gesperrt": false
+        },
+        {
+          "wert": "Franck-Victor Nami Tatchou",
+          "text": "Franck-Victor Nami Tatchou",
+          "gesperrt": false
+        },
+        {
+          "wert": "Garcia Lontsi",
+          "text": "Garcia Lontsi",
+          "gesperrt": false
+        },
+        {
+          "wert": "Gaspard Ngameleu",
+          "text": "Gaspard Ngameleu",
+          "gesperrt": false
+        },
+        {
+          "wert": "Georgios Karavasileiadis",
+          "text": "Georgios Karavasileiadis",
+          "gesperrt": false
+        },
+        {
+          "wert": "Gökhan Boybeyi",
+          "text": "Gökhan Boybeyi",
+          "gesperrt": false
+        },
+        {
+          "wert": "Hamza Kaddouri",
+          "text": "Hamza Kaddouri",
+          "gesperrt": false
+        },
+        {
+          "wert": "Hayreddin Öztürk Diyarbakis",
+          "text": "Hayreddin Öztürk Diyarbakis",
+          "gesperrt": false
+        },
+        {
+          "wert": "Hiruy Mehari",
+          "text": "Hiruy Mehari",
+          "gesperrt": false
+        },
+        {
+          "wert": "Hodr Khodr",
+          "text": "Hodr Khodr",
+          "gesperrt": false
+        },
+        {
+          "wert": "Honore Kaptchumen Nzoupet",
+          "text": "Honore Kaptchumen Nzoupet",
+          "gesperrt": false
+        },
+        {
+          "wert": "Ilias Pirzada",
+          "text": "Ilias Pirzada",
+          "gesperrt": false
+        },
+        {
+          "wert": "Ioana Dumitru",
+          "text": "Ioana Dumitru",
+          "gesperrt": false
+        },
+        {
+          "wert": "Ishaq Gran",
+          "text": "Ishaq Gran",
+          "gesperrt": false
+        },
+        {
+          "wert": "Jean Rodrigue Mongo",
+          "text": "Jean Rodrigue Mongo",
+          "gesperrt": false
+        },
+        {
+          "wert": "Jimmy Jevremovic",
+          "text": "Jimmy Jevremovic",
+          "gesperrt": false
+        },
+        {
+          "wert": "Job Franck Njanwouo Ndjampou",
+          "text": "Job Franck Njanwouo Ndjampou",
+          "gesperrt": false
+        },
+        {
+          "wert": "Jojo Marco Taguele Vougmo",
+          "text": "Jojo Marco Taguele Vougmo",
+          "gesperrt": false
+        },
+        {
+          "wert": "Jonas Weber",
+          "text": "Jonas Weber",
+          "gesperrt": false
+        },
+        {
+          "wert": "Jurij Gette",
+          "text": "Jurij Gette",
+          "gesperrt": false
+        },
+        {
+          "wert": "Kaan Yilmazer",
+          "text": "Kaan Yilmazer",
+          "gesperrt": false
+        },
+        {
+          "wert": "Kamal Soulimani",
+          "text": "Kamal Soulimani",
+          "gesperrt": false
+        },
+        {
+          "wert": "Kamil Nowak",
+          "text": "Kamil Nowak",
+          "gesperrt": false
+        },
+        {
+          "wert": "Léa Martin",
+          "text": "Léa Martin",
+          "gesperrt": false
+        },
+        {
+          "wert": "Lili Nidelle Diffo Eya´ane",
+          "text": "Lili Nidelle Diffo Eya´ane",
+          "gesperrt": false
+        },
+        {
+          "wert": "Lukas Brandt",
+          "text": "Lukas Brandt",
+          "gesperrt": false
+        },
+        {
+          "wert": "Lulzim Krasnici",
+          "text": "Lulzim Krasnici",
+          "gesperrt": false
+        },
+        {
+          "wert": "Lutrin Keitchoum Nzouabet",
+          "text": "Lutrin Keitchoum Nzouabet",
+          "gesperrt": false
+        },
+        {
+          "wert": "Maarouf Sali",
+          "text": "Maarouf Sali",
+          "gesperrt": false
+        },
+        {
+          "wert": "Marc Aurel Tatchim Kamgne",
+          "text": "Marc Aurel Tatchim Kamgne",
+          "gesperrt": false
+        },
+        {
+          "wert": "Maslah Yusuf",
+          "text": "Maslah Yusuf",
+          "gesperrt": false
+        },
+        {
+          "wert": "Medard Keitchoum Nyanda",
+          "text": "Medard Keitchoum Nyanda",
+          "gesperrt": false
+        },
+        {
+          "wert": "Mehmet Yıldız",
+          "text": "Mehmet Yıldız",
+          "gesperrt": false
+        },
+        {
+          "wert": "Melih Müfettisoglu",
+          "text": "Melih Müfettisoglu",
+          "gesperrt": false
+        },
+        {
+          "wert": "Mesut Akbas",
+          "text": "Mesut Akbas",
+          "gesperrt": false
+        },
+        {
+          "wert": "Mike Wilhelm",
+          "text": "Mike Wilhelm",
+          "gesperrt": false
+        },
+        {
+          "wert": "Mohamed El-Chafik",
+          "text": "Mohamed El-Chafik",
+          "gesperrt": false
+        },
+        {
+          "wert": "Mohamed Yusuf",
+          "text": "Mohamed Yusuf",
+          "gesperrt": false
+        },
+        {
+          "wert": "Mohammad Aitmad Ahmad Khan",
+          "text": "Mohammad Aitmad Ahmad Khan",
+          "gesperrt": false
+        },
+        {
+          "wert": "Mohammad Haqnwaz Khan",
+          "text": "Mohammad Haqnwaz Khan",
+          "gesperrt": false
+        },
+        {
+          "wert": "Moses Berket",
+          "text": "Moses Berket",
+          "gesperrt": false
+        },
+        {
+          "wert": "Mustafa Ahmed Zaki Al-Baroodi",
+          "text": "Mustafa Ahmed Zaki Al-Baroodi",
+          "gesperrt": false
+        },
+        {
+          "wert": "Nasri Mohamed Obsiye",
+          "text": "Nasri Mohamed Obsiye",
+          "gesperrt": false
+        },
+        {
+          "wert": "Nazarius Ndong Njuhu",
+          "text": "Nazarius Ndong Njuhu",
+          "gesperrt": false
+        },
+        {
+          "wert": "Nick Marvin Müller",
+          "text": "Nick Marvin Müller",
+          "gesperrt": false
+        },
+        {
+          "wert": "Nour Almahdi Mieri",
+          "text": "Nour Almahdi Mieri",
+          "gesperrt": false
+        },
+        {
+          "wert": "Oliver Grant",
+          "text": "Oliver Grant",
+          "gesperrt": false
+        },
+        {
+          "wert": "Patherson Yonkeu Tchuizou",
+          "text": "Patherson Yonkeu Tchuizou",
+          "gesperrt": false
+        },
+        {
+          "wert": "Patrick Simo Tamo",
+          "text": "Patrick Simo Tamo",
+          "gesperrt": false
+        },
+        {
+          "wert": "Piotr Zieliński",
+          "text": "Piotr Zieliński",
+          "gesperrt": false
+        },
+        {
+          "wert": "Reza Ansari",
+          "text": "Reza Ansari",
+          "gesperrt": false
+        },
+        {
+          "wert": "Rodrigue Marc Wandji Nkami",
+          "text": "Rodrigue Marc Wandji Nkami",
+          "gesperrt": false
+        },
+        {
+          "wert": "Roman Sayeedi",
+          "text": "Roman Sayeedi",
+          "gesperrt": false
+        },
+        {
+          "wert": "Romuald Wilfrid Nya",
+          "text": "Romuald Wilfrid Nya",
+          "gesperrt": false
+        },
+        {
+          "wert": "Rudolf Danton Sihombing",
+          "text": "Rudolf Danton Sihombing",
+          "gesperrt": false
+        },
+        {
+          "wert": "Saad Mohammed",
+          "text": "Saad Mohammed",
+          "gesperrt": false
+        },
+        {
+          "wert": "Said Al Shehab",
+          "text": "Said Al Shehab",
+          "gesperrt": false
+        },
+        {
+          "wert": "Saif Mohamed",
+          "text": "Saif Mohamed",
+          "gesperrt": false
+        },
+        {
+          "wert": "Salim Hamdaoui",
+          "text": "Salim Hamdaoui",
+          "gesperrt": false
+        },
+        {
+          "wert": "Sarah Collins",
+          "text": "Sarah Collins",
+          "gesperrt": false
+        },
+        {
+          "wert": "Saron afewerki",
+          "text": "Saron afewerki",
+          "gesperrt": false
+        },
+        {
+          "wert": "Simon Ngosso Ntoumba",
+          "text": "Simon Ngosso Ntoumba",
+          "gesperrt": false
+        },
+        {
+          "wert": "Soufian Benali",
+          "text": "Soufian Benali",
+          "gesperrt": false
+        },
+        {
+          "wert": "Stefan Huber",
+          "text": "Stefan Huber",
+          "gesperrt": false
+        },
+        {
+          "wert": "Thierry Kaka Yaffo",
+          "text": "Thierry Kaka Yaffo",
+          "gesperrt": false
+        },
+        {
+          "wert": "Tobias Reim",
+          "text": "Tobias Reim",
+          "gesperrt": false
+        },
+        {
+          "wert": "Tobie Franck Manga Ndi",
+          "text": "Tobie Franck Manga Ndi",
+          "gesperrt": false
+        },
+        {
+          "wert": "Tugce Krasnici",
+          "text": "Tugce Krasnici",
+          "gesperrt": false
+        },
+        {
+          "wert": "U310 Person A",
+          "text": "U310 Person A",
+          "gesperrt": false
+        },
+        {
+          "wert": "U310 Person B",
+          "text": "U310 Person B",
+          "gesperrt": false
+        },
+        {
+          "wert": "Ulrich Dumez Temgoua Koudjou",
+          "text": "Ulrich Dumez Temgoua Koudjou",
+          "gesperrt": false
+        },
+        {
+          "wert": "Umut Vedat Avsar",
+          "text": "Umut Vedat Avsar",
+          "gesperrt": false
+        },
+        {
+          "wert": "Valery Ngankam",
+          "text": "Valery Ngankam",
+          "gesperrt": false
+        },
+        {
+          "wert": "Yannick Fongang Ngomo",
+          "text": "Yannick Fongang Ngomo",
+          "gesperrt": false
+        },
+        {
+          "wert": "Yasar Yaman",
+          "text": "Yasar Yaman",
+          "gesperrt": false
+        },
+        {
+          "wert": "Yasser Bervary",
+          "text": "Yasser Bervary",
+          "gesperrt": false
+        },
+        {
+          "wert": "Yvan Teddy Noumsi Kamgne",
+          "text": "Yvan Teddy Noumsi Kamgne",
+          "gesperrt": false
+        },
+        {
+          "wert": "Yves Fabrice Ngassom Tchokouassi",
+          "text": "Yves Fabrice Ngassom Tchokouassi",
+          "gesperrt": false
+        },
+        {
+          "wert": "Yves Mendoza Nganwoua Nanwa",
+          "text": "Yves Mendoza Nganwoua Nanwa",
+          "gesperrt": false
+        }
+      ]
+    }
+  },
+  "lohnmonat": {
+    "seg_knoepfe": [
+      "Alle Mitarbeiter",
+      "Mitarbeiter-Verlauf",
+      "Zuschläge & Feiertage",
+      "🕐 Zeiterfassung"
+    ],
+    "pro_mensch": [
+      {
+        "name": "Alice Muster",
+        "gelesen": true,
+        "sekunden": 0,
+        "fertig": true,
+        "ab": "2026-10-22",
+        "knoepfe": 0,
+        "zeilen_im_detail": 1,
+        "zeilen": []
+      },
+      {
+        "name": "Benoit Muster",
+        "gelesen": true,
+        "sekunden": 0,
+        "fertig": true,
+        "ab": "2026-10-22",
+        "knoepfe": 0,
+        "zeilen_im_detail": 2,
+        "zeilen": []
+      },
+      {
+        "name": "Cem Muster",
+        "gelesen": true,
+        "sekunden": 0,
+        "fertig": true,
+        "ab": "2026-10-22",
+        "knoepfe": 0,
+        "zeilen_im_detail": 2,
+        "zeilen": []
+      },
+      {
+        "name": "Daria Muster",
+        "gelesen": true,
+        "sekunden": 0,
+        "fertig": true,
+        "ab": "2026-10-22",
+        "knoepfe": 0,
+        "zeilen_im_detail": 3,
+        "zeilen": []
+      },
+      {
+        "name": "Elena Beispiel",
+        "gelesen": false,
+        "sekunden": 60.5,
+        "fertig": false,
+        "ab": "2026-10-22",
+        "knoepfe": 0,
+        "zeilen_im_detail": 0,
+        "zeilen": []
+      }
+    ],
+    "leute_wahl": {
+      "ok": true,
+      "optionen": [
+        {
+          "wert": "Abdel Rahman Karche",
+          "text": "Abdel Rahman Karche✓",
+          "gesperrt": false
+        },
+        {
+          "wert": "Abdulkader Alhoumadi",
+          "text": "Abdulkader Alhoumadi",
+          "gesperrt": false
+        },
+        {
+          "wert": "Abel Zéphyrin Moffo",
+          "text": "Abel Zéphyrin Moffo",
+          "gesperrt": false
+        },
+        {
+          "wert": "Achile Colins Feunou Fotsing",
+          "text": "Achile Colins Feunou Fotsing",
+          "gesperrt": false
+        },
+        {
+          "wert": "Ahmed Mohamoud Abdullahi",
+          "text": "Ahmed Mohamoud Abdullahi",
+          "gesperrt": false
+        },
+        {
+          "wert": "Alain Pierre Nguemnang",
+          "text": "Alain Pierre Nguemnang",
+          "gesperrt": false
+        },
+        {
+          "wert": "Alex Bolzano Nguefack",
+          "text": "Alex Bolzano Nguefack",
+          "gesperrt": false
+        },
+        {
+          "wert": "Alice Muster",
+          "text": "Alice Muster",
+          "gesperrt": false
+        },
+        {
+          "wert": "Alparslan Kolbasar",
+          "text": "Alparslan Kolbasar",
+          "gesperrt": false
+        },
+        {
+          "wert": "Amer Bervary",
+          "text": "Amer Bervary",
+          "gesperrt": false
+        },
+        {
+          "wert": "Amir Reza Hashemi",
+          "text": "Amir Reza Hashemi",
+          "gesperrt": false
+        },
+        {
+          "wert": "Andrei Popescu",
+          "text": "Andrei Popescu",
+          "gesperrt": false
+        },
+        {
+          "wert": "Annie Flore Begue Kouam",
+          "text": "Annie Flore Begue Kouam",
+          "gesperrt": false
+        },
+        {
+          "wert": "Antoine Tchatchueng Kamdem",
+          "text": "Antoine Tchatchueng Kamdem",
+          "gesperrt": false
+        },
+        {
+          "wert": "Artem Zuentin",
+          "text": "Artem Zuentin",
+          "gesperrt": false
+        },
+        {
+          "wert": "Azem Alija",
+          "text": "Azem Alija",
+          "gesperrt": false
+        },
+        {
+          "wert": "Aziz Daoudi",
+          "text": "Aziz Daoudi",
+          "gesperrt": false
+        },
+        {
+          "wert": "Bashar Alsaleh",
+          "text": "Bashar Alsaleh",
+          "gesperrt": false
+        },
+        {
+          "wert": "BE-Probe Verwaltung",
+          "text": "BE-Probe Verwaltung",
+          "gesperrt": false
+        },
+        {
+          "wert": "Behzad Khairi",
+          "text": "Behzad Khairi",
+          "gesperrt": false
+        },
+        {
+          "wert": "Benoit Muster",
+          "text": "Benoit Muster",
+          "gesperrt": false
+        },
+        {
+          "wert": "Bertan Bogazkaya",
+          "text": "Bertan Bogazkaya",
+          "gesperrt": false
+        },
+        {
+          "wert": "Besjan Berisha",
+          "text": "Besjan Berisha",
+          "gesperrt": false
+        },
+        {
+          "wert": "Brice Tchouami Yaho",
+          "text": "Brice Tchouami Yaho",
+          "gesperrt": false
+        },
+        {
+          "wert": "Burak Şahin",
+          "text": "Burak Şahin",
+          "gesperrt": false
+        },
+        {
+          "wert": "Callicles Merlo Nietcho",
+          "text": "Callicles Merlo Nietcho",
+          "gesperrt": false
+        },
+        {
+          "wert": "Camille Perrin",
+          "text": "Camille Perrin",
+          "gesperrt": false
+        },
+        {
+          "wert": "Cem Muster",
+          "text": "Cem Muster",
+          "gesperrt": false
+        },
+        {
+          "wert": "Christian Nwanchan Tekoh",
+          "text": "Christian Nwanchan Tekoh",
+          "gesperrt": false
+        },
+        {
+          "wert": "Cyrille Dubois Nono Nankap",
+          "text": "Cyrille Dubois Nono Nankap",
+          "gesperrt": false
+        },
+        {
+          "wert": "Daniel Derr",
+          "text": "Daniel Derr",
+          "gesperrt": false
+        },
+        {
+          "wert": "Daria Muster",
+          "text": "Daria Muster",
+          "gesperrt": false
+        },
+        {
+          "wert": "Darious Fonkou Tchoulla",
+          "text": "Darious Fonkou Tchoulla",
+          "gesperrt": false
+        },
+        {
+          "wert": "Deniz Kevin Bubrowski",
+          "text": "Deniz Kevin Bubrowski",
+          "gesperrt": false
+        },
+        {
+          "wert": "Dimitri Prado Deumeni Koungoue",
+          "text": "Dimitri Prado Deumeni Koungoue",
+          "gesperrt": false
+        },
+        {
+          "wert": "Dino Islamovic",
+          "text": "Dino Islamovic",
+          "gesperrt": false
+        },
+        {
+          "wert": "Edem Sleimani",
+          "text": "Edem Sleimani",
+          "gesperrt": false
+        },
+        {
+          "wert": "Edmond Ngano",
+          "text": "Edmond Ngano",
+          "gesperrt": false
+        },
+        {
+          "wert": "Elena Beispiel",
+          "text": "Elena Beispiel",
+          "gesperrt": false
+        },
+        {
+          "wert": "Emmanuel Brice Wafo Fotso",
+          "text": "Emmanuel Brice Wafo Fotso",
+          "gesperrt": false
+        },
+        {
+          "wert": "Emre Kaya",
+          "text": "Emre Kaya",
+          "gesperrt": false
+        },
+        {
+          "wert": "Engin Muhacir",
+          "text": "Engin Muhacir",
+          "gesperrt": false
+        },
+        {
+          "wert": "Epraim Okbai",
+          "text": "Epraim Okbai",
+          "gesperrt": false
+        },
+        {
+          "wert": "Evrey Vaneck Nya Mendjiadeu",
+          "text": "Evrey Vaneck Nya Mendjiadeu",
+          "gesperrt": false
+        },
+        {
+          "wert": "Fahad Ahmad",
+          "text": "Fahad Ahmad",
+          "gesperrt": false
+        },
+        {
+          "wert": "Fidan Berisha",
+          "text": "Fidan Berisha",
+          "gesperrt": false
+        },
+        {
+          "wert": "Flaubert Ngogang Patio",
+          "text": "Flaubert Ngogang Patio",
+          "gesperrt": false
+        },
+        {
+          "wert": "Franck-Victor Nami Tatchou",
+          "text": "Franck-Victor Nami Tatchou",
+          "gesperrt": false
+        },
+        {
+          "wert": "Garcia Lontsi",
+          "text": "Garcia Lontsi",
+          "gesperrt": false
+        },
+        {
+          "wert": "Gaspard Ngameleu",
+          "text": "Gaspard Ngameleu",
+          "gesperrt": false
+        },
+        {
+          "wert": "Georgios Karavasileiadis",
+          "text": "Georgios Karavasileiadis",
+          "gesperrt": false
+        },
+        {
+          "wert": "Gökhan Boybeyi",
+          "text": "Gökhan Boybeyi",
+          "gesperrt": false
+        },
+        {
+          "wert": "Hamza Kaddouri",
+          "text": "Hamza Kaddouri",
+          "gesperrt": false
+        },
+        {
+          "wert": "Hayreddin Öztürk Diyarbakis",
+          "text": "Hayreddin Öztürk Diyarbakis",
+          "gesperrt": false
+        },
+        {
+          "wert": "Hiruy Mehari",
+          "text": "Hiruy Mehari",
+          "gesperrt": false
+        },
+        {
+          "wert": "Hodr Khodr",
+          "text": "Hodr Khodr",
+          "gesperrt": false
+        },
+        {
+          "wert": "Honore Kaptchumen Nzoupet",
+          "text": "Honore Kaptchumen Nzoupet",
+          "gesperrt": false
+        },
+        {
+          "wert": "Ilias Pirzada",
+          "text": "Ilias Pirzada",
+          "gesperrt": false
+        },
+        {
+          "wert": "Ioana Dumitru",
+          "text": "Ioana Dumitru",
+          "gesperrt": false
+        },
+        {
+          "wert": "Ishaq Gran",
+          "text": "Ishaq Gran",
+          "gesperrt": false
+        },
+        {
+          "wert": "Jean Rodrigue Mongo",
+          "text": "Jean Rodrigue Mongo",
+          "gesperrt": false
+        },
+        {
+          "wert": "Jimmy Jevremovic",
+          "text": "Jimmy Jevremovic",
+          "gesperrt": false
+        },
+        {
+          "wert": "Job Franck Njanwouo Ndjampou",
+          "text": "Job Franck Njanwouo Ndjampou",
+          "gesperrt": false
+        },
+        {
+          "wert": "Jojo Marco Taguele Vougmo",
+          "text": "Jojo Marco Taguele Vougmo",
+          "gesperrt": false
+        },
+        {
+          "wert": "Jonas Weber",
+          "text": "Jonas Weber",
+          "gesperrt": false
+        },
+        {
+          "wert": "Jurij Gette",
+          "text": "Jurij Gette",
+          "gesperrt": false
+        },
+        {
+          "wert": "Kaan Yilmazer",
+          "text": "Kaan Yilmazer",
+          "gesperrt": false
+        },
+        {
+          "wert": "Kamal Soulimani",
+          "text": "Kamal Soulimani",
+          "gesperrt": false
+        },
+        {
+          "wert": "Kamil Nowak",
+          "text": "Kamil Nowak",
+          "gesperrt": false
+        },
+        {
+          "wert": "Léa Martin",
+          "text": "Léa Martin",
+          "gesperrt": false
+        },
+        {
+          "wert": "Lili Nidelle Diffo Eya´ane",
+          "text": "Lili Nidelle Diffo Eya´ane",
+          "gesperrt": false
+        },
+        {
+          "wert": "Lukas Brandt",
+          "text": "Lukas Brandt",
+          "gesperrt": false
+        },
+        {
+          "wert": "Lulzim Krasnici",
+          "text": "Lulzim Krasnici",
+          "gesperrt": false
+        },
+        {
+          "wert": "Lutrin Keitchoum Nzouabet",
+          "text": "Lutrin Keitchoum Nzouabet",
+          "gesperrt": false
+        },
+        {
+          "wert": "Maarouf Sali",
+          "text": "Maarouf Sali",
+          "gesperrt": false
+        },
+        {
+          "wert": "Marc Aurel Tatchim Kamgne",
+          "text": "Marc Aurel Tatchim Kamgne",
+          "gesperrt": false
+        },
+        {
+          "wert": "Maslah Yusuf",
+          "text": "Maslah Yusuf",
+          "gesperrt": false
+        },
+        {
+          "wert": "Medard Keitchoum Nyanda",
+          "text": "Medard Keitchoum Nyanda",
+          "gesperrt": false
+        },
+        {
+          "wert": "Mehmet Yıldız",
+          "text": "Mehmet Yıldız",
+          "gesperrt": false
+        },
+        {
+          "wert": "Melih Müfettisoglu",
+          "text": "Melih Müfettisoglu",
+          "gesperrt": false
+        },
+        {
+          "wert": "Mesut Akbas",
+          "text": "Mesut Akbas",
+          "gesperrt": false
+        },
+        {
+          "wert": "Mike Wilhelm",
+          "text": "Mike Wilhelm",
+          "gesperrt": false
+        },
+        {
+          "wert": "Mohamed El-Chafik",
+          "text": "Mohamed El-Chafik",
+          "gesperrt": false
+        },
+        {
+          "wert": "Mohamed Yusuf",
+          "text": "Mohamed Yusuf",
+          "gesperrt": false
+        },
+        {
+          "wert": "Mohammad Aitmad Ahmad Khan",
+          "text": "Mohammad Aitmad Ahmad Khan",
+          "gesperrt": false
+        },
+        {
+          "wert": "Mohammad Haqnwaz Khan",
+          "text": "Mohammad Haqnwaz Khan",
+          "gesperrt": false
+        },
+        {
+          "wert": "Moses Berket",
+          "text": "Moses Berket",
+          "gesperrt": false
+        },
+        {
+          "wert": "Mustafa Ahmed Zaki Al-Baroodi",
+          "text": "Mustafa Ahmed Zaki Al-Baroodi",
+          "gesperrt": false
+        },
+        {
+          "wert": "Nasri Mohamed Obsiye",
+          "text": "Nasri Mohamed Obsiye",
+          "gesperrt": false
+        },
+        {
+          "wert": "Nazarius Ndong Njuhu",
+          "text": "Nazarius Ndong Njuhu",
+          "gesperrt": false
+        },
+        {
+          "wert": "Nick Marvin Müller",
+          "text": "Nick Marvin Müller",
+          "gesperrt": false
+        },
+        {
+          "wert": "Nour Almahdi Mieri",
+          "text": "Nour Almahdi Mieri",
+          "gesperrt": false
+        },
+        {
+          "wert": "Oliver Grant",
+          "text": "Oliver Grant",
+          "gesperrt": false
+        },
+        {
+          "wert": "Patherson Yonkeu Tchuizou",
+          "text": "Patherson Yonkeu Tchuizou",
+          "gesperrt": false
+        },
+        {
+          "wert": "Patrick Simo Tamo",
+          "text": "Patrick Simo Tamo",
+          "gesperrt": false
+        },
+        {
+          "wert": "Piotr Zieliński",
+          "text": "Piotr Zieliński",
+          "gesperrt": false
+        },
+        {
+          "wert": "Reza Ansari",
+          "text": "Reza Ansari",
+          "gesperrt": false
+        },
+        {
+          "wert": "Rodrigue Marc Wandji Nkami",
+          "text": "Rodrigue Marc Wandji Nkami",
+          "gesperrt": false
+        },
+        {
+          "wert": "Roman Sayeedi",
+          "text": "Roman Sayeedi",
+          "gesperrt": false
+        },
+        {
+          "wert": "Romuald Wilfrid Nya",
+          "text": "Romuald Wilfrid Nya",
+          "gesperrt": false
+        },
+        {
+          "wert": "Rudolf Danton Sihombing",
+          "text": "Rudolf Danton Sihombing",
+          "gesperrt": false
+        },
+        {
+          "wert": "Saad Mohammed",
+          "text": "Saad Mohammed",
+          "gesperrt": false
+        },
+        {
+          "wert": "Said Al Shehab",
+          "text": "Said Al Shehab",
+          "gesperrt": false
+        },
+        {
+          "wert": "Saif Mohamed",
+          "text": "Saif Mohamed",
+          "gesperrt": false
+        },
+        {
+          "wert": "Salim Hamdaoui",
+          "text": "Salim Hamdaoui",
+          "gesperrt": false
+        },
+        {
+          "wert": "Sarah Collins",
+          "text": "Sarah Collins",
+          "gesperrt": false
+        },
+        {
+          "wert": "Saron afewerki",
+          "text": "Saron afewerki",
+          "gesperrt": false
+        },
+        {
+          "wert": "Simon Ngosso Ntoumba",
+          "text": "Simon Ngosso Ntoumba",
+          "gesperrt": false
+        },
+        {
+          "wert": "Soufian Benali",
+          "text": "Soufian Benali",
+          "gesperrt": false
+        },
+        {
+          "wert": "Stefan Huber",
+          "text": "Stefan Huber",
+          "gesperrt": false
+        },
+        {
+          "wert": "Thierry Kaka Yaffo",
+          "text": "Thierry Kaka Yaffo",
+          "gesperrt": false
+        },
+        {
+          "wert": "Tobias Reim",
+          "text": "Tobias Reim",
+          "gesperrt": false
+        },
+        {
+          "wert": "Tobie Franck Manga Ndi",
+          "text": "Tobie Franck Manga Ndi",
+          "gesperrt": false
+        },
+        {
+          "wert": "Tugce Krasnici",
+          "text": "Tugce Krasnici",
+          "gesperrt": false
+        },
+        {
+          "wert": "U310 Person A",
+          "text": "U310 Person A",
+          "gesperrt": false
+        },
+        {
+          "wert": "U310 Person B",
+          "text": "U310 Person B",
+          "gesperrt": false
+        },
+        {
+          "wert": "Ulrich Dumez Temgoua Koudjou",
+          "text": "Ulrich Dumez Temgoua Koudjou",
+          "gesperrt": false
+        },
+        {
+          "wert": "Umut Vedat Avsar",
+          "text": "Umut Vedat Avsar",
+          "gesperrt": false
+        },
+        {
+          "wert": "Valery Ngankam",
+          "text": "Valery Ngankam",
+          "gesperrt": false
+        },
+        {
+          "wert": "Yannick Fongang Ngomo",
+          "text": "Yannick Fongang Ngomo",
+          "gesperrt": false
+        },
+        {
+          "wert": "Yasar Yaman",
+          "text": "Yasar Yaman",
+          "gesperrt": false
+        },
+        {
+          "wert": "Yasser Bervary",
+          "text": "Yasser Bervary",
+          "gesperrt": false
+        },
+        {
+          "wert": "Yvan Teddy Noumsi Kamgne",
+          "text": "Yvan Teddy Noumsi Kamgne",
+          "gesperrt": false
+        },
+        {
+          "wert": "Yves Fabrice Ngassom Tchokouassi",
+          "text": "Yves Fabrice Ngassom Tchokouassi",
+          "gesperrt": false
+        },
+        {
+          "wert": "Yves Mendoza Nganwoua Nanwa",
+          "text": "Yves Mendoza Nganwoua Nanwa",
+          "gesperrt": false
+        }
+      ]
+    },
+    "spiel_leute_angeboten": [
+      "Alice Muster",
+      "Benoit Muster",
+      "Cem Muster",
+      "Daria Muster",
+      "Elena Beispiel"
+    ]
+  },
+  "fehler": [],
+  "refus": null,
+  "garde": {
+    "anfang": {
+      "gelesenAm": "2026-10-25T12:27:47.249Z",
+      "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+      "kopf": "index-D4ndsxHK.js",
+      "kette": [
+        {
+          "rolle": "html",
+          "name": null,
+          "pfad": "/",
+          "ok": true,
+          "status": 200,
+          "oktette": 6032,
+          "md5": "4acdb73929a852cd23a3924c1237378e",
+          "ms": 397,
+          "gelesenAm": "2026-10-25T12:27:46.211Z"
+        },
+        {
+          "rolle": "kopf",
+          "name": "index-D4ndsxHK.js",
+          "pfad": "/assets/index-D4ndsxHK.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 2069576,
+          "md5": "015df96e1a12de2d1a4a1969c27aa8fb",
+          "ms": 257,
+          "gelesenAm": "2026-10-25T12:27:46.468Z",
+          "codes": {
+            "azk_korrektur_gesetzt": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur_zurueckgenommen": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_gesetzt": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_aufgehoben": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            }
+          }
+        },
+        {
+          "rolle": "App",
+          "name": "App-DD-hLah1.js",
+          "pfad": "/assets/App-DD-hLah1.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 2408831,
+          "md5": "ae159873825f09de49b78d4639a4a702",
+          "ms": 306,
+          "gelesenAm": "2026-10-25T12:27:46.787Z",
+          "codes": {
+            "azk_korrektur_gesetzt": {
+              "mal": 1,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            },
+            "azk_korrektur_zurueckgenommen": {
+              "mal": 1,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            },
+            "lohn_sonderfall_gesetzt": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_aufgehoben": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur": {
+              "mal": 5,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            }
+          }
+        },
+        {
+          "rolle": "DiagnoseView",
+          "name": "DiagnoseView-CpFAUBxA.js",
+          "pfad": "/assets/DiagnoseView-CpFAUBxA.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 4184691,
+          "md5": "f67d20f8d799d4466de1a6e47c7f23c3",
+          "ms": 363,
+          "gelesenAm": "2026-10-25T12:27:47.164Z",
+          "codes": {
+            "azk_korrektur_gesetzt": {
+              "mal": 1,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur_zurueckgenommen": {
+              "mal": 1,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_gesetzt": {
+              "mal": 1,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_aufgehoben": {
+              "mal": 1,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur": {
+              "mal": 4,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            }
+          }
+        },
+        {
+          "rolle": "neben:sonderfall",
+          "name": "sonderfall-BANWt52f.js",
+          "pfad": "/assets/sonderfall-BANWt52f.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 2163,
+          "md5": "b4d36e5cc59eb703bcf24efb0750ceb0",
+          "ms": 54,
+          "gelesenAm": "2026-10-25T12:27:47.249Z",
+          "codes": {
+            "azk_korrektur_gesetzt": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur_zurueckgenommen": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_gesetzt": {
+              "mal": 1,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            },
+            "lohn_sonderfall_aufgehoben": {
+              "mal": 1,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            },
+            "azk_korrektur": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            }
+          }
+        }
+      ],
+      "vollstaendig": true,
+      "namen_im_kopf": 186
+    },
+    "ende": {
+      "gelesenAm": "2026-10-25T12:30:22.931Z",
+      "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+      "kopf": "index-D4ndsxHK.js",
+      "kette": [
+        {
+          "rolle": "html",
+          "name": null,
+          "pfad": "/",
+          "ok": true,
+          "status": 200,
+          "oktette": 6032,
+          "md5": "4acdb73929a852cd23a3924c1237378e",
+          "ms": 159,
+          "gelesenAm": "2026-10-25T12:30:22.314Z"
+        },
+        {
+          "rolle": "kopf",
+          "name": "index-D4ndsxHK.js",
+          "pfad": "/assets/index-D4ndsxHK.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 2069576,
+          "md5": "015df96e1a12de2d1a4a1969c27aa8fb",
+          "ms": 183,
+          "gelesenAm": "2026-10-25T12:30:22.497Z",
+          "codes": {
+            "azk_korrektur_gesetzt": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur_zurueckgenommen": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_gesetzt": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_aufgehoben": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            }
+          }
+        },
+        {
+          "rolle": "App",
+          "name": "App-DD-hLah1.js",
+          "pfad": "/assets/App-DD-hLah1.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 2408831,
+          "md5": "ae159873825f09de49b78d4639a4a702",
+          "ms": 153,
+          "gelesenAm": "2026-10-25T12:30:22.661Z",
+          "codes": {
+            "azk_korrektur_gesetzt": {
+              "mal": 1,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            },
+            "azk_korrektur_zurueckgenommen": {
+              "mal": 1,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            },
+            "lohn_sonderfall_gesetzt": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_aufgehoben": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur": {
+              "mal": 5,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            }
+          }
+        },
+        {
+          "rolle": "DiagnoseView",
+          "name": "DiagnoseView-CpFAUBxA.js",
+          "pfad": "/assets/DiagnoseView-CpFAUBxA.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 4184691,
+          "md5": "f67d20f8d799d4466de1a6e47c7f23c3",
+          "ms": 174,
+          "gelesenAm": "2026-10-25T12:30:22.850Z",
+          "codes": {
+            "azk_korrektur_gesetzt": {
+              "mal": 1,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur_zurueckgenommen": {
+              "mal": 1,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_gesetzt": {
+              "mal": 1,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_aufgehoben": {
+              "mal": 1,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur": {
+              "mal": 4,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            }
+          }
+        },
+        {
+          "rolle": "neben:sonderfall",
+          "name": "sonderfall-BANWt52f.js",
+          "pfad": "/assets/sonderfall-BANWt52f.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 2163,
+          "md5": "b4d36e5cc59eb703bcf24efb0750ceb0",
+          "ms": 59,
+          "gelesenAm": "2026-10-25T12:30:22.931Z",
+          "codes": {
+            "azk_korrektur_gesetzt": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur_zurueckgenommen": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_gesetzt": {
+              "mal": 1,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            },
+            "lohn_sonderfall_aufgehoben": {
+              "mal": 1,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            },
+            "azk_korrektur": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            }
+          }
+        }
+      ],
+      "vollstaendig": true,
+      "namen_im_kopf": 186
+    },
+    "gemischt": false,
+    "unvollstaendig": false,
+    "morceau_kopf": "index-D4ndsxHK.js",
+    "verdict": "bloc homogène sur index-D4ndsxHK.js (4 maillons identiques au début et à la fin)",
+    "morceau_fenster": {
+      "anfang": "index-D4ndsxHK",
+      "ende": "index-D4ndsxHK",
+      "gleich": true
+    }
+  }
+}
