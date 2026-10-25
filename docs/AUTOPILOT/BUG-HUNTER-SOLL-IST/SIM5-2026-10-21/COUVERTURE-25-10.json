@@ -3128,6 +3128,20 @@
    "id": "BLANC-KORREKTUR-LOHN-S15-LIGNE-3-SANS-REGLE-01",
    "source": "sim5-korrektur-lohn@7771d0a42",
    "etat": "trou de regle metier identifie, decision a prendre, pas un defaut mesure"
+  },
+  {
+   "id": "ABW-VERLAUF-ARCHIV-REJEU-NON-IDEMPOTENT-25-10",
+   "titre": "une collision sur state:eventlog fait dix copies de chaque entree archivee",
+   "source": "mesure du lot n484-PAQUET, en reponse a l'ecart VERLAUF-DOPPELZAEHLUNG-ARCHIV-01 du lot S2 (branche sim5-ab-train24-s2) et a sa contre-mesure par empreintes du LOT QM train 3",
+   "etat": "ETABLI au banc, NON corrige — le remede touche le lecteur et l'idempotence, pas l'eviction ; hors du perimetre du lot n484-PAQUET",
+   "cause": "logEreignis tourne dans sSeriell(EVENTLOG_KEY, …), et sSeriell enveloppe le RAPPEL ENTIER dans mitWiederholung (storage.js, KOLLISION_VERSUCHE = 10). La collision tombe sur la DERNIERE ecriture, sSet(EVENTLOG_KEY, neu) ; les ecritures d'ARCHIVE ont deja abouti. Au rejeu, EVENTLOG_KEY n'ayant pas bouge, le meme paquet de tete est repris et AJOUTE a une tranche qui le porte deja. Le rappel n'est pas idempotent.",
+   "mesure": "Une seule collision sur state:eventlog -> 500 lignes d'archive pour 50 entrees distinctes (dix copies de chacune, tranche d'archive version 7 -> 17), et les 50 restent AUSSI dans la fenetre vive. Aucune porte de lecture ne dedoublonne : verlaufArchiv rend [...alt, ...scheiben] et VerlaufView.jsx:292 compose mitKorrekturen([...alle, ...archiv]).",
+   "anteriorite": "REJOUE sur un arbre temoin en worktree a 94ce9d1db : memes nombres exactement (500 / 50 / version 17). L'ecart PRECEDE le lot n484-PAQUET et n'est pas touche par lui.",
+   "piste_ecartee": "S2 designait `for (const k of liveKuerzen) await sSet(k.key, k.rest);`. Ecarte : liveKuerzen etait TOUJOURS VIDE avant le correctif du lot n484-PAQUET (la boucle de drainage ne s'executait jamais, temoin a quatre branches). Verifie en sens inverse : sur l'arbre temoin la tranche de la veille garde sa version 7 -> 7 et ses 499 entrees ; apres correctif 7 -> 8 et 449. La porte accusee s'OUVRE avec le correctif, elle etait fermee quand S2 a mesure.",
+   "lien_avec_le_paquet": "Le defaut du paquet etait l'AMPLIFICATEUR : avant correctif la tete du jour archivait a CHAQUE acte, donc la fenetre de recouvrement s'ouvrait des centaines de fois par jour et seulement sur des entrees fraichement archivees — exactement l'asymetrie relevee par QM (septembre 35=35=35, octobre 138 pour 127). Le correctif divise l'exposition par ~50 sans fermer la fenetre.",
+   "remedes_proposes": "(1) dedoublonner par id a la lecture — guerit le symptome, ne repare pas le magasin ; (2) rendre l'archivage idempotent, filtrer `dazu` sur les id deja presents dans la tranche relue — repare la cause, ne change aucune politique ; (3) nettoyer les doublons deja ecrits — une migration, donc un arbitrage. AUCUN applique.",
+   "banc": "src/__tests__/sim5-n484-paquet-02-die-doppelte-zeile.test.js (3 cas)",
+   "rendu": "docs/AUTOPILOT/VT2609/SIM5-2026-10-21/REMESURE-25-10/N484-PAQUET/RENDU.md §13"
   }
  ],
  "ecarts_fermes": [

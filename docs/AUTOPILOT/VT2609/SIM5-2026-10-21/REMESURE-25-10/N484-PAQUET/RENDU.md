@@ -358,3 +358,83 @@ numéro de ligne** et que mon correctif les décale. Les deux se régénèrent p
 * La suite entière a été jouée **une fois**. Les quatre rouges de `verwaltung`
   sont établis comme antérieurs par le rejeu sur l'arbre témoin ; je n'affirme
   rien de plus sur eux.
+
+---
+
+## 13. L'écart de S2 (`VERLAUF-DOPPELZAEHLUNG-ARCHIV-01`) — mesuré, et la cause n'est pas celle qu'il proposait
+
+S2 m'a écrit deux fois : un geste unique rend **deux lignes identiques** au
+Verlauf archive dépliée (QM l'a refait par empreintes : 2 lignes, **1 empreinte
+distincte** ; septembre propre, octobre 138 pour 127). Il désignait
+`for (const k of liveKuerzen) await sSet(k.key, k.rest);` — **une ligne de mon
+fichier**. Je l'ai mesurée parce que c'est ma ligne.
+
+**Banc** : `src/__tests__/sim5-n484-paquet-02-die-doppelte-zeile.test.js` (3 cas,
+3 verts). **Je ne corrige rien ici** : l'écart est le sien, et le remède touche
+le lecteur et l'idempotence, pas l'éviction.
+
+### a) Aucune porte ne dédoublonne — la condition de visibilité
+
+`verlaufArchiv` rend `[...alt, ...scheiben]`, et `VerlaufView.jsx:292` compose
+`mitKorrekturen([...alle, ...archiv])`. Mesuré : une entrée présente des deux
+côtés, **même `id`**, donne **2 lignes pour 1 `id` distinct**.
+
+### b) La piste de S2 est écartée — par la mesure de mon propre lot
+
+`liveKuerzen` **était toujours vide** avant mon correctif : la boucle de
+drainage ne s'exécutait jamais (§3, témoin). La ligne qu'il accuse **ne pouvait
+pas** doubler ses entrées du 25.10. Vérifié en sens inverse sur l'arbre témoin à
+`94ce9d1db` : la tranche de la veille garde sa version **7 → 7** et ses 499
+entrées ; sur mon arbre, **7 → 8** et 449. La porte qu'il nomme **s'ouvre avec
+mon correctif** ; elle était fermée quand il a mesuré.
+
+### c) Ce que la mesure a trouvé à la place, et c'est plus gros
+
+`logEreignis` tourne dans `sSeriell(EVENTLOG_KEY, …)`, et `sSeriell` enveloppe
+le **rappel entier** dans `mitWiederholung` (`storage.js`,
+`KOLLISION_VERSUCHE = 10`). L'intention est écrite et elle est juste : *« il
+faut refaire la LECTURE aussi »*.
+
+**Mais le rappel n'est pas idempotent.** La collision tombe sur la **dernière**
+écriture (`sSet(EVENTLOG_KEY, neu)`) ; les écritures d'**archive** ont déjà
+abouti. Au rejeu, `EVENTLOG_KEY` n'ayant pas bougé, le **même paquet de tête**
+est repris et **ajouté** à une tranche qui le porte déjà.
+
+> **Mesuré : une seule collision sur `state:eventlog` → 500 lignes d'archive
+> pour 50 entrées distinctes.** Dix copies de chacune (tranche d'archive
+> version 7 → 17), et les 50 restent *aussi* dans la fenêtre vive.
+
+Rien ne se perd — la promesse du n°484 tient. Mais **des entrées se
+multiplient**, et aucune lecture ne dédoublonne. C'est la signature de S2 et de
+QM, en plus gros : 2 lignes = une reprise ; 10 = le plafond.
+
+### d) Ce n'est PAS mon correctif qui l'introduit
+
+Le banc rejoué sur l'arbre témoin `94ce9d1db` donne **exactement les mêmes
+nombres** (500 / 50 distincts / version 17) pour les clauses ① et ②. L'écart
+**précède mon lot** et n'est pas touché par lui.
+
+### e) Pourquoi cela frappe « les entrées récemment archivées »
+
+Avant mon correctif, la tête du jour archivait **à chaque acte** : la fenêtre de
+recouvrement s'ouvrait des centaines de fois par jour, et seulement sur ce qui
+venait d'être archivé. Septembre, clos et archivé de longue date, n'y passe
+plus. C'est l'asymétrie que QM relève — **le défaut du paquet était
+l'amplificateur de celui-ci**, et mon correctif divise son exposition par ~50
+sans fermer la fenêtre.
+
+### f) Ce qu'il faudrait, et que je ne décide pas
+
+Trois leviers, par coût croissant, **aucun appliqué** :
+
+1. **Dédoublonner par `id` à la lecture** (`verlaufArchiv`, et la composition de
+   `VerlaufView`). Guérit le symptôme partout, coûte un `Set`, ne répare pas le
+   magasin.
+2. **Rendre l'archivage idempotent** : au rejeu, ne pas ré-ajouter ce que la
+   tranche relue porte déjà (filtrer `dazu` sur les `id` présents). Répare la
+   cause, et ne change aucune politique.
+3. **Nettoyer les doublons déjà écrits** — une migration, donc un arbitrage.
+
+Le levier 2 me paraît juste et bon marché, mais il est **dans le chemin que S2
+a ouvert et que Wilfrid n'a attribué à personne**. Je le signale, je ne le pose
+pas.
