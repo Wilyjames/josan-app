@@ -143,7 +143,12 @@ ne garde plus rien. Il repasse à **10/10**, garde comprise.
 
 ### Les rouges, déclarés — et le partage entre les miens et ceux d'avant
 
-Suite complète avant mes recadrages : **12 rouges / 38 517 verts**. Je les ai
+**Suite complète APRÈS la correction : 5 rouges / 38 524 verts**
+(2 985 fichiers verts sur 2 991, 1 ignoré) — et ces cinq sont **exactement**
+les cinq que l'arbre témoin porte déjà. Course entière, sans `head` : le compte
+n'est pas un échantillon.
+
+Suite complète AVANT mes recadrages : **12 rouges / 38 517 verts**. Je les ai
 départagés en rejouant les mêmes fichiers sur un **arbre témoin** à
 `5037cec25` (worktree séparé), au lieu de les attribuer de mémoire.
 
