@@ -110,7 +110,10 @@ git diff --stat 5037cec25 pose-train24 -- src/ supabase/     → VIDE
 ```
 
 Donc poser depuis `pose-train24` ou depuis `5037cec25` produit **le même paquet,
-au bit près** : aucun fichier embarqué ne diffère. Tu peux rester sur la branche.
+au bit près** : aucun fichier embarqué ne diffère. Garde cette mesure — elle reste
+vraie et utile. **Mais elle ne rouvre pas le choix** : la conduite ci-dessous est
+tranchée, et une option de plus est un risque de plus pour qui posera en
+production sur un vrai parc.
 
 **Mais sache ce que le témoin écrira.** `scripts/deploy-zeuge.mjs` enregistre le
 `git rev-parse --short HEAD` du moment — donc, depuis cette branche, le commit
