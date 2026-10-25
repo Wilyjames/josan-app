@@ -140,6 +140,27 @@ Détail dans `ist/chapitre-07.json`.
 Détail dans `ist/chapitre-04-s018.json`, `ist/chapitre-04-s017.json`,
 `ist/chapitre-04-s019-s022.json`.
 
+## Incident privacy, hors de mes propres scripts — trois captures déjà committées (session antérieure, 22.10)
+
+En relisant `chap8-9-semis-absences.mjs` avant réemploi pour le chapitre 9
+(règle de relecture obligatoire des scripts du pool partagé), j'ai constaté
+que les trois captures qu'il produit — déjà COMMITTÉES ET POUSSÉES par une
+session antérieure (commit `ba6a651f4`, 22.10) — montrent le roster réel
+complet de `/antr` (Jonas Weber, Sarah Collins, Lukas Brandt, Kamil Nowak,
+Burak Şahin, Tobias Reim, Andrei Popescu, et des dizaines d'autres,
+CONSIGNES-SIM5.md §7), y compris une capture `fullPage:true` listant 37+
+Krankmeldungen/Urlaub GENEHMIGT nominatives. Un balayage antérieur du
+coordinateur (commit `e9e8079ee`, « retrait de 17 captures plein page… »)
+les avait manquées. Action prise immédiatement : les trois fichiers
+supprimés du dépôt (`git rm`), le script source patché pour ne plus
+capturer que des éléments scopés (plus aucune capture plein-écran ni
+viewport de `/antr`), commit dédié poussé séparément du reste. Comme pour
+le précédent du coordinateur, **l'historique n'est pas réécrit** (pas de
+force-push/rewrite sur une branche partagée sans mandat explicite) — les
+anciens blobs restent accessibles via `git log --all`/les commits
+antérieurs ; à signaler à d2/Wilfrid pour arbitrage si un nettoyage
+d'historique est jugé nécessaire.
+
 ## Chapitre 8 — bilan (25 instances, S037-S041)
 
 Incident privacy corrigé en chemin (deux captures plein-écran de `/antr`
