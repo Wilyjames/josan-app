@@ -1,0 +1,375 @@
+{
+  "chapitre": 23,
+  "quand": "2026-10-25T08:41:31.627Z",
+  "lot": "T15-B",
+  "ecrans": {
+    "tl-aufgaben": {
+      "url": "https://josan-app-staging.josan-cockpit.workers.dev/todos",
+      "mots": {
+        "Schwarzes Brett": 0,
+        "Aushang": 0,
+        "Aushänge": 0,
+        "Anschlag": 0,
+        "Zuweisen": 4,
+        "Koordination": 2,
+        "Aufgabe": 30,
+        "Ziele": 7,
+        "Überwachung": 1,
+        "Bericht": 9,
+        "Showroom": 1,
+        "WhatsApp": 1,
+        "Erledigt": 28,
+        "geprüft": 5,
+        "Prüfen": 8,
+        "Abschließen": 0,
+        "Nachbesserung": 0,
+        "Unzureichend": 3,
+        "gelesen": 2,
+        "Empfänger": 0,
+        "Reichweite": 0,
+        "öffentlich": 0,
+        "privat": 0,
+        "Keine": 4,
+        "leer": 0
+      },
+      "ancres": [
+        "menue-gruppe-KOORDINATION",
+        "menue-gruppe-kopf-KOORDINATION",
+        "menue-gruppe-pin-KOORDINATION",
+        "menue-eintrag-koord",
+        "menue-eintrag-todosall",
+        "menue-eintrag-ziele",
+        "menue-eintrag-ueberwachung",
+        "menue-gruppe-MEINE AUFGABEN",
+        "menue-gruppe-kopf-MEINE AUFGABEN",
+        "menue-gruppe-pin-MEINE AUFGABEN",
+        "menue-eintrag-todos",
+        "aufgabe-panel",
+        "aufgabe-panel-kopf",
+        "aufgabe-panel-suche",
+        "aufgabe-panel-filter",
+        "aufgabe-panel-filter-meine",
+        "aufgabe-panel-filter-ueberfaellig",
+        "aufgabe-panel-filter-blockiert",
+        "aufgabe-panel-filter-zu_pruefen",
+        "aufgabe-panel-filter-baustelle",
+        "aufgabe-panel-filter-verantwortlich",
+        "aufgabe-panel-liste",
+        "aufgabe-panel-zeile",
+        "aufgabe-panel-status",
+        "einsatzleiter-todos-ziele-bericht",
+        "todo.koordination.todo-organisation-frist",
+        "todo.koordination.todo-organisation",
+        "todo.koordination.todo-loeschen",
+        "mobbar-todos"
+      ],
+      "boutons": [
+        {
+          "t": "Ziele",
+          "off": false
+        },
+        {
+          "t": "WhatsApp",
+          "off": false
+        },
+        {
+          "t": "Zu prüfen\n7",
+          "off": false
+        },
+        {
+          "t": "BE-TL unzureich 2026-10-07 #001\nUNZUREICHEND",
+          "off": false
+        },
+        {
+          "t": "BE-TL zuweisen 2026-10-07 #001\nOFFEN\n📌 Team",
+          "off": false
+        },
+        {
+          "t": "BE-TL zuweisen 2026-10-07 #002\nOFFEN\n📌 Team",
+          "off": false
+        },
+        {
+          "t": "BE-GF Zuweisung 0917124437\nOFFEN\n📌 Geschäft",
+          "off": false
+        },
+        {
+          "t": "Sonde VT2609 — cycle complet Prüfung (06.10)",
+          "off": false
+        },
+        {
+          "t": "BE-TL aufheben 2026-10-07 #001\nERLEDIGT\n📌 T",
+          "off": false
+        },
+        {
+          "t": "BE-TL geprueft 2026-10-07 #002\nGEPRÜFT\n📌 Te",
+          "off": false
+        },
+        {
+          "t": "BE-TL geprueft 2026-10-07 #001\nERLEDIGT\n📌 T",
+          "off": false
+        },
+        {
+          "t": "BE-TL statut 2026-10-07 #001\nERLEDIGT\n📌 Tea",
+          "off": false
+        },
+        {
+          "t": "BE-TL statut 2026-10-07 #005\nERLEDIGT\n📌 Tea",
+          "off": false
+        },
+        {
+          "t": "BE-GF2 · Aufgabe prüfen\nGEPRÜFT\n📌 Einsatzle",
+          "off": false
+        },
+        {
+          "t": "Sonde VT2609 2026-09-29|teamleiter|0 — Prüfu",
+          "off": false
+        },
+        {
+          "t": "BE-GF Pruefung 0917124437\nERLEDIGT\n📌 Geschä",
+          "off": false
+        },
+        {
+          "t": "＋ Bericht",
+          "off": false
+        },
+        {
+          "t": "✓ Erledigt",
+          "off": false
+        },
+        {
+          "t": "✓ Erledigt",
+          "off": false
+        },
+        {
+          "t": "✓ Erledigt",
+          "off": false
+        },
+        {
+          "t": "📌 BE-TL unzureich 2026-10-07 #001\nWICHTIG\nU",
+          "off": false
+        },
+        {
+          "t": "✓ Erledigt",
+          "off": false
+        }
+      ],
+      "extrait": "0 %\n🔑\nStandard\n▾\nAbmelden\nMeine Aufgaben\n99+\n🔎\n🌙\nDeutsch\n▾\n🔑\nMEINE AUFGABEN\n›\nMeine Aufgaben\n☆\n🔗\nLink kopieren\nJOSAN DENKT MIT\nHier ist nichts zu entscheiden; in deiner Lage wartet etwas.\n52\nLage öffnen\nAufgaben\nEine Aufgabe, ein Zustand, eine Geschichte — überall dieselbe.\nSUCHEN\nMeine\n18\nÜberfällig\n12\nBlockiert\n3\nZu prüfen\n7\nBAUSTELLE\nVERANTWORTLICH\nSonde VT2609 — Aufgabe bloquée (échéance dépassée, KW39)\nBLOCKIERT\n📌 Einsatzleitung\nüberfällig\nWichtig\nBE-TL reden 2026-10-07 #001\nOFFEN\n📌 Teamleiter\nüberfällig\nWichtig\nBE-TL orgaweg 2026-10-07 #001\nIN BEARBEITUNG\n📌 Teamleiter\nüberfällig\nWichtig\nBE-TL orga 2026-10-07 #001\nIN BEARBEITUNG\n📌 Teamleiter\nüberfällig\nWichtig\nBE-TL unzureich 2026-10-07 #001\nUNZUREICHEND\n📌 Teamleiter\nüberfällig\nWichtig\nBE-TL statut 2026-10-07 #002\nIN BEARBEITUNG\n📌 Teamleiter\nüberfällig\nWichtig\nBE-TL zuweisen 2026-10-07 #001\nOFFEN\n📌 Teamleiter\nüberfällig\nWichtig\nBE-TL statut 2026-10-07 #004\nIN BEARBEITUNG\n📌 Teamleiter\nüberfällig\nWichtig\nBE-TL statut 2026-10-07 #003\nOFFEN\n📌 Teamleiter\nüberfällig\nWichtig\nBE-TL zuweisen 2026-10-07 #002\nOFFEN\n📌 Teamleiter\nüberfällig\nWichtig\nBE-GF Organisation 0917124437\nIN BEARBEITUNG\n📌 Geschäftsführung\nüberfällig\nWichtig\nBE-GF Zuweisung 0917124437\nOFFEN\n📌 Geschäftsführung\nüberfällig\nWichtig\nSIM5 essai 2 deux navigateurs — à supprimer\nOFFEN\n✍️ Teamleiter\nohne Termin\nWichtig\nLN abgelehnt: BE-EL2 Probekasten 2026-10-07\nOFFEN\n🤖 Einsatzleitung\nohne Termin\nWichtig\nSonde VT2"
+    },
+    "tl-koordination": {
+      "entree_absente": true,
+      "anc": "menue-eintrag-koordination"
+    },
+    "tl-ziele": {
+      "url": "https://josan-app-staging.josan-cockpit.workers.dev/ziele",
+      "mots": {
+        "Schwarzes Brett": 0,
+        "Aushang": 0,
+        "Aushänge": 0,
+        "Anschlag": 0,
+        "Zuweisen": 0,
+        "Koordination": 3,
+        "Aufgabe": 3,
+        "Ziele": 9,
+        "Überwachung": 1,
+        "Bericht": 0,
+        "Showroom": 1,
+        "WhatsApp": 1,
+        "Erledigt": 0,
+        "geprüft": 0,
+        "Prüfen": 0,
+        "Abschließen": 0,
+        "Nachbesserung": 0,
+        "Unzureichend": 0,
+        "gelesen": 0,
+        "Empfänger": 0,
+        "Reichweite": 0,
+        "öffentlich": 0,
+        "privat": 0,
+        "Keine": 2,
+        "leer": 0
+      },
+      "ancres": [
+        "menue-gruppe-KOORDINATION",
+        "menue-gruppe-kopf-KOORDINATION",
+        "menue-gruppe-pin-KOORDINATION",
+        "menue-eintrag-koord",
+        "menue-eintrag-todosall",
+        "menue-eintrag-ziele",
+        "menue-eintrag-ueberwachung",
+        "menue-gruppe-MEINE AUFGABEN",
+        "menue-gruppe-kopf-MEINE AUFGABEN",
+        "menue-gruppe-pin-MEINE AUFGABEN",
+        "menue-eintrag-todos",
+        "mobbar-ziele"
+      ],
+      "boutons": [
+        {
+          "t": "Ziele",
+          "off": false
+        },
+        {
+          "t": "WhatsApp",
+          "off": false
+        },
+        {
+          "t": "＋ Ziel anlegen",
+          "off": false
+        },
+        {
+          "t": "Ziele",
+          "off": false
+        }
+      ],
+      "extrait": "0 %\n🔑\nStandard\n▾\nAbmelden\nZiele\n99+\n🔎\n🌙\nDeutsch\n▾\n🔑\nKOORDINATION\n›\nZiele\n☆\n🔗\nLink kopieren\nJOSAN DENKT MIT\nHier ist nichts zu entscheiden; in deiner Lage wartet etwas.\n52\nLage öffnen\n＋\nZIELE — TAG & WOCHE\n＋ Ziel anlegen\nDer Teamleiter sorgt dafür, dass die Tages- und Wochenziele erreicht werden — hier festhalten und abhaken.\n🎯\nTAGESZIELE HEUTE (0)\n🎯\nNoch keine Ziele in diesem Zeitraum.\n🎯\nWOCHENZIELE (0)\n🎯\nNoch keine Ziele in diesem Zeitraum.\n⚠ STAGING · TEST"
+    },
+    "tl-ueberwachung": {
+      "url": "https://josan-app-staging.josan-cockpit.workers.dev/ueberwachung",
+      "mots": {
+        "Schwarzes Brett": 0,
+        "Aushang": 0,
+        "Aushänge": 0,
+        "Anschlag": 0,
+        "Zuweisen": 3,
+        "Koordination": 3,
+        "Aufgabe": 17,
+        "Ziele": 1,
+        "Überwachung": 5,
+        "Bericht": 0,
+        "Showroom": 1,
+        "WhatsApp": 1,
+        "Erledigt": 9,
+        "geprüft": 3,
+        "Prüfen": 1,
+        "Abschließen": 0,
+        "Nachbesserung": 0,
+        "Unzureichend": 1,
+        "gelesen": 2,
+        "Empfänger": 0,
+        "Reichweite": 0,
+        "öffentlich": 0,
+        "privat": 0,
+        "Keine": 0,
+        "leer": 0
+      },
+      "ancres": [
+        "menue-gruppe-KOORDINATION",
+        "menue-gruppe-kopf-KOORDINATION",
+        "menue-gruppe-pin-KOORDINATION",
+        "menue-eintrag-koord",
+        "menue-eintrag-todosall",
+        "menue-eintrag-ziele",
+        "menue-eintrag-ueberwachung",
+        "menue-gruppe-MEINE AUFGABEN",
+        "menue-gruppe-kopf-MEINE AUFGABEN",
+        "menue-gruppe-pin-MEINE AUFGABEN",
+        "menue-eintrag-todos",
+        "teamleiter-ueberwachung-abteilungen",
+        "teamleiter-ueberwachung-abteilungen-filter",
+        "teamleiter-ueberwachung-zugewiesen",
+        "mobbar-ueberwachung"
+      ],
+      "boutons": [
+        {
+          "t": "Ziele",
+          "off": false
+        },
+        {
+          "t": "WhatsApp",
+          "off": false
+        }
+      ],
+      "extrait": "0 %\n🔑\nStandard\n▾\nAbmelden\nÜberwachung\n99+\n🔎\n🌙\nDeutsch\n▾\n🔑\nKOORDINATION\n›\nÜberwachung\n☆\n🔗\nLink kopieren\nJOSAN DENKT MIT\nHier ist nichts zu entscheiden; in deiner Lage wartet etwas.\n52\nLage öffnen\n⚖️\nKRAFTSTOFF — ABWEICHUNGEN (Vorschlag ≠ gesendet) (26)\nDer ins Kosten fließende Betrag ist immer der GESENDETE (freigegebene), nie der Vorschlag. Weicht er ab, begründet der Kraftstoff-Manager dies per Notiz — hier für Teamleitung, Geschäftsführung & Administrator einsehbar.\nSUMME ABWEICHUNG\n+8210,33 €\nStefan Huber\nVT2609-B06 NÜRNBERG\n24.09.2026 06:00\nVORSCHLAG\n0,00 €\nGESENDET\n500,00 €\nDIFFERENZ\n+500,00 €\n📝 Freigegeben gemäß Fahrtantrag (VT2609). — Kraftstoff\nBurak Şahin\nVT2609-B06 NÜRNBERG\n02.10.2026 06:00\nVORSCHLAG\n0,00 €\nGESENDET\n500,00 €\nDIFFERENZ\n+500,00 €\n📝 Freigegeben gemäß Fahrtantrag (VT2609). — Kraftstoff\nSarah Collins\nVT2609-B03 KARLSRUHE\n05.10.2026 06:00\nVORSCHLAG\n0,00 €\nGESENDET\n500,00 €\nDIFFERENZ\n+500,00 €\n📝 Freigegeben gemäß Fahrtantrag (VT2609). — Kraftstoff\nMehmet Yıldız\nVT2609-B02 MANNHEIM\n25.09.2026 06:00\nVORSCHLAG\n0,00 €\nGESENDET\n400,00 €\nDIFFERENZ\n+400,00 €\n📝 Freigegeben gemäß Fahrtantrag (VT2609). — Kraftstoff\nStefan Huber\nVT2609-B06 NÜRNBERG\n26.09.2026 06:00\nVORSCHLAG\n0,00 €\nGESENDET\n400,00 €\nDIFFERENZ\n+400,00 €\n📝 Freigegeben gemäß Fahrtantrag (VT2609). — Kraftstoff\nLéa Martin\nVT2609-B03 KARLSRUHE\n29.09.2026 06:00\nVORSCHLAG\n0,00 €\nGESENDET\n400,00 €\nDIFFERENZ\n+400,00 €\n📝 Freigegeben gemäß Fahrtantrag (VT2609). "
+    },
+    "el-showroom": {
+      "url": "https://josan-app-staging.josan-cockpit.workers.dev/showroom",
+      "mots": {
+        "Schwarzes Brett": 0,
+        "Aushang": 0,
+        "Aushänge": 0,
+        "Anschlag": 0,
+        "Zuweisen": 0,
+        "Koordination": 0,
+        "Aufgabe": 2,
+        "Ziele": 0,
+        "Überwachung": 0,
+        "Bericht": 0,
+        "Showroom": 4,
+        "WhatsApp": 1,
+        "Erledigt": 0,
+        "geprüft": 0,
+        "Prüfen": 0,
+        "Abschließen": 0,
+        "Nachbesserung": 0,
+        "Unzureichend": 0,
+        "gelesen": 0,
+        "Empfänger": 0,
+        "Reichweite": 0,
+        "öffentlich": 2,
+        "privat": 3,
+        "Keine": 1,
+        "leer": 0
+      },
+      "ancres": [
+        "menue-eintrag-showroom",
+        "mobbar-showroom"
+      ],
+      "boutons": [
+        {
+          "t": "WhatsApp",
+          "off": false
+        },
+        {
+          "t": "📢 An das Team senden",
+          "off": false
+        }
+      ],
+      "extrait": "\n▾\nAbmelden\nShowroom\n99+\n🔎\n🌙\nDeutsch\n▾\n🔑\nTEAM\n›\nShowroom\n☆\n🔗\nLink kopieren\nJOSAN DENKT MIT\nHier ist nichts zu entscheiden; in deiner Lage wartet etwas.\n39\nLage öffnen\n✍️\nNEUE NACHRICHT\nSchreib dem ganzen Team (öffentlicher Showroom) oder privat an bestimmte Personen und/oder Funktionen — mit optionaler Kopie.\n🌐 Ganzes Team\n🔒 Privat auswählen\n📢 An das Team senden\n💬 Team-Feed\n📥 Privat\n💬\nTEAM-FEED\nÖffentlicher Austausch der ganzen Disposition — alle Zugänge sehen alles.\nNoch keine Beiträge — schreib den ersten!\n⚠ STAGING · TEST"
+    },
+    "el-whatsapp": {
+      "entree_absente": true,
+      "anc": "menue-eintrag-whatsapp"
+    },
+    "el-bestaetigungen": {
+      "entree_absente": true,
+      "anc": "menue-eintrag-bestaetigungen"
+    }
+  },
+  "menu_teamleiter": [
+    "menue-eintrag-lage",
+    "menue-eintrag-assistent",
+    "menue-eintrag-koord",
+    "menue-eintrag-todosall",
+    "menue-eintrag-ziele",
+    "menue-eintrag-ueberwachung",
+    "menue-eintrag-cockpit",
+    "menue-eintrag-monat",
+    "menue-eintrag-finanzen",
+    "menue-eintrag-rentab",
+    "menue-eintrag-plan",
+    "menue-eintrag-quartal",
+    "menue-eintrag-bilanz",
+    "menue-eintrag-postfach",
+    "menue-eintrag-datencenter",
+    "menue-eintrag-fuel",
+    "menue-eintrag-material",
+    "menue-eintrag-matverfolgung",
+    "menue-eintrag-ln",
+    "menue-eintrag-notation",
+    "menue-eintrag-wa",
+    "menue-eintrag-unbest",
+    "menue-eintrag-durchfuehrung",
+    "menue-eintrag-msgs",
+    "menue-eintrag-antr",
+    "menue-eintrag-abwesenheiten",
+    "menue-eintrag-todos",
+    "menue-eintrag-unterkunft",
+    "menue-eintrag-fahrgemeinschaft",
+    "menue-eintrag-stamm",
+    "menue-eintrag-projekte",
+    "menue-eintrag-abweichungen",
+    "menue-eintrag-dokumentation",
+    "menue-eintrag-verlauf",
+    "menue-eintrag-konto",
+    "menue-eintrag-showroom"
+  ]
+}

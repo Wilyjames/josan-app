@@ -715,3 +715,221 @@ Preuves du chapitre : `evidence/CH22-MA/chap22-ma.json`,
 **Chapitre 22 — 0 PASS, 11 BLOCKED_AMONT, 0 FAILED. Mécanismes du QM
 intégralement observés (les quatre gestes, les manques nommés, les deux états
 de la mesure) ; une observation ouverte sur « Neue Audit-Mappe ».**
+
+---
+
+## Chapitre 23 — Les collègues communiquent et se passent le travail (5 instances)
+
+Mesuré avec les profils du chemin source : `p-rolle-teamleiter` (Koordination,
+Aufgaben, Ziele, Überwachung, WhatsApp), `p-rolle-einsatzleiter` (Showroom),
+`p-rolle-chefin` (Berichte, Bestätigungen). Build `index-C6paDQ0l.js`.
+Toutes les instances de ce chapitre demandent de **publier, assigner,
+vérifier, renvoyer ou envoyer** : des écritures que ce lot ne joue pas. Je
+rends donc, pour chacune, le mécanisme observé et ce qui reste à jouer.
+
+**Note de méthode** : mes trois premiers essais ont visé des ancres
+inexistantes (`menue-eintrag-koordination`, `-whatsapp`, `-bestaetigungen`).
+Les vraies sont `menue-eintrag-koord`, `menue-eintrag-wa`,
+`menue-eintrag-unbest` / `-bestaetigungen` selon le profil. L'« entrée
+absente » de mon premier relevé était **mon erreur d'adressage**, pas un
+manque de l'app ; le second passage les a toutes trouvées.
+
+### S113 — « Une consigne collective est publiée » · **BLOCKED_AMONT**
+
+Mécanisme observé : le **Schwarzes Brett** existe et fonctionne — le Postfach
+du chantier A porte une section `KOMMUNIKATION` avec des Anschläge réels, dont
+« 📌 VT2609-BE-EL4 Anschlag — *Der Unterkunftsplan hat sich geändert, bitte am
+Schwarzen Brett bestätigen.* », signé `p-rolle-einsatzleiter@josan-test.invalid`
+le 07.10.26 : une consigne, sa portée (le chantier), et une demande d'accusé.
+Le Showroom (`/showroom`) porte la notion de portée (`öffentlich` 2,
+`privat` 3) et le bouton « 📢 An das Team senden ». L'écran des accusés
+existe aussi (`/unbest/kw43-2026`, `MITARBEITER-ANSICHT`, états `bestätigt`).
+
+Ce qui bloque : les quatre assertions portent sur **une consigne publiée par
+le scénario** — sa visibilité aux destinataires de la portée choisie
+(`P01`), l'attribution de l'accusé à son véritable salarié et la distinction
+lecteurs/non-lecteurs (`P02`), la correction motivée, le rappel et la reprise
+d'accusé (`P03`). Publier, accuser et rappeler sont des écritures.
+`S113.N01` (« un Administrator consultant la vue salarié ne doit pas accuser
+réception en son nom ») exige en plus de poser un accusé **depuis** une vue
+salarié ouverte par un Administrator : non joué, et je ne l'approche pas par
+une devinette.
+
+### S114 — « Le Teamleiter assigne la résolution du manque » · **BLOCKED_AMONT**
+
+Mécanisme observé, et il est complet. `/koord` offre **« ＋ Aufgabe
+zuweisen »** (la porte du contrat) ; `/todos` tient un panneau de tâches avec
+ses filtres (`aufgabe-panel-filter-meine`, `-ueberfaellig`, `-blockiert`,
+`-zu_pruefen`, `-baustelle`, `-verantwortlich`), son statut par ligne
+(`aufgabe-panel-status`) et un compteur « Zu prüfen 7 ».
+
+**`S114.N01` est observable dans l'état du monde, et il tient** : les tâches
+existantes portent des états **distincts** — `OFFEN`, `ERLEDIGT`, `GEPRÜFT`,
+`UNZUREICHEND` (p. ex. « BE-TL zuweisen 2026-10-07 #001 · OFFEN », « BE-TL
+geprueft 2026-10-07 #002 · GEPRÜFT », « BE-TL unzureich 2026-10-07 #001 ·
+UNZUREICHEND »). `Erledigt` ne vaut donc pas `geprüft` : ce sont deux états
+que l'app sépare, et un bac « Zu prüfen » les sépare aussi dans le flux. Je
+le consigne comme **acquis partiel** et non comme fermeture de l'instance :
+ces tâches appartiennent aux sondes `BE-*`/VT2609, pas à la tâche **B** du
+scénario, et `S114.P01` exige « la tâche **B** et le lien/contexte attendu ».
+
+Ce qui bloque : pas de chantier B, donc pas de tâche B ; et assigner, démarrer,
+bloquer, annoncer la réalisation sont des écritures.
+
+### S115 — « Le responsable vérifie puis renvoie le travail » · **BLOCKED_AMONT**
+
+Mécanisme observé : l'état `UNZUREICHEND` existe et est **porté par une tâche
+réelle** du registre, et `/todos` compte `Prüfen` 8 / `geprüft` 5 ; les gestes
+« ✓ Erledigt » sont offerts sur les lignes. Le cycle complet a d'ailleurs déjà
+été exercé par une sonde : « Sonde VT2609 — cycle complet Prüfung (06.10) ».
+
+Ce qui bloque : `P01` (le refus explique ce qui manque et rend le travail),
+`P02` (après correction, le responsable vérifie la nouvelle preuve) et `P03`
+(commentaires, pièces et lien conservent le contexte) demandent de **jouer**
+refus puis correction puis vérification. `S115.N01` (« toutes les origines de
+tâches n'exposent pas les mêmes commandes ») serait mesurable en comparant
+plusieurs origines de tâches — je ne l'ai pas fait proprement et je ne le
+compte donc pas. `S115.N02` est une garde de conduite (ne pas créer une tâche
+parallèle) : sans objet pour un lot qui n'écrit pas.
+
+### S116 — « Nous suivons objectif, échéance et rapport » · **BLOCKED_AMONT**
+
+Mécanisme observé sur les trois écrans du chemin :
+
+- `/ziele` : bouton **« ＋ Ziel anlegen »** — la porte des objectifs
+  (`P01`) existe ; aucun objectif du scénario n'y est posé.
+- `/ueberwachung` : ancres `teamleiter-ueberwachung-abteilungen`,
+  `-abteilungen-filter`, `-zugewiesen`, avec `Aufgabe` 17, `Erledigt` 9,
+  `geprüft` 3 — la surveillance reflète bien des assignations réelles
+  (`P02`), mais pas celles du scénario.
+- `/berichte` (direction, `p-rolle-chefin`) : `Bericht` 26, ancres
+  `gf.berichte`, `chefin-bericht-lesen`, `gf.bericht-lesen`, et des rapports
+  réels par émetteur avec **leur état** — « Einsatzleitung 👁 GELESEN ☀
+  TAGESBERICHT 07.10 », « Teamleiter ● NEU ☀ TAGESBERICHT 07.10.2026 »,
+  « Wochenbericht KW 40 — Koordination ». La direction retrouve donc bien
+  texte et états distincts (`P03`, moitié « états distincts »).
+
+**`S116.N02` est observé VRAI** : « Lu » et « traité » sont deux informations
+que l'app tient séparément — `/koord` expose **deux gestes distincts** sur un
+rapport, `koordination.koordination.bericht-als-gelesen` (marquer lu) et
+`koordination.koordination.bericht-status-setzen` (poser le statut), et
+`/berichte` affiche `👁 GELESEN` vs `● NEU` par rapport. Acquis partiel
+consigné.
+
+`S116.N01` (« une échéance future ne devient pas dépassée par simulation de
+l'horloge ») **n'a pas été éprouvée et ne le sera pas par ce lot** : elle
+demanderait de manipuler le temps, ce que ni le brief ni la prudence
+n'autorisent ici. Non observée, dite comme telle.
+
+Ce qui bloque : objectif, échéance et rapport **du scénario** n'existent pas,
+et les poser est une écriture.
+
+### S117 — « Nous utilisons Showroom et WhatsApp selon leur portée » · **BLOCKED_AMONT**
+
+Mécanisme observé :
+
+- `/showroom` : `öffentlich` 2, `privat` 3 et « 📢 An das Team senden » — la
+  portée publique/privée est nommée par l'écran (`P01`, en présence).
+- `/wa/kw43-2026` (WhatsApp, Teamleiter) : les gestes offerts sont
+  **« Alle Texte kopieren »**, **« Kopieren »** et **« 🖼 Als Bild senden »**.
+
+**Ce relevé éclaire `S117.N01`** (« ouverture WhatsApp ou téléchargement PDF
+ne prouve pas envoi ») : ce que Josan offre ici est de **préparer et copier**
+un contenu — l'app ne prétend pas envoyer elle-même le message. C'est
+cohérent avec la garde, mais je ne la déclare pas fermée : la prouver demande
+de suivre un partage réel jusqu'au bout et de constater qu'aucun statut
+applicatif n'affirme la lecture (`N02`). `P02` (le partage prépare la bonne
+semaine ou le bon document — l'URL `/wa/kw43-2026` est d'ailleurs datée par
+semaine) et `P03` (annulation distincte de l'envoi, repli explicite) exigent
+de jouer le partage.
+
+Verdict : `BLOCKED_AMONT`.
+
+Preuves du chapitre : `evidence/CH23/chap23.json`, `tl-aufgaben.png`,
+`tl-ziele.png`, `tl-ueberwachung.png`, `el-showroom.png`,
+`evidence/CH23-CH24/chap23-24.json`, `tl-koord.png`, `tl-whatsapp.png`,
+`gf-berichte.png`, `evidence/S113-bestaetigungen/`, `evidence/S098/` (les
+Anschläge du Postfach de A).
+
+**Chapitre 23 — 0 PASS, 5 BLOCKED_AMONT, 0 FAILED. Trois acquis partiels
+consignés : S114.N01 (ERLEDIGT ≠ GEPRÜFT, états réellement distincts),
+S116.N02 (lu ≠ traité, deux gestes distincts), et l'éclairage de S117.N01.**
+
+---
+
+## Chapitre 24 — Nous demandons une Stellungnahme et examinons les faits (7 instances)
+
+Écran du chemin source : `Notation & Stellungnahme` (`/notation`), ouvert avec
+`p-rolle-teamleiter` et `p-rolle-chefin`, plus `p-rolle-qm` en contre-mesure.
+
+### S118-M01 … S118-M05 — « Le bureau décrit le fait et demande une réponse » · mode ALLOW · **BLOCKED_AMONT** (5 instances)
+
+Entrée : « Profil habilité → Notation & Stellungnahme → Erfassen ».
+
+Mécanisme observé, complet : l'écran porte « 📝 STELLUNGNAHMEN (3 offen) »,
+« ⚖ 3 SCHULDFRAGE(N) ZU ENTSCHEIDEN », le bouton **« ＋ Erfassen »** (la porte
+du contrat), **« 💬 Antwort erfassen »** sur chaque dossier (la réponse
+recueillie par le bureau, `P03`/`N01`), **« ⚖ Schuldfrage entscheiden »**,
+`✓ Erledigt`, et les ancres `notation.notation.stellungnahme-status`,
+`stellungnahme-loeschen`, `ereignis-entscheiden`.
+
+**`S118.N02` est observé VRAI, et c'est une vraie garde mesurée.** « Le QM ne
+décide pas à la place du métier chargé de notation » : le compte
+`p-rolle-qm` **n'a pas du tout l'entrée** `menue-eintrag-notation` dans son
+menu — l'écran de notation lui est inaccessible, tandis que Teamleiter et
+Geschäftsführung l'ont. Ce n'est pas un bouton grisé, c'est une absence
+d'accès. Acquis fermé pour les cinq instances.
+
+Ce qui bloque le reste : les trois Stellungnahmen ouvertes concernent
+`Jonas Weber` et `BE-Probe Verwaltung` sur des chantiers `VT2609-B04`,
+`VT2609-B01`, `BE-EL2 Probekasten` — **aucune ne concerne M01…M05**, et les
+cinq salariés du jeu existent bien au registre (Alice Muster, Benoit Muster,
+Cem Muster, Daria Muster, Elena Beispiel, vus dans
+`MITARBEITER-ANSICHT`) mais sans aucune demande les visant. `P01` (la demande
+concerne la personne, le fait et le délai fixés), `P02` (la réponse
+personnelle revient avec son texte et son origine) et `P03`/`N01` exigent de
+**saisir** une demande puis de recueillir deux réponses d'origines
+différentes : écritures non jouées.
+
+Verdict pour les cinq : `BLOCKED_AMONT`, avec `S118.N02` fermée.
+
+### S119 — « Le responsable traite la Schuldfrage » · **BLOCKED_AMONT**
+
+Mécanisme observé, et l'écran énonce lui-même la règle du step :
+
+> « Einen Vorfall festhalten und die betroffenen Mitarbeiter nennen. **Genannt
+> zu sein senkt KEINE Note: die Schuldfrage wird für jeden einzeln von Hand
+> entschieden — und eine Entscheidung lässt sich zurücknehmen.** »
+
+Chaque dossier porte `SCHULDFRAGE OFFEN`, `💬 ANTWORT STEHT AUS` et le geste
+`⚖ Schuldfrage entscheiden` **par personne nommée** ; un « ⚖ Notenpunkt
+vorgeschlagen (1) · VORGESCHLAGEN · PÜNKTLICHKEIT (CHECK-IN) · -5 » attend
+`✓ Annehmen` / `✕ Ablehnen`, et la `NOTEN-ÜBERSICHT (0)` est annotée « Nur
+für Disposition & Leitung sichtbar ».
+
+Ce qui bloque : trancher une Schuldfrage est une écriture, et les trois cas
+ouverts appartiennent aux sondes BE/VT2609, pas au fait du scénario.
+
+### S120 — « Nous corrigeons une attribution erronée » · **BLOCKED_AMONT**
+
+Mécanisme observé, **avec une trace historique qui le confirme**. L'écran
+annonce qu'« une décision peut être reprise » (citation ci-dessus), et l'un
+des dossiers porte la trace d'une correction réellement jouée par la
+direction : « — *BE-Lauf 07.10 — Korrektur-Tür geschlossen, die Feststellung
+wird zurückgenommen.* · BE-GF2 · `chefin-note-korrektur` · Tür · schließen ·
+07.10.2026 (chefin, 07.10.26) ». Le geste de reprise existe donc et a déjà
+servi, par un profil de direction.
+
+Ce qui bloque : mesurer S120 demande de **poser** une attribution erronée puis
+de la corriger — deux écritures, et la fabrication délibérée d'une donnée
+fausse. Interdit par le brief, et de toute façon hors d'un lot de mesure.
+
+Verdict : `BLOCKED_AMONT`.
+
+Preuves du chapitre : `evidence/CH23-CH24/chap23-24.json` (relevés
+`tl-notation`, `gf-notation`, et l'absence d'entrée chez le QM),
+`tl-notation.png`, `gf-notation.png`, `evidence/S113-bestaetigungen/sonde.json`
+(le registre des cinq salariés).
+
+**Chapitre 24 — 0 PASS, 7 BLOCKED_AMONT, 0 FAILED. Un acquis fermé et
+discriminant : S118.N02 — le QM n'a aucun accès à Notation & Stellungnahme.**
