@@ -1,0 +1,57 @@
+{
+  "quand": "2026-10-25T11:45:00.246Z",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mitarbeiter": "Alice Muster",
+  "question": "le geste de restauration (S022, retour) produit-il son effet ?",
+  "plafond_attente_s": 1200,
+  "toasts": [
+    {
+      "t_s": 142.6,
+      "typ": "err",
+      "text": "Monat 2026-10 ist abgeschlossen — erst den Monat wieder öffnen"
+    }
+  ],
+  "build_debut": "index-BpVJWF4F.js",
+  "avant": {
+    "actives": 1,
+    "archivees": 2
+  },
+  "boutons_retour": 2,
+  "cible_id": "dfa3f147-e7de-4644-91a4-285456126800",
+  "dialogue_ouvert": true,
+  "capture_dialogue": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/temps7-wiederherstellen/A-dialogue-motif.png",
+  "clic_ok_a_t_s": 18,
+  "fait_atteint": false,
+  "secondes_jusqu_au_fait": 1200.4,
+  "vise": {
+    "actives": 2,
+    "archivees": 1
+  },
+  "dernier_etat": {
+    "actives": 1,
+    "archivees": 2
+  },
+  "apres_rechargement": {
+    "actives": 1,
+    "archivees": 2
+  },
+  "persiste": false,
+  "etat_final": {
+    "actives": 1,
+    "archivees": 2
+  },
+  "build_fin": "index-BpVJWF4F.js",
+  "bundle_stable": true,
+  "verdict_passe": "passe VALIDE — un seul morceau servi du début à la fin",
+  "ecritures_par_clef": {
+    "(sans clef)": 295,
+    "state:eventlog": 40,
+    "state:notifv2": 29,
+    "state:eventlog_stand": 30,
+    "state:eventlog_archiv_tag_2026-10-25": 6,
+    "state:eventlog_archiv_stand": 4,
+    "state:sentinelle": 1
+  },
+  "ecritures_total": 405,
+  "ecritures_verwaltung": []
+}
