@@ -30,3 +30,263 @@ que le socle ; la pose les jette d'un `git checkout` si elle préfère les refab
 `course.mjs` puis `gate-sweep.test.js`. Coût mesuré 65 min. Et `TABELLEN`/`VERROU`
 (`banc-jourjeu.test.js:53`/`:75`) devraient honorer `K2_AUS` comme leurs trois voisins, sinon
 le rejeu salit le dépôt quoi qu'on fasse.
+
+---
+
+## 25.10, D3 ③ — les deux RÜCKWEG `unterkunft` (groupes ①×③) : décrits, pas corrigés
+
+`src/__tests__/lauf4/gs0-d3-le-rueckweg-choisit-sa-donnee-chez-le-voisin.test.js` (6/6).
+**La garde `clientRequestId` n'est pour rien dans les deux rouges**, et la preuve le dit :
+le geste aller rend `clientRequestId: "lauf4:2026-11-28|…"` — la clef est frappée et elle
+marche. Les deux cellules étaient **PASS le 23.10** : ce sont deux des quatre reculs du rejeu,
+et les deux causes sont maintenant jouées et reproduites au motif exact.
+
+- **`unterkunftRepository.belegen` → `freigeben`** (« Belegung nicht gefunden »).
+  `beschreibungenAufloesen` résout `belegungId` AVANT l'adaptateur de la porte, et `satzWaehlen`
+  met à plat les `belegungen` de TOUTES les maisons. L'indice « m05 » n'écarte que ce qui peut
+  lui répondre (règle juste, écrite dans le fichier) : la Belegung du 27.11, **sans `maId` ni
+  lit**, y survit et, dernière du pool, l'emporte — chez **un autre hôte**. L'appel part avec la
+  maison de la recette et la Belegung du voisin. Le 23.10 la même Belegung muette était DANS
+  `vt2609-uk-02`, donc le dernier candidat était le bon : **le verdict de cette cellule dépend de
+  la maison où tombe un enregistrement qui ne sait pas répondre.** Vert et rouge étaient deux
+  coups de dé. Clause ② tient le témoin : muette chez l'hôte de la recette, la porte accepte.
+- **`unterkunftVertragRepository.anlegen` → `beenden`** (« Vertrag nicht gefunden »).
+  `argumenteBauen` tombe en `modus: "objet"` et passe UN objet là où la porte déclare quatre
+  positions : `beenden` reçoit l'objet comme `id`. Cause ligne à ligne : `parameterNamen` décline
+  à bon droit sur l'enveloppe `sSeriell` (`(...a) =>`), et `namenAusDeklaration` rend `null`
+  parce que `unterkunft/repository.js` déclare `beenden` **deux fois avec deux arités** —
+  `:1272 (id, bis, akteur, grund)` pour la Zuordnung, `:1515 (…, clientRequestId = null)` pour le
+  Vertrag, cinquième position **posée par GS① le 24.10 (a821eae5)**. C'est l'interaction ①×③ :
+  garde juste, porte juste, lecteur de signature du banc qui ne sait plus lire deux portes sœurs
+  homonymes. Clause ⑥ : aux quatre positions, le contrat se clôt (`Beendet`).
+
+**Aucune ligne de produit modifiée**, et deux fausses réparations nommées pour qu'on ne les tente
+pas : retirer `clientRequestId = null` de la ligne 1515 rouvrirait le défaut du groupe ① ;
+renommer une des deux portes sœurs pour arranger l'instrument serait la même faute à l'envers.
+**Propriétaire du remède : K2** (`banc/aufrufer.mjs`), classe C du §2, aux deux endroits nommés
+dans l'en-tête du banc ; pour le premier, le monde a sa part (**K3** : la Belegung du 27.11 n'a
+ni `maId` ni lit). La décision reste à la coordination.
+
+## 25.10, D3 ④ — `verwaltungRepository.urlaubSpeichern` DOUBLE CLICK + IDEMPOTENCE : **vrai défaut d'app, corrigé**
+
+`src/__tests__/lauf4/gs0-d3-un-champ-intouche-desarme-la-garde-du-double-clic.test.js` (6/6).
+Témoin sur la base : **3 rouges (①③⑥), 3 verts** ; avec le correctif, 6/6. Les 13 bancs de la
+maison qui jouent cette porte : **405 tests verts**, aucun recul.
+
+La garde contre le double départ existait (train 4, D1, 17.10, BUGS-947, `repository.js:2079`)
+et visait ce chiffre exact (« 30 -> 32 »). Elle ne fermait jamais, parce que les deux fonctions
+lisent la même saisie autrement : `feld` la lit comme une **différence** (avec `basis`, un champ
+intouché laisse passer la valeur fraîche — dessin du 03.09, juste), `zielErreicht` la lisait
+comme un **absolu**. Geste du 27.11 : `genommen: 6`, `basis.genommen: 6`, compte frais à 0 →
+`feld` écrit 0 (correct) et `zielErreicht` comparait 6 à 0 : jamais atteint. **Un seul champ
+intouché désarmait la garde pour les trois**, et la différence des autres se ré-appliquait à
+chaque départ du même formulaire : 28 → 30 → **32**, deux jours de congé par clic.
+
+Correctif : trois lignes dans `zielErreicht` — un champ auquel personne n'a touché
+(`saisie === basis`) n'a aucune cible à atteindre, il est arrivé par construction. Le dessin de
+`basis` n'est pas effleuré : un champ vraiment modifié reste jugé sur la valeur fraîche
+(clause ④, deux onglets). Pas de clef `clientRequestId` ici : la maison avait déjà écrit sa
+réponse à ce cas (« Une repetition DELIBEREE du meme chiffre ne change rien non plus : il y est
+deja ») — elle était fausse, elle devient vraie.
+**Les deux cellules devraient verdir au prochain rejeu** (le joueur rejoue avec le même `basis`) ;
+si elles ne verdissent pas, le joueur rafraîchit `basis` entre les deux appels et la cellule
+passe à K2 — la mesure tranchera, pas moi.
+
+## 25.10, D3 ⑤ — `aktenRepository.konsolidieren` LIVE RIGHT REMOVED : la porte a raison
+
+`src/__tests__/lauf4/gs0-d3-un-droit-retire-apres-la-construction-ne-retire-rien.test.js` (5/5).
+**Aucune ligne de produit modifiée.**
+
+La garde existe (`projekte/repository.js:255`) et c'est l'idiome posé le 18.10 pour cette porte
+même : *absent = l'ambiant, nommé = ce qui est nommé*. Mesuré dans les trois sens : surcharge
+**nommée** → refus ; champ **absent** → la porte lit l'ambiant → refus ; `schreibRechte: null`
+**nommé** → la porte juge la matrice d'usine (`akte` ouvert aux quinze, `roles.js:1586`) et écrit.
+Et c'est le troisième chemin que le banc emprunte : le contrôle rejoue `k.built`, construit AVANT
+`setSchreibRechteAktuell` (clause ④ : l'ordre des deux lignes de `pruefer.mjs`, et le champ de
+session qui lit l'ambiant à la construction, `aufrufer.mjs`). **Le retrait n'atteint jamais la
+porte.** Le retrait lui-même est bien formé (clause ⑤ : le reste n'est pas vide, donc pas de
+repli « surcharge inexploitable »).
+
+Remède chez **M4/K12** (`banc/pruefer.mjs` : reconstruire les arguments après le retrait, comme
+WRONG ACTOR reconstruit déjà sous une autre session) ou chez **K2** (`banc/aufrufer.mjs` : lire le
+champ de session paresseusement, à l'appel). **Fausse réparation nommée :** passer la porte de
+`=== undefined` à `== null` rendrait inatteignable le cas « aucune surcharge posée » et effacerait
+le correctif du 18.10 en croyant le prolonger. Toute porte qui reçoit `schreibRechte` comme champ
+de session est exposée au même décalage — la famille se mesure au rejeu, pas par déduction.
+
+## 25.10, D3 ⑥ — deux portes dont tout le travail de cloche est un RETRAIT
+
+`src/__tests__/lauf4/gs0-d3-une-cloche-retiree-par-le-geste-nest-pas-une-cloche-absente.test.js`
+(4/4). **Aucune ligne de produit modifiée.**
+
+`dokumentregisterZeigerRepository.vorschlagBestaetigen` et
+`durchfuehrungRepository.alleDurchgefuehrt` : « aucun avis n'est parti », colonne CODE verte.
+La ligne que le balayage cite pour preuve d'avis est un `zurueckziehen` dans les deux cas
+(`registerRepository.js:150`, `durchfuehrung/repository.js:65`) — « l'avis existe » et « un avis
+PART » ne sont pas la même mesure, deux verdicts sous un même mot (LOI ㉖). Le contrôle lit
+`neueMeldungen` (`sandkasten.mjs:370`), la différence de la boîte PAR IDENTIFIANT, en ne
+parcourant que `nach` : une entrée qui DISPARAÎT n'est jamais regardée. Joué : la question est
+dans la boîte, la réponse la retire, la boîte perd une entrée — et le contrôle voit `[]`.
+
+Le retrait EST le travail de ces deux portes, et la maison l'écrit en clair : « C'est par sa
+disparition que le lecteur l'apprend » (`registerRepository.js:487`) et « §11.1 : l'émetteur
+RETIRE sa cloche quand le fait est réglé » (étalon n°184). Leur faire envoyer un avis pour verdir
+ajouterait une cloche que personne n'a demandée et déferait deux doctrines écrites.
+Troisième cas de la même famille après `verwaltungRepository.mitarbeiterEntfernt`.
+Le contrôle sait déjà voir un changement sous un id connu (`wieder: true`) ; il lui manque le
+signe opposé. **Propriétaire : M4/K12** (`banc/pruefer.mjs`, `banc/sandkasten.mjs`), classe C.
+
+**État D3 : 19 des 28 cellules ont un verdict.** Restent 9 — `zeigerSetzenViele` RÜCKWEG,
+`zeigerWiederOeffnen` NOTIF, `fahrgemeinschaften.durchgefuehrtSetzen` RÜCKWEG,
+`fahrgemeinschaften.empfangBestaetigen` NOTIF, `koordination.entscheidungAblehnen` RÜCKWEG,
+`projekteRepository.anlegen` NOTIF, `qmFreigabeRepository.freigabeErteilen` AUDIT,
+`todoRepository.aufgabeErinnerungenSenden` RÜCKWEG, `unterkunftRepository.freigeben` NOTIF.
+
+## 25.10, D3 ⑦ — deux RÜCKWEG rouges pour la trace qu'ils gardent exprès
+
+`src/__tests__/lauf4/gs0-d3-la-trace-que-le-rueckweg-garde-expres.test.js` (4/4).
+**Aucune ligne de produit modifiée** — et surtout pas ces deux-là.
+
+`dokumentregisterZeigerRepository.zeigerSetzenViele` et
+`koordinationRepository.entscheidungAblehnen` : dans les deux preuves l'inverse a **réussi**
+(`mesure.ergebnis: "ok"`), et le seul écart relevé est ce que l'inverse écrit **par doctrine** —
+`geschlossenAm/geschlossenVon/grund` pour la clôture d'un Zeiger (« le lien se CLÔT avec son
+motif, il ne s'efface pas »), `zurueckgezogen/zurueckGrund/zurueckVon/zurueckAm` pour la reprise
+d'un refus (la ligne reste lisible). Joué : l'écart mesuré est **exactement** ces champs, pas un
+de plus.
+
+Le contrôle dit lui-même que cette trace n'est pas un écart — *quand le geste déclare ses
+lecteurs* : « La trace que le Rückweg garde exprès (corbeille, n°430 ; la décision reprise,
+`gepruefetZurueck`) n'est pas un écart. Sans lecteur, on retombe sur le footprint du magasin, plus
+strict. » Or les **deux** gestes déclarent `lesen: []`. Ce n'est donc ni la porte ni le contrôle :
+c'est la **fiche** qui ne nomme pas le lecteur de son écran. **Propriétaire : M4** (le registre
+des gestes / le Drehbuch) — nommer le lecteur, et les deux cellules se jugeront « comme l'écran le
+relit ». Effacer la trace pour verdir serait éteindre une clause pour verdir.
+
+**État D3 : 21 des 28 cellules ont un verdict.** Restent 7 — `zeigerWiederOeffnen` NOTIF,
+`fahrgemeinschaften.durchgefuehrtSetzen` RÜCKWEG, `fahrgemeinschaften.empfangBestaetigen` NOTIF,
+`projekteRepository.anlegen` NOTIF, `qmFreigabeRepository.freigabeErteilen` AUDIT,
+`todoRepository.aufgabeErinnerungenSenden` RÜCKWEG, `unterkunftRepository.freigeben` NOTIF.
+
+## 25.10, D3 ⑧ — trois boîtes silencieuses, trois raisons, aucun défaut de produit
+
+`src/__tests__/lauf4/gs0-d3-trois-boites-silencieuses-trois-raisons.test.js` (4/4).
+**Aucune ligne de produit modifiée.**
+
+- **`unterkunftRepository.freigeben`** (12-02:77) : l'avis de sortie est adressé `ma:<maId>` et
+  la porte le garde derrière `if (b.maId)`. La preuve nomme la Belegung jouée —
+  `aufruf.objekt.belegungId = "0cff3e52…"`, **la Belegung du 27.11 sans `maId` ni lit**, celle-là
+  même que le banc D3 ③ a trouvée au cœur du RÜCKWEG de `belegen`. **Les deux cellules ont une
+  seule racine** : l'adaptateur résout la phrase sur la collection mise à plat de toutes les
+  maisons et tombe sur l'enregistrement qui ne répond à aucun indice. Témoin joué : la même porte,
+  une Belegung AVEC son homme → l'avis part chez lui. Propriétaire **K2** (+ **K3** pour le monde).
+- **`fahrgemeinschaften.empfangBestaetigen`** (12-09:44) : garde `fg.fahrer.maId !== maId` — on ne
+  se sonne pas soi-même. Joué dans les deux sens : le conducteur pour lui-même ne sonne personne,
+  un passager sonne le conducteur. Le contrôle sait déjà rendre « rien d'éprouvé » quand les avis
+  déclarés sont tous CONDITIONNELS ; il faut que la fiche déclare la condition. Propriétaire **M4**.
+- **`projekteRepository.anlegen`** (11-27:295) : son corps (l.321-373) ne porte **aucun** appel
+  d'avis ; la cellule NOTIFICATION du registre cite `zeile: 532`, qui est dans `varianteAnnehmen`
+  (l.507+). Le vert de la colonne CODE est une **misattribution** — la cellule aurait dû être N0,
+  donc PASS. Propriétaire : le balayage (`scripts/v10/gardes/gate-sweep.mjs`, colonne CODE de
+  NOTIFICATION), hors §3 : **à signer par la coordination, je ne lui invente pas de lot.**
+
+**État D3 : 24 des 28 cellules ont un verdict.** Restent 4 — `zeigerWiederOeffnen` NOTIF,
+`fahrgemeinschaften.durchgefuehrtSetzen` RÜCKWEG, `qmFreigabeRepository.freigabeErteilen` AUDIT,
+`todoRepository.aufgabeErinnerungenSenden` RÜCKWEG.
+
+## 25.10, D3 ⑨ — `qmFreigabeRepository.freigabeErteilen` AUDIT : un rouge qui doit rester nommé
+
+`src/__tests__/lauf4/gs0-d3-un-role-avec-un-suffixe-passe-pour-une-personne.test.js` (4/4).
+**Aucune ligne de produit modifiée.**
+
+Le juge garde ce rouge exprès (`banc/pruefer.mjs:124-128`) et il a raison ; ce banc ne le dément
+pas, il en mesure les trois morceaux. ① Le geste passe `"von":"Qualitätsmanagement VT2609"`
+(`kontrollen.mjs`) : le libellé du profil `qm` (`roles.js:42`) suivi du nom de la campagne — même
+forme que le `"wer":"Fuhrpark-Manager"` déjà relevé. ② `akteurPerson` (`lib/verlauf.js:161-179`)
+n'écarte qu'un mot de rôle **EXACT** (`ROLLEN_WORTE`) : « Qualitätsmanagement » est écarté,
+« Qualitätsmanagement VT2609 » passe. Joué dans les trois cas (rôle suffixé → au journal ; mot
+exact → la session ; personne → la personne). ③ Le nom ATTENDU est fabriqué par le banc —
+« Le QM n'a pas de fiche dans le monde VT2609 : son nom est celui de son compte »
+(`banc/akteure.mjs:46-47`). Les deux côtés sont des rôles : il n'y a pas d'homme, le QM est joué
+par un **compte de rôle**.
+
+Ce qui se décide et que je ne décide pas : faire écarter un libellé de rôle **avec suffixe**
+déplacerait une frontière dans `lib/verlauf.js` (propriétaire `lib` = **D1**) et toucherait les
+vingt modules qui journalisent ; et même écarté, la signature retomberait sur la session, le même
+compte de rôle. **La vraie question est de produit : que signe un compte de rôle ?** La maison ne
+l'a, à ma lecture, jamais écrit. Ce qui se corrige sans décision, et que je nomme sans le prendre :
+que le geste cesse de passer un rôle comme auteur (**K2**), et que le monde porte une personne pour
+le QM si la maison veut une signature (**K3**).
+
+**État D3 : 25 des 28 cellules ont un verdict.** Restent 3, non encore instruites —
+`dokumentregisterZeigerRepository.zeigerWiederOeffnen` NOTIF (12-04:535),
+`fahrgemeinschaftenRepository.durchgefuehrtSetzen` RÜCKWEG (11-28:682, « Fahrgemeinschaft nicht
+gefunden » — probablement la même résolution de phrase que D3 ③),
+`todoRepository.aufgabeErinnerungenSenden` RÜCKWEG (12-08:203, « keine Erinnerung offen »).
+
+## 25.10, D3 ⑩ — `zeigerWiederOeffnen` NOTIF : l'avis EST parti, la différence ne le voit pas
+
+`src/__tests__/lauf4/gs0-d3-un-avis-reposes-sous-son-propre-id-est-invisible-a-la-difference.test.js`
+(4/4). **Aucune ligne de produit modifiée.**
+
+La preuve se contredit dans sa propre ligne : le motif dit « aucun avis n'est parti », et le
+RETOUR du geste porte l'avis en entier — `meldung: { id: "dokumentregister_zeiger:geoeffnet:…",
+an: "dispo:verwaltung", titel: "Zurückgenommene Zuordnung wurde wieder geöffnet" }`, avec
+`frage: null` (juste : `zeiger.bestaetigt` est `true`, et le correctif T10 ne vise que la
+proposition NON confirmée). Le contrôle ne lit que la DIFFÉRENCE de la boîte (`neueMeldungen`),
+et l'id de cette cloche est **déterministe** : quand la boîte la portait déjà à l'identique, la
+reposer ne change rien — « reposer deux fois ne sonne qu'une fois » (règle 19).
+Joué : premier aller-retour → la différence voit la cloche ; second → la porte rend encore son
+avis, la boîte le porte toujours, et la différence est **vide**. Le motif du rejeu, reproduit.
+
+Le remède est dans l'instrument : les portes RENDENT le sort de leur avis depuis le 23.10
+(« ET ELLE REND LE SORT DE L AVIS … l emetteur ne pouvait pas savoir si l avis etait parti »,
+`verwaltung/repository.js:53`), et le contrôle jette le retour. **Propriétaire : M4/K12**
+(`banc/pruefer.mjs`, `banc/sandkasten.mjs`), classe C. **Ne pas rendre l'id unique par appel** :
+c'est lui qui empêche la boîte de s'empiler.
+
+**État D3 : 26 des 28 cellules ont un verdict.** Restent 2 —
+`fahrgemeinschaftenRepository.durchgefuehrtSetzen` RÜCKWEG (11-28:682) et
+`todoRepository.aufgabeErinnerungenSenden` RÜCKWEG (12-08:203).
+
+## 25.10, D3 ⑪ — les deux derniers RÜCKWEG : deux phrases que le résolveur ne sait pas lire
+
+`src/__tests__/lauf4/gs0-d3-deux-phrases-que-le-resolveur-ne-sait-pas-lire.test.js` (4/4).
+**Aucune ligne de produit modifiée.**
+
+Dans les deux cas l'aller a réussi et c'est l'appel de l'INVERSE qui se fait refuser, parce que
+la recette décrit sa donnée au lieu de la porter :
+- **`todoRepository.aufgabeErinnerungenSenden`** — `aufgabeId: "{id de l'Aufgabe du Lohn échue le
+  07.12.}"`. `listeDerTor` essaie `uebersicht` EN PREMIER, et `todo/repository.js:64` dit
+  `async uebersicht() { return koordinationRepository.uebersicht(); }` : le champ `aufgabeId`
+  reçoit l'identifiant d'un enregistrement de **koordination**, et la porte sœur répond à juste
+  titre « keine Erinnerung offen ». C'est mot pour mot la cause que l'auteur du résolveur avait
+  déjà nommée pour `unterkunftRepository.nachfassBestaetigen`.
+- **`fahrgemeinschaftenRepository.durchgefuehrtSetzen`** — `id: "{id de la Fahrgemeinschaft
+  Bestätigt VT2609-B01 Frankfurt du 2026-11-28 (m03 + m04 + m05)}"`. Des quatre indices du
+  résolveur (homme, chantier, montant, nom cité), l'indice d'homme est **inerte** sur une
+  Fahrgemeinschaft (GS③ a essayé de l'armer et a retiré l'essai après mesure), et la date comme
+  le statut n'ont aucun lecteur. Joué : sur un parc à deux Fahrgemeinschaften du même chantier,
+  le résolveur prend **l'autre**. Témoin : la porte accepte parfaitement l'identifiant décrit, et
+  refuse à juste titre ce qui n'est pas une Fahrgemeinschaft.
+
+Les deux remèdes sont chez **K2** (`banc/aufrufer.mjs`) et aucun n'est d'une ligne : choisir la
+méthode de lecture d'après le CHAMP résolu (ou la déclarer en fiche) ; savoir lire une date et un
+statut. Un **injouable nommé** vaudrait mieux que ces deux rouges.
+
+---
+
+# D3 TERMINÉ — **28 des 28 cellules ont un verdict**
+
+**Corrections de produit (2 défauts d'app réels, bancs rouges d'abord, témoins sur la base) :**
+la clef `clientRequestId` portée par l'écran sur trois composants `unterkunft` + le journal qui
+nommait un rôle au lieu d'une personne (`FuhrparkBereich.jsx`, `App.jsx` 1:1) — et
+`urlaubSpeichern`, où un champ intouché désarmait la garde du double clic (deux jours de congé par
+clic, 405 tests de la maison verts après).
+**Tout le reste est instruit et nommé, sans toucher au produit** : 26 cellules dont les causes se
+répartissent entre **K2** (résolution des phrases, ordre des méthodes de lecture, gestes qui
+portent un rôle comme auteur), **M4/K12** (le contrôle ⑩ aveugle au retrait et au repost ; les
+arguments rejoués avant le retrait du droit ; les fiches sans `lesen` ni condition déclarée),
+**K3** (le monde : une Belegung sans `maId`, pas de personne pour le QM), le **balayage lui-même**
+(une cellule NOTIFICATION attribuée à la mauvaise porte) et **une décision de produit** que la
+maison n'a jamais écrite (que signe un compte de rôle ?).

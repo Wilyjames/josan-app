@@ -2076,8 +2076,27 @@ const kv = {
     //  et sans seconde ligne au Verlauf. Une repetition DELIBEREE du meme
     //  chiffre ne change rien non plus : il y est deja.
     // ------------------------------------------------------------
+    // 25.10.2026 · LOT GATE-SWEEP-0 (D3) — UN CHAMP INTOUCHE DESARMAIT LA GARDE
+    // POUR LES TROIS. Mesure du rejeu (BEWEIS-BANC-2026-11-27.jsonl:354, deux
+    // cellules) : anspruch 30 -> 32, le defaut que la garde ci-dessus visait,
+    // encore vivant. La cause est que les deux fonctions lisent la MEME saisie
+    // autrement : `feld` la lit comme une DIFFERENCE (avec basis, un champ
+    // intouche laisse passer la valeur fraiche — le dessin du 03.09, et il est
+    // juste), `zielErreicht` la lisait comme un ABSOLU. Pour le geste du 27.11
+    // (`genommen: 6`, `basis.genommen: 6`, compte frais a 0), `feld` ecrit 0 et
+    // `zielErreicht` comparait 6 a 0 : jamais atteint, donc la garde ne fermait
+    // jamais, donc la difference des AUTRES champs se re-appliquait a chaque
+    // depart du meme formulaire — deux jours de conge par clic.
+    // UN CHAMP AUQUEL PERSONNE N'A TOUCHE N'A AUCUNE CIBLE A ATTEINDRE : il est
+    // arrive par construction. Un champ vraiment modifie continue d'etre juge
+    // sur la valeur fraiche, donc deux onglets qui changent deux champs
+    // differents gardent chacun le sien.
     const zielErreicht = (name, frisch) => {
       const saisie = zahlOderNull(konto[name]);
+      if (basis && saisie != null) {
+        const b = zahlOderNull(basis[name]);
+        if (b != null && saisie === b) return true;
+      }
       return (saisie == null ? 0 : saisie) === (+frisch || 0);
     };
     if (bisher.jahr === zielJahr && !ueb.uebernommen
