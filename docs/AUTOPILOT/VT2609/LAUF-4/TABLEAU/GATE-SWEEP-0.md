@@ -658,3 +658,42 @@ correctif**, et je ne l'élargis pas au lot.
 `vonName` signerait « Kanal » au lieu de la personne connectée — un auteur qui n'est personne.
 
 **État D2 : 7 des 10 cellules ont un verdict.**
+
+## D2 ④ — `lnDossierRepository.phaseZuruecknehmen` NOTIFICATION : une annotation écrite une fois et lue par personne
+
+**Banc** : `src/__tests__/lauf4/gs0-d2-une-annotation-ecrite-une-fois-et-lue-par-personne.test.js` — 4/4.
+**Preuve** : `BEWEIS-BANC-2026-11-26.jsonl:704` — « aucun avis n'est parti », `mesure: { avis: [] }`.
+C'est exact, et c'est le métier de la porte : son unique geste de cloche est
+`notificationsRepository.zurueckziehen(glockenId(k))` (`ln/dossierRepository.js:213`).
+
+**Cinquième porte de la même famille.** Après `mitarbeiterEntfernt`, `vorschlagBestaetigen`,
+`alleDurchgefuehrt` (D3) et `erklaerungZurueckziehen` (D1 ⑥). La raison instrumentale est toujours la
+même et elle est **jouée ici, pas déduite** : `neueMeldungen(vor, nach)` (`sandkasten.mjs:370`)
+n'itère que `nach.meldungen` — une entrée qui disparaît n'est jamais parcourue. Le banc le montre
+dans les deux sens : `neueMeldungen(vor, nach)` rend `[]`, `neueMeldungen(nach, vor)` rend 1.
+
+**Mais cette cellule dit quelque chose de plus, et c'est le cœur du constat.** La fiche avait écrit le
+retrait **deux fois** :
+- dans `glocke[0].wirkung` : « retrait : la cloche ln-phase:<key> posée par phaseSetzen est retirée
+  (zurueckziehen), **aucun nouvel avis** » ;
+- dans son `zweifel` : « la reprise ne pose aucun avis … **un contrôle qui cherche une cloche arrivée
+  ne la trouvera pas** ».
+
+**Mesuré sur le registre entier** : des centaines d'entrées `glocke`, **une seule** porte une
+annotation `wirkung` — celle-ci — et le mot n'existe **nulle part** dans `banc/pruefer.mjs`. L'auteur
+de la fiche a nommé le piège dans un champ que personne ne lit.
+
+**Et l'échappatoire qui aurait marché existe, largement utilisée** : `ohne.NOTIFICATION` (« N0 : aucun
+avis ne part »), **266** fiches la portent. Celle-ci ne porte qu'un `ohne.RÜCKWEG`.
+
+**Propriétaire du remède, deux portes d'entrée** :
+- **K2/K4**, la fiche — un `ohne.NOTIFICATION` comme les 266 autres : la cellule devient un
+  NICHT_SPIELBAR **nommé** au lieu d'un FAIL ;
+- **M4/K12**, le juge — que NOTIFICATION lise `glocke[].wirkung` quand elle commence par « retrait »,
+  ou que `neueMeldungen` sache dire ce qui a **disparu** : cela réglerait les **cinq** portes de la
+  famille d'un coup, au lieu d'une fiche à la fois.
+
+**Aucune ligne de produit ne change** : le retrait de la cloche est la doctrine même du chemin de
+retour (`ohne.RÜCKWEG` de cette fiche : « la cloche ln-phase a disparu de dispo:lnb »), et elle est juste.
+
+**État D2 : 8 des 10 cellules ont un verdict.**
