@@ -1,0 +1,75 @@
+{
+  "schema": "t15b-ist-chapitre-v1",
+  "chapitre": 18,
+  "lot": "T15-B",
+  "quand": "2026-10-25T08:14:00.981Z",
+  "cible": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "build_servi": "index-C6paDQ0l.js",
+  "regle": "Aucune ecriture dans l app. Aucun objet cree pour faire passer une mesure.",
+  "instances": [
+    {
+      "id": "S089-M04",
+      "mode_attendu": "DENY",
+      "statut": "PASS",
+      "assertions": {
+        "S089.DENY": true
+      },
+      "preuve": [
+        "evidence/S089-M04/",
+        "evidence/S089-journal/chap18-balayage.json",
+        "evidence/S089-journal/chap18-ln-unterwegs.json"
+      ],
+      "motif": "Balayage des 7 onglets du salarie p-sim5-m04 : aucune porte de depot LN (pas d entree Leistungsnachweise sous Antraege, pas de LN selbst hochladen, pas de Rueckgabe, pas de Als unterschrieben anerkennen). Seul element etiquete LN : le cache hors-ligne ln-unterwegs, bouton ln-unterwegs-uebertragen DESACTIVE.",
+      "portee_de_la_preuve": "Monde sans chantier B : le refus est vrai tel qu ecrit mais NON DISCRIMINANT (ne prouve pas la discrimination par responsabilite LN). A rejouer en opposant M03 ALLOW a M04/M05 DENY quand B et le LN de M03 existeront."
+    },
+    {
+      "id": "S089-M05",
+      "mode_attendu": "DENY",
+      "statut": "PASS",
+      "assertions": {
+        "S089.DENY": true
+      },
+      "preuve": [
+        "evidence/S089-M05/",
+        "evidence/S089-journal/chap18-balayage.json",
+        "evidence/S089-journal/chap18-ln-unterwegs.json"
+      ],
+      "motif": "Idem M04 sur p-sim5-m05 (Elena Beispiel) : aucune porte de depot LN ; ln-unterwegs present, Jetzt uebertragen desactive.",
+      "portee_de_la_preuve": "Meme reserve que S089-M04."
+    },
+    {
+      "id": "S091",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S091.P01": null,
+        "S091.P02": null,
+        "S091.P03": null,
+        "S091.P04": null,
+        "S091.P05": null,
+        "S091.N01": null,
+        "S091.N02": null,
+        "S091.N03": null
+      },
+      "preuve": [
+        "evidence/S091-lnb-ln/sonde.json",
+        "evidence/S091-lnb-dossier/sonde.json"
+      ],
+      "motif": "Aucun LNW de C : le chantier C (SIM-C) n existe pas dans le monde mesure, et le LN-Dossier (266 entrees) ne porte que U310 Baustelle Muster A et VT2609-B01..B07. La vue documentaire ne contient ni Angaben ni stimmen nicht : l entree du contrat n a aucun document sur lequel s ouvrir.",
+      "prealables": [
+        "chantier C (SIM-C) cree",
+        "LN de C prepare/libere (chapitres 16-17)",
+        "version identifiee",
+        "donnee contestable posee"
+      ]
+    }
+  ],
+  "bilan": {
+    "PASS": 2,
+    "FAILED": 0,
+    "BLOCKED_AMONT": 1,
+    "BLOCKED_CALENDAR": 0,
+    "BLOCKED_ENV": 0
+  }
+}
