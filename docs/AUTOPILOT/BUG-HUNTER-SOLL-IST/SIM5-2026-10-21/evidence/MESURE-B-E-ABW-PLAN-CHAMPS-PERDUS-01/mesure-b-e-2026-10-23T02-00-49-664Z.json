@@ -1,0 +1,43 @@
+{
+  "quand_debut": "2026-10-23T02:00:25.311Z",
+  "maison_posee_apres_reload": {
+    "ok": true,
+    "haus": true,
+    "profilwahl": false,
+    "tiles": 0,
+    "formular": false,
+    "laedt": false,
+    "pfad": "/plan",
+    "versuche": 7
+  },
+  "build_servi": "index-6_SYAMZ3.js",
+  "bundle_attendu_train2": "index-6_SYAMZ3.js",
+  "bundle_correspond": true,
+  "lignes_D_trouvees": 5,
+  "bi_cible": "16",
+  "pnr_avant": "SIM-D",
+  "fuellen_pnr": {
+    "ok": true,
+    "art": "feld"
+  },
+  "mesure_e_delai": {
+    "requete_plan_woche_schreiben_vue": true,
+    "requetes": [
+      {
+        "horodatage": "2026-10-23T02:00:40.540Z",
+        "methode": "POST",
+        "chemin": "/rest/v1/rpc/plan_woche_schreiben",
+        "statut": 200
+      }
+    ],
+    "elapsed_ms_jusqu_a_la_reponse": 1984,
+    "sous_8s": true
+  },
+  "mesure_b_mot_persistant": {
+    "mot_persistant_kv_kopie_misslungen_present": false
+  },
+  "pnr_apres_saisie_immediate": "SIM-D-mesure-1792720838704",
+  "pnr_apres_reload": "SIM-D-mesure-1792720838704",
+  "tient_apres_reload": true,
+  "quand_fin": "2026-10-23T02:00:49.276Z"
+}

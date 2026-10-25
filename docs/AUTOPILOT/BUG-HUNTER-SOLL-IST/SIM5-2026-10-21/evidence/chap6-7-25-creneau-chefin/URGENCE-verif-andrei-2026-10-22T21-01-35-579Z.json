@@ -1,0 +1,15 @@
+{
+  "quand": "2026-10-22T21:01:26.402Z",
+  "build_servi": "index-Bm9QYjqY.js",
+  "compteur_schicht_nicht_bestaetigt": "🧭\nKOMPASS\n🕒\nSchicht nicht bestätigt\n14",
+  "nb_lignes_en_attente": 14,
+  "andrei_encore_dans_wer_hat_nicht": true,
+  "andrei_ligne_texte": "Andrei Popescu\n1 offen\n📤 Plan noch nicht gesendet\nStufe 1\n⌛ SCHICHT LIEGT IN DER VERGANGENHEIT — NUR DER EINSATZLEITER KANN NOCH NACHTRAGEN\n⚠ kein Telefon\n💬 Rückmeldung erfassen",
+  "entschieden_header_texte": "ENTSCHIEDEN (1)",
+  "nb_entschieden": 1,
+  "entschieden_contient_andrei": true,
+  "entschieden_textes": [
+    "✓ bestätigt Andrei Popescu · Di 06:00-18:00 · VT2609-B02 Mannheim „SIM5 S1-bureau : mesure S034, reprise reversible“ — validiert · p-rolle-chefin@josan-test.invalid · 22.10., 22:59 ↩ Rückgängig"
+  ],
+  "verdict": "CONFIRME PROBLEMATIQUE : Andrei Popescu apparait dans ENTSCHIEDEN -- une vraie ecriture a eu lieu sur un vrai salarie. RETRAIT NECESSAIRE (rueck-zuruecknehmen avec motif) avant de fermer."
+}

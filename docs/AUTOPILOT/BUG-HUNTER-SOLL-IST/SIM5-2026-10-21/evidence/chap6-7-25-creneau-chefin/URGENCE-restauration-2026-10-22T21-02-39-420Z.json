@@ -1,0 +1,9 @@
+{
+  "quand": "2026-10-22T21:02:01.146Z",
+  "build_servi": "index-Bm9QYjqY.js",
+  "ligne_trouvee": true,
+  "texte_avant_retrait": "✓ bestätigt Andrei Popescu · Di 06:00-18:00 · VT2609-B02 Mannheim „SIM5 S1-bureau : mesure S034, reprise reversible“ — validiert · p-rolle-chefin@josan-test.invalid · 22.10., 22:59 ↩ Rückgängig",
+  "bouton_visible": true,
+  "boite_motif_ouverte": true,
+  "erreur": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.frage-box').getByRole('button', { name: /^(OK|Bestätigen|Zurücknehmen|Rückgängig)/i }).first()\u001b[22m\n"
+}
