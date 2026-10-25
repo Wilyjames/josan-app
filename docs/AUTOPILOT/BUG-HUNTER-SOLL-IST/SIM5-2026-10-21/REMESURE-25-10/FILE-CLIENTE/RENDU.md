@@ -197,17 +197,11 @@ suivi ; le diff ne touche QUE des numéros de ligne de `verlauf.js`).
 - **Je n'ai rien mesuré sur staging moi-même.** Tous mes nombres viennent du
   banc, sur ce dépôt. Le gain réel sur staging reste à constater après la POSE —
   et **la production n'a jamais été mesurée**, ni par KW45 ni par moi.
-- **Un écart avec KW45 que je ne lisse pas.** KW45 compte **45 réécritures** de
-  l'archive pour un geste ; sur ce dépôt, le n°484 (`EVENTLOG_RAND = 50`, 12.10)
-  n'en produit qu'**une par cinquante lignes** — 45 réécritures demanderaient
-  ~2 250 lignes de journal, ce que les 278 écritures totales de la mesure
-  excluent. Deux explications tiennent, et je n'ai pas de quoi trancher depuis
-  ce dépôt : soit le staging sert un bundle **antérieur au n°484**, soit un
-  **autre chemin** réécrit cette clef (la file d'attente `ausstand`, qui dépose
-  et rejoue le corps entier, est le premier endroit où je regarderais). **Le
-  coût PAR réécriture, lui, est identique dans les deux lectures**, et c'est lui
-  que cette correction supprime. Si le staging est bien en retard d'un bundle,
-  le gain réel sera **plus grand** que ce que mon banc annonce, pas plus petit.
+- **~~Un écart avec KW45 que je ne lisse pas.~~ — RÉSOLU, voir le §12.** Il
+  l'est dans les deux sens : la première branche est tombée (le staging a bien
+  le n°484), et la seconde est désormais mesurée. Le gain réel est **plus
+  grand** que ce que j'annonçais, comme je le pressentais — mais par un
+  mécanisme que je n'avais pas prévu.
 
 ## 10. Registre et bandeaux (④ du mandat)
 
@@ -229,3 +223,99 @@ suivi ; le diff ne touche QUE des numéros de ligne de `verlauf.js`).
 **Je n'ai rien posé.** Staging uniquement, production interdite ; la correction
 entre par un train, et c'est la fenêtre POSE qui pose. Aucune donnée, aucun
 rôle, aucune affectation n'a été créé ou modifié pour faire passer une mesure.
+
+---
+
+## 12. L'écart avec KW45, résolu — et le gain rechiffré sur le compte RÉEL
+
+*(ajouté après coup, sur une mesure de la coordination que j'ai revérifiée)*
+
+### 12.1 La première branche est éliminée — vérifiée, pas crue
+
+La coordination m'a signalé que le staging sert l'assise `0b36408ba`. **Je l'ai
+revérifiée sur ce dépôt plutôt que de la croire sur parole :**
+
+```
+git diff 0b36408ba 5037cec25 -- src/lib/verlauf.js   →  VIDE (0 ligne)
+git show 0b36408ba:src/lib/verlauf.js                →  « const EVENTLOG_RAND = 50 »
+```
+
+`verlauf.js` est **identique** entre ce que staging sert et mon arbre, et le
+n°484 y est. **Le staging a le paquet.** Mon hypothèse « bundle antérieur »
+tombe.
+
+### 12.2 La seconde branche, mesurée : le paquet ne borne pas toujours
+
+Reste « un autre chemin ». Ce n'en est pas un : c'est **le même chemin, dans un
+régime que je n'avais pas joué**. Le paquet est pris ainsi (`verlauf.js`) :
+
+```js
+const kopf = alle.slice(0, Math.min(Math.max(genug, zuviel), alle.length - 1));
+```
+
+Il est **plafonné par `alle.length - 1`** — par ce que la tranche
+d'**aujourd'hui** porte, et rien d'autre. Or depuis le n°484 la fenêtre vive est
+une **famille** (le jour, plus les jours précédents) dont le total vit dans un
+compteur. Les entrées des jours précédents n'entrent dans le paquet que par
+`liveScheiben()`, une lecture par **préfixe**. **Quand cette lecture revient
+TRONQUÉE** — le plafond du serveur, que la coordination a elle-même relevé comme
+la seule requête de l'app au-dessus de 100 ms au staging — `scheiben` vaut
+`null`, et le paquet ne peut plus venir que de la tranche du jour.
+
+Si celle-ci est presque vide pendant que le compteur est au-dessus des cinq
+cents, alors à chaque acte : `zuviel > 0`, mais `kopf` est plafonné à une
+poignée d'entrées. **Une entrée archivée, une réécriture entière de l'archive,
+et cela à chaque acte.**
+
+C'est mot pour mot « 101 écritures pour cent actes » — le défaut que le n°484
+cite dans son propre commentaire comme celui qu'il ferme. **Il le ferme quand le
+paquet est disponible ; pas quand il ne l'est pas.**
+
+**Mesuré** (clause ⑦ du banc, 10 actes) : **10 écritures d'archive**. Le régime
+est bien celui-là, et il donne les 45 réécritures de KW45 pour un geste de ~45
+lignes.
+
+### 12.3 Le gain, rechiffré — les deux côtés mesurés
+
+La clause ⑦ a été jouée **telle quelle sur un arbre témoin à `5037cec25`**
+(worktree séparé, le code d'avant), même semence. Ce ne sont donc pas deux
+nombres dont l'un serait déduit de l'autre :
+
+| dans le régime réel du staging, 10 actes | avant | après |
+|---|---:|---:|
+| écritures d'archive | 10 | 10 *(inchangé : pas mon chantier)* |
+| **octets d'archive émis** | **40 697 590** | **9 692** |
+| par écriture | 4 069 759 | 969 |
+| | | **×4 199** |
+
+**Et le compte se referme sur la mesure de KW45** : 45 réécritures × ~2,9 Mo de
+tranche de jour font bien les **129,2 Mo** relevés, soit les 97 % des octets du
+geste. **Le mécanisme est expliqué de bout en bout.**
+
+> Le gain que j'annonçais au §3 (26× sur le geste) était chiffré sur le compte
+> **théorique** « une réécriture pour cinquante lignes ». Sur le compte **réel**,
+> il est de **trois ordres de grandeur**. Je corrige mon propre chiffre plutôt
+> que de laisser le plus flatteur des deux : les deux sont mesurés, mais un seul
+> décrit le staging.
+
+### 12.4 Ce que je NE corrige pas, et que je signale fort
+
+**Le paquet qui ne borne pas est un défaut distinct, et je ne l'absorbe pas.**
+Il appartient au n°484 — la borne de la fenêtre vive — et le corriger
+changerait la politique d'éviction, ce qui n'est ni mon mandat ni mesuré
+suffisamment pour être fait vite. Je le laisse donc **établi par un banc qui le
+reproduit** (clause ⑦) plutôt que corrigé à la hâte.
+
+Il mérite son propre lot, pour deux raisons :
+
+1. **Il multiplie par ~45 le coût de tout ce que le journal écrit**, le mien
+   corrigé comme le reste. Ma correction retire 97 % des octets du geste ; lui
+   retirerait encore un facteur sur ce qui reste.
+2. **Il frappe aussi `state:eventlog`**, la fenêtre vive, réécrite entière à
+   chaque ligne (~146 ko par ligne, §8) — c'est-à-dire l'écart S024 déjà ouvert.
+   Les deux sont probablement le même chantier.
+
+> **À la coordination** : ma clause ⑦ est un banc qui reproduit ce régime en
+> trois lignes de semence (compteur au-dessus de la borne, tranche du jour
+> presque vide, lecture par préfixe tronquée). Qui prendra ce lot n'aura pas à
+> le redécouvrir.

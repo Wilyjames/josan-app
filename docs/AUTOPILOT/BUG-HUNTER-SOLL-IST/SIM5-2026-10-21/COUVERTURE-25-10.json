@@ -3061,7 +3061,10 @@
    "remplace": "ABW-S013-S017-S019-S020-PERSISTANCE-RECONFIRME-24-10",
    "hors_cause": "storage.js et sa file par clef : la derive du battement les met hors de cause (temps 5 bis §1). Serveur : hors de cause (~108-260 ms, les deux mondes indiscernables).",
    "correctif_propose": "lot-file-cliente-latenz : la tranche d'archive porte l'HEURE et non plus le seul jour (verlauf.js, archivScheibeKey). Banc : src/__tests__/sim5-file-cliente-01-das-tagesarchiv-das-sich-ganz-neu-schreibt.test.js. Mesure au banc : le cout d'une ligne cesse de dependre de l'heure qu'il est (rapport 5,9x -> 1,0x), et le geste emet 26 fois moins d'octets.",
-   "non_pose": "correctif non pose : il entre par un train, la fenetre POSE pose."
+   "non_pose": "correctif non pose : il entre par un train, la fenetre POSE pose.",
+   "compte_reel": "45 reecritures d'archive pour UN geste, et le compte est explique : le paquet du n°484 est plafonne par `alle.length - 1` (la tranche du JOUR), donc quand liveScheiben() revient TRONQUEE (plafond du serveur) et que la tranche du jour est presque vide, chaque acte archive ~1 entree et reecrit l'archive entiere. Mesure au banc (clause 7) : 10 actes -> 10 ecritures d'archive. 45 x ~2,9 Mo = les 129,2 Mo de KW45.",
+   "gain_mesure": "dans ce regime reel, meme semence jouee sur un arbre temoin a 5037cec25 (avant) et sur la correction (apres) : octets d'archive emis 40 697 590 -> 9 692, soit x4 199. Le chiffre x26 annonce d'abord etait calcule sur le compte THEORIQUE (une reecriture pour 50 lignes) ; il est corrige ici sur le compte REEL.",
+   "assise_staging_verifiee": "git diff 0b36408ba 5037cec25 -- src/lib/verlauf.js est VIDE et EVENTLOG_RAND=50 est dans l'assise : le staging a bien le n°484. L'hypothese « bundle anterieur » est ELIMINEE."
   },
   {
    "id": "ABW-FUHRPARK-03",
@@ -3087,6 +3090,15 @@
   }
  ],
  "ecarts_candidats_non_arbitres": [
+  {
+   "id": "ABW-N484-PAQUET-NE-BORNE-PAS-25-10",
+   "titre": "le paquet de la fenetre vive ne borne pas quand la lecture par prefixe est tronquee",
+   "source": "lot-file-cliente-latenz, clause 7 du banc sim5-file-cliente-01",
+   "etat": "etabli au banc, NON absorbe — demande son propre lot",
+   "cause": "verlauf.js : `kopf = alle.slice(0, Math.min(Math.max(genug, zuviel), alle.length - 1))` plafonne le paquet par la tranche du JOUR. Depuis le n°484 la fenetre vive est une FAMILLE dont le total vit dans un compteur ; les jours precedents n'entrent dans le paquet que par liveScheiben(), une lecture par prefixe. Tronquee (plafond du serveur), scheiben vaut null et chaque acte n'archive qu'une poignee d'entrees — soit « 101 ecritures pour cent actes », le defaut meme que le n°484 cite comme celui qu'il ferme.",
+   "portee": "multiplie par ~45 le cout de tout ce que le journal ecrit ; frappe aussi state:eventlog (fenetre vive reecrite entiere, ~146 ko par ligne) — vraisemblablement le meme chantier que l'ecart S024.",
+   "banc": "src/__tests__/sim5-file-cliente-01-das-tagesarchiv-das-sich-ganz-neu-schreibt.test.js clause 7 — reproduit le regime en trois lignes de semence."
+  },
   {
    "id": "S063-M04-SOLL_TO_DECIDE",
    "source": "sim5-remesure-s1c@7b2319393",

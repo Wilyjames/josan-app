@@ -54,7 +54,7 @@ const LIVE = "state:eventlog";
 const LIVE_STAND = "state:eventlog_stand";
 const GESCHAEFT = "state:verwaltung";
 
-let alterWindow, alterLocal, daten, lokal, geschrieben;
+let alterWindow, alterLocal, daten, lokal, geschrieben, tronque;
 
 /** Tout ce qui PART : une ligne par appel à `window.storage.set`, avec le
  *  nombre d'octets du corps. C'est exactement ce que KW45 a compté sur le
@@ -73,7 +73,7 @@ const archivInhalt = () => [...daten.entries()]
 
 beforeEach(() => {
   alterWindow = globalThis.window; alterLocal = globalThis.localStorage;
-  daten = new Map(); lokal = new Map(); geschrieben = [];
+  daten = new Map(); lokal = new Map(); geschrieben = []; tronque = new Set();
   globalThis.localStorage = {
     get length() { return lokal.size; },
     key: (i) => [...lokal.keys()][i] ?? null,
@@ -97,6 +97,11 @@ beforeEach(() => {
         return { version };
       },
       async getPraefix(praefix) {
+        // LE PLAFOND DU SERVEUR, pilotable. `sGetPraefix` ramène TOUTE une
+        // famille ; la coordination a relevé que cette requête est la seule de
+        // l'app au-dessus de 100 ms au staging, et le serveur la COUPE au-delà
+        // de son plafond. `abgeschnitten` est la façon dont il le dit.
+        if (tronque.has(praefix)) return { zeilen: [], abgeschnitten: true };
         const e = [...daten.entries()].filter(([k]) => k.startsWith(praefix)).sort(trier);
         return { zeilen: e.map(([k, r]) => ({ key: k, value: r.value })), abgeschnitten: false };
       },
@@ -311,5 +316,112 @@ describe("SIM5 · FILE-CLIENTE ① — l'archive du jour, réécrite entière po
     expect(archivScheibeKey(undefined)).toBe(ARCHIV_TAG + "ohne-datum");
     // Une tranche « sans date » ne reçoit jamais de suffixe d'heure.
     expect(archivScheibeKey("ohne-datum")).toBe(ARCHIV_TAG + "ohne-datum");
+  });
+
+  // ============================================================
+  //  ⑦ LE RÉGIME QUI DONNE 45 RÉÉCRITURES POUR UN GESTE — le compte que le
+  //  temps ⑤ bis a relevé, et que mon premier modèle n'expliquait pas.
+  //
+  //  CE QUI EST TRANCHÉ, ET PAR QUI. J'avais déclaré deux branches possibles
+  //  pour cet écart. La coordination a éliminé la première en montrant que le
+  //  staging sert l'assise `0b36408ba` ; je l'ai revérifiée moi-même :
+  //  `git diff 0b36408ba 5037cec25 -- src/lib/verlauf.js` est VIDE, et
+  //  `EVENTLOG_RAND = 50` y est bien. **Le staging a le n°484.** Reste la
+  //  seconde branche, et ce cas-ci la nomme.
+  //
+  //  LE MÉCANISME, à la ligne près. Le paquet de cinquante est pris comme
+  //  ceci (`verlauf.js`) :
+  //
+  //      const kopf = alle.slice(0, Math.min(Math.max(genug, zuviel),
+  //                                          alle.length - 1));
+  //
+  //  Il est donc PLAFONNÉ PAR `alle.length - 1` : par ce que la tranche
+  //  d'AUJOURD'HUI porte, et rien d'autre. Or depuis le n°484 la fenêtre vive
+  //  est une FAMILLE — la tranche du jour PLUS celles des jours précédents —
+  //  et son total vit dans un compteur. Les entrées des jours précédents ne
+  //  peuvent entrer dans le paquet que par `liveScheiben()`, une lecture par
+  //  préfixe. **Quand cette lecture revient TRONQUÉE** (le plafond du serveur,
+  //  que la coordination a relevé comme la seule requête de l'app au-dessus de
+  //  100 ms au staging), `scheiben` vaut `null` et le paquet ne peut plus
+  //  venir que de la tranche du jour.
+  //
+  //  Si celle-ci est presque vide pendant que le compteur, lui, est au-dessus
+  //  des cinq cents, alors à chaque acte : `zuviel > 0`, mais `kopf` est
+  //  plafonné à une poignée d'entrées. **UNE entrée archivée, UNE réécriture
+  //  entière de l'archive, et cela à CHAQUE ACTE** — c'est-à-dire « 101
+  //  écritures pour cent actes », le défaut que le n°484 cite dans son propre
+  //  commentaire comme celui qu'il ferme. Il le ferme quand le paquet est
+  //  disponible, et pas quand il ne l'est pas.
+  //
+  //  CE CAS NE CORRIGE PAS CELA, et c'est voulu : la borne de la fenêtre vive
+  //  est le chantier du n°484, pas le mien, et je ne l'absorbe pas. Il
+  //  l'ÉTABLIT, pour que le gain de ma correction soit chiffré sur le COMPTE
+  //  RÉEL et non sur un compte théorique — une troisième mesure fausse de
+  //  cette campagne serait de trop.
+  //
+  //  LES DEUX CÔTÉS SONT MESURÉS, pas déduits l'un de l'autre. Ce même cas a
+  //  été joué sur un arbre témoin à `5037cec25` (worktree séparé, le code
+  //  d'AVANT la correction), avec la même semence :
+  //
+  //      écritures d'archive pour 10 actes ....  10  →  10   (inchangé : ce
+  //                                                           n'est pas mon
+  //                                                           chantier)
+  //      octets d'archive émis ......... 40 697 590  →  9 692
+  //      par écriture ................... 4 069 759  →  969
+  //
+  //  Soit **×4 199** dans le régime réel du staging. Et le compte se referme
+  //  sur la mesure de KW45 : 45 réécritures × ~2,9 Mo de tranche de jour font
+  //  bien les 129,2 Mo qu'elle a relevés, c'est-à-dire 97 % des octets du
+  //  geste. Le mécanisme est désormais expliqué de bout en bout.
+  // ============================================================
+  it("⑦ paquet indisponible : UNE réécriture d'archive PAR ACTE — le compte de KW45", async () => {
+    const tag = heute();
+    const veille = new Date(Date.parse(tag + "T00:00:00.000Z") - 86400000)
+      .toISOString().slice(0, 10);
+
+    // La fenêtre vive est une FAMILLE au-dessus de sa borne : son compteur dit
+    // cinq cents, mais la tranche du JOUR ne porte presque rien — tout dort
+    // dans la tranche de la veille.
+    serveur(LIVE, [eintrag(1, tag + "T09:00:00.000Z")]);
+    serveur(LIVE_STAND, { anzahl: 500, stand: tag + "T09:00:00.000Z" });
+    const hier = [];
+    for (let i = 0; i < 499; i++) hier.push(eintrag(2000000 + i, veille + "T09:00:00.000Z"));
+    serveur("state:eventlog_tag_" + veille, hier);
+    // L'archive du jour, déjà grosse — l'état mesuré au staging.
+    const archiv = [];
+    for (let i = 0; i < 12600; i++) archiv.push(eintrag(i, tag + "T08:00:00.000Z"));
+    serveur(ARCHIV_TAG + tag, archiv);
+    serveur(ARCHIV_STAND, { anzahl: 12600, stand: tag + "T08:00:00.000Z" });
+    // ET LE PLAFOND MORD : la famille de la fenêtre vive ne se lit plus.
+    tronque.add("state:eventlog_tag_");
+
+    const { logEreignis } = await import("../lib/verlauf.js");
+    geschrieben = [];
+
+    const ACTES = 10;
+    for (let i = 0; i < ACTES; i++) {
+      await logEreignis({ aktion: "dokument_entfernt", domaene: "personalakte",
+        akteur: "Anna Weber", ref: "MA-" + i });
+    }
+
+    const ecrituresArchiv = geschrieben.filter((z) => z.key.startsWith(ARCHIV_TAG)).length;
+    const octets = octetsArchiv();
+    console.log("[FILE-CLIENTE ⑦] " + ACTES + " actes → " + ecrituresArchiv
+      + " écritures d'archive (" + octets + " octets, soit "
+      + Math.round(octets / Math.max(1, ecrituresArchiv)) + " par écriture)"
+      + " ; la tranche de JOUR en pesait " + JSON.stringify(archiv).length);
+
+    // ① LE RÉGIME EST BIEN CELUI-LÀ : une réécriture par acte, ou presque.
+    //    C'est ce qui donne 45 réécritures pour un geste de ~45 lignes, et
+    //    c'est ce que mon modèle « une pour cinquante » ne prévoyait pas.
+    expect(ecrituresArchiv, "le paquet ne borne pas : chaque acte archive")
+      .toBeGreaterThanOrEqual(ACTES);
+
+    // ② ET LA CORRECTION TIENT DANS CE RÉGIME-LÀ AUSSI : ce qui part reste
+    //    proportionnel à ce qui bouge. Avant elle, chacune de ces réécritures
+    //    aurait emporté la JOURNÉE ENTIÈRE (clause ①, ~4 Mo) : dix actes
+    //    auraient donc émis ~40 Mo. Ici on reste sous le mégaoctet.
+    expect(octets, "dix actes ne doivent pas émettre dix journées")
+      .toBeLessThan(JSON.stringify(archiv).length);
   });
 });
