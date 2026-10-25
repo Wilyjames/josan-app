@@ -1,0 +1,30 @@
+{
+  "konto": "p-rolle-einsatzleiter",
+  "attente_maison": {
+    "ok": true,
+    "versuche": 4
+  },
+  "build_servi": "index-CYSAOpSH.js",
+  "navigation": {
+    "ok": true,
+    "grund": "écran /plan"
+  },
+  "refus_connexion": null,
+  "par_ma": {
+    "Alice Muster": {
+      "nom_trouve_dans_plan": false
+    },
+    "Benoit Muster": {
+      "nom_trouve_dans_plan": false
+    },
+    "Cem Muster": {
+      "nom_trouve_dans_plan": false
+    },
+    "Daria Muster": {
+      "nom_trouve_dans_plan": false
+    },
+    "Elena Beispiel": {
+      "nom_trouve_dans_plan": false
+    }
+  }
+}

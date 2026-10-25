@@ -1,0 +1,1066 @@
+{
+  "quand": "2026-10-25T05:48:55.886Z",
+  "S012": {
+    "p-sim5-m01": {
+      "ma": "p-sim5-m01",
+      "nom": "Alice Muster",
+      "type": "Prüfungsschein 150 SA Sakra",
+      "build_servi": "index-CYSAOpSH.js",
+      "onboarding_vu": false,
+      "nav": {
+        "ok": true,
+        "grund": "déjà sur /ma/profil"
+      },
+      "attente_pose": {
+        "ok": true,
+        "n": 1,
+        "versuche": 1
+      },
+      "avant": "🎓\nMEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)\nMit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.\nPrüfungsschein 150 SA Sakra\n2027-11-02\n×\nPrüfungsschein 150 SA Sakra\n2027-11-02\n×\nSIM5-S012-1792704274527\nohne Ablauf\n×\nDatum wählen\n📅\nDatei (optional)\nSpeichern",
+      "toast": "Nachweis gespeichert",
+      "apres_sans_reload": "🎓\nMEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)\nMit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.\nPrüfungsschein 150 SA Sakra\n2027-11-02\n×\nPrüfungsschein 150 SA Sakra\n2027-11-02\n×\nPrüfungsschein 150 SA Sakra\n2027-11-02\n×\nSIM5-S012-1792704274527\nohne Ablauf\n×\nDatum wählen\n📅\nDatei (optional)\nSpeichern",
+      "ligne_visible_sans_reload": true,
+      "apres_reload": "🎓\nMEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)\nMit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.\nPrüfungsschein 150 SA Sakra\n2027-11-02\n×\nPrüfungsschein 150 SA Sakra\n2027-11-02\n×\nPrüfungsschein 150 SA Sakra\n2027-11-02\n×\nSIM5-S012-1792704274527\nohne Ablauf\n×\nDatum wählen\n📅\nDatei (optional)\nSpeichern",
+      "ligne_persiste_apres_reload": true,
+      "unterweisungen_texte": "🛡\nMEINE UNTERWEISUNGEN & SCHULUNGEN\nWas die Verwaltung für dich eingetragen hat — nur zum Lesen (ArbSchG §12).\nNoch keine Unterweisung eingetragen.",
+      "ecritures": [
+        {
+          "horodatage": "2026-10-25T05:48:58.582Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:48:58.592Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:48:58.593Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:48:58.593Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:48:58.593Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:48:58.595Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:48:58.595Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:48:58.604Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:48:58.605Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:48:58.606Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:48:58.606Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:48:58.607Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:00.231Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/meine_lohnabrechnungen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:00.364Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/push_kette_bereit",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:01.875Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:05.068Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:05.074Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:05.076Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:05.077Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:05.085Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:05.090Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:05.106Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:05.107Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:05.110Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:05.113Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:05.114Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:05.116Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:06.964Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/meine_lohnabrechnungen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:06.997Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/push_kette_bereit",
+          "statut": 200
+        }
+      ]
+    },
+    "p-sim5-m02": {
+      "ma": "p-sim5-m02",
+      "nom": "Benoit Muster",
+      "type": "Prüfungsschein 100 SI Sicherungsposten",
+      "build_servi": "index-CYSAOpSH.js",
+      "onboarding_vu": false,
+      "nav": {
+        "ok": true,
+        "grund": "déjà sur /ma/profil"
+      },
+      "attente_pose": {
+        "ok": true,
+        "n": 1,
+        "versuche": 1
+      },
+      "avant": "🎓\nMEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)\nMit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.\nPrüfungsschein 100 SI Sicherungsposten\n2027-11-02\n×\nDatum wählen\n📅\nDatei (optional)\nSpeichern",
+      "toast": "Nachweis gespeichert",
+      "apres_sans_reload": "🎓\nMEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)\nMit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.\nPrüfungsschein 100 SI Sicherungsposten\n2027-11-02\n×\nPrüfungsschein 100 SI Sicherungsposten\n2027-11-02\n×\nDatum wählen\n📅\nDatei (optional)\nSpeichern",
+      "ligne_visible_sans_reload": true,
+      "apres_reload": "🎓\nMEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)\nMit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.\nPrüfungsschein 100 SI Sicherungsposten\n2027-11-02\n×\nPrüfungsschein 100 SI Sicherungsposten\n2027-11-02\n×\nDatum wählen\n📅\nDatei (optional)\nSpeichern",
+      "ligne_persiste_apres_reload": true,
+      "unterweisungen_texte": "🛡\nMEINE UNTERWEISUNGEN & SCHULUNGEN\nWas die Verwaltung für dich eingetragen hat — nur zum Lesen (ArbSchG §12).\nNoch keine Unterweisung eingetragen.",
+      "ecritures": [
+        {
+          "horodatage": "2026-10-25T05:49:11.953Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:11.954Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:11.957Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:12.132Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:12.140Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:12.143Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:12.155Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:12.160Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:12.165Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:12.166Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:12.166Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:12.172Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:14.460Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/push_kette_bereit",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:14.624Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/meine_lohnabrechnungen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:15.231Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:16.194Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:16.953Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:17.145Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:17.305Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:17.465Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:19.374Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:19.389Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:19.393Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:19.399Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:19.399Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:19.404Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:19.411Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:19.411Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:19.411Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:19.412Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:19.412Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:19.415Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:21.987Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/meine_lohnabrechnungen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:22.075Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/push_kette_bereit",
+          "statut": 200
+        }
+      ]
+    },
+    "p-sim5-m03": {
+      "ma": "p-sim5-m03",
+      "nom": "Cem Muster",
+      "type": "Prüfungsschein 150 SA Sakra",
+      "build_servi": "index-CYSAOpSH.js",
+      "onboarding_vu": false,
+      "nav": {
+        "ok": true,
+        "grund": "déjà sur /ma/profil"
+      },
+      "attente_pose": {
+        "ok": true,
+        "n": 1,
+        "versuche": 1
+      },
+      "avant": "🎓\nMEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)\nMit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.\nPrüfungsschein 150 SA Sakra\n2027-11-02\n×\nSIM5-S012-1792704372617\nohne Ablauf\n👁 ansehen\n×\nDatum wählen\n📅\nDatei (optional)\nSpeichern",
+      "toast": "Nachweis gespeichert",
+      "apres_sans_reload": "🎓\nMEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)\nMit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.\nPrüfungsschein 150 SA Sakra\n2027-11-02\n×\nPrüfungsschein 150 SA Sakra\n2027-11-02\n×\nSIM5-S012-1792704372617\nohne Ablauf\n👁 ansehen\n×\nDatum wählen\n📅\nDatei (optional)\nSpeichern",
+      "ligne_visible_sans_reload": true,
+      "apres_reload": "🎓\nMEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)\nMit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.\nPrüfungsschein 150 SA Sakra\n2027-11-02\n×\nPrüfungsschein 150 SA Sakra\n2027-11-02\n×\nSIM5-S012-1792704372617\nohne Ablauf\n👁 ansehen\n×\nDatum wählen\n📅\nDatei (optional)\nSpeichern",
+      "ligne_persiste_apres_reload": true,
+      "unterweisungen_texte": "🛡\nMEINE UNTERWEISUNGEN & SCHULUNGEN\nWas die Verwaltung für dich eingetragen hat — nur zum Lesen (ArbSchG §12).\nNoch keine Unterweisung eingetragen.",
+      "ecritures": [
+        {
+          "horodatage": "2026-10-25T05:49:26.597Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:26.603Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:26.787Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:26.797Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:26.798Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:26.829Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:26.833Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:26.833Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:26.833Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:26.838Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:26.841Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:26.847Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:28.842Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/meine_lohnabrechnungen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:28.860Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/push_kette_bereit",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:30.499Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:33.691Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:33.723Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:33.725Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:33.727Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:33.727Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:33.732Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:33.738Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:33.760Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:33.772Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:33.777Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:33.777Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:33.955Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:35.881Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/push_kette_bereit",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:36.024Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/meine_lohnabrechnungen",
+          "statut": 200
+        }
+      ]
+    },
+    "p-sim5-m04": {
+      "ma": "p-sim5-m04",
+      "nom": "Daria Muster",
+      "type": "Prüfungsschein 100 SI Sicherungsposten",
+      "build_servi": "index-CYSAOpSH.js",
+      "onboarding_vu": false,
+      "nav": {
+        "ok": true,
+        "grund": "déjà sur /ma/profil"
+      },
+      "attente_pose": {
+        "ok": true,
+        "n": 1,
+        "versuche": 1
+      },
+      "avant": "🎓\nMEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)\nMit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.\nPrüfungsschein 100 SI Sicherungsposten\n2027-11-02\n×\nDatum wählen\n📅\nDatei (optional)\nSpeichern",
+      "toast": "Nachweis gespeichert",
+      "apres_sans_reload": "🎓\nMEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)\nMit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.\nPrüfungsschein 100 SI Sicherungsposten\n2027-11-02\n×\nPrüfungsschein 100 SI Sicherungsposten\n2027-11-02\n×\nDatum wählen\n📅\nDatei (optional)\nSpeichern",
+      "ligne_visible_sans_reload": true,
+      "apres_reload": "🎓\nMEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)\nMit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.\nPrüfungsschein 100 SI Sicherungsposten\n2027-11-02\n×\nPrüfungsschein 100 SI Sicherungsposten\n2027-11-02\n×\nDatum wählen\n📅\nDatei (optional)\nSpeichern",
+      "ligne_persiste_apres_reload": true,
+      "unterweisungen_texte": "🛡\nMEINE UNTERWEISUNGEN & SCHULUNGEN\nWas die Verwaltung für dich eingetragen hat — nur zum Lesen (ArbSchG §12).\nwird geladen …",
+      "ecritures": [
+        {
+          "horodatage": "2026-10-25T05:49:40.092Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:40.098Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:40.105Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:40.107Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:40.108Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:40.108Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:40.115Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:40.124Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:40.125Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:40.126Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:40.126Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:40.126Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:41.810Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/meine_lohnabrechnungen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:41.817Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/push_kette_bereit",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:42.045Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:43.448Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:44.012Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:44.175Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:44.423Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:46.450Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:46.454Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:46.457Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:46.457Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:46.459Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:46.460Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:46.460Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:46.466Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:46.470Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:46.471Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:46.480Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:46.480Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:48.233Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/meine_lohnabrechnungen",
+          "statut": 200
+        }
+      ]
+    },
+    "p-sim5-m05": {
+      "ma": "p-sim5-m05",
+      "nom": "Elena Beispiel",
+      "type": "Prüfungsschein 150 SA Sakra",
+      "build_servi": "index-CYSAOpSH.js",
+      "onboarding_vu": false,
+      "nav": {
+        "ok": true,
+        "grund": "déjà sur /ma/profil"
+      },
+      "attente_pose": {
+        "ok": true,
+        "n": 1,
+        "versuche": 1
+      },
+      "avant": "🎓\nMEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)\nMit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.\nPrüfungsschein 150 SA Sakra\n2027-11-02\n×\nDatum wählen\n📅\nDatei (optional)\nSpeichern",
+      "toast": "Nachweis gespeichert",
+      "apres_sans_reload": "🎓\nMEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)\nMit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.\nPrüfungsschein 150 SA Sakra\n2027-11-02\n×\nPrüfungsschein 150 SA Sakra\n2027-11-02\n×\nDatum wählen\n📅\nDatei (optional)\nSpeichern",
+      "ligne_visible_sans_reload": true,
+      "apres_reload": "🎓\nMEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)\nMit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.\nPrüfungsschein 150 SA Sakra\n2027-11-02\n×\nPrüfungsschein 150 SA Sakra\n2027-11-02\n×\nDatum wählen\n📅\nDatei (optional)\nSpeichern",
+      "ligne_persiste_apres_reload": true,
+      "unterweisungen_texte": "🛡\nMEINE UNTERWEISUNGEN & SCHULUNGEN\nWas die Verwaltung für dich eingetragen hat — nur zum Lesen (ArbSchG §12).\nwird geladen …",
+      "ecritures": [
+        {
+          "horodatage": "2026-10-25T05:49:51.670Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:51.671Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:51.671Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:51.671Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:51.672Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:51.679Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:51.684Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:51.688Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:51.691Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:51.694Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:51.694Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:51.695Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:53.670Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/meine_lohnabrechnungen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:53.674Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/push_kette_bereit",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:54.244Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:55.761Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:55.890Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:56.006Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:56.471Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:56.688Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:59.140Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:59.155Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:59.162Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:59.164Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:59.164Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:59.178Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:59.207Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:59.213Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:59.222Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:59.225Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:59.253Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:49:59.260Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        }
+      ]
+    }
+  }
+}

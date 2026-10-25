@@ -1,0 +1,22 @@
+{
+  "chapitre": 3,
+  "sous_parties": ["S013", "S014", "S016"],
+  "source": "T15, 25.10.2026, chap3-s013-s022.mjs rejoué tel quel sous p-rolle-verwaltung",
+  "constat_general": "Ce script ne couvre que M01/M02 pour S013/S014 (codé en dur sur ces deux-là), alors que mon périmètre pour S013 est M03-M05 (M01/M02 sont déjà FAILED, connus, routés ABW-S013-S017-S019-S020-PERSISTANCE-RECONFIRME-24-10) et pour S014/S016 M01-M05. Rejoué malgré tout : confirme, sans surprise, que M01/M02 restent bloqués au même point que la couverture le décrit déjà (dépendance S013→S014 cassée par le même écart connu) — rien de neuf là, pas une remesure utile pour mon périmètre.",
+  "instances": [
+    { "id": "S013-M03", "statut": "NOT_RUN", "note": "Non couvert par ce script (codé seulement sur M01/M02). Reste à écrire : reprendre le Nachweis déposé en S012-M03 dans le dossier typé Verwaltung, sur le patron de s013() mais pour M03.", "preuve": null },
+    { "id": "S013-M04", "statut": "NOT_RUN", "note": "même constat que S013-M03, pour M04.", "preuve": null },
+    { "id": "S013-M05", "statut": "NOT_RUN", "note": "même constat que S013-M03, pour M05.", "preuve": null },
+    { "id": "S014-M01", "statut": "NOT_RUN", "note": "Dépend de S013-M01 (déjà FAILED, connu) — aucun dossier typé à juger. Reste NOT_RUN pour le volet S014 lui-même (aucune tentative de jugement geprüft/unklar n'a pu être jouée faute de dossier).", "preuve": null },
+    { "id": "S014-M02", "statut": "NOT_RUN", "note": "même constat que S014-M01, pour M02 (chemin « unklar » du contrat).", "preuve": null },
+    { "id": "S014-M03", "statut": "NOT_RUN", "note": "Non couvert par ce script. Dépend de S013-M03 (à mesurer d'abord).", "preuve": null },
+    { "id": "S014-M04", "statut": "NOT_RUN", "note": "idem, dépend de S013-M04.", "preuve": null },
+    { "id": "S014-M05", "statut": "NOT_RUN", "note": "idem, dépend de S013-M05.", "preuve": null },
+    { "id": "S016-M01", "statut": "AMBIGU", "note": "Le script agit sur UNE ligne « première trouvée contenant un nom du jeu » (scope COMMUN mesuré), pas cinq instances par salarié distinctes. Un Bearbeitungsstand a bien été posé et sauvegardé (toast « Bearbeitungsstand gespeichert »), mais S016.P01 (bouton « Document anfordern » disponible) lu FAUX (anfordern_disponible=false) sur cette ligne précise — à contre-vérifier avant tout verdict écart, le champ de recherche texte n'a pas été trouvé non plus (recherche substituée par un filtre côté script, pas par l'écran). Pas assez pour nommer S016-M01 individuellement sans rejouer un geste CIBLÉ sur la pièce de M01 précisément (pas « la première »).", "preuve": "evidence/chap3-journal/S013-S022-2026-10-25T05-55-32-883Z.json (clé S016)" },
+    { "id": "S016-M02", "statut": "NOT_RUN", "note": "non joué individuellement par ce script.", "preuve": null },
+    { "id": "S016-M03", "statut": "NOT_RUN", "note": "non joué individuellement par ce script.", "preuve": null },
+    { "id": "S016-M04", "statut": "NOT_RUN", "note": "non joué individuellement par ce script.", "preuve": null },
+    { "id": "S016-M05", "statut": "NOT_RUN", "note": "non joué individuellement par ce script.", "preuve": null }
+  ],
+  "a_faire": "Écrire un script dédié T15 pour S013/S014 M03-M05 (patron de s013()/s014() de chap3-s013-s022.mjs, étendu aux trois salariés manquants) et pour S016 par instance (chercher explicitement la pièce de CHAQUE M0x par data-anker nommé, jamais « la première ligne filtrée »)."
+}
