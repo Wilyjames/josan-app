@@ -7299,7 +7299,7 @@
     "anker": [
      "fuhrpark-ereignis-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1779 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.ereignisSpeichern : ansicht « fzereignis », chemin « Ereignisse › ＋ Ereignis »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1802 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.ereignisSpeichern : ansicht « fzereignis », chemin « Ereignisse › ＋ Ereignis »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-ereignis-anlegen"
@@ -7369,7 +7369,7 @@
     "anker": [
      "fuhrpark-kfzkosten-erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2110 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenSpeichern : ansicht « fzkosten », chemin « Kfz-Kosten › ＋ Kfz-Kosten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2133 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenSpeichern : ansicht « fzkosten », chemin « Kfz-Kosten › ＋ Kfz-Kosten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-erfassen"
@@ -7506,7 +7506,7 @@
     "anker": [
      "fuhrpark-panne-leitung"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1847 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.panneStatusSetzen : ansicht « fzereignis », chemin « Ereignisse › ➡ Rechnung an die Leitung senden »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1870 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.panneStatusSetzen : ansicht « fzereignis », chemin « Ereignisse › ➡ Rechnung an die Leitung senden »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-panne-schaetzen",
@@ -7581,7 +7581,7 @@
     "anker": [
      "fuhrpark-versicherung-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2017 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2040 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-anlegen"
@@ -11200,7 +11200,7 @@
     "anker": [
      "unterkunft-entscheidung.fall.festhalten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1401 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.entscheidungFesthalten : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Entscheidung festhalten »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1411 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.entscheidungFesthalten : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Entscheidung festhalten »"
    },
    "funktion": [
     "U|unterkunft-entscheidung|ue-r2",
@@ -11269,7 +11269,7 @@
     "anker": [
      "unterkunft-entscheidung.fall.schritt.weiter"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1406 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.schrittSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › étape suivante / étape précédente »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1416 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.schrittSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › étape suivante / étape précédente »"
    },
    "nach": [
     "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle"
@@ -12244,7 +12244,7 @@
     "anker": [
      "unterkunft-zuordnung-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:334 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZuordnungRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Baustellen › + Zuordnung anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:349 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZuordnungRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Baustellen › + Zuordnung anlegen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-zuordnung-anlegen"
@@ -12312,7 +12312,7 @@
     "anker": [
      "unterkunft-zuordnung-beenden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:263 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZuordnungRepository.beenden : ansicht « unterkunft », chemin « Unterkunft › Baustellen › ⏹ Zuordnung beenden »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:278 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZuordnungRepository.beenden : ansicht « unterkunft », chemin « Unterkunft › Baustellen › ⏹ Zuordnung beenden »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-zuordnung-beenden"
@@ -14129,7 +14129,7 @@
     "anker": [
      "fuhrpark-kfzkosten-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2150 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2173 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-loeschen"
@@ -17109,7 +17109,7 @@
     "anker": [
      "unterkunft-entscheidung.fall.zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1428 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.entscheidungZuruecknehmen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Entscheidung zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1438 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.entscheidungZuruecknehmen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Entscheidung zurücknehmen »"
    },
    "funktion": [
     "U|unterkunft-entscheidung|ue-r2"
@@ -17593,7 +17593,7 @@
     "anker": [
      "unterkunft-zuordnung-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:297 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZuordnungRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Baustellen › Beendete Zuordnungen › ↺ wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:312 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZuordnungRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Baustellen › Beendete Zuordnungen › ↺ wieder öffnen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-zuordnung-wieder-oeffnen"

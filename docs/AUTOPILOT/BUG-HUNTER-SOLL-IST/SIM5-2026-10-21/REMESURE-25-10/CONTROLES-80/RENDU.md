@@ -110,3 +110,14 @@ chemins par défaut de l'outil (`--observations paket/…`), aucune des deux
 conventions ne résout correctement sous `proofOf`. Nommé ici, pas corrigé à
 la place de la coordination — une correction toucherait l'outil ou la
 convention de TOUTES les lignes qui l'ont déjà utilisé.
+
+## Arbitrage de coordination (d2, 25.10.2026, fonte train 17)
+
+`DEP-fahrgemeinschaft-M02` : **FAILED**, aligné sur M01. Même cause vue des
+deux bouts — TRIP-A existe sans ce passager (S5B 24-25.10) — donc UN écart
+produit à DEUX témoins, pas deux verdicts. BLOCKED_ENV dirait « la mesure n'a
+pas pu jouer » ; or elle a joué (0 suggestion ouverte, 9 problèmes lus) et
+l'objet prescrit par la source des 39 pages manque. La lecture stricte de la
+source a déjà prévalu à l'arbitrage DEP du bilan de couverture. Ce verdict ne
+redevient « variante de fixture acceptée » que sur le mot de Wilfrid.
+Compte après arbitrage : 44 PASS / 33 BLOCKED_ENV / 3 FAILED.
