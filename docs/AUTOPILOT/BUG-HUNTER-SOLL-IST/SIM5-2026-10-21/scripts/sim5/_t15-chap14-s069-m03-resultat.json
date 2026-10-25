@@ -1,0 +1,53 @@
+{
+  "etape": "S069-M03 (reprise ciblée)",
+  "quand": "2026-10-25T12:40:19.209Z",
+  "build_servi_debut": "index-D4ndsxHK.js",
+  "build_servi_fin": "index-D4ndsxHK.js",
+  "bestand_avant": "T15 SIM5 — Artikel d'exercice\tSonstiges\tT15-EXERCICE\nNicht angegeben\n▾\nZÄHLT ALS DAUERHAFT\n\t20 Stück\t8\t–\t12\t2\t12,50 €\tLager T15\t✎ 🗑",
+  "bestand_apres": "T15 SIM5 — Artikel d'exercice\tSonstiges\tT15-EXERCICE\nNicht angegeben\n▾\nZÄHLT ALS DAUERHAFT\n\t20 Stück\t10\t–\t10\t2\t12,50 €\tLager T15\t✎ 🗑",
+  "instances": {
+    "S069-M03": {
+      "nom": "Cem Muster",
+      "uebergabeart": "direkt",
+      "baustelle_choisie": "( FSG ) Mannheim Bf",
+      "nb_baustellen_offertes": 46,
+      "uebergabeart_posee": true,
+      "empfaenger_pose": true,
+      "garde_avant": {
+        "bouton_desactive": true,
+        "motif_affiche": "Fehlt: Warum NICHT ein Eingeplanter? (Pflicht)"
+      },
+      "champ_motif_present": true,
+      "garde_apres_motif": {
+        "bouton_desactive": false,
+        "motif_affiche": ""
+      },
+      "bouton_desactive_au_moment_du_clic": false,
+      "toast": "✓ Ausgegeben an ( FSG ) Mannheim Bf · 2"
+    }
+  },
+  "journal": [
+    {
+      "bestand_avant": "T15 SIM5 — Artikel d'exercice\tSonstiges\tT15-EXERCICE\nNicht angegeben\n▾\nZÄHLT ALS DAUERHAFT\n\t20 Stück\t8\t–\t12\t2\t12,50 €\tLager T15\t✎ 🗑"
+    },
+    {
+      "M03_garde_avant": {
+        "bouton_desactive": true,
+        "motif_affiche": "Fehlt: Warum NICHT ein Eingeplanter? (Pflicht)"
+      }
+    },
+    {
+      "M03_garde_apres_motif": {
+        "bouton_desactive": false,
+        "motif_affiche": ""
+      }
+    },
+    {
+      "M03_toast": "✓ Ausgegeben an ( FSG ) Mannheim Bf · 2"
+    },
+    {
+      "bestand_apres": "T15 SIM5 — Artikel d'exercice\tSonstiges\tT15-EXERCICE\nNicht angegeben\n▾\nZÄHLT ALS DAUERHAFT\n\t20 Stück\t10\t–\t10\t2\t12,50 €\tLager T15\t✎ 🗑"
+    }
+  ],
+  "refus": []
+}

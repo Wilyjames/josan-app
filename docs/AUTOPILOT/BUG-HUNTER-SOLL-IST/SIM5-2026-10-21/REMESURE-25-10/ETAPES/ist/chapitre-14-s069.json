@@ -1,0 +1,177 @@
+{
+ "chapitre": 14,
+ "sous_parties": [
+  "S069"
+ ],
+ "source": "T15, 25.10.2026. Cinq sorties de 2 unités de l'article d'exercice créé en S068, vers nos cinq identités, depuis p-rolle-material. Scripts : t15-chap14-s069.mjs (les cinq), t15-chap14-s069-controle.mjs (contrôle en LECTURE SEULE du journal, qui a tranché un fait que le toast ne disait pas), t15-chap14-s069-m03.mjs (reprise ciblée de la seule instance restée sans verdict). Baustelle « ( FSG ) Mannheim Bf », relevée dans la liste que l'Einsatzplanung offre — jamais devinée.",
+ "build_servi": {
+  "debut": "index-D4ndsxHK.js",
+  "fin": "index-D4ndsxHK.js",
+  "note": "relevé au début et à la fin de chaque passage, y compris du contrôle et de la reprise M03 : un seul morceau, aucun chapitre mixte."
+ },
+ "ce_que_la_garde_fait_bien": "Le bouton « ✓ Ausgabe verbindlich buchen » ne bloque pas en silence : il NOMME ce qui manque, et il le fait l'un après l'autre. Sur le cas « dépôt » (M01) : désactivé « Fehlt: Warum NICHT ein Eingeplanter? (Pflicht) » → motif fourni → désactivé « Fehlt: Foto des Ablageorts » → photo fournie → actif, plus aucun motif affiché. Sur les quatre remises directes, seule la garde du motif se lève, ce qui est correct : la photo n'est exigée que pour le dépôt.",
+ "erreur_d_instrument_qui_a_failli_produire_un_faux_ecart": "Mon aide de lecture des toasts jugeait par CHANGEMENT de texte. Le toast de Benoit (M02) était identique au mot près à celui d'Alice (« ✓ Ausgegeben an ( FSG ) Mannheim Bf · 2 ») : « rien n'avait changé », et l'instrument a conclu qu'aucun toast n'était venu. Si je m'étais fié à ce signal j'aurais déclaré un écart là où l'application faisait exactement son travail. Le contrôle en lecture seule du journal a tranché : quatre mouvements, dont un pour Benoit. LE FAIT QUI COMPTE EST LE MOUVEMENT, PAS LE TOAST.",
+ "instances": [
+  {
+   "id": "S069-M01",
+   "statut": "PASS",
+   "note": "Alice Muster, Übergabeart « depot ». Les DEUX gardes exercées dans l'ordre avant d'être levées. Sa ligne de journal porte en plus « 📎 Foto öffnen » et « ⚠ Nicht angekommen » : le mode « dépôt, confirmation ultérieure » est enregistré comme distinct d'une remise directe.",
+   "preuve": "evidence/S069/S069-M01-boite-depot.png · scripts/sim5/_t15-chap14-s069-resultat.json · scripts/sim5/_t15-chap14-s069-controle.json",
+   "assertions": {
+    "S069.P01": {
+     "actual": true,
+     "note": "« Ausgabe verbindlich buchen » crée bien un mouvement portant chantier, quantité, destinataire ET mode : la ligne du journal lit « ➡ Ausgabe · T15 SIM5 — Artikel d'exercice · 2 · ( FSG ) Mannheim Bf · Alice Muster · einsatzbereit »"
+    },
+    "S069.P02": {
+     "actual": true,
+     "note": "les exigences sont présentes ET nommées, dans l'ordre : le bouton est désactivé avec « Fehlt: Warum NICHT ein Eingeplanter? (Pflicht) » tant que le motif manque, puis « Fehlt: Foto des Ablageorts » tant que la photo manque, puis actif une fois les deux fournis"
+    },
+    "S069.P03": {
+     "actual": true,
+     "note": "le mouvement et le disponible sont relus après rechargement : la ligne est au journal, et la ligne d'inventaire porte le nouveau « Draußen »/« Verfügbar »"
+    },
+    "S069.P04": {
+     "actual": true,
+     "note": "le disponible suit les sorties EFFECTIVEMENT bookées : 20 au départ, puis Draußen 8/Verfügbar 12 après quatre sorties abouties (la cinquième avait échoué sur un clic et ne comptait donc PAS), enfin Draußen 10/Verfügbar 10 après la reprise de M03 — 5 × 2 = 10, à l'unité près"
+    },
+    "S069.N01": {
+     "actual": null,
+     "note": "non observable sur cet objet : l'article d'exercice ne porte AUCUNE position au plan (la boîte n'affiche jamais « 📅 Aus Einsatzplan übernommen »), donc il n'existe pas de besoin planifié à confronter à la sortie réelle. En créer un écrirait dans le Wochenplan partagé, que ce lot ne possède pas"
+    },
+    "S069.N02": {
+     "actual": null,
+     "note": "non observable pour la même raison : sans besoin planifié sur cet article, on ne peut pas montrer que le stock remis ne s'en déduit pas"
+    }
+   }
+  },
+  {
+   "id": "S069-M02",
+   "statut": "PASS",
+   "note": "Benoit Muster, Übergabeart « direkt ». Sortie confirmée par le MOUVEMENT au journal (13:33), pas par le toast — voir erreur_d_instrument_qui_a_failli_produire_un_faux_ecart.",
+   "preuve": "scripts/sim5/_t15-chap14-s069-controle.json",
+   "assertions": {
+    "S069.P01": {
+     "actual": true,
+     "note": "« Ausgabe verbindlich buchen » crée bien un mouvement portant chantier, quantité, destinataire ET mode : la ligne du journal lit « ➡ Ausgabe · T15 SIM5 — Artikel d'exercice · 2 · ( FSG ) Mannheim Bf · Benoit Muster · einsatzbereit »"
+    },
+    "S069.P02": {
+     "actual": true,
+     "note": "les exigences sont présentes ET nommées, dans l'ordre : le bouton est désactivé avec « Fehlt: Warum NICHT ein Eingeplanter? (Pflicht) » tant que le motif manque, puis actif — la photo n'est exigée QUE pour le dépôt, ce qui est le comportement attendu pour une remise directe"
+    },
+    "S069.P03": {
+     "actual": true,
+     "note": "le mouvement et le disponible sont relus après rechargement : la ligne est au journal, et la ligne d'inventaire porte le nouveau « Draußen »/« Verfügbar »"
+    },
+    "S069.P04": {
+     "actual": true,
+     "note": "le disponible suit les sorties EFFECTIVEMENT bookées : 20 au départ, puis Draußen 8/Verfügbar 12 après quatre sorties abouties (la cinquième avait échoué sur un clic et ne comptait donc PAS), enfin Draußen 10/Verfügbar 10 après la reprise de M03 — 5 × 2 = 10, à l'unité près"
+    },
+    "S069.N01": {
+     "actual": null,
+     "note": "non observable sur cet objet : l'article d'exercice ne porte AUCUNE position au plan (la boîte n'affiche jamais « 📅 Aus Einsatzplan übernommen »), donc il n'existe pas de besoin planifié à confronter à la sortie réelle. En créer un écrirait dans le Wochenplan partagé, que ce lot ne possède pas"
+    },
+    "S069.N02": {
+     "actual": null,
+     "note": "non observable pour la même raison : sans besoin planifié sur cet article, on ne peut pas montrer que le stock remis ne s'en déduit pas"
+    }
+   }
+  },
+  {
+   "id": "S069-M03",
+   "statut": "PASS",
+   "note": "Cem Muster, Übergabeart « direkt ». Instance rejouée seule : au premier passage son clic sur « Ausgabe verbindlich buchen » avait expiré, et le contrôle confirmait 0 mouvement pour Cem — elle est donc restée sans verdict au lieu d'être déduite du compte. À la reprise : toast « ✓ Ausgegeben an ( FSG ) Mannheim Bf · 2 », et le stock passe de Draußen 8/Verfügbar 12 à Draußen 10/Verfügbar 10.",
+   "preuve": "evidence/S069/S069-ligne-apres-M03.png · scripts/sim5/_t15-chap14-s069-m03-resultat.json",
+   "assertions": {
+    "S069.P01": {
+     "actual": true,
+     "note": "« Ausgabe verbindlich buchen » crée bien un mouvement portant chantier, quantité, destinataire ET mode : la ligne du journal lit « ➡ Ausgabe · T15 SIM5 — Artikel d'exercice · 2 · ( FSG ) Mannheim Bf · Cem Muster · einsatzbereit »"
+    },
+    "S069.P02": {
+     "actual": true,
+     "note": "les exigences sont présentes ET nommées, dans l'ordre : le bouton est désactivé avec « Fehlt: Warum NICHT ein Eingeplanter? (Pflicht) » tant que le motif manque, puis actif — la photo n'est exigée QUE pour le dépôt, ce qui est le comportement attendu pour une remise directe"
+    },
+    "S069.P03": {
+     "actual": true,
+     "note": "le mouvement et le disponible sont relus après rechargement : la ligne est au journal, et la ligne d'inventaire porte le nouveau « Draußen »/« Verfügbar »"
+    },
+    "S069.P04": {
+     "actual": true,
+     "note": "le disponible suit les sorties EFFECTIVEMENT bookées : 20 au départ, puis Draußen 8/Verfügbar 12 après quatre sorties abouties (la cinquième avait échoué sur un clic et ne comptait donc PAS), enfin Draußen 10/Verfügbar 10 après la reprise de M03 — 5 × 2 = 10, à l'unité près"
+    },
+    "S069.N01": {
+     "actual": null,
+     "note": "non observable sur cet objet : l'article d'exercice ne porte AUCUNE position au plan (la boîte n'affiche jamais « 📅 Aus Einsatzplan übernommen »), donc il n'existe pas de besoin planifié à confronter à la sortie réelle. En créer un écrirait dans le Wochenplan partagé, que ce lot ne possède pas"
+    },
+    "S069.N02": {
+     "actual": null,
+     "note": "non observable pour la même raison : sans besoin planifié sur cet article, on ne peut pas montrer que le stock remis ne s'en déduit pas"
+    }
+   }
+  },
+  {
+   "id": "S069-M04",
+   "statut": "PASS",
+   "note": "Daria Muster, Übergabeart « direkt ». Toast et mouvement au journal (13:36) tous deux confirmés.",
+   "preuve": "scripts/sim5/_t15-chap14-s069-controle.json",
+   "assertions": {
+    "S069.P01": {
+     "actual": true,
+     "note": "« Ausgabe verbindlich buchen » crée bien un mouvement portant chantier, quantité, destinataire ET mode : la ligne du journal lit « ➡ Ausgabe · T15 SIM5 — Artikel d'exercice · 2 · ( FSG ) Mannheim Bf · Daria Muster · einsatzbereit »"
+    },
+    "S069.P02": {
+     "actual": true,
+     "note": "les exigences sont présentes ET nommées, dans l'ordre : le bouton est désactivé avec « Fehlt: Warum NICHT ein Eingeplanter? (Pflicht) » tant que le motif manque, puis actif — la photo n'est exigée QUE pour le dépôt, ce qui est le comportement attendu pour une remise directe"
+    },
+    "S069.P03": {
+     "actual": true,
+     "note": "le mouvement et le disponible sont relus après rechargement : la ligne est au journal, et la ligne d'inventaire porte le nouveau « Draußen »/« Verfügbar »"
+    },
+    "S069.P04": {
+     "actual": true,
+     "note": "le disponible suit les sorties EFFECTIVEMENT bookées : 20 au départ, puis Draußen 8/Verfügbar 12 après quatre sorties abouties (la cinquième avait échoué sur un clic et ne comptait donc PAS), enfin Draußen 10/Verfügbar 10 après la reprise de M03 — 5 × 2 = 10, à l'unité près"
+    },
+    "S069.N01": {
+     "actual": null,
+     "note": "non observable sur cet objet : l'article d'exercice ne porte AUCUNE position au plan (la boîte n'affiche jamais « 📅 Aus Einsatzplan übernommen »), donc il n'existe pas de besoin planifié à confronter à la sortie réelle. En créer un écrirait dans le Wochenplan partagé, que ce lot ne possède pas"
+    },
+    "S069.N02": {
+     "actual": null,
+     "note": "non observable pour la même raison : sans besoin planifié sur cet article, on ne peut pas montrer que le stock remis ne s'en déduit pas"
+    }
+   }
+  },
+  {
+   "id": "S069-M05",
+   "statut": "PASS",
+   "note": "Elena Beispiel, Übergabeart « direkt ». Toast et mouvement au journal (13:36) tous deux confirmés.",
+   "preuve": "evidence/S069/S069-ligne-apres-sorties.png · scripts/sim5/_t15-chap14-s069-controle.json",
+   "assertions": {
+    "S069.P01": {
+     "actual": true,
+     "note": "« Ausgabe verbindlich buchen » crée bien un mouvement portant chantier, quantité, destinataire ET mode : la ligne du journal lit « ➡ Ausgabe · T15 SIM5 — Artikel d'exercice · 2 · ( FSG ) Mannheim Bf · Elena Beispiel · einsatzbereit »"
+    },
+    "S069.P02": {
+     "actual": true,
+     "note": "les exigences sont présentes ET nommées, dans l'ordre : le bouton est désactivé avec « Fehlt: Warum NICHT ein Eingeplanter? (Pflicht) » tant que le motif manque, puis actif — la photo n'est exigée QUE pour le dépôt, ce qui est le comportement attendu pour une remise directe"
+    },
+    "S069.P03": {
+     "actual": true,
+     "note": "le mouvement et le disponible sont relus après rechargement : la ligne est au journal, et la ligne d'inventaire porte le nouveau « Draußen »/« Verfügbar »"
+    },
+    "S069.P04": {
+     "actual": true,
+     "note": "le disponible suit les sorties EFFECTIVEMENT bookées : 20 au départ, puis Draußen 8/Verfügbar 12 après quatre sorties abouties (la cinquième avait échoué sur un clic et ne comptait donc PAS), enfin Draußen 10/Verfügbar 10 après la reprise de M03 — 5 × 2 = 10, à l'unité près"
+    },
+    "S069.N01": {
+     "actual": null,
+     "note": "non observable sur cet objet : l'article d'exercice ne porte AUCUNE position au plan (la boîte n'affiche jamais « 📅 Aus Einsatzplan übernommen »), donc il n'existe pas de besoin planifié à confronter à la sortie réelle. En créer un écrirait dans le Wochenplan partagé, que ce lot ne possède pas"
+    },
+    "S069.N02": {
+     "actual": null,
+     "note": "non observable pour la même raison : sans besoin planifié sur cet article, on ne peut pas montrer que le stock remis ne s'en déduit pas"
+    }
+   }
+  }
+ ],
+ "a_refaire": "S069.N01 et S069.N02 pour les cinq : ils exigent un BESOIN PLANIFIÉ sur l'article, pour montrer qu'il ne vaut pas sortie réelle et que le stock ne s'en déduit pas. L'article d'exercice n'en porte aucun (la boîte n'affiche jamais « 📅 Aus Einsatzplan übernommen »), et en créer un écrirait dans le Wochenplan partagé, que ce lot ne possède pas : à faire décider par la coordination plutôt qu'à forcer. Le reste de S069 est clos."
+}
