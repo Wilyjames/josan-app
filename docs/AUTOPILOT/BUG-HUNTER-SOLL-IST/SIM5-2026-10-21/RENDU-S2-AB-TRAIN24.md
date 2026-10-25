@@ -399,6 +399,18 @@ manquait à ce compte.
   nomme des personnes réelles, n'est PAS versé au dépôt : seuls ses comptes le
   sont.
 
+**Une collision de compte que je dois avouer.** `p-rolle-qm` est dans mon
+périmètre, mais la règle « un compte = une session » ne regarde pas les
+périmètres. J'ai ouvert ce compte **cinq fois** entre ~12:54 et ~14:20
+(UTC+1) — connexions et lectures seules, aucune écriture — alors que la
+session `LOT QM train 3` tournait. Si la rotation de jeton est en vigueur,
+chacune de mes connexions a pu l'éjecter. Je l'ai prévenue (message du
+25.10), avec la fenêtre horaire, pour qu'un écran revenu à la connexion
+dans cet intervalle ne parte pas en défaut de l'app. Je n'y touche plus sans
+son feu vert. **Pourquoi je n'ai pas pu l'éviter** : `p-rolle-lohn` écrit le
+journal et ne peut pas le lire (`roles.js:354`, la liste `lohn` ne contient
+pas `verlauf`) — la relecture devait passer par un second compte.
+
 **Tout compte de rouges est un MINORANT.**
 
 ---
@@ -448,14 +460,39 @@ pour un relevé autant que pour une image.
 
 ## ⑫ CE QUI RESTE À FAIRE, ET PAR QUI
 
-1. **S1 (semeur du monde)** — semer les Einsätze de la KW45 (02-06.11.2026)
-   pour au moins un des cinq salariés du jeu. Demande déposée dans
-   `DEMANDES-MA.jsonl`. Sans cela, `lohn_sonderfall_gesetzt` et
-   `lohn_sonderfall_aufgehoben` restent `BLOCKED_ENV`.
+**La demande de semis a changé de destinataire — S1 est morte.** Toutes les
+sessions de S1 sont **archivées** depuis le 21.10. La ligne que j'avais
+déposée dans `DEMANDES-MA.jsonl` à son adresse **ne sera jamais lue** : un
+fichier n'est pas un destinataire. Je l'ai donc portée à la main à la seule
+session vivante qui joue cette semaine, `LOT KW45 — étape 14 et affectations`
+(`session_01YD1rxZWGVYjRk29uFX8ot9`, branche `sim5-kw45-deblocage`), le 25.10.
+La ligne JSONL reste au dépôt, suivie d'une seconde qui note le report : on
+n'efface pas une demande, on dit où elle est allée.
+
+1. **`LOT KW45` (à défaut de S1, archivée)** — semer les Einsätze de la KW45
+   (02-06.11.2026) pour au moins un des cinq salariés du jeu. C'est **déjà son
+   plan** (CONSIGNES l.705) : je ne demande aucune donnée fabriquée pour ma
+   mesure. Sans ce jour, `lohn_sonderfall_gesetzt` et
+   `lohn_sonderfall_aufgehoben` restent `BLOCKED_ENV` — ce qui est une réponse
+   honnête, pas un échec à rattraper de force.
 2. **S2 (moi), dès que (1) est posé** — rejouer les gestes 3 et 4 sur
-   **novembre**, relire par QM, fermer les deux dernières cases.
-3. **O7 (ou O2, la coordination tranche)** — l'entrée du Verlauf comptée deux
-   fois quand l'archive est dépliée (⑦). Je ne corrige rien : ce n'est pas ma
-   ligne, et l'écart est routé, pas réparé sur place.
+   **novembre**, relire par QM (après accord de `LOT QM train 3`), fermer les
+   deux dernières cases.
+3. **`LOT n°484` — et surtout PAS O7.** L'entrée du Verlauf comptée deux fois
+   quand l'archive est dépliée (⑦) est routée, pas réparée. Je n'ai **pas**
+   ouvert O7 : la session `LOT n°484 — le paquet qui ne borne pas`
+   (`session_01JyNw1im67FbYdHJ7F4x9ub`, branche `lot-n484-paquet`) **tourne en
+   ce moment** sur `verlauf.js` — son propre résumé dit « defect reproduced in
+   verlauf.js ». Poser un second correcteur sur ce fichier, c'est la faute que
+   la campagne a déjà payée. Je lui ai envoyé mon écart entier (les deux
+   gestes de 13:52 et 13:53, 1 ligne repliée contre 2 dépliée, reproduit 3 fois
+   en 20 minutes, la réfutation du simple recouvrement vif/archive, ce que je
+   **n'établis pas** et pourquoi l'absence d'avertissement React ne prouve
+   rien en build de production, les deux chemins de code nommés, et le piège
+   d'instrument du dépliage). La fiche de routage
+   `VERLAUF-DOPPELZAEHLUNG-ARCHIV-01` reste dans `ROUTAGE.jsonl` : la
+   coordination tranche qui porte la correction.
 4. **Wilfrid** — la moitié « après » **en production**. Elle ne m'appartient
-   pas, elle est interdite à tout lot, et je ne l'ai pas jouée.
+   pas, elle est interdite à tout lot, et je ne l'ai pas jouée. Elle attend un
+   ordre explicite qui **nomme** qui la joue : aucune recommandation de ma part
+   ne la couvre, et « suis tes recommandations » ne l'ouvre donc pas.
