@@ -124,9 +124,15 @@ Le repli que `wrangler` propose lui-même — `--temporary`, un compte d'aperçu
 ### E. Ce que je n'ai pas pu lire
 
 `REPRISE-AUTRE-COMPTE.md`, section « LE PROTOCOLE POSE », que l'en-tête me dit de
-lire : **le fichier n'est poussé sur aucune branche** du dépôt (cherché par nom sur
-`fonte-train24`, `sim5-koord`, `sim5-koordinateur`, et par recherche de code). Il
-est en cours d'écriture ailleurs. J'ai donc travaillé sur les deux documents qui,
+lire : introuvable par `git` au moment du jalon 1.
+
+> **CORRECTION (jalon 2) — l'observation était bonne, ma cause était fausse.**
+> J'avais écrit « le fichier n'est poussé sur aucune branche ». Faux : le commit
+> `5c91d3726` vit sur `origin/claude/autopilot-prompt-cloud-errors-t8yaq0`. Ce qui
+> échoue, c'est le `fetch` **par SHA** (`couldn't find remote ref` — le serveur a
+> `uploadpack.allowReachableSHA1InWant` désactivé). Le remède n'est donc pas de
+> pousser le commit ailleurs, c'est de fetcher **sa branche**. J'ai lu le document
+> par l'API GitHub, et le protocole POSE confirme la marche suivie ici. J'ai donc travaillé sur les deux documents qui,
 eux, existent (`.claude/skills/lauf4-train/SKILL.md`, `CONSIGNES-SIM5.md` dont §7)
 et sur l'en-tête. **Si « LE PROTOCOLE POSE » nomme des portes que je n'ai pas
 jouées, c'est cette lacune-là qu'il faut regarder en premier.**
@@ -139,3 +145,107 @@ arriveront, la pose sera à une commande.
 
 **La production n'est pas touchée, et ne le sera pas sans l'ordre de Wilfrid dans
 la fenêtre de pose.**
+
+
+---
+
+## JALON 2 — portes complètes : TOUT VERT, et une troisième variable que personne n'avait vue
+
+### A. Les deux portes, lues en clair (code de sortie nu)
+
+| porte | code | ce qu'elle dit |
+|---|---|---|
+| `node scripts/v10/lauf4/liens.mjs --plan --controle` | **0** | 7356 gestes, 2151 liens ouverts, « rien à relancer » |
+| `node scripts/v10/lauf4/refus-motif-leer.mjs` | **0** | 0 violation sur 7356 gestes |
+
+L'arbre est resté **propre** après les deux : aucun artefact réécrit. C'est la
+preuve, par un autre chemin que la parole du train, que le point fixe de la chaîne
+était bien atteint à la tête — je n'avais donc pas à rejouer la chaîne, et je ne
+l'ai pas fait (un artefact n'est cohérent qu'à la tête qui l'a engendré).
+
+### B. Le banc — DEUX compositions, nommées, et leurs chiffres
+
+**Composition prescrite par le protocole POSE**, jouée telle quelle :
+
+| groupe | composition | fichiers | essais | code |
+|---|---|---|---|---|
+| A | les 13 du skill + **les 25** `gs0-*` + `sim5-ligne3-*` + `verwaltung-persistenz-*` | 40 | **319 verts** | **0** |
+| B | `src/modules/lohn/__tests__` entière | 173 | **1895 verts** | **0** |
+
+**Les deux tombent exactement sur les chiffres attendus (319 et 1895), 0 rouge.**
+
+Deux écarts de DESCRIPTION, sans écart de chiffre, qu'il faut consigner parce
+qu'une composition qui ne se décrit pas juste ne se rejoue pas juste :
+- le protocole annonce « les 8 `gs0-*` » ; il y en a **25** dans l'arbre, et c'est
+  en les jouant **tous** que l'on obtient 319. Les 319 attendus correspondent donc
+  à 40 fichiers, pas à 23 ;
+- le protocole annonce 173 fichiers pour `lohn` ; un `ls *.test.js` en compte
+  **170**. Vitest en charge bien 173 : l'écart est mon motif, qui ne voyait que le
+  premier niveau. Le chiffre du protocole est juste.
+
+**Composition supplémentaire**, jouée d'abord pour couvrir le voisinage du
+correctif (les 13 + les 3 bancs neufs du train + `sim5-ligne3` + 4 bancs `lohn`
++ les 13 `verlauf`) : **34 fichiers, 428 essais, 0 rouge, code 0.** Ce chiffre ne
+se compare à aucun autre : il porte sa propre liste.
+
+### C. Build de la tête, et invariants
+
+```
+npm run build  → EXIT=0   (Service Worker étampé : build Bhtb6sTG)
+src/legacy/App.jsx : 22593 lignes  (attendu 22593)  ✓
+src/styles.js      : 21440 lignes  (attendu 21440)  ✓
+```
+Arbre resté propre.
+
+**Le marqueur est pré-validé sur le build de la tête** : son `DiagnoseView-*.js`
+porte `2026-10-25T10:26:28.082Z` ×1 et `2026-10-25T08:12:41.402Z` ×0 — l'inverse
+exact de ce qui est servi aujourd'hui.
+
+⚠ **La recette d'après-pose ne doit pas supposer un nom de morceau.** Le nom du
+`DiagnoseView-*` changera encore (les hachages des dépendances entrent dans le
+sien). Il faut **remonter la chaîne** à chaque fois : HTML → `index-*` →
+`App-*` → `DiagnoseView-*`, puis grep les deux littéraux dans ce dernier.
+
+### D. UNE TROISIÈME VARIABLE, ET SON ABSENCE EST SILENCIEUSE
+
+La coordination m'a corrigé à raison sur le blocage D.1 : la **clef** de production
+est codée en dur elle aussi (`src/supabase.js:43`), pas seulement l'adresse. Mon
+build sans `.env` porte donc déjà 1 adresse et 1 clef de production, et il ne
+manque que `VITE_SUPABASE_URL_STAGING` + `VITE_SUPABASE_KEY_STAGING` pour que
+`deploy-guard` passe (il exige les 2 mondes, 2 clefs **distinctes**, et
+l'aiguillage par hôte).
+
+**Mais une troisième variable manque, et le garde ne la regarde pas.** Mesuré sur
+le morceau `push-*.js` des deux côtés :
+
+| morceau `push-*.js` | chaîne base64 longue | `kein_schluessel` |
+|---|---|---|
+| servi aujourd'hui (`push-C5UcH7ko.js`) | **1** (la clef VAPID) | 0 |
+| produit ici sans `.env` (`push-moa1ip67.js`) | 0 | **1** |
+
+Le compilateur tranche la branche morte de `push.js:121`
+(`if (!import.meta.env.VITE_VAPID_PUBLIC_KEY) return "kein_schluessel"`) : clef
+présente ⇒ le littéral disparaît ; clef absente ⇒ la fonction y retourne toujours.
+
+⇒ poser un build sans `VITE_VAPID_PUBLIC_KEY` **éteindrait les notifications push**
+de l'app, sans un mot, avec un `deploy-guard` qui annonce « vérifié ». C'est
+exactement la classe d'accident silencieux que ce garde existe pour empêcher, par
+un chemin qu'il ne couvre pas. **Trois variables, donc, pas deux.**
+
+### E. État — ce qui reste, et à qui
+
+Tout ce qui ne demandait pas d'identifiant est **fait et vert**. Il reste :
+
+1. **La pose elle-même** — bloquée : pas de `CLOUDFLARE_API_TOKEN`
+   (`wrangler whoami` → « You are not authenticated »), pas de `.env`. Cette
+   fenêtre est un conteneur cloud (`CLAUDE_CODE_REMOTE=true`), pas le poste de
+   Wilfrid. Deux routes, à son choix : les secrets dans l'environnement cloud —
+   et il faudra une **nouvelle** session, celle-ci ne les verrait pas — ou la pose
+   depuis son PC.
+2. **L'A/B de comportement** — pas jouable par cette fenêtre : `PERIMETRES-SIM5.md`
+   n'attribue de comptes qu'à S1–S5, et CONSIGNES §4 interdit d'ouvrir un compte
+   hors liste même pour vérifier. Recommandation soutenue par la coordination :
+   la confier à **S2** (`p-rolle-lohn`). L'attribution appartient à Wilfrid.
+   **Aucun compte n'a été ouvert ici.**
+
+**La production n'est pas touchée.**
