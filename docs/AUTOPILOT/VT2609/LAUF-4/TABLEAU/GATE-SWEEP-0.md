@@ -167,3 +167,29 @@ relit ». Effacer la trace pour verdir serait éteindre une clause pour verdir.
 `fahrgemeinschaften.durchgefuehrtSetzen` RÜCKWEG, `fahrgemeinschaften.empfangBestaetigen` NOTIF,
 `projekteRepository.anlegen` NOTIF, `qmFreigabeRepository.freigabeErteilen` AUDIT,
 `todoRepository.aufgabeErinnerungenSenden` RÜCKWEG, `unterkunftRepository.freigeben` NOTIF.
+
+## 25.10, D3 ⑧ — trois boîtes silencieuses, trois raisons, aucun défaut de produit
+
+`src/__tests__/lauf4/gs0-d3-trois-boites-silencieuses-trois-raisons.test.js` (4/4).
+**Aucune ligne de produit modifiée.**
+
+- **`unterkunftRepository.freigeben`** (12-02:77) : l'avis de sortie est adressé `ma:<maId>` et
+  la porte le garde derrière `if (b.maId)`. La preuve nomme la Belegung jouée —
+  `aufruf.objekt.belegungId = "0cff3e52…"`, **la Belegung du 27.11 sans `maId` ni lit**, celle-là
+  même que le banc D3 ③ a trouvée au cœur du RÜCKWEG de `belegen`. **Les deux cellules ont une
+  seule racine** : l'adaptateur résout la phrase sur la collection mise à plat de toutes les
+  maisons et tombe sur l'enregistrement qui ne répond à aucun indice. Témoin joué : la même porte,
+  une Belegung AVEC son homme → l'avis part chez lui. Propriétaire **K2** (+ **K3** pour le monde).
+- **`fahrgemeinschaften.empfangBestaetigen`** (12-09:44) : garde `fg.fahrer.maId !== maId` — on ne
+  se sonne pas soi-même. Joué dans les deux sens : le conducteur pour lui-même ne sonne personne,
+  un passager sonne le conducteur. Le contrôle sait déjà rendre « rien d'éprouvé » quand les avis
+  déclarés sont tous CONDITIONNELS ; il faut que la fiche déclare la condition. Propriétaire **M4**.
+- **`projekteRepository.anlegen`** (11-27:295) : son corps (l.321-373) ne porte **aucun** appel
+  d'avis ; la cellule NOTIFICATION du registre cite `zeile: 532`, qui est dans `varianteAnnehmen`
+  (l.507+). Le vert de la colonne CODE est une **misattribution** — la cellule aurait dû être N0,
+  donc PASS. Propriétaire : le balayage (`scripts/v10/gardes/gate-sweep.mjs`, colonne CODE de
+  NOTIFICATION), hors §3 : **à signer par la coordination, je ne lui invente pas de lot.**
+
+**État D3 : 24 des 28 cellules ont un verdict.** Restent 4 — `zeigerWiederOeffnen` NOTIF,
+`fahrgemeinschaften.durchgefuehrtSetzen` RÜCKWEG, `qmFreigabeRepository.freigabeErteilen` AUDIT,
+`todoRepository.aufgabeErinnerungenSenden` RÜCKWEG.
