@@ -102,33 +102,85 @@ et sans empreinte personne ne l'apprend.
 
 ---
 
-## ③ LE REJEU EN COURS — CE QU'IL DONNE DÉJÀ
-
-`TZ=Europe/Berlin node scripts/v10/lauf4/course.mjs` (28 jours, un processus par jour).
-Les trois premiers jours, comparés à la preuve committée :
-
-| jour | FAIL avant | FAIL après | PASS avant | PASS après |
-|---|---|---|---|---|
-| 2026-11-26 | 251 | **214** | 458 | **517** |
-| 2026-11-27 | 131 | **116** | 254 | **276** |
-| 2026-11-28 | 216 | **189** | 371 | **407** |
-
-Ce sont les verdicts de TOUS les gestes du jour, pas seulement les cellules du gate sweep :
-ils disent la direction, pas le compte final. **La direction est celle attendue** — les
-correctifs des lots GS existent bien dans le produit et le rejeu les voit.
-
-Vérifié sur cette tête, au code de sortie nu, avant de conclure quoi que ce soit :
+## ③ LE REJEU, FAIT : 89 → 49 — ET CE QUE CE CHIFFRE NE DIT PAS
 
 ```
-npx vitest run src/__tests__/lauf4/gs1-rejeu-garde-douze-portes.test.js          → 0 · 13/13
-npx vitest run .../t10-gs-notifications-die-vierzehn-glocken.test.js
-            src/__tests__/t10-gs-rueckweg-la-cause-des-22-rouges.test.js         → 0 · 61/61
+TZ=Europe/Berlin node scripts/v10/lauf4/course.mjs      → 28 jours joués, 0 jour tombé, 65 min
+TZ=Europe/Berlin npx vitest run src/__tests__/gate-sweep.test.js → code de sortie nu 0 · 38/38
 ```
 
-Les trois lots GS sont verts ici : **ce qu'ils ont corrigé est dans le produit.** Il ne
-manquait que la mesure.
+| | AVANT (23.10, relu par 2 trains) | APRÈS (rejeu du 25.10) |
+|---|---|---|
+| `banc.FAIL` | **89** | **49** |
+| `banc.PASS` | 2 781 | 2 891 |
+| `banc.BLOCKED` | 2 670 | 2 780 |
+| `banc.nichtGespielt` | 1 875 | 1 684 |
+| colonne CODE | 0 rot | **0 rot** (inchangée) |
 
----
+**LE −40 N'EST PAS 40 VERTS, ET C'EST LE POINT LE PLUS IMPORTANT DE CE RENDU.**
+Décomposé cellule par cellule, sur la clef (porte, contrôle) :
+
+| mouvement | cellules | ce que c'est vraiment |
+|---|---|---|
+| FAIL → **PASS** | **32** | le seul vrai gain de produit |
+| FAIL → **BLOCKED** | **21** | la cellule n'est plus JUGÉE — honnête, mais pas verte |
+| nouveaux FAIL | **13** | dont 9 enfin jouables, et **4 qui étaient PASS** |
+
+Soit : **32 verts gagnés**, 21 cellules qui ont cessé d'être jugées, 4 qui ont reculé.
+Annoncer « 89 → 49 » sans ces trois lignes referait, à l'envers, la faute que ce lot a
+trouvée : un chiffre qu'on recopie sans dire ce qu'il mesure.
+
+**Les 21 FAIL → BLOCKED sont 17 RÜCKWEG, 2 NOTIFICATION, 1 DOUBLE CLICK, 1 IDEMPOTENCE.**
+Leurs motifs de non-jouabilité disent exactement ce qu'il faut : « le geste est refusé :
+rien à défaire », « l'eingabe du geste aller ne désigne aucun objet devant l'inverse »,
+« code R0 : le geste inverse se nomme dans `kontrollParameter` ». C'est le juge qui dit
+« je ne sais pas » au lieu de « défaut d'app » — la faute ⑦ de la quittance de mesure,
+corrigée dans les faits. `T10-GS3` l'avait annoncé mot pour mot (« +28 FAIL, dont 22 NS
+honnêtes ») : **son correctif de `kontrollen.mjs` a bien marché, il ne pouvait pas se
+voir.** 21 des 22 rouges RÜCKWEG du 24.10 ont quitté FAIL.
+
+**Les 6 NOTIFICATION guéris sont exactement les 6 que `T10` avait corrigés**, et ses 8
+témoins restent FAIL, comme son banc l'annonçait. Les deux lots GS se vérifient l'un
+l'autre à travers cette mesure.
+
+### Les 4 qui ont RECULÉ (PASS → FAIL) — à instruire en premier
+
+| contrôle · porte | source | ce que dit la preuve | lecture |
+|---|---|---|---|
+| IDEMPOTENCE · `abwesenheitTor.erfassen` | `abwesenheit/repository.js:97` | « l'essai a levé : … `__vite_ssr_import_24__.sSet` … could no… » | **l'essai JETTE : erreur d'instrument**, pas un défaut d'app. Et `abwesenheit` est **hors du partage du §3 : aucun propriétaire signé** |
+| RÜCKWEG · `unterkunftRepository.belegen` | `unterkunft/repository.js:286` | `freigeben` refuse : « Belegung nicht gefunden » | l'inverse ne trouve plus son objet |
+| RÜCKWEG · `unterkunftVertragRepository.anlegen` | `unterkunft/repository.js:1408` | `beenden` refuse : « Vertrag nicht gefunden » | même forme |
+| NOTIFICATION · `verwaltungRepository.mitarbeiterEntfernt` | `verwaltung/repository.js:3468` | « aucun avis n'est parti » | **le seul des quatre qui ressemble à un vrai défaut d'app** → D3 |
+
+**Les deux RÜCKWEG d'`unterkunft` sont une INTERACTION entre deux lots GS, et elle se
+nomme.** Ces deux portes sont du groupe ① : `gs1-rejeu-garde` leur a posé la garde
+`clientRequestId`, et leurs DOUBLE CLICK / IDEMPOTENCE sont passés au vert. Mais le
+rejeu joue maintenant l'aller POUR DE VRAI (correctif GS③), et l'inverse ne trouve pas
+l'objet qu'il doit défaire. Ce n'est ni le groupe ① ni le groupe ③ pris seul : c'est
+leur rencontre, et elle appartient à la famille « monde sans l'objet » — **classe I/M du
+§2, propriétaires K2 et K3**, pas à l'écrivain du jour.
+
+### Les 36 qui restent, par propriétaire du §3
+
+**D3 20, D1 10, D2 6.** Par contrôle : DOUBLE CLICK 8, NOTIFICATION 8, AUDIT 7,
+IDEMPOTENCE 5, CLOSED MONTH 3, LIVE RIGHT REMOVED 2, GOOD ACTOR 1, WRONG ACTOR 1,
+RÜCKWEG 1. Le détail cellule par cellule (porte, contrôle, module, lot proposé, ligne de
+source, ligne de preuve, motif) se relit par l'outil du dépôt :
+`node scripts/v10/lauf4/k12-fail-banc-fuer-m4.mjs` — il RANGE et il nomme ce qu'il ne
+sait pas ; je ne recopie pas sa table ici, deux vérités sur la même mesure c'en est une
+de trop.
+
+### Le profil de coût, mesuré (et ma première estimation était fausse)
+
+**65 min pour 28 jours**, pas « ≈ 3 h ». J'avais extrapolé depuis les deux jours les plus
+lourds ; le coût suit la TAILLE du jour, pas un taux fixe :
+
+```
+26.11→09.12 (jours pleins, 0,4–2,0 Mo) : 183–333 s   |  10.12→16.12 : 58–98 s
+24.12→07.01 (jours d'hiver, 1–14 Ko)   : 19–27 s     |  TOTAL 3 917 s = 65,3 min
+```
+
+C'est ce chiffre-là qu'il faut mettre dans la chaîne, pas le mien d'avant.
 
 ## ④ CE QUE CE LOT NE CORRIGERA PAS, ET POURQUOI — nommé, pas masqué
 
@@ -235,29 +287,25 @@ Propriétaires du §3 : D1 (`lib`, `data`, `dateien`), D2 (`abschluss`), D3 (`do
 
 ## LIGNE D'ÉTAT
 
-- **25.10, rejeu en cours** — cause trouvée et mesurée (le rejeu n'est appelé par rien ;
-  le détecteur de péremption est aveugle faute d'empreinte). Compte d'entrée 89, colonne
-  CODE à 0 rot. 8 jours rejoués sur 28, FAIL en baisse sur tous les jours mesurés.
-  Banc du lot livré : `src/__tests__/lauf4/gs0-la-garde-ecartee-ne-juge-rien.test.js`,
-  5/5, code de sortie nu 0. Aucune ligne de produit modifiée.
+- **25.10, rejeu FAIT.** 28 jours joués, 0 tombé, 65 min ; registre régénéré (38/38, code
+  de sortie nu 0). **89 → 49 FAIL**, dont **32 vrais verts**, 21 cellules qui ont cessé
+  d'être jugées, 13 nouveaux FAIL (9 enfin jouables, 4 qui étaient PASS). Colonne CODE
+  inchangée à 0 rot. Banc du lot livré (`gs0-la-garde-ecartee-ne-juge-rien.test.js`, 5/5).
+  **Aucune ligne de produit modifiée par ce lot.**
 
-- **POURQUOI MON ARBRE EST SALE, ET POURQUOI JE NE LE COMMETS PAS.** 32 fichiers non
-  commis, et **tous** sont la sortie du rejeu EN COURS : 8 × `BEWEIS-BANC-<jour>`,
-  `SCHNAPPSCHUSS-BANC-<jour>`, `VERGLEICH-<jour>` et `RAPPORTS/JOURS-BANC/<jour>`.
-  **Rien de ce lot n'est non commis** : la source et ce rendu sont poussés.
+- **ARTEFACTS COMMIS, et pourquoi maintenant.** Le corpus est COMPLET et cohérent avec
+  lui-même (28/28, aucun jour tombé), et il est strictement plus FRAIS que celui du socle,
+  qui porte encore la preuve du 23.10. La chaîne du train refabrique le registre depuis la
+  preuve présente : commettre celle-ci, c'est lui donner la preuve du jour au lieu de celle
+  d'il y a deux jours. L'objection que je faisais à 8/28 — un corpus à moitié rejoué, donc
+  une troisième vérité — ne tient plus. Si la pose préfère les refabriquer, elle les jette
+  d'un `git checkout` et ne perd que 65 min de calcul.
 
-  Les commettre maintenant poserait un corpus **incohérent avec lui-même** — 8 jours
-  rejoués sur le code corrigé, 20 jours portant encore la preuve du 23.10 — et un
-  registre lu sur ce mélange serait une **troisième** vérité, pire que les deux qu'on
-  cherche à réconcilier : exactement le défaut que ce lot vient de nommer. Sur une
-  branche qui peut être fondue pour le train 14, c'est le geste à ne pas faire.
-  Les reverter détruirait la mesure en vol. **Et les sortir de l'arbre n'est pas possible** :
-  mesuré ci-dessus (point 4), `--aus` n'enlève que 3 des 4 fichiers par jour, parce que le
-  tableau du jour est écrit en dur dans le dépôt (`banc-jourjeu.test.js:53`). Relancer la
-  course pour la déplacer coûterait l'heure déjà jouée **et laisserait l'arbre sale quand même**.
-
-  Ils restent donc sur le disque, non commis, jusqu'à la fin du rejeu. **Ce sont des
-  artefacts fabriqués** : ils naissent à la pose et la chaîne les refabrique (skill du
-  train §4) ; `T10-GS3` n'en a commis aucun et je suis la même règle. Ma demande à la
-  coordination est au §⑤ point 3 : les veut-elle sur cette branche pour le train 14,
-  ou la pose les refabrique-t-elle ? **Je ne les commets pas sans son mot.**
+- **DEUX ERREURS DE MESURE DE MA PART, nommées ici parce que c'est le métier de ce lot.**
+  ① J'ai annoncé « ≈ 3 h » pour le rejeu en extrapolant les deux jours les plus lourds :
+  c'est 65 min, et le coût suit la taille du jour. ② Mon guetteur et ma chaîne de
+  finalisation testaient `pgrep -f course.mjs`, qui **s'attrape elle-même** (le motif est
+  dans sa propre ligne de commande) : la boucle d'attente ne pouvait jamais sortir, et
+  deux fois j'ai lu « rejeu en cours » alors que la course était finie. C'est la faute ⑧ de
+  la quittance de mesure — lire un verdict à côté de la chose — refaite par moi, avec mon
+  propre outil. La course, elle, n'a jamais été touchée.

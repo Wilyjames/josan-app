@@ -1,7 +1,7 @@
 {
   "herkunft": {
-    "kopf": "f03beec06a3872e01fa5f5c1d361518f900c6e04",
-    "kopfKurz": "f03beec06",
+    "kopf": "1f97d04bc4673ab5e1e416408726b2827169335b",
+    "kopfKurz": "1f97d04bc",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
@@ -11,10 +11,10 @@
   "tag": "2026-12-10",
   "erzeugt": "2026-12-10T22:59:00.000Z",
   "quellen": {
-    "drehbuch": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\drehbuch",
-    "banc": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\BEWEIS-BANC-2026-12-10.jsonl",
-    "ecran": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\RAPPORTS\\JOURS-BANC\\_sans-ecran.jsonl",
-    "orakel": "src\\__tests__\\vt2609\\welt\\orakel.json"
+    "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
+    "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-10.jsonl",
+    "ecran": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_sans-ecran.jsonl",
+    "orakel": "src/__tests__/vt2609/welt/orakel.json"
   },
   "klassen": {
     "PASS": "Oracle, banc et écran égaux",
@@ -27,15 +27,15 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 40,
+    "A": 38,
     "B": 0,
     "C": 0,
-    "K": 0,
+    "K": 1,
     "I": 0,
     "M": 24,
-    "OFFEN": 53
+    "OFFEN": 54
   },
-  "offen": 64,
+  "offen": 63,
   "ohneGeste": [],
   "gesten": [
     {
@@ -535,19 +535,20 @@
     },
     {
       "id": "2026-12-10|k10-kraftstoff-refus-abweichungen-nichtkonformitaetenrepository-sofortmass#deckung",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben · keine_berechtigung »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben · keine_berechtigung »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-10|lohn|buero-kalender-lesen|2026-12#woche3",
@@ -1081,13 +1082,13 @@
     },
     {
       "id": "2026-12-10|mitarbeiter|urlaub-antrag|M02#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : antr (2 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « visible, sans bouton de décision » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « solde inchangé avant décision »)",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : IDEMPOTENCE",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : antr (2 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « visible, sans bouton de décision » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « solde inchangé avant décision »)"
+        "motif": "contrôle(s) en échec : IDEMPOTENCE (l'essai a levé : async (liste) => { await (0,__vite_ssr_import_24__.sSet)((0,__vite_ssr_import_17__.ABWESENHEIT_KEY), liste); return true; } could not be cloned.)"
       },
       "ecran": null,
       "orakel": {
@@ -1115,7 +1116,10 @@
             "soll": "aucune planifiée du 21.12 au 31.12"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "IDEMPOTENCE"
+      ]
     },
     {
       "id": "2026-12-10|k10-master-wa#deckung",
@@ -1525,11 +1529,11 @@
       "id": "2026-12-10|lohn|nachtrag-versuch|M14-2026-11-30#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (485 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, projekt_angelegt, katalog_preis, aufgabe_angelegt, ziel_angelegt))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (464 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, projekt_angelegt, katalog_preis, aufgabe_angelegt, ziel_angelegt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (485 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, projekt_angelegt, katalog_preis, aufgabe_angelegt, ziel_angelegt))"
+        "motif": "relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (464 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, projekt_angelegt, katalog_preis, aufgabe_angelegt, ziel_angelegt))"
       },
       "ecran": null,
       "orakel": {
@@ -2519,11 +2523,11 @@
       "id": "2026-12-10|unterkunft|auszug|U02-M08-M11#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Belegung nicht gefunden.)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : unterkunft (5 ligne(s) au registre des logements, aucune ne porte « plus de Startpunkt Unterkunft pour M08 et M11 » (états vus : frei)) ; statkosten (0 ligne(s) au positions de coûts du Statistiker, aucune ne porte « nuits U02 sur B03 jusqu'au 10.12 »)",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Belegung nicht gefunden."
+        "ergebnis": "ok",
+        "motif": "relecture en échec : unterkunft (5 ligne(s) au registre des logements, aucune ne porte « plus de Startpunkt Unterkunft pour M08 et M11 » (états vus : frei)) ; statkosten (0 ligne(s) au positions de coûts du Statistiker, aucune ne porte « nuits U02 sur B03 jusqu'au 10.12 »)"
       },
       "ecran": null,
       "orakel": {

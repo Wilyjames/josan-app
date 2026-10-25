@@ -18,19 +18,19 @@
   "gespielt": 112,
   "summe": {
     "FAIL": 17,
-    "MONDE": 48,
+    "MONDE": 47,
     "PASS": 41,
-    "NICHT_SPIELBAR": 6
+    "NICHT_SPIELBAR": 7
   },
   "dauer": {
-    "aufbau_ms": 373,
-    "gesten_ms": 21057,
-    "gesamt_ms": 21430
+    "aufbau_ms": 677,
+    "gesten_ms": 61273,
+    "gesamt_ms": 61950
   },
   "klassen": {
     "FAIL": 17,
-    "MONDE": 48,
-    "NICHT_SPIELBAR": 6
+    "MONDE": 47,
+    "NICHT_SPIELBAR": 7
   },
   "ecarts": [
     {
@@ -73,7 +73,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "810 ligne(s) au cloche, aucune ne porte « B08 planifié pour janvier » (états vus : gelesen, ungelesen)"
+      "zitat": "785 ligne(s) au cloche, aucune ne porte « B08 planifié pour janvier » (états vus : gelesen, ungelesen)"
     },
     {
       "id": "2026-12-14|material|woche-lesen|B08#woche3",
@@ -150,14 +150,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "la semaine 14.12-20.12.26 n'existe pas au plan ; 3 ligne(s) au registre des logements, aucune ne porte « 32/32 » (états vus : frei)"
+      "zitat": "la semaine 14.12-20.12.26 n'existe pas au plan ; 5 ligne(s) au registre des logements, aucune ne porte « 32/32 » (états vus : frei)"
     },
     {
       "id": "2026-12-14|fuhrpark|uebergabe-protokoll|MA-VT2602-M09#woche3",
       "tor": "fuhrparkRepository.protokollAnlegen",
-      "verdict": "MONDE",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "aucun Mitarbeiter « undefined » dans le monde"
+      "zitat": "Fuhrpark : le geste ne nomme pas le véhicule, et la porte ne le devine pas"
     },
     {
       "id": "2026-12-14|lnb|lnw-vorbereitung|B08-KW01-2027#woche3",
@@ -276,7 +276,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "3 ligne(s) au registre des logements, aucune ne porte « 0/32 » (états vus : frei) ; 3 ligne(s) au registre des logements, aucune ne porte « même compte » (états vus : frei)"
+      "zitat": "5 ligne(s) au registre des logements, aucune ne porte « 0/32 » (états vus : frei) ; 5 ligne(s) au registre des logements, aucune ne porte « même compte » (états vus : frei)"
     },
     {
       "id": "2026-12-14|projektmanager|rechnung-zuordnen-refus|B03#woche3",
@@ -304,7 +304,7 @@
       "tor": "verwaltungRepository.mitarbeiterEntfernt",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : datencenter › datencenter-dossiers (0 ligne(s) au centre des documents, aucune ne porte « U310 Sakra-Schein archiviert ») ; dokumente (0 ligne(s) au centre des documents, aucune ne porte « U310 Person B absente ») ; verlauf (479 ligne(s) au journal, aucune ne porte « les lignes de la cascade, cause Austritt » (états vus : mitarbeiter_entfernt, zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt))"
+      "zitat": "relecture en échec : datencenter › datencenter-dossiers (0 ligne(s) au centre des documents, aucune ne porte « U310 Sakra-Schein archiviert ») ; dokumente (0 ligne(s) au centre des documents, aucune ne porte « U310 Person B absente ») ; verlauf (459 ligne(s) au journal, aucune ne porte « les lignes de la cascade, cause Austritt » (états vus : mitarbeiter_entfernt, zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt))"
     },
     {
       "id": "2026-12-14|lohn|austritt-refus|U310-A#woche3",
@@ -339,7 +339,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "120 ligne(s) au données de base, aucune ne porte « aucune alerte » (états vus : vollzeit_168, stamm, teilzeit_100) ; 480 ligne(s) au journal, aucune ne porte « austritt 2026-12-15 » (états vus : zugriff_verweigert, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt)"
+      "zitat": "120 ligne(s) au données de base, aucune ne porte « aucune alerte » (états vus : vollzeit_168, stamm, teilzeit_100) ; 460 ligne(s) au journal, aucune ne porte « austritt 2026-12-15 » (états vus : zugriff_verweigert, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt)"
     },
     {
       "id": "2026-12-14|k10-lohn-refus-assistent-planungrepository-writeweek#deckung",
@@ -353,7 +353,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "480 ligne(s) au journal, aucune ne porte « même ligne » (états vus : zugriff_verweigert, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt)"
+      "zitat": "460 ligne(s) au journal, aucune ne porte « même ligne » (états vus : zugriff_verweigert, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt)"
     },
     {
       "id": "2026-12-14|lnb|sakra-kanal|B08-KW01-2027#woche3",
@@ -451,7 +451,7 @@
       "tor": "abwesenheitTor.erfassen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : antr (2 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « sichtbar, nicht entscheidbar » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « en attente »)"
+      "zitat": "contrôle(s) en échec : IDEMPOTENCE (l'essai a levé : async (liste) => { await (0,__vite_ssr_import_24__.sSet)((0,__vite_ssr_import_17__.ABWESENHEIT_KEY), liste); return true; } could not be cloned.)"
     },
     {
       "id": "2026-12-14|mitarbeiter|aushang-gelesen|M01#woche3",
@@ -493,7 +493,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "7 ligne(s) au chantiers en déficit, aucune ne porte « 14 500 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €) ; 0 ligne(s) au centre des documents, aucune ne porte « dossier B08 » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 0,00 € » (aucun montant sur ces lignes) ; 3 ligne(s) au registre des logements, aucune ne porte « U01 › B08 » (états vus : frei) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « 14 500 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €)"
+      "zitat": "7 ligne(s) au chantiers en déficit, aucune ne porte « 14 500 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €) ; 0 ligne(s) au centre des documents, aucune ne porte « dossier B08 » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 0,00 € » (aucun montant sur ces lignes) ; 5 ligne(s) au registre des logements, aucune ne porte « U01 › B08 » (états vus : frei) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « 14 500 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €)"
     },
     {
       "id": "2026-12-14|einsatzleiter|erinnern|B08-KW01-2027#woche3",
@@ -537,12 +537,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 16,
+    "A": 15,
     "B": 0,
     "C": 0,
-    "K": 1,
+    "K": 2,
     "I": 0,
-    "M": 48,
-    "OFFEN": 47
+    "M": 47,
+    "OFFEN": 48
   }
 }

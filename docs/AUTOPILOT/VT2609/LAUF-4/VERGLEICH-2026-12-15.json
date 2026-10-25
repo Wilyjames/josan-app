@@ -1,7 +1,7 @@
 {
   "herkunft": {
-    "kopf": "f03beec06a3872e01fa5f5c1d361518f900c6e04",
-    "kopfKurz": "f03beec06",
+    "kopf": "1f97d04bc4673ab5e1e416408726b2827169335b",
+    "kopfKurz": "1f97d04bc",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
@@ -11,10 +11,10 @@
   "tag": "2026-12-15",
   "erzeugt": "2026-12-15T22:59:00.000Z",
   "quellen": {
-    "drehbuch": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\drehbuch",
-    "banc": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\BEWEIS-BANC-2026-12-15.jsonl",
-    "ecran": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\RAPPORTS\\JOURS-BANC\\_sans-ecran.jsonl",
-    "orakel": "src\\__tests__\\vt2609\\welt\\orakel.json"
+    "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
+    "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-15.jsonl",
+    "ecran": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_sans-ecran.jsonl",
+    "orakel": "src/__tests__/vt2609/welt/orakel.json"
   },
   "klassen": {
     "PASS": "Oracle, banc et écran égaux",
@@ -33,7 +33,7 @@
     "K": 0,
     "I": 0,
     "M": 40,
-    "OFFEN": 47
+    "OFFEN": 49
   },
   "offen": 70,
   "ohneGeste": [],
@@ -561,11 +561,11 @@
       "id": "2026-12-15|unterkunft|uebersicht|U01-U04#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 3 ligne(s) au registre des logements, aucune ne porte « U01 0 Bett belegt » (états vus : frei) ; 3 ligne(s) au registre des logements, aucune ne porte « U01 ohne Belegung » (états vus : frei) ; aucun Mitarbeiter désigné par le geste ; 0 ligne(s) au registre des Zuordnungen, aucune ne porte « U01 auf B08 ab 04.01.2027, U02 nicht mehr auf B03 »",
+      "motif": "le monde ne porte pas l'objet du geste : 5 ligne(s) au registre des logements, aucune ne porte « U01 0 Bett belegt » (états vus : frei) ; 5 ligne(s) au registre des logements, aucune ne porte « U01 ohne Belegung » (états vus : frei) ; aucun Mitarbeiter désigné par le geste ; 0 ligne(s) au registre des Zuordnungen, aucune ne porte « U01 auf B08 ab 04.01.2027, U02 nicht mehr auf B03 »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "3 ligne(s) au registre des logements, aucune ne porte « U01 0 Bett belegt » (états vus : frei) ; 3 ligne(s) au registre des logements, aucune ne porte « U01 ohne Belegung » (états vus : frei) ; aucun Mitarbeiter désigné par le geste ; 0 ligne(s) au registre des Zuordnungen, aucune ne porte « U01 auf B08 ab 04.01.2027, U02 nicht mehr auf B03 »"
+        "motif": "5 ligne(s) au registre des logements, aucune ne porte « U01 0 Bett belegt » (états vus : frei) ; 5 ligne(s) au registre des logements, aucune ne porte « U01 ohne Belegung » (états vus : frei) ; aucun Mitarbeiter désigné par le geste ; 0 ligne(s) au registre des Zuordnungen, aucune ne porte « U01 auf B08 ab 04.01.2027, U02 nicht mehr auf B03 »"
       },
       "ecran": null,
       "orakel": {
@@ -630,11 +630,11 @@
       "id": "2026-12-15|master|verlauf-lesen|U310-B-M16#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 494 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet) ; 494 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)",
+      "motif": "le monde ne porte pas l'objet du geste : 474 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet) ; 474 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "494 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet) ; 494 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)"
+        "motif": "474 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet) ; 474 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)"
       },
       "ecran": null,
       "orakel": {
@@ -1666,6 +1666,40 @@
           }
         ]
       }
+    },
+    {
+      "id": "2026-12-15|k10-qm-antr#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-15|k10-qm-abwesenheiten#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-15|gf|rentab-lesen|B03#woche3",

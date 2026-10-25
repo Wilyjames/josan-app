@@ -17,18 +17,18 @@
   },
   "gespielt": 116,
   "summe": {
-    "FAIL": 40,
+    "FAIL": 39,
     "MONDE": 24,
-    "PASS": 47,
+    "PASS": 48,
     "NICHT_SPIELBAR": 5
   },
   "dauer": {
-    "aufbau_ms": 378,
-    "gesten_ms": 28916,
-    "gesamt_ms": 29294
+    "aufbau_ms": 666,
+    "gesten_ms": 79406,
+    "gesamt_ms": 80073
   },
   "klassen": {
-    "FAIL": 40,
+    "FAIL": 39,
     "MONDE": 24,
     "NICHT_SPIELBAR": 5
   },
@@ -132,13 +132,6 @@
       "zitat": "14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « Dezember partiel »"
     },
     {
-      "id": "2026-12-10|k10-kraftstoff-refus-abweichungen-nichtkonformitaetenrepository-sofortmass#deckung",
-      "tor": "nichtkonformitaetenRepository.sofortmassnahme",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben », obtenu « Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Maßnahmen zu Nichtkonformitäten erfassen & melden“ nicht schreiben · keine_berechtigung »"
-    },
-    {
       "id": "2026-12-10|lnb|ln-postfach-lesen|B03#woche3",
       "tor": null,
       "verdict": "MONDE",
@@ -227,7 +220,7 @@
       "tor": "abwesenheitTor.erfassen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : antr (2 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « visible, sans bouton de décision » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « solde inchangé avant décision »)"
+      "zitat": "contrôle(s) en échec : IDEMPOTENCE (l'essai a levé : async (liste) => { await (0,__vite_ssr_import_24__.sSet)((0,__vite_ssr_import_17__.ABWESENHEIT_KEY), liste); return true; } could not be cloned.)"
     },
     {
       "id": "2026-12-10|projektmanager|machbarkeit-variante|B08#woche3",
@@ -297,7 +290,7 @@
       "tor": "zeitbefundRepository.abrechnungNachtragen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (485 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, projekt_angelegt, katalog_preis, aufgabe_angelegt, ziel_angelegt))"
+      "zitat": "relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (464 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, projekt_angelegt, katalog_preis, aufgabe_angelegt, ziel_angelegt))"
     },
     {
       "id": "2026-12-10|teamleiter|cloche-machbarkeit|B08#woche3",
@@ -416,7 +409,7 @@
       "tor": "unterkunftRepository.freigeben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Belegung nicht gefunden."
+      "zitat": "relecture en échec : unterkunft (5 ligne(s) au registre des logements, aucune ne porte « plus de Startpunkt Unterkunft pour M08 et M11 » (états vus : frei)) ; statkosten (0 ligne(s) au positions de coûts du Statistiker, aucune ne porte « nuits U02 sur B03 jusqu'au 10.12 »)"
     },
     {
       "id": "2026-12-10|unterkunft|zuordnung-beenden|U02-B03#woche3",
@@ -529,12 +522,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 40,
+    "A": 38,
     "B": 0,
     "C": 0,
-    "K": 0,
+    "K": 1,
     "I": 0,
     "M": 24,
-    "OFFEN": 53
+    "OFFEN": 54
   }
 }

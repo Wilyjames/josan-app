@@ -4,38 +4,38 @@
   "gemessenAm": "2026-12-01T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-11-30.json",
   "banc": {
-    "gesamt": 217,
-    "spielbar": 212,
+    "gesamt": 227,
+    "spielbar": 222,
     "ausgeschlossen": 5,
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 104,
+    "spielbar": 107,
     "ausgeschlossen": 101,
-    "fehlerhaft": 12,
+    "fehlerhaft": 19,
     "ursachen": {
-      "aucune recette": 8,
+      "aucune recette": 13,
+      "essai interdit sans ancre": 5,
       "basis fautif": 1,
-      "WRONG ACTOR sans basis": 1,
-      "essai interdit sans ancre": 3
+      "WRONG ACTOR sans basis": 1
     }
   },
-  "gespielt": 212,
+  "gespielt": 222,
   "summe": {
-    "FAIL": 80,
-    "NICHT_SPIELBAR": 39,
-    "PASS": 80,
+    "FAIL": 79,
+    "NICHT_SPIELBAR": 47,
+    "PASS": 83,
     "MONDE": 12,
     "FEHLER": 1
   },
   "dauer": {
-    "aufbau_ms": 80,
-    "gesten_ms": 22982,
-    "gesamt_ms": 23062
+    "aufbau_ms": 114,
+    "gesten_ms": 49241,
+    "gesamt_ms": 49355
   },
   "klassen": {
-    "FAIL": 80,
-    "NICHT_SPIELBAR": 39,
+    "FAIL": 79,
+    "NICHT_SPIELBAR": 47,
     "MONDE": 12,
     "FEHLER": 1
   },
@@ -797,11 +797,39 @@
       "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
-      "id": "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
-      "tor": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
+      "id": "2026-12-01|qm|ohne-g0|nachfassenRepository.nachfassen#kontrolle",
+      "tor": "nachfassenRepository.nachfassen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : refId = <id de la Kraftstoff-Anfrage nr 1 de M03, VT2609-B01 Frankfurt (DREHBUCH-14-TAGE.md:57)>"
+    },
+    {
+      "id": "2026-12-01|qm|passage|nachfassenRepository.nachfassen#kontrolle",
+      "tor": "nachfassenRepository.nachfassen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : refId = <id de la Kraftstoff-Anfrage nr 1 de M03, VT2609-B01 Frankfurt (DREHBUCH-14-TAGE.md:57)>"
+    },
+    {
+      "id": "2026-12-01|statistiker|falscher-akteur|nachfassenRepository.nachfassen#kontrolle",
+      "tor": "nachfassenRepository.nachfassen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : refId = <id de la Kraftstoff-Anfrage nr 1 de M03, VT2609-B01 Frankfurt (DREHBUCH-14-TAGE.md:57)>"
+    },
+    {
+      "id": "2026-12-01|gf|veraltet|nachfassenRepository.nachfassen#kontrolle",
+      "tor": "nachfassenRepository.nachfassen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (21 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Nachfassen ohne Anfrage"
+    },
+    {
+      "id": "2026-12-01|qm|ohne-n0|nachfassenRepository.nachfassen#kontrolle",
+      "tor": "nachfassenRepository.nachfassen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : refId = <id de la Kraftstoff-Anfrage nr 1 de M03, VT2609-B01 Frankfurt (DREHBUCH-14-TAGE.md:57)>"
     },
     {
       "id": "2026-12-01|unterkunft|ohne-grund|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
@@ -830,20 +858,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diesen Dokumenttyp gibt es nicht mehr"
-    },
-    {
-      "id": "2026-12-01|verwaltung|ohne-s3|verwaltungRepository.dokumentAnfordern#kontrolle",
-      "tor": "verwaltungRepository.dokumentAnfordern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diesen Dokumenttyp gibt es nicht mehr"
-    },
-    {
-      "id": "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitEintragen#kontrolle",
-      "tor": "zeitbefundRepository.abwesenheitEintragen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : glocke (198 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-12-01|einsatzleiter|durchfuehrung-feststellen|M01-B05-0600#v3",
@@ -881,6 +895,34 @@
       "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
     },
     {
+      "id": "2026-12-01|verwaltung|ohne-s3|verwaltungRepository.dokumentAnfordern#kontrolle",
+      "tor": "verwaltungRepository.dokumentAnfordern",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diesen Dokumenttyp gibt es nicht mehr"
+    },
+    {
+      "id": "2026-12-01|master|rechte-entzug|nachfassen|qm#kontrolle",
+      "tor": "rechte.schreibrechtSetzen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
+    },
+    {
+      "id": "2026-12-01|qm|recht-entzogen|nachfassenRepository.nachfassen#kontrolle",
+      "tor": "nachfassenRepository.nachfassen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : refId = <id de la Kraftstoff-Anfrage nr 1 de M03, VT2609-B01 Frankfurt (DREHBUCH-14-TAGE.md:57)>"
+    },
+    {
+      "id": "2026-12-01|master|rechte-rueckgabe|nachfassen|qm#kontrolle",
+      "tor": "rechte.schreibrechtSetzen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
+    },
+    {
       "id": "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
       "tor": "unterkunftEntscheidungRepository.kandidatEntfernen",
       "verdict": "FAIL",
@@ -900,6 +942,13 @@
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : antragId = <id de l'Antrag posé par abwesenheitEintragen>"
+    },
+    {
+      "id": "2026-12-01|qm|ohne-r2|nachfassenRepository.nachfassen#kontrolle",
+      "tor": "nachfassenRepository.nachfassen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : refId = <id de la Kraftstoff-Anfrage nr 1 de M03, VT2609-B01 Frankfurt (DREHBUCH-14-TAGE.md:57)>"
     },
     {
       "id": "2026-12-01|unterkunft|ohne-r2|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
@@ -997,12 +1046,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 69,
+    "A": 68,
     "B": 0,
     "C": 0,
     "K": 11,
     "I": 1,
     "M": 12,
-    "OFFEN": 124
+    "OFFEN": 135
   }
 }

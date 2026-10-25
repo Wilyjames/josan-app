@@ -22,18 +22,18 @@
   },
   "gespielt": 249,
   "summe": {
-    "FAIL": 113,
+    "FAIL": 110,
     "NICHT_SPIELBAR": 12,
     "MONDE": 8,
-    "PASS": 116
+    "PASS": 119
   },
   "dauer": {
-    "aufbau_ms": 257,
-    "gesten_ms": 142377,
-    "gesamt_ms": 142634
+    "aufbau_ms": 423,
+    "gesten_ms": 288272,
+    "gesamt_ms": 288694
   },
   "klassen": {
-    "FAIL": 113,
+    "FAIL": 110,
     "NICHT_SPIELBAR": 12,
     "MONDE": 8
   },
@@ -477,7 +477,7 @@
       "tor": "abschlussRepository.schliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-1q86w0y : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-4lrsumy : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-6o0if90 : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-hiavqdv : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-qbekysg : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
     },
     {
       "id": "2026-12-06|lohn|t8-10-datev-november|2026-11#v3",
@@ -554,21 +554,14 @@
       "tor": "dokumentationRepository.archivieren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-8rs994d : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-wqy2nrg : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-wxbusds : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
-    },
-    {
-      "id": "2026-12-06|material|passage|dokumentationRepository.archivMitBelegen#kontrolle",
-      "tor": "dokumentationRepository.archivMitBelegen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : glocke (24 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fileindex : [\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"< → [\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<)"
     },
     {
       "id": "2026-12-06|einsatzleiter|passage|dokumentationRepository.erstellen#kontrolle",
       "tor": "dokumentationRepository.erstellen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-52wxik3 : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-bz1pudl : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-ee6o1e1 : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fileindex : [\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"< → [\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<)"
     },
     {
       "id": "2026-12-06|einsatzleiter|ohne-s3|dokumentationRepository.erstellen#kontrolle",
@@ -590,20 +583,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Kein Dokument zum Archivieren"
-    },
-    {
-      "id": "2026-12-06|teamleiter|passage|dokumentationRepository.postfachArchiv#kontrolle",
-      "tor": "dokumentationRepository.postfachArchiv",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : glocke (55 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
-    },
-    {
-      "id": "2026-12-06|gf|passage|dokumentationRepository.regelnSpeichern#kontrolle",
-      "tor": "dokumentationRepository.regelnSpeichern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : glocke (78 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-12-06|einsatzleiter|durchfuehrung|M01#v3",
@@ -638,7 +617,7 @@
       "tor": "dokumentationRepository.senden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-3ape7se : absent → {\"data\":\"data:application/pdf;base64,JVBERi0x...\",\"name\":\"Josan_Dokumentation_Kr ; file:doku-7rlgfij : {\"data\":\"data:application/pdf;base64,JVBERi0x...\",\"name\":\"Josan_Dokumentation_Kr → absent ; file:doku-jcrqrhr : absent → {\"data\":\"data:application/pdf;base64,JVBERi0x...\",\"name\":\"Josan_Dokumentation_Kr)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fileindex : [\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"< → [\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<)"
     },
     {
       "id": "2026-12-06|einsatzleiter|durchfuehrung|M05#v3",
@@ -1002,12 +981,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 88,
+    "A": 85,
     "B": 0,
     "C": 0,
     "K": 25,
     "I": 0,
     "M": 8,
-    "OFFEN": 145
+    "OFFEN": 148
   }
 }
