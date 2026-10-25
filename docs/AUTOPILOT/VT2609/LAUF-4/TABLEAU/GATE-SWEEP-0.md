@@ -425,3 +425,25 @@ cellule **reste à instruire**.
 
 **État D1 : 7 des 10 cellules ont un verdict.** Restent 2 — `dokumentAblage.nachfuehren`
 IDEMPOTENCE et `nichtkonformitaetenRepository.erklaerungZurueckziehen` NOTIFICATION.
+
+## 25.10, D1 ⑥ — `erklaerungZurueckziehen` NOTIFICATION : la quatrième porte dont la cloche se retire
+
+`src/__tests__/lauf4/gs0-d1-la-quatrieme-porte-dont-la-cloche-se-retire.test.js` (4/4).
+**Aucune ligne de produit modifiée.**
+
+La doctrine est dans l'en-tête de la porte : « Rien ne s'efface : la question reste au dossier,
+marquée retirée, avec qui, quand et pourquoi ; **la cloche partie chez la personne est retirée.** »
+Son seul geste de cloche est `notificationsRepository.zurueckziehen("nk-erklaerung:<id>")`.
+Joué : la demande sonne chez la personne ; le retrait vide la boîte de cette cloche ; la question
+RESTE au dossier avec `zurueckgezogenAm` et son motif ; et ce que le contrôle voit est `[]`.
+
+**Quatrième porte de la même famille** après `mitarbeiterEntfernt`, `vorschlagBestaetigen` et
+`alleDurchgefuehrt`. Le contrôle lit la différence de la boîte par identifiant en ne parcourant que
+l'état d'APRÈS : une entrée qui disparaît n'est jamais regardée. Propriétaire **M4/K12** — la
+différence entre « jamais émise » et « émise puis retirée par CE geste ». **Quatre portes la
+demandent maintenant.**
+
+**État D1 : 8 des 10 cellules ont un verdict.** Reste 1 à instruire —
+`dokumentAblage.nachfuehren` IDEMPOTENCE (son anomalie de structure est déjà relevée en D1 ⑤ ;
+son écart propre n'est pas reproduit). Les deux `korrekturAnfordern` sont instruites et **en
+attente d'une décision de produit** sur la frontière de droit.
