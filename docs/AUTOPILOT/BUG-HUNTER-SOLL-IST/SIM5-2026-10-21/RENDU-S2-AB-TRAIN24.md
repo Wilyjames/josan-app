@@ -198,8 +198,37 @@ La cause est citée par l'app :
 
 > **« In diesem Monat keine Einsätze für Alice Muster. »** *(idem pour les quatre autres)*
 
-Le bouton n'existe que sur une journée d'Einsatz au ou après le **22.10.2026**
-(`MINDEST_PFLICHT_AB`, `lohn.js:1281`). Les cinq ne portent, sur ces mois, que
+**Le bouton a DEUX conditions, pas une — et je ne l'avais pas écrit.** Relu
+dans la source le 25.10, à la demande de la coordination (`App.jsx:16930`) :
+
+```js
+const tag8 = isoDay(e.date);
+if (tag8 < MINDEST_PFLICHT_AB) return null;        // ① jour ≥ 2026-10-22
+const darf8 = darfSchreiben("lohn", drole||"", (sd&&sd.schreibrechte)||null);  // ② droit
+... {darf8 && <button data-anker="lohn-monat-sonderfall" …>}
+```
+
+La ② est un **droit**, donc l'hypothèse « c'est une permission qui manque à
+mon compte » méritait d'être écartée par mesure et non par supposition. Elle
+l'est : `azkKorrekturRepository` est gardé par `torWache("lohn")`
+(`azk.js:177`), et `torWache` ne laisse passer que si
+`darfSchreiben(bereich, drole, …)` est vrai (`torwache.js:78`). **Mes deux
+corrections AZK sont passées par cette porte.** Donc `darfSchreiben("lohn", …)`
+est vrai pour `p-rolle-lohn` et la ② est satisfaite.
+
+> Réserve nommée : le bouton lit `sd.schreibrechte`, la garde lit
+> `schreibRechteAktuell()`. Même prédicat, même domaine, **deux sources** pour
+> la table des droits. Je ne les ai pas comparées à l'exécution ; si elles
+> divergeaient ce serait un écart à part, mais je n'ai aucune raison de le
+> soupçonner et je ne l'invente pas.
+
+**Et je n'ai atteint ni la ① ni la ②** : avec `maMonat` vide, l'app s'arrête à
+son état vide (`App.jsx:16945`) **avant toute ligne**. C'est pourquoi j'écris
+« aucune ligne d'Einsatz », et non « le bouton est refusé » — aucune des deux
+conditions n'a été éprouvée en situation.
+
+Le plancher ① est l'ordre de Wilfrid du 22.10 lui-même, daté comme toute règle
+d'argent de la maison (`lohn.js:1275-1281`). Les cinq ne portent, sur ces mois, que
 des semaines d'**absence payée** au Wochen-Verlauf. **BLANC NOMMÉ** : objet du
 monde pas encore créé. Je ne sème pas — ce n'est ni mon périmètre ni mon droit,
 et fabriquer un Einsatz pour faire passer une mesure est interdit.
