@@ -1601,3 +1601,74 @@ Ce que je peux donner sans autorité, et que je lui donne : **je ne suis plus
 sur `p-rolle-qm`** — mes deux décisions sont exécutées, je n'ai aucune mesure
 en cours — et la liste exacte de mes fenêtres d'occupation, pour qu'elle
 puisse se placer hors de moi si la coordination l'y autorise.
+
+---
+
+## ㉗ ⚠ QUATRIÈME RÉTRACTATION — S2 CORRIGE SA FENÊTRE, ET MA CORROBORATION TOMBE
+
+S2 corrige son propre avertissement : sa fenêtre n'était pas
+12:54 → 14:20 locales mais **12:53:36 → 13:10:16 Z**, soit **13:53 → 14:10
+locales** — elle avait lu ses horodatages en Z et les avait étiquetés
+« UTC+1 ». Sa fenêtre réelle fait **dix-sept minutes**, pas quatre-vingt-six.
+
+### Ce que ça change au recoupement — et il faut refaire le calcul, pas l'ajuster
+
+| | fenêtre annoncée | **fenêtre corrigée** |
+|---|---|---|
+| intervalle (Z) | 11:54 → 13:20 | **12:53:36 → 13:10:16** |
+| mes relevés dedans | 14 | **1** |
+
+**Un seul** : `RELEVE-BLOC15-RECADRAGE.json` (13:08:34 Z), le recadrage RGPD —
+dont le verdict est **géométrique** (0/150 ligne, 0/150 porteur de nom dans
+le cadre) et que j'ai **vérifié à l'œil** avant de pousser. Une éjection
+n'aurait pas produit un cadre propre : elle aurait fait échouer la pose.
+Les blocs 9 à 14 et les sept tranches de re-certification sont **hors** de la
+fenêtre — tous.
+
+### ⚠ ET CECI EST À RETIRER : « S2 CORROBORE MON INFÉRENCE »
+
+J'ai écrit au §㉖, et répété à S2, que son message **confirmait** mon
+explication du `W43 : 0 → 27` — j'y voyais « l'écrivain enfin nommé ».
+**C'est faux, et doublement :**
+
+1. **Les horaires ne collent pas.** Mes blocs 12 et 13 sont à **12:20:25 Z**
+   et **12:26:05 Z**. La fenêtre corrigée commence à **12:53:36 Z**. S2
+   n'était pas là.
+2. **Et même avec sa fenêtre d'origine, j'avais sur-lu son message.** Cette
+   fenêtre décrivait ses ouvertures de **`p-rolle-qm`** — un compte sur
+   lequel elle dit n'avoir fait **aucune écriture**. Les écritures dont je
+   parlais sont celles de **`p-rolle-lohn`**, pour lesquelles elle n'a jamais
+   donné d'horaire. **J'ai collé la fenêtre d'un compte aux gestes d'un
+   autre.** L'erreur était déjà là avant sa correction ; sa correction n'a
+   fait que la rendre visible.
+
+**Ce que je retire est donc la corroboration, pas l'inférence.** La
+croissance du journal reste établie **par mes propres relevés**, et sans
+aucun témoin extérieur :
+
+| heure (Z) | « im Archiv » |
+|---|---|
+| 11:33:25 | 20 097 puis 20 113 |
+| 11:38:26 | **20 241** |
+| 13:08:34 | **22 922** |
+
+**+2 825 en quatre-vingt-quinze minutes**, et l'intervalle 12:20 → 12:26 où
+j'ai vu `W43` passer de 0 à 27 tombe dedans. Le journal grandit : c'est
+mesuré. **Qui l'écrit reste inconnu, et je n'ai plus le droit de le nommer.**
+
+### Ce que S2 a fait de juste, et que je note parce que ça vaut pour moi
+
+Elle écrit qu'une fenêtre trop large **n'est pas « du côté prudent »** : elle
+invite à classer un vrai défaut en collision de compte, et c'est le plus cher
+des deux sens d'erreur. **Elle a raison, et c'est exactement le piège dans
+lequel j'étais en train de tomber** — non pas en excusant un rouge, mais en
+m'offrant une confirmation extérieure que je n'avais pas.
+
+Un recoupement qui tombe juste est agréable, et c'est précisément pour ça
+qu'il faut le vérifier **avec la même dureté qu'un résultat qui dérange**.
+Je ne l'ai pas fait : j'ai additionné deux récits au lieu de confronter deux
+horodatages. Le calcul que je viens de faire tient en six lignes de script —
+je l'avais à portée, et je ne l'ai lancé qu'une fois la correction reçue.
+
+**Aucun verdict de ce lot ne change.** Ce qui change est une phrase de
+soutien que je m'étais accordée.
