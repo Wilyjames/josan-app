@@ -10,8 +10,10 @@ en semant sur staging les qualifications Verwaltung **prescrites par la source**
 
 **Le semis n'a pas eu lieu, et c'est le rendu ; puis la chaîne prescrite a été
 jouée POUR DE VRAI sur M01 (dépôt, contrôle, fonctions) — et M01 reste
-`GESPERRT`. KW45 n'est donc pas débloquée par le rejeu de la chaîne, et la
-cause restante est la LARGEUR de l'exigence, pas la persistance.**
+`GESPERRT`. La cause est maintenant MESURÉE, et ce n'est ni la persistance ni
+l'absence de fonctions : ce sont 15 Dokumenttypen cochés `Pflicht`, dont les
+13 Prüfungsscheine du catalogue, qui exigent de CHACUN les pièces de TOUTES
+les fonctions. KW45 est tenue fermée par un RÉGLAGE, pas par du code.**
 
 ---
 
@@ -27,6 +29,7 @@ cause restante est la LARGEUR de l'exigence, pas la persistance.**
 | ⑤ bis | le fil est **libre** ; il attend **133 Mo** de journal pour un geste (97 % archive du jour) | [`09`](09-TEMPS5B-BLOQUE-OU-ATTEND.md) |
 | ⑥ Étape 14 + fonctions | **joués, VERTS** — et **M01 reste `GESPERRT`** | [`10`](10-TEMPS6-ETAPE14-ET-FONCTIONS.md) |
 | ⑦ « Wiederherstellen sans effet » | **FAUX** — refus correct (mois clos), dit en ~125 s | [`11`](11-TEMPS7-WIEDERHERSTELLEN-FAUX.md) |
+| ⑧ La largeur de l'exigence | **mesurée** — **15 Dokumenttypen `Pflicht`**, qui ferment toutes les fonctions | [`12`](12-TEMPS8-LARGEUR-PFLICHT.md) |
 
 ### Les deux verdicts à moi que j'ai dû corriger
 
@@ -180,11 +183,13 @@ perdues. Rouvrir le mois est une décision de la coordination, pas la mienne.
 
 ## Ce qui reste, et qui n'est pas à moi
 
-1. **La LARGEUR de l'exigence** — la vraie cause restante du blocage KW45.
-   Mesure qui la trancherait : lire l'écran des **Dokumenttypen** et relever
-   lesquels sont marqués `Pflicht` (qui bloque **toutes** les fonctions) plutôt
-   que `Voraussetzung für Funktionen`. **Non faite** : je la laisse nommée
-   plutôt que de la deviner.
+1. **La LARGEUR de l'exigence — MESURÉE au temps ⑧, et la décision n'est pas
+   à moi.** 15 types sur 24 sont `Pflicht` ; les 13 Prüfungsscheine le sont
+   tous. Question de **Soll** à trancher par la coordination : les
+   Prüfungsscheine doivent-ils être `Pflicht` (exigés de tous) ou
+   `Voraussetzung für Funktionen` (exigés de qui exerce la fonction) ? Si
+   c'est la seconde, KW45 se ferme avec **treize cases à décocher**, pas avec
+   du code. Je n'ai rien décoché : c'est une configuration du monde.
 2. **M02 à M05** : la chaîne n'a été jouée que sur **M01**. Même geste,
    ~2 min par écriture, fonctions prescrites par la fixture.
 3. **Le correctif du journal** : porté par `lot-file-cliente-latenz`, pas par
