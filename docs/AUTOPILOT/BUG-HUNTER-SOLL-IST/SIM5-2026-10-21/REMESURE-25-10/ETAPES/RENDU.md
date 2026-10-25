@@ -43,7 +43,32 @@ poussé**, conformément à CONSIGNES-SIM5.md §7. Le détail et le point de
 reprise exact (trouver la grille « Stundensätze je Funktion », capturer
 seulement l'élément de la fonction testée) sont dans `ist/chapitre-02.json`.
 
-## Chapitre 3 — partiel : S011-M01..M05 PASS partiel, S010 à contre-épreuve
+## Chapitre 3 — bilan (29 instances)
+
+- **S011-M01..M05** : PASS partiel (5/5) — demande de document envoyée,
+  `glocke_senden` à 200 confirmé pour chacune.
+- **S012-M01..M05** : PASS (5/5) — après deux correctifs d'instrument trouvés
+  et corrigés dans `chap3-s012.mjs` (attendre la coque avant la section 🎓,
+  route `/ma/profil` et non `/profil` — aucun des deux n'était un défaut
+  Josan). Dépôt du Nachweis attendu, persistance confirmée après
+  rechargement pour les cinq.
+- **S010** : sans verdict — la création d'un type de document ne montre rien
+  à l'écran malgré une écriture serveur dans la fenêtre du geste ; contre-
+  épreuve nécessaire avant de conclure écart ou PASS.
+- **S013-M03..M05, S014-M01..M05** : NOT_RUN — le script existant
+  (`chap3-s013-s022.mjs`) ne couvre que M01/M02 (déjà FAILED, connus), pas
+  mon périmètre M03-M05. Un script dédié reste à écrire.
+- **S016-M01..M05** : NOT_RUN au sens « par instance » — le script agit sur
+  une seule ligne (« première trouvée »), pas cinq instances nommées.
+- **S015-M01..M05** : NOT_RUN — `t15-chap3-s015.mjs` atteint /plan sans
+  refus mais ne trouve aucun des cinq noms, probablement parce que l'écran
+  affiche la semaine courante et non KW45 (hypothèse non confirmée, texte de
+  page pas capturé cette passe).
+
+Détail complet dans `ist/chapitre-03*.json` (quatre fichiers : S010-S011,
+S012, S013-S014-S016, S015).
+
+## Avant la reprise : le mur rencontré, et la préparation documentaire
 
 `chap3-s010-s011.mjs` rejoué sous `p-rolle-verwaltung`. S011-M01..M05 :
 radar GESPERRT retrouvé pour les cinq, motif correct par fonction
@@ -125,12 +150,15 @@ conformément à §0 de `CONSIGNES-SIM5.md` (« la preuve d'écran vient avant �
 
 ## Prochaine action exacte
 
-1. Rejouer `chap3-s012.mjs` et `chap3-s013-s022.mjs` (S012, S013-M03..M05,
-   S014, S015, S016 — 24 instances) pour finir le chapitre 3.
-2. Revenir sur S010 (création de type) avec une capture juste après le clic
+1. S015 : rejouer avec relevé du texte de page + navigation explicite vers
+   KW45 avant de chercher les cinq noms.
+2. Écrire un script dédié pour S013/S014 (M03-M05 seulement) sur le patron
+   de `s013()`/`s014()` de `chap3-s013-s022.mjs`.
+3. S016 : viser chaque instance M0x nommément (jamais « la première ligne »).
+4. Revenir sur S010 (création de type) avec une capture juste après le clic
    de confirmation, avant de conclure écart ou PASS.
-3. Finir S008 (chapitre 2) : localiser la grille « Stundensätze je
+5. Finir S008 (chapitre 2) : localiser la grille « Stundensätze je
    Funktion » dans `KonditionenTab` (`src/modules/lohn/components/LohnBereich.jsx`,
    autour de `setLohnSatz`/`sd.loehne`), capturer SCOPÉ à la ligne de la
    fonction testée, jamais le roster entier.
-4. Chapitre 4 ensuite (`LISTE-ORDONNEE-PAR-CHAPITRE.md`).
+6. Chapitre 4 ensuite (`LISTE-ORDONNEE-PAR-CHAPITRE.md`).

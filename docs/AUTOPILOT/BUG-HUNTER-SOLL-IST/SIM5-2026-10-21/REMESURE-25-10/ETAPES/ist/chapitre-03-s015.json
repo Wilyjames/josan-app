@@ -1,0 +1,16 @@
+{
+  "chapitre": 3,
+  "sous_partie": "S015",
+  "statut_global": "NOT_RUN — instrument à corriger avant remesure",
+  "source": "T15, 25.10.2026, t15-chap3-s015.mjs sous p-rolle-einsatzleiter",
+  "constat": "Connexion réussie (build index-CYSAOpSH.js), écran /plan atteint sans refus. Aucun des cinq noms du jeu n'a été trouvé sur l'écran par la recherche de texte utilisée (body:has-text). Cause probable, non encore confirmée : l'écran /plan affiche par défaut la semaine COURANTE (T0 réel, fin octobre), pas la KW45 (02-06.11.2026) où vivent les chantiers A/B/C et les affectations de la fixture — le script ne navigue pas explicitement vers KW45. Le texte brut de la page n'a pas été capturé dans cette passe (oubli), donc impossible de confirmer cette hypothèse sans rejouer.",
+  "instances": [
+    { "id": "S015-M01", "statut": "NOT_RUN", "note": "instrument n'a pas atteint la bonne semaine du plan — à rejouer après navigation explicite vers KW45.", "preuve": null },
+    { "id": "S015-M02", "statut": "NOT_RUN", "note": "idem.", "preuve": null },
+    { "id": "S015-M03", "statut": "NOT_RUN", "note": "idem.", "preuve": null },
+    { "id": "S015-M04", "statut": "NOT_RUN", "note": "idem.", "preuve": null },
+    { "id": "S015-M05", "statut": "NOT_RUN", "note": "idem.", "preuve": null }
+  ],
+  "a_faire": "Rejouer t15-chap3-s015.mjs en ajoutant (1) le relevé du texte brut de la page pour diagnostiquer la semaine affichée, (2) une navigation explicite vers KW45 (sélecteur de semaine de l'écran /plan, à identifier par lecture de code si besoin) avant de chercher les cinq noms.",
+  "preuve": "evidence/S015-journal/RESULTAT-2026-10-25T05-57-51-550Z.json"
+}
