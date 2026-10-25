@@ -740,3 +740,83 @@ retiens pas ; je ne peux pas non plus l'exclure, faute d'un test qui la vise.
 relevés de morceau, les 29 options, le tableau par code d'action des 27
 domaines, le journal des gestes (**dont celui qui a raté**), et les **267
 écritures arrêtées** par la garde réseau.
+
+---
+
+## ⑮ BLOC 7 — DEUX QUESTIONS POSÉES, UNE DEMI-RÉPONSE, ET MES COMPTES DU BLOC 6 QUI TOMBENT
+
+**Garde de bloc** — quatre relevés, tous `index-BpVJWF4F` → **homogène**,
+toujours avant la pose. `/verlauf` posé à **30 s** (quatrième mesure sur ce
+morceau : 25,1 · 55,3 · 60,5 · 30,0 — l'écran est **variable**, pas en train
+de ralentir ; mon « deux fois plus lent » du bloc 4 n'était qu'un point).
+
+### ① L'anomalie des lignes au-dessus du plafond — et ce qu'elle coûte à mes chiffres
+
+`VerlaufView.jsx:366-374` découpe à `limit = 150` et `:531` est le **seul**
+émetteur de `verlauf-zeile` : une vue ne peut pas rendre plus de 150 lignes
+sans le bouton « +150 » (`:659`), que je n'ai jamais pressé. Le bloc 6 avait
+pourtant compté 222 lignes sur `planung`, 161 sur `plan`, 151 sur `projekte`.
+
+**Rejoué sur `planung` : 150 lignes, puis 150 après six secondes franches.
+L'anomalie NE SE REPRODUIT PAS.** Un seul corps de liste
+(`verlauf.koerper` ×1). Mais `lohn`, lu **2,6 s** après son changement de
+filtre, a rendu **151**.
+
+**La conclusion porte contre moi** : les lectures prises **2,6 s** après un
+changement de filtre — c'est-à-dire **tous les comptes de lignes du bloc 6** —
+attrapent la liste **avant qu'elle ait fini de se remplacer**. À six secondes,
+`planung` retombe exactement sur 150.
+
+> **Donc : mes comptes de lignes par domaine du bloc 6 ne sont pas des
+> comptes.** Ce qui reste solide de ce bloc, ce sont les totaux que
+> **l'écran annonce** (`169 Einträge` pour `lohn`, `4421` pour `dateien`…) —
+> lus sur un compteur, pas sur mes doigts — et le **fait d'existence**
+> `azk_korrektur` 2 lignes avec `💬`, qui est une existence et non un compte.
+> Le tableau des 27 domaines du §⑭ doit se lire comme « au moins tant », pas
+> comme « tant ».
+
+**Et mon test de doublons ne vaut rien non plus, je le dis plutôt que de
+l'encaisser** : il signale « 150 lignes pour 80 signatures distinctes, 70
+doublons », mais ma signature est `action | heure | longueur du texte`. Sur
+un domaine de mouvements de masse, soixante-dix lignes de même action, même
+minute et même longueur sont **attendues** et ne sont pas des doublons.
+**La signature est trop faible pour conclure**, et je ne conclus pas. Un vrai
+test demande une empreinte du texte entier (hachée, pour ne recopier aucun
+nom) — c'est le bloc 8.
+
+### ② « lohn » : la couverture n'est PAS entière, donc je ne démontre rien
+
+| fenêtre (domaine `lohn`) | lignes |
+|---|---|
+| 2024 | 0 |
+| 2025 | 0 |
+| **2026** | **150 ⚠ AU PLAFOND** — dont **`azk_korrektur`** |
+| **somme** | **150** |
+| **total annoncé par l'écran** | **169** |
+
+**150 ≠ 169, et la fenêtre 2026 touche encore le plafond.** Les 169 entrées
+du domaine `lohn` sont **toutes en 2026** (2024 et 2025 sont vides), et
+**19 d'entre elles restent sous la coupe**.
+
+> **Verdict méthodologique, et c'est le vrai résultat du bloc** : la
+> couverture étant incomplète, **aucune absence n'est démontrée**.
+> `azk_korrektur_gesetzt`, `azk_korrektur_zurueckgenommen`,
+> `lohn_sonderfall_gesetzt`, `lohn_sonderfall_aufgehoben` restent
+> **NON RÉPONDUS** — ni présents, ni absents. L'instrument porte maintenant
+> **la preuve de couverture dans son relevé** (`deckung.vollstaendig`) : il
+> ne dira « absent » que le jour où la somme des fenêtres retombera sur le
+> total annoncé et où aucune fenêtre ne touchera 150.
+
+### Verdicts du bloc
+
+| objet | verdict |
+|---|---|
+| Les lignes au-dessus du plafond | **artefact de MESURE**, pas de l'app — lecture trop précoce après un changement de filtre |
+| Les comptes de lignes par domaine du §⑭ | **RETIRÉS comme comptes** ; valent comme minorants |
+| Doublons de lignes | **NON TESTÉ** — ma signature est trop faible |
+| `azk_korrektur` existe et porte son `grund` | **PASS**, inchangé (existence) |
+| Les quatre autres codes | **NON RÉPONDU** — couverture 150/169 |
+
+**Preuve** : `evidence/LOT-QM-TRAIN3/RELEVE-BLOC7-LOHN.json` — les deux
+lectures de `planung`, les trois fenêtres d'année, le calcul de couverture,
+et les écritures arrêtées.
