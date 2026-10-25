@@ -1,0 +1,51 @@
+{
+  "quand": "2026-10-25T11:26:48.233Z",
+  "build_servi": "index-BpVJWF4F.js",
+  "etapes": [
+    {
+      "url": "https://josan-app-staging.josan-cockpit.workers.dev/fahrgemeinschaft"
+    },
+    {
+      "onglets_presents": [
+        "fg.reiter-vorschlaege",
+        "fg.reiter-fahrten",
+        "fg.reiter-nichtoptimiert",
+        "fg.reiter-probleme",
+        "fg.reiter-statistik"
+      ]
+    },
+    {
+      "champ_tag_valeur": "2026-10-25"
+    },
+    {
+      "nb_cartes_fahrt_aujourdhui": 1
+    },
+    {
+      "formulaire_neue_fahrt_present": 1
+    },
+    {
+      "nos_cinq_dans_le_select_fahrer": {
+        "Alice Muster": 0,
+        "Benoit Muster": 0,
+        "Cem Muster": 0,
+        "Daria Muster": 0,
+        "Elena Beispiel": 0
+      }
+    },
+    {
+      "nb_options_fahrer_total": 0
+    },
+    {
+      "probleme_entete": "PROBLEME (9 offen)"
+    },
+    {
+      "nb_lignes_probleme": 9
+    },
+    {
+      "nb_vorschlaege": 0
+    },
+    {
+      "nb_fg_entschieden": 0
+    }
+  ]
+}
