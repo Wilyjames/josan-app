@@ -290,6 +290,186 @@ rechargement entre chaque), vérifiées, puis les cinq sujets re-mesurés :
 **crier** en tête de son résultat si la remise avait échoué, plutôt que de s'en
 aller : elle n'a pas échoué.
 
+## Grand scénario n°15 « Lohn complet » — mesuré le 25.10, build `index-BmqQyz9R.js`
+
+**Ordre de d2, 25.10 à 00 h 28, sur ordre de Wilfrid** : le « Wortlaut 18 »
+n'existe pas (je l'ai re-vérifié par un autre chemin, voir plus bas) ; la règle
+est le **Grand scénario n°15**, `docs/ANFORDERUNGEN-WORTLAUT.md:3178`, item 20 de
+la dictée du 09.08.2026. Il demande de créer, pour **un même Mitarbeiter**, huit
+situations, puis : « Contrôler une par une les lignes. Puis vérifier le total.
+Pas seulement le résultat final. »
+
+**Le staging sert un troisième build en 24 h** : `index-Cj1OXjO1.js` (matin du
+24) → `index-Biw7pYda.js` (après-midi) → **`index-BmqQyz9R.js`** (cette mesure),
+lu sur la page à chaque passe. d2 annonce la tête `5dacd70bd` (train 12 +
+hotfix) ; aucun document du RUN ne nomme encore ces trois empreintes.
+
+### Le SOLL des huit lignes, chacun avec sa source
+
+| # | Ligne du scénario | SOLL | Source |
+|---|---|---|---|
+| ① | confirmée + réalisée | compte ; Grundlohn + Zusatz ; **avec** Zuschläge | `statusWirkung` branche finale, `src/lib/lohn.js:98` |
+| ② | non confirmée | **ne compte pas** (tant que « nur bestätigt » est posé) | `logic.js:64` + porte `zaehltMit`, `logic.js:186-190` ; **Wortlaut du 18.07.2026** : « s'il ne confirme pas, il reste au rouge » |
+| ③ | confirmée **non** réalisée | **aucune règle trouvée** — voir le blanc ci-dessous | — |
+| ④ | Ausfallschicht bezahlt | compte, payée ; **sans** Zuschläge sauf réglage contraire | `lohn.js:96` + `zuschlagPflicht`, `lohn.js:141` |
+| ⑤ | Ausfallschicht unbezahlt | **rien** (les deux graphies) | `lohn.js:94-95` |
+| ⑥ | Bürostunden | Grundlohn **nu**, jamais Zusatz ni Zuschlag | `ZEIT_KATEGORIEN` id `buero`, `src/lib/funktionen.js:197-198` |
+| ⑦ | Nachtstunden | un Zuschlag % sur la plage de nuit | ZUSCHLAG-SÄTZE, relevé à l'écran |
+| ⑧ | Urlaub | Grundlohn **nu**, au taux en vigueur **à sa date** | `kategorienLohn` + `grundlohnAm(sd,maId,k.datum)`, `lohn.js:1104-1113` |
+
+### Ce que j'ai mesuré de CONFORME, et qui n'est pas rien
+
+Les huit **instances** manquent (voir le blanc), mais le module, lui, se mesure —
+et sur ce build il dit juste :
+
+- **Les sept onglets du Lohn sont accessibles** sous `p-rolle-lohn`, sans
+  rabattement et **sans verrou de lecture seule** : Lohn-Monat ·
+  Mitarbeiter-Verlauf · Nachweis · Büro · Abzüge · Klärung · Konditionen. C'est
+  la vérification DEP du profil sur le nouveau build, au passage.
+- **Les deux interrupteurs qui DÉCIDENT du SOLL de ② et ④, lus à l'écran** (et
+  non supposés) : `nurBestaetigt = **true**` → ② ne doit pas compter, conforme ;
+  `ausfallBezahltZuschlaege = **false**` → ④ = Grundlohn **sans** Zuschläge,
+  conforme. Avec eux : `rundung` = « keine », `Ziel-Wochenstunden` = 40.
+- **Le SOLL de ⑦ existe et il est posé** : `Nachtzuschlag`, **25 %**, **actif**,
+  type « Nacht (Zeitfenster) », **22:00 → 06:00**. À côté : Sonntag 50 % actif,
+  Feiertag 125 % actif, Samstag 20 % **inactif**.
+- **L'écran énonce lui-même les règles, et elles sont mot pour mot celles du
+  code** : « *Storniert & Ausfall (unbezahlt/offen) zählen nicht · Ausfall
+  (bezahlt) = Grundlohn ohne Zuschläge. Es zählen nur bestätigte Stunden (grün).
+  Bezahlte Abwesenheiten (Urlaub, Krank, UP, Feiertag) zählen…* ». Pour ②, ④, ⑤
+  et ⑧, la règle **déclarée** est donc conforme. Ce qui reste à prouver, c'est
+  qu'elle est **appliquée** — et cela demande les instances.
+- **La surface de ⑥ existe** : l'onglet Büro porte sa table de saisie
+  (Datum · Mitarbeiter · Std. · Notiz · Erfasst von · Validiert) et sa table de
+  synthèse (Baustelle h/€ · Büro h/€ · Büro-Soll).
+- **Les fiches de mes cinq sujets existent** pour le Lohn : l'onglet
+  Mitarbeiter-Verlauf les nomme tous les cinq.
+
+### Le blanc central, MESURÉ et non deviné
+
+**Aucune des huit lignes n'a d'instance**, parce que mes cinq sujets n'ont
+**aucune ligne de Lohn du tout**. Je n'en reste pas à ce constat : les consignes
+§0 exigent la cause exacte, et deux causes très différentes étaient possibles —
+soit les Schichten existent dans une semaine qu'octobre ne voit pas (blanc de
+**date**, qui se ferme seul), soit elles n'existent nulle part (blanc de **S028**,
+en amont et chez une autre ligne). J'ai tranché à l'écran, avec mon seul compte :
+
+- la **recherche nominative de l'écran** (« Mitarbeiter suchen … », qui vaut dans
+  tous les domaines du Lohn) rend **0 ligne pour chacun des cinq noms**, quand la
+  table non filtrée en porte **16**. L'absence n'est donc pas un défaut de mon
+  balayage : elle est réelle ;
+- **KW45 (02-06.11, la semaine de l'exercice)** : « **Keine Schichten in dieser
+  Woche** », « WER HAT NICHT BESTÄTIGT (0) ». La semaine est vide **pour tout le
+  monde**, pas seulement pour mes sujets ;
+- **KW44** : 37 non-confirmées existent, **aucune** à mes sujets ;
+- **KW43** : « BEENDETE SCHICHTEN (27) », **aucune** à eux ;
+- **`/monat`** : « MITARBEITER (0) — STUNDEN & VERDIENST », « Keine Daten ».
+
+**Donc la cause est en amont, et ce n'est pas le Lohn** :
+`BLANC-KORREKTUR-LOHN-S15-AUCUNE-SCHICHT-01`. Elle appartient à S028
+(l'affectation du personnel sur Musterstadt A/B/C) —
+`p-rolle-einsatzleiter` / `p-rolle-master` — et, pour la ligne ⑧ (Urlaub), à
+`p-rolle-verwaltung`. Jamais à moi : je n'ouvre pas le compte d'une autre ligne.
+S2 avait nommé le même blocage le 24.10 depuis `p-rolle-lnb` sur `/ln/kw45-2026`
+(« ⚠ Niemand ist für diese Baustelle eingeplant ») ; je le confirme ici depuis
+**deux surfaces indépendantes de plus**, le Lohn et la Durchführung.
+
+**Ce que la cause n'est PAS**, et je l'ai vérifié plutôt que de l'exclure par
+confort : pas un droit manquant (les sept onglets s'ouvrent, aucun verrou), pas
+une fiche absente (le Verlauf nomme les cinq), pas un défaut du module.
+
+### Un écart CANDIDAT, avec sa réserve écrite
+
+`ABW-LOHN-MONAT-ZWEI-SCHIRME-OKTOBER-01` — **deux écrans du même profil, le même
+mois, deux vérités** : l'onglet « Lohn-Monat » de `/lohnauto` affiche **16 lignes
+de Mitarbeiter** pour Oktober 2026, pendant que `/monat` affiche « **MITARBEITER
+(0)** — STUNDEN & VERDIENST / Keine Daten » pour ce même mois, et que
+`/durchfuehrung/kw43-2026` compte 27 Schichten terminées dedans. C'est la famille
+que la maison connaît (« zwei Bildschirme, zwei Wahrheiten », n°224).
+
+**Mais je ne le compte pas, et je dis pourquoi.** Le document d'origine autorise
+explicitement l'autre lecture — `paket/03-FIXTURE-5-MA.json#payment_parameters.
+scope_rule` : « comparer ce périmètre uniquement avec une vue configurée/filtrée
+équivalente ; **sinon documenter un écart de périmètre, pas un bug** ». `/monat`
+peut être borné à une Baustelle, à une sélection ou aux heures confirmées ; je
+n'ai pas lu son filtre. Il reste donc **candidat prouvé une fois**, en attente de
+la contre-épreuve que la règle §8 exige. C'est écrit dans `ECARTS.jsonl`, pas
+dans un total.
+
+### Le trou de la ligne ③, nommé sans être déclaré
+
+`statusWirkung` (`src/lib/lohn.js:89-98`) a une branche pour `storniert`, trois
+pour les formes d'Ausfall, et une branche finale qui paie **tout le reste**. Il
+n'y a **aucune branche « confirmée mais non réalisée »**, et le hint de l'écran,
+qui énumère pourtant les cas, n'en dit rien non plus. Par la branche finale, une
+telle Schicht serait donc payée **plein, Zuschläge compris**. Est-ce juste
+(l'homme s'est présenté) ou faux (rien n'a été réalisé) ? Le scénario l'énumère
+comme un cas **distinct** des sept autres, donc il attend un comportement
+distinct — et personne ne l'a écrit.
+
+**Je ne déclare aucun défaut** : je n'ai ni instance ni règle, et une suspicion
+tirée d'une lecture de code ne compte dans aucun total (§0). C'est une
+**décision à prendre**, pas une mesure à faire :
+`BLANC-KORREKTUR-LOHN-S15-LIGNE-3-SANS-REGLE-01`. C'est, à mon avis, le point le
+plus intéressant que ce scénario fasse apparaître.
+
+### Trois fautes de mon instrument, et ce qu'elles ont failli coûter
+
+Je les écris parce que chacune aurait produit un **faux écart**, et qu'un faux
+écart coûte plus cher à cette campagne qu'une passe perdue :
+
+1. **Passe 05** : mesuré `/lohnmonat` — l'écran legacy « LOHN-GRUNDLAGE … ALLE
+   MITARBEITER », sans détail — au lieu de `/lohnauto`. J'allais rapporter « mes
+   cinq sujets sont absents du Lohn-Monat » depuis le mauvais écran.
+2. **Passe 06** : cherché la barre d'onglets en `div.seg` alors qu'elle porte
+   **`div.seg2`** (`LohnBereich.jsx:2651`). Zéro bouton trouvé → j'ai failli
+   écrire « les onglets Büro et Konditionen sont absents pour le profil Lohn »,
+   alors qu'ils sont là, et que c'est mon sélecteur qui était faux.
+3. **Passe 08** : compté les `tbody tr` sur des écrans qui dessinent des
+   **cartes** → des « 0 » qui ne voulaient rien dire. Corrigé en passe 09 par une
+   lecture du texte autour de chaque nom, quelle que soit la forme du gabarit.
+
+Et une capture à nettoyer : la passe 06 avait ramassé trois bandeaux de
+Freigabe/Klärung **nommant des Mitarbeiter qui ne sont pas mes cinq sujets**.
+Retirés du fichier de preuve, leur contenu résumé sans nom — le masquage des
+tiers vaut aussi quand c'est moi qui me trompe.
+
+### « Wortlaut 18 » — re-vérifié par un autre chemin, et il n'existe pas
+
+Contrôle d'autorité : **aucune « Clause 18 »** dans
+`docs/ANFORDERUNGEN-WORTLAUT.md`, et les citations numérotées `Wortlaut N` de ce
+fichier **commencent à 160** — la numérotation ne descend jamais vers 18. Les
+515+ occurrences de « Wortlaut 18 » que rend un grep naïf sont : des
+**`Wortlaut 18.07`** (une **date**, le 18 juillet 2026 — confirmation des
+Schichten, notifications, Lager source unique du stock), des **clauses 180-189**,
+et **un seul** « Wortlaut 18 » nu, dans
+`docs/AUTOPILOT/PHASE-P/RAPPORT-P5-30-09.md:119` (« dette du Wortlaut 18 → 9 »,
+où 18 est un **compte**). S'y ajoute `DEF:VT2609#18`, un numéro de **défaut**.
+
+L'explication qui colle au « #18 » : dans la dictée du 09.08.2026, le Lohn est
+l'**item 20** ; son **item 18** est **Grand scénario n°13 — « Statistik réel »**
+(`:3119`). Qui a dit « #18 » en pensant à cette liste désignait la Statistik.
+Hypothèse, pas preuve : je n'ai pas la trace du premier qui a écrit ce numéro.
+
+**Le gain pour ici** : la dictée du 18.07 porte *« s'il ne confirme pas, il reste
+au rouge »* — ce n'est pas la règle Lohn, mais c'est le **SOLL de la ligne ②**, et
+elle correspond exactement au `nurBestaetigt = true` que j'ai lu à l'écran.
+
+### Ce qu'il faut pour aller plus loin, et par qui
+
+1. **S028 posée** (einsatzleiter/master) — sans elle, pas une seule des huit
+   lignes n'a d'instance, sur aucune semaine.
+2. **Les huit situations semées sur UN MÊME Mitarbeiter**, comme le scénario
+   l'exige mot pour mot : six par la planification et la Durchführung, l'Urlaub
+   par la Verwaltung, les Bürostunden par qui les saisit et les valide.
+3. **La décision de Wilfrid sur la ligne ③**.
+
+Dès que (1) et (2) sont là, je rejoue : les lignes une par une, puis le total
+contre la somme des lignes — « pas seulement le résultat final ». Rien de tout
+cela ne demande d'écrire dans le code ; et si un correctif de code devenait
+nécessaire, il partirait sur une branche séparée avec son banc rouge d'abord,
+comme d2 le prescrit.
+
 ## Fichiers
 
 - `01-contre-epreuve.json` — contre-épreuve des deux écarts, `BROWSER_STAGING`,
@@ -301,7 +481,13 @@ aller : elle n'a pas échoué.
 - `04-preuve-course-o3.json` — la preuve demandée de la piste O3 : l'échelle
   d'écarts, les corps de requête (champ `funktionsZusaetze` seul), la remise en
   état et la re-mesure finale sur le nouveau build. `preuve-course-o3.mjs`.
-- `VERDICTS.jsonl` — une ligne par écart, plus la ligne de la piste O3,
+- `05-…` → `09-scenario15-kw45.json` — les cinq passes du Grand scénario n°15 :
+  les quatre écrans Lohn, les sept onglets, les Konditionen et les
+  Zuschlag-Sätze, la recherche nominative, puis KW43/44/45. Avec
+  `mesure-scenario15.mjs`, `-b`, `-c`, `-d`, `-e`.
+- `ECARTS.jsonl` — l'écart candidat du scénario n°15, avec sa réserve.
+  `BLANCS.jsonl` — les trois blancs nommés avec leur cause et leur propriétaire.
+- `VERDICTS.jsonl` — une ligne par écart du 24.10, plus la ligne de la piste O3,
   lisible par machine.
 - `lire-loehne.mjs` — le lecteur d'écran, un seul pour les trois passes ; porte le
   SOLL et le juge. `contre-epreuve.mjs`, `geste-correctif.mjs`, `re-mesure.mjs`.

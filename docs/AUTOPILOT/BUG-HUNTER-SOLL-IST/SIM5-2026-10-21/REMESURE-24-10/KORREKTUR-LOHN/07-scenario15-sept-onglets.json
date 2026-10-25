@@ -1,0 +1,232 @@
+{
+ "schema": "sim5-korrektur-lohn-scenario15-v3",
+ "ligne": "KORREKTUR-LOHN",
+ "konto": "p-rolle-lohn",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "t0": "2026-10-25T00:44:51.784Z",
+ "ordre": "d2 (25.10) sur ordre de Wilfrid : mesurer le module Lohn contre le Grand scénario n°15, docs/ANFORDERUNGEN-WORTLAUT.md:3178",
+ "tete_annoncee_par_la_coordination": "5dacd70bd (train 12 + hotfix)",
+ "fautes_de_mes_passes_precedentes": [
+  "passe 05 : /lohnmonat au lieu de /lohnauto (écran legacy sans détail)",
+  "passe 06 : barre d'onglets cherchée en `div.seg` au lieu de `div.seg2` (LohnBereich.jsx:2651) — zéro onglet trouvé, failli déclarer un faux écart"
+ ],
+ "arrivee": {
+  "ok": true,
+  "grund": "maison posée"
+ },
+ "tete": {
+  "chemin": "/lohnauto",
+  "build_servi": "index-BmqQyz9R.js",
+  "onglets": [
+   {
+    "texte": "Lohn-Monat",
+    "actif": true
+   },
+   {
+    "texte": "Mitarbeiter-Verlauf",
+    "actif": false
+   },
+   {
+    "texte": "Nachweis",
+    "actif": false
+   },
+   {
+    "texte": "Büro",
+    "actif": false
+   },
+   {
+    "texte": "Abzüge",
+    "actif": false
+   },
+   {
+    "texte": "Klärung",
+    "actif": false
+   },
+   {
+    "texte": "Konditionen",
+    "actif": false
+   }
+  ],
+  "sections": [
+   "PRÜFASSISTENT · 2026-10",
+   "LOHN-MONAT — AUTOMATISCH",
+   "MONATSABSCHLUSS — Oktober 2026"
+  ],
+  "hints_de_regle": [
+   "Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist.",
+   "Grundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln (Reiter Konditionen). Storniert & Ausfall (unbezahlt/offen) zählen nicht · Ausfall (bezahlt) = Grundlohn ohne Zuschläge. Es zählen nur bestätigte Stunden (grün). Bezahlte Abwesenheiten (Urlaub, Krank, UP, Feiertag) zähle",
+   "ℹ Stunden gerundet angezeigt — der Lohn rechnet mit der exakten Dauer."
+  ],
+  "champ_recherche": {
+   "present": true,
+   "placeholder": "Mitarbeiter suchen …",
+   "title": "Gilt in allen Lohn-Bereichen: Monat, Verlauf, Nachweis/AZK, Büro, Abzüge"
+  }
+ },
+ "onglet_lohn_monat": {
+  "ok": true,
+  "grund": null,
+  "sections": [
+   "PRÜFASSISTENT · 2026-10",
+   "LOHN-MONAT — AUTOMATISCH",
+   "MONATSABSCHLUSS — Oktober 2026"
+  ]
+ },
+ "inventaire_octobre": {
+  "nb_lignes": 16,
+  "mes_sujets": [],
+  "nb_tiers": 16
+ },
+ "recherche_par_sujet": {
+  "Alice Muster": {
+   "ok": true,
+   "recherche": "Alice Muster",
+   "nb_lignes_apres_recherche": 0,
+   "mes_sujets": [],
+   "nb_tiers": 0,
+   "message_vide": []
+  },
+  "Benoit Muster": {
+   "ok": true,
+   "recherche": "Benoit Muster",
+   "nb_lignes_apres_recherche": 0,
+   "mes_sujets": [],
+   "nb_tiers": 0,
+   "message_vide": []
+  },
+  "Cem Muster": {
+   "ok": true,
+   "recherche": "Cem Muster",
+   "nb_lignes_apres_recherche": 0,
+   "mes_sujets": [],
+   "nb_tiers": 0,
+   "message_vide": []
+  },
+  "Daria Muster": {
+   "ok": true,
+   "recherche": "Daria Muster",
+   "nb_lignes_apres_recherche": 0,
+   "mes_sujets": [],
+   "nb_tiers": 0,
+   "message_vide": []
+  },
+  "Elena Beispiel": {
+   "ok": true,
+   "recherche": "Elena Beispiel",
+   "nb_lignes_apres_recherche": 0,
+   "mes_sujets": [],
+   "nb_tiers": 0,
+   "message_vide": []
+  }
+ },
+ "onglet_konditionen": {
+  "ok": true,
+  "grund": null,
+  "sections": [
+   "ZUSCHLÄGE ÜZ · NZ · SZ · FZ (% DES GRUNDLOHNS)",
+   "ABSENZEN & LOHN — WANN WIRD BEZAHLT? (JE VERTRAGSART)",
+   "AUTOMATISCHER LOHN — REGELN",
+   "STUNDENSÄTZE (BRUTTO €/H) — JE MITARBEITER & FUNKTION",
+   "ZUSCHLAG-SÄTZE",
+   "VERPFLEGUNGSMEHRAUFWAND (VMA)",
+   "PAUSENREGELN"
+  ]
+ },
+ "konditionen": {
+  "verrou_lecture_seule": null,
+  "nurBestaetigt": true,
+  "ausfallBezahltZuschlaege": false,
+  "rundung": "",
+  "ziel_wochenstunden": "40",
+  "zuschlag_saetze": [
+   {
+    "aktiv": true,
+    "bezeichnung": "Nachtzuschlag",
+    "prozent": "25",
+    "typ": "Nacht (Zeitfenster)",
+    "von": "22:00",
+    "bis": "06:00"
+   },
+   {
+    "aktiv": true,
+    "bezeichnung": "Sonntagszuschlag",
+    "prozent": "50",
+    "typ": "Wochentag(e)",
+    "von": "—",
+    "bis": "—"
+   },
+   {
+    "aktiv": true,
+    "bezeichnung": "Feiertagszuschlag",
+    "prozent": "125",
+    "typ": "Feiertage",
+    "von": "—",
+    "bis": "—"
+   },
+   {
+    "aktiv": false,
+    "bezeichnung": "Samstagszuschlag",
+    "prozent": "20",
+    "typ": "Wochentag(e)",
+    "von": "—",
+    "bis": "—"
+   }
+  ]
+ },
+ "onglet_buero": {
+  "ok": true,
+  "grund": null,
+  "sections": [
+   "BÜRO-STUNDEN · Oktober 2026"
+  ]
+ },
+ "buero": {
+  "tables": [
+   {
+    "entetes": [
+     "Datum",
+     "Mitarbeiter",
+     "Std.",
+     "Notiz",
+     "Erfasst von",
+     "Validiert",
+     ""
+    ],
+    "nb_lignes": 16,
+    "mes_sujets": []
+   },
+   {
+    "entetes": [
+     "Mitarbeiter",
+     "Baustelle (h)",
+     "Baustelle (€)",
+     "Büro (h)",
+     "Büro (€)",
+     "Büro-Soll"
+    ],
+    "nb_lignes": 15,
+    "mes_sujets": []
+   }
+  ]
+ },
+ "onglet_nachweis": {
+  "ok": true,
+  "grund": null,
+  "sections": [
+   "STUNDENZETTEL – ZUSAMMENSTELLUNG"
+  ]
+ },
+ "nachweis": {
+  "sections": [
+   "STUNDENZETTEL – ZUSAMMENSTELLUNG"
+  ],
+  "selects": []
+ },
+ "ecritures_de_donnee_de_ce_run": 0,
+ "journal_page": {
+  "console_erreurs": [],
+  "requetes_echouees": []
+ },
+ "abandons_garde_reseau": []
+}
