@@ -68,6 +68,41 @@ seulement l'élément de la fonction testée) sont dans `ist/chapitre-02.json`.
 Détail complet dans `ist/chapitre-03*.json` (quatre fichiers : S010-S011,
 S012, S013-S014-S016, S015).
 
+## Chapitre 5 — bilan (4 instances, toutes COMMUN)
+
+- **S023** : PASS partiel — SIM-A/SIM-B/SIM-C créés sous le même client
+  KUNDE-MUSTER, Budget (720/640/480 €) et Soll (Zeitraum + Soll-Stunden)
+  enregistrés et retrouvables après rechargement ; « 0 Schichten » confirmé
+  à la naissance des trois (N01). Rattachement de Baustellen (P02/N02) non
+  joué : aucune Baustelle de ce staging ne porte les numéros SIM-A/B/C.
+- **S024** : PASS partiel — les cinq tarifs du Kundenkatalog (A 50/40, B
+  45/35, C 60) posés sur KUNDE-MUSTER tiennent après rechargement. N01/N02
+  (un tarif n'est ni une facture ni un salaire) non rejoués à l'écran.
+- **S025** : PASS — Machbarkeit prüfen lancé sur le projet C (fonction 250,
+  période du projet), lignes d'état explicitement « Lücke »/« Nichts
+  angefragt »/« Nicht beurteilbar » (jamais présentées comme zéro ou sûres),
+  variante « plan » enregistrée avec motif et listée.
+- **S026** : NOT_RUN — dépend d'une prestation supplémentaire à jouer plus
+  loin dans la campagne (le Wortlaut source le dit lui-même), même famille
+  que S022.
+
+**Candidat de défaut trouvé, pas encore arbitré (chapitre 5)** : des
+écritures rapprochées (plusieurs champs remplis en quelques centaines de ms,
+ex. les 5 cases du Kundenkatalog) peuvent s'écraser entre elles sur
+`/rest/v1/app_state` SANS AUCUNE ERREUR VISIBLE — tout semblait juste à
+l'écran juste après la saisie, mais après rechargement seul le premier champ
+écrit avait tenu, les autres étaient revenus vides. Contre-épreuve : les
+mêmes champs, remplis un par un en attendant la confirmation réseau de
+chacun, tiennent tous. Détail, hypothèse (document unique par compte,
+dernière réponse réseau qui écrase les autres) et toutes les preuves dans
+`ist/chapitre-05.json#candidat_defaut_non_arbitre`. Ce n'est pas un artefact
+de l'instrument : le rythme rejoué (quelques centaines de ms entre deux
+champs) est plausible pour une saisie humaine rapide ou une connexion lente.
+L'arbitrage (corriger vs. documenter comme limite connue) revient à
+Wilfrid/à la coordination.
+
+Détail dans `ist/chapitre-05.json`.
+
 ## Chapitre 4 — bilan (18 instances)
 
 - **S018-M01..M05** : BLOCKED_ENV (5/5) — lecture propre et reproductible
@@ -150,9 +185,19 @@ conformément à §0 de `CONSIGNES-SIM5.md` (« la preuve d'écran vient avant �
 
 ## Prochaine action exacte
 
-1. Chapitre 5 (`LISTE-ORDONNEE-PAR-CHAPITRE.md`), en continuant l'ordre.
+1. Chapitre 6 (`LISTE-ORDONNEE-PAR-CHAPITRE.md`), en continuant l'ordre.
 2. Dettes laissées en chemin, à reprendre quand utile (aucune ne bloque la
    suite du fil principal) :
+   - S023.P02/N02 : rattacher une vraie Baustelle du plan à l'un des trois
+     projets SIM pour mesurer le rattachement (aucune n'existe encore sous
+     ces numéros).
+   - S024.N01/N02 : rejouer un geste de facturation ou de Lohn pour
+     confirmer à l'écran qu'un tarif client n'affecte ni l'un ni l'autre.
+   - S026 : à rejouer une fois qu'un dépassement réel du Soll de C existe
+     plus loin dans la campagne (dépendance du Wortlaut source lui-même).
+   - Candidat de défaut (écritures rapprochées qui s'écrasent sur
+     `app_state`, voir bilan du chapitre 5) : à faire arbitrer par
+     Wilfrid/la coordination — pas à corriger de ma propre initiative.
    - S017/S019 : contre-épreuve du motif de silence partagé (capture juste
      après Speichern, lire le DOM du formulaire au moment du remplissage).
    - S013/S014 (M03-M05), S016 (par instance), S022 : dépendent de S017 ou

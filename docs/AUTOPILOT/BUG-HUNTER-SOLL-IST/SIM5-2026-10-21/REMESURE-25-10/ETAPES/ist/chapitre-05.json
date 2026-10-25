@@ -1,0 +1,62 @@
+{
+  "chapitre": 5,
+  "sous_parties": ["S023", "S024", "S025", "S026"],
+  "source": "T15, 25.10.2026 — p-rolle-projektmanager, /projekte. Scripts : t15-chap5-s023-s026.mjs, t15-contre-epreuve-s024-katalog.mjs, t15-chap5-verification-finale.mjs.",
+  "build_servi": "index-C6paDQ0l.js",
+  "candidat_defaut_non_arbitre": {
+    "titre": "Preiskatalog je Kunde (et, par le même mécanisme, Zeitraum/Soll d'un projet) : des écritures PATCH rapprochées sur /rest/v1/app_state peuvent s'écraser entre elles sans aucune erreur visible.",
+    "constat": "Cinq prix du Kundenkatalog remplis en rafale (cinq onBlur en quelques centaines de ms, sans attendre la confirmation réseau de chacun) étaient TOUS visibles à l'écran après la saisie — aucune erreur, aucun toast — mais après rechargement, SEUL le premier code (100) avait tenu ; les quatre autres (150, 200, 225, 250) étaient revenus vides. Contre-épreuve : les cinq mêmes champs, remplis UN À LA FOIS en attendant la réponse HTTP de chacun avant le suivant, tiennent tous les cinq après rechargement (evidence/S024-contre-epreuve/). Le même motif a été vérifié sur Zeitraum+Soll(h) d'un projet (evidence/S023-verification-finale/) : en rafale la première passe n'a pas pu être relue de façon fiable (voir note), en séquentiel les trois projets tiennent intégralement.",
+    "hypothese": "/rest/v1/app_state semble porter un document UNIQUE par compte (pas une ligne par champ) : chaque écriture (katalogSetzen, sollSetzen…) part probablement avec un instantané LOCAL pris au moment du blur, et la réponse qui revient EN DERNIER écrase le document serveur avec son propre instantané — qui ne connaît pas les écritures parties après lui mais revenues avant. Un utilisateur qui remplit plusieurs cases rapidement (ou dont la connexion est lente) peut donc perdre silencieusement une partie de sa saisie, sans qu'aucun écran ne le signale.",
+    "arbitrage_necessaire": "Ceci n'est PAS un défaut de l'instrument de mesure (le geste Playwright en rafale imite une saisie humaine rapide ou un tab-tab-tab au clavier, un cas plausible) ni une vitesse artificielle déraisonnable (quelques centaines de ms entre deux blur). La décision — corriger (écriture par champ, ou verrou/排 file côté client, ou fusion serveur) ou documenter comme limite connue — appartient à Wilfrid/à la coordination, pas à cette mesure.",
+    "preuves": [
+      "evidence/S024/katalog.png (rafale, tout semble bon à l'écran)",
+      "evidence/S023-S026-journal/RESULTAT-2026-10-25T07-43-20-157Z.json (apres_reload.katalog : seul 100 a tenu)",
+      "evidence/S024-contre-epreuve/katalog-sequentiel.png + katalog-apres-reload.png + RESULTAT-*.json (tous_persistes:true en séquentiel)",
+      "evidence/S023-verification-finale/RESULTAT-2026-10-25T07-49-52-008Z.json (conforme:true en séquentiel)"
+    ]
+  },
+  "instances": [
+    {
+      "id": "S023",
+      "statut": "PASS_PARTIEL",
+      "note": "P01 confirmé : SIM-A/SIM-B/SIM-C créés, même client KUNDE-MUSTER, budget (720/640/480 €) et Soll (Zeitraum + Soll-Stunden par code) enregistrés et retrouvables après rechargement — à condition d'écrire un champ à la fois (voir candidat_defaut_non_arbitre). N01 confirmé vrai : « 0 Schichten », hint « Noch kein Einsatz trägt die Nummern dieses Projekts » affiché pour les trois juste après création — la création seule ne crée aucune Schicht. P02 (rattachement de Baustellen existantes) et N02 (le rattachement ne change pas les droits de planning) NON JOUÉS : aucune Baustelle du plan de ce staging ne porte les numéros SIM-A/B/C (aucun Projekt-Nr/A-Nr réglé), donc rien à rattacher dans cette passe — precondition absente, pas un refus de l'app.",
+      "preuve": "evidence/S023-SIM-A/, evidence/S023-SIM-B/, evidence/S023-SIM-C/, evidence/S023-verification-finale/",
+      "assertions": {
+        "S023.P01": { "actual": true },
+        "S023.P02": { "actual": null, "raison": "aucune Baustelle existante ne porte les numéros des trois projets dans ce staging — rien à rattacher" },
+        "S023.N01": { "actual": true },
+        "S023.N02": { "actual": null, "raison": "dépend de S023.P02, non joué" }
+      }
+    },
+    {
+      "id": "S024",
+      "statut": "PASS_PARTIEL",
+      "note": "P01/P02 confirmés : les cinq tarifs (A M01=50/M02=40 sur les codes 100/150 ; B M03=45/M04=35 sur 200/225 ; C M05=60 sur 250 — convention de codes documentée dans le script, le contrat ne nomme pas la fonction réelle de chaque M0x) saisis sur le client KUNDE-MUSTER, relus et persistés après rechargement — EN ÉCRITURE SÉQUENTIELLE (voir candidat_defaut_non_arbitre pour la perte observée en écriture rapprochée). N01/N02 (un tarif commercial n'est ni une facture ni un salaire, pas d'addition tarif+Grundlohn) non vérifiés par un geste direct dans cette passe — aucune action de facturation ni de Lohn n'a été rejouée pour le confirmer à l'écran ; le découplage du code (katalogSetzen n'écrit que `kataloge`, séparé des domaines Lohn et Nachtrag) n'est pas une preuve d'écran.",
+      "preuve": "evidence/S024/, evidence/S024-contre-epreuve/",
+      "assertions": {
+        "S024.P01": { "actual": true },
+        "S024.P02": { "actual": true },
+        "S024.N01": { "actual": null, "raison": "non rejoué à l'écran dans cette passe" },
+        "S024.N02": { "actual": null, "raison": "non rejoué à l'écran dans cette passe" }
+      }
+    },
+    {
+      "id": "S025",
+      "statut": "PASS",
+      "note": "Formulaire Machbarkeit rempli pour le projet C (Baustelle SIM-C, période du Zeitraum du projet, fonction 250, 1 poste), « Machbarkeit prüfen » lancé : la ligne d'état lit « Simulation — es wird nichts geschrieben » + la période exacte saisie (N01 cohérent : rien n'indique une écriture au Wochenplan). Les sources absentes du plan réel pour cette période/fonction ressortent en statuts explicites — Lücke / Nichts angefragt / Nicht beurteilbar — JAMAIS présentées comme « zéro besoin » ou « disponible » (N02 confirmé). Capture volontairement limitée à la ligne d'état et aux chips de statut — jamais le détail « Je Nacht », qui peut nommer du personnel du staging hors des cinq identités de jeu (même prudence que S008/chapitre 2). Variante « plan » (sans option) enregistrée avec un motif, listée dans « Gespeicherte Varianten » (statut Erfasst, auteur p-rolle-projektmanager@josan-test.invalid, motif conservé) — P02 confirmé.",
+      "preuve": "evidence/S025/",
+      "assertions": {
+        "S025.P01": { "actual": true },
+        "S025.P02": { "actual": true },
+        "S025.N01": { "actual": true, "note": "la ligne d'état dit explicitement qu'aucune écriture n'a lieu ; le Wochenplan lui-même n'a pas été relu avant/après pour un constat indépendant" },
+        "S025.N02": { "actual": true }
+      }
+    },
+    {
+      "id": "S026",
+      "statut": "NOT_RUN",
+      "note": "Le Wortlaut source dit lui-même « après la prestation supplémentaire jouée plus loin » — rien à mesurer avant que ce geste existe dans la campagne (même dépendance que S022/chapitre 4, qui attend S013/S017). Reste à rejouer une fois qu'un dépassement réel du Soll de C a été joué ailleurs dans le plan.",
+      "preuve": null
+    }
+  ]
+}
