@@ -1,6 +1,61 @@
 # ABW-S013-S017-S019-S020-PERSISTANCE — correctif
 
+> # ⚠ PRÉMISSE RÉTRACTÉE, CONCLUSION MAINTENUE
+>
+> **À lire avant tout le reste.** Ce dossier reste valable, et son correctif
+> reste bon — mais **le défaut qui l'a motivé n'existe pas tel qu'il est
+> décrit ici.**
+>
+> · **CE QUI EST RÉTRACTÉ — la prémisse, c'est-à-dire le ROUGE.** « L'écriture
+>   ne part jamais / zéro requête réseau » est **NON REPRODUCTIBLE**. Mesuré
+>   au staging le 25.10 : le geste **part et aboutit** — `PATCH
+>   /rest/v1/app_state` clef `state:verwaltung` → **200**, toast « ✓ Dokument
+>   gespeichert », document retrouvé après rechargement complet. Les mesures
+>   qui avaient conclu au contraire **abandonnaient après 1,5 s ou 4 s**,
+>   alors que le geste met de 20 s à 135 s. Le rouge n'était pas un défaut :
+>   c'était une échéance trop courte.
+>
+> · **CE QUI EST MAINTENU — la conclusion, c'est-à-dire le CORRECTIF.** Il
+>   ferme un trou **réel et prouvé au banc** : une lecture qui ne répond
+>   jamais garait la file d'écriture d'une clef pour toujours, en silence
+>   (4 rouges / 6 verts sans lui, 10 verts avec). Ce trou existe
+>   indépendamment de cet écart. L'autorité de ce maintien est le **§4 de
+>   `REMESURE-25-10/KW45/06-TEMPS4-CORRECTION.md`**, qui l'écrit en toutes
+>   lettres : « il ferme un trou réel et prouvé au banc […] et il reste bon à
+>   ce titre — mais il ne faut pas le présenter comme le correctif de cet
+>   écart-ci ».
+>
+> · **CE QU'IL NE FAUT PAS EN CONCLURE.** Ce correctif n'a pas débloqué le
+>   geste, et on ne peut pas prétendre qu'il l'ait fait : aucune mesure
+>   d'avant n'a jamais attendu assez longtemps pour le savoir.
+>
+> · **OÙ EST LE VRAI SUJET.** Au registre (`COUVERTURE-25-10.json`), l'écart
+>   `ABW-S013-S017-S019-S020-PERSISTANCE-RECONFIRME-24-10` est **fermé NON
+>   REPRODUCTIBLE** et remplacé par
+>   `ABW-S013-VERWALTUNG-LATENZ-EXTREME-25-10` — « latence extrême et
+>   variable de l'écriture Verwaltung » (~20 s / 111 s / 135 s au **staging** ;
+>   **production non mesurée**). Sa cause est mesurée en octets par le
+>   **temps ⑤ bis** (`REMESURE-25-10/KW45/09-TEMPS5B-BLOQUE-OU-ATTEND.md`,
+>   `sim5-kw45-deblocage@d0e6fd054`) : **ni `storage.js`, ni la file par
+>   clef** — le fil n'est pas bloqué (dérive médiane 0 ms sur 1 190
+>   battements) et le serveur est rapide (~108 ms). C'est le **VOLUME** :
+>   133,0 Mo de corps de requête pour un seul geste, dont **129,2 Mo (97 %)**
+>   sur `state:eventlog_archiv_tag_<jour>`, l'archive du jour du journal,
+>   **réécrite entière à chaque ligne**.
+>
+> *Bandeau posé par le lot `lot-file-cliente-latenz` (25.10), qui instruit
+> cette latence-là.*
+
+
 > ## ⚠ AMENDEMENT DU 25.10 — mesuré par le geste sur staging, correctif en ligne
+>
+> **⚠ PRÉMISSE RÉTRACTÉE, CONCLUSION MAINTENUE** — cet amendement est le texte
+> qui a rétracté la prémisse ; ce qu'il annonçait comme « piste mesurée, non
+> conclue » est depuis **conclu**. Lire le bandeau en tête du dossier : le
+> ROUGE (« l'écriture ne part jamais ») est fermé NON REPRODUCTIBLE, le
+> CORRECTIF reste bon (§4 de `06-TEMPS4-CORRECTION.md`), et la cause de la
+> latence est établie en octets par le **temps ⑤ bis** — l'archive du jour du
+> journal, réécrite entière à chaque ligne (97 % des octets du geste).
 >
 > **Ce correctif n'est pas le correctif de cet écart-ci, et il ne faut pas
 > le présenter comme tel.**

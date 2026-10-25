@@ -3045,7 +3045,8 @@
  },
  "ecarts_confirmes_ouverts": [
   {
-   "id": "ABW-S013-S017-S019-S020-PERSISTANCE-RECONFIRME-24-10",
+   "id": "ABW-S013-VERWALTUNG-LATENZ-EXTREME-25-10",
+   "titre": "latence extreme et variable de l'ecriture Verwaltung",
    "instances": [
     "S013-M01",
     "S013-M02",
@@ -3053,9 +3054,14 @@
     "S019-M01",
     "S020"
    ],
-   "source": "sim5-remesure-s1@08a39f44d",
+   "source": "sim5-kw45-deblocage@d0e6fd054 (temps 5 bis) ; banc lot-file-cliente-latenz",
    "etat": "confirme, ouvert",
-   "cause": "storage.js:711 seriellSchreiben ne libere jamais si state:verwaltung reste bloque — verrou de la campagne (S028 et chapitres 7-29)"
+   "mesure": "staging, n=5 : ~20 s / 111 s / 118 s / 127 s / 135 s — le geste ABOUTIT a chaque fois. PRODUCTION NON MESUREE.",
+   "cause": "le VOLUME, pas un verrou. Temps 5 bis : fil non bloque (derive mediane 0 ms sur 1 190 battements a 100 ms, aucun au-dela de 500 ms), serveur rapide (~108 ms), PATCH metier servie en 0,6 s pour 219 610 octets. Mais 133,0 Mo de corps de requete pour UN geste, 278 ecritures, dont 129,2 Mo (97 %) sur state:eventlog_archiv_tag_<jour> — l'archive du jour du journal, reecrite ENTIEREMENT a chaque debordement (45 fois, ~2,9 Mo par reecriture). L'ecriture utile pese 0,16 % des octets emis.",
+   "remplace": "ABW-S013-S017-S019-S020-PERSISTANCE-RECONFIRME-24-10",
+   "hors_cause": "storage.js et sa file par clef : la derive du battement les met hors de cause (temps 5 bis §1). Serveur : hors de cause (~108-260 ms, les deux mondes indiscernables).",
+   "correctif_propose": "lot-file-cliente-latenz : la tranche d'archive porte l'HEURE et non plus le seul jour (verlauf.js, archivScheibeKey). Banc : src/__tests__/sim5-file-cliente-01-das-tagesarchiv-das-sich-ganz-neu-schreibt.test.js. Mesure au banc : le cout d'une ligne cesse de dependre de l'heure qu'il est (rapport 5,9x -> 1,0x), et le geste emet 26 fois moins d'octets.",
+   "non_pose": "correctif non pose : il entre par un train, la fenetre POSE pose."
   },
   {
    "id": "ABW-FUHRPARK-03",
@@ -3116,7 +3122,8 @@
   "X16 (25 ecarts 21.10)",
   "ABW-X18-DST-01",
   "BL-X12-01",
-  "ABW-MATERIAL-LAGERABGLEICH-GMSR-CROSS-BAUSTELLE-01 (non reproduit)"
+  "ABW-MATERIAL-LAGERABGLEICH-GMSR-CROSS-BAUSTELLE-01 (non reproduit)",
+  "ABW-S013-S017-S019-S020-PERSISTANCE-RECONFIRME-24-10 (non reproductible : « l'ecriture ne part jamais / zero requete » dementi le 25.10 au staging — PATCH /rest/v1/app_state state:verwaltung -> 200, toast « Dokument gespeichert », document retrouve apres rechargement ; les mesures d'avant abandonnaient a 1,5 s / 4 s. Remplace par ABW-S013-VERWALTUNG-LATENZ-EXTREME-25-10. Voir REMESURE-25-10/KW45/06-TEMPS4-CORRECTION.md et 09-TEMPS5B-BLOQUE-OU-ATTEND.md, sim5-kw45-deblocage@d0e6fd054)"
  ],
  "verif_anforderungen_2410_hors_denominateurs": [
   {

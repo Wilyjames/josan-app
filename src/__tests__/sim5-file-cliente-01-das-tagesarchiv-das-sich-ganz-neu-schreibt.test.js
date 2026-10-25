@@ -61,8 +61,15 @@ let alterWindow, alterLocal, daten, lokal, geschrieben;
  *  fil, et la seule grandeur que ce banc tient pour un fait. */
 const octetsAuf = (key) => geschrieben.filter((z) => z.key === key)
   .reduce((s, z) => s + z.octets, 0);
-const schreibungenAuf = (key) => geschrieben.filter((z) => z.key === key).length;
 const octetsGesamt = () => geschrieben.reduce((s, z) => s + z.octets, 0);
+/** Tous les octets partis vers la FAMILLE des tranches d'archive, quel que
+ *  soit le nom exact de la tranche — c'est la grandeur que KW45 a comptée. */
+const octetsArchiv = () => geschrieben.filter((z) => z.key.startsWith(ARCHIV_TAG))
+  .reduce((s, z) => s + z.octets, 0);
+/** Ce que la famille des tranches CONTIENT, à l'instant où on la lit. */
+const archivInhalt = () => [...daten.entries()]
+  .filter(([k]) => k.startsWith(ARCHIV_TAG))
+  .flatMap(([, r]) => JSON.parse(r.value));
 
 beforeEach(() => {
   alterWindow = globalThis.window; alterLocal = globalThis.localStorage;
@@ -141,38 +148,47 @@ function saat(anzahl, tag = heute()) {
 }
 
 describe("SIM5 · FILE-CLIENTE ① — l'archive du jour, réécrite entière pour une ligne", () => {
-  it("① LE DÉFAUT : UNE ligne de journal émet l'archive du jour TOUT ENTIÈRE", async () => {
+  it("① LE DÉFAUT : écrire 50 entrées fait partir l'archive du jour TOUT ENTIÈRE", async () => {
     const { tag, archivOctets } = saat(12600);          // ~2,9 Mo, l'ordre mesuré par KW45
     const { logEreignis } = await import("../lib/verlauf.js");
+    const avant = archivInhalt().length;
     geschrieben = [];
 
     await logEreignis({ aktion: "dokument_entfernt", domaene: "personalakte",
       akteur: "Anna Weber", ref: "MA-1" });
 
-    const surArchive = octetsAuf(ARCHIV_TAG + tag);
-    const ligne = JSON.stringify(eintrag(1, tag + "T09:00:00.000Z")).length;
+    // CE QUI A RÉELLEMENT BOUGÉ. La fenêtre vive se vide par paquets de
+    // cinquante (n°484) : cinquante entrées QUITTENT la fenêtre et doivent
+    // bien être écrites quelque part. C'est le dénominateur honnête — pas
+    // « une ligne », qui ferait passer pour du gaspillage un travail réel.
+    const deplacees = archivInhalt().slice(avant);
+    const octetsDeplaces = JSON.stringify(deplacees).length;
+    const ecrits = octetsArchiv();
+    const facteur = ecrits / Math.max(1, octetsDeplaces);
 
-    // L'archive du jour a bien été RÉÉCRITE, et pas effleurée.
-    expect(schreibungenAuf(ARCHIV_TAG + tag),
-      "l'archive du jour est écrite").toBeGreaterThan(0);
-    expect(surArchive, "ce qui part sur la clef d'archive vaut la JOURNÉE entière")
-      .toBeGreaterThan(archivOctets);
+    expect(deplacees.length, "des entrées ont bien quitté la fenêtre vive")
+      .toBeGreaterThan(0);
+    console.log("[FILE-CLIENTE ①] " + deplacees.length + " entrées déplacées ("
+      + octetsDeplaces + " octets) font partir " + ecrits + " octets d'archive"
+      + " — facteur " + facteur.toFixed(1) + "× ; la journée en pesait "
+      + archivOctets + " ; total du geste " + octetsGesamt() + " octets"
+      + " ; tranches touchées : "
+      + [...new Set(geschrieben.filter((z) => z.key.startsWith(ARCHIV_TAG))
+        .map((z) => z.key))].join(", "));
 
-    // LA MESURE, dite en un nombre : combien d'octets pour une ligne.
-    const facteur = Math.round(surArchive / ligne);
-    console.log("[FILE-CLIENTE ①] une ligne de " + ligne + " octets en fait partir "
-      + surArchive + " sur " + ARCHIV_TAG + tag + " — facteur " + facteur + "×"
-      + " ; total du geste " + octetsGesamt() + " octets");
-
-    // ROUGE POUR LA BONNE RAISON : pas « c'est lent », mais « une ligne de
-    // deux cents octets en fait partir des millions ». La borne est posée
-    // très bas (×50) pour ne rougir que sur une amplification INDISCUTABLE.
-    expect(facteur, "une ligne de journal ne doit pas émettre la journée entière")
-      .toBeLessThan(50);
+    // ROUGE POUR LA BONNE RAISON : pas « c'est lent », mais « on émet la
+    // JOURNÉE ENTIÈRE pour y ajouter cinquante entrées ». Ce que l'on écrit
+    // doit être proportionnel à ce qui BOUGE, jamais à ce que la tranche
+    // porte déjà. Le facteur 3 laisse toute la place à l'enveloppe JSON.
+    expect(facteur, "les octets émis doivent suivre ce qui bouge, pas ce qui dort")
+      .toBeLessThan(3);
+    // Et la journée déjà archivée ne doit pas repartir sur le fil.
+    expect(ecrits, "la journée déjà archivée ne repart pas").toBeLessThan(archivOctets);
+    void tag;
   });
 
   it("② le geste métier se noie : son écriture pèse une miette des octets émis", async () => {
-    const { tag } = saat(12600);
+    saat(12600);
     const { logEreignis } = await import("../lib/verlauf.js");
     const { sSet } = await import("../lib/storage.js");
     geschrieben = [];
@@ -189,9 +205,10 @@ describe("SIM5 · FILE-CLIENTE ① — l'archive du jour, réécrite entière po
     const total = octetsGesamt();
     const part = utile / total;
     console.log("[FILE-CLIENTE ②] écriture métier " + utile + " octets sur "
-      + total + " émis — " + (part * 100).toFixed(2) + " % ; journal "
-      + octetsAuf(ARCHIV_TAG + tag) + " octets en "
-      + schreibungenAuf(ARCHIV_TAG + tag) + " réécritures");
+      + total + " émis — " + (part * 100).toFixed(2) + " % ; archive "
+      + octetsArchiv() + " octets en "
+      + geschrieben.filter((z) => z.key.startsWith(ARCHIV_TAG)).length + " écritures"
+      + " ; fenêtre vive " + octetsAuf(LIVE) + " octets");
 
     // KW45 a mesuré 0,16 %. On exige simplement que l'écriture qui porte le
     // sens ne soit pas une miette : au moins un dixième des octets du geste.
@@ -204,11 +221,15 @@ describe("SIM5 · FILE-CLIENTE ① — l'archive du jour, réécrite entière po
 
     const mesure = async (anzahl) => {
       daten = new Map(); lokal = new Map();
-      const { tag } = saat(anzahl);
+      saat(anzahl);
       geschrieben = [];
       await logEreignis({ aktion: "dokument_entfernt", domaene: "personalakte",
         akteur: "Anna Weber", ref: "MA-1" });
-      return octetsAuf(ARCHIV_TAG + tag);
+      // LA FAMILLE, pas une clef nommée : ce qui est mesuré est « combien
+      // d'octets d'archive partent », quel que soit le nom de la tranche qui
+      // les reçoit. Compter une seule clef ferait passer pour un gain un
+      // simple changement de nom.
+      return octetsArchiv();
     };
 
     const tot = await mesure(2000);     // le matin : la journée est courte
@@ -220,7 +241,75 @@ describe("SIM5 · FILE-CLIENTE ① — l'archive du jour, réécrite entière po
     // LE COÛT D'UNE LIGNE NE DOIT PAS DÉPENDRE DE L'HEURE QU'IL EST. Une
     // tranche bornée rend ces deux nombres du même ordre ; une tranche qui
     // enfle les met dans un rapport de six.
+    expect(tot, "le matin, des octets partent bien").toBeGreaterThan(0);
     expect(tard, "une ligne ne doit pas coûter plus cher le soir que le matin")
       .toBeLessThan(tot * 2);
+  });
+
+  it("④ la tranche porte l'HEURE, et les tranches déjà écrites ne repartent plus", async () => {
+    const { tag } = saat(12600);
+    const { logEreignis, archivScheibeKey, archivTagKey } = await import("../lib/verlauf.js");
+    geschrieben = [];
+
+    await logEreignis({ aktion: "dokument_entfernt", domaene: "personalakte",
+      akteur: "Anna Weber", ref: "MA-1" });
+
+    const touchees = [...new Set(geschrieben.filter((z) => z.key.startsWith(ARCHIV_TAG))
+      .map((z) => z.key))];
+    // Les entrées qui débordent sont datées de 09 h : elles tombent dans la
+    // tranche de LEUR heure, pas dans celle du jour.
+    expect(touchees).toEqual([ARCHIV_TAG + tag + "__09"]);
+    // LA TRANCHE DE JOUR DÉJÀ ÉCRITE N'EST PAS RÉÉCRITE — « rien n'est
+    // supprimé, rien n'est migré », la décision de la clause 480.
+    expect(touchees, "l'ancienne tranche de jour ne repart pas")
+      .not.toContain(ARCHIV_TAG + tag);
+    expect(daten.has(ARCHIV_TAG + tag), "elle est toujours là").toBe(true);
+
+    // La clef se DÉDUIT de l'horodatage : aucun compteur, aucun index.
+    expect(archivScheibeKey("2026-10-25T14:30:00.000Z"))
+      .toBe(ARCHIV_TAG + "2026-10-25__14");
+    // `archivTagKey` garde son sens et ses appelants.
+    expect(archivTagKey("2026-10-25T14:30:00.000Z")).toBe(ARCHIV_TAG + "2026-10-25");
+  });
+
+  it("⑤ les bornes de lecture ramassent la tranche horaire — rien ne disparaît", async () => {
+    const { logEreignis, verlaufArchiv, spanneWeit } = await import("../lib/verlauf.js");
+    const { tag } = saat(10);
+    await logEreignis({ aktion: "dokument_entfernt", domaene: "personalakte",
+      akteur: "Anna Weber", ref: "MA-1" });
+
+    // La tranche horaire existe bien, et elle porte des entrées.
+    const horaire = ARCHIV_TAG + tag + "__09";
+    expect(daten.has(horaire), "la tranche horaire est écrite").toBe(true);
+
+    // ⚠ LE PIÈGE QUE CE PAS DEVAIT ÉVITER : `sGetBereich` compare la QUEUE de
+    // la clef aux bornes. `"2026-10-25__09"` est PLUS GRAND que `"2026-10-25"` :
+    // une borne posée au jour près aurait perdu la tranche, EN SILENCE. Ce qui
+    // sauve, c'est l'élargissement d'un jour que `spanneWeit` pose déjà pour
+    // le décalage UTC/local. On le vérifie, on ne le suppose pas.
+    const weit = spanneWeit({ von: tag, bis: tag });
+    expect(tag + "__09" <= weit.bis, "la tranche horaire tient sous la borne haute").toBe(true);
+    expect(tag + "__09" >= weit.von, "et au-dessus de la borne basse").toBe(true);
+    expect(tag + "__23" <= weit.bis, "y compris la dernière heure du jour").toBe(true);
+
+    // Et pour de vrai, par la porte que les écrans utilisent.
+    const borne = await verlaufArchiv(null, { von: tag, bis: tag });
+    const sans = await verlaufArchiv();
+    expect(borne.length, "la lecture bornée voit ce que la lecture entière voit")
+      .toBe(sans.length);
+    expect(borne.length, "et elle voit les entrées archivées à l'instant")
+      .toBeGreaterThan(10);
+  });
+
+  it("⑥ un horodatage illisible retombe sur la tranche du jour — rien n'est perdu", async () => {
+    const { archivScheibeKey } = await import("../lib/verlauf.js");
+    // Pas d'heure lisible : la tranche du JOUR, exactement comme la clause 480.
+    expect(archivScheibeKey("2026-10-25")).toBe(ARCHIV_TAG + "2026-10-25");
+    // Pas de date du tout : la tranche « sans date », qui se lit comme les autres.
+    expect(archivScheibeKey("n'importe quoi")).toBe(ARCHIV_TAG + "ohne-datum");
+    expect(archivScheibeKey(null)).toBe(ARCHIV_TAG + "ohne-datum");
+    expect(archivScheibeKey(undefined)).toBe(ARCHIV_TAG + "ohne-datum");
+    // Une tranche « sans date » ne reçoit jamais de suffixe d'heure.
+    expect(archivScheibeKey("ohne-datum")).toBe(ARCHIV_TAG + "ohne-datum");
   });
 });
