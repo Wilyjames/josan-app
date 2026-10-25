@@ -479,7 +479,7 @@ async function fichenZuerst(basis, neuSd) {
     const neu = neuFiche.get(ref); const alt = altFiche.get(ref); const z = ist.get(ref);
     if (!neu || typeof neu.name !== "string" || !neu.name.trim()) continue; // sans nom : pas de ligne (reprise du 29.09)
     if (z && ficheGleich(z.fiche, neu)) continue;                           // déjà dans sa ligne
-    if (z && (!alt || !ficheGleich(z.fiche, alt))) throw kollisionWegen(neu);
+    if (z && alt && !ficheGleich(z.fiche, alt)) throw kollisionWegen(neu);   // STAMM-NEUE-FICHE-ZEILE-DA : une fiche que CETTE PAGE n'a jamais lue n'a pas d'« avant » a proteger — elle s'ecrit sur la version relue, comme `fichenAbgleichen`. Sans `alt`, le refus etait DEFINITIF (voir en fin de fichier)
     liste.push({ fiche: neu, version: z ? z.version : null });
   }
   for (const ref of weg) {
@@ -824,3 +824,74 @@ function lohnSchluesselWeg(sd, drole) {
   }
   return false;
 }
+
+// ============================================================
+//  STAMM-NEUE-FICHE-ZEILE-DA — 25.10.2026 · HOTFIX DE PRODUCTION (Wilfrid,
+//  « le Stammdaten ne fonctionne pas … on ne peut pas ajouter de nouveaux
+//  Mitarbeiter, et quand on ajoute et on recharge ça donne le mauvais »).
+//
+//  UNE LIGNE REMPLACEE 1:1 dans `fichenZuerst` (ce module est cité par numéro
+//  de ligne — `lohnsaetze.js:153`, « l.128 » ailleurs) ; l'explication vit
+//  ici, comme celle de J-LOHN-BLOCK.
+//
+//  LE SIGNALEMENT. « + Mitarbeiter » pose bien une fiche à l'écran ; dès
+//  qu'on la nomme, la saisie meurt sur « Daten wurden zwischenzeitlich
+//  geändert. Bitte prüfen Sie die neue Version. » (KOLLISION_MELDUNG), et
+//  après un rechargement la personne n'est pas là — ou une AUTRE l'est.
+//
+//  LA CAUSE, mesurée (banc
+//  `__tests__/sim5-stamm-neue-fiche-zeile-da.test.js`, qui joue le magasin
+//  comme la production) :
+//   · `fichenZuerst` refusait le geste ENTIER quand une ligne existe pour une
+//     fiche dont la page n'a PAS d'« avant » : `if (z && (!alt || …)) throw
+//     kollisionWegen(neu)`. `alt` vient de `basis`, c'est-à-dire du BLOC que
+//     cette page a lu. Une fiche NEUVE n'y est jamais — par construction ;
+//   · cet état arrive tout seul, et il est le résultat NORMAL d'un geste à
+//     moitié posé : l'ordre du garde-fou ⑧ écrit la LIGNE d'abord, le BLOC
+//     ensuite. Si le bloc échoue (une vraie collision, un refus déguisé — la
+//     famille entière de J-LOHN-BLOCK), la ligne, elle, est déjà là. La
+//     personne existe en table et pas au bloc ;
+//   · à partir de cet instant le refus est DEFINITIF, et c'est le cœur du
+//     défaut : `mitWiederholung` rejoue le rappel dix fois (storage.js,
+//     KOLLISION_VERSUCHE) ; chaque reprise relit le MÊME bloc, qui ne porte
+//     toujours pas la fiche, donc `alt` manque toujours et la même exception
+//     retombe. Dix fois, puis le toast. Rien ne peut plus débloquer cette
+//     fiche — ni recharger, ni retaper : le refus se reproduit à l'identique
+//     parce que RIEN dans l'état ne change entre deux essais. Et comme la
+//     porte jette AVANT d'écrire, le geste entier (le bloc compris) est
+//     perdu à chaque fois : ce n'est pas la seule fiche neuve qui tombe,
+//     c'est tout ce que la Disposition saisissait dans le même geste.
+//
+//  LA RÈGLE, et elle n'est pas neuve — c'est CELLE DE LA MAISON, écrite
+//  trente lignes plus haut dans ce fichier : `fichenAbgleichen` (le chemin de
+//  LECTURE) pose chaque fiche du bloc « sur la version qu'on vient de lire »,
+//  sans comparer à un « avant », parce que « le bloc gagne et retourne aux
+//  lignes ». L'écriture dit maintenant la même chose : SANS `alt`, on écrit
+//  sur la version relue ; AVEC `alt` qui ne correspond plus à la ligne,
+//  c'est une vraie collision et elle refuse comme avant.
+//
+//  CE QUI N'EST PAS AFFAIBLI, et je le nomme plutôt que de l'affirmer :
+//   · la protection réelle — « quelqu'un a changé CETTE personne depuis que
+//     j'ai lu » — demande un « avant » pour avoir un sens. Elle est intacte :
+//     la branche `z && alt && !ficheGleich(z.fiche, alt)` est le cas mesuré
+//     par la clause ③ du banc PGlite et par « la ligne a bougé depuis la
+//     lecture de la page » du banc client. Les deux restent verts ;
+//   · la boucle des DEPARTS (`weg`, juste en dessous) portait DÉJÀ la forme
+//     `z && alt && !ficheGleich(…)`. L'asymétrie entre les deux boucles était
+//     un oubli, pas une décision : elles disent de nouveau la même chose ;
+//   · rien n'est écrit « à l'aveugle » : la version part TOUJOURS
+//     (`version: z ? z.version : null`), et le serveur refuse encore une
+//     ligne existante annoncée sans version (clause ④ du banc PGlite,
+//     `stammdaten_fiche_schreiben`). La fenêtre que ferme le serveur reste
+//     fermée ;
+//   · deux appareils ne peuvent pas inventer la même `source_key` : c'est un
+//     `uid()` tiré au hasard. Une ligne sous une référence que la page ne
+//     connaît pas est donc, en pratique, le geste à moitié posé de cette
+//     maison — pas le travail d'un tiers qu'on écraserait.
+//
+//  CE QUI RESTE OUVERT, ET QUI N'EST PAS A MOI : `supabase.js#set` appelle
+//  encore « collision » une mise à jour que la RLS a filtrée (J-LOHN-BLOCK le
+//  nomme déjà). C'est l'une des façons dont le bloc échoue pendant que la
+//  ligne tient. Ce hotfix rend l'état REPARABLE au lieu de définitif ; il ne
+//  prétend pas supprimer la cause des échecs du bloc.
+// ============================================================

@@ -13959,6 +13959,7 @@ export default {
     "Kein Schreibrecht „Kraftstoff“ — die Freigabe wurde entzogen": "Pas de droit d'écriture « Kraftstoff » — l'autorisation a été retirée",
     "Keine Berechtigung: der Server hat diese Änderung abgelehnt — dieses Profil darf die Daten lesen, aber nicht ändern.": "Pas d'autorisation : le serveur a refusé cette modification — ce profil peut lire les données, mais pas les modifier.",
     "Prüfungsschein für Hausfunktion angelegt": "Prüfungsschein créé pour une fonction maison",
+    "Aus dem Wochenplan deiner Schichten": "Depuis le plan de semaine de tes services",
   },
   "en": {
     // 25.10.2026 - SIM5 lot abw-fuhrpark-03 : la phrase de repli de MEIN FAHRZEUG quand le protocole est PAPIER (App.jsx, MaFahrzeugPanel)
@@ -27898,6 +27899,7 @@ export default {
     "Kein Schreibrecht „Kraftstoff“ — die Freigabe wurde entzogen": "No “Kraftstoff” write permission — the authorization was revoked",
     "Keine Berechtigung: der Server hat diese Änderung abgelehnt — dieses Profil darf die Daten lesen, aber nicht ändern.": "No permission: the server rejected this change — this profile may read the data, but not change it.",
     "Prüfungsschein für Hausfunktion angelegt": "Prüfungsschein created for a custom function",
+    "Aus dem Wochenplan deiner Schichten": "From the week plan of your shifts",
   },
   "tr": {
     // 25.10.2026 - SIM5 lot abw-fuhrpark-03 : la phrase de repli de MEIN FAHRZEUG quand le protocole est PAPIER (App.jsx, MaFahrzeugPanel)
@@ -41837,6 +41839,7 @@ export default {
     "Kein Schreibrecht „Kraftstoff“ — die Freigabe wurde entzogen": "„Kraftstoff“ yazma yetkisi yok — onay geri alındı",
     "Keine Berechtigung: der Server hat diese Änderung abgelehnt — dieses Profil darf die Daten lesen, aber nicht ändern.": "Yetki yok: sunucu bu değişikliği reddetti — bu profil verileri okuyabilir ama değiştiremez.",
     "Prüfungsschein für Hausfunktion angelegt": "Ev fonksiyonu için Prüfungsschein oluşturuldu",
+    "Aus dem Wochenplan deiner Schichten": "Vardiyalarının haftalık planından",
   },
   "pl": {
     // 25.10.2026 - SIM5 lot abw-fuhrpark-03 : la phrase de repli de MEIN FAHRZEUG quand le protocole est PAPIER (App.jsx, MaFahrzeugPanel)
@@ -55782,6 +55785,7 @@ export default {
     "Kein Schreibrecht „Kraftstoff“ — die Freigabe wurde entzogen": "Brak prawa zapisu „Kraftstoff” — zgoda została cofnięta",
     "Keine Berechtigung: der Server hat diese Änderung abgelehnt — dieses Profil darf die Daten lesen, aber nicht ändern.": "Brak uprawnień: serwer odrzucił tę zmianę — ten profil może odczytywać dane, ale nie może ich zmieniać.",
     "Prüfungsschein für Hausfunktion angelegt": "Utworzono Prüfungsschein dla funkcji własnej",
+    "Aus dem Wochenplan deiner Schichten": "Z planu tygodnia Twoich zmian",
   },
   "ro": {
     // 25.10.2026 - SIM5 lot abw-fuhrpark-03 : la phrase de repli de MEIN FAHRZEUG quand le protocole est PAPIER (App.jsx, MaFahrzeugPanel)
@@ -69722,5 +69726,6 @@ export default {
     "Kein Schreibrecht „Kraftstoff“ — die Freigabe wurde entzogen": "Fără drept de scriere „Kraftstoff” — aprobarea a fost retrasă",
     "Keine Berechtigung: der Server hat diese Änderung abgelehnt — dieses Profil darf die Daten lesen, aber nicht ändern.": "Fără permisiune: serverul a respins această modificare — acest profil poate citi datele, dar nu le poate modifica.",
     "Prüfungsschein für Hausfunktion angelegt": "Prüfungsschein creat pentru o funcție proprie",
+    "Aus dem Wochenplan deiner Schichten": "Din planul săptămânal al turelor tale",
   }
 };
