@@ -997,3 +997,112 @@ total.
 **Preuve** : `evidence/LOT-QM-TRAIN3/RELEVE-BLOC9-ANNONCE.json` — les comptes
 annoncés de chaque fenêtre, le bilan de recollement, et les **390 écritures
 arrêtées** par la garde réseau.
+
+---
+
+## ⑱ BLOC 10 — ★ LE MORCEAU A CHANGÉ : `index-D4ndsxHK`. ET J'AI PERDU MON PARI.
+
+### La parade a servi, et elle a servi proprement
+
+| relevé | valeur |
+|---|---|
+| au bord, **début** | **`index-D4ndsxHK`** |
+| à l'écran, **début** | **`index-D4ndsxHK`** |
+| à l'écran, **fin** | **`index-D4ndsxHK`** |
+| au bord, **fin** | **`index-D4ndsxHK`** |
+
+**Bloc homogène sur `index-D4ndsxHK`.** Le morceau servi n'est plus
+`index-BpVJWF4F` : le staging a été redéployé entre le bloc 9 et le bloc 10 —
+**très probablement la pose du train 24** annoncée par la coordination, mais
+je ne nomme pas ce que je n'ai pas vérifié : ce que je mesure, c'est que **le
+morceau a changé**.
+
+> **C'est exactement le coup qui m'avait pris une passe entière**, et cette
+> fois il n'a rien coûté : le changement est tombé **entre** deux blocs, pas
+> au milieu d'un, et les quatre relevés de celui-ci concordent. **La frontière
+> est nette** :
+> - **§③ à §⑰ (blocs 1 à 9) : `index-C6paDQ0l` puis `index-BpVJWF4F`, AVANT la pose.**
+> - **§⑱ (bloc 10) : `index-D4ndsxHK`, APRÈS.**
+>
+> **Ces mesures ne se combinent pas**, et la ligne de base du témoin (§⑰)
+> garde toute sa valeur — c'est précisément ce qu'elle était faite pour
+> être : l'état d'avant, daté et borné.
+
+### J'avais parié (b), et j'ai perdu
+
+J'avais écrit **dans l'instrument, avant de le lancer**, que les zéros des
+semaines seraient de mon fait : un `fill` qui ne prend pas. **Les onze champs
+ont pris leur valeur**, relue dans le DOM :
+
+| semaine | champ relu | annoncé |
+|---|---|---|
+| W35, W36 | `2026-W35`, `2026-W36` ✓ | 0, 0 |
+| **W37** | `2026-W37` ✓ | **6** |
+| W38 | `2026-W38` ✓ | 0 |
+| **W39, W40, W41** | ✓ | **26, 31, 77** |
+| W42, W43, W44, W45 | ✓ | 0, 0, 0, 0 |
+
+Et le **contrôle** tient : le mois `2026-10`, posé et relu de la même façon,
+annonce **134** — la même valeur qu'au bloc 9 sur l'autre morceau.
+
+### Le candidat tient donc, et il tient DANS CE SEUL BLOC
+
+Je n'ai pas besoin de croiser deux morceaux pour le poser, et je ne le fais
+pas. **Tout ce qui suit est mesuré sur `index-D4ndsxHK`, dans ce bloc :**
+
+- le mois **2026-10** annonce **134** entrées (domaine `lohn`) ;
+- les semaines qui recouvrent octobre — W40 (28.09→04.10), W41 (05→11.10),
+  W42 (12→18.10), W43 (19→25.10), W44 (26.10→01.11) — annoncent
+  **31 + 77 + 0 + 0 + 0 = 108**, et W40 comme W44 débordent d'octobre.
+
+**Un mois de 134 entrées dont les semaines n'en retrouvent au plus que 108.**
+Les bornes ne sont pas en cause : `montagDerKW` (`zeitraum.js:33-42`) est de
+l'ISO 8601 correct, et je l'ai fait calculer — W35→W45 pavent
+**2026-08-24 → 2026-11-08 sans trou**, donc tout octobre y est.
+
+> **`ABW-CANDIDAT-QM-VERLAUF-WOCHENFILTER-01`**
+> **Soll** : filtrer le Verlauf par semaine doit retrouver les mêmes entrées
+> que filtrer par mois, les semaines pavant le mois.
+> **Ist** : domaine `lohn`, le mois 2026-10 annonce 134 entrées ; les cinq
+> semaines qui le recouvrent en annoncent 108 au total, dont trois à zéro
+> (W42, W43, W44 — du 12.10 au 01.11).
+> **Impact** : un contrôleur qui restreint le journal d'audit à une semaine
+> peut ne rien voir là où le mois montre des entrées. Un journal d'audit qui
+> perd des lignes selon la découpe du temps n'est pas opposable.
+> **bloquant** : `false` — le mois et « alles » donnent le compte entier.
+> **repro** : ouvrir `/verlauf` sous un profil qui y a droit ; déplier
+> l'archive ; Bereich = `lohn` ; Zeitraum = `Monat`, valeur `2026-10` ; noter
+> le compte de `.vlf-zahl`. Puis Zeitraum = `Woche`, et poser successivement
+> `2026-W40`, `2026-W41`, `2026-W42`, `2026-W43`, `2026-W44` en **relisant la
+> valeur du champ à chaque fois** ; noter les cinq comptes. Comparer leur
+> somme au compte du mois.
+
+**Et il ne compte pas encore comme défaut** : `CONSIGNES-SIM5.md §8` exige
+une reproduction exécutée **et une contre-vérification par un agent
+distinct**. Je ne peux pas être cet agent, et ce lot n'ouvre pas de
+sous-session (`lauf4-lot`, « pas de sous-agents »). **À router par la
+coordination.** La recette ci-dessus est écrite sans mon raisonnement sur la
+cause, comme le §8 le demande — je n'en ai d'ailleurs pas : les bornes sont
+bonnes et je ne sais pas où passent les entrées.
+
+### Ce que je retiens de m'être trompé de pari
+
+Trois fois j'avais soupçonné l'app et c'était mon instrument ; j'en avais
+conclu que ce serait encore le cas, et je l'ai écrit **avant** de mesurer.
+C'était la bonne chose à faire — un pari écrit après coup se réécrit tout
+seul — mais la leçon n'est pas « se méfier de son instrument », elle est
+**« mesurer plutôt que parier »**. La défiance envers soi-même est un
+raccourci comme un autre, et elle m'aurait fait classer ce candidat sans
+le relever.
+
+### Verdicts du bloc
+
+| objet | verdict |
+|---|---|
+| Morceau servi | **`index-D4ndsxHK`** — changé entre blocs, bloc homogène, frontière nette |
+| L'hypothèse « mes `fill` n'ont pas pris » | **RÉFUTÉE** — les 11 champs ont pris, relus dans le DOM |
+| Le mois `2026-10` (contrôle) | **134**, cohérent |
+| Découpage hebdomadaire | **`ABW-CANDIDAT-QM-VERLAUF-WOCHENFILTER-01`** — posé comme candidat, non comme défaut |
+
+**Preuve** : `evidence/LOT-QM-TRAIN3/RELEVE-BLOC10-SEMAINES.json` — le pari
+écrit avant la mesure, la valeur relue de chaque champ, les comptes annoncés.
