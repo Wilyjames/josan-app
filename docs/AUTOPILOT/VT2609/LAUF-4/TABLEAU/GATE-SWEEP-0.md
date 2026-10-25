@@ -141,3 +141,29 @@ signe opposé. **Propriétaire : M4/K12** (`banc/pruefer.mjs`, `banc/sandkasten.
 `fahrgemeinschaften.empfangBestaetigen` NOTIF, `koordination.entscheidungAblehnen` RÜCKWEG,
 `projekteRepository.anlegen` NOTIF, `qmFreigabeRepository.freigabeErteilen` AUDIT,
 `todoRepository.aufgabeErinnerungenSenden` RÜCKWEG, `unterkunftRepository.freigeben` NOTIF.
+
+## 25.10, D3 ⑦ — deux RÜCKWEG rouges pour la trace qu'ils gardent exprès
+
+`src/__tests__/lauf4/gs0-d3-la-trace-que-le-rueckweg-garde-expres.test.js` (4/4).
+**Aucune ligne de produit modifiée** — et surtout pas ces deux-là.
+
+`dokumentregisterZeigerRepository.zeigerSetzenViele` et
+`koordinationRepository.entscheidungAblehnen` : dans les deux preuves l'inverse a **réussi**
+(`mesure.ergebnis: "ok"`), et le seul écart relevé est ce que l'inverse écrit **par doctrine** —
+`geschlossenAm/geschlossenVon/grund` pour la clôture d'un Zeiger (« le lien se CLÔT avec son
+motif, il ne s'efface pas »), `zurueckgezogen/zurueckGrund/zurueckVon/zurueckAm` pour la reprise
+d'un refus (la ligne reste lisible). Joué : l'écart mesuré est **exactement** ces champs, pas un
+de plus.
+
+Le contrôle dit lui-même que cette trace n'est pas un écart — *quand le geste déclare ses
+lecteurs* : « La trace que le Rückweg garde exprès (corbeille, n°430 ; la décision reprise,
+`gepruefetZurueck`) n'est pas un écart. Sans lecteur, on retombe sur le footprint du magasin, plus
+strict. » Or les **deux** gestes déclarent `lesen: []`. Ce n'est donc ni la porte ni le contrôle :
+c'est la **fiche** qui ne nomme pas le lecteur de son écran. **Propriétaire : M4** (le registre
+des gestes / le Drehbuch) — nommer le lecteur, et les deux cellules se jugeront « comme l'écran le
+relit ». Effacer la trace pour verdir serait éteindre une clause pour verdir.
+
+**État D3 : 21 des 28 cellules ont un verdict.** Restent 7 — `zeigerWiederOeffnen` NOTIF,
+`fahrgemeinschaften.durchgefuehrtSetzen` RÜCKWEG, `fahrgemeinschaften.empfangBestaetigen` NOTIF,
+`projekteRepository.anlegen` NOTIF, `qmFreigabeRepository.freigabeErteilen` AUDIT,
+`todoRepository.aufgabeErinnerungenSenden` RÜCKWEG, `unterkunftRepository.freigeben` NOTIF.
