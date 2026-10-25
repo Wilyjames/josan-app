@@ -556,3 +556,162 @@ Preuves du chapitre : `evidence/CH21/chap21.json`,
 `S106-apres-choix-du-jour.png`.
 
 **Chapitre 21 — 2 PASS_PARTIEL (S103, S106), 3 BLOCKED_AMONT (S104, S105, S107), 0 FAILED.**
+
+---
+
+## Chapitre 22 — Le QM traite un écart et sa mesure (11 instances)
+
+Mesuré des deux côtés : quatre comptes salariés (`p-sim5-m02`…`m05`) et le
+Qualitätsmanagement (`p-rolle-qm`), plus `p-rolle-master` et
+`p-rolle-einsatzleiter` en contre-mesure de droits. Build `index-C6paDQ0l.js`.
+
+### S108-M02, S108-M03, S108-M04, S108-M05 — « Le salarié signale ce qu'il constate » · mode ALLOW · **BLOCKED_AMONT** (4 instances)
+
+Entrée du contrat : « Mitarbeiter → **mission** → Abweichung melden ». Cinq
+assertions chacune (`P01`→`P03`, `N01`, `N02`).
+
+Ce qui est là, **identique pour les quatre sujets** (Benoit Muster, Cem
+Muster, Daria Muster, Elena Beispiel — M02 à M05) :
+
+- la porte existe : bouton **« Abweichung melden »** sur l'onglet Heute,
+  ancres `heute.abweichung.tor`, `ma.abweichung`, `ma.abweichung.zahl`,
+  `ma.abweichung.oeffnen` ;
+- **l'endroit où retrouver ses propres signalements existe** :
+  `ma.abweichung.meine`, aujourd'hui à l'état vide (`ma.abweichung.keine`).
+  C'est la moitié salarié de `S108.P02`, en place et honnête sur son vide.
+
+Ce qui bloque, et une remarque sur le chemin :
+
+- **Aucun des quatre n'a de mission.** L'onglet Plan ne porte aucune vacation
+  et aucune ancre d'écart. Le chemin du contrat passe « par la mission » :
+  il n'est pas reproductible tel quel. **La porte n'est pas pour autant
+  absente** — elle est offerte depuis Heute, hors mission. Je le signale
+  comme un écart entre le `entry_exact` du contrat et l'Ist, pas comme un
+  défaut : le geste reste atteignable.
+- `S108.P01` (« le signalement conserve fait, objet, auteur et preuve du
+  formulaire ») et `S108.P03` (« un signalement bureau conserve l'auteur du
+  bureau ») exigent de **créer** un signalement : écriture non jouée par ce
+  lot.
+- `S108.N01` (« pouvoir signaler ne donne pas accès au registre des autres
+  personnes ») : la vue salarié est bien nommée « meine » et ne montre rien
+  d'autrui — mais le registre est **vide pour eux**, donc la garde est
+  vraie **trivialement** et ne prouve rien. Je ne la compte pas.
+- `S108.N02` (« les actions supplémentaires du QM restent liées à son
+  habilitation ») : voir S109 ci-dessous, où les cinq gestes du QM sont
+  relevés. L'asymétrie salarié/QM est visible, mais elle se conclura
+  proprement une fois un dossier créé par un salarié.
+
+**Fait utile pour la coordination** : un **signalement réel existe déjà** dans
+le registre, créé par un autre lot — dossier « **SIM5 S108 (S1B remesure
+25.10) — signalement reel autorise par d2** », état `Erfasst`, catégorie
+« Meldung einer Mitarbeiterin oder eines Mitarbeiters », objet
+« **Musterstadt A - déroulement nominal** », daté 2026-10-25, auteur
+**Alice Muster**. Il porte donc sur **M01**, qui n'est pas dans mon périmètre
+(mes instances S108 sont M02 à M05). Je ne m'en sers pas pour fermer une de
+mes instances : la règle de la campagne veut la preuve **par instance**.
+
+Verdict pour les quatre : `BLOCKED_AMONT`. Préalables : une mission pour le
+salarié (ou l'acceptation que le chemin passe par Heute) → le signalement
+joué par chacun des quatre.
+
+### S109-M01 … S109-M05 — « Le QM évalue et demande l'explication » · mode ALLOW · **BLOCKED_AMONT** (5 instances)
+
+Entrée : « Qualitätsmanagement → Abweichungen & Maßnahmen → dossier ». Cinq
+assertions chacune.
+
+**Les quatre gestes du contrat sont tous à l'écran**, sur chacun des deux
+dossiers ouverts du registre `/abweichungen` : **« Bewerten »**,
+**« Sofortmaßnahme »**, **« Ursachen festhalten »**, **« Erklärung
+anfordern »**, plus « Maßnahme hinzufügen » et « Dossier schließen ».
+Ancres correspondantes : `nk.geste.bewerten`, `nk.geste.ursache`,
+`nk.geste.erklaerung`, `nk.geste.massnahme`.
+
+L'écran tient aussi, dossier par dossier, la liste de ce qui manque — avec
+les ancres `nk.fehlt.bewertung`, `nk.fehlt.sofortmassnahme`,
+`nk.fehlt.ursache`, `nk.fehlt.massnahmen` — et l'affiche en clair :
+« Bewertung fehlt · Sofortmaßnahme fehlt · Ursachenanalyse fehlt · Maßnahme
+fehlt · Wirksamkeit nicht geprüft · Noch nicht geschlossen ». Le compteur de
+tête dit « Offen 2 · Wirksamkeit offen 0 · Nicht wirksam 0 · Geschlossen 0 ·
+Alle 2 ».
+
+Ce qui bloque : les cinq assertions portent sur le **résultat** des gestes —
+`P01` veut l'évaluation, l'action immédiate et les causes **retrouvées dans
+le bon dossier** ; `P02` veut que « la demande atteigne la personne choisie »
+et que « sa réponse personnelle revienne dans ce même dossier » ; `P03` veut
+que le QM relise « le texte et l'origine réellement remis ». Chacune exige
+**deux écritures** (la demande du QM, puis la réponse du salarié depuis son
+espace qualité), qu'un lot de mesure ne joue pas. `N01` (dossier qualité ≠
+Notation & Stellungnahme) et `N02` (l'explication ne prononce ni faute ni
+retenue) ne peuvent être éprouvées qu'une fois l'explication demandée.
+
+Verdict pour les cinq : `BLOCKED_AMONT`, **mécanisme intégralement observé**,
+aucune assertion en échec. Le dossier « SIM5 S108 … Alice Muster » offre, le
+jour où ces écritures seront autorisées, un point de départ déjà en place
+pour `S109-M01`.
+
+### S110 — « La mesure est réalisée puis vérifiée » · mode ALLOW · **BLOCKED_AMONT**
+
+Le mécanisme de suivi d'une mesure est visible sur le second dossier du
+registre (« SONDE A5 24.10 … », Baustellenkontrolle sur `VT2609-B05
+Darmstadt`, auteur `p-rolle-einsatzleiter`) : il porte une `KORREKTUR`
+nommée, échéance `2026-11-30`, état `Offen`, avec les gestes
+**« Erledigt melden »** et **« Zurückziehen »** (ancres `nk.massnahmen`,
+`nk.massnahme`, `nk.massnahme.stand`), et la ligne `WIRKSAMKEIT : Nicht
+geprüft` doublée du compteur « Wirksamkeit offen 0 · Nicht wirksam 0 ».
+
+Réalisation **puis** vérification sont donc deux états distincts et tracés
+dans l'app — ce que l'esprit du step demande. Mais aucune mesure n'a été
+réalisée ni vérifiée : annoncer « Erledigt » puis juger la `Wirksamkeit` sont
+des écritures. Et le dossier porteur appartient au cahier VT2609, pas au
+monde SIM5.
+
+Verdict : `BLOCKED_AMONT`.
+
+### S111 — « Nous rouvrons le cas et préparons l'Audit Mappe » · mode ALLOW · **BLOCKED_AMONT**
+
+Deux faces, mesurées toutes les deux.
+
+**Rouvrir : rien à rouvrir.** Le registre compte `Geschlossen 0` ; les deux
+dossiers portent « Noch nicht geschlossen ». Le mot `wiedereröffnen`
+n'apparaît nulle part (0 occurrence) — ce qui est cohérent : un geste de
+réouverture n'a pas lieu de s'afficher sur un dossier ouvert. Non observable
+sans fermer d'abord un dossier (écriture).
+
+**L'Audit-Mappe existe, et sa création est bloquée pour tout le monde.**
+L'écran `/auditmappe` est bien là (ancres `auditmappe.tor`, `.schirm`,
+`.kopf`, `.anlegen`, `.leer`), il dit « Noch keine Audit-Mappe angelegt. » et
+il offre un bouton **« Neue Audit-Mappe » désactivé**. Contre-mesure faite
+exprès :
+
+| Profil | Accès à `/auditmappe` | Bouton « Neue Audit-Mappe » |
+|---|---|---|
+| `p-rolle-qm` | oui | **désactivé** |
+| `p-rolle-master` (Administrator) | oui | **désactivé** |
+| `p-rolle-einsatzleiter` | non — renvoyé sur `/lage` | absent |
+
+**Observation que je remonte sans la transformer en verdict.** Partout
+ailleurs dans ce chapitre et le précédent, Josan **nomme** ce qui manque
+quand il désactive un geste : « Ohne Tag wird keine Kontrolle vorbereitet »,
+« fehlt die Berechtigung für Dateien und Postfach », « Bewertung fehlt »,
+« EIGENTUM DER MASSNAHME UNBEKANNT ». Ici, le bouton est désactivé **sans
+motif affiché** : ni message, ni `title`, ni refus `🔒` — et il l'est aussi
+pour l'Administrator, donc ce n'est pas une affaire de rôle. L'hypothèse la
+plus simple est qu'une Audit-Mappe exige au moins un dossier **clos** et
+qu'il n'y en a aucun (`Geschlossen 0`) ; **ce n'est qu'une hypothèse**, je ne
+l'ai pas éprouvée. Ce qui la trancherait : fermer un dossier et regarder si
+le bouton s'active. À faire par un lot autorisé à écrire. Si l'hypothèse est
+juste, il reste une petite dette d'honnêteté d'écran (le motif n'est pas
+dit) ; si elle est fausse, c'est un vrai blocage de parcours à instruire.
+
+Verdict : `BLOCKED_AMONT`, avec l'observation ci-dessus consignée.
+
+Preuves du chapitre : `evidence/CH22-MA/chap22-ma.json`,
+`evidence/CH22-MA/p-sim5-m0*-plan.png`, `evidence/CH22-QM/chap22-qm.json`,
+`evidence/CH22-QM/abweichungen.png`, `qm-uebersicht.png`,
+`evidence/CH22-QM/chap22-s111.json`, `S111-audit-mappe.png`,
+`evidence/CH22-QM/chap22-s111-droits.json`,
+`S111-auditmappe-p-rolle-master.png`.
+
+**Chapitre 22 — 0 PASS, 11 BLOCKED_AMONT, 0 FAILED. Mécanismes du QM
+intégralement observés (les quatre gestes, les manques nommés, les deux états
+de la mesure) ; une observation ouverte sur « Neue Audit-Mappe ».**
