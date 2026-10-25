@@ -820,3 +820,67 @@ du domaine `lohn` sont **toutes en 2026** (2024 et 2025 sont vides), et
 **Preuve** : `evidence/LOT-QM-TRAIN3/RELEVE-BLOC7-LOHN.json` — les deux
 lectures de `planung`, les trois fenêtres d'année, le calcul de couverture,
 et les écritures arrêtées.
+
+---
+
+## ⑯ BLOC 8 — LES DEUX DÉFAUTS DE MESURE RÉPARÉS, ET UN ÉCART DE 29 QUI APPARAÎT
+
+**Garde de bloc** — quatre relevés, tous `index-BpVJWF4F` → **homogène**,
+avant la pose. `/verlauf` posé à 60,7 s. Zéro geste raté.
+
+**Les deux défauts des blocs 6-7 sont réparés dans l'instrument** : chaque vue
+est lue **deux fois** (à 3 s puis à 9 s) et seule la seconde compte, une vue
+dont les deux lectures diffèrent étant marquée *instable* ; et la signature de
+ligne est désormais une **empreinte du texte entier** (hachée dans la page, de
+sorte qu'aucun nom n'en sort) au lieu de `action | heure | longueur`.
+
+**Les réparations tiennent** : `lohn` sans découpe rend 150 lignes, **stable**
+— le « 151 » du bloc 7 et les « 161 / 222 » du bloc 6 ne reviennent pas. C'est
+confirmé : **c'était ma lecture, pas l'app.**
+
+### Le domaine `lohn`, découpé par mois de 2026
+
+| mois | lignes | | mois | lignes |
+|---|---|---|---|---|
+| 01 → 08 | **0** | | **09** | **35** |
+| 11, 12 | **0** | | **10** | **105** (5 doublons d'empreinte) |
+| | | | **somme** | **140** |
+
+**Aucune fenêtre ne touche le plafond. Aucune n'est instable.** Les comptes
+de lignes sont donc, cette fois, de vrais comptes.
+
+### Et ils ne tombent pas juste — 140 contre 169
+
+| fenêtre | compte |
+|---|---|
+| domaine `lohn`, **sans période** | **169** (annoncé par l'écran) |
+| domaine `lohn`, **année 2026** (bloc 7) | **169** (annoncé par l'écran) |
+| domaine `lohn`, **les douze mois de 2026** | **140** (somme des lignes rendues) |
+
+**29 entrées sont prises par la fenêtre « année 2026 » et par aucune fenêtre
+de mois.** La croissance du journal ne l'explique pas : elle ajouterait des
+entrées à octobre et **réduirait** l'écart, donc 29 est un **minorant**.
+
+> **Je ne pose PAS encore d'écart, et voici le motif honnête** : mes deux
+> colonnes ne sont pas de même nature. Le 169 est un compte **annoncé par
+> l'écran** ; le 140 est une somme de **lignes que j'ai comptées**. Il faut
+> comparer de l'annoncé à de l'annoncé. **Et c'est encore mon extraction qui
+> a fauté** : je cherchais le total dans n'importe quel `div` court contenant
+> « Einträge », or l'app n'affiche le suffixe « · angezeigt: 150 » **que
+> lorsque la fenêtre dépasse le plafond** (`VerlaufView.jsx:500-501`) — donc
+> pour les douze mois, tous sous le plafond, mon motif est tombé sur la tuile
+> des KPI et a rendu `null`. **Les douze `annonce=None` de mon relevé sont ma
+> faute, pas celle de l'app.** Le bon ancrage existe et se nomme `.vlf-zahl`
+> (`:492`).
+
+### Verdicts du bloc
+
+| objet | verdict |
+|---|---|
+| Lignes au-dessus du plafond | **CLOS** — artefact de lecture, ne se reproduit pas une fois la vue posée |
+| Couverture du domaine `lohn` | **INCOMPLÈTE** : 140 ≠ 169 → **aucune absence démontrée** |
+| `azk_korrektur` (2 lignes, 2 `💬`, en 2026-10) | **PASS**, inchangé |
+| `azk_korrektur_gesetzt`, `…_zurueckgenommen`, `lohn_sonderfall_*` | **NON RÉPONDU** |
+| L'écart de 29 entre l'année et ses mois | **CANDIDAT À VÉRIFIER** — bloc 9, sur des comptes annoncés des deux côtés |
+
+**Preuve** : `evidence/LOT-QM-TRAIN3/RELEVE-BLOC8-COUVERTURE.json`.
