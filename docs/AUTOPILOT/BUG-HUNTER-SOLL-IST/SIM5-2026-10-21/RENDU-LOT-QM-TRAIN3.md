@@ -637,3 +637,106 @@ d'action, et les **194 écritures arrêtées** par la garde réseau.
 *(`/verlauf` s'est posé à **60,5 s** — troisième mesure sur le même morceau
 après 25,1 s et 55,3 s. Variation relevée, aucun verdict tiré : trois points
 ne font pas une courbe.)*
+
+---
+
+## ⑭ BLOC 6 — LE FILTRE PAR SA VRAIE PORTE, ET UNE SECONDE RÉTRACTATION
+
+**Garde de bloc** — quatre relevés, tous `index-BpVJWF4F` → **bloc homogène**,
+**avant** la pose du train 24. `/verlauf` posé à **60,5 s**.
+
+La porte du bloc 5 était la mauvaise. La bonne : `verlauf.filter-bereich` est
+un `button.jw-knopf` qui **porte** le `data-anker`, et sa feuille
+`[data-anker='verlauf.filter-bereich.blatt'][role=listbox]` contient des
+`button[role=option][data-wert]`. On ouvre, on lit, on clique. **29 options
+lues** (28 domaines + « alle »), **27 domaines parcourus**.
+
+### ⚠ RÉTRACTATION — MON ATTENDU DU BLOC 4 ÉTAIT TROP GROSSIER
+
+J'avais écrit, au bloc 4 : « avant la pose, une correction AZK ne remplit pas
+`grund` ». **C'est faux, et la mesure le dit.** Domaine `lohn`, build
+`BpVJWF4F`, **avant** la pose du train 24 :
+
+| code d'action | lignes | avec `💬` |
+|---|---|---|
+| **`azk_korrektur`** | **2** | **2** |
+
+**Il y a DEUX écrivains AZK, pas un, et ils ne journalisent pas pareil :**
+
+| écrivain | code | `grund` de premier rang ? |
+|---|---|---|
+| `NachweisTab.jsx:168-174` (AZK du mois précédent, à la main) | `azk_korrektur` | **OUI, déjà** — `grund: "AZK Vormonat … von Hand gesetzt"` |
+| `azk.js:116-118` (ligne de correction du compte de temps) | `azk_korrektur_gesetzt` | non, dans cette source |
+| `azk.js:148-149` | `azk_korrektur_zurueckgenommen` | non, dans cette source |
+| `sonderfall.js:88-89` | `lohn_sonderfall_gesetzt` | non, dans cette source |
+
+J'avais lu `azk.js` et conclu pour **toutes** les corrections AZK. **L'attendu
+du train 24 ne porte donc pas sur « une correction AZK » en général**, mais
+sur les écrivains de `azk.js` et `sonderfall.js` — `NachweisTab.jsx` remplit
+déjà la colonne, et le `💬` qu'on verra après la pose pourrait très bien
+venir de lui. **Qui mesurera la bascule devra distinguer les codes**, pas
+seulement chercher un `💬` dans le domaine `lohn`.
+
+### Ce que les 27 domaines donnent
+
+| domaine | lignes | | domaine | lignes |
+|---|---|---|---|---|
+| **`lohn`** | **150 ⚠** | | `fuhrpark` | 146 |
+| `planung` | 222 ⚠ | | `material` | 129 |
+| `plan` | 161 ⚠ | | `antraege` | 128 |
+| `projekte` | 151 ⚠ | | `chat` | 109 |
+| `bestaetigung`, `dateien`, `durchfuehrung`, `fahrgemeinschaft`, `koordination`, `kraftstoff`, `ln`, `notifications`, `stammdaten`, `system`, `unterkunft`, `verwaltung` | 150 ⚠ | | `statistik` 73 · `dokumentation` 25 · `notation` 23 · `audit` 11 · `anschlaege` 7 · `zugaenge` 4 · `zeitbefund` 3 |
+
+**Dix-sept domaines sur vingt-sept touchent encore le plafond.** Le domaine
+`lohn` en fait partie : ses 150 lignes portent déjà **38 codes d'action
+distincts**, donc une queue dense — et les codes `azk_korrektur_gesetzt`,
+`azk_korrektur_zurueckgenommen`, `lohn_sonderfall_*` **peuvent parfaitement
+se trouver au-delà de la coupe**.
+
+> **La règle, appliquée dans le sens qui me dessert** : un échantillon prouve
+> une **existence**, jamais une **absence**. Donc « `azk_korrektur` existe et
+> porte son `grund` » est **acquis** (2 lignes vues de mes yeux) ; « les
+> quatre autres codes n'existent pas » n'est **toujours pas établi**, et ne le
+> sera pas tant que la fenêtre du domaine `lohn` touchera 150.
+
+### Un geste raté, nommé — et un domaine non mesuré
+
+`abwesenheit` : **« option absente de la feuille rouverte »**. Premier domaine
+de la liste, seul échec des 28. **Le domaine `abwesenheit` n'est donc pas
+mesuré par ce bloc**, et l'instrument sort en **code 1** à cause de lui — là
+où le bloc 5 serait sorti en 0 avec le même échec avalé. C'est le changement
+que le bloc 5 avait payé pour apprendre.
+
+### La question du bloc 5, et pourquoi mon test était VIDE
+
+Le bloc 5 avait vu « im Archiv » passer de 20 097 à 20 113. Je voulais le
+trancher en relisant le compteur **dans le même état**, au début et à la fin
+du bloc : lu **20 241 → 20 241, stable**.
+
+**Cette lecture ne vaut rien, et c'est mon test qui est en faute.**
+`VerlaufView.jsx:288` ne rejoue l'effet — donc ne relit le compteur d'archive —
+que si les **bornes de période** ou le **dépliage de l'archive** changent.
+Je n'ai changé ni l'un ni l'autre : je n'ai fait varier que le domaine.
+**Mon « même état » n'a donc rien re-interrogé ; il a relu une valeur en
+mémoire.** « Stable » ne dit rien du monde.
+
+Ce qui répond vraiment à la question, c'est la comparaison **entre blocs**,
+où la page est remontée : **20 113 → 20 241** et **21 739 → 21 867** en ~15
+minutes, soit **+128** des deux côtés. **Le journal grandit sous nous** — le
+staging est partagé — et cette croissance **suffit à expliquer** le +16 du
+bloc 5. Je n'ai pas besoin de l'hypothèse d'un double comptage, et je ne la
+retiens pas ; je ne peux pas non plus l'exclure, faute d'un test qui la vise.
+
+### Verdicts du bloc
+
+| objet | verdict |
+|---|---|
+| `azk_korrektur` (NachweisTab) porte son `grund` au Verlauf, build `BpVJWF4F` | **PASS** — 2/2, **avant** la pose |
+| `azk_korrektur_gesetzt` · `…_zurueckgenommen` · `lohn_sonderfall_*` au journal | **NON RÉPONDU** — fenêtre `lohn` au plafond |
+| La bascule du train 24 | **NOT_RUN** — et l'attendu est **re-précisé** ci-dessus |
+| Le domaine `abwesenheit` | **NOT_RUN** — geste raté, nommé |
+
+**Preuve** : `evidence/LOT-QM-TRAIN3/RELEVE-BLOC6-DOMAINES.json` — les quatre
+relevés de morceau, les 29 options, le tableau par code d'action des 27
+domaines, le journal des gestes (**dont celui qui a raté**), et les **267
+écritures arrêtées** par la garde réseau.
