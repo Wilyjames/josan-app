@@ -429,6 +429,18 @@ tranche pas : si chaque geste se compte deux fois, un écart de 27 lignes peut
 ne valoir que ~13 gestes. **Mes entrées ne départagent rien** : il lui faut un
 autre témoin que moi.
 
+> **Une convention de citation, apprise d'une correction du lot n°484.**
+> `verlauf.js` porte un nombre de lignes DIFFÉRENT sur chaque arbre de la
+> campagne : mes renvois (`:312`, `:441`) sont justes sur **ma** branche
+> `sim5-ab-train24-s2@76a9c7af9`, et tombent sur des lignes muettes chez lui,
+> qui porte en plus les +104 lignes de FILE-CLIENTE et ses propres +43.
+> Aucun de nous deux n'a tort ; le numéro seul n'a juste pas de sens entre
+> arbres — et `LIENS-LAUF-4.json` épingle précisément ce fichier **par
+> numéro de ligne**. Je nomme donc désormais le **symbole**, qui survit aux
+> trois arbres, et je ne garde un numéro que pour les fichiers que personne
+> ne réécrit en ce moment (`storage.js`, vérifié intouché). Ses numéros à lui
+> valent sur `lot-n484-paquet@1b3195d50`.
+
 **REPRODUIT PAR UN AUTRE LOT, AVEC UNE MÉTHODE QUE JE N'AVAIS PAS (25.10).**
 `LOT QM train 3` (§㉘) a refait la mesure par **empreinte du texte entier de
 chaque ligne** + heure affichée :
@@ -460,20 +472,20 @@ que des entrées **récemment archivées**. Je suis donc allé relire la source 
   peuvent pas** être dans `alt`. Je l'avais donnée à `LOT n°484` ; je la lui
   ai retirée.
 - **Ma piste de remplacement était fausse aussi, et le lot n°484 l'a tuée en
-  une mesure.** J'avais accusé `verlauf.js:559-562` (clause n°484) : l'archive
-  écrite d'abord, `for (const k of liveKuerzen) await sSet(k.key, k.rest)`
+  une mesure.** J'avais accusé la clause n°484 — la boucle
+  `for (const k of liveKuerzen) await sSet(k.key, k.rest)` : l'archive
+  écrite d'abord, cette boucle
   ensuite, donc une fenêtre où l'entrée est dans les deux magasins. **Cette
   boucle ne s'exécutait jamais.** Vérifié par moi dans la source après son
   message : `liveScheiben()` lit par préfixe ; `sGetPraefix` (`storage.js:468`)
   n'enregistre **aucune version** ; `frischGelesen` n'est que
   `versionen.has(…)` en mode équipe (`storage.js:280-283`) ; donc
-  `if (!frischGelesen(z.key)) continue` (`verlauf.js:441`) sautait chaque
+  la garde `frischGelesen(z.key)` de la boucle de drainage de `logEreignis` sautait chaque
   tranche et `liveKuerzen` restait **vide** — la ligne 562 était un no-op.
   **Deux pistes proposées, deux pistes fausses.**
 
 - **LA CAUSE, trouvée par le lot n°484 — et c'est un mécanisme, pas une
-  fenêtre.** `logEreignis` tourne dans `sSeriell(EVENTLOG_KEY, …)`
-  (`verlauf.js:312`), et `sSeriell` enveloppe le **rappel entier** dans
+  fenêtre.** `logEreignis` tourne tout entier dans `sSeriell(EVENTLOG_KEY, …)`, et `sSeriell` enveloppe le **rappel entier** dans
   `mitWiederholung`, dix tentatives (`storage.js:1537-1557`). L'intention est
   juste — il faut refaire la lecture aussi. Mais **le rappel n'est pas
   idempotent** : la collision tombe sur la **dernière** écriture,
