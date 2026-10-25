@@ -1,0 +1,35 @@
+{
+  "quand": "2026-10-25T09:33:44.261Z",
+  "pfad_apres_ouverture": "/fuhrpark",
+  "burger_present": 1,
+  "aside_present": 1,
+  "mobbar_present": 5,
+  "mobbar_anchors": [
+    "mobbar-platz",
+    "mobbar-lage",
+    "mobbar-assistent",
+    "mobbar-monat",
+    "mobbar-mehr"
+  ],
+  "body_snippet": "? Guten Morgen 👋 🎓 Tutorial FUHRPARK › ▾ Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten PLANUNG 177 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach 177 Datencenter SMART › ▾ Lage Josan-Assistent STEUERUNG › ▾ Monat & Statistik KOMMUNIKATION 1 › ▾ Mitteilungen 1 MEINE AU",
+  "menu_eintraege_avant_ouverture": 26,
+  "bouton_mehr_visible": false,
+  "menu_eintraege": [
+    "menue-eintrag-fzliste",
+    "menue-eintrag-fzzuord",
+    "menue-eintrag-fzprotokoll",
+    "menue-eintrag-fzpostfach",
+    "menue-eintrag-fzfuehrerschein",
+    "menue-eintrag-fzadac",
+    "menue-eintrag-fzwartung",
+    "menue-eintrag-fzereignis",
+    "menue-eintrag-fzfahrten",
+    "menue-eintrag-fzversicherung",
+    "menue-eintrag-fzkosten"
+  ],
+  "btn_fzzuord_present": true,
+  "nb_vehicules": 12,
+  "vehicule_libre_trouve": true,
+  "vehicule_libre_kennzeichen": "🚗 BE-FP1 A · BE-FP1 Prüfwagen",
+  "vehicule_libre_id": "8e4a0901-513f-4454-b242-e0d4b8abd35a"
+}

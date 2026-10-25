@@ -1,0 +1,37 @@
+{
+  "quand": "2026-10-25T09:40:13.244Z",
+  "vehiculeId": "8e4a0901-513f-4454-b242-e0d4b8abd35a",
+  "fuehrerschein_benoit": {
+    "nom": "Benoit Muster",
+    "ligne_trouvee": true,
+    "toast": "fuhrpark — Diese Ansicht ist für dein Profil nicht freigegeben (Fuhrpark)",
+    "ligne_apres": "Benoit Muster\tT15-SIM5-B2\tB\t—\tGÜLTIG\t—\t✎"
+  },
+  "fuehrerschein_cem": {
+    "nom": "Cem Muster",
+    "ligne_trouvee": true,
+    "toast": "✓ Führerschein gespeichert",
+    "ligne_apres": "Cem Muster\tT15-SIM5-C2\tB\t31.12.2029\tGÜLTIG\t—\t✎"
+  },
+  "nb_protokolle_avant": 12,
+  "carte_trouvee": true,
+  "chip_avant": "👤 BENOIT MUSTER",
+  "option_benoit_visible": true,
+  "toast_sofort": "✓ Führerschein gespeichert",
+  "chip_apres_sofort": "👤 BENOIT MUSTER",
+  "btn_nouvelle_periode_present": true,
+  "formulaire_periode_ouvert": true,
+  "periode_select_present": true,
+  "option_cem_visible": true,
+  "jw_knopf_texte_apres_choix": "Cem Muster\n▾",
+  "periode_von": "2026-10-28",
+  "periode_bis": "2026-10-30",
+  "nb_champs_date": 2,
+  "btn_speichern_periode_present": true,
+  "toast_periode": "Fahrzeug ist in diesem Zeitraum bereits vergeben (Benoit Muster) — Grund angeben",
+  "formulaire_periode_ferme_apres": false,
+  "btn_historie_present": true,
+  "nb_entrees_historie": 7,
+  "ligne_cem_trouvee": false,
+  "nb_protokolle_apres": 12
+}

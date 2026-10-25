@@ -1,0 +1,18 @@
+{
+  "quand": "2026-10-25T09:32:46.963Z",
+  "pfad_apres_ouverture": "/fuhrpark",
+  "burger_present": 1,
+  "aside_present": 1,
+  "mobbar_present": 5,
+  "mobbar_anchors": [
+    "mobbar-platz",
+    "mobbar-lage",
+    "mobbar-assistent",
+    "mobbar-monat",
+    "mobbar-mehr"
+  ],
+  "body_snippet": "? Guten Morgen 👋 🎓 Tutorial SMART › ▾ Lage Josan-Assistent STEUERUNG › ▾ Monat & Statistik PLANUNG 177 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach 177 Datencenter KOMMUNIKATION 1 › ▾ Mitteilungen 1 MEINE AUFGABEN › ▾ Meine Aufgaben UNTERKUNFT & FAHRTEN › ▾ Fahrgemeinschaft FUHRPARK › ▾ Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC T",
+  "menu_eintraege_avant_ouverture": 26,
+  "bouton_mehr_present": true,
+  "erreur": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-anker=\"mobbar-mehr\"]')\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"\" aria-expanded=\"false\" data-anker=\"mobbar-mehr\" aria-controls=\"side-nav\" title=\"Das ganze Menü öffnen\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    56 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+}

@@ -318,6 +318,51 @@ de `type="number"` explicite), corrigé en ciblant son placeholder
 
 Détail (par instance, par assertion) dans `ist/chapitre-10.json`.
 
+## Chapitre 11 — bilan (S053, S054, S056) — premier passage sur le module Fuhrpark
+
+Module jamais joué par ce lot avant aujourd'hui. Precondition posée en
+clair avant tout geste : aucune des 5 identités de jeu n'avait de
+Führerschein enregistré dans ce staging — la Zuordnung le refuse comme un
+permis expiré (`logic.js:794-801`) — un Führerschein d'exercice a donc été
+posé pour Benoit et Cem (FÜHRERSCHEIN-DATENBANK) avant de mesurer.
+
+- **S053-M02 (Benoit)** : **PASS_PARTIEL** — Zuordnung « sofort » confirmée
+  et persistante (chip relu identique à une relecture indépendante
+  ultérieure). N01 confirmé par comptage (12 protocoles avant, 12 après :
+  la Zuordnung seule n'écrit jamais dans `fp.protokolle`). P03 (comparer la
+  disponibilité A/B/C) NON JOUÉ — aucun écran unique identifié pour cela
+  dans cette passe.
+- **S053-M03 (Cem)** : **PASS_PARTIEL** — Periode datée créée, CORRIGÉE
+  (bis repoussé, relu) puis RETIRÉE avec motif obligatoire (`frage()`,
+  compte d'Historie confirmé en baisse après le retrait : 9 → 8).
+- **Candidat de défaut, confirmé EN DIRECT** (voir
+  `candidat_defaut_non_arbitre_s053` dans `ist/chapitre-11.json`) :
+  poser une Periode qui chevauche une affectation ouverte est refusé avec
+  « … — Grund angeben », et `zuordnungPeriodeFehler` (logic.js:376-389)
+  désactive bien ce contrôle quand un `grund` est fourni — mais le
+  formulaire « Neue Periode » à l'écran ne porte AUCUN champ pour le
+  saisir. Une fois ce refus rencontré, rien à l'écran ne permet de le
+  lever. **S053-M04** : NOT_RUN.
+- **S054-M02 (Benoit)** : **PASS_PARTIEL**, cas complet — Übernahme ET
+  Rückgabe toutes deux signées en self-service (panel MEIN FAHRZEUG,
+  `/ma/profil`, km/Zustand/cases/signature au doigt), les deux protocoles
+  relus ensuite côté Fuhrpark (deux lignes exactes, aucune widerrufen). La
+  Rückgabe libère la Zuordnung automatiquement (constaté à l'écran).
+  P03/N01/N02 (Papier-Protokoll comme support distinct) : essayé, mais un
+  défaut de script (mauvais champ fichier ciblé — un import de Wochenblatt
+  sans rapport) a empêché toute conclusion ; reporté. **S054-M03/M04** :
+  NOT_RUN.
+- **S056-M02 (Benoit)**, véhicule bien affecté au moment du geste : **BLOQUE_ENV**.
+  « ⚠ Panne melden » refusé net et confirmé deux fois : « Monat 2026-10 ist
+  geschlossen — Panne melden nicht mehr moeglich. Erst den Monatsabschluss
+  oeffnen. » — un garde-fou de fin de mois (`monatsWache`), pas un refus de
+  rôle ni un défaut d'écran. Le même garde existe, à la lecture du code
+  seulement, sur le dépôt direct du Fuhrpark (`ereignisSpeichern`) — si
+  confirmé, AUCUNE instance de S056 n'est jouable tant que ce mois reste
+  clos, quel que soit le profil. **S056-M01/M03/M04/M05** : NOT_RUN.
+
+Détail (par instance, par assertion) dans `ist/chapitre-11.json`.
+
 ## Avant la reprise : le mur rencontré, et la préparation documentaire (archive, pour mémoire)
 
 Suivant le message de d2 (« MUR CONNU, essaie TA connexion UNE fois ; si le
@@ -380,13 +425,22 @@ conformément à §0 de `CONSIGNES-SIM5.md` (« la preuve d'écran vient avant �
 
 ## Prochaine action exacte
 
-1. Chapitre 11 (`LISTE-ORDONNEE-PAR-CHAPITRE.md`), en continuant l'ordre
+1. Chapitre 12 (`LISTE-ORDONNEE-PAR-CHAPITRE.md`), en continuant l'ordre
    (pas de chapitre 6 dans mon périmètre : il saute de 5 à 7, classé à part).
    Lire d'abord son périmètre exact dans la liste ordonnée, et les
    assertions SOLL correspondantes dans `paket/02-SOLL-144-ETAPES.json`,
    avant d'écrire le moindre script.
 2. Dettes laissées en chemin, à reprendre quand utile (aucune ne bloque la
    suite du fil principal) :
+   - Chapitre 11 : S053.P03 (écran de comparaison de disponibilité A/B/C à
+     identifier) et S053-M04 ; S054, refaire le Papier-Protokoll hochladen
+     proprement (scoper le sélecteur de fichier à SA modale, jamais
+     `input[type=file]` générique sur toute la page) pour conclure
+     P03/N01/N02, et rejouer sur M03/M04 ; S056, dès que le Monatsabschluss
+     d'octobre 2026 est rouvert (hors de la main de ce lot), rejouer le
+     cycle complet (gemeldet→geschätzt→an_leitung→erledigt) et vérifier en
+     direct si `ereignisSpeichern` porte le même verrou de fin de mois que
+     `panneMelden` (actuellement seulement lu dans le code).
    - Chapitre 10 : S048 sur M02-M05 (confirmer individuellement le même
      blocage, ou le cas contraire si un jeu de données change) ; S049,
      décision individuelle sur M03/M04/M05, et relecture de la ligne Lohn
