@@ -212,6 +212,27 @@ Propriétaires du §3 : D1 (`lib`, `data`, `dateien`), D2 (`abschluss`), D3 (`do
 
 ---
 
+4. **LE REJEU NE PEUT PAS TOURNER SANS SALIR L'ARBRE, et ce n'est pas un choix :
+   c'est un défaut d'outil, mesuré.** La course accepte bien `--aus <dir>` pour sortir
+   ses preuves ailleurs (`course.mjs:49`, passé au joueur par `K2_AUS`, honoré pour les
+   `BEWEIS-BANC`, `SCHNAPPSCHUSS-BANC` et `VERGLEICH` — `banc-jourjeu.test.js:51`).
+   **Mais le tableau du jour, lui, est écrit en dur dans le dépôt** :
+
+   ```
+   banc-jourjeu.test.js:53   const TABELLEN = join(LAUF4_DIR, "RAPPORTS", "JOURS-BANC");
+   banc-jourjeu.test.js:75   const VERROU   = join(LAUF4_DIR, "RAPPORTS", "JOURS-BANC", "_coureur.json");
+   ```
+
+   `LAUF4_DIR`, pas `AUS`. Donc `--aus` fait tomber la salissure de **4 fichiers par jour
+   à 1**, jamais à 0 : aucun drapeau ne rend ce rejeu propre. Conséquence pour le pas de
+   chaîne demandé au point 1 : **la chaîne doit s'attendre à un arbre sale pendant trois
+   heures**, ou `TABELLEN` et `VERROU` doivent honorer `K2_AUS` comme leurs trois voisins.
+   Le second est une ligne et demie, dans le fichier du joueur (**K2/M4, pas le mien**).
+   Je le nomme parce que je l'ai rencontré : j'ai lancé le rejeu dans l'arbre de travail,
+   et c'est en cherchant à l'en sortir que la ligne 53 s'est vue.
+
+---
+
 ## LIGNE D'ÉTAT
 
 - **25.10, rejeu en cours** — cause trouvée et mesurée (le rejeu n'est appelé par rien ;
@@ -230,7 +251,10 @@ Propriétaires du §3 : D1 (`lib`, `data`, `dateien`), D2 (`abschluss`), D3 (`do
   registre lu sur ce mélange serait une **troisième** vérité, pire que les deux qu'on
   cherche à réconcilier : exactement le défaut que ce lot vient de nommer. Sur une
   branche qui peut être fondue pour le train 14, c'est le geste à ne pas faire.
-  Les reverter détruirait la mesure en vol.
+  Les reverter détruirait la mesure en vol. **Et les sortir de l'arbre n'est pas possible** :
+  mesuré ci-dessus (point 4), `--aus` n'enlève que 3 des 4 fichiers par jour, parce que le
+  tableau du jour est écrit en dur dans le dépôt (`banc-jourjeu.test.js:53`). Relancer la
+  course pour la déplacer coûterait l'heure déjà jouée **et laisserait l'arbre sale quand même**.
 
   Ils restent donc sur le disque, non commis, jusqu'à la fin du rejeu. **Ce sont des
   artefacts fabriqués** : ils naissent à la pose et la chaîne les refabrique (skill du
