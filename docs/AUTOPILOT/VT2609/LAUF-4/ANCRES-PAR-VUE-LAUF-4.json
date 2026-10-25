@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-24T21:24:36.754Z",
+ "erzeugtAm": "2026-10-25T01:00:17.739Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 2462,
+  "ancresDansLeCode": 2463,
   "vues": 70,
   "ancresIntrouvables": 573,
   "avecCandidate": 275,
@@ -25148,132 +25148,132 @@
    {
     "anker": "unterkunft-entscheidung.fall.angebot.fix",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 1161
+    "zeile": 1198
    },
    {
     "anker": "unterkunft-entscheidung.fall.angebot.geprueft",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 1181
+    "zeile": 1218
    },
    {
     "anker": "unterkunft-entscheidung.fall.angebot.gesamt",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 1150
+    "zeile": 1187
    },
    {
     "anker": "unterkunft-entscheidung.fall.angebot.haus",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 1111
+    "zeile": 1148
    },
    {
     "anker": "unterkunft-entscheidung.fall.angebot.kapazitaet",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 1145
+    "zeile": 1182
    },
    {
     "anker": "unterkunft-entscheidung.fall.angebot.lien",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 1140
+    "zeile": 1177
    },
    {
     "anker": "unterkunft-entscheidung.fall.angebot.lokal",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 1166
+    "zeile": 1203
    },
    {
     "anker": "unterkunft-entscheidung.fall.angebot.name",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 1128
+    "zeile": 1165
    },
    {
     "anker": "unterkunft-entscheidung.fall.angebot.preis",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 1155
+    "zeile": 1192
    },
    {
     "anker": "unterkunft-entscheidung.fall.angebot.quelle",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 1134
+    "zeile": 1171
    },
    {
     "anker": "unterkunft-entscheidung.fall.angebot.storno",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 1171
+    "zeile": 1208
    },
    {
     "anker": "unterkunft-entscheidung.fall.angebot.storno-bedingungen",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 1176
+    "zeile": 1213
    },
    {
     "anker": "unterkunft-entscheidung.fall.bekannt",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 1066
+    "zeile": 1103
    },
    {
     "anker": "unterkunft-entscheidung.fall.bekannt.uebernehmen",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 1078
+    "zeile": 1115
    },
    {
     "anker": "unterkunft-entscheidung.fall.bilanz",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 1290
+    "zeile": 1327
    },
    {
     "anker": "unterkunft-entscheidung.fall.dringlichkeit",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 943
+    "zeile": 980
    },
    {
     "anker": "unterkunft-entscheidung.fall.entfernung",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 790
+    "zeile": 827
    },
    {
     "anker": "unterkunft-entscheidung.fall.ersparnis",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 932
+    "zeile": 969
    },
    {
     "anker": "unterkunft-entscheidung.fall.fahrlast",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 842
+    "zeile": 879
    },
    {
     "anker": "unterkunft-entscheidung.fall.fahrt",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 870
+    "zeile": 907
    },
    {
     "anker": "unterkunft-entscheidung.fall.fahrt-grund",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 1189
+    "zeile": 1226
    },
    {
     "anker": "unterkunft-entscheidung.fall.fehler",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 1401
+    "zeile": 1439
    },
    {
     "anker": "unterkunft-entscheidung.fall.festgehalten",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 1207
+    "zeile": 1244
    },
    {
     "anker": "unterkunft-entscheidung.fall.festhalten",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 1364
+    "zeile": 1401
    },
    {
     "anker": "unterkunft-entscheidung.fall.grenze",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 918
+    "zeile": 955
    },
    {
     "anker": "unterkunft-entscheidung.fall.grund",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 1334
+    "zeile": 1371
    },
    {
     "anker": "unterkunft-entscheidung.fall.manuell",
@@ -25281,9 +25281,14 @@
     "zeile": 772
    },
    {
+    "anker": "unterkunft-entscheidung.fall.mehr",
+    "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+    "zeile": 823
+   },
+   {
     "anker": "unterkunft-entscheidung.fall.messen",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 833
+    "zeile": 870
    },
    {
     "anker": "unterkunft-entscheidung.fall.motiv",
@@ -25293,52 +25298,52 @@
    {
     "anker": "unterkunft-entscheidung.fall.naechte",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 859
+    "zeile": 896
    },
    {
     "anker": "unterkunft-entscheidung.fall.neubewertung",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 1241
+    "zeile": 1278
    },
    {
     "anker": "unterkunft-entscheidung.fall.neubewertung.historie",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 1254
+    "zeile": 1291
    },
    {
     "anker": "unterkunft-entscheidung.fall.neubewertung.ungeprueft",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 1264
+    "zeile": 1301
    },
    {
     "anker": "unterkunft-entscheidung.fall.rueckblick",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 1302
+    "zeile": 1339
    },
    {
     "anker": "unterkunft-entscheidung.fall.rueckblick.",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 1310
+    "zeile": 1347
    },
    {
     "anker": "unterkunft-entscheidung.fall.rueckblick.speichern",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 1326
+    "zeile": 1363
    },
    {
     "anker": "unterkunft-entscheidung.fall.schritt",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 1273
+    "zeile": 1310
    },
    {
     "anker": "unterkunft-entscheidung.fall.schritt.weiter",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 1369
+    "zeile": 1406
    },
    {
     "anker": "unterkunft-entscheidung.fall.schritt.zurueck",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 1375
+    "zeile": 1412
    },
    {
     "anker": "unterkunft-entscheidung.fall.stand",
@@ -25348,52 +25353,52 @@
    {
     "anker": "unterkunft-entscheidung.fall.start-unterkunft",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 826
+    "zeile": 863
    },
    {
     "anker": "unterkunft-entscheidung.fall.suche",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 960
+    "zeile": 997
    },
    {
     "anker": "unterkunft-entscheidung.fall.suche.",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 974
+    "zeile": 1011
    },
    {
     "anker": "unterkunft-entscheidung.fall.suche.fiche",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 987
+    "zeile": 1024
    },
    {
     "anker": "unterkunft-entscheidung.fall.tankgeld",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 883
+    "zeile": 920
    },
    {
     "anker": "unterkunft-entscheidung.fall.unterkunft",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 906
+    "zeile": 943
    },
    {
     "anker": "unterkunft-entscheidung.fall.verbund",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 819
+    "zeile": 856
    },
    {
     "anker": "unterkunft-entscheidung.fall.wahl.",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 1355
+    "zeile": 1392
    },
    {
     "anker": "unterkunft-entscheidung.fall.zuordnen",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 1383
+    "zeile": 1420
    },
    {
     "anker": "unterkunft-entscheidung.fall.zuruecknehmen",
     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "zeile": 1391
+    "zeile": 1428
    },
    {
     "anker": "unterkunft-entscheidung.filter.",
@@ -28816,7 +28821,7 @@
     "gestes": [
      "2026-11-27|mitarbeiter|funktion|mitarbeiter-unterkunft#v3"
     ],
-    "ancresDeLaVue": 147
+    "ancresDeLaVue": 148
    }
   },
   "einsatzleiter-uk-vertraege": {
@@ -28827,7 +28832,7 @@
      "2026-12-11|unterkunft|zahlung|U03-2026-12#woche3",
      "2026-12-12|unterkunft|zahlung|U01-2026-12#woche3"
     ],
-    "ancresDeLaVue": 147,
+    "ancresDeLaVue": 148,
     "candidates": [
      {
       "anker": "unterkunft.seg-vertraege",
@@ -31702,7 +31707,7 @@
      "2026-12-07|unterkunft|erfahrung-dunkel|unterkunft#v3",
      "2026-12-07|unterkunft|erfahrung-140|unterkunft#v3"
     ],
-    "ancresDeLaVue": 147,
+    "ancresDeLaVue": 148,
     "candidates": [
      {
       "anker": "unterkunft-entscheidung",
@@ -31727,22 +31732,22 @@
      {
       "anker": "unterkunft-entscheidung.fall.angebot.fix",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1161
+      "zeile": 1198
      },
      {
       "anker": "unterkunft-entscheidung.fall.angebot.geprueft",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1181
+      "zeile": 1218
      },
      {
       "anker": "unterkunft-entscheidung.fall.angebot.gesamt",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1150
+      "zeile": 1187
      },
      {
       "anker": "unterkunft-entscheidung.fall.angebot.haus",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1111
+      "zeile": 1148
      }
     ]
    }
@@ -40206,7 +40211,7 @@
      "2026-11-28|gf|veraltet|unterkunftRepository.aendern#kontrolle",
      "2026-11-28|gf|veraltet|unterkunftRepository.aendern#kontrolle"
     ],
-    "ancresDeLaVue": 147,
+    "ancresDeLaVue": 148,
     "candidates": [
      {
       "anker": "unterkunft.haeuser.aendern.speichern",
@@ -40241,12 +40246,12 @@
      {
       "anker": "unterkunft-entscheidung.fall.angebot.fix",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1161
+      "zeile": 1198
      },
      {
       "anker": "unterkunft-entscheidung.fall.angebot.geprueft",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1181
+      "zeile": 1218
      }
     ]
    }
@@ -40259,7 +40264,7 @@
      "2026-11-28|gf|veraltet|unterkunftRepository.anlegen#kontrolle",
      "2026-11-28|gf|veraltet|unterkunftRepository.anlegen#kontrolle"
     ],
-    "ancresDeLaVue": 147,
+    "ancresDeLaVue": 148,
     "candidates": [
      {
       "anker": "unterkunft-entscheidung.kandidat-neu.anlegen",
@@ -40299,7 +40304,7 @@
      {
       "anker": "unterkunft-entscheidung.fall.angebot.fix",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1161
+      "zeile": 1198
      }
     ]
    }
@@ -40312,7 +40317,7 @@
      "2026-11-28|gf|veraltet|unterkunftRepository.freigeben#kontrolle",
      "2026-11-28|gf|veraltet|unterkunftRepository.freigeben#kontrolle"
     ],
-    "ancresDeLaVue": 147,
+    "ancresDeLaVue": 148,
     "candidates": [
      {
       "anker": "unterkunft-entscheidung",
@@ -40337,22 +40342,22 @@
      {
       "anker": "unterkunft-entscheidung.fall.angebot.fix",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1161
+      "zeile": 1198
      },
      {
       "anker": "unterkunft-entscheidung.fall.angebot.geprueft",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1181
+      "zeile": 1218
      },
      {
       "anker": "unterkunft-entscheidung.fall.angebot.gesamt",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1150
+      "zeile": 1187
      },
      {
       "anker": "unterkunft-entscheidung.fall.angebot.haus",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1111
+      "zeile": 1148
      }
     ]
    }
@@ -40365,17 +40370,17 @@
      "2026-11-28|qm|falscher-akteur|unterkunftRepository.belegungWiederOeffnen#kontrolle",
      "2026-11-28|gf|veraltet|unterkunftRepository.belegungWiederOeffnen#kontrolle"
     ],
-    "ancresDeLaVue": 147,
+    "ancresDeLaVue": 148,
     "candidates": [
      {
       "anker": "unterkunft-entscheidung.fall.schritt.zurueck",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1375
+      "zeile": 1412
      },
      {
       "anker": "unterkunft-entscheidung.fall.zuruecknehmen",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1391
+      "zeile": 1428
      },
      {
       "anker": "unterkunft-entscheidung",
@@ -40400,12 +40405,12 @@
      {
       "anker": "unterkunft-entscheidung.fall.angebot.fix",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1161
+      "zeile": 1198
      },
      {
       "anker": "unterkunft-entscheidung.fall.angebot.geprueft",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1181
+      "zeile": 1218
      }
     ]
    }
@@ -40418,7 +40423,7 @@
      "2026-11-28|gf|veraltet|unterkunftRepository.belegungAendern#kontrolle",
      "2026-11-28|gf|veraltet|unterkunftRepository.belegungAendern#kontrolle"
     ],
-    "ancresDeLaVue": 147,
+    "ancresDeLaVue": 148,
     "candidates": [
      {
       "anker": "unterkunft-entscheidung",
@@ -40443,22 +40448,22 @@
      {
       "anker": "unterkunft-entscheidung.fall.angebot.fix",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1161
+      "zeile": 1198
      },
      {
       "anker": "unterkunft-entscheidung.fall.angebot.geprueft",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1181
+      "zeile": 1218
      },
      {
       "anker": "unterkunft-entscheidung.fall.angebot.gesamt",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1150
+      "zeile": 1187
      },
      {
       "anker": "unterkunft-entscheidung.fall.angebot.haus",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1111
+      "zeile": 1148
      }
     ]
    }
@@ -40471,7 +40476,7 @@
      "2026-11-28|gf|veraltet|unterkunftRepository.belegen#kontrolle",
      "2026-11-28|gf|veraltet|unterkunftRepository.belegen#kontrolle"
     ],
-    "ancresDeLaVue": 147,
+    "ancresDeLaVue": 148,
     "candidates": [
      {
       "anker": "unterkunft.haeuser.karte.einquartieren",
@@ -40501,17 +40506,17 @@
      {
       "anker": "unterkunft-entscheidung.fall.angebot.fix",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1161
+      "zeile": 1198
      },
      {
       "anker": "unterkunft-entscheidung.fall.angebot.geprueft",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1181
+      "zeile": 1218
      },
      {
       "anker": "unterkunft-entscheidung.fall.angebot.gesamt",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1150
+      "zeile": 1187
      }
     ]
    }
@@ -40524,7 +40529,7 @@
      "2026-11-30|qm|falscher-akteur|unterkunftZahlungRepository.loeschen#kontrolle",
      "2026-11-30|gf|veraltet|unterkunftZahlungRepository.loeschen#kontrolle"
     ],
-    "ancresDeLaVue": 147,
+    "ancresDeLaVue": 148,
     "candidates": [
      {
       "anker": "unterkunft.haeuser.karte.loeschen",
@@ -40554,17 +40559,17 @@
      {
       "anker": "unterkunft-entscheidung.fall.angebot.fix",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1161
+      "zeile": 1198
      },
      {
       "anker": "unterkunft-entscheidung.fall.angebot.geprueft",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1181
+      "zeile": 1218
      },
      {
       "anker": "unterkunft-entscheidung.fall.angebot.gesamt",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1150
+      "zeile": 1187
      }
     ]
    }
@@ -40577,7 +40582,7 @@
      "2026-11-28|qm|falscher-akteur|unterkunftRepository.loeschen#kontrolle",
      "2026-11-28|gf|veraltet|unterkunftRepository.loeschen#kontrolle"
     ],
-    "ancresDeLaVue": 147,
+    "ancresDeLaVue": 148,
     "candidates": [
      {
       "anker": "unterkunft.haeuser.karte.loeschen",
@@ -40607,17 +40612,17 @@
      {
       "anker": "unterkunft-entscheidung.fall.angebot.fix",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1161
+      "zeile": 1198
      },
      {
       "anker": "unterkunft-entscheidung.fall.angebot.geprueft",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1181
+      "zeile": 1218
      },
      {
       "anker": "unterkunft-entscheidung.fall.angebot.gesamt",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1150
+      "zeile": 1187
      }
     ]
    }
@@ -40648,7 +40653,7 @@
      "2026-11-30|gf|veraltet|unterkunftRegelnRepository.setzen#kontrolle",
      "2026-11-30|gf|veraltet|unterkunftRegelnRepository.setzen#kontrolle"
     ],
-    "ancresDeLaVue": 147,
+    "ancresDeLaVue": 148,
     "candidates": [
      {
       "anker": "unterkunft-entscheidung.regel-fehlt",
@@ -40688,7 +40693,7 @@
      {
       "anker": "unterkunft-entscheidung.fall.angebot.fix",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1161
+      "zeile": 1198
      }
     ]
    }
@@ -40701,7 +40706,7 @@
      "2026-11-30|gf|veraltet|unterkunftVertragRepository.anlegen#kontrolle",
      "2026-11-30|gf|veraltet|unterkunftVertragRepository.anlegen#kontrolle"
     ],
-    "ancresDeLaVue": 147,
+    "ancresDeLaVue": 148,
     "candidates": [
      {
       "anker": "unterkunft-entscheidung.kandidat-neu.anlegen",
@@ -40754,7 +40759,7 @@
      "2026-11-30|qm|falscher-akteur|unterkunftVertragRepository.beenden#kontrolle",
      "2026-11-30|gf|veraltet|unterkunftVertragRepository.beenden#kontrolle"
     ],
-    "ancresDeLaVue": 147,
+    "ancresDeLaVue": 148,
     "candidates": [
      {
       "anker": "unterkunft-zuordnung-beenden",
@@ -40789,12 +40794,12 @@
      {
       "anker": "unterkunft-entscheidung.fall.angebot.fix",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1161
+      "zeile": 1198
      },
      {
       "anker": "unterkunft-entscheidung.fall.angebot.geprueft",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1181
+      "zeile": 1218
      }
     ]
    }
@@ -40807,7 +40812,7 @@
      "2026-11-30|qm|falscher-akteur|unterkunftVertragRepository.wiederOeffnen#kontrolle",
      "2026-11-30|gf|veraltet|unterkunftVertragRepository.wiederOeffnen#kontrolle"
     ],
-    "ancresDeLaVue": 147,
+    "ancresDeLaVue": 148,
     "candidates": [
      {
       "anker": "unterkunft-zuordnung-wieder-oeffnen",
@@ -40847,7 +40852,7 @@
      {
       "anker": "unterkunft-entscheidung.fall.angebot.fix",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1161
+      "zeile": 1198
      }
     ]
    }
@@ -40860,7 +40865,7 @@
      "2026-11-28|gf|veraltet|unterkunftRepository.zahlungErfassen#kontrolle",
      "2026-11-28|gf|veraltet|unterkunftRepository.zahlungErfassen#kontrolle"
     ],
-    "ancresDeLaVue": 147,
+    "ancresDeLaVue": 148,
     "candidates": [
      {
       "anker": "unterkunft.haeuser.karte.zahlung",
@@ -40895,12 +40900,12 @@
      {
       "anker": "unterkunft-entscheidung.fall.angebot.fix",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1161
+      "zeile": 1198
      },
      {
       "anker": "unterkunft-entscheidung.fall.angebot.geprueft",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1181
+      "zeile": 1218
      }
     ]
    }
@@ -40913,7 +40918,7 @@
      "2026-11-30|qm|falscher-akteur|unterkunftZahlungRepository.korrigieren#kontrolle",
      "2026-11-30|gf|veraltet|unterkunftZahlungRepository.korrigieren#kontrolle"
     ],
-    "ancresDeLaVue": 147,
+    "ancresDeLaVue": 148,
     "candidates": [
      {
       "anker": "unterkunft.haeuser.karte.zahlung",
@@ -40948,12 +40953,12 @@
      {
       "anker": "unterkunft-entscheidung.fall.angebot.fix",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1161
+      "zeile": 1198
      },
      {
       "anker": "unterkunft-entscheidung.fall.angebot.geprueft",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1181
+      "zeile": 1218
      }
     ]
    }
@@ -40966,7 +40971,7 @@
      "2026-11-29|qm|falscher-akteur|unterkunftRepository.zahlungLoeschen#kontrolle",
      "2026-11-29|gf|veraltet|unterkunftRepository.zahlungLoeschen#kontrolle"
     ],
-    "ancresDeLaVue": 147,
+    "ancresDeLaVue": 148,
     "candidates": [
      {
       "anker": "unterkunft.haeuser.karte.loeschen",
@@ -41006,7 +41011,7 @@
      {
       "anker": "unterkunft-entscheidung.fall.angebot.fix",
       "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-      "zeile": 1161
+      "zeile": 1198
      }
     ]
    }
@@ -41017,7 +41022,7 @@
      "2026-12-07|unterkunft|t9-8-auszug|M14#v3",
      "2026-12-08|unterkunft|zahlung|U03#v3"
     ],
-    "ancresDeLaVue": 147
+    "ancresDeLaVue": 148
    },
    "unterkunft-uebersicht": {
     "gestes": [
@@ -41035,7 +41040,7 @@
     "gestes": [
      "2026-12-08|unterkunft|leerstand|U01#v3"
     ],
-    "ancresDeLaVue": 147
+    "ancresDeLaVue": 148
    },
    "unterkunft-uebersicht": {
     "gestes": [
