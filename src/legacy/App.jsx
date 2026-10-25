@@ -8798,7 +8798,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // MEME REGLE DE L'AUTRE COTE. Une Baustelle qui demenage perime TOUS les
     // trajets qui y menent — et il y en a un par salarie, pas un seul.
     {
-      distanzRepository.adresseGeaendert({alt,neu:v},"stammdaten")
+      distanzRepository.adresseGeaendert({alt,neu:v},akteurPerson(verlaufAkteur())||null)
         .then(n2=>{if(n2)toast(`${n2} ${tt("Strecken verworfen — Adresse geändert")}`,"warn");})
         .catch(e=>console.warn("[distanz] invalidierung",e));
     }};
@@ -18573,7 +18573,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
     // se redemande (`fehlendeStrecken` la remet dans la file) ; une case
     // fausse, non.
     if(f==="name"&&mitarbeiterUmbenennen){const um=mitarbeiterUmbenennen(id,alt,wert);if(um&&um.geteilt)toast(tt("Name geändert. Bestätigungen und Zeitbefund folgen NICHT: der Name wird von mehreren Personen getragen — bitte die Koordination."),"warn");else if(um&&!um.nichts)toast(`${tt("Name geändert — Planung und Einträge wurden mitgeführt")} (${um.zahlen.plan+um.zahlen.antraege+um.zahlen.conf+um.zahlen.wa+um.zahlen.durchfuehrung})`);}if(f==="start"){
-      distanzRepository.adresseGeaendert({alt,neu:wert},"stammdaten")
+      distanzRepository.adresseGeaendert({alt,neu:wert},akteurPerson(verlaufAkteur())||null)
         .then(n2=>{if(n2)toast(`${n2} ${tt("Strecken verworfen — Adresse geändert")}`,"warn");})
         .catch(e=>console.warn("[distanz] invalidierung",e));
     }
