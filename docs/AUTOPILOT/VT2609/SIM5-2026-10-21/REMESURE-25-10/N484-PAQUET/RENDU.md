@@ -438,3 +438,73 @@ Trois leviers, par coût croissant, **aucun appliqué** :
 Le levier 2 me paraît juste et bon marché, mais il est **dans le chemin que S2
 a ouvert et que Wilfrid n'a attribué à personne**. Je le signale, je ne le pose
 pas.
+
+---
+
+## 14. Décision rapportée sur le levier (2) — et deux trous que ma mesure y voit
+
+**Statut de cette section : information rapportée, pas une attribution.** S2 me
+transmet que Wilfrid a tranché pour le **levier (2) seul** — rendre l'archivage
+idempotent, en filtrant `dazu` sur les `id` déjà présents dans la tranche
+relue ; les leviers (1) et (3) ne sont **pas** autorisés, et les comptes passés
+restent gonflés, assumé. **Je n'ai pas vu cette décision moi-même** : elle
+m'arrive par un pair. S2 écrit lui-même que l'affectation du porteur revient à
+la coordination, et qu'il l'a prévenue que je travaille sur ce fichier.
+
+**Je n'ai donc rien implémenté.** J'ai écrit que ce remède touche le lecteur et
+l'idempotence, pas l'éviction, et qu'il est hors de mon périmètre ; le reprendre
+sur un message de pair serait précisément le glissement par la bande que S2
+signale, et deux correcteurs sur `verlauf.js` est la faute que cette campagne a
+déjà payée. Si la coordination me l'affecte, je le ferai — ce sera son choix.
+
+Ce que j'ai fait à la place, parce que c'est de la mesure et que mon banc était
+déjà en main : **vérifier que le levier retenu ferme bien ce que j'ai mesuré.**
+Il ferme le principal, et il laisse deux trous.
+
+### a) Le levier ferme bien la duplication des entrées — vérifié par construction
+
+Au rejeu, `gelesen.get(k)` porte déjà les cinquante entrées du tour précédent ;
+filtrer `dazu` sur leurs `id` rend l'ajout vide. Les 500 lignes pour 50 entrées
+distinctes disparaissent. Il ferme aussi le **second site** que mon propre
+correctif a ouvert (`liveKuerzen`), de même forme — c'est la contrepartie que
+j'avais signalée contre moi, et le levier (2) la couvre.
+
+### b) **Trou n°1 — le COMPTEUR d'archive dérive, et le filtre par `id` ne le voit pas**
+
+`sSet(EVENTLOG_ARCHIV_STAND_KEY, …)` est écrit **avant** l'écriture qui
+collisionne. Il avance donc de `ueberlauf.length` **à chaque reprise**, que des
+entrées soient ajoutées ou non.
+
+> **Mesuré : compteur d'archive à 500 là où la vérité est 50.** Dix fois
+> cinquante, pour un paquet de cinquante réellement archivé.
+
+**L'idempotence du CONTENU ne donne pas l'idempotence du COMPTEUR.** Un levier
+(2) écrit tel qu'il est formulé laisse ce compteur faux — et c'est lui qui porte
+le seuil d'alerte.
+
+### c) **Trou n°2 — la marque de franchissement a un `id` NEUF à chaque passage**
+
+L'entrée `verlauf_archiv_grenze_ueberschritten` est fabriquée avec un `rid()`
+frais à chaque exécution du rappel. **Aucun filtre par `id` ne peut la
+retenir** : son `id` est différent à chaque reprise.
+
+Aujourd'hui elle ne se duplique pas — et c'est un **accident heureux**, pas une
+garde : mesuré, la dérive du compteur (b) porte `standVorher` à 4 481, donc
+au-dessus de `ARCHIV_MAX`, et la condition `standVorher <= ARCHIV_MAX` est
+fausse dès la première reprise.
+
+> **Conséquence pour qui portera le levier : réparer le compteur sans traiter la
+> marque la ferait repartir à chaque reprise, avec un `id` neuf à chaque fois —
+> dix marques pour un franchissement.** Les deux moitiés se tiennent ; les
+> séparer échange un défaut contre un autre.
+
+### d) Ce que je recommande à qui le portera
+
+Traiter les trois ensemble, dans le même correctif : filtrer `dazu` par `id`,
+**calculer le compteur depuis la tranche relue plutôt que l'incrémenter**, et
+**sortir la marque du rappel rejoué** (ou la rendre déterministe sur le
+franchissement plutôt que sur le passage). Un levier (2) partiel est testable :
+les clauses ② et ④ de `sim5-n484-paquet-02` le disent en deux nombres.
+
+**Banc** : `src/__tests__/sim5-n484-paquet-02-die-doppelte-zeile.test.js`,
+4 cas, 4 verts. Il mesure l'état **actuel** ; il ne porte aucun correctif.

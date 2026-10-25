@@ -166,12 +166,16 @@ describe("SIM5 · n°484-PAQUET ② — la ligne qui paraît deux fois (écart S
     const desDeuxCotes = vive.filter((x) => idsArchive.has(x.id));
 
     const distinctsArchive = new Set(archive.map((x) => x.id)).size;
+    // LE COMPTEUR D'ARCHIVE, qui est écrit AVANT l'écriture qui collisionne :
+    // il avance donc à chaque reprise, que des entrées soient ajoutées ou non.
+    const standArchive = JSON.parse(daten.get(ARCHIV_STAND).value).anzahl;
     console.log("[DOPPEL ②] écriture vive refusée (" + leve + ") — archive "
       + archive.length + " lignes pour " + distinctsArchive + " `id` distincts"
       + " ; fenêtre vive " + vive.length
       + " ; DES DEUX CÔTÉS : " + desDeuxCotes.length + " entrées"
       + " ; version de la tranche d'archive "
-      + daten.get(ARCHIV_TAG + tag + "__09").version);
+      + daten.get(ARCHIV_TAG + tag + "__09").version
+      + " ; COMPTEUR d'archive " + standArchive + " (la vérité serait 50)");
 
     // ============================================================
     //  CE QUE LA MESURE DIT, ET IL VA PLUS LOIN QUE CE QUE JE CHERCHAIS.
@@ -205,6 +209,18 @@ describe("SIM5 · n°484-PAQUET ② — la ligne qui paraît deux fois (écart S
     // l'archive pour en retirer ce qu'elle porte déjà.
     expect(desDeuxCotes.length, "les entrées du paquet sont dans les DEUX magasins")
       .toBe(50);
+
+    // ============================================================
+    //  ET LE COMPTEUR DÉRIVE AUSSI — un second effet du même rejeu, que le
+    //  levier « filtrer `dazu` sur les `id` déjà présents » NE FERME PAS.
+    //  `sSet(EVENTLOG_ARCHIV_STAND_KEY, …)` est écrit AVANT l'écriture qui
+    //  collisionne : il avance donc de `ueberlauf.length` à CHAQUE reprise,
+    //  même si le filtre empêche toute entrée d'être ajoutée. Qui portera le
+    //  levier doit le savoir : l'idempotence du CONTENU ne donne pas
+    //  l'idempotence du COMPTEUR.
+    // ============================================================
+    expect(standArchive, "le compteur d'archive a dérivé, dix fois cinquante")
+      .toBe(50 * 10);
   });
 
   // ============================================================
@@ -254,5 +270,63 @@ describe("SIM5 · n°484-PAQUET ② — la ligne qui paraît deux fois (écart S
     // était fermée quand il a mesuré.
     expect(versionApres, "la tranche vive est maintenant raccourcie")
       .toBeGreaterThan(versionAvant);
+  });
+});
+
+// ============================================================
+//  ④ UNE INTERACTION QUE LE LEVIER RETENU DOIT PRENDRE EN COMPTE.
+//
+//  Le franchissement du seuil d'alerte (`ARCHIV_MAX`) ajoute sa propre entrée
+//  à la dernière tranche touchée — avec un `rid()` NEUF à chaque passage.
+//  Un filtre « ne pas ré-ajouter les `id` déjà présents » ne la retiendrait
+//  donc PAS : son `id` est neuf à chaque reprise.
+//
+//  Aujourd'hui elle ne se duplique pas, et c'est un accident heureux : la
+//  dérive du compteur (clause ②) fait que `standVorher` est déjà AU-DESSUS du
+//  seuil au deuxième tour, donc la condition `standVorher <= ARCHIV_MAX` est
+//  fausse et la marque ne repart pas.
+//
+//  CONSÉQUENCE POUR QUI PORTERA LE LEVIER : réparer le COMPTEUR sans traiter
+//  la MARQUE la ferait repartir à chaque reprise, avec un `id` neuf à chaque
+//  fois — donc dix marques pour un franchissement. Les deux moitiés se
+//  tiennent ; les séparer échange un défaut contre un autre.
+// ============================================================
+describe("SIM5 · n°484-PAQUET ② — l'interaction compteur ↔ marque de seuil", () => {
+  it("④ la marque de franchissement porte un `id` NEUF — aucun filtre par `id` ne la retient", async () => {
+    const tag = heute();
+    const vieilles = [];
+    for (let i = 0; i < 500; i++) vieilles.push(eintrag(i, tag + "T09:00:00.000Z"));
+    serveur(LIVE, vieilles);
+    serveur(LIVE_STAND, { anzahl: 500, stand: tag });
+    serveur(ARCHIV_TAG + tag + "__09", []);
+    // Juste sous le seuil d'alerte : le paquet de cinquante le franchit.
+    serveur(ARCHIV_STAND, { anzahl: 3980, stand: tag });
+
+    const { logEreignis } = await neueSeite();
+    refuse.add(LIVE);
+    try {
+      await logEreignis({ aktion: "azk_korrektur_gesetzt", domaene: "lohn",
+        akteur: "Anna Weber", ref: "MA-1" });
+    } catch { /* la collision est le sujet */ }
+
+    const archive = JSON.parse(daten.get(ARCHIV_TAG + tag + "__09").value);
+    const marques = archive.filter((e) => e.aktion === "verlauf_archiv_grenze_ueberschritten");
+    const idsMarques = new Set(marques.map((m) => m.id)).size;
+    const stand = JSON.parse(daten.get(ARCHIV_STAND).value).anzahl;
+
+    console.log("[DOPPEL ④] " + marques.length + " marque(s) de franchissement pour "
+      + idsMarques + " `id` distinct(s) ; compteur d'archive " + stand
+      + " — la marque ne repart pas SEULEMENT parce que le compteur a dérivé"
+      + " au-dessus du seuil dès la première reprise");
+
+    // AUJOURD'HUI : une seule marque, et c'est la dérive du compteur qui l'a
+    // empêchée de repartir — pas une garde d'idempotence.
+    expect(marques.length, "une seule marque aujourd'hui").toBe(1);
+    // ET CHAQUE MARQUE A UN `id` NEUF : si le compteur était réparé sans
+    // traiter la marque, dix reprises donneraient dix marques, toutes
+    // d'`id` différents, qu'aucun filtre par `id` n'arrêterait.
+    expect(idsMarques, "son `id` est propre à ce passage").toBe(marques.length);
+    expect(stand, "et le compteur a bien dérivé au-dessus du seuil")
+      .toBeGreaterThan(4000);
   });
 });
