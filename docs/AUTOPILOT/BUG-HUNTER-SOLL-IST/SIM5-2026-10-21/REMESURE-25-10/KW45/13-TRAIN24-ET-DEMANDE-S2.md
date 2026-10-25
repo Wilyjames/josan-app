@@ -74,7 +74,34 @@ mesurée**, ce qui est un rendu, pas un échec.
   et **même un refus qui n'écrit rien met ~125 s**. Qui attend 1,5 s ou 4 s
   lit « rien ne part », et c'est faux — c'est la leçon de mon temps ④.
 
-## 4. Périmètre
+## 4. La fenêtre de bascule, corroborée par une horloge étrangère
+
+S2 a confronté ses **onze** relevés à ma fenêtre ]12:05:30 Z ; 12:08:03 Z] :
+son plus ancien horodatage est **12:27:45 Z**, son plus récent **13:10:16 Z**.
+**Toute sa campagne tient donc après la fin de la bascule** — aucune de ses
+passes n'a pu la traverser, ce que sa propre garde « homogène » affirmait
+sans pouvoir en dire la raison.
+
+Cela vaut dans les deux sens, et c'est pourquoi je le consigne :
+
+- pour **lui**, ma fenêtre explique *pourquoi* sa garde ne pouvait pas dire
+  autre chose — un auto-contrôle confirmé par une horloge qui n'est pas la
+  sienne ;
+- pour **moi**, ses onze horodatages, pris sur un autre compte et un autre
+  module, **n'ont jamais vu `index-BpVJWF4F.js`**. Cela recoupe par l'extérieur
+  que la bascule est bien tombée avant 12:27 Z, et donc **après** la fin de
+  mes propres bancs (12:05:30 Z). Les deux relevés se tiennent.
+
+La fenêtre de bascule du 25.10 peut donc être reprise comme **établie par deux
+lignes indépendantes** : ]12:05:30 Z ; 12:08:03 Z], bornée au-dessus par le
+premier relevé de S2 à 12:27:45 Z.
+
+*(S2 signale par ailleurs avoir corrigé de son côté, auprès de `LOT QM
+train 3`, une fenêtre de connexion `p-rolle-qm` décalée d'une heure — des
+heures Z étiquetées comme locales. Noté ici parce que la correction touche un
+relevé partagé ; elle est à lui, pas à moi, et je n'y ai pas touché.)*
+
+## 5. Périmètre
 
 Aucun compte ouvert hors du mien (`p-rolle-verwaltung`). Aucune ligne de
 `DEMANDES-MA.jsonl` écrite ni modifiée. Rien créé, rien supprimé. La passe
