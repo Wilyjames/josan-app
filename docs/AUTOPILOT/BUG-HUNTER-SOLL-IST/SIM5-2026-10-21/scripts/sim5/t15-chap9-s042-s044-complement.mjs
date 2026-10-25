@@ -46,7 +46,11 @@ async function telefonischErfassen(page, { nom, typ, von, bis, notiz }) {
   const o = {};
   await navigieren(page, "/antr");
   const sec = page.locator('[data-anker="verwaltung-abwesenheit-telefonisch"]');
-  o.section_presente = await sec.count().then((n) => n > 0);
+  // Attente PATIENTE (poll jusqu'à 25 s) — le complément précédent a conclu
+  // trop vite sur un `count()` immédiat pendant que l'écran affichait encore
+  // « Profil wird geladen … », pas un refus de l'app.
+  const attente = await wiederholtPruefen(async () => ({ ok: (await sec.count()) > 0 }), { timeoutMs: 25000, taktMs: 800 });
+  o.section_presente = !!attente.ok;
   if (!o.section_presente) { o.page_texte = (await page.locator("body").innerText().catch(() => "")).replace(/\s+/g, " ").slice(0, 400); return o; }
   await sec.first().waitFor({ state: "attached", timeout: 20000 });
   const bouton = sec.getByRole("button", { name: /Abwesenheit erfassen/ });
@@ -77,25 +81,32 @@ async function main() {
   const browser = await chromium.launch(executablePath ? { headless: true, executablePath } : { headless: true, channel: "chrome" });
   const resultat = { quand: new Date().toISOString() };
 
-  // (a) Clore la prévisualisation AU puis décider — S042-M01 (Alice, krank, 2026-12-01)
+  // (a) Rouvrir l'AU (le verrou `seenAU` est un état React local, remis à
+  // zéro à chaque chargement de page — confirmé par le complément n°1 :
+  // verrou TOUJOURS actif dans une session neuve malgré l'ouverture faite
+  // dans la session précédente) PUIS fermer sa prévisualisation AVANT de
+  // décider — S042-M01 (Alice, krank, 2026-12-01).
   {
     const o = {};
     const c = await ouvrirCompte(browser, "p-rolle-chefin", { pfad: "/antr" });
     try {
       await navigieren(c.page, "/antr");
       await c.page.locator('[data-anker="antr"]').first().waitFor({ state: "attached", timeout: 20000 });
-      const previsu = c.page.locator(".datei-vorschau-bg");
-      o.previsu_ouverte_au_depart = await previsu.count().then((n) => n > 0);
-      if (o.previsu_ouverte_au_depart) {
-        await c.page.keyboard.press("Escape");
-        await c.page.waitForTimeout(400);
-        o.previsu_fermee_apres_echap = await previsu.count().then((n) => n === 0);
-      }
       const ligne = trouverLigneSure(c.page, { nom: "Alice Muster", typ: "krank", von: "2026-12-01" });
       o.ligne_trouvee = await ligne.count().then((n) => n > 0);
       if (o.ligne_trouvee) {
         const btn = ligne.getByRole("button", { name: /^Bestätigen$/ });
         o.verrou_avant = await btn.isDisabled().catch((e) => "ERR:" + e.message);
+        await ligne.locator("button.linkbtn", { hasText: "AU-Bescheinigung herunterladen" }).click();
+        await c.page.waitForTimeout(500);
+        const previsu = c.page.locator(".datei-vorschau-bg");
+        o.previsu_ouverte_apres_clic = await previsu.count().then((n) => n > 0);
+        if (o.previsu_ouverte_apres_clic) {
+          await c.page.locator('.datei-vorschau button.m-x[aria-label="Schließen"]').click().catch(() => c.page.keyboard.press("Escape"));
+          await c.page.waitForTimeout(400);
+          o.previsu_fermee = await previsu.count().then((n) => n === 0);
+        }
+        o.verrou_apres_ouverture_et_fermeture = await btn.isDisabled().catch((e) => "ERR:" + e.message);
         await btn.click();
         await c.page.waitForTimeout(1200);
         o.toast = await toastDe(c.page);
