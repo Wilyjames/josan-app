@@ -369,3 +369,30 @@ cela se vérifie sans rejouer.
   la plaque) ou **M4** (la fiche passe `fahrzeugId`).
   **Fausse réparation nommée :** fabriquer un interdit depuis une plaque non résolue refuserait du
   carburant sur un doute — ce que le commentaire de `tuevSperreVon` refuse explicitement.
+
+## 25.10, D1 ④ — `writeWeekZusammengefuehrt` AUDIT : une trace conditionnelle n'est pas une trace absente
+
+`src/__tests__/lauf4/gs0-d1-une-trace-conditionnelle-nest-pas-une-trace-absente.test.js` (4/4).
+**Aucune ligne de produit modifiée.**
+
+Le corps de la porte PORTE bien son `logEreignis({ aktion: "plan_zusammengefuehrt" })`
+(`planung.js:946`) — d'où la colonne CODE verte. Mais la trace est **sous condition**, et la maison
+écrit laquelle juste au-dessus : « LA TRACE, seulement quand il s'est VRAIMENT passé quelque chose
+entre deux personnes : une semaine enregistrée sans que le serveur ait bougé ne raconte rien (le
+journal se remplirait toutes les 400 ms de frappe). » Le banc joue UN acteur : rien ne bouge, rien
+à tracer. Joué dans les deux sens : une sauvegarde seule écrit la semaine et ne trace rien ; une
+**vraie fusion à deux** (ma base, le serveur qui a bougé) écrit la ligne. La porte sait tracer ; ce
+qu'elle refuse, c'est de tracer un non-événement.
+
+Le manque est dans le contrôle, et il a déjà son frère : NOTIFICATION sait rendre « rien
+d'éprouvé » quand les avis déclarés d'une porte sont tous **conditionnels** ; **AUDIT n'a aucune
+branche équivalente** (clause ④ : son `FAIL "aucune entrée au journal"` dès que le journal est
+vide, et pas une mention de condition dans tout le corps). Il lui faut la même déclaration en
+fiche et le même NICHT_SPIELBAR. Propriétaire **M4/K12**.
+**Fausse réparation nommée :** tracer chaque sauvegarde noierait les vraies fusions sous la frappe.
+
+**État D1 : 6 des 10 cellules ont un verdict** (dont les deux `korrekturAnfordern`, instruites dès
+le premier banc du lot : le nom est écarté dans les DEUX gardes de `ablage.js` et la frontière de
+droit reste une **décision de produit**, non prise). Restent 3 — `lohnExportRepository.hinterlegen`
+IDEMPOTENCE, `dokumentAblage.nachfuehren` IDEMPOTENCE,
+`nichtkonformitaetenRepository.erklaerungZurueckziehen` NOTIFICATION.
