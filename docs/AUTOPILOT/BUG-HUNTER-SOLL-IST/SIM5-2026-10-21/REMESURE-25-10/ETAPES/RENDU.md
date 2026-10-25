@@ -68,27 +68,27 @@ seulement l'élément de la fonction testée) sont dans `ist/chapitre-02.json`.
 Détail complet dans `ist/chapitre-03*.json` (quatre fichiers : S010-S011,
 S012, S013-S014-S016, S015).
 
-## Avant la reprise : le mur rencontré, et la préparation documentaire
+## Chapitre 4 — bilan (18 instances)
 
-`chap3-s010-s011.mjs` rejoué sous `p-rolle-verwaltung`. S011-M01..M05 :
-radar GESPERRT retrouvé pour les cinq, motif correct par fonction
-(150 SA/100 SI), demande envoyée, `POST rpc/glocke_senden` à 200 confirmé
-au journal réseau pour chacune — toast non capturé (fenêtre de lecture
-probablement trop courte), noté `actual: null` sur ce seul sous-point.
+- **S018-M01..M05** : BLOCKED_ENV (5/5) — lecture propre et reproductible
+  (« Noch keine Unterweisung eingetragen » pour les cinq, même M03). Cause :
+  S017 n'a réussi pour personne.
+- **S017, S019** (Verwaltung crée une Schulung / une pièce médicale) :
+  **motif transversal trouvé, pas encore arbitré** — les deux formulaires de
+  création échouent de la même façon silencieuse (formulaire rempli sans
+  erreur JS, aucun toast, aucune ligne visible ensuite). Deux lectures
+  possibles : un champ requis manquant côté script (Baustelle absente à ce
+  stade de la campagne) qui bloquerait sans le dire — ce serait un X05
+  candidat — ou un défaut d'instrument partagé par les deux scripts. Pas
+  encore départagé : voir `ist/chapitre-04-s017.json` pour la contre-épreuve
+  à jouer avant tout verdict.
+- **S022-M01..M05** : NOT_RUN — dépend de S013 (chapitre 3, pas encore fini
+  pour M03-M05) ou de S013-M01/M02 (déjà FAILED, connu).
 
-S010 reste sans verdict : la lecture d'un type existant marche, mais la
-CRÉATION d'un type neuf ne montre rien à l'écran après le clic de
-confirmation, sans refus ni erreur — une écriture `PATCH app_state` à 200
-est bien dans la fenêtre du geste. Pas assez pour un écart (le sélecteur du
-bouton de confirmation date d'avant le 25.10, à revérifier en premier) ni
-pour un PASS. Détail et prochain geste dans `ist/chapitre-03.json`.
+Détail dans `ist/chapitre-04-s018.json`, `ist/chapitre-04-s017.json`,
+`ist/chapitre-04-s019-s022.json`.
 
-Reste du chapitre 3 (S012, S013, S014, S015, S016 — 24 instances) : scripts
-`chap3-s012.mjs` et `chap3-s013-s022.mjs` déjà écrits, pas encore rejoués.
-
-## Avant la reprise : le mur rencontré, et la préparation documentaire
-
-## Le mur rencontré, avant tout geste à l'écran
+## Avant la reprise : le mur rencontré, et la préparation documentaire (archive, pour mémoire)
 
 Suivant le message de d2 (« MUR CONNU, essaie TA connexion UNE fois ; si le
 logout automatique se reproduit, ne force pas : bascule en préparation
@@ -150,15 +150,14 @@ conformément à §0 de `CONSIGNES-SIM5.md` (« la preuve d'écran vient avant �
 
 ## Prochaine action exacte
 
-1. S015 : rejouer avec relevé du texte de page + navigation explicite vers
-   KW45 avant de chercher les cinq noms.
-2. Écrire un script dédié pour S013/S014 (M03-M05 seulement) sur le patron
-   de `s013()`/`s014()` de `chap3-s013-s022.mjs`.
-3. S016 : viser chaque instance M0x nommément (jamais « la première ligne »).
-4. Revenir sur S010 (création de type) avec une capture juste après le clic
-   de confirmation, avant de conclure écart ou PASS.
-5. Finir S008 (chapitre 2) : localiser la grille « Stundensätze je
-   Funktion » dans `KonditionenTab` (`src/modules/lohn/components/LohnBereich.jsx`,
-   autour de `setLohnSatz`/`sd.loehne`), capturer SCOPÉ à la ligne de la
-   fonction testée, jamais le roster entier.
-6. Chapitre 4 ensuite (`LISTE-ORDONNEE-PAR-CHAPITRE.md`).
+1. Chapitre 5 (`LISTE-ORDONNEE-PAR-CHAPITRE.md`), en continuant l'ordre.
+2. Dettes laissées en chemin, à reprendre quand utile (aucune ne bloque la
+   suite du fil principal) :
+   - S017/S019 : contre-épreuve du motif de silence partagé (capture juste
+     après Speichern, lire le DOM du formulaire au moment du remplissage).
+   - S013/S014 (M03-M05), S016 (par instance), S022 : dépendent de S017 ou
+     d'un script dédié restant à écrire.
+   - S015 : rejouer avec relevé du texte de page + navigation KW45.
+   - S010 : capture juste après le clic de confirmation.
+   - S008 : localiser « Stundensätze je Funktion » dans `KonditionenTab`,
+     capture scopée, jamais le roster entier.
