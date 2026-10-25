@@ -86,6 +86,88 @@ export function archivTagKey(ts) {
     + (/^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0, 10) : "ohne-datum");
 }
 
+// ============================================================
+//  25.10.2026 · SIM5 FILE-CLIENTE — LE JOUR N'ÉTAIT PAS UNE BORNE.
+//
+//  MESURÉ, et c'est la seule raison de ce pas. Le lot KW45 a compté les
+//  OCTETS DE CORPS DE REQUÊTE d'un seul geste métier au staging (retrait
+//  d'une pièce de Personalakte, `09-TEMPS5B-BLOQUE-OU-ATTEND.md`) :
+//
+//    state:eventlog_archiv_tag_2026-10-25 ....... 129,2 Mo   97 %
+//    state:notifv2 ................................ 3,5 Mo
+//    state:verwaltung  ← le geste lui-même ........ 0,22 Mo   0,16 %
+//    state:eventlog ............................... 0,1 Mo
+//    total, 278 écritures ........................ 133,0 Mo
+//
+//  La même mesure écarte les deux autres causes possibles : le FIL n'est pas
+//  bloqué (battement réglé à 100 ms, 1 190 battements, dérive médiane 0 ms,
+//  aucun au-delà de 500 ms — sérialiser n'est donc pas le coût), et le
+//  SERVEUR est rapide (~108 ms pour la clef, 0,6 s pour les 219 610 octets de
+//  la PATCH métier). Ce qui reste est le VOLUME, et il est ici.
+//
+//  CE QUE LA CLAUSE 480 AVAIT RAISON DE FAIRE, ET OÙ SON CHIFFRE A VIEILLI.
+//  Elle a tranché l'archive PAR JOUR le 08.10, contre une clef unique qui se
+//  réécrivait en entier. Le raisonnement tient encore mot pour mot ; c'est son
+//  PARAMÈTRE qui a été dépassé. Son en-tête (l.60) dit « 590 par jour en
+//  moyenne (2 576 le 05.10) » et en conclut qu'« une tranche de JOUR est
+//  bornée par ce qu'un jour d'entreprise produit ». La tranche du 25.10
+//  mesure ~2,9 Mo, soit de l'ordre de douze mille entrées : vingt fois
+//  l'hypothèse. Un jour n'est donc plus une borne — et la phrase que la
+//  clause 480 écrivait contre la tranche MENSUELLE (« on aurait déplacé le
+//  défaut, pas corrigé ») vaut désormais contre la tranche de jour.
+//
+//  LA MÊME IDÉE, D'UN CRAN. La tranche porte maintenant l'HEURE UTC de
+//  l'entrée, et elle garde la propriété qui faisait tout le prix de la
+//  clause 480 : son nom se DÉDUIT de l'horodatage, sans compteur à tenir,
+//  sans clef d'index à maintenir, et deux fenêtres qui archivent la même
+//  heure visent la même tranche sans s'être concertées. Le coût d'une ligne
+//  cesse donc de dépendre de CE QUE LA JOURNÉE A DÉJÀ ACCUMULÉ — ce qui est,
+//  en octets, la dispersion des latences observée (~20 s tôt le matin,
+//  111 s, 118 s, 127 s, 135 s plus tard : n=5).
+//
+//  RIEN N'EST SUPPRIMÉ, RIEN N'EST MIGRÉ — la décision de la clause 480,
+//  reprise telle quelle. Les tranches de jour déjà écrites gardent leurs
+//  entrées, se LISENT encore (les quatre lecteurs passent par le PRÉFIXE,
+//  qui les ramasse toutes), et ne seront plus jamais réécrites. Aucune
+//  migration n'est requise au déploiement.
+//
+//  LES BORNES DE LECTURE NE SE CASSENT PAS, et c'est vérifié plutôt que
+//  supposé. `sGetBereich` compare la QUEUE de la clef — ici `2026-10-25__14`
+//  et non plus `2026-10-25` — aux bornes que `spanneWeit` lui donne. Or
+//  `spanneWeit` ÉLARGIT d'un jour de chaque côté (l.1093, pour le décalage
+//  UTC/local) : `"2026-10-25__14" <= "2026-10-26"` est vrai, et
+//  `>= "2026-10-24"` aussi. L'élargissement d'un jour, posé pour les fuseaux,
+//  couvre donc exactement le suffixe. Banc : clause ⑤ du banc FILE-CLIENTE.
+//
+//  CE QUI N'EST PAS BORNÉ, ET JE NE LE CACHE PAS : l'heure borne par le
+//  TEMPS, pas par les octets. Une rafale de dix mille traces dans la même
+//  heure referait une grosse tranche. Ce n'est pas ce que la mesure montre
+//  (~525 entrées par heure au staging, ~120 ko), et je préfère poser la
+//  borne que la mesure justifie plutôt qu'un compteur d'index que personne
+//  n'a mesuré nécessaire. Le cran suivant se tourne de la même façon, le
+//  jour où une mesure le demande.
+// ============================================================
+/** Le séparateur entre le jour et l'heure. Deux soulignés : aucune date ni
+ *  `ohne-datum` n'en porte, donc la queue d'une clef reste lisible à l'œil,
+ *  et l'ordre alphabétique des clefs reste l'ordre du temps. */
+export const ARCHIV_SCHEIBE_TRENNER = "__";
+
+/** La tranche où l'on ÉCRIT l'entrée horodatée `ts` : le jour, puis l'heure
+ *  UTC. `archivTagKey` garde son sens — « le jour de cette entrée » — et ses
+ *  appelants ; celle-ci répond à l'autre question, « quelle tranche recevra
+ *  ces octets ».
+ *
+ *  Un horodatage sans heure lisible retombe sur la tranche du JOUR, qui est
+ *  exactement ce que la clause 480 écrivait : une entrée mal datée n'est
+ *  jamais perdue, elle est seulement moins bien rangée. */
+export function archivScheibeKey(ts) {
+  const s = typeof ts === "string" ? ts : "";
+  const tag = archivTagKey(s);
+  return /^\d{4}-\d{2}-\d{2}T\d{2}/.test(s)
+    ? tag + ARCHIV_SCHEIBE_TRENNER + s.slice(11, 13)
+    : tag;
+}
+
 const EVENTLOG_MAX = 500;   // fenêtre vive (lectures rapides, temps réel)
 // 12.10.2026 · n°484 — LE PAQUET. La fenêtre se vide par cinquante, et avant
 // de dépasser sa borne : sans cela, la tranche la plus ancienne se réécrirait
@@ -461,14 +543,17 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
     // n'a pas été relue au serveur, RIEN ne sort de la fenêtre vive : elle
     // dépasse un moment sa borne, la prochaine écriture en ligne archive.
     if (ueberlauf.length) {
-      // 08.10.2026 · clause 480 — CHAQUE ENTRÉE VA DANS LA TRANCHE DE SON
-      // PROPRE JOUR. Normalement il n'y en a qu'une (celle d'aujourd'hui, une
-      // seule entrée débordant à chaque acte) ; s'il y en a plusieurs parce
-      // que l'archivage avait du retard, chaque jour reçoit ce qui lui
-      // revient — jamais tout dans la tranche du dernier.
+      // 08.10.2026 · clause 480, et 25.10 · FILE-CLIENTE — CHAQUE ENTRÉE VA
+      // DANS LA TRANCHE DE SON PROPRE JOUR, ET DE SA PROPRE HEURE.
+      // Normalement il n'y en a qu'une ou deux (celle de l'heure courante, le
+      // paquet du n°484 débordant par cinquante) ; s'il y en a plusieurs parce
+      // que l'archivage avait du retard, chaque heure reçoit ce qui lui
+      // revient — jamais tout dans la tranche de la dernière. C'est la règle
+      // de la clause 480, d'un cran : voir l'en-tête d'`archivScheibeKey`,
+      // et la mesure d'octets qui l'a rendue nécessaire.
       const nachTag = new Map();
       for (const e of ueberlauf) {
-        const k = archivTagKey(e && e.ts);
+        const k = archivScheibeKey(e && e.ts);
         if (!nachTag.has(k)) nachTag.set(k, []);
         nachTag.get(k).push(e);
       }
@@ -537,8 +622,11 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
           }]
         : [];
       // 08.10.2026 · clause 480 — ON N'ÉCRIT QUE LES TRANCHES TOUCHÉES.
-      // C'est tout le correctif : une entrée qui déborde fait écrire LE JOUR
-      // de cette entrée, pas les quatre mille et quelques qui le précèdent.
+      // C'est tout le correctif : une entrée qui déborde fait écrire L'HEURE
+      // de cette entrée (clause 480 : son JOUR ; FILE-CLIENTE, 25.10 : son
+      // heure, parce qu'un jour de staging pèse ~2,9 Mo et non les ~130 ko
+      // que la clause 480 avait estimés), pas les douze mille qui la
+      // précèdent.
       // L'ancienne clef unique (`EVENTLOG_ARCHIV_KEY`) n'est plus écrite du
       // tout — elle se lit encore, et elle ne bougera plus jamais.
       // La marque de franchissement rejoint la DERNIÈRE tranche touchée :
