@@ -169,13 +169,17 @@ if (codeCourt) {
     await p.waitForLoadState("networkidle", { timeout: 60000 }).catch(() => {});
     await p.locator('[data-anker="ma-material-scan"]').first().click();
     await p.waitForTimeout(1500);
-    const champ = p.locator('input[placeholder="M-XXXXXX"]').first();
+    // Le geste se borne AU MODAL : hors de lui, « Öffnen » tombe sur un
+    // bouton de la page qui vit derrière (mesuré : le QR-preview d'un
+    // autre article), et le fond du modal intercepte le clic.
+    const modal = p.locator('.modal-bg').first();
+    const champ = modal.locator('input[placeholder="M-XXXXXX"]').first();
     const laChamp = await champ.waitFor({ state: "visible", timeout: 15000 }).then(() => true).catch(() => false);
     dire("champ_code_manuel_present", laChamp);
     if (laChamp) {
       await champ.fill(codeCourt);
-      await p.locator('button:has-text("Öffnen")').first().click();
-      await p.waitForTimeout(2500);
+      await modal.locator('button:has-text("Öffnen")').first().click();
+      await p.waitForTimeout(3000);
     }
     const corps = await p.locator("body").innerText().catch(() => "");
     R.assertions.P03 = {

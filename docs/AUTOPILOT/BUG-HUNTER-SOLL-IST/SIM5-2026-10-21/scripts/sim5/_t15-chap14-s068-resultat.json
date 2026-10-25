@@ -1,8 +1,8 @@
 {
   "etape": "S068",
-  "quand": "2026-10-25T11:58:39.227Z",
+  "quand": "2026-10-25T12:02:26.609Z",
   "build_servi_debut": "index-BpVJWF4F.js",
-  "build_servi_fin": "index-BpVJWF4F.js",
+  "build_servi_fin": "index-D4ndsxHK.js",
   "assertions": {
     "ligne_relue": "T15 SIM5 — Artikel d'exercice\tSonstiges\tT15-EXERCICE\nNicht angegeben\n▾\nZÄHLT ALS DAUERHAFT\n\t20 Stück\t–\t–\t20\t2\t12,50 €\tLager T15\t✎ 🗑",
     "P01": {
@@ -12,41 +12,52 @@
       "preis": true
     },
     "P04_bestand_lu_avant_sortie": true,
-    "carte_qr_texte": null,
+    "carte_qr_texte": "📦\nT15 SIM5 — Artikel d'exercice\nM-3EEDFE · Sonstiges\nGruppe: T15-EXERCICE\n20 im Lager\nAusgeben / Zurücknehmen🖨 3 Etiketten auf einmal drucken (Nr. 1–3)",
     "P02_einzel_qr": {
       "mention_einzel_qr": false,
-      "mention_etiketten": false
+      "mention_etiketten": true
+    },
+    "P03": {
+      "erreur": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('button:has-text(\"Öffnen\")').first()\u001b[22m\n\u001b[2m    - locator resolved to <button aria-label=\"QR-Code MAT-DUR-01\" class=\"ma-mat-qr-preview no-print\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div class=\"hint\">Am einfachsten: mit der normalen Kamera-App (iPho…</div> from <div class=\"modal-bg\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div class=\"modal-bg\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div class=\"hint\">Am einfachsten: mit der normalen Kamera-App (iPho…</div> from <div class=\"modal-bg\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  2 × retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"modal-bg\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m  13 × retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"modal-bg\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"hint\">Am einfachsten: mit der normalen Kamera-App (iPho…</div> from <div class=\"modal-bg\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"modal-bg\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"modal-bg\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div class=\"modal-bg\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div class=\"hint\">Am einfachsten: mit der normalen Kamera-App (iPho…</div> from <div class=\"modal-bg\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n"
+    },
+    "N01_N02": {
+      "ligne_apres_ouverture": "T15 SIM5 — Artikel d'exercice\tSonstiges\tT15-EXERCICE\nNicht angegeben\n▾\nZÄHLT ALS DAUERHAFT\n\t20 Stück\t–\t–\t20\t2\t12,50 €\tLager T15\t✎ 🗑",
+      "stock_inchange": true,
+      "identique_mot_pour_mot": true
     }
   },
   "journal": [
     {
-      "article_deja_present": false
-    },
-    {
-      "champs_texte_formulaire": 4
-    },
-    {
-      "champs_nombre_formulaire": 4
-    },
-    {
-      "toast_apres_speichern": "✓ Artikel gespeichert"
+      "article_deja_present": true
     },
     {
       "ligne_relue": "T15 SIM5 — Artikel d'exercice\tSonstiges\tT15-EXERCICE\nNicht angegeben\n▾\nZÄHLT ALS DAUERHAFT\n\t20 Stück\t–\t–\t20\t2\t12,50 €\tLager T15\t✎ 🗑"
     },
     {
-      "carte_qr_trouvee": false
+      "nb_cartes_apres_recherche": 1
     },
     {
-      "code_court_releve": null
+      "carte_qr_trouvee": true
+    },
+    {
+      "code_court_releve": "M-3EEDFE"
     },
     {
       "P02_einzel_qr": {
         "mention_einzel_qr": false,
-        "mention_etiketten": false
+        "mention_etiketten": true
+      }
+    },
+    {
+      "champ_code_manuel_present": true
+    },
+    {
+      "N01_N02": {
+        "stock_inchange": true,
+        "identique": true
       }
     }
   ],
   "refus": [],
-  "codeCourt": null
+  "codeCourt": "M-3EEDFE"
 }
