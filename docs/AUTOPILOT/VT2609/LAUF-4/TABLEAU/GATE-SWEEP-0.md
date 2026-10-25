@@ -193,3 +193,33 @@ relit ». Effacer la trace pour verdir serait éteindre une clause pour verdir.
 **État D3 : 24 des 28 cellules ont un verdict.** Restent 4 — `zeigerWiederOeffnen` NOTIF,
 `fahrgemeinschaften.durchgefuehrtSetzen` RÜCKWEG, `qmFreigabeRepository.freigabeErteilen` AUDIT,
 `todoRepository.aufgabeErinnerungenSenden` RÜCKWEG.
+
+## 25.10, D3 ⑨ — `qmFreigabeRepository.freigabeErteilen` AUDIT : un rouge qui doit rester nommé
+
+`src/__tests__/lauf4/gs0-d3-un-role-avec-un-suffixe-passe-pour-une-personne.test.js` (4/4).
+**Aucune ligne de produit modifiée.**
+
+Le juge garde ce rouge exprès (`banc/pruefer.mjs:124-128`) et il a raison ; ce banc ne le dément
+pas, il en mesure les trois morceaux. ① Le geste passe `"von":"Qualitätsmanagement VT2609"`
+(`kontrollen.mjs`) : le libellé du profil `qm` (`roles.js:42`) suivi du nom de la campagne — même
+forme que le `"wer":"Fuhrpark-Manager"` déjà relevé. ② `akteurPerson` (`lib/verlauf.js:161-179`)
+n'écarte qu'un mot de rôle **EXACT** (`ROLLEN_WORTE`) : « Qualitätsmanagement » est écarté,
+« Qualitätsmanagement VT2609 » passe. Joué dans les trois cas (rôle suffixé → au journal ; mot
+exact → la session ; personne → la personne). ③ Le nom ATTENDU est fabriqué par le banc —
+« Le QM n'a pas de fiche dans le monde VT2609 : son nom est celui de son compte »
+(`banc/akteure.mjs:46-47`). Les deux côtés sont des rôles : il n'y a pas d'homme, le QM est joué
+par un **compte de rôle**.
+
+Ce qui se décide et que je ne décide pas : faire écarter un libellé de rôle **avec suffixe**
+déplacerait une frontière dans `lib/verlauf.js` (propriétaire `lib` = **D1**) et toucherait les
+vingt modules qui journalisent ; et même écarté, la signature retomberait sur la session, le même
+compte de rôle. **La vraie question est de produit : que signe un compte de rôle ?** La maison ne
+l'a, à ma lecture, jamais écrit. Ce qui se corrige sans décision, et que je nomme sans le prendre :
+que le geste cesse de passer un rôle comme auteur (**K2**), et que le monde porte une personne pour
+le QM si la maison veut une signature (**K3**).
+
+**État D3 : 25 des 28 cellules ont un verdict.** Restent 3, non encore instruites —
+`dokumentregisterZeigerRepository.zeigerWiederOeffnen` NOTIF (12-04:535),
+`fahrgemeinschaftenRepository.durchgefuehrtSetzen` RÜCKWEG (11-28:682, « Fahrgemeinschaft nicht
+gefunden » — probablement la même résolution de phrase que D3 ③),
+`todoRepository.aufgabeErinnerungenSenden` RÜCKWEG (12-08:203, « keine Erinnerung offen »).
