@@ -1,0 +1,113 @@
+{
+  "lot": "lot-mesures-qm-train3",
+  "bloc": "recert/porte/27-28",
+  "titel": "re-certification §3-6 — phase « porte », tranche 27…28",
+  "erzeugtAm": "2026-10-25T13:22:55.675Z",
+  "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "konto": "p-rolle-qm",
+  "phase": "porte",
+  "von": 27,
+  "bis": 28,
+  "geduld_sekunden": 160,
+  "ganze_liste_laenge": 35,
+  "scheibe": [
+    "verlauf"
+  ],
+  "abweichung_vom_original": "patience par écran au lieu de 2,5 s + 1,2 s — le budget d'origine fabriquait de faux « bloqué » (§11). Critères de jugement inchangés.",
+  "morceau": {
+    "rand_anfang": {
+      "ok": true,
+      "status": 200,
+      "morceau": "index-D4ndsxHK",
+      "gelesenAm": "2026-10-25T13:22:55.808Z"
+    },
+    "rand_ende": {
+      "ok": true,
+      "status": 200,
+      "morceau": "index-D4ndsxHK",
+      "gelesenAm": "2026-10-25T13:24:17.534Z"
+    },
+    "fenster_anfang": "index-D4ndsxHK",
+    "fenster_ende": "index-D4ndsxHK",
+    "relevés": 4,
+    "gemischt": false,
+    "verdict": "bloc homogène sur index-D4ndsxHK"
+  },
+  "schirme": [
+    {
+      "view": "verlauf",
+      "pfad": "/verlauf",
+      "ok": true,
+      "grund": "écran /verlauf",
+      "im_menue": true,
+      "posiert": true,
+      "pose_sekunden": 58.4,
+      "zeichen": 41853,
+      "worte_im_text": [],
+      "laedt": false,
+      "leer_satz": true,
+      "titres": [
+        "🧾VERLAUF — WER HAT WAS GETAN⬇ CSV"
+      ],
+      "schirm_ankren": [
+        "schale-schirm-titel",
+        "schale-glocke",
+        "schale-glocke-knopf",
+        "schale-suche-oeffnen",
+        "nav.faden",
+        "nav.faden-gruppe",
+        "nav.favorit",
+        "nav.link-kopieren",
+        "josan-band",
+        "josan-band-kopf",
+        "josan-anderswo",
+        "josan-anderswo-zahl",
+        "verlauf",
+        "verlauf.liste",
+        "verlauf.filter-bereich",
+        "verlauf.filter-person",
+        "verlauf.filter-zeitraum",
+        "verlauf.suche",
+        "verlauf.koerper",
+        "verlauf-zeile",
+        "teamleiter-verlauf-richtigstellen",
+        "josan-knopf"
+      ],
+      "schirm_anker_anzahl": 22,
+      "anker_anzahl": 400,
+      "namen_des_spiels_im_text": [],
+      "namenstraeger_anzahl": 300
+    }
+  ],
+  "verbote": [],
+  "cibles": [],
+  "nicht_posiert": [],
+  "anmeldung": {
+    "lebt": true,
+    "grund": "session ouverte pour p-rolle-qm (barre laterale a l'ecran apres 16 s)",
+    "sekunden": 16.3
+  },
+  "abgewiesen": [
+    {
+      "anfrage": "POST sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/glocke_senden",
+      "mal": 122
+    },
+    {
+      "anfrage": "PATCH sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state",
+      "mal": 95
+    },
+    {
+      "anfrage": "POST sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/glocke_zurueckziehen",
+      "mal": 1
+    }
+  ],
+  "fehler": [],
+  "bilanz": {
+    "geprueft": 1,
+    "geoeffnet": 1,
+    "rabattu": [],
+    "nicht_posiert": [],
+    "urteil": "tranche conforme : 1/1 ouvertes et posées"
+  },
+  "schreibversuche_arretees": 218
+}

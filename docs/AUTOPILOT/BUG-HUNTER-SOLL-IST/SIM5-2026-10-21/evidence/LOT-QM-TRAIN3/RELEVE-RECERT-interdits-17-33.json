@@ -1,0 +1,229 @@
+{
+  "lot": "lot-mesures-qm-train3",
+  "bloc": "recert/interdits/17-33",
+  "titel": "re-certification §3-6 — phase « interdits », tranche 17…33",
+  "erzeugtAm": "2026-10-25T13:18:03.901Z",
+  "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "konto": "p-rolle-qm",
+  "phase": "interdits",
+  "von": 17,
+  "bis": 33,
+  "geduld_sekunden": 30,
+  "ganze_liste_laenge": 33,
+  "scheibe": [
+    "lohn",
+    "lohnmonat",
+    "matverfolgung",
+    "medizinisch",
+    "notation",
+    "rentab",
+    "speicher",
+    "stamm",
+    "statkosten",
+    "statzuord",
+    "todosall",
+    "ueberwachung",
+    "unbest",
+    "urlaubverw",
+    "wa",
+    "ziele"
+  ],
+  "abweichung_vom_original": "patience par écran au lieu de 2,5 s + 1,2 s — le budget d'origine fabriquait de faux « bloqué » (§11). Critères de jugement inchangés.",
+  "morceau": {
+    "rand_anfang": {
+      "ok": true,
+      "status": 200,
+      "morceau": "index-D4ndsxHK",
+      "gelesenAm": "2026-10-25T13:18:04.023Z"
+    },
+    "rand_ende": {
+      "ok": true,
+      "status": 200,
+      "morceau": "index-D4ndsxHK",
+      "gelesenAm": "2026-10-25T13:18:52.594Z"
+    },
+    "fenster_anfang": "index-D4ndsxHK",
+    "fenster_ende": "index-D4ndsxHK",
+    "relevés": 4,
+    "gemischt": false,
+    "verdict": "bloc homogène sur index-D4ndsxHK"
+  },
+  "schirme": [],
+  "verbote": [
+    {
+      "view": "lohn",
+      "pfad": "/lohn",
+      "refuse": true,
+      "mit_motiv": true,
+      "lande_auf": "/lage",
+      "motif": "Lohnabrechnungen — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+      "grund": "l'adresse /lohn n'a pas tenu (l'app est sur /lage) : « Lohnabrechnungen — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — rien par-dessus l'écran"
+    },
+    {
+      "view": "lohnmonat",
+      "pfad": "/lohnmonat",
+      "refuse": true,
+      "mit_motiv": true,
+      "lande_auf": "/lage",
+      "motif": "Lohnabrechnungen — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Lohn-Monat — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+      "grund": "l'adresse /lohnmonat n'a pas tenu (l'app est sur /lage) : « Lohnabrechnungen — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Lohn-Monat — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — rien par-dessus l'écran"
+    },
+    {
+      "view": "matverfolgung",
+      "pfad": "/matverfolgung",
+      "refuse": true,
+      "mit_motiv": true,
+      "lande_auf": "/lage",
+      "motif": "Lohnabrechnungen — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Lohn-Monat — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Material-QR — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+      "grund": "l'adresse /matverfolgung n'a pas tenu (l'app est sur /lage) : « Lohnabrechnungen — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Lohn-Monat — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Material-QR — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — rien par-dessus l'écran"
+    },
+    {
+      "view": "medizinisch",
+      "pfad": "/medizinisch",
+      "refuse": true,
+      "mit_motiv": true,
+      "lande_auf": "/lage",
+      "motif": "Lohnabrechnungen — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Lohn-Monat — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Material-QR — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Medizin. Unterlagen — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+      "grund": "l'adresse /medizinisch n'a pas tenu (l'app est sur /lage) : « Lohnabrechnungen — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Lohn-Monat — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Material-QR — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Medizin. Unterlagen — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — rien par-dessus l'écran"
+    },
+    {
+      "view": "notation",
+      "pfad": "/notation",
+      "refuse": true,
+      "mit_motiv": true,
+      "lande_auf": "/lage",
+      "motif": "Lohn-Monat — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Material-QR — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Medizin. Unterlagen — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Notation & Stellungnahme — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+      "grund": "l'adresse /notation n'a pas tenu (l'app est sur /lage) : « Lohn-Monat — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Material-QR — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Medizin. Unterlagen — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Notation & Stellungnahme — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — rien par-dessus l'écran"
+    },
+    {
+      "view": "rentab",
+      "pfad": "/rentab",
+      "refuse": true,
+      "mit_motiv": true,
+      "lande_auf": "/lage",
+      "motif": "Material-QR — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Medizin. Unterlagen — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Notation & Stellungnahme — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Rentabilität je Baustelle — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+      "grund": "l'adresse /rentab n'a pas tenu (l'app est sur /lage) : « Material-QR — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Medizin. Unterlagen — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Notation & Stellungnahme — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Rentabilität je Baustelle — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — rien par-dessus l'écran"
+    },
+    {
+      "view": "speicher",
+      "pfad": "/speicher",
+      "refuse": true,
+      "mit_motiv": true,
+      "lande_auf": "/lage",
+      "motif": "Medizin. Unterlagen — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Notation & Stellungnahme — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Rentabilität je Baustelle — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Speicher — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+      "grund": "l'adresse /speicher n'a pas tenu (l'app est sur /lage) : « Medizin. Unterlagen — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Notation & Stellungnahme — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Rentabilität je Baustelle — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Speicher — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — rien par-dessus l'écran"
+    },
+    {
+      "view": "stamm",
+      "pfad": "/stamm",
+      "refuse": true,
+      "mit_motiv": true,
+      "lande_auf": "/lage",
+      "motif": "Notation & Stellungnahme — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Rentabilität je Baustelle — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Speicher — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Stammdaten — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+      "grund": "l'adresse /stamm n'a pas tenu (l'app est sur /lage) : « Notation & Stellungnahme — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Rentabilität je Baustelle — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Speicher — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Stammdaten — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — rien par-dessus l'écran"
+    },
+    {
+      "view": "statkosten",
+      "pfad": "/statkosten",
+      "refuse": true,
+      "mit_motiv": true,
+      "lande_auf": "/lage",
+      "motif": "Rentabilität je Baustelle — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Speicher — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Stammdaten — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Kostenmodell — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+      "grund": "l'adresse /statkosten n'a pas tenu (l'app est sur /lage) : « Rentabilität je Baustelle — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Speicher — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Stammdaten — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Kostenmodell — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — rien par-dessus l'écran"
+    },
+    {
+      "view": "statzuord",
+      "pfad": "/statzuord",
+      "refuse": true,
+      "mit_motiv": true,
+      "lande_auf": "/lage",
+      "motif": "Speicher — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Stammdaten — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Kostenmodell — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Kosten-Zuordnung — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+      "grund": "l'adresse /statzuord n'a pas tenu (l'app est sur /lage) : « Speicher — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Stammdaten — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Kostenmodell — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Kosten-Zuordnung — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — rien par-dessus l'écran"
+    },
+    {
+      "view": "todosall",
+      "pfad": "/todosall",
+      "refuse": true,
+      "mit_motiv": true,
+      "lande_auf": "/lage",
+      "motif": "Stammdaten — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Kostenmodell — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Kosten-Zuordnung — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Alle Aufgaben — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+      "grund": "l'adresse /todosall n'a pas tenu (l'app est sur /lage) : « Stammdaten — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Kostenmodell — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Kosten-Zuordnung — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Alle Aufgaben — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — rien par-dessus l'écran"
+    },
+    {
+      "view": "ueberwachung",
+      "pfad": "/ueberwachung",
+      "refuse": true,
+      "mit_motiv": true,
+      "lande_auf": "/lage",
+      "motif": "Kostenmodell — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Kosten-Zuordnung — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Alle Aufgaben — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Überwachung — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+      "grund": "l'adresse /ueberwachung n'a pas tenu (l'app est sur /lage) : « Kostenmodell — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Kosten-Zuordnung — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Alle Aufgaben — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Überwachung — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — rien par-dessus l'écran"
+    },
+    {
+      "view": "unbest",
+      "pfad": "/unbest",
+      "refuse": true,
+      "mit_motiv": true,
+      "lande_auf": "/lage",
+      "motif": "Kosten-Zuordnung — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Alle Aufgaben — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Überwachung — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Bestätigungen — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+      "grund": "l'adresse /unbest n'a pas tenu (l'app est sur /lage) : « Kosten-Zuordnung — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Alle Aufgaben — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Überwachung — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Bestätigungen — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — rien par-dessus l'écran"
+    },
+    {
+      "view": "urlaubverw",
+      "pfad": "/urlaubverw",
+      "refuse": true,
+      "mit_motiv": true,
+      "lande_auf": "/lage",
+      "motif": "Alle Aufgaben — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Überwachung — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Bestätigungen — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Urlaub — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+      "grund": "l'adresse /urlaubverw n'a pas tenu (l'app est sur /lage) : « Alle Aufgaben — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Überwachung — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Bestätigungen — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Urlaub — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — rien par-dessus l'écran"
+    },
+    {
+      "view": "wa",
+      "pfad": "/wa",
+      "refuse": true,
+      "mit_motiv": true,
+      "lande_auf": "/lage",
+      "motif": "Überwachung — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Bestätigungen — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Urlaub — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · WhatsApp — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+      "grund": "l'adresse /wa n'a pas tenu (l'app est sur /lage) : « Überwachung — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Bestätigungen — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Urlaub — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · WhatsApp — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — rien par-dessus l'écran"
+    },
+    {
+      "view": "ziele",
+      "pfad": "/ziele",
+      "refuse": true,
+      "mit_motiv": true,
+      "lande_auf": "/lage",
+      "motif": "Bestätigungen — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Urlaub — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · WhatsApp — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Ziele — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+      "grund": "l'adresse /ziele n'a pas tenu (l'app est sur /lage) : « Bestätigungen — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Urlaub — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · WhatsApp — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Ziele — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — rien par-dessus l'écran"
+    }
+  ],
+  "cibles": [],
+  "nicht_posiert": [],
+  "anmeldung": {
+    "lebt": true,
+    "grund": "session ouverte pour p-rolle-qm (barre laterale a l'ecran apres 18 s)",
+    "sekunden": 18.4
+  },
+  "abgewiesen": [
+    {
+      "anfrage": "PATCH sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state",
+      "mal": 69
+    },
+    {
+      "anfrage": "POST sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/glocke_senden",
+      "mal": 9
+    },
+    {
+      "anfrage": "POST sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/glocke_zurueckziehen",
+      "mal": 1
+    }
+  ],
+  "fehler": [],
+  "bilanz": {
+    "geprueft": 16,
+    "refuses": 16,
+    "mit_motiv": 16,
+    "geoeffnet_ecart": [],
+    "refus_ohne_motiv": [],
+    "urteil": "tranche conforme : 16/16 refusées avec motif"
+  },
+  "schreibversuche_arretees": 79
+}

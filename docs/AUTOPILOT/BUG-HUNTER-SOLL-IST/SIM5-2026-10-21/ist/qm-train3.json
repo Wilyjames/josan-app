@@ -4,7 +4,7 @@
   "maj_le": "2026-10-25",
   "branche": "lot-mesures-qm-train3 (depuis pose-train17)",
   "environment": "https://josan-app-staging.josan-cockpit.workers.dev",
-  "build_servi_lu_a_l_ecran": "index-C6paDQ0l (morceau des §3-6 ; voir builds_de_la_campagne — DEUX morceaux en arriere au 25.10)",
+  "build_servi_lu_a_l_ecran": "index-D4ndsxHK (§3-6 RE-CERTIFIES le 25.10 sur ce morceau ; voir recertification_d4ndsxhk et builds_de_la_campagne)",
   "compte": "p-rolle-qm@josan-test.invalid",
   "innocuite": {
     "garde": "scripts/v10/lauf4/ecran/netz.mjs (lecture ouverte) : toute écriture vers la base arrêtée",
@@ -429,6 +429,31 @@
     "fichier": "evidence/LOT-QM-TRAIN3/patience-verlauf.png",
     "mesure": "/verlauf affiche 8 porteurs de nom distincts, dont 8 HORS des cinq du jeu (bloc 4, comptes seuls, aucun nom recopie).",
     "regle": "CONSIGNES-SIM5 §7 : aucune capture ne doit montrer une personne autre que les cinq salaries du jeu.",
-    "etat": "Fichier DEJA POUSSE. Rien n'a ete fait : je ne reecris pas un historique pousse. A trancher par la coordination — capture recadree sur l'en-tete, ou suppression renvoyant au releve JSON qui porte la meme preuve sans nom."
+    "etat": "Fichier DEJA POUSSE. Rien n'a ete fait : je ne reecris pas un historique pousse. A trancher par la coordination — capture recadree sur l'en-tete, ou suppression renvoyant au releve JSON qui porte la meme preuve sans nom.",
+    "regle_appliquee_le_25_10": "patience-verlauf.png RECADRE sur l'en-tete (bloc 15), sous garde geometrique mesuree : 0/150 ligne et 0/150 porteur de nom dans le cadre. 356 385 → 206 124 octets. Le blob d'origine reste dans l'historique : je ne reecris pas un historique pousse.",
+    "second_point_non_tranche": {
+      "constat": "La re-certification a compte les porteurs de nom de chaque ecran : /fuel 74, /projekte 60, /antr 4, /ln 6 (et /dokumente 1079, /berichte 41, /fzliste 40 — non captures).",
+      "limite": "Le selecteur compte des PASTILLES, pas des personnes : une pastille peut porter un chantier, un vehicule, un statut. 1079 sur /dokumente est manifestement un compte de pastilles. Ces chiffres ne prouvent rien, ils disent ou regarder.",
+      "fichiers_concernes": [
+        "train3-fuel.png",
+        "detail-fuel-anfragen.png",
+        "train3-projekte.png",
+        "train3-antr.png",
+        "patience-ln.png (plus douteux)"
+      ],
+      "etat": "RIEN FAIT. La coordination a tranche pour UN fichier, pas pour cinq, et une decision ne se transporte pas d'un objet a un autre. L'outil du bloc 15 est generique et recadre n'importe quel ecran sous garde."
+    }
+  },
+  "recertification_d4ndsxhk": {
+    "decidee_par": "coordination, 25.10.2026 — en blocs courts",
+    "morceau": "index-D4ndsxHK",
+    "tranches": "6, chacune avec ses quatre releves de morceau ; toutes homogenes, aucune a rejouer",
+    "ecart_assume": "patience par ecran au lieu du budget 2,5 s + 1,2 s de l'original, qui fabriquait de faux « bloque » (§11). Criteres de jugement inchanges.",
+    "porte": "35/35 ouvertes",
+    "interdits": "33/33 refusees AVEC MOTIF",
+    "cibles": "7/7 ouvertes et posees, chacune portant ses mots attendus",
+    "verlauf": "PASS — pose a 58,4 s",
+    "ln": "BLOCKED_ENV inchange — jamais pose en 160 s, coque rendue, 27 ancres, pendant que les 34 autres vues se posent en moins de 2 s. Ce n'est pas la charge du staging.",
+    "conclusion": "Aucun verdict des §3-6 ne bascule d'un morceau a l'autre. Ils valent desormais sur le morceau servi."
   }
 }

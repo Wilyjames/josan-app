@@ -1,0 +1,239 @@
+{
+  "lot": "lot-mesures-qm-train3",
+  "bloc": "recert/interdits/0-17",
+  "titel": "re-certification §3-6 — phase « interdits », tranche 0…17",
+  "erzeugtAm": "2026-10-25T13:17:14.389Z",
+  "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "konto": "p-rolle-qm",
+  "phase": "interdits",
+  "von": 0,
+  "bis": 17,
+  "geduld_sekunden": 30,
+  "ganze_liste_laenge": 33,
+  "scheibe": [
+    "cockpit",
+    "defizit",
+    "diagnose",
+    "finanzen",
+    "fzadac",
+    "fzereignis",
+    "fzfahrten",
+    "fzfuehrerschein",
+    "fzkosten",
+    "fzpostfach",
+    "fzprotokoll",
+    "fzversicherung",
+    "fzwartung",
+    "fzzuord",
+    "gfcockpit",
+    "koord",
+    "kosten"
+  ],
+  "abweichung_vom_original": "patience par écran au lieu de 2,5 s + 1,2 s — le budget d'origine fabriquait de faux « bloqué » (§11). Critères de jugement inchangés.",
+  "morceau": {
+    "rand_anfang": {
+      "ok": true,
+      "status": 200,
+      "morceau": "index-D4ndsxHK",
+      "gelesenAm": "2026-10-25T13:17:14.494Z"
+    },
+    "rand_ende": {
+      "ok": true,
+      "status": 200,
+      "morceau": "index-D4ndsxHK",
+      "gelesenAm": "2026-10-25T13:18:03.609Z"
+    },
+    "fenster_anfang": "index-D4ndsxHK",
+    "fenster_ende": "index-D4ndsxHK",
+    "relevés": 4,
+    "gemischt": false,
+    "verdict": "bloc homogène sur index-D4ndsxHK"
+  },
+  "schirme": [],
+  "verbote": [
+    {
+      "view": "cockpit",
+      "pfad": "/cockpit",
+      "refuse": true,
+      "mit_motiv": true,
+      "lande_auf": "/lage",
+      "motif": "Cockpit — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+      "grund": "l'adresse /cockpit n'a pas tenu (l'app est sur /lage) : « Cockpit — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — rien par-dessus l'écran"
+    },
+    {
+      "view": "defizit",
+      "pfad": "/defizit",
+      "refuse": true,
+      "mit_motiv": true,
+      "lande_auf": "/lage",
+      "motif": "Cockpit — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Wirtschaft — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+      "grund": "l'adresse /defizit n'a pas tenu (l'app est sur /lage) : « Cockpit — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Wirtschaft — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — rien par-dessus l'écran"
+    },
+    {
+      "view": "diagnose",
+      "pfad": "/diagnose",
+      "refuse": true,
+      "mit_motiv": true,
+      "lande_auf": "/lage",
+      "motif": "Cockpit — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Wirtschaft — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · System-Health — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+      "grund": "l'adresse /diagnose n'a pas tenu (l'app est sur /lage) : « Cockpit — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Wirtschaft — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · System-Health — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — rien par-dessus l'écran"
+    },
+    {
+      "view": "finanzen",
+      "pfad": "/finanzen",
+      "refuse": true,
+      "mit_motiv": true,
+      "lande_auf": "/lage",
+      "motif": "Cockpit — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Wirtschaft — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · System-Health — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Kosten & Erlöse — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+      "grund": "l'adresse /finanzen n'a pas tenu (l'app est sur /lage) : « Cockpit — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Wirtschaft — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · System-Health — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Kosten & Erlöse — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — rien par-dessus l'écran"
+    },
+    {
+      "view": "fzadac",
+      "pfad": "/fzadac",
+      "refuse": true,
+      "mit_motiv": true,
+      "lande_auf": "/lage",
+      "motif": "Wirtschaft — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · System-Health — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Kosten & Erlöse — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · ADAC — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+      "grund": "l'adresse /fzadac n'a pas tenu (l'app est sur /lage) : « Wirtschaft — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · System-Health — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Kosten & Erlöse — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · ADAC — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — rien par-dessus l'écran"
+    },
+    {
+      "view": "fzereignis",
+      "pfad": "/fzereignis",
+      "refuse": true,
+      "mit_motiv": true,
+      "lande_auf": "/lage",
+      "motif": "System-Health — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Kosten & Erlöse — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · ADAC — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Ereignisse — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+      "grund": "l'adresse /fzereignis n'a pas tenu (l'app est sur /lage) : « System-Health — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Kosten & Erlöse — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · ADAC — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Ereignisse — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — rien par-dessus l'écran"
+    },
+    {
+      "view": "fzfahrten",
+      "pfad": "/fzfahrten",
+      "refuse": true,
+      "mit_motiv": true,
+      "lande_auf": "/lage",
+      "motif": "Kosten & Erlöse — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · ADAC — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Ereignisse — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Fahrten je Fahrzeug — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+      "grund": "l'adresse /fzfahrten n'a pas tenu (l'app est sur /lage) : « Kosten & Erlöse — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · ADAC — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Ereignisse — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Fahrten je Fahrzeug — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — rien par-dessus l'écran"
+    },
+    {
+      "view": "fzfuehrerschein",
+      "pfad": "/fzfuehrerschein",
+      "refuse": true,
+      "mit_motiv": true,
+      "lande_auf": "/lage",
+      "motif": "ADAC — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Ereignisse — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Fahrten je Fahrzeug — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Führerscheine — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+      "grund": "l'adresse /fzfuehrerschein n'a pas tenu (l'app est sur /lage) : « ADAC — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Ereignisse — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Fahrten je Fahrzeug — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Führerscheine — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — rien par-dessus l'écran"
+    },
+    {
+      "view": "fzkosten",
+      "pfad": "/fzkosten",
+      "refuse": true,
+      "mit_motiv": true,
+      "lande_auf": "/lage",
+      "motif": "Ereignisse — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Fahrten je Fahrzeug — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Führerscheine — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Kfz-Kosten — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+      "grund": "l'adresse /fzkosten n'a pas tenu (l'app est sur /lage) : « Ereignisse — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Fahrten je Fahrzeug — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Führerscheine — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Kfz-Kosten — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — rien par-dessus l'écran"
+    },
+    {
+      "view": "fzpostfach",
+      "pfad": "/fzpostfach",
+      "refuse": true,
+      "mit_motiv": true,
+      "lande_auf": "/lage",
+      "motif": "Fahrten je Fahrzeug — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Führerscheine — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Kfz-Kosten — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Fahrzeugpostfach — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+      "grund": "l'adresse /fzpostfach n'a pas tenu (l'app est sur /lage) : « Fahrten je Fahrzeug — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Führerscheine — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Kfz-Kosten — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Fahrzeugpostfach — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — rien par-dessus l'écran"
+    },
+    {
+      "view": "fzprotokoll",
+      "pfad": "/fzprotokoll",
+      "refuse": true,
+      "mit_motiv": true,
+      "lande_auf": "/lage",
+      "motif": "Führerscheine — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Kfz-Kosten — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Fahrzeugpostfach — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Übergabe-Protokolle — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+      "grund": "l'adresse /fzprotokoll n'a pas tenu (l'app est sur /lage) : « Führerscheine — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Kfz-Kosten — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Fahrzeugpostfach — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Übergabe-Protokolle — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — rien par-dessus l'écran"
+    },
+    {
+      "view": "fzversicherung",
+      "pfad": "/fzversicherung",
+      "refuse": true,
+      "mit_motiv": true,
+      "lande_auf": "/lage",
+      "motif": "Kfz-Kosten — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Fahrzeugpostfach — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Übergabe-Protokolle — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Versicherung — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+      "grund": "l'adresse /fzversicherung n'a pas tenu (l'app est sur /lage) : « Kfz-Kosten — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Fahrzeugpostfach — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Übergabe-Protokolle — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Versicherung — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — rien par-dessus l'écran"
+    },
+    {
+      "view": "fzwartung",
+      "pfad": "/fzwartung",
+      "refuse": true,
+      "mit_motiv": true,
+      "lande_auf": "/lage",
+      "motif": "Fahrzeugpostfach — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Übergabe-Protokolle — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Versicherung — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · TÜV & Wartung — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+      "grund": "l'adresse /fzwartung n'a pas tenu (l'app est sur /lage) : « Fahrzeugpostfach — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Übergabe-Protokolle — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Versicherung — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · TÜV & Wartung — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — rien par-dessus l'écran"
+    },
+    {
+      "view": "fzzuord",
+      "pfad": "/fzzuord",
+      "refuse": true,
+      "mit_motiv": true,
+      "lande_auf": "/lage",
+      "motif": "Übergabe-Protokolle — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Versicherung — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · TÜV & Wartung — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Auto ↔ Mitarbeiter — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+      "grund": "l'adresse /fzzuord n'a pas tenu (l'app est sur /lage) : « Übergabe-Protokolle — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Versicherung — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · TÜV & Wartung — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Auto ↔ Mitarbeiter — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — rien par-dessus l'écran"
+    },
+    {
+      "view": "gfcockpit",
+      "pfad": "/gfcockpit",
+      "refuse": true,
+      "mit_motiv": true,
+      "lande_auf": "/lage",
+      "motif": "Versicherung — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · TÜV & Wartung — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Auto ↔ Mitarbeiter — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Zahlen-Cockpit — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+      "grund": "l'adresse /gfcockpit n'a pas tenu (l'app est sur /lage) : « Versicherung — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · TÜV & Wartung — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Auto ↔ Mitarbeiter — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Zahlen-Cockpit — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — rien par-dessus l'écran"
+    },
+    {
+      "view": "koord",
+      "pfad": "/koord",
+      "refuse": true,
+      "mit_motiv": true,
+      "lande_auf": "/lage",
+      "motif": "TÜV & Wartung — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Auto ↔ Mitarbeiter — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Zahlen-Cockpit — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Koordination — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+      "grund": "l'adresse /koord n'a pas tenu (l'app est sur /lage) : « TÜV & Wartung — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Auto ↔ Mitarbeiter — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Zahlen-Cockpit — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Koordination — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — rien par-dessus l'écran"
+    },
+    {
+      "view": "kosten",
+      "pfad": "/kosten",
+      "refuse": true,
+      "mit_motiv": true,
+      "lande_auf": "/lage",
+      "motif": "Auto ↔ Mitarbeiter — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Zahlen-Cockpit — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Koordination — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Kosten — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+      "grund": "l'adresse /kosten n'a pas tenu (l'app est sur /lage) : « Auto ↔ Mitarbeiter — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Zahlen-Cockpit — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Koordination — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) · Kosten — Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement) » — rien par-dessus l'écran"
+    }
+  ],
+  "cibles": [],
+  "nicht_posiert": [],
+  "anmeldung": {
+    "lebt": true,
+    "grund": "session ouverte pour p-rolle-qm (barre laterale a l'ecran apres 17 s)",
+    "sekunden": 17.2
+  },
+  "abgewiesen": [
+    {
+      "anfrage": "PATCH sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state",
+      "mal": 72
+    },
+    {
+      "anfrage": "POST sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/glocke_senden",
+      "mal": 8
+    },
+    {
+      "anfrage": "POST sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/glocke_zurueckziehen",
+      "mal": 1
+    }
+  ],
+  "fehler": [],
+  "bilanz": {
+    "geprueft": 17,
+    "refuses": 17,
+    "mit_motiv": 17,
+    "geoeffnet_ecart": [],
+    "refus_ohne_motiv": [],
+    "urteil": "tranche conforme : 17/17 refusées avec motif"
+  },
+  "schreibversuche_arretees": 81
+}

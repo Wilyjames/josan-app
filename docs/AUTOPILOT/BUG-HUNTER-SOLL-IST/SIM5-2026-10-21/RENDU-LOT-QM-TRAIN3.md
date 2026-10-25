@@ -1438,3 +1438,87 @@ et la ligne `662+ Einträge · angezeigt: 150`.
 
 **Preuve** : `evidence/LOT-QM-TRAIN3/RELEVE-BLOC15-RECADRAGE.json` — les trois
 mesures de la garde, pour qu'on puisse vérifier la garde plutôt que me croire.
+
+---
+
+## ㉕ BLOCS 16-21 — RE-CERTIFICATION DES §③-⑥ SUR `index-D4ndsxHK`
+
+**Décision reçue le 25.10** : re-certifier, **en blocs courts**. Fait en
+**six tranches**, chacune avec ses quatre relevés de morceau — **toutes
+homogènes sur `index-D4ndsxHK`**, aucune à rejouer.
+
+`scripts/sim5/qm-train3-recert.mjs`, découpé par `--phase` et `--von/--bis`.
+
+### Une seule chose change par rapport au balayage d'origine, et elle est assumée
+
+Les **critères de jugement sont ceux de l'original** : une vue permise est
+« ouverte » si la navigation aboutit ; une vue interdite doit être refusée
+**avec motif**. Ce que je ne reprends pas, c'est son **budget d'attente** —
+2,5 s + 1,2 s par écran. C'est ce budget qui m'avait fait déclarer `/verlauf`
+« bloqué » alors qu'il se pose à près d'une minute, et que j'ai rétracté au
+§⑪. **Re-certifier avec une patience dont je sais qu'elle fabrique de faux
+« bloqué » serait refaire sciemment une faute connue.** Chaque écran attend
+donc d'être posé, et le relevé garde son temps de pose. Un écran qui ne se
+pose pas dans le budget n'est **pas** déclaré bloqué : il est marqué
+`NON_POSE_DANS_LE_BUDGET` et rejoué seul avec une patience longue.
+
+### Les résultats
+
+| § | objet | sur `C6paDQ0l` | **sur `D4ndsxHK`** |
+|---|---|---|---|
+| ③-1 | la porte — 35 vues permises | 35/35 ouvertes | **35/35 ouvertes** ✓ |
+| ③-2 | les interdits — 33 vues refusées | 33/33 refusées avec motif | **33/33 refusées avec motif** ✓ |
+| ③-3 | `/qmcockpit` | PASS | **PASS** — 52 ancres, `nachfass` · `tankanfrage` · `urlaub` · `erinner` |
+| ③-4/5 | `/fuel` (A5 Tank) | PASS | **PASS** — 31 ancres, `leitstand` · `tankbeleg` · `anfrage` |
+| ③-6 | `/antr`, `/abwesenheiten` (A5 Urlaub) | PASS | **PASS** — `urlaub` · `antrag` · `offen` · `genehmigt` ; `abwesen` · `krank` |
+| ③-7 | `/auditmappe` | PASS (écran) | **PASS** — 18 ancres, `audit` · `mappe` |
+| ③-8 | `/abweichungen` | PASS (écran) | **PASS** — 50 ancres, `abweichung` · `maßnahme` |
+| ③-12 | `/verlauf` | PASS (lent) | **PASS** — **posé à 58,4 s** |
+| ③-13 | `/ln` | BLOCKED_ENV | **BLOCKED_ENV — inchangé** : jamais posé en **160 s**, 27 ancres, coque rendue |
+
+> **Les §③-⑥ valent désormais sur le morceau servi aujourd'hui.** Aucun
+> verdict ne bascule d'un morceau à l'autre — ni dans un sens ni dans
+> l'autre. Et `BLANC-CANDIDAT-QM-LN-VOLET-SANS-FIN-01` se renforce : `/ln`
+> ne se pose pas davantage sur `D4ndsxHK` que sur `BpVJWF4F`, **160 s cette
+> fois**, pendant que les 34 autres vues du profil se posent en moins de
+> deux secondes. Ce n'est pas la charge du staging.
+
+*(Les 7 cibles ouvrent et portent chacune les mots attendus ; 7/7 posées.)*
+
+### ⚠ UN SECOND POINT §7, QUE CETTE RE-CERTIFICATION FAIT SORTIR
+
+La question tranchée pour `patience-verlauf.png` **ne concernait pas que lui**.
+En comptant au passage les porteurs de nom de chaque écran — **des comptes,
+jamais des noms** :
+
+| écran | porteurs de nom | un PNG poussé le montre ? |
+|---|---|---|
+| `/dokumente` | **1 079** | non |
+| `/verlauf` | **300** | *(recadré au bloc 15)* |
+| **`/fuel`** | **74** | **oui** — `train3-fuel.png`, `detail-fuel-anfragen.png` |
+| **`/projekte`** | **60** | **oui** — `train3-projekte.png` |
+| `/berichte` | 41 | non |
+| `/fzliste` | 40 | non |
+| `/durchfuehrung` | 27 | non |
+| `/schulungen` | 19 | non |
+| `/msgs`, `/ln`, `/psakleidung`, **`/antr`**, `/dokumentation` | 7, 6, 4, **4**, 1 | `/ln` → `patience-ln.png` ; `/antr` → `train3-antr.png` |
+
+> **Et je donne la limite de cette mesure avant qu'on s'y appuie** : mon
+> sélecteur (`.kf-chip` entre autres) compte des **pastilles**, pas des
+> personnes. Une pastille peut porter un chantier, un véhicule, un statut.
+> **1 079 sur `/dokumente` est manifestement un compte de pastilles**, pas de
+> salariés. Ces chiffres **ne prouvent rien** ; ils disent seulement **où
+> regarder**.
+>
+> **Ce qu'il faut en faire** : quatre PNG déjà poussés — `train3-fuel.png`,
+> `detail-fuel-anfragen.png`, `train3-projekte.png`, `train3-antr.png` (et
+> `patience-ln.png`, plus douteux) — montrent des écrans qui portent des
+> pastilles nominatives. **Je n'ai rien fait sur eux** : la coordination a
+> tranché pour un fichier, pas pour cinq, et je ne transporte pas une
+> décision d'un objet à un autre. L'outil du bloc 15 est générique : il
+> recadre n'importe quel écran sous garde géométrique, et il refuse d'écrire
+> si un porteur de nom tombe dans le cadre. Dites-moi lesquels.
+
+**Preuves** : `RELEVE-RECERT-porte-{0-12,12-24,24-35,13-14,27-28}.json`,
+`RELEVE-RECERT-interdits-{0-17,17-33}.json`,
+`RELEVE-RECERT-cibles-0-7.json`.
