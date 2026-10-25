@@ -1343,20 +1343,37 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
     </section>
     <ProtokollListe fp={fp} toast={toast} drole={drole} schreibRechte={schreibRechte} akteur={akteur} />
     {/* Q58 (02.09.2026) : la Rückgabe ne se signe plus par n'importe qui. Cet
-        écran EST celui du Fuhrpark (il porte déjà wer="Fuhrpark-Manager") — il
-        nomme donc son rôle, et le flux QR self-service, lui, ne le nomme pas :
-        là-bas, seul le conducteur courant peut signer. */}
+        écran EST celui du Fuhrpark — la SIGNATURE du protocole nomme donc son
+        rôle (wer="Fuhrpark-Manager", juste en dessous), et le flux QR
+        self-service, lui, ne le nomme pas : là-bas, seul le conducteur courant
+        peut signer. 25.10.2026 : ne pas lire ce « il porte déjà » comme valant
+        pour tout l'écran — le Postfach, qui JOURNALISE un dépôt au lieu de
+        signer un protocole, nomme désormais la personne (`wer={akteur}`). */}
     {protFz && <FahrzeugProtokollSheet fahrzeug={protFz} fp={fp} mitarbeiter={mitarbeiter}
       wer="Fuhrpark-Manager" rolle="fuhrpark" toast={toast} onClose={() => setProtFz(null)} />}
     {/* 11.09.2026, reprise — `drole` manquait ici : le téléchargement du
         Fahrzeugpostfach part au journal SANS rôle, et « qui a emporté le
         dossier d'un véhicule » est justement ce qu'on relit. */}
-    {postfach && <FahrzeugPostfach f={postfach.f} fp={fp} wer="Fuhrpark-Manager" drole={drole}
+    {/* 25.10.2026 · GATE SWEEP ⓿ — LE POSTFACH NOMME LA PERSONNE, PAS LE RÔLE.
+        `wer` voyage jusqu'au journal (`fuhrparkRepository.fahrzeugDokumentAnlegen`
+        écrit `akteur: neu.wer`, repository.js:1094) ET s'affiche dans la liste des
+        pièces. Il portait le littéral « Fuhrpark-Manager » : le Verlauf ne pouvait
+        donc pas dire QUI a déposé la pièce, alors que `rolle` l'indiquait déjà.
+        M4 tient ce rouge ouvert exprès (`banc/pruefer.mjs:124-128` : « le journal y
+        enregistre un RÔLE là où il doit enregistrer une personne. Les absorber
+        serait éteindre le défaut au lieu de le montrer »). `akteur` (l.2266) est
+        déjà la bonne valeur : la personne de session, le libellé du rôle en repli —
+        donc rien ne régresse quand il n'y a pas de session nommée.
+        LA SIGNATURE DE LA RÜCKGABE NE CHANGE PAS : Q58 (02.09.2026) a décidé que
+        le protocole se signe du RÔLE, pour le distinguer du flux QR self-service
+        où seul le conducteur signe. Les deux `FahrzeugProtokollSheet` gardent donc
+        leur littéral, et c'est une décision, pas un oubli. */}
+    {postfach && <FahrzeugPostfach f={postfach.f} fp={fp} wer={akteur} drole={drole}
       artStart={postfach.artStart} toast={toast} onClose={() => setPostfach(null)} />}
   </>);
 }
 
-function PostfachTab({ fp, toast, drole = "" }) {
+function PostfachTab({ fp, toast, drole = "", akteur = "" }) {
   const [postfach, setPostfach] = useState(null);
   return (<>
     <section className="sec">
@@ -1382,7 +1399,8 @@ function PostfachTab({ fp, toast, drole = "" }) {
         </div>
       </div>
     </section>
-    {postfach && <FahrzeugPostfach f={postfach} fp={fp} wer="Fuhrpark-Manager" drole={drole} toast={toast} onClose={() => setPostfach(null)} />}
+    {/* 25.10.2026 · GATE SWEEP ⓿ — la personne, pas le rôle (voir ProtokollTab). */}
+    {postfach && <FahrzeugPostfach f={postfach} fp={fp} wer={akteur} drole={drole} toast={toast} onClose={() => setPostfach(null)} />}
   </>);
 }
 
@@ -1390,7 +1408,7 @@ function PostfachTab({ fp, toast, drole = "" }) {
 // 11.09.2026, reprise — `drole` traverse jusqu'au Fahrzeugpostfach : le
 // téléchargement du dossier laisse sa ligne au journal AVEC le rôle de celui
 // qui l'emporte, ici comme dans les trois autres onglets.
-function AdacTab({ fp, toast, drole = "" }) {
+function AdacTab({ fp, toast, drole = "", akteur = "" }) {
   const [edit, setEdit] = useState(null); // {id, adac, adacNummer, adacBis}
   const [postfach, setPostfach] = useState(null);
   const mit = (fp.fahrzeuge || []).filter((f) => f.adac).length;
@@ -1437,7 +1455,8 @@ function AdacTab({ fp, toast, drole = "" }) {
         </div>
       </div>
     </section>
-    {postfach && <FahrzeugPostfach f={postfach} fp={fp} wer="Fuhrpark-Manager" drole={drole} artStart="adac" toast={toast} onClose={() => setPostfach(null)} />}
+    {/* 25.10.2026 · GATE SWEEP ⓿ — la personne, pas le rôle (voir ProtokollTab). */}
+    {postfach && <FahrzeugPostfach f={postfach} fp={fp} wer={akteur} drole={drole} artStart="adac" toast={toast} onClose={() => setPostfach(null)} />}
   </>);
 }
 
@@ -1480,15 +1499,19 @@ function ZuordnungTab({ fp, mitarbeiter, toast, akteur, drole = "", schreibRecht
     </section>
     <ProtokollListe fp={fp} toast={toast} drole={drole} schreibRechte={schreibRechte} akteur={akteur} />
     {/* Q58 (02.09.2026) : la Rückgabe ne se signe plus par n'importe qui. Cet
-        écran EST celui du Fuhrpark (il porte déjà wer="Fuhrpark-Manager") — il
-        nomme donc son rôle, et le flux QR self-service, lui, ne le nomme pas :
-        là-bas, seul le conducteur courant peut signer. */}
+        écran EST celui du Fuhrpark — la SIGNATURE du protocole nomme donc son
+        rôle (wer="Fuhrpark-Manager", juste en dessous), et le flux QR
+        self-service, lui, ne le nomme pas : là-bas, seul le conducteur courant
+        peut signer. 25.10.2026 : ne pas lire ce « il porte déjà » comme valant
+        pour tout l'écran — le Postfach, qui JOURNALISE un dépôt au lieu de
+        signer un protocole, nomme désormais la personne (`wer={akteur}`). */}
     {protFz && <FahrzeugProtokollSheet fahrzeug={protFz} fp={fp} mitarbeiter={mitarbeiter}
       wer="Fuhrpark-Manager" rolle="fuhrpark" toast={toast} onClose={() => setProtFz(null)} />}
     {/* 11.09.2026, reprise — `drole` manquait ici : le téléchargement du
         Fahrzeugpostfach part au journal SANS rôle, et « qui a emporté le
         dossier d'un véhicule » est justement ce qu'on relit. */}
-    {postfach && <FahrzeugPostfach f={postfach.f} fp={fp} wer="Fuhrpark-Manager" drole={drole}
+    {/* 25.10.2026 · GATE SWEEP ⓿ — la personne, pas le rôle (voir ProtokollTab). */}
+    {postfach && <FahrzeugPostfach f={postfach.f} fp={fp} wer={akteur} drole={drole}
       artStart={postfach.artStart} toast={toast} onClose={() => setPostfach(null)} />}
   </>);
 }
@@ -2286,9 +2309,9 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
     case "fzzuord":    return <div className="jt-tor" data-anker="fzzuord"><ZuordnungTab fp={fp} mitarbeiter={ma} toast={toast} akteur={akteur} drole={drole} schreibRechte={schreibRechte} /></div>;
     // Wortlaut 23.07 (9) : le paquet Fuhrpark en MENUS PRINCIPAUX.
     case "fzprotokoll": return <div className="jt-tor" data-anker="fzprotokoll"><ProtokollTab fp={fp} mitarbeiter={ma} toast={toast} drole={drole} schreibRechte={schreibRechte} akteur={akteur} /></div>;
-    case "fzpostfach":  return <div className="jt-tor" data-anker="fzpostfach"><PostfachTab fp={fp} toast={toast} drole={drole} /></div>;
+    case "fzpostfach":  return <div className="jt-tor" data-anker="fzpostfach"><PostfachTab fp={fp} toast={toast} drole={drole} akteur={akteur} /></div>;
     case "fzfuehrerschein": return <div className="jt-tor" data-anker="fzfuehrerschein"><FuehrerscheinPanel fp={fp} mitarbeiter={ma} toast={toast} /></div>;
-    case "fzadac":     return <div className="jt-tor" data-anker="fzadac"><AdacTab fp={fp} toast={toast} drole={drole} /></div>;
+    case "fzadac":     return <div className="jt-tor" data-anker="fzadac"><AdacTab fp={fp} toast={toast} drole={drole} akteur={akteur} /></div>;
     case "fzwartung":  return <WartungTab fp={fp} />;
     case "fzereignis": return <EreignisseTab fp={fp} toast={toast} />;
     case "fzfahrten":  return <FahrtenTab fp={fp} mitarbeiter={ma} data={data} />;
