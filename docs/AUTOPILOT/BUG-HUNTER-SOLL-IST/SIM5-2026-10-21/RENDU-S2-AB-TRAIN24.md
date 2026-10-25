@@ -15,10 +15,14 @@ Comptes : `p-rolle-lohn` et `p-rolle-qm` — les deux du périmètre S2
 | **`azk_korrektur_gesetzt` remplit « Grund » au CSV** | **PASS** | colonne 7, motif entier |
 | **`azk_korrektur_zurueckgenommen` porte `💬`** | **PASS** | 1 ligne provoquée, 1 avec `💬` |
 | **`azk_korrektur_zurueckgenommen` remplit « Grund »** | **PASS** | colonne 7, motif entier |
-| `lohn_sonderfall_gesetzt` | **BLOCKED_ENV** | la porte n'existe pas : aucune journée d'Einsatz ≥ 22.10.2026 |
+| `lohn_sonderfall_gesetzt` | **BLOCKED_ENV** | la porte n'existe pas : aucune journée d'Einsatz ≥ 22.10.2026 — **cause remontée (⑤ b) : les cinq sont `GESPERRT`, 15 Dokumenttypen sur 24 sont `Pflicht`** |
 | `lohn_sonderfall_aufgehoben` | **BLOCKED_ENV** | idem — et le geste de pose est son prérequis |
 | témoin `azk_korrektur` inchangé | **PASS** | 2 lignes, 2 avec `💬` — les mêmes qu'avant la pose |
 | *(trouvé en chemin)* le Verlauf double une entrée pendant la rotation | **ÉCART CANDIDAT** | voir ⑦ |
+
+> Les deux `BLOCKED_ENV` ne sont pas des cases restées vides : le 25.10,
+> `LOT KW45` a mesuré **pourquoi** la porte n'existe pas — les cinq salariés
+> du jeu sont `GESPERRT`, et la levée n'appartient à aucun lot (⑤ b, ⑫).
 
 **Le correctif du train 24 tient sur la moitié des portes qu'il touche, et
 cette moitié est prouvée par le comportement, pas par le paquet.** Les deux
@@ -51,6 +55,16 @@ Le md5 de la tête est bien celui que le paquet du train 24 annonce.
 **Les six passes sont homogènes** : mêmes maillons au début et à la fin,
 `index-D4ndsxHK` à l'écran à l'ouverture comme à la fermeture. Aucune passe
 mixte, aucune à jeter.
+
+**Corroboré de l'extérieur, et c'est mieux qu'un auto-contrôle.** Le lot
+`LOT KW45` a relevé la bascule du bord **`index-BpVJWF4F.js` →
+`index-D4ndsxHK.js` dans la fenêtre ]12:05:30Z ; 12:08:03Z]**, par des mesures
+qui ne sont pas les miennes. J'ai confronté mes onze relevés à cette heure :
+le plus ancien horodatage que je porte est **12:27:45 Z** et le plus récent
+**13:10:16 Z**. Toute ma campagne tient donc **vingt minutes après la fin de
+la bascule**, et aucune de mes passes n'a pu la traverser. Ma garde disait
+« homogène » ; une horloge étrangère dit *pourquoi* elle ne pouvait pas dire
+autre chose.
 
 ---
 
@@ -172,7 +186,9 @@ refus **juste**. Je n'ai rien rouvert : rouvrir un mois pour faire passer une
 mesure est exactement le geste que les consignes interdisent — et la décision
 du 22.10 14 h 45 (point 2) le dit déjà, « Octobre RESTE clos […] novembre
 n'est pas clos ». La mesure s'est donc jouée sur **2026-11**, le mois ouvert,
-celui de la KW45 que la campagne joue.
+celui de la KW45 que la campagne joue. `LOT KW45` a capturé le même refus de son
+côté, dans d'autres mots de l'app (« Monat 2026-10 ist abgeschlossen — erst
+den Monat wieder öffnen ») et ne l'a pas rouvert non plus.
 
 ### b. La porte Sonderfall n'existe pas aujourd'hui
 
@@ -188,9 +204,39 @@ des semaines d'**absence payée** au Wochen-Verlauf. **BLANC NOMMÉ** : objet du
 monde pas encore créé. Je ne sème pas — ce n'est ni mon périmètre ni mon droit,
 et fabriquer un Einsatz pour faire passer une mesure est interdit.
 
-La demande est déposée dans `DEMANDES-MA.jsonl` à l'intention de S1, le semeur
-du monde. Elle ne demande rien de neuf : les Einsätze de la KW45
-(02-06.11.2026) sont déjà au plan de la campagne (CONSIGNES l. 705).
+La demande a été déposée dans `DEMANDES-MA.jsonl`, puis **portée à la main à
+`LOT KW45`** quand j'ai vu que S1 était archivée (voir ⑫). Elle ne demandait
+rien de neuf : les Einsätze de la KW45 (02-06.11.2026) sont déjà au plan de la
+campagne (CONSIGNES l. 705).
+
+**`LOT KW45` a répondu le 25.10, et le blanc n'est plus inconnu : il est
+mesuré.** Ce n'est pas un refus de sa part — c'est l'app qui refuse, et pour
+une cause qu'elle a nommée :
+
+> Les cinq salariés du jeu sont **`GESPERRT`**. `LOT KW45` a joué sur M01 la
+> chaîne complète que la source prescrit (dépôt S013 + étape 14 `geprüft` +
+> les trois fonctions de la fixture) : M01 reste `GESPERRT` sur ses trois
+> fonctions, et `verwaltung.aufnahme-schirm` est rendu — or il ne l'est que si
+> `!planbar`. **Sans `planbar`, aucun Einsatz ne se pose**, ni en KW45 ni
+> ailleurs. La cause : **15 Dokumenttypen sur 24 sont cochés `Pflicht`**, dont
+> les 13 Prüfungsscheine du catalogue, et un type `Pflicht` ferme *toutes* les
+> fonctions de *tout le monde*.
+
+Deux détails de cette réponse valent d'être retenus ici. D'abord elle a
+**re-mesuré le verrou sur `index-D4ndsxHK.js`** : le train 24 n'y a rien
+changé — mon blanc n'est donc pas un effet de bord du correctif que je teste.
+Ensuite les deux sorties possibles (déposer ~75 pièces, ou décocher les
+`Pflicht`) **n'appartiennent ni à elle ni à moi** : la première fabriquerait
+des données pour faire passer une mesure, la seconde est une décision de
+configuration du monde. **Le blanc reste donc ouvert, et c'est la bonne
+réponse.** Source : branche `sim5-kw45-deblocage`, pièces
+`REMESURE-25-10/KW45/10-…` et `12-TEMPS8-LARGEUR-PFLICHT.md`, preuves
+`evidence/temps6b-planbar/` et `evidence/temps8-pflicht/`.
+
+> **Ce que je ne reprends pas à mon compte.** Je n'ai pas rejoué ces mesures :
+> je ne possède ni le compte `p-rolle-verwaltung` ni le droit d'ouvrir ces
+> écrans. Je les cite comme le témoignage d'un autre lot, avec ses pièces,
+> pas comme un fait que j'aurais établi.
 
 > À noter pour qui reprendra : même si la journée existait en octobre,
 > `sonderfall.js#monatZu` opposerait le même mois clos qu'en (a). La porte ne
@@ -401,12 +447,21 @@ manquait à ce compte.
 
 **Une collision de compte que je dois avouer.** `p-rolle-qm` est dans mon
 périmètre, mais la règle « un compte = une session » ne regarde pas les
-périmètres. J'ai ouvert ce compte **cinq fois** entre ~12:54 et ~14:20
-(UTC+1) — connexions et lectures seules, aucune écriture — alors que la
-session `LOT QM train 3` tournait. Si la rotation de jeton est en vigueur,
-chacune de mes connexions a pu l'éjecter. Je l'ai prévenue (message du
-25.10), avec la fenêtre horaire, pour qu'un écran revenu à la connexion
-dans cet intervalle ne parte pas en défaut de l'app. Je n'y touche plus sans
+périmètres. J'ai ouvert ce compte **cinq fois** entre **12:53 et 13:10 Z**
+(13:53–14:10 locales) — connexions et lectures seules, aucune écriture —
+alors que la session `LOT QM train 3` tournait. Si la rotation de jeton est
+en vigueur, chacune de mes connexions a pu l'éjecter ; je l'ai prévenue le
+25.10 pour qu'un écran revenu à la connexion dans cet intervalle ne parte pas
+en défaut de l'app.
+
+> **Et j'ai dû lui écrire deux fois, parce que ma première fenêtre était
+> fausse.** J'avais annoncé « ~12:54 à ~14:20 (UTC+1) » : j'avais lu mes
+> horodatages en Z et les avais étiquetés locaux. La vraie fenêtre commence
+> **une heure plus tard**. Une fenêtre trop large n'est pas une prudence ici —
+> elle invite précisément le faux rouge contre lequel je la prévenais, en lui
+> offrant de m'attribuer une déconnexion de 12:54 qui n'était pas moi.
+> Vérifié sur les horodatages des onze relevés, les deux bornes comprises, et
+> corrigé auprès d'elle. Je n'y touche plus sans
 son feu vert. **Pourquoi je n'ai pas pu l'éviter** : `p-rolle-lohn` écrit le
 journal et ne peut pas le lire (`roles.js:354`, la liste `lohn` ne contient
 pas `verlauf`) — la relecture devait passer par un second compte.
@@ -469,16 +524,24 @@ session vivante qui joue cette semaine, `LOT KW45 — étape 14 et affectations`
 La ligne JSONL reste au dépôt, suivie d'une seconde qui note le report : on
 n'efface pas une demande, on dit où elle est allée.
 
-1. **`LOT KW45` (à défaut de S1, archivée)** — semer les Einsätze de la KW45
-   (02-06.11.2026) pour au moins un des cinq salariés du jeu. C'est **déjà son
-   plan** (CONSIGNES l.705) : je ne demande aucune donnée fabriquée pour ma
-   mesure. Sans ce jour, `lohn_sonderfall_gesetzt` et
-   `lohn_sonderfall_aufgehoben` restent `BLOCKED_ENV` — ce qui est une réponse
-   honnête, pas un échec à rattraper de force.
-2. **S2 (moi), dès que (1) est posé** — rejouer les gestes 3 et 4 sur
-   **novembre**, relire par QM (après accord de `LOT QM train 3`), fermer les
-   deux dernières cases.
-3. **`LOT n°484` — et surtout PAS O7.** L'entrée du Verlauf comptée deux fois
+1. **~~`LOT KW45`~~ — répondu le 25.10 : elle NE PEUT PAS semer, et la cause
+   est nommée.** Les cinq sont `GESPERRT` faute de `planbar`, parce que 15
+   Dokumenttypen sur 24 sont `Pflicht` (détail et pièces en ⑤ b). Les deux
+   sorties — déposer ~75 pièces que la source ne prescrit pas, ou décocher les
+   `Pflicht` — ne sont **ni les siennes ni les miennes** : l'une fabrique des
+   données pour faire passer une mesure, l'autre reconfigure le monde en
+   pleine campagne. **La demande est close. Le blanc reste, et il est désormais
+   expliqué.**
+2. **La coordination (ou Wilfrid)** — trancher sur les 15 `Pflicht` : les
+   laisser et accepter que le Sonderfall reste injouable en SIM5, ou les
+   ouvrir. C'est une décision de configuration du monde, personne d'autre ne
+   l'a. **Tant qu'elle n'est pas prise, `lohn_sonderfall_gesetzt` et
+   `lohn_sonderfall_aufgehoben` restent `BLOCKED_ENV` — et c'est le verdict
+   juste, pas un travail inachevé.**
+3. **S2 (moi), dès que (2) est tranché dans le sens de l'ouverture** — rejouer
+   les gestes 3 et 4 sur **novembre**, relire par QM (après accord de
+   `LOT QM train 3`), fermer les deux dernières cases. ~15 min.
+4. **`LOT n°484` — et surtout PAS O7.** L'entrée du Verlauf comptée deux fois
    quand l'archive est dépliée (⑦) est routée, pas réparée. Je n'ai **pas**
    ouvert O7 : la session `LOT n°484 — le paquet qui ne borne pas`
    (`session_01JyNw1im67FbYdHJ7F4x9ub`, branche `lot-n484-paquet`) **tourne en
@@ -492,7 +555,7 @@ n'efface pas une demande, on dit où elle est allée.
    d'instrument du dépliage). La fiche de routage
    `VERLAUF-DOPPELZAEHLUNG-ARCHIV-01` reste dans `ROUTAGE.jsonl` : la
    coordination tranche qui porte la correction.
-4. **Wilfrid** — la moitié « après » **en production**. Elle ne m'appartient
+5. **Wilfrid** — la moitié « après » **en production**. Elle ne m'appartient
    pas, elle est interdite à tout lot, et je ne l'ai pas jouée. Elle attend un
    ordre explicite qui **nomme** qui la joue : aucune recommandation de ma part
    ne la couvre, et « suis tes recommandations » ne l'ouvre donc pas.
