@@ -726,9 +726,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.mitarbeiterEntfernt (src/modules/verwaltung/repository.js:3468)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.mitarbeiterEntfernt (src/modules/verwaltung/repository.js:3487)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/verwaltung/repository.js:3468",
+   "torOrt": "src/modules/verwaltung/repository.js:3487",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",

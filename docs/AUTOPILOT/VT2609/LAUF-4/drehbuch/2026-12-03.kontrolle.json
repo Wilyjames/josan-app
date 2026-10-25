@@ -12327,9 +12327,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypenDublettenZusammenfuehren (src/modules/verwaltung/repository.js:3495)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypenDublettenZusammenfuehren (src/modules/verwaltung/repository.js:3514)",
    "tor": "verwaltungRepository.dokumentTypenDublettenZusammenfuehren",
-   "torOrt": "src/modules/verwaltung/repository.js:3495",
+   "torOrt": "src/modules/verwaltung/repository.js:3514",
    "eingabe": {},
    "erwartet": {
     "ergebnis": "ok"
@@ -12374,9 +12374,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeEntscheiden (src/modules/verwaltung/repository.js:3519)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeEntscheiden (src/modules/verwaltung/repository.js:3538)",
    "tor": "verwaltungRepository.einsatzFreigabeEntscheiden",
-   "torOrt": "src/modules/verwaltung/repository.js:3519",
+   "torOrt": "src/modules/verwaltung/repository.js:3538",
    "eingabe": {
     "antragId": "{antrag:Urlaub m03 du 2026-11-30, décision tentée après la clôture du 03.12}",
     "status": "freigegeben",
@@ -12405,7 +12405,7 @@
      "porte": "verwaltungRepository.einsatzFreigabeEntscheiden",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2323",
+     "zeile": "src/modules/verwaltung/repository.js:2342",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
@@ -12443,9 +12443,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenSpeichern (src/modules/verwaltung/repository.js:3533)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenSpeichern (src/modules/verwaltung/repository.js:3552)",
    "tor": "verwaltungRepository.kostenSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3533",
+   "torOrt": "src/modules/verwaltung/repository.js:3552",
    "eingabe": {
     "kategorie": "verpflegung",
     "kategorieFrei": "",
@@ -12478,7 +12478,7 @@
      "porte": "verwaltungRepository.kostenSpeichern",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2861",
+     "zeile": "src/modules/verwaltung/repository.js:2880",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
@@ -12517,9 +12517,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLiefern (src/modules/verwaltung/repository.js:3554)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLiefern (src/modules/verwaltung/repository.js:3573)",
    "tor": "verwaltungRepository.psaBestellungLiefern",
-   "torOrt": "src/modules/verwaltung/repository.js:3554",
+   "torOrt": "src/modules/verwaltung/repository.js:3573",
    "eingabe": {
     "id": "vt2609-psa-best-nov-a"
    },
@@ -12544,7 +12544,7 @@
      "porte": "verwaltungRepository.psaBestellungLiefern",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3209",
+     "zeile": "src/modules/verwaltung/repository.js:3228",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
@@ -12582,9 +12582,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungSpeichern (src/modules/verwaltung/repository.js:3553)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungSpeichern (src/modules/verwaltung/repository.js:3572)",
    "tor": "verwaltungRepository.psaBestellungSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3553",
+   "torOrt": "src/modules/verwaltung/repository.js:3572",
    "eingabe": {
     "id": "vt2609-psa-best-nov-neu",
     "artikelId": "vt2609-psa-art-weste",
@@ -12615,7 +12615,7 @@
      "porte": "verwaltungRepository.psaBestellungSpeichern",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3165",
+     "zeile": "src/modules/verwaltung/repository.js:3184",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
@@ -12653,9 +12653,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungSpeichern (src/modules/verwaltung/repository.js:3498)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungSpeichern (src/modules/verwaltung/repository.js:3517)",
    "tor": "verwaltungRepository.schulungSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3498",
+   "torOrt": "src/modules/verwaltung/repository.js:3517",
    "eingabe": {
     "id": "vt2609-up-m04-2026-11-27",
     "mitarbeiterId": "m04",
@@ -12724,9 +12724,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.standardTypenSicherstellen (src/modules/verwaltung/repository.js:3494)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.standardTypenSicherstellen (src/modules/verwaltung/repository.js:3513)",
    "tor": "verwaltungRepository.standardTypenSicherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3494",
+   "torOrt": "src/modules/verwaltung/repository.js:3513",
    "eingabe": {},
    "erwartet": {
     "ergebnis": "ok"
@@ -17611,9 +17611,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeZurueckziehen (src/modules/verwaltung/repository.js:3521)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeZurueckziehen (src/modules/verwaltung/repository.js:3540)",
    "tor": "verwaltungRepository.einsatzFreigabeZurueckziehen",
-   "torOrt": "src/modules/verwaltung/repository.js:3521",
+   "torOrt": "src/modules/verwaltung/repository.js:3540",
    "eingabe": {
     "antragId": "{antrag:Urlaub m03 du 2026-11-30, décidé, reprise tentée après la clôture du 03.12}",
     "grund": "LAUF 4, essai : reprise d'une décision sur un congé de novembre",
@@ -17623,7 +17623,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat ist abgeschlossen — erst den Monat wieder öffnen",
-    "quelle": "src/modules/verwaltung/repository.js:2396"
+    "quelle": "src/modules/verwaltung/repository.js:2415"
    },
    "lesen": [
     {
@@ -17641,11 +17641,11 @@
      "porte": "verwaltungRepository.einsatzFreigabeZurueckziehen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2394",
+     "zeile": "src/modules/verwaltung/repository.js:2413",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat ist abgeschlossen — erst den Monat wieder öffnen",
-     "quelle": "src/modules/verwaltung/repository.js:2396"
+     "quelle": "src/modules/verwaltung/repository.js:2415"
     }
    ],
    "deckt": [
@@ -17680,9 +17680,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenLoeschen (src/modules/verwaltung/repository.js:3543)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenLoeschen (src/modules/verwaltung/repository.js:3562)",
    "tor": "verwaltungRepository.kostenLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3543",
+   "torOrt": "src/modules/verwaltung/repository.js:3562",
    "eingabe": {
     "id": "{kosten:Verpflegung VT2609-B02 Mannheim · LAUF 4 essai, datée du 2026-11-27, retrait tenté après la clôture du 03.12}",
     "grund": "LAUF 4, essai : retrait d'une position de novembre",
@@ -17709,7 +17709,7 @@
      "porte": "verwaltungRepository.kostenLoeschen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2927",
+     "zeile": "src/modules/verwaltung/repository.js:2946",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
@@ -17747,9 +17747,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.personalakteTrennen (src/modules/verwaltung/repository.js:3472)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.personalakteTrennen (src/modules/verwaltung/repository.js:3491)",
    "tor": "verwaltungRepository.personalakteTrennen",
-   "torOrt": "src/modules/verwaltung/repository.js:3472",
+   "torOrt": "src/modules/verwaltung/repository.js:3491",
    "eingabe": {},
    "erwartet": {
     "ergebnis": "ok"
@@ -17800,9 +17800,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLoeschen (src/modules/verwaltung/repository.js:3565)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLoeschen (src/modules/verwaltung/repository.js:3584)",
    "tor": "verwaltungRepository.psaBestellungLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3565",
+   "torOrt": "src/modules/verwaltung/repository.js:3584",
    "eingabe": {
     "id": "vt2609-psa-best-nov-b",
     "grund": "LAUF 4, essai CLOSED MONTH : commande de novembre après la clôture",
@@ -17829,7 +17829,7 @@
      "porte": "verwaltungRepository.psaBestellungLoeschen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3287",
+     "zeile": "src/modules/verwaltung/repository.js:3306",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
@@ -17867,9 +17867,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaLieferungStornieren (src/modules/verwaltung/repository.js:3568)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaLieferungStornieren (src/modules/verwaltung/repository.js:3587)",
    "tor": "verwaltungRepository.psaLieferungStornieren",
-   "torOrt": "src/modules/verwaltung/repository.js:3568",
+   "torOrt": "src/modules/verwaltung/repository.js:3587",
    "eingabe": {
     "id": "vt2609-psa-best-nov-d",
     "grund": "LAUF 4, essai CLOSED MONTH : livraison de novembre après la clôture",
@@ -17897,7 +17897,7 @@
      "porte": "verwaltungRepository.psaLieferungStornieren",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3252",
+     "zeile": "src/modules/verwaltung/repository.js:3271",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
@@ -17935,9 +17935,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungLoeschen (src/modules/verwaltung/repository.js:3506)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungLoeschen (src/modules/verwaltung/repository.js:3525)",
    "tor": "verwaltungRepository.schulungLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3506",
+   "torOrt": "src/modules/verwaltung/repository.js:3525",
    "eingabe": {
     "id": "vt2609-up-m05-2026-11-27",
     "grund": "LAUF 4, essai CLOSED MONTH : Schulung de novembre après la clôture",
@@ -18002,9 +18002,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.uebertragVerfallAufheben (src/modules/verwaltung/repository.js:3531)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.uebertragVerfallAufheben (src/modules/verwaltung/repository.js:3550)",
    "tor": "verwaltungRepository.uebertragVerfallAufheben",
-   "torOrt": "src/modules/verwaltung/repository.js:3531",
+   "torOrt": "src/modules/verwaltung/repository.js:3550",
    "eingabe": {
     "jahr": 2025,
     "grund": "LAUF 4, essai CLOSED MONTH : Verfall de 2025 démenti",
@@ -18032,7 +18032,7 @@
      "porte": "verwaltungRepository.uebertragVerfallAufheben",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2524",
+     "zeile": "src/modules/verwaltung/repository.js:2543",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
@@ -18070,9 +18070,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3516)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3535)",
    "tor": "verwaltungRepository.urlaubStornieren",
-   "torOrt": "src/modules/verwaltung/repository.js:3516",
+   "torOrt": "src/modules/verwaltung/repository.js:3535",
    "eingabe": {
     "maId": "m15",
     "antragId": "vt2609-urlaub-m15-2026-11-30",
@@ -18101,7 +18101,7 @@
      "porte": "verwaltungRepository.urlaubStornieren",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2732",
+     "zeile": "src/modules/verwaltung/repository.js:2751",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
@@ -19057,9 +19057,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentEndgueltigLoeschen (src/modules/verwaltung/repository.js:3485)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentEndgueltigLoeschen (src/modules/verwaltung/repository.js:3504)",
    "tor": "verwaltungRepository.dokumentEndgueltigLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3485",
+   "torOrt": "src/modules/verwaltung/repository.js:3504",
    "eingabe": {
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-27, purge tentée après la clôture du 03.12}",
     "typName": "Aufenthaltstitel und Arbeitserlaubnis",
@@ -19128,9 +19128,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentWiederherstellen (src/modules/verwaltung/repository.js:3487)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentWiederherstellen (src/modules/verwaltung/repository.js:3506)",
    "tor": "verwaltungRepository.dokumentWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3487",
+   "torOrt": "src/modules/verwaltung/repository.js:3506",
    "eingabe": {
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-27, retour tenté après la clôture du 03.12}",
     "typName": "Aufenthaltstitel und Arbeitserlaubnis",
@@ -19199,9 +19199,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenWiederherstellen (src/modules/verwaltung/repository.js:3545)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenWiederherstellen (src/modules/verwaltung/repository.js:3564)",
    "tor": "verwaltungRepository.kostenWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3545",
+   "torOrt": "src/modules/verwaltung/repository.js:3564",
    "eingabe": {
     "id": "{kosten:Verpflegung VT2609-B02 Mannheim · LAUF 4 essai, au Papierkorb, datée du 2026-11-27, retour tenté après la clôture du 03.12}",
     "grund": "LAUF 4, essai : retour d'une position de novembre",
@@ -19229,7 +19229,7 @@
      "porte": "verwaltungRepository.kostenWiederherstellen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2976",
+     "zeile": "src/modules/verwaltung/repository.js:2995",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
@@ -19267,9 +19267,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungWiederherstellen (src/modules/verwaltung/repository.js:3566)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungWiederherstellen (src/modules/verwaltung/repository.js:3585)",
    "tor": "verwaltungRepository.psaBestellungWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3566",
+   "torOrt": "src/modules/verwaltung/repository.js:3585",
    "eingabe": {
     "id": "vt2609-psa-best-nov-c",
     "grund": "LAUF 4, essai CLOSED MONTH : commande de novembre après la clôture",
@@ -19297,7 +19297,7 @@
      "porte": "verwaltungRepository.psaBestellungWiederherstellen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3350",
+     "zeile": "src/modules/verwaltung/repository.js:3369",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
@@ -19335,9 +19335,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungWiederherstellen (src/modules/verwaltung/repository.js:3508)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungWiederherstellen (src/modules/verwaltung/repository.js:3527)",
    "tor": "verwaltungRepository.schulungWiederherstellen",
-   "torOrt": "src/modules/verwaltung/repository.js:3508",
+   "torOrt": "src/modules/verwaltung/repository.js:3527",
    "eingabe": {
     "id": "vt2609-up-m07-2026-11-27",
     "grund": "LAUF 4, essai CLOSED MONTH : Schulung de novembre après la clôture",
