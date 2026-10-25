@@ -620,3 +620,338 @@ son mois autrement que `datum` est exposée, et `abschlussRepository.oeffnen` (f
 `eingabe.monat: "2026-10"`, `tag: "2026-11-26"`) en est une.
 
 **État D2 : 6 des 10 cellules ont un verdict.**
+
+## D2 ③ — `kanalRepository.senden` AUDIT : le canal signe du nom du canal
+
+**Banc** : `src/__tests__/lauf4/gs0-d2-le-canal-signe-du-nom-du-canal.test.js` — 4/4.
+**Preuve** : `BEWEIS-BANC-2026-12-16.jsonl:96` — « aucune entrée au nom de « VT2609 LN-Management ·
+Carla Ihde » (vus : **Kanal**) ». L'entrée EST là, au bon domaine, à la bonne action ; elle est signée
+du nom du tuyau — ni une personne, ni un rôle.
+
+**La porte écrit** (`ln/kanalRepository.js:101`) `akteur: vonName || vonRolle || "Kanal"`, et l'entrée
+du geste ne nomme personne : `{ an, baustelle, text }`, trois champs, aucun `vonName`. Le troisième
+terme du repli gagne.
+
+**Et c'est mot pour mot la cause de D1 ②.** `aufrufer.mjs` n'a aucun adaptateur pour cette porte
+(l'appel tombe au repli `modus: "objet"`, ce que la preuve enregistre) et `SITZUNGSFELD` — la table
+par laquelle la session se glisse dans un champ que la porte lit — connaît `akteur`, `wer`,
+`bearbeiter`, `name`, `rolle`, `drole`, `clientRequestId`, `schreibRechte`… et **pas** `vonName`. La
+main qui parle n'a aucun chemin jusqu'à la porte, exactement comme le `rolle` de
+`backup.backupWiederherstellen`.
+
+**Le littéral coupe la règle de la maison.** `logEreignis` a son propre repli, et il est juste :
+`akteurPerson(akteur) || (AKTEUR && AKTEUR.name) || "System"` — à défaut d'auteur nommé, la personne
+de la session. Mais **mesuré ici** : `akteurPerson("Kanal") === "Kanal"` (ce n'est pas un mot de rôle,
+rien ne l'écarte) tandis que `akteurPerson("lnb") === null`. Le littéral passe donc pour une personne
+et le repli de la maison ne joue jamais. La porte voisine du **même fichier** fait l'inverse, et c'est
+l'idiome : `pinnen` (`:134`) n'écrit aucun `akteur` et laisse la session signer.
+
+**Ce qui ne change pas ici, et pourquoi.** La production ne passe jamais par ce repli : son unique
+appelant (`ln/hooks.js:1300`) calcule `vonName = (m && m.name) || DROLE_LABEL[m.drole] || "—"`, jamais
+vide. Le littéral « Kanal » est du code mort côté maison ; **le retirer serait un nettoyage, pas un
+correctif**, et je ne l'élargis pas au lot.
+
+**Propriétaire du remède : K2**, `banc/aufrufer.mjs` — soit `SITZUNGSFELD` apprend
+`vonName`/`vonRolle`/`vonId`, soit la porte reçoit un `registerTor` avec
+`sitzung: { vonName: "name", vonRolle: "drole" }`. **Aucune ligne de produit ne change.**
+**Note pour la coordination, hors de ce lot** : tant que le littéral reste, une porte qui perdrait son
+`vonName` signerait « Kanal » au lieu de la personne connectée — un auteur qui n'est personne.
+
+**État D2 : 7 des 10 cellules ont un verdict.**
+
+## D2 ④ — `lnDossierRepository.phaseZuruecknehmen` NOTIFICATION : une annotation écrite une fois et lue par personne
+
+**Banc** : `src/__tests__/lauf4/gs0-d2-une-annotation-ecrite-une-fois-et-lue-par-personne.test.js` — 4/4.
+**Preuve** : `BEWEIS-BANC-2026-11-26.jsonl:704` — « aucun avis n'est parti », `mesure: { avis: [] }`.
+C'est exact, et c'est le métier de la porte : son unique geste de cloche est
+`notificationsRepository.zurueckziehen(glockenId(k))` (`ln/dossierRepository.js:213`).
+
+**Cinquième porte de la même famille.** Après `mitarbeiterEntfernt`, `vorschlagBestaetigen`,
+`alleDurchgefuehrt` (D3) et `erklaerungZurueckziehen` (D1 ⑥). La raison instrumentale est toujours la
+même et elle est **jouée ici, pas déduite** : `neueMeldungen(vor, nach)` (`sandkasten.mjs:370`)
+n'itère que `nach.meldungen` — une entrée qui disparaît n'est jamais parcourue. Le banc le montre
+dans les deux sens : `neueMeldungen(vor, nach)` rend `[]`, `neueMeldungen(nach, vor)` rend 1.
+
+**Mais cette cellule dit quelque chose de plus, et c'est le cœur du constat.** La fiche avait écrit le
+retrait **deux fois** :
+- dans `glocke[0].wirkung` : « retrait : la cloche ln-phase:<key> posée par phaseSetzen est retirée
+  (zurueckziehen), **aucun nouvel avis** » ;
+- dans son `zweifel` : « la reprise ne pose aucun avis … **un contrôle qui cherche une cloche arrivée
+  ne la trouvera pas** ».
+
+**Mesuré sur le registre entier** : des centaines d'entrées `glocke`, **une seule** porte une
+annotation `wirkung` — celle-ci — et le mot n'existe **nulle part** dans `banc/pruefer.mjs`. L'auteur
+de la fiche a nommé le piège dans un champ que personne ne lit.
+
+**Et l'échappatoire qui aurait marché existe, largement utilisée** : `ohne.NOTIFICATION` (« N0 : aucun
+avis ne part »), **266** fiches la portent. Celle-ci ne porte qu'un `ohne.RÜCKWEG`.
+
+**Propriétaire du remède, deux portes d'entrée** :
+- **K2/K4**, la fiche — un `ohne.NOTIFICATION` comme les 266 autres : la cellule devient un
+  NICHT_SPIELBAR **nommé** au lieu d'un FAIL ;
+- **M4/K12**, le juge — que NOTIFICATION lise `glocke[].wirkung` quand elle commence par « retrait »,
+  ou que `neueMeldungen` sache dire ce qui a **disparu** : cela réglerait les **cinq** portes de la
+  famille d'un coup, au lieu d'une fiche à la fois.
+
+**Aucune ligne de produit ne change** : le retrait de la cloche est la doctrine même du chemin de
+retour (`ohne.RÜCKWEG` de cette fiche : « la cloche ln-phase a disparu de dispo:lnb »), et elle est juste.
+
+**État D2 : 8 des 10 cellules ont un verdict.**
+
+## D2 ⑤ — `abschlussRepository.schliessen` DOUBLE CLICK : un tirage sans chiffre, et le groupe des artefacts se défait
+
+**Banc** : `src/__tests__/lauf4/gs0-d2-un-tirage-sans-chiffre-et-le-groupe-des-artefacts-se-defait.test.js` — 4/4.
+**Preuve** : `BEWEIS-BANC-2026-12-06.jsonl:109` — « file:doku-hiavqdv : absent → {…} ;
+file:doku-qbekysg : {…} → absent », `abweichung: ["file:<ids>", "file:doku-hiavqdv",
+"file:doku-qbekysg", "file:doku-qgjesgm", "file:doku-tygdbcg", "state:dokumentationen",
+"state:fileindex"]`.
+
+**La porte est gardée, et la mesure le dit elle-même** : `erste: "ok"`, `zweite: "refus"`, « Monat ist
+bereits geschlossen ». Le banc le joue — deux appels EN VOL, un seul verrou, le second refusé avec le
+motif exact. **Aucun doublon à réparer** : l'écart annoncé, ce sont des **noms de fichiers tirés au
+sort**.
+
+**Le groupe des artefacts existe déjà, et sa porte exige un chiffre.** Le train 4 (18.10) avait posé
+le remède — les clefs frappées à l'exécution se comparent PAR GROUPE (`fussabdruck`,
+`sandkasten.mjs:281`), « seule la loterie du nom s'éteint ». Mais la porte du groupe est
+`istIdSchluessel` (`:193`), donc `ID_WERT`, et `ID_WERT` exige **un chiffre** (`(?=.*\d)`). Or la
+maison frappe ses artefacts avec `"doku-" + uid()`, et `uid()` est du base-36 — **un tirage sur dix ne
+porte aucun chiffre** (théorie `(26/36)^7 ≈ 10,3 %`, mesuré au banc sur 20 000 tirages). Les quatre
+clefs de la preuve font douze caractères — **la longueur passe** — et n'ont pas un seul chiffre.
+
+**Et une seule clef sans chiffre empoisonne la table entière.** `kanonisch` ne range une table par id
+que si `keys.every(istIdSchluessel)` (`:200`). Un seul nom sans chiffre parmi vingt, et la table
+entière se compare nom par nom : **joué** —
+`kanonisch({"doku-4cfhgqw":1,"doku-9xk2m4q":2})` → `{"<ids>": …}`, mais
+`kanonisch({"doku-4cfhgqw":1,"doku-hiavqdv":2})` → `{"<id>": …, "doku-hiavqdv": …}`. C'est pourquoi
+`state:fileindex` et `state:dokumentationen` figurent aussi dans l'écart.
+
+**Même racine que D1 ①, seconde sortie — cette fois jouée.** En D1 ① le faux rouge venait de la
+LONGUEUR (`"dok-" + uid()` = onze, le seuil en exige douze) et j'avais nommé l'autre sortie sans la
+jouer. La voici : autre porte, autre préfixe (`doku-`, douze caractères), autre niveau (une **clef**
+de magasin, pas une valeur).
+
+**Propriétaire du remède : M4/K12**, `banc/sandkasten.mjs` — que la porte du groupe reconnaisse un nom
+d'artefact sans exiger un chiffre, ou que `kanonisch` range une table dès que la **majorité** de ses
+clefs sont des ids au lieu de les exiger toutes. **Aucune ligne de produit ne change**, et surtout pas
+`uid()`.
+
+**Ce que ce banc ne dit pas** : combien de cellules DOUBLE CLICK tombent sur ce tirage. Le compte
+dépend du hasard — et c'est précisément le défaut : la même porte est rouge ou verte selon le tirage.
+
+**État D2 : 9 des 10 cellules ont un verdict.**
+
+## D2 ⑥ — `lohnRepository.nachweisErzeugt` : l'homme nommé en prose, sous le mauvais champ
+
+**Banc** : `src/__tests__/lauf4/gs0-d2-l-homme-nomme-en-prose-sous-le-mauvais-champ.test.js` — 4/4.
+**Preuve** : `BEWEIS-BANC-2026-12-16.jsonl:35`, geste `stundenzettel-november|M14` — le geste est
+refusé et les **trois** contrôles tombent ensemble en NICHT_SPIELBAR (GOOD ACTOR : « une raison qui ne
+parle pas de droits : Mitarbeiter ist Pflicht » ; AUDIT et NOTIFICATION : « un acte refusé n'écrit
+rien »). Trois cellules pour une seule cause, et elle n'est pas dans la porte.
+
+**La porte veut un identifiant, le geste donne une phrase.** `nachweisErzeugt`
+(`lohn/repository.js:948`) lit `mitarbeiterId` et refuse sans lui. L'entrée du drehbuch nomme
+`mitarbeiter: "Stefan Huber (M14)"` — le bon homme, son matricule, dans la **prose** d'un champ qui
+ne porte pas le nom que la porte attend. **Joué** : avec l'entrée du drehbuch, refus exact, rien au
+journal, aucune cloche ; avec `mitarbeiterId: "m14"`, la porte écrit, le journal porte
+`nachweis_erzeugt` et la cloche part à `ma:m14` — c'est **pour cet identifiant** que la porte l'exige.
+
+**Le contraste est dans le registre lui-même.** La fiche de cette porte nomme `mitarbeiterId: "m01"`,
+le champ de la porte, et toutes ses cellules de passage se jouent sans un rouge (BEWEIS 11-30:276,
+11-30:650, 12-03:262, 12-04:376…). C'est le geste **narratif** du drehbuch (`herkunft: "K7 woche3"`)
+qui nomme l'homme en prose. Deux écritures du même geste, deux vocabulaires.
+
+**Et le résolveur sait déjà lire « M14 ».** `satzWaehlen` (`aufrufer.mjs:2850`) fait
+`phrase.match(/\bM(\d\d)\b/i) → h.maId = "m" + nn`. La capacité existe ; elle n'est pas atteignable
+ici : **aucun adaptateur** pour cette porte (zéro occurrence de `nachweisErzeugt` dans `aufrufer.mjs`)
+et cet indice ne sert qu'aux phrases **entre chevrons** — « Stefan Huber (M14) » n'en est pas une.
+
+**Propriétaire du remède : K2/K7**, la recette du drehbuch — qu'elle nomme `mitarbeiterId: "m14"`
+comme la fiche le fait déjà, ou qu'un adaptateur tire le matricule de `mitarbeiter` avec la regex que
+le résolveur porte déjà. **Aucune ligne de produit ne change** : la porte a raison d'exiger un
+identifiant.
+
+**Ce que ce banc ne dit pas** : combien d'autres gestes narratifs nomment leur sujet en prose sous un
+champ que la porte ne lit pas. La famille est celle de D1 ⑦ (`nachfuehren`, le dossier nommé dans
+`ansicht`) et le compte se lit au drehbuch.
+
+**État D2 : 10 des 10 cellules ont un verdict. D2 TERMINÉ.**
+Reste pour le lot : la cellule orpheline `abwesenheitTor.erfassen` IDEMPOTENCE (module `abwesenheit`,
+sans propriétaire au §3), puis le RENDU.
+
+---
+
+# 25.10 — REPRISE : « D1 ⑧ ⑨ ⑩ » N'EXISTE PAS, ET VOICI LE COMPTE
+
+**Banc** : `src/__tests__/lauf4/gs0-d1-dix-cellules-et-non-dix-entrees.test.js` — 4/4.
+**Aucune ligne de produit modifiée.**
+
+La reprise m'a demandé d'instruire « D1 ⑧, ⑨, ⑩ — c'est tout ». **Ces trois cellules n'existent
+pas.** La confusion est de comptage, pas de mesure, et je la nomme parce qu'elle va se reproduire
+ailleurs : **D1 porte 10 CELLULES, tenues par 7 ENTRÉES numérotées et 8 bancs.** Compter les
+entrées fait croire qu'il en manque trois.
+
+**Refait à la machine, sur le registre commis** (`src/diagnose/gate-sweep.json`, tête de cette
+branche) et avec le partage signé (`PARTAGE_S3`, `k12-fail-banc-fuer-m4.mjs`), sans lire un seul
+compte écrit en prose :
+
+| | cellules FAIL |
+|---|---|
+| **D1** | **10** |
+| **D2** | **10** |
+| **D3** | **28** |
+| orpheline (module hors §3) | **1** |
+| **total** | **49** |
+
+**Les 10 cellules de D1, et le banc qui porte le verdict de chacune :**
+
+| porte | contrôle | entrée | banc |
+|---|---|---|---|
+| `dokumentAblage.papierLnAnlegen` | DOUBLE CLICK | D1 ① | `gs0-d1-un-caractere-de-moins-…` |
+| `backup.backupWiederherstellen` | GOOD ACTOR | D1 ② | `gs0-d1-le-droit-se-demande-a-la-porte-…` |
+| `kraftstoffRepository.einreichen` | AUDIT | D1 ③ | `gs0-d1-le-motif-sappelle-motiv-…` |
+| `kraftstoffRepository.einreichen` | NOTIFICATION | D1 ③ | *(le même banc)* |
+| `planungRepository.writeWeekZusammengefuehrt` | AUDIT | D1 ④ | `gs0-d1-une-trace-conditionnelle-…` |
+| `lohnExportRepository.hinterlegen` | IDEMPOTENCE | D1 ⑤ | `gs0-d1-une-porte-qui-versionne-…` |
+| `nichtkonformitaetenRepository.erklaerungZurueckziehen` | NOTIFICATION | D1 ⑥ | `gs0-d1-la-quatrieme-porte-…` |
+| `dokumentAblage.nachfuehren` | IDEMPOTENCE | D1 ⑦ | `gs0-d1-un-dossier-nomme-seulement-en-prose-…` |
+| `dokumentAblage.korrekturAnfordern` | WRONG ACTOR | ouverture du lot | `gs0-la-garde-ecartee-ne-juge-rien` |
+| `dokumentAblage.korrekturAnfordern` | LIVE RIGHT REMOVED | ouverture du lot | *(le même banc)* |
+
+Deux entrées en couvrent deux cellules chacune : **D1 ③** (une seule cause, `motiv` contre `grund`)
+et le **banc d'ouverture** (les deux `korrekturAnfordern`, instruites avant que la numérotation D1
+ne commence). 8 + 2 = 10. Le banc vérifie en plus que les huit fichiers existent sur le disque et
+qu'aucune entrée ⑧, ⑨ ou ⑩ n'a jamais été ouverte dans cette page.
+
+**D1 reste donc CLOS, à 10 des 10, depuis `500f16dc6`.** Deux de ses cellules — les deux
+`korrekturAnfordern` — restent **en attente d'une décision de produit** sur la frontière de droit,
+et toutes les cases de `dokumentAblage` attendent l'arbitrage de périmètre nommé en D1 ⑦ (la maison
+écrit cette porte hors du champ du balayage, `ablage.js:637` et `:1652`, et le joueur l'a jouée
+quand même).
+
+## Ce qui n'est pas à moi, nommé précisément — pour le lot instrument
+
+Les trois remèdes d'instrument que D1 a nommés, dans leur fichier et à leur ligne :
+
+1. **Le champ `rolle` absent de l'adaptateur de porte.** `registerTor` dans
+   `scripts/v10/lauf4/banc/aufrufer.mjs` ne passe pas `rolle` à la porte : le droit se demande à la
+   porte, et l'adaptateur ne le lui donne pas (D1 ②, cause mot pour mot de D2 ③). **Remède d'une
+   ligne, propriétaire K2.**
+2. **Le contrôle AUDIT qui ne lit pas `MOTIF_FELDER`.** Le juge cherche le motif dans la seule
+   colonne `grund` alors que la maison en déclare plusieurs (D1 ③ : la porte écrit `motiv`).
+   **Propriétaire M4/K12.**
+3. **`fahrzeugId` absent de la fiche.** Le verrou TÜV l'exige, la fiche ne le passe pas (D1 ③).
+   **Propriétaire K4, la fiche.**
+
+Et les quatre dettes de contrôle que D1 et D2 ont accumulées, toutes **M4/K12** :
+la différence de boîte aux lettres aveugle au **retrait** d'un avis (quatre portes la demandent
+maintenant : `mitarbeiterEntfernt`, `vorschlagBestaetigen`, `alleDurchgefuehrt`,
+`erklaerungZurueckziehen`) ; la **branche de code manquante** dans IDEMPOTENCE (D1 ⑤) ; la même
+branche manquante dans AUDIT pour les avis **conditionnels** (D1 ④) ; et le **vocabulaire de la
+colonne IDEMPOTENCE** du balayage, qui n'a pas de code pour une porte qui versionne (D1 ⑤,
+propriétaire le balayage lui-même).
+
+**Je n'en pose aucun.** Ce sont des fichiers d'autres lots.
+
+---
+
+# 25.10 — LA CELLULE ORPHELINE : `abwesenheitTor.erfassen` IDEMPOTENCE — **faux rouge d'instrument**
+
+**Banc** : `src/__tests__/lauf4/gs0-la-copie-du-rejeu-avale-l-ecrivain-de-la-porte.test.js` — 6/6.
+**Preuve** : `BEWEIS-BANC-2026-12-14.jsonl:94`, geste
+`2026-12-14|mitarbeiter|urlaub-antrag|M06#woche3`.
+**Aucune ligne de produit modifiée.**
+
+C'était la **49ᵉ** cellule, la seule sans lot : le module `abwesenheit` est absent du partage du §3,
+et le producteur le dit au lieu d'inventer un propriétaire (« module absent du partage du §3 —
+propriétaire à signer par la coordination »).
+
+**Le rouge n'est pas un verdict : c'est une exception.** Sur cette ligne le geste principal PASSE
+(`erwartet: "ok"`, `erhalten: "ok"`), GOOD ACTOR est vert, AUDIT et NOTIFICATION tombent en
+NICHT_SPIELBAR par code L — et IDEMPOTENCE est le seul rouge, avec ces mots :
+
+> « l'essai a levé : `async (liste) => { await sSet(ABWESENHEIT_KEY, liste); return true; }`
+> **could not be cloned.** »
+
+Ce que l'exception nomme n'est pas un état du monde : **c'est le code source d'un argument
+d'appel.** Le filet du joueur la convertit en FAIL (`banc/spieler.mjs:360`, « Un essai qui lève
+devient un FAIL nommé ») — à raison, et c'est pour ça qu'elle est lisible.
+
+**Où elle est levée, à la ligne près.** `banc/pruefer.mjs:671`, dans le **seul** contrôle qui
+recopie l'appel avant de le rejouer :
+
+```js
+const b = { ...k.built, args: tiefeKopie(k.built.args) };
+```
+
+`tiefeKopie` (`banc/sandkasten.mjs:85`) rend une fonction à `structuredClone`, **délibérément**, et
+son commentaire dit pourquoi : « UNE FONCTION OU UN SYMBOLE DOIT LEVER, COMME AVANT […] un monde
+qui en porterait un se serait dit tout de suite. » **La garde est juste — pour un MONDE.** Elle est
+appliquée ici à des **arguments d'appel**, et c'est là qu'elle se trompe.
+
+**Car la fonction est le CONTRAT de la porte, pas un accident.** `abwesenheitTor.erfassen` n'écrit
+jamais seule : `setAntraege` reste l'unique écrivain de `state:antraege` (n°213, n°119), la porte
+lui passe la liste fraîche et attend son verdict, et sans écrivain elle **refuse de partir**
+(`abwesenheit/repository.js:69`, « Diese Tuer schreibt nie allein — der Schreiber fehlt »).
+L'adaptateur du banc le sait et l'écrit (`aufrufer.mjs:1972`). La copie du rejeu avale donc
+exactement ce que la porte exige.
+
+**Et la porte EST idempotente — mesuré, c'est la mesure que le contrôle n'a jamais pu faire.** Le
+même dépôt rejoué avec les mêmes arguments retombe sur `doppelt: true` **avant toute écriture**, et
+le magasin garde **une** seule absence. L'adaptateur l'avait même annoncé : « L'id est celui du
+geste — stable, donc le rejeu retombe sur `doppelt` au lieu de fabriquer une seconde absence. »
+
+**L'asymétrie est dans l'instrument.** DOUBLE CLICK rejoue `k.built` **tel quel**
+(`pruefer.mjs:629-630`) et ne lève pas. Seul IDEMPOTENCE recopie, seul IDEMPOTENCE rougit.
+
+**Propriétaire du remède : M4/K12** (`scripts/v10/lauf4/banc/pruefer.mjs`) — la copie des
+**arguments** doit partager les fonctions, là où la copie d'un **monde** doit continuer de lever.
+La clause ⑤ du banc joue un remède candidat et montre qu'il ne désarme pas la garde du monde
+(`tiefeKopie({ "state:antraege": () => {} })` lève toujours). **Il n'est PAS posé** : le fichier est
+celui d'un autre lot.
+
+**Fausse réparation nommée, et c'est la plus tentante** : faire que la copie **laisse tomber** la
+fonction au lieu de lever. La porte dirait alors « der Schreiber fehlt » et le banc accuserait la
+porte de ce que sa propre copie a retiré — un rouge fabriqué, et plus lisible du tout.
+
+**Ce que ce banc ne dit pas** : combien d'autres cellules la même copie éteint. Mesuré dans
+`aufrufer.mjs` : **2 adaptateurs** construisent une fonction dans `args`, et les deux sont du module
+`abwesenheit` (`erfassen` :1985, `entscheiden` :2378). **C'est un MINORANT** — il porte sur les
+adaptateurs nommés, pas sur ce que le repli peut composer. Et la cellule IDEMPOTENCE de
+`entscheiden` **ne rougit pas aujourd'hui** : elle est « ohne Objekt » au registre, donc le même
+piège y est **latent**, pas tiré. Le jour où un geste la rendra jouable, elle rougira pour cette
+cause-ci.
+
+**Ce que ce banc ne tranche pas** : le propriétaire de la cellule. Le module `abwesenheit` est hors
+du §3 — **à signer par la coordination**, et ce n'est pas à moi de le signer.
+
+---
+
+# LIGNE D'ÉTAT — 25.10, FIN DU LOT GATE-SWEEP-0
+
+- **D1 : 10 des 10 cellules ont un verdict — CLOS** (depuis `500f16dc6` ; le compte refait à la
+  machine ici). Les « D1 ⑧ ⑨ ⑩ » demandés à la reprise **n'existent pas** : erreur de comptage
+  entrées/cellules, démontée au banc.
+- **D2 : 10 des 10 — CLOS** (`500f16dc6`). D2 ① était le seul vrai correctif d'app du lot
+  (`9cbed66b5`, `grund:` à 4 entrées de journal), embarqué au train 24.
+- **D3 : 28 des 28 — CLOS.**
+- **Cellule orpheline : tranchée ici** — faux rouge d'instrument, propriétaire du remède M4/K12,
+  propriétaire de la CELLULE à signer par la coordination.
+- **49 des 49 cellules FAIL du registre commis ont un verdict.**
+- **Deux bancs livrés ce tour**, 10 essais, code de sortie nu 0 :
+  `gs0-d1-dix-cellules-et-non-dix-entrees.test.js` (4/4) et
+  `gs0-la-copie-du-rejeu-avale-l-ecrivain-de-la-porte.test.js` (6/6).
+  Les 31 bancs `gs0-*` du lot rejoués ensemble : **136/136, code de sortie nu 0.**
+- **Aucune ligne de produit modifiée ce tour.** Aucun fichier d'un autre lot touché.
+- **BUNDLE : je ne suis pas allé sur staging, et je ne relève donc aucun `index-*.js`.** Tout ce
+  tour s'est mesuré au banc, dans le conteneur, sur le registre commis et les sources de l'arbre.
+  L'avertissement du train 24 porte sur les passes qui lisent le morceau servi ; aucune des miennes
+  n'en lit. Écrire un nom de morceau ici serait inventer une mesure que je n'ai pas faite.
+- **Une salissure évitée, et nommée** : `k12-fail-banc-fuer-m4.mjs` rejoué pour refaire le compte
+  réécrit `docs/AUTOPILOT/VT2609/LAUF-4/FAIL-BANC-K12-POUR-M4.json`. **Rendu à son état commis**
+  (`git checkout`) : c'est une table fabriquée, elle naît à la pose. Mais **la version commise est
+  périmée** — elle décrit les **89** rouges du 23.10, pas les **49** du rejeu du 25.10 qui est sur
+  cette branche, à côté d'elle. **Deux vérités côte à côte, et c'est la file que M4 lit.** Les deux
+  bancs livrés recomptent donc depuis `gate-sweep.json` + `PARTAGE_S3` au lieu de lire cette table.
+  **À la pose : la refabriquer**, `node scripts/v10/lauf4/k12-fail-banc-fuer-m4.mjs` (quelques
+  secondes, code de sortie nu 0).

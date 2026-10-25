@@ -309,3 +309,61 @@ Propriétaires du §3 : D1 (`lib`, `data`, `dateien`), D2 (`abschluss`), D3 (`do
   deux fois j'ai lu « rejeu en cours » alors que la course était finie. C'est la faute ⑧ de
   la quittance de mesure — lire un verdict à côté de la chose — refaite par moi, avec mon
   propre outil. La course, elle, n'a jamais été touchée.
+
+---
+
+## RENDU — 25.10, LOT TERMINÉ : 49 DES 49 CELLULES ONT UN VERDICT
+
+**D1 10/10 · D2 10/10 · D3 28/28 · la cellule orpheline tranchée.** Détail et preuves :
+`docs/AUTOPILOT/VT2609/LAUF-4/TABLEAU/GATE-SWEEP-0.md`.
+
+**① « D1 ⑧ ⑨ ⑩ » n'existe pas.** La reprise m'a été donnée sur cette prémisse ; elle est fausse, et
+l'erreur est de comptage, pas de mesure : **D1 porte 10 CELLULES, tenues par 7 ENTRÉES numérotées
+et 8 bancs** (D1 ③ en couvre deux, le banc d'ouverture du lot en couvre deux). Compter les entrées
+fait croire qu'il en manque trois. **D1 était déjà clos à `500f16dc6`.** Refait à la machine, sur le
+registre commis et le partage signé, sans lire un compte écrit en prose :
+**49 = D1 10 · D2 10 · D3 28 · 1 orpheline**. Banc :
+`gs0-d1-dix-cellules-et-non-dix-entrees.test.js` (4/4) — il nomme les 10 cellules, vérifie que les
+8 bancs existent, et que la page n'a jamais ouvert de ⑧, ⑨ ni ⑩.
+
+**② La 49ᵉ cellule, la seule sans lot — faux rouge d'instrument.**
+`abwesenheitTor.erfassen` · IDEMPOTENCE (`BEWEIS-BANC-2026-12-14.jsonl:94`). Le rouge n'est pas un
+verdict, c'est une **exception** : « l'essai a levé : `async (liste) => {…}` **could not be
+cloned** ». Elle est levée à `banc/pruefer.mjs:671`, le seul contrôle qui recopie l'appel avant de
+le rejouer (`args: tiefeKopie(k.built.args)`). `tiefeKopie` rend une fonction à `structuredClone`
+**délibérément** — garde juste pour un MONDE, fausse pour des **arguments d'appel** : la porte
+n'écrit **jamais seule** et exige son écrivain (`abwesenheit/repository.js:69`, « Diese Tuer
+schreibt nie allein »). La copie avale ce que la porte exige. **Et la porte EST idempotente,
+mesuré** : le même dépôt rejoué retombe sur `doppelt: true` avant toute écriture, une seule absence
+au magasin. DOUBLE CLICK rejoue `k.built` tel quel et ne lève pas : l'asymétrie est dans
+l'instrument. Banc : `gs0-la-copie-du-rejeu-avale-l-ecrivain-de-la-porte.test.js` (6/6), dont une
+clause qui joue le remède candidat **et** montre que la garde du monde reste armée.
+**Remède : M4/K12, PAS POSÉ** (fichier d'un autre lot). **Propriétaire de la CELLULE : à signer par
+la coordination** — `abwesenheit` est hors du §3, et ce n'est pas à moi de le signer.
+**MINORANT** : 2 adaptateurs portent une fonction dans `args`, les deux du même module ; la sœur
+`entscheiden` est « ohne Objekt » aujourd'hui, le piège y est **latent**.
+
+**③ Ce qui n'est pas à moi, nommé à la ligne** (lot instrument) : `rolle` absent de `registerTor`
+(`banc/aufrufer.mjs`, K2, une ligne) · AUDIT qui ne lit pas `MOTIF_FELDER` (M4/K12) · `fahrzeugId`
+absent de la fiche (K4) · la différence de boîte aveugle au **retrait** d'un avis, que **quatre**
+portes demandent (M4/K12) · la branche de code manquante dans IDEMPOTENCE et dans AUDIT pour les
+avis conditionnels (M4/K12) · le vocabulaire de la colonne IDEMPOTENCE (le balayage).
+
+**④ UNE PÉREMPTION QUE JE N'AVAIS PAS VUE, ET QUE LA COORDINATION DOIT TRAITER À LA POSE.**
+`FAIL-BANC-K12-POUR-M4.json` — **la file que M4 lit** — est commis dans l'état du **23.10** : il
+décrit **89** rouges, à côté du `gate-sweep.json` **rejoué du 25.10** qui en porte **49**, sur la
+même branche. Deux vérités côte à côte, exactement la faute que ce lot existe pour tuer. Je l'ai
+regénéré pour refaire mon compte, puis **rendu à son état commis** (`git checkout`) : c'est une
+table fabriquée, elle naît à la pose. **À la pose : `node scripts/v10/lauf4/k12-fail-banc-fuer-m4.mjs`**
+(quelques secondes, code de sortie nu 0). Mes deux bancs ne la lisent pas : ils recomptent depuis
+`gate-sweep.json` + `PARTAGE_S3`.
+
+**⑤ BUNDLE — je ne suis pas allé sur staging, donc je ne relève aucun `index-*.js`.** Tout ce tour
+s'est mesuré au banc, dans le conteneur, sur le registre commis et les sources de l'arbre.
+L'avertissement du train 24 porte sur les passes qui lisent le morceau servi ; aucune des miennes
+n'en lit. Inscrire un nom de morceau dans ces verdicts serait inventer une mesure que je n'ai pas
+faite — et c'est précisément ce contre quoi l'avertissement met en garde.
+
+**Mesure de ce tour** : 2 bancs, 10 essais, code de sortie nu 0 ; les 31 bancs `gs0-*` rejoués
+ensemble **136/136, code de sortie nu 0**. **Aucune ligne de produit modifiée.** Aucun fichier d'un
+autre lot touché.
