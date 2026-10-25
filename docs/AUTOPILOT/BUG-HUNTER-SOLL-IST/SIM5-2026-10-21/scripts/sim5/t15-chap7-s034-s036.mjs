@@ -127,21 +127,29 @@ async function s034Reprise(page, ma) {
 async function s035UneInstance(page, ma) {
   const o = { id: ma.id };
   const conteneur = page.locator('[data-anker="bestaetigungen"]');
-  const selecteur = conteneur.locator('[data-testid="bestaetigungen-ma"]');
-  const knopf = selecteur.locator(".jw-knopf");
-  const estOuvert = await knopf.count().then((n) => n > 0).catch(() => false);
-  if (estOuvert) { await knopf.click(); await page.locator('[role="option"]', { hasText: ma.nom }).first().click(); }
+  // Le data-testid est posé SUR la JosanWahl elle-même (comme machbarkeit.
+  // funktion-0 au chapitre 5) : le bouton « jw-knopf » peut être l'élément
+  // lui-même, pas forcément un enfant — même garde que seite.mjs#waehlen.
+  const selecteur = conteneur.locator('[data-testid="bestaetigungen-ma"]').first();
+  const estKnopf = await selecteur.evaluate((e) => e.classList.contains("jw-knopf"));
+  const knopf = estKnopf ? selecteur : selecteur.locator(".jw-knopf").first();
+  const aUnKnopf = await knopf.count().then((n) => n > 0).catch(() => false);
+  if (aUnKnopf) { await knopf.click(); await page.locator('[role="option"]', { hasText: ma.nom }).first().click(); }
   else { await selecteur.selectOption({ label: ma.nom }).catch(() => {}); }
 
   await wiederholtPruefen(async () => {
     const t = await conteneur.innerText().catch(() => "");
-    return { ok: !/Wird geladen/i.test(t) && t.includes(ma.nom) === false ? true : !/Wird geladen/i.test(t) };
+    return { ok: t.includes(ma.nom) && !/Erst einen Mitarbeiter wählen/.test(t) };
   }, { timeoutMs: 10000, taktMs: 500 });
   await page.waitForTimeout(500);
 
   o.texte = (await conteneur.innerText().catch(() => "")).replace(/\s+/g, " ").trim();
   o.en_vertretung_present = /in Vertretung/.test(o.texte);
-  o.telefon_present = /Telefon/.test(o.texte);
+  // « ☎ Telefon » (avec l'icône) ne sort que d'une LIGNE réelle — le bandeau
+  // d'explication en haut de l'écran cite aussi le mot « Telefon », sans
+  // l'icône, et ne doit pas compter comme une preuve de donnée.
+  o.telefon_present = /☎\s*Telefon/.test(o.texte);
+  o.aucune_bestaetigung = /Keine erfasste Bestätigung für diesen Mitarbeiter/.test(o.texte);
   await conteneur.screenshot({ path: join(dossierPreuve("S035-" + ma.id), "dossier.png") }).catch(() => {});
   return o;
 }
@@ -154,6 +162,12 @@ async function s036(c) {
   await attendre(c.page, ".maapp, nav.tabbar");
   await c.page.goto(new URL("/ma/plan", c.page.url()).toString(), { waitUntil: "domcontentloaded" }).catch(() => {});
   await attendre(c.page, "button.btn-ics");
+  // Avant de télécharger : le plan affiché cette semaine contient-il des
+  // Einsätze du tout, pour ne pas confondre « .ics vide car rien à
+  // transcrire » avec « .ics vide alors que le plan en montre ».
+  const planTexte = await c.page.locator(".maapp, main").first().innerText().catch(() => "");
+  o.plan_semaine_texte_extrait = planTexte.replace(/\s+/g, " ").trim().slice(0, 400);
+  o.plan_semble_vide = /keine Einsätze|Noch nichts geplant|nichts eingeplant/i.test(planTexte);
   const [download] = await Promise.all([
     c.page.waitForEvent("download", { timeout: 15000 }),
     c.page.locator("button.btn-ics").click(),
