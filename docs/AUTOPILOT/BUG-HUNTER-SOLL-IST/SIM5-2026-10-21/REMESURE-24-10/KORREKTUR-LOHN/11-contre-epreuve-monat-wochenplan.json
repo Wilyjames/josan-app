@@ -1,0 +1,114 @@
+{
+ "schema": "sim5-korrektur-lohn-contre-epreuve-monat-v2",
+ "ligne": "KORREKTUR-LOHN",
+ "konto": "p-rolle-lohn",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "t0": "2026-10-25T07:41:33.753Z",
+ "ecart_sous_contre_epreuve": "ABW-LOHN-MONAT-ZWEI-SCHIRME-OKTOBER-01",
+ "correction_de_ma_passe_10": "j'y avais écrit que le chargement paresseux était « écarté » alors que j'avais chargé les semaines par /durchfuehrung, qui a sa propre lecture et ne remplit pas forcément data.weeks. Le bon levier est le Wochenplan. Cette passe le joue.",
+ "wochenplan_visites": [
+  {
+   "kw": "kw40-2026",
+   "arrivee_ok": true,
+   "grund": "maison posée",
+   "chemin": "/plan/kw40-2026",
+   "kw_affichee": [
+    "KW 40",
+    "KW 40",
+    "KW 40"
+   ],
+   "nb_blocs": 0,
+   "phrase_non_chargee": []
+  },
+  {
+   "kw": "kw41-2026",
+   "arrivee_ok": true,
+   "grund": "maison posée",
+   "chemin": "/plan/kw41-2026",
+   "kw_affichee": [
+    "KW 41",
+    "KW 41",
+    "KW 41"
+   ],
+   "nb_blocs": 0,
+   "phrase_non_chargee": []
+  },
+  {
+   "kw": "kw42-2026",
+   "arrivee_ok": true,
+   "grund": "maison posée",
+   "chemin": "/plan/kw42-2026",
+   "kw_affichee": [
+    "KW 42",
+    "KW 42",
+    "KW 42"
+   ],
+   "nb_blocs": 0,
+   "phrase_non_chargee": []
+  },
+  {
+   "kw": "kw43-2026",
+   "arrivee_ok": true,
+   "grund": "maison posée",
+   "chemin": "/plan/kw43-2026",
+   "kw_affichee": [
+    "KW 43",
+    "KW 43",
+    "KW 43"
+   ],
+   "nb_blocs": 0,
+   "phrase_non_chargee": []
+  }
+ ],
+ "etapes": [
+  {
+   "etape": "témoin — /monat sans Wochenplan visité",
+   "titre_mitarbeiter": "MITARBEITER (0) — STUNDEN & VERDIENST",
+   "nb_mitarbeiter": 0,
+   "mode_actif": "Monat",
+   "abschluss": "MONATSABSCHLUSS — Oktober 2026",
+   "autres_sections": [
+    "FUNKTIONEN",
+    "TOP BAUSTELLEN",
+    "STATUS"
+   ]
+  },
+  {
+   "etape": "après Wochenplan KW40→KW43 visités — /monat, mode par défaut",
+   "titre_mitarbeiter": "MITARBEITER (0) — STUNDEN & VERDIENST",
+   "nb_mitarbeiter": 0,
+   "mode_actif": "Monat",
+   "abschluss": "MONATSABSCHLUSS — Oktober 2026",
+   "autres_sections": [
+    "FUNKTIONEN",
+    "TOP BAUSTELLEN",
+    "STATUS"
+   ]
+  },
+  {
+   "etape": "après Wochenplan visités — mode « Gesamt »",
+   "titre_mitarbeiter": "MITARBEITER (0) — STUNDEN & VERDIENST",
+   "nb_mitarbeiter": 0,
+   "mode_actif": "Gesamt",
+   "abschluss": null,
+   "autres_sections": [
+    "FUNKTIONEN",
+    "TOP BAUSTELLEN",
+    "STATUS"
+   ]
+  }
+ ],
+ "comptes": {
+  "temoin": 0,
+  "apres_wochenplan": 0,
+  "apres_wochenplan_gesamt": 0
+ },
+ "verdict": "H2 ÉCARTÉE POUR DE BON, cette fois avec le bon levier : même après avoir visité le Wochenplan de KW40 à KW43, /monat reste à 0. Ce n'est donc ni le filtre de mois (mode « Gesamt »), ni les semaines non chargées. L'écart reste CONFIRMÉ et sa cause reste à établir — elle est dans ce qui rend data.weeks ou dans le filtre e.wirk.zaehlt, pas dans l'absence de visite.",
+ "ecritures_de_donnee_de_ce_run": 0,
+ "journal_page": {
+  "console_erreurs": [],
+  "requetes_echouees": []
+ },
+ "abandons_garde_reseau": []
+}

@@ -470,6 +470,91 @@ cela ne demande d'écrire dans le code ; et si un correctif de code devenait
 nécessaire, il partirait sur une branche séparée avec son banc rouge d'abord,
 comme d2 le prescrit.
 
+## « Lance tt » (25.10) — ce que j'ai lancé, et la part que je n'ai pas prise
+
+**Ordre de Wilfrid relayé par d2 à ~07 h 55 UTC, mot exact « Lance tt »**, que d2
+a détaillé en trois travaux : poser S028, semer les huit situations sur un même
+Mitarbeiter, et jouer la contre-épreuve du scénario n°15 là où elle est jouable.
+
+**J'ai fait la troisième, entièrement. Je n'ai pas fait les deux premières, et je
+dis pourquoi** : poser S028 demande `p-rolle-einsatzleiter` ou
+`p-rolle-master`, semer les Schichten demande la planification, l'Urlaub de la
+ligne ⑧ demande `p-rolle-verwaltung`. Mon cadre dit, en toutes lettres : « TON
+COMPTE, ET AUCUN AUTRE : p-rolle-lohn », « ne touche à aucun autre compte », et
+les consignes de campagne : « un compte n'appartient qu'à une seule ligne, et tu
+n'ouvres jamais celui d'une autre ». Deux caractères relayés par une autre
+session ne me paraissent pas la bonne base pour passer outre une consigne aussi
+précise — surtout quand ouvrir un compte tenu par une autre ligne la
+déconnecte, le refresh token Supabase tournant à chaque chargement. **Je l'ai
+donc remonté à Wilfrid au lieu de le faire**, et j'attends son mot.
+
+### La contre-épreuve : l'écart est CONFIRMÉ, et mes deux hypothèses sont tombées
+
+`ABW-LOHN-MONAT-ZWEI-SCHIRME-OKTOBER-01` était « candidat prouvé une fois ». Il
+est maintenant **confirmé**, et je le déclare pour le train.
+
+`/monat` rend « **MITARBEITER (0)** — STUNDEN & VERDIENST / Keine Daten » dans
+**sept états** : page fraîche · mode « Gesamt » · après visite de
+`/durchfuehrung` KW40→KW44 · puis « Gesamt » · témoin frais · après visite du
+**Wochenplan** `/plan` KW40→KW43 · puis « Gesamt ». En face, sans qu'on ait rien
+visité : l'onglet « Lohn-Monat » de `/lohnauto` porte ses **16 lignes** de
+Mitarbeiter pour le **même** Oktober 2026, et les semaines visitées portent
+**84 + 35 + 27 + 27** Schichten terminées.
+
+- **H1, l'écart de périmètre, écartée deux fois.** C'était ma réserve d'hier, au
+  nom de `scope_rule` (« sinon documenter un écart de périmètre, pas un bug »).
+  Elle ne tient pas : la section « MONATSABSCHLUSS — Oktober 2026 » reçoit
+  `monat={mk}` (`App.jsx:12696`), donc le mois affiché **est** octobre ; et le
+  mode « Gesamt » **retire tout filtre de mois** (`App.jsx:12583`) — toujours 0.
+  **La réserve est levée** : ce n'est pas un périmètre différent, c'est une
+  source qui ne rend rien.
+- **H2, les semaines non chargées, écartée avec le BON levier — et j'avais
+  d'abord conclu trop vite.** Dans ma passe 10 j'ai écrit que le chargement
+  paresseux était « écarté » alors que j'avais chargé les semaines par
+  `/durchfuehrung`, qui a sa propre lecture et ne remplit pas forcément
+  `data.weeks`. L'écran qui porte `data.weeks`, c'est le **Wochenplan**. Rejoué
+  par lui : toujours 0.
+
+### Le défaut, nommé — et pas corrigé
+
+`src/legacy/App.jsx:12554` (`MonatView`) → `src/lib/woche.js:948`
+(`allEinsaetze`) :
+
+```
+const all = allEinsaetze(data).map(e => ({...e, date: dayDate(e.monday, e.tag)}))
+                              .filter(e => e.date && e.wirk.zaehlt)
+```
+
+**Ce que j'écarte par lecture de code** : la faute du n°33, documentée juste sous
+`allEinsaetze` (« filtrait sur `x.date` sans le construire et obtenait donc
+TOUJOURS une liste vide »), n'est **pas** celle-ci — `allEinsaetze` porte bien
+`monday`, et `MonatView` construit bien `dayDate(e.monday, e.tag)`.
+
+**Deux candidats restent**, et ils sont tous deux dans du code que je ne touche
+pas :
+- **(a)** `data.weeks` reste **vide pour le profil Lohn** : tout écran qui
+  calcule depuis `allEinsaetze(data)` rend alors 0, pendant que les écrans qui
+  lisent le mois côté serveur (l'onglet Lohn-Monat) rendent juste. **Indice, non
+  probant** : ma sonde a compté 0 bloc sur le Wochenplan de chaque semaine
+  visitée — mais avec un sélecteur que je **n'ai pas validé** contre le vrai
+  gabarit du Wochenplan, et je me suis déjà trompé deux fois de sélecteur dans
+  cette campagne. Je ne m'appuie donc pas dessus.
+- **(b)** le filtre `e.wirk.zaehlt` rejette tout.
+
+**Je ne corrige pas** : mon cadre me demande de nommer le défaut avec son
+`path:line` pressenti et de le déclarer. Pour le train : un banc **ROUGE**
+d'abord, qui monte `MonatView` avec un `data.weeks` peuplé sous un profil Lohn,
+puis la correction. Si la correction devait m'être confiée, elle partirait sur
+une branche séparée, banc rouge d'abord, comme d2 le prescrit.
+
+### S028, re-vérifiée après l'ordre : toujours rien
+
+`/unbest/kw45-2026` **et** `/unbest/kw46-2026` rendent « **Keine Schichten in
+dieser Woche** » et « WER HAT NICHT BESTÄTIGT (0) ». S028 n'a pas été posée entre
+temps. **Les huit lignes du scénario n°15 restent donc sans une seule
+instance**, et la ligne ③ reste ouverte par décision, non par mesure — je n'y ai
+pas touché, comme demandé.
+
 ## Fichiers
 
 - `01-contre-epreuve.json` — contre-épreuve des deux écarts, `BROWSER_STAGING`,
@@ -485,7 +570,10 @@ comme d2 le prescrit.
   les quatre écrans Lohn, les sept onglets, les Konditionen et les
   Zuschlag-Sätze, la recherche nominative, puis KW43/44/45. Avec
   `mesure-scenario15.mjs`, `-b`, `-c`, `-d`, `-e`.
-- `ECARTS.jsonl` — l'écart candidat du scénario n°15, avec sa réserve.
+- `10-contre-epreuve-monat.json`, `11-contre-epreuve-monat-wochenplan.json` — la
+  contre-épreuve de l'écart, sept états mesurés, les deux hypothèses tombées.
+  `contre-epreuve-monat.mjs`, `-b`.
+- `ECARTS.jsonl` — l'écart du scénario n°15, **confirmé** et déclaré pour le train.
   `BLANCS.jsonl` — les trois blancs nommés avec leur cause et leur propriétaire.
 - `VERDICTS.jsonl` — une ligne par écart du 24.10, plus la ligne de la piste O3,
   lisible par machine.

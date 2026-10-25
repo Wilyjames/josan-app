@@ -1,0 +1,222 @@
+{
+ "schema": "sim5-korrektur-lohn-contre-epreuve-monat-v1",
+ "ligne": "KORREKTUR-LOHN",
+ "konto": "p-rolle-lohn",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "t0": "2026-10-25T07:38:54.598Z",
+ "ordre": "Wilfrid via d2, 25.10 ~07h55 UTC (« Lance tt ») : jouer la contre-épreuve du scénario n°15 là où elle est jouable",
+ "ecart_sous_contre_epreuve": "ABW-LOHN-MONAT-ZWEI-SCHIRME-OKTOBER-01",
+ "build_servi": "index-C6paDQ0l.js",
+ "hypotheses_testees": {
+  "H1_filtre_de_mois": "écartée par lecture de code AVANT l'essai : MonatView fixe mk au mois courant (App.jsx:12580) et la section MONATSABSCHLUSS reçoit monat={mk} — le mois lu à l'écran EST octobre ; l'essai la re-écarte par le mode « Gesamt », qui retire tout filtre de mois (l.12583)",
+  "H2_source_incomplete": "MonatView tire ses Einsätze de allEinsaetze(data) — les semaines CHARGÉES dans l'état React (App.jsx:12554) — et non d'une requête de mois ; testée en VISITANT KW40→KW44 avant de revenir"
+ },
+ "etapes": [
+  {
+   "etape": "① page fraîche, /monat, mode par défaut",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "sections": [
+    "MITARBEITER (0) — STUNDEN & VERDIENST",
+    "FUNKTIONEN",
+    "TOP BAUSTELLEN",
+    "STATUS",
+    "MONATSABSCHLUSS — Oktober 2026"
+   ],
+   "titre_mitarbeiter": "MITARBEITER (0) — STUNDEN & VERDIENST",
+   "nb_mitarbeiter": 0,
+   "mode_actif": "Monat",
+   "modes_offerts": [
+    "Monat",
+    "Gesamt"
+   ],
+   "abschluss": "MONATSABSCHLUSS — Oktober 2026",
+   "mois_cites": [
+    "Oktober 2026",
+    "Oktober 2026",
+    "September 2026"
+   ],
+   "phrases_de_vide": [
+    "Keine Daten.",
+    "Keine Daten.",
+    "Keine Status gesetzt."
+   ]
+  },
+  {
+   "etape": "② mode « Gesamt » (aucun filtre de mois)",
+   "bascule": {
+    "ok": true
+   },
+   "sections": [
+    "MITARBEITER (0) — STUNDEN & VERDIENST",
+    "FUNKTIONEN",
+    "TOP BAUSTELLEN",
+    "STATUS"
+   ],
+   "titre_mitarbeiter": "MITARBEITER (0) — STUNDEN & VERDIENST",
+   "nb_mitarbeiter": 0,
+   "mode_actif": "Gesamt",
+   "modes_offerts": [
+    "Monat",
+    "Gesamt"
+   ],
+   "abschluss": null,
+   "mois_cites": [],
+   "phrases_de_vide": [
+    "Keine Daten.",
+    "Keine Daten.",
+    "Keine Status gesetzt."
+   ]
+  },
+  {
+   "etape": "③ après avoir VISITÉ KW40→KW44, retour /monat (mode par défaut)",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "semaines_visitees": [
+    {
+     "kw": "kw40-2026",
+     "arrivee_ok": true,
+     "beendete": "BEENDETE SCHICHTEN (84)"
+    },
+    {
+     "kw": "kw41-2026",
+     "arrivee_ok": true,
+     "beendete": "BEENDETE SCHICHTEN (35)"
+    },
+    {
+     "kw": "kw42-2026",
+     "arrivee_ok": true,
+     "beendete": "BEENDETE SCHICHTEN (27)"
+    },
+    {
+     "kw": "kw43-2026",
+     "arrivee_ok": true,
+     "beendete": "BEENDETE SCHICHTEN (27)"
+    },
+    {
+     "kw": "kw44-2026",
+     "arrivee_ok": true,
+     "beendete": "BEENDETE SCHICHTEN (0)"
+    }
+   ],
+   "sections": [
+    "MITARBEITER (0) — STUNDEN & VERDIENST",
+    "FUNKTIONEN",
+    "TOP BAUSTELLEN",
+    "STATUS",
+    "MONATSABSCHLUSS — Oktober 2026"
+   ],
+   "titre_mitarbeiter": "MITARBEITER (0) — STUNDEN & VERDIENST",
+   "nb_mitarbeiter": 0,
+   "mode_actif": "Monat",
+   "modes_offerts": [
+    "Monat",
+    "Gesamt"
+   ],
+   "abschluss": "MONATSABSCHLUSS — Oktober 2026",
+   "mois_cites": [
+    "Oktober 2026",
+    "Oktober 2026",
+    "September 2026"
+   ],
+   "phrases_de_vide": [
+    "Keine Daten.",
+    "Keine Daten.",
+    "Keine Status gesetzt."
+   ]
+  },
+  {
+   "etape": "③bis après visite des semaines, mode « Gesamt »",
+   "bascule": {
+    "ok": true
+   },
+   "sections": [
+    "MITARBEITER (0) — STUNDEN & VERDIENST",
+    "FUNKTIONEN",
+    "TOP BAUSTELLEN",
+    "STATUS"
+   ],
+   "titre_mitarbeiter": "MITARBEITER (0) — STUNDEN & VERDIENST",
+   "nb_mitarbeiter": 0,
+   "mode_actif": "Gesamt",
+   "modes_offerts": [
+    "Monat",
+    "Gesamt"
+   ],
+   "abschluss": null,
+   "mois_cites": [],
+   "phrases_de_vide": [
+    "Keine Daten.",
+    "Keine Daten.",
+    "Keine Status gesetzt."
+   ]
+  }
+ ],
+ "comptes": {
+  "etape1_fraiche": 0,
+  "etape2_gesamt": 0,
+  "etape3_apres_visite": 0,
+  "etape4_apres_visite_gesamt": 0
+ },
+ "autre_ecran_lohn_monat": {
+  "build_servi": "index-C6paDQ0l.js",
+  "sections": [
+   "PRÜFASSISTENT · 2026-10",
+   "LOHN-MONAT — AUTOMATISCH",
+   "MONATSABSCHLUSS — Oktober 2026"
+  ],
+  "nb_lignes": 16,
+  "nb_tiers": 16,
+  "mes_sujets": []
+ },
+ "verdict": "ÉCART CONFIRMÉ MAIS CAUSE NON ÉTABLIE : /monat reste à 0 même en mode « Gesamt » (aucun filtre de mois) ET après visite des semaines, alors que l'onglet Lohn-Monat porte ses lignes et que les semaines visitées portent des Schichten terminées. Le filtre de mois et le chargement paresseux sont tous deux écartés ; la cause reste à trouver.",
+ "s028_re_verifiee": [
+  {
+   "kw": "kw45-2026",
+   "arrivee_ok": true,
+   "sections": [
+    "Stand der ganzen Woche",
+    "WER HAT NICHT BESTÄTIGT (0)",
+    "ENTSCHIEDEN (0)",
+    "WHATSAPP-RÜCKMELDUNGEN — VALIDIERUNG EINSATZLEITUNG (0)",
+    "PLANUNGS-FÄLLE (0)"
+   ],
+   "phrases_de_vide": [
+    "Keine Schichten in dieser Woche",
+    "Noch nichts entschieden.",
+    "Keine offenen Rückmeldungen.",
+    "Keine offenen Planungs-Fälle."
+   ],
+   "mes_sujets_cites": []
+  },
+  {
+   "kw": "kw46-2026",
+   "arrivee_ok": true,
+   "sections": [
+    "Stand der ganzen Woche",
+    "WER HAT NICHT BESTÄTIGT (0)",
+    "ENTSCHIEDEN (0)",
+    "WHATSAPP-RÜCKMELDUNGEN — VALIDIERUNG EINSATZLEITUNG (0)",
+    "PLANUNGS-FÄLLE (0)"
+   ],
+   "phrases_de_vide": [
+    "Keine Schichten in dieser Woche",
+    "Noch nichts entschieden.",
+    "Keine offenen Rückmeldungen.",
+    "Keine offenen Planungs-Fälle."
+   ],
+   "mes_sujets_cites": []
+  }
+ ],
+ "ecritures_de_donnee_de_ce_run": 0,
+ "journal_page": {
+  "console_erreurs": [],
+  "requetes_echouees": []
+ },
+ "abandons_garde_reseau": []
+}

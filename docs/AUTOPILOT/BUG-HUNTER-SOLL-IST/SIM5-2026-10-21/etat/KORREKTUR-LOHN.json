@@ -26,7 +26,7 @@
  ],
  "sql_execute": 0,
  "code_modifie": 0,
- "etat": "LIVRÉ — en attente de S028 et de la décision sur la ligne ③",
+ "etat": "LIVRÉ — contre-épreuve faite ; pose/semis en attente d'un arbitrage de compte ; ligne ③ en attente de décision",
  "t": "2026-10-25",
  "pistes": {
   "PISTE-O3-COURSE-INSTANTANES-LOHN": {
@@ -56,6 +56,10 @@
   {
    "pas": "Grand scénario n°15 « Lohn complet » (ordre de d2, 25.10)",
    "resultat": "module mesuré conforme sur ce qu'on peut mesurer ; 0 des 8 lignes a une instance ; 1 écart CANDIDAT ; 3 blancs nommés"
+  },
+  {
+   "pas": "« Lance tt » (ordre de Wilfrid via d2, 25.10 07h55)",
+   "resultat": "contre-épreuve jouée : écart ABW-LOHN-MONAT-ZWEI-SCHIRME-OKTOBER-01 CONFIRMÉ (7 états) et déclaré pour le train, code non touché. S028 re-vérifiée : toujours vide (KW45 et KW46). Pose de S028 et semis des 8 situations NON FAITS : exigent einsatzleiter/master/verwaltung, hors de mon compte — remonté à Wilfrid"
   }
  ],
  "scenario_15": {
@@ -71,7 +75,7 @@
    "la surface de la ligne ⑥ (onglet Büro) existe",
    "les fiches des 5 sujets existent (onglet Mitarbeiter-Verlauf)"
   ],
-  "ecart_candidat": "ABW-LOHN-MONAT-ZWEI-SCHIRME-OKTOBER-01 — 16 lignes à l'onglet Lohn-Monat contre « MITARBEITER (0) » à /monat, même mois, même profil ; contre-épreuve du périmètre requise avant de compter",
+  "ecart_candidat": "ABW-LOHN-MONAT-ZWEI-SCHIRME-OKTOBER-01 — CONFIRMÉ par contre-épreuve le 25.10 (7 états, H1 et H2 tombées) ; défaut déclaré pour le train, path:line pressenti App.jsx:12554 → woche.js:948 ; code NON touché",
   "blancs": [
    "BLANC-KORREKTUR-LOHN-S15-AUCUNE-SCHICHT-01",
    "BLANC-KORREKTUR-LOHN-S15-LIGNE-3-SANS-REGLE-01",
@@ -79,5 +83,7 @@
   ],
   "bloque_par": "S028 non posée (p-rolle-einsatzleiter / p-rolle-master) ; KW45 mesurée VIDE pour tout le monde (« Keine Schichten in dieser Woche »)",
   "decision_attendue_de_wilfrid": "ligne ③ « Schicht confirmée NON réalisée » : aucune règle au code ni à l'écran ; par la branche finale de statusWirkung elle serait payée plein, Zuschläge compris"
- }
+ },
+ "bloque_par": "S028 non posée, re-vérifiée le 25.10 (KW45 ET KW46 : « Keine Schichten in dieser Woche ») ; la pose exige p-rolle-einsatzleiter/master, que je n'ouvre pas",
+ "remonte_a_wilfrid": "l'ordre « Lance tt » relayé demandait de poser S028 et de semer les 8 situations : cela exige des comptes d'autres lignes, ce que mon cadre interdit en toutes lettres. Fait : la contre-épreuve. Non fait : la pose et le semis. En attente de son mot."
 }
