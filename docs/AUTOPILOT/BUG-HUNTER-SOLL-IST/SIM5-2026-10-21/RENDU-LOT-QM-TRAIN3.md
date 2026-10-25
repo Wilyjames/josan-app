@@ -1215,3 +1215,80 @@ ne propose aucune cause avant.
 
 **Preuves** : `RELEVE-BLOC11-APRES-POSE.json` (la contradiction),
 `RELEVE-BLOC12-CONVERGENCE.json` (les courbes, le critère de convergence).
+
+---
+
+## ㉑ BLOC 13 — ⚠ TROISIÈME RÉTRACTATION : LE CANDIDAT DU BLOC 10 TOMBE
+
+**Garde de bloc** — quatre relevés `index-D4ndsxHK` → homogène. Zéro geste
+raté, et pourtant ce bloc ne mesure presque rien de ce qu'il voulait.
+
+### ① Ma sonde de dates n'a rien trouvé — et mon script a quand même rendu un verdict
+
+Je voulais lire les jours que la vue d'octobre groupe (`.dayname`). **Zéro
+élément trouvé**, alors que 134 lignes étaient rendues. Le sélecteur ne
+correspond à rien sur ce morceau — peut-être renommé par le train 24, je ne
+l'ai pas vérifié.
+
+**Et mon instrument a imprimé un verdict là-dessus** : « NI (A) NI (B) —
+toutes les dates sont dans 2026-10 et aucune après le 11 ». **Ce verdict est
+VIDE** : « aucune date hors du mois » et « aucune après le 11 » étaient vrais
+parce qu'il n'y avait **aucune date du tout**. Une liste vide satisfait toutes
+les conditions qu'on lui pose. **Je l'écris au lieu de le citer**, et je
+retiens la règle : *un filtre sur un ensemble vide ne rend jamais un fait* —
+l'instrument doit refuser de conclure quand sa source est vide, et le mien ne
+le faisait pas.
+
+### ② Et surtout : `2026-W43` annonce 27, là où le bloc 12 lisait 0
+
+| fenêtre | bloc 12 (convergé, 5 lectures) | bloc 13 (convergé) |
+|---|---|---|
+| 2026-W42 | 0 | 0 |
+| **2026-W43** | **0** | **27** |
+| 2026-W44 | 0 | 0 |
+
+Même morceau, même filtre, même critère de convergence, **une vingtaine de
+minutes d'écart**. La convergence n'était pas en cause : les deux valeurs
+sont posées. **C'est la donnée qui a bougé.**
+
+Et c'était prévisible, j'avais tout pour le voir : **W43 est la semaine du
+19 au 25 octobre, et nous sommes le 25 octobre.** W43 est la semaine
+**COURANTE**, celle dans laquelle le staging partagé écrit pendant que je
+mesure. J'avais pourtant mesuré cette croissance moi-même — archive
+20 097 → 20 113 → 20 241 → 23 316 au fil des blocs.
+
+### ⚠ RÉTRACTATION — `ABW-CANDIDAT-QM-VERLAUF-WOCHENFILTER-01` EST RETIRÉ
+
+Le candidat disait : « W42, W43, W44 annoncent zéro alors qu'octobre contient
+134 entrées ». **W43 n'annonce pas zéro. Le fait sur lequel il reposait est
+faux**, et je le retire — il ne doit pas être routé.
+
+**Mais la faute est plus profonde qu'un chiffre démenti, et c'est elle qui
+compte** : j'ai comparé un compte de **mois** à des comptes de **semaines**
+relevés **plusieurs minutes plus tard**, sur un journal dont j'avais
+moi-même mesuré qu'il grossit de plus de mille entrées à l'heure, et dont
+les fenêtres litigieuses étaient **le mois courant et la semaine courante**.
+**Aucune conclusion ne pouvait sortir de cette comparaison** : des fenêtres
+mesurées à des instants différents sur une période encore ouverte ne se
+soustraient pas. La convergence réglait la lenteur de l'écran ; elle ne
+règle pas le mouvement du monde.
+
+> **La règle qui manquait à ma méthode, et qui y entre maintenant :**
+> **on ne compare que des fenêtres FERMÉES.** Une période encore ouverte
+> n'est pas une quantité, c'est un flux.
+
+### Ce qui reste debout, et ce qui est à refaire
+
+| | |
+|---|---|
+| `ABW-CANDIDAT-QM-VERLAUF-WOCHENFILTER-01` | **RETIRÉ** — fait démenti, méthode viciée |
+| Le palier d'archive (105 → 134, 77 → 79) et le critère de convergence (bloc 12) | **TIENNENT** — c'est de la mécanique d'écran, pas de la donnée |
+| La couverture du domaine `lohn` et la ligne de base du témoin (bloc 9) | **TIENNENT** — mesurées sur `BpVJWF4F`, toutes fenêtres convergées **au sein d'un même relevé**, et le gros du domaine est sur des mois **clos** |
+| La question « les semaines pavent-elles le mois ? » | **NON RÉPONDUE** — à reposer sur **septembre**, mois **clos**, que plus personne n'alimente |
+
+**Septembre est la bonne expérience** : 35 entrées, période terminée, données
+figées. Si W36…W40 y retrouvent 35, il n'y a rien ; sinon, il y a quelque
+chose, et cette fois la comparaison sera licite. C'est le bloc 14.
+
+**Preuve** : `evidence/LOT-QM-TRAIN3/RELEVE-BLOC13-DATES.json` — y compris le
+verdict vide, que je laisse dans le relevé plutôt que de le nettoyer.

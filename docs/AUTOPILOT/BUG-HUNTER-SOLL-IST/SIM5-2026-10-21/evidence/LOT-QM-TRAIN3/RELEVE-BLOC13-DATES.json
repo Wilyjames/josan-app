@@ -1,0 +1,119 @@
+{
+  "lot": "lot-mesures-qm-train3",
+  "bloc": 13,
+  "titel": "quelles dates la vue d'octobre contient vraiment",
+  "erzeugtAm": "2026-10-25T12:26:05.821Z",
+  "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "konto": "p-rolle-qm",
+  "bereich": "lohn",
+  "monat": "2026-10",
+  "morceau": {
+    "rand_anfang": {
+      "ok": true,
+      "status": 200,
+      "morceau": "index-D4ndsxHK",
+      "gelesenAm": "2026-10-25T12:26:06.075Z"
+    },
+    "rand_ende": {
+      "ok": true,
+      "status": 200,
+      "morceau": "index-D4ndsxHK",
+      "gelesenAm": "2026-10-25T12:28:34.926Z"
+    },
+    "fenster_anfang": "index-D4ndsxHK",
+    "fenster_ende": "index-D4ndsxHK",
+    "relevés": 4,
+    "gemischt": false,
+    "verdict": "bloc homogène sur index-D4ndsxHK"
+  },
+  "gesten": [
+    {
+      "was": "déplier l'archive",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "domaine « lohn »",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "mois 2026-10",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "semaine 2026-W42",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "semaine 2026-W43",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "semaine 2026-W44",
+      "ok": true,
+      "grund": null
+    }
+  ],
+  "monat_sicht": {
+    "annonce": 134,
+    "roh": "134 Einträge",
+    "gerendert": 134,
+    "tage": [],
+    "kurve": [
+      134,
+      134,
+      134,
+      134,
+      134
+    ],
+    "konvergiert": true,
+    "sekunden": 8,
+    "tage_im_monat": 0,
+    "tage_ausserhalb": [],
+    "tage_nach_dem_11": [],
+    "summe_tageszaehler": 0
+  },
+  "wochen_sicht": [
+    {
+      "woche": "2026-W42",
+      "annonce": 0,
+      "gerendert": 0,
+      "tage": [],
+      "konvergiert": true
+    },
+    {
+      "woche": "2026-W43",
+      "annonce": 27,
+      "gerendert": 27,
+      "tage": [],
+      "konvergiert": true
+    },
+    {
+      "woche": "2026-W44",
+      "annonce": 0,
+      "gerendert": 0,
+      "tage": [],
+      "konvergiert": true
+    }
+  ],
+  "bilanz": {
+    "monat_annonce": 134,
+    "monat_gerendert": 134,
+    "tage_ausserhalb_des_monats": [],
+    "tage_nach_dem_11": [],
+    "zeilen_nach_dem_11": 0,
+    "urteil": "NI (A) NI (B) — toutes les dates sont dans 2026-10 et aucune après le 11 : les semaines W42-W44 ont raison d'être vides, et c'est le COMPTE du mois (134) qui ne correspond pas à ses propres jours."
+  },
+  "anmeldung": {
+    "lebt": true,
+    "grund": "session ouverte pour p-rolle-qm (barre laterale a l'ecran apres 18 s)",
+    "sekunden": 17.9
+  },
+  "fehler": [],
+  "schreibversuche_arretees": 233,
+  "gesten_gescheitert": 0
+}
