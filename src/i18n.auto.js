@@ -4,6 +4,8 @@ export default {
     // 25.10.2026 - SIM5 lot abw-fuhrpark-03 : la phrase de repli de MEIN FAHRZEUG quand le protocole est PAPIER (App.jsx, MaFahrzeugPanel)
     "Für dich liegt ein Übergabeprotokoll im Fahrzeugpostfach — im System ist dir aber noch kein Fahrzeug zugeordnet. Melde dich beim Fuhrpark.": "Un procès-verbal de remise vous concernant se trouve dans la boîte aux lettres du véhicule - mais dans le système, aucun véhicule ne vous est encore attribué. Adressez-vous au Fuhrpark.",
     // 24.10.2026 - SIM5 lot postfach-profile : le selecteur de sous-Postfach de la cloche (PostfachWahl.jsx)
+    // 24.10.2026 - SIM5 lot postfach-profile : le second axe de la boite de la Dispo, par Mitarbeiter (DispoPosteingang.jsx)
+    "Von diesem Mitarbeiter liegt hier nichts Offenes.": "Rien d’ouvert ici pour ce collaborateur.",
     "Allgemeines Postfach": "Boîte générale",
     "mein Postfach": "ma boîte",
     "Nur Ansicht — fremdes Postfach": "Consultation seule — boîte d’un autre",
@@ -13961,6 +13963,8 @@ export default {
     // 25.10.2026 - SIM5 lot abw-fuhrpark-03 : la phrase de repli de MEIN FAHRZEUG quand le protocole est PAPIER (App.jsx, MaFahrzeugPanel)
     "Für dich liegt ein Übergabeprotokoll im Fahrzeugpostfach — im System ist dir aber noch kein Fahrzeug zugeordnet. Melde dich beim Fuhrpark.": "A handover protocol for you is in the vehicle mailbox - but no vehicle is assigned to you in the system yet. Please contact the Fuhrpark.",
     // 24.10.2026 - SIM5 lot postfach-profile : le selecteur de sous-Postfach de la cloche (PostfachWahl.jsx)
+    // 24.10.2026 - SIM5 lot postfach-profile : le second axe de la boite de la Dispo, par Mitarbeiter (DispoPosteingang.jsx)
+    "Von diesem Mitarbeiter liegt hier nichts Offenes.": "Nothing open here from this employee.",
     "Allgemeines Postfach": "General inbox",
     "mein Postfach": "my inbox",
     "Nur Ansicht — fremdes Postfach": "View only — someone else’s inbox",
@@ -27897,6 +27901,8 @@ export default {
     // 25.10.2026 - SIM5 lot abw-fuhrpark-03 : la phrase de repli de MEIN FAHRZEUG quand le protocole est PAPIER (App.jsx, MaFahrzeugPanel)
     "Für dich liegt ein Übergabeprotokoll im Fahrzeugpostfach — im System ist dir aber noch kein Fahrzeug zugeordnet. Melde dich beim Fuhrpark.": "Sizin için bir teslim tutanağı araç posta kutusunda bulunuyor - ancak sistemde size henüz bir araç atanmadı. Lütfen Fuhrpark ile iletişime geçin.",
     // 24.10.2026 - SIM5 lot postfach-profile : le selecteur de sous-Postfach de la cloche (PostfachWahl.jsx)
+    // 24.10.2026 - SIM5 lot postfach-profile : le second axe de la boite de la Dispo, par Mitarbeiter (DispoPosteingang.jsx)
+    "Von diesem Mitarbeiter liegt hier nichts Offenes.": "Bu çalışandan burada açık bir şey yok.",
     "Allgemeines Postfach": "Genel posta kutusu",
     "mein Postfach": "benim posta kutum",
     "Nur Ansicht — fremdes Postfach": "Yalnızca görüntüleme — başkasının posta kutusu",
@@ -41833,6 +41839,8 @@ export default {
     // 25.10.2026 - SIM5 lot abw-fuhrpark-03 : la phrase de repli de MEIN FAHRZEUG quand le protocole est PAPIER (App.jsx, MaFahrzeugPanel)
     "Für dich liegt ein Übergabeprotokoll im Fahrzeugpostfach — im System ist dir aber noch kein Fahrzeug zugeordnet. Melde dich beim Fuhrpark.": "W skrzynce pocztowej pojazdu znajduje się protokół przekazania dla Ciebie - ale w systemie nie przypisano Ci jeszcze żadnego pojazdu. Zgłoś się do Fuhrpark.",
     // 24.10.2026 - SIM5 lot postfach-profile : le selecteur de sous-Postfach de la cloche (PostfachWahl.jsx)
+    // 24.10.2026 - SIM5 lot postfach-profile : le second axe de la boite de la Dispo, par Mitarbeiter (DispoPosteingang.jsx)
+    "Von diesem Mitarbeiter liegt hier nichts Offenes.": "Nic otwartego od tego pracownika.",
     "Allgemeines Postfach": "Skrzynka ogólna",
     "mein Postfach": "moja skrzynka",
     "Nur Ansicht — fremdes Postfach": "Tylko podgląd — skrzynka innej osoby",
@@ -55775,6 +55783,8 @@ export default {
     // 25.10.2026 - SIM5 lot abw-fuhrpark-03 : la phrase de repli de MEIN FAHRZEUG quand le protocole est PAPIER (App.jsx, MaFahrzeugPanel)
     "Für dich liegt ein Übergabeprotokoll im Fahrzeugpostfach — im System ist dir aber noch kein Fahrzeug zugeordnet. Melde dich beim Fuhrpark.": "Pentru tine există un proces-verbal de predare în cutia poștală a vehiculului - dar în sistem nu ți-a fost atribuit încă niciun vehicul. Adresează-te la Fuhrpark.",
     // 24.10.2026 - SIM5 lot postfach-profile : le selecteur de sous-Postfach de la cloche (PostfachWahl.jsx)
+    // 24.10.2026 - SIM5 lot postfach-profile : le second axe de la boite de la Dispo, par Mitarbeiter (DispoPosteingang.jsx)
+    "Von diesem Mitarbeiter liegt hier nichts Offenes.": "Nimic deschis aici de la acest angajat.",
     "Allgemeines Postfach": "Cutie generală",
     "mein Postfach": "cutia mea",
     "Nur Ansicht — fremdes Postfach": "Doar vizualizare — cutia altcuiva",
