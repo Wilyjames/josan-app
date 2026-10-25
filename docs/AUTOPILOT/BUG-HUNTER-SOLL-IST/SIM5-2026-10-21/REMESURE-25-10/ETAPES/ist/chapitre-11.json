@@ -1,0 +1,81 @@
+{
+  "chapitre": 11,
+  "sous_parties": ["S053", "S054", "S056"],
+  "source": "T15, 25.10.2026 — premier passage de ce lot sur le module Fuhrpark (jamais joué avant aujourd'hui). t15-chap11-s053.mjs, t15-chap11-s054-s056.mjs, t15-chap11-s056-confirmation.mjs (un diagnostic préalable, jetable, a établi les ancres de menu et trouvé le véhicule libre avant d'écrire ces trois scripts). Comptes p-rolle-fuhrpark, p-sim5-m02 (Benoit Muster), p-sim5-m03 (Cem Muster). Véhicule BE-FP1 A (« BE-FP1 Prüfwagen »), seul véhicule « niemand zugeordnet » sur 12 au diagnostic — aucune affectation réelle perturbée. Portée des instances alignée sur LISTE-ORDONNEE-PAR-CHAPITRE.md (S053/S054 : M02-M04 seulement ; S056 : M01-M05), pas sur la population complète du contrat SOLL qui en nomme cinq pour chaque étape.",
+  "precondition_posee": "Aucune des 5 identités de jeu n'avait de Führerschein enregistré dans ce staging (jamais mesuré avant aujourd'hui) — la Zuordnung (sofort comme Periode) le refuse exactement comme un permis expiré (logic.js:794-801, « Kein Führerschein erfasst »). Un Führerschein d'exercice a donc été posé pour Benoit et Cem (FÜHRERSCHEIN-DATENBANK, menu fuhrpark) avant tout geste de Zuordnung — precondition réelle du parcours, pas un contournement de la mesure.",
+  "candidat_defaut_non_arbitre_s053": {
+    "titre": "La Periode datée refuse un chevauchement avec un message qui demande « Grund angeben » — mais aucun champ Grund n'existe sur ce formulaire pour le fournir.",
+    "detail": "Confirmé EN DIRECT (pas seulement lu) : poser une Periode (Cem Muster, 28.10→30.10) sur un véhicule déjà affecté « sofort » (donc une période ouverte, sans fin) à Benoit Muster a été refusé avec le toast exact « Fahrzeug ist in diesem Zeitraum bereits vergeben (Benoit Muster) — Grund angeben ». Lecture de `zuordnungPeriodeFehler` (fuhrpark/logic.js:376-389) : la ligne `if (grund || !Array.isArray(zuordnungen)) return null;` montre qu'un champ `grund` fourni DÉSACTIVE entièrement ce contrôle de chevauchement — c'est un mécanisme de dérogation volontaire, prévu par le code. Mais le formulaire « Neue Periode » tel qu'il est rendu à l'écran (FuhrparkBereich.jsx, carte Zuordnung, ~l.882-902 : Fahrer, Von, Bis — rien d'autre) ne porte AUCUN champ pour saisir ce `grund`. Une fois ce refus rencontré, rien à l'écran ne permet de le lever : il faut d'abord libérer ou clôturer l'affectation en cours sur l'AUTRE écran (la Zuordnung sofort), ce que rien dans ce message ne dit. Exigence transverse « droits effectifs, pas un menu seul » en défaut : la dérogation existe dans la logique mais pas dans l'écran qui la déclenche.",
+    "contournement_de_mesure": "Pour mesurer la suite (correction/retrait d'une Periode), le véhicule a été libéré (sofort → « niemand ») avant de poser la Periode de Cem, puis Benoit a été réaffecté ensuite pour S054 — un geste de mesure, pas une correction de l'app."
+  },
+  "candidat_defaut_non_arbitre_s056": {
+    "titre": "Le mois courant (2026-10) est fermé pour la Panne — bloque le parcours self-service ET, selon la lecture du code, le dépôt direct du Fuhrpark, sans qu'aucune étape de S056 ne soit jouable.",
+    "detail": "Confirmé EN DIRECT, message propre et net : « Monat 2026-10 ist geschlossen — Panne melden nicht mehr moeglich. Erst den Monatsabschluss oeffnen. » — obtenu au clic sur « ⚠ Panne melden » (self-service MA, panel fuhrpark-qr-selfservice-ma), avec un véhicule bien affecté à Benoit Muster au moment du geste. Ce n'est PAS un refus de rôle ni un défaut d'écran : c'est le garde-fou de fin de mois `monatsWache(heuteIso(), \"Panne melden\")`, lu dans fuhrparkRepository.panneMelden avant d'écrire. Le MÊME garde (`monatsWache(ereignis.datum..., \"Ereignis speichern\")`) existe aussi sur `ereignisSpeichern`, la porte qu'emprunte le bouton « + Ereignis » du Fuhrpark lui-même — lu dans le code, PAS rejoué en direct (différence honnête : le premier est un fait observé à l'écran, le second une lecture de source à confirmer une autre fois). Si ce second garde se confirme identique, AUCUNE instance de S056 n'est jouable tant que le Monatsabschluss d'octobre 2026 reste fermé, quel que soit le profil — un blocage d'environnement transverse, pas un défaut à corriger ici (rouvrir un mois clos n'est pas une décision qui se prend depuis ce lot de mesure).",
+    "cause": "BLOCAGE D'ENVIRONNEMENT (Monatsabschluss d'octobre 2026 déjà clos par un autre travail de la campagne), pas un défaut applicatif en soi — même famille que le blocage « 0 Einsatz KW45 » des chapitres 7/10, mais sur un autre mécanisme (verrou de fin de mois, pas données vides)."
+  },
+  "instances": [
+    {
+      "id": "S053-M02",
+      "statut": "PASS_PARTIEL",
+      "note": "Benoit Muster — cas complet. Zuordnung « sofort » confirmée (chip « 👤 BENOIT MUSTER » après le geste, confirmée à nouveau PERSISTANTE lors d'une relecture indépendante quelques minutes plus tard — état persistant, transverse tenu). N01 confirmé par comptage : 12 protocoles avant, 12 après la Zuordnung (aucune écriture dans fp.protokolle par ce geste seul). P02 (correction/retrait) mesuré sur Cem (S053-M03) sur le MÊME véhicule, pas sur Benoit lui-même — la carte de Zuordnung est partagée, la preuve vaut pour le mécanisme. P03 (comparer la disponibilité A/B/C) : NON JOUÉ, aucun écran unique de comparaison inter-chantiers identifié dans le temps de cette passe.",
+      "preuve": "evidence/chap11-journal/S053-2026-10-25T09-43-11-295Z.json",
+      "assertions": {
+        "S053.P01": { "actual": true, "note": "Zuordnung sofort confirmée et persistante" },
+        "S053.P02": { "actual": null, "raison": "mesuré sur Cem (S053-M03) sur le même véhicule, pas sur ce sujet précisément" },
+        "S053.P03": { "actual": null, "raison": "non joué — aucun écran de comparaison A/B/C identifié dans cette passe" },
+        "S053.N01": { "actual": true, "note": "12 protocoles avant, 12 après — la Zuordnung seule n'écrit jamais dans fp.protokolle" },
+        "S053.N02": { "actual": null, "raison": "non joué, lié à P03" }
+      }
+    },
+    {
+      "id": "S053-M03",
+      "statut": "PASS_PARTIEL",
+      "note": "Cem Muster — Periode datée créée (28.10→30.10, après libération du véhicule — voir candidat_defaut_non_arbitre_s053), CORRIGÉE (bis repoussé au 31.10, confirmé par relecture de la ligne) puis RETIRÉE avec motif obligatoire (frage() « Grund (Pflicht) », compte d'Historie confirmé en baisse après le retrait : 9 → 8 entrées). P01/P02 confirmés de bout en bout pour ce sujet.",
+      "preuve": "evidence/chap11-journal/S053-2026-10-25T09-43-11-295Z.json",
+      "assertions": {
+        "S053.P01": { "actual": true, "note": "Periode von/bis créée et relue" },
+        "S053.P02": { "actual": true, "note": "correction (bis) et retrait (avec motif, compte d'Historie en baisse) tous deux confirmés" },
+        "S053.P03": { "actual": null, "raison": "non joué" },
+        "S053.N01": { "actual": true, "note": "même constat que M02 (compte fp.protokolle inchangé sur l'ensemble du scénario)" },
+        "S053.N02": { "actual": null, "raison": "non joué directement, mais le refus de chevauchement rencontré EN CHEMIN (candidat_defaut_non_arbitre_s053) montre que l'app compare bel et bien les périodes avant d'accepter — un indice positif, pas une preuve complète de N02" }
+      }
+    },
+    { "id": "S053-M04", "statut": "NOT_RUN", "note": "Aucun cas joué pour ce sujet dans cette passe — mécanisme déjà confirmé sur M02/M03.", "preuve": null },
+    {
+      "id": "S054-M02",
+      "statut": "PASS_PARTIEL",
+      "note": "Benoit Muster — cas complet. Übernahme en self-service (panel MEIN FAHRZEUG, /ma/profil) : km=48213, Zustand rempli, les deux cases (Bedingungen + Schäden/Strafen) cochées, signature au doigt (canvas), toast « ✓ Fahrzeug übernommen — Protokoll unterschrieben ». Rückgabe rejouée ensuite (même panel, art basculé automatiquement par l'app car un PV d'Übernahme existe déjà) : km=48260, Zustand rempli, signature, confirmé. Les DEUX protocoles relus ensuite côté Fuhrpark (fzprotokoll) : deux lignes exactes (➡ Übernahme 48213 et ↩ Rückgabe 48260, toutes deux « Benoit Muster », aucune marquée widerrufen) — P01/P02/P04/P05 confirmés. Après la Rückgabe, le panel MA affiche de nouveau « Aktuell ist dir kein Fahrzeug zugeordnet » — confirme que la Rückgabe libère la Zuordnung automatiquement (lu dans le code, vu à l'écran). P03/N01/N02 (Papier-Protokoll comme support distinct du PV signé) : essayé, mais mon propre script a ciblé le MAUVAIS champ fichier (un import de Wochenblatt sans rapport, « Import-Fehler: Keine Wochenblätter gefunden », qui a ensuite laissé une fenêtre ouverte) — défaut de script, pas de l'app ; reporté, non conclu.",
+      "preuve": "evidence/chap11-journal/S054-S056-2026-10-25T09-45-51-605Z.json",
+      "assertions": {
+        "S054.P01": { "actual": true, "note": "Übernahme ET Rückgabe toutes deux signées, confirmées dans la table des protocoles" },
+        "S054.P02": { "actual": true, "note": "les deux actes joués par Benoit lui-même, dans son propre parcours self-service" },
+        "S054.P03": { "actual": null, "raison": "Papier-Protokoll non concluant — défaut de script (mauvais champ fichier ciblé), à refaire proprement" },
+        "S054.P04": { "actual": true, "note": "Rückgabe après la mission consignée, véhicule libéré ensuite" },
+        "S054.P05": { "actual": true, "note": "les deux protocoles relus intégralement côté Fuhrpark, avec km/date/art corrects" },
+        "S054.N01": { "actual": null, "raison": "lié à P03, non concluant cette fois" },
+        "S054.N02": { "actual": null, "raison": "lié à P03, non concluant cette fois" }
+      }
+    },
+    { "id": "S054-M03", "statut": "NOT_RUN", "note": "Aucun cas joué pour ce sujet dans cette passe.", "preuve": null },
+    { "id": "S054-M04", "statut": "NOT_RUN", "note": "Aucun cas joué pour ce sujet dans cette passe.", "preuve": null },
+    {
+      "id": "S056-M02",
+      "statut": "BLOQUE_ENV",
+      "note": "Benoit Muster, véhicule bien affecté au moment du geste (precondition posée exprès pour ce test). « ⚠ Panne melden » refusé net : « Monat 2026-10 ist geschlossen — Panne melden nicht mehr moeglich. Erst den Monatsabschluss oeffnen. » — confirmé deux fois (une fois en chemin dans le script combiné, lu d'abord à tort comme un toast périmé puis identifié correctement ; une fois dans un script de confirmation dédié, avec lecture de toast fraîche). Voir candidat_defaut_non_arbitre_s056.",
+      "preuve": "evidence/chap11-journal/S056-confirmation-2026-10-25T09-49-36-758Z.json",
+      "assertions": {
+        "S056.P01": { "actual": false, "note": "aucun événement n'a pu être créé — le dépôt lui-même est refusé par le verrou de fin de mois" },
+        "S056.P02": { "actual": null, "raison": "dépend de P01, jamais atteint" },
+        "S056.P03": { "actual": null, "raison": "dépend de P01, jamais atteint" },
+        "S056.P04": { "actual": null, "raison": "dépend de P01, jamais atteint" },
+        "S056.N01": { "actual": null, "raison": "dépend de P01, jamais atteint" },
+        "S056.N02": { "actual": null, "raison": "dépend de P01, jamais atteint" }
+      }
+    },
+    { "id": "S056-M01", "statut": "NOT_RUN", "note": "Non joué — le blocage d'environnement constaté sur M02 (mois clos) s'appliquerait vraisemblablement de la même façon, mais ce n'est pas testé individuellement pour ce sujet.", "preuve": null },
+    { "id": "S056-M03", "statut": "NOT_RUN", "note": "idem.", "preuve": null },
+    { "id": "S056-M04", "statut": "NOT_RUN", "note": "idem.", "preuve": null },
+    { "id": "S056-M05", "statut": "NOT_RUN", "note": "idem.", "preuve": null }
+  ],
+  "a_refaire": "S053 : P03 (comparaison de disponibilité A/B/C) une fois l'écran correspondant identifié ; rejouer sur M04. S054 : refaire proprement le Papier-Protokoll hochladen (scoper le sélecteur de fichier à LA bonne modale, FahrzeugPostfach, jamais `input[type=file]` générique sur toute la page) pour conclure P03/N01/N02 ; rejouer sur M03/M04. S056 : dès que le Monatsabschluss d'octobre 2026 est rouvert (hors de la main de ce lot), rejouer le cycle complet (gemeldet→geschätzt→an_leitung→erledigt) sur au moins deux sujets, et vérifier en direct si `ereignisSpeichern` (dépôt direct du Fuhrpark) porte le même verrou que `panneMelden` (actuellement seulement lu dans le code, pas rejoué)."
+}
