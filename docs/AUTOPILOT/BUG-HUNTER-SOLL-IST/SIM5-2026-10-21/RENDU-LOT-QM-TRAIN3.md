@@ -884,3 +884,116 @@ entrées à octobre et **réduirait** l'écart, donc 29 est un **minorant**.
 | L'écart de 29 entre l'année et ses mois | **CANDIDAT À VÉRIFIER** — bloc 9, sur des comptes annoncés des deux côtés |
 
 **Preuve** : `evidence/LOT-QM-TRAIN3/RELEVE-BLOC8-COUVERTURE.json`.
+
+---
+
+## ⑰ BLOC 9 — LA COUVERTURE EST PROUVÉE, ET LE TÉMOIN DU TRAIN 24 A SA LIGNE DE BASE
+
+**Garde de bloc** — quatre relevés, tous `index-BpVJWF4F` → **homogène**,
+**avant** la pose du train 24. `/verlauf` posé à 60,1 s. Zéro geste raté.
+
+Les comptes sont pris par le bon ancrage, **`.vlf-zahl`** (`:492`), et
+comparés **annoncé contre annoncé**.
+
+### Les fenêtres se recollent — il n'y avait pas d'écart
+
+| fenêtre (domaine `lohn`) | annoncé | rendu |
+|---|---|---|
+| **sans période** | **169** | 150 (plafond) |
+| **année 2026** | **169** | 150 (plafond) |
+| 2026-09 | **35** | 35 |
+| **2026-10** | **134** | 134 |
+| janvier→août, novembre, décembre | 0 | 0 |
+| **somme des douze mois** | **169** | — |
+
+**169 = 169 = 35 + 134.** L'écart de 29 du bloc 8 **n'existe pas**.
+
+> **Et c'était encore moi.** Octobre porte **134** entrées ; au bloc 8 j'en
+> avais compté **105** — une sous-lecture de 29. Mon témoin de stabilité
+> (deux lectures à 3 s et 9 s) avait validé la vue : **les deux lectures ont
+> attrapé le MÊME état intermédiaire**, et deux lectures d'accord sur une
+> valeur fausse ne font pas une valeur vraie.
+>
+> **C'est la troisième fois de ce lot que mon compte de lignes perd contre le
+> compteur de l'écran** — en trop au bloc 6 (161, 222), en trop au bloc 7
+> (151), en moins au bloc 8 (105 pour 134). La règle que j'en tire et qui est
+> maintenant dans l'instrument : **le compte se lit sur `.vlf-zahl`, jamais
+> en comptant les lignes.** Les lignes servent à voir CE QU'IL Y A, le
+> compteur à savoir COMBIEN.
+
+### Ce que la couverture entière permet enfin d'affirmer
+
+Toutes les conditions sont réunies, et elles sont dans le relevé : somme des
+fenêtres **=** total annoncé, **aucune** fenêtre au plafond, **aucune**
+instable, et dans chaque fenêtre **rendu = annoncé** (donc rien de caché sous
+une coupe). **La couverture du domaine `lohn` est entière.**
+
+Et les quatre écrivains visés journalisent bien **sous ce domaine** —
+vérifié en source : `azk.js:115`, `azk.js:146`, `sonderfall.js:86`,
+`sonderfall.js:124`, tous `domaene: "lohn"`. Le périmètre est donc le bon.
+
+| code d'action | présence au journal | `💬 grund` |
+|---|---|---|
+| **`azk_korrektur`** (`NachweisTab.jsx:168`) | **PRÉSENT** — 2, en 2026-10 | **2/2** |
+| `azk_korrektur_gesetzt` (`azk.js:115`) | **ABSENT** | — |
+| `azk_korrektur_zurueckgenommen` (`azk.js:146`) | **ABSENT** | — |
+| `lohn_sonderfall_gesetzt` (`sonderfall.js:86`) | **ABSENT** | — |
+| `lohn_sonderfall_aufgehoben` (`sonderfall.js:124`) | **ABSENT** | — |
+
+> **C'est la première absence que ce lot a le droit de prononcer**, et elle
+> ne tient que parce que la couverture est prouvée. Partout ailleurs dans ce
+> rendu, « je n'en ai pas vu » voulait dire « je n'ai pas regardé partout ».
+
+### ★ LA LIGNE DE BASE DU TÉMOIN, DATÉE ET BORNÉE
+
+**État du journal AVANT la pose du train 24**, domaine `lohn`, build
+`index-BpVJWF4F`, 25.10.2026, couverture entière (169/169) :
+
+- **aucune** des quatre entrées que le train 24 doit faire changer n'existe ;
+- **`azk_korrektur` existe et remplit DÉJÀ sa colonne `grund`** (2/2).
+
+**Ce que cela dit à qui mesurera la bascule** : après la pose, un `💬`
+trouvé dans le domaine `lohn` **ne prouvera rien** s'il vient de
+`azk_korrektur` — ce code remplissait déjà la colonne avant. La bascule ne se
+constate que sur **`azk_korrektur_gesetzt`**, **`azk_korrektur_zurueckgenommen`**,
+**`lohn_sonderfall_gesetzt`** ou **`lohn_sonderfall_aufgehoben`**, et comme
+aucune n'existe aujourd'hui, **il faudra qu'un geste de la ligne Lohn en
+crée une** : la mesure est prête, l'écriture n'est pas de mon ressort.
+
+### Un second candidat, que je ne pose PAS non plus
+
+Les mêmes entrées, découpées en **semaines** au lieu de mois :
+
+| | W35 | W36 | W37 | W38 | W39 | W40 | W41 | W42 | W43 | W44 | W45 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| annoncé | 0 | 0 | **6** | 0 | **26** | **31** | **77** | 0 | 0 | 0 | 0 |
+
+**Somme : 140**, contre **169** par les mois. Or `montagDerKW`
+(`zeitraum.js:33-42`) est de l'ISO 8601 correct et je l'ai fait calculer :
+W35→W45 pavent **2026-08-24 → 2026-11-08** sans trou, donc elles contiennent
+tout septembre et tout octobre. Les deux découpes devraient donner le même
+total.
+
+> **Je ne pose pas d'écart, et pour une raison précise : je n'ai pas relu la
+> valeur du champ après l'avoir remplie.** Un `fill` sur un
+> `input[type="week"]` qui ne prendrait pas laisserait un champ vide,
+> `verlaufSpanne` rendrait `{}`, et une fenêtre sans bornes pourrait très
+> bien rendre **0** au lieu de tout. Les zéros de W36, W38, W42-W45 seraient
+> alors **les miens**, pas ceux de l'app. Vu que mes trois dernières
+> suspicions se sont toutes retournées contre mon instrument, **c'est
+> l'hypothèse que je privilégie** — et la seule façon de trancher est de
+> **relire le champ après l'avoir posé**. C'est le bloc 10.
+
+### Verdicts du bloc
+
+| objet | verdict |
+|---|---|
+| Couverture du domaine `lohn` | **ENTIÈRE et PROUVÉE** — 169 = 35 + 134 |
+| `azk_korrektur` présent, `grund` rempli | **PASS** |
+| Les quatre codes du train 24 | **ABSENTS — démontré** (ligne de base datée) |
+| L'écart de 29 du bloc 8 | **RETIRÉ** — c'était ma sous-lecture |
+| Le découpage par semaines (140 ≠ 169) | **CANDIDAT NON POSÉ** — bloc 10, après relecture du champ |
+
+**Preuve** : `evidence/LOT-QM-TRAIN3/RELEVE-BLOC9-ANNONCE.json` — les comptes
+annoncés de chaque fenêtre, le bilan de recollement, et les **390 écritures
+arrêtées** par la garde réseau.
