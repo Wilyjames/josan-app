@@ -1,0 +1,53 @@
+{
+ "schema": "sim5-korrektur-lohn-verifier-ecart-v1",
+ "ligne": "KORREKTUR-LOHN",
+ "konto": "p-rolle-lohn",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "t0": "2026-10-25T07:54:42.289Z",
+ "build_servi": "index-C6paDQ0l.js",
+ "pourquoi": "je vérifie MON écart déclaré (ABW-LOHN-MONAT-ZWEI-SCHIRME-OKTOBER-01) avant que le train agisse dessus : la passe 13 a montré que les lignes d'agrégat ne produisent aucun détail, et `{offen && A.rows.map(...)}` signifie qu'une ligne sans Einsatz s'ouvre sur du vide",
+ "arrivee": {
+  "ok": true,
+  "grund": "maison posée"
+ },
+ "chevron_premiere_ligne": {
+  "avant": "ferme",
+  "apres": "ouvert",
+  "det_apres": 0
+ },
+ "lecture_par_colonne_des_16_lignes": {
+  "Einsätze": {
+   "zero": 16
+  },
+  "Netto h": {
+   "non_zero": 16
+  },
+  "Grundlohn": {
+   "zero": 16
+  },
+  "Zuschläge": {
+   "vide": 16
+  },
+  "Brutto €": {
+   "non_zero": 15,
+   "zero": 1
+  },
+  "Abzüge": {
+   "vide": 10,
+   "non_zero": 6
+  },
+  "Auszahlung €": {
+   "non_zero": 15,
+   "zero": 1
+  }
+ },
+ "verdict": "MON ÉCART EST À RE-QUALIFIER : aucune ligne ne porte d'Einsatz, donc /monat à 0 n'est plus en contradiction avec les 16 lignes — mais le tableau des colonnes ne montre pas la retenue que j'attendais. À relire colonne par colonne avant toute déclaration.",
+ "masquage": "aucun nom, aucune Baustelle, aucun montant : chaque cellule est réduite à « vide » / « zero » / « non_zero »",
+ "ecritures_de_donnee_de_ce_run": 0,
+ "journal_page": {
+  "console_erreurs": [],
+  "requetes_echouees": []
+ },
+ "abandons_garde_reseau": []
+}

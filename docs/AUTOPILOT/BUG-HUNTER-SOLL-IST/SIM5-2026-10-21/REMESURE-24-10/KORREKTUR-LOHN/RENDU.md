@@ -470,6 +470,282 @@ cela ne demande d'écrire dans le code ; et si un correctif de code devenait
 nécessaire, il partirait sur une branche séparée avec son banc rouge d'abord,
 comme d2 le prescrit.
 
+## « Lance tt » (25.10) — ce que j'ai lancé, et la part que je n'ai pas prise
+
+**Ordre de Wilfrid relayé par d2 à ~07 h 55 UTC, mot exact « Lance tt »**, que d2
+a détaillé en trois travaux : poser S028, semer les huit situations sur un même
+Mitarbeiter, et jouer la contre-épreuve du scénario n°15 là où elle est jouable.
+
+**J'ai fait la troisième, entièrement. Je n'ai pas fait les deux premières, et je
+dis pourquoi** : poser S028 demande `p-rolle-einsatzleiter` ou
+`p-rolle-master`, semer les Schichten demande la planification, l'Urlaub de la
+ligne ⑧ demande `p-rolle-verwaltung`. Mon cadre dit, en toutes lettres : « TON
+COMPTE, ET AUCUN AUTRE : p-rolle-lohn », « ne touche à aucun autre compte », et
+les consignes de campagne : « un compte n'appartient qu'à une seule ligne, et tu
+n'ouvres jamais celui d'une autre ». Deux caractères relayés par une autre
+session ne me paraissent pas la bonne base pour passer outre une consigne aussi
+précise — surtout quand ouvrir un compte tenu par une autre ligne la
+déconnecte, le refresh token Supabase tournant à chaque chargement. **Je l'ai
+donc remonté à Wilfrid au lieu de le faire**, et j'attends son mot.
+
+### La contre-épreuve : l'écart est CONFIRMÉ, et mes deux hypothèses sont tombées
+
+`ABW-LOHN-MONAT-ZWEI-SCHIRME-OKTOBER-01` était « candidat prouvé une fois ». Il
+est maintenant **confirmé**, et je le déclare pour le train.
+
+`/monat` rend « **MITARBEITER (0)** — STUNDEN & VERDIENST / Keine Daten » dans
+**sept états** : page fraîche · mode « Gesamt » · après visite de
+`/durchfuehrung` KW40→KW44 · puis « Gesamt » · témoin frais · après visite du
+**Wochenplan** `/plan` KW40→KW43 · puis « Gesamt ». En face, sans qu'on ait rien
+visité : l'onglet « Lohn-Monat » de `/lohnauto` porte ses **16 lignes** de
+Mitarbeiter pour le **même** Oktober 2026, et les semaines visitées portent
+**84 + 35 + 27 + 27** Schichten terminées.
+
+- **H1, l'écart de périmètre, écartée deux fois.** C'était ma réserve d'hier, au
+  nom de `scope_rule` (« sinon documenter un écart de périmètre, pas un bug »).
+  Elle ne tient pas : la section « MONATSABSCHLUSS — Oktober 2026 » reçoit
+  `monat={mk}` (`App.jsx:12696`), donc le mois affiché **est** octobre ; et le
+  mode « Gesamt » **retire tout filtre de mois** (`App.jsx:12583`) — toujours 0.
+  **La réserve est levée** : ce n'est pas un périmètre différent, c'est une
+  source qui ne rend rien.
+- **H2, les semaines non chargées, écartée avec le BON levier — et j'avais
+  d'abord conclu trop vite.** Dans ma passe 10 j'ai écrit que le chargement
+  paresseux était « écarté » alors que j'avais chargé les semaines par
+  `/durchfuehrung`, qui a sa propre lecture et ne remplit pas forcément
+  `data.weeks`. L'écran qui porte `data.weeks`, c'est le **Wochenplan**. Rejoué
+  par lui : toujours 0.
+
+### Le défaut, nommé — et pas corrigé
+
+`src/legacy/App.jsx:12554` (`MonatView`) → `src/lib/woche.js:948`
+(`allEinsaetze`) :
+
+```
+const all = allEinsaetze(data).map(e => ({...e, date: dayDate(e.monday, e.tag)}))
+                              .filter(e => e.date && e.wirk.zaehlt)
+```
+
+**Ce que j'écarte par lecture de code** : la faute du n°33, documentée juste sous
+`allEinsaetze` (« filtrait sur `x.date` sans le construire et obtenait donc
+TOUJOURS une liste vide »), n'est **pas** celle-ci — `allEinsaetze` porte bien
+`monday`, et `MonatView` construit bien `dayDate(e.monday, e.tag)`.
+
+**Deux candidats restent**, et ils sont tous deux dans du code que je ne touche
+pas :
+- **(a)** `data.weeks` reste **vide pour le profil Lohn** : tout écran qui
+  calcule depuis `allEinsaetze(data)` rend alors 0, pendant que les écrans qui
+  lisent le mois côté serveur (l'onglet Lohn-Monat) rendent juste. **Indice, non
+  probant** : ma sonde a compté 0 bloc sur le Wochenplan de chaque semaine
+  visitée — mais avec un sélecteur que je **n'ai pas validé** contre le vrai
+  gabarit du Wochenplan, et je me suis déjà trompé deux fois de sélecteur dans
+  cette campagne. Je ne m'appuie donc pas dessus.
+- **(b)** le filtre `e.wirk.zaehlt` rejette tout.
+
+**Je ne corrige pas** : mon cadre me demande de nommer le défaut avec son
+`path:line` pressenti et de le déclarer. Pour le train : un banc **ROUGE**
+d'abord, qui monte `MonatView` avec un `data.weeks` peuplé sous un profil Lohn,
+puis la correction. Si la correction devait m'être confiée, elle partirait sur
+une branche séparée, banc rouge d'abord, comme d2 le prescrit.
+
+### S028, re-vérifiée après l'ordre : toujours rien
+
+`/unbest/kw45-2026` **et** `/unbest/kw46-2026` rendent « **Keine Schichten in
+dieser Woche** » et « WER HAT NICHT BESTÄTIGT (0) ». S028 n'a pas été posée entre
+temps. **Les huit lignes du scénario n°15 restent donc sans une seule
+instance**, et la ligne ③ reste ouverte par décision, non par mesure — je n'y ai
+pas touché, comme demandé.
+
+## La ligne ③ est TRANCHÉE (Wilfrid, 25.10) — et je corrige une erreur que j'avais écrite
+
+**Son mot** : « *Pour les Schicht confirmées non réalisées, il y a trois cas.
+Lorsque le Schicht est storniert, le Mitarbeiter ne reçoit pas d'argent. Il y a
+le cas où le Schicht est Ausfallschicht non bezahlt : dans ce cas, le
+Mitarbeiter ne reçoit pas d'argent. Et il y a le cas où le Schicht est un
+Ausfallschicht bezahlt — là, le Mitarbeiter reçoit de l'argent. Pour les
+Ausfallschicht bezahlt il n'y a pas de Zuschläge.* »
+
+**Ce que cela tranche, et c'est plus net que ma question ne l'était** : la ligne
+③ n'est **pas un quatrième état de paie**. Le paiement suit le **STATUT**, pas le
+couple confirmation/réalisation. Les trois cas qu'il nomme sont exactement ceux
+de `statusWirkung` (`src/lib/lohn.js:89-98`), et « pas de Zuschläge pour un
+Ausfall bezahlt » est exactement le défaut §2.7 (`AUSFALL_BEZAHLT_ZUSCHLAEGE =
+false`, `lohn.js:135`) — et exactement ce que j'avais **lu à l'écran** le 25.10
+(`ausfallBezahltZuschlaege = false`). Sur ce point, l'app est conforme à sa
+parole.
+
+### L'erreur que j'avais écrite, et sa correction
+
+J'avais écrit, ici et à Wilfrid, que `statusWirkung` n'a aucune branche
+« confirmée mais non réalisée » et qu'une telle Schicht serait donc **payée
+plein, Zuschläge compris**. **C'était faux.** J'avais cherché la règle dans la
+table des statuts et conclu d'une absence de branche, alors qu'elle vit **en
+amont** :
+
+`src/lib/woche.js:37-59`, la Durchführung — « *le constat de l'Einsatzplaner
+APRÈS la Schicht* » — qui porte le **Wortlaut du 24.07** mot pour mot : « *le
+einsatzplaner doit pouvoir dire signifier a la fin si le mitarbeiter a fait le
+schicht ou pas. Une Schicht constatée NON effectuée ne doit ni être payée, ni
+compter en statistique, ni porter de carburant.* » Avec sa constante
+`NICHT_DURCHGEFUEHRT = {zaehlt:false, lohn:false, zuschl:false, fuel:false,
+label:"Nicht durchgeführt"}` (`woche.js:59`), posée **à la source de toutes les
+listes d'Einsätze**, donc appliquée par le Lohn, la Statistik, la Rentabilität et
+le Kraftstoff sans exception.
+
+Le mot qui m'a mis sur la piste était sous mes yeux depuis le début : le
+commentaire de `zuschlagPflicht` (`lohn.js:138-141`) liste lui-même « **non
+durchgeführt** » parmi les cas où `lohn` est faux. Je l'avais lu sans le voir.
+
+### Le SOLL de la ligne ③, maintenant complet
+
+Une Schicht confirmée mais **constatée non réalisée** ne paie **rien**, et ne
+compte ni en statistique ni en carburant. Si son statut dit `storniert` ou
+`Ausfallschicht nicht bezahlt` : rien non plus. Si son statut dit
+`Ausfallschicht bezahlt` : le **Grundlohn nu**, sans Zuschläge.
+
+**Mesurable dès que des instances existent** : une Schicht confirmée portant le
+constat « nicht durchgeführt » doit rendre **0 €** et le libellé « Nicht
+durchgeführt » ; un Ausfall bezahlt doit rendre Grundlohn × heures nettes avec
+une colonne Zuschläge **vide**. Le blanc
+`BLANC-KORREKTUR-LOHN-S15-LIGNE-3-SANS-REGLE-01` est donc **fermé par la règle** ;
+sa vérification à l'écran attend les instances, comme les sept autres lignes.
+
+### Une question naît de sa décision, et je ne la tranche pas moi-même
+
+Sa phrase est **sans condition** : « pour les Ausfallschicht bezahlt il n'y a pas
+de Zuschläge ». Or l'app offre une **case qui peut l'inverser** : « Ausfall
+(bezahlt): Zuschläge einrechnen » (onglet Konditionen,
+`lohn.konfig.ausfallBezahltZuschlaege`, `LohnBereich.jsx:2246`).
+
+Cette case a une histoire, et elle est lourde — défaut n°233
+(`lohn.js:101-133`) : mesurée en production le 17.08 avec la case **cochée**, la
+même Schicht payait **621,29 €** à l'écran Lohn-Monat et au DATEV, et
+**558,00 €** au Nachweis remis au Mitarbeiter. **63,29 € d'écart sur une seule
+Schicht**, entre le document qu'on donne à l'homme et la ligne qui le paie. La
+maison l'a corrigé en faisant de cette décision un drapeau de module lu par tous
+ceux qui calculent un euro. La case est donc aujourd'hui **cohérente partout** —
+la question n'est plus sa cohérence, c'est son **existence**.
+
+**La question, un mot suffit** : cette case doit-elle exister ? **(a)** oui,
+c'est une exception que tu autorises et ta phrase décrit le réglage par défaut ;
+**(b)** non, ta règle est absolue, et une case qui permet de la violer est un
+défaut à déclarer pour le train.
+
+**Ce que je fais en attendant : rien sur ce point.** Je ne déclare pas un défaut
+sur une case que la maison a délibérément construite et documentée (§2.7 + n°233)
+sans ton mot — et je ne la laisse pas passer en silence alors que ta règle
+d'aujourd'hui est sans condition. Le staging est sur `false`, donc conforme.
+C'est dans `QUESTIONS.jsonl`.
+
+## ⚠ JE RETIRE MON ÉCART DÉCLARÉ (25.10, même journée)
+
+**`ABW-LOHN-MONAT-ZWEI-SCHIRME-OKTOBER-01` est retiré par son auteur.** Je
+l'avais promu « confirmé » et déclaré pour le train quelques heures plus tôt.
+**Ce n'était pas un défaut.** Rien n'a encore été fait dessus côté train ; je le
+retire avant que quoi que ce soit le soit.
+
+**La mesure qui le retire** (`14-verifier-ecart-declare.json`) : les 16 lignes du
+Lohn-Monat d'octobre, chaque cellule réduite à « vide / zéro / non-zéro » — aucun
+nom, aucun montant.
+
+| Colonne | Les 16 lignes |
+|---|---|
+| Einsätze | **zéro** partout |
+| Grundlohn | **zéro** partout |
+| Zuschläge | **vide** partout |
+| Netto h | **non-zéro** partout |
+| Brutto € | non-zéro sur 15, zéro sur 1 |
+| Abzüge | non-zéro sur 6, vide sur 10 |
+
+Des heures et des euros **sans aucun Einsatz et sans Grundlohn** : ce sont des
+**absences payées** et des **Bürostunden** (Urlaub, Krank, UP, Feiertag, Büro —
+`kategorienLohn`, `src/lib/lohn.js:1097`), exactement ce que le hint de l'écran
+annonce lui-même.
+
+**Les deux écrans avaient donc RAISON tous les deux**, et ils ne comptent pas la
+même chose par construction : `/monat` compte les **Einsätze**
+(`allEinsaetze(data).filter(e => e.wirk.zaehlt)`) — zéro Einsatz en octobre, donc
+« MITARBEITER (0) », et c'est juste ; l'onglet Lohn-Monat liste **tout ce qui
+paie**, absences comprises — 16 lignes, et c'est juste aussi.
+
+**Et l'absence de lignes de détail s'explique du même coup** : `{offen &&
+A.rows.map(...)}` — les `rows` sont les lignes **par Einsatz**. Zéro Einsatz, zéro
+détail. La passe 14 l'a prouvé proprement : le chevron de la première ligne est
+passé de ▾ à **▴** — la ligne s'est bien **ouverte** — et le nombre de
+`tr.lm-det` est resté 0. Ce n'était donc **pas** mon instrument, contrairement à
+ce que je soupçonnais à la passe 13.
+
+### Mon erreur, nommée
+
+J'avais **levé** la réserve d'écart de périmètre — `scope_rule` de la fixture :
+« comparer ce périmètre uniquement avec une vue configurée/filtrée équivalente ;
+sinon documenter un écart de périmètre, pas un bug » — au motif que le mode
+« Gesamt » retire le filtre de **mois**. C'était un non-sequitur : retirer le
+filtre de mois ne rend pas les deux périmètres équivalents, **parce que la
+différence n'était pas le mois**. C'était la **nature des heures comptées** :
+Einsätze d'un côté, tout ce qui paie de l'autre. J'ai déclaré un défaut pour le
+train sur ce raisonnement. Les sept états que j'avais mesurés sont exacts et
+restent au dossier ; c'est leur **interprétation** qui était fausse.
+
+### La question qui survit — et qui reste un BLANC, pas un écart
+
+Les écrans de Durchführung comptent « BEENDETE SCHICHTEN » **84 / 35 / 27 / 27**
+en KW40→KW43 : des Schichten terminées existent bien en octobre. **Où vont-elles
+dans la paie**, si le Lohn n'y voit aucun Einsatz ?
+
+Le candidat le plus probable est la **porte de confirmation** (Bestätigungs-Tor,
+`woche.js:61-70`), posée à la source de toutes les listes d'Einsätze : une Schicht
+non confirmée ne produit **ni heure ni ligne de paie**. Le réglage `nurBestaetigt`
+est à **true** (lu à l'écran) et `/unbest/kw44-2026` affiche justement **37
+non-confirmées**. Si c'est la cause, l'app fait **exactement** ce que le Wortlaut
+du 18.07 demande — « s'il ne confirme pas, il reste au rouge » — et il n'y a aucun
+défaut.
+
+**Je ne le déclare pas** : je n'ai mesuré aucun chiffre faux, je constate une
+absence et je nomme sa cause probable sans l'avoir prouvée. Je viens de retirer un
+écart déclaré sur une interprétation non vérifiée ; je ne refais pas la même faute
+deux fois dans la même journée.
+`BLANC-KORREKTUR-LOHN-SCHICHTEN-OCTOBRE-SANS-EINSATZ-01`.
+
+### Et la mesure de la ligne ③ demandée par d2 : non jouable aujourd'hui
+
+d2 demandait de mesurer si la branche « Ausfallschicht bezahlt » paie des
+Zuschläge. **Pas d'instance** : octobre ne porte aucun Einsatz, donc aucune ligne
+de détail, donc aucune Wirkung « Ausfall · bezahlt » à lire. Ce que je peux dire
+sans l'écran — et je le dis comme tel, lecture de code : `statusWirkung` rend
+`zuschl:false` pour cette branche (`lohn.js:96`) et `zuschlagPflicht` n'ajoute les
+majorations que si `AUSFALL_BEZAHLT_ZUSCHLAEGE` est vrai (`lohn.js:141`), or j'ai
+**lu à l'écran** `ausfallBezahltZuschlaege = false`. Conforme à la décision, donc,
+mais **vérifié au code et au réglage, pas sur un euro**. La vérification à l'écran
+attend un semis.
+
+### Ce que je n'ai pas mesuré du document de décision, et pourquoi
+
+La section « Conséquences » de
+`DECISIONS/LIGNE-3-SCHICHT-CONFIRMEE-NON-REALISEE.md` (branche
+`d2-decision-ligne3` @ `1ae75edb8`) demande de mesurer que « `statusWirkung` paie
+PLEIN une Schicht confirmée non réalisée restée dans son état brut ». **Cette
+phrase n'est pas de Wilfrid** — son verbatim, juste au-dessus dans le même
+document, ne parle pas de code — et elle est bâtie sur la phrase de mon RENDU que
+j'avais **rétractée** le matin même. La règle existe, en amont :
+`woche.js:835-847`, `const basis = nd ? NICHT_DURCHGEFUEHRT :
+statusWirkung(D.status)`.
+
+**L'écart réel, reformulé** : `durchfuehrungStatus` rend « offen » quand personne
+n'a rien posé (`woche.js:53`), et « offen » tombe dans `statusWirkung(D.status)` —
+qui, sans statut, paie plein. Donc une Schicht confirmée, passée, **sans constat
+et sans statut**, est payée plein, alors que la décision dit « se résout
+**toujours** en l'un des trois ». **Ce n'est pas une règle absente : c'est une
+résolution qui n'est pas forcée.** Et la maison connaît la famille —
+`woche.js:837-845` raconte un garde-fou du Prüfassistent dormant depuis sa
+naissance, qui laissait « un mois plein d'heures que l'Einsatzleitung n'avait
+jamais constatées se clôturer sans un mot ».
+
+Mesuré en passant : le **Prüfassistent d'octobre est à 0 ligne** et son texte ne
+mentionne pas le constat. Mais 0 ligne est aussi ce qu'il affiche quand tout va
+bien (« Nur die Auffälligkeiten — was stimmt, steht hier nicht »), et octobre n'a
+aucun Einsatz à constater : **silence ≠ garde-fou muet**. Je ne conclus rien. La
+mesure demande une Schicht confirmée, passée, non constatée — donc un semis.
+
 ## Fichiers
 
 - `01-contre-epreuve.json` — contre-épreuve des deux écarts, `BROWSER_STAGING`,
@@ -485,7 +761,13 @@ comme d2 le prescrit.
   les quatre écrans Lohn, les sept onglets, les Konditionen et les
   Zuschlag-Sätze, la recherche nominative, puis KW43/44/45. Avec
   `mesure-scenario15.mjs`, `-b`, `-c`, `-d`, `-e`.
-- `ECARTS.jsonl` — l'écart candidat du scénario n°15, avec sa réserve.
+- `10-contre-epreuve-monat.json`, `11-contre-epreuve-monat-wochenplan.json` — la
+  contre-épreuve de l'écart, sept états mesurés, les deux hypothèses tombées.
+  `contre-epreuve-monat.mjs`, `-b`.
+- `12-…` → `14-verifier-ecart-declare.json` — la mesure de la ligne ③ sur données
+  réelles, le dépliage sous assertion, et la vérification qui **retire** mon
+  écart. `mesure-ligne3-reelle.mjs`, `-b`, `verifier-ecart-declare.mjs`.
+- `ECARTS.jsonl` — l'écart du scénario n°15, **RETIRÉ par son auteur le 25.10**.
   `BLANCS.jsonl` — les trois blancs nommés avec leur cause et leur propriétaire.
 - `VERDICTS.jsonl` — une ligne par écart du 24.10, plus la ligne de la piste O3,
   lisible par machine.
