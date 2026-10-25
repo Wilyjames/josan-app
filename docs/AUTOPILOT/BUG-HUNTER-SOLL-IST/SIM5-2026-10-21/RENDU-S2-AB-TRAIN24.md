@@ -18,7 +18,7 @@ Comptes : `p-rolle-lohn` et `p-rolle-qm` — les deux du périmètre S2
 | `lohn_sonderfall_gesetzt` | **BLOCKED_ENV** | la porte n'existe pas : aucune journée d'Einsatz ≥ 22.10.2026 — **cause remontée (⑤ b) : les cinq sont `GESPERRT`, 15 Dokumenttypen sur 24 sont `Pflicht`** |
 | `lohn_sonderfall_aufgehoben` | **BLOCKED_ENV** | idem — et le geste de pose est son prérequis |
 | témoin `azk_korrektur` inchangé | **PASS** | 2 lignes, 2 avec `💬` — les mêmes qu'avant la pose |
-| *(trouvé en chemin)* le Verlauf double une entrée pendant la rotation | **ÉCART CANDIDAT** | voir ⑦ |
+| *(trouvé en chemin)* le Verlauf double une entrée pendant la rotation | **REPRODUIT PAR DEUX LOTS** | voir ⑦ |
 
 > Les deux `BLOCKED_ENV` ne sont pas des cases restées vides : le 25.10,
 > `LOT KW45` a mesuré **pourquoi** la porte n'existe pas — les cinq salariés
@@ -385,9 +385,60 @@ tranche pas : si chaque geste se compte deux fois, un écart de 27 lignes peut
 ne valoir que ~13 gestes. **Mes entrées ne départagent rien** : il lui faut un
 autre témoin que moi.
 
+**REPRODUIT PAR UN AUTRE LOT, AVEC UNE MÉTHODE QUE JE N'AVAIS PAS (25.10).**
+`LOT QM train 3` (§㉘) a refait la mesure par **empreinte du texte entier de
+chaque ligne** + heure affichée :
+
+| code | lignes | empreintes **distinctes** |
+|---|---|---|
+| `azk_korrektur_gesetzt` (le mien, 25.10) | 2 | **1** |
+| `azk_korrektur_zurueckgenommen` (le mien, 25.10) | 2 | **1** |
+| `azk_korrektur` (contrôle, 07.10) | 2 | **2** |
+
+**Une entrée, deux lignes.** C'est précisément ce que j'avais laissé ouvert
+faute d'`id` au DOM — et ce qui le rend solide n'est pas l'empreinte seule,
+c'est le **contrôle du 07.10 dans la même vue** : deux empreintes distinctes
+là, une seule ici, donc le dédoublement est **sélectif** et non un artefact de
+mesure. La limite, qu'il donne lui-même : deux entrées réellement distinctes
+dont tout le texte rendu coïnciderait passeraient pour un doublon ; ce qui
+l'écarte ici est mon témoignage (un geste, une ligne au panneau) plus ce
+contrôle.
+
+**Et son asymétrie tue une de mes deux pistes.** Chez lui, septembre — mois
+clos, archivé de longue date — donne `35 = 35 = 35`, **zéro doublon** ;
+octobre est gonflé, **138 annoncées pour 127 empreintes**. Le défaut ne frappe
+que des entrées **récemment archivées**. Je suis donc allé relire la source :
+
+- **Ma piste (2) est FAUSSE pour une entrée fraîche.** `verlauf.js:542-543`
+  l'écrit noir sur blanc : « l'ancienne clef unique (`EVENTLOG_ARCHIV_KEY`)
+  n'est plus écrite du tout — elle se lit encore, et elle ne bougera plus
+  jamais », gelée depuis la clause 480 (08.10). Mes entrées du jour **ne
+  peuvent pas** être dans `alt`. Je l'avais donnée à `LOT n°484` ; je la lui
+  ai retirée.
+- **Ce qui reste porte un numéro, et c'est le sien.** `verlauf.js:559-562`,
+  clause **n°484** : l'archive est écrite d'abord, puis
+  `for (const k of liveKuerzen) await sSet(k.key, k.rest)` raccourcit les
+  tranches vives — **après coup, par écritures séparées**. L'ordre est juste
+  pour ce qu'il protège (aucune entrée ne se perd entre les deux), et il ouvre
+  par construction une fenêtre où l'entrée est **dans les deux magasins** ; si
+  un raccourcissement n'aboutit pas, elle y reste. Avec
+  `[...alle, ...archiv]` non dédoublonné (`VerlaufView.jsx:292`), elle paraît
+  deux fois. **Hypothèse, pas constat** : lire les magasins demande un accès
+  base que je n'ai pas.
+
+**Et ce qui va contre, que je ne retire pas mais que j'affaiblis.** J'avais
+écarté le chevauchement vif↔archive parce qu'à ~14:08 la fenêtre vive ne
+portait plus aucune entrée `lohn`. QM m'apprend que **la liste des domaines du
+filtre se construit sur les entrées CHARGÉES** (12 archive repliée, 28
+dépliée) : l'absence de l'option `lohn` dit donc « aucune `lohn` parmi les
+entrées chargées », ce qui reste compatible avec une entrée vive écartée par un
+plafond. Mon observation tient ; la **force** que je lui donnais, non. Mon
+objection ne suffit donc plus à écarter la piste ci-dessus.
+
 Routage : la vue et son assemblage sont à **O7** (`src/modules/verlauf`) ;
-la rotation vive↔archive vit dans `src/lib/verlauf.js`, qui est à **O2**.
-La coordination tranche ; je ne corrige rien, ce n'est pas ma ligne.
+la rotation vive↔archive vit dans `src/lib/verlauf.js`, qui est à **O2** — et
+de fait à `LOT n°484`, qui tient ce fichier en ce moment et à qui tout est
+envoyé. La coordination tranche ; je ne corrige rien, ce n'est pas ma ligne.
 
 ---
 
@@ -436,6 +487,29 @@ fenêtre au plafond, donc sur une absence que personne ne pouvait affirmer ;
 il donne une absence **sur couverture entière**, ce qui est une tout autre
 qualité de fait. Les trois lectures — la sienne, la mienne, et la rectification
 que la coordination a acceptée — disent maintenant la même chose.
+
+**Le lot QM a mesuré le côté « après » de son propre poste (25.10, §㉘)** :
+domaine `lohn`, mois 2026-10, `index-D4ndsxHK`, couverture entière (138
+annoncées = 138 rendues, sous le plafond), comptes convergés. Mes deux codes
+AZK y sont **présents avec leur `💬`** là où ils étaient **absents** de sa
+mesure d'avant ; les deux `Sonderfall` restent absents, ce qui est cohérent
+avec mes deux `BLOCKED_ENV` ; `azk_korrektur` est présent et **inchangé**.
+
+**Il appelle cela « la bascule constatée ». Je ne reprends pas ce mot, et
+c'est la seule chose sur laquelle je le freine.** Les deux moitiés de sa
+phrase sont vraies, mais leur assemblage refait exactement l'erreur de mon
+mandat : **« absent » n'est pas « présent sans `💬` »**, et on ne constate pas
+une bascule sur des entrées qui n'existaient pas. La jambe manquante est un
+**contrefactuel** — personne n'a provoqué ces quatre gestes sur
+`index-BpVJWF4F` — et elle n'est **plus obtenable**, ce paquet n'étant plus au
+bord. Le « avant » de ces quatre codes n'existera donc jamais comme mesure.
+
+Ce que le dossier établit, et c'est suffisant pour conclure que le correctif
+tient : **une existence** (les entrées créées après la pose portent leur
+motif, sur couverture entière, vérifiée par deux lots aux instruments
+différents) **plus un témoin** (`azk_korrektur` portait déjà son `💬` avant,
+donc l'afficheur n'était pas cassé). Ce n'est pas une transition observée, et
+la différence mérite d'être écrite plutôt que comblée.
 
 > **Et il m'a donné l'avertissement qui va avec, que je dois relayer** :
 > chercher un `💬` dans le domaine `lohn` après la pose **ne prouve rien par
