@@ -1,0 +1,19 @@
+{
+  "quand": "2026-10-25T12:38:20.996Z",
+  "build_servi_debut": "index-D4ndsxHK.js",
+  "build_servi_fin": "index-D4ndsxHK.js",
+  "lignes": [
+    "25.10.2026, 13:36 ➡ Ausgabe T15 SIM5 — Artikel d'exercice 2 ( FSG ) Mannheim Bf Elena Beispiel einsatzbereit erfasst von p-rolle-material@josan-test.invalid ↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑",
+    "25.10.2026, 13:36 ➡ Ausgabe T15 SIM5 — Artikel d'exercice 2 ( FSG ) Mannheim Bf Daria Muster einsatzbereit erfasst von p-rolle-material@josan-test.invalid ↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑",
+    "25.10.2026, 13:33 ➡ Ausgabe T15 SIM5 — Artikel d'exercice 2 ( FSG ) Mannheim Bf Benoit Muster einsatzbereit erfasst von p-rolle-material@josan-test.invalid ↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑",
+    "25.10.2026, 13:32 ➡ Ausgabe T15 SIM5 — Artikel d'exercice 2 ( FSG ) Mannheim Bf Alice Muster einsatzbereit erfasst von p-rolle-material@josan-test.invalid 📎 Foto öffnen ⚠ Nicht angekommen ↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑"
+  ],
+  "par_destinataire": {
+    "Alice Muster": 1,
+    "Benoit Muster": 1,
+    "Cem Muster": 0,
+    "Daria Muster": 1,
+    "Elena Beispiel": 1
+  },
+  "ligne_inventaire": "T15 SIM5 — Artikel d'exercice\tSonstiges\tT15-EXERCICE\nNicht angegeben\n▾\nZÄHLT ALS DAUERHAFT\n\t20 Stück\t8\t–\t12\t2\t12,50 €\tLager T15\t✎ 🗑"
+}
