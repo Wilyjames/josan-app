@@ -359,13 +359,28 @@ nulle.** Le lot QM m'a écrit le 25.10 qu'il avait vu `2026-W43` passer de
 correction, une reprise. Je le lui ai rendu, parce qu'une hypothèse vraie
 appuyée sur un chiffre faux se défait le jour où quelqu'un refait le compte.
 
-**Puis il m'a donné ses horaires, et le compte est tombé de 2 à 0.** Ses deux
-lectures `W43` sont à **12:20:25 Z** et **12:26:05 Z**. Or le **premier
-contact de toute ma session avec staging**, tous comptes confondus, est
-**12:27:45.813 Z** (`RELEVE-00-RECONNAISSANCE.json`) — cent secondes après sa
-seconde lecture — et ma première écriture de journal, tentatives comprises,
-n'arrive qu'à **12:39:22 Z** (où elle échoue), la première réussie à
-**12:52:18 Z**. **Je ne peux pas avoir contribué un seul de ses 27.**
+**Puis il m'a donné ses horaires, et le compte est tombé de 2 à 0 — mais pas
+par le calcul que j'avais fait.** J'avais écrit que ma session commençait
+« cent secondes après sa seconde lecture ». **C'était faux, et dans l'autre
+sens.** Les deux heures qu'il m'avait données (12:20:25 Z, 12:26:05 Z) sont
+les **départs de ses scripts**, pas les instants de ses lectures ; sa lecture
+`W43` ne peut pas être antérieure à **12:28:07 Z**. Mon premier contact
+(12:27:45 Z, en lecture seule) **chevauchait** son bloc, il ne le suivait pas.
+Il me l'a signalé lui-même, et j'avais énoncé comme un fait ce qui était une
+déduction sur un horodatage donné pour autre chose.
+
+**Ce qui tient, et qui ne dépend d'aucun instant approximatif :** son bloc 13
+est terminé avant **12:31:49.3 Z**, tandis que ma première écriture est
+postérieure à ma connexion de **12:52:43.167 Z** et constatée à
+**12:53:02.816 Z**. **Plus de vingt et une minutes d'écart.** Je ne peux pas
+avoir contribué un seul de ses 27.
+
+> Et je distingue les deux horloges plutôt que de les confondre une
+> quatrième fois : `12:53:02.816 Z` est l'instant où **mon script a constaté
+> le succès**, pas celui où l'entrée a été écrite. L'entrée porte sa propre
+> heure, que le Verlauf affiche à **13:52** locales. Les deux sont justes ;
+> elles ne mesurent pas la même chose, et c'est précisément en les
+> interchangeant que le lot QM et moi nous sommes trompés trois fois.
 
 Il a trouvé en se relisant l'erreur que ma correction ne visait pas, et c'est
 la plus intéressante des deux : il avait **collé la fenêtre d'un compte aux
@@ -523,8 +538,8 @@ la différence mérite d'être écrite plutôt que comblée.
 
 ## ⑨ CE QUE J'AI RATÉ EN CHEMIN, ET CE QUE ÇA A COÛTÉ
 
-Cinq fautes d'instrument — quatre trouvées par la mesure et corrigées, la
-cinquième nommée par un autre lot après coup — elles
+Six fautes d'instrument — quatre trouvées par la mesure et corrigées, les
+deux dernières nommées par un autre lot après coup — elles
 sont dans les scripts, en commentaire, à l'endroit où elles ont eu lieu.
 
 1. **Le mauvais panneau.** Ma première sonde visait « le `.ln-panel` dont le
@@ -569,6 +584,18 @@ sont dans les scripts, en commentaire, à l'endroit où elles ont eu lieu.
    forme de ma question, pas parce que mon instrument était bon — et la
    prochaine question qui portera sur une absence tombera dans ce trou si
    personne ne l'écrit. C'est pourquoi je l'écris.
+
+6. **Mes relevés de lecture ne dataient que leur début — et j'avais le bon
+   chiffre sans m'en servir.** Chaque fait portait sa **durée** (« 21,7 s »),
+   et le relevé un seul instant absolu : `erzeugtAm`, le **départ du script**.
+   Un relevé qui ne date que son début ne se recoupe avec rien, et deux lots
+   l'ont découvert en se trompant **trois fois, dans les deux sens**, sur les
+   mêmes horodatages. Le pire est que mon script de **gestes**, lui, datait
+   déjà chaque geste (`um`) : j'ai annoncé ma première écriture à
+   **12:52:18 Z**, qui est le départ du script, alors que le relevé portait
+   **12:53:02.816 Z** — 45 secondes plus tard, et je l'avais sous la main. Mes
+   trois scripts de lecture inscrivent désormais l'instant de chaque fait,
+   motif écrit en entier dans le code.
 
 Et une faute de mot : mon script disait « la porte a changé » quand le bouton
 du filtre manquait. La porte n'avait pas changé — c'est le **droit** qui

@@ -115,7 +115,14 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
     basis, konto: KURZ, mindest_pflicht_ab: MINDEST_PFLICHT_AB,
     chaine_anfang: null, chaine_ende: null, morceau_fenster_anfang: null, morceau_fenster_ende: null,
     anmeldung: null, gesten: [], azk_porte: null, sonderfall_porte: null, fehler: [] };
-  const geste = (was, ok, grund = null) => { b.gesten.push({ was, ok, grund }); console.log(`  ${ok ? "✓" : "✗"} ${was}${grund ? ` : ${grund}` : ""}`); };
+  // 25.10 — UN RELEVÉ QUI NE DATE QUE SON DÉBUT NE SE RECOUPE AVEC RIEN.
+  // Chaque fait portait sa DURÉE (« 21,7 s ») et le relevé un seul instant
+  // absolu, `erzeugtAm`, qui est le départ du script. Deux lots ont essayé de
+  // recouper leurs mesures sur ce seul point et se sont trompés trois fois, dans
+  // les deux sens : une heure de départ de script lue comme une heure de lecture.
+  // Le script de gestes datait déjà chaque geste (`um`) ; les trois scripts de
+  // LECTURE ne le faisaient pas. Ils le font maintenant.
+  const geste = (was, ok, grund = null) => { b.gesten.push({ was, ok, grund, um: new Date().toISOString() }); console.log(`  ${ok ? "✓" : "✗"} ${was}${grund ? ` : ${grund}` : ""}`); };
 
   console.log(`S2 · DIAGNOSTIC · ${basis} · ${KURZ}`);
   b.chaine_anfang = await chaineLesen(basis, { praefixe: ["App", "DiagnoseView"], nebenMorceaux: ["sonderfall"], codes: CODES });
