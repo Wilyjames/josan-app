@@ -223,3 +223,28 @@ le QM si la maison veut une signature (**K3**).
 `fahrgemeinschaftenRepository.durchgefuehrtSetzen` RÜCKWEG (11-28:682, « Fahrgemeinschaft nicht
 gefunden » — probablement la même résolution de phrase que D3 ③),
 `todoRepository.aufgabeErinnerungenSenden` RÜCKWEG (12-08:203, « keine Erinnerung offen »).
+
+## 25.10, D3 ⑩ — `zeigerWiederOeffnen` NOTIF : l'avis EST parti, la différence ne le voit pas
+
+`src/__tests__/lauf4/gs0-d3-un-avis-reposes-sous-son-propre-id-est-invisible-a-la-difference.test.js`
+(4/4). **Aucune ligne de produit modifiée.**
+
+La preuve se contredit dans sa propre ligne : le motif dit « aucun avis n'est parti », et le
+RETOUR du geste porte l'avis en entier — `meldung: { id: "dokumentregister_zeiger:geoeffnet:…",
+an: "dispo:verwaltung", titel: "Zurückgenommene Zuordnung wurde wieder geöffnet" }`, avec
+`frage: null` (juste : `zeiger.bestaetigt` est `true`, et le correctif T10 ne vise que la
+proposition NON confirmée). Le contrôle ne lit que la DIFFÉRENCE de la boîte (`neueMeldungen`),
+et l'id de cette cloche est **déterministe** : quand la boîte la portait déjà à l'identique, la
+reposer ne change rien — « reposer deux fois ne sonne qu'une fois » (règle 19).
+Joué : premier aller-retour → la différence voit la cloche ; second → la porte rend encore son
+avis, la boîte le porte toujours, et la différence est **vide**. Le motif du rejeu, reproduit.
+
+Le remède est dans l'instrument : les portes RENDENT le sort de leur avis depuis le 23.10
+(« ET ELLE REND LE SORT DE L AVIS … l emetteur ne pouvait pas savoir si l avis etait parti »,
+`verwaltung/repository.js:53`), et le contrôle jette le retour. **Propriétaire : M4/K12**
+(`banc/pruefer.mjs`, `banc/sandkasten.mjs`), classe C. **Ne pas rendre l'id unique par appel** :
+c'est lui qui empêche la boîte de s'empiler.
+
+**État D3 : 26 des 28 cellules ont un verdict.** Restent 2 —
+`fahrgemeinschaftenRepository.durchgefuehrtSetzen` RÜCKWEG (11-28:682) et
+`todoRepository.aufgabeErinnerungenSenden` RÜCKWEG (12-08:203).
