@@ -447,3 +447,68 @@ demandent maintenant.**
 `dokumentAblage.nachfuehren` IDEMPOTENCE (son anomalie de structure est déjà relevée en D1 ⑤ ;
 son écart propre n'est pas reproduit). Les deux `korrekturAnfordern` sont instruites et **en
 attente d'une décision de produit** sur la frontière de droit.
+
+## D1 ⑦ — `dokumentAblage.nachfuehren` IDEMPOTENCE : un dossier nommé seulement en prose ne retrouve pas sa chaîne
+
+**Banc** : `src/__tests__/lauf4/gs0-d1-un-dossier-nomme-seulement-en-prose-ne-retrouve-pas-sa-chaine.test.js` — 4/4.
+**Preuve** : `BEWEIS-BANC-2026-12-11.jsonl:86`, geste 52 du drehbuch `2026-12-11.woche3.json`
+(`2026-12-11|einsatzleiter|kontrollbogen-vorbereiten|B03#woche3`).
+
+**Le rouge est vrai, et il n'est pas celui de la porte.** `nachfuehren` cherche la chaîne du dossier
+par deux clefs et deux seulement (`ablage.js:521`) :
+
+```js
+.filter((d) => d.vorlage === vorlage && ((nummer && d.akte === nummer) || kaesten.has(d.baustelle)) && …)
+```
+
+Le geste du jour ne nomme ni `akte` ni `baustelle` : `letzte` est toujours `null`, chaque appel repart
+à la branche « aucune chaîne » et frappe `"dok-" + uid()`. **Mesuré** : deux appels, deux dossiers,
+deux versions 1. Le résultat du geste principal le disait déjà — `art: "angelegt"`, `akte: null`,
+`baustelle: null`, `vorgaenger: null`.
+
+**Et la porte EST idempotente — mesuré aussi.** Le même geste, la clef ajoutée, rend `angelegt` puis
+**`unveraendert`**, un seul document au magasin. Par l'AKTE comme par le Kasten : la doctrine de la
+porte prévoit les deux (« un brouillon posé avant que le dossier n'ait son numéro porte la clé du
+Kasten »). Il n'y a rien à réparer au produit : la clef manque à l'**appel**.
+
+**Pourquoi elle manque.** La recette est un clic d'écran (`rezept.schritte: [{ klick:
+"kontrolle.vorbereiten" }]`, `quelle: "KontrolleVorbereiten.jsx:451"`) et son `eingabe` est ce que
+l'écran AFFICHE : le numéro du dossier n'est que dans la prose de `ansicht: "Akte B03 › Kontrolle
+vorbereiten"`. Il ne peut pas en sortir : `aufrufer.mjs` n'a **aucun** adaptateur pour cette porte
+(zéro occurrence de `nachfuehren`), l'appel tombe au repli `modus: "objet"` — ce que la preuve
+enregistre — et `beschreibungenAufloesen` ne mord que sur une phrase entre chevrons
+(`BESCHREIBUNG`, `aufrufer.mjs:2797`).
+
+**Le geste frère, miroir exact.** `2026-12-11|lnb|lnw-nachfuehren|B03-dezember#woche3` (BEWEIS:8)
+joue la MÊME porte le MÊME jour avec `akte: "A9001003"` et `baustelle: "VT2609-B03 Karlsruhe"` —
+et **sans `vorlage`**. La porte refuse `kein_feldname`, ses trois contrôles tombent en
+NICHT_SPIELBAR. Aucune des deux recettes ne compose l'appel de la porte : chacune décrit son écran,
+et il leur manque chaque fois l'autre moitié.
+
+**La production, elle, nomme toujours la chaîne.** L'écran ne touche pas la porte, il rend son
+brouillon à l'hôte (`onVorbereiten`) et l'hôte nomme la clef : `PhaseCSchirme.jsx:538` passe
+`akte: entwurf.akte || kontrollAkte.nummer` **et** `baustellen: kontrollKaesten`. Les **huit**
+appelants de cette porte le font, sans exception. Le même hôte pose en plus un verrou en vol que le
+banc ne peut pas voir (`kontrollLaeuft`, remis à `false` au `finally`, :554) : un second clic ne fait
+rien du tout.
+
+**Propriétaire du remède : K2/K4, la recette** — que le geste nomme `akte` (ou le Kasten) comme
+l'hôte le fait, ou qu'un adaptateur `"dokumentAblage.nachfuehren"` tire le numéro de `ansicht`.
+**Aucune ligne de produit ne change**, et surtout pas la recherche de chaîne : elle est la clause 235
+elle-même (« une Baustelle a UNE Checkliste »).
+
+**Un second constat, d'un autre ordre, qui appartient au balayage.** La maison écrit cette porte
+**hors du champ du gate sweep**, et elle écrit pourquoi (`ablage.js:637` et `:1652`) : « le balayage
+n'énumère que les objets `…Repository`, et `dokumentAblage` n'en est pas un. » Le joueur l'a pourtant
+jouée. Ou le commentaire est périmé (le balayage a grandi), ou l'énumération est allée plus loin que
+son périmètre écrit — **je ne tranche pas, c'est K4/la coordination**. La question vaut pour TOUTES
+les cases de cet objet, les deux `korrekturAnfordern` comprises.
+
+**Ce que ce banc ne dit pas** : si un écran peut appeler la porte sans AUCUNE des deux clefs. Les
+huit appelants passent `akte` ET `baustellen` ; un `akte` nul avec une liste de Kästen vide
+doublerait en production, mais je ne l'ai pas rencontré et je ne le fabrique pas.
+
+**État D1 : 10 des 10 cellules ont un verdict. D1 TERMINÉ.**
+Deux d'entre elles — les deux `dokumentAblage.korrekturAnfordern` — restent **en attente d'une
+décision de produit** sur la frontière de droit, et toutes les cases de cet objet attendent en plus
+l'arbitrage de périmètre ci-dessus. Prochaine étape : **D2 (10 cellules)**.
