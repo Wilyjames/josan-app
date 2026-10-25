@@ -57,10 +57,11 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   const basis = basisPruefen(arg("--url", STAGING));
   const g = journalGefahr(); if (g) { console.error(`S2-LESEN : ${g}`); process.exit(2); }
   const c = kampagneCoffreVorhanden(); if (!c.da) { console.error(`S2-LESEN : ${c.grund}`); process.exit(2); }
+  const MIT_ARCHIV = args.includes("--mit-archiv");
   const sortie = arg("--sortie", join(process.cwd(), "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/S2-AB-TRAIN24"));
   mkdirSync(sortie, { recursive: true });
 
-  const b = { lot: "sim5-ab-train24-s2", bloc: "la relecture du journal, par QM",
+  const b = { lot: "sim5-ab-train24-s2", bloc: "la relecture du journal, par QM", mit_archiv: MIT_ARCHIV,
     erzeugtAm: new Date().toISOString(), basis, konto: KURZ, plafond_anzeige: PLAFOND,
     ziel_codes: ZIEL, zeuge_code: ZEUGE,
     warum_dieses_konto: "p-rolle-lohn n'a pas la vue « verlauf » (roles.js:354) ; p-rolle-qm l'a (roles.js:546) et appartient au même périmètre S2",
@@ -93,6 +94,77 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
     geste("/verlauf posé (au moins une ligne rendue)", pose.ok, `${pose.s} s`);
     if (!pose.ok) throw new Error(`/verlauf n'a rendu aucune ligne en ${pose.s} s`);
 
+    // ------------------------------------------------------------
+    //  L'ARCHIVE, DÉPLIÉE — SANS ELLE LA FENÊTRE NE PORTE QUE LE FRAIS.
+    //
+    //  Première lecture, sans archive : le domaine `lohn` rendait DEUX
+    //  lignes — exactement mes deux gestes. Le lot QM, lui, en voyait 150
+    //  au plafond. Les deux lectures sont justes et ne disent pas la même
+    //  chose : la fenêtre VIVE (`verlaufListe`) se vide dans l'archive, et
+    //  l'archive ne se CHARGE qu'au clic (`VerlaufView.jsx:288` — l'effet
+    //  ne se rejoue que si les bornes de période ou le dépliage changent).
+    //  Sans ce clic, le témoin `azk_korrektur` lit zéro — et zéro n'est
+    //  alors PAS « le témoin a disparu », c'est « il n'est pas dans cette
+    //  fenêtre-là ». On déplie, pour que le témoin soit lisible au même
+    //  endroit que les cibles.
+    // ------------------------------------------------------------
+    if (MIT_ARCHIV) {
+      // LE FAIT EST L'ÉTIQUETTE DU BOUTON, PAS UN NOMBRE DE LIGNES. Première
+      // tentative : j'avais pris « plus de 2 lignes à l'écran » pour le signe
+      // du dépliage — or le filtre n'était pas encore posé et l'écran en
+      // portait déjà 644 : mon fait était VRAI avant le clic, et le relevé a
+      // dit « déplié en 0 s » sans rien prouver. Le bouton, lui, change de
+      // mot : « Archiv einblenden (N) » devient « Archiv ausblenden »
+      // (VerlaufView.jsx:486-488). C'est CE basculement qui dit que
+      // `mitArchiv` a pris, et c'est lui qu'on attend.
+      const vorher = await page.evaluate(() => {
+        const b2 = Array.from(document.querySelectorAll("button")).find((x) => /Archiv/i.test(String(x.textContent || "")));
+        const z = Array.from(document.querySelectorAll("div,span")).map((x) => String(x.textContent || "").replace(/\s+/g, " ").trim())
+          .find((t) => /\bEinträge\b/.test(t) && t.length < 120) || null;
+        return { knopf: b2 ? String(b2.textContent || "").replace(/\s+/g, " ").trim() : null, zeile: z,
+          zeilen: document.querySelectorAll("[data-anker='verlauf-zeile']").length };
+      });
+      const ak = await page.$("button:has-text('Archiv')");
+      if (!ak) geste("déplier l'archive", false, "bouton d'archive introuvable");
+      else {
+        await ak.click();
+        // ET LE FAIT N'EST PAS NON PLUS L'ÉTIQUETTE DU BOUTON. Deuxième
+        // tentative : l'étiquette bascule tout de suite (c'est un état React),
+        // mais les ENTRÉES de l'archive arrivent par le réseau, bien après —
+        // `verlaufArchiv` n'est appelé qu'au rejeu de l'effet. J'ai filtré
+        // 4 s plus tard sur un `quelle` encore à 662, et le CSV l'a dit tout
+        // seul : « teilweise — 2 von 662 ». Le fait est donc le COMPTE des
+        // entrées tenues : il doit GRANDIR. Tant qu'il n'a pas bougé,
+        // l'archive n'est pas là, quoi que dise le bouton.
+        const zaehler = () => {
+          const el = Array.from(document.querySelectorAll(".kpi")).find((k) => /Einträge/i.test(String(k.textContent || "")));
+          const t = el ? String(el.textContent || "").replace(/\s+/g, " ").trim() : "";
+          const m = /(\d[\d .]*)/.exec(t);
+          return { text: t.slice(0, 80), zahl: m ? Number(String(m[1]).replace(/[ .]/g, "")) : null };
+        };
+        const vorZahl = await page.evaluate(zaehler);
+        const auf = await bisFakt(page, (v) => {
+          const el = Array.from(document.querySelectorAll(".kpi")).find((k) => /Einträge/i.test(String(k.textContent || "")));
+          const t = el ? String(el.textContent || "").replace(/\s+/g, " ").trim() : "";
+          const m = /(\d[\d .]*)/.exec(t);
+          const zahl = m ? Number(String(m[1]).replace(/[ .]/g, "")) : null;
+          const b2 = Array.from(document.querySelectorAll("button")).find((x) => /Archiv/i.test(String(x.textContent || "")));
+          return { fertig: Number.isFinite(zahl) && Number.isFinite(v) && zahl > v, zahl, vorher: v,
+            knopf: b2 ? String(b2.textContent || "").replace(/\s+/g, " ").trim() : null,
+            zeilen: document.querySelectorAll("[data-anker='verlauf-zeile']").length };
+        }, { sekunden: 300, taktMs: 4000, arg: vorZahl.zahl });
+        vorher.zaehler = vorZahl;
+        const nachher = await page.evaluate(() => ({
+          zeilen: document.querySelectorAll("[data-anker='verlauf-zeile']").length,
+          zeile: Array.from(document.querySelectorAll("div,span")).map((x) => String(x.textContent || "").replace(/\s+/g, " ").trim())
+            .find((t) => /\bEinträge\b/.test(t) && t.length < 120) || null,
+        }));
+        b.archiv = { vorher, nachher, gelungen: auf.ok, sekunden: auf.s, lage: auf.lage };
+        geste("déplier l'archive", auf.ok,
+          `« ${vorher.knopf} » → « ${(auf.lage || {}).knopf} » · entrées tenues ${vorZahl.zahl} → ${(auf.lage || {}).zahl} en ${auf.s} s · « ${nachher.zeile} »`);
+      }
+    }
+
     // Le filtre par sa VRAIE porte : un `button.jw-knopf` qui PORTE l'ancre,
     // et une feuille `[data-anker='….blatt'][role=listbox]` d'options
     // `button[role=option][data-wert]` (leçon du bloc 6 du lot QM).
@@ -122,7 +194,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
       try {
         const els = await page.$$(`[data-anker='verlauf-zeile'][data-wert='${code}']`);
         if (!els.length) { b.verlauf.bilder.push({ code, bild: null, grund: "aucune ligne de ce code dans la fenêtre" }); continue; }
-        const f = `VERLAUF-ZEILE-${code}.png`;
+        const f = `VERLAUF-ZEILE-${code}${MIT_ARCHIV ? "-MIT-ARCHIV" : ""}.png`;
         await els[0].screenshot({ path: join(sortie, f) });
         b.verlauf.bilder.push({ code, bild: f });
       } catch (e) { b.verlauf.bilder.push({ code, bild: null, grund: String((e && e.message) || e).slice(0, 120) }); }
@@ -139,7 +211,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
           return !!x;
         }),
       ]);
-      const pfad = join(sortie, "VERLAUF-LOHN.csv");
+      const pfad = join(sortie, MIT_ARCHIV ? "VERLAUF-LOHN-MIT-ARCHIV.csv" : "VERLAUF-LOHN.csv");
       await dl.saveAs(pfad);
       const txt = await readFile(pfad, "utf8");
       const rows = csvZerlegen(txt);
@@ -161,7 +233,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
           if (String(x[iGrund] || "").trim()) { proEtikett[a].mit_grund += 1; if (proEtikett[a].beispiel.length < 2) proEtikett[a].beispiel.push(String(x[iGrund]).slice(0, 150)); }
         }
       }
-      b.csv = { datei: "VERLAUF-LOHN.csv", name_vom_browser: dl.suggestedFilename(), oktette: Buffer.byteLength(txt),
+      b.csv = { datei: MIT_ARCHIV ? "VERLAUF-LOHN-MIT-ARCHIV.csv" : "VERLAUF-LOHN.csv", name_vom_browser: dl.suggestedFilename(), oktette: Buffer.byteLength(txt),
         vermerk_zeile: kopfI > 0 ? rows[0] : null, kopf_index: kopfI, kopf,
         spalte_aktion: iAktion, spalte_grund: iGrund, grund_in_spalte_7: iGrund === 7,
         zeilen_gesamt: kopfI >= 0 ? Math.max(0, rows.length - (kopfI + 1)) : 0,
@@ -198,7 +270,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   b.garde.morceau_fenster = { anfang: b.morceau_fenster_anfang, ende: b.morceau_fenster_ende, gleich: b.morceau_fenster_anfang === b.morceau_fenster_ende };
   console.log(`  ${b.garde.verdict}`);
   console.log(`  morceau à l'écran : ${b.morceau_fenster_anfang} → ${b.morceau_fenster_ende}`);
-  const datei = join(sortie, "RELEVE-03-RELECTURE.json");
+  const datei = join(sortie, MIT_ARCHIV ? "RELEVE-04-RELECTURE-MIT-ARCHIV.json" : "RELEVE-03-RELECTURE.json");
   writeFileSync(datei, JSON.stringify(b, null, 2) + "\n");
   console.log(`relevé écrit : ${datei}`);
   process.exit(b.fehler.length || b.garde.gemischt ? 1 : 0);

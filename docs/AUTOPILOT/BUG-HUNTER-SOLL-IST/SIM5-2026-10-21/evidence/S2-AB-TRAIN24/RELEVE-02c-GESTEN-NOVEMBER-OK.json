@@ -1,0 +1,1463 @@
+{
+  "lot": "sim5-ab-train24-s2",
+  "bloc": "la moitié « après », par le geste",
+  "erzeugtAm": "2026-10-25T12:52:18.203Z",
+  "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "konto": "p-rolle-lohn",
+  "mensch": "Alice Muster",
+  "sonderfall_mensch": "Alice Muster",
+  "plafond_anzeige": 150,
+  "ziel_codes": [
+    "azk_korrektur_gesetzt",
+    "azk_korrektur_zurueckgenommen",
+    "lohn_sonderfall_gesetzt",
+    "lohn_sonderfall_aufgehoben"
+  ],
+  "zeuge_code": "azk_korrektur",
+  "motive": {
+    "azk_setzen": "SIM5 A/B Zug 24 — Messung der Spalte Grund im Verlauf; diese Korrektur wird sofort zurückgenommen (Saldo-Wirkung null)",
+    "azk_zurueck": "SIM5 A/B Zug 24 — Rücknahme der Messkorrektur; das Arbeitszeitkonto steht wieder wie zuvor",
+    "sf_setzen": "SIM5 A/B Zug 24 — Messung der Spalte Grund im Verlauf; dieser Sonderfall wird sofort aufgehoben",
+    "sf_aufheben": "SIM5 A/B Zug 24 — Aufhebung der Messmarkierung; der Tag zahlt wieder nach der Regel"
+  },
+  "chaine_anfang": {
+    "gelesenAm": "2026-10-25T12:52:19.100Z",
+    "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+    "kopf": "index-D4ndsxHK.js",
+    "kette": [
+      {
+        "rolle": "html",
+        "name": null,
+        "pfad": "/",
+        "ok": true,
+        "status": 200,
+        "oktette": 6032,
+        "md5": "4acdb73929a852cd23a3924c1237378e",
+        "ms": 213,
+        "gelesenAm": "2026-10-25T12:52:18.416Z"
+      },
+      {
+        "rolle": "kopf",
+        "name": "index-D4ndsxHK.js",
+        "pfad": "/assets/index-D4ndsxHK.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 2069576,
+        "md5": "015df96e1a12de2d1a4a1969c27aa8fb",
+        "ms": 194,
+        "gelesenAm": "2026-10-25T12:52:18.610Z",
+        "codes": {
+          "azk_korrektur_gesetzt": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur_zurueckgenommen": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_gesetzt": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_aufgehoben": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          }
+        }
+      },
+      {
+        "rolle": "App",
+        "name": "App-DD-hLah1.js",
+        "pfad": "/assets/App-DD-hLah1.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 2408831,
+        "md5": "ae159873825f09de49b78d4639a4a702",
+        "ms": 180,
+        "gelesenAm": "2026-10-25T12:52:18.802Z",
+        "codes": {
+          "azk_korrektur_gesetzt": {
+            "mal": 1,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          },
+          "azk_korrektur_zurueckgenommen": {
+            "mal": 1,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          },
+          "lohn_sonderfall_gesetzt": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_aufgehoben": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur": {
+            "mal": 5,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          }
+        }
+      },
+      {
+        "rolle": "DiagnoseView",
+        "name": "DiagnoseView-CpFAUBxA.js",
+        "pfad": "/assets/DiagnoseView-CpFAUBxA.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 4184691,
+        "md5": "f67d20f8d799d4466de1a6e47c7f23c3",
+        "ms": 209,
+        "gelesenAm": "2026-10-25T12:52:19.027Z",
+        "codes": {
+          "azk_korrektur_gesetzt": {
+            "mal": 1,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur_zurueckgenommen": {
+            "mal": 1,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_gesetzt": {
+            "mal": 1,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_aufgehoben": {
+            "mal": 1,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur": {
+            "mal": 4,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          }
+        }
+      },
+      {
+        "rolle": "neben:sonderfall",
+        "name": "sonderfall-BANWt52f.js",
+        "pfad": "/assets/sonderfall-BANWt52f.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 2163,
+        "md5": "b4d36e5cc59eb703bcf24efb0750ceb0",
+        "ms": 48,
+        "gelesenAm": "2026-10-25T12:52:19.100Z",
+        "codes": {
+          "azk_korrektur_gesetzt": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur_zurueckgenommen": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_gesetzt": {
+            "mal": 1,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          },
+          "lohn_sonderfall_aufgehoben": {
+            "mal": 1,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          },
+          "azk_korrektur": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          }
+        }
+      }
+    ],
+    "vollstaendig": true,
+    "namen_im_kopf": 186
+  },
+  "chaine_ende": {
+    "gelesenAm": "2026-10-25T12:53:17.603Z",
+    "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+    "kopf": "index-D4ndsxHK.js",
+    "kette": [
+      {
+        "rolle": "html",
+        "name": null,
+        "pfad": "/",
+        "ok": true,
+        "status": 200,
+        "oktette": 6032,
+        "md5": "4acdb73929a852cd23a3924c1237378e",
+        "ms": 191,
+        "gelesenAm": "2026-10-25T12:53:16.922Z"
+      },
+      {
+        "rolle": "kopf",
+        "name": "index-D4ndsxHK.js",
+        "pfad": "/assets/index-D4ndsxHK.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 2069576,
+        "md5": "015df96e1a12de2d1a4a1969c27aa8fb",
+        "ms": 234,
+        "gelesenAm": "2026-10-25T12:53:17.156Z",
+        "codes": {
+          "azk_korrektur_gesetzt": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur_zurueckgenommen": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_gesetzt": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_aufgehoben": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          }
+        }
+      },
+      {
+        "rolle": "App",
+        "name": "App-DD-hLah1.js",
+        "pfad": "/assets/App-DD-hLah1.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 2408831,
+        "md5": "ae159873825f09de49b78d4639a4a702",
+        "ms": 174,
+        "gelesenAm": "2026-10-25T12:53:17.345Z",
+        "codes": {
+          "azk_korrektur_gesetzt": {
+            "mal": 1,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          },
+          "azk_korrektur_zurueckgenommen": {
+            "mal": 1,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          },
+          "lohn_sonderfall_gesetzt": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_aufgehoben": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur": {
+            "mal": 5,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          }
+        }
+      },
+      {
+        "rolle": "DiagnoseView",
+        "name": "DiagnoseView-CpFAUBxA.js",
+        "pfad": "/assets/DiagnoseView-CpFAUBxA.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 4184691,
+        "md5": "f67d20f8d799d4466de1a6e47c7f23c3",
+        "ms": 185,
+        "gelesenAm": "2026-10-25T12:53:17.547Z",
+        "codes": {
+          "azk_korrektur_gesetzt": {
+            "mal": 1,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur_zurueckgenommen": {
+            "mal": 1,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_gesetzt": {
+            "mal": 1,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_aufgehoben": {
+            "mal": 1,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur": {
+            "mal": 4,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          }
+        }
+      },
+      {
+        "rolle": "neben:sonderfall",
+        "name": "sonderfall-BANWt52f.js",
+        "pfad": "/assets/sonderfall-BANWt52f.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 2163,
+        "md5": "b4d36e5cc59eb703bcf24efb0750ceb0",
+        "ms": 31,
+        "gelesenAm": "2026-10-25T12:53:17.603Z",
+        "codes": {
+          "azk_korrektur_gesetzt": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur_zurueckgenommen": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_gesetzt": {
+            "mal": 1,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          },
+          "lohn_sonderfall_aufgehoben": {
+            "mal": 1,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          },
+          "azk_korrektur": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          }
+        }
+      }
+    ],
+    "vollstaendig": true,
+    "namen_im_kopf": 186
+  },
+  "morceau_fenster_anfang": "index-D4ndsxHK",
+  "morceau_fenster_ende": "index-D4ndsxHK",
+  "anmeldung": {
+    "lebt": true,
+    "zustand": "seitenleiste",
+    "grund": "session ouverte pour p-rolle-lohn (barre laterale a l'ecran apres 23 s)",
+    "sekunden": 22.6
+  },
+  "gesten": [
+    {
+      "was": "connexion p-rolle-lohn",
+      "ok": true,
+      "grund": "22.6 s",
+      "um": "2026-10-25T12:52:43.167Z"
+    },
+    {
+      "was": "ouvrir /lohnauto",
+      "ok": true,
+      "grund": "écran /lohnauto",
+      "um": "2026-10-25T12:52:46.296Z"
+    },
+    {
+      "was": "choisir Alice Muster au Nachweis",
+      "ok": true,
+      "grund": null,
+      "um": "2026-10-25T12:52:52.396Z"
+    },
+    {
+      "was": "panneau AZK lu AVANT",
+      "ok": true,
+      "grund": "0 ligne(s) de correction au mois",
+      "um": "2026-10-25T12:52:52.400Z"
+    },
+    {
+      "was": "mois offerts au Nachweis",
+      "ok": true,
+      "grund": "2026-11 · 2026-10 · 2026-09",
+      "um": "2026-10-25T12:52:53.771Z"
+    },
+    {
+      "was": "GESTE 1 · correction AZK tentée sur 2026-11",
+      "ok": true,
+      "grund": "l'écran répond : [\"AZK-Korrektur gebucht ✓\"]",
+      "um": "2026-10-25T12:53:00.808Z"
+    },
+    {
+      "was": "GESTE 1 · correction AZK posée (+0,5 h)",
+      "ok": true,
+      "grund": "la ligne porte son motif au panneau (mois 2026-11) après 2 s",
+      "um": "2026-10-25T12:53:02.816Z"
+    },
+    {
+      "was": "ouvrir la boîte de reprise (⎌)",
+      "ok": true,
+      "grund": "{\"da\":true}",
+      "um": "2026-10-25T12:53:02.820Z"
+    },
+    {
+      "was": "motif de reprise saisi et confirmé",
+      "ok": true,
+      "grund": null,
+      "um": "2026-10-25T12:53:02.863Z"
+    },
+    {
+      "was": "GESTE 2 · correction AZK reprise",
+      "ok": true,
+      "grund": "la ligne porte « zurückgenommen » après 4.1 s",
+      "um": "2026-10-25T12:53:06.994Z"
+    },
+    {
+      "was": "ouvrir /lohnmonat",
+      "ok": true,
+      "grund": "écran /lohnmonat",
+      "um": "2026-10-25T12:53:10.201Z"
+    },
+    {
+      "was": "choisir Alice Muster au Lohn-Monat",
+      "ok": true,
+      "grund": null,
+      "um": "2026-10-25T12:53:16.551Z"
+    },
+    {
+      "was": "détail du mois lu",
+      "ok": true,
+      "grund": "Oktober 2026 · 0 journée(s) · 0 bouton(s) Sonderfall",
+      "um": "2026-10-25T12:53:16.555Z"
+    },
+    {
+      "was": "GESTES 3 et 4",
+      "ok": false,
+      "grund": "aucun bouton Sonderfall sur le mois affiché : la porte n'est pas jouable ici (une journée d'Einsatz au ou après le 22.10.2026 est requise)",
+      "um": "2026-10-25T12:53:16.555Z"
+    },
+    {
+      "was": "ouvrir /verlauf",
+      "ok": false,
+      "grund": "passe demandée sans relecture (--ohne-verlauf) : elle appartient au compte QM",
+      "um": "2026-10-25T12:53:16.557Z"
+    },
+    {
+      "was": "/verlauf posé",
+      "ok": false,
+      "grund": "0 s",
+      "um": "2026-10-25T12:53:16.557Z"
+    },
+    {
+      "was": "relecture du Verlauf sous ce compte",
+      "ok": false,
+      "grund": "ce compte n'a pas la vue « verlauf » (roles.js:354) ; la relecture appartient à la passe QM",
+      "um": "2026-10-25T12:53:16.574Z"
+    }
+  ],
+  "schreibungen": [
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/auth/v1/token",
+      "status": 200,
+      "um": "2026-10-25T12:52:38.871Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:52:40.986Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:52:40.988Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:52:40.995Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:52:41.035Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:52:41.042Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:52:41.052Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:52:41.087Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:52:41.087Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:52:41.120Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:52:41.125Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:52:41.126Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:52:41.127Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:52:41.128Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:52:43.251Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:52:43.521Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:52:43.521Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:52:43.548Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:52:43.610Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:52:43.688Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:52:43.689Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_zurueckziehen",
+      "status": 200,
+      "um": "2026-10-25T12:52:43.754Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:52:43.947Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:52:44.763Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:52:45.087Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:52:45.407Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:52:45.732Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:52:45.902Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:52:46.161Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:52:46.967Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:52:47.538Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:52:47.753Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:52:47.942Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:52:50.158Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:52:51.038Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:52:51.237Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 201,
+      "um": "2026-10-25T12:52:58.375Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:52:58.891Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:52:59.080Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:52:59.236Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:53:00.362Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:53:00.912Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:53:01.107Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:53:03.379Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:53:03.897Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:53:04.093Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:53:04.240Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:53:05.352Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:53:06.058Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:53:06.258Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:53:11.625Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:53:12.779Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:53:12.939Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:53:13.271Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:53:13.459Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:53:14.021Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:53:14.180Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:53:14.562Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:53:14.756Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:53:15.359Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:53:15.521Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:53:15.876Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:53:16.078Z"
+    }
+  ],
+  "konsole_fehler": [],
+  "toasts": [
+    {
+      "text": "AZK-Korrektur gebucht ✓",
+      "typ": "ok",
+      "um": "2026-10-25T12:53:00.396Z"
+    },
+    {
+      "text": "AZK-Korrektur zurückgenommen ✓",
+      "typ": "ok",
+      "um": "2026-10-25T12:53:05.527Z"
+    }
+  ],
+  "azk": {
+    "vorher": {
+      "fertig": true,
+      "titel": "AZK-Korrektur (Hand)",
+      "knopf_gesperrt": true,
+      "knopf_titel": "Stunden und Grund sind Pflicht — ohne beides wird nichts gebucht",
+      "felder": {
+        "stunden": true,
+        "grund": true
+      },
+      "zeilen": [],
+      "zeilen_anzahl": 0
+    },
+    "monate_angeboten": {
+      "ok": true,
+      "optionen": [
+        {
+          "wert": "2026-11",
+          "text": "November 2026"
+        },
+        {
+          "wert": "2026-10",
+          "text": "Oktober 2026✓"
+        },
+        {
+          "wert": "2026-09",
+          "text": "September 2026"
+        }
+      ]
+    },
+    "versuche": [
+      {
+        "monat": "2026-11",
+        "gespielt": true,
+        "sekunden": 3,
+        "felder_geleert": true,
+        "toasts": [
+          {
+            "text": "AZK-Korrektur gebucht ✓",
+            "typ": "ok",
+            "um": "2026-10-25T12:53:00.396Z"
+          }
+        ],
+        "verweigert": false,
+        "verweigerung": null
+      }
+    ],
+    "monat_gespielt": "2026-11",
+    "gesetzt": {
+      "gelungen": true,
+      "monat": "2026-11",
+      "sekunden": 2,
+      "lage": {
+        "fertig": true,
+        "zeilen": 1
+      },
+      "in_flight_abgesetzt": true,
+      "sofortLeer": {
+        "ok": true
+      }
+    },
+    "nach_setzen": {
+      "fertig": true,
+      "titel": "AZK-Korrektur (Hand)",
+      "knopf_gesperrt": true,
+      "knopf_titel": "Stunden und Grund sind Pflicht — ohne beides wird nichts gebucht",
+      "felder": {
+        "stunden": true,
+        "grund": true
+      },
+      "zeilen": [
+        {
+          "datum": "2026-10-25",
+          "stunden": "+0,5",
+          "grund": "SIM5 A/B Zug 24 — Messung der Spalte Grund im Verlauf; diese Korrektur wird sofort zurückg",
+          "autor": "Lohnbüro",
+          "status": "zählt im Saldo",
+          "ruecknahme": true
+        }
+      ],
+      "zeilen_anzahl": 1
+    },
+    "zurueckgenommen": {
+      "gelungen": true,
+      "sekunden": 4.1,
+      "lage": {
+        "fertig": true,
+        "status": "zurückgenommen"
+      },
+      "in_flight_abgesetzt": true
+    },
+    "nach_ruecknahme": {
+      "fertig": true,
+      "titel": "AZK-Korrektur (Hand)",
+      "knopf_gesperrt": true,
+      "knopf_titel": "Stunden und Grund sind Pflicht — ohne beides wird nichts gebucht",
+      "felder": {
+        "stunden": true,
+        "grund": true
+      },
+      "zeilen": [
+        {
+          "datum": "2026-10-25",
+          "stunden": "+0,5",
+          "grund": "SIM5 A/B Zug 24 — Messung der Spalte Grund im Verlauf; diese Korrektur wird sofort zurückg",
+          "autor": "Lohnbüro",
+          "status": "zurückgenommen",
+          "ruecknahme": false
+        }
+      ],
+      "zeilen_anzahl": 1
+    },
+    "bild": "AZK-PANEL-NACH-DEN-ZWEI-GESTEN.png"
+  },
+  "sonderfall": {
+    "vorher": {
+      "fertig": true,
+      "monat": "Oktober 2026",
+      "monat_schluessel": "2026-10",
+      "ab": "2026-10-22",
+      "leer_text": [
+        "In diesem Monat keine Einsätze für Alice Muster."
+      ],
+      "detail_da": false,
+      "zeilen": [],
+      "zeilen_anzahl": 0,
+      "sonderfall_knoepfe": 0,
+      "freigabe_knoepfe": 0,
+      "mp_zurueck_gesperrt": false,
+      "mp_vor_gesperrt": false
+    },
+    "blanc": "aucun bouton Sonderfall sur le mois affiché : la porte n'est pas jouable ici (une journée d'Einsatz au ou après le 22.10.2026 est requise)",
+    "blanc_worte": [
+      "In diesem Monat keine Einsätze für Alice Muster."
+    ]
+  },
+  "verlauf": {
+    "gelesen": false,
+    "blanc": "ce compte n'a pas la vue « verlauf » (roles.js:354) ; la relecture appartient à la passe QM",
+    "refus_am_schirm": null
+  },
+  "csv": {
+    "blanc": "pas de Verlauf à l'écran sous ce compte : aucun export CSV à demander"
+  },
+  "fehler": [],
+  "refus": null,
+  "garde": {
+    "anfang": {
+      "gelesenAm": "2026-10-25T12:52:19.100Z",
+      "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+      "kopf": "index-D4ndsxHK.js",
+      "kette": [
+        {
+          "rolle": "html",
+          "name": null,
+          "pfad": "/",
+          "ok": true,
+          "status": 200,
+          "oktette": 6032,
+          "md5": "4acdb73929a852cd23a3924c1237378e",
+          "ms": 213,
+          "gelesenAm": "2026-10-25T12:52:18.416Z"
+        },
+        {
+          "rolle": "kopf",
+          "name": "index-D4ndsxHK.js",
+          "pfad": "/assets/index-D4ndsxHK.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 2069576,
+          "md5": "015df96e1a12de2d1a4a1969c27aa8fb",
+          "ms": 194,
+          "gelesenAm": "2026-10-25T12:52:18.610Z",
+          "codes": {
+            "azk_korrektur_gesetzt": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur_zurueckgenommen": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_gesetzt": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_aufgehoben": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            }
+          }
+        },
+        {
+          "rolle": "App",
+          "name": "App-DD-hLah1.js",
+          "pfad": "/assets/App-DD-hLah1.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 2408831,
+          "md5": "ae159873825f09de49b78d4639a4a702",
+          "ms": 180,
+          "gelesenAm": "2026-10-25T12:52:18.802Z",
+          "codes": {
+            "azk_korrektur_gesetzt": {
+              "mal": 1,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            },
+            "azk_korrektur_zurueckgenommen": {
+              "mal": 1,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            },
+            "lohn_sonderfall_gesetzt": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_aufgehoben": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur": {
+              "mal": 5,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            }
+          }
+        },
+        {
+          "rolle": "DiagnoseView",
+          "name": "DiagnoseView-CpFAUBxA.js",
+          "pfad": "/assets/DiagnoseView-CpFAUBxA.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 4184691,
+          "md5": "f67d20f8d799d4466de1a6e47c7f23c3",
+          "ms": 209,
+          "gelesenAm": "2026-10-25T12:52:19.027Z",
+          "codes": {
+            "azk_korrektur_gesetzt": {
+              "mal": 1,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur_zurueckgenommen": {
+              "mal": 1,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_gesetzt": {
+              "mal": 1,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_aufgehoben": {
+              "mal": 1,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur": {
+              "mal": 4,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            }
+          }
+        },
+        {
+          "rolle": "neben:sonderfall",
+          "name": "sonderfall-BANWt52f.js",
+          "pfad": "/assets/sonderfall-BANWt52f.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 2163,
+          "md5": "b4d36e5cc59eb703bcf24efb0750ceb0",
+          "ms": 48,
+          "gelesenAm": "2026-10-25T12:52:19.100Z",
+          "codes": {
+            "azk_korrektur_gesetzt": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur_zurueckgenommen": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_gesetzt": {
+              "mal": 1,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            },
+            "lohn_sonderfall_aufgehoben": {
+              "mal": 1,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            },
+            "azk_korrektur": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            }
+          }
+        }
+      ],
+      "vollstaendig": true,
+      "namen_im_kopf": 186
+    },
+    "ende": {
+      "gelesenAm": "2026-10-25T12:53:17.603Z",
+      "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+      "kopf": "index-D4ndsxHK.js",
+      "kette": [
+        {
+          "rolle": "html",
+          "name": null,
+          "pfad": "/",
+          "ok": true,
+          "status": 200,
+          "oktette": 6032,
+          "md5": "4acdb73929a852cd23a3924c1237378e",
+          "ms": 191,
+          "gelesenAm": "2026-10-25T12:53:16.922Z"
+        },
+        {
+          "rolle": "kopf",
+          "name": "index-D4ndsxHK.js",
+          "pfad": "/assets/index-D4ndsxHK.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 2069576,
+          "md5": "015df96e1a12de2d1a4a1969c27aa8fb",
+          "ms": 234,
+          "gelesenAm": "2026-10-25T12:53:17.156Z",
+          "codes": {
+            "azk_korrektur_gesetzt": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur_zurueckgenommen": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_gesetzt": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_aufgehoben": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            }
+          }
+        },
+        {
+          "rolle": "App",
+          "name": "App-DD-hLah1.js",
+          "pfad": "/assets/App-DD-hLah1.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 2408831,
+          "md5": "ae159873825f09de49b78d4639a4a702",
+          "ms": 174,
+          "gelesenAm": "2026-10-25T12:53:17.345Z",
+          "codes": {
+            "azk_korrektur_gesetzt": {
+              "mal": 1,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            },
+            "azk_korrektur_zurueckgenommen": {
+              "mal": 1,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            },
+            "lohn_sonderfall_gesetzt": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_aufgehoben": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur": {
+              "mal": 5,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            }
+          }
+        },
+        {
+          "rolle": "DiagnoseView",
+          "name": "DiagnoseView-CpFAUBxA.js",
+          "pfad": "/assets/DiagnoseView-CpFAUBxA.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 4184691,
+          "md5": "f67d20f8d799d4466de1a6e47c7f23c3",
+          "ms": 185,
+          "gelesenAm": "2026-10-25T12:53:17.547Z",
+          "codes": {
+            "azk_korrektur_gesetzt": {
+              "mal": 1,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur_zurueckgenommen": {
+              "mal": 1,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_gesetzt": {
+              "mal": 1,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_aufgehoben": {
+              "mal": 1,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur": {
+              "mal": 4,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            }
+          }
+        },
+        {
+          "rolle": "neben:sonderfall",
+          "name": "sonderfall-BANWt52f.js",
+          "pfad": "/assets/sonderfall-BANWt52f.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 2163,
+          "md5": "b4d36e5cc59eb703bcf24efb0750ceb0",
+          "ms": 31,
+          "gelesenAm": "2026-10-25T12:53:17.603Z",
+          "codes": {
+            "azk_korrektur_gesetzt": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur_zurueckgenommen": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_gesetzt": {
+              "mal": 1,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            },
+            "lohn_sonderfall_aufgehoben": {
+              "mal": 1,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            },
+            "azk_korrektur": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            }
+          }
+        }
+      ],
+      "vollstaendig": true,
+      "namen_im_kopf": 186
+    },
+    "gemischt": false,
+    "unvollstaendig": false,
+    "morceau_kopf": "index-D4ndsxHK.js",
+    "verdict": "bloc homogène sur index-D4ndsxHK.js (4 maillons identiques au début et à la fin)",
+    "morceau_fenster": {
+      "anfang": "index-D4ndsxHK",
+      "ende": "index-D4ndsxHK",
+      "gleich": true
+    }
+  },
+  "schreibungen_zusammen": [
+    {
+      "anfrage": "PATCH /rest/v1/app_state → 200",
+      "mal": 29
+    },
+    {
+      "anfrage": "POST /rest/v1/rpc/plan_woche_lesen → 200",
+      "mal": 16
+    },
+    {
+      "anfrage": "POST /rest/v1/rpc/glocke_senden → 200",
+      "mal": 15
+    },
+    {
+      "anfrage": "POST /auth/v1/token → 200",
+      "mal": 1
+    },
+    {
+      "anfrage": "POST /rest/v1/rpc/glocke_zurueckziehen → 200",
+      "mal": 1
+    },
+    {
+      "anfrage": "POST /rest/v1/app_state → 201",
+      "mal": 1
+    }
+  ],
+  "gesten_gescheitert": 4
+}

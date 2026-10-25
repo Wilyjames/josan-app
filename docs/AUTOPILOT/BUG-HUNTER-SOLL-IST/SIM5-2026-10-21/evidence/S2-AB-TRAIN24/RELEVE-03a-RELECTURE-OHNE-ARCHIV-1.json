@@ -1,0 +1,898 @@
+{
+  "lot": "sim5-ab-train24-s2",
+  "bloc": "la relecture du journal, par QM",
+  "erzeugtAm": "2026-10-25T12:53:36.186Z",
+  "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "konto": "p-rolle-qm",
+  "plafond_anzeige": 150,
+  "ziel_codes": [
+    "azk_korrektur_gesetzt",
+    "azk_korrektur_zurueckgenommen",
+    "lohn_sonderfall_gesetzt",
+    "lohn_sonderfall_aufgehoben"
+  ],
+  "zeuge_code": "azk_korrektur",
+  "warum_dieses_konto": "p-rolle-lohn n'a pas la vue « verlauf » (roles.js:354) ; p-rolle-qm l'a (roles.js:546) et appartient au même périmètre S2",
+  "chaine_anfang": {
+    "gelesenAm": "2026-10-25T12:53:37.133Z",
+    "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+    "kopf": "index-D4ndsxHK.js",
+    "kette": [
+      {
+        "rolle": "html",
+        "name": null,
+        "pfad": "/",
+        "ok": true,
+        "status": 200,
+        "oktette": 6032,
+        "md5": "4acdb73929a852cd23a3924c1237378e",
+        "ms": 163,
+        "gelesenAm": "2026-10-25T12:53:36.350Z"
+      },
+      {
+        "rolle": "kopf",
+        "name": "index-D4ndsxHK.js",
+        "pfad": "/assets/index-D4ndsxHK.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 2069576,
+        "md5": "015df96e1a12de2d1a4a1969c27aa8fb",
+        "ms": 200,
+        "gelesenAm": "2026-10-25T12:53:36.550Z",
+        "codes": {
+          "azk_korrektur_gesetzt": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur_zurueckgenommen": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_gesetzt": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_aufgehoben": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          }
+        }
+      },
+      {
+        "rolle": "App",
+        "name": "App-DD-hLah1.js",
+        "pfad": "/assets/App-DD-hLah1.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 2408831,
+        "md5": "ae159873825f09de49b78d4639a4a702",
+        "ms": 196,
+        "gelesenAm": "2026-10-25T12:53:36.762Z",
+        "codes": {
+          "azk_korrektur_gesetzt": {
+            "mal": 1,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          },
+          "azk_korrektur_zurueckgenommen": {
+            "mal": 1,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          },
+          "lohn_sonderfall_gesetzt": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_aufgehoben": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur": {
+            "mal": 5,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          }
+        }
+      },
+      {
+        "rolle": "DiagnoseView",
+        "name": "DiagnoseView-CpFAUBxA.js",
+        "pfad": "/assets/DiagnoseView-CpFAUBxA.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 4184691,
+        "md5": "f67d20f8d799d4466de1a6e47c7f23c3",
+        "ms": 272,
+        "gelesenAm": "2026-10-25T12:53:37.053Z",
+        "codes": {
+          "azk_korrektur_gesetzt": {
+            "mal": 1,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur_zurueckgenommen": {
+            "mal": 1,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_gesetzt": {
+            "mal": 1,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_aufgehoben": {
+            "mal": 1,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur": {
+            "mal": 4,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          }
+        }
+      },
+      {
+        "rolle": "neben:sonderfall",
+        "name": "sonderfall-BANWt52f.js",
+        "pfad": "/assets/sonderfall-BANWt52f.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 2163,
+        "md5": "b4d36e5cc59eb703bcf24efb0750ceb0",
+        "ms": 56,
+        "gelesenAm": "2026-10-25T12:53:37.133Z",
+        "codes": {
+          "azk_korrektur_gesetzt": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur_zurueckgenommen": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_gesetzt": {
+            "mal": 1,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          },
+          "lohn_sonderfall_aufgehoben": {
+            "mal": 1,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          },
+          "azk_korrektur": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          }
+        }
+      }
+    ],
+    "vollstaendig": true,
+    "namen_im_kopf": 186
+  },
+  "chaine_ende": {
+    "gelesenAm": "2026-10-25T12:54:20.688Z",
+    "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+    "kopf": "index-D4ndsxHK.js",
+    "kette": [
+      {
+        "rolle": "html",
+        "name": null,
+        "pfad": "/",
+        "ok": true,
+        "status": 200,
+        "oktette": 6032,
+        "md5": "4acdb73929a852cd23a3924c1237378e",
+        "ms": 95,
+        "gelesenAm": "2026-10-25T12:54:20.096Z"
+      },
+      {
+        "rolle": "kopf",
+        "name": "index-D4ndsxHK.js",
+        "pfad": "/assets/index-D4ndsxHK.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 2069576,
+        "md5": "015df96e1a12de2d1a4a1969c27aa8fb",
+        "ms": 172,
+        "gelesenAm": "2026-10-25T12:54:20.268Z",
+        "codes": {
+          "azk_korrektur_gesetzt": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur_zurueckgenommen": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_gesetzt": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_aufgehoben": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          }
+        }
+      },
+      {
+        "rolle": "App",
+        "name": "App-DD-hLah1.js",
+        "pfad": "/assets/App-DD-hLah1.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 2408831,
+        "md5": "ae159873825f09de49b78d4639a4a702",
+        "ms": 149,
+        "gelesenAm": "2026-10-25T12:54:20.429Z",
+        "codes": {
+          "azk_korrektur_gesetzt": {
+            "mal": 1,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          },
+          "azk_korrektur_zurueckgenommen": {
+            "mal": 1,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          },
+          "lohn_sonderfall_gesetzt": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_aufgehoben": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur": {
+            "mal": 5,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          }
+        }
+      },
+      {
+        "rolle": "DiagnoseView",
+        "name": "DiagnoseView-CpFAUBxA.js",
+        "pfad": "/assets/DiagnoseView-CpFAUBxA.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 4184691,
+        "md5": "f67d20f8d799d4466de1a6e47c7f23c3",
+        "ms": 174,
+        "gelesenAm": "2026-10-25T12:54:20.619Z",
+        "codes": {
+          "azk_korrektur_gesetzt": {
+            "mal": 1,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur_zurueckgenommen": {
+            "mal": 1,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_gesetzt": {
+            "mal": 1,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_aufgehoben": {
+            "mal": 1,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur": {
+            "mal": 4,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          }
+        }
+      },
+      {
+        "rolle": "neben:sonderfall",
+        "name": "sonderfall-BANWt52f.js",
+        "pfad": "/assets/sonderfall-BANWt52f.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 2163,
+        "md5": "b4d36e5cc59eb703bcf24efb0750ceb0",
+        "ms": 43,
+        "gelesenAm": "2026-10-25T12:54:20.687Z",
+        "codes": {
+          "azk_korrektur_gesetzt": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur_zurueckgenommen": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_gesetzt": {
+            "mal": 1,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          },
+          "lohn_sonderfall_aufgehoben": {
+            "mal": 1,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          },
+          "azk_korrektur": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          }
+        }
+      }
+    ],
+    "vollstaendig": true,
+    "namen_im_kopf": 186
+  },
+  "morceau_fenster_anfang": "index-D4ndsxHK",
+  "morceau_fenster_ende": "index-D4ndsxHK",
+  "anmeldung": {
+    "lebt": true,
+    "zustand": "seitenleiste",
+    "grund": "session ouverte pour p-rolle-qm (barre laterale a l'ecran apres 25 s)",
+    "sekunden": 24.6
+  },
+  "gesten": [
+    {
+      "was": "connexion p-rolle-qm",
+      "ok": true,
+      "grund": "24.6 s"
+    },
+    {
+      "was": "ouvrir /verlauf",
+      "ok": true,
+      "grund": "écran /verlauf"
+    },
+    {
+      "was": "/verlauf posé (au moins une ligne rendue)",
+      "ok": true,
+      "grund": "8 s"
+    },
+    {
+      "was": "filtrer sur le domaine lohn",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "export CSV du Verlauf",
+      "ok": true,
+      "grund": "en-tête ligne 1 · « Grund » colonne 7 (attendu 7) · 2 ligne(s)"
+    }
+  ],
+  "verlauf": {
+    "gelesen": true,
+    "sekunden": 0,
+    "fertig": true,
+    "zeilen_gesamt": 2,
+    "am_plafond": false,
+    "pro_aktion": {
+      "azk_korrektur_zurueckgenommen": {
+        "zeilen": 1,
+        "mit_grund": 1,
+        "etikett": "AZK-Korrektur zurückgenommen",
+        "beispiel_grund": [
+          "SIM5 A/B Zug 24 — Rücknahme der Messkorrektur; das Arbeitszeitkonto steht wieder wie zuvor"
+        ]
+      },
+      "azk_korrektur_gesetzt": {
+        "zeilen": 1,
+        "mit_grund": 1,
+        "etikett": "AZK-Korrektur gebucht",
+        "beispiel_grund": [
+          "SIM5 A/B Zug 24 — Messung der Spalte Grund im Verlauf; diese Korrektur wird sofort zurückgenommen (Saldo-Wirkung null)"
+        ]
+      }
+    },
+    "pro_ziel": {
+      "azk_korrektur_gesetzt": [
+        {
+          "i": 0,
+          "code": "azk_korrektur_gesetzt",
+          "zeit": "25.10.2026, 13:52",
+          "etikett": "AZK-Korrektur gebucht",
+          "hat_grund": true,
+          "grund": "SIM5 A/B Zug 24 — Messung der Spalte Grund im Verlauf; diese Korrektur wird sofort zurückgenommen (Saldo-Wirkung null)",
+          "wandel": "— → +0,5 h — SIM5 A/B Zug 24 — Messung der Spalte Grund im Verlauf; diese Korrektur wird sofort zurückgenommen (Saldo-Wirkung null)"
+        }
+      ],
+      "azk_korrektur_zurueckgenommen": [
+        {
+          "i": 0,
+          "code": "azk_korrektur_zurueckgenommen",
+          "zeit": "25.10.2026, 13:53",
+          "etikett": "AZK-Korrektur zurückgenommen",
+          "hat_grund": true,
+          "grund": "SIM5 A/B Zug 24 — Rücknahme der Messkorrektur; das Arbeitszeitkonto steht wieder wie zuvor",
+          "wandel": "+0,5 h — SIM5 A/B Zug 24 — Messung der Spalte Grund im Verlauf; diese Korrektur wird sofort zurückgenommen (Saldo-Wirkung null) → SIM5 A/B Zug 24 — Rücknahme de"
+        }
+      ],
+      "lohn_sonderfall_gesetzt": [],
+      "lohn_sonderfall_aufgehoben": [],
+      "azk_korrektur": []
+    },
+    "bilder": [
+      {
+        "code": "azk_korrektur_gesetzt",
+        "bild": "VERLAUF-ZEILE-azk_korrektur_gesetzt.png"
+      },
+      {
+        "code": "azk_korrektur_zurueckgenommen",
+        "bild": "VERLAUF-ZEILE-azk_korrektur_zurueckgenommen.png"
+      },
+      {
+        "code": "lohn_sonderfall_gesetzt",
+        "bild": null,
+        "grund": "aucune ligne de ce code dans la fenêtre"
+      },
+      {
+        "code": "lohn_sonderfall_aufgehoben",
+        "bild": null,
+        "grund": "aucune ligne de ce code dans la fenêtre"
+      },
+      {
+        "code": "azk_korrektur",
+        "bild": null,
+        "grund": "aucune ligne de ce code dans la fenêtre"
+      }
+    ]
+  },
+  "csv": {
+    "datei": "VERLAUF-LOHN.csv",
+    "name_vom_browser": "Verlauf_2026-10-25_teilweise-2-von-644.csv",
+    "oktette": 970,
+    "vermerk_zeile": [
+      "teilweise — 2 von 644 Einträgen"
+    ],
+    "kopf_index": 1,
+    "kopf": [
+      "Zeitpunkt",
+      "Bereich",
+      "Aktion",
+      "Person",
+      "Rolle",
+      "Vorher",
+      "Nachher",
+      "Grund",
+      "Bezug",
+      "Richtigstellung"
+    ],
+    "spalte_aktion": 2,
+    "spalte_grund": 7,
+    "grund_in_spalte_7": true,
+    "zeilen_gesamt": 2,
+    "etikett_je_code": {
+      "azk_korrektur_gesetzt": "AZK-Korrektur gebucht",
+      "azk_korrektur_zurueckgenommen": "AZK-Korrektur zurückgenommen"
+    },
+    "je_code": {
+      "azk_korrektur_gesetzt": {
+        "etikett": "AZK-Korrektur gebucht",
+        "zeilen": 1,
+        "mit_grund": 1,
+        "beispiel": [
+          "SIM5 A/B Zug 24 — Messung der Spalte Grund im Verlauf; diese Korrektur wird sofort zurückgenommen (Saldo-Wirkung null)"
+        ]
+      },
+      "azk_korrektur_zurueckgenommen": {
+        "etikett": "AZK-Korrektur zurückgenommen",
+        "zeilen": 1,
+        "mit_grund": 1,
+        "beispiel": [
+          "SIM5 A/B Zug 24 — Rücknahme der Messkorrektur; das Arbeitszeitkonto steht wieder wie zuvor"
+        ]
+      },
+      "lohn_sonderfall_gesetzt": {
+        "etikett": null,
+        "grund": "aucune ligne de ce code à l'écran : son libellé est inconnu, le CSV ne peut pas être interrogé pour lui"
+      },
+      "lohn_sonderfall_aufgehoben": {
+        "etikett": null,
+        "grund": "aucune ligne de ce code à l'écran : son libellé est inconnu, le CSV ne peut pas être interrogé pour lui"
+      },
+      "azk_korrektur": {
+        "etikett": null,
+        "grund": "aucune ligne de ce code à l'écran : son libellé est inconnu, le CSV ne peut pas être interrogé pour lui"
+      }
+    },
+    "alle_etiketten": {
+      "AZK-Korrektur gebucht": {
+        "zeilen": 1,
+        "mit_grund": 1
+      },
+      "AZK-Korrektur zurückgenommen": {
+        "zeilen": 1,
+        "mit_grund": 1
+      }
+    }
+  },
+  "fehler": [],
+  "refus": null,
+  "garde": {
+    "anfang": {
+      "gelesenAm": "2026-10-25T12:53:37.133Z",
+      "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+      "kopf": "index-D4ndsxHK.js",
+      "kette": [
+        {
+          "rolle": "html",
+          "name": null,
+          "pfad": "/",
+          "ok": true,
+          "status": 200,
+          "oktette": 6032,
+          "md5": "4acdb73929a852cd23a3924c1237378e",
+          "ms": 163,
+          "gelesenAm": "2026-10-25T12:53:36.350Z"
+        },
+        {
+          "rolle": "kopf",
+          "name": "index-D4ndsxHK.js",
+          "pfad": "/assets/index-D4ndsxHK.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 2069576,
+          "md5": "015df96e1a12de2d1a4a1969c27aa8fb",
+          "ms": 200,
+          "gelesenAm": "2026-10-25T12:53:36.550Z",
+          "codes": {
+            "azk_korrektur_gesetzt": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur_zurueckgenommen": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_gesetzt": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_aufgehoben": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            }
+          }
+        },
+        {
+          "rolle": "App",
+          "name": "App-DD-hLah1.js",
+          "pfad": "/assets/App-DD-hLah1.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 2408831,
+          "md5": "ae159873825f09de49b78d4639a4a702",
+          "ms": 196,
+          "gelesenAm": "2026-10-25T12:53:36.762Z",
+          "codes": {
+            "azk_korrektur_gesetzt": {
+              "mal": 1,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            },
+            "azk_korrektur_zurueckgenommen": {
+              "mal": 1,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            },
+            "lohn_sonderfall_gesetzt": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_aufgehoben": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur": {
+              "mal": 5,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            }
+          }
+        },
+        {
+          "rolle": "DiagnoseView",
+          "name": "DiagnoseView-CpFAUBxA.js",
+          "pfad": "/assets/DiagnoseView-CpFAUBxA.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 4184691,
+          "md5": "f67d20f8d799d4466de1a6e47c7f23c3",
+          "ms": 272,
+          "gelesenAm": "2026-10-25T12:53:37.053Z",
+          "codes": {
+            "azk_korrektur_gesetzt": {
+              "mal": 1,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur_zurueckgenommen": {
+              "mal": 1,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_gesetzt": {
+              "mal": 1,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_aufgehoben": {
+              "mal": 1,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur": {
+              "mal": 4,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            }
+          }
+        },
+        {
+          "rolle": "neben:sonderfall",
+          "name": "sonderfall-BANWt52f.js",
+          "pfad": "/assets/sonderfall-BANWt52f.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 2163,
+          "md5": "b4d36e5cc59eb703bcf24efb0750ceb0",
+          "ms": 56,
+          "gelesenAm": "2026-10-25T12:53:37.133Z",
+          "codes": {
+            "azk_korrektur_gesetzt": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur_zurueckgenommen": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_gesetzt": {
+              "mal": 1,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            },
+            "lohn_sonderfall_aufgehoben": {
+              "mal": 1,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            },
+            "azk_korrektur": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            }
+          }
+        }
+      ],
+      "vollstaendig": true,
+      "namen_im_kopf": 186
+    },
+    "ende": {
+      "gelesenAm": "2026-10-25T12:54:20.688Z",
+      "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+      "kopf": "index-D4ndsxHK.js",
+      "kette": [
+        {
+          "rolle": "html",
+          "name": null,
+          "pfad": "/",
+          "ok": true,
+          "status": 200,
+          "oktette": 6032,
+          "md5": "4acdb73929a852cd23a3924c1237378e",
+          "ms": 95,
+          "gelesenAm": "2026-10-25T12:54:20.096Z"
+        },
+        {
+          "rolle": "kopf",
+          "name": "index-D4ndsxHK.js",
+          "pfad": "/assets/index-D4ndsxHK.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 2069576,
+          "md5": "015df96e1a12de2d1a4a1969c27aa8fb",
+          "ms": 172,
+          "gelesenAm": "2026-10-25T12:54:20.268Z",
+          "codes": {
+            "azk_korrektur_gesetzt": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur_zurueckgenommen": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_gesetzt": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_aufgehoben": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            }
+          }
+        },
+        {
+          "rolle": "App",
+          "name": "App-DD-hLah1.js",
+          "pfad": "/assets/App-DD-hLah1.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 2408831,
+          "md5": "ae159873825f09de49b78d4639a4a702",
+          "ms": 149,
+          "gelesenAm": "2026-10-25T12:54:20.429Z",
+          "codes": {
+            "azk_korrektur_gesetzt": {
+              "mal": 1,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            },
+            "azk_korrektur_zurueckgenommen": {
+              "mal": 1,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            },
+            "lohn_sonderfall_gesetzt": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_aufgehoben": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur": {
+              "mal": 5,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            }
+          }
+        },
+        {
+          "rolle": "DiagnoseView",
+          "name": "DiagnoseView-CpFAUBxA.js",
+          "pfad": "/assets/DiagnoseView-CpFAUBxA.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 4184691,
+          "md5": "f67d20f8d799d4466de1a6e47c7f23c3",
+          "ms": 174,
+          "gelesenAm": "2026-10-25T12:54:20.619Z",
+          "codes": {
+            "azk_korrektur_gesetzt": {
+              "mal": 1,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur_zurueckgenommen": {
+              "mal": 1,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_gesetzt": {
+              "mal": 1,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_aufgehoben": {
+              "mal": 1,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur": {
+              "mal": 4,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            }
+          }
+        },
+        {
+          "rolle": "neben:sonderfall",
+          "name": "sonderfall-BANWt52f.js",
+          "pfad": "/assets/sonderfall-BANWt52f.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 2163,
+          "md5": "b4d36e5cc59eb703bcf24efb0750ceb0",
+          "ms": 43,
+          "gelesenAm": "2026-10-25T12:54:20.687Z",
+          "codes": {
+            "azk_korrektur_gesetzt": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur_zurueckgenommen": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_gesetzt": {
+              "mal": 1,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            },
+            "lohn_sonderfall_aufgehoben": {
+              "mal": 1,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            },
+            "azk_korrektur": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            }
+          }
+        }
+      ],
+      "vollstaendig": true,
+      "namen_im_kopf": 186
+    },
+    "gemischt": false,
+    "unvollstaendig": false,
+    "morceau_kopf": "index-D4ndsxHK.js",
+    "verdict": "bloc homogène sur index-D4ndsxHK.js (4 maillons identiques au début et à la fin)",
+    "morceau_fenster": {
+      "anfang": "index-D4ndsxHK",
+      "ende": "index-D4ndsxHK",
+      "gleich": true
+    }
+  }
+}

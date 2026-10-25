@@ -1,0 +1,3559 @@
+{
+  "lot": "sim5-ab-train24-s2",
+  "bloc": "la moitié « après », par le geste",
+  "erzeugtAm": "2026-10-25T12:48:18.757Z",
+  "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "konto": "p-rolle-lohn",
+  "mensch": "Alice Muster",
+  "sonderfall_mensch": "Alice Muster",
+  "plafond_anzeige": 150,
+  "ziel_codes": [
+    "azk_korrektur_gesetzt",
+    "azk_korrektur_zurueckgenommen",
+    "lohn_sonderfall_gesetzt",
+    "lohn_sonderfall_aufgehoben"
+  ],
+  "zeuge_code": "azk_korrektur",
+  "motive": {
+    "azk_setzen": "SIM5 A/B Zug 24 — Messung der Spalte Grund im Verlauf; diese Korrektur wird sofort zurückgenommen (Saldo-Wirkung null)",
+    "azk_zurueck": "SIM5 A/B Zug 24 — Rücknahme der Messkorrektur; das Arbeitszeitkonto steht wieder wie zuvor",
+    "sf_setzen": "SIM5 A/B Zug 24 — Messung der Spalte Grund im Verlauf; dieser Sonderfall wird sofort aufgehoben",
+    "sf_aufheben": "SIM5 A/B Zug 24 — Aufhebung der Messmarkierung; der Tag zahlt wieder nach der Regel"
+  },
+  "chaine_anfang": {
+    "gelesenAm": "2026-10-25T12:48:19.663Z",
+    "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+    "kopf": "index-D4ndsxHK.js",
+    "kette": [
+      {
+        "rolle": "html",
+        "name": null,
+        "pfad": "/",
+        "ok": true,
+        "status": 200,
+        "oktette": 6032,
+        "md5": "4acdb73929a852cd23a3924c1237378e",
+        "ms": 235,
+        "gelesenAm": "2026-10-25T12:48:18.993Z"
+      },
+      {
+        "rolle": "kopf",
+        "name": "index-D4ndsxHK.js",
+        "pfad": "/assets/index-D4ndsxHK.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 2069576,
+        "md5": "015df96e1a12de2d1a4a1969c27aa8fb",
+        "ms": 183,
+        "gelesenAm": "2026-10-25T12:48:19.177Z",
+        "codes": {
+          "azk_korrektur_gesetzt": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur_zurueckgenommen": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_gesetzt": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_aufgehoben": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          }
+        }
+      },
+      {
+        "rolle": "App",
+        "name": "App-DD-hLah1.js",
+        "pfad": "/assets/App-DD-hLah1.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 2408831,
+        "md5": "ae159873825f09de49b78d4639a4a702",
+        "ms": 185,
+        "gelesenAm": "2026-10-25T12:48:19.374Z",
+        "codes": {
+          "azk_korrektur_gesetzt": {
+            "mal": 1,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          },
+          "azk_korrektur_zurueckgenommen": {
+            "mal": 1,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          },
+          "lohn_sonderfall_gesetzt": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_aufgehoben": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur": {
+            "mal": 5,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          }
+        }
+      },
+      {
+        "rolle": "DiagnoseView",
+        "name": "DiagnoseView-CpFAUBxA.js",
+        "pfad": "/assets/DiagnoseView-CpFAUBxA.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 4184691,
+        "md5": "f67d20f8d799d4466de1a6e47c7f23c3",
+        "ms": 180,
+        "gelesenAm": "2026-10-25T12:48:19.570Z",
+        "codes": {
+          "azk_korrektur_gesetzt": {
+            "mal": 1,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur_zurueckgenommen": {
+            "mal": 1,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_gesetzt": {
+            "mal": 1,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_aufgehoben": {
+            "mal": 1,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur": {
+            "mal": 4,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          }
+        }
+      },
+      {
+        "rolle": "neben:sonderfall",
+        "name": "sonderfall-BANWt52f.js",
+        "pfad": "/assets/sonderfall-BANWt52f.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 2163,
+        "md5": "b4d36e5cc59eb703bcf24efb0750ceb0",
+        "ms": 68,
+        "gelesenAm": "2026-10-25T12:48:19.663Z",
+        "codes": {
+          "azk_korrektur_gesetzt": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur_zurueckgenommen": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_gesetzt": {
+            "mal": 1,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          },
+          "lohn_sonderfall_aufgehoben": {
+            "mal": 1,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          },
+          "azk_korrektur": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          }
+        }
+      }
+    ],
+    "vollstaendig": true,
+    "namen_im_kopf": 186
+  },
+  "chaine_ende": {
+    "gelesenAm": "2026-10-25T12:51:57.422Z",
+    "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+    "kopf": "index-D4ndsxHK.js",
+    "kette": [
+      {
+        "rolle": "html",
+        "name": null,
+        "pfad": "/",
+        "ok": true,
+        "status": 200,
+        "oktette": 6032,
+        "md5": "4acdb73929a852cd23a3924c1237378e",
+        "ms": 345,
+        "gelesenAm": "2026-10-25T12:51:56.553Z"
+      },
+      {
+        "rolle": "kopf",
+        "name": "index-D4ndsxHK.js",
+        "pfad": "/assets/index-D4ndsxHK.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 2069576,
+        "md5": "015df96e1a12de2d1a4a1969c27aa8fb",
+        "ms": 191,
+        "gelesenAm": "2026-10-25T12:51:56.746Z",
+        "codes": {
+          "azk_korrektur_gesetzt": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur_zurueckgenommen": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_gesetzt": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_aufgehoben": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          }
+        }
+      },
+      {
+        "rolle": "App",
+        "name": "App-DD-hLah1.js",
+        "pfad": "/assets/App-DD-hLah1.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 2408831,
+        "md5": "ae159873825f09de49b78d4639a4a702",
+        "ms": 217,
+        "gelesenAm": "2026-10-25T12:51:56.977Z",
+        "codes": {
+          "azk_korrektur_gesetzt": {
+            "mal": 1,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          },
+          "azk_korrektur_zurueckgenommen": {
+            "mal": 1,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          },
+          "lohn_sonderfall_gesetzt": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_aufgehoben": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur": {
+            "mal": 5,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          }
+        }
+      },
+      {
+        "rolle": "DiagnoseView",
+        "name": "DiagnoseView-CpFAUBxA.js",
+        "pfad": "/assets/DiagnoseView-CpFAUBxA.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 4184691,
+        "md5": "f67d20f8d799d4466de1a6e47c7f23c3",
+        "ms": 329,
+        "gelesenAm": "2026-10-25T12:51:57.325Z",
+        "codes": {
+          "azk_korrektur_gesetzt": {
+            "mal": 1,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur_zurueckgenommen": {
+            "mal": 1,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_gesetzt": {
+            "mal": 1,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_aufgehoben": {
+            "mal": 1,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur": {
+            "mal": 4,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          }
+        }
+      },
+      {
+        "rolle": "neben:sonderfall",
+        "name": "sonderfall-BANWt52f.js",
+        "pfad": "/assets/sonderfall-BANWt52f.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 2163,
+        "md5": "b4d36e5cc59eb703bcf24efb0750ceb0",
+        "ms": 52,
+        "gelesenAm": "2026-10-25T12:51:57.422Z",
+        "codes": {
+          "azk_korrektur_gesetzt": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "azk_korrektur_zurueckgenommen": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          },
+          "lohn_sonderfall_gesetzt": {
+            "mal": 1,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          },
+          "lohn_sonderfall_aufgehoben": {
+            "mal": 1,
+            "aufrufe_gelesen": 1,
+            "mit_grund_spalte": 1
+          },
+          "azk_korrektur": {
+            "mal": 0,
+            "aufrufe_gelesen": 0,
+            "mit_grund_spalte": 0
+          }
+        }
+      }
+    ],
+    "vollstaendig": true,
+    "namen_im_kopf": 186
+  },
+  "morceau_fenster_anfang": "index-D4ndsxHK",
+  "morceau_fenster_ende": "index-D4ndsxHK",
+  "anmeldung": {
+    "lebt": true,
+    "zustand": "seitenleiste",
+    "grund": "session ouverte pour p-rolle-lohn (barre laterale a l'ecran apres 24 s)",
+    "sekunden": 23.7
+  },
+  "gesten": [
+    {
+      "was": "connexion p-rolle-lohn",
+      "ok": true,
+      "grund": "23.7 s",
+      "um": "2026-10-25T12:48:44.754Z"
+    },
+    {
+      "was": "ouvrir /lohnauto",
+      "ok": true,
+      "grund": "écran /lohnauto",
+      "um": "2026-10-25T12:48:48.138Z"
+    },
+    {
+      "was": "choisir Alice Muster au Nachweis",
+      "ok": true,
+      "grund": null,
+      "um": "2026-10-25T12:48:54.195Z"
+    },
+    {
+      "was": "panneau AZK lu AVANT",
+      "ok": true,
+      "grund": "0 ligne(s) de correction au mois",
+      "um": "2026-10-25T12:48:54.199Z"
+    },
+    {
+      "was": "champs de la correction remplis",
+      "ok": true,
+      "grund": "{\"stunden\":\"0.5\",\"grund_laenge\":118,\"knopf_gesperrt\":false}",
+      "um": "2026-10-25T12:48:54.262Z"
+    },
+    {
+      "was": "l'écran a répondu au clic",
+      "ok": true,
+      "grund": "champs : {\"stunden\":\"0.5\",\"grund_laenge\":118} · toasts : [{\"text\":\"Der Monat 2026-10 ist geschlossen. Monat wieder öffnen\",\"typ\":\"err\",\"um\":\"2026-10-25T12:48:54.920Z\"}]",
+      "um": "2026-10-25T12:48:55.288Z"
+    },
+    {
+      "was": "GESTE 1 · correction AZK posée (+0,5 h)",
+      "ok": false,
+      "grund": "aucune ligne au motif après 180.7 s — {\"fertig\":false,\"zeilen\":0} · refus : null",
+      "um": "2026-10-25T12:51:56.044Z"
+    },
+    {
+      "was": "ouvrir /verlauf",
+      "ok": false,
+      "grund": "passe demandée sans relecture (--ohne-verlauf) : elle appartient au compte QM",
+      "um": "2026-10-25T12:51:56.050Z"
+    },
+    {
+      "was": "/verlauf posé",
+      "ok": false,
+      "grund": "0 s",
+      "um": "2026-10-25T12:51:56.050Z"
+    },
+    {
+      "was": "relecture du Verlauf sous ce compte",
+      "ok": false,
+      "grund": "ce compte n'a pas la vue « verlauf » (roles.js:354) ; la relecture appartient à la passe QM",
+      "um": "2026-10-25T12:51:56.055Z"
+    }
+  ],
+  "schreibungen": [
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/auth/v1/token",
+      "status": 200,
+      "um": "2026-10-25T12:48:39.392Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:48:42.069Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:48:42.108Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:48:42.108Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:48:42.390Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:48:42.428Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:48:42.440Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:48:42.492Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:48:42.492Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:48:42.516Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:48:42.520Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:48:42.520Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:48:42.534Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:48:42.547Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:48:45.064Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:48:45.498Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:48:45.498Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:48:45.512Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:48:45.512Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:48:45.558Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:48:45.672Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:48:45.685Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:48:47.086Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:48:47.086Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:48:47.475Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:48:47.811Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:48:48.834Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:48:50.923Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:48:51.134Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:48:51.330Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:48:51.580Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:48:52.169Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:48:52.497Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:48:52.581Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:48:53.100Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:48:53.337Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:48:53.590Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:49:14.899Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:16.363Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:49:16.523Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:17.092Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:17.338Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:17.999Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:49:18.161Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:18.517Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:18.709Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:19.792Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:49:19.986Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:20.340Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:20.525Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:21.416Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:49:21.575Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:21.910Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:22.099Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:23.038Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:49:23.211Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:23.562Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:23.754Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:24.360Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:49:24.549Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:24.902Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:25.088Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:26.043Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:49:26.212Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:26.538Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:26.747Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:27.666Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:49:27.821Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:28.166Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:28.347Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:29.454Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:49:29.621Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:29.960Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:30.162Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:31.126Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:49:31.322Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:31.633Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:31.838Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:32.780Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:49:32.937Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:33.260Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:33.446Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:34.434Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:49:34.595Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:34.959Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:35.140Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:36.140Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:49:36.312Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:36.649Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:36.846Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:37.744Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:49:37.908Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:38.241Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:38.433Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:39.371Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:49:39.528Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:39.922Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:40.119Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:41.091Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:49:41.254Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:41.627Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:41.819Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:42.729Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:49:42.881Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:43.250Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:43.434Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:44.394Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:49:44.568Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:44.927Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:45.169Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:46.044Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:49:46.207Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:46.545Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:46.740Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:47.293Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:49:47.464Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:47.795Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:47.990Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:48.973Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:49:49.132Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:49.680Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:49.903Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:50.631Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:49:50.790Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:51.150Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:51.334Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:52.240Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:49:52.393Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:52.774Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:52.972Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:53.940Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:49:54.100Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:54.426Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:54.631Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:55.735Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:49:55.890Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:56.259Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:56.442Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:56.986Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:49:57.145Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:57.483Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:57.678Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:58.559Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:49:58.717Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:59.067Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:49:59.279Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:00.166Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:00.318Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:00.700Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:00.910Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:01.470Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:01.632Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:01.988Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:02.193Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:02.770Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:02.947Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:03.293Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:03.478Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:04.048Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:04.218Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:04.561Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:04.751Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:04.955Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:05.309Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:05.685Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:05.812Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:05.852Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:05.998Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:06.609Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:06.832Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:06.938Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:07.101Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:07.635Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:07.838Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:08.670Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:08.829Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:09.203Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:09.391Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:09.942Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:10.092Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:10.681Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:10.867Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:11.837Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:11.996Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:12.558Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:12.792Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:13.485Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:13.645Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:14.029Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:14.403Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:15.191Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:15.432Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:15.804Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:15.999Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:16.003Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:17.387Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:17.615Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:17.981Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:18.184Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:18.197Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:19.308Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:19.564Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:19.839Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:20.000Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:20.352Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:20.557Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:21.187Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:21.353Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:21.739Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:21.938Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:21.990Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:23.973Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:24.135Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:24.511Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:24.716Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:24.785Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:24.865Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:25.229Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:25.732Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:25.975Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:26.246Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:26.407Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:26.777Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:26.972Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:27.033Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:28.061Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:28.215Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:28.574Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:28.769Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:28.845Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:29.997Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:30.166Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:30.793Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:32.393Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:32.529Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:33.158Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:33.301Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:33.497Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:33.691Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:33.932Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:34.464Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:34.644Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:34.698Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:34.816Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:34.841Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:35.183Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:35.184Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:35.372Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:35.442Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:35.850Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:36.038Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:36.583Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:36.741Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:37.090Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:37.276Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:37.351Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:38.490Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:38.651Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:38.999Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:39.193Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:39.281Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:40.600Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:40.764Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:41.075Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:41.269Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:41.408Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:50:41.414Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:50:41.726Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:50:42.152Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:50:42.456Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:42.486Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:42.644Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:50:42.768Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:42.989Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:50:43.104Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:43.182Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:43.255Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:50:43.419Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:50:43.743Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:50:44.163Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:44.375Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:44.533Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:50:44.648Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:44.885Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:50:44.950Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:45.032Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:45.069Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:45.144Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:50:45.247Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:45.415Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/plan_woche_lesen",
+      "status": 200,
+      "um": "2026-10-25T12:50:45.535Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:46.060Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:46.117Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:46.292Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:46.377Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:46.468Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:46.745Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:46.906Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:47.494Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:47.691Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:48.200Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:48.703Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:48.982Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:49.136Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:50.187Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:50.755Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:50.805Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:50.953Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:51.099Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:52.482Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:52.642Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:53.005Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:50:53.243Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:53.667Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:54.304Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:54.942Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:55.588Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:56.206Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:56.830Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:57.453Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:58.090Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:58.736Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:50:59.365Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:00.009Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:00.619Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:01.431Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:02.067Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:02.698Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:03.330Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:03.938Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:51:05.469Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:05.701Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:51:05.893Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:51:06.084Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:51:06.280Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:06.337Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:51:07.198Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:51:07.780Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:51:07.973Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:51:08.109Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:08.274Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:51:08.602Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:51:08.795Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:08.795Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:51:09.930Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:10.092Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:51:10.474Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:51:10.662Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:10.704Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:51:12.210Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:12.393Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:51:12.773Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:51:12.974Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:13.039Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:51:14.677Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:14.859Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:51:15.208Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:51:15.416Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:15.518Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:51:16.738Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:16.921Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:51:17.279Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:51:17.520Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:17.553Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:51:18.923Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:19.084Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:51:19.454Z"
+    },
+    {
+      "methode": "PATCH",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/app_state",
+      "status": 200,
+      "um": "2026-10-25T12:51:19.676Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:19.717Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:20.348Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:20.986Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:21.587Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:22.224Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:22.844Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:23.450Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:24.098Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:24.720Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:25.374Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:26.025Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:26.670Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:27.317Z"
+    },
+    {
+      "methode": "POST",
+      "host": "sbiwnyrmfroabvnbjslj.supabase.co",
+      "pfad": "/rest/v1/rpc/glocke_senden",
+      "status": 200,
+      "um": "2026-10-25T12:51:27.951Z"
+    }
+  ],
+  "konsole_fehler": [],
+  "toasts": [
+    {
+      "text": "Der Monat 2026-10 ist geschlossen. Monat wieder öffnen",
+      "typ": "err",
+      "um": "2026-10-25T12:48:54.920Z"
+    }
+  ],
+  "azk": {
+    "vorher": {
+      "fertig": true,
+      "titel": "AZK-Korrektur (Hand)",
+      "knopf_gesperrt": true,
+      "knopf_titel": "Stunden und Grund sind Pflicht — ohne beides wird nichts gebucht",
+      "felder": {
+        "stunden": true,
+        "grund": true
+      },
+      "zeilen": [],
+      "zeilen_anzahl": 0
+    },
+    "sofort_nach_klick": {
+      "gelesen": true,
+      "sekunden": 0.5,
+      "fertig": true,
+      "felder": {
+        "stunden": "0.5",
+        "grund_laenge": 118
+      },
+      "toasts": [
+        {
+          "text": "Der Monat 2026-10 ist geschlossen. Monat wieder öffnen",
+          "typ": "err",
+          "um": "2026-10-25T12:48:54.920Z"
+        }
+      ]
+    },
+    "gesetzt": {
+      "gelungen": false,
+      "sekunden": 180.7,
+      "lage": {
+        "fertig": false,
+        "zeilen": 0
+      },
+      "in_flight_abgesetzt": true
+    },
+    "nach_setzen": {
+      "fertig": true,
+      "titel": "AZK-Korrektur (Hand)",
+      "knopf_gesperrt": false,
+      "knopf_titel": "",
+      "felder": {
+        "stunden": true,
+        "grund": true
+      },
+      "zeilen": [],
+      "zeilen_anzahl": 0
+    }
+  },
+  "sonderfall": {
+    "blanc": "volet Sonderfall écarté de cette passe (--ohne-sonderfall)"
+  },
+  "verlauf": {
+    "gelesen": false,
+    "blanc": "ce compte n'a pas la vue « verlauf » (roles.js:354) ; la relecture appartient à la passe QM",
+    "refus_am_schirm": null
+  },
+  "csv": {
+    "blanc": "pas de Verlauf à l'écran sous ce compte : aucun export CSV à demander"
+  },
+  "fehler": [],
+  "refus": null,
+  "garde": {
+    "anfang": {
+      "gelesenAm": "2026-10-25T12:48:19.663Z",
+      "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+      "kopf": "index-D4ndsxHK.js",
+      "kette": [
+        {
+          "rolle": "html",
+          "name": null,
+          "pfad": "/",
+          "ok": true,
+          "status": 200,
+          "oktette": 6032,
+          "md5": "4acdb73929a852cd23a3924c1237378e",
+          "ms": 235,
+          "gelesenAm": "2026-10-25T12:48:18.993Z"
+        },
+        {
+          "rolle": "kopf",
+          "name": "index-D4ndsxHK.js",
+          "pfad": "/assets/index-D4ndsxHK.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 2069576,
+          "md5": "015df96e1a12de2d1a4a1969c27aa8fb",
+          "ms": 183,
+          "gelesenAm": "2026-10-25T12:48:19.177Z",
+          "codes": {
+            "azk_korrektur_gesetzt": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur_zurueckgenommen": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_gesetzt": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_aufgehoben": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            }
+          }
+        },
+        {
+          "rolle": "App",
+          "name": "App-DD-hLah1.js",
+          "pfad": "/assets/App-DD-hLah1.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 2408831,
+          "md5": "ae159873825f09de49b78d4639a4a702",
+          "ms": 185,
+          "gelesenAm": "2026-10-25T12:48:19.374Z",
+          "codes": {
+            "azk_korrektur_gesetzt": {
+              "mal": 1,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            },
+            "azk_korrektur_zurueckgenommen": {
+              "mal": 1,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            },
+            "lohn_sonderfall_gesetzt": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_aufgehoben": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur": {
+              "mal": 5,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            }
+          }
+        },
+        {
+          "rolle": "DiagnoseView",
+          "name": "DiagnoseView-CpFAUBxA.js",
+          "pfad": "/assets/DiagnoseView-CpFAUBxA.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 4184691,
+          "md5": "f67d20f8d799d4466de1a6e47c7f23c3",
+          "ms": 180,
+          "gelesenAm": "2026-10-25T12:48:19.570Z",
+          "codes": {
+            "azk_korrektur_gesetzt": {
+              "mal": 1,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur_zurueckgenommen": {
+              "mal": 1,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_gesetzt": {
+              "mal": 1,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_aufgehoben": {
+              "mal": 1,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur": {
+              "mal": 4,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            }
+          }
+        },
+        {
+          "rolle": "neben:sonderfall",
+          "name": "sonderfall-BANWt52f.js",
+          "pfad": "/assets/sonderfall-BANWt52f.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 2163,
+          "md5": "b4d36e5cc59eb703bcf24efb0750ceb0",
+          "ms": 68,
+          "gelesenAm": "2026-10-25T12:48:19.663Z",
+          "codes": {
+            "azk_korrektur_gesetzt": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur_zurueckgenommen": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_gesetzt": {
+              "mal": 1,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            },
+            "lohn_sonderfall_aufgehoben": {
+              "mal": 1,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            },
+            "azk_korrektur": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            }
+          }
+        }
+      ],
+      "vollstaendig": true,
+      "namen_im_kopf": 186
+    },
+    "ende": {
+      "gelesenAm": "2026-10-25T12:51:57.422Z",
+      "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+      "kopf": "index-D4ndsxHK.js",
+      "kette": [
+        {
+          "rolle": "html",
+          "name": null,
+          "pfad": "/",
+          "ok": true,
+          "status": 200,
+          "oktette": 6032,
+          "md5": "4acdb73929a852cd23a3924c1237378e",
+          "ms": 345,
+          "gelesenAm": "2026-10-25T12:51:56.553Z"
+        },
+        {
+          "rolle": "kopf",
+          "name": "index-D4ndsxHK.js",
+          "pfad": "/assets/index-D4ndsxHK.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 2069576,
+          "md5": "015df96e1a12de2d1a4a1969c27aa8fb",
+          "ms": 191,
+          "gelesenAm": "2026-10-25T12:51:56.746Z",
+          "codes": {
+            "azk_korrektur_gesetzt": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur_zurueckgenommen": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_gesetzt": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_aufgehoben": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            }
+          }
+        },
+        {
+          "rolle": "App",
+          "name": "App-DD-hLah1.js",
+          "pfad": "/assets/App-DD-hLah1.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 2408831,
+          "md5": "ae159873825f09de49b78d4639a4a702",
+          "ms": 217,
+          "gelesenAm": "2026-10-25T12:51:56.977Z",
+          "codes": {
+            "azk_korrektur_gesetzt": {
+              "mal": 1,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            },
+            "azk_korrektur_zurueckgenommen": {
+              "mal": 1,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            },
+            "lohn_sonderfall_gesetzt": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_aufgehoben": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur": {
+              "mal": 5,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            }
+          }
+        },
+        {
+          "rolle": "DiagnoseView",
+          "name": "DiagnoseView-CpFAUBxA.js",
+          "pfad": "/assets/DiagnoseView-CpFAUBxA.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 4184691,
+          "md5": "f67d20f8d799d4466de1a6e47c7f23c3",
+          "ms": 329,
+          "gelesenAm": "2026-10-25T12:51:57.325Z",
+          "codes": {
+            "azk_korrektur_gesetzt": {
+              "mal": 1,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur_zurueckgenommen": {
+              "mal": 1,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_gesetzt": {
+              "mal": 1,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_aufgehoben": {
+              "mal": 1,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur": {
+              "mal": 4,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            }
+          }
+        },
+        {
+          "rolle": "neben:sonderfall",
+          "name": "sonderfall-BANWt52f.js",
+          "pfad": "/assets/sonderfall-BANWt52f.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 2163,
+          "md5": "b4d36e5cc59eb703bcf24efb0750ceb0",
+          "ms": 52,
+          "gelesenAm": "2026-10-25T12:51:57.422Z",
+          "codes": {
+            "azk_korrektur_gesetzt": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "azk_korrektur_zurueckgenommen": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            },
+            "lohn_sonderfall_gesetzt": {
+              "mal": 1,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            },
+            "lohn_sonderfall_aufgehoben": {
+              "mal": 1,
+              "aufrufe_gelesen": 1,
+              "mit_grund_spalte": 1
+            },
+            "azk_korrektur": {
+              "mal": 0,
+              "aufrufe_gelesen": 0,
+              "mit_grund_spalte": 0
+            }
+          }
+        }
+      ],
+      "vollstaendig": true,
+      "namen_im_kopf": 186
+    },
+    "gemischt": false,
+    "unvollstaendig": false,
+    "morceau_kopf": "index-D4ndsxHK.js",
+    "verdict": "bloc homogène sur index-D4ndsxHK.js (4 maillons identiques au début et à la fin)",
+    "morceau_fenster": {
+      "anfang": "index-D4ndsxHK",
+      "ende": "index-D4ndsxHK",
+      "gleich": true
+    }
+  },
+  "schreibungen_zusammen": [
+    {
+      "anfrage": "PATCH /rest/v1/app_state → 200",
+      "mal": 226
+    },
+    {
+      "anfrage": "POST /rest/v1/rpc/glocke_senden → 200",
+      "mal": 126
+    },
+    {
+      "anfrage": "POST /rest/v1/rpc/plan_woche_lesen → 200",
+      "mal": 29
+    },
+    {
+      "anfrage": "POST /auth/v1/token → 200",
+      "mal": 1
+    }
+  ],
+  "gesten_gescheitert": 4
+}
