@@ -216,5 +216,24 @@ Propriétaires du §3 : D1 (`lib`, `data`, `dateien`), D2 (`abschluss`), D3 (`do
 
 - **25.10, rejeu en cours** — cause trouvée et mesurée (le rejeu n'est appelé par rien ;
   le détecteur de péremption est aveugle faute d'empreinte). Compte d'entrée 89, colonne
-  CODE à 0 rot. 3 jours rejoués sur 28, FAIL en baisse sur les trois. Aucune ligne de
-  produit modifiée, aucun artefact commis. Le compte final suit.
+  CODE à 0 rot. 8 jours rejoués sur 28, FAIL en baisse sur tous les jours mesurés.
+  Banc du lot livré : `src/__tests__/lauf4/gs0-la-garde-ecartee-ne-juge-rien.test.js`,
+  5/5, code de sortie nu 0. Aucune ligne de produit modifiée.
+
+- **POURQUOI MON ARBRE EST SALE, ET POURQUOI JE NE LE COMMETS PAS.** 32 fichiers non
+  commis, et **tous** sont la sortie du rejeu EN COURS : 8 × `BEWEIS-BANC-<jour>`,
+  `SCHNAPPSCHUSS-BANC-<jour>`, `VERGLEICH-<jour>` et `RAPPORTS/JOURS-BANC/<jour>`.
+  **Rien de ce lot n'est non commis** : la source et ce rendu sont poussés.
+
+  Les commettre maintenant poserait un corpus **incohérent avec lui-même** — 8 jours
+  rejoués sur le code corrigé, 20 jours portant encore la preuve du 23.10 — et un
+  registre lu sur ce mélange serait une **troisième** vérité, pire que les deux qu'on
+  cherche à réconcilier : exactement le défaut que ce lot vient de nommer. Sur une
+  branche qui peut être fondue pour le train 14, c'est le geste à ne pas faire.
+  Les reverter détruirait la mesure en vol.
+
+  Ils restent donc sur le disque, non commis, jusqu'à la fin du rejeu. **Ce sont des
+  artefacts fabriqués** : ils naissent à la pose et la chaîne les refabrique (skill du
+  train §4) ; `T10-GS3` n'en a commis aucun et je suis la même règle. Ma demande à la
+  coordination est au §⑤ point 3 : les veut-elle sur cette branche pour le train 14,
+  ou la pose les refabrique-t-elle ? **Je ne les commets pas sans son mot.**
