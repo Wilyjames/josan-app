@@ -740,3 +740,41 @@ clefs sont des ids au lieu de les exiger toutes. **Aucune ligne de produit ne ch
 dépend du hasard — et c'est précisément le défaut : la même porte est rouge ou verte selon le tirage.
 
 **État D2 : 9 des 10 cellules ont un verdict.**
+
+## D2 ⑥ — `lohnRepository.nachweisErzeugt` : l'homme nommé en prose, sous le mauvais champ
+
+**Banc** : `src/__tests__/lauf4/gs0-d2-l-homme-nomme-en-prose-sous-le-mauvais-champ.test.js` — 4/4.
+**Preuve** : `BEWEIS-BANC-2026-12-16.jsonl:35`, geste `stundenzettel-november|M14` — le geste est
+refusé et les **trois** contrôles tombent ensemble en NICHT_SPIELBAR (GOOD ACTOR : « une raison qui ne
+parle pas de droits : Mitarbeiter ist Pflicht » ; AUDIT et NOTIFICATION : « un acte refusé n'écrit
+rien »). Trois cellules pour une seule cause, et elle n'est pas dans la porte.
+
+**La porte veut un identifiant, le geste donne une phrase.** `nachweisErzeugt`
+(`lohn/repository.js:948`) lit `mitarbeiterId` et refuse sans lui. L'entrée du drehbuch nomme
+`mitarbeiter: "Stefan Huber (M14)"` — le bon homme, son matricule, dans la **prose** d'un champ qui
+ne porte pas le nom que la porte attend. **Joué** : avec l'entrée du drehbuch, refus exact, rien au
+journal, aucune cloche ; avec `mitarbeiterId: "m14"`, la porte écrit, le journal porte
+`nachweis_erzeugt` et la cloche part à `ma:m14` — c'est **pour cet identifiant** que la porte l'exige.
+
+**Le contraste est dans le registre lui-même.** La fiche de cette porte nomme `mitarbeiterId: "m01"`,
+le champ de la porte, et toutes ses cellules de passage se jouent sans un rouge (BEWEIS 11-30:276,
+11-30:650, 12-03:262, 12-04:376…). C'est le geste **narratif** du drehbuch (`herkunft: "K7 woche3"`)
+qui nomme l'homme en prose. Deux écritures du même geste, deux vocabulaires.
+
+**Et le résolveur sait déjà lire « M14 ».** `satzWaehlen` (`aufrufer.mjs:2850`) fait
+`phrase.match(/\bM(\d\d)\b/i) → h.maId = "m" + nn`. La capacité existe ; elle n'est pas atteignable
+ici : **aucun adaptateur** pour cette porte (zéro occurrence de `nachweisErzeugt` dans `aufrufer.mjs`)
+et cet indice ne sert qu'aux phrases **entre chevrons** — « Stefan Huber (M14) » n'en est pas une.
+
+**Propriétaire du remède : K2/K7**, la recette du drehbuch — qu'elle nomme `mitarbeiterId: "m14"`
+comme la fiche le fait déjà, ou qu'un adaptateur tire le matricule de `mitarbeiter` avec la regex que
+le résolveur porte déjà. **Aucune ligne de produit ne change** : la porte a raison d'exiger un
+identifiant.
+
+**Ce que ce banc ne dit pas** : combien d'autres gestes narratifs nomment leur sujet en prose sous un
+champ que la porte ne lit pas. La famille est celle de D1 ⑦ (`nachfuehren`, le dossier nommé dans
+`ansicht`) et le compte se lit au drehbuch.
+
+**État D2 : 10 des 10 cellules ont un verdict. D2 TERMINÉ.**
+Reste pour le lot : la cellule orpheline `abwesenheitTor.erfassen` IDEMPOTENCE (module `abwesenheit`,
+sans propriétaire au §3), puis le RENDU.
