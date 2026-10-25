@@ -697,3 +697,46 @@ avis ne part »), **266** fiches la portent. Celle-ci ne porte qu'un `ohne.RÜCK
 retour (`ohne.RÜCKWEG` de cette fiche : « la cloche ln-phase a disparu de dispo:lnb »), et elle est juste.
 
 **État D2 : 8 des 10 cellules ont un verdict.**
+
+## D2 ⑤ — `abschlussRepository.schliessen` DOUBLE CLICK : un tirage sans chiffre, et le groupe des artefacts se défait
+
+**Banc** : `src/__tests__/lauf4/gs0-d2-un-tirage-sans-chiffre-et-le-groupe-des-artefacts-se-defait.test.js` — 4/4.
+**Preuve** : `BEWEIS-BANC-2026-12-06.jsonl:109` — « file:doku-hiavqdv : absent → {…} ;
+file:doku-qbekysg : {…} → absent », `abweichung: ["file:<ids>", "file:doku-hiavqdv",
+"file:doku-qbekysg", "file:doku-qgjesgm", "file:doku-tygdbcg", "state:dokumentationen",
+"state:fileindex"]`.
+
+**La porte est gardée, et la mesure le dit elle-même** : `erste: "ok"`, `zweite: "refus"`, « Monat ist
+bereits geschlossen ». Le banc le joue — deux appels EN VOL, un seul verrou, le second refusé avec le
+motif exact. **Aucun doublon à réparer** : l'écart annoncé, ce sont des **noms de fichiers tirés au
+sort**.
+
+**Le groupe des artefacts existe déjà, et sa porte exige un chiffre.** Le train 4 (18.10) avait posé
+le remède — les clefs frappées à l'exécution se comparent PAR GROUPE (`fussabdruck`,
+`sandkasten.mjs:281`), « seule la loterie du nom s'éteint ». Mais la porte du groupe est
+`istIdSchluessel` (`:193`), donc `ID_WERT`, et `ID_WERT` exige **un chiffre** (`(?=.*\d)`). Or la
+maison frappe ses artefacts avec `"doku-" + uid()`, et `uid()` est du base-36 — **un tirage sur dix ne
+porte aucun chiffre** (théorie `(26/36)^7 ≈ 10,3 %`, mesuré au banc sur 20 000 tirages). Les quatre
+clefs de la preuve font douze caractères — **la longueur passe** — et n'ont pas un seul chiffre.
+
+**Et une seule clef sans chiffre empoisonne la table entière.** `kanonisch` ne range une table par id
+que si `keys.every(istIdSchluessel)` (`:200`). Un seul nom sans chiffre parmi vingt, et la table
+entière se compare nom par nom : **joué** —
+`kanonisch({"doku-4cfhgqw":1,"doku-9xk2m4q":2})` → `{"<ids>": …}`, mais
+`kanonisch({"doku-4cfhgqw":1,"doku-hiavqdv":2})` → `{"<id>": …, "doku-hiavqdv": …}`. C'est pourquoi
+`state:fileindex` et `state:dokumentationen` figurent aussi dans l'écart.
+
+**Même racine que D1 ①, seconde sortie — cette fois jouée.** En D1 ① le faux rouge venait de la
+LONGUEUR (`"dok-" + uid()` = onze, le seuil en exige douze) et j'avais nommé l'autre sortie sans la
+jouer. La voici : autre porte, autre préfixe (`doku-`, douze caractères), autre niveau (une **clef**
+de magasin, pas une valeur).
+
+**Propriétaire du remède : M4/K12**, `banc/sandkasten.mjs` — que la porte du groupe reconnaisse un nom
+d'artefact sans exiger un chiffre, ou que `kanonisch` range une table dès que la **majorité** de ses
+clefs sont des ids au lieu de les exiger toutes. **Aucune ligne de produit ne change**, et surtout pas
+`uid()`.
+
+**Ce que ce banc ne dit pas** : combien de cellules DOUBLE CLICK tombent sur ce tirage. Le compte
+dépend du hasard — et c'est précisément le défaut : la même porte est rouge ou verte selon le tirage.
+
+**État D2 : 9 des 10 cellules ont un verdict.**
