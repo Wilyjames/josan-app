@@ -113,3 +113,31 @@ champ de session paresseusement, à l'appel). **Fausse réparation nommée :** p
 `=== undefined` à `== null` rendrait inatteignable le cas « aucune surcharge posée » et effacerait
 le correctif du 18.10 en croyant le prolonger. Toute porte qui reçoit `schreibRechte` comme champ
 de session est exposée au même décalage — la famille se mesure au rejeu, pas par déduction.
+
+## 25.10, D3 ⑥ — deux portes dont tout le travail de cloche est un RETRAIT
+
+`src/__tests__/lauf4/gs0-d3-une-cloche-retiree-par-le-geste-nest-pas-une-cloche-absente.test.js`
+(4/4). **Aucune ligne de produit modifiée.**
+
+`dokumentregisterZeigerRepository.vorschlagBestaetigen` et
+`durchfuehrungRepository.alleDurchgefuehrt` : « aucun avis n'est parti », colonne CODE verte.
+La ligne que le balayage cite pour preuve d'avis est un `zurueckziehen` dans les deux cas
+(`registerRepository.js:150`, `durchfuehrung/repository.js:65`) — « l'avis existe » et « un avis
+PART » ne sont pas la même mesure, deux verdicts sous un même mot (LOI ㉖). Le contrôle lit
+`neueMeldungen` (`sandkasten.mjs:370`), la différence de la boîte PAR IDENTIFIANT, en ne
+parcourant que `nach` : une entrée qui DISPARAÎT n'est jamais regardée. Joué : la question est
+dans la boîte, la réponse la retire, la boîte perd une entrée — et le contrôle voit `[]`.
+
+Le retrait EST le travail de ces deux portes, et la maison l'écrit en clair : « C'est par sa
+disparition que le lecteur l'apprend » (`registerRepository.js:487`) et « §11.1 : l'émetteur
+RETIRE sa cloche quand le fait est réglé » (étalon n°184). Leur faire envoyer un avis pour verdir
+ajouterait une cloche que personne n'a demandée et déferait deux doctrines écrites.
+Troisième cas de la même famille après `verwaltungRepository.mitarbeiterEntfernt`.
+Le contrôle sait déjà voir un changement sous un id connu (`wieder: true`) ; il lui manque le
+signe opposé. **Propriétaire : M4/K12** (`banc/pruefer.mjs`, `banc/sandkasten.mjs`), classe C.
+
+**État D3 : 19 des 28 cellules ont un verdict.** Restent 9 — `zeigerSetzenViele` RÜCKWEG,
+`zeigerWiederOeffnen` NOTIF, `fahrgemeinschaften.durchgefuehrtSetzen` RÜCKWEG,
+`fahrgemeinschaften.empfangBestaetigen` NOTIF, `koordination.entscheidungAblehnen` RÜCKWEG,
+`projekteRepository.anlegen` NOTIF, `qmFreigabeRepository.freigabeErteilen` AUDIT,
+`todoRepository.aufgabeErinnerungenSenden` RÜCKWEG, `unterkunftRepository.freigeben` NOTIF.
