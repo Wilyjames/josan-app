@@ -52,6 +52,22 @@ Attestation par reconstruction : `DiagnoseView` servi vs rebâti depuis l'assise
 même taille exacte (4 184 690 o), **202 octets** d'écart, tous des noms de morceaux
 dépendants ; noms neutralisés, même md5 `00a83283dbfb3b0926ef551c2480f3b1`.
 
+### Le « A » du COMPORTEMENT — mesuré par QM, pas par moi
+
+Ce qui précède ne couvre que le **paquet**. Le témoin « avant » du **comportement**
+existe, et il n'a coûté aucun compte à la pose : le lot QM l'a relevé (bloc 6,
+`3aebef806`, relevé homogène sur `index-BpVJWF4F`, donc avant la pose) —
+
+> les quatre codes corrigés par ce train sont présents au Verlauf **sans** ligne
+> `💬`, tandis que `azk_korrektur` (l'autre écrivain) en porte un.
+
+**Provenance, à garder avec le chiffre :** je n'ai pas re-mesuré ce relevé — aucun
+périmètre n'attribue de compte à la fenêtre de pose (§5 b). Je l'ai en revanche
+vérifié **dans la source**, et le code concorde : `NachweisTab.jsx:168-174` passe
+bien un `grund` de premier rang, les quatre portes du train n'en passaient pas.
+Traite-le comme ce qu'il est — la mesure d'un autre agent, cohérente avec le code,
+pas une mesure de cette fenêtre.
+
 ## 3. CE QUI BLOQUAIT, ET CE QU'IL TE FAUT
 
 Ma fenêtre était un conteneur cloud (`CLAUDE_CODE_REMOTE=true`) sans identifiants.
