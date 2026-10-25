@@ -405,7 +405,7 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlaste
   if(DEMO)return withFallback(MEM[key],fb);
   if(istTeamModus()){
     const losAm=Date.now();   // n°460 ② — l'instant où CETTE lecture est partie
-    try{const r=await window.storage.get(key,true);
+    try{const r=await mitLeseFrist(window.storage.get(key,true),key);   // ABW-PERSISTANCE (25.10) : une lecture qui ne répond JAMAIS garait toute la clef — la borne est en fin de fichier
       sitzungWiederDa();       // la lecture est passée : la session est vivante
       const {stand,frisch}=versionAusLesung(key,r,losAm);
       versionen.set(key,stand);
@@ -2306,3 +2306,68 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
 //  d'abord), sim5-t5-refus-muet-beim-nachsenden (dont la clause du disque
 //  plein, qui mesure le filet), sim5-t6s-refus-ist-kein-konflikt ⑤.
 // ============================================================
+
+// ============================================================
+//  25.10.2026 · ABW-S013-S017-S019-S020-PERSISTANCE — LA LECTURE QUI NE
+//  RÉPONDAIT JAMAIS GARAIT TOUTES LES ÉCRITURES DE SA CLEF, SANS UN MOT.
+//
+//  LE FAIT (SIM5, staging, mesuré le 21-22.10, RECONFIRMÉ le 24.10 sur un
+//  build bien postérieur — `ist/kapitel-03-04.json`). Quatre gestes
+//  Verwaltung échouent IDENTIQUEMENT : S013 (Dokument hinzufügen), S017
+//  (+ Schulung), S019 (Medizinisch hochladen), S020 (+ PSA-Artikel). Le
+//  type et la personne sont bien choisis, Speichern est bien cliqué, et
+//  ensuite : aucun toast, aucune ligne, le bouton reste actif, et ZÉRO
+//  requête réseau vers la ressource métier — « seules des écritures
+//  annexes glocke_senden/app_state partent ».
+//
+//  CE DERNIER DÉTAIL NOMME LE MÉCANISME. Si les clefs VOISINES écrivent
+//  encore pendant que `state:verwaltung` est muet, ce qui est gelé l'est
+//  PAR CLEF. Et les quatre gestes qui échouent sont exactement les quatre
+//  que `seriellesRepository` sérialise sur CETTE clef (repository.js:3574) :
+//  ils partagent une file, et cette file ne repart plus.
+//
+//  L'ASYMÉTRIE, ET C'EST TOUT LE DÉFAUT. Ce fichier tient DEUX files, et
+//  une seule portait une borne :
+//   · `seriellSchreiben` (l.674) — la section RÉSEAU d'une écriture — est
+//     bornée à 30 s par `mitSchreibFrist` (l.1707) : une écriture qui ne
+//     répond pas lâche la file avec un 408, et la suivante part.
+//   · `sSeriell` (l.1551) — la file qui sérialise les MÉTHODES d'un
+//     repository — n'a aucune borne : son maillon ne se tient que lorsque
+//     le corps de la méthode se tient.
+//  Or le corps commence par une LECTURE (`dokumentSpeichern`,
+//  repository.js:774, fait `await sGet(VERWALTUNG_KEY, null)`), et `sGet`
+//  attendait `window.storage.get` SANS borne. Une seule lecture restée en
+//  suspens garait donc définitivement toutes les écritures de sa clef : la
+//  borne de 30 s ne protège pas ce qui se passe AVANT elle.
+//
+//  POURQUOI LA BORNE SUFFIT, ET POURQUOI ELLE NE DÉCIDE RIEN DE NEUF. Le
+//  `catch` de `sGet` sait DÉJÀ quoi faire d'une lecture qui n'aboutit pas :
+//  il sert le dernier état connu et GARE la version (`versionen.parken`),
+//  pour qu'aucun compare-and-swap aveugle ne parte ensuite. Ce chemin
+//  existe, il est éprouvé, il est mesuré par ses propres bancs — il n'était
+//  simplement jamais atteint quand la lecture ne TOMBAIT pas mais PENDAIT.
+//  La borne ne fait que conduire ce cas-là vers le chemin qui l'attendait.
+//  Elle ne touche ni les collisions, ni `ausstand`, ni le chemin d'écriture.
+//
+//  LE CHIFFRE : le MÊME que l'écriture (`SCHREIB_FRIST_MS`, 30 s, ~4× le
+//  budget serveur de 8 s). Une lecture lente mais RÉELLE n'est pas coupée ;
+//  une lecture sans réponse après trente secondes n'arrivera plus, et la
+//  maison a déjà un mot pour cela : hors ligne.
+//
+//  ⚠ ÉCRITE EN FIN DE FICHIER À DESSEIN, et appelée depuis la SEULE ligne
+//  modifiée du corps (l.408) : `storage.js` est cité PAR NUMÉRO DE LIGNE
+//  par les artefacts du LAUF 4. Aucun numéro ne bouge.
+//
+//  Banc : `__tests__/verwaltung-persistenz-die-lesung-die-nie-antwortete.test.js`
+// ============================================================
+const LESE_FRIST_TEXT="Lesen hat nicht geantwortet";
+function mitLeseFrist(lauf,key){
+  let uhr=null;
+  const aus=()=>{if(uhr!=null){clearTimeout(uhr);uhr=null;}};
+  return Promise.race([
+    Promise.resolve(lauf).then((w)=>{aus();return w;},(e)=>{aus();throw e;}),
+    new Promise((_,ablehnen)=>{uhr=setTimeout(()=>{
+      const e=new Error(LESE_FRIST_TEXT+": "+key);e.status=408;e.frist=true;ablehnen(e);
+    },SCHREIB_FRIST_MS);}),
+  ]);
+}
