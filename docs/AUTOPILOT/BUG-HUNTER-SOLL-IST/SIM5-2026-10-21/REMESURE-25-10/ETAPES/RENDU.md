@@ -205,6 +205,74 @@ contre-épreuve avant sa première exécution.
 
 Détail (par instance, par assertion) dans `ist/chapitre-08.json`.
 
+## Chapitre 9 — bilan partiel (S042-S044 mesurés ; S045-S047 restent NOT_RUN)
+
+Mécanisme lu dans App.jsx AVANT d'écrire les scripts (pas deviné) :
+Krankmeldung telefonisch = décision immédiate pour Einsatzleitung/Chefin/
+Teamleiter ; Urlaub telefonisch = décision immédiate seulement pour Chefin/
+Teamleiter ; Verwaltung ne décide jamais immédiatement, quel que soit le
+type ; une AU jointe verrouille la décision tant qu'elle n'a pas été ouverte
+**dans la session en cours** (état React local, non persisté au rechargement
+— constat, pas un défaut).
+
+- **S042-M01 (Alice)** : **PASS_PARTIEL**, le cas le plus complet — P01
+  (déclaration+AU conservées) et **P02 confirmé de bout en bout** (verrou
+  avant/après ouverture de l'AU, fermeture de sa prévisualisation, décision
+  réussie, persistance après rechargement). P04 non applicable (aucun
+  Einsatz pour Alice sur cette période dans ce staging).
+- **S042-M03/M04/M05** : **PASS_PARTIEL** — déclaration confirmée, AU et
+  décision non rejoués par sujet (mécanisme déjà confirmé sur Alice).
+- **S043-M02 (Benoit)** : **PASS** complet — Verwaltung ne décide jamais
+  immédiatement (contre-épreuve propre sur Krankmeldung, pourtant sofort
+  pour d'autres rôles), la reprise par le chefin ne crée aucun doublon.
+  **S043-M03 (Cem)** : PASS_PARTIEL. **M01/M04/M05** : NOT_RUN.
+- **S044-M04 (Daria)** et **M05 (Elena)** : **PASS_PARTIEL** — la distinction
+  par type ET par rôle est confirmée proprement : Einsatzleitung+Krankmeldung
+  = sofort (Daria), Einsatzleitung+Urlaub = en attente (Elena), Chefin = les
+  deux types sofort (Daria).
+- **Candidat de défaut, bien isolé** (voir `ist/chapitre-09-s042-s044.json`)
+  : le Teamleiter voit un formulaire « Abwesenheit erfassen » entièrement
+  actif (bouton non désactivé, saisie acceptée) dont l'écriture est refusée
+  EN SILENCE par le serveur — confirmé par la console du navigateur
+  elle-même : *« Keine Berechtigung: Rolle „Teamleiter' darf im Bereich
+  „Abwesenheiten' nicht schreiben »*, jamais montrée à l'écran (ni toast, ni
+  message dans le formulaire). Deux sujets distincts, même résultat. Les
+  exigences transverses « droits effectifs, pas un menu seul » et « erreurs
+  visibles » sont l'une et l'autre en défaut, que l'intention soit de donner
+  ce droit au Teamleiter ou non — arbitrage à Wilfrid/la coordination.
+  S044-M01/M03 restent NOT_RUN de ce fait (aucune décision Teamleiter
+  démontrable) ; **M02** NOT_RUN (aucun cas préparé).
+
+Détail (par instance, par assertion) dans `ist/chapitre-09-s042-s044.json`.
+
+- **S045-M04 (Daria)** : **PASS** complet — AU nachreichen (Bureau →
+  Abwesenheiten → Krankmeldung ohne AU → AU nachreichen) rattache la pièce,
+  toast, disparition propre de la liste « ohne AU », avis « AU eingegangen »
+  à la cloche nommant la bonne personne, aucune seconde déclaration créée.
+  Un premier essai était resté sans effet (ni toast, ni persistance) ; une
+  contre-épreuve immédiatement rejouée a réussi du premier coup — documenté
+  par transparence comme un aléa ponctuel, PAS retenu comme écart
+  (contrairement au dépôt de Vorlage du chapitre 8, resté en échec après
+  deux essais y compris une attente de 60 s). **S045-M01/M02/M03/M05** :
+  NOT_RUN. Détail dans `ist/chapitre-09-s045.json`.
+
+- **S046-M03 (Cem)** : **PASS_PARTIEL** — P01 (disponibilité Mitarbeiter,
+  cycle ✓→✚→✕, persistance confirmée, remise à zéro en fin de script) et
+  N01 (le hint de l'écran porte littéralement « Kein Ersatz für einen
+  Urlaubsantrag! ») confirmés sur `/ma/profil` (mono-personne, sans risque).
+  **P02-P04/N02/N03 et tout S047** (chaîne de remplacement Einsatzleitung) :
+  **NOT_RUN, délibérément reportés** — ils exigent tous une action sur
+  l'écran Wochenplan, jamais exploré par ce lot avant aujourd'hui et qui
+  liste très probablement tout le personnel réel (même famille de risque
+  que `/antr`/`/urlaubverw`, deux incidents constatés aujourd'hui). Mieux
+  vaut cadrer cet écran (lecture du JSX, data-anker, périmètre de capture)
+  au début d'une prochaine passe que le brusquer en fin de session. Détail
+  dans `ist/chapitre-09-s046-s047.json`.
+
+Chapitre 9 s'arrête ici pour cette passe : S042-S046.P01 mesurés,
+S046.P02-04/N02-03 et S047 explicitement laissés pour une prochaine passe
+(raison donnée, pas un oubli).
+
 ## Avant la reprise : le mur rencontré, et la préparation documentaire (archive, pour mémoire)
 
 Suivant le message de d2 (« MUR CONNU, essaie TA connexion UNE fois ; si le
@@ -267,10 +335,21 @@ conformément à §0 de `CONSIGNES-SIM5.md` (« la preuve d'écran vient avant �
 
 ## Prochaine action exacte
 
-1. Chapitre 9 (`LISTE-ORDONNEE-PAR-CHAPITRE.md`), en continuant l'ordre
+1. Chapitre 10 (`LISTE-ORDONNEE-PAR-CHAPITRE.md`), en continuant l'ordre
    (pas de chapitre 6 dans mon périmètre : il saute de 5 à 7, classé à part).
 2. Dettes laissées en chemin, à reprendre quand utile (aucune ne bloque la
    suite du fil principal) :
+   - Chapitre 9 : S042.P02/P04 par sujet (M03-M05) ; S043 sur M01/M04/M05 ;
+     S044 sur M02, et M01/M03 une fois le candidat de défaut Teamleiter
+     arbitré (voir ci-dessous) ; S045 sur M01/M02/M03/M05 ; S046.P02-P04/
+     N02/N03 et S047 en entier — exigent le Wochenplan, jamais exploré par
+     ce lot : cadrer l'écran (lecture du JSX, data-anker, périmètre de
+     capture — probable roster réel complet, même prudence que /antr et
+     /urlaubverw) avant tout geste, pas seulement avant toute capture.
+   - Candidat de défaut chapitre 9 (Teamleiter : formulaire actif, écriture
+     refusée en silence par le serveur — « Keine Berechtigung » capturée en
+     console, jamais montrée à l'écran) : à faire arbitrer par Wilfrid/la
+     coordination — pas à corriger de ma propre initiative.
    - Chapitre 8 : S037.P02/P03/P04 à rejouer par sujet (M02-M05, pas
      seulement Alice) ; S038-M01/M02/M03 (dépôt self-service frais) ; toute
      la chaîne S039→S040→S041 avec un sélecteur de ligne désambiguïsé par
