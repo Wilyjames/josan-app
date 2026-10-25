@@ -1,8 +1,8 @@
 {
-  "quand": "2026-10-25T08:34:19.220Z",
+  "quand": "2026-10-25T09:59:57.370Z",
   "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
   "semis": "AUCUN — arrete au temps ②",
-  "build_servi": "index-C6paDQ0l.js",
+  "build_servi": "index-BpVJWF4F.js",
   "A_table_qualifications": {
     "geste": "lecture seule — aucun clic d'ecriture",
     "par_salarie": [
@@ -11,8 +11,11 @@
         "nom": "Alice Muster",
         "selection": "ok",
         "kasten_present": true,
-        "nb_documents": 0,
-        "documents": [],
+        "nb_documents": 2,
+        "documents": [
+          "📄 Prüfungsschein 150 SA Sakra ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt: 21.09.26 ⏳ bis: 02.11.27 ⚠ NOCH NICHT KONTROLLIERT ✓ geprüft? unklar✕ ungültig📨 Dokument anfordern",
+          "📄 Prüfungsschein 150 SA Sakra ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt: 21.09.26 ⏳ bis: 02.11.27 ⚠ NOCH NICHT KONTROLLIERT ✓ geprüft? unklar✕ ungültig📨 Dokument anfordern 📝 EX"
+        ],
         "texte_kasten": "🗄️ UNTERLAGENKASTEN — JE MITARBEITER Alice Muster ▾ 🧩 Funktionen: keine ✎ bearbeiten ⛓️ Aufnahme starten 🛡 Pflichten und Deckung SPERRENDE PFLICHT OFFEN Umfang: 15 · nicht bewertet: 0 · sperrend: 15 Nachweis · Prüfungsschein NACHWEIS FEHLT Fehlt: die erlaubte vollständige Suche hat keinen zulässigen Nachweis gefunden. Keine Frist im Fachbereich hinterlegt. · Freigabe: verwaltung ＋ Nachweis hinz"
       },
       {
@@ -52,15 +55,15 @@
         "texte_kasten": "🗄️ UNTERLAGENKASTEN — JE MITARBEITER Elena Beispiel ▾ 🧩 Funktionen: keine ✎ bearbeiten ⛓️ Aufnahme starten 🛡 Pflichten und Deckung SPERRENDE PFLICHT OFFEN Umfang: 15 · nicht bewertet: 0 · sperrend: 15 Nachweis · Prüfungsschein NACHWEIS FEHLT Fehlt: die erlaubte vollständige Suche hat keinen zulässigen Nachweis gefunden. Keine Frist im Fachbereich hinterlegt. · Freigabe: verwaltung ＋ Nachweis hi"
       }
     ],
-    "total_documents": 0
+    "total_documents": 2
   },
-  "build_servi_einsatz": "index-C6paDQ0l.js",
+  "build_servi_einsatz": "index-BpVJWF4F.js",
   "B_m03_kw45": {
     "sujet": "M03 Cem Muster (site B, 150 SA)",
     "geste": "tentative reelle, arretee a la lecture du refus",
     "nb_cartes": 38,
     "cartes_texte": [
-      "[0] 08:00-16:30 7 ⟳ SA offen SI offen 🧰 FA Normal · 4 LN RE LO 0/0",
+      "[0] 08:00-16:30 7 ⟳ SI offen SA offen 🧰 FA Normal · 4 LN RE LO 0/0",
       "[1] 08:00-16:30 8 ⟳ SA offen SI offen LN RE LO 0/0",
       "[2] 08:00-16:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0",
       "[3] 08:00-16:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0",
@@ -102,5 +105,5 @@
     "carte_cible": null,
     "resultat": "SANS MESURE — aucune carte du chantier B retrouvee a KW45"
   },
-  "preuves": "/tmp/claude-0/-home-user-josan-app/b4bc05ce-f540-56df-bad2-393ef6b9b9a6/scratchpad/wt-kw45/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/remesure-25-10-kw45"
+  "preuves": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/remesure-25-10-kw45"
 }
