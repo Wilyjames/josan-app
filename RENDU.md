@@ -7,7 +7,12 @@
 > pourquoi** : il n'y reste ni liste non bornée ni bloc hors standard — voir
 > § ⑤③.
 
-**Tête de départ** : `f896dd406703e3b120dcfcdba872539d4e121cd0` (`origin/fonte-train12`, train 12).
+**Tête de départ** : `f896dd406703e3b120dcfcdba872539d4e121cd0` (`origin/fonte-train12`, train 12),
+puis **`5dacd70bd` fondu dedans** (le HOTFIX Einsatztabelle posé après le train 12,
+celui que le staging sert désormais — d2, 25.10). Il ne touche que
+`src/legacy/App.jsx` (14 remplacements 1:1, aucune ligne ajoutée ni retirée) et
+**aucun des fichiers de ce lot** : fusion sans conflit, et les mesures ci-dessous
+**re-jouées sur cette tête** rendent les mêmes chiffres, au pixel.
 **Branche** : `d2-listes-defilement`.
 **Mesure** : navigateur interne (Chromium/Playwright), staging
 `https://josan-app-staging.josan-cockpit.workers.dev` (il sert le train 12),
