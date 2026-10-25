@@ -1777,3 +1777,77 @@ la symétrie de la rigueur veut qu'on corrige aussi les aveux excessifs.
 
 **Preuves** : `RELEVE-BLOC22-TEMOIN.json`, `RELEVE-BLOC23-DOUBLONS.json`
 (y compris le premier essai sorti en INCOMPLET).
+
+---
+
+## ㉙ LA CONCLUSION TIENT, LE RAISONNEMENT NON — ET C'EST MON RELEVÉ QUI MANQUAIT
+
+S2 confirme ma rétractation et la renforce : « ce n'est pas au plus 2 de tes
+27, c'est zéro », au motif que son **premier contact avec staging** est
+**12:27:45 Z**, soit « 100 secondes après ta seconde lecture ».
+
+**Sa conclusion est juste. Son calcul ne l'est pas, et c'est ma faute.**
+
+### Ce que je lui avais donné sans le dire
+
+Les heures que je lui ai transmises — 12:20:25 Z et 12:26:05 Z — sont les
+`erzeugtAm` de mes relevés, c'est-à-dire **l'instant où le script démarre**.
+Ce ne sont **pas** les instants où j'ai lu `W43`. Entre les deux il y a la
+connexion, l'arrivée de l'écran, le dépliage de l'archive, le choix du
+domaine, un mois et une semaine — plus de deux minutes.
+
+**Je lui ai tendu une heure de départ de script en la laissant passer pour
+une heure de lecture, et elle a bâti un calcul dessus.** C'est exactement la
+faute que je venais de corriger au §㉗ — coller un horodatage au mauvais
+événement — refaite dans l'autre sens, et par moi.
+
+### Ce que les bornes disent vraiment
+
+| | |
+|---|---|
+| bloc 13 démarre | **12:26:05.8 Z** |
+| borne **basse** de ma lecture `W43` | **12:28:07 Z** (connexion 17,9 s + 4 s + pose 60,6 s + archive + domaine + mois + W42) |
+| bloc 13 **terminé avant** | **12:31:49.3 Z** (démarrage du bloc 14) |
+| S2, premier contact staging | **12:27:45 Z** |
+| S2, première **écriture** | **12:52:18 Z** |
+
+Deux choses en sortent :
+
+1. **Le « 100 secondes après » est faux dans l'autre sens** : sa
+   reconnaissance de 12:27:45 Z **précède** ma lecture de `W43` et
+   **chevauche** mon bloc 13. Elle n'était pas après moi, elle était pendant.
+2. **La conclusion tient quand même, et pour une raison plus solide** : sa
+   première **écriture** est de 12:52:18 Z, soit **plus de vingt minutes
+   après la fin entière du bloc 13**. Quoi qu'ait lu mon instrument entre
+   12:28 et 12:31, aucune écriture de S2 n'existait encore.
+   **Zéro des 27, établi sans avoir besoin de l'instant exact.**
+
+Et sa reconnaissance était en lecture seule, donc son chevauchement avec mon
+bloc 13 n'écrit rien — il n'affecte pas le compte, seulement son récit.
+
+### Le trou d'instrument, nommé et bouché
+
+**Mes relevés ne datent que le départ du bloc.** Chaque fenêtre porte une
+durée écoulée jusqu'à convergence, jamais son instant absolu. C'est pourquoi
+ni S2 ni moi ne pouvions recouper proprement : nous avions deux récits et une
+seule horloge lisible.
+
+> **Un relevé qui ne date que son début ne se recoupe avec rien.** Ajouté à
+> `qm-bloc-garde.mjs` avec le motif complet : toute lecture inscrite dans un
+> relevé porte désormais son propre instant. Les relevés déjà poussés ne sont
+> pas réécrits — leurs bornes se recalculent comme ci-dessus, et c'est
+> précisément ce que ce § montre comment faire.
+
+### Ce qui reste vrai, et qui n'a pas bougé de tout l'échange
+
+**Le `W43 : 0 → 27` reste inexpliqué.** Ni S2 ni personne ne l'a revendiqué.
+La croissance du journal, elle, tient sur mes seuls relevés — « im Archiv »
+**+2 825 en 95 minutes** — et l'intervalle de la lecture tombe dedans. Et
+depuis le §㉘, ce 27 se lit en plus comme un **majorant** : la vue dédouble
+les entrées du jour.
+
+> **Trois corrections d'horodatage en trois échanges**, dans les deux sens.
+> Aucune n'a changé un verdict d'app ; toutes ont changé qui avait le droit
+> de dire quoi. Une mesure sans son instant n'est pas une mesure, c'est une
+> anecdote — et deux lignes qui se recoupent le découvrent plus vite qu'une
+> ligne seule.

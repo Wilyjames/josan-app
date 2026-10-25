@@ -56,3 +56,18 @@ export function garde(m) {
         : `bloc homogène sur ${vier[0]}`,
   };
 }
+
+/** L'INSTANT D'UNE LECTURE, ET POURQUOI IL MANQUAIT.
+ *
+ *  Le 25.10, deux lignes ont tenté de recouper leurs mesures pour savoir
+ *  qui avait écrit quoi, et aucune des deux n'avait de quoi le faire :
+ *  mes relevés ne portaient que l'instant de DÉPART DU BLOC (`erzeugtAm`)
+ *  et, par fenêtre, une durée écoulée jusqu'à convergence. L'instant
+ *  absolu de chaque lecture n'était nulle part. J'ai donc donné à l'autre
+ *  ligne une heure de départ de script en la laissant passer pour une
+ *  heure de lecture, et elle a bâti un calcul dessus.
+ *
+ *  Un relevé qui ne date que son début ne se recoupe avec rien. Toute
+ *  lecture inscrite dans un relevé porte désormais son propre instant.
+ */
+export function stempel() { return new Date().toISOString(); }
