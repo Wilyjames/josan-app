@@ -1,16 +1,52 @@
 {
   "etape": "S068",
-  "quand": "2026-10-25T11:54:42.731Z",
+  "quand": "2026-10-25T11:58:39.227Z",
   "build_servi_debut": "index-BpVJWF4F.js",
-  "build_servi_fin": null,
-  "assertions": {},
+  "build_servi_fin": "index-BpVJWF4F.js",
+  "assertions": {
+    "ligne_relue": "T15 SIM5 — Artikel d'exercice\tSonstiges\tT15-EXERCICE\nNicht angegeben\n▾\nZÄHLT ALS DAUERHAFT\n\t20 Stück\t–\t–\t20\t2\t12,50 €\tLager T15\t✎ 🗑",
+    "P01": {
+      "nom": true,
+      "einheit": true,
+      "bestand": true,
+      "preis": true
+    },
+    "P04_bestand_lu_avant_sortie": true,
+    "carte_qr_texte": null,
+    "P02_einzel_qr": {
+      "mention_einzel_qr": false,
+      "mention_etiketten": false
+    }
+  },
   "journal": [
     {
       "article_deja_present": false
+    },
+    {
+      "champs_texte_formulaire": 4
+    },
+    {
+      "champs_nombre_formulaire": 4
+    },
+    {
+      "toast_apres_speichern": "✓ Artikel gespeichert"
+    },
+    {
+      "ligne_relue": "T15 SIM5 — Artikel d'exercice\tSonstiges\tT15-EXERCICE\nNicht angegeben\n▾\nZÄHLT ALS DAUERHAFT\n\t20 Stück\t–\t–\t20\t2\t12,50 €\tLager T15\t✎ 🗑"
+    },
+    {
+      "carte_qr_trouvee": false
+    },
+    {
+      "code_court_releve": null
+    },
+    {
+      "P02_einzel_qr": {
+        "mention_einzel_qr": false,
+        "mention_etiketten": false
+      }
     }
   ],
   "refus": [],
-  "erreur_bureau": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-anker=\"mat.inventar\"] .fgrid').first().locator('input.inp:not([type=\"number\"])').first()\u001b[22m\n",
-  "artikel_id_releve": null,
-  "artikelId": null
+  "codeCourt": null
 }

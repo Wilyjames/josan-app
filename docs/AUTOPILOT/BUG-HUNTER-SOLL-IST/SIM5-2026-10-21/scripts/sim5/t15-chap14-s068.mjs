@@ -126,6 +126,15 @@ try {
   // ---------- le CODE COURT de l'article, affiché sous son QR ----------
   await page.locator('button:has-text("QR-Verfolgung")').click();
   await page.waitForTimeout(2000);
+  // La grille des QR vit sous un ONGLET INTERNE de QR-Verfolgung
+  // (MaterialVerfolgung.jsx:811, TABS → « 📦 Artikel »), pas sous celui
+  // par défaut (« 📊 Übersicht »). Puis on RESTREINT par la recherche :
+  // la grille porte tout l'inventaire réel, et on ne veut que le nôtre.
+  await page.locator('button:has-text("Artikel")').filter({ hasNotText: "+" }).last().click();
+  await page.waitForTimeout(1200);
+  const recherche = page.locator('input.search').first();
+  if (await recherche.count()) { await recherche.fill(NOM); await page.waitForTimeout(1200); }
+  dire("nb_cartes_apres_recherche", await page.locator('.kf-item.mat-qr-karte').count());
   const carteQr = page.locator('.kf-item.mat-qr-karte').filter({ hasText: NOM }).first();
   const carteVue = await carteQr.waitFor({ state: "visible", timeout: 20000 }).then(() => true).catch(() => false);
   dire("carte_qr_trouvee", carteVue);
