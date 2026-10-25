@@ -150,28 +150,325 @@ hors dépôt (il est dans `.gitignore`) et ne porte que les deux **noms d'hôte*
 Supabase, déjà publics dans `docs/STAGING.md` — aucune clé, aucun mot de passe,
 nulle part.
 
-## Une piste que je NOMME et que je ne déclare PAS
+## La piste O3 : demandée, jouée à l'écran, et **elle ne tient pas**
 
-S2 a relevé une chose qui mérite d'être écrite : « `150 SA` est bien passé à +2 €
-depuis la dernière mesure — la moitié du correctif a tenu, l'autre non ». La
-moitié d'une correction est la signature exacte du défaut déjà porté par la
-campagne sous `ABW-PLAN-CHAMPS-PERDUS-01` (consignes, 22.10 12 h 40, ligne O3) :
-`setZusatz` construit son écriture sur le `sd` du DERNIER RENDU
-(`src/legacy/App.jsx:14047`), `setStammdaten` dépose un INSTANTANÉ ENTIER
-(`src/legacy/App.jsx:2445-2448`), et `letzteSchreibfolge#plane` remplace ce qui
-attend par la valeur la plus récente (`src/lib/letzteSchreibfolge.js:55-57`) : deux
-saisies rapprochées issues du même rendu périmé se marchent dessus, et la seconde
-efface la première en silence. C'est pour cela que j'ai saisi **un champ par
-chargement de page, avec un rechargement entre chaque** — et mes trois écritures
-ont toutes tenu.
+**Ordre de Wilfrid, 24.10 : « prouve la piste O3, les deux saisies
+rapprochées ».** Mon RENDU la nommait sans la déclarer, faute de l'avoir
+reproduite. Je l'ai jouée. Elle **ne se reproduit pas**, et l'instrument dit
+pourquoi — ce qui vaut mieux qu'un échec muet.
 
-**Je ne le déclare pas pour le train, et je dis pourquoi** : je ne l'ai pas
-reproduit. Le faire demanderait deux écritures de plus sur le staging, pour un
-défaut qui n'est pas celui de mes deux écarts et qui a déjà sa ligne de correction
-ouverte ailleurs. Les consignes §0 écartent les suspicions que personne n'a vues ;
-celle-ci est une **piste pour O3**, avec son `path:line`, pas un constat de ma
-ligne. Si la coordination la veut prouvée, elle est à deux saisies — et je m'en
-charge sur demande.
+**Ce que je soupçonnais**, lu au code : `setZusatz`
+(`src/legacy/App.jsx:14047`) construit son écriture sur le `sd` du DERNIER
+RENDU ; `setStammdaten` (`src/legacy/App.jsx:2445-2448`) dépose un INSTANTANÉ
+ENTIER ; `letzteSchreibfolge#plane` (`src/lib/letzteSchreibfolge.js:55-57`) fait
+`wartend = wert` — ce qui attendait est REMPLACÉ, pas fusionné. Donc deux
+`onChange` à rendu partagé devaient produire un second instantané amputé de la
+première saisie.
+
+**L'essai** (`04-preuve-course-o3.json`) : les deux colonnes mêmes où S2 a vu le
+demi-correctif (`100 SI` et `150 SA`), sous `p-rolle-lohn`, en **échelle
+d'écarts** — parce que ce qu'O3 a besoin de savoir n'est pas « ça perd » mais
+« ça perd en dessous de tant de millisecondes ». Cinq rungs, chacun parti d'un
+état relu et posant un couple de valeurs INÉDIT, chacun relu par rechargement.
+
+| Rung | Écart réel | Saisi | Relu après rechargement | Perte |
+|---|---|---|---|---|
+| même tâche JS | 720 ms (le dispatch lui-même) | A=4 B=11 | A=4 B=11 | **aucune** |
+| deux tâches, 0 ms | 292 ms | A=5 B=12 | A=5 B=12 | **aucune** |
+| 60 ms | 333 ms | A=6 B=13 | A=6 B=13 | **aucune** |
+| 250 ms | 439 ms | A=7 B=14 | A=7 B=14 | **aucune** |
+| 1000 ms | 1195 ms | A=8 B=16 | A=8 B=16 | **aucune** |
+
+**Et voici la preuve au FIL, celle qui tranche.** À chaque rung, exactement
+**deux** `PATCH /rest/v1/app_state` portant la paie, et j'ai lu dans chaque
+corps le seul champ `funktionsZusaetze`. Au rung le plus dur — les deux
+événements `input` dispatchés *synchroniquement, dans la même tâche JS* :
+
+- écriture n°1 (à 3043 ms) : `{ "100": 4, "150": 2 }` — porte la saisie A, et
+  `150` encore à sa valeur d'AVANT ;
+- écriture n°2 (à 3805 ms) : `{ "100": 4, "150": 11 }` — **porte les deux**.
+
+Le second instantané n'était donc PAS amputé : le second `onChange` voyait déjà
+la première saisie. **Ma prémisse était fausse.** React 18 traite `input` comme
+un événement *discret* et vide sa file de rendu **synchroniquement avant que
+`dispatchEvent` ne rende la main** : il n'existe pas de fenêtre où deux
+`onChange` partagent un `sd` périmé sur ce chemin. Les 720 ms passées dans un
+seul `evaluate` pour deux `dispatchEvent` sont le prix de ces deux rendus
+synchrones de la grande table — c'est la mesure même du verrou.
+
+**Je retire donc ma piste, et je dis ce qu'elle coûte.** C'était une suspicion
+née d'une lecture de code, exactement ce que l'ordre du jour §0 écarte ; l'écran
+l'a cassée en six minutes. Deux réserves, que je ne masque pas :
+
+1. **Ce verdict ne vaut que pour ce chemin.** `ABW-PLAN-CHAMPS-PERDUS-01` (O3)
+   porte sur le **Wochenplan**, dont les champs sont des `GeduldigesFeld` qui
+   commitent par `onCommit` **différé**, par `updateWeek` et
+   `saveWeekDebounced` — un tout autre mécanisme, où l'argument du rendu
+   synchrone ne protège RIEN. Je n'ai pas blanchi O3 : j'ai éliminé UNE
+   hypothèse sur le chemin Lohn, la mienne.
+2. **Je n'ai pas joué la variante Elena** (deux champs du même `loehne`, l'un
+   par `setLohnSatz`, l'autre par `setMaZusatz`). Le mécanisme étant maintenant
+   compris, l'issue serait la même, et l'essai coûterait deux écritures de plus
+   sur de la donnée d'exercice que je viens de remettre d'aplomb. Non joué, et
+   dit.
+
+**L'hypothèse qui SURVIT, et elle est meilleure que la mienne.** Il existe bien,
+dans ce même fichier, un chemin où une saisie se perd en silence — mais il n'a
+rien d'une course entre deux doigts : `letzteSchreibfolge` (`:28-32` et son
+`catch`) fait `wartend = LEER` **et abandonne tout instantané en attente** dès
+qu'une écriture est refusée ou échoue, et `storage.js#sSet` refuse justement
+toute écriture d'une clé après collision tant que rien n'a été relu
+(`nachKollision`). Il faut pour cela un **écrivain concurrent réel** sur
+`app:stammdaten` — et c'est précisément ce qu'il y avait les 22-23.10, quand le
+train Lohn tenait `p-rolle-lohn` pendant que S1-planung écrivait les Stammdaten.
+« La moitié d'un correctif » s'explique alors sans aucune course : la seconde
+saisie est partie, la première a été jetée avec la file.
+
+**Je ne la déclare pas non plus, et cette fois la raison est nette** : la
+prouver demande DEUX sessions écrivant la même clé en même temps, donc un second
+compte — et je n'ouvre jamais le compte d'une autre ligne. C'est à la
+coordination de l'armer si elle la veut, à deux comptes et un chronomètre. Ce
+que je livre, c'est le `path:line` et le scénario, pas un constat.
+
+## Le staging a basculé pendant ma passe — à porter au journal des bascules
+
+Le matin (contre-épreuve, geste, re-mesure) : **`index-Cj1OXjO1.js`**, le build
+de S2. La preuve de la course, quelques heures plus tard :
+**`index-Biw7pYda.js`**. Lu sur la page aux deux moments, jamais supposé.
+
+Deux conséquences, et une demande :
+
+- **Mes deux corrections tiennent sur les DEUX builds.** La re-mesure finale de
+  `04-preuve-course-o3.json`, jouée sur `index-Biw7pYda.js`, rend les cinq
+  sujets PASS : `19 €/h`, `18 €/h`, et Elena
+  `23 €/h · 20 € geerbt + 3 € eigen`. Une correction de donnée survit à une
+  bascule de code — c'était attendu, c'est maintenant vérifié.
+- **Le verdict de la course ne vaut que pour `index-Biw7pYda.js`**, et c'est
+  écrit en tête du fichier de preuve (`avertissement_bascule`).
+- **Le journal des bascules a deux entrées de retard.** Le tableau de
+  `CONSIGNES-SIM5.md` s'arrête au 21.10 sur `index-CpZ1VDes.js` (`ac3d9d4ba`) ;
+  `index-Cj1OXjO1.js` n'existe que dans les RENDUs de mesure qui l'ont lu sur la
+  page (S2, puis moi), sans heure ni commit ; `index-Biw7pYda.js` **n'est nommé
+  nulle part dans le RUN** que par mes propres fichiers. Aucune ligne ne peut
+  donc aujourd'hui dater le code qu'elle mesure, ni dire si une mesure est à
+  cheval sur deux. C'est à la coordination, pas à moi : je signale, avec les
+  deux empreintes et l'heure où je les ai lues (matin / après-midi du 24.10).
+
+## Deux fautes de mon propre instrument, corrigées et dites
+
+La première passe de `preuve-course-o3.mjs` a rendu « aucune perte » pour de
+mauvaises raisons ; je l'ai vu en relisant ma propre sortie, et je l'écris parce
+que ça dit comment lire l'ancien fichier :
+
+1. **L'essai « même tâche » rejouait les valeurs que l'essai précédent venait de
+   poser** (7 et 9 dans des cases qui portaient déjà 7 et 9). Saisir une valeur
+   inchangée ne déclenche rien, donc ne prouve rien : c'était un essai **vide**
+   qui se lisait comme un essai réussi. Le script porte désormais une garde qui
+   REFUSE un rung dont la valeur à saisir est déjà en place, et chaque rung a
+   son couple inédit.
+2. **L'observatoire des écritures n'attrapait rien** (`ecritures: []`) alors que
+   les saisies tenaient : `postData()` seul ne suffisait pas. Il journalise
+   maintenant tout corps de requête (avec le repli `postDataBuffer()`) et
+   COMPTE ce qu'il a vu — 36 à 59 corps par rung, dont 2 écritures de paie. Un
+   observatoire muet qui se croit vide, c'est le « blanc qui se lit plus tard
+   comme un vert » des consignes §0, appliqué à l'instrument lui-même.
+
+Détail de lecture : au dernier rung, les écritures n°3 (à 27 s) et n°4 (à 49 s)
+portent `{100:1}` puis `{100:1,150:2}` — ce sont mes **deux écritures de remise
+en état**, l'observatoire n'ayant pas été remis à zéro après la sortie de
+boucle. Elles ne font pas partie du rung ; elles sont la trace que la donnée est
+bien rentrée au SOLL.
+
+## Remise en état de la donnée d'exercice
+
+Les essais écrivent exprès des valeurs fausses. À la fin, les deux colonnes sont
+remises au SOLL **par la méthode qui tient** (un champ par chargement de page,
+rechargement entre chaque), vérifiées, puis les cinq sujets re-mesurés :
+`remise_ok: true`, `catalogue_final` 100 SI = 1 et 150 SA = 2 en PASS,
+`sujets_final` les cinq en PASS,
+`etat_de_la_donnee_a_la_fin: "RENDUE AU SOLL"`. Le script était écrit pour
+**crier** en tête de son résultat si la remise avait échoué, plutôt que de s'en
+aller : elle n'a pas échoué.
+
+## Grand scénario n°15 « Lohn complet » — mesuré le 25.10, build `index-BmqQyz9R.js`
+
+**Ordre de d2, 25.10 à 00 h 28, sur ordre de Wilfrid** : le « Wortlaut 18 »
+n'existe pas (je l'ai re-vérifié par un autre chemin, voir plus bas) ; la règle
+est le **Grand scénario n°15**, `docs/ANFORDERUNGEN-WORTLAUT.md:3178`, item 20 de
+la dictée du 09.08.2026. Il demande de créer, pour **un même Mitarbeiter**, huit
+situations, puis : « Contrôler une par une les lignes. Puis vérifier le total.
+Pas seulement le résultat final. »
+
+**Le staging sert un troisième build en 24 h** : `index-Cj1OXjO1.js` (matin du
+24) → `index-Biw7pYda.js` (après-midi) → **`index-BmqQyz9R.js`** (cette mesure),
+lu sur la page à chaque passe. d2 annonce la tête `5dacd70bd` (train 12 +
+hotfix) ; aucun document du RUN ne nomme encore ces trois empreintes.
+
+### Le SOLL des huit lignes, chacun avec sa source
+
+| # | Ligne du scénario | SOLL | Source |
+|---|---|---|---|
+| ① | confirmée + réalisée | compte ; Grundlohn + Zusatz ; **avec** Zuschläge | `statusWirkung` branche finale, `src/lib/lohn.js:98` |
+| ② | non confirmée | **ne compte pas** (tant que « nur bestätigt » est posé) | `logic.js:64` + porte `zaehltMit`, `logic.js:186-190` ; **Wortlaut du 18.07.2026** : « s'il ne confirme pas, il reste au rouge » |
+| ③ | confirmée **non** réalisée | **aucune règle trouvée** — voir le blanc ci-dessous | — |
+| ④ | Ausfallschicht bezahlt | compte, payée ; **sans** Zuschläge sauf réglage contraire | `lohn.js:96` + `zuschlagPflicht`, `lohn.js:141` |
+| ⑤ | Ausfallschicht unbezahlt | **rien** (les deux graphies) | `lohn.js:94-95` |
+| ⑥ | Bürostunden | Grundlohn **nu**, jamais Zusatz ni Zuschlag | `ZEIT_KATEGORIEN` id `buero`, `src/lib/funktionen.js:197-198` |
+| ⑦ | Nachtstunden | un Zuschlag % sur la plage de nuit | ZUSCHLAG-SÄTZE, relevé à l'écran |
+| ⑧ | Urlaub | Grundlohn **nu**, au taux en vigueur **à sa date** | `kategorienLohn` + `grundlohnAm(sd,maId,k.datum)`, `lohn.js:1104-1113` |
+
+### Ce que j'ai mesuré de CONFORME, et qui n'est pas rien
+
+Les huit **instances** manquent (voir le blanc), mais le module, lui, se mesure —
+et sur ce build il dit juste :
+
+- **Les sept onglets du Lohn sont accessibles** sous `p-rolle-lohn`, sans
+  rabattement et **sans verrou de lecture seule** : Lohn-Monat ·
+  Mitarbeiter-Verlauf · Nachweis · Büro · Abzüge · Klärung · Konditionen. C'est
+  la vérification DEP du profil sur le nouveau build, au passage.
+- **Les deux interrupteurs qui DÉCIDENT du SOLL de ② et ④, lus à l'écran** (et
+  non supposés) : `nurBestaetigt = **true**` → ② ne doit pas compter, conforme ;
+  `ausfallBezahltZuschlaege = **false**` → ④ = Grundlohn **sans** Zuschläge,
+  conforme. Avec eux : `rundung` = « keine », `Ziel-Wochenstunden` = 40.
+- **Le SOLL de ⑦ existe et il est posé** : `Nachtzuschlag`, **25 %**, **actif**,
+  type « Nacht (Zeitfenster) », **22:00 → 06:00**. À côté : Sonntag 50 % actif,
+  Feiertag 125 % actif, Samstag 20 % **inactif**.
+- **L'écran énonce lui-même les règles, et elles sont mot pour mot celles du
+  code** : « *Storniert & Ausfall (unbezahlt/offen) zählen nicht · Ausfall
+  (bezahlt) = Grundlohn ohne Zuschläge. Es zählen nur bestätigte Stunden (grün).
+  Bezahlte Abwesenheiten (Urlaub, Krank, UP, Feiertag) zählen…* ». Pour ②, ④, ⑤
+  et ⑧, la règle **déclarée** est donc conforme. Ce qui reste à prouver, c'est
+  qu'elle est **appliquée** — et cela demande les instances.
+- **La surface de ⑥ existe** : l'onglet Büro porte sa table de saisie
+  (Datum · Mitarbeiter · Std. · Notiz · Erfasst von · Validiert) et sa table de
+  synthèse (Baustelle h/€ · Büro h/€ · Büro-Soll).
+- **Les fiches de mes cinq sujets existent** pour le Lohn : l'onglet
+  Mitarbeiter-Verlauf les nomme tous les cinq.
+
+### Le blanc central, MESURÉ et non deviné
+
+**Aucune des huit lignes n'a d'instance**, parce que mes cinq sujets n'ont
+**aucune ligne de Lohn du tout**. Je n'en reste pas à ce constat : les consignes
+§0 exigent la cause exacte, et deux causes très différentes étaient possibles —
+soit les Schichten existent dans une semaine qu'octobre ne voit pas (blanc de
+**date**, qui se ferme seul), soit elles n'existent nulle part (blanc de **S028**,
+en amont et chez une autre ligne). J'ai tranché à l'écran, avec mon seul compte :
+
+- la **recherche nominative de l'écran** (« Mitarbeiter suchen … », qui vaut dans
+  tous les domaines du Lohn) rend **0 ligne pour chacun des cinq noms**, quand la
+  table non filtrée en porte **16**. L'absence n'est donc pas un défaut de mon
+  balayage : elle est réelle ;
+- **KW45 (02-06.11, la semaine de l'exercice)** : « **Keine Schichten in dieser
+  Woche** », « WER HAT NICHT BESTÄTIGT (0) ». La semaine est vide **pour tout le
+  monde**, pas seulement pour mes sujets ;
+- **KW44** : 37 non-confirmées existent, **aucune** à mes sujets ;
+- **KW43** : « BEENDETE SCHICHTEN (27) », **aucune** à eux ;
+- **`/monat`** : « MITARBEITER (0) — STUNDEN & VERDIENST », « Keine Daten ».
+
+**Donc la cause est en amont, et ce n'est pas le Lohn** :
+`BLANC-KORREKTUR-LOHN-S15-AUCUNE-SCHICHT-01`. Elle appartient à S028
+(l'affectation du personnel sur Musterstadt A/B/C) —
+`p-rolle-einsatzleiter` / `p-rolle-master` — et, pour la ligne ⑧ (Urlaub), à
+`p-rolle-verwaltung`. Jamais à moi : je n'ouvre pas le compte d'une autre ligne.
+S2 avait nommé le même blocage le 24.10 depuis `p-rolle-lnb` sur `/ln/kw45-2026`
+(« ⚠ Niemand ist für diese Baustelle eingeplant ») ; je le confirme ici depuis
+**deux surfaces indépendantes de plus**, le Lohn et la Durchführung.
+
+**Ce que la cause n'est PAS**, et je l'ai vérifié plutôt que de l'exclure par
+confort : pas un droit manquant (les sept onglets s'ouvrent, aucun verrou), pas
+une fiche absente (le Verlauf nomme les cinq), pas un défaut du module.
+
+### Un écart CANDIDAT, avec sa réserve écrite
+
+`ABW-LOHN-MONAT-ZWEI-SCHIRME-OKTOBER-01` — **deux écrans du même profil, le même
+mois, deux vérités** : l'onglet « Lohn-Monat » de `/lohnauto` affiche **16 lignes
+de Mitarbeiter** pour Oktober 2026, pendant que `/monat` affiche « **MITARBEITER
+(0)** — STUNDEN & VERDIENST / Keine Daten » pour ce même mois, et que
+`/durchfuehrung/kw43-2026` compte 27 Schichten terminées dedans. C'est la famille
+que la maison connaît (« zwei Bildschirme, zwei Wahrheiten », n°224).
+
+**Mais je ne le compte pas, et je dis pourquoi.** Le document d'origine autorise
+explicitement l'autre lecture — `paket/03-FIXTURE-5-MA.json#payment_parameters.
+scope_rule` : « comparer ce périmètre uniquement avec une vue configurée/filtrée
+équivalente ; **sinon documenter un écart de périmètre, pas un bug** ». `/monat`
+peut être borné à une Baustelle, à une sélection ou aux heures confirmées ; je
+n'ai pas lu son filtre. Il reste donc **candidat prouvé une fois**, en attente de
+la contre-épreuve que la règle §8 exige. C'est écrit dans `ECARTS.jsonl`, pas
+dans un total.
+
+### Le trou de la ligne ③, nommé sans être déclaré
+
+`statusWirkung` (`src/lib/lohn.js:89-98`) a une branche pour `storniert`, trois
+pour les formes d'Ausfall, et une branche finale qui paie **tout le reste**. Il
+n'y a **aucune branche « confirmée mais non réalisée »**, et le hint de l'écran,
+qui énumère pourtant les cas, n'en dit rien non plus. Par la branche finale, une
+telle Schicht serait donc payée **plein, Zuschläge compris**. Est-ce juste
+(l'homme s'est présenté) ou faux (rien n'a été réalisé) ? Le scénario l'énumère
+comme un cas **distinct** des sept autres, donc il attend un comportement
+distinct — et personne ne l'a écrit.
+
+**Je ne déclare aucun défaut** : je n'ai ni instance ni règle, et une suspicion
+tirée d'une lecture de code ne compte dans aucun total (§0). C'est une
+**décision à prendre**, pas une mesure à faire :
+`BLANC-KORREKTUR-LOHN-S15-LIGNE-3-SANS-REGLE-01`. C'est, à mon avis, le point le
+plus intéressant que ce scénario fasse apparaître.
+
+### Trois fautes de mon instrument, et ce qu'elles ont failli coûter
+
+Je les écris parce que chacune aurait produit un **faux écart**, et qu'un faux
+écart coûte plus cher à cette campagne qu'une passe perdue :
+
+1. **Passe 05** : mesuré `/lohnmonat` — l'écran legacy « LOHN-GRUNDLAGE … ALLE
+   MITARBEITER », sans détail — au lieu de `/lohnauto`. J'allais rapporter « mes
+   cinq sujets sont absents du Lohn-Monat » depuis le mauvais écran.
+2. **Passe 06** : cherché la barre d'onglets en `div.seg` alors qu'elle porte
+   **`div.seg2`** (`LohnBereich.jsx:2651`). Zéro bouton trouvé → j'ai failli
+   écrire « les onglets Büro et Konditionen sont absents pour le profil Lohn »,
+   alors qu'ils sont là, et que c'est mon sélecteur qui était faux.
+3. **Passe 08** : compté les `tbody tr` sur des écrans qui dessinent des
+   **cartes** → des « 0 » qui ne voulaient rien dire. Corrigé en passe 09 par une
+   lecture du texte autour de chaque nom, quelle que soit la forme du gabarit.
+
+Et une capture à nettoyer : la passe 06 avait ramassé trois bandeaux de
+Freigabe/Klärung **nommant des Mitarbeiter qui ne sont pas mes cinq sujets**.
+Retirés du fichier de preuve, leur contenu résumé sans nom — le masquage des
+tiers vaut aussi quand c'est moi qui me trompe.
+
+### « Wortlaut 18 » — re-vérifié par un autre chemin, et il n'existe pas
+
+Contrôle d'autorité : **aucune « Clause 18 »** dans
+`docs/ANFORDERUNGEN-WORTLAUT.md`, et les citations numérotées `Wortlaut N` de ce
+fichier **commencent à 160** — la numérotation ne descend jamais vers 18. Les
+515+ occurrences de « Wortlaut 18 » que rend un grep naïf sont : des
+**`Wortlaut 18.07`** (une **date**, le 18 juillet 2026 — confirmation des
+Schichten, notifications, Lager source unique du stock), des **clauses 180-189**,
+et **un seul** « Wortlaut 18 » nu, dans
+`docs/AUTOPILOT/PHASE-P/RAPPORT-P5-30-09.md:119` (« dette du Wortlaut 18 → 9 »,
+où 18 est un **compte**). S'y ajoute `DEF:VT2609#18`, un numéro de **défaut**.
+
+L'explication qui colle au « #18 » : dans la dictée du 09.08.2026, le Lohn est
+l'**item 20** ; son **item 18** est **Grand scénario n°13 — « Statistik réel »**
+(`:3119`). Qui a dit « #18 » en pensant à cette liste désignait la Statistik.
+Hypothèse, pas preuve : je n'ai pas la trace du premier qui a écrit ce numéro.
+
+**Le gain pour ici** : la dictée du 18.07 porte *« s'il ne confirme pas, il reste
+au rouge »* — ce n'est pas la règle Lohn, mais c'est le **SOLL de la ligne ②**, et
+elle correspond exactement au `nurBestaetigt = true` que j'ai lu à l'écran.
+
+### Ce qu'il faut pour aller plus loin, et par qui
+
+1. **S028 posée** (einsatzleiter/master) — sans elle, pas une seule des huit
+   lignes n'a d'instance, sur aucune semaine.
+2. **Les huit situations semées sur UN MÊME Mitarbeiter**, comme le scénario
+   l'exige mot pour mot : six par la planification et la Durchführung, l'Urlaub
+   par la Verwaltung, les Bürostunden par qui les saisit et les valide.
+3. **La décision de Wilfrid sur la ligne ③**.
+
+Dès que (1) et (2) sont là, je rejoue : les lignes une par une, puis le total
+contre la somme des lignes — « pas seulement le résultat final ». Rien de tout
+cela ne demande d'écrire dans le code ; et si un correctif de code devenait
+nécessaire, il partirait sur une branche séparée avec son banc rouge d'abord,
+comme d2 le prescrit.
 
 ## Fichiers
 
@@ -181,10 +478,23 @@ charge sur demande.
   toasts, attente, **valeur relue après rechargement**, verdict par pas.
 - `03-re-mesure.json` — re-mesure finale, avant/après lu dans `01-…` et non
   recopié à la main, verdict global.
-- `VERDICTS.jsonl` — une ligne par écart, lisible par machine.
+- `04-preuve-course-o3.json` — la preuve demandée de la piste O3 : l'échelle
+  d'écarts, les corps de requête (champ `funktionsZusaetze` seul), la remise en
+  état et la re-mesure finale sur le nouveau build. `preuve-course-o3.mjs`.
+- `05-…` → `09-scenario15-kw45.json` — les cinq passes du Grand scénario n°15 :
+  les quatre écrans Lohn, les sept onglets, les Konditionen et les
+  Zuschlag-Sätze, la recherche nominative, puis KW43/44/45. Avec
+  `mesure-scenario15.mjs`, `-b`, `-c`, `-d`, `-e`.
+- `ECARTS.jsonl` — l'écart candidat du scénario n°15, avec sa réserve.
+  `BLANCS.jsonl` — les trois blancs nommés avec leur cause et leur propriétaire.
+- `VERDICTS.jsonl` — une ligne par écart du 24.10, plus la ligne de la piste O3,
+  lisible par machine.
 - `lire-loehne.mjs` — le lecteur d'écran, un seul pour les trois passes ; porte le
   SOLL et le juge. `contre-epreuve.mjs`, `geste-correctif.mjs`, `re-mesure.mjs`.
 - `../../etat/KORREKTUR-LOHN.json` — ma ligne d'état.
 
-**Livré.** Les deux écarts de mon compte sont fermés et re-mesurés à l'écran.
-Rien d'autre dans mon périmètre : je m'arrête ici, sans chercher de travail.
+**Livré.** Les deux écarts de mon compte sont fermés et re-mesurés à l'écran, sur
+deux builds. La piste O3 demandée est jouée : elle ne tient pas, ma prémisse
+était fausse, et je la retire en nommant à sa place l'hypothèse qui survit et ce
+qu'il faudrait pour la prouver. Rien d'autre dans mon périmètre : je m'arrête
+ici, sans chercher de travail.

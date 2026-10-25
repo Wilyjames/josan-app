@@ -3,22 +3,81 @@
  "role": "ligne de correction, campagne SIM5 (RE-MESURE du 24.10.2026)",
  "branche": "sim5-korrektur-lohn",
  "base": "origin/sim5-remesure-s2 (53391eae), elle-même sur pose-deux-lignees (6cea6e7b5)",
- "comptes": ["p-rolle-lohn"],
+ "comptes": [
+  "p-rolle-lohn"
+ ],
  "comptes_ouverts_ailleurs": "aucun — p-rolle-lohn m'a été transféré par la coordination, S2 ayant terminé et étant archivée",
  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
- "build_servi": "index-Cj1OXjO1.js",
+ "build_servi": "index-Cj1OXjO1.js (24.10 matin) → index-Biw7pYda.js (24.10 après-midi) → index-BmqQyz9R.js (25.10, scénario n°15) — trois builds en 24 h, chacun lu sur la page",
  "ecarts_recus": 2,
  "ecarts_fermes": 2,
  "ecarts_ouverts": 0,
- "verdicts": { "corrige-donnee": 2, "corrige-SOLL": 0, "defaut-code-declare": 0 },
- "ecritures_metier_du_run": 3,
+ "verdicts": {
+  "corrige-donnee": 2,
+  "corrige-SOLL": 0,
+  "defaut-code-declare": 0
+ },
+ "ecritures_metier_du_run": 15,
  "champs_touches": [
   "funktionsZusaetze[100] : 0 → 1",
   "loehne[M05][\"150 SA\"] (taux fixe) : 3 → vide",
-  "loehne[M05].zusaetze[150] : absent → 3"
+  "loehne[M05].zusaetze[150] : absent → 3",
+  "essai O3 : les colonnes 100 SI et 150 SA du catalogue écrites 5 fois avec des valeurs d'essai, puis REMISES AU SOLL (1 et 2) et re-mesurées — voir 04-preuve-course-o3.json#etat_de_la_donnee_a_la_fin"
  ],
  "sql_execute": 0,
  "code_modifie": 0,
- "etat": "LIVRÉ",
- "t": "2026-10-24"
+ "etat": "LIVRÉ — en attente de S028 et de la décision sur la ligne ③",
+ "t": "2026-10-25",
+ "pistes": {
+  "PISTE-O3-COURSE-INSTANTANES-LOHN": {
+   "ordre": "Wilfrid, 24.10 : « prouve la piste O3, les deux saisies rapprochées »",
+   "resultat": "NON REPRODUITE — 5 rungs sur 5 sans perte ; ma prémisse était fausse (React 18 vide sa file de rendu synchroniquement sur un événement discret)",
+   "verdict": "piste-retiree-non-reproduite",
+   "portee": "chemin Lohn seulement ; ABW-PLAN-CHAMPS-PERDUS-01 (Wochenplan, GeduldigesFeld#onCommit différé) n'est PAS blanchi",
+   "hypothese_qui_survit": "abandon de la file sur refus/échec (letzteSchreibfolge:28-32 + storage.js#nachKollision) avec un écrivain concurrent réel sur app:stammdaten — non déclarée : sa preuve demande un second compte, que je n'ouvre pas"
+  }
+ },
+ "a_porter_par_la_coordination": [
+  "BLANC-LOHN-CATALOGUE-FUNKTION-01 à fermer dans RUN/BLANCS.jsonl (fichier partagé, pas écrit depuis un lot)",
+  "journal des bascules de CONSIGNES-SIM5.md : TROIS entrées de retard (Cj1OXjO1, Biw7pYda, BmqQyz9R) — aucune ligne ne peut dater le code qu'elle mesure",
+  "S028 à poser pour débloquer les 8 lignes du scénario n°15, puis les 8 situations à semer sur UN MÊME Mitarbeiter (planification + Verwaltung pour l'Urlaub)",
+  "décision de Wilfrid attendue sur la ligne ③ du scénario n°15",
+  "hypothèse de l'écrivain concurrent sur app:stammdaten : à armer à deux comptes et un chronomètre, hors de mon périmètre"
+ ],
+ "travaux": [
+  {
+   "pas": "RE-MESURE 24.10 — les deux écarts Lohn",
+   "resultat": "2 écarts fermés, corrigé-donnée, re-mesurés sur deux builds"
+  },
+  {
+   "pas": "piste O3 (ordre de Wilfrid, 24.10)",
+   "resultat": "NON REPRODUITE, retirée ; prémisse fausse ; hypothèse qui survit nommée, non déclarée"
+  },
+  {
+   "pas": "Grand scénario n°15 « Lohn complet » (ordre de d2, 25.10)",
+   "resultat": "module mesuré conforme sur ce qu'on peut mesurer ; 0 des 8 lignes a une instance ; 1 écart CANDIDAT ; 3 blancs nommés"
+  }
+ ],
+ "scenario_15": {
+  "soll": "docs/ANFORDERUNGEN-WORTLAUT.md:3178 (item 20, dictée du 09.08.2026)",
+  "lignes_mesurables": 0,
+  "lignes_du_scenario": 8,
+  "conforme_mesure": [
+   "les 7 onglets Lohn accessibles sous p-rolle-lohn, aucun verrou de lecture seule",
+   "nurBestaetigt = true (SOLL de la ligne ②, conforme au Wortlaut du 18.07)",
+   "ausfallBezahltZuschlaege = false (SOLL de la ligne ④, conforme)",
+   "Nachtzuschlag 25 % actif 22:00-06:00 (SOLL de la ligne ⑦ posé)",
+   "les règles énoncées par l'écran sont mot pour mot celles du code (②④⑤⑧)",
+   "la surface de la ligne ⑥ (onglet Büro) existe",
+   "les fiches des 5 sujets existent (onglet Mitarbeiter-Verlauf)"
+  ],
+  "ecart_candidat": "ABW-LOHN-MONAT-ZWEI-SCHIRME-OKTOBER-01 — 16 lignes à l'onglet Lohn-Monat contre « MITARBEITER (0) » à /monat, même mois, même profil ; contre-épreuve du périmètre requise avant de compter",
+  "blancs": [
+   "BLANC-KORREKTUR-LOHN-S15-AUCUNE-SCHICHT-01",
+   "BLANC-KORREKTUR-LOHN-S15-LIGNE-3-SANS-REGLE-01",
+   "BLANC-KORREKTUR-LOHN-CHUNK-MIME-01"
+  ],
+  "bloque_par": "S028 non posée (p-rolle-einsatzleiter / p-rolle-master) ; KW45 mesurée VIDE pour tout le monde (« Keine Schichten in dieser Woche »)",
+  "decision_attendue_de_wilfrid": "ligne ③ « Schicht confirmée NON réalisée » : aucune règle au code ni à l'écran ; par la branche finale de statusWirkung elle serait payée plein, Zuschläge compris"
+ }
 }
