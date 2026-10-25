@@ -182,7 +182,9 @@ try {
       unite_nommee: R.assertions.P02_unites.unite_nommee_a_l_ecran,
       article_nomme: R.assertions.P02_unites.article_nomme_a_l_ecran,
     });
-    const fiche = page.locator('.modal-bg, .kf-item').filter({ hasText: codeUnite }).first();
+    // §7 : `.modal-bg` couvre TOUTE la fenêtre — le capturer revient à une
+    // capture plein écran. On vise la BOÎTE elle-même, pas son fond.
+    const fiche = page.locator('.modal-bg .modal, .modal-bg > div').filter({ hasText: codeUnite }).first();
     if (await fiche.count()) await fiche.screenshot({ path: join(preuves, "S068-unite-002-ouverte.png") }).catch(() => {});
   }
 
