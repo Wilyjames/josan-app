@@ -933,3 +933,109 @@ Preuves du chapitre : `evidence/CH23-CH24/chap23-24.json` (relevés
 
 **Chapitre 24 — 0 PASS, 7 BLOCKED_AMONT, 0 FAILED. Un acquis fermé et
 discriminant : S118.N02 — le QM n'a aucun accès à Notation & Stellungnahme.**
+
+---
+
+## Chapitre 25 — Nous saisissons tous les coûts nécessaires (5 instances)
+
+Écrans du chemin source ouverts avec `p-rolle-verwaltung` (`/kosten`) et
+`p-rolle-statistiker` (`/statkosten`, `/statzuord`, `/rentab`).
+Build `index-C6paDQ0l.js`. Les cinq instances demandent de **saisir,
+corriger, décider ou exporter** : écritures non jouées. Mécanismes relevés.
+
+### S121 — « La Verwaltung saisit une dépense manuelle » · **BLOCKED_AMONT**
+
+`/kosten` existe chez la Verwaltung et porte la matière du step :
+`Kostenposition` 5, `Kosten` 15, **`Verpflegung` 17**, `Quelle` 2, et
+`Muster A` 1 (le chantier A y est donc connu). Les ancres
+`verwaltung.verwaltung.kosten-loeschen` et
+`verwaltung-kosten-loeschen-retour` sont exactement la paire **retrait /
+restauration** que cite `S121.P03`.
+
+**Ce que je n'ai pas établi, et que je ne masque pas** : la porte « nouvelle
+Kostenposition » du `entry_exact` n'a **pas été localisée** par mon filtre
+d'affordances sur cet écran (aucun bouton de création n'a été capté). Je
+n'en conclus **pas** qu'elle est absente — mon filtre peut l'avoir manquée,
+comme il a manqué trois ancres de menu au chapitre 23. C'est un point à
+reprendre, pas un constat.
+
+`P01` (la ligne conserve les entrées DESIGN et son origine Verwaltung),
+`P02` (la correction change la ligne avec les effets de répartition) et
+`N01` (une dépense sans source enregistrée n'apparaît pas par automatisation)
+exigent de saisir puis corriger une dépense.
+
+### S122 — « Le Statistiker ajoute ses propres dépenses » · **BLOCKED_AMONT**
+
+`/statkosten` (Kostenmodell) porte **« Eigene Kosten »** (5 occurrences),
+`Pauschal` 66, le sélecteur « — Pauschal / global — ▾ » et le geste
+**« ↩ Wiederherstellen »** — la restauration que demande `S122.P03`.
+La distinction « direct / réparti » de `S122.P02` et « origine métier vs
+répartition » de `S122.N02` ont donc leur commande à l'écran.
+
+Ce qui bloque : saisir une dépense propre, la corriger avec motif, et
+surtout éprouver `S122.N01` (« la même facture ne doit pas devenir trois
+dépenses indépendantes dans Verwaltung, Kfz-Kosten et Eigene Kosten ») — qui
+demande de saisir **la même** facture dans les trois endroits pour voir si
+l'app s'y oppose. C'est une écriture, et triple.
+
+### S123 — « Nous décidons les affectations » · **BLOCKED_AMONT**
+
+L'écran le plus parlant du chapitre. `/statzuord` (Kosten-Zuordnung) porte
+`Vorschlag` **510 occurrences**, `Pauschal` 269, `Zurücksetzen` 29, et les
+gestes : **« Manuell zuordnen »**, **« Ablehnen → pauschal »** (par ligne),
+**« ⚖ Pauschal auf alle Baustellen (nach Einsatz…) »** et
+**« 🚫 Alle ablehnen → pauschal (153) »**.
+
+**`S123.N01` — « Proposition ne vaut pas décision » — est lisible dans la
+structure même de l'écran** : les propositions existent en masse et
+**attendent** un geste humain (`Manuell zuordnen` ou `Ablehnen → pauschal`),
+le compteur « (153) » disant combien restent **non décidées**. Je le consigne
+comme acquis partiel, et non comme fermeture : la garde se prouvera
+complètement en montrant qu'une proposition non reprise ne produit aucun
+effet comptable — ce qui demande de décider sur une ligne et de comparer.
+
+`P01` (la proposition correcte devient la décision ; l'affectation manuelle
+pointe le chantier fixé), `P02` (Pauschal conserve la dépense totale en
+changeant sa distribution), `P03` (Zurücksetzen et action groupée n'affectent
+que la sélection) et `N02` (Pauschal ne supprime pas la dépense) exigent de
+décider : écritures non jouées.
+
+### S124 — « Nous relisons les autres origines de coûts » · **BLOCKED_AMONT**
+
+Le mot `Inventar` apparaît (1 occurrence sur `/statzuord`), mais **je n'ai pas
+ouvert d'écran « Kosten-Inventar » dédié** — l'entrée `menue-eintrag-defizit`
+du menu Statistiker est un candidat que je n'ai pas exploré. `S124.P02`
+(« les origines chargées et absentes sont distinguées dans l'inventaire »)
+est donc **non mesurée**, et je ne la devine pas. `P01`, `P03`, `N01` et
+`N02` supposent en outre des coûts de service réellement joués sur A/B/C,
+qui n'existent pas.
+
+Verdict : `BLOCKED_AMONT`, avec une part explicitement **non mesurée** à
+reprendre (le Kosten-Inventar lui-même).
+
+### S125 — « Nous expliquons le résultat de A B et C » · **BLOCKED_AMONT**
+
+`/rentab` porte la lecture et les exports : `Rentabilität` 4, `Wirtschaft` 3,
+`Erlös` 6, `Kosten` 11, `Ergebnis` 1, les règles économiques modifiables
+(`statistiker-wirtschaftsregeln-aendern`, `-reset`, « ↺ Auf Standard
+zurücksetzen ») et deux boutons d'export **« DATEV Buchungen »** et
+**« DATEV Lohn »**.
+
+Ce qui bloque, et c'est le cœur du step : il demande de reconstituer le
+résultat **de A, B et C**. L'écran ne montre que `Muster A` (2 occurrences) ;
+`Muster B` et `Muster C` : **0**. Aucun des trois ne porte de recette ni de
+coût joué (les projets `SIM-A/B/C` sont à `0 Schichten`). `P02` veut en plus
+« l'imprévu B et le complément C expliqués par leurs sources uniques, sans
+double compte » — ni l'un ni l'autre n'existe. `N01` (DATEV exporté ne prouve
+ni importation acceptée ni rapprochement bancaire) demanderait de produire
+un export.
+
+Verdict : `BLOCKED_AMONT`.
+
+Preuves du chapitre : `evidence/CH25/chap25.json`, `vw-kosten.png`,
+`st-kostenmodell.png`, `st-zuordnung.png`, `st-rentab.png`.
+
+**Chapitre 25 — 0 PASS, 5 BLOCKED_AMONT, 0 FAILED. Un acquis partiel
+(S123.N01, proposition ≠ décision, lisible dans la structure de l'écran) ;
+deux parts explicitement non établies et rendues comme telles (la porte de
+création sur `/kosten`, le Kosten-Inventar de S124).**
