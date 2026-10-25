@@ -1,0 +1,455 @@
+{
+  "konto": "p-rolle-lohn",
+  "basis": "http://lauf4.staging.localhost:4609",
+  "joue_le": "2026-10-25T02:24:11.410Z",
+  "verdict_de_la_porte": {
+    "lebt": false,
+    "zustand": "anmeldeformular",
+    "grund": "le formulaire tient encore 63 s apres la soumission, sans message d'erreur (ecran : « English ▾ Josan Cockpit Welcome back. Planning · Safety · Team — all at a glance. Employees Dispatch 👁 This account is  »)"
+  },
+  "logout_observes": [
+    {
+      "scope": "local",
+      "pile": "    at window.fetch (<anonymous>:11:24) |     at http://lauf4.staging.localhost:4609/assets/index-DN4XwdMs.js:9:2884 |     at ri (http://lauf4.staging.localhost:4609/assets/index-DN4XwdMs.js:9:9441) |     at A (http://lauf4.staging.localhost:4609/assets/index-DN4XwdMs.js:9:9183) |     at fi.signOut (http://lauf4.staging.localhost:4609/assets/index-DN4XwdMs.js:9:11769) |     at http://lauf4.staging.localhost:4609/assets/index-DN4XwdMs.js:12:15641 |     at ya._useSession (http://lauf4.staging.localhost:4609/assets/index-DN4XwdMs.js:12:7786) |     at async ya._signOut (http://lauf4.staging.localhost:4609/assets/index-DN4XwdMs.js:12:15370)"
+    }
+  ],
+  "evenement_sitzung_tot": 1,
+  "requetes_en_echec": [
+    {
+      "s": 25.9,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Abrett",
+      "statut": 401
+    },
+    {
+      "s": 26.4,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Abrettack",
+      "statut": 401
+    },
+    {
+      "s": 26.7,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Alohnkonfig",
+      "statut": 401
+    },
+    {
+      "s": 27,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Alohnkonditionen",
+      "statut": 401
+    },
+    {
+      "s": 27.2,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.app%3Aui",
+      "statut": 401
+    }
+  ],
+  "chronologie": [
+    {
+      "s": 18.1,
+      "methode": "POST",
+      "chemin": "/auth/v1/token",
+      "statut": 200
+    },
+    {
+      "s": 18.6,
+      "methode": "GET",
+      "chemin": "/rest/v1/profiles?select=role%2Cdrole%2Cmitarbeiter_id%2Cemail%2Caktiv&id=eq.9ca61608-822c-4ab9-a3ea-056e40150b6c",
+      "statut": 200
+    },
+    {
+      "s": 19,
+      "methode": "GET",
+      "chemin": "/rest/v1/profiles?select=droles&id=eq.9ca61608-822c-4ab9-a3ea-056e40150b6c",
+      "statut": 200
+    },
+    {
+      "s": 20.3,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.app%3Ademoglobal",
+      "statut": 200
+    },
+    {
+      "s": 20.4,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_config?select=value&key=eq.read_from",
+      "statut": 200
+    },
+    {
+      "s": 20.9,
+      "methode": "GET",
+      "chemin": "/rest/v1/plan_wochen?select=tag%2Cmonday&kopf=not.is.null&deleted_at=is.null&order=monday.asc",
+      "statut": 200
+    },
+    {
+      "s": 20.9,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
+      "statut": 200
+    },
+    {
+      "s": 21.1,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "s": 21.3,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "s": 21.7,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "s": 21.7,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "s": 21.8,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "s": 21.8,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "s": 21.8,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "s": 21.8,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "s": 22,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "s": 22.1,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "s": 22.1,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "s": 22.2,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "s": 22.2,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A07.09-13.09.26",
+      "statut": 200
+    },
+    {
+      "s": 22.2,
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "s": 22.4,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A19.10-25.10.26",
+      "statut": 200
+    },
+    {
+      "s": 22.5,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A05.10-11.10.26",
+      "statut": 200
+    },
+    {
+      "s": 22.5,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A14.09-20.09.26",
+      "statut": 200
+    },
+    {
+      "s": 22.5,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A21.09-27.09.26",
+      "statut": 200
+    },
+    {
+      "s": 22.6,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A12.10-18.10.26",
+      "statut": 200
+    },
+    {
+      "s": 22.7,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A28.09-04.10.26",
+      "statut": 200
+    },
+    {
+      "s": 22.8,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A26.10-01.11.26",
+      "statut": 200
+    },
+    {
+      "s": 22.9,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A30.11-06.12.26",
+      "statut": 200
+    },
+    {
+      "s": 22.9,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A21.12-27.12.26",
+      "statut": 200
+    },
+    {
+      "s": 22.9,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A09.11-15.11.26",
+      "statut": 200
+    },
+    {
+      "s": 22.9,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A23.11-29.11.26",
+      "statut": 200
+    },
+    {
+      "s": 22.9,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A02.11-08.11.26",
+      "statut": 200
+    },
+    {
+      "s": 23.2,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.app%3Astammdaten",
+      "statut": 200
+    },
+    {
+      "s": 23.4,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Alohnsaetze",
+      "statut": 200
+    },
+    {
+      "s": 23.8,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aconf",
+      "statut": 200
+    },
+    {
+      "s": 23.9,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aantraege",
+      "statut": 200
+    },
+    {
+      "s": 23.9,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Ahinweise",
+      "statut": 200
+    },
+    {
+      "s": 23.9,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aconf2",
+      "statut": 200
+    },
+    {
+      "s": 24.1,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Alohnabschluss",
+      "statut": 200
+    },
+    {
+      "s": 24.1,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Afuelwk",
+      "statut": 200
+    },
+    {
+      "s": 24.1,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Awa",
+      "statut": 200
+    },
+    {
+      "s": 24.2,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Amsgs",
+      "statut": 200
+    },
+    {
+      "s": 24.3,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Alohn",
+      "statut": 200
+    },
+    {
+      "s": 24.3,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Afinanzen",
+      "statut": 200
+    },
+    {
+      "s": 24.3,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aqualis",
+      "statut": 200
+    },
+    {
+      "s": 24.4,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Arechnreg",
+      "statut": 200
+    },
+    {
+      "s": 24.5,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aabschluss",
+      "statut": 200
+    },
+    {
+      "s": 24.6,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Abrett",
+      "statut": 200
+    },
+    {
+      "s": 24.6,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aln",
+      "statut": 200
+    },
+    {
+      "s": 24.7,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aist",
+      "statut": 200
+    },
+    {
+      "s": 24.7,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Averf",
+      "statut": 200
+    },
+    {
+      "s": 24.8,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Abrettack",
+      "statut": 200
+    },
+    {
+      "s": 24.8,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aanwesen",
+      "statut": 200
+    },
+    {
+      "s": 24.9,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Apsaq",
+      "statut": 200
+    },
+    {
+      "s": 25.1,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Adispoprofiles",
+      "statut": 200
+    },
+    {
+      "s": 25.1,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Adispomsgs",
+      "statut": 200
+    },
+    {
+      "s": 25.1,
+      "methode": "POST",
+      "chemin": "/auth/v1/logout?scope=local",
+      "statut": 204
+    },
+    {
+      "s": 25.2,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Ashowroom",
+      "statut": 200
+    },
+    {
+      "s": 25.2,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Adurchfuehrung",
+      "statut": 200
+    },
+    {
+      "s": 25.3,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Azeitbefunde",
+      "statut": 200
+    },
+    {
+      "s": 25.6,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_config?select=value&key=eq.read_from",
+      "statut": 200
+    },
+    {
+      "s": 25.9,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Abrett",
+      "statut": 401
+    },
+    {
+      "s": 26.4,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Abrettack",
+      "statut": 401
+    },
+    {
+      "s": 26.7,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Alohnkonfig",
+      "statut": 401
+    },
+    {
+      "s": 27,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Alohnkonditionen",
+      "statut": 401
+    },
+    {
+      "s": 27.2,
+      "methode": "GET",
+      "chemin": "/rest/v1/app_state?select=value%2Cversion&key=eq.app%3Aui",
+      "statut": 401
+    }
+  ],
+  "journal_de_la_page": [],
+  "requetes_abandonnees_par_la_garde": []
+}
