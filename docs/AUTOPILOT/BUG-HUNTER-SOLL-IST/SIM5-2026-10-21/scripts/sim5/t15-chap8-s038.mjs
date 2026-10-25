@@ -37,8 +37,11 @@ async function uneInstance(browser, cas) {
     const modal = c.page.locator(".modal");
     await modal.waitFor({ state: "visible", timeout: 8000 });
 
-    await modal.locator("label", { hasText: "Von" }).locator('input[type="date"]').fill(cas.von);
-    await modal.locator("label", { hasText: "Bis" }).locator('input[type="date"]').fill(cas.bis);
+    // « Von »/« Bis » : le <label> et le DatumFeld sont des FRÈRES dans la
+    // même <div> (App.jsx, row2), pas un label qui enveloppe l'input —
+    // cibler le conteneur commun, pas un input « dans » le label.
+    await modal.locator("div", { has: modal.locator("label", { hasText: "Von" }) }).locator('input[type="date"]').fill(cas.von);
+    await modal.locator("div", { has: modal.locator("label", { hasText: "Bis" }) }).locator('input[type="date"]').fill(cas.bis);
     await modal.locator("textarea").first().fill(cas.anmerkung);
     o.vorlage_bouton_present = await modal.locator("button", { hasText: "Offizielle Vorlage herunterladen" }).count().then((n) => n > 0);
     o.formulaire_imprimable_present = await modal.locator("button", { hasText: "Urlaubsantrag-Formular herunterladen" }).count().then((n) => n > 0);
@@ -53,10 +56,13 @@ async function uneInstance(browser, cas) {
     // P02 : « le statut suit (eingereicht → …) » — relu directement sous
     // « Anträge », la liste des propres demandes du salarié.
     await c.page.waitForTimeout(800);
+    // Pas de capture ici : cet écran est celui du MA mais son périmètre
+    // exact (uniquement ses propres demandes, ou un tableau plus large)
+    // n'est pas vérifié — après l'incident du jour (deux captures de
+    // _chap8-s037-s039-s041.mjs montrant le roster RÉEL complet, détruites
+    // avant tout commit), le texte scopé suffit comme preuve, pas une image.
     const pageTexte = (await c.page.locator("body").innerText().catch(() => "")).replace(/\s+/g, " ");
     o.eingereicht_visible = /eingereicht/i.test(pageTexte);
-    const zone = c.page.locator(".kf-liste, main").first();
-    await zone.screenshot({ path: join(dossierPreuve("S038-" + cas.id), "apres-envoi.png") }).catch(() => {});
   } catch (e) {
     o.erreur = e.message;
   } finally {
