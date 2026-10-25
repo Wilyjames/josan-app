@@ -1,0 +1,35 @@
+{
+  "chapitre": 9,
+  "sous_parties": ["S046", "S047"],
+  "source": "T15, 25.10.2026 — t15-chap9-s046-p01.mjs. Compte p-sim5-m03 (Cem Muster), écran MA Profil (`/ma/profil`, data-anker=\"ma-verfuegbarkeit\").",
+  "build_servi": "index-C6paDQ0l.js",
+  "constat_methode": {
+    "titre": "S046.P02-P04/N01-N03 et S047 (chaîne complète) non abordés dans cette passe — écran Wochenplan jamais exploré par ce lot avant aujourd'hui.",
+    "detail": "S046.P01 (disponibilité Mitarbeiter) se joue sur un écran MONO-PERSONNE (`/ma/profil`, le propre compte du salarié) — mesuré sans risque. Le reste de S046 (P02 : le bureau distingue indisponibilités et congés/maladies accordés ; P03/N03 : une demande qui chevauche une période déjà accordée lit un refus/Rückfrage ; P04/N02 : la Verwaltung reprend le compte de congés si une maladie survient pendant un congé déjà accordé) ET S047 en entier (Einsatzleitung → Wochenplan → personne signalée absente → Ersatz vorbereiten, chaîne transport/logement/matériel) exigent tous une action sur le Wochenplan — l'écran de planification complet, qui liste très probablement TOUT le personnel réel du staging (comme `/antr` et `/urlaubverw`, déjà constatés deux fois aujourd'hui en incident CONSIGNES-SIM5.md §7). Risquer une capture ou même une sélection hâtive sur un écran jamais cadré, en fin de session, n'était pas prudent : mieux vaut documenter honnêtement le NOT_RUN et cadrer l'écran (sélecteurs, scope de capture) au début d'une prochaine passe que de le brusquer.",
+    "a_refaire": "Reprendre S046.P02-P04/N01-N03 et S047 avec le Wochenplan, en commençant par une lecture du JSX (comme `AbwesenheitenView.jsx`/`AuFehlt` l'a été ici) pour trouver les data-anker exacts et le périmètre de toute capture AVANT de jouer le moindre geste — jamais une capture `fullPage`/page entière sur cet écran."
+  },
+  "instances": [
+    {
+      "id": "S046-M03",
+      "statut": "PASS_PARTIEL",
+      "note": "Cem Muster. P01 confirmé proprement : cycle frei (✓) → ✚ (möchte gern) → ✕ (nicht verfügbar) sur le jour 2026-10-30 (fenêtre glissante des 21 prochains jours, « Plan » du Wortlaut vit en fait sous l'onglet Profil), persistance confirmée après rechargement, remise à « frei » en fin de script (pas de donnée de jeu laissée sur un compte réutilisable par d'autres lots). Le hint de l'écran porte littéralement la distinction N01 (« Kein Ersatz für einen Urlaubsantrag! »). P02/P03/P04/N02/N03 non joués (demandent le Wochenplan, voir constat_methode).",
+      "preuve": "evidence/chap9-journal/S046-P01-2026-10-25T08-52-15-458Z.json",
+      "assertions": {
+        "S046.P01": { "actual": true },
+        "S046.P02": { "actual": null, "raison": "demande le Wochenplan, non exploré cette passe — voir constat_methode" },
+        "S046.P03": { "actual": null, "raison": "demande le Wochenplan, non exploré cette passe" },
+        "S046.P04": { "actual": null, "raison": "demande le Wochenplan, non exploré cette passe" },
+        "S046.N01": { "actual": true, "note": "le texte même de l'écran (« Kein Ersatz für einen Urlaubsantrag! ») porte cette distinction" },
+        "S046.N02": { "actual": null, "raison": "demande le Wochenplan, non exploré cette passe" },
+        "S046.N03": { "actual": null, "raison": "demande le Wochenplan, non exploré cette passe" }
+      }
+    },
+    { "id": "S046-M01", "statut": "NOT_RUN", "note": "Aucun cas préparé pour ce sujet dans cette passe.", "preuve": null },
+    { "id": "S046-M02", "statut": "NOT_RUN", "note": "Aucun cas préparé pour ce sujet dans cette passe (Wochenplan non exploré — voir constat_methode).", "preuve": null },
+    { "id": "S047-M01", "statut": "NOT_RUN", "note": "Chaîne de remplacement Einsatzleitung entière non abordée — Wochenplan non exploré, voir constat_methode.", "preuve": null },
+    { "id": "S047-M02", "statut": "NOT_RUN", "note": "idem.", "preuve": null },
+    { "id": "S047-M03", "statut": "NOT_RUN", "note": "idem.", "preuve": null },
+    { "id": "S047-M04", "statut": "NOT_RUN", "note": "idem.", "preuve": null },
+    { "id": "S047-M05", "statut": "NOT_RUN", "note": "idem.", "preuve": null }
+  ]
+}

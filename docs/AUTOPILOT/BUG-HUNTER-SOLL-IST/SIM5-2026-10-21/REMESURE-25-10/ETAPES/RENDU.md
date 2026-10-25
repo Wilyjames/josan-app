@@ -256,8 +256,22 @@ Détail (par instance, par assertion) dans `ist/chapitre-09-s042-s044.json`.
   deux essais y compris une attente de 60 s). **S045-M01/M02/M03/M05** :
   NOT_RUN. Détail dans `ist/chapitre-09-s045.json`.
 
-S046 (disponibilité + chevauchement) et S047 (chaîne de remplacement
-Einsatzleitung) restent NOT_RUN, pas encore abordés dans cette passe.
+- **S046-M03 (Cem)** : **PASS_PARTIEL** — P01 (disponibilité Mitarbeiter,
+  cycle ✓→✚→✕, persistance confirmée, remise à zéro en fin de script) et
+  N01 (le hint de l'écran porte littéralement « Kein Ersatz für einen
+  Urlaubsantrag! ») confirmés sur `/ma/profil` (mono-personne, sans risque).
+  **P02-P04/N02/N03 et tout S047** (chaîne de remplacement Einsatzleitung) :
+  **NOT_RUN, délibérément reportés** — ils exigent tous une action sur
+  l'écran Wochenplan, jamais exploré par ce lot avant aujourd'hui et qui
+  liste très probablement tout le personnel réel (même famille de risque
+  que `/antr`/`/urlaubverw`, deux incidents constatés aujourd'hui). Mieux
+  vaut cadrer cet écran (lecture du JSX, data-anker, périmètre de capture)
+  au début d'une prochaine passe que le brusquer en fin de session. Détail
+  dans `ist/chapitre-09-s046-s047.json`.
+
+Chapitre 9 s'arrête ici pour cette passe : S042-S046.P01 mesurés,
+S046.P02-04/N02-03 et S047 explicitement laissés pour une prochaine passe
+(raison donnée, pas un oubli).
 
 ## Avant la reprise : le mur rencontré, et la préparation documentaire (archive, pour mémoire)
 
@@ -321,16 +335,17 @@ conformément à §0 de `CONSIGNES-SIM5.md` (« la preuve d'écran vient avant �
 
 ## Prochaine action exacte
 
-1. Chapitre 9, suite : S045 (AU nachreichen), S046 (disponibilité +
-   chevauchement), S047 (chaîne de remplacement Einsatzleitung) — pas encore
-   abordés. Puis chapitre 10 (`LISTE-ORDONNEE-PAR-CHAPITRE.md`), en
-   continuant l'ordre (pas de chapitre 6 dans mon périmètre : il saute de 5
-   à 7, classé à part).
+1. Chapitre 10 (`LISTE-ORDONNEE-PAR-CHAPITRE.md`), en continuant l'ordre
+   (pas de chapitre 6 dans mon périmètre : il saute de 5 à 7, classé à part).
 2. Dettes laissées en chemin, à reprendre quand utile (aucune ne bloque la
    suite du fil principal) :
    - Chapitre 9 : S042.P02/P04 par sujet (M03-M05) ; S043 sur M01/M04/M05 ;
      S044 sur M02, et M01/M03 une fois le candidat de défaut Teamleiter
-     arbitré (voir ci-dessous).
+     arbitré (voir ci-dessous) ; S045 sur M01/M02/M03/M05 ; S046.P02-P04/
+     N02/N03 et S047 en entier — exigent le Wochenplan, jamais exploré par
+     ce lot : cadrer l'écran (lecture du JSX, data-anker, périmètre de
+     capture — probable roster réel complet, même prudence que /antr et
+     /urlaubverw) avant tout geste, pas seulement avant toute capture.
    - Candidat de défaut chapitre 9 (Teamleiter : formulaire actif, écriture
      refusée en silence par le serveur — « Keine Berechtigung » capturée en
      console, jamais montrée à l'écran) : à faire arbitrer par Wilfrid/la
