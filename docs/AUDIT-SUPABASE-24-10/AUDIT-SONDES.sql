@@ -3,6 +3,9 @@
 --  Campagne SIM5 · sondes écrites le 24.10.2026 sur pose-deux-lignees 6cea6e7b5
 --  RECALÉES le 25.10.2026 sur origin/pose-train12 23e1e03b (trains 11 et 12 posés) :
 --  cinq migrations de plus, et les sondes 25/26/28 basculent d'« absent » à « présent ».
+--  CORRIGÉES le 25.10.2026 par la MESURE des deux mondes (jouée par la poseuse,
+--  seule porteuse des jetons) : sonde 34 recalée, sondes 21 et 37 réparées (les
+--  retours chariot), sonde 39 ajoutée. 39 sondes désormais, de 00 à 39 (pas de 38).
 --  Attendu : docs/AUDIT-SUPABASE-24-10/INVENTAIRE-ATTENDU.md
 --  Écarts  : docs/AUDIT-SUPABASE-24-10/TABLEAU-ECART.md
 -- =============================================================================
@@ -365,7 +368,8 @@ with soll(funktion) as (values
     ('benachrichtige_rolle'), ('bericht_abteilung_rolle'), ('bestaetigung_erinnerung_setzen'), ('bestaetigung_stufe'),
     ('betriebsdaten_zaehlen'), ('buero_freigabe_frei'), ('buero_monat_offen'), ('buero_tag_nicht_doppelt'),
     ('checkin_basis'), ('custom_access_token_hook'), ('datei_basis'), ('direkt_konversation_oeffnen'),
-    ('divergenz_aufheben'), ('divergenz_offen'), ('divergenz_setzen'), ('dokument_ist_medizinisch'),
+    ('divergenz_aufheben'), ('divergenz_marke_aufheben'), ('divergenz_offen'),
+    ('divergenz_quelle_aufheben'), ('divergenz_setzen'), ('dokument_ist_medizinisch'),
     ('dokument_medizinisch_oeffnen'), ('dokument_status_wert'), ('dokument_typ_gedeckt'), ('dokumentation_naechste_nummer'),
     ('dokumente_ablauf_pruefen'), ('dsgvo_export'), ('eigene_leser_id'), ('eigene_meldungs_kanaele'),
     ('eigene_mitarbeiter_id'), ('eigener_namens_schluessel'), ('erinnerungen_verarbeiten'), ('erzwinge_created_by'),
@@ -447,7 +451,8 @@ with soll(funktion) as (values
     ('benachrichtige_rolle'), ('bericht_abteilung_rolle'), ('bestaetigung_erinnerung_setzen'), ('bestaetigung_stufe'),
     ('betriebsdaten_zaehlen'), ('buero_freigabe_frei'), ('buero_monat_offen'), ('buero_tag_nicht_doppelt'),
     ('checkin_basis'), ('custom_access_token_hook'), ('datei_basis'), ('direkt_konversation_oeffnen'),
-    ('divergenz_aufheben'), ('divergenz_offen'), ('divergenz_setzen'), ('dokument_ist_medizinisch'),
+    ('divergenz_aufheben'), ('divergenz_marke_aufheben'), ('divergenz_offen'),
+    ('divergenz_quelle_aufheben'), ('divergenz_setzen'), ('dokument_ist_medizinisch'),
     ('dokument_medizinisch_oeffnen'), ('dokument_status_wert'), ('dokument_typ_gedeckt'), ('dokumentation_naechste_nummer'),
     ('dokumente_ablauf_pruefen'), ('dsgvo_export'), ('eigene_leser_id'), ('eigene_meldungs_kanaele'),
     ('eigene_mitarbeiter_id'), ('eigener_namens_schluessel'), ('erinnerungen_verarbeiten'), ('erzwinge_created_by'),
@@ -981,7 +986,8 @@ select c.relname as tabelle, tg.tgname as trigger
 with soll(tabelle, spalte) as (values
     ('app_state', 'version'), ('checkins', 'baustelle_text'), ('checkins', 'korrigiert'), ('checkins', 'minuten'),
     ('checkins', 'mitarbeiter_id'), ('checkins', 'source_key'), ('checkins', 'start_soll'), ('checkins', 'stufe'),
-    ('dateien', 'inhalt'), ('dateien', 'name'), ('dateien', 'source_key'), ('dokument_typen', 'deleted_at'),
+    ('dateien', 'inhalt'), ('dateien', 'name'), ('dateien', 'source_key'),
+    ('divergenz_marken', 'quelle'), ('dokument_typen', 'deleted_at'),
     ('dokument_typen', 'geloescht_grund'), ('dokument_typen', 'geloescht_von'), ('dokument_typen', 'pflicht'), ('event_log', 'akteur_name'),
     ('event_log', 'aktion'), ('event_log', 'archiviert_am'), ('event_log', 'datei_ids'), ('event_log', 'demo'),
     ('event_log', 'domaene'), ('event_log', 'grund'), ('event_log', 'nachher'), ('event_log', 'quelle_key'),
@@ -1180,6 +1186,7 @@ with soll(indexname) as (values
     ('buero_zeiten_abwesenheit_einmal_idx'), ('buero_zeiten_ma_idx'), ('buero_zeiten_monat_idx'), ('buero_zeiten_papierkorb_idx'),
     ('buero_zeiten_uuid_idx'), ('checkin_korrekturen_checkin_idx'), ('checkins_ma_idx'), ('datei_bearbeitung_status_idx'),
     ('dateien_ref_idx'), ('dateien_source_key_unique'), ('datencenter_overlay_papierkorb_idx'), ('distanz_matrix_offen_idx'),
+    ('divergenz_marken_offen_quelle_idx'),
     ('dokument_archiv_baustelle_idx'), ('dokument_archiv_kategorie_idx'), ('dokumentationen_abteilung_idx'), ('dokumentationen_nummer_idx'),
     ('dokumentregister_kategorie_idx'), ('dokumentregister_modul_idx'), ('dokumentregister_quellen_idx'), ('dokumentregister_zeiger_offen_idx'),
     ('dokumentregister_zeiger_wurzel_idx'), ('dokumentregister_zeiger_ziel_idx'), ('durchfuehrung_befunde_datum_idx'), ('durchfuehrung_befunde_ma_idx'),
@@ -1277,7 +1284,10 @@ select s.indexname
 -- source  : supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql:43
 select pr.proname                                      as funktion,
        pg_get_function_identity_arguments(pr.oid)      as argumente,
-       md5(pg_get_functiondef(pr.oid))                 as koerper_abdruck
+       -- ⚠ CORRIGÉ 25.10 : `replace(…, chr(13), '')` AVANT le md5. Même défaut
+       -- que la sonde 37 — les corps des deux mondes ne diffèrent que par des
+       -- retours chariot, et l'empreinte brute criait un écart qui n'existe pas.
+       md5(replace(pg_get_functiondef(pr.oid), chr(13), '')) as koerper_abdruck
   from pg_proc pr
  where pr.pronamespace = 'public'::regnamespace
    and pr.proname = 'kraftstoff_anfrage_einreichen'
@@ -1485,26 +1495,24 @@ select grantee, table_name, privilege_type
 -- SONDE 34 — `anon` peut-il EXÉCUTER quelque chose ?
 -- attendu : 0 ligne. La révocation du 27.08 retire l'exécution à `anon` sur tout
 --           le schéma public. Une ligne = une fonction rouverte à l'anonyme.
---           ⚠ RECALAGE 25.10 — W477, TROISIÈME RÉCIDIVE, ET L'ATTENDU N'EST PAS
---           LE MÊME DANS LES DEUX MONDES :
---             · JUMEAU (staging)   : 0 ligne. Le correctif
---               20261024220000_w477_rueckfall_app_state_funktionen.sql est posé
---               AU STAGING SEULEMENT (commit 73690aba, « POSEE AU STAGING
---               SEULEMENT »). Une ligne app_state_* au jumeau = le correctif n'a
---               pas pris, ou a récidivé une QUATRIÈME fois.
---             · PRODUCTION          : SEPT lignes attendues tant que le correctif
---               n'y est pas posé — app_state_bereich_droles, app_state_drole,
---               app_state_lese_urteil, app_state_matrix_urteil,
---               app_state_override_uebernehmen, app_state_schreibrechte_garde,
---               app_state_signal_setzen. C'est une ASYMMETRIE CONNUE, pas une
---               dérive : elle se referme en posant 20261024220000 en production.
---           Les sept fonctions sont le contrôle que l'en-tête du correctif
---           demande de rejouer après pose (…w477_rueckfall…sql:52).
---           ⚠ TROU DE COUVERTURE NOMMÉ : cette sonde ne regarde que `anon`, et la
---           sonde 32 n'empreinte que les droits de TABLE. Aucune des 38 sondes
---           n'empreinte les droits d'EXÉCUTION de `authenticated` — or c'est
---           précisément ce que le correctif w477 accorde. Une perte d'EXECUTE
---           pour `authenticated` d'un seul côté passerait sous les 38 sondes.
+--           ⚠ MESURÉ LE 25.10, LES DEUX MONDES : **0 ligne DES DEUX CÔTÉS**,
+--           empreinte des droits `109bf6c5…` identique. L'attendu est donc
+--           **0 partout**, et il n'y a AUCUNE asymétrie à cet endroit.
+--           CE QUE J'AVAIS ÉCRIT LE 25.10 AU MATIN ÉTAIT PÉRIMÉ, et la cause
+--           mérite d'être retenue : j'attendais SEPT lignes en production sur la
+--           foi du message du commit 73690aba, « POSEE AU STAGING SEULEMENT ».
+--           C'était vrai à l'heure où ce message a été écrit, et faux ensuite :
+--           le correctif 20261024220000 a été posé EN PRODUCTION le 24.10 à
+--           20 h 45 UTC, sur le mot direct de Wilfrid.
+--           ⇒ **UN MESSAGE DE COMMIT DATE DE SON ÉCRITURE.** Il dit ce qui était
+--           vrai à cette minute, jamais ce qui est vrai aujourd'hui. Seule une
+--           mesure dit l'état d'un monde — c'est la leçon que cette sonde porte
+--           désormais, et elle valait pour mon propre attendu.
+--           Les sept fonctions app_state_* restent le contrôle que l'en-tête du
+--           correctif demande de rejouer après pose (…w477_rueckfall…sql:52).
+--           ⚠ Cette sonde ne regarde que `anon`, et la sonde 32 n'empreinte que
+--           les droits de TABLE : le point aveugle sur l'EXECUTE de
+--           `authenticated` est désormais couvert par la **SONDE 39**.
 -- source  : supabase/migrations/20260827140000_anon_execute_widerrufen.sql:178
 --           et supabase/migrations/20261024220000_w477_rueckfall_app_state_funktionen.sql
 select pr.proname as funktion,
@@ -1541,16 +1549,59 @@ select md5(string_agg(zeile, E'\n' order by zeile)) as schema_abdruck,
 -- attendu : la MÊME empreinte des deux côtés. C'est l'empreinte de corps dont
 --           parle la coordination ; une RPC reposée avec un corps d'hier la fait
 --           bouger sans qu'aucun nom ne manque.
+--           ⚠ CORRIGÉ 25.10 — CETTE SONDE NE POUVAIT PAS ÊTRE VERTE, PAR
+--           CONSTRUCTION. Mesure des deux mondes : 61 corps « différents », et
+--           ils ne diffèrent QUE par des retours chariot (`\r`). Témoin
+--           `kv_ts(p text)` : empreintes brutes différentes, empreintes sans
+--           `\r` IDENTIQUES des deux côtés (`07324fc2…`). Le `replace(…,
+--           chr(13), '')` ci-dessous est le correctif ; sans lui, la sonde
+--           produisait un rouge permanent — un faux rouge coûte aussi cher
+--           qu'un faux vert. La sonde 21 portait le même défaut, corrigée aussi.
 select md5(string_agg(zeile, E'\n' order by zeile)) as koerper_abdruck,
        count(*)                                     as funktionen
   from (select pr.proname || '|' || pg_get_function_identity_arguments(pr.oid)
-               || '|' || md5(pg_get_functiondef(pr.oid)) as zeile
+               || '|' || md5(replace(pg_get_functiondef(pr.oid), chr(13), '')) as zeile
           from pg_proc pr
          where pr.pronamespace = 'public'::regnamespace
            and pr.prokind = 'f') t;
 
+-- SONDE 39 — empreinte de l'EXÉCUTION pour `authenticated` (LE POINT AVEUGLE DE W477)
+-- POURQUOI ELLE EXISTE. La sonde 32 n'empreinte que les droits de TABLE ; la
+--           sonde 34 ne regarde que `anon`. Entre les deux, les droits
+--           d'EXÉCUTION de `authenticated` n'étaient empreints par AUCUNE sonde
+--           — or c'est exactement ce que le correctif w477 accorde, et w477a
+--           récidivé TROIS fois. Une perte d'`execute` pour `authenticated` d'un
+--           seul côté passait sous toutes les sondes. Trou nommé le 25.10 au
+--           matin, confirmé par la mesure, comblé ici.
+-- attendu : la MÊME empreinte des deux côtés, et `noch_offen_fuer_public` à ZÉRO.
+--           MESURÉ le 25.10 par la poseuse (les deux mondes) : **219 droits,
+--           identiques aux deux mondes, 0 fonction encore ouverte à `public`**,
+--           empreinte `e81c4b7f4a8ca53862f0743db85f8091`.
+--           ⚠ RÉSERVE SUR CETTE EMPREINTE, et elle est honnête : le md5 dépend du
+--           format exact de la ligne agrégée, et la requête de la poseuse n'est
+--           pas celle écrite ici. Les deux nombres (219 · 0) sont, eux,
+--           indépendants du format : ce sont eux qui valent comme attendu tant
+--           que CETTE sonde n'a pas été jouée une première fois. Au premier
+--           relevé, remplacer l'empreinte ci-dessus par celle qu'elle rend.
+-- `proacl is null` EST la récidive w477 : un proacl nul veut dire « EXECUTE à
+--           PUBLIC par défaut », ce que Postgres rend à chaque `create function`.
+--           C'est le mécanisme même du n°367 (27.08) et de w477.
+select md5(string_agg(zeile, E'\n' order by zeile))          as execute_abdruck,
+       count(*)                                              as rechte,
+       count(*) filter (where offen_fuer_public)             as noch_offen_fuer_public
+  from (select pr.proname || '|' || pg_get_function_identity_arguments(pr.oid) as zeile,
+               (pr.proacl is null
+                 or exists (select 1 from aclexplode(pr.proacl) a
+                             where a.grantee = 0 and a.privilege_type = 'EXECUTE')) as offen_fuer_public
+          from pg_proc pr
+         where pr.pronamespace = 'public'::regnamespace
+           and has_function_privilege('authenticated', pr.oid, 'execute')) t;
+
 -- =============================================================================
---  FIN — 38 sondes, de 00 à 37. Aucune écriture, aucun DDL : les 38
---  instructions commencent par SELECT ou WITH, et toutes passent un vrai moteur PostgreSQL.
+--  FIN — 39 sondes : 00 à 37, puis 39. (Il n'y a PAS de sonde 38 : le numéro 39
+--  a été donné par la coordination pour nommer le point aveugle de w477, et on
+--  ne renumérote pas un relevé déjà cité.)
+--  Aucune écriture, aucun DDL : les 39 instructions commencent par SELECT ou
+--  WITH, et toutes passent un vrai moteur PostgreSQL (banc-sondes.mjs).
 --  Le relevé se reporte dans TABLEAU-ECART.md, une ligne par sonde.
 -- =============================================================================

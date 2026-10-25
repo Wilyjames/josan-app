@@ -99,13 +99,52 @@ La **sonde 29** attendait « UNE ligne après le train 11 » pour
 `('material','teamleiter')`. **Elle en attend encore ZÉRO.** Balayage des 156 migrations
 de `origin/pose-train12` : les seules qui écrivent `app_state_bereich_standard` sont les
 cinq déjà citées au §10.2 plus `20261024182000` (qui ne la nomme qu'en commentaire).
-**L'`insert` Q5 n'a jamais été écrit.** Les comptes de la matrice restent donc
-**175 lignes / 17 teamleiter**, et les sondes 22 et 23 gardent leur attendu du 24.10.
+**L'`insert` Q5 n'a jamais été écrit** — et c'est désormais le comportement **voulu**
+(voir l'encadré ci-dessous). Les comptes de la matrice restent **175 lignes / 17
+teamleiter**, et les sondes 22 et 23 gardent leur attendu du 24.10.
 
-Conséquence, et c'est l'écart le plus net que ce recalage produit sans toucher une base :
-`MATERIAL_SCHREIBT` nomme le Teamleiter côté code (commit `12b30f83e`), la matrice
-serveur ne le nomme pas. **L'écran offre une écriture que le réseau refuse** — le n°403
-pris à l'envers.
+**Cet attendu a été REFAIT depuis les sources, tuple par tuple** (et non repris de la
+note du 24.10, qui citait des numéros de ligne) : les six migrations qui écrivent
+`app_state_bereich_standard` ont été dépouillées, leurs `insert` dédupliqués comme le
+fait `on conflict do nothing`, et le `delete` du 24.10 appliqué. Résultat :
+
+| | dérivé des sources, 25.10 |
+|---|---:|
+| lignes nettes | **175** |
+| domaines distincts | **35** |
+| lignes `drole='teamleiter'` | **17** |
+| `('material','teamleiter')` présent | **non** |
+
+> ⚠ **UNE RÉSERVE À TRANCHER, ET JE NE LA TAIS PAS.** La coordination rapporte, en
+> réfutant ma dette `material`, une matrice serveur à « **35 domaines, 105 lignes** ».
+> **Les 35 domaines concordent exactement ; les 105 lignes, non** — les sources en
+> dérivent **175**, et 175 − 105 = 70. Deux lectures possibles, et je n'ai pas de quoi
+> choisir depuis cette fenêtre : soit les 105 comptent autre chose (`app_state_schreibmatrix`,
+> ou un `count` filtré, ou 35 domaines × 3 rôles = 105), soit **70 lignes de droits
+> d'écriture manquent réellement en base**, ce qui serait un écart majeur et non
+> l'absence d'écart annoncée. **La sonde 22 rend ce nombre en clair** : son premier
+> relevé tranche. En attendant, l'attendu reste **175**, parce qu'il est dérivé des
+> sources et vérifiable, et le 105 est consigné comme **non réconcilié**.
+
+> ⚠ **CE QUE J'EN AVAIS CONCLU ÉTAIT FAUX, ET LA MESURE L'A RÉFUTÉ DES DEUX CÔTÉS.**
+> J'écrivais ici que `MATERIAL_SCHREIBT` nomme le Teamleiter côté code (commit
+> `12b30f83e`) alors que la matrice serveur ne le nomme pas — « l'écran offre une
+> écriture que le réseau refuse ». **Il n'en est rien.** Sur la tête posée,
+> `src/lib/roles.js` porte `MATERIAL_SCHREIBT=["master","chefin","einsatzleiter",`
+> `"material"]` — **le Teamleiter n'y est pas**, et la ligne dit pourquoi en propre :
+> « *24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter PERD l'écriture ici* ».
+> Le commit `12b30f83e` du lot T11 avait **rendu** `material` au Teamleiter en effaçant
+> cette ligne ; l'ordre du 24.10 l'a révisé, et la ligne de `roles.js` est désormais la
+> trace écrite de cet ordre.
+>
+> **L'absence de `('material','teamleiter')` dans la matrice serveur est donc CONFORME**
+> — code et serveur disent la même chose. Verdict : *conforme, ordre du 24.10*.
+>
+> **Mon erreur, à sa racine :** j'ai cru la citation de commit que le §10.2 portait, au
+> lieu d'aller lire `roles.js` **sur la tête posée**. C'est la même leçon que pour w477,
+> un cran plus loin : non seulement un message de commit date de son écriture, mais
+> **une note d'inventaire qui cite un commit en hérite la date**. La source vivante est
+> le fichier sur la tête, pas la note qui en parle.
 
 ### Une erreur de l'inventaire du 24.10, corrigée ici
 
@@ -122,25 +161,78 @@ corrigé avant la mesure et non après.**
    migrations neuves n'écrivent que cette table (+1 ligne nette, trois paires
    déplacées). Les sondes 22 et 23 comptent `app_state_bereich_standard`, pas celle-ci.
    Les sondes 06 et 36 verront la table et ses colonnes, **jamais son contenu**.
-2. **Aucune sonde n'empreinte les droits d'EXÉCUTION de `authenticated`.** La sonde 32
-   n'empreinte que les droits de **table** ; la sonde 34 ne regarde que `anon`. Or le
-   correctif w477 accorde `execute` à `authenticated` : une perte de ce droit d'un seul
-   côté passerait sous les 38 sondes. **C'est le point aveugle exact de la famille w477,
-   qui a récidivé trois fois.**
+2. ~~**Aucune sonde n'empreinte les droits d'EXÉCUTION de `authenticated`.**~~
+   **COMBLÉ : c'est la SONDE 39.** Le trou était réel — la sonde 32 n'empreinte que les
+   droits de **table**, la sonde 34 ne regarde que `anon`, et le correctif w477 accorde
+   `execute` à `authenticated`. La coordination a confirmé le point aveugle et l'a fait
+   mesurer. **Attendu, mesuré le 25.10 sur les deux mondes : 219 droits, identiques des
+   deux côtés, 0 fonction encore ouverte à `public`**, empreinte
+   `e81c4b7f4a8ca53862f0743db85f8091`.
+   ⚠ **Réserve sur cette empreinte seule** : un md5 dépend du format exact de la ligne
+   agrégée, et la requête de la poseuse n'est pas celle écrite dans `AUDIT-SONDES.sql`.
+   Les deux **nombres** (219 · 0) sont indépendants du format et valent comme attendu ;
+   l'empreinte se réancre au premier relevé de la sonde telle qu'elle est écrite.
 
-### W477 : l'attendu n'est pas le même dans les deux mondes
+### W477 : ~~l'attendu n'est pas le même dans les deux mondes~~ — **0 PARTOUT**
 
-`20261024220000` est posée **au staging seulement** (commit `73690aba`, « POSEE AU
-STAGING SEULEMENT »). Donc, pour la **sonde 34** :
+> **CORRIGÉ PAR LA MESURE DU 25.10.** J'avais écrit ici que la sonde 34 devait
+> attendre **0 ligne au jumeau et SEPT en production**, parce que `20261024220000`
+> était posée « au staging seulement ». **C'est faux.** Mesure des deux mondes :
+> **0 ligne des deux côtés**, empreinte des droits `109bf6c5…` identique. Le
+> correctif a été posé **en production le 24.10 à 20 h 45 UTC**, sur le mot direct
+> de Wilfrid.
+>
+> **D'où venait mon erreur, et elle se retient :** du message du commit `73690aba`,
+> « POSEE AU STAGING SEULEMENT ». Il était **vrai à l'heure où il a été écrit**, et
+> périmé quelques heures plus tard. **Un message de commit date de son écriture :**
+> il dit ce qui était vrai à cette minute, jamais ce qui est vrai aujourd'hui. Seule
+> une mesure dit l'état d'un monde — et cela valait pour mon propre attendu, pas
+> seulement pour le registre des migrations.
 
-* **jumeau** — 0 ligne `app_state_*` ; une ligne = le correctif n'a pas pris, ou quatrième récidive ;
-* **production** — **sept lignes attendues** tant que le correctif n'y est pas posé
-  (`app_state_bereich_droles`, `app_state_drole`, `app_state_lese_urteil`,
-  `app_state_matrix_urteil`, `app_state_override_uebernehmen`,
-  `app_state_schreibrechte_garde`, `app_state_signal_setzen`).
+**Attendu de la sonde 34 : 0 ligne, dans les deux mondes.** Les sept fonctions
+`app_state_*` restent le contrôle que l'en-tête du correctif demande de rejouer
+(`…w477_rueckfall…sql:52`).
 
-**C'est une asymétrie connue, pas une dérive.** Elle se referme en posant
-`20261024220000` en production — geste de pose, hors de cette fenêtre.
+### La MESURE du 25.10 — ce qu'elle a rendu, et ce qu'elle a corrigé ici
+
+Les deux mondes ont été mesurés le 25.10 par la **poseuse** (seule porteuse des jetons ;
+cette fenêtre n'en avait aucun, et l'a déclaré plutôt que de contourner).
+
+**Verdict d'ensemble : les deux mondes portent le MÊME schéma et le MÊME code.**
+
+**Le seul écart réel, et il est sans conséquence** — `tankbeleg_zuordnungen` porte **cinq
+colonnes de plus au jumeau** : `akteur_name`, `baustelle_text`, `freigegeben_von_name`,
+`zr_von`, `zr_bis`. **Aucune n'est nommée par le code produit sur cette table.** Le sens
+de l'écart est le bon : le jumeau en a plus, la production a tout ce que le code demande.
+Rien à poser, rien à retirer. C'est la sonde 36 (empreinte du schéma) qui le rend.
+
+**Quatre listes nominatives recalées sur la tête posée** (point ④ de la coordination) :
+sans elles, les sondes auraient annoncé « inconnus des sources » des objets que le train
+12 a légitimement posés — **des faux rouges, pas des écarts**.
+
+| sonde | objet ajouté à la liste des sources |
+|---|---|
+| **03** | les cinq versions `20261024180000`…`230000` (déjà faites plus haut) |
+| **09 / 10** | `divergenz_marke_aufheben`, `divergenz_quelle_aufheben` |
+| **16** | `divergenz_marken.quelle` |
+| **20** | `divergenz_marken_offen_quelle_idx` |
+
+**Deux sondes étaient cassées, pas les mondes** (point ② de la coordination) :
+
+* **sonde 37**, empreinte des corps de fonction — **jamais verte par construction**. Les
+  61 corps « différents » ne diffèrent **que par des retours chariot** (`\r`). Témoin
+  `kv_ts(p text)` : empreintes brutes différentes, empreintes sans `\r` **identiques des
+  deux côtés** (`07324fc2…`). Correctif : `replace(corps, chr(13), '')` avant le `md5`.
+* **sonde 21**, qui calculait aussi un `md5(pg_get_functiondef(…))`, **portait le même
+  défaut** et n'avait pas été signalée. Corrigée du même geste. Un faux rouge coûte aussi
+  cher qu'un faux vert, et celui-ci était permanent.
+
+**Une réserve maintenue, et elle ne se desserre pas** — la **sonde 13** a été **refusée
+par le lecteur** : elle porte les mots `insert`, `update`, `delete` comme **données**
+(ce sont les valeurs de `cmd` dans `pg_policies` qu'elle compare). La garde qui refuse
+une requête portant ces mots ne se desserre pas pour autant : **c'est la garde qui a
+raison d'être stricte**, et c'est à la sonde de se faire lire autrement si elle doit
+l'être. Elle reste donc **non jouée**, et son relevé le dit.
 
 ### Ce que ce recalage NE fait pas
 

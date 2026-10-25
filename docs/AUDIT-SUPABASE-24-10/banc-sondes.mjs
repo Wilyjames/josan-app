@@ -34,4 +34,4 @@ for (const b of blocs) {
   }
 }
 console.log(`sondes=${blocs.length} instructions=${instructions} syntaxe_fautive=${defauts} ecritures=${ecritures}`);
-process.exit(defauts === 0 && ecritures === 0 && blocs.length === 38 ? 0 : 1);
+process.exit(defauts === 0 && ecritures === 0 && blocs.length === 39 ? 0 : 1);

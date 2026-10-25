@@ -1,177 +1,167 @@
-# RENDU — AUDIT-SUPABASE · inventaire RECALÉ, sondes recevables, **mesure staging NON ACQUISE**
+# RENDU — AUDIT-SUPABASE · inventaire recalé, **mesure acquise**, instrument corrigé
 
-**Branche** `audit-supabase` · tête de départ `da24137a7` · recalage sur
-`origin/pose-train12` `23e1e03b` · 25.10.2026 · lecture seule tenue de bout en bout.
+**Branche** `audit-supabase` · départ `da24137a7` · recalé sur `origin/pose-train12`
+`23e1e03b` · 25.10.2026 · **lecture seule tenue de bout en bout, aucune base touchée.**
 
 ## En une ligne
 
-Les points 1, 3 et 4 de la mission sont **livrés** ; le point 2 — jouer les 38 sondes
-contre le staging — **n'a pas pu être exécuté**, et ce n'est pas un mur de réseau mais
-une **accréditation absente** : aucun jeton Supabase dans cette session. L'empêchement
-est mesuré, prouvé ligne par ligne, et il se lève avec **une** variable
-d'environnement. Conformément à l'ordre (« dis-le explicitement dans ton RENDU au lieu
-de contourner »), **rien n'a été contourné et aucun chiffre n'a été inventé.**
+La mesure des deux mondes a été jouée par la **poseuse** (seule porteuse des jetons —
+cette fenêtre n'en avait aucun et l'a déclaré au lieu de contourner). **Verdict : les
+deux mondes portent le même schéma et le même code.** Les cinq corrections d'instrument
+que sa mesure a prouvées sont posées ici, **y compris deux qui réfutent mes propres
+conclusions du matin**. Deux points restent ouverts et sont nommés, pas enterrés.
 
-## ① Le recalage — cinq migrations, et ce qu'elles déplacent
+## Les cinq corrections demandées — toutes posées
 
-`git fetch origin pose-train12` → tête `23e1e03b`. La tête que le brief nomme,
-`5dacd70bd`, en est l'**ancêtre direct** (`git merge-base --is-ancestor` → `EXIT=0`).
-Diff nominatif `da24137a7 → origin/pose-train12` sur `supabase/migrations/` :
-**cinq ajouts, zéro retrait, zéro modification.**
-
-| version | nature | effet sur l'attendu |
+| | correction | état |
 |---|---|---|
-| `20261024180000_semis_antraege_suit_le_code` | données (1 `update`) | `app_state_schreibmatrix` : `state:antraege`, `state:qualis` → `antraege`. Aucun DDL |
-| `20261024181000_semis_antraege_la_troisieme_paire` | données (1 `update`) | `app_state_schreibmatrix` : `state:statistik` → `antraege`. Aucun DDL |
-| `20261024182000_la_porte_abwesenheit_revient` | données (1 `insert`) | `app_state_schreibmatrix` : **+1 ligne**. Aucun DDL |
-| `20261024220000_w477_rueckfall_app_state_funktionen` | **droits seuls** | 7 fonctions `app_state_*` : `execute` retiré à `public`/`anon`, accordé à `authenticated`/`service_role`. Aucun DDL |
-| `20261024230000_t11_divergenz_gezielt_aufheben` | **DDL** | la **seule** qui déplace un nombre de l'inventaire |
+| **①** | **sonde 34** : attendu « 0 jumeau / 7 prod » → **0 partout**. w477 a été posée **en production le 24.10 à 20 h 45 UTC** | fait, avec la leçon inscrite dans la sonde |
+| **②** | **sonde 37** : `replace(corps, chr(13), '')` avant le `md5` — les 61 corps « différents » ne différaient que par des retours chariot | fait, **et la sonde 21 aussi** (voir plus bas) |
+| **③** | **sonde 39** : empreinte de l'`execute` de `authenticated`, écrite dans les sondes et son attendu dans l'inventaire (219 droits · 0 ouverte à `public`) | fait, **avec un banc qui prouve qu'elle détecte** |
+| **④** | **sondes 03 et 10** : listes recalées sur la tête posée — ce ne sont pas des écarts | fait, **et 09, 16, 20 avaient le même trou** |
+| **⑤** | **`material`/teamleiter** : écart réfuté → « conforme, ordre du 24.10 » | fait, après vérification dans `roles.js` |
 
-**Les neuf nombres, recalés** (détail et source de chacun : `INVENTAIRE-ATTENDU.md` §0 bis) :
+Plus les deux notes demandées : `tankbeleg_zuordnungen` (constaté, sans conséquence) et
+la réserve **inchangée** de la sonde 13.
 
-| | 24.10 | **recalé 25.10** |
-|---|---:|---:|
-| migrations | 151 | **156** |
-| colonnes | 3031 | **3032** |
-| colonnes clefs | 434 / 49 tables | **435 / 50 tables** |
-| fonctions | 280 | **282** |
-| index nommés | 363 | **364** |
-| tables · RLS · policies · triggers · enums · vues | 233 · 231 · 386 · 202 · 103 · 6 | **inchangés** |
+## Mes deux erreurs, et leur racine commune
 
-**La collision de version est tranchée**, exactement comme l'inventaire du 24.10 le
-proposait : `t11_divergenz` est renuméroté `20261024120000` → **`20261024230000`**
-(commit `fa86ec7d`, « après la w477 posée (220000), sinon l'outil la saute en silence »).
-`20261024120000_t10_divergenz…` reste sur sa branche, **toujours à ne pas poser**.
+Je les nomme en propre, parce que c'est la même faute commise deux fois.
 
-## ② La mesure staging — CE QUI A ÉTÉ TENTÉ, ET POURQUOI ELLE N'A PAS EU LIEU
+**① J'attendais SEPT lignes en production à la sonde 34.** Sur la foi du message du
+commit `73690aba` : « POSEE AU STAGING SEULEMENT ». C'était vrai à l'heure où ce message
+a été écrit, et faux quelques heures plus tard. → **Un message de commit date de son
+écriture.** Il dit ce qui était vrai à cette minute, jamais ce qui est vrai aujourd'hui.
 
-La porte SQL de la maison est `scripts/v10/balayage/sql-mondes.mjs` : API Management
-Supabase, `POST /v1/projects/<ref>/database/query`. Sept contrôles, tous dans cette
-fenêtre :
+**② J'annonçais un écart `material`/teamleiter entre le code et le serveur.** Sur la foi
+de la citation du commit `12b30f83e` que portait le §10.2 de l'inventaire. La tête posée
+dit le contraire, en clair : `MATERIAL_SCHREIBT=["master","chefin","einsatzleiter",`
+`"material"]`, avec le motif sur la même ligne — « *24.10.2026, ORDRE DE WILFRID
+(hotfix) : le Teamleiter PERD l'écriture ici* ». Le lot T11 avait rendu `material` au
+Teamleiter **en effaçant cette ligne** ; l'ordre du 24.10 l'a révisé. → **Une note
+d'inventaire qui cite un commit hérite la date de ce commit.** La source vivante est le
+fichier sur la tête posée, pas la note qui en parle.
 
-| contrôle | résultat | ce qu'il prouve |
-|---|---|---|
-| `SUPABASE_ACCESS_TOKEN`, `KEY_STAGING`, `KEY_PROD`, `DATABASE_URL`, `POSTGRES_*` | **toutes absentes** | aucune accréditation de base dans la session |
-| `~/.supabase/access-token` | `No such file or directory` | le second repli de la porte est vide |
-| `.env` à la racine | **absent** (seul `.env.example`, ignoré par git) | les adresses ne sont pas lisibles localement |
-| `node scripts/v10/balayage/sql-mondes.mjs staging "select current_database()"` | **`EXIT=1`** · `aucun jeton Supabase : ni SUPABASE_ACCESS_TOKEN dans l'environnement, ni /root/.supabase/access-token` | la porte refuse, et elle dit pourquoi |
-| `curl https://api.supabase.com/v1/projects` | **HTTP 401** | **le réseau passe** — il ne manque que le jeton |
-| `curl https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/` | **HTTP 401** | le projet staging répond — il ne manque que la clé |
-| TCP `db.sbiwnyrmfroabvnbjslj.supabase.co:5432` | `No address associated with hostname` | **`psql` n'est pas la voie** : egress HTTPS, pas de Postgres direct |
+**La racine est une seule :** j'ai traité des traces écrites comme des états. Je n'avais
+pas de jeton pour mesurer — c'était vrai et je l'ai dit —, mais `roles.js` sur la tête
+posée était à **un `git show`** de distance, et je ne l'ai pas lu. **Ce qui était
+vérifiable sans jeton devait l'être avant d'être affirmé.** Les deux lignes d'écart sont
+corrigées ; la leçon est écrite dans l'inventaire, à l'endroit même des deux erreurs.
 
-**Les deux 401 sont le cœur du constat : les hôtes répondent, ils refusent un appel non
-signé.** Il n'y a donc rien à débloquer côté réseau — il manque **un jeton Supabase en
-lecture**, posé dans les variables d'environnement de l'environnement cloud sous le nom
-**`SUPABASE_ACCESS_TOKEN`** (le nom que lit `sql-mondes.mjs`, et la CLI `supabase`
-elle-même). Il se pose dans les réglages de l'environnement — menu de l'environnement
-cloud dans la barre de titre de la session, puis *Edit* — et une **nouvelle session** le
-reçoit. `VITE_SUPABASE_URL_STAGING` à côté (l'adresse seule suffit à cette porte) évite
-de nommer le `ref` à la main. **Aucun secret n'est à coller dans une conversation.**
+## Ce que j'ai trouvé en appliquant les corrections
 
-Les deux mondes, pour qu'aucune colonne ne se trompe de voisine (`docs/STAGING.md:11`) :
-**jumeau = `sbiwnyrmfroabvnbjslj`** (`josan-staging`) · **production =
-`uvtruhrykxkvjutbzkup`** (`josan`). La production n'a reçu aucun appel de cette fenêtre.
+**La sonde 21 portait le défaut de la sonde 37, et personne ne l'avait signalé.** Elle
+calcule aussi un `md5(pg_get_functiondef(…))` — donc le même rouge permanent par retour
+chariot, sur la RPC du lot Weg-Toleranz. Corrigée du même geste.
 
-## ③ Le tableau d'écart — rempli, et honnête sur ce qu'il ne sait pas
+**Trois listes de plus avaient le trou de la ④.** La coordination nommait les sondes 03
+et 10 ; les sondes **09**, **16** et **20** portent des listes nominatives qui ignoraient
+aussi les objets du train 12. Ajoutés : les deux RPC `divergenz_*_aufheben` (09 et 10),
+`divergenz_marken.quelle` (16), `divergenz_marken_offen_quelle_idx` (20). Sans cela la
+16 et la 20 n'auraient rien crié — elles auraient simplement **cessé de vérifier** les
+objets neufs, ce qui est plus discret et pas moins grave.
 
-`TABLEAU-ECART.md` porte désormais les **38 lignes**, chacune avec son attendu **recalé**
-et son verdict. Le verdict de toute la colonne jumeau est le mot qui manquait au
-vocabulaire du 24.10 :
+## ⚠ DEUX POINTS OUVERTS — je ne les enterre pas
 
-> **`NICHT_GEMESSEN`** — aucune mesure n'a eu lieu sur ce monde.
+**① Sonde 22 : « 105 lignes » contre 175 dérivées des sources.** En réfutant mon écart
+`material`, la coordination rapporte une matrice serveur à « 35 domaines, **105**
+lignes ». J'ai **redérivé l'attendu depuis les sources, tuple par tuple** : les six
+migrations qui écrivent `app_state_bereich_standard` dépouillées, leurs `insert`
+dédupliqués comme le fait `on conflict do nothing`, le `delete` du 24.10 appliqué.
 
-**« vide mesuré » ≠ « vide non mesuré », et ce tableau est du second genre.** Aucune case
-ne doit être lue comme un `GRUEN`. Deux verdicts ont été ajoutés au vocabulaire :
-`NICHT_GEMESSEN`, et `ASYMMETRIE_GEWOLLT` pour les deux asymétries **voulues** entre les
-mondes (sondes 31 et 34).
+| | dérivé des sources |
+|---|---:|
+| lignes nettes | **175** |
+| domaines distincts | **35** |
+| `drole='teamleiter'` | **17** |
 
-## ④ CE QUE LE RECALAGE A TROUVÉ SANS TOUCHER UNE BASE — cinq écarts nommés
+**Les 35 domaines concordent exactement. Les 105 lignes, non** — et 175 − 105 = **70**.
+Deux lectures, et je n'ai pas de quoi choisir d'ici : soit les 105 comptent autre chose
+(`app_state_schreibmatrix` ? un `count` filtré ? 35 domaines × 3 rôles = 105 ?), soit
+**70 lignes de droits d'écriture manquent réellement en base** — ce qui serait un écart
+majeur, et l'inverse de l'absence d'écart annoncée. **La sonde 22 rend ce nombre en
+clair : son premier relevé tranche.** L'attendu reste **175**, parce qu'il est dérivé des
+sources et vérifiable ligne à ligne. Consigné comme **non réconcilié**, pas comme vert.
 
-Aucun n'est une mesure de base : les cinq se lisent dans les **sources**, et les cinq
-sont des pièges posés sous la mesure qui viendra.
+**② Sonde 13 : non jouée, et c'est le dernier trou de couverture ouvert.** Refusée par le
+lecteur parce qu'elle porte `insert`/`update`/`delete` **comme données** (les valeurs de
+`cmd` dans `pg_policies`). **La garde ne se desserre pas** — c'est elle qui a raison
+d'être stricte, et c'est à la sonde de se faire lire autrement. Mais tant qu'elle n'est
+pas jouée, **une dérive de la COMMANDE d'une policy — un `select` devenu `all`, c'est-à-dire
+une écriture offerte — n'est vue par aucune sonde.**
 
-1. **W477, et c'est le point que le brief demande de surveiller : l'attendu N'EST PAS LE
-   MÊME DANS LES DEUX MONDES.** `20261024220000` est posée **au staging seulement**
-   (commit `73690aba`, « POSEE AU STAGING SEULEMENT »). Donc sonde 34 — **jumeau : 0
-   ligne** ; **production : SEPT lignes attendues** (`app_state_bereich_droles`,
-   `app_state_drole`, `app_state_lese_urteil`, `app_state_matrix_urteil`,
-   `app_state_override_uebernehmen`, `app_state_schreibrechte_garde`,
-   `app_state_signal_setzen`) tant que le correctif n'y est pas posé. **C'est une
-   asymétrie connue, pas une dérive** — et sans ce recalage, la première mesure de
-   production l'aurait criée comme une quatrième récidive.
-2. **Le point aveugle qui explique les trois récidives de w477.** La sonde 32
-   n'empreinte que les droits de **table** ; la sonde 34 ne regarde que **`anon`**.
-   **Aucune des 38 sondes n'empreinte les droits d'EXÉCUTION de `authenticated`** — or
-   c'est précisément ce que le correctif w477 accorde. Une perte de cet `execute` d'un
-   seul côté **passerait sous les 38 sondes**. Trou de couverture nommé, non comblé par
-   cette fenêtre (ce serait une 39ᵉ sonde, et le brief en nomme 38).
-3. **Un faux rouge déjà armé dans l'attendu du 24.10, corrigé AVANT la mesure.**
-   L'attendu de la sonde 26 disait « UNE SEULE ligne ». Son filtre est
-   `proname like 'divergenz%'` : il rend **toutes** les fonctions du préfixe, dont
-   `divergenz_offen` et `divergenz_setzen`, présentes depuis le 12.09 et listées au §4
-   du même inventaire (l. 954-955). Un relevé à trois lignes aurait été lu comme un
-   écart. L'attendu est maintenant **CINQ lignes** après la pose, et le verdict se prend
-   sur une seule : **six** lignes = `divergenz_aufheben(text,text)` a survécu au `drop`,
-   et le « lever tout » non borné est resté ouvert.
-4. **`material` n'est pas revenu, et le code dit l'inverse du serveur.** La sonde 29
-   attendait « UNE ligne après le train 11 ». Les trains 11 **et** 12 sont posés, et
-   balayage des **156** migrations : **aucune** n'insère `('material','teamleiter')`.
-   L'attendu reste **0** — mais ce 0 n'est plus un repos, c'est une **dette de pose** :
-   `MATERIAL_SCHREIBT` nomme le Teamleiter côté code (commit `12b30f83e`), la matrice
-   serveur ne le nomme pas. **L'écran offre une écriture que le réseau refuse** — le
-   n°403 pris à l'envers. Les comptes 22/23 restent donc **175 / 17**.
-5. **Les trois migrations de données du 24.10 au soir ne sont vues par aucune sonde.**
-   Elles n'écrivent que `app_state_schreibmatrix` (+1 ligne nette, trois paires
-   déplacées de `abwesenheit` vers `antraege`). Les sondes 22 et 23 comptent
-   `app_state_bereich_standard` ; les sondes 06 et 36 verront la table et ses colonnes,
-   **jamais son contenu**. Second trou de couverture, nommé.
+## Ce que la colonne « mesuré » du tableau contient vraiment
 
-## Le banc — ce qui est VERT, et ce qu'il prouve exactement
+La coordination m'a transmis le **verdict d'ensemble** et les relevés nominatifs de **six
+sondes** (22, 23/29, 34, 36, 37, 39). **Les sorties des 32 autres ne sont pas venues
+ici.** Le tableau le dit case par case, avec trois marques distinctes :
+
+* **`GRUEN` + un nombre** — relevé transmis et reporté. Preuve complète.
+* **`GRUEN (verdict d'ensemble)`** — couvert par le verdict de la poseuse ; **la sortie
+  de cette sonde n'a pas été vue ici.** Report de confiance, pas un relevé.
+* **`NICHT_GELESEN`** — non jouée. Une seule : la 13.
+
+C'est la règle de ce matin — **« vide mesuré » ≠ « vide non mesuré »** — appliquée au
+mesuré : **un verdict d'ensemble n'est pas 39 relevés**, et je ne le maquille pas en 39
+cases vertes.
+
+## L'écart réel, le seul
+
+`tankbeleg_zuordnungen` porte **cinq colonnes de plus au jumeau** — `akteur_name`,
+`baustelle_text`, `freigegeben_von_name`, `zr_von`, `zr_bis`. **Aucune n'est nommée par
+le code produit sur cette table**, et le sens est le bon : le jumeau en a plus, la
+production a tout ce que le code demande. `ASYMMETRIE_OHNE_FOLGE` — constaté, rien à
+poser, rien à retirer. Rendu par la sonde 36.
+
+## Les bancs — ce qui est vert, et ce que chacun prouve
 
 ```
 node docs/AUDIT-SUPABASE-24-10/banc-sondes.mjs docs/AUDIT-SUPABASE-24-10/AUDIT-SONDES.sql
-→ sondes=38 instructions=38 syntaxe_fautive=0 ecritures=0        EXIT=0
+→ sondes=39 instructions=39 syntaxe_fautive=0 ecritures=0            EXIT=0
+
+node docs/AUDIT-SUPABASE-24-10/banc-sonde39.mjs
+→ {"execute_abdruck":"6249f43b…","rechte":2,"noch_offen_fuer_public":1}
+→ SONDE 39 : DETECTE (rechte=2, ouverte_a_public=1)                   EXIT=0
 ```
 
-Un vrai moteur PostgreSQL **en mémoire** (PGlite), base **nue**, aucune base distante.
-Il découpe les 38 sondes, soumet chacune au moteur et **distingue les causes de refus** :
-une `42601 syntax_error` est un défaut de la sonde, une table absente sur une base nue
-n'en est pas un. Il vérifie aussi qu'aucune instruction ne commence par `insert`,
-`update`, `delete`, `drop`, `alter`, `create`, `grant`, `revoke`, `truncate`, `set` ni
-`do`.
+Le premier : un vrai moteur PostgreSQL **en mémoire** (PGlite), base nue. Il découpe les
+39 sondes, soumet chacune au moteur et **distingue les causes de refus** — une `42601
+syntax_error` est un défaut de la sonde, une table absente sur une base nue n'en est pas
+un. Il vérifie aussi qu'aucune instruction ne commence par `insert`, `update`, `delete`,
+`drop`, `alter`, `create`, `grant`, `revoke`, `truncate`, `set` ni `do`.
 
-**Ce qu'il prouve :** les 38 sondes **parsent** après mon recalage, et elles sont en
-**lecture seule** — vérifié par un moteur, pas par relecture.
-**Ce qu'il ne prouve pas, et je ne le déguise pas :** il ne dit **rien** de l'état des
-deux mondes. Aucune valeur de ce RENDU ne vient d'une base. Le banc du 24.10 annoncé
-« validé sur PGlite » n'existait pas comme fichier dans le dépôt ; celui-ci y est.
+Le second, **neuf** : la sonde 39 est la seule que cette fenêtre a écrite, et parser ne
+suffit pas pour une sonde de sécurité. Deux fonctions sont semées sur le moteur — l'une
+refermée comme le fait w477, l'autre laissée ouverte à `PUBLIC` — et la sonde doit rendre
+`rechte=2, noch_offen_fuer_public=1`. **Elle le rend.** Le mécanisme même de w477
+(`proacl is null` = `EXECUTE` à `PUBLIC` par défaut à chaque `create function`) est donc
+détecté, pas seulement écrit.
+
+`eslint` zéro sur les deux.
+
+**Ce qu'aucun des deux ne prouve, et je ne le déguise pas :** ils ne disent rien de
+l'état des deux mondes. Toute valeur de monde dans ce RENDU vient de la poseuse.
 
 ## Garde-fous tenus
 
 * **Lecture seule absolue.** Aucun `INSERT`/`UPDATE`/`DELETE`/DDL, aucune migration
-  appliquée, aucune base écrite. Les seuls appels sortants sont **trois lectures** :
-  deux `curl` qui ont reçu `401`, et un `select current_database()` **refusé avant
-  d'atteindre le réseau** (jeton absent).
-* **Jamais la production.** Aucun appel vers `uvtruhrykxkvjutbzkup`. Sa colonne porte
-  *hors fenêtre* dans les 38 lignes du tableau.
-* **Rien hors de ma branche.** Quatre fichiers, tous à moi : `RENDU.md` et les trois de
-  `docs/AUDIT-SUPABASE-24-10/`, plus le banc neuf dans ce même dossier. Aucun fichier
-  d'un autre lot, aucun `src/`, aucune migration.
-* **Aucun secret.** Pas de mot de passe de campagne, pas de clé, pas de jeton — ni dans
-  un fichier, ni dans un message, ni dans un journal. Les deux `ref` de projet publiés
-  ici sont déjà dans le dépôt (`docs/STAGING.md:11`).
-* **Aucun chiffre inventé.** Les cases non mesurées sont vides et portent
-  `NICHT_GEMESSEN`.
+  appliquée, aucune base distante touchée — ni ce matin, ni après la mesure. Les bancs
+  n'écrivent que dans une base jetable en mémoire.
+* **Jamais la production.** Aucun appel vers `uvtruhrykxkvjutbzkup` depuis cette fenêtre.
+* **Rien hors de ma branche.** Six fichiers, tous à moi : `RENDU.md` et les cinq de
+  `docs/AUDIT-SUPABASE-24-10/`. Aucun fichier d'un autre lot, aucun `src/`, aucune
+  migration.
+* **Aucun secret.** Pas de mot de passe de campagne, pas de clé, pas de jeton. Les deux
+  `ref` de projet cités sont déjà dans le dépôt (`docs/STAGING.md:11`).
+* **Aucun chiffre inventé, aucun chiffre réconcilié de force.** Le 105 contre 175 est
+  consigné comme non réconcilié, pas moyenné ni choisi.
 
-## CE QU'IL RESTE À FAIRE, ET PAR QUI
+## Ce qu'il reste, et pour qui
 
 | | geste | pour qui |
 |---|---|---|
-| 1 | poser **`SUPABASE_ACCESS_TOKEN`** (lecture) dans les variables de l'environnement cloud, + `VITE_SUPABASE_URL_STAGING` | **Wilfrid / la coordination** — une nouvelle session le reçoit |
-| 2 | rejouer les 38 sondes **sur le jumeau**, reporter les sorties dans la colonne *mesuré · jumeau* | une fenêtre de lot, dès le jeton posé |
-| 3 | les 38 sondes **en production** | **le guichet seul** — jamais une fenêtre de lot |
-| 4 | poser `20261024220000` (w477) **en production** pour refermer l'asymétrie de la sonde 34 | **le guichet** |
-| 5 | écrire l'`insert` Q5 `('material','teamleiter')`, ou trancher que le code recule | **la coordination** — la sonde 29 est déjà sa recette |
-| 6 | une 39ᵉ sonde pour l'`execute` de `authenticated`, et une 40ᵉ pour le contenu de `app_state_schreibmatrix` | à décider — les deux trous sont nommés |
+| 1 | **trancher la sonde 22** : d'où viennent les 105 lignes, ou les 70 manquent-elles ? Un relevé de la sonde 22 suffit | la poseuse / la coordination |
+| 2 | **faire lire la sonde 13**, ou acter que la dérive de commande d'une policy reste non couverte | la coordination |
+| 3 | réancrer l'empreinte de la sonde 39 au premier relevé de la sonde **telle qu'elle est écrite** (les nombres 219 · 0 valent déjà) | la poseuse |
 
-Le point **1** est le seul qui bloque. Tout le reste est prêt et vert.
+Tout le reste est posé et vert. La branche peut monter au train 14.
