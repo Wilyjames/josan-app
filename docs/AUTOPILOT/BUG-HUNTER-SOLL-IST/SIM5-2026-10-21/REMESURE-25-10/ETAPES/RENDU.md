@@ -205,6 +205,49 @@ contre-épreuve avant sa première exécution.
 
 Détail (par instance, par assertion) dans `ist/chapitre-08.json`.
 
+## Chapitre 9 — bilan partiel (S042-S044 mesurés ; S045-S047 restent NOT_RUN)
+
+Mécanisme lu dans App.jsx AVANT d'écrire les scripts (pas deviné) :
+Krankmeldung telefonisch = décision immédiate pour Einsatzleitung/Chefin/
+Teamleiter ; Urlaub telefonisch = décision immédiate seulement pour Chefin/
+Teamleiter ; Verwaltung ne décide jamais immédiatement, quel que soit le
+type ; une AU jointe verrouille la décision tant qu'elle n'a pas été ouverte
+**dans la session en cours** (état React local, non persisté au rechargement
+— constat, pas un défaut).
+
+- **S042-M01 (Alice)** : **PASS_PARTIEL**, le cas le plus complet — P01
+  (déclaration+AU conservées) et **P02 confirmé de bout en bout** (verrou
+  avant/après ouverture de l'AU, fermeture de sa prévisualisation, décision
+  réussie, persistance après rechargement). P04 non applicable (aucun
+  Einsatz pour Alice sur cette période dans ce staging).
+- **S042-M03/M04/M05** : **PASS_PARTIEL** — déclaration confirmée, AU et
+  décision non rejoués par sujet (mécanisme déjà confirmé sur Alice).
+- **S043-M02 (Benoit)** : **PASS** complet — Verwaltung ne décide jamais
+  immédiatement (contre-épreuve propre sur Krankmeldung, pourtant sofort
+  pour d'autres rôles), la reprise par le chefin ne crée aucun doublon.
+  **S043-M03 (Cem)** : PASS_PARTIEL. **M01/M04/M05** : NOT_RUN.
+- **S044-M04 (Daria)** et **M05 (Elena)** : **PASS_PARTIEL** — la distinction
+  par type ET par rôle est confirmée proprement : Einsatzleitung+Krankmeldung
+  = sofort (Daria), Einsatzleitung+Urlaub = en attente (Elena), Chefin = les
+  deux types sofort (Daria).
+- **Candidat de défaut, bien isolé** (voir `ist/chapitre-09-s042-s044.json`)
+  : le Teamleiter voit un formulaire « Abwesenheit erfassen » entièrement
+  actif (bouton non désactivé, saisie acceptée) dont l'écriture est refusée
+  EN SILENCE par le serveur — confirmé par la console du navigateur
+  elle-même : *« Keine Berechtigung: Rolle „Teamleiter' darf im Bereich
+  „Abwesenheiten' nicht schreiben »*, jamais montrée à l'écran (ni toast, ni
+  message dans le formulaire). Deux sujets distincts, même résultat. Les
+  exigences transverses « droits effectifs, pas un menu seul » et « erreurs
+  visibles » sont l'une et l'autre en défaut, que l'intention soit de donner
+  ce droit au Teamleiter ou non — arbitrage à Wilfrid/la coordination.
+  S044-M01/M03 restent NOT_RUN de ce fait (aucune décision Teamleiter
+  démontrable) ; **M02** NOT_RUN (aucun cas préparé).
+
+Détail (par instance, par assertion) dans `ist/chapitre-09-s042-s044.json`.
+S045 (AU nachreichen), S046 (disponibilité + chevauchement) et S047 (chaîne
+de remplacement Einsatzleitung) n'ont pas encore été abordés dans cette
+passe.
+
 ## Avant la reprise : le mur rencontré, et la préparation documentaire (archive, pour mémoire)
 
 Suivant le message de d2 (« MUR CONNU, essaie TA connexion UNE fois ; si le
@@ -267,10 +310,20 @@ conformément à §0 de `CONSIGNES-SIM5.md` (« la preuve d'écran vient avant �
 
 ## Prochaine action exacte
 
-1. Chapitre 9 (`LISTE-ORDONNEE-PAR-CHAPITRE.md`), en continuant l'ordre
-   (pas de chapitre 6 dans mon périmètre : il saute de 5 à 7, classé à part).
+1. Chapitre 9, suite : S045 (AU nachreichen), S046 (disponibilité +
+   chevauchement), S047 (chaîne de remplacement Einsatzleitung) — pas encore
+   abordés. Puis chapitre 10 (`LISTE-ORDONNEE-PAR-CHAPITRE.md`), en
+   continuant l'ordre (pas de chapitre 6 dans mon périmètre : il saute de 5
+   à 7, classé à part).
 2. Dettes laissées en chemin, à reprendre quand utile (aucune ne bloque la
    suite du fil principal) :
+   - Chapitre 9 : S042.P02/P04 par sujet (M03-M05) ; S043 sur M01/M04/M05 ;
+     S044 sur M02, et M01/M03 une fois le candidat de défaut Teamleiter
+     arbitré (voir ci-dessous).
+   - Candidat de défaut chapitre 9 (Teamleiter : formulaire actif, écriture
+     refusée en silence par le serveur — « Keine Berechtigung » capturée en
+     console, jamais montrée à l'écran) : à faire arbitrer par Wilfrid/la
+     coordination — pas à corriger de ma propre initiative.
    - Chapitre 8 : S037.P02/P03/P04 à rejouer par sujet (M02-M05, pas
      seulement Alice) ; S038-M01/M02/M03 (dépôt self-service frais) ; toute
      la chaîne S039→S040→S041 avec un sélecteur de ligne désambiguïsé par
