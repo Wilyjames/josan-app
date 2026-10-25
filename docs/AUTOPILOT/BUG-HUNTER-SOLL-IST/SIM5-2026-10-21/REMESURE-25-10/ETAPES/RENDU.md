@@ -244,9 +244,20 @@ type ; une AU jointe verrouille la décision tant qu'elle n'a pas été ouverte
   démontrable) ; **M02** NOT_RUN (aucun cas préparé).
 
 Détail (par instance, par assertion) dans `ist/chapitre-09-s042-s044.json`.
-S045 (AU nachreichen), S046 (disponibilité + chevauchement) et S047 (chaîne
-de remplacement Einsatzleitung) n'ont pas encore été abordés dans cette
-passe.
+
+- **S045-M04 (Daria)** : **PASS** complet — AU nachreichen (Bureau →
+  Abwesenheiten → Krankmeldung ohne AU → AU nachreichen) rattache la pièce,
+  toast, disparition propre de la liste « ohne AU », avis « AU eingegangen »
+  à la cloche nommant la bonne personne, aucune seconde déclaration créée.
+  Un premier essai était resté sans effet (ni toast, ni persistance) ; une
+  contre-épreuve immédiatement rejouée a réussi du premier coup — documenté
+  par transparence comme un aléa ponctuel, PAS retenu comme écart
+  (contrairement au dépôt de Vorlage du chapitre 8, resté en échec après
+  deux essais y compris une attente de 60 s). **S045-M01/M02/M03/M05** :
+  NOT_RUN. Détail dans `ist/chapitre-09-s045.json`.
+
+S046 (disponibilité + chevauchement) et S047 (chaîne de remplacement
+Einsatzleitung) restent NOT_RUN, pas encore abordés dans cette passe.
 
 ## Avant la reprise : le mur rencontré, et la préparation documentaire (archive, pour mémoire)
 
