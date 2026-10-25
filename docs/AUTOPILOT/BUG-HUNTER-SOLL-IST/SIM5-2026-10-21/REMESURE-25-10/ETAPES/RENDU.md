@@ -407,6 +407,100 @@ réutilisé pour les deux étapes.
 
 Détail (par instance, par assertion) dans `ist/chapitre-12.json`.
 
+## Chapitre 13 — bilan (7 instances, S065 + S066) — écart confirmé à l'écran
+
+Premier passage de ce lot sur le module Fahrgemeinschaft. **Build servi relevé
+au début ET à la fin de chaque étape — `index-BpVJWF4F.js` des quatre côtés :
+aucun chapitre mixte ici** (le train 24 n'était pas encore posé à l'heure de
+cette mesure).
+
+Mécanisme lu dans le code AVANT d'écrire les scripts : le module tient **deux
+registres** (`repository.js:385`) — les Fahrten saisies à la main (`FAHRG_KEY`,
+onglet « Fahrten », le geste de S065) et les Fahrgemeinschaften traitées
+(`FAHRGN_KEY`, issues des Vorschläge). Octobre 2026 étant clos (même verrou
+qu'aux chapitres 11 et 12), les trajets d'exercice ont été posés sur le
+02.11.2026 et le 03.11.2026, hors du mois fermé.
+
+**Précondition tenue sans rien créer** : conduire exige un Führerschein au
+dossier (règle 7 / Wortlaut 170). Seuls Benoit (M02) et Cem (M03) en ont un dans
+ce staging, posés au chapitre 11. **Aucun nouveau permis n'a été créé ici pour
+faire passer une mesure** : M02 joue le conducteur qui défaille, M03 le
+remplaçant, et M01/M04/M05 sont mesurés dans le seul rôle que leur état permet —
+passagers.
+
+### S065 — « Nous préparons un trajet à la main » : S065-M01 et S065-M02 FAILED
+
+- **Ce qui passe.** **P01** : après rechargement, la Fahrt conserve tous ses
+  champs (Baustelle, 🕓 06:15, « Abfahrtsort: Sammelplatz Musterweg 1 »,
+  « Fahrer: Benoit Muster », « 👷 Alice Muster », « 2 Platz/Plätze frei »).
+  **P04** : le bureau relit bien qui est réellement prévu.
+- **Ce qui ne passe pas.** **P02 et P03**, observés faux sur les deux comptes
+  ouverts séparément : ni le conducteur (M02) ni la passagère (M01) ne voient le
+  trajet. Leur panneau « MEINE FAHRGEMEINSCHAFT » (`/ma/profil`) s'affiche et
+  rend « Aktuell bist du in keiner bestätigten Fahrgemeinschaft », sans aucun
+  geste (Ich komme 0, Problem melden 0, Kann nicht mitfahren 0).
+- **N01 et N02 : `null`**, non observables — une Fahrt saisie à la main ne porte
+  aucun état d'accord, donc la garde « information partagée ≠ accord » ne peut
+  être ni tenue ni mise en défaut.
+
+### S066 — « Le conducteur de B devient indisponible »
+
+Par acteur, puisqu'un partiel non décomposé n'est pas exploitable :
+
+| Instance | Statut | Ce qui passe | Ce qui ne passe pas |
+|---|---|---|---|
+| **S066-M02** (Benoit, le conducteur qui défaille) | FAILED | P02, P03, P04, N02 — c'est SON remplacement qui a été joué | P01 ; **P05 `null`**, non relu après la correction (il n'est plus conducteur à ce moment-là) |
+| **S066-M03** (Cem, le remplaçant) | FAILED | P02, P03, P04, N02 | P01, P05 — il devient conducteur et ne le voit pas depuis son compte |
+| **S066-M01** (Alice, passagère d'origine) | FAILED | P02, P03, P04, N02 | P01, P05 |
+| **S066-M04** (Daria, passagère ajoutée) | FAILED | P02, P03, P04, N02 — son absence de permis a servi à prouver P03 | P01, P05 |
+| **S066-M05** (Elena) | **NOT_RUN** | — | jamais placée dans un trajet de cette passe ; prévisible n'est pas prouvé |
+
+- **P02 confirmé** : conducteur remplacé par « ✎ Fahrt bearbeiten » — le chemin
+  que le texte source nomme lui-même (« Fahrer wechseln **ou** l'édition du
+  trajet »). Toast « Fahrt geändert ✓ », et après rechargement la carte porte
+  « Fahrer: Cem Muster » là où elle portait « Fahrer: Benoit Muster ».
+- **P03 confirmé par contre-épreuve, sans créer la moindre donnée** : Daria
+  Muster, sans Führerschein au dossier, est **refusée net** — « Kein Fahrer ohne
+  Führerschein im Dossier — Führerschein fehlt. Im Fuhrpark ▸
+  Führerschein-Datenbank hinterlegen (Wortlaut 170). » — puis Cem, qui en a un,
+  est accepté. La porte du permis est donc bien rejouée au changement de
+  conducteur, pas seulement à la création.
+- **P04 confirmé** : Abfahrt 06:15 → 05:45, Abfahrtsort → « Sammelplatz Bahnhof
+  2, Gelsenkirchen », passagers corrigés (Daria ajoutée, « 1 Platz/Plätze frei »).
+  Le toast de l'Einsteigen n'a pas été capté ; l'effet, lui, est confirmé après
+  rechargement — c'est le fait qui compte, pas le toast.
+- **N02 confirmé** : une Fahrt témoin du 03.11, même chantier, est relue **mot
+  pour mot identique** avant et après la correction du 02.11.
+- **P01 en échec, et structurellement** : aucun signalement n'apparaît dans
+  Probleme, et aucun ne *peut* y apparaître — le panneau salarié n'offre pas
+  « Problem melden » pour ce trajet, et l'onglet Probleme du bureau porte 9 cas
+  ouverts dont **0** pour notre Fahrt.
+- **N01 : `null`** — « geklärt » ne peut pas être exercé faute de cas à clore.
+
+### L'écart, et ce qui lui manque encore
+
+`ABW-S065-S066-DEUX-REGISTRES-01` (recette pas à pas dans
+`ist/chapitre-13.json`) : **un trajet saisi à la main n'atteint jamais le compte
+des participants.** Le texte source de S065 demande pourtant d'ouvrir « le même
+trajet » depuis les comptes du conducteur et des passagers et d'y répondre ; et
+S066 veut que le conducteur signale depuis son compte et que « le nouveau trajet
+soit lisible pour ceux qui le feront ». Cinq lectures de compte, quatre
+personnes distinctes, le même écran vide à chaque fois.
+
+Deux choses manquent, et je les nomme plutôt que de les combler par une
+supposition :
+
+1. **La contre-vérification par un agent distinct** qu'exige
+   `CONSIGNES-SIM5.md` §8. La reproduction, elle, a été exécutée.
+2. **Le cas positif.** Ce staging ne porte aucune Fahrgemeinschaft confirmée ni
+   aucun Vorschlag (0 et 0 au diagnostic), donc je n'ai **pas** pu montrer qu'un
+   trajet de l'autre registre s'afficherait, lui, chez le salarié. C'est ce qui
+   distinguerait « deux registres dont un seul remonte » d'« un panneau salarié
+   hors service ». Ce qui plaide pour la première lecture sans la prouver : le
+   panneau rend proprement son état vide, donc il fonctionne.
+
+Détail (par instance, par assertion) dans `ist/chapitre-13.json`.
+
 ## Avant la reprise : le mur rencontré, et la préparation documentaire (archive, pour mémoire)
 
 Suivant le message de d2 (« MUR CONNU, essaie TA connexion UNE fois ; si le
@@ -469,13 +563,22 @@ conformément à §0 de `CONSIGNES-SIM5.md` (« la preuve d'écran vient avant �
 
 ## Prochaine action exacte
 
-1. Chapitre 13 (`LISTE-ORDONNEE-PAR-CHAPITRE.md`, « Fahrgemeinschaft
-   organise puis adapte les trajets », 7 instances, 2 étapes : S065,
-   S066). Lire d'abord son périmètre exact dans la liste ordonnée, et les
-   assertions SOLL correspondantes dans `paket/02-SOLL-144-ETAPES.json`,
-   avant d'écrire le moindre script.
+1. **Chapitre 13 : FAIT** (voir son bilan plus haut). Chapitre 14
+   (`LISTE-ORDONNEE-PAR-CHAPITRE.md`, « Materialwirtschaft équipe les
+   chantiers et récupère le matériel », 14 instances, 5 étapes : S068,
+   S069, S070, S071, S072). Lire d'abord son périmètre exact dans la liste
+   ordonnée, et les assertions SOLL correspondantes dans
+   `paket/02-SOLL-144-ETAPES.json`, avant d'écrire le moindre script.
 2. Dettes laissées en chemin, à reprendre quand utile (aucune ne bloque la
    suite du fil principal) :
+   - Chapitre 13 : S066-M05 (placer Elena Beispiel comme passagère et relire
+     son panneau, pour fermer la cinquième instance par une preuve propre) ;
+     S066-M02.P05 (relire le panneau de Benoit après une correction où il
+     RESTE participant) ; et surtout le CAS POSITIF de
+     `ABW-S065-S066-DEUX-REGISTRES-01` — dès qu'une Fahrgemeinschaft
+     confirmée existe dans ce staging (elle naît d'un Vorschlag, qui exige un
+     Wochenplan, absent en KW45), vérifier qu'un trajet de CE registre
+     apparaît bien chez le salarié.
    - Chapitre 12 : S059.P04 (les cinq sujets) et la confirmation visuelle
      de S059.P03 (puce « N/4 belegt ») — dès que le Monatsabschluss
      d'octobre 2026 est rouvert, ou dès que le calendrier dépasse le
