@@ -780,3 +780,229 @@ deux builds. La piste O3 demandée est jouée : elle ne tient pas, ma prémisse
 était fausse, et je la retire en nommant à sa place l'hypothèse qui survit et ce
 qu'il faudrait pour la prouver. Rien d'autre dans mon périmètre : je m'arrête
 ici, sans chercher de travail.
+
+---
+
+## 25.10 · BLOC 1 — LE SEMIS QU'ON M'AVAIT LAISSÉ, CONSOMMÉ
+
+En préparant la pose de S028 j'ai trouvé, sur `origin/sim5-remesure-s1`, un
+fichier que S1-bureau a écrit le 22.10 : `ist/semis-absences.json`, deux absences
+approuvées et persistées, avec la liste de ce que **« le train Lohn »** doit
+vérifier, et cette note — *« Vérifier au prochain passage si le train Lohn a
+consommé ist/semis-absences.json »*. Personne ne l'avait fait. Le train Lohn,
+c'est moi. Et ce semis ne demande **ni S028 ni le compte d'une autre ligne** :
+il était mesurable tout de suite.
+
+### Ce que j'ai refusé de conclure, et pourquoi
+
+Ma première passe (`15-…`) a rendu les agrégats de novembre. Je n'en ai rien
+conclu, pour deux raisons qui sont les deux fautes que j'ai commises hier :
+
+- **Daria rend 0,00 € partout.** Le semeur attend « aucun montant ajouté à
+  BASE », c'est-à-dire un 0 €. Mais **un semis jamais en terre rend aussi
+  0 €.** Déclarer l'attendu tenu sans avoir vu l'Antrag, c'était refaire
+  l'essai à vide de ma preuve O3 v1 : un test nul qui se lit comme un succès.
+- **Cem rend Brutto 152,00 € avec Einsätze 0.** J'ai pensé « 8 h × 19 € = un
+  jour d'Urlaub ». C'est une **division**, pas une mesure — et mon propre
+  gabarit donne 21 €/h à M03, « M03 » étant de surcroît la numérotation *du
+  semeur*, pas la mienne.
+
+### Le semis est en terre — prouvé avant d'être jugé (`16-…`)
+
+`/abwesenheiten`, volet Übersicht, un écran de **mon** rôle (`roles.js:354` donne
+`abwesenheiten` à la ligne `lohn`) :
+
+| section | ce qui s'y lit |
+|---|---|
+| `URLAUB (GENEHMIGT) (3)` | Cem Muster **10.11.26** · telefonisch erfasst — et **16.11.26** · vom Mitarbeiter beantragt |
+| `KRANK (BESTÄTIGT) (1)` | Daria Muster **11.11.26** · telefonisch erfasst |
+
+Le titre n'est pas décoratif : `abwesenheitsListe` filtre sur `antragInKraft`
+(`abwesenheit/logic.js:92`), et `antragInKraft = a.status === "genehmigt"`
+(`zeitbefund/adapter.js:326`) — **le même prédicat que la paie exige**
+(`nachweis.js:1176`). Le barème est **lu**, pas divisé : `/loehne` donne Cem
+19 €/h, Daria 17 €/h et « — kein Vertrag — ». Avec `stundenProTag = 8`
+(`nachweis.js:1153`) : un jour = 152,00 €, deux jours = 304,00 €.
+
+### Les six attendus du semeur, un par un
+
+**Cem · Urlaub du 10.11** — ① *le jour n'apparaît pas en heures travaillées* :
+**TENU** sur les deux surfaces (Einsätze 0, Netto h 0:00, Grundlohn 0,00 €).
+Réserve honnête : tenu **au mois, pas au jour** — aucune surface à ma portée ne
+nomme la date. Le chevron de la ligne s'ouvre bien (▾ → ▴) et rend 0 ligne
+`tr.lm-det`, parce que les `rows` sont les lignes *par Einsatz* et qu'il n'y en a
+aucune. ② *le solde Urlaubskonto montre un jour de moins* : **non mesurable
+depuis mon compte** — l'Urlaubskonto vit dans `urlaubverw`, que `roles.js:354`
+ne m'accorde pas, et `/abwesenheiten` ne porte aucun des mots « Urlaubskonto »,
+« Genommen », « Resturlaub ». Versé en blanc avec son propriétaire. ③ *aucune
+ligne de Lohn négative* : **TENU**, et c'est **structurel** —
+`kategorienLohn` (`lohn.js:1097-1113`) ne sait qu'ajouter
+(`betrag = R2(betrag + std*satzK)`) et pose `summe 0` pour une catégorie non
+payée. Un congé ne peut pas retirer d'argent par ce chemin.
+
+**Daria · Krank du 11.11** — ① *pas d'heures travaillées normales* : **TENU**.
+② *aucun montant ajouté à BASE* : **TENU, et la cause est mesurée** —
+`absenzBezahlt` (`vertrag.js:100-105`) renvoie pour `krank` à
+`krankBezahlt = istVollzeit(ma)` (`vertrag.js:39`), et `istVollzeit` exige un
+contrat « vollzeit… » (`vertrag.js:37` ; seul `vollzeit_168` l'est). Daria porte
+« — kein Vertrag — » : son Krank **n'est pas payé, et c'est le Wortlaut n°64
+appliqué**. Ce qui prouve que l'absence est *vue* et non perdue : sa ligne porte
+la puce **« 🤒 1 Krank »** tout en payant 0 €. ③ *si la Lohnfortzahlung est
+modélisée, elle doit apparaître* : **non testable sur ce semis** — la branche
+payée n'est jamais atteinte. Le semis **n'exerce pas la règle qu'il prétend
+vérifier**. C'est un **SOLL à amender**, motif daté du 25.10 ; je ne touche pas
+au fichier d'un autre lot, je l'amende dans mon dossier et je le remonte.
+
+### 152 € contre 304 € — la contre-épreuve est passée AVANT la déclaration (`17-…`)
+
+J'ai failli déclarer « deux surfaces de paie, le même homme, le même mois, un
+facteur deux ». La passe 17 a tranché d'abord : **les deux surfaces disent
+304,00 €**, et la ligne Lohn-Monat se nomme elle-même
+*« Cem Muster 🏖 **2 Urlaub** · Abw. bez. 304,00 € »*. Cem a **deux** congés
+approuvés en novembre, pas un ; 304 € est l'arithmétique juste. **Le 152 n'est
+pas reproductible.** Deux explications, et **je n'en tranche aucune** : (a) mon
+relevé de la passe 15 ne gardait que les `td[data-lbl]`, or la mention
+« Abw. bez. » vit dans la cellule du **nom**, qui n'en a pas — je l'ai jetée en
+silence, et je ne peux plus savoir si cette cellule disait « 1 » ou « 2 Urlaub »
+à 08:01 ; (b) le second congé n'a pas la même **Quelle** que le premier
+(*vom Mitarbeiter beantragt* contre *telefonisch erfasst*) : il a pu être posé
+entre mes deux passes, par une écriture qui n'est pas la mienne — le staging est
+un terrain partagé.
+
+**Je n'ai rien déclaré, donc je n'ai rien à retirer.** Hier j'ai promu un écart
+au train sur une interprétation non vérifiée et j'ai dû le retirer le même jour.
+Cette fois l'ordre de la doctrine §0 a été tenu. La leçon de méthode est au
+dossier : un relevé de ligne lit désormais **l'en-tête et toutes les cellules**,
+avec et sans `data-lbl` — les deux surfaces n'ont pas le même gabarit
+(Mitarbeiter-Verlauf a une **colonne** « Abw. bez. », Lohn-Monat met la même
+information dans la cellule du nom).
+
+Un fait du terrain pour la coordination : **mes sujets ne sont plus un gabarit
+contrôlé.** Toute mesure ultérieure sur eux relève l'état avant de conclure.
+
+### La case `ausfallBezahltZuschlaege` — déclarée, sur le mot de Wilfrid
+
+Ma seule question ouverte est répondue : **« B / Non a »**, donc (b) — la règle
+« pour les Ausfallschicht bezahlt il n'y a pas de Zuschläge » est **absolue**, et
+une case qui permet de la violer est un défaut. Déclaré pour le train en
+`ABW-LOHN-AUSFALL-BEZAHLT-ZUSCHLAEGE-CASE-01`, avec ses `path:line` :
+`LohnBereich.jsx:2247-2248` (la case), `:1947` (le libellé), `:1103` (l'effet
+visible), `lohn.js:135-136` (le drapeau de module) et `lohn.js:141` — c'est le
+`||` de `zuschlagPflicht` qui ouvre la violation.
+
+Ce qui est **déjà** correct et n'est pas le défaut : la **cohérence**. Le défaut
+n°233 l'a réglée le 17.08, après avoir mesuré en production, case cochée, la
+même Schicht payée **621,29 €** à l'écran et au DATEV contre **558,00 €** au
+Nachweis remis au Mitarbeiter — 63,29 € d'écart sur une Schicht. Le n°233 n'a
+jamais posé la question de l'**existence** du réglage. C'est celle-là qui vient
+d'être tranchée. Le correctif doit donc **retirer le levier**, pas réparer son
+application — en branche séparée, banc rouge d'abord. **Je ne corrige pas le
+code**, et je n'ai **pas** coché la case : cocher, c'est changer la règle de paie
+de tout le monde — la bascule globale que mon cadre m'interdit. L'état lu reste
+`false` : aucun euro faux n'est payé à cette heure.
+
+### Pièces de ce bloc
+
+- `15-bloc1-semis-absences.json` — les agrégats de novembre, et le relevé de la
+  barre des mois avant d'y toucher. `bloc1-semis-absences.mjs`.
+- `16-bloc1b-preuve-du-semis.json` — la preuve que le semis est en terre, le
+  barème lu, les deux onglets, la recherche **remplie**.
+  `bloc1b-preuve-du-semis.mjs`.
+- `17-bloc1c-cem-152-contre-304.json` — la contre-épreuve : en-tête et toutes
+  les cellules, après rechargement, les deux sélecteurs de mois posés sur
+  novembre. `bloc1c-cem-152-contre-304.mjs`.
+
+**Lecture seule sur les trois passes : 0 écriture, 0 erreur de console, 0 requête
+en échec.**
+
+### Suite du bloc 1 — jusqu'au jour, et une fausse alerte tuée à temps
+
+Ma règle de masquage a failli me coûter un fait. En remplaçant en bloc les noms
+qui n'étaient pas mes deux sujets du semis, j'ai effacé **Benoit Muster** — qui
+est M02, l'un de **mes** cinq (`lire-loehne.mjs:26`). Avec son nom j'ai enterré
+qu'il porte lui aussi un congé approuvé en novembre. Réparé dans le fichier
+livré ; aucun nom de tiers n'a été commis.
+
+Je l'ai donc mesuré, et il est devenu le **témoin** que Cem ne pouvait pas être
+seul : Cem a deux congés, Benoit n'en avait qu'un — un homme à un jour contre un
+homme à deux, c'est l'arithmétique mise à l'épreuve. Résultat : **288,00 €**,
+soit `16 h × 18 €`, c'est-à-dire **deux** jours. Un jour de trop, 144,00 € de
+trop, sur un seul homme.
+
+J'ai failli déclarer. J'ai d'abord ouvert les deux portes par lesquelles mon
+propre relevé pouvait se tromper — et c'était la bonne décision :
+`AbwesenheitenView.jsx:450` pose la case **« nur aktuelle & kommende »** à
+*cochée*, et `Familie` (l.42) écarte alors les lignes `status === "vorbei"`
+**avant** de compter le titre (l.46). Le « (3) » que j'avais lu n'était pas un
+total. Case décochée, table entière relue ligne par ligne :
+**`URLAUB (GENEHMIGT) (4)`** — Cem 10.11 · Benoit 13.11 · Cem 16.11 ·
+**Benoit 25.11**. Benoit a bien deux jours. **La paie avait raison, et il n'y a
+aucun défaut.**
+
+Et une cinquième leçon de sélecteur, la même que les quatre autres : mes passes
+15, 16 et 19 lisaient l'onglet Nachweis **sans y avoir choisi personne**, et la
+19 cherchait des `<select>` — il n'y en a aucun. `JosanWahl` est une liste
+maison : un bouton `.jw-knopf` qui ouvre un `[role=listbox]` de `[role=option]`
+(`JosanWahl.jsx:209-222`). L'écran n'était pas muet ; mon instrument ne savait
+pas le lire. **Je n'ai jamais conclu du silence d'un écran sans d'abord relever
+son gabarit** — c'est la seule raison pour laquelle aucune de ces cinq méprises
+n'est devenue un écart déclaré.
+
+#### Le Stundenzettel nomme ses jours — l'attendu ① se ferme au jour
+
+Le Nachweis est bâti sur `kategorienAusDaten` (`nachweis.js:1152`), **la même
+fonction qui fabrique les journées payées** : il ne peut pas dire autre chose
+que la paie.
+
+| sujet | Tag · Datum | als | von · bis · Pause | Std. | ÜZ · NZ · SZ · FZ | Baustelle |
+|---|---|---|---|---|---|---|
+| Benoit | Fr 13.11. / Mi 25.11. | Urlaub | — | 8 / 8 | tous `—` | Urlaub |
+| Cem | Di 10.11. / Mo 16.11. | Urlaub | — | 8 / 8 | tous `—` | Urlaub |
+| Daria | Mi 11.11. | Krank | — | 8 | tous `—` | Krank |
+
+Les jours nommés sont **exactement** ceux des Anträge, ni un de plus ni un de
+moins, pour les trois. L'attendu ① du semeur — *« le jour n'apparaît pas en
+heures travaillées »* — est donc **tenu au jour** et non plus seulement au
+mois : la journée existe bien au Stundenzettel, mais `als` dit *Urlaub* (ou
+*Krank*), `von`/`bis`/`Pause` sont vides, et `Baustelle` porte *Urlaub* au lieu
+d'un chantier. Elle n'apparaît nulle part comme des heures travaillées — elle
+apparaît **comme ce qu'elle est**.
+
+#### Le taux NU, vérifié à l'écran et non plus seulement lu
+
+Mes sujets ont un Grundlohn **nu** et un taux **composé** différents, donc les
+deux hypothèses donnent des euros différents et l'écran peut trancher :
+
+| sujet | Grundlohn nu | taux composé | si la règle payait le composé | **mesuré** |
+|---|---|---|---|---|
+| Cem | 19 € | 21 € | 336,00 € | **304,00 €** |
+| Benoit | 18 € | 19 € | 304,00 € | **288,00 €** |
+
+C'est le **nu**, sur les deux hommes, sur les deux surfaces. Et les quatre
+colonnes de majoration sont vides sur chacune des cinq journées d'absence
+mesurées. La règle « *Grundlohn NU, jamais de Zusatz ni de Zuschlag sur une
+catégorie* » (`lohn.js:1090`) n'est plus une lecture de code dans ce dossier :
+elle est **mesurée**.
+
+#### Daria, le cas le plus instructif
+
+Le Stundenzettel porte « Mi 11.11. · **Krank** · 8 h » — la journée est
+**documentée** — et la paie rend **0,00 €**. Ce n'est pas une contradiction :
+`kategorienLohn` documente aussi les catégories non payées
+(`je[id] = {…, bezahlt:false, satz:0, summe:0}`). **Les heures se voient,
+l'argent ne se crée pas.** Et le refus est la règle, pas un défaut :
+`absenzBezahlt` → `krankBezahlt = istVollzeit(ma)` (`vertrag.js:39`,
+`:100-105`), et Daria porte « — kein Vertrag — ». Wortlaut n°64, appliqué.
+
+#### Un fait du terrain, établi deux fois
+
+Entre mes passes, **deux Anträge sont apparus que je n'avais pas semés** (Cem le
+16.11, Benoit le 25.11), tous deux sur mes sujets. Le staging est écrit par
+d'autres pendant que je mesure. Conséquence que je porte à la coordination :
+**aucun de mes cinq sujets n'est plus un gabarit contrôlé**, et toute mesure sur
+eux relève l'état avant de conclure.
+
+- `19-bloc1e-quels-jours.json` — la table d'absences entière, filtre décoché ;
+  les tiers y sont réduits à un nombre, sans nom. `bloc1e-quels-jours.mjs`.
+- `20-bloc1f-stundenzettel-par-jour.json` — le Stundenzettel des trois sujets,
+  jour par jour. `bloc1f-stundenzettel-par-jour.mjs`.

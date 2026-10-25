@@ -8,14 +8,16 @@
  ],
  "comptes_ouverts_ailleurs": "aucun — p-rolle-lohn m'a été transféré par la coordination, S2 ayant terminé et étant archivée",
  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
- "build_servi": "index-Cj1OXjO1.js (24.10 matin) → index-Biw7pYda.js (24.10 après-midi) → index-BmqQyz9R.js (25.10, scénario n°15) — trois builds en 24 h, chacun lu sur la page",
+ "build_servi": "index-Cj1OXjO1.js (24.10 matin) → index-Biw7pYda.js (24.10 après-midi) → index-BmqQyz9R.js (25.10, scénario n°15) → index-C6paDQ0l.js (25.10, bloc 1) — QUATRE builds en 36 h, chacun lu sur la page",
  "ecarts_recus": 2,
  "ecarts_fermes": 2,
  "ecarts_ouverts": 0,
  "verdicts": {
   "corrige-donnee": 2,
   "corrige-SOLL": 0,
-  "defaut-code-declare": 0
+  "defaut-code-declare": 1,
+  "semis-consomme": 1,
+  "regle-verifiee-a-l-ecran": 1
  },
  "ecritures_metier_du_run": 15,
  "champs_touches": [
@@ -26,7 +28,7 @@
  ],
  "sql_execute": 0,
  "code_modifie": 0,
- "etat": "LIVRÉ — 0 écart déclaré, 4 blancs nommés, 1 question ouverte ; pose/semis en attente d'un arbitrage de compte",
+ "etat": "LIVRÉ — bloc 1 consommé (le semis de S1-bureau, que personne n'avait pris) ; 1 défaut de code DÉCLARÉ sur décision de Wilfrid ; 6 blancs nommés ; 0 question ouverte",
  "t": "2026-10-25",
  "pistes": {
   "PISTE-O3-COURSE-INSTANTANES-LOHN": {
@@ -38,11 +40,13 @@
   }
  },
  "a_porter_par_la_coordination": [
+  "journal des bascules de CONSIGNES-SIM5.md : QUATRE entrées de retard (Cj1OXjO1, Biw7pYda, BmqQyz9R, C6paDQ0l) — aucune ligne ne peut dater le code qu'elle mesure",
   "BLANC-LOHN-CATALOGUE-FUNKTION-01 à fermer dans RUN/BLANCS.jsonl (fichier partagé, pas écrit depuis un lot)",
-  "journal des bascules de CONSIGNES-SIM5.md : TROIS entrées de retard (Cj1OXjO1, Biw7pYda, BmqQyz9R) — aucune ligne ne peut dater le code qu'elle mesure",
   "S028 à poser pour débloquer les 8 lignes du scénario n°15, puis les 8 situations à semer sur UN MÊME Mitarbeiter (planification + Verwaltung pour l'Urlaub)",
   "décision de Wilfrid attendue sur la ligne ③ du scénario n°15",
-  "hypothèse de l'écrivain concurrent sur app:stammdaten : à armer à deux comptes et un chronomètre, hors de mon périmètre"
+  "hypothèse de l'écrivain concurrent sur app:stammdaten : à armer à deux comptes et un chronomètre, hors de mon périmètre",
+  "le semis de S1-bureau est CONSOMMÉ : la note « vérifier si le train Lohn a consommé ist/semis-absences.json » peut être fermée, et son attendu ③ est à amender (voir BLANC-KORREKTUR-LOHN-SEMIS-KRANK-SANS-VOLLZEIT-01)",
+  "un compte verwaltung est nécessaire pour l'Urlaubskonto (BLANC-KORREKTUR-LOHN-URLAUBSKONTO-HORS-ROLE-01) : hors de mon rôle par roles.js:354"
  ],
  "travaux": [
   {
@@ -96,5 +100,35 @@
  "bloque_par": "S028 non posée, re-vérifiée le 25.10 (KW45 ET KW46 : « Keine Schichten in dieser Woche ») ; la pose exige p-rolle-einsatzleiter/master, que je n'ouvre pas",
  "remonte_a_wilfrid": "l'ordre « Lance tt » relayé demandait de poser S028 et de semer les 8 situations : cela exige des comptes d'autres lignes, ce que mon cadre interdit en toutes lettres. Fait : la contre-épreuve. Non fait : la pose et le semis. En attente de son mot.",
  "question_ouverte_pour_wilfrid": "QUESTION-KORREKTUR-LOHN-ZUSCHLAG-AUSFALL-BEZAHLT-01 — sa règle « pas de Zuschläge pour un Ausfall bezahlt » est sans condition, mais l'app offre une case qui peut l'inverser (lohn.konfig.ausfallBezahltZuschlaege). Exception autorisée, ou défaut à déclarer ? Rien fait en attendant ; le staging est sur false, donc conforme",
- "ecarts_declares_pour_le_train": 0
+ "ecarts_declares_pour_le_train": 0,
+ "ecarts_declares": 1,
+ "blancs": 6,
+ "questions_ouvertes": 0,
+ "bloc_1_semis_absences": {
+  "ordre": "Wilfrid, 25.10 : « u peux semer ds le staging pour faire tes test » + « u as ma signature »",
+  "ce_que_c_est": "le semis que S1-bureau a laissé le 22.10 (origin/sim5-remesure-s1, ist/semis-absences.json) explicitement « à vérifier par le train Lohn », et que personne n'avait consommé",
+  "resultat": "6 attendus. ① TENU AU JOUR pour les deux sujets (le Stundenzettel nomme les journées : `als` = Urlaub/Krank, von/bis/Pause vides, ÜZ/NZ/SZ/FZ vides) ; ③ de Cem TENU et structurel ; ① et ② de Daria TENUS, cause mesurée (kein Vertrag → Wortlaut n°64) ; ② de Cem NON MESURABLE depuis mon rôle (Urlaubskonto vit dans `urlaubverw`) ; ③ de Daria NON TESTABLE sur ce semis → SOLL à amender",
+  "ecritures_de_donnee": "AUCUNE — les trois passes sont en lecture seule",
+  "ce_que_je_n_ai_PAS_declare": "le « 152 € contre 304 € » : la contre-épreuve est passée AVANT la déclaration et les deux surfaces s'accordent à 304,00 €. Rien déclaré, donc rien à retirer",
+  "preuves": [
+   "15-bloc1-semis-absences.json",
+   "16-bloc1b-preuve-du-semis.json",
+   "17-bloc1c-cem-152-contre-304.json",
+   "18-bloc1d-benoit-un-seul-jour.json",
+   "19-bloc1e-quels-jours.json",
+   "20-bloc1f-stundenzettel-par-jour.json"
+  ],
+  "gain_en_plus_du_semis": "la règle « absence payée = Grundlohn NU, jamais le taux composé, jamais de Zuschlag » est désormais VÉRIFIÉE À L'ÉCRAN et non plus seulement lue au code : Cem 304,00 € et non 336,00 € (nu 19 contre composé 21), Benoit 288,00 € et non 304,00 € (nu 18 contre composé 19), sur les deux surfaces, et les quatre colonnes de majoration vides sur les cinq journées",
+  "fausse_alerte_tuee_a_temps": "Benoit payait DEUX jours là où l'écran des absences ne lui en montrait qu'UN (288,00 €, soit 144,00 € apparents de trop). Avant de déclarer, j'ai décoché la case de filtre « nur aktuelle & kommende » (AbwesenheitenView.jsx:450 ; Familie:42 filtre AVANT de compter, :46) : la table entière dit « URLAUB (GENEHMIGT) (4) » et Benoit a bien un second congé le 25.11. AUCUN DÉFAUT, et rien de déclaré donc rien à retirer",
+  "cinquieme_lecon_de_selecteur": "l'onglet Nachweis ne contient AUCUN <select> : JosanWahl est une liste maison (bouton .jw-knopf → [role=listbox] de [role=option], JosanWahl.jsx:209-222). Mes passes 15, 16 et 19 lisaient cet onglet sans y avoir choisi personne. L'écran n'était pas muet : mon instrument ne savait pas le lire. Aucune de mes cinq méprises de gabarit n'est devenue un écart déclaré, parce que je relève le gabarit avant de conclure d'un silence",
+  "ma_faute_de_masquage": "ma substitution en bloc a effacé « Benoit Muster », qui est M02, l'un de MES cinq sujets : avec son nom j'ai enterré un fait. Réparé dans le fichier livré ; aucun nom de tiers n'a été commis"
+ },
+ "defaut_declare": {
+  "id": "ABW-LOHN-AUSFALL-BEZAHLT-ZUSCHLAEGE-CASE-01",
+  "sur_decision_de": "Wilfrid, 25.10 — « B / Non a », réponse à ma seule question",
+  "path_line": "src/modules/lohn/components/LohnBereich.jsx:2247-2248, :1947, :1103 ; src/lib/lohn.js:135-136 et :141",
+  "ce_que_le_train_doit_faire": "retirer le LEVIER (la case, le drapeau, le `||` de zuschlagPflicht) — pas réparer la cohérence, qui est déjà juste depuis le n°233. Branche séparée, banc rouge d'abord",
+  "urgence": "BASSE (le staging est sur false, aucun euro faux aujourd'hui) ; PRINCIPE : haut"
+ },
+ "terrain": "LE STAGING EST ÉCRIT PAR D'AUTRES PENDANT QUE JE MESURE — établi deux fois le 25.10 : deux Anträge apparus sur MES sujets entre mes passes (Cem 16.11, Benoit 25.11), que je n'ai pas semés. Aucun de mes cinq sujets n'est plus un gabarit contrôlé ; toute mesure sur eux relève l'état AVANT de conclure"
 }
