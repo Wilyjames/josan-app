@@ -20,7 +20,7 @@
         "evidence/S089-journal/chap18-ln-unterwegs.json"
       ],
       "motif": "Balayage des 7 onglets du salarie p-sim5-m04 : aucune porte de depot LN (pas d entree Leistungsnachweise sous Antraege, pas de LN selbst hochladen, pas de Rueckgabe, pas de Als unterschrieben anerkennen). Seul element etiquete LN : le cache hors-ligne ln-unterwegs, bouton ln-unterwegs-uebertragen DESACTIVE.",
-      "portee_de_la_preuve": "Monde sans chantier B : le refus est vrai tel qu ecrit mais NON DISCRIMINANT (ne prouve pas la discrimination par responsabilite LN). A rejouer en opposant M03 ALLOW a M04/M05 DENY quand B et le LN de M03 existeront."
+      "portee_de_la_preuve": "Monde sans chantier B joue (projet SIM-B existant mais 0 Schichten, aucun chantier rattache) : le refus est vrai tel qu ecrit mais NON DISCRIMINANT (ne prouve pas la discrimination par responsabilite LN). A rejouer en opposant M03 ALLOW a M04/M05 DENY quand B et le LN de M03 existeront."
     },
     {
       "id": "S089-M05",
@@ -56,9 +56,10 @@
         "evidence/S091-lnb-ln/sonde.json",
         "evidence/S091-lnb-dossier/sonde.json"
       ],
-      "motif": "Aucun LNW de C : le chantier C (SIM-C) n existe pas dans le monde mesure, et le LN-Dossier (266 entrees) ne porte que U310 Baustelle Muster A et VT2609-B01..B07. La vue documentaire ne contient ni Angaben ni stimmen nicht : l entree du contrat n a aucun document sur lequel s ouvrir.",
+      "motif": "Aucun LNW de C. Le projet SIM-C existe bien (Projekte & Nachtraege, client KUNDE-MUSTER, Budget 35000,00 EUR, Soll 8,0 h) mais il ne porte aucun chantier (panneau BAUSTELLEN DES PROJEKTS vide) et aucune vacation (0 Schichten, 0,0 h) : aucun LN n a pu naitre. Le LN-Dossier (266 entrees) ne porte que U310 Baustelle Muster A et VT2609-B01..B07. La vue documentaire ne contient ni Angaben ni stimmen nicht : l entree du contrat n a aucun document sur lequel s ouvrir.",
       "prealables": [
-        "chantier C (SIM-C) cree",
+        "travail joue sur C (vacations rattachees au projet SIM-C)",
+        "chantier C rattache au projet",
         "LN de C prepare/libere (chapitres 16-17)",
         "version identifiee",
         "donnee contestable posee"
@@ -71,5 +72,6 @@
     "BLOCKED_AMONT": 1,
     "BLOCKED_CALENDAR": 0,
     "BLOCKED_ENV": 0
-  }
+  },
+  "note_transversale": "A/B/C existent comme PROJETS (SIM-A/B/C) mais avec un Ist vide (0 Schichten) et sans chantier rattache ; les projets SIM-* sont de plus dupliques (SIM-A x4, SIM-B x3, SIM-C x3). Voir RENDU.md."
 }

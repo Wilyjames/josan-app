@@ -36,27 +36,53 @@ l'objet manquant et l'étape qui le produit.
 
 ## Le fait transversal qui gouverne cette moitié haute
 
-**Les chantiers B et C de la fixture n'existent pas dans le monde mesuré.**
-La fixture (`paket/03-FIXTURE-5-MA.json`) pose trois chantiers :
-`A` (`SIM-A`, « Musterstadt A »), `B` (`SIM-B`, « Musterstadt B - imprévus »,
-M03+M04), `C` (`SIM-C`, « Musterstadt C - évolution de commande », M05).
-Quatre écrans indépendants, trois profils de bureau, disent la même chose :
+**A, B et C existent comme PROJETS, pas comme chantiers joués.** C'est le
+fait qui commande presque toutes les instances de cette moitié, et il demande
+d'être dit avec précision — ma première lecture, faite sur le
+`Baustellen-Postfach`, la recherche de l'app et le `LN-Dossier`, concluait à
+leur absence pure et simple ; l'écran « Projekte & Nachträge » l'a corrigée.
+La recherche de l'app ne trouve ni `SIM-B` ni `SIM-C` parce qu'elle cherche
+des chantiers et des personnes, pas des projets.
 
-| Écran | A | B | C |
-|---|---|---|---|
-| `Baustellen-Postfach` (Einsatzleitung, Verwaltung, Statistiker) | `U310 Baustelle Muster A` présent | **0 occurrence** | **0 occurrence** |
-| `LN-Dossier` (LN-Management, 266 entrées) | `U310 Baustelle Muster A` | **absent** | **absent** |
-| `Wochenbilanz` (semaine courante) | hors période (23.09) | **absent** | **absent** |
-| **Recherche de l'app** (`schale-suche-oeffnen`) | `🎯 U310 BAUSTELLE MUSTER A` | **0 résultat** (`Muster B`, `SIM-B`) | **0 résultat** (`Muster C`, `SIM-C`) |
+Ce que l'écran montre réellement (compte `p-rolle-projektmanager`,
+`/projekte`, build `index-C6paDQ0l.js`) :
 
-Preuves : `evidence/S098/`, `evidence/T15B-suche/recherche.json`,
-`evidence/T15B-baustellen/`, `evidence/S091-lnb-dossier/sonde.json`.
+- Les trois projets de la fixture sont là, client `KUNDE-MUSTER`, avec leur
+  Budget et leur Soll : `SIM-A` (Budget 24 000,00 €, Soll 16,0 h),
+  `SIM-B` (21 000,00 €, 16,0 h), `SIM-C` (35 000,00 €, 8,0 h).
+- **Mais leur Ist est vide** : chacun affiche `0 Schichten · 0,0 h`, donc une
+  Abweichung négative (`-16,0 h`, `-16,0 h`, `-8,0 h`). Aucun travail n'y a
+  été joué.
+- Le panneau `projekte.baustellen` (« BAUSTELLEN DES PROJEKTS ») de `SIM-C`
+  est **vide**, et le `Baustellen-Postfach` ne propose qu'un seul chantier,
+  `U310 Baustelle Muster A` : **aucun chantier `Muster B` ni `Muster C`**
+  (0 occurrence chez les trois profils de bureau mesurés).
+- Conséquences directes, lues et non déduites : `NACHTRAG-KANDIDATEN (0)` et
+  `NACHTRÄGE (0)` sur `SIM-C` ; aucun LNW de B ni de C dans le `LN-Dossier`
+  (266 entrées, toutes `U310 Baustelle Muster A` ou `VT2609-B01…B07`).
 
-Conséquence de mesure, et non d'opinion : toute instance des chapitres 18-29
-dont le sujet est B ou C ne peut pas être mesurée aujourd'hui sans créer
-l'objet — ce que le brief interdit. Elle est donc `BLOCKED_AMONT`, jamais
-`FAILED` : **l'absence de l'objet n'est pas un défaut de Josan**, c'est
-l'état d'avancement de la campagne.
+**Observation à part, qui n'est pas une mesure d'étape mais mérite d'être
+remontée** : les projets `SIM-*` sont **dupliqués**. L'écran en compte dix là
+où la fixture en prévoit trois — `SIM-A` ×4, `SIM-B` ×3, `SIM-C` ×3 — avec
+des budgets différents selon l'exemplaire (`SIM-C` à 35 000,00 € d'un côté,
+à 480,00 € de l'autre). Plusieurs semis successifs ont visiblement laissé
+leurs doublons. Cela heurte la règle d'identité de la campagne
+(`identity_rule` de la fixture) et rendra ambigu tout futur `S096.P01`
+(« **un seul** Nachtrag porte la désignation … de C »), qui suppose un projet
+C unique. Je ne corrige rien : le brief interdit de toucher aux données.
+
+Preuves : `evidence/S096-S097/chap19-projekte.json` (les 23 projets, dont les
+dix `SIM-*`), `evidence/S096-S097/chap19-simc.json`,
+`evidence/S096-S097/chap19-simc-panneaux.json`, `evidence/S098/`,
+`evidence/T15B-suche/recherche.json`, `evidence/S091-lnb-dossier/sonde.json`.
+
+Conséquence de mesure, et non d'opinion : une instance des chapitres 18-29
+dont le sujet est le travail joué sur B ou C, son LN, son Nachtrag ou son
+coût ne peut pas être mesurée aujourd'hui sans **créer** cet objet — ce que
+le brief interdit. Elle est notée `BLOCKED_AMONT`, jamais `FAILED` :
+**l'absence du travail joué n'est pas un défaut de Josan**, c'est l'état
+d'avancement de la campagne. Partout où le MÉCANISME, lui, est à l'écran, je
+le mesure et je le dis — c'est la part utile qui reste.
 
 ---
 
@@ -126,7 +152,8 @@ Mesuré, compte `p-rolle-lnb` (LN-Management), écran `Leistungsnachweise`
 - Le `LN-Dossier` existe et compte **266** entrées (Entwurf 0, Angefordert
   258, Eingereicht 2, Rückgabe erhalten 0, In Korrektur 0, Abgelehnt 0,
   Akzeptiert 6, Archiviert 0) — toutes portées par `U310 Baustelle Muster A`
-  et `VT2609-B01…B07`. **Aucun LNW de C**, puisqu'il n'y a pas de chantier C.
+  et `VT2609-B01…B07`. **Aucun LNW de C** : le projet `SIM-C` existe mais ne porte aucun chantier
+  ni aucune vacation (`0 Schichten · 0,0 h`), donc aucun LN n'a pu naître.
 - Le texte de la vue documentaire ne contient **« Angaben » 0 fois**,
   **« stimmen nicht » 0 fois**, ni « Version », « Bearbeiten », « Freigabe »,
   « unterschrieben » : l'entrée du contrat n'a aucun document sur lequel
@@ -150,3 +177,104 @@ Preuves : `evidence/S091-lnb-ln/sonde.json`,
 `evidence/S091-lnb-dossier/sonde.json` (+ `ecran.png`).
 
 **Chapitre 18 — 2 PASS (avec réserve de portée nommée), 1 BLOCKED_AMONT, 0 FAILED.**
+
+---
+
+## Chapitre 19 — Nous rapprochons les factures et le Nachtrag de C (2 instances)
+
+### S096 — « Le Projektmanager constitue le Nachtrag de C » · mode ALLOW · **BLOCKED_AMONT**
+
+Entrée du contrat : « Projektmanager → projet C → Nachtrag-Kandidaten ou
+Nachtrag frei erfassen ». Cinq assertions (`S096.P01`→`P03`, `N01`, `N02`).
+
+**Le mécanisme est à l'écran, et il est complet.** Compte
+`p-rolle-projektmanager`, `/projekte`, projet `SIM-C` ouvert
+(`projekte.titel` = « SIM-C ») :
+
+- les **deux** portes de l'entrée du contrat existent et sont actives :
+  le panneau `projekte.nachtrag-kandidaten` (« NACHTRAG-KANDIDATEN — DIE
+  MASCHINE ERKENNT, DER MENSCH ENTSCHEIDET ») et le bouton
+  **« ➕ Nachtrag frei erfassen »** (non désactivé) ;
+- le bouton **« 📄 PDF »** est présent et actif ;
+- l'écran décrit lui-même le cycle attendu par le contrat : « Abweichungen
+  werden zu Nachtrags-Kandidaten — erfasst, eingereicht, entschieden,
+  abgerechnet » ;
+- les panneaux `projekte.soll` (« SOLL — WAS DER KUNDE BESTELLT HAT »),
+  `projekte.baustellen`, `projekte.verlauf` et `projekte.nachtraege` sont là.
+
+**Ce qui manque est la matière, pas la machine** :
+`NACHTRAG-KANDIDATEN (0)` et `NACHTRÄGE (0)`. Le projet `SIM-C` porte
+`0 Schichten · 0,0 h` et son panneau « BAUSTELLEN DES PROJEKTS » est vide :
+il n'y a **aucun travail supplémentaire joué** à rapprocher de la commande
+initiale, ce que la précondition du step exige explicitement
+(« Commande initiale C et travail supplémentaire documentés aux étapes
+précédentes »).
+
+Pourquoi je m'arrête là plutôt que de cliquer « Nachtrag frei erfassen » :
+`S096.P01` demande qu'**un seul** Nachtrag porte « la désignation, le
+supplément et les éléments de C **prévus dans la fixture** ». Saisir un
+Nachtrag libre dans un projet à Ist vide ne mesurerait pas Josan, cela
+**fabriquerait** la matière du scénario — interdit par le brief, et le
+doublon de projets `SIM-C` rendrait de surcroît l'identité du Nachtrag
+ambiguë. `S096.P02` (soumission/décision par leurs acteurs autorisés) et
+`S096.P03` (contenu du PDF) exigent la même matière.
+
+Verdict : `BLOCKED_AMONT`. Non observées : `P01`, `P02`, `P03`.
+`N01` (« le PDF n'est pas un envoi client ») et `N02` (« la décision interne
+ne prouve ni accord ni paiement ») sont des gardes qui ne peuvent être
+éprouvées qu'une fois un Nachtrag décidé : non observées également. **Aucune
+assertion en échec : rien dans cette mesure n'accuse Josan.**
+
+Préalables à lever : vacations jouées sur `SIM-C` + chantier C rattaché au
+projet → Abweichung → candidats Nachtrag → alors S096 se joue en entier.
+
+Preuves : `evidence/S096-S097/chap19-projekte.json`,
+`chap19-simc.json`, `chap19-simc-panneaux.json`, `pm-simc.png`,
+`pm-simc-panneaux.png`, `pm-projekte-contenu.png`.
+
+### S097 — « Nous retrouvons la conséquence commerciale » · mode ALLOW · **BLOCKED_AMONT**
+
+Entrée : « Projet C → Nachträge puis Statistiker → Rentabilität je
+Baustelle ». Cinq assertions (`P01`→`P03`, `N01`, `N02`).
+
+Mesuré en deux temps. Côté projet : `NACHTRÄGE (0)` sur `SIM-C` (ci-dessus)
+— il n'existe aucun « statut retenu », aucune pièce, aucune contribution à
+relire, donc `S097.P01` (« Statut, pièces et contribution correspondent au
+Nachtrag C décidé à l'étape 96 ») est sans objet tant que S096 est bloqué.
+
+Côté Statistiker, l'écran existe et porte bien la lecture demandée. Compte
+`p-rolle-statistiker`, `menue-eintrag-rentab` → `/rentab`
+(« Rentabilität je Baustelle », ancre `mobbar-rentab`) :
+
+- la page nomme `Rentabilität` (4×), `je Baustelle` (5×), `Erlös` (6×),
+  `Kosten` (11×), `Ergebnis` (1×), et surtout **`Prognose` (2×) et
+  `Rechnung` (2×)** — la distinction prévision / facture que
+  `S097.N01` exige (« Prévision, facture et paiement se comparent dans leur
+  propre lecture ») est donc **présente à l'écran** ; le mot `Zahlung`
+  (paiement) n'y apparaît pas sur cette vue (0 occurrence) : le troisième
+  stade n'est pas nommé ici, il l'est sur `/monat` (`Zahlung` 1×). C'est un
+  constat partiel, pas un verdict : il faudra l'instruire sur un chantier
+  qui porte réellement des recettes et des coûts.
+- le chantier `Muster A` y figure (2 occurrences) ; **ni `Muster B` ni
+  `Muster C`** (0 occurrence) — cohérent avec l'absence de chantiers B et C.
+
+Verdict : `BLOCKED_AMONT` pour l'instance. `P01`, `P02`, `P03` et `N02` non
+observées faute de Nachtrag et de recettes/coûts sur C. `N01` : **la lecture
+prévision/facture est offerte** (observation utile, consignée, mais qui ne
+ferme pas l'instance à elle seule — la règle de la campagne veut la preuve
+sur l'objet du scénario).
+
+**Au passage, un constat de l'écran `/rentab` qui ne relève pas de mes
+instances mais qui a sa valeur pour la campagne** : la page dresse une liste
+de coûts « DOPPELT? » (soupçons de doublons) sur les chantiers `VT2609-B01…
+B07` — p. ex. « verpflegung/material · 600,00 € zweimal im selben Monat auf
+VT2609-B04 Saarbrücken », « leasing/kraftstoff · 300,00 € zweimal im selben
+Monat auf VT2609-B01 Frankfurt ». C'est un détecteur de l'app qui fait son
+travail sur les données du cahier VT2609, pas un défaut mesuré ici.
+
+Preuves : `evidence/S096-S097/chap19.json` (relevés `/rentab`, `/monat`,
+`/quartal`, `/bilanz` pour Projektmanager et Statistiker),
+`stat-renta.png`, `stat-monat.png`.
+
+**Chapitre 19 — 0 PASS, 2 BLOCKED_AMONT, 0 FAILED. Mécanisme Nachtrag et
+lecture Rentabilität présents à l'écran ; matière du scénario absente.**

@@ -1,0 +1,336 @@
+{
+  "chapitre": 19,
+  "quand": "2026-10-25T08:15:07.227Z",
+  "lot": "T15-B",
+  "ecrans": {
+    "projektmanager": {
+      "build_servi": "index-C6paDQ0l.js",
+      "url": "https://josan-app-staging.josan-cockpit.workers.dev/lage",
+      "entrees_menu": [
+        "menue-eintrag-lage",
+        "menue-eintrag-assistent",
+        "menue-eintrag-monat",
+        "menue-eintrag-rentab",
+        "menue-eintrag-plan",
+        "menue-eintrag-quartal",
+        "menue-eintrag-bilanz",
+        "menue-eintrag-postfach",
+        "menue-eintrag-datencenter",
+        "menue-eintrag-msgs",
+        "menue-eintrag-todos",
+        "menue-eintrag-projekte",
+        "menue-eintrag-abweichungen",
+        "menue-eintrag-dokumentation",
+        "menue-eintrag-konto",
+        "menue-eintrag-showroom"
+      ],
+      "mots_accueil": {
+        "Nachtrag": 0,
+        "Nachträge": 1,
+        "Nachtrag-Kandidaten": 0,
+        "frei erfassen": 0,
+        "für den Kunden": 0,
+        "PDF": 0
+      },
+      "menu_texte": "🎓\nTutorial\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nSTATISTIK\n›\n▾\nRentabilität je Baustelle\nPLANUNG\n177\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach\n177\nDatencenter\nKOMMUNIKATION\n1\n›\n▾\nMitteilungen\n1\nMEINE AUFGABEN\n›\n▾\nMeine Aufgaben\nPROJEKTMANAGEMENT\n›\n▾\nProjekte & Nachträge\nQUALITÄT\n›\n▾\nAbweichungen & Maßnahmen\nPROTOKOLL\n›\n▾\nDokumentation\nTEAM\n›\n▾\nMein Konto\nShowroom\n☑\nNach Nutzung ordnen\nnicht gemessen\n🌙\n100 %\n🔑\nStandard\n▾\nAbmelden\nLage\n24\n🔎\n🌙\nDeutsch\n▾\n🔑\nSMART\n›\nLage\n☆\n🔗\nLink kopieren\nGuten Morgen, p-rolle-projektmanager@josan-test.invalid\nDein Assistent für die Projekte\nKOMPASS\nDie Warteschlange wurde gelesen: für diese Rolle steht nichts offen.\nNICHT GEMESSEN\nEinweisung fehlt vor Schicht — nicht gemessen\nAuffälligkeit in den Dokumenten des Datencenters — nicht gemessen\nHeute\n0\nDiese Woche\n0\nDieser Monat\n0\nSpäter\n0\nOhne Datum\n0\nFür diesen Horizont steht nichts an.\nDEINE DOSSIERS\n0\nOFFEN\n0\nAUFGESCHOBEN\n0\nERLEDIGT\nDIE SIEBEN DIMENSIONEN\n🪞\nZwilling\n1\nWarum?\nDas lebende Modell des Betriebs: was wäre, wenn — bevor etwas geschrieben wird.\nÖffnen\n🔭\nVorschau\n0\nWarum?\nWas in den nächsten Tagen fehlen wird, bevor es fehlt.\nÖffnen\n💬\nAssistent\n0\nWarum?\nJosan versteht deine Frage, antwortet aus den Fakten und führt Aufträge aus — nach deinem Ja.\nÖffnen\n📚\nErfahrung\n0\nWarum?\nWas beim letzten Mal schiefging, kommt bei der Planung wieder",
+      "ecran_projekte": {
+        "url": "https://josan-app-staging.josan-cockpit.workers.dev/projekte",
+        "mots": {
+          "Nachtrag": 3,
+          "Nachträge": 7,
+          "Nachtrag-Kandidaten": 0,
+          "frei erfassen": 0,
+          "für den Kunden": 0,
+          "PDF": 0,
+          "Rentabilität": 1,
+          "je Baustelle": 1,
+          "Prognose": 0,
+          "Rechnung": 0,
+          "Zahlung": 0,
+          "bezahlt": 0,
+          "Erlös": 0,
+          "Kosten": 0,
+          "Ergebnis": 0,
+          "Muster A": 0,
+          "Muster B": 0,
+          "Muster C": 0
+        },
+        "ancres_nachtrag": [
+          "menue-eintrag-rentab",
+          "menue-gruppe-PROJEKTMANAGEMENT",
+          "menue-gruppe-kopf-PROJEKTMANAGEMENT",
+          "menue-gruppe-pin-PROJEKTMANAGEMENT",
+          "menue-eintrag-projekte",
+          "projekte.projekt",
+          "pm-projekt-bearbeiten",
+          "mobbar-projekte"
+        ],
+        "extrait": "🎓\nTutorial\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nSTATISTIK\n›\n▾\nRentabilität je Baustelle\nPLANUNG\n177\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach\n177\nDatencenter\nKOMMUNIKATION\n1\n›\n▾\nMitteilungen\n1\nMEINE AUFGABEN\n›\n▾\nMeine Aufgaben\nPROJEKTMANAGEMENT\n›\n▾\nProjekte & Nachträge\nQUALITÄT\n›\n▾\nAbweichungen & Maßnahmen\nPROTOKOLL\n›\n▾\nDokumentation\nTEAM\n›\n▾\nMein Konto\nShowroom\n☑\nNach Nutzung ordnen\nnicht gemessen\n🌙\n100 %\n🔑\nStandard\n▾\nAbmelden\nProjekte & Nachträge\n24\n🔎\n🌙\nDeutsch\n▾\n🔑\nPROJEKTMANAGEMENT\n›\nProjekte & Nachträge\n☆\n🔗\nLink kopieren\n📁\nPROJEKTE & NACHTRÄGE (23)\n➕ Neues Projekt\nJedes Projekt (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst A-Nummer. Budget & Soll werden am Anfang eingestellt; das Ist kommt aus dem Plan, KW für KW. Abweichungen werden zu Nachtrags-Kandidaten — erfasst, eingereicht, entschieden, abgerechnet.\n📁\nVT2609-B01 Frankfurt\nDB InfraGO · RB Mitte\n0 % Budget\n0,00 €\n39 Schichten · 340,6 h\nBUDGET\n45000,00 €\nSOLL\n5,0 h\nIST\n340,6 h\nABWEICHUNG\n+335,6 h\n0 % · Rest: 45000,00 €\n📁\nVT2609-B02 Mannheim\nDB InfraGO · RB Südwest\n0 % Budget\n0,00 €\n37 Schichten · 331,6 h\nBUDGET\n38000,00 €\nSOLL\n222,0 h\nIST\n331,6 h\nABWEICHUNG\n+109,6 h\n0 % · Rest: 38000,00 €\n📁\nVT2609-B03 Karlsruhe\nAVG Karlsruhe\n0 % Budget\n0,00 €\n35 Schichten · 305,2 h\nBUDGET\n32000,00 €\nSOLL\n—\nIST\n305,2 h\nABWEICHUNG\n—\n0 % · Rest: 32000,00 €\n📁\nVT2609-B04 Saarbrücken\nSaarbahn GmbH\n0 % Budget\n0,00 €\n36 Schichten · 356,"
+      },
+      "ecran_projekt": {
+        "url": "https://josan-app-staging.josan-cockpit.workers.dev/projekte",
+        "mots": {
+          "Nachtrag": 3,
+          "Nachträge": 7,
+          "Nachtrag-Kandidaten": 0,
+          "frei erfassen": 0,
+          "für den Kunden": 0,
+          "PDF": 0,
+          "Rentabilität": 1,
+          "je Baustelle": 1,
+          "Prognose": 0,
+          "Rechnung": 0,
+          "Zahlung": 0,
+          "bezahlt": 0,
+          "Erlös": 0,
+          "Kosten": 0,
+          "Ergebnis": 0,
+          "Muster A": 0,
+          "Muster B": 0,
+          "Muster C": 0
+        },
+        "ancres_nachtrag": [
+          "menue-eintrag-rentab",
+          "menue-gruppe-PROJEKTMANAGEMENT",
+          "menue-gruppe-kopf-PROJEKTMANAGEMENT",
+          "menue-gruppe-pin-PROJEKTMANAGEMENT",
+          "menue-eintrag-projekte",
+          "projekte.projekt",
+          "pm-projekt-bearbeiten",
+          "mobbar-projekte"
+        ],
+        "extrait": "🎓\nTutorial\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nSTATISTIK\n›\n▾\nRentabilität je Baustelle\nPLANUNG\n177\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach\n177\nDatencenter\nKOMMUNIKATION\n1\n›\n▾\nMitteilungen\n1\nMEINE AUFGABEN\n›\n▾\nMeine Aufgaben\nPROJEKTMANAGEMENT\n›\n▾\nProjekte & Nachträge\nQUALITÄT\n›\n▾\nAbweichungen & Maßnahmen\nPROTOKOLL\n›\n▾\nDokumentation\nTEAM\n›\n▾\nMein Konto\nShowroom\n☑\nNach Nutzung ordnen\nnicht gemessen\n🌙\n100 %\n🔑\nStandard\n▾\nAbmelden\nProjekte & Nachträge\n24\n🔎\n🌙\nDeutsch\n▾\n🔑\nPROJEKTMANAGEMENT\n›\nProjekte & Nachträge\n☆\n🔗\nLink kopieren\n📁\nPROJEKTE & NACHTRÄGE (23)\n➕ Neues Projekt\nJedes Projekt (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst A-Nummer. Budget & Soll werden am Anfang eingestellt; das Ist kommt aus dem Plan, KW für KW. Abweichungen werden zu Nachtrags-Kandidaten — erfasst, eingereicht, entschieden, abgerechnet.\n📁\nVT2609-B01 Frankfurt\nDB InfraGO · RB Mitte\n0 % Budget\n0,00 €\n39 Schichten · 340,6 h\nBUDGET\n45000,00 €\nSOLL\n5,0 h\nIST\n340,6 h\nABWEICHUNG\n+335,6 h\n0 % · Rest: 45000,00 €\n📁\nVT2609-B02 Mannheim\nDB InfraGO · RB Südwest\n0 % Budget\n0,00 €\n37 Schichten · 331,6 h\nBUDGET\n38000,00 €\nSOLL\n222,0 h\nIST\n331,6 h\nABWEICHUNG\n+109,6 h\n0 % · Rest: 38000,00 €\n📁\nVT2609-B03 Karlsruhe\nAVG Karlsruhe\n0 % Budget\n0,00 €\n35 Schichten · 305,2 h\nBUDGET\n32000,00 €\nSOLL\n—\nIST\n305,2 h\nABWEICHUNG\n—\n0 % · Rest: 32000,00 €\n📁\nVT2609-B04 Saarbrücken\nSaarbahn GmbH\n0 % Budget\n0,00 €\n36 Schichten · 356,"
+      },
+      "ecran_quartal": {
+        "url": "https://josan-app-staging.josan-cockpit.workers.dev/quartal",
+        "mots": {
+          "Nachtrag": 0,
+          "Nachträge": 1,
+          "Nachtrag-Kandidaten": 0,
+          "frei erfassen": 0,
+          "für den Kunden": 0,
+          "PDF": 0,
+          "Rentabilität": 1,
+          "je Baustelle": 1,
+          "Prognose": 0,
+          "Rechnung": 0,
+          "Zahlung": 0,
+          "bezahlt": 0,
+          "Erlös": 0,
+          "Kosten": 0,
+          "Ergebnis": 0,
+          "Muster A": 0,
+          "Muster B": 0,
+          "Muster C": 0
+        },
+        "ancres_nachtrag": [
+          "menue-eintrag-rentab",
+          "menue-gruppe-PROJEKTMANAGEMENT",
+          "menue-gruppe-kopf-PROJEKTMANAGEMENT",
+          "menue-gruppe-pin-PROJEKTMANAGEMENT",
+          "menue-eintrag-projekte"
+        ],
+        "extrait": "🎓\nTutorial\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nSTATISTIK\n›\n▾\nRentabilität je Baustelle\nPLANUNG\n177\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach\n177\nDatencenter\nKOMMUNIKATION\n1\n›\n▾\nMitteilungen\n1\nMEINE AUFGABEN\n›\n▾\nMeine Aufgaben\nPROJEKTMANAGEMENT\n›\n▾\nProjekte & Nachträge\nQUALITÄT\n›\n▾\nAbweichungen & Maßnahmen\nPROTOKOLL\n›\n▾\nDokumentation\nTEAM\n›\n▾\nMein Konto\nShowroom\n☑\nNach Nutzung ordnen\nnicht gemessen\n🌙\n100 %\n🔑\nStandard\n▾\nAbmelden\nWochen-Übersicht\n24\n🔎\n🌙\nDeutsch\n▾\n🔑\nPLANUNG\n›\nWochen-Übersicht\n☆\n🔗\nLink kopieren\nÜbersicht · 54 MA · 13 Wochen\nMitarbeiter\tKW37\n07.09-13.09.26\n\tKW38\n14.09-20.09.26\n\tKW39\n21.09-27.09.26\n\tKW40\n28.09-04.10.26\n\tKW41\n05.10-11.10.26\n\tKW42\n12.10-18.10.26\n\tKW43\n19.10-25.10.26\n\tKW44\n26.10-01.11.26\n\tKW45\n02.11-08.11.26\n\tKW46\n09.11-15.11.26\n\tKW48\n23.11-29.11.26\n\tKW49\n30.11-06.12.26\n\tKW52\n21.12-27.12.26\n\t＋ KW47\n16.11-22.11.26\n\t＋ KW50\n07.12-13.12.26\n\t＋ KW51\n14.12-20.12.26\n\t＋ KW53\n28.12-03.01.27\n\t＋ KW1\n04.01-10.01.27\n\t＋ KW2\n11.01-17.01.27\n\t＋ KW3\n18.01-24.01.27\n\t＋ KW4\n25.01-31.01.27\n\t＋ KW5\n01.02-07.02.27\n\t＋ KW6\n08.02-14.02.27\n\t＋ KW7\n15.02-21.02.27\n\t＋ KW8\n22.02-28.02.27\n\t… +12\tΣ h\nAlain Pierre Nguemnang\t\t\t\t\t\t\t\t\n2\n18:00\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t18:00\nAndrei Popescu\t\t\t\n4\n38:29\n\t\n5\n49:30\n\t\n2\n17:24\n\t\n2\n17:24\n\t\n2\n17:24\n\t\t\t\t\n1\n11:00\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t151:11\nAntoine Tchatchueng Kamdem\t\t\t\t\t\t\t\t\n4\n39:00\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t39:00\nArtem Zuentin\t\t\t\t\t\t\t\t\n5\n40:00\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t40:00\nBashar Alsaleh\t\t\t\t\t\t\t\t\n4\n44:00\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t"
+      },
+      "ecran_monat": {
+        "url": "https://josan-app-staging.josan-cockpit.workers.dev/monat",
+        "mots": {
+          "Nachtrag": 0,
+          "Nachträge": 1,
+          "Nachtrag-Kandidaten": 0,
+          "frei erfassen": 0,
+          "für den Kunden": 0,
+          "PDF": 0,
+          "Rentabilität": 1,
+          "je Baustelle": 1,
+          "Prognose": 0,
+          "Rechnung": 0,
+          "Zahlung": 1,
+          "bezahlt": 0,
+          "Erlös": 0,
+          "Kosten": 0,
+          "Ergebnis": 0,
+          "Muster A": 0,
+          "Muster B": 0,
+          "Muster C": 0
+        },
+        "ancres_nachtrag": [
+          "menue-eintrag-rentab",
+          "menue-gruppe-PROJEKTMANAGEMENT",
+          "menue-gruppe-kopf-PROJEKTMANAGEMENT",
+          "menue-gruppe-pin-PROJEKTMANAGEMENT",
+          "menue-eintrag-projekte"
+        ],
+        "extrait": "🎓\nTutorial\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nSTATISTIK\n›\n▾\nRentabilität je Baustelle\nPLANUNG\n177\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach\n177\nDatencenter\nKOMMUNIKATION\n1\n›\n▾\nMitteilungen\n1\nMEINE AUFGABEN\n›\n▾\nMeine Aufgaben\nPROJEKTMANAGEMENT\n›\n▾\nProjekte & Nachträge\nQUALITÄT\n›\n▾\nAbweichungen & Maßnahmen\nPROTOKOLL\n›\n▾\nDokumentation\nTEAM\n›\n▾\nMein Konto\nShowroom\n☑\nNach Nutzung ordnen\nnicht gemessen\n🌙\n100 %\n🔑\nStandard\n▾\n2 Änderungen warten\nAbmelden\nMonat & Statistik\n24\n🔎\n🌙\nDeutsch\n▾\n🔑\nSTEUERUNG\n›\nMonat & Statistik\n☆\n🔗\nLink kopieren\nMonat\nGesamt\n‹\nOktober 2026\n›\n0\nEINSÄTZE\n0:00\nNETTO-STUNDEN\n0,00 €\nLOHNSUMME (BRUTTO, GESCHÄTZT)\n0\nAKTIVE MITARBEITER\n0\nERFOLGREICH\n0\nKRITISCH\n0\nAUTO-EINSÄTZE\n0\nDOPPEL (GEMELDET)\nMA\nMITARBEITER (0) — STUNDEN & VERDIENST\nMITARBEITER\tEINSÄTZE\tNETTO H\tVERDIENST €\nVerdienst = Netto-Stunden × Stundenlohn je Funktion (Stammdaten) + Zuschläge. Brutto-Schätzung ohne Abzüge.\nFN\nFUNKTIONEN\nKeine Daten.\nBST\nTOP BAUSTELLEN\nKeine Daten.\nST\nSTATUS\nKeine Status gesetzt.\n🔒\nMONATSABSCHLUSS — Oktober 2026\n✓ GESCHLOSSEN · LOHNBUCHHALTUNG\n🔒 Monat geschlossen: September 2026\nMITARBEITER\n16\nNETTO-STUNDEN\n0:00\nBRUTTO\n9897,60 €\nAUSZAHLUNG €\n8430,60 €\n⚠ Beim Schließen waren noch 254 Punkte offen.\n5 Einträge im Verlauf · zuletzt geöffnet: „BE2609 · bloc BE · lot lohn-4 · 2026-10-07 — Nachweis der Funktion an der Oberfläche (VT2609) — Monat 2026-10 wieder geöffnet“\n🏭 Werksreset ausgeführt: Monat geschlossen → offen · "
+      },
+      "ecran_bilanz": {
+        "url": "https://josan-app-staging.josan-cockpit.workers.dev/bilanz/kw43-2026",
+        "mots": {
+          "Nachtrag": 0,
+          "Nachträge": 1,
+          "Nachtrag-Kandidaten": 0,
+          "frei erfassen": 0,
+          "für den Kunden": 0,
+          "PDF": 0,
+          "Rentabilität": 1,
+          "je Baustelle": 1,
+          "Prognose": 0,
+          "Rechnung": 0,
+          "Zahlung": 0,
+          "bezahlt": 0,
+          "Erlös": 0,
+          "Kosten": 0,
+          "Ergebnis": 0,
+          "Muster A": 0,
+          "Muster B": 0,
+          "Muster C": 0
+        },
+        "ancres_nachtrag": [
+          "menue-eintrag-rentab",
+          "menue-gruppe-PROJEKTMANAGEMENT",
+          "menue-gruppe-kopf-PROJEKTMANAGEMENT",
+          "menue-gruppe-pin-PROJEKTMANAGEMENT",
+          "menue-eintrag-projekte"
+        ],
+        "extrait": "🎓\nTutorial\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nSTATISTIK\n›\n▾\nRentabilität je Baustelle\nPLANUNG\n177\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach\n177\nDatencenter\nKOMMUNIKATION\n1\n›\n▾\nMitteilungen\n1\nMEINE AUFGABEN\n›\n▾\nMeine Aufgaben\nPROJEKTMANAGEMENT\n›\n▾\nProjekte & Nachträge\nQUALITÄT\n›\n▾\nAbweichungen & Maßnahmen\nPROTOKOLL\n›\n▾\nDokumentation\nTEAM\n›\n▾\nMein Konto\nShowroom\n☑\nNach Nutzung ordnen\nnicht gemessen\n🌙\n100 %\n🔑\nStandard\n▾\n1 Änderung wartet\nAbmelden\nWochenbilanz\n‹\nKW 43 · 19.10-25.10.26\n▾\n›\n24\n🔎\n🌙\nDeutsch\n▾\n🔑\nPLANUNG\n›\nWochenbilanz\n›\nKW 43\n☆\n🔗\nLink kopieren\n01\nWOCHENÜBERSICHT\n26\nBAUSTELLEN-TAGE\n27\nSCHICHTEN\n215:54\nNETTO-STUNDEN\n14\nMITARBEITER\n0\nERFOLGREICH\n0\nKRITISCH\n26\nOHNE LN\n0\nDOPPEL (GEMELDET)\n02\nSTUNDEN PRO FUNKTION\n100 SI\n79:59 · 11×\n375 HIB\n33:00 · 3×\n175 SA W ⭐\n27:53 · 4×\n150 SA ⭐\n24:58 · 3×\n400 ATWS BED\n21:40 · 2×\n425 WS HFE\n11:00 · 1×\n200 HELFER\n6:24 · 1×\n325 BÜP\n5:30 · 1×\n275 MO LF\n5:30 · 1×\n03\nMITARBEITER DER WOCHE (ABGERECHNET ALS)\nName = Spalte \"Abgerechnet als\" — leer bedeutet: wie gemeldet. Nur die Doppelschicht-Tabelle (09) läuft über \"Gemeldet als\".\nMITARBEITER\tFUNKTIONEN\tEINSÄTZE\tNETTO H\nioana dumitru\t375 HIB, 100 SI\t2\t20:41\npiotr zieliński\t425 WS HFE, 150 SA\t2\t19:47\nléa martin\t400 ATWS BED, 150 SA\t2\t18:40\nemre kaya\t375 HIB, 100 SI\t2\t18:10\nandrei popescu\t375 HIB, 200 HELFER\t2\t17:24\nsarah collins\t400 ATWS BED, 175 SA W\t2\t16:18\njonas weber\t100 SI\t2\t15:44\nmehmet yıldız\t175 SA W\t2\t15:35\nkamil nowak\t100 SI\t2\t15"
+      },
+      "abandons": 0
+    },
+    "statistiker": {
+      "build_servi": "index-C6paDQ0l.js",
+      "url": "https://josan-app-staging.josan-cockpit.workers.dev/lage",
+      "entrees_menu": [
+        "menue-eintrag-lage",
+        "menue-eintrag-assistent",
+        "menue-eintrag-monat",
+        "menue-eintrag-finanzen",
+        "menue-eintrag-rentab",
+        "menue-eintrag-statzuord",
+        "menue-eintrag-statkosten",
+        "menue-eintrag-defizit",
+        "menue-eintrag-plan",
+        "menue-eintrag-quartal",
+        "menue-eintrag-bilanz",
+        "menue-eintrag-postfach",
+        "menue-eintrag-datencenter",
+        "menue-eintrag-msgs",
+        "menue-eintrag-todos",
+        "menue-eintrag-projekte",
+        "menue-eintrag-abweichungen",
+        "menue-eintrag-dokumentation",
+        "menue-eintrag-konto",
+        "menue-eintrag-showroom"
+      ],
+      "ecran_monat": {
+        "url": "https://josan-app-staging.josan-cockpit.workers.dev/monat",
+        "mots": {
+          "Rentabilität": 1,
+          "je Baustelle": 1,
+          "Prognose": 0,
+          "Rechnung": 0,
+          "Zahlung": 1,
+          "bezahlt": 0,
+          "Erlös": 1,
+          "Kosten": 3,
+          "Ergebnis": 0,
+          "Nachtrag": 0,
+          "Nachträge": 1,
+          "Nachtrag-Kandidaten": 0,
+          "frei erfassen": 0,
+          "für den Kunden": 0,
+          "PDF": 0,
+          "Muster A": 0,
+          "Muster B": 0,
+          "Muster C": 0
+        },
+        "ancres": [
+          "menue-eintrag-rentab"
+        ],
+        "extrait": "🎓\nTutorial\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nKosten & Erlöse\nSTATISTIK\n›\n▾\nRentabilität je Baustelle\nKosten-Zuordnung\nKostenmodell\nWirtschaft\nPLANUNG\n177\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach\n177\nDatencenter\nKOMMUNIKATION\n›\n▾\nMitteilungen\nMEINE AUFGABEN\n›\n▾\nMeine Aufgaben\nPROJEKTMANAGEMENT\n›\n▾\nProjekte & Nachträge\nQUALITÄT\n›\n▾\nAbweichungen & Maßnahmen\nPROTOKOLL\n›\n▾\nDokumentation\nTEAM\n›\n▾\nMein Konto\nShowroom\n☑\nNach Nutzung ordnen\nnicht gemessen\n🌙\n100 %\n🔑\nStandard\n▾\n1 Änderung wartet\nAbmelden\nMonat & Statistik\n59\n🔎\n🌙\nDeutsch\n▾\n🔑\nSTEUERUNG\n›\nMonat & Statistik\n☆\n🔗\nLink kopieren\nMonat\nGesamt\n‹\nOktober 2026\n›\n0\nEINSÄTZE\n0:00\nNETTO-STUNDEN\n0,00 €\nLOHNSUMME (BRUTTO, GESCHÄTZT)\n0\nAKTIVE MITARBEITER\n0\nERFOLGREICH\n0\nKRITISCH\n0\nAUTO-EINSÄTZE\n0\nDOPPEL (GEMELDET)\nMA\nMITARBEITER (0) — STUNDEN & VERDIENST\nMITARBEITER\tEINSÄTZE\tNETTO H\tVERDIENST €\nVerdienst = Netto-Stunden × Stundenlohn je Funktion (Stammdaten) + Zuschläge. Brutto-Schätzung ohne Abzüge.\nFN\nFUNKTIONEN\nKeine Daten.\nBST\nTOP BAUSTELLEN\nKeine Daten.\nST\nSTATUS\nKeine Status gesetzt.\n🔒\nMONATSABSCHLUSS — Oktober 2026\n✓ GESCHLOSSEN · LOHNBUCHHALTUNG\n🔒 Monat geschlossen: September 2026\nMITARBEITER\n16\nNETTO-STUNDEN\n0:00\nBRUTTO\n9897,60 €\nAUSZAHLUNG €\n8430,60 €\n⚠ Beim Schließen waren noch 254 Punkte offen.\n5 Einträge im Verlauf · zuletzt geöffnet: „BE2609 · bloc BE · lot lohn-4 · 2026-10-07 — Nachweis der Funktion an der Oberfläche (VT2609) — Monat 2026-10 wieder geöffnet“\n🏭 Werksreset ausgeführt: Monat geschlossen → offen · Vorher wird ein vollständiges Backup angelegt — der Reset ist darüber umkehrbar.\n⚠ STAGING · TEST"
+      },
+      "ecran_renta": {
+        "url": "https://josan-app-staging.josan-cockpit.workers.dev/rentab",
+        "mots": {
+          "Rentabilität": 4,
+          "je Baustelle": 5,
+          "Prognose": 2,
+          "Rechnung": 2,
+          "Zahlung": 0,
+          "bezahlt": 0,
+          "Erlös": 6,
+          "Kosten": 11,
+          "Ergebnis": 1,
+          "Nachtrag": 0,
+          "Nachträge": 2,
+          "Nachtrag-Kandidaten": 0,
+          "frei erfassen": 0,
+          "für den Kunden": 0,
+          "PDF": 1,
+          "Muster A": 2,
+          "Muster B": 0,
+          "Muster C": 0
+        },
+        "ancres": [
+          "menue-eintrag-rentab",
+          "mobbar-rentab"
+        ],
+        "extrait": "🎓\nTutorial\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nKosten & Erlöse\nSTATISTIK\n›\n▾\nRentabilität je Baustelle\nKosten-Zuordnung\nKostenmodell\nWirtschaft\nPLANUNG\n177\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach\n177\nDatencenter\nKOMMUNIKATION\n›\n▾\nMitteilungen\nMEINE AUFGABEN\n›\n▾\nMeine Aufgaben\nPROJEKTMANAGEMENT\n›\n▾\nProjekte & Nachträge\nQUALITÄT\n›\n▾\nAbweichungen & Maßnahmen\nPROTOKOLL\n›\n▾\nDokumentation\nTEAM\n›\n▾\nMein Konto\nShowroom\n☑\nNach Nutzung ordnen\nnicht gemessen\n🌙\n100 %\n🔑\nStandard\n▾\nAbmelden\nRentabilität je Baustelle\n59\n🔎\n🌙\nDeutsch\n▾\n🔑\nSTATISTIK\n›\nRentabilität je Baustelle\n☆\n🔗\nLink kopieren\n🚨\nWIRTSCHAFTS-ALARME (15)\nDOPPELT?\nfrei/kraftstoff · 250,00 € zweimal im selben Monat auf VT2609-B06 Nürnberg ( + kraftstoff_anfrage) — doppelt?\nDOPPELT?\nverpflegung/material · 600,00 € zweimal im selben Monat auf VT2609-B04 Saarbrücken ( + material_ausgabe) — doppelt?\nDOPPELT?\nverpflegung/unterkunft · 600,00 € zweimal im selben Monat auf VT2609-B03 Karlsruhe ( + unterkunft) — doppelt?\nDOPPELT?\nleasing/kraftstoff · 300,00 € zweimal im selben Monat auf VT2609-B01 Frankfurt ( + kraftstoff_anfrage) — doppelt?\nDOPPELT?\nverpflegung/kraftstoff · 400,00 € zweimal im selben Monat auf VT2609-B02 Mannheim ( + kraftstoff_anfrage) — doppelt?\nDOPPELT?\nsteuern/kraftstoff · 300,00 € zweimal im selben Monat auf VT2609-B02 Mannheim ( + kraftstoff_anfrage) — doppelt?\nDOPPELT?\nverpflegung/kraftstoff · 200,00 € zweimal im selben Monat auf VT2609-B05 Darmstadt ( + kraftstoff_anfrage) — doppelt?\nDOPPELT?\npsa_kleidung/kraftstoff · 200,00 € zweimal im selben Monat auf VT2609-B05 Darmstadt ( + kraftstoff_anfrage) — doppelt?\nDOPPELT?\nfrei/kraftstoff · 300,00 € zweimal im selben Monat auf VT2609-B07 Kaiserslautern ( + kraftstoff_anfrage) — doppelt?\nDOPPELT?\nfremdleistung/kraftstoff · 500,00 € zweimal im selben Monat auf VT2609-B06 Nürnberg ( + kraftstoff_anfrage) — doppelt?\nDOPPELT?\nmaterial/kraftstoff · 300,00 € zweimal im selben Monat auf VT2609-B03 Karlsruhe (material_ausgabe + kraftstoff_anfrage) — doppelt?\nDOPPELT?\nmaterial/kraftstoff · 400,00 € zweimal im selben Monat auf VT2609-B06 Nürnberg (material_ausgabe + kraftstoff_anfrage) — doppelt?\nDOPPELT?\nm"
+      },
+      "ecran_bilanz": {
+        "url": "https://josan-app-staging.josan-cockpit.workers.dev/bilanz/kw43-2026",
+        "mots": {
+          "Rentabilität": 1,
+          "je Baustelle": 1,
+          "Prognose": 0,
+          "Rechnung": 1,
+          "Zahlung": 0,
+          "bezahlt": 0,
+          "Erlös": 1,
+          "Kosten": 5,
+          "Ergebnis": 0,
+          "Nachtrag": 0,
+          "Nachträge": 1,
+          "Nachtrag-Kandidaten": 0,
+          "frei erfassen": 0,
+          "für den Kunden": 0,
+          "PDF": 0,
+          "Muster A": 0,
+          "Muster B": 0,
+          "Muster C": 0
+        },
+        "ancres": [
+          "menue-eintrag-rentab"
+        ],
+        "extrait": "🎓\nTutorial\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nKosten & Erlöse\nSTATISTIK\n›\n▾\nRentabilität je Baustelle\nKosten-Zuordnung\nKostenmodell\nWirtschaft\nPLANUNG\n177\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach\n177\nDatencenter\nKOMMUNIKATION\n›\n▾\nMitteilungen\nMEINE AUFGABEN\n›\n▾\nMeine Aufgaben\nPROJEKTMANAGEMENT\n›\n▾\nProjekte & Nachträge\nQUALITÄT\n›\n▾\nAbweichungen & Maßnahmen\nPROTOKOLL\n›\n▾\nDokumentation\nTEAM\n›\n▾\nMein Konto\nShowroom\n☑\nNach Nutzung ordnen\nnicht gemessen\n🌙\n100 %\n🔑\nStandard\n▾\nAbmelden\nWochenbilanz\n‹\nKW 43 · 19.10-25.10.26\n▾\n›\n59\n🔎\n🌙\nDeutsch\n▾\n🔑\nPLANUNG\n›\nWochenbilanz\n›\nKW 43\n☆\n🔗\nLink kopieren\n01\nWOCHENÜBERSICHT\n26\nBAUSTELLEN-TAGE\n27\nSCHICHTEN\n215:54\nNETTO-STUNDEN\n14\nMITARBEITER\n0\nERFOLGREICH\n0\nKRITISCH\n26\nOHNE LN\n0\nDOPPEL (GEMELDET)\n02\nSTUNDEN PRO FUNKTION\n100 SI\n79:59 · 11×\n375 HIB\n33:00 · 3×\n175 SA W ⭐\n27:53 · 4×\n150 SA ⭐\n24:58 · 3×\n400 ATWS BED\n21:40 · 2×\n425 WS HFE\n11:00 · 1×\n200 HELFER\n6:24 · 1×\n325 BÜP\n5:30 · 1×\n275 MO LF\n5:30 · 1×\n03\nMITARBEITER DER WOCHE (ABGERECHNET ALS)\nName = Spalte \"Abgerechnet als\" — leer bedeutet: wie gemeldet. Nur die Doppelschicht-Tabelle (09) läuft über \"Gemeldet als\".\nMITARBEITER\tFUNKTIONEN\tEINSÄTZE\tNETTO H\nioana dumitru\t375 HIB, 100 SI\t2\t20:41\npiotr zieliński\t425 WS HFE, 150 SA\t2\t19:47\nléa martin\t400 ATWS BED, 150 SA\t2\t18:40\nemre kaya\t375 HIB, 100 SI\t2\t18:10\nandrei popescu\t375 HIB, 200 HELFER\t2\t17:24\nsarah collins\t400 ATWS BED, 175 SA W\t2\t16:18\njonas weber\t100 SI\t2\t15:44\nmehmet yıldız\t175 SA W\t2\t15:35\nkamil nowak\t100 SI\t2\t15:30\ntobias reim\t100 SI\t2\t14:52\ncamille perrin\t325 BÜP, 150 SA\t2\t14:01\nstefan huber\t275 MO LF, 100 SI\t2\t11:52\nlukas brandt\t100 SI\t2\t10:40\noliver grant\t175 SA W\t1\t6:40\n04\nAUTO · KRAFTSTOFF\nAngezeigte km = HIN- & RÜCKFAHRT (Straßenroute OpenStreetMap × 2) · Liter = km × 8 l/100 (Bus 12 l/100) · Kosten = Liter × 2,00 € · Start je Zeile frei änderbar (nur hier — Stammdaten bleibt unberührt) · km manuell überschreibbar (Eingabe = Hin+Rück) · GENEHMIGTE ANFRAGEN überschreiben ihre Zeile: km inkl. Umwege, echter Start & Ziel, Kosten = freigegebener Betrag\nKein Auto-Einsatz.\n05\nALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)\nMONTAG\nCamille Perrin\n325 BÜP\nVT2609-B01 Frankfur"
+      },
+      "ecran_quartal": {
+        "url": "https://josan-app-staging.josan-cockpit.workers.dev/quartal",
+        "mots": {
+          "Rentabilität": 1,
+          "je Baustelle": 1,
+          "Prognose": 0,
+          "Rechnung": 0,
+          "Zahlung": 0,
+          "bezahlt": 0,
+          "Erlös": 1,
+          "Kosten": 3,
+          "Ergebnis": 0,
+          "Nachtrag": 0,
+          "Nachträge": 1,
+          "Nachtrag-Kandidaten": 0,
+          "frei erfassen": 0,
+          "für den Kunden": 0,
+          "PDF": 0,
+          "Muster A": 0,
+          "Muster B": 0,
+          "Muster C": 0
+        },
+        "ancres": [
+          "menue-eintrag-rentab"
+        ],
+        "extrait": "🎓\nTutorial\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nKosten & Erlöse\nSTATISTIK\n›\n▾\nRentabilität je Baustelle\nKosten-Zuordnung\nKostenmodell\nWirtschaft\nPLANUNG\n177\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach\n177\nDatencenter\nKOMMUNIKATION\n›\n▾\nMitteilungen\nMEINE AUFGABEN\n›\n▾\nMeine Aufgaben\nPROJEKTMANAGEMENT\n›\n▾\nProjekte & Nachträge\nQUALITÄT\n›\n▾\nAbweichungen & Maßnahmen\nPROTOKOLL\n›\n▾\nDokumentation\nTEAM\n›\n▾\nMein Konto\nShowroom\n☑\nNach Nutzung ordnen\nnicht gemessen\n🌙\n100 %\n🔑\nStandard\n▾\nAbmelden\nWochen-Übersicht\n59\n🔎\n🌙\nDeutsch\n▾\n🔑\nPLANUNG\n›\nWochen-Übersicht\n☆\n🔗\nLink kopieren\nÜbersicht · 54 MA · 13 Wochen\nMitarbeiter\tKW37\n07.09-13.09.26\n\tKW38\n14.09-20.09.26\n\tKW39\n21.09-27.09.26\n\tKW40\n28.09-04.10.26\n\tKW41\n05.10-11.10.26\n\tKW42\n12.10-18.10.26\n\tKW43\n19.10-25.10.26\n\tKW44\n26.10-01.11.26\n\tKW45\n02.11-08.11.26\n\tKW46\n09.11-15.11.26\n\tKW48\n23.11-29.11.26\n\tKW49\n30.11-06.12.26\n\tKW52\n21.12-27.12.26\n\t＋ KW47\n16.11-22.11.26\n\t＋ KW50\n07.12-13.12.26\n\t＋ KW51\n14.12-20.12.26\n\t＋ KW53\n28.12-03.01.27\n\t＋ KW1\n04.01-10.01.27\n\t＋ KW2\n11.01-17.01.27\n\t＋ KW3\n18.01-24.01.27\n\t＋ KW4\n25.01-31.01.27\n\t＋ KW5\n01.02-07.02.27\n\t＋ KW6\n08.02-14.02.27\n\t＋ KW7\n15.02-21.02.27\n\t＋ KW8\n22.02-28.02.27\n\t… +12\tΣ h\nAlain Pierre Nguemnang\t\t\t\t\t\t\t\t\n2\n18:00\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t18:00\nAndrei Popescu\t\t\t\n4\n38:29\n\t\n5\n49:30\n\t\n2\n17:24\n\t\n2\n17:24\n\t\n2\n17:24\n\t\t\t\t\n1\n11:00\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t151:11\nAntoine Tchatchueng Kamdem\t\t\t\t\t\t\t\t\n4\n39:00\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t39:00\nArtem Zuentin\t\t\t\t\t\t\t\t\n5\n40:00\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t40:00\nBashar Alsaleh\t\t\t\t\t\t\t\t\n4\n44:00\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t44:00\nBehzad Khairi\t\t\t\t\t\t\t\t\n7\n52:30\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t52:30\nBlend Lushaku\t\t\t\t\t\t\t\t\n4\n33:00\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t33:00\nBoris Kevin Mbatchou Tchenko\t\t\t\t\t\t\t\t\n4\n39:00\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t39:00\nBrice Tchouami Yaho\t\t\t\t\t\t\t\t\n5\n24:00\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t24:00\nBurak Şahin\t\t\t\n4\n38:18\n\t\n4\n34:41\n\t\t\t\t\t\t\t\n1\n10:58\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t83:57\nCamille Perrin\t\t\t\n4\n43:52\n\t\n6\n53:30\n\t\n3\n21:31\n\t\n2\n14:01\n\t\n2\n14:01\n\t\t\t\t\n1\n5:30\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t152:25\nDimitri Deumeni\t\t\t\t\t\t\t\t\n1\n7:30\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t7:30\nDylan Rühl\t\t\t\t\t\t\t\t\n7\n66:00\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t66:00\nEmmanuele Waffo\t\t\t\t\t\t\t\t\n2\n16:30\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t16:30\nEmre Kaya\t\t\t\n4\n38:31\n\t\n5\n47:30\n\t\n4\n33:10\n\t\n2\n18:10\n\t\n2\n18:10\n\t\t"
+      },
+      "abandons": 0
+    }
+  }
+}
