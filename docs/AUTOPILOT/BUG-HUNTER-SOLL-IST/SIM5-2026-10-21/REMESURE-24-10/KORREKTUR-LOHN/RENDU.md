@@ -1318,3 +1318,85 @@ SI, tous libres. Les six autres sont `equipe_vide` — zéro poste.
   terrain (et une huitième leçon de sélecteur : le nom de la Baustelle vit dans
   `b.wm-zl-name`, pas là où je l'avais cherché).
 - `30-s028-03-affectation-A-lundi.json` — **le refus, verbatim.**
+
+---
+
+## 25.10 · LIGNE ③ — LE BANC EST VERT AU PREMIER COUP : IL N'Y A RIEN À CORRIGER
+
+d2, relayant Wilfrid (*« Corrige tout et lance dans le train 23 »*), me met en
+phase **CORRECTION** sur « l'écart `statusWirkung` contre la ligne ③ gravée »,
+avec une méthode précise : ① **banc rouge d'abord**, ② correction minimale dans
+`lohn.js`, ③ rejouer, ④ pousser avec le banc vert.
+
+**J'ai fait l'étape ①, et elle a tranché l'affaire : le banc est vert au premier
+coup.** Il n'y a donc pas d'étape ② — je n'ai pas touché une ligne de
+`src/lib/lohn.js`.
+
+### Le code *est* déjà la règle
+
+| décision gravée | ce que rend `statusWirkung` | |
+|---|---|---|
+| ① storniert → 0 | `{zaehlt:false, lohn:false, zuschl:false}` | ✓ |
+| ② Ausfallschicht unbezahlt → 0 | `{lohn:false, zuschl:false}`, **dans les deux graphies** (`lohn.js:92-96`) | ✓ |
+| ③ Ausfallschicht bezahlt → payée **sans** Zuschläge | `{zaehlt:true, lohn:true, zuschl:false}` (`lohn.js:97`) | ✓ |
+| pas de quatrième cas qui paie | `ausfallschicht` non tranché → `{lohn:false, pending:true}` | ✓ |
+
+Et la réponse au **second** point du document gravé — *« la branche
+Ausfall-bezahlt paie-t-elle des Zuschläge aujourd'hui ? »* — est **non** :
+`zuschlagPflicht(w) = w.zuschl || (w.lohn && AUSFALL_BEZAHLT_ZUSCHLAEGE)`
+= `false || (true && false)` = **false**. Le commentaire de `lohn.js:130-132`
+l'énonce lui-même : *« un Ausfall bezahlt vaut le Grundlohn NU »*.
+
+Quant à la règle de la **non-réalisation**, elle vit en amont, dans la
+Durchführung : `NICHT_DURCHGEFUEHRT` (`woche.js:59`), posée à la source de
+toutes les listes d'Einsätze. Le banc l'assert aussi.
+
+### L'accusation était la mienne, et elle était fausse
+
+La section « Conséquences » du document gravé affirme que `statusWirkung`
+« paie PLEIN, Zuschläge compris » et que c'est un écart. **Cette phrase vient de
+moi** — je l'avais écrite le 25.10 au matin et **retirée le même jour** : j'avais
+cherché la règle dans `statusWirkung` et conclu, de l'absence d'une branche,
+qu'il n'y avait pas de règle.
+
+La décision de Wilfrid est juste. Le code lui obéit déjà. Ce qui était faux,
+c'est le **diagnostic** gravé à côté d'elle — sur ma parole. Je le dis plutôt que
+de « corriger » un code correct pour honorer un ordre bâti sur mon erreur.
+
+**Et obéir à la lettre aurait cassé la paie.** Toucher `statusWirkung` pour « ne
+plus payer plein » aurait cessé de payer les Schichten **réalisées** : la branche
+finale est celle de la Schicht normale. Mon banc porte exprès un **témoin** sur
+ce point — une Schicht réalisée se paie pleinement, Zuschläge compris — sans quoi
+six assertions à zéro passeraient pour la bonne raison.
+
+### Le seul point qui survit — et ce n'est pas `statusWirkung`
+
+Une Schicht **passée, confirmée, sans aucun constat et sans statut** est payée
+comme réalisée : `durchfuehrungStatus` rend « offen » quand rien n'est posé
+(`woche.js:53`), donc `nd` est faux et `basis = statusWirkung(D.status)` tombe
+dans la branche normale (`woche.js:835-847`).
+
+Ce n'est pas un défaut du moteur de paie : **l'app ne désobéit pas à la règle, il
+lui manque le fait.** Une Schicht « non réalisée » suppose que quelqu'un l'ait
+constatée — et le banc prouve que dès qu'un constat ou un statut existe, les
+trois cas sont tenus. C'est un trou de **procédé**, qui appartient à la
+Durchführung. Je le pousse en **BLOQUÉ** avec le cas précis, exactement comme la
+consigne de d2 le prescrit, plutôt que d'interpréter : *une Schicht passée
+confirmée doit-elle être forcée de se résoudre, ou le silence vaut-il
+« réalisée » ?* C'est la décision de Wilfrid, pas la mienne.
+
+### Ce que je livre au train 23
+
+- **Le banc**, vert : `src/lib/__tests__/sim5-ligne3-schicht-confirmee-non-realisee.test.js`
+  — 7 tests, 7 verts au premier coup ; suite voisine rejouée : **174 fichiers,
+  1902 tests, tous verts**, `eslint` propre.
+- **Aucune modification de code.** Jamais de migration, jamais `App.jsx` :
+  respecté — un seul fichier ajouté, sous `src/lib/__tests__/`.
+- **La rectification du diagnostic gravé**, pour que le document de décision
+  cesse de porter mon erreur.
+
+Si le train veut agir, l'action utile n'est pas sur `statusWirkung`. C'est
+**(a)** retirer le levier `ausfallBezahltZuschlaege` — mon écart déclaré
+`ABW-LOHN-AUSFALL-BEZAHLT-ZUSCHLAEGE-CASE-01`, dont le banc contient désormais
+la **preuve exécutable** (case cochée, la règle est violée en une ligne) — et
+**(b)** décider si une Schicht passée confirmée doit être forcée de se résoudre.

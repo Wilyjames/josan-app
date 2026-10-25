@@ -29,7 +29,7 @@
  ],
  "sql_execute": 0,
  "code_modifie": 0,
- "etat": "LIVRÉ — bloc 1 (semis de S1-bureau) consommé jusqu'au jour ; bloc 2 : cause du Lohn vide MESURÉE, un blanc fermé ; S028 FAITE sur ordre et REFUSÉE par l'app avec motif verbatim, ce qui confirme par une seconde surface le défaut de persistance des documents comme VRAI verrou de la campagne ; 1 défaut de code déclaré sur décision de Wilfrid ; 3 phrases de moi retirées le jour même, dont une déjà poussée",
+ "etat": "LIVRÉ pour le train 23 — banc de la ligne ③ VERT au premier coup, aucune correction de code nécessaire (l'accusation venait d'une phrase de moi, retirée) ; bloc 1 consommé jusqu'au jour ; cause du Lohn vide mesurée ; S028 faite et refusée à juste titre, ce qui confirme le défaut de persistance des documents comme vrai verrou ; 1 défaut de code déclaré avec preuve exécutable ; 4 phrases de moi retirées le jour même",
  "t": "2026-10-25",
  "pistes": {
   "PISTE-O3-COURSE-INSTANTANES-LOHN": {
@@ -103,7 +103,7 @@
  "question_ouverte_pour_wilfrid": "QUESTION-KORREKTUR-LOHN-ZUSCHLAG-AUSFALL-BEZAHLT-01 — sa règle « pas de Zuschläge pour un Ausfall bezahlt » est sans condition, mais l'app offre une case qui peut l'inverser (lohn.konfig.ausfallBezahltZuschlaege). Exception autorisée, ou défaut à déclarer ? Rien fait en attendant ; le staging est sur false, donc conforme",
  "ecarts_declares_pour_le_train": 0,
  "ecarts_declares": 1,
- "blancs": 7,
+ "blancs": 8,
  "questions_ouvertes": 0,
  "bloc_1_semis_absences": {
   "ordre": "Wilfrid, 25.10 : « u peux semer ds le staging pour faire tes test » + « u as ma signature »",
@@ -175,5 +175,15 @@
    "29-s028-02-carte-reelle.json",
    "30-s028-03-affectation-A-lundi.json"
   ]
- }
+ },
+ "ligne_3_phase_correction": {
+  "ordre": "d2 relayant Wilfrid : « Corrige tout et lance dans le train 23 ». Phase CORRECTION sur « l'écart statusWirkung contre la ligne ③ gravée », méthode : banc rouge d'abord, puis correction minimale",
+  "resultat": "LE BANC EST VERT AU PREMIER COUP — 7 tests, 7 verts. Il n'y a PAS d'écart : `statusWirkung` (lohn.js:89-98) EST déjà la règle gravée, les trois cas et l'absence de quatrième. Et `zuschlagPflicht` rend false pour un Ausfall bezahlt au réglage par défaut (§2.7). AUCUNE ligne de lohn.js touchée",
+  "banc": "src/lib/__tests__/sim5-ligne3-schicht-confirmee-non-realisee.test.js — verrouille la décision gravée ; suite voisine rejouée : 174 fichiers, 1902 tests, tous verts ; eslint propre",
+  "l_accusation_venait_de_MOI": "la section « Conséquences » du document gravé affirme que statusWirkung paie plein Zuschläge compris et que c'est un écart. Cette phrase vient d'une des miennes, écrite puis RETIRÉE le 25.10. La décision de Wilfrid est juste ; le code lui obéit déjà ; c'est le diagnostic gravé à côté d'elle qui portait mon erreur",
+  "ce_qu_obeir_a_la_lettre_aurait_casse": "toucher statusWirkung pour « ne plus payer plein » aurait cessé de payer les Schichten RÉALISÉES — la branche finale est celle de la Schicht normale. Le banc porte un témoin exprès sur ce point",
+  "le_point_qui_survit": "une Schicht passée, confirmée, sans constat ni statut est payée comme réalisée (durchfuehrungStatus rend « offen », woche.js:53 ; woche.js:835-847). Ce n'est pas un défaut du moteur de paie : il manque le FAIT, pas la règle. Trou de PROCÉDÉ, poussé en BLOQUÉ avec le cas précis (BLANC-KORREKTUR-LOHN-RESOLUTION-NON-FORCEE-01)",
+  "preuve_executable_de_mon_ecart_declare": "le banc contient aussi la preuve que le levier `ausfallBezahltZuschlaege` suffit à violer la règle en une ligne — matière du défaut ABW-LOHN-AUSFALL-BEZAHLT-ZUSCHLAEGE-CASE-01, à retirer par le train, pas ici"
+ },
+ "bancs_ajoutes": 1
 }
