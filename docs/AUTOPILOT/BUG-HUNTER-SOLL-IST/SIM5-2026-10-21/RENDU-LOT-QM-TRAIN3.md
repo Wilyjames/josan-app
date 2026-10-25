@@ -555,3 +555,85 @@ nom : il compte les porteurs et dit combien tombent hors des cinq.
 relevés de morceau, la courbe de pose, le tableau par code d'action, les
 comptes de noms (**comptes seuls**), et les **154 écritures arrêtées** par la
 garde réseau.
+
+---
+
+## ⑬ BLOC 5 — LE COMPTE, À LA PLACE DE MON ÉCHANTILLON
+
+**Garde de bloc** — quatre relevés, tous `index-BpVJWF4F` (bord début, écran
+début, écran fin, bord fin) → **bloc homogène**, toujours **avant** la pose du
+train 24. La garde est désormais un module partagé
+(`scripts/sim5/qm-bloc-garde.mjs`) ; le bloc 4 garde sa copie, parce qu'un
+relevé poussé doit rester rejouable par le script **exact** qui l'a produit.
+
+### Ce que l'écran portait, et que je n'avais pas lu
+
+| compteur | sans archive | archive dépliée |
+|---|---|---|
+| tuile « Einträge (aktuell) » | **610+** | **610+** |
+| « heute » | 16 | 16 |
+| « Bereiche » | **12** | **28** |
+| « im Archiv » | **20 097** | **20 113** |
+| ligne de liste | **610+ Einträge · angezeigt: 150** | **21 739 Einträge · angezeigt: 150** |
+
+### Le verdict, et il est contre moi
+
+**Le journal porte 21 739 entrées. J'en avais lu 150.** Mon « aucune entrée
+AZK ni Sonderfall » du bloc 4 reposait donc sur **0,69 %** du journal.
+
+Ce n'était pas une erreur de prudence rattrapée après coup : le bloc 4 l'avait
+déjà écrit comme un échantillon. Mais la mesure donne maintenant **l'ordre de
+grandeur de ce que je ne voyais pas**, et il est de **145 pour 1**.
+
+**Un contrôle arithmétique, qui tombe juste** : `21 739 − 20 113 = 1 626`
+entrées vives. La tuile en affiche **« 610+ »**. Le « + » est honnête — la
+maison l'écrit (`VerlaufView.jsx:495-499` : « une fenêtre PLEINE n'en rend
+qu'un plancher ») — mais le plancher est ici **2,7 fois** sous le compte réel.
+Deux compteurs du même écran disent 610+ et 1 626 ; **ce n'est pas un écart,
+c'est un plancher qui se nomme**, et les deux chiffres se recoupent à l'unité
+avec l'archive. Je le note parce qu'un lecteur pressé prendrait « 610+ » pour
+le compte.
+
+### Ce que le bloc N'A PAS fait, et c'est un défaut de mon instrument
+
+**Le filtre par domaine n'a pas été actionné : 0 option lue, 0 domaine
+parcouru.** `verlauf.filter-bereich` n'est **pas un `<select>` natif** — c'est
+`JosanWahl` (`src/modules/gemeinsam/JosanWahl.jsx`), un composant maison qui
+rend un `button.jw-knopf` et une feuille `role="listbox"` dont les options
+sont des `button[role="option"][data-wert]`. Donc `page.selectOption` ne
+pouvait rien faire, et mon `.catch(() => {})` a **avalé l'échec en silence**.
+
+C'est deux fautes, pas une : avoir supposé un `<select>`, et avoir mis un
+`catch` muet sur le geste central du bloc. **Un `catch` muet sur le geste qui
+porte le bloc transforme un bloc raté en bloc vide qui se lit comme réussi.**
+La porte correcte est connue et écrite ci-dessus ; c'est le bloc 6.
+
+L'archive, elle, s'est bien dépliée (c'est un bouton ordinaire) : elle fait
+passer la liste de 12 à 28 domaines et le compte à 21 739 — mais **l'affichage
+reste plafonné à 150**, donc toujours un échantillon, et toujours **aucune
+action cible dedans**.
+
+### Statut du témoin « grund »
+
+| objet | verdict |
+|---|---|
+| La bascule du train 24 sur AZK / Sonderfall | **NOT_RUN** — toujours pas mesurable : 150 lignes sur 21 739 |
+| Existe-t-il une entrée AZK / Sonderfall au journal ? | **NON RÉPONDU.** Il faut le filtre par domaine (bloc 6) |
+
+### Une observation que je ne transforme PAS en constat
+
+« im Archiv » passe de **20 097** à **20 113** entre les deux lectures,
+**+16** — exactement la valeur de la tuile « heute ». Deux lectures ne
+suffisent pas à dire si le journal a grandi de 16 entrées en une minute (le
+staging est partagé, d'autres sessions écrivent) **ou** si déplier l'archive
+fait compter les 16 d'aujourd'hui deux fois. **Les deux lectures ne sont pas
+faites dans le même état**, donc elles ne se comparent pas. Je le note comme
+une chose à relire au bloc 6, pas comme un écart.
+
+**Preuve** : `evidence/LOT-QM-TRAIN3/RELEVE-BLOC5-COMPTE.json` — les quatre
+relevés de morceau, les compteurs dans les deux états, le tableau par code
+d'action, et les **194 écritures arrêtées** par la garde réseau.
+
+*(`/verlauf` s'est posé à **60,5 s** — troisième mesure sur le même morceau
+après 25,1 s et 55,3 s. Variation relevée, aucun verdict tiré : trois points
+ne font pas une courbe.)*

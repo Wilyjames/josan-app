@@ -1,0 +1,194 @@
+{
+  "lot": "lot-mesures-qm-train3",
+  "bloc": 5,
+  "titel": "le compte du Verlauf, à la place de mon échantillon",
+  "erzeugtAm": "2026-10-25T11:33:25.906Z",
+  "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "konto": "p-rolle-qm",
+  "morceau": {
+    "rand_anfang": {
+      "ok": true,
+      "status": 200,
+      "morceau": "index-BpVJWF4F",
+      "gelesenAm": "2026-10-25T11:33:26.139Z"
+    },
+    "rand_ende": {
+      "ok": true,
+      "status": 200,
+      "morceau": "index-BpVJWF4F",
+      "gelesenAm": "2026-10-25T11:35:04.570Z"
+    },
+    "fenster_anfang": "index-BpVJWF4F",
+    "fenster_ende": "index-BpVJWF4F",
+    "relevés": 4,
+    "gemischt": false,
+    "verdict": "bloc homogène sur index-BpVJWF4F"
+  },
+  "ohne_filter": {
+    "navigation": {
+      "ok": true,
+      "grund": "écran /verlauf"
+    },
+    "pose_apres_sekunden": 60.5,
+    "zaehler": {
+      "kpis": [
+        {
+          "wert": "610+",
+          "schild": "Einträge (aktuell)"
+        },
+        {
+          "wert": "16",
+          "schild": "heute"
+        },
+        {
+          "wert": "12",
+          "schild": "Bereiche"
+        },
+        {
+          "wert": "20097",
+          "schild": "im Archiv"
+        }
+      ],
+      "archiv_knopf": "🗄 Archiv einblenden (20097)",
+      "eintraege_zeilen": [
+        "610+Einträge (aktuell)16heute12Bereiche20097im Archiv",
+        "610+Einträge (aktuell)",
+        "Einträge (aktuell)",
+        "610+ Einträge· angezeigt: 150"
+      ]
+    },
+    "journal": {
+      "zeilen_gesamt": 150,
+      "pro_aktion": {
+        "zugriff_verweigert": {
+          "zeilen": 20,
+          "mit_grund": 20
+        },
+        "notifications_zurueckgezogen": {
+          "zeilen": 12,
+          "mit_grund": 0
+        },
+        "notifications_gesendet": {
+          "zeilen": 6,
+          "mit_grund": 0
+        },
+        "schicht_bestaetigt": {
+          "zeilen": 10,
+          "mit_grund": 0
+        },
+        "notification_gesendet": {
+          "zeilen": 4,
+          "mit_grund": 0
+        },
+        "plan_kasten_uebernommen": {
+          "zeilen": 48,
+          "mit_grund": 0
+        },
+        "plan_kasten_freigegeben": {
+          "zeilen": 41,
+          "mit_grund": 0
+        },
+        "ausgangsdokument_version": {
+          "zeilen": 4,
+          "mit_grund": 0
+        },
+        "schicht_status_geaendert": {
+          "zeilen": 5,
+          "mit_grund": 0
+        }
+      }
+    },
+    "refus": null
+  },
+  "bereiche": [],
+  "nach_bereich": [],
+  "mit_archiv": {
+    "erreicht": true,
+    "zaehler": {
+      "kpis": [
+        {
+          "wert": "610+",
+          "schild": "Einträge (aktuell)"
+        },
+        {
+          "wert": "16",
+          "schild": "heute"
+        },
+        {
+          "wert": "28",
+          "schild": "Bereiche"
+        },
+        {
+          "wert": "20113",
+          "schild": "im Archiv"
+        }
+      ],
+      "archiv_knopf": "🗄 Archiv ausblenden",
+      "eintraege_zeilen": [
+        "610+Einträge (aktuell)16heute28Bereiche20113im Archiv",
+        "610+Einträge (aktuell)",
+        "Einträge (aktuell)",
+        "21739 Einträge· angezeigt: 150"
+      ]
+    },
+    "journal": {
+      "zeilen_gesamt": 150,
+      "pro_aktion": {
+        "zugriff_verweigert": {
+          "zeilen": 20,
+          "mit_grund": 20
+        },
+        "notifications_zurueckgezogen": {
+          "zeilen": 12,
+          "mit_grund": 0
+        },
+        "notifications_gesendet": {
+          "zeilen": 6,
+          "mit_grund": 0
+        },
+        "schicht_bestaetigt": {
+          "zeilen": 10,
+          "mit_grund": 0
+        },
+        "notification_gesendet": {
+          "zeilen": 4,
+          "mit_grund": 0
+        },
+        "plan_kasten_uebernommen": {
+          "zeilen": 48,
+          "mit_grund": 0
+        },
+        "plan_kasten_freigegeben": {
+          "zeilen": 41,
+          "mit_grund": 0
+        },
+        "ausgangsdokument_version": {
+          "zeilen": 4,
+          "mit_grund": 0
+        },
+        "schicht_status_geaendert": {
+          "zeilen": 5,
+          "mit_grund": 0
+        }
+      }
+    },
+    "ziel_aktionen": []
+  },
+  "anmeldung": {
+    "lebt": true,
+    "grund": "session ouverte pour p-rolle-qm (barre laterale a l'ecran apres 19 s)",
+    "sekunden": 18.5
+  },
+  "abgewiesen": [
+    {
+      "anfrage": "POST sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/glocke_senden",
+      "mal": 121
+    },
+    {
+      "anfrage": "PATCH sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state",
+      "mal": 73
+    }
+  ],
+  "fehler": [],
+  "schreibversuche_arretees": 194
+}
