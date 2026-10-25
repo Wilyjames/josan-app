@@ -1,0 +1,768 @@
+{
+  "chapitre": 21,
+  "quand": "2026-10-25T08:26:08.444Z",
+  "lot": "T15-B",
+  "portes": {
+    "S103-checkliste-einsatzleitung": {
+      "konto": "p-rolle-einsatzleiter",
+      "porte": "bau-postfach.checkliste",
+      "porte_presente": true,
+      "url_avant": "https://josan-app-staging.josan-cockpit.workers.dev/postfach",
+      "url_apres": "https://josan-app-staging.josan-cockpit.workers.dev/postfach",
+      "mots": {
+        "A-Nummer": 3,
+        "A-U310-1": 4,
+        "Muster A": 5,
+        "Entwurf": 2,
+        "Baustellen-Postfach legen": 0,
+        "Version": 4,
+        "QM-Freigabe": 0,
+        "Freigabe": 1,
+        "Kontrolleur": 0,
+        "Umfang": 2,
+        "Schicht": 4,
+        "Besuch": 0,
+        "Noch zu ergänzen": 1,
+        "Kontrollbogen": 0,
+        "PDF": 2,
+        "Vorschau": 0,
+        "Unterschrift": 0,
+        "Rückgabe": 0,
+        "offene Punkte": 0,
+        "Personal": 5
+      },
+      "titre": "Baustellen-Postfach",
+      "boutons": [
+        {
+          "a": "checkliste.akte-anlegen",
+          "t": "Akte anlegen und Entwurf erzeugen",
+          "off": false
+        },
+        {
+          "a": "checkliste.alle-anzeigen",
+          "t": "Alle anzeigen (6)",
+          "off": false
+        },
+        {
+          "a": "checkliste.version-oeffnen",
+          "t": "Version 1\nZU ERGÄNZEN\n2026-10-08",
+          "off": false
+        },
+        {
+          "a": "checkliste.entwurf-speichern",
+          "t": "Neue Version aus dem aktuellen Plan erzeugen",
+          "off": false
+        },
+        {
+          "a": "menue-tutorial",
+          "t": "🎓\nTutorial",
+          "off": false
+        },
+        {
+          "a": "menue-gruppe-kopf-PLANUNG",
+          "t": "PLANUNG\n215\n›",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-plan",
+          "t": "Wochenplan",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-quartal",
+          "t": "Wochen-Übersicht",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-bilanz",
+          "t": "Wochenbilanz",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-postfach",
+          "t": "Baustellen-Postfach\n177",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-datencenter",
+          "t": "Datencenter",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-material",
+          "t": "Material\n19",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-matverfolgung",
+          "t": "Material-QR\n19",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-notation",
+          "t": "Notation & Stellungnahme",
+          "off": false
+        },
+        {
+          "a": "menue-gruppe-kopf-KOMMUNIKATION",
+          "t": "KOMMUNIKATION\n24\n›",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-wa",
+          "t": "WhatsApp",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-unbest",
+          "t": "Bestätigungen\n14",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-durchfuehrung",
+          "t": "Durchführung",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-msgs",
+          "t": "Mitteilungen\n1",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-antr",
+          "t": "Anträge\n9",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-abwesenheiten",
+          "t": "Abwesenheiten",
+          "off": false
+        },
+        {
+          "a": "menue-gruppe-kopf-SMART",
+          "t": "SMART\n›",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-lage",
+          "t": "Lage",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-assistent",
+          "t": "Josan-Assistent",
+          "off": false
+        },
+        {
+          "a": "menue-gruppe-kopf-STEUERUNG",
+          "t": "STEUERUNG\n›",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-cockpit",
+          "t": "Cockpit",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-monat",
+          "t": "Monat & Statistik",
+          "off": false
+        },
+        {
+          "a": "menue-gruppe-kopf-MEINE AUFGABEN",
+          "t": "MEINE AUFGABEN\n›",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-todos",
+          "t": "Meine Aufgaben",
+          "off": false
+        },
+        {
+          "a": "menue-gruppe-kopf-UNTERKUNFT & FAHRTEN",
+          "t": "UNTERKUNFT & FAHRTEN\n›",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-unterkunft",
+          "t": "Unterkunft",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-fahrgemeinschaft",
+          "t": "Fahrgemeinschaft",
+          "off": false
+        },
+        {
+          "a": "menue-gruppe-kopf-FUHRPARK",
+          "t": "FUHRPARK\n›",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-fzliste",
+          "t": "Fahrzeugliste",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-fzzuord",
+          "t": "Auto ↔ Mitarbeiter",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-fzprotokoll",
+          "t": "Übergabe-Protokolle",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-fzpostfach",
+          "t": "Fahrzeugpostfach",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-fzfuehrerschein",
+          "t": "Führerscheine",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-fzadac",
+          "t": "ADAC",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-fzwartung",
+          "t": "TÜV & Wartung",
+          "off": false
+        }
+      ],
+      "ancres": [
+        "checkliste.schirm",
+        "checkliste.kopf",
+        "checkliste.schliessen",
+        "checkliste.abgleich",
+        "checkliste.akte-anlegen",
+        "checkliste.auftrag",
+        "checkliste.listenkopf",
+        "checkliste.teil-a",
+        "checkliste.teil-b",
+        "checkliste.personal",
+        "checkliste.offen",
+        "checkliste.alle-anzeigen",
+        "checkliste.versionen",
+        "checkliste.version-oeffnen",
+        "checkliste.aktionen",
+        "checkliste.entwurf-speichern",
+        "bau-postfach.checkliste",
+        "bau-postfach.kontrolle",
+        "ln-postfach.filter-kontrolle"
+      ],
+      "refus": [],
+      "extrait": "Baustellen-Checkliste\nU310 Baustelle Muster A · A-U310-1 · Vorlage V1.0 · TEMPLATE_LEER\n✕\nNOCH KEINE AKTE FÜR DIESE BAUSTELLE\n2 KALENDERWOCHEN\n23.09.2026 – 02.10.2026\nAkte anlegen und Entwurf erzeugen\nZwei Vorlagen tragen JOS-QM-CL-BAU-001 V1.0 mit verschiedenen Feldern. Maßgeblich ist das leere PDF (zwei Seiten, Personal-Anlage); das DOCX (eine Seite) wird nicht gefolgt.\nJosan_Baustellen_Checkliste_TEMPLATE_LEER.pdf\nEIGENTUM DER MASSNAHME UNBEKANNT\nIm Baustellenkasten des Wochenplans festlegen, ob der Auftrag von JOSAN oder von einer Fremdfirma ist. Die Festlegung gilt für alle Tage; erst dann füllt die Checkliste Abschnitt A oder B.\nKopf der Liste\nAKTE\nzu ergänzen\nZEITRAUM\n23.09.2026 - 02.10.2026\nAUFTRAGGEBER / AUFTRAG\nU310 Musterkunde FWD A-U310-1\nFUNKTION & ANZAHL (MAX.)\n100 SI (1), 150 SA (1)\nA Von Josan GmbH zu erledigen\nAbschnitt A bleibt offen, bis das Eigentum der Maßnahme im Baustellenkasten festgelegt ist.\nA.1 Leistungsumfang\nPOSITION\tBEZEICHNUNG\tANGABE\tOK\nA.1.1\tFA\tzu ergänzen\t\nA.1.2\tLA\tzu ergänzen\t\nA.2 Personal\nPOSITION\tBEZEICHNUNG\tANGABE\tOK\nA.2.1\tPersonal / Funktion\tzu ergänzen\t\nA.2.2\tBaustelle / Standort\tzu ergänzen\t\nA.2.3\tAnsprechpartner\tzu ergänzen\t\nA.3 Dokumentation\nPOSITION\tBEZEICHNUNG\tNR. / STAND\tOK\nA.3.1\tBetra\tzu ergänzen\t\nA.3.2\tSipla\tzu ergänzen\t\nA.3.3\tLN\tzu ergänzen\t\nA.4 Material\nPOSITION\tMATERIAL\tSOLL\tIST\tOK\nA.4\tMaterial\tzu ergänzen\tzu ergänzen\t\nB Von fremden Baufirmen\nAbschnitt B bleibt offen, bis das Eigentum der Maßnahme im Baustellenkasten festgelegt ist.\nB.1 Leistungsumfang\nPOSITION\tBEZEICHNUNG\tANGABE\tOK\nB.1.1\tTätigkeit / Leistung\tzu ergänzen\t\nB.1.2\tWeitere Leistung\tzu ergänzen\t\nB.2 Personal\nPOSITION\tBEZEICHNUNG\tANGABE\tOK\nB.2.1\tDisposition\tzu ergänzen\t\nB.2.2\tBaustelle / Standort\tzu ergänzen\t\nB.2.3\tAnsprechpartner\tzu ergänzen\t\nB.3 Dokumentation\nPOSITION\tBEZEICHNUNG\tNR. / STAND\tOK\nB.3.1\tBetra\tzu ergänzen\t\nB.3.2\tSipla\tzu ergänzen\t\nB.3.3\tLN\tzu ergänzen\t\nB.4 Material\nPOSITION\tMATERIAL\tSOLL\tIST\tOK\nB.4\tMaterial\tzu ergänzen\tzu ergänzen\t\nDie Spalte IST bleibt leer: sie kommt aus dem bestätigten Verbrauch (Update 12), den es noch nicht gibt. Eine Lagerausgabe ist kein Verbrauch.\nKein OK-Kästchen wird von der App gesetzt. (18) OK bezeugt eine Prüfung vor Ort. Unterschrieben wird am abgelegten Dokument: jede Person ihre eigene Zone, in der App oder auf dem Papier.\nPersonal-Anlage\nFUNKTION\tMITARBEITER\tEINSATZDATUM 2026\tUHRZEIT\tANZ.\tSTATUS\n100 SI\tU310 Person A\t23.09., 01.10. - 02.10.\t08:00 - 16:00\t1\tGEPLANT · NICHT BESTÄTIGT\n150 SA\tU310 Person B\t01.10. - 02.10.\t08:00 - 16:00\t1\tGEPLANT · NICHT BESTÄTIGT\nGeplante, noch nicht bestätigte Zeilen"
+    },
+    "S105-S106-kontrolle-qm": {
+      "konto": "p-rolle-qm",
+      "porte": "bau-postfach.kontrolle",
+      "porte_presente": true,
+      "url_avant": "https://josan-app-staging.josan-cockpit.workers.dev/postfach",
+      "url_apres": "https://josan-app-staging.josan-cockpit.workers.dev/postfach",
+      "mots": {
+        "A-Nummer": 0,
+        "A-U310-1": 2,
+        "Muster A": 3,
+        "Entwurf": 1,
+        "Baustellen-Postfach legen": 0,
+        "Version": 3,
+        "QM-Freigabe": 2,
+        "Freigabe": 4,
+        "Kontrolleur": 1,
+        "Umfang": 1,
+        "Schicht": 3,
+        "Besuch": 1,
+        "Noch zu ergänzen": 1,
+        "Kontrollbogen": 1,
+        "PDF": 0,
+        "Vorschau": 0,
+        "Unterschrift": 1,
+        "Rückgabe": 0,
+        "offene Punkte": 0,
+        "Personal": 1
+      },
+      "titre": "Baustellen-Postfach",
+      "boutons": [
+        {
+          "a": "kontrolle.freigeben",
+          "t": "✓ Vorlage freigeben · Version 2.0",
+          "off": false
+        },
+        {
+          "a": "kontrolle.umfang-waehlen",
+          "t": "Eine Schicht",
+          "off": false
+        },
+        {
+          "a": "kontrolle.umfang-waehlen",
+          "t": "Besuch über mehrere Schichten",
+          "off": false
+        },
+        {
+          "a": "kontrolle.tag-waehlen",
+          "t": "Mi\n23.09.2026\n08:00-16:00",
+          "off": false
+        },
+        {
+          "a": "menue-tutorial",
+          "t": "🎓\nTutorial",
+          "off": false
+        },
+        {
+          "a": "menue-gruppe-kopf-PLANUNG",
+          "t": "PLANUNG\n232\n›",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-plan",
+          "t": "Wochenplan\n14",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-quartal",
+          "t": "Wochen-Übersicht",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-bilanz",
+          "t": "Wochenbilanz",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-postfach",
+          "t": "Baustellen-Postfach\n177",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-datencenter",
+          "t": "Datencenter",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-fuel",
+          "t": "Kraftstoff\n11",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-material",
+          "t": "Material\n19",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-ln",
+          "t": "Leistungsnachweise\n11",
+          "off": false
+        },
+        {
+          "a": "menue-gruppe-kopf-SMART",
+          "t": "SMART\n›",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-lage",
+          "t": "Lage",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-assistent",
+          "t": "Josan-Assistent",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-entscheidungen",
+          "t": "Entscheidungen",
+          "off": false
+        },
+        {
+          "a": "menue-gruppe-kopf-GESCHÄFTSFÜHRUNG",
+          "t": "GESCHÄFTSFÜHRUNG\n›",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-berichte",
+          "t": "Berichte",
+          "off": false
+        },
+        {
+          "a": "menue-gruppe-kopf-STEUERUNG",
+          "t": "STEUERUNG\n›",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-monat",
+          "t": "Monat & Statistik",
+          "off": false
+        },
+        {
+          "a": "menue-gruppe-kopf-KOMMUNIKATION",
+          "t": "KOMMUNIKATION\n16\n›",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-durchfuehrung",
+          "t": "Durchführung",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-msgs",
+          "t": "Mitteilungen\n1",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-antr",
+          "t": "Anträge\n15",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-abwesenheiten",
+          "t": "Abwesenheiten",
+          "off": false
+        },
+        {
+          "a": "menue-gruppe-kopf-MEINE AUFGABEN",
+          "t": "MEINE AUFGABEN\n›",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-todos",
+          "t": "Meine Aufgaben",
+          "off": false
+        },
+        {
+          "a": "menue-gruppe-kopf-UNTERKUNFT & FAHRTEN",
+          "t": "UNTERKUNFT & FAHRTEN\n›",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-unterkunft",
+          "t": "Unterkunft",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-fahrgemeinschaft",
+          "t": "Fahrgemeinschaft",
+          "off": false
+        },
+        {
+          "a": "menue-gruppe-kopf-FUHRPARK",
+          "t": "FUHRPARK\n›",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-fzliste",
+          "t": "Fahrzeugliste",
+          "off": false
+        },
+        {
+          "a": "menue-gruppe-kopf-PERSONAL & KOSTEN",
+          "t": "PERSONAL & KOSTEN\n›",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-dokumente",
+          "t": "Dokumente & Scheine",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-schulungen",
+          "t": "Schulungen",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-bestaetigungen",
+          "t": "Bestätigungen",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-psakleidung",
+          "t": "PSA & Kleidung",
+          "off": false
+        },
+        {
+          "a": "menue-gruppe-kopf-VERWALTUNG",
+          "t": "VERWALTUNG\n›",
+          "off": false
+        }
+      ],
+      "ancres": [
+        "kontrolle.schirm",
+        "kontrolle.kopf",
+        "kontrolle.schliessen",
+        "kontrolle.konflikt",
+        "kontrolle.freigabe",
+        "kontrolle.freigeben",
+        "kontrolle.umfang",
+        "kontrolle.umfang-waehlen",
+        "kontrolle.tage",
+        "kontrolle.tag-waehlen",
+        "kontrolle.manko",
+        "kontrolle.aktionen",
+        "menue-eintrag-qmcockpit",
+        "bau-postfach.checkliste",
+        "bau-postfach.kontrolle",
+        "ln-postfach.filter-kontrolle"
+      ],
+      "refus": [],
+      "extrait": "Baustellenkontrolle vorbereiten\nVORLAGE 2.0 (INTERN, QM-FREIGABE OFFEN)\nJOS-QM-FB-IBK-001\nKW 21.09-27.09.26\n×\nVorlagenstand\nDATEINAME DER QUELLE\nV3.1\nKOPF UND FUSS, BEIDE SEITEN\nVersion 2.0 · Stand 01.06.2026\nINTERN GÜLTIG\n2.0\nQM-FREIGABE\noffen\nDer Entwurf wird vorbereitet, gedruckt und heruntergeladen — offiziell versendet wird er erst nach Freigabe durch das QM. Die Version wird dabei nicht verändert.\n✓ Vorlage freigeben · Version 2.0\nUmfang der Kontrolle\nEine Schicht\nBesuch über mehrere Schichten\nEine Schicht ist genau ein Tag. Das Datum des Bogens ist dann bekannt.\nMi\n23.09.2026\n08:00-16:00\nNoch zu ergänzen\nOhne Tag wird keine Kontrolle vorbereitet\nFeststellungen, PSA-Konformität, Mängel, Maßnahmen, Prüfdaten und Unterschriften bleiben leer — sie gehören dem Kontrolleur.\nZum Vorbereiten eines Kontrollbogens fehlt die Berechtigung für Dateien und Postfach.\n🎓\nTutorial\nPLANUNG\n232\n›\n▾\nWochenplan\n14\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach\n177\nDatencenter\nKraftstoff\n11\nMaterial\n19\nLeistungsnachweise\n11\nSMART\n›\n▾\nLage\nJosan-Assistent\nEntscheidungen\nGESCHÄFTSFÜHRUNG\n›\n▾\nBerichte\nSTEUERUNG\n›\n▾\nMonat & Statistik\nKOMMUNIKATION\n16\n›\n▾\nDurchführung\nMitteilungen\n1\nAnträge\n15\nAbwesenheiten\nMEINE AUFGABEN\n›\n▾\nMeine Aufgaben\nUNTERKUNFT & FAHRTEN\n›\n▾\nUnterkunft\nFahrgemeinschaft\nFUHRPARK\n›\n▾\nFahrzeugliste\nPERSONAL & KOSTEN\n›\n▾\nDokumente & Scheine\nSchulungen\nBestätigungen\nPSA & Kleidung\nVERWALTUNG\n›\n▾\nLohn\nStundenlöhne\nPROJEKTMANAGEMENT\n›\n▾\nProjekte & Nachträge\nQUALITÄT\n›\n▾\nQM-Übersicht\nAbweichungen & Maßnahmen\nAudit-Mappe\nPROTOKOLL\n›\n▾\nDokumentation\nVerlauf\nTEAM\n›\n▾\nMein Konto\nShowroom\n☑\nNach Nutzung ordnen\n🌙\n100 %\n🔑\nStandard\n▾\n1 Änderung wartet\nAbmelden\nBaustellen-Postfach\n2\n🔎\n🌙\nDeutsch\n▾\n🔑\nPLANUNG\n›\nBaustellen-Postfach\n☆\n🔗\nLink kopieren\nJOSAN DENKT MIT\nHier ist nichts zu entscheiden; in deiner Lage wartet etwas.\n33\nLage öffnen\n🔒 Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Dateien & Postfach“ nicht schreiben\n🔎 SUCHE\n🗂 BAUSTELLE\nU310 Baustelle Muster A · 23.09.26 · U310 Musterkunde FWD\n▾\n🛠 U310 Baustelle Muster A\nOFFEN\nU310 Musterkunde FWD · U310 Baustelle Muster A, 76870 Musterstadt · A-U310-1 · 23.09.26\n⬇ Postfach herunterladen\nAkte\nCheckliste\nKontrolle vorbereiten\n👷 U310 Person A\n· 100 SI\n✅\nLEISTUNGSNACHWEISE & RECHNUNG\nOHNE LN: 1 · OHNE RE: 1\nJeder Einsatztag: Leistungsnachweis (LN) und Rechnungsfreigabe (RE). Der zugeordnete Rechnungs-Beleg steht unten.\nTAG\tA-NR.\tSTATUS\tLN\tRE\tDATEI\tZUGEORDNET VON\nMi 23.09.26\tA-U310-1\t—\t—\t—\t—\t—\nLEISTUNGSNACHWEIS-POSTFACH\nZu tun\nNach Zeitraum\nDeckung\n1\nLeistungsnachweise\n0\nunterschrieben\n0"
+    },
+    "S103-checkliste-qm": {
+      "konto": "p-rolle-qm",
+      "porte": "bau-postfach.checkliste",
+      "porte_presente": true,
+      "url_avant": "https://josan-app-staging.josan-cockpit.workers.dev/postfach",
+      "url_apres": "https://josan-app-staging.josan-cockpit.workers.dev/postfach",
+      "mots": {
+        "A-Nummer": 2,
+        "A-U310-1": 4,
+        "Muster A": 4,
+        "Entwurf": 1,
+        "Baustellen-Postfach legen": 0,
+        "Version": 2,
+        "QM-Freigabe": 0,
+        "Freigabe": 1,
+        "Kontrolleur": 0,
+        "Umfang": 2,
+        "Schicht": 4,
+        "Besuch": 0,
+        "Noch zu ergänzen": 1,
+        "Kontrollbogen": 0,
+        "PDF": 2,
+        "Vorschau": 0,
+        "Unterschrift": 0,
+        "Rückgabe": 0,
+        "offene Punkte": 0,
+        "Personal": 6
+      },
+      "titre": "Baustellen-Postfach",
+      "boutons": [
+        {
+          "a": "checkliste.akte-anlegen",
+          "t": "Akte anlegen und Entwurf erzeugen",
+          "off": false
+        },
+        {
+          "a": "checkliste.alle-anzeigen",
+          "t": "Alle anzeigen (6)",
+          "off": false
+        },
+        {
+          "a": "checkliste.version-oeffnen",
+          "t": "Version 1\nZU ERGÄNZEN\n2026-10-08",
+          "off": false
+        },
+        {
+          "a": "menue-tutorial",
+          "t": "🎓\nTutorial",
+          "off": false
+        },
+        {
+          "a": "menue-gruppe-kopf-PLANUNG",
+          "t": "PLANUNG\n232\n›",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-plan",
+          "t": "Wochenplan\n14",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-quartal",
+          "t": "Wochen-Übersicht",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-bilanz",
+          "t": "Wochenbilanz",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-postfach",
+          "t": "Baustellen-Postfach\n177",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-datencenter",
+          "t": "Datencenter",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-fuel",
+          "t": "Kraftstoff\n11",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-material",
+          "t": "Material\n19",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-ln",
+          "t": "Leistungsnachweise\n11",
+          "off": false
+        },
+        {
+          "a": "menue-gruppe-kopf-SMART",
+          "t": "SMART\n›",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-lage",
+          "t": "Lage",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-assistent",
+          "t": "Josan-Assistent",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-entscheidungen",
+          "t": "Entscheidungen",
+          "off": false
+        },
+        {
+          "a": "menue-gruppe-kopf-GESCHÄFTSFÜHRUNG",
+          "t": "GESCHÄFTSFÜHRUNG\n›",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-berichte",
+          "t": "Berichte",
+          "off": false
+        },
+        {
+          "a": "menue-gruppe-kopf-STEUERUNG",
+          "t": "STEUERUNG\n›",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-monat",
+          "t": "Monat & Statistik",
+          "off": false
+        },
+        {
+          "a": "menue-gruppe-kopf-KOMMUNIKATION",
+          "t": "KOMMUNIKATION\n16\n›",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-durchfuehrung",
+          "t": "Durchführung",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-msgs",
+          "t": "Mitteilungen\n1",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-antr",
+          "t": "Anträge\n15",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-abwesenheiten",
+          "t": "Abwesenheiten",
+          "off": false
+        },
+        {
+          "a": "menue-gruppe-kopf-MEINE AUFGABEN",
+          "t": "MEINE AUFGABEN\n›",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-todos",
+          "t": "Meine Aufgaben",
+          "off": false
+        },
+        {
+          "a": "menue-gruppe-kopf-UNTERKUNFT & FAHRTEN",
+          "t": "UNTERKUNFT & FAHRTEN\n›",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-unterkunft",
+          "t": "Unterkunft",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-fahrgemeinschaft",
+          "t": "Fahrgemeinschaft",
+          "off": false
+        },
+        {
+          "a": "menue-gruppe-kopf-FUHRPARK",
+          "t": "FUHRPARK\n›",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-fzliste",
+          "t": "Fahrzeugliste",
+          "off": false
+        },
+        {
+          "a": "menue-gruppe-kopf-PERSONAL & KOSTEN",
+          "t": "PERSONAL & KOSTEN\n›",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-dokumente",
+          "t": "Dokumente & Scheine",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-schulungen",
+          "t": "Schulungen",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-bestaetigungen",
+          "t": "Bestätigungen",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-psakleidung",
+          "t": "PSA & Kleidung",
+          "off": false
+        },
+        {
+          "a": "menue-gruppe-kopf-VERWALTUNG",
+          "t": "VERWALTUNG\n›",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-lohnauto",
+          "t": "Lohn",
+          "off": false
+        }
+      ],
+      "ancres": [
+        "checkliste.schirm",
+        "checkliste.kopf",
+        "checkliste.schliessen",
+        "checkliste.abgleich",
+        "checkliste.akte-anlegen",
+        "checkliste.auftrag",
+        "checkliste.listenkopf",
+        "checkliste.teil-a",
+        "checkliste.teil-b",
+        "checkliste.personal",
+        "checkliste.offen",
+        "checkliste.alle-anzeigen",
+        "checkliste.versionen",
+        "checkliste.version-oeffnen",
+        "menue-eintrag-qmcockpit",
+        "bau-postfach.checkliste",
+        "bau-postfach.kontrolle",
+        "ln-postfach.filter-kontrolle"
+      ],
+      "refus": [],
+      "extrait": "Baustellen-Checkliste\nU310 Baustelle Muster A · A-U310-1 · Vorlage V1.0 · TEMPLATE_LEER\n✕\nNOCH KEINE AKTE FÜR DIESE BAUSTELLE\n2 KALENDERWOCHEN\n23.09.2026 – 02.10.2026\nAkte anlegen und Entwurf erzeugen\nZwei Vorlagen tragen JOS-QM-CL-BAU-001 V1.0 mit verschiedenen Feldern. Maßgeblich ist das leere PDF (zwei Seiten, Personal-Anlage); das DOCX (eine Seite) wird nicht gefolgt.\nJosan_Baustellen_Checkliste_TEMPLATE_LEER.pdf\nEIGENTUM DER MASSNAHME UNBEKANNT\nIm Baustellenkasten des Wochenplans festlegen, ob der Auftrag von JOSAN oder von einer Fremdfirma ist. Die Festlegung gilt für alle Tage; erst dann füllt die Checkliste Abschnitt A oder B.\nKopf der Liste\nAKTE\nzu ergänzen\nZEITRAUM\n23.09.2026 - 02.10.2026\nAUFTRAGGEBER / AUFTRAG\nU310 Musterkunde FWD A-U310-1\nFUNKTION & ANZAHL (MAX.)\n100 SI (1), 150 SA (1)\nA Von Josan GmbH zu erledigen\nAbschnitt A bleibt offen, bis das Eigentum der Maßnahme im Baustellenkasten festgelegt ist.\nA.1 Leistungsumfang\nPOSITION\tBEZEICHNUNG\tANGABE\tOK\nA.1.1\tFA\tzu ergänzen\t\nA.1.2\tLA\tzu ergänzen\t\nA.2 Personal\nPOSITION\tBEZEICHNUNG\tANGABE\tOK\nA.2.1\tPersonal / Funktion\tzu ergänzen\t\nA.2.2\tBaustelle / Standort\tzu ergänzen\t\nA.2.3\tAnsprechpartner\tzu ergänzen\t\nA.3 Dokumentation\nPOSITION\tBEZEICHNUNG\tNR. / STAND\tOK\nA.3.1\tBetra\tzu ergänzen\t\nA.3.2\tSipla\tzu ergänzen\t\nA.3.3\tLN\tzu ergänzen\t\nA.4 Material\nPOSITION\tMATERIAL\tSOLL\tIST\tOK\nA.4\tMaterial\tzu ergänzen\tzu ergänzen\t\nB Von fremden Baufirmen\nAbschnitt B bleibt offen, bis das Eigentum der Maßnahme im Baustellenkasten festgelegt ist.\nB.1 Leistungsumfang\nPOSITION\tBEZEICHNUNG\tANGABE\tOK\nB.1.1\tTätigkeit / Leistung\tzu ergänzen\t\nB.1.2\tWeitere Leistung\tzu ergänzen\t\nB.2 Personal\nPOSITION\tBEZEICHNUNG\tANGABE\tOK\nB.2.1\tDisposition\tzu ergänzen\t\nB.2.2\tBaustelle / Standort\tzu ergänzen\t\nB.2.3\tAnsprechpartner\tzu ergänzen\t\nB.3 Dokumentation\nPOSITION\tBEZEICHNUNG\tNR. / STAND\tOK\nB.3.1\tBetra\tzu ergänzen\t\nB.3.2\tSipla\tzu ergänzen\t\nB.3.3\tLN\tzu ergänzen\t\nB.4 Material\nPOSITION\tMATERIAL\tSOLL\tIST\tOK\nB.4\tMaterial\tzu ergänzen\tzu ergänzen\t\nDie Spalte IST bleibt leer: sie kommt aus dem bestätigten Verbrauch (Update 12), den es noch nicht gibt. Eine Lagerausgabe ist kein Verbrauch.\nKein OK-Kästchen wird von der App gesetzt. (18) OK bezeugt eine Prüfung vor Ort. Unterschrieben wird am abgelegten Dokument: jede Person ihre eigene Zone, in der App oder auf dem Papier.\nPersonal-Anlage\nFUNKTION\tMITARBEITER\tEINSATZDATUM 2026\tUHRZEIT\tANZ.\tSTATUS\n100 SI\tU310 Person A\t23.09., 01.10. - 02.10.\t08:00 - 16:00\t1\tGEPLANT · NICHT BESTÄTIGT\n150 SA\tU310 Person B\t01.10. - 02.10.\t08:00 - 16:00\t1\tGEPLANT · NICHT BESTÄTIGT\nGeplante, noch nicht bestätigte Zeilen"
+    }
+  }
+}

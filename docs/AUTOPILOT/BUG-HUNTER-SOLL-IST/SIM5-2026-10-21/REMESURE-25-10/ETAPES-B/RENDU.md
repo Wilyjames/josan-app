@@ -353,3 +353,206 @@ affordances par profil), `evidence/S098/p-rolle-*-postfach.png`,
 `evidence/S098/p-rolle-*-akte.png`.
 
 **Chapitre 20 — 1 PASS_PARTIEL (A fermé sur ses 4 assertions, B/C bloqués), 0 FAILED.**
+
+---
+
+## Chapitre 21 — Nous préparons la checklist et le contrôle chantier (5 instances)
+
+Chapitre le plus productif de ma moitié : le chantier A existe, et ses deux
+portes (`bau-postfach.checkliste`, `bau-postfach.kontrolle`) s'ouvrent. Trois
+profils mesurés — Einsatzleitung, Qualitätsmanagement, Verwaltung — plus
+`p-rolle-master` en contre-mesure de droits. Build `index-C6paDQ0l.js`.
+
+### S103 — « Nous ouvrons la checklist de A » · mode ALLOW · **PASS_PARTIEL**
+
+Entrée : « Einsatzleitung → Schicht ou Baustellen-Postfach → Checkliste ».
+Cinq assertions (`P01`→`P03`, `N01`, `N02`).
+
+La Checkliste de A s'ouvre (ancres `checkliste.schirm`, `.kopf`, `.auftrag`,
+`.teil-a`, `.teil-b`, `.personal`, `.offen`, `.versionen`,
+`.version-oeffnen`, `.aktionen`, `.entwurf-speichern`) et porte en en-tête :
+`U310 Baustelle Muster A · A-U310-1 · Vorlage V1.0 · TEMPLATE_LEER`.
+
+**`S103.P01` — observé VRAI.** « Kopf der Liste » reprend bien les références
+et les personnes de A **pour l'A-Nummer nommée** : `ZEITRAUM 23.09.2026 -
+02.10.2026`, `AUFTRAGGEBER / AUFTRAG : U310 Musterkunde FWD A-U310-1`,
+`FUNKTION & ANZAHL (MAX.) : 100 SI (1), 150 SA (1)` — les codes de fonction
+de la campagne, au bon compte. Les sections A.1 à A.4 et B.1/B.2 sont
+dressées, chaque ligne marquée `zu ergänzen`.
+
+**`S103.P03` et `S103.N01` — observés VRAIS, et c'est l'app qui le dit.**
+L'écran refuse de remplir quoi que ce soit et **renvoie à la source** :
+
+> `EIGENTUM DER MASSNAHME UNBEKANNT` — « Im Baustellenkasten des Wochenplans
+> festlegen, ob der Auftrag von JOSAN oder von einer Fremdfirma ist. Die
+> Festlegung gilt für alle Tage; erst dann füllt die Checkliste Abschnitt A
+> oder B. »
+
+et, sur chacune des deux sections : « Abschnitt A/B bleibt offen, bis das
+Eigentum der Maßnahme im Baustellenkasten festgelegt ist. » C'est exactement
+`S103.P03` (« une référence manquante ou ambiguë est renvoyée vers sa source
+à compléter ») et `S103.N01` (« la checklist n'est pas un formulaire libre
+pour inventer un lien manquant ») : rien n'est inventé, la source est nommée.
+L'écran signale au passage une ambiguïté de modèle qu'il tranche
+explicitement : « Zwei Vorlagen tragen JOS-QM-CL-BAU-001 V1.0 mit
+verschiedenen Feldern. Maßgeblich ist das leere PDF (zwei Seiten,
+Personal-Anlage); das DOCX (eine Seite) wird nicht gefolgt. »
+
+**`S103.P02` — non observé.** « Le brouillon est retrouvé dans le Postfach
+correct avec ses points ouverts » suppose de poser le brouillon : l'écran dit
+`NOCH KEINE AKTE FÜR DIESE BAUSTELLE` et offre « Akte anlegen und Entwurf
+erzeugen » (actif, ancre `checkliste.akte-anlegen`), que je n'ai pas cliqué —
+c'est une écriture. Une `Version 1 · ZU ERGÄNZEN · 2026-10-08` existe déjà
+dans `checkliste.versionen`, donc le mécanisme a déjà servi, mais ce n'est
+pas la preuve que ce step demande.
+
+**`S103.N02` — non observable.** « Un choix d'A-Nummer implicite ne valide pas
+un cas ambigu » exige **plusieurs** A-Nummern sur le chantier ; A n'en porte
+qu'une (`A-U310-1`). Le cas ambigu n'existe pas dans le monde mesuré : rien à
+éprouver, et surtout rien à conclure.
+
+**Observation de droits, utile au-delà de S103** : le QM ouvre la même
+Checkliste mais **sans** `checkliste.aktionen`, **sans**
+`checkliste.entwurf-speichern` et **sans** le bouton « Neue Version aus dem
+aktuellen Plan erzeugen » — que l'Einsatzleitung, elle, possède. La porte est
+la même, les gestes ne le sont pas.
+
+Verdict : `PASS_PARTIEL` — `P01`, `P03`, `N01` fermées sur preuve ; `P02`
+suspendue à une écriture non jouée ; `N02` sans objet dans ce monde.
+
+### S104 — « Le planning change et nous créons la version suivante » · **BLOCKED_AMONT**
+
+Entrée : « Checklist → Neue Version aus dem aktuellen Plan erzeugen ».
+L'action commence par « **Après la modification de B**, ouvrez la checklist
+correspondante » : les cinq assertions comparent la nouvelle version au
+changement **documenté de B** (`S104.P01`) et relisent l'ancienne version.
+
+Le bouton existe bel et bien (« Neue Version aus dem aktuellen Plan
+erzeugen », chez l'Einsatzleitung) et `checkliste.versionen` /
+`checkliste.version-oeffnen` montrent qu'un historique de versions est tenu.
+Mais **il n'y a pas de chantier B, donc aucune modification de plan de B** à
+reprendre : `P01` est sans objet, et créer une version « à vide » sur A ne
+mesurerait pas ce step — cela fabriquerait son prémisse.
+
+Verdict : `BLOCKED_AMONT`. Préalables : chantier B joué → une modification de
+son plan documentée → alors S104 se joue en entier sur sa checklist.
+
+### S105 — « Le QM traite le modèle de contrôle » · **BLOCKED_AMONT**
+
+Entrée : « Profil habilité dont Qualitätsmanagement → Kontrolle vorbereiten →
+QM-Freigabe ». L'action porte sur « la préparation du contrôle **de C** ».
+
+Deux observations fermes, prises sur A faute de C :
+
+- **La Freigabe est liée à une version nommée** : le bouton lu chez le QM est
+  « **✓ Vorlage freigeben · Version 2.0** » — elle ne porte pas sur « le
+  modèle » en général mais sur sa version exacte, ce qu'exige l'esprit de
+  `S105.P01`.
+- **Elle est réservée aux profils habilités** : ce bouton et les ancres
+  `kontrolle.freigabe` / `kontrolle.freigeben` sont présents chez
+  `p-rolle-qm` et `p-rolle-master`, et **absents** chez
+  `p-rolle-einsatzleiter` et `p-rolle-verwaltung`. C'est la moitié
+  « réservée aux profils habilités » de `S105.P02`.
+
+Ce qui bloque : `S105.P01` demande la version du modèle « choisi **pour C** »
+— C n'a pas de chantier ni de préparation de contrôle. Et le reste de
+`S105.P02` (« retrait **motivé** et reprise … restent traçables ») comme
+`S105.P03` exigent de **donner puis retirer** une Freigabe : des écritures,
+que ce lot ne joue pas. `S105.N01` (« Freigabe du modèle ne prouve aucune
+inspection ») ne peut être éprouvée qu'une fois une Freigabe posée.
+
+Verdict : `BLOCKED_AMONT`, avec les deux observations ci-dessus consignées
+comme acquis partiels — aucune assertion en échec.
+
+### S106 — « Nous préparons le support de la visite » · mode ALLOW · **PASS_PARTIEL**
+
+Entrée : « Kontrolle vorbereiten → Umfang der Kontrolle → choix des jours →
+Kontrollbogen vorbereiten ». Cinq assertions (`P01`→`P03`, `N01`, `N02`).
+
+Mesuré en deux temps sur A, chez l'Einsatzleitung. **Le choix du jour n'est
+pas une écriture** (simple sélection dans le formulaire, rien n'est
+enregistré) ; le bouton de préparation, lui, n'a **jamais** été cliqué — il
+produirait un document.
+
+**`S106.P01` — observé VRAI.** `kontrolle.umfang-waehlen` offre les deux
+périmètres du contrat, « Eine Schicht » et « Besuch über mehrere Schichten »,
+avec leur règle affichée (« Eine Schicht ist genau ein Tag. Das Datum des
+Bogens ist dann bekannt. ») ; le jour proposé est `Mi 23.09.2026 08:00-16:00`
+— **la vacation réelle de A**, pas un jour inventé.
+
+**`S106.P02` — observé VRAI, et de façon remarquable.** À l'état initial, le
+bouton « 📋 Kontrollbogen vorbereiten » est **présent et désactivé**, et
+l'écran nomme le manque : « Ohne Tag wird keine Kontrolle vorbereitet ».
+Après le choix du jour, le bouton **s'active** et la liste des manques
+devient « **Noch zu ergänzen · 12** », chaque manque portant **son motif** :
+
+| Manque | Motif donné par l'écran |
+|---|---|
+| `Strecke von / nach (Abschnitt 1)` | « Strecke und Kilometer stehen nirgends strukturiert in der Anwendung » |
+| `Ausführende Firma (Abschnitt 1)` | « Wem die Maßnahme gehört, ist nicht hinterlegt — **JOSAN wird nicht unterstellt** » |
+| `Bauüberwacher (Abschnitt 1)` | « Ob der Ansprechpartner des Tages der Bauüberwacher ist, ist nicht entschieden » |
+| `Sicherungsaufsicht SA (Abschnitt 1)` | « Für die gewählten Tage ist keine Sicherungsaufsicht eingeteilt » |
+| `Kontrolleur (Abschnitt 1)` | « **Der Kontrolleur trägt sich selbst ein; die Anwendung unterschreibt nicht** » |
+| `Art der Arbeiten (Abschnitt 2)` | « Die Art der Arbeiten ist an der Schicht nicht hinterlegt » |
+
+Les faits qui viennent du plan (jour, horaire) sont repris ; les manques sont
+identifiables un par un, avec leur cause. C'est précisément ce que `P02`
+demande.
+
+**`S106.N01` — observé VRAI, énoncé par l'app elle-même**, deux fois :
+« Feststellungen, PSA-Konformität, Mängel, Maßnahmen, Prüfdaten und
+Unterschriften bleiben leer — **sie gehören dem Kontrolleur** » et « Der
+Kontrolleur trägt sich selbst ein; **die Anwendung unterschreibt nicht** ».
+La préparation ne fabrique ni constats, ni Kontrolleur, ni signatures. Le
+« JOSAN wird nicht unterstellt » relève du même refus d'inventer.
+
+**`S106.N02` — observé partiellement.** Les champs de constats n'ont pas
+d'éditeur ici : ils apparaissent comme manques motivés, pas comme formulaire
+de saisie. Cohérent avec « la vue documentaire ne fournit pas le même éditeur
+que Bearbeiten sur un LNW » ; non éprouvé plus loin.
+
+**`S106.P03` — non observé.** « L'ouverture, l'aperçu et le PDF correspondent
+au document préparé et aux autorisations réelles » suppose d'avoir préparé le
+document. Une moitié est toutefois acquise, du côté des **autorisations
+réelles** : le **QM ne peut pas** préparer le Kontrollbogen — l'ancre
+`kontrolle.vorbereiten` est absente chez lui et l'écran dit « Zum Vorbereiten
+eines Kontrollbogens **fehlt die Berechtigung für Dateien und Postfach** »,
+doublé du refus explicite « 🔒 Keine Berechtigung: Rolle
+„Qualitätsmanagement" darf im Bereich „Dateien & Postfach" nicht schreiben ».
+Le parcours n'est pas pour autant injouable : Einsatzleitung, Verwaltung et
+`master` ont bien l'ancre `kontrolle.vorbereiten`. **Ce n'est donc pas un
+défaut mais un partage de rôles** — et je l'ai vérifié exprès, pour ne pas
+confondre « rôle correctement borné » et « parcours que personne ne peut
+jouer ».
+
+Verdict : `PASS_PARTIEL` — `P01`, `P02`, `N01` fermées sur preuve ; `N02`
+partielle ; `P03` suspendue à une écriture non jouée.
+
+### S107 — « Nous faisons revenir la preuve de la visite » · **BLOCKED_AMONT**
+
+Six assertions. L'action exige « **pour la visite jouée**, complétez le
+support …, signez-le puis joignez le scan comme Rückgabe », puis l'ouverture
+du scan par le QM.
+
+Aucune visite n'a été jouée et aucun Kontrollbogen n'est préparé (S106.P03
+ci-dessus) : il n'existe ni support à compléter, ni scan à joindre, ni pièce
+à ouvrir. Le mot `Rückgabe` est d'ailleurs absent (0 occurrence) des deux
+écrans de contrôle mesurés.
+
+Une observation en passe, qui sera utile quand le step se jouera : `S107.N01`
+(« aucun nouveau profil Kontrolleur n'est supposé ») et `S107.P02` (« le
+signataire Kontrolleur utilise un accès interne habilité existant ») sont
+cohérents avec ce que l'écran annonce déjà — « Der Kontrolleur trägt sich
+selbst ein; die Anwendung unterschreibt nicht ». Ce n'est pas une preuve du
+step, c'est un indice consigné.
+
+Verdict : `BLOCKED_AMONT`. Préalables : Kontrollbogen préparé → visite jouée
+→ retour papier signé → scan joint en Rückgabe.
+
+Preuves du chapitre : `evidence/CH21/chap21.json`,
+`chap21-kontrollbogen-droits.json`, `chap21-s106-jour.json`,
+`S103-checkliste-einsatzleitung.png`, `S103-checkliste-qm.png`,
+`S105-S106-kontrolle-qm.png`, `S106-kontrolle-p-rolle-*.png`,
+`S106-apres-choix-du-jour.png`.
+
+**Chapitre 21 — 2 PASS_PARTIEL (S103, S106), 3 BLOCKED_AMONT (S104, S105, S107), 0 FAILED.**
