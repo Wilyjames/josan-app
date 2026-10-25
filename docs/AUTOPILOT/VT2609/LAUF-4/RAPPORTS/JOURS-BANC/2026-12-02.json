@@ -20,18 +20,18 @@
   },
   "gespielt": 194,
   "summe": {
-    "FAIL": 82,
-    "PASS": 68,
+    "FAIL": 78,
+    "PASS": 72,
     "NICHT_SPIELBAR": 28,
     "MONDE": 16
   },
   "dauer": {
-    "aufbau_ms": 86,
-    "gesten_ms": 21022,
-    "gesamt_ms": 21108
+    "aufbau_ms": 93,
+    "gesten_ms": 44039,
+    "gesamt_ms": 44131
   },
   "klassen": {
-    "FAIL": 82,
+    "FAIL": 78,
     "NICHT_SPIELBAR": 28,
     "MONDE": 16
   },
@@ -209,7 +209,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "205 ligne(s) au cloche, aucune ne porte « Material nicht bereit » (états vus : gelesen, ungelesen) ; 20 ligne(s) au cloche, aucune ne porte « Befund » (états vus : gelesen, ungelesen)"
+      "zitat": "200 ligne(s) au cloche, aucune ne porte « Material nicht bereit » (états vus : gelesen, ungelesen) ; 21 ligne(s) au cloche, aucune ne porte « Befund » (états vus : gelesen, ungelesen)"
     },
     {
       "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M09-B02-2200#v3",
@@ -251,14 +251,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "20 ligne(s) au cloche, aucune ne porte « Meldung „Material nicht erhalten“ zurückgezogen » (états vus : gelesen, ungelesen)"
+      "zitat": "21 ligne(s) au cloche, aucune ne porte « Meldung „Material nicht erhalten“ zurückgezogen » (états vus : gelesen, ungelesen)"
     },
     {
       "id": "2026-12-02|einsatzleiter|lage-zurueck-lesen|material-nicht-bereit#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "205 ligne(s) au cloche, aucune ne porte « ohne Material-Meldung B07 » (états vus : gelesen, ungelesen)"
+      "zitat": "200 ligne(s) au cloche, aucune ne porte « ohne Material-Meldung B07 » (états vus : gelesen, ungelesen)"
     },
     {
       "id": "2026-12-02|material|materiallage-lesen|signalmittel#stoerung",
@@ -266,13 +266,6 @@
       "verdict": "MONDE",
       "klasse": null,
       "zitat": "1 ligne(s) au journal du suivi QR, aucune ne porte « VT2609 Signalmittel · M04 » (états vus : ausgabe)"
-    },
-    {
-      "id": "2026-12-02|mitarbeiter|chat-privat|M03-B01#v3",
-      "tor": "chatRepository.senden",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
       "id": "2026-12-02|verwaltung|schulung-speichern|M01#v3",
@@ -461,7 +454,7 @@
       "tor": "unterkunftRepository.freigeben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Belegung nicht gefunden."
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
       "id": "2026-12-02|unterkunft|auszug-zuruecknehmen|U03#v3",
@@ -702,13 +695,6 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Kette steht nicht im Register. · kette_unbekannt"
     },
     {
-      "id": "2026-12-02|einsatzleiter|passage|kettenRepository.vorbereiten#kontrolle",
-      "tor": "kettenRepository.vorbereiten",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : glocke (207 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
-    },
-    {
       "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M03-B01-0600#v3",
       "tor": "durchfuehrungRepository.setzen",
       "verdict": "FAIL",
@@ -756,13 +742,6 @@
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-12-02|qm|passage|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
-      "tor": "nichtkonformitaetenRepository.sofortmassnahme",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
       "id": "2026-12-02|statistiker|falscher-akteur|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
@@ -885,24 +864,17 @@
     },
     {
       "id": "2026-12-02|einsatzleiter|ohne-r2|kettenRepository.schrittAusfuehren#kontrolle",
-      "tor": "kettenRepository.schrittZurueckziehen",
+      "tor": "kettenRepository.schrittAusfuehren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ohne Grund wird nichts zurückgenommen. · ohne_grund"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Kette ist abgebrochen. · kette_abgebrochen"
     },
     {
       "id": "2026-12-02|einsatzleiter|ohne-r2|kettenRepository.schrittWiederholen#kontrolle",
-      "tor": "kettenRepository.schrittZurueckziehen",
+      "tor": "kettenRepository.schrittWiederholen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ohne Grund wird nichts zurückgenommen. · ohne_grund"
-    },
-    {
-      "id": "2026-12-02|qm|ohne-r2|nichtkonformitaetenRepository.bewerten#kontrolle",
-      "tor": "nichtkonformitaetenRepository.bewerten",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : RÜCKWEG (nichtkonformitaetenRepository.bewerten ne remet pas ce que l'écran relit : abweichungen \"erfasst\" avant, \"bewertet\" après)"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Dieser Schritt ist nicht fehlgeschlagen: es gibt nichts zu wiederholen. · nichts_zu_wiederholen"
     },
     {
       "id": "2026-12-02|einsatzleiter|rueckweg|kettenRepository.starten#kontrolle",
@@ -951,12 +923,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 73,
+    "A": 71,
     "B": 0,
     "C": 0,
-    "K": 9,
+    "K": 7,
     "I": 0,
     "M": 16,
-    "OFFEN": 108
+    "OFFEN": 112
   }
 }

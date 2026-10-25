@@ -1,7 +1,7 @@
 {
   "herkunft": {
-    "kopf": "f03beec06a3872e01fa5f5c1d361518f900c6e04",
-    "kopfKurz": "f03beec06",
+    "kopf": "1f97d04bc4673ab5e1e416408726b2827169335b",
+    "kopfKurz": "1f97d04bc",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
@@ -11,10 +11,10 @@
   "tag": "2026-12-09",
   "erzeugt": "2026-12-09T22:59:00.000Z",
   "quellen": {
-    "drehbuch": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\drehbuch",
-    "banc": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\BEWEIS-BANC-2026-12-09.jsonl",
-    "ecran": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\RAPPORTS\\JOURS-BANC\\_sans-ecran.jsonl",
-    "orakel": "src\\__tests__\\vt2609\\welt\\orakel.json"
+    "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
+    "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-09.jsonl",
+    "ecran": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_sans-ecran.jsonl",
+    "orakel": "src/__tests__/vt2609/welt/orakel.json"
   },
   "klassen": {
     "PASS": "Oracle, banc et écran égaux",
@@ -27,15 +27,15 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 49,
+    "A": 45,
     "B": 0,
     "C": 0,
-    "K": 20,
+    "K": 19,
     "I": 0,
     "M": 9,
-    "OFFEN": 157
+    "OFFEN": 162
   },
-  "offen": 78,
+  "offen": 73,
   "ohneGeste": [],
   "gesten": [
     {
@@ -5112,13 +5112,13 @@
     },
     {
       "id": "2026-12-09|qm|passage|auditMappeRepository.anlegen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « écritures après deux appels en vol », « écritures après la répétition du geste » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -5139,7 +5139,12 @@
             "soll": 1
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "écritures après deux appels en vol",
+        "écritures après la répétition du geste"
+      ]
     },
     {
       "id": "2026-12-09|statistiker|jalon-orakel-fin|fenster#v3",
@@ -5730,13 +5735,13 @@
     },
     {
       "id": "2026-12-09|qm|passage|auditMappeRepository.umfangSetzen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « écritures après deux appels en vol », « écritures après la répétition du geste » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:auditmappen[0].versionen : [{\"am\":\"<zeit>\",\"geste\":\"angelegt\",\"von\":\"VT2609 qm · p-rolle-qm\"},{\"am\":\"<zeit> → [{\"am\":\"<zeit>\",\"geste\":\"angelegt\",\"von\":\"VT2609 qm · p-rolle-qm\"},{\"am\":\"<zeit>) ; IDEMPOTENCE (le geste rejoué change le monde : state:auditmappen[0].versionen : [{\"am\":\"<zeit>\",\"geste\":\"angelegt\",\"von\":\"VT2609 qm · p-rolle-qm\"},{\"am\":\"<zeit> → [{\"am\":\"<zeit>\",\"geste\":\"angelegt\",\"von\":\"VT2609 qm · p-rolle-qm\"},{\"am\":\"<zeit>)"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -5758,9 +5763,10 @@
           }
         ]
       },
-      "kontrollen": [
-        "DOUBLE CLICK",
-        "IDEMPOTENCE"
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "écritures après deux appels en vol",
+        "écritures après la répétition du geste"
       ]
     },
     {
@@ -5990,19 +5996,20 @@
     },
     {
       "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.umfangSetzen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Diese Audit-Mappe ist zurückgezogen. Erst wiederherstellen, dann bearbeiten. · zurueckgezogen)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Diese Audit-Mappe ist zurückgezogen. Erst wiederherstellen, dann bearbeiten. · zurueckgezogen"
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert ; contrôles non jouables au banc : CLOSED MONTH"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.zurueckziehen#kontrolle",
@@ -6056,13 +6063,13 @@
     },
     {
       "id": "2026-12-09|qm|passage|auditMappeRepository.zurueckziehen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « écritures après deux appels en vol », « écritures après la répétition du geste » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+        "motif": "vert ; contrôles non jouables au banc : RÜCKWEG"
       },
       "ecran": null,
       "orakel": {
@@ -6083,7 +6090,12 @@
             "soll": 1
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "écritures après deux appels en vol",
+        "écritures après la répétition du geste"
+      ]
     },
     {
       "id": "2026-12-09|statistiker|falscher-akteur|auditMappeRepository.zurueckziehen#kontrolle",
@@ -6135,13 +6147,13 @@
     },
     {
       "id": "2026-12-09|qm|passage|auditMappeRepository.wiederherstellen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « écritures après deux appels en vol », « écritures après la répétition du geste » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+        "motif": "vert ; contrôles non jouables au banc : RÜCKWEG"
       },
       "ecran": null,
       "orakel": {
@@ -6162,7 +6174,12 @@
             "soll": 1
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "écritures après deux appels en vol",
+        "écritures après la répétition du geste"
+      ]
     },
     {
       "id": "2026-12-09|statistiker|falscher-akteur|auditMappeRepository.wiederherstellen#kontrolle",

@@ -4,35 +4,35 @@
   "gemessenAm": "2026-12-05T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-04.json",
   "banc": {
-    "gesamt": 209,
-    "spielbar": 206,
+    "gesamt": 210,
+    "spielbar": 207,
     "ausgeschlossen": 3,
     "ordnung": 0
   },
   "schirm": {
     "spielbar": 203,
     "ausgeschlossen": 2,
-    "fehlerhaft": 4,
+    "fehlerhaft": 5,
     "ursachen": {
-      "essai interdit sans ancre": 3,
+      "essai interdit sans ancre": 4,
       "aucune recette": 1
     }
   },
-  "gespielt": 206,
+  "gespielt": 207,
   "summe": {
-    "FAIL": 80,
-    "PASS": 95,
-    "NICHT_SPIELBAR": 15,
+    "FAIL": 78,
+    "PASS": 97,
+    "NICHT_SPIELBAR": 16,
     "MONDE": 16
   },
   "dauer": {
-    "aufbau_ms": 228,
-    "gesten_ms": 77006,
-    "gesamt_ms": 77234
+    "aufbau_ms": 377,
+    "gesten_ms": 164608,
+    "gesamt_ms": 164985
   },
   "klassen": {
-    "FAIL": 80,
-    "NICHT_SPIELBAR": 15,
+    "FAIL": 78,
+    "NICHT_SPIELBAR": 16,
     "MONDE": 16
   },
   "ecarts": [
@@ -349,7 +349,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "188 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht, schicht_bestaetigt, bestaetigt)"
+      "zitat": "175 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht, schicht_bestaetigt, bestaetigt)"
     },
     {
       "id": "2026-12-05|mitarbeiter|chat-gruppe-schreiben|M08#v3",
@@ -398,7 +398,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "188 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht, schicht_bestaetigt, bestaetigt)"
+      "zitat": "175 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht, schicht_bestaetigt, bestaetigt)"
     },
     {
       "id": "2026-12-05|mitarbeiter|chat-bearbeiten|M08#v3",
@@ -538,7 +538,7 @@
       "tor": "chatRepository.abteilungPosteingang",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (204 ligne(s) au journal, aucune ne porte « chatindex_repariert » (états vus : zugriff_verweigert, ln_hochgeladen, notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht)) ; glocke (34 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "relecture en échec : verlauf (191 ligne(s) au journal, aucune ne porte « chatindex_repariert » (états vus : zugriff_verweigert, ln_hochgeladen, notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht))"
     },
     {
       "id": "2026-12-05|statistiker|falscher-akteur|chatRepository.abteilungPosteingang#kontrolle",
@@ -546,13 +546,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-05|lohn|passage|chatRepository.archivieren#kontrolle",
-      "tor": "chatRepository.archivieren",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : glocke (34 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-12-05|einsatzleiter|ausfall|M13#v3",
@@ -625,6 +618,20 @@
       "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
     },
     {
+      "id": "2026-12-05|lohn|recht-entzogen|chatRepository.dispoSenden#kontrolle",
+      "tor": "chatRepository.dispoSenden",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : konvId = <id du fil rendu par chatRepository.schichtKonvId(schicht) — au banc de la maison wochenFaeden(woche)[0].id>"
+    },
+    {
+      "id": "2026-12-05|einsatzleiter|durchfuehrung|M02#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
+    },
+    {
       "id": "2026-12-05|lohn|recht-entzogen|chatRepository.lesungZuruecknehmen#kontrolle",
       "tor": "chatRepository.lesungZuruecknehmen",
       "verdict": "FAIL",
@@ -632,7 +639,7 @@
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
-      "id": "2026-12-05|einsatzleiter|durchfuehrung|M02#v3",
+      "id": "2026-12-05|einsatzleiter|durchfuehrung|M03#v3",
       "tor": "durchfuehrungRepository.setzen",
       "verdict": "FAIL",
       "klasse": null,
@@ -646,7 +653,7 @@
       "zitat": "Chat : l'acteur n'est pas un Mitarbeiter du monde"
     },
     {
-      "id": "2026-12-05|einsatzleiter|durchfuehrung|M03#v3",
+      "id": "2026-12-05|einsatzleiter|durchfuehrung|M04#v3",
       "tor": "durchfuehrungRepository.setzen",
       "verdict": "FAIL",
       "klasse": null,
@@ -660,7 +667,7 @@
       "zitat": "Chat : l'acteur n'est pas un Mitarbeiter du monde"
     },
     {
-      "id": "2026-12-05|einsatzleiter|durchfuehrung|M04#v3",
+      "id": "2026-12-05|einsatzleiter|durchfuehrung|M05#v3",
       "tor": "durchfuehrungRepository.setzen",
       "verdict": "FAIL",
       "klasse": null,
@@ -674,7 +681,7 @@
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
-      "id": "2026-12-05|einsatzleiter|durchfuehrung|M05#v3",
+      "id": "2026-12-05|einsatzleiter|durchfuehrung|M06#v3",
       "tor": "durchfuehrungRepository.setzen",
       "verdict": "FAIL",
       "klasse": null,
@@ -688,7 +695,7 @@
       "zitat": "Chat : le geste ne nomme pas la conversation"
     },
     {
-      "id": "2026-12-05|einsatzleiter|durchfuehrung|M06#v3",
+      "id": "2026-12-05|einsatzleiter|durchfuehrung|M07#v3",
       "tor": "durchfuehrungRepository.setzen",
       "verdict": "FAIL",
       "klasse": null,
@@ -700,13 +707,6 @@
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-12-05|einsatzleiter|durchfuehrung|M07#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
     },
     {
       "id": "2026-12-05|einsatzleiter|durchfuehrung|M08#v3",
@@ -723,13 +723,6 @@
       "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
     },
     {
-      "id": "2026-12-05|qm|ohne-m2|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
-      "tor": "nichtkonformitaetenRepository.korrekturMelden",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Nichtkonformität steht nicht im Register. · unbekannt"
-    },
-    {
       "id": "2026-12-05|einsatzleiter|durchfuehrung|M10#v3",
       "tor": "durchfuehrungRepository.setzen",
       "verdict": "FAIL",
@@ -737,7 +730,21 @@
       "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
     },
     {
+      "id": "2026-12-05|qm|ohne-m2|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
+      "tor": "nichtkonformitaetenRepository.korrekturMelden",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Nichtkonformität steht nicht im Register. · unbekannt"
+    },
+    {
       "id": "2026-12-05|einsatzleiter|durchfuehrung|M11#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
+    },
+    {
+      "id": "2026-12-05|einsatzleiter|durchfuehrung|M12#v3",
       "tor": "durchfuehrungRepository.setzen",
       "verdict": "FAIL",
       "klasse": null,
@@ -749,20 +756,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Nichtkonformität steht nicht im Register. · unbekannt"
-    },
-    {
-      "id": "2026-12-05|einsatzleiter|durchfuehrung|M12#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
-    },
-    {
-      "id": "2026-12-05|lohn|passage|chatRepository.reaktivieren#kontrolle",
-      "tor": "chatRepository.reaktivieren",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : glocke (34 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-12-05|einsatzleiter|durchfuehrung|M13#v3",
@@ -836,12 +829,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 60,
+    "A": 58,
     "B": 0,
     "C": 0,
     "K": 20,
     "I": 0,
     "M": 16,
-    "OFFEN": 113
+    "OFFEN": 116
   }
 }

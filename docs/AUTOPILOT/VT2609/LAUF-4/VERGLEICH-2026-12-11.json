@@ -1,7 +1,7 @@
 {
   "herkunft": {
-    "kopf": "f03beec06a3872e01fa5f5c1d361518f900c6e04",
-    "kopfKurz": "f03beec06",
+    "kopf": "1f97d04bc4673ab5e1e416408726b2827169335b",
+    "kopfKurz": "1f97d04bc",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
@@ -11,10 +11,10 @@
   "tag": "2026-12-11",
   "erzeugt": "2026-12-11T22:59:00.000Z",
   "quellen": {
-    "drehbuch": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\drehbuch",
-    "banc": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\BEWEIS-BANC-2026-12-11.jsonl",
-    "ecran": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\RAPPORTS\\JOURS-BANC\\_sans-ecran.jsonl",
-    "orakel": "src\\__tests__\\vt2609\\welt\\orakel.json"
+    "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
+    "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-11.jsonl",
+    "ecran": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_sans-ecran.jsonl",
+    "orakel": "src/__tests__/vt2609/welt/orakel.json"
   },
   "klassen": {
     "PASS": "Oracle, banc et écran égaux",
@@ -27,15 +27,15 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 37,
+    "A": 35,
     "B": 0,
     "C": 0,
-    "K": 2,
+    "K": 1,
     "I": 2,
-    "M": 43,
-    "OFFEN": 45
+    "M": 44,
+    "OFFEN": 47
   },
-  "offen": 84,
+  "offen": 82,
   "ohneGeste": [],
   "gesten": [
     {
@@ -1105,11 +1105,11 @@
       "id": "2026-12-11|unterkunft|kandidat|M04-B08#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : unterkunft › unterkunft-entscheidung (3 ligne(s) au registre des logements, aucune ne porte « Oliver Grant · B08 · 04.01 bis 08.01.2027 » (états vus : frei)) ; unterkunft › unterkunft-entscheidung (3 ligne(s) au registre des logements, aucune ne porte « Oliver Grant » (états vus : frei))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : unterkunft › unterkunft-entscheidung (5 ligne(s) au registre des logements, aucune ne porte « Oliver Grant · B08 · 04.01 bis 08.01.2027 » (états vus : frei)) ; unterkunft › unterkunft-entscheidung (5 ligne(s) au registre des logements, aucune ne porte « Oliver Grant » (états vus : frei))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : unterkunft › unterkunft-entscheidung (3 ligne(s) au registre des logements, aucune ne porte « Oliver Grant · B08 · 04.01 bis 08.01.2027 » (états vus : frei)) ; unterkunft › unterkunft-entscheidung (3 ligne(s) au registre des logements, aucune ne porte « Oliver Grant » (états vus : frei))"
+        "motif": "relecture en échec : unterkunft › unterkunft-entscheidung (5 ligne(s) au registre des logements, aucune ne porte « Oliver Grant · B08 · 04.01 bis 08.01.2027 » (états vus : frei)) ; unterkunft › unterkunft-entscheidung (5 ligne(s) au registre des logements, aucune ne porte « Oliver Grant » (états vus : frei))"
       },
       "ecran": null,
       "orakel": {
@@ -1301,10 +1301,10 @@
       "id": "2026-12-11|unterkunft|bett-doppelt|U01-M16-fuer-M10#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : Unterkunft : aucun logement « VT2609-U01 Mannheim » au parc (3 en tout)",
+      "motif": "le monde ne porte pas l'objet du geste : Unterkunft : aucun logement « VT2609-U01 Mannheim » au parc (5 en tout)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "Unterkunft : aucun logement « VT2609-U01 Mannheim » au parc (3 en tout)"
+        "motif": "Unterkunft : aucun logement « VT2609-U01 Mannheim » au parc (5 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -1338,11 +1338,11 @@
       "id": "2026-12-11|unterkunft|glocke-lesen|bett-doppelt#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 3 ligne(s) au registre des logements, aucune ne porte « Bett doppelt belegt: VT2609-U01 Mannheim » (états vus : frei)",
+      "motif": "le monde ne porte pas l'objet du geste : 5 ligne(s) au registre des logements, aucune ne porte « Bett doppelt belegt: VT2609-U01 Mannheim » (états vus : frei)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "3 ligne(s) au registre des logements, aucune ne porte « Bett doppelt belegt: VT2609-U01 Mannheim » (états vus : frei)"
+        "motif": "5 ligne(s) au registre des logements, aucune ne porte « Bett doppelt belegt: VT2609-U01 Mannheim » (états vus : frei)"
       },
       "ecran": null,
       "orakel": {
@@ -1379,11 +1379,11 @@
       "id": "2026-12-11|einsatzleiter|uebersicht-lesen|U01#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 3 ligne(s) au registre des logements, aucune ne porte « VT2609-U01 Mannheim » (états vus : frei) ; 3 ligne(s) au registre des logements, aucune ne porte « U01 » (états vus : frei)",
+      "motif": "le monde ne porte pas l'objet du geste : 5 ligne(s) au registre des logements, aucune ne porte « VT2609-U01 Mannheim » (états vus : frei) ; 5 ligne(s) au registre des logements, aucune ne porte « U01 » (états vus : frei)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "3 ligne(s) au registre des logements, aucune ne porte « VT2609-U01 Mannheim » (états vus : frei) ; 3 ligne(s) au registre des logements, aucune ne porte « U01 » (états vus : frei)"
+        "motif": "5 ligne(s) au registre des logements, aucune ne porte « VT2609-U01 Mannheim » (états vus : frei) ; 5 ligne(s) au registre des logements, aucune ne porte « U01 » (états vus : frei)"
       },
       "ecran": null,
       "orakel": {
@@ -1401,13 +1401,12 @@
     },
     {
       "id": "2026-12-11|unterkunft|auszug-vor-beginn|U01-M10#stoerung",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Ende liegt vor dem Beginn. », obtenu « Belegung nicht gefunden. »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : Unterkunft : aucun logement « VT2609-U01 Mannheim » au parc (5 en tout)",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Ende liegt vor dem Beginn. », obtenu « Belegung nicht gefunden. »"
+        "verdict": "MONDE",
+        "motif": "Unterkunft : aucun logement « VT2609-U01 Mannheim » au parc (5 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -1425,13 +1424,12 @@
     },
     {
       "id": "2026-12-11|unterkunft|auszug-anreisetag|U01-M10#stoerung",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Belegung nicht gefunden.)",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : Unterkunft : aucun logement « VT2609-U01 Mannheim » au parc (5 en tout)",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Belegung nicht gefunden."
+        "verdict": "MONDE",
+        "motif": "Unterkunft : aucun logement « VT2609-U01 Mannheim » au parc (5 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -1458,11 +1456,11 @@
       "id": "2026-12-11|unterkunft|haeuser-lesen|U01#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 3 ligne(s) au registre des logements, aucune ne porte « VT2609-U01 Mannheim » (états vus : frei) ; 3 ligne(s) au registre des logements, aucune ne porte « U01 » (états vus : frei)",
+      "motif": "le monde ne porte pas l'objet du geste : 5 ligne(s) au registre des logements, aucune ne porte « VT2609-U01 Mannheim » (états vus : frei) ; 5 ligne(s) au registre des logements, aucune ne porte « U01 » (états vus : frei)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "3 ligne(s) au registre des logements, aucune ne porte « VT2609-U01 Mannheim » (états vus : frei) ; 3 ligne(s) au registre des logements, aucune ne porte « U01 » (états vus : frei)"
+        "motif": "5 ligne(s) au registre des logements, aucune ne porte « VT2609-U01 Mannheim » (états vus : frei) ; 5 ligne(s) au registre des logements, aucune ne porte « U01 » (états vus : frei)"
       },
       "ecran": null,
       "orakel": {
@@ -1648,12 +1646,12 @@
     },
     {
       "id": "2026-12-11|fuhrpark|fahrzeuge-freigeben|flotte#woche3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucun Mitarbeiter « undefined » dans le monde",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : Fuhrpark : le geste ne nomme pas le véhicule, et la porte ne le devine pas",
       "banc": {
-        "verdict": "MONDE",
-        "motif": "aucun Mitarbeiter « undefined » dans le monde"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "Fuhrpark : le geste ne nomme pas le véhicule, et la porte ne le devine pas"
       },
       "ecran": null,
       "orakel": {
@@ -1681,7 +1679,8 @@
             "soll": "0,00 € : une Zuordnung ne porte aucun euro"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-11|mitarbeiter|urlaub-lesen|M05-2026-12-21#woche3",
@@ -2697,19 +2696,20 @@
     },
     {
       "id": "2026-12-11|k10-lnb-refus-sakra#deckung",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "l'oracle attend « refus », le banc obtient « ok »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
-        "ergebnis": "refus",
+        "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-11|qm|abnahme-geprueft|sieben#woche3",
@@ -2835,13 +2835,13 @@
     },
     {
       "id": "2026-12-11|unterkunft|zahlung|U03-2026-12#woche3",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : unterkunft › unterkunft-haeuser (5 ligne(s) au registre des logements, aucune ne porte « U03 Dezember 700,00 € » (montants vus : 8,00 €, 0,00 €, 750,00 €, 6,00 €, 720,00 €, 10,00 €)) ; unterkunft (5 ligne(s) au registre des logements, aucune ne porte « U03 700,00 € » (montants vus : 8,00 €, 0,00 €, 750,00 €, 6,00 €, 720,00 €, 10,00 €)) ; unterkunft (5 ligne(s) au registre des logements, aucune ne porte « U03 Dezember bezahlt » (états vus : frei))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:unterkunft.unterkuenfte[1].zahlungen : [{\"akteur\":\"Bettina Rau\",\"betrag\":100,\"bezahltAm\":\"2026-11-28\",\"clientRequestId\" → [{\"akteur\":\"Bettina Rau\",\"betrag\":100,\"bezahltAm\":\"2026-11-28\",\"clientRequestId\") ; IDEMPOTENCE (le geste rejoué change le monde : state:unterkunft.unterkuenfte[1].zahlungen : [{\"akteur\":\"Bettina Rau\",\"betrag\":100,\"bezahltAm\":\"2026-11-28\",\"clientRequestId\" → [{\"akteur\":\"Bettina Rau\",\"betrag\":100,\"bezahltAm\":\"2026-11-28\",\"clientRequestId\")"
+        "motif": "relecture en échec : unterkunft › unterkunft-haeuser (5 ligne(s) au registre des logements, aucune ne porte « U03 Dezember 700,00 € » (montants vus : 8,00 €, 0,00 €, 750,00 €, 6,00 €, 720,00 €, 10,00 €)) ; unterkunft (5 ligne(s) au registre des logements, aucune ne porte « U03 700,00 € » (montants vus : 8,00 €, 0,00 €, 750,00 €, 6,00 €, 720,00 €, 10,00 €)) ; unterkunft (5 ligne(s) au registre des logements, aucune ne porte « U03 Dezember bezahlt » (états vus : frei))"
       },
       "ecran": null,
       "orakel": {
@@ -2869,11 +2869,7 @@
             "soll": "inchangée : la source unterkunft lit le loyer du contrat, pas l'encaissement"
           }
         ]
-      },
-      "kontrollen": [
-        "DOUBLE CLICK",
-        "IDEMPOTENCE"
-      ]
+      }
     },
     {
       "id": "2026-12-11|k10-gf-fzadac#deckung",
@@ -3021,11 +3017,11 @@
       "id": "2026-12-11|unterkunft|uebersicht|abend#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 3 ligne(s) au registre des logements, aucune ne porte « U01 1 / 8 ab 14.12 » (états vus : frei) ; 3 ligne(s) au registre des logements, aucune ne porte « 4 Häuser leer bis 14.12 » (états vus : frei) ; 3 ligne(s) au registre des logements, aucune ne porte « Miete Dezember » (états vus : frei)",
+      "motif": "le monde ne porte pas l'objet du geste : 5 ligne(s) au registre des logements, aucune ne porte « U01 1 / 8 ab 14.12 » (états vus : frei) ; 5 ligne(s) au registre des logements, aucune ne porte « 4 Häuser leer bis 14.12 » (états vus : frei) ; 5 ligne(s) au registre des logements, aucune ne porte « Miete Dezember » (états vus : frei)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "3 ligne(s) au registre des logements, aucune ne porte « U01 1 / 8 ab 14.12 » (états vus : frei) ; 3 ligne(s) au registre des logements, aucune ne porte « 4 Häuser leer bis 14.12 » (états vus : frei) ; 3 ligne(s) au registre des logements, aucune ne porte « Miete Dezember » (états vus : frei)"
+        "motif": "5 ligne(s) au registre des logements, aucune ne porte « U01 1 / 8 ab 14.12 » (états vus : frei) ; 5 ligne(s) au registre des logements, aucune ne porte « 4 Häuser leer bis 14.12 » (états vus : frei) ; 5 ligne(s) au registre des logements, aucune ne porte « Miete Dezember » (états vus : frei)"
       },
       "ecran": null,
       "orakel": {
@@ -3083,11 +3079,11 @@
       "id": "2026-12-11|gf|wochenbilanz|KW50#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 85 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen) ; 85 ligne(s) au cloche, aucune ne porte « Liste der Woche » (états vus : gelesen, ungelesen) ; 66 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 87 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen) ; 87 ligne(s) au cloche, aucune ne porte « Liste der Woche » (états vus : gelesen, ungelesen) ; 70 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "85 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen) ; 85 ligne(s) au cloche, aucune ne porte « Liste der Woche » (états vus : gelesen, ungelesen) ; 66 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen)"
+        "motif": "87 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen) ; 87 ligne(s) au cloche, aucune ne porte « Liste der Woche » (états vus : gelesen, ungelesen) ; 70 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -3241,11 +3237,11 @@
       "id": "2026-12-11|master|verlauf-tag|2026-12-11#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 475 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert) ; 475 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert) ; 475 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert)",
+      "motif": "le monde ne porte pas l'objet du geste : 455 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert) ; 455 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert) ; 455 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "475 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert) ; 475 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert) ; 475 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert)"
+        "motif": "455 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert) ; 455 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert) ; 455 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert)"
       },
       "ecran": null,
       "orakel": {

@@ -4,36 +4,36 @@
   "gemessenAm": "2026-12-07T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-06.json",
   "banc": {
-    "gesamt": 236,
-    "spielbar": 221,
+    "gesamt": 237,
+    "spielbar": 222,
     "ausgeschlossen": 15,
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 182,
-    "ausgeschlossen": 12,
+    "spielbar": 187,
+    "ausgeschlossen": 8,
     "fehlerhaft": 42,
     "ursachen": {
       "aucune recette": 10,
       "essai interdit sans ancre": 32
     }
   },
-  "gespielt": 221,
+  "gespielt": 222,
   "summe": {
-    "PASS": 86,
+    "PASS": 87,
     "FAIL": 98,
-    "MONDE": 21,
-    "NICHT_SPIELBAR": 16
+    "NICHT_SPIELBAR": 18,
+    "MONDE": 19
   },
   "dauer": {
-    "aufbau_ms": 505,
-    "gesten_ms": 81331,
-    "gesamt_ms": 81836
+    "aufbau_ms": 709,
+    "gesten_ms": 222398,
+    "gesamt_ms": 223107
   },
   "klassen": {
     "FAIL": 98,
-    "MONDE": 21,
-    "NICHT_SPIELBAR": 16
+    "NICHT_SPIELBAR": 18,
+    "MONDE": 19
   },
   "ecarts": [
     {
@@ -67,9 +67,9 @@
     {
       "id": "2026-12-07|fuhrpark|uebergabe|KL-VT2607#v3",
       "tor": "fuhrparkRepository.protokollAnlegen",
-      "verdict": "MONDE",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "aucun Mitarbeiter « undefined » dans le monde"
+      "zitat": "Fuhrpark : le geste ne nomme pas le véhicule, et la porte ne le devine pas"
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M01-urlaub#v3",
@@ -240,13 +240,6 @@
       "zitat": "refus attendu pour « Foto der Rückgabe ist Pflicht (src/modules/material/components/MaterialMaBereich.jsx:520) », obtenu « Artikel nicht gefunden »"
     },
     {
-      "id": "2026-12-07|unterkunft|t9-8-auszug|M14#v3",
-      "tor": "unterkunftRepository.freigeben",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Belegung nicht gefunden."
-    },
-    {
       "id": "2026-12-07|unterkunft|t9-8-auszug-zuruecknehmen|M14#v3",
       "tor": "unterkunftRepository.belegungWiederOeffnen",
       "verdict": "FAIL",
@@ -314,7 +307,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "452 ligne(s) au journal, aucune ne porte « kfz_kosten_geaendert » (états vus : zugriff_verweigert, wirtschaftregeln_geaendert, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft, buero_erfasst)"
+      "zitat": "440 ligne(s) au journal, aucune ne porte « kfz_kosten_geaendert » (états vus : zugriff_verweigert, wirtschaftregeln_geaendert, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft, buero_erfasst)"
     },
     {
       "id": "2026-12-07|mitarbeiter|material-rueckgabe|M03-funkgeraet#v3",
@@ -363,31 +356,31 @@
       "tor": "verwaltungRepository.mitarbeiterEntfernt",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (54 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
-      "id": "2026-12-07|master|rechte-entzug|nichtkonformitaet_abschluss|gf#kontrolle",
+      "id": "2026-12-07|master|rechte-entzug|nichtkonformitaet_abschluss|teamleiter#kontrolle",
       "tor": "rechte.schreibrechtSetzen",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
-      "id": "2026-12-07|gf|recht-entzogen|nichtkonformitaetenRepository.schliessen#kontrolle",
+      "id": "2026-12-07|teamleiter|recht-entzogen|nichtkonformitaetenRepository.schliessen#kontrolle",
       "tor": "nichtkonformitaetenRepository.schliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »"
     },
     {
-      "id": "2026-12-07|gf|recht-entzogen|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
+      "id": "2026-12-07|teamleiter|recht-entzogen|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
       "tor": "nichtkonformitaetenRepository.wiedereroeffnen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »"
     },
     {
-      "id": "2026-12-07|master|rechte-rueckgabe|nichtkonformitaet_abschluss|gf#kontrolle",
+      "id": "2026-12-07|master|rechte-rueckgabe|nichtkonformitaet_abschluss|teamleiter#kontrolle",
       "tor": "rechte.schreibrechtSetzen",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
@@ -399,6 +392,13 @@
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftElMarkeRepository.setzen#kontrolle",
+      "tor": "unterkunftElMarkeRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRegelnRepository.parameterSetzen#kontrolle",
@@ -475,7 +475,7 @@
       "tor": "unterkunftRepository.belegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Monat 2026-11 ist geschlossen — Belegung anlegen nicht mehr möglich. Erst den Monatsabschluss öffnen. Oder: Zeitraum ab 2026-12-01 anlegen. »"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.belegungAendern#kontrolle",
@@ -489,7 +489,7 @@
       "tor": "unterkunftRepository.belegungWiederOeffnen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Belegung nicht gefunden. »"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.freigeben#kontrolle",
@@ -503,7 +503,7 @@
       "tor": "unterkunftRepository.loeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Monat 2026-11 ist geschlossen — Unterkunft löschen nicht mehr möglich. Erst den Monatsabschluss öffnen. »"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.nachfassBestaetigen#kontrolle",
@@ -517,7 +517,7 @@
       "tor": "unterkunftRepository.tagSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Monat 2026-11 ist geschlossen — Tag im Plan setzen nicht mehr möglich. Erst den Monatsabschluss öffnen. »"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.zahlungErfassen#kontrolle",
@@ -538,28 +538,28 @@
       "tor": "unterkunftVertragRepository.aendern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Monat 2026-11 ist geschlossen — Vertrag ändern nicht mehr möglich. Erst den Monatsabschluss öffnen. »"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.anlegen#kontrolle",
       "tor": "unterkunftVertragRepository.anlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Monat 2026-11 ist geschlossen — Vertrag anlegen nicht mehr möglich. Erst den Monatsabschluss öffnen. Oder: Zeitraum ab 2026-12-01 anlegen. »"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.beenden#kontrolle",
       "tor": "unterkunftVertragRepository.beenden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Vertrag nicht gefunden. »"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.wiederOeffnen#kontrolle",
       "tor": "unterkunftVertragRepository.wiederOeffnen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Monat 2026-11 ist geschlossen — Vertrag wieder öffnen nicht mehr möglich. Erst den Monatsabschluss öffnen. »"
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.erfassen#kontrolle",
@@ -580,7 +580,7 @@
       "tor": "unterkunftZahlungRepository.korrigieren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Monat 2026-11 ist geschlossen — Zahlung korrigieren nicht mehr möglich. Erst den Monatsabschluss öffnen. »"
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.loeschen#kontrolle",
@@ -615,28 +615,28 @@
       "tor": "unterkunftZuordnungRepository.anlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Monat 2026-11 ist geschlossen — Zuordnung anlegen nicht mehr möglich. Erst den Monatsabschluss öffnen. Oder: Zeitraum ab 2026-12-01 anlegen. »"
+    },
+    {
+      "id": "2026-12-07|fuhrpark|ruecknahme|KL-VT2607#v3",
+      "tor": "fuhrparkRepository.protokollAnlegen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "Fuhrpark : le geste ne nomme pas le véhicule, et la porte ne le devine pas"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZuordnungRepository.beenden#kontrolle",
       "tor": "unterkunftZuordnungRepository.beenden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
-      "id": "2026-12-07|fuhrpark|ruecknahme|KL-VT2607#v3",
-      "tor": "fuhrparkRepository.protokollAnlegen",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucun Mitarbeiter « undefined » dans le monde"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Zuordnung nicht gefunden. »"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
       "tor": "unterkunftZuordnungRepository.wiederOeffnen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Monat 2026-11 ist geschlossen — Zuordnung wieder öffnen nicht mehr möglich. Erst den Monatsabschluss öffnen. »"
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
       "id": "2026-12-07|master|rechte-rueckgabe|unterkunft|unterkunft#kontrolle",
@@ -1014,12 +1014,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 96,
+    "A": 95,
     "B": 0,
     "C": 0,
-    "K": 2,
+    "K": 3,
     "I": 0,
-    "M": 21,
-    "OFFEN": 117
+    "M": 19,
+    "OFFEN": 120
   }
 }

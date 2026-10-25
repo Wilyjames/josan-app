@@ -60,7 +60,7 @@
 //    .fall.rueckblick, .fall.rueckblick.<wieder|nicht-wieder>, .fall.rueckblick.speichern,
 //    .fall.neubewertung, .fall.neubewertung.historie, .fall.neubewertung.ungeprueft
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt, ttSatz } from "../../../i18n.js";
@@ -412,13 +412,23 @@ export default function UnterkunftEntscheidung({
    *  porte déjà ; personne ne retape la maison, la Baustelle ni la période.
    *  C'est la porte EXISTANTE du module qui écrit : celle-ci a ses gardes,
    *  sa trace et sa cloche, et rien de tout cela ne se recopie. */
+  // 25.10.2026 · GATE SWEEP ⓿ — une clef par DÉCISION en attente (idiome de
+  // FuhrparkBereich.jsx:1073), reposée quand l'affectation est posée.
+  const entRufRef = useRef({});
+  const entRuf = (k) => (entRufRef.current[k] = entRufRef.current[k]
+    || ("ukz-ent-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+
   async function zuordnungAnlegen(d, eintrag) {
     const k = d.schluessel;
     sage(k, "");
     const daten = zuordnungAusEntscheidung(eintrag);
     if (!daten) { sage(k, tt("Diese Entscheidung nennt keine eigene Unterkunft.")); return; }
     try {
-      await unterkunftZuordnungRepository.anlegen(daten, akteur);
+      // 25.10.2026 · GATE SWEEP ⓿ — la clef de l'acte (voir UnterkunftZuordnungen.jsx) :
+      // une décision cliquée deux fois ne pose pas deux affectations. La clef est
+      // celle de CETTE décision, donc deux décisions restent deux actes.
+      await unterkunftZuordnungRepository.anlegen({ ...daten, clientRequestId: entRuf(k) }, akteur);
+      delete entRufRef.current[k];
       if (toast) toast(tt("Zuordnung aus der Entscheidung angelegt."));
     } catch (e) { sage(k, tt(e && e.message ? e.message : "Unbekannter Fehler")); }
   }

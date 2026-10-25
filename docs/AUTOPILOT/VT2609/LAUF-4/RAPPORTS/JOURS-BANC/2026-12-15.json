@@ -4,28 +4,28 @@
   "gemessenAm": "2026-12-15T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-14.json",
   "banc": {
-    "gesamt": 117,
-    "spielbar": 117,
+    "gesamt": 119,
+    "spielbar": 119,
     "ausgeschlossen": 0,
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 108,
+    "spielbar": 110,
     "ausgeschlossen": 9,
     "fehlerhaft": 0,
     "ursachen": {}
   },
-  "gespielt": 117,
+  "gespielt": 119,
   "summe": {
     "MONDE": 40,
     "FAIL": 30,
     "NICHT_SPIELBAR": 5,
-    "PASS": 42
+    "PASS": 44
   },
   "dauer": {
-    "aufbau_ms": 370,
-    "gesten_ms": 27945,
-    "gesamt_ms": 28314
+    "aufbau_ms": 772,
+    "gesten_ms": 75514,
+    "gesamt_ms": 76286
   },
   "klassen": {
     "MONDE": 40,
@@ -143,7 +143,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "3 ligne(s) au registre des logements, aucune ne porte « U01 0 Bett belegt » (états vus : frei) ; 3 ligne(s) au registre des logements, aucune ne porte « U01 ohne Belegung » (états vus : frei) ; aucun Mitarbeiter désigné par le geste ; 0 ligne(s) au registre des Zuordnungen, aucune ne porte « U01 auf B08 ab 04.01.2027, U02 nicht mehr auf B03 »"
+      "zitat": "5 ligne(s) au registre des logements, aucune ne porte « U01 0 Bett belegt » (états vus : frei) ; 5 ligne(s) au registre des logements, aucune ne porte « U01 ohne Belegung » (états vus : frei) ; aucun Mitarbeiter désigné par le geste ; 0 ligne(s) au registre des Zuordnungen, aucune ne porte « U01 auf B08 ab 04.01.2027, U02 nicht mehr auf B03 »"
     },
     {
       "id": "2026-12-15|kraftstoff|anfrage-lesen|ohne-anfrage#stoerung",
@@ -157,7 +157,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "494 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet) ; 494 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)"
+      "zitat": "474 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet) ; 474 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : zugriff_verweigert, anschlag_erstellt, sakra_bericht, mitarbeiter_entfernt, woche_bestaetigt, nachricht_gesendet) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)"
     },
     {
       "id": "2026-12-15|fuhrpark|fahrten-lesen|KA-VT2603#woche3",
@@ -571,6 +571,6 @@
     "K": 0,
     "I": 0,
     "M": 40,
-    "OFFEN": 47
+    "OFFEN": 49
   }
 }

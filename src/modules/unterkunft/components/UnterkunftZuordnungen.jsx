@@ -7,7 +7,7 @@
 //  Dépasser la capacité ALERTE, ne bloque pas (règle 15) — le repository
 //  s'en charge.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { unterkunftZuordnungRepository } from "../repository.js";
@@ -49,9 +49,24 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
     zuordnungen, unterkuenfte, regeln,
   })).filter((r) => r.geplant > 0 || r.gedeckt > 0), [baustellen, planEintraege, baustellenAdr, zuordnungen, unterkuenfte, regeln]);
 
+  /** 25.10.2026 · GATE SWEEP ⓿ — LA CLEF DE L'ACTE, FRAPPÉE PAR L'ÉCRAN.
+   *  La garde du groupe ① vit dans la porte (`repository.js:1428` pour le bail,
+   *  `:1216` pour l'affectation) et ne s'exécute QUE si l'appelant lui donne sa
+   *  clef : sans elle, deux appels en vol écrivent deux enregistrements, et la
+   *  règle 13 (« un contrat ne se supprime pas ») interdit d'effacer le double.
+   *  Elle n'était frappée nulle part ici — mesuré par le rejeu du banc, cellules
+   *  DOUBLE CLICK et IDEMPOTENCE, avec `"clientRequestId":null` dans la pièce
+   *  écrite. Même idiome que `FuhrparkBereich.jsx:1073` : une clef par acte EN
+   *  ATTENTE, reposée à null quand l'acte a réussi — deux actes délibérés
+   *  gardent donc deux clefs (clause ⑬ de `gs1-rejeu-garde`). */
+  const neuRufRef = useRef(null);
+  const neuRuf = () => (neuRufRef.current = neuRufRef.current
+    || ("ukz-neu-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+
   const anlegen = async () => {
     try {
-      await unterkunftZuordnungRepository.anlegen(form, akteur);
+      await unterkunftZuordnungRepository.anlegen({ ...form, clientRequestId: neuRuf() }, akteur);
+      neuRufRef.current = null;
       setForm({ ...FORM_LEER, von: heute() });
       toast && toast(tt("Zuordnung angelegt ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
