@@ -26,7 +26,7 @@
  ],
  "sql_execute": 0,
  "code_modifie": 0,
- "etat": "LIVRÉ — contre-épreuve faite ; pose/semis en attente d'un arbitrage de compte ; ligne ③ en attente de décision",
+ "etat": "LIVRÉ — ligne ③ fermée ; pose/semis en attente d'un arbitrage de compte ; une question ouverte sur la case Zuschläge",
  "t": "2026-10-25",
  "pistes": {
   "PISTE-O3-COURSE-INSTANTANES-LOHN": {
@@ -60,6 +60,10 @@
   {
    "pas": "« Lance tt » (ordre de Wilfrid via d2, 25.10 07h55)",
    "resultat": "contre-épreuve jouée : écart ABW-LOHN-MONAT-ZWEI-SCHIRME-OKTOBER-01 CONFIRMÉ (7 états) et déclaré pour le train, code non touché. S028 re-vérifiée : toujours vide (KW45 et KW46). Pose de S028 et semis des 8 situations NON FAITS : exigent einsatzleiter/master/verwaltung, hors de mon compte — remonté à Wilfrid"
+  },
+  {
+   "pas": "ligne ③ tranchée par Wilfrid (25.10)",
+   "resultat": "blanc FERMÉ par la règle ; une erreur de ma part corrigée (la règle vit dans la Durchführung, pas dans statusWirkung) ; une question nouvelle posée sur la case ausfallBezahltZuschlaege"
   }
  ],
  "scenario_15": {
@@ -78,12 +82,13 @@
   "ecart_candidat": "ABW-LOHN-MONAT-ZWEI-SCHIRME-OKTOBER-01 — CONFIRMÉ par contre-épreuve le 25.10 (7 états, H1 et H2 tombées) ; défaut déclaré pour le train, path:line pressenti App.jsx:12554 → woche.js:948 ; code NON touché",
   "blancs": [
    "BLANC-KORREKTUR-LOHN-S15-AUCUNE-SCHICHT-01",
-   "BLANC-KORREKTUR-LOHN-S15-LIGNE-3-SANS-REGLE-01",
+   "BLANC-KORREKTUR-LOHN-S15-LIGNE-3-SANS-REGLE-01 (FERMÉ le 25.10 par la règle)",
    "BLANC-KORREKTUR-LOHN-CHUNK-MIME-01"
   ],
   "bloque_par": "S028 non posée (p-rolle-einsatzleiter / p-rolle-master) ; KW45 mesurée VIDE pour tout le monde (« Keine Schichten in dieser Woche »)",
-  "decision_attendue_de_wilfrid": "ligne ③ « Schicht confirmée NON réalisée » : aucune règle au code ni à l'écran ; par la branche finale de statusWirkung elle serait payée plein, Zuschläge compris"
+  "decision_attendue_de_wilfrid": "TRANCHÉE le 25.10 : la ligne ③ n'est pas un quatrième état de paie, le paiement suit le STATUT. Une Schicht constatée non réalisée ne paie rien (NICHT_DURCHGEFUEHRT, woche.js:59, Wortlaut 24.07) ; storniert et Ausfall nicht bezahlt non plus ; Ausfall bezahlt paie le Grundlohn NU sans Zuschläge. Mon « elle serait payée plein » était FAUX : j'avais cherché la règle dans statusWirkung au lieu de la Durchführung, en amont. Erreur corrigée dans le RENDU"
  },
  "bloque_par": "S028 non posée, re-vérifiée le 25.10 (KW45 ET KW46 : « Keine Schichten in dieser Woche ») ; la pose exige p-rolle-einsatzleiter/master, que je n'ouvre pas",
- "remonte_a_wilfrid": "l'ordre « Lance tt » relayé demandait de poser S028 et de semer les 8 situations : cela exige des comptes d'autres lignes, ce que mon cadre interdit en toutes lettres. Fait : la contre-épreuve. Non fait : la pose et le semis. En attente de son mot."
+ "remonte_a_wilfrid": "l'ordre « Lance tt » relayé demandait de poser S028 et de semer les 8 situations : cela exige des comptes d'autres lignes, ce que mon cadre interdit en toutes lettres. Fait : la contre-épreuve. Non fait : la pose et le semis. En attente de son mot.",
+ "question_ouverte_pour_wilfrid": "QUESTION-KORREKTUR-LOHN-ZUSCHLAG-AUSFALL-BEZAHLT-01 — sa règle « pas de Zuschläge pour un Ausfall bezahlt » est sans condition, mais l'app offre une case qui peut l'inverser (lohn.konfig.ausfallBezahltZuschlaege). Exception autorisée, ou défaut à déclarer ? Rien fait en attendant ; le staging est sur false, donc conforme"
 }

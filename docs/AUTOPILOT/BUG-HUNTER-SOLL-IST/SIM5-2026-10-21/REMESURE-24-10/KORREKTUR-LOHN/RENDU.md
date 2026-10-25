@@ -555,6 +555,87 @@ temps. **Les huit lignes du scénario n°15 restent donc sans une seule
 instance**, et la ligne ③ reste ouverte par décision, non par mesure — je n'y ai
 pas touché, comme demandé.
 
+## La ligne ③ est TRANCHÉE (Wilfrid, 25.10) — et je corrige une erreur que j'avais écrite
+
+**Son mot** : « *Pour les Schicht confirmées non réalisées, il y a trois cas.
+Lorsque le Schicht est storniert, le Mitarbeiter ne reçoit pas d'argent. Il y a
+le cas où le Schicht est Ausfallschicht non bezahlt : dans ce cas, le
+Mitarbeiter ne reçoit pas d'argent. Et il y a le cas où le Schicht est un
+Ausfallschicht bezahlt — là, le Mitarbeiter reçoit de l'argent. Pour les
+Ausfallschicht bezahlt il n'y a pas de Zuschläge.* »
+
+**Ce que cela tranche, et c'est plus net que ma question ne l'était** : la ligne
+③ n'est **pas un quatrième état de paie**. Le paiement suit le **STATUT**, pas le
+couple confirmation/réalisation. Les trois cas qu'il nomme sont exactement ceux
+de `statusWirkung` (`src/lib/lohn.js:89-98`), et « pas de Zuschläge pour un
+Ausfall bezahlt » est exactement le défaut §2.7 (`AUSFALL_BEZAHLT_ZUSCHLAEGE =
+false`, `lohn.js:135`) — et exactement ce que j'avais **lu à l'écran** le 25.10
+(`ausfallBezahltZuschlaege = false`). Sur ce point, l'app est conforme à sa
+parole.
+
+### L'erreur que j'avais écrite, et sa correction
+
+J'avais écrit, ici et à Wilfrid, que `statusWirkung` n'a aucune branche
+« confirmée mais non réalisée » et qu'une telle Schicht serait donc **payée
+plein, Zuschläge compris**. **C'était faux.** J'avais cherché la règle dans la
+table des statuts et conclu d'une absence de branche, alors qu'elle vit **en
+amont** :
+
+`src/lib/woche.js:37-59`, la Durchführung — « *le constat de l'Einsatzplaner
+APRÈS la Schicht* » — qui porte le **Wortlaut du 24.07** mot pour mot : « *le
+einsatzplaner doit pouvoir dire signifier a la fin si le mitarbeiter a fait le
+schicht ou pas. Une Schicht constatée NON effectuée ne doit ni être payée, ni
+compter en statistique, ni porter de carburant.* » Avec sa constante
+`NICHT_DURCHGEFUEHRT = {zaehlt:false, lohn:false, zuschl:false, fuel:false,
+label:"Nicht durchgeführt"}` (`woche.js:59`), posée **à la source de toutes les
+listes d'Einsätze**, donc appliquée par le Lohn, la Statistik, la Rentabilität et
+le Kraftstoff sans exception.
+
+Le mot qui m'a mis sur la piste était sous mes yeux depuis le début : le
+commentaire de `zuschlagPflicht` (`lohn.js:138-141`) liste lui-même « **non
+durchgeführt** » parmi les cas où `lohn` est faux. Je l'avais lu sans le voir.
+
+### Le SOLL de la ligne ③, maintenant complet
+
+Une Schicht confirmée mais **constatée non réalisée** ne paie **rien**, et ne
+compte ni en statistique ni en carburant. Si son statut dit `storniert` ou
+`Ausfallschicht nicht bezahlt` : rien non plus. Si son statut dit
+`Ausfallschicht bezahlt` : le **Grundlohn nu**, sans Zuschläge.
+
+**Mesurable dès que des instances existent** : une Schicht confirmée portant le
+constat « nicht durchgeführt » doit rendre **0 €** et le libellé « Nicht
+durchgeführt » ; un Ausfall bezahlt doit rendre Grundlohn × heures nettes avec
+une colonne Zuschläge **vide**. Le blanc
+`BLANC-KORREKTUR-LOHN-S15-LIGNE-3-SANS-REGLE-01` est donc **fermé par la règle** ;
+sa vérification à l'écran attend les instances, comme les sept autres lignes.
+
+### Une question naît de sa décision, et je ne la tranche pas moi-même
+
+Sa phrase est **sans condition** : « pour les Ausfallschicht bezahlt il n'y a pas
+de Zuschläge ». Or l'app offre une **case qui peut l'inverser** : « Ausfall
+(bezahlt): Zuschläge einrechnen » (onglet Konditionen,
+`lohn.konfig.ausfallBezahltZuschlaege`, `LohnBereich.jsx:2246`).
+
+Cette case a une histoire, et elle est lourde — défaut n°233
+(`lohn.js:101-133`) : mesurée en production le 17.08 avec la case **cochée**, la
+même Schicht payait **621,29 €** à l'écran Lohn-Monat et au DATEV, et
+**558,00 €** au Nachweis remis au Mitarbeiter. **63,29 € d'écart sur une seule
+Schicht**, entre le document qu'on donne à l'homme et la ligne qui le paie. La
+maison l'a corrigé en faisant de cette décision un drapeau de module lu par tous
+ceux qui calculent un euro. La case est donc aujourd'hui **cohérente partout** —
+la question n'est plus sa cohérence, c'est son **existence**.
+
+**La question, un mot suffit** : cette case doit-elle exister ? **(a)** oui,
+c'est une exception que tu autorises et ta phrase décrit le réglage par défaut ;
+**(b)** non, ta règle est absolue, et une case qui permet de la violer est un
+défaut à déclarer pour le train.
+
+**Ce que je fais en attendant : rien sur ce point.** Je ne déclare pas un défaut
+sur une case que la maison a délibérément construite et documentée (§2.7 + n°233)
+sans ton mot — et je ne la laisse pas passer en silence alors que ta règle
+d'aujourd'hui est sans condition. Le staging est sur `false`, donc conforme.
+C'est dans `QUESTIONS.jsonl`.
+
 ## Fichiers
 
 - `01-contre-epreuve.json` — contre-épreuve des deux écarts, `BROWSER_STAGING`,
