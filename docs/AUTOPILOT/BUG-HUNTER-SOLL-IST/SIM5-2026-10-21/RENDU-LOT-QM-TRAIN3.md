@@ -1106,3 +1106,112 @@ le relever.
 
 **Preuve** : `evidence/LOT-QM-TRAIN3/RELEVE-BLOC10-SEMAINES.json` — le pari
 écrit avant la mesure, la valeur relue de chaque champ, les comptes annoncés.
+
+---
+
+## ⑲ BLOC 11 — LE MÊME ÉCRAN DONNE DEUX COMPTES, ET MON « AUTORITÉ » TOMBE
+
+**Garde de bloc** — quatre relevés `index-D4ndsxHK` → homogène, **après** la
+pose. `/verlauf` posé à 20 s. Le même instrument que le bloc 9, rejoué sur le
+nouveau morceau (`--bloc 11 --datei …`, les valeurs par défaut restant celles
+du bloc 9 pour qu'il reste rejouable à l'identique).
+
+| fenêtre (`lohn`, `D4ndsxHK`) | annoncé |
+|---|---|
+| sans période | 169 |
+| année 2026 | 169 |
+| 2026-09 | 35 |
+| **2026-10** | **105** |
+
+**Et le bloc 10, sur le MÊME morceau, lisait 134 pour cette même fenêtre.**
+Même écran, même filtre, même compteur `.vlf-zahl`, **deux valeurs** — et
+leur différence est **29**, exactement l'écart que je poursuivais depuis le
+bloc 8.
+
+> **Ce que ça détruit, c'est ma propre règle du bloc 9.** J'y avais écrit :
+> « le compte se lit sur `.vlf-zahl`, jamais en comptant les lignes ». Le
+> compteur est bien plus fiable que mes doigts, mais **il n'est pas une
+> autorité** : c'est une valeur **qui se pose**, comme l'écran lui-même, et
+> je la lisais avant qu'elle se pose. J'avais remplacé une mauvaise méthode
+> par une meilleure et je l'avais prise pour une bonne.
+
+---
+
+## ⑳ BLOC 12 — ATTENDRE LE FAIT, ET LE CANDIDAT SURVIT
+
+**Garde de bloc** — quatre relevés `index-D4ndsxHK` → homogène, après la pose.
+Zéro geste raté.
+
+Plus aucun délai deviné : le compte est relu **toutes les 2 s jusqu'à cinq
+lectures identiques de suite** (ou 90 s), et **la courbe est gardée**.
+
+| fenêtre (`lohn`) | courbe du compte annoncé | posé à | après |
+|---|---|---|---|
+| archive dépliée | — | **23 316** | 10,8 s |
+| « alles » | 169→169→169→169→169 | **169** | 8,5 s |
+| 2026-09 | 35→35→35→35→35 | **35** | 8,4 s |
+| **2026-10** | **105→134**→134→134→134→134 | **134** | 10,1 s |
+| 2026-W40 | 31→31→31→31→31 | **31** | 8,1 s |
+| **2026-W41** | **77→79**→79→79→79→79 | **79** | 10,0 s |
+| 2026-W42 | 0→0→0→0→0 | **0** | 8,9 s |
+| 2026-W43 | 0→0→0→0→0 | **0** | 8,2 s |
+| 2026-W44 | 0→0→0→0→0 | **0** | 8,1 s |
+
+**La courbe dit tout.** `2026-10` monte **105 → 134** et se fige ; `W41` monte
+**77 → 79**. C'est un **palier**, pas une dérive : la part vive de la fenêtre
+s'affiche d'abord, puis l'archive revient et complète. Changer de période
+redemande l'archive pour la nouvelle fenêtre (`VerlaufView.jsx:266`), et
+l'archive porte plus de 20 000 des ~23 300 entrées.
+
+**Donc : le 105 du bloc 11 et le 105 du bloc 8 étaient la part vive d'octobre,
+lue avant le retour de l'archive. Le compte d'octobre est 134.**
+
+### Et pourtant le candidat tient
+
+Comptes **tous posés**, **tous convergés**, même bloc, même morceau :
+
+> **octobre = 134**, et les semaines qui le recouvrent —
+> W40 (28.09→04.10) **31**, W41 (05→11.10) **79**, W42 (12→18.10) **0**,
+> W43 (19→25.10) **0**, W44 (26.10→01.11) **0** — **font 110**.
+> W40 et W44 débordent d'octobre, donc la part réellement octobrale est
+> **inférieure** à 110 : **l'écart est d'au moins 24 entrées**.
+
+W42, W43 et W44 **convergent à zéro** et y restent cinq lectures durant,
+pendant que W40 et W41, mesurés exactement pareil, montent et se posent sur
+des valeurs non nulles. **Le zéro n'est pas une lecture hâtive : il est posé.**
+Autrement dit, **rien du 12 au 31 octobre n'est atteignable par le filtre de
+semaine**, alors que le mois en contient.
+
+> **`ABW-CANDIDAT-QM-VERLAUF-WOCHENFILTER-01` — MAINTENU, et désormais sur
+> des comptes posés.** Je corrige sa formulation du §⑱, qui reposait sur des
+> lectures prématurées (108 au lieu de 110, 134 obtenu par chance) :
+> **Soll** : les semaines pavant un mois doivent retrouver les entrées du mois.
+> **Ist** : `lohn`, octobre 2026 = 134 entrées ; W40+W41+W42+W43+W44 = 110,
+> dont W42/W43/W44 = 0 pour la période 12→31.10.
+> **Impact** : un contrôleur qui restreint le journal d'audit à une semaine
+> de cette période ne voit **rien** là où le mois montre des entrées.
+> **bloquant** : `false`.
+> **repro** : `/verlauf`, archive dépliée, Bereich = `lohn`. Pour chaque
+> fenêtre, **attendre que le compte de `.vlf-zahl` cesse de changer**
+> (le relire toutes les 2 s jusqu'à cinq lectures identiques — une lecture
+> faite avant donne la seule part vive). Relever le compte posé pour
+> Zeitraum = `Monat` / `2026-10`, puis pour Zeitraum = `Woche` /
+> `2026-W40`…`2026-W44`, en relisant la valeur du champ à chaque fois.
+> Comparer la somme des cinq semaines au compte du mois.
+
+**Toujours pas un défaut démontré** : `CONSIGNES-SIM5 §8` exige une
+contre-vérification par un **agent distinct**, que ce lot n'ouvre pas. **À
+router par la coordination** — et la recette est maintenant assez précise
+pour qu'un autre agent la rejoue sans moi, le critère de convergence compris.
+
+### La question qui doit être tranchée AVANT de corriger quoi que ce soit
+
+Je ne sais pas **quel côté a tort**, et c'est important : soit le filtre de
+**semaine en perd**, soit le filtre de **mois en ramasse trop** (des entrées
+hors d'octobre). Les deux produiraient exactement ce que j'ai mesuré, et les
+corriger ne veut pas dire la même chose. **Trancher demande de regarder les
+DATES des entrées rendues dans la vue d'octobre** — c'est le bloc 13, et je
+ne propose aucune cause avant.
+
+**Preuves** : `RELEVE-BLOC11-APRES-POSE.json` (la contradiction),
+`RELEVE-BLOC12-CONVERGENCE.json` (les courbes, le critère de convergence).

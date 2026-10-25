@@ -107,7 +107,12 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   const sortie = arg("--sortie", join(process.cwd(), "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/LOT-QM-TRAIN3"));
   mkdirSync(sortie, { recursive: true });
 
-  const b = { lot: "lot-mesures-qm-train3", bloc: 9, titel: "l'annoncé contre l'annoncé",
+  // `--bloc` / `--datei` : le MÊME instrument rejoué sur un autre morceau.
+  // Les valeurs par défaut sont celles du bloc 9, donc la commande du bloc 9
+  // reste la commande du bloc 9 — un relevé poussé doit rester rejouable.
+  const BLOC = Number(arg("--bloc", "9"));
+  const DATEI = arg("--datei", "RELEVE-BLOC9-ANNONCE.json");
+  const b = { lot: "lot-mesures-qm-train3", bloc: BLOC, titel: "l'annoncé contre l'annoncé",
     erzeugtAm: new Date().toISOString(), basis, konto: KURZ, bereich: BEREICH, jahr: JAHR,
     morceau: { rand_anfang: null, rand_ende: null, fenster_anfang: null, fenster_ende: null },
     gesten: [], alle: null, jahr_fenster: null, monate: [], wochen: [], bilanz: null,
@@ -231,7 +236,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   console.log(`  morceau au bord, FIN : ${b.morceau.rand_ende.morceau || "illisible"}`);
   console.log(`  ${b.morceau.verdict} · gestes ratés : ${b.gesten_gescheitert}`);
 
-  const datei = join(sortie, "RELEVE-BLOC9-ANNONCE.json");
+  const datei = join(sortie, DATEI);
   writeFileSync(datei, JSON.stringify(b, null, 2) + "\n");
   console.log(`relevé écrit : ${datei}`);
   process.exit(b.fehler.length || b.morceau.gemischt || b.gesten_gescheitert ? 1 : 0);
