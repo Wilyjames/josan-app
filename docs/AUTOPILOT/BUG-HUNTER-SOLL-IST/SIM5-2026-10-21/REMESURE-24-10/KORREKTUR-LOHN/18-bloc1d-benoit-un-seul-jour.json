@@ -1,0 +1,144 @@
+{
+ "schema": "sim5-korrektur-lohn-bloc1d-temoin-un-jour-v1",
+ "ligne": "KORREKTUR-LOHN",
+ "konto": "p-rolle-lohn",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "t0": "2026-10-25T08:22:34.049Z",
+ "pourquoi": "Benoit Muster (M02) est l'un de MES sujets et porte un Urlaub approuvé le 13.11.26 (vendredi) — un SEUL jour. Il sert de témoin à l'arithmétique que Cem, avec ses DEUX jours, ne pouvait pas prouver seul. Son nom avait été emporté par ma propre règle de masquage, appliquée en bloc : la correction est au dossier.",
+ "sujet": "Benoit Muster",
+ "jour_de_son_urlaub": "2026-11-13 (vendredi — jour ouvré, nachweis.js:1170 ne l'écarte pas)",
+ "build_servi": "index-C6paDQ0l.js",
+ "bareme_lu": {
+  "trouve": true,
+  "contrat": "— kein Vertrag —▾",
+  "premier_champ": {
+   "titre": null,
+   "valeur": "18"
+  },
+  "titres_de_colonnes": [
+   null,
+   "19 €/h · 18 € geerbt + 1 € Ausgangswert",
+   "20 €/h · 18 € geerbt + 2 € Ausgangswert",
+   "19,2 €/h · 18 € geerbt + 1,2 € Ausgangswert"
+  ]
+ },
+ "mois": "PRÜFASSISTENT · 2026-11",
+ "en_novembre": true,
+ "lohn_monat": {
+  "ok": true,
+  "entete": [
+   "Mitarbeiter",
+   "Einsätze",
+   "Netto h",
+   "Grundlohn",
+   "Zuschläge",
+   "Brutto €",
+   "Abzüge",
+   "Auszahlung €",
+   ""
+  ],
+  "cellules": [
+   {
+    "i": 0,
+    "lbl": null,
+    "texte": "Benoit Muster🏖 2 UrlaubAbw. bez. 288,00 €"
+   },
+   {
+    "i": 1,
+    "lbl": "Einsätze",
+    "texte": "0"
+   },
+   {
+    "i": 2,
+    "lbl": "Netto h",
+    "texte": "0:00"
+   },
+   {
+    "i": 3,
+    "lbl": "Grundlohn",
+    "texte": "0,00 €"
+   },
+   {
+    "i": 4,
+    "lbl": "Zuschläge",
+    "texte": "–"
+   },
+   {
+    "i": 5,
+    "lbl": "Brutto €",
+    "texte": "288,00 €"
+   },
+   {
+    "i": 6,
+    "lbl": "Abzüge",
+    "texte": "–"
+   },
+   {
+    "i": 7,
+    "lbl": "Auszahlung €",
+    "texte": "288,00 €"
+   },
+   {
+    "i": 8,
+    "lbl": null,
+    "texte": "🔒 Psychologische Untersuchung +14💶 Lohn freigeben ▾"
+   }
+  ],
+  "texte_de_la_ligne": "Benoit Muster🏖 2 UrlaubAbw. bez. 288,00 €00:000,00 €–288,00 €–288,00 €🔒 Psychologische Untersuchung +14💶 Lohn freigeben ▾"
+ },
+ "verlauf": {
+  "entete": [
+   "Zeitraum",
+   "Einsätze",
+   "Netto h",
+   "Grundlohn",
+   "Zuschläge",
+   "Abw. bez.",
+   "Brutto €",
+   "Abzüge",
+   "Auszahlung €"
+  ],
+  "lignes": [
+   [
+    "November 2026",
+    "0",
+    "0:00",
+    "0,00 €",
+    "–",
+    "288,00 €",
+    "288,00 €",
+    "–",
+    "288,00 €"
+   ],
+   [
+    "Summe",
+    "0",
+    "0:00",
+    "0,00 €",
+    "–",
+    "288,00 €",
+    "288,00 €",
+    "–",
+    "288,00 €"
+   ]
+  ]
+ },
+ "jugement": {
+  "taux_lu_a_l_ecran": 18,
+  "taux_de_mon_SOLL_grundlohn_NU": 18,
+  "taux_compose_de_mon_SOLL_qui_ne_doit_PAS_servir": 19,
+  "attendu_si_la_regle_payait_le_taux_COMPOSE": 152,
+  "attendu_un_jour": 144,
+  "lohn_monat_brutto": 288,
+  "verlauf_abw_bez": 288,
+  "les_deux_surfaces_s_accordent": true,
+  "un_seul_jour_confirme": false
+ },
+ "ecritures_de_donnee_de_ce_run": 0,
+ "journal_page": {
+  "console_erreurs": [],
+  "requetes_echouees": []
+ },
+ "abandons_garde_reseau": []
+}
