@@ -21168,25 +21168,37 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
    long defilement de l ecran. La faute 6 naissait d une lucarne etroite dans
    une page de trois ecrans ; ici elle disparait avec les cent deux ecrans.
 
-   LE DATENCENTER N EST PAS DANS CE GROUPE, ET C EST UNE QUESTION POUR
-   WILFRID, PAS UN OUBLI. Son tableau des documents (.dz-tabelle, 340 lignes,
+   LE DATENCENTER EST DANS CE GROUPE, ET C EST UNE REPONSE, PAS UN OUBLI DE
+   LA CLAUSE 311. Son tableau des documents (.dz-tabelle, 340 lignes,
    53 962 px, la page a 55 659 px soit 61,8 ecrans) est la deuxieme plus
-   longue zone de l application — mais sa borne a ete retiree PAR CLAUSE : la
-   clause 311 du Wortlaut, « le cadre du tableau ne defile plus en hauteur
-   dans la page » (l.16760-16762 ; banc wortlaut-311-redesign-fenetre-3, qui
-   tient aussi un MUTANT contre le retour du defilement imbrique, et c est
-   bien ce MUTANT qui a arrete ma premiere pose). Deux ordres de
-   Wilfrid se croisent la, et ce n est pas a un lot de trancher : la mesure
-   est faite (en remettant la borne, la page tombe a 2 236 px, 2,5 ecrans),
-   la question part a Wilfrid, et la clause 311 reste intacte jusqu a sa
-   reponse.
+   longue zone de l application, et sa borne avait ete retiree PAR CLAUSE :
+   la clause 311 du Wortlaut, « le cadre du tableau ne defile plus en hauteur
+   dans la page » (l.16760-16762), tenue par le banc
+   wortlaut-311-redesign-fenetre-3 ET son MUTANT — c est ce MUTANT qui a
+   arrete la premiere pose, et qui a fait poser la question au lieu de
+   passer outre. La question a ete posee avec sa mesure, et la reponse est
+   tombee dans la fenetre du lot le 25.10 : « corrige et continu ». La borne
+   revient donc, AU BUREAU SEULEMENT (a 1024 et 1440) : la page tombe de
+   55 659 a 2 236 px, 61,8 -> 2,5 ecrans.
+
+   LA CLAUSE 311 N EST PAS EFFACEE, ELLE EST RE-VISEE. Sa raison etait la
+   « faute 6 de l etalon » — un cadre qui defile DANS une page qui defile —
+   mesuree quand le tableau faisait 1 599 px pour un cadre de 558. A 53 962 px
+   la faute a change de camp : c est la PAGE qui defile de soixante-deux
+   ecrans, et borner le cadre la supprime au lieu de la creer. AU TELEPHONE
+   (sous 620 px) rien ne bouge : .table-scroll.tbl-karten garde son
+   max-height:none !important (l.8273), les lignes sont des CARTES et une
+   lucarne de 60 vh y serait le defaut que la clause 311 nommait. La ligne
+   d origine (l.16762) est laissee en place, intacte ; c est celle d ici qui
+   la couvre, et elle se retire en une ligne.
    ============================================================ */
 :root{--h-lange-liste:min(60vh,560px)}
 .lange-liste,
 .uke-liste,.fnl-liste,.msgs-list,.aufg-liste,.pkx,.kat-wrap,.qmu-raeume,
 .chat-schichtliste,
 .sec-b:has(>.drow),.sec-b:has(>.ln-card),.sec-b:has(>.antrag-row),.sec-b:has(>.kf-item),
-.sec-b:has(>.psa-row){
+.sec-b:has(>.psa-row),
+.dz-tabelle>.table-scroll{
  max-height:var(--h-lange-liste);overflow-y:auto;overscroll-behavior:contain}
 /* A L IMPRESSION, RIEN N EST COUPE : le jeton passe a none et la hauteur
    redevient automatique, donc overflow:auto ne rogne plus rien. Un seul
@@ -21200,6 +21212,20 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
    sinon le contenu defilerait dans les deux pixels laisses au-dessus. Son
    fond est deja pose (l.1445 et l.1523, clair et sombre). */
 .msgs-list>.inp.msearch{position:sticky;top:0;z-index:2;margin-top:0}
+/* LE CAS DE L UNTERKUNFT SE REPLIE — l autre moitie de l ordre du 25.10,
+   « la taille des info doit avoir un taille standart ». Mesure du jour,
+   hauteur MEDIANE d un item : msgs 59 px, todos 68, durchfuehrung 222,
+   assistent 428, stamm 449 — tous tiennent dans la fenetre standard. Le cas
+   de l Unterkunft, lui, mesure 972 px de mediane (939 a 1 112) sur 90 cas :
+   presque DEUX fenetres. Borner la liste ne suffisait pas, on y lisait la
+   moitie d un cas ; il se replie donc, et ce depliant est celui que l ecran
+   emploie deja pour la Suchfiche (.uke-fiche-auf, l.14238) — meme cible de
+   pouce, meme forme, aucun idiome neuf. */
+.uke-fall-mehr{min-width:0}
+.uke-fall-mehr-auf{cursor:pointer;min-height:var(--tap);display:inline-flex;align-items:center;
+ gap:var(--sp-2);font-size:var(--t-klein);font-weight:var(--fw-stark);color:var(--tx-muted)}
+.uke-fall-mehr-auf:hover,.uke-fall-mehr[open]>.uke-fall-mehr-auf{color:var(--tx-body)}
+.uke-fall-mehr-auf:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
 /* ---- fin ANKER-D2-LANGE-LISTEN ---- */
 
 /* ============================================================

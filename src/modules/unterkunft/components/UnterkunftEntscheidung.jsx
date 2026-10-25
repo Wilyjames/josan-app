@@ -786,6 +786,43 @@ export default function UnterkunftEntscheidung({
                 </div>
               )}
 
+              {/* ============================================================
+                  25.10.2026, D2 — « LA TAILLE DES INFO DOIT AVOIR UN TAILLE
+                  STANDART » (Wilfrid, le même ordre que celui du défilement).
+
+                  MESURE AU NAVIGATEUR (staging train 12, compte master,
+                  1440 x 900) : la liste des cas rendait 91 033 px pour 90
+                  cas — la PAGE faisait 92 013 px, soit cent deux écrans. La
+                  liste est bornée depuis ce jour (== ANKER-D2-LANGE-LISTEN ==,
+                  styles.js) et la page revient à 1 521 px ; mais un cas
+                  mesure 972 px de MÉDIANE (939 au plus court, 1 112 au plus
+                  long), presque DEUX fenêtres de la taille standard. Borner
+                  la liste ne suffisait donc pas : on y lisait la moitié d'un
+                  cas. C'est le CAS qui est hors standard, et cela ne se
+                  répare pas dans la feuille de style.
+
+                  CE QUI RESTE DEHORS est ce qui sert à CHOISIR quel cas
+                  ouvrir : le nom, le chantier, la pastille d'état, les
+                  motifs, la prochaine action — et, s'il y en a une,
+                  l'ERREUR : une alerte cachée dans un dépliant fermé n'est
+                  pas une alerte, elle est donc restée hors du dépliant, en
+                  bas du cas.
+
+                  L'IDIOME EST CELUI DE CET ÉCRAN, pas un idiome neuf :
+                  `.uke-fiche-auf` (la Suchfiche, plus bas) et le dépliant
+                  « Kandidat eintragen » de ce même fichier (l.639) sont déjà
+                  des `summary` fermés par défaut. C'est aussi la lettre de
+                  la clause 502 : « les dépliants restent repliés pour que la
+                  grille reste dans le premier écran et demi ».
+
+                  AUCUNE PORTE, AUCUN DROIT, AUCUN TEXTE NE BOUGE : le corps
+                  du cas est le même, à la ligne près — son indentation est
+                  laissée telle quelle pour que le diff reste lisible et que
+                  rien d'autre que l'enveloppe ne change.
+                  ============================================================ */}
+              <details className="uke-fall-mehr" data-anker="unterkunft-entscheidung.fall.mehr">
+                <summary className="uke-fall-mehr-auf">{tt("Fakten und Entscheidung")}</summary>
+
               <dl className="uke-fakten">
                 <div data-anker="unterkunft-entscheidung.fall.entfernung">
                   <dt>{tt("Entfernung (einfach)")}</dt>
@@ -1396,6 +1433,7 @@ export default function UnterkunftEntscheidung({
                       onClick={() => zuruecknehmen(d, eintrag)}>{tt("Zurücknehmen")}</button>
                   </>}
               </footer>
+              </details>
 
               {fehler[k] && (
                 <div className="uke-fehler" role="alert" data-anker="unterkunft-entscheidung.fall.fehler">

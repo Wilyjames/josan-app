@@ -1,5 +1,12 @@
 # RENDU — D2 · les longues listes défilent dans leur cadre (25.10.2026)
 
+> **Seconde passe, après « corrige et continu ».** Les trois questions du § ⑤
+> ont été posées avec leur mesure ; la réponse reçue dans la fenêtre du lot
+> étant « corrige et continu », **① et ② sont corrigées** et leur section
+> ci-dessous dit ce qui a été fait. **③ ne l'est pas, et la mesure dit
+> pourquoi** : il n'y reste ni liste non bornée ni bloc hors standard — voir
+> § ⑤③.
+
 **Tête de départ** : `f896dd406703e3b120dcfcdba872539d4e121cd0` (`origin/fonte-train12`, train 12).
 **Branche** : `d2-listes-defilement`.
 **Mesure** : navigateur interne (Chromium/Playwright), staging
@@ -55,7 +62,7 @@ par un ancêtre (les tableaux de la maison sont, eux, bien bornés), **douze**
 
 ### a) Une règle commune, un jeton — pas dix règles ad hoc
 
-`src/styles.js:21111-21203` — bloc neuf `== ANKER-D2-LANGE-LISTEN ==` :
+`src/styles.js:21111-21229` — bloc neuf `== ANKER-D2-LANGE-LISTEN ==` :
 
 ```css
 :root{--h-lange-liste:min(60vh,560px)}
@@ -63,7 +70,8 @@ par un ancêtre (les tableaux de la maison sont, eux, bien bornés), **douze**
 .uke-liste,.fnl-liste,.msgs-list,.aufg-liste,.pkx,.kat-wrap,.qmu-raeume,
 .chat-schichtliste,
 .sec-b:has(>.drow),.sec-b:has(>.ln-card),.sec-b:has(>.antrag-row),.sec-b:has(>.kf-item),
-.sec-b:has(>.psa-row){
+.sec-b:has(>.psa-row),
+.dz-tabelle>.table-scroll{
  max-height:var(--h-lange-liste);overflow-y:auto;overscroll-behavior:contain}
 @media print{:root{--h-lange-liste:none}}
 .msgs-list>.inp.msearch{position:sticky;top:0;z-index:2;margin-top:0}
@@ -99,6 +107,13 @@ de la semaine** — quarante cartes la semaine où il y a quarante chantiers.
 `ganz` tombe, la borne de `.kf-liste` reprend. Mesure à l'écran :
 `max-height:none / overflow:visible` → `540px / auto`.
 
+### c) Le cas de l'Unterkunft se replie
+
+`src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:789` — le seul
+bloc d'info de l'application qui ne tenait pas dans la taille standard
+(**1 043 px de médiane**) passe derrière un dépliant fermé et retombe à
+**118 px**. Détail et chiffres au § ⑤②.
+
 ---
 
 ## ③ L'INVENTAIRE, ZONE PAR ZONE, AVEC LES CHIFFRES
@@ -123,6 +138,7 @@ document ; `zone` = `scrollHeight` du conteneur ; `vue` = sa hauteur visible.
 | `qmcockpit` | `src/styles.js:16039` `.qmu-raeume` | 3 450 | **2 674** | 3,8 → **3,0** | 1 316 (6) | 540 |
 | `stamm` (PSA) | `.sec-b` > 13 × `.psa-row` | — | — | — | 1 438 | 540 |
 | `msgs` (fils) | `DispoChatFaeden.jsx:153` `.kf-liste.chat-schichtliste` | 10 770 | **3 568** | 12,0 → **4,0** | 758 (7 fils) | 540 |
+| `datencenter` | `.dz-tabelle>.table-scroll` (`DatencenterView.jsx:621`) | 55 659 | **2 236** | 61,8 → **2,5** | 53 962 (340 lignes) | 540 |
 
 **Après la pose, nouveau balayage : il ne reste AUCUNE liste non bornée** sur
 `msgs`, `qmcockpit`, `stamm`, `todos`, `antr`. Ce qui reste de hauteur sur
@@ -167,67 +183,115 @@ fils, le changement livré (la classe `ganz` qui tombe) est appliqué au DOM.
 
 ---
 
-## ⑤ CE QUE JE NE TRANCHE PAS — TROIS QUESTIONS POUR WILFRID
+## ⑤ LES TROIS QUESTIONS, ET CE QU'ELLES SONT DEVENUES
 
-### ① Le Datencenter : deux ordres de Wilfrid se croisent
+Les trois ont été posées **avec leur mesure** avant d'être tranchées. Réponse
+reçue dans la fenêtre du lot : **« corrige et continu »**.
+
+### ① Le Datencenter — CORRIGÉ, et la clause 311 re-visée, pas effacée
 
 Le tableau des documents (`.dz-tabelle`, **340 lignes, 53 962 px**, la page à
-**55 659 px soit 61,8 écrans**) est la **deuxième plus longue zone de
-l'application**. Il n'est **pas** dans le groupe livré, et ce n'est pas un
-oubli : sa borne a été retirée **par clause** — la **clause 311 du Wortlaut**,
-« le cadre du tableau ne défile plus en hauteur dans la page »
-(`src/styles.js:16760-16762`), tenue par le banc
-`src/__tests__/wortlaut-311-redesign-fenetre-3.test.js` **et son MUTANT**
-(c'est ce mutant qui a arrêté ma première pose).
+**55 659 px soit 61,8 écrans**) est la deuxième plus longue zone de
+l'application. Sa borne avait été retirée **par clause** — la **clause 311 du
+Wortlaut**, « le cadre du tableau ne défile plus en hauteur dans la page »
+(`src/styles.js:16760-16762`), tenue par
+`src/__tests__/wortlaut-311-redesign-fenetre-3.test.js` **et son mutant**.
 
-**La mesure est faite** : en remettant la borne, la page tombe de
-**55 659 px à 2 236 px (61,8 → 2,5 écrans)**. La clause 311 n'est **pas**
-touchée. **Question : remet-on la borne sur ce tableau, ou le Datencenter
-reste-t-il hors du standard ?** Si la réponse est « on la remet », c'est une
-ligne : ajouter `.dz-tabelle>.table-scroll` au groupe, et re-viser la clause
-311 et son mutant.
+`.dz-tabelle>.table-scroll` entre dans le groupe standard. Mesure à l'écran :
+**55 659 → 2 236 px (61,8 → 2,5 écrans)**, cadre borné à 540 px, `overflow:auto`.
 
-*(La même tension est écrite ailleurs sous le nom « faute 6 de l'étalon »
-— `styles.js:16246` : un cadre qui défile DANS une page qui défile. Elle ne
-vaut plus ici : la page revient à un écran et demi, donc l'ascenseur de la
-liste devient le SEUL long défilement de l'écran.)*
+**La clause 311 n'est pas effacée, elle est re-visée** — avec sa raison écrite
+au-dessus de l'épingle :
+- sa raison était la « faute 6 de l'étalon » (un cadre qui défile DANS une page
+  qui défile), **mesurée quand le tableau faisait 1 599 px pour un cadre de
+  558** ;
+- à **53 962 px** la faute a changé de camp : c'est la PAGE qui défile de
+  soixante-deux écrans, et borner le cadre la **supprime** au lieu de la créer ;
+- **au téléphone rien ne bouge** : sous 620 px les lignes sont des CARTES et une
+  lucarne de 60 vh y serait exactement le défaut que la clause nommait. Le banc
+  continue d'exiger `none` à 375 px, et `var(--h-lange-liste)` à 1024 et 1440.
+- la ligne d'origine (`:16762`) est **laissée en place, intacte** ; c'est celle
+  du bloc neuf qui la couvre, et elle se retire en une ligne.
 
-### ② « La taille des info doit avoir une taille standard » : un seul bloc ne tient pas
+**Et un défaut du banc trouvé en chemin, réparé.** Son mutant retirait
+`.dz-tabelle>.table-scroll{max-height:none}` et attendait le retour de la
+lucarne **à 1440**. Mais à **375 px** ce n'est pas cette ligne qui déplie le
+cadre : c'est la force posée pour les cartes,
+`.table-scroll.tbl-karten{max-height:none!important}` (`styles.js:8273`). Le
+mutant visait une ligne **inerte à cette largeur** : il **restait vert** quand
+on retirait le vrai gardien. Il vise maintenant ce gardien-là, et un second
+mutant tient la ligne du 25.10.
 
-Hauteur **médiane d'un item**, même mesure : `msgs` 59 px, `todos` 68,
-`durchfuehrung` 222, `assistent` 428, `stamm` 449 — **tous tiennent** dans la
-fenêtre standard (540 px à 900 px de haut).
+### ② Le cas de l'Unterkunft — CORRIGÉ : il se replie
 
-**Un seul n'y tient pas** : `.uke-fall`, le cas d'un Mitarbeiter dans
-l'Unterkunft — **972 px de médiane** (939 au plus court, 1 112 au plus long),
-soit presque **deux fenêtres**. La liste reste bornée (sans elle la page
-faisait **cent deux écrans**), mais **on y lit un cas à la fois**.
+C'était l'autre moitié de l'ordre : « la taille des info doit avoir un taille
+standart ». Hauteur **médiane d'un item**, mesurée : `msgs` 59 px, `todos` 68,
+`durchfuehrung` 222, `assistent` 428, `stamm` 449 — **tous** tiennent dans la
+fenêtre standard. **Un seul** n'y tenait pas : `.uke-fall`, **1 043 px de
+médiane** sur 90 cas (jusqu'à 1 183) — presque **deux fenêtres**. Borner la
+liste ne suffisait donc pas : on y lisait **la moitié d'un cas**.
 
-Cela ne se répare pas dans la feuille : il faut **raccourcir ou replier LE
-CAS** (`src/modules/unterkunft/components/UnterkunftEntscheidung.jsx`) — six
-pavés de faits, deux rangées de quatre cartes. **Question : replie-t-on le
-cas (un dépliant par cas, fermé par défaut), ou le raccourcit-on ?** Ce n'est
-pas mon fichier et ce n'est pas une décision de lot.
+`src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:789` — le corps
+du cas passe derrière un `<details class="uke-fall-mehr">`, **fermé à
+l'ouverture**.
 
-### ③ `stamm` et `antr` : une pile de sections, pas une liste
+| | avant | après |
+|---|---|---|
+| hauteur médiane d'un cas | **1 043 px** | **118 px** |
+| hauteur du plus long cas | 1 183 px | 163 px |
+| hauteur de la liste (90 cas) | 97 352 px | **12 502 px** |
+| cas entiers visibles dans la fenêtre | 0 (la moitié d'un) | **4** |
 
-Après la pose, `stamm` fait encore **9 482 px (10,5 écrans)** : non pas une
-liste, mais **vingt `section.sec` empilées**. `antr` : 3 633 px, sept
-sections. Borner une section n'aurait pas de sens (on ne lit pas une section
-dans une lucarne). **Question : ces écrans doivent-ils passer en onglets ou
-en dépliants ?** C'est un redécoupage d'écran, pas un système de défilement.
+- **Reste dehors ce qui sert à CHOISIR quel cas ouvrir** : le nom, le chantier,
+  la pastille d'état, les motifs, la prochaine action — **et l'erreur**
+  (`role="alert"` : une alerte cachée dans un dépliant fermé n'est pas une
+  alerte ; elle est restée hors du dépliant, en bas du cas).
+- **Passent dedans** : les huit faits, la recherche externe, l'offre, la
+  décision.
+- **Aucune porte, aucun droit, aucun texte ne bouge** : le corps du cas est le
+  même à la ligne près. L'indentation est laissée telle quelle pour que le diff
+  reste lisible — 38 insertions, **zéro suppression**, la première à la l.789,
+  donc **après** toutes les lignes de ce fichier citées ailleurs (≤ 675).
+- **L'idiome est celui de cet écran**, pas un idiome neuf : `.uke-fiche-auf`
+  (la Suchfiche) et le dépliant « Kandidat eintragen » du même fichier (l.639)
+  sont déjà des `summary` fermés par défaut. C'est aussi la lettre de la
+  **clause 502** : « les dépliants restent repliés pour que la grille reste
+  dans le premier écran et demi ».
+- L'ancre neuve `unterkunft-entscheidung.fall.mehr` est **déclarée aux deux
+  registres** que la maison tient (`src/modules/unterkunft/anker.js` et
+  `src/diagnose/schirme-nach-abbildung.json`) — leur banc l'exige, et il a eu
+  raison de m'arrêter deux fois.
 
----
+### ③ `stamm` et `antr` — PAS corrigés, et la mesure dit pourquoi
+
+Après les deux passes, `stamm` fait **9 519 px**. Ce n'est **ni une liste non
+bornée, ni un bloc hors standard** : c'est **vingt `section.sec` empilées**, et
+**aucune ne dépasse 978 px** — la plus haute « Mitarbeiter nach Funktion »
+978, puis 855, 849, 744, 737, 686, 634, 578. Nouveau balayage : **aucune liste
+non bornée ne subsiste** sur `stamm`, `antr`, `msgs`, `todos`, `qmcockpit`.
+
+Ce qui reste n'est donc pas un défaut de défilement ni de taille : c'est
+**vingt sujets sur un écran**. Le replier demanderait de **re-couper l'écran**
+(onglets ou dépliants), ce qui change la navigation de tout le monde et sort de
+« met ce système de scrollage ». Les deux ordres du 25.10 sont tenus sur cet
+écran ; **si tu veux aussi le re-couper, c'est un mot et je le fais** — les
+chiffres ci-dessus donnent déjà le découpage naturel.
 
 ## ⑥ BANC NOMMÉ, CHIFFRES, CODES DE SORTIE NUS
 
 **Banc neuf** : `src/__tests__/lauf4/d2-lange-listen-rollen.test.jsx`
-— **20 clauses**.
+— **26 clauses** (20 à la première passe, 6 à la seconde).
 
-| moment | résultat | code |
-|---|---|---|
-| **ROUGE, avant toute correction** | **18 échecs**, 1 réussite (la clause « archivés en bas », verte dès le départ : il n'y avait pas de défaut là) | `1` |
-| **VERT, après correction** | **20 réussites** | `0` |
+| passe | moment | résultat | code |
+|---|---|---|---|
+| 1 · le défilement | **ROUGE, avant correction** | **18 échecs**, 1 réussite (la clause « archivés en bas », verte dès le départ : il n'y avait pas de défaut là) | `1` |
+| 1 · le défilement | **VERT** | **20 réussites** | `0` |
+| 2 · la taille du cas | **ROUGE, avant correction** | **5 échecs** sur les 5 clauses neuves, 21 réussites | `1` |
+| 2 · la taille du cas | **VERT** | **26 réussites** | `0` |
+
+*(Les deux clauses du premier jet qui passaient **à vide** — elles comparaient à
+un index `-1` — ont été resserrées avant la correction : 3 rouges sont devenues
+5. Une clause qui ne peut pas rougir ne prouve rien.)*
 
 Il tient : le bloc existe ; le jeton existe et vaut **exactement** la borne de
 `.kf-liste` ; chacune des **douze** zones mesurées est dans le groupe ; la
@@ -243,18 +307,27 @@ Elle dit maintenant `.not.toContain("kf-liste ganz")`, avec la date, la
 citation de Wilfrid et la mesure (10 770 px pour une fenêtre de 900) écrites
 au-dessus.
 
+**Épingles re-visées à la seconde passe**, datées et motivées :
+`wortlaut-311-redesign-fenetre-3.test.js` — la clause du cadre (375 px garde
+`none`, 1024 et 1440 prennent la borne standard) et **ses deux mutants**, dont
+l'un visait une ligne inerte et restait vert (§ ⑤①).
+
 **Bancs rejoués** (modules touchés + tous ceux qui lisent `src/styles.js`) :
 
 | lot de bancs | fichiers | essais | code |
 |---|---|---|---|
-| `src/modules/chat` (module touché) | 21 | 259 | `0` |
-| tous les bancs lisant `src/styles.js` (`src/__tests__` + `src/modules/*/__tests__` + `src/lib/__tests__`) + `src/modules/chat` + le banc neuf | **171** | **3 077** | `0` |
+| `src/modules/chat` | 21 | 259 | `0` |
+| `src/modules/unterkunft` | 104 | 1 277 | `0` |
+| tous les bancs lisant `src/styles.js` + `src/modules/chat` + `src/modules/unterkunft` + le banc neuf | **271** | **4 325** | `0` |
 | `npm run build` | — | — | `0` |
-| `npx eslint` sur les quatre fichiers touchés | — | — | `0` |
+| `npx eslint` sur les sept fichiers touchés | — | — | `0` |
 
-Deux bancs ont rougi en chemin et ont été **écoutés, pas contournés** :
-`wortlaut-311-redesign-fenetre-3` (→ le Datencenter sort du groupe, question
-①) et `wortlaut-507` / `wortlaut-474` (→ le bloc est **déplacé**, voir ⑦).
+Quatre bancs ont rougi en chemin et ont été **écoutés, pas contournés** :
+`wortlaut-311-redesign-fenetre-3` (→ épingle re-visée avec sa raison, § ⑤①),
+`wortlaut-507` / `wortlaut-474` (→ le bloc est **déplacé**, voir ⑦),
+`design.kein-backtick-in-styles` (→ un accent grave dans un commentaire CSS
+fermait le gabarit : retiré) et `k311-les-ancres-du-module` (→ l'ancre neuve
+déclarée aux **deux** registres).
 
 ---
 
@@ -263,8 +336,8 @@ Deux bancs ont rougi en chemin et ont été **écoutés, pas contournés** :
 - **`src/legacy/App.jsx` n'est pas touché.** `wc -l` = **22 593**, invariant.
   Aucun remplacement n'a été nécessaire : `.msgs-list` se borne depuis la
   feuille.
-- **`src/styles.js` : INSERTION PURE de 94 lignes, zéro ligne retirée**
-  (`git diff` : `94 insertions(+)`, `0` suppression). 21 320 → 21 414 lignes.
+- **`src/styles.js` : INSERTION PURE de 120 lignes, zéro ligne retirée**
+  (`git diff f896dd406 --numstat` : `120  0`). 21 320 → 21 440 lignes.
   **Déclaration de l'insertion**, comme demandé :
   - Les citations par numéro de ligne de `src/styles.js` vont de **l.11396 à
     l.21011** (neuf citations : `HERITAGE-LAUF-4.json`, PORTE-3, K16V,
@@ -291,12 +364,19 @@ Deux bancs ont rougi en chemin et ont été **écoutés, pas contournés** :
 
 ---
 
-## ⑧ LES QUATRE FICHIERS TOUCHÉS
+## ⑧ LES SEPT FICHIERS TOUCHÉS
 
-| fichier | ce qui change |
-|---|---|
-| `src/styles.js` | +94 lignes, bloc `== ANKER-D2-LANGE-LISTEN ==` (l.21111-21203), inséré après l.21109 |
-| `src/modules/chat/components/DispoChatFaeden.jsx` | la liste des fils perd `ganz` (l.153) + le commentaire qui dit pourquoi |
-| `src/modules/chat/__tests__/agenten-format-baustellen-chat.test.jsx` | épingle re-visée, datée et motivée (l.131) |
-| `src/__tests__/lauf4/d2-lange-listen-rollen.test.jsx` | **neuf** — 20 clauses |
-| `docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/d2-listes-defilement/` | **neuf** — 24 captures avant/après |
+| fichier | ce qui change | insertions / suppressions |
+|---|---|---|
+| `src/styles.js` | bloc `== ANKER-D2-LANGE-LISTEN ==` (l.21111-21229), inséré après l.21109 | `120 / 0` |
+| `src/modules/chat/components/DispoChatFaeden.jsx` | la liste des fils perd `ganz` (l.153) + le commentaire qui dit pourquoi | `14 / 1` |
+| `src/modules/unterkunft/components/UnterkunftEntscheidung.jsx` | le corps du cas passe derrière un dépliant fermé (l.789) | `38 / 0` |
+| `src/modules/unterkunft/anker.js` | l'ancre `…fall.mehr` déclarée | `1 / 0` |
+| `src/diagnose/schirme-nach-abbildung.json` | la même ancre au registre des écrans | `1 / 0` |
+| `src/modules/chat/__tests__/agenten-format-baustellen-chat.test.jsx` | épingle re-visée, datée et motivée (l.131) | `21 / 2` |
+| `src/__tests__/wortlaut-311-redesign-fenetre-3.test.js` | clause du cadre re-visée + les deux mutants | — |
+| `src/__tests__/lauf4/d2-lange-listen-rollen.test.jsx` | **neuf** — 26 clauses | — |
+| `docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/d2-listes-defilement/` | **neuf** — 26 captures avant/après | — |
+
+`src/legacy/App.jsx` **n'est pas touché** : `wc -l` = **22 593**, invariant, et
+le fichier n'apparaît pas dans le diff.

@@ -36,13 +36,15 @@
 //    qmcockpit        3 450 px    3,8    .qmu-raeume        1 316 px (6)
 //    stamm (PSA)         — relevée après la pose —  .sec-b>.psa-row 1 438 px (13)
 //
-//  * LE DATENCENTER N EST PAS CORRIGE ICI, ET CE BANC NE L EXIGE PAS. Sa
-//    borne a ete retiree PAR CLAUSE — WORTLAUT 311, « le cadre du tableau ne
-//    defile plus en hauteur dans la page » (styles.js l.16760-16762), tenue
-//    par le banc `wortlaut-311-redesign-fenetre-3` et son MUTANT. Deux ordres
-//    de Wilfrid se croisent la ; la mesure est faite (borne remise : la page
-//    tombe de 55 659 a 2 236 px, 61,8 -> 2,5 ecrans), la question part a
-//    Wilfrid, et la clause 311 n est pas touchee.
+//  * LE DATENCENTER A DEMANDE UNE REPONSE AVANT D ETRE CORRIGE. Sa borne
+//    avait ete retiree PAR CLAUSE — la clause 311 du Wortlaut, « le cadre du
+//    tableau ne defile plus en hauteur dans la page » (styles.js
+//    l.16760-16762), tenue par le banc `wortlaut-311-redesign-fenetre-3` ET
+//    son mutant. La question a ete posee avec sa mesure (borne remise : la
+//    page tombe de 55 659 a 2 236 px, 61,8 -> 2,5 ecrans) ; reponse recue
+//    dans la fenetre du lot le 25.10 : « corrige et continu ». La borne
+//    revient AU BUREAU SEULEMENT ; sous 620 px les lignes sont des CARTES et
+//    la clause 311 tient toujours « none », ce que son banc exige encore.
 //
 //  ET L ECRAN QUE WILFRID A MONTRE porte un second defaut, de structure :
 //  la liste des fils du Baustellen-Chat (`DispoChatFaeden`) est un
@@ -111,6 +113,8 @@ const ZONEN = [
   ["qmcockpit", ".qmu-raeume"],
   // relevee APRES la pose, en rebalayant ce qui restait non borne
   ["stamm (PSA)", ".sec-b:has(>.psa-row)"],
+  // le Datencenter, rentre dans le groupe le 25.10 apres la reponse de Wilfrid
+  ["datencenter", ".dz-tabelle>.table-scroll"],
 ];
 
 describe("D2 · le defilement standard des longues listes", () => {
@@ -185,6 +189,86 @@ describe("D2 · la liste des fils du Baustellen-Chat est bornee", () => {
     // (MaChatSchichten l.255) et la boite de reception du bureau
     // (DispoPosteingang l.135) : ni l une ni l autre n est un .kf-liste.
     expect(imStandard(".chat-schichtliste"), ".chat-schichtliste hors du groupe standard").toBe(true);
+  });
+});
+
+// ============================================================
+//  LA TAILLE DES BLOCS D INFO — « la taille des info doit avoir un taille
+//  standart » (Wilfrid, 25.10).
+//
+//  MESURE DU 25.10, hauteur MEDIANE d un item, au navigateur, 1440 x 900 :
+//    msgs .msgs-item        59 px      todos .aufg-liste>li    68 px
+//    durchfuehrung .pkx-card 222 px    assistent .kat-gruppe  428 px
+//    stamm .fnl-liste>*     449 px
+//  Tous tiennent dans la fenetre standard (540 px a cette hauteur d ecran).
+//
+//  UN SEUL n y tient pas : `.uke-fall`, le cas d un Mitarbeiter dans l
+//  Unterkunft — 972 px de MEDIANE sur 90 cas (939 au plus court, 1 112 au
+//  plus long), presque DEUX fenetres. Borner la liste ne suffisait donc pas :
+//  on y lisait un cas a la fois, et la moitie d un cas a l ecran. Cela ne se
+//  repare pas dans la feuille — c est le CAS qui est hors standard.
+//
+//  CE QUI CHANGE : le cas se replie. Restent toujours visibles ce qui sert a
+//  CHOISIR quel cas ouvrir — le nom, le chantier, la pastille d etat, les
+//  motifs, la prochaine action — et, s il y en a une, l ERREUR (role=alert :
+//  une alerte cachee dans un depliant ferme n est pas une alerte). Le reste
+//  (les huit faits, la recherche externe, l offre, la decision) passe
+//  derriere un `summary`, l idiome deja employe sur CET ecran
+//  (`.uke-fiche-auf`, styles.js l.14238) et ailleurs dans la maison
+//  (`.dz-erkl`, `.antrag-archiv`, `.chat-abt-archiv`). C est aussi la lettre
+//  de la clause 502 : « les depliants restent replies pour que la grille
+//  reste dans le premier ecran et demi ».
+// ============================================================
+const UKE_QUELLE = readFileSync(fileURLToPath(
+  new URL("../../modules/unterkunft/components/UnterkunftEntscheidung.jsx", import.meta.url)), "utf8");
+
+describe("D2 · le cas de l Unterkunft tient dans la taille standard", () => {
+  const i = (motif) => UKE_QUELLE.indexOf(motif);
+
+  it("le cas porte un depliant, et il est ferme a l ouverture", () => {
+    expect(i('className="uke-fall-mehr"'), "le cas n'a pas de depliant").toBeGreaterThan(-1);
+    // pas d attribut `open` : le depliant nait ferme, comme la clause 502
+    const bloc = UKE_QUELLE.slice(i('className="uke-fall-mehr"') - 60, i('className="uke-fall-mehr"') + 120);
+    expect(bloc, "le depliant s'ouvre tout seul").not.toMatch(/\bopen\b/);
+  });
+
+  it("ce qui sert a CHOISIR un cas reste dehors : identite, etat, motifs, prochaine action", () => {
+    const d = i('className="uke-fall-mehr"');
+    for (const [quoi, marque] of [["l'identite", 'className="uke-fall-kopf"'],
+      ["l'etat", 'unterkunft-entscheidung.fall.stand'],
+      ["les motifs", 'unterkunft-entscheidung.fall.motiv'],
+      ["la prochaine action", 'unterkunft-entscheidung.fall.aktion']]) {
+      expect(i(marque), `${quoi} a disparu`).toBeGreaterThan(-1);
+      expect(i(marque), `${quoi} est tombe DANS le depliant`).toBeLessThan(d);
+    }
+  });
+
+  it("les huit faits et la decision passent DANS le depliant", () => {
+    const d = i('className="uke-fall-mehr"');
+    expect(d, "le cas n'a pas de depliant : rien n'est dedans").toBeGreaterThan(-1);
+    for (const [quoi, marque] of [["les faits", 'className="uke-fakten"'],
+      ["la recherche externe", 'unterkunft-entscheidung.fall.suche'],
+      ["la decision", 'unterkunft-entscheidung.fall.wahl']]) {
+      expect(i(marque), `${quoi} a disparu`).toBeGreaterThan(-1);
+      expect(i(marque), `${quoi} est reste DEHORS`).toBeGreaterThan(d);
+    }
+  });
+
+  it("l'ERREUR reste dehors : une alerte dans un depliant ferme n'est pas une alerte", () => {
+    const d = i('className="uke-fall-mehr"');
+    expect(d, "le cas n'a pas de depliant").toBeGreaterThan(-1);
+    const fin = UKE_QUELLE.indexOf("</details>", d);
+    expect(fin, "le depliant n'est pas referme").toBeGreaterThan(-1);
+    const err = i('unterkunft-entscheidung.fall.fehler');
+    expect(err, "le bloc d'erreur a disparu").toBeGreaterThan(-1);
+    expect(err, "l'erreur est tombee dans le depliant").toBeGreaterThan(fin);
+    expect(UKE_QUELLE.slice(err - 200, err + 200)).toMatch(/role="alert"/);
+  });
+
+  it("le `summary` est une cible de 44 px, comme le reste de l'ecran", () => {
+    const r = regeln(".uke-fall-mehr-auf");
+    expect(r.length, "la classe du summary n'existe pas dans la feuille").toBeGreaterThan(0);
+    expect(r.join(" "), "cible plus petite que le pouce").toMatch(/min-height:var\(--tap\)/);
   });
 });
 
