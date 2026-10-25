@@ -1399,3 +1399,42 @@ une valeur vraie.
 | **`ABW-CANDIDAT-QM-VERLAUF-WOCHENFILTER-01`** | **RETIRÉ sur preuve** (bloc 14). **Ne pas router** |
 
 **Preuve** : `evidence/LOT-QM-TRAIN3/RELEVE-BLOC14-SEPTEMBRE.json`.
+
+---
+
+## ㉔ BLOC 15 — LA PREUVE RGPD EST RECADRÉE (décision de la coordination)
+
+**Garde de bloc** — quatre relevés `index-D4ndsxHK` → homogène.
+
+**Décision reçue le 25.10** : recadrer `patience-verlauf.png` sur l'en-tête.
+Fait, dans un commit **ordinaire** : je ne réécris pas un historique poussé,
+et le blob d'origine reste donc dans l'histoire de la branche — c'est la
+limite de l'acte, et elle est connue de la coordination.
+
+**Le cadre est posé par GARDE, pas par promesse** — une capture mal cadrée ne
+se rattrape pas une fois poussée. Le cliché n'est pris que si trois
+conditions, **mesurées dans la page**, sont tenues :
+
+| condition | mesuré |
+|---|---|
+| le cadre s'arrête au-dessus du corps de liste | corps à **y = 485**, cadre **1440 × 482** |
+| aucune ligne du journal dans le cadre | **0 / 150** |
+| aucun porteur de nom (`.vlf-wer-n`) dans le cadre | **0 / 150** |
+
+L'instrument **n'écrit aucune image** si l'une échoue : mieux vaut pas de
+preuve qu'une preuve interdite. L'écran était bien **peuplé** au moment du
+cliché (150 lignes rendues) — recadrer un écran vide n'aurait rien prouvé.
+
+**356 385 → 206 124 octets.** Le fichier porte maintenant le bandeau, le
+titre, les quatre tuiles (`662+ Einträge (aktuell)`, `68 heute`,
+`12 Bereiche`, `22 922 im Archiv`), les quatre filtres, le bouton d'archive
+et la ligne `662+ Einträge · angezeigt: 150`.
+
+> **Et il est plus utile que l'original** : la capture pleine page montrait
+> surtout des lignes qu'on n'avait pas le droit de montrer ; celle-ci montre
+> les **compteurs**, c'est-à-dire précisément ce dont les blocs 5 à 14 ont
+> eu besoin — le plafond d'affichage, le « + » de la fenêtre pleine, le
+> compte d'archive. La contrainte RGPD a donné la meilleure preuve.
+
+**Preuve** : `evidence/LOT-QM-TRAIN3/RELEVE-BLOC15-RECADRAGE.json` — les trois
+mesures de la garde, pour qu'on puisse vérifier la garde plutôt que me croire.

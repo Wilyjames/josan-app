@@ -1,0 +1,55 @@
+{
+  "lot": "lot-mesures-qm-train3",
+  "bloc": 15,
+  "titel": "recadrer la preuve RGPD sur l'en-tête",
+  "erzeugtAm": "2026-10-25T13:08:34.949Z",
+  "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "konto": "p-rolle-qm",
+  "datei": "patience-verlauf.png",
+  "entscheidung": "coordination, 25.10.2026 : recadrer sur l'en-tête (option a)",
+  "alte_groesse_bytes": 356385,
+  "morceau": {
+    "rand_anfang": {
+      "ok": true,
+      "status": 200,
+      "morceau": "index-D4ndsxHK",
+      "gelesenAm": "2026-10-25T13:08:35.222Z"
+    },
+    "rand_ende": {
+      "ok": true,
+      "status": 200,
+      "morceau": "index-D4ndsxHK",
+      "gelesenAm": "2026-10-25T13:10:04.824Z"
+    },
+    "fenster_anfang": "index-D4ndsxHK",
+    "fenster_ende": "index-D4ndsxHK",
+    "relevés": 4,
+    "gemischt": false,
+    "verdict": "bloc homogène sur index-D4ndsxHK"
+  },
+  "rahmen_pruefung": {
+    "ok": true,
+    "rahmen": {
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 482
+    },
+    "korb_oben": 485,
+    "zeilen_gesamt": 150,
+    "zeilen_im_rahmen": 0,
+    "namenstraeger_gesamt": 150,
+    "namenstraeger_im_rahmen": 0,
+    "hoehe_gueltig": true
+  },
+  "bild_geschrieben": true,
+  "neue_groesse_bytes": 206124,
+  "fehler": [],
+  "anmeldung": {
+    "lebt": true,
+    "grund": "session ouverte pour p-rolle-qm (barre laterale a l'ecran apres 19 s)",
+    "sekunden": 19.2
+  },
+  "pose_apres_sekunden": 60.1,
+  "schreibversuche_arretees": 175
+}
