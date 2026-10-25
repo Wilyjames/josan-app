@@ -483,8 +483,7 @@ async function fichenZuerst(basis, neuSd) {
     liste.push({ fiche: neu, version: z ? z.version : null });
   }
   for (const ref of weg) {
-    const alt = altFiche.get(ref); const z = ist.get(ref);
-    if (z && alt && !ficheGleich(z.fiche, alt)) throw kollisionWegen(alt);
+    const z = ist.get(ref);   // STAMM-AUSTRITT-ZEILE-ANDERS : un DEPART n'ecrit aucune valeur de fiche — il ETEINT la ligne. Une ligne qui dit autre chose que le bloc n'est donc pas un conflit avec ce geste-ci, et le refus etait DEFINITIF (voir en fin de fichier). La version relue part toujours : le serveur garde la fenetre.
     liste.push({ ref, austritt: register[ref], version: z ? z.version : null });
   }
   if (!liste.length) return;
@@ -894,4 +893,54 @@ function lohnSchluesselWeg(sd, drole) {
 //  nomme déjà). C'est l'une des façons dont le bloc échoue pendant que la
 //  ligne tient. Ce hotfix rend l'état REPARABLE au lieu de définitif ; il ne
 //  prétend pas supprimer la cause des échecs du bloc.
+// ============================================================
+
+// ============================================================
+//  STAMM-AUSTRITT-ZEILE-ANDERS — 25.10.2026 · HOTFIX DE PRODUCTION
+//  (Wilfrid : « ON NE PEUT PAS LÖSCHEN UN MITARBEITER »).
+//
+//  LE MEME DEFAUT QUE STAMM-NEUE-FICHE-ZEILE-DA, SUR L'AUTRE BOUCLE.
+//  Celle des DEPARTS refusait le geste entier des que la ligne ne disait plus
+//  ce que le bloc de la page portait : `if (z && alt && !ficheGleich(z.fiche,
+//  alt)) throw kollisionWegen(alt)`. Et comme `mitWiederholung` rejoue le
+//  rappel dix fois sur une relecture qui ne change RIEN, les dix essais
+//  retombaient a l'identique : le retrait etait IMPOSSIBLE, pour toujours,
+//  pour toute personne dont la ligne avait derive du bloc.
+//
+//  CETTE DERIVE EST L'ETAT NORMAL, ET ELLE EST MESUREE — pas supposee.
+//  L'en-tete de la migration 20261010130000 la chiffre au staging le jour de
+//  la bascule : « 120 fiches au bloc, 89 lignes mitarbeiter, 104 fiches SANS
+//  ligne, et 15 noms DIFFERENTS sur les 16 qui se retrouvent ». Le garde ne
+//  mordait donc pas sur un cas rare : il mordait sur le cas courant.
+//
+//  POURQUOI CE GARDE N'AVAIT PAS DE SENS SUR CETTE BOUCLE-CI, et c'est la
+//  difference avec la boucle des fiches changees : UN DEPART N'ECRIT AUCUNE
+//  VALEUR DE FICHE. `sd_austritt_ablegen` eteint la ligne — `aktiv = false`,
+//  `planbar = false`, la date du registre — et ne touche ni le telephone, ni
+//  l'adresse, ni rien de ce que la comparaison regardait. Refuser « parce que
+//  la ligne porte un autre numero de telephone » bloquait un geste qui
+//  n'allait pas ecrire ce numero. Le fait compare n'etait pas le fait ecrit.
+//
+//  CE QUI PROTEGE ENCORE, et ce n'est pas rien : la version relue part
+//  TOUJOURS (`version: z ? z.version : null`), et `stammdaten_fiche_schreiben`
+//  refuse une ligne existante dont la version a bouge depuis (clause ④ du banc
+//  PGlite `wortlaut-532-stammdaten-fiche-pglite`). La fenetre reelle — entre la
+//  lecture de la version et l'ecriture, quelques millisecondes dans le MEME
+//  geste — reste fermee par le serveur. Ce que l'on cesse d'exiger, c'est que
+//  la ligne n'ait pas bouge depuis que la PAGE a ete chargee, ce qui peut
+//  faire des minutes, et ce qui n'a aucun rapport avec ce qu'un depart ecrit.
+//
+//  CE QUE CA COUTE, ET JE LE NOMME PLUTOT QUE DE LE TAIRE : si quelqu'un
+//  RALLUME une fiche pendant que je la retire, mon retrait gagne au lieu
+//  d'etre refuse. Trois raisons de preferer cela a l'impossibilite :
+//   · le geste est confirme a la main, le mot « LÖSCHEN » tape en entier ;
+//   · il est REVERSIBLE par construction — la ligne n'est pas supprimee, elle
+//     est eteinte, et `sd_fiche_ablegen` dit en toutes lettres qu'« une ligne
+//     eteinte (corbeille) qui retrouve sa fiche se rallume » ;
+//   · en face, l'autre branche n'etait pas « un refus », c'etait « plus jamais ».
+//
+//  CE QUI N'EST PAS TOUCHE : la boucle des fiches CHANGEES garde son garde
+//  (`z && alt && !ficheGleich`) — la, le fait compare EST le fait ecrit, et
+//  ecraser l'edition d'un autre serait une perte. Banc :
+//  `__tests__/sim5-stamm-austritt-zeile-anders.test.js`.
 // ============================================================

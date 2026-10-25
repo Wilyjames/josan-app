@@ -114,15 +114,29 @@ describe("③④ la vraie collision refuse exactement comme avant", () => {
     expect(MEM[STAMMDATEN_KEY].mitarbeiter[0].tel, "le bloc reste tel quel").toBe("0170 1");
   });
 
-  it("④ les DEUX boucles de `fichenZuerst` disent la même chose, et la version part toujours", () => {
+  it("④ UN SEUL garde, sur la boucle des fiches changées — et la version part toujours", () => {
+    // 25.10 (STAMM-AUSTRITT-ZEILE-ANDERS) : cette clause disait « les DEUX
+    // boucles, la même forme ». Elle n'est plus vraie, et c'est VOULU. Sur la
+    // boucle des DEPARTS le garde a été retiré : un départ n'écrit aucune
+    // valeur de fiche, il ETEINT la ligne — le fait comparé n'était pas le
+    // fait écrit, et son refus était définitif comme celui d'ici. Sur la
+    // boucle des fiches CHANGEES il reste entier : là, le fait comparé EST le
+    // fait écrit, et écraser l'édition d'un autre serait une perte.
     const SRC = readFileSync(new URL("../lib/lohnsaetze.js", import.meta.url), "utf8");
     const corps = SRC.slice(SRC.indexOf("async function fichenZuerst"), SRC.indexOf("/** L'ÉCRITURE des Stammdaten"));
     expect(corps, "le garde-fou du banc : on lit bien le corps de `fichenZuerst`").toContain("kollisionWegen");
-    const gardes = corps.match(/if \(z && alt && !ficheGleich\(z\.fiche, alt\)\) throw kollisionWegen\(/g) || [];
-    expect(gardes, "fiches changées ET départs : la même forme").toHaveLength(2);
+    // Deux `kollisionWegen` subsistent et ce sont deux choses differentes :
+    // le garde AVANT l'envoi (celui des fiches changees) et la traduction du
+    // refus que le SERVEUR renvoie (`fiche_geaendert`), qui ne bouge pas.
+    expect(corps.match(/!ficheGleich\(z\.fiche, alt\)\) throw kollisionWegen\(/g) || [],
+      "un seul garde avant l'envoi, celui des fiches changées").toHaveLength(1);
+    expect(corps, "le refus rendu par le serveur reste traduit tel quel")
+      .toContain('if (e && e.code === "fiche_geaendert") throw kollisionWegen(');
+    expect(corps, "et c'est bien celui-là")
+      .toContain("if (z && alt && !ficheGleich(z.fiche, alt)) throw kollisionWegen(neu);");
     expect(corps, "l'ancienne forme, celle du refus définitif, a disparu")
       .not.toMatch(/z && \(!alt \|\| !ficheGleich/);
-    expect(corps, "la version relue part toujours : le serveur garde sa clause ④")
-      .toContain("version: z ? z.version : null");
+    expect(corps.match(/version: z \? z\.version : null/g) || [],
+      "les DEUX boucles envoient la version relue : le serveur garde sa clause ④").toHaveLength(2);
   });
 });
