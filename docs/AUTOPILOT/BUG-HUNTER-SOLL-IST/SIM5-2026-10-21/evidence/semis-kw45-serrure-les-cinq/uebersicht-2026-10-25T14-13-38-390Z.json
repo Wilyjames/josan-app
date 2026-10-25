@@ -1,0 +1,52 @@
+{
+  "quand_debut": "2026-10-25T14:13:26.458Z",
+  "compte": "p-rolle-verwaltung",
+  "lecture_seule": true,
+  "ecritures_verwaltung": 0,
+  "build_debut": "index-D4ndsxHK.js",
+  "matrice": {
+    "trouvee": true,
+    "colonnes": [
+      "MITARBEITER",
+      "🔒 PSYCHOLOGISCHE UNTERSUCHUNG",
+      "🔒 BAHNARZT-UNTERSUCHUNG",
+      "AUFENTHALTSTITEL UND ARBEITSERLAUBNIS",
+      "PRÜFUNGSSCHEIN",
+      "PRÜFUNGSSCHEIN 100 SI SICHERUNGSPOSTEN",
+      "PRÜFUNGSSCHEIN 150 SA SAKRA",
+      "PRÜFUNGSSCHEIN 200 HELFER HELFER",
+      "PRÜFUNGSSCHEIN 250 BAE BAHNERDER",
+      "PRÜFUNGSSCHEIN 275 MO LF MONTEUR / LOKFÜHRER",
+      "PRÜFUNGSSCHEIN 300 SAS SCHALTANTRAGSTELLER",
+      "PRÜFUNGSSCHEIN 325 BÜP BAHNÜBERGANGSPOSTEN",
+      "PRÜFUNGSSCHEIN 350 HBÜP HILFS-BAHNÜBERGANGSPOSTEN",
+      "PRÜFUNGSSCHEIN 375 HIB HILFSBEDIENER",
+      "PRÜFUNGSSCHEIN 400 ATWS BED ATWS-BEDIENER",
+      "PRÜFUNGSSCHEIN 425 WS HFE WEICHENSCHLIESSER / HFE",
+      "BE-PROBE NACHWEIS",
+      "BE-PROBE PAPIERKORB",
+      "QUALIFIKATION ATWS PLANPRÜFER",
+      "QUALIFIKATION SCHWEIZER ELECTRONIC",
+      "QUALIFIKATION TH-BÜP B + M",
+      "QUALIFIKATION NWS B + M",
+      "QUALIFIKATION SICHERUNGSÜBERWACHER",
+      "QUALIFIKATION BAUÜBERWACHER",
+      "SIM5 — PIÈCE DE JEU (EXERCICE S010)"
+    ],
+    "n_lignes_total": 125,
+    "n_lignes_hors_jeu": 125,
+    "les_cinq": [],
+    "les_cinq_trouves": [],
+    "les_cinq_absents": [
+      "Alice Muster",
+      "Benoit Muster",
+      "Cem Muster",
+      "Daria Muster",
+      "Elena Beispiel"
+    ]
+  },
+  "compteur_gesperrt": null,
+  "build_fin": "index-D4ndsxHK.js",
+  "bundle_stable": true,
+  "quand_fin": "2026-10-25T14:13:38.390Z"
+}

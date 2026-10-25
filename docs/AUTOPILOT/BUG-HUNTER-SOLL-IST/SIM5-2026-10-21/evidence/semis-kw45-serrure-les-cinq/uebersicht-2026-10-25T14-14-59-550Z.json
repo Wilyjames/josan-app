@@ -1,0 +1,678 @@
+{
+  "quand_debut": "2026-10-25T14:14:47.853Z",
+  "compte": "p-rolle-verwaltung",
+  "lecture_seule": true,
+  "ecritures_verwaltung": 0,
+  "build_debut": "index-D4ndsxHK.js",
+  "matrice": {
+    "trouvee": true,
+    "colonnes": [
+      "MITARBEITER",
+      "🔒 PSYCHOLOGISCHE UNTERSUCHUNG",
+      "🔒 BAHNARZT-UNTERSUCHUNG",
+      "AUFENTHALTSTITEL UND ARBEITSERLAUBNIS",
+      "PRÜFUNGSSCHEIN",
+      "PRÜFUNGSSCHEIN 100 SI SICHERUNGSPOSTEN",
+      "PRÜFUNGSSCHEIN 150 SA SAKRA",
+      "PRÜFUNGSSCHEIN 200 HELFER HELFER",
+      "PRÜFUNGSSCHEIN 250 BAE BAHNERDER",
+      "PRÜFUNGSSCHEIN 275 MO LF MONTEUR / LOKFÜHRER",
+      "PRÜFUNGSSCHEIN 300 SAS SCHALTANTRAGSTELLER",
+      "PRÜFUNGSSCHEIN 325 BÜP BAHNÜBERGANGSPOSTEN",
+      "PRÜFUNGSSCHEIN 350 HBÜP HILFS-BAHNÜBERGANGSPOSTEN",
+      "PRÜFUNGSSCHEIN 375 HIB HILFSBEDIENER",
+      "PRÜFUNGSSCHEIN 400 ATWS BED ATWS-BEDIENER",
+      "PRÜFUNGSSCHEIN 425 WS HFE WEICHENSCHLIESSER / HFE",
+      "BE-PROBE NACHWEIS",
+      "BE-PROBE PAPIERKORB",
+      "QUALIFIKATION ATWS PLANPRÜFER",
+      "QUALIFIKATION SCHWEIZER ELECTRONIC",
+      "QUALIFIKATION TH-BÜP B + M",
+      "QUALIFIKATION NWS B + M",
+      "QUALIFIKATION SICHERUNGSÜBERWACHER",
+      "QUALIFIKATION BAUÜBERWACHER",
+      "SIM5 — PIÈCE DE JEU (EXERCICE S010)"
+    ],
+    "n_lignes_total": 125,
+    "n_lignes_hors_jeu": 120,
+    "les_cinq": [
+      {
+        "nom": "👤 Alice Muster GESPERRT",
+        "cellules": [
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "✓ 02.11.27",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          }
+        ]
+      },
+      {
+        "nom": "👤 Benoit Muster GESPERRT",
+        "cellules": [
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          }
+        ]
+      },
+      {
+        "nom": "👤 Cem Muster GESPERRT",
+        "cellules": [
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          }
+        ]
+      },
+      {
+        "nom": "👤 Daria Muster GESPERRT",
+        "cellules": [
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          }
+        ]
+      },
+      {
+        "nom": "👤 Elena Beispiel GESPERRT",
+        "cellules": [
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          },
+          {
+            "texte": "—",
+            "titre": "",
+            "classe": ""
+          }
+        ]
+      }
+    ],
+    "les_cinq_trouves": [
+      "Alice Muster",
+      "Benoit Muster",
+      "Cem Muster",
+      "Daria Muster",
+      "Elena Beispiel"
+    ],
+    "les_cinq_absents": []
+  },
+  "compteur_gesperrt": null,
+  "build_fin": "index-D4ndsxHK.js",
+  "bundle_stable": true,
+  "quand_fin": "2026-10-25T14:14:59.550Z"
+}

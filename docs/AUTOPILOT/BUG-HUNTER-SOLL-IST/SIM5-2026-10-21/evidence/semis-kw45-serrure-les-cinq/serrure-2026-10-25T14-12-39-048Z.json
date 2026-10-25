@@ -1,0 +1,92 @@
+{
+  "quand_debut": "2026-10-25T14:10:43.402Z",
+  "compte": "p-rolle-verwaltung",
+  "lecture_seule": true,
+  "ecritures_verwaltung": 0,
+  "build_debut": "index-D4ndsxHK.js",
+  "par_salarie": [
+    {
+      "nom": "Alice Muster",
+      "choix": {
+        "ok": false,
+        "art": null,
+        "grund": "liste .w-name absente ou invisible"
+      },
+      "lecture": {
+        "aufnahme_schirm_present": 0,
+        "mot_gesperrt_dans_le_bloc": true,
+        "mot_fehlt_dans_le_bloc": false,
+        "n_fehlt": 0,
+        "bloc_extrait": "📊 ÜBERSICHT — ALLE MITARBEITER × DOKUMENTTYPEN «hors jeu» je Mitarbeiter, eine Spalte je Dokumenttyp. Klick auf die Zeile öffnet seinen Unterlagenkasten. MITARBEITER 🔒 PSYCHOLOGISCHE UNTERSUCHUNG 🔒 BAHNARZT-UNTERSUCHUNG AUFENTHALTSTITEL UND ARBEITSERLAUBNIS PRÜFUNGSSCHEIN PRÜFUNGSSCHEIN 100 SI SICHERUNGSPOSTEN PRÜFUNGSSCHEIN 150 SA SAKRA PRÜFUNGSSCHEIN 200 HELFER HELFER PRÜFUNGSSCHEIN 250 BAE BAHNERDER PRÜFUNGSSCHEIN 275 MO LF MONTEUR / LOKFÜHRER PRÜFUNGSSCHEIN 300 SAS SCHALTANTRAGSTELLER PRÜFUNGSSCHEIN 325 BÜP BAHNÜBERGANGSPOSTEN PRÜFUNGSSCHEIN 350 HBÜP HILFS-BAHNÜBERGANGSPOSTEN PRÜFUNGSSCHEIN 375 HIB HILFSBEDIENER PRÜFUNGSSCHEIN 400 ATWS BED ATWS-BEDIENER PRÜFUNGSSCHEIN 425 WS HFE WEICHENSCHLIESSER / HFE BE-PROBE NACHWEIS BE-PROBE PAPIERKORB QUALIFIKATION ATWS PLANPRÜFER QUALIFIKATION SCHWEIZER ELECTRONIC QUALIFIKATION TH-BÜP B + M QUALIFIKATION NWS B + M QUALIFIKATION SICHERUNGSÜBE",
+        "page_porte_gesperrt": true
+      }
+    },
+    {
+      "nom": "Benoit Muster",
+      "choix": {
+        "ok": false,
+        "art": null,
+        "grund": "liste .w-name absente ou invisible"
+      },
+      "lecture": {
+        "aufnahme_schirm_present": 0,
+        "mot_gesperrt_dans_le_bloc": true,
+        "mot_fehlt_dans_le_bloc": false,
+        "n_fehlt": 0,
+        "bloc_extrait": "📊 ÜBERSICHT — ALLE MITARBEITER × DOKUMENTTYPEN «hors jeu» je Mitarbeiter, eine Spalte je Dokumenttyp. Klick auf die Zeile öffnet seinen Unterlagenkasten. MITARBEITER 🔒 PSYCHOLOGISCHE UNTERSUCHUNG 🔒 BAHNARZT-UNTERSUCHUNG AUFENTHALTSTITEL UND ARBEITSERLAUBNIS PRÜFUNGSSCHEIN PRÜFUNGSSCHEIN 100 SI SICHERUNGSPOSTEN PRÜFUNGSSCHEIN 150 SA SAKRA PRÜFUNGSSCHEIN 200 HELFER HELFER PRÜFUNGSSCHEIN 250 BAE BAHNERDER PRÜFUNGSSCHEIN 275 MO LF MONTEUR / LOKFÜHRER PRÜFUNGSSCHEIN 300 SAS SCHALTANTRAGSTELLER PRÜFUNGSSCHEIN 325 BÜP BAHNÜBERGANGSPOSTEN PRÜFUNGSSCHEIN 350 HBÜP HILFS-BAHNÜBERGANGSPOSTEN PRÜFUNGSSCHEIN 375 HIB HILFSBEDIENER PRÜFUNGSSCHEIN 400 ATWS BED ATWS-BEDIENER PRÜFUNGSSCHEIN 425 WS HFE WEICHENSCHLIESSER / HFE BE-PROBE NACHWEIS BE-PROBE PAPIERKORB QUALIFIKATION ATWS PLANPRÜFER QUALIFIKATION SCHWEIZER ELECTRONIC QUALIFIKATION TH-BÜP B + M QUALIFIKATION NWS B + M QUALIFIKATION SICHERUNGSÜBE",
+        "page_porte_gesperrt": true
+      }
+    },
+    {
+      "nom": "Cem Muster",
+      "choix": {
+        "ok": false,
+        "art": null,
+        "grund": "liste .w-name absente ou invisible"
+      },
+      "lecture": {
+        "aufnahme_schirm_present": 0,
+        "mot_gesperrt_dans_le_bloc": true,
+        "mot_fehlt_dans_le_bloc": false,
+        "n_fehlt": 0,
+        "bloc_extrait": "📊 ÜBERSICHT — ALLE MITARBEITER × DOKUMENTTYPEN «hors jeu» je Mitarbeiter, eine Spalte je Dokumenttyp. Klick auf die Zeile öffnet seinen Unterlagenkasten. MITARBEITER 🔒 PSYCHOLOGISCHE UNTERSUCHUNG 🔒 BAHNARZT-UNTERSUCHUNG AUFENTHALTSTITEL UND ARBEITSERLAUBNIS PRÜFUNGSSCHEIN PRÜFUNGSSCHEIN 100 SI SICHERUNGSPOSTEN PRÜFUNGSSCHEIN 150 SA SAKRA PRÜFUNGSSCHEIN 200 HELFER HELFER PRÜFUNGSSCHEIN 250 BAE BAHNERDER PRÜFUNGSSCHEIN 275 MO LF MONTEUR / LOKFÜHRER PRÜFUNGSSCHEIN 300 SAS SCHALTANTRAGSTELLER PRÜFUNGSSCHEIN 325 BÜP BAHNÜBERGANGSPOSTEN PRÜFUNGSSCHEIN 350 HBÜP HILFS-BAHNÜBERGANGSPOSTEN PRÜFUNGSSCHEIN 375 HIB HILFSBEDIENER PRÜFUNGSSCHEIN 400 ATWS BED ATWS-BEDIENER PRÜFUNGSSCHEIN 425 WS HFE WEICHENSCHLIESSER / HFE BE-PROBE NACHWEIS BE-PROBE PAPIERKORB QUALIFIKATION ATWS PLANPRÜFER QUALIFIKATION SCHWEIZER ELECTRONIC QUALIFIKATION TH-BÜP B + M QUALIFIKATION NWS B + M QUALIFIKATION SICHERUNGSÜBE",
+        "page_porte_gesperrt": true
+      }
+    },
+    {
+      "nom": "Daria Muster",
+      "choix": {
+        "ok": false,
+        "art": null,
+        "grund": "liste .w-name absente ou invisible"
+      },
+      "lecture": {
+        "aufnahme_schirm_present": 0,
+        "mot_gesperrt_dans_le_bloc": true,
+        "mot_fehlt_dans_le_bloc": false,
+        "n_fehlt": 0,
+        "bloc_extrait": "📊 ÜBERSICHT — ALLE MITARBEITER × DOKUMENTTYPEN «hors jeu» je Mitarbeiter, eine Spalte je Dokumenttyp. Klick auf die Zeile öffnet seinen Unterlagenkasten. MITARBEITER 🔒 PSYCHOLOGISCHE UNTERSUCHUNG 🔒 BAHNARZT-UNTERSUCHUNG AUFENTHALTSTITEL UND ARBEITSERLAUBNIS PRÜFUNGSSCHEIN PRÜFUNGSSCHEIN 100 SI SICHERUNGSPOSTEN PRÜFUNGSSCHEIN 150 SA SAKRA PRÜFUNGSSCHEIN 200 HELFER HELFER PRÜFUNGSSCHEIN 250 BAE BAHNERDER PRÜFUNGSSCHEIN 275 MO LF MONTEUR / LOKFÜHRER PRÜFUNGSSCHEIN 300 SAS SCHALTANTRAGSTELLER PRÜFUNGSSCHEIN 325 BÜP BAHNÜBERGANGSPOSTEN PRÜFUNGSSCHEIN 350 HBÜP HILFS-BAHNÜBERGANGSPOSTEN PRÜFUNGSSCHEIN 375 HIB HILFSBEDIENER PRÜFUNGSSCHEIN 400 ATWS BED ATWS-BEDIENER PRÜFUNGSSCHEIN 425 WS HFE WEICHENSCHLIESSER / HFE BE-PROBE NACHWEIS BE-PROBE PAPIERKORB QUALIFIKATION ATWS PLANPRÜFER QUALIFIKATION SCHWEIZER ELECTRONIC QUALIFIKATION TH-BÜP B + M QUALIFIKATION NWS B + M QUALIFIKATION SICHERUNGSÜBE",
+        "page_porte_gesperrt": true
+      }
+    },
+    {
+      "nom": "Elena Beispiel",
+      "choix": {
+        "ok": false,
+        "art": null,
+        "grund": "liste .w-name absente ou invisible"
+      },
+      "lecture": {
+        "aufnahme_schirm_present": 0,
+        "mot_gesperrt_dans_le_bloc": true,
+        "mot_fehlt_dans_le_bloc": false,
+        "n_fehlt": 0,
+        "bloc_extrait": "📊 ÜBERSICHT — ALLE MITARBEITER × DOKUMENTTYPEN «hors jeu» je Mitarbeiter, eine Spalte je Dokumenttyp. Klick auf die Zeile öffnet seinen Unterlagenkasten. MITARBEITER 🔒 PSYCHOLOGISCHE UNTERSUCHUNG 🔒 BAHNARZT-UNTERSUCHUNG AUFENTHALTSTITEL UND ARBEITSERLAUBNIS PRÜFUNGSSCHEIN PRÜFUNGSSCHEIN 100 SI SICHERUNGSPOSTEN PRÜFUNGSSCHEIN 150 SA SAKRA PRÜFUNGSSCHEIN 200 HELFER HELFER PRÜFUNGSSCHEIN 250 BAE BAHNERDER PRÜFUNGSSCHEIN 275 MO LF MONTEUR / LOKFÜHRER PRÜFUNGSSCHEIN 300 SAS SCHALTANTRAGSTELLER PRÜFUNGSSCHEIN 325 BÜP BAHNÜBERGANGSPOSTEN PRÜFUNGSSCHEIN 350 HBÜP HILFS-BAHNÜBERGANGSPOSTEN PRÜFUNGSSCHEIN 375 HIB HILFSBEDIENER PRÜFUNGSSCHEIN 400 ATWS BED ATWS-BEDIENER PRÜFUNGSSCHEIN 425 WS HFE WEICHENSCHLIESSER / HFE BE-PROBE NACHWEIS BE-PROBE PAPIERKORB QUALIFIKATION ATWS PLANPRÜFER QUALIFIKATION SCHWEIZER ELECTRONIC QUALIFIKATION TH-BÜP B + M QUALIFIKATION NWS B + M QUALIFIKATION SICHERUNGSÜBE",
+        "page_porte_gesperrt": true
+      }
+    }
+  ],
+  "build_fin": "index-D4ndsxHK.js",
+  "bundle_stable": true,
+  "quand_fin": "2026-10-25T14:12:39.048Z"
+}

@@ -305,6 +305,52 @@ bouton `›`.**
 
 ---
 
+## 12 bis. LES CINQ, UN PAR UN — le trou que j'avais reconnu est fermé
+
+La coordination demandait le `GESPERRT` **de chacun des cinq**, et je n'avais
+mesuré nominativement qu'Alice. Fermé ici, en lecture seule sous
+`p-rolle-verwaltung`, par la matrice **« 📊 ÜBERSICHT — ALLE MITARBEITER ×
+DOKUMENTTYPEN »** de `/dokumente` : une ligne par personne, une colonne par
+type. On y lit les cinq **sans sélectionner personne et sans rien ouvrir**.
+Preuve : `evidence/semis-kw45-serrure-les-cinq/uebersicht-…14-14-59….json`
+(et son `LISEZ-MOI.md`, qui dit lequel des trois relevés fait foi).
+
+**125 Mitarbeiter au registre.** Les cinq y sont, et **tous les cinq portent
+`GESPERRT` dans leur propre ligne** :
+
+| salarié | état | documents détenus sur 24 types |
+|---|---|---|
+| Alice Muster | **GESPERRT** | **1** — `Prüfungsschein 150 SA Sakra`, ✓ valable au 02.11.27 |
+| Benoit Muster | **GESPERRT** | **0** |
+| Cem Muster | **GESPERRT** | **0** |
+| Daria Muster | **GESPERRT** | **0** |
+| Elena Beispiel | **GESPERRT** | **0** |
+
+**Et l'arithmétique se referme une troisième fois.** Alice détient exactement
+une pièce, et c'est celle que le n°12 avait déposée ; 15 types `Pflicht` − 1
+détenue = **14 motifs**, le compte exact de son bandeau de refus. Les quatre
+autres ne détiennent rien : leur refus porterait les quinze.
+
+Contrôle de non-écriture : **zéro** écriture sur `state:verwaltung`.
+
+**⚠ Et une erreur à moi que j'ai rattrapée avant de la rendre, parce qu'elle
+aurait été grave.** Ma première lecture de cette matrice comparait le nom par
+`===` à la première cellule. Or cette cellule vaut `👤 <nom> GESPERRT`, jamais
+le nom nu : elle a donc rendu `les_cinq_absents: [les cinq]`, ce qui se lit
+« les cinq salariés du jeu ne sont pas au registre » — une affirmation fausse
+et alarmante. Je l'ai vérifiée avant de l'écrire (les cinq noms sont bien dans
+la page, cinq lignes portent « Muster »/« Beispiel ») et le relevé fautif est
+marqué nul dans son dossier. **Une absence fabriquée par un sélecteur
+ressemble exactement à un fait.**
+
+Reste non mesuré, et je ne le comble pas : **`verwaltung.aufnahme-schirm`**,
+que le n°12 cite comme témoin de `!planbar`. Je n'ai pas ouvert cet écran-là.
+Le `GESPERRT` des cinq est maintenant établi par un autre chemin, donc ce
+témoin n'est plus nécessaire à la conclusion — mais il reste à moi de dire que
+je ne l'ai pas vu.
+
+---
+
 ## 13. CE QUE JE RENDS, EN UNE PHRASE
 
 **Le semis prescrit de la KW45 ne peut pas être posé, et ce n'est pas un défaut
