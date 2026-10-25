@@ -30,3 +30,39 @@ que le socle ; la pose les jette d'un `git checkout` si elle préfère les refab
 `course.mjs` puis `gate-sweep.test.js`. Coût mesuré 65 min. Et `TABELLEN`/`VERROU`
 (`banc-jourjeu.test.js:53`/`:75`) devraient honorer `K2_AUS` comme leurs trois voisins, sinon
 le rejeu salit le dépôt quoi qu'on fasse.
+
+---
+
+## 25.10, D3 ③ — les deux RÜCKWEG `unterkunft` (groupes ①×③) : décrits, pas corrigés
+
+`src/__tests__/lauf4/gs0-d3-le-rueckweg-choisit-sa-donnee-chez-le-voisin.test.js` (6/6).
+**La garde `clientRequestId` n'est pour rien dans les deux rouges**, et la preuve le dit :
+le geste aller rend `clientRequestId: "lauf4:2026-11-28|…"` — la clef est frappée et elle
+marche. Les deux cellules étaient **PASS le 23.10** : ce sont deux des quatre reculs du rejeu,
+et les deux causes sont maintenant jouées et reproduites au motif exact.
+
+- **`unterkunftRepository.belegen` → `freigeben`** (« Belegung nicht gefunden »).
+  `beschreibungenAufloesen` résout `belegungId` AVANT l'adaptateur de la porte, et `satzWaehlen`
+  met à plat les `belegungen` de TOUTES les maisons. L'indice « m05 » n'écarte que ce qui peut
+  lui répondre (règle juste, écrite dans le fichier) : la Belegung du 27.11, **sans `maId` ni
+  lit**, y survit et, dernière du pool, l'emporte — chez **un autre hôte**. L'appel part avec la
+  maison de la recette et la Belegung du voisin. Le 23.10 la même Belegung muette était DANS
+  `vt2609-uk-02`, donc le dernier candidat était le bon : **le verdict de cette cellule dépend de
+  la maison où tombe un enregistrement qui ne sait pas répondre.** Vert et rouge étaient deux
+  coups de dé. Clause ② tient le témoin : muette chez l'hôte de la recette, la porte accepte.
+- **`unterkunftVertragRepository.anlegen` → `beenden`** (« Vertrag nicht gefunden »).
+  `argumenteBauen` tombe en `modus: "objet"` et passe UN objet là où la porte déclare quatre
+  positions : `beenden` reçoit l'objet comme `id`. Cause ligne à ligne : `parameterNamen` décline
+  à bon droit sur l'enveloppe `sSeriell` (`(...a) =>`), et `namenAusDeklaration` rend `null`
+  parce que `unterkunft/repository.js` déclare `beenden` **deux fois avec deux arités** —
+  `:1272 (id, bis, akteur, grund)` pour la Zuordnung, `:1515 (…, clientRequestId = null)` pour le
+  Vertrag, cinquième position **posée par GS① le 24.10 (a821eae5)**. C'est l'interaction ①×③ :
+  garde juste, porte juste, lecteur de signature du banc qui ne sait plus lire deux portes sœurs
+  homonymes. Clause ⑥ : aux quatre positions, le contrat se clôt (`Beendet`).
+
+**Aucune ligne de produit modifiée**, et deux fausses réparations nommées pour qu'on ne les tente
+pas : retirer `clientRequestId = null` de la ligne 1515 rouvrirait le défaut du groupe ① ;
+renommer une des deux portes sœurs pour arranger l'instrument serait la même faute à l'envers.
+**Propriétaire du remède : K2** (`banc/aufrufer.mjs`), classe C du §2, aux deux endroits nommés
+dans l'en-tête du banc ; pour le premier, le monde a sa part (**K3** : la Belegung du 27.11 n'a
+ni `maId` ni lit). La décision reste à la coordination.
