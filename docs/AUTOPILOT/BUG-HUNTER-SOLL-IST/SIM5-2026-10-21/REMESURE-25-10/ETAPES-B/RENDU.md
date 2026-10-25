@@ -1039,3 +1039,130 @@ Preuves du chapitre : `evidence/CH25/chap25.json`, `vw-kosten.png`,
 (S123.N01, proposition ≠ décision, lisible dans la structure de l'écran) ;
 deux parts explicitement non établies et rendues comme telles (la porte de
 création sur `/kosten`, le Kosten-Inventar de S124).**
+
+---
+
+## Chapitre 27 — Nous utilisons Lage Josan et les décisions (4 instances)
+
+Mesuré avec trois profils aux droits très différents : `p-rolle-chefin`
+(direction), `p-rolle-qm`, `p-rolle-statistiker`. Build `index-C6paDQ0l.js`.
+
+### S132 — « Chaque métier retrouve son prochain travail » · mode ALLOW · **PASS_PARTIEL**
+
+Entrée : « Chaque profil de bureau → Lage ». Cinq assertions.
+
+`/lage` s'ouvre pour les trois profils (`lage.tor`, `.schirm`, `.kopf`,
+`.kompass`, `.horizonte`, `.dossiers`, `.dimensionen`, `.auftraege`).
+
+**`S132.P02` — « chaque dimension expose son origine » : observé VRAI.** La
+Lage porte **sept dimensions**, chacune avec son nom, son compteur, son geste
+**« Warum? »** et une phrase qui dit d'où elle tire ce qu'elle montre :
+
+| Dimension | Ce que l'écran en dit |
+|---|---|
+| 🪞 Zwilling | « Das lebende Modell des Betriebs: was wäre, wenn — bevor etwas geschrieben wird. » |
+| 🔭 Vorschau | « Was in den nächsten Tagen fehlen wird, bevor es fehlt. » |
+| 💬 Assistent | « Josan versteht deine Frage, antwortet aus den Fakten und führt Aufträge aus — nach deinem Ja. » |
+| 📚 Erfahrung | « Was beim letzten Mal schiefging, kommt bei der Planung wieder hoch. » |
+| 🧭 Kompass | « Der Teil der Arbeit, **den dein Profil lösen kann** — mit Verantwortlichem, Frist und Abschlussbedingung. » |
+| ⛓️ Kette | « Ein Ja löst die ganze Folge aus: Ersatz, Information, Dokumente, Unterkunft, Fahrt. » |
+| 🛡️ Radar | « Was ein Prüfer morgen finden würde — und ob eine Maßnahme wirklich gewirkt hat. » |
+
+**`S132.N01` — « carte visible n'élargit pas les droits » : observé VRAI dans
+ce qu'on peut en voir sans écrire.** Le Kompass se définit lui-même comme
+« la part du travail **que ton profil peut résoudre** », et le contenu est
+effectivement borné par le profil : Kompass `52` et Vorschau `19` chez la
+direction, Kompass `33` et Vorschau `0` chez le QM, et une Lage beaucoup plus
+pauvre chez le Statistiker (`lage.horizont.leer`, pas de `lage.bilanz`). La
+carte montre donc à chacun sa part, pas celle des autres.
+
+**`S132.P01` — structure observée, mais pas sur B.** Les cartes
+(`josan-satz`) portent bien vue + objet + période : « 🧭 KOMPASS · 📦
+Material nicht bereit · **VT2609-B04 Saarbrücken · 2026-10-13** · Warum? ·
+Erledigen · Später ». La forme attendue est donc là, mais l'objet est un
+chantier du cahier VT2609 : la carte « de B » que l'assertion nomme n'existe
+pas.
+
+**`S132.N02` — NON ÉTABLI, et je corrige ici une lecture hâtive.** Un premier
+comptage brut trouvait « nicht gemessen » 14 fois chez la direction, ce qui
+donnait à croire que les dimensions affichaient cet état. **Vérification
+faite élément par élément : les sept dimensions ne contiennent le mot
+`0` fois.** L'expression vient du **pied du menu**, à côté de « ☑ Nach
+Nutzung ordnen » — c'est l'ordre d'affichage du menu qui n'est « pas
+mesuré », pas l'état de connaissance d'une dimension. L'assertion reste donc
+**non observée** : il faudrait une dimension réellement non mesurée pour voir
+comment la Lage le dit. Le comptage de mots ne vaut pas preuve ; c'est
+exactement le piège que la campagne demande d'éviter.
+
+`S132.P03` (le salarié retrouve les informations qui lui reviennent) n'a pas
+été mesuré depuis un compte salarié : non observé.
+
+Verdict : `PASS_PARTIEL` — `P02` et `N01` fermées sur preuve ; `P01` observée
+en structure mais pas sur son objet ; `N02` non établie (correction ci-dessus) ;
+`P03` non mesurée.
+
+### S133 — « Nous reprenons un dossier ouvert puis différé » · **BLOCKED_AMONT**
+
+Mécanisme observé : `lage.dossiers` et `lage.dossiers.oeffnen` existent, les
+deux états du contrat sont nommés (`Offen`, `Aufgeschoben`), et les gestes
+par carte sont **« Erledigen »** et **« Später »** (`josan-erledigen`,
+`josan-spaeter`). Chez le Statistiker, les compteurs sont lisibles et à zéro :
+« Später 0 · 0 OFFEN · 0 ERLEDIGT ».
+
+Ce qui bloque : différer puis reprendre un dossier, et vérifier que la
+résolution annoncée correspond à l'objet métier **réellement modifié**
+(`P03`), sont des écritures. `S133.N01` (« classer/différer ne résout pas
+l'objet métier ») ne peut être éprouvée qu'en différant un dossier puis en
+regardant l'objet. Non joué.
+
+### S134 — « Nous interrogeons le Josan Assistent » · **BLOCKED_AMONT**
+
+`/assistent` est l'écran le plus outillé que j'aie rencontré, et il porte
+visiblement les éléments que les assertions réclament : `assistent.feld`,
+`.buehne`, les onglets `.reiter-heute` / `.reiter-gespraech` /
+`.reiter-auftraege` / `.reiter-favoriten` / `.reiter-verlauf`, `.faden`,
+`.briefing`, `.antwort`, **`.quelle`** et **`.kennzahl.quelle`** (la citation
+de source qu'exige `S134.P01`), `.hinweise`, **`.grenze`** (la limite
+annoncée, qui est la matière de `S134.N02`), `.gesten` avec un geste nommé
+`geste-wochenplan_oeffnen` (l'action préparée de `P02`), `.rueckmeldung`,
+`.eingabe`, `.mikro`, `.fragen`.
+
+**Pourquoi je m'arrête à l'inventaire** : mesurer `P01` demanderait de
+**poser une question** à l'Assistent. Une question laisse un fil de
+conversation (`assistent.faden`, `assistent.verlauf`) : c'est une écriture
+dans l'app, et `P03` irait jusqu'à accepter ou rejeter un `Auftrag`, donc
+jusqu'à une modification de source. Ce lot ne joue pas d'écriture ; je ne
+déguise pas l'inventaire des ancres en preuve de comportement.
+
+Verdict : `BLOCKED_AMONT`, mécanisme inventorié.
+
+### S135 — « La direction et le Teamleiter traitent les décisions » · mode ALLOW · **PASS_PARTIEL**
+
+**`S135.N01` — « Entscheidungen n'est pas identique pour tous les profils » :
+observé VRAI, et de façon nette à trois niveaux.**
+
+| Profil | Entrée `Entscheidungen` | Ce qu'il obtient |
+|---|---|---|
+| `p-rolle-chefin` (direction) | présente | `/entscheidungen` **avec des dossiers** (ancre `entscheidungen.dossier`) |
+| `p-rolle-qm` | présente | `/entscheidungen` **sans aucun dossier** (seul `mobbar-entscheidungen`) |
+| `p-rolle-statistiker` | **absente** | aucun accès à l'écran |
+
+Trois profils, trois situations différentes sur le même écran : l'écran n'est
+donc pas le même pour tous. Assertion fermée sur preuve.
+
+Ce qui bloque le reste : `P01` (proposition et décision ont leurs auteurs et
+habilitations distincts), `P02` (l'application de la mesure se prouve dans
+l'objet métier modifié) et `P03` (la reprise autorisée conserve le motif)
+demandent de **proposer, décider, appliquer puis reprendre** : écritures non
+jouées.
+
+Verdict : `PASS_PARTIEL` — `N01` fermée, le reste `BLOCKED_AMONT`.
+
+Preuves du chapitre : `evidence/CH27/chap27.json`,
+`evidence/CH27/chap27-nicht-gemessen.json` (la vérification élément par
+élément), `lage-p-rolle-*.png`, `entscheidungen-p-rolle-chefin.png`,
+`entscheidungen-p-rolle-qm.png`, `assistent-p-rolle-*.png`.
+
+**Chapitre 27 — 2 PASS_PARTIEL (S132, S135), 2 BLOCKED_AMONT (S133, S134),
+0 FAILED. Une lecture hâtive corrigée en cours de route : « nicht gemessen »
+n'est pas l'état des dimensions de la Lage.**
