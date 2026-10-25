@@ -4,7 +4,7 @@
   "maj_le": "2026-10-25",
   "branche": "lot-mesures-qm-train3 (depuis pose-train17)",
   "environment": "https://josan-app-staging.josan-cockpit.workers.dev",
-  "build_servi_lu_a_l_ecran": "index-C6paDQ0l",
+  "build_servi_lu_a_l_ecran": "index-C6paDQ0l (morceau des §3-6 ; voir builds_de_la_campagne — DEUX morceaux en arriere au 25.10)",
   "compte": "p-rolle-qm@josan-test.invalid",
   "innocuite": {
     "garde": "scripts/v10/lauf4/ecran/netz.mjs (lecture ouverte) : toute écriture vers la base arrêtée",
@@ -353,5 +353,82 @@
         "evidence/LOT-QM-TRAIN3/RELEVE-PATIENCE.json"
       ]
     }
+  },
+  "builds_de_la_campagne": {
+    "avertissement": "Les mesures faites sur des morceaux differents NE SE COMBINENT PAS. Chaque bloc releve le morceau a son debut ET a sa fin ; un bloc dont les releves different est mixte et se rejoue.",
+    "index-C6paDQ0l": {
+      "blocs": "1-3",
+      "porte": "porte, interdits, ecrans du train 3, A14, registres (§3-6 du RENDU)",
+      "encore_servi": false
+    },
+    "index-BpVJWF4F": {
+      "blocs": "3bis (passe patiente), 4-9",
+      "porte": "patience /verlauf et /ln, temoin « grund » AVANT la pose, couverture du domaine lohn",
+      "encore_servi": false
+    },
+    "index-D4ndsxHK": {
+      "blocs": "10-14",
+      "porte": "temoin « grund » APRES la pose, convergence, filtre de semaine",
+      "encore_servi": true,
+      "note": "apparu entre le bloc 9 et le bloc 10 — tres probablement la pose du train 24, non verifie comme tel"
+    }
+  },
+  "temoin_train24_colonne_grund": {
+    "objet": "Le train 24 fait remplir la colonne `grund` par une correction AZK ou un Sonderfall journalise : ligne 💬 au Verlauf (VerlaufView.jsx:574), colonne « Grund » au CSV (csv.js:37-38).",
+    "perimetre": "domaine `lohn` du Verlauf ; les quatre ecrivains vises journalisent tous sous ce domaine (azk.js:115, azk.js:146, sonderfall.js:86, sonderfall.js:124).",
+    "piege": "`azk_korrektur` (NachweisTab.jsx:168) remplissait DEJA la colonne avant la pose. Un 💬 trouve dans le domaine lohn ne prouve donc RIEN : la bascule ne se constate que sur les quatre autres codes, nommement.",
+    "avant_la_pose": {
+      "build": "index-BpVJWF4F",
+      "bloc": 9,
+      "couverture": "entiere — 169 = 35 (2026-09) + 134 (2026-10), aucune fenetre au plafond, aucune instable",
+      "azk_korrektur": {
+        "lignes": 2,
+        "avec_grund": 2
+      },
+      "azk_korrektur_gesetzt": "ABSENT",
+      "azk_korrektur_zurueckgenommen": "ABSENT",
+      "lohn_sonderfall_gesetzt": "ABSENT",
+      "lohn_sonderfall_aufgehoben": "ABSENT"
+    },
+    "apres_la_pose": {
+      "build": "index-D4ndsxHK",
+      "bloc": 12,
+      "couverture": "entiere — 169 = 35 + 134, toutes fenetres convergees",
+      "azk_korrektur": {
+        "lignes": 2,
+        "avec_grund": 2
+      },
+      "azk_korrektur_gesetzt": "ABSENT",
+      "azk_korrektur_zurueckgenommen": "ABSENT",
+      "lohn_sonderfall_gesetzt": "ABSENT",
+      "lohn_sonderfall_aufgehoben": "ABSENT",
+      "reserve": "2026-10 est un mois OUVERT : l'absence vaut a l'instant de la lecture, pas pour le mois entier."
+    },
+    "statut": "NOT_RUN — la bascule n'est pas observable : aucune entree des quatre codes n'existe, ni avant ni apres. Il faut qu'un geste de la ligne Lohn en journalise une ; ce lot n'a pas le droit d'ecrire."
+  },
+  "methode_des_blocs": {
+    "garde_de_bloc": "scripts/sim5/qm-bloc-garde.mjs — quatre releves du morceau (bord/ecran x debut/fin) ; un bloc mixte ou incomplet ne se rend pas.",
+    "convergence": "Le compteur .vlf-zahl se pose PAR PALIERS (part vive, puis archive) : 105→134, 77→79. On relit toutes les 2 s jusqu'a cinq lectures identiques ; une lecture faite avant donne la seule part vive.",
+    "fenetres_fermees": "On ne compare que des periodes CLOSES. Une periode ouverte est un flux, pas une quantite, et deux flux mesures a deux instants ne se soustraient pas.",
+    "preuve_de_couverture": "Un instrument n'a le droit d'ecrire « absent » que si la somme de ses fenetres retombe sur le total annonce, qu'aucune ne touche le plafond d'affichage (150, VerlaufView.jsx:253) et qu'aucune n'est instable.",
+    "source_vide": "Un filtre sur un ensemble vide ne rend jamais un fait : l'instrument doit refuser de conclure quand sa source est vide."
+  },
+  "candidats_retires": [
+    {
+      "id": "ABW-CANDIDAT-QM-VERLAUF-WOCHENFILTER-01",
+      "pose_au_bloc": 10,
+      "retire_au_bloc": 13,
+      "retire_sur_preuve_au_bloc": 14,
+      "ce_qu_il_disait": "Le filtre par semaine du Verlauf perdrait des entrees que le filtre par mois trouve (W42/W43/W44 a zero contre 134 pour octobre).",
+      "pourquoi_il_tombe": "Fait dementi : 2026-W43 annonce 27 au bloc 13 la ou le bloc 12 lisait 0 — c'est la semaine COURANTE d'un journal qui grossit de plus de mille entrees a l'heure. Et la methode etait viciee : comparer des fenetres OUVERTES mesurees a des instants differents.",
+      "preuve_du_retrait": "Bloc 14, sur septembre (mois CLOS), une semaine contre les sept jours qu'elle contient : W38 0 = 0, W39 26 = 4 + 22. Le decoupage par semaine ne perd rien.",
+      "consigne": "NE PAS ROUTER."
+    }
+  ],
+  "rgpd_a_trancher": {
+    "fichier": "evidence/LOT-QM-TRAIN3/patience-verlauf.png",
+    "mesure": "/verlauf affiche 8 porteurs de nom distincts, dont 8 HORS des cinq du jeu (bloc 4, comptes seuls, aucun nom recopie).",
+    "regle": "CONSIGNES-SIM5 §7 : aucune capture ne doit montrer une personne autre que les cinq salaries du jeu.",
+    "etat": "Fichier DEJA POUSSE. Rien n'a ete fait : je ne reecris pas un historique pousse. A trancher par la coordination — capture recadree sur l'en-tete, ou suppression renvoyant au releve JSON qui porte la meme preuve sans nom."
   }
 }
