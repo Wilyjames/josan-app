@@ -447,3 +447,176 @@ demandent maintenant.**
 `dokumentAblage.nachfuehren` IDEMPOTENCE (son anomalie de structure est déjà relevée en D1 ⑤ ;
 son écart propre n'est pas reproduit). Les deux `korrekturAnfordern` sont instruites et **en
 attente d'une décision de produit** sur la frontière de droit.
+
+## D1 ⑦ — `dokumentAblage.nachfuehren` IDEMPOTENCE : un dossier nommé seulement en prose ne retrouve pas sa chaîne
+
+**Banc** : `src/__tests__/lauf4/gs0-d1-un-dossier-nomme-seulement-en-prose-ne-retrouve-pas-sa-chaine.test.js` — 4/4.
+**Preuve** : `BEWEIS-BANC-2026-12-11.jsonl:86`, geste 52 du drehbuch `2026-12-11.woche3.json`
+(`2026-12-11|einsatzleiter|kontrollbogen-vorbereiten|B03#woche3`).
+
+**Le rouge est vrai, et il n'est pas celui de la porte.** `nachfuehren` cherche la chaîne du dossier
+par deux clefs et deux seulement (`ablage.js:521`) :
+
+```js
+.filter((d) => d.vorlage === vorlage && ((nummer && d.akte === nummer) || kaesten.has(d.baustelle)) && …)
+```
+
+Le geste du jour ne nomme ni `akte` ni `baustelle` : `letzte` est toujours `null`, chaque appel repart
+à la branche « aucune chaîne » et frappe `"dok-" + uid()`. **Mesuré** : deux appels, deux dossiers,
+deux versions 1. Le résultat du geste principal le disait déjà — `art: "angelegt"`, `akte: null`,
+`baustelle: null`, `vorgaenger: null`.
+
+**Et la porte EST idempotente — mesuré aussi.** Le même geste, la clef ajoutée, rend `angelegt` puis
+**`unveraendert`**, un seul document au magasin. Par l'AKTE comme par le Kasten : la doctrine de la
+porte prévoit les deux (« un brouillon posé avant que le dossier n'ait son numéro porte la clé du
+Kasten »). Il n'y a rien à réparer au produit : la clef manque à l'**appel**.
+
+**Pourquoi elle manque.** La recette est un clic d'écran (`rezept.schritte: [{ klick:
+"kontrolle.vorbereiten" }]`, `quelle: "KontrolleVorbereiten.jsx:451"`) et son `eingabe` est ce que
+l'écran AFFICHE : le numéro du dossier n'est que dans la prose de `ansicht: "Akte B03 › Kontrolle
+vorbereiten"`. Il ne peut pas en sortir : `aufrufer.mjs` n'a **aucun** adaptateur pour cette porte
+(zéro occurrence de `nachfuehren`), l'appel tombe au repli `modus: "objet"` — ce que la preuve
+enregistre — et `beschreibungenAufloesen` ne mord que sur une phrase entre chevrons
+(`BESCHREIBUNG`, `aufrufer.mjs:2797`).
+
+**Le geste frère, miroir exact.** `2026-12-11|lnb|lnw-nachfuehren|B03-dezember#woche3` (BEWEIS:8)
+joue la MÊME porte le MÊME jour avec `akte: "A9001003"` et `baustelle: "VT2609-B03 Karlsruhe"` —
+et **sans `vorlage`**. La porte refuse `kein_feldname`, ses trois contrôles tombent en
+NICHT_SPIELBAR. Aucune des deux recettes ne compose l'appel de la porte : chacune décrit son écran,
+et il leur manque chaque fois l'autre moitié.
+
+**La production, elle, nomme toujours la chaîne.** L'écran ne touche pas la porte, il rend son
+brouillon à l'hôte (`onVorbereiten`) et l'hôte nomme la clef : `PhaseCSchirme.jsx:538` passe
+`akte: entwurf.akte || kontrollAkte.nummer` **et** `baustellen: kontrollKaesten`. Les **huit**
+appelants de cette porte le font, sans exception. Le même hôte pose en plus un verrou en vol que le
+banc ne peut pas voir (`kontrollLaeuft`, remis à `false` au `finally`, :554) : un second clic ne fait
+rien du tout.
+
+**Propriétaire du remède : K2/K4, la recette** — que le geste nomme `akte` (ou le Kasten) comme
+l'hôte le fait, ou qu'un adaptateur `"dokumentAblage.nachfuehren"` tire le numéro de `ansicht`.
+**Aucune ligne de produit ne change**, et surtout pas la recherche de chaîne : elle est la clause 235
+elle-même (« une Baustelle a UNE Checkliste »).
+
+**Un second constat, d'un autre ordre, qui appartient au balayage.** La maison écrit cette porte
+**hors du champ du gate sweep**, et elle écrit pourquoi (`ablage.js:637` et `:1652`) : « le balayage
+n'énumère que les objets `…Repository`, et `dokumentAblage` n'en est pas un. » Le joueur l'a pourtant
+jouée. Ou le commentaire est périmé (le balayage a grandi), ou l'énumération est allée plus loin que
+son périmètre écrit — **je ne tranche pas, c'est K4/la coordination**. La question vaut pour TOUTES
+les cases de cet objet, les deux `korrekturAnfordern` comprises.
+
+**Ce que ce banc ne dit pas** : si un écran peut appeler la porte sans AUCUNE des deux clefs. Les
+huit appelants passent `akte` ET `baustellen` ; un `akte` nul avec une liste de Kästen vide
+doublerait en production, mais je ne l'ai pas rencontré et je ne le fabrique pas.
+
+**État D1 : 10 des 10 cellules ont un verdict. D1 TERMINÉ.**
+Deux d'entre elles — les deux `dokumentAblage.korrekturAnfordern` — restent **en attente d'une
+décision de produit** sur la frontière de droit, et toutes les cases de cet objet attendent en plus
+l'arbitrage de périmètre ci-dessus. Prochaine étape : **D2 (10 cellules)**.
+
+## D2 ① — quatre gestes d'argent qui exigent un motif et ne l'écrivent pas dans la colonne du motif · **DÉFAUT D'APP CORRIGÉ**
+
+**Banc** : `src/__tests__/lauf4/gs0-d2-un-motif-obligatoire-qui-nentre-pas-dans-la-colonne-du-motif.test.js` — 4/4
+(**4/4 ROUGES sur la base**, chacun exactement sur la colonne vide).
+**Produit** : `src/modules/lohn/azk.js`, `src/modules/lohn/sonderfall.js` — **4 champs ajoutés**.
+
+**Quatre cellules, un seul défaut** (AUDIT, `BEWEIS-BANC-2026-11-26.jsonl`) :
+
+| ligne | porte | motif du contrôle |
+|---|---|---|
+| :427 | `azkKorrekturRepository.korrigieren` | « le motif « … Übernahme Altkonto … » n'est pas au journal » |
+| :716 | `azkKorrekturRepository.zuruecknehmen` | « le motif « … Doppelt erfasst » n'est pas au journal » |
+| :453 | `sonderfallRepository.setzen` | « le motif « … Kurzeinsatz vereinbart … » n'est pas au journal » |
+| :740 | `sonderfallRepository.aufheben` | « le motif « … Sonderfall irrtümlich gesetzt » n'est pas au journal » |
+
+Chaque fois la mesure montre l'entrée **bien écrite**, au bon domaine, au bon nom — et `grund: null`.
+
+**Les quatre portes exigent le motif** et le disent en propres mots : « Le grund est OBLIGATOIRE »
+(`azk.js:79`), « grund OBLIGATOIRE dans les DEUX sens » (`azk.js:24`), « c'est un geste d'ARGENT, donc
+il est MOTIVÉ » (`sonderfall.js:7`). Pour `aufheben`, la revue du train 2 (22.10, G1) avait déjà
+corrigé l'inverse : « la docstring promettait le motif, la porte ne l'exigeait pas ». Le banc le joue :
+sans motif, les quatre refusent.
+
+**Et elles rangeaient le motif ailleurs que dans sa colonne.** Dans `details.grund` et dans `nachher`
+— la colonne `grund` de l'entrée restait vide. Or elle existe (`logEreignis`, `verlauf.js:311` en
+paramètre, `...(grund ? { grund } : {})` dans l'entrée) et la maison la remplit : **mesuré au 25.10,
+178 des 430 appels** de `logEreignis` la nomment au premier niveau. L'écran lui garde une place qui
+restait blanche : la ligne dédiée `💬 {e.grund}` (`VerlaufView.jsx:574`) et la colonne « Grund » de
+l'export CSV (`csv.js:38`, remplie par `e.grund` à `VerlaufView.jsx:396`) — pour les quatre gestes où
+le motif est précisément obligatoire.
+
+**Ce que ce banc NE dit pas, et que j'ai mesuré avant d'écrire** : le motif n'était pas **perdu**.
+`verlaufSuchen` (`konsequenzen.js:187`) cherche le texte dans `nachher`, `vorher` et
+`JSON.stringify(details)` — on retrouvait l'écriture en tapant son motif, et la clause ④ le joue dans
+les deux mondes. Le défaut n'est donc pas une trace absente : c'est le motif rangé **ailleurs** que
+là où la maison, l'écran et l'export le cherchent.
+
+**Le correctif** : quatre champs, un par appel à `logEreignis` — `grund: eintrag.grund`,
+`grund: marke.grund`, `grund: eintrag.grund`, `grund: clean(grund) || null`. Ni `nachher`, ni
+`details`, ni une seule garde ne bougent. **Aucune clause n'est éteinte** : la colonne que la maison
+s'est donnée est enfin remplie par les gestes qui l'exigent le plus.
+
+**Non-régression** : `src/modules/lohn/__tests__` entier — **1895 tests, 173 fichiers, tous verts** ;
+plus les 16 fichiers du Verlauf (212 tests).
+
+**Et c'est, pour la première fois du lot, un correctif qui devrait VERDIR ses cellules** : le contrôle
+lit `e.grund` du journal du geste rejoué, et le geste porte bien son `grund` dans son entrée. Je ne
+le joue pas moi-même — le train le dira.
+
+**État D2 : 4 des 10 cellules ont un verdict.**
+
+## D2 ② — les deux portes du verrou, jugées comme si elles écrivaient dedans (CLOSED MONTH)
+
+**Banc** : `src/__tests__/lauf4/gs0-d2-les-deux-portes-du-verrou-jugees-comme-si-elles-ecrivaient-dedans.test.js` — 4/4.
+**Preuves** : `BEWEIS-BANC-2026-12-03.jsonl:413` (`bueroRepository.monatOeffnen`) et
+`BEWEIS-BANC-2026-12-04.jsonl:450` (`zeitbefundRepository.abrechnungNachtragen`) — le même motif au mot
+près : `erwartet: refus / erhalten: ok`, « 2026-12 clos, l'écriture datée de 2026-12 passe »,
+`mesure: { monat: "2026-12", … }`.
+
+**CLOSED MONTH pose la bonne question — pour une autre sorte de porte.** Sa doctrine, dans ses propres
+mots (`kontrollen.mjs:423`) : « après la clôture de novembre, une écriture datée de novembre est
+refusée ». Ces deux portes ne sont pas de celles qui écrivent DANS le mois. **Joué, dans les deux
+sens** :
+
+| porte | mois OUVERT | mois CLOS |
+|---|---|---|
+| `bueroRepository.monatOeffnen` | refus « Büro-Monat 2026-11 ist nicht geschlossen. » | elle écrit (`status: "offen"`) |
+| `zeitbefundRepository.abrechnungNachtragen` | refus `NACHTRAG_MONAT_OFFEN` | elle écrit (`art: "abrechnung"`, 360 min) |
+
+L'une est la **clef** du verrou, l'autre **n'existe que derrière lui** (décision 40). Écrire après la
+clôture n'est pas leur défaut : c'est leur raison d'être. Le verdict juste est NICHT_SPIELBAR avec le
+code que le contrôle sait déjà lire — `if (["M0", "M3"].includes(s.code))`, « la porte est le verrou,
+ou le verrou appartient à la porte qui l'appelle » (`pruefer.mjs:404`).
+
+**Et le mois jugé n'est même pas celui du geste.** `monatDes` (`pruefer.mjs:300`) ne lit qu'un champ :
+
+```js
+const monatDes = (k) => String((k.geste.eingabe && k.geste.eingabe.datum) || k.tag).slice(0, 7);
+```
+
+Les deux gestes nomment leur mois autrement — `eingabe.monat: "2026-11"` pour le Büro,
+`eingabe.tag: "2026-11-26"` pour le Nachtrag — et aucun ne s'appelle `datum`. Le repli prend donc
+`k.tag`, **le jour du jeu** : d'où `2026-12` dans les deux mesures. Rien ne le rattrape en amont :
+`kontrollParameter` n'a que **deux** branches, RÜCKWEG (`:1256`) et LIVE RIGHT REMOVED (`:1269`) —
+aucune pour CLOSED MONTH, donc `k.param("CLOSED MONTH").monat` est toujours vide.
+
+**Les fiches l'avaient écrit, et le contrôle ne les lit pas.** Chacune porte un essai CLOSED MONTH
+nommé (`f.monat`) :
+- `monatOeffnen` — essai sur novembre, `motif: "Büro-Monat {monat} ist nicht geschlossen."`, et le
+  `hinweis` « l'essai se joue **entre le 26.11 et le 02.12**, novembre n'étant pas encore clos ». Le
+  geste a été joué le **03.12**, le lendemain de la clôture : la fenêtre est dépassée d'un jour, et
+  `kontrollen.mjs:1155` l'explique — le jour de l'essai est forcé à `TAGE.monatZu`, pas pris de la fiche.
+- `abrechnungNachtragen` — `motif: null`, et le `zweifel` dit pourquoi : « cette porte n'existe QUE
+  pour un mois déjà clos … c'est son usage normal, donc **aucun refus « motif » à montrer ici** ». La
+  fiche déclare qu'il n'y a rien à refuser ; le contrôle exige quand même un refus.
+
+**Propriétaire du remède** : **M4/K12** pour le mois (que `monatDes` lise aussi `eingabe.monat` et
+`eingabe.tag`, ou qu'une branche `kontrollParameter` nomme le mois comme pour les deux autres
+contrôles) et **K2/K4** pour le code (ces deux portes appartiennent au verrou : M0/M3).
+**Aucune ligne de produit ne change**, et surtout pas ces deux gardes.
+
+**Ce que ce banc ne dit pas** : combien d'autres cellules CLOSED MONTH sont jugées sur le mois du jour
+de jeu. Je n'en joue que deux. Mais la cause se compte sans rejouer — toute fiche dont l'entrée nomme
+son mois autrement que `datum` est exposée, et `abschlussRepository.oeffnen` (fiche l.1624,
+`eingabe.monat: "2026-10"`, `tag: "2026-11-26"`) en est une.
+
+**État D2 : 6 des 10 cellules ont un verdict.**
