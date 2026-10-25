@@ -1,0 +1,179 @@
+{
+  "chapitre": 8,
+  "sous_parties": ["S037", "S038", "S039", "S040", "S041"],
+  "source": "T15, 25.10.2026 — scripts _chap8-s037-s039-s041.mjs (relu et corrigé, deux captures plein-écran retirées avant tout commit — voir note privacy), t15-contre-epreuve-chap8.mjs, t15-chap8-s038.mjs (corrigé après diagnostic t15-diag-s038.mjs), comptes p-rolle-verwaltung/p-rolle-chefin/p-sim5-m04/p-sim5-m05.",
+  "build_servi": "index-C6paDQ0l.js",
+  "incident_privacy_corrige": "Deux captures plein-écran de _chap8-s037-s039-s041.mjs (/antr avant/après reload) montraient le roster RÉEL complet (CONSIGNES-SIM5.md §7). Détruites avant tout commit (jamais ajoutées à l'arbre git, vérifié via git status/git log), script source patché pour ne plus capturer que la ligne ou le bloc concerné. Deux captures analogues dans mon propre t15-contre-epreuve-chap8.mjs ont été corrigées de la même façon avant leur première exécution.",
+  "candidat_defaut_non_arbitre": {
+    "titre": "S037.P03 — le dépôt de la Vorlage officielle (Urlaubskonto, Verwaltung) ne persiste jamais, sans aucune erreur visible.",
+    "constat": "Un petit fichier d'exercice déposé via l'input file du bloc Vorlage (dossier d'Alice Muster) : aucun toast (succès ou erreur) après 3 s, aucun lien « 📎 vorlage-exercice » n'apparaît. Contre-épreuve avec attente LONGUE et interrogée (jusqu'à 60 s, deux passages de 2 s) : toujours rien — ni toast, ni lien, ni après rechargement de l'écran.",
+    "hypothese": "Non tranchée. L'écran porte deux `input[type=\"file\"]` (nb_inputs_file_sur_ecran:2) — le dépôt peut cibler un input qui n'écrit nulle part de visible, ou l'écriture peut rejoindre /rest/v1/app_state (le même document unique déjà vu lent/concurrentiel au chapitre 5) sans jamais aboutir. Aucune des deux pistes n'a été départagée par un geste supplémentaire dans cette passe.",
+    "arbitrage_necessaire": "Constaté deux fois (dépôt initial + contre-épreuve à 60 s), toujours sur le même compte/mécanisme. Pas un défaut d'instrument (attente large, geste humain plausible). La décision — corriger ou documenter comme limite connue — appartient à Wilfrid/à la coordination, pas à cette mesure.",
+    "preuves": [
+      "evidence/chap8-s037-s039-s041/vorlage-exercice.pdf",
+      "evidence/chap3-journal/chap8-s037-s039-s041-2026-10-25T08-06-27-500Z.json (vorlage_toast:null, vorlage_visible_apres:false)",
+      "evidence/S037-contre-epreuve/vorlage-exercice-2.pdf + apres-attente.png (bloc Vorlage seul, jamais la page)",
+      "evidence/chap8-contre-epreuve-journal/RESULTAT-2026-10-25T08-10-33-906Z.json (resultat_apres_longue_attente.ok:false, lien_present_apres_reload:false)"
+    ]
+  },
+  "constat_methode_s039_s040_s041": {
+    "titre": "La chaîne S039→S040→S041 (chefin → /antr) n'a pas pu être rejouée proprement pour Benoit Muster (M02) : ambiguïté de sélecteur sur une page partagée par plusieurs sessions.",
+    "constat": "`trouverLigne()` (dans les deux scripts, le mien et celui réemployé) prend `.first()` sur toutes les lignes « Benoit Muster · urlaub » de /antr. Le clic Genehmigen du passage initial n'a eu aucun effet visible (statut resté « in Prüfung », aucun toast, 4 s d'attente). La contre-épreuve à 60 s a bien vu un toast « Antrag genehmigt » — mais sur une AUTRE ligne, pré-existante, datée du 24.10 (« S1B remesure 24.10 »), pas sur la ligne fraîche de ce jour (25.10, 2026-11-25, S041). La ligne destinée à cette mesure est donc restée « in Prüfung » tout du long ; aucune décision n'a été prise sur elle, et le storno (S041) n'a donc rien à reprendre.",
+    "verdict": "Défaut de méthode de mesure (ambiguïté de sélecteur sur un board multi-sessions), pas un défaut constaté de l'app : le clic a bien produit un effet réel (« Antrag genehmigt »), simplement pas sur l'objet visé. Non rejoué proprement dans cette passe faute de temps/budget ; à reprendre avec un sélecteur qui désambiguïse par date exacte.",
+    "preuves": [
+      "evidence/chap3-journal/chap8-s037-s039-s041-2026-10-25T08-06-27-500Z.json (decisions_chefin.benoit_toast_genehmigen:null)",
+      "evidence/chap8-contre-epreuve-journal/RESULTAT-2026-10-25T08-10-33-906Z.json (benoit.resultat_apres_longue_attente — toast sur la ligne du 24.10, pas celle du 25.10)"
+    ]
+  },
+  "instances": [
+    {
+      "id": "S037-M01",
+      "statut": "PASS_PARTIEL",
+      "note": "Alice Muster. P01 confirmé : le dossier distingue Anspruch/Genommen/Übertrag/Rest. P02 confirmé : bearbeiten→Speichern (mêmes valeurs, round-trip de persistance, aucune figure réelle modifiée) relu identique après rechargement. P03 ÉCART CONFIRMÉ : voir candidat_defaut_non_arbitre, Vorlage jamais retrouvée. P04 BLANC NOMMÉ : aucun palier annuel traversé par la fenêtre de jeu (KW45 2026), changement d'année interdit à simuler par horloge truquée (consignes §6).",
+      "preuve": "evidence/chap3-journal/chap8-s037-s039-s041-2026-10-25T08-06-27-500Z.json",
+      "assertions": {
+        "S037.P01": { "actual": true },
+        "S037.P02": { "actual": true },
+        "S037.P03": { "actual": false, "raison": "voir candidat_defaut_non_arbitre" },
+        "S037.P04": { "actual": null, "raison": "BLANC — aucun palier annuel dans la fenêtre jouée" },
+        "S037.N01": { "actual": null, "raison": "non vérifié par un geste direct dans cette passe" },
+        "S037.N02": { "actual": true, "note": "respecté procéduralement : aucune horloge de poste modifiée" }
+      }
+    },
+    {
+      "id": "S037-M02",
+      "statut": "PASS_PARTIEL",
+      "note": "Benoit Muster. P01 confirmé (dossier lu, distinction Anspruch/Genommen/Übertrag/Rest visible). P02/P03 non rejoués pour ce sujet précis (mécanisme testé seulement sur M01/Alice dans cette passe) — l'écart confirmé sur M01 (P03) est un candidat plausible mais non vérifié indépendamment pour Benoit. P04 BLANC (idem M01).",
+      "preuve": "evidence/chap3-journal/chap8-s037-s039-s041-2026-10-25T08-06-27-500Z.json",
+      "assertions": {
+        "S037.P01": { "actual": true },
+        "S037.P02": { "actual": null, "raison": "non rejoué pour ce sujet, testé seulement sur Alice (M01)" },
+        "S037.P03": { "actual": null, "raison": "non rejoué pour ce sujet ; écart confirmé sur M01, non généralisé sans preuve propre" },
+        "S037.P04": { "actual": null, "raison": "BLANC — aucun palier annuel dans la fenêtre jouée" },
+        "S037.N01": { "actual": null, "raison": "non vérifié par un geste direct" },
+        "S037.N02": { "actual": true, "note": "respecté procéduralement" }
+      }
+    },
+    {
+      "id": "S037-M03",
+      "statut": "PASS_PARTIEL",
+      "note": "Cem Muster. Même constat que M02 : P01 confirmé, P02/P03 non rejoués pour ce sujet, P04 BLANC.",
+      "preuve": "evidence/chap3-journal/chap8-s037-s039-s041-2026-10-25T08-06-27-500Z.json",
+      "assertions": {
+        "S037.P01": { "actual": true },
+        "S037.P02": { "actual": null, "raison": "non rejoué pour ce sujet, testé seulement sur Alice (M01)" },
+        "S037.P03": { "actual": null, "raison": "non rejoué pour ce sujet ; écart confirmé sur M01, non généralisé sans preuve propre" },
+        "S037.P04": { "actual": null, "raison": "BLANC — aucun palier annuel dans la fenêtre jouée" },
+        "S037.N01": { "actual": null, "raison": "non vérifié par un geste direct" },
+        "S037.N02": { "actual": true, "note": "respecté procéduralement" }
+      }
+    },
+    {
+      "id": "S037-M04",
+      "statut": "PASS_PARTIEL",
+      "note": "Daria Muster. Même constat que M02/M03 : P01 confirmé, P02/P03 non rejoués pour ce sujet, P04 BLANC.",
+      "preuve": "evidence/chap3-journal/chap8-s037-s039-s041-2026-10-25T08-06-27-500Z.json",
+      "assertions": {
+        "S037.P01": { "actual": true },
+        "S037.P02": { "actual": null, "raison": "non rejoué pour ce sujet, testé seulement sur Alice (M01)" },
+        "S037.P03": { "actual": null, "raison": "non rejoué pour ce sujet ; écart confirmé sur M01, non généralisé sans preuve propre" },
+        "S037.P04": { "actual": null, "raison": "BLANC — aucun palier annuel dans la fenêtre jouée" },
+        "S037.N01": { "actual": null, "raison": "non vérifié par un geste direct" },
+        "S037.N02": { "actual": true, "note": "respecté procéduralement" }
+      }
+    },
+    {
+      "id": "S037-M05",
+      "statut": "PASS_PARTIEL",
+      "note": "Elena Beispiel. Même constat que M02-M04 : P01 confirmé, P02/P03 non rejoués pour ce sujet, P04 BLANC.",
+      "preuve": "evidence/chap3-journal/chap8-s037-s039-s041-2026-10-25T08-06-27-500Z.json",
+      "assertions": {
+        "S037.P01": { "actual": true },
+        "S037.P02": { "actual": null, "raison": "non rejoué pour ce sujet, testé seulement sur Alice (M01)" },
+        "S037.P03": { "actual": null, "raison": "non rejoué pour ce sujet ; écart confirmé sur M01, non généralisé sans preuve propre" },
+        "S037.P04": { "actual": null, "raison": "BLANC — aucun palier annuel dans la fenêtre jouée" },
+        "S037.N01": { "actual": null, "raison": "non vérifié par un geste direct" },
+        "S037.N02": { "actual": true, "note": "respecté procéduralement" }
+      }
+    },
+    { "id": "S038-M01", "statut": "NOT_RUN", "note": "Aucune demande propre à cette session déposée pour ce sujet dans cette passe (budget concentré sur M04/M05 ; les trois autres instances restent côté dossier Verwaltung au chapitre 37, pas en auto-service). Une entrée « S038 auto-service (S1B remesure 24.10) » existe déjà pour d'autres sujets mais vient d'une session antérieure — pas une preuve datée de cette mesure.", "preuve": null },
+    { "id": "S038-M02", "statut": "NOT_RUN", "note": "idem M01.", "preuve": null },
+    { "id": "S038-M03", "statut": "NOT_RUN", "note": "idem M01.", "preuve": null },
+    {
+      "id": "S038-M04",
+      "statut": "PASS_PARTIEL",
+      "note": "Daria Muster, /ma/antr. Formulaire Urlaub rempli (Von=Bis=2026-11-26, observation datée), « Senden » cliqué, modale fermée, statut « eingereicht » relu dans la liste propre du salarié (texte scopé, pas de capture — l'écran n'étant pas vérifié hors-périmètre après l'incident privacy du jour). Bouton formulaire imprimable présent et proposé (P02 satisfait par cette voie, « selon disponibilité ») ; bouton Vorlage officielle absent sur CET écran self-service (distinct du bloc Vorlage Verwaltung du S037). N01/N02 (Art non-Urlaub, non-déduction identique) non rejoués : seule l'Art « Urlaub » a été testée pour ce sujet.",
+      "preuve": "evidence/S038-M04/formulaire-rempli.png, evidence/S038-journal/",
+      "assertions": {
+        "S038.P01": { "actual": true },
+        "S038.P02": { "actual": true, "note": "formulaire imprimable proposé ; Vorlage officielle absente sur cet écran, satisfait par « selon disponibilité »" },
+        "S038.P03": { "actual": true },
+        "S038.N01": { "actual": null, "raison": "non rejoué — seule l'Art Urlaub testée pour ce sujet" },
+        "S038.N02": { "actual": null, "raison": "non rejoué — aucune comparaison de décompte entre Art testée" }
+      }
+    },
+    {
+      "id": "S038-M05",
+      "statut": "PASS_PARTIEL",
+      "note": "Elena Beispiel, /ma/antr. Même round-trip que M04 (Von=Bis=2026-11-27) : formulaire rempli, Senden, modale fermée, « eingereicht » relu. Distinct de l'entrée S039 (refus motivé) de ce même sujet, qui est une saisie téléphonique côté Verwaltung, pas un dépôt self-service.",
+      "preuve": "evidence/S038-M05/formulaire-rempli.png, evidence/S038-journal/",
+      "assertions": {
+        "S038.P01": { "actual": true },
+        "S038.P02": { "actual": true, "note": "formulaire imprimable proposé ; Vorlage officielle absente sur cet écran" },
+        "S038.P03": { "actual": true },
+        "S038.N01": { "actual": null, "raison": "non rejoué — seule l'Art Urlaub testée pour ce sujet" },
+        "S038.N02": { "actual": null, "raison": "non rejoué — aucune comparaison de décompte entre Art testée" }
+      }
+    },
+    { "id": "S039-M01", "statut": "NOT_RUN", "note": "Aucun cas préparé pour ce sujet dans cette passe.", "preuve": null },
+    {
+      "id": "S039-M02",
+      "statut": "NOT_RUN",
+      "note": "Benoit Muster — cas « pour storno » (fixture téléphonique créée, destinée à être accordée puis annulée). Voir constat_methode_s039_s040_s041 : la décision n'a abouti sur aucune ligne vérifiée comme étant la bonne ; aucune des assertions S039 n'est donc prouvée pour ce sujet.",
+      "preuve": "evidence/chap8-contre-epreuve-journal/RESULTAT-2026-10-25T08-10-33-906Z.json"
+    },
+    {
+      "id": "S039-M03",
+      "statut": "NOT_RUN",
+      "note": "Cem Muster — tentative de chevauchement (même date qu'une ligne déjà GENEHMIGT d'une session antérieure) : bloquée AVANT création par le garde anti-doublon applicatif (toast « 10.11.26 — bereits erfasst — ein Tag zählt nie zweimal »). Ce garde fonctionne (constat positif, hors périmètre des assertions S039 du jour) mais aucune nouvelle ligne « in Prüfung » n'a donc existé pour ce sujet — rien à faire passer par Rückfrage/Chat/décision dans cette passe.",
+      "preuve": "evidence/chap3-journal/chap8-s037-s039-s041-2026-10-25T08-06-27-500Z.json"
+    },
+    {
+      "id": "S039-M04",
+      "statut": "NOT_RUN",
+      "note": "Aucun cas préparé pour ce sujet dans cette passe.",
+      "preuve": null
+    },
+    {
+      "id": "S039-M05",
+      "statut": "PASS_PARTIEL",
+      "note": "Elena Beispiel — refus motivé sur période distincte (2026-11-23→24). In Prüfung confirmé (toast « Antrag in Prüfung », statut relu) MAIS aucune question textuelle saisie dans cette passe (P02 seulement partiellement exercé — pas de Rückfrage/Chat testés, donc P01/P03/P04 non joués : pas de pièce jointe sur ce cas, pas d'échange Chat, pas de relecture d'un complément qui n'a jamais existé). Décision finale : Ablehnen avec motif saisi dans la boîte `frage()`, toast « Antrag abgelehnt », motif intégralement relu après rechargement — P05 confirmé.",
+      "preuve": "evidence/chap3-journal/chap8-s037-s039-s041-2026-10-25T08-06-27-500Z.json",
+      "assertions": {
+        "S039.P01": { "actual": null, "raison": "aucune pièce jointe sur ce cas — rien à ouvrir" },
+        "S039.P02": { "actual": null, "raison": "transition In Prüfung confirmée, mais aucune question textuelle saisie dans cette passe — assertion non pleinement rejouée" },
+        "S039.P03": { "actual": null, "raison": "non rejoué — aucune interaction Chat testée" },
+        "S039.P04": { "actual": null, "raison": "dépend de P03, non joué" },
+        "S039.P05": { "actual": true },
+        "S039.N01": { "actual": null, "raison": "non vérifié par un geste direct" },
+        "S039.N02": { "actual": null, "raison": "non vérifié par un geste direct" }
+      }
+    },
+    { "id": "S040-M01", "statut": "NOT_RUN", "note": "Aucune approbation de congé proprement confirmée pour aucun sujet dans cette passe (voir constats méthode/écart ci-dessus) — rien à relier à une Freigabe Einsatzleitung ni à un remplacement. Étape non exercée.", "preuve": null },
+    { "id": "S040-M02", "statut": "NOT_RUN", "note": "idem — le cas visé (Benoit) n'a pas abouti à une décision confirmée sur la bonne ligne.", "preuve": null },
+    { "id": "S040-M03", "statut": "NOT_RUN", "note": "idem — aucun cas Cem n'a atteint le stade décision (bloqué en amont par le garde anti-doublon).", "preuve": null },
+    { "id": "S040-M04", "statut": "NOT_RUN", "note": "Demande S038 fraîche déposée mais aucune décision (Genehmigen/Ablehnen) rejouée dans cette passe pour ce sujet.", "preuve": null },
+    { "id": "S040-M05", "statut": "NOT_RUN", "note": "Décision prise pour Elena dans cette passe est un REFUS (S039), pas un accord — S040 (le chemin de l'accord + Freigabe + remplacement) n'a donc pas été exercé pour ce sujet.", "preuve": null },
+    { "id": "S041-M01", "statut": "NOT_RUN", "note": "Dépend d'un accord confirmé (S040) qui n'a eu lieu pour aucun sujet dans cette passe.", "preuve": null },
+    {
+      "id": "S041-M02",
+      "statut": "NOT_RUN",
+      "note": "Benoit Muster — cas destiné au storno. La lecture « benoit_compte_apres_storno: genommen=0, rest=— » existe dans le journal mais a été prise AVANT toute décision confirmée sur la bonne ligne (voir constat_methode_s039_s040_s041) — elle ne prouve donc rien sur un cycle accord→storno réel et n'est pas retenue comme preuve.",
+      "preuve": null
+    },
+    { "id": "S041-M03", "statut": "NOT_RUN", "note": "Dépend de S040, non exercé pour ce sujet.", "preuve": null },
+    { "id": "S041-M04", "statut": "NOT_RUN", "note": "Dépend de S040, non exercé pour ce sujet.", "preuve": null },
+    { "id": "S041-M05", "statut": "NOT_RUN", "note": "Dépend de S040, non exercé pour ce sujet (décision du jour pour Elena est un refus, pas un accord à reprendre).", "preuve": null }
+  ],
+  "a_refaire": "S037.P02/P03/P04 sur M02-M05 (répéter le round-trip bearbeiten/Speichern et le dépôt Vorlage par sujet, pas seulement sur Alice) ; S038-M01/M02/M03 (dépôt self-service frais) ; toute la chaîne S039→S040→S041 avec un sélecteur de ligne désambiguïsé par date exacte (pas seulement nom+type) pour éviter de décider sur la ligne d'une autre session ; S039.P01/P03/P04 avec un cas portant une pièce jointe et un véritable aller-retour Chat (aucun des deux mécanismes n'a été exercé cette passe, faute d'un cas qui les requière)."
+}

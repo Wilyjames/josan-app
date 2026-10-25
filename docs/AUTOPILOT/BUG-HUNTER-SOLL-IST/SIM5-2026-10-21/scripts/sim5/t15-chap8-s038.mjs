@@ -37,11 +37,16 @@ async function uneInstance(browser, cas) {
     const modal = c.page.locator(".modal");
     await modal.waitFor({ state: "visible", timeout: 8000 });
 
-    // « Von »/« Bis » : le <label> et le DatumFeld sont des FRÈRES dans la
-    // même <div> (App.jsx, row2), pas un label qui enveloppe l'input —
-    // cibler le conteneur commun, pas un input « dans » le label.
-    await modal.locator("div", { has: modal.locator("label", { hasText: "Von" }) }).locator('input[type="date"]').fill(cas.von);
-    await modal.locator("div", { has: modal.locator("label", { hasText: "Bis" }) }).locator('input[type="date"]').fill(cas.bis);
+    // « Von »/« Bis » : le <label> et le DatumFeld sont des FRÈRES, mais le
+    // filtre div:has(label) ne matche AUCUN conteneur (confirmé par
+    // diagnostic ce jour : divs_has_label_Von_count = 0 — aucune <div> n'a
+    // les deux en descendance directe exploitable par Playwright ici).
+    // Diagnostic confirmé : exactement 2 <input type="date"> dans la modale,
+    // dans l'ordre du DOM Von puis Bis (capture d'écran du formulaire relue
+    // ce jour : VON à gauche, BIS à droite, même ligne) — on cible par rang.
+    const inputsDate = modal.locator('input[type="date"]');
+    await inputsDate.nth(0).fill(cas.von);
+    await inputsDate.nth(1).fill(cas.bis);
     await modal.locator("textarea").first().fill(cas.anmerkung);
     o.vorlage_bouton_present = await modal.locator("button", { hasText: "Offizielle Vorlage herunterladen" }).count().then((n) => n > 0);
     o.formulaire_imprimable_present = await modal.locator("button", { hasText: "Urlaubsantrag-Formular herunterladen" }).count().then((n) => n > 0);

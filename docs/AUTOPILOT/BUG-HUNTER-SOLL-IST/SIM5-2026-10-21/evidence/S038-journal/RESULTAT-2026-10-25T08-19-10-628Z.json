@@ -1,0 +1,23 @@
+{
+  "quand": "2026-10-25T08:18:55.689Z",
+  "S038": {
+    "M04": {
+      "id": "M04",
+      "build_servi": "index-C6paDQ0l.js",
+      "vorlage_bouton_present": false,
+      "formulaire_imprimable_present": true,
+      "modal_fermee_apres_envoi": true,
+      "toasts": [],
+      "eingereicht_visible": true
+    },
+    "M05": {
+      "id": "M05",
+      "build_servi": "index-C6paDQ0l.js",
+      "vorlage_bouton_present": false,
+      "formulaire_imprimable_present": true,
+      "modal_fermee_apres_envoi": true,
+      "toasts": [],
+      "eingereicht_visible": true
+    }
+  }
+}

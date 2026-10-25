@@ -140,6 +140,50 @@ Détail dans `ist/chapitre-07.json`.
 Détail dans `ist/chapitre-04-s018.json`, `ist/chapitre-04-s017.json`,
 `ist/chapitre-04-s019-s022.json`.
 
+## Chapitre 8 — bilan (25 instances, S037-S041)
+
+Incident privacy corrigé en chemin (deux captures plein-écran de `/antr`
+montrant le roster réel, dans un script réemployé d'une autre session) :
+détruites avant tout commit, jamais ajoutées à l'arbre git, scripts
+patchés — même précaution appliquée préventivement à mon propre script de
+contre-épreuve avant sa première exécution.
+
+- **S037-M01 (Alice)** : **PASS_PARTIEL**. P01 (droit/pris/report
+  distingués) et P02 (bearbeiten→Speichern, round-trip de persistance)
+  confirmés. **P03 ÉCART CONFIRMÉ** : le dépôt de la Vorlage officielle ne
+  persiste jamais — ni toast, ni lien, ni après 60 s d'attente interrogée
+  en contre-épreuve, ni après rechargement. Candidat de défaut non arbitré,
+  voir `ist/chapitre-08.json`. P04 BLANC (aucun palier annuel dans la
+  fenêtre jouée).
+- **S037-M02..M05** : **PASS_PARTIEL** — P01 confirmé pour chacun (dossier
+  lu individuellement), P02/P03/P04 non rejoués par sujet (mécanisme testé
+  seulement sur Alice dans cette passe ; l'écart P03 est un candidat
+  plausible mais non généralisé sans preuve propre).
+- **S038-M04 (Daria), S038-M05 (Elena)** : **PASS_PARTIEL** — dépôt
+  self-service Urlaub (`/ma/antr`) frais, complet : formulaire rempli,
+  Senden, modale fermée, statut « eingereicht » relu. N01/N02 non rejoués
+  (seule l'Art Urlaub testée). **S038-M01/M02/M03** : NOT_RUN (budget
+  concentré sur deux sujets ; une trace plus ancienne datée du 24.10 existe
+  pour d'autres sujets mais n'est pas une preuve de cette mesure).
+- **S039-M05 (Elena)** : **PASS_PARTIEL** — refus motivé sur période
+  distincte confirmé de bout en bout (P05), motif conservé après
+  rechargement. P01/P03/P04 non joués (pas de pièce jointe sur ce cas, pas
+  d'aller-retour Chat exercé) ; P02 seulement partiellement exercé (In
+  Prüfung confirmé, aucune question textuelle saisie). **S039-M03 (Cem)** :
+  NOT_RUN — tentative de chevauchement bloquée AVANT création par le garde
+  anti-doublon applicatif (constat positif, hors périmètre). **S039-M02
+  (Benoit)**, **M01**, **M04** : NOT_RUN.
+- **S040 (toutes instances)**, **S041 (toutes instances)** : **NOT_RUN**.
+  Aucune approbation de congé n'a abouti sur une ligne confirmée dans cette
+  passe : voir `constat_methode_s039_s040_s041` dans `ist/chapitre-08.json`
+  — l'ambiguïté du sélecteur de ligne (`.first()` sur un board multi-
+  sessions) a fait approuver une ligne d'une AUTRE session (datée du 24.10)
+  au lieu de la ligne fraîche de ce jour visée pour Benoit ; ni confirmé ni
+  réfuté pour cette ligne précise. Défaut de méthode de mesure, pas un
+  défaut constaté de l'app.
+
+Détail (par instance, par assertion) dans `ist/chapitre-08.json`.
+
 ## Avant la reprise : le mur rencontré, et la préparation documentaire (archive, pour mémoire)
 
 Suivant le message de d2 (« MUR CONNU, essaie TA connexion UNE fois ; si le
@@ -202,10 +246,19 @@ conformément à §0 de `CONSIGNES-SIM5.md` (« la preuve d'écran vient avant �
 
 ## Prochaine action exacte
 
-1. Chapitre 8 (`LISTE-ORDONNEE-PAR-CHAPITRE.md`), en continuant l'ordre
+1. Chapitre 9 (`LISTE-ORDONNEE-PAR-CHAPITRE.md`), en continuant l'ordre
    (pas de chapitre 6 dans mon périmètre : il saute de 5 à 7, classé à part).
 2. Dettes laissées en chemin, à reprendre quand utile (aucune ne bloque la
    suite du fil principal) :
+   - Chapitre 8 : S037.P02/P03/P04 à rejouer par sujet (M02-M05, pas
+     seulement Alice) ; S038-M01/M02/M03 (dépôt self-service frais) ; toute
+     la chaîne S039→S040→S041 avec un sélecteur de ligne désambiguïsé par
+     date exacte (pas seulement nom+type), pour ne plus risquer de décider
+     sur la ligne d'une autre session ; S039.P01/P03/P04 avec un cas portant
+     une pièce jointe et un vrai aller-retour Chat.
+   - Candidat de défaut chapitre 8 (dépôt Vorlage Urlaub qui ne persiste
+     jamais, voir bilan du chapitre 8) : à faire arbitrer par
+     Wilfrid/la coordination — pas à corriger de ma propre initiative.
    - Chapitre 7 (S034/S035/S036) : à rejouer dès qu'un Wochenplan KW45
      existe pour M01-M05 dans ce staging (à vérifier avant de rejouer).
    - S023.P02/N02 : rattacher une vraie Baustelle du plan à l'un des trois
