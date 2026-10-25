@@ -1292,3 +1292,110 @@ chose, et cette fois la comparaison sera licite. C'est le bloc 14.
 
 **Preuve** : `evidence/LOT-QM-TRAIN3/RELEVE-BLOC13-DATES.json` — y compris le
 verdict vide, que je laisse dans le relevé plutôt que de le nettoyer.
+
+---
+
+## ㉒ BLOC 14 — L'EXPÉRIENCE LICITE : LE FILTRE DE SEMAINE EST SAIN
+
+**Garde de bloc** — quatre relevés `index-D4ndsxHK` → homogène. Zéro geste
+raté. Toutes les fenêtres **convergées**, et cette fois sur des données
+**fermées** : septembre, que plus personne n'alimente.
+
+Plus de comparaison entre un mois et des semaines qui en débordent : on
+compare **une semaine aux sept jours qu'elle contient** — une partition
+exacte, sans reste et sans bord.
+
+| | semaine | ses sept jours | |
+|---|---|---|---|
+| **W38** (14→20.09), semaine **vide** | **0** | 0+0+0+0+0+0+0 = **0** | **CONCORDE** |
+| **W39** (21→27.09), semaine **pleine** | **26** | 0+0+0+**4**+**22**+0+0 = **26** | **CONCORDE** |
+
+*(2026-09 reste à 35, courbe plate : un mois clos est bien une quantité.)*
+
+> **Le soupçon des blocs 10 à 12 est CLOS, et il était de ma méthode.** Sur
+> des données fermées, le découpage par semaine retrouve **exactement** ce
+> que le découpage par jour contient — sur une semaine pleine comme sur une
+> semaine vide. Il n'y a pas de défaut du filtre hebdomadaire.
+> `ABW-CANDIDAT-QM-VERLAUF-WOCHENFILTER-01` reste **retiré**, et il est
+> maintenant retiré **sur preuve**, non seulement sur aveu.
+
+---
+
+## ㉓ CE QUE CES ONZE BLOCS LAISSENT
+
+### ★ Le témoin du train 24 : les deux côtés de la pose
+
+| | **AVANT** (bloc 9) | **APRÈS** (bloc 12) |
+|---|---|---|
+| morceau | `index-BpVJWF4F` | `index-D4ndsxHK` |
+| couverture du domaine `lohn` | 169 = 35 + 134, **entière** | 169 = 35 + 134, **entière** |
+| `azk_korrektur` | **2 lignes, 2 avec `💬`** | **2 lignes, 2 avec `💬`** |
+| `azk_korrektur_gesetzt` | absent | absent |
+| `azk_korrektur_zurueckgenommen` | absent | absent |
+| `lohn_sonderfall_gesetzt` | absent | absent |
+| `lohn_sonderfall_aufgehoben` | absent | absent |
+
+**Conclusion, et c'est le résultat principal du lot** : la bascule que le
+train 24 apporte **n'est pas observable aujourd'hui**, et ce n'est pas un
+échec de la pose — c'est qu'**aucune entrée des quatre codes concernés
+n'existe au journal**, ni avant ni après. Ce que la pose pouvait changer sur
+l'existant, elle ne l'a pas changé : `azk_korrektur` remplissait déjà sa
+colonne et la remplit toujours (2/2 des deux côtés).
+
+> **Pour mesurer la bascule, il faut d'abord qu'elle ait matière.** Il faut
+> qu'un geste de la **ligne Lohn** journalise une correction AZK
+> (`azk.js`) ou un Sonderfall — **écriture que le mandat de ce lot
+> interdit**. Le témoin est prêt, daté, borné des deux côtés : la mesure
+> d'après prendra deux minutes le jour où l'entrée existera.
+>
+> ⚠ **Et le piège à ne pas tendre à son successeur** : chercher un `💬` dans
+> le domaine `lohn` après la pose **ne prouvera rien**. `azk_korrektur`
+> (`NachweisTab.jsx:168`) en portait déjà un avant. La bascule ne se
+> constate que sur les **quatre autres codes**, nommément.
+
+### Les quatre outils que ce lot laisse derrière lui
+
+Ils valent plus que les chiffres, parce qu'ils sont rejouables :
+
+1. **La garde de bloc** (`qm-bloc-garde.mjs`) — quatre relevés du morceau par
+   bloc, lus gratuitement par un `GET`. Elle a fait son travail : le train 24
+   est tombé **entre** les blocs 9 et 10 et n'a rien coûté, là où le même
+   événement m'avait pris une passe entière.
+2. **Le critère de convergence** — relire jusqu'à cinq lectures identiques.
+   L'écran *et son compteur* se posent par paliers (part vive, puis archive) :
+   `105 → 134`, `77 → 79`.
+3. **La règle des fenêtres fermées** — une période encore ouverte est un flux,
+   pas une quantité, et deux flux mesurés à deux instants ne se soustraient pas.
+4. **La preuve de couverture** — un instrument n'a le droit de dire « absent »
+   que si la somme de ses fenêtres retombe sur le total annoncé, qu'aucune ne
+   touche le plafond d'affichage et qu'aucune n'est instable.
+
+### Ce que je me suis trompé, en clair
+
+Trois rétractations, et aucune ne portait sur l'app :
+
+| | ce que j'avais dit | ce qui était vrai |
+|---|---|---|
+| bloc 6 | « avant la pose, une correction AZK ne remplit pas `grund` » | **deux** écrivains AZK, et `NachweisTab` remplissait déjà |
+| blocs 6-8 | des comptes de lignes (161, 222, 151, 105) | artefacts de lecture ; le compteur de l'écran avait raison |
+| blocs 10-12 | « le filtre de semaine perd des entrées » | ma méthode comparait des fenêtres **ouvertes** mesurées à des instants différents |
+
+**Le fil commun n'est pas la négligence, c'est la vitesse** : chaque fois,
+j'avais mesuré trop tôt — l'écran, puis le compteur, puis le monde lui-même.
+« L'échéance fabrique le verdict » ne vise pas que les durées d'attente :
+**une mesure prise avant que la chose se pose fabrique un verdict, même quand
+on l'a répétée.** Deux lectures d'accord sur une valeur fausse ne font pas
+une valeur vraie.
+
+### Ce qui reste ouvert, et pour qui
+
+| | |
+|---|---|
+| **La bascule du train 24** | attend une écriture de la **ligne Lohn** (hors mandat). Témoin prêt |
+| **`patience-verlauf.png`** (§⑫) | capture pleine page d'un écran nommant **8 personnes réelles** — à trancher par la coordination, je n'ai rien fait |
+| **Les §③-⑥** | mesurés sur `C6paDQ0l`, **deux morceaux en arrière**. Re-certifier sur `D4ndsxHK` si le périmètre doit l'être — instrument rejouable |
+| **Les candidats du §⑥** | `ABW-CANDIDAT-QM-ANTR-ABWESENHEIT-ERFASSEN-01` et la question AU-Bescheinigung, inchangés |
+| **A14** | trois gestes, trois acteurs (§⑪). Inchangé |
+| **`ABW-CANDIDAT-QM-VERLAUF-WOCHENFILTER-01`** | **RETIRÉ sur preuve** (bloc 14). **Ne pas router** |
+
+**Preuve** : `evidence/LOT-QM-TRAIN3/RELEVE-BLOC14-SEPTEMBRE.json`.
