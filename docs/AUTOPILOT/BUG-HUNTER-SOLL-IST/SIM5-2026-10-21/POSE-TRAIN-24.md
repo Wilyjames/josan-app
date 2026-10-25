@@ -249,3 +249,109 @@ Tout ce qui ne demandait pas d'identifiant est **fait et vert**. Il reste :
    **Aucun compte n'a été ouvert ici.**
 
 **La production n'est pas touchée.**
+
+---
+
+## JALON 3 — POSÉ AUX DEUX MONDES, et ce qui n'est pas prouvé
+
+Fenêtre locale « UVA deployer », poste de Wilfrid. Les deux blocages du jalon 1
+sont levés ici : `wrangler whoami` nomme un compte, `.env` porte les huit
+variables dont `VITE_VAPID_PUBLIC_KEY`.
+
+### A. L'arbre, et ce que j'ai corrigé de ma propre conduite
+
+Arbre séparé `C:\Users\wilfr\josan-pose-24`, **détaché sur `5037cec25`**, le clone
+principal jamais touché (ses 56 fichiers non commités sont intacts). `.env` et
+`.env.local` copiés.
+
+**Aveu de méthode** : j'ai d'abord joué `npm install` au lieu de `npm ci`. Mesuré
+avant de corriger — `git status` vide et `git diff -- package-lock.json` vide : le
+verrou n'avait **pas** été réécrit. J'ai tout de même rejoué `npm ci` (code 0),
+donc l'arbre est celui que la consigne demande, et non celui que j'avais fait.
+
+### B. Build et la troisième variable
+
+| mesure | résultat |
+|---|---|
+| `npm run build` | **EXIT=0**, bâti en 7,75 s |
+| moteur OCR dans `dist/ocr/` | 8 fichiers — l'arbre séparé sait bâtir |
+| Service Worker étampé | build `D4ndsxHK` |
+| `grep -c kein_schluessel dist/assets/push-BSOnXwc2.js` | **0** (attendu 0) |
+| contre-mesure : chaîne base64 longue dans le même morceau | **1** |
+
+La régression push silencieuse **n'est partie dans aucun des deux mondes**.
+
+### C. Staging — posé
+
+`npm run deploy:staging` EXIT=0 · **Version ID `93c28845-81d6-4d5b-b70c-0d050847aa5f`**
+Témoin écrit : `index-D4ndsxHK.js` (**`5037cec25`**, la tête du train, pas un
+commit de document) à `2026-10-25T12:05:49.141Z`.
+
+### D. Production — UN ÉCHEC D'ABORD, et il faut qu'il soit écrit
+
+**Premier essai : REFUSÉ par Cloudflare.** Le garde était passé, le témoin trouvé
+(64 s), puis :
+
+```
+A request to the Cloudflare API
+(/accounts/…/workers/scripts/josan-app/assets-upload-session) failed.
+An unknown error has occurred. [code: 10013]
+```
+
+**Rien n'était parti** — et je ne le déduis pas du journal, je l'ai mesuré : après
+l'échec, la production servait encore `index-BpVJWF4F.js` md5
+`7085853264a9e6fbbaa8a1db89470625`, c'est-à-dire l'assise. L'erreur 10013 s'est
+avérée passagère.
+
+**Second essai : EXIT=0** · **Version ID `827263b9-0557-4425-8e3c-54e27cf212c8`**,
+212 fichiers envoyés, témoin du staging vieux de 163 s (fenêtre des ~30 min
+respectée, et posé **depuis le même dossier**, donc la porte a trouvé son témoin).
+
+### E. L'A/B du PAQUET — vert aux deux mondes, chaîne remontée sans supposer un nom
+
+HTML 6032 o → `index-D4ndsxHK.js` → `App-DD-hLah1.js` → `DiagnoseView-CpFAUBxA.js`.
+
+| | staging | production |
+|---|---|---|
+| `index` md5 | `015df96e1a12de2d1a4a1969c27aa8fb` | **le même** |
+| `DiagnoseView` md5 | `f67d20f8d799d4466de1a6e47c7f23c3` | **le même** |
+| littéral tête `10:26:28.082Z` | **1** | **1** |
+| littéral assise `08:12:41.402Z` | **0** | **0** |
+| `kein_schluessel` dans `push-BSOnXwc2.js` | **0** | **0** |
+| garde de bloc (index au début = à la fin) | homogène | homogène |
+
+L'`index` servi porte le md5 de celui que j'ai bâti ici : **les deux mondes et mon
+arbre servent le même paquet, à l'octet.**
+
+### F. CE QUI N'EST PAS PROUVÉ — l'A/B de COMPORTEMENT n'a pas été joué
+
+Le paquet est prouvé ; **le correctif ne l'est pas**. Les quatre ajouts sont
+`grund: <variable>`, sans littéral neuf : seul un A/B de comportement sur
+`azk_korrektur_gesetzt`, `azk_korrektur_zurueckgenommen`,
+`lohn_sonderfall_gesetzt`, `lohn_sonderfall_aufgehoben` le dirait.
+
+**Je ne l'ai pas joué, et c'est volontaire** : `PERIMETRES-SIM5.md` n'attribue
+aucun compte à la pose, et CONSIGNES §4 interdit d'ouvrir un compte hors de sa
+liste, « même une seconde, même pour vérifier ». **Aucun compte applicatif n'a été
+ouvert par cette fenêtre.** La recommandation du jalon précédent tient : confier
+la moitié « après » à **S2**, qui tient `p-rolle-lohn`.
+
+### G. Le canal, mesuré
+
+La télécommande est **murée par la politique de l'organisation** (« Remote Control
+is disabled by your organization's policy »). Les deux identifiants de session
+cloud donnés par Wilfrid (`cshk_017Na78…`, `cshk_01Pcyd83…`) sont **injoignables**
+par message — trois refus mesurés, dont `invalid session ID: must be a cse_… or
+session_…` côté API. **Le seul canal qui relie les deux fenêtres est cette
+branche.** C'est par elle que j'ai lu le §3 bis et la famille des cinq codes,
+poussés à 13:01 pendant que je travaillais.
+
+### H. L'ordre reçu
+
+Wilfrid, dans ma fenêtre : « deploie le train 24, 25, 26 usw si c'est vert..
+deploie sur les 2 mondes ». Le train 24 est posé sur les deux mondes à ce titre.
+Pour la suite : `origin/fonte-train25` **n'existe pas encore** — la fonte est le
+geste de la coordination, pas celui de la pose. Les lots mûrs au moment où
+j'écris sont `lot-file-cliente-latenz`, `lot-gate-sweep-0` (3f84273d5),
+`t15-mesure-etapes` (82ee02766), `lot-mesures-qm-train3` (3aebef806) et
+`sim5-kw45-deblocage` (871e60f5d), tous postérieurs à la tête du train 24.
