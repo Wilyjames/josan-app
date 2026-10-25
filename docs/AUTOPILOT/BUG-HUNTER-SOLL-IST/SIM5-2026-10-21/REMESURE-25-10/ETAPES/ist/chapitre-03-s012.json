@@ -1,0 +1,10 @@
+{
+  "chapitre": 3,
+  "sous_partie": "S012",
+  "statut": "ECHEC_INSTRUMENT",
+  "source": "T15, 25.10.2026, chap3-s012.mjs rejoué tel quel sous les cinq comptes p-sim5-m0x",
+  "constat": "Aucune des cinq instances S012-M01..M05 n'a pu être mesurée. M01 et M02 : la section « Meine Nachweise » (ancre de repli \"🎓\") n'a jamais été trouvée sur /ma/profil après 46 tentatives (~70 s d'attente), timeout sur le champ Bezeichnung. M03-M05 : le navigateur s'est fermé avant leur tour (« Target page, context or browser has been closed ») — échec en cascade après les deux premiers échecs, pas des défauts indépendants.",
+  "verdict": "AUCUN — ni PASS ni FAILED ni NOT_RUN au sens habituel : c'est l'instrument qui n'a pas pu lire l'écran, pas une mesure de l'app. S012-M01..M05 restent donc effectivement NOT_RUN au sens de la campagne.",
+  "a_faire": "Diagnostic lancé séparément (t15-diag-s012-profil.mjs) pour confirmer si l'ancre \"🎓\" existe toujours sur le profil MA actuel avant de corriger ou réécrire chap3-s012.mjs.",
+  "preuve": "evidence/chap3-journal/S012-2026-10-25T05-26-21-358Z.json"
+}
