@@ -1,0 +1,72 @@
+{
+  "etape": "S065",
+  "quand": "2026-10-25T11:30:13.447Z",
+  "build_servi_debut": "index-BpVJWF4F.js",
+  "build_servi_fin": "index-BpVJWF4F.js",
+  "jour_joue": "2026-11-02",
+  "instances": {
+    "fahrer_trouve_dans_la_liste": true,
+    "carte_relue_apres_rechargement": "🚫\nSchicht findet nicht statt\n— niemand aus dieser Fahrt ist noch für diese Baustelle eingeplant. Fahrt prüfen — automatisch entfernt wird nichts.\n🚗 T15 SIM5 — Trajet d'exercice\n🕓 06:15\n2 PLATZ/PLÄTZE FREI\n👤 Fahrer: Benoit Muster\n🚙 Privatauto\n📍 Abfahrtsort: Sammelplatz Musterweg 1, Gelsenkirchen\n👷 Alice Muster\n+ Mitfahrer\n↩ Alice Muster\n🗑\n✎ Fahrt bearbeiten",
+    "P01": {
+      "baustelle": true,
+      "abfahrt": true,
+      "abfahrtsort": true,
+      "fahrer": true,
+      "passager": true
+    },
+    "P04_liste_relue": true,
+    "S065-M01": {
+      "panneau_present": true,
+      "trajet_visible": false,
+      "gestes": {
+        "ich_komme": 0,
+        "problem_melden": 0,
+        "kann_nicht": 0
+      },
+      "texte_panneau": "🚗\nMEINE FAHRGEMEINSCHAFT\nMit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt.\nAktuell bist du in keiner bestätigten Fahrgemeinschaft."
+    },
+    "S065-M02": {
+      "panneau_present": true,
+      "trajet_visible": false,
+      "gestes": {
+        "ich_komme": 0,
+        "problem_melden": 0,
+        "kann_nicht": 0
+      },
+      "texte_panneau": "🚗\nMEINE FAHRGEMEINSCHAFT\nMit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt.\nAktuell bist du in keiner bestätigten Fahrgemeinschaft."
+    }
+  },
+  "journal": [
+    {
+      "jour_regle": "2026-11-02"
+    },
+    {
+      "cartes_avant": 2
+    },
+    {
+      "fahrer_choisi_wert": "(id retenu)"
+    },
+    {
+      "fahrzeug_choisi": "privat"
+    },
+    {
+      "nb_champs_texte_formulaire": 3
+    },
+    {
+      "toast_apres_anlegen": "Fahrt angelegt ✓"
+    },
+    {
+      "carte_posee": true
+    },
+    {
+      "passager_trouve": true
+    },
+    {
+      "toast_apres_einsteigen": "Eingestiegen ✓"
+    },
+    {
+      "carte_relue": "🚫\nSchicht findet nicht statt\n— niemand aus dieser Fahrt ist noch für diese Baustelle eingeplant. Fahrt prüfen — automatisch entfernt wird nichts.\n🚗 T15 SIM5 — Trajet d'exercice\n🕓 06:15\n2 PLATZ/PLÄTZE FREI\n👤 Fahrer: Benoit Muster\n🚙 Privatauto\n📍 Abfahrtsort: Sammelplatz Musterweg 1, Gelsenkirchen\n👷 Alice Muster\n+ Mitfahrer\n↩ Alice Muster\n🗑\n✎ Fahrt bearbeiten"
+    }
+  ],
+  "refus": []
+}
