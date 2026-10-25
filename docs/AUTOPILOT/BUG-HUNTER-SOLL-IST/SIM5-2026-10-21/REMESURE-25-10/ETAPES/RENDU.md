@@ -273,6 +273,51 @@ Chapitre 9 s'arrête ici pour cette passe : S042-S046.P01 mesurés,
 S046.P02-04/N02-03 et S047 explicitement laissés pour une prochaine passe
 (raison donnée, pas un oubli).
 
+## Chapitre 10 — bilan (S048-S050)
+
+Un déploiement a eu lieu PENDANT cette passe (`index-C6paDQ0l.js` →
+`index-CYE75cJk.js`) — simple constat de session, pas un défaut : il a
+changé l'attribut HTML `type` du champ Betrag de l'espace Vorschuss (plus
+de `type="number"` explicite), corrigé en ciblant son placeholder
+(« z. B. 300 »).
+
+- **S048-M01 (Alice)** : **BLOQUE_ENV**, diagnostic unique avant tout
+  verdict (lu dans App.jsx, `nextShifts`) : l'espace Schicht-Tausch s'ouvre
+  normalement mais le sélecteur « Welche Schicht? » n'offre aucune vacation
+  réelle (une seule option, le placeholder) — même cause transverse que le
+  chapitre 7 (0 Einsatz KW45 sur les 5 identités). **M02-M05** : NOT_RUN
+  (présomption forte par extension, non testée individuellement — non
+  affirmée comme preuve).
+- **S049-M02 (Benoit, 320€)** : **PASS_PARTIEL**, cas complet visé — dépôt
+  confirmé, décision chefin confirmée **au 4ᵉ essai** (voir
+  `constat_methode_s049` dans `ist/chapitre-10.json` : trois échecs
+  précédents intégralement dus à des défauts de script — dépôt cassé par
+  le déploiement, puis boîte de confirmation `frage()` de
+  `SonstigeAntraegeBereich.jsx` non gérée, puis lecture de la carte sans
+  attente patiente — aucun n'est resté un candidat de défaut une fois
+  élucidé), toast « ✓ Antrag bearbeitet », statut GENEHMIGT confirmé après
+  rechargement. Ligne retrouvée dans Lohn → Abzüge aussitôt après la
+  décision, avant l'échéance réelle (15.11.26, hors fenêtre du test) :
+  visibilité anticipée confirmée, décompte réel au jour J non observable
+  cette fois. **S049-M03/M04/M05** : **PASS_PARTIEL** — dépôt seul
+  confirmé pour chacun, décision non rejouée par sujet (mécanisme déjà
+  confirmé sur M02). **S049-M01** : NOT_RUN.
+- **S050-M01 (Alice)** : **PASS_PARTIEL**, cas le plus complet — Gespräch
+  ET Sonstiger Antrag (avec pièce jointe d'exercice) déposés ET décidés
+  par la chefin (deux toasts « Antrag genehmigt », deux statuts GENEHMIGT
+  confirmés après rechargement). La décision du Sonstiger Antrag a
+  d'abord échoué deux fois sur le même défaut d'interaction déjà rencontré
+  au chapitre 9/S042 : la prévisualisation de la pièce jointe
+  (`.datei-vorschau-bg`) reste au-dessus de tout et intercepte le clic sur
+  Genehmigen tant qu'elle n'est pas explicitement fermée. Achat PSA
+  (P04/N01/N02) non abordé — hors de portée sans module d'achat exploré.
+  **S050-M02/M05** : **PASS_PARTIEL** — dépôt seul d'un Sonstiger Antrag
+  SANS pièce jointe (texte seul), décision non rejouée. **S050-M04** :
+  **PASS_PARTIEL** — dépôt seul d'un Gespräch, décision non rejouée.
+  **S050-M03** : NOT_RUN.
+
+Détail (par instance, par assertion) dans `ist/chapitre-10.json`.
+
 ## Avant la reprise : le mur rencontré, et la préparation documentaire (archive, pour mémoire)
 
 Suivant le message de d2 (« MUR CONNU, essaie TA connexion UNE fois ; si le
@@ -335,10 +380,20 @@ conformément à §0 de `CONSIGNES-SIM5.md` (« la preuve d'écran vient avant �
 
 ## Prochaine action exacte
 
-1. Chapitre 10 (`LISTE-ORDONNEE-PAR-CHAPITRE.md`), en continuant l'ordre
+1. Chapitre 11 (`LISTE-ORDONNEE-PAR-CHAPITRE.md`), en continuant l'ordre
    (pas de chapitre 6 dans mon périmètre : il saute de 5 à 7, classé à part).
+   Lire d'abord son périmètre exact dans la liste ordonnée, et les
+   assertions SOLL correspondantes dans `paket/02-SOLL-144-ETAPES.json`,
+   avant d'écrire le moindre script.
 2. Dettes laissées en chemin, à reprendre quand utile (aucune ne bloque la
    suite du fil principal) :
+   - Chapitre 10 : S048 sur M02-M05 (confirmer individuellement le même
+     blocage, ou le cas contraire si un jeu de données change) ; S049,
+     décision individuelle sur M03/M04/M05, et relecture de la ligne Lohn
+     Abzüge de M02 après le 15.11.26 pour vérifier le décompte réel (P04)
+     une fois l'échéance atteinte ; S050, second chemin pour M02/M05
+     (Gespräch), décision individuelle sur M02/M04/M05, cas M03, et — si un
+     module d'achat/PSA est repéré et cadré au préalable — P04/N01/N02.
    - Chapitre 9 : S042.P02/P04 par sujet (M03-M05) ; S043 sur M01/M04/M05 ;
      S044 sur M02, et M01/M03 une fois le candidat de défaut Teamleiter
      arbitré (voir ci-dessous) ; S045 sur M01/M02/M03/M05 ; S046.P02-P04/
