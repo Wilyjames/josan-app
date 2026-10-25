@@ -30,6 +30,7 @@ les fonctions. KW45 est tenue fermée par un RÉGLAGE, pas par du code.**
 | ⑥ Étape 14 + fonctions | **joués, VERTS** — et **M01 reste `GESPERRT`** | [`10`](10-TEMPS6-ETAPE14-ET-FONCTIONS.md) |
 | ⑦ « Wiederherstellen sans effet » | **FAUX** — refus correct (mois clos), dit en ~125 s | [`11`](11-TEMPS7-WIEDERHERSTELLEN-FAUX.md) |
 | ⑧ La largeur de l'exigence | **mesurée** — **15 Dokumenttypen `Pflicht`**, qui ferment toutes les fonctions | [`12`](12-TEMPS8-LARGEUR-PFLICHT.md) |
+| ⑨ Contre-épreuve train 24 + demande S2 | **le verrou ne bouge pas** sur le nouveau bundle ; le `geprüft` et les fonctions survivent au redéploiement | [`13`](13-TRAIN24-ET-DEMANDE-S2.md) |
 
 ### Les deux verdicts à moi que j'ai dû corriger
 
