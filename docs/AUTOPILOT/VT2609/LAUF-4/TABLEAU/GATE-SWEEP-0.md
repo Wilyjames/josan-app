@@ -320,3 +320,26 @@ seuil ; ou mieux, la comparaison d'un contrôle qui met en regard deux exécutio
 **Ne pas rallonger `uid()`** pour plaire à une expression régulière de l'instrument.
 Toute porte qui frappe un id de moins de douze caractères est exposée au même seuil — cela se
 vérifie sans rejouer, il suffit de compter.
+
+## 25.10, D1 ② — `backup.backupWiederherstellen` GOOD ACTOR : « refusé au BON acteur »
+
+`src/__tests__/lauf4/gs0-d1-le-droit-se-demande-a-la-porte-et-l-adaptateur-ne-le-passe-pas.test.js`
+(4/4). **Aucune ligne de produit modifiée.**
+
+Le motif se contredit tout seul : l'acteur joué EST le master et le refus dit « seul le master
+peut ». La porte n'a jamais su qui l'appelait. Depuis le **17.10 (BUGS-947 · train 4, W1)**,
+`lib/backup.js:1042` demande le rôle à CHAQUE appel — « Le bouton peut se cacher, le magasin doit
+refuser » — et `nurMaster(rolle)` est la première ligne du corps, avec `rolle = null` par défaut.
+Or l'adaptateur du banc (`aufrufer.mjs:1752`) est
+`registerTor("obj", ["schnappschuss", "wer"], { sitzung: { wer: "name" }, … })` : **`rolle` n'y est
+pas**. La porte reçoit `null` et refuse ; le refus est fabriqué par le banc.
+
+Joué dans les trois sens : sans `rolle` → refus du droit ; avec `rolle: "master"` → la garde du
+droit se taît et c'est la garde suivante (la photo) qui parle ; avec `rolle: "lohn"` → refus, comme
+il se doit. Remède d'une ligne chez **K2** : `registerTor` traite déjà une source de session
+`"drole"` (`aufrufer.mjs:605`), et `projekteRepository.varianteAnnehmen` s'en sert trente lignes
+plus haut — il suffit d'ajouter `"rolle"` aux champs et `rolle: "drole"` à `sitzung`.
+**Fausse réparation nommée :** remettre `rolle` à l'ambiant dans la porte referait le défaut que le
+17.10 a fermé — le magasin se remettrait à croire l'écran.
+Les deux portes sœurs du même fichier portent le même `nurMaster(rolle)` ; je ne les joue pas, mais
+cela se vérifie sans rejouer.
