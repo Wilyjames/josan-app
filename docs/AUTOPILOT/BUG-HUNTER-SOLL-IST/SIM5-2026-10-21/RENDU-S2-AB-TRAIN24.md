@@ -672,6 +672,19 @@ son feu vert. **Pourquoi je n'ai pas pu l'éviter** : `p-rolle-lohn` écrit le
 journal et ne peut pas le lire (`roles.js:354`, la liste `lohn` ne contient
 pas `verlauf`) — la relecture devait passer par un second compte.
 
+**Ce que le recoupement entre deux lignes a réellement attrapé.** Le lot QM
+et moi nous sommes corrigés **six fois en cinq échanges**. Aucune de ces
+corrections ne portait sur un verdict de l'app — ils tenaient tous. Toutes
+portaient sur les **phrases autour** : qui avait écrit quoi, à quelle heure,
+et qui avait le droit de l'affirmer. C'est précisément la classe d'erreur
+qu'aucun banc n'attrape et qu'aucun relevé ne contredit : elle se recopie
+intacte de rendu en rendu. Et à chaque tour, la correction est venue de
+**celui qui détenait l'information manquante, pas de celui qui avait
+raison** — chacun connaissait ses propres horodatages et ignorait ceux de
+l'autre. L'argument pour deux lignes ne tient donc pas à la rigueur de
+l'une ou de l'autre : seul, chacun de nous aurait publié ses faux
+recoupements sans jamais les voir.
+
 **Tout compte de rouges est un MINORANT.**
 
 ---
@@ -761,7 +774,18 @@ n'efface pas une demande, on dit où elle est allée.
    cases. ~15 min. **Le lot QM a laissé une offre ouverte en s'arrêtant** : sa
    mesure est écrite, elle prend deux minutes, et elle fermerait le dernier
    quart du témoin. Un mot sur sa session suffit — pas un accord entre nous
-   deux sur les comptes, voir ci-dessous. **La reprise de `p-rolle-qm` passe par la coordination, pas
+   deux sur les comptes, voir ci-dessous.
+
+   > **Et la réserve qu'il pose en même temps, qui vaut d'être écrite avant
+   > plutôt que découverte après : ces deux codes ne donneront pas mieux que
+   > les deux autres.** Leur « avant » n'existera pas davantage — personne
+   > n'a provoqué ces gestes sur `index-BpVJWF4F`, et ce paquet n'est plus
+   > servi. Fermer les deux dernières cases donnera donc la même forme
+   > qu'aujourd'hui : **existence + témoin de l'afficheur + absence datée**,
+   > jamais une transition observée. Qui lira ce rendu en attendant « le
+   > défaut puis sa disparition » ne l'obtiendra sur aucun des quatre codes,
+   > et ce n'est pas un travail qui reste à faire : c'est une mesure qui
+   > n'existe plus. **La reprise de `p-rolle-qm` passe par la coordination, pas
    par un accord entre lots** : j'avais d'abord écrit que j'attendrais le feu
    vert de `LOT QM train 3`, et il a refusé cette autorité — « deux agents qui
    s'autorisent mutuellement ne respectent pas la règle, ils s'entendent pour
