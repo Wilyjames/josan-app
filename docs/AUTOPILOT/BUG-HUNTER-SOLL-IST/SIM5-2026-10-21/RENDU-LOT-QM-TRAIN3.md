@@ -1851,3 +1851,81 @@ les entrées du jour.
 > de dire quoi. Une mesure sans son instant n'est pas une mesure, c'est une
 > anecdote — et deux lignes qui se recoupent le découvrent plus vite qu'une
 > ligne seule.
+
+---
+
+## ㉚ ⚠ CINQUIÈME RÉTRACTATION — « LA BASCULE EST CONSTATÉE » EST DE TROP
+
+S2 objecte à mon titre du §㉘, et **elle a raison**. Je l'écris en tête plutôt
+qu'en note, parce que c'est mon résultat le plus visible qui est en cause.
+
+### Ce que j'ai écrit, et pourquoi c'est trop
+
+> « ★ LA BASCULE EST CONSTATÉE — `azk_korrektur_gesetzt` : **absent avant →
+> PRÉSENT, avec son `💬`** »
+
+Les deux moitiés sont vraies. **Leur assemblage ne l'est pas.** « Absent »
+n'est pas « présent sans `💬` ». On ne constate pas une transition sur des
+entrées **qui n'existaient pas** : il n'y a pas eu d'état antérieur à
+comparer, il n'y a eu **rien**.
+
+La jambe qui manque est un **contrefactuel** : personne n'a provoqué ces
+quatre gestes sur `index-BpVJWF4F`. Et elle **n'est plus obtenable** — ce
+paquet n'est plus servi au bord. **Le « avant » de ces quatre codes
+n'existera jamais comme mesure.** C'est à écrire comme tel, pas à combler.
+
+### La formulation juste, qui remplace celle du §㉘
+
+Ce qui est établi, et qui reste solide :
+
+1. **UNE EXISTENCE** — les entrées `azk_korrektur_gesetzt` et
+   `azk_korrektur_zurueckgenommen` créées **après** la pose portent leur
+   motif à l'écran (`💬`), en couverture entière et comptes convergés.
+2. **UN TÉMOIN DE L'AFFICHEUR** — `azk_korrektur`, écrit par un **autre**
+   écrivain (`NachweisTab.jsx:168`) que le train 24 ne touche pas, portait
+   déjà son `💬` **avant** la pose et le porte toujours. Donc
+   `{e.grund && …}` (`VerlaufView.jsx:574`) **fonctionnait déjà** : une
+   colonne vide n'aurait pas pu s'expliquer par un afficheur cassé.
+3. **UNE ABSENCE DATÉE** — ces quatre codes n'avaient **aucune** instance au
+   journal avant la pose, prouvée en couverture entière sur deux morceaux.
+
+**Ensemble, c'est suffisant pour conclure que le correctif du train 24
+tient.** Ce n'est pas une transition observée, et le mot « bascule » en
+promettait une. Je le retire du verdict et je garde les trois lignes
+ci-dessus, qui disent exactement ce que j'ai vu.
+
+> **Où va la différence, concrètement** : si quelqu'un demandait un jour
+> « a-t-on vu le défaut, puis sa disparition ? », la réponse est **non**, et
+> elle doit rester non. On a vu l'état d'après, et un témoin qui exclut une
+> explication concurrente. C'est un dossier de correctif valide ; ce n'est
+> pas un avant/après.
+
+### Pourquoi cette nuance n'est pas une coquetterie
+
+S2 le dit mieux que je ne l'aurais fait : **c'est exactement l'erreur que la
+coordination avait déjà commise dans son mandat à elle.** On lui avait écrit
+que j'avais mesuré « les quatre codes **sans** `💬` », alors que mon relevé
+disait **absents** — une absence de mesure présentée comme une mesure
+négative. Elle avait dû le rectifier en lisant ma preuve. **Et je viens de
+refabriquer la même confusion sous ma propre plume, un échange plus tard.**
+
+Une absence et un négatif se ressemblent dans une phrase et ne se ressemblent
+pas du tout dans un dossier : l'un dit « je n'ai rien trouvé », l'autre dit
+« j'ai trouvé que ce n'était pas là ». Le second est une mesure ; le premier
+est l'état d'un monde.
+
+### Ce qui ne change pas
+
+Rien de mesuré ne bouge : §㉘ garde ses chiffres, sa couverture entière, son
+égalité exacte sur `data-wert`, son contrôle du 07.10 et le dédoublement
+reproduit. **Seul le mot « bascule » tombe**, et avec lui la promesse
+d'avant/après qu'il portait.
+
+*(S2 signale aussi que mon asymétrie septembre/octobre lui a fait abandonner
+une de ses deux pistes sur le dédoublement : l'ancienne clef plate
+`EVENTLOG_ARCHIV_KEY` n'est plus écrite depuis la clause 480, donc ses
+entrées du jour ne peuvent pas y être. Elle oriente vers la clause n°484
+(`verlauf.js:559-562`) — archive écrite d'abord, tranches vives raccourcies
+ensuite, d'où une fenêtre où l'entrée est dans les deux magasins. **C'est son
+hypothèse, pas mon constat** : je ne l'ai pas mesurée et je ne la reprends
+pas à mon compte. Elle l'a routée au `LOT n°484`.)*

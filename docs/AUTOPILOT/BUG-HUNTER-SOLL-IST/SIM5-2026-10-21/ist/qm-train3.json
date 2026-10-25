@@ -404,7 +404,7 @@
       "lohn_sonderfall_aufgehoben": "ABSENT",
       "reserve": "2026-10 est un mois OUVERT : l'absence vaut a l'instant de la lecture, pas pour le mois entier."
     },
-    "statut": "BASCULE CONSTATEE le 25.10 (bloc 22-23, index-D4ndsxHK) apres que la ligne Lohn (S2) a journalise une correction AZK et sa reprise a 12:52 et 12:53 Z.",
+    "statut": "CORRECTIF VALIDE — mais PAS une bascule observee (cinquieme retractation, §30). Voir statut_formulation_juste.",
     "apres_ecriture_de_la_ligne_lohn": {
       "build": "index-D4ndsxHK",
       "blocs": "22 et 23",
@@ -415,6 +415,16 @@
       "lohn_sonderfall_aufgehoben": "absent",
       "azk_korrektur": "present avec 💬, INCHANGE — il le portait deja avant la pose",
       "conclusion": "La bascule du train 24 est constatee sur les deux codes que azk.js journalisait sans grund de premier rang. Les deux lohn_sonderfall_* restent absents : S2 les porte en BLOCKED_ENV faute d'un jour d'Einsatz."
+    },
+    "statut_formulation_juste": {
+      "ce_qui_est_etabli": [
+        "UNE EXISTENCE : les entrees azk_korrektur_gesetzt et azk_korrektur_zurueckgenommen creees APRES la pose portent leur motif a l'ecran (💬), couverture entiere, comptes converges.",
+        "UN TEMOIN DE L'AFFICHEUR : azk_korrektur, ecrit par un AUTRE ecrivain (NachweisTab.jsx:168) que le train 24 ne touche pas, portait deja son 💬 avant la pose et le porte toujours — donc {e.grund && …} fonctionnait, et une colonne vide n'aurait pas pu s'expliquer par un afficheur casse.",
+        "UNE ABSENCE DATEE : ces quatre codes n'avaient AUCUNE instance au journal avant la pose, prouvee en couverture entiere sur deux morceaux."
+      ],
+      "ce_qui_n_est_PAS_etabli": "La TRANSITION. Personne n'a provoque ces quatre gestes sur index-BpVJWF4F ; « absent » n'est pas « present sans 💬 ». Le contrefactuel n'est plus obtenable — ce paquet n'est plus servi. Le « avant » de ces quatre codes n'existera jamais comme mesure.",
+      "consequence": "Suffisant pour conclure que le correctif du train 24 tient. Insuffisant pour dire qu'on a vu le defaut puis sa disparition : la reponse a cette question est NON et doit le rester.",
+      "origine_de_la_correction": "Objection de S2 (sim5-ab-train24-s2). C'est la meme confusion que la coordination avait faite dans le mandat de S2 — « les quatre codes SANS 💬 » la ou mon releve disait ABSENTS — refabriquee sous ma plume un echange plus tard. Une absence dit « je n'ai rien trouve » ; un negatif dit « j'ai trouve que ce n'etait pas la ». Le second est une mesure, le premier est l'etat d'un monde."
     }
   },
   "methode_des_blocs": {
