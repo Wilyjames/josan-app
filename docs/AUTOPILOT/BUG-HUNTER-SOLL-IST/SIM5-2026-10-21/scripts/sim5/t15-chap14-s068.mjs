@@ -146,11 +146,45 @@ try {
   dire("code_court_releve", codeCourt);
 
   // ---------- P02 : une unité suivie individuellement est retrouvée ----------
-  R.assertions.P02_einzel_qr = {
-    mention_einzel_qr: !!texteCarte && /Einzel-QR aktiv/.test(texteCarte),
-    mention_etiketten: !!texteCarte && /Etiketten/.test(texteCarte),
+  //  `qrEinheiten` (logic.js:888) : `qrAnzahl` PRIME sur le switch de
+  //  catégorie et plafonne au Bestand — qrAnzahl 3 sur bestand 20 doit
+  //  donner trois unités Nr. 1-3. Le code d'une unité est
+  //  `M-XXXXXX-00N` (matEinheitCode, logic.js:740) et `scanArtikel`
+  //  résout article ET numéro d'unité. On ouvre donc l'unité n°2 par la
+  //  porte de scan du bureau, et on relit ce que la fiche nomme.
+  const nbEtiquettes = texteCarte ? ((texteCarte.match(/(\d+)\s+Etiketten/) || [])[1] || null) : null;
+  R.assertions.P02_unites = {
+    chip_einzel_qr_categorie: !!texteCarte && /Einzel-QR aktiv/.test(texteCarte),
+    nb_etiquettes_annonce: nbEtiquettes,
+    mention_plage: !!texteCarte && /Nr\.\s*1[–-]3/.test(texteCarte),
   };
-  dire("P02_einzel_qr", R.assertions.P02_einzel_qr);
+  dire("P02_unites_annonce", R.assertions.P02_unites);
+
+  if (codeCourt) {
+    const codeUnite = `${codeCourt}-002`;
+    await page.locator('[data-anker="material-qr-scannen"]').first().click();
+    await page.waitForTimeout(1500);
+    const modalB = page.locator('.modal-bg').first();
+    const champB = modalB.locator('input[placeholder="M-XXXXXX"]').first();
+    const laB = await champB.waitFor({ state: "visible", timeout: 15000 }).then(() => true).catch(() => false);
+    if (laB) {
+      await champB.fill(codeUnite);
+      await modalB.locator('button:has-text("Öffnen")').first().click();
+      await page.waitForTimeout(3000);
+    }
+    const corpsB = await page.locator("body").innerText().catch(() => "");
+    R.assertions.P02_unites.code_unite_demande = codeUnite;
+    R.assertions.P02_unites.champ_present = laB;
+    R.assertions.P02_unites.unite_nommee_a_l_ecran = corpsB.includes(codeUnite);
+    R.assertions.P02_unites.article_nomme_a_l_ecran = corpsB.includes(NOM);
+    dire("P02_unite_ouverte", {
+      code: codeUnite, champ: laB,
+      unite_nommee: R.assertions.P02_unites.unite_nommee_a_l_ecran,
+      article_nomme: R.assertions.P02_unites.article_nomme_a_l_ecran,
+    });
+    const fiche = page.locator('.modal-bg, .kf-item').filter({ hasText: codeUnite }).first();
+    if (await fiche.count()) await fiche.screenshot({ path: join(preuves, "S068-unite-002-ouverte.png") }).catch(() => {});
+  }
 
   R.build_servi_fin = await buildServi(page);
 } catch (e) {
