@@ -103,6 +103,23 @@ Wilfrid/à la coordination.
 
 Détail dans `ist/chapitre-05.json`.
 
+## Chapitre 7 — bilan (11 instances) — BLOCKED_ENV, aucun Einsatz KW45
+
+Les trois étapes (S034 Einsatzleitung confirme par téléphone, S035 Verwaltung
+relit le dossier, S036 Mitarbeiter télécharge le .ics) sont **BLOCKED_ENV** :
+la KW45 (semaine que joue la campagne, CONSIGNES-SIM5.md §281) ne porte
+**aucun Einsatz** pour aucun des cinq comptes de jeu dans ce staging, vérifié
+après navigation explicite confirmée à l'écran (« KW 45 · 02.11-08.11.26 »,
+pas une semaine par défaut supposée). Rien à confirmer par téléphone, un
+dossier Verwaltung honnêtement vide (« Keine erfasste Bestätigung »), un
+.ics valide mais à 0 VEVENT — tout cohérent avec l'absence de plan, pas un
+défaut constaté des trois écrans. Cause probable : la pose du Wochenplan
+KW45 relève d'un autre lot/une autre session du même train, pas encore
+jouée dans ce staging partagé à l'heure de cette mesure. À rejouer dès
+qu'un Wochenplan KW45 existe pour M01-M05 — à vérifier, pas à supposer.
+
+Détail dans `ist/chapitre-07.json`.
+
 ## Chapitre 4 — bilan (18 instances)
 
 - **S018-M01..M05** : BLOCKED_ENV (5/5) — lecture propre et reproductible
@@ -185,9 +202,12 @@ conformément à §0 de `CONSIGNES-SIM5.md` (« la preuve d'écran vient avant �
 
 ## Prochaine action exacte
 
-1. Chapitre 6 (`LISTE-ORDONNEE-PAR-CHAPITRE.md`), en continuant l'ordre.
+1. Chapitre 8 (`LISTE-ORDONNEE-PAR-CHAPITRE.md`), en continuant l'ordre
+   (pas de chapitre 6 dans mon périmètre : il saute de 5 à 7, classé à part).
 2. Dettes laissées en chemin, à reprendre quand utile (aucune ne bloque la
    suite du fil principal) :
+   - Chapitre 7 (S034/S035/S036) : à rejouer dès qu'un Wochenplan KW45
+     existe pour M01-M05 dans ce staging (à vérifier avant de rejouer).
    - S023.P02/N02 : rattacher une vraie Baustelle du plan à l'un des trois
      projets SIM pour mesurer le rattachement (aucune n'existe encore sous
      ces numéros).
