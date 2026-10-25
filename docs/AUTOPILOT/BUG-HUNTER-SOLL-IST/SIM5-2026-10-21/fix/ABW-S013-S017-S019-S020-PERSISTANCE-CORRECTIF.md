@@ -130,10 +130,51 @@ méthode tourne encore*, donc deux méthodes écriraient la même clef en
 parallèle. On guérirait un gel en fabriquant des collisions et des pertes de
 mise à jour. **Non fait, délibérément.**
 
+## 4 bis. La suite entière — 74 rouges, zéro imputable à ce lot
+
+`npx vitest run` sur la tête de cette branche, correctif en place :
+
+```
+Test Files  18 failed | 2952 passed | 1 skipped (2971)
+Tests       74 failed | 38365 passed | 10 skipped (38449)
+Durée       1278,81 s
+```
+
+**Les 74 rouges sont le socle connu de ce conteneur, pas une régression.**
+Un lot précédent les a mesurés et documentés le 24.10 (commit `90090a27`,
+« T10 · RENDU section 8 — suite entiere : 74 rouges, zero imputable au lot »),
+avant que ce correctif n'existe. Leur cause unique : **le clone est
+superficiel** (`.git/shallow` présent, 449 commits ici) — les bancs qui vont
+lire l'histoire git à un sha précis ne le trouvent pas.
+
+La comparaison tient **motif par motif**, pas seulement par le total :
+
+| Motif | T10, 24.10 (sans ce correctif) | Ce lot, 25.10 (avec) |
+|---|---|---|
+| « la feuille d'avant est introuvable à `<sha>` » | 70 | **70** |
+| `git show <sha>:<fichier>` en échec | 2 | **2** |
+| commit « Wortlaut 548 » absent du journal | 1 | **1** |
+| harmonie-instrument : un objet au lieu d'une feuille | 1 | **1** |
+| **total** | **74** | **74** |
+
+Et les 18 fichiers rouges sont tous sous `src/__tests__/lauf4/` (15 bancs
+`harmonie-*`, plus `compteurs-neufs`, `imports-pass`, `modelle-im-journal`).
+**Aucun banc de `storage.js` n'est rouge**, et le banc de ce lot est vert
+(10/10, vérifié seul).
+
+Les artefacts régénérés par la seule exécution de la suite
+(`seiten-abdeckung.json`, `flex-zeilen.json`, `WELT-DUMP.json`,
+`WORTLAUT-ABDECKUNG.md`, `k3-datencenter-messung.json` — horodatages, et
+`win32` → `linux`) ont été **revertis** : ils n'appartiennent pas à ce
+changement. Même conduite que T10, pour le même motif.
+
 ## 5. Limites — ce que ce correctif ne prouve pas
 
 À dire clairement, parce que cela compte pour la lecture du banc :
 
+0. **La suite entière est au socle** (§4 bis) : 74 rouges, tous du clone
+   superficiel, identiques motif par motif à la mesure du 24.10 faite avant
+   ce correctif.
 1. **Le mécanisme est prouvé ; le déclencheur exact au staging ne l'est pas.**
    Le banc établit qu'une lecture sans réponse gèle toute la clef, en silence,
    et cette signature correspond **trait pour trait** au relevé (gel par clef,
