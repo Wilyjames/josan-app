@@ -162,8 +162,14 @@ async function machbarkeitEtVariante(page, log) {
   await champ(anfrage, "von").fill(ZEITRAUM.von);
   await champ(anfrage, "bis").fill(ZEITRAUM.bis);
   // Fonction : JosanWahl (pas une liste native) — ouvrir, choisir « 250 ».
-  const choixFonction = anfrage.locator('[data-anker="machbarkeit.funktion-0"]');
-  await choixFonction.locator(".jw-knopf").click();
+  // Le bouton `.jw-knopf` est soit l'élément ancré lui-même, soit un enfant
+  // (même garde que seite.mjs#waehlen, qui n'est pas réutilisable ici : ce
+  // champ ne porte pas d'ancre dans ANKER-RESOLUTION, donc `waehlen` ne le
+  // trouverait pas par anker).
+  const racineFonction = anfrage.locator('[data-anker="machbarkeit.funktion-0"]').first();
+  const estKnopf = await racineFonction.evaluate((e) => e.classList.contains("jw-knopf"));
+  const knopfFonction = estKnopf ? racineFonction : racineFonction.locator(".jw-knopf").first();
+  await knopfFonction.click();
   await page.locator('[role="option"]', { hasText: /^250\b/ }).first().click();
   const anzahl = anfrage.locator(".mbk-funktion input[type=number]").first();
   await anzahl.fill("1");
