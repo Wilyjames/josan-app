@@ -351,18 +351,39 @@ DIFFÉRENTS (« von Hand gesetzt » et « wieder automatisch (Kette) »), donc c
 sont deux faits distincts. « Deux lignes » n'est pas en soi le signe du
 défaut ; « deux lignes identiques pour un geste unique » l'est.
 
-**Une corroboration qu'on m'a offerte et que j'ai rendue.** Le lot QM m'a
-écrit le 25.10 qu'il avait vu `2026-W43` passer de **0 à 27** entre deux
-lectures, qu'il l'avait mis sur « d'autres sessions écrivent », et que je
-nommais l'écrivain. C'est flatteur et c'est faux : `2026-10-25` est bien en
-W43, mais **je n'ai posé que DEUX entrées** — une correction, une reprise. Mes
-deux lignes expliquent au plus 2 de ses 27 ; les 25 autres ne sont pas moi. Je
-le lui ai rendu, parce qu'une hypothèse vraie appuyée sur un chiffre faux se
-défait le jour où quelqu'un refait le compte — et parce que son écart de 27
-est précisément celui que mon défaut peut gonfler : si chaque geste se compte
-deux fois, 27 lignes peuvent ne valoir que ~13 gestes. Je ne tranche pas entre
-les deux lectures ; je dis seulement que **mes entrées ne les départagent
-pas**, et qu'il lui faut un autre témoin que moi.
+**Une corroboration qu'on m'a offerte, que j'ai rendue, et qui s'est révélée
+nulle.** Le lot QM m'a écrit le 25.10 qu'il avait vu `2026-W43` passer de
+**0 à 27** entre deux lectures, qu'il l'avait mis sur « d'autres sessions
+écrivent », et que je nommais enfin l'écrivain. C'est flatteur, et c'est faux.
+`2026-10-25` est bien en W43, mais **je n'ai posé que DEUX entrées** — une
+correction, une reprise. Je le lui ai rendu, parce qu'une hypothèse vraie
+appuyée sur un chiffre faux se défait le jour où quelqu'un refait le compte.
+
+**Puis il m'a donné ses horaires, et le compte est tombé de 2 à 0.** Ses deux
+lectures `W43` sont à **12:20:25 Z** et **12:26:05 Z**. Or le **premier
+contact de toute ma session avec staging**, tous comptes confondus, est
+**12:27:45.813 Z** (`RELEVE-00-RECONNAISSANCE.json`) — cent secondes après sa
+seconde lecture — et ma première écriture de journal, tentatives comprises,
+n'arrive qu'à **12:39:22 Z** (où elle échoue), la première réussie à
+**12:52:18 Z**. **Je ne peux pas avoir contribué un seul de ses 27.**
+
+Il a trouvé en se relisant l'erreur que ma correction ne visait pas, et c'est
+la plus intéressante des deux : il avait **collé la fenêtre d'un compte aux
+gestes d'un autre** — ma fenêtre décrivait `p-rolle-qm`, sur lequel je n'écris
+rien, et les écritures qu'il cherchait sont celles de `p-rolle-lohn`, dont je
+ne lui avais jamais donné l'horaire. L'erreur préexistait à ma fausse fenêtre ;
+ma faute l'a seulement rendue visible. Deux leçons, et aucune n'est
+rassurante : corriger une faute apparemment sans conséquence en découvre une
+autre ailleurs ; et **je lui avais tendu l'ambiguïté** en donnant une fenêtre
+sans dire de quel compte elle parlait.
+
+Ce qui reste donc, sans moi : « im Archiv » passe de **20 097 à 22 922 en 95
+minutes** sur ses seuls relevés, l'intervalle `W43` dedans. **Le journal
+grandit — c'est mesuré ; qui l'écrit est inconnu.** Et mon défaut de double
+comptage reste une explication possible d'une partie de l'écart, que je ne
+tranche pas : si chaque geste se compte deux fois, un écart de 27 lignes peut
+ne valoir que ~13 gestes. **Mes entrées ne départagent rien** : il lui faut un
+autre témoin que moi.
 
 Routage : la vue et son assemblage sont à **O7** (`src/modules/verlauf`) ;
 la rotation vive↔archive vit dans `src/lib/verlauf.js`, qui est à **O2**.
