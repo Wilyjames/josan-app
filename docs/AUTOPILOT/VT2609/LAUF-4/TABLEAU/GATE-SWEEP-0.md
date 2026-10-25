@@ -512,3 +512,54 @@ doublerait en production, mais je ne l'ai pas rencontré et je ne le fabrique pa
 Deux d'entre elles — les deux `dokumentAblage.korrekturAnfordern` — restent **en attente d'une
 décision de produit** sur la frontière de droit, et toutes les cases de cet objet attendent en plus
 l'arbitrage de périmètre ci-dessus. Prochaine étape : **D2 (10 cellules)**.
+
+## D2 ① — quatre gestes d'argent qui exigent un motif et ne l'écrivent pas dans la colonne du motif · **DÉFAUT D'APP CORRIGÉ**
+
+**Banc** : `src/__tests__/lauf4/gs0-d2-un-motif-obligatoire-qui-nentre-pas-dans-la-colonne-du-motif.test.js` — 4/4
+(**4/4 ROUGES sur la base**, chacun exactement sur la colonne vide).
+**Produit** : `src/modules/lohn/azk.js`, `src/modules/lohn/sonderfall.js` — **4 champs ajoutés**.
+
+**Quatre cellules, un seul défaut** (AUDIT, `BEWEIS-BANC-2026-11-26.jsonl`) :
+
+| ligne | porte | motif du contrôle |
+|---|---|---|
+| :427 | `azkKorrekturRepository.korrigieren` | « le motif « … Übernahme Altkonto … » n'est pas au journal » |
+| :716 | `azkKorrekturRepository.zuruecknehmen` | « le motif « … Doppelt erfasst » n'est pas au journal » |
+| :453 | `sonderfallRepository.setzen` | « le motif « … Kurzeinsatz vereinbart … » n'est pas au journal » |
+| :740 | `sonderfallRepository.aufheben` | « le motif « … Sonderfall irrtümlich gesetzt » n'est pas au journal » |
+
+Chaque fois la mesure montre l'entrée **bien écrite**, au bon domaine, au bon nom — et `grund: null`.
+
+**Les quatre portes exigent le motif** et le disent en propres mots : « Le grund est OBLIGATOIRE »
+(`azk.js:79`), « grund OBLIGATOIRE dans les DEUX sens » (`azk.js:24`), « c'est un geste d'ARGENT, donc
+il est MOTIVÉ » (`sonderfall.js:7`). Pour `aufheben`, la revue du train 2 (22.10, G1) avait déjà
+corrigé l'inverse : « la docstring promettait le motif, la porte ne l'exigeait pas ». Le banc le joue :
+sans motif, les quatre refusent.
+
+**Et elles rangeaient le motif ailleurs que dans sa colonne.** Dans `details.grund` et dans `nachher`
+— la colonne `grund` de l'entrée restait vide. Or elle existe (`logEreignis`, `verlauf.js:311` en
+paramètre, `...(grund ? { grund } : {})` dans l'entrée) et la maison la remplit : **mesuré au 25.10,
+178 des 430 appels** de `logEreignis` la nomment au premier niveau. L'écran lui garde une place qui
+restait blanche : la ligne dédiée `💬 {e.grund}` (`VerlaufView.jsx:574`) et la colonne « Grund » de
+l'export CSV (`csv.js:38`, remplie par `e.grund` à `VerlaufView.jsx:396`) — pour les quatre gestes où
+le motif est précisément obligatoire.
+
+**Ce que ce banc NE dit pas, et que j'ai mesuré avant d'écrire** : le motif n'était pas **perdu**.
+`verlaufSuchen` (`konsequenzen.js:187`) cherche le texte dans `nachher`, `vorher` et
+`JSON.stringify(details)` — on retrouvait l'écriture en tapant son motif, et la clause ④ le joue dans
+les deux mondes. Le défaut n'est donc pas une trace absente : c'est le motif rangé **ailleurs** que
+là où la maison, l'écran et l'export le cherchent.
+
+**Le correctif** : quatre champs, un par appel à `logEreignis` — `grund: eintrag.grund`,
+`grund: marke.grund`, `grund: eintrag.grund`, `grund: clean(grund) || null`. Ni `nachher`, ni
+`details`, ni une seule garde ne bougent. **Aucune clause n'est éteinte** : la colonne que la maison
+s'est donnée est enfin remplie par les gestes qui l'exigent le plus.
+
+**Non-régression** : `src/modules/lohn/__tests__` entier — **1895 tests, 173 fichiers, tous verts** ;
+plus les 16 fichiers du Verlauf (212 tests).
+
+**Et c'est, pour la première fois du lot, un correctif qui devrait VERDIR ses cellules** : le contrôle
+lit `e.grund` du journal du geste rejoué, et le geste porte bien son `grund` dans son entrée. Je ne
+le joue pas moi-même — le train le dira.
+
+**État D2 : 4 des 10 cellules ont un verdict.**

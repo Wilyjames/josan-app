@@ -115,6 +115,16 @@ const _roh = {
       await logEreignis({ domaene: "lohn", aktion: "azk_korrektur_gesetzt",
         akteur: eintrag.akteur, ref: { maId: eintrag.maId, monat: m },
         vorher: null, nachher: `${hText(st)} — ${eintrag.grund}`,
+        // 25.10.2026 · LOT GATE-SWEEP-0 (D2) — LE MOTIF OBLIGATOIRE ENTRE DANS
+        // LA COLONNE DU MOTIF. Il était rangé dans `details.grund` et dans
+        // `nachher` ; la colonne `grund` de l'entrée — celle que `logEreignis`
+        // tient (`...(grund ? { grund } : {})`), que le Verlauf rend en ligne
+        // dédiée (`💬`, VerlaufView.jsx:574) et que l'export CSV sort sous
+        // « Grund » (csv.js:38) — restait VIDE, pour les deux gestes où le
+        // motif est précisément exigé (`AZK_GRUND_FEHLT`, les deux sens).
+        // Mesuré : 178 des 430 appels de `logEreignis` nomment cette colonne.
+        // Rien d'autre ne bouge ici — ni `nachher`, ni `details`, ni une garde.
+        grund: eintrag.grund,
         details: { monat: m, bereich: eintrag.bereich, stunden: st, grund: eintrag.grund } });
     } catch { /* la trace ne défait pas une écriture déjà vraie */ }
     // L'homme dont le compte-temps bouge l'apprend par la cloche (rien en
@@ -146,6 +156,7 @@ const _roh = {
       await logEreignis({ domaene: "lohn", aktion: "azk_korrektur_zurueckgenommen",
         akteur: marke.akteur, ref: { maId: alt.maId, monat: alt.monat },
         vorher: `${hText(alt.stunden)} — ${alt.grund}`, nachher: marke.grund,
+        grund: marke.grund,
         details: { monat: alt.monat, bereich: alt.bereich, stunden: alt.stunden, grund: marke.grund } });
     } catch { /* la trace ne défait pas une écriture déjà vraie */ }
     try {
