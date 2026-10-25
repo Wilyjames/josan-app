@@ -1,0 +1,245 @@
+{
+  "quand": "2026-10-25T09:35:07.316Z",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "geste": "S013 Dokument hinzufügen — GESTE dans l'app, pas un semis",
+  "sujet": {
+    "id": "M01",
+    "nom": "Alice Muster",
+    "type": "Prüfungsschein 150 SA Sakra",
+    "von": "2026-09-21",
+    "bis": "2027-11-02"
+  },
+  "build_servi": [
+    "index-BpVJWF4F.js"
+  ],
+  "selection_avant": {
+    "ok": true,
+    "art": "hauswahl",
+    "treffer": "genau",
+    "text": "Alice Muster",
+    "wert": "rv7s7x8"
+  },
+  "docs_avant": 0,
+  "type_propose_par_le_registre": true,
+  "toast": null,
+  "ligne_visible_apres_clic": false,
+  "ecritures_reseau": [
+    {
+      "horodatage": "2026-10-25T09:35:26.712Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T09:35:27.829Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T09:35:29.980Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T09:35:31.352Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T09:35:31.907Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T09:35:33.073Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T09:35:33.603Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T09:35:36.100Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T09:35:36.444Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T09:35:36.560Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T09:35:36.662Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T09:35:39.939Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T09:35:40.103Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T09:35:40.265Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T09:35:40.491Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T09:35:44.134Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T09:35:44.292Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T09:35:44.516Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T09:35:44.726Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T09:35:48.009Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T09:35:48.181Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T09:35:48.358Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T09:35:48.534Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T09:35:52.027Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T09:35:52.195Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T09:35:52.353Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T09:35:52.510Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T09:36:01.767Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T09:36:03.367Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T09:36:03.597Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T09:36:05.132Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T09:36:05.552Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T09:36:06.832Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T09:36:07.330Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    }
+  ],
+  "nb_ecritures_reseau": 34,
+  "selection_apres": {
+    "ok": true,
+    "art": "hauswahl",
+    "treffer": "genau",
+    "text": "Alice Muster",
+    "wert": "rv7s7x8"
+  },
+  "docs_apres": 0,
+  "persiste_apres_rechargement": false,
+  "texte_kasten_apres": "🗄️ UNTERLAGENKASTEN — JE MITARBEITER Alice Muster ▾ 🧩 Funktionen: keine ✎ bearbeiten ⛓️ Aufnahme starten 🛡 Pflichten und Deckung SPERRENDE PFLICHT OFFEN Umfang: 15 · nicht bewertet: 0 · sperrend: 15 Nachweis · Prüfungsschein NACHWEIS FEHLT Fehlt: die erlaubte vollständige Suche hat keinen zulässigen Nachweis gefunden. Keine Frist im Fachbereich hinterlegt. · Freigabe: verwaltung ＋ Nachweis hinzufügen Nachweis · Prüfungsschein 275 MO LF Monteur / Lokführer NACHWEIS FEHLT Fehlt: die erlaubte vo",
+  "verdict": "ROUGE — le geste ne persiste toujours pas",
+  "preuves": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/temps4-geste-25-10"
+}
