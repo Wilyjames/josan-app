@@ -100,6 +100,27 @@ panne invisible.
 grep -c kein_schluessel dist/assets/push-*.js     # doit rendre 0
 ```
 
+## 3 bis. DEPUIS QUELLE TÊTE POSER — un fait que rien n'écrivait
+
+Cette branche `pose-train24` est la tête du train **plus des documents**, rien
+d'autre. Mesuré :
+
+```
+git diff --stat 5037cec25 pose-train24 -- src/ supabase/     → VIDE
+```
+
+Donc poser depuis `pose-train24` ou depuis `5037cec25` produit **le même paquet,
+au bit près** : aucun fichier embarqué ne diffère. Tu peux rester sur la branche.
+
+**Mais sache ce que le témoin écrira.** `scripts/deploy-zeuge.mjs` enregistre le
+`git rev-parse --short HEAD` du moment — donc, depuis cette branche, le commit
+d'un document, et non `5037cec2`. Le témoin est ce qui permet à la porte de
+production de distinguer « le staging n'a rien reçu » de « le staging a reçu ce
+build ». Deux conduites possibles, l'une ou l'autre, jamais au hasard :
+- poser depuis `5037cec25` en détaché, pour que le témoin nomme la tête du train ;
+- ou rester sur la branche **et écrire dans ton rapport** que le témoin nomme un
+  commit de documentation, avec la mesure ci-dessus qui prouve l'identité du paquet.
+
 ## 4. LA POSE, PUIS L'ARRÊT
 
 ```
@@ -162,6 +183,13 @@ lohn_sonderfall_gesetzt lohn_sonderfall_aufgehoben
 `azk_korrektur` est un **préfixe** des deux codes corrigés : un `grep azk_korrektur`
 rend les trois et fond le témoin dans ce qu'il devait contrôler. Compare le code
 entier (`=== "azk_korrektur"`), ou ancre le motif.
+
+**Et seule cette famille-là l'exige.** Mesuré : `src/` n'émet que **cinq** codes
+dans ces deux familles —
+`azk_korrektur`, `azk_korrektur_gesetzt`, `azk_korrektur_zurueckgenommen`,
+`lohn_sonderfall_gesetzt`, `lohn_sonderfall_aufgehoben`.
+Côté `lohn_sonderfall_*` aucun n'est préfixe de l'autre, et `lohn_sonderfall` nu
+n'est **pas** un code émis : le piège ne concerne que `azk_korrektur`.
 
 Les 4 portes à viser : `azkKorrekturRepository.korrigieren`, `.zuruecknehmen`,
 `sonderfallRepository.setzen`, `.aufheben`. Le train y ajoute exactement 4 lignes
