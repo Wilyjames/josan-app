@@ -256,10 +256,49 @@ Trois conséquences :
    les cinq.
 2. **Ce n'est pas une affaire de « semis incomplet »** : aucun semis ne
    déboucherait, puisque personne dans la base n'est `planbar`.
-3. **La question est bien de SOLL, et elle est plus large que SIM5.** Un
-   réglage qui bloque 110 personnes sur 110 est soit voulu (et alors la
-   campagne ne peut pas planifier, point), soit un reste de configuration — et
-   dans les deux cas, trancher appartient à Wilfrid, pas à un lot.
+3. **La question est bien de SOLL, et elle est plus large que SIM5.**
+
+### ⟶ CORRECTION, 25.10 — « soit voulu, soit un reste de configuration » est TRANCHÉ : c'est VOULU
+
+J'avais laissé l'alternative ouverte. La coordination m'a donné deux
+références de source ; **je les ai vérifiées moi-même avant de les reprendre**,
+et elles tiennent toutes les deux :
+
+- **`src/modules/verwaltung/repository.js:1618`**, en toutes lettres :
+  « Sous le régime strict (`auch_fehlend`, **celui du monde VT2609** et de
+  toute maison qui l'a choisi) ». Le régime strict n'est donc pas un accident :
+  c'est celui de ce monde, et le réglage a été construit exprès (décision
+  maison du 24.07, en-tête de `logic.js:245-262`, qui prévient lui-même que
+  « le passage au régime strict peut bloquer beaucoup de monde d'un coup :
+  c'est une décision d'exploitation, prise sciemment dans les réglages »).
+- **`src/modules/koordination/logic.js:1786`**, mesure **en production du
+  22.08** : « des 69 bloqués, **68 n'ont AUCUN document au dossier** (« fehlt »)
+  et le dernier n'en a qu'un, valable, dont le contrôle a été retiré. **Pas un
+  seul document périmé dans toute la maison.** »
+
+**Mon 110/110 du staging n'est donc pas une anomalie de SIM5** : c'est le même
+phénomène, deux mois plus tôt, sur le vrai parc. Ce que je prenais pour la
+signature d'une configuration oubliée est la signature **normale** de ce
+régime dans cette maison.
+
+**Et cela corrige une prémisse des consignes elles-mêmes.** `CONSIGNES-SIM5.md`
+§0 bis (22.10, 14 h 30) écrit que le staging sur `auch_fehlend` est « **un
+reste de campagne antérieure, comme l'octobre clos** », et c'est sur cette
+lecture que reposait la décision d'y remettre `nur_abgelaufen`. La source dit
+autre chose : c'est le régime du monde VT2609, et la production le portait
+aussi en août. **La prémisse « reste de campagne » ne tient pas** — ce qui ne
+tranche pas la décision, mais la déplace : basculer le régime ne serait pas
+« remettre le standard », ce serait **désarmer une garde** (« sans preuve
+d'habilitation, personne ne monte sur la voie ») à l'échelle du monde.
+
+Ce qui ne change pas : **ce n'est toujours pas à un lot de trancher**, et
+toujours pas à moi.
+
+⚠ Un point que je ne surinterprète pas : ces deux sources établissent que le
+régime strict est **un choix assumé de cette maison**. Elles ne prouvent pas,
+à elles seules, que la valeur présente **sur le staging aujourd'hui** ait été
+posée sciemment pour SIM5. Elles déplacent fortement la balance ; elles ne la
+ferment pas.
 
 ---
 
