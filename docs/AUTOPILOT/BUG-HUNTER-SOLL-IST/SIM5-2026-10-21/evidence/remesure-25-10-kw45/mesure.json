@@ -1,0 +1,12 @@
+{
+  "quand": "2026-10-25T08:01:06.508Z",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "semis": "AUCUN — arrete au temps ②",
+  "A_table_qualifications": {
+    "resultat": "SANS MESURE — ENOENT: no such file or directory, open '/home/user/josan-app/.env'"
+  },
+  "B_m03_kw45": {
+    "resultat": "SANS MESURE — ENOENT: no such file or directory, open '/home/user/josan-app/.env'"
+  },
+  "preuves": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/remesure-25-10-kw45"
+}
