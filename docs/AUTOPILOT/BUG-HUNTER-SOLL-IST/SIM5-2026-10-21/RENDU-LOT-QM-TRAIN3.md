@@ -96,7 +96,8 @@ cadre).
 | 9 | **A14** — cocher chaque point de la Baustellen-Checkliste | **BLOCKED_ENV** | **Non mesurable sous `p-rolle-qm`, et par construction correcte de l'app.** Détail au §④ |
 | 10 | `DEP-qm-M01` (objet de M01) | **objet TROUVÉ** — cellule **pas PASS** | Détail au §⑤ |
 | 11 | `DEP-qm-M02..M05` | **BLOCKED_ENV** — cause **vérifiée** ce jour | Détail au §⑤ |
-| 12 | `/ln` et `/verlauf` | **BLOCKED_ENV** | Les deux seules vues permises qui **restent sur « Wird geladen »** après 2,5 s + 1,2 s d'attente. Même symptôme que la saturation du 22.10, sur deux écrans seulement et non sur vingt |
+| 12 | `/verlauf` | ~~BLOCKED_ENV~~ → **PASS** | **Mon verdict était faux, et c'est la patience qui l'a dit.** Repris avec 150 s : l'écran se **pose après 25,1 s**. Écran LENT, pas mort. Voir §⑪ |
+| 13 | `/ln` | **BLOCKED_ENV** (cause précisée) | Repris avec 150 s : **jamais posé**. Coque et titre rendus, mais un volet reste sur « Wird geladen » les 150 s entières, courbe plate. Voir §⑪ |
 
 ---
 
@@ -299,6 +300,104 @@ Sous `evidence/LOT-QM-TRAIN3/` :
 
 ---
 
+## ⑪ PASSE PATIENTE (3/n) — UNE CORRECTION DE MON PROPRE VERDICT, ET UN BUILD QUI A CHANGÉ
+
+### ⚠ Le build a changé ENTRE mes passes — les résultats ne se mélangent pas
+
+Les passes ① à ③ ont toutes été faites sur **`index-C6paDQ0l`**, relu à
+l'écran à chaque fois. Cette quatrième passe a lu, **premier geste**,
+**`index-BpVJWF4F`**. Le staging a donc été redéployé entre-temps — très
+probablement la fonte du **train 19** annoncée par la coordination, qui
+contient ce lot même (2/n `b3a2b56ed`).
+
+La règle de la ligne QM (`etat/TRAIN-QM.json`, consigne de reprise §0 :
+« relire `build_servi` affiché à l'écran — si différent de ce qui est noté
+ici, le noter et ne traiter aucun résultat » ) s'applique :
+**les verdicts du §③ valent sur `C6paDQ0l`, ceux de ce §⑪ sur `BpVJWF4F`, et
+les deux ne se combinent pas.** Je ne reconduis rien en silence d'un build à
+l'autre, et je ne « mets pas à jour » les §③-⑥ avec des mesures d'un autre
+paquet.
+
+> **Demande à la coordination** : si le perimètre doit être certifié sur le
+> build de production du train 19, il faut **re-jouer le balayage** (35 + 33 +
+> 7) sur `BpVJWF4F`. L'instrument est écrit, rejouable et prend ~12 min.
+
+### `/verlauf` : mon BLOCKED_ENV était faux
+
+J'avais écrit `/verlauf` « reste sur Wird geladen » **sur 3,7 s d'attente**
+(2,5 s d'arrivée + 1,2 s). Repris avec 150 s de patience et un regard toutes
+les 5 s :
+
+| seconde | état | caractères | ancres d'écran |
+|---|---|---|---|
+| 0 → 20,1 | charge | 1 023 | 13 |
+| **25,1** | **posé** | **31 317** | **22** |
+
+L'écran se pose, complet : `verlauf.liste`, `verlauf.filter-bereich`,
+`verlauf.filter-person`, `verlauf.filter-zeitraum`, `verlauf.suche`, titre
+« 🧾 VERLAUF — WER HAT WAS GETAN ⬇ CSV ». **C'est un écran LENT (≈ 25 s), pas
+un écran mort**, et mon verdict précédent disait le contraire. Il est corrigé
+ici, et la cause de l'erreur est dans l'instrument, pas dans l'app : un budget
+d'attente taillé pour balayer trente-cinq écrans ne vaut rien pour prononcer
+« bloqué » sur un seul.
+
+### `/ln` : jamais posé en 150 s, et la courbe dit où ça coince
+
+| seconde | état | caractères | ancres d'écran |
+|---|---|---|---|
+| 0 → 150 | **charge, sans interruption** | 13 575 → 13 579 (plat) | **27** (plat) |
+
+Aucun refus, aucune erreur. La **coque est rendue** — titre « 🎯 WOMIT
+ANFANGEN », « 06 BAUSTELLEN­BOXEN OHNE LN · 19.10-25.10.26 », ancre `ln`
+présente, 27 ancres d'écran — mais **un volet reste sur « Wird geladen »
+pendant les 150 s entières**, et le compteur de caractères ne bouge pas de
+4 signes en deux minutes et demie.
+
+Ce n'est donc **pas** la saturation globale du 22.10 (qui prenait tous les
+écrans) : c'est **un écran rendu dont un volet ne résout jamais**, sur un
+staging où les 34 autres vues du profil se posent. `BLOCKED_ENV` tenu, mais
+la cause est maintenant **nommée et bornée** plutôt que « charge
+environnementale ».
+
+> **Candidat à router** : `BLANC-CANDIDAT-QM-LN-VOLET-SANS-FIN-01` — `/ln`
+> sous `p-rolle-qm`, volet jamais résolu en 150 s, coque et titre rendus,
+> courbe plate, build `BpVJWF4F`. Une contre-épreuve sous un autre profil qui
+> a `ln` (master, chefin, teamleiter, lnb) dirait si c'est le profil ou
+> l'écran — elle n'est pas de ce lot (autre compte).
+
+### A14 : la case reste fermée au qm, mais le chemin pour l'ouvrir est connu
+
+Les 14 ancres `checkliste.*` sont présentes, et **4 boutons, tous ACTIFS** :
+
+| bouton | état | ce que ça veut dire |
+|---|---|---|
+| `checkliste.akte-anlegen` « Akte anlegen und Entwurf erzeugen » | **ACTIF** | Le qm **peut** créer l'Akte : il détient le droit `akte` (`SCHREIB_BEREICHE.akte`) |
+| `checkliste.alle-anzeigen` « Alle anzeigen (6) » | ACTIF | 6 points, lecture |
+| `checkliste.version-oeffnen` « Version 1 · 2026-10-08 » | ACTIF | lecture d'une version |
+| `checkliste.schliessen` « ✕ » | ACTIF | pur fermer |
+
+Et toujours **18 `.ckl-box` inertes, 0 `.ckl-box-btn`** : sur le build du
+train 19 comme sur le précédent, **cocher un point n'est pas offert au qm**.
+
+**Je n'ai pressé aucun des quatre** — `akte-anlegen` créerait une Akte, donc
+une donnée.
+
+Le verdict d'A14 ne change pas, mais sa forme se précise utilement : **le
+chemin pour le débloquer est désormais connu, et il demande trois gestes de
+trois acteurs différents** —
+
+1. **créer l'Akte** : le **qm lui-même** peut le faire (bouton actif, droit
+   `akte`) — il faut l'autorisation d'écrire, que ce lot n'a pas ;
+2. **fixer l'`Eigentum der Maßnahme`** au Baustellenkasten du Wochenplan,
+   sans quoi la section A reste close par conception ;
+3. **cocher les points** : un profil qui écrit `projekte`
+   (`master`, `chefin`, `statistiker`, `projektmanager`) — **jamais le qm**.
+
+C'est ce qui rend le re-routage demandé au §④ non pas administratif mais
+nécessaire : **aucun acteur unique ne peut fermer A14.**
+
+---
+
 ## ⑩ CE QUE CE RENDU DEMANDE À LA COORDINATION
 
 1. **Trancher le périmètre** : si « + 2 » voulait dire la lecture (b) du §①,
@@ -311,3 +410,10 @@ Sous `evidence/LOT-QM-TRAIN3/` :
 4. **Router le candidat** `ABW-CANDIDAT-QM-ANTR-ABWESENHEIT-ERFASSEN-01` (§⑥).
 5. **Porter à Wilfrid** la question `SOLL-TO-DECIDE-QM-AU-BESCHEINIGUNG-01`
    (§⑥) : le profil QM doit-il pouvoir télécharger une AU-Bescheinigung ?
+6. **Décider si le périmètre doit être re-certifié sur `index-BpVJWF4F`**
+   (le build du train 19) : les §③-⑥ valent sur `C6paDQ0l`, et les deux
+   builds ne se combinent pas (§⑪).
+7. **Router** `BLANC-CANDIDAT-QM-LN-VOLET-SANS-FIN-01` (§⑪) et faire poser la
+   contre-épreuve sous un autre profil qui détient `ln`.
+8. **Noter que A14 demande trois gestes de trois acteurs** (§⑪) : aucun acteur
+   seul ne peut le fermer.
