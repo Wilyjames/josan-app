@@ -1,0 +1,2645 @@
+{
+  "lot": "lot-mesures-qm-train3",
+  "bloc": 6,
+  "titel": "le filtre par domaine, par sa vraie porte",
+  "erzeugtAm": "2026-10-25T11:38:26.610Z",
+  "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "konto": "p-rolle-qm",
+  "plafond_anzeige": 150,
+  "morceau": {
+    "rand_anfang": {
+      "ok": true,
+      "status": 200,
+      "morceau": "index-BpVJWF4F",
+      "gelesenAm": "2026-10-25T11:38:26.992Z"
+    },
+    "rand_ende": {
+      "ok": true,
+      "status": 200,
+      "morceau": "index-BpVJWF4F",
+      "gelesenAm": "2026-10-25T11:41:50.925Z"
+    },
+    "fenster_anfang": "index-BpVJWF4F",
+    "fenster_ende": "index-BpVJWF4F",
+    "relevés": 4,
+    "gemischt": false,
+    "verdict": "bloc homogène sur index-BpVJWF4F"
+  },
+  "gesten": [
+    {
+      "was": "déplier l'archive",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "ouvrir la feuille du filtre",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "choisir le domaine « abwesenheit »",
+      "ok": false,
+      "grund": "option absente de la feuille rouverte"
+    },
+    {
+      "was": "choisir le domaine « anschlaege »",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "choisir le domaine « antraege »",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "choisir le domaine « audit »",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "choisir le domaine « bestaetigung »",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "choisir le domaine « chat »",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "choisir le domaine « dateien »",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "choisir le domaine « dokumentation »",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "choisir le domaine « durchfuehrung »",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "choisir le domaine « fahrgemeinschaft »",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "choisir le domaine « fuhrpark »",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "choisir le domaine « koordination »",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "choisir le domaine « kraftstoff »",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "choisir le domaine « ln »",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "choisir le domaine « lohn »",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "choisir le domaine « material »",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "choisir le domaine « notation »",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "choisir le domaine « notifications »",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "choisir le domaine « plan »",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "choisir le domaine « planung »",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "choisir le domaine « projekte »",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "choisir le domaine « stammdaten »",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "choisir le domaine « statistik »",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "choisir le domaine « system »",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "choisir le domaine « unterkunft »",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "choisir le domaine « verwaltung »",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "choisir le domaine « zeitbefund »",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "choisir le domaine « zugaenge »",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "revenir à « alle Bereiche »",
+      "ok": true,
+      "grund": null
+    }
+  ],
+  "archiv": {
+    "kpis": [
+      {
+        "wert": "610+",
+        "schild": "Einträge (aktuell)"
+      },
+      {
+        "wert": "16",
+        "schild": "heute"
+      },
+      {
+        "wert": "28",
+        "schild": "Bereiche"
+      },
+      {
+        "wert": "20241",
+        "schild": "im Archiv"
+      }
+    ],
+    "listen_zeile": "21867 Einträge· angezeigt: 150"
+  },
+  "optionen": [
+    {
+      "wert": "",
+      "text": "alle Bereiche✓",
+      "gesperrt": false
+    },
+    {
+      "wert": "abwesenheit",
+      "text": "• abwesenheit",
+      "gesperrt": false
+    },
+    {
+      "wert": "anschlaege",
+      "text": "📌 Schwarzes Brett",
+      "gesperrt": false
+    },
+    {
+      "wert": "antraege",
+      "text": "📨 Anträge",
+      "gesperrt": false
+    },
+    {
+      "wert": "audit",
+      "text": "• audit",
+      "gesperrt": false
+    },
+    {
+      "wert": "bestaetigung",
+      "text": "🟢 Bestätigung",
+      "gesperrt": false
+    },
+    {
+      "wert": "chat",
+      "text": "💬 Chat",
+      "gesperrt": false
+    },
+    {
+      "wert": "dateien",
+      "text": "📎 Dateien",
+      "gesperrt": false
+    },
+    {
+      "wert": "dokumentation",
+      "text": "• dokumentation",
+      "gesperrt": false
+    },
+    {
+      "wert": "durchfuehrung",
+      "text": "✓ Durchführung",
+      "gesperrt": false
+    },
+    {
+      "wert": "fahrgemeinschaft",
+      "text": "🚗 Fahrgemeinschaft",
+      "gesperrt": false
+    },
+    {
+      "wert": "fuhrpark",
+      "text": "🚐 Fuhrpark",
+      "gesperrt": false
+    },
+    {
+      "wert": "koordination",
+      "text": "🎯 Koordination",
+      "gesperrt": false
+    },
+    {
+      "wert": "kraftstoff",
+      "text": "⛽ Kraftstoff",
+      "gesperrt": false
+    },
+    {
+      "wert": "ln",
+      "text": "✅ Leistungsnachweise",
+      "gesperrt": false
+    },
+    {
+      "wert": "lohn",
+      "text": "💶 Lohn",
+      "gesperrt": false
+    },
+    {
+      "wert": "material",
+      "text": "📦 Material",
+      "gesperrt": false
+    },
+    {
+      "wert": "notation",
+      "text": "⭐ Bewertung",
+      "gesperrt": false
+    },
+    {
+      "wert": "notifications",
+      "text": "• notifications",
+      "gesperrt": false
+    },
+    {
+      "wert": "plan",
+      "text": "• plan",
+      "gesperrt": false
+    },
+    {
+      "wert": "planung",
+      "text": "🗓 Einsatzplanung",
+      "gesperrt": false
+    },
+    {
+      "wert": "projekte",
+      "text": "• projekte",
+      "gesperrt": false
+    },
+    {
+      "wert": "stammdaten",
+      "text": "• stammdaten",
+      "gesperrt": false
+    },
+    {
+      "wert": "statistik",
+      "text": "📊 Statistik",
+      "gesperrt": false
+    },
+    {
+      "wert": "system",
+      "text": "⚙ System",
+      "gesperrt": false
+    },
+    {
+      "wert": "unterkunft",
+      "text": "🏠 Unterkunft",
+      "gesperrt": false
+    },
+    {
+      "wert": "verwaltung",
+      "text": "🗂️ Verwaltung",
+      "gesperrt": false
+    },
+    {
+      "wert": "zeitbefund",
+      "text": "• zeitbefund",
+      "gesperrt": false
+    },
+    {
+      "wert": "zugaenge",
+      "text": "• zugaenge",
+      "gesperrt": false
+    }
+  ],
+  "nach_bereich": [
+    {
+      "bereich": "abwesenheit",
+      "text": "• abwesenheit",
+      "gelesen": false,
+      "grund": "option absente de la feuille rouverte"
+    },
+    {
+      "bereich": "anschlaege",
+      "text": "📌 Schwarzes Brett",
+      "gelesen": true,
+      "zeilen": 7,
+      "am_plafond": false,
+      "mit_grund": 7,
+      "ziel_aktionen": [],
+      "pro_aktion": {
+        "geloescht": {
+          "zeilen": 2,
+          "mit_grund": 2
+        },
+        "anschlag_geaendert": {
+          "zeilen": 3,
+          "mit_grund": 3
+        },
+        "lesung_zurueckgenommen": {
+          "zeilen": 2,
+          "mit_grund": 2
+        }
+      },
+      "zaehler": {
+        "kpis": [
+          {
+            "wert": "610+",
+            "schild": "Einträge (aktuell)"
+          },
+          {
+            "wert": "16",
+            "schild": "heute"
+          },
+          {
+            "wert": "28",
+            "schild": "Bereiche"
+          },
+          {
+            "wert": "20241",
+            "schild": "im Archiv"
+          }
+        ],
+        "listen_zeile": null
+      }
+    },
+    {
+      "bereich": "antraege",
+      "text": "📨 Anträge",
+      "gelesen": true,
+      "zeilen": 128,
+      "am_plafond": false,
+      "mit_grund": 30,
+      "ziel_aktionen": [],
+      "pro_aktion": {
+        "antrag_gestellt": {
+          "zeilen": 12,
+          "mit_grund": 7
+        },
+        "antrag_genehmigt": {
+          "zeilen": 31,
+          "mit_grund": 0
+        },
+        "antrag_telefonisch": {
+          "zeilen": 14,
+          "mit_grund": 14
+        },
+        "antrag_eingereicht": {
+          "zeilen": 57,
+          "mit_grund": 0
+        },
+        "antrag_abgelehnt": {
+          "zeilen": 2,
+          "mit_grund": 2
+        },
+        "antrag_in_pruefung": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "checkin_gebucht": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "tausch_kollege_ja": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "antrag_storniert": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "vorschuss_abgezogen": {
+          "zeilen": 6,
+          "mit_grund": 6
+        },
+        "tausch_kollege_nein": {
+          "zeilen": 1,
+          "mit_grund": 1
+        }
+      },
+      "zaehler": {
+        "kpis": [
+          {
+            "wert": "610+",
+            "schild": "Einträge (aktuell)"
+          },
+          {
+            "wert": "16",
+            "schild": "heute"
+          },
+          {
+            "wert": "28",
+            "schild": "Bereiche"
+          },
+          {
+            "wert": "20241",
+            "schild": "im Archiv"
+          }
+        ],
+        "listen_zeile": null
+      }
+    },
+    {
+      "bereich": "audit",
+      "text": "• audit",
+      "gelesen": true,
+      "zeilen": 11,
+      "am_plafond": false,
+      "mit_grund": 3,
+      "ziel_aktionen": [],
+      "pro_aktion": {
+        "antrag_eingereicht": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "antrag_genehmigt": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "antrag_abgelehnt": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "antrag_in_pruefung": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "antrag_telefonisch": {
+          "zeilen": 2,
+          "mit_grund": 2
+        },
+        "nichtkonformitaet_erfasst": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "nichtkonformitaet_massnahme": {
+          "zeilen": 1,
+          "mit_grund": 0
+        }
+      },
+      "zaehler": {
+        "kpis": [
+          {
+            "wert": "610+",
+            "schild": "Einträge (aktuell)"
+          },
+          {
+            "wert": "16",
+            "schild": "heute"
+          },
+          {
+            "wert": "28",
+            "schild": "Bereiche"
+          },
+          {
+            "wert": "20241",
+            "schild": "im Archiv"
+          }
+        ],
+        "listen_zeile": null
+      }
+    },
+    {
+      "bereich": "bestaetigung",
+      "text": "🟢 Bestätigung",
+      "gelesen": true,
+      "zeilen": 150,
+      "am_plafond": true,
+      "mit_grund": 50,
+      "ziel_aktionen": [],
+      "pro_aktion": {
+        "schicht_bestaetigt": {
+          "zeilen": 67,
+          "mit_grund": 0
+        },
+        "bestaetigung_zurueckgenommen": {
+          "zeilen": 4,
+          "mit_grund": 4
+        },
+        "schicht_offen": {
+          "zeilen": 3,
+          "mit_grund": 3
+        },
+        "whatsapp_rueckmeldung_zurueckgenommen": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "whatsapp_rueckmeldung_validiert": {
+          "zeilen": 25,
+          "mit_grund": 0
+        },
+        "whatsapp_rueckmeldung_erfasst": {
+          "zeilen": 38,
+          "mit_grund": 38
+        },
+        "whatsapp_rueckmeldung_verworfen": {
+          "zeilen": 2,
+          "mit_grund": 2
+        },
+        "bestaetigung_erinnert": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "planungs_fall_entschieden": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "abwesenheit_abgeglichen": {
+          "zeilen": 3,
+          "mit_grund": 0
+        },
+        "schicht_abgelehnt": {
+          "zeilen": 2,
+          "mit_grund": 2
+        },
+        "schicht_pendeln": {
+          "zeilen": 2,
+          "mit_grund": 0
+        }
+      },
+      "zaehler": {
+        "kpis": [
+          {
+            "wert": "610+",
+            "schild": "Einträge (aktuell)"
+          },
+          {
+            "wert": "16",
+            "schild": "heute"
+          },
+          {
+            "wert": "28",
+            "schild": "Bereiche"
+          },
+          {
+            "wert": "20241",
+            "schild": "im Archiv"
+          }
+        ],
+        "listen_zeile": "261 Einträge· angezeigt: 150"
+      }
+    },
+    {
+      "bereich": "chat",
+      "text": "💬 Chat",
+      "gelesen": true,
+      "zeilen": 109,
+      "am_plafond": false,
+      "mit_grund": 0,
+      "ziel_aktionen": [],
+      "pro_aktion": {
+        "nachricht_gesendet": {
+          "zeilen": 84,
+          "mit_grund": 0
+        },
+        "nachricht_zurueckgenommen": {
+          "zeilen": 12,
+          "mit_grund": 0
+        },
+        "nachricht_bearbeitet": {
+          "zeilen": 13,
+          "mit_grund": 0
+        }
+      },
+      "zaehler": {
+        "kpis": [
+          {
+            "wert": "610+",
+            "schild": "Einträge (aktuell)"
+          },
+          {
+            "wert": "16",
+            "schild": "heute"
+          },
+          {
+            "wert": "28",
+            "schild": "Bereiche"
+          },
+          {
+            "wert": "20241",
+            "schild": "im Archiv"
+          }
+        ],
+        "listen_zeile": null
+      }
+    },
+    {
+      "bereich": "dateien",
+      "text": "📎 Dateien",
+      "gelesen": true,
+      "zeilen": 150,
+      "am_plafond": true,
+      "mit_grund": 98,
+      "ziel_aktionen": [],
+      "pro_aktion": {
+        "zugriff_verweigert": {
+          "zeilen": 97,
+          "mit_grund": 97
+        },
+        "ausgangsdokument_version": {
+          "zeilen": 52,
+          "mit_grund": 1
+        },
+        "datei_status_neu": {
+          "zeilen": 1,
+          "mit_grund": 0
+        }
+      },
+      "zaehler": {
+        "kpis": [
+          {
+            "wert": "610+",
+            "schild": "Einträge (aktuell)"
+          },
+          {
+            "wert": "16",
+            "schild": "heute"
+          },
+          {
+            "wert": "28",
+            "schild": "Bereiche"
+          },
+          {
+            "wert": "20241",
+            "schild": "im Archiv"
+          }
+        ],
+        "listen_zeile": "4421 Einträge· angezeigt: 150"
+      }
+    },
+    {
+      "bereich": "dokumentation",
+      "text": "• dokumentation",
+      "gelesen": true,
+      "zeilen": 25,
+      "am_plafond": false,
+      "mit_grund": 0,
+      "ziel_aktionen": [],
+      "pro_aktion": {
+        "dokumentation_archiviert": {
+          "zeilen": 24,
+          "mit_grund": 0
+        },
+        "dokumentation_monat_archiviert": {
+          "zeilen": 1,
+          "mit_grund": 0
+        }
+      },
+      "zaehler": {
+        "kpis": [
+          {
+            "wert": "610+",
+            "schild": "Einträge (aktuell)"
+          },
+          {
+            "wert": "16",
+            "schild": "heute"
+          },
+          {
+            "wert": "28",
+            "schild": "Bereiche"
+          },
+          {
+            "wert": "20241",
+            "schild": "im Archiv"
+          }
+        ],
+        "listen_zeile": null
+      }
+    },
+    {
+      "bereich": "durchfuehrung",
+      "text": "✓ Durchführung",
+      "gelesen": true,
+      "zeilen": 150,
+      "am_plafond": true,
+      "mit_grund": 11,
+      "ziel_aktionen": [],
+      "pro_aktion": {
+        "praesenz_sakra_gemeldet": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "durchfuehrung_durchgefuehrt": {
+          "zeilen": 133,
+          "mit_grund": 0
+        },
+        "durchfuehrung_offen": {
+          "zeilen": 5,
+          "mit_grund": 5
+        },
+        "kontrolle_bestaetigt": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "praesenz_korrigiert": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "durchfuehrung_nicht_durchgefuehrt": {
+          "zeilen": 2,
+          "mit_grund": 2
+        },
+        "korrektur_nachtrag": {
+          "zeilen": 4,
+          "mit_grund": 4
+        }
+      },
+      "zaehler": {
+        "kpis": [
+          {
+            "wert": "610+",
+            "schild": "Einträge (aktuell)"
+          },
+          {
+            "wert": "16",
+            "schild": "heute"
+          },
+          {
+            "wert": "28",
+            "schild": "Bereiche"
+          },
+          {
+            "wert": "20241",
+            "schild": "im Archiv"
+          }
+        ],
+        "listen_zeile": "189 Einträge· angezeigt: 150"
+      }
+    },
+    {
+      "bereich": "fahrgemeinschaft",
+      "text": "🚗 Fahrgemeinschaft",
+      "gelesen": true,
+      "zeilen": 150,
+      "am_plafond": true,
+      "mit_grund": 71,
+      "ziel_aktionen": [],
+      "pro_aktion": {
+        "eingestiegen": {
+          "zeilen": 4,
+          "mit_grund": 0
+        },
+        "fahrt_angelegt": {
+          "zeilen": 11,
+          "mit_grund": 0
+        },
+        "zugriff_verweigert": {
+          "zeilen": 24,
+          "mit_grund": 24
+        },
+        "regeln_geaendert": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "problem_wieder_geoeffnet": {
+          "zeilen": 2,
+          "mit_grund": 2
+        },
+        "problem_geklaert": {
+          "zeilen": 4,
+          "mit_grund": 4
+        },
+        "ausgestiegen": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "fahrt_wiederhergestellt": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "fahrt_geloescht": {
+          "zeilen": 5,
+          "mit_grund": 5
+        },
+        "vorschlaege_berechnet": {
+          "zeilen": 44,
+          "mit_grund": 0
+        },
+        "problem_gemeldet": {
+          "zeilen": 3,
+          "mit_grund": 0
+        },
+        "empfang_bestaetigt": {
+          "zeilen": 3,
+          "mit_grund": 0
+        },
+        "empfang_zurueckgezogen": {
+          "zeilen": 3,
+          "mit_grund": 3
+        },
+        "durchfuehrung_zurueckgenommen": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "durchgefuehrt": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "status_gesetzt": {
+          "zeilen": 8,
+          "mit_grund": 8
+        },
+        "vorschlag_entfernt": {
+          "zeilen": 8,
+          "mit_grund": 8
+        },
+        "bestaetigt": {
+          "zeilen": 6,
+          "mit_grund": 0
+        },
+        "bestaetigung_aufgehoben": {
+          "zeilen": 4,
+          "mit_grund": 4
+        },
+        "geaendert": {
+          "zeilen": 3,
+          "mit_grund": 0
+        },
+        "fahrer_gewechselt": {
+          "zeilen": 7,
+          "mit_grund": 7
+        },
+        "ablehnung_aufgehoben": {
+          "zeilen": 2,
+          "mit_grund": 2
+        },
+        "abgelehnt": {
+          "zeilen": 2,
+          "mit_grund": 2
+        },
+        "mitfahrt_abgesagt": {
+          "zeilen": 1,
+          "mit_grund": 1
+        }
+      },
+      "zaehler": {
+        "kpis": [
+          {
+            "wert": "610+",
+            "schild": "Einträge (aktuell)"
+          },
+          {
+            "wert": "16",
+            "schild": "heute"
+          },
+          {
+            "wert": "28",
+            "schild": "Bereiche"
+          },
+          {
+            "wert": "20241",
+            "schild": "im Archiv"
+          }
+        ],
+        "listen_zeile": "383 Einträge· angezeigt: 150"
+      }
+    },
+    {
+      "bereich": "fuhrpark",
+      "text": "🚐 Fuhrpark",
+      "gelesen": true,
+      "zeilen": 146,
+      "am_plafond": false,
+      "mit_grund": 10,
+      "ziel_aktionen": [],
+      "pro_aktion": {
+        "zuordnung_periode_bearbeitet": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "kfz_kosten_geaendert": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "kfz_kosten_erfasst": {
+          "zeilen": 21,
+          "mit_grund": 0
+        },
+        "versicherung_angelegt": {
+          "zeilen": 4,
+          "mit_grund": 0
+        },
+        "fuehrerschein_gesetzt": {
+          "zeilen": 15,
+          "mit_grund": 0
+        },
+        "zuordnung_periode_geloescht": {
+          "zeilen": 4,
+          "mit_grund": 0
+        },
+        "fahrzeug_uebernommen": {
+          "zeilen": 8,
+          "mit_grund": 0
+        },
+        "fahrzeug_dokument_angelegt": {
+          "zeilen": 4,
+          "mit_grund": 0
+        },
+        "fahrzeug_geaendert": {
+          "zeilen": 9,
+          "mit_grund": 0
+        },
+        "zuordnung_periode_gespeichert": {
+          "zeilen": 3,
+          "mit_grund": 0
+        },
+        "fahrzeug_angelegt": {
+          "zeilen": 15,
+          "mit_grund": 0
+        },
+        "panne_gemeldet": {
+          "zeilen": 5,
+          "mit_grund": 0
+        },
+        "fahrzeug_anfrage_gestellt": {
+          "zeilen": 10,
+          "mit_grund": 10
+        },
+        "versicherung_geloescht": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "versicherung_geaendert": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "panne_status_gesetzt": {
+          "zeilen": 10,
+          "mit_grund": 0
+        },
+        "zuordnung_beendet": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "fahrzeug_ereignis_angelegt": {
+          "zeilen": 7,
+          "mit_grund": 0
+        },
+        "fahrzeug_ereignis_geloescht": {
+          "zeilen": 3,
+          "mit_grund": 0
+        },
+        "fahrzeug_geloescht": {
+          "zeilen": 3,
+          "mit_grund": 0
+        },
+        "kfz_kosten_geloescht": {
+          "zeilen": 3,
+          "mit_grund": 0
+        },
+        "fahrzeug_anfrage_erledigt": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "fahrzeug_dokument_geloescht": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "zuordnung_angelegt": {
+          "zeilen": 9,
+          "mit_grund": 0
+        },
+        "fahrzeug_zurueckgegeben": {
+          "zeilen": 4,
+          "mit_grund": 0
+        }
+      },
+      "zaehler": {
+        "kpis": [
+          {
+            "wert": "610+",
+            "schild": "Einträge (aktuell)"
+          },
+          {
+            "wert": "16",
+            "schild": "heute"
+          },
+          {
+            "wert": "28",
+            "schild": "Bereiche"
+          },
+          {
+            "wert": "20241",
+            "schild": "im Archiv"
+          }
+        ],
+        "listen_zeile": null
+      }
+    },
+    {
+      "bereich": "koordination",
+      "text": "🎯 Koordination",
+      "gelesen": true,
+      "zeilen": 150,
+      "am_plafond": true,
+      "mit_grund": 18,
+      "ziel_aktionen": [],
+      "pro_aktion": {
+        "aufgabe_geaendert": {
+          "zeilen": 7,
+          "mit_grund": 0
+        },
+        "aufgabe_angelegt": {
+          "zeilen": 34,
+          "mit_grund": 0
+        },
+        "aufgabe_geloescht": {
+          "zeilen": 7,
+          "mit_grund": 6
+        },
+        "bericht_erstellt": {
+          "zeilen": 10,
+          "mit_grund": 0
+        },
+        "aufgabe_organisation_vorgeschlagen": {
+          "zeilen": 7,
+          "mit_grund": 0
+        },
+        "aufgabe_status_geaendert": {
+          "zeilen": 35,
+          "mit_grund": 0
+        },
+        "bericht_archiviert": {
+          "zeilen": 4,
+          "mit_grund": 0
+        },
+        "bericht_wiederhergestellt": {
+          "zeilen": 2,
+          "mit_grund": 2
+        },
+        "bericht_status": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "ziel_angelegt": {
+          "zeilen": 11,
+          "mit_grund": 0
+        },
+        "aufgabe_nachricht_gesendet": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "aufgabe_organisation_zurueckgezogen": {
+          "zeilen": 4,
+          "mit_grund": 4
+        },
+        "aufgabe_organisation_akzeptiert": {
+          "zeilen": 5,
+          "mit_grund": 0
+        },
+        "ziel_geloescht": {
+          "zeilen": 3,
+          "mit_grund": 1
+        },
+        "ziel_gemeldet": {
+          "zeilen": 3,
+          "mit_grund": 0
+        },
+        "ziel_status_geaendert": {
+          "zeilen": 7,
+          "mit_grund": 0
+        },
+        "aufgabe_pruefung_aufgehoben": {
+          "zeilen": 2,
+          "mit_grund": 2
+        },
+        "aufgabe_unzureichend": {
+          "zeilen": 2,
+          "mit_grund": 2
+        },
+        "ziel_unzureichend": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "bericht_geloescht": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "bericht_gelesen_markiert": {
+          "zeilen": 1,
+          "mit_grund": 0
+        }
+      },
+      "zaehler": {
+        "kpis": [
+          {
+            "wert": "610+",
+            "schild": "Einträge (aktuell)"
+          },
+          {
+            "wert": "16",
+            "schild": "heute"
+          },
+          {
+            "wert": "28",
+            "schild": "Bereiche"
+          },
+          {
+            "wert": "20241",
+            "schild": "im Archiv"
+          }
+        ],
+        "listen_zeile": "167 Einträge· angezeigt: 150"
+      }
+    },
+    {
+      "bereich": "kraftstoff",
+      "text": "⛽ Kraftstoff",
+      "gelesen": true,
+      "zeilen": 150,
+      "am_plafond": true,
+      "mit_grund": 38,
+      "ziel_aktionen": [],
+      "pro_aktion": {
+        "tankbeleg_geloescht": {
+          "zeilen": 24,
+          "mit_grund": 22
+        },
+        "tankbeleg_direkt_angelegt": {
+          "zeilen": 22,
+          "mit_grund": 0
+        },
+        "anfrage_abgelehnt": {
+          "zeilen": 14,
+          "mit_grund": 0
+        },
+        "aufrechnung_freigeschaltet": {
+          "zeilen": 4,
+          "mit_grund": 0
+        },
+        "anfrage_eingereicht": {
+          "zeilen": 30,
+          "mit_grund": 0
+        },
+        "belegverlust_zurueckgenommen": {
+          "zeilen": 2,
+          "mit_grund": 2
+        },
+        "belegverlust": {
+          "zeilen": 2,
+          "mit_grund": 2
+        },
+        "anfrage_angenommen": {
+          "zeilen": 18,
+          "mit_grund": 0
+        },
+        "anfrage_wieder_geoeffnet": {
+          "zeilen": 3,
+          "mit_grund": 3
+        },
+        "tankbeleg_erinnert": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "freigabe_korrigiert": {
+          "zeilen": 2,
+          "mit_grund": 2
+        },
+        "tankbeleg_wiederhergestellt": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "pruefung_wieder_geoeffnet": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "beleg_ergaenzt": {
+          "zeilen": 5,
+          "mit_grund": 5
+        },
+        "tankbeleg_geprueft": {
+          "zeilen": 16,
+          "mit_grund": 0
+        },
+        "tankbeleg_eingereicht": {
+          "zeilen": 3,
+          "mit_grund": 0
+        },
+        "lohnabzug_vorgeschlagen": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "lohnabzug_bestaetigt": {
+          "zeilen": 1,
+          "mit_grund": 0
+        }
+      },
+      "zaehler": {
+        "kpis": [
+          {
+            "wert": "610+",
+            "schild": "Einträge (aktuell)"
+          },
+          {
+            "wert": "16",
+            "schild": "heute"
+          },
+          {
+            "wert": "28",
+            "schild": "Bereiche"
+          },
+          {
+            "wert": "20241",
+            "schild": "im Archiv"
+          }
+        ],
+        "listen_zeile": "216 Einträge· angezeigt: 150"
+      }
+    },
+    {
+      "bereich": "ln",
+      "text": "✅ Leistungsnachweise",
+      "gelesen": true,
+      "zeilen": 150,
+      "am_plafond": true,
+      "mit_grund": 71,
+      "ziel_aktionen": [],
+      "pro_aktion": {
+        "sakra_nachricht": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "tankbeleg_aufgehoben": {
+          "zeilen": 37,
+          "mit_grund": 37
+        },
+        "datei_geloescht": {
+          "zeilen": 23,
+          "mit_grund": 22
+        },
+        "tankbeleg_anr_zugeordnet": {
+          "zeilen": 22,
+          "mit_grund": 0
+        },
+        "klaerung_beantwortet": {
+          "zeilen": 5,
+          "mit_grund": 0
+        },
+        "zugriff_verweigert": {
+          "zeilen": 9,
+          "mit_grund": 9
+        },
+        "nachricht_entpinnt": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "tankbeleg_zugeordnet": {
+          "zeilen": 17,
+          "mit_grund": 0
+        },
+        "nachricht_gepinnt": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "sakra_bericht": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "tankbeleg_zeitraum_zugeordnet": {
+          "zeilen": 4,
+          "mit_grund": 0
+        },
+        "klaerung_abgeschlossen": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "klaerung_gefragt": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "ln_zeitraum_akzeptiert": {
+          "zeilen": 4,
+          "mit_grund": 0
+        },
+        "datei_wiederhergestellt": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "ln_anfrage_erinnert": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "ln_angefordert": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "sakra_angeschrieben": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "ln_anr_zugeordnet": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "ln_zeitraum_aufgehoben": {
+          "zeilen": 3,
+          "mit_grund": 3
+        },
+        "ln_zeitraum_manuell": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "ln_erhalten": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "rechnung_manuell_zugeordnet": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "rechnung_zuordnung_aufgehoben": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "ln_neu_zugeordnet": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "ln_hochgeladen": {
+          "zeilen": 1,
+          "mit_grund": 0
+        }
+      },
+      "zaehler": {
+        "kpis": [
+          {
+            "wert": "610+",
+            "schild": "Einträge (aktuell)"
+          },
+          {
+            "wert": "16",
+            "schild": "heute"
+          },
+          {
+            "wert": "28",
+            "schild": "Bereiche"
+          },
+          {
+            "wert": "20241",
+            "schild": "im Archiv"
+          }
+        ],
+        "listen_zeile": "230 Einträge· angezeigt: 150"
+      }
+    },
+    {
+      "bereich": "lohn",
+      "text": "💶 Lohn",
+      "gelesen": true,
+      "zeilen": 150,
+      "am_plafond": true,
+      "mit_grund": 17,
+      "ziel_aktionen": [
+        "azk_korrektur"
+      ],
+      "pro_aktion": {
+        "funktions_zusatz_ausgangswert_geaendert": {
+          "zeilen": 15,
+          "mit_grund": 0
+        },
+        "funktions_zusatz_geaendert": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "fester_stundensatz_geaendert": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "zugriff_verweigert": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "lohn_kondition_gesetzt": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "lohn_tabellen_nachgezogen": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "grundlohn_geaendert": {
+          "zeilen": 6,
+          "mit_grund": 0
+        },
+        "lohn_monat_geschlossen": {
+          "zeilen": 4,
+          "mit_grund": 0
+        },
+        "buero_monat_geschlossen": {
+          "zeilen": 3,
+          "mit_grund": 0
+        },
+        "export_datev": {
+          "zeilen": 5,
+          "mit_grund": 0
+        },
+        "export_csv": {
+          "zeilen": 4,
+          "mit_grund": 0
+        },
+        "buero_monat_geoeffnet": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "export_excel": {
+          "zeilen": 3,
+          "mit_grund": 0
+        },
+        "buero_wiederhergestellt": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "buero_geloescht": {
+          "zeilen": 2,
+          "mit_grund": 2
+        },
+        "buero_pruefung_aufgehoben": {
+          "zeilen": 3,
+          "mit_grund": 3
+        },
+        "buero_geprueft": {
+          "zeilen": 24,
+          "mit_grund": 0
+        },
+        "buero_monat_geprueft": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "export_pdf": {
+          "zeilen": 5,
+          "mit_grund": 0
+        },
+        "buero_bearbeitet": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "buero_erfasst": {
+          "zeilen": 25,
+          "mit_grund": 0
+        },
+        "lohn_freigabe_zurueckgenommen": {
+          "zeilen": 4,
+          "mit_grund": 4
+        },
+        "lohn_freigegeben": {
+          "zeilen": 4,
+          "mit_grund": 0
+        },
+        "azk_korrektur": {
+          "zeilen": 2,
+          "mit_grund": 2
+        },
+        "nachweis_erzeugt": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "absenz_regeln_standard": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "zuschlag_regel_geaendert": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "lohnklaerung_freigegeben": {
+          "zeilen": 6,
+          "mit_grund": 0
+        },
+        "lohnklaerung_geklaert": {
+          "zeilen": 5,
+          "mit_grund": 0
+        },
+        "lohnklaerung_verwerfen_zurueckgenommen": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "lohnklaerung_verworfen": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "lohnklaerung_angelegt": {
+          "zeilen": 6,
+          "mit_grund": 0
+        },
+        "lohnklaerung_freigabe_zurueckgenommen": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "lohnklaerung_gefragt": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "lohn_monat_wieder_geoeffnet": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "abschluss_klaerungen_erledigt": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "lohnklaerung_beantwortet": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "buero_kondition": {
+          "zeilen": 3,
+          "mit_grund": 0
+        }
+      },
+      "zaehler": {
+        "kpis": [
+          {
+            "wert": "610+",
+            "schild": "Einträge (aktuell)"
+          },
+          {
+            "wert": "16",
+            "schild": "heute"
+          },
+          {
+            "wert": "28",
+            "schild": "Bereiche"
+          },
+          {
+            "wert": "20241",
+            "schild": "im Archiv"
+          }
+        ],
+        "listen_zeile": "169 Einträge· angezeigt: 150"
+      }
+    },
+    {
+      "bereich": "material",
+      "text": "📦 Material",
+      "gelesen": true,
+      "zeilen": 129,
+      "am_plafond": false,
+      "mit_grund": 46,
+      "ziel_aktionen": [],
+      "pro_aktion": {
+        "ausgabe_gebucht": {
+          "zeilen": 53,
+          "mit_grund": 11
+        },
+        "rueckgabe_eingereicht": {
+          "zeilen": 17,
+          "mit_grund": 3
+        },
+        "rueckgabe_gebucht": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "ausgabe_storniert": {
+          "zeilen": 10,
+          "mit_grund": 10
+        },
+        "ausgabe_storno_aufgehoben": {
+          "zeilen": 5,
+          "mit_grund": 5
+        },
+        "artikel_angelegt": {
+          "zeilen": 10,
+          "mit_grund": 0
+        },
+        "ausgabe_fehlschlag_aufgehoben": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "ausgabe_fehlgeschlagen": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "rueckgabe_freigegeben": {
+          "zeilen": 11,
+          "mit_grund": 0
+        },
+        "material_schaden": {
+          "zeilen": 2,
+          "mit_grund": 2
+        },
+        "transfer": {
+          "zeilen": 2,
+          "mit_grund": 2
+        },
+        "material_verlust": {
+          "zeilen": 2,
+          "mit_grund": 2
+        },
+        "bewegung_menge_korrigiert": {
+          "zeilen": 2,
+          "mit_grund": 2
+        },
+        "annahme_voll": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "annahme_korrigiert": {
+          "zeilen": 3,
+          "mit_grund": 3
+        },
+        "rueckgabe_abgelehnt": {
+          "zeilen": 2,
+          "mit_grund": 2
+        },
+        "rueckgabe_neu_entschieden": {
+          "zeilen": 2,
+          "mit_grund": 2
+        },
+        "artikel_geaendert": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "qr_einzel_kategorie_gesetzt": {
+          "zeilen": 2,
+          "mit_grund": 0
+        }
+      },
+      "zaehler": {
+        "kpis": [
+          {
+            "wert": "610+",
+            "schild": "Einträge (aktuell)"
+          },
+          {
+            "wert": "16",
+            "schild": "heute"
+          },
+          {
+            "wert": "28",
+            "schild": "Bereiche"
+          },
+          {
+            "wert": "20241",
+            "schild": "im Archiv"
+          }
+        ],
+        "listen_zeile": null
+      }
+    },
+    {
+      "bereich": "notation",
+      "text": "⭐ Bewertung",
+      "gelesen": true,
+      "zeilen": 23,
+      "am_plafond": false,
+      "mit_grund": 13,
+      "ziel_aktionen": [],
+      "pro_aktion": {
+        "bewertung_zurueckgenommen": {
+          "zeilen": 3,
+          "mit_grund": 0
+        },
+        "bewertung_hinzugefuegt": {
+          "zeilen": 4,
+          "mit_grund": 0
+        },
+        "schuldfrage_entschieden": {
+          "zeilen": 12,
+          "mit_grund": 12
+        },
+        "stellungnahme_erstellt": {
+          "zeilen": 3,
+          "mit_grund": 0
+        },
+        "bewertung_geloescht": {
+          "zeilen": 1,
+          "mit_grund": 1
+        }
+      },
+      "zaehler": {
+        "kpis": [
+          {
+            "wert": "610+",
+            "schild": "Einträge (aktuell)"
+          },
+          {
+            "wert": "16",
+            "schild": "heute"
+          },
+          {
+            "wert": "28",
+            "schild": "Bereiche"
+          },
+          {
+            "wert": "20241",
+            "schild": "im Archiv"
+          }
+        ],
+        "listen_zeile": null
+      }
+    },
+    {
+      "bereich": "notifications",
+      "text": "• notifications",
+      "gelesen": true,
+      "zeilen": 150,
+      "am_plafond": true,
+      "mit_grund": 0,
+      "ziel_aktionen": [],
+      "pro_aktion": {
+        "notifications_zurueckgezogen": {
+          "zeilen": 23,
+          "mit_grund": 0
+        },
+        "notifications_gesendet": {
+          "zeilen": 44,
+          "mit_grund": 0
+        },
+        "notification_gesendet": {
+          "zeilen": 83,
+          "mit_grund": 0
+        }
+      },
+      "zaehler": {
+        "kpis": [
+          {
+            "wert": "610+",
+            "schild": "Einträge (aktuell)"
+          },
+          {
+            "wert": "16",
+            "schild": "heute"
+          },
+          {
+            "wert": "28",
+            "schild": "Bereiche"
+          },
+          {
+            "wert": "20241",
+            "schild": "im Archiv"
+          }
+        ],
+        "listen_zeile": "8290 Einträge· angezeigt: 150"
+      }
+    },
+    {
+      "bereich": "plan",
+      "text": "• plan",
+      "gelesen": true,
+      "zeilen": 161,
+      "am_plafond": true,
+      "mit_grund": 13,
+      "ziel_aktionen": [],
+      "pro_aktion": {
+        "notifications_zurueckgezogen": {
+          "zeilen": 6,
+          "mit_grund": 0
+        },
+        "notifications_gesendet": {
+          "zeilen": 3,
+          "mit_grund": 0
+        },
+        "notification_gesendet": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "plan_kasten_uebernommen": {
+          "zeilen": 70,
+          "mit_grund": 0
+        },
+        "plan_kasten_freigegeben": {
+          "zeilen": 63,
+          "mit_grund": 0
+        },
+        "schicht_entfernt": {
+          "zeilen": 4,
+          "mit_grund": 0
+        },
+        "zugriff_verweigert": {
+          "zeilen": 13,
+          "mit_grund": 13
+        }
+      },
+      "zaehler": {
+        "kpis": [
+          {
+            "wert": "610+",
+            "schild": "Einträge (aktuell)"
+          },
+          {
+            "wert": "16",
+            "schild": "heute"
+          },
+          {
+            "wert": "28",
+            "schild": "Bereiche"
+          },
+          {
+            "wert": "20241",
+            "schild": "im Archiv"
+          }
+        ],
+        "listen_zeile": "2061 Einträge· angezeigt: 150"
+      }
+    },
+    {
+      "bereich": "planung",
+      "text": "🗓 Einsatzplanung",
+      "gelesen": true,
+      "zeilen": 222,
+      "am_plafond": true,
+      "mit_grund": 133,
+      "ziel_aktionen": [],
+      "pro_aktion": {
+        "notifications_zurueckgezogen": {
+          "zeilen": 6,
+          "mit_grund": 0
+        },
+        "notifications_gesendet": {
+          "zeilen": 3,
+          "mit_grund": 0
+        },
+        "notification_gesendet": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "plan_kasten_uebernommen": {
+          "zeilen": 32,
+          "mit_grund": 0
+        },
+        "plan_kasten_freigegeben": {
+          "zeilen": 29,
+          "mit_grund": 0
+        },
+        "schicht_status_geaendert": {
+          "zeilen": 17,
+          "mit_grund": 0
+        },
+        "baustelle_teilweise_geloescht": {
+          "zeilen": 89,
+          "mit_grund": 89
+        },
+        "kaskade_wiederaufgenommen": {
+          "zeilen": 43,
+          "mit_grund": 43
+        },
+        "baustelle_geloescht": {
+          "zeilen": 1,
+          "mit_grund": 1
+        }
+      },
+      "zaehler": {
+        "kpis": [
+          {
+            "wert": "610+",
+            "schild": "Einträge (aktuell)"
+          },
+          {
+            "wert": "16",
+            "schild": "heute"
+          },
+          {
+            "wert": "28",
+            "schild": "Bereiche"
+          },
+          {
+            "wert": "20241",
+            "schild": "im Archiv"
+          }
+        ],
+        "listen_zeile": "1259 Einträge· angezeigt: 150"
+      }
+    },
+    {
+      "bereich": "projekte",
+      "text": "• projekte",
+      "gelesen": true,
+      "zeilen": 151,
+      "am_plafond": true,
+      "mit_grund": 15,
+      "ziel_aktionen": [],
+      "pro_aktion": {
+        "projekt_geaendert": {
+          "zeilen": 88,
+          "mit_grund": 0
+        },
+        "machbarkeit_variante_gespeichert": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "projekt_angelegt": {
+          "zeilen": 18,
+          "mit_grund": 0
+        },
+        "projekt_geloescht": {
+          "zeilen": 4,
+          "mit_grund": 4
+        },
+        "baustelle_teilweise_geloescht": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "eintrag_richtiggestellt": {
+          "zeilen": 2,
+          "mit_grund": 2
+        },
+        "nachtrag_eingereicht": {
+          "zeilen": 7,
+          "mit_grund": 0
+        },
+        "nachtrag_pruefung": {
+          "zeilen": 7,
+          "mit_grund": 0
+        },
+        "nachtrag_erfasst": {
+          "zeilen": 9,
+          "mit_grund": 0
+        },
+        "katalog_preis": {
+          "zeilen": 7,
+          "mit_grund": 0
+        },
+        "nachtrag_genehmigt": {
+          "zeilen": 5,
+          "mit_grund": 5
+        },
+        "nachtrag_abgelehnt": {
+          "zeilen": 2,
+          "mit_grund": 2
+        }
+      },
+      "zaehler": {
+        "kpis": [
+          {
+            "wert": "610+",
+            "schild": "Einträge (aktuell)"
+          },
+          {
+            "wert": "16",
+            "schild": "heute"
+          },
+          {
+            "wert": "28",
+            "schild": "Bereiche"
+          },
+          {
+            "wert": "20241",
+            "schild": "im Archiv"
+          }
+        ],
+        "listen_zeile": "163 Einträge· angezeigt: 150"
+      }
+    },
+    {
+      "bereich": "stammdaten",
+      "text": "• stammdaten",
+      "gelesen": true,
+      "zeilen": 150,
+      "am_plafond": true,
+      "mit_grund": 114,
+      "ziel_aktionen": [],
+      "pro_aktion": {
+        "mitarbeiter_geaendert": {
+          "zeilen": 28,
+          "mit_grund": 0
+        },
+        "mitarbeiter_angelegt": {
+          "zeilen": 122,
+          "mit_grund": 114
+        }
+      },
+      "zaehler": {
+        "kpis": [
+          {
+            "wert": "610+",
+            "schild": "Einträge (aktuell)"
+          },
+          {
+            "wert": "16",
+            "schild": "heute"
+          },
+          {
+            "wert": "28",
+            "schild": "Bereiche"
+          },
+          {
+            "wert": "20241",
+            "schild": "im Archiv"
+          }
+        ],
+        "listen_zeile": "274 Einträge· angezeigt: 150"
+      }
+    },
+    {
+      "bereich": "statistik",
+      "text": "📊 Statistik",
+      "gelesen": true,
+      "zeilen": 73,
+      "am_plafond": false,
+      "mit_grund": 6,
+      "ziel_aktionen": [],
+      "pro_aktion": {
+        "lohnkosten_hinterlegt": {
+          "zeilen": 4,
+          "mit_grund": 0
+        },
+        "entscheidung_status": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "entscheidung_vorgeschlagen": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "eigene_kosten_wiederhergestellt": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "eigene_kosten_geloescht": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "eigene_kosten_erfasst": {
+          "zeilen": 15,
+          "mit_grund": 0
+        },
+        "wirtschaftregeln_geaendert": {
+          "zeilen": 4,
+          "mit_grund": 0
+        },
+        "rechnung_zeitraum_zurueckgesetzt": {
+          "zeilen": 2,
+          "mit_grund": 2
+        },
+        "rechnung_zeitraum_gesetzt": {
+          "zeilen": 9,
+          "mit_grund": 0
+        },
+        "kosten_zuordnung": {
+          "zeilen": 30,
+          "mit_grund": 1
+        },
+        "kosten_zuordnungen_entschieden": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "kostenmodell_zurueckgesetzt": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "kostenmodell_gesetzt": {
+          "zeilen": 1,
+          "mit_grund": 0
+        }
+      },
+      "zaehler": {
+        "kpis": [
+          {
+            "wert": "610+",
+            "schild": "Einträge (aktuell)"
+          },
+          {
+            "wert": "16",
+            "schild": "heute"
+          },
+          {
+            "wert": "28",
+            "schild": "Bereiche"
+          },
+          {
+            "wert": "20241",
+            "schild": "im Archiv"
+          }
+        ],
+        "listen_zeile": null
+      }
+    },
+    {
+      "bereich": "system",
+      "text": "⚙ System",
+      "gelesen": true,
+      "zeilen": 150,
+      "am_plafond": true,
+      "mit_grund": 150,
+      "ziel_aktionen": [],
+      "pro_aktion": {
+        "zugriff_verweigert": {
+          "zeilen": 3,
+          "mit_grund": 3
+        },
+        "ausstand_nachsenden_abgebrochen": {
+          "zeilen": 17,
+          "mit_grund": 17
+        },
+        "ausstand_automatisch_zusammengefuehrt": {
+          "zeilen": 130,
+          "mit_grund": 130
+        }
+      },
+      "zaehler": {
+        "kpis": [
+          {
+            "wert": "610+",
+            "schild": "Einträge (aktuell)"
+          },
+          {
+            "wert": "16",
+            "schild": "heute"
+          },
+          {
+            "wert": "28",
+            "schild": "Bereiche"
+          },
+          {
+            "wert": "20241",
+            "schild": "im Archiv"
+          }
+        ],
+        "listen_zeile": "2419 Einträge· angezeigt: 150"
+      }
+    },
+    {
+      "bereich": "unterkunft",
+      "text": "🏠 Unterkunft",
+      "gelesen": true,
+      "zeilen": 150,
+      "am_plafond": true,
+      "mit_grund": 106,
+      "ziel_aktionen": [],
+      "pro_aktion": {
+        "belegt": {
+          "zeilen": 6,
+          "mit_grund": 0
+        },
+        "zuordnung_angelegt": {
+          "zeilen": 6,
+          "mit_grund": 0
+        },
+        "geaendert": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "problem_gemeldet": {
+          "zeilen": 5,
+          "mit_grund": 0
+        },
+        "unterkunft_kandidat_angelegt": {
+          "zeilen": 11,
+          "mit_grund": 0
+        },
+        "zugriff_verweigert": {
+          "zeilen": 84,
+          "mit_grund": 84
+        },
+        "unterkunft_kandidat_entfernt": {
+          "zeilen": 7,
+          "mit_grund": 7
+        },
+        "bett_doppelt_belegt": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "vertrag_beendet": {
+          "zeilen": 4,
+          "mit_grund": 4
+        },
+        "vertrag_angelegt": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "zahlung_erfasst": {
+          "zeilen": 4,
+          "mit_grund": 0
+        },
+        "zahlung_geplant": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "regeln_geaendert": {
+          "zeilen": 4,
+          "mit_grund": 0
+        },
+        "vertrag_wieder_geoeffnet": {
+          "zeilen": 4,
+          "mit_grund": 4
+        },
+        "zahlung_korrigiert": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "zuordnung_beendet": {
+          "zeilen": 3,
+          "mit_grund": 3
+        },
+        "angelegt": {
+          "zeilen": 3,
+          "mit_grund": 0
+        },
+        "zahlung_geloescht": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "belegung_wieder_geoeffnet": {
+          "zeilen": 1,
+          "mit_grund": 1
+        }
+      },
+      "zaehler": {
+        "kpis": [
+          {
+            "wert": "610+",
+            "schild": "Einträge (aktuell)"
+          },
+          {
+            "wert": "16",
+            "schild": "heute"
+          },
+          {
+            "wert": "28",
+            "schild": "Bereiche"
+          },
+          {
+            "wert": "20241",
+            "schild": "im Archiv"
+          }
+        ],
+        "listen_zeile": "291 Einträge· angezeigt: 150"
+      }
+    },
+    {
+      "bereich": "verwaltung",
+      "text": "🗂️ Verwaltung",
+      "gelesen": true,
+      "zeilen": 150,
+      "am_plafond": true,
+      "mit_grund": 64,
+      "ziel_aktionen": [],
+      "pro_aktion": {
+        "dokumenttypen_sigle_nachgezogen": {
+          "zeilen": 2,
+          "mit_grund": 2
+        },
+        "funktionen_gesetzt": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "dokument_geprueft": {
+          "zeilen": 5,
+          "mit_grund": 0
+        },
+        "dokument_geloescht": {
+          "zeilen": 16,
+          "mit_grund": 14
+        },
+        "dokument_erfasst": {
+          "zeilen": 19,
+          "mit_grund": 0
+        },
+        "dokumenttyp_angelegt": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "stammdaten_tabellen_nachgezogen": {
+          "zeilen": 3,
+          "mit_grund": 0
+        },
+        "psa_artikel_angelegt": {
+          "zeilen": 4,
+          "mit_grund": 0
+        },
+        "excel_importiert": {
+          "zeilen": 4,
+          "mit_grund": 4
+        },
+        "psa_bestellung_geloescht": {
+          "zeilen": 2,
+          "mit_grund": 2
+        },
+        "psa_bestellung_angelegt": {
+          "zeilen": 4,
+          "mit_grund": 0
+        },
+        "dokument_endgueltig_geloescht": {
+          "zeilen": 14,
+          "mit_grund": 14
+        },
+        "psa_bestellung_geliefert": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "psa_artikel_wiederhergestellt": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "psa_artikel_geloescht": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "psa_bestellung_wiederhergestellt": {
+          "zeilen": 2,
+          "mit_grund": 2
+        },
+        "psa_lieferung_storniert": {
+          "zeilen": 2,
+          "mit_grund": 2
+        },
+        "medizinisch_geoeffnet": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "kosten_geloescht": {
+          "zeilen": 3,
+          "mit_grund": 3
+        },
+        "kosten_erfasst": {
+          "zeilen": 4,
+          "mit_grund": 0
+        },
+        "urlaub_uebertrag_verfallen": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "urlaub_uebertrag_verfall_aufgehoben": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "urlaubvorlage_entfernt": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "urlaubkonto_korrigiert": {
+          "zeilen": 3,
+          "mit_grund": 0
+        },
+        "urlaubvorlage_hochgeladen": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "schulung_wiederhergestellt": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "schulung_geloescht": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "schulung_bezahlt": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "einsatz_freigabe_zurueckgenommen": {
+          "zeilen": 3,
+          "mit_grund": 3
+        },
+        "einsatz_freigabe_freigegeben": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "schulung_angelegt": {
+          "zeilen": 13,
+          "mit_grund": 0
+        },
+        "dokument_ungueltig": {
+          "zeilen": 2,
+          "mit_grund": 2
+        },
+        "dokument_unklar": {
+          "zeilen": 2,
+          "mit_grund": 2
+        },
+        "einsatz_freigabe_abgelehnt": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "dokumenttyp_warnstufen_geaendert": {
+          "zeilen": 2,
+          "mit_grund": 0
+        },
+        "kosten_wiederhergestellt": {
+          "zeilen": 2,
+          "mit_grund": 2
+        },
+        "dokumenttyp_pflicht_geaendert": {
+          "zeilen": 7,
+          "mit_grund": 0
+        },
+        "schulung_geaendert": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "dokument_wiederhergestellt": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "urlaub_storniert": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "einsatz_freigabe_angefordert": {
+          "zeilen": 1,
+          "mit_grund": 0
+        },
+        "dokumenttyp_wiederhergestellt": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "dokumenttyp_geloescht": {
+          "zeilen": 1,
+          "mit_grund": 1
+        },
+        "dokumenttyp_geaendert": {
+          "zeilen": 6,
+          "mit_grund": 0
+        },
+        "urlaub_verbucht": {
+          "zeilen": 2,
+          "mit_grund": 0
+        }
+      },
+      "zaehler": {
+        "kpis": [
+          {
+            "wert": "610+",
+            "schild": "Einträge (aktuell)"
+          },
+          {
+            "wert": "16",
+            "schild": "heute"
+          },
+          {
+            "wert": "28",
+            "schild": "Bereiche"
+          },
+          {
+            "wert": "20241",
+            "schild": "im Archiv"
+          }
+        ],
+        "listen_zeile": "420 Einträge· angezeigt: 150"
+      }
+    },
+    {
+      "bereich": "zeitbefund",
+      "text": "• zeitbefund",
+      "gelesen": true,
+      "zeilen": 3,
+      "am_plafond": false,
+      "mit_grund": 3,
+      "ziel_aktionen": [],
+      "pro_aktion": {
+        "zugriff_verweigert": {
+          "zeilen": 3,
+          "mit_grund": 3
+        }
+      },
+      "zaehler": {
+        "kpis": [
+          {
+            "wert": "610+",
+            "schild": "Einträge (aktuell)"
+          },
+          {
+            "wert": "16",
+            "schild": "heute"
+          },
+          {
+            "wert": "28",
+            "schild": "Bereiche"
+          },
+          {
+            "wert": "20241",
+            "schild": "im Archiv"
+          }
+        ],
+        "listen_zeile": null
+      }
+    },
+    {
+      "bereich": "zugaenge",
+      "text": "• zugaenge",
+      "gelesen": true,
+      "zeilen": 4,
+      "am_plafond": false,
+      "mit_grund": 0,
+      "ziel_aktionen": [],
+      "pro_aktion": {
+        "zugang_eingeladen": {
+          "zeilen": 4,
+          "mit_grund": 0
+        }
+      },
+      "zaehler": {
+        "kpis": [
+          {
+            "wert": "610+",
+            "schild": "Einträge (aktuell)"
+          },
+          {
+            "wert": "16",
+            "schild": "heute"
+          },
+          {
+            "wert": "28",
+            "schild": "Bereiche"
+          },
+          {
+            "wert": "20241",
+            "schild": "im Archiv"
+          }
+        ],
+        "listen_zeile": null
+      }
+    }
+  ],
+  "treffer": [
+    {
+      "bereich": "lohn",
+      "ziel_aktionen": [
+        "azk_korrektur"
+      ],
+      "detail": {
+        "azk_korrektur": {
+          "zeilen": 2,
+          "mit_grund": 2
+        }
+      }
+    }
+  ],
+  "archiv_zaehler_anfang": "20241",
+  "archiv_zaehler_ende": "20241",
+  "anmeldung": {
+    "lebt": true,
+    "grund": "session ouverte pour p-rolle-qm (barre laterale a l'ecran apres 17 s)",
+    "sekunden": 17.1
+  },
+  "abgewiesen": [
+    {
+      "anfrage": "PATCH sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state",
+      "mal": 136
+    },
+    {
+      "anfrage": "POST sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/glocke_senden",
+      "mal": 130
+    },
+    {
+      "anfrage": "POST sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/glocke_zurueckziehen",
+      "mal": 1
+    }
+  ],
+  "fehler": [],
+  "pose_apres_sekunden": 60.5,
+  "zaehler_ende": {
+    "kpis": [
+      {
+        "wert": "610+",
+        "schild": "Einträge (aktuell)"
+      },
+      {
+        "wert": "16",
+        "schild": "heute"
+      },
+      {
+        "wert": "28",
+        "schild": "Bereiche"
+      },
+      {
+        "wert": "20241",
+        "schild": "im Archiv"
+      }
+    ],
+    "listen_zeile": "21867 Einträge· angezeigt: 150"
+  },
+  "archiv_gewachsen": false,
+  "refus": null,
+  "schreibversuche_arretees": 267,
+  "gesten_gescheitert": 1
+}

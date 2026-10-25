@@ -1,0 +1,189 @@
+{
+  "lot": "lot-mesures-qm-train3",
+  "bloc": 4,
+  "titel": "le témoin de la colonne « grund » au Verlauf",
+  "erzeugtAm": "2026-10-25T11:28:03.709Z",
+  "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "konto": "p-rolle-qm",
+  "morceau": {
+    "rand_anfang": {
+      "ok": true,
+      "status": 200,
+      "morceau": "index-BpVJWF4F",
+      "gelesenAm": "2026-10-25T11:28:03.960Z"
+    },
+    "rand_ende": {
+      "ok": true,
+      "status": 200,
+      "morceau": "index-BpVJWF4F",
+      "gelesenAm": "2026-10-25T11:29:26.971Z"
+    },
+    "fenster_anfang": "index-BpVJWF4F",
+    "fenster_ende": "index-BpVJWF4F",
+    "gemischt": false,
+    "relevés": 4,
+    "verdict": "bloc homogène sur index-BpVJWF4F"
+  },
+  "verlauf": {
+    "navigation": {
+      "ok": true,
+      "grund": "écran /verlauf"
+    },
+    "pose_apres_sekunden": 55.3,
+    "verdict_schirm": "POSÉ",
+    "refus": null,
+    "takte": [
+      {
+        "s": 0,
+        "laedt": true,
+        "zeichen": 1023,
+        "schirm_anker": 13
+      },
+      {
+        "s": 5,
+        "laedt": true,
+        "zeichen": 1023,
+        "schirm_anker": 13
+      },
+      {
+        "s": 10,
+        "laedt": true,
+        "zeichen": 1023,
+        "schirm_anker": 13
+      },
+      {
+        "s": 15,
+        "laedt": true,
+        "zeichen": 1023,
+        "schirm_anker": 13
+      },
+      {
+        "s": 20,
+        "laedt": true,
+        "zeichen": 1023,
+        "schirm_anker": 13
+      },
+      {
+        "s": 25,
+        "laedt": true,
+        "zeichen": 1023,
+        "schirm_anker": 13
+      },
+      {
+        "s": 30,
+        "laedt": true,
+        "zeichen": 1023,
+        "schirm_anker": 13
+      },
+      {
+        "s": 35,
+        "laedt": true,
+        "zeichen": 1023,
+        "schirm_anker": 13
+      },
+      {
+        "s": 40.3,
+        "laedt": true,
+        "zeichen": 1023,
+        "schirm_anker": 13
+      },
+      {
+        "s": 45.3,
+        "laedt": true,
+        "zeichen": 1023,
+        "schirm_anker": 13
+      },
+      {
+        "s": 50.3,
+        "laedt": true,
+        "zeichen": 1023,
+        "schirm_anker": 13
+      },
+      {
+        "s": 55.3,
+        "laedt": false,
+        "zeichen": 32553,
+        "schirm_anker": 22
+      }
+    ],
+    "journal": {
+      "zeilen_gesamt": 150,
+      "zeilen_mit_grund": 11,
+      "pro_aktion": {
+        "ausstand_automatisch_zusammengefuehrt": {
+          "zeilen": 2,
+          "mit_grund": 2
+        },
+        "notification_gesendet": {
+          "zeilen": 9,
+          "mit_grund": 0
+        },
+        "notifications_zurueckgezogen": {
+          "zeilen": 13,
+          "mit_grund": 0
+        },
+        "notifications_gesendet": {
+          "zeilen": 8,
+          "mit_grund": 0
+        },
+        "zugriff_verweigert": {
+          "zeilen": 9,
+          "mit_grund": 9
+        },
+        "schicht_bestaetigt": {
+          "zeilen": 10,
+          "mit_grund": 0
+        },
+        "plan_kasten_uebernommen": {
+          "zeilen": 48,
+          "mit_grund": 0
+        },
+        "plan_kasten_freigegeben": {
+          "zeilen": 42,
+          "mit_grund": 0
+        },
+        "ausgangsdokument_version": {
+          "zeilen": 4,
+          "mit_grund": 0
+        },
+        "schicht_status_geaendert": {
+          "zeilen": 5,
+          "mit_grund": 0
+        }
+      },
+      "ziel_aktionen_am_schirm": [],
+      "namen_traeger": 150,
+      "namen_einzig": 8,
+      "namen_ausserhalb_der_fuenf": 8,
+      "filter_anker": [
+        "verlauf",
+        "verlauf-zeile",
+        "verlauf.filter-bereich",
+        "verlauf.filter-person",
+        "verlauf.filter-zeitraum",
+        "verlauf.koerper",
+        "verlauf.liste",
+        "verlauf.suche"
+      ]
+    },
+    "bild": null,
+    "bild_grund": "écran nominatif à personnel réel — CONSIGNES-SIM5 §7"
+  },
+  "anmeldung": {
+    "lebt": true,
+    "grund": "session ouverte pour p-rolle-qm (barre laterale a l'ecran apres 20 s)",
+    "sekunden": 19.6
+  },
+  "abgewiesen": [
+    {
+      "anfrage": "POST sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/glocke_senden",
+      "mal": 122
+    },
+    {
+      "anfrage": "PATCH sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state",
+      "mal": 32
+    }
+  ],
+  "fehler": [],
+  "schreibversuche_arretees": 154
+}

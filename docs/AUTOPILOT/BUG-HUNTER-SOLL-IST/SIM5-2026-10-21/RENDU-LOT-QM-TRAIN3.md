@@ -417,3 +417,692 @@ nécessaire : **aucun acteur unique ne peut fermer A14.**
    contre-épreuve sous un autre profil qui détient `ln`.
 8. **Noter que A14 demande trois gestes de trois acteurs** (§⑪) : aucun acteur
    seul ne peut le fermer.
+
+---
+
+## ⑫ BLOC 4 — LA PARADE CONTRE LE BUILD, ET LE TÉMOIN DE LA COLONNE « grund »
+
+### La parade, d'abord — parce qu'une passe m'a déjà été prise
+
+La passe précédente est morte d'un redéploiement en cours de route. La parade
+est construite et elle est **gratuite** : le morceau servi se lit par un simple
+`GET` de la page d'accueil — **pas de navigateur, pas de session, pas de
+compte**. On peut donc le relever aussi souvent qu'on veut, et le confronter à
+ce que la fenêtre exécute vraiment (`script[src]`).
+
+**Quatre relevés par bloc**, et le bloc ne se rend que s'ils concordent :
+
+| relevé | valeur |
+|---|---|
+| au bord, **début** (GET) | `index-BpVJWF4F` |
+| à l'écran, **début** (`script[src]`) | `index-BpVJWF4F` |
+| à l'écran, **fin** | `index-BpVJWF4F` |
+| au bord, **fin** (GET) | `index-BpVJWF4F` |
+
+→ **bloc homogène sur `index-BpVJWF4F`.** Le train 24 **n'était pas encore
+posé** pendant ce bloc. Tout ce qui suit tombe donc **avant la pose**.
+
+L'instrument (`scripts/sim5/qm-train3-bloc4-grund.mjs`) sort en **code 1** si
+les quatre relevés ne concordent pas, et son relevé porte alors
+« BLOC MIXTE — ne se rend pas, se rejoue ». Le verdict de mixité est **dans le
+code de sortie**, pas dans ma lecture.
+
+> **Et la garde a eu un défaut, que je dis plutôt que de le taire** : au
+> premier jeu elle comparait l'**objet** du quatrième relevé aux trois chaînes
+> des autres, donc l'ensemble faisait toujours deux éléments et elle criait
+> « MIXTE » **à tous les coups**, y compris sur un bloc parfaitement homogène.
+> Une garde qui crie toujours ne garde rien — et celle-ci m'aurait fait jeter
+> des blocs bons. Corrigée avant toute mesure ; le relevé ci-dessus est le
+> premier jeu de la version corrigée. (Second défaut du même jeu : un
+> `page.evaluate` à deux arguments, que Playwright refuse.)
+
+### Ce que le bloc mesure, et pourquoi c'est celui-là
+
+La coordination nomme ce que le train 24 change dans mon périmètre : une
+correction AZK ou un Sonderfall journalisé **remplit désormais la colonne
+`grund`** — ligne `💬` au Verlauf (`VerlaufView.jsx:574`), colonne « Grund » à
+l'export CSV (`csv.js:37-38`).
+
+Dans la source d'**avant** la pose — celle de cette branche —
+`azk.js:116-118` et `sonderfall.js:88-89` passent le motif en `nachher` et en
+`details.grund`, **jamais en `grund` de premier rang**. Donc `{e.grund && …}`
+ne rend rien pour ces entrées. **L'attendu bascule à la pose**, et il se mesure
+à l'écran **sans rien écrire**. C'est le bon témoin.
+
+### Le relevé — `/verlauf` sous `p-rolle-qm`, build `BpVJWF4F`
+
+**L'écran se pose à 55,3 s** (il s'était posé à 25,1 s à la passe patiente, sur
+ce même morceau : **même build, deux fois plus lent**. Je le note comme une
+variation mesurée, pas comme un verdict). 150 lignes rendues, 10 codes
+d'action, **11 lignes portent un `💬`** :
+
+| code d'action | lignes | dont `💬` |
+|---|---|---|
+| `plan_kasten_uebernommen` | 48 | 0 |
+| `plan_kasten_freigegeben` | 42 | 0 |
+| `notifications_zurueckgezogen` | 13 | 0 |
+| `schicht_bestaetigt` | 10 | 0 |
+| **`zugriff_verweigert`** | **9** | **9** |
+| `notification_gesendet` | 9 | 0 |
+| `notifications_gesendet` | 8 | 0 |
+| `schicht_status_geaendert` | 5 | 0 |
+| `ausgangsdokument_version` | 4 | 0 |
+| **`ausstand_automatisch_zusammengefuehrt`** | **2** | **2** |
+
+**Le contrôle est POSITIF** : le rendu `💬` **fonctionne** sur ce build —
+`zugriff_verweigert` le porte 9 fois sur 9, `ausstand_…_zusammengefuehrt` 2 sur
+2. Si une entrée AZK portait un `grund`, l'écran le montrerait. (Et les 9
+refus motivés recoupent la ligne 2 du §③ : le refus se journalise avec son
+motif, pas seulement à l'écran.)
+
+**Et aucune entrée cible n'est là** : ni `azk_korrektur`, ni
+`azk_korrektur_gesetzt`, ni `azk_korrektur_zurueckgenommen`, ni
+`lohn_sonderfall_gesetzt`, ni `lohn_sonderfall_aufgehoben`.
+
+### Le verdict, et sa limite — que je donne avant qu'on la trouve
+
+| objet | verdict |
+|---|---|
+| Le rendu `💬 grund` au Verlauf, build `BpVJWF4F` | **PASS** (contrôle positif, 11/150) |
+| La bascule du train 24 sur AZK / Sonderfall | **NOT_RUN** — *sujet absent*, pas *attendu démenti* |
+
+> ⚠ **Mon « aucune » est un ÉCHANTILLON, pas un compte.** `VerlaufView.jsx:253`
+> plafonne l'affichage à **`limit = 150`**, et j'ai lu **exactement 150**
+> lignes : le journal en porte donc très probablement **plus**. L'app a fait le
+> `head` à ma place, et un `head` sur une sortie comptée transforme un compte
+> en échantillon. **Je n'ai pas le droit de dire « il n'existe aucune entrée
+> AZK au journal » — seulement « aucune dans les 150 premières ».**
+> L'écran porte pourtant le compte entier (`…  Einträge · angezeigt: 150`,
+> `VerlaufView.jsx:499-501`) et je ne l'ai pas relevé. **C'est le bloc 5.**
+
+### Ce que ce bloc demande à la coordination
+
+**Le témoin ne pourra pas basculer tout seul.** Pour voir la colonne `grund`
+se remplir après la pose, il faut qu'une correction AZK ou un Sonderfall
+**soit journalisé** — c'est une **écriture de la ligne Lohn**, pas de la
+mienne, et le mandat de ce lot l'interdit. Deux routes, au choix de la
+coordination :
+
+1. la ligne Lohn pose un geste AZK **après** la pose du train 24, et je relis
+   le Verlauf (lecture seule, deux minutes, témoin prêt) ;
+2. ou l'on constate que le journal porte **déjà** de telles entrées — ce que le
+   bloc 5 dira, en lisant le compte entier au lieu de l'échantillon.
+
+### ⚠ RGPD — un aveu sur une preuve DÉJÀ POUSSÉE (`patience-verlauf.png`)
+
+Mesuré dans ce bloc, en **comptant sans recopier** : `/verlauf` affiche
+**8 porteurs de nom distincts, dont 8 hors des cinq du jeu**. L'écran nomme
+donc **huit personnes réelles** du staging VT2609.
+
+`CONSIGNES-SIM5.md §7` : « **aucune capture ne doit montrer une personne autre
+que les cinq salariés du jeu** ». Or ma passe patiente a poussé
+`evidence/LOT-QM-TRAIN3/patience-verlauf.png` — une capture **pleine page** de
+ce même écran, prise **après sa pose**, donc liste rendue. Je n'ai pas rouvert
+l'image, mais le raisonnement ne demande pas de l'ouvrir : l'écran capturé est
+celui que je viens de mesurer, et il nomme huit personnes réelles.
+
+**Ce bloc-ci n'a donc capturé aucune image de `/verlauf`**, et ne recopie aucun
+nom : il compte les porteurs et dit combien tombent hors des cinq.
+
+> **À trancher par la coordination, pas par moi** : je ne réécris pas un
+> historique poussé, donc le blob restera dans l'histoire de la branche quoi
+> que je fasse. Je peux, sur un mot : (a) remplacer le fichier par une capture
+> **cadrée sur l'en-tête** (titre, filtres, compteur — sans la liste) dans un
+> commit ordinaire ; (b) le supprimer et renvoyer au relevé JSON, qui porte la
+> même preuve sans nom. **Je n'ai rien fait pour l'instant.**
+
+**Preuve** : `evidence/LOT-QM-TRAIN3/RELEVE-BLOC4-GRUND.json` — les quatre
+relevés de morceau, la courbe de pose, le tableau par code d'action, les
+comptes de noms (**comptes seuls**), et les **154 écritures arrêtées** par la
+garde réseau.
+
+---
+
+## ⑬ BLOC 5 — LE COMPTE, À LA PLACE DE MON ÉCHANTILLON
+
+**Garde de bloc** — quatre relevés, tous `index-BpVJWF4F` (bord début, écran
+début, écran fin, bord fin) → **bloc homogène**, toujours **avant** la pose du
+train 24. La garde est désormais un module partagé
+(`scripts/sim5/qm-bloc-garde.mjs`) ; le bloc 4 garde sa copie, parce qu'un
+relevé poussé doit rester rejouable par le script **exact** qui l'a produit.
+
+### Ce que l'écran portait, et que je n'avais pas lu
+
+| compteur | sans archive | archive dépliée |
+|---|---|---|
+| tuile « Einträge (aktuell) » | **610+** | **610+** |
+| « heute » | 16 | 16 |
+| « Bereiche » | **12** | **28** |
+| « im Archiv » | **20 097** | **20 113** |
+| ligne de liste | **610+ Einträge · angezeigt: 150** | **21 739 Einträge · angezeigt: 150** |
+
+### Le verdict, et il est contre moi
+
+**Le journal porte 21 739 entrées. J'en avais lu 150.** Mon « aucune entrée
+AZK ni Sonderfall » du bloc 4 reposait donc sur **0,69 %** du journal.
+
+Ce n'était pas une erreur de prudence rattrapée après coup : le bloc 4 l'avait
+déjà écrit comme un échantillon. Mais la mesure donne maintenant **l'ordre de
+grandeur de ce que je ne voyais pas**, et il est de **145 pour 1**.
+
+**Un contrôle arithmétique, qui tombe juste** : `21 739 − 20 113 = 1 626`
+entrées vives. La tuile en affiche **« 610+ »**. Le « + » est honnête — la
+maison l'écrit (`VerlaufView.jsx:495-499` : « une fenêtre PLEINE n'en rend
+qu'un plancher ») — mais le plancher est ici **2,7 fois** sous le compte réel.
+Deux compteurs du même écran disent 610+ et 1 626 ; **ce n'est pas un écart,
+c'est un plancher qui se nomme**, et les deux chiffres se recoupent à l'unité
+avec l'archive. Je le note parce qu'un lecteur pressé prendrait « 610+ » pour
+le compte.
+
+### Ce que le bloc N'A PAS fait, et c'est un défaut de mon instrument
+
+**Le filtre par domaine n'a pas été actionné : 0 option lue, 0 domaine
+parcouru.** `verlauf.filter-bereich` n'est **pas un `<select>` natif** — c'est
+`JosanWahl` (`src/modules/gemeinsam/JosanWahl.jsx`), un composant maison qui
+rend un `button.jw-knopf` et une feuille `role="listbox"` dont les options
+sont des `button[role="option"][data-wert]`. Donc `page.selectOption` ne
+pouvait rien faire, et mon `.catch(() => {})` a **avalé l'échec en silence**.
+
+C'est deux fautes, pas une : avoir supposé un `<select>`, et avoir mis un
+`catch` muet sur le geste central du bloc. **Un `catch` muet sur le geste qui
+porte le bloc transforme un bloc raté en bloc vide qui se lit comme réussi.**
+La porte correcte est connue et écrite ci-dessus ; c'est le bloc 6.
+
+L'archive, elle, s'est bien dépliée (c'est un bouton ordinaire) : elle fait
+passer la liste de 12 à 28 domaines et le compte à 21 739 — mais **l'affichage
+reste plafonné à 150**, donc toujours un échantillon, et toujours **aucune
+action cible dedans**.
+
+### Statut du témoin « grund »
+
+| objet | verdict |
+|---|---|
+| La bascule du train 24 sur AZK / Sonderfall | **NOT_RUN** — toujours pas mesurable : 150 lignes sur 21 739 |
+| Existe-t-il une entrée AZK / Sonderfall au journal ? | **NON RÉPONDU.** Il faut le filtre par domaine (bloc 6) |
+
+### Une observation que je ne transforme PAS en constat
+
+« im Archiv » passe de **20 097** à **20 113** entre les deux lectures,
+**+16** — exactement la valeur de la tuile « heute ». Deux lectures ne
+suffisent pas à dire si le journal a grandi de 16 entrées en une minute (le
+staging est partagé, d'autres sessions écrivent) **ou** si déplier l'archive
+fait compter les 16 d'aujourd'hui deux fois. **Les deux lectures ne sont pas
+faites dans le même état**, donc elles ne se comparent pas. Je le note comme
+une chose à relire au bloc 6, pas comme un écart.
+
+**Preuve** : `evidence/LOT-QM-TRAIN3/RELEVE-BLOC5-COMPTE.json` — les quatre
+relevés de morceau, les compteurs dans les deux états, le tableau par code
+d'action, et les **194 écritures arrêtées** par la garde réseau.
+
+*(`/verlauf` s'est posé à **60,5 s** — troisième mesure sur le même morceau
+après 25,1 s et 55,3 s. Variation relevée, aucun verdict tiré : trois points
+ne font pas une courbe.)*
+
+---
+
+## ⑭ BLOC 6 — LE FILTRE PAR SA VRAIE PORTE, ET UNE SECONDE RÉTRACTATION
+
+**Garde de bloc** — quatre relevés, tous `index-BpVJWF4F` → **bloc homogène**,
+**avant** la pose du train 24. `/verlauf` posé à **60,5 s**.
+
+La porte du bloc 5 était la mauvaise. La bonne : `verlauf.filter-bereich` est
+un `button.jw-knopf` qui **porte** le `data-anker`, et sa feuille
+`[data-anker='verlauf.filter-bereich.blatt'][role=listbox]` contient des
+`button[role=option][data-wert]`. On ouvre, on lit, on clique. **29 options
+lues** (28 domaines + « alle »), **27 domaines parcourus**.
+
+### ⚠ RÉTRACTATION — MON ATTENDU DU BLOC 4 ÉTAIT TROP GROSSIER
+
+J'avais écrit, au bloc 4 : « avant la pose, une correction AZK ne remplit pas
+`grund` ». **C'est faux, et la mesure le dit.** Domaine `lohn`, build
+`BpVJWF4F`, **avant** la pose du train 24 :
+
+| code d'action | lignes | avec `💬` |
+|---|---|---|
+| **`azk_korrektur`** | **2** | **2** |
+
+**Il y a DEUX écrivains AZK, pas un, et ils ne journalisent pas pareil :**
+
+| écrivain | code | `grund` de premier rang ? |
+|---|---|---|
+| `NachweisTab.jsx:168-174` (AZK du mois précédent, à la main) | `azk_korrektur` | **OUI, déjà** — `grund: "AZK Vormonat … von Hand gesetzt"` |
+| `azk.js:116-118` (ligne de correction du compte de temps) | `azk_korrektur_gesetzt` | non, dans cette source |
+| `azk.js:148-149` | `azk_korrektur_zurueckgenommen` | non, dans cette source |
+| `sonderfall.js:88-89` | `lohn_sonderfall_gesetzt` | non, dans cette source |
+
+J'avais lu `azk.js` et conclu pour **toutes** les corrections AZK. **L'attendu
+du train 24 ne porte donc pas sur « une correction AZK » en général**, mais
+sur les écrivains de `azk.js` et `sonderfall.js` — `NachweisTab.jsx` remplit
+déjà la colonne, et le `💬` qu'on verra après la pose pourrait très bien
+venir de lui. **Qui mesurera la bascule devra distinguer les codes**, pas
+seulement chercher un `💬` dans le domaine `lohn`.
+
+### Ce que les 27 domaines donnent
+
+| domaine | lignes | | domaine | lignes |
+|---|---|---|---|---|
+| **`lohn`** | **150 ⚠** | | `fuhrpark` | 146 |
+| `planung` | 222 ⚠ | | `material` | 129 |
+| `plan` | 161 ⚠ | | `antraege` | 128 |
+| `projekte` | 151 ⚠ | | `chat` | 109 |
+| `bestaetigung`, `dateien`, `durchfuehrung`, `fahrgemeinschaft`, `koordination`, `kraftstoff`, `ln`, `notifications`, `stammdaten`, `system`, `unterkunft`, `verwaltung` | 150 ⚠ | | `statistik` 73 · `dokumentation` 25 · `notation` 23 · `audit` 11 · `anschlaege` 7 · `zugaenge` 4 · `zeitbefund` 3 |
+
+**Dix-sept domaines sur vingt-sept touchent encore le plafond.** Le domaine
+`lohn` en fait partie : ses 150 lignes portent déjà **38 codes d'action
+distincts**, donc une queue dense — et les codes `azk_korrektur_gesetzt`,
+`azk_korrektur_zurueckgenommen`, `lohn_sonderfall_*` **peuvent parfaitement
+se trouver au-delà de la coupe**.
+
+> **La règle, appliquée dans le sens qui me dessert** : un échantillon prouve
+> une **existence**, jamais une **absence**. Donc « `azk_korrektur` existe et
+> porte son `grund` » est **acquis** (2 lignes vues de mes yeux) ; « les
+> quatre autres codes n'existent pas » n'est **toujours pas établi**, et ne le
+> sera pas tant que la fenêtre du domaine `lohn` touchera 150.
+
+### Un geste raté, nommé — et un domaine non mesuré
+
+`abwesenheit` : **« option absente de la feuille rouverte »**. Premier domaine
+de la liste, seul échec des 28. **Le domaine `abwesenheit` n'est donc pas
+mesuré par ce bloc**, et l'instrument sort en **code 1** à cause de lui — là
+où le bloc 5 serait sorti en 0 avec le même échec avalé. C'est le changement
+que le bloc 5 avait payé pour apprendre.
+
+### La question du bloc 5, et pourquoi mon test était VIDE
+
+Le bloc 5 avait vu « im Archiv » passer de 20 097 à 20 113. Je voulais le
+trancher en relisant le compteur **dans le même état**, au début et à la fin
+du bloc : lu **20 241 → 20 241, stable**.
+
+**Cette lecture ne vaut rien, et c'est mon test qui est en faute.**
+`VerlaufView.jsx:288` ne rejoue l'effet — donc ne relit le compteur d'archive —
+que si les **bornes de période** ou le **dépliage de l'archive** changent.
+Je n'ai changé ni l'un ni l'autre : je n'ai fait varier que le domaine.
+**Mon « même état » n'a donc rien re-interrogé ; il a relu une valeur en
+mémoire.** « Stable » ne dit rien du monde.
+
+Ce qui répond vraiment à la question, c'est la comparaison **entre blocs**,
+où la page est remontée : **20 113 → 20 241** et **21 739 → 21 867** en ~15
+minutes, soit **+128** des deux côtés. **Le journal grandit sous nous** — le
+staging est partagé — et cette croissance **suffit à expliquer** le +16 du
+bloc 5. Je n'ai pas besoin de l'hypothèse d'un double comptage, et je ne la
+retiens pas ; je ne peux pas non plus l'exclure, faute d'un test qui la vise.
+
+### Verdicts du bloc
+
+| objet | verdict |
+|---|---|
+| `azk_korrektur` (NachweisTab) porte son `grund` au Verlauf, build `BpVJWF4F` | **PASS** — 2/2, **avant** la pose |
+| `azk_korrektur_gesetzt` · `…_zurueckgenommen` · `lohn_sonderfall_*` au journal | **NON RÉPONDU** — fenêtre `lohn` au plafond |
+| La bascule du train 24 | **NOT_RUN** — et l'attendu est **re-précisé** ci-dessus |
+| Le domaine `abwesenheit` | **NOT_RUN** — geste raté, nommé |
+
+**Preuve** : `evidence/LOT-QM-TRAIN3/RELEVE-BLOC6-DOMAINES.json` — les quatre
+relevés de morceau, les 29 options, le tableau par code d'action des 27
+domaines, le journal des gestes (**dont celui qui a raté**), et les **267
+écritures arrêtées** par la garde réseau.
+
+---
+
+## ⑮ BLOC 7 — DEUX QUESTIONS POSÉES, UNE DEMI-RÉPONSE, ET MES COMPTES DU BLOC 6 QUI TOMBENT
+
+**Garde de bloc** — quatre relevés, tous `index-BpVJWF4F` → **homogène**,
+toujours avant la pose. `/verlauf` posé à **30 s** (quatrième mesure sur ce
+morceau : 25,1 · 55,3 · 60,5 · 30,0 — l'écran est **variable**, pas en train
+de ralentir ; mon « deux fois plus lent » du bloc 4 n'était qu'un point).
+
+### ① L'anomalie des lignes au-dessus du plafond — et ce qu'elle coûte à mes chiffres
+
+`VerlaufView.jsx:366-374` découpe à `limit = 150` et `:531` est le **seul**
+émetteur de `verlauf-zeile` : une vue ne peut pas rendre plus de 150 lignes
+sans le bouton « +150 » (`:659`), que je n'ai jamais pressé. Le bloc 6 avait
+pourtant compté 222 lignes sur `planung`, 161 sur `plan`, 151 sur `projekte`.
+
+**Rejoué sur `planung` : 150 lignes, puis 150 après six secondes franches.
+L'anomalie NE SE REPRODUIT PAS.** Un seul corps de liste
+(`verlauf.koerper` ×1). Mais `lohn`, lu **2,6 s** après son changement de
+filtre, a rendu **151**.
+
+**La conclusion porte contre moi** : les lectures prises **2,6 s** après un
+changement de filtre — c'est-à-dire **tous les comptes de lignes du bloc 6** —
+attrapent la liste **avant qu'elle ait fini de se remplacer**. À six secondes,
+`planung` retombe exactement sur 150.
+
+> **Donc : mes comptes de lignes par domaine du bloc 6 ne sont pas des
+> comptes.** Ce qui reste solide de ce bloc, ce sont les totaux que
+> **l'écran annonce** (`169 Einträge` pour `lohn`, `4421` pour `dateien`…) —
+> lus sur un compteur, pas sur mes doigts — et le **fait d'existence**
+> `azk_korrektur` 2 lignes avec `💬`, qui est une existence et non un compte.
+> Le tableau des 27 domaines du §⑭ doit se lire comme « au moins tant », pas
+> comme « tant ».
+
+**Et mon test de doublons ne vaut rien non plus, je le dis plutôt que de
+l'encaisser** : il signale « 150 lignes pour 80 signatures distinctes, 70
+doublons », mais ma signature est `action | heure | longueur du texte`. Sur
+un domaine de mouvements de masse, soixante-dix lignes de même action, même
+minute et même longueur sont **attendues** et ne sont pas des doublons.
+**La signature est trop faible pour conclure**, et je ne conclus pas. Un vrai
+test demande une empreinte du texte entier (hachée, pour ne recopier aucun
+nom) — c'est le bloc 8.
+
+### ② « lohn » : la couverture n'est PAS entière, donc je ne démontre rien
+
+| fenêtre (domaine `lohn`) | lignes |
+|---|---|
+| 2024 | 0 |
+| 2025 | 0 |
+| **2026** | **150 ⚠ AU PLAFOND** — dont **`azk_korrektur`** |
+| **somme** | **150** |
+| **total annoncé par l'écran** | **169** |
+
+**150 ≠ 169, et la fenêtre 2026 touche encore le plafond.** Les 169 entrées
+du domaine `lohn` sont **toutes en 2026** (2024 et 2025 sont vides), et
+**19 d'entre elles restent sous la coupe**.
+
+> **Verdict méthodologique, et c'est le vrai résultat du bloc** : la
+> couverture étant incomplète, **aucune absence n'est démontrée**.
+> `azk_korrektur_gesetzt`, `azk_korrektur_zurueckgenommen`,
+> `lohn_sonderfall_gesetzt`, `lohn_sonderfall_aufgehoben` restent
+> **NON RÉPONDUS** — ni présents, ni absents. L'instrument porte maintenant
+> **la preuve de couverture dans son relevé** (`deckung.vollstaendig`) : il
+> ne dira « absent » que le jour où la somme des fenêtres retombera sur le
+> total annoncé et où aucune fenêtre ne touchera 150.
+
+### Verdicts du bloc
+
+| objet | verdict |
+|---|---|
+| Les lignes au-dessus du plafond | **artefact de MESURE**, pas de l'app — lecture trop précoce après un changement de filtre |
+| Les comptes de lignes par domaine du §⑭ | **RETIRÉS comme comptes** ; valent comme minorants |
+| Doublons de lignes | **NON TESTÉ** — ma signature est trop faible |
+| `azk_korrektur` existe et porte son `grund` | **PASS**, inchangé (existence) |
+| Les quatre autres codes | **NON RÉPONDU** — couverture 150/169 |
+
+**Preuve** : `evidence/LOT-QM-TRAIN3/RELEVE-BLOC7-LOHN.json` — les deux
+lectures de `planung`, les trois fenêtres d'année, le calcul de couverture,
+et les écritures arrêtées.
+
+---
+
+## ⑯ BLOC 8 — LES DEUX DÉFAUTS DE MESURE RÉPARÉS, ET UN ÉCART DE 29 QUI APPARAÎT
+
+**Garde de bloc** — quatre relevés, tous `index-BpVJWF4F` → **homogène**,
+avant la pose. `/verlauf` posé à 60,7 s. Zéro geste raté.
+
+**Les deux défauts des blocs 6-7 sont réparés dans l'instrument** : chaque vue
+est lue **deux fois** (à 3 s puis à 9 s) et seule la seconde compte, une vue
+dont les deux lectures diffèrent étant marquée *instable* ; et la signature de
+ligne est désormais une **empreinte du texte entier** (hachée dans la page, de
+sorte qu'aucun nom n'en sort) au lieu de `action | heure | longueur`.
+
+**Les réparations tiennent** : `lohn` sans découpe rend 150 lignes, **stable**
+— le « 151 » du bloc 7 et les « 161 / 222 » du bloc 6 ne reviennent pas. C'est
+confirmé : **c'était ma lecture, pas l'app.**
+
+### Le domaine `lohn`, découpé par mois de 2026
+
+| mois | lignes | | mois | lignes |
+|---|---|---|---|---|
+| 01 → 08 | **0** | | **09** | **35** |
+| 11, 12 | **0** | | **10** | **105** (5 doublons d'empreinte) |
+| | | | **somme** | **140** |
+
+**Aucune fenêtre ne touche le plafond. Aucune n'est instable.** Les comptes
+de lignes sont donc, cette fois, de vrais comptes.
+
+### Et ils ne tombent pas juste — 140 contre 169
+
+| fenêtre | compte |
+|---|---|
+| domaine `lohn`, **sans période** | **169** (annoncé par l'écran) |
+| domaine `lohn`, **année 2026** (bloc 7) | **169** (annoncé par l'écran) |
+| domaine `lohn`, **les douze mois de 2026** | **140** (somme des lignes rendues) |
+
+**29 entrées sont prises par la fenêtre « année 2026 » et par aucune fenêtre
+de mois.** La croissance du journal ne l'explique pas : elle ajouterait des
+entrées à octobre et **réduirait** l'écart, donc 29 est un **minorant**.
+
+> **Je ne pose PAS encore d'écart, et voici le motif honnête** : mes deux
+> colonnes ne sont pas de même nature. Le 169 est un compte **annoncé par
+> l'écran** ; le 140 est une somme de **lignes que j'ai comptées**. Il faut
+> comparer de l'annoncé à de l'annoncé. **Et c'est encore mon extraction qui
+> a fauté** : je cherchais le total dans n'importe quel `div` court contenant
+> « Einträge », or l'app n'affiche le suffixe « · angezeigt: 150 » **que
+> lorsque la fenêtre dépasse le plafond** (`VerlaufView.jsx:500-501`) — donc
+> pour les douze mois, tous sous le plafond, mon motif est tombé sur la tuile
+> des KPI et a rendu `null`. **Les douze `annonce=None` de mon relevé sont ma
+> faute, pas celle de l'app.** Le bon ancrage existe et se nomme `.vlf-zahl`
+> (`:492`).
+
+### Verdicts du bloc
+
+| objet | verdict |
+|---|---|
+| Lignes au-dessus du plafond | **CLOS** — artefact de lecture, ne se reproduit pas une fois la vue posée |
+| Couverture du domaine `lohn` | **INCOMPLÈTE** : 140 ≠ 169 → **aucune absence démontrée** |
+| `azk_korrektur` (2 lignes, 2 `💬`, en 2026-10) | **PASS**, inchangé |
+| `azk_korrektur_gesetzt`, `…_zurueckgenommen`, `lohn_sonderfall_*` | **NON RÉPONDU** |
+| L'écart de 29 entre l'année et ses mois | **CANDIDAT À VÉRIFIER** — bloc 9, sur des comptes annoncés des deux côtés |
+
+**Preuve** : `evidence/LOT-QM-TRAIN3/RELEVE-BLOC8-COUVERTURE.json`.
+
+---
+
+## ⑰ BLOC 9 — LA COUVERTURE EST PROUVÉE, ET LE TÉMOIN DU TRAIN 24 A SA LIGNE DE BASE
+
+**Garde de bloc** — quatre relevés, tous `index-BpVJWF4F` → **homogène**,
+**avant** la pose du train 24. `/verlauf` posé à 60,1 s. Zéro geste raté.
+
+Les comptes sont pris par le bon ancrage, **`.vlf-zahl`** (`:492`), et
+comparés **annoncé contre annoncé**.
+
+### Les fenêtres se recollent — il n'y avait pas d'écart
+
+| fenêtre (domaine `lohn`) | annoncé | rendu |
+|---|---|---|
+| **sans période** | **169** | 150 (plafond) |
+| **année 2026** | **169** | 150 (plafond) |
+| 2026-09 | **35** | 35 |
+| **2026-10** | **134** | 134 |
+| janvier→août, novembre, décembre | 0 | 0 |
+| **somme des douze mois** | **169** | — |
+
+**169 = 169 = 35 + 134.** L'écart de 29 du bloc 8 **n'existe pas**.
+
+> **Et c'était encore moi.** Octobre porte **134** entrées ; au bloc 8 j'en
+> avais compté **105** — une sous-lecture de 29. Mon témoin de stabilité
+> (deux lectures à 3 s et 9 s) avait validé la vue : **les deux lectures ont
+> attrapé le MÊME état intermédiaire**, et deux lectures d'accord sur une
+> valeur fausse ne font pas une valeur vraie.
+>
+> **C'est la troisième fois de ce lot que mon compte de lignes perd contre le
+> compteur de l'écran** — en trop au bloc 6 (161, 222), en trop au bloc 7
+> (151), en moins au bloc 8 (105 pour 134). La règle que j'en tire et qui est
+> maintenant dans l'instrument : **le compte se lit sur `.vlf-zahl`, jamais
+> en comptant les lignes.** Les lignes servent à voir CE QU'IL Y A, le
+> compteur à savoir COMBIEN.
+
+### Ce que la couverture entière permet enfin d'affirmer
+
+Toutes les conditions sont réunies, et elles sont dans le relevé : somme des
+fenêtres **=** total annoncé, **aucune** fenêtre au plafond, **aucune**
+instable, et dans chaque fenêtre **rendu = annoncé** (donc rien de caché sous
+une coupe). **La couverture du domaine `lohn` est entière.**
+
+Et les quatre écrivains visés journalisent bien **sous ce domaine** —
+vérifié en source : `azk.js:115`, `azk.js:146`, `sonderfall.js:86`,
+`sonderfall.js:124`, tous `domaene: "lohn"`. Le périmètre est donc le bon.
+
+| code d'action | présence au journal | `💬 grund` |
+|---|---|---|
+| **`azk_korrektur`** (`NachweisTab.jsx:168`) | **PRÉSENT** — 2, en 2026-10 | **2/2** |
+| `azk_korrektur_gesetzt` (`azk.js:115`) | **ABSENT** | — |
+| `azk_korrektur_zurueckgenommen` (`azk.js:146`) | **ABSENT** | — |
+| `lohn_sonderfall_gesetzt` (`sonderfall.js:86`) | **ABSENT** | — |
+| `lohn_sonderfall_aufgehoben` (`sonderfall.js:124`) | **ABSENT** | — |
+
+> **C'est la première absence que ce lot a le droit de prononcer**, et elle
+> ne tient que parce que la couverture est prouvée. Partout ailleurs dans ce
+> rendu, « je n'en ai pas vu » voulait dire « je n'ai pas regardé partout ».
+
+### ★ LA LIGNE DE BASE DU TÉMOIN, DATÉE ET BORNÉE
+
+**État du journal AVANT la pose du train 24**, domaine `lohn`, build
+`index-BpVJWF4F`, 25.10.2026, couverture entière (169/169) :
+
+- **aucune** des quatre entrées que le train 24 doit faire changer n'existe ;
+- **`azk_korrektur` existe et remplit DÉJÀ sa colonne `grund`** (2/2).
+
+**Ce que cela dit à qui mesurera la bascule** : après la pose, un `💬`
+trouvé dans le domaine `lohn` **ne prouvera rien** s'il vient de
+`azk_korrektur` — ce code remplissait déjà la colonne avant. La bascule ne se
+constate que sur **`azk_korrektur_gesetzt`**, **`azk_korrektur_zurueckgenommen`**,
+**`lohn_sonderfall_gesetzt`** ou **`lohn_sonderfall_aufgehoben`**, et comme
+aucune n'existe aujourd'hui, **il faudra qu'un geste de la ligne Lohn en
+crée une** : la mesure est prête, l'écriture n'est pas de mon ressort.
+
+### Un second candidat, que je ne pose PAS non plus
+
+Les mêmes entrées, découpées en **semaines** au lieu de mois :
+
+| | W35 | W36 | W37 | W38 | W39 | W40 | W41 | W42 | W43 | W44 | W45 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| annoncé | 0 | 0 | **6** | 0 | **26** | **31** | **77** | 0 | 0 | 0 | 0 |
+
+**Somme : 140**, contre **169** par les mois. Or `montagDerKW`
+(`zeitraum.js:33-42`) est de l'ISO 8601 correct et je l'ai fait calculer :
+W35→W45 pavent **2026-08-24 → 2026-11-08** sans trou, donc elles contiennent
+tout septembre et tout octobre. Les deux découpes devraient donner le même
+total.
+
+> **Je ne pose pas d'écart, et pour une raison précise : je n'ai pas relu la
+> valeur du champ après l'avoir remplie.** Un `fill` sur un
+> `input[type="week"]` qui ne prendrait pas laisserait un champ vide,
+> `verlaufSpanne` rendrait `{}`, et une fenêtre sans bornes pourrait très
+> bien rendre **0** au lieu de tout. Les zéros de W36, W38, W42-W45 seraient
+> alors **les miens**, pas ceux de l'app. Vu que mes trois dernières
+> suspicions se sont toutes retournées contre mon instrument, **c'est
+> l'hypothèse que je privilégie** — et la seule façon de trancher est de
+> **relire le champ après l'avoir posé**. C'est le bloc 10.
+
+### Verdicts du bloc
+
+| objet | verdict |
+|---|---|
+| Couverture du domaine `lohn` | **ENTIÈRE et PROUVÉE** — 169 = 35 + 134 |
+| `azk_korrektur` présent, `grund` rempli | **PASS** |
+| Les quatre codes du train 24 | **ABSENTS — démontré** (ligne de base datée) |
+| L'écart de 29 du bloc 8 | **RETIRÉ** — c'était ma sous-lecture |
+| Le découpage par semaines (140 ≠ 169) | **CANDIDAT NON POSÉ** — bloc 10, après relecture du champ |
+
+**Preuve** : `evidence/LOT-QM-TRAIN3/RELEVE-BLOC9-ANNONCE.json` — les comptes
+annoncés de chaque fenêtre, le bilan de recollement, et les **390 écritures
+arrêtées** par la garde réseau.
+
+---
+
+## ⑱ BLOC 10 — ★ LE MORCEAU A CHANGÉ : `index-D4ndsxHK`. ET J'AI PERDU MON PARI.
+
+### La parade a servi, et elle a servi proprement
+
+| relevé | valeur |
+|---|---|
+| au bord, **début** | **`index-D4ndsxHK`** |
+| à l'écran, **début** | **`index-D4ndsxHK`** |
+| à l'écran, **fin** | **`index-D4ndsxHK`** |
+| au bord, **fin** | **`index-D4ndsxHK`** |
+
+**Bloc homogène sur `index-D4ndsxHK`.** Le morceau servi n'est plus
+`index-BpVJWF4F` : le staging a été redéployé entre le bloc 9 et le bloc 10 —
+**très probablement la pose du train 24** annoncée par la coordination, mais
+je ne nomme pas ce que je n'ai pas vérifié : ce que je mesure, c'est que **le
+morceau a changé**.
+
+> **C'est exactement le coup qui m'avait pris une passe entière**, et cette
+> fois il n'a rien coûté : le changement est tombé **entre** deux blocs, pas
+> au milieu d'un, et les quatre relevés de celui-ci concordent. **La frontière
+> est nette** :
+> - **§③ à §⑰ (blocs 1 à 9) : `index-C6paDQ0l` puis `index-BpVJWF4F`, AVANT la pose.**
+> - **§⑱ (bloc 10) : `index-D4ndsxHK`, APRÈS.**
+>
+> **Ces mesures ne se combinent pas**, et la ligne de base du témoin (§⑰)
+> garde toute sa valeur — c'est précisément ce qu'elle était faite pour
+> être : l'état d'avant, daté et borné.
+
+### J'avais parié (b), et j'ai perdu
+
+J'avais écrit **dans l'instrument, avant de le lancer**, que les zéros des
+semaines seraient de mon fait : un `fill` qui ne prend pas. **Les onze champs
+ont pris leur valeur**, relue dans le DOM :
+
+| semaine | champ relu | annoncé |
+|---|---|---|
+| W35, W36 | `2026-W35`, `2026-W36` ✓ | 0, 0 |
+| **W37** | `2026-W37` ✓ | **6** |
+| W38 | `2026-W38` ✓ | 0 |
+| **W39, W40, W41** | ✓ | **26, 31, 77** |
+| W42, W43, W44, W45 | ✓ | 0, 0, 0, 0 |
+
+Et le **contrôle** tient : le mois `2026-10`, posé et relu de la même façon,
+annonce **134** — la même valeur qu'au bloc 9 sur l'autre morceau.
+
+### Le candidat tient donc, et il tient DANS CE SEUL BLOC
+
+Je n'ai pas besoin de croiser deux morceaux pour le poser, et je ne le fais
+pas. **Tout ce qui suit est mesuré sur `index-D4ndsxHK`, dans ce bloc :**
+
+- le mois **2026-10** annonce **134** entrées (domaine `lohn`) ;
+- les semaines qui recouvrent octobre — W40 (28.09→04.10), W41 (05→11.10),
+  W42 (12→18.10), W43 (19→25.10), W44 (26.10→01.11) — annoncent
+  **31 + 77 + 0 + 0 + 0 = 108**, et W40 comme W44 débordent d'octobre.
+
+**Un mois de 134 entrées dont les semaines n'en retrouvent au plus que 108.**
+Les bornes ne sont pas en cause : `montagDerKW` (`zeitraum.js:33-42`) est de
+l'ISO 8601 correct, et je l'ai fait calculer — W35→W45 pavent
+**2026-08-24 → 2026-11-08 sans trou**, donc tout octobre y est.
+
+> **`ABW-CANDIDAT-QM-VERLAUF-WOCHENFILTER-01`**
+> **Soll** : filtrer le Verlauf par semaine doit retrouver les mêmes entrées
+> que filtrer par mois, les semaines pavant le mois.
+> **Ist** : domaine `lohn`, le mois 2026-10 annonce 134 entrées ; les cinq
+> semaines qui le recouvrent en annoncent 108 au total, dont trois à zéro
+> (W42, W43, W44 — du 12.10 au 01.11).
+> **Impact** : un contrôleur qui restreint le journal d'audit à une semaine
+> peut ne rien voir là où le mois montre des entrées. Un journal d'audit qui
+> perd des lignes selon la découpe du temps n'est pas opposable.
+> **bloquant** : `false` — le mois et « alles » donnent le compte entier.
+> **repro** : ouvrir `/verlauf` sous un profil qui y a droit ; déplier
+> l'archive ; Bereich = `lohn` ; Zeitraum = `Monat`, valeur `2026-10` ; noter
+> le compte de `.vlf-zahl`. Puis Zeitraum = `Woche`, et poser successivement
+> `2026-W40`, `2026-W41`, `2026-W42`, `2026-W43`, `2026-W44` en **relisant la
+> valeur du champ à chaque fois** ; noter les cinq comptes. Comparer leur
+> somme au compte du mois.
+
+**Et il ne compte pas encore comme défaut** : `CONSIGNES-SIM5.md §8` exige
+une reproduction exécutée **et une contre-vérification par un agent
+distinct**. Je ne peux pas être cet agent, et ce lot n'ouvre pas de
+sous-session (`lauf4-lot`, « pas de sous-agents »). **À router par la
+coordination.** La recette ci-dessus est écrite sans mon raisonnement sur la
+cause, comme le §8 le demande — je n'en ai d'ailleurs pas : les bornes sont
+bonnes et je ne sais pas où passent les entrées.
+
+### Ce que je retiens de m'être trompé de pari
+
+Trois fois j'avais soupçonné l'app et c'était mon instrument ; j'en avais
+conclu que ce serait encore le cas, et je l'ai écrit **avant** de mesurer.
+C'était la bonne chose à faire — un pari écrit après coup se réécrit tout
+seul — mais la leçon n'est pas « se méfier de son instrument », elle est
+**« mesurer plutôt que parier »**. La défiance envers soi-même est un
+raccourci comme un autre, et elle m'aurait fait classer ce candidat sans
+le relever.
+
+### Verdicts du bloc
+
+| objet | verdict |
+|---|---|
+| Morceau servi | **`index-D4ndsxHK`** — changé entre blocs, bloc homogène, frontière nette |
+| L'hypothèse « mes `fill` n'ont pas pris » | **RÉFUTÉE** — les 11 champs ont pris, relus dans le DOM |
+| Le mois `2026-10` (contrôle) | **134**, cohérent |
+| Découpage hebdomadaire | **`ABW-CANDIDAT-QM-VERLAUF-WOCHENFILTER-01`** — posé comme candidat, non comme défaut |
+
+**Preuve** : `evidence/LOT-QM-TRAIN3/RELEVE-BLOC10-SEMAINES.json` — le pari
+écrit avant la mesure, la valeur relue de chaque champ, les comptes annoncés.
