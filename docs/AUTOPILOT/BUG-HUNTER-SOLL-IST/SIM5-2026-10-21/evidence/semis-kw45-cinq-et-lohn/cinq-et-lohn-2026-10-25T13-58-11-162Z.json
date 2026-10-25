@@ -1,0 +1,197 @@
+{
+  "quand_debut": "2026-10-25T13:56:04.187Z",
+  "compte": "p-rolle-master",
+  "prescrit": [
+    "FIN-A-M01",
+    "FIN-A-M02",
+    "FIN-B-M03",
+    "FIN-B-M04",
+    "FIN-C-M05"
+  ],
+  "build_debut": [
+    "index-D4ndsxHK.js"
+  ],
+  "wp": "‹\nKW 45 · 02.11-08.11.26\n▾\n›",
+  "essais": [
+    {
+      "id": "FIN-A-M01",
+      "nom": "Alice Muster",
+      "baustelle": "Musterstadt A - déroulement nominal",
+      "funktion": "150 SA",
+      "kasten_ouvert": true,
+      "poste": {
+        "zeile": "3",
+        "kasten": "0",
+        "deja": ""
+      },
+      "saisie": {
+        "propose_dans_la_liste": true,
+        "liste": [
+          "Alice Muster"
+        ],
+        "valeur_relue": "Alice Muster"
+      },
+      "refus": [],
+      "toasts": [],
+      "ecritures_du_geste": [],
+      "ecritures_du_geste_toutes_clefs": [
+        "state:notifv2",
+        "state:sentinelle",
+        "plan:praesenz:02.11-08.11.26",
+        "state:eventlog",
+        "state:eventlog_stand",
+        "/rest/v1/rpc/glocke_senden"
+      ]
+    },
+    {
+      "id": "FIN-A-M02",
+      "nom": "Benoit Muster",
+      "baustelle": "Musterstadt A - déroulement nominal",
+      "funktion": "100 SI",
+      "kasten_ouvert": true,
+      "poste": {
+        "zeile": "0",
+        "kasten": "0",
+        "deja": ""
+      },
+      "saisie": {
+        "propose_dans_la_liste": true,
+        "liste": [
+          "Benoit Musternoch nicht eingeordnet"
+        ],
+        "valeur_relue": "Benoit Muster"
+      },
+      "refus": [],
+      "toasts": [],
+      "ecritures_du_geste": [],
+      "ecritures_du_geste_toutes_clefs": []
+    },
+    {
+      "id": "FIN-B-M03",
+      "nom": "Cem Muster",
+      "baustelle": "Musterstadt B - imprévus",
+      "funktion": "150 SA",
+      "kasten_ouvert": true,
+      "grund": "aucun poste « 150 SA » dans ce Kasten",
+      "postes_vus": []
+    },
+    {
+      "id": "FIN-B-M04",
+      "nom": "Daria Muster",
+      "baustelle": "Musterstadt B - imprévus",
+      "funktion": "100 SI",
+      "kasten_ouvert": true,
+      "grund": "aucun poste « 100 SI » dans ce Kasten",
+      "postes_vus": []
+    },
+    {
+      "id": "FIN-C-M05",
+      "nom": "Elena Beispiel",
+      "baustelle": "Musterstadt C - évolution de commande",
+      "funktion": "150 SA",
+      "kasten_ouvert": true,
+      "grund": "aucun poste « 150 SA » dans ce Kasten",
+      "postes_vus": []
+    }
+  ],
+  "lohn": {
+    "chemin": "/lohnmonat",
+    "nav": {
+      "ok": true,
+      "grund": "écran /lohnmonat"
+    },
+    "pathname": "/lohnmonat",
+    "onglet": {
+      "ok": true
+    },
+    "selects": [],
+    "par_salarie": [
+      {
+        "nom": "Alice Muster",
+        "mois": {
+          "ok": false,
+          "art": null,
+          "grund": "liste select absente ou invisible"
+        },
+        "choix_ma": {
+          "ok": false,
+          "art": null,
+          "grund": "liste select.w-name, select.inp.w-name absente ou invisible"
+        },
+        "bouton_sonderfall": 0,
+        "phrase_vide": 1,
+        "texte_detail": "M OKTOBER 2026 IM DETAIL — JEDER EINSATZ MIT ZUSCHLÄGEN Aktive Regeln: Nachtzuschlag · Sonntagszuschlag · Feiertagszuschlag — einstellbar im Tab „Zuschläge & Feiertage“. Bei einer Kombination zählt für den Lohn nur die erste Funktion; die zweite wird nicht vergütet. In diesem Monat keine Einsätze für «personne hors jeu — nom retiré, §7»."
+      },
+      {
+        "nom": "Benoit Muster",
+        "mois": {
+          "ok": false,
+          "art": null,
+          "grund": "liste select absente ou invisible"
+        },
+        "choix_ma": {
+          "ok": false,
+          "art": null,
+          "grund": "liste select.w-name, select.inp.w-name absente ou invisible"
+        },
+        "bouton_sonderfall": 0,
+        "phrase_vide": 1,
+        "texte_detail": "M OKTOBER 2026 IM DETAIL — JEDER EINSATZ MIT ZUSCHLÄGEN Aktive Regeln: Nachtzuschlag · Sonntagszuschlag · Feiertagszuschlag — einstellbar im Tab „Zuschläge & Feiertage“. Bei einer Kombination zählt für den Lohn nur die erste Funktion; die zweite wird nicht vergütet. In diesem Monat keine Einsätze für «personne hors jeu — nom retiré, §7»."
+      },
+      {
+        "nom": "Cem Muster",
+        "mois": {
+          "ok": false,
+          "art": null,
+          "grund": "liste select absente ou invisible"
+        },
+        "choix_ma": {
+          "ok": false,
+          "art": null,
+          "grund": "liste select.w-name, select.inp.w-name absente ou invisible"
+        },
+        "bouton_sonderfall": 0,
+        "phrase_vide": 1,
+        "texte_detail": "M OKTOBER 2026 IM DETAIL — JEDER EINSATZ MIT ZUSCHLÄGEN Aktive Regeln: Nachtzuschlag · Sonntagszuschlag · Feiertagszuschlag — einstellbar im Tab „Zuschläge & Feiertage“. Bei einer Kombination zählt für den Lohn nur die erste Funktion; die zweite wird nicht vergütet. In diesem Monat keine Einsätze für «personne hors jeu — nom retiré, §7»."
+      },
+      {
+        "nom": "Daria Muster",
+        "mois": {
+          "ok": false,
+          "art": null,
+          "grund": "liste select absente ou invisible"
+        },
+        "choix_ma": {
+          "ok": false,
+          "art": null,
+          "grund": "liste select.w-name, select.inp.w-name absente ou invisible"
+        },
+        "bouton_sonderfall": 0,
+        "phrase_vide": 1,
+        "texte_detail": "M OKTOBER 2026 IM DETAIL — JEDER EINSATZ MIT ZUSCHLÄGEN Aktive Regeln: Nachtzuschlag · Sonntagszuschlag · Feiertagszuschlag — einstellbar im Tab „Zuschläge & Feiertage“. Bei einer Kombination zählt für den Lohn nur die erste Funktion; die zweite wird nicht vergütet. In diesem Monat keine Einsätze für «personne hors jeu — nom retiré, §7»."
+      },
+      {
+        "nom": "Elena Beispiel",
+        "mois": {
+          "ok": false,
+          "art": null,
+          "grund": "liste select absente ou invisible"
+        },
+        "choix_ma": {
+          "ok": false,
+          "art": null,
+          "grund": "liste select.w-name, select.inp.w-name absente ou invisible"
+        },
+        "bouton_sonderfall": 0,
+        "phrase_vide": 1,
+        "texte_detail": "M OKTOBER 2026 IM DETAIL — JEDER EINSATZ MIT ZUSCHLÄGEN Aktive Regeln: Nachtzuschlag · Sonntagszuschlag · Feiertagszuschlag — einstellbar im Tab „Zuschläge & Feiertage“. Bei einer Kombination zählt für den Lohn nur die erste Funktion; die zweite wird nicht vergütet. In diesem Monat keine Einsätze für «personne hors jeu — nom retiré, §7»."
+      }
+    ]
+  },
+  "build_fin": [
+    "index-D4ndsxHK.js"
+  ],
+  "ecritures_totales": 107,
+  "ecritures_plan": 0,
+  "quand_fin": "2026-10-25T13:58:11.162Z"
+}

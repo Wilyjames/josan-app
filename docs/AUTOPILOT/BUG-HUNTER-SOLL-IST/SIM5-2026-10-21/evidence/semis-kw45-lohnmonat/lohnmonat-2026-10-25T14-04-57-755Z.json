@@ -1,0 +1,149 @@
+{
+  "quand_debut": "2026-10-25T14:04:25.125Z",
+  "compte": "p-rolle-master",
+  "mois_vise": "November 2026",
+  "lecture_seule": true,
+  "build_debut": [
+    "index-D4ndsxHK.js"
+  ],
+  "nav": {
+    "ok": true,
+    "grund": "écran /lohnmonat"
+  },
+  "onglet_verlauf": {
+    "ok": true
+  },
+  "wahlen_vues": [],
+  "mois_control": {
+    "libelle": "Oktober 2026",
+    "boutons": [
+      {
+        "t": "‹",
+        "aus": false,
+        "aria": "September 2026"
+      },
+      {
+        "t": "›",
+        "aus": false,
+        "aria": "November 2026"
+      }
+    ]
+  },
+  "ma_wahl_presente": 1,
+  "choix_mois": {
+    "ok": true,
+    "pas": 1,
+    "libelle": "November 2026"
+  },
+  "detail_apres_mois": {
+    "titre": "NOVEMBER 2026 IM DETAIL — JEDER EINSATZ MIT ZUSCHLÄGEN Aktive Regeln: Nachtzuschlag ",
+    "phrase_keine_einsaetze": true,
+    "n_boutons_sonderfall": 0,
+    "n_lignes_einsatz": 0,
+    "extrait": "M NOVEMBER 2026 IM DETAIL — JEDER EINSATZ MIT ZUSCHLÄGEN Aktive Regeln: Nachtzuschlag · Sonntagszuschlag · Feiertagszuschlag — einstellbar im Tab „Zuschläge & Feiertage“. Bei einer Kombination zählt für den Lohn nur die erste Funktion; die zweite wird nicht vergütet. In diesem Monat keine Einsätze f",
+    "nom_dans_la_phrase": "«personne hors jeu»"
+  },
+  "n_salaries_dans_la_liste": null,
+  "par_salarie": [
+    {
+      "nom": "Alice Muster",
+      "choix": {
+        "ok": true,
+        "art": "hauswahl",
+        "treffer": "enthalten-alle",
+        "text": "Alice Muster",
+        "wert": "Alice Muster"
+      },
+      "mois_relu": "November 2026",
+      "detail": {
+        "titre": "NOVEMBER 2026 IM DETAIL — JEDER EINSATZ MIT ZUSCHLÄGEN Aktive Regeln: Nachtzuschlag ",
+        "phrase_keine_einsaetze": true,
+        "n_boutons_sonderfall": 0,
+        "n_lignes_einsatz": 0,
+        "extrait": "M NOVEMBER 2026 IM DETAIL — JEDER EINSATZ MIT ZUSCHLÄGEN Aktive Regeln: Nachtzuschlag · Sonntagszuschlag · Feiertagszuschlag — einstellbar im Tab „Zuschläge & Feiertage“. Bei einer Kombination zählt für den Lohn nur die erste Funktion; die zweite wird nicht vergütet. In diesem Monat keine Einsätze f",
+        "nom_dans_la_phrase": "Alice Muster"
+      }
+    },
+    {
+      "nom": "Benoit Muster",
+      "choix": {
+        "ok": true,
+        "art": "hauswahl",
+        "treffer": "enthalten-alle",
+        "text": "Benoit Muster",
+        "wert": "Benoit Muster"
+      },
+      "mois_relu": "November 2026",
+      "detail": {
+        "titre": "NOVEMBER 2026 IM DETAIL — JEDER EINSATZ MIT ZUSCHLÄGEN Aktive Regeln: Nachtzuschlag ",
+        "phrase_keine_einsaetze": true,
+        "n_boutons_sonderfall": 0,
+        "n_lignes_einsatz": 0,
+        "extrait": "M NOVEMBER 2026 IM DETAIL — JEDER EINSATZ MIT ZUSCHLÄGEN Aktive Regeln: Nachtzuschlag · Sonntagszuschlag · Feiertagszuschlag — einstellbar im Tab „Zuschläge & Feiertage“. Bei einer Kombination zählt für den Lohn nur die erste Funktion; die zweite wird nicht vergütet. In diesem Monat keine Einsätze f",
+        "nom_dans_la_phrase": "Benoit Muster"
+      }
+    },
+    {
+      "nom": "Cem Muster",
+      "choix": {
+        "ok": true,
+        "art": "hauswahl",
+        "treffer": "enthalten-alle",
+        "text": "Cem Muster",
+        "wert": "Cem Muster"
+      },
+      "mois_relu": "November 2026",
+      "detail": {
+        "titre": "NOVEMBER 2026 IM DETAIL — JEDER EINSATZ MIT ZUSCHLÄGEN Aktive Regeln: Nachtzuschlag ",
+        "phrase_keine_einsaetze": true,
+        "n_boutons_sonderfall": 0,
+        "n_lignes_einsatz": 0,
+        "extrait": "M NOVEMBER 2026 IM DETAIL — JEDER EINSATZ MIT ZUSCHLÄGEN Aktive Regeln: Nachtzuschlag · Sonntagszuschlag · Feiertagszuschlag — einstellbar im Tab „Zuschläge & Feiertage“. Bei einer Kombination zählt für den Lohn nur die erste Funktion; die zweite wird nicht vergütet. In diesem Monat keine Einsätze f",
+        "nom_dans_la_phrase": "Cem Muster"
+      }
+    },
+    {
+      "nom": "Daria Muster",
+      "choix": {
+        "ok": true,
+        "art": "hauswahl",
+        "treffer": "enthalten-alle",
+        "text": "Daria Muster",
+        "wert": "Daria Muster"
+      },
+      "mois_relu": "November 2026",
+      "detail": {
+        "titre": "NOVEMBER 2026 IM DETAIL — JEDER EINSATZ MIT ZUSCHLÄGEN Aktive Regeln: Nachtzuschlag ",
+        "phrase_keine_einsaetze": true,
+        "n_boutons_sonderfall": 0,
+        "n_lignes_einsatz": 0,
+        "extrait": "M NOVEMBER 2026 IM DETAIL — JEDER EINSATZ MIT ZUSCHLÄGEN Aktive Regeln: Nachtzuschlag · Sonntagszuschlag · Feiertagszuschlag — einstellbar im Tab „Zuschläge & Feiertage“. Bei einer Kombination zählt für den Lohn nur die erste Funktion; die zweite wird nicht vergütet. In diesem Monat keine Einsätze f",
+        "nom_dans_la_phrase": "Daria Muster"
+      }
+    },
+    {
+      "nom": "Elena Beispiel",
+      "choix": {
+        "ok": true,
+        "art": "hauswahl",
+        "treffer": "enthalten-alle",
+        "text": "Elena Beispiel",
+        "wert": "Elena Beispiel"
+      },
+      "mois_relu": "November 2026",
+      "detail": {
+        "titre": "NOVEMBER 2026 IM DETAIL — JEDER EINSATZ MIT ZUSCHLÄGEN Aktive Regeln: Nachtzuschlag ",
+        "phrase_keine_einsaetze": true,
+        "n_boutons_sonderfall": 0,
+        "n_lignes_einsatz": 0,
+        "extrait": "M NOVEMBER 2026 IM DETAIL — JEDER EINSATZ MIT ZUSCHLÄGEN Aktive Regeln: Nachtzuschlag · Sonntagszuschlag · Feiertagszuschlag — einstellbar im Tab „Zuschläge & Feiertage“. Bei einer Kombination zählt für den Lohn nur die erste Funktion; die zweite wird nicht vergütet. In diesem Monat keine Einsätze f",
+        "nom_dans_la_phrase": "Elena Beispiel"
+      }
+    }
+  ],
+  "build_fin": [
+    "index-D4ndsxHK.js"
+  ],
+  "quand_fin": "2026-10-25T14:04:57.755Z",
+  "bundle_stable": true
+}
