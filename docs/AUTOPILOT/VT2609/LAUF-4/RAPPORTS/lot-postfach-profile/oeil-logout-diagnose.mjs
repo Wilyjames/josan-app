@@ -55,6 +55,9 @@ const basis = arg("--basis", "http://lauf4.staging.localhost:4609");
 // (AuthGate.jsx:337). `--welt disposition` le choisit AVANT de taper, comme un
 // humain le ferait. C'est l'hypothèse que cette passe met à l'épreuve.
 const welt = arg("--welt", null);
+// L'étiquette nomme le relevé : une passe ne doit jamais écraser la preuve
+// d'une autre — celle du défaut du 25.10 se relit encore dans LOGOUT-MESURE.json.
+const etikett = arg("--etiquette", null);
 
 const { gardeSetzen } = await import(join(racine, "scripts/v10/lauf4/ecran/netz.mjs"));
 const { anmeldenVt2609ImFenster, kampagneCoffreVorhanden } = await import(join(racine, "scripts/v10/oeil/vt2609-anmeldung.mjs"));
@@ -146,7 +149,7 @@ const rapport = {
   journal_de_la_page: journal,
   requetes_abandonnees_par_la_garde: abgewiesen.filter((a) => a.blockiert).map((a) => `${a.methode} ${a.pfad}`),
 };
-const datei = join(ici, `LOGOUT-MESURE${welt ? "-" + welt : ""}.json`);
+const datei = join(ici, `LOGOUT-MESURE${etikett ? "-" + etikett : ""}${welt ? "-" + welt : ""}.json`);
 writeFileSync(datei, JSON.stringify(rapport, null, 2) + "\n");
 console.log(JSON.stringify({
   porte: rapport.verdict_de_la_porte,
