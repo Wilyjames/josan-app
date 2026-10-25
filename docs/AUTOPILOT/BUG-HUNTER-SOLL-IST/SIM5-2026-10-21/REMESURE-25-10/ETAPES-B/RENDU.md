@@ -1166,3 +1166,360 @@ Preuves du chapitre : `evidence/CH27/chap27.json`,
 **Chapitre 27 — 2 PASS_PARTIEL (S132, S135), 2 BLOCKED_AMONT (S133, S134),
 0 FAILED. Une lecture hâtive corrigée en cours de route : « nicht gemessen »
 n'est pas l'état des dimensions de la Lage.**
+
+---
+
+## Chapitre 29 — Nous faisons le dernier passage avec tous les profils (10 instances)
+
+Le chapitre le plus mesurable de ma moitié : ses assertions portent sur la
+navigation, l'affichage et les notifications — pas sur des objets de
+scénario. Les **cinq** comptes salariés ont été mesurés un par un
+(`p-sim5-m01`…`m05`), en lecture seule. Build `index-C6paDQ0l.js`.
+
+### S141-M01 … S141-M05 — « Nous essayons la navigation et les langues sur les mêmes objets » · **PASS_PARTIEL** (5 instances)
+
+**`S141.P01` — « chaque entrée autorisée conserve le bon objet et la période
+attendue après navigation / rechargement / Retour » : observé VRAI pour les
+cinq comptes, sans exception.** Séquence jouée à l'identique sur chacun :
+ouvrir `/ma/plan` → **recharger** la page → aller sur `/ma/stunden` →
+**Retour** navigateur.
+
+| Compte | `/ma/plan` après rechargement | Session survit | Retour ramène à `/ma/plan` |
+|---|---|---|---|
+| `p-sim5-m01` | `/ma/plan` | oui | **oui** |
+| `p-sim5-m02` | `/ma/plan` | oui | **oui** |
+| `p-sim5-m03` | `/ma/plan` | oui | **oui** |
+| `p-sim5-m04` | `/ma/plan` | oui | **oui** |
+| `p-sim5-m05` | `/ma/plan` | oui | **oui** |
+
+Aucun des cinq n'est retombé sur le formulaire de connexion après
+rechargement (`session_survit_au_rechargement: true` partout) — ce qui
+intéresse aussi `S142`.
+
+**`S141.P03` — « les mêmes objets s'ouvrent sur téléphone sans compromettre
+les droits » : observé VRAI pour les cinq.** Fenêtre ramenée à **375 px** :
+les **sept** onglets de l'espace salarié restent visibles, le contenu reste
+rendu (640 à 730 caractères de texte utile selon le compte) et il n'y a
+**aucun débordement horizontal** (`debordement_horizontal: false` partout).
+
+**`S141.P02` — NON MESURABLE EN L'ÉTAT, et c'est un constat utile.**
+L'assertion demande que « libellés et notifications soient vérifiés **dans
+les langues assignées aux cinq salariés** ». La fixture les assigne :
+**M01 `de`, M02 `fr`, M03 `tr`, M04 `pl`, M05 `ro`**. Mesuré à l'écran, compte
+par compte :
+
+| Compte | Langue attendue (fixture) | Langue **en place** | `<html lang>` | Témoins de langue trouvés |
+|---|---|---|---|---|
+| `p-sim5-m01` | `de` | 🇩🇪 DE | `de-DE` | allemand uniquement |
+| `p-sim5-m02` | **`fr`** | 🇩🇪 DE | `de-DE` | **aucun mot français** |
+| `p-sim5-m03` | **`tr`** | 🇩🇪 DE | `de-DE` | **aucun mot turc** |
+| `p-sim5-m04` | **`pl`** | 🇩🇪 DE | `de-DE` | **aucun mot polonais** |
+| `p-sim5-m05` | **`ro`** | 🇩🇪 DE | `de-DE` | **aucun mot roumain** |
+
+Les libellés témoins relevés sont les mêmes partout et tous allemands
+(`Heute`, `Plan`, `Stunden`, `Anträge`, `Profil`, `Material`), et les témoins
+`Aujourd'hui` / `Bugün` / `Dzisiaj` / `Astăzi` sont à **0 occurrence** sur les
+cinq comptes.
+
+**Ce que ce constat dit, et ce qu'il ne dit pas.** Il dit que les quatre
+langues assignées par la fixture **ne sont pas en place** sur les comptes :
+`S141.P02` et `S141.N01` (« traduction disponible ne signifie pas traduction
+des messages libres ») sont donc **inéprouvables** aujourd'hui — on ne peut
+pas vérifier qu'un texte libre reste dans sa langue d'origine si l'interface
+entière est dans une seule langue. Il ne dit **pas** que Josan traduit mal :
+le sélecteur de langue est présent dans l'en-tête de chaque compte, et rien
+dans cette mesure n'indique que le changement de langue fonctionnerait mal.
+L'explication la plus simple est que **le semis n'a jamais posé la préférence
+de langue** de M02 à M05 — une lacune d'amont, pas un défaut d'application.
+Ce qui trancherait : lire la préférence stockée du compte (onglet Profil) et,
+si elle vaut bien `fr`/`tr`/`pl`/`ro` alors que l'écran reste allemand, ce
+serait alors un défaut d'application à ouvrir. **Je ne l'ai pas tranché**, et
+je n'ai pas changé la langue d'un compte pour le savoir : ce serait modifier
+une donnée de compte, ce que le brief interdit.
+
+**`S141.N02` — non mesurée.** « Un lien partagé n'ouvre pas un objet interdit
+au destinataire » demandait de copier un lien avec un profil puis de l'ouvrir
+avec un autre moins habilité. Le geste « 🔗 Link kopieren » existe sur les
+écrans de bureau (relevé aux chapitres 23-27), mais je n'ai pas joué la
+traversée. Dit comme non fait.
+
+Verdict pour les cinq : `PASS_PARTIEL` — `P01` et `P03` fermées sur preuve ;
+`P02` et `N01` inéprouvables faute des langues assignées ; `N02` non mesurée.
+
+### S142-M01 … S142-M05 — « Nous relisons les notifications et les reprises de connexion » · **PASS_PARTIEL** (5 instances)
+
+**`S142.P01` — « la notification ramène au bon objet et reflète son état réel
+au moment de lecture » : la moitié « bon objet » est observée VRAIE pour les
+cinq.** La cloche (`schale-glocke-knopf`) s'ouvre sur chacun des cinq comptes
+et porte des avis **réels, nommant leur objet**, chacun avec son geste :
+
+- `m01` — « **Dokument angefordert** · *SIM5 chapitre 3 (S011) —
+  Prüfungsschein attendu pour la fonction 150 SA, demandé par la
+  Verwaltung* · 5 Std. · `Öffnen` » ; « **Neue Schicht zugewiesen** ·
+  *Musterstadt A - déroulement nominal — bitte bestätigen* · `✓ Bestätigen`
+  `✕ Ablehnen` » ; « Fahrzeug zugeordnet ».
+- `m02` — « **Material übernommen** · *MAT-DUR-01 · 1 Stück · Musterstadt A
+  - déroulement nominal — bitte Rückgabe im Blick behalten* · `Öffnen` ».
+- `m03` — « Material übernommen · *MAT-DUR-01 · 1 Stück · **Musterstadt B -
+  imprévus*** » ; « **Fahrzeug zugeordnet** · *SIM5-VA · V-A SIM5
+  (Alice/Benoit Muster, Baustelle A)* ».
+- `m04` — « Material übernommen · *MAT-DUR-01 · 1 Stück · Musterstadt B -
+  imprévus* ».
+- `m05` — « 2× Material übernommen » ; « Material übernommen · *MAT-DUR-01 ·
+  1 Stück · **Musterstadt C - évolution de commande*** » ; « **Fahrzeug
+  zugeordnet** · *SIM5-VC · V-C SIM5 (Elena Beispiel, Baustelle C)
+  (**2026-11-04 – 2026-11-05**) — bitte Zustand prüfen und das
+  Übergabe-Protokoll ausfüllen* ».
+
+La cloche est structurée : filtres `Heute / Woche / Monat / Alle`, sections
+`➜ ALS NÄCHSTES`, `ZU ERLEDIGEN (n)`, `INFOS (n)`, et par avis un rappel
+`⏰ Erinnerung · ⏰ 24 h`, plus les gestes d'ensemble « Alle als gelesen
+markieren », « ↩ Alle-gelesen zurücknehmen » et « 🧹 Erledigte aufräumen ».
+Le geste « ↩ Alle-gelesen **zurücknehmen** » est d'ailleurs la marque que lu
+et non-lu sont réversibles et distincts.
+
+**Reprise de connexion — observée VRAIE pour les cinq** : le rechargement
+complet de la page ne casse pas la session et ramène sur le même écran (table
+de `S141.P01` ci-dessus). C'est la part « reprise » du titre du step.
+
+Ce qui reste non observé : `S142.P02` (« coupure / session expirée rendent
+visible l'état de saisie et la nécessité de confirmation ») demande de
+**provoquer** une coupure ou une expiration au milieu d'une saisie ;
+`S142.P03` (« après confirmation, le collègue suivant retrouve le bon objet
+sans double ressaisie ») demande de confirmer une saisie ; `S142.P04` (le
+push) demande **un appareil où l'autorisation a été donnée**, que ce lot n'a
+pas ; `S142.N01` (« sauvegarde locale, saisie en attente et enregistrement
+confirmé ne sont pas équivalents ») et `S142.N02` demandent le même montage.
+Ce sont des écritures et une manipulation de session : non jouées.
+
+Verdict pour les cinq : `PASS_PARTIEL` — « la notification nomme son objet »
+et « la session survit au rechargement » fermées sur preuve ; le reste non
+joué.
+
+Preuves du chapitre : `evidence/CH29/chap29.json` (les cinq comptes, langues,
+navigation, téléphone, cloche), `evidence/CH29/p-sim5-m0*-telephone-375.png`,
+`evidence/CH29/p-sim5-m0*-cloche.png`.
+
+**Chapitre 29 — 10 PASS_PARTIEL, 0 FAILED. Deux assertions fermées sur les
+cinq comptes (`S141.P01` navigation/rechargement/Retour, `S141.P03`
+téléphone 375 px) et la cloche observée sur les cinq ; un constat d'amont
+remonté : les langues `fr`/`tr`/`pl`/`ro` de M02-M05 ne sont pas en place.**
+
+---
+
+## Chapitre 28 — Nous terminons la semaine puis le mois (3 instances)
+
+Mesuré avec `p-rolle-chefin` (direction), le profil le plus large.
+Build `index-C6paDQ0l.js`. Lecture seule.
+
+### S136 — « Nous relisons les trois chantiers avec les vues de semaine » · **BLOCKED_AMONT**
+
+**Les quatre vues de l'entrée du contrat existent et s'ouvrent toutes** :
+`Wochen-Übersicht` (`/quartal`), `Wochenbilanz` (`/bilanz/kw43-2026`),
+`Cockpit` (`/cockpit`, ancres `cockpit`, `einsatzleiter-cockpit-accueil`) et
+`Monat & Statistik` (`/monat`). L'URL de la Wochenbilanz est **datée par
+semaine** (`kw43-2026`), ce qui est la forme que `S136.P02` suppose, et
+`/monat` porte même un geste « Monat wieder öffnen ».
+
+Ce qui bloque : le step demande de **comparer A, B et C**. Sur les quatre
+vues, `Musterstadt A` / `B` / `C` et `Muster A` / `B` / `C` sont à
+**0 occurrence** — la semaine courante (KW43) et le mois courant ne portent
+aucun des trois chantiers du jeu (voir l'addendum sur les périodes, plus
+bas : l'activité de A est datée du 23.09, celle de C du 04-05.11). `P01`,
+`P02` (je n'ai pas changé de semaine ni de mois), `P03`, `N01` et `N02` sont
+donc tous sans objet observable aujourd'hui.
+
+### S139 — « Nous finissons les moyens et les pièces » · **BLOCKED_AMONT**
+
+Le step demande de **confirmer** les retours de matériel et de véhicules, les
+fins de séjour et de trajet, les soldes carburant, puis d'**archiver**
+uniquement ce dont le parcours est terminé. Ce sont des écritures, et ce lot
+n'en joue pas.
+
+Deux observations utiles tout de même, prises ailleurs dans la mesure : les
+retours **sont** réellement en attente et visibles — la cloche de `m02`,
+`m03`, `m04` et `m05` porte « Material übernommen · MAT-DUR-01 · 1 Stück ·
+*Musterstadt A / B / C* — **bitte Rückgabe im Blick behalten** », et celle de
+`m05` « Fahrzeug zugeordnet · SIM5-VC … **bitte Zustand prüfen und das
+Übergabe-Protokoll ausfüllen** ». La matière de `S139.P01` (« chaque métier
+retrouve l'état final réel des moyens et les pièces restant attendues ») et
+de `S139.P02` (« les soldes et obligations non terminés restent ouverts et
+identifiables ») **existe donc bel et bien** côté salarié — elle est juste
+non terminée, ce qui est normal à ce stade de la campagne. `P03`, `N01` et
+`N02` demandent d'archiver pour voir ce que l'archivage ne fait pas.
+
+### S140 — « Chaque département remet sa documentation » · **BLOCKED_AMONT**
+
+`/dokumentation` existe et porte exactement le chooser du contrat : ancres
+`dokumentation.schritte`, `dokumentation.wahl`, `dokumentation.meta`,
+`dokumentation.aktion`, `dokumentation.anzeigen`, `dokumentation.archiv`,
+avec `Abteilung` (5 occurrences) et `Zeitraum` (4) — « choisissez le
+département et la période que votre profil peut documenter ». Le bouton
+**« 📄 Als PDF herunterladen » est présent et désactivé**, ce qui est cohérent
+avec un choix de département/période encore à faire (l'écran n'a pas été
+poussé plus loin, donc je ne l'affirme pas).
+
+`/verlauf` est atteignable par la direction, mais **pauvre** : `Verlauf` 3,
+`Entscheidung` 1, et **aucune occurrence de `Autor` ni de `Grund`**.
+`S140.P02` (« les décisions importantes se retrouvent avec **auteur et
+motif** ») n'est donc **pas** évidencée par cette mesure — ni confirmée ni
+infirmée : l'écran peut très bien nommer auteur et motif dans des libellés
+que mes témoins n'ont pas captés. À reprendre avec une lecture ciblée du
+Verlauf.
+
+`P01` (le dossier ouvert contient les fichiers réellement annoncés) demande
+de télécharger ; `P03` (la rectification autorisée explique l'erreur en
+gardant sa trace) demande de rectifier ; `N01` et `N02` sont des gardes qui
+suivent. Non joués.
+
+Preuves du chapitre : `evidence/CH28/chap28.json`, `wochen-uebersicht.png`,
+`wochenbilanz.png`, `cockpit.png`, `monat-statistik.png`,
+`dokumentation.png`, `verlauf.png`.
+
+**Chapitre 28 — 0 PASS, 3 BLOCKED_AMONT, 0 FAILED. Les quatre vues de semaine
+et le chooser de documentation existent ; aucun des trois chantiers n'est dans
+la période courante. Une part explicitement non évidencée : `S140.P02`.**
+
+---
+
+# ADDENDUM — ce que le chapitre 29 a corrigé dans mon fait transversal
+
+Je corrige ici, pour la deuxième et dernière fois, le fait transversal écrit
+en tête de ce document. Il a été établi en trois temps, et c'est le troisième
+qui est juste.
+
+1. **Premier temps (chapitre 18)** : sur le `Baustellen-Postfach`, le
+   `LN-Dossier` et la recherche de l'app, j'ai conclu que **les chantiers B et
+   C n'existaient pas**.
+2. **Deuxième temps (chapitre 19)** : l'écran « Projekte & Nachträge » a
+   montré `SIM-A`, `SIM-B` et `SIM-C` bien présents comme **projets**, avec
+   Budget et Soll, mais à `0 Schichten · 0,0 h` et sans chantier rattaché.
+   J'ai corrigé en « ils existent comme projets, pas comme chantiers joués ».
+3. **Troisième temps (chapitre 29), et c'est l'état juste** : la **cloche des
+   cinq comptes salariés** nomme les trois chantiers comme des objets
+   **opérationnels et vivants** :
+   - « Material übernommen · MAT-DUR-01 · 1 Stück · **Musterstadt A -
+     déroulement nominal** » (m02) ;
+   - « … · **Musterstadt B - imprévus** » (m03, m04) ;
+   - « … · **Musterstadt C - évolution de commande** » (m05) ;
+   - « Fahrzeug zugeordnet · **SIM5-VA · V-A SIM5** (Alice/Benoit Muster,
+     **Baustelle A**) » (m03) ;
+   - « Fahrzeug zugeordnet · **SIM5-VC · V-C SIM5** (Elena Beispiel,
+     **Baustelle C**) (**2026-11-04 – 2026-11-05**) » (m05) ;
+   - « **Neue Schicht zugewiesen** · Musterstadt A - déroulement nominal —
+     **bitte bestätigen** » (m01), avec `✓ Bestätigen` / `✕ Ablehnen`.
+
+**Donc : A, B et C existent, du matériel y a été sorti, des véhicules y sont
+affectés et des vacations y sont assignées.** Ce que mes premiers écrans
+montraient vraiment, et que je reformule proprement :
+
+- le `Baustellen-Postfach` n'a de **Kasten** que pour `U310 Baustelle Muster
+  A` — B et C n'ont pas (encore) de Postfach, ce qui explique leur absence
+  là, dans le `LN-Dossier` et dans l'index de recherche ;
+- l'onglet **Plan** des salariés est vide parce que leurs vacations sont
+  **assignées mais non confirmées** (« bitte bestätigen » dans la cloche) ;
+- les vues de la **semaine courante** (KW43) et du mois courant ne montrent
+  rien de A/B/C parce que leurs **dates sont ailleurs** : l'Einsatz de A est
+  daté du **23.09.2026** (KW39, confirmé par l'Akte `akte-kw39-2026-38`) et
+  le véhicule de C du **04-05.11.2026** — soit la **KW45**, précisément la
+  semaine que le brief de d2 écartait déjà sous `BLOCKED_CALENDAR/KW45`.
+
+**Conséquence honnête sur mes verdicts.** Aucun verdict ne change de valeur :
+rien ne devient `PASS`, rien ne devient `FAILED`, et aucune assertion n'était
+en échec. Mais **le motif de plusieurs `BLOCKED_AMONT` doit se lire corrigé** :
+là où j'ai écrit « l'objet n'existe pas », il faut lire « **l'objet existe
+mais n'est pas joué jusqu'au point que le step mesure** » — pas de Postfach
+pour B/C, vacations non confirmées, période hors de la semaine courante.
+Les instances les plus concernées : **S091** (LNW de C), **S096/S097**
+(Nachtrag de C), **S098** (Postfach de B et C), **S114** (tâche B),
+**S125** (résultat de A/B/C), **S132.P01** (carte de B), **S136** (les trois
+chantiers). Pour chacune, le préalable réel n'est pas « créer le chantier »
+mais « confirmer les vacations, rattacher les chantiers à leurs projets et
+mesurer dans la bonne semaine — KW45 pour une partie du jeu ».
+
+Je laisse les sections de chapitre telles qu'elles ont été écrites, avec cet
+addendum qui les corrige, plutôt que de réécrire l'histoire : la coordination
+doit pouvoir voir dans quel ordre la mesure a appris ce qu'elle sait.
+
+---
+
+# BILAN DU LOT T15-B — chapitres 18 à 29
+
+**56 instances mesurées, 0 FAILED, 0 assertion de Josan en échec.**
+
+| Chapitre | Instances | PASS | PASS_PARTIEL | BLOCKED_AMONT |
+|---|---|---|---|---|
+| 18 — papier de B, correction de C | 3 | 2 | — | 1 |
+| 19 — factures et Nachtrag de C | 2 | — | — | 2 |
+| 20 — dossier commun et Datencenter | 1 | — | 1 | — |
+| 21 — checklist et contrôle chantier | 5 | — | 2 | 3 |
+| 22 — écart QM et sa mesure | 11 | — | — | 11 |
+| 23 — communication et passation | 5 | — | — | 5 |
+| 24 — Stellungnahme et faits | 7 | — | — | 7 |
+| 25 — tous les coûts | 5 | — | — | 5 |
+| 27 — Lage Josan et décisions | 4 | — | 2 | 2 |
+| 28 — fin de semaine et de mois | 3 | — | — | 3 |
+| 29 — dernier passage, tous profils | 10 | — | 10 | — |
+| **Total** | **56** | **2** | **15** | **39** |
+
+## Les assertions réellement fermées sur preuve d'écran
+
+- `S089.DENY` × 2 (M04, M05) — aucune porte de dépôt LN dans l'espace
+  salarié, avec la réserve de portée nommée.
+- `S098.P01`, `P02`, `P03`, `N01` sur le chantier A — et la vue agrégée du
+  Postfach ne distribue pas l'écriture (LN désactivé pour le Statistiker).
+- `S103.P01`, `P03`, `N01` — la checklist reprend les références de A et
+  renvoie à la source au lieu d'inventer.
+- `S106.P01`, `P02`, `N01` — périmètre et jour réels, 12 manques motivés, et
+  « die Anwendung unterschreibt nicht ».
+- `S114.N01` — `ERLEDIGT` ≠ `GEPRÜFT`, états réellement distincts.
+- `S116.N02` — lu ≠ traité, deux gestes séparés.
+- `S118.N02` × 5 — le QM n'a aucun accès à Notation & Stellungnahme.
+- `S123.N01` — proposition ≠ décision (510 propositions en attente, 153 non
+  décidées).
+- `S132.P02`, `S132.N01` — sept dimensions qui disent leur origine ; le
+  Kompass borné au profil.
+- `S135.N01` — Entscheidungen diffère sur trois profils.
+- `S141.P01` × 5, `S141.P03` × 5 — navigation/rechargement/Retour et
+  téléphone 375 px, sur les cinq comptes.
+- `S142.P01` (moitié « bon objet ») × 5 et la reprise de connexion × 5.
+
+## Ce que ce lot remonte à la coordination
+
+1. **Les projets `SIM-*` sont dupliqués** : dix pour trois attendus
+   (`SIM-A` ×4, `SIM-B` ×3, `SIM-C` ×3), budgets différents selon
+   l'exemplaire. Heurte l'`identity_rule` de la fixture et rendra ambigu tout
+   futur `S096.P01`. Rien n'a été corrigé.
+2. **Les langues assignées de M02 à M05 ne sont pas en place** (`fr`, `tr`,
+   `pl`, `ro` attendues ; les cinq comptes affichent `de-DE`). `S141.P02` et
+   `S141.N01` sont inéprouvables jusqu'à ce que le semis les pose.
+3. **« Neue Audit-Mappe » est désactivé pour le QM *et* pour
+   l'Administrator, sans motif affiché** — alors que partout ailleurs Josan
+   nomme ce qui manque. Hypothèse non éprouvée : il faudrait un dossier clos.
+   Ce qui trancherait est écrit au chapitre 22.
+4. **Une partie du jeu vit en KW45** (véhicule de C daté 04-05.11.2026) et
+   l'Einsatz de A en KW39 (23.09) : mesurer dans la semaine courante ne
+   montre rien. À cadrer avant la prochaine passe.
+5. **Les vacations sont assignées mais non confirmées** : l'onglet Plan des
+   salariés reste vide tant que « Bestätigen » n'est pas joué. C'est le
+   préalable le moins coûteux pour débloquer beaucoup d'instances.
+
+## Les limites de ce lot, dites franchement
+
+- **Aucune écriture.** Le brief demandait « mesure seulement » et interdisait
+  de créer ou modifier des données. Toutes les assertions qui exigent un
+  geste qui écrit (déposer, saisir, assigner, décider, publier, archiver,
+  exporter, confirmer) sont rendues **non observées**, jamais devinées. C'est
+  la raison principale des 39 `BLOCKED_AMONT`.
+- **Quatre parts explicitement non établies**, nommées à leur place plutôt
+  que comblées : la porte de création sur `/kosten` (S121), le
+  `Kosten-Inventar` (S124.P02), `auteur et motif` dans le Verlauf (S140.P02),
+  et la traversée d'un lien partagé (S141.N02).
+- **Deux lectures hâtives corrigées en cours de route**, et laissées visibles
+  dans le document : l'existence de B et C (addendum ci-dessus) et
+  « nicht gemessen » qui n'est pas l'état des dimensions de la Lage mais le
+  pied du menu (chapitre 27). Un comptage de mots ne vaut pas preuve.
+- **La production n'a jamais été jointe** : la garde réseau du jeu réel a
+  tenu `uvtruhrykxkvjutbzkup.supabase.co` et `josan-cockpit.de` hors
+  d'atteinte sur chaque contexte, et aucun compteur d'abandon n'a signalé
+  une tentative vers eux.

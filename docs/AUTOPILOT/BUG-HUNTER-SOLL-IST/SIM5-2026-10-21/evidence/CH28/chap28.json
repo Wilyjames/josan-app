@@ -1,0 +1,464 @@
+{
+  "chapitre": 28,
+  "quand": "2026-10-25T09:02:21.401Z",
+  "lot": "T15-B",
+  "ecrans": {
+    "wochen-uebersicht": {
+      "url": "https://josan-app-staging.josan-cockpit.workers.dev/quartal",
+      "mots": {
+        "Musterstadt A": 0,
+        "Musterstadt B": 0,
+        "Musterstadt C": 0,
+        "Muster A": 0,
+        "Muster B": 0,
+        "Muster C": 0,
+        "Dokumentation": 1,
+        "Verlauf": 1,
+        "Abteilung": 0,
+        "Zeitraum": 0,
+        "herunterladen": 0,
+        "Download": 0,
+        "Archiv": 0,
+        "archivier": 0,
+        "Rückgabe": 0,
+        "offen": 0,
+        "Keine": 0,
+        "Entscheidung": 1,
+        "Autor": 0,
+        "Grund": 0,
+        "Korrektur": 0,
+        "rectif": 0,
+        "Woche": 6,
+        "Monat": 2
+      },
+      "ancres": [],
+      "boutons": [
+        {
+          "t": "Monat & Statistik",
+          "off": false
+        },
+        {
+          "t": "Wochenplan",
+          "off": false
+        },
+        {
+          "t": "Wochen-Übersicht",
+          "off": false
+        },
+        {
+          "t": "Wochenbilanz",
+          "off": false
+        },
+        {
+          "t": "Bestätigungen\n14",
+          "off": false
+        },
+        {
+          "t": "Bestätigungen",
+          "off": false
+        },
+        {
+          "t": "Lohn-Monat",
+          "off": false
+        },
+        {
+          "t": "Lage öffnen",
+          "off": false
+        },
+        {
+          "t": "Wochen-Übersicht",
+          "off": false
+        }
+      ],
+      "extrait": "BEITER-ANSICHT\n›\nAR\nAbdel Rahman Karche\nAA\nAbdulkader Alhoumadi\nAZ\nAbel Zéphyrin Moffo\nAC\nAchile Colins Feunou Fotsing\nAM\nAhmed Mohamoud Abdullahi\nAP\nAlain Pierre Nguemnang\nAB\nAlex Bolzano Nguefack\nAlice Muster\nAK\nAlparslan Kolbasar\nAB\nAmer Bervary\nAR\nAmir Reza Hashemi\nAP\nAndrei Popescu\nAF\nAnnie Flore Begue Kouam\nAT\nAntoine Tchatchueng Kamdem\nAZ\nArtem Zuentin\nAA\nAzem Alija\nAD\nAziz Daoudi\nBA\nBashar Alsaleh\nBV\nBE-Probe Verwaltung\nBK\nBehzad Khairi\nBM\nBenoit Muster\nBB\nBertan Bogazkaya\nBB\nBesjan Berisha\nBT\nBrice Tchouami Yaho\nBŞ\nBurak Şahin\nCM\nCallicles Merlo Nietcho\nCP\nCamille Perrin\nCM\nCem Muster\nCN\nChristian Nwanchan Tekoh\nCD\nCyrille Dubois Nono Nankap\nDD\nDaniel Derr\nDM\nDaria Muster\nDF\nDarious Fonkou Tchoulla\nDK\nDeniz Kevin Bubrowski\nDP\nDimitri Prado Deumeni Koungoue\nDI\nDino Islamovic\nES\nEdem Sleimani\nEN\nEdmond Ngano\nEB\nElena Beispiel\nEB\nEmmanuel Brice Wafo Fotso\nEK\nEmre Kaya\nEM\nEngin Muhacir\nEO\nEpraim Okbai\nEV\nEvrey Vaneck Nya Mendjiadeu\nFA\nFahad Ahmad\nFB\nFidan Berisha\nFN\nFlaubert Ngogang Patio\nFN\nFranck-Victor Nami Tatchou\nGL\nGarcia Lontsi\nGN\nGaspard Ngameleu\nGK\nGeorgios Karavasileiadis\nGB\nGökhan Boybeyi\nHK\nHamza Kaddouri\nHÖ\nHayreddin Öztürk Diyarbakis\nHM\nHiruy Mehari\nHK\nHodr Khodr\nHK\nHonore Kaptchumen Nzoupet\nIP\nIlias Pirzada\nID\nIoana Dumitru\nIG\nIshaq Gran\nJR\nJean Rodrigue Mongo\nJJ\nJimmy Jevremovic\nJF\nJob Franck Njanwouo Ndjampou\nJM\nJojo Marco Taguele Vougmo\nJW\nJonas Weber\nJG\nJurij Gette\nKY\nKaan Yilmazer\nKS\nKamal Soulimani\nKN\nKamil Nowak\nLM\nLéa Martin\nLN\nLili Nidelle Diffo Eya´ane\nLB\nLukas Brandt\nLK\nLulzim Krasnici\nLK\nLutrin Keitchoum Nzouabet\nMS\nMaarouf Sali\nMA\nMarc Aurel Tatchim Kamgne\nMY\nMaslah Yusuf\nMK\nMedard Keitchoum Nyanda\nMY\nMehmet Yıldız\nMM\nMelih Müfettisoglu\nMA\nMesut Akbas\nMW\nMike Wilhelm\nME\nMohamed El-Chafik\nMY\nMohamed"
+    },
+    "wochenbilanz": {
+      "url": "https://josan-app-staging.josan-cockpit.workers.dev/bilanz/kw43-2026",
+      "mots": {
+        "Musterstadt A": 0,
+        "Musterstadt B": 0,
+        "Musterstadt C": 0,
+        "Muster A": 0,
+        "Muster B": 0,
+        "Muster C": 0,
+        "Dokumentation": 1,
+        "Verlauf": 1,
+        "Abteilung": 0,
+        "Zeitraum": 0,
+        "herunterladen": 0,
+        "Download": 0,
+        "Archiv": 0,
+        "archivier": 0,
+        "Rückgabe": 0,
+        "offen": 0,
+        "Keine": 1,
+        "Entscheidung": 1,
+        "Autor": 0,
+        "Grund": 0,
+        "Korrektur": 0,
+        "rectif": 0,
+        "Woche": 7,
+        "Monat": 2
+      },
+      "ancres": [
+        "menue-eintrag-bilanz",
+        "mobbar-bilanz"
+      ],
+      "boutons": [
+        {
+          "t": "Monat & Statistik",
+          "off": false
+        },
+        {
+          "t": "Wochenplan",
+          "off": false
+        },
+        {
+          "t": "Wochen-Übersicht",
+          "off": false
+        },
+        {
+          "t": "Wochenbilanz",
+          "off": false
+        },
+        {
+          "t": "Bestätigungen\n14",
+          "off": false
+        },
+        {
+          "t": "Bestätigungen",
+          "off": false
+        },
+        {
+          "t": "Lohn-Monat",
+          "off": false
+        },
+        {
+          "t": "Wochenbilanz",
+          "off": false
+        },
+        {
+          "t": "Wochenbilanz",
+          "off": false
+        },
+        {
+          "t": "Lage öffnen",
+          "off": false
+        },
+        {
+          "t": "Wochenbilanz",
+          "off": false
+        }
+      ],
+      "extrait": "BEITER-ANSICHT\n›\nAR\nAbdel Rahman Karche\nAA\nAbdulkader Alhoumadi\nAZ\nAbel Zéphyrin Moffo\nAC\nAchile Colins Feunou Fotsing\nAM\nAhmed Mohamoud Abdullahi\nAP\nAlain Pierre Nguemnang\nAB\nAlex Bolzano Nguefack\nAlice Muster\nAK\nAlparslan Kolbasar\nAB\nAmer Bervary\nAR\nAmir Reza Hashemi\nAP\nAndrei Popescu\nAF\nAnnie Flore Begue Kouam\nAT\nAntoine Tchatchueng Kamdem\nAZ\nArtem Zuentin\nAA\nAzem Alija\nAD\nAziz Daoudi\nBA\nBashar Alsaleh\nBV\nBE-Probe Verwaltung\nBK\nBehzad Khairi\nBM\nBenoit Muster\nBB\nBertan Bogazkaya\nBB\nBesjan Berisha\nBT\nBrice Tchouami Yaho\nBŞ\nBurak Şahin\nCM\nCallicles Merlo Nietcho\nCP\nCamille Perrin\nCM\nCem Muster\nCN\nChristian Nwanchan Tekoh\nCD\nCyrille Dubois Nono Nankap\nDD\nDaniel Derr\nDM\nDaria Muster\nDF\nDarious Fonkou Tchoulla\nDK\nDeniz Kevin Bubrowski\nDP\nDimitri Prado Deumeni Koungoue\nDI\nDino Islamovic\nES\nEdem Sleimani\nEN\nEdmond Ngano\nEB\nElena Beispiel\nEB\nEmmanuel Brice Wafo Fotso\nEK\nEmre Kaya\nEM\nEngin Muhacir\nEO\nEpraim Okbai\nEV\nEvrey Vaneck Nya Mendjiadeu\nFA\nFahad Ahmad\nFB\nFidan Berisha\nFN\nFlaubert Ngogang Patio\nFN\nFranck-Victor Nami Tatchou\nGL\nGarcia Lontsi\nGN\nGaspard Ngameleu\nGK\nGeorgios Karavasileiadis\nGB\nGökhan Boybeyi\nHK\nHamza Kaddouri\nHÖ\nHayreddin Öztürk Diyarbakis\nHM\nHiruy Mehari\nHK\nHodr Khodr\nHK\nHonore Kaptchumen Nzoupet\nIP\nIlias Pirzada\nID\nIoana Dumitru\nIG\nIshaq Gran\nJR\nJean Rodrigue Mongo\nJJ\nJimmy Jevremovic\nJF\nJob Franck Njanwouo Ndjampou\nJM\nJojo Marco Taguele Vougmo\nJW\nJonas Weber\nJG\nJurij Gette\nKY\nKaan Yilmazer\nKS\nKamal Soulimani\nKN\nKamil Nowak\nLM\nLéa Martin\nLN\nLili Nidelle Diffo Eya´ane\nLB\nLukas Brandt\nLK\nLulzim Krasnici\nLK\nLutrin Keitchoum Nzouabet\nMS\nMaarouf Sali\nMA\nMarc Aurel Tatchim Kamgne\nMY\nMaslah Yusuf\nMK\nMedard Keitchoum Nyanda\nMY\nMehmet Yıldız\nMM\nMelih Müfettisoglu\nMA\nMesut Akbas\nMW\nMike Wilhelm\nME\nMohamed El-Chafik\nMY\nMohamed"
+    },
+    "cockpit": {
+      "url": "https://josan-app-staging.josan-cockpit.workers.dev/cockpit",
+      "mots": {
+        "Musterstadt A": 0,
+        "Musterstadt B": 0,
+        "Musterstadt C": 0,
+        "Muster A": 0,
+        "Muster B": 0,
+        "Muster C": 0,
+        "Dokumentation": 1,
+        "Verlauf": 1,
+        "Abteilung": 0,
+        "Zeitraum": 0,
+        "herunterladen": 0,
+        "Download": 0,
+        "Archiv": 0,
+        "archivier": 0,
+        "Rückgabe": 0,
+        "offen": 2,
+        "Keine": 1,
+        "Entscheidung": 1,
+        "Autor": 0,
+        "Grund": 0,
+        "Korrektur": 0,
+        "rectif": 0,
+        "Woche": 10,
+        "Monat": 2
+      },
+      "ancres": [
+        "menue-eintrag-gfcockpit",
+        "menue-eintrag-cockpit",
+        "menue-eintrag-qmcockpit",
+        "cockpit",
+        "einsatzleiter-cockpit-accueil",
+        "mobbar-cockpit"
+      ],
+      "boutons": [
+        {
+          "t": "Monat & Statistik",
+          "off": false
+        },
+        {
+          "t": "Wochenplan",
+          "off": false
+        },
+        {
+          "t": "Wochen-Übersicht",
+          "off": false
+        },
+        {
+          "t": "Wochenbilanz",
+          "off": false
+        },
+        {
+          "t": "Bestätigungen\n14",
+          "off": false
+        },
+        {
+          "t": "Bestätigungen",
+          "off": false
+        },
+        {
+          "t": "Lohn-Monat",
+          "off": false
+        },
+        {
+          "t": "Lage öffnen",
+          "off": false
+        },
+        {
+          "t": "Woche öffnen →",
+          "off": false
+        }
+      ],
+      "extrait": "BEITER-ANSICHT\n›\nAR\nAbdel Rahman Karche\nAA\nAbdulkader Alhoumadi\nAZ\nAbel Zéphyrin Moffo\nAC\nAchile Colins Feunou Fotsing\nAM\nAhmed Mohamoud Abdullahi\nAP\nAlain Pierre Nguemnang\nAB\nAlex Bolzano Nguefack\nAlice Muster\nAK\nAlparslan Kolbasar\nAB\nAmer Bervary\nAR\nAmir Reza Hashemi\nAP\nAndrei Popescu\nAF\nAnnie Flore Begue Kouam\nAT\nAntoine Tchatchueng Kamdem\nAZ\nArtem Zuentin\nAA\nAzem Alija\nAD\nAziz Daoudi\nBA\nBashar Alsaleh\nBV\nBE-Probe Verwaltung\nBK\nBehzad Khairi\nBM\nBenoit Muster\nBB\nBertan Bogazkaya\nBB\nBesjan Berisha\nBT\nBrice Tchouami Yaho\nBŞ\nBurak Şahin\nCM\nCallicles Merlo Nietcho\nCP\nCamille Perrin\nCM\nCem Muster\nCN\nChristian Nwanchan Tekoh\nCD\nCyrille Dubois Nono Nankap\nDD\nDaniel Derr\nDM\nDaria Muster\nDF\nDarious Fonkou Tchoulla\nDK\nDeniz Kevin Bubrowski\nDP\nDimitri Prado Deumeni Koungoue\nDI\nDino Islamovic\nES\nEdem Sleimani\nEN\nEdmond Ngano\nEB\nElena Beispiel\nEB\nEmmanuel Brice Wafo Fotso\nEK\nEmre Kaya\nEM\nEngin Muhacir\nEO\nEpraim Okbai\nEV\nEvrey Vaneck Nya Mendjiadeu\nFA\nFahad Ahmad\nFB\nFidan Berisha\nFN\nFlaubert Ngogang Patio\nFN\nFranck-Victor Nami Tatchou\nGL\nGarcia Lontsi\nGN\nGaspard Ngameleu\nGK\nGeorgios Karavasileiadis\nGB\nGökhan Boybeyi\nHK\nHamza Kaddouri\nHÖ\nHayreddin Öztürk Diyarbakis\nHM\nHiruy Mehari\nHK\nHodr Khodr\nHK\nHonore Kaptchumen Nzoupet\nIP\nIlias Pirzada\nID\nIoana Dumitru\nIG\nIshaq Gran\nJR\nJean Rodrigue Mongo\nJJ\nJimmy Jevremovic\nJF\nJob Franck Njanwouo Ndjampou\nJM\nJojo Marco Taguele Vougmo\nJW\nJonas Weber\nJG\nJurij Gette\nKY\nKaan Yilmazer\nKS\nKamal Soulimani\nKN\nKamil Nowak\nLM\nLéa Martin\nLN\nLili Nidelle Diffo Eya´ane\nLB\nLukas Brandt\nLK\nLulzim Krasnici\nLK\nLutrin Keitchoum Nzouabet\nMS\nMaarouf Sali\nMA\nMarc Aurel Tatchim Kamgne\nMY\nMaslah Yusuf\nMK\nMedard Keitchoum Nyanda\nMY\nMehmet Yıldız\nMM\nMelih Müfettisoglu\nMA\nMesut Akbas\nMW\nMike Wilhelm\nME\nMohamed El-Chafik\nMY\nMohamed"
+    },
+    "monat-statistik": {
+      "url": "https://josan-app-staging.josan-cockpit.workers.dev/monat",
+      "mots": {
+        "Musterstadt A": 0,
+        "Musterstadt B": 0,
+        "Musterstadt C": 0,
+        "Muster A": 0,
+        "Muster B": 0,
+        "Muster C": 0,
+        "Dokumentation": 1,
+        "Verlauf": 2,
+        "Abteilung": 0,
+        "Zeitraum": 0,
+        "herunterladen": 0,
+        "Download": 0,
+        "Archiv": 0,
+        "archivier": 0,
+        "Rückgabe": 0,
+        "offen": 2,
+        "Keine": 3,
+        "Entscheidung": 1,
+        "Autor": 0,
+        "Grund": 0,
+        "Korrektur": 0,
+        "rectif": 0,
+        "Woche": 3,
+        "Monat": 10
+      },
+      "ancres": [
+        "menue-eintrag-monat",
+        "menue-gruppe-STATISTIK",
+        "menue-gruppe-kopf-STATISTIK",
+        "menue-gruppe-pin-STATISTIK",
+        "menue-eintrag-lohnmonat",
+        "mobbar-monat"
+      ],
+      "boutons": [
+        {
+          "t": "Monat & Statistik",
+          "off": false
+        },
+        {
+          "t": "Wochenplan",
+          "off": false
+        },
+        {
+          "t": "Wochen-Übersicht",
+          "off": false
+        },
+        {
+          "t": "Wochenbilanz",
+          "off": false
+        },
+        {
+          "t": "Bestätigungen\n14",
+          "off": false
+        },
+        {
+          "t": "Bestätigungen",
+          "off": false
+        },
+        {
+          "t": "Lohn-Monat",
+          "off": false
+        },
+        {
+          "t": "Lage öffnen",
+          "off": false
+        },
+        {
+          "t": "Monat",
+          "off": false
+        },
+        {
+          "t": "Monat wieder öffnen",
+          "off": false
+        },
+        {
+          "t": "Monat & Statistik",
+          "off": false
+        }
+      ],
+      "extrait": "BEITER-ANSICHT\n›\nAR\nAbdel Rahman Karche\nAA\nAbdulkader Alhoumadi\nAZ\nAbel Zéphyrin Moffo\nAC\nAchile Colins Feunou Fotsing\nAM\nAhmed Mohamoud Abdullahi\nAP\nAlain Pierre Nguemnang\nAB\nAlex Bolzano Nguefack\nAlice Muster\nAK\nAlparslan Kolbasar\nAB\nAmer Bervary\nAR\nAmir Reza Hashemi\nAP\nAndrei Popescu\nAF\nAnnie Flore Begue Kouam\nAT\nAntoine Tchatchueng Kamdem\nAZ\nArtem Zuentin\nAA\nAzem Alija\nAD\nAziz Daoudi\nBA\nBashar Alsaleh\nBV\nBE-Probe Verwaltung\nBK\nBehzad Khairi\nBM\nBenoit Muster\nBB\nBertan Bogazkaya\nBB\nBesjan Berisha\nBT\nBrice Tchouami Yaho\nBŞ\nBurak Şahin\nCM\nCallicles Merlo Nietcho\nCP\nCamille Perrin\nCM\nCem Muster\nCN\nChristian Nwanchan Tekoh\nCD\nCyrille Dubois Nono Nankap\nDD\nDaniel Derr\nDM\nDaria Muster\nDF\nDarious Fonkou Tchoulla\nDK\nDeniz Kevin Bubrowski\nDP\nDimitri Prado Deumeni Koungoue\nDI\nDino Islamovic\nES\nEdem Sleimani\nEN\nEdmond Ngano\nEB\nElena Beispiel\nEB\nEmmanuel Brice Wafo Fotso\nEK\nEmre Kaya\nEM\nEngin Muhacir\nEO\nEpraim Okbai\nEV\nEvrey Vaneck Nya Mendjiadeu\nFA\nFahad Ahmad\nFB\nFidan Berisha\nFN\nFlaubert Ngogang Patio\nFN\nFranck-Victor Nami Tatchou\nGL\nGarcia Lontsi\nGN\nGaspard Ngameleu\nGK\nGeorgios Karavasileiadis\nGB\nGökhan Boybeyi\nHK\nHamza Kaddouri\nHÖ\nHayreddin Öztürk Diyarbakis\nHM\nHiruy Mehari\nHK\nHodr Khodr\nHK\nHonore Kaptchumen Nzoupet\nIP\nIlias Pirzada\nID\nIoana Dumitru\nIG\nIshaq Gran\nJR\nJean Rodrigue Mongo\nJJ\nJimmy Jevremovic\nJF\nJob Franck Njanwouo Ndjampou\nJM\nJojo Marco Taguele Vougmo\nJW\nJonas Weber\nJG\nJurij Gette\nKY\nKaan Yilmazer\nKS\nKamal Soulimani\nKN\nKamil Nowak\nLM\nLéa Martin\nLN\nLili Nidelle Diffo Eya´ane\nLB\nLukas Brandt\nLK\nLulzim Krasnici\nLK\nLutrin Keitchoum Nzouabet\nMS\nMaarouf Sali\nMA\nMarc Aurel Tatchim Kamgne\nMY\nMaslah Yusuf\nMK\nMedard Keitchoum Nyanda\nMY\nMehmet Yıldız\nMM\nMelih Müfettisoglu\nMA\nMesut Akbas\nMW\nMike Wilhelm\nME\nMohamed El-Chafik\nMY\nMohamed"
+    },
+    "dokumentation": {
+      "url": "https://josan-app-staging.josan-cockpit.workers.dev/dokumentation",
+      "mots": {
+        "Musterstadt A": 0,
+        "Musterstadt B": 0,
+        "Musterstadt C": 0,
+        "Muster A": 0,
+        "Muster B": 0,
+        "Muster C": 0,
+        "Dokumentation": 7,
+        "Verlauf": 1,
+        "Abteilung": 5,
+        "Zeitraum": 4,
+        "herunterladen": 3,
+        "Download": 0,
+        "Archiv": 1,
+        "archivier": 0,
+        "Rückgabe": 0,
+        "offen": 1,
+        "Keine": 0,
+        "Entscheidung": 1,
+        "Autor": 0,
+        "Grund": 1,
+        "Korrektur": 0,
+        "rectif": 0,
+        "Woche": 3,
+        "Monat": 2
+      },
+      "ancres": [
+        "menue-eintrag-dokumentation",
+        "dokumentation",
+        "dokumentation.schritte",
+        "dokumentation.wahl",
+        "dokumentation.meta",
+        "dokumentation.aktion",
+        "dokumentation.anzeigen",
+        "dokumentation.archiv",
+        "mobbar-dokumentation"
+      ],
+      "boutons": [
+        {
+          "t": "Monat & Statistik",
+          "off": false
+        },
+        {
+          "t": "Wochenplan",
+          "off": false
+        },
+        {
+          "t": "Wochen-Übersicht",
+          "off": false
+        },
+        {
+          "t": "Wochenbilanz",
+          "off": false
+        },
+        {
+          "t": "Bestätigungen\n14",
+          "off": false
+        },
+        {
+          "t": "Bestätigungen",
+          "off": false
+        },
+        {
+          "t": "Lohn-Monat",
+          "off": false
+        },
+        {
+          "t": "Lage öffnen",
+          "off": false
+        },
+        {
+          "t": "📄 Als PDF herunterladen",
+          "off": true
+        }
+      ],
+      "extrait": "BEITER-ANSICHT\n›\nAR\nAbdel Rahman Karche\nAA\nAbdulkader Alhoumadi\nAZ\nAbel Zéphyrin Moffo\nAC\nAchile Colins Feunou Fotsing\nAM\nAhmed Mohamoud Abdullahi\nAP\nAlain Pierre Nguemnang\nAB\nAlex Bolzano Nguefack\nAlice Muster\nAK\nAlparslan Kolbasar\nAB\nAmer Bervary\nAR\nAmir Reza Hashemi\nAP\nAndrei Popescu\nAF\nAnnie Flore Begue Kouam\nAT\nAntoine Tchatchueng Kamdem\nAZ\nArtem Zuentin\nAA\nAzem Alija\nAD\nAziz Daoudi\nBA\nBashar Alsaleh\nBV\nBE-Probe Verwaltung\nBK\nBehzad Khairi\nBM\nBenoit Muster\nBB\nBertan Bogazkaya\nBB\nBesjan Berisha\nBT\nBrice Tchouami Yaho\nBŞ\nBurak Şahin\nCM\nCallicles Merlo Nietcho\nCP\nCamille Perrin\nCM\nCem Muster\nCN\nChristian Nwanchan Tekoh\nCD\nCyrille Dubois Nono Nankap\nDD\nDaniel Derr\nDM\nDaria Muster\nDF\nDarious Fonkou Tchoulla\nDK\nDeniz Kevin Bubrowski\nDP\nDimitri Prado Deumeni Koungoue\nDI\nDino Islamovic\nES\nEdem Sleimani\nEN\nEdmond Ngano\nEB\nElena Beispiel\nEB\nEmmanuel Brice Wafo Fotso\nEK\nEmre Kaya\nEM\nEngin Muhacir\nEO\nEpraim Okbai\nEV\nEvrey Vaneck Nya Mendjiadeu\nFA\nFahad Ahmad\nFB\nFidan Berisha\nFN\nFlaubert Ngogang Patio\nFN\nFranck-Victor Nami Tatchou\nGL\nGarcia Lontsi\nGN\nGaspard Ngameleu\nGK\nGeorgios Karavasileiadis\nGB\nGökhan Boybeyi\nHK\nHamza Kaddouri\nHÖ\nHayreddin Öztürk Diyarbakis\nHM\nHiruy Mehari\nHK\nHodr Khodr\nHK\nHonore Kaptchumen Nzoupet\nIP\nIlias Pirzada\nID\nIoana Dumitru\nIG\nIshaq Gran\nJR\nJean Rodrigue Mongo\nJJ\nJimmy Jevremovic\nJF\nJob Franck Njanwouo Ndjampou\nJM\nJojo Marco Taguele Vougmo\nJW\nJonas Weber\nJG\nJurij Gette\nKY\nKaan Yilmazer\nKS\nKamal Soulimani\nKN\nKamil Nowak\nLM\nLéa Martin\nLN\nLili Nidelle Diffo Eya´ane\nLB\nLukas Brandt\nLK\nLulzim Krasnici\nLK\nLutrin Keitchoum Nzouabet\nMS\nMaarouf Sali\nMA\nMarc Aurel Tatchim Kamgne\nMY\nMaslah Yusuf\nMK\nMedard Keitchoum Nyanda\nMY\nMehmet Yıldız\nMM\nMelih Müfettisoglu\nMA\nMesut Akbas\nMW\nMike Wilhelm\nME\nMohamed El-Chafik\nMY\nMohamed"
+    },
+    "verlauf": {
+      "url": "https://josan-app-staging.josan-cockpit.workers.dev/verlauf",
+      "mots": {
+        "Musterstadt A": 0,
+        "Musterstadt B": 0,
+        "Musterstadt C": 0,
+        "Muster A": 0,
+        "Muster B": 0,
+        "Muster C": 0,
+        "Dokumentation": 1,
+        "Verlauf": 3,
+        "Abteilung": 0,
+        "Zeitraum": 0,
+        "herunterladen": 0,
+        "Download": 0,
+        "Archiv": 0,
+        "archivier": 0,
+        "Rückgabe": 0,
+        "offen": 0,
+        "Keine": 0,
+        "Entscheidung": 1,
+        "Autor": 0,
+        "Grund": 0,
+        "Korrektur": 0,
+        "rectif": 0,
+        "Woche": 3,
+        "Monat": 2
+      },
+      "ancres": [
+        "menue-eintrag-entscheidungen",
+        "menue-eintrag-verlauf",
+        "mobbar-verlauf"
+      ],
+      "boutons": [
+        {
+          "t": "Monat & Statistik",
+          "off": false
+        },
+        {
+          "t": "Wochenplan",
+          "off": false
+        },
+        {
+          "t": "Wochen-Übersicht",
+          "off": false
+        },
+        {
+          "t": "Wochenbilanz",
+          "off": false
+        },
+        {
+          "t": "Bestätigungen\n14",
+          "off": false
+        },
+        {
+          "t": "Bestätigungen",
+          "off": false
+        },
+        {
+          "t": "Lohn-Monat",
+          "off": false
+        },
+        {
+          "t": "Lage öffnen",
+          "off": false
+        }
+      ],
+      "extrait": "BEITER-ANSICHT\n›\nAR\nAbdel Rahman Karche\nAA\nAbdulkader Alhoumadi\nAZ\nAbel Zéphyrin Moffo\nAC\nAchile Colins Feunou Fotsing\nAM\nAhmed Mohamoud Abdullahi\nAP\nAlain Pierre Nguemnang\nAB\nAlex Bolzano Nguefack\nAlice Muster\nAK\nAlparslan Kolbasar\nAB\nAmer Bervary\nAR\nAmir Reza Hashemi\nAP\nAndrei Popescu\nAF\nAnnie Flore Begue Kouam\nAT\nAntoine Tchatchueng Kamdem\nAZ\nArtem Zuentin\nAA\nAzem Alija\nAD\nAziz Daoudi\nBA\nBashar Alsaleh\nBV\nBE-Probe Verwaltung\nBK\nBehzad Khairi\nBM\nBenoit Muster\nBB\nBertan Bogazkaya\nBB\nBesjan Berisha\nBT\nBrice Tchouami Yaho\nBŞ\nBurak Şahin\nCM\nCallicles Merlo Nietcho\nCP\nCamille Perrin\nCM\nCem Muster\nCN\nChristian Nwanchan Tekoh\nCD\nCyrille Dubois Nono Nankap\nDD\nDaniel Derr\nDM\nDaria Muster\nDF\nDarious Fonkou Tchoulla\nDK\nDeniz Kevin Bubrowski\nDP\nDimitri Prado Deumeni Koungoue\nDI\nDino Islamovic\nES\nEdem Sleimani\nEN\nEdmond Ngano\nEB\nElena Beispiel\nEB\nEmmanuel Brice Wafo Fotso\nEK\nEmre Kaya\nEM\nEngin Muhacir\nEO\nEpraim Okbai\nEV\nEvrey Vaneck Nya Mendjiadeu\nFA\nFahad Ahmad\nFB\nFidan Berisha\nFN\nFlaubert Ngogang Patio\nFN\nFranck-Victor Nami Tatchou\nGL\nGarcia Lontsi\nGN\nGaspard Ngameleu\nGK\nGeorgios Karavasileiadis\nGB\nGökhan Boybeyi\nHK\nHamza Kaddouri\nHÖ\nHayreddin Öztürk Diyarbakis\nHM\nHiruy Mehari\nHK\nHodr Khodr\nHK\nHonore Kaptchumen Nzoupet\nIP\nIlias Pirzada\nID\nIoana Dumitru\nIG\nIshaq Gran\nJR\nJean Rodrigue Mongo\nJJ\nJimmy Jevremovic\nJF\nJob Franck Njanwouo Ndjampou\nJM\nJojo Marco Taguele Vougmo\nJW\nJonas Weber\nJG\nJurij Gette\nKY\nKaan Yilmazer\nKS\nKamal Soulimani\nKN\nKamil Nowak\nLM\nLéa Martin\nLN\nLili Nidelle Diffo Eya´ane\nLB\nLukas Brandt\nLK\nLulzim Krasnici\nLK\nLutrin Keitchoum Nzouabet\nMS\nMaarouf Sali\nMA\nMarc Aurel Tatchim Kamgne\nMY\nMaslah Yusuf\nMK\nMedard Keitchoum Nyanda\nMY\nMehmet Yıldız\nMM\nMelih Müfettisoglu\nMA\nMesut Akbas\nMW\nMike Wilhelm\nME\nMohamed El-Chafik\nMY\nMohamed"
+    }
+  }
+}
