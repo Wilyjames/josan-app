@@ -417,3 +417,141 @@ nécessaire : **aucun acteur unique ne peut fermer A14.**
    contre-épreuve sous un autre profil qui détient `ln`.
 8. **Noter que A14 demande trois gestes de trois acteurs** (§⑪) : aucun acteur
    seul ne peut le fermer.
+
+---
+
+## ⑫ BLOC 4 — LA PARADE CONTRE LE BUILD, ET LE TÉMOIN DE LA COLONNE « grund »
+
+### La parade, d'abord — parce qu'une passe m'a déjà été prise
+
+La passe précédente est morte d'un redéploiement en cours de route. La parade
+est construite et elle est **gratuite** : le morceau servi se lit par un simple
+`GET` de la page d'accueil — **pas de navigateur, pas de session, pas de
+compte**. On peut donc le relever aussi souvent qu'on veut, et le confronter à
+ce que la fenêtre exécute vraiment (`script[src]`).
+
+**Quatre relevés par bloc**, et le bloc ne se rend que s'ils concordent :
+
+| relevé | valeur |
+|---|---|
+| au bord, **début** (GET) | `index-BpVJWF4F` |
+| à l'écran, **début** (`script[src]`) | `index-BpVJWF4F` |
+| à l'écran, **fin** | `index-BpVJWF4F` |
+| au bord, **fin** (GET) | `index-BpVJWF4F` |
+
+→ **bloc homogène sur `index-BpVJWF4F`.** Le train 24 **n'était pas encore
+posé** pendant ce bloc. Tout ce qui suit tombe donc **avant la pose**.
+
+L'instrument (`scripts/sim5/qm-train3-bloc4-grund.mjs`) sort en **code 1** si
+les quatre relevés ne concordent pas, et son relevé porte alors
+« BLOC MIXTE — ne se rend pas, se rejoue ». Le verdict de mixité est **dans le
+code de sortie**, pas dans ma lecture.
+
+> **Et la garde a eu un défaut, que je dis plutôt que de le taire** : au
+> premier jeu elle comparait l'**objet** du quatrième relevé aux trois chaînes
+> des autres, donc l'ensemble faisait toujours deux éléments et elle criait
+> « MIXTE » **à tous les coups**, y compris sur un bloc parfaitement homogène.
+> Une garde qui crie toujours ne garde rien — et celle-ci m'aurait fait jeter
+> des blocs bons. Corrigée avant toute mesure ; le relevé ci-dessus est le
+> premier jeu de la version corrigée. (Second défaut du même jeu : un
+> `page.evaluate` à deux arguments, que Playwright refuse.)
+
+### Ce que le bloc mesure, et pourquoi c'est celui-là
+
+La coordination nomme ce que le train 24 change dans mon périmètre : une
+correction AZK ou un Sonderfall journalisé **remplit désormais la colonne
+`grund`** — ligne `💬` au Verlauf (`VerlaufView.jsx:574`), colonne « Grund » à
+l'export CSV (`csv.js:37-38`).
+
+Dans la source d'**avant** la pose — celle de cette branche —
+`azk.js:116-118` et `sonderfall.js:88-89` passent le motif en `nachher` et en
+`details.grund`, **jamais en `grund` de premier rang**. Donc `{e.grund && …}`
+ne rend rien pour ces entrées. **L'attendu bascule à la pose**, et il se mesure
+à l'écran **sans rien écrire**. C'est le bon témoin.
+
+### Le relevé — `/verlauf` sous `p-rolle-qm`, build `BpVJWF4F`
+
+**L'écran se pose à 55,3 s** (il s'était posé à 25,1 s à la passe patiente, sur
+ce même morceau : **même build, deux fois plus lent**. Je le note comme une
+variation mesurée, pas comme un verdict). 150 lignes rendues, 10 codes
+d'action, **11 lignes portent un `💬`** :
+
+| code d'action | lignes | dont `💬` |
+|---|---|---|
+| `plan_kasten_uebernommen` | 48 | 0 |
+| `plan_kasten_freigegeben` | 42 | 0 |
+| `notifications_zurueckgezogen` | 13 | 0 |
+| `schicht_bestaetigt` | 10 | 0 |
+| **`zugriff_verweigert`** | **9** | **9** |
+| `notification_gesendet` | 9 | 0 |
+| `notifications_gesendet` | 8 | 0 |
+| `schicht_status_geaendert` | 5 | 0 |
+| `ausgangsdokument_version` | 4 | 0 |
+| **`ausstand_automatisch_zusammengefuehrt`** | **2** | **2** |
+
+**Le contrôle est POSITIF** : le rendu `💬` **fonctionne** sur ce build —
+`zugriff_verweigert` le porte 9 fois sur 9, `ausstand_…_zusammengefuehrt` 2 sur
+2. Si une entrée AZK portait un `grund`, l'écran le montrerait. (Et les 9
+refus motivés recoupent la ligne 2 du §③ : le refus se journalise avec son
+motif, pas seulement à l'écran.)
+
+**Et aucune entrée cible n'est là** : ni `azk_korrektur`, ni
+`azk_korrektur_gesetzt`, ni `azk_korrektur_zurueckgenommen`, ni
+`lohn_sonderfall_gesetzt`, ni `lohn_sonderfall_aufgehoben`.
+
+### Le verdict, et sa limite — que je donne avant qu'on la trouve
+
+| objet | verdict |
+|---|---|
+| Le rendu `💬 grund` au Verlauf, build `BpVJWF4F` | **PASS** (contrôle positif, 11/150) |
+| La bascule du train 24 sur AZK / Sonderfall | **NOT_RUN** — *sujet absent*, pas *attendu démenti* |
+
+> ⚠ **Mon « aucune » est un ÉCHANTILLON, pas un compte.** `VerlaufView.jsx:253`
+> plafonne l'affichage à **`limit = 150`**, et j'ai lu **exactement 150**
+> lignes : le journal en porte donc très probablement **plus**. L'app a fait le
+> `head` à ma place, et un `head` sur une sortie comptée transforme un compte
+> en échantillon. **Je n'ai pas le droit de dire « il n'existe aucune entrée
+> AZK au journal » — seulement « aucune dans les 150 premières ».**
+> L'écran porte pourtant le compte entier (`…  Einträge · angezeigt: 150`,
+> `VerlaufView.jsx:499-501`) et je ne l'ai pas relevé. **C'est le bloc 5.**
+
+### Ce que ce bloc demande à la coordination
+
+**Le témoin ne pourra pas basculer tout seul.** Pour voir la colonne `grund`
+se remplir après la pose, il faut qu'une correction AZK ou un Sonderfall
+**soit journalisé** — c'est une **écriture de la ligne Lohn**, pas de la
+mienne, et le mandat de ce lot l'interdit. Deux routes, au choix de la
+coordination :
+
+1. la ligne Lohn pose un geste AZK **après** la pose du train 24, et je relis
+   le Verlauf (lecture seule, deux minutes, témoin prêt) ;
+2. ou l'on constate que le journal porte **déjà** de telles entrées — ce que le
+   bloc 5 dira, en lisant le compte entier au lieu de l'échantillon.
+
+### ⚠ RGPD — un aveu sur une preuve DÉJÀ POUSSÉE (`patience-verlauf.png`)
+
+Mesuré dans ce bloc, en **comptant sans recopier** : `/verlauf` affiche
+**8 porteurs de nom distincts, dont 8 hors des cinq du jeu**. L'écran nomme
+donc **huit personnes réelles** du staging VT2609.
+
+`CONSIGNES-SIM5.md §7` : « **aucune capture ne doit montrer une personne autre
+que les cinq salariés du jeu** ». Or ma passe patiente a poussé
+`evidence/LOT-QM-TRAIN3/patience-verlauf.png` — une capture **pleine page** de
+ce même écran, prise **après sa pose**, donc liste rendue. Je n'ai pas rouvert
+l'image, mais le raisonnement ne demande pas de l'ouvrir : l'écran capturé est
+celui que je viens de mesurer, et il nomme huit personnes réelles.
+
+**Ce bloc-ci n'a donc capturé aucune image de `/verlauf`**, et ne recopie aucun
+nom : il compte les porteurs et dit combien tombent hors des cinq.
+
+> **À trancher par la coordination, pas par moi** : je ne réécris pas un
+> historique poussé, donc le blob restera dans l'histoire de la branche quoi
+> que je fasse. Je peux, sur un mot : (a) remplacer le fichier par une capture
+> **cadrée sur l'en-tête** (titre, filtres, compteur — sans la liste) dans un
+> commit ordinaire ; (b) le supprimer et renvoyer au relevé JSON, qui porte la
+> même preuve sans nom. **Je n'ai rien fait pour l'instant.**
+
+**Preuve** : `evidence/LOT-QM-TRAIN3/RELEVE-BLOC4-GRUND.json` — les quatre
+relevés de morceau, la courbe de pose, le tableau par code d'action, les
+comptes de noms (**comptes seuls**), et les **154 écritures arrêtées** par la
+garde réseau.
