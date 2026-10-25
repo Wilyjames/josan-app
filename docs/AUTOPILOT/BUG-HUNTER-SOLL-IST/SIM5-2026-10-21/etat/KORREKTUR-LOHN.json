@@ -26,7 +26,7 @@
  ],
  "sql_execute": 0,
  "code_modifie": 0,
- "etat": "LIVRÉ — ligne ③ fermée ; pose/semis en attente d'un arbitrage de compte ; une question ouverte sur la case Zuschläge",
+ "etat": "LIVRÉ — 0 écart déclaré, 4 blancs nommés, 1 question ouverte ; pose/semis en attente d'un arbitrage de compte",
  "t": "2026-10-25",
  "pistes": {
   "PISTE-O3-COURSE-INSTANTANES-LOHN": {
@@ -64,6 +64,10 @@
   {
    "pas": "ligne ③ tranchée par Wilfrid (25.10)",
    "resultat": "blanc FERMÉ par la règle ; une erreur de ma part corrigée (la règle vit dans la Durchführung, pas dans statusWirkung) ; une question nouvelle posée sur la case ausfallBezahltZuschlaege"
+  },
+  {
+   "pas": "vérification de mon propre écart déclaré (25.10)",
+   "resultat": "RETIRÉ : ce n'était pas un défaut. Les deux écrans comptent deux choses différentes par construction. Erreur d'interprétation nommée au RENDU ; la question qui survit est versée en BLANC, pas en écart"
   }
  ],
  "scenario_15": {
@@ -79,16 +83,18 @@
    "la surface de la ligne ⑥ (onglet Büro) existe",
    "les fiches des 5 sujets existent (onglet Mitarbeiter-Verlauf)"
   ],
-  "ecart_candidat": "ABW-LOHN-MONAT-ZWEI-SCHIRME-OKTOBER-01 — CONFIRMÉ par contre-épreuve le 25.10 (7 états, H1 et H2 tombées) ; défaut déclaré pour le train, path:line pressenti App.jsx:12554 → woche.js:948 ; code NON touché",
+  "ecart_candidat": "ABW-LOHN-MONAT-ZWEI-SCHIRME-OKTOBER-01 — RETIRÉ PAR MOI LE 25.10 : les 16 lignes d'octobre ont Einsätze=0 et Grundlohn=0, leurs euros viennent d'absences payées et de Bürostunden. /monat compte les Einsätze (donc 0, et c'est juste), le Lohn-Monat compte tout ce qui paie (donc 16, juste aussi). Mon erreur : j'avais levé la réserve de scope_rule sur un non-sequitur. RIEN À FAIRE pour le train.",
   "blancs": [
    "BLANC-KORREKTUR-LOHN-S15-AUCUNE-SCHICHT-01",
    "BLANC-KORREKTUR-LOHN-S15-LIGNE-3-SANS-REGLE-01 (FERMÉ le 25.10 par la règle)",
-   "BLANC-KORREKTUR-LOHN-CHUNK-MIME-01"
+   "BLANC-KORREKTUR-LOHN-CHUNK-MIME-01",
+   "BLANC-KORREKTUR-LOHN-SCHICHTEN-OCTOBRE-SANS-EINSATZ-01"
   ],
   "bloque_par": "S028 non posée (p-rolle-einsatzleiter / p-rolle-master) ; KW45 mesurée VIDE pour tout le monde (« Keine Schichten in dieser Woche »)",
   "decision_attendue_de_wilfrid": "TRANCHÉE le 25.10 : la ligne ③ n'est pas un quatrième état de paie, le paiement suit le STATUT. Une Schicht constatée non réalisée ne paie rien (NICHT_DURCHGEFUEHRT, woche.js:59, Wortlaut 24.07) ; storniert et Ausfall nicht bezahlt non plus ; Ausfall bezahlt paie le Grundlohn NU sans Zuschläge. Mon « elle serait payée plein » était FAUX : j'avais cherché la règle dans statusWirkung au lieu de la Durchführung, en amont. Erreur corrigée dans le RENDU"
  },
  "bloque_par": "S028 non posée, re-vérifiée le 25.10 (KW45 ET KW46 : « Keine Schichten in dieser Woche ») ; la pose exige p-rolle-einsatzleiter/master, que je n'ouvre pas",
  "remonte_a_wilfrid": "l'ordre « Lance tt » relayé demandait de poser S028 et de semer les 8 situations : cela exige des comptes d'autres lignes, ce que mon cadre interdit en toutes lettres. Fait : la contre-épreuve. Non fait : la pose et le semis. En attente de son mot.",
- "question_ouverte_pour_wilfrid": "QUESTION-KORREKTUR-LOHN-ZUSCHLAG-AUSFALL-BEZAHLT-01 — sa règle « pas de Zuschläge pour un Ausfall bezahlt » est sans condition, mais l'app offre une case qui peut l'inverser (lohn.konfig.ausfallBezahltZuschlaege). Exception autorisée, ou défaut à déclarer ? Rien fait en attendant ; le staging est sur false, donc conforme"
+ "question_ouverte_pour_wilfrid": "QUESTION-KORREKTUR-LOHN-ZUSCHLAG-AUSFALL-BEZAHLT-01 — sa règle « pas de Zuschläge pour un Ausfall bezahlt » est sans condition, mais l'app offre une case qui peut l'inverser (lohn.konfig.ausfallBezahltZuschlaege). Exception autorisée, ou défaut à déclarer ? Rien fait en attendant ; le staging est sur false, donc conforme",
+ "ecarts_declares_pour_le_train": 0
 }
