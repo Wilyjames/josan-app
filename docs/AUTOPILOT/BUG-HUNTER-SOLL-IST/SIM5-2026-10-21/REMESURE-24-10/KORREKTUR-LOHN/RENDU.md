@@ -1006,3 +1006,113 @@ eux relève l'état avant de conclure.
   les tiers y sont réduits à un nombre, sans nom. `bloc1e-quels-jours.mjs`.
 - `20-bloc1f-stundenzettel-par-jour.json` — le Stundenzettel des trois sujets,
   jour par jour. `bloc1f-stundenzettel-par-jour.mjs`.
+
+---
+
+## 25.10 · BLOC 2 — POURQUOI LE LOHN NE VOIT RIEN, ET CE QUE JE NE PEUX PAS POSER
+
+Wilfrid m'a signé l'autorisation de semer et de faire S028. Avant d'ouvrir le
+compte d'une autre ligne, j'ai regardé ce que le **mien** peut faire — parce que
+la porte des comptes ne refuse pas par formalisme : *« le refresh token Supabase
+tourne à chaque chargement : deux sessions sur un compte se déconnectent
+mutuellement »* (`porte-s3.mjs:63`). Et S1 n'est pas dormante : elle a poussé à
+02:44 ce matin, et une ligne `sim5-kw45-deblocage` à **09:03**, trente minutes
+avant moi.
+
+### Ce que cette ligne a rendu, et ce que j'en retiens
+
+Son verdict du 25.10 : la KW45 blanche n'est pas un trou de fixture, c'est le
+symptôme terminal du défaut de persistance déjà déclaré
+(`ABW-S013-S017-S019-S020-PERSISTANCE-RECONFIRME-24-10` : `dokumentSpeichern`
+→ `sSet` → `storage.js:711` — Speichern cliqué, aucun toast, **zéro requête
+réseau**). Elle a **arrêté** son semis pour ne pas fabriquer un « faux vert ».
+
+Elle a raison, et je ne sème aucune qualification. Mais je **distingue les deux
+chemins** : son défaut est sur `dokumentSpeichern` ; mes quinze écritures de
+paie du 24.10 passaient par `setStammdaten` → `PATCH /rest/v1/app_state` et ont
+persisté à travers rechargement. Ce ne sont pas les mêmes portes, et je ne les
+confonds pas.
+
+### Je corrige une phrase que j'avais écrite
+
+Mon blanc disait : *« les Schichten de l'exercice n'existent dans AUCUNE
+semaine »*. **C'est faux.** Le Wochenplan en porte **38 en KW45**, 64 en KW44,
+56/50/26/26 en KW40-43. Je l'avais conclu de deux écrans qui ne montrent que le
+**confirmable** (`/unbest` : « Keine Schichten in dieser Woche ») et du Lohn —
+jamais du Wochenplan, qui est l'écran où une Schicht **existe**. Troisième fois
+dans cette campagne que je conclus de l'absence sur un écran à l'absence dans la
+donnée. Le blanc est **reformulé**, pas supprimé.
+
+### Et mon compte ne peut pas poser : l'écran le dit
+
+Le Wochenplan affiche **« Nur Lesen »** pour `p-rolle-lohn`, sur les sept
+semaines visitées. `plan` est bien dans `STATS_BASE` (`roles.js:197`) — ma ligne
+**voit** le plan — mais l'écriture est gouvernée domaine par domaine par
+`stammdaten.schreibrechte` (`darfSchreiben`, `roles.js:855-857`). S028 demande
+donc un compte qui n'est pas le mien : ce n'est plus une supposition de
+périmètre, c'est le mot de l'écran. KW44 porte en plus le mot
+**« Prüfungsschein »** — le mur de qualifications nommé ce matin par l'autre
+ligne, que je retrouve ici depuis une surface indépendante de la sienne.
+
+### Pourquoi le Lohn d'octobre ne voit aucun Einsatz — cause **mesurée**
+
+`.wm-conf` de chaque carte porte « confirmés / nommés ». Relevé semaine par
+semaine :
+
+| semaine | cartes | postes nommés | **confirmés** |
+|---|---|---|---|
+| KW40 | 56 | 84 | **0** |
+| KW41 | 50 | 35 | **0** |
+| KW42 | 26 | 27 | **0** |
+| KW43 | 26 | 27 | **0** |
+| KW44 | 64 | 153 | **0** |
+
+**326 postes nommés, zéro confirmation.** Et ces nombres sont *exactement* les
+« BEENDETE SCHICHTEN » que j'avais relevées (84, 35, 27, 27) : les Schichten
+sont **beendet** et jamais **bestätigt**. La porte de confirmation
+(`woche.js:61-70`), posée à la source de toutes les listes d'Einsätze avec
+`nurBestaetigt = true` lu à l'écran, ne laisse alors passer ni heure ni ligne de
+paie.
+
+**Aucun défaut.** L'app fait exactement ce que le Wortlaut du 18.07 demande —
+*« s'il ne confirme pas, il reste au rouge »* — et le Lohn-Monat d'octobre, avec
+ses 16 lignes à Einsätze 0, est **juste**. Le blanc
+`BLANC-KORREKTUR-LOHN-SCHICHTEN-OCTOBRE-SANS-EINSATZ-01` se ferme sur une cause
+mesurée, et non sur la cause candidate que j'avais écrite sans la prouver.
+
+### Ce qui manque aux 38 Schichten de KW45, dans les mots de l'app
+
+L'`aria-label` de `wochenplan.luecken` dit « Unvollständig: *raisons* ». Pour
+KW45 : **0/0 sur les 38 cartes** — aucun homme n'est nommé —, et les raisons
+sont *Material* (35), *Uhrzeit* (5), *Name der Baustelle* (5), *Kunde* (4).
+KW45 n'est donc pas peuplée : ce sont **38 créneaux sans personne**. KW46, elle,
+est vraiment vide (0 carte).
+
+### Ce que cela change pour le scénario n°15
+
+**S028 est nécessaire mais pas suffisante.** Même affectées, ces Schichten ne
+paieraient rien : la confirmation manque *partout* (326 postes, 0 confirmation),
+et les huit situations demandent en plus des **statuts** (storniert, Ausfall
+bezahlt / unbezahlt) et un **constat** de Durchführung — dont aucune instance
+n'existe : sur les 290 cartes relevées, pas une seule pastille *storniert* ni
+*Ausfall*, les seuls statuts vus étant « Erfolg » (52 en KW40, 26 en KW41).
+
+La chaîne entière est donc : **affecter → statuer → constater → confirmer**,
+puis mesurer. Le dernier maillon est à ma portée ; les trois premiers non.
+
+### Une observation que je ne qualifie pas
+
+Pendant une visite où je n'ai rempli **aucun** champ et cliqué qu'une carte
+d'affichage, la page a émis **18 `PATCH /rest/v1/app_state`**, 16
+`POST /rpc/glocke_senden` et 2 `POST /rpc/glocke_zurueckziehen`. Je n'ai pas lu
+les corps de ces requêtes : je ne sais donc pas ce qu'elles portent, et je ne les
+appelle **ni défaut ni écriture métier de ma part**. Je le consigne parce
+qu'une ligne de mesure qui se croit en lecture seule ne l'est pas tout à fait, et
+que toute ligne qui compte ses écritures doit le savoir. Au passage, mon
+compteur brut avait d'abord compté comme « écritures » les 26
+`POST /rpc/plan_woche_lesen` du même run — cette app **lit** aussi par POST. La
+faute d'instrument est à moi, et je la dis.
+
+- `21-bloc2-puis-je-poser.json` — le droit d'écrire, et le gabarit du Kasten.
+- `22-bloc2b-ce-qui-manque.json` — KW45/46/44 : ce qui manque, dans les mots de
+  l'app. `23-bloc2c-octobre-confirmations.json` — KW40-43, les confirmations.

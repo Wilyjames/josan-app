@@ -28,7 +28,7 @@
  ],
  "sql_execute": 0,
  "code_modifie": 0,
- "etat": "LIVRÉ — bloc 1 consommé (le semis de S1-bureau, que personne n'avait pris) ; 1 défaut de code DÉCLARÉ sur décision de Wilfrid ; 6 blancs nommés ; 0 question ouverte",
+ "etat": "LIVRÉ — bloc 1 (le semis de S1-bureau) consommé jusqu'au jour ; bloc 2 : la cause du Lohn vide MESURÉE et un de mes blancs fermé, un autre corrigé par moi-même ; 1 défaut de code déclaré sur décision de Wilfrid ; 0 question ouverte. S028 hors de ma portée : l'écran dit « Nur Lesen »",
  "t": "2026-10-25",
  "pistes": {
   "PISTE-O3-COURSE-INSTANTANES-LOHN": {
@@ -130,5 +130,18 @@
   "ce_que_le_train_doit_faire": "retirer le LEVIER (la case, le drapeau, le `||` de zuschlagPflicht) — pas réparer la cohérence, qui est déjà juste depuis le n°233. Branche séparée, banc rouge d'abord",
   "urgence": "BASSE (le staging est sur false, aucun euro faux aujourd'hui) ; PRINCIPE : haut"
  },
- "terrain": "LE STAGING EST ÉCRIT PAR D'AUTRES PENDANT QUE JE MESURE — établi deux fois le 25.10 : deux Anträge apparus sur MES sujets entre mes passes (Cem 16.11, Benoit 25.11), que je n'ai pas semés. Aucun de mes cinq sujets n'est plus un gabarit contrôlé ; toute mesure sur eux relève l'état AVANT de conclure"
+ "terrain": "LE STAGING EST ÉCRIT PAR D'AUTRES PENDANT QUE JE MESURE — établi deux fois le 25.10 : deux Anträge apparus sur MES sujets entre mes passes (Cem 16.11, Benoit 25.11), que je n'ai pas semés. Aucun de mes cinq sujets n'est plus un gabarit contrôlé ; toute mesure sur eux relève l'état AVANT de conclure",
+ "bloc_2_pourquoi_le_lohn_ne_voit_rien": {
+  "mon_compte_ne_peut_pas_poser": "l'écran du Wochenplan dit « Nur Lesen » pour p-rolle-lohn sur les sept semaines visitées. S028 demande un compte qui n'est pas le mien — le mot de l'écran, plus une supposition de périmètre",
+  "blanc_octobre_FERME_cause_mesuree": "326 postes nommés sur KW40-KW44, ZÉRO confirmation (lu dans `.wm-conf` de chaque carte). Les Schichten sont BEENDET et jamais BESTÄTIGT ; la porte de confirmation (woche.js:61-70, nurBestaetigt=true) fait alors ce que le Wortlaut du 18.07 demande. AUCUN DÉFAUT : le Lohn-Monat d'octobre à Einsätze 0 est juste",
+  "blanc_scenario15_REFORMULE": "ma phrase « les Schichten n'existent dans aucune semaine » était FAUSSE (38 cartes en KW45, 64 en KW44, 56/50/26/26 en KW40-43). Ce qui reste vrai : aucune INSTANCE des huit situations — pas une pastille storniert ni Ausfall sur 290 cartes ; KW45 = 38 créneaux SANS personne ; KW46 vraiment vide",
+  "S028_necessaire_mais_pas_suffisante": "la chaîne est affecter → statuer → constater → CONFIRMER, puis mesurer. Sans le dernier maillon la paie ne voit rien, et c'est mesuré sur 326 postes. Seul le dernier maillon est à ma portée",
+  "observation_non_qualifiee": "une visite sans aucun champ rempli a émis 18 PATCH /rest/v1/app_state, 16 glocke_senden et 2 glocke_zurueckziehen. Corps non lus, donc ni défaut ni écriture métier de ma part — consigné pour qui a le mandat de le vérifier",
+  "preuves": [
+   "21-bloc2-puis-je-poser.json",
+   "22-bloc2b-ce-qui-manque.json",
+   "23-bloc2c-octobre-confirmations.json"
+  ]
+ },
+ "blancs_fermes": 3
 }
