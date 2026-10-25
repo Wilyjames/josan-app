@@ -1,0 +1,1681 @@
+{
+  "quand": "2026-10-25T13:38:45.905Z",
+  "compte": "p-rolle-master",
+  "lecture_seule": true,
+  "build_debut": [
+    "index-D4ndsxHK.js"
+  ],
+  "nav_plan": {
+    "ok": true,
+    "grund": "écran /plan/kw45-2026"
+  },
+  "pathname": "/plan/kw45-2026",
+  "wp_avant": "‹\nKW 45 · 02.11-08.11.26\n▾\n›",
+  "choix": {
+    "ok": true,
+    "art": "hauswahl",
+    "treffer": "enthalten-alle",
+    "text": "KW 45 · 02.11-08.11.26",
+    "wert": "8"
+  },
+  "wp_apres": "‹\nKW 45 · 02.11-08.11.26\n▾\n›",
+  "sur_kw45": true,
+  "grille": {
+    "nb_lignes": 39,
+    "lignes": [
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle",
+            "texte": "08:00-16:30 7 ⟳ SI offen SA offen 🧰 FA Normal · 4 LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle",
+            "texte": "08:00-16:30 8 ⟳ SA offen SI offen LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle",
+            "texte": "08:00-16:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle",
+            "texte": "08:00-16:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle",
+            "texte": "08:00-16:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle",
+            "texte": "08:00-16:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle",
+            "texte": "08:00-16:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle",
+            "texte": "ohne Uhrzeit 7 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle",
+            "texte": "08:00-16:30 7 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle",
+            "texte": "ohne Uhrzeit 7 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle",
+            "texte": "08:00-16:30 5 ⟳ Noch niemand eingeplant 🧰 FA · 2 LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle",
+            "texte": "08:00-16:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle",
+            "texte": "08:00-16:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle",
+            "texte": "ohne Uhrzeit 8 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle",
+            "texte": "ohne Uhrzeit 7 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle",
+            "texte": "07:00-15:30 7 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle",
+            "texte": "07:00-15:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle",
+            "texte": "07:00-15:30 8 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle",
+            "texte": "07:00-15:30 5 ⟳ Noch niemand eingeplant 🧰 GMSR · 5 LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle",
+            "texte": "07:00-15:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle",
+            "texte": "07:00-15:30 7 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle",
+            "texte": "07:00-15:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle",
+            "texte": "07:00-15:30 7 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle",
+            "texte": "07:00-15:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle",
+            "texte": "09:00-17:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle",
+            "texte": "09:00-17:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle",
+            "texte": "ohne Uhrzeit 9 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle",
+            "texte": "09:00-17:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle",
+            "texte": "09:00-17:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle",
+            "texte": "09:00-17:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle",
+            "texte": "06:30-15:00 6 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle",
+            "texte": "06:30-15:00 6 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle",
+            "texte": "10:00-18:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle",
+            "texte": "10:00-18:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle",
+            "texte": "10:00-18:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle",
+            "texte": "10:00-18:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle",
+            "texte": "10:00-18:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-zl-rot",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle",
+            "texte": "10:00-18:30 6 ⟳ Noch niemand eingeplant LN RE LO 0/0"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          },
+          {
+            "classe": "wm-zelle wm-leer",
+            "texte": "＋"
+          }
+        ]
+      },
+      {
+        "classe": "wm-linie wm-linie-neu",
+        "titre": "",
+        "cellules": [
+          {
+            "classe": "wm-zelle wm-leer wm-neu",
+            "texte": "＋ BAUSTELLE"
+          },
+          {
+            "classe": "wm-slot",
+            "texte": "＋ BAUSTELLE"
+          },
+          {
+            "classe": "wm-zelle wm-leer wm-neu",
+            "texte": "＋ BAUSTELLE"
+          },
+          {
+            "classe": "wm-slot",
+            "texte": "＋ BAUSTELLE"
+          },
+          {
+            "classe": "wm-zelle wm-leer wm-neu",
+            "texte": "＋ BAUSTELLE"
+          },
+          {
+            "classe": "wm-slot",
+            "texte": "＋ BAUSTELLE"
+          },
+          {
+            "classe": "wm-zelle wm-leer wm-neu",
+            "texte": "＋ BAUSTELLE"
+          },
+          {
+            "classe": "wm-slot",
+            "texte": "＋ BAUSTELLE"
+          },
+          {
+            "classe": "wm-zelle wm-leer wm-neu",
+            "texte": "＋ BAUSTELLE"
+          },
+          {
+            "classe": "wm-slot",
+            "texte": "＋ BAUSTELLE"
+          },
+          {
+            "classe": "wm-zelle wm-leer wm-neu we",
+            "texte": "＋ BAUSTELLE"
+          },
+          {
+            "classe": "wm-slot",
+            "texte": "＋ BAUSTELLE"
+          },
+          {
+            "classe": "wm-zelle wm-leer wm-neu we",
+            "texte": "＋ BAUSTELLE"
+          },
+          {
+            "classe": "wm-slot",
+            "texte": "＋ BAUSTELLE"
+          }
+        ]
+      }
+    ]
+  },
+  "ancres": {
+    "wp": 1,
+    "k2-in": 1,
+    "wm-dichte-detail": 1,
+    "wm-head": 1,
+    "wm-kw": 1,
+    "wm-range": 1,
+    "wm-dichte": 1,
+    "wm-luecken-leiste": 1,
+    "wm-luecken-zahl": 1,
+    "wm-luecken-sprung": 1,
+    "wm-navi": 1,
+    "wm-inhalt": 1,
+    "wm-inhalt-liste": 1,
+    "wm-navi-knopf": 2,
+    "wm-tage-leiste": 1,
+    "wm-tag-knopf": 7,
+    "wm-tag-zahl": 7,
+    "wm-tag-rot": 5,
+    "wm-scroll": 1,
+    "wm-grid": 1,
+    "wm-zeilen": 1,
+    "wm-linien": 1,
+    "wm-kopfzeile": 1,
+    "wm-dh": 7,
+    "wm-kopf": 7,
+    "wm-n": 7,
+    "wm-d": 7,
+    "wm-linie": 39,
+    "wm-zl-rot": 38,
+    "wm-band": 39,
+    "wm-zl": 39,
+    "wm-zl-name": 39,
+    "wm-zl-meta": 34,
+    "wm-band-tag": 38,
+    "wm-zl-luecken": 38,
+    "wm-band-tun": 38,
+    "wm-schicht-tuer": 38,
+    "wm-tuer-kopf": 38,
+    "wm-kurz": 152,
+    "wm-lang": 38,
+    "wm-zl-plus": 228,
+    "wm-zl-loeschen": 76,
+    "wm-woche": 39,
+    "wm-fach": 266,
+    "wm-zelle": 273,
+    "wm-card": 38,
+    "wm-unvollstaendig": 38,
+    "wm-k1": 38,
+    "wm-zeit": 38,
+    "wm-marke": 38,
+    "wm-dup": 76,
+    "wm-ztag": 38,
+    "wm-del": 38,
+    "wm-crew": 38,
+    "wm-crow": 4,
+    "wm-fn": 4,
+    "wm-mat": 3,
+    "wm-foot": 38,
+    "wm-ticks": 38,
+    "wm-tick": 114,
+    "wm-conf": 38,
+    "wm-leer": 235,
+    "wm-tag-plus": 228,
+    "wm-crew-leer": 36,
+    "wm-linie-neu": 1,
+    "wm-zl-neu": 1,
+    "wm-zl-zahl": 1,
+    "wm-neu": 7,
+    "wm-slot": 7,
+    "wm-slot-ic": 7,
+    "wm-slot-t": 7
+  },
+  "texte_plan": "Wochenplan\n‹\nKW 45 · 02.11-08.11.26\n▾\n›\n99+\n🔎\n🌙\nDeutsch\n▾\n🔑\nPLANUNG\n›\nWochenplan\n›\nKW 45\n☆\n🔗\nLink kopieren\nJOSAN DENKT MIT\n+35\n🧭\nKOMPASS\nSchicht unvollständig\nMusterstadt A - déroulement nominal · 2026-11-02\nWarum?\nErledigen\nSpäter\n🧭\nKOMPASS\nSchicht unvollständig\nMusterstadt B - imprévus · 2026-11-02\nWarum?\nErledigen\nSpäter\n🧭\nKOMPASS\nSchicht unvollständig\nMusterstadt C - évolution de commande · 2026-11-02\nWarum?\nErledigen\nSpäter\nBaustelle\nWoche kopieren → +7 Tage\nDrucken\n📄\nPlan als PDF\n📊\nExcel (Baukasten)\n✓ 0/0 bestätigt · 0:00 h\nDatum wählen\n📅\n+ Woche\n🕒 0:00 h geplant · Lohn ≈ 0,00 € · noch keine Rechnung zu den A-Nummern dieser Woche\nFRAGE AN JOSAN\n🎤\nFragen\n\nDie Antwort entsteht aus den Daten der App, ohne externes Sprachmodell.\n\nENTFERNUNGS-MATRIX\n0 / 78\n≈ 1:26\n107× OHNE STARTADRESSE\nAdressen erfassen\nMatrix füllen\n▸ ✎ Entfernung korrigieren\nPlanungsassistent\nWoche vorschlagen\nEntwurf zeigen\nZu tun\n4\nVorschlag\nVergleich\nEinstellungen\n109\nAlle 4\nKonflikte 0\nOffene Posten 4\nMo., 02.11.\n2 Posten offen\n▸\nDi., 03.11.\n2 Posten offen\n▸\nREIHENFOLGE DER VORSCHLÄGE\nNoch nichts gewählt: es gilt die übliche Abwägung\nAusgewogen\n▾\nFeinjustierung\nDie übliche Abwägung des Hauses: Bereitschaft, Bewertung, Stundensatz und schon geleistete Zeit zählen nebeneinander. Nichts wird besonders betont.\nOPTIMIERBAR\n0 / 2\nWarum?\n2× LOHN + ZUSCHLÄGE\n2× FAHRZEUGANTEIL\n2× UNTERKUNFT\n2× KRAFTSTOFF\nZWILLING\naus — Änderungen wirken sofort\nZwilling starten\n🔍\n⚙ Filter\n0\nKW 45\nMontag 02.11 – Sonntag 08.11.2026\nÜbersicht\nNormal\nDetail\n⛔ 38 Schichten unvollständig\nNächste ↓\nBaustellen ▾\n↑ Anfang\n↓ Ende\n02\nMO\n03\nDI\n04\nMI\n05\nDO\n06\nFR\n07\nSA\n08\nSO\nMusterstadt A - déroulement nominal\nKUNDE-MUSTER\n1 unvollständig\n＋ Schicht\nFrüh\nSpät\nNacht\nRund um die Uhr\n↑\n↓\nSoll\n⟳ Zwilling\n🗑 Zeile\n🗑 Baustelle\n08:00-16:30\n7\n⟳\nSI\noffen\nSA\noffen\n🧰 FA Normal · 4\nLN\nRE\nLO\n0/0\n＋\n＋\n＋\n＋\n＋\n＋\nMusterstadt A - déroulement nominal\nKUNDE-MUSTER\n1 unvollständig\n＋ Schicht\nFrüh\nSpät\nNacht\nRund um die Uhr\n↑\n↓\nSoll\n⟳ Zwilling\n🗑 Zeile\n🗑 Baustelle\n＋\n08:00-16:30\n8\n⟳\nSA\noffen\nSI\noffen\nLN\nRE\nLO\n0/0\n＋\n＋\n＋\n＋\n＋\nMusterstadt A - déroulement nominal\nKUNDE-MUSTER\n1 unvollständig\n＋ Schicht\nFrüh\nSpät\nNacht\nRund um die Uhr\n↑\n↓\nSoll\n⟳ Zwilling\n🗑 Zeile\n🗑 Baustelle\n＋\n＋\n08:00-16:30\n6\n⟳\nNoch niemand eingeplant\nLN\nRE\nLO\n0/0\n＋\n＋\n＋\n＋\nMusterstadt A - déroulement nominal\nKUNDE-MUSTER\n1 unvollständig\n＋ Schicht\nFrüh\nSpät\nNacht\nRund um die Uhr\n↑\n↓\nSoll\n⟳ Zwilling\n🗑 Zeile\n🗑 Baustelle\n＋\n＋\n＋\n08:00-16:30\n6\n⟳\nNoch niemand eingeplant\nLN\nRE\nLO\n0/0\n＋\n＋\n＋\nMusterstadt A - déroulement nominal\nKUNDE-MUSTER\n1 unvollständig\n＋ Schicht\nFrüh\nSpät\nNacht\nRund um die Uhr\n↑\n↓\nSoll\n⟳ Zwilling\n🗑 Zeile\n🗑 Baustelle\n＋\n＋\n＋\n＋\n08:00-16:30\n6\n⟳\nNoch niemand eingeplant\nLN\nRE\nLO\n0/0\n＋\n＋\nMusterstadt B - imprévus\nKUNDE-MUSTER\n1 unvollständig\n＋ Schicht\nFrüh\nSpät\nNacht\nRund um die Uhr\n↑\n↓\nSoll\n⟳ Zwilling\n🗑 Zeile\n🗑 Baustelle\n08:00-16:30\n6\n⟳\nNoch niemand eingeplant\nLN\nRE\nLO\n0/0\n＋\n＋\n＋\n＋\n＋\n＋\nMusterstadt B - imprévus\nKUNDE-MUSTER\n1 unvollständig\n＋ Schicht\nFrüh\nSpät\nNacht\nRund um die Uhr\n↑\n↓\nSoll\n⟳ Zwilling\n🗑 Zeile\n🗑 Baustelle\n＋\n08:00-16:30\n6\n⟳\nNoch niemand eingeplant\nLN\nRE\nLO\n0/0\n＋\n＋\n＋\n＋\n＋\nMusterstadt B - imprévus\nKUNDE-MUSTER\n1 unvollständig\n＋ Schicht\nFrüh\nSpät\nNacht\nRund um die Uhr\n↑\n↓\nSoll\n⟳ Zwilling\n🗑 Zeile\n🗑 Baustelle\n＋\n＋\nohne Uhrzeit\n7\n⟳\nNoch niemand eingeplant\nLN\nRE\nLO\n0/0\n＋\n＋\n＋\n＋\nMusterstadt B - imprévus\n1 unvollständig\n＋ Schicht\nFrüh\nSpät\nNacht\nRund um die Uhr\n↑\n↓\nSoll\n⟳ Zwilling\n🗑 Zeile\n🗑 Baustelle\n＋\n＋\n＋\n08:00-16:30\n7\n⟳\nNoch niemand eingeplant\nLN\nRE\nLO\n0/0\n＋\n＋\n＋\nMusterstadt B - imprévus\nKUNDE-MUSTER\n1 unvollständig\n＋ Schicht\nFrüh\nSpät\nNacht\nRund um die Uhr\n↑\n↓\nSoll\n⟳ Zwilling\n🗑 Zeile\n🗑 Baustelle\n＋\n＋\n＋\n＋\nohne Uhrzeit\n7\n⟳\nNoch niemand eingeplant\nLN\nRE\nLO\n0/0\n＋\n＋\nMusterstadt C - évolution de commande\nKUNDE-MUSTER\n1 unvollständig\n＋ Schicht\nFrüh\nSpät\nNacht\nRund um die Uhr\n↑\n↓\nSoll\n⟳ Zwilling\n🗑 Zeile\n🗑 Baustelle\n08:00-16:30\n5\n⟳\nNoch niemand eingeplant\n🧰 FA · 2\nLN\nRE\nLO\n0/0\n＋\n＋\n＋\n＋\n＋\n＋\nMusterstadt C - évolution de commande\nKUNDE-MU",
+  "les_cinq_dans_la_semaine": [
+    {
+      "nom": "Alice Muster",
+      "present": true
+    },
+    {
+      "nom": "Benoit Muster",
+      "present": true
+    },
+    {
+      "nom": "Cem Muster",
+      "present": true
+    },
+    {
+      "nom": "Daria Muster",
+      "present": true
+    },
+    {
+      "nom": "Elena Beispiel",
+      "present": true
+    }
+  ],
+  "build_fin": [
+    "index-D4ndsxHK.js"
+  ],
+  "ecritures_observees": [
+    {
+      "horodatage": "2026-10-25T13:38:49.562Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T13:38:49.570Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T13:38:49.573Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T13:38:49.596Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T13:38:49.615Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T13:38:49.620Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T13:38:49.627Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T13:38:49.635Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T13:38:49.649Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T13:38:49.653Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T13:38:49.662Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T13:38:49.669Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T13:38:49.685Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T13:38:52.402Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T13:38:53.034Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T13:38:54.006Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T13:38:54.006Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T13:38:54.007Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T13:38:54.007Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T13:38:54.007Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T13:38:54.007Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T13:38:54.074Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T13:38:54.393Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T13:38:54.724Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T13:38:55.007Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T13:38:55.045Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T13:38:55.238Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T13:38:55.559Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T13:38:56.121Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T13:38:56.236Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T13:38:56.515Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T13:38:56.963Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T13:38:57.614Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    }
+  ]
+}

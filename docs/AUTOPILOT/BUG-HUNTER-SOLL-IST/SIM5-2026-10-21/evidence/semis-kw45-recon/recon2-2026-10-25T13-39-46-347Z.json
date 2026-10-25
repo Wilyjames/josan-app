@@ -1,0 +1,387 @@
+{
+  "quand": "2026-10-25T13:39:32.906Z",
+  "compte": "p-rolle-master",
+  "lecture_seule": true,
+  "build_debut": [
+    "index-D4ndsxHK.js"
+  ],
+  "wp": "‹\nKW 45 · 02.11-08.11.26\n▾\n›",
+  "jours": [
+    {
+      "i": 0,
+      "texte": "02 MO"
+    },
+    {
+      "i": 1,
+      "texte": "03 DI"
+    },
+    {
+      "i": 2,
+      "texte": "04 MI"
+    },
+    {
+      "i": 3,
+      "texte": "05 DO"
+    },
+    {
+      "i": 4,
+      "texte": "06 FR"
+    },
+    {
+      "i": 5,
+      "texte": "07 SA"
+    },
+    {
+      "i": 6,
+      "texte": "08 SO"
+    }
+  ],
+  "lignes": [
+    {
+      "i": 0,
+      "nom": "Musterstadt A - déroulement nominal",
+      "meta": "KUNDE-MUSTER",
+      "cellules_occupees": [
+        0
+      ]
+    },
+    {
+      "i": 1,
+      "nom": "Musterstadt A - déroulement nominal",
+      "meta": "KUNDE-MUSTER",
+      "cellules_occupees": [
+        1
+      ]
+    },
+    {
+      "i": 2,
+      "nom": "Musterstadt A - déroulement nominal",
+      "meta": "KUNDE-MUSTER",
+      "cellules_occupees": [
+        2
+      ]
+    },
+    {
+      "i": 3,
+      "nom": "Musterstadt A - déroulement nominal",
+      "meta": "KUNDE-MUSTER",
+      "cellules_occupees": [
+        3
+      ]
+    },
+    {
+      "i": 4,
+      "nom": "Musterstadt A - déroulement nominal",
+      "meta": "KUNDE-MUSTER",
+      "cellules_occupees": [
+        4
+      ]
+    },
+    {
+      "i": 5,
+      "nom": "Musterstadt B - imprévus",
+      "meta": "KUNDE-MUSTER",
+      "cellules_occupees": [
+        0
+      ]
+    },
+    {
+      "i": 6,
+      "nom": "Musterstadt B - imprévus",
+      "meta": "KUNDE-MUSTER",
+      "cellules_occupees": [
+        1
+      ]
+    },
+    {
+      "i": 7,
+      "nom": "Musterstadt B - imprévus",
+      "meta": "KUNDE-MUSTER",
+      "cellules_occupees": [
+        2
+      ]
+    },
+    {
+      "i": 8,
+      "nom": "Musterstadt B - imprévus",
+      "meta": "",
+      "cellules_occupees": [
+        3
+      ]
+    },
+    {
+      "i": 9,
+      "nom": "Musterstadt B - imprévus",
+      "meta": "KUNDE-MUSTER",
+      "cellules_occupees": [
+        4
+      ]
+    },
+    {
+      "i": 10,
+      "nom": "Musterstadt C - évolution de commande",
+      "meta": "KUNDE-MUSTER",
+      "cellules_occupees": [
+        0
+      ]
+    },
+    {
+      "i": 11,
+      "nom": "Musterstadt C - évolution de commande",
+      "meta": "KUNDE-MUSTER",
+      "cellules_occupees": [
+        1
+      ]
+    },
+    {
+      "i": 12,
+      "nom": "Musterstadt C - évolution de commande",
+      "meta": "KUNDE-MUSTER",
+      "cellules_occupees": [
+        2
+      ]
+    },
+    {
+      "i": 13,
+      "nom": "Musterstadt C - évolution de commande",
+      "meta": "",
+      "cellules_occupees": [
+        3
+      ]
+    },
+    {
+      "i": 14,
+      "nom": "Musterstadt C - évolution de commande",
+      "meta": "KUNDE-MUSTER",
+      "cellules_occupees": [
+        4
+      ]
+    },
+    {
+      "i": 15,
+      "nom": "(ohne Namen)",
+      "meta": "KUNDE-NORD (assume)",
+      "cellules_occupees": [
+        0
+      ]
+    },
+    {
+      "i": 16,
+      "nom": "Musterstadt D - essai reseau",
+      "meta": "KUNDE-NORD (assume)",
+      "cellules_occupees": [
+        1
+      ]
+    },
+    {
+      "i": 17,
+      "nom": "(ohne Namen)",
+      "meta": "",
+      "cellules_occupees": [
+        2
+      ]
+    },
+    {
+      "i": 18,
+      "nom": "Musterstadt D - essai reseau",
+      "meta": "KUNDE-NORD (assume)",
+      "cellules_occupees": [
+        0
+      ]
+    },
+    {
+      "i": 19,
+      "nom": "Musterstadt D - essai reseau",
+      "meta": "KUNDE-NORD (assume)",
+      "cellules_occupees": [
+        2
+      ]
+    },
+    {
+      "i": 20,
+      "nom": "(ohne Namen)",
+      "meta": "KUNDE-NORD (assume)",
+      "cellules_occupees": [
+        3
+      ]
+    },
+    {
+      "i": 21,
+      "nom": "Musterstadt D - essai reseau",
+      "meta": "KUNDE-NORD (assume)",
+      "cellules_occupees": [
+        4
+      ]
+    },
+    {
+      "i": 22,
+      "nom": "(ohne Namen)",
+      "meta": "KUNDE-NORD (assume)",
+      "cellules_occupees": [
+        3
+      ]
+    },
+    {
+      "i": 23,
+      "nom": "Musterstadt D - essai reseau",
+      "meta": "KUNDE-NORD (assume)",
+      "cellules_occupees": [
+        3
+      ]
+    },
+    {
+      "i": 24,
+      "nom": "Musterstadt E - essai materiel",
+      "meta": "KUNDE-OST (assume)",
+      "cellules_occupees": [
+        0
+      ]
+    },
+    {
+      "i": 25,
+      "nom": "Musterstadt E - essai materiel",
+      "meta": "KUNDE-OST (assume)",
+      "cellules_occupees": [
+        1
+      ]
+    },
+    {
+      "i": 26,
+      "nom": "(ohne Namen)",
+      "meta": "",
+      "cellules_occupees": [
+        2
+      ]
+    },
+    {
+      "i": 27,
+      "nom": "Musterstadt E - essai materiel",
+      "meta": "KUNDE-OST (assume)",
+      "cellules_occupees": [
+        4
+      ]
+    },
+    {
+      "i": 28,
+      "nom": "Musterstadt E - essai materiel",
+      "meta": "KUNDE-OST (assume)",
+      "cellules_occupees": [
+        2
+      ]
+    },
+    {
+      "i": 29,
+      "nom": "Musterstadt E - essai materiel",
+      "meta": "KUNDE-OST (assume)",
+      "cellules_occupees": [
+        3
+      ]
+    },
+    {
+      "i": 30,
+      "nom": "Musterstadt F - essai qm",
+      "meta": "KUNDE-SUED (assume)",
+      "cellules_occupees": [
+        1
+      ]
+    },
+    {
+      "i": 31,
+      "nom": "Musterstadt F - essai qm",
+      "meta": "KUNDE-SUED (assume)",
+      "cellules_occupees": [
+        3
+      ]
+    },
+    {
+      "i": 32,
+      "nom": "Musterstadt G - essai fuhrpark",
+      "meta": "KUNDE-WEST (assume)",
+      "cellules_occupees": [
+        0
+      ]
+    },
+    {
+      "i": 33,
+      "nom": "Musterstadt G - essai fuhrpark",
+      "meta": "KUNDE-WEST (assume)",
+      "cellules_occupees": [
+        2
+      ]
+    },
+    {
+      "i": 34,
+      "nom": "Musterstadt G - essai fuhrpark",
+      "meta": "KUNDE-WEST (assume)",
+      "cellules_occupees": [
+        3
+      ]
+    },
+    {
+      "i": 35,
+      "nom": "Musterstadt G - essai fuhrpark",
+      "meta": "KUNDE-WEST (assume)",
+      "cellules_occupees": [
+        1
+      ]
+    },
+    {
+      "i": 36,
+      "nom": "Musterstadt G - essai fuhrpark",
+      "meta": "KUNDE-WEST (assume)",
+      "cellules_occupees": [
+        3
+      ]
+    },
+    {
+      "i": 37,
+      "nom": "Musterstadt G - essai fuhrpark",
+      "meta": "KUNDE-WEST (assume)",
+      "cellules_occupees": [
+        4
+      ]
+    },
+    {
+      "i": 38,
+      "nom": "＋ Neue Baustelle",
+      "meta": "",
+      "cellules_occupees": []
+    }
+  ],
+  "premiere_occupee": {
+    "ligne": 0,
+    "cellule": 0,
+    "nom_ligne": "Musterstadt A - déroulement nominal",
+    "html": "<div id=\"wp-k-0-0\" class=\"wm-zelle\"><div class=\"wm-card st-b wm-unvollstaendig\" data-anker=\"wochenplan.karte\" role=\"button\" tabindex=\"0\" title=\"Unvollständig: A-Nummer, Ansprechpartner, Treffpunkt, 100 SI · Name fehlt, 150 SA · Name fehlt, Personal, Fahrzeug (oder „Ohne Fahrzeug“)\"><div class=\"wm-k1\"><b class=\"wm-zeit\">08:00-16:30</b><span class=\"wm-marke\" data-anker=\"wochenplan.luecken\" aria-label=\"Unvollständig: A-Nummer, Ansprechpartner, Treffpunkt, 100 SI · Name fehlt, 150 SA · Name fehlt, Personal, Fahrzeug (oder „Ohne Fahrzeug“)\">7</span><button type=\"button\" class=\"wm-dup\" data-anker=\"wochenplan.duplizieren\" title=\"Tag duplizieren\" aria-label=\"Tag duplizieren · Montag\">⧉</button><button type=\"button\" class=\"wm-dup wm-ztag\" data-anker=\"wochenplan.zwilling-tag\" title=\"Zwilling: diesen Tag neu durchspielen — nichts wird ohne dein Ja eingetragen\" aria-label=\"Zwilling · Montag\">⟳</button><button class=\"wm-del kaskade\" title=\"Letzte Schicht dieses Kastens — löscht die Baustelle in der ganzen Anwendung\">×</button></div><div class=\"wm-crew\" data-anker=\"wochenplan.besetzung\"><div class=\"wm-crow offen\"><em class=\"wm-fn\" title=\"100 SI\">SI</em><b class=\"\">offen</b></div><div class=\"wm-crow offen\"><em class=\"wm-fn\" title=\"150 SA\">SA</em><b class=\"\">offen</b></div></div><div class=\"wm-mat\"><span>🧰 FA Normal · 4</span></div><div class=\"wm-foot\" data-anker=\"wochenplan.fuss\"><span class=\"wm-ticks\"><span class=\"wm-tick\">LN</span><span class=\"wm-tick\">RE</span><span class=\"wm-tick\">LO</span></span><span class=\"wm-conf\">0/0</span></div></div></div>",
+    "boutons": [
+      {
+        "classe": "wm-card st-b wm-unvollstaendig",
+        "anker": "wochenplan.karte",
+        "titre": "Unvollständig: A-Nummer, Ansprechpartner, Treffpunkt, 100 SI · Name fehlt, 150 SA · Name fehlt, Personal, Fahrzeug (oder „Ohne Fahrzeug“)",
+        "texte": "08:00-16:30 7 ⟳ SI offen SA offen 🧰 FA Normal · 4 LN RE LO "
+      },
+      {
+        "classe": "wm-dup",
+        "anker": "wochenplan.duplizieren",
+        "titre": "Tag duplizieren",
+        "texte": "⧉"
+      },
+      {
+        "classe": "wm-dup wm-ztag",
+        "anker": "wochenplan.zwilling-tag",
+        "titre": "Zwilling: diesen Tag neu durchspielen — nichts wird ohne dein Ja eingetragen",
+        "texte": "⟳"
+      },
+      {
+        "classe": "wm-del kaskade",
+        "anker": null,
+        "titre": "Letzte Schicht dieses Kastens — löscht die Baustelle in der ganzen Anwendung",
+        "texte": "×"
+      }
+    ]
+  },
+  "build_fin": [
+    "index-D4ndsxHK.js"
+  ],
+  "ecritures_observees": 32
+}

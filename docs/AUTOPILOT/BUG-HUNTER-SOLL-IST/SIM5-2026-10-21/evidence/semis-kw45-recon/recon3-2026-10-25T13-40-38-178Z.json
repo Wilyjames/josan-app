@@ -1,0 +1,996 @@
+{
+  "quand": "2026-10-25T13:40:19.484Z",
+  "compte": "p-rolle-master",
+  "aucune_saisie": true,
+  "carte_titre": "Unvollständig: A-Nummer, Ansprechpartner, Treffpunkt, 100 SI · Name fehlt, 150 SA · Name fehlt, Personal, Fahrzeug (oder „Ohne Fahrzeug“)",
+  "detail_present": 1,
+  "detail_texte": "✎ BAUSTELLEN-NAME\nMASSNAHME\nUNBEKANNT\nJosan\nFremdfirma\nunbekannt\n⟳ Zwilling\n🗂\n🗑 Zeile\n×\n✕ Zuklappen\n⚑\n📍\n🧾\n📦\nMaterial draußen (QR):\nMAT-DUR-01: 4 ⏳\nMo\nDi\nMi\nDo\nFr\nSa\nSo\nSCHICHTEN\n＋ Früh\n＋ Tag\n＋ Spät\n＋ Nacht\n◷ Rund um die Uhr\nSoll\nNur dieser Tag: Montag\nGanze Woche zeigen\n⛔ UNVOLLSTÄNDIG · 7 fehlen: A-Nummer, Ansprechpartner, Treffpunkt, 100 SI · Name fehlt, 150 SA · Name fehlt, Personal, Fahrzeug (oder „Ohne Fahrzeug“)\nKein Material nötig\nOhne Fahrzeug\nMontag\n⧉ Tag duplizieren\n⟳ Zwilling\n⇄ Übertragen\n👥 Team vom Vortag\n🧠 Assistent: 0 · ⛔ 125\n🗒\nKeine Zusatz-Angaben — Kontakte, Hinweise, Einweisung und Eigentum stehen noch offen.\nSchicht-Details\nFUNKTION\tGEMELDET ALS\tABGERECHNET ALS\t🏠\t🚗\t\n\n— Funktion —\n100 SI\n150 SA\n175 SA W\n200 HELFER\n225 ARB W\n250 BAE\n275 MO LF\n300 SAS\n325 BÜP\n350 HBÜP\n375 HIB\n400 ATWS BED\n425 WS HFE\nSA/BAE\n302 SAS/BAE\nSI/BAE\nHIB/SI\nSA/ATWS BED\nHELFER/BAE\n\t\n🗑\t\n\t\t\t×\n\n— Funktion —\n150 SA\n100 SI\n175 SA W\n200 HELFER\n225 ARB W\n250 BAE\n275 MO LF\n300 SAS\n325 BÜP\n350 HBÜP\n375 HIB\n400 ATWS BED\n425 WS HFE\nSA/BAE\n302 SAS/BAE\nSI/BAE\nHIB/SI\nSA/ATWS BED\nHELFER/BAE\n⭐\t\n🗑\t\n\t\t\t×\n+ Mitarbeiter\n🧰\nMATERIAL\nMATERIAL\tMENGE\tEINHEIT\tBOX\tWOCHE\tSTATUS\tSTANDORT\t\n\n\t\n\t\n\t\t\nbleibt (Woche)\n▾\n\t\nAutomatisch: Ausgabe geplant\n▾\nQR · Ausgabe geplant\n\t\n\t×\nFEHLT 4\n+ Material\n— Status —\n▾\nKritisch\nLN\nRE\nLO\n⛽\nKRAFTSTOFF & TANKBELEGE\n⛽\nKein Kraftstoff/Tankbeleg für diese Baustelle\n📄\nLEISTUNGSNACHWEISE DIESER BAUSTELLE\n📄\nDieser Baustelle ist in dieser Woche kein vollständiger Leistungsnachweis zugeordnet.",
+  "champs": [
+    {
+      "tag": "input",
+      "type": null,
+      "classe": "k2-name",
+      "anker": null,
+      "ph": "Baustellen-Name …",
+      "titre": null,
+      "valeur": "Musterstadt A - déroulement nominal",
+      "texte": ""
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "classe": "bei-seg-b",
+      "anker": "baustelle-eigentum.wahl.josan",
+      "ph": null,
+      "titre": null,
+      "valeur": "",
+      "texte": "Josan"
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "classe": "bei-seg-b",
+      "anker": "baustelle-eigentum.wahl.fremd",
+      "ph": null,
+      "titre": null,
+      "valeur": "",
+      "texte": "Fremdfirma"
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "classe": "bei-seg-b on",
+      "anker": "baustelle-eigentum.wahl.unbekannt",
+      "ph": null,
+      "titre": null,
+      "valeur": "",
+      "texte": "unbekannt"
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "classe": "k2-mini k2-zwilling",
+      "anker": "kasten.zwilling",
+      "ph": null,
+      "titre": "Zwilling: diese Baustelle neu durchspielen — nichts wird ohne dein Ja eingetragen",
+      "valeur": "",
+      "texte": "⟳ Zwilling"
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "classe": "k2-mini",
+      "anker": null,
+      "ph": null,
+      "titre": "Baustellen-Postfach — komplettes Dossier (LN, Rechnung, Tankbelege, Material, Fotos, Ereignisse)",
+      "valeur": "",
+      "texte": "🗂"
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "classe": "k2-mini",
+      "anker": "kasten.duplizieren",
+      "ph": null,
+      "titre": "Duplizieren",
+      "valeur": "",
+      "texte": ""
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "classe": "k2-mini danger",
+      "anker": "kasten.zeile-loeschen",
+      "ph": null,
+      "titre": "Nur diese Zeile löschen: die Kästen dieser Baustelle in dieser Woche",
+      "valeur": "",
+      "texte": "🗑 Zeile"
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "classe": "k2-mini danger",
+      "anker": "kasten.baustelle-loeschen",
+      "ph": null,
+      "titre": "Baustelle überall löschen: alle Wochen, mit allem, was dazugehört",
+      "valeur": "",
+      "texte": "×"
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "classe": "k2-close",
+      "anker": null,
+      "ph": null,
+      "titre": null,
+      "valeur": "",
+      "texte": "✕ Zuklappen"
+    },
+    {
+      "tag": "input",
+      "type": null,
+      "classe": "k2-in flat",
+      "anker": null,
+      "ph": "Besondere Anforderungen (z. B. Sehtest · Zufahrt Tor 3) …",
+      "titre": null,
+      "valeur": "",
+      "texte": ""
+    },
+    {
+      "tag": "input",
+      "type": null,
+      "classe": "k2-in flat",
+      "anker": "kasten-adresse",
+      "ph": "Baustellen-Adresse / Ort (für km- & Kraftstoffberechnung) …",
+      "titre": "Wird geprüft, wenn das Feld verlassen wird",
+      "valeur": "Musterstadt",
+      "texte": ""
+    },
+    {
+      "tag": "input",
+      "type": null,
+      "classe": "k2-in flat k2-rechnr",
+      "anker": "kasten-rechnr",
+      "ph": "Rechnungs-Nr. (optional)",
+      "titre": "Wird geprüft, wenn das Feld verlassen wird",
+      "valeur": "",
+      "texte": ""
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "classe": "daychip on",
+      "anker": null,
+      "ph": null,
+      "titre": null,
+      "valeur": "",
+      "texte": "Mo"
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "classe": "daychip",
+      "anker": null,
+      "ph": null,
+      "titre": null,
+      "valeur": "",
+      "texte": "Di"
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "classe": "daychip",
+      "anker": null,
+      "ph": null,
+      "titre": null,
+      "valeur": "",
+      "texte": "Mi"
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "classe": "daychip",
+      "anker": null,
+      "ph": null,
+      "titre": null,
+      "valeur": "",
+      "texte": "Do"
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "classe": "daychip",
+      "anker": null,
+      "ph": null,
+      "titre": null,
+      "valeur": "",
+      "texte": "Fr"
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "classe": "daychip",
+      "anker": null,
+      "ph": null,
+      "titre": null,
+      "valeur": "",
+      "texte": "Sa"
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "classe": "daychip",
+      "anker": null,
+      "ph": null,
+      "titre": null,
+      "valeur": "",
+      "texte": "So"
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "classe": "btn-ghost",
+      "anker": "kasten.spur-F",
+      "ph": null,
+      "titre": "Frühschicht · anlegen",
+      "valeur": "",
+      "texte": "＋ Früh"
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "classe": "btn-ghost",
+      "anker": "kasten.spur-T",
+      "ph": null,
+      "titre": "Tagschicht (12 h) · anlegen",
+      "valeur": "",
+      "texte": "＋ Tag"
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "classe": "btn-ghost",
+      "anker": "kasten.spur-S",
+      "ph": null,
+      "titre": "Spätschicht · anlegen",
+      "valeur": "",
+      "texte": "＋ Spät"
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "classe": "btn-ghost",
+      "anker": "kasten.spur-N",
+      "ph": null,
+      "titre": "Nachtschicht · anlegen",
+      "valeur": "",
+      "texte": "＋ Nacht"
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "classe": "btn-ghost",
+      "anker": "kasten.rund-um-die-uhr",
+      "ph": null,
+      "titre": "Rund um die Uhr: zwei oder drei Schichten",
+      "valeur": "",
+      "texte": "◷ Rund um die Uhr"
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "classe": "btn-ghost",
+      "anker": "kasten.soll",
+      "ph": null,
+      "titre": "Sollbesetzung der Baustelle festlegen",
+      "valeur": "",
+      "texte": "Soll"
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "classe": "linkbtn",
+      "anker": null,
+      "ph": null,
+      "titre": null,
+      "valeur": "",
+      "texte": "Ganze Woche zeigen"
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "classe": "",
+      "anker": null,
+      "ph": null,
+      "titre": null,
+      "valeur": "on",
+      "texte": ""
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "classe": "",
+      "anker": null,
+      "ph": null,
+      "titre": null,
+      "valeur": "on",
+      "texte": ""
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "classe": "k2-tag-dup",
+      "anker": "kasten.tag-duplizieren",
+      "ph": null,
+      "titre": "Tag duplizieren",
+      "valeur": "",
+      "texte": "⧉ Tag duplizieren"
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "classe": "k2-tag-dup k2-zwilling",
+      "anker": "kasten.tag-zwilling",
+      "ph": null,
+      "titre": "Zwilling: diesen Tag neu durchspielen — nichts wird ohne dein Ja eingetragen",
+      "valeur": "",
+      "texte": "⟳ Zwilling"
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "classe": "k2-tag-dup k2-tag-ueb",
+      "anker": "kasten.tag-uebertragen",
+      "ph": null,
+      "titre": "Keine anderen geplanten Tage in diesem Kasten.",
+      "valeur": "",
+      "texte": "⇄ Übertragen"
+    },
+    {
+      "tag": "input",
+      "type": null,
+      "classe": "k2-in t",
+      "anker": "kasten-uhrzeit",
+      "ph": "07:00-15:00",
+      "titre": "Wird geprüft, wenn das Feld verlassen wird",
+      "valeur": "08:00-16:30",
+      "texte": ""
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "classe": "nwahl-in k2-in grow",
+      "anker": "k2-kunde-feld",
+      "ph": "Kunde",
+      "titre": "",
+      "valeur": "KUNDE-MUSTER",
+      "texte": ""
+    },
+    {
+      "tag": "input",
+      "type": null,
+      "classe": "k2-in s",
+      "anker": "kasten-anr",
+      "ph": "A-Nr.",
+      "titre": "Wird geprüft, wenn das Feld verlassen wird",
+      "valeur": "",
+      "texte": ""
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "classe": "linkbtn",
+      "anker": null,
+      "ph": null,
+      "titre": "Funktionen + Namen des letzten aktiven Tages übernehmen (nichts wird überschrieben)",
+      "valeur": "",
+      "texte": "👥 Team vom Vortag"
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "classe": "linkbtn",
+      "anker": "plan-assistent-knopf",
+      "ph": null,
+      "titre": "Planungs-Assistent: beste Vorschläge — Nähe zur Baustelle · verfügbar · frisch · Note · günstigster Satz + Warnungen (Sakra, ArbZG, Zertifikate) · 125 von der Planungs-Tür gesperrt — Gründe im Assistenten",
+      "valeur": "",
+      "texte": "🧠 Assistent: 0 · ⛔ 125"
+    },
+    {
+      "tag": "input",
+      "type": null,
+      "classe": "k2-in s",
+      "anker": "kasten-pnr",
+      "ph": "Projekt-Nr.",
+      "titre": "Wird geprüft, wenn das Feld verlassen wird",
+      "valeur": "SIM-A",
+      "texte": ""
+    },
+    {
+      "tag": "input",
+      "type": null,
+      "classe": "k2-in s",
+      "anker": "kasten-shareid",
+      "ph": "Share-ID (FWD)",
+      "titre": "Wird geprüft, wenn das Feld verlassen wird",
+      "valeur": "",
+      "texte": ""
+    },
+    {
+      "tag": "input",
+      "type": null,
+      "classe": "k2-in s",
+      "anker": "kasten-sap",
+      "ph": "SAP-Nr. (FWD)",
+      "titre": "Wird geprüft, wenn das Feld verlassen wird",
+      "valeur": "",
+      "texte": ""
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "classe": "linkbtn",
+      "anker": "wochenplan.zelle.zusatz.detail",
+      "ph": null,
+      "titre": "Kontakte, Hinweise, Einweisung, Eigentum, SiPla und Unterlagen dieser Schicht",
+      "valeur": "",
+      "texte": "Schicht-Details"
+    },
+    {
+      "tag": "input",
+      "type": null,
+      "classe": "k2-in grow",
+      "anker": "kasten-treffpunkt",
+      "ph": "📍 Treffpunkt",
+      "titre": "Wird geprüft, wenn das Feld verlassen wird",
+      "valeur": "",
+      "texte": ""
+    },
+    {
+      "tag": "input",
+      "type": null,
+      "classe": "k2-in grow",
+      "anker": "kasten-ansprechpartner",
+      "ph": "👤 Ansprechpartner (Name · Tel · Mail)",
+      "titre": "Wird geprüft, wenn das Feld verlassen wird",
+      "valeur": "",
+      "texte": ""
+    },
+    {
+      "tag": "select",
+      "type": null,
+      "classe": "k2-in cell",
+      "anker": "k2-funktion",
+      "ph": null,
+      "titre": null,
+      "valeur": "100 SI",
+      "texte": "— Funktion — 100 SI 150 SA 175 SA W 200 HELFER 225 ARB W 250"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "classe": "nwahl-in k2-in cell",
+      "anker": "k2-gemeldet-feld",
+      "ph": "Name …",
+      "titre": "",
+      "valeur": "",
+      "texte": ""
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "classe": "k2-mini danger k2-zeile-weg",
+      "anker": "kasten.person-loeschen",
+      "ph": null,
+      "titre": "Diese Personenzeile löschen",
+      "valeur": "",
+      "texte": "🗑"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "classe": "nwahl-in k2-in cell",
+      "anker": "k2-abgerechnet-feld",
+      "ph": "wie gemeldet",
+      "titre": "",
+      "valeur": "",
+      "texte": ""
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "classe": "",
+      "anker": null,
+      "ph": null,
+      "titre": null,
+      "valeur": "on",
+      "texte": ""
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "classe": "edp-del",
+      "anker": null,
+      "ph": null,
+      "titre": null,
+      "valeur": "",
+      "texte": "×"
+    },
+    {
+      "tag": "select",
+      "type": null,
+      "classe": "k2-in cell",
+      "anker": "k2-funktion",
+      "ph": null,
+      "titre": null,
+      "valeur": "150 SA",
+      "texte": "— Funktion — 150 SA 100 SI 175 SA W 200 HELFER 225 ARB W 250"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "classe": "nwahl-in k2-in cell",
+      "anker": "k2-gemeldet-feld",
+      "ph": "Name …",
+      "titre": "",
+      "valeur": "",
+      "texte": ""
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "classe": "k2-mini danger k2-zeile-weg",
+      "anker": "kasten.person-loeschen",
+      "ph": null,
+      "titre": "Diese Personenzeile löschen",
+      "valeur": "",
+      "texte": "🗑"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "classe": "nwahl-in k2-in cell",
+      "anker": "k2-abgerechnet-feld",
+      "ph": "wie gemeldet",
+      "titre": "",
+      "valeur": "",
+      "texte": ""
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "classe": "",
+      "anker": null,
+      "ph": null,
+      "titre": null,
+      "valeur": "on",
+      "texte": ""
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "classe": "edp-del",
+      "anker": null,
+      "ph": null,
+      "titre": null,
+      "valeur": "",
+      "texte": "×"
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "classe": "btn-addp",
+      "anker": null,
+      "ph": null,
+      "titre": null,
+      "valeur": "",
+      "texte": "+ Mitarbeiter"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "classe": "nwahl-in k2-in cell",
+      "anker": "k2-material-feld",
+      "ph": "Material",
+      "titre": "",
+      "valeur": "FA Normal",
+      "texte": ""
+    },
+    {
+      "tag": "input",
+      "type": null,
+      "classe": "k2-in cell mat-mg",
+      "anker": "mat-menge",
+      "ph": "Mg.",
+      "titre": "Wird geprüft, wenn das Feld verlassen wird",
+      "valeur": "4",
+      "texte": ""
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "classe": "nwahl-in k2-in cell mat-mg",
+      "anker": "k2-einheit-feld",
+      "ph": "Stück",
+      "titre": "",
+      "valeur": "",
+      "texte": ""
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "classe": "jw-knopf",
+      "anker": null,
+      "ph": null,
+      "titre": null,
+      "valeur": "",
+      "texte": "bleibt (Woche) ▾"
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "classe": "jw-knopf",
+      "anker": "wochenplan.material.status",
+      "ph": null,
+      "titre": null,
+      "valeur": "",
+      "texte": "Automatisch: Ausgabe geplant ▾"
+    },
+    {
+      "tag": "input",
+      "type": null,
+      "classe": "k2-in cell",
+      "anker": "mat-standort",
+      "ph": "Musterstadt A - déroulement nominal",
+      "titre": "Wird geprüft, wenn das Feld verlassen wird",
+      "valeur": "",
+      "texte": ""
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "classe": "edp-del",
+      "anker": "wochenplan.material.loeschen",
+      "ph": null,
+      "titre": "Position löschen",
+      "valeur": "",
+      "texte": "×"
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "classe": "btn-addp",
+      "anker": "wochenplan.material.hinzufuegen",
+      "ph": null,
+      "titre": null,
+      "valeur": "",
+      "texte": "+ Material"
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "classe": "jw-knopf",
+      "anker": null,
+      "ph": null,
+      "titre": null,
+      "valeur": "",
+      "texte": "— Status — ▾"
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "classe": "",
+      "anker": null,
+      "ph": null,
+      "titre": null,
+      "valeur": "on",
+      "texte": ""
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "classe": "",
+      "anker": null,
+      "ph": null,
+      "titre": null,
+      "valeur": "on",
+      "texte": ""
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "classe": "",
+      "anker": null,
+      "ph": null,
+      "titre": null,
+      "valeur": "on",
+      "texte": ""
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "classe": "",
+      "anker": null,
+      "ph": null,
+      "titre": null,
+      "valeur": "on",
+      "texte": ""
+    }
+  ],
+  "ecritures": [
+    {
+      "t": "2026-10-25T13:40:24.136Z",
+      "m": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "clef": null,
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:24.144Z",
+      "m": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "clef": null,
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:24.313Z",
+      "m": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "clef": null,
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:24.333Z",
+      "m": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "clef": null,
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:24.360Z",
+      "m": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "clef": null,
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:24.383Z",
+      "m": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "clef": null,
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:24.383Z",
+      "m": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "clef": null,
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:24.404Z",
+      "m": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "clef": null,
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:24.424Z",
+      "m": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "clef": null,
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:24.432Z",
+      "m": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "clef": null,
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:24.439Z",
+      "m": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "clef": null,
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:24.441Z",
+      "m": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "clef": null,
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:24.450Z",
+      "m": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "clef": null,
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:27.818Z",
+      "m": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "clef": null,
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:28.353Z",
+      "m": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "clef": "state:notifv2",
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:29.071Z",
+      "m": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "clef": "plan:praesenz:02.11-08.11.26",
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:29.087Z",
+      "m": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "clef": null,
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:29.102Z",
+      "m": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "clef": null,
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:29.103Z",
+      "m": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "clef": null,
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:29.103Z",
+      "m": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "clef": null,
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:29.125Z",
+      "m": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "clef": null,
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:29.519Z",
+      "m": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "clef": null,
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:29.886Z",
+      "m": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "clef": null,
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:29.886Z",
+      "m": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "clef": "state:sentinelle",
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:30.551Z",
+      "m": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "clef": "state:eventlog",
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:30.800Z",
+      "m": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "clef": "state:notifv2",
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:30.847Z",
+      "m": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "clef": "state:eventlog_stand",
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:31.625Z",
+      "m": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "clef": "state:eventlog",
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:31.791Z",
+      "m": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "clef": "state:eventlog_stand",
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:31.983Z",
+      "m": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "clef": "state:notifv2",
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:32.583Z",
+      "m": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "clef": "state:eventlog",
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:32.990Z",
+      "m": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "clef": "state:eventlog_stand",
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:33.410Z",
+      "m": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "clef": "plan:praesenz:02.11-08.11.26",
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:33.413Z",
+      "m": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "clef": "state:sentinelle",
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:34.271Z",
+      "m": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "clef": "state:eventlog",
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:34.520Z",
+      "m": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "clef": "state:eventlog_stand",
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:34.713Z",
+      "m": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "clef": "state:notifv2",
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:34.967Z",
+      "m": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "clef": "plan:praesenz:02.11-08.11.26",
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:36.085Z",
+      "m": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "clef": "state:eventlog",
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:36.118Z",
+      "m": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "clef": null,
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:37.061Z",
+      "m": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "clef": "state:eventlog_stand",
+      "statut": 200
+    },
+    {
+      "t": "2026-10-25T13:40:37.121Z",
+      "m": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "clef": "state:notifv2",
+      "statut": 200
+    }
+  ]
+}
