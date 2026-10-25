@@ -28,7 +28,8 @@
       "ln",
       "verlauf"
     ],
-    "verdict": "PASS"
+    "verdict": "PASS",
+    "note_wird_geladen": "Les deux vues notées « reste sur Wird geladen » l'ont été sur 3,7 s d'attente (2,5 s d'arrivée + 1,2 s) — un budget taillé pour balayer 35 écrans, pas pour prononcer un verdict. Reprises patiemment : voir passe_patiente."
   },
   "interdits": {
     "vues_refusees_par_la_matrice": 33,
@@ -237,6 +238,17 @@
       "etat": "DEFAUT_DE_COMMENTAIRE_PAS_DE_PRODUIT",
       "constat": "abwesenheit/repository.js:158 dit que le domaine « abwesenheit » est « EXACTEMENT les profils qui peuvent ouvrir la vue abwesenheiten aujourd'hui ». Vrai le 17.09 ; depuis A5 le qm ouvre la vue sans être dans le domaine d'écriture. Le comportement est juste (lecture seule, ce qu'A5 demande) ; seul le commentaire ne décrit plus la matrice.",
       "aucune_correction_posee": "Ce lot ne modifie aucun code d'app."
+    },
+    {
+      "id": "BLANC-CANDIDAT-QM-LN-VOLET-SANS-FIN-01",
+      "etat": "CANDIDAT",
+      "constat_mesure": "/ln sous p-rolle-qm, build index-BpVJWF4F : jamais posé en 150 s, courbe plate (« Wird geladen » sans interruption, 13575→13579 caractères, 27 ancres constantes), aucun refus. La coque et le titre sont rendus ; un volet ne résout jamais.",
+      "pourquoi_ce_n_est_pas_la_saturation_du_22_10": "Les 34 autres vues du profil se posent sur ce même staging, et /verlauf s'y pose en 25,1 s.",
+      "contre_epreuve_a_faire": "Rejouer /ln sous master, chefin, teamleiter ou lnb (les profils qui détiennent « ln ») : autre compte, hors de ce lot.",
+      "evidence": [
+        "evidence/LOT-QM-TRAIN3/patience-ln.png",
+        "evidence/LOT-QM-TRAIN3/RELEVE-PATIENCE.json"
+      ]
     }
   ],
   "limite_de_l_instrument": "Le premier balayage cherchait les cinq noms dans document.body.innerText, MENU ET BANDEAU COMPRIS : il a rendu « Alice/Benoit/Cem/Elena » sur /qmcockpit, ce qui est trompeur. Relu dans le cadre de l'écran ([data-anker='qm.schirm']), /qmcockpit ne nomme AUCUN des cinq. Les verdicts department_checks ne reposent que sur les lectures en cadre (RELEVE-A14.json#cadres), où seul /abweichungen nomme Alice. Les champs « namen » de RELEVE.json ne valent que comme indice de page, jamais comme preuve d'objet.",
@@ -251,6 +263,95 @@
   "instruments": [
     "scripts/sim5/qm-train3-mesure.mjs",
     "scripts/sim5/qm-train3-detail.mjs",
-    "scripts/sim5/qm-train3-a14.mjs"
-  ]
+    "scripts/sim5/qm-train3-a14.mjs",
+    "scripts/sim5/qm-train3-patience.mjs"
+  ],
+  "builds_mesures": {
+    "passes_1_a_3": "index-C6paDQ0l",
+    "passe_patiente_4": "index-BpVJWF4F (staging redéployé entre-temps — très probablement la fonte du train 19, qui contient ce lot)",
+    "regle_appliquee": "etat/TRAIN-QM.json consigne de reprise §0 : un build différent se NOTE et ses résultats ne se combinent pas. Les verdicts « porte », « interdits » et « ecrans_du_train_3 » valent sur C6paDQ0l ; « passe_patiente » vaut sur BpVJWF4F. Rien n'est reconduit en silence d'un build à l'autre.",
+    "demande": "Si le périmètre doit être certifié sur le build du train 19, re-jouer le balayage (35 + 33 + 7) sur BpVJWF4F : l'instrument est rejouable, ~12 min."
+  },
+  "passe_patiente": {
+    "build_servi_lu_a_l_ecran": "index-BpVJWF4F",
+    "patience_par_ecran_sekunden": 150,
+    "regard_toutes_les_sekunden": 5,
+    "ecritures_arretees": 224,
+    "verlauf": {
+      "ecran": "/verlauf",
+      "verdict_precedent": "BLOCKED_ENV (faux)",
+      "verdict": "PASS",
+      "correction": "MON VERDICT ÉTAIT FAUX. /verlauf se pose après 25,1 s : écran LENT, pas mort. La cause de l'erreur est dans l'instrument (budget d'attente de balayage appliqué à un verdict), pas dans l'app.",
+      "courbe": "0 → 20,1 s : charge, 1023 caractères, 13 ancres d'écran ; 25,1 s : POSÉ, 31317 caractères, 22 ancres",
+      "pose_apres_sekunden": 25.1,
+      "ancres_a_l_arrivee": [
+        "verlauf",
+        "verlauf.liste",
+        "verlauf.filter-bereich",
+        "verlauf.filter-person",
+        "verlauf.filter-zeitraum",
+        "verlauf.suche"
+      ],
+      "titre": "🧾 VERLAUF — WER HAT WAS GETAN ⬇ CSV",
+      "evidence": [
+        "evidence/LOT-QM-TRAIN3/patience-verlauf.png",
+        "evidence/LOT-QM-TRAIN3/RELEVE-PATIENCE.json"
+      ]
+    },
+    "ln": {
+      "ecran": "/ln",
+      "verdict": "BLOCKED_ENV",
+      "cause_precisee": "JAMAIS posé en 150 s, courbe PLATE : « Wird geladen » présent sans interruption, 13575 → 13579 caractères (4 signes en 2 min 30), 27 ancres d'écran constantes. Aucun refus, aucune erreur. La coque EST rendue (titre « 🎯 WOMIT ANFANGEN », « 06 BAUSTELLENBOXEN OHNE LN · 19.10-25.10.26 », ancre ln présente) : c'est un volet de l'écran qui ne résout jamais, et non la saturation globale du 22.10 — les 34 autres vues du profil se posent sur ce même staging.",
+      "candidat": "BLANC-CANDIDAT-QM-LN-VOLET-SANS-FIN-01",
+      "contre_epreuve_a_faire_hors_de_ce_lot": "Rejouer /ln sous un autre profil qui détient « ln » (master, chefin, teamleiter, lnb) : cela dirait si le volet sans fin tient au profil ou à l'écran. Autre compte, donc hors de ce lot.",
+      "evidence": [
+        "evidence/LOT-QM-TRAIN3/patience-ln.png",
+        "evidence/LOT-QM-TRAIN3/RELEVE-PATIENCE.json"
+      ]
+    },
+    "a14_boutons_checkliste": {
+      "aveu_du_rendu_referme": "L'état des boutons checkliste.* n'avait pas été relevé aux passes 1-3.",
+      "ancres_presentes": 14,
+      "boutons_tous_actifs": [
+        {
+          "anker": "checkliste.akte-anlegen",
+          "text": "Akte anlegen und Entwurf erzeugen",
+          "etat": "ACTIF",
+          "lecture": "le qm PEUT créer l'Akte : il détient le droit « akte » (SCHREIB_BEREICHE.akte)"
+        },
+        {
+          "anker": "checkliste.alle-anzeigen",
+          "text": "Alle anzeigen (6)",
+          "etat": "ACTIF",
+          "lecture": "6 points, lecture"
+        },
+        {
+          "anker": "checkliste.version-oeffnen",
+          "text": "Version 1 · 2026-10-08",
+          "etat": "ACTIF",
+          "lecture": "lecture d'une version"
+        },
+        {
+          "anker": "checkliste.schliessen",
+          "text": "✕",
+          "etat": "ACTIF",
+          "lecture": "pur fermer"
+        }
+      ],
+      "aucun_presse": "akte-anlegen créerait une Akte, donc une donnée : interdit par le mandat.",
+      "ckl_box": 18,
+      "ckl_box_btn": 0,
+      "verdict_inchange": "Sur le build du train 19 comme sur le précédent, cocher un point n'est PAS offert au qm.",
+      "chemin_de_deblocage_desormais_connu_trois_gestes_trois_acteurs": [
+        "1. Créer l'Akte : le qm lui-même peut le faire (bouton actif, droit « akte ») — il faut une autorisation d'écrire, que ce lot n'a pas.",
+        "2. Fixer l'« Eigentum der Maßnahme » au Baustellenkasten du Wochenplan : sans quoi la section A reste close par conception.",
+        "3. Cocher les points : un profil qui écrit « projekte » (master, chefin, statistiker, projektmanager) — jamais le qm."
+      ],
+      "consequence": "AUCUN ACTEUR UNIQUE ne peut fermer A14. Le re-routage demandé n'est donc pas administratif mais nécessaire.",
+      "evidence": [
+        "evidence/LOT-QM-TRAIN3/patience-checkliste-knoepfe.png",
+        "evidence/LOT-QM-TRAIN3/RELEVE-PATIENCE.json"
+      ]
+    }
+  }
 }
