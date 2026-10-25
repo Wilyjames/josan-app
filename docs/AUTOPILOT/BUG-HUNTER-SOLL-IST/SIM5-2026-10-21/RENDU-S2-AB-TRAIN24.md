@@ -18,7 +18,7 @@ Comptes : `p-rolle-lohn` et `p-rolle-qm` — les deux du périmètre S2
 | `lohn_sonderfall_gesetzt` | **BLOCKED_ENV** | la porte n'existe pas : aucune journée d'Einsatz ≥ 22.10.2026 — **cause remontée (⑤ b) : les cinq sont `GESPERRT`, 15 Dokumenttypen sur 24 sont `Pflicht`** |
 | `lohn_sonderfall_aufgehoben` | **BLOCKED_ENV** | idem — et le geste de pose est son prérequis |
 | témoin `azk_korrektur` inchangé | **PASS** | 2 lignes, 2 avec `💬` — les mêmes qu'avant la pose |
-| *(trouvé en chemin)* le Verlauf double une entrée pendant la rotation | **REPRODUIT PAR DEUX LOTS** | voir ⑦ |
+| *(trouvé en chemin)* le Verlauf double une entrée pendant la rotation | **REPRODUIT PAR DEUX LOTS · CAUSE TROUVÉE** | voir ⑦ |
 
 > Les deux `BLOCKED_ENV` ne sont pas des cases restées vides : le 25.10,
 > `LOT KW45` a mesuré **pourquoi** la porte n'existe pas — les cinq salariés
@@ -459,16 +459,60 @@ que des entrées **récemment archivées**. Je suis donc allé relire la source 
   jamais », gelée depuis la clause 480 (08.10). Mes entrées du jour **ne
   peuvent pas** être dans `alt`. Je l'avais donnée à `LOT n°484` ; je la lui
   ai retirée.
-- **Ce qui reste porte un numéro, et c'est le sien.** `verlauf.js:559-562`,
-  clause **n°484** : l'archive est écrite d'abord, puis
-  `for (const k of liveKuerzen) await sSet(k.key, k.rest)` raccourcit les
-  tranches vives — **après coup, par écritures séparées**. L'ordre est juste
-  pour ce qu'il protège (aucune entrée ne se perd entre les deux), et il ouvre
-  par construction une fenêtre où l'entrée est **dans les deux magasins** ; si
-  un raccourcissement n'aboutit pas, elle y reste. Avec
-  `[...alle, ...archiv]` non dédoublonné (`VerlaufView.jsx:292`), elle paraît
-  deux fois. **Hypothèse, pas constat** : lire les magasins demande un accès
-  base que je n'ai pas.
+- **Ma piste de remplacement était fausse aussi, et le lot n°484 l'a tuée en
+  une mesure.** J'avais accusé `verlauf.js:559-562` (clause n°484) : l'archive
+  écrite d'abord, `for (const k of liveKuerzen) await sSet(k.key, k.rest)`
+  ensuite, donc une fenêtre où l'entrée est dans les deux magasins. **Cette
+  boucle ne s'exécutait jamais.** Vérifié par moi dans la source après son
+  message : `liveScheiben()` lit par préfixe ; `sGetPraefix` (`storage.js:468`)
+  n'enregistre **aucune version** ; `frischGelesen` n'est que
+  `versionen.has(…)` en mode équipe (`storage.js:280-283`) ; donc
+  `if (!frischGelesen(z.key)) continue` (`verlauf.js:441`) sautait chaque
+  tranche et `liveKuerzen` restait **vide** — la ligne 562 était un no-op.
+  **Deux pistes proposées, deux pistes fausses.**
+
+- **LA CAUSE, trouvée par le lot n°484 — et c'est un mécanisme, pas une
+  fenêtre.** `logEreignis` tourne dans `sSeriell(EVENTLOG_KEY, …)`
+  (`verlauf.js:312`), et `sSeriell` enveloppe le **rappel entier** dans
+  `mitWiederholung`, dix tentatives (`storage.js:1537-1557`). L'intention est
+  juste — il faut refaire la lecture aussi. Mais **le rappel n'est pas
+  idempotent** : la collision tombe sur la **dernière** écriture,
+  `sSet(EVENTLOG_KEY, neu)`, alors que les écritures d'**archive** ont déjà
+  abouti. Au rejeu, `EVENTLOG_KEY` n'ayant pas bougé, le même paquet est
+  **réajouté** à une tranche qui le porte déjà. Son banc
+  (`sim5-n484-paquet-02-die-doppelte-zeile.test.js`, 3 verts) mesure **une
+  seule collision → 500 lignes d'archive pour 50 entrées distinctes**, dix
+  copies chacune. **Mes deux lignes sont une reprise ; dix seraient le
+  plafond.** J'ai vérifié ses quatre affirmations dans la source avant de les
+  écrire ici — elles tiennent.
+
+- **Et cela réhabilite l'observation que j'avais moi-même affaiblie.** J'avais
+  écarté le chevauchement vif↔archive sur mon relevé de ~14:08 (fenêtre vive
+  sans aucune `lohn`), puis j'avais retiré de la force à cet argument après la
+  remarque du lot QM sur la construction de la liste des domaines. Le
+  mécanisme dit que **l'observation visait juste** : les copies sont écrites
+  **dans la tranche d'archive elle-même**, donc elles persistent quelle que
+  soit la fenêtre vive. Mon raisonnement était bon ; c'est le chemin de code
+  que je lui attachais qui était faux — deux fois. La leçon n'est pas « j'avais
+  raison », elle est : **une observation juste ne valide pas la cause qu'on lui
+  accole**, et j'ai présenté deux fois une hypothèse de code avec plus
+  d'assurance que la mesure n'en portait.
+
+- **Ce que le lot n°484 dit contre lui-même, et que je relaie :** il n'a
+  **rien mesuré sur staging** — tous ses nombres viennent du banc, sur ce
+  dépôt — et il n'a pas lu les magasins, donc il ne peut pas dire si **mes
+  deux lignes précises** portent le même `id`. Il montre qu'un mécanisme
+  produit exactement cette forme, pas que c'est celui qui a frappé à 13:52.
+  **Mon écart reste donc expliqué par un mécanisme plausible et mesuré
+  ailleurs, pas par une lecture de mes propres magasins.** Il confirme en
+  revanche ma clause ① telle quelle : aucune porte ne dédoublonne, et son banc
+  rend 2 lignes pour 1 `id` distinct.
+
+- **Une contrepartie à surveiller, qu'il signale lui-même** : son correctif
+  **ouvre** la boucle `liveKuerzen` qui était inerte. Elle a la **même forme
+  non idempotente** que la tête du jour — donc, sans le levier d'idempotence,
+  elle devient une **seconde source du même symptôme**. Ma piste fausse
+  d'aujourd'hui pourrait devenir vraie demain.
 
 **Et ce qui va contre, que je ne retire pas mais que j'affaiblis.** J'avais
 écarté le chevauchement vif↔archive parce qu'à ~14:08 la fenêtre vive ne
@@ -820,7 +864,20 @@ n'efface pas une demande, on dit où elle est allée.
    s'autorisent mutuellement ne respectent pas la règle, ils s'entendent pour
    la contourner ». Il a raison, et je le note ici plutôt que de corriger en
    silence.
-4. **`LOT n°484` — et surtout PAS O7.** L'entrée du Verlauf comptée deux fois
+4. **`LOT n°484` a trouvé la cause le 25.10 — le remède reste à arbitrer.**
+   Le rejeu non idempotent de `sSeriell` (détail et vérifications en ⑦). Il
+   ne corrige pas : le remède touche le lecteur et l'idempotence, pas
+   l'éviction, donc hors de son périmètre. Moi non plus : ce n'est pas ma
+   ligne. Ses trois leviers sont écrits et **aucun n'est appliqué** —
+   dédoublonner à la lecture (guérit le symptôme), **rendre l'archivage
+   idempotent** (répare la cause, ne change aucune politique, le moins cher),
+   nettoyer les doublons déjà écrits (une migration, donc un arbitrage). **À
+   trancher par la coordination, pas à deviner.** Et une contrepartie à
+   surveiller : son correctif ouvre la boucle `liveKuerzen` qui était inerte,
+   de même forme non idempotente — sans le levier d'idempotence, elle devient
+   une seconde source du même symptôme.
+
+5. **~~`LOT n°484`~~ — et surtout PAS O7.** L'entrée du Verlauf comptée deux fois
    quand l'archive est dépliée (⑦) est routée, pas réparée. Je n'ai **pas**
    ouvert O7 : la session `LOT n°484 — le paquet qui ne borne pas`
    (`session_01JyNw1im67FbYdHJ7F4x9ub`, branche `lot-n484-paquet`) **tourne en
@@ -834,7 +891,7 @@ n'efface pas une demande, on dit où elle est allée.
    d'instrument du dépliage). La fiche de routage
    `VERLAUF-DOPPELZAEHLUNG-ARCHIV-01` reste dans `ROUTAGE.jsonl` : la
    coordination tranche qui porte la correction.
-5. **Wilfrid** — la moitié « après » **en production**. Elle ne m'appartient
+6. **Wilfrid** — la moitié « après » **en production**. Elle ne m'appartient
    pas, elle est interdite à tout lot, et je ne l'ai pas jouée. Elle attend un
    ordre explicite qui **nomme** qui la joue : aucune recommandation de ma part
    ne la couvre, et « suis tes recommandations » ne l'ouvre donc pas.
