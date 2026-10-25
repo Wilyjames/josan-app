@@ -1,0 +1,1049 @@
+{
+ "konto": "p-rolle-master",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "horodatage": "2026-10-25T07:58:24.654Z",
+ "menu": [
+  {
+   "texte": "🎓\nTutorial",
+   "href": null
+  },
+  {
+   "texte": "SMART\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "Lage",
+   "href": null
+  },
+  {
+   "texte": "Josan-Assistent",
+   "href": null
+  },
+  {
+   "texte": "Entscheidungen",
+   "href": null
+  },
+  {
+   "texte": "GESCHÄFTSFÜHRUNG\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "Zahlen-Cockpit",
+   "href": null
+  },
+  {
+   "texte": "Berichte",
+   "href": null
+  },
+  {
+   "texte": "KOORDINATION\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "Koordination",
+   "href": null
+  },
+  {
+   "texte": "Alle Aufgaben",
+   "href": null
+  },
+  {
+   "texte": "Ziele",
+   "href": null
+  },
+  {
+   "texte": "Überwachung",
+   "href": null
+  },
+  {
+   "texte": "STEUERUNG\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "Cockpit",
+   "href": null
+  },
+  {
+   "texte": "Monat & Statistik",
+   "href": null
+  },
+  {
+   "texte": "Kosten & Erlöse",
+   "href": null
+  },
+  {
+   "texte": "STATISTIK\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "Rentabilität je Baustelle",
+   "href": null
+  },
+  {
+   "texte": "Kosten-Zuordnung",
+   "href": null
+  },
+  {
+   "texte": "Kostenmodell",
+   "href": null
+  },
+  {
+   "texte": "Wirtschaft",
+   "href": null
+  },
+  {
+   "texte": "PLANUNG\n26\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "Wochenplan",
+   "href": null
+  },
+  {
+   "texte": "Wochen-Übersicht",
+   "href": null
+  },
+  {
+   "texte": "Wochenbilanz",
+   "href": null
+  },
+  {
+   "texte": "Baustellen-Postfach",
+   "href": null
+  },
+  {
+   "texte": "Datencenter",
+   "href": null
+  },
+  {
+   "texte": "Kraftstoff",
+   "href": null
+  },
+  {
+   "texte": "Material",
+   "href": null
+  },
+  {
+   "texte": "Material-QR",
+   "href": null
+  },
+  {
+   "texte": "Leistungsnachweise\n26",
+   "href": null
+  },
+  {
+   "texte": "Notation & Stellungnahme",
+   "href": null
+  },
+  {
+   "texte": "KOMMUNIKATION\n31\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "WhatsApp",
+   "href": null
+  },
+  {
+   "texte": "Bestätigungen\n14",
+   "href": null
+  },
+  {
+   "texte": "Durchführung",
+   "href": null
+  },
+  {
+   "texte": "Mitteilungen\n2",
+   "href": null
+  },
+  {
+   "texte": "Anträge\n15",
+   "href": null
+  },
+  {
+   "texte": "Abwesenheiten",
+   "href": null
+  },
+  {
+   "texte": "MEINE AUFGABEN\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "Meine Aufgaben",
+   "href": null
+  },
+  {
+   "texte": "UNTERKUNFT & FAHRTEN\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "Unterkunft",
+   "href": null
+  },
+  {
+   "texte": "Fahrgemeinschaft",
+   "href": null
+  },
+  {
+   "texte": "FUHRPARK\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "Fahrzeugliste",
+   "href": null
+  },
+  {
+   "texte": "Auto ↔ Mitarbeiter",
+   "href": null
+  },
+  {
+   "texte": "Übergabe-Protokolle",
+   "href": null
+  },
+  {
+   "texte": "Fahrzeugpostfach",
+   "href": null
+  },
+  {
+   "texte": "Führerscheine",
+   "href": null
+  },
+  {
+   "texte": "ADAC",
+   "href": null
+  },
+  {
+   "texte": "TÜV & Wartung",
+   "href": null
+  },
+  {
+   "texte": "Ereignisse",
+   "href": null
+  },
+  {
+   "texte": "Fahrten je Fahrzeug",
+   "href": null
+  },
+  {
+   "texte": "Versicherung",
+   "href": null
+  },
+  {
+   "texte": "Kfz-Kosten",
+   "href": null
+  },
+  {
+   "texte": "PERSONAL & KOSTEN\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "Dokumente & Scheine",
+   "href": null
+  },
+  {
+   "texte": "Schulungen",
+   "href": null
+  },
+  {
+   "texte": "Urlaub",
+   "href": null
+  },
+  {
+   "texte": "Bestätigungen",
+   "href": null
+  },
+  {
+   "texte": "Kosten",
+   "href": null
+  },
+  {
+   "texte": "PSA & Kleidung",
+   "href": null
+  },
+  {
+   "texte": "Medizin. Unterlagen",
+   "href": null
+  },
+  {
+   "texte": "VERWALTUNG\n11\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "Lohn",
+   "href": null
+  },
+  {
+   "texte": "Lohnabrechnungen",
+   "href": null
+  },
+  {
+   "texte": "Lohn-Monat",
+   "href": null
+  },
+  {
+   "texte": "Stundenlöhne",
+   "href": null
+  },
+  {
+   "texte": "Speicher",
+   "href": null
+  },
+  {
+   "texte": "Stammdaten\n11",
+   "href": null
+  },
+  {
+   "texte": "PROJEKTMANAGEMENT\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "Projekte & Nachträge",
+   "href": null
+  },
+  {
+   "texte": "QUALITÄT\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "QM-Übersicht",
+   "href": null
+  },
+  {
+   "texte": "Abweichungen & Maßnahmen",
+   "href": null
+  },
+  {
+   "texte": "Audit-Mappe",
+   "href": null
+  },
+  {
+   "texte": "PROTOKOLL\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "Dokumentation",
+   "href": null
+  },
+  {
+   "texte": "Verlauf",
+   "href": null
+  },
+  {
+   "texte": "SYSTEM\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "System-Health",
+   "href": null
+  },
+  {
+   "texte": "TEAM\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "Mein Konto",
+   "href": null
+  },
+  {
+   "texte": "Showroom",
+   "href": null
+  },
+  {
+   "texte": "☑\nNach Nutzung ordnen",
+   "href": null
+  },
+  {
+   "texte": "MITARBEITER-ANSICHT\n›",
+   "href": null
+  },
+  {
+   "texte": "AR\nAbdel Rahman Karche",
+   "href": null
+  },
+  {
+   "texte": "AA\nAbdulkader Alhoumadi",
+   "href": null
+  },
+  {
+   "texte": "AZ\nAbel Zéphyrin Moffo",
+   "href": null
+  },
+  {
+   "texte": "AC\nAchile Colins Feunou Fotsing",
+   "href": null
+  },
+  {
+   "texte": "AM\nAhmed Mohamoud Abdullahi",
+   "href": null
+  },
+  {
+   "texte": "AP\nAlain Pierre Nguemnang",
+   "href": null
+  },
+  {
+   "texte": "AB\nAlex Bolzano Nguefack",
+   "href": null
+  },
+  {
+   "texte": "AM\nAlice Muster",
+   "href": null
+  },
+  {
+   "texte": "AK\nAlparslan Kolbasar",
+   "href": null
+  },
+  {
+   "texte": "AB\nAmer Bervary",
+   "href": null
+  },
+  {
+   "texte": "AR\nAmir Reza Hashemi",
+   "href": null
+  },
+  {
+   "texte": "AP\nAndrei Popescu",
+   "href": null
+  },
+  {
+   "texte": "AF\nAnnie Flore Begue Kouam",
+   "href": null
+  },
+  {
+   "texte": "AT\nAntoine Tchatchueng Kamdem",
+   "href": null
+  },
+  {
+   "texte": "AZ\nArtem Zuentin",
+   "href": null
+  },
+  {
+   "texte": "AA\nAzem Alija",
+   "href": null
+  },
+  {
+   "texte": "AD\nAziz Daoudi",
+   "href": null
+  },
+  {
+   "texte": "BA\nBashar Alsaleh",
+   "href": null
+  },
+  {
+   "texte": "BV\nBE-Probe Verwaltung",
+   "href": null
+  },
+  {
+   "texte": "BK\nBehzad Khairi",
+   "href": null
+  },
+  {
+   "texte": "BM\nBenoit Muster",
+   "href": null
+  },
+  {
+   "texte": "BB\nBertan Bogazkaya",
+   "href": null
+  },
+  {
+   "texte": "BB\nBesjan Berisha",
+   "href": null
+  },
+  {
+   "texte": "BT\nBrice Tchouami Yaho",
+   "href": null
+  },
+  {
+   "texte": "BŞ\nBurak Şahin",
+   "href": null
+  },
+  {
+   "texte": "CM\nCallicles Merlo Nietcho",
+   "href": null
+  },
+  {
+   "texte": "CP\nCamille Perrin",
+   "href": null
+  },
+  {
+   "texte": "CM\nCem Muster",
+   "href": null
+  },
+  {
+   "texte": "CN\nChristian Nwanchan Tekoh",
+   "href": null
+  },
+  {
+   "texte": "CD\nCyrille Dubois Nono Nankap",
+   "href": null
+  },
+  {
+   "texte": "DD\nDaniel Derr",
+   "href": null
+  },
+  {
+   "texte": "DM\nDaria Muster",
+   "href": null
+  },
+  {
+   "texte": "DF\nDarious Fonkou Tchoulla",
+   "href": null
+  },
+  {
+   "texte": "DK\nDeniz Kevin Bubrowski",
+   "href": null
+  },
+  {
+   "texte": "DP\nDimitri Prado Deumeni Koungoue",
+   "href": null
+  },
+  {
+   "texte": "DI\nDino Islamovic",
+   "href": null
+  },
+  {
+   "texte": "ES\nEdem Sleimani",
+   "href": null
+  },
+  {
+   "texte": "EN\nEdmond Ngano",
+   "href": null
+  },
+  {
+   "texte": "EB\nElena Beispiel",
+   "href": null
+  },
+  {
+   "texte": "EB\nEmmanuel Brice Wafo Fotso",
+   "href": null
+  },
+  {
+   "texte": "EK\nEmre Kaya",
+   "href": null
+  },
+  {
+   "texte": "EM\nEngin Muhacir",
+   "href": null
+  },
+  {
+   "texte": "EO\nEpraim Okbai",
+   "href": null
+  },
+  {
+   "texte": "EV\nEvrey Vaneck Nya Mendjiadeu",
+   "href": null
+  },
+  {
+   "texte": "FA\nFahad Ahmad",
+   "href": null
+  },
+  {
+   "texte": "FB\nFidan Berisha",
+   "href": null
+  },
+  {
+   "texte": "FN\nFlaubert Ngogang Patio",
+   "href": null
+  },
+  {
+   "texte": "FN\nFranck-Victor Nami Tatchou",
+   "href": null
+  },
+  {
+   "texte": "GL\nGarcia Lontsi",
+   "href": null
+  },
+  {
+   "texte": "GN\nGaspard Ngameleu",
+   "href": null
+  },
+  {
+   "texte": "GK\nGeorgios Karavasileiadis",
+   "href": null
+  },
+  {
+   "texte": "GB\nGökhan Boybeyi",
+   "href": null
+  },
+  {
+   "texte": "HK\nHamza Kaddouri",
+   "href": null
+  },
+  {
+   "texte": "HÖ\nHayreddin Öztürk Diyarbakis",
+   "href": null
+  },
+  {
+   "texte": "HM\nHiruy Mehari",
+   "href": null
+  },
+  {
+   "texte": "HK\nHodr Khodr",
+   "href": null
+  },
+  {
+   "texte": "HK\nHonore Kaptchumen Nzoupet",
+   "href": null
+  },
+  {
+   "texte": "IP\nIlias Pirzada",
+   "href": null
+  },
+  {
+   "texte": "ID\nIoana Dumitru",
+   "href": null
+  },
+  {
+   "texte": "IG\nIshaq Gran",
+   "href": null
+  },
+  {
+   "texte": "JR\nJean Rodrigue Mongo",
+   "href": null
+  },
+  {
+   "texte": "JJ\nJimmy Jevremovic",
+   "href": null
+  },
+  {
+   "texte": "JF\nJob Franck Njanwouo Ndjampou",
+   "href": null
+  },
+  {
+   "texte": "JM\nJojo Marco Taguele Vougmo",
+   "href": null
+  },
+  {
+   "texte": "JW\nJonas Weber",
+   "href": null
+  },
+  {
+   "texte": "JG\nJurij Gette",
+   "href": null
+  },
+  {
+   "texte": "KY\nKaan Yilmazer",
+   "href": null
+  },
+  {
+   "texte": "KS\nKamal Soulimani",
+   "href": null
+  },
+  {
+   "texte": "KN\nKamil Nowak",
+   "href": null
+  },
+  {
+   "texte": "LM\nLéa Martin",
+   "href": null
+  },
+  {
+   "texte": "LN\nLili Nidelle Diffo Eya´ane",
+   "href": null
+  },
+  {
+   "texte": "LB\nLukas Brandt",
+   "href": null
+  },
+  {
+   "texte": "LK\nLulzim Krasnici",
+   "href": null
+  },
+  {
+   "texte": "LK\nLutrin Keitchoum Nzouabet",
+   "href": null
+  },
+  {
+   "texte": "MS\nMaarouf Sali",
+   "href": null
+  },
+  {
+   "texte": "MA\nMarc Aurel Tatchim Kamgne",
+   "href": null
+  },
+  {
+   "texte": "MY\nMaslah Yusuf",
+   "href": null
+  },
+  {
+   "texte": "MK\nMedard Keitchoum Nyanda",
+   "href": null
+  },
+  {
+   "texte": "MY\nMehmet Yıldız",
+   "href": null
+  },
+  {
+   "texte": "MM\nMelih Müfettisoglu",
+   "href": null
+  },
+  {
+   "texte": "MA\nMesut Akbas",
+   "href": null
+  },
+  {
+   "texte": "MW\nMike Wilhelm",
+   "href": null
+  },
+  {
+   "texte": "ME\nMohamed El-Chafik",
+   "href": null
+  },
+  {
+   "texte": "MY\nMohamed Yusuf",
+   "href": null
+  },
+  {
+   "texte": "MA\nMohammad Aitmad Ahmad Khan",
+   "href": null
+  },
+  {
+   "texte": "MH\nMohammad Haqnwaz Khan",
+   "href": null
+  },
+  {
+   "texte": "MB\nMoses Berket",
+   "href": null
+  },
+  {
+   "texte": "MA\nMustafa Ahmed Zaki Al-Baroodi",
+   "href": null
+  },
+  {
+   "texte": "NM\nNasri Mohamed Obsiye",
+   "href": null
+  },
+  {
+   "texte": "NN\nNazarius Ndong Njuhu",
+   "href": null
+  },
+  {
+   "texte": "NM\nNick Marvin Müller",
+   "href": null
+  },
+  {
+   "texte": "NA\nNour Almahdi Mieri",
+   "href": null
+  },
+  {
+   "texte": "OG\nOliver Grant",
+   "href": null
+  },
+  {
+   "texte": "PY\nPatherson Yonkeu Tchuizou",
+   "href": null
+  },
+  {
+   "texte": "PS\nPatrick Simo Tamo",
+   "href": null
+  },
+  {
+   "texte": "PZ\nPiotr Zieliński",
+   "href": null
+  },
+  {
+   "texte": "RA\nReza Ansari",
+   "href": null
+  },
+  {
+   "texte": "RM\nRodrigue Marc Wandji Nkami",
+   "href": null
+  },
+  {
+   "texte": "RS\nRoman Sayeedi",
+   "href": null
+  },
+  {
+   "texte": "RW\nRomuald Wilfrid Nya",
+   "href": null
+  },
+  {
+   "texte": "RD\nRudolf Danton Sihombing",
+   "href": null
+  },
+  {
+   "texte": "SM\nSaad Mohammed",
+   "href": null
+  },
+  {
+   "texte": "SA\nSaid Al Shehab",
+   "href": null
+  },
+  {
+   "texte": "SM\nSaif Mohamed",
+   "href": null
+  },
+  {
+   "texte": "SH\nSalim Hamdaoui",
+   "href": null
+  },
+  {
+   "texte": "SC\nSarah Collins",
+   "href": null
+  },
+  {
+   "texte": "SA\nSaron afewerki",
+   "href": null
+  },
+  {
+   "texte": "SN\nSimon Ngosso Ntoumba",
+   "href": null
+  },
+  {
+   "texte": "SB\nSoufian Benali",
+   "href": null
+  },
+  {
+   "texte": "SH\nStefan Huber",
+   "href": null
+  },
+  {
+   "texte": "TK\nThierry Kaka Yaffo",
+   "href": null
+  },
+  {
+   "texte": "TR\nTobias Reim",
+   "href": null
+  },
+  {
+   "texte": "TF\nTobie Franck Manga Ndi",
+   "href": null
+  },
+  {
+   "texte": "TK\nTugce Krasnici",
+   "href": null
+  },
+  {
+   "texte": "UP\nU310 Person A",
+   "href": null
+  },
+  {
+   "texte": "UP\nU310 Person B",
+   "href": null
+  },
+  {
+   "texte": "UD\nUlrich Dumez Temgoua Koudjou",
+   "href": null
+  },
+  {
+   "texte": "UV\nUmut Vedat Avsar",
+   "href": null
+  },
+  {
+   "texte": "VN\nValery Ngankam",
+   "href": null
+  },
+  {
+   "texte": "YF\nYannick Fongang Ngomo",
+   "href": null
+  },
+  {
+   "texte": "YY\nYasar Yaman",
+   "href": null
+  },
+  {
+   "texte": "YB\nYasser Bervary",
+   "href": null
+  },
+  {
+   "texte": "YT\nYvan Teddy Noumsi Kamgne",
+   "href": null
+  },
+  {
+   "texte": "YF\nYves Fabrice Ngassom Tchokouassi",
+   "href": null
+  },
+  {
+   "texte": "YM\nYves Mendoza Nganwoua Nanwa",
+   "href": null
+  }
+ ],
+ "build": "index-C6paDQ0l.js",
+ "ecrans": [
+  {
+   "demande": "/lohnauto",
+   "navigation": {
+    "ok": true,
+    "grund": "écran /lohnauto"
+   },
+   "etat": {
+    "pfad": "/lohnauto",
+    "titre": "",
+    "texte": "🎓 Tutorial PLANUNG 237 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach 177 Datencenter Kraftstoff 11 Material 19 Material-QR 19 Leistungsnachweise 11 Notation & Stellungnahme STATISTIK › ▾ Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Wirtschaft PERSONAL & KOSTEN › ▾ Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen SMART › ▾ Lage Josan-Assistent Entscheidungen GESCHÄFTSFÜHRUNG › ▾ Zahlen-Cockpit Berichte KOORDINATION › ▾ Koordination Alle Aufgaben Ziele Überwachung STEUERUNG › ▾ Cockpit Monat & Statistik Kosten & Erlöse KOMMUNIKATION 31 › ▾ WhatsApp Bestätigungen 14 Durchführung Mitteilungen 2 Anträge 15 Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben UNTERKUNFT & FAHRTEN › ▾ Unterkunft Fahrgemeinschaft FUHRPARK › ▾ Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten VERWALTUNG 11 › ▾ Lohn Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten 11 PROJEKTMANAGEMENT › ▾ Projekte & Nachträge QUALITÄT › ▾ QM-Übersicht Abweichungen & Maßnahmen Audit-Mappe PROTOKOLL › ▾ Dokumentation Verlauf SYSTEM › ▾ System-Health TEAM › ▾ Mein Konto Showroom ☑ Nach Nutzung ordnen MITARBEITER-ANSICHT › AR Abdel Rahman Karche AA Abdulkader Alhoumadi AZ Abel Zéphyrin Moffo AC Achile Colins Feunou Fotsing AM Ahmed Mohamoud Abdullahi AP Alain Pierre Nguemnang AB Alex Bolzano Nguefack Alice Muster AK Alparslan Kolbasar AB Amer Bervary AR Amir Reza Hashemi AP Andrei Popescu AF Annie Flore Begue Kouam AT Antoine Tchatchueng Kamdem AZ Artem Zuentin AA Azem Alija AD Aziz Daoudi BA Bashar Alsaleh BV BE-Probe Verwaltung BK Behzad Khairi BM Benoit Muster BB Bertan Bogazkaya BB Besjan Berisha BT Brice Tchouami Yaho BŞ Bur",
+    "lignes": 0,
+    "refus": null
+   }
+  },
+  {
+   "demande": "/monat",
+   "navigation": {
+    "ok": true,
+    "grund": "écran /monat"
+   },
+   "etat": {
+    "pfad": "/monat",
+    "titre": "",
+    "texte": "🎓 Tutorial PLANUNG 237 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach 177 Datencenter Kraftstoff 11 Material 19 Material-QR 19 Leistungsnachweise 11 Notation & Stellungnahme STATISTIK › ▾ Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Wirtschaft PERSONAL & KOSTEN › ▾ Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen SMART › ▾ Lage Josan-Assistent Entscheidungen GESCHÄFTSFÜHRUNG › ▾ Zahlen-Cockpit Berichte KOORDINATION › ▾ Koordination Alle Aufgaben Ziele Überwachung STEUERUNG › ▾ Cockpit Monat & Statistik Kosten & Erlöse KOMMUNIKATION 31 › ▾ WhatsApp Bestätigungen 14 Durchführung Mitteilungen 2 Anträge 15 Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben UNTERKUNFT & FAHRTEN › ▾ Unterkunft Fahrgemeinschaft FUHRPARK › ▾ Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten VERWALTUNG 11 › ▾ Lohn Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten 11 PROJEKTMANAGEMENT › ▾ Projekte & Nachträge QUALITÄT › ▾ QM-Übersicht Abweichungen & Maßnahmen Audit-Mappe PROTOKOLL › ▾ Dokumentation Verlauf SYSTEM › ▾ System-Health TEAM › ▾ Mein Konto Showroom ☑ Nach Nutzung ordnen MITARBEITER-ANSICHT › AR Abdel Rahman Karche AA Abdulkader Alhoumadi AZ Abel Zéphyrin Moffo AC Achile Colins Feunou Fotsing AM Ahmed Mohamoud Abdullahi AP Alain Pierre Nguemnang AB Alex Bolzano Nguefack Alice Muster AK Alparslan Kolbasar AB Amer Bervary AR Amir Reza Hashemi AP Andrei Popescu AF Annie Flore Begue Kouam AT Antoine Tchatchueng Kamdem AZ Artem Zuentin AA Azem Alija AD Aziz Daoudi BA Bashar Alsaleh BV BE-Probe Verwaltung BK Behzad Khairi BM Benoit Muster BB Bertan Bogazkaya BB Besjan Berisha BT Brice Tchouami Yaho BŞ Bur",
+    "lignes": 0,
+    "refus": null
+   }
+  },
+  {
+   "demande": "/statistik",
+   "navigation": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'adresse /statistik n'a pas tenu (l'app est sur /monat) : « statistik — Diese Ansicht ist für dein Profil nicht freigegeben (Administrator) » — rien par-dessus l'écran"
+   },
+   "etat": {
+    "pfad": "/monat",
+    "titre": "",
+    "texte": "🎓 Tutorial PLANUNG 237 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach 177 Datencenter Kraftstoff 11 Material 19 Material-QR 19 Leistungsnachweise 11 Notation & Stellungnahme STATISTIK › ▾ Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Wirtschaft PERSONAL & KOSTEN › ▾ Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen SMART › ▾ Lage Josan-Assistent Entscheidungen GESCHÄFTSFÜHRUNG › ▾ Zahlen-Cockpit Berichte KOORDINATION › ▾ Koordination Alle Aufgaben Ziele Überwachung STEUERUNG › ▾ Cockpit Monat & Statistik Kosten & Erlöse KOMMUNIKATION 31 › ▾ WhatsApp Bestätigungen 14 Durchführung Mitteilungen 2 Anträge 15 Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben UNTERKUNFT & FAHRTEN › ▾ Unterkunft Fahrgemeinschaft FUHRPARK › ▾ Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten VERWALTUNG 11 › ▾ Lohn Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten 11 PROJEKTMANAGEMENT › ▾ Projekte & Nachträge QUALITÄT › ▾ QM-Übersicht Abweichungen & Maßnahmen Audit-Mappe PROTOKOLL › ▾ Dokumentation Verlauf SYSTEM › ▾ System-Health TEAM › ▾ Mein Konto Showroom ☑ Nach Nutzung ordnen MITARBEITER-ANSICHT › AR Abdel Rahman Karche AA Abdulkader Alhoumadi AZ Abel Zéphyrin Moffo AC Achile Colins Feunou Fotsing AM Ahmed Mohamoud Abdullahi AP Alain Pierre Nguemnang AB Alex Bolzano Nguefack Alice Muster AK Alparslan Kolbasar AB Amer Bervary AR Amir Reza Hashemi AP Andrei Popescu AF Annie Flore Begue Kouam AT Antoine Tchatchueng Kamdem AZ Artem Zuentin AA Azem Alija AD Aziz Daoudi BA Bashar Alsaleh BV BE-Probe Verwaltung BK Behzad Khairi BM Benoit Muster BB Bertan Bogazkaya BB Besjan Berisha BT Brice Tchouami Yaho BŞ Bur",
+    "lignes": 0,
+    "refus": null
+   }
+  },
+  {
+   "demande": "/rentabilitaet",
+   "navigation": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'adresse /rentabilitaet n'a pas tenu (l'app est sur /monat) : « statistik — Diese Ansicht ist für dein Profil nicht freigegeben (Administrator) · rentabilitaet — Diese Ansicht ist für dein Profil nicht freigegeben (Administrator) » — rien par-dessus l'écran"
+   },
+   "etat": {
+    "pfad": "/monat",
+    "titre": "",
+    "texte": "🎓 Tutorial PLANUNG 237 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach 177 Datencenter Kraftstoff 11 Material 19 Material-QR 19 Leistungsnachweise 11 Notation & Stellungnahme STATISTIK › ▾ Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Wirtschaft PERSONAL & KOSTEN › ▾ Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen SMART › ▾ Lage Josan-Assistent Entscheidungen GESCHÄFTSFÜHRUNG › ▾ Zahlen-Cockpit Berichte KOORDINATION › ▾ Koordination Alle Aufgaben Ziele Überwachung STEUERUNG › ▾ Cockpit Monat & Statistik Kosten & Erlöse KOMMUNIKATION 31 › ▾ WhatsApp Bestätigungen 14 Durchführung Mitteilungen 2 Anträge 15 Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben UNTERKUNFT & FAHRTEN › ▾ Unterkunft Fahrgemeinschaft FUHRPARK › ▾ Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten VERWALTUNG 11 › ▾ Lohn Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten 11 PROJEKTMANAGEMENT › ▾ Projekte & Nachträge QUALITÄT › ▾ QM-Übersicht Abweichungen & Maßnahmen Audit-Mappe PROTOKOLL › ▾ Dokumentation Verlauf SYSTEM › ▾ System-Health TEAM › ▾ Mein Konto Showroom ☑ Nach Nutzung ordnen MITARBEITER-ANSICHT › AR Abdel Rahman Karche AA Abdulkader Alhoumadi AZ Abel Zéphyrin Moffo AC Achile Colins Feunou Fotsing AM Ahmed Mohamoud Abdullahi AP Alain Pierre Nguemnang AB Alex Bolzano Nguefack Alice Muster AK Alparslan Kolbasar AB Amer Bervary AR Amir Reza Hashemi AP Andrei Popescu AF Annie Flore Begue Kouam AT Antoine Tchatchueng Kamdem AZ Artem Zuentin AA Azem Alija AD Aziz Daoudi BA Bashar Alsaleh BV BE-Probe Verwaltung BK Behzad Khairi BM Benoit Muster BB Bertan Bogazkaya BB Besjan Berisha BT Brice Tchouami Yaho BŞ Bur",
+    "lignes": 0,
+    "refus": null
+   }
+  },
+  {
+   "demande": "/material",
+   "navigation": {
+    "ok": true,
+    "grund": "écran /material"
+   },
+   "etat": {
+    "pfad": "/material/kw43-2026",
+    "titre": "",
+    "texte": "🎓 Tutorial PLANUNG 237 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach 177 Datencenter Kraftstoff 11 Material 19 Material-QR 19 Leistungsnachweise 11 Notation & Stellungnahme STATISTIK › ▾ Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Wirtschaft PERSONAL & KOSTEN › ▾ Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen SMART › ▾ Lage Josan-Assistent Entscheidungen GESCHÄFTSFÜHRUNG › ▾ Zahlen-Cockpit Berichte KOORDINATION › ▾ Koordination Alle Aufgaben Ziele Überwachung STEUERUNG › ▾ Cockpit Monat & Statistik Kosten & Erlöse KOMMUNIKATION 31 › ▾ WhatsApp Bestätigungen 14 Durchführung Mitteilungen 2 Anträge 15 Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben UNTERKUNFT & FAHRTEN › ▾ Unterkunft Fahrgemeinschaft FUHRPARK › ▾ Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten VERWALTUNG 11 › ▾ Lohn Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten 11 PROJEKTMANAGEMENT › ▾ Projekte & Nachträge QUALITÄT › ▾ QM-Übersicht Abweichungen & Maßnahmen Audit-Mappe PROTOKOLL › ▾ Dokumentation Verlauf SYSTEM › ▾ System-Health TEAM › ▾ Mein Konto Showroom ☑ Nach Nutzung ordnen MITARBEITER-ANSICHT › AR Abdel Rahman Karche AA Abdulkader Alhoumadi AZ Abel Zéphyrin Moffo AC Achile Colins Feunou Fotsing AM Ahmed Mohamoud Abdullahi AP Alain Pierre Nguemnang AB Alex Bolzano Nguefack Alice Muster AK Alparslan Kolbasar AB Amer Bervary AR Amir Reza Hashemi AP Andrei Popescu AF Annie Flore Begue Kouam AT Antoine Tchatchueng Kamdem AZ Artem Zuentin AA Azem Alija AD Aziz Daoudi BA Bashar Alsaleh BV BE-Probe Verwaltung BK Behzad Khairi BM Benoit Muster BB Bertan Bogazkaya BB Besjan Berisha BT Brice Tchouami Yaho BŞ Bur",
+    "lignes": 1,
+    "refus": null
+   }
+  },
+  {
+   "demande": "/kraftstoff",
+   "navigation": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'adresse /kraftstoff n'a pas tenu (l'app est sur /material/kw43-2026) : « kraftstoff — Diese Ansicht ist für dein Profil nicht freigegeben (Administrator) » — rien par-dessus l'écran"
+   },
+   "etat": {
+    "pfad": "/material/kw43-2026",
+    "titre": "",
+    "texte": "🎓 Tutorial PLANUNG 237 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach 177 Datencenter Kraftstoff 11 Material 19 Material-QR 19 Leistungsnachweise 11 Notation & Stellungnahme STATISTIK › ▾ Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Wirtschaft PERSONAL & KOSTEN › ▾ Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen SMART › ▾ Lage Josan-Assistent Entscheidungen GESCHÄFTSFÜHRUNG › ▾ Zahlen-Cockpit Berichte KOORDINATION › ▾ Koordination Alle Aufgaben Ziele Überwachung STEUERUNG › ▾ Cockpit Monat & Statistik Kosten & Erlöse KOMMUNIKATION 31 › ▾ WhatsApp Bestätigungen 14 Durchführung Mitteilungen 2 Anträge 15 Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben UNTERKUNFT & FAHRTEN › ▾ Unterkunft Fahrgemeinschaft FUHRPARK › ▾ Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten VERWALTUNG 11 › ▾ Lohn Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten 11 PROJEKTMANAGEMENT › ▾ Projekte & Nachträge QUALITÄT › ▾ QM-Übersicht Abweichungen & Maßnahmen Audit-Mappe PROTOKOLL › ▾ Dokumentation Verlauf SYSTEM › ▾ System-Health TEAM › ▾ Mein Konto Showroom ☑ Nach Nutzung ordnen MITARBEITER-ANSICHT › AR Abdel Rahman Karche AA Abdulkader Alhoumadi AZ Abel Zéphyrin Moffo AC Achile Colins Feunou Fotsing AM Ahmed Mohamoud Abdullahi AP Alain Pierre Nguemnang AB Alex Bolzano Nguefack Alice Muster AK Alparslan Kolbasar AB Amer Bervary AR Amir Reza Hashemi AP Andrei Popescu AF Annie Flore Begue Kouam AT Antoine Tchatchueng Kamdem AZ Artem Zuentin AA Azem Alija AD Aziz Daoudi BA Bashar Alsaleh BV BE-Probe Verwaltung BK Behzad Khairi BM Benoit Muster BB Bertan Bogazkaya BB Besjan Berisha BT Brice Tchouami Yaho BŞ Bur",
+    "lignes": 1,
+    "refus": null
+   }
+  },
+  {
+   "demande": "/fahrgemeinschaft",
+   "navigation": {
+    "ok": true,
+    "grund": "écran /fahrgemeinschaft"
+   },
+   "etat": {
+    "pfad": "/fahrgemeinschaft",
+    "titre": "",
+    "texte": "🎓 Tutorial PLANUNG 237 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach 177 Datencenter Kraftstoff 11 Material 19 Material-QR 19 Leistungsnachweise 11 Notation & Stellungnahme STATISTIK › ▾ Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Wirtschaft PERSONAL & KOSTEN › ▾ Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen SMART › ▾ Lage Josan-Assistent Entscheidungen GESCHÄFTSFÜHRUNG › ▾ Zahlen-Cockpit Berichte KOORDINATION › ▾ Koordination Alle Aufgaben Ziele Überwachung STEUERUNG › ▾ Cockpit Monat & Statistik Kosten & Erlöse KOMMUNIKATION 31 › ▾ WhatsApp Bestätigungen 14 Durchführung Mitteilungen 2 Anträge 15 Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben UNTERKUNFT & FAHRTEN › ▾ Unterkunft Fahrgemeinschaft FUHRPARK › ▾ Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten VERWALTUNG 11 › ▾ Lohn Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten 11 PROJEKTMANAGEMENT › ▾ Projekte & Nachträge QUALITÄT › ▾ QM-Übersicht Abweichungen & Maßnahmen Audit-Mappe PROTOKOLL › ▾ Dokumentation Verlauf SYSTEM › ▾ System-Health TEAM › ▾ Mein Konto Showroom ☑ Nach Nutzung ordnen MITARBEITER-ANSICHT › AR Abdel Rahman Karche AA Abdulkader Alhoumadi AZ Abel Zéphyrin Moffo AC Achile Colins Feunou Fotsing AM Ahmed Mohamoud Abdullahi AP Alain Pierre Nguemnang AB Alex Bolzano Nguefack Alice Muster AK Alparslan Kolbasar AB Amer Bervary AR Amir Reza Hashemi AP Andrei Popescu AF Annie Flore Begue Kouam AT Antoine Tchatchueng Kamdem AZ Artem Zuentin AA Azem Alija AD Aziz Daoudi BA Bashar Alsaleh BV BE-Probe Verwaltung BK Behzad Khairi BM Benoit Muster BB Bertan Bogazkaya BB Besjan Berisha BT Brice Tchouami Yaho BŞ Bur",
+    "lignes": 0,
+    "refus": null
+   }
+  },
+  {
+   "demande": "/unterkunft",
+   "navigation": {
+    "ok": true,
+    "grund": "écran /unterkunft"
+   },
+   "etat": {
+    "pfad": "/unterkunft",
+    "titre": "",
+    "texte": "🎓 Tutorial PLANUNG 237 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach 177 Datencenter Kraftstoff 11 Material 19 Material-QR 19 Leistungsnachweise 11 Notation & Stellungnahme STATISTIK › ▾ Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Wirtschaft PERSONAL & KOSTEN › ▾ Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen SMART › ▾ Lage Josan-Assistent Entscheidungen GESCHÄFTSFÜHRUNG › ▾ Zahlen-Cockpit Berichte KOORDINATION › ▾ Koordination Alle Aufgaben Ziele Überwachung STEUERUNG › ▾ Cockpit Monat & Statistik Kosten & Erlöse KOMMUNIKATION 31 › ▾ WhatsApp Bestätigungen 14 Durchführung Mitteilungen 2 Anträge 15 Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben UNTERKUNFT & FAHRTEN › ▾ Unterkunft Fahrgemeinschaft FUHRPARK › ▾ Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten VERWALTUNG 11 › ▾ Lohn Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten 11 PROJEKTMANAGEMENT › ▾ Projekte & Nachträge QUALITÄT › ▾ QM-Übersicht Abweichungen & Maßnahmen Audit-Mappe PROTOKOLL › ▾ Dokumentation Verlauf SYSTEM › ▾ System-Health TEAM › ▾ Mein Konto Showroom ☑ Nach Nutzung ordnen MITARBEITER-ANSICHT › AR Abdel Rahman Karche AA Abdulkader Alhoumadi AZ Abel Zéphyrin Moffo AC Achile Colins Feunou Fotsing AM Ahmed Mohamoud Abdullahi AP Alain Pierre Nguemnang AB Alex Bolzano Nguefack Alice Muster AK Alparslan Kolbasar AB Amer Bervary AR Amir Reza Hashemi AP Andrei Popescu AF Annie Flore Begue Kouam AT Antoine Tchatchueng Kamdem AZ Artem Zuentin AA Azem Alija AD Aziz Daoudi BA Bashar Alsaleh BV BE-Probe Verwaltung BK Behzad Khairi BM Benoit Muster BB Bertan Bogazkaya BB Besjan Berisha BT Brice Tchouami Yaho BŞ Bur",
+    "lignes": 0,
+    "refus": null
+   }
+  }
+ ],
+ "arrivee": {
+  "ok": true,
+  "grund": "maison posée"
+ }
+}
