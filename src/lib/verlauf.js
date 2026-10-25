@@ -520,10 +520,50 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
         return oa !== ob ? oa - ob : a2.key.localeCompare(b2.key);
       })) {
         if (genug <= 0) break;
-        if (!frischGelesen(z.key)) continue;     // pas relue : on n'y touche pas
-        const raus = z.wert.slice(0, Math.min(genug, z.wert.length));
+        // ============================================================
+        //  25.10.2026 · n°484-PAQUET — LA GARDE ÉTAIT TOUJOURS FERMÉE, ET LA
+        //  BOUCLE NE DRAINAIT JAMAIS RIEN.
+        //
+        //  MESURÉ (banc `sim5-n484-paquet-01-…`, témoin posé dans les quatre
+        //  branches) : dans le régime du staging, le corps de cette boucle
+        //  **ne s'exécutait jamais**. Cent actes faisaient cent écritures
+        //  d'archive là où le paquet de cinquante en promet deux.
+        //
+        //  POURQUOI. `liveScheiben()` lit PAR PRÉFIXE, et `sGetPraefix` ne
+        //  retient AUCUNE version — elle le dit en toutes lettres, c'est une
+        //  porte en lecture seule. Or `frischGelesen(k)` n'est rien d'autre
+        //  que « cette page a-t-elle une version pour k ». Une tranche lue
+        //  seulement par préfixe n'en a donc pas, et le `continue` la sautait.
+        //  Rien, dans ce chemin, ne faisait le `sGet` qui l'aurait rouverte :
+        //  l'état durait toute la session de page.
+        //
+        //  CE QUI CHANGE, ET CE QUI NE CHANGE PAS. La garde ne se lève PAS :
+        //  elle se MÉRITE. On relit la tranche par `sGet` — la seule porte qui
+        //  pose une version — et si cette lecture-là ne vient pas du serveur
+        //  (hors ligne, repli), on passe comme avant : « conserver passe avant
+        //  borner », et une tranche non relue n'est jamais réécrite.
+        //  Le coût est d'UNE lecture par tranche et par session de page, pas
+        //  par acte : la version posée tient ensuite.
+        //
+        //  C'est la VALEUR RELUE qu'on draine, pas celle du préfixe : l'écriture
+        //  qui suit (`liveKuerzen`) devient alors un vrai compare-and-swap
+        //  contre la version qu'on vient de lire.
+        //
+        //  AUCUNE POLITIQUE D'ÉVICTION NE CHANGE ICI : le plus vieux sort
+        //  d'abord, par paquets de cinquante, exactement comme l'en-tête du
+        //  n°484 le promet. Ce correctif fait faire au code ce que son propre
+        //  commentaire dit déjà qu'il fait.
+        // ============================================================
+        let wert = z.wert;
+        if (!frischGelesen(z.key)) {
+          const frisch = await sGet(z.key, null);
+          if (!frischGelesen(z.key)) continue;   // pas relue : on n'y touche pas
+          wert = Array.isArray(frisch) ? frisch : [];
+        }
+        if (!wert.length) continue;
+        const raus = wert.slice(0, Math.min(genug, wert.length));
         ueberlauf = [...ueberlauf, ...raus];
-        liveKuerzen.push({ key: z.key, rest: z.wert.slice(raus.length) });
+        liveKuerzen.push({ key: z.key, rest: wert.slice(raus.length) });
         genug -= raus.length;
         zuviel -= raus.length;
       }

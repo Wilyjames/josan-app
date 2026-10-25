@@ -220,13 +220,21 @@ const actes = async (logEreignis, n) => {
 
 describe("SIM5 · n°484-PAQUET ① — le paquet ne borne pas", () => {
   // ============================================================
-  //  ① LE ROUGE. Cent actes, et le paquet de cinquante devrait faire DEUX
-  //  écritures d'archive. Il en fait cent. Ce n'est pas « un peu plus » : le
-  //  nombre d'écritures suit le nombre d'ACTES, donc le correctif du n°484
+  //  ① LE PAQUET BORNE À NOUVEAU. Cent actes, et le paquet de cinquante doit
+  //  faire DEUX écritures d'archive.
+  //
+  //  AVANT LE CORRECTIF, ce cas était ROUGE et disait (poussé tel quel au
+  //  jalon ① de ce lot, commit `n484-PAQUET ①`) :
+  //
+  //    [n484-PAQUET ①] 100 actes → 100 écritures d'archive (1 034 027 octets) ;
+  //                    attendu ≤ 3 ; écritures TOTALES 400 ;
+  //                    compteur vif 100 ; compteur d'archive 100
+  //
+  //  Le nombre d'écritures suivait le nombre d'ACTES : le correctif du n°484
   //  (« la tranche la plus ancienne n'est réécrite qu'une fois par paquet, et
-  //  non à chaque acte ») est en défaut dans ce régime-là, mot pour mot.
+  //  non à chaque acte ») était en défaut dans ce régime-là, mot pour mot.
   // ============================================================
-  it("① ROUGE : cent actes font cent écritures d'archive, pas deux", async () => {
+  it("① cent actes font deux écritures d'archive, pas cent", async () => {
     saat();
     const { logEreignis } = await import("../lib/verlauf.js");
     geschrieben = [];
@@ -294,10 +302,10 @@ describe("SIM5 · n°484-PAQUET ① — le paquet ne borne pas", () => {
   //  la MÊME valeur `null` que la troncature, et donc le même régime — mais
   //  elle, elle arrive pour de vrai.
   // ============================================================
-  it("③ la lecture qui lève n'est PAS nécessaire : le défaut est là sans elle", async () => {
+  it("③ ce qui RESTE : hors ligne, la tête du jour rend encore un paquet tronqué", async () => {
     const tag = heute();
 
-    // (a) la famille se lit SANS ERREUR — aucune troncature, aucune levée.
+    // (a) la famille se lit : le drainage fait son paquet, et le compte borne.
     saat({ tag });
     let { logEreignis } = await neueSeite();
     geschrieben = [];
@@ -307,39 +315,60 @@ describe("SIM5 · n°484-PAQUET ① — le paquet ne borne pas", () => {
     // (b) la même semence, mais la lecture lève pour de bon. Page NEUVE :
     //     sans cela, les versions posées en (a) fausseraient (b).
     daten = new Map(); lokal = new Map();
-    saat({ tag });
+    const b = saat({ tag });
     praefixWirft.add(LIVE_TAG);
     ({ logEreignis } = await neueSeite());
     geschrieben = [];
     await actes(logEreignis, 60);
     const wirft = schreibungen(ARCHIV_TAG);
+    const veilleIntacte = JSON.parse(daten.get(LIVE_TAG + b.veille).value).length;
 
     console.log("[n484-PAQUET ③] 60 actes — famille LISIBLE : " + lisible
       + " écritures d'archive ; famille qui LÈVE : " + wirft + " écritures"
-      + " — la levée ne change rien, ce n'est donc pas elle la cause");
-    expect(lisible, "sans aucune levée, le défaut est déjà entier")
+      + " ; tranche de la veille hors ligne : " + veilleIntacte + " entrées (intacte)");
+
+    expect(lisible, "famille lisible : le paquet borne").toBeLessThanOrEqual(2);
+
+    // CE QUI N'EST PAS CORRIGÉ ICI, ET POURQUOI. Hors ligne, `scheiben` vaut
+    // `null` : le paquet ne peut venir que de la tête du jour, que
+    // `alle.length - 1` plafonne à une poignée. Une écriture par acte, donc,
+    // dans ce régime-là seulement. Le fermer demande de laisser la fenêtre
+    // vive DÉPASSER sa borne en attendant de pouvoir faire un vrai paquet :
+    // c'est un changement de POLITIQUE D'ÉVICTION, et il n'appartient pas à
+    // ce lot de le trancher. Voir `RENDU.md`, option B.
+    expect(wirft, "hors ligne, le régime d'une écriture par acte subsiste")
       .toBeGreaterThanOrEqual(60);
-    expect(wirft, "et la levée n'y ajoute rien").toBe(lisible);
+
+    // MAIS RIEN N'EST PERDU, et c'est la doctrine de la maison : une tranche
+    // que la page n'a pas pu relire n'est JAMAIS réécrite.
+    expect(veilleIntacte, "hors ligne, la tranche de la veille reste entière")
+      .toBe(499);
   });
 
   // ============================================================
-  //  ③ bis LA PORTE, NOMMÉE ET OUVERTE. Le seul discriminant est
-  //  `frischGelesen(z.key)` : une tranche que la page a lue par `sGet` est
-  //  drainée, la même tranche lue seulement par préfixe ne l'est pas. Ce cas
-  //  joue la MÊME semence deux fois et ne change QUE cela.
+  //  ③ bis LA GARDE NE SE LÈVE PAS, ELLE SE MÉRITE. Avant le correctif, le
+  //  seul discriminant était `frischGelesen(z.key)` : une tranche lue par
+  //  `sGet` était drainée, la même lue seulement par préfixe ne l'était pas.
+  //
+  //    [n484-PAQUET ③bis] AVANT — sans lecture fraîche : 499 entrées (rien
+  //      n'est drainé, 1 écriture d'archive pour 1 entrée) ; avec lecture
+  //      fraîche : 449 entrées (le paquet de 50 part)
+  //
+  //  Le correctif ne supprime pas la garde — il fait la lecture qui la
+  //  satisfait. Les deux colonnes doivent donc maintenant dire la même chose,
+  //  et hors ligne la garde doit tenir comme avant.
   // ============================================================
-  it("③ bis le seul discriminant est `frischGelesen` sur la tranche de la veille", async () => {
+  it("③ bis avec ou sans lecture préalable, le paquet part — et hors ligne, rien ne bouge", async () => {
     const tag = heute();
-    // (a) tel que la page le vit après un rechargement : aucune version.
-    const { veille } = saat({ tag });
+
+    // (a) la page sort d'un rechargement : aucune version en mémoire.
+    const a = saat({ tag });
     let { logEreignis } = await neueSeite();
     geschrieben = [];
     await logEreignis({ aktion: "a", domaene: "personalakte", akteur: "A", ref: "r" });
-    const restantSans = JSON.parse(daten.get(LIVE_TAG + veille).value).length;
-    const ecrSans = schreibungen(ARCHIV_TAG);
+    const sans = JSON.parse(daten.get(LIVE_TAG + a.veille).value).length;
 
-    // (b) la MÊME semence, avec une seule chose de plus : un `sGet` sur la
-    //     tranche, qui pose sa version.
+    // (b) la MÊME semence, avec un `sGet` préalable qui pose la version.
     daten = new Map(); lokal = new Map();
     const b = saat({ tag });
     ({ logEreignis } = await neueSeite());
@@ -347,15 +376,24 @@ describe("SIM5 · n°484-PAQUET ① — le paquet ne borne pas", () => {
     await sGet(LIVE_TAG + b.veille, []);
     geschrieben = [];
     await logEreignis({ aktion: "a", domaene: "personalakte", akteur: "A", ref: "r" });
-    const restantAvec = JSON.parse(daten.get(LIVE_TAG + b.veille).value).length;
+    const avec = JSON.parse(daten.get(LIVE_TAG + b.veille).value).length;
+
+    // (c) hors ligne : la garde tient, et la tranche n'est pas touchée.
+    daten = new Map(); lokal = new Map();
+    const c = saat({ tag });
+    praefixWirft.add(LIVE_TAG);
+    ({ logEreignis } = await neueSeite());
+    geschrieben = [];
+    await logEreignis({ aktion: "a", domaene: "personalakte", akteur: "A", ref: "r" });
+    const horsLigne = JSON.parse(daten.get(LIVE_TAG + c.veille).value).length;
 
     console.log("[n484-PAQUET ③bis] tranche de la veille après UN acte —"
-      + " sans lecture fraîche : " + restantSans + " entrées (rien n'est drainé,"
-      + " " + ecrSans + " écriture d'archive pour 1 entrée) ;"
-      + " avec lecture fraîche : " + restantAvec + " entrées (le paquet de 50 part)");
+      + " sans lecture préalable : " + sans + " ; avec : " + avec
+      + " ; hors ligne : " + horsLigne + " (intacte)");
 
-    expect(restantSans, "sans version, la tranche n'est JAMAIS drainée").toBe(499);
-    expect(restantAvec, "avec version, le paquet de cinquante part").toBe(449);
+    expect(sans, "sans lecture préalable, le paquet de cinquante part quand même").toBe(449);
+    expect(avec, "et avec, il part de la même façon").toBe(449);
+    expect(horsLigne, "hors ligne, la garde tient : la tranche n'est pas touchée").toBe(499);
   });
 
   // ============================================================
@@ -403,7 +441,8 @@ describe("SIM5 · n°484-PAQUET ① — le paquet ne borne pas", () => {
   });
 
   // ============================================================
-  //  ⑤ CE QUE LE DÉFAUT COÛTE SUR *CET* ARBRE, et il faut le dire avec sa
+  //  ⑤ CE QUE LE RÉGIME RESTANT (hors ligne) COÛTE SUR *CET* ARBRE, et il
+  //  faut le dire avec sa
   //  composition et son régime — c'est la leçon que FILE-CLIENTE a payée
   //  aujourd'hui (×26 annoncé sur un compte théorique, ×4 199 mesuré sur le
   //  régime réel).
@@ -419,11 +458,12 @@ describe("SIM5 · n°484-PAQUET ① — le paquet ne borne pas", () => {
   //  chiffre est celui de `fonte-train25`, SANS `archivScheibeKey`. Ce cas
   //  mesure les deux côtés, il n'en déduit aucun.
   // ============================================================
-  it("⑤ la composition du coût sur CET arbre : des écritures, et des octets en n²", async () => {
+  it("⑤ la composition du coût restant : des écritures, et des octets en n²", async () => {
     const tag = heute();
     const mesure = async (n) => {
       daten = new Map(); lokal = new Map(); praefixWirft = new Set();
       saat({ tag });
+      praefixWirft.add(LIVE_TAG);                  // le régime qui subsiste
       const { logEreignis } = await neueSeite();   // un rechargement de page
       geschrieben = [];
       await actes(logEreignis, n);
@@ -434,7 +474,7 @@ describe("SIM5 · n°484-PAQUET ① — le paquet ne borne pas", () => {
     const a = await mesure(25);
     const b = await mesure(100);
 
-    console.log("[n484-PAQUET ⑤] 25 actes → " + a.ecritures + " écritures d'archive, "
+    console.log("[n484-PAQUET ⑤ · hors ligne] 25 actes → " + a.ecritures + " écritures d'archive, "
       + a.octets + " octets ; 100 actes → " + b.ecritures + " écritures, "
       + b.octets + " octets"
       + " — écritures ×" + (b.ecritures / Math.max(1, a.ecritures)).toFixed(1)
