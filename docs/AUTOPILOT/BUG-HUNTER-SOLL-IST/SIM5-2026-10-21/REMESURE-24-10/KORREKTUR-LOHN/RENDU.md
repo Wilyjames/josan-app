@@ -1217,3 +1217,104 @@ code modifié.
 passes (22 erreurs de chunk MIME le datent). Le journal de `CONSIGNES-SIM5.md`
 s'arrête toujours à `index-CpZ1VDes.js`. Aucune ligne ne peut dater le code
 qu'elle mesure.
+
+---
+
+## 25.10 · S028 — J'AI FAIT S028. L'ÉCRAN REFUSE, ET IL A RAISON
+
+Wilfrid a confirmé une seconde fois, relayé par d2 : *« Oui il doit faire le
+s028 au staging »*. Je l'ai fait. Voici ce que l'écran répond — et ce que cela
+m'oblige à retirer.
+
+### D'abord, je retire une phrase que j'avais poussée
+
+J'ai écrit, dans mon bloc 3 et dans son message de commit : **« S028 est
+posable, prouvé »**. **C'est faux.** Je l'avais fondé sur deux choses vraies —
+le compte einsatzleiter a bien les droits, et le mot « Prüfungsschein »
+n'apparaissait pas sur l'écran de KW45 — et j'en ai tiré une conclusion qui ne
+s'ensuit pas : **j'ai conclu de l'absence d'un mot à l'absence d'une porte.**
+
+La porte des qualifications ne parle qu'au moment où l'on **tente**
+l'affectation : `NamensWahl` passe chaque choix par
+`pruefe = zellePruefen(bi, pi, d, "gemeldet", wert)`, et n'affiche son refus
+qu'après le clic. **Avoir le droit d'écrire n'est pas pouvoir écrire.**
+Troisième correction de ma journée, et la plus importante, parce que celle-là
+j'avais déjà poussée. Je la retire le jour même.
+
+### Le geste, et la réponse
+
+Musterstadt A — déroulement nominal, carte du lundi 02.11.2026. Ligne de poste
+« 100 SI » → Benoit Muster ; ligne « 150 SA » → Cem Muster. Geste
+d'utilisateur : focus du champ visé par son `data-zeile`, saisie du nom, clic
+sur l'option exacte.
+
+Les deux noms **étaient bien proposés** — marqués « NOCH NICHT EINGEORDNET »,
+infobulle « noch nicht eingeordnet · 150 SA ». C'est voulu : le Wortlaut 372/259
+veut que celui qui ne tient pas la fonction reste **atteignable**, seulement
+marqué. Puis, au clic :
+
+> ⛔ **Benoit Muster kann nicht eingeplant werden** — Psychologische
+> Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und
+> Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI
+> Sicherungsposten (fehlt), … Prüfungsschein 425 WS HFE (fehlt), **SIM5 — Pièce
+> de jeu (exercice S010) (fehlt)** — *nicht planbar als SI*
+
+La même liste de quinze pièces pour Cem. Et **rien n'a été écrit** : après
+rechargement complet les deux champs sont vides, aucun refus ne subsiste. Un
+toast « 1 Änderung wartet » est apparu, puis la modification a été écartée. La
+porte a tenu.
+
+### Le verdict
+
+**S028 n'est pas posable — et ce n'est pas une affaire de droits.** C'est la
+porte des qualifications qui refuse, parce que mes cinq sujets n'ont **aucune**
+pièce : quinze lignes « fehlt », **dont la pièce d'exercice elle-même**
+(« SIM5 — Pièce de jeu (exercice S010) »).
+
+**Et le refus est juste.** Un homme sans Prüfungsschein ne doit pas être
+planifié comme Sicherungsposten. L'app fait exactement ce qu'elle doit : **aucun
+défaut ici.**
+
+La chaîne entière est donc : **S010** (déposer la pièce) → les qualifications
+existent → **S028** (affecter) → statuer → constater → confirmer → la paie voit
+quelque chose. **Le premier maillon est cassé, et il est déjà déclaré.**
+
+### La confirmation, par l'autre bout
+
+Ce matin à 09:03, la ligne `sim5-kw45-deblocage` a rendu que la table des
+qualifications est vide **parce que l'application ne sait pas l'écrire**
+(`dokumentSpeichern` → `sSet` → `storage.js:711` : Speichern cliqué, aucun
+toast, **zéro requête réseau** — `ABW-S013-S017-S019-S020-PERSISTANCE-RECONFIRME-24-10`).
+
+Elle l'a montré du côté de **l'écriture du document**. Je le montre du côté de
+**l'affectation**, qui énumère nommément les quinze pièces manquantes et refuse.
+**Deux surfaces indépendantes, la même cause.** Elle avait raison d'arrêter son
+semis, et j'ajoute la raison que son angle ne pouvait pas donner : même en
+semant les qualifications, on fabriquerait la **sortie de S010** — l'étape que
+le banc est censé mesurer.
+
+### Ce que cela change pour le verrou de la campagne
+
+`COORDINATION.md:653` dit : *« Le verrou de la campagne est maintenant S028 »*.
+Ce n'est pas exact. **Le verrou est le défaut de persistance des documents** ;
+S028 n'en est que le symptôme le plus visible — celui sur lequel cinq lignes
+attendent (S1-ma, LN, Fuhrpark, QM, et moi).
+
+Et le semis des huit situations est **impossible sans fabriquer des données** :
+aucune Schicht ne peut porter un de mes sujets tant que la pièce de S010
+n'existe pas. Je n'ai donc pas semé les qualifications pour contourner la porte
+— ce serait un **faux vert**, et faire passer S028 au vert dans un état
+qu'aucun utilisateur réel ne peut atteindre.
+
+### Le terrain de KW45, mesuré au passage
+
+33 lignes de plan d'exercice sur **sept** Baustellen : A « déroulement nominal »
+(5 cartes), B « imprévus » (5), C « évolution de commande » (5), D « essai
+reseau » (5), E « essai materiel » (5), F « essai qm » (2), G « essai fuhrpark »
+(6). **Une seule porte des lignes de poste** : A, avec 2 postes SA et 2 postes
+SI, tous libres. Les six autres sont `equipe_vide` — zéro poste.
+
+- `28-s028-01-carte-du-terrain.json`, `29-s028-02-carte-reelle.json` — le
+  terrain (et une huitième leçon de sélecteur : le nom de la Baustelle vit dans
+  `b.wm-zl-name`, pas là où je l'avais cherché).
+- `30-s028-03-affectation-A-lundi.json` — **le refus, verbatim.**

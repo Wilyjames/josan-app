@@ -1,0 +1,160 @@
+{
+ "schema": "sim5-korrektur-lohn-s028-03-affectation-A-lundi-v1",
+ "ligne": "KORREKTUR-LOHN",
+ "konto_ouvert": "p-rolle-einsatzleiter",
+ "konto_habituel": "p-rolle-lohn",
+ "ordre": "Wilfrid, 25.10, confirmé une 2e fois via d2 : « Oui il doit faire le s028 au staging »",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "t0": "2026-10-25T09:03:11.834Z",
+ "assertion_jouee": "S028.P01 — « la bonne personne et la bonne fonction sont enregistrées sur chaque journée » (source page 11)",
+ "ecritures_assumees": "DEUX affectations sur la carte du lundi 02.11.2026 de Musterstadt A : Benoit Muster (M02) sur « 100 SI », Cem Muster (M03) sur « 150 SA ». Rien d'autre",
+ "le_geste": "celui d'un utilisateur : focus du champ de la ligne VISÉE par data-zeile, saisie du nom, lecture de la liste, clic sur l'option exacte. Aucun closest(), aucun « premier bouton trouvé »",
+ "gestes": [
+  {
+   "cible": {
+    "zeile": "0",
+    "fonction_attendue": "100 SI",
+    "sujet": "Benoit Muster",
+    "code": "M02"
+   },
+   "verification_de_la_ligne": {
+    "ok": true,
+    "fonction": "100 SI",
+    "tag": "Mon Nov 02 2026"
+   },
+   "focus": {
+    "ok": true,
+    "valeur_avant": ""
+   },
+   "liste": {
+    "ouverte": true,
+    "nb": 1,
+    "entrees": [
+     {
+      "texte": "Benoit Muster NOCH NICHT EINGEORDNET",
+      "fremd": true,
+      "art": "exakt",
+      "infobulle": "noch nicht eingeordnet · 100 SI"
+     }
+    ]
+   },
+   "clic_sur_l_option": {
+    "ok": true,
+    "option": "Benoit Muster NOCH NICHT EINGEORDNET"
+   },
+   "apres_le_geste": {
+    "valeur_du_champ": "Benoit Muster",
+    "refus": "⛔ Benoit Muster kann nicht eingeplant werden — Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 HELFER Helfer (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt), SIM5 — Pièce de jeu (exercice S010) (fehlt) — nicht planbar als SI",
+    "chips": [],
+    "toasts": [
+     "1 Änderung wartet",
+     "⛔ Benoit Muster kann nicht eingeplant werden — Psychologische Untersuchung (fehlt), Bahnarzt-Untersu"
+    ]
+   }
+  },
+  {
+   "cible": {
+    "zeile": "3",
+    "fonction_attendue": "150 SA",
+    "sujet": "Cem Muster",
+    "code": "M03"
+   },
+   "verification_de_la_ligne": {
+    "ok": true,
+    "fonction": "150 SA",
+    "tag": "Mon Nov 02 2026"
+   },
+   "focus": {
+    "ok": true,
+    "valeur_avant": ""
+   },
+   "liste": {
+    "ouverte": true,
+    "nb": 1,
+    "entrees": [
+     {
+      "texte": "Cem Muster NOCH NICHT EINGEORDNET",
+      "fremd": true,
+      "art": "exakt",
+      "infobulle": "noch nicht eingeordnet · 150 SA"
+     }
+    ]
+   },
+   "clic_sur_l_option": {
+    "ok": true,
+    "option": "Cem Muster NOCH NICHT EINGEORDNET"
+   },
+   "apres_le_geste": {
+    "valeur_du_champ": "Cem Muster",
+    "refus": "⛔ Cem Muster kann nicht eingeplant werden — Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 HELFER Helfer (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)",
+    "chips": [],
+    "toasts": [
+     "⛔ Benoit Muster kann nicht eingeplant werden — Psychologische Untersuchung (fehlt), Bahnarzt-Untersu",
+     "⛔ Cem Muster kann nicht eingeplant werden — Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchu"
+    ]
+   }
+  }
+ ],
+ "montage": {
+  "ok": true,
+  "baustelle": "Musterstadt A - déroulement nominal"
+ },
+ "avant": [
+  {
+   "zeile": "0",
+   "fonction": "100 SI",
+   "tag": "Mon Nov 02 2026",
+   "baustelle": "Musterstadt A - déroulement nominal",
+   "nom_gemeldet": "",
+   "refus_visible": null
+  },
+  {
+   "zeile": "3",
+   "fonction": "150 SA",
+   "tag": "Mon Nov 02 2026",
+   "baustelle": "Musterstadt A - déroulement nominal",
+   "nom_gemeldet": "",
+   "refus_visible": null
+  }
+ ],
+ "remontage": {
+  "ok": true,
+  "baustelle": "Musterstadt A - déroulement nominal"
+ },
+ "apres_rechargement": [
+  {
+   "zeile": "0",
+   "fonction": "100 SI",
+   "tag": "Mon Nov 02 2026",
+   "baustelle": "Musterstadt A - déroulement nominal",
+   "nom_gemeldet": "",
+   "refus_visible": null
+  },
+  {
+   "zeile": "3",
+   "fonction": "150 SA",
+   "tag": "Mon Nov 02 2026",
+   "baustelle": "Musterstadt A - déroulement nominal",
+   "nom_gemeldet": "",
+   "refus_visible": null
+  }
+ ],
+ "verdict": {
+  "attendu": [
+   "zeile 0 (100 SI) → Benoit Muster",
+   "zeile 3 (150 SA) → Cem Muster"
+  ],
+  "lu": [
+   "zeile 0 (100 SI) → «vide»",
+   "zeile 3 (150 SA) → «vide»"
+  ],
+  "tenu": false
+ },
+ "requetes_d_ecriture_observees": 54,
+ "journal_page": {
+  "console_erreurs": [],
+  "requetes_echouees": []
+ },
+ "abandons_garde_reseau": []
+}
