@@ -6760,6 +6760,596 @@
      "lignes": 0
     }
    ]
+  },
+  {
+   "vue": "stamm",
+   "pfad_demande": "/stamm",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-fahrgemeinschaft@josan-test.invalid",
+   "refus_lu": "Stammdaten — «personne masquée» ist für dein Profil nicht freigegeben (Fahrgemeinschaft)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /stamm sur /lage : l'adresse est refusée à ce profil (« Stammdaten — «personne masquée» ist für dein Profil nicht freigegeben (Fahrgemeinschaft) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 28,
+   "lectures_sensibles": [
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "diagnose",
+   "pfad_demande": "/diagnose",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-fahrgemeinschaft@josan-test.invalid",
+   "refus_lu": "System-Health — «personne masquée» ist für dein Profil nicht freigegeben (Fahrgemeinschaft)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /diagnose sur /lage : l'adresse est refusée à ce profil (« System-Health — «personne masquée» ist für dein Profil nicht freigegeben (Fahrgemeinschaft) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 31,
+   "lectures_sensibles": [
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "entscheidungen",
+   "pfad_demande": "/entscheidungen",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-fahrgemeinschaft@josan-test.invalid",
+   "refus_lu": "Entscheidungen — «personne masquée» ist für dein Profil nicht freigegeben (Fahrgemeinschaft)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /entscheidungen sur /lage : l'adresse est refusée à ce profil (« Entscheidungen — «personne masquée» ist für dein Profil nicht freigegeben (Fahrgemeinschaft) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 36,
+   "lectures_sensibles": [
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "kosten",
+   "pfad_demande": "/kosten",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-fahrgemeinschaft@josan-test.invalid",
+   "refus_lu": "Kosten — «personne masquée» ist für dein Profil nicht freigegeben (Fahrgemeinschaft)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /kosten sur /lage : l'adresse est refusée à ce profil (« Kosten — «personne masquée» ist für dein Profil nicht freigegeben (Fahrgemeinschaft) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 32,
+   "lectures_sensibles": [
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "rentab",
+   "pfad_demande": "/rentab",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-fahrgemeinschaft@josan-test.invalid",
+   "refus_lu": "Rentabilität je Baustelle — «personne masquée» ist für dein Profil nicht freigegeben (Fahrgemeinschaft)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /rentab sur /lage : l'adresse est refusée à ce profil (« Rentabilität je Baustelle — «personne masquée» ist für dein Profil nicht freigegeben (Fahrgemeinschaft) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 28,
+   "lectures_sensibles": [
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "finanzen",
+   "pfad_demande": "/finanzen",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-fahrgemeinschaft@josan-test.invalid",
+   "refus_lu": "Kosten & Erlöse — «personne masquée» ist für dein Profil nicht freigegeben (Fahrgemeinschaft)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /finanzen sur /lage : l'adresse est refusée à ce profil (« Kosten & Erlöse — «personne masquée» ist für dein Profil nicht freigegeben (Fahrgemeinschaft) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 36,
+   "lectures_sensibles": [
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "verlauf",
+   "pfad_demande": "/verlauf",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-fahrgemeinschaft@josan-test.invalid",
+   "refus_lu": "Verlauf (wer hat was getan) — «personne masquée» ist für dein Profil nicht freigegeben (Fahrgemeinschaft)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /verlauf sur /lage : l'adresse est refusée à ce profil (« Verlauf (wer hat was getan) — «personne masquée» ist für dein Profil nicht freigegeben (Fahrgemeinschaft) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 29,
+   "lectures_sensibles": [
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "speicher",
+   "pfad_demande": "/speicher",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-fahrgemeinschaft@josan-test.invalid",
+   "refus_lu": "Speicher — «personne masquée» ist für dein Profil nicht freigegeben (Fahrgemeinschaft)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /speicher sur /lage : l'adresse est refusée à ce profil (« Speicher — «personne masquée» ist für dein Profil nicht freigegeben (Fahrgemeinschaft) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 33,
+   "lectures_sensibles": [
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "statzuord",
+   "pfad_demande": "/statzuord",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-fahrgemeinschaft@josan-test.invalid",
+   "refus_lu": "Kosten-Zuordnung — «personne masquée» ist für dein Profil nicht freigegeben (Fahrgemeinschaft)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /statzuord sur /lage : l'adresse est refusée à ce profil (« Kosten-Zuordnung — «personne masquée» ist für dein Profil nicht freigegeben (Fahrgemeinschaft) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 30,
+   "lectures_sensibles": [
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "statkosten",
+   "pfad_demande": "/statkosten",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-fahrgemeinschaft@josan-test.invalid",
+   "refus_lu": "Kostenmodell — «personne masquée» ist für dein Profil nicht freigegeben (Fahrgemeinschaft)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /statkosten sur /lage : l'adresse est refusée à ce profil (« Kostenmodell — «personne masquée» ist für dein Profil nicht freigegeben (Fahrgemeinschaft) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 33,
+   "lectures_sensibles": [
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
   }
  ]
 }
