@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-10-24 18:09.
+Compile le 2026-10-25 08:20.
 
 ## Le compte
 
@@ -465,7 +465,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 298 | TOUT CE QUI N'A PAS ÉTÉ TOUCHÉ SE FAIT, EN PARALLÈLE, ET LE TRAVAIL | code+dossier | — | 1 | REPRISE-ET-FENETRES-2026-10-01 |
 | 299 | UN DEUXIÈME ORDINATEUR PARTAGE LE TRAVAIL, AVEC LE MÊME COMPTE, EN | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
 | 300 | LE PUSH VIT DANS LES DEUX MONDES, ET LES DEUX MONDES SONT | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
-| 301 | TOUTE QUESTION OUVERTE, DANS TOUTES LES FENÊTRES, SE TRANCHE SELON | code+dossier | — | 9 | REPRISE-ET-FENETRES-2026-10-01 |
+| 301 | TOUTE QUESTION OUVERTE, DANS TOUTES LES FENÊTRES, SE TRANCHE SELON | code+dossier | — | 10 | REPRISE-ET-FENETRES-2026-10-01 |
 | 302 | LE PLANCHER DE MÉMOIRE PASSE DE 500 À 200 MO. La clause 285 garde sa | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
 | 303 | LA FENÊTRE 1 COORDONNE TOUTES LES FENÊTRES, ET AUCUNE NE RESTE SANS | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
 | 304 | ON DÉPLOIE DÈS QU'ON PEUT, STAGING ET PRODUCTION, SANS ATTENDRE. La | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
@@ -475,7 +475,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 308 | CE QUI PARAÎT SOIXANTE ENDROITS EST UNE LIGNE, ET UN INSTRUMENT LA | code+dossier | — | 6 | REPRISE-ET-FENETRES-2026-10-01 |
 | 309 | LE QUALITÄTSMANAGER LIT LE LOHN, SANS L'ÉCRIRE, POUR POUVOIR | code+dossier | — | 3 | REPRISE-ET-FENETRES-2026-10-01 |
 | 310 | LA SEITEN-ABDECKUNG REND 100 %, LES ÉCRANS NÉS APRÈS L'ABBILDUNG | code+dossier | — | 20 | REPRISE-ET-FENETRES-2026-10-01 |
-| 311 | TOUT CE QUI EST NÉ DEPUIS LUNDI 28.09 EST REDESSINÉ, D'URGENCE, À | code+dossier | — | 46 | REPRISE-ET-FENETRES-2026-10-01 |
+| 311 | TOUT CE QUI EST NÉ DEPUIS LUNDI 28.09 EST REDESSINÉ, D'URGENCE, À | code+dossier | — | 47 | REPRISE-ET-FENETRES-2026-10-01 |
 | 312 | SEUL CELUI QUI A REÇU OU SIGNÉ LE DOCUMENT LE REND AU MANAGER. La | code+dossier | — | 3 | REPRISE-ET-FENETRES-2026-10-01 |
 | 313 | CE QUE L'ÉCRAN DIT D'UN CHAMP SUIT LA VORLAGE DU CHANTIER, ET UN | code+dossier | — | 4 | REPRISE-ET-FENETRES-2026-10-01 |
 | 314 | LES TROIS VORLAGEN SONT LA LOI DU LEISTUNGSNACHWEIS, ET LE SYSTÈME | code+dossier | — | 4 | REPRISE-ET-FENETRES-2026-10-01 |
@@ -538,7 +538,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 371 | LA MISE À JOUR DE L'APP SE FAIT SEULE, SANS QUE PERSONNE L'ACCEPTE. | code | — | 2 | — |
 | 372 | LES TROIS POINTS SE CORRIGENT : LE SECRET DU STAGING, LE POINT | code | — | 12 | — |
 | 373 | LE TUTORIAL S'ENRICHIT POUR TOUS LES PROFILS, EN PROFONDEUR, ET SE FAIT | code | — | 20 | — |
-| 374 | LE WOCHENPLAN SE RESTRUCTURE : UNE BAUSTELLE PAR LIGNE, ALIGNÉE SUR | code | FENSTER-Wochenplan (Konzeptarbeit, Umsetzung in eigenen Klauseln) | 35 | — |
+| 374 | LE WOCHENPLAN SE RESTRUCTURE : UNE BAUSTELLE PAR LIGNE, ALIGNÉE SUR | code | FENSTER-Wochenplan (Konzeptarbeit, Umsetzung in eigenen Klauseln) | 36 | — |
 | 375 | LES SIX RÉPONSES AU CONCEPT DU WOCHENPLAN EN LIGNES : TOUTES LES | code | FENSTER-Wochenplan (Konzeptarbeit, Umsetzung in eigenen Klauseln) | 6 | — |
 | 376 | LE NOM DE « ABGERECHNET ALS » FAIT TOUT : LA COULEUR DE LA | code | — | 14 | — |
 | 377 | LES KW 41 ET 42 (SEMAINES DU 05.10 ET DU 12.10.2026) SE PLANIFIENT | code | — | 10 | — |
@@ -665,7 +665,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 499 | LE FILM N EST DANS AUCUNE CHAÎNE : IL N ENTRE PAS DANS L APP, IL EST REMIS À WILFRID ICI EN TÉLÉCHARGEMENT, ET | Revier seul | FENSTER-Film (der Film ist in keiner Kette, er wird dem CEO zum Herunterladen uebergeben) | 0 | — |
 | 500 | LA SEITENABDECKUNG NE PEUT PAS ÊTRE À 100 %, PARCE QUE DES RECETTES ONT BESOIN DES SEMIS QUI SONT SUR LE STAGIN | code | FENSTER-Koordination (Los H3: die Seitenabdeckung kann nicht 100 % erreichen, die Rezepte mit Staging-Saaten werden benannt) | 3 | — |
 | 501 | LA CHAÎNE 9 PART TOUT DE SUITE, SANS ATTENDRE LES CAPTURES DU FILM. Reçu le 08.10.2026. Lancée à 11 h 00 sur la | Revier seul | FENSTER-Koordination (Kette 9 startet sofort, ohne die Aufnahmen des Films abzuwarten) | 0 | — |
-| 502 | AU TÉLÉPHONE, LES PANNEAUX DE LA DISPO DU WOCHENPLAN VONT EN HAUT, | code | Los w502-dispo-oben (am Telefon stehen die Dispo-Panels des Wochenplans oben, ueber dem Plan, dispoReihenfolge.js, Kette 10) | 5 | — |
+| 502 | AU TÉLÉPHONE, LES PANNEAUX DE LA DISPO DU WOCHENPLAN VONT EN HAUT, | code | Los w502-dispo-oben (am Telefon stehen die Dispo-Panels des Wochenplans oben, ueber dem Plan, dispoReihenfolge.js, Kette 10) | 7 | — |
 | 503 | LE FILM DU MITARBEITER REVIENT À LA COORDINATION, QUI LE FAIT FAIRE PAR FABLE 5.1 : LES CAPTURES SONT REFAITES, | Revier seul | FENSTER-Koordination (der Film kehrt zur Koordination zurueck, Aufnahmen ultra premium, Maximum je Thema, ausserhalb der App) | 0 | — |
 | 504 | LE FILM : LES CAPTURES EXISTANTES SERVENT, ON Y AJOUTE CE QU IL FAUT POUR QUE LA VIDÉO SOIT LA PLUS EXPLICATIVE | Revier seul | FENSTER-Koordination (der Film: vorhandene Aufnahmen ergaenzt, Thema 1 DE und TR dringend, dann Thema 2, dann alles) | 0 | — |
 | 505 | LE FILM NE SE FAIT PAS PAR UN AGENT FABLE 5.1 : IL SE FAIT ICI, DANS LA FENÊTRE DE COORDINATION, PAR ELLE-MÊME | Revier seul | FENSTER-Koordination (der Film im Koordinationsfenster selbst; durch 506 aufgehoben) | 0 | — |
