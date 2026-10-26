@@ -4,9 +4,9 @@
 //   ① le bilan range chaque ligne sans fiche dans SON cas (active hors
 //     registre = le chiffre du relevé, active au registre, inactive, supprimée)
 //     et chaque fiche (sans ligne, ligne différente, statut différent) ;
-//   ② les deux écarts de RÈGLE client ↔ SQL sont épinglés : un nom fait
-//     d'espaces (le client l'écarte, le SQL le prend), un id qui n'est pas une
-//     chaîne (le client le prend, le SQL refuse) ;
+//   ② les deux écarts de RÈGLE client ↔ SQL sont FERMÉS (20261026231000,
+//     décision S04) : un nom fait d'espaces n'est un nom pour personne, un id
+//     nombre est un id des deux côtés ;
 //   ③ `getragene_felder` d'un départ nomme `datum`, pas `austritt`, et
 //     `ficheAusZeile` d'une telle ligne ne rend donc pas `austritt` ;
 //   ④ sans `mitNamen`, aucun nom ne sort ;
@@ -57,16 +57,16 @@ describe("S04 · bilan par cas, sans correction", () => {
     expect(b.faelle.zeile_ohne_fiche_inaktiv_im_register[0]).toMatchObject({ source_key: "r2", austritt: "2026-02-28" });
   });
 
-  it("② les deux écarts de règle client ↔ SQL, épinglés", () => {
+  it("② les deux écarts de règle client ↔ SQL sont fermés (20261026231000)", () => {
     expect(nameZeilenfaehig("   ")).toBe(false);
-    expect(nameZeilenfaehig("   ", "sql")).toBe(true);           // `coalesce(sd_text(f,'name'),'') = ''` ne rogne pas
+    expect(nameZeilenfaehig("   ", "sql")).toBe(false);          // `btrim(coalesce(sd_text(f,'name'),'')) = ''`
     expect(() => maZeileBauen({ ref: "w1", name: "   " })).toThrow(/name fehlt/);
     expect(() => austrittZeileBauen("w1", { name: "   " })).toThrow(/name fehlt/);
     expect(idZeilenfaehig(7)).toBe(true);
-    expect(idZeilenfaehig(7, "sql")).toBe(false);                // `sd_text(f,'id')` : une chaîne seulement
+    expect(idZeilenfaehig(7, "sql")).toBe(true);                 // `sd_id(f)` : chaîne ou nombre
     const b = stammdatenParitaet({ sd, zeilen });
-    expect(b.faelle.regel_name_nur_leerzeichen).toEqual(["w1"]);
-    expect(b.faelle.regel_id_kein_text).toEqual(["7"]);
+    expect(b.faelle.regel_name_nur_leerzeichen).toEqual([]);
+    expect(b.faelle.regel_id_kein_text).toEqual([]);
   });
 
   it("③ un départ porte `datum` dans getragene_felder, pas `austritt` — des deux côtés, documenté", () => {

@@ -61,3 +61,21 @@ listes serveur) alors que l'écran (bloc) ne les montre plus.
    ne garder qu'un rapport de divergence. Ordre proposé : planung (0 écart mesuré) d'abord,
    puis lohn (1), puis verwaltung (après le point 1).
 4. Rejouer `scripts/audit-w2/kv-tabellen-messen.mjs` avant chaque bascule : 0 écart exigé.
+
+## Décision (coordination, mandat du Inhaber, 26.10.2026) et outil livré
+
+- **S04 règles** : le SQL suit le client (nom rogné, id nombre accepté) — migration
+  `20261026231000_s04_stammdaten_regel_wie_client.sql`.
+- **Points 1 et 2** : correction de données `supabase/nur-produktion/20261026_s0x_korrektur.mjs`
+  (pas une migration). Le KV fait foi pour `661bv01.start` et le taux
+  `4pu4jhf/eigener_zusatz/100` ; les lignes actives sans fiche passent à `aktiv = false`
+  (sauvegarde `s0x_sicherung._backup_mitarbeiter_ohne_fiche_20261026`, une ligne
+  `event_log` chacune, retour en arrière `--rollback`), sauf les lignes protégées (plan
+  de la semaine ou futur, paie du mois ou du précédent, LN ouvert, absence à venir,
+  mention dans les relevés KV de LN/paie/absences). Le bloc d'écriture recalcule
+  l'ensemble et s'arrête s'il n'est pas exactement les 14 ids mesurés.
+- **Trockenlauf Production (lecture seule, 26.10)** : 14 = l'ensemble mesuré ;
+  **10 à désactiver, 4 protégées** (mention dans les relevés KV) — rendues à part ;
+  `661bv01.start` KV ≠ table ; taux KV 1 / table 0. Staging : 0 ligne, le bloc
+  s'arrêterait (trockenlauf seulement). Exécution en Production : Deploy-Agent, pas
+  Prod de la Release 2, après « OK production » du Inhaber.

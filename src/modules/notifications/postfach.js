@@ -52,7 +52,8 @@ import { sGet, aufSchreiben } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { DISPO_ALLOW, DROLE_IC, DROLE_LABEL } from "../../lib/roles.js";
 import { istDispoZiel, wendeStatusAn, SIEHT_ALLE_DISPO } from "./logic.js";
-import { KV_NOTIF_V2_KEY, KV_STATUS_KEY } from "./repository.js";
+import { KV_NOTIF_V2_KEY, KV_STATUS_KEY, notificationsRepository } from "./repository.js";
+import { kvAus } from "../../data/backendFlag.js";
 
 /** Le Postfach GÉNÉRAL de l'app : l'union de toutes les boîtes. Ce n'est pas
  *  une adresse — aucun émetteur ne peut y écrire — c'est une vue. */
@@ -219,7 +220,8 @@ export function statusJeBesitzer(liste, statusRaw) {
  *  de son destinataire. Deux lectures, aucune écriture. */
 export async function postfachUnion() {
   const [v2, statusRaw] = await Promise.all([
-    sGet(KV_NOTIF_V2_KEY, []),
+    // Plan KV, étape 3 : la copie du magasin n'est plus tenue → la table.
+    kvAus("notifications") ? notificationsRepository.meldungenVomTyp() : sGet(KV_NOTIF_V2_KEY, []),
     sGet(KV_STATUS_KEY, {}),
   ]);
   return statusJeBesitzer(Array.isArray(v2) ? v2 : [], statusRaw);

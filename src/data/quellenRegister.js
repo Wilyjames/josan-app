@@ -57,7 +57,10 @@ export const READ_FROM_PRODUKTION_2026_10_26 = Object.freeze(Object.fromEntries(
 
 const KV_RT = "app_state_rt";                      // supabase.js, canal du KV
 const KV_VERSION = "app_state.version (CAS de sSet)";
-const BEDINGUNGEN = ["immer", "read_from=tables", "write_to=tables"];
+// `read_from=dual` : P15, le journal écrit KV ET table (modusFuer).
+// `kv_spiegel=an` : Plan KV, la copie SERVEUR (déclencheur sur app_state,
+// app_config.kv_spiegel.<domaine>) — coupée par défaut, voir KV_SPIEGEL.
+const BEDINGUNGEN = ["immer", "read_from=tables", "write_to=tables", "read_from=dual", "kv_spiegel=an"];
 
 /** Un domaine qui n'a que le KV : même source quel que soit l'interrupteur. */
 function nurKv(schluessel, wer, extra = {}) {
@@ -208,16 +211,22 @@ export const QUELLEN_REGISTER = Object.freeze({
           kopie: null, topic: [KV_RT, "user:<id>"] },
         tables: { autoritativ: "tabelle:notifications", version: "keine (Zeile je Empfänger)",
           schreiber: [{ wer: "tables.tabelleSenden", bedingung: "read_from=tables" }],
-          kopie: "kv:state:notifv2 (kv.sende)", topic: [KV_RT, "user:<id>"] },
-        code: [{ datei: "src/modules/notifications/repository.js", muster: "const srv = await tables\\.tabelleSenden\\(\\[n\\]\\);" }],
+          // Plan KV étape 3 : la copie tombe quand read_from["notifications:kv"] = "aus" (kvAus).
+          kopie: "kv:state:notifv2 (kv.sende) — entfällt bei kvAus(\"notifications\")", topic: [KV_RT, "user:<id>"] },
+        code: [{ datei: "src/modules/notifications/repository.js", muster: "const srv = await tables\\.tabelleSenden\\(\\[n\\]\\);" },
+          { datei: "src/modules/notifications/repository.js", muster: "if \\(kvAus\\(\"notifications\"\\)\\) \\{\\n        const m = ohneKvMeldung\\(n\\);" }],
       },
-      // Les sentinelles se relisent TOUJOURS au magasin (n°266).
+      // Les sentinelles se relisent au magasin (n°266) — sauf sous kvAus, où
+      // la copie n'est plus tenue : elles se relisent par rpc:glocke_meldungen.
       meldungenVomTyp: {
         kv: { autoritativ: "kv:state:notifv2", version: KV_VERSION,
           schreiber: [{ wer: "kv.sende", bedingung: "immer" }], kopie: null, topic: [KV_RT] },
         tables: { autoritativ: "kv:state:notifv2", version: KV_VERSION,
           schreiber: [{ wer: "kv.sende (Kopie)", bedingung: "immer" }], kopie: null, topic: [KV_RT] },
-        code: [{ datei: "src/modules/notifications/repository.js", muster: "backends\\[be === \"tables\" \\? \"kv\" : be\\]\\.meldungenVomTyp\\(typen\\)" }],
+        beiKvAus: { autoritativ: "rpc:glocke_meldungen", version: "keine (Zeile je Empfänger)",
+          schreiber: [{ wer: "tables.tabelleSenden", bedingung: "read_from=tables" }], kopie: null, topic: ["notifications (postgres_changes)"] },
+        code: [{ datei: "src/modules/notifications/repository.js", muster: "backends\\[be === \"tables\" \\? \"kv\" : be\\]\\.meldungenVomTyp\\(typen\\)" },
+          { datei: "src/modules/notifications/repository.js", muster: "if \\(be === \"tables\" && kvAus\\(\"notifications\"\\)\\) return tables\\.tabelleMeldungen\\(typen\\);" }],
       },
     },
     abgleichBeimLesen: null,
@@ -299,7 +308,47 @@ export const QUELLEN_REGISTER = Object.freeze({
   personal: nurKv(["state:personalakte"], "verwaltungRepository (Personalakte)"),
   sicherung: nurKv(["backup:*"], "lib/backup.js"),
   unterkunft: nurKv(["state:unterkunft", "state:unterkunft_zuordnungen"], "unterkunftRepository"),
-  verlauf: nurKv(["state:eventlog", "state:eventlog_archiv"], "lib/verlauf.js"),
+  // ----------------------------------------------------------------- verlauf
+  // P15 (20261026200700) : trois modes, par modusFuer("verlauf") — kv, dual, tables.
+  verlauf: {
+    schalter: { art: "modusFuer", datei: "src/lib/verlaufTabelle.js", muster: "return modusFuer\\(VERLAUF_DOMAENE\\);" },
+    operationen: {
+      eintragen: {
+        kv: { autoritativ: "kv:state:eventlog + kv:state:eventlog_archiv*", version: KV_VERSION,
+          schreiber: [{ wer: "logEreignisKv", bedingung: "immer" },
+            { wer: "logEreignis → tabelleAnhaengen (Kopie, best effort)", bedingung: "read_from=dual" }], kopie: null, topic: [KV_RT] },
+        tables: { autoritativ: "rpc:verlauf_anhaengen (event_log, quelle_key='verlauf')", version: "event_idempotenz (verlauf:<id>)",
+          schreiber: [{ wer: "logEreignis → tabelleAnhaengen", bedingung: "read_from=tables" }],
+          kopie: "kv:state:eventlog nur wenn die Tabelle ablehnt", topic: [KV_RT] },
+        code: [{ datei: "src/lib/verlauf.js", muster: "const zurTabelle = \\(ev\\) => tabelleAnhaengen\\(ev\\);" }],
+      },
+      lesen: {
+        kv: { autoritativ: "kv:state:eventlog + kv:state:eventlog_archiv*", version: KV_VERSION,
+          schreiber: [{ wer: "logEreignisKv", bedingung: "immer" }], kopie: null, topic: [KV_RT] },
+        tables: { autoritativ: "rpc:verlauf_seite ∪ kv (ancien format, lu encore)", version: "keine (append-only)",
+          schreiber: [{ wer: "logEreignis → tabelleAnhaengen", bedingung: "read_from=tables" }], kopie: null, topic: [KV_RT] },
+        code: [{ datei: "src/lib/verlaufTabelle.js", muster: "supabase\\.rpc\\(\"verlauf_seite\"" }],
+      },
+    },
+    abgleichBeimLesen: null,
+  },
+});
+
+/** Plan KV (20261026230000 ff.) — LES COPIES SERVEUR. Un déclencheur sur
+ *  app_state recopie la clé dans sa table, une ligne par entité, quand
+ *  app_config.kv_spiegel.<miroir> = "an" (coupé par défaut). Aucune lecture
+ *  de l'application ne s'y branche encore : la source reste le KV. Chaque
+ *  ligne cite la migration qui l'enregistre (banc s01-quellen-register). */
+export const KV_SPIEGEL = Object.freeze({
+  dokumente: { quelle: "kv:state:dokumente", tabelle: "ausgangsdokumente", migration: "20261026230100_kvs_dokumente.sql" },
+  praesenz: { quelle: "kv:plan:praesenz:<tag>", tabelle: "plan_praesenz", migration: "20261026230200_kvs_praesenz.sql" },
+  dispoprofile: { quelle: "kv:state:dispoprofiles", tabelle: "dispo_profile", migration: "20261026230300_kvs_dispoprofile.sql" },
+  dossiers: { quelle: "kv:state:dossiers", tabelle: "dossiers", migration: "20261026230500_kvs_dossiers.sql" },
+  kaskaden: { quelle: "kv:state:kaskade_journal", tabelle: "kaskaden", migration: "20261026230600_kvs_kaskaden.sql", readFrom: "kaskade" },
+  sentinelle: { quelle: "kv:state:sentinelle", tabelle: "sentinelle_konstate", migration: "20261026230700_kvs_sentinelle.sql" },
+  zeitbefunde: { quelle: "kv:state:zeitbefunde", tabelle: "zeitbefunde", migration: "20261026230800_kvs_zeitbefunde.sql" },
+  bestaetigungen: { quelle: "kv:state:conf2 + kv:state:conf", tabelle: "wochen_bestaetigungen + schicht_bestaetigungen",
+    migration: "20261026230900_kvs_bestaetigungen.sql" },
 });
 
 // Interrupteur de banc : il ne se pose QUE dans un test (jamais persisté,

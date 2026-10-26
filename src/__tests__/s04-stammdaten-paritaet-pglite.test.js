@@ -18,7 +18,7 @@ import process from "node:process";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { austrittZeileBauen } from "../data/repositories/stammdatenTabellen.js";
-import { stammdatenParitaet } from "../data/stammdatenParitaet.js";
+import { stammdatenParitaet, nameZeilenfaehig, idZeilenfaehig } from "../data/stammdatenParitaet.js";
 
 const ROOT = process.cwd();
 const MIG = path.join(ROOT, "supabase", "migrations");
@@ -103,7 +103,7 @@ const zeile = (ref) => eins("select * from public.mitarbeiter where source_key =
 describe("S04 · bloc et lignes, la règle du client contre celle du SQL", () => {
   beforeAll(async () => {
     await db.exec(`insert into auth.users (id, email) values ('${VERW}', 'verw-s04@test');
-      insert into public.profiles (id, email, role) values ('${VERW}', 'verw-s04@test', 'dispo');`);
+      insert into public.profiles (id, email, role, rolle) values ('${VERW}', 'verw-s04@test', 'dispo', 'verwaltung');`);   // A03 : les rôles se lisent dans profiles
   });
 
   it("① la fiche posée par le SQL se relit comme le bloc la porte (aucun écart au bilan)", async () => {
@@ -133,12 +133,20 @@ describe("S04 · bloc et lignes, la règle du client contre celle du SQL", () =>
     expect(z.weitere).toEqual(c.weitere);
   });
 
-  it("③ épinglé : un nom fait d'espaces passe au SQL, un id nombre y est refusé", async () => {
-    expect(await ablegen({ id: "s04-leer", name: "   " }), "le SQL ne rogne pas le nom").toBeTruthy();
-    expect((await zeile("s04-leer")).name).toBe("   ");
-    expect(await ablegen({ id: 4711, name: "Zahl" }), "sd_text(f,'id') : une chaîne seulement").toBeNull();
+  it("③ 20261026231000 : le SQL suit la règle du client — un nom d'espaces n'est pas un nom, un id nombre est un id", async () => {
+    expect(await ablegen({ id: "s04-leer", name: "   " }), "le nom rogné est vide : pas de ligne").toBeNull();
+    expect(await zeile("s04-leer")).toBeFalsy();
+    expect(nameZeilenfaehig("   ", "sql")).toBe(nameZeilenfaehig("   ", "client"));
+    expect(await ablegen({ id: 4711, name: "Zahl" }), "l'id nombre entre, écrit en texte").toBeTruthy();
+    expect((await zeile("4711")).name).toBe("Zahl");
+    expect(idZeilenfaehig(4711, "sql")).toBe(idZeilenfaehig(4711, "client"));
+    const r = await als("verwaltung", VERW, () =>
+      eins("select public.stammdaten_fiche_schreiben($1::jsonb) as r", [JSON.stringify([{ fiche: { id: 4712, name: "Zahl 2" }, version: null }])]));
+    expect(r.r.fichen[0].ref).toBe("4712");
+    // ce qui n'est ni chaîne ni nombre reste refusé, des deux côtés de la règle SQL
+    expect(await ablegen({ id: { x: 1 }, name: "Objet" })).toBeNull();
     const e = await fehler(als("verwaltung", VERW, () =>
-      eins("select public.stammdaten_fiche_schreiben($1::jsonb) as r", [JSON.stringify([{ fiche: { id: 4711, name: "Zahl" }, version: null }])])));
+      eins("select public.stammdaten_fiche_schreiben($1::jsonb) as r", [JSON.stringify([{ fiche: { id: true, name: "Bool" }, version: null }])])));
     expect(e).toMatch(/Fiche ohne id/);
   });
 });
