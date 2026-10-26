@@ -43,7 +43,7 @@ import { lnManagementListe } from "../../../modules/ln/management.js";
 const lies = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
 const VUE = lies("../../../modules/ln/components/LnManagementView.jsx");
 const POSTFACH_VUE = lies("../../../modules/ln/components/LnPostfach.jsx");
-const LNW = lies("../../../modules/ln/components/LnwTab.jsx");
+// LnwTab.jsx : le bloc S157-1 vit dans lib/lnwPlanEingaben.js (W2, lu au cas S157-1).
 const HOOKS = lies("../../../modules/ln/hooks.js");
 
 function korpus(src, deklaration) {
