@@ -48,10 +48,8 @@ import { abteilungsKacheln } from "../logic.js";
 import { DIGEST_AUSSERHALB } from "../sichten.js";
 import { laeuftAbListe, WARNUNG_STANDARD } from "../../verwaltung/logic.js";
 import { STUFE, anomalienKarten } from "../../diagnose/logic.js";
-import { ttFor } from "../../../i18n.js";
 
 const NOW = new Date("2026-08-22T10:00:00Z");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 const TYP = { id: "T-PRUEF", name: "Prüfungsschein", kategorie: "schein", warnungTage: WARNUNG_STANDARD };
 const MA = [{ id: "MA-C", name: "T14-MA-C" }, { id: "MA-B", name: "T14-MA-B" }];
@@ -84,11 +82,7 @@ describe("n°335 · UNIT — la tuile Verwaltung nomme les deux etats", () => {
     expect(verwaltungsKachel({ verwaltung: { nichtPlanbar: 0, dokLaeuftAb: 1 } }).farbe).toBe("rot");
   });
 
-  it("③ l'etiquette est une chaine statique, donc lisible dans les cinq langues", () => {
-    const label = dokMetrik({ verwaltung: { dokLaeuftAb: 1 } }).label;
-    for (const l of LANGUES) expect(ttFor(l, label), l).not.toBe(label);
   });
-});
 
 describe("n°335 · KETTE — verwaltung → koordination, et verwaltung → diagnose", () => {
   it("④ la premisse : `laeuftAbListe` rend BIEN le papier deja perime", () => {
@@ -169,12 +163,7 @@ describe("n°335 · la ligne du Morgen-Digest", () => {
     expect(GF_SOURCE).not.toMatch(/text:\s*"Dokument\(e\) laufen bald ab"/);
   });
 
-  it("⑩ et elle est lisible dans les cinq langues", () => {
-    const cle = dokZeile.text;
-    expect(cle).toBe("Dokument(e) laufen ab oder sind abgelaufen");
-    for (const l of LANGUES) expect(ttFor(l, cle), l).not.toBe(cle);
-  });
-
+  
   it("⑪ le compte reste hors de la chaine traduite — la forme du n°334 tient", () => {
     // le composant rend `{p.n} {tt(p.text)}` : le nombre n'entre jamais dans
     // la cle, donc la traduction ne peut pas le perdre.

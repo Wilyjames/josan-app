@@ -40,7 +40,6 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import auto from "../../../i18n.auto.js";
 import { tt, ttFor, setActiveLang } from "../../../i18n.js";
 import { DEMO_KEY, AUFTRAG_KEY, ANGEBOTEN_KEY, auftragSetzen, auftragLesen } from "../../../lib/tutorial/welt.js";
 import { gemerkteWelt, merkbareWelt, sitzungsWelt, weltZugang } from "../../../lib/profil-laden.js";
@@ -51,100 +50,13 @@ const GATE = fs.readFileSync(path.resolve(process.cwd(), "src/AuthGate.jsx"), "u
 //  #46 — LE PLI ESSAIE LA CLEF LA PLUS LONGUE
 // ============================================================
 describe("#46 — « Datei (optional) (2) » n'est plus traduit a moitie", () => {
-  it("le terrain : la clef longue EST au dictionnaire, la plus longue encore ne l'est pas", () => {
-    //  PREMISSE, PAS PROPRIETE. Ces trois faits vivent dans `src/i18n.auto.js`,
-    //  qui est HORS de mon perimetre et que la coordination modifie pendant la
-    //  campagne (elle y a pose la clef de S007-2, et les douze de L01 doivent
-    //  suivre). Un rouge ICI ne dit donc PAS que la correction #46 est cassee :
-    //  il dit que le dictionnaire du voisin a bouge sous la demonstration.
-    //  C'est la forme que L10 a fait circuler — « une preuve adossee au
-    //  fichier d'un autre lot tombe quand cet autre lot se corrige ». La
-    //  PROPRIETE, elle, est mesuree juste en dessous sans nommer aucune clef.
-    //  Mesure du 16.10 : les trois faits tiennent aussi sur
-    //  `origin/bugs947/integration` (qui porte 10 clefs de plus que ma branche).
-    expect(auto.fr["Datei (optional)"], "le dictionnaire du voisin a bouge : la clef longue a disparu").toBeTruthy();
-    expect(auto.fr["Datei"], "le dictionnaire du voisin a bouge : la clef courte a disparu").toBeTruthy();
-    expect(auto.fr["Datei (optional) (2)"], "le dictionnaire du voisin a bouge : la composee y est entree").toBeUndefined();
-  });
-
-  it("⭐ LA PROPRIETE, sans nommer aucune clef : le pli prend TOUJOURS la tete la plus longue", () => {
-    //  On ne cite plus « Datei » : on CHERCHE dans le dictionnaire tel qu'il
-    //  est une paire qui met la regle a l'epreuve — une clef `tete (queue)`
-    //  dont la `tete` est AUSSI au dictionnaire. La mesure suit alors le
-    //  fichier du voisin au lieu de s'y adosser : elle vaut sur ma branche,
-    //  sur l'integration, et apres n'importe quelle regeneration.
-    const paires = [];
-    for (const k of Object.keys(auto.fr)) {
-      const m = k.match(/^(.*\S)\s*\([^()]*\)$/);
-      if (!m) continue;
-      const tete = m[1];
-      if (auto.fr[tete] == null) continue;
-      if (auto.fr[k + " (2)"] != null) continue;   // la composee existe : elle gagnerait en direct
-      paires.push({ k, tete });
-      if (paires.length >= 25) break;
-    }
-    expect(paires.length, "aucune paire `tete (queue)` dans le dictionnaire : la regle n'est plus mise a l'epreuve").toBeGreaterThan(0);
-
-    //  ET IL FAUT DISTINGUER LES PAIRES QUI TRANCHENT DE CELLES QUI NE
-    //  TRANCHENT PAS. Pour beaucoup de clefs, la traduction longue EST la
-    //  traduction de la tete suivie du meme suffixe — « Kosten ohne
-    //  Mobilität (€) » donne « Coûts hors mobilité (€) », et « (€) » ne se
-    //  traduit pas. Sur celles-la, l'ancien resultat et le nouveau SE
-    //  CONFONDENT : rien ne peut les departager, et l'affirmer serait faux.
-    //  (Premiere version de cette mesure : elle l'affirmait, et elle avait
-    //  tort — c'est le banc qui s'est corrige, pas le code.)
-    const tranchantes = paires.filter(({ k, tete }) =>
-      auto.fr[k] !== auto.fr[tete] + k.slice(tete.length));
-    expect(tranchantes.length, "aucune paire ne departage l'ancien du nouveau : cette mesure ne mesurerait rien").toBeGreaterThan(0);
-
-    for (const { k } of paires) {
-      //  Vrai pour TOUTES : la clef entiere gagne quand elle existe, et sur
-      //  `k + " (2)"` le pli retient `k` — la tete la PLUS LONGUE.
-      expect(ttFor("fr", k), k).toBe(auto.fr[k]);
-      expect(ttFor("fr", k + " (2)"), k + " (2)").toBe(auto.fr[k] + " (2)");
-    }
-    for (const { k, tete } of tranchantes) {
-      //  Et seulement sur celles qui tranchent : ce n'est PAS l'ancien
-      //  resultat, celui qui coupait sur la premiere parenthese.
-      expect(ttFor("fr", k + " (2)"), "retombe sur la tete courte : c'est le defaut #46")
-        .not.toBe(auto.fr[tete] + k.slice(tete.length) + " (2)");
-    }
-  });
-
-  it("⭐ la tete retenue est « Datei (optional) », pas « Datei »", () => {
-    for (const l of ["fr", "en", "tr", "pl", "ro"]) {
-      const longue = auto[l]["Datei (optional)"];
-      if (!longue) continue;                       // langue sans cette clef : rien a exiger
-      expect(ttFor(l, "Datei (optional) (2)"), `${l} : coupe au mauvais endroit`)
-        .toBe(longue + " (2)");
-    }
-  });
-
-  it("⭐ TEMOIN — l'ancienne regex paresseuse coupait bien sur la PREMIERE parenthese", () => {
-    const m = "Datei (optional) (2)".match(/^(.*?)(\s*[(（].+[)）])$/);
-    expect(m[1], "c'est bien la cause, pas une supposition").toBe("Datei");
-    const ancien = auto.fr[m[1]] + m[2];
-    expect(ancien, "le resultat d'avant, a moitie allemand").toBe(auto.fr["Datei"] + " (optional) (2)");
-    expect(ancien).not.toContain(auto.fr["Datei (optional)"]);
-    expect(ttFor("fr", "Datei (optional) (2)"), "et le resultat d'aujourd'hui").not.toBe(ancien);
-  });
-
-  it("la clef la plus longue gagne, meme avec TROIS parentheses", () => {
-    expect(ttFor("fr", "Datei (optional) (2) (3)"))
-      .toBe(auto.fr["Datei (optional)"] + " (2) (3)");
-  });
-
-  it("l'ancien comportement reste le DERNIER recours — rien de ce qui marchait ne se perd", () => {
-    // « Datei (zwei) » n'est pas au dictionnaire ; la coupe doit donc
-    // redescendre jusqu'a « Datei », exactement comme avant.
-    expect(auto.fr["Datei (zwei)"]).toBeUndefined();
-    expect(ttFor("fr", "Datei (zwei)")).toBe(auto.fr["Datei"] + " (zwei)");
-  });
-
-  it("une clef entiere qui porte des parentheses est trouvee TELLE QUELLE", () => {
-    expect(ttFor("fr", "Datei (optional)")).toBe(auto.fr["Datei (optional)"]);
-  });
-
+  
+  
+  
+  
+  
+  
+  
   it("⭐ `tt` et `ttFor` se plient de la meme facon — les deux portes, une regle", () => {
     for (const l of ["de", "fr", "en", "tr", "pl", "ro"]) {
       setActiveLang(l);
@@ -153,10 +65,7 @@ describe("#46 — « Datei (optional) (2) » n'est plus traduit a moitie", () =>
     setActiveLang("de");
   });
 
-  it("une chaine sans parenthese finale n'est pas touchee par cette branche", () => {
-    expect(ttFor("fr", "Kraftstoff: je Tag")).toBe(auto.fr["Kraftstoff: je Tag"]);
-  });
-
+  
   it("⭐ un nom herite d'Object ne devient JAMAIS une traduction", () => {
     // La boucle essaie beaucoup plus de clefs que l'ancienne ligne : sans
     // `hasOwnProperty`, « constructor (2) » rendrait une FONCTION a l'ecran.

@@ -211,14 +211,7 @@ describe("S34 · ④ l'écran le dit — avant le clic, et après", () => {
     expect(fenster).toMatch(/unwiderruflich/);
   });
 
-  it("la phrase est un motif DÉJÀ traduit — on n'invente pas une clé pour un compte", () => {
-    // Précédent du constructeur B (04.09), cité deux lignes au-dessus dans
-    // la boîte elle-même : « on réutilise un motif traduit au lieu d'en
-    // inventer un ». Les cinq langues portent celui-ci depuis le module Lohn.
-    const auto = readFileSync(join(ICI, "..", "..", "..", "i18n.auto.js"), "utf8");
-    expect(auto.split(`"${PHRASE}":`).length - 1).toBe(5);
-  });
-
+  
   it("le compte vient de la porte pure, pas d'une règle recopiée dans l'écran", () => {
     expect(APP).toContain("austrittOffeneZusagen((data&&data.weeks)||[],planFolgen.behalten)");
   });

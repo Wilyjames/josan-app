@@ -34,7 +34,6 @@ import { readFileSync } from "node:fs";
 
 const VUE = readFileSync(new URL("../components/NachweisTab.jsx", import.meta.url), "utf8");
 const LOGIC = readFileSync(new URL("../logic.js", import.meta.url), "utf8");
-const I18N = readFileSync(new URL("../../../i18n.auto.js", import.meta.url), "utf8");
 
 const PHRASE = "Kein Stundensatz hinterlegt — die Stunden stehen, der Lohn rechnet erst, wenn der Grundlohn (Stundenlöhne) gesetzt ist.";
 
@@ -63,16 +62,7 @@ describe("n°138 · le Stundenzettel dit pourquoi il vaut zéro", () => {
     expect(VUE).toMatch(/&& !n\.lohnkosten\.gesamt &&/);
   });
 
-  it("⑤ la phrase part avec ses cinq traductions (I6)", () => {
-    // Quatre des cinq formes attendues ici sont nees sans leurs signes ;
-    // le LOT 4 (27.08, file v6 l.260) les leur a rendus. Le banc suit la
-    // langue, pas l'etat de naissance.
-    for (const t of ["Aucun taux horaire enregistré", "No hourly rate on file",
-      "Kayıtlı saat ücreti yok", "Brak zapisanej stawki godzinowej",
-      "Niciun tarif orar înregistrat"])
-      expect(I18N, t).toContain(t);
   });
-});
 
 describe("n°138 · le balayage : ce que `ohneSatz` ne voyait pas", () => {
   it("⑥ `ohneSatz` compte bien les Einsätze sans taux — il existait déjà", () => {

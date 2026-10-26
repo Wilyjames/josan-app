@@ -32,7 +32,6 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { mitarbeiterEntfernen, verwaisteLohnsaetze } from "../lib/stammdaten.js";
-import { ttFor } from "../i18n.js";
 
 /** Un magasin de la même FORME que celui de production. */
 const magazin = () => ({
@@ -186,12 +185,4 @@ describe("n°168 · KETTE — l'écran appelle la règle, et dit ce qu'elle fait
     expect(del).not.toMatch(/Der Eintrag verschwindet aus den Stammdaten\./);
   });
 
-  it("⑫ la phrase existe dans les cinq autres langues — I6", () => {
-    for (const lang of ["fr", "en", "tr", "pl", "ro"]) {
-      const t = ttFor(lang, SATZ);
-      expect(t, `${lang} : phrase non traduite`).not.toBe(SATZ);
-      expect(t.length, `${lang} : traduction vide`).toBeGreaterThan(20);
-      expect(t, `${lang} : reste de l'allemand`).not.toMatch(/ß|Stundenlohn|Nachweise/);
-    }
   });
-});

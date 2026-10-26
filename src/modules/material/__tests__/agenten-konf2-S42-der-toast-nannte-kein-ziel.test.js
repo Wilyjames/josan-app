@@ -47,7 +47,6 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import { materialRepository, MATERIAL_KEY } from "../repository.js";
 import { _resetDemo as resetNotifications } from "../../notifications/repository.js";
 import { artikelStand, transferQuelle } from "../logic.js";
-import auto from "../../../i18n.auto.js";
 
 const DISPO = readFileSync(
   new URL("../components/MaterialVerfolgung.jsx", import.meta.url), "utf8");
@@ -59,7 +58,6 @@ const A = "P-S41-BAHNHOF-NORD";
 const B = "P-S41-BRUECKE-SUED";
 const KOWALSKI = "Tomasz Kowalski";
 const YILMAZ = "Emre Yılmaz";
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 
 /** L'ancienne formule, verbatim, telle que le mesureur l'a lue le 05.09 à
  *  22h12 sur le build de 19h22. Elle doit RESTER dans le fichier — elle est
@@ -172,13 +170,7 @@ describe("S42-K2b SOURCE · le téléphone — la feuille disait où, le toast n
     expect(umgebung(TELEFON, 'tt("Es geht zurück ins Lager.")', 300)).toContain("wohinStrittig(b)");
   });
 
-  it("⑧ AUCUNE CLEF NEUVE : chaque clef composée avait déjà ses cinq langues", () => {
-    for (const cle of ["Ablehnen", "Teilannahme bestätigen", "Ausgabe in Prüfung",
-      "Quelle", "Transfer", "Nicht angekommen"])
-      for (const langue of SPRACHEN)
-        expect(auto[langue], `${langue} · ${cle}`).toHaveProperty(cle);
   });
-});
 
 // ============================================================
 //  KETTE — la phrase annonce, la porte écrit : LE MÊME NOM

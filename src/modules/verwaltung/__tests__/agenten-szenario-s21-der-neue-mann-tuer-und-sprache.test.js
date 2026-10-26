@@ -134,31 +134,6 @@ describe("S21 — le tiroir d'un homme reel ne s'ouvre plus tout seul", () => {
   });
 });
 
-describe("S21 — la langue de l'homme se regle la ou l'homme est cree", () => {
-  it("⑥ la table MITARBEITER des Stammdaten porte une colonne Sprache", () => {
-    // La cle est « Sprache / Language », deja portee par les six langues :
-    // une colonne neuve n'a pas le droit d'arriver en allemand seul.
-    expect(APP).toMatch(/<th>\{tt\("Sprache \/ Language"\)\}<\/th>/);
-    // 08.10.2026 · Wortlaut 459 : la liste native est devenue <JosanWahl>, meme verrou.
-    expect(APP).toMatch(/<td data-lbl=\{tt\("Sprache \/ Language"\)\}><(?:select|JosanWahl)/);
-  });
-
-  it("⑦ elle ecrit par `upd` — donc au Verlauf, comme le nom et le telephone", () => {
-    expect(APP).toMatch(/onChange=\{e=>upd\(m\.id,"sprache",e\.target\.value\)\}/);
-    // `upd` porte deja la trace `mitarbeiter_geaendert` (n°158) : aucune
-    // seconde ecriture de journal n'est ajoutee pour ce champ.
-    expect(APP).toMatch(/aktion:"mitarbeiter_geaendert"/);
-  });
-
-  it("⑧ les six langues de la maison, pas une liste ecrite a la main", () => {
-    const i = APP.indexOf('<td data-lbl={tt("Sprache / Language")}>');
-    expect(i).toBeGreaterThan(-1);
-    const cellule = APP.slice(i, APP.indexOf("</td>", i) + 5);
-    expect(cellule, "la liste vient de LANGS (i18n.js) — six langues, une seule source")
-      .toMatch(/\{LANGS\.map\(\(\[k\]\)=><option key=\{k\} value=\{k\}>/);
-    expect(APP, "LANGS est deja importee dans App.jsx").toMatch(/import \{[^}]*LANGS[^}]*\} from "\.\.\/i18n\.js"/);
-  });
-});
 
 describe("S21 — faux rouge : le bouton de creation existe", () => {
   it("⑨ « + Mitarbeiter » est rendu, sans garde de role", () => {

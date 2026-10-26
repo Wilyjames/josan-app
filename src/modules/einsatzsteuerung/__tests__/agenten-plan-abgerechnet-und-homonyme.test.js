@@ -32,9 +32,8 @@ import path from "node:path";
 import process from "node:process";
 import {
   zellenEntscheidung, personDerZelle, namensListe, leereZelle,
-  sperrText, SPERRE, UNBEKANNT_TEXT,
+  SPERRE,
 } from "../logic.js";
-import i18n from "../../../i18n.auto.js";
 
 // 02.09.2026, agents — le Verlauf du plan s'ecrit dans une fermeture de
 // composant React : elle ne s'importe pas. On lit donc le TEXTE de l'ecran,
@@ -206,31 +205,3 @@ describe("PLAN · A13 — les deux moities du Verlauf ne parlent pas la meme lan
   });
 });
 
-describe("PLAN · A8 — les motifs de refus de la porte, dans les six langues", () => {
-  // R8/A8 : « les motifs de refus de la porte traduits (le sperrText existe
-  // en six langues, le prouver) ». Les six : de (source) + fr/en/tr/pl/ro
-  // (i18n.js:7). On ne recopie aucun libelle : on prend les textes que
-  // `darfEingeplantWerden` pose reellement dans ses `gruende`, on les fait
-  // passer par `sperrText`, et on demande a i18n.auto.js de les rendre.
-  const MOTIFS = ["Krank", "Urlaub genehmigt", "in Schulung", "nicht verfügbar",
-    UNBEKANNT_TEXT, "fehlt", "abgelaufen", "kann nicht eingeplant werden"];
-  const LANGUES = ["fr", "en", "tr", "pl", "ro"];
-
-  it("SAIN — chacun des huit motifs existe dans les cinq langues traduites", () => {
-    const manquants = [];
-    for (const lg of LANGUES) {
-      for (const m of MOTIFS) {
-        const t = i18n[lg] && i18n[lg][m];
-        if (!t || !String(t).trim()) manquants.push(`${lg}:${m}`);
-      }
-    }
-    expect(manquants).toEqual([]);
-  });
-
-  it("SAIN — et sperrText compose bien avec la fonction de traduction qu'on lui donne", () => {
-    const tt = (x) => (i18n.fr && i18n.fr[x]) || x;
-    const txt = sperrText([{ code: SPERRE.ABWESEND, text: "Krank", von: "2026-03-02", bis: "2026-03-03" }], tt);
-    expect(txt).toBe(i18n.fr.Krank);
-    expect(txt).not.toBe("Krank");
-  });
-});

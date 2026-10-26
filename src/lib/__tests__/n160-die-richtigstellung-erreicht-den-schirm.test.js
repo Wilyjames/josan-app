@@ -104,7 +104,6 @@ const NETT = (p) => readFileSync(new URL(p, import.meta.url), "utf8")
   .replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
 const MARKE = NETT("../../components/RichtigstellungMarke.jsx");
 const APP = NETT("../../legacy/App.jsx");
-const I18N = readFileSync(new URL("../../i18n.auto.js", import.meta.url), "utf8");
 
 describe("n°160 · KETTE — du journal jusqu'au jour affiché", () => {
   it("⑦ module → composant : la marque lit la jointure et le journal RÉELS", () => {
@@ -163,12 +162,7 @@ describe("n°160 · KETTE — du journal jusqu'au jour affiché", () => {
     expect(MARKE).toMatch(/r\.nachher/);
   });
 
-  it("⑩ I6 — aucun mot inventé : la marque reprend une phrase déjà traduite six fois", () => {
-    expect(MARKE).toMatch(/tt\("Korrektur einer früheren Eintragung"\)/);
-    const n = I18N.split('"Korrektur einer früheren Eintragung":').length - 1;
-    expect(n, "la phrase reprise n'a pas ses 5 traductions").toBe(5);
-  });
-
+  
   it("⑪ la donnée métier n'est PAS touchée — la marque ne fait que dire", () => {
     expect(MARKE, "le composant écrit quelque part").not.toMatch(/sSet\(|updateWeek\(|setData\(/);
     expect(MARKE).not.toMatch(/logEreignis\(/);

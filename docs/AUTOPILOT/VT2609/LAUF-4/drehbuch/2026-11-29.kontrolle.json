@@ -21061,7 +21061,7 @@
     "anker": [
      "kasten.person-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10854 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10832 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
    },
    "nach": [
     "2026-11-29|master|rechte-entzug|bestaetigung|einsatzleiter#kontrolle"

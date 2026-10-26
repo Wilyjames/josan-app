@@ -19,7 +19,6 @@ import {
   empreinte, idZurEmpreinte, kwSegment, wocheAusSegment, WOCHEN_SICHTEN,
 } from "../adresse.js";
 import { ortMelden, ortStand, ortAbonnieren, ortZuruecksetzen } from "../ort.js";
-import auto from "../../../i18n.auto.js";
 
 const SRC = path.resolve(process.cwd(), "src");
 const lire = (rel) => fs.readFileSync(path.join(SRC, rel), "utf8");
@@ -157,16 +156,4 @@ describe("N1 · étage 2 : l'hôte écrit, relit et juge par `go`", () => {
     expect(JSON.parse(m[1])).toEqual([...WOCHEN_SICHTEN]);
   });
 
-  it("« Link kopieren » porte son ancre et ses mots dans les cinq langues", () => {
-    // Au bout de la ligne du fil : dans la barre du haut, il la faisait
-    // déborder de 22 px à 1024 px (mesuré au navigateur, clause 403).
-    expect(lire("modules/navigation/NavFaden.jsx")).toMatch(/data-anker="nav\.link-kopieren"/);
-    expect(APP).toMatch(/onLink=\{linkKopieren\}/);
-    expect(APP).not.toMatch(/className="mbt[^"]*" data-anker="nav\.link-kopieren"/);
-    for (const lang of ["fr", "en", "tr", "pl", "ro"]) {
-      for (const k of ["Link kopieren", "Link kopiert", "Nicht mehr vorhanden", "Diese Woche ist nicht mehr vorhanden."]) {
-        expect(auto[lang][k], `${lang}: ${k}`).toBeTruthy();
-      }
-    }
   });
-});

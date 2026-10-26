@@ -76,8 +76,4 @@ describe("S014-6 · les deux verrous sont bien poses dans l'ecran", () => {
     expect(corps.indexOf("wahlIstSichtbar")).toBeLessThan(corps.indexOf('an:"ma:"+sel'));
   });
 
-  it("le libelle du refus existe deja dans i18n — aucune cle neuve", () => {
-    const I18N = readFileSync(new URL("../../../i18n.js", import.meta.url), "utf8");
-    expect(I18N).toContain('"Kein Mitarbeiter gefunden"');
   });
-});

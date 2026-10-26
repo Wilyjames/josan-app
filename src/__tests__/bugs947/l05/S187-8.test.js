@@ -14,19 +14,16 @@
 //  reconciliation (ni jsdom, ni react-test-renderer). On prouve donc ce qui
 //  est prouvable ici — l'element porte une identite, et elle suit le dossier —
 //  et on rend les deux ecrans pour que le banc tombe si la page casse.
-import { describe, it, expect, beforeAll } from "vitest";
+import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import AUTO from "../../../i18n.auto.js";
-import { setActiveLang, uebersetzungenEinmischen } from "../../../i18n.js";
 import DossierSchirm from "../../../modules/smart/components/DossierSchirm.jsx";
 
 const QUELLE = path.resolve(process.cwd(), "src/modules/smart/components/DossierSchirm.jsx");
 
-beforeAll(() => { uebersetzungenEinmischen(AUTO); setActiveLang("de"); });
 
 /** Un dossier lu, assez complet pour que la page se rende. */
 const dossier = (id) => ({

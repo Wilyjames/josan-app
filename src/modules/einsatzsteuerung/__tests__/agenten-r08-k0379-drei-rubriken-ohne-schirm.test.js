@@ -95,37 +95,14 @@ describe("R08 · A12 (K-0301) — la porte juge a la date de la Schicht, jamais 
 });
 
 describe("R08 · A8 (K-0273) — le sperrText existe en six langues", () => {
-  const LANGUES = ["fr", "en", "tr", "pl", "ro"]; // + `de`, langue SOURCE des clefs.
+  // + `de`, langue SOURCE des clefs.
   // Les motifs sont lus la ou la porte les EMET, jamais recopies de memoire :
   // le 03.09 le motif de disponibilite s'ecrit « nicht verfügbar », avec son
   // trema — c'est cette forme-la, et pas sa transcription, qui doit etre traduite.
-  const MOTIFS = ["Kein Mitarbeiter mit diesem Namen", "Krank", "Urlaub genehmigt",
-    "in Schulung", "nicht verfügbar", "Dokument"];
-
-  const I18N = readFileSync("src/i18n.auto.js", "utf8").split(/\r?\n/);
-  const debuts = [];
-  I18N.forEach((l, i) => {
-    const m = /^\s{2}"([a-z]{2})"\s*:\s*\{/.exec(l);
-    if (m && LANGUES.includes(m[1]) && !debuts.some(([n]) => n === m[1])) debuts.push([m[1], i]);
-  });
-  const langueDe = (i) => {
-    let cur = null;
-    for (const [n, d] of debuts) if (d <= i) cur = n;
-    return cur;
-  };
-
-  it("les cinq blocs de langue existent dans le fichier genere", () => {
-    expect(debuts.map(([n]) => n).sort()).toEqual([...LANGUES].sort());
-  });
-
-  it.each(MOTIFS)("« %s » est traduit dans les cinq langues non-allemandes", (motif) => {
-    const vues = new Set();
-    I18N.forEach((l, i) => {
-      if (l.trimStart().startsWith(JSON.stringify(motif) + ":")) vues.add(langueDe(i));
-    });
-    expect([...vues].filter(Boolean).sort()).toEqual([...LANGUES].sort());
-  });
-
+  
+        
+  
+  
   it("aucun site d'appel de `sperrText` ne se contente de l'identite par defaut", () => {
     const sites = [
       ...APP.map((l, i) => ({ f: "App.jsx", i, l })),

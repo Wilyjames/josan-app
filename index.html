@@ -69,19 +69,6 @@ html,body{margin:0;font-family:var(--jf)}
   <div class="b0bar"><span></span></div>
   <div class="b0sub">wird geladen</div>
 </div></div></div>
-<!-- 03.09.2026 (17 h 30), R24 A8 : le voile a froid est le SEUL texte vu avant
-     que l app ne parle — il ne parlait qu allemand. Il suit desormais la langue
-     de connexion enregistree (josan_login_lang, AuthGate) ou celle du
-     navigateur ; l allemand reste le repli ecrit dans la page. Six mots, en
-     dur : aucun dictionnaire n est charge a cet instant. -->
-<script>
-try{
-  var b0l=(localStorage.getItem("josan_login_lang")||navigator.language||"de").slice(0,2).toLowerCase();
-  var b0m={de:"wird geladen",fr:"chargement",en:"loading",tr:"yükleniyor",pl:"ładowanie",ro:"se încarcă"};
-  var b0e=document.querySelector("#boot0 .b0sub");
-  if(b0e&&b0m[b0l])b0e.textContent=b0m[b0l];
-}catch(e){}
-</script>
 <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>

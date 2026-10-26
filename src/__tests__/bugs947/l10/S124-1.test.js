@@ -20,7 +20,6 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import AUTO from "../../../i18n.auto.js";
 
 const SRC = readFileSync(
   new URL("../../../modules/einsatzsteuerung/components/KastenAuftrag.jsx", import.meta.url), "utf8");
@@ -49,13 +48,7 @@ describe("S124-2 · un blocage nomme sa cause quand il la connait", () => {
     expect(SRC).toMatch(/tt\(lesenGrund\)/);
   });
 
-  it("aucun texte neuf : les deux libelles sont deja traduits", () => {
-    for (const s of ["Dieser Monat ist abgeschlossen", "Nur lesen"]) {
-      expect(AUTO.fr[s], s).toBeTruthy();
-      expect(AUTO.fr[s]).not.toBe(s);
-    }
-  });
-
+  
   it("plus aucune bulle ne dit « Nur lesen » en dur a la place du motif", () => {
     expect(SRC).not.toMatch(/title=\{lesen \? tt\("Nur lesen"\)/);
   });

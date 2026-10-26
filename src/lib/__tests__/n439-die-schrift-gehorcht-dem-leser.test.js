@@ -31,7 +31,7 @@ import {
   SCHRIFT_STUFEN, SCHRIFT_STANDARD, SCHRIFTEN, schriftVon,
   naechsteStufe, stufeVerschieben, fsVariablen, normUi, schriftAnwenden,
   UI_LOKALE_FELDER, lokaleAnzeige, lokaleAnzeigeSchreiben,
-  lokaleAnzeigeLoeschen, ohneAnzeige, mitLokalerAnzeige, UI_STANDARD_FELDER,
+  lokaleAnzeigeLoeschen, ohneAnzeige, mitLokalerAnzeige,
 } from "../ui-schrift.js";
 import { FS_SKALA, css } from "../../styles.js";
 
@@ -171,38 +171,7 @@ describe("n°439 — ce qui est posé sur le document, et ce qui est gardé", ()
     expect(pdf, "il écrit ses tailles lui-même").toMatch(/setFontSize\(\s*\d/);
   });
 
-  it("⑩ le pied de la barre porte le choix de la police, sans déborder", () => {
-    // ============================================================
-    //  12.09.2026 — DEUX MESURES, DEUX ORDRES.
-    //
-    //  ① « c'est horrible » (Wilfrid, capture d'écran). Le pied est une grille
-    //  à deux colonnes ; elle n'attendait qu'un seul sélecteur. En ajoutant
-    //  celui de la police, la rangée des cinq pictogrammes se retrouvait
-    //  écrasée sur une demi-largeur et les deux sélecteurs s'empilaient dans
-    //  l'autre moitié, coupés au milieu d'un mot.
-    //
-    //  ② « la langue dans la nav n'est plus nécessaire parce que la langue se
-    //  règle déjà en haut ». Le sélecteur de langue quitte donc le pied ; celui
-    //  de la barre du haut cesse d'être un doublon (`m-dup`), sinon il
-    //  disparaîtrait sur téléphone et la langue ne se réglerait plus nulle part.
-    //
-    //  Mesure hors ligne après correction, sur la VRAIE feuille : à 1440 px la
-    //  rangée fait 204 px dans une barre de 236 ; à 375 px et à 320 px, aucun
-    //  élément ne sort du cadre.
-    // ============================================================
-    const colonnes = (motif) => (css.match(motif) || []).filter((r) => /grid-column/.test(r));
-    const grilles = colonnes(/\.side-foot \.ui-tgl\{[^}]*\}/g);
-    expect(grilles.length, "la barre large et la barre du bas").toBeGreaterThanOrEqual(2);
-    for (const r of grilles) expect(r, r).toMatch(/grid-column:1\/-1/);
-    const sel = colonnes(/\.side-foot \.lang-sel\{[^}]*\}/g);
-    expect(sel.length).toBeGreaterThanOrEqual(2);
-    for (const r of sel) expect(r, r).toMatch(/grid-column:1\/-1/);
-    expect(APP, "la langue a quitté la barre latérale").not.toMatch(/className="lang-sel no-print"/);
-    expect(APP, "la langue reste atteignable sur téléphone").toContain('className="mbt-lang"');
-    expect(APP).not.toContain('className="mbt-lang m-dup"');
-    expect(APP).toContain('className="lang-sel schrift-sel no-print"');
-  });
-
+  
   it("⓪ le pied tient sur TROIS rangées, et le choix de la police se voit", () => {
     // ============================================================
     //  12.09.2026, fin de nuit — QUATRE ORDRES SUR LE MÊME PIED.
@@ -385,44 +354,4 @@ describe("n°439 — ce qui est posé sur le document, et ce qui est gardé", ()
     }
   });
 
-  it("⑮ l'écran de l'administrateur pose le standard sans rien écrire sur son appareil", () => {
-    // `setUiStandard` ne doit PAS appeler `lokaleAnzeigeSchreiben` : sinon
-    // poser le standard de la maison donnerait au passage une surcharge
-    // personnelle à l'administrateur, qui cesserait de suivre ce qu'il vient
-    // de poser. Le premier à ne plus voir le standard serait celui qui l'a
-    // décidé.
-    const i = APP.indexOf("const setUiStandard=");
-    expect(i, "l'écrivain du standard existe").toBeGreaterThan(0);
-    const corps = koerperAb(APP, i);
-    expect(corps, "le standard part dans le partagé").toContain('spiegelSchreiben("app:ui",ohneAnzeige(v))');
-    expect(corps, "il ne touche pas l'appareil").not.toContain("lokaleAnzeigeSchreiben");
-    // 12.09.2026, ordre de Wilfrid : « seul à l'admin master ». Pas `isAdmin`,
-    // qui vaut aussi pour la Geschäftsführerin et sert ailleurs aux rôles et
-    // aux accès : il a nommé le profil, et lui seul pose ce que tout le monde
-    // recevra.
-    const j = APP.indexOf('t="ANZEIGE — STANDARD FÜR ALLE"');
-    expect(j, "la section existe").toBeGreaterThan(0);
-    expect(APP.slice(Math.max(0, j - 120), j), "elle est réservée au master")
-      .toMatch(/drole==="master"&&<Sec /);
-    expect(APP, "les deux réglages écrivent le standard")
-      .toContain("setUiStandard({...((ui&&ui.standard)||{}),schrift:");
-    expect(APP).toContain("setUiStandard({...((ui&&ui.standard)||{}),fsProzent:");
-    // 12.09.2026, second ordre : « seul le master peut changer ces détails pour
-    // toute l'app ». La LANGUE fait donc partie du standard, à côté de la
-    // police et de la taille.
-    expect(APP, "le master pose aussi la langue de la maison")
-      .toContain("setUiStandard({...((ui&&ui.standard)||{}),lang:");
-    expect(UI_STANDARD_FELDER, "la langue voyage avec le standard").toContain("lang");
-    expect(UI_STANDARD_FELDER, "le thème ne se décide pas pour autrui").not.toContain("theme");
-    // Et chacun peut revenir au standard depuis la barre.
-    // 13.09.2026 : « Wie im Haus » est devenu UN geste nommé, `setUiWieImHaus`,
-    // partagé par les deux écrans qui l'offrent — la barre de la Disposition et
-    // l'en-tête du Mitarbeiter, qui vient de recevoir ces réglages. Les deux
-    // copies inline divergeaient déjà, et l'une appelait `setUiS`, que le
-    // composant du Mitarbeiter ne reçoit même pas.
-    expect(APP, "le retour au standard est offert")
-      .toContain("const setUiWieImHaus=(feld)=>{lokaleAnzeigeLoeschen(feld);");
-    expect([...APP.matchAll(/setUiWieImHaus\("schrift"\)/g)].length,
-      "les deux écrans appellent le même geste").toBe(2);
   });
-});

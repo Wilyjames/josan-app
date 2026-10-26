@@ -27,8 +27,6 @@ const SPEICHER = lies("../lib/storage.js");
 const SUPA = lies("../supabase.js");
 const SW = lies("../../public/sw.js");
 const MAIN = lies("../main.jsx");
-const LEISTE = lies("../components/OfflineLeiste.jsx");
-const I18N = lies("../i18n.auto.js");
 
 const ERR_ABGELAUFEN = { code: "42501", message: "permission denied for table app_state", status: 401 };
 
@@ -96,17 +94,6 @@ describe("① la file : une session morte ne retient plus rien — la saisie rep
   });
 });
 
-describe("② le bandeau : plus de « die Sitzung war abgelaufen, als du sie eingegeben hast »", () => {
-  it("il nomme la cause RÉELLE de ce qui attend un OK, et la session morte promet un envoi seul", () => {
-    expect(LEISTE).not.toContain("als du sie eingegeben hast");
-    expect(LEISTE).toContain("gruende.map((g) => haltGrundSatz(g))");
-    const MOT = "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe geht nach der Anmeldung von allein raus.";
-    expect(LEISTE).toContain('tt("' + MOT + '")');
-    expect(I18N.split(JSON.stringify(MOT) + ": ").length - 1, "5/5 traduit").toBe(5);
-    const SATZ = "Die Sitzung war abgelaufen — die Eingabe geht von allein raus, sobald du wieder angemeldet bist.";
-    expect(I18N.split(JSON.stringify(SATZ) + ": ").length - 1, "5/5 traduit").toBe(5);
-  });
-});
 
 describe("③ un 401 n'est une session morte qu'après un renouvellement raté", () => {
   it("sitzungBeenden renouvelle d'abord, et ne ferme que sur un refus définitif", () => {

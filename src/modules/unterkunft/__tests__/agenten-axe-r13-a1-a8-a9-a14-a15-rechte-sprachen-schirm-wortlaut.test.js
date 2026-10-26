@@ -41,10 +41,9 @@ import { darfSchreiben, schreibRollen, DISPO_ALLOW } from "../../../lib/roles.js
 import { gleicherName } from "../../../lib/format.js";                              // R22
 import { startpunktVon } from "../../fahrgemeinschaft/logic.js";                    // R14 (113)
 import { kostenAusUnterkunft } from "../../statistik/sammler.js";                   // R19
-import { ttFor } from "../../../i18n.js";                                           // A8
+// A8
 
 const AKTEUR = "P-R13-VERWALTUNG";
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 const leereDenSpeicher = () => { for (const k of Object.keys(MEM)) delete MEM[k]; };
 
 beforeEach(async () => {
@@ -138,28 +137,8 @@ describe("R13 · A1 — qui cree, qui loge, qui paie, qui supprime", () => {
 //  A8 — LES SIX LANGUES.
 // ------------------------------------------------------------
 describe("R13 · A8 — les six langues du lieu", () => {
-  it("① les mots de l'ecran des maisons se traduisent dans les CINQ autres langues", () => {
-    const worte = ["Unterkünfte", "Plätze", "belegt", "Monat", "je Kopf",
-      "einquartieren", "Löschen", "Verträge & Zahlungen", "Zahlung erfassen",
-      "Baustelle", "Anlegen", "Ändern", "Neue Unterkunft"];
-    const fehlend = [];
-    for (const w of worte)
-      for (const lang of SPRACHEN)
-        if (ttFor(lang, w) === w) fehlend.push(`${lang}:${w}`);
-    expect(fehlend, `sans traduction : ${fehlend.join(", ")}`).toEqual([]);
-  });
-
-  it("② la cloche 168 parle allemand a l'ecrit et se traduit a l'ecran", async () => {
-    const u = await haus("P-R13-A8-GLOCKE", 3);
-    await unterkunftRepository.belegen(u.id,
-      { name: "P-R13-Ohne-Konto", von: "2026-09-01", bis: "" }, AKTEUR);
-    const [c] = (await notificationsRepository.list({ art: "dispo", drole: "unterkunft" }))
-      .filter((n) => n.typ === "unterkunft_belegung_ohne_konto");
-    expect(c.titel).toBe("Belegung ohne Mitarbeiter-Konto");
-    for (const lang of SPRACHEN)
-      expect(ttFor(lang, c.titel), lang).not.toBe(c.titel);
-  });
-
+  
+  
   it("③ n328 — les portes NOMMENT leur cible et ne recitent JAMAIS un identifiant", async () => {
     const u = await haus("P-R13-A8-NAME", 3);
     const v = await unterkunftVertragRepository.anlegen({ unterkunftId: u.id,

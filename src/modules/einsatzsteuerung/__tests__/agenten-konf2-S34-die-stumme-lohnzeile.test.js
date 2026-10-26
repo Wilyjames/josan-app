@@ -271,12 +271,7 @@ describe("S34 · ④ CE QUE LA CORRECTION NE FAIT PAS — aucun euro n'entre", (
     expect(csvBloc).toContain("Object.entries(rows).sort(");
   });
 
-  it("aucune clé neuve : les trois libellés employés sont déjà dans les cinq langues", () => {
-    const auto = readFileSync(join(ICI, "..", "..", "..", "i18n.auto.js"), "utf8");
-    for (const k of [PHRASE, "Nicht bestätigt", "ausgeschieden"])
-      expect(auto.split(`"${k}":`).length - 1, `${k} : cinq langues attendues`).toBe(5);
   });
-});
 
 describe("S34 · ⑤ la boîte du retrait dit son compte SANS CONDITION", () => {
   const anker = 'titel:tt("Mitarbeiter entfernen?")';

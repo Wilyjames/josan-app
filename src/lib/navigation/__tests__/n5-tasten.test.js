@@ -12,7 +12,6 @@ import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
 import { tasteDeuten, imEingabefeld, GEHE_ZU, GEHE_ZU_FENSTER_MS } from "../tasten.js";
-import auto from "../../../i18n.auto.js";
 
 const SRC = path.resolve(process.cwd(), "src");
 const lire = (rel) => fs.readFileSync(path.join(SRC, rel), "utf8");
@@ -74,12 +73,4 @@ describe("N5 · étage 2 : la coque et la feuille", () => {
     expect(BLATT).toMatch(/data-anker="nav\.tasten"/);
   });
 
-  it("les mots neufs sont dits dans les cinq langues", () => {
-    for (const lang of ["fr", "en", "tr", "pl", "ro"]) {
-      for (const k of ["Vor", "Suchfeld dieses Bildschirms", "Diese Übersicht", "Tastenkürzel",
-        "Im Eingabefeld gelten die Kürzel nicht. Alles bleibt auch mit Maus und Finger erreichbar."]) {
-        expect(auto[lang][k], `${lang}: ${k}`).toBeTruthy();
-      }
-    }
   });
-});

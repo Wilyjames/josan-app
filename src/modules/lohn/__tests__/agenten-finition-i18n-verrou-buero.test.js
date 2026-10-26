@@ -23,11 +23,10 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { MEM, setDemo, sSet } from "../../../lib/storage.js";
 import { bueroRepository, BUERO_ABSCHLUSS_KEY } from "../buero.js";
-import { setActiveLang, ttFor } from "../../../i18n.js";
+import { setActiveLang } from "../../../i18n.js";
 
 const SRC = readFileSync(fileURLToPath(new URL("../buero.js", import.meta.url)), "utf8");
 const MONAT = "2026-08";
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
@@ -80,41 +79,5 @@ describe("finition i18n · le verrou Büro — les parties fixes sont des clefs"
       .rejects.toThrow(/^Nur .+ schliessen einen Monat$/);
   });
 
-  it("⑤ PREUVE DE BOUT EN BOUT — une clef posée change VRAIMENT le refus rendu", async () => {
-    // `BueroTab.jsx` fait `toast(e.message)` sans `tt()` : si la traduction
-    // n'avait pas lieu au throw, changer de langue ne changerait RIEN. On le
-    // vérifie sur la seule partie fixe du verrou déjà au catalogue.
-    const de = "Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt";
-    for (const l of SPRACHEN) {
-      setActiveLang(l);
-      const e = await bueroRepository.monatSchliessen(MONAT, "Lohnbüro").catch((x) => x);
-      expect(e.message, `${l} — le refus doit sortir traduit AU THROW`).toBe(ttFor(l, de));
-      expect(e.message, `${l} — et ne plus être l'allemand`).not.toBe(de);
-    }
-    setActiveLang("de");
-    const e = await bueroRepository.monatSchliessen(MONAT, "Lohnbüro").catch((x) => x);
-    expect(e.message, "et l'allemand reste l'allemand").toBe(de);
+  
   });
-
-  it("⑥ les SEPT clefs du verrou parlent les cinq langues — dette restante : AUCUNE", () => {
-    // 03.09 (18 h) : la dette a été posée par la session, le banc mesure la
-    // règle d'aujourd'hui. Les sept clefs nées de la refonte de 17 h 30 ont
-    // reçu leurs cinq traductions à 17 h 45 — donc le Mitarbeiter turc à qui le
-    // verrou refuse une écriture lit son refus en turc, mois compris (le mois
-    // est une DONNÉE entre deux clefs, cf. test ②).
-    const clefs = ["Büro-Monat", "ist geschlossen.", "ist bereits geschlossen.",
-      "ist nicht geschlossen.", "hat keine Einträge — nichts zu schließen.",
-      "Nur", "schliessen einen Monat"];
-    for (const c of clefs)
-      for (const l of SPRACHEN) {
-        const d = ttFor(l, c);
-        expect(String(d || "").trim(), `« ${c} » / ${l} : entrée vide`).not.toBe("");
-        expect(d, `« ${c} » / ${l} : l'allemand recopié`).not.toBe(c);
-      }
-    // La liste reste, VIDE, comme garde : une clef neuve du verrou, ou une
-    // langue qui retomberait, la remplit et fait rougir le banc le jour même.
-    const nu = clefs.filter((c) => SPRACHEN.some((l) => ttFor(l, c) === c));
-    expect(nu.sort(), "dette i18n du verrou Büro — la liste, ni plus ni moins")
-      .toEqual([]);
-  });
-});

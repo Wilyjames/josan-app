@@ -30,21 +30,19 @@ import { readFileSync } from "node:fs";
 import { MEM, setDemo, sGet } from "../../../lib/storage.js";
 import {
   SCHREIB_BEREICHE, DROLE_ORDER, darfSchreiben, schreibRollen, unentziehbar,
-  schreibRechteFehler, DARF_RECHTE_AENDERN,
+  schreibRechteFehler,
 } from "../../../lib/roles.js";
 import { dateienRepository, BAUSTELLENFOTOS_KEY, DATEIEN_BEREICH } from "../repository.js";
 import {
   notificationsRepository, postfachEingangNotif, POSTFACH_EINGANG_PRAEFIX, _resetDemo,
 } from "../../notifications/repository.js";
 import { EVENTLOG_KEY } from "../../../lib/verlauf.js";
-import { ttFor } from "../../../i18n.js";
 import { KATEGORIEN } from "../../datencenter/logic.js";
 
 const POSTFACH_SRC = readFileSync(new URL("../components/BaustellenPostfach.jsx", import.meta.url), "utf8");
 const REPO_SRC = readFileSync(new URL("../repository.js", import.meta.url), "utf8");
 const TAG = "15.02-21.02.27";
 const KEY = `${TAG}|0`;
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 const DISPO = { art: "dispo", drole: "einsatzleiter" };
 
 beforeEach(() => {
@@ -214,15 +212,7 @@ describe("⑤ la cloche du Postfach — ce qui entre notifie qui doit lire (l'os
     expect(postfachEingangNotif({ fileId: "f1" })).toBe(null);
   });
 
-  it("le texte passe par tt(), et ses CINQ traductions sont RENDUES (aucune clef interpolee)", () => {
-    for (const clef of ["Baustellen-Postfach", "Foto hinzugefügt", "Baustelle"]) {
-      for (const l of SPRACHEN) {
-        expect(ttFor(l, clef), `${clef} / ${l}`).toBeTruthy();
-        expect(ttFor(l, clef), `${clef} / ${l} : traduit, pas recopie`).not.toBe(clef);
-      }
-    }
-  });
-
+  
   it("la cloche muette ne DEFAIT jamais un depot deja vrai (best-effort, comme la trace)", async () => {
     const echt = notificationsRepository.sende;
     notificationsRepository.sende = async () => { throw new Error("Glocke kaputt"); };

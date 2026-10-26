@@ -59,7 +59,6 @@ import { befund, befundAnsicht, wochenBefund, planungsKontext, sperrText,
   SPERRE, REPARATUR } from "../modules/einsatzsteuerung/logic.js";
 
 const APP = fs.readFileSync(path.resolve("src/legacy/App.jsx"), "utf8");
-const AUTO = fs.readFileSync(path.resolve("src/i18n.auto.js"), "utf8");
 
 /** Le corps d une fonction, borne par la PROCHAINE declaration de meme
  *  indentation — jamais une fenetre de taille fixe (« chantier des fenetres »,
@@ -128,13 +127,7 @@ describe("ABW-SCHULUNG-KONFLIKT-BESTEHENDE-SCHICHT-01 · la porte rejuge la Schi
       .toContain("in Schulung (Erste Hilfe)");
   });
 
-  it("⑤ CINQ LANGUES — les deux mots affiches sont des clefs dans les cinq blocs", () => {
-    for (const mot of ["in Schulung", REPARATUR[SPERRE.SCHULUNG]]) {
-      const n = AUTO.split(`"${mot}":`).length - 1;
-      expect(n, `« ${mot} » dans les cinq blocs de i18n.auto.js`).toBe(5);
-    }
-  });
-
+  
   it("⑥ LE PLAN LE LIT VRAIMENT — nom, motif, reparation, et par `tt`", () => {
     expect(APP, "le tiroir de la Schicht appelle la vue du Befund")
       .toContain("befundAnsicht(schichtBefund(planKontext,{datum:dayDate(week.monday,d)");

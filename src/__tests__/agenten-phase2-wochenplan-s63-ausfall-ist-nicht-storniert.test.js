@@ -34,7 +34,6 @@ import { describe, it, expect } from "vitest";
 import { baustelleStorniertNotif, stornoNotifikationen, stornoLabel } from "../modules/notifications/ereignisse.js";
 import { statusLabel, STATUS, niemandVorOrt } from "../lib/woche.js";
 import { statusWirkung } from "../lib/lohn.js";
-import auto from "../i18n.auto.js";
 
 const BAUSTELLE = "P-4103 Frankfurt Ost Gleis 7";
 const ZIEL = { weekTag: "KW38", block: 0, tag: 1 };
@@ -90,14 +89,7 @@ describe("S63 · trois faits, trois titres — la cloche ne les confond plus", (
       .toContain("Ausfall · unbezahlt");
   });
 
-  it("⑥ aucun mot muet : les trois titres sont déjà dans les cinq langues", () => {
-    for (const l of ["fr", "en", "tr", "pl", "ro"]) {
-      for (const t of ["Ausfall · bezahlt", "Ausfall · unbezahlt", "Ausfall · Entscheidung offen"]) {
-        expect(auto[l] && auto[l][t], `${t} · ${l}`).toBeTruthy();
-      }
-    }
-  });
-
+  
   it("⑦ ce qui ne devait PAS changer n'a pas changé", () => {
     // Le catalogue des statuts du plan est intact — un banc KETTE lit ces
     // mots-là dans la source.

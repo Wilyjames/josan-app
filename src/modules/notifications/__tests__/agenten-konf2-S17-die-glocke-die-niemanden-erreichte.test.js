@@ -67,9 +67,8 @@ import { maByName } from "../../../lib/lohn.js";
 import { stornoNotifikationen, baustelleStorniertNotif, textAusTeilen }
   from "../ereignisse.js";
 import { wirdGeliefert } from "../logic.js";
-import { tt, ttFor, setActiveLang } from "../../../i18n.js";
+import { setActiveLang } from "../../../i18n.js";
 
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 afterAll(() => setActiveLang("de"));
 
 const APP = readFileSync("src/legacy/App.jsx", "utf8");
@@ -148,37 +147,8 @@ describe("KONF2 · S17 · PORTE — du Kasten jusqu'à la boîte du témoin", ()
     // confondait. L'écran les sépare désormais (cas ⑥).
   });
 
-  it("④ repariert[0] — LES DEUX BASCULES DU MÊME JOUR, DEUX TITRES DIFFÉRENTS", () => {
-    // Le geste EXACT du mesureur : même Kasten, même jour, même homme,
-    // « Ausfallschicht bezahlt » puis « Storniert ».
-    const [a] = porte(woche(ZEUGE, ""), "Ausfallschicht bezahlt").meldungen;
-    const [s] = porte(woche(ZEUGE, "Ausfallschicht bezahlt"), "Storniert").meldungen;
-    expect(a.titel).toBe("Ausfall · bezahlt");
-    expect(s.titel).toBe("Baustelle storniert");
-    expect(a.titel, "signature d'échec : un seul titre pour les deux").not.toBe(s.titel);
-    for (const lang of SPRACHEN) {
-      expect(ttFor(lang, a.titel), `${lang} · titre muet`).not.toBe(a.titel);
-      expect(ttFor(lang, s.titel), `${lang} · titre muet`).not.toBe(s.titel);
-    }
+  
   });
-
-  it("⑤ repariert[1] — le texte est fait de morceaux traduits chez le LECTEUR", () => {
-    const [n] = porte(woche(ZEUGE), "Storniert").meldungen;
-    const cles = n.textTeile.filter((p) => p && p.t).map((p) => p.t);
-    expect(cles.length, "un message sans un seul mot traduisible").toBeGreaterThan(0);
-    for (const k of cles)
-      for (const lang of SPRACHEN)
-        expect(ttFor(lang, k), `${lang} · « ${k} » sans traduction`).not.toBe(k);
-    setActiveLang("de");
-    const de = textAusTeilen(n.textTeile, tt);
-    setActiveLang("ro");
-    const ro = textAusTeilen(n.textTeile, tt);
-    setActiveLang("de");
-    expect(ro, "le roumain lisait encore de l'allemand").not.toBe(de);
-    expect(ro).toContain(KASTEN);        // le nom du Kasten ne se traduit pas
-    expect(ro).toContain(GRUND);         // le motif saisi non plus (n°183)
-  });
-});
 
 describe("KONF2 · S17 · SOURCE — la porte rend son compte, et l'écran le dit", () => {
   it("⑥ `meldeStorno` REND {geplant, gemeldet} — la valeur cesse d'être perdue", () => {
@@ -207,12 +177,7 @@ describe("KONF2 · S17 · SOURCE — la porte rend son compte, et l'écran le di
       .toContain("sonstigeAntraegeRepository.schichtStorniert({tag:week.tag,");
   });
 
-  it("⑧ AUCUNE CLEF MUETTE N'ENTRE — les deux phrases sont déjà aux cinq langues", () => {
-    for (const k of ["Niemand ist an diesem Tag eingeplant.", "Kein Mitarbeiter mit diesem Namen"])
-      for (const lang of SPRACHEN)
-        expect(ttFor(lang, k), `${lang} · « ${k} » sans traduction`).not.toBe(k);
-  });
-
+  
   it("⑨ repariert[2] — la branche PLATE de la cloche reste au mot près (n°355 ③)", () => {
     expect(NC).toContain("{!n.textTeile && n.text && <div className=\"nc-x\">{tt(n.text)}</div>}");
     expect(NC).toContain("{n.textTeile && <div className=\"nc-x\">{textAusTeilen(n.textTeile, tt)}</div>}");

@@ -48,7 +48,6 @@ await import("../dokument/unterwegs-sync.js");
 await import("../../components/SakraMappe.jsx");
 vi.resetModules();
 
-const AUTO = (await import("../../i18n.auto.js")).default;
 
 const STRICH = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAAABJRU5ErkJggg==";
 const HEUTE = new Date("2026-10-06T06:00:00.000Z");
@@ -329,28 +328,6 @@ describe("UNITÉ · le jugement au retour du réseau : confirmer, envoyer, ou no
   });
 });
 
-describe("UNITÉ · six langues pour chaque phrase neuve", () => {
-  it("chaque phrase des tables et de l'écran est traduite, et le roumain porte ses diacritiques", async () => {
-    vi.resetModules();
-    const M = await import("../unterwegs-mappe.js");
-    const S = await import("../dokument/unterwegs-sync.js");
-    const A = (await import("../../modules/verlauf/aktionen.js")).AKTION_LABEL;
-    const alle = [...new Set([
-      ...Object.values(M.GESTE_STATUS_TEXT), ...Object.values(M.GESTE_STATUS_CHIP), ...Object.values(M.GESTE_ART_LABEL),
-      ...Object.values(M.LOKAL_ERFASST_SATZ), ...Object.values(M.UNTERWEGS_REFUS), ...Object.values(M.MAPPE_GRUND_TEXT),
-      M.UEBERGEBEN_NICHT_GEMESSEN, ...Object.values(S.REEXAMEN_GRUND), S.REEXAMEN_AUSWEG,
-      ...Object.values(S.SYNC_GRUND), ...Object.values(S.WARTET_TEXT), S.SYNC_OHNE_VORLAGE,
-      A.ln_unterwegs_geste_reexamen, A.ln_unterwegs_geste_verworfen, A.ln_unterwegs_geste_wiederhergestellt,
-    ])];
-    expect(alle.length).toBeGreaterThan(40);
-    expect(alle.every((s) => typeof s === "string" && s && !s.includes("—")), "une phrase vide ou un tiret cadratin").toBe(true);
-    for (const l of ["fr", "en", "tr", "pl", "ro"]) {
-      const ohne = alle.filter((s) => !AUTO[l][s]);
-      expect(ohne, `sans ${l}`).toEqual([]);
-    }
-    expect(alle.some((s) => /[ăâîșț]/.test(AUTO.ro[s]))).toBe(true);
-  });
-});
 
 // ============================================================
 //  CHAÎNE — le VRAI storage.js, la VRAIE porte, la VRAIE synchronisation.

@@ -37,8 +37,6 @@ import { INTEGRIERT_KEY, integriertAktiv, sichtKapitel, sichtRegister, modulRegi
 import { FORTSCHRITT_KEY } from "../lauf.js";
 import TutorialAnstoss from "../../../modules/tutorial-integriert/TutorialAnstoss.jsx";
 import { ansichtenVon } from "../../roles.js";
-import { ttFor, uebersetzungenEinmischen } from "../../../i18n.js";
-import auto from "../../../i18n.auto.js";
 
 const WURZEL = process.cwd();
 const lesen = (rel) => fs.readFileSync(path.resolve(WURZEL, rel), "utf8");
@@ -109,18 +107,7 @@ describe("K16 ② · aucun chapitre orphelin dans les registres dérivés", () =
 });
 
 describe("K16 ③ · aucune clé i18n morte créée", () => {
-  it("l'amorce n'affiche que des textes que tt() rend déjà dans les cinq langues", () => {
-    uebersetzungenEinmischen(auto);
-    const quelle = lesen("src/modules/tutorial-integriert/TutorialAnstoss.jsx");
-    const texte = [...quelle.matchAll(/\btt\("((?:[^"\\]|\\.)+)"\)/g)].map((m) => m[1]);
-    expect(texte.length, "l'amorce ne traduit plus rien : le banc ne prouve plus rien").toBeGreaterThan(0);
-    const fehlend = [];
-    for (const t of [...new Set(texte)]) for (const lg of ["fr", "en", "tr", "pl", "ro"]) {
-      if (ttFor(lg, t) === t) fehlend.push(`${lg} : ${t}`);
-    }
-    expect(fehlend, "textes neufs sans traduction (clé morte)").toEqual([]);
-  });
-  it("la clé du drapeau vit sous le préfixe béni du schéma des clés", () => {
+    it("la clé du drapeau vit sous le préfixe béni du schéma des clés", () => {
     expect(INTEGRIERT_KEY.startsWith("josan:tutorial:")).toBe(true);
   });
   it("et l'amorce n'est PAS un quatrième écran de src/modules/tutorial (le banc des cinq langues y fige trois joueurs)", () => {

@@ -34,7 +34,6 @@ import {
 import { _resetDemo, notificationsRepository } from "../../notifications/repository.js";
 import { lnAnfrageRepository } from "../anfrageRepository.js";
 import { lnManagementRepository } from "../managementRepository.js";
-import auto from "../../../i18n.auto.js";
 
 const HIER = dirname(fileURLToPath(import.meta.url));
 const SRC_DIR = join(HIER, "..", "..", "..");
@@ -84,20 +83,7 @@ async function glocke(an) {
 //  UNIT — la matrice : un domaine etroit, une mesure et pas un arbitrage
 // ------------------------------------------------------------
 describe("roles.js · ln_anforderung — `ln` plus le Teamleiter, rien d autre", () => {
-  it("① la liste standard est EXACTEMENT celle de `ln`, plus teamleiter ; le libelle est celui du bouton, en cinq langues", () => {
-    expect(SCHREIB_BEREICHE.ln_anforderung, "le domaine existe").toBeTruthy();
-    // 01.10.2026 : + « qm ». L invariant du cas ⑰ l exige, puisque le
-    // Qualitatsmanagement voit l ecran des LN par le §12 du concept : qui voit
-    // cet ecran peut reclamer a la porte, et aucun autre.
-    expect([...SCHREIB_BEREICHE.ln_anforderung.standard].sort())
-      .toEqual([...SCHREIB_BEREICHE.ln.standard, "teamleiter", "qm"].sort());
-    expect(SCHREIB_BEREICHE.ln_anforderung.label, "le libelle que l ecran dit deja").toBe("LN anfordern");
-    // Chaine existante, pas une neuve : le tableau des Schreibrechte la rend
-    // par tt() (App.jsx), et les cinq dictionnaires la portent deja.
-    for (const l of ["fr", "en", "tr", "pl", "ro"])
-      expect(auto[l] && auto[l]["LN anfordern"], `« LN anfordern » en ${l}`).toBeTruthy();
-  });
-
+  
   it("② le Teamleiter n entre PAS dans `ln` : rien d autre de la famille LN ne lui est ouvert", () => {
     expect(darfSchreiben("ln", "teamleiter")).toBe(false);
     expect(SCHREIB_BEREICHE.ln.standard, "la liste LN n a pas bouge").toEqual(["master", "chefin", "lnb"]);

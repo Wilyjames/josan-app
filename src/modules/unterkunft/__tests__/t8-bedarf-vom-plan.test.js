@@ -39,16 +39,12 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import { UNTERKUNFT_SCHRITTE, entscheidungFehler } from "../entscheidung.js";
 import { PLAN_FREIGABE_SCHRITT, sucheOffen, planFreigaben } from "../planFreigabe.js";
 import { unterkunftEntscheidungRepository } from "../repository.js";
-import { ttFor } from "../../../i18n.js";
 
 beforeEach(() => { setDemo(true); Object.keys(MEM).forEach((k) => delete MEM[k]); });
 
 const SRC = path.resolve(process.cwd(), "src");
 const lire = (rel) => fs.readFileSync(path.join(SRC, rel), "utf8");
 const APP = lire("legacy/App.jsx");
-const I18N_AUTO = lire("i18n.auto.js");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
-const NEUE_WORTE = ["Unterkunft suchen lassen", "Unterkunft-Suche beauftragt ✓", "Unterkunft wird bereits gesucht"];
 
 /** La cellule 🏠 du Kasten, de son commentaire à la puce n°149 (les bornes de
  *  t7, sans le numéro d'entrée : ce banc ne revendique pas cette entrée). */
@@ -179,20 +175,7 @@ describe("T8 · le plan demande le logement, le manager le cherche (Wilfrid, 22.
     expect(knopf).toMatch(/<button type="button" className="wchip" title=\{tt\("Unterkunft suchen lassen"\)\}/);
   });
 
-  it("⑤ les mots neufs se disent dans les cinq langues, DANS chaque bloc", () => {
-    const starts = LANGUES.map((l) => I18N_AUTO.indexOf(`\n  "${l}": {`));
-    for (const s of starts) expect(s).toBeGreaterThan(-1);
-    for (const wort of NEUE_WORTE) {
-      expect(ZELLE, `tt(« ${wort} ») absent de la cellule`).toContain(`tt(${JSON.stringify(wort)})`);
-      LANGUES.forEach((l, i) => {
-        const ende = i + 1 < starts.length ? starts[i + 1] : I18N_AUTO.length;
-        const bloc = I18N_AUTO.slice(starts[i], ende);
-        expect(bloc, `« ${wort} » absent du bloc ${l}`).toContain(`    ${JSON.stringify(wort)}: `);
-        expect(ttFor(l, wort), `« ${wort} » non traduit en ${l}`).not.toBe(wort);
-      });
-    }
-  });
-
+  
   it("⑥ la tâche du manager s'éteint sur « gebucht » — sur CE dossier", async () => {
     const m = await modul();
     expect(m, "planBedarf.js manque").not.toBe(null);

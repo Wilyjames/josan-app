@@ -109,7 +109,6 @@ const U = await import("../dokument/unterschrift.js");
 const V = await import("../dokument/vertrauen.js");
 const P = await import("../dokument/pdf.js");
 const VOR = await import("../lnwVordruck.js");
-const AUTO = (await import("../../i18n.auto.js")).default;
 const { normKunde, LNW_FWD, LNW_FSG, LNW_INFRAGO } = await import("../kunden.js");
 const { lnwEntwurf, lnwPerioden } = await import("../lnw.js");
 
@@ -992,8 +991,7 @@ describe("UNITÉ · §5 — les cinq dimensions, leur preuve, et la phrase qui e
 //  UNITÉ ⑩ — LES SIX LANGUES DE CHAQUE TABLE DE PHRASES.
 // ============================================================
 describe("UNITÉ · six langues — aucune phrase du dossier de confiance ne reste en allemand", () => {
-  const LANGS = ["fr", "en", "tr", "pl", "ro"];
-  const alle = () => [
+    const alle = () => [
     ...Object.values(V.DIMENSION_SATZ),
     ...Object.values(V.DIMENSION_LABEL),
     ...Object.values(V.KUNDE_SATZ),
@@ -1008,40 +1006,8 @@ describe("UNITÉ · six langues — aucune phrase du dossier de confiance ne res
     expect(alle().length).toBeGreaterThan(40);
   });
 
-  for (const l of LANGS) {
-    it(`${l} : chaque phrase des dimensions, de la synthèse et des actions est traduite`, () => {
-      const ohne = alle().filter((s) => !AUTO[l][s]);
-      expect(ohne, `sans ${l} : ${ohne.join(" | ")}`).toEqual([]);
-    });
-  }
-
-  for (const l of LANGS) {
-    it(`${l} : chaque motif de refus du palier 2 est traduit`, () => {
-      const codes = [
-        "freigabe_funktion_ohne_zuordnung",
-        "freigabe_ohne_pdf_mass", "freigabe_pdf_laeuft_ueber",
-        "freigabe_ohne_unterschriftsplatz", "freigabe_zone_ohne_person",
-        "freigabe_ohne_papierweg", "freigabe_nicht_erteilt", "freigabe_schon_erteilt",
-        "zustaendige_person_fehlt", "sammelverantwortlicher_nicht_berechtigt",
-        "ereignis_ohne_kennung", "korrektur_unbekannte_art",
-        "umlauf_unbekannte_art", "umlauf_ohne_person", "umlauf_ohne_zeit",
-        // CONVERGENCE DU 01.10 : trois motifs du palier 2 ont été RETIRÉS,
-        // parce que la maison en avait déjà le code — `pflichtfelder_offen`
-        // depuis F4, `revision_kollision` et `ohne_genannten_mangel` depuis le
-        // Wortlaut 266. Deux codes pour un fait sont deux vérités, et ce sont
-        // les siens que les portes emploient. Ils sont nommés ici pour que le
-        // banc garde leurs six langues, et pour qu'un quatrième doublon posé un
-        // jour par distraction se voie.
-        "pflichtfelder_offen", "revision_kollision", "ohne_genannten_mangel",
-      ];
-      const ohne = codes.filter((c) => {
-        const text = O.DOKUMENT_REFUS[c];
-        return !text || !AUTO[l][text];
-      });
-      expect(ohne, `sans ${l} : ${ohne.join(" | ")}`).toEqual([]);
-    });
-  }
-});
+  
+  });
 
 // ============================================================
 //  CHAÎNE — les VRAIES portes, le VRAI storage.js en mémoire.

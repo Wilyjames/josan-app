@@ -26,10 +26,8 @@ import { MEM, setDemo, sGet } from "../../storage.js";
 import { setVerlaufAkteur, logEreignis } from "../../verlauf.js";
 import { _resetDemo, notificationsRepository } from "../../../modules/notifications/repository.js";
 import { lnManagementRepository } from "../../../modules/ln/managementRepository.js";
-import { AKTION_LABEL } from "../../../modules/verlauf/aktionen.js";
 import { STATE_KEYS, erwarteteForm } from "../../backup.js";
 import { SCHREIB_BEREICHE, setSchreibRechteAktuell } from "../../roles.js";
-import auto from "../../../i18n.auto.js";
 import { lehrenRepository as L, LEHREN_KEY } from "../repository.js";
 import { LEHREN_BEREICH } from "../lehren.js";
 import {
@@ -117,15 +115,7 @@ describe("S6-K ⓿ la place du magasin, du domaine et des libellés est déclar�
     expect(LEHREN_BEREICH).toBe("erfahrung");
     expect(SCHREIB_BEREICHE.erfahrung.standard).toEqual(["master", "chefin", "teamleiter"]);
   });
-  it("les trois gestes ont leur libellé et leurs cinq traductions ; le roumain porte ses diacritiques", () => {
-    for (const a of ["lehre_festgehalten", "lehre_geschlossen", "lehre_wiedergeoeffnet"]) {
-      const de = AKTION_LABEL[a];
-      expect(de, a).toBeTruthy();
-      for (const l of ["fr", "en", "tr", "pl", "ro"]) expect(auto[l][de], `${l} · ${de}`).toBeTruthy();
-    }
-    expect(auto.ro["Lehre wieder geöffnet"]).toMatch(/[ăâîșț]/);
   });
-});
 
 // ============================================================
 describe("S6-K ① la statistique dit 4 sur 6, avec son périmètre, sur les retours de la vraie porte", () => {

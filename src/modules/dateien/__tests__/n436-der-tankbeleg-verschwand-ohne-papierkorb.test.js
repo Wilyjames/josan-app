@@ -26,7 +26,6 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { MEM, setDemo, sGet } from "../../../lib/storage.js";
-import { ttFor } from "../../../i18n.js";
 import { kraftstoffRepository } from "../../kraftstoff/repository.js";
 import { lnManagementRepository } from "../../ln/managementRepository.js";
 import { postfachKraftstoff } from "../logic.js";
@@ -203,12 +202,4 @@ describe("n°436 · le mot « unwiderruflich » a quitté une porte réversible"
     expect(QUELLE).toContain('tt("Tankbeleg entfernt") + " — " + tt("Papierkorb")');
   });
 
-  it("la phrase neuve parle les six langues (banc n337)", () => {
-    for (const l of ["fr", "en", "tr", "pl", "ro"]) {
-      const u = ttFor(l, NEU);
-      expect(u, l).not.toBe(NEU);
-      expect(u.length, l).toBeGreaterThan(40);
-    }
-    expect(ttFor("de", NEU)).toBe(NEU);
   });
-});

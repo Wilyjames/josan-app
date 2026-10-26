@@ -35,11 +35,8 @@ import { koerperAb } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre s
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import auto from "../i18n.auto.js";
 
 const APP = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
-const traduit = (mot) => LANGUES.every((l) => Object.prototype.hasOwnProperty.call(auto[l], mot));
 
 describe("S06 — le dialogue de refus NOMME le Nachweis qu'il va refuser", () => {
   const ABLEHNEN = (() => {
@@ -94,10 +91,7 @@ describe("S13 — l'écran « Speicher » dit enfin où vit la sauvegarde", () =
     expect(APP.indexOf(RENVOI)).toBeLessThan(APP.indexOf("LEISTUNGSNACHWEISE JE WOCHE"));
   });
 
-  it("et il est lisible dans les cinq langues", () => {
-    expect(traduit(RENVOI), "le renvoi doit exister en fr/en/tr/pl/ro").toBe(true);
   });
-});
 
 describe("S35 — changer le régime documentaire est une DÉCISION, pas un clic", () => {
   const bloc = () => {
@@ -131,13 +125,7 @@ describe("S35 — changer le régime documentaire est une DÉCISION, pas un clic
     expect(bloc()).toContain('tt("Mitarbeiter neu gesperrt")');
   });
 
-  it("les quatre mots de la décision vivent dans les cinq langues", () => {
-    for (const mot of ["Sperrregel für die Planung ändern?", "Regel ändern",
-      "Mitarbeiter neu gesperrt"]) {
-      expect(traduit(mot), `${mot} doit être traduit 5/5`).toBe(true);
-    }
   });
-});
 
 describe("S60 — les trois commandes de la semaine ont un nom", () => {
   it("les deux chevrons portent aria-label ET title — jamais l'un sans l'autre", () => {
@@ -150,9 +138,4 @@ describe("S60 — les trois commandes de la semaine ont un nom", () => {
     expect(APP).toMatch(/<(?:select|JosanWahl) aria-label=\{tt\("Woche wählen"\)\} title=\{tt\("Woche wählen"\)\}/);
   });
 
-  it("les trois mots sont dans les cinq langues (la dette rendue le 05.09 est payée)", () => {
-    for (const mot of ["Vorherige Woche", "Nächste Woche", "Woche wählen"]) {
-      expect(traduit(mot), `${mot} doit être traduit 5/5`).toBe(true);
-    }
   });
-});

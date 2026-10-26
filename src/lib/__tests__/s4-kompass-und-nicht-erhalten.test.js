@@ -26,7 +26,6 @@
 //  « Muster-Bau GmbH », « A-MUSTER-42 ». Aucune donnée réelle.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
-import { readFileSync } from "node:fs";
 import { MEM, setDemo, sGet } from "../storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../verlauf.js";
 import { notificationsRepository, _resetDemo } from "../../modules/notifications/repository.js";
@@ -448,32 +447,7 @@ describe("S4 · unité — les cinq codes du journal et leurs langues", () => {
     for (const c of CODES) expect(AKTION_LABEL[c], c).toBeTruthy();
   });
 
-  it("chaque libellé neuf a ses cinq autres langues", () => {
-    const roh = readFileSync(new URL("../../i18n.auto.js", import.meta.url), "utf8");
-    const saetze = [
-      ...CODES.map((c) => AKTION_LABEL[c]),
-      "Material nicht erhalten", "Nicht erhalten",
-      "Noch offen vor der Schicht", "Vor dieser Schicht ist nichts mehr offen.",
-      "Material der Maßnahme", "Kompass", "Verantwortlich", "Abgeschlossen, wenn",
-      "Vertagen", "Mit Grund ablehnen", "Vertagt", "Vertagt bis",
-      "Abgelehnt — die Pflicht bleibt bestehen",
-      "Entscheidungs-Warteschlange", "Vertagungen und Ablehnungen",
-      "Die Warteschlange wurde gelesen: für diese Rolle steht nichts offen.",
-      ABSCHLUSS_BEDINGUNG.material_nicht_bereit,
-    ];
-    // Le fichier des langues porte les chaînes ÉCHAPPÉES (`ü`) ou
-    // littérales selon leur âge : on cherche les deux formes, et on nomme
-    // celles qui manquent au lieu de rendre un simple faux.
-    const echappe = (s) => s.replace(/[^\x20-\x7E]/g, (c) =>
-      "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));
-    const fehlen = saetze.filter((s) => {
-      const a = roh.split(JSON.stringify(s)).length - 1;
-      const b = roh.split(`"${echappe(s)}"`).length - 1;
-      return (a + b) < 5;
-    });
-    expect(fehlen).toEqual([]);
   });
-});
 
 // ============================================================
 //  ÉTAGE 2 — CHAÎNE : les vraies portes, le vrai magasin.

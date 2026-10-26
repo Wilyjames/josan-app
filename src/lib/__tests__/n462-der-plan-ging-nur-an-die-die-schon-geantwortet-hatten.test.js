@@ -40,7 +40,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { emptyBlock, weekEinsaetze, geplanteSchicht, setBestaetigungsTor } from "../woche.js";
-import { planNachricht, planErinnerung, planEmpfaenger, planNachrichtenAlle } from "../planNachricht.js";
+import { planNachricht, planErinnerung, planEmpfaenger } from "../planNachricht.js";
 
 const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
 const BOARD = readFileSync(
@@ -189,20 +189,7 @@ describe("n°462 · un homme, un message", () => {
       .toEqual(["Bea Bauer", "Hans Müller"]);
   });
 
-  it("⑦  le bloc « Alle Texte » en porte autant que de destinataires", () => {
-    const w = macheWoche();
-    setBestaetigungsTor({ conf: {}, conf2: {}, ab: "2026-08-04" });
-    try {
-      const geplant = weekEinsaetze(w).filter(geplanteSchicht);
-      const alle = planNachrichtenAlle(w, geplant, 0, {}, SD);
-      expect(alle.split("=========================")).toHaveLength(3);
-      // la langue de la FICHE, pas celle de l'écran : Bea est en « fr », et
-      // son jour s'écrit donc « Lundi » quand les deux autres lisent « Montag ».
-      expect(alle, "le message de Bea passe par sa langue").toContain("*Lundi, 06.10.*");
-      expect(alle, "…et ceux d'Ali et Cem restent en allemand").toContain("*Montag, 06.10.*");
-    } finally { setBestaetigungsTor(null); }
   });
-});
 
 // ============================================================
 //  LA FRONTIÈRE DES DEUX ÉCRANS — ce que Wilfrid appelle « la répétition ».

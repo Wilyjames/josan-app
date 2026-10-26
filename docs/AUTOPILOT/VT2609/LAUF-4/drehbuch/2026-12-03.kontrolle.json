@@ -5831,7 +5831,7 @@
     "anker": [
      "lohn-monat-sonderfall"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:16930 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonderfallRepository.aufheben : ansicht « lohnmonat », chemin « Lohn-Monat › Mitarbeiter-Monat (détail du mois) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:16895 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonderfallRepository.aufheben : ansicht « lohnmonat », chemin « Lohn-Monat › Mitarbeiter-Monat (détail du mois) »"
    },
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
@@ -5915,7 +5915,7 @@
     "anker": [
      "lohn-monat-sonderfall"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:16930 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonderfallRepository.setzen : ansicht « lohnmonat », chemin « Lohn-Monat › Mitarbeiter-Monat (détail du mois) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:16895 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonderfallRepository.setzen : ansicht « lohnmonat », chemin « Lohn-Monat › Mitarbeiter-Monat (détail du mois) »"
    },
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
@@ -6710,7 +6710,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20217 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -10061,7 +10061,7 @@
     "anker": [
      "lohn-monat-sonderfall"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:16930 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonderfallRepository.setzen : ansicht « lohnmonat », chemin « Lohn-Monat › Mitarbeiter-Monat (détail du mois) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:16895 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonderfallRepository.setzen : ansicht « lohnmonat », chemin « Lohn-Monat › Mitarbeiter-Monat (détail du mois) »"
    }
   },
   {
@@ -13600,7 +13600,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20217 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -13738,7 +13738,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20217 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -16022,7 +16022,7 @@
     "anker": [
      "lohn-monat-sonderfall"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:16930 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonderfallRepository.aufheben : ansicht « lohnmonat », chemin « Lohn-Monat › Mitarbeiter-Monat (détail du mois) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:16895 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonderfallRepository.aufheben : ansicht « lohnmonat », chemin « Lohn-Monat › Mitarbeiter-Monat (détail du mois) »"
    }
   },
   {
@@ -18124,7 +18124,7 @@
     "anker": [
      "teamleiter-antrag-urlaub"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubStornieren : ansicht « antr », chemin « Anträge › Urlaub storniert ou abgelehnt après coup »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13534 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubStornieren : ansicht « antr », chemin « Anträge › Urlaub storniert ou abgelehnt après coup »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-antrag-urlaub"

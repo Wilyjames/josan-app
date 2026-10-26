@@ -81,11 +81,8 @@
 //           l'écran en tire, avant / après.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { readFileSync } from "node:fs";
 import { ausstandStempel, neuZurueckgehalten, haltGrundSatz } from "../../../lib/kollisionsText.js";
 
-const I18N = readFileSync(new URL("../../../i18n.auto.js", import.meta.url), "utf8");
-const VERW = readFileSync(new URL("../components/VerwaltungBereich.jsx", import.meta.url), "utf8");
 
 /** Le mot du bandeau — celui du n°410-suite, inchangé depuis le 02.09. */
 // 14.10.2026, Wilfrid : « un changement doit s'appliquer en Echtzeit sans demander mon avis » — une saisie refusée par une session morte repart SEULE dès qu'une session est là (sa version lue voyage avec elle : une collision reste retenue).
@@ -142,22 +139,7 @@ describe("S41/KONF2-2 REGEL — une saisie garée AVANT n'est pas l'échec de ce
     "un tunnel n'attend aucun OK — le bandeau dit déjà « Kein Netz »").toBe(null);
   });
 
-  it("④ les TROIS motifs qui retiennent ont chacun LEUR phrase, et aucune n'est neuve", () => {
-    const dit = {
-      sitzung: "Die Sitzung war abgelaufen — die Eingabe geht von allein raus, sobald du wieder angemeldet bist.",
-      // 22.10 : la collision se règle seule (Wilfrid : « sans qu'on ne clique sur ok »)
-      kollision: "Jemand anderes hat inzwischen gespeichert — deine Eingabe wird automatisch zusammengeführt und gesendet.",
-      verweigert: "Der Server hat diese Eingabe abgelehnt — sie wird nie von allein gesendet.",
-    };
-    for (const [grund, satz] of Object.entries(dit)) {
-      expect(haltGrundSatz(grund), grund).toBe(satz);
-      expect(I18N.split(JSON.stringify(satz) + ": ").length - 1, satz).toBe(5);
-    }
-    // Et la phrase de l'écran, celle qui nomme le bandeau, est intacte et 5/5.
-    expect(I18N.split(JSON.stringify(MOT_SITZUNG) + ": ").length - 1, MOT_SITZUNG).toBe(5);
-    expect(VERW, "elle reste la phrase de la session morte, mot pour mot").toContain(MOT_SITZUNG);
   });
-});
 
 // ============================================================
 //  KETTE — le vrai storage.js, le vrai dépôt : la séquence complète

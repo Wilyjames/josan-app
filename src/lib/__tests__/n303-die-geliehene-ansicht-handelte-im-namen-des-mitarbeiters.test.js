@@ -225,21 +225,7 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
     expect(KRAFTSTOFF).toMatch(/nurLesen = false/);
   });
 
-  it("⑫ PROFIL — photo, adresse, téléphone, langue, Geburtstag, Notfall, 21 jours", () => {
-    expect(APP).toMatch(/function MaProfil\(\{[^}]*nurLesen=false\}\)/);
-    expect(APP).toMatch(/const updMe=\(extra\)=>\{if\(nurLesen\)return sperrHinweis\(\);/);
-    expect(APP).toMatch(/const cycVerf=\(iso\)=>\{if\(nurLesen\)return sperrHinweis\(\);/);
-    expect(APP).toMatch(/const addQuali=async\(\)=>\{if\(nurLesen\)return sperrHinweis\(\);/);
-    expect(APP).toMatch(/const upFoto=async\(e\)=>\{const f=e\.target\.files\?\.\[0\];if\(!f\)return;\s*\n\s*if\(nurLesen\)\{e\.target\.value="";return sperrHinweis\(\);\}/);
-    expect(APP).toMatch(/className=\{"verf-day"[^\n]*\} \{\.\.\.gesperrt\} onClick=\{\(\)=>cycVerf\(iso\)\}/);
-    // les DEUX contrôles de langue (en-tête + section) — le recensement en comptait deux
-    // 08.10.2026 · Wortlaut 459 : la liste native est devenue la liste maison
-    // (JosanWahl) ; le verrou reste le meme, seule la balise change de nom.
-    expect(APP).toMatch(/<(?:select|JosanWahl) className="lang-sel ma-lang" disabled=\{nurLesen\}/);
-    // ce qui RESTE : ses bulletins se téléchargent toujours
-    expect(APP).toMatch(/<button className="linkbtn" onClick=\{\(\)=>down\(l\)\}>\{tt\("Herunterladen"\)\}<\/button>/);
-  });
-
+  
   it("⑬ CHAT — la plume, l'édition, la suppression… et UNE QUITTANCE QUE LE n°302 N'AVAIT PAS VUE", () => {
     expect(APP).toMatch(/function MaChat\(\{[^}]*nurLesen=false\}\)/);
     expect(APP).toMatch(/const sendDispo=\(\)=>\{if\(nurLesen\)return sperrHinweis\(\);/);

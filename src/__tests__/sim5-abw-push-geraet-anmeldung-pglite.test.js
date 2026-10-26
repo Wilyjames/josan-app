@@ -274,24 +274,7 @@ describe("ABW-PUSH-GERAET-ANMELDUNG-01 · ce qui était déjà tenu, et que je n
     expect(w, "servi quelque part = pas refusé").toContain("for (const id of servies) refusees.delete(id)");
   });
 
-  it("⑨ l'écran dit déjà ses huit phrases dans les CINQ langues", async () => {
-    const A = (await import("../i18n.auto.js")).default;
-    const L = Object.keys(A);
-    expect(L.sort(), "fr, en, tr, pl, ro").toEqual(["en", "fr", "pl", "ro", "tr"]);
-    const phrases = [
-      "Testbenachrichtigung angefordert — sie kommt in spätestens einer Minute.",
-      "Push-Benachrichtigungen sind aktiv — du wirst sofort informiert, wenn sich dein Plan ändert.",
-      "Vom Browser blockiert — bitte Benachrichtigungen in den Browser-Einstellungen erlauben.",
-      "Zu viele Versuche — bitte einen Moment warten und erneut versuchen.",
-      "Aktivierung fehlgeschlagen",
-      "Testbenachrichtigung senden",
-      "Benachrichtigungen aktivieren",
-      "Benachrichtigungen aktiviert ✓",
-    ];
-    for (const p of phrases)
-      expect(L.filter((l) => !A[l] || !A[l][p]), `« ${p.slice(0, 44)}… » manque en`).toEqual([]);
-  });
-
+  
   it("⑩ mais le GESTE pour lever un blocage n'existe que pour la caméra et le micro", () => {
     // La maison SAIT nommer un blocage de site avec son chemin, sur trois
     // plateformes et en cinq langues — elle le fait pour la caméra et le

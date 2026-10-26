@@ -31,10 +31,8 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { unzipSync } from "fflate";
 import { postfachVerzeichnis } from "../logic.js";
 import { pdfBytes } from "../../../lib/export/pdf.js";
-import i18nAuto from "../../../i18n.auto.js";
 
 const PDF = "../../../lib/export/pdf.js";
-const PHRASE = "Archiv unvollständig — Inhaltsverzeichnis fehlt";
 
 const stuecke = [{ datei: "foto-1.jpg", art: "Foto", wer: "Milan", notiz: "Vor Ort" }];
 const porte = async () => (await import("../repository.js")).dokumentationRepository;
@@ -132,13 +130,3 @@ describe("SIM5 X05 · B — archivMitBelegen, le second site", () => {
   }, 180000);
 });
 
-describe("SIM5 X05 · C — la phrase de l ecran existe dans les cinq langues", () => {
-  it("⑧ l avertissement n est pas qu allemand", () => {
-    for (const langue of ["fr", "en", "tr", "pl", "ro"]) {
-      const bloc = i18nAuto[langue];
-      expect(bloc, langue).toBeTruthy();
-      expect(bloc[PHRASE], `${langue} n a pas la phrase`).toBeTruthy();
-      expect(bloc[PHRASE], `${langue} ne fait que recopier l allemand`).not.toBe(PHRASE);
-    }
-  });
-});

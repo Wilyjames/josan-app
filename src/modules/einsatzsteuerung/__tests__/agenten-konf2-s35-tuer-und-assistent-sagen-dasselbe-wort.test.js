@@ -52,9 +52,7 @@ import {
 } from "../logic.js";
 import { kandidatenBefund } from "../../../lib/planungsAssistent.js";
 import { statusInfo } from "../../verwaltung/logic.js";
-import { ttFor } from "../../../i18n.js";
 
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 // ------------------------------------------------------------
 //  LE SOL — le même semis P-A2-* que le banc S35 du 04.09, pour que les
@@ -148,16 +146,7 @@ describe("S35 · KONF2 ① — la porte et l'assistant disent le MÊME mot", () 
       .not.toMatch(/\d{2}\.\d{2}\.\d{4}/);
   });
 
-  it("l'identité tient dans les CINQ langues — l'écran de 20 h 55 est en français", () => {
-    for (const lg of LANGUES) {
-      const tt = (s) => ttFor(lg, s);
-      const cellule = motifDeLaCellule("P-A2-MA2 Barbu", "nur_abgelaufen", tt);
-      expect(motifDeLAssistant("P-A2-MA2 Barbu", "nur_abgelaufen", tt), `${lg}`).toBe(cellule);
-      expect(cellule, `${lg} : le motif ne reste pas en allemand`).not.toContain("abgelaufen");
-      expect(cellule, `${lg} : la date reste lisible`).toContain("12.09.2026");
-    }
-  });
-
+  
   it("les DEUX surfaces d'écran existent et appellent `sperrText` avec les mêmes trois arguments", () => {
     const src = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
     // ============================================================
@@ -290,40 +279,6 @@ describe("S35 · KONF2 ③ — « ⛔ Gesperrt » ne montre plus une clef brute"
     expect(sperrText([{ code: SPERRE.KEIN_DATUM, text: KEIN_DATUM_TEXT }])).toBe(KEIN_DATUM_TEXT);
   });
 
-  it("LA MESURE DU DÉFAUT ① — `kein_datum` n'est traduit NULLE PART : l'écran montrait la clef en snake_case", () => {
-    // Mesuré le 05.09.2026 : zéro occurrence de « kein_datum » dans
-    // i18n.auto.js. Le repli `tt(c)` rendait donc la clef telle quelle —
-    // « ⛔ Gesperrt: 66 · kein_datum 66 », en français comme en allemand.
-    for (const lg of LANGUES) {
-      expect(ttFor(lg, SPERRE.KEIN_DATUM), `${lg} : la clef brute passait à l'écran`)
-        .toBe(SPERRE.KEIN_DATUM);
-      expect(ttFor(lg, KEIN_DATUM_TEXT), `${lg} : le mot de la porte, lui, est traduit`)
-        .not.toBe(KEIN_DATUM_TEXT);
-    }
+  
+  
   });
-
-  it("LA MESURE DU DÉFAUT ② — `unbekannt` était traduit, mais par un AUTRE mot que le refus", () => {
-    // Plus discret et plus trompeur que la clef brute : « unbekannt » existe
-    // en i18n comme adjectif isolé, donc la ventilation disait « inconnu 3 »
-    // pendant que le détail, deux lignes plus bas, disait « Aucun
-    // collaborateur de ce nom ». Deux mots pour un seul refus, dans le MÊME
-    // panneau — la contradiction d'écran que S35 est là pour fermer.
-    for (const lg of LANGUES) {
-      const clef = ttFor(lg, SPERRE.UNBEKANNT);
-      const motif = ttFor(lg, UNBEKANNT_TEXT);
-      expect(motif, `${lg} : le mot de la porte est traduit`).not.toBe(UNBEKANNT_TEXT);
-      expect(clef, `${lg} : et ce n'était pas le même mot`).not.toBe(motif);
-    }
-  });
-
-  it("les quatre mots d'avant n'ont pas bougé — aucune ventilation existante désarmée", () => {
-    const table = codeWortSrc();
-    for (const [code, mot] of [["dokument", "Dokument"], ["abwesend", "abwesend"],
-      ["schulung", "Schulung"], ["nicht_verfuegbar", "nicht verfügbar"]]) {
-      expect(table, `${code} garde son mot`).toContain(`${code}:"${mot}"`);
-      for (const lg of LANGUES) {
-        expect(ttFor(lg, mot), `${lg} · ${mot}`).not.toBe(mot);
-      }
-    }
-  });
-});

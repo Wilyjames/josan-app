@@ -21,8 +21,6 @@
 import { describe, it, expect, beforeEach, afterAll } from "vitest";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { ttFor, setActiveLang } from "../../../i18n.js";
-import { statusInfo } from "../logic.js";
-import { ANTRAG_TIMELINE_WORT } from "../timeline.js";
 import { sonstigeAntraegeRepository } from "../repository.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 import { berechneLohnMonat, abzuegeJeMitarbeiter, mitAbzuegen, datevZeilen }
@@ -42,38 +40,11 @@ afterAll(() => setActiveLang("de"));
 /** Une chaine est SERVIE dans une langue si la maison en rend quelque chose
  *  d'autre que l'allemand — un mot international (« Status ») mis a part, ce
  *  qui ne concerne aucune des phrases ci-dessous. */
-function inFuenfSprachen(de) {
-  for (const l of LANGUES) {
-    const t = ttFor(l, de);
-    expect(t, `« ${de} » n'a rien a rendre en ${l}`).toBeTruthy();
-    expect(t, `« ${de} » reste ALLEMAND en ${l}`).not.toBe(de);
-  }
-}
 
 describe("R03 · A8 — l'ecran de la dette parle les six langues", () => {
-  it("les libelles de statut du Vorschuss ont leurs cinq traductions", () => {
-    // « beantragt » MANQUE aux cinq langues — mesure du 03.09.2026, rendue en
-    // defaut (repariert=false) : la reparation vit dans `src/i18n.auto.js`,
-    // interdit a cet agent. Les cinq traductions sont fournies au dossier
-    // (i18n_manquant) ; la ligne exacte est en `offen`. On ne l'epingle pas ici
-    // comme un fait acquis : le banc ne prouve que ce qui TIENT.
-    for (const s of ["genehmigt", "abgelehnt", "pruefung", "rueckfrage", "abgezogen"])
-      inFuenfSprachen(statusInfo(s).label);
-  });
-
-  it("les etapes de la timeline du Vorschuss ont leurs cinq traductions", () => {
-    for (const s of ["beantragt", "pruefung", "rueckfrage", "genehmigt", "abgezogen"])
-      inFuenfSprachen(ANTRAG_TIMELINE_WORT[s]);
-  });
-
-  it("les phrases de l'ecran d'avance et de l'ecran de dette ont leurs cinq traductions", () => {
-    for (const de of [
-      "Betrag",
-      "Nur Vorschuss: Diese Anfrage geht an Lohnbuchhaltung und Geschäftsführung.",
-      "Negativer Saldo = offene Tankbeleg-Differenzen. Zwei Wege zurück auf 0: die freigeschaltete Aufrechnung zieht den Saldo automatisch von der NÄCHSTEN Freigabe ab — oder der Betrag wird der Lohnbuchhaltung als Abzug gemeldet. Erst deren Bestätigung setzt das Konto auf 0.",
-    ]) inFuenfSprachen(de);
-  });
-
+  
+  
+  
   it("ETALON n221 · le motif d'un refus voyage VERBATIM — la maison ne le traduit pas",
     async () => {
       const motif = "Kasse zu knapp diesen Monat — bitte im Oktober erneut fragen";

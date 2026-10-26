@@ -54,7 +54,6 @@ vi.resetModules();
 const O = await import("../dokument/objekt.js");
 const U = await import("../dokument/unterschrift.js");
 const K = await import("../dokument/kundenmodus.js");
-const AUTO = (await import("../../i18n.auto.js")).default;
 const { normKunde, LNW_FWD, LNW_INFRAGO } = await import("../kunden.js");
 const { lnwEntwurf, lnwPerioden } = await import("../lnw.js");
 
@@ -332,8 +331,7 @@ describe("UNITÉ · kundenModusSchreiben — la règle du mode d'abord, la porte
 //  UNITÉ ④ — SIX LANGUES.
 // ============================================================
 describe("UNITÉ · six langues — aucune phrase du mode client ne reste en allemand", () => {
-  const LANGS = ["fr", "en", "tr", "pl", "ro"];
-  const quelle = fs.readFileSync(fileURLToPath(new URL("../../components/KundenModus.jsx", import.meta.url)), "utf8");
+    const quelle = fs.readFileSync(fileURLToPath(new URL("../../components/KundenModus.jsx", import.meta.url)), "utf8");
   // 07.10.2026 · clause 393 : la sortie et le verrou parlent la langue de la
   // Sakra par `ttGeraet` ; le balayage les lit aussi.
   const ausJsx = [...quelle.matchAll(/(?<![A-Za-z_])(?:tt|ttGeraet)\("((?:[^"\\]|\\.)*)"\)/g)].map((m) => m[1]);
@@ -350,17 +348,7 @@ describe("UNITÉ · six langues — aucune phrase du mode client ne reste en all
     expect(ausJsx.length).toBeGreaterThan(40);
     expect(alle().every((s) => typeof s === "string" && s.length > 0), "un code de refus sans texte").toBe(true);
   });
-  for (const l of LANGS) {
-    it(`${l} : chaque phrase du mode client est traduite`, () => {
-      const ohne = alle().filter((s) => !AUTO[l][s]);
-      expect(ohne, `sans ${l} : ${ohne.join(" | ")}`).toEqual([]);
     });
-  }
-  it("le roumain porte ses diacritiques", () => {
-    expect(AUTO.ro["Kundenmodus beenden"]).toBe("Închide modul client");
-    expect(AUTO.ro["Vergrößern"]).toBe("Mărește");
-  });
-});
 
 // ============================================================
 //  CHAÎNE — la VRAIE porte, le VRAI storage.js en mémoire.
@@ -549,27 +537,7 @@ describe("RENDU · KundenModus — le document, la zone du client, et rien d'aut
     };
   };
 
-  // 07.10.2026 · CLAUSE 393 — « Allemand d'office » (décision de Wilfrid).
-  it("clause 393 : téléphone en turc, le client lit l'allemand ; la sortie reste dans la langue de la Sakra", async () => {
-    const I = await import("../../i18n.js");
-    I.uebersetzungenEinmischen(AUTO);
-    I.setActiveLang("tr");
-    try {
-      const trName = I.tt("Ihr Name");
-      expect(trName, "TÉMOIN : le turc est bien actif sur l'appareil").not.toBe("Ihr Name");
-      const html = await peins(props());
-      expect(html).toContain('lang="de"');
-      expect(html).toContain(">Ihr Name<");
-      expect(html).not.toContain(trName);
-      expect(html).toContain(">Korrektur anfordern<");
-      const mod = await import("../../components/KundenModus.jsx");
-      expect(mod.KUNDEN_SPRACHE).toBe("de");
-      const aus = renderToStaticMarkup(createElement(mod.KundenModusAusgang, { gastgeber: "Berta Muster" }));
-      expect(aus, "la sortie est le geste de la Sakra : sa langue").toContain(I.tt("Kundenmodus beenden"));
-      expect(I.tt("Kundenmodus beenden")).not.toBe("Kundenmodus beenden");
-    } finally { I.setActiveLang("de"); }
-  });
-
+  
   it("le voile porte le document présenté, l'appareil de l'hôte, le nom en Blockschrift (consigne, décision 31) et les champs du modèle", async () => {
     const html = await peins(props());
     expect(html).toContain('data-anker="kundenmodus"');

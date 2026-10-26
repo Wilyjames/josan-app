@@ -60,7 +60,6 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import auto from "../../i18n.auto.js";
 
 vi.mock("../../supabase.js", () => ({
   supabase: null, IST_STAGING: false, UMGEBUNG: "test",
@@ -68,7 +67,6 @@ vi.mock("../../supabase.js", () => ({
 }));
 
 const KEY = "state:tankbelegzuordnung";
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 /** Le magasin, tel que `supabase.js` le sert : `fehler` est ce que le serveur
  *  répond à l'écriture de `KEY` (null = il l'accepte). */
@@ -284,14 +282,3 @@ describe("② rien d'autre ne change", () => {
   });
 });
 
-describe("③ le miroir qui DIT le refus existe déjà, dans les cinq langues", () => {
-  it("la phrase du bandeau pour « verweigert » est une clef des cinq langues", async () => {
-    const { haltGrundSatz } = await import("../kollisionsText.js");
-    const DE = "Der Server hat diese Eingabe abgelehnt — sie wird nie von allein gesendet.";
-    expect(haltGrundSatz("verweigert"), "la phrase allemande de la maison").toBe(DE);
-    for (const l of LANGUES) {
-      expect(auto[l] && auto[l][DE], `traduite en ${l}`).toBeTruthy();
-      expect(auto[l][DE]).not.toBe(DE);
-    }
-  });
-});

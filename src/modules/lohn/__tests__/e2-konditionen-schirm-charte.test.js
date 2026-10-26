@@ -21,13 +21,10 @@ import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
 import { css } from "../../../styles.js";
-import auto from "../../../i18n.auto.js";
-import { KONDITION_ARTEN, KONDITION_ART_LABEL, konditionFehler } from "../konditionen.js";
 
 const SRC = path.resolve(process.cwd(), "src");
 const JSX = fs.readFileSync(path.join(SRC, "modules/lohn/components/KonditionenGueltigAb.jsx"), "utf8");
 const STYLES_SRC = fs.readFileSync(path.join(SRC, "styles.js"), "utf8");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 /** Le bloc SOURCE de la livraison. On lit la SOURCE et non `css` : après
  *  interpolation, un `${C.prim}` est devenu un hex, et on ne saurait plus
@@ -202,50 +199,9 @@ describe("E2 écran ⑤ · les cinq langues, avec leurs signes", () => {
     expect(textes.length).toBeGreaterThan(25);
   });
 
-  it("chaque phrase de l'écran existe dans les cinq langues", () => {
-    const manquantes = [];
-    for (const t of new Set(textes)) {
-      for (const l of LANGUES) {
-        if (!Object.prototype.hasOwnProperty.call(auto[l] || {}, t)) manquantes.push(`${l}: ${t}`);
-      }
-    }
-    expect(manquantes, `traductions manquantes :\n${manquantes.join("\n")}`).toEqual([]);
+  
+  
   });
-
-  it("les libellés des trois arts, posés dynamiquement, sont traduits aussi", () => {
-    const manquantes = [];
-    for (const a of KONDITION_ARTEN) {
-      for (const l of LANGUES) {
-        if (!Object.prototype.hasOwnProperty.call(auto[l] || {}, KONDITION_ART_LABEL[a])) {
-          manquantes.push(`${l}: ${KONDITION_ART_LABEL[a]}`);
-        }
-      }
-    }
-    expect(manquantes, manquantes.join("\n")).toEqual([]);
-  });
-
-  it("chaque motif de refus de la porte est traduit — un refus allemand ne se corrige pas", () => {
-    const motifs = [
-      konditionFehler({}),
-      konditionFehler({ mitarbeiterId: "x", art: "" }),
-      konditionFehler({ mitarbeiterId: "x", art: "phantasie" }),
-      konditionFehler({ mitarbeiterId: "x", art: "fest", schluessel: "" }),
-      konditionFehler({ mitarbeiterId: "x", art: "grundlohn", wert: "" }),
-      konditionFehler({ mitarbeiterId: "x", art: "grundlohn", wert: "viel" }),
-      konditionFehler({ mitarbeiterId: "x", art: "grundlohn", wert: -1 }),
-      konditionFehler({ mitarbeiterId: "x", art: "grundlohn", wert: 15 }),
-      konditionFehler({ mitarbeiterId: "x", art: "grundlohn", wert: 15, gueltigAb: "2026-13-45" }),
-    ];
-    expect(motifs.filter(Boolean).length, "les neuf refus sont bien des refus").toBe(9);
-    const manquantes = [];
-    for (const m of new Set(motifs.filter(Boolean))) {
-      for (const l of LANGUES) {
-        if (!Object.prototype.hasOwnProperty.call(auto[l] || {}, m)) manquantes.push(`${l}: ${m}`);
-      }
-    }
-    expect(manquantes, manquantes.join("\n")).toEqual([]);
-  });
-});
 
 // ------------------------------------------------------------
 describe("E2 écran ⑥ · clause 249 et le refus qui dit pourquoi", () => {

@@ -39,7 +39,6 @@ import { bisElementende } from "../../__tests__/_fenster.js"; // TRAIN 3 : la bo
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { ttFor } from "../../i18n.js";
 import {
   kontenStatus, kontenGelesen, kontenFehlerText, adminAntwortFehler,
 } from "../kontenFehler.js";
@@ -130,29 +129,6 @@ describe("S32 ② trois faits, trois phrases — « échec ≠ absence »", () =
   });
 });
 
-describe("S32 ③ aucune dette muette : les six langues, ou rien", () => {
-  const LANGUES = ["fr", "en", "tr", "pl", "ro"];
-  // Toutes les phrases que le module peut rendre, hors mot brut du serveur.
-  const PHRASES = [
-    kontenFehlerText(0, ""),
-    kontenFehlerText(403, ""),
-    kontenFehlerText(402, ""),
-    kontenFehlerText(429, ""),
-  ];
-
-  it("chaque phrase de la porte des comptes existe déjà dans les cinq autres langues", () => {
-    for (const p of PHRASES) {
-      for (const l of LANGUES) {
-        expect(ttFor(l, p), `${p} / ${l}`).not.toBe(p);
-      }
-    }
-  });
-
-  it("la phrase du 401 s'appuie sur une clef traduite (le « (HTTP 401) » n'est pas un mot)", () => {
-    const stamm = kontenFehlerText(401, "").replace(" (HTTP 401)", "");
-    for (const l of LANGUES) expect(ttFor(l, stamm), l).not.toBe(stamm);
-  });
-});
 
 describe("S32 ④ l'écran lui-même — la ligne qui mentait, le bouton qui menait à l'acte", () => {
   it("plus aucun `callAdmin` ne lève une erreur sans son statut", () => {

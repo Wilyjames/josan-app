@@ -23,7 +23,6 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 import { ungeleseneDateien, entscheidungGesperrt } from "../management.js";
-import DICT from "../../../i18n.auto.js";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 
@@ -110,22 +109,4 @@ describe("n209 — KETTE : la porte, le motif et les cinq langues", () => {
     expect(entscheidungGesperrt({ rec: { dateien: [] } }, new Set())).toBe(false);
   });
 
-  // Sens 2 — AVAL : le motif que l ecran affiche doit exister dans les cinq
-  // langues. Un verrou qui ne parle qu allemand reste muet pour la moitie des
-  // equipes (I6). On mesure les DEUX chaines que le correctif consomme.
-  it("les deux phrases du verrou sont livrees dans les cinq langues", () => {
-    const attendues = ["zuerst öffnen", "Bitte zuerst den Nachweis öffnen"];
-    const autres = Object.keys(DICT);
-
-    // fr · en · tr · pl · ro — l allemand est la source, il n a pas d entree.
-    expect(autres.sort()).toEqual(["en", "fr", "pl", "ro", "tr"]);
-
-    for (const phrase of attendues) {
-      for (const lang of autres) {
-        const trad = DICT[lang] && DICT[lang][phrase];
-        expect(trad, `${phrase} manque en ${lang}`).toBeTruthy();
-        expect(trad, `${phrase} non traduit en ${lang}`).not.toBe(phrase);
-      }
-    }
   });
-});

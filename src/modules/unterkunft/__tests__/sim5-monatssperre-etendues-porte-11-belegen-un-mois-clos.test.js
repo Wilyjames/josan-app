@@ -49,7 +49,6 @@ import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { unterkunftRepository as U } from "../repository.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { _resetDemo } from "../../notifications/repository.js";
-import { ttFor } from "../../../i18n.js";
 import * as Tore from "../monatsTore.js";
 
 const AKTEUR = "SIM5-T5-Etendues-11";
@@ -172,13 +171,4 @@ describe("SIM5 T5 — porte ⑪ : belegen, une période qui touche un mois clos 
     expect(String(f && f.message), "c'est SA faute qui est nommée, pas le mois").toContain("Ende vor Beginn.");
   });
 
-  it("⑩ LES CINQ LANGUES : le conseil est un libellé neuf, et il est traduit", () => {
-    const satz = Tore.ZEITRAUM_RAT;
-    expect(satz, "le gabarit garde son marqueur").toContain("{tag}");
-    for (const lang of ["fr", "en", "tr", "pl", "ro"]) {
-      const t = ttFor(lang, satz);
-      expect(t, lang + " : traduit").not.toBe(satz);
-      expect(t, lang + " : le marqueur survit à la traduction").toContain("{tag}");
-    }
   });
-});

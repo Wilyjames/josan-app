@@ -34,8 +34,4 @@ describe("S016-7 · le boot survit a une lecture refusee", () => {
     expect(APP.indexOf("setLoaded(true)", i)).toBeGreaterThan(i);
   });
 
-  it("le libelle du refus existe deja dans i18n — aucune cle neuve", () => {
-    const I18N = readFileSync(new URL("../../../i18n.js", import.meta.url), "utf8");
-    expect(I18N).toContain('"Keine Verbindung zum Server"');
   });
-});

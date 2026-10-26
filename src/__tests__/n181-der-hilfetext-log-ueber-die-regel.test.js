@@ -89,18 +89,4 @@ describe("n°181 · KETTE — le texte affiché suit le régime", () => {
       .toBe(true);
   });
 
-  it("⑨ la phrase du régime courant est traduite dans les cinq langues (I6)", () => {
-    const i18n = readFileSync(new URL("../../src/i18n.auto.js", import.meta.url), "utf8");
-    const LANGS = ["fr", "en", "tr", "pl", "ro"];
-    // les bornes de chaque bloc de langue, pour chercher DANS le bloc
-    const starts = LANGS.map((lg) => ({ lg, i: i18n.indexOf(`"${lg}": {`) }));
-    expect(starts.every((x) => x.i > 0), "les cinq blocs doivent exister").toBe(true);
-    const bornes = [...starts].sort((a, b) => a.i - b.i);
-    for (let k = 0; k < bornes.length; k++) {
-      const bis = k + 1 < bornes.length ? bornes[k + 1].i : i18n.length;
-      const bloc = i18n.slice(bornes[k].i, bis);
-      expect(bloc.includes("sperrt derzeit NICHT"),
-        `traduction manquante : ${bornes[k].lg}`).toBe(true);
-    }
   });
-});

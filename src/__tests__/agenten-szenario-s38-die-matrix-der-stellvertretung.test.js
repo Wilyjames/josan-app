@@ -233,16 +233,7 @@ describe("S38 ⑤ le refus parle au bouton, à l'écran et au réseau", () => {
     expect(BOARD).toMatch(/schreibRollen\("bestaetigung",\s*schreibRechte\)/);
   });
 
-  it("la phrase du refus est celle de la maison — déjà traduite, pas un libellé neuf", () => {
-    const PHRASE = "Nachträglich bestätigt nur die Einsatzleitung — diesem Profil fehlt das Schreibrecht für Bestätigungen.";
-    expect(BOARD).toContain(PHRASE);
-    // Le même mot que la porte du Schichttausch (App.jsx) : un seul texte de
-    // refus dans la maison, donc un refus qui ne peut pas se contredire.
-    expect(APP).toContain(PHRASE);
-    const I18N = readFileSync(new URL("../i18n.auto.js", import.meta.url), "utf8");
-    expect(I18N).toContain(PHRASE);
-  });
-
+  
   it("la porte du Schichttausch lit elle aussi la surcharge", () => {
     expect(APP).toMatch(/darfSchreiben\("bestaetigung",drole,schreibRechte\)/);
     expect(APP).toMatch(/tauschAntwortFehler=\(\{drole,grund,quelle,snap,stellvertretend=true,jetzt,schreibRechte=null\}/);

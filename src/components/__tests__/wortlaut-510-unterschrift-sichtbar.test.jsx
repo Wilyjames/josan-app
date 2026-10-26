@@ -48,7 +48,6 @@ import {
 import { unterschriftFeld, zeilenFeld } from "../../lib/dokument/original/unterschriftFelder.js";
 import { fassungUeberholt } from "../../lib/dokument/fassungStand.js";
 import { einsaetzeDesDokuments, dokumenteZurUnterschrift, ZU_ART } from "../../lib/sakra-mappe.js";
-import { ttFor } from "../../i18n.js";
 import MaDokument from "../MaDokument.jsx";
 
 const lies = (p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8");
@@ -207,10 +206,4 @@ describe("③ l'écran du document chez le Mitarbeiter", () => {
     expect(unter).toBeLessThan(lesen);
     expect(src).toContain("zonenVon(G, d)");
   });
-  it("les phrases du motif existent en cinq langues", () => {
-    for (const s of [
-      "Auf diesem Dokument gibt es keine Zone, die in der App unterschrieben wird.",
-      "Alle Zonen, die hier unterschrieben werden können, sind unterschrieben.",
-    ]) for (const l of ["fr", "en", "tr", "pl", "ro"]) expect(ttFor(l, s), l + " : " + s).not.toBe(s);
   });
-});

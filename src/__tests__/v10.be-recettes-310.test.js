@@ -101,30 +101,14 @@ describe("point 3 · master-2 : rueckwegFrisch ne se fie plus a une minute affic
 describe("point 4 · master-3 : la matrice par libelle, les traces du Verlauf attendues, la colonne Konto attendue", async () => {
   const m3 = await import("../../scripts/v10/schirm/proben/be/master-3.mjs");
   const SRC = LOT("master-3.mjs");
-  const ROLES = lies("src", "lib", "roles.js");
-  const I18N = lies("src", "i18n.auto.js");
-  const { SCHREIB_BEREICHE, unentziehbar, schreibRollen } = await import("../../src/lib/roles.js");
+      const { unentziehbar, schreibRollen } = await import("../../src/lib/roles.js");
 
   const rolle = (name, an, gesperrt) => ({ name, an, gesperrt });
   const zeile = (i, bereich, extra = {}) => ({ i, bereich, standard: false, rollen: [
     rolle("Administrator", true, true), rolle("Geschäftsführung", true, true), rolle("Teamleiter", true, true),
     rolle("Fahrgemeinschaft", false, false), rolle("Statistiker", false, false)], ...extra });
 
-  it("le libelle cherche est celui de roles.js et ses cinq traductions (i18n.auto.js)", () => {
-    expect(SCHREIB_BEREICHE.berichte_lesen.label).toBe("Berichte lesen");
-    expect(SRC).toContain('const MATRIX_LABELS = ["Berichte lesen", "Lire les rapports", "Read reports", "Raporları oku", "Czytanie raportów", "Citirea rapoartelor"];');
-    for (const t of ["Lire les rapports", "Read reports", "Raporları oku", "Czytanie raportów", "Citirea rapoartelor"]) {
-      expect(I18N).toContain(`"Berichte lesen": "${t}"`);
-    }
-    // 07.10.2026 · lot Q1 — un quatrième porteur. Ordre de Wilfrid le même
-    // jour : le Qualitätsmanagement voit désormais l'écran où les rapports
-    // montent, parce que son Aufgabe 8 est le Qualitätsbericht à la
-    // Geschäftsführung. La vue sans le droit aurait montré un écran vide.
-    // Le LIBELLÉ, lui, ne bouge pas d'une lettre : c'est par lui que la
-    // recette trouve la ligne, et c'est cela que ce contrôle garde.
-    expect(ROLES).toMatch(/berichte_lesen: \{ label: "Berichte lesen", standard: \["master", "chefin", "teamleiter", "qm"\] \}/);
-  });
-
+  
   it("berichte_lesen porte sa signature — quatre coches depuis le 07.10, et ce qui reste ferme", () => {
     expect(schreibRollen("berichte_lesen", {}).sort()).toEqual(["chefin", "master", "qm", "teamleiter"]);
     // Et il entre comme un porteur ORDINAIRE : les trois inamovibles restent

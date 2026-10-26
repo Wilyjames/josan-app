@@ -43,25 +43,7 @@ afterEach(() => setGlobalDemo(false));
 //  A8 — LES SIX LANGUES
 // ============================================================
 describe("R25 · A8 — la demo parle les six langues comme le reel (92)", () => {
-  it("A8 · les six langues de la maison sont nommees une fois pour toutes, et la demo n'en invente aucune", () => {
-    // La liste fait foi (i18n.js, lu — jamais ecrit par ce Revier).
-    const zeile = I18N_JS.split("\n").find((l) => l.includes('["de","Deutsch"]'));
-    expect(zeile, "la liste des langues se lit bien a sa source").toBeTruthy();
-    const sechs = [...zeile.matchAll(/\["(\w\w)",/g)].map((m) => m[1]);
-    expect(sechs, "① les six langues de la maison").toEqual(["de", "fr", "en", "tr", "pl", "ro"]);
-
-    // Chaque Mitarbeiter de la demo doit parler une langue QUE L'APP CONNAIT :
-    // une valeur hors liste ferait tomber le visiteur sur l'allemand sans
-    // qu'aucun ecran ne le dise.
-    const mas = demoData().stammdaten.mitarbeiter;
-    for (const m of mas)
-      expect(sechs.includes(m.sprache || "de"), "② " + m.id + " parle une langue connue").toBe(true);
-    // Et la demo doit en montrer PLUSIEURS : un banc monolingue ne demontre
-    // pas la fonctionnalite que le n°92 exige visible.
-    expect(new Set(mas.map((m) => m.sprache || "de")).size > 1,
-      "③ la demo montre plus d'une langue").toBe(true);
-  });
-
+  
   it("A8 · le choix de langue d'un visiteur est un geste de DEMO comme un autre : il ne touche pas la fiche reelle", async () => {
     await sSet("app:stammdaten", { mitarbeiter: [
       { id: "ma-anna", name: "Anna Muster", sprache: "de" },

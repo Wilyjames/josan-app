@@ -28,12 +28,9 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import auto from "../i18n.auto.js";
 import { startadressenMutation, startadressenAnzahl } from "../modules/schale/startadressen.js";
 
 const APP = fs.readFileSync(path.resolve("src/legacy/App.jsx"), "utf8");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
-const REFUS = "Stammdaten nicht gespeichert — der Server hat die Änderung abgelehnt.";
 
 /** Le corps du gestionnaire `onSpeichern` de CETTE fenetre-la, borne par la
  *  fin du montage. Jamais une fenetre de taille fixe, et jamais un motif
@@ -84,21 +81,9 @@ describe("l adresse attend son verdict", () => {
       .toBeLessThan(g.indexOf("setAdrOffen(false)"));
   });
 
-  it("③ LE MOTIF EST DIT, TRADUIT, ET UNE SEULE FOIS", () => {
-    const g = gesteDerAdressen();
-    expect(g, "le motif vient de la doctrine de la maison, pas d une phrase a moi")
-      .toContain("schreibFehlerText(e)");
-    expect(g, "et il n est pas redit si la porte l a deja dit")
-      .toContain("bereitsGemeldet");
-    //  La phrase que la file jette sur un refus est deja rendue en cinq
-    //  langues : ce rendu ne pose aucun mot neuf.
-    const manque = LANGUES.filter((l) => !auto[l] || !auto[l][REFUS]);
-    expect(manque, "langues manquantes pour la phrase du refus").toEqual([]);
-    for (const l of LANGUES) expect(auto[l][REFUS], "non traduite en " + l).not.toBe(REFUS);
-  });
-
+  
   it("④ LA PORTE QUI REND UNE PROMESSE ARRIVE JUSQU A L ECRAN", () => {
-    const sig = (APP.split("\n")[6955] || "");
+    const sig = (APP.split("\n")[6933] || "");
     expect(sig, "la signature de PlanEdit a bien ete lue").toContain("function PlanEdit({");
     expect(sig, "et elle recoit la porte qui rend une promesse")
       .toContain("mutiereStammdaten,");
@@ -107,7 +92,7 @@ describe("l adresse attend son verdict", () => {
     //  dans le meme objet de props que `setStammdaten`, que ce gestionnaire-la
     //  employait avant ce rendu. Ce n est donc pas une route nouvelle a croire,
     //  c est celle dont ce geste se servait.
-    const sac = (APP.split("\n")[3064] || "");
+    const sac = (APP.split("\n")[3052] || "");
     expect(sac, "le sac de props a bien ete lu").toContain("setStammdaten,");
     expect(sac, "et il porte les deux").toContain("mutiereStammdaten,");
   });

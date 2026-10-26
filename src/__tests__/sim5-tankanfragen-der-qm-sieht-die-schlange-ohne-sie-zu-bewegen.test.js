@@ -40,7 +40,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
-import { ansichtenVon, DISPO_ALLOW } from "../lib/roles.js";
+import { ansichtenVon } from "../lib/roles.js";
 
 const lies = (p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8");
 const APP = lies("src/legacy/App.jsx");
@@ -140,7 +140,7 @@ describe("SIM5 · QM -> Tankanfragen — voir n'est pas agir", () => {
       const lignes = APP.split("\n");
       const BORNE = "// --- Montage assure par src/main.jsx (App deja exporte plus haut) ---";
       expect(lignes.filter((l) => l === BORNE)).toHaveLength(1);
-      expect(lignes.indexOf(BORNE) + 1).toBe(22161);
+      expect(lignes.indexOf(BORNE) + 1).toBe(22088);
     });
   });
 });

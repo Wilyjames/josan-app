@@ -158,34 +158,8 @@ describe("S21/KONF2 ① — les faits de l'ecran, lus dans App.jsx (le faux-ecra
     expect(APP).toMatch(/\{tt\("Zusätze"\)\}/);
   });
 
-  it("« Sprache » est la 6e colonne de SA table (index 5), et la 9e de la page (index 8)", () => {
-    const i = APP.indexOf('<thead><tr><th>{tt("Name")}</th>');
-    expect(i, "la ligne d'en-tete de la table MITARBEITER").toBeGreaterThan(-1);
-    const entete = APP.slice(i, APP.indexOf("</thead>", i));
-    const rangs = [...entete.matchAll(/<th[ />]/g)].map((m) => m.index);
-    const rangSprache = entete.indexOf('<th>{tt("Sprache / Language")}</th>');
-    expect(rangs.filter((r) => r < rangSprache).length,
-      "Name · Startpunkt · Telefon · Geburtstag · E-Mail, puis Sprache").toBe(5);
-    // Une seule ligne d'en-tete, aucun colspan : la structure « groupee »
-    // soupconnee par la voie2 n'existe pas.
-    expect(entete).not.toMatch(/colspan/i);
-    expect(entete.match(/<tr>/g) || []).toHaveLength(1);
-    // Le 3 qui manque pour faire 8 : la table des Schreibrechte, juste avant.
-    expect(APP).toMatch(/<thead><tr><th>\{tt\("Bereich"\)\}<\/th><th>\{tt\("Rollen"\)\}<\/th><th\/><\/tr><\/thead>/);
-    const faux = ecranStammdaten();
-    expect(faux.entetesGlobales.findIndex((t) => /sprache/i.test(t)),
-      "3 (Schreibrechte) + 5 (MITARBEITER) = 8 — le rang exact lu par la voie2").toBe(8);
+  
   });
-
-  it("la cellule Sprache porte son data-lbl et le selecteur des six langues", () => {
-    // 08.10.2026 · Wortlaut 459 : la liste native est devenue <JosanWahl>, meme verrou.
-    expect(APP).toMatch(/<td data-lbl=\{tt\("Sprache \/ Language"\)\}><(?:select|JosanWahl)/);
-    expect(APP).toMatch(/\{LANGS\.map\(\(\[k\]\)=><option key=\{k\} value=\{k\}>\{k\.toUpperCase\(\)\}<\/option>\)\}/);
-    const i18n = readFileSync(new URL("../../../i18n.js", import.meta.url), "utf8");
-    const ligne = i18n.split("\n").find((l) => l.includes("const LANGS="));
-    for (const k of CODES_LANGUE) expect(ligne, `LANGS porte « ${k} »`).toContain(`"${k}"`);
-  });
-});
 
 describe("S21/KONF2 ② — L4 : le faux rouge rejoue, puis ferme", () => {
   it("l'ancien instrument ne pouvait PAS lire la colonne — il changeait de table", () => {

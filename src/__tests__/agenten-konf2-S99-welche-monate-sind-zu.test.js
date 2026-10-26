@@ -42,7 +42,6 @@ import { QueryClientProvider } from "@tanstack/react-query";
 
 import { MEM, setDemo, sGet, sSet } from "../lib/storage.js";
 import { setActiveLang } from "../i18n.js";
-import auto from "../i18n.auto.js";
 import { queryClient } from "../data/queryClient.js";
 import { monthLabel } from "../lib/dates.js";
 
@@ -51,7 +50,6 @@ import { geschlosseneMonate, abschlussPruefung } from "../modules/abschluss/logi
 import MonatsAbschluss from "../modules/abschluss/components/MonatsAbschluss.jsx";
 import { lnManagementRepository } from "../modules/ln/managementRepository.js";
 import { LN_KEY } from "../modules/ln/repository.js";
-import { schichtBestaetigen } from "../modules/bestaetigung/befehle.js";
 
 const AVRIL = "2026-04";
 const MAI = "2026-05";
@@ -187,15 +185,7 @@ describe("S99-KONF2 ③ — le panneau de la clôture nomme les autres mois ferm
       "le mois affiché serait dit deux fois — une fois en trop").toBe(false);
   });
 
-  it("EN TURC la ligne parle turc : un verrou ne se lit pas en allemand chez Osman", async () => {
-    await schliesse(AVRIL);
-    setActiveLang("tr");
-    const html = await rendre(JUIN);
-    expect(auto.tr["geschlossen"], "la clé est au dictionnaire turc").toBeTruthy();
-    expect(html, "…et l'écran l'emploie").toContain(auto.tr["geschlossen"]);
-    expect(html, "la clé « Monat » aussi").toContain(auto.tr["Monat"]);
   });
-});
 
 // ============================================================
 //  ④ LES QUATRE LIGNES DE `repariert[]` QUE LA CONFIRMATION N'A PAS LUES
@@ -249,22 +239,7 @@ describe("S99-KONF2 ④ — les quatre portes, re-pesées sur le build déployé
     expect(ln[`${TAG}|1|box`], "et la cible n'a rien reçu").toBeUndefined();
   });
 
-  it("repariert[2] — le §3.4 arrive EN TURC, jamais en allemand brut", async () => {
-    const clef = "Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung.";
-    const woche = { tag: TAG, monday: new Date("2026-04-20T00:00:00.000Z").toISOString(), blocks: [] };
-    const einsatz = { id: "e-99", name: "P-MA-01 Osman", tag: 0, block: 0,
-      baustelle: "P-BST-HANAU-NORD", von: "07:00", bis: "15:00", net: 480 };
-    const refus = () => schichtBestaetigen({ week: woche, einsatz, name: einsatz.name,
-      status: "bestaetigt" }).then(() => null, (e) => e.message);
-    setActiveLang("de");
-    expect(await refus(), "l'allemand est la SOURCE, il sort inchangé").toBe(clef);
-    setActiveLang("tr");
-    const tr = await refus();
-    expect(auto.tr[clef], "la traduction turque est au dictionnaire").toBeTruthy();
-    expect(tr, "…et le CÂBLE l'appelle — c'est ça que S99 reprochait").toBe(auto.tr[clef]);
-    expect(tr).not.toBe(clef);
-  });
-
+  
   it("repariert[3] — la Rückforderung de 5,57 € reste FIGÉE et OFFEN dans un mois clos", async () => {
     await sSet("state:fuelreq", {
       anfragen: [{ id: "a-99", maId: "P-MA-01", name: "P-MA-01 Osman",

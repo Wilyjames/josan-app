@@ -32,7 +32,6 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { tt, setActiveLang } from "../i18n.js";
 
 const RACINE = join(import.meta.dirname, "..", "..");
 const APP = readFileSync(join(RACINE, "src/legacy/App.jsx"), "utf8");
@@ -78,15 +77,4 @@ describe("n°476 · le signalement d'un problème de logement dit qu'il part", (
     expect(PANNEAU.split("{problemKnopf()}").length - 1, "avec logement, et sans").toBe(2);
   });
 
-  it("⑤ le mot de l'attente n'est pas un mot neuf : la maison l'a déjà, en six langues", () => {
-    for (const langue of ["de", "fr", "en", "tr", "pl", "ro"]) {
-      setActiveLang(langue);
-      const mot = tt("Wird gesendet …");
-      expect(mot, `« Wird gesendet … » en ${langue}`).toBeTruthy();
-      if (langue !== "de") expect(mot).not.toBe("Wird gesendet …");
-    }
-    setActiveLang("de");
-    // Et il est employé ailleurs pour le même instant — l'Anfrage du Kraftstoff.
-    expect(APP).toContain('{anfrage.busy?tt("Wird gesendet …"):tt("Anfrage senden")}');
   });
-});

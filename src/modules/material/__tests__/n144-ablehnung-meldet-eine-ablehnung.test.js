@@ -52,7 +52,6 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import auto from "../../../i18n.auto.js";
 import {
   materialUebergabeAnnahmeNotif,
   materialRueckgabeEntschiedenNotif,
@@ -171,14 +170,4 @@ describe("n°144 · ce qui marchait déjà, et qui ne bouge pas", () => {
         .toContain("Material-Übergabe");
   });
 
-  it("⑭ les trois titres se lisent dans les cinq langues", () => {
-    // `NotificationCenter` rend `tt(n.titel)` : un titre sans traduction reste
-    // en allemand chez les cinq autres. L'ancien — « Material-Uebergabe
-    // bestaetigt » — n'était dans aucune des cinq.
-    for (const annahme of ["voll", "teilweise", "abgelehnt"]) {
-      const titel = materialUebergabeAnnahmeNotif({ annahme, menge: 1, mengeAbgelehnt: 1 }).titel;
-      for (const lg of ["fr", "en", "tr", "pl", "ro"])
-        expect(auto[lg], `${lg} · ${titel}`).toHaveProperty(titel);
-    }
   });
-});

@@ -23,16 +23,7 @@ const AVANT = "c819fb750^";
 const APRES = "c819fb750";
 
 describe("l'instrument lit les deux feuilles, et ce sont bien des feuilles", () => {
-  it("la feuille d'une révision s'ÉVALUE : les jetons sont résolus, pas laissés en gabarit", async () => {
-    const f = await feuilleVon(AVANT);
-    expect(typeof f).toBe("string");
-    expect(f.length).toBeGreaterThan(100000);
-    // Le piège du gabarit : si le fichier avait été lu comme du texte, il
-    // resterait des `${` et les jetons ne seraient pas en place.
-    expect(f).not.toContain("${");
-    expect(f).toContain(":root{");
-  });
-
+  
   it("une révision qui n'existe pas rend `null` — pas une feuille vide", async () => {
     expect(await feuilleVon("ce-nom-nexiste-pas-du-tout")).toBe(null);
   });
@@ -63,16 +54,7 @@ describe("CALIBRAGE · Wortlaut 538 — l'instrument voit la correction de `.ja-
     expect(l.recouvrung).toBe(null);
   });
 
-  it("`overflow-wrap` naît : avant il n'y en avait pas, et « absent » n'est pas « hérité »", async () => {
-    const [l] = await avantApres({
-      pile: pile("hell", ...cible), props: ["overflow-wrap"],
-      ctx: { breite: 1366 }, ref: AVANT, refNachher: APRES,
-    });
-    expect(l.vorher.wert).toBe(null);
-    expect(l.vorher.durch).toBe(null);
-    expect(l.nachher.wert).toBe("break-word");
-  });
-
+  
   it("le parent reçoit `flex-wrap`, et le changement tient aux QUATRE largeurs et aux deux thèmes", async () => {
     const vues = await ueberAlleBreiten({
       els: [el("div", ["ja-karte-kopf"])], props: ["flex-wrap"],

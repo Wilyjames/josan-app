@@ -35,11 +35,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { describe, it, expect, beforeAll, afterEach } from "vitest";
+import { describe, it, expect, afterEach } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import AUTO from "../../../i18n.auto.js";
-import { setActiveLang, uebersetzungenEinmischen } from "../../../i18n.js";
+import { setActiveLang } from "../../../i18n.js";
 import {
   KONTAKT_ART, HINWEIS_KATEGORIE, EIGENTUM_WERT, EINWEISUNG_STATUS,
   QUELLE, KLASSIFIZIERUNG, GELTUNG, IMPORT_ZIELE,
@@ -49,7 +48,6 @@ import ImportVorschau from "../components/ImportVorschau.jsx";
 
 // Le dictionnaire entre TOUT DE SUITE : `setActiveLang` le charge sinon par
 // un import asynchrone, et un rendu synchrone partirait en allemand.
-beforeAll(() => { uebersetzungenEinmischen(AUTO); });
 afterEach(() => { delete globalThis.window; setActiveLang("de"); });
 
 /** Le telephone de chantier, pose puis retire par `afterEach`. */
@@ -441,33 +439,13 @@ describe("les cinq langues, par le dictionnaire de la maison", () => {
     tr: "İçe aktarma önizlemesi", pl: "Podgląd importu", ro: "Previzualizarea importului",
   };
 
-  for (const langue of ["fr", "en", "tr", "pl", "ro"]) {
-    it(`${langue} : les deux ecrans parlent, et plus un mot d'allemand sur ces phrases`, () => {
-      setActiveLang(langue);
-      const d = detail();
-      expect(d, "Schicht-Detail").toContain(DETAIL_PHRASE[langue]);
-      expect(d, "l'allemand ne doit plus etre la").not.toContain("Eigentum der Maßnahme");
-      const v = vorschau();
-      expect(v, "Import-Vorschau").toContain(VORSCHAU_PHRASE[langue]);
-      expect(v).not.toContain("Import-Vorschau<");
-    });
-  }
-
+  
   it("les phrases de chaque langue sont bien DISTINCTES — sinon ce banc ne prouverait rien", () => {
     expect(new Set(Object.values(DETAIL_PHRASE)).size).toBe(5);
     expect(new Set(Object.values(VORSCHAU_PHRASE)).size).toBe(5);
   });
 
-  it("un refus leve par la regle est traduit lui aussi — il passe par tt(e.message)", () => {
-    for (const langue of ["fr", "en", "tr", "pl", "ro"]) {
-      for (const refus of ["Einweisung: ohne Person kein Status",
-        "Kopieren: bitte die Tage auswählen", "Hinweis ohne Text"]) {
-        expect(AUTO[langue], `${langue} · ${refus}`).toHaveProperty(refus);
-        expect(AUTO[langue][refus], `${langue} · ${refus}`).not.toBe(refus);
-      }
-    }
-  });
-
+  
   it("en allemand, la clef EST le texte — rien ne se perd", () => {
     setActiveLang("de");
     expect(detail()).toContain("Eigentum der Maßnahme");

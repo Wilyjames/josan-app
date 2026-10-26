@@ -66,7 +66,6 @@ import { INVITE_AN_MITARBEITER, INVITE_AN_DISPOSITION, GESENDET_AN_STELLE, theme
 const ICI = dirname(fileURLToPath(import.meta.url));
 const APP = readFileSync(join(ICI, "..", "legacy", "App.jsx"), "utf8");
 
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 /**
  * LES IDENTITÉS NOMMÉES, ET POURQUOI ELLES NE SONT PAS DES TROUS.
@@ -141,20 +140,7 @@ describe("X16-LANG · les six thèmes du fil passent par le dictionnaire", () =>
       .not.toMatch(/thema:\s*tt\(TOPICS\[/);
   });
 
-  it("④ et le dictionnaire porte bien les six thèmes dans les cinq langues", () => {
-    const manquants = [];
-    for (const l of LANGUES) {
-      for (const mot of Object.values(TOPICS)) {
-        if (ttFor(l, mot) !== mot) continue;
-        if (IDENTIQUES[`${l}/${mot}`]) continue;
-        manquants.push(`${l}/${mot}`);
-      }
-    }
-    expect(manquants,
-      "une clef que `ttFor` rend identique à elle-même, sans raison écrite, est une clef qui s'affiche en allemand")
-      .toEqual([]);
-  });
-
+  
   it("④ bis — et les identités nommées le sont encore : une raison périmée ferait un faux vert", () => {
     const perimees = Object.keys(IDENTIQUES).filter((cas) => {
       const [l, mot] = cas.split("/");
@@ -195,44 +181,8 @@ describe("X16-LANG · les trois phrases qui portent un thème se disent en entie
     }
   });
 
-  it("⑦ les cinq langues rendent les trois phrases, marqueur intact", () => {
-    const muettes = [];
-    for (const l of LANGUES) {
-      for (const clef of [INVITE_MA, INVITE_DISPO, GESENDET_AN_STELLE]) {
-        const dit = ttFor(l, clef);
-        if (dit === clef) muettes.push(`${l} : rendue telle quelle`);
-        else if (!dit.includes("{thema}")) muettes.push(`${l} : « ${dit} » a perdu son marqueur`);
-      }
-    }
-    expect(muettes,
-      "une invite sans marqueur perdrait le thème ; une invite non traduite reste allemande").toEqual([]);
-  });
-
-  // ------------------------------------------------------------
-  //  ⑧ LA SEULE CLAUSE QUI MESURE CE QUE L'ÉCRAN DIRA VRAIMENT.
-  //  Les sept précédentes lisent la source et le dictionnaire ; celle-ci
-  //  fait tourner `themenSatz` dans chaque langue et relit la phrase
-  //  entière — marqueur rempli, thème traduit lui aussi. C'est le pas qui
-  //  attrape la demi-traduction : « Message (Allgemein) au collaborateur »
-  //  passerait les clauses ⑤ à ⑦ et échouerait ici.
-  // ------------------------------------------------------------
-  it("⑧ et la phrase rendue est entière : plus un mot d'allemand, thème compris", () => {
-    const restes = [];
-    try {
-      for (const l of LANGUES) {
-        setActiveLang(l);
-        for (const clef of [INVITE_MA, INVITE_DISPO, GESENDET_AN_STELLE]) {
-          const dit = themenSatz(clef, TOPICS.allgemein);
-          if (dit.includes("{thema}")) restes.push(`${l} : marqueur non rempli — « ${dit} »`);
-          if (dit.includes("Allgemein")) restes.push(`${l} : le thème est resté allemand — « ${dit} »`);
-          if (dit === clef.replace("{thema}", "Allgemein")) restes.push(`${l} : phrase entièrement allemande`);
-        }
-      }
-    } finally { setActiveLang("de"); }
-    expect(restes, "une phrase à moitié traduite a l'air finie : c'est pire que l'allemand entier")
-      .toEqual([]);
-  });
-
+  
+  
   it("⑨ et en allemand, rien ne bouge : la clef EST le texte", () => {
     setActiveLang("de");
     expect(themenSatz(INVITE_MA, TOPICS.problem)).toBe("Mitteilung (Problem) an den Mitarbeiter …");

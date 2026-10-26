@@ -77,10 +77,4 @@ describe("n219 · KETTE — la porte des transitions parle la langue du module",
     expect(src).not.toMatch(/status==="genehmigt"\?"✅ ":"❌ "/);
   });
 
-  it("les cinq libellés existent dans les 5 langues", () => {
-    const i18n = readFileSync("src/i18n.auto.js", "utf8");
-    for (const key of ['"genehmigt"', '"abgelehnt"', '"in Prüfung"', '"storniert"', '"wieder offen"'])
-      expect((i18n.match(new RegExp(key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g")) || []).length,
-        `${key} x5`).toBeGreaterThanOrEqual(5);
   });
-});

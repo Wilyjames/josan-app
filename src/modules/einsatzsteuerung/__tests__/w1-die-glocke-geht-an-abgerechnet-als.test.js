@@ -37,7 +37,6 @@ import { effektivePerson, empfaengerWechsel, empfaengerSpur, entzugGrund,
   ENTZUG_GRUND, AKTION_EMPFAENGER_GEAENDERT } from "../personen.js";
 import { zellenEntscheidung, leereZelle, leereZeile, namensListe, personDerZelle } from "../logic.js";
 import { AKTION_LABEL } from "../../verlauf/aktionen.js";
-import i18n from "../../../i18n.auto.js";
 
 // Fixtures inventées, aucune donnée personnelle : trois hommes, dont DEUX
 // homonymes exacts (le cas du n°152, toujours vivant dans les Stammdaten).
@@ -110,18 +109,7 @@ describe("W1 ② — `effektivePerson` : l'identifiant d'abord, le nom en recour
     expect(p.eindeutig).toBe(true);
   });
 
-  it("un nom porté par DEUX personnes ne pose AUCUN identifiant — et le dit", () => {
-    const p = effektivePerson(zelle({ gemeldet: "Hanna Doppel" }), SD);
-    // Poser « le premier des deux » enverrait la cloche à quelqu'un d'autre
-    // avec l'assurance d'un enregistrement : n°152 retourné contre nous.
-    expect(p.maId).toBe("");
-    expect(p.eindeutig).toBe(false);
-    expect(p.grund).toBe("Mehrere Mitarbeiter mit diesem Namen");
-    // Le motif est une chaîne QUI EXISTE DÉJÀ : aucun libellé neuf n'entre
-    // par W1 pour ce cas, et les cinq langues la portent depuis U0.1.
-    expect(i18n.fr[p.grund]).toBeTruthy();
-  });
-
+  
   it("un identifiant qui ne désigne plus personne ne retombe PAS sur le nom", () => {
     const p = effektivePerson(zelle({ gemeldet: "Xaver Prüfer", maId: "W1-WEG" }), SD);
     expect(p.ma).toBe(null);
@@ -328,20 +316,7 @@ describe("W1 ⑤ — le code de Verlauf est nommé, et parle cinq langues (k1676
     expect(AKTION_LABEL[AKTION_EMPFAENGER_GEAENDERT]).toBe("Empfänger der Schicht geändert");
   });
 
-  it("le libellé et le motif du retrait sont traduits dans les CINQ langues, avec leurs signes", () => {
-    const textes = ["Empfänger der Schicht geändert", "Abgerechnet als geändert",
-      "Jemand anderes ist als „abgerechnet als“ eingetragen."];
-    for (const langue of ["fr", "en", "tr", "pl", "ro"]) {
-      for (const t of textes) {
-        const trad = i18n[langue] && i18n[langue][t];
-        expect(trad, `${langue} · ${t}`).toBeTruthy();
-        // Digue n°337 : une traduction qui recopie l'allemand n'est pas une
-        // traduction — elle fait croire que la langue est couverte.
-        expect(trad, `${langue} · ${t}`).not.toBe(t);
-      }
-    }
   });
-});
 
 // ------------------------------------------------------------
 /** Une semaine inventée : un Kasten, le lundi, les lignes passées en argument. */

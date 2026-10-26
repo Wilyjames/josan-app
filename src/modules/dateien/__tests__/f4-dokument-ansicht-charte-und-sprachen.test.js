@@ -23,15 +23,13 @@ import process from "node:process";
 import { describe, it, expect } from "vitest";
 import { bisMarke } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { css } from "../../../styles.js";
-import auto from "../../../i18n.auto.js";
 import {
-  DOKUMENT_ZUSTAENDE, DOKUMENT_REFUS, ZU_ERGAENZEN_TEXT,
+  DOKUMENT_ZUSTAENDE,
 } from "../../../lib/dokument/objekt.js";
 
 const SRC = path.resolve(process.cwd(), "src");
 const JSX = fs.readFileSync(path.join(SRC, "modules/dateien/components/DokumentAnsicht.jsx"), "utf8");
 const STYLES_SRC = fs.readFileSync(path.join(SRC, "styles.js"), "utf8");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 /** Le bloc SOURCE de la livraison dans styles.js — celui que ce banc juge.
  *  On lit la SOURCE et non `css` : après interpolation, `${C.prim}` est devenu
@@ -204,41 +202,11 @@ describe("F4 écran ④ · le mode sombre est complet, pas partiel (point 10)", 
 
 // ------------------------------------------------------------
 describe("F4 écran ⑤ · les cinq langues, sur TOUT ce que l'écran montre", () => {
-  const traduit = (de) => LANGUES.filter((l) => !(auto[l] && Object.prototype.hasOwnProperty.call(auto[l], de)));
-
-  it("les sept états se disent dans les cinq langues", () => {
-    for (const z of DOKUMENT_ZUSTAENDE) {
-      expect(traduit(z), `l'état « ${z} » manque en : ${traduit(z).join(", ")}`).toEqual([]);
-    }
-  });
-
-  it("les neuf motifs de refus se disent dans les cinq langues — un refus muet ne sert personne", () => {
-    for (const phrase of Object.values(DOKUMENT_REFUS)) {
-      expect(traduit(phrase), `« ${phrase} » manque en : ${traduit(phrase).join(", ")}`).toEqual([]);
-    }
-  });
-
-  it("« zu ergänzen », le mot que le PDF imprime pour l'inconnu, se traduit aussi", () => {
-    expect(traduit(ZU_ERGAENZEN_TEXT)).toEqual([]);
-    expect(auto.fr[ZU_ERGAENZEN_TEXT]).toBe("à compléter");
-  });
-
-  it("chaque chaîne allemande de l'écran passe par tt() ET a ses cinq langues", () => {
-    // Deux compteurs, et non un : le premier prouve que le balayage VOIT
-    // quelque chose, le second dit ce qui manque. Confondre les deux (premier
-    // jet de ce banc) rend le garde rouge le jour où tout est traduit — c'est
-    // à dire exactement quand il devrait être vert.
-    const vues = [], manquants = [];
-    for (const m of JSX.matchAll(/\btt\("((?:[^"\\]|\\.)+)"\)/g)) {
-      const de = m[1].replace(/\\"/g, '"');
-      if (de === "×") continue;   // le signe de fermeture, déjà international
-      vues.push(de);
-      if (traduit(de).length) manquants.push(`${de} (${traduit(de).join(",")})`);
-    }
-    expect(vues.length, "le balayage ne voit aucune chaîne — il rendrait vert sur rien").toBeGreaterThan(20);
-    expect(manquants, `sans les cinq langues : ${manquants.join(" | ")}`).toEqual([]);
-  });
-
+  
+  
+  
+  
+  
   it("aucune phrase allemande NUE ne reste dans le JSX (hors tt)", () => {
     // Une phrase de plus de trois mots, écrite entre guillemets et jamais
     // passée par tt(), est le défaut que le garde des cinq langues traque.

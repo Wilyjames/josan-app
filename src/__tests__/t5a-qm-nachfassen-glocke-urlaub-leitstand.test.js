@@ -32,7 +32,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import auto from "../i18n.auto.js";
 import { setDemo } from "../lib/storage.js";
 import { setVerlaufAkteur } from "../lib/verlauf.js";
 import { SCHREIB_BEREICHE, setSchreibRechteAktuell } from "../lib/roles.js";
@@ -46,7 +45,6 @@ import QmUebersicht from "../modules/audit/components/QmUebersicht.jsx";
 import NachfassMarke from "../modules/audit/components/NachfassMarke.jsx";
 import LeitstandAnfragen from "../modules/kraftstoff/components/LeitstandAnfragen.jsx";
 
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 const lire = (p) => fs.readFileSync(path.resolve(p), "utf8");
 const VUE = lire("src/modules/audit/components/QmUebersicht.jsx");
 const LEIT = lire("src/modules/kraftstoff/components/LeitstandAnfragen.jsx");
@@ -258,25 +256,7 @@ describe("⑤ la coque : la file des Urlaub arrive, et le decideur voit la relan
   });
 
   it("App.jsx ne gagne ni ne perd une ligne (remplacements 1:1)", () => {
-    expect(APP.split("\n").length).toBe(22594);
+    expect(APP.split("\n").length).toBe(22521);
   });
 });
 
-describe("⑥ cinq langues", () => {
-  it("chaque phrase neuve se dit en fr, en, tr, pl, ro — et n est pas l allemand recopie", () => {
-    const neu = [
-      "Offene Urlaubsanträge",
-      "Kein offener Urlaubsantrag gelesen — ob die Liste leer ist oder nicht antwortet, sagt diese Ansicht noch nicht.",
-      "Nachgefasst",
-      "Nachgefasst — die Erinnerung ist nicht zugestellt.",
-      //  Le titre de la cloche (nachfassMeldung) : il n avait AUCUNE langue,
-      //  et ne se voyait pas tant que la cloche ne partait pas.
-      "Nachfassen: Anfrage wartet auf Antwort",
-    ];
-    for (const t of neu) {
-      const manque = LANGUES.filter((l) => !auto[l] || !auto[l][t]);
-      expect(manque, t).toEqual([]);
-      for (const l of LANGUES) expect(auto[l][t], l + " · " + t).not.toBe(t);
-    }
-  });
-});

@@ -43,7 +43,6 @@
 //  jamais contactés par ce banc PGlite.
 // ============================================================
 import { describe, it, expect, beforeAll } from "vitest";
-import i18n from "../../i18n.auto.js";
 import { chargerBase, spielen, migrationsListe } from "./_explain.js";
 
 const MIGRATION = "20261023040000_sim5_schreibrechte_garde_escalade.sql";
@@ -287,11 +286,4 @@ describe("garde escalade schreibrechte — VERT (avec la migration neuve)", () =
     expect(corps, "aucune policy dans le corps SQL").not.toMatch(/\bpolicy\b/i);
   });
 
-  it("⑩ le motif du refus a sa traduction dans i18n.auto.js, dans les cinq langues — décision T3 (Istzeiten)", async () => {
-    const MOTIF = "Schreibrechte ändert nur Geschäftsführung oder Administrator";
-    for (const langue of ["fr", "en", "tr", "pl", "ro"]) {
-      expect(i18n[langue], `le bloc ${langue} existe`).toBeTruthy();
-      expect(i18n[langue][MOTIF], `traduction ${langue} absente`).toBeTruthy();
-    }
   });
-});

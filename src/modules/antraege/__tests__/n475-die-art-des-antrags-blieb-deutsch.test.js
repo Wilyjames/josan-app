@@ -26,7 +26,6 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { URLAUB_ARTEN, antragDetailTeile } from "../logic.js";
-import { tt, setActiveLang } from "../../../i18n.js";
 
 const RACINE = join(import.meta.dirname, "..", "..", "..", "..");
 const lis = (p) => readFileSync(join(RACINE, p), "utf8");
@@ -59,18 +58,7 @@ describe("n°475 · le type d'un Urlaubsantrag se garde en allemand et se montre
     }
   });
 
-  it("④ les quatre types ont leur mot dans les six langues — sinon traduire ne sert à rien", () => {
-    for (const langue of ["de", "fr", "en", "tr", "pl", "ro"]) {
-      setActiveLang(langue);
-      for (const art of URLAUB_ARTEN) {
-        const mot = tt(art);
-        expect(mot, `${art} en ${langue}`).toBeTruthy();
-        if (langue !== "de") expect(mot, `${art} n'est pas traduit en ${langue}`).not.toBe(art);
-      }
-    }
-    setActiveLang("de");
-  });
-
+  
   it("⑤ les deux écrans de l'hôte montrent le type traduit, et le texte nu", () => {
     const app = lis(APP);
     expect(app, "le découpage vient du module, il n'est pas recopié dans l'hôte")

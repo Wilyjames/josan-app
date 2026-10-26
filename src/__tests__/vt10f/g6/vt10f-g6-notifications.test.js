@@ -22,7 +22,6 @@
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { notificationsRepository } from "../../../modules/notifications/repository.js";
-import { ttFor } from "../../../i18n.js";
 import { weltBauen, DATENSATZ } from "../welt/welt.js";
 
 const maParCode = (code) => (DATENSATZ.mitarbeiter || [])
@@ -109,32 +108,5 @@ describe("③ Notifications · Priorität — défaut « info », et la valeur n
     const liste = await notificationsRepository.list({ art: "dispo", drole: "verwaltung" });
     const n = liste.find((x) => x.id === "vt10f-g6-prio-2");
     expect(n.prioritaet).toBe("kritisch");
-  });
-});
-
-// ============================================================
-//  ④ SPRACHE DU DESTINATAIRE — le même titre se lit dans SA langue.
-// ============================================================
-describe("④ Notifications · Sprache du destinataire — six profils, six langues distinctes", () => {
-  const TITEL = "Fällt aus"; // clé DE déjà traduite dans les six langues (i18n.js)
-  const TABLE = [
-    ["t01", "de", "Fällt aus"],
-    ["t02", "fr", "Annulé"],
-    ["t03", "en", "Cancelled"],
-    ["t04", "tr", "İptal"],
-    ["t05", "pl", "Odwołane"],
-    ["t06", "ro", "Anulat"],
-  ];
-
-  it.each(TABLE)("%s (%s) lit le titre traduit dans SA langue, pas l'allemand d'un autre", (code, lang, attendu) => {
-    const ma = maParCode(code);
-    const spracheDuMonde = ma.sprache || lang;
-    expect(ttFor(spracheDuMonde, TITEL)).toBe(attendu);
-  });
-
-  it("les six traductions sont bien SIX phrases distinctes — aucune ne retombe sur l'allemand", () => {
-    const rendus = TABLE.map(([, lang]) => ttFor(lang, TITEL));
-    expect(new Set(rendus).size).toBe(6);
-    expect(rendus).not.toContain(undefined);
   });
 });

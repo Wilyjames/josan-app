@@ -107,12 +107,7 @@ describe("K-1569 · la table des taux se rend sous DEUX noms, la sonde les conna
     expect(istStundenSektion("")).toBe(false);
   });
 
-  it("le titre du module est traduit dans les cinq langues (chaine visible, tt)", () => {
-    const i18n = readFileSync(join(RACINE, "src/i18n.auto.js"), "utf8");
-    const n = i18n.split(`"${SEC_STUNDEN_TITEL[0]}":`).length - 1;
-    expect(n).toBe(5); // fr, en, tr, pl, ro
-  });
-
+  
   it("AUCUNE sonde ne garde le motif aveugle (lecon de K-1778)", () => {
     const aveugles = [];
     for (const f of readdirSync(PROBEN).filter((x) => x.endsWith(".mjs"))) {

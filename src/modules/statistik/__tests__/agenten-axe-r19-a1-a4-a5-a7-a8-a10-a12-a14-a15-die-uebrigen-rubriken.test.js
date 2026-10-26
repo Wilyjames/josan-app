@@ -21,13 +21,10 @@ import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { statistikRepository, STATISTIK_KEY } from "../repository.js";
 import { baustelleSidecarsLoeschen } from "../../../lib/baustelleCascade.js";
 import { schreibRollen, darfSchreiben, ansichtenVon, DROLE_START } from "../../../lib/roles.js";
-import auto from "../../../i18n.auto.js";
 import {
   rentabilitaetJeBaustelle, kostenInventar, offeneVorschlaege, giltInZeitraum,
   periodenKey, periodenTitel, inPeriode, eigeneKostenFehler, kostenmodell,
-  PERIODEN, periodeLabel, ZUORDNUNG_STATUS, zuordnungStatusInfo,
-  KOSTEN_WIRKUNG, WIRKUNG_META, BASIS_WORT, RHYTHMUS, rhythmusLabel,
-  EINHEIT, einheitLabel, KRAFTSTOFF_MODUS_WORT, kraftstoffModusInfo,
+  kraftstoffModusInfo,
 } from "../logic.js";
 
 const BAU_A = "P-Karlsruhe Gbf";
@@ -360,65 +357,6 @@ describe("R19 · A14 — le poids : une année entière de factures", () => {
   });
 });
 
-// ------------------------------------------------------------
-//  A8 · LES SIX LANGUES — la part jouable en machine
-// ------------------------------------------------------------
-describe("R19 · A8 — les mots du territoire dans les six langues (étalon n°336)", () => {
-  const LANGUES = ["fr", "en", "tr", "pl", "ro"];
-  /** Tous les libellés allemands que les écrans d'argent passent à `tt()`. */
-  const WORTE = [
-    ...PERIODEN.map(periodeLabel),
-    ...ZUORDNUNG_STATUS.map((s) => zuordnungStatusInfo(s).label),
-    ...KOSTEN_WIRKUNG.map((w) => WIRKUNG_META[w].label),
-    ...Object.values(BASIS_WORT),
-    ...RHYTHMUS.map(rhythmusLabel),
-    ...EINHEIT.map(einheitLabel),
-    ...Object.values(KRAFTSTOFF_MODUS_WORT),
-  ];
-
-  // 03.09 (15 h 30) : la dette a été posée par la session, le banc mesure la
-  // règle d'aujourd'hui. Les sept libellés que ce banc avait nommés le matin
-  // — « abgelehnt (pauschal) », « einmalig », « jährlich », « manuell
-  // zugeordnet », « quartalsweise », « € / Einsatz », « € / Einsatztag » — ont
-  // leurs cinq traductions dans `src/i18n.auto.js` (dictionnaire toujours HORS
-  // de la propriété de cet agent : il mesure, il ne paie pas). L'étalon n°336
-  // est tenu sur les vingt-sept mots des écrans d'argent. La liste RESTE, vide :
-  // c'est la garde qui empêche la dette de repousser en silence.
-  const DETTE = [];
-
-  it("tout ce qui EST traduit l'est dans les CINQ langues — jamais trois sur cinq", () => {
-    const partiel = {};
-    for (const w of WORTE) {
-      const fehlt = LANGUES.filter((l) => !auto[l] || !auto[l][w]);
-      if (fehlt.length && fehlt.length < LANGUES.length) partiel[w] = fehlt;
-    }
-    expect(partiel, "un libellé traduit à moitié : l'écran mélange deux langues").toEqual({});
-  });
-
-  it("la liste des libellés SANS aucune traduction est EXACTEMENT la dette connue — aujourd'hui VIDE", () => {
-    const ohne = WORTE.filter((w) => LANGUES.every((l) => !auto[l] || !auto[l][w]));
-    expect([...new Set(ohne)].sort()).toEqual([...DETTE].sort());
-    // Le compte, en toutes lettres : EXACTEMENT zéro libellé monolingue.
-    expect(ohne, "un mot des écrans d'argent est retombé en allemand nu").toHaveLength(0);
-  });
-
-  it("les VINGT-SEPT mots des écrans d'argent sont traduits — cinq langues, du texte, et pas l'allemand", () => {
-    const mots = [...new Set(WORTE)];
-    expect(mots.length, "le banc doit avoir de quoi mesurer").toBeGreaterThanOrEqual(20);
-    for (const w of mots)
-      for (const l of LANGUES) {
-        expect(auto[l] && auto[l][w], `« ${w} » / ${l} : sans traduction`).toBeTruthy();
-        expect(String(auto[l][w]).trim(), `« ${w} » / ${l} : entrée vide`).not.toBe("");
-        expect(auto[l][w], `« ${w} » / ${l} : l'allemand recopié`).not.toBe(w);
-      }
-  });
-
-  it("le mot du régime de carburant, lui, est complet dans les cinq langues (K-1677)", () => {
-    for (const w of Object.values(KRAFTSTOFF_MODUS_WORT))
-      for (const l of LANGUES)
-        expect(auto[l][w], `${w} / ${l}`).toBeTruthy();
-  });
-});
 
 // ------------------------------------------------------------
 //  A15 · SES CLAUSES DU WORTLAUT, une par une

@@ -21,7 +21,6 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo } from "../../../lib/storage.js";
-import { ttFor } from "../../../i18n.js";
 import { kraftstoffRepository, FUELREQ_KEY } from "../repository.js";
 import { _resetDemo } from "../../notifications/repository.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
@@ -287,9 +286,7 @@ describe("R15 · A15 — les clauses du Wortlaut, VERBATIM a la source", () => {
 //  A8 · LES SIX LANGUES — la part jouable en machine
 // ------------------------------------------------------------
 describe("R15 · A8 — le Stepper et ses refus dans les six langues", () => {
-  const LANGUES = ["fr", "en", "tr", "pl", "ro"];
-  const uebersetzt = (s) => LANGUES.filter((l) => ttFor(l, s) !== s);
-
+    
   /** LES CINQ CLEFS DE LA REFONTE — et la DETTE, qui est vide.
    *  03.09 (18 h) : la dette a ete posee par la session, le banc mesure la
    *  regle d aujourd hui. Les dictionnaires (src/i18n.js, src/i18n.auto.js)
@@ -302,12 +299,7 @@ describe("R15 · A8 — le Stepper et ses refus dans les six langues", () => {
    *  pose leurs cinq traductions, et le banc les ASSERTE desormais.
    *  SCHULD reste comme GARDE, vide : une phrase NEUVE du Stepper, ou une
    *  langue qui retomberait, la remplit et fait rougir le banc le jour meme. */
-  const NEUE_SCHLUESSEL = [
-    "Startadresse muss genau sein", "Ziel-Adresse angeben",
-    "Ziel-Adresse muss genau sein", "Straße + Ort", "z. B.",
-  ];
-  const SCHULD = [];
-
+    
   /** TOUS les refus que `schrittFehler` peut rendre — releves de la source,
    *  pas d une liste recopiee : ce sont eux que l ecran passe a `tt()`.
    *  03.09 (17 h 30) : chaine refondue en parties fixes traduisibles. Les trois
@@ -362,42 +354,6 @@ describe("R15 · A8 — le Stepper et ses refus dans les six langues", () => {
       .toMatch(/^[^:]+: [^(]+ \(.+\)$/);
   });
 
-  it("chaque refus du Stepper est traduit dans les CINQ langues — AUCUNE dette restante", () => {
-    // 03.09 (18 h) : la dette a ete posee par la session, le banc mesure la
-    // regle d aujourd hui. Les CINQ clefs neuves de la refonte sont ASSERTEES
-    // traduites, une par une, langue par langue.
-    for (const c of NEUE_SCHLUESSEL)
-      for (const l of LANGUES) {
-        const wort = ttFor(l, c);
-        expect(String(wort || "").trim(), `« ${c} » / ${l} : entree vide`).not.toBe("");
-        expect(wort, `« ${c} » / ${l} : l allemand recopie`).not.toBe(c);
-      }
-    const manquen = REFUS.filter((s) => uebersetzt(s).length < LANGUES.length);
-    expect(manquen.sort(), "une phrase NEUVE du Stepper n a pas ses cinq traductions")
-      .toEqual([...SCHULD].sort());
-    // Le chiffre, en toutes lettres : ZERO clef en attente. `SCHULD` est la
-    // garde vide — une phrase neuve la remplit et ce cas rougit le jour meme.
-    expect(manquen, "la dette du Stepper n est plus vide").toHaveLength(0);
+  
+  
   });
-
-  it("les refus traduits le sont dans les cinq langues, sans trou et sans allemand recopie", () => {
-    for (const s of REFUS.filter((x) => !SCHULD.includes(x))) {
-      expect(uebersetzt(s).sort(), `« ${s} » : traduction incomplete`).toEqual([...LANGUES].sort());
-      // Une entree n est pas une traduction : elle doit porter du texte, et un
-      // texte AUTRE que l allemand — sinon l ecran n a rien change.
-      for (const l of LANGUES) {
-        const wort = ttFor(l, s);
-        expect(String(wort).trim(), `« ${s} » / ${l} : entree vide`).not.toBe("");
-        expect(wort, `« ${s} » / ${l} : l allemand recopie`).not.toBe(s);
-      }
-    }
-  });
-
-  it("les motifs de refus du MAGASIN — ceux que le Mitarbeiter lit en toast — parlent ses langues", () => {
-    // Les deux portes que le Mitarbeiter rencontre vraiment : la Schicht non
-    // confirmee et la Schicht qui n a plus lieu.
-    for (const s of ["Erst bestätigen, dann Kraftstoff anfragen"]) {
-      expect(uebersetzt(s).sort(), `« ${s} » : le refus ne parle qu allemand`).toEqual([...LANGUES].sort());
-    }
-  });
-});

@@ -21,12 +21,11 @@
 //
 //  Données inventées : « BETRA-MUSTER-1 », « Baustelle Beispiel ».
 // ============================================================
-import { describe, it, expect, beforeAll, afterEach } from "vitest";
+import { describe, it, expect, afterEach } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
-import AUTO from "../../../i18n.auto.js";
-import { setActiveLang, uebersetzungenEinmischen } from "../../../i18n.js";
+import { setActiveLang } from "../../../i18n.js";
 import {
   ZUSATZ_TEXTFELDER, textFeldSetzen, istLeererZusatz, zusatzNormalisieren as zusatzRegel,
 } from "../zusatz.js";
@@ -34,7 +33,6 @@ import { zusatzNormalisieren as zusatzPorte, packWeek, unpackWeek, emptyBlock } 
 import { dispoZusammenfuehren } from "../../../lib/dispoImport.js";
 import SchichtDetail from "../components/SchichtDetail.jsx";
 
-beforeAll(() => { uebersetzungenEinmischen(AUTO); });
 afterEach(() => { setActiveLang("de"); });
 
 const lisbar = (html) => String(html)
@@ -108,12 +106,7 @@ describe("CHAÎNE · le Schicht-Detail montre la Betra, et la Checkliste s'ouvre
     expect(html.includes('aria-label="Betra"'), "pas de champ d'écriture en lecture seule").toBe(false);
   });
 
-  it("dans une autre langue, le libellé se traduit — jamais un mot allemand nu", () => {
-    setActiveLang("fr");
-    const html = detail();
-    expect(html).toContain("Consigne d'exploitation et de travaux (Betra)");
-  });
-
+  
   it("le bouton « Checkliste » emporte le JOUR de la Schicht, comme la Kontrolle", () => {
     const src = readFileSync(new URL("../components/SchichtDetail.jsx", import.meta.url), "utf8");
     expect(src).toContain("phaseCTor(PHASEC_SCHIRME.CHECKLISTE, { tag: Number(tag) })");

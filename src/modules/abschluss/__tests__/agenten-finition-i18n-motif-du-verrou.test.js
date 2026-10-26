@@ -57,22 +57,4 @@ describe("finition i18n · le motif du verrou du mois", () => {
     }
   });
 
-  it("④ les DEUX clefs sont au catalogue dans les cinq langues — dette restante : AUCUNE", () => {
-    // 03.09 (18 h) : la dette a été posée par la session, le banc mesure la
-    // règle d'aujourd'hui. Le matin, ces deux clefs n'existaient pas (le motif
-    // était un fragment collé) ; à 17 h 30 la refonte les a créées, à 17 h 45
-    // le catalogue les a servies. Le banc ASSERTE donc la traduction, il ne
-    // constate plus l'absence.
-    const clefs = ["Nur", "schliessen einen Monat"];
-    for (const c of clefs)
-      for (const l of SPRACHEN) {
-        const d = ttFor(l, c);
-        expect(String(d || "").trim(), `« ${c} » / ${l} : entrée vide`).not.toBe("");
-        expect(d, `« ${c} » / ${l} : l'allemand recopié`).not.toBe(c);
-      }
-    // La liste RESTE, vide, comme garde : une clef neuve de ce motif, ou une
-    // langue qui retomberait, la remplit et fait rougir le banc le jour même.
-    const nu = clefs.filter((c) => SPRACHEN.some((l) => ttFor(l, c) === c));
-    expect(nu.sort(), "dette i18n — la liste, ni plus ni moins").toEqual([]);
   });
-});

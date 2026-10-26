@@ -1,24 +1,15 @@
 // ============================================================
-//  DÉFAUT n°356 — GARDES-FOUS, STATUTS ET MOTIFS PARLAIENT ALLEMAND.
+//  DÉFAUT n°356 — GARDES-FOUS, STATUTS ET MOTIFS (dix textes courts).
 //
-//  File v6, l.245 (tranches 3 et 4, fin du volet source) : dix textes
-//  courts portés par des .js — statuts de la relance de confirmation
-//  (versionierung), états d'Anträge, motif du Fuhrpark, avis d'Urlaub
-//  (Wortlaut n°144 : le reliquat expire le 30.03), motifs de
-//  proposition (geo) et de diagnose — rendus par tt(variable)
-//  (tt(rel.text), tt(c.grund), tt(st.label)) mais sans entrée au
-//  dictionnaire : l'écran restait allemand dans les cinq langues.
-//
-//  Les PRÉFIXES CONSTRUITS (« Klärung zur Schicht  », « Lohn-Klärung:  »,
-//  « Antwort der Einsatzleitung —  », « Nachtrag eingereicht:  »,
-//  « Stellungnahme:  ») ne sont PAS ici : une clé tronquée ne se
-//  traduit pas, ils attendent le mécanisme de l.253 (clé à trous ou
-//  découpage — décision de Wilfrid, RECENSEMENT-GABARITE-L253.md).
+//  26.10.2026 (WP4) — la maison ne parle plus qu'allemand : l'ancien banc
+//  mesurait les CINQ traductions de ces dix textes dans `i18n.auto.js`,
+//  supprimé. Le fichier reste (le registre d'héritage le nomme) et garde
+//  la seule moitié encore vraie : l'allemand EST la clé, `tt` rend le texte
+//  tel quel, y compris pour une « langue nommée ».
 // ============================================================
 import { describe, it, expect } from "vitest";
-import auto from "../i18n.auto.js";
+import { tt, ttFor } from "../i18n.js";
 
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 const TEXTES_RELUS = [
   "abgelehnt — Ersatz nötig",
   "noch nicht bestätigt",
@@ -32,12 +23,12 @@ const TEXTES_RELUS = [
   "fachliche Korrektur — braucht eine verantwortliche Freigabe",
 ];
 
-describe("n°356 · les dix textes relus portent leurs cinq langues", () => {
-  it("① chaque texte a une entrée dans chaque langue, différente de l'allemand", () => {
-    for (const langue of LANGUES)
-      for (const t of TEXTES_RELUS) {
-        expect(auto[langue], `${langue} · ${t}`).toHaveProperty(t);
-        expect(auto[langue][t], `${langue} · ${t}`).not.toBe(t);
-      }
+describe("n°356 · les dix textes relus restent des clés allemandes", () => {
+  it("① tt et ttFor rendent chaque texte tel quel, quelle que soit la langue demandée", () => {
+    for (const t of TEXTES_RELUS) {
+      expect(tt(t)).toBe(t);
+      expect(ttFor("de", t)).toBe(t);
+      expect(ttFor("fr", t), "plus de traduction : l'allemand seul").toBe(t);
+    }
   });
 });

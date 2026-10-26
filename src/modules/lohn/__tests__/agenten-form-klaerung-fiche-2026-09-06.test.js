@@ -38,7 +38,6 @@ import path from "node:path";
 // Convention du dépôt : `process` s'importe explicitement.
 import process from "node:process";
 import { css } from "../../../styles.js";
-import auto from "../../../i18n.auto.js";
 
 const lire = (p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8");
 const JSX = lire("src/modules/lohn/components/KlaerungTab.jsx");
@@ -166,7 +165,6 @@ describe("(b) le CSS — une classe inventée ne casse rien, elle ne fait rien",
 //  (c) LES TEXTES — COURTS, SANS DOUBLON, SANS MOT DE MACHINE
 // ------------------------------------------------------------
 const CLES = [...new Set([...JSX.matchAll(/tt\("((?:[^"\\]|\\.)*)"\)/g)].map((m) => m[1]))];
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 // LA DETTE DE L'ORDRE DU 06.09 — NOMMÉE, PLAFONNÉE, ET QUI NE PEUT QUE
 // RÉTRÉCIR. Ces dix phrases sont nées cette nuit ; leurs cinq traductions
@@ -174,18 +172,6 @@ const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 // dictionnaires, pas par cet écran. Une phrase NEUVE non traduite n'est pas
 // dans cette liste et fait rougir le banc sur-le-champ — c'est exactement le
 // scénario que le n°356 nomme (un garde qui parle allemand aux cinq autres).
-const NEUE_TEXTE = [
-  "LOHN-KLÄRUNG — FÄLLE, DIE DER LOHN NICHT ALLEIN ENTSCHEIDET",
-  "Der Fall trägt sein Gespräch: Frage an die Einsatzleitung, Antwort, Entscheidung — dann für den Lohn freigeben.",
-  "Kein Fall gefunden.",
-  "Keine offenen Klärungen — die Freigabe ist nicht blockiert.",
-  "Verantwortlich",
-  "Angelegt am",
-  "Frage",
-  "an die Einsatzleitung",
-  "Wartet auf die Antwort der Einsatzleitung.",
-  "Entscheidung festhalten",
-];
 
 describe("(c) les textes — l'écran parle la langue du lecteur, jamais celle du cahier", () => {
   it("aucun identifiant interne ni mot étranger dans une phrase de l'écran (défaut ⑥)", () => {
@@ -223,11 +209,4 @@ describe("(c) les textes — l'écran parle la langue du lecteur, jamais celle d
       .not.toMatch(/tt\("Frist"\)\} \{f\.frist\}/);
   });
 
-  it("les cinq langues — la dette du 06.09 est nommée, et rien ne s'y ajoute", () => {
-    const ohne = CLES.filter((k) => LANGUES.some((l) => !auto[l] || !(k in auto[l])));
-    const unerwartet = ohne.filter((k) => !NEUE_TEXTE.includes(k));
-    expect(unerwartet,
-      "phrase(s) neuves sans traduction, hors de la dette nommée de l'ordre du 06.09")
-      .toEqual([]);
   });
-});

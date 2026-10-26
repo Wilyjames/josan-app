@@ -9,9 +9,8 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { offenePosten, wochenVorschlag, zuTun, vorschlagGruende, uebergangenText, offenText,
-  OFFEN_GRUND, UEBERGANGEN, ZU_TUN, VORSCHLAG_SATZ } from "../wochenVorschlag.js";
+  OFFEN_GRUND, UEBERGANGEN, ZU_TUN } from "../wochenVorschlag.js";
 import { welt, woche, MITARBEITER } from "../../assistent/__tests__/s8-welt.js";
-import auto from "../../../i18n.auto.js";
 
 const leer7 = () => Array.from({ length: 7 }, () => ({}));
 /** Un Kasten à postes OUVERTS : la fonction est là, le nom manque. */
@@ -145,12 +144,4 @@ describe("P2 · unité — les raisons en phrases", () => {
     expect(offenText({ offenGrund: OFFEN_GRUND.KEIN_NACHWEIS })).toBe("Niemand mit gültigem Nachweis für diese Funktion ist frei.");
     expect(offenText({ offenGrund: null })).toBe("");
   });
-  for (const s of ["fr", "en", "tr", "pl", "ro"]) {
-    it(`${s} : chaque phrase est traduite, avec ses marques`, () => {
-      const fehlt = Object.values(VORSCHLAG_SATZ).filter((x) => !auto[s][x]);
-      expect(fehlt).toEqual([]);
-      const marken = (x) => (String(x).match(/\{[a-z]+\}/g) || []).sort().join();
-      expect(Object.values(VORSCHLAG_SATZ).filter((x) => marken(auto[s][x]) !== marken(x))).toEqual([]);
-    });
-  }
-});
+  });

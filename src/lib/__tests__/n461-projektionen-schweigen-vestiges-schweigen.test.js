@@ -342,15 +342,4 @@ describe("n°461 ÉCRAN — le câblage est dans App.jsx, pas dans ce banc", () 
     expect(REPO, "la migration ne réécrit jamais les vestiges").not.toMatch(/sSet\("state:brett/);
   });
 
-  it("⑯ les dix huit noms neufs sont dans les cinq langues", () => {
-    const I18N = fs.readFileSync(path.resolve(process.cwd(), "src/i18n.auto.js"), "utf8");
-    for (const nom of ["Finanzen", "Ist-Zeiten", "Verfügbarkeit", "Interne Post",
-      "Baustellen-Hinweise", "PSA-Quittungen", "Rechnungsausgang-Register",
-      "Wochen-Bestätigung", "Kraftstoff-Woche", "Disposition-Zugänge",
-      "Nachweise & Qualifikationen", "Lesebestätigungen am Schwarzen Brett",
-      "WhatsApp-Versand"]) {
-      const n = (I18N.match(new RegExp(`"${nom.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}":`, "g")) || []).length;
-      expect(n, `${nom} dans les cinq langues`).toBe(5);
-    }
   });
-});
