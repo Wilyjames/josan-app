@@ -45,7 +45,7 @@ import { lnwVorbereiten, lnwEmpfaenger, planzeitenHinweis, datumDeutsch, UNTERSC
 // 01.10.2026 · décision 39 — le nombre tel que le formulaire l'écrit.
 import { zahlSchreiben } from "../../../lib/lnwMaterial.js";
 // Wortlaut 255 : les concernés d'un document ont UNE règle, celle du LN.
-import { dokumentEmpfaenger, EMPFANG_GRUND } from "../../../lib/dokument/teilen.js"; import PflichtOffen from "./PflichtOffen.jsx"; import { PFLICHT_TEXT, pflichtVereinigt, lnwPlanErgaenztAlle } from "../pflichtHilfe.js"; // W2 (26.10.2026) — en fin de ligne : ce fichier ne bouge pas d'une ligne
+import { dokumentEmpfaenger, EMPFANG_GRUND } from "../../../lib/dokument/teilen.js"; import PflichtOffen from "./PflichtOffen.jsx"; import { PFLICHT_TEXT, pflichtVereinigt, lnwPlanErgaenztAlle } from "../pflichtHilfe.js"; import { istQuittiert } from "../../../lib/dokument/quittung.js"; // W2 (26.10.2026) — en fin de ligne : ce fichier ne bouge pas d'une ligne
 import { neuesDokument, offenePflicht, offeneErgaenzungen, Z_GESENDET } from "../../../lib/dokument/objekt.js";
 // 07.10.2026 · Wortlaut 410 ① à ③ — le dernier état modifié, tranché hors de l'écran.
 import { dokumentLetzterStand, abgelegteVorbereitung, lnwOriginal, STAND_QUELLE, STAND_TEXT, STAND_AKTION } from "../../../lib/lnwStand.js";
@@ -97,7 +97,7 @@ export default function LnwVorbereitung({
   planStaende = null,
   sakra = "", verantwortlich = "", dokumente = [],
   darfSchreiben = false, akteur = "",
-  onEntwurfAnlegen, onSenden, onOeffnen, onZuStammdaten, onSchliessen, toast, baustellen = null, ergaenzen = null, // W2 : les clés de la grappe, et les Pflichtangaben de la routine commune (lnwPlanEingaben.js)
+  onEntwurfAnlegen, onSenden, onOeffnen, onZuStammdaten, onSchliessen, toast, baustellen = null, ergaenzen = null, onQuittieren = null, // W2 : les clés de la grappe, et les Pflichtangaben de la routine commune (lnwPlanEingaben.js)
 }) {
   const [laeuft, setLaeuft] = useState(false);
   const [refusText, setRefusText] = useState(""); const [refusBei, setRefusBei] = useState(null); // W2 : la période dont la porte a refusé — le refus se dit DANS sa carte, pas seulement en tête
@@ -365,7 +365,7 @@ export default function LnwVorbereitung({
           <div className="lnwv-perioden">
             {lage.vorbereitungen.map((v) => {
               const dok = neuesDokument({ id: "vorschau", ...v.entwurf });
-              const pflicht = offenePflicht(dok);
+              const pflicht = offenePflicht(dok).filter((o) => !istQuittiert((staende[v.periode.von] || {}).schon, o)); // W2 : un point quittancé dans la pièce déposée n'est plus ouvert
               const offen = offeneErgaenzungen(dok);
               // 01.10.2026 · clause 310, constats des sondes U : (1) la liste
               // peut arriver `null` pendant qu'elle se lit, et le défaut `= []`
@@ -479,7 +479,7 @@ export default function LnwVorbereitung({
                       Seul l'envoi au Sakra attend qu'elle soit vide. */}
                   <PflichtOffen v={v} schon={schon} pflicht={sperre} vorschauPflicht={pflicht}
                     planStaende={planStaende} darfSchreiben={darfSchreiben && !!onEntwurfAnlegen}
-                    laeuft={laeuft}
+                    laeuft={laeuft} onQuittieren={darfSchreiben && onQuittieren && schon ? (auftrag, zurueck) => mitLauf(async () => { setRefusBei(v.periode.von); const r = await onQuittieren(schon, auftrag, { zurueck }); if (melde(r == null ? { refus: { text: PFLICHT_TEXT.laeuftSchon } } : r)) return; toast && toast(tt(zurueck ? PFLICHT_TEXT.quittungZurueck : PFLICHT_TEXT.quittiert)); }) : null}
                     onUebernehmen={(inhalt) => nachziehen(v, inhalt, PFLICHT_TEXT.uebernommen)}
                   />
 

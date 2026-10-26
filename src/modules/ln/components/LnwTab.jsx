@@ -39,7 +39,7 @@ import { postfachBaustellen } from "../../dateien/logic.js";
 import { aktenRepository } from "../../projekte/repository.js";
 import { gruppenKaesten, checklisteAbgleich } from "../../../lib/checkliste.js";
 import { gruppeAusBaustelleKey } from "../../phasec/gruppe.js";
-import { dokumentAblage, DOKUMENTE_QK } from "../../../lib/dokument/ablage.js";
+import { dokumentAblage, DOKUMENTE_QK } from "../../../lib/dokument/ablage.js"; import { quittungSpeichern } from "../../../lib/dokument/quittung.js";
 // 30.09.2026 · P5 (clauses 237 et 248 ; Nachtrag de P2, point 2) — le moteur
 // de sortie de la maison, celui-là même que la branche DOKUMENT emploie : le
 // gabarit par le modèle, la pièce rangée, la cloche à chaque concerné.
@@ -327,7 +327,7 @@ export default function LnwTab({
   const kaestenDerGruppe = useMemo(
     () => (gruppe ? gruppenKaesten(weeks, gruppe).map((x) => x.kasten.key).filter(Boolean) : []),
     [weeks, gruppe]);
-  const anlegenLaeuft = useRef(false);
+  const anlegenLaeuft = useRef(false); const quittierenGeste = async (dok, auftrag, { zurueck = false } = {}) => { try { const r = await quittungSpeichern(dokumentAblage, dok, { ...auftrag, von: akteur }, { zurueck }); frisch(); return r; } catch (e) { return { refus: { text: schreibFehlerText(e) } }; } }; // W2 · 26.10.2026 : la quittance du LN-Manager, sous le droit « dateien » de la porte `speichern`
   const entwurfAnlegen = async (entwurf) => {
     if (anlegenLaeuft.current || !entwurf) return null;
     anlegenLaeuft.current = true;
@@ -493,7 +493,7 @@ export default function LnwTab({
             schirm: PHASEC_SCHIRME.DOKUMENT,
             dokumentId: d && typeof d === "object" ? d.id : d,
           })}
-          baustelleKey={(grundlage && grundlage.baustelleKey) || gewaehlt.key} baustellen={grundlage ? grundlage.baustellen : null} ergaenzen={grundlage ? grundlage.offen : null}
+          baustelleKey={(grundlage && grundlage.baustelleKey) || gewaehlt.key} baustellen={grundlage ? grundlage.baustellen : null} ergaenzen={grundlage ? grundlage.offen : null} onQuittieren={darfSchreiben ? quittierenGeste : undefined}
           /* `dokumente` vaut `[]` seulement quand la lecture a EU LIEU : une
              liste non lue reste `null`, et l'écran ne dira pas « aucun ». */
           dokumente={dokQ.data === undefined ? null : (dokQ.data || [])}
