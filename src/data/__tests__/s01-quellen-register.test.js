@@ -15,7 +15,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { QUELLEN_REGISTER, READ_FROM_DOMAENEN, READ_FROM_PRODUKTION_2026_10_26,
-  registerPruefen, abgleichBeimLesen } from "../quellenRegister.js";
+  registerPruefen, abgleichBeimLesen, KV_SPIEGEL } from "../quellenRegister.js";
 import { VERDRAHTETE_DOMAENEN } from "../backendFlag.js";
 
 const ROOT = process.cwd();
@@ -90,6 +90,16 @@ describe("S01 · le registre des sources par domaine et opération", () => {
     const an = READ_FROM_DOMAENEN.filter((d) => abgleichBeimLesen(d));
     expect(an.sort()).toEqual(["lohn", "planung", "verwaltung"]);
     for (const d of an) expect(QUELLEN_REGISTER[d].abgleichBeimLesen.kvSchreiber.length, d).toBeGreaterThan(0);
+  });
+
+  it("⑦ Plan KV : chaque copie serveur est au registre, et chaque migration l'enregistre", () => {
+    const mig = (f) => lies("supabase/migrations/" + f);
+    for (const [d, e] of Object.entries(KV_SPIEGEL)) {
+      expect(mig(e.migration), `${d} → ${e.migration}`).toMatch(new RegExp(`insert into public\\.kv_spiegel_quellen[^;]*'${d}'`));
+    }
+    const alle = fs.readdirSync("supabase/migrations").filter((f) => f.endsWith(".sql"))
+      .flatMap((f) => [...mig(f).matchAll(/insert into public\.kv_spiegel_quellen[^;]*?values \('([a-z0-9_]+)'/g)].map((m) => m[1]));
+    expect([...new Set(alle)].sort()).toEqual(Object.keys(KV_SPIEGEL).sort());
   });
 
   it("⑥ le registre ne lit ni n'écrit rien : module feuille, aucun import", () => {
