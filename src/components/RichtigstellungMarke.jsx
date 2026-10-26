@@ -35,6 +35,8 @@ import { berlinZeit } from "../lib/dates.js";
 //  rectification enregistrée est visible au rendu suivant, sans recharger.
 // ------------------------------------------------------------
 let LOG_CACHE = null;
+/** Une clé du journal (et seulement elle) — démo globale comprise, où la clé porte son préfixe. */
+export const journalSchluessel = (key) => String(key || "").includes("state:eventlog");
 let ARCHIV_CACHE = null;
 let HORCHT = false;
 function logHolen() {
@@ -48,7 +50,11 @@ function logHolen() {
     LOG_CACHE = verlaufListe();
     // 03.09.2026 : les DEUX caches tombent à la première écriture — une marque
     // qui daterait est exactement le défaut n°160 sous un autre visage.
-    if (!HORCHT) { HORCHT = true; try { aufSchreiben(() => { LOG_CACHE = null; }); aufSchreiben(() => { ARCHIV_CACHE = null; }); } catch { /* hors app */ } }
+    // 26.10.2026 · PERF WP3 : seule une écriture du JOURNAL (fenêtre vive,
+    // tranches, archives — toutes sous `state:eventlog`) les fait tomber. Au
+    // repos, la présence du plan, les sentinelles et la cloche écrivent sans
+    // cesse : chaque marque remontée relisait alors tout le Verlauf.
+    if (!HORCHT) { HORCHT = true; try { aufSchreiben((key) => { if (journalSchluessel(key)) LOG_CACHE = null; }); aufSchreiben((key) => { if (journalSchluessel(key)) ARCHIV_CACHE = null; }); } catch { /* hors app */ } }
   }
   return LOG_CACHE;
 }

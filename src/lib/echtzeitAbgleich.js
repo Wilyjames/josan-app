@@ -137,14 +137,28 @@ export const ECHTZEIT_LEISE = [
 ];
 
 /** Les clés dont les lecteurs TanStack sont connus : seules leurs requêtes. */
+// 26.10.2026 · PERF WP3 : l'union du Postfach (`["postfach","union"]`,
+// notifications/postfach.js) a quitté la racine `notifications` — ces deux
+// clés, ses seules sources, la relancent nommément.
 export const ECHTZEIT_ZIELE = {
   "state:eventlog": [["eventlog"]],
-  "state:notifv2": [["notifications"]],
-  "state:notifstatus": [["notifications"]],
+  "state:notifv2": [["notifications"], ["postfach", "union"]],
+  "state:notifstatus": [["notifications"], ["postfach", "union"]],
   // 22.10 · ABW-CPU-SIGNAL-FANOUT : écrite à CHAQUE geste journalisé
   // (verlauf.js), elle n'est pas couverte par le préfixe `state:eventlog_archiv`
   // et passait pour inconnue — chaque geste relançait toutes les requêtes.
   "state:eventlog_stand": [["eventlog"]],
+};
+
+/** Les FAMILLES de clés dont les lecteurs sont connus (préfixe → requêtes).
+ *  26.10.2026 · PERF WP3 — `state:eventlog_tag_<jour>` (les tranches vives du
+ *  Verlauf, n°484) n'était couverte ni par `state:eventlog_archiv` ni par une
+ *  cible : chaque rotation et chaque paquet de cinquante sorti de la fenêtre
+ *  vive (toutes les ~65 s au repos, sous l'écriture d'une session MA) passait
+ *  pour INCONNU et relançait TOUTES les requêtes de tous les navigateurs. Ses
+ *  seuls lecteurs sont ceux du Verlauf. */
+export const ECHTZEIT_PRAEFIX_ZIELE = {
+  "state:eventlog_tag_": [["eventlog"]],
 };
 
 /** ③ Ce qu'une rafale `{ tout, keys }` fait relancer : `{ alle }` ou `{ alle:false, queryKeys }`.
@@ -159,7 +173,8 @@ export function invalidierungFuer({ tout = false, keys = [] } = {}, drossel = nu
   for (const k of keys) {
     if (typeof k !== "string" || !k) { unbekannt = true; continue; }
     if (ECHTZEIT_LEISE.some((p) => k.startsWith(p))) continue;
-    const ziele = ECHTZEIT_ZIELE[k];
+    const pz = Object.keys(ECHTZEIT_PRAEFIX_ZIELE).find((p) => k.startsWith(p));
+    const ziele = ECHTZEIT_ZIELE[k] || (pz ? ECHTZEIT_PRAEFIX_ZIELE[pz] : null);
     if (!ziele) { unbekannt = true; continue; }   // inconnue : tout relire, comme avant
     for (const z of ziele) qk.set(JSON.stringify(z), z);
   }

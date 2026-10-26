@@ -349,7 +349,10 @@ describe("n°339 — KETTE (sens 2) : les vrais consommateurs sont câblés à l
       // GARDE PAS LE NOMBRE DE PORTES, elle garde que CHACUNE porte son
       // statut : le `throw error;` nu reste à zéro juste au-dessus, et c'est
       // lui qui est la règle.
-      "chaque jet de window.storage doit porter son statut").toBe(8);
+      // 26.10.2026, PERF WP3 : `getViele` (plusieurs clefs nommées en un
+      // aller-retour, les portraits) jette avec son statut sur ses deux
+      // chemins (avec et sans colonne `version`), comme `get` : 8 → 10.
+      "chaque jet de window.storage doit porter son statut").toBe(10);
   });
 
   it("⑯ `AuthGate.jsx` lit le 401 AVANT d'accuser le câble", () => {
@@ -384,8 +387,11 @@ describe("n°339 — KETTE (sens 2) : les vrais consommateurs sont câblés à l
     // place) : leur erreur remonte au rejeu, qui lit le fait par
     // `istSitzungTot(f)` avant toute autre chose.
     expect(attrapeurs.length, "un nouvel appel à window.storage est apparu").toBe(6);
+    // 26.10.2026, PERF WP3 : `sGetViele` (lecture groupée) est un quatrième
+    // attrapeur, et il lit le fait comme les trois autres avant de retomber
+    // sur `sGet` clef par clef.
     expect([...ST.matchAll(/istSitzungTot\(e\)/g)].length,
-      "chacun des trois chemins doit lire le fait").toBe(3);
+      "chacun des quatre chemins doit lire le fait").toBe(4);
     expect(ST, "le rejeu lit le fait pour le règlement automatique")
       .toContain('catch(f){if(istSitzungTot(f)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");abbruch={grund:"sitzung_tot",key};break;}');
   });

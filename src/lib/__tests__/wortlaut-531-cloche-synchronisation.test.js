@@ -218,7 +218,8 @@ describe("15.10 ③ — une rafale ne relance que les requêtes qu'elle concerne
   it("le journal ne relance que le Verlauf ; la cloche, que les notifications", () => {
     const r = invalidierungFuer({ tout: false, keys: ["state:eventlog", "state:notifv2", "state:notifstatus"] });
     expect(r.alle).toBe(false);
-    expect(r.queryKeys).toEqual([["eventlog"], ["notifications"]]);
+    // 26.10.2026, PERF WP3 : l'union du Postfach a sa propre racine, que ses deux sources relancent.
+    expect(r.queryKeys).toEqual([["eventlog"], ["notifications"], ["postfach", "union"]]);
   });
   it("la présence, la sentinelle et les archives ne relancent rien", () => {
     const r = invalidierungFuer({ tout: false, keys: ["plan:praesenz:12.10-18.10.26", "state:sentinelle", "state:eventlog_archiv_tag_2026-10-07", "state:eventlog_archiv_stand"] });

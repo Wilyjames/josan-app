@@ -21,7 +21,7 @@
 // ============================================================
 //  n°266 — et elle sait SORTIR : le Beleg arrivé (ou l'étage supérieur
 //  atteint) retire ses propres relances. Voir `hinfaelligeMeldungIds`.
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLeitstand } from "../hooks.js";
 //  24.09.2026 · n°453 — LA FABRIQUE DES RELANCES A QUITTÉ CE FICHIER.
 //  Même patron que le KoordinationWaechter (l.18-21) : « la RÈGLE vit dans le
@@ -33,11 +33,16 @@ import { useLeitstand } from "../hooks.js";
 //  PASS qui commente le désastre.
 import { tankbelegMahnungen } from "../logic.js";
 import { notificationsRepository } from "../../notifications/repository.js";
+import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js";
 
 
 export default function KraftstoffWaechter({ aktiv = true }) {
   const lt = useLeitstand({ enabled: !!aktiv, bearbeiter: "Kraftstoff" });
   const gesendet = useRef(new Set());
+  // 26.10.2026 · PERF WP3 : un tour par soll NEUF, jamais deux en parallèle
+  // (mesuré au repos : `raeumeAuf` relisait `state:notifv2` à chaque relecture).
+  // Le soll se juge comme le cache : par identifiant (n°453).
+  const [tor] = useState(() => waechterTor());
 
   useEffect(() => {
     if (!aktiv || !lt.anfragen || !lt.anfragen.length) return;
@@ -56,14 +61,14 @@ export default function KraftstoffWaechter({ aktiv = true }) {
     // n°266 — SORTIE (§11.1) : le Beleg arrivé fait taire sa relance, et
     // l'étage franchi remplace le précédent au lieu de s'y ajouter (Wortlaut
     // §39 : pas de doublons). Le garde plus haut assure que la source existe.
-    (async () => {
+    tor.lauf(sollSignatur(meldungen.map((m) => m.id), soll), async () => {
       if (lot.length) {
         await notificationsRepository.sendeAlle(lot);
         for (const m of lot) gesendet.current.add(m.id);
       }
       await notificationsRepository.raeumeAuf({ praefix: "ks-beleg-mahnung:",
         typen: ["tankbeleg_mahnung"], sollIds: soll });
-    })().catch((e) => console.warn("[kraftstoff] Mahnungen", e));
+    }).catch((e) => console.warn("[kraftstoff] Mahnungen", e));
   }, [aktiv, lt.anfragen]);
 
   return null;

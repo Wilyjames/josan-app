@@ -442,6 +442,43 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlaste
       return spiegelLesen(key,fb);}}
   try{const v=localStorage.getItem(key);return v!=null?withFallback(JSON.parse(v),fb):repliKopie(fb);}catch{return MEM[key]??repliKopie(fb);}}
 // ============================================================
+//  26.10.2026 · PERF WP3 — LIRE PLUSIEURS CLEFS NOMMÉES D'UN COUP.
+//
+//  Mesuré au repos (staging, Admin) : 126 lectures `foto:<id>`, une par
+//  avatar, la plupart vides. `sGetViele` les rend en UN aller-retour quand le
+//  magasin sait le faire (`window.storage.getViele`), avec, clef par clef,
+//  EXACTEMENT ce que `sGet` aurait posé : la version lue (compare-and-swap),
+//  le miroir daté, la saisie en file qui passe devant le serveur. Sans cette
+//  porte (démo, poste seul, doublure de banc) ou si la lecture groupée tombe,
+//  chaque clef repart par `sGet` — même repli, mêmes gardes qu'avant.
+//  Rend `{ [rohKey]: valeur }`.
+// ============================================================
+export async function sGetViele(rohKeys,fb){
+  const roh=[...new Set((Array.isArray(rohKeys)?rohKeys:[]).filter(k=>typeof k==="string"&&k))];
+  const aus={};
+  const einzeln=async(liste)=>{await Promise.all(liste.map(async k=>{aus[k]=await sGet(k,fb);}));return aus;};
+  if(!roh.length)return aus;
+  if(DEMO||!istTeamModus()||typeof window.storage.getViele!=="function")return einzeln(roh);
+  spiegelAltlastenEntfernen();
+  const max=Number(window.storage.VIELE_MAX)||60;
+  for(let i=0;i<roh.length;i+=max){
+    const teil=roh.slice(i,i+max);
+    const echt=teil.map(echteKey);
+    const losAm=Date.now();
+    let r;
+    try{r=await mitLeseFrist(window.storage.getViele(echt),echt[0]+"…");sitzungWiederDa();}
+    catch(e){if(istSitzungTot(e))sitzungTotMelden();await einzeln(teil);continue;}
+    teil.forEach((k,j)=>{const key=echt[j];const z=(r&&r[key])||null;
+      const {stand,frisch}=versionAusLesung(key,z,losAm);
+      versionen.set(key,stand);spiegelStandMerken(key,stand);
+      if(frisch)nachKollision.delete(key);
+      const wartend=ausstandWert(key);
+      if(wartend!=null){aus[k]=withFallback(JSON.parse(wartend),fb);return;}
+      if(z&&z.value!=null){spiegel(key,z.value);aus[k]=withFallback(JSON.parse(z.value),fb);return;}
+      aus[k]=repliKopie(fb);});
+  }
+  return aus;}
+// ============================================================
 //  08.10.2026 · clause 480 — LIRE TOUTE UNE FAMILLE DE CLEFS.
 //
 //  POURQUOI. Le journal archivé s'écrit par tranches de jour (lib/verlauf.js)

@@ -243,6 +243,40 @@ const SUPABASE_SPEICHER = {
   //  celle-là passe par `sGet`/`sSet` comme n'importe quelle clef, avec sa
   //  version, son compare-and-swap et sa garde de lecture fraîche.
   // ----------------------------------------------------------
+  // 26.10.2026 · PERF WP3 — PLUSIEURS CLEFS NOMMÉES EN UN ALLER-RETOUR.
+  // Mesuré au repos : 126 `GET app_state?key=eq.foto:<id>`, un par avatar
+  // monté, la plupart vides. Une seule lecture `key=in.(…)` les rend toutes ;
+  // une clef absente n'est simplement pas dans la réponse. Même forme que
+  // `get` pour chaque ligne ({ value, version, da }), et la même retombée
+  // sans colonne `version`. Le plafond (`VIELE_MAX`) tient l'URL courte.
+  VIELE_MAX: 60,
+  async getViele(keys) {
+    const liste = [...new Set((Array.isArray(keys) ? keys : []).filter((k) => typeof k === "string" && k))];
+    if (!liste.length) return {};
+    if (liste.length > SUPABASE_SPEICHER.VIELE_MAX) throw new Error("getViele : trop de clefs (" + liste.length + ")");
+    const aus = {};
+    if (versionSpalteDa !== false) {
+      const { data, error, status } = await supabase
+        .from("app_state").select("key,value,version").in("key", liste);
+      if (!error) {
+        versionSpalteDa = true;
+        for (const z of Array.isArray(data) ? data : []) {
+          if (z && typeof z.key === "string") aus[z.key] = { value: z.value, version: z.version, da: true };
+        }
+        return aus;
+      }
+      if (!OHNE_SPALTE(error)) throw mitStatus(error, status);
+      versionSpalteDa = false;
+    }
+    const { data, error, status } = await supabase
+      .from("app_state").select("key,value").in("key", liste);
+    if (error) throw mitStatus(error, status);
+    for (const z of Array.isArray(data) ? data : []) {
+      if (z && typeof z.key === "string") aus[z.key] = { value: z.value, version: null, da: true };
+    }
+    return aus;
+  },
+
   PRAEFIX_MAX: 20000,
   async getPraefix(praefix) {
     // 08.10.2026 · chaîne 14 : LA PORTE REFUSAIT LE SEUL PRÉFIXE QU'ON LUI

@@ -48,7 +48,8 @@
 // ============================================================
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { sGet } from "../../lib/storage.js";
+import { sGet, aufSchreiben } from "../../lib/storage.js";
+import { queryClient } from "../../data/queryClient.js";
 import { DISPO_ALLOW, DROLE_IC, DROLE_LABEL } from "../../lib/roles.js";
 import { istDispoZiel, wendeStatusAn, SIEHT_ALLE_DISPO } from "./logic.js";
 import { KV_NOTIF_V2_KEY, KV_STATUS_KEY } from "./repository.js";
@@ -239,11 +240,49 @@ export async function postfachUnion() {
  *  se relit déjà par ses propres chemins (Wortlaut 526 ②). */
 export const UNION_FRISCH_MS = 20_000;
 
+// ------------------------------------------------------------
+//  26.10.2026 · PERF WP3 — L'UNION NE SE RELIT QUE QUAND SA SOURCE BOUGE.
+//
+//  MESURÉ (staging, Admin, 240 s sans un geste) : 85 lectures de l'union,
+//  donc 85 × `state:notifv2` (~115 kB) + `state:notifstatus`. Sa clé vivait
+//  sous la racine `["notifications"]`, que TOUT invalide — chaque `sende` de
+//  sentinelle, chaque ligne de la table `notifications` arrivée par le temps
+//  réel, chaque réémission identique qui n'avait rien écrit. Or l'union ne lit
+//  que DEUX clés du magasin. Elle a donc sa propre racine, relancée par ces
+//  deux clés seules : une écriture LOCALE (bus `aufSchreiben`, rafale
+//  regroupée) ou DISTANTE (`ECHTZEIT_ZIELE`, lib/echtzeitAbgleich.js). La
+//  relecture totale (filet, retour au premier plan) la relance comme avant.
+// ------------------------------------------------------------
+export const POSTFACH_UNION_QK = ["postfach", "union"];
+export const UNION_QUELLEN = [KV_NOTIF_V2_KEY, KV_STATUS_KEY];
+export const UNION_RAFALE_MS = 400;
+let unionHorcher = null;
+/** Pose (une fois) le relais « écriture locale d'une source → relecture ».
+ *  Rend la fonction qui le retire (bancs). */
+export function unionHorcherSetzen({ qc = queryClient, rafaleMs = UNION_RAFALE_MS } = {}) {
+  if (unionHorcher) return unionHorcher;
+  let t = null;
+  let ab = () => {};
+  try {
+    ab = aufSchreiben((key) => {
+      const k = String(key || "");   // monde démo global : la clé porte son préfixe
+      if (t || !UNION_QUELLEN.some((q) => k === q || k.endsWith(":" + q))) return;
+      t = setTimeout(() => {
+        t = null;
+        try { qc.invalidateQueries({ queryKey: POSTFACH_UNION_QK }); } catch { /* hors React */ }
+      }, rafaleMs);
+    });
+  } catch { /* magasin sans bus (banc) : la relecture totale reste */ }
+  unionHorcher = () => { try { ab(); } catch { /* déjà retiré */ } if (t) clearTimeout(t); t = null; unionHorcher = null; };
+  return unionHorcher;
+}
+
 export function usePostfach(who) {
   const [box, setBox] = useState(() => postfachId(who));
   const alles = istAllesSeher(who);
+  if (alles && !unionHorcher) unionHorcherSetzen();
   const q = useQuery({
-    queryKey: ["notifications", "postfach", "union"],
+    queryKey: POSTFACH_UNION_QK,
     queryFn: postfachUnion,
     enabled: alles,
     staleTime: UNION_FRISCH_MS,

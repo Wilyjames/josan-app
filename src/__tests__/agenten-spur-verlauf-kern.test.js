@@ -186,7 +186,9 @@ describe("SPUR · A13 — la rectification et l'age du journal", () => {
     // La marque ne devient pas une requete par panneau pour autant : une
     // lecture partagee, jetee a la premiere ecriture (bus aufSchreiben).
     expect(SRC).toMatch(/ARCHIV_CACHE\s*=\s*Promise\.all\(/);
-    expect(SRC).toMatch(/aufSchreiben\(\(\)\s*=>\s*\{\s*ARCHIV_CACHE\s*=\s*null;?\s*\}\)/);
+    // 26.10.2026 · PERF WP3 : jetée à la première écriture DU JOURNAL (et non plus de n'importe
+    // quelle clé — présence, sentinelles et cloche écrivent sans cesse au repos).
+    expect(SRC).toMatch(/aufSchreiben\(\(key\)\s*=>\s*\{\s*if\s*\(journalSchluessel\(key\)\)\s*ARCHIV_CACHE\s*=\s*null;?\s*\}\)/);
     // …et la regle de reduction reste PURE, au module, eprouvee ci-dessous.
     expect(SRC).toMatch(/richtigstellungsArchiv\(arch, log\)/);
   });
