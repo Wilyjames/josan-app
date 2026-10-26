@@ -1174,7 +1174,7 @@ const _fahrgemeinschaften = {
     await sSet(FAHRGN_KEY, { fahrgemeinschaften: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "status_gesetzt", akteur,
       grund: grund || null, ref: id, vorher: fg.status, nachher: status });
-    invalidiereAlles();
+    invalidiereAlles(); await statusTeilnehmerMelden(fg, neu, grund); // 27.10.2026 · audit FG n°2
     return neu;
   },
 
@@ -1697,4 +1697,17 @@ function fahrerFehltJeTag(fgs) {
     m.get(tag).push(fg);
   }
   return [...m.entries()];
+}
+
+/** n°2 — « beenden » et « wieder aktivieren » (`statusSetzen`, écran
+ *  FgVorschlaege) changent la vie de tout l'équipage : il l'apprend, motif
+ *  compris. Un statut reposé à l'identique ne sonne pas. « Problem » et
+ *  « Änderung erforderlich » ont leurs propres avis (problème signalé,
+ *  bestaetigungAufheben) : ils ne passent pas ici. */
+async function statusTeilnehmerMelden(fg, neu, grund) {
+  if (!fg || !neu || fg.status === neu.status) return;
+  if (neu.status === "Beendet")
+    await meldeTeilnehmer(neu, "fahrgemeinschaft_geaendert", "Fahrgemeinschaft beendet", clean(grund));
+  else if (neu.status === "Bestätigt")
+    await meldeTeilnehmer(neu, "fahrgemeinschaft_geaendert", "Fahrgemeinschaft wieder aktiv", clean(grund));
 }
