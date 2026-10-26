@@ -689,9 +689,9 @@ const _vorschlaege = {
     // Verlauf et renvoyait les cloches aux deux profils.
     const bisher = alt.filter((v) => v && v.datum === datum
       && slugig(v.baustelle) === slugig(baustelle));
-    if (bisher.length === neu.length
-      && neu.every((v, i) => bisher[i] && bisher[i].id === v.id)) return bisher;
-    await sSet(FAHRG_VORSCHLAG_KEY, { vorschlaege: [...fremd, ...neu], stand: new Date().toISOString() });
+    const zusammen = vorschlaegeMitEntschiedenen(bisher, neu); if (zusammen.length === bisher.length // 27.10.2026 · audit FG n°4
+      && zusammen.every((v, i) => bisher[i] && bisher[i].id === v.id && vorschlagInhaltGleich(bisher[i], v))) return bisher;
+    await sSet(FAHRG_VORSCHLAG_KEY, { vorschlaege: [...fremd, ...zusammen], stand: new Date().toISOString() });
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "vorschlaege_berechnet", akteur,
       details: { datum, baustelle: clean(baustelle), anzahl: neu.length } });
     invalidiereAlles();
@@ -1740,4 +1740,23 @@ async function stornoBesatzungMelden(b) {
       titel: "Fahrgemeinschaft: Mitfahrer fällt weg",
       text: `${fg.baustelle} am ${fg.datum}: ${(b.weg || []).map((p) => p.name).join(", ")} fährt nicht mit — Schicht storniert.`,
       ziel: { view: "plan" } });
+}
+
+/** n°4 — « LE MÊME CALCUL » SE JUGE AU CONTENU, PAS À L'ID. L'id d'un
+ *  Vorschlag ne dit que jour + Baustelle + conducteur : « Anton conduit
+ *  Carlo » et « Anton conduit Dora » portent le même. Comparer les seuls ids
+ *  jetait le recalcul et laissait l'ancien équipage affiché et confirmable. */
+const VORSCHLAG_INHALT = ["fahrer", "mitfahrer", "fahrzeugId", "plaetze", "kmErsparnis", "simulation", "uhrzeit"];
+function vorschlagInhaltGleich(a, b) {
+  return VORSCHLAG_INHALT.every((k) =>
+    JSON.stringify((a && a[k]) ?? null) === JSON.stringify((b && b[k]) ?? null));
+}
+
+/** n°4 — un Vorschlag déjà DÉCIDÉ (statut autre que « Vorschlag ») n'est
+ *  jamais écrasé par un recalcul : il reste, et le calcul frais au même id
+ *  s'efface devant lui. */
+function vorschlaegeMitEntschiedenen(bisher, neu) {
+  const entschieden = (bisher || []).filter((v) => v && clean(v.status) && v.status !== "Vorschlag");
+  const ids = new Set(entschieden.map((v) => v.id));
+  return [...entschieden, ...(neu || []).filter((v) => !ids.has(v.id))];
 }
