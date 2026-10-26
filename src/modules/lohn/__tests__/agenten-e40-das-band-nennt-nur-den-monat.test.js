@@ -106,7 +106,7 @@ function woche(gemeldet) {
 const rendre = (gemeldet) => {
   queryClient.setQueryData(["lohn", "konfig"], { ...LOHN_KONFIG_DEF, nurBestaetigt: false });
   queryClient.setQueryData(LOHN_FREIGABE_QK, {});
-  queryClient.setQueryData(["verwaltung", "lohnsperre"], VW);
+  queryClient.setQueryData(["verwaltung", "uebersicht"], VW);
   queryClient.setQueryData(["antraege", "lohn"], []);
   return renderToStaticMarkup(createElement(
     QueryClientProvider, { client: queryClient },
@@ -219,7 +219,7 @@ describe("④ la paie regarde les journées faites, et leurs dates", () => {
     const VW_SPAET = { ...VW, maDokumente: ALLE.map((m) => ({ ...dok(m), ablaufAm: "2026-09-14" })) };
     queryClient.setQueryData(["lohn", "konfig"], { ...LOHN_KONFIG_DEF, nurBestaetigt: false });
     queryClient.setQueryData(LOHN_FREIGABE_QK, {});
-    queryClient.setQueryData(["verwaltung", "lohnsperre"], VW_SPAET);
+    queryClient.setQueryData(["verwaltung", "uebersicht"], VW_SPAET);
     queryClient.setQueryData(["antraege", "lohn"], []);
     const html = renderToStaticMarkup(createElement(
       QueryClientProvider, { client: queryClient },
@@ -242,7 +242,7 @@ describe("④ la paie regarde les journées faites, et leurs dates", () => {
       dokumentTypen: [{ id: TYP, name: TYP_NAME, pflicht: false, voraussetzungFuerFunktionen: ["375"] }] };
     queryClient.setQueryData(["lohn", "konfig"], { ...LOHN_KONFIG_DEF, nurBestaetigt: false });
     queryClient.setQueryData(LOHN_FREIGABE_QK, {});
-    queryClient.setQueryData(["verwaltung", "lohnsperre"], VW_HIB);
+    queryClient.setQueryData(["verwaltung", "uebersicht"], VW_HIB);
     queryClient.setQueryData(["antraege", "lohn"], []);
     const html = renderToStaticMarkup(createElement(
       QueryClientProvider, { client: queryClient },

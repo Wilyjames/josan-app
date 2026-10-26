@@ -66,11 +66,11 @@ import { zeitWaechter, schichtAenderungsPlan } from "../modules/verlauf/schichtZ
 // par son TAG chaque fois que `data.weeks` change de longueur (voir le bloc
 // de commentaire de ladeplan.js). Sans elle, l'écran dérivait en silence.
 import { wochenFenster, inBloecken, ordneNachIndex, laufendeWocheFehlt, indexMitWoche,
-  wocheNeuVerankern } from "../lib/ladeplan.js";
+  wocheNeuVerankern, bootVorab } from "../lib/ladeplan.js";
 import { laufendeWocheAnlegen } from "../lib/laufendeWoche.js";
 import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import { ersterGesperrterMonat, gesperrterWochenMonat, wochenMonate } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";import { deMenge } from "../lib/bugs947/deZahl.js";import { frischerWert } from "../lib/bugs947/frischerWert.js";import { wocheDesTages } from "../lib/bugs947/wochenFinden.js";import { monatlicheAusgabeZaehlt, vorMonatSchluessel } from "../lib/bugs947/periode.js";import { seedStammdaten } from "../lib/bugs947/seedAusgabe.js";import { esc, sichereUrl } from "../lib/bugs947/htmlText.js";import { tempPasswort } from "../lib/bugs947/zufall.js";import { istHM } from "../lib/bugs947/zeit.js";import { geburtstagHeute } from "../lib/bugs947/geburtstag.js";import { wochenEinnahmen } from "../lib/bugs947/wochenGeld.js";import { umbenennenPlan, wocheUmbenennen } from "../lib/bugs947/umbenennen.js";
 import { kopieDurchDieTuer } from "../lib/kopieTuer.js";
-import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, fmtH, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
+import { gemerkt } from "../lib/planSelektoren.js"; import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, fmtH, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext, schichtModell } from "../lib/planNachricht.js"; import MaSchichtInfo from "../components/MaSchichtInfo.jsx"; import { planAnAlleSenden, weltFuerMa, schichtFreigegeben } from "../modules/einsatzsteuerung/planSenden.js"; import PlanSendenZeile from "../modules/einsatzsteuerung/components/PlanSendenKnopf.jsx"; // 24.10 : l'envoi du plan a UN fabricant, et sa ligne vit au Planungsassistent apres Zwilling (imports poses sur une ligne existante — App.jsx est cite par numero de ligne)
 import { planBildBlob } from "../lib/planBild.js";
 // SMART · lot E (§2.4) — « Verbunden » : tout ce qui est relié à une personne,
@@ -1514,7 +1514,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // Bloc 4 (mission 48) : « Ne charge pas toutes les années en une seule
     // fois » — la FENÊTRE récente d'abord (peinture rapide), le reste du
     // plan s'hydrate en arrière-plan par vagues, dans l'ordre de l'index.
-    const fenster=wochenFenster(idx||[]);
+    const fenster=wochenFenster(idx||[]);const vorab=bootVorab({sd:()=>stammdatenLesen(),mig:()=>anschlaegeRepository.migriereVomLegacy().catch(e=>{console.warn("[anschlaege] Migration",e);}),lohn:()=>Promise.all([sGet(LOHN_KONFIG_KEY,{}),sGet(LOHN_KONDITIONEN_KEY,[])])});   // W2 P17 (26.10.2026) : trois barrières en série de moins — elles partent AVEC les semaines, et sont attendues à leur place d'avant
     const weeks=[];
     // 03.09.2026 — LE DEMARRAGE LISAIT EN SERIE. Mesure en production : chaque
     // aller-retour Supabase coute 150 a 400 ms depuis ici ; la fenetre de
@@ -1523,7 +1523,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // laterale n arrivait plus en 60 s. Les lectures independantes partent
     // ensemble ; l ordre des setters ne change pas.
     weeks.push(...(await Promise.all(fenster.sofort.map((tag)=>planungRepository.readWeek(tag).catch(()=>null)))).filter(Boolean));
-    const sd=await stammdatenLesen();          // n°370 : blob + `state:lohnsaetze`
+    const sd=await vorab.sd();          // n°370 : blob + `state:lohnsaetze` (W2 P17 : partie avec les semaines)
     setData({weeks,stammdaten:normSd(sd)});
     const t=weekIndexForDate({weeks},today0());
     if(t>=0)setWi(t);
@@ -1605,7 +1605,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     setBrettS(vBrett);
     setBrettAckS(vBrettAck);
     // P6 : migration unique de l'ancien Schwarzes Brett → Anschläge (idempotent).
-    try{await anschlaegeRepository.migriereVomLegacy();}catch(e){console.warn("[anschlaege] Migration",e);}
+    await vorab.mig();   // W2 P17 : partie avec les semaines (idempotente, ne lit que state:brett/brettack), attendue ici comme avant
     setPsaqS(vPsaq);
     setAnwesenS(vAnwesen);
     setDispoProfilesS(vDispoProfiles);
@@ -1621,7 +1621,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // source — comme le constat de Durchführung juste au-dessus.
     // E2b (01.10.2026) : les versions datees des Konditionen arrivent au moteur des le
     // demarrage. Les deux clefs de paie partent ENSEMBLE : un seul aller-retour, pas deux.
-    const[lohnKonfig,lohnKonditionen]=await Promise.all([sGet(LOHN_KONFIG_KEY,{}),sGet(LOHN_KONDITIONEN_KEY,[])]);
+    const[lohnKonfig,lohnKonditionen]=await vorab.lohn();   // W2 P17 : la même vague, partie avec les semaines
     setAusfallBezahltZuschlaege(lohnKonfig?.ausfallBezahltZuschlaege);
     konditionenAnwenden(lohnKonditionen);
     // 13.09.2026 — `normUi` INTERPOSE ICI DETRUISAIT LE STANDARD DE LA MAISON.
@@ -7777,10 +7777,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const E=weekEinsaetze(week);
   const withE=[...new Set(E.map(e=>e.name))];
   const dayCount={};const dayWo={};E.forEach(e=>{if(!e.gm)return;const k=namensSchluessel(e.gm)+"|"+e.tag;dayCount[k]=(dayCount[k]||0)+1;(dayWo[k]||(dayWo[k]=new Set())).add(e.baustelle||"?");});
-  const monthH={};allEinsaetze(data).forEach(x=>{if(!x.wirk.zaehlt)return;const dd=dayDate(x.monday,x.tag);
+  const monthH=gemerkt(data,"monthH|"+week.monday,()=>{const monthH={};allEinsaetze(data).forEach(x=>{if(!x.wirk.zaehlt)return;const dd=dayDate(x.monday,x.tag);   // W2 P21 : une fois par version de `data`, plus à chaque rendu local
     // n°321 : carte indexée par nom, remplie depuis le plan et lue (l. 3347)
     // avec un nom de Stammdaten — même autorité des deux côtés.
-    if(dd&&week.monday&&wochenMonate(week.monday).includes(monthKey(dd))){const k=namensSchluessel(x.name);monthH[k]=(monthH[k]||0)+x.net;}});
+    if(dd&&week.monday&&wochenMonate(week.monday).includes(monthKey(dd))){const k=namensSchluessel(x.name);monthH[k]=(monthH[k]||0)+x.net;}});return monthH;});
   // Auslastung der ANGEZEIGTEN Woche je Mitarbeiter (Wortlaut §10: nicht überlasten).
   const weekH=weekAuslastung(week);
   const noten=data.stammdaten.noten||{};
@@ -7824,7 +7824,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   //  tauschen » vaut pour les deux. Mais seulement celles-là.
   // ============================================================
   const ruheJeTag={};
-  for(const v of ruheVerstoesse(data)){
+  for(const v of gemerkt(data,"ruhe",()=>ruheVerstoesse(data))){   // W2 P21 : tout l'historique, une fois par version de `data`
     for(const e of [v.vonE,v.zuE]){
       if(!e)continue;
       const k=`${namensSchluessel(v.name)}|${e.weekTag}|${e.tag}`;

@@ -206,3 +206,25 @@ export function indexMitWoche(idx, tag) {
   const pos = liste.findIndex((t) => { const e = tagEnde(t); return e && e.getTime() > ende.getTime(); });
   return pos < 0 ? [...liste, tag] : [...liste.slice(0, pos), tag, ...liste.slice(pos)];
 }
+
+// ============================================================
+//  26.10.2026 · W2 P17 — LES LECTURES INDÉPENDANTES DU DÉMARRAGE PARTENT
+//  ENSEMBLE. Le boot attendait en série : la fenêtre des semaines, PUIS les
+//  Stammdaten, puis (après la vague des 25 états) la migration du Brett, puis
+//  les deux clefs de paie — autant d'allers-retours de 150 à 400 ms empilés
+//  avant le premier écran métier. `bootVorab` les lance toutes au même
+//  instant ; chacune est ATTENDUE à sa place d'avant (l'ordre des setters et
+//  le moment de `setLoaded` ne bougent pas : aucune somme ne s'affiche sur des
+//  données incomplètes). Un échec n'est pas avalé : il est rendu, tel quel, à
+//  l'endroit où l'ancien `await` l'aurait levé — et il ne déclenche pas de
+//  « unhandledrejection » pendant qu'on attend les semaines.
+//    const vorab = bootVorab({ sd: () => lesen() }); … const sd = await vorab.sd();
+// ============================================================
+export function bootVorab(lesungen) {
+  const aus = {};
+  for (const [name, fn] of Object.entries(lesungen || {})) {
+    const p = Promise.resolve().then(fn).then((v) => () => v, (e) => () => { throw e; });
+    aus[name] = () => p.then((f) => f());
+  }
+  return aus;
+}
