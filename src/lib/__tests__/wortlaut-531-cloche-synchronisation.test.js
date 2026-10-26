@@ -226,8 +226,10 @@ describe("15.10 ③ — une rafale ne relance que les requêtes qu'elle concerne
     expect(r).toEqual({ alle: false, queryKeys: [] });
   });
   it("une clé inconnue garde le comportement d'avant : tout relire", () => {
-    expect(invalidierungFuer({ tout: false, keys: ["state:eventlog", "state:material"] }).alle).toBe(true);
-    expect(invalidierungFuer({ tout: false, keys: ["plan:week:12.10-18.10.26"] }).alle).toBe(true);
+    // W2 P04 (26.10.2026) : `state:material` et `plan:week:*` ont désormais leurs
+    // lecteurs (carte générée) ; une clé que le code ne nomme nulle part reste inconnue.
+    expect(invalidierungFuer({ tout: false, keys: ["state:eventlog", "state:w2_nirgends_genannt"] }).alle).toBe(true);
+    expect(invalidierungFuer({ tout: false, keys: ["plan:w2_nirgends_genannt"] }).alle).toBe(true);
   });
   it("les clés leises et les cibles sont écrites noir sur blanc", () => {
     expect(ECHTZEIT_LEISE).toContain("plan:praesenz:");

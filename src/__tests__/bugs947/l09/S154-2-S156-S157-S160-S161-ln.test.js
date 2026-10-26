@@ -376,9 +376,13 @@ describe("S157-3 — REJETÉ : aucun des champs réécrits ne peut venir du Kast
   });
 
   it("et la source lit bien ces deux ensembles, chacun le sien", () => {
-    expect(LNW_VUE).toMatch(/for \(const f of KOPF_FELDER\) if \(f !== "anr" && !kopfKasten\[f\] && clean\(k\[f\]\)\) kopfKasten\[f\] = clean\(k\[f\]\);/);
-    const k = korpus(LNW_VUE, "const kopf = useMemo(() => (!gewaehlt ? {} : {");
-    expect(k).toContain("...(ausDemPlan.kopfKasten || {})");
+    // W2 · 26.10.2026 : la lecture du Kasten et l'en-tête ont déménagé dans la
+    // routine commune de l'écran et du planFolger (lib/lnwPlanEingaben.js).
+    const PLAN = lies("../../../lib/lnwPlanEingaben.js");
+    expect(LNW_VUE).toContain("grundlage.kopf");
+    expect(PLAN).toMatch(/for \(const f of KOPF_FELDER\) if \(f !== "anr" && !kopfKasten\[f\] && clean\(k\[f\]\)\) kopfKasten\[f\] = clean\(k\[f\]\);/);
+    const k = korpus(PLAN, "const kk = kopfKasten || {};\n  return {");
+    expect(k).toContain("...kk,");
     for (const f of ["auftraggeber", "baustelle", "anr", "pnr", "sap", "shareId"]) {
       expect(k, `${f} vient du plan`).toContain(`${f}:`);
     }

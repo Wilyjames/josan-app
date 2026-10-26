@@ -45,7 +45,7 @@
 //  Verlauf, chacun avec son libellé allemand dans `verlauf/aktionen.js` et ses
 //  cinq traductions (banc k1676).
 // ============================================================
-import { sGet, sSet, sSeriell, seriellesRepository, gelesenVersion } from "../storage.js";
+import { sGet, sSet, sSeriell, seriellesRepository, gelesenVersion, sKopf, frischGelesen, ausstehendeSchreibungen } from "../storage.js";
 import { torWache } from "../torwache.js";
 // n°159 — QUI A FAIT QUOI EST UNE PERSONNE, PAS UN LIBELLÉ DE PROFIL. Chaque
 // champ rangé par ce fichier qui nomme quelqu'un — qui a libéré, qui a signé,
@@ -63,7 +63,7 @@ import {
   feldSetzen, zelleSetzen, entscheidungEintrag,
   D_ZUORDNUNG, D_FREIGABE, D_ANGENOMMEN, D_KORREKTUR,
   Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT,
-} from "./objekt.js";
+} from "./objekt.js"; import { quittungenUebernehmen } from "./quittung.js";
 import { dokumentPdfDatei, messeDokumentPdf, normGabarit } from "./pdf.js";
 import { versandSperre, appMeldungen, managerMeldungen, unterschriftMeldungen } from "./teilen.js";
 import {
@@ -548,7 +548,7 @@ const _ablageRoh = {
     }
     // Le contenu se compare sous la MÊME forme normale des deux côtés : un
     // champ que `normDokument` complète ne doit pas passer pour un changement.
-    const inhalt = (d) => JSON.stringify([d.akte || null, d.zeitraum || null, d.felder, d.tabellen, d.zuErgaenzen]);
+    const inhalt = (d) => JSON.stringify([d.akte || null, d.zeitraum || null, d.felder, d.tabellen, d.zuErgaenzen]); zuErgaenzen = quittungenUebernehmen(letzte.zuErgaenzen, zuErgaenzen); // W2 · 26.10.2026 : la quittance du LN-Manager passe sur la fassung recomposée (dokument/quittung.js)
     const kandidat = normDokument({ ...letzte, akte: nummer || letzte.akte || null, zeitraum, felder, tabellen, zuErgaenzen });
     if (kandidat && inhalt(kandidat) === inhalt(letzte)) return { art: "unveraendert", dokument: letzte };
     const r = neueVersion(letzte, { id: "dok-" + uid(), jetzt, von, grund, felder, tabellen, zuErgaenzen });
@@ -1314,7 +1314,7 @@ const _ablageRoh = {
    *  @rueckweg archivieren  (Q-B1 : le retour d'une création est l'archivage)
    */
   async papierLnAnlegen({ datei, herkunft = "", empfangAm = null, modell = null,
-    zuordnung = null, grund = "", von = null } = {}) {
+    zuordnung = null, grund = "", von = null, [ABSICHT]: absicht = null } = {}) {
     const nein = wache("papierLnAnlegen");
     if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     if (!datei || !datei.data) return { refus: refus("keine_datei") };
@@ -1349,8 +1349,8 @@ const _ablageRoh = {
       return { dokument: schon, dateiId: schon.rueckgabe ? schon.rueckgabe.dateiId : null, wiederholung: true };
     }
     const jetzt = new Date().toISOString();
-    const dateiId = "dokr-" + uid();
-    await saveFile(dateiId, datei);
+    const dateiId = absicht ? (absicht.dateiId = absicht.dateiId || "dokr-" + uid()) : "dokr-" + uid();   // W2 P07 : une id par GESTE, pas par reprise
+    await einmalAblegen(absicht, dateiId, datei);
     const dok = neuesDokument({
       id: "dok-" + uid(),
       // Un modèle non confirmé RESTE inconnu : le vordruck du Papier-LN le
@@ -1535,7 +1535,7 @@ const _ablageRoh = {
    *  c'est un humain qui lit la pièce et décide — l'application ne fabrique
    *  jamais une signature.
    */
-  async rueckgabe(id, { datei, woche = "", version = null, von = null } = {}) {
+  async rueckgabe(id, { datei, woche = "", version = null, von = null, [ABSICHT]: absicht = null } = {}) {
     const nein = wache("rueckgabe");
     if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     const liste = await lies();
@@ -1559,12 +1559,12 @@ const _ablageRoh = {
       && Number(vorhanden.version) === Number(version) && String(vorhanden.woche || "") === String(woche || "")) {
       return { dokument: alt, wiederholung: true };
     }
-    const eintrag = { dateiId: "dokr-" + uid(), name: datei.name || "", woche, version, von, empreinte: empreinte || null };
+    const eintrag = { dateiId: absicht ? (absicht.dateiId = absicht.dateiId || "dokr-" + uid()) : "dokr-" + uid(), name: datei.name || "", woche, version, von, empreinte: empreinte || null };   // W2 P07 : une id par geste
     // Le rapprochement est jugé AVANT que l'octet parte au magasin : un
     // fichier déposé sur une version qui ne circule plus resterait orphelin.
     const passt = rapprochungPasst(alt, eintrag);
     if (passt) return { refus: passt };
-    await saveFile(eintrag.dateiId, datei);
+    await einmalAblegen(absicht, eintrag.dateiId, datei);
     const jetzt = new Date().toISOString();
     const r = rueckgabeAufObjekt(alt, eintrag, { jetzt });
     if (r.refus) return r;
@@ -2076,7 +2076,7 @@ export function nachfuehrenUnveraendert(liste, { vorlage, akte = null, anr = nul
     .sort((a, b) => (a.version || 1) - (b.version || 1) || String(a.erstelltAm || "").localeCompare(String(b.erstelltAm || "")))
     .pop() || null;
   if (!letzte) return null;
-  const inhalt = (d) => JSON.stringify([d.akte || null, d.zeitraum || null, d.felder, d.tabellen, d.zuErgaenzen]);
+  const inhalt = (d) => JSON.stringify([d.akte || null, d.zeitraum || null, d.felder, d.tabellen, d.zuErgaenzen]); zuErgaenzen = quittungenUebernehmen(letzte.zuErgaenzen, zuErgaenzen); // W2 · 26.10.2026 : la quittance du LN-Manager passe sur la fassung recomposée (dokument/quittung.js)
   const kandidat = normDokument({ ...letzte, akte: nummer || letzte.akte || null, zeitraum, felder, tabellen, zuErgaenzen });
   return kandidat && inhalt(kandidat) === inhalt(letzte) ? { art: "unveraendert", dokument: letzte } : null;
 }
@@ -2102,3 +2102,67 @@ Object.defineProperty(dokumentAblage, NACHFUEHREN_ABGLEICH, { value: nachfuehren
 // La révision que CETTE page a lue, sans lecture (`revision()` relit) : la
 // signature de `planFolger` s'en sert pour savoir si le catalogue a bougé.
 Object.defineProperty(dokumentAblage, KATALOG_STAND, { value: () => gelesenVersion(DOKUMENTE_KEY) });
+
+// ============================================================
+//  26.10.2026 · W2 P07 — UNE COLLISION REJOUE LE CATALOGUE, PAS LE DÉPÔT.
+//
+//  `seriellesRepository` rejoue la porte ENTIÈRE sur collision de
+//  `state:dokumente` (`sSeriell`, dix essais : un autre onglet, un autre
+//  appareil). `papierLnAnlegen` et `rueckgabe` tiraient à chaque essai une
+//  id neuve ET redéposaient l'octet (`saveFile`, jusqu'à 3,4 Mo, plus une
+//  ligne d'index) AVANT le compare-and-swap du catalogue : neuf reprises,
+//  neuf binaires, dont huit orphelins indexés que plus aucune fiche ne cite.
+//  Les octets d'un scan ne dépendent pas du catalogue : l'INTENTION
+//  (`ABSICHT`) naît une fois par appel, hors de la file de reprise, et porte
+//  l'id et le dépôt. La reprise relit le catalogue, rejuge le doublon et
+//  le rapprochement, et ne refait que le compare-and-swap. Un dépôt qui a
+//  ÉCHOUÉ n'est pas retenu : la reprise suivante le retente. Les PDF tirés
+//  (`pdfAblegen`) ne sont PAS concernés : ils dépendent de la fiche relue.
+// ============================================================
+const ABSICHT = Symbol("dokumentAblage.absicht");
+function einmalAblegen(absicht, dateiId, datei) {
+  if (!absicht) return saveFile(dateiId, datei);
+  if (!absicht.depot) absicht.depot = saveFile(dateiId, datei).catch((e) => { absicht.depot = null; throw e; });
+  return absicht.depot;
+}
+for (const [name, stelle] of [["papierLnAnlegen", 0], ["rueckgabe", 1]]) {
+  const tor = dokumentAblage[name];
+  dokumentAblage[name] = (...a) => {
+    const o = a[stelle];
+    if (o !== undefined && (!o || typeof o !== "object")) return tor(...a);
+    const b = a.slice();
+    b[stelle] = { ...(o || {}), [ABSICHT]: {} };
+    return tor(...b);
+  };
+}
+
+// ============================================================
+//  26.10.2026 · W2 P05 — LE COMPTEUR DU MENU NE TIRE PLUS LE CATALOGUE ENTIER.
+//
+//  Le badge « Postfach » de la coque (App.jsx) lisait `liste()` — toutes les
+//  fiches (604, 6 Mo au relevé du 26.10), normalisées — à chaque invalidation
+//  de `["dokumente"]`, pour n'en garder qu'un NOMBRE. Ici, le nombre est
+//  retenu avec l'EMPREINTE de la ligne lue juste avant (clef, `version`,
+//  `updated_at` : `sKopf`, quelques octets). Tant que l'empreinte ne bouge
+//  pas, la réponse est ce nombre ; dès qu'elle bouge, le catalogue est relu
+//  par la porte habituelle (`lies`) et recompté. L'empreinte est prise AVANT
+//  la lecture : une écriture tombée entre les deux change l'empreinte
+//  suivante, le nombre retenu ne peut donc qu'être recompté, jamais servi
+//  périmé. Rien n'est retenu quand on ne sait pas : démo, poste seul, hôte
+//  sans `kopf`, lecture tombée (miroir), saisie de ce poste encore en file.
+//  Rendu : un nombre — aucun objet partagé avec l'appelant.
+// ============================================================
+export const DOKUMENTE_ZAEHLEN = Symbol.for("josan.dokumentAblage.zaehlen");
+const zaehlerStaende = new Map();
+async function dokumenteZaehlen(name, praedikat) {
+  if (typeof praedikat !== "function") throw new TypeError("dokumenteZaehlen : prédicat manquant");
+  const kopf = await sKopf(DOKUMENTE_KEY);
+  const marke = kopf && kopf.da && (kopf.v != null || kopf.am) ? [kopf.key, kopf.v, kopf.am].join("|") : null;
+  const alt = zaehlerStaende.get(name);
+  if (marke && alt && alt.marke === marke) return alt.n;
+  const n = (await lies()).filter((d) => praedikat(d)).length;
+  if (marke && frischGelesen(DOKUMENTE_KEY) && !ausstehendeSchreibungen().some((x) => x.key === kopf.key)) zaehlerStaende.set(name, { marke, n });
+  else zaehlerStaende.delete(name);
+  return n;
+}
+Object.defineProperty(dokumentAblage, DOKUMENTE_ZAEHLEN, { value: dokumenteZaehlen });

@@ -202,10 +202,10 @@ const SUPABASE_SPEICHER = {
    *  écriture ne peut pas attendre un aller-retour d'authentification. */
   kontoId() { return aktuellesKonto; },
   // Lire une clé -> { value, version, da } ou null
-  async get(key) {
+  async get(key, _frisch, opts) { const sig = opts && opts.signal;   // 26.10.2026 W2 S03 — la borne de lecture coupe aussi le fetch
     if (versionSpalteDa !== false) {
-      const { data, error, status } = await supabase
-        .from("app_state").select("value,version").eq("key", key).maybeSingle();
+      const { data, error, status } = await mitAbbruch(supabase
+        .from("app_state").select("value,version").eq("key", key), sig).maybeSingle();
       if (!error) {
         versionSpalteDa = true;
         return data ? { value: data.value, version: data.version, da: true } : null;
@@ -213,8 +213,8 @@ const SUPABASE_SPEICHER = {
       if (!OHNE_SPALTE(error)) throw mitStatus(error, status);
       versionSpalteDa = false;      // base pas encore migrée : on continue sans
     }
-    const { data, error, status } = await supabase
-      .from("app_state").select("value").eq("key", key).maybeSingle();
+    const { data, error, status } = await mitAbbruch(supabase
+      .from("app_state").select("value").eq("key", key), sig).maybeSingle();
     if (error) throw mitStatus(error, status);
     return data ? { value: data.value, version: null, da: true } : null;
   },
@@ -250,14 +250,14 @@ const SUPABASE_SPEICHER = {
   // `get` pour chaque ligne ({ value, version, da }), et la même retombée
   // sans colonne `version`. Le plafond (`VIELE_MAX`) tient l'URL courte.
   VIELE_MAX: 60,
-  async getViele(keys) {
+  async getViele(keys, opts) { const sig = opts && opts.signal;   // W2 S03
     const liste = [...new Set((Array.isArray(keys) ? keys : []).filter((k) => typeof k === "string" && k))];
     if (!liste.length) return {};
     if (liste.length > SUPABASE_SPEICHER.VIELE_MAX) throw new Error("getViele : trop de clefs (" + liste.length + ")");
     const aus = {};
     if (versionSpalteDa !== false) {
-      const { data, error, status } = await supabase
-        .from("app_state").select("key,value,version").in("key", liste);
+      const { data, error, status } = await mitAbbruch(supabase
+        .from("app_state").select("key,value,version").in("key", liste), sig);
       if (!error) {
         versionSpalteDa = true;
         for (const z of Array.isArray(data) ? data : []) {
@@ -268,8 +268,8 @@ const SUPABASE_SPEICHER = {
       if (!OHNE_SPALTE(error)) throw mitStatus(error, status);
       versionSpalteDa = false;
     }
-    const { data, error, status } = await supabase
-      .from("app_state").select("key,value").in("key", liste);
+    const { data, error, status } = await mitAbbruch(supabase
+      .from("app_state").select("key,value").in("key", liste), sig);
     if (error) throw mitStatus(error, status);
     for (const z of Array.isArray(data) ? data : []) {
       if (z && typeof z.key === "string") aus[z.key] = { value: z.value, version: null, da: true };
@@ -298,15 +298,27 @@ const SUPABASE_SPEICHER = {
     if (typeof praefix !== "string" || !praefix || /[%*]/.test(praefix)) {
       throw new Error("getPraefix : préfixe vide ou portant un joker (% ou *) : " + praefix);
     }
-    const { data, error, status } = await supabase
-      .from("app_state").select("key,value")
-      .like("key", praefix + "%")
-      .order("key", { ascending: true })
-      .limit(SUPABASE_SPEICHER.PRAEFIX_MAX);
+    // 26.10.2026 · D01 (audit Welle 2) — LE LIKE NE PRENAIT PAS L'INDEX SOUS
+    // RLS. `textlike` n'est pas leakproof : pour `authenticated`, Postgres
+    // évalue app_state_lesbar(key) sur TOUTES les lignes avant le filtre
+    // (Seq Scan, 201 ms mesurés sur Staging ; 26 % du temps DB). La RPC
+    // app_state_praefix_lesen borne par les opérateurs de motif, leakproof,
+    // et prend l'index (3,2 ms). Même RLS (SECURITY INVOKER), même famille.
+    // Repli sur l'ancien LIKE tant que la RPC n'est pas posée (PGRST202).
+    let { data, error, status } = typeof supabase.rpc === "function"
+      ? await supabase.rpc("app_state_praefix_lesen", { p_praefix: praefix, p_limit: SUPABASE_SPEICHER.PRAEFIX_MAX })
+      : { error: { code: "PGRST202" } };
+    if (error && (error.code === "PGRST202" || error.code === "42883" || status === 404)) {
+      ({ data, error, status } = await supabase
+        .from("app_state").select("key,value")
+        .like("key", praefix + "%")
+        .order("key", { ascending: true })
+        .limit(SUPABASE_SPEICHER.PRAEFIX_MAX));
+    }
     if (error) throw mitStatus(error, status);
     const roh = Array.isArray(data) ? data : [];
     const zeilen = roh.filter((z) => z && typeof z.key === "string" && z.key.startsWith(praefix));
-    return { zeilen, abgeschnitten: roh.length >= SUPABASE_SPEICHER.PRAEFIX_MAX };
+    return { zeilen, abgeschnitten: roh.length >= SUPABASE_SPEICHER.PRAEFIX_MAX, gelesen: roh.length, letzter: roh.length ? roh[roh.length - 1].key : null };   // P16 : de quoi reprendre la page (voir en fin de fichier)
   },
 
   /** Écrit la clé. `erwartung` = { da, v } tel que lu ; absent ou version
@@ -519,6 +531,21 @@ const SUPABASE_SPEICHER = {
     if (error) throw mitStatus(error, status);
     return Array.isArray(data) ? data : [];
   },
+
+  // 26.10.2026 · W2 P05/P09 — LA VERSION D'UNE CLEF, SANS SA VALEUR. Quelques
+  // octets au lieu de la valeur entière (`state:dokumente` : 6 Mo ; un `file:`
+  // relu en entier pour vérifier son dépôt). `da` = une valeur NON NULLE est au
+  // serveur. `updated_at` voyage avec : l'`upsert` inconditionnel (plus haut)
+  // change la valeur SANS toucher `version`, l'heure, elle, bouge toujours.
+  // `null` = on ne sait pas (base sans colonne `version`) : l'appelant relit
+  // alors la valeur comme avant (`sKopf`, lib/storage.js).
+  async kopf(key) {
+    if (versionSpalteDa !== true) return null;
+    const { data, error, status } = await supabase
+      .from("app_state").select("version,updated_at").eq("key", key).not("value", "is", null).maybeSingle();
+    if (error) throw mitStatus(error, status);
+    return data ? { version: data.version, am: data.updated_at || null, da: true } : { version: null, am: null, da: false };
+  },
 };
 
 /** L'adaptateur de CE module, pour qui le veut nommément (un banc qui mesure
@@ -603,5 +630,95 @@ SUPABASE_SPEICHER.getBereich = async function getBereich(praefix, von, bis) {
   if (error) throw mitStatus(error, status);
   const roh = Array.isArray(data) ? data : [];
   const zeilen = roh.filter((z) => z && typeof z.key === "string" && z.key.startsWith(praefix));
-  return { zeilen, abgeschnitten: roh.length >= SUPABASE_SPEICHER.PRAEFIX_MAX };
+  return { zeilen, abgeschnitten: roh.length >= SUPABASE_SPEICHER.PRAEFIX_MAX, gelesen: roh.length, letzter: roh.length ? roh[roh.length - 1].key : null };   // P16 : de quoi reprendre la page (voir en fin de fichier)
 };
+
+// ============================================================
+//  26.10.2026 · W2 P16 — LE PLAFOND QUI NE SE DIT PAS, ET LA LECTURE CIBLÉE.
+//
+//  ① LA RÉPONSE COUPÉE SANS LE DIRE. `getPraefix`/`getBereich` demandent
+//  `limit(PRAEFIX_MAX = 20000)` et ne se disent coupées qu'à 20 000 lignes.
+//  Or PostgREST plafonne TOUTE réponse à son `max_rows` (1 000 par défaut chez
+//  Supabase), quelle que soit la limite demandée : au-delà de mille tranches,
+//  la réponse s'arrêtait à mille, `abgeschnitten` restait `false`, et les
+//  tranches les PLUS RÉCENTES (l'ordre est croissant) manquaient en silence —
+//  au Verlauf comme à la sauvegarde. L'archive s'écrit par HEURE depuis le
+//  25.10 (verlauf.js#archivScheibeKey) : 24 lignes par jour, mille vers le
+//  début décembre. On REPREND donc la lecture après la dernière clef rendue
+//  (`gt`, même collation que l'`order by`) tant qu'une page est pleine au sens
+//  de ce plafond ; une famille de moins de mille lignes ne paie rien de plus.
+//  Au-delà de `SEITEN_MAX` pages, la réponse reste DITE coupée.
+//
+//  ② LA LECTURE CIBLÉE (`getPraefixMit`). La marque de rectification et la
+//  carte Erfahrung lisaient l'archive ENTIÈRE (≈ 33 Mo logiques) pour n'en
+//  garder qu'une poignée d'entrées. Le serveur ne rend ici que les tranches
+//  dont le texte porte un des jetons (code d'action, identifiant) : un
+//  sur-ensemble, que l'appelant trie au jeton près. Les jetons sont des mots
+//  simples (`[A-Za-z0-9_-]`), vérifiés : aucun métacaractère n'atteint la
+//  regex du serveur.
+// ============================================================
+SUPABASE_SPEICHER.SEITE_MIN = 1000;
+SUPABASE_SPEICHER.SEITEN_MAX = 50;
+SUPABASE_SPEICHER.JETONS_MAX = 40;
+const seiteLesen = async ({ praefix, von = null, bis = null, nach = null, muster = null }) => {
+  let q = supabase.from("app_state").select("key,value");
+  q = von != null && bis != null
+    ? q.gte("key", praefix + von).lte("key", praefix + bis)
+    : q.like("key", praefix + "%");
+  if (nach != null) q = q.gt("key", nach);
+  if (muster) q = q.filter("value", "match", muster);
+  const { data, error, status } = await q.order("key", { ascending: true }).limit(SUPABASE_SPEICHER.PRAEFIX_MAX);
+  if (error) throw mitStatus(error, status);
+  const roh = Array.isArray(data) ? data : [];
+  return { zeilen: roh.filter((z) => z && typeof z.key === "string" && z.key.startsWith(praefix)),
+    gelesen: roh.length, letzter: roh.length ? roh[roh.length - 1].key : null };
+};
+/** Reprend après la première page tant que le plafond du serveur a pu couper. */
+const seitenFortsetzen = async (erste, auftrag) => {
+  const zeilen = [...erste.zeilen];
+  let r = erste, seiten = 1;
+  while (r.gelesen >= SUPABASE_SPEICHER.SEITE_MIN && r.letzter != null) {
+    if (seiten >= SUPABASE_SPEICHER.SEITEN_MAX) return { zeilen, abgeschnitten: true };
+    r = await seiteLesen({ ...auftrag, nach: r.letzter });
+    seiten += 1;
+    zeilen.push(...r.zeilen);
+  }
+  return { zeilen, abgeschnitten: false };
+};
+const praefixEinzeln = SUPABASE_SPEICHER.getPraefix;
+const bereichEinzeln = SUPABASE_SPEICHER.getBereich;
+SUPABASE_SPEICHER.getPraefix = async function getPraefixSeitenweise(praefix) {
+  const erste = await praefixEinzeln.call(SUPABASE_SPEICHER, praefix);
+  return seitenFortsetzen(erste, { praefix });
+};
+SUPABASE_SPEICHER.getBereich = async function getBereichSeitenweise(praefix, von, bis) {
+  const erste = await bereichEinzeln.call(SUPABASE_SPEICHER, praefix, von, bis);
+  return seitenFortsetzen(erste, { praefix, von: String(von), bis: String(bis) });
+};
+SUPABASE_SPEICHER.getPraefixMit = async function getPraefixMit(praefix, jetons) {
+  if (typeof praefix !== "string" || !praefix || /[%*]/.test(praefix)) {
+    throw new Error("getPraefixMit : préfixe vide ou portant un joker (% ou *) : " + praefix);
+  }
+  const liste = [...new Set(Array.isArray(jetons) ? jetons : [])];
+  if (!liste.length) return { zeilen: [], abgeschnitten: false };
+  if (liste.some((j) => typeof j !== "string" || !/^[A-Za-z0-9_-]+$/.test(j))) {
+    throw new Error("getPraefixMit : jeton illisible");
+  }
+  const nachKey = new Map();
+  let abgeschnitten = false;
+  for (let i = 0; i < liste.length; i += SUPABASE_SPEICHER.JETONS_MAX) {
+    const auftrag = { praefix, muster: liste.slice(i, i + SUPABASE_SPEICHER.JETONS_MAX).join("|") };
+    const r = await seitenFortsetzen(await seiteLesen(auftrag), auftrag);
+    abgeschnitten = abgeschnitten || r.abgeschnitten;
+    for (const z of r.zeilen) nachKey.set(z.key, z);
+  }
+  const zeilen = [...nachKey.values()].sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+  return { zeilen, abgeschnitten };
+};
+
+// 26.10.2026 · W2 S03 — la borne de lecture (storage.js `mitLeseFrist`) coupe aussi
+// le fetch : le signal descend jusqu'à PostgREST. Une doublure sans `abortSignal`
+// (bancs) passe telle quelle.
+function mitAbbruch(q, sig) {
+  return sig && q && typeof q.abortSignal === "function" ? q.abortSignal(sig) : q;
+}

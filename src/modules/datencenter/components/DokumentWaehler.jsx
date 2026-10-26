@@ -41,8 +41,10 @@ export default function DokumentWaehler({
   // Baustellen-Postfach n'appartient qu'au profil `lnb`, et « Mein Bereich »
   // aurait rendu la boite VIDE pour tous les autres. Elargir la vue ne donne
   // pas un droit : le voile tient des deux cotes (n°468).
-  const dz = useDatencenter(weeks || [], { drole, nurMeineStart: false });
   const [kat, setKat] = useState(kategorie);
+  // 26.10.2026 · W2 P13 — la boîte ouverte sur UNE catégorie ne lit que ses
+  // sources ; « toutes » (kat vide) relit le centre entier, comme avant.
+  const dz = useDatencenter(weeks || [], { drole, nurMeineStart: false, nurKategorie: kat || null });
   const [q, setQ] = useState(""); const fondGeste = useRef(false);   // ABW-FUHRPARK-02 : les DEUX bouts du geste (l.65). Pas de n°83 ici : cette boite LIT, ses deux champs sont des FILTRES, pas une saisie.
 
   // Le voile vaut AUSSI pour le choix des categories : une categorie proposee

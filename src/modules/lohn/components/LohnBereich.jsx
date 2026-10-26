@@ -407,7 +407,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // Les puces comptent les jours, le moteur paie les heures : un seul pont.
   // n°223 : la liste 🎌 (sd.zuschlaege.feiertage) et les Einsätze du mois
   // voyagent avec — un férié chômé devient une journée, un férié travaillé non.
-  const vwQ = useQuery({ queryKey: ["verwaltung", "lohnsperre"], queryFn: () => verwaltungRepository.uebersicht() });
+  const vwQ = useQuery({ queryKey: ["verwaltung", "uebersicht"], queryFn: () => verwaltungRepository.uebersicht() }); // W2 P12 : la clé canonique de useVerwaltung
   const antraegeQ = useQuery({ queryKey: ["antraege", "lohn"], queryFn: () => sGet("state:antraege", []) });
   // BUGS-947 · S165-3 — LA CARTE DES CATEGORIES SE CONSTRUIT POUR UN MOIS
   // QUELCONQUE, plus seulement pour celui qu'on regarde. Le brut du mois
@@ -1523,7 +1523,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
   // exclu (n°143 : paie séparée). Mêmes queryKeys que MonatTab → un seul
   // fetch, un seul cache. Sans elles, cet onglet disait 135,00 € quand le
   // Lohn-Monat du même mois payait 1143,00 €.
-  const vwQ = useQuery({ queryKey: ["verwaltung", "lohnsperre"], queryFn: () => verwaltungRepository.uebersicht() });
+  const vwQ = useQuery({ queryKey: ["verwaltung", "uebersicht"], queryFn: () => verwaltungRepository.uebersicht() }); // W2 P12 : la clé canonique de useVerwaltung
   const antraegeQ = useQuery({ queryKey: ["antraege", "lohn"], queryFn: () => sGet("state:antraege", []) });
   const kategorien = useMemo(() => {
     const ma = maByName(sd, name);
@@ -1865,10 +1865,10 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
   // 24.09.2026 (VT2609, BE|lohn|lohn-stundenloehne) — les fonctions que
   // chaque homme exerce, pour les nommer sous son nom au tableau des
   // Stundensätze. Même clé de cache que `VerlaufTab` plus haut dans ce
-  // fichier (`["verwaltung", "lohnsperre"]`) : les deux onglets partagent
+  // fichier (`["verwaltung", "uebersicht"]`, W2 P12) : les onglets partagent
   // la même lecture, jamais un second aller réseau si l'un des deux est
   // déjà monté.
-  const vwQ = useQuery({ queryKey: ["verwaltung", "lohnsperre"], queryFn: () => verwaltungRepository.uebersicht() });
+  const vwQ = useQuery({ queryKey: ["verwaltung", "uebersicht"], queryFn: () => verwaltungRepository.uebersicht() }); // W2 P12 : la clé canonique de useVerwaltung
   // n°226 (TEST 46, famille du n°134) : CE panneau décide de la paie de tous —
   // grille n°104, %-Sätze, Pausen, Regeln, Konfig. Mesuré en production : sept
   // Vertragsarten portaient « urlaub:false » sans auteur, sans date, sans

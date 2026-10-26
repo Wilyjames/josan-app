@@ -4,8 +4,8 @@
 //  traiter (Tausch→Einsatzleiter, Vorschuss→Lohn/GF). Le check-in alimente la
 //  Pünktlichkeit de la note objective (module notation).
 // ============================================================
-export { default as SonstigeAntraegeBereich } from "./components/SonstigeAntraegeBereich.jsx";
-export { default as MaSonstigeAntraege } from "./components/MaSonstigeAntraege.jsx";
+// 26.10.2026 · P20 : SonstigeAntraegeBereich non re-exporté — écran chargé À LA DEMANDE (App.jsx, faul(import())).
+// 26.10.2026 · P20 : MaSonstigeAntraege non re-exporté — écran chargé À LA DEMANDE (App.jsx, faul(import())).
 export { useSonstigeAntraege } from "./hooks.js";
 export { sonstigeAntraegeRepository, sonstigeBackend, seedeDemoSonstigeAntraege, SONSTIGE_KEY } from "./repository.js";
 export {

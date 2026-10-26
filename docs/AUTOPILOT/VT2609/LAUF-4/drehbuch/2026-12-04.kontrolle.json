@@ -276,7 +276,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumentregister_zeiger",
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "clefQuelle": "src/modules/datencenter/registerRepository.js:478"
      },
      {
@@ -311,7 +311,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumentregister_zeiger",
       "clefQuelle": "src/modules/datencenter/registerRepository.js:478"
@@ -650,7 +650,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumentregister_zeiger",
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "clefQuelle": "src/modules/datencenter/registerRepository.js:398"
      },
      {
@@ -674,7 +674,7 @@
      "motif": "zeiger_geschlossen",
      "quelle": "src/lib/dokument/register.js:526",
      "kollision": {
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumentregister_zeiger",
       "clefQuelle": "src/modules/datencenter/registerRepository.js:398"
@@ -1001,7 +1001,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumentregister_zeiger",
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "clefQuelle": "src/modules/datencenter/registerRepository.js:371"
      },
      {
@@ -1036,7 +1036,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumentregister_zeiger",
       "clefQuelle": "src/modules/datencenter/registerRepository.js:371"
@@ -1365,7 +1365,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -1402,7 +1402,7 @@
      "motif": "Diese Frage ist bereits beantwortet.",
      "quelle": "src/lib/audit/nichtkonformitaeten.js:139",
      "kollision": {
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
@@ -1702,7 +1702,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -1737,7 +1737,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
@@ -2177,7 +2177,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -2212,7 +2212,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
@@ -2521,7 +2521,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -2556,7 +2556,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
@@ -14836,9 +14836,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:1974)",
+   "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:1985)",
    "tor": "baustelleCascade.verwaisteBaustellendatenBereinigen",
-   "torOrt": "src/lib/baustelleCascade.js:1974",
+   "torOrt": "src/lib/baustelleCascade.js:1985",
    "eingabe": {
     "weeks": "props.data?.weeks — les semaines ACTUELLEMENT CHARGÉES par l'écran au moment du clic (DiagnoseView.jsx:902), pas nécessairement toute l'histoire du plan",
     "wer": "Wilfrid Nya"
@@ -19930,9 +19930,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1613)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1632)",
    "tor": "notificationsRepository.ablehnungGrundKorrigieren",
-   "torOrt": "src/modules/notifications/repository.js:1613",
+   "torOrt": "src/modules/notifications/repository.js:1632",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -19995,9 +19995,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.erinnern (src/modules/notifications/repository.js:1581)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.erinnern (src/modules/notifications/repository.js:1600)",
    "tor": "notificationsRepository.erinnern",
-   "torOrt": "src/modules/notifications/repository.js:1581",
+   "torOrt": "src/modules/notifications/repository.js:1600",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -20067,9 +20067,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markAlleGelesen (src/modules/notifications/repository.js:1578)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markAlleGelesen (src/modules/notifications/repository.js:1597)",
    "tor": "notificationsRepository.markAlleGelesen",
-   "torOrt": "src/modules/notifications/repository.js:1578",
+   "torOrt": "src/modules/notifications/repository.js:1597",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -20137,9 +20137,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sende (src/modules/notifications/repository.js:1715)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sende (src/modules/notifications/repository.js:1738)",
    "tor": "notificationsRepository.sende",
-   "torOrt": "src/modules/notifications/repository.js:1715",
+   "torOrt": "src/modules/notifications/repository.js:1738",
    "eingabe": {
     "n": {
      "id": "schicht-zuweisung:m03:30.11-06.12.26:2:4",
@@ -20196,9 +20196,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sendeAlle (src/modules/notifications/repository.js:1753)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sendeAlle (src/modules/notifications/repository.js:1785)",
    "tor": "notificationsRepository.sendeAlle",
-   "torOrt": "src/modules/notifications/repository.js:1753",
+   "torOrt": "src/modules/notifications/repository.js:1785",
    "eingabe": {
     "liste": [
      {
@@ -27563,9 +27563,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:1607)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:1626)",
    "tor": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
-   "torOrt": "src/modules/notifications/repository.js:1607",
+   "torOrt": "src/modules/notifications/repository.js:1626",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -27634,9 +27634,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehen (src/modules/notifications/repository.js:1626)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehen (src/modules/notifications/repository.js:1645)",
    "tor": "notificationsRepository.zurueckziehen",
-   "torOrt": "src/modules/notifications/repository.js:1626",
+   "torOrt": "src/modules/notifications/repository.js:1645",
    "eingabe": {
     "id": "schicht-zuweisung:m03:30.11-06.12.26:2:4"
    },
@@ -27680,9 +27680,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehenAlle (src/modules/notifications/repository.js:1645)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehenAlle (src/modules/notifications/repository.js:1667)",
    "tor": "notificationsRepository.zurueckziehenAlle",
-   "torOrt": "src/modules/notifications/repository.js:1645",
+   "torOrt": "src/modules/notifications/repository.js:1667",
    "eingabe": {
     "ids": [
      "schicht-zuweisung:m03:30.11-06.12.26:2:4"
@@ -29476,7 +29476,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "lacune": "aucune écriture de magasin lue dans src/modules/datencenter/registerRepository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -29513,7 +29513,7 @@
      "motif": "zeiger_geschlossen",
      "quelle": "src/lib/dokument/register.js:526",
      "kollision": {
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/modules/datencenter/registerRepository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
@@ -29879,7 +29879,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumentregister_zeiger",
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "clefQuelle": "src/modules/datencenter/registerRepository.js:432"
      },
      {
@@ -29901,7 +29901,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumentregister_zeiger",
       "clefQuelle": "src/modules/datencenter/registerRepository.js:432"
@@ -30123,7 +30123,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -30160,7 +30160,7 @@
      "motif": "Diese Frage wurde zurückgezogen.",
      "quelle": "src/lib/audit/nichtkonformitaeten.js:140",
      "kollision": {
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
@@ -30727,7 +30727,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -30764,7 +30764,7 @@
      "motif": "Diese Abrechnung gibt es nicht oder sie ist bereits zurückgenommen",
      "quelle": "src/modules/zeitbefund/repository.js:1322",
      "kollision": {
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"

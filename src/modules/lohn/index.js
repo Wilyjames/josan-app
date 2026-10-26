@@ -5,7 +5,7 @@
 //  Surface publique : écran à trois onglets (Lohn-Monat automatisch /
 //  Mitarbeiter-Verlauf / Konditionen), hook, repository, logic, seed.
 // ============================================================
-export { default as LohnBereich } from "./components/LohnBereich.jsx";
+// 26.10.2026 · P20 : LohnBereich non re-exporté — écran chargé À LA DEMANDE (App.jsx, faul(import())).
 // 30.09.2026 · MISSION E2 — L'ÉCRAN NEUF N'EST PAS RÉEXPORTÉ ICI, ET C'EST
 // VOULU. `App.jsx:302` importe ce fichier EN DUR (pour `seedeDemoLohn`) :
 // tout composant réexporté d'ici entre donc dans le morceau de démarrage,

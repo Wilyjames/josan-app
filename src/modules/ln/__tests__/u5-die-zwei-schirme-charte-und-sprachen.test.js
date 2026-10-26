@@ -123,7 +123,8 @@ describe("U5 écran ② · charte 4B — couleurs du thème, zéro !important", 
     expect(KST).toMatch(/const chipFuer = \(z\) =>/);
     expect(KST).toMatch(/className=\{"wchip " \+ chipFuer\(z\)\}/);
     // L'état d'une période aussi.
-    expect(LNWV).toMatch(/className=\{"wchip " \+ \(pflicht\.length \? "red"/);
+    // W2 (26.10.2026) : la pastille lit les Pflichtangaben de la pièce DÉPOSÉE (`sperre`), le brouillon du plan tant qu'il n'y en a pas.
+    expect(LNWV).toMatch(/className=\{"wchip " \+ \(sperre\.length \? "red"/);
     for (const jsx of [KST, LNWV]) {
       expect(jsx).not.toMatch(/className="btn-prim (green|red|amber)"/);
     }

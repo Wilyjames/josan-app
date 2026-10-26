@@ -194,6 +194,10 @@ export const AKTION_LABEL = {
   // différentes pour un seul geste. L'envoi et le partage gardent de même leur
   // `…_gesendet`, qui porte son `weg` dans ses détails.
   ausgangsdokument_freigabe_zurueck: "Freigabe zur Unterschrift zurückgenommen",
+  // W2 · 26.10.2026 — la quittance d'une Pflichtangabe par le LN-Manager
+  // (lib/dokument/quittung.js), motif obligatoire, et sa reprise.
+  ln_pflicht_quittiert: "Pflichtangabe des Leistungsnachweises als erledigt quittiert",
+  ln_pflicht_quittung_zurueck: "Quittung einer Pflichtangabe zurückgenommen",
   ausgangsdokument_geoeffnet: "Ausgangsdokument in der App geöffnet",
   ausgangsdokument_heruntergeladen: "Ausgangsdokument als PDF heruntergeladen",
   // 01.10.2026 · L6, concept LN digital §8 — LE TERRAIN SANS RÉSEAU

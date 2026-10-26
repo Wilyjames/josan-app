@@ -23,7 +23,7 @@
 // ============================================================
 import { clean, slug } from "../format.js";
 import { sGet, frischGelesen } from "../storage.js";
-import { verlaufListe, verlaufArchiv } from "../verlauf.js";
+import { verlaufListe, verlaufArchivGezielt } from "../verlauf.js";
 import { kundeEntscheidung } from "../kunden.js";
 import { LNW_VORLAGE_ID } from "../lnwVordruck.js";
 import { lnWarteschlange } from "../../modules/ln/dossier.js";
@@ -66,7 +66,7 @@ export async function erfahrungsQuellenLesen({ mitLn = false } = {}) {
   try { lehren = await lehrenRepository.liste(); }
   catch (e) { console.warn("[erfahrung] Lehren nicht gelesen", e); }
   try {
-    const [vive, archiv] = await Promise.all([verlaufListe(), verlaufArchiv()]);
+    const [vive, archiv] = await Promise.all([verlaufListe(), verlaufArchivGezielt(archivBedarf(lehren))]);   // W2 P16 : l'archive CIBLÉE (voir `archivBedarf`)
     verlauf = [...nurListe(vive), ...nurListe(archiv)];
   } catch (e) { console.warn("[erfahrung] Verlauf nicht gelesen", e); }
   if (mitLn) {
@@ -83,6 +83,23 @@ export async function erfahrungsQuellenLesen({ mitLn = false } = {}) {
     } catch (e) { console.warn("[erfahrung] LN nicht gelesen", e); }
   }
   return { lehren, verlauf, dokumente, lnState };
+}
+
+// 26.10.2026 · W2 P16 — CE QUE LA CARTE LIT DE L'ARCHIVE, et rien d'autre.
+// Elle lisait l'archive ENTIÈRE (≈ 33 Mo logiques). Or ses lecteurs n'en
+// prennent que des codes d'action FERMÉS (`QUELLEN_AKTIONEN`, `ln_abgelehnt`
+// de faelleAusKlassisch, `ausgangsdokument_korrektur_angefordert` de
+// faelleAusDokumenten) et les ids que citent les leçons (`quelleAufloesen`).
+// La fenêtre vive reste lue entière ; l'archive, ciblée sur ces jetons.
+// Un code ajouté à l'un de ces lecteurs DOIT l'être ici — un banc le tient.
+export const ARCHIV_AKTIONEN = Object.freeze([
+  ...QUELLEN_AKTIONEN.unterkunft, ...QUELLEN_AKTIONEN.material,
+  "ln_abgelehnt", "ausgangsdokument_korrektur_angefordert",
+]);
+export function archivBedarf(lehren) {
+  const ids = [];
+  for (const l of nurListe(lehren)) for (const id of nurListe(l && l.quelle && l.quelle.verlaufIds)) ids.push(txt(id));
+  return { aktionen: [...ARCHIV_AKTIONEN], ids: ids.filter(Boolean) };
 }
 
 /** Le modèle de LN réglé chez un Kunde, par la règle de la maison

@@ -7,7 +7,7 @@ import { useEffect, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { subscribeBroadcast } from "../../data/broadcast.js";
-import { chatRepository, chatQK } from "./repository.js";
+import { chatRepository, chatQK, chatBackend } from "./repository.js";
 import { maSchichten, maBaustellen, chatBilanz, todayMitternacht } from "./logic.js";
 
 /** Les Schichten du Mitarbeiter (unité de chat) — dérivés de `data` (mémoire). */
@@ -80,9 +80,9 @@ export function useSchichtUnread(konvIds, michId) {
   const q = useQuery({
     queryKey: ["chat-unread", michId || "?", key],
     queryFn: async () => {
-      const paare = await Promise.all(
-        (konvIds || []).map(async (id) => [id, (await chatRepository.bilanz(id, michId)).ungelesen])
-      );
+      const kv = chatBackend() === "kv"; // 26.10.2026 · W2 P11 — en KV le badge compte le fil lu par SA requête (chatQK) : un cache pour badge et fil, plus de seconde lecture du même contenu
+      const paare = await Promise.all((konvIds || []).map(async (id) => [id, kv ? chatBilanz({ messages: await queryClient.fetchQuery({ queryKey: chatQK(id), queryFn: () => chatRepository.nachrichten(id), staleTime: Infinity }) }, michId).ungelesen
+        : (await chatRepository.bilanz(id, michId)).ungelesen])); // tables : le compte serveur (curseur `letzte_lesung_am`), inchangé
       return Object.fromEntries(paare);
     },
     enabled: !!(konvIds && konvIds.length),

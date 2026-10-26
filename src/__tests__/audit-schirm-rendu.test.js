@@ -613,6 +613,10 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // troisieme).
       "lohn/IstzeitFehltHinweis",
       "ln/IstNachAblageHinweis",
+      // W2 · 26.10.2026 — la liste des Pflichtangaben d'une période et leur
+      // quittance : `null` quand rien n'est ouvert ni quittancé. Elle peint dès
+      // qu'on la nourrit (modules/ln/__tests__/w2-pflicht-quittung, Q ③).
+      "ln/PflichtOffen",
       "verwaltung/SchulungOrtFeld",
       // 23.10.2026 · O6, A15 ② — le panneau des tâches « chercher le logement »
       // du Unterkunft-Manager. `if (!liste.length) return null` : une section

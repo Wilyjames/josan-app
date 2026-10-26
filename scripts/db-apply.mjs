@@ -11,8 +11,10 @@
 // Code retour 0 = zéro erreur. Aucune connexion réseau, aucune base réelle.
 // =============================================================================
 import { PGlite } from "@electric-sql/pglite";
-import { readdir, readFile } from "node:fs/promises";
+import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { SUPABASE_DEKOR, SUPABASE_STANDARDRECHTE, migrationsReihenfolge, ohneSupabaseExtension } from "./lib/migrations-bootstrap.mjs";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -27,15 +29,20 @@ const ko = (msg, e) => {
   if (e) console.error(`    ${String(e.message || e).split("\n")[0]}`);
 };
 
-const db = new PGlite(); // en mémoire
+const db = new PGlite({ extensions: { pgcrypto } }); // en mémoire ; pgcrypto (chaîne push)
 
 // ---------------------------------------------------------------------------
-// 1) Application des fichiers SQL dans l'ordre lexical (= ordre des timestamps)
+// 1) Application des fichiers SQL — procédure officielle de reconstruction
+//    (scripts/lib/migrations-bootstrap.mjs, docs/DB-BOOTSTRAP.md, M01/M04) :
+//    décor Supabase (vault, pg_cron, pg_net, registre) puis ordre réel de la
+//    production. L'ordre lexical seul laissait six fichiers en échec.
 // ---------------------------------------------------------------------------
 console.log("— Application des migrations sur PGlite —");
-const dateien = (await readdir(MIGRATIONS)).filter((f) => f.endsWith(".sql")).sort();
+await db.exec(SUPABASE_DEKOR);
+await db.exec(SUPABASE_STANDARDRECHTE);
+const dateien = await migrationsReihenfolge(MIGRATIONS);
 for (const f of dateien) {
-  const sql = await readFile(path.join(MIGRATIONS, f), "utf8");
+  const sql = ohneSupabaseExtension(await readFile(path.join(MIGRATIONS, f), "utf8"));
   try {
     await db.exec(sql);
     ok(f);
@@ -104,6 +111,10 @@ console.log("\n— Tests de fumée : invariants du socle —");
 const U_PLANER = "00000000-0000-4000-8000-000000000001";
 const U_MA = "00000000-0000-4000-8000-000000000002";
 
+// A03 (26.10) : un compte qui a une ligne profiles est jugé sur ses rôles réels
+// (aktuelle_rollen), plus sur le claim. Les essais qui « jouent » un rôle par le
+// claim seul passent par un compte SANS profil, où le claim fait foi.
+const U_PROBE = "00000000-0000-4000-8000-0000000000aa";
 await db.exec(`
   insert into auth.users (id, email) values
     ('${U_PLANER}', 'planer@test'), ('${U_MA}', 'ma@test');
@@ -188,7 +199,7 @@ await erwarte("idempotenz_key : un seul événement", `select count(*) from publ
 console.log("\n— Tests de fumée : RLS & plan_spalten_rechte —");
 
 // Kraftstoff : lecture plan ok, mit_auto ok, funktion refusée, insert baustelle refusé
-await als("kraftstoff", U_PLANER);
+await als("kraftstoff", U_PROBE);
 await erwarte("kraftstoff lit le planning", `select count(*) from public.schichten`, [], "1");
 try {
   await db.query(`update public.zuweisungen set mit_auto = true where id = $1`, [Z1]);
@@ -203,7 +214,7 @@ await erwarteFehler("kraftstoff ne lit pas agg_ma_stunden", `select count(*) fro
 
 // Teamleiter : Verlauf global lisible
 await alsServer();
-await als("teamleiter", U_PLANER);
+await als("teamleiter", U_PROBE);
 const verlauf = await wert(`select count(*) from public.event_log`);
 if (Number(verlauf) > 0) ok(`teamleiter lit le Verlauf global (${verlauf} événements)`);
 else ko("teamleiter ne voit pas event_log");

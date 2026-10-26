@@ -21,10 +21,10 @@
 // ============================================================
 import { sGet, sSet, sSeriell, DEMO, dualSchreiben, KOLLISION_MELDUNG } from "../../lib/storage.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
-import { backendFuer, edgeFehler } from "../../data/backendFlag.js";
+import { backendFuer, edgeFehler, kvAus } from "../../data/backendFlag.js";
 import { notifyKoerper, notifyKoerperFehler, notifyAbweisungMelden } from "./notifyForm.js";
 import { DISPO_ALLOW } from "../../lib/roles.js";
-import { queryClient } from "../../data/queryClient.js";
+import { queryClient } from "../../data/queryClient.js"; import { glockeZeilen, zeilenSeit } from "./glockeZeilen.js";   // W2 P14 — lecture incrémentale de la table
 // 04.09.2026 - R6 : le motif obligatoire d une correction se nettoie comme partout.
 import { clean } from "../../lib/format.js";
 // 04.09.2026 - K-0318 : la garde de pose lit la cellule, donc elle doit savoir
@@ -1124,7 +1124,7 @@ const tables = {
     const uid = await eigeneId();
     // Sans compte, il n'y a pas de cloche à lire : une liste LUE et vide.
     if (!uid) return [];
-    const zeilen = await zeilenGeteilt(uid, () => tables._zeilenLesen(uid));
+    const zeilen = await zeilenGeteilt(uid, () => glockeZeilen.lesen(uid, { voll: () => tables._zeilenLesen(uid), seit: async (ab, mitUpd) => zeilenSeit(await sb(), uid, ab, mitUpd), stand: tabellenStand }));   // W2 P14 : complète la 1re fois / toutes les 10 min / à l'ouverture, sinon seulement le neuf
     const eigene = zeilen.map(zeileAlsMeldung).filter((n) => wirdGeliefert(n, who));
     if (!who || who.art !== "dispo") return eigene;
     // Les cloches dérivées du Planning : même règle que le magasin (kv.list).
@@ -1382,6 +1382,15 @@ const tables = {
     if (error) throw new Error("glocke_senden: " + error.message);
     return data || { geschrieben: 0, empfaenger: 0 };
   },
+  /** Plan KV, étape 3 — la relecture de l'ÉMETTEUR sans `state:notifv2` :
+   *  un avis par quelle_id, non retiré, sous la règle de lecture de la clé
+   *  (migration 20261026230400). Un échec JETTE. */
+  async tabelleMeldungen(typen) {
+    const supabase = await sb();
+    const { data, error } = await supabase.rpc("glocke_meldungen", { p_typen: Array.isArray(typen) && typen.length ? typen : null });
+    if (error) throw new Error("glocke_meldungen: " + error.message);
+    return (Array.isArray(data) ? data : []).map(zeileAlsMeldung);
+  },
   async tabelleZurueckziehen(ids) {
     const liste = (Array.isArray(ids) ? ids : []).filter(Boolean).map(String);
     if (!liste.length) return 0;
@@ -1544,6 +1553,16 @@ function serverUnveraendert(srv) {
       && !(Array.isArray(srv.ohne_empfaenger) && srv.ohne_empfaenger.length);
   return srv.geschrieben > 0 && srv.empfaenger === 0;
 }
+/** Plan KV, étape 3 — l'avis tel que la copie du magasin l'aurait rangé
+ *  (même forme d'id, même défauts), sans la copie. */
+function ohneKvMeldung(n) {
+  return {
+    id: "nx-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+    created_at: new Date().toISOString(),
+    prioritaet: "info",
+    ...n,
+  };
+}
 /** Quelque chose a-t-il bougé ? Le serveur dit `geschrieben` ; la copie KV
  *  marque ce qu'elle a réellement écrit (FRISCH). */
 // (`empfaenger` = lignes réellement écrites, dans les deux versions du RPC.)
@@ -1627,7 +1646,9 @@ const _notificationsRepositoryRoh = {
     vergiss([id]);
     const be = notificationsBackend();
     if (be === "tables") {
-      await tables.tabelleZurueckziehen([id]);
+      const n = await tables.tabelleZurueckziehen([id]);
+      // Plan KV, étape 3 : la copie du magasin n'est plus tenue.
+      if (kvAus("notifications")) { queryClient.invalidateQueries({ queryKey: ["notifications"] }); return { entfernt: Number(n) || 0 }; }
       const r = await kv.zurueckziehen(id);
       queryClient.invalidateQueries({ queryKey: ["notifications"] });
       return r;
@@ -1640,13 +1661,15 @@ const _notificationsRepositoryRoh = {
   // laisserait la sentinelle aveugle sur ce qu'elle a elle-même posé.
   async meldungenVomTyp(typen) {
     const be = notificationsBackend();
+    if (be === "tables" && kvAus("notifications")) return tables.tabelleMeldungen(typen);
     return backends[be === "tables" ? "kv" : be].meldungenVomTyp(typen);
   },
   async zurueckziehenAlle(ids) {
     vergiss(ids);
     const be = notificationsBackend();
     if (be === "tables") {
-      await tables.tabelleZurueckziehen(ids);
+      const n = await tables.tabelleZurueckziehen(ids);
+      if (kvAus("notifications")) { queryClient.invalidateQueries({ queryKey: ["notifications"] }); return { entfernt: Number(n) || 0 }; }
       const r = await kv.zurueckziehenAlle(ids);
       queryClient.invalidateQueries({ queryKey: ["notifications"] });
       return r;
@@ -1728,6 +1751,15 @@ const _notificationsRepositoryRoh = {
       // cette session ne repart pas (ni RPC, ni copie, ni invalidation).
       const schon = schonGesendet(n);
       if (schon) return schon;
+      // Plan KV, étape 3 : sans copie au magasin, l'id (que la copie inventait)
+      // naît ici, pour que l'avis reste retirable par son émetteur.
+      if (kvAus("notifications")) {
+        const m = ohneKvMeldung(n);
+        const srvOhne = await tables.tabelleSenden([m]);
+        merkeGesendet(n, m);
+        if (etwasGeschrieben(srvOhne, [])) queryClient.invalidateQueries({ queryKey: ["notifications"] });
+        return m;
+      }
       const srv = await tables.tabelleSenden([n]);
       if (serverUnveraendert(srv)) { merkeGesendet(n, n); return n; }   // WP1c : ni copie, ni Verlauf, ni invalidation
       const r = await kv.sende(n);
@@ -1762,6 +1794,14 @@ const _notificationsRepositoryRoh = {
       const schon = lot.map(schonGesendet);
       const offen = lot.filter((_, i) => !schon[i]);
       if (!offen.length) return schon;
+      if (kvAus("notifications")) {   // Plan KV, étape 3 : la table seule
+        const ms = offen.map(ohneKvMeldung);
+        const srvOhne = await tables.tabelleSenden(ms);
+        offen.forEach((n, i) => merkeGesendet(n, ms[i]));
+        if (etwasGeschrieben(srvOhne, [])) queryClient.invalidateQueries({ queryKey: ["notifications"] });
+        let k = 0;
+        return lot.map((_, i) => schon[i] || ms[k++]);
+      }
       const srv = await tables.tabelleSenden(offen);
       // WP1c : le serveur dit « rien n'a changé » pour TOUT le paquet → ni
       // copie KV, ni Verlauf, ni invalidation (il ne le dit pas par avis).
