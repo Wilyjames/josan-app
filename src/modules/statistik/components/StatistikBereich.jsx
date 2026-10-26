@@ -24,7 +24,7 @@ import { kostenZuordnen } from "../../../lib/befehle.metier.js";
 import { isoDay, dateLabel, berlinZeit } from "../../../lib/dates.js";
 import { allEinsaetze } from "../../../lib/woche.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
-import { istGenehmigt, betragDerAnfrage } from "../../kraftstoff/logic.js";
+// 26.10.2026 : `istGenehmigt`/`betragDerAnfrage` ne servaient qu'au second comptage des Besondere Fahrten (retiré, voir useRentabilitaet).
 import { kostenKategorieLabel } from "../../verwaltung/logic.js";
 import { useStatistik } from "../hooks.js";
 import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon, mitLohnkosten } from "../lohnkosten.js";
@@ -261,10 +261,10 @@ const SEAU_WORT = {
 function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, periode, anker, sortBy }) {
   const roh = useMemo(() => {
     const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist });
-    // Kraftstoff Besondere Fahrten genehmigt de la période → pauschalisés.
-    const besondereKosten = (ksAnfragen || [])
-      .filter((a) => a && a.besonderheit && istGenehmigt(a.status) && inPeriode(a.createdAt, periode, anker))
-      .reduce((s, a) => s + betragDerAnfrage(a), 0);
+    // 26.10.2026 — LES BESONDERE FAHRTEN NE SE COMPTENT PLUS DEUX FOIS. `kostenAusKraftstoff` (sammler.js) range déjà toute
+    // Anfrage genehmigt, Besondere Fahrt comprise, en position pauschale — avec son Vorschuss et sa correction par Beleg.
+    // Les rajouter ici depuis `ksAnfragen` doublait le même euro (mesuré sur la démo : 108 €). Le paramètre de la logique reste.
+    const besondereKosten = 0;
     const res = rentabilitaetJeBaustelle({
       einsaetze: geld.all, lohnBy: geld.lohnBy, fuelBy: geld.fuelBy, erloes: geld.erloes,
       // 05.09.2026 · DÉCISION 4 — le coût Lohn d'un chantier s'agrège COMME LA
