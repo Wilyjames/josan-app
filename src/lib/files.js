@@ -39,7 +39,7 @@ export async function saveFile(id,f){
   // plus « réussi ».
   await dateiIndexieren(id);
 }
-
+let indexStapel=null;   // W2 P09 : le lot de dépôts qui attend sa passe d'index (dateiIndexieren)
 // ------------------------------------------------------------
 //  03.09.2026, R21 — L'ÉCRITURE DE L'INDEX, SÉRIALISÉE ET PARLANTE.
 //
@@ -62,7 +62,7 @@ export async function saveFile(id,f){
 //    DIT désormais — et on ne le « répare » pas en écrasant : ce que porte un
 //    index qu'on ne sait pas lire n'est pas à nous de le jeter.
 // ------------------------------------------------------------
-let indexStapel=null;export async function dateiIndexieren(id){
+export async function dateiIndexieren(id){
   const dateiId=String(id||"");
   if(!dateiId)throw new Error("Datei ist leer");
   if(!indexStapel){const st={ids:new Set()};indexStapel=st;st.lauf=sSeriell(FILEINDEX_KEY,async()=>{if(indexStapel===st)indexStapel=null;const ids=[...st.ids];   // W2 P09 (26.10.2026) : les dépôts arrivés pendant que la file tenait l'index partagent UNE lecture-écriture (import de cent pièces : 2 passes au lieu de cent) ; chacun reçoit le même verdict
@@ -175,8 +175,8 @@ export function demoPreviewDataUrl(titel="Dokument",untertitel="Vorschau",art="d
 //  vient avec le passage des binaires à Supabase Storage (migration de données).
 // ------------------------------------------------------------
 export const DATEI_NAMEN_GRUPPE=8;
-/** `{ [dateiId]: name }` pour les pièces dont le nom se trouve. */
-export async function dateiNamen(ids){
+/** `{ [dateiId]: name }` pour les pièces dont le nom se trouve. `einzeln` : la lecture d'UNE pièce, en repli. */
+export async function dateiNamen(ids,einzeln=getFile){
   const offen=[...new Set((Array.isArray(ids)?ids:[]).map((x)=>String(x==null?"":x)).filter(Boolean))];
   const out={};
   for(let i=0;i<offen.length;i+=DATEI_NAMEN_GRUPPE){
@@ -186,7 +186,7 @@ export async function dateiNamen(ids){
     catch{gelesen=null;/* la lecture groupée a levé : pièce par pièce */}
     for(const id of teil){
       let f=gelesen?gelesen["file:"+id]:undefined;
-      if(f===undefined){try{f=await sGet("file:"+id,null);}catch{f=null;}}
+      if(f===undefined){try{f=await einzeln(id);}catch{f=null;}}
       if(f&&f.name)out[id]=f.name;
     }
   }

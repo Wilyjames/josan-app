@@ -292,8 +292,8 @@ describe("P08 — les noms des pièces en lectures groupées", () => {
     const SRC = readFileSync(new URL("../../modules/dokumentation/repository.js", import.meta.url), "utf8");
     const i = SRC.indexOf("async function dateiNamenFuer(");
     const koerper = SRC.slice(i, SRC.indexOf("\n}\n", i));
-    expect(koerper).toContain("await dateiNamen([...ids])");
-    expect(koerper).not.toContain("getFile");
+    expect(koerper).toContain("await dateiNamen([...ids], getFile)");
+    expect(koerper).not.toMatch(/for \(const id of ids\)[\s\S]*await getFile/);
   });
 });
 
