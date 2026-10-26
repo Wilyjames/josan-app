@@ -12,7 +12,7 @@
 //     fusionnent par id ; une ligne retirée (`zurueckgezogen_am`) sort ;
 //   · une lecture COMPLÈTE repart toutes les 10 min, à l'ouverture de la cloche
 //     (`glockeVollFaellig`), et — tant que la colonne `updated_at` manque
-//     (migration 20261026200000 pas encore posée) — après chaque écriture de CE
+//     (migration 20261026210500 pas encore posée) — après chaque écriture de CE
 //     poste, car sans elle un changement de statut ne se voit pas par le curseur.
 //   · tout échec de la lecture partielle retombe sur la lecture complète : au
 //     pire, le comportement d'avant.

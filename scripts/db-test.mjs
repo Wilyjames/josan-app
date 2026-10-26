@@ -2906,6 +2906,26 @@ for (const f of ["schicht_bestaetigen", "plan_woche_lesen", "glocke_senden", "ta
 await alsServer();
 
 // ---------------------------------------------------------------------------
+// W2 P14 — notifications.updated_at (20261026210500) : curseur de la lecture
+// incrémentale de la cloche. Le trigger trg_90 le pose à chaque update.
+// ---------------------------------------------------------------------------
+abschnitt("W2 P14 — notifications.updated_at");
+await alsServer();
+await erwarte("P14 : colonne updated_at présente, NOT NULL",
+  `select is_nullable from information_schema.columns
+    where table_schema = 'public' and table_name = 'notifications' and column_name = 'updated_at'`, [], "NO");
+await erwarte("P14 : index (empfaenger_id, updated_at) posé",
+  `select count(*) from pg_indexes where schemaname = 'public' and indexname = 'notifications_empfaenger_updated_idx'`, [], 1);
+{
+  const nId = await wert(`select id from public.notifications order by created_at limit 1`);
+  if (nId) {
+    await un(`update public.notifications set updated_at = timestamptz '2000-01-01' where id = $1`, [nId]);
+    await erwarte("P14 : un update renouvelle updated_at (trigger trg_90)",
+      `select updated_at > timestamptz '2000-01-02' from public.notifications where id = $1`, [nId], "true");
+  } else ko("P14 : aucune notification pour éprouver le trigger trg_90");
+}
+
+// ---------------------------------------------------------------------------
 // Bilan
 // ---------------------------------------------------------------------------
 console.log(`\n${bestanden + fehler} assertions — ${bestanden} vertes, ${fehler} en échec.`);
