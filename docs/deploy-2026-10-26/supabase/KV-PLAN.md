@@ -41,19 +41,22 @@ node scripts/w2-kv/kv-spiegel.mjs paritaet alle            # Production, lecture
 | 4 | `plan:praesenz:*` (11 clés) | v9 448 | `plan_praesenz` (nouvelle) | **Construit** : 20261026230200, miroir coupé |
 | 5 | `state:dispoprofiles` | 2,4 Ko · v7 198 | `dispo_profile` (nouvelle) | **Construit** : 20261026230300, miroir coupé |
 | 6 | (fusionné dans 1) | — | — | les `archiv_tag_*` sont des tranches du journal |
-| 7 | `state:dossiers` | 14 Ko · v3 759 | à créer | à faire |
+| 7 | `state:dossiers` | 14 Ko · v3 759 · 3 dossiers | `dossiers` (nouvelle, classe `referenz`) | **Construit** : 20261026230500, miroir coupé |
 | 8 | `app:stammdaten`, `state:lohnsaetze`, `plan:week:*` | v3 144 ; v2 676 ; v2 791 | `mitarbeiter`, `lohn_stundensaetze`, `plan_*` | **attend la décision S0x du Inhaber** (S01-S02-S04) |
-| 9 | `state:kaskade_journal` | 15 Ko · v1 918 | `kaskaden`/`kaskade_zweige` (0 ligne) | à faire |
+| 9 | `state:kaskade_journal` | 15 Ko · v1 918 · 18 intentions | `kaskaden` (existante, 0 ligne) | **Construit** : 20261026230600, journal sans suppression ; `kaskade_zweige` non rempli (branches dans `daten`) |
 | 10 | `state:verwaltung` | 188 Ko · v1 055 | `psa_artikel`, `urlaub_konto` (déjà `tables`) | après 8 |
-| 11 | `state:sentinelle`, `state:personalakte`, `state:fuhrpark`, `state:zeitbefunde`, `state:material` | v861 ; v777 ; v551 ; v443 ; v401 | `sentinelle_konstate`, `personalakte_dokumente`, `fahrzeuge`…, `zeitbefunde`, `material_*` | à faire |
-| 12 | `state:conf2`, `state:unterkunft_entscheidungen`, `state:msgs` | 110 Ko · v375 ; 66 Ko · v324 ; 276 Ko · v97 | `schicht_bestaetigungen`, `unterkunft_*`, `nachrichten` | à faire |
-| 13 | `state:fuelreq`, `fileindex`, `chatindex` | v17 ; v25 ; v8 | `kraftstoff_anfragen`… | à faire |
+| 11a | `state:sentinelle` | 38 Ko · v861 · 200 constats | `sentinelle_konstate` (existante, 0 ligne) | **Construit** : 20261026230700, append-only (la rotation à 200 n'efface rien) |
+| 11b | `state:zeitbefunde` | 76 Ko · v443 · 171 Befunds | `zeitbefunde` (existante, 0 ligne) | **Construit** : 20261026230800 ; colonnes de présence/Ist/Durchführung non déduites (source dans `quellen` non mesurée) |
+| 11c | `state:personalakte`, `state:fuhrpark`, `state:material` | v777 ; v551 ; v401 | `personalakte_dokumente`, `fahrzeuge` (**42 lignes déjà**), `material_*` | **non construit** : objets de réglages imbriqués ; `uebernahme_personalakte` touche aussi `presence` et `sonstige_antraege` (pas un miroir) ; `fahrzeuge` est déjà alimentée par un autre chemin, à mesurer avant tout miroir |
+| 12a | `state:conf2` (+ `state:conf`) | 110 Ko · v375 · 90 entrées | `wochen_bestaetigungen` + `schicht_bestaetigungen` (0 ligne) | **Construit** : 20261026230900 ; rappelle la reprise d'origine `uebernahme_bestaetigungen()` (une seule règle de correspondance) |
+| 12b | `state:unterkunft_entscheidungen`, `state:msgs` | 66 Ko · v324 ; 276 Ko · v97 | `unterkunft_*` ; `nachrichten` | **non construit** : correspondance des décisions d'hébergement à concevoir ; `msgs` appartient au domaine `chat` déjà câblé (`read_from.chat`) |
+| 13 | `state:fuelreq`, `fileindex`, `chatindex` | v17 ; v25 ; v8 | — | **non construit, sans bénéfice mesuré** : réglages et listes d'index de chaînes, aucune entité, presque jamais écrits |
 | — | `backup:*` | 5,3 Mo | — | **non migré** : rétention à décider par le Inhaber |
 
 Avant chaque bascule, rejouer `scripts/audit-w2/kv-tabellen-messen.mjs` et
 `scripts/w2-kv/kv-spiegel.mjs paritaet alle` : 0 écart exigé.
 
-## Étapes 2 à 5 — ce qui est livré (branche `fix/w2-kv`)
+## Étapes 2 à 12 — ce qui est livré (branche `fix/w2-kv`)
 
 - `20261026230000_kv_spiegel_grundlage.sql` : le socle. Il comprend `kv_spiegel_quellen`,
   `kv_spiegel_fehler`, l'interrupteur `kv_spiegel_an`, le déclencheur générique, les lecteurs
@@ -72,7 +75,7 @@ Avant chaque bascule, rejouer `scripts/audit-w2/kv-tabellen-messen.mjs` et
 - **Étape 5, profils Dispo** : une ligne par accès. Classe `referenz`. La parité ne rend que
   des comptes, aucune adresse.
 
-Bancs : `src/__tests__/w2/kv-spiegel-pglite.test.js` (PGlite, 17 tests) et
+Bancs : `src/__tests__/w2/kv-spiegel-pglite.test.js` (PGlite, 24 tests, étapes 2 à 12) et
 `src/modules/notifications/__tests__/plan-kv-glocke-ohne-kv.test.js`.
 
 ### Points ouverts constatés en construisant (à trancher avant l'étape 6 de chaque domaine)

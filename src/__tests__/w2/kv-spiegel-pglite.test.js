@@ -232,3 +232,69 @@ describe("Plan KV · le script du Deploy-Agent (scripts/w2-kv/kv-spiegel.mjs)", 
     expect(() => sqlFuer("paritaet", "x'; drop table app_state; --")).toThrow(/domaine inconnu/);
   });
 });
+
+describe("Plan KV · étapes 7, 9, 11, 12", () => {
+  beforeAll(async () => {
+    await schalter({ dossiers: "an", kaskaden: "an", sentinelle: "an", zeitbefunde: "an", bestaetigungen: "an" });
+  });
+
+  it("7 · dossiers : une ligne par dossier, retirée avec lui", async () => {
+    await kvSchreiben("state:dossiers", [{ id: "do-1", nr: "D-1", woche: "KW44", version: 2, stand: "offen" }, { id: "do-2", nr: "D-2" }]);
+    expect(await q("select id, nr, version from public.dossiers order by id")).toEqual([
+      { id: "do-1", nr: "D-1", version: 2 }, { id: "do-2", nr: "D-2", version: null }]);
+    await kvSchreiben("state:dossiers", [{ id: "do-2", nr: "D-2" }]);
+    expect(await paritaet("dossiers")).toMatchObject({ kv: 1, tabelle: 1, fehlt: 0, ueberzaehlig: 0, abweichend: 0 });
+  });
+
+  it("9 · kaskaden : une intention par ligne ; close au KV, elle reste en table", async () => {
+    const k = { id: "baustelle_geloescht:0|1", art: "baustelle_geloescht", wer: "X", ziele: ["0|1"], offen: true,
+      versuche: 1, begonnenAm: "2026-10-26T08:00:00.000Z", zweige: [] };
+    await kvSchreiben("state:kaskade_journal", [k]);
+    expect(await eins("select kaskade_id, offen, ziele from public.kaskaden where daten is not null"))
+      .toEqual({ kaskade_id: "baustelle_geloescht:0|1", offen: true, ziele: ["0|1"] });
+    await kvSchreiben("state:kaskade_journal", [{ ...k, offen: false, beendetAm: "2026-10-26T08:05:00.000Z" }]);
+    expect((await eins("select offen from public.kaskaden where daten is not null")).offen).toBe(false);
+    await kvSchreiben("state:kaskade_journal", []);
+    expect(Number((await eins("select count(*) n from public.kaskaden where daten is not null")).n)).toBe(1);
+    expect(await paritaet("kaskaden")).toMatchObject({ kv: 0, fehlt: 0, ueberzaehlig_historie: 1 });
+  });
+
+  it("9 · une entrée qui viole « ouverte = sans fin » est notée, pas posée", async () => {
+    await kvSchreiben("state:kaskade_journal", [{ id: "x:1", offen: true, beendetAm: "2026-10-26T09:00:00.000Z", begonnenAm: "2026-10-26T08:59:00.000Z" }]);
+    expect((await eins("select sqlstate from public.kv_spiegel_fehler where domaene = 'kaskaden' order by id desc limit 1")).sqlstate).toBe("23514");
+  });
+
+  it("11a · sentinelle : append-only, la rotation à 200 n'efface rien", async () => {
+    const c = (i) => ({ am: `2026-10-26T08:0${i}:00.000Z`, art: "schreiben_beim_laden", schluessel: "state:x", was: "w" + i });
+    await kvSchreiben("state:sentinelle", { konstate: [c(1), c(2)] });
+    await kvSchreiben("state:sentinelle", { konstate: [c(2), c(3)] });
+    expect(Number((await eins("select count(*) n from public.sentinelle_konstate where source_key like 'kv:%'")).n)).toBe(3);
+    expect(await paritaet("sentinelle")).toMatchObject({ kv: 2, fehlt: 0, ueberzaehlig_historie: 1 });
+    await kvSchreiben("state:sentinelle", { konstate: [c(3), { ...c(4), art: "inconnu" }] });
+    expect((await eins("select sqlstate from public.kv_spiegel_fehler where domaene = 'sentinelle' order by id desc limit 1")).sqlstate).toBe("22P02");
+  });
+
+  it("11b · zeitbefunde : un Befund par ligne, colonnes lues, le reste dans daten", async () => {
+    await kvSchreiben("state:zeitbefunde", {
+      "s:sid-1|p:Max": { sid: "sid-1", tag: "2026-10-26", person: { maId: "m1", name: "Max" },
+        ort: { weekTag: "26.10-01.11.2026", d: 0, bi: 2, pi: 1 }, quellen: { ist: { von: "07:00" } }, korrekturen: [] },
+      "kaputt-ohne-form": { sid: "sid-2" } });
+    expect(await eins("select befund_schluessel, sid, ma_id, tag_idx, block_idx, pos_idx from public.zeitbefunde where daten is not null"))
+      .toEqual({ befund_schluessel: "s:sid-1|p:Max", sid: "sid-1", ma_id: "m1", tag_idx: 0, block_idx: 2, pos_idx: 1 });
+    expect(await paritaet("zeitbefunde")).toMatchObject({ kv: 2, tabelle: 1, fehlt: 1, abweichend: 0 });
+  });
+
+  it("12a · conf2 : la reprise d'origine tourne à chaque écriture", async () => {
+    await kvSchreiben("state:conf2", { "26.10-01.11.2026_Max Muster": { gedeckt: { am: "2026-10-26T08:00:00.000Z", schluessel: [] }, schichten: {} } });
+    const p = await paritaet("bestaetigungen");
+    expect(p).toMatchObject({ kv: 1, fehlt: 0 });
+    expect(Number((await eins("select count(*) n from public.kv_spiegel_fehler where domaene = 'bestaetigungen'")).n)).toBe(0);
+  });
+
+  it("aucun rôle d'API ne lit les tables-journal sans sa permission, ni n'écrit par le miroir", async () => {
+    await als(CHEF, async () => {
+      expect(await fehler(q("select public.kvs_zeitbefunde(null, '{}', 1, 'state:zeitbefunde')"))).toMatch(/permission/);
+      expect(await fehler(q("insert into public.dossiers (id, daten) values ('x', '{}')"))).toMatch(/permission|row-level/);
+    });
+  });
+});

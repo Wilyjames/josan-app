@@ -189,6 +189,64 @@
       "spalte:ausgangsdokumente.kv_version",
       "trigger:app_state.trg_95_kvs_dokumente",
       "trigger:app_state.trg_95_kvs_dokumente_weg"
+    ],
+    "20261026230500": [
+      "constraint:dossiers.dossiers_pkey",
+      "funktion:kvs_dossiers(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_dossiers_paritaet()",
+      "index:dossiers_pkey",
+      "koerper:kvs_dossiers(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_dossiers_paritaet()",
+      "policy:dossiers.dossiers_lesen",
+      "recht:dossiers anon",
+      "recht:dossiers authenticated",
+      "recht:dossiers service_role",
+      "spalte:dossiers.daten",
+      "spalte:dossiers.id",
+      "spalte:dossiers.kv_version",
+      "spalte:dossiers.nr",
+      "spalte:dossiers.stand",
+      "spalte:dossiers.updated_at",
+      "spalte:dossiers.version",
+      "spalte:dossiers.woche",
+      "tabelle:dossiers",
+      "trigger:app_state.trg_95_kvs_dossiers",
+      "trigger:app_state.trg_95_kvs_dossiers_weg"
+    ],
+    "20261026230800": [
+      "funktion:kv_datum(p text)",
+      "funktion:kvs_zeitbefunde(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_zeitbefunde_paritaet()",
+      "koerper:kv_datum(p text)",
+      "koerper:kvs_zeitbefunde(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_zeitbefunde_paritaet()",
+      "spalte:zeitbefunde.daten",
+      "spalte:zeitbefunde.kv_version",
+      "trigger:app_state.trg_95_kvs_zeitbefunde",
+      "trigger:app_state.trg_95_kvs_zeitbefunde_weg"
+    ],
+    "20261026230900": [
+      "funktion:kvs_bestaetigungen(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_bestaetigungen_paritaet()",
+      "koerper:kvs_bestaetigungen(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_bestaetigungen_paritaet()",
+      "trigger:app_state.trg_95_kvs_bestaetigungen"
+    ],
+    "20261026230600": [
+      "funktion:kvs_kaskaden(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_kaskaden_paritaet()",
+      "koerper:kvs_kaskaden(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_kaskaden_paritaet()",
+      "spalte:kaskaden.daten",
+      "spalte:kaskaden.kv_version",
+      "trigger:app_state.trg_95_kvs_kaskaden"
+    ],
+    "20261026230700": [
+      "funktion:kvs_sentinelle(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_sentinelle_paritaet()",
+      "koerper:kvs_sentinelle(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_sentinelle_paritaet()",
+      "trigger:app_state.trg_95_kvs_sentinelle"
     ]
   }
 }
