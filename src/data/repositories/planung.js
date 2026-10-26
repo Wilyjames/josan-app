@@ -50,7 +50,7 @@ import { verlaufAkteur, logEreignis, akteurPerson } from "../../lib/verlauf.js";
 import { planStandStempeln, ohneStand } from "../../lib/planStand.js";
 import { standNormalisieren } from "../../lib/schichtStand.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
-
+import { abgleichBeimLesen } from "../quellenRegister.js"; import { abgleichZaehlen } from "../abgleichBilanz.js";   // 26.10.2026 · S01/S02
 // ------------------------------------------------------------
 //  Flag de sélection du backend
 // ------------------------------------------------------------
@@ -580,16 +580,16 @@ const kvHinweise = (t) => (_kvOffen.has(t) ? ["kv_kopie_misslungen"] : []);
  *  timeout » en une demi-heure), la semaine du KV était rendue QUAND MÊME et
  *  retenue comme base : le geste suivant se comparait à lui-même, concluait
  *  « rien n'a changé » et ne partait pas. Le tag reste donc NOMMÉ. */
-async function tabellenAbgleichen(tag, ausTabellen, ausKv) {
-  if (!ausKv || gleichwertig(ohneStand(ausTabellen), ohneStand(ausKv))) { _kvOffen.delete(tag); return ausTabellen; } if (kvKopieIstAermer(tag, ausTabellen, ausKv)) return ausTabellen; // KASTEN-01 : voir en fin de fichier (la copie KV plus pauvre ne vide pas `_kvOffen` : elle EST la copie qui manque)
+async function tabellenAbgleichen(tag, ausTabellen, ausKv, schreiben = true) {   // 26.10.2026 · S02 : `schreiben` = `abgleichBeimLesen("planung")` (quellenRegister.js) ; chaque cas est compté (abgleichBilanz.js), sans donnée personnelle
+  if (!ausKv || gleichwertig(ohneStand(ausTabellen), ohneStand(ausKv))) { _kvOffen.delete(tag); abgleichZaehlen("planung", ausKv ? "gleich" : "ohne_kv"); return ausTabellen; } if (kvKopieIstAermer(tag, ausTabellen, ausKv)) { abgleichZaehlen("planung", "kv_aermer"); return ausTabellen; } if (!schreiben) { abgleichZaehlen("planung", "abweichend_ungeschrieben"); return ausTabellen; } // KASTEN-01 : voir en fin de fichier (la copie KV plus pauvre ne vide pas `_kvOffen` : elle EST la copie qui manque)
   try {
-    const neu = await tabellenSchreiben(tag, ausKv); _kvOffen.delete(tag);
+    const neu = await tabellenSchreiben(tag, ausKv); _kvOffen.delete(tag); abgleichZaehlen("planung", "nachgezogen");
     try {
       await logEreignis({ domaene: "plan", aktion: "plan_tabellen_nachgezogen", ref: tag,
         details: { tag, grund: "KV ausserhalb der Tabellen geschrieben" } });
     } catch { /* journal best-effort */ }
     return neu;
-  } catch (e) { logSyncFehler(tag, e); _kvOffen.add(tag); return ausKv; }
+  } catch (e) { logSyncFehler(tag, e); _kvOffen.add(tag); abgleichZaehlen("planung", "fehlgeschlagen"); return ausKv; }
 }
 
 /** Le miroir du mode 'dual' (le KV reste la vérité) : la semaine part aux
@@ -873,7 +873,7 @@ const _planungRepositoryRoh = {
     // au KV : la première écriture l'y déposera en entier.
     const w = await tabellenLesen(tag);
     const ausKv = await kv.readWeek(tag);
-    const raus = w ? await tabellenAbgleichen(tag, w, ausKv) : ausKv;
+    const raus = w ? await tabellenAbgleichen(tag, w, ausKv, abgleichBeimLesen("planung")) : ausKv;   // S02 : le rapprochement est un pas NOMMÉ, coupable par domaine au registre
     if (basis) basisMerken(tag, raus, { vomServer: !!w && !_kvOffen.has(tag) });
     return raus;
   },
