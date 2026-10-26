@@ -252,6 +252,32 @@
       "index:notifications_empfaenger_updated_idx",
       "spalte:notifications.updated_at",
       "trigger:notifications.trg_90_updated_at"
+    ],
+    "20261026231100": [
+      "funktion:kvs_sd_ablegen(p_art text, p_ref text, f jsonb)",
+      "funktion:kvs_stammdaten(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_stammdaten_paritaet()",
+      "koerper:kvs_sd_ablegen(p_art text, p_ref text, f jsonb)",
+      "koerper:kvs_stammdaten(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_stammdaten_paritaet()"
+    ],
+    "20261026231200": [
+      "funktion:kvs_lohnsaetze(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_lohnsaetze_paritaet()",
+      "koerper:kvs_lohnsaetze(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_lohnsaetze_paritaet()"
+    ],
+    "20261026231300": [
+      "funktion:kvs_plan_paritaet()",
+      "koerper:kvs_plan_paritaet()"
+    ],
+    "20261026231400": [
+      "funktion:kvs_verwaltung(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_verwaltung_paritaet()",
+      "koerper:kvs_verwaltung(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_verwaltung_paritaet()",
+      "spalte:urlaub_konto.daten",
+      "spalte:urlaub_konto.kv_version"
     ]
   }
 }
