@@ -32,6 +32,35 @@
     ],
     "20261026200500": [
       "funktion:event_log_partition_anlegen(p_monat date)"
+    ],
+    "20261026200600": [
+      "funktion:aktuelle_rollen()",
+      "koerper:aktuelle_rollen()",
+      "koerper:authorize(p_permission text)",
+      "koerper:custom_access_token_hook(event jsonb)",
+      "koerper:sieht_anschlag(p_anschlag uuid)",
+      "koerper:spalte_erlaubt(p_rolle text, p_spalte text)",
+      "policy:bericht_anlagen.bericht_anlagen_schreiben",
+      "policy:bericht_anlagen.bericht_anlagen_select",
+      "policy:bericht_kennzahlen.bericht_kennzahlen_schreiben",
+      "policy:bericht_kennzahlen.bericht_kennzahlen_select",
+      "policy:berichte.berichte_insert",
+      "policy:berichte.berichte_select",
+      "policy:berichte.berichte_update",
+      "policy:todo_dateien.todo_dateien_schreiben",
+      "policy:todo_dateien.todo_dateien_select",
+      "policy:todo_mitwirkende.todo_mitwirkende_schreiben",
+      "policy:todo_mitwirkende.todo_mitwirkende_select",
+      "policy:todo_nachrichten.todo_nachrichten_schreiben",
+      "policy:todo_nachrichten.todo_nachrichten_select",
+      "policy:todo_status_verlauf.todo_status_verlauf_schreiben",
+      "policy:todo_status_verlauf.todo_status_verlauf_select",
+      "policy:todo_unteraufgaben.todo_unteraufgaben_schreiben",
+      "policy:todo_unteraufgaben.todo_unteraufgaben_select",
+      "policy:todos.todos_select",
+      "policy:todos.todos_update",
+      "policy:ziele.ziele_rueckmeldung",
+      "policy:ziele.ziele_select"
     ]
   }
 }

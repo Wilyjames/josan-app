@@ -1180,6 +1180,10 @@ U.gf   = "00000000-0000-4000-8000-000000000021";
 U.stat = "00000000-0000-4000-8000-000000000022";
 U.fp   = "00000000-0000-4000-8000-000000000023";
 U.verw = "00000000-0000-4000-8000-000000000024";
+// A03 (26.10) : depuis aktuelle_rollen(), un compte qui A une ligne profiles
+// est jugé sur ses rôles RÉELS, plus sur le claim. Les bancs qui « jouent » un
+// rôle par le claim seul passent par ce compte SANS profil (le claim fait foi).
+U.probe = "00000000-0000-4000-8000-0000000000aa";
 await db.exec(`
   insert into auth.users (id, email) values
     ('${U.gf}', 'gf@test'), ('${U.stat}', 'stat@test'),
@@ -2551,7 +2555,7 @@ await alsServer();
 // et l'invariant qui compte se déplace juste en dessous : il n'ÉCRIT PAS.
 for (const r of ["materialwirtschaft", "kraftstoff", "fuhrpark", "mitarbeiter",
                  "teamleiter", "statistiker", "projektmanager"]) {
-  await als(r, U.ma1);
+  await als(r, U.probe);
   await erwarte(`${r} ne lit PAS state:lohn`,
     `select count(*) from public.app_state where key = 'state:lohn'`, [], "0");
 }
@@ -2564,7 +2568,7 @@ await db.query(`insert into public.app_state (key, value) values
    ('state:lohnkosten', '{"2026-10":{"BS Mannheim":1072020}}')
  on conflict (key) do update set value = excluded.value`);
 for (const r of ["statistiker", "projektmanager"]) {
-  await als(r, U.ma1);
+  await als(r, U.probe);
   await erwarte(`${r} lit state:lohnkosten (sommes par chantier)`,
     `select count(*) from public.app_state where key = 'state:lohnkosten'`, [], "1");
   await erwarte(`${r} ne lit PAS state:nachweis`,
@@ -2575,7 +2579,7 @@ for (const r of ["statistiker", "projektmanager"]) {
 await als("mitarbeiter", U.ma1);
 await erwarte("un mitarbeiter ne lit PAS state:lohnkosten",
   `select count(*) from public.app_state where key = 'state:lohnkosten'`, [], "0");
-await als("einsatzleiter", U.ma1);
+await als("einsatzleiter", U.probe);
 await erwarte("l'Einsatzleitung (lohn.select) lit toujours state:lohnkosten",
   `select count(*) from public.app_state where key = 'state:lohnkosten'`, [], "1");
 await alsServer();
@@ -2583,7 +2587,7 @@ await alsServer();
 // Q23 — L'EINSATZLEITUNG LIT LA PAIE ET NE L'ÉCRIT PAS. Les deux moitiés se
 // tiennent : sans la seconde, donner la lecture aurait donné l'écriture par la
 // même porte, puisque jusqu'au 02.09 une seule permission gouvernait les deux.
-await als("einsatzleiter", U.ma1);
+await als("einsatzleiter", U.probe);
 await erwarte("einsatzleiter LIT state:lohn (Bloc 15, Q23)",
   `select count(*) from public.app_state where key = 'state:lohn'`, [], "1");
 await erwarte("einsatzleiter n'ÉCRIT PAS la paie",
@@ -2591,7 +2595,7 @@ await erwarte("einsatzleiter n'ÉCRIT PAS la paie",
 await erwarte("einsatzleiter n'écrit pas non plus les taux horaires",
   `select public.app_state_schreibbar('state:lohnsaetze')`, [], "false");
 await alsServer();
-await als("lohn", U.ma1);
+await als("lohn", U.probe);
 await erwarte("le métier de la paie l'écrit toujours",
   `select public.app_state_schreibbar('state:lohn')`, [], "true");
 await alsServer();
@@ -2604,7 +2608,7 @@ await alsServer();
 
 // LES AUTORISÉS PASSENT — la moitié qu'on oublie en fermant une porte.
 for (const r of ["lohn", "geschaeftsfuehrung", "administrator"]) {
-  await als(r, U.ma1);
+  await als(r, U.probe);
   await erwarte(`${r} lit state:lohn (son métier)`,
     `select count(*) from public.app_state where key = 'state:lohn'`, [], "1");
   await erwarte(`${r} lit aussi state:nachweis`,
@@ -2697,7 +2701,7 @@ await erwarte("Q13 — aucun des trois n'ÉCRIT le planning ni les chantiers",
                          'presence.write','mitarbeiter.write','kosten.zuordnen')`, [], "0");
 // Et les trois lisent bien le planning sous leur propre JWT (le droit sert).
 for (const r of ["unterkunft", "fahrgemeinschaft", "projektmanager"]) {
-  await als(r, U.ma1);
+  await als(r, U.probe);
   await erwarte(`Q13 — ${r} lit le planning (authorize plan.select)`,
     `select public.authorize('plan.select')`, [], "true");
   await erwarte(`Q13 — ${r} ne lit PAS la paie (authorize lohn.select)`,
@@ -2719,7 +2723,7 @@ await erwarte("Q15 — lohnsatz.select : les trois rôles d'hier, et le QM du 01
      from public.role_permissions where permission = 'lohnsatz.select'`, [],
   "administrator,geschaeftsfuehrung,lohn,qualitaetsmanagement");
 
-await als("einsatzleiter", U.ma1);
+await als("einsatzleiter", U.probe);
 await erwarte("Q15 — l'Einsatzleitung GARDE le suivi (state:lohn lisible, Q23 intacte)",
   `select count(*) from public.app_state where key = 'state:lohn'`, [], "1");
 await erwarte("Q15 — … et le nachweis (les euros du suivi, Bloc 15)",
@@ -2733,7 +2737,7 @@ await erwarte("Q15 — elle ne les écrit pas davantage (inchangé depuis Q23)",
 await alsServer();
 
 for (const r of ["lohn", "geschaeftsfuehrung", "administrator"]) {
-  await als(r, U.ma1);
+  await als(r, U.probe);
   await erwarte(`Q15 — ${r} lit les taux horaires (rien ne lui est retiré)`,
     `select count(*) from public.app_state where key = 'state:lohnsaetze'`, [], "1");
   await erwarte(`Q15 — ${r} les écrit toujours (lohn.write, inchangé)`,
@@ -2742,7 +2746,7 @@ for (const r of ["lohn", "geschaeftsfuehrung", "administrator"]) {
 await alsServer();
 for (const r of ["teamleiter", "statistiker", "verwaltung", "mitarbeiter",
                  "unterkunft", "fahrgemeinschaft", "projektmanager"]) {
-  await als(r, U.ma1);
+  await als(r, U.probe);
   await erwarte(`Q15 — ${r} ne lit pas les taux horaires`,
     `select public.app_state_lesbar('state:lohnsaetze')`, [], "false");
 }
@@ -2844,7 +2848,7 @@ await erwarte("double application — Q15 : autant de porteurs de lohnsatz.selec
 await erwarte("double application — #26 : toujours UNE seule signature, en texte",
   `select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.proname = 'kosten_zuordnung_manuell'`, [], "1");
-await als("einsatzleiter", U.ma1);
+await als("einsatzleiter", U.probe);
 await erwarte("double application — l'Einsatzleitung ne lit toujours pas les taux",
   `select public.app_state_lesbar('state:lohnsaetze')`, [], "false");
 await erwarte("double application — … et garde toujours le suivi",
@@ -2988,6 +2992,63 @@ abschnitt("D01 — app_state_praefix_lesen : index sous RLS");
   await erwarte("droit : anon n'exécute pas app_state_praefix_lesen",
     `select has_function_privilege('anon', 'public.app_state_praefix_lesen(text, integer)', 'EXECUTE')`, [], "false");
   await db.query(`delete from public.app_state where key in ('state:eventlog_archiv_tag_2026-10-01', 'state:eventlog_archiv_tag_2026-10-02', 'state:eventlogXarchivXtagX2026', 'state:eventlog_archiv', 'state:lohn_d01')`);
+}
+
+// ---------------------------------------------------------------------------
+// A03 (26.10) — décision du Inhaber « additionner les rôles » : rôle principal +
+// drole + droles, lus dans profiles à la vérification.
+// ---------------------------------------------------------------------------
+abschnitt("A03 — rôles additionnés, lus dans profiles");
+{
+  await alsServer();
+  const MULTI = "00000000-0000-4000-8000-0000000000a3";
+  await db.query(`insert into auth.users (id, email) values ($1, 'a03@test') on conflict do nothing`, [MULTI]);
+  await db.query(`insert into public.profiles (id, email, role, rolle, drole, droles, aktiv)
+    values ($1, 'a03@test', 'disposition', 'statistiker', 'statistiker', array['statistiker', 'lohn'], true)
+    on conflict (id) do update set role = excluded.role, rolle = excluded.rolle, drole = excluded.drole, droles = excluded.droles, aktiv = true`, [MULTI]);
+  const nurAdmin = await wert(`select permission from public.role_permissions where rolle = 'administrator'
+    except select permission from public.role_permissions where rolle in ('statistiker', 'lohn') order by 1 limit 1`);
+  await als("statistiker", MULTI);
+  await erwarte("aktuelle_rollen = principal + secondaires", `select array_to_string(public.aktuelle_rollen(), ',')`, [], "lohn,statistiker");
+  await erwarte("le rôle SECONDAIRE accorde ses droits (lohn.select via droles)", `select public.authorize('lohn.select')`, [], "true");
+  await erwarte("le principal garde les siens (statistik.select)", `select public.authorize('statistik.select')`, [], "true");
+  await erwarte("aucune fuite par combinaison : authorize(p) = union exacte des permissions des deux rôles",
+    `select count(*) from (select distinct permission from public.role_permissions) p
+      where public.authorize(p.permission) is distinct from exists (
+        select 1 from public.role_permissions r where r.permission = p.permission and r.rolle::text in ('statistiker', 'lohn'))`, [], 0);
+  await als("administrator", MULTI);
+  await erwarte(`un claim forgé/périmé (administrator) n'ouvre rien : ${nurAdmin} refusé`, `select public.authorize($1)`, [nurAdmin], "false");
+  await als("statistiker", MULTI);
+  await db.query(`reset role`);
+  await db.query(`update public.profiles set droles = array['statistiker'] where id = $1`, [MULTI]);
+  await db.query(`set role authenticated`);
+  await erwarte("rôle retiré, MÊME jeton : refusé tout de suite (lohn.select)", `select public.authorize('lohn.select')`, [], "false");
+  await db.query(`reset role`);
+  await db.query(`update public.profiles set aktiv = false where id = $1`, [MULTI]);
+  await db.query(`set role authenticated`);
+  await erwarte("compte désactivé : aucun rôle, aucune permission", `select cardinality(public.aktuelle_rollen()) = 0 and not public.authorize('statistik.select')`, [], "true");
+  await alsServer();
+  await db.query(`update public.profiles set aktiv = true, droles = array['statistiker', 'lohn'] where id = $1`, [MULTI]);
+  await erwarte("salarié : {mitarbeiter} seulement", `select array_to_string((select public.aktuelle_rollen()), ',') from (select set_config('request.jwt.claims', json_build_object('sub', $1::text, 'user_role', 'administrator')::text, false)) x`, [U.ma1], "mitarbeiter");
+  await alsServer();
+  // le hook : user_role = rolle, user_roles = la même dérivation
+  const hook = js(await un(`select public.custom_access_token_hook(jsonb_build_object('user_id', $1::text, 'claims', '{}'::jsonb)) as r`, [MULTI]));
+  if (hook.claims?.user_role === "statistiker" && JSON.stringify(hook.claims?.user_roles) === JSON.stringify(["lohn", "statistiker"])) ok("hook : user_role = statistiker, user_roles = [lohn, statistiker]");
+  else ko(`hook : claims inattendus ${JSON.stringify(hook.claims)}`);
+  const hook0 = js(await un(`select public.custom_access_token_hook(jsonb_build_object('user_id', gen_random_uuid()::text, 'claims', '{"x":1}'::jsonb)) as r`));
+  if (JSON.stringify(hook0.claims) === '{"x":1}') ok("hook : compte sans profil → claims inchangés (jamais de connexion refusée)");
+  else ko(`hook sans profil : ${JSON.stringify(hook0.claims)}`);
+  await erwarte("plus aucune policy ne compare à jwt_rolle() seul",
+    `select count(*) from pg_policies where schemaname = 'public' and (qual ~ 'jwt_rolle\\(\\)' or with_check ~ 'jwt_rolle\\(\\)')`, [], 0);
+  // une policy réécrite : un todo adressé au rôle SECONDAIRE est visible
+  const todo = await wert(`insert into public.todos (besitzer_rolle, titel, quelle) values ('lohn', 'A03 probe', 'auto_vorschlag') returning id`).catch(() => null);
+  if (todo) {
+    await als("statistiker", MULTI);
+    await erwarte("todo adressé au rôle secondaire (lohn) : visible", `select count(*) from public.todos where id = $1`, [todo], 1);
+    await alsServer();
+    await db.query(`delete from public.todos where id = $1`, [todo]);
+  } else ko("todo de probe non inséré (colonnes ?)");
+  await db.query(`delete from public.profiles where id = $1`, [MULTI]);
 }
 
 // ---------------------------------------------------------------------------

@@ -65,12 +65,17 @@ Deno.serve(async (req) => {
         einsatzleiter: "einsatzleiter", statistiker: "statistiker", kraftstoff: "kraftstoff",
         fuhrpark: "fuhrpark", verwaltung: "verwaltung", lohn: "lohn",
         material: "materialwirtschaft", lnb: "ln_manager",
+        // A03 (26.10.2026) : la même table que public.rolle_aus_drole — sans
+        // ces quatre, la vérification de bascule ne voyait pas leurs rôles.
+        unterkunft: "unterkunft", fahrgemeinschaft: "fahrgemeinschaft",
+        projektmanager: "projektmanager", qm: "qualitaetsmanagement",
       };
       const alleRollen = (p: any): string[] => {
         if (p.role === "mitarbeiter") return ["mitarbeiter"];
         const v1 = [p.drole, ...(Array.isArray(p.droles) ? p.droles : [])].filter(Boolean);
         const v2 = v1.map((d: string) => V1_V2[d]).filter(Boolean);
-        return v2.length ? [...new Set(v2)] : (p.rolle ? [p.rolle] : []);
+        // A03 : comme aktuelle_rollen() — principal (rolle) ET profils v1, unis.
+        return [...new Set([...(p.rolle ? [p.rolle] : []), ...v2])];
       };
       const dispoOhnePlanSelect = aktiv.filter((p: any) =>
         p.role === "disposition" && p.rolle
@@ -111,6 +116,10 @@ Deno.serve(async (req) => {
         einsatzleiter: "einsatzleiter", statistiker: "statistiker", kraftstoff: "kraftstoff",
         fuhrpark: "fuhrpark", verwaltung: "verwaltung", lohn: "lohn",
         material: "materialwirtschaft", lnb: "ln_manager",
+        // A03 (26.10.2026) : la même table que public.rolle_aus_drole — sans
+        // ces quatre, la vérification de bascule ne voyait pas leurs rôles.
+        unterkunft: "unterkunft", fahrgemeinschaft: "fahrgemeinschaft",
+        projektmanager: "projektmanager", qm: "qualitaetsmanagement",
       };
       const { data: alle } = await admin.from("profiles")
         .select("id,email,role,drole,droles,rolle,aktiv");
