@@ -1677,7 +1677,7 @@ const kv = {
     const jetzt = new Date().toISOString();
     const revision = { id: uid(), aktion: "freigabe_korrigiert", vorher: "angenommen",
       nachher: "angenommen", grund: clean(grund), akteur: bearbeiter || null,
-      betragAlt: alt, betragNeu: betrag, ts: jetzt };
+      betragAlt: alt, betragNeu: betrag, ts: jetzt }; const kontoBw = freigabeKorrekturBewegung(S, tx, auszahlungNeu, a.maId, `Freigabe korrigiert: ${alt == null ? "—" : euro(alt)} → ${euro(betrag)}`, jetzt); // 27.10.2026 (défaut 3) : l'argent est déjà parti — la baisse devient une dette au compte, la hausse reprend d'abord cette dette
     await sSet(FUELREQ_KEY, { ...S,
       anfragen: S.anfragen.map((x) => (x.id === anfrageId
         ? { ...x, betragFreigegeben: betrag,
@@ -1691,7 +1691,7 @@ const kv = {
       // réclamer au Mitarbeiter un ticket qui ne correspond plus à rien.
       belege: beleg
         ? S.belege.map((b) => (b.id === beleg.id ? { ...b, betragGesendet: auszahlungNeu } : b))
-        : S.belege,
+        : S.belege, ...(kontoBw ? { bewegungen: [...S.bewegungen, kontoBw] } : {}),
     });
     await logEreignis({ domaene: "kraftstoff", aktion: "freigabe_korrigiert",
       akteur: bearbeiter || "Kraftstoff", rolle: rolle || null, ref: anfrageId,
@@ -1702,7 +1702,7 @@ const kv = {
     await melde({ an: "ma:" + a.maId, typ: "kraftstoff_freigabe_korrigiert", prioritaet: "wichtig",
       id: "ks-freigabe-korrektur:" + anfrageId,
       titel: "Freigegebener Betrag korrigiert",
-      text: `${alt == null ? "—" : euro(alt)} → ${euro(betrag)} — ${clean(grund)}`,
+      text: `${alt == null ? "—" : euro(alt)} → ${euro(betrag)} — ${clean(grund)}` + (kontoBw ? ` · Kraftstoff-Konto ${kontoBw.betrag > 0 ? "+" : ""}${euro(kontoBw.betrag)}` : ""),
       ziel: { tab: "antr", bereich: "kraftstoff" } });
     return { anfrageId, betragAlt: alt, betragNeu: betrag, auszahlung: auszahlungNeu };
   },
@@ -3088,4 +3088,27 @@ export function seedeDemoKraftstoff(weeks, jetzt = new Date()) {
     queryClient.invalidateQueries({ queryKey: ["kraftstoff"] });
     queryClient.invalidateQueries({ queryKey: ["ln", "tankbelegzuordnung"] });
   } catch { /* hors React */ }
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 · AUDIT KRAFTSTOFF (défaut 3) — LA FREIGABE CORRIGÉE APRÈS LE
+//  VERSEMENT. `annehmen` pose la transaction comme GESENDET : l'argent est
+//  chez le Mitarbeiter. `freigabeKorrigieren` réécrit le montant attendu
+//  (transaction + Beleg) ; sans mouvement de compte, une baisse 50 → 30
+//  effaçait 20 € reçus. La baisse s'écrit donc au Kraftstoff-Konto
+//  (`korrektur`, négative : il les doit). Une hausse reprend d'abord ce que
+//  les baisses précédentes de la MÊME transaction ont porté au compte ; le
+//  reste est un versement complémentaire, comme hier (S71 : 30 → 33,50 €).
+//  Rend la bewegung à écrire, ou `null`.
+// ------------------------------------------------------------
+function freigabeKorrekturBewegung(S, tx, auszahlungNeu, maId, notiz, jetzt) {
+  if (!tx || !maId) return null;
+  const delta = rund2(auszahlungNeu - rund2(tx.betrag));
+  if (delta === 0) return null;
+  const offen = rund2((S.bewegungen || []).filter((b) => b && b.art === "freigabe_korrektur" && b.refId === tx.id)
+    .reduce((s, b) => s + (+b.betrag || 0), 0));
+  const betrag = delta < 0 ? delta : rund2(Math.min(delta, Math.max(0, -offen)));
+  if (!betrag) return null;
+  return { id: uid(), maId, betrag, grund: "korrektur", art: "freigabe_korrektur", refId: tx.id,
+    notiz, createdAt: jetzt };
 }
