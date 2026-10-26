@@ -143,4 +143,12 @@ describe("WP1c · les cloches d'une passe partent en UN lot", () => {
     expect(r.gedrosselt).toBeUndefined();
     expect(r.gesendet).toBe(3);
   });
+  // 26.10.2026 (fix) — l'envoi hors de ce fichier (`ablaufLotSenden`) rendait la porte « Nur Lesen »
+  // au Gate Sweep : 7 contrôles verts tombaient en « ohne ». Le lot part par `melde` de la porte.
+  it("le lot part par la cloche du fichier (`melde`), que le Gate Sweep lit dans la porte", () => {
+    const REPO = readFileSync(new URL("../repository.js", import.meta.url), "utf8");
+    const koerper = REPO.slice(REPO.indexOf("async dokumentAblaufMelden({"), REPO.indexOf("async einsatzFreigaben()"));
+    expect(koerper).toMatch(/await melde\(lot\.slice\(i, i \+ ABLAUF_LOT_MAX\)\)/);
+    expect(koerper).not.toMatch(/ablaufLotSenden/);
+  });
 });

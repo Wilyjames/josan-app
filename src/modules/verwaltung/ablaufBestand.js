@@ -131,13 +131,5 @@ export function ablaufEingabeNeu(maDokumente, dokumentTypen, mitarbeiter, now = 
 // requêtes). `sendeAlle` fait la même chose une fois par paquet : un RPC, une
 // lecture-écriture de la copie, une ligne de Verlauf. Paquets de 200 (le
 // RPC n'a pas de borne ; 200 avis ≈ 80 kB) : une passe ordinaire = UN appel.
-// Rend `false` si un paquet a échoué.
+// L'envoi lui-même passe par `melde` de repository.js (la cloche que le Gate Sweep lit dans la porte).
 export const ABLAUF_LOT_MAX = 200;
-export async function ablaufLotSenden(lot) {
-  let ok = true;
-  for (let i = 0; i < (lot || []).length; i += ABLAUF_LOT_MAX) {
-    try { await notificationsRepository.sendeAlle(lot.slice(i, i + ABLAUF_LOT_MAX)); }
-    catch (e) { ok = false; console.warn("[verwaltung] Ablauf-Meldungen senden", e); }
-  }
-  return ok;
-}

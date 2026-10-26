@@ -40,8 +40,7 @@ import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag,
 // un auteur » (n°159) vit dans lib/verlauf.js, pas chez ses appelants. La
 // procuration du Schichttausch doit NOMMER qui inscrit ; elle lit ce nom à la
 // même source que le board des Bestätigungen (UnbestaetigtBoard l.130).
-import { fotoLader } from "../lib/fotoLader.js";
-import { setVerlaufAkteur, logEreignis, verlaufAkteur, akteurPerson, verlaufListe, verlaufScheibenCache, verlaufScheibenVergessen, EVENTLOG_TAG_PRAEFIX } from "../lib/verlauf.js";
+import { setVerlaufAkteur, logEreignis, verlaufAkteur, akteurPerson, verlaufListe, verlaufScheibenCache, verlaufScheibenVergessen, EVENTLOG_TAG_PRAEFIX } from "../lib/verlauf.js"; import { fotoLader } from "../lib/fotoLader.js"; // 26.10.2026 PERF WP3 : même ligne (App.jsx est cité par numéro de ligne)
 import { schichtStatusSpur } from "../lib/planspur.js";
 // 05.09.2026 (nuit) · S18 KONF2 — NOMMER une Baustelle est un acte, et il
 // n'en restait aucune trace (sa suppression en laissait une, son baptême
@@ -934,9 +933,7 @@ function applyUi(u){const r=document.documentElement;
   // `data-fs` reste posé pour les anciennes règles qui le lisent encore.
   r.dataset.fs=(u&&(u.fsProzent!=null?u.fsProzent>100:u.fs==="gross"))?"big":"norm";
   schriftAnwenden(r,u);}
-const FOTO={};
-// 26.10.2026 · PERF WP3 : une lecture par portrait au plus, en lot (lib/fotoLader.js) — mesuré : 126 GET foto:<id> au repos.
-const fotoHolen=fotoLader(FOTO);
+const FOTO={};const fotoHolen=fotoLader(FOTO); // 26.10.2026 · PERF WP3 : une lecture par portrait au plus, en lot (lib/fotoLader.js) — mesuré : 126 GET foto:<id> au repos.
 function Avatar({id,name,size=44}){
   const[src,setSrc]=useState(FOTO[id]??null);
   useEffect(()=>{let on=true;
@@ -1665,9 +1662,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // (`{tout, keys}`, lib/echtzeitAbgleich.js) ; l'ancienne forme `{key}`
     // reste lue, la relecture ciblée (n°460 ③) l'emploie.
     const refresh=async(change={})=>{
-      const auftrag=relesenAuftrag(change);const tout=auftrag.tout;const keys=new Set(auftrag.keys);
-      // 26.10.2026 · PERF WP3 : les tranches vives gardées par `verlaufListe` tombent quand un AUTRE poste en écrit une.
-      if(tout||auftrag.keys.some(k=>k.startsWith(EVENTLOG_TAG_PRAEFIX)))verlaufScheibenVergessen();
+      const auftrag=relesenAuftrag(change);const tout=auftrag.tout;const keys=new Set(auftrag.keys);if(tout||auftrag.keys.some(k=>k.startsWith(EVENTLOG_TAG_PRAEFIX)))verlaufScheibenVergessen(); // 26.10.2026 · PERF WP3 : les tranches vives gardées par `verlaufListe` tombent quand un AUTRE poste en écrit une.
       // Les semaines font partie du même graphe de données que Material/QR :
       // une modification distante du planning doit donc remplacer la copie
       // React locale, pas seulement invalider un badge.
@@ -1830,8 +1825,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     const sichtbar=()=>{if(typeof document!=="undefined"&&!document.hidden)planifie({});};
     if(typeof document!=="undefined")document.addEventListener("visibilitychange",sichtbar);
     const unsub=(window.storage&&window.storage.subscribe)?window.storage.subscribe(planifie):null; // temps réel instantané
-    verlaufScheibenCache(true);   // PERF WP3 (26.10.2026) : la garde des tranches vives, relayée par `refresh` ci-dessus
-    return()=>{verlaufScheibenCache(false);clearInterval(t);clearInterval(ta);clearTimeout(rtTimer);planer.stop();if(unsub)unsub();if(typeof document!=="undefined")document.removeEventListener("visibilitychange",sichtbar);};},[]);
+    verlaufScheibenCache(true);return()=>{verlaufScheibenCache(false);clearInterval(t);clearInterval(ta);clearTimeout(rtTimer);planer.stop();if(unsub)unsub();if(typeof document!=="undefined")document.removeEventListener("visibilitychange",sichtbar);};},[]); // PERF WP3 (26.10.2026) : la garde des tranches vives, relayée par `refresh` ci-dessus
 
   // ------------------------------------------------------------
   //  MIROIR d'un état React vers le magasin partagé.

@@ -424,7 +424,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:anschlaege",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/anschlaege/repository.js:260"
      },
      {
@@ -459,8 +459,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:anschlaege",
       "clefQuelle": "src/modules/anschlaege/repository.js:260"
      },
@@ -765,7 +765,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "lacune": "la porte écrit 2 magasins (state:anschlaege, state:anschlag_lesungen) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
@@ -800,8 +800,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "la porte écrit 2 magasins (state:anschlaege, state:anschlag_lesungen) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
@@ -979,7 +979,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "lacune": "la porte écrit 2 magasins (state:anschlaege, state:anschlag_lesungen) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
@@ -1001,8 +1001,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "la porte écrit 2 magasins (state:anschlaege, state:anschlag_lesungen) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
@@ -1415,7 +1415,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:sonstige_antraege",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/antraege/repository.js:555"
      },
      {
@@ -1452,8 +1452,8 @@
      "motif": "von „{von}“ direkt nach „{nach}“ ist nicht vorgesehen",
      "quelle": "src/modules/antraege/timeline.js:99",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:sonstige_antraege",
       "clefQuelle": "src/modules/antraege/repository.js:555"
      },
@@ -1846,7 +1846,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:sonstige_antraege",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/antraege/repository.js:380"
      },
      {
@@ -1881,8 +1881,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:sonstige_antraege",
       "clefQuelle": "src/modules/antraege/repository.js:380"
      },
@@ -2176,7 +2176,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:sonstige_antraege",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/antraege/repository.js:1546"
      },
      {
@@ -2211,8 +2211,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:sonstige_antraege",
       "clefQuelle": "src/modules/antraege/repository.js:1546"
      },
@@ -2703,7 +2703,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "lacune": "la porte écrit 4 magasins (state:conf2, state:warueck, state:planungsfaelle, state:erinner) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
@@ -2738,8 +2738,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "la porte écrit 4 magasins (state:conf2, state:warueck, state:planungsfaelle, state:erinner) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
@@ -3148,7 +3148,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:conf2",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/bestaetigung/repository.js:254"
      },
      {
@@ -3183,8 +3183,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:conf2",
       "clefQuelle": "src/modules/bestaetigung/repository.js:254"
      },
@@ -3472,7 +3472,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "lacune": "la porte écrit 2 magasins (state:conf2, state:planungsfaelle) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
@@ -3494,8 +3494,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "la porte écrit 2 magasins (state:conf2, state:planungsfaelle) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
@@ -3527,9 +3527,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.alsGelesen (src/modules/chat/repository.js:1168)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.alsGelesen (src/modules/chat/repository.js:1170)",
    "tor": "chatRepository.alsGelesen",
-   "torOrt": "src/modules/chat/repository.js:1168",
+   "torOrt": "src/modules/chat/repository.js:1170",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "michId": "m07",
@@ -3590,7 +3590,7 @@
      "porte": "chatRepository.alsGelesen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1471",
+     "zeile": "src/modules/chat/repository.js:1473",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3688,9 +3688,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.alsGelesen (src/modules/chat/repository.js:1168)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.alsGelesen (src/modules/chat/repository.js:1170)",
    "tor": "chatRepository.alsGelesen",
-   "torOrt": "src/modules/chat/repository.js:1168",
+   "torOrt": "src/modules/chat/repository.js:1170",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "michId": "m07",
@@ -3724,7 +3724,7 @@
      "porte": "chatRepository.alsGelesen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1471",
+     "zeile": "src/modules/chat/repository.js:1473",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -3776,9 +3776,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.alsGelesen (src/modules/chat/repository.js:1168)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.alsGelesen (src/modules/chat/repository.js:1170)",
    "tor": "chatRepository.alsGelesen",
-   "torOrt": "src/modules/chat/repository.js:1168",
+   "torOrt": "src/modules/chat/repository.js:1170",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "michId": "m14",
@@ -3792,7 +3792,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "lacune": "la clef se calcule à l'appel (CHAT_KONV_KEY) : la requête ne se construit pas sans la valeur du geste"
      },
      {
@@ -3827,8 +3827,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "la clef se calcule à l'appel (CHAT_KONV_KEY) : la requête ne se construit pas sans la valeur du geste"
      },
@@ -3869,9 +3869,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js:1188)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js:1190)",
    "tor": "chatRepository.nachrichtBearbeiten",
-   "torOrt": "src/modules/chat/repository.js:1188",
+   "torOrt": "src/modules/chat/repository.js:1190",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-01",
@@ -3933,7 +3933,7 @@
      "porte": "chatRepository.nachrichtBearbeiten",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1471",
+     "zeile": "src/modules/chat/repository.js:1473",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -4022,9 +4022,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js:1188)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js:1190)",
    "tor": "chatRepository.nachrichtBearbeiten",
-   "torOrt": "src/modules/chat/repository.js:1188",
+   "torOrt": "src/modules/chat/repository.js:1190",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-01",
@@ -4060,7 +4060,7 @@
      "porte": "chatRepository.nachrichtBearbeiten",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1471",
+     "zeile": "src/modules/chat/repository.js:1473",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "nichtMeins",
@@ -4110,9 +4110,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js:1188)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js:1190)",
    "tor": "chatRepository.nachrichtBearbeiten",
-   "torOrt": "src/modules/chat/repository.js:1188",
+   "torOrt": "src/modules/chat/repository.js:1190",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-02",
@@ -4128,7 +4128,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "lacune": "la clef se calcule à l'appel (CHAT_KONV_KEY) : la requête ne se construit pas sans la valeur du geste"
      },
      {
@@ -4163,8 +4163,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "la clef se calcule à l'appel (CHAT_KONV_KEY) : la requête ne se construit pas sans la valeur du geste"
      },
@@ -4205,9 +4205,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.senden (src/modules/chat/repository.js:942)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.senden (src/modules/chat/repository.js:944)",
    "tor": "chatRepository.senden",
-   "torOrt": "src/modules/chat/repository.js:942",
+   "torOrt": "src/modules/chat/repository.js:944",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "msg": {
@@ -4295,7 +4295,7 @@
      "porte": "chatRepository.senden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1471",
+     "zeile": "src/modules/chat/repository.js:1473",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -4303,7 +4303,7 @@
      "porte": "chatRepository.senden",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1008",
+     "zeile": "src/modules/chat/repository.js:1010",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -4313,7 +4313,7 @@
      "porte": "chatRepository.senden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1243",
+     "zeile": "src/modules/chat/repository.js:1245",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nachricht_gesendet",
@@ -4323,7 +4323,7 @@
      "porte": "chatRepository.senden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:913",
+     "zeile": "src/modules/chat/repository.js:915",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -4389,9 +4389,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.senden (src/modules/chat/repository.js:942)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.senden (src/modules/chat/repository.js:944)",
    "tor": "chatRepository.senden",
-   "torOrt": "src/modules/chat/repository.js:942",
+   "torOrt": "src/modules/chat/repository.js:944",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "msg": {
@@ -4434,7 +4434,7 @@
      "porte": "chatRepository.senden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1471",
+     "zeile": "src/modules/chat/repository.js:1473",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -4486,9 +4486,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.senden (src/modules/chat/repository.js:942)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.senden (src/modules/chat/repository.js:944)",
    "tor": "chatRepository.senden",
-   "torOrt": "src/modules/chat/repository.js:942",
+   "torOrt": "src/modules/chat/repository.js:944",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "msg": {
@@ -4511,7 +4511,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "lacune": "la clef se calcule à l'appel (CHAT_KONV_KEY) : la requête ne se construit pas sans la valeur du geste"
      },
      {
@@ -4542,12 +4542,12 @@
      "porte": "chatRepository.senden",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1242",
+     "zeile": "src/modules/chat/repository.js:1244",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "la clef se calcule à l'appel (CHAT_KONV_KEY) : la requête ne se construit pas sans la valeur du geste"
      },
@@ -5183,7 +5183,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "lacune": "la clef se calcule à l'appel (praesenzKey) : la requête ne se construit pas sans la valeur du geste"
      },
      {
@@ -5218,8 +5218,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "la clef se calcule à l'appel (praesenzKey) : la requête ne se construit pas sans la valeur du geste"
      },
@@ -5491,7 +5491,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "lacune": "la clef se calcule à l'appel (praesenzKey) : la requête ne se construit pas sans la valeur du geste"
      },
      {
@@ -5526,8 +5526,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "la clef se calcule à l'appel (praesenzKey) : la requête ne se construit pas sans la valeur du geste"
      },
@@ -5810,7 +5810,7 @@
      "grund": "S3",
      "bedeutung": "Das Tor schreibt nicht selbst: es lässt schreiben (Journal, Glocke, anderes Repository). Die Version führt das Tor, das wirklich schreibt",
      "ergebnis": "ok",
-     "erwartung": "S3 : le dépôt ne compare rien (il garde la version lue, ausstandErwartungMerken) ; la collision est portée par l'écriture qui suit, planungRepository.writeWeek jusqu'à sSet, qui lève « Kollision: plan:week:<tag> » (supabase.js:314)",
+     "erwartung": "S3 : le dépôt ne compare rien (il garde la version lue, ausstandErwartungMerken) ; la collision est portée par l'écriture qui suit, planungRepository.writeWeek jusqu'à sSet, qui lève « Kollision: plan:week:<tag> » (supabase.js:348)",
      "ueber": "planungRepository.writeWeek"
     }
    ],
@@ -5824,7 +5824,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "STALE VERSION/CAS (S3) de planungRepository.vormerkenWeek : S3 : le dépôt ne compare rien (il garde la version lue, ausstandErwartungMerken) ; la collision est portée par l'écriture qui suit, planungRepository.writeWeek jusqu'à sSet, qui lève « Kollision: plan:week:<tag> » (supabase.js:314)",
+   "text": "STALE VERSION/CAS (S3) de planungRepository.vormerkenWeek : S3 : le dépôt ne compare rien (il garde la version lue, ausstandErwartungMerken) ; la collision est portée par l'écriture qui suit, planungRepository.writeWeek jusqu'à sSet, qui lève « Kollision: plan:week:<tag> » (supabase.js:348)",
    "rezept": {
     "schirm": "plan",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche planungRepository.vormerkenWeek : ansicht « plan », chemin « Wochenplan › fermeture ou rechargement de la page (dernier souffle de la sauvegarde) »"
@@ -6073,12 +6073,12 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Kollision: plan:index",
-    "quelle": "src/supabase.js:314",
+    "quelle": "src/supabase.js:348",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: plan:index",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/data/repositories/planung.js:194"
      },
      {
@@ -6113,10 +6113,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Kollision: plan:index",
-     "quelle": "src/supabase.js:314",
+     "quelle": "src/supabase.js:348",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: plan:index",
       "clefQuelle": "src/data/repositories/planung.js:194"
      },
@@ -6374,12 +6374,12 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Kollision: plan:week:",
-    "quelle": "src/supabase.js:314",
+    "quelle": "src/supabase.js:348",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: plan:week:",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/data/repositories/planung.js:192"
      },
      {
@@ -6414,10 +6414,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Kollision: plan:week:",
-     "quelle": "src/supabase.js:314",
+     "quelle": "src/supabase.js:348",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: plan:week:",
       "clefQuelle": "src/data/repositories/planung.js:192"
      },
@@ -7070,7 +7070,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnexporte",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/dateien/lohnexport.js:378"
      },
      {
@@ -7105,8 +7105,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:lohnexporte",
       "clefQuelle": "src/modules/dateien/lohnexport.js:378"
      },
@@ -7382,7 +7382,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "lacune": "aucune écriture de magasin lue dans src/modules/demo/global.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -7417,8 +7417,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/modules/demo/global.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
@@ -7706,7 +7706,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: app:demoglobal",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/demo/global.js:310"
      },
      {
@@ -7741,8 +7741,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: app:demoglobal",
       "clefQuelle": "src/modules/demo/global.js:310"
      },
@@ -8121,7 +8121,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:durchfuehrung",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/durchfuehrung/repository.js:315"
      },
      {
@@ -8156,8 +8156,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:durchfuehrung",
       "clefQuelle": "src/modules/durchfuehrung/repository.js:315"
      },
@@ -8535,7 +8535,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:elkontrolle",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/durchfuehrung/kontrolle.js:187"
      },
      {
@@ -8570,8 +8570,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:elkontrolle",
       "clefQuelle": "src/modules/durchfuehrung/kontrolle.js:187"
      },
@@ -8871,7 +8871,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:bareme",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/einsatzsteuerung/repository.js:115"
      },
      {
@@ -8906,8 +8906,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:bareme",
       "clefQuelle": "src/modules/einsatzsteuerung/repository.js:115"
      },
@@ -9214,7 +9214,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:steuerfaelle",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/einsatzsteuerung/repository.js:203"
      },
      {
@@ -9249,8 +9249,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:steuerfaelle",
       "clefQuelle": "src/modules/einsatzsteuerung/repository.js:203"
      },
@@ -9594,7 +9594,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaften",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1415"
      },
      {
@@ -9629,8 +9629,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fahrgemeinschaften",
       "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1415"
      },
@@ -10036,7 +10036,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaften",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:795"
      },
      {
@@ -10071,8 +10071,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fahrgemeinschaften",
       "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:795"
      },
@@ -10383,7 +10383,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaft_probleme",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1555"
      },
      {
@@ -10418,8 +10418,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fahrgemeinschaft_probleme",
       "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1555"
      },
@@ -10809,7 +10809,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaft_vorschlaege",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:694"
      },
      {
@@ -10844,8 +10844,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fahrgemeinschaft_vorschlaege",
       "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:694"
      },
@@ -11150,7 +11150,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/fuhrpark/repository.js:1044"
      },
      {
@@ -11185,8 +11185,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fuhrpark",
       "clefQuelle": "src/modules/fuhrpark/repository.js:1044"
      },
@@ -11530,7 +11530,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/fuhrpark/repository.js:1256"
      },
      {
@@ -11565,8 +11565,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fuhrpark",
       "clefQuelle": "src/modules/fuhrpark/repository.js:1256"
      },
@@ -11871,7 +11871,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/fuhrpark/repository.js:324"
      },
      {
@@ -11908,8 +11908,8 @@
      "motif": "Fahrzeug wurde inzwischen {wer} zugeordnet — bitte neu laden und erneut wählen",
      "quelle": "src/modules/fuhrpark/repository.js:309",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fuhrpark",
       "clefQuelle": "src/modules/fuhrpark/repository.js:324"
      },
@@ -12209,7 +12209,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/koordination/repository.js:1521"
      },
      {
@@ -12244,8 +12244,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:koordination",
       "clefQuelle": "src/modules/koordination/repository.js:1521"
      },
@@ -12546,7 +12546,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "lacune": "aucune écriture de magasin lue dans src/modules/koordination/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -12581,8 +12581,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/modules/koordination/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
@@ -12920,7 +12920,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/koordination/repository.js:1305"
      },
      {
@@ -12955,8 +12955,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:koordination",
       "clefQuelle": "src/modules/koordination/repository.js:1305"
      },
@@ -13254,7 +13254,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/koordination/repository.js:578"
      },
      {
@@ -13289,8 +13289,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:koordination",
       "clefQuelle": "src/modules/koordination/repository.js:578"
      },
@@ -13584,7 +13584,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/koordination/repository.js:731"
      },
      {
@@ -13619,8 +13619,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:koordination",
       "clefQuelle": "src/modules/koordination/repository.js:731"
      },
@@ -13947,7 +13947,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/koordination/repository.js:357"
      },
      {
@@ -13982,8 +13982,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:koordination",
       "clefQuelle": "src/modules/koordination/repository.js:357"
      },
@@ -14291,7 +14291,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/koordination/repository.js:934"
      },
      {
@@ -14326,8 +14326,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:koordination",
       "clefQuelle": "src/modules/koordination/repository.js:934"
      },
@@ -14726,7 +14726,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/kraftstoff/repository.js:1255"
      },
      {
@@ -14763,8 +14763,8 @@
      "motif": "Anfrage bereits bearbeitet (Status {status})",
      "quelle": "src/modules/kraftstoff/repository.js:1211",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fuelreq",
       "clefQuelle": "src/modules/kraftstoff/repository.js:1255"
      },
@@ -15139,7 +15139,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/kraftstoff/repository.js:1470"
      },
      {
@@ -15176,8 +15176,8 @@
      "motif": "bereits {schonImMonat}× in {monat} — Grenze {grenze}/Monat",
      "quelle": "src/modules/kraftstoff/plausibilitaet.js:232",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fuelreq",
       "clefQuelle": "src/modules/kraftstoff/repository.js:1470"
      },
@@ -15627,7 +15627,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/kraftstoff/repository.js:636"
      },
      {
@@ -15662,8 +15662,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fuelreq",
       "clefQuelle": "src/modules/kraftstoff/repository.js:636"
      },
@@ -15959,7 +15959,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/kraftstoff/repository.js:2297"
      },
      {
@@ -15994,8 +15994,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fuelreq",
       "clefQuelle": "src/modules/kraftstoff/repository.js:2297"
      },
@@ -16295,7 +16295,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:sakrakanal",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/ln/kanalRepository.js:155"
      },
      {
@@ -16330,8 +16330,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:sakrakanal",
       "clefQuelle": "src/modules/ln/kanalRepository.js:155"
      },
@@ -16630,7 +16630,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:sakrakanal",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/ln/kanalRepository.js:125"
      },
      {
@@ -16665,8 +16665,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:sakrakanal",
       "clefQuelle": "src/modules/ln/kanalRepository.js:125"
      },
@@ -16980,7 +16980,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:sakrakanal",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/ln/kanalRepository.js:99"
      },
      {
@@ -17015,8 +17015,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:sakrakanal",
       "clefQuelle": "src/modules/ln/kanalRepository.js:99"
      },
@@ -17314,7 +17314,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:lnklaerung",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/ln/klaerung.js:143"
      },
      {
@@ -17349,8 +17349,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:lnklaerung",
       "clefQuelle": "src/modules/ln/klaerung.js:143"
      },
@@ -17666,7 +17666,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:lnklaerung",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/ln/klaerung.js:74"
      },
      {
@@ -17701,8 +17701,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:lnklaerung",
       "clefQuelle": "src/modules/ln/klaerung.js:74"
      },
@@ -18066,7 +18066,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:ln",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/ln/dossierRepository.js:160"
      },
      {
@@ -18101,8 +18101,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:ln",
       "clefQuelle": "src/modules/ln/dossierRepository.js:160"
      },
@@ -18421,7 +18421,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:rechnungzuordnung",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/ln/rechnungRepository.js:166"
      },
      {
@@ -18456,8 +18456,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:rechnungzuordnung",
       "clefQuelle": "src/modules/ln/rechnungRepository.js:166"
      },
@@ -18796,7 +18796,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:rechnungzuordnung",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/ln/rechnungRepository.js:215"
      },
      {
@@ -18831,8 +18831,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:rechnungzuordnung",
       "clefQuelle": "src/modules/ln/rechnungRepository.js:215"
      },
@@ -19226,7 +19226,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:azkkorrektur",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/lohn/azk.js:113"
      },
      {
@@ -19261,8 +19261,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:azkkorrektur",
       "clefQuelle": "src/modules/lohn/azk.js:113"
      },
@@ -19638,7 +19638,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:buero",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/lohn/buero.js:439"
      },
      {
@@ -19673,8 +19673,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:buero",
       "clefQuelle": "src/modules/lohn/buero.js:439"
      },
@@ -19980,7 +19980,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:buero",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/lohn/buero.js:312"
      },
      {
@@ -20015,8 +20015,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:buero",
       "clefQuelle": "src/modules/lohn/buero.js:312"
      },
@@ -20328,7 +20328,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:buerokonfig",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/lohn/buero.js:655"
      },
      {
@@ -20363,8 +20363,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:buerokonfig",
       "clefQuelle": "src/modules/lohn/buero.js:655"
      },
@@ -20668,7 +20668,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:buero",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/lohn/buero.js:541"
      },
      {
@@ -20703,8 +20703,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:buero",
       "clefQuelle": "src/modules/lohn/buero.js:541"
      },
@@ -21016,7 +21016,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:bueroabschluss",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/lohn/buero.js:775"
      },
      {
@@ -21053,8 +21053,8 @@
      "motif": "Büro-Monat {monat} ist bereits geschlossen.",
      "quelle": "src/modules/lohn/buero.js:715",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:bueroabschluss",
       "clefQuelle": "src/modules/lohn/buero.js:775"
      },
@@ -21354,7 +21354,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:buero",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/lohn/buero.js:498"
      },
      {
@@ -21389,8 +21389,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:buero",
       "clefQuelle": "src/modules/lohn/buero.js:498"
      },
@@ -21705,7 +21705,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnfreigabe",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/lohn/repository.js:606"
      },
      {
@@ -21742,8 +21742,8 @@
      "motif": "Der Lohn ist bereits freigegeben",
      "quelle": "src/modules/lohn/repository.js:594",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:lohnfreigabe",
       "clefQuelle": "src/modules/lohn/repository.js:606"
      },
@@ -22131,7 +22131,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnsonderfall",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/lohn/sonderfall.js:83"
      },
      {
@@ -22166,8 +22166,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:lohnsonderfall",
       "clefQuelle": "src/modules/lohn/sonderfall.js:83"
      },
@@ -22576,7 +22576,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/material/repository.js:1013"
      },
      {
@@ -22611,8 +22611,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
       "clefQuelle": "src/modules/material/repository.js:1013"
      },
@@ -22981,7 +22981,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/material/repository.js:1451"
      },
      {
@@ -23016,8 +23016,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
       "clefQuelle": "src/modules/material/repository.js:1451"
      },
@@ -23333,7 +23333,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/material/repository.js:578"
      },
      {
@@ -23368,8 +23368,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
       "clefQuelle": "src/modules/material/repository.js:578"
      },
@@ -23683,7 +23683,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/material/repository.js:1791"
      },
      {
@@ -23718,8 +23718,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
       "clefQuelle": "src/modules/material/repository.js:1791"
      },
@@ -24005,7 +24005,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/material/repository.js:321"
      },
      {
@@ -24040,8 +24040,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
       "clefQuelle": "src/modules/material/repository.js:321"
      },
@@ -24416,7 +24416,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/material/repository.js:709"
      },
      {
@@ -24451,8 +24451,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
       "clefQuelle": "src/modules/material/repository.js:709"
      },
@@ -24845,7 +24845,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/material/repository.js:2531"
      },
      {
@@ -24880,8 +24880,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
       "clefQuelle": "src/modules/material/repository.js:2531"
      },
@@ -25076,7 +25076,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "lacune": "aucune écriture de magasin lue dans src/modules/notation/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -25098,8 +25098,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/modules/notation/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
@@ -25365,7 +25365,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:notation",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/notation/repository.js:477"
      },
      {
@@ -25400,8 +25400,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:notation",
       "clefQuelle": "src/modules/notation/repository.js:477"
      },
@@ -25524,9 +25524,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.erinnern (src/modules/notifications/repository.js:1494)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.erinnern (src/modules/notifications/repository.js:1581)",
    "tor": "notificationsRepository.erinnern",
-   "torOrt": "src/modules/notifications/repository.js:1494",
+   "torOrt": "src/modules/notifications/repository.js:1581",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -25590,7 +25590,7 @@
      "porte": "notificationsRepository.erinnern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1679",
+     "zeile": "src/modules/notifications/repository.js:1787",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -25686,9 +25686,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.erinnern (src/modules/notifications/repository.js:1494)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.erinnern (src/modules/notifications/repository.js:1581)",
    "tor": "notificationsRepository.erinnern",
-   "torOrt": "src/modules/notifications/repository.js:1494",
+   "torOrt": "src/modules/notifications/repository.js:1581",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -25726,7 +25726,7 @@
      "porte": "notificationsRepository.erinnern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1679",
+     "zeile": "src/modules/notifications/repository.js:1787",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -25775,9 +25775,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.erinnern (src/modules/notifications/repository.js:1494)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.erinnern (src/modules/notifications/repository.js:1581)",
    "tor": "notificationsRepository.erinnern",
-   "torOrt": "src/modules/notifications/repository.js:1494",
+   "torOrt": "src/modules/notifications/repository.js:1581",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -25792,12 +25792,12 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Kollision: {key}",
-    "quelle": "src/supabase.js:314",
+    "quelle": "src/supabase.js:348",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "lacune": "la porte écrit 2 magasins (state:notifv2, state:notifstatus) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
@@ -25832,10 +25832,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Kollision: {key}",
-     "quelle": "src/supabase.js:314",
+     "quelle": "src/supabase.js:348",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "la porte écrit 2 magasins (state:notifv2, state:notifstatus) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
@@ -25873,9 +25873,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markAlleGelesen (src/modules/notifications/repository.js:1491)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markAlleGelesen (src/modules/notifications/repository.js:1578)",
    "tor": "notificationsRepository.markAlleGelesen",
-   "torOrt": "src/modules/notifications/repository.js:1491",
+   "torOrt": "src/modules/notifications/repository.js:1578",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -25936,7 +25936,7 @@
      "porte": "notificationsRepository.markAlleGelesen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1679",
+     "zeile": "src/modules/notifications/repository.js:1787",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -26022,9 +26022,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markAlleGelesen (src/modules/notifications/repository.js:1491)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markAlleGelesen (src/modules/notifications/repository.js:1578)",
    "tor": "notificationsRepository.markAlleGelesen",
-   "torOrt": "src/modules/notifications/repository.js:1491",
+   "torOrt": "src/modules/notifications/repository.js:1578",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -26060,7 +26060,7 @@
      "porte": "notificationsRepository.markAlleGelesen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1679",
+     "zeile": "src/modules/notifications/repository.js:1787",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -26109,9 +26109,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markAlleGelesen (src/modules/notifications/repository.js:1491)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markAlleGelesen (src/modules/notifications/repository.js:1578)",
    "tor": "notificationsRepository.markAlleGelesen",
-   "torOrt": "src/modules/notifications/repository.js:1491",
+   "torOrt": "src/modules/notifications/repository.js:1578",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -26127,7 +26127,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:notifstatus",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/notifications/repository.js:479"
      },
      {
@@ -26162,8 +26162,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:notifstatus",
       "clefQuelle": "src/modules/notifications/repository.js:479"
      },
@@ -26201,9 +26201,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sende (src/modules/notifications/repository.js:1626)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sende (src/modules/notifications/repository.js:1715)",
    "tor": "notificationsRepository.sende",
-   "torOrt": "src/modules/notifications/repository.js:1626",
+   "torOrt": "src/modules/notifications/repository.js:1715",
    "eingabe": {
     "n": {
      "id": "schicht-zuweisung:m03:23.11-29.11.26:2:3",
@@ -26261,7 +26261,7 @@
      "porte": "notificationsRepository.sende",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1679",
+     "zeile": "src/modules/notifications/repository.js:1787",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -26269,7 +26269,7 @@
      "porte": "notificationsRepository.sende",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1644",
+     "zeile": "src/modules/notifications/repository.js:1735",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -26299,7 +26299,7 @@
      "porte": "notificationsRepository.sende",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1626",
+     "zeile": "src/modules/notifications/repository.js:1715",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -26343,9 +26343,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sende (src/modules/notifications/repository.js:1626)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sende (src/modules/notifications/repository.js:1715)",
    "tor": "notificationsRepository.sende",
-   "torOrt": "src/modules/notifications/repository.js:1626",
+   "torOrt": "src/modules/notifications/repository.js:1715",
    "eingabe": {
     "n": {
      "id": "schicht-zuweisung:m03:23.11-29.11.26:2:3",
@@ -26385,7 +26385,7 @@
      "porte": "notificationsRepository.sende",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1679",
+     "zeile": "src/modules/notifications/repository.js:1787",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -26428,9 +26428,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sende (src/modules/notifications/repository.js:1626)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sende (src/modules/notifications/repository.js:1715)",
    "tor": "notificationsRepository.sende",
-   "torOrt": "src/modules/notifications/repository.js:1626",
+   "torOrt": "src/modules/notifications/repository.js:1715",
    "eingabe": {
     "n": {
      "id": "schicht-zuweisung:m04:23.11-29.11.26:3:3",
@@ -26453,12 +26453,12 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Kollision: state:notifv2",
-    "quelle": "src/supabase.js:314",
+    "quelle": "src/supabase.js:348",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:notifv2",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/notifications/repository.js:932"
      },
      {
@@ -26480,10 +26480,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Kollision: state:notifv2",
-     "quelle": "src/supabase.js:314",
+     "quelle": "src/supabase.js:348",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:notifv2",
       "clefQuelle": "src/modules/notifications/repository.js:932"
      },
@@ -26515,9 +26515,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sendeAlle (src/modules/notifications/repository.js:1657)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sendeAlle (src/modules/notifications/repository.js:1753)",
    "tor": "notificationsRepository.sendeAlle",
-   "torOrt": "src/modules/notifications/repository.js:1657",
+   "torOrt": "src/modules/notifications/repository.js:1753",
    "eingabe": {
     "liste": [
      {
@@ -26619,7 +26619,7 @@
      "porte": "notificationsRepository.sendeAlle",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1679",
+     "zeile": "src/modules/notifications/repository.js:1787",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -26627,7 +26627,7 @@
      "porte": "notificationsRepository.sendeAlle",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1669",
+     "zeile": "src/modules/notifications/repository.js:1771",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -26657,7 +26657,7 @@
      "porte": "notificationsRepository.sendeAlle",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1657",
+     "zeile": "src/modules/notifications/repository.js:1753",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -26703,9 +26703,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sendeAlle (src/modules/notifications/repository.js:1657)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sendeAlle (src/modules/notifications/repository.js:1753)",
    "tor": "notificationsRepository.sendeAlle",
-   "torOrt": "src/modules/notifications/repository.js:1657",
+   "torOrt": "src/modules/notifications/repository.js:1753",
    "eingabe": {
     "liste": [
      {
@@ -26775,7 +26775,7 @@
      "porte": "notificationsRepository.sendeAlle",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1679",
+     "zeile": "src/modules/notifications/repository.js:1787",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -26818,9 +26818,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sendeAlle (src/modules/notifications/repository.js:1657)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sendeAlle (src/modules/notifications/repository.js:1753)",
    "tor": "notificationsRepository.sendeAlle",
-   "torOrt": "src/modules/notifications/repository.js:1657",
+   "torOrt": "src/modules/notifications/repository.js:1753",
    "eingabe": {
     "liste": [
      {
@@ -26845,12 +26845,12 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Kollision: state:notifv2",
-    "quelle": "src/supabase.js:314",
+    "quelle": "src/supabase.js:348",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:notifv2",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/notifications/repository.js:932"
      },
      {
@@ -26872,10 +26872,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Kollision: state:notifv2",
-     "quelle": "src/supabase.js:314",
+     "quelle": "src/supabase.js:348",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:notifv2",
       "clefQuelle": "src/modules/notifications/repository.js:932"
      },
@@ -27265,7 +27265,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:nachtraege",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/projekte/repository.js:626"
      },
      {
@@ -27300,8 +27300,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:nachtraege",
       "clefQuelle": "src/modules/projekte/repository.js:626"
      },
@@ -27699,7 +27699,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:nachtraege",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/projekte/repository.js:659"
      },
      {
@@ -27736,8 +27736,8 @@
      "motif": "von „{von}“ direkt nach „{nach}“ ist nicht vorgesehen",
      "quelle": "src/modules/projekte/nachtrag.js:160",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:nachtraege",
       "clefQuelle": "src/modules/projekte/repository.js:659"
      },
@@ -28056,7 +28056,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:smart-bilanz",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/smart/bilanzRepository.js:56"
      },
      {
@@ -28093,8 +28093,8 @@
      "motif": "Für diese Woche gibt es schon eine Momentaufnahme; sie bleibt, wie sie ist.",
      "quelle": "src/lib/smart/bilanzWoche.js:38",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:smart-bilanz",
       "clefQuelle": "src/modules/smart/bilanzRepository.js:56"
      },
@@ -28510,7 +28510,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:statistik_entscheidungen",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/statistik/entscheidungen.js:105"
      },
      {
@@ -28545,8 +28545,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:statistik_entscheidungen",
       "clefQuelle": "src/modules/statistik/entscheidungen.js:105"
      },
@@ -28930,7 +28930,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:statistik",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/statistik/repository.js:657"
      },
      {
@@ -28965,8 +28965,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:statistik",
       "clefQuelle": "src/modules/statistik/repository.js:657"
      },
@@ -29265,7 +29265,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:statistik_wirtschaftregeln",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/statistik/entscheidungen.js:381"
      },
      {
@@ -29300,8 +29300,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:statistik_wirtschaftregeln",
       "clefQuelle": "src/modules/statistik/entscheidungen.js:381"
      },
@@ -29607,7 +29607,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/unterkunft/repository.js:581"
      },
      {
@@ -29642,8 +29642,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:unterkunft",
       "clefQuelle": "src/modules/unterkunft/repository.js:581"
      },
@@ -29752,7 +29752,7 @@
      "porte": "verwaltungRepository.dokumentAblaufMelden",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2662",
+     "zeile": "src/modules/verwaltung/repository.js:2628",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -29772,7 +29772,7 @@
      "porte": "verwaltungRepository.dokumentAblaufMelden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2665",
+     "zeile": "src/modules/verwaltung/repository.js:2708",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -30287,7 +30287,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "lacune": "la porte écrit 2 magasins (state:personalakte, state:verwaltung) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
@@ -30322,8 +30322,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "la porte écrit 2 magasins (state:personalakte, state:verwaltung) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
@@ -30625,7 +30625,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "lacune": "la porte écrit 2 magasins (state:personalakte, state:verwaltung) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
@@ -30660,8 +30660,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "la porte écrit 2 magasins (state:personalakte, state:verwaltung) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
@@ -30855,7 +30855,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/verwaltung/repository.js:1745"
      },
      {
@@ -30877,8 +30877,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
       "clefQuelle": "src/modules/verwaltung/repository.js:1745"
      },
@@ -31225,7 +31225,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "lacune": "aucune écriture de magasin lue dans src/modules/verwaltung/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -31260,8 +31260,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/modules/verwaltung/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
@@ -31570,7 +31570,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/verwaltung/repository.js:622"
      },
      {
@@ -31605,8 +31605,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
       "clefQuelle": "src/modules/verwaltung/repository.js:622"
      },
@@ -31932,7 +31932,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/verwaltung/repository.js:2276"
      },
      {
@@ -31967,8 +31967,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
       "clefQuelle": "src/modules/verwaltung/repository.js:2276"
      },
@@ -32282,7 +32282,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/verwaltung/repository.js:3047"
      },
      {
@@ -32317,8 +32317,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
       "clefQuelle": "src/modules/verwaltung/repository.js:3047"
      },
@@ -32623,7 +32623,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/verwaltung/repository.js:3104"
      },
      {
@@ -32658,8 +32658,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
       "clefQuelle": "src/modules/verwaltung/repository.js:3104"
      },
@@ -32949,7 +32949,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/verwaltung/repository.js:3244"
      },
      {
@@ -32984,8 +32984,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
       "clefQuelle": "src/modules/verwaltung/repository.js:3244"
      },
@@ -33293,7 +33293,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/verwaltung/repository.js:3208"
      },
      {
@@ -33328,8 +33328,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
       "clefQuelle": "src/modules/verwaltung/repository.js:3208"
      },
@@ -33522,7 +33522,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/verwaltung/repository.js:1665"
      },
      {
@@ -33544,8 +33544,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
       "clefQuelle": "src/modules/verwaltung/repository.js:1665"
      },
@@ -33917,7 +33917,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/verwaltung/repository.js:2515"
      },
      {
@@ -33952,8 +33952,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
       "clefQuelle": "src/modules/verwaltung/repository.js:2515"
      },
@@ -34231,7 +34231,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/verwaltung/repository.js:2154"
      },
      {
@@ -34266,8 +34266,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
       "clefQuelle": "src/modules/verwaltung/repository.js:2154"
      },
@@ -34592,7 +34592,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -34627,8 +34627,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
@@ -34950,7 +34950,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -34985,8 +34985,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
@@ -35307,12 +35307,12 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
-      "wert": "les deux onglets visent la même case state:anwesen ; après la collision Supabase (Kollision, supabase.js:314) et la reprise par sSeriell sur l'état frais (storage.js:1515), seule la DERNIÈRE Meldung rejouée reste (ici « anwesend », sans motif conservé), chaque Meldung est tracée au Verlauf, mais l'état courant ne porte que la dernière"
+      "wert": "les deux onglets visent la même case state:anwesen ; après la collision Supabase (Kollision, supabase.js:348) et la reprise par sSeriell sur l'état frais (storage.js:1552), seule la DERNIÈRE Meldung rejouée reste (ici « anwesend », sans motif conservé), chaque Meldung est tracée au Verlauf, mais l'état courant ne porte que la dernière"
      }
     ]
    },
@@ -35342,12 +35342,12 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
-     "endzustand": "les deux onglets visent la même case state:anwesen ; après la collision Supabase (Kollision, supabase.js:314) et la reprise par sSeriell sur l'état frais (storage.js:1515), seule la DERNIÈRE Meldung rejouée reste (ici « anwesend », sans motif conservé), chaque Meldung est tracée au Verlauf, mais l'état courant ne porte que la dernière"
+     "endzustand": "les deux onglets visent la même case state:anwesen ; après la collision Supabase (Kollision, supabase.js:348) et la reprise par sSeriell sur l'état frais (storage.js:1552), seule la DERNIÈRE Meldung rejouée reste (ici « anwesend », sans motif conservé), chaque Meldung est tracée au Verlauf, mais l'état courant ne porte que la dernière"
     }
    ],
    "deckt": [
@@ -35726,7 +35726,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -35761,8 +35761,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
@@ -39046,7 +39046,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "lacune": "la porte écrit 2 magasins (state:anschlaege, state:anschlag_lesungen) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
@@ -39081,8 +39081,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "la porte écrit 2 magasins (state:anschlaege, state:anschlag_lesungen) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
@@ -39454,7 +39454,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:sonstige_antraege",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/antraege/repository.js:1207"
      },
      {
@@ -39489,8 +39489,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:sonstige_antraege",
       "clefQuelle": "src/modules/antraege/repository.js:1207"
      },
@@ -39860,7 +39860,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:sonstige_antraege",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/antraege/repository.js:1649"
      },
      {
@@ -39895,8 +39895,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:sonstige_antraege",
       "clefQuelle": "src/modules/antraege/repository.js:1649"
      },
@@ -40267,7 +40267,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:sonstige_antraege",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/antraege/repository.js:944"
      },
      {
@@ -40304,8 +40304,8 @@
      "motif": "nur eine genehmigte Entscheidung wird zurückgenommen",
      "quelle": "src/modules/antraege/repository.js:938",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:sonstige_antraege",
       "clefQuelle": "src/modules/antraege/repository.js:944"
      },
@@ -40837,9 +40837,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.lesungZuruecknehmen (src/modules/chat/repository.js:1196)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.lesungZuruecknehmen (src/modules/chat/repository.js:1198)",
    "tor": "chatRepository.lesungZuruecknehmen",
-   "torOrt": "src/modules/chat/repository.js:1196",
+   "torOrt": "src/modules/chat/repository.js:1198",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "michId": "m07",
@@ -40900,7 +40900,7 @@
      "porte": "chatRepository.lesungZuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1471",
+     "zeile": "src/modules/chat/repository.js:1473",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -41007,9 +41007,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.lesungZuruecknehmen (src/modules/chat/repository.js:1196)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.lesungZuruecknehmen (src/modules/chat/repository.js:1198)",
    "tor": "chatRepository.lesungZuruecknehmen",
-   "torOrt": "src/modules/chat/repository.js:1196",
+   "torOrt": "src/modules/chat/repository.js:1198",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "michId": "m07",
@@ -41043,7 +41043,7 @@
      "porte": "chatRepository.lesungZuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1471",
+     "zeile": "src/modules/chat/repository.js:1473",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -41095,9 +41095,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.lesungZuruecknehmen (src/modules/chat/repository.js:1196)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.lesungZuruecknehmen (src/modules/chat/repository.js:1198)",
    "tor": "chatRepository.lesungZuruecknehmen",
-   "torOrt": "src/modules/chat/repository.js:1196",
+   "torOrt": "src/modules/chat/repository.js:1198",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "michId": "m14",
@@ -41111,7 +41111,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "lacune": "la clef se calcule à l'appel (CHAT_KONV_KEY) : la requête ne se construit pas sans la valeur du geste"
      },
      {
@@ -41146,8 +41146,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "la clef se calcule à l'appel (CHAT_KONV_KEY) : la requête ne se construit pas sans la valeur du geste"
      },
@@ -41188,9 +41188,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js:1192)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js:1194)",
    "tor": "chatRepository.nachrichtZuruecknehmen",
-   "torOrt": "src/modules/chat/repository.js:1192",
+   "torOrt": "src/modules/chat/repository.js:1194",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-02",
@@ -41264,9 +41264,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js:1192)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js:1194)",
    "tor": "chatRepository.nachrichtZuruecknehmen",
-   "torOrt": "src/modules/chat/repository.js:1192",
+   "torOrt": "src/modules/chat/repository.js:1194",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-02",
@@ -41328,7 +41328,7 @@
      "porte": "chatRepository.nachrichtZuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1471",
+     "zeile": "src/modules/chat/repository.js:1473",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -41430,9 +41430,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js:1192)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js:1194)",
    "tor": "chatRepository.nachrichtZuruecknehmen",
-   "torOrt": "src/modules/chat/repository.js:1192",
+   "torOrt": "src/modules/chat/repository.js:1194",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-02",
@@ -41468,7 +41468,7 @@
      "porte": "chatRepository.nachrichtZuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1471",
+     "zeile": "src/modules/chat/repository.js:1473",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "nichtMeins",
@@ -41518,9 +41518,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js:1192)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js:1194)",
    "tor": "chatRepository.nachrichtZuruecknehmen",
-   "torOrt": "src/modules/chat/repository.js:1192",
+   "torOrt": "src/modules/chat/repository.js:1194",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-03",
@@ -41536,7 +41536,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "lacune": "la clef se calcule à l'appel (CHAT_KONV_KEY) : la requête ne se construit pas sans la valeur du geste"
      },
      {
@@ -41571,8 +41571,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "la clef se calcule à l'appel (CHAT_KONV_KEY) : la requête ne se construit pas sans la valeur du geste"
      },
@@ -41960,7 +41960,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:steuerfaelle",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/einsatzsteuerung/repository.js:239"
      },
      {
@@ -41995,8 +41995,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:steuerfaelle",
       "clefQuelle": "src/modules/einsatzsteuerung/repository.js:239"
      },
@@ -42352,7 +42352,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "lacune": "la porte écrit 2 magasins (state:steuerfaelle, state:distanzmatrix) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
@@ -42387,8 +42387,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "la porte écrit 2 magasins (state:steuerfaelle, state:distanzmatrix) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
@@ -43440,7 +43440,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaft_vorschlaege",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:718"
      },
      {
@@ -43462,8 +43462,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fahrgemeinschaft_vorschlaege",
       "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:718"
      },
@@ -44809,7 +44809,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/kraftstoff/repository.js:1533"
      },
      {
@@ -44846,8 +44846,8 @@
      "motif": "Anfrage bereits bearbeitet (Status {status})",
      "quelle": "src/modules/kraftstoff/repository.js:1525",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fuelreq",
       "clefQuelle": "src/modules/kraftstoff/repository.js:1533"
      },
@@ -45402,7 +45402,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/kraftstoff/repository.js:1681"
      },
      {
@@ -45437,8 +45437,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fuelreq",
       "clefQuelle": "src/modules/kraftstoff/repository.js:1681"
      },
@@ -45961,7 +45961,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:ln",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/ln/dossierRepository.js:207"
      },
      {
@@ -45998,8 +45998,8 @@
      "motif": "Auf diesem Nachweis liegt keine Phase — es gibt nichts zurückzunehmen",
      "quelle": "src/modules/ln/dossierRepository.js:56",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:ln",
       "clefQuelle": "src/modules/ln/dossierRepository.js:207"
      },
@@ -46397,7 +46397,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:rechnungzuordnung",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/ln/rechnungRepository.js:262"
      },
      {
@@ -46432,8 +46432,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:rechnungzuordnung",
       "clefQuelle": "src/modules/ln/rechnungRepository.js:262"
      },
@@ -46816,7 +46816,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:rechnungzuordnung",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/ln/rechnungRepository.js:314"
      },
      {
@@ -46851,8 +46851,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:rechnungzuordnung",
       "clefQuelle": "src/modules/ln/rechnungRepository.js:314"
      },
@@ -47232,7 +47232,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:azkkorrektur",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/lohn/azk.js:154"
      },
      {
@@ -47269,8 +47269,8 @@
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
      "quelle": null,
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:azkkorrektur",
       "clefQuelle": "src/modules/lohn/azk.js:154"
      },
@@ -47657,7 +47657,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:buerokonfig",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/lohn/buero.js:694"
      },
      {
@@ -47694,8 +47694,8 @@
      "motif": "Keine Kondition vorhanden",
      "quelle": "src/modules/lohn/buero.js:691",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:buerokonfig",
       "clefQuelle": "src/modules/lohn/buero.js:694"
      },
@@ -48093,7 +48093,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:buero",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/lohn/buero.js:342"
      },
      {
@@ -48128,8 +48128,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:buero",
       "clefQuelle": "src/modules/lohn/buero.js:342"
      },
@@ -48539,7 +48539,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:bueroabschluss",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/lohn/buero.js:851"
      },
      {
@@ -48576,8 +48576,8 @@
      "motif": "Büro-Monat {monat} ist nicht geschlossen.",
      "quelle": "src/modules/lohn/buero.js:841",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:bueroabschluss",
       "clefQuelle": "src/modules/lohn/buero.js:851"
      },
@@ -48975,7 +48975,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:buero",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/lohn/buero.js:603"
      },
      {
@@ -49012,8 +49012,8 @@
      "motif": "Dieser Eintrag ist nicht geprüft",
      "quelle": "src/modules/lohn/buero.js:597",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:buero",
       "clefQuelle": "src/modules/lohn/buero.js:603"
      },
@@ -49424,7 +49424,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnfreigabe",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/lohn/repository.js:634"
      },
      {
@@ -49461,8 +49461,8 @@
      "motif": "Dieser Lohn ist nicht freigegeben",
      "quelle": "src/modules/lohn/repository.js:627",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:lohnfreigabe",
       "clefQuelle": "src/modules/lohn/repository.js:634"
      },
@@ -49837,7 +49837,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnsonderfall",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/lohn/sonderfall.js:127"
      },
      {
@@ -49872,8 +49872,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:lohnsonderfall",
       "clefQuelle": "src/modules/lohn/sonderfall.js:127"
      },
@@ -50407,7 +50407,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/material/repository.js:1203"
      },
      {
@@ -50442,8 +50442,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
       "clefQuelle": "src/modules/material/repository.js:1203"
      },
@@ -50841,7 +50841,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/material/repository.js:1172"
      },
      {
@@ -50876,8 +50876,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
       "clefQuelle": "src/modules/material/repository.js:1172"
      },
@@ -51274,7 +51274,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/material/repository.js:2196"
      },
      {
@@ -51309,8 +51309,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
       "clefQuelle": "src/modules/material/repository.js:2196"
      },
@@ -51701,7 +51701,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/material/repository.js:1555"
      },
      {
@@ -51736,8 +51736,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
       "clefQuelle": "src/modules/material/repository.js:1555"
      },
@@ -52237,7 +52237,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/material/repository.js:633"
      },
      {
@@ -52259,8 +52259,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
       "clefQuelle": "src/modules/material/repository.js:633"
      },
@@ -52617,7 +52617,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:notation",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/notation/repository.js:405"
      },
      {
@@ -52639,8 +52639,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:notation",
       "clefQuelle": "src/modules/notation/repository.js:405"
      },
@@ -52739,9 +52739,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:1520)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:1607)",
    "tor": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
-   "torOrt": "src/modules/notifications/repository.js:1520",
+   "torOrt": "src/modules/notifications/repository.js:1607",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -52813,9 +52813,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:1520)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:1607)",
    "tor": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
-   "torOrt": "src/modules/notifications/repository.js:1520",
+   "torOrt": "src/modules/notifications/repository.js:1607",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -52877,7 +52877,7 @@
      "porte": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1679",
+     "zeile": "src/modules/notifications/repository.js:1787",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -52986,9 +52986,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:1520)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:1607)",
    "tor": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
-   "torOrt": "src/modules/notifications/repository.js:1520",
+   "torOrt": "src/modules/notifications/repository.js:1607",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -53025,7 +53025,7 @@
      "porte": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1679",
+     "zeile": "src/modules/notifications/repository.js:1787",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Lesemarkierung zum Zurücknehmen",
@@ -53072,9 +53072,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:1520)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:1607)",
    "tor": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
-   "torOrt": "src/modules/notifications/repository.js:1520",
+   "torOrt": "src/modules/notifications/repository.js:1607",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -53093,8 +53093,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:notifstatus",
-      "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/notifications/repository.js:1313"
+      "quelle": "src/supabase.js:348",
+      "clefQuelle": "src/modules/notifications/repository.js:1346"
      },
      {
       "was": "état final",
@@ -53130,10 +53130,10 @@
      "motif": "Diese Lesemarkierung wurde bereits zurückgenommen",
      "quelle": "src/modules/notifications/repository.js:520",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:notifstatus",
-      "clefQuelle": "src/modules/notifications/repository.js:1313"
+      "clefQuelle": "src/modules/notifications/repository.js:1346"
      },
      "endzustand": "le lot est rendu une seule fois (ids à g: null) avec une seule ligne de retour ; la seconde demande, jouée sur le journal frais, reconnaît le lot et refuse ; rien de ce qui a été posé entre-temps sur d'autres cloches n'est perdu (l'écriture reste dans la file sSeriell du statut)"
     }
@@ -53169,9 +53169,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehen (src/modules/notifications/repository.js:1539)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehen (src/modules/notifications/repository.js:1626)",
    "tor": "notificationsRepository.zurueckziehen",
-   "torOrt": "src/modules/notifications/repository.js:1539",
+   "torOrt": "src/modules/notifications/repository.js:1626",
    "eingabe": {
     "id": "schicht-zuweisung:m03:23.11-29.11.26:2:3"
    },
@@ -53216,7 +53216,7 @@
      "porte": "notificationsRepository.zurueckziehen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1679",
+     "zeile": "src/modules/notifications/repository.js:1787",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -53324,9 +53324,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehen (src/modules/notifications/repository.js:1539)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehen (src/modules/notifications/repository.js:1626)",
    "tor": "notificationsRepository.zurueckziehen",
-   "torOrt": "src/modules/notifications/repository.js:1539",
+   "torOrt": "src/modules/notifications/repository.js:1626",
    "eingabe": {
     "id": "schicht-zuweisung:m03:23.11-29.11.26:2:3",
     "basis": {
@@ -53353,7 +53353,7 @@
      "porte": "notificationsRepository.zurueckziehen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1679",
+     "zeile": "src/modules/notifications/repository.js:1787",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -53396,9 +53396,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehen (src/modules/notifications/repository.js:1539)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehen (src/modules/notifications/repository.js:1626)",
    "tor": "notificationsRepository.zurueckziehen",
-   "torOrt": "src/modules/notifications/repository.js:1539",
+   "torOrt": "src/modules/notifications/repository.js:1626",
    "eingabe": {
     "id": "schicht-zuweisung:m04:23.11-29.11.26:3:3",
     "_zweitesOnglet": {
@@ -53408,12 +53408,12 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Kollision: state:notifv2",
-    "quelle": "src/supabase.js:314",
+    "quelle": "src/supabase.js:348",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:notifv2",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/notifications/repository.js:790"
      },
      {
@@ -53435,10 +53435,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Kollision: state:notifv2",
-     "quelle": "src/supabase.js:314",
+     "quelle": "src/supabase.js:348",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:notifv2",
       "clefQuelle": "src/modules/notifications/repository.js:790"
      },
@@ -53470,9 +53470,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehenAlle (src/modules/notifications/repository.js:1557)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehenAlle (src/modules/notifications/repository.js:1645)",
    "tor": "notificationsRepository.zurueckziehenAlle",
-   "torOrt": "src/modules/notifications/repository.js:1557",
+   "torOrt": "src/modules/notifications/repository.js:1645",
    "eingabe": {
     "ids": [
      "schicht-zuweisung:m03:23.11-29.11.26:2:3",
@@ -53517,7 +53517,7 @@
      "porte": "notificationsRepository.zurueckziehenAlle",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1679",
+     "zeile": "src/modules/notifications/repository.js:1787",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -53525,7 +53525,7 @@
      "porte": "notificationsRepository.zurueckziehenAlle",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1566",
+     "zeile": "src/modules/notifications/repository.js:1655",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -53624,9 +53624,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehenAlle (src/modules/notifications/repository.js:1557)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehenAlle (src/modules/notifications/repository.js:1645)",
    "tor": "notificationsRepository.zurueckziehenAlle",
-   "torOrt": "src/modules/notifications/repository.js:1557",
+   "torOrt": "src/modules/notifications/repository.js:1645",
    "eingabe": {
     "ids": [
      "schicht-zuweisung:m03:23.11-29.11.26:2:3",
@@ -53657,7 +53657,7 @@
      "porte": "notificationsRepository.zurueckziehenAlle",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1679",
+     "zeile": "src/modules/notifications/repository.js:1787",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -53700,9 +53700,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehenAlle (src/modules/notifications/repository.js:1557)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehenAlle (src/modules/notifications/repository.js:1645)",
    "tor": "notificationsRepository.zurueckziehenAlle",
-   "torOrt": "src/modules/notifications/repository.js:1557",
+   "torOrt": "src/modules/notifications/repository.js:1645",
    "eingabe": {
     "ids": [
      "schicht-zuweisung:m01:23.11-29.11.26:0:3"
@@ -53714,12 +53714,12 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Kollision: state:notifv2",
-    "quelle": "src/supabase.js:314",
+    "quelle": "src/supabase.js:348",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:notifv2",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/notifications/repository.js:975"
      },
      {
@@ -53741,10 +53741,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Kollision: state:notifv2",
-     "quelle": "src/supabase.js:314",
+     "quelle": "src/supabase.js:348",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:notifv2",
       "clefQuelle": "src/modules/notifications/repository.js:975"
      },
@@ -54143,7 +54143,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:statistik_entscheidungen",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/statistik/entscheidungen.js:236"
      },
      {
@@ -54178,8 +54178,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:statistik_entscheidungen",
       "clefQuelle": "src/modules/statistik/entscheidungen.js:236"
      },
@@ -54573,7 +54573,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:statistik",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/statistik/repository.js:693"
      },
      {
@@ -54608,8 +54608,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:statistik",
       "clefQuelle": "src/modules/statistik/repository.js:693"
      },
@@ -54985,7 +54985,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:statistik_wirtschaftregeln",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/statistik/entscheidungen.js:410"
      },
      {
@@ -55022,8 +55022,8 @@
      "motif": "Die Regeln stehen bereits auf dem Haus-Standard.",
      "quelle": "src/modules/statistik/entscheidungen.js:409",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:statistik_wirtschaftregeln",
       "clefQuelle": "src/modules/statistik/entscheidungen.js:410"
      },
@@ -55496,7 +55496,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/verwaltung/repository.js:920"
      },
      {
@@ -55531,8 +55531,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
       "clefQuelle": "src/modules/verwaltung/repository.js:920"
      },
@@ -55931,7 +55931,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/verwaltung/repository.js:698"
      },
      {
@@ -55966,8 +55966,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
       "clefQuelle": "src/modules/verwaltung/repository.js:698"
      },
@@ -56477,7 +56477,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/verwaltung/repository.js:3134"
      },
      {
@@ -56512,8 +56512,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
       "clefQuelle": "src/modules/verwaltung/repository.js:3134"
      },
@@ -56887,7 +56887,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/verwaltung/repository.js:3336"
      },
      {
@@ -56922,8 +56922,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
       "clefQuelle": "src/modules/verwaltung/repository.js:3336"
      },
@@ -57300,7 +57300,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/verwaltung/repository.js:3281"
      },
      {
@@ -57337,8 +57337,8 @@
      "motif": "Nicht geliefert — nichts zurückzunehmen",
      "quelle": "src/modules/verwaltung/repository.js:3269",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
       "clefQuelle": "src/modules/verwaltung/repository.js:3281"
      },
@@ -58214,7 +58214,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:sonstige_antraege",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/antraege/repository.js:1299"
      },
      {
@@ -58251,8 +58251,8 @@
      "motif": "Dieser Antrag liegt nicht im Papierkorb",
      "quelle": "src/modules/antraege/repository.js:1259",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:sonstige_antraege",
       "clefQuelle": "src/modules/antraege/repository.js:1299"
      },
@@ -58824,7 +58824,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/kraftstoff/repository.js:1604"
      },
      {
@@ -58861,8 +58861,8 @@
      "motif": "Nur eine abgelehnte Anfrage wird wieder geöffnet (Status {status})",
      "quelle": "src/modules/kraftstoff/repository.js:1593",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fuelreq",
       "clefQuelle": "src/modules/kraftstoff/repository.js:1604"
      },
@@ -59177,7 +59177,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:rechnungzuordnung",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/ln/rechnungRepository.js:289"
      },
      {
@@ -59212,8 +59212,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:rechnungzuordnung",
       "clefQuelle": "src/modules/ln/rechnungRepository.js:289"
      },
@@ -59535,7 +59535,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:buero",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/lohn/buero.js:363"
      },
      {
@@ -59572,8 +59572,8 @@
      "motif": "Dieser Eintrag ist nicht im Papierkorb",
      "quelle": "src/modules/lohn/buero.js:359",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:buero",
       "clefQuelle": "src/modules/lohn/buero.js:363"
      },
@@ -60130,7 +60130,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:statistik",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/statistik/repository.js:740"
      },
      {
@@ -60167,8 +60167,8 @@
      "motif": "Diese Position liegt nicht im Papierkorb.",
      "quelle": "src/modules/statistik/repository.js:729",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:statistik",
       "clefQuelle": "src/modules/statistik/repository.js:740"
      },
@@ -60727,7 +60727,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/verwaltung/repository.js:763"
      },
      {
@@ -60762,8 +60762,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
       "clefQuelle": "src/modules/verwaltung/repository.js:763"
      },
@@ -61158,7 +61158,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/verwaltung/repository.js:730"
      },
      {
@@ -61193,8 +61193,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
       "clefQuelle": "src/modules/verwaltung/repository.js:730"
      },
@@ -61597,7 +61597,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/verwaltung/repository.js:1060"
      },
      {
@@ -61632,8 +61632,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
       "clefQuelle": "src/modules/verwaltung/repository.js:1060"
      },
@@ -62010,7 +62010,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/verwaltung/repository.js:3161"
      },
      {
@@ -62047,8 +62047,8 @@
      "motif": "PSA-Artikel nicht im Papierkorb",
      "quelle": "src/modules/verwaltung/repository.js:3155",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
       "clefQuelle": "src/modules/verwaltung/repository.js:3161"
      },
@@ -62425,7 +62425,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/verwaltung/repository.js:3382"
      },
      {
@@ -62462,8 +62462,8 @@
      "motif": "Bestellung nicht im Papierkorb",
      "quelle": "src/modules/verwaltung/repository.js:3367",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
       "clefQuelle": "src/modules/verwaltung/repository.js:3382"
      },
@@ -62825,9 +62825,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js:1188)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js:1190)",
    "tor": "chatRepository.nachrichtBearbeiten",
-   "torOrt": "src/modules/chat/repository.js:1188",
+   "torOrt": "src/modules/chat/repository.js:1190",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-01",
@@ -62912,9 +62912,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.senden (src/modules/chat/repository.js:942)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.senden (src/modules/chat/repository.js:944)",
    "tor": "chatRepository.senden",
-   "torOrt": "src/modules/chat/repository.js:942",
+   "torOrt": "src/modules/chat/repository.js:944",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "msg": {

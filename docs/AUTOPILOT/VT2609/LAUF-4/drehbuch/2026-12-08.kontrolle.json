@@ -347,7 +347,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:lehren",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/lib/erfahrung/repository.js:199"
      },
      {
@@ -384,8 +384,8 @@
      "motif": "Diese Lehre ist schon geschlossen.",
      "quelle": "src/lib/erfahrung/lehren.js:101",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:lehren",
       "clefQuelle": "src/lib/erfahrung/repository.js:199"
      },
@@ -782,7 +782,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:lehren",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/lib/erfahrung/repository.js:167"
      },
      {
@@ -817,8 +817,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:lehren",
       "clefQuelle": "src/lib/erfahrung/repository.js:167"
      },
@@ -1092,12 +1092,12 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Kollision: state:aufgabenerinnerung",
-    "quelle": "src/supabase.js:314",
+    "quelle": "src/supabase.js:348",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:aufgabenerinnerung",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/modules/todo/repository.js:166"
      },
      {
@@ -1119,10 +1119,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Kollision: state:aufgabenerinnerung",
-     "quelle": "src/supabase.js:314",
+     "quelle": "src/supabase.js:348",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:aufgabenerinnerung",
       "clefQuelle": "src/modules/todo/repository.js:166"
      },
@@ -4364,7 +4364,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:lehren",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "clefQuelle": "src/lib/erfahrung/repository.js:229"
      },
      {
@@ -4401,8 +4401,8 @@
      "motif": "Diese Lehre ist nicht geschlossen — es gibt nichts wieder zu öffnen.",
      "quelle": "src/lib/erfahrung/lehren.js:102",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:lehren",
       "clefQuelle": "src/lib/erfahrung/repository.js:229"
      },
@@ -4756,12 +4756,12 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Kollision: {key}",
-    "quelle": "src/supabase.js:314",
+    "quelle": "src/supabase.js:348",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:348",
       "lacune": "la porte écrit 2 magasins (state:aufgabenerinnerung, state:aufgabenerinnerung-zurueck) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
@@ -4783,10 +4783,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Kollision: {key}",
-     "quelle": "src/supabase.js:314",
+     "quelle": "src/supabase.js:348",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:348",
+      "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "la porte écrit 2 magasins (state:aufgabenerinnerung, state:aufgabenerinnerung-zurueck) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
