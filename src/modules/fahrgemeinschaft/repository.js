@@ -1376,7 +1376,7 @@ const _fahrgemeinschaften = {
         vorher: fg.status, nachher: b.wirkung === "aufloesen" ? "Beendet" : "Problem" });
       // Une FG dissoute n'appelle personne : ses membres ont déjà « Baustelle
       // storniert ». Celle qui SURVIT en partie, si — quelqu'un doit la reprendre.
-      if (b.wirkung === "pruefen") {
+      if (b.wirkung === "pruefen") { await stornoBesatzungMelden(b); // 27.10.2026 · audit FG n°3
         await fgProblemRepository.melden({ fgId: fg.id, typ: "sonstiges", text: grund },
           akteur || "System", { still: true }).catch(() => {});
         for (const drole of FG_STORNO_EMPFAENGER)
@@ -1710,4 +1710,34 @@ async function statusTeilnehmerMelden(fg, neu, grund) {
     await meldeTeilnehmer(neu, "fahrgemeinschaft_geaendert", "Fahrgemeinschaft beendet", clean(grund));
   else if (neu.status === "Bestätigt")
     await meldeTeilnehmer(neu, "fahrgemeinschaft_geaendert", "Fahrgemeinschaft wieder aktiv", clean(grund));
+}
+
+/** n°3 — LA CASCADE D'ANNULATION PRÉVIENT CEUX QUI RESTENT. Celui dont la
+ *  Schicht tombe a déjà « Baustelle storniert » : rien de plus pour lui
+ *  (S-077). Mais ceux qui restent n'apprenaient rien — et la ronde
+ *  d'actualité, qui prévient les passagers d'un conducteur tombé, ne lit
+ *  que les « Bestätigt » : après la cascade, elle ne passait plus jamais.
+ *  Conducteur parti → chaque passager restant ; sinon → le conducteur.
+ *  Un id par destinataire et par FG (`fg-ausfall:…`, celui de la ronde §14). */
+async function stornoBesatzungMelden(b) {
+  const fg = b && b.fg;
+  if (!fg) return;
+  const fahrer = fg.fahrer || null;
+  const fahrerWeg = !!fahrer && (b.weg || []).some((p) => p === fahrer || gleichePerson(p, fahrer));
+  if (fahrerWeg) {
+    for (const m of fg.mitfahrer || [])
+      if (m && m.maId && (b.bleiben || []).some((p) => p === m || gleichePerson(p, m)))
+        await melde({ id: `fg-ausfall:${fg.id}:${m.maId}`, an: "ma:" + m.maId,
+          typ: "fahrgemeinschaft_fahrer_ausgefallen", prioritaet: "wichtig",
+          titel: "Deine Fahrgemeinschaft hat ein Problem",
+          text: `${fg.baustelle} am ${fg.datum}: die Schicht des Fahrers ist storniert — die Einsatzleitung organisiert neu.`,
+          ziel: { view: "plan" } });
+    return;
+  }
+  if (fahrer && fahrer.maId)
+    await melde({ id: `fg-ausfall:${fg.id}:${fahrer.maId}`, an: "ma:" + fahrer.maId,
+      typ: "fahrgemeinschaft_geaendert", prioritaet: "wichtig",
+      titel: "Fahrgemeinschaft: Mitfahrer fällt weg",
+      text: `${fg.baustelle} am ${fg.datum}: ${(b.weg || []).map((p) => p.name).join(", ")} fährt nicht mit — Schicht storniert.`,
+      ziel: { view: "plan" } });
 }
