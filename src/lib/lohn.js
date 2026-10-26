@@ -1,5 +1,5 @@
 import { clean, gleicherName, parseHM, rund2 } from "./format.js";
-import { revDate, isoDay, minutenSeitBasis } from "./dates.js";
+import { revDate, isoDay, minutenSeitBasis, berlinTag } from "./dates.js";
 import { ROLLEN_DEF } from "./roles.js";
 import { mitStandardStammdaten, ausgeschiedenerStamm } from "./stammdaten.js";
 import { funktionsCode, normFunktion, funktionsZusatz, zeitKategorie, setEigeneFunktionen, setKombinationen } from "./funktionen.js";
@@ -132,13 +132,13 @@ export function statusWirkung(st){const k=statusSchluessel(st);
 //  comme toute absence payée : « Bezahlte Abwesenheiten … nackter Grundlohn,
 //  ohne Zuschläge »). C'est la case qui ouvre, jamais le code qui suppose.
 // ============================================================
-export let AUSFALL_BEZAHLT_ZUSCHLAEGE=false;
-export function setAusfallBezahltZuschlaege(on){AUSFALL_BEZAHLT_ZUSCHLAEGE=!!on;}
+export let AUSFALL_BEZAHLT_ZUSCHLAEGE=false; export const AUSFALL_OHNE_ZUSCHLAEGE_AB="2026-10-01";   // D1, 26.10.2026 — décision de Wilfrid : « jamais de Zuschläge » sur un Ausfall bezahlt. Dernier mois payé : septembre 2026 ; la case ne vaut plus que pour les Schichten AVANT ce jour.
+export function setAusfallBezahltZuschlaege(on){AUSFALL_BEZAHLT_ZUSCHLAEGE=!!on;} export function ausfallZuschlagAltRecht(date){const d=regelStichtag(date);const t=d?isoDay(d):"";return !!t&&t<AUSFALL_OHNE_ZUSCHLAEGE_AB;}
 /** LA question, posée une seule fois : cette Wirkung donne-t-elle droit aux
- *  majorations ? `zuschl` vrai = Schicht normale. `lohn` vrai sans `zuschl` =
- *  Ausfall bezahlt — et c'est l'option qui tranche. `lohn` faux (Storniert,
- *  Ausfall unbezahlt, décision ouverte, non durchgeführt) = jamais. */
-export const zuschlagPflicht=(w)=>!!(w&&(w.zuschl||(w.lohn&&AUSFALL_BEZAHLT_ZUSCHLAEGE)));
+ *  majorations À CE JOUR-LÀ ? `zuschl` vrai = Schicht normale. `lohn` vrai sans
+ *  `zuschl` = Ausfall bezahlt — la case ne tranche que AVANT le Stichtag D1 ; un jour absent
+ *  ou illisible = nouveau régime (pas d'argent deviné). `lohn` faux = jamais. */
+export const zuschlagPflicht=(w,date)=>!!(w&&(w.zuschl||(w.lohn&&AUSFALL_BEZAHLT_ZUSCHLAEGE&&ausfallZuschlagAltRecht(date))));
 export const prozentSatz=(x)=>{const n=Number(x);if(!Number.isFinite(n))return 0;return Math.trunc(Number((n*10).toPrecision(12)))/10;};   // ORDRE DE WILFRID, 22.10 (§0 bis 23 h 20) : « le calcul des prozent doit etre a 1 chiffre apres la virgule — 6,59 = 6,5 ». TRONQUE, jamais arrondi. `toPrecision(12)` D ABORD : sans lui 29/100*100 vaut 28.999999999999996 et la troncature naive rendrait 28,9 % (mesure : 65 cas sur ~80 000). Vers ZERO. Lecteurs et preuves : fix/ORDRE-PAIE-3-PROZENT-EINE-STELLE.md
 // ---------- Zuschläge (V11): frei programmierbare Regeln — Beginn/Ende/Prozent/Tage in den Einstellungen ----------
 export const ZUSCHLAG_DEF={regeln:[
@@ -759,8 +759,8 @@ export function istEinsatz(e,istRec){
     const n=netMinutes(istRec.von,istRec.bis);
     if(n>0)return{e:{...e,von:istRec.von,bis:istRec.bis,net:n},ist:true};}
   return{e,ist:false};}
-export function lohnVoll(sd,e,date,istRec){
-  const w=e.wirk||statusWirkung(e.status);
+export const KONSTAT_PFLICHT_AB="2026-10-01"; export const KONSTAT_OFFEN={zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:true,label:"Durchführung nicht konstatiert · Entscheidung offen"}; export function konstatOffen(e,istRec,date){const w=e&&(e.wirk||statusWirkung(e.status));if(!e||e.konstatOffen!==true||!w||!w.zuschl)return false;const d=regelStichtag(date);const t=d?isoDay(d):"";if(!t||t<KONSTAT_PFLICHT_AB||t>=berlinTag(new Date()))return false;return !istEinsatz(e,istRec).ist;}   // D2, 26.10.2026 — décision de Wilfrid : une Schicht PASSÉE (à partir du 01.10, dernier mois payé septembre), confirmée, sans constat de Durchführung NI pointage, n'est pas payée tant que ce n'est pas tranché ; un pointage suffit. Seules les Schichten marquées `konstatOffen` par `weekEinsaetze` (état de Durchführung chargé) sont jugées.
+export function lohnVoll(sd,e,date,istRec){ const w=konstatOffen(e,istRec,date)?KONSTAT_OFFEN:(e.wirk||statusWirkung(e.status));
   // S15 : la paie regarde EN ARRIÈRE — elle lit `lohnStamm`, qui connaît
   // aussi celui qui vient de partir. Un mois travaillé se paie même quand
   // la fiche n'est plus là ; c'est la seule différence avec `maByName`.
@@ -780,7 +780,7 @@ export function lohnVoll(sd,e,date,istRec){
   // n°233 : `w.zuschl` seul répondait NON à tout Ausfall bezahlt, quelle que
   // soit la case des Konditionen. La question passe par `zuschlagPflicht`, qui
   // est la MÊME pour la paie, le Nachweis, le DATEV et le bandeau du plan.
-  const zu=(zuschlagPflicht(w)&&zuschlaegeErlaubt(m))?zuschlaegeFuer(sd,eff,date,rate):{list:[],sum:0};
+  const zu=(zuschlagPflicht(w,date)&&zuschlaegeErlaubt(m))?zuschlaegeFuer(sd,eff,date,rate):{list:[],sum:0};
   // n°195 : `net` seul ne suffisait pas aux ecrans de paie. Ils affichent une
   // PLAGE a cote du montant ; en ne rendant que les minutes, `lohnVoll` les
   // obligeait a reprendre `e.uhrzeit` — le PLAN — a cote d un euro calcule sur

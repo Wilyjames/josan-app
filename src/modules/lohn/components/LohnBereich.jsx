@@ -31,7 +31,7 @@ import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S, heuteIso, berlinDatum
 // seule source qui puisse encore le dire, la fiche ayant disparu.
 import { austrittsDatum } from "../../../lib/stammdaten.js";
 import { allEinsaetze, blockDays, FUNKTIONEN } from "../../../lib/woche.js";
-import { setPausenregel, maByName, einsatzAnzeigeTotal, ZUSCHLAG_DEF, lohnartFuerRegel, mitFestenLohnarten, lohnartKollisionen, satzHerkunft, gueltigAbVon, regelGiltAm, vmaRegelAm } from "../../../lib/lohn.js";
+import { setPausenregel, maByName, einsatzAnzeigeTotal, ZUSCHLAG_DEF, lohnartFuerRegel, mitFestenLohnarten, lohnartKollisionen, satzHerkunft, gueltigAbVon, regelGiltAm, vmaRegelAm, AUSFALL_OHNE_ZUSCHLAEGE_AB } from "../../../lib/lohn.js";
 // 05.09.2026 · DÉCISION 3 — la date d'effet d'une règle de Zuschlag se saisit
 // dans le champ de date de la maison, ici comme dans l'éditeur Stammdaten.
 import DatumFeld from "../../../components/DatumFeld.jsx";
@@ -543,10 +543,10 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     const v = vorMonat(mk);
     return imFenster(v) ? v : null;
   }, [mk, imFenster]);
-  const vormonatBrutto = useMemo(() => (vormonat
+  const vormonatRes = useMemo(() => (vormonat   // E, 26.10.2026 : le mois précédent se calcule UNE fois — le Brutto de la comparaison et la mémoire du Prüfassistent lisent le même objet
     ? berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: vormonat, statusMap,
-      kategorienJeMa: kategorienJeMaFuer(vormonat), befund }).summe.brutto
-    : null), [vormonat, einsaetze, sd, konfig, ist, statusMap, kategorienJeMaFuer, befund]);
+      kategorienJeMa: kategorienJeMaFuer(vormonat), befund })
+    : null), [vormonat, einsaetze, sd, konfig, ist, statusMap, kategorienJeMaFuer, befund]); const vormonatBrutto = vormonatRes ? vormonatRes.summe.brutto : null;
   // 07.10.2026 · SMART v2 §7.5.6 — LA MÉMOIRE DU PRÜFASSISTENT : les deux mois
   // d'avant, calculés par la MÊME fonction que le mois courant. Sans mois
   // précédent (premier mois de la liste), la liste est vide et la mémoire
@@ -555,10 +555,10 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     const eins = vorMonat(mk);
     return [eins, vorMonat(eins)].filter(imFenster).map((m) => ({
       monat: m,
-      res: berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: m, statusMap,
+      res: m === vormonat && vormonatRes ? vormonatRes : berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: m, statusMap,
         kategorienJeMa: kategorienJeMaFuer(m), befund }),
     }));
-  }, [mk, imFenster, einsaetze, sd, konfig, ist, statusMap, kategorienJeMaFuer, befund]);
+  }, [mk, imFenster, einsaetze, sd, konfig, ist, statusMap, kategorienJeMaFuer, befund, vormonat, vormonatRes]);
 
   // Cahier §12 (Bloc 4.5) : un document bloquant gèle AUSSI la libération du
   // salaire — la ligne du MA le dit en rouge, avec le nom du document.
@@ -1100,7 +1100,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
             <div className="hint">🔒 {tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.")}</div>}
           <div className="hint">
             {tt("Grundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln (Reiter Konditionen). Storniert & Ausfall (unbezahlt/offen) zählen nicht · Ausfall (bezahlt) = Grundlohn")}
-            {" "}{konfig.ausfallBezahltZuschlaege ? tt("inkl. Zuschläge.") : tt("ohne Zuschläge.")}
+            {" "}{konfig.ausfallBezahltZuschlaege && mk && mk + "-01" < AUSFALL_OHNE_ZUSCHLAEGE_AB ? tt("inkl. Zuschläge.") : tt("ohne Zuschläge.")}{/* D1 : la case ne parle plus que pour un mois payé (avant le 01.10.2026) */}
             {konfig.nurBestaetigt ? " " + tt("Es zählen nur bestätigte Stunden (grün).") : ""}
             {/* n°224 : le Brutto porte aussi les absences payées — l'écran le dit. */}
             {" "}{tt("Bezahlte Abwesenheiten (Urlaub, Krank, UP, Feiertag) zählen im Brutto — nackter Grundlohn, ohne Zuschläge.")}
@@ -2244,9 +2244,9 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
           <span className="sec-t">{tt("AUTOMATISCHER LOHN — REGELN")}</span></div>
         <div className="sec-b">
           <div className="st-form">
-            <label className="chk"><input type="checkbox" data-anker="lohn.konfig.ausfallBezahltZuschlaege" checked={!!konfig.ausfallBezahltZuschlaege}
-              onChange={(e) => setKonfig({ ausfallBezahltZuschlaege: e.target.checked })} />
-              {tt("Ausfall (bezahlt): Zuschläge einrechnen")}</label>
+            {/* D1, 26.10.2026 — décision de Wilfrid : « jamais de Zuschläge » sur un Ausfall bezahlt. La case
+                « Ausfall (bezahlt): Zuschläge einrechnen » est RETIRÉE : à partir du 01.10.2026 le moteur ne l'écoute
+                plus (lib/lohn.js#ausfallZuschlagAltRecht) ; la valeur rangée ne vaut que pour les mois déjà payés. */}
             <label className="chk"><input type="checkbox" data-anker="lohn.konfig.nurBestaetigt" checked={!!konfig.nurBestaetigt}
               onChange={(e) => setKonfig({ nurBestaetigt: e.target.checked })} />
               {tt("Nur bestätigte Stunden zählen (grün)")}</label>
