@@ -10,7 +10,7 @@
 //      fahrzeugId, fahrerId, fahrerName, plaetze,      — places PASSAGERS
 //      mitfahrer: [{ maId, name }] }
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean, gleicherName } from "../../lib/format.js";
 
 const norm = (s) => clean(s).toLowerCase();
 
@@ -1521,5 +1521,27 @@ export function fgFehler(fg) {
   if (!Array.isArray(fg.mitfahrer) || !fg.mitfahrer.length) return "Mindestens ein Mitfahrer";
   if (fg.plaetze != null && (+fg.plaetze || 0) < fg.mitfahrer.length)
     return "Mehr Mitfahrer als Plätze — Kapazität prüfen (Regel 8)";
+  return fgPersonenFehler(fg); // 27.10.2026 · audit FG n°6 : personne deux fois dans la voiture
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 · audit FG n°6 — PERSONNE N'EST DEUX FOIS DANS LA VOITURE.
+//  `fgFehler` acceptait un conducteur aussi inscrit parmi les passagers (une
+//  place mangée, deux cloches pour un homme) et un même passager deux fois.
+//  L'identité se juge par l'id quand les deux en portent un — deux homonymes
+//  ne sont pas un doublon —, sinon par le nom (n°321, `gleicherName`).
+// ------------------------------------------------------------
+export function gleichePerson(a, b) {
+  if (!a || !b) return false;
+  if (a.maId && b.maId) return a.maId === b.maId;
+  return !!clean(a.name) && !!clean(b.name) && gleicherName(a.name, b.name);
+}
+
+function fgPersonenFehler(fg) {
+  const mf = (fg && fg.mitfahrer) || [];
+  if (mf.some((m) => gleichePerson(m, fg.fahrer)))
+    return "Der Fahrer sitzt nicht zugleich als Mitfahrer im Auto";
+  if (mf.some((m, i) => mf.some((n, j) => j < i && gleichePerson(m, n))))
+    return "Mitfahrer doppelt eingetragen";
   return null;
 }
