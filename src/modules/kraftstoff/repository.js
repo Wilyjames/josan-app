@@ -203,12 +203,12 @@ const schuldVon = (bewegungen, maId) => {
   return s < 0 ? rund2(-s) : 0;
 };
 
-/** Notification best-effort (miroir des benachrichtige_* serveur) — un échec
- *  de cloche ne doit jamais faire échouer l'action métier. */
+/** Notification best-effort (miroir des benachrichtige_* serveur) — un échec de cloche ne doit jamais faire échouer l'action métier. */
+async function meldeAlle(liste) { try { await notificationsRepository.sendeAlle(liste); } catch (e) { console.warn("[kraftstoff] notification", e); } }   // 26.10 : le lot, une seule écriture — même contrat best-effort
 async function melde(n) {
   try { await notificationsRepository.sende(n); }
   catch (e) { console.warn("[kraftstoff] notification", e); }
-} async function meldeAlle(liste) { try { await notificationsRepository.sendeAlle(liste); } catch (e) { console.warn("[kraftstoff] notification", e); } }   // 26.10 : le lot, une seule écriture — même contrat best-effort
+}
 
 // ------------------------------------------------------------
 //  04.09.2026 — L'OUTILLAGE COMMUN DES TROIS PORTES DE RETOUR.
@@ -384,11 +384,11 @@ async function monatsTor(monat, ausweg) {
 // ============================================================
 export const KRAFTSTOFF_FREIGABE_UEBERWACHUNG = ["chefin", "teamleiter", "statistiker"];
 
-async function meldeUeberwachung(a, betrag, vorab = []) {   // 26.10 : UN lot — `vorab` (l'avis au Mitarbeiter) puis les trois surveillants, une écriture au lieu de quatre
+function ueberwachungAvise(a, betrag) {   // 26.10 : les trois avis CONSTRUITS ici ; la porte les envoie en UN lot avec l'avis au Mitarbeiter (une écriture au lieu de quatre)
   const text = `${a.name || a.maId} — Vorschlag ${a.betragVorschlag != null ? euro(a.betragVorschlag) : "—"} → freigegeben ${euro(betrag)}.`;
-  await meldeAlle([...vorab, ...KRAFTSTOFF_FREIGABE_UEBERWACHUNG.map((drole) =>
+  return KRAFTSTOFF_FREIGABE_UEBERWACHUNG.map((drole) =>
     ({ an: "dispo:" + drole, typ: "kraftstoff_freigabe", prioritaet: "info",
-      titel: `Kraftstoff-Freigabe: ${euro(betrag)}`, text, ziel: { view: "fuel" } }))]);
+      titel: `Kraftstoff-Freigabe: ${euro(betrag)}`, text, ziel: { view: "fuel" } }));
 }
 
 // ============================================================
@@ -1297,7 +1297,7 @@ const kv = {
         + (aufrechnung > 0 ? ` Aufrechnung offener Differenzen: ${euro(aufrechnung)}.` : "")
         + " Bitte Tankbeleg einreichen.",
       ziel: { tab: "antr" } });
-    await meldeUeberwachung(a, betrag, [anMa]);
+    await meldeAlle([anMa, ...ueberwachungAvise(a, betrag)]);
     // JOSAN-P1-021 — l'ACCEPTATION non plus n'entrait pas au Verlauf. C'est
     // pourtant elle qui libère l'argent : montant accordé, versement,
     // compensation d'un solde négatif. Le §1 la nomme parmi « les validations,

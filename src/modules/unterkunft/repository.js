@@ -932,12 +932,12 @@ export const UNTERKUNFT_REGELN_KEY = "state:unterkunft_regeln";
 export const UNTERKUNFT_ENTSCHEIDUNG_KEY = "state:unterkunft_entscheidungen";
 export const UNTERKUNFT_ENTSCHEIDUNG_REGELN_KEY = "state:unterkunft_entscheidung_regeln";
 
-/** Notification best-effort (miroir des benachrichtige_* serveur) — un échec
- *  de cloche ne doit jamais faire échouer l'action métier. */
+/** Notification best-effort (miroir des benachrichtige_* serveur) — un échec de cloche ne doit jamais faire échouer l'action métier. */
+async function meldeAlle(liste) { try { await notificationsRepository.sendeAlle(liste); } catch (e) { console.warn("[unterkunft] notification", e); } }   // 26.10 : le lot, une seule écriture — même contrat best-effort
 async function melde(n) {
   try { await notificationsRepository.sende(n); }
   catch (e) { console.warn("[unterkunft] notification", e); }
-} async function meldeAlle(liste) { try { await notificationsRepository.sendeAlle(liste); } catch (e) { console.warn("[unterkunft] notification", e); } }   // 26.10 : le lot, une seule écriture — même contrat best-effort
+}
 
 /** ============================================================
  *  21.08 · DÉFAUT n°315 — L'ALERTE RESTAIT APRÈS LE PROBLÈME.
