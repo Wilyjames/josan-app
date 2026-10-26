@@ -6,7 +6,7 @@ import { faul } from "./components/FaulerBildschirm.jsx";
 import { LOGO_GOLD } from "./lib/logo.js";
 // S85 — le bandeau « Kein Netz » de la COQUILLE (avant que `App` existe).
 import NetzBand from "./components/NetzBand.jsx";
-import { tt } from "./i18n.js";
+import { tt } from "./i18n.js"; import { cacheIdentitaet } from "./data/queryClient.js"; import { sitzungsLeser, sitzungWartefrist } from "./lib/sitzung-erstlesung.js";   // 26.10.2026 W2 A04 — le cache suit l'identité
 
 // ============================================================
 //  16.10.2026 · URGENCE (Wilfrid) — LE LIEN D'INVITATION CONNECTE, ET L'ECRAN
@@ -254,7 +254,7 @@ const CSS = `
 `;
 
 export default function AuthGate() {
-  const [session, setSession] = useState(undefined);
+  const [session, setSession] = useState(undefined); const [sitzungStill, setSitzungStill] = useState(false); const sitzungNeu = useRef(null);   // W2 O02
   const [profile, setProfile] = useState(undefined);   // le profil LU, quand il y en a un
   // ============================================================
   //  n°165 — TROIS FAITS, TROIS ÉTATS. Le module du n°57 les distingue déjà
@@ -363,11 +363,11 @@ export default function AuthGate() {
     // l'erreur sans redire « je ne sais pas encore » faisait tomber l'écran
     // sur sa dernière branche — l'accusation. Un profil DÉJÀ lu, lui, reste :
     // on ne démonte pas l'app toutes les heures.
-    supabase.auth.getSession().then(({ data }) => {
+    const leser = sitzungsLeser({ still: setSitzungStill, frist: () => sitzungWartefrist({ online: netzDa() }), lesen: () => supabase.auth.getSession().then(({ data }) => {
       setZustand(zustandBeiNeuerSitzung); setSession(data.session);
       kontoMelden(kontoVonSitzung(data.session));        // 14.10 — l'appareil partagé
-      if (data.session) sitzungWarDa.current = true;     // n°338
-    });
+      if (data.session) sitzungWarDa.current = true; cacheIdentitaet(data.session && data.session.user && data.session.user.id);     // n°338 · W2 A04
+    }) }); sitzungNeu.current = leser.lauf; leser.lauf();   // W2 O02 — échéance + « Erneut versuchen »
     const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
       setZustand(zustandBeiNeuerSitzung);
       setSession(s);
@@ -376,7 +376,7 @@ export default function AuthGate() {
       // rendu (React 18 diffère), donc rien n'a encore pu lire la mémoire des
       // refus quand on l'ajuste ici. Et la règle de transition garde sa place
       // de première instruction, que le banc n°165 ⑫ exige voisine de l'appel.
-      kontoMelden(kontoVonSitzung(s));
+      kontoMelden(kontoVonSitzung(s)); cacheIdentitaet(s && s.user && s.user.id);   // W2 A04 — autre compte/départ : cache vidé ; jeton renouvelé : rien
       if (s) sitzungWarDa.current = true;                // n°338
       if (event === "PASSWORD_RECOVERY") setRecovery(true);
       // n°338 — le seul endroit où l'on sait DIRE pourquoi le formulaire
@@ -414,12 +414,12 @@ export default function AuthGate() {
       sitzungWarDa.current = false;
       profilVergessen();   // S57 — même règle qu'au `SIGNED_OUT` : la session part, la mémoire aussi
       weltVergessen(); weltRef.current = null; setWelt(null);   // 14.10 — et le monde choisi à la porte
-      setSession(null); setProfile(null); setZustand("laedt");
+      setSession(null); setProfile(null); setZustand("laedt"); cacheIdentitaet(null);   // W2 A04
       if (sagen === "abgelaufen") setInfo(tt("Deine Sitzung ist abgelaufen. Bitte melde dich erneut an."));
     };
     window.addEventListener("josan:sitzung-tot", beiSitzungTot);
     return () => {
-      sub.subscription.unsubscribe();
+      sub.subscription.unsubscribe(); leser.ende();
       window.removeEventListener("josan:sitzung-tot", beiSitzungTot);
     };
   }, []);
@@ -993,9 +993,9 @@ export default function AuthGate() {
       <span>{txt}</span>
     </div>
   );
-
+  const sitzungStilleScreen = () => (<div style={{ minHeight: "100svh", background: "#0A1523", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, padding: 24, textAlign: "center", color: "#D8DFE9", fontFamily: "var(--jf)" }}><NetzBand /><div style={{ fontSize: 44 }}>📡</div><div style={{ fontWeight: 700, fontSize: "var(--fs-2xl)" }}>{tt("Keine Verbindung zum Server")}</div><div style={{ color: "#8A97A6", maxWidth: 360, fontSize: "var(--fs-lg)", lineHeight: 1.55 }}>{tt("Die Sitzung ließ sich noch nicht laden. Bitte Internet prüfen und erneut versuchen.")}</div><button onClick={() => { if (sitzungNeu.current) sitzungNeu.current(); }} style={{ marginTop: 8, padding: "11px 22px", minHeight: 44, border: "1px solid rgba(212,188,133,.5)", borderRadius: 12, background: "linear-gradient(135deg,#D4BC85,#B99A56)", color: "#12253D", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{tt("Erneut versuchen")}</button></div>);   // W2 O02 — la première lecture de session a dit son silence
   // 1) Session en cours de chargement
-  if (session === undefined) return loadingScreen(tt("Lädt …"));
+  if (session === undefined && sitzungStill) return sitzungStilleScreen(); if (session === undefined) return loadingScreen(tt("Lädt …"));   // W2 O02
 
   // 2) Retour d'un lien « mot de passe oublié » → définir un nouveau mot de passe
   if (recovery && session) return (

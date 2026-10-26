@@ -514,7 +514,7 @@ export function istRechtRefus(error) {
  *  — ou si le serveur refuse le droit de la lire (Mitarbeiter, Statistiker). */
 async function tabellenLesen(tag) {
   const supabase = await sb();
-  const { data, error } = await supabase.rpc("plan_woche_lesen", { p_tag: tag });
+  const { data, error } = await planLeseFrist((sig) => planAbbruch(supabase.rpc("plan_woche_lesen", { p_tag: tag }), sig), tag);   // W2 S03 — lecture bornée, fetch coupé
   if (istRechtRefus(error)) { _gelesen.delete(tag); return null; }
   wurf(error, "plan_woche_lesen");
   if (!data || !data.woche) { _gelesen.delete(tag); return null; }
@@ -871,8 +871,8 @@ const _planungRepositoryRoh = {
     // Wortlaut 532 : la semaine relue des tables (et ses empreintes, gardées
     // pour l'écriture suivante). Une semaine pas encore dans les tables se lit
     // au KV : la première écriture l'y déposera en entier.
-    const w = await tabellenLesen(tag);
-    const ausKv = await kv.readWeek(tag);
+    const [w, ausKv] = await Promise.all([tabellenLesen(tag), kv.readWeek(tag)]);
+    // 26.10.2026 W2 P03 — la RPC et la copie KV partent ensemble (avant : en série, 2 allers par semaine).
     const raus = w ? await tabellenAbgleichen(tag, w, ausKv) : ausKv;
     if (basis) basisMerken(tag, raus, { vomServer: !!w && !_kvOffen.has(tag) });
     return raus;
@@ -1201,4 +1201,34 @@ function kvKopieIstAermer(tag, ausTabellen, ausKv) {
     `KV-Kopie aermer als die Tabellen (${nKv} < ${nTab} getragene Kaesten): `
     + "eine LESUNG schreibt sie nicht zurueck (KASTEN-01)."));
   return true;
+}
+
+// ============================================================
+//  26.10.2026 · W2 S03 — LA LECTURE DES TABLES A SON ÉCHÉANCE.
+//  `plan_woche_lesen` était attendue sans borne avant la copie KV : une RPC
+//  muette tenait le rattrapage (et la lecture qui précède chaque écriture).
+//  Même chiffre que la borne KV de storage.js (30 s, ~4× le budget serveur) ;
+//  à l'échéance le fetch est ABATTU (AbortSignal) et l'appelant reçoit une
+//  erreur 408 — comme toute autre erreur de lecture, elle remonte.
+//  Les ÉCRITURES (`plan_woche_schreiben`) ne passent PAS par ici.
+// ============================================================
+const PLAN_LESE_FRIST_MS = 30_000;
+function planAbbruch(q, sig) {
+  return sig && q && typeof q.abortSignal === "function" ? q.abortSignal(sig) : q;
+}
+function planLeseFrist(lauf, tag, ms = PLAN_LESE_FRIST_MS) {
+  const ab = typeof AbortController === "function" ? new AbortController() : null;
+  let uhr = null;
+  let p;
+  try { p = lauf(ab ? ab.signal : undefined); } catch (e) { p = Promise.reject(e); }
+  return Promise.race([
+    Promise.resolve(p).finally(() => clearTimeout(uhr)),
+    new Promise((_, ablehnen) => {
+      uhr = setTimeout(() => {
+        const e = new Error("Lesen hat nicht geantwortet: plan_woche_lesen " + tag); e.status = 408; e.frist = true;
+        if (ab) { try { ab.abort(e); } catch { /* rien à couper */ } }
+        ablehnen(e);
+      }, ms);
+    }),
+  ]);
 }
