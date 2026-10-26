@@ -1,13 +1,12 @@
 // Écran d'accueil premium (verrou d'app). Demande UNE fois email + mot de passe par appareil.
 // Fond : superbe dégradé animé navy/or (aucune vidéo, aucun poids).
 import { useState, useEffect, useRef } from "react";
-import JosanWahl from "./modules/gemeinsam/JosanWahl.jsx";
 import { supabase, sitzungOertlichSchliessen } from "./supabase.js";
 import { faul } from "./components/FaulerBildschirm.jsx";
 import { LOGO_GOLD } from "./lib/logo.js";
 // S85 — le bandeau « Kein Netz » de la COQUILLE (avant que `App` existe).
 import NetzBand from "./components/NetzBand.jsx";
-import { tt, LANGS, setActiveLang } from "./i18n.js";
+import { tt } from "./i18n.js";
 
 // ============================================================
 //  16.10.2026 · URGENCE (Wilfrid) — LE LIEN D'INVITATION CONNECTE, ET L'ECRAN
@@ -29,7 +28,7 @@ import { profilLadeErgebnis, authAnzeige, zustandBeiNeuerSitzung, abmeldungAnzei
   merkbaresProfil, gemerktesProfil, profilWartefrist, profilNotausgang, kontoAusProfil,
   weltGueltig, weltZugang, sitzungsWelt, merkbareWelt, gemerkteWelt } from "./lib/profil-laden.js";
 import { istSitzungTot, sitzungTotMelden } from "./lib/sitzung-tot.js";
-import { LOGIN_SPRACHE_KEY, PROFIL_OFFLINE_KEY, ANMELDE_WELT_KEY } from "./lib/geraete-schluessel.js";
+import { PROFIL_OFFLINE_KEY, ANMELDE_WELT_KEY } from "./lib/geraete-schluessel.js";
 // L6 · 01.10.2026 — module léger, sans portes ni PDF : la déconnexion efface la
 // Mappe du jour gardée pour unterwegs.
 import { mappeVerwerfen } from "./lib/unterwegs-mappe.js"; import { spiegelVergessen } from "./lib/storage.js";   // SIM5 X14 — l'oubli du miroir appartient à son écrivain ; sur une seule ligne car AuthGate.jsx est cité par numéro de ligne (LAUF 4, l.909)
@@ -83,25 +82,9 @@ const pushImSpiel = () => typeof navigator !== "undefined" && !!navigator.servic
 // ============================================================
 const App = faul(() => import("./legacy/App.jsx"));
 
-// La langue de l'application est rangée dans l'état applicatif, qui n'existe
-// pas encore avant la connexion : cet écran garde donc la sienne à part.
-// Ordre : ce que la personne a choisi ici, sinon la langue du navigateur,
-// sinon l'allemand. Le choix survit à la fermeture de l'onglet.
-const LANGUES = LANGS.map(([k]) => k);
-// 13.09.2026 — le NOM de la clé se dit dans `lib/geraete-schluessel.js`, avec
-// celui des deux autres clés de l'appareil et, surtout, avec ce qu'elles sont :
-// une décision ne se balaie pas comme une copie (le vidage du cache la gardait
-// pourtant dans son filet). Le nom local ne change pas.
-const CLE_LANGUE = LOGIN_SPRACHE_KEY;
-function langueInitiale() {
-  try {
-    const gardee = localStorage.getItem(CLE_LANGUE);
-    if (gardee && LANGUES.includes(gardee)) return gardee;
-    const nav = (navigator.language || "de").slice(0, 2).toLowerCase();
-    if (LANGUES.includes(nav)) return nav;
-  } catch { /* stockage indisponible : on retombe sur l'allemand */ }
-  return "de";
-}
+// 26.10.2026 — la maison ne parle plus qu'allemand : plus de choix de langue ici
+// (ni `langueInitiale`, ni sélecteur). La clé d'appareil `LOGIN_SPRACHE_KEY` reste
+// déclarée (filet du vidage de cache), mais plus rien ne la lit ni ne l'écrit.
 
 // ============================================================
 //  05.09.2026 · S57 — LA MÉMOIRE DE L'APPAREIL, POUR LE TUNNEL.
@@ -222,54 +205,13 @@ const CSS = `
    pour le PC. La page reconnait l app installee et le dit. Sur un telephone,
    la mention et les liens vivent SOUS la carte comme sur un ecran d ordinateur
    (voir le bloc 560 px) ; le double du pied de carte est parti le 24.09. */
-.jg-lang{position:absolute;top:14px;right:14px;z-index:3;min-height:44px;padding:6px 10px;border-radius:10px;
-  border:1px solid rgba(255,255,255,.18);background:rgba(10,21,35,.55);color:#D9E1EA;
-  font-family:inherit;font-size:var(--fs-sm);font-weight:700;cursor:pointer;backdrop-filter:blur(6px)}
-.jg-lang:focus{outline:none;border-color:#B99A56}
-.jg-lang option{background:#0A1523;color:#D9E1EA}
-/* 08.10.2026 · CLAUSE 459 — LA LISTE MAISON SUR LA PORTE D ENTREE.
-   Le choix de la langue est passe de <select> a JosanWahl avec les 300
-   autres. Mais les regles .jw* vivent dans la feuille de l app, posee par
-   App.jsx APRES la connexion : ici elles n existaient pas, et la liste
-   s affichait NUE sur le premier ecran que voit un client. L agent qui a
-   converti les autres fichiers avait refuse celui-ci pour cette raison
-   exacte, et il avait raison.
-   Les regles sont donc recopiees ici, en valeurs POSEES : cet ecran vit
-   avant les jetons du theme, il porte deja toutes ses couleurs en dur, et la
-   digue des couleurs ne le compte pas. Leur source est le bloc CLAUSE 459 de
-   src/styles.js ; une teinte qui change la-bas se change ici aussi. */
-.jg-lang.jw{position:absolute;top:14px;right:14px;z-index:3;display:inline-flex;
-  width:max-content;max-width:calc(100vw - 28px);border:0;background:none;padding:0;backdrop-filter:none}
-.jg-lang.jw .jw-knopf{display:flex;align-items:center;gap:8px;flex:1 1 auto;min-width:0;min-height:44px;
-  padding:6px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);
-  background:rgba(10,21,35,.55);color:#D9E1EA;font-family:inherit;font-size:var(--fs-sm);
-  font-weight:700;cursor:pointer;backdrop-filter:blur(6px);text-align:left}
-.jg-lang.jw .jw-knopf:focus-visible{outline:2px solid #D4BC85;outline-offset:2px}
-.jg-lang.jw .jw-wert{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.jg-lang.jw .jw-pfeil{flex:0 0 auto;color:#9FB0C4}
-.jg-lang.jw .jw-blatt{position:absolute;z-index:4;top:calc(100% + 6px);right:0;left:auto;
-  min-width:100%;max-height:min(60vh,360px);overflow-y:auto;overscroll-behavior:contain;
-  background:#0A1523;border:1px solid rgba(255,255,255,.18);border-radius:12px;
-  box-shadow:0 18px 44px rgba(0,0,0,.55);padding:4px}
-.jg-lang.jw .jw-zeile{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;
-  padding:6px 10px;border:none;border-radius:8px;background:none;color:#D9E1EA;
-  font-family:inherit;font-size:var(--fs-sm);text-align:left;cursor:pointer}
-.jg-lang.jw .jw-zeiger:not(:disabled){background:rgba(255,255,255,.07)}
-.jg-lang.jw .jw-an{font-weight:800}
-.jg-lang.jw .jw-haken{flex:0 0 auto;color:#D4BC85}
-/* Les deux etats que le composant sait rendre et que j avais oublies au
-   premier jet : la valeur absente et la liste vide. Un ecran de connexion
-   ne doit pas montrer un texte sans couleur parce que personne n y a
-   pense. */
-.jg-lang.jw .jw-leer{color:#9FB0C4}
-.jg-lang.jw .jw-leer-text{margin:0;padding:10px;color:#9FB0C4;font-size:var(--fs-sm)}
 /* 05.09.2026, coquille premium — LES SIX ETATS SUR LA PORTE D'ENTREE (langue §7).
    L'anneau de focus manquait sur TOUT cet ecran — onglets, champs, bouton
    d'envoi, lien, langue, oeil du mot de passe : on y tabulait a l'aveugle, et
    c'est le premier ecran de l'app. 2 px, offset 2 px, dore de la maison.
    L'ecrasement et l'etat eteint suivent : opacite, jamais pointer-events nu. */
 .jg-tab:focus-visible,.jg-btn:focus-visible,.jg-link:focus-visible,
-.jg-lang:focus-visible,.jg-inp:focus-visible,.jg-eye:focus-visible{outline:2px solid #D4BC85;outline-offset:2px}
+.jg-inp:focus-visible,.jg-eye:focus-visible{outline:2px solid #D4BC85;outline-offset:2px}
 .jg-btn{transition:filter .17s cubic-bezier(.2,.7,.3,1),transform .17s cubic-bezier(.2,.7,.3,1)}
 .jg-btn:active:not(:disabled){transform:scale(.98)}
 .jg-btn:disabled{cursor:not-allowed}
@@ -298,7 +240,6 @@ const CSS = `
   .jg-inp{box-sizing:border-box;width:100%}
   .jg-hinweis{display:none}
   .jg-desktop-credit{margin-top:14px!important}
-  .jg-lang{top:max(12px,env(safe-area-inset-top));right:12px;border-radius:999px;padding:6px 14px}
   /* 04.09.2026 · ronde RESPONSIVE (coquille) — loi du pouce L2 : sur un
      telephone, TOUT ce qu on touche sur cet ecran fait au moins 44 px.
      Les onglets, le lien « Passwort vergessen » et le selecteur de langue
@@ -349,25 +290,6 @@ export default function AuthGate() {
   const [err, setErr] = useState("");
   const [info, setInfo] = useState("");
   const [busy, setBusy] = useState(false);
-  const [langue, setLangue] = useState(langueInitiale);
-  setActiveLang(langue);                                 // avant le rendu, comme dans App
-
-  // 13.09.2026 — LES TRADUCTIONS ARRIVENT MAINTENANT APRÈS LE PREMIER RENDU.
-  //  Le tableau des 7 051 chaînes (841 ko sur le fil) ne part plus au
-  //  démarrage : il est demandé quand la langue n'est pas l'allemand. Quand
-  //  la demande vient d'APRÈS le premier rendu — le dossier d'un salarié dit
-  //  « pl » alors que l'appareil est en allemand —, rien ne redemanderait à
-  //  React de redessiner, et l'écran resterait en allemand jusqu'au prochain
-  //  clic. Ce compteur n'existe que pour ça : il ne porte aucune donnée.
-  const [sprachStand, setSprachStand] = useState(0);
-  useEffect(() => {
-    if (typeof window === "undefined") return undefined;
-    const bereit = () => setSprachStand((n) => n + 1);
-    window.addEventListener("josan:sprache-bereit", bereit);
-    return () => window.removeEventListener("josan:sprache-bereit", bereit);
-  }, []);
-  void sprachStand;                                      // lu par React, pas par nous
-
   // ============================================================
   //  n°338 — LE DÉPART VOULU ET LE DÉPART SUBI NE SE RESSEMBLENT PAS.
   //
@@ -1160,14 +1082,6 @@ export default function AuthGate() {
       <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 30% 30%, rgba(185,154,86,.20), transparent 45%), radial-gradient(circle at 75% 70%, rgba(49,89,138,.28), transparent 50%)", animation: "josanGlow 16s ease-in-out infinite" }} />
       <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(100deg, rgba(185,154,86,.06) 0 2px, transparent 2px 46px)", animation: "josanRails 9s linear infinite", opacity: .7 }} />
       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(8,16,28,.68) 0%, rgba(8,16,28,.5) 42%, rgba(8,16,28,.86) 100%)" }} />
-
-      {/* Langue — avant la connexion, l'état applicatif n'existe pas encore :
-          ce sélecteur est le seul moyen de choisir, et le choix est conservé. */}
-      <JosanWahl className="jg-lang" value={langue} aria-label="Sprache / Language"
-        onChange={(e) => { setLangue(e.target.value); setActiveLang(e.target.value);
-          try { localStorage.setItem(CLE_LANGUE, e.target.value); } catch { /* stockage indisponible */ } }}>
-        {LANGS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
-      </JosanWahl>
 
       {/* Contenu */}
       <div className="jg-wrap" style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "clamp(16px,3vh,32px) 20px clamp(32px,6vh,56px)", textAlign: "center" }}>
