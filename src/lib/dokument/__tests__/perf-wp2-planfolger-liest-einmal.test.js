@@ -148,7 +148,7 @@ describe("perf WP2 · planFolgen lit le catalogue une fois", () => {
   it("⑦ l'hôte saute un passage dont la signature n'a pas bougé", async () => {
     const fs = await import("node:fs");
     const app = fs.readFileSync("src/legacy/App.jsx", "utf8");
-    expect(app).toMatch(/const sig=planFolgerSignatur\(data,\{ablage:dokumentAblage,wer:[^}]*\}\);\s*if\(sig&&planFolgerSigRef\.current===sig\)return;/);
-    expect(app).toMatch(/planFolgerSigRef\.current=planFolgerSignatur\(data,\{ablage:dokumentAblage,wer:[^}]*,bilanz:b\}\);/);
+    expect(app).toMatch(/const sig=planFolgerSignatur\(data,\{ablage:dokumentAblage,wer\}\);if\(sig&&planFolgerSigRef\.current===sig\)return;/);
+    expect(app).toMatch(/planFolgerSigRef\.current=planFolgerSignatur\(data,\{ablage:dokumentAblage,wer,bilanz:b\}\);/);
   });
 });

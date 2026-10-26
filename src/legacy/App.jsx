@@ -1388,15 +1388,9 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     const id=setTimeout(()=>{
       if(planFolgerLauf.current){planFolgerWartet.current=true;return;}
       planFolgerLauf.current=true;
-      import("../lib/dokument/planFolger.js").then(async({planFolgen,planFolgerSatz,planFolgerSignatur})=>{
-        // 26.10.2026 · perf WP2 : `refresh` rebâtit `data.weeks` à contenu égal ;
-        // même plan, mêmes Stammdaten, même profil, même révision du catalogue
-        // → rien à dériver, aucune lecture (mesuré : 104 lectures en 4 min).
-        const sig=planFolgerSignatur(data,{ablage:dokumentAblage,wer:session.drole+"|"+(account?.email||"")});
-        if(sig&&planFolgerSigRef.current===sig)return;
-        const von=verlaufAkteur()?.name||DROLE_LABEL[session.drole]||"Disposition";
-        const b=await planFolgen(data,{ablage:dokumentAblage,von});
-        planFolgerSigRef.current=planFolgerSignatur(data,{ablage:dokumentAblage,wer:session.drole+"|"+(account?.email||""),bilanz:b});
+      import("../lib/dokument/planFolger.js").then(async({planFolgen,planFolgerSatz,planFolgerSignatur})=>{const wer=session.drole+"|"+(account?.email||"");const sig=planFolgerSignatur(data,{ablage:dokumentAblage,wer});if(sig&&planFolgerSigRef.current===sig)return;
+        const von=verlaufAkteur()?.name||DROLE_LABEL[session.drole]||"Disposition";   // 26.10.2026 · perf WP2 : refresh rebâtit data.weeks à contenu égal ; même plan, Stammdaten, profil et révision du catalogue → aucun passage (mesuré : 104 lectures de state:dokumente en 4 min)
+        const b=await planFolgen(data,{ablage:dokumentAblage,von});planFolgerSigRef.current=planFolgerSignatur(data,{ablage:dokumentAblage,wer,bilanz:b});
         const satz=planFolgerSatz(b);
         // La trace de la derivation, lisible dans la console : combien de grappes,
         // ce qui est ne, ce qui s est relie, ce qui a ete passe et pourquoi.
