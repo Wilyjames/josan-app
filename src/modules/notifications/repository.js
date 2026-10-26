@@ -1049,16 +1049,40 @@ const FRISCH = new WeakSet();
 // ============================================================
 //  Backend TABLES — table P2 `notifications` (RLS : l'empfänger seul).
 // ============================================================
+// 26.10.2026 (perf WP1) : UN import partagé — les lectures simultanées ne
+// relancent pas chacune le chargement du client (un échec se retente).
+let sbLaden = null;
 async function sb() {
-  const m = await import("../../supabase.js");
-  return m.supabase;
+  if (!sbLaden) sbLaden = import("../../supabase.js").then((m) => m.supabase, (e) => { sbLaden = null; throw e; });
+  return sbLaden;
 }
 
-/** L'identifiant du compte connecté, ou null. */
+/** L'identifiant du compte connecté, ou null.
+ *  26.10.2026 (perf WP1) — la SESSION LOCALE, plus `auth.getUser()` : celui-ci
+ *  est une requête /auth/v1/user à CHAQUE lecture de la cloche (mesure staging :
+ *  139 en 4 min de repos chez l'Admin, 90 en 2 min chez un Mitarbeiter). L'id
+ *  ne sert ici que de FILTRE ; la RLS juge côté serveur avec le jeton. */
 async function eigeneId() {
   const supabase = await sb();
-  const { data } = await supabase.auth.getUser();
-  return (data && data.user && data.user.id) || null;
+  const { data } = await supabase.auth.getSession();
+  return (data && data.session && data.session.user && data.session.user.id) || null;
+}
+// 26.10.2026 (perf WP1) — LECTURE PARTAGÉE, LE TEMPS D'UNE REQUÊTE. Des
+// appels simultanés pour le même compte (react-query + sentinelles) lançaient
+// chacun leurs 2-3 pages de ~1 700 lignes (418 GET en 4 min). Ils partagent
+// désormais la lecture EN COURS, jamais un résultat terminé ; et toute
+// écriture de ce backend change `tabellenStand`, si bien qu'une lecture
+// partie AVANT une écriture n'est jamais rendue à un appelant venu APRÈS.
+let tabellenStand = 0;
+const laufendeLesungen = new Map();
+const tabelleGeaendert = () => { tabellenStand += 1; };
+function zeilenGeteilt(uid, lesen) {
+  const k = uid + "|" + tabellenStand;
+  const laufend = laufendeLesungen.get(k);
+  if (laufend) return laufend;
+  const p = lesen().finally(() => { if (laufendeLesungen.get(k) === p) laufendeLesungen.delete(k); });
+  laufendeLesungen.set(k, p);
+  return p;
 }
 /** Une cloche dérivée du Planning (state:hinweise) : pas de ligne en table. */
 const istHinweis = (id) => String(id || "").startsWith("hinweis:");
@@ -1100,6 +1124,17 @@ const tables = {
     const uid = await eigeneId();
     // Sans compte, il n'y a pas de cloche à lire : une liste LUE et vide.
     if (!uid) return [];
+    const zeilen = await zeilenGeteilt(uid, () => tables._zeilenLesen(uid));
+    const eigene = zeilen.map(zeileAlsMeldung).filter((n) => wirdGeliefert(n, who));
+    if (!who || who.art !== "dispo") return eigene;
+    // Les cloches dérivées du Planning : même règle que le magasin (kv.list).
+    if (!(DISPO_ALLOW[who.drole || "master"] || []).includes("plan")) return eigene;
+    const [hinweise, statusRaw] = await Promise.all([sGet("state:hinweise", {}), sGet(KV_STATUS_KEY, {})]);
+    return [...eigene, ...wendeStatusAn(hinweiseZuNotifications(hinweise, null), statusFuer(statusRaw, nsVon(who)))];
+  },
+  /** Les lignes ouvertes du compte (pages), lues telles quelles — partagées
+   *  par `zeilenGeteilt` entre appels simultanés. */
+  async _zeilenLesen(uid) {
     const supabase = await sb();
     // TOUT ce qui est ouvert, par pages : le magasin rendait toute la liste, et
     // le staging repris porte 3 162 avis ouverts pour l'Administrator. Une
@@ -1122,12 +1157,7 @@ const tables = {
       zeilen.push(...data);
       von += data.length;
     }
-    const eigene = zeilen.map(zeileAlsMeldung).filter((n) => wirdGeliefert(n, who));
-    if (!who || who.art !== "dispo") return eigene;
-    // Les cloches dérivées du Planning : même règle que le magasin (kv.list).
-    if (!(DISPO_ALLOW[who.drole || "master"] || []).includes("plan")) return eigene;
-    const [hinweise, statusRaw] = await Promise.all([sGet("state:hinweise", {}), sGet(KV_STATUS_KEY, {})]);
-    return [...eigene, ...wendeStatusAn(hinweiseZuNotifications(hinweise, null), statusFuer(statusRaw, nsVon(who)))];
+    return zeilen;
   },
   /** Le statut d'UNE cloche de CE compte (RLS : le destinataire seul). Rend
    *  les lignes touchées ; `nurWenn` ne pose que là où rien n'est écrit (« une
@@ -1141,6 +1171,7 @@ const tables = {
     if (nurWenn) anfrage = anfrage.is(nurWenn, null);
     if (wennGleich) anfrage = wennGleich[1] == null ? anfrage.is(wennGleich[0], null) : anfrage.eq(wennGleich[0], wennGleich[1]);
     const { data, error } = await anfrage.select("quelle_id,gelesen_am,bestaetigt_am,abgelehnt_am,ablehnung_grund");
+    tabelleGeaendert();
     if (error) throw new Error("notifications (Status): " + error.message);
     queryClient.invalidateQueries({ queryKey: ["notifications"] });
     return data || [];
@@ -1164,6 +1195,7 @@ const tables = {
     const { error, data } = await supabase.from("notifications")
       .update({ gelesen_am: new Date().toISOString() }).eq("empfaenger_id", uid)
       .is("gelesen_am", null).is("zurueckgezogen_am", null).select("quelle_id");
+    tabelleGeaendert();
     if (error) throw new Error("notifications (alle gelesen): " + error.message);
     const ids = (data || []).map((z) => z.quelle_id).filter(Boolean);
     // ------------------------------------------------------------
@@ -1302,6 +1334,7 @@ const tables = {
       const supabase = await sb();
       const { error } = await supabase.from("notifications").update({ gelesen_am: null })
         .eq("empfaenger_id", uid).in("quelle_id", tabellenIds);
+      tabelleGeaendert();
       if (error) throw new Error("notifications (Lesestand zurück): " + error.message);
     }
     if (hinweisIds.length) {
@@ -1345,6 +1378,7 @@ const tables = {
     if (!lot.length) return { geschrieben: 0, empfaenger: 0 };
     const supabase = await sb();
     const { data, error } = await supabase.rpc("glocke_senden", { p_liste: lot });
+    tabelleGeaendert();
     if (error) throw new Error("glocke_senden: " + error.message);
     return data || { geschrieben: 0, empfaenger: 0 };
   },
@@ -1353,6 +1387,7 @@ const tables = {
     if (!liste.length) return 0;
     const supabase = await sb();
     const { data, error } = await supabase.rpc("glocke_zurueckziehen", { p_ids: liste });
+    tabelleGeaendert();
     if (error) throw new Error("glocke_zurueckziehen: " + error.message);
     return data || 0;
   },

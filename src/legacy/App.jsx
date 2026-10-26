@@ -99,7 +99,7 @@ import { distanceKm, naehe } from "../lib/geo.js";
 import { demoData } from "../lib/demoData.js";
 // S35 : `darfDokumentRegel` / `dokumentRegelSetzen` — le droit et la porte du
 // régime documentaire, lus là où ils vivent (jamais recopiés dans l'écran).
-import { verwaltungRepository, darfDokumentRegel, dokumentRegelSetzen } from "../modules/verwaltung/repository.js";
+import { verwaltungRepository, darfDokumentRegel, dokumentRegelSetzen } from "../modules/verwaltung/repository.js"; import { ablaufBootErlaubt } from "../modules/verwaltung/ablaufBestand.js";
 // 01.10.2026 · G5 : la prévision du régime de blocage, par son chemin (elle est
 // pure et sans écran, donc elle n'a pas besoin d'être chargée à la demande).
 import { regimeVorschau, vorschauSatz, registerFortschritt, VORSCHAU_SATZ } from "../modules/verwaltung/regimeVorschau.js";
@@ -1434,7 +1434,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   //  d'un boot une écriture (garde n°158 tenue).
   // ============================================================
   useEffect(()=>{
-    if(ablaufGemeldetRef.current||!session||!data)return;
+    if(ablaufGemeldetRef.current||!session||!data||!ablaufBootErlaubt(session,data.stammdaten))return; // 26.10.2026 perf WP1 : seule une session Dispo qui ÉCRIT « meldungen » sonne — un Mitarbeiter ne voit pas ces cloches (RLS) et les renvoyait toutes à chaque démarrage (25 glocke_senden mesurés)
     ablaufGemeldetRef.current=true;
     ablaufAmBootMelden(data.stammdaten).catch(e=>console.warn("[boot] Ablauf-Meldung",e));
   },[session,data]);
