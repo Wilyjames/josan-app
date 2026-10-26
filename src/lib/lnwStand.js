@@ -73,7 +73,9 @@ export const STAND_TEXT = Object.freeze({
   plan: "Wochenplan",
   korrektur: "Korrektur des Leistungsnachweis-Managers",
   vorbereitung: "Abgelegte Vorbereitung",
-  vorlageFehlt: "Für diesen Kunden liegt kein Original-Formular des Leistungsnachweises vor. Ohne das Original wird keine Vorbereitung erstellt.",
+  // 26.10.2026 · Wortlaut 449 LEVÉ — la phrase disait le contraire de ce que
+  // l'écran fait désormais : la Vorbereitung se fait, l'original se réclame.
+  vorlageFehlt: "Für diesen Kunden liegt kein Original-Formular des Leistungsnachweises vor. Die Vorbereitung wird trotzdem erstellt; das Original ist vor der Unterschrift nachzureichen.",
   geaendertAm: "geändert am",
   von: "von",
   unbekannt: "Änderungszeit unbekannt",
