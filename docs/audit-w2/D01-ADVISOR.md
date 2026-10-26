@@ -1,6 +1,13 @@
-# D01 — Supabase Advisor trié par usage réel (Staging, 26.10.2026)
+# D01 — Supabase Advisor trié par usage réel (Production + Staging, 26.10.2026)
 
-Mesures : `pg_stat_statements` (depuis le 22.10 19:53), `pg_stat_user_tables`,
+**Production (référence, lecture seule)** : `pg_stat_statements` depuis le 22.10 16:03 —
+`app_state key = $1` = **53,1 %** du temps DB (573 470 appels, 16,6 ms : lignes chaudes
+`state:eventlog` 66 951 versions, `state:dokumente` 6,4 Mo → P15) ; `key LIKE $1` = 4,1 %
+(4 053 appels, 183 ms). EXPLAIN sous `authenticated` : LIKE = Seq Scan **50,7 ms**, bornes de
+motif = Index Only Scan **8,9 ms**. Advisor de Production : mêmes familles que Staging
+(unused_index 375, rls_enabled_no_policy 15).
+
+Staging : `pg_stat_statements` (depuis le 22.10 19:53), `pg_stat_user_tables`,
 `pg_stat_user_indexes`, `EXPLAIN (ANALYZE, BUFFERS)` sous le rôle `authenticated`
 (transaction annulée). Advisor lu par l'API de management.
 
