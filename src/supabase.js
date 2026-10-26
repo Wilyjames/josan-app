@@ -298,11 +298,23 @@ const SUPABASE_SPEICHER = {
     if (typeof praefix !== "string" || !praefix || /[%*]/.test(praefix)) {
       throw new Error("getPraefix : préfixe vide ou portant un joker (% ou *) : " + praefix);
     }
-    const { data, error, status } = await supabase
-      .from("app_state").select("key,value")
-      .like("key", praefix + "%")
-      .order("key", { ascending: true })
-      .limit(SUPABASE_SPEICHER.PRAEFIX_MAX);
+    // 26.10.2026 · D01 (audit Welle 2) — LE LIKE NE PRENAIT PAS L'INDEX SOUS
+    // RLS. `textlike` n'est pas leakproof : pour `authenticated`, Postgres
+    // évalue app_state_lesbar(key) sur TOUTES les lignes avant le filtre
+    // (Seq Scan, 201 ms mesurés sur Staging ; 26 % du temps DB). La RPC
+    // app_state_praefix_lesen borne par les opérateurs de motif, leakproof,
+    // et prend l'index (3,2 ms). Même RLS (SECURITY INVOKER), même famille.
+    // Repli sur l'ancien LIKE tant que la RPC n'est pas posée (PGRST202).
+    let { data, error, status } = typeof supabase.rpc === "function"
+      ? await supabase.rpc("app_state_praefix_lesen", { p_praefix: praefix, p_limit: SUPABASE_SPEICHER.PRAEFIX_MAX })
+      : { error: { code: "PGRST202" } };
+    if (error && (error.code === "PGRST202" || error.code === "42883" || status === 404)) {
+      ({ data, error, status } = await supabase
+        .from("app_state").select("key,value")
+        .like("key", praefix + "%")
+        .order("key", { ascending: true })
+        .limit(SUPABASE_SPEICHER.PRAEFIX_MAX));
+    }
     if (error) throw mitStatus(error, status);
     const roh = Array.isArray(data) ? data : [];
     const zeilen = roh.filter((z) => z && typeof z.key === "string" && z.key.startsWith(praefix));

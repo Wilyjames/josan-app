@@ -14,9 +14,10 @@
 //
 // Usage :
 //   node scripts/db-manifest.mjs pglite                 → manifeste reconstruit (stdout)
-//   node scripts/db-manifest.mjs staging --schreiben    → supabase/baseline/manifest-staging.json
-//   node scripts/db-manifest.mjs vergleich              → PGlite vs supabase/baseline/manifest-staging.json
-//   node scripts/db-manifest.mjs vergleich --live       → PGlite vs Staging lu à l'instant
+//   node scripts/db-manifest.mjs produktion --schreiben → supabase/baseline/manifest-produktion.json
+//   node scripts/db-manifest.mjs staging                → manifeste Staging (stdout, lecture)
+//   node scripts/db-manifest.mjs vergleich              → PGlite vs supabase/baseline/manifest-produktion.json
+//   node scripts/db-manifest.mjs vergleich --live       → PGlite vs Production lue à l'instant
 //
 // vergleich sort 0 si les deux manifestes sont égaux (aux écarts ACCEPTÉS de
 // supabase/baseline/manifest-abweichungen.json près, chacun avec sa raison),
@@ -24,8 +25,8 @@
 // EXECUTE rouvert, une policy changée à la console, une migration qui ne
 // reconstruit plus) y apparaît comme une ligne nommée.
 //
-// Le jeton (SUPABASE_ACCESS_TOKEN) ne s'imprime jamais. La PRODUCTION n'est pas
-// lisible par cet outil sans --ref explicite : c'est le geste du déploiement.
+// Le jeton (SUPABASE_ACCESS_TOKEN) ne s'imprime jamais. Toutes les requêtes sont
+// des SELECT de catalogue : l'outil n'écrit dans aucune base.
 // =============================================================================
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
@@ -36,7 +37,10 @@ import { SUPABASE_DEKOR, SUPABASE_STANDARDRECHTE, migrationsReihenfolge, ohneSup
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const MIGRATIONS = path.join(ROOT, "supabase", "migrations");
-export const BASELINE = path.join(ROOT, "supabase", "baseline", "manifest-staging.json");
+// Référence = la PRODUCTION (décision du Inhaber, 26.10.2026) : « ce qui est
+// appliqué à la prod s'applique au staging ». Lecture seule, catalogue.
+export const BASELINE = path.join(ROOT, "supabase", "baseline", "manifest-produktion.json");
+export const PRODUKTION_REF = "uvtruhrykxkvjutbzkup";
 export const ABWEICHUNGEN = path.join(ROOT, "supabase", "baseline", "manifest-abweichungen.json");
 const STAGING_REF = "sbiwnyrmfroabvnbjslj";
 
@@ -187,7 +191,7 @@ export function akzeptierteAbweichungen(abw, soll) {
 }
 
 // Reconstruit depuis le dépôt et compare à la référence (fichier, ou Staging live).
-export async function rekonstruktionPruefen({ live = false, ref = STAGING_REF } = {}) {
+export async function rekonstruktionPruefen({ live = false, ref = PRODUKTION_REF } = {}) {
   const soll = live ? await manifestLive(ref) : JSON.parse(await readFile(BASELINE, "utf8"));
   const abw = JSON.parse(await readFile(ABWEICHUNGEN, "utf8").catch(() => "{}"));
   const akz = akzeptierteAbweichungen(abw, soll);
@@ -197,19 +201,31 @@ export async function rekonstruktionPruefen({ live = false, ref = STAGING_REF } 
 
 async function main() {
   const [modus, ...rest] = process.argv.slice(2);
-  const refArg = rest.includes("--ref") ? rest[rest.indexOf("--ref") + 1] : STAGING_REF;
+  const refArg = rest.includes("--ref") ? rest[rest.indexOf("--ref") + 1] : (modus === "staging" ? STAGING_REF : PRODUKTION_REF);
   try {
     if (modus === "pglite") {
       console.log(JSON.stringify(await manifestPglite(), null, 1));
-    } else if (modus === "staging") {
+    } else if (modus === "staging" || modus === "produktion") {
       const m = await manifestLive(refArg);
       m.gelesen_am = new Date().toISOString();
       if (rest.includes("--schreiben")) {
+        if (refArg !== PRODUKTION_REF) throw new Error("la référence ne s'écrit que depuis la production");
         await mkdir(path.dirname(BASELINE), { recursive: true });
         await writeFile(BASELINE, JSON.stringify(m, null, 1) + "\n");
         const n = Object.values(m.schema).reduce((s, x) => s + Object.keys(x).length, 0);
         console.log(`manifeste écrit : ${path.relative(ROOT, BASELINE)} (${n} lignes, ${m.migrationen.length} migrations)`);
       } else console.log(JSON.stringify(m, null, 1));
+    } else if (modus === "staging-abgleich") {
+      // « Ce qui est appliqué à la prod s'applique au staging » : Staging lu à
+      // l'instant contre la référence de production. Tout écart = Staging à
+      // réaligner (jamais l'inverse).
+      const soll = JSON.parse(await readFile(BASELINE, "utf8"));
+      const ist = await manifestLive(STAGING_REF);
+      const { diff, migrationenNurIn } = vergleichen(ist, soll);
+      for (const [q, v] of Object.entries(migrationenNurIn)) if (v.length) console.log(`migrations seulement dans ${q} : ${v.join(", ")}`);
+      for (const d of diff) console.log(JSON.stringify(d));
+      console.log(`\n${diff.length} écart(s) Staging ≠ Production.`);
+      process.exitCode = diff.length ? 1 : 0;
     } else if (modus === "vergleich") {
       const { diff, migrationenNurIn, akzeptiertAnzahl } = await rekonstruktionPruefen({ live: rest.includes("--live"), ref: refArg });
       for (const [q, v] of Object.entries(migrationenNurIn)) if (v.length) console.log(`migrations seulement dans ${q} : ${v.join(", ")}`);
@@ -217,7 +233,7 @@ async function main() {
       console.log(`\n${diff.length} écart(s) de schéma/droits (${akzeptiertAnzahl} accepté(s) en ${path.relative(ROOT, ABWEICHUNGEN)}).`);
       process.exitCode = diff.length ? 1 : 0;
     } else {
-      console.log("usage : node scripts/db-manifest.mjs pglite | staging [--schreiben] | vergleich [--live]");
+      console.log("usage : node scripts/db-manifest.mjs pglite | produktion [--schreiben] | staging | staging-abgleich | vergleich [--live]");
       process.exitCode = 2;
     }
   } catch (e) {

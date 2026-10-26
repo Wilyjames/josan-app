@@ -1,5 +1,5 @@
 {
- "quelle": "live sbiwnyrmfroabvnbjslj",
+ "quelle": "live uvtruhrykxkvjutbzkup",
  "migrationen": [
   "20260717000000",
   "20260717000001",
@@ -6536,13 +6536,11 @@
    "tabellen_klassen.ordnung": "integer not null",
    "tabellen_klassen.quelle_key": "text",
    "tabellen_klassen.tabelle": "text not null",
-   "tankbeleg_zuordnungen.akteur_name": "text",
    "tankbeleg_zuordnungen.anr": "text",
    "tankbeleg_zuordnungen.automatisch": "boolean not null",
    "tankbeleg_zuordnungen.baustelle": "text",
    "tankbeleg_zuordnungen.baustelle_id": "uuid",
    "tankbeleg_zuordnungen.baustelle_key": "text not null",
-   "tankbeleg_zuordnungen.baustelle_text": "text",
    "tankbeleg_zuordnungen.beleg_id": "uuid",
    "tankbeleg_zuordnungen.beleg_key": "text",
    "tankbeleg_zuordnungen.betrag_anteil": "numeric(12,2)",
@@ -6551,7 +6549,6 @@
    "tankbeleg_zuordnungen.created_by": "uuid",
    "tankbeleg_zuordnungen.freigegeben_am": "timestamp with time zone",
    "tankbeleg_zuordnungen.freigegeben_von": "text",
-   "tankbeleg_zuordnungen.freigegeben_von_name": "text",
    "tankbeleg_zuordnungen.id": "uuid not null",
    "tankbeleg_zuordnungen.kasten_key": "text",
    "tankbeleg_zuordnungen.modus": "tankbeleg_zuordnung_modus not null",
@@ -6565,8 +6562,6 @@
    "tankbeleg_zuordnungen.week_tag": "text",
    "tankbeleg_zuordnungen.zeitraum_bis": "date",
    "tankbeleg_zuordnungen.zeitraum_von": "date",
-   "tankbeleg_zuordnungen.zr_bis": "date",
-   "tankbeleg_zuordnungen.zr_von": "date",
    "tankbeleg_zuordnungen.zugeordnet_am": "timestamp with time zone not null",
    "tankbelege.baustelle_id": "uuid",
    "tankbelege.beleg_betrag": "numeric(12,2)",
@@ -7625,5 +7620,5 @@
    "urlaub_stand": "2e76d51221e80d39f01dce416ba06bd0"
   }
  },
- "gelesen_am": "2026-10-26T20:54:02.860Z"
+ "gelesen_am": "2026-10-26T21:20:33.444Z"
 }

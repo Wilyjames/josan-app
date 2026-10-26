@@ -2950,6 +2950,47 @@ abschnitt("E01 — backfill_zuweisungen_ersetzen : atomique");
 }
 
 // ---------------------------------------------------------------------------
+// D01 (26.10) — app_state_praefix_lesen : même famille que LIKE, même RLS,
+// mais l'index sert sous authenticated (LIKE n'est pas leakproof).
+// ---------------------------------------------------------------------------
+abschnitt("D01 — app_state_praefix_lesen : index sous RLS");
+{
+  await alsServer();
+  await db.query(`insert into public.app_state (key, value) values
+    ('state:eventlog_archiv_tag_2026-10-01', '{"a":1}'), ('state:eventlog_archiv_tag_2026-10-02', '{"a":2}'),
+    ('state:eventlogXarchivXtagX2026', '{"faux":1}'), ('state:eventlog_archiv', '{"kopf":1}'),
+    ('state:lohn_d01', '{"geheim":1}')
+    on conflict (key) do nothing`);
+  for (const [rolle, uid] of [["mitarbeiter", U.ma1], ["einsatzplaner", U.planer]]) {
+    await als(rolle, uid);
+    for (const p of ["state:eventlog_archiv_tag_", "state:", "state:lohn"]) {
+      const like = await wert(`select coalesce(string_agg(key, ',' order by key), '') from public.app_state where key like $1 || '%' and starts_with(key, $1)`, [p]);
+      await erwarte(`${rolle} · préfixe ${p} : RPC = LIKE (même RLS, même famille)`,
+        `select coalesce(string_agg(key, ',' order by key), '') from public.app_state_praefix_lesen($1)`, [p], like);
+    }
+  }
+  await als("mitarbeiter", U.ma1);
+  await erwarte("le joker _ n'élargit pas : la RPC rend la famille exacte",
+    `select count(*) from public.app_state_praefix_lesen('state:eventlog_archiv_tag_') where key = 'state:eventlogXarchivXtagX2026'`, [], 0);
+  await erwarte("p_limit borne la réponse", `select count(*) <= 1 from public.app_state_praefix_lesen('state:', 1)`, [], "true");
+  await erwarte("préfixe vide → rien (jamais toute la table)", `select count(*) from public.app_state_praefix_lesen('')`, [], 0);
+  await db.query(`set enable_seqscan = off`);
+  const plan = (await db.query(`explain select key, value from public.app_state where key ~>=~ 'state:eventlog_archiv_tag_' and key ~<~ ('state:eventlog_archiv_tag_' || chr(1114111))`)).rows.map((r) => Object.values(r)[0]).join(" ");
+  const planLike = (await db.query(`explain select key, value from public.app_state where key like 'state:eventlog\\_archiv\\_tag\\_%'`)).rows.map((r) => Object.values(r)[0]).join(" ");
+  await db.query(`reset enable_seqscan`);
+  if (/app_state_key_prefix_idx/.test(plan) && /Index Cond/.test(plan)) ok("sous authenticated, les bornes de motif prennent app_state_key_prefix_idx");
+  else ko(`bornes de motif sans index : ${plan.slice(0, 200)}`);
+  if (!/Index Cond: \(\(key ~>=~/.test(planLike)) ok("… et le LIKE, lui, ne le peut pas (filtre RLS d'abord) — le constat du 26.10");
+  else ko(`LIKE prend l'index sous RLS : le constat ne tient plus (${planLike.slice(0, 200)})`);
+  await alsServer();
+  await erwarte("M02 : authenticated n'exécute plus event_log_partition_anlegen (DDL definer sans contrôle)",
+    `select has_function_privilege('authenticated', 'public.event_log_partition_anlegen(date)', 'EXECUTE')`, [], "false");
+  await erwarte("droit : anon n'exécute pas app_state_praefix_lesen",
+    `select has_function_privilege('anon', 'public.app_state_praefix_lesen(text, integer)', 'EXECUTE')`, [], "false");
+  await db.query(`delete from public.app_state where key in ('state:eventlog_archiv_tag_2026-10-01', 'state:eventlog_archiv_tag_2026-10-02', 'state:eventlogXarchivXtagX2026', 'state:eventlog_archiv', 'state:lohn_d01')`);
+}
+
+// ---------------------------------------------------------------------------
 // D03 (26.10) — les six vues : invoker pour les deux sans filtre, lecture
 // seule pour les quatre projections definer. On rejoue d'abord le décor de
 // Supabase (ses privilèges par défaut donnent ALL à authenticated sur toute

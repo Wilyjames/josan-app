@@ -45,7 +45,7 @@ begin
   end if;
   if p_erwartete_version is not null and v_version <> p_erwartete_version then
     raise exception 'backfill_zuweisungen_ersetzen: Schicht % en version %, attendue % — modifiée pendant le backfill',
-      p_schicht_id, v_version, p_erwartete_version using errcode = '40001';
+      p_schicht_id, v_version, p_erwartete_version using errcode = 'PT409';
   end if;
 
   delete from public.zuweisungen where schicht_id = p_schicht_id;

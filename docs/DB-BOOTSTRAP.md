@@ -45,28 +45,29 @@ index, triggers, contraintes, enums, GRANTs par rôle, et pour chaque fonction d
 sa signature, `SECURITY DEFINER`, `search_path`, `EXECUTE` par rôle, l'empreinte du corps.
 
 ```
-npm run test:db:rekonstruktion                       # PGlite (dépôt) vs supabase/baseline/manifest-staging.json
-node scripts/db-manifest.mjs vergleich --live        # PGlite vs Staging lu à l'instant
-node scripts/db-manifest.mjs staging --schreiben     # re-pose la référence (après une migration posée sur Staging)
+npm run test:db:rekonstruktion                       # PGlite (dépôt) vs supabase/baseline/manifest-produktion.json
+node scripts/db-manifest.mjs vergleich --live        # PGlite vs Production lue à l'instant (lecture seule)
+node scripts/db-manifest.mjs produktion --schreiben  # re-pose la référence (après une migration posée en Production)
+node scripts/db-manifest.mjs staging-abgleich       # Staging lu contre la référence Production : tout écart = Staging à réaligner
 node scripts/v10/balayage/migrations-wache.mjs --rekonstruktion [--live]
 ```
 
 Test vitest : `src/__tests__/w2/m02-manifest-rekonstruktion-pglite.test.js`.
 
-Mesuré le 26.10 : 7 440 lignes de manifeste ; la reconstruction diffère de Staging sur
+Mesuré le 26.10 : 7 440 lignes de manifeste ; la reconstruction diffère de la Production sur
 **11 lignes acceptées et nommées** dans
 [`supabase/baseline/manifest-abweichungen.json`](../supabase/baseline/manifest-abweichungen.json)
-(dérive connue du jumeau Staging sur `tankbeleg_zuordnungen`, `profiles` d'avant la
+(`profiles` d'avant la
 première migration, baseline dev plus stricte) plus les écarts **ausstehend** des
-migrations du dépôt pas encore posées sur Staging (ils rougissent d'eux-mêmes dès que la
+migrations du dépôt pas encore posées en Production (ils rougissent d'eux-mêmes dès que la
 version entre au registre de la référence sans que l'écart disparaisse).
 
 La table `profiles` existait avant la première migration : `20261026200100` rattrape sur une
 base neuve ce qui la protège (RLS, policies `self read` et `auth_admin_liest_profile`,
 `profiles_email_key`) — no-op là où tout existe.
 
-## Après chaque migration posée sur Staging
+## Après chaque migration posée en Production (puis répliquée sur Staging)
 
-1. `node scripts/db-manifest.mjs staging --schreiben`
+1. `node scripts/db-manifest.mjs produktion --schreiben` puis `staging-abgleich` → 0 écart
 2. retirer la version de `ausstehend` dans `manifest-abweichungen.json`
 3. `npm run test:db:rekonstruktion` → 0 écart.

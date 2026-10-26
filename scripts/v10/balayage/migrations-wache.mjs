@@ -586,8 +586,8 @@ async function main() {
   // pas si le DÉPÔT reconstruit cette base. `--rekonstruktion` joue toutes les
   // migrations dans PGlite (scripts/db-manifest.mjs) et compare le manifeste
   // des droits effectifs (GRANTs, EXECUTE par signature, SECURITY DEFINER,
-  // search_path, policies, RLS) à supabase/baseline/manifest-staging.json —
-  // ou, avec `--live`, à Staging lu à l'instant. Une régression du genre A01
+  // search_path, policies, RLS) à supabase/baseline/manifest-produktion.json —
+  // ou, avec `--live`, à la Production lue à l'instant (lecture seule). Une régression du genre A01
   // (EXECUTE rouvert à authenticated) sort en ligne nommée. Codes 0/1/2.
   if (process.argv.includes("--rekonstruktion")) {
     try {
