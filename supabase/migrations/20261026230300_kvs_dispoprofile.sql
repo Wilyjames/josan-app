@@ -15,9 +15,8 @@
 -- La parité ne rend que des comptes : aucune adresse ne sort.
 --
 -- ROLLBACK :
---   drop trigger if exists trg_95_kvs_dispoprofile on public.app_state;
---   drop trigger if exists trg_95_kvs_dispoprofile_weg on public.app_state;
 --   delete from public.kv_spiegel_quellen where domaene = 'dispoprofile';
+--   select public.kv_spiegel_ausloeser_bauen();
 --   drop function if exists public.kvs_dispoprofile_paritaet();
 --   drop function if exists public.kvs_dispoprofile(text, text, bigint, text);
 --   delete from public.tabellen_klassen where tabelle = 'dispo_profile';
@@ -131,16 +130,8 @@ on conflict (domaene) do update
   set schluessel = excluded.schluessel, praefix = excluded.praefix,
       funktion = excluded.funktion, paritaet = excluded.paritaet;
 
-drop trigger if exists trg_95_kvs_dispoprofile on public.app_state;
-create trigger trg_95_kvs_dispoprofile
-  after insert or update on public.app_state
-  for each row when (new.key = 'state:dispoprofiles')
-  execute function public.kv_spiegel_trg('dispoprofile');
-drop trigger if exists trg_95_kvs_dispoprofile_weg on public.app_state;
-create trigger trg_95_kvs_dispoprofile_weg
-  after delete on public.app_state
-  for each row when (old.key = 'state:dispoprofiles')
-  execute function public.kv_spiegel_trg('dispoprofile');
+-- Le déclencheur : la paire unique trg_95_kv_spiegel, reconstruite depuis le registre.
+select public.kv_spiegel_ausloeser_bauen();
 
 do $$
 begin

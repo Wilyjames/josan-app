@@ -16,9 +16,8 @@
 -- miroir seul (aucune policy d'écriture), tant que l'application écrit le KV.
 --
 -- ROLLBACK :
---   drop trigger if exists trg_95_kvs_praesenz on public.app_state;
---   drop trigger if exists trg_95_kvs_praesenz_weg on public.app_state;
 --   delete from public.kv_spiegel_quellen where domaene = 'praesenz';
+--   select public.kv_spiegel_ausloeser_bauen();
 --   drop function if exists public.kvs_praesenz_paritaet();
 --   drop function if exists public.kvs_praesenz(text, text, bigint, text);
 --   delete from public.tabellen_klassen where tabelle = 'plan_praesenz';
@@ -143,16 +142,8 @@ on conflict (domaene) do update
   set schluessel = excluded.schluessel, praefix = excluded.praefix,
       funktion = excluded.funktion, paritaet = excluded.paritaet;
 
-drop trigger if exists trg_95_kvs_praesenz on public.app_state;
-create trigger trg_95_kvs_praesenz
-  after insert or update on public.app_state
-  for each row when (left(new.key, 14) = 'plan:praesenz:')
-  execute function public.kv_spiegel_trg('praesenz');
-drop trigger if exists trg_95_kvs_praesenz_weg on public.app_state;
-create trigger trg_95_kvs_praesenz_weg
-  after delete on public.app_state
-  for each row when (left(old.key, 14) = 'plan:praesenz:')
-  execute function public.kv_spiegel_trg('praesenz');
+-- Le déclencheur : la paire unique trg_95_kv_spiegel, reconstruite depuis le registre.
+select public.kv_spiegel_ausloeser_bauen();
 
 do $$
 begin

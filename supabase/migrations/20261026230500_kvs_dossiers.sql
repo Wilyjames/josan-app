@@ -11,9 +11,8 @@
 -- state:dossiers (modules/demo/global.js), la table la suit (garde wache2). Lecture : la règle de la clé du KV. Écriture : le miroir seul.
 --
 -- ROLLBACK :
---   drop trigger if exists trg_95_kvs_dossiers on public.app_state;
---   drop trigger if exists trg_95_kvs_dossiers_weg on public.app_state;
 --   delete from public.kv_spiegel_quellen where domaene = 'dossiers';
+--   select public.kv_spiegel_ausloeser_bauen();
 --   drop function if exists public.kvs_dossiers_paritaet();
 --   drop function if exists public.kvs_dossiers(text, text, bigint, text);
 --   delete from public.tabellen_klassen where tabelle = 'dossiers';
@@ -123,16 +122,8 @@ on conflict (domaene) do update
   set schluessel = excluded.schluessel, praefix = excluded.praefix,
       funktion = excluded.funktion, paritaet = excluded.paritaet;
 
-drop trigger if exists trg_95_kvs_dossiers on public.app_state;
-create trigger trg_95_kvs_dossiers
-  after insert or update on public.app_state
-  for each row when (new.key = 'state:dossiers')
-  execute function public.kv_spiegel_trg('dossiers');
-drop trigger if exists trg_95_kvs_dossiers_weg on public.app_state;
-create trigger trg_95_kvs_dossiers_weg
-  after delete on public.app_state
-  for each row when (old.key = 'state:dossiers')
-  execute function public.kv_spiegel_trg('dossiers');
+-- Le déclencheur : la paire unique trg_95_kv_spiegel, reconstruite depuis le registre.
+select public.kv_spiegel_ausloeser_bauen();
 
 do $$
 begin

@@ -16,15 +16,14 @@
 --    une entrée refusée (état hors des sept, `vorlage` absente) est notée dans
 --    kv_spiegel_fehler et n'arrête pas les autres.
 --  · kvs_dokumente_paritaet() : KV ↔ table, comptes et empreintes seulement.
---  · le déclencheur trg_95_kvs_dokumente, ÉTEINT tant que
+--  · la clé entre dans la paire de déclencheurs trg_95_kv_spiegel, ÉTEINTE tant que
 --    app_config.kv_spiegel.dokumente <> 'an'.
 --  · la table entre dans la publication temps réel (sa RLS décide qui reçoit).
 -- Lecture et écriture de l'application : INCHANGÉES (le KV reste la source).
 --
 -- ROLLBACK :
---   drop trigger if exists trg_95_kvs_dokumente on public.app_state;
---   drop trigger if exists trg_95_kvs_dokumente_weg on public.app_state;
 --   delete from public.kv_spiegel_quellen where domaene = 'dokumente';
+--   select public.kv_spiegel_ausloeser_bauen();
 --   drop function if exists public.kvs_dokumente_paritaet();
 --   drop function if exists public.kvs_dokumente(text, text, bigint, text);
 --   alter table public.ausgangsdokumente drop column if exists daten, drop column if exists kv_version;
@@ -144,16 +143,8 @@ on conflict (domaene) do update
   set schluessel = excluded.schluessel, praefix = excluded.praefix,
       funktion = excluded.funktion, paritaet = excluded.paritaet;
 
-drop trigger if exists trg_95_kvs_dokumente on public.app_state;
-create trigger trg_95_kvs_dokumente
-  after insert or update on public.app_state
-  for each row when (new.key = 'state:dokumente')
-  execute function public.kv_spiegel_trg('dokumente');
-drop trigger if exists trg_95_kvs_dokumente_weg on public.app_state;
-create trigger trg_95_kvs_dokumente_weg
-  after delete on public.app_state
-  for each row when (old.key = 'state:dokumente')
-  execute function public.kv_spiegel_trg('dokumente');
+-- Le déclencheur : la paire unique trg_95_kv_spiegel, reconstruite depuis le registre.
+select public.kv_spiegel_ausloeser_bauen();
 
 do $$
 begin

@@ -21,8 +21,8 @@
 --    kv_spiegel_fehler, les autres passent.
 --
 -- ROLLBACK :
---   drop trigger if exists trg_95_kvs_kaskaden on public.app_state;
 --   delete from public.kv_spiegel_quellen where domaene = 'kaskaden';
+--   select public.kv_spiegel_ausloeser_bauen();
 --   drop function if exists public.kvs_kaskaden_paritaet();
 --   drop function if exists public.kvs_kaskaden(text, text, bigint, text);
 --   delete from public.kaskaden where daten is not null;   -- les seules lignes posées par le miroir
@@ -116,11 +116,8 @@ on conflict (domaene) do update
   set schluessel = excluded.schluessel, praefix = excluded.praefix,
       funktion = excluded.funktion, paritaet = excluded.paritaet;
 
-drop trigger if exists trg_95_kvs_kaskaden on public.app_state;
-create trigger trg_95_kvs_kaskaden
-  after insert or update on public.app_state
-  for each row when (new.key = 'state:kaskade_journal')
-  execute function public.kv_spiegel_trg('kaskaden');
+-- Le déclencheur : la paire unique trg_95_kv_spiegel, reconstruite depuis le registre.
+select public.kv_spiegel_ausloeser_bauen();
 
 do $$
 begin

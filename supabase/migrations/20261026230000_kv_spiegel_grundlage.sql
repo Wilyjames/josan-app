@@ -14,10 +14,16 @@
 --  ② kv_spiegel_an(domaine) : l'interrupteur, lu dans app_config
 --     'kv_spiegel' = { "<domaine>": "an" }. ABSENT = ÉTEINT : aucune ligne
 --     app_config n'est posée ici, le comportement d'aujourd'hui ne change pas.
---  ③ kv_spiegel_trg() : le déclencheur générique sur app_state. Chaque étape
---     pose SON déclencheur avec une clause WHEN sur SA clé : les autres clés
---     ne paient rien. Le miroir ne fait JAMAIS échouer l'écriture du KV —
---     toute erreur va dans kv_spiegel_fehler (② du gabarit : on observe).
+--  ③ UNE SEULE PAIRE de déclencheurs sur app_state, trg_95_kv_spiegel (insert/
+--     update) et trg_95_kv_spiegel_weg (delete), que kv_spiegel_ausloeser_bauen()
+--     reconstruit depuis le registre ① à la fin de chaque étape. Leur clause
+--     WHEN ne compare la clé qu'à des CONSTANTES (`key in (…)`, `left(key, n)
+--     = '…'`) : une clé non miroitée ne paie ni appel de fonction ni événement
+--     AFTER. Une clé miroitée appelle kv_spiegel_trg(), qui lit l'interrupteur
+--     (app_config par sa clé primaire) et rend la main s'il est coupé.
+--     Mesuré : scripts/w2-kv/trigger-messung.mjs, résultats dans KV-PLAN.md.
+--     Le miroir ne fait JAMAIS échouer l'écriture du KV — toute erreur va dans
+--     kv_spiegel_fehler (② du gabarit : on observe).
 --  ④ kv_eintraege / kv_aenderungen : lire une valeur KV comme des entrées
 --     (liste d'objets à `id`, ou objet indexé), et le diff ancien → nouveau.
 --  ⑤ kv_spiegel_angleichen(domaine, anwenden) : le BACKFILL, idempotent ;
@@ -35,7 +41,8 @@
 --   update app_config set value = value - '<domaine>' where key = 'kv_spiegel';  (coupe le miroir)
 --   -- ou tout retirer :
 --   drop function if exists public.kv_spiegel_angleichen(text, boolean);
---   drop function if exists public.kv_spiegel_trg() cascade;   -- emporte les déclencheurs des étapes
+--   drop function if exists public.kv_spiegel_trg() cascade;   -- emporte la paire trg_95_kv_spiegel*
+--   drop function if exists public.kv_spiegel_ausloeser_bauen();
 --   drop function if exists public.kv_aenderungen(text, text, text);
 --   drop function if exists public.kv_eintraege(text, text);
 --   drop function if exists public.kv_lesbar(text, text);
@@ -53,6 +60,7 @@ create table if not exists public.kv_spiegel_quellen (
   praefix    boolean not null default false,
   funktion   text not null check (funktion ~ '^kvs_[a-z0-9_]{1,50}$'),
   paritaet   text not null check (paritaet ~ '^kvs_[a-z0-9_]{1,50}$'),
+  weitere_schluessel text[] not null default '{}',   -- d'autres clés exactes du même domaine
   angelegt_am timestamptz not null default now()
 );
 alter table public.kv_spiegel_quellen enable row level security;
@@ -183,9 +191,10 @@ as $$
 $$;
 
 -- ③ --------------------------------------------------------------------------
--- tg_argv[0] = le domaine. La fonction du domaine reçoit (alt, neu, version,
--- clé) ; alt NULL veut dire « tout aligner sur neu » (insertion de la clé,
--- backfill). Une erreur ne remonte JAMAIS à l'écriture du KV.
+-- Le domaine se retrouve par la clé dans le registre ; la fonction du domaine
+-- reçoit (alt, neu, version, clé) ; alt NULL veut dire « tout aligner sur
+-- neu » (insertion de la clé, backfill). Une erreur ne remonte JAMAIS à
+-- l'écriture du KV.
 create or replace function public.kv_spiegel_trg()
 returns trigger
 language plpgsql
@@ -193,14 +202,13 @@ security definer
 set search_path = public, pg_temp
 as $$
 declare
-  v_dom  text := tg_argv[0];
+  v_dom  text;
   v_fn   text;
   v_alt  text;
   v_neu  text;
   v_ver  bigint;
   v_key  text;
 begin
-  if not public.kv_spiegel_an(v_dom) then return null; end if;
   if tg_op = 'DELETE' then
     v_key := old.key; v_alt := old.value; v_neu := null; v_ver := old.version;
   elsif tg_op = 'INSERT' then
@@ -209,8 +217,14 @@ begin
     if new.value is not distinct from old.value then return null; end if;
     v_key := new.key; v_alt := old.value; v_neu := new.value; v_ver := new.version;
   end if;
-  select q.funktion into v_fn from public.kv_spiegel_quellen q where q.domaene = v_dom;
-  if v_fn is null then return null; end if;
+  select q.domaene, q.funktion into v_dom, v_fn
+    from public.kv_spiegel_quellen q
+   where (not q.praefix and q.schluessel = v_key)
+      or v_key = any (q.weitere_schluessel)
+      or (q.praefix and left(v_key, length(q.schluessel)) = q.schluessel)
+   order by q.praefix, q.domaene
+   limit 1;
+  if v_fn is null or not public.kv_spiegel_an(v_dom) then return null; end if;
   begin
     execute format('select public.%I($1, $2, $3, $4)', v_fn) using v_alt, v_neu, v_ver, v_key;
   exception when others then
@@ -221,6 +235,46 @@ begin
 end;
 $$;
 revoke all on function public.kv_spiegel_trg() from public, anon, authenticated;
+
+-- La paire de déclencheurs, reconstruite depuis le registre : la clause WHEN
+-- n'est faite QUE de constantes (aucun appel de fonction, aucune lecture de
+-- table) — c'est elle que paie CHAQUE écriture du KV.
+create or replace function public.kv_spiegel_ausloeser_bauen()
+returns text
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_exakt text[];
+  v_praef text[];
+  v_teile text[];
+  v_bed   text;
+begin
+  select coalesce(array_agg(distinct k order by k), '{}') into v_exakt
+    from (select q.schluessel k from public.kv_spiegel_quellen q where not q.praefix
+          union select unnest(q.weitere_schluessel) from public.kv_spiegel_quellen q) x;
+  select coalesce(array_agg(distinct q.schluessel order by q.schluessel), '{}') into v_praef
+    from public.kv_spiegel_quellen q where q.praefix;
+  drop trigger if exists trg_95_kv_spiegel on public.app_state;
+  drop trigger if exists trg_95_kv_spiegel_weg on public.app_state;
+  if cardinality(v_exakt) + cardinality(v_praef) = 0 then return null; end if;
+  v_teile := '{}';
+  if cardinality(v_exakt) > 0 then
+    v_teile := v_teile || format('%%1$s.key in (%s)',
+      (select string_agg(quote_literal(k), ', ') from unnest(v_exakt) k));
+  end if;
+  v_teile := v_teile || coalesce((select array_agg(format('left(%%1$s.key, %s) = %s', length(p), quote_literal(p)))
+                                    from unnest(v_praef) p), '{}');
+  v_bed := array_to_string(v_teile, ' or ');
+  execute format('create trigger trg_95_kv_spiegel after insert or update on public.app_state '
+                 'for each row when (%s) execute function public.kv_spiegel_trg()', format(v_bed, 'new'));
+  execute format('create trigger trg_95_kv_spiegel_weg after delete on public.app_state '
+                 'for each row when (%s) execute function public.kv_spiegel_trg()', format(v_bed, 'old'));
+  return format(v_bed, 'new');
+end;
+$$;
+revoke all on function public.kv_spiegel_ausloeser_bauen() from public, anon, authenticated, service_role;
 
 -- ⑤ --------------------------------------------------------------------------
 create or replace function public.kv_spiegel_angleichen(p_domaene text, p_anwenden boolean default false)

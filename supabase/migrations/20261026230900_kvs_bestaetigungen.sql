@@ -16,8 +16,8 @@
 -- n'efface rien. La parité le dit (`ueberzaehlig`) au lieu de le cacher.
 --
 -- ROLLBACK :
---   drop trigger if exists trg_95_kvs_bestaetigungen on public.app_state;
 --   delete from public.kv_spiegel_quellen where domaene = 'bestaetigungen';
+--   select public.kv_spiegel_ausloeser_bauen();
 --   drop function if exists public.kvs_bestaetigungen_paritaet();
 --   drop function if exists public.kvs_bestaetigungen(text, text, bigint, text);
 -- =============================================================================
@@ -63,14 +63,12 @@ as $$
 $$;
 revoke all on function public.kvs_bestaetigungen_paritaet() from public, anon, authenticated;
 
-insert into public.kv_spiegel_quellen (domaene, schluessel, praefix, funktion, paritaet)
-values ('bestaetigungen', 'state:conf2', false, 'kvs_bestaetigungen', 'kvs_bestaetigungen_paritaet')
+insert into public.kv_spiegel_quellen (domaene, schluessel, praefix, funktion, paritaet, weitere_schluessel)
+values ('bestaetigungen', 'state:conf2', false, 'kvs_bestaetigungen', 'kvs_bestaetigungen_paritaet', array['state:conf'])
 on conflict (domaene) do update
   set schluessel = excluded.schluessel, praefix = excluded.praefix,
-      funktion = excluded.funktion, paritaet = excluded.paritaet;
+      funktion = excluded.funktion, paritaet = excluded.paritaet,
+      weitere_schluessel = excluded.weitere_schluessel;
 
-drop trigger if exists trg_95_kvs_bestaetigungen on public.app_state;
-create trigger trg_95_kvs_bestaetigungen
-  after insert or update on public.app_state
-  for each row when (new.key in ('state:conf2', 'state:conf'))
-  execute function public.kv_spiegel_trg('bestaetigungen');
+-- Le déclencheur : la paire unique trg_95_kv_spiegel, reconstruite depuis le registre.
+select public.kv_spiegel_ausloeser_bauen();

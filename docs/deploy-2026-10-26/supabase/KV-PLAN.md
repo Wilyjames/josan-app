@@ -31,6 +31,38 @@ node scripts/w2-kv/kv-spiegel.mjs anwenden <domaine> --ref <ref> --ja
 node scripts/w2-kv/kv-spiegel.mjs paritaet alle            # Production, lecture seule
 ```
 
+## Coût sur le chemin chaud (mesuré, PGlite)
+
+`app_state` représente 53 % du temps de la base en Production. Le miroir ne doit donc rien
+coûter aux clés qu'il ne copie pas. `scripts/w2-kv/trigger-messung.mjs` mesure ce coût sur
+une seule base PGlite, avec toutes les migrations. Les scénarios alternent sur 9 tours de
+1 000 écritures, et le tableau donne la médiane en µs par écriture. PGlite n'est pas la
+Production : ces chiffres se comparent entre scénarios, pas aux temps de la Production.
+
+| Scénario | µs/écriture | Écart |
+|---|---|---|
+| A — sans miroir, clé ordinaire | 576 | — |
+| B — miroirs posés, clé ordinaire | 577 | **+1** (bruit ; A rejoué seul varie de ±20) |
+| C0 — sans miroir, `state:dokumente` (50 documents) | 744 | — |
+| C — miroir posé, interrupteur **coupé** | 934 | +190 |
+| D — miroir posé, **allumé** (1 document change sur 50) | 2 234 | +1 490 |
+
+- **Conception retenue après mesure.** Une seule paire de déclencheurs (`trg_95_kv_spiegel`,
+  `trg_95_kv_spiegel_weg`) est reconstruite depuis le registre par
+  `kv_spiegel_ausloeser_bauen()`. Sa clause WHEN n'est faite que de constantes
+  (`key in (…)`, `left(key, n) = '…'`).
+- **Ce qui a été écarté.** La première version posait 13 déclencheurs, avec la fonction
+  d'interrupteur dans chaque clause WHEN. Elle coûtait **+224 µs à chaque écriture**, même sur
+  une clé non miroitée.
+- **Lecture de l'interrupteur** : uniquement pour les clés miroitées, `Index Scan using
+  app_config_pkey`.
+- **Ordre de grandeur en Production, clés miroitées coupées.** Les 8 clés concernées ont reçu
+  environ 29 000 écritures entre le 22.10 et le 26.10. À +0,19 ms chacune, cela fait environ
+  5,5 s en 4 jours, à comparer aux 6,4 Mo réécrits par chaque écriture de `state:dokumente`.
+- **Interrupteur allumé.** Le coût D correspond à la lecture de l'ancienne et de la nouvelle
+  valeur. Il dure seulement la phase de double écriture d'un domaine, qui s'allume un domaine
+  à la fois.
+
 ## Inventaire et ordre (bénéfice mesuré d'abord, puis le risque)
 
 | # | Clé (Prod) | Taille · versions 22.10→26.10 | Table | État |
