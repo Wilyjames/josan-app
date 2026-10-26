@@ -95,9 +95,11 @@ Deno.serve(async (req) => {
     if (!jwt) return json({ error: "Nicht angemeldet" }, 401);
     const { data: u, error: uErr } = await admin.auth.getUser(jwt);
     if (uErr || !u?.user) return json({ error: "Nicht angemeldet" }, 401);
-    const { data: prof } = await admin.from("profiles").select("role,drole,droles").eq("id", u.user.id).maybeSingle();
+    // A02 (26.10.2026) : meme garde qu'admin-accounts — un compte EXPLICITEMENT
+    // desactive (aktiv = false) perd la main ; NULL (comptes anciens) passe.
+    const { data: prof } = await admin.from("profiles").select("role,drole,droles,aktiv").eq("id", u.user.id).maybeSingle();
     const rollen = [prof?.drole, ...(Array.isArray(prof?.droles) ? prof.droles : [])];
-    if (!(prof?.role === "disposition" && rollen.some((r) => r === "master" || r === "chefin")))
+    if (!(prof?.aktiv !== false && prof?.role === "disposition" && rollen.some((r) => r === "master" || r === "chefin")))
       return json({ error: "Keine Berechtigung" }, 403);
 
     let phase: string | number = "alle";
