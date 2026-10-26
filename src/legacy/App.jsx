@@ -32,7 +32,7 @@ import { LOGO } from "../lib/logo.js";
 // 03.09 (renvoi de la vague 2) : un NOM de chantier n est pas une adresse. Seul
 // point de passage autorise vers le carnet — il rend "" au lieu de deviner.
 import { baustellenAdresse } from "../lib/baustellen-adresse.js";
-import { LANG, tt, ttSatz, ttFor, LANGS, setActiveLang, activeLocale, uebersetzungenLaden } from "../i18n.js";
+import { LANG, tt, ttSatz, ttFor, activeLocale } from "../i18n.js";
 import { supabase } from "../supabase.js";
 import { eigeneUnterweisungen } from "../lib/eigene-unterweisungen.js";
 import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker, zukunftsWochen, monatsLeiste, berlinDatum, berlinTag, berlinTageDiff } from "../lib/dates.js";
@@ -1044,19 +1044,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   // n°307 : ce que CETTE session a déjà inscrit dans l'annuaire Dispo. Tenu ici,
   // au-dessus de l'écran Disposition, pour survivre à ses montages/démontages.
   const dpEintragRef=useRef(null);
-  // 08.10.2026 · Wortlaut 474 (constat de la fenêtre du film, turc, 430 px) :
-  // la langue choisie par le Mitarbeiter traduisait sa barre d'onglets (mots
-  // du dictionnaire de base) mais laissait en allemand la Zeiterfassung du
-  // Sakra et l'alerte du Leistungsnachweis jusqu'au prochain changement
-  // d'onglet. Les traductions complètes arrivent APRÈS ce rendu (i18n.auto.js,
-  // chargé à la demande) ; leur signal, « josan:sprache-bereit », ne
-  // redessinait qu'AuthGate, dont l'enfant (cette App) garde le même élément
-  // et ne se redessine donc pas. L'App écoute elle-même le signal.
-  const[,setSprachStand]=useState(0);
-  useEffect(()=>{if(typeof window==="undefined")return undefined;
-    const bereit=()=>setSprachStand(n=>n+1);
-    window.addEventListener("josan:sprache-bereit",bereit);
-    return()=>window.removeEventListener("josan:sprache-bereit",bereit);},[]);
+  // 26.10.2026 — l'écoute de « josan:sprache-bereit » est partie avec les langues (WP4).
   // Mode démo : interrupteur (Master/Chefin) persisté en session ; rechargement propre au bascule.
   const demoOn=typeof sessionStorage!=="undefined"&&sessionStorage.getItem("josan_demo")==="1";
   // 02.10.2026 · Wortlaut 346 et 347 : LE TUTORIAL. Une feuille posee a la
@@ -3086,12 +3074,6 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // 02.10.2026 · SMART v1 §5 : la ligne du compas du Lohn, même chemin.
     lohnIstAbweichung};
 
-  setActiveLang((screen==="ma"&&session?.name)
-    // n°322 : la LANGUE de l'homme se perdait sur une espace — il lisait son
-    // app en allemand alors que son dossier disait « ro ».
-    ?((maByName(data?.stammdaten,session.name)?.sprache)||ui.lang||"de")
-    :(ui.lang||"de"));
-
   // Connecté via un compte, mais AUCUNE donnée en base → import (Disposition) ou patienter (Mitarbeiter)
   if(account&&!data)
     return(<div className="app-bg"><style>{css}</style>{demoBanner}
@@ -3278,7 +3260,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       <button className="demo-exit" onClick={()=>setDemoMode(false)} title={tt("Demo-Modus beenden")}>✕</button>
     </div>}
     {welcome&&<WelcomeSplash {...welcome} onDone={()=>setWelcome(null)}/>}
-    {screen==="landing"&&<Login data={data} ui={ui} setUi={setUi} onFile={()=>fileRef.current.click()} onDemo={useDemo} onSharePoint={importSharePoint}
+    {screen==="landing"&&<Login data={data} onFile={()=>fileRef.current.click()} onDemo={useDemo} onSharePoint={importSharePoint}
       onDispo={(pin,role)=>{const p=String(pin||"");if(!p)return "Bitte PIN eingeben.";
         const sd=data?.stammdaten;
         if(role==="master"){
@@ -3357,7 +3339,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
 // ================================================================
 // LOGIN
 // ================================================================
-function Login({data,onFile,onDemo,onDispo,onMA,ui,setUi,onSharePoint}){
+function Login({data,onFile,onDemo,onDispo,onMA,onSharePoint}){
   const[tab,setTab]=useState("ma");const[sel,setSel]=useState("");const[pin,setPin]=useState("");
   const[dpin,setDpin]=useState("");const[dsel,setDsel]=useState("master");const[err,setErr]=useState("");
   const names=data?data.stammdaten.mitarbeiter.map(m=>m.name):[];
@@ -3376,9 +3358,6 @@ function Login({data,onFile,onDemo,onDispo,onMA,ui,setUi,onSharePoint}){
       </div></div>
     <div className="lg-form">
       <div className="lg-card">
-        {setUi&&<JosanWahl className="lang-sel lg-lang no-print" value={(ui&&ui.lang)||"de"} title={tt("Sprache / Language")}
-          onChange={e=>setUi({...ui,lang:e.target.value})}>
-          {LANGS.map(([k,l])=><option key={k} value={k}>{l}</option>)}</JosanWahl>}
         <div className="seg"><button className={tab==="ma"?"on":""} onClick={()=>{setTab("ma");setErr("");}}>{tt("Mitarbeiter")}</button>
           <button className={tab==="dispo"?"on":""} onClick={()=>{setTab("dispo");setErr("");}}>{tt("Disposition")}</button></div>
         {tab==="ma"?(<>
@@ -5604,7 +5583,6 @@ function Dispo(props){
           {/* m-dup : outils déjà présents dans le pied du tiroir ☰ → masqués sur
               petit écran pour que la barre tienne sur UNE ligne (titre lisible). */}
           <button className="mbt m-dup" title={tt("Hell / Dunkel")} onClick={()=>setUi({...ui,theme:ui.theme==="dunkel"?"hell":"dunkel"})}>{ui.theme==="dunkel"?"☀️":"🌙"}</button>
-          <JosanWahl className="mbt-lang" value={ui.lang||"de"} title={tt("Sprache / Language")} onChange={e=>setUi({...ui,lang:e.target.value})}>{LANGS.map(([k,l])=><option key={k} value={k}>{l}</option>)}</JosanWahl>
           <button className="mbt m-dup" title={tt("Passwort ändern")} onClick={()=>setPwModal(true)}>🔑</button>
           <button className="mbt" title={tt("Abmelden")} onClick={onHome}>{I.logout}</button>
         </div>
@@ -12855,19 +12833,6 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   // `namensSchluessel`, pour qu'une graphie divergente ne fasse pas deux
   // messages identiques vers le même téléphone.
   const names=useMemo(()=>planEmpfaenger(eins),[eins]);
-  // 12.10.2026 — LE PLAN PARTAIT À MOITIÉ TRADUIT. Mesuré sur l'aperçu de
-  // l'image : un Mitarbeiter de fiche turque lisait « Merhaba » mais
-  // « AUFTRAG » et « Noch nicht bestätigt ». Une Disposition qui travaille
-  // en allemand ne charge jamais le dictionnaire complet
-  // (`uebersetzungenLaden` ne part qu'avec la langue de l'écran) : `ttFor`
-  // ne trouvait que le noyau. Il se charge donc dès qu'un destinataire parle
-  // une autre langue, et l'écran se redessine quand il arrive (texte, image,
-  // envoi in-app).
-  const[woerterDa,setWoerterDa]=useState(0);
-  const fremdeSprache=names.map(n=>spracheVon(data.stammdaten,n)).find(s=>s&&s!=="de")||"";
-  useEffect(()=>{if(!fremdeSprache)return undefined;let weg=false;
-    uebersetzungenLaden(fremdeSprache).then(ok=>{if(ok&&!weg)setWoerterDa(x=>x+1);});
-    return()=>{weg=true;};},[fremdeSprache]);
   // n°322 : le TÉLÉPHONE se perdait sur une espace — le lien WhatsApp partait
   // vide et le plan de la semaine n'atteignait jamais l'homme.
   const telOf=(n)=>maByName(data.stammdaten,n)?.tel||"";
@@ -13039,7 +13004,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   const curBegleit=cur?planBildBegleittext(cur,week,eins,wi,hinweise,data.stammdaten,{sprache:curSprache}):"";
   // le texte complet et l'état des réponses disent tout ce que l'image
   // dessine : si l'un change, l'image aussi
-  const bildFuer=cur?`${week.tag}|${cur}|${curMsg}|${eins.filter(e=>gleicherName(e.name,cur)).map(curStatus).join(",")}|${woerterDa}`:"";
+  const bildFuer=cur?`${week.tag}|${cur}|${curMsg}|${eins.filter(e=>gleicherName(e.name,cur)).map(curStatus).join(",")}`:"";
   useEffect(()=>{
     if(!curModell){setBild(null);return undefined;}
     let weg=false,meineUrl=null;
@@ -18075,18 +18040,13 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
         Wilfrid a nomme le profil, et lui seul pose ce que tout le monde
         recevra. */}
     {drole==="master"&&<Sec n="🔤" t="ANZEIGE — STANDARD FÜR ALLE"
-      sub="Sprache, Schriftart und Schriftgröße, die für jeden gelten, der sich anmeldet. Nur der Administrator ändert das für die ganze App. Jede Person kann für sich selbst davon abweichen; diese Abweichung bleibt auf ihrem Gerät und ändert nichts für die anderen.">
+      sub="Schriftart und Schriftgröße, die für jeden gelten, der sich anmeldet. Nur der Administrator ändert das für die ganze App. Jede Person kann für sich selbst davon abweichen; diese Abweichung bleibt auf ihrem Gerät und ändert nichts für die anderen.">
       <div style={{display:"flex",gap:10,flexWrap:"wrap",alignItems:"flex-end"}}>
         <label className="lbl" style={{flex:"1 1 220px",margin:0}}>{tt("Standard-Schriftart")}
           <JosanWahl className="inp" value={(ui&&ui.standard&&ui.standard.schrift)||"standard"}
             style={{fontFamily:(SCHRIFTEN.find(x=>x.id===((ui&&ui.standard&&ui.standard.schrift)||"standard"))||SCHRIFTEN[0]).stack}}
             onChange={e=>setUiStandard({...((ui&&ui.standard)||{}),schrift:e.target.value})}>
             {SCHRIFTEN.map(s2=><option key={s2.id} value={s2.id} style={{fontFamily:s2.stack}}>{tt(s2.label)}</option>)}
-          </JosanWahl></label>
-        <label className="lbl" style={{flex:"0 1 180px",margin:0}}>{tt("Standard-Sprache")}
-          <JosanWahl className="inp" value={(ui&&ui.standard&&ui.standard.lang)||"de"}
-            onChange={e=>setUiStandard({...((ui&&ui.standard)||{}),lang:e.target.value})}>
-            {LANGS.map(([k,l])=><option key={k} value={k}>{l}</option>)}
           </JosanWahl></label>
         <label className="lbl" style={{flex:"0 1 200px",margin:0}}>{tt("Standard-Schriftgröße")}
           <JosanWahl className="inp" value={String((ui&&ui.standard&&ui.standard.fsProzent)||100)}
@@ -19346,7 +19306,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
           {maSuche.trim()&&!n?<span className="muted" style={{fontSize:13}}>{tt("Kein Mitarbeiter gefunden")}</span>:null}
         </div>;})()}
       <div className="table-scroll ts-karten"><table className="tbl tbl-karten stamm-mitarbeiter">
-        <thead><tr><th>{tt("Name")}</th><th>{tt("Startpunkt")}</th><th>{tt("Telefon")}</th><th>{tt("Geburtstag")}</th><th>E-Mail</th><th>{tt("Sprache / Language")}</th><th>{tt("Urlaub/J.")}</th>{isAdmin&&<th>{tt("Konto")}</th>}<th/></tr></thead>{/* 25.10 (Wilfrid) : les colonnes SAP-Nr. et Share-ID sont RETIREES — ces deux numeros appartiennent a la Baustelle du jour, pas a l homme : ils se lisent au Wochenplan (lib/maKennungen.js) */}
+        <thead><tr><th>{tt("Name")}</th><th>{tt("Startpunkt")}</th><th>{tt("Telefon")}</th><th>{tt("Geburtstag")}</th><th>E-Mail</th><th>{tt("Urlaub/J.")}</th>{isAdmin&&<th>{tt("Konto")}</th>}<th/></tr></thead>{/* 25.10 (Wilfrid) : les colonnes SAP-Nr. et Share-ID sont RETIREES — ces deux numeros appartiennent a la Baustelle du jour, pas a l homme : ils se lisent au Wochenplan (lib/maKennungen.js) */}
         {/* ============================================================
             06.09.2026 · S75/KONF2 — LA LIGNE QU'AUCUN INSTRUMENT NE SAVAIT
             DÉSIGNER. Le nom d'un Mitarbeiter vit dans un `<input>` (ligne
@@ -19370,24 +19330,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
             anzeigen={formatTel} normalisieren={normTel} placeholder="+49 …" onSpeichern={v=>upd(m.id,"tel",v)}/></td>
           <td data-lbl={tt("Geburtstag")}><DatumFeld className="inp cell" value={m.geburtstag||""} onChange={e=>upd(m.id,"geburtstag",e.target.value)}/></td>
           <td data-lbl="E-Mail"><StammTextFeld className="inp cell" type="email" wert={m.email||""} title={m.email||undefined} placeholder="—" onSpeichern={v=>upd(m.id,"email",v)}/></td>
-          {/* ============================================================
-              05.09.2026 — S21 · LA LANGUE DE L'HOMME N'AVAIT PAS DE PORTE DU
-              COTE DE LA MAISON.
-              MESURE (S21) : `m.sprache` decide de la langue de SES ecrans et
-              de SES cloches (`ttFor`, canal du Mitarbeiter) — et le seul
-              endroit ou elle se reglait etait le selecteur en tete de l'app
-              du Mitarbeiter LUI-MEME. Le nouvel embauche recevait donc sa
-              premiere Schicht, sa premiere cloche et son premier ecran de
-              Bestaetigung en allemand, quelle que soit la langue notee a
-              l'embauche ; et l'« Ansicht als Mitarbeiter » de l'Administrator
-              est LECTURE SEULE par doctrine (n°303) — elle ne pouvait pas
-              servir non plus. S21 demande `ro` des la fiche, S22/S23 exigent
-              la cloche « dans SA langue ». La voici, a l'endroit ou l'homme
-              est cree, tracee comme les autres champs (`upd` ecrit
-              `mitarbeiter_geaendert` au Verlauf).
-              ============================================================ */}
-          <td data-lbl={tt("Sprache / Language")}><JosanWahl className="inp cell w-menge" title={tt("Sprache der App (Mitarbeiter-Ansicht)")} value={m.sprache||"de"} onChange={e=>upd(m.id,"sprache",e.target.value)}>
-            {LANGS.map(([k])=><option key={k} value={k}>{k.toUpperCase()}</option>)}</JosanWahl></td>
+          {/* 26.10.2026 — la colonne « Sprache » (S21) est partie : la maison ne parle plus qu'allemand ; `m.sprache` reste en base, l'écran l'ignore. */}
           {/* la largeur nommee `.w-menge` (6ch) remplace le 62 px en dur — elle
               retombe a 100 % sous 390 px par la regle de la maison (l.89). */}
           <td data-lbl={tt("Urlaub/J.")}><GeduldigesFeld className="inp cell w-menge" ankerName="ma-urlaubtage" type="number" min="0" value={m.urlaubTage??""} placeholder={String(sd.urlaubTage||25)} title={tt("Urlaubsanspruch pro Jahr (leer = Standard)")}
@@ -19857,11 +19800,6 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
             onglet, sous drapeau fermé (rend null tant que la bascule ne
             s'ouvre pas, concept KONZEPT-TUTORIAL-INTEGRIERT-2026-10-12.md). */}
         <TutorialAnstoss profil="mitarbeiter" sicht={tab} onOeffnen={onTutorial}/>
-        <JosanWahl className="lang-sel ma-lang" disabled={nurLesen}
-          title={nurLesen?tt(MA_ANSICHT_SPERRWORT):tt("Sprache / Language")} value={me?.sprache||"de"}
-          onChange={e=>{if(nurLesen)return sperrHinweis();const v=e.target.value;
-            setStammdaten({...data.stammdaten,mitarbeiter:data.stammdaten.mitarbeiter.map(x=>x.id===me?.id?{...x,sprache:v}:x)});}}>
-          {LANGS.map(([k])=><option key={k} value={k}>{{de:"🇩🇪",fr:"🇫🇷",en:"🇬🇧",tr:"🇹🇷",pl:"🇵🇱",ro:"🇷🇴"}[k]} {k.toUpperCase()}</option>)}</JosanWahl>
         <button className="iconbtn" title={tt("Suchen")} onClick={()=>setMaSuche(true)}>🔎</button>
         {/* ============================================================
             24.09.2026, ordre de Wilfrid, en regardant son telephone :
@@ -21885,11 +21823,8 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
             if(v==="")setUiWieImHaus("schrift"); else setUi({...ui,schrift:v});}}>
           <option value="">{tt("Wie im Haus")}</option>
           {SCHRIFTEN.map(s2=><option key={s2.id} value={s2.id} style={{fontFamily:s2.stack}}>{tt(s2.label)}</option>)}</JosanWahl></label>
-      <div className="hint">{tt("Diese drei Einstellungen bleiben auf diesem Gerät. Deine Sprache dagegen gehört zu deinem Dossier — sie folgt dir auf jedes Gerät, und du stellst sie gleich hier darunter ein.")}</div></Sec>
-    <Sec n="🌐" t="SPRACHE, GEBURTSTAG & NOTFALLKONTAKT">
-      <label className="lbl">{tt("Sprache der App (Mitarbeiter-Ansicht)")}
-        <JosanWahl className="inp" value={me.sprache||"de"} disabled={nurLesen} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onChange={e=>{if(nurLesen)return sperrHinweis();updMe({sprache:e.target.value});toast(tt("Sprache gespeichert"));}}>
-          {LANGS.map(([k,l])=><option key={k} value={k}>{l}</option>)}</JosanWahl></label>
+      <div className="hint">{tt("Diese drei Einstellungen bleiben auf diesem Gerät.")}</div></Sec>
+    <Sec n="🌐" t="GEBURTSTAG & NOTFALLKONTAKT">
       <label className="lbl">{tt("Geburtstag")} 🎂
         <DatumFeld className="inp" defaultValue={me.geburtstag||""} {...nurLesenFeld}
           onBlur={e=>{if(nurLesen)return;const v=e.target.value;if(v!==(me.geburtstag||"")){updMe({geburtstag:v});toast(tt("Geburtstag gespeichert — wir denken an dich!"));}}}/></label>
@@ -21933,15 +21868,12 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
 // ---------- V13: Erst-Login (Premium-Willkommen) ----------
 function FirstLogin({me,sd,setStammdaten,toast}){
   const[step,setStep]=useState(0);
-  const[lang,setLang]=useState(me.sprache||LANG||"de");
   const[nfName,setNfName]=useState(me.notfallName||"");
   const[nfTel,setNfTel]=useState(me.notfallTel||"");
   const[gb,setGb]=useState(me.geburtstag||"");
   const patch=(extra)=>setStammdaten({...sd,mitarbeiter:(sd.mitarbeiter||[]).map(m=>m.id===me.id?{...m,...extra,setupOk:true}:m)});
-  // Change la langue en direct : met à jour la langue du Mitarbeiter → l'app se réaffiche aussitôt.
-  const updLang=(k)=>{setLang(k);setStammdaten({...sd,mitarbeiter:(sd.mitarbeiter||[]).map(m=>m.id===me.id?{...m,sprache:k}:m)});};
   const save=()=>{
-    patch({sprache:lang,notfallName:clean(nfName),notfallTel:normTel(nfTel),geburtstag:gb||""});
+    patch({notfallName:clean(nfName),notfallTel:normTel(nfTel),geburtstag:gb||""});
     toast(tt("Willkommen an Bord! Profil eingerichtet ✓"));};
   const vor=(me.name||"").split(" ")[0];
   return(<div className="modal-bg fl-bg"><div className="fl-card">
@@ -21955,12 +21887,7 @@ function FirstLogin({me,sd,setStammdaten,toast}){
     </div>
     <div className="fl-body">
       {step===0&&<>
-        <div className="fl-h">{tt("Deine Sprache")} 🌍</div>
-        <div className="fl-langs">
-          {LANGS.map(([k,l])=>(<button key={k} className={"fl-lang"+(lang===k?" on":"")} onClick={()=>updLang(k)}>
-            {{de:"🇩🇪",fr:"🇫🇷",en:"🇬🇧",tr:"🇹🇷",pl:"🇵🇱",ro:"🇷🇴"}[k]}<span>{l}</span></button>))}
-        </div>
-        <div className="fl-h" style={{marginTop:16}}>{tt("Dein Geburtstag")} 🎂</div>
+        <div className="fl-h">{tt("Dein Geburtstag")} 🎂</div>
         <DatumFeld className="inp" value={gb} onChange={e=>setGb(e.target.value)}/>
         <div className="hint">{tt("Damit das Team dir gratulieren kann — und für die Personalakte.")}</div>
       </>}
@@ -21975,7 +21902,7 @@ function FirstLogin({me,sd,setStammdaten,toast}){
         {step<1?<button className="fl-cta" onClick={()=>setStep(step+1)}>{tt("Weiter")} ›</button>
                :<button className="fl-cta" onClick={save}>🚀 {tt("Los geht's!")}</button>}
       </div>
-      <button className="fl-skip" onClick={()=>patch({sprache:lang})}>{tt("Später einrichten — direkt zur App")}</button>
+      <button className="fl-skip" onClick={()=>patch({})}>{tt("Später einrichten — direkt zur App")}</button>
     </div>
   </div></div>);
 }
