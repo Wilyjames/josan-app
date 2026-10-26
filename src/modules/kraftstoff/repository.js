@@ -1510,7 +1510,7 @@ const kv = {
       anfragen: S.anfragen.map((x) => (x.id === tx.anfrageId ? { ...x, fehlendesGeld: true } : x)) });
     await logEreignis({ domaene: "kraftstoff", aktion: "vorschuss_fehlend", akteur: akteur || "Kraftstoff",
       grund: clean(grund), ref: transaktionId,
-      details: { maId, betrag: rund2(tx.betrag), gebucht: rest } }); await belegGlockenZurueckziehen(S, tx.anfrageId); // 27.10.2026 (défaut 4) : la dette est posée, la chasse au Beleg s'arrête
+      details: { maId, betrag: rund2(tx.betrag), gebucht: rest } }); await belegGlockenZurueckziehen(S, tx.anfrageId); if (maId) await melde({ an: "ma:" + maId, typ: "kraftstoff_fehlendes_geld", prioritaet: "wichtig", id: `ks-fehlendes-geld:${transaktionId}:${maId}`, titel: "Fehlendes Geld auf deinem Kraftstoff-Konto", text: `${euro(-rest)} — ${clean(grund)}. Der Betrag steht als offene Schuld auf deinem Kraftstoff-Konto (Saldo ${euro(saldoAus([...S.bewegungen, bewegung].filter((b) => b.maId === maId)))}).`, ziel: { tab: "antr", bereich: "kraftstoff" } }); // 27.10.2026 (défauts 4 et 5) : la chasse au Beleg s'arrête, et la dette SONNE chez l'homme — la boîte de dialogue le promet
     return bewegung;
   },
 
@@ -2715,8 +2715,8 @@ const _kraftstoffRepositoryRoh = {
     const aRz = (S.anfragen || []).find((x) => x.id === alt.anfrageId) || null;
     await monatsTor(aRz ? monatDerAnfrage(aRz) : monatAus(alt.createdAt));
     const neu = { ...alt, status: "erledigt", erledigtArt: art || "zurückgezahlt", erledigtAm: new Date().toISOString() };
-    await sSet(FUELREQ_KEY, { ...S, rueckzahlungen: S.rueckzahlungen.map((r) => (r.id === id ? neu : r)) });
-    if (neu.maId) await melde({ an: "ma:" + neu.maId, typ: "kraftstoff_rueckzahlung",
+    await sSet(FUELREQ_KEY, { ...S, rueckzahlungen: S.rueckzahlungen.map((r) => (r.id === id ? neu : r)) }); const alsSchuld = vorschussAlsSchuld(S, neu.anfrageId); if (alsSchuld) await glockeZurueckziehen("ks-rueckzahlung:" + neu.anfrageId); // 27.10.2026 (défaut 5) : rien n'a été rendu — la dette a déjà sonné (`vorschussFehlend`), la demande se retire, aucun « Danke »
+    if (!alsSchuld && neu.maId) await melde({ an: "ma:" + neu.maId, typ: "kraftstoff_rueckzahlung",
       prioritaet: "normal", id: "ks-rueckzahlung:" + neu.anfrageId,
       titel: "Rückzahlung verbucht", text: `${euro((+neu.betrag).toFixed(2))} — ${neu.erledigtArt}. Danke!`,
       ziel: { tab: "antr", bereich: "kraftstoff" } });
@@ -3141,4 +3141,23 @@ async function belegGlockenZurueckziehen(S, anfrageId) {
     await notificationsRepository.zurueckziehenAlle([3, 7, 14].flatMap((t) =>
       [`ks-beleg-mahnung:${b.id}:${t}`, `ks-beleg-mahnung:${b.id}:${t}:kf`]));
   } catch (e) { console.warn("[kraftstoff] Beleg-Glocken zurückziehen", e); }
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 · AUDIT KRAFTSTOFF (défaut 5) — UNE RÜCKZAHLUNG « SOLDÉE »
+//  PAR L'ARGENT MANQUANT N'EST PAS UNE RÜCKZAHLUNG REÇUE. Vrai quand la
+//  transaction de la demande porte une écriture `storno_vorschuss` que
+//  rien n'a contre-passée : l'homme n'a rien rendu, il doit. Lu sur le
+//  compte, jamais sur le libellé `art` (traduit par l'écran).
+// ------------------------------------------------------------
+function vorschussAlsSchuld(S, anfrageId) {
+  const tx = ((S && S.transaktionen) || []).find((t) => t && t.anfrageId === anfrageId);
+  if (!tx) return false;
+  const bw = (S.bewegungen || []).filter((b) => b && b.grund === "storno_vorschuss" && b.refId === tx.id);
+  return bw.some((b) => !(S.bewegungen || []).some((x) => x && x.grund === "storno_vorschuss_storno" && x.refId === b.id));
+}
+
+async function glockeZurueckziehen(id) {
+  try { await notificationsRepository.zurueckziehen(id); }
+  catch (e) { console.warn("[kraftstoff] Meldung zurückziehen", e); }
 }
