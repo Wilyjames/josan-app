@@ -63,7 +63,7 @@ import {
   feldSetzen, zelleSetzen, entscheidungEintrag,
   D_ZUORDNUNG, D_FREIGABE, D_ANGENOMMEN, D_KORREKTUR,
   Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT,
-} from "./objekt.js";
+} from "./objekt.js"; import { quittungenUebernehmen } from "./quittung.js";
 import { dokumentPdfDatei, messeDokumentPdf, normGabarit } from "./pdf.js";
 import { versandSperre, appMeldungen, managerMeldungen, unterschriftMeldungen } from "./teilen.js";
 import {
@@ -548,7 +548,7 @@ const _ablageRoh = {
     }
     // Le contenu se compare sous la MÊME forme normale des deux côtés : un
     // champ que `normDokument` complète ne doit pas passer pour un changement.
-    const inhalt = (d) => JSON.stringify([d.akte || null, d.zeitraum || null, d.felder, d.tabellen, d.zuErgaenzen]);
+    const inhalt = (d) => JSON.stringify([d.akte || null, d.zeitraum || null, d.felder, d.tabellen, d.zuErgaenzen]); zuErgaenzen = quittungenUebernehmen(letzte.zuErgaenzen, zuErgaenzen); // W2 · 26.10.2026 : la quittance du LN-Manager passe sur la fassung recomposée (dokument/quittung.js)
     const kandidat = normDokument({ ...letzte, akte: nummer || letzte.akte || null, zeitraum, felder, tabellen, zuErgaenzen });
     if (kandidat && inhalt(kandidat) === inhalt(letzte)) return { art: "unveraendert", dokument: letzte };
     const r = neueVersion(letzte, { id: "dok-" + uid(), jetzt, von, grund, felder, tabellen, zuErgaenzen });
@@ -2076,7 +2076,7 @@ export function nachfuehrenUnveraendert(liste, { vorlage, akte = null, anr = nul
     .sort((a, b) => (a.version || 1) - (b.version || 1) || String(a.erstelltAm || "").localeCompare(String(b.erstelltAm || "")))
     .pop() || null;
   if (!letzte) return null;
-  const inhalt = (d) => JSON.stringify([d.akte || null, d.zeitraum || null, d.felder, d.tabellen, d.zuErgaenzen]);
+  const inhalt = (d) => JSON.stringify([d.akte || null, d.zeitraum || null, d.felder, d.tabellen, d.zuErgaenzen]); zuErgaenzen = quittungenUebernehmen(letzte.zuErgaenzen, zuErgaenzen); // W2 · 26.10.2026 : la quittance du LN-Manager passe sur la fassung recomposée (dokument/quittung.js)
   const kandidat = normDokument({ ...letzte, akte: nummer || letzte.akte || null, zeitraum, felder, tabellen, zuErgaenzen });
   return kandidat && inhalt(kandidat) === inhalt(letzte) ? { art: "unveraendert", dokument: letzte } : null;
 }

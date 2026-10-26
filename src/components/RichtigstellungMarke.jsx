@@ -20,7 +20,7 @@
 // ============================================================
 import { useEffect, useState } from "react";
 import { tt } from "../i18n.js";
-import { verlaufListe, verlaufArchiv, richtigstellungsArchiv, richtigstellungenZu,
+import { verlaufListe, richtigstellungsArchivGezielt, richtigstellungenZu,
   richtigstellungenMitArchiv } from "../lib/verlauf.js";
 import { aufSchreiben } from "../lib/storage.js";
 import { berlinZeit } from "../lib/dates.js";
@@ -81,8 +81,8 @@ function logHolen() {
 // ------------------------------------------------------------
 function archivHolen() {
   if (!ARCHIV_CACHE) {
-    ARCHIV_CACHE = Promise.all([logHolen(), verlaufArchiv()])
-      .then(([log, arch]) => richtigstellungsArchiv(arch, log));
+    ARCHIV_CACHE = richtigstellungsArchivGezielt(logHolen());   // 26.10.2026 · W2 P16 : verlaufArchiv() réduit, lu CIBLÉ (lib/verlauf.js)
+    // — seules les tranches qui portent une rectification ou sa cible quittent la base (≈ 33 Mo → quelques tranches).
   }
   return ARCHIV_CACHE;
 }

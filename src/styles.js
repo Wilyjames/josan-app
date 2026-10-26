@@ -1554,7 +1554,7 @@ html{scroll-behavior:smooth}
 .vlf-folgen{margin-top:4px;font-size:var(--fs-sm);font-weight:700;color:${C.primDeep}}
 .vlf-korrigiert,.vlf-korrektur{margin-top:4px;font-size:var(--fs-xs);font-weight:800;
   color:${C.amber}}
-.vlf-korrigiert{opacity:.9}
+.vlf-korrigiert{opacity:.9}.vlf-luecke{font-weight:800;color:${C.amber}} /* 26.10.2026 P16 : la lecture incomplète se voit (ambre, comme la correction) */
 .vlf-korr-akt{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:5px}
 .vlf-ref{margin-top:2px;word-break:break-word}
 [data-theme=dark] .vlf-e{background:#151B24;border-color:#2A3442;border-left-color:${C.prim}}

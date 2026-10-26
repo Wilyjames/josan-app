@@ -85,7 +85,7 @@ export const QUELLEN_REGISTER = Object.freeze({
     operationen: {
       wocheLesen: {
         kv: { autoritativ: "kv:plan:week:<tag>", version: KV_VERSION,
-          schreiber: [{ wer: "planungRepository.writeWeek (KV)", bedingung: "immer" }], kopie: null, topic: [KV_RT] },
+          schreiber: [{ wer: "planungRepository.writeWeek — KV", bedingung: "immer" }], kopie: null, topic: [KV_RT] },   // 26.10.2026 R2 : « — KV », pas « (KV) » : gate-sweep (ruferVon) lisait « X.y (» comme un appel et retirait P5 à writeWeek
         tables: { autoritativ: "rpc:plan_woche_lesen", version: "Empreintes `gelesen` je Kasten (plan_wochen)",
           schreiber: [{ wer: "wocheAblage.ablegen → plan_woche_schreiben", bedingung: "read_from=tables" }],
           kopie: "kv:plan:week:<tag> (kvKopie)", topic: [KV_RT],
@@ -205,7 +205,7 @@ export const QUELLEN_REGISTER = Object.freeze({
     operationen: {
       liste: {
         kv: { autoritativ: "kv:state:notifv2", version: KV_VERSION,
-          schreiber: [{ wer: "notificationsRepository.sende (KV)", bedingung: "immer" }], kopie: null, topic: [KV_RT, "user:<id>"] },
+          schreiber: [{ wer: "notificationsRepository.sende — KV", bedingung: "immer" }], kopie: null, topic: [KV_RT, "user:<id>"] },
         tables: { autoritativ: "tabelle:notifications", version: "keine (Zeile je Empfänger)",
           schreiber: [{ wer: "notificationsRepository.sende → tabelleSenden", bedingung: "read_from=tables" }],
           kopie: "kv:state:notifv2 (kv.sende)", topic: [KV_RT, "user:<id>"] },
@@ -291,7 +291,7 @@ export const QUELLEN_REGISTER = Object.freeze({
     operationen: {
       liste: {
         kv: { autoritativ: "kv:state:ln", version: KV_VERSION,
-          schreiber: [{ wer: "lnRepository.einreichen (KV)", bedingung: "immer" }], kopie: null, topic: [KV_RT, "sakra_kanal"] },
+          schreiber: [{ wer: "lnRepository.einreichen — KV", bedingung: "immer" }], kopie: null, topic: [KV_RT, "sakra_kanal"] },
         tables: { autoritativ: "tabelle:leistungsnachweise", version: "keine",
           schreiber: [{ wer: "rpcEinreichen (ln_einreichen)", bedingung: "write_to=tables" },
             { wer: "spiegleLnRec", bedingung: "write_to=tables" }], kopie: null, topic: [KV_RT, "sakra_kanal"] },

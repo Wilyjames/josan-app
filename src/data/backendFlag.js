@@ -135,7 +135,7 @@ export function backendFuer(domain) {
  *  écrit KV ET table et lit les deux unis ; 'tables' n'écrit plus le KV mais
  *  le lit encore (ancien format). Toute autre valeur = 'kv'. */
 export function modusFuer(domain) {
-  purgeRezeptFlag();
+  // 26.10.2026 · R2 : PAS de purgeRezeptFlag ici — le journal s'écrit au milieu d'une saisie du plan ; la purge y retirait `v2:read_from` (que planung.js honore) et la lecture suivante changeait de magasin (w2-zwei-planer ②④⑥bis).
   ladeKonfig();
   const w = konfig && konfig[domain];
   return w === "tables" || w === "dual" ? w : "kv";
