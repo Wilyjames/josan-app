@@ -1527,10 +1527,28 @@ function merkeGesendet(n, r) {
 function vergiss(ids) { for (const id of Array.isArray(ids) ? ids : []) zuletztGesendet.delete(String(id)); }
 /** Pour les bancs. */
 export function _gesendetVergessen() { zuletztGesendet.clear(); }
+/** 26.10.2026 (perf WP1c) — LE SERVEUR A-T-IL TOUT ABSORBÉ ? `glocke_senden`
+ *  ne répond pas avis par avis, seulement pour le LOT :
+ *   · version 20261022223000+ : `geschrieben` (avis écrits ou changés),
+ *     `unveraendert` (réémis à l'identique), `ohne_empfaenger` (personne) —
+ *     tout absorbé ⇔ geschrieben 0, unveraendert > 0, personne d'oublié ;
+ *   · version 20261010110000 : `geschrieben` compte les avis VUS et
+ *     `empfaenger` les LIGNES réellement écrites — tout vu, rien écrit ⇔
+ *     absorbé (ou sans destinataire : là non plus la cloche de personne ne
+ *     bouge).
+ *  Une réponse absente (`data` null) n'est jamais lue comme « absorbé ». */
+function serverUnveraendert(srv) {
+  if (!srv || typeof srv !== "object") return false;
+  if (typeof srv.unveraendert === "number")
+    return srv.geschrieben === 0 && srv.unveraendert > 0
+      && !(Array.isArray(srv.ohne_empfaenger) && srv.ohne_empfaenger.length);
+  return srv.geschrieben > 0 && srv.empfaenger === 0;
+}
 /** Quelque chose a-t-il bougé ? Le serveur dit `geschrieben` ; la copie KV
  *  marque ce qu'elle a réellement écrit (FRISCH). */
+// (`empfaenger` = lignes réellement écrites, dans les deux versions du RPC.)
 const etwasGeschrieben = (srv, kvErgebnis) =>
-  !!(srv && srv.geschrieben > 0) || (kvErgebnis || []).some((x) => x && FRISCH.has(x));
+  !!(srv && (srv.empfaenger > 0 || (typeof srv.unveraendert === "number" && srv.geschrieben > 0))) || (kvErgebnis || []).some((x) => x && FRISCH.has(x));
 
 const _notificationsRepositoryRoh = {
   async list(who) {
@@ -1711,6 +1729,7 @@ const _notificationsRepositoryRoh = {
       const schon = schonGesendet(n);
       if (schon) return schon;
       const srv = await tables.tabelleSenden([n]);
+      if (serverUnveraendert(srv)) { merkeGesendet(n, n); return n; }   // WP1c : ni copie, ni Verlauf, ni invalidation
       const r = await kv.sende(n);
       merkeGesendet(n, r);
       if (etwasGeschrieben(srv, [r])) queryClient.invalidateQueries({ queryKey: ["notifications"] });
@@ -1744,9 +1763,12 @@ const _notificationsRepositoryRoh = {
       const offen = lot.filter((_, i) => !schon[i]);
       if (!offen.length) return schon;
       const srv = await tables.tabelleSenden(offen);
-      const rOffen = (await kv.sendeAlle(offen)) || [];
+      // WP1c : le serveur dit « rien n'a changé » pour TOUT le paquet → ni
+      // copie KV, ni Verlauf, ni invalidation (il ne le dit pas par avis).
+      const unveraendert = serverUnveraendert(srv);
+      const rOffen = unveraendert ? offen : ((await kv.sendeAlle(offen)) || []);
       offen.forEach((n, i) => merkeGesendet(n, rOffen[i]));
-      if (etwasGeschrieben(srv, rOffen)) queryClient.invalidateQueries({ queryKey: ["notifications"] });
+      if (!unveraendert && etwasGeschrieben(srv, rOffen)) queryClient.invalidateQueries({ queryKey: ["notifications"] });
       let j = 0;
       return lot.map((_, i) => schon[i] || rOffen[j++]);
     }

@@ -21,7 +21,7 @@
 //  par un flux LOGGÉ (miroir de dokument_medizinisch_oeffnen, Art. 9 DSGVO).
 // ============================================================
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, sSeriell } from "../../lib/storage.js";
-import { torWache } from "../../lib/torwache.js"; import { ablaufBestandLesen, ablaufDrosselSchluessel, ablaufGedrosselt, ablaufDrosselMerken } from "./ablaufBestand.js"; // 26.10.2026 perf WP1 — même ligne : ce fichier est cité par numéro de ligne
+import { torWache } from "../../lib/torwache.js"; import { ablaufBestandLesen, ablaufDrosselSchluessel, ablaufGedrosselt, ablaufDrosselMerken, ablaufLotSenden } from "./ablaufBestand.js"; // 26.10.2026 perf WP1 — même ligne : ce fichier est cité par numéro de ligne
 import { queryClient } from "../../data/queryClient.js";
 // 28.09.2026 (F3) : le levier de lecture d'équipe, celui que System-Health pose.
 import { backendFuer } from "../../data/backendFlag.js";
@@ -2651,7 +2651,7 @@ const kv = {
       for (const v of veraltet) schonDa.delete(v.id);
     }
     const gesendet = [];
-    const anMitarbeiter = [];
+    const anMitarbeiter = []; const lot = [];   // 26.10.2026 perf WP1c : tout part en UN lot (voir la fin)
     for (const d of liste) {
       const weg = d.status === "abgelaufen";
       const stufe = d.stufe == null ? (weg ? "abgelaufen" : "0") : String(d.stufe);
@@ -2661,15 +2661,15 @@ const kv = {
       const wer = `${d.maName || ""}${d.maFehlt ? " (" + tt("nicht mehr vorhanden") + ")" : ""}`;
       if (!schonDa.has(id)) {                  // ce palier n'a pas encore parlé
         gesendet.push({ id, dokumentId: d.id, stufe });
-        try {
-          await notificationsRepository.sende({ an: "dispo:verwaltung", typ: "dokument_ablauf",
+        {
+          lot.push({ an: "dispo:verwaltung", typ: "dokument_ablauf",
             prioritaet: weg ? "hoch" : "wichtig", id,
             titel: weg ? tt("Dokument ABGELAUFEN") : tt("Dokument läuft ab"),
             text: weg
               ? `${wer} · ${d.typName || ""} — ${tt("seit")} ${d.ablaufAm || "?"} ${tt("abgelaufen")} — ${tt("nicht mehr planbar")}`
               : `${wer} · ${d.typName || ""} — ${tt("bis")} ${d.ablaufAm || "?"}`,
             ziel: { view: "dokumente" } });
-        } catch (e) { gestolpert = true; console.warn("[verwaltung] Ablauf-Meldung", e); }
+        }
       }
       // ---- et le PORTEUR, sur SA cloche (S22) ----
       // BESTANDSSCHUTZ (S22, 22.fix.json ①) : un palier FRANCHI AVANT le
@@ -2686,8 +2686,8 @@ const kv = {
         maGehabt.add(maBellId);
         anMitarbeiter.push({ id: maBellId, dokumentId: d.id, stufe, an: maId });
         const datum = d.ablaufAm ? berlinDatum(d.ablaufAm) : "—";
-        try {
-          await notificationsRepository.sende({ an: "ma:" + maId, typ: "dokument_ablauf",
+        {
+          lot.push({ an: "ma:" + maId, typ: "dokument_ablauf",
             prioritaet: weg ? "hoch" : "wichtig", id: maBellId,
             // ALLEMAND de source — traduit chez le lecteur (n°163, S22).
             titel: weg ? "Dein Dokument ist abgelaufen" : "Dein Dokument läuft ab",
@@ -2700,12 +2700,12 @@ const kv = {
               : [{ v: d.typName || "" }, { v: "—" }, { t: "gültig bis" }, { v: datum },
                 { v: "·" }, { t: "Bitte lade das neue Dokument in deiner Personalakte hoch." }],
             ziel: { tab: "profil" } });
-        } catch (e) { gestolpert = true; console.warn("[verwaltung] Ablauf-Meldung an den Mitarbeiter", e); }
+        }
       }
     }
     // Cette porte ne touche PAS `state:verwaltung` : elle lit, elle sonne.
-    // C'est ce qui la rend appelable au chargement d'un écran sans qu'un
-    // simple regard devienne une écriture.
+    // C'est ce qui la rend appelable au chargement d'un écran sans qu'un simple regard devienne une écriture.
+    if (!(await ablaufLotSenden(lot))) gestolpert = true;   // 26.10.2026 WP1c : mesuré 61 `sende` en série (~10 requêtes chacun, 3 min) → un lot
     if (!gestolpert) ablaufDrosselMerken(drossel); return { geprueft: liste.length, gesendet: gesendet.length, meldungen: gesendet,
       anMitarbeiter: anMitarbeiter.length, maMeldungen: anMitarbeiter, zurueckgezogen: veraltet.length };
   },

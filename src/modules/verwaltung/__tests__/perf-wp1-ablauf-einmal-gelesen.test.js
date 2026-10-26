@@ -110,3 +110,37 @@ describe("WP1 · l'écran ne relance la passe que sur un contenu changé", () =>
     expect(ablaufEingabeNeu([{ ...docs[0], ablaufAm: "2026-11-05" }], typen, MA, JOUR)).toBe(true);
   });
 });
+
+// 26.10.2026 (perf WP1c) — mesuré : 61 `sende` en série au démarrage Admin.
+describe("WP1c · les cloches d'une passe partent en UN lot", () => {
+  it("61 cloches (bureau + porteurs) : un seul sendeAlle, aucun sende", async () => {
+    const t = await verwaltungRepository.dokumentTypSpeichern({
+      name: "WP1c-Schein", kategorie: "medizinisch", pflicht: true, warnungTage: [30, 7] });
+    const viele = Array.from({ length: 61 }, (_, i) => ({ id: "wp1c-" + i, name: "WP1c, " + i }));
+    for (const m of viele)
+      await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: m.id, typId: t.id, ablaufAm: "2026-11-01",
+        pruefung: { status: "geprueft", wer: "P-Verwaltung" } });
+    const sende = vi.spyOn(notificationsRepository, "sende");
+    const alle = vi.spyOn(notificationsRepository, "sendeAlle");
+    const r = await verwaltungRepository.dokumentAblaufMelden({ mitarbeiter: viele, now: JOUR });
+    expect(r.gesendet).toBe(61);
+    expect(sende, "plus un seul envoi unitaire").not.toHaveBeenCalled();
+    expect(alle, "un lot").toHaveBeenCalledTimes(1);
+    expect(alle.mock.calls[0][0].length).toBe(61 + r.anMitarbeiter);
+    const g = (await notificationsRepository.list(VERW)).filter((m) => String(m.id).startsWith("dok-ablauf:"));
+    expect(g, "les 61 cloches du bureau sont posées").toHaveLength(61);
+    // Idempotence inchangée.
+    const encore = await verwaltungRepository.dokumentAblaufMelden({ mitarbeiter: viele, now: JOUR });
+    expect(encore.gesendet).toBe(0);
+    expect(alle).toHaveBeenCalledTimes(1);
+  });
+  it("un lot qui échoue : la passe n'est pas « jouée » (la drossel ne la retient pas)", async () => {
+    await decor();
+    setVerlaufAkteur({ name: "Petra", rolle: "verwaltung", drole: "verwaltung" });
+    vi.spyOn(notificationsRepository, "sendeAlle").mockRejectedValueOnce(new Error("offline"));
+    await verwaltungRepository.dokumentAblaufMelden({ mitarbeiter: MA, now: JOUR });
+    const r = await verwaltungRepository.dokumentAblaufMelden({ mitarbeiter: MA, now: JOUR });
+    expect(r.gedrosselt).toBeUndefined();
+    expect(r.gesendet).toBe(3);
+  });
+});

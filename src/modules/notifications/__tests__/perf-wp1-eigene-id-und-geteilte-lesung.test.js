@@ -59,7 +59,7 @@ beforeEach(() => {
   faux.lesungen = 0; faux.tabelle = [ZEILE]; faux.uid = "u-wp1"; faux.getUser = 0; faux.warten = null;
   faux.rpc = []; faux.rpcAntwort = null; _gesendetVergessen();
 });
-afterEach(() => { delete globalThis.localStorage; });
+afterEach(() => { delete globalThis.localStorage; vi.restoreAllMocks(); });
 
 describe("WP1 · eigeneId lit la session locale", () => {
   it("list() ne touche jamais auth.getUser()", async () => {
@@ -150,5 +150,40 @@ describe("WP1b · sende/sendeAlle en mode tables : seul le neuf ou le changé pa
     faux.rpcAntwort = { geschrieben: 1 };
     await notificationsRepository.sende({ ...AVIS });
     expect(faux.rpc).toHaveLength(1);
+  });
+});
+
+// 26.10.2026 (perf WP1c) — le serveur a tout absorbé : rien ne se copie.
+describe("WP1c · sendeAlle en mode tables : le serveur dit « inchangé » → ni copie, ni Verlauf, ni invalidation", () => {
+  const lot61 = () => Array.from({ length: 61 }, (_, i) => ({ id: "dok-ablauf:d" + i + ":2026-11-01:30",
+    an: "dispo:verwaltung", typ: "dokument_ablauf", prioritaet: "wichtig", titel: "Dokument läuft ab", text: "X · T — bis 2026-11-01" }));
+  for (const [name, antwort] of [
+    ["RPC récent (unveraendert)", { geschrieben: 0, empfaenger: 0, unveraendert: 61, ohne_empfaenger: [] }],
+    ["RPC d'origine (vus, aucune ligne écrite)", { geschrieben: 61, empfaenger: 0 }],
+  ]) {
+    it(name + " : 1 RPC, 0 écriture KV, 0 invalidation", async () => {
+      const inv = vi.spyOn(queryClient, "invalidateQueries");
+      faux.rpcAntwort = antwort;
+      const r = await notificationsRepository.sendeAlle(lot61());
+      expect(faux.rpc.filter((x) => x.nom === "glocke_senden")).toHaveLength(1);
+      expect(store["state:notifv2"], "aucune copie KV").toBeUndefined();
+      expect(store["state:eventlog"], "aucune ligne de Verlauf").toBeUndefined();
+      expect(inv).not.toHaveBeenCalled();
+      expect(r.map((x) => x.id)).toEqual(lot61().map((x) => x.id));
+      inv.mockRestore();
+    });
+  }
+  it("une réponse muette (data null) n'est PAS lue comme « inchangé » : la copie part", async () => {
+    faux.rpcAntwort = null;
+    await notificationsRepository.sendeAlle(lot61().slice(0, 2));
+    expect(JSON.parse(store["state:notifv2"] || "[]").length).toBe(2);
+  });
+  it("un avis neuf dans le paquet (geschrieben > 0) : la copie et l'invalidation partent", async () => {
+    const inv = vi.spyOn(queryClient, "invalidateQueries");
+    faux.rpcAntwort = { geschrieben: 1, empfaenger: 3, unveraendert: 60, ohne_empfaenger: [] };
+    await notificationsRepository.sendeAlle(lot61());
+    expect(JSON.parse(store["state:notifv2"] || "[]").length).toBe(61);
+    expect(inv).toHaveBeenCalled();
+    inv.mockRestore();
   });
 });
