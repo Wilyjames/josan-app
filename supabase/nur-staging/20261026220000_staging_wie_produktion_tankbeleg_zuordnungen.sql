@@ -1,5 +1,5 @@
 -- =============================================================================
--- supabase/nur-staging/20261026210000_staging_wie_produktion_tankbeleg_zuordnungen.sql
+-- supabase/nur-staging/20261026220000_staging_wie_produktion_tankbeleg_zuordnungen.sql
 -- LE STAGING SUIT LA PRODUCTION (décision du Inhaber, 26.10.2026 : « ce qui est
 -- appliqué à la prod s'applique au staging »). PROPOSITION — PAS APPLIQUÉE.
 -- =============================================================================
