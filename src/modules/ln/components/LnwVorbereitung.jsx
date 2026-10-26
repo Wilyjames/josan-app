@@ -130,11 +130,11 @@ export default function LnwVorbereitung({
     const m = {};
     if (!lage || lage.refus) return m;
     for (const v of lage.vorbereitungen) {
-      // Wortlaut 449 : sans original de Wilfrid, ni source ni cible.
-      if (!lnwOriginal(v.gabarit || (v.entwurf && v.entwurf.vorlage))) {
-        m[v.periode.von] = { schon: null, stand: null, inhalt: null, planBekannt: Array.isArray(planStaende), ohneOriginal: true };
-        continue;
-      }
+      // 26.10.2026 — WORTLAUT 449 LEVÉ PAR WILFRID : « on doit tjrs pouvoir
+      // alles vorbereiten dans tout les cas ». L'original qui manque est une
+      // INFORMATION, et non plus une barrière : la pièce est déjà composée sur
+      // un Muster connu, seul le papier manque. Il se dit dans la carte.
+      const ohneOriginal = !lnwOriginal(v.gabarit || (v.entwurf && v.entwurf.vorlage));
       const schon = Array.isArray(dokumente) ? abgelegteVorbereitung(dokumente, v.periode, baustelleKey) : null;
       // Wortlaut 452 : LA fonction unique des trois documents.
       const r = dokumentLetzterStand({
@@ -143,7 +143,7 @@ export default function LnwVorbereitung({
       });
       m[v.periode.von] = {
         schon, stand: r.stand, inhalt: r.aktion === STAND_AKTION.NACHZIEHEN ? r.inhalt : null,
-        neueVersion: r.neueVersion, planBekannt: Array.isArray(planStaende),
+        neueVersion: r.neueVersion, planBekannt: Array.isArray(planStaende), ohneOriginal,
       };
     }
     return m;
@@ -376,19 +376,16 @@ export default function LnwVorbereitung({
               // pas la première trouvée (`abgelegteVorbereitung`).
               const st = staende[v.periode.von] || { schon: null, stand: null, inhalt: null, planBekannt: false };
               const schon = st.schon;
-              // 08.10.2026 · Wortlaut 449 — un modèle fait par le système est
-              // ignoré : l'écran le dit, et n'offre aucun dépôt.
-              if (st.ohneOriginal) {
-                return (
-                  <div className="lnwv-periode" key={v.periode.von + "_" + v.periode.bis}
-                    data-testid={"lnwv-periode-" + v.periode.von}>
-                    <div className="lnwv-p-kopf"><b>{v.periode.label}</b>
-                      <span className="wchip red">{tt("blockiert")}</span></div>
-                    <p className="lnwv-warn-zeile" data-anker="lnw.vorlage-fehlt"
-                      data-testid={"lnwv-vorlage-fehlt-" + v.periode.von}>{tt(STAND_TEXT.vorlageFehlt)}</p>
-                  </div>
-                );
-              }
+              // 26.10.2026 — WORTLAUT 449 LEVÉ, SUR L'ORDRE DE WILFRID.
+              // Ici se tenait une carte « blockiert » qui n'offrait AUCUN geste :
+              // sans formulaire original, le Leistungsnachweis préparé par le
+              // système était une impasse définitive, et c'est elle que Wilfrid
+              // a nommée. Ce qu'elle disait de vrai — l'original manque — se dit
+              // désormais dans la carte normale, en ambre, et le dépôt reste
+              // offert. Ces dix lignes tiennent la place des treize qu'occupait
+              // l'impasse, moins les trois que la phrase reprend plus bas : cet
+              // écran est cité 2731 fois PAR NUMÉRO DE LIGNE dans docs, et il ne
+              // bouge pas d'une ligne — l'invariant du banc ⑥ le garde.
               return (
                 <div className="lnwv-periode" key={v.periode.von + "_" + v.periode.bis}
                   data-testid={"lnwv-periode-" + v.periode.von}>
@@ -396,10 +393,13 @@ export default function LnwVorbereitung({
                     <b>{v.periode.label}</b>
                     {/* 514 : la pastille « geplant » est ambre, une information,
                         jamais un rouge : seules les Pflichtangaben bloquent. */}
-                    <span className={"wchip " + (pflicht.length ? "red" : v.zumKunden.warnung ? "amber" : "green")}>
-                      {pflicht.length ? tt("blockiert") : v.zumKunden.warnung ? tt("geplant") : tt("bereit")}
+                    <span className={"wchip " + (pflicht.length ? "red" : (st.ohneOriginal || v.zumKunden.warnung) ? "amber" : "green")}>
+                      {pflicht.length ? tt("blockiert") : st.ohneOriginal ? tt("ohne Original") : v.zumKunden.warnung ? tt("geplant") : tt("bereit")}
                     </span>
                   </div>
+                  {st.ohneOriginal &&
+                    <p className="lnwv-warn-zeile" data-anker="lnw.vorlage-fehlt"
+                      data-testid={"lnwv-vorlage-fehlt-" + v.periode.von}>{tt(STAND_TEXT.vorlageFehlt)}</p>}
                   <div className="lnwv-p-zahlen">
                     <span>{v.blaetter} {tt("Blatt")}</span>
                     <span>{v.zeilen.length} {tt("Zeilen")}</span>

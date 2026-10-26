@@ -78,8 +78,15 @@ describe("410 ① · l'écran dit la source du dernier état et sa date", () => 
   });
 });
 
-describe("Wortlaut 449 · sans original de Wilfrid, aucune Vorbereitung", () => {
-  it("un modèle fait par le système : l'écran le dit (lnw.vorlage-fehlt) et n'offre aucun dépôt", async () => {
+// ============================================================
+//  26.10.2026 — WORTLAUT 449 LEVÉ PAR WILFRID : « on doit tjrs pouvoir alles
+//  vorbereiten dans tout les cas..en ajoutant les infos dans le vorbereitung ».
+//  L'écran DIT toujours que l'original manque — c'est une information qui doit
+//  survivre — mais il n'emporte plus la carte : le dépôt reste offert, et la
+//  pastille passe du rouge « blockiert » à l'ambre, comme les Planzeiten du 514.
+// ============================================================
+describe("Wortlaut 449 levé · sans original, la Vorbereitung se fait quand même", () => {
+  it("un modèle fait par le système : l'écran dit que l'original manque, ET offre le dépôt", async () => {
     vi.resetModules();
     vi.doMock("../../../lib/lnw.js", async (orig) => {
       const echt = await orig();
@@ -95,8 +102,13 @@ describe("Wortlaut 449 · sans original de Wilfrid, aucune Vorbereitung", () => 
     });
     const { default: Schirm } = await import("../components/LnwVorbereitung.jsx");
     const html = renderToStaticMarkup(createElement(Schirm, props({ planStaende: stand(T1) })));
+    // Ce qui ne change pas : le manque se nomme, a son ancre, et se lit.
     expect(html).toContain('data-anker="lnw.vorlage-fehlt"');
     expect(html).toContain("kein Original-Formular");
-    expect(html).not.toContain("lnwv-anlegen-");
+    // Ce que Wilfrid a renversé : le dépôt est OFFERT, et la phrase ne prétend
+    // plus qu'aucune Vorbereitung n'est créée — elle dit où passe l'original.
+    expect(html).toContain("lnwv-anlegen-");
+    expect(html).toContain("trotzdem erstellt");
+    expect(html).toContain("wchip amber");
   });
 });

@@ -8458,6 +8458,8 @@ export default {
     "nicht planbar": "non planifiable",
     "in Bearbeitung": "en cours de traitement",
     "blockiert": "bloqué",
+    // 26.10.2026 - Wortlaut 449 leve : la pastille d'une Vorbereitung sans formulaire original (LnwVorbereitung.jsx)
+    "ohne Original": "sans original",
     "Dokument(e) laufen ab oder sind abgelaufen": "Document(s) arrivant à expiration ou déjà périmé(s)",
     "Doku läuft ab / abgelaufen": "Document expirant / périmé",
     "Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert": "Collaborateur non planifiable — justificatif manquant, expiré ou non contrôlé",
@@ -22406,6 +22408,8 @@ export default {
     "nicht planbar": "not schedulable",
     "in Bearbeitung": "in progress",
     "blockiert": "blocked",
+    // 26.10.2026 - Wortlaut 449 leve : la pastille d'une Vorbereitung sans formulaire original (LnwVorbereitung.jsx)
+    "ohne Original": "no original form",
     "Dokument(e) laufen ab oder sind abgelaufen": "Document(s) expiring or already expired",
     "Doku läuft ab / abgelaufen": "Document expiring / expired",
     "Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert": "Employee cannot be scheduled — certificate missing, expired or unchecked",
@@ -36345,6 +36349,8 @@ export default {
     "nicht planbar": "planlanamaz",
     "in Bearbeitung": "devam ediyor",
     "blockiert": "engellendi",
+    // 26.10.2026 - Wortlaut 449 leve : la pastille d'une Vorbereitung sans formulaire original (LnwVorbereitung.jsx)
+    "ohne Original": "orijinal yok",
     "Dokument(e) laufen ab oder sind abgelaufen": "Süresi dolmakta olan veya dolmuş belge(ler)",
     "Doku läuft ab / abgelaufen": "Belge süresi doluyor / dolmuş",
     "Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert": "Çalışan planlanamıyor — belge eksik, süresi dolmuş veya kontrol edilmemiş",
@@ -50285,6 +50291,8 @@ export default {
     "nicht planbar": "nie do zaplanowania",
     "in Bearbeitung": "w toku",
     "blockiert": "zablokowane",
+    // 26.10.2026 - Wortlaut 449 leve : la pastille d'une Vorbereitung sans formulaire original (LnwVorbereitung.jsx)
+    "ohne Original": "bez oryginału",
     "Dokument(e) laufen ab oder sind abgelaufen": "Dokument(y) wygasające lub już wygasłe",
     "Doku läuft ab / abgelaufen": "Dokument wygasa / wygasł",
     "Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert": "Pracownik nie do zaplanowania — brak zaświadczenia, wygasło lub niesprawdzone",
@@ -64233,6 +64241,8 @@ export default {
     "nicht planbar": "neplanificabil",
     "in Bearbeitung": "în curs",
     "blockiert": "blocat",
+    // 26.10.2026 - Wortlaut 449 leve : la pastille d'une Vorbereitung sans formulaire original (LnwVorbereitung.jsx)
+    "ohne Original": "fără original",
     "Dokument(e) laufen ab oder sind abgelaufen": "Document(e) care expiră sau deja expirate",
     "Doku läuft ab / abgelaufen": "Document expiră / expirat",
     "Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert": "Angajat neplanificabil — dovada lipsește, a expirat sau nu este verificată",
