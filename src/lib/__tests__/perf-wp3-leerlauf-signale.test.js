@@ -114,7 +114,9 @@ describe("③ le temps réel : une tranche vive n'est plus une clé inconnue", (
     expect(r).toEqual({ alle: false, queryKeys: [["eventlog"]] });
   });
   it("une clé vraiment inconnue garde le comportement d'avant", () => {
-    expect(invalidierungFuer({ tout: false, keys: ["state:material"] }).alle).toBe(true);
+    // W2 P04 (26.10.2026) : `state:material` a désormais ses lecteurs (carte générée) ;
+    // seule une clé que le code ne nomme nulle part reste inconnue.
+    expect(invalidierungFuer({ tout: false, keys: ["state:w2_nirgends_genannt"] }).alle).toBe(true);
   });
 });
 

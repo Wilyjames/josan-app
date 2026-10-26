@@ -219,7 +219,8 @@ describe("n°342 — KETTE : les vrais abonnements lisent le statut, et leurs co
     starteTabellenRealtime(cli);
     cli._kanal("tabellen_rt")._feuern("notifications", { eventType: "INSERT" });
     // La carte du module associe `notifications` à la seule clé ["notifications"].
-    expect(espion).toHaveBeenCalledWith({ queryKey: ["notifications"] });
+    // W2 P04 (26.10.2026) : les événements se regroupent (≈250 ms) avant d'invalider.
+    await vi.waitFor(() => expect(espion).toHaveBeenCalledWith({ queryKey: ["notifications"] }));
   });
 
   it("Ⓒ AMONT — le VRAI `subscribeBroadcast` nomme son lecteur par son topic", async () => {

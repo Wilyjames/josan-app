@@ -202,10 +202,10 @@ const SUPABASE_SPEICHER = {
    *  écriture ne peut pas attendre un aller-retour d'authentification. */
   kontoId() { return aktuellesKonto; },
   // Lire une clé -> { value, version, da } ou null
-  async get(key) {
+  async get(key, _frisch, opts) { const sig = opts && opts.signal;   // 26.10.2026 W2 S03 — la borne de lecture coupe aussi le fetch
     if (versionSpalteDa !== false) {
-      const { data, error, status } = await supabase
-        .from("app_state").select("value,version").eq("key", key).maybeSingle();
+      const { data, error, status } = await mitAbbruch(supabase
+        .from("app_state").select("value,version").eq("key", key), sig).maybeSingle();
       if (!error) {
         versionSpalteDa = true;
         return data ? { value: data.value, version: data.version, da: true } : null;
@@ -213,8 +213,8 @@ const SUPABASE_SPEICHER = {
       if (!OHNE_SPALTE(error)) throw mitStatus(error, status);
       versionSpalteDa = false;      // base pas encore migrée : on continue sans
     }
-    const { data, error, status } = await supabase
-      .from("app_state").select("value").eq("key", key).maybeSingle();
+    const { data, error, status } = await mitAbbruch(supabase
+      .from("app_state").select("value").eq("key", key), sig).maybeSingle();
     if (error) throw mitStatus(error, status);
     return data ? { value: data.value, version: null, da: true } : null;
   },
@@ -250,14 +250,14 @@ const SUPABASE_SPEICHER = {
   // `get` pour chaque ligne ({ value, version, da }), et la même retombée
   // sans colonne `version`. Le plafond (`VIELE_MAX`) tient l'URL courte.
   VIELE_MAX: 60,
-  async getViele(keys) {
+  async getViele(keys, opts) { const sig = opts && opts.signal;   // W2 S03
     const liste = [...new Set((Array.isArray(keys) ? keys : []).filter((k) => typeof k === "string" && k))];
     if (!liste.length) return {};
     if (liste.length > SUPABASE_SPEICHER.VIELE_MAX) throw new Error("getViele : trop de clefs (" + liste.length + ")");
     const aus = {};
     if (versionSpalteDa !== false) {
-      const { data, error, status } = await supabase
-        .from("app_state").select("key,value,version").in("key", liste);
+      const { data, error, status } = await mitAbbruch(supabase
+        .from("app_state").select("key,value,version").in("key", liste), sig);
       if (!error) {
         versionSpalteDa = true;
         for (const z of Array.isArray(data) ? data : []) {
@@ -268,8 +268,8 @@ const SUPABASE_SPEICHER = {
       if (!OHNE_SPALTE(error)) throw mitStatus(error, status);
       versionSpalteDa = false;
     }
-    const { data, error, status } = await supabase
-      .from("app_state").select("key,value").in("key", liste);
+    const { data, error, status } = await mitAbbruch(supabase
+      .from("app_state").select("key,value").in("key", liste), sig);
     if (error) throw mitStatus(error, status);
     for (const z of Array.isArray(data) ? data : []) {
       if (z && typeof z.key === "string") aus[z.key] = { value: z.value, version: null, da: true };
@@ -632,3 +632,10 @@ SUPABASE_SPEICHER.getBereich = async function getBereich(praefix, von, bis) {
   const zeilen = roh.filter((z) => z && typeof z.key === "string" && z.key.startsWith(praefix));
   return { zeilen, abgeschnitten: roh.length >= SUPABASE_SPEICHER.PRAEFIX_MAX };
 };
+
+// 26.10.2026 · W2 S03 — la borne de lecture (storage.js `mitLeseFrist`) coupe aussi
+// le fetch : le signal descend jusqu'à PostgREST. Une doublure sans `abortSignal`
+// (bancs) passe telle quelle.
+function mitAbbruch(q, sig) {
+  return sig && q && typeof q.abortSignal === "function" ? q.abortSignal(sig) : q;
+}

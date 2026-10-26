@@ -111,7 +111,7 @@ import Bestaetigen from "../components/Bestaetigen.jsx";
 import FrageHost from "../components/FrageHost.jsx";
 import { frage } from "../lib/frage.js";
 // Wortlaut 531 : la rafale du temps réel et le relevé quand le canal est mort.
-import { echtzeitSammler, relesenAuftrag, aenderungsAbgleich, abgleichNoetig, ABGLEICH_MS, invalidierungFuer, echtzeitPlaner, alleDrossel } from "../lib/echtzeitAbgleich.js";
+import { echtzeitSammler, relesenAuftrag, relesenVereinen, aenderungsAbgleich, abgleichNoetig, ABGLEICH_MS, invalidierungFuer, echtzeitPlaner, alleDrossel } from "../lib/echtzeitAbgleich.js"; import { einzelLauf, leseBuendel, wochenBehalten, wochenGleich } from "../lib/refreshLauf.js";   // W2 P03
 import { kanalZustand } from "../lib/kanalstatus.js";
 import OfflineLeiste from "../components/OfflineLeiste.jsx";
 // 07.10.2026 · CLAUSE 395 — le garde de la session : vingt-cinq minutes sans
@@ -607,7 +607,7 @@ import { baustellenLoeschplan, baustelleSidecarsLoeschen, nachDuplikationReindex
   DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER, nachZeilenLoeschungReindexieren } from "../lib/baustelleCascade.js";
 import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel } from "../lib/vertrag.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
-import { setGlobalDemo, kuerzlichGeschrieben, antwortAnwenden } from "../lib/storage.js";
+import { setGlobalDemo, kuerzlichGeschrieben, antwortAnwenden, sGetViele } from "../lib/storage.js";   // W2 P03 : sGetViele (relecture groupée)
 import TutorialHost, { TutorialLeiste } from "../modules/tutorial/TutorialHost.jsx";
 import { tutorialAuftrag, tutorialBeenden } from "../modules/tutorial/sitzung.js";
 import { demoRolle as tutorialRolle } from "../lib/tutorial/welt.js";
@@ -1661,7 +1661,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // Wortlaut 531 ① : `refresh` reçoit TOUTES les clés d'une rafale
     // (`{tout, keys}`, lib/echtzeitAbgleich.js) ; l'ancienne forme `{key}`
     // reste lue, la relecture ciblée (n°460 ③) l'emploie.
-    const refresh=async(change={})=>{
+    const refresh=einzelLauf(async(change={})=>{   // W2 P03 (26.10.2026) : une passe à la fois, les demandes pendant une passe fusionnées en une
       const auftrag=relesenAuftrag(change);const tout=auftrag.tout;const keys=new Set(auftrag.keys);if(tout||auftrag.keys.some(k=>k.startsWith(EVENTLOG_TAG_PRAEFIX)))verlaufScheibenVergessen(); // 26.10.2026 · PERF WP3 : les tranches vives gardées par `verlaufListe` tombent quand un AUTRE poste en écrit une.
       // Les semaines font partie du même graphe de données que Material/QR :
       // une modification distante du planning doit donc remplacer la copie
@@ -1712,7 +1712,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
               const i=d.weeks.findIndex(x=>x.tag===tag);
               vorher=d.weeks;
               if(!w){if(i<0)return d;nachher=d.weeks.filter(x=>x.tag!==tag);return{...d,weeks:nachher};}
-              if(i>=0){const weeks=d.weeks.slice();weeks[i]=w;nachher=weeks;return{...d,weeks};}
+              if(i>=0){if(wochenGleich(d.weeks[i],w))return d;const weeks=d.weeks.slice();weeks[i]=w;nachher=weeks;return{...d,weeks};}
               nachher=[...d.weeks,w].sort((a,b)=>String(a.monday).localeCompare(String(b.monday)));
               return{...d,weeks:nachher};});
             if(vorher&&nachher){verankerRef.current=nachher;setWi(i=>wocheNeuVerankern(vorher,nachher,i));}
@@ -1721,7 +1721,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       }
       if(tout||keys.has("plan:index")){
         const idx=await planungRepository.listWeeks();const weeks=[];
-        for(const tag of idx||[]){const w=await planungRepository.readWeek(tag,{basis:false});if(w){weeks.push(w);if(!inTipparbeit(tag))planBasisUebernehmen(tag,w);}}
+        for(const welle of inBloecken(idx||[],6)){const gelesen=await Promise.all(welle.map(tag=>planungRepository.readWeek(tag,{basis:false})));gelesen.forEach((w,j)=>{const tag=welle[j];if(w){weeks.push(w);if(!inTipparbeit(tag))planBasisUebernehmen(tag,w);}});}   // W2 P03 : par vagues de six en parallèle (avant : une à une, ~11 semaines × 2 allers en série)
         // 06.09.2026 · S61 — CE CHEMIN-LÀ EST CELUI QUI FAISAIT DÉRIVER L'ÉCRAN.
         // Il relit l'index ENTIER quand le démarrage n'avait chargé qu'une
         // fenêtre (`wochenFenster`, −240 j) : les archives s'insèrent DEVANT la
@@ -1733,8 +1733,8 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
           // les semaines en cours de frappe gardent leur version LOCALE
           const misch=weeks.map(w=>inTipparbeit(w.tag)?(d.weeks.find(x=>x.tag===w.tag)||w):w);
           for(const lokal of d.weeks)if(inTipparbeit(lokal.tag)&&!misch.some(x=>x.tag===lokal.tag))misch.push(lokal);
-          vorher=d.weeks;nachher=misch;
-          return{...d,weeks:misch};});
+          vorher=d.weeks;nachher=wochenBehalten(d.weeks,misch);if(nachher===d.weeks){nachher=null;return d;}   // W2 P03 : une semaine inchangée garde son objet ; rien de changé, rien de redessiné
+          return{...d,weeks:nachher};});
         if(vorher&&nachher){verankerRef.current=nachher;setWi(i=>wocheNeuVerankern(vorher,nachher,i));}
       }
       // n°283 : la garde se juge DEUX fois — avant de partir, et sur la
@@ -1744,10 +1744,10 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       // serveur l'avait acceptée. `antwortAnwenden` compare à l'instant où
       // CETTE lecture a commencé — une fenêtre en millisecondes ne peut pas
       // répondre à cette question-là.
-      const lade=async(k,setter,fb,transform=x=>x)=>{
+      const gebuendelt=leseBuendel(sGetViele);const lade=async(k,setter,fb,transform=x=>x)=>{   // W2 P03 : les ~30 clés d'une passe partent groupées (une lecture par repli)
         if(!(tout||keys.has(k))||kuerzlichGeschrieben(k))return;
         const losAm=Date.now();
-        const wert=await sGet(k,fb);
+        const wert=await gebuendelt(k,fb);
         if(!antwortAnwenden(k,losAm))return;
         setter(transform(wert));};
       await Promise.all([
@@ -1766,7 +1766,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
         // La porte de confirmation relit ses deux cartes à chaque cycle —
         // une confirmation donnée sur un autre appareil doit compter ICI.
         (async()=>{if(tout||keys.has("state:conf")||keys.has("state:conf2")){
-          const[c1r,c2r]=await Promise.all([sGet("state:conf",{}),sGet("state:conf2",{})]);
+          const[c1r,c2r]=await Promise.all([gebuendelt("state:conf",{}),gebuendelt("state:conf2",{})]);
           const c1=schluesselKarteNormalisieren(c1r),c2=conf2Geladen(c2r);
           setBestaetigungsTor({conf:c1,conf2:c2});}})(),
         lade("state:msgs",setMsgsS,[]),lade("state:lohn",setLohnS,[]),
@@ -1795,7 +1795,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       const inv=invalidierungFuer({tout,keys:[...keys]},drossel);   // ABW-CPU-SIGNAL-FANOUT : la relecture TOTALE freinee par onglet
       if(inv.alle)queryClient.invalidateQueries();
       else{for(const qk of inv.queryKeys)queryClient.invalidateQueries({queryKey:qk});if(inv.aufgeschoben)drossel.nachholen(()=>queryClient.invalidateQueries());}
-    };
+    },relesenVereinen);
     // Wortlaut 531 ① : la rafale garde TOUTES ses clés (avant : la dernière
     // seulement, les autres attendaient le filet de deux minutes).
     const rafale=echtzeitSammler();const drossel=alleDrossel();
