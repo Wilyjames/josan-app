@@ -1,0 +1,94 @@
+# Plan KV → tables (audit Welle 2, 26.10.2026)
+
+Mesure **en lecture seule sur la Production** (pg_stat depuis le 22.10.2026, `app_state` par
+famille de clés). Les lectures de `app_state` par clé représentent **53 % du temps de la base**
+(573 470 appels, 16,6 ms en moyenne). Chaque geste relit, puis réécrit la ligne **entière**
+d'un domaine, et les gestes simultanés se disputent cette ligne (Kollision).
+
+Cible : **une ligne par entité**, avec `version`/`updated_at`, une RLS par ligne et le temps
+réel par table. Le plan a été validé par la coordination le 26.10. Aucune suppression ; les
+`backup:*` ne sont pas migrés.
+
+## Gabarit de chaque étape
+
+1. **Migration** de la table : une ligne par entité, `daten` (l'entrée KV complète),
+   `kv_version`, RLS, classe `tabellen_klassen`, publication temps réel.
+2. **Backfill avec contrôle de parité** : `kv_spiegel_angleichen(domaine, anwenden)`.
+   Sans `anwenden`, il ne fait que mesurer.
+3. **Double écriture derrière un interrupteur** : le déclencheur `trg_95_kvs_<domaine>` sur
+   `app_state`, coupé tant que `app_config.kv_spiegel.<domaine>` ne vaut pas `'an'`. Il ne fait
+   jamais échouer l'écriture du KV ; les échecs vont dans `kv_spiegel_fehler`, sous forme
+   d'empreinte, sans valeur.
+4. **Bascule de lecture** par `read_from`.
+5. **Rollback** : remettre le drapeau. Le KV n'est jamais vidé.
+6. **Fin des écritures KV** seulement après observation (7 jours avec 0 écart et 0 erreur).
+
+Mise en route d'un domaine (Deploy-Agent, après libération) :
+
+```
+node scripts/w2-kv/kv-spiegel.mjs schalter <domaine> an --ref <ref> --ja
+node scripts/w2-kv/kv-spiegel.mjs anwenden <domaine> --ref <ref> --ja
+node scripts/w2-kv/kv-spiegel.mjs paritaet alle            # Production, lecture seule
+```
+
+## Inventaire et ordre (bénéfice mesuré d'abord, puis le risque)
+
+| # | Clé (Prod) | Taille · versions 22.10→26.10 | Table | État |
+|---|---|---|---|---|
+| 1 | `state:eventlog`, `eventlog_stand`, `eventlog_archiv`, `eventlog_archiv_tag_*` (46 clés, 31,9 Mo) | 202 Ko · v66 951 ; v55 898 ; 1,6 Mo ; v4 366 | `event_log` | **P15 construit** (20261026200700). La reprise `verlauf_uebernahme_aus_kv` couvre aussi les tranches `archiv_tag_*`. Non exécutée. |
+| 2 | `state:dokumente` | 6,4 Mo · v4 647 · 647 docs | `ausgangsdokumente` (existante, 0 ligne) | **Construit** : 20261026230100, miroir coupé |
+| 3 | `state:notifv2` | 272 Ko · v5 638 · 807 avis | `notifications` (déjà `tables`, 1 840 lignes) | **Construit** : 20261026230400 + `kvAus` côté client, coupé |
+| 4 | `plan:praesenz:*` (11 clés) | v9 448 | `plan_praesenz` (nouvelle) | **Construit** : 20261026230200, miroir coupé |
+| 5 | `state:dispoprofiles` | 2,4 Ko · v7 198 | `dispo_profile` (nouvelle) | **Construit** : 20261026230300, miroir coupé |
+| 6 | (fusionné dans 1) | — | — | les `archiv_tag_*` sont des tranches du journal |
+| 7 | `state:dossiers` | 14 Ko · v3 759 | à créer | à faire |
+| 8 | `app:stammdaten`, `state:lohnsaetze`, `plan:week:*` | v3 144 ; v2 676 ; v2 791 | `mitarbeiter`, `lohn_stundensaetze`, `plan_*` | **attend la décision S0x du Inhaber** (S01-S02-S04) |
+| 9 | `state:kaskade_journal` | 15 Ko · v1 918 | `kaskaden`/`kaskade_zweige` (0 ligne) | à faire |
+| 10 | `state:verwaltung` | 188 Ko · v1 055 | `psa_artikel`, `urlaub_konto` (déjà `tables`) | après 8 |
+| 11 | `state:sentinelle`, `state:personalakte`, `state:fuhrpark`, `state:zeitbefunde`, `state:material` | v861 ; v777 ; v551 ; v443 ; v401 | `sentinelle_konstate`, `personalakte_dokumente`, `fahrzeuge`…, `zeitbefunde`, `material_*` | à faire |
+| 12 | `state:conf2`, `state:unterkunft_entscheidungen`, `state:msgs` | 110 Ko · v375 ; 66 Ko · v324 ; 276 Ko · v97 | `schicht_bestaetigungen`, `unterkunft_*`, `nachrichten` | à faire |
+| 13 | `state:fuelreq`, `fileindex`, `chatindex` | v17 ; v25 ; v8 | `kraftstoff_anfragen`… | à faire |
+| — | `backup:*` | 5,3 Mo | — | **non migré** : rétention à décider par le Inhaber |
+
+Avant chaque bascule, rejouer `scripts/audit-w2/kv-tabellen-messen.mjs` et
+`scripts/w2-kv/kv-spiegel.mjs paritaet alle` : 0 écart exigé.
+
+## Étapes 2 à 5 — ce qui est livré (branche `fix/w2-kv`)
+
+- `20261026230000_kv_spiegel_grundlage.sql` : le socle. Il comprend `kv_spiegel_quellen`,
+  `kv_spiegel_fehler`, l'interrupteur `kv_spiegel_an`, le déclencheur générique, les lecteurs
+  `kv_eintraege`/`kv_aenderungen`/`kv_lesbar` et le backfill `kv_spiegel_angleichen`. Ce
+  dernier est révoqué de tous les rôles d'API ; seul le SQL de déploiement peut l'appeler.
+- **Étape 2, documents** : `ausgangsdokumente` reçoit `daten` et `kv_version`. Chaque document
+  y a sa ligne, sans perte : les champs qui n'ont pas de colonne restent dans `daten`. Une
+  entrée hors contrat (état hors des sept, `vorlage` absente) est notée et n'arrête pas les
+  autres.
+- **Étape 3, cloche** : `glocke_meldungen(p_typen)` permet à l'émetteur (les sentinelles) et au
+  Postfach général de se relire sans `state:notifv2`, sous la même règle de lecture que la clé.
+  L'interrupteur se pose en `read_from["notifications:kv"] = "aus"` (`backendFlag.kvAus`) et
+  n'agit qu'en mode `tables`. Une fois posé, `sende`/`sendeAlle`/`zurueckziehen(Alle)`
+  n'écrivent plus la copie, et l'id `nx-…` naît côté client. Absent, rien ne change.
+- **Étape 4, présence** : une ligne par (semaine, page). Classe `system`.
+- **Étape 5, profils Dispo** : une ligne par accès. Classe `referenz`. La parité ne rend que
+  des comptes, aucune adresse.
+
+Bancs : `src/__tests__/w2/kv-spiegel-pglite.test.js` (PGlite, 17 tests) et
+`src/modules/notifications/__tests__/plan-kv-glocke-ohne-kv.test.js`.
+
+### Points ouverts constatés en construisant (à trancher avant l'étape 6 de chaque domaine)
+
+- **Cloche, cascade de suppression d'un chantier** (`lib/baustelleCascade.js`, vers la
+  ligne 1274) : elle retire et ré-indexe les avis **dans `state:notifv2` seulement**. En mode
+  `tables`, ce qui est déjà le cas en Production, les lignes de `notifications` du chantier
+  supprimé restent ouvertes. Ce défaut existe déjà aujourd'hui et ne vient pas de ce plan.
+  Correctif proposé : appeler `glocke_zurueckziehen` sur les ids retirés.
+- **Lecteurs directs de `state:notifv2` encore présents** : `DiagnoseView` (diagnostic),
+  `kw41Loeschplan` (plan de purge) et `backup.js`. Une fois la copie KV coupée, ils voient une
+  copie figée. Il faut les passer à la table avant l'étape 6.
+- **Étapes 2, 4, 5** : l'écriture applicative passe encore par le KV. L'étape 6 demande des
+  portes d'écriture par ligne (RPC). Ce travail est prévu après observation du miroir.
+
+## Rollback
+
+En tête de chaque migration. Couper un miroir :
+`update app_config set value = value - '<domaine>' where key = 'kv_spiegel'`.

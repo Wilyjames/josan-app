@@ -141,6 +141,15 @@ export function modusFuer(domain) {
   return w === "tables" || w === "dual" ? w : "kv";
 }
 
+/** Plan KV, étape 3 (audit Welle 2, 26.10.2026) — un domaine DÉJÀ lu dans
+ *  ses tables cesse d'écrire sa copie au KV quand `read_from["<domaine>:kv"]`
+ *  vaut "aus". Hors `tables`, jamais : le KV reste alors la source. Absent =
+ *  la copie continue, comme aujourd'hui. Retour en arrière : retirer la
+ *  valeur (le cache se relit toutes les 5 minutes). */
+export function kvAus(domain) {
+  return backendFuer(domain) === "tables" && !!konfig && konfig[domain + ":kv"] === "aus";
+}
+
 /** System-Health : carte actuelle (lecture fraîche, pas le cache).
  *  app_config est lisible par tout compte connecté (policy select true). */
 export async function leseReadFrom() {
