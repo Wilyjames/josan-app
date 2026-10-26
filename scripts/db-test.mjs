@@ -2926,6 +2926,57 @@ for (const f of ["schicht_bestaetigen", "plan_woche_lesen", "glocke_senden", "ta
 await alsServer();
 
 // ---------------------------------------------------------------------------
+// D03 (26.10) — les six vues : invoker pour les deux sans filtre, lecture
+// seule pour les quatre projections definer. On rejoue d'abord le décor de
+// Supabase (ses privilèges par défaut donnent ALL à authenticated sur toute
+// vue neuve), on montre la faille, puis on rejoue la migration D03.
+// ---------------------------------------------------------------------------
+abschnitt("D03 — vues : RLS de l'appelant, aucune écriture");
+{
+  const VIEWS = ["urlaub_stand", "notation_regeln_stand", "team_kontakte", "mitarbeiter_bewertung", "ma_dokumente_meta", "stats_rentabilitaet_baustelle"];
+  const D03 = await readFile(path.join(MIGRATIONS, "20261026200000_d03_views_rechte.sql"), "utf8");
+  await db.exec(`grant all on ${VIEWS.map((v) => `public.${v}`).join(", ")} to authenticated;
+    alter view public.urlaub_stand reset (security_invoker); alter view public.notation_regeln_stand reset (security_invoker);`);
+  const telM2 = await wert(`select tel from public.mitarbeiter where id = $1`, [M2]);
+  await als("mitarbeiter", U.ma1);
+  await erwarteAffected("AVANT D03 : un MA réécrit le tel d'un collègue via team_kontakte (la faille)",
+    `update public.team_kontakte set tel = 'd03-faille' where id = $1`, [M2], 1);
+  await erwarte("AVANT D03 : un MA lit le solde de congés de tout le personnel via urlaub_stand",
+    `select count(*) from public.urlaub_stand`, [], await (async () => { await alsServer(); const n = await wert(`select count(*) from public.urlaub_konto`); await als("mitarbeiter", U.ma1); return n; })());
+  await alsServer();
+  await db.query(`update public.mitarbeiter set tel = $2 where id = $1`, [M2, telM2]);
+  await db.exec(D03);
+  ok("migration D03 rejouée (idempotente)");
+  for (const v of VIEWS) {
+    await erwarte(`${v} : authenticated n'a que SELECT`,
+      `select has_table_privilege('authenticated', 'public.${v}', 'SELECT')
+          and not has_table_privilege('authenticated', 'public.${v}', 'INSERT')
+          and not has_table_privilege('authenticated', 'public.${v}', 'UPDATE')
+          and not has_table_privilege('authenticated', 'public.${v}', 'DELETE')
+          and not has_table_privilege('authenticated', 'public.${v}', 'TRUNCATE')
+          and not has_table_privilege('anon', 'public.${v}', 'SELECT')`, [], "true");
+  }
+  await erwarte("urlaub_stand et notation_regeln_stand en security_invoker",
+    `select count(*) from pg_class where relname in ('urlaub_stand', 'notation_regeln_stand') and 'security_invoker=true' = any(reloptions)`, [], 2);
+  await db.query(`insert into public.notation_regeln (schluessel, wert, gueltig_ab) values ('d03.probe', '1'::jsonb, now() - interval '1 day') on conflict do nothing`);
+  const nRegeln = await wert(`select count(*) from public.notation_regeln_stand`);
+  if (Number(nRegeln) > 0) ok(`notation_regeln_stand porte ${nRegeln} règle(s) côté serveur`); else ko("notation_regeln_stand vide côté serveur — le test ne prouverait rien");
+  await als("mitarbeiter", U.ma1);
+  await erwarteFehler("APRÈS : team_kontakte refuse l'UPDATE d'un collègue",
+    `update public.team_kontakte set tel = 'd03' where id = $1`, [M2], "permission denied");
+  await erwarteFehler("APRÈS : mitarbeiter_bewertung refuse l'UPDATE de la note",
+    `update public.mitarbeiter_bewertung set zuverlaessigkeit = 5`, [], "permission denied");
+  await erwarte("APRÈS : MA ne lit que SON urlaub_stand (verboten : les autres)", `select count(*) from public.urlaub_stand`, [], 1);
+  await erwarte("APRÈS : MA ne lit pas notation_regeln_stand (bewertung.select requis)", `select count(*) from public.notation_regeln_stand`, [], 0);
+  await erwarte(`APRÈS : team_kontakte toujours lisible pour le MA (${erwMitarbeiterM1})`, `select count(*) from public.team_kontakte`, [], erwMitarbeiterM1);
+  await als("teamleiter", U.tl);
+  await erwarte("APRÈS : Teamleiter (urlaub.select) lit tout urlaub_stand (erlaubt)", `select count(*) from public.urlaub_stand`, [], 2);
+  await erwarte(`APRÈS : Teamleiter (bewertung.select) lit notation_regeln_stand (${nRegeln})`, `select count(*) from public.notation_regeln_stand`, [], nRegeln);
+  await alsServer();
+  await erwarte("tel du collègue intact", `select tel is not distinct from $2 from public.mitarbeiter where id = $1`, [M2, telM2], "true");
+}
+
+// ---------------------------------------------------------------------------
 // Bilan
 // ---------------------------------------------------------------------------
 console.log(`\n${bestanden + fehler} assertions — ${bestanden} vertes, ${fehler} en échec.`);
