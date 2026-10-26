@@ -270,7 +270,7 @@ Deno.serve(async (req) => {
                 typ: titel || null, status: schichtStatusEnum(D.status),
                 kritisch: isX(D.kritisch) || clean(D.kritisch).toUpperCase() === "JA",
                 notiz }, { onConflict: "source_key" })
-              .select("id").single();
+              .select("id, version").single();
             if (sErr || !sRow) throw new Error("schichten: " + (sErr?.message || "?"));
             stats.schichten = (stats.schichten as number) + 1;
             // Zuweisungen : remplacement complet (KV = vérité), statut réel
@@ -284,8 +284,12 @@ Deno.serve(async (req) => {
             // disparaissaient — supprimees, jamais reecrites — et le
             // backfill rendait « ok ». La meme forme que `schichten` juste
             // au-dessus : on jette, le backfill s'arrete et se rejoue.
-            const { error: zDelFehler } = await admin.from("zuweisungen").delete().eq("schicht_id", sRow.id);
-            if (zDelFehler) throw new Error("zuweisungen (delete): " + zDelFehler.message);
+            // E01 (26.10.2026) — ET LA SUPPRESSION SANS L'INSERTION NE DOIT
+            // PLUS POUVOIR ARRIVER. Deux requêtes REST = deux transactions :
+            // une coupure entre elles (timeout, réseau) laissait la Schicht
+            // vide. Le remplacement passe désormais par UNE RPC
+            // (backfill_zuweisungen_ersetzen, 20261026200200) : verrou de la
+            // Schicht, version attendue, delete + insert, bilan — tout ou rien.
             const zRows: any[] = [];
             const gesehen = new Set<string>();
             for (let pi = 0; pi < persTag.length; pi++) {
@@ -298,15 +302,18 @@ Deno.serve(async (req) => {
               const ma = maListe.find((m: any) => clean(m.name).toLowerCase() === name.toLowerCase());
               const eintrag = ma ? (conf2[`${tag}_${ma.name}`] || {}).schichten?.[`b${bi}:t${d}:p${pi}`] : null;
               const zStatus = imEnum(eintrag?.st, ["offen", "bestaetigt", "pendeln", "abgelehnt"], "offen");
-              zRows.push({ schicht_id: sRow.id, mitarbeiter_id: maId, funktion: oderNull(pd.funktion),
+              zRows.push({ mitarbeiter_id: maId, funktion: oderNull(pd.funktion),
                 status: zStatus, bestaetigte_version: zStatus === "bestaetigt" ? 1 : null,
                 antwort_am: eintrag?.ts || null, mit_auto: isX(pd.auto) });
             }
-            if (zRows.length) {
-              const { error: zErr } = await admin.from("zuweisungen").insert(zRows);
-              if (zErr) throw new Error("zuweisungen: " + zErr.message);
-              stats.zuweisungen = (stats.zuweisungen as number) + zRows.length;
+            const { data: zBilanz, error: zErr } = await admin.rpc("backfill_zuweisungen_ersetzen", {
+              p_schicht_id: sRow.id, p_zeilen: zRows, p_erwartete_version: sRow.version,
+            });
+            if (zErr) throw new Error("zuweisungen: " + zErr.message);
+            if (Number(zBilanz?.eingefuegt) !== zRows.length) {
+              throw new Error(`zuweisungen: bilan ${zBilanz?.eingefuegt} ≠ ${zRows.length} (${sKey})`);
             }
+            stats.zuweisungen = (stats.zuweisungen as number) + zRows.length;
           }
         }
         // Réconciliation : les Schichten de la semaine qui n'existent plus

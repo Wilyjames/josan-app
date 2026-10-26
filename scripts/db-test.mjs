@@ -2909,6 +2909,47 @@ for (const f of ["schicht_bestaetigen", "plan_woche_lesen", "glocke_senden", "ta
 await alsServer();
 
 // ---------------------------------------------------------------------------
+// E01 (26.10) — le backfill remplace les Zuweisungen d'une Schicht en UNE
+// transaction : version attendue, tout ou rien, bilan.
+// ---------------------------------------------------------------------------
+abschnitt("E01 — backfill_zuweisungen_ersetzen : atomique");
+{
+  await alsServer();
+  const bst = await wert(`insert into public.baustellen (name) values ('E01 Probe') returning id`);
+  const sch = await wert(`insert into public.schichten (baustelle_id, datum) values ($1, date '2026-11-02') returning id`, [bst]);
+  await db.query(`insert into public.zuweisungen (schicht_id, mitarbeiter_id, funktion) values ($1, $2, 'SIPO')`, [sch, M1]);
+  const ver = await wert(`select version from public.schichten where id = $1`, [sch]);
+  const zeilen = (arr) => JSON.stringify(arr);
+  const zw = async () => wert(`select string_agg(mitarbeiter_id::text || ':' || coalesce(funktion, ''), ',' order by mitarbeiter_id) from public.zuweisungen where schicht_id = $1`, [sch]);
+  const vorher = await zw();
+
+  await erwarteFehler("version attendue périmée → refus, rien supprimé",
+    `select public.backfill_zuweisungen_ersetzen($1, $2::jsonb, $3)`, [sch, zeilen([{ mitarbeiter_id: M2, funktion: "SAKRA" }]), ver + 99], "modifiée pendant le backfill");
+  await erwarte("… Zuweisungen intactes après refus de version", `select ${"$"}2::text = coalesce((select string_agg(mitarbeiter_id::text || ':' || coalesce(funktion, ''), ',' order by mitarbeiter_id) from public.zuweisungen where schicht_id = ${"$"}1), '')`, [sch, vorher], "true");
+
+  await erwarteFehler("ligne invalide (MA inexistant) au milieu → tout annulé",
+    `select public.backfill_zuweisungen_ersetzen($1, $2::jsonb, $3)`,
+    [sch, zeilen([{ mitarbeiter_id: M2, funktion: "SAKRA" }, { mitarbeiter_id: "00000000-0000-4000-8000-0000000000ff" }]), ver]);
+  await erwarte("… la suppression est annulée avec l'insertion (zéro perte)", `select count(*) from public.zuweisungen where schicht_id = $1 and mitarbeiter_id = $2`, [sch, M1], 1);
+
+  const r = js(await un(`select public.backfill_zuweisungen_ersetzen($1, $2::jsonb, $3) as r`,
+    [sch, zeilen([{ mitarbeiter_id: M2, funktion: "SAKRA", status: "bestaetigt", bestaetigte_version: 1 }, { mitarbeiter_id: M1, mit_auto: true }]), ver]));
+  if (r.geloescht === 1 && r.eingefuegt === 2) ok("remplacement : bilan rendu (1 supprimée, 2 insérées)");
+  else ko(`remplacement : bilan inattendu ${JSON.stringify(r)}`);
+  await erwarte("… les nouvelles Zuweisungen sont là", `select count(*) from public.zuweisungen where schicht_id = $1`, [sch], 2);
+  await erwarte("… statut et mit_auto repris", `select count(*) from public.zuweisungen where schicht_id = $1 and ((mitarbeiter_id = $2 and status = 'bestaetigt') or (mitarbeiter_id = $3 and mit_auto))`, [sch, M2, M1], 2);
+  const r0 = js(await un(`select public.backfill_zuweisungen_ersetzen($1, '[]'::jsonb) as r`, [sch]));
+  if (r0.geloescht === 2 && r0.eingefuegt === 0) ok("liste vide → la Schicht se vide (KV = vérité), bilan 2/0");
+  else ko(`liste vide : bilan inattendu ${JSON.stringify(r0)}`);
+  await erwarte("droit : authenticated n'exécute pas la RPC du backfill",
+    `select has_function_privilege('authenticated', 'public.backfill_zuweisungen_ersetzen(uuid, jsonb, integer)', 'EXECUTE')`, [], "false");
+  await erwarte("droit : service_role l'exécute",
+    `select has_function_privilege('service_role', 'public.backfill_zuweisungen_ersetzen(uuid, jsonb, integer)', 'EXECUTE')`, [], "true");
+  await db.query(`delete from public.schichten where id = $1`, [sch]);
+  await db.query(`delete from public.baustellen where id = $1`, [bst]);
+}
+
+// ---------------------------------------------------------------------------
 // D03 (26.10) — les six vues : invoker pour les deux sans filtre, lecture
 // seule pour les quatre projections definer. On rejoue d'abord le décor de
 // Supabase (ses privilèges par défaut donnent ALL à authenticated sur toute
