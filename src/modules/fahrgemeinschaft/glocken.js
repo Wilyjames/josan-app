@@ -76,3 +76,10 @@ export function fgProblemGlockenIds(p, rollen = null) {
   if (p.fgId && typ === "fahrzeug_problem") ids.push(fgFahrzeugGlockenId(p.fgId));
   return [...new Set(ids)];
 }
+
+/** 27.10.2026 · audit FG n°5 — « Fahrer fehlt » : un homme, UN JOUR. L id
+ *  par personne seule faisait du constat du mardi l ecraseur de celui du
+ *  lundi, et le retrait du lundi emportait le mardi. Le partage avec la
+ *  cascade « Mitarbeiter entfernt » (S63, bord 3) reste : meme jour, meme id. */
+export const fgFahrerFehltGlockenId = (maId, tag) =>
+  `fg-fahrer-fehlt:${maId}:${String(tag || "").slice(0, 10)}`;

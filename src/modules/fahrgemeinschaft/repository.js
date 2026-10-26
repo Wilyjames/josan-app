@@ -566,7 +566,7 @@ import { notificationsRepository } from "../notifications/repository.js";
 // module PUR ; l emetteur et le retrait composent leurs ids avec les memes
 // fonctions (n°266).
 import { slugig, fgAbgelehntGlockenId, fgAbgelehntGlockenIds, fgProblemGlockenId,
-  fgFahrzeugGlockenId, fgMeldungGlockenId, fgProblemGlockenIds } from "./glocken.js";
+  fgFahrzeugGlockenId, fgMeldungGlockenId, fgProblemGlockenIds, fgFahrerFehltGlockenId } from "./glocken.js";
 import { fgFehler, fgRegelnMitStandard, fgAktualitaet, fgWirksam, stornoBetroffeneFgs } from "./logic.js";
 
 // ------------------------------------------------------------
@@ -1052,12 +1052,12 @@ const _fahrgemeinschaften = {
           baustelle: fg.baustelle || null, mitfahrer: (fg.mitfahrer || []).length } });
     }
     invalidiereAlles();
-    if (alsFahrer)
-      await melde({ id: `fg-fahrer-fehlt:${maId}`, an: "dispo:fahrgemeinschaft",
+    for (const [tagF, fgsF] of fahrerFehltJeTag(betroffen.filter((fg) => erIst(fg.fahrer)))) // 27.10.2026 · audit FG n°5 : une cloche par jour
+      await melde({ id: fgFahrerFehltGlockenId(maId, tagF), an: "dispo:fahrgemeinschaft",
         typ: "fahrgemeinschaft_fahrer_fehlt", prioritaet: "wichtig",
         titel: "Fahrer fehlt — Mitarbeiter entfernt",
-        text: `${alsFahrer} Fahrgemeinschaft(en) ohne Fahrer: `
-          + betroffen.filter((fg) => erIst(fg.fahrer))
+        text: `${fgsF.length} Fahrgemeinschaft(en) ohne Fahrer: `
+          + fgsF
             .map((fg) => `${fg.baustelle || "—"} am ${fg.datum || "—"}`).join(" · ")
           + " — Mitfahrer bleiben eingetragen, bitte neuen Fahrer setzen.",
         ziel: { view: "fahrgemeinschaft" } });
@@ -1071,7 +1071,7 @@ const _fahrgemeinschaften = {
   //  laisserait l'autre écran désigner un conducteur constaté absent.)
   //
   //  LA CLOCHE APPARTIENT À CE REGISTRE — une seule pour le domaine, comme
-  //  l'écrit sa voisine. Elle porte l'id `fg-fahrer-fehlt:<maId>` : EXACTEMENT
+  //  l'écrit sa voisine. Elle porte l'id `fg-fahrer-fehlt:<maId>:<jour>` (27.10 : le jour compte) : EXACTEMENT
   //  celui de la cascade « Mitarbeiter entfernt », et c'est voulu. Bord (3) de
   //  S63 : « Tobias retire Ionuț de l'équipage à 07 h 13 pendant que Nina
   //  rouvre la Kontrolle → la cloche du conducteur manquant ne doit pas sonner
@@ -1107,7 +1107,7 @@ const _fahrgemeinschaften = {
         details: { mitarbeiterId: maId, datum: fg.datum || null,
           baustelle: fg.baustelle || null, mitfahrer: (fg.mitfahrer || []).length } });
     invalidiereAlles();
-    await melde({ id: `fg-fahrer-fehlt:${maId}`, an: "dispo:fahrgemeinschaft",
+    await melde({ id: fgFahrerFehltGlockenId(maId, tag), an: "dispo:fahrgemeinschaft", // 27.10.2026 · audit FG n°5 : le jour fait partie de la clé
       typ: "fahrgemeinschaft_fahrer_fehlt", prioritaet: "wichtig",
       titel: "Fahrer fehlt — Schicht nicht durchgeführt",
       text: `${betroffen.length} Fahrgemeinschaft(en) ohne Fahrer: `
@@ -1143,7 +1143,7 @@ const _fahrgemeinschaften = {
         details: { mitarbeiterId: maId, datum: fg.datum || null,
           baustelle: fg.baustelle || null } });
     invalidiereAlles();
-    try { await notificationsRepository.zurueckziehen(`fg-fahrer-fehlt:${maId}`); }
+    try { await notificationsRepository.zurueckziehen(fgFahrerFehltGlockenId(maId, tag)); }
     catch (e) { console.warn("[fg] Glocke zurückziehen", e); }
     return { fahrten: betroffen.length };
   },
@@ -1668,7 +1668,21 @@ async function fahrerWechselNachlauf(alt, fg, neu) {
   void neu;
   const weg = fg && fg.fahrerFehlt && fg.fahrerAusgefallenId;
   if (!weg) return;
+  const tag = String(fg.datum || "").slice(0, 10);
   const noch = (alt || []).some((x) => x && x.id !== fg.id && x.fahrerFehlt
-    && x.fahrerAusgefallenId === weg);
-  if (!noch) await zieheZurueck([`fg-fahrer-fehlt:${weg}`]);
+    && x.fahrerAusgefallenId === weg && String(x.datum || "").slice(0, 10) === tag);
+  if (!noch) await zieheZurueck([fgFahrerFehltGlockenId(weg, tag)]);
+}
+
+/** n°5 — les trajets sans conducteur, rangés par JOUR : la cloche
+ *  « Fahrer fehlt » est clé par homme ET par jour, la cascade de l'Austritt
+ *  en sonne donc une par jour (même id que le constat S63 de ce jour-là). */
+function fahrerFehltJeTag(fgs) {
+  const m = new Map();
+  for (const fg of fgs || []) {
+    const tag = String((fg && fg.datum) || "").slice(0, 10);
+    if (!m.has(tag)) m.set(tag, []);
+    m.get(tag).push(fg);
+  }
+  return [...m.entries()];
 }
