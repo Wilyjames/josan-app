@@ -2,21 +2,22 @@
 // supabase/nur-produktion/20261027_fichen_aus_zeilen.mjs — S04, suite de S0x
 // =============================================================================
 // UNE CORRECTION DE DONNÉES, PAS UNE MIGRATION. Décision du Inhaber (27.10.2026),
-// transmise par la coordination : les 4 lignes `mitarbeiter` actives sans fiche
+// transmise par la coordination : 3 des 4 lignes `mitarbeiter` actives sans fiche
 // que S0x PROTÈGE (citées par le KV — LN, paie, absences) reçoivent leur FICHE
-// dans app:stammdaten, construite depuis leur ligne.
+// dans app:stammdaten, construite depuis leur ligne ; la quatrième (rbz4cl6) est
+// un doublon d'une fiche existante et reste telle quelle (voir ERWARTET).
 //
 //  · LA FICHE = la règle du client, `ficheAusZeile` (stammdatenTabellen.js) :
 //    l'id = source_key ; chaque champ de MA_SPALTEN que la ligne PORTAIT
 //    (`getragene_felder` ; sans cette liste : colonne non nulle), sa valeur de
 //    colonne ; puis `weitere` (sans `id`). Aucune valeur n'est inventée.
-//  · AVANT d'écrire : les 4 lignes existent, sont actives, sans fiche du même
+//  · AVANT d'écrire : les 3 lignes existent, sont actives, sans fiche du même
 //    id, sans fiche du même nom (namens_schluessel), absentes du registre des
 //    départs ; et S0x est passé (sa sauvegarde existe) — ordre en Production :
 //    APRÈS 20261026_s0x_korrektur.mjs.
 //  · L'ÉCRITURE : un CAS sur la version d'app:stammdaten, comme l'application
-//    (`update … set version = v + 1 where version = v`) ; les 4 fiches sont
-//    AJOUTÉES en fin de liste, rien d'autre ne change dans le bloc. Le bloc
+//    (`update … set version = v + 1 where version = v`) ; les 3 fiches sont
+//    AJOUTÉES en fin de liste (les 3 fiches), rien d'autre ne change dans le bloc. Le bloc
 //    d'avant est sauvegardé (s0x_sicherung._backup_stammdaten_block_20261027),
 //    une ligne de journal par fiche.
 //  · Le bloc est réécrit sous sa forme jsonb (clés réordonnées, espaces) :
@@ -34,8 +35,15 @@ import process from "node:process";
 const PRODUKTION = "uvtruhrykxkvjutbzkup";
 const STAGING = "sbiwnyrmfroabvnbjslj";
 
-/** Les 4 lignes protégées par S0x (trockenlauf Production du 26.10.2026). */
-export const ERWARTET = Object.freeze(["k0nod8d", "q9555bd", "rbz4cl6", "x08e5p8"]);
+/** Les lignes protégées par S0x (trockenlauf Production du 26.10.2026) qui
+ *  reçoivent leur fiche. rbz4cl6, la quatrième, N'EN REÇOIT PAS : le
+ *  trockenlauf Production du 27.10 lui a trouvé une fiche du même nom (mêmes
+ *  courriel, téléphone et date de naissance ; l'id de cette fiche porte le nom
+ *  de la personne et n'entre donc pas dans le dépôt) — un doublon. Décision de
+ *  la coordination (27.10) : rbz4cl6 reste active et inchangée, la fusion est
+ *  soumise au Inhaber. */
+export const ERWARTET = Object.freeze(["k0nod8d", "q9555bd", "x08e5p8"]);
+export const DUBLETTE = "rbz4cl6";
 export const GRUND = "S04: Fiche aus Tabellenzeile wiederhergestellt, Entscheidung Inhaber 27.10.";
 export const SCHEMA = "s0x_sicherung";
 export const SICHERUNG = `${SCHEMA}._backup_stammdaten_block_20261027`;
@@ -103,7 +111,7 @@ begin
     raise exception 'Fichen : la sauvegarde existe déjà — correction déjà passée, rien n''est écrit';
   end if;
 
-  -- ① les 4 lignes, recalculées
+  -- ① les lignes attendues, recalculées
   with ${LAGE_CTE}
   select count(*) filter (where zeile_da and aktiv and not fiche_gleiche_id and not fiche_gleicher_name and not im_austrittsregister)
     into v_ok from lage;
@@ -147,7 +155,7 @@ begin
 end $fz$;`;
 }
 
-/** Retour : les 4 fiches RETIRÉES du bloc tel qu'il est (les gestes faits
+/** Retour : les fiches de ERWARTET RETIRÉES du bloc tel qu'il est (les gestes faits
  *  depuis restent), version + 1 ; le bloc d'avant reste dans la sauvegarde
  *  jusqu'à ce retour. */
 export const ROLLBACK_SQL = `do $fzr$

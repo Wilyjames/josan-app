@@ -4,7 +4,7 @@
 //
 //  A — supabase/nur-produktion/20261027_fichen_aus_zeilen.mjs
 //   ① le trockenlauf lit seulement ; ② sans S0x passé, rien ; ③ une fiche du
-//   même nom arrête tout ; ④ les 4 fiches = ficheAusZeile du client, ajoutées
+//   même nom arrête tout ; ④ les 3 fiches (la Dublette rbz4cl6 : rien) = ficheAusZeile du client, ajoutées
 //   par CAS (version + 1), bloc sauvegardé, 4 lignes de journal ; ⑤ une
 //   seconde exécution s'arrête ; ⑥ le retour retire les 4, garde le reste.
 //  B — supabase/nur-produktion/20261027_backup_schluessel_loeschen.mjs
@@ -32,7 +32,8 @@ const block = async () => { const r = await eins("select value, version from pub
 const tag = (d) => (d instanceof Date ? d.toISOString().slice(0, 10) : d);
 const abfrage = async (sql) => { const r = await db.exec(sql); return r.length ? r[r.length - 1].rows : []; };
 
-const [K1, K2, K3, K4] = A.ERWARTET;
+const [K1, K2, K3] = A.ERWARTET;
+const K4 = A.DUBLETTE;
 
 beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
@@ -40,7 +41,8 @@ beforeAll(async () => {
   for (const f of migrationsListe()) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await q("insert into public.app_state (key, value, version) values ('app:stammdaten', $1, 5)",
-    [JSON.stringify({ mitarbeiter: [{ id: "f1", name: "Andere Person", tel: "1" }], austritte: {}, extra: { bleibt: true } })]);
+    [JSON.stringify({ mitarbeiter: [{ id: "f1", name: "Andere Person", tel: "1" }, { id: "fiche-der-dublette", name: "Vierte Zeile" }],
+      austritte: {}, extra: { bleibt: true } })]);
   await db.exec(`
     insert into public.mitarbeiter (source_key, name, aktiv, tel, email, start_adresse, geburtstag, funktionen, getragene_felder, weitere, quelle) values
       ('${K1}', 'Erste Zeile', true, '0151', 'e@probe.test', 'Weg 1', null, '{}', null, null, 'test'),
@@ -52,7 +54,7 @@ beforeAll(async () => {
 }, 300000);
 afterAll(async () => { if (db) await db.close(); });
 
-describe("A · les fiches des 4 lignes protégées", () => {
+describe("A · les fiches des lignes protégées, sans la Dublette", () => {
   it("la copie de MA_SPALTEN est celle du client", () => {
     expect(A.MA_SPALTEN).toEqual(MA_SPALTEN);
   });
@@ -62,7 +64,7 @@ describe("A · les fiches des 4 lignes protégées", () => {
     expect(z.map((x) => x.sk)).toEqual([...A.ERWARTET].sort());
     expect(z.every((x) => x.zeile_da && x.aktiv && !x.fiche_gleiche_id && !x.fiche_gleicher_name)).toBe(true);
     expect(z[0]).toMatchObject({ s0x_gelaufen: false, schon_gelaufen: false, block_version: 5 });
-    expect((await block()).v.mitarbeiter).toHaveLength(1);
+    expect((await block()).v.mitarbeiter).toHaveLength(2);
   });
 
   it("② sans S0x passé, rien n'est écrit", async () => {
@@ -75,18 +77,20 @@ describe("A · les fiches des 4 lignes protégées", () => {
     const b = await block();
     b.v.mitarbeiter.push({ id: "doppel", name: "  zweite ZEILE " });
     await q("update public.app_state set value = $1 where key = 'app:stammdaten'", [JSON.stringify(b.v)]);
-    expect(await fehler(db.exec(A.anwendenSql()))).toMatch(/3 ligne\(s\) sur 4/);
+    expect(await fehler(db.exec(A.anwendenSql()))).toMatch(/2 ligne\(s\) sur 3/);
     b.v.mitarbeiter.pop();
     await q("update public.app_state set value = $1 where key = 'app:stammdaten'", [JSON.stringify(b.v)]);
     expect(await eins(`select to_regclass('${A.SICHERUNG}') r`)).toEqual({ r: null });
   });
 
-  it("④ les 4 fiches = ficheAusZeile, ajoutées par CAS, bloc sauvegardé, journal", async () => {
+  it("④ les 3 fiches = ficheAusZeile, ajoutées par CAS, bloc sauvegardé, journal", async () => {
     await db.exec(A.anwendenSql());
     const b = await block();
     expect(b.version).toBe(6);
     expect(b.v.extra).toEqual({ bleibt: true });
-    expect(b.v.mitarbeiter.map((f) => f.id)).toEqual(["f1", ...[...A.ERWARTET].sort()]);
+    expect(b.v.mitarbeiter.map((f) => f.id)).toEqual(["f1", "fiche-der-dublette", ...[...A.ERWARTET].sort()]);
+    expect(b.v.mitarbeiter.some((f) => f.id === K4)).toBe(false);
+    expect(await eins("select aktiv from public.mitarbeiter where source_key = $1", [K4])).toEqual({ aktiv: true });
     for (const sk of A.ERWARTET) {
       const row = await eins("select * from public.mitarbeiter where source_key = $1", [sk]);
       for (const k of ["eintritt", "austritt", "geburtstag"]) row[k] = tag(row[k]);
@@ -105,14 +109,14 @@ describe("A · les fiches des 4 lignes protégées", () => {
     expect((await block()).version).toBe(6);
   });
 
-  it("⑥ le retour retire les 4 fiches et garde le reste", async () => {
+  it("⑥ le retour retire les 3 fiches et garde le reste", async () => {
     const b = await block();
     b.v.mitarbeiter.push({ id: "spaeter", name: "Seither angelegt" });
     await q("update public.app_state set value = $1, version = 7 where key = 'app:stammdaten'", [JSON.stringify(b.v)]);
     await db.exec(A.ROLLBACK_SQL);
     const n = await block();
     expect(n.version).toBe(8);
-    expect(n.v.mitarbeiter.map((f) => f.id)).toEqual(["f1", "spaeter"]);
+    expect(n.v.mitarbeiter.map((f) => f.id)).toEqual(["f1", "fiche-der-dublette", "spaeter"]);
     expect(await eins(`select to_regclass('${A.SICHERUNG}') r`)).toEqual({ r: null });
   });
 });

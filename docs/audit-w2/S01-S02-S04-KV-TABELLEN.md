@@ -79,3 +79,33 @@ listes serveur) alors que l'écran (bloc) ne les montre plus.
   `661bv01.start` KV ≠ table ; taux KV 1 / table 0. Staging : 0 ligne, le bloc
   s'arrêterait (trockenlauf seulement). Exécution en Production : Deploy-Agent, pas
   Prod de la Release 2, après « OK production » du Inhaber.
+
+### Suite du 27.10.2026 — les lignes protégées (décision du Inhaber, transmise par la coordination)
+
+- **Fiches depuis la ligne** : `supabase/nur-produktion/20261027_fichen_aus_zeilen.mjs`.
+  - Il couvre 3 des 4 lignes protégées : `k0nod8d`, `q9555bd`, `x08e5p8`.
+  - La fiche est construite par la règle du client `ficheAusZeile`, sans aucune valeur
+    inventée. Elle est ajoutée au bloc `app:stammdaten` par un CAS sur sa version.
+  - Le bloc d'avant est sauvegardé (`s0x_sicherung._backup_stammdaten_block_20261027`),
+    avec une ligne `event_log` par fiche.
+  - Le script exige que S0x soit passé ; retour en arrière par `--rollback --ja`.
+- **Trockenlauf Production, 27.10** : les 3 lignes remplissent les conditions, avec 5, 9
+  et 6 champs. Le bloc est en v3 144.
+- **`rbz4cl6` est un doublon, aucune fiche n'est créée.**
+  - Le trockenlauf Production a trouvé une fiche du même nom (`namens_schluessel`) déjà
+    dans le bloc : même courriel, même téléphone, même date de naissance.
+  - Sa ligne `mitarbeiter` à elle est inactive, et l'id de cette fiche est formé du nom
+    de la personne. Cet id n'est donc écrit ni ici ni dans les messages. On le retrouve
+    en lecture seule :
+    `select f->>'id' from app_state a, jsonb_array_elements(a.value::jsonb->'mitarbeiter') f, mitarbeiter m where a.key='app:stammdaten' and m.source_key='rbz4cl6' and namens_schluessel(f->>'name') = namens_schluessel(m.name)`.
+  - Décision de la coordination : `rbz4cl6` reste active et inchangée. La fusion des deux
+    (laquelle garde les références LN/paie, laquelle s'éteint) est soumise au Inhaber.
+- **`backup:*` du KV** : `supabase/nur-produktion/20261027_backup_schluessel_loeschen.mjs`.
+  - Avant d'effacer : export gzip avec sha256 dans le bucket privé `sicherung-privat`,
+    relu et comparé ligne par ligne.
+  - L'effacement est atomique, et seulement si l'ensemble est exactement celui de
+    l'export.
+  - Les marques `backup:wiederherstellung_abbruch` et `backup:rueckweg_verloren` restent.
+  - Trockenlauf du 27.10 : Production 27 clés pour 5,3 Mo ; Staging 326 clés pour 64,7 Mo,
+    dont 2 marques gardées. Sur le Staging, l'export dans le bucket tient lieu de retour
+    en arrière.
