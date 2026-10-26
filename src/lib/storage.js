@@ -159,7 +159,7 @@ const spiegelAltlastenEntfernen=()=>{if(altlastenGeprueft)return;altlastenGeprue
   catch{/* pas de disque : rien à nettoyer */}};
 const spiegel=(k,json)=>{if(SPIEGEL_AUS(k))return;
   if(NUR_SERVER(k)){try{localStorage.removeItem("spiegel:"+k);}catch{/* pas de miroir */}return;}
-  try{localStorage.setItem("spiegel:"+k,json);}catch{/* quota plein → tant pis */}};
+  try{localStorage.setItem("spiegel:"+k,json);}catch{/* quota plein → tant pis */}};const spiegelGelesen=(k,json)=>{try{if(!SPIEGEL_AUS(k)&&!NUR_SERVER(k)&&localStorage.getItem("spiegel:"+k)===json)return;}catch{/* pas de disque */}spiegel(k,json);};   // W2 P05 (26.10.2026) : une LECTURE qui rapporte l'octet près ce que le miroir porte déjà ne le réécrit plus (state:dokumente : 6 Mo recopiés à chaque lecture). Jugé sur le CONTENU et non sur la version : une saisie hors ligne posée au miroir sous la même version n'est jamais prise pour la valeur du serveur.
 const spiegelLesen=(k,fb)=>{if(SPIEGEL_AUS(k)||NUR_SERVER(k))return repliKopie(fb);
   try{const v=localStorage.getItem("spiegel:"+k);return v!=null?withFallback(JSON.parse(v),fb):repliKopie(fb);}catch{return repliKopie(fb);}};
 // ============================================================
@@ -423,7 +423,7 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlaste
       // on aurait montré à quelqu'un que sa saisie n'existe pas.
       const wartend=ausstandWert(key);
       if(wartend!=null)return withFallback(JSON.parse(wartend),fb);
-      if(r&&r.value!=null){spiegel(key,r.value);return withFallback(JSON.parse(r.value),fb);}
+      if(r&&r.value!=null){spiegelGelesen(key,r.value);return withFallback(JSON.parse(r.value),fb);}
       return repliKopie(fb);   // 03.09 (14 h) : « clé absente » — un repli par appelant
     }catch(e){ // hors ligne / réseau : dernier état connu
       // n°339 — SAUF quand ce n'est pas le réseau. Un 401 arrivait ici et
@@ -474,10 +474,10 @@ export async function sGetViele(rohKeys,fb){
       if(frisch)nachKollision.delete(key);
       const wartend=ausstandWert(key);
       if(wartend!=null){aus[k]=withFallback(JSON.parse(wartend),fb);return;}
-      if(z&&z.value!=null){spiegel(key,z.value);aus[k]=withFallback(JSON.parse(z.value),fb);return;}
+      if(z&&z.value!=null){spiegelGelesen(key,z.value);aus[k]=withFallback(JSON.parse(z.value),fb);return;}
       aus[k]=repliKopie(fb);});
   }
-  return aus;}
+  return aus;}export async function sKopf(rohKey){const key=echteKey(rohKey);if(DEMO||!istTeamModus()||typeof window.storage.kopf!=="function"||ausstandWert(key)!=null)return null;try{const r=await mitLeseFrist(window.storage.kopf(key),key);if(!r||typeof r!=="object")return null;return{key,da:!!r.da,v:r.version!=null?r.version:null,am:r.am||null};}catch{return null;}}   // W2 P05/P09 (26.10.2026) : la VERSION d'une clef, sans sa valeur ({key,da,v,am}, `da` = une valeur non nulle, `am` = updated_at). `null` = « je ne sais pas » (démo, poste seul, hôte sans `kopf`, saisie en file, lecture tombée) : l'appelant relit alors par `sGet`. Ne touche NI `versionen` NI le miroir — rien n'a été lu.
 // ============================================================
 //  08.10.2026 · clause 480 — LIRE TOUTE UNE FAMILLE DE CLEFS.
 //
@@ -745,7 +745,7 @@ export async function sSet(rohKey,val){const key=echteKey(rohKey);
   if(DEMO){meldeSchreiben(key);return;}
   if(istTeamModus()){
     const json=JSON.stringify(val);
-    ausstandMerken(key,json,"netz");ausstandErwartungMerken(key,versionen.get(key)||spiegelStandLesen(key));return seriellSchreiben(key,async()=>{   // SIM5 : DEPOSER AVANT D'ATTENDRE (doctrine B). Un geste retenu DEVANT le reseau n'existait que dans la memoire de l'onglet : le fermer perdait la saisie. C'est mot pour mot la doctrine de `schreibungVormerken` (plus bas) — `localStorage` est synchrone, il est ecrit avant que la page ne meure — et le depot ne fait jamais doublon : `ausstandErledigt(key)` le retire des que l'ecriture aboutit. Pose SUR CETTE LIGNE et non au-dessus : `storage.js` est cite par numero de ligne par le LAUF 4.
+    ausstandMerken(key,json,"netz",versionen.get(key)||spiegelStandLesen(key));return seriellSchreiben(key,async()=>{   // SIM5 : DEPOSER AVANT D'ATTENDRE (doctrine B). Un geste retenu DEVANT le reseau n'existait que dans la memoire de l'onglet : le fermer perdait la saisie. C'est mot pour mot la doctrine de `schreibungVormerken` (plus bas) — `localStorage` est synchrone, il est ecrit avant que la page ne meure — et le depot ne fait jamais doublon : `ausstandErledigt(key)` le retire des que l'ecriture aboutit. Pose SUR CETTE LIGNE et non au-dessus : `storage.js` est cite par numero de ligne par le LAUF 4.
     // n°460 ① — LE REFUS D'UNE ÉCRITURE PRÉCÉDENTE DE CETTE MÊME CLÉ N'EST
     // CONNU QU'ICI. La garde du n°428 en tête de `sSet` se juge à l'entrée,
     // donc AVANT que celle qui nous précède dans la file ait répondu. On la
@@ -1016,7 +1016,7 @@ let spurOhneWarteschlange=0;
  *  de ce fichier ; `echteKey` peut la prefixer (monde demo), d'ou `endsWith`. */
 const VERLAUF_KEY="state:eventlog";
 const istVerlaufKey=(key)=>String(key||"").endsWith(VERLAUF_KEY);
-function ausstandMerken(key,json,grund="netz"){
+function ausstandMerken(key,json,grund="netz",erwartung=undefined){
   // Les binaires ne passent pas par la file : un PDF de 4 Mo la ferait tomber
   // entière, et avec elle tout ce qui attendait.
   if(SPIEGEL_AUS(key))return true;
@@ -1024,14 +1024,14 @@ function ausstandMerken(key,json,grund="netz"){
   // qu'elle raconte. Dit, jamais avalé.
   if(spurOhneWarteschlange>0&&istVerlaufKey(key)){
     console.warn("[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange:",key);
-    return true;
+    if(erwartung!==undefined)ausstandErwartungMerken(key,erwartung);return true;
   }
   const konto=kontoAngleichen();
   const o={...ausstandLesen()};
   // n°404 : UNE entrée par clé, et la cause de la DERNIÈRE écriture fait foi.
   o[key]={json,ts:Date.now(),grund:BEKANNTE_GRUENDE.has(grund)?grund:"netz"};
   // R24/A10⑧ : la signature du compte, seulement quand elle est CONNUE.
-  if(konto)o[key].konto=konto;
+  if(konto)o[key].konto=konto;if(erwartung&&typeof erwartung==="object")o[key].erw={da:!!erwartung.da,v:erwartung.v==null?null:erwartung.v};   // W2 P06 (26.10.2026) : l'attente voyage dans le MÊME dépôt — une écriture de la file globale par saisie au lieu de deux (en ligne : dépôt + retrait, plus trois). SUITE NOMMÉE, pas cette vague : la file dans IndexedDB, une entrée par clef, avec reprise de la file `ausstand:schreiben` existante
   return ausstandSchreiben(o);
 }
 // 03.09.2026, agents — LA VERSION LUE VOYAGE AVEC LA SAISIE (`erw`), et le
@@ -1272,8 +1272,8 @@ export function schreibungVormerken(rohKey,val){
   // repart pas toute seule : elle attend un geste (`ausstandBestaetigen`),
   // exactement comme dans `sSet`. On la GARDE, on ne l'arme pas.
   const grund=(nachKollision.has(key)&&!versionen.has(key))?"kollision":"netz";
-  const gemerkt=ausstandMerken(key,json,grund);
-  ausstandErwartungMerken(key,versionen.get(key)||spiegelStandLesen(key));
+  const gemerkt=ausstandMerken(key,json,grund,versionen.get(key)||spiegelStandLesen(key));
+  // W2 P06 (26.10.2026) : la version lue entre dans le dépôt ci-dessus, en une seule écriture de la file.
   spiegel(key,json);   // l'écran retrouve au retour ce qui vient d'être tapé
   return gemerkt;
 }

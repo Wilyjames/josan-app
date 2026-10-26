@@ -531,6 +531,21 @@ const SUPABASE_SPEICHER = {
     if (error) throw mitStatus(error, status);
     return Array.isArray(data) ? data : [];
   },
+
+  // 26.10.2026 · W2 P05/P09 — LA VERSION D'UNE CLEF, SANS SA VALEUR. Quelques
+  // octets au lieu de la valeur entière (`state:dokumente` : 6 Mo ; un `file:`
+  // relu en entier pour vérifier son dépôt). `da` = une valeur NON NULLE est au
+  // serveur. `updated_at` voyage avec : l'`upsert` inconditionnel (plus haut)
+  // change la valeur SANS toucher `version`, l'heure, elle, bouge toujours.
+  // `null` = on ne sait pas (base sans colonne `version`) : l'appelant relit
+  // alors la valeur comme avant (`sKopf`, lib/storage.js).
+  async kopf(key) {
+    if (versionSpalteDa !== true) return null;
+    const { data, error, status } = await supabase
+      .from("app_state").select("version,updated_at").eq("key", key).not("value", "is", null).maybeSingle();
+    if (error) throw mitStatus(error, status);
+    return data ? { version: data.version, am: data.updated_at || null, da: true } : { version: null, am: null, da: false };
+  },
 };
 
 /** L'adaptateur de CE module, pour qui le veut nommément (un banc qui mesure
