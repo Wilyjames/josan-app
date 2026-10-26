@@ -352,8 +352,8 @@ export function buildGeld(data,fin,opts){
   //  paie, il doit se retrouver dans les Lohnkosten de la Baustelle, sous SON
   //  numéro de Lohnart et avec son arrondi à lui. En régime « hinweis » il
   //  vaut 0 et rien ne change — pas un centime de Rentabilität ne bouge.
-  const lohnBy={};const zuBy={};const netBy={};const lohnTeileBy={};
-  all.forEach(e=>{const L=lohnVoll(sd,e,e.date,istMap[e.id]);lohnBy[e.id]=L.total;zuBy[e.id]=L.zu.sum;netBy[e.id]=L.net;
+  const lohnBy={};const zuBy={};const netBy={};const lohnTeileBy={};const rateBy={}; // A (26.10) : le taux voyage, pour que le plancher 8 h se relise (`lohn/logic.js#mindestAusGeld`)
+  all.forEach(e=>{const L=lohnVoll(sd,e,e.date,istMap[e.id]);lohnBy[e.id]=L.total;zuBy[e.id]=L.zu.sum;netBy[e.id]=L.net;rateBy[e.id]=L.rate;
     const vmaR=vmaRegelAm(sd,e.date);
     const vmaEur=(vmaR.modus==="auszahlung"&&L.wirk&&L.wirk.lohn)?vmaTagesSatz(L.net,vmaR):0;
     lohnTeileBy[e.id]={grund:L.grund,zu:((L.zu&&L.zu.list)||[]).map(z=>({lohnart:z.lohnart,name:z.name,eur:z.eur})),
@@ -368,7 +368,7 @@ export function buildGeld(data,fin,opts){
   const doppelt=doppelteZuordnung(data,O.rechnreg);
   // 03.09.2026 (Q23 bis) — `fuelModus` voyage avec les euros : sans lui, un
   // écran ne peut pas savoir si « pro Tag » est une mesure ou une moyenne.
-  return{all,valid,erloes,lohnBy,zuBy,netBy,lohnTeileBy,fuelBy,fuelModus,unmatched,forderungen,anrOffen,F,rnOf,doppelt};}
+  return{all,valid,erloes,lohnBy,zuBy,netBy,rateBy,lohnTeileBy,fuelBy,fuelModus,unmatched,forderungen,anrOffen,F,rnOf,doppelt};}
 
 // ------------------------------------------------------------
 //  03.09.2026 — WILFRID TRANCHE (Q23) : LE CARBURANT DE LA SEMAINE

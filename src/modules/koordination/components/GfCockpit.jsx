@@ -23,7 +23,7 @@ import { tt, activeLocale } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
-import { buildGeld, normFin } from "../../../lib/geld.js";
+import { buildGeld, normFin } from "../../../lib/geld.js"; import { mindestAusGeld } from "../../lohn/logic.js";
 // 29.09.2026 · D4 — LES DEUX COCKPITS LISENT LA MÊME SOURCE. `problemSchichten`
 // alimentait le seul radar du Teamleiter : la Geschäftsführung ne voyait pas
 // une Schicht en défaut. Le fait est le même, il porte le même identifiant.
@@ -205,7 +205,7 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
       if (data && data.weeks && data.weeks.length) {
         const G = buildGeld(data, fin, { fuelwk });
         for (const id in G.erloes) erloese += +G.erloes[id] || 0;
-        for (const id in G.lohnBy) lohn += +G.lohnBy[id] || 0;
+        for (const id in G.lohnBy) lohn += +G.lohnBy[id] || 0; lohn += mindestAusGeld(G).summe;   // A (26.10) : le plancher 8 h de la paie, que les `lohnBy` d'Einsatz ne portent pas — au total, pas au chantier (volet 4 ouvert)
         for (const id in G.fuelBy) kraftstoff += +G.fuelBy[id] || 0;
         // Ce cockpit ne filtre AUCUNE période : toutes les semaines qui ont
         // versé du carburant entrent dans le total, donc toutes le qualifient.
