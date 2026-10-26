@@ -26,6 +26,7 @@
 import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix, sGetBereich, aufSchreiben } from "./storage.js";
 import { queryClient } from "../data/queryClient.js";
 import { DISPO_ALLOW, DROLE_LABEL } from "./roles.js";
+import { verlaufModus, tabelleAnhaengen, tabelleLesen, vereinigen, liveGrenze } from "./verlaufTabelle.js";
 
 export const EVENTLOG_KEY = "state:eventlog";
 export const EVENTLOG_ARCHIV_KEY = "state:eventlog_archiv";
@@ -389,23 +390,66 @@ async function liveStandSchreiben(vorher, archiviert) {
 
 /** Écrit UNE entrée de Verlauf. Sérialisé sur la clé : deux modules qui
  *  tracent au même instant ne s'écrasent pas (leçon du scénario 16). */
+//  P15 (26.10.2026) — L'ID ET L'HEURE SONT FRAPPÉES AVANT LA FILE, et la file
+//  hors ligne les garde : un rejeu (`verlaufNachholen`) réécrit LA MÊME entrée,
+//  ce qui rend l'écriture en table idempotente (verlauf_anhaengen). Le chemin
+//  suit `read_from.verlauf` (verlaufTabelle.js) : 'kv' comme avant ; 'dual' =
+//  le KV puis la table, sans attendre ni lever ; 'tables' = la table, et le KV
+//  seulement si la table refuse (rien ne se perd, rien ne lève de plus).
 export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null, details = null,
-  vorher = null, nachher = null, grund = null, dateien = null, demo = false }) {
-  return verlaufGemerkt({ aktion, akteur, rolle, domaene, ref, details, vorher, nachher, grund, dateien, demo }, () => sSeriell(EVENTLOG_KEY, async () => {
+  vorher = null, nachher = null, grund = null, dateien = null, demo = false, id = null, ts = null }) {
+  const eid = id || rid();
+  const ets = ts || new Date().toISOString();
+  const e = { aktion, akteur, rolle, domaene, ref, details, vorher, nachher, grund, dateien, demo, id: eid, ts: ets };
+  const kvLauf = () => logEreignisKv(e);
+  const modusJetzt = verlaufModus();
+  if (modusJetzt === "kv") return verlaufGemerkt(e, kvLauf);
+  const zurTabelle = (ev) => tabelleAnhaengen(ev);
+  if (modusJetzt === "dual") {
+    return verlaufGemerkt(e, async () => {
+      const ev = await kvLauf();
+      zurTabelle(ev).catch((err) => console.warn("[verlauf] copie en table non écrite (dual)", err));
+      return ev;
+    });
+  }
+  return verlaufGemerkt(e, async () => {
+    const ev = eintragBauen(e);
+    try {
+      await zurTabelle(ev);
+      try { queryClient.invalidateQueries({ queryKey: ["eventlog"] }); } catch { /* hors React */ }
+      return ev;
+    } catch (err) {
+      console.warn("[verlauf] la table refuse l'entrée — elle part au KV", err);
+      return kvLauf();
+    }
+  });
+}
+
+/** L'entrée telle que le journal la porte (mêmes champs dans les deux formes). */
+function eintragBauen({ aktion, akteur, rolle, domaene = "app", ref = null, details = null,
+  vorher = null, nachher = null, grund = null, dateien = null, demo = false, id, ts }) {
+  return {
+    id, ts, domaene, aktion,
+    akteur: akteurPerson(akteur) || (AKTEUR && AKTEUR.name) || "System",
+    rolle: rolle || (AKTEUR && AKTEUR.rolle)
+      || (akteurPerson(akteur) ? null : (typeof akteur === "string" ? akteur.trim() : null)) || null,
+    ...(vorher != null || nachher != null ? { vorher, nachher } : {}),
+    ...(grund ? { grund } : {}),
+    ...(Array.isArray(dateien) && dateien.length ? { dateien } : {}),
+    ref, details, demo: !!demo,
+  };
+}
+
+/** L'écriture au KV, telle qu'elle était avant P15 (fenêtre du jour, rotation,
+ *  archives, compteurs). */
+function logEreignisKv({ aktion, akteur, rolle, domaene = "app", ref = null, details = null,
+  vorher = null, nachher = null, grund = null, dateien = null, demo = false, id, ts }) {
+  return sSeriell(EVENTLOG_KEY, async () => {
     const log = await sGet(EVENTLOG_KEY, []);
-    const ev = {
-      id: rid(), ts: new Date().toISOString(),
-      domaene, aktion,
-      // n°159 : la personne d'abord ; un rôle passé par l'appelant ne la
-      // remplace pas — il rejoint `rolle`, sa vraie colonne.
-      akteur: akteurPerson(akteur) || (AKTEUR && AKTEUR.name) || "System",
-      rolle: rolle || (AKTEUR && AKTEUR.rolle)
-        || (akteurPerson(akteur) ? null : (typeof akteur === "string" ? akteur.trim() : null)) || null,
-      ...(vorher != null || nachher != null ? { vorher, nachher } : {}),
-      ...(grund ? { grund } : {}),
-      ...(Array.isArray(dateien) && dateien.length ? { dateien } : {}),
-      ref, details, demo: !!demo,
-    };
+    // n°159 : la personne d'abord ; un rôle passé par l'appelant ne la
+    // remplace pas — il rejoint `rolle`, sa vraie colonne (eintragBauen).
+    const ev = eintragBauen({ aktion, akteur, rolle, domaene, ref, details, vorher, nachher, grund, dateien, demo,
+      id: id || rid(), ts: ts || new Date().toISOString() });
     // ============================================================
     //  n°484 — LA ROTATION DU JOUR, une fois par jour et pas mille.
     //
@@ -653,7 +697,7 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
     await liveStandSchreiben(standVorherLive, ueberlauf.length);
     try { queryClient.invalidateQueries({ queryKey: ["eventlog"] }); } catch { /* hors React */ }
     return ev;
-  }));
+  });
 }
 
 // ============================================================
@@ -810,8 +854,8 @@ export async function richtigstellungenMitArchiv(bezug) {
   return richtigstellungenZu(vive, bezug, archiv);
 }
 
-/** Verlauf le plus récent d'abord ; filtrable par domaine. */
-export async function verlaufListe(domaene = null, spanne = null) {   // OPT-01 : voir spanneWeit, en fin de fichier
+/** La fenêtre vive du KV, le plus récent d'abord ; filtrable par domaine. */
+async function verlaufListeKv(domaene = null, spanne = null) {   // OPT-01 : voir spanneWeit, en fin de fichier
   const log = await verlaufBereit(() => sGet(EVENTLOG_KEY, []));   // SIM5 : une ligne en route se relit
   const heute = Array.isArray(log) ? log : [];
   // ============================================================
@@ -869,6 +913,93 @@ export async function verlaufListe(domaene = null, spanne = null) {   // OPT-01 
 }
 
 // ============================================================
+//  P15 (26.10.2026) — LES DEUX LECTURES, ET CHAQUE ENTRÉE DANS UNE SEULE.
+//
+//  'kv' et 'dual' : exactement la lecture d'avant (en 'dual' le KV est encore
+//  complet : la table n'en est qu'une copie). 'tables' : les trois sources —
+//  la table, la fenêtre vive du KV et l'archive du KV (ancien format, figé
+//  depuis la bascule) — sont unies SANS DOUBLON, et chaque entrée va dans UNE
+//  seule des deux listes selon SON heure : fenêtre vive = les LIVE_TAGE
+//  derniers jours, archive = avant. Quatre lecteurs concatènent les deux
+//  listes (VerlaufView, dokumentation, erfahrung, RichtigstellungMarke) : une
+//  entrée présente dans deux sources ne doit jamais s'y montrer deux fois.
+// ============================================================
+const jourIso = (iso) => String(iso).slice(0, 10);
+function spanneSchnitt(spanne, von, bis) {
+  const sv = spanne && /^\d{4}-\d{2}-\d{2}$/.test(spanne.von || "") ? spanne.von : von;
+  const sb = spanne && /^\d{4}-\d{2}-\d{2}$/.test(spanne.bis || "") ? spanne.bis : bis;
+  const v = sv > von ? sv : von, b = sb < bis ? sb : bis;
+  return v <= b ? { von: v, bis: b } : null;
+}
+
+/** Verlauf le plus récent d'abord ; filtrable par domaine. */
+export async function verlaufListe(domaene = null, spanne = null) {
+  if (verlaufModus() !== "tables") return verlaufListeKv(domaene, spanne);
+  const grenze = liveGrenze();
+  const recent = spanneSchnitt(spanne, jourIso(grenze), "9999-12-31");
+  const [live, archivRecent, tabelle] = await Promise.all([
+    verlaufListeKv(domaene, spanne),
+    recent ? archivTranchenKv(domaene, recent) : [],
+    tabellenTeil(domaene, spanne, grenze, null),
+  ]);
+  const istLive = (e) => String((e && e.ts) || "") >= grenze;
+  const nachTs = (a, b) => String((b && b.ts) || "").localeCompare(String((a && a.ts) || ""));
+  const kv = vereinigen(live.filter(istLive), archivRecent.filter(istLive).sort(nachTs));
+  return vereinigen(kv, tabelle);
+}
+
+export async function verlaufArchiv(domaene = null, spanne = null) {
+  if (verlaufModus() !== "tables") return verlaufArchivKv(domaene, spanne);
+  const grenze = liveGrenze();
+  const [archiv, live, tabelle] = await Promise.all([
+    verlaufArchivKv(domaene, spanne),
+    verlaufListeKv(domaene, spanne).catch(() => []),
+    tabellenTeil(domaene, spanne, null, grenze),
+  ]);
+  const istAlt = (e) => String((e && e.ts) || "") < grenze;
+  const kv = [...archiv, ...live].filter(istAlt)
+    .sort((a, b) => String((b && b.ts) || "").localeCompare(String((a && a.ts) || "")));
+  return vereinigen(kv, tabelle);
+}
+
+/** Les seules TRANCHES d'archive du KV d'une période (sans l'ancienne clé
+ *  unique, figée avant le 13.10 et donc toujours plus vieille que la fenêtre). */
+async function archivTranchenKv(domaene, spanne) {
+  try {
+    const { zeilen } = await scheibenLesen(EVENTLOG_ARCHIV_TAG_PRAEFIX, spanne);
+    const arr = [];
+    for (const z of zeilen) if (Array.isArray(z.wert)) for (const e of z.wert) arr.push(e);
+    return domaene ? arr.filter((e) => e && e.domaene === domaene) : arr;
+  } catch (e) {
+    console.warn("[verlauf] tranches récentes de l'archive non lues", e);
+    return [];
+  }
+}
+
+/** P15 : la part de la table pour une lecture (fenêtre vive ou archive).
+ *  `ab`/`vor` bornent côté table ; une spanne lisible borne en plus. Un échec
+ *  de lecture rend [] et le DIT : le KV reste rendu, amputé valant mieux que vide. */
+async function tabellenTeil(domaene, spanne, ab, vor) {
+  const weit = spanneWeit(spanne);
+  let von = ab, bis = vor;
+  if (weit) {
+    const wv = weit.von + "T00:00:00.000Z";
+    const wb = new Date(Date.parse(weit.bis + "T00:00:00.000Z") + 86400000).toISOString();
+    von = !von || wv > von ? wv : von;
+    bis = !bis || wb < bis ? wb : bis;
+    if (von >= bis) return [];
+  }
+  try {
+    const { eintraege, abgeschnitten } = await tabelleLesen({ domaene, von, bis });
+    if (abgeschnitten) console.warn("[verlauf] table du journal tronquée à " + eintraege.length + " entrées");
+    return eintraege;
+  } catch (e) {
+    console.warn("[verlauf] table du journal non lue ; seul le KV est rendu", e);
+    return [];
+  }
+}
+
+// ============================================================
 //  08.10.2026 · clause 480 — LA LECTURE RASSEMBLE LES DEUX FORMES.
 //
 //  Les quatre lecteurs de l'archive (VerlaufView, RichtigstellungMarke,
@@ -897,7 +1028,7 @@ export async function verlaufListe(domaene = null, spanne = null) {   // OPT-01 
 //  par préfixe échoue tout court, on rend au moins l'ancienne clef : amputé
 //  valant mieux que vide, et jamais en silence.
 // ============================================================
-export async function verlaufArchiv(domaene = null, spanne = null) {   // OPT-01 : voir spanneWeit, en fin de fichier
+async function verlaufArchivKv(domaene = null, spanne = null) {   // OPT-01 : voir spanneWeit, en fin de fichier
   const log = await sGet(EVENTLOG_ARCHIV_KEY, []);
   const alt = Array.isArray(log) ? log : [];
   let scheiben = [];

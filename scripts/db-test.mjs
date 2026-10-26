@@ -3052,6 +3052,70 @@ abschnitt("A03 — rôles additionnés, lus dans profiles");
 }
 
 // ---------------------------------------------------------------------------
+// P15 (26.10) — le Verlauf append-only : verlauf_anhaengen / verlauf_seite.
+// ---------------------------------------------------------------------------
+abschnitt("P15 — Verlauf : une ligne par entrée, idempotente, auteur serveur");
+{
+  await alsServer();
+  const ev = (id, extra = {}) => ({ id, ts: new Date().toISOString(), domaene: "plan", aktion: "schicht_bestaetigt",
+    akteur: "Quelqu'un d'autre", rolle: "administrator", ref: "plan:p15", details: { tag: 1 }, ...extra });
+  await als("einsatzplaner", U.planer);
+  const r1 = js(await un(`select public.verlauf_anhaengen($1::jsonb) as r`, [JSON.stringify([ev("p15-a"), ev("p15-b")])]));
+  if (r1.neu === 2 && r1.bereits === 0) ok("deux entrées → deux lignes (neu 2)"); else ko(`anhaengen : ${JSON.stringify(r1)}`);
+  const r2 = js(await un(`select public.verlauf_anhaengen($1::jsonb) as r`, [JSON.stringify([ev("p15-a"), ev("p15-c")])]));
+  if (r2.neu === 1 && r2.bereits === 1) ok("rejeu de la file (même id) → bereits, pas de doublon"); else ko(`rejeu : ${JSON.stringify(r2)}`);
+  await alsServer();
+  await erwarte("une seule ligne par id", `select count(*) from public.event_log where idempotenz_key = 'verlauf:p15-a'`, [], 1);
+  await erwarte("l'auteur est le COMPTE (auth.uid), pas le nom envoyé", `select akteur = $1 and akteur_name is distinct from 'Quelqu''un d''autre' and payload->>'akteur_client' = 'Quelqu''un d''autre' from public.event_log where idempotenz_key = 'verlauf:p15-b'`, [U.planer], "true");
+  await erwarte("un rôle qui n'est pas le sien (administrator) n'est pas repris", `select rolle is distinct from 'administrator' from public.event_log where idempotenz_key = 'verlauf:p15-b'`, [], "true");
+  await als("einsatzplaner", U.planer);
+  await un(`select public.verlauf_anhaengen($1::jsonb) as r`, [JSON.stringify([ev("p15-d", { ts: "2001-01-01T00:00:00Z", domaene: "erfunden_neu" })])]);
+  await alsServer();
+  await erwarte("ts implausible → am = maintenant, ts brut gardé", `select am > now() - interval '1 hour' and payload->>'ts_client' like '2001%' from public.event_log where idempotenz_key = 'verlauf:p15-d'`, [], "true");
+  await erwarte("domaine inconnu → 'app', nom brut gardé", `select domaene = 'app' and payload->>'domaene_roh' = 'erfunden_neu' from public.event_log where idempotenz_key = 'verlauf:p15-d'`, [], "true");
+  await als("einsatzplaner", U.planer);
+  await erwarteFehler("aktion invalide → refus", `select public.verlauf_anhaengen($1::jsonb)`, [JSON.stringify([ev("p15-x", { aktion: "drop table; --" })])], "aktion invalide");
+  await erwarteFehler("plus de 50 entrées → refus", `select public.verlauf_anhaengen($1::jsonb)`, [JSON.stringify(Array.from({ length: 51 }, (_, i) => ev("p15-m" + String(i).padStart(3, "0"))))], "au plus 50");
+  await erwarteFehler("details > 64 Ko → refus", `select public.verlauf_anhaengen($1::jsonb)`, [JSON.stringify([ev("p15-big", { details: { x: "y".repeat(70000) } })])], "trop longue");
+  await alsServer();
+  await erwarte("une entrée refusée n'a rien laissé (tout ou rien)", `select count(*) from public.event_idempotenz where idempotenz_key in ('verlauf:p15-x', 'verlauf:p15-m000', 'verlauf:p15-big')`, [], 0);
+  // lecture
+  await als("einsatzplaner", U.planer);
+  const lesbar = await wert(`select public.app_state_lesbar('state:eventlog')`);
+  if (String(lesbar) === "true") {
+    const seite = (await db.query(`select id from public.verlauf_seite('plan', null, null, null, null, null, 2)`)).rows.map((r) => r.id);
+    if (seite.length === 2) ok(`verlauf_seite : page de 2 (${seite.join(",")})`); else ko(`page : ${JSON.stringify(seite)}`);
+    const letzte = await un(`select ts, server_id from public.verlauf_seite('plan', null, null, null, null, null, 2) offset 1`);
+    const weiter = (await db.query(`select id from public.verlauf_seite('plan', null, null, null, $1, $2, 10)`, [letzte.ts, letzte.server_id])).rows.map((r) => r.id);
+    if (!weiter.some((x) => seite.includes(x)) && weiter.length >= 1) ok("keyset : la page suivante ne répète rien"); else ko(`keyset : ${JSON.stringify(weiter)}`);
+    await erwarte("filtre ref (a, b, c, d)", `select count(*) from public.verlauf_seite(null, null, null, 'plan:p15')`, [], 4);
+  } else ko("le planer ne lit pas state:eventlog — le banc ne prouve pas la lecture");
+  await als("mitarbeiter", U.ma1);
+  if (String(await wert(`select public.app_state_lesbar('state:eventlog')`)) === "false")
+    await erwarteFehler("qui ne lit pas le KV du journal ne lit pas la table (même règle)", `select * from public.verlauf_seite()`, [], "refusée");
+  else ok("le MA lit le KV du journal : la table suit la même règle");
+  await alsServer();
+  await db.query(`update public.profiles set aktiv = false where id = $1`, [U.planer]);
+  await als("einsatzplaner", U.planer);
+  await erwarteFehler("compte désactivé : n'écrit plus au journal", `select public.verlauf_anhaengen($1::jsonb)`, [JSON.stringify([ev("p15-z")])], "désactivé");
+  await alsServer();
+  await db.query(`update public.profiles set aktiv = true where id = $1`, [U.planer]);
+  await erwarte("droit : anon n'appelle pas verlauf_anhaengen", `select has_function_privilege('anon', 'public.verlauf_anhaengen(jsonb)', 'EXECUTE')`, [], "false");
+  await erwarte("droit : la reprise du KV n'est ouverte à personne (ni authenticated ni service_role)",
+    `select not has_function_privilege('authenticated', 'public.verlauf_uebernahme_aus_kv(boolean)', 'EXECUTE') and not has_function_privilege('service_role', 'public.verlauf_uebernahme_aus_kv(boolean)', 'EXECUTE')`, [], "true");
+  // la reprise : compter (trocken), appliquer, rejouer = 0 neuf
+  await db.query(`insert into public.app_state (key, value) values ('state:eventlog_tag_2026-10-20', $1) on conflict (key) do update set value = excluded.value`,
+    [JSON.stringify([{ id: "kv-1", ts: "2026-10-20T08:00:00Z", domaene: "plan", aktion: "alt", akteur: "Anna" }, { id: "p15-a", ts: "2026-10-26T08:00:00Z", domaene: "plan", aktion: "x" }, { ts: "2026-10-20T09:00:00Z", aktion: "ohne_id" }])]);
+  const t0 = js(await un(`select public.verlauf_uebernahme_aus_kv(false) as r`));
+  const t1 = js(await un(`select public.verlauf_uebernahme_aus_kv(true) as r`));
+  const t2 = js(await un(`select public.verlauf_uebernahme_aus_kv(true) as r`));
+  if (t0.angewendet === false && t1.neu === t0.neu && t1.neu >= 1 && t2.neu === 0) ok(`reprise : trocken ${t0.neu} → appliquée ${t1.neu} → rejouée 0 (déjà ${t2.bereits})`);
+  else ko(`reprise : ${JSON.stringify({ t0, t1, t2 })}`);
+  await erwarte("reprise : l'entrée déjà venue par la RPC (p15-a) n'est pas doublée", `select count(*) from public.event_log where idempotenz_key = 'verlauf:p15-a'`, [], 1);
+  await db.query(`delete from public.app_state where key = 'state:eventlog_tag_2026-10-20'`);
+}
+
+// ---------------------------------------------------------------------------
 // D03 (26.10) — les six vues : invoker pour les deux sans filtre, lecture
 // seule pour les quatre projections definer. On rejoue d'abord le décor de
 // Supabase (ses privilèges par défaut donnent ALL à authenticated sur toute

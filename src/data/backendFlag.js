@@ -130,6 +130,17 @@ export function backendFuer(domain) {
   return konfig && konfig[domain] === "tables" ? "tables" : "kv";
 }
 
+/** P15 (26.10.2026) — le MODE d'un domaine qui connaît l'état intermédiaire :
+ *  'kv' | 'dual' | 'tables'. Seul le journal (`verlauf`) l'emploie : 'dual'
+ *  écrit KV ET table et lit les deux unis ; 'tables' n'écrit plus le KV mais
+ *  le lit encore (ancien format). Toute autre valeur = 'kv'. */
+export function modusFuer(domain) {
+  purgeRezeptFlag();
+  ladeKonfig();
+  const w = konfig && konfig[domain];
+  return w === "tables" || w === "dual" ? w : "kv";
+}
+
 /** System-Health : carte actuelle (lecture fraîche, pas le cache).
  *  app_config est lisible par tout compte connecté (policy select true). */
 export async function leseReadFrom() {

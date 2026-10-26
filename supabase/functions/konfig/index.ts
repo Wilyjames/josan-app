@@ -144,7 +144,11 @@ Deno.serve(async (req) => {
       const domain = String(body.domain || "");
       const wert = String(body.wert || "");
       if (!DOMAENEN.includes(domain)) return json({ error: "Unbekannte Domäne: " + domain }, 400);
-      if (wert !== "kv" && wert !== "tables") return json({ error: "wert muss kv|tables sein" }, 400);
+      // P15 (26.10.2026) : le journal passe par un état intermédiaire « dual »
+      // (KV + table, lecture unie) avant « tables ». Les autres domaines n'en
+      // ont pas de branche : pour eux, « dual » reste refusé.
+      const erlaubt = domain === "verlauf" ? ["kv", "dual", "tables"] : ["kv", "tables"];
+      if (!erlaubt.includes(wert)) return json({ error: `wert muss ${erlaubt.join("|")} sein` }, 400);
       const neu = { ...karte, [domain]: wert };
       const { error } = await admin.from("app_config")
         .upsert({ key: "read_from", value: neu, geaendert_von: u.user.id, geaendert_am: new Date().toISOString() },
