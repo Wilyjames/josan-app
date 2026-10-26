@@ -1067,7 +1067,9 @@ await db.query(`update public.erinnerungen set naechste_am = now() - interval '1
 // moins. Elle dirait « 12 attendu, 11 obtenu » si une seule était oubliée.
 const faellig = await wert(
   `select count(*)::int from public.erinnerungen where aktiv and naechste_am <= now()`);
-await als("teamleiter", U.tl);
+// A01 (26.10.2026) : le scan est un traitement serveur (pg_cron / service_role),
+// authenticated n'a plus EXECUTE — il tourne donc ici en serveur.
+await alsServer();
 await erwarte(`scan : traite exactement les ${faellig} relances échues, ni plus ni moins`,
   `select public.erinnerungen_verarbeiten()`, [], Number(faellig));
 await alsServer();
@@ -2852,6 +2854,56 @@ await erwarte("double application — et les 120 € ne sont pas comptés deux f
   `select sonstige from public.agg_kosten_baustelle where baustelle_id = $1 and tag = date '${T7}'`,
   [BS26], "120.00");
 
+
+// ---------------------------------------------------------------------------
+// A01 — authenticated n'exécute plus les helpers internes ni les triggers
+// (20261026100000). Négatifs : un salarié connecté est refusé AU GRANT.
+// Positifs : les RPC du frontend et les prédicats RLS restent ouverts, et les
+// triggers continuent de tourner sous authenticated.
+// ---------------------------------------------------------------------------
+abschnitt("A01 — helpers internes fermés à authenticated");
+await als("mitarbeiter", U.ma1);
+for (const [bez, sql] of [
+  ["agg_ma_stunden_delta (+600 min chez un autre)",
+    `select public.agg_ma_stunden_delta('${U.tl}'::uuid, current_date, 600, 1)`],
+  ["agg_kosten_baustelle_delta (+12 345 €)",
+    `select public.agg_kosten_baustelle_delta(gen_random_uuid(), current_date, 0, 0, 0, 12345, 0)`],
+  ["zuweisung_antwort_anwenden (répondre pour autrui)",
+    `select public.zuweisung_antwort_anwenden(gen_random_uuid(), 'bestaetigt', null, 'app', now(), null)`],
+  ["rpc_schicht_antwort (porte interne de schicht_bestaetigen)",
+    `select public.rpc_schicht_antwort(gen_random_uuid(), 'bestaetigt', null, 'x', 'x')`],
+  ["log_event (type d'événement arbitraire)",
+    `select public.log_event('a01.fake', 'schichten', null, '{}'::jsonb, null)`],
+  ["event_log_partitionen_vorbereiten (partitions)",
+    `select public.event_log_partitionen_vorbereiten(24)`],
+  ["ln_anfordern (écrit un LN sans contrôle)",
+    `select public.ln_anfordern(gen_random_uuid(), 'a01')`],
+  ["erinnerungen_verarbeiten (notifie des gens réels)",
+    `select public.erinnerungen_verarbeiten()`],
+  ["verlauf_schreiben",
+    `select public.verlauf_schreiben('x','x','x','x','x','x','x','x',null,'{}'::jsonb,false,null)`],
+]) {
+  await erwarteFehler(`A01 : authenticated refusé — ${bez}`, sql, [], "permission denied");
+}
+await alsServer();
+await erwarte("A01 : aucune fonction trigger de public n'est exécutable par authenticated",
+  `select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname = 'public' and p.prorettype = 'trigger'::regtype
+      and has_function_privilege('authenticated', p.oid, 'EXECUTE')`, [], 0);
+await erwarte("A01 : service_role garde log_event",
+  `select has_function_privilege('service_role', 'public.log_event(text,text,uuid,jsonb,text)', 'EXECUTE')`, [], "true");
+await als("mitarbeiter", U.ma1);
+await erwarte("A01 : RPC frontend toujours ouverte — eigene_mitarbeiter_id()",
+  `select count(*) from (select public.eigene_mitarbeiter_id()) x`, [], 1);
+await erwarte("A01 : prédicat RLS toujours ouvert — app_state_lesbar()",
+  `select public.app_state_lesbar('state:lohnsaetze') is not null`, [], "true");
+for (const f of ["schicht_bestaetigen", "plan_woche_lesen", "glocke_senden", "tankbeleg_einreichen", "ln_einreichen"]) {
+  await erwarte(`A01 : authenticated garde EXECUTE sur ${f}`,
+    `select bool_and(has_function_privilege('authenticated', p.oid, 'EXECUTE'))
+       from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+      where n.nspname = 'public' and p.proname = $1`, [f], "true");
+}
+await alsServer();
 
 // ---------------------------------------------------------------------------
 // Bilan
