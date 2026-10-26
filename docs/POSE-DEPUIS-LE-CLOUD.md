@@ -198,11 +198,37 @@ Le chemin : `dash.cloudflare.com` → **My Profile** → **API Tokens** → **Cr
 Workers** ; **Account Resources** = le seul compte qui porte `josan-app` ;
 **Zone Resources** = la seule zone `josan-cockpit.de`.
 
-Ce que cette politique contient, d'après des sources tierces et **non** d'après la
-documentation de Cloudflare : au compte *Workers Scripts : Edit*, *Workers KV Storage :
-Edit*, *Workers Tail : Read*, *Account Settings : Read* ; à la zone *Workers Routes :
-Edit* ; à l'utilisateur *User Details : Read*. **L'écran de résumé, juste avant de créer
-le jeton, est la seule autorité** : c'est lui qu'il faut lire, pas cette liste.
+**Mesuré le 26.10 dans le tableau de bord : le modèle porte TREIZE permissions**, pas six
+comme des sources tierces le disaient. Au compte : Workers KV Storage *Edit*, Workers
+Scripts *Edit*, Account Settings *Read*, Workers Tail *Read*, Workers R2 Storage *Edit*,
+Cloudflare Pages *Edit*, Workers Builds Configuration *Edit*, Workers Agents
+Configuration *Edit*, Workers Observability *Edit*, Containers *Edit* ; à la zone :
+Workers Routes *Edit* ; à l'utilisateur : User Details *Read* et Memberships *Read*.
+
+Un jeton qui sera lisible par toute session de Nya n'a pas à pouvoir écrire dans KV, R2,
+Pages et Containers. **Neuf lignes ont donc été retirées**, et il en reste quatre, qui
+sont celles dont `wrangler deploy` a besoin pour ce Worker à ressources statiques, sans
+aucun binding dans `wrangler.jsonc` :
+
+| portée | ressource | niveau |
+|---|---|---|
+| Account | Workers Scripts | Edit |
+| Zone | Workers Routes | Edit |
+| Account | Account Settings | Read |
+| User | User Details | Read |
+
+Deux pièges rencontrés en le faisant, pour qui recommencera. Retirer une ligne **vide la
+ressource des lignes suivantes** : il faut les reposer une à une, et reposer aussi leur
+niveau, que le formulaire remet à zéro à chaque fois. Et la liste de **Specific zone**
+est revenue vide (« No labels found ») : la portée de zone a donc été posée en
+**All zones from an account**, limitée au seul compte, ce qui inclut `josan-cockpit.de`.
+
+**L'écran de résumé, juste avant de créer le jeton, reste la seule autorité.** Celui du
+26.10 disait : *Entire Wilfried_r@yahoo.fr's Account* → Workers Scripts Edit, Account
+Settings Read ; *User* → User Details Read ; *All zones in Wilfried_r@yahoo.fr's Account*
+→ Workers Routes Edit. Expiration : **No expiration**, le défaut du formulaire, et c'est
+un choix à assumer : un jeton sans terme ne s'oublie pas tout seul, un jeton à terme
+casse une pose dans un an avec un message que personne ne reliera à sa date.
 
 **Le domaine propre, le seul point douteux.** La page de Cloudflare sur les Custom
 Domains ne nomme aucune portée : elle dit seulement que Cloudflare crée un enregistrement
@@ -225,6 +251,11 @@ réseau, et le niveau par défaut, **Trusted**, n'autorise qu'une liste de domai
 d'outillage. **`api.cloudflare.com` n'y est pas** : la liste porte
 `*.r2.cloudflarestorage.com` et `production.cloudflare.docker.com`, qui sont autre chose.
 Les deux hôtes de l'app n'y sont pas non plus.
+
+**Mesuré le 26.10 dans le volet : Nya est sur « Vollständig » (Full). Il n'y a donc rien
+à faire pour elle.** Ce qui suit vaut pour toute autre, et pour le jour où quelqu'un
+resserre ce réglage : c'est alors ici qu'il faudra revenir, et le symptôme sera un
+wrangler qui ne joint personne.
 
 Donc : ouvrir la ligne **Network access** de Nya. Si elle est déjà sur **Full**, il n'y a
 rien à faire. Si elle est sur **Trusted**, passer à **Custom**, cocher **Also include
