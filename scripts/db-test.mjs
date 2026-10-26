@@ -71,6 +71,7 @@
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { readdir, readFile } from "node:fs/promises";
+import { SUPABASE_DEKOR, SUPABASE_STANDARDRECHTE, migrationsReihenfolge, ohneSupabaseExtension } from "./lib/migrations-bootstrap.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -131,6 +132,23 @@ async function erwarteAffected(bez, sql, params, soll) {
     ko(bez, e);
   }
 }
+// Écriture directe refusée, QUEL QUE SOIT le verrou qui la refuse : pas de
+// GRANT (permission denied), ou GRANT reçu à la naissance de la table sur
+// Supabase mais aucune policy d'écriture (RLS : erreur à l'INSERT, 0 ligne à
+// l'UPDATE/DELETE). Depuis le décor SUPABASE_STANDARDRECHTE (M02, 26.10) le
+// banc porte les GRANTs d'origine de la plateforme : c'est la RLS qui tient.
+async function erwarteKeinSchreiben(bez, sql, params = []) {
+  try {
+    const r = await db.query(sql, params);
+    const n = Number(r.affectedRows ?? 0);
+    if (n === 0) ok(`${bez} (0 ligne : RLS)`);
+    else ko(`${bez} — ${n} ligne(s) écrite(s)`);
+  } catch (e) {
+    const msg = String(e.message || e);
+    if (/permission denied|row-level security/.test(msg)) ok(`${bez} (refusé : ${msg.split("\n")[0].slice(0, 90)})`);
+    else ko(`${bez} — refusé mais pour une autre raison`, e);
+  }
+}
 // Simule un client Supabase : rôle Postgres authenticated + claims JWT.
 async function als(rolle, sub) {
   await db.query(`reset role`);
@@ -156,46 +174,11 @@ abschnitt("Application des migrations + seed (prérequis)");
   // src/__tests__/push-kette-uhr-pglite.test.js : Vault en clair, net.http_post
   // retient la requete, cron.schedule range une ligne. Les « create extension »
   // pg_cron / pg_net sont retires du texte joue, le reste est le SQL du depot.
-  await db.exec(`
-    create schema if not exists extensions;
-    create extension if not exists pgcrypto schema extensions;
-    create schema if not exists vault;
-    create table vault.secrets (id uuid primary key default gen_random_uuid(), name text unique,
-      description text, secret text not null, created_at timestamptz default now());
-    create view vault.decrypted_secrets as select id, name, description, secret as decrypted_secret from vault.secrets;
-    create function vault.create_secret(new_secret text, new_name text default null,
-      new_description text default '', new_key_id uuid default null) returns uuid language sql as $$
-      insert into vault.secrets (name, description, secret) values (new_name, new_description, new_secret) returning id $$;
-    create schema if not exists cron;
-    create table cron.job (jobid bigserial primary key, jobname text unique, schedule text, command text, active boolean default true);
-    create table cron.job_run_details (runid bigserial primary key, end_time timestamptz);
-    create function cron.schedule(job_name text, schedule text, command text) returns bigint language sql as $$
-      insert into cron.job (jobname, schedule, command) values (job_name, schedule, command)
-      on conflict (jobname) do update set schedule = excluded.schedule, command = excluded.command
-      returning jobid $$;
-    create schema if not exists net;
-    create table net.aufrufe (id bigserial primary key, url text, body jsonb, headers jsonb, timeout int);
-    create table net._http_response (id bigint primary key, status_code int, timed_out boolean, error_msg text);
-    create function net.http_post(url text, body jsonb default '{}', params jsonb default '{}',
-      headers jsonb default '{}', timeout_milliseconds int default 5000) returns bigint language sql as $$
-      insert into net.aufrufe (url, body, headers, timeout) values (url, body, headers, timeout_milliseconds) returning id $$;
-    create schema if not exists supabase_migrations;
-    create table supabase_migrations.schema_migrations (version text primary key, statements text[], name text);
-  `);
-  const ohneSupabaseExtension = (sql) =>
-    sql.replace(/^create extension if not exists pg_(cron|net)\b[^;]*;$/gim, "-- (banc) extension retiree");
-  // L ORDRE DE LA PRODUCTION, PAS CELUI DES NOMS. Les deux migrations du
-  // 12.09 sont nees dans le meme commit (04063c104) : 20260912160000 (LN et
-  // Rechnungen) COMPLETE la table tankbeleg_zuordnungen que 20260912180000
-  // (Kraftstoff) POSE (« une table, un proprietaire », dit son commentaire).
-  // Par l ordre des noms, la premiere modifie une table qui n existe pas
-  // encore. La production les a recues Kraftstoff d abord ; le registre porte
-  // deja la version 20260912180000, on ne renomme donc pas : le banc joue
-  // l ordre reel.
-  const VORHER = { "20260912160000_ln_und_rechnungen_prozesstabellen.sql": "20260912180000_kv_kraftstoff_fuhrpark_je_vorgang_eine_zeile.sql" };
-  const dateien = (await readdir(MIGRATIONS)).filter((f) => f.endsWith(".sql")).sort()
-    .filter((f) => !Object.values(VORHER).includes(f))
-    .flatMap((f) => (VORHER[f] ? [VORHER[f], f] : [f]));
+  // Décor Supabase + ordre réel : scripts/lib/migrations-bootstrap.mjs (M01/M04),
+  // la même procédure que db-apply et docs/DB-BOOTSTRAP.md.
+  await db.exec(SUPABASE_DEKOR);
+  await db.exec(SUPABASE_STANDARDRECHTE);
+  const dateien = await migrationsReihenfolge(MIGRATIONS);
   for (const f of dateien) {
     try {
       await db.exec(ohneSupabaseExtension(await readFile(path.join(MIGRATIONS, f), "utf8")));
@@ -1638,7 +1621,7 @@ await erwarte(`… ses transactions (${totTx})`, `select count(*) from public.kr
 await erwarte(`… ses Tankbelege (${totBlg})`, `select count(*) from public.tankbelege`, [], totBlg);
 await erwarte("… et uniquement SON saldo", `select count(*) from public.ma_konten where mitarbeiter_id <> $1`, [M1], 0);
 await erwarte("… et uniquement SES bewegungen", `select count(*) from public.ma_konto_bewegungen where mitarbeiter_id <> $1`, [M1], 0);
-await erwarteFehler("aucune écriture directe (INSERT sans GRANT)", `insert into public.kraftstoff_anfragen (mitarbeiter_id, besonderheit, besonderheit_grund) values ('${M1}', true, 'x')`, [], "permission denied");
+await erwarteKeinSchreiben("aucune écriture directe (INSERT : ni policy ni GRANT)", `insert into public.kraftstoff_anfragen (mitarbeiter_id, besonderheit, besonderheit_grund) values ('${M1}', true, 'x')`);
 await als("mitarbeiter", U.ma2);
 await erwarte("l'autre MA ne voit RIEN des Anfragen de M1", `select count(*) from public.kraftstoff_anfragen`, [], 0);
 await erwarte("… ni ses transactions", `select count(*) from public.kraftstoff_transaktionen`, [], 0);
@@ -1648,7 +1631,7 @@ await erwarte("… mais bien SON propre saldo (-3.00)", `select saldo from publi
 // Direction / Statistiker : lecture überwacht, PAS d'écriture.
 await als("teamleiter", U.tl);
 await erwarte(`le Teamleiter lit tout (überwacht, ${totAnf})`, `select count(*) from public.kraftstoff_anfragen`, [], totAnf);
-await erwarteFehler("… mais ne modifie rien (aucun GRANT d'écriture)", `update public.kraftstoff_anfragen set betrag_freigegeben = 1 where mitarbeiter_id = '${M1}'`, [], "permission denied");
+await erwarteKeinSchreiben("… mais ne modifie rien (aucune policy d'écriture)", `update public.kraftstoff_anfragen set betrag_freigegeben = 1 where mitarbeiter_id = '${M1}'`);
 await als("geschaeftsfuehrung", U.gf);
 await erwarte(`la GF lit tout (${totBlg} Belege, saldi inclus)`, `select count(*) from public.tankbelege`, [], totBlg);
 await als("statistiker", U.stat);
@@ -1659,7 +1642,7 @@ await erwarte("l'Einsatzplaner (hors matrice §15) ne voit AUCUNE Anfrage", `sel
 // kraftstoff : rw via RPC uniquement — jamais en direct ; agrégats interdits.
 await als("kraftstoff", U.kraft);
 await erwarte(`le gestionnaire voit toutes les Anfragen (${totAnf})`, `select count(*) from public.kraftstoff_anfragen`, [], totAnf);
-await erwarteFehler("écriture directe interdite même au gestionnaire (RPC only)", `update public.kraftstoff_anfragen set betrag_freigegeben = 999 where id = '${A5}'`, [], "permission denied");
+await erwarteKeinSchreiben("écriture directe interdite même au gestionnaire (RPC only)", `update public.kraftstoff_anfragen set betrag_freigegeben = 999 where id = '${A5}'`);
 await erwarteFehler("agg_kraftstoff inaccessible aux clients (§3.4)", `select count(*) from public.agg_kraftstoff`, [], "permission denied");
 
 // anon : rien.
@@ -1871,7 +1854,7 @@ await als("mitarbeiter", U.ma1);
 await erwarte("un MA non-Sakra ne voit aucun LN", `select count(*) from public.leistungsnachweise`, [], 0);
 await als("ln_manager", U.lnman);
 await erwarte(`le LN-Manager lit tous les LN (${totLN})`, `select count(*) from public.leistungsnachweise`, [], totLN);
-await erwarteFehler("… mais aucune écriture directe (RPC only)", `update public.leistungsnachweise set status = 'akzeptiert' where id = '${LN2}'`, [], "permission denied");
+await erwarteKeinSchreiben("… mais aucune écriture directe (RPC only)", `update public.leistungsnachweise set status = 'akzeptiert' where id = '${LN2}'`);
 await als("geschaeftsfuehrung", U.gf);
 await erwarte("la GF lit les Rechnungen (ro, rentabilité)", `select count(*) >= 1 from public.rechnungen`, [], "true");
 await als("statistiker", U.stat);

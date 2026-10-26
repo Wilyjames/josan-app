@@ -1,0 +1,27 @@
+{
+  "_zweck": "Écarts ACCEPTÉS entre la base reconstruite (PGlite, supabase/migrations) et supabase/baseline/manifest-staging.json. Chaque clé est 'section:objet' ; chaque valeur DIT pourquoi. Un écart absent d'ici rend scripts/db-manifest.mjs vergleich rouge. Ajouter une ligne exige une raison mesurée, jamais « pour que ça passe ».",
+  "akzeptiert": {
+    "spalte:tankbeleg_zuordnungen.akteur_name": "Dérive du jumeau Staging (AUDIT-SUPABASE-24-10, sonde 36) : la production n'a pas ces 5 colonnes, aucun code ne les lit. Le dépôt dit le vrai.",
+    "spalte:tankbeleg_zuordnungen.baustelle_text": "Idem (dérive Staging, sonde 36).",
+    "spalte:tankbeleg_zuordnungen.freigegeben_von_name": "Idem (dérive Staging, sonde 36).",
+    "spalte:tankbeleg_zuordnungen.zr_von": "Idem (dérive Staging, sonde 36).",
+    "spalte:tankbeleg_zuordnungen.zr_bis": "Idem (dérive Staging, sonde 36).",
+    "spalte:app_state.updated_at": "La baseline dev (20260717000000) pose NOT NULL sur une table que la plateforme avait créée nullable. Plus strict en reconstruction, sans effet sur les écritures de l'app (défaut now()).",
+    "spalte:profiles.created_at": "Idem : baseline dev plus stricte (NOT NULL default now()).",
+    "spalte:profiles.email": "NOT NULL de la plateforme non rattrapé (20261026200100) : des bancs PGlite posent des profils sans email. À rattraper quand les jeux d'essai suivront le contrat.",
+    "spalte:profiles.role": "Idem : NOT NULL non rattrapé, bancs PGlite.",
+    "constraint:profiles.profiles_role_check": "CHECK role in (disposition, mitarbeiter) non rattrapé : db-test et ~30 bancs src/__tests__ posent role='dispo'. Suivi : corriger les jeux d'essai, puis rattraper.",
+    "policy:profiles.auth_admin_liest_profile": "Le rôle supabase_auth_admin n'existe pas sous PGlite ; 20261026200100 pose la policy là où le rôle existe."
+  },
+  "ausstehend": {
+    "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Staging). Retirer la ligne après application + manifeste re-écrit.",
+    "20261026200000": [
+      "recht:ma_dokumente_meta authenticated",
+      "recht:mitarbeiter_bewertung authenticated",
+      "recht:stats_rentabilitaet_baustelle authenticated",
+      "recht:team_kontakte authenticated",
+      "tabelle:notation_regeln_stand",
+      "tabelle:urlaub_stand"
+    ]
+  }
+}
