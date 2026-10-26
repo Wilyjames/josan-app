@@ -13,7 +13,7 @@
 --      Hygiene pure, on les ferme toutes, par le catalogue (les futures aussi
 --      lorsqu'on rejoue cette migration).
 --
---   2) 43 helpers `security definer` SANS controle d'acces propre (ni
+--   2) 40 helpers `security definer` SANS controle d'acces propre (ni
 --      authorize(), ni test sur l'appelant), que seuls des triggers, d'autres
 --      fonctions definer, pg_cron ou les Edge Functions (service_role)
 --      appellent. Appeles en direct par un salarie connecte, ils ecrivent
@@ -29,7 +29,11 @@
 --      Verifie : aucune fonction SECURITY INVOKER (trigger compris) ne les
 --      appelle, donc aucun chemin RLS / trigger n'en a besoin sous authenticated.
 --
---  Restent ouverts a dessein : les RPC du frontend, les predicats des
+--  Restent ouverts a dessein : les trois predicats en lecture seule de la
+--  matrice app_state (app_state_drole, app_state_matrix_urteil,
+--  app_state_bereich_droles : ils ne disent que le role de l'appelant et le
+--  verdict de la matrice, et le banc josan-v2-001 les juge sous authenticated),
+--  les RPC du frontend, les predicats des
 --  politiques, les helpers INVOKER purs (ils n'accordent aucun droit), et les
 --  RPC metier definer qui ouvrent leur corps par authorize() (ln_erfassen,
 --  rechnung_*, whatsapp_*, dsgvo_export, ...).
@@ -60,7 +64,6 @@ begin
   -- 2) les helpers internes definer, toutes surcharges comprises
   foreach f in array array[
     'agg_kosten_baustelle_delta', 'agg_kraftstoff_delta', 'agg_ma_stunden_delta',
-    'app_state_bereich_droles', 'app_state_drole', 'app_state_matrix_urteil',
     'baustellen_loeschlauf_schreiben', 'bestaetigung_erinnerung_setzen',
     'bestaetigung_stufe', 'divergenz_offen', 'dokumentation_naechste_nummer',
     'dokumente_ablauf_pruefen', 'erinnerungen_verarbeiten',
