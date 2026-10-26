@@ -25,11 +25,16 @@ import { stammdatenParitaet } from "../../src/data/stammdatenParitaet.js";
 
 const ZIELE = { "--staging": "sbiwnyrmfroabvnbjslj", "--produktion": "uvtruhrykxkvjutbzkup" };
 
-/** Seul un `select` part. Exporté pour le banc. */
+/** Seul un `select` part, et sans autre appel de fonction que des fonctions
+ *  pures de la liste : un `select` peut appeler une fonction qui écrit
+ *  (`select public.uebernahme_stammdaten()`). Exporté pour le banc. */
+const REINE_FUNKTIONEN = ["to_jsonb", "count", "coalesce"];
 export function nurLesend(query) {
   const q = String(query || "").replace(/--[^\n]*/g, "").trim().toLowerCase();
-  if (!/^select\s/.test(q) || /;\s*\S/.test(q)
-    || /\b(insert|update|delete|truncate|alter|drop|create|grant|revoke|call|do|perform|copy)\b/.test(q.replace(/'[^']*'/g, "''")))
+  const ohneTexte = q.replace(/'[^']*'/g, "''");
+  const aufrufe = [...ohneTexte.matchAll(/([a-z_][a-z0-9_.]*)\s*\(/g)].map((m) => m[1]);
+  if (!/^select\s/.test(q) || /;\s*\S/.test(ohneTexte) || aufrufe.some((f) => !REINE_FUNKTIONEN.includes(f))
+    || /\b(insert|update|delete|truncate|alter|drop|create|grant|revoke|call|do|perform|copy)\b/.test(ohneTexte))
     throw new Error("zeilen-ohne-fiche: nur lesende Abfragen (select) erlaubt");
   return query;
 }
@@ -56,7 +61,8 @@ async function main() {
   const [blob] = await sql("select value from public.app_state where key = 'app:stammdaten'");
   let sd = null;
   try { sd = blob && blob.value != null ? JSON.parse(blob.value) : null; } catch { sd = null; }
-  const zeilen = await sql("select * from public.mitarbeiter");
+  // En JSON, comme `stammdaten_fichen_lesen` les rend : un `date` y est un jour nu.
+  const zeilen = (await sql("select to_jsonb(m) as z from public.mitarbeiter m")).map((r) => r.z);
   const bericht = { gemessen_am: new Date().toISOString(), ref: REF, blob_lesbar: !!sd,
     ...stammdatenParitaet({ sd, zeilen }, { mitNamen: process.argv.includes("--mit-namen") }) };
   const i = process.argv.indexOf("--json");
