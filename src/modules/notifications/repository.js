@@ -1498,6 +1498,40 @@ function pruefeEmpfaenger(n) {
   console.warn(`[notif] unbekanntes Adressformat „${an}"`, n && n.typ);
 }
 
+// ============================================================
+//  26.10.2026 (perf WP1b) — LA RÉÉMISSION IDENTIQUE NE PART PAS DEUX FOIS.
+//  Mesuré (staging, repos) : en mode tables, chaque tour de sentinelle
+//  rappelait `glocke_senden` et invalidait toute la cloche pour des avis
+//  inchangés — que le serveur absorbait (« réémettre à l'identique n'est pas
+//  émettre », 20261023002000). Le client retient ce qu'il a RÉUSSI à envoyer
+//  (id déterministe + contenu) et ne renvoie que le neuf ou le changé. Le
+//  serveur reste le garant ; la mémoire s'efface au retrait local et après
+//  `GESENDET_NACHLAUF_MS` (un retrait fait ailleurs se rattrape), comme la
+//  porte des sentinelles (waechterTor.js).
+// ============================================================
+export const GESENDET_NACHLAUF_MS = 15 * 60_000;
+const zuletztGesendet = new Map();   // id -> { sig, am, r }
+const sendeSignatur = (n) => {
+  const o = { prioritaet: "info", ...n };   // le défaut que `kv.sende` pose
+  return JSON.stringify(Object.keys(o).filter((k) => !NICHT_VERGLEICHEN.has(k)).sort().map((k) => [k, o[k]]));
+};
+function schonGesendet(n) {
+  if (!n || !n.id) return null;
+  const e = zuletztGesendet.get(String(n.id));
+  if (!e || Date.now() - e.am >= GESENDET_NACHLAUF_MS || e.sig !== sendeSignatur(n)) return null;
+  return e.r;
+}
+function merkeGesendet(n, r) {
+  if (n && n.id && r) zuletztGesendet.set(String(n.id), { sig: sendeSignatur(n), am: Date.now(), r });
+}
+function vergiss(ids) { for (const id of Array.isArray(ids) ? ids : []) zuletztGesendet.delete(String(id)); }
+/** Pour les bancs. */
+export function _gesendetVergessen() { zuletztGesendet.clear(); }
+/** Quelque chose a-t-il bougé ? Le serveur dit `geschrieben` ; la copie KV
+ *  marque ce qu'elle a réellement écrit (FRISCH). */
+const etwasGeschrieben = (srv, kvErgebnis) =>
+  !!(srv && srv.geschrieben > 0) || (kvErgebnis || []).some((x) => x && FRISCH.has(x));
+
 const _notificationsRepositoryRoh = {
   async list(who) {
     const l = await backends[notificationsBackend()].list(who);
@@ -1572,6 +1606,7 @@ const _notificationsRepositoryRoh = {
   // table (chez tous les destinataires, une transaction), puis à la copie du
   // magasin. Le push n'a plus de miroir à retirer : la ligne retirée ne part pas.
   async zurueckziehen(id) {
+    vergiss([id]);
     const be = notificationsBackend();
     if (be === "tables") {
       await tables.tabelleZurueckziehen([id]);
@@ -1590,6 +1625,7 @@ const _notificationsRepositoryRoh = {
     return backends[be === "tables" ? "kv" : be].meldungenVomTyp(typen);
   },
   async zurueckziehenAlle(ids) {
+    vergiss(ids);
     const be = notificationsBackend();
     if (be === "tables") {
       await tables.tabelleZurueckziehen(ids);
@@ -1670,15 +1706,21 @@ const _notificationsRepositoryRoh = {
     // foi, et elle pousse d'elle-même), puis la copie du magasin, pour le temps
     // réel des autres navigateurs et les lecteurs directs de `state:notifv2`.
     if (be === "tables") {
-      await tables.tabelleSenden([n]);
+      // 26.10.2026 (perf WP1b) : la réémission IDENTIQUE déjà réussie dans
+      // cette session ne repart pas (ni RPC, ni copie, ni invalidation).
+      const schon = schonGesendet(n);
+      if (schon) return schon;
+      const srv = await tables.tabelleSenden([n]);
       const r = await kv.sende(n);
-      queryClient.invalidateQueries({ queryKey: ["notifications"] });
+      merkeGesendet(n, r);
+      if (etwasGeschrieben(srv, [r])) queryClient.invalidateQueries({ queryKey: ["notifications"] });
       return r;
     }
     const r = await backends[be].sende(n);
+    const neu = be !== "kv" || FRISCH.has(r);    // kv : une réémission identique n'a rien écrit
     if (be !== "demo" && dualSchreiben()) spiegleNotifTabelle(n);
     else if (be !== "demo") pushSpiegeln(r);
-    queryClient.invalidateQueries({ queryKey: ["notifications"] });
+    if (neu) queryClient.invalidateQueries({ queryKey: ["notifications"] });
     return r;
   },
 
@@ -1695,15 +1737,24 @@ const _notificationsRepositoryRoh = {
     for (const n of lot) pruefeEmpfaenger(n);
     const be = notificationsBackend();
     if (be === "tables") {   // Wortlaut 532 : la table d'abord, puis la copie
-      await tables.tabelleSenden(lot);
-      const r = await kv.sendeAlle(lot);
-      queryClient.invalidateQueries({ queryKey: ["notifications"] });
-      return r;
+      // 26.10.2026 (perf WP1b) : seuls les avis NEUFS ou CHANGÉS (par rapport
+      // au dernier envoi réussi de cette session) partent ; l'ordre du retour
+      // reste celui du lot.
+      const schon = lot.map(schonGesendet);
+      const offen = lot.filter((_, i) => !schon[i]);
+      if (!offen.length) return schon;
+      const srv = await tables.tabelleSenden(offen);
+      const rOffen = (await kv.sendeAlle(offen)) || [];
+      offen.forEach((n, i) => merkeGesendet(n, rOffen[i]));
+      if (etwasGeschrieben(srv, rOffen)) queryClient.invalidateQueries({ queryKey: ["notifications"] });
+      let j = 0;
+      return lot.map((_, i) => schon[i] || rOffen[j++]);
     }
     const r = await backends[be].sendeAlle(lot);
+    const neu = be !== "kv" || (r || []).some((x) => FRISCH.has(x));
     if (be !== "demo" && dualSchreiben()) for (const n of lot) spiegleNotifTabelle(n);
     else if (be !== "demo") for (const x of r || []) pushSpiegeln(x);
-    queryClient.invalidateQueries({ queryKey: ["notifications"] });
+    if (neu) queryClient.invalidateQueries({ queryKey: ["notifications"] });
     return r;
   },
 };

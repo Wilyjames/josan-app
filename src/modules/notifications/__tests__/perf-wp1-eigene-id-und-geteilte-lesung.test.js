@@ -7,7 +7,7 @@
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 
-const faux = vi.hoisted(() => ({ lesungen: 0, tabelle: [], uid: "u-wp1", getUser: 0, warten: null }));
+const faux = vi.hoisted(() => ({ lesungen: 0, tabelle: [], uid: "u-wp1", getUser: 0, warten: null, rpc: [], rpcAntwort: null }));
 
 vi.mock("../../../data/backendFlag.js", async (orig) => {
   const echt = await orig();
@@ -39,11 +39,12 @@ vi.mock("../../../supabase.js", () => ({
       getUser: async () => { faux.getUser += 1; throw new Error("getUser ist ein Netzwerkaufruf"); },
     },
     from: () => anfrage(),
-    rpc: async () => ({ data: null, error: null }),
+    rpc: async (nom, args) => { faux.rpc.push({ nom, args }); return { data: faux.rpcAntwort, error: null }; },
   },
 }));
 
-import { notificationsRepository } from "../repository.js";
+import { notificationsRepository, _gesendetVergessen } from "../repository.js";
+import { queryClient } from "../../../data/queryClient.js";
 
 // Un Mitarbeiter : sa liste ne lit que la table (pas de `state:hinweise`), le
 // compte des lectures est donc celui de la table seule.
@@ -56,6 +57,7 @@ beforeEach(() => {
   store = {};
   globalThis.localStorage = { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } };
   faux.lesungen = 0; faux.tabelle = [ZEILE]; faux.uid = "u-wp1"; faux.getUser = 0; faux.warten = null;
+  faux.rpc = []; faux.rpcAntwort = null; _gesendetVergessen();
 });
 afterEach(() => { delete globalThis.localStorage; });
 
@@ -97,5 +99,56 @@ describe("WP1 · list() simultanés : une lecture en cours, partagée", () => {
     await Promise.all([vorher, nachher]);
     // vorher : 2 pages ; nachher : sa PROPRE lecture (2 pages) ; l'update ne compte pas.
     expect(faux.lesungen).toBe(4);
+  });
+});
+
+// 26.10.2026 (perf WP1b) — la réémission identique ne repart pas.
+describe("WP1b · sende/sendeAlle en mode tables : seul le neuf ou le changé part", () => {
+  const AVIS = { id: "wp1b-tuev:k1", an: "dispo:fuhrpark", typ: "tuev", prioritaet: "wichtig", titel: "TÜV", text: "fällig 01.11." };
+  it("identique : ni RPC, ni invalidation la seconde fois ; changé : repart", async () => {
+    const inv = vi.spyOn(queryClient, "invalidateQueries");
+    faux.rpcAntwort = { geschrieben: 1, empfaenger: 2, unveraendert: 0 };
+    const r1 = await notificationsRepository.sende({ ...AVIS });
+    expect(faux.rpc).toHaveLength(1);
+    const nachErstem = inv.mock.calls.length;
+    expect(nachErstem).toBeGreaterThan(0);
+    const kvVorher = store["state:notifv2"];
+    const r2 = await notificationsRepository.sende({ ...AVIS });
+    expect(faux.rpc, "identique : pas de glocke_senden").toHaveLength(1);
+    expect(inv.mock.calls.length, "identique : pas d'invalidation").toBe(nachErstem);
+    expect(store["state:notifv2"], "identique : la copie KV n'est pas réécrite").toBe(kvVorher);
+    expect(r2.id).toBe(r1.id);
+    await notificationsRepository.sende({ ...AVIS, text: "fällig 08.11." });
+    expect(faux.rpc, "changé : repart").toHaveLength(2);
+    expect(inv.mock.calls.length, "changé : la cloche se relit").toBeGreaterThan(nachErstem);
+  });
+  it("le lot n'envoie que ce qui a changé, et rend le résultat dans l'ordre du lot", async () => {
+    faux.rpcAntwort = { geschrieben: 2 };
+    const B = { ...AVIS, id: "wp1b-tuev:k2" };
+    await notificationsRepository.sendeAlle([{ ...AVIS }, { ...B }]);
+    expect(faux.rpc).toHaveLength(1);
+    const r = await notificationsRepository.sendeAlle([{ ...AVIS }, { ...B, text: "neu" }]);
+    expect(faux.rpc).toHaveLength(2);
+    expect(faux.rpc[1].args.p_liste.map((n) => n.id), "seul le changé part").toEqual(["wp1b-tuev:k2"]);
+    expect(r.map((x) => x.id)).toEqual(["wp1b-tuev:k1", "wp1b-tuev:k2"]);
+    await notificationsRepository.sendeAlle([{ ...AVIS }, { ...B, text: "neu" }]);
+    expect(faux.rpc, "tout identique : rien ne part").toHaveLength(2);
+  });
+  it("un retrait local efface la mémoire : la même cloche peut repartir", async () => {
+    faux.rpcAntwort = { geschrieben: 1 };
+    await notificationsRepository.sende({ ...AVIS });
+    await notificationsRepository.zurueckziehenAlle([AVIS.id]);
+    await notificationsRepository.sende({ ...AVIS });
+    expect(faux.rpc.filter((x) => x.nom === "glocke_senden")).toHaveLength(2);
+  });
+  it("un envoi ÉCHOUÉ n'est pas retenu", async () => {
+    const { supabase } = await import("../../../supabase.js");
+    const echt = supabase.rpc;
+    supabase.rpc = async () => ({ data: null, error: { message: "offline" } });
+    await expect(notificationsRepository.sende({ ...AVIS })).rejects.toThrow(/offline/);
+    supabase.rpc = echt;
+    faux.rpcAntwort = { geschrieben: 1 };
+    await notificationsRepository.sende({ ...AVIS });
+    expect(faux.rpc).toHaveLength(1);
   });
 });
