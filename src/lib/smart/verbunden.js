@@ -877,7 +877,7 @@ function margeDerBaustelle(welt, name) {
     .find((z) => txt(z && z.baustelle).toLowerCase() === txt(name).toLowerCase());
   if (!zeile) return gruppe("Marge", "radar", []);
   const posten = [["Lohn", zeile.lohn], ["Kraftstoff", zeile.kraftstoff],
-    ["Material", zeile.material], ["Unterkunft", zeile.unterkunft], ["Kfz", zeile.kfz]];
+    ["Material", zeile.material], ["Unterkunft", zeile.unterkunft], ["Kfz", zeile.kfz], ["Pauschal-Umlage", zeile.pauschalUmlage]];   // 27.10.2026 : « sépare le Kfz »
   const eintraege = posten
     .filter(([, wert]) => Number.isFinite(+wert))
     .map(([posten_, wert]) => eintrag("Kostenposten", {

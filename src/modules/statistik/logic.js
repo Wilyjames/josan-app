@@ -1225,13 +1225,13 @@ export function rentabilitaetJeBaustelle({
     const gewinnCt = r.erloesCt - kostenCt;
     // S59 — les CINQ POSTES du cahier, à côté des cinq colonnes de la
     // Rentabilität (qui ne bougent pas d'un centime). `unterkunftCt` est la
-    // part de « Sonstige » qui vient du logement ; Kfz porte le reste de
-    // « Sonstige » et la Pauschal-Umlage. Somme des cinq = `kosten`, exacte.
+    // part de « Sonstige » qui vient du logement ; Kfz porte le PARC seul, et
+    // la Pauschal-Umlage est son propre poste (27.10). Somme des postes = `kosten`, exacte.
     const unterkunftCt = r.unterkunftCt || 0;
-    // LNS-007 : le PARC (et la Pauschal-Umlage, qui est du carburant de
-    // Besondere Fahrt et des frais de parc répartis) d'un côté ; de l'autre,
-    // ce qui reste de « Sonstige » sous son propre nom.
-    const kfzCt = (r.kfzCt || 0) + r.pauschalCt;
+    // LNS-007 : le PARC d'un côté ; de l'autre, ce qui reste de « Sonstige »
+    // sous son propre nom. 27.10.2026 · DÉCISION DE WILFRID « sépare le Kfz » :
+    // la Pauschal-Umlage (forfaits répartis, de toute catégorie) ne se lit plus « Kfz ».
+    const kfzCt = r.kfzCt || 0;
     const sonstigeRestCt = r.sonstigeCt - unterkunftCt - (r.kfzCt || 0);
     return {
       baustelle: r.baustelle, kunde: r.kunde, anr: r.anr,
@@ -1376,7 +1376,7 @@ export const POSTEN = [
   { key: "unterkunft", label: "Unterkunft" },
   { key: "kraftstoff", label: "Kraftstoff" },
   { key: "material", label: "Material" },
-  { key: "kfz", label: "Kfz" },
+  { key: "kfz", label: "Kfz" }, { key: "pauschal", label: "Pauschal-Umlage", feld: "pauschalUmlage" },   // 27.10.2026 : « sépare le Kfz »
   { key: "sonstige", label: "Sonstige", feld: "sonstigeRest" },
 ];
 

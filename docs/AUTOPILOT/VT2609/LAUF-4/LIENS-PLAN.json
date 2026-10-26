@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-26T20:22:47.220Z",
+ "erzeugtAm": "2026-10-26T23:10:56.321Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -24,12 +24,12 @@
   ]
  },
  "summe": {
-  "liens": 2151,
+  "liens": 2153,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 7356,
   "gestesPorteurs": 5453,
-  "liensOuverts": 2151,
+  "liensOuverts": 2153,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
@@ -1410,6 +1410,7 @@
      "tor": "bueroRepository.konditionEntfernen",
      "akteur": "gf",
      "deckt": [
+      "lien:bueroRepository.konditionEntfernen>kv:state:buerokonfig",
       "lien:bueroRepository.konditionEntfernen>kv:state:eventlog",
       "lien:bueroRepository.konditionEntfernen>lokal:verlauf:offen"
      ]
@@ -1419,6 +1420,7 @@
      "tor": "bueroRepository.konditionSetzen",
      "akteur": "gf",
      "deckt": [
+      "lien:bueroRepository.konditionSetzen>kv:state:buerokonfig",
       "lien:bueroRepository.konditionSetzen>kv:state:eventlog",
       "lien:bueroRepository.konditionSetzen>lokal:verlauf:offen"
      ]
@@ -3094,6 +3096,7 @@
      "tor": "bueroRepository.konditionEntfernen",
      "akteur": "lohn",
      "deckt": [
+      "lien:bueroRepository.konditionEntfernen>kv:state:buerokonfig",
       "lien:bueroRepository.konditionEntfernen>kv:state:eventlog",
       "lien:bueroRepository.konditionEntfernen>lokal:verlauf:offen"
      ]
@@ -3272,6 +3275,7 @@
      "tor": "bueroRepository.konditionEntfernen",
      "akteur": "lohn",
      "deckt": [
+      "lien:bueroRepository.konditionEntfernen>kv:state:buerokonfig",
       "lien:bueroRepository.konditionEntfernen>kv:state:eventlog",
       "lien:bueroRepository.konditionEntfernen>lokal:verlauf:offen"
      ]
@@ -3281,6 +3285,7 @@
      "tor": "bueroRepository.konditionSetzen",
      "akteur": "lohn",
      "deckt": [
+      "lien:bueroRepository.konditionSetzen>kv:state:buerokonfig",
       "lien:bueroRepository.konditionSetzen>kv:state:eventlog",
       "lien:bueroRepository.konditionSetzen>lokal:verlauf:offen"
      ]
@@ -3458,6 +3463,7 @@
      "tor": "bueroRepository.konditionEntfernen",
      "akteur": "lohn",
      "deckt": [
+      "lien:bueroRepository.konditionEntfernen>kv:state:buerokonfig",
       "lien:bueroRepository.konditionEntfernen>kv:state:eventlog",
       "lien:bueroRepository.konditionEntfernen>lokal:verlauf:offen"
      ]
@@ -3467,6 +3473,7 @@
      "tor": "bueroRepository.konditionSetzen",
      "akteur": "lohn",
      "deckt": [
+      "lien:bueroRepository.konditionSetzen>kv:state:buerokonfig",
       "lien:bueroRepository.konditionSetzen>kv:state:eventlog",
       "lien:bueroRepository.konditionSetzen>lokal:verlauf:offen"
      ]
@@ -3566,6 +3573,7 @@
      "tor": "bueroRepository.konditionSetzen",
      "akteur": "lohn",
      "deckt": [
+      "lien:bueroRepository.konditionSetzen>kv:state:buerokonfig",
       "lien:bueroRepository.konditionSetzen>kv:state:eventlog",
       "lien:bueroRepository.konditionSetzen>lokal:verlauf:offen"
      ]
@@ -4869,6 +4877,7 @@
      "tor": "bueroRepository.konditionEntfernen",
      "akteur": "qm",
      "deckt": [
+      "lien:bueroRepository.konditionEntfernen>kv:state:buerokonfig",
       "lien:bueroRepository.konditionEntfernen>kv:state:eventlog",
       "lien:bueroRepository.konditionEntfernen>lokal:verlauf:offen"
      ]
@@ -4878,6 +4887,7 @@
      "tor": "bueroRepository.konditionSetzen",
      "akteur": "qm",
      "deckt": [
+      "lien:bueroRepository.konditionSetzen>kv:state:buerokonfig",
       "lien:bueroRepository.konditionSetzen>kv:state:eventlog",
       "lien:bueroRepository.konditionSetzen>lokal:verlauf:offen"
      ]
@@ -8555,6 +8565,7 @@
      "tor": "bueroRepository.konditionSetzen",
      "akteur": "lohn",
      "deckt": [
+      "lien:bueroRepository.konditionSetzen>kv:state:buerokonfig",
       "lien:bueroRepository.konditionSetzen>kv:state:eventlog",
       "lien:bueroRepository.konditionSetzen>lokal:verlauf:offen"
      ]
@@ -9905,8 +9916,10 @@
     "bueroRepository.eintragen>kv:state:buero",
     "bueroRepository.eintragen>kv:state:eventlog",
     "bueroRepository.eintragen>lokal:verlauf:offen",
+    "bueroRepository.konditionEntfernen>kv:state:buerokonfig",
     "bueroRepository.konditionEntfernen>kv:state:eventlog",
     "bueroRepository.konditionEntfernen>lokal:verlauf:offen",
+    "bueroRepository.konditionSetzen>kv:state:buerokonfig",
     "bueroRepository.konditionSetzen>kv:state:eventlog",
     "bueroRepository.konditionSetzen>lokal:verlauf:offen",
     "bueroRepository.loeschen>kv:state:buero",
@@ -45589,6 +45602,7 @@
      "tor": "bueroRepository.konditionEntfernen",
      "akteur": "lohn",
      "deckt": [
+      "lien:bueroRepository.konditionEntfernen>kv:state:buerokonfig",
       "lien:bueroRepository.konditionEntfernen>kv:state:eventlog",
       "lien:bueroRepository.konditionEntfernen>lokal:verlauf:offen"
      ]
@@ -45598,6 +45612,7 @@
      "tor": "bueroRepository.konditionSetzen",
      "akteur": "lohn",
      "deckt": [
+      "lien:bueroRepository.konditionSetzen>kv:state:buerokonfig",
       "lien:bueroRepository.konditionSetzen>kv:state:eventlog",
       "lien:bueroRepository.konditionSetzen>lokal:verlauf:offen"
      ]
@@ -49111,8 +49126,10 @@
     "bueroRepository.eintragen>kv:state:buero",
     "bueroRepository.eintragen>kv:state:eventlog",
     "bueroRepository.eintragen>lokal:verlauf:offen",
+    "bueroRepository.konditionEntfernen>kv:state:buerokonfig",
     "bueroRepository.konditionEntfernen>kv:state:eventlog",
     "bueroRepository.konditionEntfernen>lokal:verlauf:offen",
+    "bueroRepository.konditionSetzen>kv:state:buerokonfig",
     "bueroRepository.konditionSetzen>kv:state:eventlog",
     "bueroRepository.konditionSetzen>lokal:verlauf:offen",
     "bueroRepository.loeschen>kv:state:buero",

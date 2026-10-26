@@ -115,7 +115,7 @@ describe("S59 · le déficit se décompose avec les mots du cahier", () => {
     // que le sac de Kfz avalait (fremdleistung, verwaltung, ausbildung…).
     // La promesse de S59 — « leur somme EST le coût » — vaut sur les six.
     expect(POSTEN.map((p) => p.key))
-      .toEqual(["lohn", "unterkunft", "kraftstoff", "material", "kfz", "sonstige"]);
+      .toEqual(["lohn", "unterkunft", "kraftstoff", "material", "kfz", "pauschal", "sonstige"]);   // 27.10.2026 · Wilfrid « sépare le Kfz » : la Pauschal-Umlage, poste à son nom
     expect(row.lohn).toBe(3640);
     expect(row.unterkunft, "les 800,00 € du logement tombaient dans « Sonstige »").toBe(800);
     expect(row.kraftstoff).toBe(214.2);
@@ -137,9 +137,9 @@ describe("S59 · le déficit se décompose avec les mots du cahier", () => {
     expect(a.fehlbetrag).toBe(1280.2);
     const je = Object.fromEntries(a.posten.map((p) => [p.key, p.wert]));
     expect(je).toEqual({ lohn: 3640, unterkunft: 800, kraftstoff: 214.2, material: 62,
-      kfz: 664, sonstige: 0 });
+      kfz: 664, pauschal: 0, sonstige: 0 });   // 27.10.2026 : « sépare le Kfz »
     expect(a.posten.map((p) => p.label))
-      .toEqual(["Lohn", "Unterkunft", "Kfz", "Kraftstoff", "Material", "Sonstige"]); // triés par montant
+      .toEqual(["Lohn", "Unterkunft", "Kfz", "Kraftstoff", "Material", "Pauschal-Umlage", "Sonstige"]); // triés par montant (27.10 : Pauschal-Umlage séparée de Kfz)
     // LNS-007 : chaque poste NOMME ce qui le remplit — le chemin de retour du
     // poste vers la position. Le Lohn, lui, ne vient d'aucune catégorie.
     const quellen = (k) => a.posten.find((p) => p.key === k).quellen.map((q) => q.label);
