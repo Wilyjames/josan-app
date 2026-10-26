@@ -410,7 +410,7 @@ import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste
 // 03.09.2026 (14 h) — le §3.4 relu du SNAPSHOT, pour la garde de `tauschAnwenden`.
 // `index.js` n'en réexporte pas encore la variante « ausSnap » (renvoi « offen ») :
 // on lit la logique à sa source, sans en écrire une seconde.
-import { selbstAntwortErlaubtAusSnap } from "../modules/bestaetigung/logic.js";
+import { selbstAntwortErlaubtAusSnap } from "../modules/bestaetigung/logic.js"; import { SPERRE as BST_SPERRE } from "../modules/bestaetigung/components/SchichtBestaetigung.jsx";
 import { rueckRepository } from "../modules/bestaetigung/repository.js";
 // 04.09.2026 — S03/S99 : « le mois est-il verrouillé ? » se pose AUSSI dans
 // App.jsx. Jusqu'ici la seule occurrence du fichier était un commentaire.
@@ -20703,7 +20703,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
   //  gestionnaire, avant le moindre `await`.
   // ============================================================
   const antworte=async(e2,status,grund)=>{
-    if(nurLesen)return sperrHinweis();
+    if(nurLesen)return sperrHinweis(); if(!wocheFreigegeben)return toast(tt(BST_SPERRE.plan),"err"); /* W3 : la porte « Plan senden » vit aussi dans le geste, pas seulement dans l'écran */
     const schluessel=`${e2&&e2.tag}|${e2&&e2.block}|${e2&&e2.baustelle}|${status}`;
     if(bstLaufend.current.has(schluessel))return;   // même geste, déjà parti
     bstLaufend.current.add(schluessel);
@@ -20725,7 +20725,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
   // toutes les Schichten ouvertes d'un coup, donc trois clics feraient trois
   // fois le tour de la semaine.
   const wocheOk=async()=>{
-    if(nurLesen)return sperrHinweis();
+    if(nurLesen)return sperrHinweis(); if(!wocheFreigegeben)return toast(tt(BST_SPERRE.plan),"err"); /* W3 : la barre du bas confirmait une semaine que la carte refusait */
     if(bstLaufend.current.has("woche"))return;
     bstLaufend.current.add("woche");
     setBstBusy(true);
@@ -20762,7 +20762,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
   // Il ne sert aujourd'hui qu'à préfixer un identifiant local (l. 9186), mais
   // une clé de personne ne se fabrique plus qu'à un seul endroit.
   const key=week?wKey(week.tag,name):"";
-  const total=eins.filter(e=>e.wirk.zaehlt).reduce((s,e)=>s+e.net,0);
+  const total=eins.filter(geplanteSchicht).reduce((s,e)=>s+e.net,0); /* W3 : « 1 Einsätze · 0:00 h » — une Schicht encore à confirmer reste PLANIFIÉE (woche.js:1066) ; la paie, elle, ne lit pas ce compteur */
   const upcoming=useMemo(()=>nextShifts(data,name),[data,name]);
   const next=upcoming[0];const now=new Date();
   // n°303 : même famille que les DEUX gardes existantes (`🔔 BENACHRICHTIGUNGEN`
@@ -20917,7 +20917,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
               {/* n°303 : le tri-état (✓ Bestätigen · ? unsicher · ✕ Ablehnen)
                   écrit `akteur:<le salarié>, quelle:"app"`. Inerte sous des
                   yeux étrangers — le STATUT, lui, reste affiché. */}
-              <SchichtBestaetigung e={e} status={bst} busy={bstBusy||nurLesen||!wocheFreigegeben} onAntwort={antworte}/>
+              <SchichtBestaetigung e={e} status={bst} busy={bstBusy||nurLesen||(!wocheFreigegeben&&"plan")||(!selbstAntwortErlaubt(e,week.monday)&&"vorbei")} onAntwort={antworte}/>
               {/* 04.09.2026 — n°160, LE CÔTÉ QUI MANQUAIT. La marque de
                   rectification n'était montée QUE dans la Dispo (mosaïque du
                   Wochenplan et Kasten). L'homme dont la valeur est démentie —
@@ -21164,7 +21164,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
         return nb.length?genannt:<button className="cbtn" disabled title={tt("Diese Woche keine Einsätze")}>{tt("Diese Woche keine Einsätze")}</button>;
       if(best.alleGruen)return<>{nb.length>0&&genannt}<div className="cok">{tt("✓ Plan bestätigt · danke")}</div></>;
       if(best.faellige.length)return<>
-        <button className="cbtn" disabled={bstBusy} onClick={wocheOk}>{tt("Wochenplan bestätigen")} ({best.faellige.length})</button>
+        <button className="cbtn" disabled={bstBusy||!wocheFreigegeben} title={!wocheFreigegeben?tt(BST_SPERRE.plan):undefined} onClick={wocheOk}>{tt("Wochenplan bestätigen")} ({best.faellige.length})</button>{!wocheFreigegeben&&<div className="cbar-hint" data-testid="cbar-plan-sperre">📤 {tt(BST_SPERRE.plan)}</div>}
         {nb.length>0&&genannt}</>;
       if(nb.length)return genannt;
       if(best.geaenderte.length)return<div className="cbar-hint">⚠ {tt("Geänderte Schichten bitte neu bestätigen")}</div>;

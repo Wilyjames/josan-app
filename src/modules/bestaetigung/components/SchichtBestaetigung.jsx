@@ -34,7 +34,7 @@ const LABEL = {
   pendeln: ["⏳", "unsicher"],
   geaendert: ["⚠", "neu zu bestätigen"],
   offen: ["·", "offen"],
-};
+}; /* W3 · 27.10.2026 — POURQUOI on ne peut pas répondre, dit SUR la carte (le code arrive par `busy`, dont la ligne d'App.jsx est épinglée) : un bouton gris sans un mot est un clic mort, un bouton actif que la porte refuse aussi. */ export const SPERRE = Object.freeze({ plan: "Noch nicht freigegeben — du kannst bestätigen, sobald die Einsatzplanung dir den Plan geschickt hat.", vorbei: "Vorbei — die Einsatzleitung bestätigt" });
 
 export default function SchichtBestaetigung({ e, status, onAntwort, busy }) {
   const [ablehnenOffen, setAblehnenOffen] = useState(false);
@@ -43,7 +43,7 @@ export default function SchichtBestaetigung({ e, status, onAntwort, busy }) {
   // PAS ENCORE confirmée porte aussi zaehlt:false (la porte de confirmation) —
   // cacher son bloc, c'est retirer le seul bouton qui permet de la confirmer.
   if (!e || !e.wirk || (!e.wirk.zaehlt && !e.unbestaetigt)) return null;
-  const st = (status && status.st) || "offen";
+  const st = (status && status.st) || "offen"; const sperre = typeof busy === "string" ? (SPERRE[busy] || null) : null;
   const farbe = farbeFuer(st);
 
   const sende = (s, g) => {
@@ -110,13 +110,13 @@ export default function SchichtBestaetigung({ e, status, onAntwort, busy }) {
             d'autre a signé (« telefonisch bestätigt, Akku leer »). */}
         {(st === "abgelehnt" || (status && status.stellvertretend)) && status.grund
           && <span className="bst-grund">„{status.grund}“</span>}
-        {st !== "bestaetigt" && (
+        {!sperre && st !== "bestaetigt" && (
           <button className="bst-ok" data-anker="bestaetigung.ja" disabled={busy}
             onClick={() => sende("bestaetigt")}>
             ✓ {tt(st === "geaendert" ? "Neu bestätigen" : "Bestätigen")}
           </button>
         )}
-        {st !== "abgelehnt" && (
+        {sperre ? <span className="bst-hint" data-testid="bst-sperre" data-sperre={busy}>🚫 {tt(sperre)}</span> : st !== "abgelehnt" && (
           <button className="bst-nein" data-anker="bestaetigung.nein" disabled={busy}
             onClick={() => setAblehnenOffen((v) => !v)}>
             ✕ {tt("Ablehnen")}
