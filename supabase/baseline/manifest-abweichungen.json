@@ -81,6 +81,11 @@
       "spalte:verlauf_domaenen.angelegt_am",
       "spalte:verlauf_domaenen.domaene",
       "tabelle:verlauf_domaenen"
+    ],
+    "20261026210500": [
+      "index:notifications_empfaenger_updated_idx",
+      "spalte:notifications.updated_at",
+      "trigger:notifications.trg_90_updated_at"
     ]
   }
 }
