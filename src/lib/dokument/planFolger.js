@@ -230,6 +230,34 @@ export async function planFolgen(data, { ablage, von = "Disposition" } = {}) {
     else if (r.art === "neue_version") ziel.neue_version.push(r.dokument ? r.dokument.id : was);
     else ziel.angelegt.push(r.dokument ? r.dokument.id : was);
   };
+  // 26.10.2026 · perf WP2 — UN CLICHÉ DU CATALOGUE PAR PASSAGE, pas un par
+  // brouillon (mesuré : 100 lectures de `state:dokumente` en 4 min de
+  // Disposition inactive). La porte, quand elle l'offre, compare sur une seule
+  // lecture ; seul ce qui CHANGE repasse par `nachfuehren` (relecture, CAS,
+  // version, trace) ; la fiche qu'elle écrit entre au cliché, et quand elle
+  // répond « unveraendert » là où le cliché voyait un écart (quelqu'un est
+  // passé entre-temps), le cliché est relu. Sans
+  // comparatif (une doublure, un refus du droit, une lecture tombée), chaque
+  // brouillon passe par la porte comme avant : même bilan.
+  let pruefer;   // undefined : pas encore lu · null : la porte seule
+  const holePruefer = async () => {
+    if (pruefer !== undefined) return pruefer;
+    const f = ablage[PLANFOLGER_ABGLEICH];
+    try { pruefer = typeof f === "function" ? (await f.call(ablage)) || null : null; }
+    catch { pruefer = null; }
+    return pruefer;
+  };
+  const fuehreNach = async (auftrag) => {
+    const p = await holePruefer();
+    const schon = p ? p.pruefe(auftrag) : null;
+    if (schon) return schon;
+    const r = await ablage.nachfuehren(auftrag);
+    if (p && r && !r.refus) {
+      if (r.art === "unveraendert" || !r.dokument) pruefer = undefined;
+      else p.gesehen(r.dokument);
+    }
+    return r;
+  };
   for (const gruppe of checklisteGrappen({ weeks })) {
     bilanz.grappen += 1;
     const ab = planAbleiten(data, gruppe);
@@ -238,14 +266,14 @@ export async function planFolgen(data, { ablage, von = "Disposition" } = {}) {
     if (ab.ln.length && (ab.vorgabe === "standard" || ab.vorgabe === "name")) bilanz.vorgabe[ab.vorgabe].push(gruppe.baustelle || "?");
     for (const v of ab.ln) {
       let r;
-      try { r = await ablage.nachfuehren({ ...v.entwurf, baustellen: ab.baustellen, von, grund: PLANFOLGER_GRUND_LN }); }
+      try { r = await fuehreNach({ ...v.entwurf, baustellen: ab.baustellen, von, grund: PLANFOLGER_GRUND_LN }); }
       catch (e) { r = { refus: { code: "fehler", text: String(e && e.message || e) } }; }
       zaehle(bilanz.ln, r, gruppe.baustelle || "?");
     }
     for (const e of (Array.isArray(ab.checklisten) ? ab.checklisten : [])) {
       let r;
       try {
-        r = await ablage.nachfuehren({
+        r = await fuehreNach({
           vorlage: e.vorlage, vorlageVersion: e.vorlageVersion, akte: e.akte || null, anr: e.anr || null,
           baustelle: e.baustelle || null, zeitraum: e.zeitraum || null, felder: e.felder || null,
           tabellen: e.tabellen || null, zuErgaenzen: e.zuErgaenzen || null,
@@ -256,6 +284,44 @@ export async function planFolgen(data, { ablage, von = "Disposition" } = {}) {
     }
   }
   return bilanz;
+}
+
+/** 26.10.2026 · perf WP2 — les clés que `dokumentAblage` porte hors de ses
+ *  portes énumérées (ablage.js, `Symbol.for` : aucun import ici). */
+const PLANFOLGER_ABGLEICH = Symbol.for("josan.dokumentAblage.nachfuehrenAbgleich");
+const PLANFOLGER_KATALOG_STAND = Symbol.for("josan.dokumentAblage.katalogStand");
+
+/** Empreinte 53 bits (cyrb53) d'une chaîne : comparer deux passages sans
+ *  garder le plan entier en mémoire. */
+function empreinte(text) {
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+}
+
+/**
+ *  26.10.2026 · perf WP2 — LA SIGNATURE D'UN PASSAGE. `refresh` rebâtit
+ *  `data.weeks` à CONTENU égal, l'effet de l'hôte repartait donc sans que rien
+ *  n'ait bougé. La signature tient ce dont la dérivation dépend : le CONTENU
+ *  du plan et des Stammdaten (droits compris), le profil (`wer`) et la
+ *  révision du catalogue que la page a lue (`KATALOG_STAND` de la porte) —
+ *  un catalogue changé ailleurs et relu ici refait un passage.
+ *  `null` = « ne pas sauter » : plan illisible, ou `bilanz` qui porte un
+ *  refus ou n'a rien mesuré (le passage suivant doit retenter).
+ */
+export function planFolgerSignatur(data, { ablage = null, wer = "", bilanz = null } = {}) {
+  if (bilanz && (bilanz.nichtGemessen || (bilanz.ln && bilanz.ln.refus.length) || (bilanz.checkliste && bilanz.checkliste.refus.length))) return null;
+  const weeks = data && Array.isArray(data.weeks) ? data.weeks : null;
+  if (!weeks || !weeks.length) return null;
+  let stand;
+  try { const f = ablage && ablage[PLANFOLGER_KATALOG_STAND]; stand = typeof f === "function" ? f() : null; } catch { stand = null; }
+  try { return empreinte(JSON.stringify([weeks, (data && data.stammdaten) || null])) + "|" + String(wer || "") + "|" + JSON.stringify(stand); }
+  catch { return null; }
 }
 
 /** Une phrase pour le toast quand quelque chose est NÉ (pas pour une

@@ -45,7 +45,7 @@
 //  Verlauf, chacun avec son libellé allemand dans `verlauf/aktionen.js` et ses
 //  cinq traductions (banc k1676).
 // ============================================================
-import { sGet, sSet, seriellesRepository, gelesenVersion } from "../storage.js";
+import { sGet, sSet, sSeriell, seriellesRepository, gelesenVersion } from "../storage.js";
 import { torWache } from "../torwache.js";
 // n°159 — QUI A FAIT QUOI EST UNE PERSONNE, PAS UN LIBELLÉ DE PROFIL. Chaque
 // champ rangé par ce fichier qui nomme quelqu'un — qui a libéré, qui a signé,
@@ -2044,3 +2044,61 @@ export const dokumentAblage = seriellesRepository(DOKUMENTE_KEY, _ablageRoh, {
   }),
   verweigert: (grund) => ({ refus: refus("keine_berechtigung", { grund }) }),
 });
+
+// ============================================================
+//  26.10.2026 · perf WP2 — LE PLAN SE COMPARE AU CATALOGUE LU UNE FOIS.
+//  Mesuré au staging (Disposition, 240 s sans un geste) : 104 lectures de
+//  `state:dokumente`, 36,5 Mo, dont 100 par `nachfuehren` appelée depuis
+//  `planFolgen` — tout le catalogue lu et normalisé PAR brouillon, pour
+//  répondre presque toujours « unveraendert ».
+//  Le comparatif ci-dessous est celui de `nachfuehren`, à la lettre (le banc
+//  `perf-wp2-planfolger-liest-einmal` les confronte) ; il ne décide QUE
+//  « rien à écrire ». Tout autre cas repasse par la porte, qui relit, juge,
+//  versionne et écrit comme avant. La garde juge AVANT la lecture : refus →
+//  `null`, et l'appelant passe par la porte, qui refuse sans lire.
+//  Clés `Symbol.for` : hors `Object.keys(dokumentAblage)`, donc hors des
+//  bancs qui énumèrent les portes ; `planFolger.js` les retrouve sans import.
+// ============================================================
+export const NACHFUEHREN_ABGLEICH = Symbol.for("josan.dokumentAblage.nachfuehrenAbgleich");
+export const KATALOG_STAND = Symbol.for("josan.dokumentAblage.katalogStand");
+
+/** `{ art: "unveraendert", dokument }` quand `nachfuehren` ne changerait
+ *  rien sur `liste` (liste NORMALISÉE, celle de `lies`), sinon `null`. Pur. */
+export function nachfuehrenUnveraendert(liste, { vorlage, akte = null, anr = null, baustelle = null, baustellen = [], zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null } = {}) {
+  if (!vorlage || !Array.isArray(liste)) return null;
+  const nummer = String(akte || "").trim();
+  const nr = String(anr || "").trim().toLowerCase();
+  const kaesten = new Set([baustelle, ...(Array.isArray(baustellen) ? baustellen : [])]
+    .map((k) => String(k || "").trim()).filter(Boolean));
+  const letzte = liste
+    .filter((d) => d.vorlage === vorlage && ((nummer && d.akte === nummer) || kaesten.has(d.baustelle))
+      && (!nr || String(d.anr || "").trim().toLowerCase() === nr))
+    .sort((a, b) => (a.version || 1) - (b.version || 1) || String(a.erstelltAm || "").localeCompare(String(b.erstelltAm || "")))
+    .pop() || null;
+  if (!letzte) return null;
+  const inhalt = (d) => JSON.stringify([d.akte || null, d.zeitraum || null, d.felder, d.tabellen, d.zuErgaenzen]);
+  const kandidat = normDokument({ ...letzte, akte: nummer || letzte.akte || null, zeitraum, felder, tabellen, zuErgaenzen });
+  return kandidat && inhalt(kandidat) === inhalt(letzte) ? { art: "unveraendert", dokument: letzte } : null;
+}
+
+/** Lit le catalogue UNE fois (dans la file de la clé, derrière les écritures
+ *  en attente) et rend le comparatif sur ce cliché, ou `null` sans lire
+ *  quand la garde de `nachfuehren` refuse :
+ *    pruefe(auftrag)   → `{ art: "unveraendert", dokument }` | null
+ *    gesehen(dokument) → la fiche que la porte vient d'écrire entre au cliché
+ *                        (sous la forme relue : JSON puis `normDokument`). */
+async function nachfuehrenAbgleich() {
+  if (wache("nachfuehren")) return null;
+  let liste = await sSeriell(DOKUMENTE_KEY, () => lies());
+  return {
+    pruefe: (auftrag) => nachfuehrenUnveraendert(liste, auftrag),
+    gesehen: (dok) => {
+      const d = dok && dok.id ? normDokument(JSON.parse(JSON.stringify(dok))) : null;
+      if (d) liste = setze(liste, d);
+    },
+  };
+}
+Object.defineProperty(dokumentAblage, NACHFUEHREN_ABGLEICH, { value: nachfuehrenAbgleich });
+// La révision que CETTE page a lue, sans lecture (`revision()` relit) : la
+// signature de `planFolger` s'en sert pour savoir si le catalogue a bougé.
+Object.defineProperty(dokumentAblage, KATALOG_STAND, { value: () => gelesenVersion(DOKUMENTE_KEY) });
