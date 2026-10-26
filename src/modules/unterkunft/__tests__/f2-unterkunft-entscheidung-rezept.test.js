@@ -43,10 +43,8 @@ import {
   UNTERKUNFT_ENTSCHEIDUNG_EMPFAENGER,
 } from "../repository.js";
 import { AKTION_LABEL } from "../../verlauf/aktionen.js";
-import { ttFor } from "../../../i18n.js";
 
 const AKTEUR = "P-F2-VERWALTUNG";
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 
 /** La règle du trajet, DITE. Sans elle, rien ne se chiffre : c'est l'objet
  *  du cas ⑥ plus bas. Ces chiffres sont inventés pour le banc. */

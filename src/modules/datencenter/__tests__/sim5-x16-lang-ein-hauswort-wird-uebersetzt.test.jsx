@@ -31,21 +31,13 @@
 //  maison — le cas exact que la mesure a vu.
 // ============================================================
 import { describe, it, expect, afterEach } from "vitest";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { queryClient } from "../../../data/queryClient.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { ttFor, setActiveLang } from "../../../i18n.js";
 import { werWort } from "../hausWorte.js";
-import { MedizinischTab } from "../../verwaltung/components/VerwaltungBereich.jsx";
 
 const LANGUES = ["fr", "en", "tr", "pl", "ro"];
-const MESUREES = ["Lohnbuchhaltung", "Einsatzleitung", "LN-Management"];
 afterEach(() => setActiveLang("de"));
 
-const worte = (m) => String(m).replace(/&#x27;/g, "'").replace(/&quot;/g, '"')
-  .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#39;/g, "'").replace(/&amp;/g, "&");
 
 describe("SIM5 X16 · la loi, éprouvée par langue", () => {
   

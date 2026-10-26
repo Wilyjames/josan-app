@@ -29,16 +29,12 @@
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
 
 const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
 
 // LE POINT UNIQUE D'AFFICHAGE des toasts, copié à l'identique d'`App.jsx`
 // (`<div className={"toast "+t.type}>{t.msg}</div>`) — la même div que le
 // mesureur K-1729 a utilisée pour constater le rouge.
-const ToastDiv = ({ t }) => createElement("div", { className: "toast " + t.type }, t.msg);
-const rendu = (msg, type = "err") => renderToStaticMarkup(createElement(ToastDiv, { t: { msg, type } }));
 
 function stubLocalStorage() {
   const m = new Map();

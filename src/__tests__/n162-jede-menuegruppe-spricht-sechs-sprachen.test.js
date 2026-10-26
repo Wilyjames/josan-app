@@ -23,7 +23,7 @@
 // ============================================================
 import { describe, it, expect, afterAll } from "vitest";
 import { readFileSync } from "node:fs";
-import { ttFor, tt, setActiveLang, LANGS } from "../i18n.js";
+import { ttFor, setActiveLang } from "../i18n.js";
 
 const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 // ------------------------------------------------------------
@@ -37,7 +37,6 @@ const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 //  voyait pas non plus. On mesure donc comme l'écran, puis on exige mieux
 //  que le repli : la chaîne ENTIÈRE doit changer de langue.
 // ------------------------------------------------------------
-const wieAmSchirm = (lang, s) => { setActiveLang(lang); const v = tt(s); setActiveLang("de"); return v; };
 afterAll(() => setActiveLang("de"));
 const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8")
   .replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
@@ -52,7 +51,6 @@ const LABELS = [...new Set([...NAVG_BLOCK.matchAll(/\["[a-z0-9]+","([^"]+)",I\./
 // groupe de tête, un nom de marque de la maison, le même dans les six langues
 // comme ADAC ou TEAM ; ses ENTRÉES (Lage, Josan-Assistent, Entscheidungen) se
 // traduisent, elles, et le banc ② des libellés le tient.
-const EIGENNAMEN = /^(ADAC|WhatsApp|Showroom|QR|PSA|TÜV|SYSTEM|TEAM|KW|SMART)$/i;
 
 describe("n°162 · UNIT — chaque groupe du menu parle les six langues", () => {
   it("garde-fou : le NAVG réel est bien lu", () => {

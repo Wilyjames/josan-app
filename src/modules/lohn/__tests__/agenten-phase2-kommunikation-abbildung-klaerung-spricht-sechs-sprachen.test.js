@@ -43,13 +43,11 @@ const { setVerlaufAkteur, verlaufListe } = await import("../../../lib/verlauf.js
 const { lohnKlaerungRepository } = await import("../klaerung.js");
 const { AKTION_LABEL, aktionLabel, aktionRepli } = await import("../../verlauf/aktionen.js");
 const { aktionenBalayen } = await import("../../verlauf/__tests__/aktionen-balayage.js");
-const { ttFor } = await import("../../../i18n.js");
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.resolve(HIER, "../../..");
 const lies = (rel) => fs.readFileSync(path.resolve(HIER, rel), "utf8");
 const BALAYAGE = aktionenBalayen(SRC);
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 /** Les huit gestes du dossier, dans l'ordre où ils arrivent. */
 const CODES = [

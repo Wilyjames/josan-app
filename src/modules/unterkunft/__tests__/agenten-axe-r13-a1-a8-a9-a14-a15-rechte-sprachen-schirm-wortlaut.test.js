@@ -41,10 +41,9 @@ import { darfSchreiben, schreibRollen, DISPO_ALLOW } from "../../../lib/roles.js
 import { gleicherName } from "../../../lib/format.js";                              // R22
 import { startpunktVon } from "../../fahrgemeinschaft/logic.js";                    // R14 (113)
 import { kostenAusUnterkunft } from "../../statistik/sammler.js";                   // R19
-import { ttFor } from "../../../i18n.js";                                           // A8
+// A8
 
 const AKTEUR = "P-R13-VERWALTUNG";
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 const leereDenSpeicher = () => { for (const k of Object.keys(MEM)) delete MEM[k]; };
 
 beforeEach(async () => {

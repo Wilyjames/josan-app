@@ -37,8 +37,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, it, expect } from "vitest";
 import {
-  ENTSCHEIDUNG_REGELN, ENTSCHEIDUNG_ANKER, ENTSCHEIDUNG_AKTIONEN,
-  ENTSCHEIDUNG_REF_TABELLE, ABSCHLUSS, NICHT_GEMESSEN, SCHLUESSEL_GESAMT, IMPAKT,
+  ENTSCHEIDUNG_REGELN, ENTSCHEIDUNG_ANKER, ENTSCHEIDUNG_REF_TABELLE, ABSCHLUSS, NICHT_GEMESSEN, SCHLUESSEL_GESAMT, IMPAKT,
   entscheidungen, entscheidungenFuer, zaehlerFuerMenue, zaehlerUnvollstaendig,
   entscheidungAbgleich, entscheidungId, entscheidungRang, quelleLesen,
   uebernahmeAufgabe, aufgabeZurEntscheidung, regelVon, zielFuer,
@@ -47,7 +46,6 @@ import {
 import { eskalationen, BERICHT_ZIEL } from "../../modules/koordination/logic.js";
 import { ansichtenVon } from "../roles.js";
 import { HERKUNFT_SCHICHTEN } from "../herkunft.js";
-import { AKTION_LABEL } from "../../modules/verlauf/aktionen.js";
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const WURZEL = path.resolve(HIER, "../../..");

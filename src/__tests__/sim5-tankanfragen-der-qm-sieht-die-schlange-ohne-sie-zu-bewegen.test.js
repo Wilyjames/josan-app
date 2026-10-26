@@ -40,7 +40,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
-import { ansichtenVon, DISPO_ALLOW } from "../lib/roles.js";
+import { ansichtenVon } from "../lib/roles.js";
 
 const lies = (p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8");
 const APP = lies("src/legacy/App.jsx");

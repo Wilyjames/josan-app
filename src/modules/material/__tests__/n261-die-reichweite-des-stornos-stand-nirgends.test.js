@@ -213,8 +213,7 @@ describe("n261 KETTE — repository → règle → repository", () => {
 describe("n261 — ce que la boîte doit écrire avant le geste", () => {
   const SRC = path.resolve(process.cwd(), "src");
   const VUE = fs.readFileSync(path.join(SRC, "modules/material/components/MaterialVerfolgung.jsx"), "utf8");
-  const I18N = fs.readFileSync(path.join(SRC, "i18n.js"), "utf8");
-
+  
   const HANDLER = (() => {
     const d = VUE.indexOf("const ausgabeStornieren = async");
     const suite = VUE.indexOf("\n  const ", d + 10);

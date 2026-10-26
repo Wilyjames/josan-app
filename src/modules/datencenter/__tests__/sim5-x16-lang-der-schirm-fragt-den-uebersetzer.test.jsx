@@ -36,8 +36,7 @@
 import { describe, it, expect, vi, beforeAll, afterAll } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { setActiveLang, uebersetzungenLaden, ttFor } from "../../../i18n.js";
-import { DROLE_LABEL } from "../../../lib/roles.js";
+import { setActiveLang, uebersetzungenLaden } from "../../../i18n.js";
 
 // Le centre lit ses sources par react-query. On lui rend un monde minuscule :
 // UNE Kraftstoff-Anfrage sans nom de fichier (son nom est donc celui que le
@@ -72,8 +71,6 @@ const { default: DatencenterView } = await import("../components/DatencenterView
 const { default: DokumentationBereich } = await import("../../dokumentation/components/DokumentationBereich.jsx");
 
 /** Le sous-titre de l'ecran Dokumentation, tel que la mesure l'a lu. */
-const DOK_SUB = "Alles, was in diesem Zeitraum getan wurde: das Buch der Abteilung"
-  + " — geplant und geschehen, Abweichungen mit Grund, offene Posten, Belege.";
 
 let DC = "";
 let DOK = "";

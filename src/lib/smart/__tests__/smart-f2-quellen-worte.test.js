@@ -19,7 +19,6 @@ import { ENTSCHEIDUNG_REGELN } from "../../entscheidungen.js";
 import { BEKANNTE_QUELLEN } from "../../../modules/koordination/sichten.js";
 import { HERKUNFT_SCHICHTEN } from "../../herkunft.js";
 
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 
 describe("① chaque clé de la file a son mot", () => {
   it("toutes les sources connues des règles", () => {

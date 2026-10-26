@@ -48,10 +48,8 @@ import { abteilungsKacheln } from "../logic.js";
 import { DIGEST_AUSSERHALB } from "../sichten.js";
 import { laeuftAbListe, WARNUNG_STANDARD } from "../../verwaltung/logic.js";
 import { STUFE, anomalienKarten } from "../../diagnose/logic.js";
-import { ttFor } from "../../../i18n.js";
 
 const NOW = new Date("2026-08-22T10:00:00Z");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 const TYP = { id: "T-PRUEF", name: "Prüfungsschein", kategorie: "schein", warnungTage: WARNUNG_STANDARD };
 const MA = [{ id: "MA-C", name: "T14-MA-C" }, { id: "MA-B", name: "T14-MA-B" }];

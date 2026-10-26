@@ -36,7 +36,6 @@ import { nichtPlanbar, dokumentRegel } from "../logic.js";
 import { darfEingeplantWerden, sperrText, SPERRE } from "../../einsatzsteuerung/logic.js";
 import { tuerLage, kandidatenBefund } from "../../../lib/planungsAssistent.js";
 import { ansichtenVon } from "../../../lib/roles.js";
-import { ttFor } from "../../../i18n.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 import { dokumentRegelSetzen, darfDokumentRegel, DOKUMENTREGEL_ROLLEN,
   VERWALTUNG_KEY } from "../repository.js";

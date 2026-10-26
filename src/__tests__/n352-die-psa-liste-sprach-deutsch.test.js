@@ -19,8 +19,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { tt, setActiveLang } from "../i18n.js";
-import { PSA_BASE, SAFE_BASE } from "../lib/psa.js";
+import { setActiveLang } from "../i18n.js";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const APP = readFileSync(join(RACINE, "src", "legacy", "App.jsx"), "utf8");

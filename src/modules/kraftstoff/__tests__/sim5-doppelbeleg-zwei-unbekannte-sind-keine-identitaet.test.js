@@ -35,7 +35,6 @@
 import { describe, it, expect } from "vitest";
 import { doppelBefund, doppelBelege, doppelSignal, DOPPEL_RANG, DOPPEL_SICHER }
   from "../doppelbeleg.js";
-import { ttFor } from "../../../i18n.js";
 
 // Un Beleg tel que la maison l'ecrit, avec son ticket OCR.
 const beleg = (p = {}) => {

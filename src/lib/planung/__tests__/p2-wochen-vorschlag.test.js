@@ -9,7 +9,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { offenePosten, wochenVorschlag, zuTun, vorschlagGruende, uebergangenText, offenText,
-  OFFEN_GRUND, UEBERGANGEN, ZU_TUN, VORSCHLAG_SATZ } from "../wochenVorschlag.js";
+  OFFEN_GRUND, UEBERGANGEN, ZU_TUN } from "../wochenVorschlag.js";
 import { welt, woche, MITARBEITER } from "../../assistent/__tests__/s8-welt.js";
 
 const leer7 = () => Array.from({ length: 7 }, () => ({}));

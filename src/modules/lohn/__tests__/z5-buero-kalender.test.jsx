@@ -37,7 +37,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
 import { MEM, setDemo, sSet } from "../../../lib/storage.js";
-import { setActiveLang, ttFor } from "../../../i18n.js";
+import { setActiveLang } from "../../../i18n.js";
 import { css } from "../../../styles.js";
 import { resolveur, ohneKommentare, HEX_SEUL, kontrast } from "../../../__tests__/_kaskade.js";
 import {
@@ -430,8 +430,7 @@ describe("Z5 · UNIT ⑤ — le clavier se mesure par la case atteinte", () => {
 //  sans qu'aucun banc ne rougisse.
 // ============================================================
 describe("Z5 · UNIT ⑥ — chaque mot d'une case existe dans les cinq langues", () => {
-  const LANGUES = ["fr", "en", "tr", "pl", "ro"];
-  const MOTS = [...new Set([...Object.values(ART_LABEL), ...Object.values(QUELLE_LABEL)])]
+    const MOTS = [...new Set([...Object.values(ART_LABEL), ...Object.values(QUELLE_LABEL)])]
     .filter(Boolean);
 
   it("les mots sont ceux du catalogue, et la légende n'en invente pas", () => {

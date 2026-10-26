@@ -36,7 +36,6 @@ vi.mock("../../notifications/repository.js", async (orig) => {
 });
 const { sonstigeAntraegeRepository: repo } = await import("../repository.js");
 
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 const src = (f) => readFileSync(fileURLToPath(new URL("../" + f, import.meta.url)), "utf8");
 const QUELLEN = { "repository.js": src("repository.js"), "logic.js": src("logic.js"),
   "timeline.js": src("timeline.js") };
@@ -44,33 +43,6 @@ const ECRAN = src("components/MaSonstigeAntraege.jsx");
 
 /** Toutes les phrases allemandes que ces trois fichiers LÈVENT ou RENDENT
  *  comme motif — c'est-à-dire tout ce que `tt(e.message)` peut afficher. */
-function deutscheMeldungen() {
-  const out = new Set();
-  for (const q of Object.values(QUELLEN)) {
-    for (const m of q.matchAll(/throw new Error\("([^"]{6,})"\)/g)) out.add(m[1]);
-    for (const m of q.matchAll(/^\s*(?:return|\?|:)\s*"([^"]{10,})";?\s*$/gm))
-      if (/[a-zäöüß]/.test(m[1]) && / /.test(m[1]) && !m[1].includes("//")) out.add(m[1]);
-    // 03.09.2026 (réparation R18 ①②④) — LES MOTIFS NOMMÉS COMPTENT AUSSI.
-    // Le magasin a cessé d'écrire ses phrases dans le `throw` : les fins non
-    // décidées (`entfallen`) et le refus du dépôt croisé vivent maintenant
-    // dans des CONSTANTES exportées, pour qu'un seul mot serve la cascade, la
-    // trace et la cloche. Sans cette passe, cinq chaînes VISIBLES par le
-    // Mitarbeiter — `tt(e.message)`, `tt(st.label)` — sortaient du champ du
-    // garde par un simple changement de style d'écriture.
-    for (const m of q.matchAll(/^export const [A-Z0-9_]+ =\s+"([^"]{10,})";/gm))
-      if (/[a-zäöüß]/.test(m[1]) && / /.test(m[1])) out.add(m[1]);
-    // 06.09.2026 · décision 37 — LE GARDE-CORPS LE PLUS COURANT LUI ÉCHAPPAIT.
-    // La passe ci-dessus n'attrape un motif que lorsqu'il est SEUL sur sa
-    // ligne. Or la forme la plus fréquente de ce module est la garde d'une
-    // seule ligne — `if (…) return "…";` — et c'est celle qu'`antragFehler`
-    // emploie : la phrase que l'écran du Mitarbeiter affiche sous le bouton
-    // (`{tt(fehler)}`) sortait donc du champ du garde par un simple choix de
-    // mise en page. Elle y entre.
-    for (const m of q.matchAll(/\)\s*return "([^"]{10,})";/g))
-      if (/[a-zäöüß]/.test(m[1]) && / /.test(m[1]) && !m[1].includes("//")) out.add(m[1]);
-  }
-  return [...out];
-}
 
 const ANNA = "p-a8-anna", BODO = "p-a8-bodo";
 // 06.09.2026 · décision 37 — « Le dépôt exige Grund ET Schicht » : les témoins
@@ -259,8 +231,7 @@ describe("R18 · A8 — les motifs de refus, dans les six langues", () => {
   // defait) n'y a jamais figure : il emploie « kein Vorschuss », le mot que
   // `vorschussAbzugFehler` porte deja, deja traduit. Une dette qu'on peut ne
   // pas contracter ne se declare pas.
-  const OHNE_UEBERSETZUNG = [];
-
+  
   
   });
 

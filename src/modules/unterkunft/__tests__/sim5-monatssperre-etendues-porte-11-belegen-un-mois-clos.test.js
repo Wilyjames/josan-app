@@ -49,7 +49,6 @@ import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { unterkunftRepository as U } from "../repository.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { _resetDemo } from "../../notifications/repository.js";
-import { ttFor } from "../../../i18n.js";
 import * as Tore from "../monatsTore.js";
 
 const AKTEUR = "SIM5-T5-Etendues-11";

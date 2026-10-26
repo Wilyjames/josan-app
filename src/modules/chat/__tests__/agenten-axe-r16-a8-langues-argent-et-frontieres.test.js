@@ -30,8 +30,6 @@ import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 
 const RACINE = process.cwd();
 const CHAT_SCHIRM = path.join(RACINE, "src", "modules", "chat", "components", "MaChatSchichten.jsx");
-const BRETT_SCHIRM = path.join(RACINE, "src", "modules", "anschlaege", "components", "SchwarzesBrett.jsx");
-const MA_SCHIRM = path.join(RACINE, "src", "modules", "anschlaege", "components", "MaAnschlaege.jsx");
 const QUELLEN = [
   path.join(RACINE, "src", "modules", "chat", "logic.js"),
   path.join(RACINE, "src", "modules", "chat", "repository.js"),
@@ -41,7 +39,6 @@ const QUELLEN = [
   path.join(RACINE, "src", "modules", "anschlaege", "hooks.js"),
 ];
 const WORTLAUT = readFileSync(path.join(RACINE, "docs", "ANFORDERUNGEN-WORTLAUT.md"), "utf8");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
@@ -64,15 +61,6 @@ function woche(equipe) {
 }
 
 /** Les literaux servis par `tt("…")` d'un ecran, sans les expressions. */
-function ttLiterale(datei) {
-  const src = readFileSync(datei, "utf8");
-  const out = new Set();
-  for (const m of src.matchAll(/tt\(\s*"((?:[^"\\]|\\.)*)"\s*\)/g)) {
-    const s = m[1].replace(/\\"/g, '"').replace(/\\n/g, "\n").replace(/\\\\/g, "\\");
-    if (s.trim()) out.add(s);
-  }
-  return [...out];
-}
 
 // ------------------------------------------------------------
 //  A8 · LES SIX LANGUES — la part que la machine sait jouer

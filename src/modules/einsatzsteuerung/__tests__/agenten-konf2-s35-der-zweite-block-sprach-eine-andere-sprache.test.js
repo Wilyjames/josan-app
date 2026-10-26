@@ -53,12 +53,9 @@ import process from "node:process";
 import { darfEingeplantWerden, sperrText, SPERRE } from "../logic.js";
 import { buildAbsences, isAbsent } from "../../../lib/woche.js";
 import { dateLabel } from "../../../lib/dates.js";
-import { ttFor } from "../../../i18n.js";
 
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 const APP = path.join(process.cwd(), "src", "legacy", "App.jsx");
-const I18N = path.join(process.cwd(), "src", "i18n.auto.js");
 const src = () => fs.readFileSync(APP, "utf8");
 
 // ------------------------------------------------------------

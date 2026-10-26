@@ -26,13 +26,11 @@ import { fileindexAbgleich, verwaisteDateien, FILEINDEX_KEY } from "../../../lib
 import { SCHREIB_BEREICHE, darfSchreiben, istProfil, unentziehbar, schreibRechteFehler } from "../../../lib/roles.js";
 import { baustellenLoeschplan, baustelleSidecarsLoeschen } from "../../../lib/baustelleCascade.js";
 import { emptyBlock } from "../../../lib/woche.js";
-import { baustelleAusKey, postfachBaustellen, DATEI_STATUS_META } from "../logic.js";
-import { MANGEL_WORT, ZUSTAND_WORT, qualitaet } from "../qualitaet.js";
+import { baustelleAusKey, postfachBaustellen } from "../logic.js";
 import { dateienRepository, BAUSTELLENFOTOS_KEY, DATEIEN_STATUS_KEY } from "../repository.js";
 
 const TAG = "15.02-21.02.27";
 const MONDAY = new Date(2027, 1, 15).toISOString();
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 const POSTFACH_SRC = readFileSync(new URL("../components/BaustellenPostfach.jsx", import.meta.url), "utf8");
 
 function mkWeek3() {

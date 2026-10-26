@@ -48,7 +48,6 @@ import {
 import { unterschriftFeld, zeilenFeld } from "../../lib/dokument/original/unterschriftFelder.js";
 import { fassungUeberholt } from "../../lib/dokument/fassungStand.js";
 import { einsaetzeDesDokuments, dokumenteZurUnterschrift, ZU_ART } from "../../lib/sakra-mappe.js";
-import { ttFor } from "../../i18n.js";
 import MaDokument from "../MaDokument.jsx";
 
 const lies = (p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8");

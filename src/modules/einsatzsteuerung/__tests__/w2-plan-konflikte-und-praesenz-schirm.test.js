@@ -26,10 +26,10 @@
 //
 //  Fixtures INVENTÉES ; aucune donnée de personne réelle.
 // ============================================================
-import { describe, it, expect, beforeAll, afterEach } from "vitest";
+import { describe, it, expect, afterEach } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { setActiveLang, uebersetzungenEinmischen } from "../../../i18n.js";
+import { setActiveLang } from "../../../i18n.js";
 import { css } from "../../../styles.js";
 import PlanKonflikte from "../components/PlanKonflikte.jsx";
 import PlanPraesenz from "../components/PlanPraesenz.jsx";

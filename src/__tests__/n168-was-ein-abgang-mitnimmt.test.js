@@ -32,7 +32,6 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { mitarbeiterEntfernen, verwaisteLohnsaetze } from "../lib/stammdaten.js";
-import { ttFor } from "../i18n.js";
 
 /** Un magasin de la même FORME que celui de production. */
 const magazin = () => ({

@@ -36,10 +36,9 @@ import { MEM, setDemo, sGet } from "../../../lib/storage.js";
 import { saveFile } from "../../../lib/files.js";
 import { lnRepository, LN_KEY } from "../repository.js";
 import {
-  NUR_PDF_TEXT, PDF_NICHT_LESBAR_TEXT, PDF_ACCEPT, PDF_MIME, NUR_PDF_GRUENDE,
+  NUR_PDF_TEXT, PDF_ACCEPT, PDF_MIME, NUR_PDF_GRUENDE,
   istPdfBytes, istPdfDatenUrl, nurPdfDateiPruefen, nurPdfPruefen,
 } from "../../../lib/dokument/nurPdf.js";
-import { ttFor } from "../../../i18n.js";
 
 const HIER = dirname(fileURLToPath(import.meta.url));
 const SAKRA = readFileSync(join(HIER, "..", "components", "SakraLnBereich.jsx"), "utf8");

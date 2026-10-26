@@ -39,15 +39,12 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import { UNTERKUNFT_SCHRITTE, entscheidungFehler } from "../entscheidung.js";
 import { PLAN_FREIGABE_SCHRITT, sucheOffen, planFreigaben } from "../planFreigabe.js";
 import { unterkunftEntscheidungRepository } from "../repository.js";
-import { ttFor } from "../../../i18n.js";
 
 beforeEach(() => { setDemo(true); Object.keys(MEM).forEach((k) => delete MEM[k]); });
 
 const SRC = path.resolve(process.cwd(), "src");
 const lire = (rel) => fs.readFileSync(path.join(SRC, rel), "utf8");
 const APP = lire("legacy/App.jsx");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
-const NEUE_WORTE = ["Unterkunft suchen lassen", "Unterkunft-Suche beauftragt ✓", "Unterkunft wird bereits gesucht"];
 
 /** La cellule 🏠 du Kasten, de son commentaire à la puce n°149 (les bornes de
  *  t7, sans le numéro d'entrée : ce banc ne revendique pas cette entrée). */

@@ -22,7 +22,6 @@ import { css } from "../styles.js";
 
 const SRC = path.resolve(process.cwd(), "src");
 const APP = fs.readFileSync(path.join(SRC, "legacy", "App.jsx"), "utf8");
-const AUTH = fs.readFileSync(path.join(SRC, "AuthGate.jsx"), "utf8");
 
 // Le bloc écrit par cette ronde — délimité par ses deux bornes.
 const BLOCK = (() => {

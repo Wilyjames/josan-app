@@ -47,8 +47,6 @@ import path from "node:path";
 import { wochenIndex } from "../modules/schale/wochenziel.js";
 
 const APP = fs.readFileSync(path.resolve("src/legacy/App.jsx"), "utf8");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
-const WEG = "Diese Woche ist nicht mehr geladen — die Eingabe wurde nicht gespeichert. Woche neu öffnen und erneut eintragen.";
 
 /** Le corps d une fonction, borne par la PROCHAINE declaration de meme
  *  indentation — jamais une fenetre de taille fixe. */

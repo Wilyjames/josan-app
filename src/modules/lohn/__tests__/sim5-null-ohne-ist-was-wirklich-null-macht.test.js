@@ -157,8 +157,7 @@ describe("SIM5 · NULL-OHNE-IST : le montant dit désormais sur quoi il a compt�
     try { return readFileSync(new URL("../components/IstzeitFehltHinweis.jsx", import.meta.url), "utf8"); }
     catch { return ""; }
   })();
-  const PHRASE = "Istzeit fehlt — der Lohn rechnet auf dem Plan, nicht auf erfassten Zeiten.";
-
+  
   it("⑧ une journée payée SANS relevé porte `aufIst: false` — l'écran peut enfin le savoir", () => {
     const n = nw([schicht()]);
     const z = n.zeilen.find((x) => x.art === "einsatz");

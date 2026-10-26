@@ -32,7 +32,6 @@ import { readFileSync } from "node:fs";
 import { vorMonatOeffnenBackup } from "../../../lib/backup.js";
 
 const VUE = readFileSync(new URL("../components/DiagnoseView.jsx", import.meta.url), "utf8");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 describe("S13 — la porte de lecture du point de retour existe", () => {
   it("elle est exportée par lib/backup.js, à côté de ses deux sœurs", () => {

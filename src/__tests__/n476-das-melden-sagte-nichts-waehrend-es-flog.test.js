@@ -32,7 +32,6 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { tt, setActiveLang } from "../i18n.js";
 
 const RACINE = join(import.meta.dirname, "..", "..");
 const APP = readFileSync(join(RACINE, "src/legacy/App.jsx"), "utf8");

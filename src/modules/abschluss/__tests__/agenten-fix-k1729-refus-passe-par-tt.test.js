@@ -10,15 +10,10 @@
 //  point d'affichage (`legacy/App.jsx` l. 1343).
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
 import { MEM, setDemo } from "../../../lib/storage.js";
-import { abschlussRepository } from "../repository.js";
 import { abschlussFehlerText } from "../logic.js";
 import { setActiveLang } from "../../../i18n.js";
 
-const ToastDiv = ({ t }) => createElement("div", { className: "toast " + t.type }, t.msg);
-const rendu = (msg, type = "err") => renderToStaticMarkup(createElement(ToastDiv, { t: { msg, type } }));
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];

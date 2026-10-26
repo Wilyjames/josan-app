@@ -40,7 +40,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { emptyBlock, weekEinsaetze, geplanteSchicht, setBestaetigungsTor } from "../woche.js";
-import { planNachricht, planErinnerung, planEmpfaenger, planNachrichtenAlle } from "../planNachricht.js";
+import { planNachricht, planErinnerung, planEmpfaenger } from "../planNachricht.js";
 
 const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
 const BOARD = readFileSync(

@@ -23,11 +23,10 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { MEM, setDemo, sSet } from "../../../lib/storage.js";
 import { bueroRepository, BUERO_ABSCHLUSS_KEY } from "../buero.js";
-import { setActiveLang, ttFor } from "../../../i18n.js";
+import { setActiveLang } from "../../../i18n.js";
 
 const SRC = readFileSync(fileURLToPath(new URL("../buero.js", import.meta.url)), "utf8");
 const MONAT = "2026-08";
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];

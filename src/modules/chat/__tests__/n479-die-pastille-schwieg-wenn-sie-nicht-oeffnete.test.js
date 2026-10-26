@@ -23,7 +23,6 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { tt, setActiveLang } from "../../../i18n.js";
 
 const SRC = readFileSync(new URL("../components/MaChatSchichten.jsx", import.meta.url), "utf8");
 const PHRASE = "Der Faden konnte nicht geöffnet werden — bitte erneut versuchen.";

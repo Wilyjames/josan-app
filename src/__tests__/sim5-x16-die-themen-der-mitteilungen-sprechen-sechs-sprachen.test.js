@@ -66,7 +66,6 @@ import { INVITE_AN_MITARBEITER, INVITE_AN_DISPOSITION, GESENDET_AN_STELLE, theme
 const ICI = dirname(fileURLToPath(import.meta.url));
 const APP = readFileSync(join(ICI, "..", "legacy", "App.jsx"), "utf8");
 
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 /**
  * LES IDENTITÉS NOMMÉES, ET POURQUOI ELLES NE SONT PAS DES TROUS.

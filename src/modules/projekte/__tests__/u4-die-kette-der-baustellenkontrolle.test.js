@@ -39,7 +39,7 @@ import {
   Z_ENTWURF, Z_ZU_ERGAENZEN, Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN, ZU_ERGAENZEN_TEXT,
 } from "../../../lib/dokument/objekt.js";
 import {
-  kontrolleVorbereiten, kontrolleGabarit, schonVorbereitet,
+  kontrolleVorbereiten, schonVorbereitet,
   KONTROLLE_ABSCHNITT_TITEL, KONTROLLE_VORLAGE_ID, UMFANG_BESUCH,
 } from "../../../lib/kontrolle.js";
 import { css } from "../../../styles.js";
@@ -453,7 +453,6 @@ describe("U4 chaîne ④ · la preuve déposée fige la version, et un nouveau c
 const SRC = path.resolve(process.cwd(), "src");
 const JSX = fs.readFileSync(path.join(SRC, "modules/projekte/components/KontrolleVorbereiten.jsx"), "utf8");
 const STYLES_SRC = fs.readFileSync(path.join(SRC, "styles.js"), "utf8");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 /** Le bloc SOURCE de la livraison — on lit la source et non `css` : après
  *  interpolation, `${C.prim}` est devenu un hex, et on ne saurait plus

@@ -67,9 +67,8 @@ import { maByName } from "../../../lib/lohn.js";
 import { stornoNotifikationen, baustelleStorniertNotif, textAusTeilen }
   from "../ereignisse.js";
 import { wirdGeliefert } from "../logic.js";
-import { tt, ttFor, setActiveLang } from "../../../i18n.js";
+import { setActiveLang } from "../../../i18n.js";
 
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 afterAll(() => setActiveLang("de"));
 
 const APP = readFileSync("src/legacy/App.jsx", "utf8");

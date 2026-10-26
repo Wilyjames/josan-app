@@ -21,8 +21,6 @@
 import { describe, it, expect, beforeEach, afterAll } from "vitest";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { ttFor, setActiveLang } from "../../../i18n.js";
-import { statusInfo } from "../logic.js";
-import { ANTRAG_TIMELINE_WORT } from "../timeline.js";
 import { sonstigeAntraegeRepository } from "../repository.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 import { berechneLohnMonat, abzuegeJeMitarbeiter, mitAbzuegen, datevZeilen }
@@ -42,13 +40,6 @@ afterAll(() => setActiveLang("de"));
 /** Une chaine est SERVIE dans une langue si la maison en rend quelque chose
  *  d'autre que l'allemand — un mot international (« Status ») mis a part, ce
  *  qui ne concerne aucune des phrases ci-dessous. */
-function inFuenfSprachen(de) {
-  for (const l of LANGUES) {
-    const t = ttFor(l, de);
-    expect(t, `« ${de} » n'a rien a rendre en ${l}`).toBeTruthy();
-    expect(t, `« ${de} » reste ALLEMAND en ${l}`).not.toBe(de);
-  }
-}
 
 describe("R03 · A8 — l'ecran de la dette parle les six langues", () => {
   

@@ -30,7 +30,6 @@ import { istRechtRefus } from "../../data/repositories/planung.js";
 const LOHN_KEY = "state:lohnsaetze";
 const PSA_KEY = "app:stammdaten";
 const LOHN_WRITE = new Set(["master", "chefin", "lohn"]);   // lohn.write côté serveur (Q23, Q15)
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 const SUPA = readFileSync(new URL("../../supabase.js", import.meta.url), "utf8");
 
 // ------------------------------------------------------------

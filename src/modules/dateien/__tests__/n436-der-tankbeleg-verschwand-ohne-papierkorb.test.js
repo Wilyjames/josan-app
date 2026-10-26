@@ -26,7 +26,6 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { MEM, setDemo, sGet } from "../../../lib/storage.js";
-import { ttFor } from "../../../i18n.js";
 import { kraftstoffRepository } from "../../kraftstoff/repository.js";
 import { lnManagementRepository } from "../../ln/managementRepository.js";
 import { postfachKraftstoff } from "../logic.js";

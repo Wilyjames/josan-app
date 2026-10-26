@@ -27,7 +27,7 @@
 //  déjà correctement — jamais la table recopiée.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { ttFor, LANGS } from "../i18n.js";
+import { ttFor } from "../i18n.js";
 
 const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 /** Les 13 clés du domaine Material qui parlaient d'autre chose. */
@@ -66,9 +66,4 @@ describe("n°161 · UNIT — le mot dit ce qu'il désigne", () => {
 // ------------------------------------------------------------
 //  ÉTAGE 2 — KETTE : le vrai traducteur de l'app et les vrais écrans.
 // ------------------------------------------------------------
-import { readFileSync } from "node:fs";
-const NETT = (p) => readFileSync(new URL(p, import.meta.url), "utf8")
-  .replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
-const MAT_VIEW = NETT("../modules/material/components/MaterialMaBereich.jsx");
-const I18N_SRC = NETT("../i18n.js");
 

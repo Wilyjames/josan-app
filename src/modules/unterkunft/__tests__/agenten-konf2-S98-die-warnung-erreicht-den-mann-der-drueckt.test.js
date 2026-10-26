@@ -36,15 +36,10 @@
 import { describe, it, expect, beforeEach, afterAll } from "vitest";
 import { readFileSync } from "node:fs";
 import { MEM, setDemo } from "../../../lib/storage.js";
-import { unterkunftRepository } from "../repository.js";
-import { unterkunftZuordnen } from "../../../lib/befehle.metier.js";
-import { bettKonfliktSatz, bettWarnungText } from "../logic.js";
+import { bettKonfliktSatz } from "../logic.js";
 import { setActiveLang } from "../../../i18n.js";
 
-const AKTEUR = "P-KETTE-S98-BERND";
 const VON = "2026-10-05";
-const BIS = "2026-10-09";
-const KONFLIKT = [{ wer: "P-KETTE-S98-RETRY-TROIS", von: VON, bis: BIS }];
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 const KARTE = readFileSync(
   new URL("../components/UnterkunftHaeuser.jsx", import.meta.url), "utf8");
@@ -56,10 +51,6 @@ beforeEach(async () => {
 });
 afterAll(() => setActiveLang("de"));
 
-const haus = () => unterkunftRepository.anlegen({
-  name: "P-UK-HAUS-ROSSDORF-S98K2", typ: "Pension", plaetze: 4,
-  adresse: "P-KETTE-S98-Rossdorfer Weg 3, 64380 Rossdorf",
-  baustelle: "BS-KETTE-S98" }, AKTEUR);
 
 describe("S98 · confirmation : la phrase parle la langue du lecteur, et elle dure", () => {
   

@@ -50,7 +50,6 @@ import { geschlosseneMonate, abschlussPruefung } from "../modules/abschluss/logi
 import MonatsAbschluss from "../modules/abschluss/components/MonatsAbschluss.jsx";
 import { lnManagementRepository } from "../modules/ln/managementRepository.js";
 import { LN_KEY } from "../modules/ln/repository.js";
-import { schichtBestaetigen } from "../modules/bestaetigung/befehle.js";
 
 const AVRIL = "2026-04";
 const MAI = "2026-05";

@@ -28,7 +28,7 @@ import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
 import { css } from "../../../styles.js";
-import { PHASEC_SCHIRME, PHASEC_REFUS_TEXT } from "../../../lib/phasec.js";
+import { PHASEC_SCHIRME } from "../../../lib/phasec.js";
 
 const SRC = path.resolve(process.cwd(), "src");
 const lire = (rel) => fs.readFileSync(path.join(SRC, rel), "utf8");
@@ -44,7 +44,6 @@ const LNW_TAB = lire("modules/ln/components/LnwTab.jsx");
 const LN_VIEW = lire("modules/ln/components/LnManagementView.jsx");
 const STYLES_SRC = lire("styles.js");
 
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 // ------------------------------------------------------------
 //  ① LE FIL EXISTE — six appelants franchissent vraiment la porte.

@@ -30,7 +30,6 @@ import { dubletten, vollstaendigkeit, qualitaet, DUBLETTE_SICHER, DUBLETTE_WAHRS
 import { dateienRepository, BAUSTELLENFOTOS_KEY } from "../repository.js";
 import { notificationsRepository, postfachEingangNotif, POSTFACH_EINGANG_PRAEFIX } from "../../notifications/repository.js";
 import { _resetDemo } from "../../notifications/repository.js";
-import { setActiveLang, ttFor } from "../../../i18n.js";
 
 const WORTLAUT = readFileSync(new URL("../../../../docs/ANFORDERUNGEN-WORTLAUT.md", import.meta.url), "utf8");
 const LEDGER = readFileSync(new URL("../../../../docs/TEST-ULTIME-COMPLET.md", import.meta.url), "utf8");

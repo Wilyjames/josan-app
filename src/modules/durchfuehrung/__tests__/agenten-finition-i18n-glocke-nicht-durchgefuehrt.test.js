@@ -25,13 +25,12 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import { durchfuehrungRepository } from "../repository.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { grundLabel } from "../logic.js";
-import { setActiveLang, ttFor } from "../../../i18n.js";
+import { setActiveLang } from "../../../i18n.js";
 
 const SRC = readFileSync(fileURLToPath(new URL("../repository.js", import.meta.url)), "utf8");
 const TAG = "31.08-06.09.26";
 const SCHICHT = "b0:t3:p0";
 const MA = "MA-FIN-I18N";
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 const basis = { tag: TAG, name: "Marek Kowal", maId: MA, schichtKey: SCHICHT,
   akteur: "Einsatzleitung", baustelle: "BAU-FIN", datumLabel: "Do 03.09.26",
   schichtDatum: "2026-09-03" };

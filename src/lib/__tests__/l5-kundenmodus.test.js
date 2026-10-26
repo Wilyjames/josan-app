@@ -331,8 +331,7 @@ describe("UNITÉ · kundenModusSchreiben — la règle du mode d'abord, la porte
 //  UNITÉ ④ — SIX LANGUES.
 // ============================================================
 describe("UNITÉ · six langues — aucune phrase du mode client ne reste en allemand", () => {
-  const LANGS = ["fr", "en", "tr", "pl", "ro"];
-  const quelle = fs.readFileSync(fileURLToPath(new URL("../../components/KundenModus.jsx", import.meta.url)), "utf8");
+    const quelle = fs.readFileSync(fileURLToPath(new URL("../../components/KundenModus.jsx", import.meta.url)), "utf8");
   // 07.10.2026 · clause 393 : la sortie et le verrou parlent la langue de la
   // Sakra par `ttGeraet` ; le balayage les lit aussi.
   const ausJsx = [...quelle.matchAll(/(?<![A-Za-z_])(?:tt|ttGeraet)\("((?:[^"\\]|\\.)*)"\)/g)].map((m) => m[1]);

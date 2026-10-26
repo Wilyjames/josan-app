@@ -81,10 +81,8 @@
 //           l'écran en tire, avant / après.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { readFileSync } from "node:fs";
 import { ausstandStempel, neuZurueckgehalten, haltGrundSatz } from "../../../lib/kollisionsText.js";
 
-const VERW = readFileSync(new URL("../components/VerwaltungBereich.jsx", import.meta.url), "utf8");
 
 /** Le mot du bandeau — celui du n°410-suite, inchangé depuis le 02.09. */
 // 14.10.2026, Wilfrid : « un changement doit s'appliquer en Echtzeit sans demander mon avis » — une saisie refusée par une session morte repart SEULE dès qu'une session est là (sa version lue voyage avec elle : une collision reste retenue).

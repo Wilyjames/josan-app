@@ -49,17 +49,12 @@ import { setActiveLang, ttFor } from "../../../i18n.js";
 import { css } from "../../../styles.js";
 import { ohneKommentare, resolveur } from "../../../__tests__/_kaskade.js";
 
-const LANGS5 = ["fr", "en", "tr", "pl", "ro"];
 
 /** CE QUE LE DICTIONNAIRE DÉCLARE, ET NON CE QU'IL REND. `ttFor` retombe sur
  *  l'allemand quand la clé MANQUE : mesurer « la valeur diffère » prendrait
  *  un mot de la maison gardé tel quel (« Schein », « Schicht ») pour une
  *  traduction oubliée, et surtout l'inverse — une clé absente dont la
  *  traduction aurait de toute façon été le même mot passerait pour présente. */
-const deklariert = (lang, de) => {
-  const d = AUTO[lang];
-  return d && Object.prototype.hasOwnProperty.call(d, de) ? d[de] : null;
-};
 
 const HEUTE = "2026-09-30";
 
@@ -298,22 +293,7 @@ describe("⑦ la saisie n'est pas refusée lettre par lettre (clause 249)", () =
 
 // ============================================================
 describe("⑧ les cinq langues, et leurs signes", () => {
-  const CLES = [
-    "Funktionen der Mitarbeiter", "nicht eingeordnet", "Vorschläge des Systems",
-    "Übernehmen", "Einordnung zurücknehmen", "Grund", "Suche", "Alle Funktionen",
-    "Nicht eingeordnete zuerst", "ausgeschiedene Mitarbeiter",
-    "Zum Einordnen der Mitarbeiter fehlt die Berechtigung für die Verwaltung.",
-    "Kein Schein, keine geleistete Schicht, kein Dispo-Eintrag — das Haus weiß nichts über die Funktionen dieser Person.",
-    "Die Scheine sind nicht geladen — aus dieser Quelle kommt hier kein Vorschlag.",
-    "Zuordnung der Verwaltung", "Aus der Personalakte",
-    "Schichten und Dispo werden über den geladenen Plan gezählt",
-    "Ältere Wochen liegen nicht im Speicher und zählen hier nicht mit.",
-    "Schein", "Geleistete Schichten", "Laut Dispo",
-    "gültig bis", "ohne Ablaufdatum", "zuletzt am", "nächste am",
-    "Schichten in dieser Funktion", "Schicht in dieser Funktion",
-    "geplante Schichten laut Dispo", "geplante Schicht laut Dispo",
-  ];
-
+  
   
   
   it("l'écran rendu dans chaque langue garde ses signes, ses nombres et ses codes", () => {

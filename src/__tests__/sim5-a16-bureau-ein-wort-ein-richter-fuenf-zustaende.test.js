@@ -36,7 +36,6 @@ const BOARD = lies("src/modules/bestaetigung/components/UnbestaetigtBoard.jsx");
 const TAB = lies("src/modules/verwaltung/components/BestaetigungenTab.jsx");
 const AKTE = lies("src/modules/verwaltung/bestaetigungenAkte.js");
 const APP = lies("src/legacy/App.jsx");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 /** Une semaine jouable : `weekEinsaetze` lit `blocks[].days[]`, et le
  *  `wirk.zaehlt` vient du statut de la journée. On passe donc par la vraie
@@ -182,11 +181,7 @@ describe("A16 bureau · les trois écrans LISENT ce juge", () => {
 });
 
 describe("A16 bureau · les cinq langues", () => {
-  const bloc = (l) => {
-    const d = I18N.indexOf(`  "${l}": {`);
-    return I18N.slice(d, I18N.indexOf("\n  }", d));
-  };
-    
+      
   it("⑫ AUCUN CROCHET DERRIERE LE RETOUR PRECOCE — ma faute, mesuree par le lot B", () => {
     //  CE QUE LE LOT B A TROUVE (8b659fdcc) : `UnbestaetigtBoard` rend `null`
     //  des que la semaine manque (`if (!week) return null;`), et les DEUX

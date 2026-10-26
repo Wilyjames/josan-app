@@ -45,7 +45,6 @@ import QmUebersicht from "../modules/audit/components/QmUebersicht.jsx";
 import NachfassMarke from "../modules/audit/components/NachfassMarke.jsx";
 import LeitstandAnfragen from "../modules/kraftstoff/components/LeitstandAnfragen.jsx";
 
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 const lire = (p) => fs.readFileSync(path.resolve(p), "utf8");
 const VUE = lire("src/modules/audit/components/QmUebersicht.jsx");
 const LEIT = lire("src/modules/kraftstoff/components/LeitstandAnfragen.jsx");

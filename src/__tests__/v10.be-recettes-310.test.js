@@ -101,8 +101,7 @@ describe("point 3 · master-2 : rueckwegFrisch ne se fie plus a une minute affic
 describe("point 4 · master-3 : la matrice par libelle, les traces du Verlauf attendues, la colonne Konto attendue", async () => {
   const m3 = await import("../../scripts/v10/schirm/proben/be/master-3.mjs");
   const SRC = LOT("master-3.mjs");
-  const ROLES = lies("src", "lib", "roles.js");
-    const { SCHREIB_BEREICHE, unentziehbar, schreibRollen } = await import("../../src/lib/roles.js");
+      const { unentziehbar, schreibRollen } = await import("../../src/lib/roles.js");
 
   const rolle = (name, an, gesperrt) => ({ name, an, gesperrt });
   const zeile = (i, bereich, extra = {}) => ({ i, bereich, standard: false, rollen: [

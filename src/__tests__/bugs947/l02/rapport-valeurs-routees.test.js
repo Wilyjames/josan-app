@@ -33,7 +33,6 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { ttFor } from "../../../i18n.js";
 
 const RAPPORT = fileURLToPath(new URL("../../../../docs/AUTOPILOT/BUGS-947/RAPPORT-L02.md", import.meta.url));
 const TEXTE = readFileSync(RAPPORT, "utf8");
@@ -44,11 +43,6 @@ const BLOCS = [...TEXTE.matchAll(/```json\n(\{[\s\S]*?\n\})\n```/g)].map((m) => 
 
 //  Memes listes que `i18n-alphabets.test.js`, memes raisons : les deux casses
 //  sont ECRITES, jamais calculees (la majuscule du i sans point est le I ASCII).
-const PROPRE = {
-  tr: ["ı", "İ", "ğ", "Ğ", "ş", "Ş"],
-  pl: ["ł", "Ł", "ą", "Ą", "ę", "Ę", "ś", "Ś", "ż", "Ż", "ź", "Ź", "ć", "Ć", "ń", "Ń"],
-  ro: ["ă", "Ă", "ș", "Ș", "ț", "Ț"],
-};
 
 // ------------------------------------------------------------
 //  ① L'INSTRUMENT LIT BIEN LES BLOCS.

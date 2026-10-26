@@ -94,8 +94,6 @@ import { artikelStand } from "../modules/material/logic.js";
 const SHEET = readFileSync(
   new URL("../modules/material/components/MaterialAktionSheet.jsx", import.meta.url), "utf8");
 const LEISTE = readFileSync(new URL("../components/OfflineLeiste.jsx", import.meta.url), "utf8");
-const VERW = readFileSync(
-  new URL("../modules/verwaltung/components/VerwaltungBereich.jsx", import.meta.url), "utf8");
 
 /** La ligne du bouton mesuré, telle qu'elle vit dans la source. */
 const KNOPF = (SHEET.split("\n").find((l) => l.includes('tt("Ausgabe verbindlich buchen")')

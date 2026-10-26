@@ -26,8 +26,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { ttFor } from "../../../i18n.js";
 import { notationRepository } from "../repository.js";
-import { koordinationRepository } from "../../koordination/repository.js";
-import { SCHULD_WORT, QUELLE_LABEL } from "../logic.js";
+import { QUELLE_LABEL } from "../logic.js";
 import { statusInfo, zielStatusInfo, prioInfo } from "../../koordination/logic.js";
 
 const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
@@ -40,46 +39,9 @@ beforeEach(() => {
 /** Les mots que les ECRANS de R20 portent — releves dans les composants du
  *  territoire (StellungnahmeBanner, StellungnahmeBereich, GfCockpit,
  *  TeamleiterBereich), tous passes par `tt()`. */
-const SCHIRM_WORTE = [
-  // StellungnahmeBanner.jsx (le bandeau de la planification)
-  "Offene Stellungnahme", "Verschulden festgestellt", "Schuldfrage offen",
-  // StellungnahmeBereich.jsx (l'ecran du constat)
-  "Stellungnahmen", "Bewertungsregeln", "Begründung", "Betreff", "Baustelle",
-  "Entscheidung zurücknehmen", "Keine offenen Stellungnahmen.",
-  "Betroffene Mitarbeiter — die Schuldfrage wird danach einzeln entschieden",
-  // TeamleiterBereich.jsx / GfCockpit.jsx (les ecrans de coordination)
-  "Meine Aufgaben", "Überwachung", "Ziele", "Berichte", "Kalender",
-  "Neue Aufgabe", "Aufgabe zuweisen", "Keine Aufgaben.", "Keine Berichte.",
-  "NOTEN-ÜBERSICHT", "Netto-Stunden", "Kosten gesamt", "Gewinn",
-];
 
 /** Les REFUS que les portes de R20 levent — ils remontent AU TOAST tels quels. */
-const ABSAGEN_R20 = [
-  // notation
-  "Mitarbeiter fehlt",
-  "Unbekannte Entscheidung",
-  "Stellungnahme nicht gefunden",
-  "Mitarbeiter ist in dieser Stellungnahme nicht genannt",
-  "Baustelle ist Pflicht",
-  "Betreff ist Pflicht",
-  "Startwert muss zwischen 1 und 100 liegen",
-  "Verspätung darf die Note nicht anheben",
-  "Pünktlichkeit darf die Note nicht senken",
-  "Minuten dürfen nicht negativ sein",
-  // koordination
-  "Aufgabe nicht gefunden",
-  "Ziel nicht gefunden",
-  "Titel ist Pflicht",
-  "Datum ist Pflicht",
-  "Periode wählen (Tag/Woche)",
-  "Empfänger (Rolle) wählen",
-  "Unbekannte Rolle",
-  "Unbekannte Priorität",
-  "Unbekannte Quelle",
-  "Nachricht ist leer",
-];
 
-const lueckenVon = (s) => SPRACHEN.filter((l) => ttFor(l, s) === s);
 
 describe("R20 · A8 — LES SIX LANGUES : les ECRANS", () => {
   

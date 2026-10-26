@@ -35,10 +35,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { describe, it, expect, beforeAll, afterEach } from "vitest";
+import { describe, it, expect, afterEach } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { setActiveLang, uebersetzungenEinmischen } from "../../../i18n.js";
+import { setActiveLang } from "../../../i18n.js";
 import {
   KONTAKT_ART, HINWEIS_KATEGORIE, EIGENTUM_WERT, EINWEISUNG_STATUS,
   QUELLE, KLASSIFIZIERUNG, GELTUNG, IMPORT_ZIELE,

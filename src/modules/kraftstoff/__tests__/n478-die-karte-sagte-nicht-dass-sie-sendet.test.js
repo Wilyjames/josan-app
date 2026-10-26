@@ -29,7 +29,6 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { kraftstoffRepository as K } from "../repository.js";
-import { tt, setActiveLang } from "../../../i18n.js";
 
 const SRC = readFileSync(new URL("../components/LeitstandAnfragen.jsx", import.meta.url), "utf8");
 const R = { rolle: "kraftstoff", schreibRechte: null };

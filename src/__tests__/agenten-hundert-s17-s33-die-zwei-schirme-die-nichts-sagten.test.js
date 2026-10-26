@@ -42,7 +42,6 @@ const VERFOLGUNG = lis("modules/material/components/MaterialVerfolgung.jsx");
 const LOGIK_MAT = lis("modules/material/logic.js");
 const REPO_FG = lis("modules/fahrgemeinschaft/repository.js");
 const NC = lis("modules/notifications/components/NotificationCenter.jsx");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 describe("S33 — l'écran DIT ce que le départ a laissé derrière lui", () => {
   it("le magasin pose la marque et son motif — le nom du conducteur, lui, reste", () => {

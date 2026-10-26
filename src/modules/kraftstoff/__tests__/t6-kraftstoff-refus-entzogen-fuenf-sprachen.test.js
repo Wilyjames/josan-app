@@ -17,7 +17,6 @@
 import { describe, it, expect } from "vitest";
 
 const SATZ = "Kein Schreibrecht „Kraftstoff“ — die Freigabe wurde entzogen";
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 
 describe("le refus « Freigabe entzogen » du Kraftstoff parle les cinq langues", () => {
   it("la phrase du code est bien celle qu'on traduit (source : repository.js)", async () => {

@@ -116,8 +116,7 @@ describe("R07 · A7 — la panne", () => {
 });
 
 describe("R07 · A8 — les six langues", () => {
-  const SPRACHEN = LANGS.map(([c]) => c);
-
+  
   
   it("② les motifs que la Verwaltung PRODUIT sont des libelles constants — jamais une phrase construite a la volee", () => {
     // C'est la condition pour qu'une traduction soit seulement POSSIBLE.

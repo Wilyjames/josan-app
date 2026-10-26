@@ -18,14 +18,13 @@
 //     kontrollen.test.js:364 fenêtre 77-83 de torwache.js) ;
 //   · dans les quatre autres langues, le refus se lit entier, valeurs posées.
 // ============================================================
-import { describe, it, expect, beforeAll, afterEach } from "vitest";
-import { setActiveLang, uebersetzungenEinmischen } from "../../i18n.js";
+import { describe, it, expect, afterEach } from "vitest";
+import { setActiveLang } from "../../i18n.js";
 import { torWache } from "../torwache.js";
 import { setVerlaufAkteur } from "../verlauf.js";
 
 afterEach(() => { setActiveLang("de"); setVerlaufAkteur(null); });
 
-const GABARIT = "Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben";
 /** Le refus mesuré : la Lohnbuchhaltung pousse la porte du Fuhrpark
  *  (FUHRPARK_SCHREIBT = master/chefin/fuhrpark — « lohn » n'y est pas). */
 const refus = () => {

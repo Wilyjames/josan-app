@@ -18,10 +18,9 @@ import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { schrittFehler, ADRESS_BEISPIEL } from "../logic.js";
-import { setActiveLang, ttFor } from "../../../i18n.js";
+import { setActiveLang } from "../../../i18n.js";
 
 const SRC = readFileSync(fileURLToPath(new URL("../logic.js", import.meta.url)), "utf8");
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 const NUR_STADT = "Mannheim, Deutschland";
 const GENAU = "Bahnhofstr. 5, 67346 Speyer";
 

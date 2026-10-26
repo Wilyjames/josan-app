@@ -32,7 +32,7 @@ import path from "node:path";
 import process from "node:process";
 import {
   zellenEntscheidung, personDerZelle, namensListe, leereZelle,
-  sperrText, SPERRE, UNBEKANNT_TEXT,
+  SPERRE,
 } from "../logic.js";
 
 // 02.09.2026, agents — le Verlauf du plan s'ecrit dans une fermeture de

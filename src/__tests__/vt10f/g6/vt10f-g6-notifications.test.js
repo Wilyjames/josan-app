@@ -22,7 +22,6 @@
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { notificationsRepository } from "../../../modules/notifications/repository.js";
-import { ttFor } from "../../../i18n.js";
 import { weltBauen, DATENSATZ } from "../welt/welt.js";
 
 const maParCode = (code) => (DATENSATZ.mitarbeiter || [])

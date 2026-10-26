@@ -30,7 +30,6 @@ import { describe, it, expect } from "vitest";
 import { treffpunktAdresse, treffpunktFuerBaustelle, TREFFPUNKT_GRUND }
   from "../treffpunkt.js";
 import { plzVon } from "../../../lib/geo.js";
-import { ttFor } from "../../../i18n.js";
 
 // Une cellule de plan telle que la maison l'ecrit (woche.js leererTag).
 const zelle = (baustelle, tp, d = "2026-11-04") => ({ baustelle, tp, d });

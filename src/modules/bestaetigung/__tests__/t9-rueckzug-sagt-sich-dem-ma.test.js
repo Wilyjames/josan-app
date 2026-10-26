@@ -36,7 +36,7 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { setActiveLang, ttFor, uebersetzungenEinmischen } from "../../../i18n.js";
+import { setActiveLang } from "../../../i18n.js";
 import { statusFuer } from "../logic.js";
 import { abwesenheitPendelnGrund } from "../absenz.js";
 import SchichtBestaetigung from "../components/SchichtBestaetigung.jsx";
@@ -45,7 +45,6 @@ afterEach(() => setActiveLang("de"));
 
 const RAHMEN = "Deine Bestätigung wurde zurückgestellt:";
 const BITTE = "Wenn die Schicht für dich weiter gilt, bestätige sie bitte erneut.";
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 
 const MONTAG = "2026-10-26";
 const e = { id: "t9-1", name: "Testmann", block: 0, tag: 1, wirk: { zaehlt: true } };

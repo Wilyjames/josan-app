@@ -24,9 +24,7 @@ import { schreibRollen, darfSchreiben, ansichtenVon, DROLE_START } from "../../.
 import {
   rentabilitaetJeBaustelle, kostenInventar, offeneVorschlaege, giltInZeitraum,
   periodenKey, periodenTitel, inPeriode, eigeneKostenFehler, kostenmodell,
-  PERIODEN, periodeLabel, ZUORDNUNG_STATUS, zuordnungStatusInfo,
-  KOSTEN_WIRKUNG, WIRKUNG_META, BASIS_WORT, RHYTHMUS, rhythmusLabel,
-  EINHEIT, einheitLabel, KRAFTSTOFF_MODUS_WORT, kraftstoffModusInfo,
+  kraftstoffModusInfo,
 } from "../logic.js";
 
 const BAU_A = "P-Karlsruhe Gbf";

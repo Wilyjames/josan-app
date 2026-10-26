@@ -65,9 +65,8 @@ import { readFileSync } from "node:fs";
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { maByName } from "../../../lib/lohn.js";
 import { stornoNotifikationen } from "../ereignisse.js";
-import { ttFor, setActiveLang } from "../../../i18n.js";
+import { setActiveLang } from "../../../i18n.js";
 
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 afterAll(() => setActiveLang("de"));
 
 const APP = readFileSync("src/legacy/App.jsx", "utf8");

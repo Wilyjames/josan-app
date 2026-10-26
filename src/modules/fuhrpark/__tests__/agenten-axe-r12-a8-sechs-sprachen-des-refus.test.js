@@ -21,12 +21,9 @@
 // ------------------------------------------------------------
 import { describe, it, expect } from "vitest";
 import {
-  fuehrerscheinSperre, fuehrerscheinStatus, fuehrerscheinSperrText,
-  fahrzeugNutzungssperre, fahrzeugWarnung, statusInfo, ereignisTypLabel,
-  kfzKostenArtLabel, panneStatusInfo, TUEV_ABGELAUFEN_MARKE, fahrzeugAuswahlLabel,
+  fuehrerscheinSperrText,
 } from "../logic.js";
 
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 const tag = (t) => new Date(Date.now() + t * 86400000).toISOString().slice(0, 10);
 // RESSERRÉ 05.09.2026 — DÉCISION DE WILFRID n°26c-date (ENTSCHEIDUNGEN-26 §C) :
 // « la date en clair », `fuehrerscheinSperrText` dit « abgelaufen seit
@@ -35,8 +32,6 @@ const tag = (t) => new Date(Date.now() + t * 86400000).toISOString().slice(0, 10
 const tagDe = (t) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(tag(t)); return `${m[3]}.${m[2]}.${m[1]}`; };
 
 /** Une chaine allemande est-elle traduite dans les cinq langues ? */
-const fehlendeSprachen = (s) =>
-  LANGUES.filter((l) => !(auto[l] && auto[l][s] && String(auto[l][s]).trim()));
 
 // LA DETTE MESUREE LE 03.09.2026, PLAFONNEE ET NOMMEE.
 //  Huit etiquettes du Fuhrpark n'existent dans AUCUNE des cinq langues. Elles
@@ -58,23 +53,10 @@ const fehlendeSprachen = (s) =>
 //  qu'il puisse porter. Le mecanisme reste arme : qu'une etiquette du
 //  Fuhrpark perde ses traductions, ou qu'une neuve arrive sans elles, et
 //  ②bis rougit sur-le-champ.
-const SCHULD_03_09 = new Set([]);
-const pruefe = (s, was) => {
-  const fehlt = fehlendeSprachen(s);
-  if (SCHULD_03_09.has(s)) {
-    expect(fehlt.length, `« ${s} » est REPARE : sortir la de SCHULD_03_09`).toBeGreaterThan(0);
-    return;
-  }
-  expect(fehlt, `${was} « ${s} »`).toEqual([]);
-};
 
 /** 03.09 (15 h 30) — LES HUIT ETIQUETTES PAYEES, nommees pour etre gardees.
  *  Une clef posee vide, ou l'allemand recopie, ne serait pas une traduction :
  *  ②ter pese chaque valeur. */
-const BEZAHLT_15H30 = [
-  "stillgelegt", "Panne", "Unfall", "Wartung", "TÜV / HU",
-  "Kfz-Steuer", "Leasing", "Reparatur",
-];
 
 /** LES MOTS QUI NE CHANGENT PAS EN CHANGEANT DE LANGUE. « Panne » est le mot
  *  francais que l'allemand a emprunte ; « Leasing » est le mot anglais que
@@ -82,10 +64,6 @@ const BEZAHLT_15H30 = [
  *  valeur identique a l'allemand n'est donc PAS une traduction manquee, la —
  *  mais elle l'est partout ailleurs. La liste est exhaustive : elle nomme la
  *  seule exception admise, langue par langue. */
-const GLEICH_WIE_DEUTSCH = {
-  "Panne": ["fr"],
-  "Leasing": ["fr", "en", "pl", "ro"],
-};
 
 describe("R12 · A8 — les etiquettes du lieu parlent les six langues", () => {
   

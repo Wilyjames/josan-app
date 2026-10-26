@@ -36,7 +36,6 @@ import { FILEINDEX_KEY, fileindexIds } from "../../../lib/fileindex.js";
 import { sammleBackup, backupPruefen, backupWiederherstellen, BACKUP_KEYS } from "../../../lib/backup.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
 import { setActiveLang } from "../../../i18n.js";
-import { AKTION_LABEL } from "../../verlauf/aktionen.js";
 import { verwaltungRepository, VERWALTUNG_KEY, VERWALTUNG_RUECKWEG_ROLLEN } from "../repository.js";
 import RueckwegKnopf from "../components/RueckwegKnopf.jsx";
 

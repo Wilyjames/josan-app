@@ -41,7 +41,6 @@ const lire = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
  *  retomber sur le commentaire qui la CITE pour expliquer pourquoi elle a ete
  *  retiree — mesure faite : c'est arrive a ce banc meme. */
 const codeSeul = (t) => t.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 // ------------------------------------------------------------
 //  S093-3 — UN SIGNALEMENT TOMBE NE PASSAIT PLUS POUR ENVOYE.

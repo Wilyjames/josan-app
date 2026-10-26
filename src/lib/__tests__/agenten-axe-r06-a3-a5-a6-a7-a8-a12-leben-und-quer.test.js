@@ -18,12 +18,11 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { MEM, setDemo, sGet, sSet } from "../storage.js";
 import { EVENTLOG_KEY } from "../verlauf.js";
-import { ttFor, LANGS } from "../../i18n.js";
 import {
-  DISPO_ALLOW, DROLE_LABEL, SCHREIB_BEREICHE, KEIN_PROFIL, KEIN_PROFIL_TEXT,
+  DISPO_ALLOW, SCHREIB_BEREICHE, KEIN_PROFIL, KEIN_PROFIL_TEXT,
   istProfil, ansichtenVon, startAnsicht, metierAnsicht, droleListe, bilanzAbschnitte,
   schreibRollen, darfSchreiben, schreibRechteFehler, unentziehbar,
-  dispoEintragFaellig, MA_ANSICHT_SPERRWORT,
+  dispoEintragFaellig,
 } from "../roles.js";
 import { abschlussRepository } from "../../modules/abschluss/repository.js";
 

@@ -59,7 +59,6 @@ import { istRechtRefus } from "../data/repositories/planung.js";
 const APP = fs.readFileSync(path.resolve("src/legacy/App.jsx"), "utf8");
 const FORM = fs.readFileSync(
   path.resolve("src/modules/einsatzsteuerung/components/AdressenErfassen.jsx"), "utf8");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 const PHRASE = "Keine Berechtigung für diese Änderung — die Eingabe wurde nicht gespeichert. Rechte können geändert worden sein: bitte neu laden.";
 
 describe("le refus 42501 d une adresse : ou il arrive, et ce qu il dit", () => {

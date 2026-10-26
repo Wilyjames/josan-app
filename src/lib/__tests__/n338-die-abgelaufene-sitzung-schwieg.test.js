@@ -111,8 +111,7 @@ describe("n°338 — KETTE (sens 1) : l'écran appelle la règle, il ne la refai
 });
 
 describe("n°338 — KETTE (sens 2) : la phrase traverse le vrai dictionnaire", () => {
-  const LANGUES = ["fr", "en", "tr", "pl", "ro"];
-
+  
   it("⑪ l'allemand est la source : il se rend tel quel", () => {
     setActiveLang("de");
     expect(tt(MSG)).toBe(MSG);

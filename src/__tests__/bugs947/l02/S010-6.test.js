@@ -27,7 +27,7 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { tt, ttFor, setActiveLang } from "../../../i18n.js";
+import { ttFor, setActiveLang } from "../../../i18n.js";
 
 const I18N_SRC = fs.readFileSync(path.resolve(process.cwd(), "src/i18n.js"), "utf8");
 
@@ -37,13 +37,7 @@ const BASE = "Unbekannte Rolle";
 
 
 describe("② ⭐ `ttFor` plie désormais comme `tt` — la MÊME chaîne, les deux portes", () => {
-  const COMPOSEES = [
-    `${BASE}: controlling`,
-    `${BASE} · controlling`,
-    `${BASE} — controlling`,
-    `${BASE} (3)`,
-  ];
-
+  
   
   it("la valeur qui suit le séparateur est gardée quand elle n'est pas au dictionnaire", () => {
     const s = `${BASE}: ein-wort-das-niemand-uebersetzt`;

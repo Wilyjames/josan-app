@@ -27,7 +27,6 @@ const SPEICHER = lies("../lib/storage.js");
 const SUPA = lies("../supabase.js");
 const SW = lies("../../public/sw.js");
 const MAIN = lies("../main.jsx");
-const LEISTE = lies("../components/OfflineLeiste.jsx");
 
 const ERR_ABGELAUFEN = { code: "42501", message: "permission denied for table app_state", status: 401 };
 

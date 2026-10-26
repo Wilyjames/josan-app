@@ -60,17 +60,12 @@ import path from "node:path";
 import process from "node:process";
 import { describe, expect, it } from "vitest";
 import {
-  TODO_PRIO, TODO_QUELLE, TODO_STATUS, ZIEL_STATUS,
-  abteilungsKacheln, prioInfo, quelleInfo, statusInfo, zielStatusInfo,
+  abteilungsKacheln,
 } from "../logic.js";
 // 29.09.2026 · D4 — le Morgen-Digest est devenu une VUE de la file unique :
 // ses lignes viennent des regles de `lib/entscheidungen.js`, et les quatre
 // que la file ne porte pas vivent dans une table nommee.
-import { DIGEST_AUSSERHALB } from "../sichten.js";
-import { ENTSCHEIDUNG_REGELN } from "../../../lib/entscheidungen.js";
-import { ttFor } from "../../../i18n.js";
 
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 // « Traduit » ne veut pas dire « different ». Mesure du 22.08 : la priorite
 // `Info` s'ecrit « Info » en fr, en, pl et ro — le dictionnaire PORTE la cle,
@@ -78,9 +73,6 @@ const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 // la ou il n'y en a pas. Le critere est donc la PRESENCE de la cle (comme
 // dans `i18n.coverage`), ou, a defaut, une traduction reellement differente
 // — ce second cas rattrape les chaines rangees dans `i18n.js` a la main.
-const couvert = (cle, l) =>
-  Object.prototype.hasOwnProperty.call(auto[l] || {}, cle) || ttFor(l, cle) !== cle;
-const traduit = (cle) => LANGUES.filter((l) => couvert(cle, l));
 
 // Les huit tuiles, remplies : chaque metrique doit exister pour etre lue.
 const TOUTES_TUILES = abteilungsKacheln({
@@ -105,12 +97,6 @@ const GF_SOURCE = fs.readFileSync(GF, "utf8");
  *  les quatre lignes que la file ne porte pas. On lit les VALEURS des deux
  *  tables — c'est plus large qu'avant (dix-neuf phrases au lieu de huit) et
  *  plus sur : une valeur ne peut pas etre un commentaire. */
-function digestEtiketten() {
-  return [
-    ...ENTSCHEIDUNG_REGELN.map((r) => r.text),
-    ...DIGEST_AUSSERHALB.map((z) => z.text),
-  ];
-}
 
 
 describe("n°336 · KETTE — koordination → i18n, et retour", () => {

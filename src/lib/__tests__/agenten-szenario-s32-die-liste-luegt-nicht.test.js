@@ -39,7 +39,6 @@ import { bisElementende } from "../../__tests__/_fenster.js"; // TRAIN 3 : la bo
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { ttFor } from "../../i18n.js";
 import {
   kontenStatus, kontenGelesen, kontenFehlerText, adminAntwortFehler,
 } from "../kontenFehler.js";

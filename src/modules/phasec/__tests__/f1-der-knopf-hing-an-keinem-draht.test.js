@@ -35,7 +35,6 @@ import { join } from "node:path";
 import { emptyBlock } from "../../../lib/woche.js";
 import { DOKUMENTE_QK } from "../../../lib/dokument/ablage.js";
 import { PHASEC_SCHIRME } from "../../../lib/phasec.js";
-import { ttFor } from "../../../i18n.js";
 
 // Ce que les lectures de l'écran rendent, par clé de requête ; et les props
 // que l'hôte passe à la Checkliste, pour jouer son geste comme un clic.

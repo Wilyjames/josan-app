@@ -22,7 +22,7 @@ import { describe, it, expect } from "vitest";
 // La regle vit dans son module, SANS aucun import hors du traducteur : ce banc
 // la joue sans monter Supabase ni un DOM (la doctrine de `profil-laden.js`).
 import { anmeldeFehlerText } from "../lib/sessionMeldungen.js";
-import { ttFor, setActiveLang, LANGS } from "../i18n.js";
+import { setActiveLang, LANGS } from "../i18n.js";
 
 const LANGUES = LANGS.map(([k]) => k);
 

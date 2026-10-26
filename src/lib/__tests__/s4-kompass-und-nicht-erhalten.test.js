@@ -26,7 +26,6 @@
 //  « Muster-Bau GmbH », « A-MUSTER-42 ». Aucune donnée réelle.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
-import { readFileSync } from "node:fs";
 import { MEM, setDemo, sGet } from "../storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../verlauf.js";
 import { notificationsRepository, _resetDemo } from "../../modules/notifications/repository.js";

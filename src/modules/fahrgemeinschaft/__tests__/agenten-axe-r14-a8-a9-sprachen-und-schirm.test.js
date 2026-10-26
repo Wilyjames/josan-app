@@ -27,7 +27,6 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MEM, setDemo, setGlobalDemo } from "../../../lib/storage.js";
-import { LANGS, ttFor } from "../../../i18n.js";
 import FgStatistik from "../components/FgStatistik.jsx";
 import { fahrgemeinschaftenRepository } from "../repository.js";
 import { ersparnisRechnen, fgStatistik } from "../logic.js";
@@ -41,32 +40,16 @@ beforeEach(() => {
 });
 
 /** Les libelles que l'ecran du lieu affiche vraiment (FgStatistik.jsx). */
-const SCHIRM_WORTE = [
-  "Vorgeschlagen · Bestätigt", "Fahrzeuge vermieden", "Ersparnis geschätzt",
-  "AUSWERTUNG", "Auslastung der Plätze", "abgelehnt", "beendet",
-  "Ablehnungen nach Grund",
-];
 
 /** 03.09 (15 h 30) : la dette a ete posee par la session, le banc mesure la
  *  regle d aujourd hui. A 15 h, « Problem » n'avait AUCUNE entree polonaise ;
  *  l'entree a ete posee dans `src/i18n.auto.js`. Le trou est comble : la
  *  liste est vide, et le libelle rejoint `SCHIRM_WORTE_BEZAHLT`, ou il est
  *  desormais assere TRADUIT dans les cinq langues. */
-const OHNE_POLNISCH = [];
 
 /** Le libelle d'ecran paye a 15 h 30 — nomme, pour que l'acquis se garde. */
-const SCHIRM_WORTE_BEZAHLT = ["Problem"];
 
 /** Les REFUS que le module leve — ils remontent tels quels au toast. */
-const ABSAGEN = [
-  "Kein freier Platz — Auto ist voll.",
-  "Sitzt schon in diesem Auto.",
-  "Sitzt nicht in diesem Auto.",
-  "Grund der Ablehnung ist Pflicht.",
-  "Fahrt nicht gefunden.",
-  "Fahrgemeinschaft nicht gefunden.",
-  "Mindestens ein Mitfahrer",
-];
 
 
 describe("R14 · A9 — ce qu'un ecran du lieu rend VRAIMENT en memoire", () => {

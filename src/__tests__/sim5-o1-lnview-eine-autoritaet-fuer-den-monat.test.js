@@ -35,20 +35,6 @@ const LN_MONAT = 'const lnMonatStop=(r)=>{const motiv=zentralesMonatsUrteil(lnMo
 /** Les deux gardes, construites a partir du TEXTE REEL de la ligne, avec des
  *  doublures. C est la seule facon de jouer le comportement sans importer
  *  App.jsx — et c est la ligne du fichier, pas une copie ecrite ici. */
-function gardesDeLaLigne({ nurLesen, motifDuMois }) {
-  const dits = [];
-  const toast = (m, n) => { dits.push([String(m), n]); };
-  const tt = (s) => s;
-  const lesegrund = () => "nur lesen";
-  const zentralesMonatsUrteil = () => motifDuMois;
-  const lnMonatVonTag = (d) => d;
-  const lnMonatZu = null;
-  const fabrique = new Function(
-    "nurLesen", "toast", "tt", "lesegrund", "zentralesMonatsUrteil", "lnMonatVonTag", "lnMonatZu",
-    LIGNE + "\nreturn { nurLesenStop, lnMonatStop };");
-  const g = fabrique(nurLesen, toast, tt, lesegrund, zentralesMonatsUrteil, lnMonatVonTag, lnMonatZu);
-  return { ...g, dits };
-}
 
 describe("LNView : une seule autorite pour le mois clos", () => {
   it("① PREUVE DE LECTURE — les deux gardes sont sur cette ligne", () => {

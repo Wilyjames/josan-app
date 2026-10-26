@@ -43,7 +43,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
-import { ttFor, LANGS } from "../../../i18n.js";
+import { ttFor } from "../../../i18n.js";
 import { schnappschuss, abweichungZumSchnappschuss } from "../logic.js";
 import { euro } from "../../../lib/format.js";
 

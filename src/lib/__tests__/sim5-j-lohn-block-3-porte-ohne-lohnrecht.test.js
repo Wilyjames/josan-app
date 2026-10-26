@@ -29,7 +29,6 @@ const SRC = readFileSync(new URL("../lohnsaetze.js", import.meta.url), "utf8");
 const STAMM = "app:stammdaten";
 const LOHN_KEY = "state:lohnsaetze";
 const LOHN_WRITE = new Set(["master", "chefin", "lohn"]);   // lohn.write côté serveur (Q23, Q15)
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 function welt() {
   const tisch = new Map();

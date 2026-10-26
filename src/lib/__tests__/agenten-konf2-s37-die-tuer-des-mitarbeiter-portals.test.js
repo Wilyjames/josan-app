@@ -74,7 +74,6 @@ import { readFileSync } from "node:fs";
 import { droleListe, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, KEIN_PROFIL } from "../roles.js";
 import { maStartZiel } from "../profil-laden.js";
 import { ABWESENHEIT_TYPEN } from "../../modules/abwesenheit/logic.js";
-import { ttFor } from "../../i18n.js";
 
 const lire = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
 const sansKommentar = (s) => s.replace(/\{\/\*[\s\S]*?\*\/\}/g, "").replace(/^\s*\/\/.*$/gm, "");

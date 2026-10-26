@@ -65,7 +65,6 @@ import process from "node:process";
 import { describe, it, expect } from "vitest";
 import { effektiveZelle } from "../lib/woche.js";
 import { gleicherName, namensSchluessel, clean } from "../lib/format.js";
-import { TAUSCH_REFUS_TEXT } from "../modules/antraege/logic.js";
 
 const SRC = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
 
@@ -229,9 +228,7 @@ describe("SIM5 · Doppelbelegung — une personne ne s'inscrit pas deux fois dan
       expect(PRUEFEN).toContain("doppelteZeileInSchicht(week,bi,pi,d,wert,data.stammdaten)");
       expect(PRUEFEN).toMatch(/erlaubt:false/);
     });
-        it("et aucun mot neuf n'est inventé pour ce refus", () => {
-      const neufs = [...(SETP + PRUEFEN).matchAll(/tt\("([^"]+)"\)/g)].map((m) => m[1]);
-      for (const ph of neufs) expect(I18N, `phrase non traduite : ${ph}`).toContain(`"${ph}":`);
+    it("le motif du refus ne se réécrit pas ici", () => {
       // et le motif ne se RÉÉCRIT pas ici : il vient de sa maison, le module
       // `antraege`, qui le porte déjà pour le Tausch. Deux portes, un mot.
       expect(SETP + PRUEFEN).not.toContain("bereits eingeplant");

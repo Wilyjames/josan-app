@@ -23,17 +23,11 @@ import process from "node:process";
 import { describe, it, expect } from "vitest";
 import { bisMarke } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { css } from "../../../styles.js";
-import {
-  LNW_TYPEN, LNW_TYP_LABEL, PERIODIZITAETEN, PERIODIZITAET_LABEL,
-  AUSFALL_REGELN, AUSFALL_REGEL_LABEL, KUNDEN_REFUS,
-} from "../../../lib/kunden.js";
-import { LNW_REFUS, PLANZEITEN_TEXT } from "../../../lib/lnw.js";
 
 const SRC = path.resolve(process.cwd(), "src");
 const KST = fs.readFileSync(path.join(SRC, "modules/verwaltung/components/KundenStammdaten.jsx"), "utf8");
 const LNWV = fs.readFileSync(path.join(SRC, "modules/ln/components/LnwVorbereitung.jsx"), "utf8");
 const STYLES_SRC = fs.readFileSync(path.join(SRC, "styles.js"), "utf8");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 const SCHIRME = [["KundenStammdaten", KST, "kst"], ["LnwVorbereitung", LNWV, "lnwv"]];
 
 /** Le bloc SOURCE de la livraison dans styles.js — celui que ce banc juge.
@@ -187,8 +181,7 @@ describe("U5 écran ④ · le mode sombre est complet, pas partiel (point 10)", 
 
 // ------------------------------------------------------------
 describe("U5 écran ⑤ · les cinq langues, sur TOUT ce que les écrans montrent", () => {
-  const traduit = (de) => LANGUES.filter((l) => !(auto[l] && Object.prototype.hasOwnProperty.call(auto[l], de)));
-
+  
   
   
   

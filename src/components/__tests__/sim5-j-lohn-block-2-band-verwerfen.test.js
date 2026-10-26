@@ -36,7 +36,6 @@ vi.mock("../../lib/verlauf.js", () => ({
 
 const LEISTE = readFileSync(new URL("../OfflineLeiste.jsx", import.meta.url), "utf8");
 const KEY = "state:lohnsaetze";
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 function welt() {
   const lager = new Map();

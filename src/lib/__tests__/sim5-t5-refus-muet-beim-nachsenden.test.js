@@ -67,7 +67,6 @@ vi.mock("../../supabase.js", () => ({
 }));
 
 const KEY = "state:tankbelegzuordnung";
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 /** Le magasin, tel que `supabase.js` le sert : `fehler` est ce que le serveur
  *  répond à l'écriture de `KEY` (null = il l'accepte). */

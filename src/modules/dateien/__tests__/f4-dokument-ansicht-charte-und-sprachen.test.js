@@ -24,13 +24,12 @@ import { describe, it, expect } from "vitest";
 import { bisMarke } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { css } from "../../../styles.js";
 import {
-  DOKUMENT_ZUSTAENDE, DOKUMENT_REFUS, ZU_ERGAENZEN_TEXT,
+  DOKUMENT_ZUSTAENDE,
 } from "../../../lib/dokument/objekt.js";
 
 const SRC = path.resolve(process.cwd(), "src");
 const JSX = fs.readFileSync(path.join(SRC, "modules/dateien/components/DokumentAnsicht.jsx"), "utf8");
 const STYLES_SRC = fs.readFileSync(path.join(SRC, "styles.js"), "utf8");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 /** Le bloc SOURCE de la livraison dans styles.js — celui que ce banc juge.
  *  On lit la SOURCE et non `css` : après interpolation, `${C.prim}` est devenu
@@ -203,8 +202,7 @@ describe("F4 écran ④ · le mode sombre est complet, pas partiel (point 10)", 
 
 // ------------------------------------------------------------
 describe("F4 écran ⑤ · les cinq langues, sur TOUT ce que l'écran montre", () => {
-  const traduit = (de) => LANGUES.filter((l) => !(auto[l] && Object.prototype.hasOwnProperty.call(auto[l], de)));
-
+  
   
   
   

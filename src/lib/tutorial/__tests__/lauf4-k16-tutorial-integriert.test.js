@@ -37,7 +37,6 @@ import { INTEGRIERT_KEY, integriertAktiv, sichtKapitel, sichtRegister, modulRegi
 import { FORTSCHRITT_KEY } from "../lauf.js";
 import TutorialAnstoss from "../../../modules/tutorial-integriert/TutorialAnstoss.jsx";
 import { ansichtenVon } from "../../roles.js";
-import { ttFor, uebersetzungenEinmischen } from "../../../i18n.js";
 
 const WURZEL = process.cwd();
 const lesen = (rel) => fs.readFileSync(path.resolve(WURZEL, rel), "utf8");

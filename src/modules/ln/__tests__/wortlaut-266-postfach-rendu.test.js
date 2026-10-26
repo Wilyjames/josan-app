@@ -58,7 +58,6 @@ afterEach(() => { setActiveLang("de"); });
 const SRC = path.resolve(process.cwd(), "src");
 const STYLES_SRC = fs.readFileSync(path.join(SRC, "styles.js"), "utf8");
 const JSX = fs.readFileSync(path.join(SRC, "modules/ln/components/LnPostfach.jsx"), "utf8");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 const WOCHE = {
   tag: "27.09-03.10.26", monday: "2026-09-27",

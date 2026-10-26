@@ -33,12 +33,10 @@ import fs from "node:fs";
 import NachweisPanel from "../modules/einsatzsteuerung/components/NachweisPanel.jsx";
 import { NACHWEIS_ANKER } from "../modules/einsatzsteuerung/nachweisAnker.js";
 import { VORLAGE, MATERIAL_MODUS, nachweisNormalisieren } from "../lib/nachweis.js";
-import { ttFor } from "../i18n.js";
 import { css } from "../styles.js";
 import { resolveur, ohneKommentare, HEX_SEUL } from "./_kaskade.js";
 
 const traverse = traverseModule.default || traverseModule;
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 const DATEI = "src/modules/einsatzsteuerung/components/NachweisPanel.jsx";
 
 // Le monde de la recette des manuels : Hanau, A746331, Sh2 x2 / EG x2 /

@@ -25,46 +25,8 @@ import { fileURLToPath } from "node:url";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "..");
 const CENTRE = readFileSync(join(RACINE, "src", "modules", "notifications", "components", "NotificationCenter.jsx"), "utf8");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 // Relecture du 27.08 — les 35 titres réels alors sans entrée.
-const TITRES_RELUS = [
-  "Schichttausch — deine Zusage fehlt",
-  "Schichttausch — beide sind einverstanden",
-  "Rückfrage zu deinem Antrag",
-  "Schichttausch genehmigt — jetzt im Plan eintragen",
-  "Vorschuss genehmigt — vom Lohn abziehen",
-  "Schichttausch eingetragen — dein Plan hat sich geändert",
-  "Vorschuss vom Lohn abgezogen",
-  "Schicht als NICHT durchgeführt erfasst",
-  "Deine Fahrgemeinschaft hat ein Problem",
-  "Fahrgemeinschaft-Problem",
-  "Fahrzeug zugeordnet",
-  "Fahrzeug nicht mehr zugeordnet",
-  "Fahrzeug-Anfrage",
-  "Fahrzeug-Anfrage beantwortet",
-  "Panne gemeldet",
-  "Reparatur veranlasst",
-  "Reparatur-Rechnung zur Freigabe",
-  "Fahrzeug wieder einsatzbereit",
-  "Fahrzeug wieder verfügbar",
-  "Tankbeleg eingereicht — bitte prüfen",
-  "Kraftstoff-Anfrage abgelehnt",
-  "Tankbeleg korrigiert",
-  "Abzug vom Lohn vorgeschlagen",
-  "Lohnabzug bestätigt",
-  "Lohnabzug abgelehnt",
-  "Tankbeleg fehlt — bitte einreichen",
-  "Antwort zum Tankbeleg",
-  "Nachricht zu deinem Tankbeleg",
-  "Kraftstoff zurückzahlen",
-  "Stellungnahme erbeten",
-  "Stellungnahme abgeschlossen",
-  "Unterkunft zugewiesen",
-  "Belegung ohne Mitarbeiter-Konto",
-  "Unterkunft-Vertrag beendet",
-  "keine Kapazität hinterlegt",
-];
 
 
 describe("n°355 · KETTE — la cloche demande le dictionnaire", () => {

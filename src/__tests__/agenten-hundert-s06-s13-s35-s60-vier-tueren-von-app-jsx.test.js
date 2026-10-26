@@ -37,8 +37,6 @@ import path from "node:path";
 import process from "node:process";
 
 const APP = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
-const traduit = (mot) => LANGUES.every((l) => Object.prototype.hasOwnProperty.call(auto[l], mot));
 
 describe("S06 — le dialogue de refus NOMME le Nachweis qu'il va refuser", () => {
   const ABLEHNEN = (() => {

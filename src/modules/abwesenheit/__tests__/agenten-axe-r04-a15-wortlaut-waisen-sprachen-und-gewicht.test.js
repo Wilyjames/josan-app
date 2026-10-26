@@ -22,8 +22,7 @@ import { azkMonat, azkKette, krankBezahlt, urlaubsAnspruchStandard } from "../..
 import { ttFor, setActiveLang } from "../../../i18n.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
 import {
-  abwesenheitsListe, heuteAbwesend, krankOhneAU, auNachreichenFehler,
-  AU_MAHN_STUFEN, AU_ABSCHLUSS_GRUND, FREIGABE_WORT,
+  abwesenheitsListe, heuteAbwesend, krankOhneAU, AU_ABSCHLUSS_GRUND,
 } from "../logic.js";
 import AbwesenheitenView from "../components/AbwesenheitenView.jsx";
 

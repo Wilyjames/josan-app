@@ -30,7 +30,6 @@ import { readFileSync } from "node:fs";
 const lis = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
 const BOITE = lis("../components/DokumentPruefDialog.jsx");
 const VUE = lis("../components/DatencenterView.jsx");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 describe("S68 ① — la boîte de Prüfung existe et porte ses cinq champs", () => {
   it("elle est un composant à part entière, avec ses quatre crochets d'appelant", () => {

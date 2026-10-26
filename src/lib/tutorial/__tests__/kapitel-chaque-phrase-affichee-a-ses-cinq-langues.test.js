@@ -38,12 +38,11 @@
 //  Un témoin positif, un témoin NÉGATIF qui doit échouer à traduire, et un
 //  plancher sur le nombre de phrases vues.
 // ============================================================
-import { describe, it, expect, beforeAll } from "vitest";
+import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { tutorialTexte } from "../../../../scripts/tutorial/texte.mjs";
-import { ttFor, uebersetzungenEinmischen } from "../../../i18n.js";
+import { ttFor } from "../../../i18n.js";
 
 /** Les cinq langues que la maison tient à côté de l'allemand. */
 const LANGUES = ["fr", "en", "tr", "pl", "ro"];
@@ -77,9 +76,7 @@ const GLEICHLAUT = {
   // « Administrator » s'écrit de la même façon en polonais.
   pl: new Set(["Administrator", "Profil"]),
 };
-const gleichlautErlaubt = (lg, t) => (GLEICHLAUT[lg] || new Set()).has(t);
 
-let TEXTE = null;
 
 describe("Tutorial · le banc peut crier, et il le prouve avant de juger", () => {
   

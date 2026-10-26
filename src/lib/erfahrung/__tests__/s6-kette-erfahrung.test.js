@@ -26,7 +26,6 @@ import { MEM, setDemo, sGet } from "../../storage.js";
 import { setVerlaufAkteur, logEreignis } from "../../verlauf.js";
 import { _resetDemo, notificationsRepository } from "../../../modules/notifications/repository.js";
 import { lnManagementRepository } from "../../../modules/ln/managementRepository.js";
-import { AKTION_LABEL } from "../../../modules/verlauf/aktionen.js";
 import { STATE_KEYS, erwarteteForm } from "../../backup.js";
 import { SCHREIB_BEREICHE, setSchreibRechteAktuell } from "../../roles.js";
 import { lehrenRepository as L, LEHREN_KEY } from "../repository.js";

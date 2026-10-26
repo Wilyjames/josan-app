@@ -33,9 +33,8 @@ import { MEM, setDemo, sSet } from "../../../lib/storage.js";
 import { durchfuehrungRepository } from "../repository.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { aktionenFuer, zaehleUngelesen } from "../../notifications/logic.js";
-import { textAusTeilen } from "../../notifications/ereignisse.js";
 import { FAHRG_KEY, FAHRGN_KEY } from "../../fahrgemeinschaft/repository.js";
-import { setActiveLang, ttFor } from "../../../i18n.js";
+import { setActiveLang } from "../../../i18n.js";
 
 const TAG = "14.09-20.09.26";
 const SCHICHT_ION = "b0:t1:p0";

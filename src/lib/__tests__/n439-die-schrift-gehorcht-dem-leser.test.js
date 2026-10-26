@@ -31,7 +31,7 @@ import {
   SCHRIFT_STUFEN, SCHRIFT_STANDARD, SCHRIFTEN, schriftVon,
   naechsteStufe, stufeVerschieben, fsVariablen, normUi, schriftAnwenden,
   UI_LOKALE_FELDER, lokaleAnzeige, lokaleAnzeigeSchreiben,
-  lokaleAnzeigeLoeschen, ohneAnzeige, mitLokalerAnzeige, UI_STANDARD_FELDER,
+  lokaleAnzeigeLoeschen, ohneAnzeige, mitLokalerAnzeige,
 } from "../ui-schrift.js";
 import { FS_SKALA, css } from "../../styles.js";
 

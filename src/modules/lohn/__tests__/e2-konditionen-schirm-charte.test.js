@@ -21,12 +21,10 @@ import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
 import { css } from "../../../styles.js";
-import { KONDITION_ARTEN, KONDITION_ART_LABEL, konditionFehler } from "../konditionen.js";
 
 const SRC = path.resolve(process.cwd(), "src");
 const JSX = fs.readFileSync(path.join(SRC, "modules/lohn/components/KonditionenGueltigAb.jsx"), "utf8");
 const STYLES_SRC = fs.readFileSync(path.join(SRC, "styles.js"), "utf8");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 /** Le bloc SOURCE de la livraison. On lit la SOURCE et non `css` : après
  *  interpolation, un `${C.prim}` est devenu un hex, et on ne saurait plus

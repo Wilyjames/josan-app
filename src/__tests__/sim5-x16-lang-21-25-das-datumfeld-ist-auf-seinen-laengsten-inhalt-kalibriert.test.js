@@ -100,7 +100,6 @@ const DATE_LA_PLUS_LONGUE = (() => {
 
 /** Le rapport de l'italique, tire du SEUL point que la maison ait mesure au
  *  pixel : douze signes ont demande 14ch (note du 12.10). */
-const RAPPORT_ITALIQUE = 14 / 12;
 
 /** Les retraits du calque, LUS sur la regle — pas ecrits a la main. */
 const RETRAITS = (() => {

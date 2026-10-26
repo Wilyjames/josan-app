@@ -31,8 +31,6 @@ import path from "node:path";
 import { startadressenMutation, startadressenAnzahl } from "../modules/schale/startadressen.js";
 
 const APP = fs.readFileSync(path.resolve("src/legacy/App.jsx"), "utf8");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
-const REFUS = "Stammdaten nicht gespeichert — der Server hat die Änderung abgelehnt.";
 
 /** Le corps du gestionnaire `onSpeichern` de CETTE fenetre-la, borne par la
  *  fin du montage. Jamais une fenetre de taille fixe, et jamais un motif

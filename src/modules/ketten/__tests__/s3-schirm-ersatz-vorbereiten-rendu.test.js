@@ -267,8 +267,7 @@ describe("S3-R ⑥ le dossier ne se ferme pas par le oui", () => {
 
 // ============================================================
 describe("S3-R ⑦ les six langues, et aucun chiffre dans une phrase traduite", () => {
-  const LANGUES = ["de", "fr", "en", "tr", "pl", "ro"];
-
+  
   
   it("aucune phrase traduisible ne porte de chiffre : tt() coupe sur la chaîne entière", () => {
     const tables = [SCHRITT_WORT, WIRKUNG_WORT, UNUMKEHRBAR_WORT, STAND_WORT,

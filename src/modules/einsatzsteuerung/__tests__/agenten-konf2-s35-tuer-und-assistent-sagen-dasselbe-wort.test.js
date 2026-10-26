@@ -52,9 +52,7 @@ import {
 } from "../logic.js";
 import { kandidatenBefund } from "../../../lib/planungsAssistent.js";
 import { statusInfo } from "../../verwaltung/logic.js";
-import { ttFor } from "../../../i18n.js";
 
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 // ------------------------------------------------------------
 //  LE SOL — le même semis P-A2-* que le banc S35 du 04.09, pour que les

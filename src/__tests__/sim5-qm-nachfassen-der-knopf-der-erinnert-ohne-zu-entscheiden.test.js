@@ -64,14 +64,11 @@ const FILE = [
     createdAt: "2026-10-01T08:00:00.000Z" },
 ];
 
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 const VUE = fs.readFileSync(
   path.resolve("src/modules/audit/components/QmUebersicht.jsx"), "utf8");
 
 const REFUS = "Keine Berechtigung: eine Erinnerung schickt nur, wer das Nachfassen schreiben darf.";
 const GRENZE = "Nachfassen erinnert — es entscheidet nicht.";
-const ATTENTE = "Wird gelesen …";
-const VIDE = "Keine offene Tankanfrage gelesen — ob die Liste leer ist oder nicht antwortet, sagt diese Ansicht noch nicht.";
 
 describe("le bouton Nachfassen erinnert, et ne decide rien", () => {
   it("① L ECRAN NE LIT PAS LA FILE — la coque la lit, et c est un banc voisin qui me l a appris", () => {

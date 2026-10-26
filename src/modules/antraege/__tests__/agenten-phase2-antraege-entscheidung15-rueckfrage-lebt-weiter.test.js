@@ -38,7 +38,6 @@ import { ueberschneidungVerdikt, RUECKFRAGE_UEBERSCHNEIDUNG } from "../logic.js"
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 const ENTSCHEIDUNGEN = readFileSync(
   new URL("../../../../docs/AUTOPILOT/V10/ENTSCHEIDUNGEN-26-2026-09-05.md", import.meta.url), "utf8");
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 
 // Le terrain de S25/S36 : Barbu pose 14→18.09, on l'accorde ; il repose
 // 17→19.09.

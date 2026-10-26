@@ -16,10 +16,9 @@
 //
 //  Fixtures inventees, aucune donnee personnelle.
 // ============================================================
-import { describe, it, expect, beforeAll } from "vitest";
+import { describe, it, expect } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { uebersetzungenEinmischen } from "../../../i18n.js";
 import PlanKonflikte from "../../../modules/einsatzsteuerung/components/PlanKonflikte.jsx";
 import { planZusammenfuehren } from "../../../lib/planMerge.js";
 

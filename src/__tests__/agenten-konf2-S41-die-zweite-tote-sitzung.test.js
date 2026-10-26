@@ -71,7 +71,7 @@
 //            stock partagé qui a fait échouer la mesure de voie4.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { koerperAb, bisMarke } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
+import { koerperAb } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { MEM, setDemo } from "../lib/storage.js";
 import { materialRepository } from "../modules/material/repository.js";
@@ -79,12 +79,9 @@ import { artikelStand } from "../modules/material/logic.js";
 
 const LEISTE = readFileSync(new URL("../components/OfflineLeiste.jsx", import.meta.url), "utf8");
 const SPEICHER = readFileSync(new URL("../lib/storage.js", import.meta.url), "utf8");
-const SHEET = readFileSync(
-  new URL("../modules/material/components/MaterialAktionSheet.jsx", import.meta.url), "utf8");
 
 /** Le mot du bandeau — celui du n°410-suite, inchangé depuis le 02.09. */
 // 14.10.2026, Wilfrid : « un changement doit s'appliquer en Echtzeit sans demander mon avis » — une saisie refusée par une session morte repart SEULE dès qu'une session est là (sa version lue voyage avec elle : une collision reste retenue).
-const MOT = "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe geht nach der Anmeldung von allein raus.";
 
 /** La VRAIE session morte, telle que le serveur l'a rendue le 22.08 (n°339). */
 const ERR_ABGELAUFEN = {
@@ -93,7 +90,6 @@ const ERR_ABGELAUFEN = {
   message: "permission denied for table app_state", status: 401,
 };
 const TUNNEL = () => new TypeError("Failed to fetch");
-const ohneLeer = (s) => s.replace(/\s+/g, "");
 
 function stubWelt() {
   const lager = new Map();

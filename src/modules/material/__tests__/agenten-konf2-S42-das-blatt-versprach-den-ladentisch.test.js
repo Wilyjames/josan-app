@@ -66,8 +66,6 @@ import { artikelStand, transferQuelle } from "../logic.js";
 
 const SCHIRM = readFileSync(
   new URL("../components/MaterialVerfolgung.jsx", import.meta.url), "utf8");
-const TELEFON = readFileSync(
-  new URL("../components/MaterialMaBereich.jsx", import.meta.url), "utf8");
 const REPO = readFileSync(new URL("../repository.js", import.meta.url), "utf8");
 
 const ID = "p-s42k2-weste";
@@ -75,7 +73,6 @@ const A = "P-S41-BAHNHOF-NORD";
 const B = "P-S41-BRUECKE-SUED";
 const KOWALSKI = "Tomasz Kowalski";
 const YILMAZ = "Emre Yılmaz";
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];

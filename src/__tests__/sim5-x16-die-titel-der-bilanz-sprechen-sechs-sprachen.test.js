@@ -63,25 +63,12 @@ const ICI = dirname(fileURLToPath(import.meta.url));
 const APP = readFileSync(join(ICI, "..", "legacy", "App.jsx"), "utf8");
 
 /** Les titres de la bilanz, dans l'ordre où l'écran les pose. */
-const BILANZ = [
-  "WOCHENÜBERSICHT",
-  "STUNDEN PRO FUNKTION",
-  "MITARBEITER DER WOCHE (ABGERECHNET ALS)",
-  "ALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)",
-  "MATERIAL IM EINSATZ",
-  "OHNE LEISTUNGSNACHWEIS (LN)",
-  "OHNE RECHNUNGSFREIGABE (RE)",
-  "DOPPELSCHICHTEN (GEMELDET ALS)",
-];
 /** Les quatre KPI de la première section, relevés dans le même balayage. */
-const KPI = ["Baustellen-Tage", "Doppel (Gemeldet)"];
 /** Et les titres du mois. */
-const MONAT = ["FUNKTIONEN", "TOP BAUSTELLEN", "STATUS"];
 
 /** Les langues qui ont besoin d'un mot DIFFÉRENT de l'allemand pour ces
  *  titres-là. Le français et l'anglais les portaient déjà ; le trou mesuré
  *  était turc, polonais et roumain. */
-const DREI = ["tr", "pl", "ro"];
 const CINQ = ["fr", "en", "tr", "pl", "ro"];
 
 

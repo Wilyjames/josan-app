@@ -51,7 +51,6 @@ import {
 } from "../logic.js";
 import { istTagesDatum } from "../../../lib/dates.js";
 import { belegteTageAusFakten } from "../../verwaltung/logic.js";
-import { ttFor } from "../../../i18n.js";
 
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 

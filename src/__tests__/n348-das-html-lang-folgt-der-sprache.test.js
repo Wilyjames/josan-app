@@ -18,7 +18,7 @@
 //  «ÖNEMLİ» lui-même est un verdict d'écran (session v10).
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import { setActiveLang, LANG } from "../i18n.js";
+import { setActiveLang } from "../i18n.js";
 
 let documentAvant;
 beforeEach(() => {

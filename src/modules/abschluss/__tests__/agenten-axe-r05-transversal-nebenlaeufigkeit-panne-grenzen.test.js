@@ -26,11 +26,9 @@ import { abschlussRepository, ABSCHLUSS_KEY } from "../repository.js";
 import { abschlussVermerk, vermerkFelder, schnappschuss } from "../logic.js";
 import { bueroRepository, BUERO_ABSCHLUSS_KEY } from "../../lohn/buero.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
-import { ttFor } from "../../../i18n.js";
 
 const R = (p) => readFileSync(process.cwd() + "/src/" + p, "utf8");
 const MONAT = "2026-08";
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 const lohnRes = (brutto) => ({ rows: [], summe: { brutto, netMin: 100, mitarbeiter: 1, count: 1 } });
 
 beforeEach(() => {

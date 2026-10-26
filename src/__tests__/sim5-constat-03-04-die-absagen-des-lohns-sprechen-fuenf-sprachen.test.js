@@ -40,7 +40,6 @@ import path from "node:path";
 import * as azk from "../modules/lohn/azk.js";
 import * as sonderfall from "../modules/lohn/sonderfall.js";
 
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 const APP = fs.readFileSync(path.resolve("src/legacy/App.jsx"), "utf8");
 const NACHWEIS = fs.readFileSync(
   path.resolve("src/modules/lohn/components/NachweisTab.jsx"), "utf8");

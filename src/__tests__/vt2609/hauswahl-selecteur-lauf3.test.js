@@ -23,11 +23,8 @@
 import { describe, test, expect } from "vitest";
 import {
   waehlen, lireWahl, wahlFinden, wahlOptionenLesen, treffer, istSelektor, selektorVon,
-  monatMarken, monatSetzen, JOSAN_LOCALES,
+  monatMarken, monatSetzen,
 } from "../../../scripts/v10/schirm/proben/_hauswahl.mjs";
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { join, dirname } from "node:path";
 import { atelier, nativSelect, hauswahl, Elt } from "./hauswahl-doublure-dom.js";
 
 const BAUSTELLEN = [
@@ -599,8 +596,7 @@ describe("⑧ un conteneur se désigne aussi par ce qu'il PORTE et par le texte 
 //  cherche en ÉGALITÉ. Aucune devinette.
 // ------------------------------------------------------------
 describe("⑩ un mois se retrouve par son libellé recalculé, dans les six langues de la maison", () => {
-  const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
-
+  
   
   test("témoin POSITIF — « 2026-09 » rend l'allemand, le français, le turc, le polonais et le roumain", () => {
     const mk = monatMarken("2026-09");

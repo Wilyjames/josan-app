@@ -22,17 +22,14 @@ import process from "node:process";
 import { describe, it, expect } from "vitest";
 import { bisMarke } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { css } from "../../../styles.js";
-import { ZU_ERGAENZEN_TEXT } from "../../../lib/dokument/objekt.js";
 import {
-  PERSONAL_STATUS_LABEL, CHECKLISTE_VERSIONSKONFLIKT, CHECKLISTE_KASTEN_HINWEIS,
-  KEIN_MATERIAL_GEPLANT, okKaestenAnzahl,
+  PERSONAL_STATUS_LABEL, okKaestenAnzahl,
 } from "../../../lib/checkliste.js";
 
 const SRC = path.resolve(process.cwd(), "src");
 const JSX = fs.readFileSync(path.join(SRC, "modules/projekte/components/Checkliste.jsx"), "utf8");
 const STYLES_SRC = fs.readFileSync(path.join(SRC, "styles.js"), "utf8");
 const LOGIK = fs.readFileSync(path.join(SRC, "lib/checkliste.js"), "utf8");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 /** Le bloc SOURCE de la livraison dans styles.js — celui que ce banc juge.
  *  On lit la SOURCE et non `css` : après interpolation, `${C.prim}` est devenu
@@ -88,7 +85,6 @@ const classesDuJsx = () => {
   return out;
 };
 
-const traduit = (de) => LANGUES.filter((l) => !(auto[l] && Object.prototype.hasOwnProperty.call(auto[l], de)));
 
 // ------------------------------------------------------------
 describe("U3 écran ① · toute classe posée est DÉCLARÉE (aucune classe morte)", () => {

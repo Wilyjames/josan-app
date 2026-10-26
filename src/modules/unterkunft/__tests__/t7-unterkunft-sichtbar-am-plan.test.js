@@ -35,7 +35,6 @@ import path from "node:path";
 import process from "node:process";
 import { css } from "../../../styles.js";
 import { resolveur } from "../../../__tests__/_kaskade.js";
-import { ttFor } from "../../../i18n.js";
 
 const SRC = path.resolve(process.cwd(), "src");
 const lire = (rel) => fs.readFileSync(path.join(SRC, rel), "utf8");
@@ -43,8 +42,6 @@ const APP = lire("legacy/App.jsx");
 const STYLES = lire("styles.js");
 const R = resolveur(css);
 
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
-const NEUE_WORTE = ["Unterkunft fehlt"];
 
 /** Le corps de la cellule 🏠 du Kasten, de son commentaire à la puce n°149. */
 const ZELLE = (() => {

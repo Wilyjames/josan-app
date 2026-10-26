@@ -13,11 +13,8 @@
 //  lit cette regle, et ses phrases existent dans les cinq langues.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 import { belegSchichtAngabe } from "../belegSchicht.js";
 
-const SRC = readFileSync(fileURLToPath(new URL("../components/LeitstandBelege.jsx", import.meta.url)), "utf8");
 
 const anfrage = (datum, tagLabel) => ({ id: "P-523-" + datum, maId: "P-523-ma", betragFreigegeben: 40,
   schichtId: "sid-" + datum, schichtInfo: { baustelle: "P-523-B01", tagLabel, datum, uhrzeit: "06:00" } });

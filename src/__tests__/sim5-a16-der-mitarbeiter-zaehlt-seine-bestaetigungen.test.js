@@ -26,7 +26,6 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 
 const SRC = readFileSync("src/legacy/App.jsx", "utf8");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 /** Le corps d'une fonction nommée, de sa signature à l'accolade qui la ferme.
  *  LA SEPTIEME FORME DE LA FAUTE DES FENETRES (22.10) : partir du premier `{`

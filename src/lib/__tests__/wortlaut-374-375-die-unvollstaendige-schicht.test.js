@@ -8,7 +8,7 @@ import path from "node:path";
 import process from "node:process";
 import { emptyBlock } from "../woche.js";
 import { markeSetzen } from "../tagMarken.js";
-import { schichtLuecken, wocheLuecken, lueckeKurz, LUECKE } from "../schichtVollstaendig.js";
+import { schichtLuecken, wocheLuecken, lueckeKurz } from "../schichtVollstaendig.js";
 
 const zeile = () => ({ perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) });
 

@@ -29,7 +29,6 @@ import fs from "node:fs";
 import path from "node:path";
 
 const APP = fs.readFileSync(path.resolve("src/legacy/App.jsx"), "utf8");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 const UNTERWEGS = "Baustellen-Adressen unterwegs";
 
 function gesteDerAdressen() {

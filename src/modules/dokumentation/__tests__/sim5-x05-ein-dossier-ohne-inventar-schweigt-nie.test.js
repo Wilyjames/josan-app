@@ -33,7 +33,6 @@ import { postfachVerzeichnis } from "../logic.js";
 import { pdfBytes } from "../../../lib/export/pdf.js";
 
 const PDF = "../../../lib/export/pdf.js";
-const PHRASE = "Archiv unvollständig — Inhaltsverzeichnis fehlt";
 
 const stuecke = [{ datei: "foto-1.jpg", art: "Foto", wer: "Milan", notiz: "Vor Ort" }];
 const porte = async () => (await import("../repository.js")).dokumentationRepository;

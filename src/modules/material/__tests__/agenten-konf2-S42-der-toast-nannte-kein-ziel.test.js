@@ -58,7 +58,6 @@ const A = "P-S41-BAHNHOF-NORD";
 const B = "P-S41-BRUECKE-SUED";
 const KOWALSKI = "Tomasz Kowalski";
 const YILMAZ = "Emre Yılmaz";
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 
 /** L'ancienne formule, verbatim, telle que le mesureur l'a lue le 05.09 à
  *  22h12 sur le build de 19h22. Elle doit RESTER dans le fichier — elle est

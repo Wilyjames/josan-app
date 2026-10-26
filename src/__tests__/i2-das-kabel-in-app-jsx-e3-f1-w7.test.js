@@ -41,8 +41,6 @@ const APP = readFileSync(join(RACINE, "legacy", "App.jsx"), "utf8");
 const NU = APP.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/^[ \t]*\/\/.*$/gm, " ");
 
 /** La ligne (sans commentaire) qui porte ce fragment, ou "" s'il n'y en a pas. */
-const ligneAvec = (fragment) =>
-  NU.split("\n").find((l) => l.includes(fragment)) || "";
 
 // ------------------------------------------------------------
 //  E3 — LE LN-DOSSIER (update 11)

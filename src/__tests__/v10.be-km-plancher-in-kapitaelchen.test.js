@@ -85,19 +85,11 @@ const LOT2 = "scripts/v10/schirm/proben/be/fuhrpark-2.mjs";
 /** LA LIGNE DU REGISTRE, telle que le tour 6c l a lue a l ecran. */
 const ZEILE_DES_LAUFS = "📍 SON GİRİLEN: 10000 KM · ➡ DEVRALMA · 07.10.26";
 
-const LANGUES = ["de", "fr", "en", "tr", "pl", "ro"];
 /** `tt()` hors du navigateur : l allemand est la CLE elle-meme. */
-const wort = (lang, cle) => (lang === "de" ? cle : (AUTO[lang] || {})[cle] || cle);
 
 /** La ligne `.fz-prot-kmvor` telle que la fiche l ECRIT (l.143), puis telle
  *  que le navigateur la REND sous `.lbl` : mise en capitales dans la locale de
  *  la page — c est exactement ce que `innerText` remet a la recette. */
-const wieGerendert = (lang, km, { art = "uebernahme", datum = "07.10.26" } = {}) => {
-  const brut = `📍 ${wort(lang, "Zuletzt eingetragen")}: ${km} ${wort(lang, "km")} · `
-    + (art === "uebernahme" ? "➡ " + wort(lang, "Übernahme") : "↩ " + wort(lang, "Rückgabe"))
-    + (datum ? " · " + datum : "");
-  return brut.toLocaleUpperCase(lang);
-};
 
 describe("V10 · BE — le plancher du compteur, rendu en capitales", () => {
 

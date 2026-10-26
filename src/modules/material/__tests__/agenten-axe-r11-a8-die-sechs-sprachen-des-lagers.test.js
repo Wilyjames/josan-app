@@ -42,7 +42,6 @@ import path from "node:path";
 import process from "node:process";
 import { RUECKGABE_GRUND, ueberfaelligGrundLabel, vorschlagGrundText, inventarZahlFehler } from "../logic.js";
 
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 const RACINE = process.cwd();
 const lies = (p) => fs.readFileSync(path.join(RACINE, p), "utf8");
 const QUELLEN = lies("src/modules/material/repository.js") + "\n" + lies("src/modules/material/logic.js");
@@ -148,29 +147,8 @@ const BEZAHLT_16H = [
 /** Les SEIZE phrases payees le 03.09 a 15 h 30. Elles sont nommees, elles
  *  aussi : une phrase reparee qui redeviendrait allemande seule ferait
  *  rougir le banc au meme titre qu'une phrase neuve non traduite. */
-const BEZAHLT_15H30 = [
-  "Auf der Quell-Baustelle liegt nicht so viel",
-  "Das Material dieser Übergabe ist bereits zurück im Lager — nichts mehr zu bestätigen",
-  "Der Grund des Stornos ist Pflicht",
-  "Der Grund des Transfers ist Pflicht",
-  "Doppelter Scan erkannt — diese Buchung wurde eben schon erfasst",
-  "Empfänger ist Pflicht — wer nimmt das Material entgegen?",
-  "Foto der Rückgabe ist Pflicht",
-  "Material wurde bereits zurückgebucht — Rückgabe bitte ablehnen",
-  "Mängel beschreiben — was genau ist defekt/beschädigt?",
-  "Menge muss größer 0 sein",
-  "Mitarbeiter fehlt",
-  "Name ist Pflicht",
-  "QR-Einheit liegt außerhalb des Bestands",
-  "Rückgabemenge ist höher als die noch zugeordnete Menge",
-  "Teilannahme: erhaltene Menge zwischen 0 und der Ausgabemenge angeben",
-  "Ziel-Baustelle existiert nicht mehr in der Einsatzplanung",
-];
 
-const uebersetzt = (satz) => DICTS.includes(satz);
 /** La mesure FORTE : la clef existe-t-elle dans les CINQ langues, non vide ? */
-const fehlendeSprachen = (s) =>
-  SPRACHEN.filter((l) => !(auto[l] && auto[l][s] && String(auto[l][s]).trim()));
 
 describe("R11 · A8 — les six langues du magasin", () => {
   

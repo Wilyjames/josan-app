@@ -30,15 +30,10 @@ import { diagnose, reparaturPlan } from "../../../lib/diagnose.js";
 import { meldungenFuerDiagnose, gueltigeZieleFuerDiagnose } from "../sammler.js";
 import { notificationsRepository, KV_NOTIF_V2_KEY, _resetDemo } from "../../notifications/repository.js";
 
-const LANGS5 = ["fr", "en", "tr", "pl", "ro"];
 
 /** CE QUE LE DICTIONNAIRE DÉCLARE, et non ce qu'il rend : `ttFor` retombe sur
  *  l'allemand quand la clé manque, donc comparer les valeurs confondrait une
  *  clé absente avec un mot de la maison gardé tel quel. */
-const deklariert = (lang, de) => {
-  const d = AUTO[lang];
-  return d && Object.prototype.hasOwnProperty.call(d, de) ? d[de] : null;
-};
 
 const MITARBEITER = [{ id: "w520-ma-1", name: "P-W520 Alma Verstett" }];
 const KONTEN = [{ id: "w520-k-1", name: "P-W520 Konto" }];

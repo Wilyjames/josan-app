@@ -36,7 +36,6 @@ import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { verwaltungRepository as V, VERWALTUNG_KEY } from "../repository.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { maPlanbar, laeuftAbListe } from "../logic.js";
-import { tt, setActiveLang } from "../../../i18n.js";
 
 const SCHIRM = readFileSync(new URL("../components/VerwaltungBereich.jsx", import.meta.url), "utf8");
 const MA = "m01";

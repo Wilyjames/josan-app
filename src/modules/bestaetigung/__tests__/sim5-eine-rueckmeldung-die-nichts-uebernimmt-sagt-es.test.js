@@ -35,9 +35,6 @@ import { neueRueckmeldung } from "../rueck.js";
 const UB = fs.readFileSync(path.resolve(process.cwd(),
   "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx"), "utf8");
 
-const NICHT_MEHR_OFFEN = "Diese Rückmeldung ist nicht mehr offen — es wurde nichts übernommen";
-const NICHT_MEHR_GUELTIG = "Diese Entscheidung ist nicht mehr gültig — es wurde nichts zurückgenommen";
-const SCHON_UEBERNOMMEN = "Diese Rückmeldung wurde bereits übernommen — nichts doppelt angewendet";
 const HOOKS = fs.readFileSync(path.resolve(process.cwd(), "src/modules/bestaetigung/hooks.js"), "utf8");
 
 function korpus(src, deklaration) {
@@ -53,17 +50,6 @@ function korpus(src, deklaration) {
 }
 
 /** Le bloc `if (res) { … }` d'un gestionnaire, et ce qui le suit. */
-function nachIfRes(k) {
-  const i = k.indexOf("if (res) {");
-  if (i < 0) return { gefunden: false, danach: "" };
-  const open = k.indexOf("{", i);
-  let tiefe = 0;
-  for (let j = open; j < k.length; j++) {
-    if (k[j] === "{") tiefe++;
-    else if (k[j] === "}") { tiefe--; if (!tiefe) return { gefunden: true, danach: k.slice(j + 1, j + 420) }; }
-  }
-  return { gefunden: true, danach: "" };
-}
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];

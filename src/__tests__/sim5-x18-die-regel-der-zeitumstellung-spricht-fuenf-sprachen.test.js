@@ -56,15 +56,7 @@ const REGEL =
 /** Les cinq textes attendus, dans les cinq langues du dictionnaire.
  *  L'allemand n'y est pas : il EST la clef, et `ttFor(…,"de")` le rend
  *  tel quel par construction (clause 1). */
-const ATTENDU = {
-  fr: "Cette semaine porte le changement d'heure : les heures se comptent en temps réellement écoulé — la nuit du changement dure {stunden} heures. Cela vaut pour le repos et la paie.",
-  en: "This week carries the clock change: hours count as time actually elapsed — the night of the change lasts {stunden} hours. This applies to rest periods and pay.",
-  tr: "Bu hafta saat değişimini taşıyor: saatler gerçekten geçen süre olarak sayılır — değişim gecesi {stunden} saat sürer. Bu, dinlenme süresi ve ücret için geçerlidir.",
-  pl: "W tym tygodniu przypada zmiana czasu: godziny liczone są jako czas faktycznie upływający — noc zmiany trwa {stunden} h. Dotyczy to odpoczynku i wynagrodzenia.",
-  ro: "Această săptămână conține schimbarea orei: orele se numără ca timp efectiv scurs — noaptea schimbării durează {stunden} de ore. Acest lucru se aplică timpului de odihnă și salariului.",
-};
 
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 describe("SIM5 X18 · la règle du changement d'heure parle six langues", () => {
   it("1. l'allemand EST la clef : ttFor le rend tel quel", () => {

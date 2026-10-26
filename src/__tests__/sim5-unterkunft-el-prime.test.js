@@ -46,28 +46,13 @@ import { MEM, setDemo } from "../lib/storage.js";
 import { ukPlanAnzeige } from "../modules/unterkunft/planAnzeige.js";
 import { sucheOffen, planFreigaben } from "../modules/unterkunft/planFreigabe.js";
 import { unterkunftEntscheidungRepository } from "../modules/unterkunft/repository.js";
-import { ttFor } from "../i18n.js";
 
 beforeEach(() => { setDemo(true); Object.keys(MEM).forEach((k) => delete MEM[k]); });
 
 const SRC = path.resolve(process.cwd(), "src");
 const lire = (rel) => fs.readFileSync(path.join(SRC, rel), "utf8");
 const APP = lire("legacy/App.jsx");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
-const NEUE_WORTE = [
-  "Unterkunft nötig — die Einsatzleitung entscheidet",
-  "Unterkunft abwählen?",
-  "Dieser Mitarbeiter ist bereits untergebracht — das Dossier wird geschlossen und der Unterkunft-Manager benachrichtigt.",
-  "Abwählen und Dossier schließen",
-  // 24.10.2026, T11 · VOCABULAIRE (decision de la coordination sous mandat) :
-  // le libelle de la marque est « Unterkunft-EL-Marke gesetzt / entfernt », le
-  // MOTIF DU REGISTRE (modules/verlauf/aktionen.js l.1146-1147). Le toast du
-  // Wochenplan disait « Unterkunft-Berechtigung » : deux mots pour un seul
-  // fait, dans le journal et a l ecran. Clause re-visee 1:1.
-  "Unterkunft-EL-Marke gesetzt ✓",
-  "Unterkunft-EL-Marke entfernt",
-];
 
 /** La cellule 🏠 du Kasten, bornée comme en t7/t8. */
 const ZELLE = (() => {

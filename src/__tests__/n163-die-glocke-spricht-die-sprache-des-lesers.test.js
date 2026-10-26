@@ -26,18 +26,15 @@
 //  une liste recopiée.
 // ============================================================
 import { describe, it, expect, afterAll } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
-import { join as joinP } from "node:path";
-import { tt, ttFor, setActiveLang } from "../i18n.js";
+import { readFileSync } from "node:fs";
+import { setActiveLang } from "../i18n.js";
 import { meldungenGruppieren, naechsteAktion } from "../lib/aktionen.js";
 
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 const EREIGNISSE = readFileSync(new URL("../modules/notifications/ereignisse.js", import.meta.url), "utf8")
   .replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
 /** Les titres que le module fabrique vraiment. */
 const TITEL = [...new Set([...EREIGNISSE.matchAll(/titel:\s*(?:[^"'`\n]*?\?\s*)?"([^"]+)"(?:\s*:\s*"([^"]+)")?/g)]
   .flatMap((m) => [m[1], m[2]]).filter(Boolean))];
-const wieAmSchirm = (lang, s) => { setActiveLang(lang); const v = tt(s); setActiveLang("de"); return v; };
 afterAll(() => setActiveLang("de"));
 
 // ------------------------------------------------------------

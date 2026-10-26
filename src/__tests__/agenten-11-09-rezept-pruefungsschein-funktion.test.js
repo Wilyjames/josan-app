@@ -55,7 +55,6 @@ const REGEL = src("../modules/verwaltung/logic.js");
 const PORTE = src("../modules/einsatzsteuerung/logic.js");
 const APP = src("../legacy/App.jsx");
 const BOX = src("../components/Bestaetigen.jsx");
-const I18N = src("../i18n.js");
 const REZEPT = src("../../scripts/v10/schirm/proben/rz-vw-pruefungsschein-funktion.schirm.mjs");
 
 /** Le jour de l'horloge de test de la recette : APRÈS la fenêtre de campagne. */

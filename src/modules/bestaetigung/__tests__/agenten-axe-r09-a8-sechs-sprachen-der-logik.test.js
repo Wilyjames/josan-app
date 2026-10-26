@@ -34,34 +34,16 @@
 //  pese chaque valeur (non vide, pas l'allemand recopie).
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { RUECKWIRKEND_TEXT } from "../logic.js";
 import {
   RELANCE_WORT, QUELLE_WORT, FELD_WORT, BESTAETIGUNG_QUELLEN,
-  ablehnungGrundFehler, rueckwirkendFehler,
 } from "../versionierung.js";
 
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 
 /** Les mots qui ne se traduisent pas — meme liste d'esprit que le garde de
  *  la maison (TERMES_INTERNATIONAUX, i18n.coverage.test.js). */
-const INTERNATIONAL = new Set(["App", "WhatsApp", "Telefon"]);
 
 /** TOUT ce que la logique de ce Revier peut mettre sous les yeux d'un humain. */
-const SICHTBAR = [
-  RUECKWIRKEND_TEXT,
-  ...Object.values(RELANCE_WORT),
-  ...Object.values(QUELLE_WORT),
-  ...Object.values(FELD_WORT),
-  ablehnungGrundFehler({ status: "abgelehnt", grund: "" }),
-  rueckwirkendFehler({ istEinsatzleiter: false }),
-  rueckwirkendFehler({ istEinsatzleiter: true, grund: "" }),
-  rueckwirkendFehler({ istEinsatzleiter: true, grund: "x", quelle: "brieftaube" }),
-  // 03.09.2026 · R09/A13 — la phrase neuve de la procuration nommee.
-  "Wer trägt nach? Eine stellvertretende Bestätigung braucht den Namen der Einsatzleitung",
-  "diese Schicht gehört einer anderen Person — sie kann nicht für sie bestätigt werden",
-].filter(Boolean).filter((s) => !INTERNATIONAL.has(s));
 
-const fehlendeSprachen = (s) => SPRACHEN.filter((l) => !(auto[l] && auto[l][s]));
 
 // 03.09 (15 h 30) : la dette a ete posee par la session, le banc mesure la
 // regle d aujourd hui. Les ONZE phrases mesurees a 15 h ont recu leurs cinq
@@ -69,7 +51,6 @@ const fehlendeSprachen = (s) => SPRACHEN.filter((l) => !(auto[l] && auto[l][s]))
 // tant qu'aucune phrase neuve n'arrive. Le banc n'est pas desarme pour
 // autant — il dit maintenant « exactement ZERO manquant », ce qui est une
 // affirmation plus forte que « exactement onze ».
-const NOCH_DEUTSCH = [];
 
 describe("R09 · A8 — les phrases que la logique met a l'ecran", () => {
   

@@ -6,12 +6,12 @@
 //  Banc de logique et de rendu serveur : il ne voit aucun navigateur, et ne
 //  dit jamais « PASS » pour un écran.
 // ============================================================
-import { describe, it, expect, beforeAll, afterEach } from "vitest";
+import { describe, it, expect, afterEach } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { uebersetzungenEinmischen, setActiveLang } from "../../../i18n.js";
-import { frageStellen, frageSchluessel, FRAGEN, REFUS, PRAEZISIERUNG, SPRACHEN } from "../faktenraum.js";
-import { formulieren, SATZ, QUELLE_LABEL, marken } from "../formulierung.js";
+import { setActiveLang } from "../../../i18n.js";
+import { frageStellen, frageSchluessel } from "../faktenraum.js";
+import { formulieren, SATZ } from "../formulierung.js";
 import { gesteAusfuehren, GESTE_REFUS, ASSISTENT_AKTION } from "../geste.js";
 import { AKTION_LABEL } from "../../../modules/verlauf/aktionen.js";
 import { DROLE_LABEL } from "../../roles.js";
@@ -123,32 +123,6 @@ describe("S8 · KETTE ② et ③ — le LN-Manager et la Sakra", () => {
 
 
 /** Toutes les phrases neuves que l'assistant peut montrer. */
-function neueSaetze() {
-  const r1 = frageStellen(FRAGE_1.de, EINSATZLEITUNG, welt());
-  const r2 = frageStellen(FRAGE_2.de, LN_MANAGEMENT, welt());
-  const r3 = frageStellen(FRAGE_3.de, MALIK, welt({ mappeQuellen: MAPPE_QUELLEN }));
-  const labels = [r1, r2, r3].flatMap((r) => JSON.stringify(r.antwort).match(/"label":"[^"]+"/g) || [])
-    .map((x) => x.slice(9, -1))
-    // `zeitraum.label` (« 28.09.2026 – 30.09.2026 ») est une date, pas une phrase.
-    .filter((x) => !/^\d/.test(x));
-  const meldung = r1.antwort.gesten.find((g) => g.id === "fragen").meldung;
-  return [...new Set([
-    ...Object.values(SATZ).filter((x) => x !== "{text}"),
-    ...Object.values(QUELLE_LABEL),
-    ...Object.values(REFUS).flatMap((x) => [x.text, x.ausgang].filter(Boolean)),
-    ...Object.values(PRAEZISIERUNG),
-    ...Object.values(FRAGEN).map((q) => q.beispiel),
-    ...Object.values(GESTE_REFUS).map((x) => x.text),
-    "Ohne Personalkennung lässt sich niemand benachrichtigen.",
-    meldung.titel, meldung.text,
-    ...labels,
-    "Frage an Josan", "Fragen", "Quelle",
-    "Die Antwort entsteht aus den Daten der App, ohne externes Sprachmodell.",
-    "Die Anfrage ist gesendet und im Verlauf vermerkt.",
-    "Die Anfrage ist gesendet; die Spur im Verlauf konnte nicht geschrieben werden.",
-    AKTION_LABEL[ASSISTENT_AKTION],
-  ])];
-}
 
 
 describe("S8 · l'écran (rendu serveur, pas un navigateur) — classes existantes, ancres", () => {

@@ -31,7 +31,6 @@
 //   F7  les onze fragments possibles ont leurs cinq traductions.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
 import {
   kostenText, kostenZeilen, schichtKosten, KOSTEN_ART, KOSTEN_LABEL, LAGE,
 } from "../logic.js";

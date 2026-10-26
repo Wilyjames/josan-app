@@ -64,59 +64,19 @@ import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { eskalationen } from "../logic.js";
 // 29.09.2026 · D4 — le Morgen-Digest rend la phrase de la REGLE, plus une
 // seconde ecrite a la main : une seule cle pour un fait.
-import { ENTSCHEIDUNG_REGELN } from "../../../lib/entscheidungen.js";
-import { ttFor } from "../../../i18n.js";
-import { MOTS_LEGITIMES } from "./n337-mots-legitimes.js";
 
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
-const STEM = "Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert";
-const COURT = "Mitarbeiter nicht planbar";
 
 // SOLL derive de la LANGUE, jamais de l'implementation : chaque valeur est
 // l'orthographe correcte du mot dans sa langue, verifiable par un locuteur.
-const SOLL = {
-  [STEM]: {
-    fr: "Collaborateur non planifiable — justificatif manquant, expiré ou non contrôlé",
-    en: "Employee cannot be scheduled — certificate missing, expired or unchecked",
-    tr: "Çalışan planlanamıyor — belge eksik, süresi dolmuş veya kontrol edilmemiş",
-    pl: "Pracownik nie do zaplanowania — brak zaświadczenia, wygasło lub niesprawdzone",
-    ro: "Angajat neplanificabil — dovada lipsește, a expirat sau nu este verificată",
-  },
-  [COURT]: {
-    fr: "Collaborateurs non planifiables",
-    en: "Employees not schedulable",
-    tr: "Planlanamayan çalışanlar",
-    pl: "Pracownicy nie do zaplanowania",
-    ro: "Angajați neplanificabili",
-  },
-};
 
 // Les six formes exactes lues en production le 22.08 — elles ne doivent plus
 // exister nulle part dans le dictionnaire.
-const FORMES_MESUREES = [
-  "Collaborateur non planifiable — justificatif manquant, expire ou non controle",
-  "Calisan planlanamiyor — belge eksik, suresi dolmus veya kontrol edilmemis",
-  "Planlanamayan calisanlar",
-  "Pracownik nie do zaplanowania — brak zaswiadczenia, wygaslo lub niesprawdzone",
-  "Angajat neplanificabil — dovada lipseste, a expirat sau nu este verificata",
-  "Angajati neplanificabili",
-];
 
 const DIAC = /[À-ÖØ-öø-ÿĀ-ſȘșȚțİıĞğŞş]/;
 
 // ---- le balayage de famille, sous forme de gardien ----
-const sansSignes = (s) =>
-  s.normalize("NFD").replace(/[̀-ͯ]/g, "")
-    .replace(/[ıİ]/g, (c) => (c === "ı" ? "i" : "I"))
-    .replace(/[ğĞ]/g, (c) => (c === "ğ" ? "g" : "G"))
-    .replace(/[şŞșȘ]/g, (c) => (/[şș]/.test(c) ? "s" : "S"))
-    .replace(/[țȚ]/g, (c) => (c === "ț" ? "t" : "T"))
-    .replace(/[łŁ]/g, (c) => (c === "ł" ? "l" : "L"));
-const motsDe = (s) =>
-  String(s).split(/[^A-Za-zÀ-ÖØ-öø-ÿĀ-ſȘșȚțİıĞğŞş]+/).filter((w) => w.length >= 4);
 
 // 02.10.2026 : LA LISTE DES MOTS LEGITIMES A DEMENAGE, et c est une
 // correction, pas un rangement. Elle vit dans `./n337-mots-legitimes.js`
@@ -129,33 +89,6 @@ const motsDe = (s) =>
 /** Valeurs dont un mot existe accentue dans la MEME langue et qui n'apparait
  *  jamais nu dans une valeur correctement accentuee : signature d'une saisie
  *  ou les signes ont ete retires en bloc. */
-function candidatsSansSignes(langue) {
-  const dict = auto[langue] || {};
-  const entrees = Object.entries(dict);
-  const accentue = new Map();
-  const nuLegitime = new Set();
-  for (const [, v] of entrees) {
-    const porteDesSignes = DIAC.test(v);
-    for (const w of motsDe(v)) {
-      const nu = sansSignes(w).toLowerCase();
-      if (DIAC.test(w)) { if (!accentue.has(nu)) accentue.set(nu, w); }
-      else if (porteDesSignes) nuLegitime.add(w.toLowerCase());
-    }
-  }
-  const out = [];
-  for (const [cle, val] of entrees) {
-    if (DIAC.test(val)) continue;
-    const nommes = MOTS_LEGITIMES[langue] || new Set();
-    const casses = motsDe(val).filter((w) => {
-      const nu = w.toLowerCase();
-      if (nommes.has(nu)) return false;
-      const ref = accentue.get(nu);
-      return ref && ref.toLowerCase() !== nu && !nuLegitime.has(nu);
-    });
-    if (casses.length) out.push({ cle, val, casses });
-  }
-  return out;
-}
 
 // ============================================================
 //  LOT L207 (22.08, retest P2) — LA RELECTURE COMMENCE PAR CE QU'UN ECRAN REND.
@@ -308,29 +241,9 @@ const LOT_L207 = {
 // La valeur du dictionnaire est corrigee au lot 4 (KONTROL ASİSTANI) ; le
 // pin est retire pour que ⑫ ne defende plus une erreur. Le SOLL vient de
 // la LANGUE — et cette fois c'est le pin lui-meme qui etait contre elle.
-const INTACTS_L207 = [
-  ["Optimierbar", "Optimize edilebilir"],
-  ["Nicht optimiert", "Optimize edilmedi"],
-  ["PLANUNGS-FÄLLE", "PLANLAMA VAKALARI"],
-  ["Datencenter", "Veri merkezi"],
-  ["Fristen", "Son teslim tarihleri"],
-];
 
 // Les composants qui emettent, en clair, les cles du lot : la preuve que ces
 // valeurs ne dorment pas dans un dictionnaire mais traversent un ecran.
-const PORTEURS_L207 = [
-  ["src/modules/ln/components/LnManagementView.jsx",
-    "Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auch wenn diese Woche vollständig ist."],
-  ["src/modules/diagnose/components/DiagnoseView.jsx", "AUTOMATISCHE PRÜFUNGEN"],
-  ["src/modules/diagnose/components/DiagnoseView.jsx", "Nicht geprüft (keine Daten geladen)"],
-  ["src/modules/notation/components/StellungnahmeBereich.jsx",
-    "Einen Vorfall festhalten und die betroffenen Mitarbeiter nennen. Genannt zu sein senkt KEINE Note: die Schuldfrage wird für jeden einzeln von Hand entschieden — und eine Entscheidung lässt sich zurücknehmen."],
-  ["src/legacy/App.jsx", "Bedarf aus der Historie"],
-  ["src/legacy/App.jsx", "Was mit jeder Position passiert"],
-  ["src/modules/lohn/components/PruefassistentPanel.jsx", "PRÜFASSISTENT"],
-  ["src/modules/lohn/components/PruefassistentPanel.jsx",
-    "Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist."],
-];
 
 // ============================================================
 //  LOT L208 (22.08, retest P2, lot 2) — CE QU'UN ECRAN REND, MESURE EN `de`.
@@ -675,33 +588,10 @@ const LOT_L208 = {
 // Les six que le balayage signale et que la LANGUE innocente. Aucune ne doit
 // porter le moindre signe : les pinner, c'est interdire qu'un futur
 // re-accentueur automatique vienne les « corriger ».
-const INTACTS_L208 = [
-  ["tr", "Erlöse", "Gelirler"], // deja juste — `gelirler` ne porte aucun signe en turc
-  ["tr", "Zu prüfen", "Kontrol edilmeli"], // deja juste — `kontrol edilmeli` ne porte aucun signe
-  ["fr", "Pflicht — Klick hebt auf", "Obligatoire — le clic annule"], // deja juste — `le clic annule` est un present, pas un participe
-  ["tr", "LEISTUNGSNACHWEISE JE WOCHE", "PERFORMANS KAYITLARI HER HAFTA"], // deja juste — majuscule EXACTE de `kayıtları` : le ı sans point se majuscule en I
-  ["tr", "ZURÜCKSETZEN", "SIFIRLA"], // deja juste — majuscule EXACTE de `sıfırla`
-  ["pl", "MEIN VERLAUF", "MOJA HISTORIA"], // deja juste — `moja historia` ne porte aucun signe en polonais
-];
 
 // Treize couples composant ↔ i18n : la preuve que ces cles traversent un
 // ecran, et qu'elles ne dorment pas dans un dictionnaire. Un seul porteur
 // chacun, verifie au depot.
-const PORTEURS_L208 = [
-  ["src/modules/kraftstoff/components/LeitstandAnfragen.jsx", "teuerstes Fahrzeug"],
-  ["src/modules/material/components/MaterialVerfolgung.jsx", "Sammel-Rückgabe: Baustelle wählen …"],
-  ["src/modules/ln/components/LnPruefPanel.jsx", "Eingereichte LN — nur die Unterschiede"],
-  ["src/modules/notation/components/StellungnahmeBereich.jsx", "Änderungen am Bewertungsschema"],
-  ["src/modules/fuhrpark/components/FuhrparkBereich.jsx", "Welches Fahrzeug für welchen Einsatz?"],
-  ["src/modules/lohn/components/PruefassistentPanel.jsx", "schwere Punkte offen"],
-  ["src/modules/diagnose/components/DiagnoseView.jsx", "Nicht geprüft (keine Daten geladen)"],
-  ["src/modules/datencenter/components/DokumentPruefung.jsx", "nicht verwendbar"],
-  ["src/modules/verlauf/components/VerlaufView.jsx", "Diese Eintragung richtigstellen"],
-  ["src/modules/unterkunft/components/UnterkunftUebersicht.jsx", "Miete gesamt / Monat"],
-  ["src/legacy/App.jsx", "Funktions-Zusätze dieses Mitarbeiters einstellen"],
-  ["src/modules/lohn/components/BueroTab.jsx", "Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt."],
-  ["src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx", "Abfahrtszeit"],
-];
 
 // ============================================================
 //  LOT L209 (22.08, retest P2) — LES SURFACES QUI RESTENT NE SONT PLUS
@@ -849,55 +739,11 @@ const LOT_L209 = {
 // point se majuscule en `I`, et le `i` de `optimize` ou de `tarihleri`
 // est un `i` ordinaire. Les pinner, c'est interdire qu'un futur
 // re-accentueur automatique vienne les « corriger ».
-const INTACTS_L209 = [
-  ["tr", "Datencenter", "Veri merkezi"], // NEUF — `merkezi` est le turc juste ; `merkezî` est une autre graphie, plus ancienne
-  // 30.09 (P5) : NEUF — nominatif polonais, juste et sans signe. Le detecteur
-  // le nomme depuis qu une explication neuve des ecrans du Nachweis emploie
-  // l instrumental « wykonawcą ». Les deux formes sont correctes ; c est une
-  // innocente de plus, pas une valeur dont on aurait retire les signes.
-  ["pl", "Auftragnehmer", "Wykonawca"],
-  // 01.10 (missions S8 et L5) : NEUF, deux innocentes de plus, jugées à la main.
-  // « Jaka funkcja? » est un nominatif juste (« jaką » est l accusatif, que
-  // d autres phrases emploient) ; « executa » est l infinitif roumain après
-  // « poate » (« execută » est le présent). Leur ajouter un signe les rendrait
-  // FAUSSES ; les reformuler pour passer sous le plafond maquillerait la mesure.
-  ["pl", "Welche Funktion?", "Jaka funkcja?"],
-  ["ro", "Dieser Bildschirm kann diesen Schritt nicht ausführen.", "Acest ecran nu poate executa acest pas."],
-  ["tr", "Optimierbar", "Optimize edilebilir"], // NEUF — le detecteur voit la MAJUSCULE `OPTİMİZE` ailleurs ; `optimize` minuscule est juste
-  ["tr", "Nicht optimiert", "Optimize edilmedi"], // NEUF — meme raison
-  ["tr", "Fristen", "Son teslim tarihleri"], // NEUF — `tarihleri` est juste ; `TARİHLERİ` est sa majuscule
-  ["tr", "PLANUNGS-FÄLLE", "PLANLAMA VAKALARI"], // NEUF — majuscule EXACTE de `vakaları`
-  ["pl", "Infos", "Informacje"], // NEUF — nominatif pluriel sans signe ; `informację` est l'accusatif
-  // 14.10.2026 (Wortlaut 549, « ⇄ Übertragen ») : NEUF — le même nominatif
-  // pluriel, en titre de groupe (« Informacje o firmie » se dit ainsi). Juste
-  // sans signe ; lui ajouter un ogonek le rendrait FAUX.
-  ["pl", "Infos der Baustelle", "Informacje o budowie"],
-  ["tr", "Erlöse", "Gelirler"], // pinne au lot L208
-  ["tr", "Zu prüfen", "Kontrol edilmeli"], // pinne au lot L208
-  ["fr", "Pflicht — Klick hebt auf", "Obligatoire — le clic annule"], // pinne au lot L208
-  ["tr", "LEISTUNGSNACHWEISE JE WOCHE", "PERFORMANS KAYITLARI HER HAFTA"], // pinne au lot L208
-];
 
 // Treize couples composant ↔ i18n. Ils portent une charge de plus que
 // leurs aines : neuf des valeurs de ce lot ne sont peintes qu'a
 // l'interieur d'une phrase cousue, et c'est LA que le depot prouve la
 // couture qu'un balayage de feuilles ne peut pas prouver seul.
-const PORTEURS_L209 = [
-  ["src/legacy/App.jsx", "Mitarbeiter: alle"],
-  ["src/modules/projekte/components/ProjekteBereich.jsx", "BAUSTELLEN DES PROJEKTS"],
-  ["src/modules/fuhrpark/components/FuhrparkBereich.jsx", "ADAC-Nr. (optional)"],
-  ["src/modules/lohn/components/PruefassistentPanel.jsx", "Durchschnittlicher Stundensatz des Monats (Zuschläge enthalten)"],
-  ["src/modules/ln/components/LnManagementView.jsx", "Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auch wenn diese Woche vollständig ist."],
-  ["src/modules/unterkunft/components/UnterkunftHaeuser.jsx", "z. B. Testdaten"],
-  ["src/modules/notifications/components/NotificationCenter.jsx", "Als Nächstes"],
-  ["src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx", "Die Löschung wird im Verlauf protokolliert."],
-  ["src/modules/lohn/components/BueroTab.jsx", "Zahlungskonditionen / Notiz"],
-    // 03.09 (17 h 45) : l emetteur des echeances est descendu au magasin (R07 ⑥, dokumentAblaufMelden).
-  ["src/modules/verwaltung/repository.js", "nicht mehr planbar"],
-  ["src/modules/lohn/components/KlaerungTab.jsx", "auch freigegebene und verworfene zeigen"],
-  ["src/modules/notation/components/StellungnahmeBereich.jsx", "Startwert"],
-  ["src/modules/material/components/MaterialLage.jsx", "BESTANDSLAGE"],
-];
 
 // Plafond mesure le 22.08 APRES le lot L207 (avant le lot : 123 / 176 / 140 /
 // 192 = 631 ; avant le correctif des six valeurs du n°337 : 637).
@@ -1116,10 +962,7 @@ const PORTEURS_L209 = [
 // digue BAISSE, ro 6 → 5 — « ajustat » entre aux mots légitimes et ses DEUX
 // occurrences (Kraftstoff, AZK) sortent du compte. Un plafond qui baisse
 // n'est pas un masquage : il resserre la porte.
-const PLAFOND = { fr: 9, tr: 13, pl: 9, ro: 5 };
 
-const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
-const GF_SOURCE = fs.readFileSync(GF, "utf8");
 
 
 

@@ -21,11 +21,11 @@
 //
 //  Données inventées : « BETRA-MUSTER-1 », « Baustelle Beispiel ».
 // ============================================================
-import { describe, it, expect, beforeAll, afterEach } from "vitest";
+import { describe, it, expect, afterEach } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
-import { setActiveLang, uebersetzungenEinmischen } from "../../../i18n.js";
+import { setActiveLang } from "../../../i18n.js";
 import {
   ZUSATZ_TEXTFELDER, textFeldSetzen, istLeererZusatz, zusatzNormalisieren as zusatzRegel,
 } from "../zusatz.js";

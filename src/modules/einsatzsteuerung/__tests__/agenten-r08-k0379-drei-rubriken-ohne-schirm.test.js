@@ -95,20 +95,12 @@ describe("R08 · A12 (K-0301) — la porte juge a la date de la Schicht, jamais 
 });
 
 describe("R08 · A8 (K-0273) — le sperrText existe en six langues", () => {
-  const LANGUES = ["fr", "en", "tr", "pl", "ro"]; // + `de`, langue SOURCE des clefs.
+  // + `de`, langue SOURCE des clefs.
   // Les motifs sont lus la ou la porte les EMET, jamais recopies de memoire :
   // le 03.09 le motif de disponibilite s'ecrit « nicht verfügbar », avec son
   // trema — c'est cette forme-la, et pas sa transcription, qui doit etre traduite.
-  const MOTIFS = ["Kein Mitarbeiter mit diesem Namen", "Krank", "Urlaub genehmigt",
-    "in Schulung", "nicht verfügbar", "Dokument"];
-
-    const debuts = [];
-    const langueDe = (i) => {
-    let cur = null;
-    for (const [n, d] of debuts) if (d <= i) cur = n;
-    return cur;
-  };
-
+  
+        
   
   
   it("aucun site d'appel de `sperrText` ne se contente de l'identite par defaut", () => {

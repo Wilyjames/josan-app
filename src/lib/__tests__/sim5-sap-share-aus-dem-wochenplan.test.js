@@ -24,7 +24,6 @@ import { readFileSync } from "node:fs";
 import { MA_KENNUNGEN, maKennungen, kennungenAusPlan, kennungWert } from "../maKennungen.js";
 
 const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
-const L = ["fr", "en", "tr", "pl", "ro"];
 
 /** Une semaine du plan, réduite à ce que la lecture regarde. `pers[i].perDay[d]`
  *  porte la personne de la cellule, `days[d]` les numéros du n°107. */

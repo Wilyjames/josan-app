@@ -991,8 +991,7 @@ describe("UNITÉ · §5 — les cinq dimensions, leur preuve, et la phrase qui e
 //  UNITÉ ⑩ — LES SIX LANGUES DE CHAQUE TABLE DE PHRASES.
 // ============================================================
 describe("UNITÉ · six langues — aucune phrase du dossier de confiance ne reste en allemand", () => {
-  const LANGS = ["fr", "en", "tr", "pl", "ro"];
-  const alle = () => [
+    const alle = () => [
     ...Object.values(V.DIMENSION_SATZ),
     ...Object.values(V.DIMENSION_LABEL),
     ...Object.values(V.KUNDE_SATZ),

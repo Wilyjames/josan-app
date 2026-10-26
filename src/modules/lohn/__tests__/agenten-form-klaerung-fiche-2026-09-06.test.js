@@ -165,7 +165,6 @@ describe("(b) le CSS — une classe inventée ne casse rien, elle ne fait rien",
 //  (c) LES TEXTES — COURTS, SANS DOUBLON, SANS MOT DE MACHINE
 // ------------------------------------------------------------
 const CLES = [...new Set([...JSX.matchAll(/tt\("((?:[^"\\]|\\.)*)"\)/g)].map((m) => m[1]))];
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 // LA DETTE DE L'ORDRE DU 06.09 — NOMMÉE, PLAFONNÉE, ET QUI NE PEUT QUE
 // RÉTRÉCIR. Ces dix phrases sont nées cette nuit ; leurs cinq traductions
@@ -173,18 +172,6 @@ const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 // dictionnaires, pas par cet écran. Une phrase NEUVE non traduite n'est pas
 // dans cette liste et fait rougir le banc sur-le-champ — c'est exactement le
 // scénario que le n°356 nomme (un garde qui parle allemand aux cinq autres).
-const NEUE_TEXTE = [
-  "LOHN-KLÄRUNG — FÄLLE, DIE DER LOHN NICHT ALLEIN ENTSCHEIDET",
-  "Der Fall trägt sein Gespräch: Frage an die Einsatzleitung, Antwort, Entscheidung — dann für den Lohn freigeben.",
-  "Kein Fall gefunden.",
-  "Keine offenen Klärungen — die Freigabe ist nicht blockiert.",
-  "Verantwortlich",
-  "Angelegt am",
-  "Frage",
-  "an die Einsatzleitung",
-  "Wartet auf die Antwort der Einsatzleitung.",
-  "Entscheidung festhalten",
-];
 
 describe("(c) les textes — l'écran parle la langue du lecteur, jamais celle du cahier", () => {
   it("aucun identifiant interne ni mot étranger dans une phrase de l'écran (défaut ⑥)", () => {

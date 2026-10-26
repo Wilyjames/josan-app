@@ -34,9 +34,8 @@ import { statusWirkung, setAusfallBezahltZuschlaege } from "../../../lib/lohn.js
 import { niemandVorOrt } from "../../../lib/woche.js";
 import { lohnEinsatz, istAusfallBezahlt } from "../../lohn/logic.js";
 import { baustelleStorniertNotif, stornoNotifikationen, textAusTeilen } from "../ereignisse.js";
-import { tt, ttFor, setActiveLang } from "../../../i18n.js";
+import { setActiveLang } from "../../../i18n.js";
 
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 afterAll(() => setActiveLang("de"));
 
 // ------------------------------------------------------------

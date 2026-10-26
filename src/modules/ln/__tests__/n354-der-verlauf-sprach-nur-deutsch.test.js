@@ -19,12 +19,10 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { VERLAUF_LABEL, verlaufMeta } from "../management.js";
-import { RECHNUNG_VERLAUF } from "../rechnung.js";
+import { verlaufMeta } from "../management.js";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "..");
 const VUE = readFileSync(join(RACINE, "src", "modules", "ln", "components", "LnManagementView.jsx"), "utf8");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 describe("n°354 · UNIT — chaque libellé du domaine porte ses cinq langues", () => {
   

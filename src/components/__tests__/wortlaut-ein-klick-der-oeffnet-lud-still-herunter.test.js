@@ -41,8 +41,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { MEM, setDemo } from "../../lib/storage.js";
 import { saveFile } from "../../lib/files.js";
-import { dateiOeffnenGeste, DATEI_FEHLT_TEXT } from "../dateiAnsicht.js";
-import { ttFor } from "../../i18n.js";
+import { dateiOeffnenGeste } from "../dateiAnsicht.js";
 
 const SRC = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const lies = (...p) => readFileSync(join(SRC, ...p), "utf8");

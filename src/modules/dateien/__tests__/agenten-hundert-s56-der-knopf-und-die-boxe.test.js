@@ -26,7 +26,6 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 
 const ECRAN = readFileSync(new URL("../components/BaustellenPostfach.jsx", import.meta.url), "utf8");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 describe("S56 ② — le bouton du déménagement existe, sur la vignette", () => {
   it("chaque photo porte son « ↪ verschieben », et son repère nommé", () => {

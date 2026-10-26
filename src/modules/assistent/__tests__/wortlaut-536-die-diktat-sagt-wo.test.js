@@ -315,27 +315,9 @@ const ohneKommentare = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/
 const SCHIRM = ohneKommentare(readFileSync(new URL("../components/AssistentFrage.jsx", import.meta.url), "utf8"));
 const satz = (k) => { const m = SCHIRM.match(new RegExp(k + ':\\s*"([^"]+)"')); return m ? m[1] : null; };
 
-async function grundVon(g, fehler) {
-  const { enden } = lauf(g);
-  g.rek[0].onerror({ error: fehler });
-  await ruhe(); g.uhr(300);
-  if (g.rek[1]) { g.rek[1].onerror({ error: fehler }); await ruhe(); }
-  return diktatGrund(enden[0], plattformVon(g.w));
-}
 
 describe("KETTE · chaque échec du navigateur arrive à une phrase traduite", () => {
-  const faelle = [
-    ["APK sur Android, micro bloqué", { ua: UA.android, mikro: "NotAllowedError" }, "not-allowed", "diktat_verweigert_android"],
-    ["ordinateur, micro bloqué", { ua: UA.windows, mikro: "NotAllowedError" }, "not-allowed", "diktat_verweigert"],
-    ["iPhone, micro bloqué", { ua: UA.iphone, mikro: "NotAllowedError" }, "not-allowed", "diktat_verweigert_ios"],
-    ["iPhone, service refusé à l'app de l'écran d'accueil", { ua: UA.iphone, mikro: "ok" }, "service-not-allowed", "diktat_dienst_fehlt_mobil"],
-    ["ordinateur sans service (Brave, Opera)", { ua: UA.windows }, "network", "diktat_dienst_fehlt"],
-    ["téléphone hors ligne", { ua: UA.android, online: false }, "network", "diktat_netz"],
-    ["rien entendu", { ua: UA.android }, "no-speech", "diktat_nichts_gehoert"],
-    ["langue inconnue du moteur", { ua: UA.android }, "language-not-supported", "diktat_sprache"],
-    ["autre échec", { ua: UA.windows }, "bad-grammar", "diktat_fehler"],
-  ];
-  
+    
   it("① le chemin faux « App → Berechtigungen → Mikrofon » a quitté l'écran", () => {
     expect(SCHIRM).not.toContain("App → Berechtigungen → Mikrofon");
     expect(satz("diktat_verweigert_android")).toMatch(/Website-Einstellungen/);
