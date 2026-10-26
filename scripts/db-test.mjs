@@ -1306,7 +1306,11 @@ const A1 = rA1.anfrage_id;
 await alsServer();
 await erwarte("A1 eingereicht", `select status from public.kraftstoff_anfragen where id = $1`, [A1], "eingereicht");
 await erwarte("km serveur : 25×2 + 6 Umweg = 56", `select km_berechnet from public.kraftstoff_anfragen where id = $1`, [A1], 56);
-await erwarte("Vorschlag serveur : 56 km × 8 l/100 × 2 €/l = 8.96", `select betrag_vorschlag from public.kraftstoff_anfragen where id = $1`, [A1], "8.96");
+// M03 (26.10) : depuis 20261024150000 (Weg-Toleranz), le Vorschlag porte la
+// tolérance de trajet : absente → 5 % (le défaut de la maison), 0 réglé = 0,
+// sinon la valeur de state:fuelreq.verbrauchRegeln.wegToleranzProzent.
+// Les attentes d'avant (8.96, 2.40, 13.00) gelaient la formule d'hier.
+await erwarte("Vorschlag serveur : 56 km × 1,05 (Toleranz défaut 5 %) × 8 l/100 × 2 €/l = 9.41", `select betrag_vorschlag from public.kraftstoff_anfragen where id = $1`, [A1], "9.41");
 await erwarte("Umweg enregistré avec son grund", `select count(*) from public.kraftstoff_umwege where anfrage_id = $1 and grund = 'Material abholen'`, [A1], 1);
 await erwarte(
   "notification au rôle kraftstoff (anfrage eingereicht)",
@@ -1349,9 +1353,25 @@ const rOff = js(await un(`select public.kraftstoff_anfrage_einreichen($1::jsonb,
 const AOFF = rOff.anfrage_id;
 await alsServer();
 await erwarte("A2 : Besonderheit détectée (hors Schicht)", `select besonderheit from public.kraftstoff_anfragen where id = $1`, [A2], "true");
-await erwarte("A2 : Bus via app_config → 2.40", `select betrag_vorschlag from public.kraftstoff_anfragen where id = $1`, [A2], "2.40");
-await erwarte("A3 : verbrauch propre du véhicule (6,5) → 13.00", `select betrag_vorschlag from public.kraftstoff_anfragen where id = $1`, [A3], "13.00");
+await erwarte("A2 : Bus via app_config → 10 × 1,05 × 12/100 × 2 = 2.52", `select betrag_vorschlag from public.kraftstoff_anfragen where id = $1`, [A2], "2.52");
+await erwarte("A3 : verbrauch propre du véhicule (6,5) → 100 × 1,05 × 6,5/100 × 2 = 13.65", `select betrag_vorschlag from public.kraftstoff_anfragen where id = $1`, [A3], "13.65");
 await erwarte("A_OFF : offline (sans km) → Vorschlag null, calcul à la réception", `select km_berechnet is null and betrag_vorschlag is null from public.kraftstoff_anfragen where id = $1`, [AOFF], "true");
+// M03 : les deux autres branches du contrat — 0 explicite (formule d'hier)
+// et une valeur réglée (10 %). Le réglage est retiré ensuite : la suite
+// garde le défaut.
+for (const [tol, soll, rid] of [[0, "2.40", "req-p3-tol0"], [10, "2.64", "req-p3-tol10"]]) {
+  await db.query(`insert into public.app_state (key, value) values ('state:fuelreq', $1)
+    on conflict (key) do update set value = excluded.value`,
+    [JSON.stringify({ verbrauchRegeln: { wegToleranzProzent: tol } })]);
+  await als("mitarbeiter", U.ma1);
+  const rT = js(await un(`select public.kraftstoff_anfrage_einreichen($1::jsonb, $2) as r`, [JSON.stringify({
+    fahrzeug_id: FZ2, besonderheit_grund: "Toleranzprobe", hin_rueck: false, km_einfach: 10,
+  }), rid]));
+  await alsServer();
+  await erwarte(`Weg-Toleranz ${tol} % réglée → 10 km Bus = ${soll}`, `select betrag_vorschlag from public.kraftstoff_anfragen where id = $1`, [rT.anfrage_id], soll);
+  await db.query(`delete from public.kraftstoff_anfragen where id = $1`, [rT.anfrage_id]);
+}
+await db.query(`delete from public.app_state where key = 'state:fuelreq'`);
 
 // Idempotence de l'einreichen (rejeu de l'outbox offline).
 await als("mitarbeiter", U.ma1);
@@ -1378,8 +1398,8 @@ const BLG1 = rAn1.tankbeleg_id;
 await alsServer();
 await erwarte("A1 angenommen", `select status from public.kraftstoff_anfragen where id = $1`, [A1], "angenommen");
 await erwarte(
-  "les DEUX montants stockés et visibles (vorschlag 8.96 / freigegeben 20.00)",
-  `select betrag_vorschlag = 8.96 and betrag_freigegeben = 20.00 from public.kraftstoff_anfragen where id = $1`,
+  "les DEUX montants stockés et visibles (vorschlag 9.41 / freigegeben 20.00)",
+  `select betrag_vorschlag = 9.41 and betrag_freigegeben = 20.00 from public.kraftstoff_anfragen where id = $1`,
   [A1], "true"
 );
 await erwarte("bearbeiter + notiz documentés", `select bearbeiter_id = $2 and bearbeitung_notiz like '%B96%' from public.kraftstoff_anfragen where id = $1`, [A1, U.kraft], "true");
