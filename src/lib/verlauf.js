@@ -442,8 +442,8 @@ function eintragBauen({ aktion, akteur, rolle, domaene = "app", ref = null, deta
 
 /** L'écriture au KV, telle qu'elle était avant P15 (fenêtre du jour, rotation,
  *  archives, compteurs). */
-function logEreignisKv({ aktion, akteur, rolle, domaene = "app", ref = null, details = null,
-  vorher = null, nachher = null, grund = null, dateien = null, demo = false, id, ts }) {
+function logEreignisKv({ id, ts, aktion, akteur, rolle, domaene = "app", ref = null, details = null,
+  vorher = null, nachher = null, grund = null, dateien = null, demo = false }) {
   return sSeriell(EVENTLOG_KEY, async () => {
     const log = await sGet(EVENTLOG_KEY, []);
     // n°159 : la personne d'abord ; un rôle passé par l'appelant ne la
