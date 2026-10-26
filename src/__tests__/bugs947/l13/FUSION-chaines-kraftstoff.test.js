@@ -20,7 +20,7 @@
 //
 //  Aucune donnee reelle : le semis de demonstration, et des noms « P-L13-… ».
 // ============================================================
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import { MEM, setDemo, setGlobalDemo } from "../../../lib/storage.js";
 import { demoData } from "../../../lib/demoData.js";
 import { lageVon } from "../../../lib/demoWeltOktober.js";
@@ -77,7 +77,21 @@ describe("Chaine ① — le depassement de budget du semis, maillon par maillon"
   });
 
   it("maillon 3 — la demande porte un JOUR, et ce jour est celui de la mission", async () => {
-    const { weeks, ueber, serre } = await monde();
+    // 26.10.2026 — CE MAILLON ROUGISSAIT TOUS LES LUNDIS. Le monde de démo
+    // s'ancre sur le lundi de la semaine RÉELLE (`demoData.js:40`, today0), la
+    // mission tombe ce lundi-là, et le dépôt s'horodate « maintenant ». Un
+    // lundi, les deux jours coïncident et la dernière assertion (« le jour vient
+    // de la Schicht, pas du dépôt ») ne peut plus rien distinguer : elle
+    // tombait sans qu'une ligne de l'app ait changé (mesuré : '2026-10-26' des
+    // deux côtés). On fige donc l'HORLOGE seule — pas les minuteurs, les `await`
+    // du semis restent réels — sur un mercredi midi, le temps du semis, et on la
+    // rend aussitôt. Rien de ce que le maillon mesure n'est affaibli : il juge
+    // la même chaîne, un jour où sa question a un sens.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-10-28T10:00:00.000Z"));
+    let m;
+    try { m = await monde(); } finally { vi.useRealTimers(); }
+    const { weeks, ueber, serre } = m;
     expect(ueber, "la demande a 180 € doit exister").toBeTruthy();
     expect(serre, "la decision budgetee a 60 € doit exister").toBeTruthy();
     // ============================================================

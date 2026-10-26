@@ -166,8 +166,8 @@ describe("T5 #8 · le câblage, et le 1:1", () => {
 
   it("⑬ 1:1 — repository.js et VerwaltungBereich.jsx gardent leur nombre de lignes", () => {
     // T11 (24.10.2026) : +26 lignes, toutes au meme endroit — la neuvieme
-    // branche de l'Austritt (les cloches du partant) et son pourquoi.
-    expect(lies("../repository.js").split("\n").length).toBe(3928);
+    // branche de l'Austritt (les cloches du partant) et son pourquoi. — GS-0 · D3 (25.10.2026, ef7948fa1, posé au train 19) : +19 lignes, toutes au même endroit (l.2076, `zielErreicht` de urlaubSpeichern) — la garde du double clic qui ne fermait jamais, et son pourquoi.
+    expect(lies("../repository.js").split("\n").length).toBe(3947);
     expect(lies("../components/VerwaltungBereich.jsx").split("\n").length).toBe(3114);
   });
 });

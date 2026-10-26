@@ -196,8 +196,8 @@ describe("SIM5 · Schulung — les acquis de ma mesure ne bougent pas", () => {
     // fichiers NEUFS ; ici, seules des lignes existantes s'allongent.
     const n = (p) => readFileSync(new URL(p, import.meta.url), "utf8").split("\n").length;
     // T11 (24.10.2026) : +26 lignes, toutes au meme endroit — la neuvieme
-    // branche de l'Austritt (les cloches du partant) et son pourquoi.
-    expect(n("../repository.js"), "verwaltung/repository.js").toBe(3928);
+    // branche de l'Austritt (les cloches du partant) et son pourquoi. — GS-0 · D3 (25.10.2026, ef7948fa1, posé au train 19) : +19 lignes, toutes au même endroit (l.2076, `zielErreicht` de urlaubSpeichern) — la garde du double clic qui ne fermait jamais, et son pourquoi.
+    expect(n("../repository.js"), "verwaltung/repository.js").toBe(3947);
     expect(n("../logic.js"), "verwaltung/logic.js").toBe(1473);
     expect(n("../components/VerwaltungBereich.jsx"), "VerwaltungBereich.jsx").toBe(3114);
     expect(n("../../notifications/ereignisse.js"), "notifications/ereignisse.js — PAS TOUCHÉ").toBe(2082);

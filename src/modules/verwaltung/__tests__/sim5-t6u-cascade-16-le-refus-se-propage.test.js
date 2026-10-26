@@ -231,15 +231,15 @@ describe("SIM5 T6-U — cascade ⑯ : le refus du mois clos se propage", () => {
     // neuvième branche de l'Austritt (les cloches du partant) et son pourquoi,
     // posée après Material. Les deux ancres de ce banc tiennent : celle de
     // l.1098 est AU-DESSUS de l'insertion et n'a pas bougé d'un caractère ;
-    // celle de la façade a glissé de 26 lignes, exactement, et de rien d'autre.
-    expect(V.length).toBe(3928);
+    // celle de la façade a glissé de 26 lignes, exactement, et de rien d'autre. — GS-0 · D3 (25.10.2026, ef7948fa1, posé au train 19) : +19 lignes, toutes au même endroit (l.2076, `zielErreicht` de urlaubSpeichern) — la garde du double clic qui ne fermait jamais, et son pourquoi. Mesuré le 26.10 : la façade a glissé de 19 lignes encore, exactement ; l.1098 est au-dessus et ne bouge pas.
+    expect(V.length).toBe(3947);
     // Train 12 (24.10 soir) : epingle recalee sur l'arbre fondu — 
     // unterkunft/repository.js porte le fil rearme du 24.10 (fonte deux
     // lignees, 2295 -> 2393), que la branche T11 n'avait pas ; mesure 2393.
     expect(lignes("../../unterkunft/repository.js").length).toBe(2393);
     expect(V[1097].startsWith('    if (!clean(grund)) throw new Error("Grund ist Pflicht");'), "l.1098 garde son motif en tête")
       .toBe(true);
-    expect(V[3468].startsWith("    return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName, grund"),
-      "l.3469 la façade (l.3442 + les 26 lignes de la neuvième branche)").toBe(true);
+    expect(V[3487].startsWith("    return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName, grund"),
+      "l.3488 la façade (l.3442 + les 26 lignes de la neuvième branche + les 19 de GS-0 D3)").toBe(true);
   });
 });
