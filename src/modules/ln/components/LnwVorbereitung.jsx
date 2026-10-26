@@ -45,7 +45,7 @@ import { lnwVorbereiten, lnwEmpfaenger, planzeitenHinweis, datumDeutsch, UNTERSC
 // 01.10.2026 · décision 39 — le nombre tel que le formulaire l'écrit.
 import { zahlSchreiben } from "../../../lib/lnwMaterial.js";
 // Wortlaut 255 : les concernés d'un document ont UNE règle, celle du LN.
-import { dokumentEmpfaenger, EMPFANG_GRUND } from "../../../lib/dokument/teilen.js";
+import { dokumentEmpfaenger, EMPFANG_GRUND } from "../../../lib/dokument/teilen.js"; import PflichtOffen from "./PflichtOffen.jsx"; import { PFLICHT_TEXT } from "../pflichtHilfe.js"; // W2 (26.10.2026) — en fin de ligne : ce fichier ne bouge pas d'une ligne
 import { neuesDokument, offenePflicht, offeneErgaenzungen, Z_GESENDET } from "../../../lib/dokument/objekt.js";
 // 07.10.2026 · Wortlaut 410 ① à ③ — le dernier état modifié, tranché hors de l'écran.
 import { dokumentLetzterStand, abgelegteVorbereitung, lnwOriginal, STAND_QUELLE, STAND_TEXT, STAND_AKTION } from "../../../lib/lnwStand.js";
@@ -100,7 +100,7 @@ export default function LnwVorbereitung({
   onEntwurfAnlegen, onSenden, onOeffnen, onZuStammdaten, onSchliessen, toast,
 }) {
   const [laeuft, setLaeuft] = useState(false);
-  const [refusText, setRefusText] = useState("");
+  const [refusText, setRefusText] = useState(""); const [refusBei, setRefusBei] = useState(null); // W2 : la période dont la porte a refusé — le refus se dit DANS sa carte, pas seulement en tête
 
   const entscheidung = useMemo(
     () => kundeEntscheidung(stammdaten, kundeName || (kopf && kopf.auftraggeber) || ""),
@@ -191,12 +191,12 @@ export default function LnwVorbereitung({
   }, [sakra, verantwortlich, einsaetze, stammdaten]);
 
   const melde = (r) => {
+    // W2 · 26.10.2026 : un refus se dit aussi en toast, et dans la carte de SA période (`refusBei`).
     if (r && r.refus) {
-      setRefusText((r.refus.grund ? `${r.refus.text} — ${r.refus.grund}` : r.refus.text) || "");
-      return true;
+      const text = (r.refus.grund ? `${r.refus.text} — ${r.refus.grund}` : r.refus.text) || PFLICHT_TEXT.fehlgeschlagen;
+      setRefusText(text); toast && toast(tt(text), "err"); return true; // W2 : jamais un refus muet
     }
-    setRefusText("");
-    return false;
+    setRefusText(""); return false;
   };
 
   const mitLauf = async (fn) => {
@@ -208,25 +208,25 @@ export default function LnwVorbereitung({
 
   /** Le brouillon d'UNE période entre au Postfach par la porte de C1. */
   const anlegen = (v) => mitLauf(async () => {
-    const r = onEntwurfAnlegen && await onEntwurfAnlegen(v.entwurf, v.gabarit, v.periode);
-    if (melde(r)) return;
-    toast && toast(tt("Vorbereitung angelegt — sie ist kein angenommener Leistungsnachweis."));
+    const r = onEntwurfAnlegen ? await onEntwurfAnlegen(v.entwurf, v.gabarit, v.periode) : { refus: { text: PFLICHT_TEXT.fehlgeschlagen } };
+    setRefusBei(v.periode.von); if (melde(r == null ? { refus: { text: PFLICHT_TEXT.laeuftSchon } } : r)) return; // W2 : un `null` (geste déjà en cours) se dit aussi
+    toast && toast(tt(r.art === "unveraendert" ? PFLICHT_TEXT.schonGleich : PFLICHT_TEXT.angelegt));
   });
 
   /** Wortlaut 410 ③ — le dernier état entre au Postfach par la MÊME porte
    *  que le dépôt (`nachfuehren`, côté hôte) : une version neuve se relie à la
    *  chaîne, la précédente reste telle qu'elle était. */
-  const nachziehen = (v, inhalt) => mitLauf(async () => {
+  const nachziehen = (v, inhalt, gesagt = null) => mitLauf(async () => {
     const entwurf = { ...v.entwurf, felder: inhalt.felder, tabellen: inhalt.tabellen, zuErgaenzen: inhalt.zuErgaenzen };
     const r = onEntwurfAnlegen && await onEntwurfAnlegen(entwurf, v.gabarit, v.periode);
-    if (melde(r)) return;
-    toast && toast(tt("Vorbereitung auf den letzten Stand gebracht"));
+    setRefusBei(v.periode.von); if (melde(r == null ? { refus: { text: PFLICHT_TEXT.laeuftSchon } } : r)) return;
+    toast && toast(r.art === "unveraendert" ? tt(PFLICHT_TEXT.schonGleich) : gesagt ? tt(gesagt) : tt("Vorbereitung auf den letzten Stand gebracht"));
   });
 
   /** L'envoi au Sakra. Il ne rend rien « signé », et il le dit dans la boîte. */
   const senden = (dok, v = null) => mitLauf(async () => {
     if (empfaenger.refus) { setRefusText(empfaenger.refus.text); return; }
-    const offen = offenePflicht(dok);
+    const offen = offenePflicht(dok); if (v) setRefusBei(v.periode.von);
     if (offen.length) {
       setRefusText(`${tt("Pflichtangaben fehlen")}: ${offen.map((o) => o.label).join(" · ")}`);
       return;
@@ -375,7 +375,7 @@ export default function LnwVorbereitung({
               // 07.10.2026 · Wortlaut 410 : la DERNIÈRE version de la chaîne,
               // pas la première trouvée (`abgelegteVorbereitung`).
               const st = staende[v.periode.von] || { schon: null, stand: null, inhalt: null, planBekannt: false };
-              const schon = st.schon;
+              const schon = st.schon; const sperre = schon ? offenePflicht(schon) : pflicht; // W2 : ce qui ferme l'ENVOI est ce que la pièce DÉPOSÉE porte encore (`senden` le rejuge)
               // 26.10.2026 — WORTLAUT 449 LEVÉ, SUR L'ORDRE DE WILFRID.
               // Ici se tenait une carte « blockiert » qui n'offrait AUCUN geste :
               // sans formulaire original, le Leistungsnachweis préparé par le
@@ -393,8 +393,8 @@ export default function LnwVorbereitung({
                     <b>{v.periode.label}</b>
                     {/* 514 : la pastille « geplant » est ambre, une information,
                         jamais un rouge : seules les Pflichtangaben bloquent. */}
-                    <span className={"wchip " + (pflicht.length ? "red" : (st.ohneOriginal || v.zumKunden.warnung) ? "amber" : "green")}>
-                      {pflicht.length ? tt("blockiert") : st.ohneOriginal ? tt("ohne Original") : v.zumKunden.warnung ? tt("geplant") : tt("bereit")}
+                    <span className={"wchip " + (sperre.length ? "red" : (st.ohneOriginal || v.zumKunden.warnung) ? "amber" : "green")}>
+                      {sperre.length ? `${tt(PFLICHT_TEXT.titel)} (${sperre.length})` : st.ohneOriginal ? tt("ohne Original") : v.zumKunden.warnung ? tt("geplant") : tt("bereit")}
                     </span>
                   </div>
                   {st.ohneOriginal &&
@@ -473,22 +473,22 @@ export default function LnwVorbereitung({
                     );
                   })()}
 
-                  {pflicht.length > 0 &&
-                    <ul className="lnwv-offen" data-testid="lnwv-pflicht">
-                      {pflicht.map((o) => (
-                        <li key={o.feld}>
-                          <b>{tt(o.label)}</b>
-                          {o.grund && <span>{tt(o.grund)}</span>}
-                        </li>
-                      ))}
-                    </ul>}
+                  {/* W2 · 26.10.2026 — « il doit plus avoir de blocage » (Wilfrid). La liste
+                      ne ferme plus rien : chaque point dit où il se lève (« So beheben Sie
+                      das: … »), et ce que la source a déjà levé se reprend d'un geste.
+                      Seul l'envoi au Sakra attend qu'elle soit vide. */}
+                  <PflichtOffen v={v} schon={schon} pflicht={sperre} vorschauPflicht={pflicht}
+                    planStaende={planStaende} darfSchreiben={darfSchreiben && !!onEntwurfAnlegen}
+                    laeuft={laeuft}
+                    onUebernehmen={(inhalt) => nachziehen(v, inhalt, PFLICHT_TEXT.uebernommen)}
+                  />
 
-                  {offen.length > pflicht.length &&
+                  {offen.some((o) => !o.pflicht) &&
                     <details className="lnwv-details">
-                      <summary>{tt("Noch zu ergänzen")} ({offen.length - pflicht.length})</summary>
+                      <summary>{tt("Noch zu ergänzen")} ({offen.filter((o) => !o.pflicht).length})</summary>
                       <ul className="lnwv-offen">
-                        {offen.filter((o) => !o.pflicht).map((o) => (
-                          <li key={o.feld}>
+                        {offen.filter((o) => !o.pflicht).map((o, i) => (
+                          <li key={o.feld + "|" + i}>
                             <b>{tt(o.label)}</b>
                             {o.grund && <span>{tt(o.grund)}</span>}
                           </li>
@@ -496,9 +496,9 @@ export default function LnwVorbereitung({
                       </ul>
                     </details>}
 
-                  <div className="lnwv-akt">
+                  <div className="lnwv-akt">{refusText && refusBei === v.periode.von && <p className="lnwv-refus" role="alert" data-testid={"lnwv-refus-" + v.periode.von}>{tt(refusText)}</p>}
                     {darfSchreiben && !schon &&
-                      <button className="btn-ghost" disabled={laeuft} onClick={() => anlegen(v)}
+                      <button className="btn-prim" disabled={laeuft} onClick={() => anlegen(v)}
                         data-testid={"lnwv-anlegen-" + v.periode.von}>
                         {tt("Vorbereitung anlegen")}</button>}
                     {schon && onOeffnen &&
