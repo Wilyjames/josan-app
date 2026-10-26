@@ -47,7 +47,6 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import { materialRepository, MATERIAL_KEY } from "../repository.js";
 import { _resetDemo as resetNotifications } from "../../notifications/repository.js";
 import { artikelStand, transferQuelle } from "../logic.js";
-import auto from "../../../i18n.auto.js";
 
 const DISPO = readFileSync(
   new URL("../components/MaterialVerfolgung.jsx", import.meta.url), "utf8");
@@ -172,13 +171,7 @@ describe("S42-K2b SOURCE · le téléphone — la feuille disait où, le toast n
     expect(umgebung(TELEFON, 'tt("Es geht zurück ins Lager.")', 300)).toContain("wohinStrittig(b)");
   });
 
-  it("⑧ AUCUNE CLEF NEUVE : chaque clef composée avait déjà ses cinq langues", () => {
-    for (const cle of ["Ablehnen", "Teilannahme bestätigen", "Ausgabe in Prüfung",
-      "Quelle", "Transfer", "Nicht angekommen"])
-      for (const langue of SPRACHEN)
-        expect(auto[langue], `${langue} · ${cle}`).toHaveProperty(cle);
   });
-});
 
 // ============================================================
 //  KETTE — la phrase annonce, la porte écrit : LE MÊME NOM

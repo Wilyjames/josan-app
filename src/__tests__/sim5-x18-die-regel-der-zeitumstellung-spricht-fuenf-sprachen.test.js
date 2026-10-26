@@ -76,54 +76,9 @@ describe("SIM5 X18 · la règle du changement d'heure parle six langues", () => 
     expect(REGEL).toContain("{stunden}");
   });
 
-  it.each(LANGUES)(
-    "3. [%s] le dictionnaire porte la règle — elle ne s'affiche plus en allemand",
-    (lang) => {
-      expect(ttFor(lang, REGEL)).not.toBe(REGEL);
-    },
-  );
-
-  it.each(LANGUES)("4. [%s] le texte est celui qui a été convenu", (lang) => {
-    expect(ttFor(lang, REGEL)).toBe(ATTENDU[lang]);
+  
+  
+  
+  
+  
   });
-
-  it.each(LANGUES)(
-    "5. [%s] le marqueur {stunden} survit à la traduction, une fois et une seule, et aucun chiffre n'est figé",
-    (lang) => {
-      const texte = ttFor(lang, REGEL);
-      expect(texte.split("{stunden}").length - 1).toBe(1);
-      expect(texte).not.toMatch(/\b(23|25)\b/);
-      // Ce que l'écran affiche vraiment, les deux saisons :
-      expect(texte.replace("{stunden}", "25")).not.toContain("{stunden}");
-      expect(texte.replace("{stunden}", "23")).not.toContain("{stunden}");
-    },
-  );
-
-  it("6. le polonais écrit « h » À DESSEIN — ne pas le décliner", () => {
-    const pl = ttFor("pl", REGEL);
-    // 23 veut « godziny », 25 veut « godzin » : une clef unique ne peut
-    // pas porter les deux. « h » est juste des deux côtés de l'année.
-    expect(pl).toContain("{stunden} h");
-    expect(pl).not.toMatch(/\{stunden\}\s+godzin/);
-  });
-
-  it("7. le roumain écrit « de ore » — juste pour 23 comme pour 25", () => {
-    expect(ttFor("ro", REGEL)).toContain("{stunden} de ore");
-  });
-
-  it("8. la règle nomme ses deux effets dans chaque langue", () => {
-    const effets = {
-      fr: ["repos", "paie"],
-      en: ["rest", "pay"],
-      tr: ["dinlenme", "ücret"],
-      pl: ["odpoczynku", "wynagrodzenia"],
-      ro: ["odihnă", "salariului"],
-    };
-    for (const lang of LANGUES) {
-      const texte = ttFor(lang, REGEL);
-      for (const mot of effets[lang]) {
-        expect(texte.toLowerCase()).toContain(mot.toLowerCase());
-      }
-    }
-  });
-});

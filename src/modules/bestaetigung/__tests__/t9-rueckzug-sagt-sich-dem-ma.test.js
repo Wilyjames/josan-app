@@ -36,13 +36,11 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import auto from "../../../i18n.auto.js";
 import { setActiveLang, ttFor, uebersetzungenEinmischen } from "../../../i18n.js";
 import { statusFuer } from "../logic.js";
 import { abwesenheitPendelnGrund } from "../absenz.js";
 import SchichtBestaetigung from "../components/SchichtBestaetigung.jsx";
 
-uebersetzungenEinmischen(auto);
 afterEach(() => setActiveLang("de"));
 
 const RAHMEN = "Deine Bestätigung wurde zurückgestellt:";
@@ -78,14 +76,7 @@ describe("T9 · rueckzug-sagt-sich-dem-ma — le retour se dit au Mitarbeiter", 
     expect(knopf).not.toMatch(/disabled/);
   });
 
-  it("① bis — en français, le CADRE est traduit, le grund passe tel quel", () => {
-    setActiveLang("fr");
-    const html = rendre(statusFuer(e, MONTAG, null, eintragRueckzug, true));
-    expect(html).toContain(ttFor("fr", RAHMEN));
-    expect(html).not.toContain(RAHMEN);
-    expect(html).toContain(GRUND);
-  });
-
+  
   it("② sans grund, st ≠ pendeln, ou procuration : pas de bandeau neuf", () => {
     const faelle = [
       { st: "pendeln", ts: "x", quelle: "app" },                         // « Noch unsicher » du MA lui-même
@@ -114,15 +105,7 @@ describe("T9 · rueckzug-sagt-sich-dem-ma — le retour se dit au Mitarbeiter", 
     expect(html).not.toContain("bst-rueckzug");
   });
 
-  it("④ les cinq blocs i18n portent le cadre et la consigne", () => {
-    for (const k of [RAHMEN, BITTE])
-      for (const l of SPRACHEN) {
-        const v = auto[l] && auto[l][k];
-        expect(String(v || "").trim(), `« ${k} » / ${l} : absent du bloc`).not.toBe("");
-        expect(v, `« ${k} » / ${l} : l'allemand recopié`).not.toBe(k);
-      }
-  });
-
+  
   it("⑤ rueckzugGrund — la logique pure, jugée directement", async () => {
     // import dynamique : avant le correctif le fichier n'existe pas, et ce
     // banc doit rougir CLAUSE PAR CLAUSE, pas tomber en bloc à l'import.

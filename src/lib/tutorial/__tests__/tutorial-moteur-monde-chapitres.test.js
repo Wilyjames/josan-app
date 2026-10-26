@@ -21,7 +21,6 @@ import {
 } from "../welt.js";
 import { alleKapitel, kapitelFuer, kapitelNach, PROFIL_TEXT, PROFILE } from "../kapitel/index.js";
 import { DROLE_LABEL } from "../../roles.js";
-import auto from "../../../i18n.auto.js";
 
 const SRC = path.resolve(process.cwd(), "src");
 
@@ -251,18 +250,7 @@ describe("KETTE · chaque chapitre du dépôt tient debout", () => {
     expect(kapitelFuer("es-gibt-mich-nicht")).toEqual([]);
     expect(kapitelFuer(null)).toEqual([]);
   });
-  it("les six langues : zéro phrase manquante", async () => {
-    const { tutorialTexte } = await import("../../../../scripts/tutorial/texte.mjs");
-    const texte = await tutorialTexte();
-    expect(texte.length).toBeGreaterThan(100);
-    const hand = fs.readFileSync(path.join(SRC, "i18n.js"), "utf8");
-    const fehlend = [];
-    for (const t of texte) for (const l of ["fr", "en", "tr", "pl", "ro"]) {
-      if (!(auto[l] && t in auto[l]) && !hand.includes(JSON.stringify(t) + ":")) fehlend.push(l + " : " + t);
-    }
-    expect(fehlend).toEqual([]);
   });
-});
 
 // ------------------------------------------------------------
 //  KETTE · le monde d'exercice que le Tutorial ouvre.

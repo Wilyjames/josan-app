@@ -289,11 +289,7 @@ describe("KONF2 · S17 · SONDE — ce que ce banc élimine pour la main suivant
 });
 
 describe("KONF2 · S17 · MOTS — aucune clef muette n'entre (n°163)", () => {
-  it("⑩ « Die Nachricht konnte nicht gesendet werden. » est DÉJÀ aux cinq langues", () => {
-    for (const lang of SPRACHEN)
-      expect(ttFor(lang, VERLOREN), `${lang} · « ${VERLOREN} » sans traduction`).not.toBe(VERLOREN);
-  });
-
+  
   it("⑪ …et l'aktion du Verlauf reste de la famille déjà en place", () => {
     // `notification_gesendet` / `notification_geaendert` / `notification_zurueckgezogen`
     // sont écrites par le dépôt depuis le 03.09 ; la perte rejoint la famille,

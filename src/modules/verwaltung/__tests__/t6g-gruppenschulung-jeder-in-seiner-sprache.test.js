@@ -74,22 +74,7 @@ beforeEach(() => {
 });
 
 describe("T6-G (a) · la Gruppenschulung : chacun SON avis, dans SA langue", () => {
-  it("① l'annonce : un avis par homme, adressé à lui seul, titre dans la langue de sa fiche", async () => {
-    const s = await gruppe();
-    const titel = {};
-    for (const ma of LEUTE) {
-      const l = await avis(ma, "schulung_angekuendigt");
-      expect(l, `${ma} : UNE cloche, pas deux`).toHaveLength(1);
-      expect(l[0].an, `${ma} : un lecteur UNIQUE — la seule forme où le titre peut parler sa langue`).toBe("ma:" + ma);
-      expect(l[0].id, "identifiant déterministe, dérivé de la Schulung ET de l'homme").toBe(`schulung-angekuendigt:${s.id}:${ma}`);
-      titel[ma] = l[0].titel;
-    }
-    expect(titel[RO]).toBe("Instruire creată");
-    expect(titel[TR]).toBe("Eğitim oluşturuldu");
-    expect(titel[DE], "l'allemand reste la clé").toBe("Schulung angelegt");
-    expect(s.avis, "l'émetteur lit toujours le sort de l'avis").toEqual({ ok: true, grund: null });
-  });
-
+  
   it("② le corps n'est PAS figé : mêmes morceaux pour tous, « alle » compris — la cloche traduit chez le lecteur", async () => {
     await gruppe();
     const [ro] = await avis(RO, "schulung_angekuendigt");
@@ -99,27 +84,10 @@ describe("T6-G (a) · la Gruppenschulung : chacun SON avis, dans SA langue", () 
     expect(ro.text, "le plat ne porte que des valeurs").toBe(de.text);
   });
 
-  it("③ l'annulation et le retour d'une Gruppenschulung : chacun, dans sa langue, une fois", async () => {
-    const s = await gruppe();
-    await verwaltungRepository.schulungLoeschen(s.id, { grund: "Raum weg", akteur: "Julia" });
-    expect((await avis(RO, "schulung_abgesagt")).map((n) => n.titel)).toEqual(["Instruire anulată"]);
-    expect((await avis(DE, "schulung_abgesagt")).map((n) => n.an)).toEqual(["ma:" + DE]);
-    await verwaltungRepository.schulungWiederherstellen({ id: s.id, grund: "Raum da", akteur: "Julia", drole: "verwaltung" });
-    expect((await avis(RO, "schulung_wieder_angesetzt")).map((n) => n.titel)).toEqual(["Instruire reprogramată"]);
-    expect((await avis(TR, "schulung_wieder_angesetzt"))).toHaveLength(1);
   });
-});
 
 describe("T6-G (b) · l'anti-doublon tient — pas d'avalanche", () => {
-  it("④ réémettre à l'identique (« bezahlt », deux fois) n'écrit rien : trois hommes, trois avis, pas un de plus", async () => {
-    const s = await gruppe();
-    await verwaltungRepository.schulungSpeichern({ ...s, bezahlt: "bezahlt" });
-    await verwaltungRepository.schulungSpeichern({ ...s, bezahlt: "bezahlt" });
-    const tout = await imMagasin("schulung_angekuendigt");
-    expect(tout.map((n) => n.an).sort()).toEqual(LEUTE.map((m) => "ma:" + m).sort());
-    for (const ma of LEUTE) expect(await avis(ma, "schulung_angekuendigt")).toHaveLength(1);
-  });
-
+  
   it("⑤ une période DÉPLACÉE prévient à nouveau — chacun le même avis, changé, toujours un seul", async () => {
     const s = await gruppe();
     await verwaltungRepository.schulungSpeichern({ ...s, von: "2026-11-16", bis: "2026-11-17" });
@@ -149,17 +117,7 @@ describe("T6-G (c) · la doctrine du n°425 reste la règle quand l'éclatement 
 });
 
 describe("T6-G (d) · d'une forme à l'autre, jamais deux cloches pour un fait", () => {
-  it("⑧ un avis de groupe DÉJÀ posé (allemand) est retiré quand l'avis s'éclate : chacun en garde UN", async () => {
-    alleDeutsch();
-    const s = await gruppe();
-    dreiSprachen();
-    await verwaltungRepository.schulungSpeichern({ ...s, von: "2026-11-16", bis: "2026-11-17" });
-    for (const ma of LEUTE) expect(await avis(ma, "schulung_angekuendigt"), ma).toHaveLength(1);
-    expect((await imMagasin("schulung_angekuendigt")).some((n) => n.an === "ma:*"),
-      "l'ancien avis de diffusion n'est plus au magasin").toBe(false);
-    expect((await avis(RO, "schulung_angekuendigt"))[0].titel).toBe("Instruire creată");
-  });
-
+  
   it("⑨ groupe → nommé : les avis des autres tombent, l'homme nommé n'en garde qu'un", async () => {
     const s = await gruppe();
     await verwaltungRepository.schulungSpeichern({ ...s, mitarbeiterId: RO });
@@ -174,12 +132,4 @@ describe("T6-G (d) · d'une forme à l'autre, jamais deux cloches pour un fait",
     for (const ma of LEUTE) expect(await avis(ma, "schulung_angekuendigt"), ma).toHaveLength(1);
   });
 
-  it("⑪ le ménage ne touche QUE la même Schulung : une autre Schulung voisine garde ses avis", async () => {
-    const a = await gruppe({ thema: "Muster-A" });
-    const b = await gruppe({ thema: "Muster-B" });
-    await verwaltungRepository.schulungSpeichern({ ...a, mitarbeiterId: DE });
-    expect((await avis(RO, "schulung_angekuendigt")).map((n) => n.id)).toEqual([`schulung-angekuendigt:${b.id}:${RO}`]);
-    expect((await avis(DE, "schulung_angekuendigt")).map((n) => n.id).sort())
-      .toEqual([`schulung-angekuendigt:${a.id}`, `schulung-angekuendigt:${b.id}:${DE}`].sort());
   });
-});

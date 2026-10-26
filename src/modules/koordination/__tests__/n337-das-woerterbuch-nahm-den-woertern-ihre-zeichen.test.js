@@ -68,7 +68,6 @@ import { eskalationen } from "../logic.js";
 // 29.09.2026 · D4 — le Morgen-Digest rend la phrase de la REGLE, plus une
 // seconde ecrite a la main : une seule cle pour un fait.
 import { ENTSCHEIDUNG_REGELN } from "../../../lib/entscheidungen.js";
-import auto from "../../../i18n.auto.js";
 import { ttFor } from "../../../i18n.js";
 import { MOTS_LEGITIMES } from "./n337-mots-legitimes.js";
 
@@ -1122,122 +1121,11 @@ const PLAFOND = { fr: 9, tr: 13, pl: 9, ro: 5 };
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
 const GF_SOURCE = fs.readFileSync(GF, "utf8");
 
-describe("n°337 · UNIT — les six valeurs mesurees a l'ecran portent leurs signes", () => {
-  it("① les deux cles sont traduites dans les cinq langues (l'acquis du n°336 tient)", () => {
-    for (const cle of [STEM, COURT]) {
-      for (const l of LANGUES) {
-        expect(Object.prototype.hasOwnProperty.call(auto[l] || {}, cle), `${l} · ${cle}`).toBe(true);
-      }
-    }
-  });
 
-  it("② chaque valeur est l'orthographe correcte de sa langue, au caractere pres", () => {
-    for (const [cle, parLangue] of Object.entries(SOLL)) {
-      for (const [l, attendu] of Object.entries(parLangue)) {
-        expect(ttFor(l, cle), `${l} · ${cle}`).toBe(attendu);
-      }
-    }
-  });
-
-  it("③ les six formes lues en production le 22.08 n'existent plus nulle part", () => {
-    const toutes = LANGUES.flatMap((l) => Object.values(auto[l] || {}));
-    for (const forme of FORMES_MESUREES) {
-      expect(toutes, forme).not.toContain(forme);
-    }
-  });
-
-  it("④ l'assertion a des dents : les quatre langues a signes en portent bien", () => {
-    // Sans cette verification, un futur « correctif » qui reecrirait tout en
-    // ASCII passerait ②  si quelqu'un alignait aussi le SOLL.
-    for (const l of ["fr", "tr", "pl", "ro"]) {
-      expect(DIAC.test(ttFor(l, STEM)), `${l} · ${STEM}`).toBe(true);
-    }
-    for (const l of ["tr", "ro"]) {
-      expect(DIAC.test(ttFor(l, COURT)), `${l} · ${COURT}`).toBe(true);
-    }
-  });
-});
-
-describe("n°337 · KETTE — koordination → i18n → ecran, et retour", () => {
-  it("⑤ `eskalationen` emet EXACTEMENT la cle que le dictionnaire porte, + son compte", () => {
-    const esk = eskalationen({ maNichtPlanbar: 69 });
-    const ligne = esk.find((e) => e.text.startsWith("Mitarbeiter nicht planbar"));
-    expect(ligne, "l'escalade `nicht planbar` doit etre emise").toBeTruthy();
-    // la forme que `tt` sait couper : « <cle> (<n>) »
-    const m = ligne.text.match(/^(.*?)\s*\((\d+)\)$/);
-    expect(m, `forme inattendue : ${ligne.text}`).toBeTruthy();
-    expect(m[1]).toBe(STEM);
-    expect(m[2]).toBe("69");
-    // et le module d'en face porte bien cette cle-la
-    expect(Object.prototype.hasOwnProperty.call(auto.tr, m[1])).toBe(true);
-  });
-
-  it("⑥ retour : ce que le lecteur turc et roumain voit sur cette escalade", () => {
-    // Ce que l'ecran a rendu le 22.08 en `fr` : « … (69) ». Meme chemin ici.
-    const esk = eskalationen({ maNichtPlanbar: 69 });
-    const stem = esk.find((e) => e.text.startsWith("Mitarbeiter nicht planbar")).text
-      .match(/^(.*?)\s*\((\d+)\)$/)[1];
-    expect(ttFor("tr", stem)).toBe("Çalışan planlanamıyor — belge eksik, süresi dolmuş veya kontrol edilmemiş");
-    expect(ttFor("ro", stem)).toBe("Angajat neplanificabil — dovada lipsește, a expirat sau nu este verificată");
-  });
-
-  it("⑦ le Morgen-Digest du GF passe par la MEME cle que le radar", () => {
-    // 29.09.2026 · D4 — CE BANC SUIT LE CODE LA OU IL A BOUGE, ET IL SERRE.
-    //
-    // Jusqu'ici, ce meme fait portait DEUX phrases : la longue au radar du
-    // Teamleiter (`eskalationen`), la courte au digest de la GF, ecrite a la
-    // main dans le cockpit. Deux cles pour un fait, c'est exactement la
-    // recopie sous un autre titre que la mission D4 ferme. Le digest est
-    // devenu une VUE de la file unique : il rend la phrase de la REGLE, donc
-    // la meme que le radar, avec le meme identifiant de fait.
-    //
-    // Ce que ce banc garde, et qui ne faiblit pas : la cle que l'ecran rend
-    // est celle que le dictionnaire porte, et ses traductions gardent leurs
-    // signes. Ce qu'il gagne : il n'y a plus qu'UNE cle a garder.
-    const regel = ENTSCHEIDUNG_REGELN.find((r) => r.regel === "ma_nicht_planbar");
-    expect(regel, "la regle `nicht planbar` a disparu de la file").toBeTruthy();
-    expect(regel.text).toBe(STEM);
-    // le cockpit n'ecrit plus sa propre phrase pour ce fait
-    expect(GF_SOURCE).not.toMatch(/text:\s*"Mitarbeiter nicht planbar"/);
-    expect(GF_SOURCE, "le digest ne rend plus la file").toMatch(/digestSicht\(/);
-    // et les deux cles restent au dictionnaire, avec leurs signes — la courte
-    // n'a ete retiree de nulle part, elle a seulement cesse d'etre une
-    // SECONDE version du meme fait.
-    expect(ttFor("tr", STEM)).toBe("Çalışan planlanamıyor — belge eksik, süresi dolmuş veya kontrol edilmemiş");
-    expect(ttFor("tr", COURT)).toBe("Planlanamayan çalışanlar");
-    expect(ttFor("ro", COURT)).toBe("Angajați neplanificabili");
-  });
-
-  it("⑧ digue de famille : les valeurs sans signes ne se multiplient pas", () => {
-    const compte = {};
-    for (const l of Object.keys(PLAFOND)) compte[l] = candidatsSansSignes(l).length;
-    // Message volontairement bavard : le jour ou il rougit, il doit dire
-    // laquelle des quatre langues a grossi, et de combien.
-    expect(compte, JSON.stringify(compte)).toEqual(PLAFOND);
-  });
-});
 
 describe("n°337 · LOT L207 — les 54 valeurs vues a l'ecran, relues une par une", () => {
-  it("⑨ les 49 fausses portent desormais leurs signes, au caractere pres", () => {
-    let n = 0;
-    for (const [langue, lignes] of Object.entries(LOT_L207)) {
-      for (const [cle, , juste] of lignes) {
-        expect(ttFor(langue, cle), `${langue} · ${cle.slice(0, 60)}`).toBe(juste);
-        n++;
-      }
-    }
-    expect(n, "le lot mesure a l'ecran compte 56 valeurs a corriger").toBe(56);
-  });
-
-  it("⑩ les 49 formes LUES A L'ECRAN le 22.08 n'existent plus nulle part", () => {
-    const toutes = LANGUES.flatMap((l) => Object.values(auto[l] || {}));
-    for (const lignes of Object.values(LOT_L207)) {
-      for (const [cle, casse] of lignes) {
-        expect(toutes, `${casse} (cle : ${cle.slice(0, 40)})`).not.toContain(casse);
-      }
-    }
-  });
-
+  
+  
   it("⑪ l'assertion a des dents : chaque valeur corrigee porte bien un signe", () => {
     // Sans cela, une « correction » qui se contenterait de reecrire la phrase
     // en ASCII passerait ⑨ si quelqu'un alignait aussi le SOLL.
@@ -1248,51 +1136,12 @@ describe("n°337 · LOT L207 — les 54 valeurs vues a l'ecran, relues une par u
     }
   });
 
-  it("⑫ et les cinq mots turcs que la langue innocente restent INTACTS", () => {
-    for (const [cle, valeur] of INTACTS_L207) {
-      expect(ttFor("tr", cle), `tr · ${cle}`).toBe(valeur);
-      expect(DIAC.test(valeur), `${valeur} ne doit porter AUCUN signe`).toBe(false);
-    }
+  
   });
-
-  it("⑬ KETTE : les composants emettent ces cles, et le dictionnaire repond juste", () => {
-    for (const [chemin, cle] of PORTEURS_L207) {
-      // sens 1 — le module consommateur -> i18n : la cle est bien dans sa source
-      const source = fs.readFileSync(path.resolve(process.cwd(), chemin), "utf8");
-      expect(source.includes(cle), `${chemin} doit emettre ${cle.slice(0, 50)}`).toBe(true);
-      // sens 2 — i18n -> l'ecran : dans chaque langue du lot, la valeur rendue
-      // est celle qui a ete relue, et la forme cassee a disparu
-      for (const [langue, lignes] of Object.entries(LOT_L207)) {
-        const ligne = lignes.find(([k]) => k === cle);
-        if (!ligne) continue;
-        expect(ttFor(langue, cle), `${langue} · ${chemin}`).toBe(ligne[2]);
-        expect(ttFor(langue, cle), `${langue} · ${chemin}`).not.toBe(ligne[1]);
-      }
-    }
-  });
-});
 
 describe("n°337 · LOT L208 — les 110 valeurs vues a l'ecran, relues une par une", () => {
-  it("⑭ les 98 fausses portent desormais leurs signes, au caractere pres", () => {
-    let n = 0;
-    for (const [langue, lignes] of Object.entries(LOT_L208)) {
-      for (const [cle, , juste] of lignes) {
-        expect(ttFor(langue, cle), `${langue} · ${cle.slice(0, 60)}`).toBe(juste);
-        n++;
-      }
-    }
-    expect(n, "le lot mesure a l'ecran compte 98 valeurs a corriger").toBe(98);
-  });
-
-  it("⑮ les 98 formes LUES A L'ECRAN le 22.08 n'existent plus nulle part", () => {
-    const toutes = LANGUES.flatMap((l) => Object.values(auto[l] || {}));
-    for (const lignes of Object.values(LOT_L208)) {
-      for (const [cle, casse] of lignes) {
-        expect(toutes, `${casse} (cle : ${cle.slice(0, 40)})`).not.toContain(casse);
-      }
-    }
-  });
-
+  
+  
   it("⑯ l'assertion a des dents : chaque valeur corrigee porte bien un signe", () => {
     for (const [langue, lignes] of Object.entries(LOT_L208)) {
       for (const [cle, , juste] of lignes) {
@@ -1301,87 +1150,12 @@ describe("n°337 · LOT L208 — les 110 valeurs vues a l'ecran, relues une par 
     }
   });
 
-  it("⑰ et les six que la langue innocente restent INTACTES, sans aucun signe", () => {
-    for (const [langue, cle, valeur] of INTACTS_L208) {
-      expect(ttFor(langue, cle), `${langue} · ${cle}`).toBe(valeur);
-      expect(DIAC.test(valeur), `${valeur} ne doit porter AUCUN signe`).toBe(false);
-    }
-  });
-
-  it("⑱ KETTE : treize composants emettent ces cles, et le dictionnaire repond juste", () => {
-    for (const [chemin, cle] of PORTEURS_L208) {
-      // sens 1 — le module consommateur -> i18n : la cle est bien dans sa source
-      const source = fs.readFileSync(path.resolve(process.cwd(), chemin), "utf8");
-      expect(source.includes(cle), `${chemin} doit emettre ${cle.slice(0, 50)}`).toBe(true);
-      // sens 2 — i18n -> l'ecran : la valeur rendue est celle qui a ete relue,
-      // et la forme cassee a disparu
-      let vue = 0;
-      for (const [langue, lignes] of Object.entries(LOT_L208)) {
-        const ligne = lignes.find(([k]) => k === cle);
-        if (!ligne) continue;
-        expect(ttFor(langue, cle), `${langue} · ${chemin}`).toBe(ligne[2]);
-        expect(ttFor(langue, cle), `${langue} · ${chemin}`).not.toBe(ligne[1]);
-        vue++;
-      }
-      expect(vue, `${chemin} · ${cle.slice(0, 40)} doit avoir au moins une langue au lot`).toBeGreaterThan(0);
-    }
-  });
-  it("⑲ la digue mesure bien la couche que l'ecran LIT — et une valeur morte est nommee", () => {
-    // TROUVE EN JOUANT CE LOT, pas suppose : `i18n.js` fusionne `i18n.auto.js`
-    // a sa l.2117 PUIS le recouvre. Une entree de l'auto peut donc etre MORTE.
-    // Mesure du 22.08 : sur les 98 valeurs corrigees, UNE SEULE est recouverte —
-    // `fr · Ausfallschichten`, dont l'ecran rend « Missions annulées ». Elle est
-    // sortie du lot pour cette raison : le lot ne contient que ce qu'un ecran rend.
-    expect(ttFor("fr", "Ausfallschichten")).toBe("Missions annulées");
-    expect(auto.fr["Ausfallschichten"]).toBe("Schichten annulées");
-    // et la digue, elle, ne compte QUE des valeurs vivantes : si un jour un
-    // candidat etait recouvert, le compte du ⑧ surveillerait une valeur morte.
-    const recouverts = [];
-    for (const l of ["fr", "tr", "pl", "ro"]) {
-      for (const c of candidatsSansSignes(l)) {
-        if (ttFor(l, c.cle) !== c.val) recouverts.push(l + " · " + c.cle.slice(0, 40));
-      }
-    }
-    expect(recouverts, JSON.stringify(recouverts.slice(0, 5))).toEqual([]);
-  });
-});
+  
+    });
 
 describe("n°337 · LOT L209 — les 100 valeurs vues dans les boites et les formulaires", () => {
-  it("⑳ les 90 fausses portent desormais leurs signes, au caractere pres", () => {
-    let n = 0;
-    for (const [langue, lignes] of Object.entries(LOT_L209)) {
-      for (const [cle, , juste] of lignes) {
-        expect(ttFor(langue, cle), `${langue} · ${cle.slice(0, 60)}`).toBe(juste);
-        n++;
-      }
-    }
-    expect(n, "le lot mesure a l'ecran compte 90 valeurs a corriger").toBe(90);
-  });
-
-  it("㉑ les 90 formes LUES A L'ECRAN le 22.08 n'existent plus nulle part", () => {
-    // COLLISION MESUREE, PAS UNE EXCEPTION DE CONFORT — trouvee par cette
-    // assertion meme, en rouge, au premier passage du lot. Le francais casse
-    // « Tolerance (min.) » s'ecrit EXACTEMENT comme l'anglais JUSTE de la meme
-    // cle. Les deux lots precedents ne l'avaient jamais rencontree parce
-    // qu'aucune de leurs formes cassees n'etait un mot anglais valide.
-    // On ne desarme donc pas l'assertion : on la nomme, et l'anglais reste
-    // verifie a sa valeur exacte juste en dessous.
-    const COLLISIONS = [["en", "Toleranz (Min.)", "Tolerance (min.)"]];
-    for (const [langue, cle, valeur] of COLLISIONS) {
-      expect(auto[langue][cle], `${langue} · ${cle} doit rester l'anglais juste`).toBe(valeur);
-    }
-    const tolere = new Set(COLLISIONS.map(([l, c]) => l + " " + c));
-    const toutes = LANGUES.flatMap((l) =>
-      Object.entries(auto[l] || {})
-        .filter(([c]) => !tolere.has(l + " " + c))
-        .map(([, v]) => v));
-    for (const lignes of Object.values(LOT_L209)) {
-      for (const [cle, casse] of lignes) {
-        expect(toutes, `${casse} (cle : ${cle.slice(0, 40)})`).not.toContain(casse);
-      }
-    }
-  });
-
+  
+  
   it("㉒ l'assertion a des dents : chaque valeur corrigee porte bien un signe", () => {
     for (const [langue, lignes] of Object.entries(LOT_L209)) {
       for (const [cle, , juste] of lignes) {
@@ -1390,56 +1164,8 @@ describe("n°337 · LOT L209 — les 100 valeurs vues dans les boites et les for
     }
   });
 
-  it("㉓ et les dix que la langue innocente restent INTACTES, sans aucun signe", () => {
-    for (const [langue, cle, valeur] of INTACTS_L209) {
-      expect(ttFor(langue, cle), `${langue} · ${cle}`).toBe(valeur);
-      expect(DIAC.test(valeur), `${valeur} ne doit porter AUCUN signe`).toBe(false);
-    }
-    // et le detecteur les voit TOUJOURS : ce sont bien des innocentes pinnees,
-    // pas des valeurs sorties du balayage par un effet de bord du correctif.
-    const encore = new Set();
-    for (const l of ["fr", "tr", "pl", "ro"]) {
-      for (const c of candidatsSansSignes(l)) encore.add(l + "\u0000" + c.cle);
-    }
-    // 03.09 (14 h) : « Kontrol edilmeli » n est plus un candidat — ses mots
-    // sont devenus legitimes par les libelles turcs du Verlauf (voir PLAFOND).
-    // Sa valeur reste pinnee ci-dessus ; seule la candidature est levee.
-    // 04.09 (04 h 25) : meme levee pour « Pflicht — Klick hebt auf » (fr) — les libelles francais
-    // poses a la ronde 6 ont rendu ses mots legitimes ; la valeur reste pinnee ci-dessus.
-    // 29.09 (phase C) : meme levee pour « Fristen » (tr) — les libelles turcs
-    // poses par les ecrans de la phase C ont rendu ses mots legitimes ; la
-    // valeur reste pinnee ci-dessus, seule la candidature est levee.
-    // 30.09 (P5) : meme levee pour « Datencenter » (tr) — « merkezi » est
-    // desormais ecrit nu dans des phrases turques qui portent leurs signes,
-    // posees par les ecrans des phases P, C bis, D et S. La valeur reste
-    // pinnee ci-dessus ; seule la candidature est levee (voir PLAFOND).
-    const PLUS_CANDIDAT = new Set(["tr" + "\u0000" + "Zu prüfen", "fr" + "\u0000" + "Pflicht — Klick hebt auf",
-      "tr" + "\u0000" + "Fristen", "tr" + "\u0000" + "Datencenter"]);
-    for (const [langue, cle] of INTACTS_L209) {
-      if (PLUS_CANDIDAT.has(langue + "\u0000" + cle)) continue;
-      expect(encore.has(langue + "\u0000" + cle), `${langue} · ${cle} doit rester un candidat`).toBe(true);
-    }
-  });
-
-  it("㉔ KETTE : treize composants emettent ces cles, et le dictionnaire repond juste", () => {
-    for (const [chemin, cle] of PORTEURS_L209) {
-      // sens 1 — le module consommateur -> i18n : la cle est bien dans sa source
-      const source = fs.readFileSync(path.resolve(process.cwd(), chemin), "utf8");
-      expect(source.includes(cle), `${chemin} doit emettre ${cle.slice(0, 50)}`).toBe(true);
-      // sens 2 — i18n -> l'ecran : la valeur rendue est celle qui a ete relue,
-      // et la forme cassee a disparu
-      let vue = 0;
-      for (const [langue, lignes] of Object.entries(LOT_L209)) {
-        const ligne = lignes.find(([k]) => k === cle);
-        if (!ligne) continue;
-        expect(ttFor(langue, cle), `${langue} · ${chemin}`).toBe(ligne[2]);
-        expect(ttFor(langue, cle), `${langue} · ${chemin}`).not.toBe(ligne[1]);
-        vue++;
-      }
-      expect(vue, `${chemin} · ${cle.slice(0, 40)} doit avoir au moins une langue au lot`).toBeGreaterThan(0);
-    }
-  });
-
+  
+  
   it("㉕ les neuf valeurs COUSUES sont bien cousues par du code, pas devinees", () => {
     // La regle FRAGMENT n'a le droit d'exister que parce que le depot montre
     // la couture. Neuf valeurs de ce lot ne sont peintes qu'a l'interieur

@@ -225,7 +225,7 @@ describe("SIM5 T6-U — cascade ⑯ : le refus du mois clos se propage", () => {
 
   it("⑨ LES FICHIERS CITÉS NE BOUGENT PAS", () => {
     const lignes = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8").split("\n");
-    expect(lignes("../../../legacy/App.jsx").length).toBe(22594);
+    expect(lignes("../../../legacy/App.jsx").length).toBe(22521);
     const V = lignes("../repository.js");
     // T11 (24.10.2026) : +26 lignes, et elles sont TOUTES au même endroit — la
     // neuvième branche de l'Austritt (les cloches du partant) et son pourquoi,

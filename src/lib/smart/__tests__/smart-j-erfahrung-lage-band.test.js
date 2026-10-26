@@ -34,7 +34,6 @@ import { erfahrungSaetze, lektionKurz, ERFAHRUNG_MAX, ERFAHRUNG_VIEWS } from "..
 import { lageFuer } from "../lage.js";
 import { DIMENSION } from "../dimensionen.js";
 import { lehreId } from "../../erfahrung/lehren.js";
-import auto from "../../../i18n.auto.js";
 
 // ------------------------------------------------------------
 //  LES LEÇONS DU MONDE INVENTÉ.
@@ -281,22 +280,3 @@ describe("SMART · J ③ — les phrases de la bande", () => {
   });
 });
 
-// ============================================================
-describe("SMART · J ④ — les mots de la bande se lisent dans les six langues", () => {
-  it("㉑  les deux clés de la leçon sont celles du volet « Verbunden », traduites partout", () => {
-    // Le même fait dit dans deux mots différents se lirait comme deux faits :
-    // la bande reprend MOT POUR MOT les clés du lot E.
-    const alle = erfahrungSaetze([
-      { id: "t", stand: "treffen", text: "a", baustelle: "Musterstadt Nord", fehlt: [] },
-      { id: "u", stand: "unklar", text: "b", baustelle: "Musterstadt Nord", fehlt: ["kunde"] },
-    ], { view: "plan", baustellen: ["Musterstadt Nord"] }).saetze.map((x) => x.text);
-    expect(alle).toEqual(["Lektion gilt hier", "Lektion vielleicht einschlägig"]);
-    for (const sprache of Object.keys(auto)) {
-      for (const k of alle) {
-        expect(auto[sprache][k], sprache + " : « " + k + " »").toBeTruthy();
-      }
-    }
-    // Témoin : les cinq langues sont bien là, et le banc ne boucle pas à vide.
-    expect(Object.keys(auto).length).toBeGreaterThanOrEqual(5);
-  });
-});

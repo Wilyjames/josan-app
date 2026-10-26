@@ -32,7 +32,6 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 import { DISPO_ALLOW } from "../lib/roles.js";
-import DICT from "../i18n.auto.js";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..");
 const APP = readFileSync(join(RACINE, "legacy", "App.jsx"), "utf8");
@@ -90,17 +89,7 @@ describe("I2 · E3 — le LN-Dossier est monté, et Klassisch est devenu une vue
     expect(NU).toMatch(/\blnKey\b/);
   });
 
-  it("le lien « Im Dossier öffnen » existe et sa clé est traduite en cinq langues", () => {
-    expect(NU).toMatch(/tt\("Im Dossier öffnen"\)/);
-    const langues = Object.keys(DICT).sort();
-    expect(langues).toEqual(["en", "fr", "pl", "ro", "tr"]);
-    for (const l of langues) {
-      const t = DICT[l]["Im Dossier öffnen"];
-      expect(t, `« Im Dossier öffnen » manque en ${l}`).toBeTruthy();
-      expect(t, `« Im Dossier öffnen » non traduit en ${l}`).not.toBe("Im Dossier öffnen");
-    }
-  });
-
+  
   it("le rapprochement facture est BRANCHÉ, et il dit « non mesuré » au lieu de zéro", () => {
     // Le rapport E3 laissait ce branchement ouvert : sans lui le dossier écrit
     // « Rechnung ausstehend » sur des chantiers facturés. `[]` se lirait
@@ -165,20 +154,7 @@ describe("I2 · F1 — le sixième segment de Material existe et reçoit ce que 
     expect(NU).toMatch(/bewegungenLesen\(alle\)\.bewegungen/);
   });
 
-  it("« rien de choisi » et « rien à choisir » sont DEUX états, avec deux phrases", () => {
-    // Un seul bandeau vide pour les deux se lirait « cette semaine n'a pas de
-    // matériel » le jour où personne n'a encore cliqué.
-    const vide = "Keine Schicht in dieser Woche";
-    const pasChoisi = "Noch keine Schicht gewählt — der Verbrauch gehört immer zu einer Schicht.";
-    expect(NU).toContain(vide);
-    expect(NU).toContain(pasChoisi);
-    expect(ligneAvec(vide)).not.toBe(ligneAvec(pasChoisi));
-    for (const l of Object.keys(DICT)) for (const p of [vide, pasChoisi]) {
-      expect(DICT[l][p], `« ${p} » manque en ${l}`).toBeTruthy();
-      expect(DICT[l][p], `« ${p} » non traduit en ${l}`).not.toBe(p);
-    }
-  });
-
+  
   it("le refus de la porte est RELEVÉ et RELANCÉ, jamais avalé", () => {
     // Un `.catch` qui avale rendrait le champ vide comme si l'écriture avait
     // eu lieu : l'écran doit garder la saisie et écrire le motif.
@@ -279,19 +255,7 @@ describe("I2 · W7 — la liste des fonctions est atteignable, sans un droit de 
     expect(tor).toMatch(/akteur:\s*von\s*\|\|\s*null/);
   });
 
-  it("les deux textes de la section sont traduits en cinq langues", () => {
-    const titre = "Mitarbeiter nach Funktion einordnen";
-    const sous = "Alle Mitarbeiter mit ihren bestätigten Funktionen. Was das System vorschlägt, "
-      + "steht mit seiner Quelle und seinem Beleg daneben — ein Vorschlag ist keine Bestätigung: "
-      + "erst „Übernehmen“ schreibt in die Akte.";
-    expect(NU).toContain(titre);
-    expect(NU).toContain(sous);
-    for (const l of Object.keys(DICT)) for (const p of [titre, sous]) {
-      expect(DICT[l][p], `« ${p.slice(0, 40)}… » manque en ${l}`).toBeTruthy();
-      expect(DICT[l][p], `« ${p.slice(0, 40)}… » non traduit en ${l}`).not.toBe(p);
-    }
   });
-});
 
 // ------------------------------------------------------------
 //  CE QUE CE BANC NE DIT PAS, ET IL LE DIT

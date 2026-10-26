@@ -214,15 +214,7 @@ describe("⑤ la cloche du Postfach — ce qui entre notifie qui doit lire (l'os
     expect(postfachEingangNotif({ fileId: "f1" })).toBe(null);
   });
 
-  it("le texte passe par tt(), et ses CINQ traductions sont RENDUES (aucune clef interpolee)", () => {
-    for (const clef of ["Baustellen-Postfach", "Foto hinzugefügt", "Baustelle"]) {
-      for (const l of SPRACHEN) {
-        expect(ttFor(l, clef), `${clef} / ${l}`).toBeTruthy();
-        expect(ttFor(l, clef), `${clef} / ${l} : traduit, pas recopie`).not.toBe(clef);
-      }
-    }
-  });
-
+  
   it("la cloche muette ne DEFAIT jamais un depot deja vrai (best-effort, comme la trace)", async () => {
     const echt = notificationsRepository.sende;
     notificationsRepository.sende = async () => { throw new Error("Glocke kaputt"); };

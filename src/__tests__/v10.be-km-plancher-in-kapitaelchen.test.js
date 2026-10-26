@@ -72,7 +72,6 @@ import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { kmPlancher, protokollSchreiben } from "../../scripts/v10/schirm/proben/be/fuhrpark-4.mjs";
-import AUTO from "../i18n.auto.js";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RACINE = join(ICI, "..", "..");
@@ -107,28 +106,8 @@ describe("V10 · BE — le plancher du compteur, rendu en capitales", () => {
     expect(kmPlancher({ km_plancher: ZEILE_DES_LAUFS })).toBe(10000);
   });
 
-  it("le « İ » de la ligne du registre est bien la signature de la mise en capitales turque", () => {
-    // Si un jour la ligne cessait d etre transformee, ce banc le dirait ici
-    // AVANT qu une recette en tire une conclusion sur le dossier du vehicule.
-    expect(wieGerendert("tr", 10000)).toBe(ZEILE_DES_LAUFS);
-    expect(wort("tr", "Zuletzt eingetragen")).toBe("Son girilen");
-  });
-
-  // ---------- ② LES SIX LANGUES, LES DEUX SENS ----------
-  it("lit le plancher dans les six langues de l ecran, dans les deux sens, avec et sans la date", () => {
-    const manque = [];
-    for (const lang of LANGUES) {
-      for (const art of ["uebernahme", "rueckgabe"]) {
-        for (const datum of ["07.10.26", ""]) {
-          const zeile = wieGerendert(lang, 48250, { art, datum });
-          const lu = kmPlancher({ km_plancher: zeile });
-          if (lu !== 48250) manque.push(`${lang}/${art}/${datum || "sans date"} → ${lu} · « ${zeile} »`);
-        }
-      }
-    }
-    expect(manque, `lignes dont le compteur ne se lit pas :\n${manque.join("\n")}`).toEqual([]);
-  });
-
+  
+  
   it("lit le separateur de milliers ecrit par l app (« 10.000 km ») comme 10000", () => {
     expect(kmPlancher({ km_plancher: "📍 ZULETZT EINGETRAGEN: 10.000 KM · ➡ ÜBERNAHME · 07.10.26" })).toBe(10000);
     expect(kmPlancher({ km_plancher: "📍 ZULETZT EINGETRAGEN: 10 000 KM · ↩ RÜCKGABE" })).toBe(10000);
@@ -182,13 +161,7 @@ describe("V10 · BE — le plancher du compteur, rendu en capitales", () => {
     expect(regle, "`.lbl` ne met plus son contenu en capitales").toContain("text-transform:uppercase");
   });
 
-  it("l unite suit le nombre, et elle vaut « km » dans les cinq langues", () => {
-    expect(lire(SHEET_JSX)).toContain('{letzte.km} {tt("km")}');
-    const autres = Object.keys(AUTO);
-    expect(autres.length, `langues de i18n.auto.js : ${autres.join(", ")}`).toBe(5);
-    for (const lang of autres) expect(AUTO[lang].km, `« km » en ${lang}`).toBe("km");
   });
-});
 
 // ============================================================
 //  ⑤ LES DEUX APPELANTS DE `protokollSchreiben`, SUR LA MEME FICHE

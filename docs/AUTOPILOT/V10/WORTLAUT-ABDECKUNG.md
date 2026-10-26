@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-10-25 08:20.
+Compile le 2026-10-26 19:00.
 
 ## Le compte
 
@@ -12,7 +12,7 @@ autres, 526 portent au moins une preuve (citation au code
 livre, Revier a la table, dossier) ; 3 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
-Et sur ces 526, 133 ne tiennent qu'a une REVENDICATION de Revier,
+Et sur ces 526, 134 ne tiennent qu'a une REVENDICATION de Revier,
 sans une seule citation au code ni un dossier. Ce n'est pas une dette (le
 travail hors de src, clause 491, n'a pas d'autre preuve possible), mais ce
 n'est pas la meme chose qu'une preuve qu'on peut aller lire : elles ont leur
@@ -142,6 +142,7 @@ aller lire, et le compte ne doit pas monter en silence.
 394 · AUCUNE COMMANDE N'EST LAISSÉE À WILFRID : CETTE FENÊTRE CORRIGE TOUT
 397 · LE LECTEUR DE LA DISPO EST ADAPTÉ À « EINSATZPLANUNG DISPO 2026 (3).XLSX »,
 398 · TOUS LES ROUGES SE CORRIGENT EN AMONT DE LA CHAÎNE, PAS APRÈS.
+403 · L'APPLICATION S'ADAPTE À TOUTES LES TAILLES D'ÉCRAN SANS PROBLÈME, TOTALEMENT RESPONSIVE, ET RESTE HARMONIEUSE
 405 · LE MODE SOMBRE EST AMÉLIORÉ ET OPTIMISÉ.
 414 · KW 41 ET 42 : L'EXCEL FAIT FOI, LE VÉCU EST GARDÉ, ET L'ÉCRITURE A ÉTÉ
 415 · LA MAQUETTE DU WOCHENPLAN SE CONSTRUIT. Lu comme un feu vert pour
@@ -184,7 +185,7 @@ aller lire, et le compte ne doit pas monter en silence.
 
 | n | titre (tronque) | preuve | Revier | fichiers de code | dossiers |
 |---|---|---|---|---|---|
-| 5 | FAHRZEUG-QR SELF-SERVICE : le Mitarbeiter peut PRENDRE la voiture quand le Fuhrpark-Manager n'est PAS là — par QR | code | — | 8 | — |
+| 5 | FAHRZEUG-QR SELF-SERVICE : le Mitarbeiter peut PRENDRE la voiture quand le Fuhrpark-Manager n'est PAS là — par QR | code | — | 7 | — |
 | 6 | UPLOAD ÜBERGABEPROTOKOLL À LA ZUORDNUNG : à l'endroit où l'on ASSIGNE les voitures aux Mitarbeiter, pouvoir UPLOA | code | — | 9 | — |
 | 8 | KRAFTSTOFF-RÜCKZAHLUNG : le carburant DÉJÀ ENVOYÉ à un Mitarbeiter doit être REMBOURSÉ par lui quand (a) son Schi | code | — | 1 | — |
 | 9 | TOUT le paquet Fuhrpark en MENUS PRINCIPAUX du tiroir (pas enfoui dans une vue) : Übergabe-Protokolle, Fahrzeugpo | code | — | 1 | — |
@@ -200,7 +201,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 22 | Dans le DATENCENTER, chaque document doit être VISIONNABLE (aperçu à | code | R22 | 3 | — |
 | 23 | Le KRAFTSTOFF-MANAGER a accès COMPLET au FUHRPARK, mais en LECTURE | code | R12 | 22 | — |
 | 24 | LA DIFFÉRENCE DU TANKBELEG SE SOLDE, ET LA DETTE SE REMET À ZÉRO. | code | R3 | 54 | — |
-| 25 | LA CONVERSATION AUTOUR DU TANKBELEG DOIT ÊTRE VISIBLE ET RÉPONDABLE | code | R3 | 43 | — |
+| 25 | LA CONVERSATION AUTOUR DU TANKBELEG DOIT ÊTRE VISIBLE ET RÉPONDABLE | code | R3 | 42 | — |
 | 26 | LA RÉPARTITION DES COÛTS EST FAUSSE — IL FAUT UN PANNEAU QUI LA RÈGLE. | code | R19 | 1 | — |
 | 27 | MÊME CHOSE POUR LA PSA & LA KLEIDUNG. IL FAUT UN INVENTAIRE DES COÛTS : | code+dossier | R7 | 2 | R07 |
 | 28 | SUPPRIMER UNE SCHICHT DEPUIS SA MINIATURE DOIT DEMANDER CONFIRMATION. | Revier seul | R8 | 0 | — |
@@ -220,8 +221,8 @@ aller lire, et le compte ne doit pas monter en silence.
 | 42 | LA DÉMO PARTAGÉE, EN LIGNE, BRANCHÉE PAR LE SEUL MASTER. | code+dossier | R25 | 3 | R25 |
 | 43 | LA GRANDE RECETTE FINALE — DES TESTS ULTRA-PUISSANTS, SANS AGENTS. | code | METHODE-v10 | 1 | — |
 | 44 | TOUS LES MODULES : OPTIMISÉS ET RESTRUCTURÉS. | code | METHODE-v10 | 6 | — |
-| 45 | UNTERKUNFT, VERSION COMPLÈTE. | code | R13 | 20 | — |
-| 46 | L'ÜBERZEIT SE RÈGLE PAR MITARBEITER. | code | R4 | 7 | — |
+| 45 | UNTERKUNFT, VERSION COMPLÈTE. | code | R13 | 19 | — |
+| 46 | L'ÜBERZEIT SE RÈGLE PAR MITARBEITER. | code | R4 | 6 | — |
 | 47 | QUATRE CHANTIERS OUVERTS, COMMANDÉS : | code | METHODE-v10 | 9 | — |
 | 48 | LA MISSION EN 28 BLOCS — LA MÉTHODE DEVIENT LOI. | Revier seul | METHODE-v10 | 0 | — |
 | 49 | LA CLÔTURE D'UN BLOC RÉPÈTE LE WORTLAUT MOT À MOT. | Revier seul | METHODE-v10 | 0 | — |
@@ -319,7 +320,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 141 | BLANC SUR BLANC : LE TEXTE EST LÀ, IL NE SE VOIT PLUS. | Revier seul | OEIL | 0 | — |
 | 142 | UNE SECTION SANS CORPS COLLE SON CONTENU AU BORD. | Revier seul | OEIL | 0 | — |
 | 143 | LE BÜRO EST UNE PAIE COMPLÈTE, ET ELLE NE SE MÉLANGE PAS À CELLE DU | code+dossier | R1 | 10 | R01 |
-| 144 | LE REPORT (UEBERTRAG) VERFAELLT AM 30.03 — TRANCHE PAR WILFRID. | code | R4 | 2 | — |
+| 144 | LE REPORT (UEBERTRAG) VERFAELLT AM 30.03 — TRANCHE PAR WILFRID. | code | R4 | 1 | — |
 | 152 | FEIERTAG — TROIS CAS, ET LE BÜRO FAIT EXCEPTION. CORRECTION DE | code | R1 | 6 | — |
 | 153 | URLAUB ET KRANKSCHREIBUNG — LE SEUL CONTRAT VOLLZEIT Y A DROIT. | code | R4 | 1 | — |
 | 154 | ÜBERZEIT — TOUJOURS AU COMPTEUR, ET REPORTÉES AU MOIS SUIVANT. | code | R4 | 13 | — |
@@ -363,7 +364,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 192 | DANS MITTEILUNGEN, LES CHATS ARCHIVÉS VONT TOUT EN BAS. Wilfrid, le | code | — | 1 | — |
 | 193 | LA DOCUMENTATION SE LIT SUR UNE FEUILLE ET DIT TOUT. Wilfrid, le | code | — | 1 | — |
 | 194 | LES DONNÉES DE DÉMO COUVRENT TOUTE L'APP. Wilfrid, le 11.09.2026 à | code | — | 1 | — |
-| 195 | LA DOCUMENTATION EST LA VIE DE L'APP, PAS SES CHANGEMENTS. Cette | code | — | 12 | — |
+| 195 | LA DOCUMENTATION EST LA VIE DE L'APP, PAS SES CHANGEMENTS. Cette | code | — | 11 | — |
 | 196 | LE VERLAUF EST REMIS À ZÉRO. Wilfrid, le 12.09.2026 : « VERLAUF — | code | — | 2 | — |
 | 197 | LES QUINZE DÉCISIONS DU CONCEPT DE DOCUMENTATION SONT PRISES, DANS | code | — | 4 | — |
 | 198 | TROIS CHROME À LA FOIS. L'ordre fixe le plafond du pool de | Revier seul | METHODE-v10 | 0 | — |
@@ -387,61 +388,61 @@ aller lire, et le compte ne doit pas monter en silence.
 | 216 | UNE ATTRIBUTION SE PROUVE PAR UNE SOURCE INDÉPENDANTE, PAS PAR SA | code | METHODE-v10 | 1 | — |
 | 217 | LA SORTIE D'USINE, CE QU'ELLE EMPORTE ET CE QU'ELLE LAISSE : DEUX | code | — | 3 | — |
 | 218 | LES PDF SONT DE NOUVEAU PERMIS. L'ordre du 17.09 visait un concept | code | — | 1 | — |
-| 219 | LE CONCEPT DE PROFESSIONNALISATION COMPLÈTE EST ACCEPTÉ, ET CHAQUE | code | — | 115 | — |
+| 219 | LE CONCEPT DE PROFESSIONNALISATION COMPLÈTE EST ACCEPTÉ, ET CHAQUE | code | — | 114 | — |
 | 220 | ATWS : LE NOMBRE DE BOX À CÔTÉ DE LA QUANTITÉ, ET POUR LES ATWS | code | — | 14 | — |
 | 221 | LES DEUX MONDES AU MÊME NIVEAU, TOUJOURS, ET À TOUS LES ÉTAGES. | code | — | 1 | — |
 | 222 | LE LOHN-MANAGER RÉAJUSTE LES HEURES DE TOUT LE MONDE, ET TOUT ÉCART | code | — | 17 | — |
 | 223 | LES ONZE RÈGLES OUVERTES REÇOIVENT LEUR RÉPONSE. Ce qui est RÈGLE | code | — | 24 | — |
-| 224 | SIX RÉPONSES, SIX RÈGLES. ① « Helfer » sans autre précision vaut | code | — | 18 | — |
+| 224 | SIX RÉPONSES, SIX RÈGLES. ① « Helfer » sans autre précision vaut | code | — | 17 | — |
 | 225 | LES STAMMDATEN DE PRODUCTION : LE BLOC FAIT FOI, LES DIX DE LA TABLE | code | — | 1 | — |
-| 226 | UPDATE 17 : LA SAISIE DES HEURES DE CHANTIER EST CENTRALISÉE. Ce | code | — | 47 | — |
-| 227 | UPDATE 17 BIS : LE BÜRO-KALENDER, LA SAISIE PAR EXCEPTION. Ce que | code | — | 7 | — |
-| 228 | LE RENDU PREMIUM, POUR TOUT CE QUI EST LIVRÉ ET TOUT CE QUI LE SERA. | code | — | 44 | — |
+| 226 | UPDATE 17 : LA SAISIE DES HEURES DE CHANTIER EST CENTRALISÉE. Ce | code | — | 46 | — |
+| 227 | UPDATE 17 BIS : LE BÜRO-KALENDER, LA SAISIE PAR EXCEPTION. Ce que | code | — | 6 | — |
+| 228 | LE RENDU PREMIUM, POUR TOUT CE QUI EST LIVRÉ ET TOUT CE QUI LE SERA. | code | — | 43 | — |
 | 229 | LES FONCTIONS SONT NACHWEISFEST, LE NACHWEIS REÇOIT UN GABARIT NEUF À | code | — | 8 | — |
-| 230 | LES TROIS MANUELS COCKPIT DU LEISTUNGSNACHWEIS SONT LA SPÉCIFICATION | code | — | 10 | — |
-| 231 | LE SCHICHT-DETAIL EST LA SOURCE DE TOUS LES DOCUMENTS. Ce que | code | — | 14 | — |
-| 232 | LE GATE SWEEP ET LE SEITENABDECKUNG À 100 %, POUR TOUT CE QUI EST | code | — | 60 | — |
+| 230 | LES TROIS MANUELS COCKPIT DU LEISTUNGSNACHWEIS SONT LA SPÉCIFICATION | code | — | 9 | — |
+| 231 | LE SCHICHT-DETAIL EST LA SOURCE DE TOUS LES DOCUMENTS. Ce que | code | — | 13 | — |
+| 232 | LE GATE SWEEP ET LE SEITENABDECKUNG À 100 %, POUR TOUT CE QUI EST | code | — | 58 | — |
 | 233 | « GS/SR » N'EXISTE PAS : LA COLONNE DU LEISTUNGSNACHWEIS INFRAGO EST | code | — | 7 | — |
 | 234 | « ART DER ARBEIT » DANS LE SCHICHT-DETAIL SERT À LA BAUSTELLEN- | code | — | 1 | — |
-| 235 | UNE BAUSTELLE ENGENDRE AUTOMATIQUEMENT SA BAUSTELLEN-CHECKLISTE, UNE | code | — | 9 | — |
+| 235 | UNE BAUSTELLE ENGENDRE AUTOMATIQUEMENT SA BAUSTELLEN-CHECKLISTE, UNE | code | — | 10 | — |
 | 236 | LA BAUSTELLENKONTROLLE SE PRÉPARE SUR PRESSION D'UN BOUTON, UNE PAR | code | — | 2 | — |
-| 237 | UN LEISTUNGSNACHWEIS PAR BAUSTELLE, POUR SON LEISTUNGSZEITRAUM. Ce | code | — | 15 | — |
+| 237 | UN LEISTUNGSNACHWEIS PAR BAUSTELLE, POUR SON LEISTUNGSZEITRAUM. Ce | code | — | 14 | — |
 | 238 | LE LEISTUNGSNACHWEIS INFRAGO, CORRIGÉ PAR WILFRID. Ce qu'il ordonne | code | — | 13 | — |
 | 239 | FWD ET FSG : LA REMARQUE PREND LE DÉBORDEMENT DU MATÉRIEL, ET | code | — | 7 | — |
 | 240 | LE POINT 12 DES MANUELS FWD ET FSG EST RETIRÉ ; TOUS LES DOCUMENTS | code | — | 4 | — |
-| 241 | LA PLANIFICATION DES SCHICHTEN : LA CLOCHE VA AUX « ABGERECHNET | code | — | 43 | — |
+| 241 | LA PLANIFICATION DES SCHICHTEN : LA CLOCHE VA AUX « ABGERECHNET | code | — | 41 | — |
 | 242 | « ABGERECHNET ALS » VIDE VAUT « WIE GEMELDET ». Confirmation de la | code | — | 2 | — |
 | 243 | LE BOUTON « AKTE ANLEGEN » S'AFFICHE POUR TOUT LE MONDE. Réponse de | code | — | 6 | — |
 | 244 | LE DÉPÔT DU BROUILLON DE LA CHECKLISTE AU BAUSTELLEN-POSTFACH EST | code | — | 1 | — |
 | 245 | LE NOM DU MITARBEITER SUR TOUS LES GABARITS VIENT DE LA COLONNE | code | — | 13 | — |
-| 246 | UNE CHECKLISTE PAR A-NUMMER, SUR TOUS SES JOURS, ET LA SECTION DU | code | — | 20 | — |
+| 246 | UNE CHECKLISTE PAR A-NUMMER, SUR TOUS SES JOURS, ET LA SECTION DU | code | — | 19 | — |
 | 247 | LA BETRA SE PREND TOUJOURS DANS LE SCHICHT-DETAIL. Le | code | — | 8 | — |
-| 248 | TOUT DOCUMENT PRÉPARÉ PAR L'APP SORT : TÉLÉCHARGÉ EN PDF, IMPRIMÉ, | code | — | 15 | — |
-| 249 | AUCUNE SAISIE NE REFUSE LETTRE PAR LETTRE, NULLE PART DANS L'APP. | code | — | 33 | — |
+| 248 | TOUT DOCUMENT PRÉPARÉ PAR L'APP SORT : TÉLÉCHARGÉ EN PDF, IMPRIMÉ, | code | — | 14 | — |
+| 249 | AUCUNE SAISIE NE REFUSE LETTRE PAR LETTRE, NULLE PART DANS L'APP. | code | — | 32 | — |
 | 250 | LES HUIT RÉPONSES DU 29.09 AU SOIR. (1) Les migrations en attente | code | — | 21 | — |
-| 251 | « IN DER APP SENDEN » EST OUVERT À TOUS LES PROFILS. L'envoi d'un | code | — | 15 | — |
-| 252 | L'ENVOI EST OUVERT À TOUT LE MONDE, SOUS TOUTES SES FORMES. | code | — | 4 | — |
-| 254 | LA CHECKLISTE PREND TOUT DU PLAN, ET LE BAUSTELLENKASTEN DIT À QUI | code | — | 20 | — |
+| 251 | « IN DER APP SENDEN » EST OUVERT À TOUS LES PROFILS. L'envoi d'un | code | — | 14 | — |
+| 252 | L'ENVOI EST OUVERT À TOUT LE MONDE, SOUS TOUTES SES FORMES. | code | — | 3 | — |
+| 254 | LA CHECKLISTE PREND TOUT DU PLAN, ET LE BAUSTELLENKASTEN DIT À QUI | code | — | 19 | — |
 | 255 | UN DOCUMENT PART AU SAKRA DE LA SCHICHT, OU À QUI DE DROIT, COMME | code | — | 6 | — |
 | 256 | L'ANNEXE PERSONAL SE LIT DANS L'ORDRE DU TEMPS. Elle porte les | code | — | 2 | — |
 | 257 | LE TYPE DU LEISTUNGSNACHWEIS SE DÉDUIT DU KUNDE, SINON ON CHOISIT | code | — | 14 | — |
-| 258 | TOUT DOCUMENT PRÉPARÉ PAR L'APP SE VOIT EN PDF AVANT D'ÊTRE | code | — | 13 | — |
-| 259 | UNE LISTE DE TOUS LES MITARBEITER CLASSÉS PAR FONCTION, PUIS LA | code | — | 16 | — |
-| 260 | ON SIGNE DANS L'APP, ET TOUJOURS AUSSI SUR LE PAPIER. Réponse à | code | — | 52 | — |
+| 258 | TOUT DOCUMENT PRÉPARÉ PAR L'APP SE VOIT EN PDF AVANT D'ÊTRE | code | — | 12 | — |
+| 259 | UNE LISTE DE TOUS LES MITARBEITER CLASSÉS PAR FONCTION, PUIS LA | code | — | 15 | — |
+| 260 | ON SIGNE DANS L'APP, ET TOUJOURS AUSSI SUR LE PAPIER. Réponse à | code | — | 51 | — |
 | 261 | L'ABONNEMENT SUPABASE CONTINUE ; LA SAUVEGARDE COMPLÈTE EST EN PAUSE, | Revier seul | FENSTER-Betrieb (Infrastruktur: Supabase-Abo, kein App-Code) | 0 | — |
-| 262 | LE STATUT DU MATÉRIEL SE SAISIT DANS LE PANNEAU DE PLANIFICATION ET | code | — | 6 | — |
-| 263 | LE LN DIGITAL : LE LEISTUNGSNACHWEIS VORBEREITET SE CORRIGE À LA | code | — | 25 | — |
+| 262 | LE STATUT DU MATÉRIEL SE SAISIT DANS LE PANNEAU DE PLANIFICATION ET | code | — | 5 | — |
+| 263 | LE LN DIGITAL : LE LEISTUNGSNACHWEIS VORBEREITET SE CORRIGE À LA | code | — | 24 | — |
 | 264 | L'EINSATZLEITER A ACCÈS À TOUT CE QUI CONCERNE LE MATÉRIEL. Toutes | code | — | 2 | — |
 | 265 | TOUT CE QUI EST FAIT ET VERT SE DÉPLOIE EN STAGING ET EN PRODUCTION, | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
-| 266 | UN LEISTUNGSNACHWEIS-POSTFACH, TRIÉ PAR JOUR, SEMAINE, MOIS OU | code | — | 34 | — |
-| 267 | LE DATENCENTER EST LA SOURCE UNIQUE DE TOUS LES DOCUMENTS DE TOUTES | code | — | 21 | — |
-| 268 | L'APPLICATION ENTIÈRE EST ORIENTÉE « SMART » : ELLE MITDENKT AVEC | code | — | 52 | — |
-| 269 | LE MODULE UNTERKUNFT EST LIÉ AU CARBURANT : AVANT DE PAYER LE | code | — | 26 | — |
-| 270 | LES QUATRE DÉCISIONS DE LA REVUE PREMIUM DU 30.09. Pour les trois | code | — | 27 | — |
-| 271 | DEUX AJOUTS AU CONCEPT UNTERKUNFT ET TANKGELD, À EXÉCUTER. | code | — | 7 | — |
+| 266 | UN LEISTUNGSNACHWEIS-POSTFACH, TRIÉ PAR JOUR, SEMAINE, MOIS OU | code | — | 33 | — |
+| 267 | LE DATENCENTER EST LA SOURCE UNIQUE DE TOUS LES DOCUMENTS DE TOUTES | code | — | 20 | — |
+| 268 | L'APPLICATION ENTIÈRE EST ORIENTÉE « SMART » : ELLE MITDENKT AVEC | code | — | 51 | — |
+| 269 | LE MODULE UNTERKUNFT EST LIÉ AU CARBURANT : AVANT DE PAYER LE | code | — | 25 | — |
+| 270 | LES QUATRE DÉCISIONS DE LA REVUE PREMIUM DU 30.09. Pour les trois | code | — | 26 | — |
+| 271 | DEUX AJOUTS AU CONCEPT UNTERKUNFT ET TANKGELD, À EXÉCUTER. | code | — | 6 | — |
 | 272 | LE TEMPS DE TRAJET N'EST PAS PAYÉ COMME TEMPS DE TRAVAIL. La | code | LOHN (Fahrtzeit ist keine Arbeitszeit; Regel der Paie, Beweis im Lohn-Revier) | 1 | — |
-| 273 | QUATRE DÉCISIONS DU CONCEPT UNTERKUNFT ET TANKGELD, TRANCHÉES SELON | code | — | 18 | — |
-| 274 | LES VERSIONS 1 FONT FOI, LES VERSIONS 2 SONT REFUSÉES. Un concept | code | — | 53 | — |
+| 273 | QUATRE DÉCISIONS DU CONCEPT UNTERKUNFT ET TANKGELD, TRANCHÉES SELON | code | — | 17 | — |
+| 274 | LES VERSIONS 1 FONT FOI, LES VERSIONS 2 SONT REFUSÉES. Un concept | code | — | 52 | — |
 | 275 | TOUT EST COMMITÉ ET POUSSÉ POUR LA REPRISE DEPUIS L'AUTRE COMPTE. | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
 | 276 | TOUS LES CONCEPTS DONNÉS LE 30.09 S'EXÉCUTENT, ET LE DOSSIER DE | code+dossier | — | 2 | REPRISE-ET-FENETRES-2026-10-01 |
 | 277 | LES CONCEPTS CONTINUENT, LE TAGESBERICHT EST RETIRÉ. Le concept du | code+dossier | — | 4 | REPRISE-ET-FENETRES-2026-10-01 |
@@ -469,7 +470,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 302 | LE PLANCHER DE MÉMOIRE PASSE DE 500 À 200 MO. La clause 285 garde sa | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
 | 303 | LA FENÊTRE 1 COORDONNE TOUTES LES FENÊTRES, ET AUCUNE NE RESTE SANS | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
 | 304 | ON DÉPLOIE DÈS QU'ON PEUT, STAGING ET PRODUCTION, SANS ATTENDRE. La | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
-| 305 | LES PASTILLES DU MENU PORTENT UN NOMBRE, JAMAIS UN TIRET. Le tiret | code+dossier | — | 19 | REPRISE-ET-FENETRES-2026-10-01 |
+| 305 | LES PASTILLES DU MENU PORTENT UN NOMBRE, JAMAIS UN TIRET. Le tiret | code+dossier | — | 18 | REPRISE-ET-FENETRES-2026-10-01 |
 | 306 | L'ASSISTANT DE PLANIFICATION RESTE, SON BARÈME S'ÉLARGIT, ET SES | code+dossier | — | 7 | REPRISE-ET-FENETRES-2026-10-01 |
 | 307 | TOUT CE QUI EST MODIFIÉ EST RESPONSIVE AU TÉLÉPHONE, LE TEXTE EST | code+dossier | — | 7 | REPRISE-ET-FENETRES-2026-10-01 |
 | 308 | CE QUI PARAÎT SOIXANTE ENDROITS EST UNE LIGNE, ET UN INSTRUMENT LA | code+dossier | — | 6 | REPRISE-ET-FENETRES-2026-10-01 |
@@ -484,7 +485,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 317 | LA FENÊTRE 1 TRANCHE TOUTES LES QUESTIONS DE TOUTES LES FENÊTRES. | code | — | 2 | — |
 | 318 | LES DEUX CHOSES QUE LA FENÊTRE 1 AVAIT DÉCIDÉ DE LAISSER SE | code | — | 7 | — |
 | 319 | « FRAGE AN JOSAN » DEVIENT UN MODULE À PART ENTIÈRE, PROFESSIONNEL, | code | — | 3 | — |
-| 320 | L'ASSISTANT COMPREND UNE QUESTION PAR SES MOTS, OÙ QU'ILS SOIENT, | code | — | 4 | — |
+| 320 | L'ASSISTANT COMPREND UNE QUESTION PAR SES MOTS, OÙ QU'ILS SOIENT, | code | — | 3 | — |
 | 321 | LE CONCEPT DU JOSAN-ASSISTENT PASSE EN VERSION 2, ÉCRITE EN | code | — | 1 | — |
 | 322 | LA PRÜFUNG DE L'UNTERKUNFT-ENTSCHEIDUNG TOURNE TOUTE SEULE, EN | code | — | 22 | — |
 | 323 | LE CONCEPT DU JOSAN-ASSISTENT S'ÉTEND : PLUS DE QUESTIONS, UN CHAMP | code | — | 1 | — |
@@ -500,17 +501,17 @@ aller lire, et le compte ne doit pas monter en silence.
 | 333 | LE CONCEPT VERSION 2 DU PLANUNGSASSISTENT EST ACCEPTÉ, SANS | code | — | 3 | — |
 | 334 | LA SEITENABDECKUNG REND 100 % DE VERT, ABSOLUMENT. Reçu le 01.10.2026 | code | — | 5 | — |
 | 335 | LE SERVEUR SMTP DE LA PRODUCTION SE CORRIGE, POUR QUE LES COURRIELS | Revier seul | FENSTER-Betrieb (Infrastruktur: SMTP der Produktion) | 0 | — |
-| 336 | LA BAUSTELLEN-CHECKLISTE ET LA BAUSTELLENKONTROLLE SE REMPLISSENT SUR | code | — | 16 | — |
+| 336 | LA BAUSTELLEN-CHECKLISTE ET LA BAUSTELLENKONTROLLE SE REMPLISSENT SUR | code | — | 15 | — |
 | 337 | LES LEISTUNGSNACHWEISE S'ÉCRIVENT SUR LA VORLAGE OFFICIELLE. Reçu le | code | — | 4 | — |
 | 338 | AU TÉLÉPHONE, LE PLANUNGSASSISTENT RESTE EN HAUT, AVANT LE PLANNING, | code | — | 2 | — |
 | 339 | QUATRE DÉCISIONS DE WILFRID SUR LES ORIGINAUX, reçues le 02.10.2026 à | code | — | 2 | — |
-| 340 | EN ATTENDANT LA BASCULE, QUATRE CHANTIERS S'OUVRENT. Reçu le | code | — | 21 | — |
+| 340 | EN ATTENDANT LA BASCULE, QUATRE CHANTIERS S'OUVRENT. Reçu le | code | — | 20 | — |
 | 341 | LE RELEVÉ DE DISTANCE FAIT À L'ÉCRAN S'ENREGISTRE. Reçu le 02.10.2026 | code | — | 7 | — |
 | 342 | LES DEUX DÉCISIONS OUVERTES SE TRANCHENT SELON LA PROPOSITION DE LA | Revier seul | FENSTER-Koordination (Prozessanweisung, kein Code) | 0 | — |
 | 343 | LE LOT I DU PLANUNGSASSISTENT SE FAIT : LE TÉLÉPHONE, AVEC SON TIROIR, | code | — | 3 | — |
 | 344 | AU TÉLÉPHONE, TOUT L'ENSEMBLE EST AU-DESSUS DU PLAN. Reçu le | code | — | 1 | — |
-| 345 | LES DONNÉES DE DÉMONSTRATION SE METTENT À JOUR, POUR TOUS LES UPDATES | code | — | 11 | — |
-| 346 | CHAQUE PROFIL A SON TUTORIAL, EN HAUT, AVEC DES ANIMATIONS, SUR LES | code | — | 17 | — |
+| 345 | LES DONNÉES DE DÉMONSTRATION SE METTENT À JOUR, POUR TOUS LES UPDATES | code | — | 10 | — |
+| 346 | CHAQUE PROFIL A SON TUTORIAL, EN HAUT, AVEC DES ANIMATIONS, SUR LES | code | — | 16 | — |
 | 347 | LE CONCEPT DU TUTORIAL, VERSION 1, EST ACCEPTÉ ET SE PROGRAMME. Reçu | code | — | 2 | — |
 | 348 | LE PLAN SE LIT À L'HORIZONTALE, COMME AVANT. Reçu le 02.10.2026 vers | code | — | 3 | — |
 | 349 | LA VERSION DE BUREAU AUSSI. Reçu le 02.10.2026 vers 02h55, juste | code | — | 1 | — |
@@ -536,8 +537,8 @@ aller lire, et le compte ne doit pas monter en silence.
 | 369 | UNE CORRECTION VÉRIFIÉE PART EN PRODUCTION SANS ATTENDRE QU'ON LE | Revier seul | FENSTER-Koordination (Umschaltung auf Anweisung) | 0 | — |
 | 370 | LES DEUX FENÊTRES SE SYNCHRONISENT : TOUTES LES CORRECTIONS PARTENT | Revier seul | FENSTER-Koordination (Umschaltung auf Anweisung) | 0 | — |
 | 371 | LA MISE À JOUR DE L'APP SE FAIT SEULE, SANS QUE PERSONNE L'ACCEPTE. | code | — | 2 | — |
-| 372 | LES TROIS POINTS SE CORRIGENT : LE SECRET DU STAGING, LE POINT | code | — | 12 | — |
-| 373 | LE TUTORIAL S'ENRICHIT POUR TOUS LES PROFILS, EN PROFONDEUR, ET SE FAIT | code | — | 20 | — |
+| 372 | LES TROIS POINTS SE CORRIGENT : LE SECRET DU STAGING, LE POINT | code | — | 11 | — |
+| 373 | LE TUTORIAL S'ENRICHIT POUR TOUS LES PROFILS, EN PROFONDEUR, ET SE FAIT | code | — | 19 | — |
 | 374 | LE WOCHENPLAN SE RESTRUCTURE : UNE BAUSTELLE PAR LIGNE, ALIGNÉE SUR | code | FENSTER-Wochenplan (Konzeptarbeit, Umsetzung in eigenen Klauseln) | 36 | — |
 | 375 | LES SIX RÉPONSES AU CONCEPT DU WOCHENPLAN EN LIGNES : TOUTES LES | code | FENSTER-Wochenplan (Konzeptarbeit, Umsetzung in eigenen Klauseln) | 6 | — |
 | 376 | LE NOM DE « ABGERECHNET ALS » FAIT TOUT : LA COULEUR DE LA | code | — | 14 | — |
@@ -566,14 +567,14 @@ aller lire, et le compte ne doit pas monter en silence.
 | 400 | LA PORTE VERS FRÜH, SPÄT, NACHT ET « RUND UM DIE UHR » DOIT SE VOIR SANS CHERCHER, ET LE ROUGE DE LA BAUSTELLE | code | FENSTER-Wochenplan (Raster 399 bis 412, Umsetzung auf wp-399-402) | 1 | — |
 | 401 | LA RECHERCHE DU WOCHENPLAN SE FAIT À CÔTÉ DE LA GRILLE, PAS LOIN EN HAUT. | code | FENSTER-Wochenplan (Raster 399 bis 412, Umsetzung auf wp-399-402) | 1 | — |
 | 402 | LE WOCHENPLAN A UNE NAVIGATION POUR REMONTER EN HAUT ET DESCENDRE TOUT EN BAS SANS TROP FAIRE DÉFILER. | code | FENSTER-Wochenplan (Raster 399 bis 412, Umsetzung auf wp-399-402) | 1 | — |
-| 403 | L'APPLICATION S'ADAPTE À TOUTES LES TAILLES D'ÉCRAN SANS PROBLÈME, TOTALEMENT RESPONSIVE, ET RESTE HARMONIEUSE | code | FENSTER-Responsive (403 und 405, neu zu vergeben nach dem Verschwinden von Taeches manquantes) | 1 | — |
+| 403 | L'APPLICATION S'ADAPTE À TOUTES LES TAILLES D'ÉCRAN SANS PROBLÈME, TOTALEMENT RESPONSIVE, ET RESTE HARMONIEUSE | Revier seul | FENSTER-Responsive (403 und 405, neu zu vergeben nach dem Verschwinden von Taeches manquantes) | 0 | — |
 | 404 | UN CLIC SUR UN KASTEN N'OUVRE QUE LE KASTEN DU JOUR CLIQUÉ, PAS LE KASTEN ENTIER AVEC LES AUTRES JOURS. | code | FENSTER-Wochenplan (Raster 399 bis 412, Umsetzung auf wp-399-402) | 1 | — |
 | 405 | LE MODE SOMBRE EST AMÉLIORÉ ET OPTIMISÉ. | Revier seul | FENSTER-Responsive (403 und 405, neu zu vergeben nach dem Verschwinden von Taeches manquantes) | 0 | — |
 | 406 | FRÜH, SPÄT ET NACHT RESTENT SUR LA MÊME LIGNE DU KASTEN : AUCUNE LIGNE SUPPLÉMENTAIRE POUR UNE SCHICHT. | code | FENSTER-Wochenplan (Raster 399 bis 412, Umsetzung auf wp-399-402) | 1 | — |
-| 407 | L'APPLICATION A UN SYSTÈME DE NAVIGATION TRÈS MODERNE, PROFESSIONNEL ET TRÈS POUSSÉ. | code | FENSTER-Reprise (Konzept Navigation, Lose N1 bis N6) | 24 | — |
+| 407 | L'APPLICATION A UN SYSTÈME DE NAVIGATION TRÈS MODERNE, PROFESSIONNEL ET TRÈS POUSSÉ. | code | FENSTER-Reprise (Konzept Navigation, Lose N1 bis N6) | 23 | — |
 | 408 | LE LN-MANAGEMENT PEUT OUVRIR L'AKTE LUI-MÊME, ET UN GUIDE LUI DIT LES | code | — | 3 | — |
 | 409 | LA VERWALTUNG INVITE LES MITARBEITER, ET LE SERVEUR L'ACCEPTE. | code | FENSTER-Wochenplan (Einladung: Edge Function admin-accounts in Produktion zu deployen) | 1 | — |
-| 410 | LA LEISTUNGSNACHWEIS-VORBEREITUNG PREND LE DERNIER ÉTAT MODIFIÉ, D'OÙ QU'IL VIENNE ; TOUT SE RECALCULE À CHAQUE | code | — | 26 | — |
+| 410 | LA LEISTUNGSNACHWEIS-VORBEREITUNG PREND LE DERNIER ÉTAT MODIFIÉ, D'OÙ QU'IL VIENNE ; TOUT SE RECALCULE À CHAQUE | code | — | 25 | — |
 | 411 | LA COLONNE « BAUSTELLE » DU WOCHENPLAN DISPARAÎT : SES PARAMÈTRES VIVENT DANS LE KASTEN DE LA BAUSTELLE. | code | FENSTER-Wochenplan (Raster 399 bis 412, Umsetzung auf wp-399-402) | 5 | — |
 | 412 | LE WOCHENPLAN EST TROP GROSSIER ET TROP LAID SUR L'ÉCRAN DE TRAVAIL : IL DEVIENT STYLÉ ET RAFFINÉ, RESPONSIVE E | code | FENSTER-Wochenplan (Raster 399 bis 412, Umsetzung auf wp-399-402) | 1 | — |
 | 413 | DANS LE DÉTAIL D'UNE SCHICHT, UN MATÉRIEL PEUT PORTER PLUSIEURS STATUTS (AUFBAU, VORHALTUNG, ABBAU, AUFBAU UND | code | — | 6 | — |
@@ -582,7 +583,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 416 | LE PROFIL KRAFTSTOFF A UNE ESTIMATION DE LA CONSOMMATION DE CHAQUE MITARBEITER PAR SEMAINE ET PAR JOUR, TIRÉE D | code | FENSTER-Koordination (Konzept Kraftstoff-Verbrauch, dann Lose) | 1 | — |
 | 417 | LES HUIT QUESTIONS DU CONCEPT DE NAVIGATION (CLAUSE 407) SONT TRANCHÉES : L'ADRESSE DANS LE CHEMIN ; L'ÉCRAN ET | code | FENSTER-Reprise (Navigation: acht Antworten, Lose N1 bis N6) | 11 | — |
 | 418 | LE WOCHENPLAN EST LE CENTRE DE L'APPLICATION : ULTRA CHIC, TRÈS RAFFINÉ, TOUS LES OUTILS D'UNE PLANIFICATION CO | code | FENSTER-Wochenplan (der Wochenplan ist das Zentrum: ultra chic, alle Werkzeuge) | 1 | — |
-| 419 | LE CONCEPT KRAFTSTOFF (CLAUSE 416) EST TRANCHÉ EN CINQ RÉPONSES, ET « PLUS NUTZUNG » DÉSIGNE LES STATUTS DU MAT | code | FENSTER-Koordination (Kraftstoff: fuenf Antworten; Nutzung als Hausstatus) | 12 | — |
+| 419 | LE CONCEPT KRAFTSTOFF (CLAUSE 416) EST TRANCHÉ EN CINQ RÉPONSES, ET « PLUS NUTZUNG » DÉSIGNE LES STATUTS DU MAT | code | FENSTER-Koordination (Kraftstoff: fuenf Antworten; Nutzung als Hausstatus) | 13 | — |
 | 420 | TOUTES LES BANDES « JOSAN DENKT MIT », DANS CHAQUE MODULE ET POUR CHAQUE PROFIL, SONT REDESSINÉES ET RENDUES CH | code | FENSTER-Wochenplan (Josan denkt mit in jedem Modul und Profil: chic, nur Darstellung, gleiche Anker) | 1 | — |
 | 421 | LE WOCHENPLAN MONTE ENCORE D'UN CRAN : PLUS CHIC, PLUS RAFFINÉ, PLUS | code | FENSTER-Wochenplan (Finition: chic, raffiniert, professionell; Kontrollen leise, Haarlinien) | 1 | — |
 | 422 | LES ÉMOJIS DU WOCHENPLAN RESTENT. 🧰 matériel, 🚗 véhicule, ⚠ | Revier seul | FENSTER-Wochenplan (die Emojis bleiben) | 0 | — |
@@ -622,7 +623,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 456 | AUCUN BLOCAGE SUR UNE DÉCISION À PRENDRE : LA COORDINATION TRANCHE | code | — | 15 | — |
 | 457 | RIEN DANS L'APP N'EST LONG À CAUSE DES DONNÉES : UN SYSTÈME DE TAILLE | code | — | 4 | — |
 | 458 | LA FONCTION VOCALE DU JOSAN-ASSISTENT NE FONCTIONNE PAS ET DOIT ÊTRE | code | — | 2 | — |
-| 459 | LES LISTES DE CHOIX NATIVES NE PARAISSENT PLUS DANS L'APP : UNE | code | — | 26 | — |
+| 459 | LES LISTES DE CHOIX NATIVES NE PARAISSENT PLUS DANS L'APP : UNE | code | — | 21 | — |
 | 460 | LA GESTION DES AUTORISATIONS DE L'APPAREIL EST REPRISE : APPAREIL | code | — | 2 | — |
 | 461 | LES CLAUSES 458, 459 ET 460 SONT PROGRAMMÉES PAR DES AGENTS. Reçu le | Revier seul | FENSTER-Koordination (die Klauseln 458, 459 und 460 werden von Agenten programmiert) | 0 | — |
 | 462 | LES PROTOKOLLE AUSSI : ON DÉFILE PARTOUT, POUR QUE RIEN NE SOIT TROP | code | — | 3 | — |
@@ -638,12 +639,12 @@ aller lire, et le compte ne doit pas monter en silence.
 | 472 | LE LOT H (SEITENABDECKUNG) NE FREINE AUCUN DÉPLOIEMENT : ON NE | Revier seul | FENSTER-Koordination (Los H der Seitenabdeckung bremst kein Deployment, es geht in der letzten Kette mit) | 0 | — |
 | 473 | LA SEITENABDECKUNG VA À 100 % : IMPÉRATIF ET OBLIGATOIRE ; LES ÉCRANS | code | FENSTER-Koordination (Los H2: die Seitenabdeckung geht auf 100 %, fehlende Bildschirme entstehen) | 17 | — |
 | 474 | L'APPLICATION EST RESPONSIVE AU TÉLÉPHONE EN MODE VERTICAL. Reçu le | code | FENSTER-Koordination (das Telefon im Hochformat: die App ist responsive) | 15 | — |
-| 475 | AU MOMENT DE LA SIGNATURE, LA SAKRA COMME LE BAUÜBERWACHER VOIENT LE | code | FENSTER-Koordination (bei der Unterschrift sehen SAKRA und Bauüberwacher das Dokument; kein Fenster Dokument) | 11 | — |
+| 475 | AU MOMENT DE LA SIGNATURE, LA SAKRA COMME LE BAUÜBERWACHER VOIENT LE | code | FENSTER-Koordination (bei der Unterschrift sehen SAKRA und Bauüberwacher das Dokument; kein Fenster Dokument) | 10 | — |
 | 476 | LA RESPIRATION DU MENU EST ACCEPTÉE TELLE QUELLE, ET LA CHARTE DU | Revier seul | FENSTER-Koordination (die Atmung des Menues ist angenommen, die Charta des Menues geschlossen; kein Fenster Menue) | 0 | — |
 | 477 | LE SYSTÈME DE NOTIFICATION ET LES MIGRATIONS SONT EXAMINÉS ; SI TOUT | code | FENSTER-Koordination (Benachrichtigungssystem und Migrationen pruefen, verbessern wenn noetig) | 17 | — |
 | 478 | LA SEITENABDECKUNG N'EST PAS DANS LA CHAÎNE 7 : ELLE PART À PART, PAR | Revier seul | FENSTER-Koordination (die Seitenabdeckung ist nicht in Kette 7, sie geht in eigener Kette) | 0 | — |
 | 479 | LE TEST D'ENTREPRISE DE QUATORZE JOURS EST REPRIS POUR L'APP | code | FENSTER-Koordination (der Unternehmenstest von vierzehn Tagen wird fuer die App wieder aufgenommen, Konzept LAUF 3) | 1 | — |
-| 480 | AUCUNE NOUVELLE DONNÉE N'ENTRE ; LE TEST UTILISE LES SEMIS QUI | code | FENSTER-Koordination (Unternehmenstest LAUF 3: keine neuen Daten, der Test nutzt die vorhandenen Saaten) | 26 | — |
+| 480 | AUCUNE NOUVELLE DONNÉE N'ENTRE ; LE TEST UTILISE LES SEMIS QUI | code | FENSTER-Koordination (Unternehmenstest LAUF 3: keine neuen Daten, der Test nutzt die vorhandenen Saaten) | 27 | — |
 | 481 | LE TEST SE PRÉPARE ET SE JOUE PAR DES AGENTS SONNET 5 ET OPUS 5, | Revier seul | FENSTER-Koordination (Unternehmenstest LAUF 3: Vorbereitung und Spiel durch Agenten) | 0 | — |
 | 482 | LES DÉCISIONS DU TEST SE PRENNENT SELON MA PROPOSITION. Reçu le | code | FENSTER-Koordination (Unternehmenstest LAUF 3: die Entscheidungen folgen dem Vorschlag) | 1 | — |
 | 483 | CHAQUE CHAÎNE DÉPLOIE AUSSI EN PRODUCTION, ET LA COORDINATION | Revier seul | FENSTER-Koordination (jede Kette deployt auch in Produktion, die Koordination geht weiter) | 0 | — |
@@ -677,9 +678,9 @@ aller lire, et le compte ne doit pas monter en silence.
 | 511 | AU BUREAU, DANS LA LNW-VORBEREITUNG, ON NE PEUT PAS SÉLECTIONNER LE | code | — | 10 | — |
 | 512 | LES LISTES DE L'APP RENDENT LEURS LIGNES ÉCRASÉES EN UNE COLONNE | code | — | 5 | — |
 | 513 | LA SIGNATURE DU BAUÜBERWACHER DOIT ÊTRE LA PLUS SIMPLE POSSIBLE ; À | code | — | 6 | — |
-| 514 | LA MARQUE « GEPLANT » SUR LES LIGNES D'UN LEISTUNGSNACHWEIS NE BLOQUE | code | — | 12 | — |
-| 515 | SUPPRIMER COMPLÈTEMENT TOUTE LA PLANIFICATION DE LA KW 41 EN | code | — | 3 | — |
-| 516 | EN PRODUCTION, SUR LES VRAIES DONNÉES, IL N'Y A TOUJOURS PAS | code | — | 7 | — |
+| 514 | LA MARQUE « GEPLANT » SUR LES LIGNES D'UN LEISTUNGSNACHWEIS NE BLOQUE | code | — | 10 | — |
+| 515 | SUPPRIMER COMPLÈTEMENT TOUTE LA PLANIFICATION DE LA KW 41 EN | code | — | 2 | — |
+| 516 | EN PRODUCTION, SUR LES VRAIES DONNÉES, IL N'Y A TOUJOURS PAS | code | — | 6 | — |
 | 517 | LA SEITENABDECKUNG CONTINUE, PUIS WILFRID TESTE SUR L ÉCRAN. Reçu le 08.10.2026, après 473, 497 et 500. État : | code | — | 3 | — |
 | 518 | L'ÜBERSICHT DU QUALITÄTSMANAGER ENTRE DANS L'INVENTAIRE DU | code | — | 3 | — |
 | 519 | UN MITARBEITER PORTE PLUSIEURS FONCTIONS À LA FOIS, ET SA ZUORDNUNG | code | — | 2 | — |
@@ -688,7 +689,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 522 | CORRIGER ET DÉPLOYER. Reçu le 08.10.2026 à 22 h 32. L'objet de la | code | — | 1 | — |
 | 523 | LE KRAFTSTOFF A UN DOSSIER PAR MITARBEITER QUI ARCHIVE SA | aucune | — | 0 | — |
 | 525 | LE MATÉRIEL LOUÉ SE FAIT DANS L'APP ; CHAQUE PROFIL A SON POSTFACH | aucune | — | 0 | — |
-| 526 | LE LN SIGNÉ ET RENDU ARRIVE CHEZ LE LN-MANAGER, À UN ÉCRAN QUI LE | code | — | 18 | — |
+| 526 | LE LN SIGNÉ ET RENDU ARRIVE CHEZ LE LN-MANAGER, À UN ÉCRAN QUI LE | code | — | 17 | — |
 | 527 | LA KW 42 EST REMPLACÉE PAR L'ONGLET « 12.10.26-18.10.26 » DU CLASSEUR, SELON LES EXIGENCES DE L'APPLICATION. Ce | code | — | 4 | — |
 | 528 | LES SIX NOMS INCOMPLETS DE LA KW 42 SONT RELIÉS À LEUR FICHE, ET UNE FICHE « FRAU VON JURI » EST CRÉÉE. Les six | code | — | 2 | — |
 | 531 | LA CLOCHE BOUGE QUAND QUELQUE CHOSE ARRIVE ; LA SYNCHRONISATION NE PERD PLUS UNE CLÉ SUR DEUX ; LA CARTE « SYNC | code | — | 13 | — |
@@ -698,7 +699,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 538 | DANS UNE RÉPONSE DE L'ASSISTANT, LE NOM D'UNE CARTE N'EST JAMAIS ÉCRASÉ PAR SA PASTILLE. Cause : `.ja-pille` en | code | — | 2 | — |
 | 539 | LE TEST D'ENTREPRISE DE QUATORZE JOURS EST RESTRUCTURÉ ET OPTIMISÉ. Reçu le 11.10.2026. Le LAUF 3 est arrêté au | code | — | 2 | — |
 | 540 | TOUT EST REJOUÉ DEUX FOIS, AU BANC ET À L'ÉCRAN, DU PREMIER AU DERNIER JOUR. Reçu le 11.10.2026. Réponse à la q | code | — | 30 | — |
-| 541 | LE GATE SWEEP ET LA SEITENABDECKUNG SE REJOUENT ENTIERS À L'ÉCRAN, PAS SEULEMENT AU BANC. Reçu le 11.10.2026. P | code | — | 29 | — |
+| 541 | LE GATE SWEEP ET LA SEITENABDECKUNG SE REJOUENT ENTIERS À L'ÉCRAN, PAS SEULEMENT AU BANC. Reçu le 11.10.2026. P | code | — | 28 | — |
 | 542 | LES SCÉNARIOS METTENT LA TRANSVERSALITÉ AU CENTRE, ET LE TEST SIMULE TROIS SEMAINES DE LA VIE DE L'ENTREPRISE S | code | — | 3 | — |
 | 543 | LA TRANSVERSALITÉ DE CHACUNE DES 765 FONCTIONS EST VÉRIFIÉE ; LE TEST APPREND DE TOUS LES TESTS DÉJÀ FAITS ; IL | code | — | 2 | — |
 | 544 | LE TEST SE CONSTRUIT ET SE JOUE SUR LE CLOUD ET SUR LA MACHINE EN MÊME TEMPS, PAR DES AGENTS SONNET ET OPUS, AU | dossier | — | 0 | MODELLE-IM-JOURNAL-2026-10-13 |
@@ -710,6 +711,6 @@ aller lire, et le compte ne doit pas monter en silence.
 | 550 | LES COMPTES MITARBEITER ET LES COMPTES DISPOSITION SONT SÉPARÉS DÈS LA PORTE : L'ONGLET CHOISI À L'ANMELDUNG ES | code | — | 3 | — |
 | 551 | LA DÉDICACE DU NOYAU REÇOIT ÉSAÏE 49, 14-26 : LE LOGICIEL EST CONSACRÉ AU SEIGNEUR JÉSUS-CHRIST, QUI BÉNIRA TOU | code | — | 1 | — |
 | 552 | LA SCHICHT QUE LE MITARBEITER REÇOIT PORTE SON MATÉRIEL ET DIT TOUJOURS QUI A LA VOITURE ; SEULS LE SAKRA, LE S | code | — | 25 | — |
-| 553 | UN CHANGEMENT DE SIGLE NE DEMANDE JAMAIS UNE NOUVELLE CONFIRMATION : CE QUI A ÉTÉ BESTÄTIGT RESTE BESTÄTIGT. Re | code | — | 20 | — |
+| 553 | UN CHANGEMENT DE SIGLE NE DEMANDE JAMAIS UNE NOUVELLE CONFIRMATION : CE QUI A ÉTÉ BESTÄTIGT RESTE BESTÄTIGT. Re | code | — | 19 | — |
 | 554 | LA SCHICHT DU MITARBEITER DIT LE STATUT DU MATÉRIEL DU JOUR ET SON UNITÉ ; ET UN RENOMMAGE DE FONCTION NE CHANG | aucune | — | 0 | — |
 | 555 | LE LAGER CALCULE DANS L'UNITÉ DE CHAQUE ARTICLE ET DIT AU LAGERIST CE QUI MANQUE ET CE QUI EST DISPONIBLE ; UN | code | — | 6 | — |

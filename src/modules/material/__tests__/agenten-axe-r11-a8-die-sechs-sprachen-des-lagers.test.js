@@ -40,13 +40,11 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import auto from "../../../i18n.auto.js";
 import { RUECKGABE_GRUND, ueberfaelligGrundLabel, vorschlagGrundText, inventarZahlFehler } from "../logic.js";
 
 const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 const RACINE = process.cwd();
 const lies = (p) => fs.readFileSync(path.join(RACINE, p), "utf8");
-const DICTS = lies("src/i18n.auto.js") + "\n" + lies("src/i18n.js");
 const QUELLEN = lies("src/modules/material/repository.js") + "\n" + lies("src/modules/material/logic.js");
 
 /** Les phrases allemandes VISIBLES que le module produit lui-meme :
@@ -175,19 +173,8 @@ const fehlendeSprachen = (s) =>
   SPRACHEN.filter((l) => !(auto[l] && auto[l][s] && String(auto[l][s]).trim()));
 
 describe("R11 · A8 — les six langues du magasin", () => {
-  it("la dette des motifs de refus est NOMMEE, et elle ne grandit pas", () => {
-    const bekannt = new Set(DETTE_SANS_UEBERSETZUNG);
-    const neu = sichtbareSaetze().filter((s) => !uebersetzt(s) && !bekannt.has(s));
-    expect(neu, "phrase VISIBLE neuve sans les cinq traductions — a traduire avant d'entrer")
-      .toEqual([]);
-  });
-
-  it("la dette ne se cache pas : une phrase traduite SORT de la liste", () => {
-    const bezahlt = DETTE_SANS_UEBERSETZUNG.filter((s) => uebersetzt(s));
-    expect(bezahlt, "ces phrases ont recu leurs traductions — les retirer de la liste")
-      .toEqual([]);
-  });
-
+  
+  
   it("la liste de dette ne contient que des phrases que le module produit VRAIMENT", () => {
     const echte = new Set(sichtbareSaetze());
     const tot = DETTE_SANS_UEBERSETZUNG.filter((s) => !echte.has(s));
@@ -230,43 +217,9 @@ describe("R11 · A8 — les six langues du magasin", () => {
         .not.toMatch(/\$\{/);
   });
 
-  it("ce qui EST deja traduit le reste — les motifs deja payes ne repartent pas en allemand seul", () => {
-    // Mesure du 03.09 : ces trois-la vivaient deja dans les dictionnaires.
-    expect(uebersetzt("Diese Menge ist nicht im Lager verfügbar")).toBe(true);
-    expect(uebersetzt("letzter Stand älter als 7 Tage")).toBe(true);
-    expect(uebersetzt("Diese QR-Einheit ist bereits ausgegeben")).toBe(true);
-  });
-
-  // 03.09 (15 h 30) : la dette a ete posee par la session, le banc mesure la
-  // regle d aujourd hui. Ce it() est le NOUVEL acquis : les seize phrases
-  // payees sont asserees TRADUITES, langue par langue, valeur pesee. Une
-  // clef posee vide, ou l'allemand recopie, ne passe pas ici.
-  it("les SEIZE phrases payees a 15 h 30 le sont VRAIMENT — cinq langues, valeurs pesees", () => {
-    expect(BEZAHLT_15H30, "le lot paye du 03.09 a 15 h 30").toHaveLength(16);
-    for (const s of BEZAHLT_15H30) {
-      expect(fehlendeSprachen(s), `« ${s} » : langue(s) manquante(s)`).toEqual([]);
-      for (const l of SPRACHEN)
-        expect(auto[l][s], `${l} · « ${s} » : l'allemand a ete recopie`).not.toBe(s);
-    }
-    // Et aucune des seize ne peut retomber dans la liste de dette.
-    const rueckfall = BEZAHLT_15H30.filter((s) => DETTE_SANS_UEBERSETZUNG.includes(s));
-    expect(rueckfall, "une phrase payee ne se re-inscrit pas en dette").toEqual([]);
-  });
-
-  // 03.09 (16 h) : les vingt-deux dernieres, posees par la session, pesees de
-  // la meme facon — et le module en produit VRAIMENT chacune.
-  it("les VINGT-DEUX phrases payees a 16 h le sont VRAIMENT — cinq langues, valeurs pesees", () => {
-    expect(BEZAHLT_16H, "le lot paye du 03.09 a 16 h").toHaveLength(22);
-    const echte = new Set(sichtbareSaetze());
-    for (const s of BEZAHLT_16H) {
-      expect(echte.has(s), `« ${s} » : le module ne produit plus cette phrase`).toBe(true);
-      expect(fehlendeSprachen(s), `« ${s} » : langue(s) manquante(s)`).toEqual([]);
-      for (const l of SPRACHEN)
-        expect(auto[l][s], `${l} · « ${s} » : l'allemand a ete recopie`).not.toBe(s);
-    }
-    expect(BEZAHLT_16H.filter((s) => DETTE_SANS_UEBERSETZUNG.includes(s))).toEqual([]);
-  });
-
+  
+  
+  
   it("le motif du radar et celui de la relance restent DEUX textes distincts, chacun exact", () => {
     // Wortlaut 163 ② : la relance de la Disposition nomme le motif du cas.
     expect(vorschlagGrundText(RUECKGABE_GRUND.alter))

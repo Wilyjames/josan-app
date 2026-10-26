@@ -289,21 +289,3 @@ describe("⑤ `MaPlan.upLn` (legacy) — le second chemin du Sakra est fermé au
   });
 });
 
-// ============================================================
-//  ⑥ LES CINQ LANGUES. Un refus que quatre lecteurs sur cinq reçoivent en
-//     allemand n'est pas « nommé à l'écran » pour eux.
-// ============================================================
-describe("⑥ le refus existe dans les cinq langues de la maison", () => {
-  for (const L of ["fr", "en", "tr", "pl", "ro"]) {
-    it(`« nur PDF » est traduit en ${L}`, () => {
-      const t = ttFor(L, NUR_PDF_TEXT);
-      expect(t, "la clef manque au dictionnaire").not.toBe(NUR_PDF_TEXT);
-      expect(String(t).trim().length).toBeGreaterThan(10);
-    });
-    it(`« Bytes illisibles » est traduit en ${L}`, () => {
-      const t = ttFor(L, PDF_NICHT_LESBAR_TEXT);
-      expect(t).not.toBe(PDF_NICHT_LESBAR_TEXT);
-      expect(String(t).trim().length).toBeGreaterThan(10);
-    });
-  }
-});

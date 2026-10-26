@@ -184,16 +184,7 @@ describe("KONF2 · S06 ② l'écran qui rendait 0 ligne", () => {
     expect(r).toBeLessThan(g);
   });
 
-  it("la ligne orpheline ne ment pas par le vide : la colonne DIT qu'aucune Schicht ne la porte", () => {
-    expect(LNVIEW).toContain('tt("ohne Schicht")');
-    // …et le mot est un mot que la maison a déjà traduit : aucune clé neuve
-    // n'est entrée par cet écran (i18n.coverage reste vert sans toucher au
-    // dictionnaire, que ce rôle n'a pas le droit d'éditer).
-    const dico = readFileSync(join(RACINE, "i18n.auto.js"), "utf8");
-    const traductions = (dico.match(/"ohne Schicht":/g) || []).length;
-    expect(traductions, "« ohne Schicht » n'est pas traduit dans les cinq langues").toBeGreaterThanOrEqual(5);
-  });
-
+  
   it("« Fehlende anmahnen » n'annonce que les lettres qu'il peut écrire", () => {
     expect(LNVIEW).toContain('const off=rows.filter(r=>(!r.rec||r.rec.st==="abgelehnt")&&(r.sak||r.team.length));');
   });

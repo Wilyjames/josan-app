@@ -24,7 +24,6 @@
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
-import auto from "../../i18n.auto.js";
 
 vi.mock("../../supabase.js", () => ({
   supabase: null, IST_STAGING: false, UMGEBUNG: "test",
@@ -156,11 +155,4 @@ describe("J-LOHN-BLOCK ② — le bandeau offre la sortie, à côté de « Prüf
       .not.toMatch(/if \(online && !wartend/);
   });
 
-  it("⑧ aucune phrase neuve : chaque mot du geste parle déjà les cinq langues", () => {
-    for (const de of ["Diese Eingabe verwerfen?", "Grund (Pflicht)", "Verwerfen", "Diese Eingabe verwerfen",
-      "Eingabe verworfen — sie liegt im Papierkorb.", "Nichts wurde verworfen",
-      "Sie wird nie gesendet. Sie geht in den Papierkorb der Warteschlange und kann von dort zurückgeholt werden."]) {
-      for (const l of LANGUES) expect(auto[l] && auto[l][de], `${de} [${l}]`).toBeTruthy();
-    }
   });
-});

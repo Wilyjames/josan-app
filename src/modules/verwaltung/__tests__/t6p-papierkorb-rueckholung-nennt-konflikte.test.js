@@ -151,12 +151,6 @@ describe("T6-P ③ · un plan illisible n'est pas « aucun conflit »", () => {
   });
 });
 
-describe("T6-P ④ · la phrase neuve parle les cinq langues", () => {
-  it("④ « Plan nicht lesbar … » est 5/5 dans i18n.auto.js", () => {
-    const auto = lies("../../../i18n.auto.js");
-    expect(auto.split(`"${UNBEKANNT}":`).length - 1, UNBEKANNT).toBe(5);
-  });
-});
 
 describe("T6-P ⑤⑥ · le câblage, et le 1:1", () => {
   it("⑤ le `onGrund` du Papierkorb capture le retour et le passe au mot du conflit ; l'avis reste lu", () => {

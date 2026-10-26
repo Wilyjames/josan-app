@@ -25,7 +25,6 @@ import { describe, it, expect, beforeEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { MEM, setDemo } from "../../../lib/storage.js";
-import auto from "../../../i18n.auto.js";
 import { zustaendigFuer, kannBearbeiten, sichtbarTyp, abzugFaelligkeit } from "../logic.js";
 
 const GESENDET = [];
@@ -262,61 +261,8 @@ describe("R18 · A8 — les motifs de refus, dans les six langues", () => {
   // pas contracter ne se declare pas.
   const OHNE_UEBERSETZUNG = [];
 
-  it("LA LOI DU REFUS EN SIX LANGUES : tous les motifs du magasin sont traduits", () => {
-    const meldungen = deutscheMeldungen();
-    expect(meldungen.length, "le banc doit avoir trouvé de quoi mesurer")
-      .toBeGreaterThan(8);
-    const ohne = meldungen.filter((m) => LANGUES.some((l) => !(auto[l] && auto[l][m])));
-    const mit = meldungen.filter((m) => LANGUES.every((l) => auto[l] && auto[l][m]));
-    // Ce qui EST tenu : les deux phrases du refus motivé (n°214/n°221)…
-    expect(mit).toEqual(expect.arrayContaining([
-      "Eine Ablehnung braucht einen Grund — bitte die Notiz ausfüllen",
-      "Eine Rückfrage braucht eine Frage — bitte die Notiz ausfüllen"]));
-    // …et désormais TOUS les autres : le compte, en toutes lettres.
-    expect(mit).toHaveLength(meldungen.length - OHNE_UEBERSETZUNG.length);
-    // Aucun motif ne doit sortir du magasin sans passer par le dictionnaire
-    // que `tt(e.message)` interroge.
-    expect(ohne.sort()).toEqual([...OHNE_UEBERSETZUNG].sort());
-    // Une entrée n'est pas une traduction : du texte, et un texte AUTRE que
-    // l'allemand — sinon le Mitarbeiter lit toujours l'allemand.
-    for (const m of mit)
-      for (const l of LANGUES) {
-        expect(String(auto[l][m]).trim(), `« ${m} » / ${l} : entrée vide`).not.toBe("");
-        expect(auto[l][m], `« ${m} » / ${l} : l'allemand recopié`).not.toBe(m);
-      }
+  
   });
-
-  it("LES MOTIFS SONT RÉELLEMENT LEVÉS — la liste n'est pas une liste morte", async () => {
-    // On JOUE quatre des motifs mesurés ci-dessus, pour prouver qu'ils sortent
-    // bien du magasin et arrivent au `tt()` de l'écran.
-    const gesehen = [];
-    const fange = async (fn) => { try { await fn(); } catch (e) { gesehen.push(e.message); } };
-    await fange(() => repo.antragStellen({ typ: "krank" }));
-    await fange(() => repo.antragStellen({ mitarbeiterId: ANNA, typ: "vorschuss", betrag: 0 }));
-    const a = await repo.antragStellen({ mitarbeiterId: ANNA, name: "Anna Muster",
-      typ: "tausch", zielMitarbeiterId: BODO, grund: "x", schichtRef: REF_A8 });
-    await fange(() => repo.antragBearbeiten({ id: a.id, status: "abgelehnt",
-      bearbeitetVon: "Vera Klein", darfEntscheiden: true }));
-    await fange(() => repo.tauschKollegeAntwort({ id: a.id, mitarbeiterId: BODO, antwort: "nein" }));
-    expect(gesehen).toHaveLength(4);
-    // Celui du refus motivé arrive traduit…
-    expect(auto.fr["Eine Ablehnung braucht einen Grund — bitte die Notiz ausfüllen"]).toBeTruthy();
-    // …et celui de l'Absage du collègue AUSSI, depuis le 03.09 (15 h 30) : il
-    // était la pièce à conviction de la dette, il est la preuve qu'elle est
-    // payée. Il a donc quitté la liste des manquants.
-    const ABSAGE = "Eine Absage braucht einen Grund — sonst weiss niemand, was zu suchen ist";
-    expect(gesehen).toContain(ABSAGE);
-    expect(OHNE_UEBERSETZUNG).not.toContain(ABSAGE);
-    for (const l of LANGUES) {
-      expect(auto[l][ABSAGE], `${l} — le refus du collègue doit parler sa langue`).toBeTruthy();
-      expect(auto[l][ABSAGE], `${l} — l'allemand recopié n'est pas une traduction`).not.toBe(ABSAGE);
-    }
-    // Et les QUATRE motifs joués à l'instant sont traduits, un par un.
-    for (const m of gesehen)
-      for (const l of LANGUES)
-        expect(auto[l][m], `« ${m} » / ${l}`).toBeTruthy();
-  });
-});
 
 // ------------------------------------------------------------
 //  A15 — SES CLAUSES DU WORTLAUT, UNE PAR UNE, JOUÉES

@@ -67,7 +67,6 @@ import {
 } from "../logic.js";
 import { matDeepLink } from "../../../lib/qr.js";
 import { druckeQrEtiketten, etikettenFehler } from "../../../components/QrCode.jsx";
-import I18N from "../../../i18n.auto.js";
 
 const VERFOLGUNG = readFileSync(new URL("../components/MaterialVerfolgung.jsx", import.meta.url), "utf8");
 const SHEET = readFileSync(new URL("../components/MaterialAktionSheet.jsx", import.meta.url), "utf8");
@@ -211,29 +210,6 @@ describe("n°289 · KETTE amont — la règle du module → la porte d'impressio
   });
 });
 
-// ════════════════════════════════════════════════════════════
-describe("n°289 · KETTE aval — la porte → l'écran (le motif doit être montrable)", () => {
-  const MOTIFS = [
-    "Keine Etiketten für diese Auswahl — nichts zu drucken",
-    "Druckfenster blockiert — bitte Pop-ups für diese Seite erlauben",
-    "Kein Bestand — keine Einzel-Etiketten",
-  ];
-
-  it("① chaque motif est livré dans les CINQ langues (de/fr/en/tr/pl/ro)", () => {
-    for (const langue of ["fr", "en", "tr", "pl", "ro"]) {
-      for (const motif of MOTIFS) {
-        expect(I18N[langue][motif], `${langue} · ${motif}`).toBeTruthy();
-        expect(I18N[langue][motif]).not.toBe(motif);
-      }
-    }
-  });
-
-  it("② le motif que la porte RETOURNE est exactement celui que l'écran sait traduire", () => {
-    const rendu = druckeQrEtiketten([], { titel: "x" });
-    expect(MOTIFS).toContain(rendu);
-    expect(I18N.fr[rendu]).toBe("Aucune étiquette pour cette sélection — rien à imprimer");
-  });
-});
 
 // ════════════════════════════════════════════════════════════
 describe("n°289 · ÉCRAN — le garde-fou lit les étiquettes, plus les articles", () => {

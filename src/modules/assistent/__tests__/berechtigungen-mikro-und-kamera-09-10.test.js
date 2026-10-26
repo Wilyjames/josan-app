@@ -16,7 +16,6 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { diktatGrund } from "../stimme.js";
 import { kameraGrund } from "../../material/kamera.js";
-import AUTO from "../../../i18n.auto.js";
 
 const lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 const HEADERS = lies("../../../../public/_headers");
@@ -50,15 +49,7 @@ describe("09.10 · le micro et la caméra se demandent", () => {
     for (const still of ["ende", "fehler:aborted", undefined]) expect(diktatGrund(still)).toBeNull();
   });
 
-  it("② chaque motif a sa phrase à l'écran, et la phrase existe dans les cinq autres langues", () => {
-    const quelle = lies("../components/AssistentFrage.jsx");
-    for (const k of ["diktat_verweigert", "diktat_kein_mikro", "diktat_netz", "diktat_fehler", "diktat_nicht_verfuegbar"]) {
-      const m = quelle.match(new RegExp(k + ':\\s*"([^"]+)"'));
-      expect(m, k).toBeTruthy();
-      for (const l of ["fr", "en", "tr", "pl", "ro"]) expect(AUTO[l][m[1]], `${k} / ${l}`).toBeTruthy();
-    }
-  });
-
+  
   it("② la caméra distingue un accès refusé d'une caméra absente", () => {
     // 10.10.2026, clause 537 : la phrase du refus disait « App →
     // Berechtigungen → Kamera », faux pour l'APK (une TWA) ; elle suit

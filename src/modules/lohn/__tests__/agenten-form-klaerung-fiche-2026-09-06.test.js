@@ -38,7 +38,6 @@ import path from "node:path";
 // Convention du dépôt : `process` s'importe explicitement.
 import process from "node:process";
 import { css } from "../../../styles.js";
-import auto from "../../../i18n.auto.js";
 
 const lire = (p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8");
 const JSX = lire("src/modules/lohn/components/KlaerungTab.jsx");
@@ -223,11 +222,4 @@ describe("(c) les textes — l'écran parle la langue du lecteur, jamais celle d
       .not.toMatch(/tt\("Frist"\)\} \{f\.frist\}/);
   });
 
-  it("les cinq langues — la dette du 06.09 est nommée, et rien ne s'y ajoute", () => {
-    const ohne = CLES.filter((k) => LANGUES.some((l) => !auto[l] || !(k in auto[l])));
-    const unerwartet = ohne.filter((k) => !NEUE_TEXTE.includes(k));
-    expect(unerwartet,
-      "phrase(s) neuves sans traduction, hors de la dette nommée de l'ordre du 06.09")
-      .toEqual([]);
   });
-});

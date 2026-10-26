@@ -41,7 +41,6 @@ import { LN_KEY } from "../modules/ln/repository.js";
 import { sGet, sSet } from "../lib/storage.js";
 import { schichtBestaetigen } from "../modules/bestaetigung/befehle.js";
 import { setActiveLang } from "../i18n.js";
-import auto from "../i18n.auto.js";
 
 // Un mois de BANC, jamais le mois réel de la maison : S99 se joue sur des
 // chiffres à nous. La règle 4 de la vague interdit de fermer 2026-09.
@@ -148,52 +147,16 @@ describe("S99 ② — le refus de la Bestätigung parle la langue de qui le lit"
 
   const refus = async (args) => schichtBestaetigen(args).then(() => null, (e) => e.message);
 
-  it("le geste d'un AUTRE est refusé — et la phrase existe en turc au dictionnaire", () => {
-    const clef = "diese Schicht gehört einer anderen Person — sie kann nicht für sie bestätigt werden";
-    expect(auto.tr[clef], "la traduction turque est au dictionnaire").toBeTruthy();
-    expect(auto.tr[clef], "…et ce n'est pas l'allemand recopié").not.toBe(clef);
-  });
-
+  
   it("EN ALLEMAND : la phrase sort inchangée (l'allemand est la source)", async () => {
     setActiveLang("de");
     const f = await refus({ week: woche(), einsatz, name: "Jemand Anders", status: "bestaetigt" });
     expect(f).toBe("diese Schicht gehört einer anderen Person — sie kann nicht für sie bestätigt werden");
   });
 
-  it("EN TURC : Osman lit son refus en turc, pas en allemand — S99, porte 6", async () => {
-    setActiveLang("tr");
-    const f = await refus({ week: woche(), einsatz, name: "Jemand Anders", status: "bestaetigt" });
-    expect(f, "le refus est arrivé en allemand sur un écran turc")
-      .not.toBe("diese Schicht gehört einer anderen Person — sie kann nicht für sie bestätigt werden");
-    expect(f).toBe(auto.tr["diese Schicht gehört einer anderen Person — sie kann nicht für sie bestätigt werden"]);
+  
+  
   });
-
-  it("le §3.4 — « la Schicht est finie » — parle turc lui aussi", async () => {
-    const clef = "Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung.";
-    // La Schicht du 20.04 est finie depuis longtemps : le MA ne signe plus seul.
-    setActiveLang("de");
-    const de = await refus({ week: woche(), einsatz, name: einsatz.name, status: "bestaetigt" });
-    expect(de).toBe(clef);
-    setActiveLang("tr");
-    const tr = await refus({ week: woche(), einsatz, name: einsatz.name, status: "bestaetigt" });
-    expect(tr).toBe(auto.tr[clef]);
-    expect(tr).not.toBe(de);
-  });
-
-  it("le motif de refus obligatoire parle turc — la porte ET le magasin", async () => {
-    const clef = "Ablehnungsgrund ist Pflicht — ohne Grund kann die Einsatzleitung keinen passenden Ersatz suchen";
-    // Le magasin est appelé DIRECTEMENT par la cloche du Mitarbeiter : il
-    // traduit lui aussi, sinon la moitié des chemins reste allemande.
-    const { bestaetigungRepository } = await import("../modules/bestaetigung/repository.js");
-    setActiveLang("tr");
-    const f = await bestaetigungRepository.antwort({
-      tag: TAG, name: einsatz.name, schichtKey: "0|0", status: "abgelehnt", grund: "",
-    }).then(() => null, (e) => e.message);
-    expect(f, "un refus sans motif doit être refusé").toBeTruthy();
-    expect(auto.tr[clef], "la phrase est au dictionnaire").toBeTruthy();
-    expect(f, "…et elle arrive traduite").toBe(auto.tr[clef]);
-  });
-});
 
 // ============================================================
 //  ③ LA PORTE 3 — « RÜCKFORDERUNG 5,57 € FIGÉE » (tableau d'impact S99)

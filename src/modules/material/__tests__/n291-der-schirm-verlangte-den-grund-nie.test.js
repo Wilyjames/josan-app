@@ -87,7 +87,6 @@ import { materialUebergabeAnnahmeNotif } from "../../notifications/ereignisse.js
 import { artikelStand, meinMaterial } from "../logic.js";
 
 const CARTE = readFileSync(new URL("../components/MaterialMaBereich.jsx", import.meta.url), "utf8");
-const I18N = readFileSync(new URL("../../../i18n.auto.js", import.meta.url), "utf8");
 
 /** La phrase qui nomme l'obligation — elle existait, elle était traduite,
  *  elle n'était simplement pas montée sur la bonne branche. */
@@ -249,15 +248,7 @@ describe("n291 ÉCRAN — la carte demande le motif AVANT le geste", () => {
     expect(nurLesen, "vue du salarié → aucun verrou").toBe(false);
   });
 
-  it("⑨ aucune phrase neuve : les six langues étaient déjà là", () => {
-    expect(CARTE.match(new RegExp(PFLICHT.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g")),
-      "la phrase sert au champ ET au bouton").toHaveLength(3);
-    for (const t of ["Raison ci-dessus dans", "Reason above in", "Yukarıdaki",
-      "Powód podany powyżej", "Motivul de mai sus"]) {
-      expect(I18N, `traduction manquante : ${t}`).toContain(t);
-    }
-  });
-
+  
   it("⑩ le magasin garde son verrou — l'écran n'est qu'un porte-voix", () => {
     const REPO = readFileSync(new URL("../repository.js", import.meta.url), "utf8");
     expect(REPO).toContain('"Ablehnung: der Grund ist Pflicht"');

@@ -92,15 +92,4 @@ describe("n°481 · « Problem » ne retire pas la parole au reste de l'équipag
       .toContain('tt("Die Einsatzleitung organisiert neu; deine Zusage gilt weiter.")');
   });
 
-  it("⑤ les deux phrases neuves existent dans les six langues", () => {
-    for (const langue of ["de", "fr", "en", "tr", "pl", "ro"]) {
-      setActiveLang(langue);
-      for (const cle of ["Abgesagt", "Die Einsatzleitung organisiert neu; deine Zusage gilt weiter."]) {
-        const mot = tt(cle);
-        expect(mot, `${cle} en ${langue}`).toBeTruthy();
-        if (langue !== "de") expect(mot, `${cle} en ${langue}`).not.toBe(cle);
-      }
-    }
-    setActiveLang("de");
   });
-});

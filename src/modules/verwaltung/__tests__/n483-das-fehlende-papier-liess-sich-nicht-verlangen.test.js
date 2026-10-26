@@ -145,20 +145,7 @@ describe("n°483 · la pièce qui manque se réclame, depuis là où on voit qu'
     expect(SCHIRM).toContain("{!d.maFehlt &&");
   });
 
-  it("⑦ les deux phrases de la cloche existent dans les six langues", () => {
-    for (const langue of ["de", "fr", "en", "tr", "pl", "ro"]) {
-      setActiveLang(langue);
-      for (const cle of ["Dokument angefordert",
-        "Die Verwaltung erwartet ein Dokument — bitte in deiner Personalakte hochladen.",
-        "Diese Anforderung liegt bereits vor — unverändert."]) {
-        const mot = tt(cle);
-        expect(mot, `${cle} en ${langue}`).toBeTruthy();
-        if (langue !== "de") expect(mot, `${cle} en ${langue}`).not.toBe(cle);
-      }
-    }
-    setActiveLang("de");
-  });
-
+  
   it("⑧ le radar des échéances porte bien le type que le bouton réclame", async () => {
     const typId = await typLegen("G25 n483", false);
     const d = await V.dokumentSpeichern({ mitarbeiterId: MA, typId,

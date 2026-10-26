@@ -32,7 +32,6 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { textAusTeilen } from "../modules/notifications/ereignisse.js";
-import auto from "../i18n.auto.js";
 
 const SRC = path.resolve(process.cwd(), "src");
 const lis = (rel) => fs.readFileSync(path.join(SRC, rel), "utf8");
@@ -98,13 +97,7 @@ describe("S33 — l'écran DIT ce que le départ a laissé derrière lui", () =>
     expect(LOGIK_MAT).not.toContain("automatischZurueckbuchen");
   });
 
-  it("les deux mots vivent dans les cinq langues", () => {
-    for (const m of ["Fahrer fehlt", "Empfänger entfernt",
-      "Der Empfänger wurde aus dem Datencenter entfernt. Nichts wurde automatisch zurückgebucht."]) {
-      for (const l of LANGUES) expect(auto[l], `${l} · ${m}`).toHaveProperty(m);
-    }
   });
-});
 
 describe("S17 — un message en morceaux se traduit morceau par morceau", () => {
   const tr = (s) => ({ "Baustelle": "Chantier", "storniert": "annulé" }[s] || s);

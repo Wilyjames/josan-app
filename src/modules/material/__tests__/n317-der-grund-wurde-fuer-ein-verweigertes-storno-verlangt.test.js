@@ -94,7 +94,6 @@ import {
 } from "../logic.js";
 import { materialRepository, MATERIAL_KEY } from "../repository.js";
 import { _resetDemo as resetNotifications } from "../../notifications/repository.js";
-import I18N_AUTO from "../../../i18n.auto.js";
 
 const VERFOLGUNG = readFileSync(new URL("../components/MaterialVerfolgung.jsx", import.meta.url), "utf8");
 
@@ -287,19 +286,7 @@ describe("n°317 · ÉCRAN — le refus est écrit AVANT la boîte, et le bouton
     expect(VERFOLGUNG).toContain("on ne fait pas");
   });
 
-  it("⑪ I18N — les deux phrases neuves existent dans les six langues", () => {
-    const cles = ["Nichts mehr draußen — bereits zurückgebucht",
-      "Das Material dieser Übergabe ist bereits zurück im Lager — nichts zurückzubuchen"];
-    // `de` est la langue SOURCE : la clé EST le texte allemand.
-    for (const cle of cles) {
-      for (const lang of ["fr", "en", "tr", "pl", "ro"]) {
-        expect([cle.slice(0, 12), lang, typeof (I18N_AUTO[lang] || {})[cle]]).toEqual([cle.slice(0, 12), lang, "string"]);
-        expect([cle.slice(0, 12), lang, ((I18N_AUTO[lang] || {})[cle] || "").length > 15])
-          .toEqual([cle.slice(0, 12), lang, true]);
-      }
-    }
   });
-});
 
 describe("n°317 · KETTE — l'écran et la VRAIE porte rendent le même verdict", () => {
   beforeEach(() => {

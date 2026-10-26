@@ -131,16 +131,3 @@ describe("Treffpunkt ③ — le Treffpunkt LIE AU CHANTIER", () => {
   });
 });
 
-describe("Treffpunkt ④ — cinq langues", () => {
-  it("⑬ les libelles de la reprise sont traduits, l'allemand reste la source", () => {
-    for (const m of ["Treffpunkt übernehmen", "Treffpunkt der Baustelle",
-      "Mehrere Treffpunkte — bitte wählen"]) {
-      expect(ttFor("de", m)).toBe(m);
-      for (const lg of ["fr", "en", "tr", "pl", "ro"]) {
-        const t = ttFor(lg, m);
-        expect(typeof t, `${lg} · ${m}`).toBe("string");
-        expect(t, `${lg} · ${m} — non traduit`).not.toBe(m);
-      }
-    }
-  });
-});

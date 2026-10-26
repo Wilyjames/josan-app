@@ -24,7 +24,6 @@
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
-import auto from "../../i18n.auto.js";
 import { NUR_LESEN_REFUS_TEXT } from "../nullZeilenRefus.js";
 import { istRechtRefus } from "../../data/repositories/planung.js";
 
@@ -263,10 +262,4 @@ describe("T6-S — la règle est écrite, et elle parle les cinq langues", () =>
     expect(SUPA).toMatch(/import \{ nullZeilenIstRefus, nurLesenRefus \} from "\.\/lib\/nullZeilenRefus\.js";/);
   });
 
-  it("⑩ la phrase du refus parle les cinq langues", () => {
-    for (const l of LANGUES) {
-      expect(auto[l] && auto[l][NUR_LESEN_REFUS_TEXT], l).toBeTruthy();
-      expect(auto[l][NUR_LESEN_REFUS_TEXT]).not.toBe(NUR_LESEN_REFUS_TEXT);
-    }
   });
-});

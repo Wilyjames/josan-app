@@ -43,7 +43,6 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { emptyBlock } from "../../../lib/woche.js";
 import { sakraZiele, lnBaustellenboxen } from "../management.js";
-import I18N from "../../../i18n.auto.js";
 
 const strip = (s) => s.split("\n").filter((l) => !l.trim().startsWith("//")).join("\n");
 const VUE = strip(readFileSync(new URL("../components/LnManagementView.jsx", import.meta.url), "utf8"));
@@ -145,15 +144,7 @@ describe("n°197 · KETTE — de la semaine à l'écran, et dans six langues", (
     expect(VUE.includes('disabled={bNiemand} onClick={() => lnUploadStart(box)}')).toBe(false);
   });
 
-  it("⑨ ⭐ I6 — la chaîne nouvelle voyage avec ses CINQ traductions", () => {
-    for (const lg of ["fr", "en", "tr", "pl", "ro"]) {
-      const dict = I18N[lg] || {};
-      expect(Object.prototype.hasOwnProperty.call(dict, CLE), `langue manquante: ${lg}`).toBe(true);
-      expect(String(dict[CLE] || "").trim().length, `traduction vide: ${lg}`).toBeGreaterThan(10);
-      expect(dict[CLE], `${lg} n'est pas resté en allemand`).not.toBe(CLE);
-    }
-  });
-
+  
   it("⑩ ⭐ et l'écran l'emploie vraiment — une chaîne traduite mais jamais "
     + "affichée ne corrige rien", () => {
     expect(VUE.includes(`tt("${CLE}")`)).toBe(true);

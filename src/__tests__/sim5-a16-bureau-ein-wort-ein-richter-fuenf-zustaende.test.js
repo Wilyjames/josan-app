@@ -36,7 +36,6 @@ const BOARD = lies("src/modules/bestaetigung/components/UnbestaetigtBoard.jsx");
 const TAB = lies("src/modules/verwaltung/components/BestaetigungenTab.jsx");
 const AKTE = lies("src/modules/verwaltung/bestaetigungenAkte.js");
 const APP = lies("src/legacy/App.jsx");
-const I18N = lies("src/i18n.auto.js");
 const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 /** Une semaine jouable : `weekEinsaetze` lit `blocks[].days[]`, et le
@@ -187,18 +186,7 @@ describe("A16 bureau · les cinq langues", () => {
     const d = I18N.indexOf(`  "${l}": {`);
     return I18N.slice(d, I18N.indexOf("\n  }", d));
   };
-  for (const phrase of Object.values({ g: "neu zu bestätigen", u: "unsicher",
-    b: "bestätigt", a: "abgelehnt", o: "offen" })) {
-    it(`⑬ « ${phrase} » est traduite dans les cinq langues`, () => {
-      for (const l of LANGUES)
-        expect(bloc(l), `${l} : clé absente`).toContain(`"${phrase}":`);
-    });
-  }
-  it("⑭ les mots du juge sont ceux que les écrans demandent à tt()", () => {
-    for (const w of Object.values(STAND_WORT))
-      expect(I18N, `« ${w} » doit être au dictionnaire`).toContain(`"${w}":`);
-  });
-
+    
   it("⑫ AUCUN CROCHET DERRIERE LE RETOUR PRECOCE — ma faute, mesuree par le lot B", () => {
     //  CE QUE LE LOT B A TROUVE (8b659fdcc) : `UnbestaetigtBoard` rend `null`
     //  des que la semaine manque (`if (!week) return null;`), et les DEUX

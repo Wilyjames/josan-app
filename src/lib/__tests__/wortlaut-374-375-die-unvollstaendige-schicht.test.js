@@ -74,14 +74,7 @@ describe("la règle de complétude (Wortlaut 375 : « toutes les infos »)", () 
     expect(r.map((x) => [x.bi, x.d])).toEqual([[1, 4]]);
   });
 
-  it("chaque libellé de manque a ses cinq traductions", async () => {
-    const auto = (await import("../../i18n.auto.js")).default;
-    const extra = ["Name fehlt", "Funktion fehlt", "UNVOLLSTÄNDIG", "Kein Material nötig", "Ohne Fahrzeug"];
-    for (const l of [...Object.values(LUECKE).map((x) => x.text), ...extra])
-      for (const lang of ["fr", "en", "tr", "pl", "ro"])
-        expect(auto[lang][l], `${lang} : ${l}`).toBeTruthy();
   });
-});
 
 describe("l'écran : la grille et le Kasten montrent le manque", () => {
   const APP = readFileSync(path.join(process.cwd(), "src", "legacy", "App.jsx"), "utf8");

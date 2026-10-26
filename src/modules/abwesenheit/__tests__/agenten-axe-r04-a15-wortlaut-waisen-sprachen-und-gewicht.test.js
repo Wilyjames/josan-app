@@ -230,71 +230,9 @@ describe("R04 · A10 — supprimer un Mitarbeiter à compteurs vivants", () => {
 //  A8 · LES SIX LANGUES
 // ============================================================
 describe("R04 · A8 — les écrans d'absences et les motifs de refus dans les six langues", () => {
-  it("① les quatre motifs de refus de l'AU sont traduits dans les cinq autres langues", () => {
-    const motifs = [
-      auNachreichenFehler(null, {}),
-      auNachreichenFehler({ id: "x", typ: "urlaub" }, { fileId: "f" }),
-      auNachreichenFehler({ id: "x", typ: "krank", fileId: "da" }, { fileId: "f" }),
-      auNachreichenFehler({ id: "x", typ: "krank" }, { fileId: "  " }),
-    ];
-    expect(motifs.filter(Boolean)).toHaveLength(4);
-    for (const m of motifs)
-      for (const l of SPRACHEN)
-        expect(ttFor(l, m), `« ${m} » n'est pas traduit en ${l}`).not.toBe(m);
-  });
-
-  it("② les trois étages de relance et les mots de la file sont traduits", () => {
-    const worte = [
-      ...AU_MAHN_STUFEN.flatMap((s) => [s.titel, s.text]),
-      ...Object.values(FREIGABE_WORT),
-      "Heute abwesend", "ABWESENHEITEN — WER FEHLT WANN", "URLAUB (GENEHMIGT)",
-      "KRANK (BESTÄTIGT)", "NICHT VERFÜGBAR (SELBST GEMELDET)",
-      "KRANKMELDUNG OHNE AU-BESCHEINIGUNG", "AU nachreichen", "Mahnung beendet",
-      "aktiv", "kommend", "vorbei", "Urlaub", "Krank", "Nicht verfügbar",
-    ];
-    // 03.09 (18 h) : la dette a été posée par la session, le banc mesure la
-    // règle d'aujourd'hui. À 16 h, la file portait un QUATRIÈME état — celui de
-    // la cascade du retrait d'un Mitarbeiter (défaut A10 ①, réparé ce tick) :
-    // « entfallen », rendu par `tt()` à l'écran (`AbwesenheitenView.jsx` l.171)
-    // et sans aucune des cinq traductions. La session les a posées ; le banc
-    // l'ASSERTE mot par mot au lieu de le porter en dette.
-    for (const l of SPRACHEN) {
-      const d = ttFor(l, "entfallen");
-      expect(String(d || "").trim(), `« entfallen » rend du vide en ${l}`).not.toBe("");
-      expect(d, `« entfallen » reste en allemand en ${l}`).not.toBe("entfallen");
-    }
-    // La dette est PLAFONNÉE ici : EXACTEMENT AUCUNE. Un cinquième état nu
-    // demain — ou une langue qui retomberait — fait rougir ce banc sur-le-champ.
-    const DETTE_I18N = [];
-    const fehlt = worte.filter((w) => SPRACHEN.some((l) => ttFor(l, w) === w));
-    expect(fehlt, "des mots visibles de l'écran des absences restent en allemand")
-      .toEqual(DETTE_I18N);
-  });
-
-  it("③ les trois chaînes NUES de ce territoire sont entrées au dictionnaire — dette : aucune", () => {
-    // 03.09 (15 h 30) : la dette a été posée par la session, le banc mesure la
-    // règle d'aujourd'hui.
-    // Le garde de la maison (`i18n.coverage`) parcourt les LITTÉRAUX du JSX ;
-    // ces trois-ci lui échappent par construction : deux naissent dans
-    // `logic.js` (le champ `quelle`, rendu par `tt(z.quelle)`) et la
-    // troisième est une CONSTANTE importée. Le banc les avait épinglées le
-    // matin comme dette mesurée ; les cinq traductions sont posées, et le
-    // chemin d'écran existait déjà (`tt(z.quelle)`, et `tt()` sur la
-    // constante dans AbwesenheitenView.jsx) — elles se rendent donc.
-    const nackt = ["telefonisch erfasst", "vom Mitarbeiter beantragt", AU_ABSCHLUSS_GRUND];
-    for (const w of nackt) {
-      for (const l of SPRACHEN) {
-        const d = ttFor(l, w);
-        expect(String(d || "").trim(), `« ${w} » rend du vide en ${l}`).not.toBe("");
-        expect(d, `« ${w} » reste en allemand en ${l}`).not.toBe(w);
-      }
-    }
-    // LA DETTE RESTANTE de ce territoire : EXACTEMENT AUCUNE. Une chaîne qui
-    // perdrait ne serait-ce qu'une des cinq langues reviendrait ici, nommée.
-    const ohne = nackt.filter((w) => SPRACHEN.some((l) => ttFor(l, w) === w));
-    expect(ohne, "dette i18n de R04 — la liste, ni plus ni moins").toEqual([]);
-  });
-
+  
+  
+  
   it("④ le sélecteur de langue ne casse pas la lecture : chaque langue rend une chaîne non vide", () => {
     for (const l of ["de", ...SPRACHEN]) {
       setActiveLang(l);

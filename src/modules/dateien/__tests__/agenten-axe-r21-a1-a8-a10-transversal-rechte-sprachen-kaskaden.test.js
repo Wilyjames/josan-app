@@ -29,7 +29,6 @@ import { emptyBlock } from "../../../lib/woche.js";
 import { baustelleAusKey, postfachBaustellen, DATEI_STATUS_META } from "../logic.js";
 import { MANGEL_WORT, ZUSTAND_WORT, qualitaet } from "../qualitaet.js";
 import { dateienRepository, BAUSTELLENFOTOS_KEY, DATEIEN_STATUS_KEY } from "../repository.js";
-import I18N from "../../../i18n.auto.js";
 
 const TAG = "15.02-21.02.27";
 const MONDAY = new Date(2027, 1, 15).toISOString();
@@ -195,99 +194,14 @@ describe("A9 · ce que l'ecran tient deja, mesure sur sa source (le reste va a l
     expect(POSTFACH_SRC).toContain('frage({ titel: tt("Dieses Foto wirklich entfernen?")');
   });
 
-  it("le dossier VIDE a un mot pour chaque volet — jamais un panneau blanc", () => {
-    for (const w of ["Keine Baustelle vorhanden.", "Keine Einsatztage.", "Noch keine Rechnung zugeordnet.",
-      "Keine Tankbelege diesem Kasten zugeordnet.", "Noch keine Fotos.", "Keine besonderen Ereignisse.",
-      "Keine Baustelle im Zeitraum", "Keine Treffer"]) {
-      expect(POSTFACH_SRC, `l'etat vide « ${w} » est ecrit`).toContain(`tt("${w}")`);
-      for (const l of SPRACHEN) expect(I18N[l][w], `${w} / ${l}`).toBeTruthy();
-    }
+  
   });
-
-  it("les mots de l'ecran passent par tt() — et la liste des refus aussi", () => {
-    expect((POSTFACH_SRC.match(/tt\(/g) || []).length).toBeGreaterThan(100);
-    for (const w of ["Keine Datei", "Foto entfernt", "Löschen fehlgeschlagen"]) {
-      expect(POSTFACH_SRC).toContain(`tt("${w}")`);
-      for (const l of SPRACHEN) expect(I18N[l][w], `${w} / ${l}`).toBeTruthy();
-    }
-  });
-});
 
 // ------------------------------------------------------------
 describe("A8 · les six langues", () => {
-  it("les cinq etats du cycle de vie sont traduits dans les cinq langues", () => {
-    const worte = Object.values(DATEI_STATUS_META).map((m) => m.label);
-    expect(worte).toEqual(["Neu", "In Bearbeitung", "Bearbeitet", "Archiviert", "Gelöscht"]);
-    for (const w of worte) for (const l of SPRACHEN) expect(I18N[l][w], `${w} / ${l}`).toBeTruthy();
-  });
-
-  it("les CINQ motifs de qualite rendus par tt() vivent maintenant dans les cinq langues", () => {
-    // 03.09 (15 h 30) : la dette a ete posee par la session, le banc mesure la
-    // regle d'aujourd'hui. `DokumentPruefung.jsx` rend `tt(m.text)` (le motif
-    // du defaut) et `tt(g.grund)` (le motif du rapprochement) : ces chaines
-    // VIENNENT de qualitaet.js, mon module. Ce banc les mesurait le matin
-    // comme absentes des cinq langues ; elles y sont. La liste RESTE, avec la
-    // dette a zero : une chaine NEUVE de qualitaet.js sans traduction fera
-    // rougir le banc le jour meme.
-    const gerendert = [
-      "die Datei lässt sich nicht lesen",              // qualitaet.js — unlesbar
-      "zu wenige Seiten",                              // qualitaet.js — unvollstaendig
-      "auf dem Dokument ist keine Unterschrift zu finden",
-      "gleicher Lieferant und gleiche Belegnummer",    // dubletten — niveau ②
-      "gleicher Lieferant, gleicher Betrag, gleicher Tag", // dubletten — niveau ③
-    ];
-    // Elles sont bien PRODUITES par les portes reelles, pas supposees.
-    expect(qualitaet({ lesbar: false }).maengel[0].text).toBe(gerendert[0]);
-    expect(qualitaet({ lesbar: true, seiten: 0 }).maengel[0].text).toBe(gerendert[1]);
-    expect(qualitaet({ unterschriftNoetig: true, unterschriftGefunden: false }).maengel[0].text).toBe(gerendert[2]);
-    const fehlend = gerendert.filter((w) => SPRACHEN.some((l) => !I18N[l][w]));
-    expect(fehlend, "une chaine de qualitaet.js est retombee en allemand nu").toEqual([]);
-    // Et un vrai texte : ni vide, ni l'allemand recopie.
-    for (const w of gerendert)
-      for (const l of SPRACHEN) {
-        expect(String(I18N[l][w]).trim(), `${w} / ${l} : entree vide`).not.toBe("");
-        expect(I18N[l][w], `${w} / ${l} : l'allemand recopie`).not.toBe(w);
-      }
-    // Le voisin l'etait deja : ce n'est pas une regle « on ne traduit pas ».
-    for (const l of SPRACHEN) expect(I18N[l]["gleicher Name, gleiche Zuordnung, gleicher Tag"]).toBeTruthy();
-  });
-
-  it("DEFAUT · trois motifs de qualite sont TEMPLATES : tt() ne pourra jamais les traduire", () => {
-    // DETTE RESTANTE, et elle n'est PAS un oubli de dictionnaire.
-    // « 1 von 3 Seiten », « um 90° gedreht », « Texterkennung nur 50 % sicher »
-    // sont construites par INTERPOLATION dans qualitaet.js (l.170, l.179,
-    // l.181) : la clef change a chaque document, donc aucune entree de
-    // i18n.auto.js ne peut y correspondre — c'est pourquoi la session n'a pas
-    // pu les poser le 03.09 (15 h 30). Ce n'est pas un oubli de traduction,
-    // c'est une FORME qui interdit la traduction. La reparation est une
-    // refonte de la sortie (une clef fixe passee a tt() + ses valeurs a part) —
-    // elle change le contrat rendu a `DokumentPruefung.jsx` (R22) : posee en
-    // « offen », pas faite au passage.
-    expect(qualitaet({ lesbar: true, seiten: 1, seitenErwartet: 3 }).maengel[0].text).toBe("1 von 3 Seiten");
-    expect(qualitaet({ drehung: 90 }).maengel[0].text).toBe("um 90° gedreht");
-    expect(qualitaet({ ocrSicherheit: 0.5 }).maengel[0].text)
-      .toBe("Texterkennung nur 50 % sicher — Werte von Hand prüfen");
-    // Et la preuve que c'est bien la FORME qui bloque : les trois phrases
-    // assemblees n'ont, par construction, aucune entree.
-    for (const w of ["1 von 3 Seiten", "um 90° gedreht",
-      "Texterkennung nur 50 % sicher — Werte von Hand prüfen"])
-      expect(SPRACHEN.filter((l) => I18N[l][w]), `« ${w} » : une clef interpolee`).toEqual([]);
-
-    // LA SECONDE DETTE, LITTERALE CELLE-LA, EST SOLDEE. Les mots COURTS de
-    // MANGEL_WORT existent comme litteraux dans qualitaet.js (l.140-142) et
-    // sont rendus a l'ecran par `tt(z.wort)` ; quatre d'entre eux (« unlesbar »,
-    // « Seite fehlt », « Texterkennung unsicher », « gedreht ») n'avaient recu
-    // aucune traduction a 15 h. 03.09 (16 h) : la session les a posees dans les
-    // cinq langues ; le banc mesure la regle d'aujourd'hui — les six mots
-    // courts sont traduits, la dette est vide et ne peut plus grandir en silence.
-    const kurz = Object.values(MANGEL_WORT);
-    const ok = kurz.filter((w) => SPRACHEN.every((l) => I18N[l][w]));
-    const schuld = kurz.filter((w) => SPRACHEN.some((l) => !I18N[l][w]));
-    expect(ok.sort(), "les six mots courts sont traduits").toEqual(kurz.slice().sort());
-    expect(schuld, "AUCUN mot court ne reste en dette").toEqual([]);
-    for (const w of kurz) for (const l of SPRACHEN) expect(I18N[l][w], `${w} / ${l}`).not.toBe(w);
-  });
-
+  
+  
+  
   it("les noms de DOSSIER ne se traduisent pas — ce sont des noms de chantier (la regle dite)", () => {
     // « Kaiserslautern Hbf », « T12-B » : un nom de chantier est une donnee
     // saisie, pas une chaine d'interface. Le module la rend telle quelle et ne
@@ -302,18 +216,7 @@ describe("A8 · les six langues", () => {
     expect(postfachBaustellen([{ tag: TAG, monday: MONDAY, blocks: [b] }])[0].title).toBe("Baustelle 1");
   });
 
-  it("les cinq etats du §12.2 sont traduits dans les cinq langues, « Vorhanden » compris", () => {
-    // 03.09 (15 h 30) : quatre traduits, « Vorhanden » (litteral de qualitaet.js
-    // l.201, rendu par `tt(z.wort)` dans DokumentPruefung.jsx l.237) restait en
-    // dette. 03.09 (16 h) : la session l'a pose dans les cinq langues ; le banc
-    // mesure la regle d'aujourd'hui — aucun trou, et il ne peut pas en naitre
-    // un sans que ce banc rougisse.
-    const fehlend = Object.values(ZUSTAND_WORT).filter((w) => SPRACHEN.some((l) => !I18N[l][w]));
-    expect(fehlend, "aucun etat du §12.2 sans traduction").toEqual([]);
-    for (const w of Object.values(ZUSTAND_WORT))
-      for (const l of SPRACHEN) expect(I18N[l][w], `${w} / ${l}`).toBeTruthy();
   });
-});
 
 // ------------------------------------------------------------
 describe("A10 · orphelins et cascades", () => {

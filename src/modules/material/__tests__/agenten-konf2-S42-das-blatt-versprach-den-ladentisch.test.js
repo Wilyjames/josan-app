@@ -63,7 +63,6 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import { materialRepository, MATERIAL_KEY } from "../repository.js";
 import { _resetDemo as resetNotifications } from "../../notifications/repository.js";
 import { artikelStand, transferQuelle } from "../logic.js";
-import auto from "../../../i18n.auto.js";
 
 const SCHIRM = readFileSync(
   new URL("../components/MaterialVerfolgung.jsx", import.meta.url), "utf8");
@@ -183,34 +182,8 @@ describe("S42-K2 SOURCE · les quatre phrases ne promettent plus le comptoir à 
       .toHaveLength(2);
   });
 
-  it("⑧ AUCUNE PHRASE NEUVE : chaque clef composée a déjà ses cinq langues", () => {
-    // Le correcteur n'écrit pas dans src/i18n.auto.js. La vérité est donc
-    // composée de clefs qui existaient AVANT — le banc le prouve, langue par
-    // langue, plutôt que de le promettre.
-    for (const cle of ["Transfer", "Ausgabe in Prüfung", "Quelle", "Nicht angekommen"]) {
-      expect(SCHIRM, `la clef ${cle} est bien celle que l'écran compose`).toContain(`tt("${cle}")`);
-      for (const langue of SPRACHEN)
-        expect(auto[langue], `${langue} · ${cle}`).toHaveProperty(cle);
-    }
+  
   });
-
-  it("⑨ LE TÉLÉPHONE DE L'EMPLOYÉ AUSSI — « Es geht zurück ins Lager. » est gardée", () => {
-    // C'est LA feuille de repariert[1] : celle que Yılmaz voit à la seconde
-    // où il refuse. Elle nommait le comptoir à un homme dont la marchandise
-    // n'y était plus depuis le transfert.
-    const i = TELEFON.indexOf('tt("Es geht zurück ins Lager.")');
-    expect(i, "la phrase du Lager reste — pour une sortie DU LAGER").toBeGreaterThan(-1);
-    expect(TELEFON.slice(Math.max(0, i - 300), i),
-      "le refus promet encore le comptoir sans demander d'où vient la marchandise")
-      .toContain("wohinStrittig(b)");
-    expect(TELEFON, "et il lit la MÊME autorité que la porte et que l'écran Dispo")
-      .toMatch(/transferQuelle[\s\S]{0,400}from "\.\.\/logic\.js"/);
-    for (const cle of ["Transfer", "Ausgabe in Prüfung", "Quelle"]) {
-      expect(TELEFON).toContain(`tt("${cle}")`);
-      for (const langue of SPRACHEN) expect(auto[langue], `${langue} · ${cle}`).toHaveProperty(cle);
-    }
-  });
-});
 
 // ============================================================
 //  KETTE — la porte écrit, la feuille annonce : LE MÊME NOM

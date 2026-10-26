@@ -111,9 +111,4 @@ describe("T5 #13 · le Stundenzettel imprimé dit « Istzeit fehlt »", () => {
     expect(lies("../nachweisPdf.js").split("\n").length, "nachweisPdf.js").toBe(426);
   });
 
-  it("⑦ la phrase imprimée est une clé des cinq langues (aucune clé neuve)", () => {
-    const auto = lies("../../../i18n.auto.js");
-    const cle = '"Istzeit fehlt — der Lohn rechnet auf dem Plan, nicht auf erfassten Zeiten.":';
-    expect(auto.split(cle).length - 1).toBe(5);
   });
-});

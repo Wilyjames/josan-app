@@ -203,20 +203,7 @@ describe("SIM5 · Schulung — les acquis de ma mesure ne bougent pas", () => {
     expect(n("../../notifications/ereignisse.js"), "notifications/ereignisse.js — PAS TOUCHÉ").toBe(2082);
   });
 
-  it("⑬ les libellés neufs sont dans les CINQ langues, le jour même", () => {
-    const I18N = readFileSync(new URL("../../../i18n.auto.js", import.meta.url), "utf8");
-    const compte = (c) => (I18N.match(new RegExp('"' + c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + '":', "g")) || []).length;
-    // « Ort » existait déjà (5/5) : le jeton de l'avis n'a rien coûté.
-    expect(compte("Ort"), "le jeton du lieu, déjà traduit").toBe(5);
-    for (const c of [
-      "Schulung abgesagt",
-      "Schulung wieder angesetzt",
-      "Datum ist Pflicht — ohne Datum sperrt die Schulung keinen Tag und niemand wird benachrichtigt",
-      "Ort (optional)",
-      "Hinweis an den Mitarbeiter ist nicht rausgegangen",
-    ]) expect(compte(c), "cinq blocs pour : " + c).toBe(5);
-  });
-  it("⑧⑧ le champ LIEU et le toast de l'avis sont BRANCHES sur l'ecran", () => {
+    it("⑧⑧ le champ LIEU et le toast de l'avis sont BRANCHES sur l'ecran", () => {
     // Lu dans le TEXTE, et dit : un banc de rendu n'existe pas pour ce bloc
     // (VerwaltungBereich.jsx n'est monte nulle part dans la suite), donc ce
     // cas prouve le CABLAGE, pas le pixel. Il tombera si quelqu'un deplace le

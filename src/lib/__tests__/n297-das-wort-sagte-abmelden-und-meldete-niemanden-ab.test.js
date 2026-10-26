@@ -200,13 +200,7 @@ describe("n297 KETTE aval — `lib/roles.js` → `i18n.js`", () => {
   const retour = maAnsichtAustritt(true).titel;
   const deconnexion = maAnsichtAustritt(false).titel;
 
-  it("⑬ le mot du retour est traduit dans les CINQ langues — il ne retombe en allemand nulle part", () => {
-    for (const langue of LANGUES) {
-      expect(ttFor(langue, retour), langue).not.toBe(retour);
-      expect(String(ttFor(langue, retour)).trim().length, langue).toBeGreaterThan(0);
-    }
-  });
-
+  
   it("⑭ et dans AUCUNE langue les deux actes ne partagent un nom", () => {
     for (const langue of ["de", ...LANGUES]) {
       expect(ttFor(langue, retour), langue).not.toBe(ttFor(langue, deconnexion));

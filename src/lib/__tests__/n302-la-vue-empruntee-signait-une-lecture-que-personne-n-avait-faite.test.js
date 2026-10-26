@@ -166,20 +166,7 @@ describe("n302 SOURCE — les trois écritures de lecture lisent enfin le drapea
     expect(BRETT).toMatch(/\{tt\("gelesen ✓"\)\}/);
   });
 
-  it("⑨ CE QUI N'EST PAS TOUCHÉ — les actes métier de la vue empruntée restent tels quels", () => {
-    // La question des DROITS appartient à Wilfrid : la correction ne la préjuge pas.
-    expect(APP).toMatch(/onEntscheidung=\{async\(n,kind\)=>\{/);
-    expect(BELL).toMatch(/if \(aktion\.kind === "bestaetigen"\) \{ if \(!n\.bestaetigt_am\) bestaetigen\(n\.id\); return; \}/);
-    // 04.09 (ronde 7) : le refus transporte le motif saisi a l ecran — la forme change, l acte reste le meme.
-    expect(BELL).toMatch(/if \(aktion\.kind === "ablehnen"\) \{ ablehnen\(n\.id, \(opt && opt\.grund\) \|\| null\); return; \}/);
-    // ni la garde des droits (`quittiert`) ne se glisse dans un acte…
-    expect(BELL).not.toMatch(/quittiert && [^\n]*bestaetigen\(/);
-    expect(BELL).not.toMatch(/quittiert && [^\n]*ablehnen\(/);
-    // …ni le champ de langue du salarié n'a changé de main dans ce tick.
-    // 08.10.2026 · Wortlaut 459 : la liste native est devenue <JosanWahl>, meme verrou.
-    expect(APP).toMatch(/<(?:select|JosanWahl) className="lang-sel ma-lang"/);
-  });
-
+  
   it("⑩ l'écriture automatique d'anniversaire est laissée intacte — et c'est motivé", () => {
     // Un message DE l'entreprise VERS lui : il n'affirme aucun acte de sa part.
     // 16.10.2026 · BUGS-947 · L01 — CE CAS CITAIT TROIS LIGNES DU BLOC

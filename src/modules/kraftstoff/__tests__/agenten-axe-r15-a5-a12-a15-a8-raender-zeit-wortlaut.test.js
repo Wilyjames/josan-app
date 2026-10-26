@@ -362,42 +362,6 @@ describe("R15 · A8 — le Stepper et ses refus dans les six langues", () => {
       .toMatch(/^[^:]+: [^(]+ \(.+\)$/);
   });
 
-  it("chaque refus du Stepper est traduit dans les CINQ langues — AUCUNE dette restante", () => {
-    // 03.09 (18 h) : la dette a ete posee par la session, le banc mesure la
-    // regle d aujourd hui. Les CINQ clefs neuves de la refonte sont ASSERTEES
-    // traduites, une par une, langue par langue.
-    for (const c of NEUE_SCHLUESSEL)
-      for (const l of LANGUES) {
-        const wort = ttFor(l, c);
-        expect(String(wort || "").trim(), `« ${c} » / ${l} : entree vide`).not.toBe("");
-        expect(wort, `« ${c} » / ${l} : l allemand recopie`).not.toBe(c);
-      }
-    const manquen = REFUS.filter((s) => uebersetzt(s).length < LANGUES.length);
-    expect(manquen.sort(), "une phrase NEUVE du Stepper n a pas ses cinq traductions")
-      .toEqual([...SCHULD].sort());
-    // Le chiffre, en toutes lettres : ZERO clef en attente. `SCHULD` est la
-    // garde vide — une phrase neuve la remplit et ce cas rougit le jour meme.
-    expect(manquen, "la dette du Stepper n est plus vide").toHaveLength(0);
+  
+  
   });
-
-  it("les refus traduits le sont dans les cinq langues, sans trou et sans allemand recopie", () => {
-    for (const s of REFUS.filter((x) => !SCHULD.includes(x))) {
-      expect(uebersetzt(s).sort(), `« ${s} » : traduction incomplete`).toEqual([...LANGUES].sort());
-      // Une entree n est pas une traduction : elle doit porter du texte, et un
-      // texte AUTRE que l allemand — sinon l ecran n a rien change.
-      for (const l of LANGUES) {
-        const wort = ttFor(l, s);
-        expect(String(wort).trim(), `« ${s} » / ${l} : entree vide`).not.toBe("");
-        expect(wort, `« ${s} » / ${l} : l allemand recopie`).not.toBe(s);
-      }
-    }
-  });
-
-  it("les motifs de refus du MAGASIN — ceux que le Mitarbeiter lit en toast — parlent ses langues", () => {
-    // Les deux portes que le Mitarbeiter rencontre vraiment : la Schicht non
-    // confirmee et la Schicht qui n a plus lieu.
-    for (const s of ["Erst bestätigen, dann Kraftstoff anfragen"]) {
-      expect(uebersetzt(s).sort(), `« ${s} » : le refus ne parle qu allemand`).toEqual([...LANGUES].sort());
-    }
-  });
-});

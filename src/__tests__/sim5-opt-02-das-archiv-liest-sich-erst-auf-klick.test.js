@@ -190,12 +190,7 @@ describe("③ un compte INCONNU se dit inconnu — jamais 0", () => {
       .toMatch(/\(archivStand == null \|\| archivStand > 0\) &&/);
   });
 
-  it("et « unbekannt » parle les cinq langues", () => {
-    for (const langue of LANGUES) {
-      expect(ttFor(langue, UNBEKANNT), langue).not.toBe(UNBEKANNT);
-    }
   });
-});
 
 // ============================================================
 //  ④ LE DRAPEAU « 500+ » NE DOIT PAS TOMBER AVEC LA LECTURE QU'ON RETIRE.

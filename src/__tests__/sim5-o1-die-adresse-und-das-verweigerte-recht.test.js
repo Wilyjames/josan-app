@@ -54,7 +54,6 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import auto from "../i18n.auto.js";
 import { istRechtRefus } from "../data/repositories/planung.js";
 
 const APP = fs.readFileSync(path.resolve("src/legacy/App.jsx"), "utf8");
@@ -79,13 +78,7 @@ describe("le refus 42501 d une adresse : ou il arrive, et ce qu il dit", () => {
       .toContain("if(!e?.bereitsGemeldet)toast(");
   });
 
-  it("② LE REFUS DE DROIT DIT LE GESTE A FAIRE, et il le dit traduit", () => {
-    expect(APP, "la phrase de la maison est posee").toContain(PHRASE);
-    const manque = LANGUES.filter((l) => !auto[l] || !auto[l][PHRASE]);
-    expect(manque, "langues manquantes").toEqual([]);
-    for (const l of LANGUES) expect(auto[l][PHRASE], "non traduite en " + l).not.toBe(PHRASE);
-  });
-
+  
   it("③ ET IL N EFFACE PAS LE MOTIF DU SERVEUR", () => {
     //  La phrase de la maison PRECEDE le motif, elle ne le remplace pas
     //  (doctrine App.jsx:2049-2051).

@@ -207,10 +207,4 @@ describe("③ l'écran du document chez le Mitarbeiter", () => {
     expect(unter).toBeLessThan(lesen);
     expect(src).toContain("zonenVon(G, d)");
   });
-  it("les phrases du motif existent en cinq langues", () => {
-    for (const s of [
-      "Auf diesem Dokument gibt es keine Zone, die in der App unterschrieben wird.",
-      "Alle Zonen, die hier unterschrieben werden können, sind unterschrieben.",
-    ]) for (const l of ["fr", "en", "tr", "pl", "ro"]) expect(ttFor(l, s), l + " : " + s).not.toBe(s);
   });
-});

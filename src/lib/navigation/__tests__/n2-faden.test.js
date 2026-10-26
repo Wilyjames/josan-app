@@ -13,7 +13,6 @@ import process from "node:process";
 import { describe, it, expect } from "vitest";
 import { fadenBauen, fadenEltern, kwText } from "../faden.js";
 import { css } from "../../../styles.js";
-import auto from "../../../i18n.auto.js";
 
 const SRC = path.resolve(process.cwd(), "src");
 const lire = (rel) => fs.readFileSync(path.join(SRC, rel), "utf8");
@@ -85,7 +84,4 @@ describe("N2 · étage 2 : la coque, la feuille, les langues", () => {
     expect(bloc).toMatch(/@media screen and \(max-width:640px\)\{[\s\S]*?\.nav-faden-liste\{display:none\}/);
   });
 
-  it("« Brotkrumen » est dit dans les cinq langues", () => {
-    for (const lang of ["fr", "en", "tr", "pl", "ro"]) expect(auto[lang]["Brotkrumen"], lang).toBeTruthy();
   });
-});

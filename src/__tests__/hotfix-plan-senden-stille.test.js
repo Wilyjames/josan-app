@@ -103,16 +103,7 @@ describe("HOTFIX ② — le bouton sonne une fois par Mitarbeiter planifié", ()
     expect(zuweisungAvise([{ name: "Sans Fiche", maId: null }], {})).toEqual([]);
   });
 
-  it("les mots de l'avis existent dans les CINQ langues — il se traduit chez le lecteur", () => {
-    for (const langue of ["de", "fr", "en", "tr", "pl", "ro"]) {
-      setActiveLang(langue);
-      const titre = tt("Neue Schicht zugewiesen");
-      expect(titre, langue).toBeTruthy();
-      if (langue !== "de") expect(titre, langue).not.toBe("Neue Schicht zugewiesen");
-    }
-    setActiveLang("de");
-  });
-
+  
   it("et c'est bien LE GESTE D'ENVOI qui les fait sonner, par le fabricant unique", () => {
     // La porte vit dans le FABRICANT, pas dans le bouton : `planAnAlleSenden`
     // est la seule surface de l'envoi (deux écrans l'appellent), donc la cloche

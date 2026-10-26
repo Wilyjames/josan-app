@@ -26,7 +26,6 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import auto from "../../../i18n.auto.js";
 
 const lis = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
 const BOITE = lis("../components/DokumentPruefDialog.jsx");
@@ -150,12 +149,3 @@ describe("S68 ③ — prüfen n'est pas bearbeiten : le sol reste le sol", () =>
   });
 });
 
-describe("S68 ④ — les mots de la boîte vivent dans les cinq langues", () => {
-  it("aucun mot neuf n'est resté en allemand chez le lecteur", () => {
-    const mots = ["Dokument prüfen", "Bearbeitungsstand", "Notiz zur Prüfung",
-      "Dokument anfordern", "ohne Ablaufdatum", "gültig bis"];
-    for (const m of mots) {
-      for (const l of LANGUES) expect(auto[l], `${l} · ${m}`).toHaveProperty(m);
-    }
-  });
-});

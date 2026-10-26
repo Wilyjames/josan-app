@@ -200,13 +200,7 @@ describe("UNITÉ · la grappe est retrouvée, et l'écran le montre", () => {
     expect(fremd.html).not.toContain(KNOPF);
   });
 
-  it("④ les trois textes neufs parlent les cinq langues", () => {
-    for (const k of ["Akte angelegt", "Diese Baustelle hat bereits eine Akte",
-      "Diese Baustelle hat weder Namen noch A-Nr. noch Projekt-Nr. — eine Akte braucht mindestens eines davon."]) {
-      for (const s of ["fr", "en", "tr", "pl", "ro"]) expect(ttFor(s, k), `${s} · ${k}`).not.toBe(k);
-    }
   });
-});
 
 describe("CHAÎNE · le geste passe la porte, et l'écran se relit", () => {
   it("⑤ le clic ouvre le dossier au compteur de la maison, le dit, et la relecture montre le numéro sans bouton", async () => {

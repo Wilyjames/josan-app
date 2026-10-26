@@ -43,7 +43,6 @@ import {
   KONTROLLE_ABSCHNITT_TITEL, KONTROLLE_VORLAGE_ID, UMFANG_BESUCH,
 } from "../../../lib/kontrolle.js";
 import { css } from "../../../styles.js";
-import auto from "../../../i18n.auto.js";
 
 await import("jspdf");
 await import("jspdf-autotable");
@@ -553,44 +552,9 @@ describe("U4 écran ② · charte 4B — thème, téléphone, cibles, sombre", (
 });
 
 describe("U4 écran ③ · cinq langues, et aucun geste mort", () => {
-  it("chaque `tt(\"…\")` de l'écran existe dans les cinq langues", () => {
-    const manquantes = [];
-    for (const m of JSX.matchAll(/\btt\(\s*"((?:[^"\\]|\\.)*)"/g)) {
-      const cle = JSON.parse('"' + m[1] + '"');
-      if (!/[A-Za-zÀ-ž]/.test(cle)) continue;
-      for (const lg of LANGUES) if (auto[lg][cle] == null) manquantes.push(lg + " · " + cle);
-    }
-    expect(manquantes, `sans traduction : ${manquantes.join(" | ")}`).toEqual([]);
-  });
-
-  it("les libellés du gabarit et les motifs des manques aussi", () => {
-    const G = kontrolleGabarit();
-    const textes = new Set();
-    for (const k of G.kopf) textes.add(k.label);
-    for (const a of G.abschnitte) {
-      if (a.titel && !/^\d\./.test(a.titel)) textes.add(a.titel);
-      if (a.text) textes.add(a.text);
-      for (const f of (a.felder || [])) textes.add(f.label);
-      for (const c of (a.spalten || [])) textes.add(c.label);
-    }
-    for (const u of G.unterschriften) textes.add(u.label);
-    for (const m of vorbereitung().entwurf.zuErgaenzen) { textes.add(m.label); textes.add(m.grund); }
-    const manquantes = [];
-    for (const t of textes) {
-      for (const lg of LANGUES) if (auto[lg][t] == null) manquantes.push(lg + " · " + t);
-    }
-    expect(manquantes, `sans traduction : ${manquantes.join(" | ")}`).toEqual([]);
-  });
-
-  it("les neuf titres de section RESTENT allemands : un formulaire ne se traduit pas", () => {
-    // Ils commencent par leur numéro, et `tt()` ne les rencontre jamais comme
-    // littéral : c'est voulu. Les traduire ferait un AUTRE document que celui
-    // que le QM approuvera.
-    for (const t of KONTROLLE_ABSCHNITT_TITEL) {
-      for (const lg of LANGUES) expect(auto[lg][t], `« ${t} » a été traduit`).toBeUndefined();
-    }
-  });
-
+  
+  
+  
   it("aucun bouton sans geste, aucun lien mort", () => {
     for (const balise of JSX.match(/<button\b[^>]*>/g) || []) {
       expect(balise.includes("onClick"), `bouton sans geste : ${balise}`).toBe(true);

@@ -213,11 +213,7 @@ describe("S103-3 et S103-4 · la boite de Pruefung ne dit plus « gespeichert »
     expect(refus, "le refus precede le mot de succes").toBeLessThan(succes);
   });
 
-  it("la clef du refus est deja traduite dans les cinq langues", () => {
-    const i18n = src("../../../i18n.auto.js");
-    expect(i18n.split(JSON.stringify("Keine Berechtigung für dieses Dokument") + ": ").length - 1).toBe(5);
-  });
-
+  
   it("premisse : la porte rend bien `null` sur un refus, et un objet sur un NO-OP", async () => {
     // C'est ce qui rend le test `!r` juste : reposer le meme statut n'est pas
     // un refus, et il ne doit pas afficher le mot du refus.

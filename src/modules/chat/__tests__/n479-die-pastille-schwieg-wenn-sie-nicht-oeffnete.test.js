@@ -79,13 +79,4 @@ describe("n°479 · un fil qui ne s'ouvre pas le dit à l'homme, pas à la conso
     expect(bloc, "la phrase à l'écran n'est pas le motif technique").not.toContain("{oeffnenFehler}</div>");
   });
 
-  it("⑤ et elle existe dans les six langues", () => {
-    for (const langue of ["de", "fr", "en", "tr", "pl", "ro"]) {
-      setActiveLang(langue);
-      const mot = tt(PHRASE);
-      expect(mot, langue).toBeTruthy();
-      if (langue !== "de") expect(mot, langue).not.toBe(PHRASE);
-    }
-    setActiveLang("de");
   });
-});

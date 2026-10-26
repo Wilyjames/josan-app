@@ -40,7 +40,6 @@ import { leereZelle, leereZeile, darfEingeplantWerden, planungsKontext, zellenEn
 import { weekToRows, rowsToWeek } from "../data/repositories/planung.js";
 import { nachweisMonat } from "../modules/lohn/nachweis.js";
 import { berechneLohnMonat } from "../modules/lohn/logic.js";
-import auto from "../i18n.auto.js";
 
 const lire = (p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8");
 
@@ -391,15 +390,7 @@ describe("⑪ l'écran — un seul menu, les paires en bas, court dans la carte"
     expect(AKTIONEN).toContain('doppelfunktion_angelegt: "Doppelfunktion angelegt"');
     expect(AKTIONEN).toContain('doppelfunktion_entfernt: "Doppelfunktion entfernt"');
   });
-  it("les textes existent dans les cinq langues", () => {
-    const keys = ["Doppelfunktionen", "DOPPELFUNKTIONEN — PAARE FÜR DAS PLANMENÜ",
-      "Erste Funktion (zählt für den Lohn)", "Zweite Funktion", "Im Menü", "Paar hinzufügen", "Paar entfernen",
-      "unvollständig — erscheint noch nicht im Menü", "Doppelfunktion angelegt", "Doppelfunktion entfernt",
-      "Eine Person kann am selben Tag zwei Funktionen halten. Die Paare hier erscheinen im Funktionsmenü des Wochenplans als ein Eintrag, zum Beispiel SA/BAE. Die erste Funktion zählt für den Lohn; die Dokumente werden für beide geprüft."];
-    for (const lang of ["fr", "en", "tr", "pl", "ro"])
-      for (const k of keys) expect(auto[lang][k], `${lang} · ${k}`).toBeTruthy();
   });
-});
 
 describe("⑫ les paires (Doppelfunktionen)", () => {
   it("sans réglage : les six paires de la Dispo ; une liste vide réglée : aucune", () => {

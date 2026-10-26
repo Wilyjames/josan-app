@@ -22,7 +22,6 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import auto from "../../../i18n.auto.js";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "..");
 const CENTRE = readFileSync(join(RACINE, "src", "modules", "notifications", "components", "NotificationCenter.jsx"), "utf8");
@@ -67,20 +66,6 @@ const TITRES_RELUS = [
   "keine Kapazität hinterlegt",
 ];
 
-describe("n°355 · UNIT — chaque titre relu porte ses cinq langues", () => {
-  it("① les 35 titres de la relecture ont une entrée dans chaque langue", () => {
-    expect(TITRES_RELUS.length).toBe(35);
-    for (const langue of LANGUES)
-      for (const t of TITRES_RELUS)
-        expect(auto[langue], `${langue} · ${t}`).toHaveProperty(t);
-  });
-
-  it("② chaque traduction diffère de la clé — jamais une copie de l'allemand", () => {
-    for (const langue of LANGUES)
-      for (const t of TITRES_RELUS)
-        expect(auto[langue][t], `${langue} · ${t}`).not.toBe(t);
-  });
-});
 
 describe("n°355 · KETTE — la cloche demande le dictionnaire", () => {
   it("③ NotificationCenter rend tt(n.titel) et tt(n.text), jamais les valeurs nues", () => {

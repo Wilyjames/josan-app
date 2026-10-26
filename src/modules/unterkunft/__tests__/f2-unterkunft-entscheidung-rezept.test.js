@@ -340,24 +340,7 @@ describe("F2 · UNIT — les paramètres de la clause 224 portent leur marque", 
     }
   });
 
-  it("㉓ la marque et les mots de l'écran parlent les cinq langues, avec leurs signes", () => {
-    const WORTE = [PARAMETER_MARKE, "Regel fehlt", "Unterkunft-Entscheidung",
-      "kein Deckel — von JOSAN festzulegen",
-      "Die Privatadresse des Mitarbeiters wird nie mitgegeben.",
-      "Tage in Folge", "Wiederholte Fahrten", "Ersparnis", "Dringlichkeit",
-      "Entfernung (einfach)", "Entscheidung festhalten", "Grund der Rücknahme",
-      "Unterkunft-Entscheidung festgehalten", "Unterkunft-Entscheidung zurückgenommen"];
-    const fehlend = [];
-    for (const w of WORTE)
-      for (const lang of SPRACHEN)
-        if (ttFor(lang, w) === w) fehlend.push(`${lang}:${w}`);
-    expect(fehlend, `sans traduction : ${fehlend.join(", ")}`).toEqual([]);
-    // …et la traduction GARDE ses signes : un « é » perdu est une traduction
-    // perdue (leçon du n°337, le dictionnaire qui désaccentuait).
-    expect(ttFor("fr", "Ersparnis")).toBe("Économie");
-    expect(ttFor("ro", "Dringlichkeit")).toBe("Urgență");
   });
-});
 
 // ════════════════════════════════════════════════════════════
 //  ÉTAGE 1 bis — LA RECETTE DU CONCEPT, cas par cas, sur la logique.

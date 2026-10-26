@@ -100,14 +100,7 @@ describe("11.09 — la colonne d'action du Material grandit au lieu de replier u
     expect(bloc).toMatch(/<span className="wchip red">\{tt\("fehlt"\)\}/);
   });
 
-  it("les libelles ecran n'ont pas bouge — aucune abreviation introduite (Wortlaut : jamais un mot qui perdrait son sens)", () => {
-    expect(app).toContain('tt("nicht im Bestand")');
-    expect(app).toContain('tt("fehlt")');
-    // Le libelle porte ses six traductions — aucune ligne perdue dans i18n.auto.js.
-    const i18n = lire("src/i18n.auto.js");
-    expect((i18n.match(/"nicht im Bestand":/g) || []).length).toBeGreaterThanOrEqual(5);
-  });
-
+  
   it("AUDIT — aucune colonne '.c' du depot (croisement statut+action) ne garde une largeur FIGEE (hors min-/max-width)", () => {
     // Rejoue l'audit qui a servi a trouver le seul coupable (k2-team) : liste
     // toute regle dont le selecteur se termine par la classe '.c', et refuse

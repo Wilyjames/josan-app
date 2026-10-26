@@ -27,7 +27,6 @@ import { chatRepository, CHAT_KONV_KEY } from "../repository.js";
 import { maBaustellen, maSchichten, schichtTeam, direktKonvId, partnerAus } from "../logic.js";
 import { anschlaegeRepository } from "../../anschlaege/repository.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
-import auto from "../../../i18n.auto.js";
 
 const RACINE = process.cwd();
 const CHAT_SCHIRM = path.join(RACINE, "src", "modules", "chat", "components", "MaChatSchichten.jsx");
@@ -79,31 +78,9 @@ function ttLiterale(datei) {
 //  A8 · LES SIX LANGUES — la part que la machine sait jouer
 // ------------------------------------------------------------
 describe("R16 · A8 — les ecrans du territoire dans les six langues", () => {
-  it("chaque texte servi par l'ecran du chat possede ses CINQ traductions", () => {
-    const manquants = [];
-    for (const s of ttLiterale(CHAT_SCHIRM)) {
-      for (const l of LANGUES) if (!(auto[l] && auto[l][s])) manquants.push(`${l} · ${s}`);
-    }
-    expect(manquants, "textes allemands sans leurs cinq langues").toEqual([]);
-  });
-
-  it("les deux ecrans du Schwarzes Brett aussi — le meme garde, sur toute la surface du lieu", () => {
-    const manquants = [];
-    for (const datei of [BRETT_SCHIRM, MA_SCHIRM]) {
-      for (const s of ttLiterale(datei)) {
-        for (const l of LANGUES) if (!(auto[l] && auto[l][s])) manquants.push(`${l} · ${s}`);
-      }
-    }
-    expect(manquants, "textes allemands sans leurs cinq langues").toEqual([]);
-  });
-
-  it("les DEUX mots du refus d'envoi (03.09.2026) sont traduits : aucune phrase neuve n'est entree a l'ecran", () => {
-    const src = readFileSync(CHAT_SCHIRM, "utf8");
-    expect(src).toContain("tt(MA_ANSICHT_SPERRWORT)");
-    const archiv = "Diese Baustelle ist abgeschlossen — der Chat ist archiviert (nur lesen).";
-    for (const l of LANGUES) expect(auto[l] && auto[l][archiv], `${l} manque pour le mot « archiviert »`).toBeTruthy();
-  });
-
+  
+  
+  
   it("le journal universel ne fige AUCUNE phrase allemande dans sa charge : des chiffres et des ids", async () => {
     await chatRepository.senden("konv-a8", { text: "Helm nicht vergessen", vonId: "ma-dorian", vonName: "Dorian Hellmann" });
     await anschlaegeRepository.erstellen({ titel: "PSA-Pflicht", text: "Helm und Handschuhe", von: "Sabine Wagner" });

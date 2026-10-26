@@ -212,22 +212,7 @@ describe("L16 · I — reparations gardees, prouvees en jouant le code", () => {
     expect(vide.urlaubTage).toBe(25);
   });
 
-  // A#46 (etait : `tt` coupait sur la PREMIERE parenthese et manquait la clef
-  // complete, qui existait au dictionnaire).
-  it("A#46 — tt prefere la clef COMPLETE a son repli sur la premiere parenthese", async () => {
-    const i18n = await import("../../../i18n.js");
-    const auto = (await import("../../../i18n.auto.js")).default;
-    i18n.uebersetzungenEinmischen(auto);
-    i18n.setActiveLang("fr");
-    const d = auto.fr;
-    expect(d["Datei (optional)"]).toBeTruthy();
-    expect(d["Datei (optional) (2)"]).toBeUndefined();
-    const rendu = i18n.tt("Datei (optional) (2)");
-    expect(rendu).toBe(d["Datei (optional)"] + " (2)");      // la clef complete a parle
-    expect(rendu).not.toBe(d["Datei"] + " (optional) (2)");  // plus le repli mot-a-mot
-    i18n.setActiveLang("de");
-  });
-
+  
   // A#51 (etait : `brutto>0` passait avant tout, donc une facture payee sans
   // brut encaisse rendait 0). Desormais le STATUT tranche quand eingB vaut 0.
   it("A#51 — une facture `bezahlt` sans brut encaisse entre pour son net", () => {

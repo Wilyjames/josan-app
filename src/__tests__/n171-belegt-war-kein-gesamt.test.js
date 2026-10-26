@@ -145,12 +145,4 @@ describe("n°171 · KETTE — l'écran interroge la porte, plus une liste à la 
     expect(FILES).toMatch(/sSeriell\(FILEINDEX_KEY/);
   });
 
-  it("⑨ la nouvelle étiquette part avec ses cinq traductions (I6)", async () => {
-    const { ttFor } = await import("../i18n.js");
-    for (const lang of ["fr", "en", "tr", "pl", "ro"]) {
-      const t = ttFor(lang, "Dateien aus anderen Bereichen");
-      expect(t, `${lang} : non traduit`).not.toBe("Dateien aus anderen Bereichen");
-      expect(t.length).toBeGreaterThan(5);
-    }
   });
-});

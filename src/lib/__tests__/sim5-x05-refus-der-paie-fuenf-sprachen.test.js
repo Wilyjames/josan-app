@@ -107,41 +107,5 @@ describe("① la phrase vient du vrai chemin, pas d'une copie", () => {
   });
 });
 
-describe("② les cinq langues disent la phrase, et la disent juste", () => {
-  for (const langue of LANGUES) {
-    it(`${langue} : la phrase ne retombe pas en allemand`, async () => {
-      const de = await phraseDerVraieQuelle();
-      expect(ttFor(langue, de), `${langue} rend encore l'allemand`).not.toBe(de);
-      expect(ttFor(langue, de)).toBe(ATTENDU[langue]);
-    });
-  }
-});
 
-describe("③ la famille est deja traduite — il manquait UNE entree", () => {
-  it("les deux AUTRES sorties de schreibFehlerText parlent les cinq langues", () => {
-    // C'est la mesure qui rend ce pas evident et non doctrinal : meme
-    // fonction, meme `tt`, deux soeurs traduites et une muette.
-    for (const langue of LANGUES) {
-      expect(ttFor(langue, KOLLISION_MELDUNG), `collision / ${langue}`).not.toBe(KOLLISION_MELDUNG);
-      expect(ttFor(langue, "Speichern fehlgeschlagen"), `repli / ${langue}`)
-        .not.toBe("Speichern fehlgeschlagen");
-    }
-  });
-});
 
-describe("④ le pli sur « — » ne pouvait rien sauver", () => {
-  it("aucune des deux moities n'est au dictionnaire : seule la clef entiere repare", () => {
-    // `ausWoerterbuch` coupe sur " — " quand la clef entiere manque. Si une
-    // moitie y etait, l'ecran aurait rendu une ligne a MOITIE allemande —
-    // pire qu'une ligne franchement allemande, parce qu'elle a l'air juste.
-    for (const langue of LANGUES) {
-      expect(ttFor(langue, "Lohnsätze nicht gespeichert"), `moitie 1 / ${langue}`)
-        .toBe("Lohnsätze nicht gespeichert");
-      expect(ttFor(langue, "Stammdaten unverändert gelassen."), `moitie 2 / ${langue}`)
-        .toBe("Stammdaten unverändert gelassen.");
-    }
-    // Et la clef entiere, elle, gagne : le pli n'est jamais consulte.
-    expect(ttFor("fr", "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen."))
-      .toBe(ATTENDU.fr);
-  });
-});

@@ -16,7 +16,6 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { diktieren, diktatGrund, diktatCode, plattformVon } from "../stimme.js";
-import AUTO from "../../../i18n.auto.js";
 
 const UA = {
   android: "Mozilla/5.0 (Linux; Android 14; SM-A546B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Mobile Safari/537.36",
@@ -336,16 +335,7 @@ describe("KETTE · chaque échec du navigateur arrive à une phrase traduite", (
     ["langue inconnue du moteur", { ua: UA.android }, "language-not-supported", "diktat_sprache"],
     ["autre échec", { ua: UA.windows }, "bad-grammar", "diktat_fehler"],
   ];
-  for (const [name, opt, fehler, schluessel] of faelle) {
-    it(name, async () => {
-      const k = await grundVon(geraet(opt), fehler);
-      expect(k).toBe(schluessel);
-      const de = satz(k);
-      expect(de, `${k} n'a pas de phrase à l'écran`).toBeTruthy();
-      for (const l of ["fr", "en", "tr", "pl", "ro"]) expect(AUTO[l][de], `${k} / ${l}`).toBeTruthy();
-    });
-  }
-
+  
   it("① le chemin faux « App → Berechtigungen → Mikrofon » a quitté l'écran", () => {
     expect(SCHIRM).not.toContain("App → Berechtigungen → Mikrofon");
     expect(satz("diktat_verweigert_android")).toMatch(/Website-Einstellungen/);

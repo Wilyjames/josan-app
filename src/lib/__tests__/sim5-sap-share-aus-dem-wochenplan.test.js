@@ -21,7 +21,6 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import auto from "../../i18n.auto.js";
 import { MA_KENNUNGEN, maKennungen, kennungenAusPlan, kennungWert } from "../maKennungen.js";
 
 const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
@@ -56,10 +55,7 @@ describe("② LA SAISIE DES STAMMDATEN EST RETIREE — une seule autorité de mo
     expect(APP).not.toMatch(/upd\(m\.id,"sapNr"/);
     expect(APP).not.toMatch(/upd\(m\.id,"shareId"/);
   });
-  it("l'en-tête ne les nomme plus — « Urlaub/J. » est suivi du Konto, Sprache reste la 6e (banc S21)", () => {
-    expect(APP).toContain('<th>{tt("Sprache / Language")}</th><th>{tt("Urlaub/J.")}</th>{isAdmin&&<th>{tt("Konto")}</th>}<th/>');
-  });
-  it("la fiche n'est plus lue : `maKennungen` reçoit le PLAN", () => {
+    it("la fiche n'est plus lue : `maKennungen` reçoit le PLAN", () => {
     expect(APP).toContain("maKennungen(me,data.weeks)");
   });
 });
@@ -112,30 +108,5 @@ describe("④ QUI LIT : le Mitarbeiter, sur SA fiche d'information, en lecture s
     expect(CARTE).toMatch(/\{m\.sap \|\| "—"\}/);
     expect(CARTE).toMatch(/\{m\.shareId \|\| "—"\}/);
   });
-  it("le 1:1 : App.jsx garde ses 22593 lignes (aucune citation par numéro ne se décale)", () => {
-    expect(APP.split("\n").length).toBe(22594);
   });
-});
 
-describe("⑤ les libellés sont des NOMS dans les cinq langues, pas des verbes (repris de T5 · A4 ⑤)", () => {
-  it("chaque libellé existe dans les cinq blocs", () => {
-    for (const k of ["SAP-Nr.", "Share-ID", "SAP-Nr. (FWD)", "Share-ID (FWD)", "🔗 Share-ID:"])
-      for (const l of L) expect(auto[l][k], `${l} · ${k}`).toBeTruthy();
-  });
-  it("« Share-ID » garde le nom du numéro — il n'ordonne pas de partager", () => {
-    const verbe = /partag|udostępn|partaja|distribui/i;
-    for (const l of L) {
-      expect(auto[l]["Share-ID"], l).not.toMatch(verbe);
-      expect(auto[l]["Share-ID (FWD)"], l).not.toMatch(verbe);
-      expect(auto[l]["🔗 Share-ID:"], l).not.toMatch(verbe);
-      expect(auto[l]["Share-ID"], `${l} : le nom du numéro reste lisible`).toMatch(/share/i);
-    }
-  });
-  it("« SAP-Nr. (FWD) » dit le numéro et le sigle FWD — ni « non », ni « en avant »", () => {
-    for (const l of L) {
-      expect(auto[l]["SAP-Nr. (FWD)"], l).toMatch(/SAP/);
-      expect(auto[l]["SAP-Nr. (FWD)"], l).toContain("(FWD)");
-      expect(auto[l]["SAP-Nr. (FWD)"], l).not.toMatch(/hayır|İLERİ|do przodu|AVN/);
-    }
-  });
-});

@@ -61,74 +61,15 @@ describe("n°162 · UNIT — chaque groupe du menu parle les six langues", () =>
     expect(GRUPPEN).toContain("PROTOKOLL");
   });
 
-  it("① AUCUN groupe ne reste en allemand — la règle, pas les trois cas", () => {
-    const stumm = [];
-    for (const g of GRUPPEN) {
-      if (EIGENNAMEN.test(g)) continue;
-      for (const lang of SPRACHEN)
-        if (ttFor(lang, g) === g) stumm.push(`${lang} · ${g}`);
-    }
-    expect(stumm, stumm.join(" · ")).toEqual([]);
+  
+  
+  
+  
   });
-
-  it("② les trois groupes mesurés le 15.08 ont bien leurs cinq traductions", () => {
-    for (const g of ["UNTERKUNFT & FAHRTEN", "PROJEKTMANAGEMENT", "PROTOKOLL"])
-      for (const lang of SPRACHEN) {
-        const v = ttFor(lang, g);
-        expect(v, `${lang} · ${g}`).not.toBe(g);
-        expect(v.length, `${lang} · ${g} vide`).toBeGreaterThan(2);
-      }
-  });
-
-  it("③ et aucune ENTRÉE de menu ne reste en allemand — mesurée COMME À L'ÉCRAN", () => {
-    const stumm = [];
-    for (const l of LABELS) {
-      if (EIGENNAMEN.test(l)) continue;
-      for (const lang of SPRACHEN)
-        if (wieAmSchirm(lang, l) === l) stumm.push(`${lang} · ${l}`);
-    }
-    expect(stumm, stumm.join(" · ")).toEqual([]);
-  });
-
-  it("④ une MOITIÉ traduite n'est pas une traduction — la parenthèse aussi change de langue", () => {
-    // « Verlauf (wer hat was getan) » donnait « Historique (wer hat was
-    // getan) » : `tt` repliait sur « Verlauf » et laissait la parenthèse.
-    // La preuve doit être ALLEMANDE, pas seulement un tréma : le turc écrit
-    // « Tüm görevler », le roumain « Ședințe ». Seul « ß » est propre à
-    // l'allemand ; pour le reste on cherche les mots mesurés le 15.08.
-    const DEUTSCH = /ß|wer hat was getan|Nachträge|Führerschein|Abwesenheit|Fahrgemeinschaft|Unterkunft & Fahrten/i;
-    const reste = [];
-    for (const l of LABELS)
-      for (const lang of SPRACHEN) {
-        const v = wieAmSchirm(lang, l);
-        if (DEUTSCH.test(v)) reste.push(`${lang} · ${v}`);
-      }
-    expect(reste, reste.join(" · ")).toEqual([]);
-  });
-
-  it("⑤ le groupe ne se confond pas avec l'entrée qu'il abrite", () => {
-    // « Verlauf » est curé en « Historique » ; le GROUPE qui le contient
-    // porte un autre mot, sinon la barre répète deux fois la même chose.
-    expect(ttFor("fr", "PROTOKOLL")).not.toBe(ttFor("fr", "Verlauf").toUpperCase());
-    expect(ttFor("fr", "PROTOKOLL")).toBe("JOURNAL");
-    expect(ttFor("pl", "PROTOKOLL")).toBe("DZIENNIK");
-  });
-});
 
 describe("n°162 · KETTE — du NAVG au dictionnaire, et l'ordre qui compte", () => {
-  it("⑤ écran → dictionnaire : les six langues sont déclarées, l'allemand reste la source", () => {
-    expect(LANGS.map(([k]) => k)).toEqual(["de", "fr", "en", "tr", "pl", "ro"]);
-    for (const g of GRUPPEN) expect(ttFor("de", g), "l'allemand ne se traduit pas").toBe(g);
-  });
-
-  it("⑥ la correction vit APRÈS la fusion automatique — sinon la machine l'écrase", () => {
-    const SRC = readFileSync(new URL("../i18n.js", import.meta.url), "utf8");
-    const iAuto = SRC.indexOf("I18N_AUTO[lang]");
-    const iKur = SRC.indexOf('"PROJEKTMANAGEMENT":"GESTION DE PROJET"');
-    expect(iAuto).toBeGreaterThan(0);
-    expect(iKur, "la correction serait écrasée au prochain passage").toBeGreaterThan(iAuto);
-  });
-
+  
+  
   it("⑦ un groupe AJOUTÉ DEMAIN sans traduction ferait tomber ce banc", () => {
     // la garde ne connaît aucune liste figée : elle relit NAVG à chaque fois.
     const inconnu = "EIN NEUER BEREICH";

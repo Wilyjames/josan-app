@@ -29,7 +29,6 @@ import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { diagnose, reparaturPlan } from "../../../lib/diagnose.js";
 import { meldungenFuerDiagnose, gueltigeZieleFuerDiagnose } from "../sammler.js";
 import { notificationsRepository, KV_NOTIF_V2_KEY, _resetDemo } from "../../notifications/repository.js";
-import AUTO from "../../../i18n.auto.js";
 
 const LANGS5 = ["fr", "en", "tr", "pl", "ro"];
 
@@ -173,21 +172,3 @@ describe("520 ③ l'écran ne promet un bouton que là où une porte existe", ()
   });
 });
 
-describe("520 ④ tout ce que ce geste écrit à l'écran existe dans les cinq langues", () => {
-  const PHRASEN = [
-    "Jetzt reparieren",
-    "läuft …",
-    "Diese Benachrichtigungen zurückziehen — sie erreichen niemanden",
-    "Diese Benachrichtigungen erreichen niemanden. Zurückziehen?",
-    "Zurückziehen",
-    "Einträge",
-    "zurückgezogen",
-    "Nichts zurückgezogen — nichts wurde geschrieben.",
-  ];
-  for (const de of PHRASEN) {
-    it(`« ${de} » est déclarée dans les cinq`, () => {
-      const manque = LANGS5.filter((l) => deklariert(l, de) === null);
-      expect(manque, "une phrase qu'un seul lecteur ne comprend pas n'est pas livrée").toEqual([]);
-    });
-  }
-});

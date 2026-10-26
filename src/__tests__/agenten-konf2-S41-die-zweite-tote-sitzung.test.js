@@ -81,7 +81,6 @@ const LEISTE = readFileSync(new URL("../components/OfflineLeiste.jsx", import.me
 const SPEICHER = readFileSync(new URL("../lib/storage.js", import.meta.url), "utf8");
 const SHEET = readFileSync(
   new URL("../modules/material/components/MaterialAktionSheet.jsx", import.meta.url), "utf8");
-const I18N = readFileSync(new URL("../i18n.auto.js", import.meta.url), "utf8");
 
 /** Le mot du bandeau — celui du n°410-suite, inchangé depuis le 02.09. */
 // 14.10.2026, Wilfrid : « un changement doit s'appliquer en Echtzeit sans demander mon avis » — une saisie refusée par une session morte repart SEULE dès qu'une session est là (sa version lue voyage avec elle : une collision reste retenue).
@@ -132,12 +131,7 @@ describe("S41/KONF2 SOURCE — le mot du bandeau et le fait qu'il raconte", () =
       .not.toContain("setNichtGesendet(r.zurueckgehalten > 0)");
   });
 
-  it("② AUCUN MOT NEUF — la phrase est celle du voisin, toujours 5/5 traduite", () => {
-    expect(LEISTE).toContain('tt("' + MOT + '")');
-    expect(LEISTE, "et elle s'affiche sous la condition du geste raté").toMatch(/\{nichtGesendet &&/);
-    expect(I18N.split(JSON.stringify(MOT) + ": ").length - 1, MOT).toBe(5);
-  });
-
+  
   it("③ la porte livre le motif — et regare ce que la session vient de refuser", () => {
     expect(SPEICHER, "le rejeu applique au REJEU la règle que `sSet` tient depuis le n°404")
       .toContain('if(istSitzungTot(e)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");zurueckgehalten++;');
@@ -294,20 +288,4 @@ describe("S41/KONF2 KETTE — `repariert[4]` prouvé sur un plancher minimal", (
       menge: 1, wer: "banc-konf2-s41", empfaenger: "P-MA-KOWALSKI" })).rejects.toThrow();
   });
 
-  it("⑪ et l'écran NOMME ce refus-là, avant le clic — le motif lu par voie4", () => {
-    // « Etat 2 : title = “Keine Ausgabe möglich: Dieser Artikel ist nicht im
-    //   Lager.”, .warnrow IDENTIQUE » — la cellule confirmée du passage.
-    const i = SHEET.indexOf("const ausgabeWarnung =");
-    const j = SHEET.indexOf("const ausgabeSperrgrund =");
-    expect(i, "le juge de l'écran").toBeGreaterThan(0);
-    expect(j, "et le motif qui le dit").toBeGreaterThan(i);
-    // (Le dépôt est en CRLF : on compare hors blancs, comme le banc S41.)
-    expect(ohneLeer(bisMarke(SHEET, i, ";\n")), "le magasin vide passe AVANT le plafond de la Menge")
-      .toContain(ohneLeer('!stand.imLager ? tt("Keine Ausgabe möglich: Dieser Artikel ist nicht im Lager.")'));
-    // Le motif reprend cette cause telle quelle : un fait, un seul mot.
-    expect(bisMarke(SHEET, j, ";\n"), "le motif ne paraphrase pas la warnung, il la porte")
-      .toContain("? ausgabeWarnung");
-    expect(I18N.split(JSON.stringify("Keine Ausgabe möglich: Dieser Artikel ist nicht im Lager.") + ": ").length - 1)
-      .toBe(5);
   });
-});

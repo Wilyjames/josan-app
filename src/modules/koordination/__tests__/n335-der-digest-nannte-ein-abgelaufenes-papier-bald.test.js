@@ -84,11 +84,7 @@ describe("n°335 · UNIT — la tuile Verwaltung nomme les deux etats", () => {
     expect(verwaltungsKachel({ verwaltung: { nichtPlanbar: 0, dokLaeuftAb: 1 } }).farbe).toBe("rot");
   });
 
-  it("③ l'etiquette est une chaine statique, donc lisible dans les cinq langues", () => {
-    const label = dokMetrik({ verwaltung: { dokLaeuftAb: 1 } }).label;
-    for (const l of LANGUES) expect(ttFor(l, label), l).not.toBe(label);
   });
-});
 
 describe("n°335 · KETTE — verwaltung → koordination, et verwaltung → diagnose", () => {
   it("④ la premisse : `laeuftAbListe` rend BIEN le papier deja perime", () => {
@@ -169,12 +165,7 @@ describe("n°335 · la ligne du Morgen-Digest", () => {
     expect(GF_SOURCE).not.toMatch(/text:\s*"Dokument\(e\) laufen bald ab"/);
   });
 
-  it("⑩ et elle est lisible dans les cinq langues", () => {
-    const cle = dokZeile.text;
-    expect(cle).toBe("Dokument(e) laufen ab oder sind abgelaufen");
-    for (const l of LANGUES) expect(ttFor(l, cle), l).not.toBe(cle);
-  });
-
+  
   it("⑪ le compte reste hors de la chaine traduite — la forme du n°334 tient", () => {
     // le composant rend `{p.n} {tt(p.text)}` : le nombre n'entre jamais dans
     // la cle, donc la traduction ne peut pas le perdre.

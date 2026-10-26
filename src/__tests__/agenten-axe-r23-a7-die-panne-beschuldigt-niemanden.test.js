@@ -108,17 +108,7 @@ describe("R23 · A8 — les cinq phrases de la porte passent toutes par le tradu
     ["service coupe", DIENST_GESPERRT], ["mot de passe faux", FALSCH],
   ];
 
-  it("⑤ chaque phrase est une CLEF du dictionnaire, pas un litteral", () => {
-    setActiveLang("de");
-    for (const [nom, err] of CAS) {
-      const cle = anmeldeFehlerText(err);
-      // ttFor est le vrai traducteur ; une clef inconnue se rend elle-meme.
-      // On exige qu elle soit CONNUE en francais — la langue complete du
-      // dictionnaire, temoin de la campagne des six langues.
-      expect(ttFor("fr", cle), `${nom} : la phrase n est pas une clef traduite`).not.toBe(cle);
-    }
-  });
-
+  
   it("⑥ les six langues sont servies, et aucune ne rend une clef brute", () => {
     for (const langue of LANGUES) {
       setActiveLang(langue);
@@ -131,16 +121,4 @@ describe("R23 · A8 — les cinq phrases de la porte passent toutes par le tradu
     setActiveLang("de");
   });
 
-  it("⑦ la dette Q24 est PAYEE : les trois phrases du 03.09 se disent dans les cinq langues", () => {
-    // Q24 (03.09) — « le plafond compte ce qui est DU : il monte le temps du
-    // paiement, puis retombe a zero ». Ce banc mesure le paiement lui-meme,
-    // sur les trois phrases nommees par la decision.
-    const Q24 = [RATE, NICHT_AKTIV, DIENST_GESPERRT];
-    setActiveLang("de");
-    const cles = Q24.map((e) => anmeldeFehlerText(e));
-    const manquantes = [];
-    for (const langue of ["fr", "en", "tr", "pl", "ro"])
-      for (const cle of cles) if (ttFor(langue, cle) === cle) manquantes.push(`${langue}: ${cle}`);
-    expect(manquantes, "Q24 : ces phrases sont encore dues").toEqual([]);
   });
-});

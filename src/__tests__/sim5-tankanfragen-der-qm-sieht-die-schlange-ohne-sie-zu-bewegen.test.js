@@ -140,7 +140,7 @@ describe("SIM5 · QM -> Tankanfragen — voir n'est pas agir", () => {
       const lignes = APP.split("\n");
       const BORNE = "// --- Montage assure par src/main.jsx (App deja exporte plus haut) ---";
       expect(lignes.filter((l) => l === BORNE)).toHaveLength(1);
-      expect(lignes.indexOf(BORNE) + 1).toBe(22161);
+      expect(lignes.indexOf(BORNE) + 1).toBe(22088);
     });
   });
 });

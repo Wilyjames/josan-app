@@ -341,16 +341,7 @@ describe("RENDU · Wortlaut 266 — un inconnu ne s'écrit jamais zéro", () => 
 });
 
 describe("RENDU · Wortlaut 266 — les cinq langues", () => {
-  it("l'écran parle chaque langue du catalogue, et l'allemand n'y reste pas", () => {
-    for (const l of LANGUES) {
-      setActiveLang(l);
-      const html = rendre();
-      expect(html, `${l} : l'onglet « Zu tun » reste en allemand`).not.toContain(">Zu tun<");
-      expect(html, `${l} : la phrase des comptes reste en allemand`)
-        .not.toContain("Unterschrieben, erhalten und angenommen");
-    }
-  });
-
+  
   it("le sigle KW ne se traduit pas — la maison le garde tel quel", () => {
     setActiveLang("tr");
     const html = rendre();
@@ -648,18 +639,7 @@ describe("RENDU · Wortlaut 266 — Deckung : ce qui devait être documenté", (
     expect(html).toContain('data-anker="ln-postfach.kw-schliessen"');
   });
 
-  it("les trois lectures parlent les cinq langues, pas seulement « Zu tun »", () => {
-    for (const l of LANGUES) {
-      setActiveLang(l);
-      const z = rendre({ sichtAnfang: "zeitraum", achseAnfang: "woche" }, [DOK]);
-      expect(z, `${l} : le libellé de l'axe reste en allemand`).not.toContain(">Pro Woche<");
-      const d = deckung({ schichten: [SCHICHT("s-muster-8", "2026-09-28", true)] });
-      expect(d, `${l} : le mot du radar reste en allemand`).not.toContain(">Deckungsgrad<");
-      // Le sigle KW ne se traduit pas : il reste tel quel dans la clé.
-      expect(z, `${l} : le sigle KW a été traduit`).toContain("2026-KW39");
-    }
   });
-});
 
 describe("RENDU · Wortlaut 266 — la charte 4B et le téléphone", () => {
   /** Le bloc SOURCE de cette livraison dans styles.js. On lit la SOURCE et

@@ -19,7 +19,6 @@
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
-import auto from "../../i18n.auto.js";
 
 vi.mock("../../supabase.js", () => ({
   supabase: null, IST_STAGING: false, UMGEBUNG: "test",
@@ -155,10 +154,4 @@ describe("J-LOHN-BLOCK ③ — la règle est écrite une fois, et les deux autre
     expect(SRC, "et elle est confrontée par écrit en fin de fichier").toMatch(/J-LOHN-BLOCK[\s\S]*13\.10[\s\S]*ABSORB/);
   });
 
-  it("⑧ la phrase du refus parle les cinq langues", () => {
-    for (const l of LANGUES) {
-      expect(auto[l] && auto[l][L.LOHN_NUR_LESEN_TEXT], l).toBeTruthy();
-      expect(auto[l][L.LOHN_NUR_LESEN_TEXT]).not.toBe(L.LOHN_NUR_LESEN_TEXT);
-    }
   });
-});

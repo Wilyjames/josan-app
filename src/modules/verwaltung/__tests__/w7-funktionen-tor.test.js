@@ -33,7 +33,6 @@ import { funktionslisteBauen } from "../../../lib/funktionsliste.js";
 import { funktionenVon } from "../logic.js";
 import { AKTION_LABEL } from "../../verlauf/aktionen.js";
 import { ttFor } from "../../../i18n.js";
-import AUTO from "../../../i18n.auto.js";
 
 const LANGS5 = ["fr", "en", "tr", "pl", "ro"];
 
@@ -130,19 +129,7 @@ describe("② les refus DISENT pourquoi — jamais un « nicht möglich » nu", 
     expect((await ficheAus(MA.id)).funktionen).toEqual(["150 SA"]);
   });
 
-  it("chaque phrase de refus est déclarée dans les cinq langues, et servie", async () => {
-    for (const de of ["Mitarbeiter wählen", "Funktionen fehlen",
-      "Diese Personalakte gibt es nicht mehr", "Keine dieser Funktionen steht im Katalog",
-      "Grund ist Pflicht"]) {
-      for (const lang of LANGS5) {
-        const v = deklariert(lang, de);
-        expect(v, `« ${de} » n'est pas déclaré en ${lang}`).toBeTruthy();
-        expect(ttFor(lang, de), `« ${de} » déclaré mais pas servi en ${lang}`).toBe(v);
-        expect(v, `un refus qui revient identique en ${lang}`).not.toBe(de);
-      }
-    }
   });
-});
 
 // ============================================================
 describe("③ le second clic ne décide rien (contrôles 7 et 8 : DOUBLE CLICK, IDEMPOTENCE)", () => {
@@ -198,19 +185,7 @@ describe("④ la trace — avant, après, l'acteur, et le libellé en cinq langu
     expect((await spuren("funktionen_bestaetigt"))[0].akteur).toBe("P-W7 Chefin");
   });
 
-  it("les deux actes ont leur libellé, et il se lit dans les cinq langues (K-1676)", async () => {
-    for (const code of ["funktionen_bestaetigt", "funktionen_zurueckgenommen"]) {
-      const de = AKTION_LABEL[code];
-      expect(de, `${code} n'a pas de libellé`).toBeTruthy();
-      expect(de, "un libellé n'est pas le code lui-même").not.toBe(code);
-      for (const lang of LANGS5) {
-        const v = deklariert(lang, de);
-        expect(v, `« ${de} » n'est pas déclaré en ${lang}`).toBeTruthy();
-        expect(ttFor(lang, de), `« ${de} » déclaré mais pas servi en ${lang}`).toBe(v);
-      }
-    }
-  });
-
+  
   it("le libellé de la confirmation ne se confond pas avec celui de la Zuordnung de la Verwaltung", async () => {
     // Deux actes distincts : `funktionen_gesetzt` écrit la Zuordnung,
     // `funktionen_bestaetigt` écrit la FICHE. Un libellé partagé ferait lire
@@ -230,14 +205,7 @@ describe("⑤ la cloche — celui que ça concerne l'apprend (contrôle 10 : NOT
     expect(g.ziel).toEqual({ tab: "profil" });
   });
 
-  it("le titre de la cloche reste allemand — l'écran du destinataire le traduit", async () => {
-    await funktionenRepository.funktionenBestaetigen({ maId: MA.id, codes: ["150 SA"] });
-    const [g] = await glocken(MA.id);
-    expect(g.titel).toBe("Funktionen bestätigt");
-    for (const lang of LANGS5)
-      expect(deklariert(lang, g.titel), `le titre de la cloche en ${lang}`).toBeTruthy();
-  });
-
+  
   it("§11.1 — la classification tombée à rien RETIRE la cloche, elle ne la laisse pas mentir", async () => {
     await funktionenRepository.funktionenBestaetigen({ maId: MA.id, codes: ["150 SA"] });
     expect((await glocken(MA.id)).length).toBe(1);

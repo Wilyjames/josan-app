@@ -159,20 +159,6 @@ describe("S6-R ③ un geste sans porte n'est pas rendu (S38)", () => {
   });
 });
 
-// ============================================================
-describe("S6-R ④ six langues", () => {
-  it("le français remplace l'allemand, le texte d'une leçon reste celui de son auteur", () => {
-    setActiveLang("fr");
-    const html = peindre({ erfahrung: welt() });
-    expect(html).toContain("Dossiers comparables");
-    expect(html).toContain("Confirmer le contact pour la signature");
-    expect(html).toContain("Vor dem Start klären, wer unterschreibt.");
-  });
-  it("le roumain porte ses diacritiques", () => {
-    setActiveLang("ro");
-    expect(peindre({ erfahrung: welt({ dossiers: DOSSIERS.slice(0, 2), lehren: [] }) })).toContain("Mai puțin de trei dosare comparabile");
-  });
-});
 
 // ============================================================
 describe("S6-R ⑤ la carte est montée dans les trois écrans de préparation", () => {

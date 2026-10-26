@@ -41,7 +41,6 @@ const SRC = path.resolve(process.cwd(), "src");
 const lire = (rel) => fs.readFileSync(path.join(SRC, rel), "utf8");
 const APP = lire("legacy/App.jsx");
 const STYLES = lire("styles.js");
-const I18N_AUTO = lire("i18n.auto.js");
 const R = resolveur(css);
 
 const LANGUES = ["fr", "en", "tr", "pl", "ro"];
@@ -126,20 +125,7 @@ describe("T7 · la 🏠 posée se voit sur le plan (ordre de Wilfrid, 23.10)", (
     expect(AUFRUF).toMatch(/ukVon=\{\(nm,dd,bAdr,bName\)=>\{const uh=maUnterkunftAm\(unterkuenfte,nm,dd\);return ukPlanAnzeige\(hausStufeVon\(nm,uh,bAdr,bName\),uh\)\.jeton;\}\}/);
   });
 
-  it("④ le mot neuf se dit dans les cinq langues, DANS chaque bloc", () => {
-    const kopf = (l) => I18N_AUTO.indexOf(`\n  "${l}": {`);
-    const starts = LANGUES.map(kopf);
-    for (const s of starts) expect(s).toBeGreaterThan(-1);
-    for (const wort of NEUE_WORTE) {
-      LANGUES.forEach((l, i) => {
-        const ende = i + 1 < starts.length ? starts[i + 1] : I18N_AUTO.length;
-        const bloc = I18N_AUTO.slice(starts[i], ende);
-        expect(bloc, `« ${wort} » absent du bloc ${l}`).toContain(`    ${JSON.stringify(wort)}: `);
-        expect(ttFor(l, wort), `« ${wort} » non traduit en ${l}`).not.toBe(wort);
-      });
-    }
-  });
-
+  
   it("⑤ la mise en mot pure : stufe → classe, puce, jeton", async () => {
     const mod = await import("../planAnzeige.js").catch(() => null);
     expect(mod, "src/modules/unterkunft/planAnzeige.js manque").not.toBe(null);

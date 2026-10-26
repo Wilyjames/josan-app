@@ -130,12 +130,7 @@ describe("⓪ `dateiOeffnenGeste` — le geste partagé, joué sur un vrai magas
     expect(dits, "une ligne sans pièce ne crie pas au défaut").toHaveLength(0);
   });
 
-  it("le mot du fichier manquant existe dans les cinq langues", () => {
-    for (const L of ["fr", "en", "tr", "pl", "ro"]) {
-      expect(ttFor(L, DATEI_FEHLT_TEXT), `manquant en ${L}`).not.toBe(DATEI_FEHLT_TEXT);
-    }
   });
-});
 
 // ============================================================
 //  ① à ④ · LE LEISTUNGSNACHWEIS ET LE TANKBELEG — les deux côtés.

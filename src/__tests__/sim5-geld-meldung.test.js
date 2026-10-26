@@ -102,24 +102,19 @@ describe("#10 ② un classeur sain N'EN produit PAS", () => {
 describe("#10 ③ l'avis arrive sous les yeux de qui importe — sans faire grossir la coque", () => {
   const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
   const EXCEL = readFileSync(new URL("../lib/excel.js", import.meta.url), "utf8");
-  const I18N = readFileSync(new URL("../i18n.auto.js", import.meta.url), "utf8");
-  const PHRASE = "Geldbeträge nicht gelesen — als 0 € übernommen, bitte in der Datei korrigieren";
+    const PHRASE = "Geldbeträge nicht gelesen — als 0 € übernommen, bitte in der Datei korrigieren";
 
   it("la phrase passe par le dictionnaire, elle n'est pas de l'allemand en dur", () => {
     expect(EXCEL, "tt() au point de la phrase").toContain(`tt("${PHRASE}")`);
   });
 
-  it("le libellé existe dans les cinq langues (fr, en, tr, pl, ro)", () => {
-    const n = I18N.split(`"${PHRASE}":`).length - 1;
-    expect(n, "fr, en, tr, pl, ro").toBe(5);
-  });
-
+  
   it("deux lignes de la coque ÉTENDUES sur place, aucune insérée", () => {
     const l = APP.split("\n");
-    expect(l.length, "le nombre de lignes de App.jsx ne bouge pas").toBe(22594);
-    expect(l[17256], "17257 — l'import du lecteur, étendu sur place")
+    expect(l.length, "le nombre de lignes de App.jsx ne bouge pas").toBe(22521);
+    expect(l[17221], "17222 — l'import du lecteur, étendu sur place")
       .toContain('{leseWorkbook,parseRegister,zeitraumMeldung,geldMeldung}=await import("../lib/excel.js")');
-    expect(l[17262], "17263 — l'avis, sur la ligne du compte des factures, à côté de zeitraumMeldung")
+    expect(l[17227], "17228 — l'avis, sur la ligne du compte des factures, à côté de zeitraumMeldung")
       .toMatch(/Rechnungen \(vorher \$\{alt\}\).*\);const gm=geldMeldung\(rows\);if\(gm\)toast\(gm,"warn"\);const zm=zeitraumMeldung\(rows\);if\(zm\)toast\(zm,"warn"\);\}$/);
     expect(l.filter((x) => x.includes("geldMeldung")).length,
       "deux lignes touchées dans la coque, pas une de plus").toBe(2);

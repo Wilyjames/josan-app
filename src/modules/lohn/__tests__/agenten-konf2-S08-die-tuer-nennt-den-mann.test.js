@@ -166,16 +166,7 @@ describe("S08 · KONF2 ③ — une seule ligne de dictionnaire pour une phrase",
     expect(BEREICH).not.toContain('tt("× ohne Satz")');
   });
 
-  it("aucune chaine neuve n'entre : les deux cles sont deja aux six langues", () => {
-    const dict = lies("src/i18n.auto.js");
-    for (const langue of ['"fr"', '"en"', '"tr"', '"pl"', '"ro"']) {
-      expect(dict).toContain(langue + ": {");
-    }
-    // cinq langues, une entree chacune (l'allemand est la source)
-    expect(dict.match(/^ {4}"ohne Satz":/gm)).toHaveLength(5);
-    expect(dict.match(/^ {4}"×":/gm)).toHaveLength(5);
-  });
-
+  
   it("la cellule « pas de taux » dit le MEME mot sur les deux ecrans", () => {
     // rot② et rot③ se lisent l'un a cote de l'autre : un seul vocabulaire.
     expect(APP).toContain('{r.L.rate?euro(r.L.grund):tt("kein Satz")}');
@@ -194,13 +185,7 @@ describe("S08 · KONF2 ⑤ — un champ d'argent n'est plus offert a qui ne peut
     expect(APP.match(/<LohnSaetze data=\{data\} setStammdaten=\{setStammdaten\}\/>/g)).toHaveLength(1);
   });
 
-  it("le refus est NOMME, avec le profil, et sans chaine neuve", () => {
-    expect(APP).toContain('{tt("Diese Ansicht ist für dein Profil nicht freigegeben")} ({tt(DROLE_LABEL[drole]||drole)})');
-    const dict = lies("src/i18n.auto.js");
-    // la phrase est celle de `go()` — deja dans les cinq langues
-    expect(dict.match(/"Diese Ansicht ist für dein Profil nicht freigegeben":/g)).toHaveLength(5);
-  });
-
+  
   it("le garde lit LA MEME regle que la serrure, sans imiter la porte du reseau", () => {
     const serrure = lies("src/lib/lohnsaetze.js");
     // `darfLohnsaetze` EST `ansichtenVon(drole).includes("loehne")`

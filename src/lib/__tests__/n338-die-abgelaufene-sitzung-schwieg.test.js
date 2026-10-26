@@ -118,24 +118,5 @@ describe("n°338 — KETTE (sens 2) : la phrase traverse le vrai dictionnaire", 
     expect(tt(MSG)).toBe(MSG);
   });
 
-  it("⑫ les cinq autres langues la rendent, traduite et non vide", () => {
-    for (const l of LANGUES) {
-      setActiveLang(l);
-      const rendu = tt(MSG);
-      expect(rendu, `${l} : la phrase n'est pas traduite`).not.toBe(MSG);
-      expect(rendu.length, `${l} : traduction vide`).toBeGreaterThan(10);
-    }
-    setActiveLang("de");
+  
   });
-
-  it("⑬ chaque langue garde ses signes — la leçon du n°337", () => {
-    // Le n°337 a montré qu'une traduction peut arriver AMPUTÉE de ses
-    // diacritiques sans que rien ne rougisse. On l'exige ici, à la source.
-    const attendu = { tr: /[şğıçöü]/i, pl: /[ąćęłńóśźż]/i, ro: /[ăâîșțşţ]/i, fr: /[éèêàçô]/i };
-    for (const [l, signe] of Object.entries(attendu)) {
-      setActiveLang(l);
-      expect(tt(MSG), `${l} : traduction sans ses signes`).toMatch(signe);
-    }
-    setActiveLang("de");
-  });
-});

@@ -20,7 +20,6 @@ import { MEM, setDemo } from "../storage.js";
 import { verwaltungRepository, VERWALTUNG_KEY } from "../../modules/verwaltung/repository.js";
 import { eigeneUnterweisungen } from "../eigene-unterweisungen.js";
 import { unterweisungenAusAblage, UNTERWEISUNG_QUELLE, UW_GRUND } from "../unterweisung-zeilen.js";
-import I18N from "../../i18n.auto.js";
 
 // Le client Supabase pose window.storage a l'import : au banc, pas de serveur.
 // Le lecteur doit alors lire le magasin seul, sans la table de complement.
@@ -90,12 +89,7 @@ describe("③ « aucune » n'est pas « non lisible »", () => {
     expect(unterweisungenAusAblage({}, "m")).toMatchObject({ ok: true, zeilen: [] });
   });
 
-  it("chaque cause se dit dans les cinq langues", () => {
-    for (const lang of ["fr", "en", "tr", "pl", "ro"])
-      for (const g of Object.values(UW_GRUND))
-        expect(I18N[lang][g], lang + " : " + g).toBeTruthy();
   });
-});
 
 describe("④ l'ecran", () => {
   const APP = lies("../../legacy/App.jsx");

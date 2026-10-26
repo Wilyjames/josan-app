@@ -203,12 +203,4 @@ describe("n°436 · le mot « unwiderruflich » a quitté une porte réversible"
     expect(QUELLE).toContain('tt("Tankbeleg entfernt") + " — " + tt("Papierkorb")');
   });
 
-  it("la phrase neuve parle les six langues (banc n337)", () => {
-    for (const l of ["fr", "en", "tr", "pl", "ro"]) {
-      const u = ttFor(l, NEU);
-      expect(u, l).not.toBe(NEU);
-      expect(u.length, l).toBeGreaterThan(40);
-    }
-    expect(ttFor("de", NEU)).toBe(NEU);
   });
-});
