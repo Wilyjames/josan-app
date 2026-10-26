@@ -16,7 +16,7 @@ import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
 import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
-import { buildGeld } from "../../../lib/geld.js";
+import { buildGeld } from "../../../lib/geld.js"; import { mindestAusGeld } from "../../lohn/logic.js";
 // n°108 : les Nachträge GENEHMIGT remontent chez le Statistiker — le pont.
 import { projekteRepository, PROJEKTE_QK } from "../../projekte/repository.js";
 import { clean, euro, prozent } from "../../../lib/format.js";
@@ -1163,7 +1163,7 @@ export function RentabilitaetTab({ ctx, goto }) {
         const p = perName[n] || (perName[n] = { name: n, stunden: 0, brutto: 0 });
         p.stunden += (e.net || 0) / 60;
         p.brutto += G.lohnBy[e.id] || 0;
-      }
+      } for (const [n, eur] of Object.entries(mindestAusGeld(G, { imZeitraum: inP }).jeName)) { const p = perName[n] || (perName[n] = { name: n, stunden: 0, brutto: 0 }); p.brutto += eur; }   // A (26.10) : la ligne Mindestlohn de la paie arrive dans le DATEV-Lohn
       const rows = Object.values(perName).sort((a, b) => a.name.localeCompare(b.name));
       if (!rows.length) { ctx.toast && ctx.toast(tt("Keine Lohn-Daten im Zeitraum.")); return; }
       const g = periodeGrenzen();
