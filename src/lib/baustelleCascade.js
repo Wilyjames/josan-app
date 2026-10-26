@@ -1404,6 +1404,17 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
   // ------------------------------------------------------------
   let glocken = 0;
   try {
+    // 26.10.2026 · audit W2 (plan KV, constat) — LES AVIS DU CHANTIER QUITTENT
+    // AUSSI LA TABLE. La purge ci-dessus ne retire que la copie `state:notifv2` ;
+    // en Production la cloche lit la table `notifications` (read_from = tables),
+    // et ces avis y restaient ouverts pour toujours. Le retrait passe par la
+    // façade : en `tables`, glocke_zurueckziehen chez tous les destinataires ; en
+    // `kv`, la copie est déjà purgée et le retrait n'y trouve plus rien.
+    const notifWeg = notifRemoved.map((n) => n && n.id).filter(Boolean);
+    if (notifWeg.length && !istGlobalDemo()) {
+      const { notificationsRepository } = await import("../modules/notifications/repository.js");
+      await notificationsRepository.zurueckziehenAlle(notifWeg);
+    }
     if (draussenJeBaustelle.size) {
       const { notificationsRepository } = await import("../modules/notifications/repository.js");
       for (const e of draussenJeBaustelle.values()) {
