@@ -3,33 +3,33 @@
 
 // Palette « Atelier » : ivoire chaud + or profond + neutres tièdes + statuts raffinés.
 // (Recolore toute l'app d'un coup — toutes les règles CSS passent par cet objet.)
-export const C={
-  shell:"#0C1826", shell2:"#13233A", shell3:"#1B324E",
-  ink:"#1A2738", ink2:"#28384B", body:"#45505F",
-  prim:"#B0893C", primSoft:"#D4BC85", primPale:"#F4EBD6", primDeep:"#8F7434",
-  // 07.10.2026 · Wortlaut 374 : le bordeaux de la Schicht incomplète et les
-  // teintes du Wochenplan en lignes, en jetons (le plafond des couleurs en
-  // dur de la feuille ne monte pas).
-  bordeaux:"#7F1D1D", bordeauxPale:"#FCEEEE", bordeauxHell:"#FBE3E3",
-  wmLinie:"#EBE4D7", wmWe:"#A9A399", wmHeute:"#8F6E2C", wmLeer:"#E6DFD2",
-  nachtFlaeche:"#161C26", nachtLinie:"#28323F", nachtTief:"#12171F", nachtText:"#9AA6B4",
-  nachtRot:"#2A1416", nachtRotLinie:"#C04848", nachtRotText:"#F2B8B8",
-  sky:"#E4D3A6", skyPale:"#F7F1E3",
-  paper:"#FAF8F4", card:"#FFFFFF", line:"#EAE5DB", lineSoft:"#F1ECE2",
-  slate:"#5F656F", slate2:"#9AA0A8", muted:"#5F656F", /* 04.09 : 4,05:1 sur crème (R01 Lohn-Monat, sonde a9) -> ≥5:1 */
-  // 05.09 : #3E7A4C rendait 4,36:1 sur le beige de la maison (#F1ECE2, pastille
-  // « BEREIT ») et 4,50:1 tout juste sur greenSoft — mesuré par a9-r01 à P5.
-  // Un ton plus sombre, même vert : ≥ 4,9:1 sur les deux fonds.
-  green:"#376E44", greenSoft:"#EAF2EB", red:"#A2332F", redSoft:"#F7E9E7",
-  amber:"#8A5119", /* 04.09.2026 (04 h 30), K-1902 : #B06A22 lisait 3,74:1 sur amberSoft — relevee a 5,64:1, meme teinte */ amberSoft:"#F8EFE3", blue:"#3C6598", lilac:"#5B3E7A", lilacSoft:"#F0EBF7"
-};
+import { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA } from "./styles/tokens.js";
+export { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA };
+// 26.10.2026 · P18 — LA PALETTE A QUITTÉ CETTE FEUILLE.
+// Cette feuille est un gabarit de 1,4 Mo (21 000 lignes, dont 40 % de
+// commentaires). main.jsx n'en voulait que la couleur C, et l'importait
+// statiquement : toute la chaîne partait donc dans le paquet d'entrée, avant
+// même l'écran de connexion (qui a sa propre feuille, AuthGate CSS). Les
+// jetons (C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA) vivent maintenant
+// dans src/styles/tokens.js ; main.jsx, AuthGate et lib/ui-schrift.js n'y
+// importent plus que lui. Ce fichier les RÉ-EXPORTE : tous les importeurs
+// existants (et les bancs) continuent de marcher sans changement.
+// La feuille css elle-même ne se charge qu'avec l'App (après la connexion).
+// ZEILENNEUTRAL : ces lignes remplacent 1:1 l'ancien bloc de la palette, pour
+// que les citations par numéro de ligne (styles.js:83, :1147 …) tiennent.
+// Les lignes 23 et 24 de la palette sont citées par des bancs : elles sont
+// maintenant dans styles/tokens.js, aux MÊMES numéros de ligne.
+// Ajouter une couleur : dans tokens.js (jamais ici). Ajouter une règle :
+// dans css ci-dessous, à la place voulue de la cascade — l'ordre compte.
+//
+// (fin du bloc de la palette)
 
 // UNE SEULE PILE DE POLICES pour toute l'app et pour les documents qu'elle
 // génère (08.08.2026). Les écrans héritent de var(--jf) — défini dans
 // index.html ; les fenêtres d'impression et les PDF n'héritent de rien, on
 // leur passe donc la même pile en clair, par cette constante.
-export const FONT_STACK = "'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
-export const FONT_MONO = "ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace";
+// FONT_STACK et FONT_MONO : voir styles/tokens.js (ré-exportés plus haut).
+// (les documents imprimés les importent d ici comme avant.)
 
 // L'ÉCHELLE TYPOGRAPHIQUE (08.08.2026). L'app portait 34 tailles éparses —
 // 12, 12.5, 13, 13.5, 11, 11.5, 10, 10.5 … — posées au coup par coup : deux
@@ -38,11 +38,11 @@ export const FONT_MONO = "ui-monospace,'SFMono-Regular',Consolas,'Liberation Mon
 // corps de texte n'a bougé que d'un demi-pixel : on range, on ne redessine
 // pas. Les documents IMPRIMÉS gardent leurs valeurs en dur — ce sont des
 // pages autonomes, avec leurs propres contraintes de mise en page.
-export const FS_SKALA = {
-  "--fs-3xs": 9, "--fs-xxs": 10, "--fs-xs": 11, "--fs-sm": 12, "--fs-md": 13,
-  "--fs-lg": 15, "--fs-xl": 17, "--fs-2xl": 19, "--fs-3xl": 22,
-  "--fs-4xl": 26, "--fs-5xl": 30,
-};
+// FS_SKALA, l'échelle des tailles de texte : voir styles/tokens.js (ré-exportée
+// plus haut). Onze paliers --fs-3xs … --fs-5xl, de 9 à 30 px ; fsVariablen
+// (lib/ui-schrift.js) les recalcule au cran de lecture choisi.
+//
+//
 
 // ============================================================
 //  CLAUSE 441 (07.10.2026, citee 437 par erreur jusqu au 08.10) — LA LARGEUR DU MENU SUIT L'ECHELLE DE LA POLICE.
@@ -71,11 +71,11 @@ export const FS_SKALA = {
 //  dessin. La colonne passe donc de 236 a 280 px, soit le besoin mesure plus
 //  huit pixels de marge pour les cinq autres langues ; la colonne etroite
 //  (sous 1020 px) suit dans la meme proportion.
-export const SEITE_SKALA = {
-  "--side-w": 280,      // la colonne du menu au bureau
-  "--side-w-eng": 236,  // la meme sous 1020 px, ou l'ecran est compte
-  "--side-w-max": 320,  // le plafond du tiroir, sous 86vw
-};
+// SEITE_SKALA, les trois largeurs de la colonne du menu (280 / 236 / 320 px) :
+// voir styles/tokens.js (ré-exportée plus haut). Le commentaire ci-dessus
+// (clauses 441, 443 et 459) dit pourquoi elles suivent l'échelle de la police.
+//
+//
 
 export const css=`
 :root{--r:14px;--r2:18px;--sh:0 1px 2px rgba(16,19,25,.05),0 4px 16px rgba(16,19,25,.06);--sh2:0 8px 30px rgba(16,19,25,.12);
@@ -11732,7 +11732,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    [data-theme=dark] ne reprenait ces classes lnp (zero occurrence, mesure).
    LA CORRECTION EST LE JETON, PAS UNE REPRISE SOMBRE : --card, --linie et
    --tx-body valent exactement ces constantes en clair et portent deja leur
-   valeur sombre (celle des jetons de styles.js:15). Poser une reprise par-dessus la
+   valeur sombre (celle des jetons de styles/tokens.js:15). Poser une reprise par-dessus la
    constante aurait laisse DEUX peintures a tenir pour un seul fond. Une
    constante de build n est pas un theme : c est tout ce que le jeton apporte.
    .lnp-v-kopf n etait pas dans la mesure de M3 ; elle est dans la MEME

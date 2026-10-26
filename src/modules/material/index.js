@@ -57,9 +57,9 @@ export { useMaterial } from "./hooks.js";
 // crochet qui la lit pour la coque.
 export { useMaterialMenueQuellen , useMaterialVorschauQuellen } from "./hooks.js";
 export { materialNichtBereitQuelle } from "./nichterhalten.js";
-export { default as MaterialVerfolgung } from "./components/MaterialVerfolgung.jsx";
+// 26.10.2026 · P20 : MaterialVerfolgung non re-exporté — écran chargé À LA DEMANDE (App.jsx, faul(import())).
 export { default as MaterialVorschlaege } from "./components/MaterialVorschlaege.jsx";
-export { default as MaterialMaBereich } from "./components/MaterialMaBereich.jsx";
+// 26.10.2026 · P20 : MaterialMaBereich non re-exporté — écran chargé À LA DEMANDE (App.jsx, faul(import())).
 export { default as MaterialWaechter } from "./components/MaterialWaechter.jsx";
 // 30.09.2026, CÂBLAGE (I2) — `MaterialLageVerbrauch` N'EST PAS RÉEXPORTÉ ICI.
 // Ce barrel est importé EN DUR par App.jsx (l.358) : tout composant réexporté

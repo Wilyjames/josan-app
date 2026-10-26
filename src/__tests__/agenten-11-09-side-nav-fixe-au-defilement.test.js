@@ -67,7 +67,7 @@ describe("11.09 — le menu lateral (nav.side-nav) reste accessible pendant le d
     // 08.10.2026 · charte du menu (181549454) : la colonne est un jeton, `--side-w`,
     // défini une fois avec ses deux variantes. La garde tient la grille, pas le chiffre.
     expect(styles).toMatch(/\.shell\{display:grid;grid-template-columns:var\(--side-w\) 1fr;min-height:100vh\}/);
-    expect(styles).toMatch(/"--side-w":\s*\d+/);
+    expect(lire("src/styles/tokens.js")).toMatch(/"--side-w":\s*\d+/); // 26.10.2026 · P18 : SEITE_SKALA vit dans styles/tokens.js
   });
 
   it("body n'est PAS un conteneur de defilement : overflow-x:clip, jamais hidden (mesure d'ecran du 11.09, 17 h 20 : la barre defilait avec le contenu)", () => {

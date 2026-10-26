@@ -1,6 +1,7 @@
-// Service Worker Josan Cockpit — stratégie "réseau d'abord, cache en secours".
-// En ligne : toujours la dernière version depuis Cloudflare.
-// Hors ligne : dernière page vue. Les appels externes (Supabase, etc.) ne sont pas interceptés.
+// Service Worker Josan Cockpit — fichiers hachés (/assets/*) : cache d'abord (immuables) ;
+// pages : réseau d'abord avec échéance (NETZ_FRIST_MS), cache en secours (O01, 26.10.2026).
+// En ligne : toujours la dernière version de la page depuis Cloudflare.
+// Hors ligne ou réseau lent : dernière page vue. Les appels externes (Supabase, etc.) ne sont pas interceptés.
 // + Web Push (PLAN-V2 §4.5/§5) : handlers `push` (affichage) et `notificationclick`
 //   (deep-link data.url) — payload JSON envoyé par l'Edge Function push-dispatch.
 const CACHE = "josan-cockpit-v2";
@@ -272,41 +273,95 @@ self.addEventListener("fetch", (e) => {
   // elle attend des octets). Le repli SPA n'a de sens que pour une PAGE ; une
   // URL de FICHIER se reconnaît à son extension, et `.html` reste une page.
   const istDatei = istSkript || (/\.[a-z0-9]{2,5}$/i.test(url.pathname) && !/\.html?$/i.test(url.pathname));
-  e.respondWith(
-    fetch(req)
-      .then((res) => {
-        const typ = res.headers.get("content-type") || "";
-        const fehlgeleitet = istSkript && /text\/html/i.test(typ);
-        // « Une réponse que le serveur a REFUSÉE (503/404/401) est écrite dans
-        // le cache et devient l'app hors ligne » (02.09.2026, agents). Le
-        // filtre `fehlgeleitet` ci-dessus ne regarde que le croisement
-        // type/extension : un 503 `text/html` sur « / » n'est pas un script,
-        // donc il entrait en cache — et le lendemain, dans un tunnel, le
-        // repli de la l.155 servait la page d'erreur d'hier comme si elle
-        // était l'app. Même trou pour un 404 `text/plain` sous une URL de
-        // chunk. On ne garde que ce que le serveur a VRAIMENT servi : `ok`
-        // (200-299), et jamais un 206 — un fragment n'est pas un fichier, et
-        // le vrai `Cache.put` le refuse de toute façon.
-        const abgelehnt = !res.ok || res.status === 206;
-        if (!fehlgeleitet) {
-          if (!abgelehnt) {
-            const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
-            // Le cache reste borné même sans nouvelle activation (un onglet
-            // resté ouvert des semaines télécharge, lui aussi, sans fin).
-            if (++seitLetztemSchnitt >= 25) { seitLetztemSchnitt = 0; beschneideCache(); }
-          }
-        }
-        return res;
-      })
-      .catch(() => caches.match(req).then((r) => {
-        if (r) return r;
-        // Jumelle en lecture (02.09.2026) : jamais de HTML sous une URL de
-        // fichier. Un 504 honnête laisse une <img> montrer son cadre et un
-        // import de module échouer avec un message lisible — plutôt qu'un
-        // écran mort dont rien ne dit la cause.
-        if (istDatei) return new Response("", { status: 504, statusText: "Offline", headers: { "content-type": "text/plain" } });
-        return caches.match("/index.html");
-      }))
-  );
+  // ------------------------------------------------------------------
+  //  26.10.2026 · O01 — LE SECOURS N'ATTEND PLUS L'ÉCHEC DU RÉSEAU.
+  //  Avant : TOUT passait par `fetch(req)` d'abord, le cache n'était lu que
+  //  dans le `catch`. Sur un réseau dégradé (tunnel, edge), chaque fichier haché
+  //  attendait le délai du navigateur avant de retomber sur une copie qui, elle,
+  //  ne change JAMAIS : le nom porte l'empreinte. Maintenant :
+  //   · /assets/* (nom haché, immuable) : CACHE D'ABORD — une copie saine est
+  //     rendue sans toucher au réseau ; absente, on va chercher et on garde.
+  //   · pages (« / », « /loehne », *.html) : RÉSEAU D'ABORD avec une échéance
+  //     (NETZ_FRIST_MS). Passé ce délai, la copie en cache est servie (si elle
+  //     existe) et le réseau continue en arrière-plan pour la remettre à jour ;
+  //     sans copie, on attend le réseau comme avant.
+  //   · autres fichiers (/ocr, images, vidéo) : réseau d'abord, comme avant.
+  //  Les gardes d'écriture (type, refus, 206) et le 504 honnête restent ceux
+  //  de 02.09 : ils vivent dans `ablegen` et `ausCache` ci-dessous.
+  // ------------------------------------------------------------------
+  const NETZ_FRIST_MS = 3500;
+  const istGehasht = istDatei && url.pathname.startsWith("/assets/");
+  // Un fragment (Range, vidéo de fond) ne se rend pas depuis le cache : la copie
+  // serait entière (200) là où le navigateur attend un 206.
+  const teilAnfrage = !!(req.headers && typeof req.headers.get === "function" && req.headers.get("range"));
+  const ablegen = (res) => {
+    const typ = res.headers.get("content-type") || "";
+    const fehlgeleitet = istSkript && /text\/html/i.test(typ);
+    // « Une réponse que le serveur a REFUSÉE (503/404/401) est écrite dans
+    // le cache et devient l'app hors ligne » (02.09.2026, agents). Le
+    // filtre `fehlgeleitet` ci-dessus ne regarde que le croisement
+    // type/extension : un 503 `text/html` sur « / » n'est pas un script,
+    // donc il entrait en cache — et le lendemain, dans un tunnel, le
+    // repli servait la page d'erreur d'hier comme si elle était l'app.
+    // Même trou pour un 404 `text/plain` sous une URL de chunk. On ne
+    // garde que ce que le serveur a VRAIMENT servi : `ok` (200-299), et
+    // jamais un 206 — un fragment n'est pas un fichier, et le vrai
+    // `Cache.put` le refuse de toute façon.
+    const abgelehnt = !res.ok || res.status === 206;
+    if (!fehlgeleitet) {
+      if (!abgelehnt) {
+        const copy = res.clone();
+        caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+        // Le cache reste borné même sans nouvelle activation (un onglet
+        // resté ouvert des semaines télécharge, lui aussi, sans fin).
+        if (++seitLetztemSchnitt >= 25) { seitLetztemSchnitt = 0; beschneideCache(); }
+      }
+    }
+    return res;
+  };
+  const vomNetz = () => fetch(req).then(ablegen);
+  const ausCache = () => caches.match(req).then((r) => {
+    if (r) return r;
+    // Jumelle en lecture (02.09.2026) : jamais de HTML sous une URL de
+    // fichier. Un 504 honnête laisse une <img> montrer son cadre et un
+    // import de module échouer avec un message lisible — plutôt qu'un
+    // écran mort dont rien ne dit la cause.
+    if (istDatei) return new Response("", { status: 504, statusText: "Offline", headers: { "content-type": "text/plain" } });
+    return caches.match("/index.html");
+  });
+
+  if (istGehasht && !teilAnfrage) {
+    e.respondWith(caches.match(req).then((r) => {
+      // Une copie du mauvais type (HTML sous une URL de script, écrite par un
+      // très ancien worker) ne vaut rien : on la contourne.
+      const typ = (r && r.headers && typeof r.headers.get === "function" && r.headers.get("content-type")) || "";
+      if (r && !(istSkript && /text\/html/i.test(typ))) return r;
+      return vomNetz().catch(ausCache);
+    }, () => vomNetz().catch(ausCache)));
+    return;
+  }
+
+  if (!istDatei) {
+    const netz = vomNetz();
+    e.waitUntil(netz.then(() => {}, () => {})); // le worker vit tant que le réseau travaille : la copie se rafraîchit
+    e.respondWith(new Promise((fertig) => {
+      let erledigt = false;
+      const timer = setTimeout(() => {
+        if (erledigt) return;
+        ausCache().then((r) => { if (r && !erledigt) { erledigt = true; fertig(r); } }, () => {});
+      }, NETZ_FRIST_MS);
+      netz.then((res) => {
+        clearTimeout(timer);
+        if (!erledigt) { erledigt = true; fertig(res); }
+      }, () => {
+        clearTimeout(timer);
+        if (erledigt) return;
+        erledigt = true;
+        ausCache().then(fertig, () => fertig(undefined));
+      });
+    }));
+    return;
+  }
+
+  e.respondWith(vomNetz().catch(ausCache));
 });

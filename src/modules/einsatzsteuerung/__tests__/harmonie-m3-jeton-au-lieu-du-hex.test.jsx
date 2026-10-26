@@ -6,9 +6,9 @@
 //  « couleur_en_dur_en_ligne », classe INFO) relève deux `style={{color:
 //  "#..."}}` posés en dur dans ce module, sous la famille `.fns` du
 //  bandeau `.geld-banner` :
-//    · GeoLauf.jsx:89   — "#A2332F", EXACTEMENT `C.red` (src/styles.js:23)
+//    · GeoLauf.jsx:89   — "#A2332F", EXACTEMENT `C.red` (src/styles/tokens.js:23)
 //    · AdressenErfassen.jsx:93 et :189 — "#3C6598", EXACTEMENT `C.blue`
-//      (src/styles.js:24)
+//      (src/styles/tokens.js:24)
 //  Doctrine (concept M6, §12.10) : une couleur en dur qui EST la valeur
 //  d'un jeton se retire au profit du jeton — ce n'est pas une couleur de
 //  DONNÉE à motiver, c'est une duplication à corriger. Les deux voisines

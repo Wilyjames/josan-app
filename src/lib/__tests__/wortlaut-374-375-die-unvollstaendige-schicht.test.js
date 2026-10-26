@@ -86,7 +86,7 @@ describe("l'écran : la grille et le Kasten montrent le manque", () => {
     expect(APP).toContain('data-anker="wochenplan.unvollstaendig"');
     // Le bordeaux est un jeton de la palette (plafond des couleurs en dur).
     expect(CSS).toContain(".wm-card.wm-unvollstaendig{border:2px solid ${C.bordeaux}");
-    expect(CSS).toContain('bordeaux:"#7F1D1D"');
+    expect(readFileSync(path.join(process.cwd(), "src", "styles", "tokens.js"), "utf8")).toContain('bordeaux:"#7F1D1D"'); // 26.10.2026 · P18 : la palette vit dans styles/tokens.js
   });
 
   it("les états du compteur vivent avant le retour anticipé de la grille", () => {
