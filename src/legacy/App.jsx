@@ -357,7 +357,7 @@ import PhaseCTor from "../modules/phasec/PhaseCTor.jsx";
 // SECTION 4A · 29.09.2026 (clause 219) — les deux compteurs de la phase C :
 // les documents dont une mention obligatoire reste à compléter, et les
 // clients dont le LNW-Typ n'est pas réglé.
-import { dokumentAblage, DOKUMENTE_QK, DOKUMENTE_KEY } from "../lib/dokument/ablage.js";
+import { dokumentAblage, DOKUMENTE_QK, DOKUMENTE_KEY, DOKUMENTE_ZAEHLEN } from "../lib/dokument/ablage.js";
 import { offenePflicht } from "../lib/dokument/objekt.js";
 import { kundenStammVon, normKunde } from "../lib/kunden.js";
 // PHASE S · 30.09.2026 (clause 231) — la MÊME règle que celle que `packWeek`
@@ -4380,9 +4380,9 @@ function Dispo(props){
   //  aurait peint un menu calme sur une lecture qui n'a pas eu lieu, et
   //  c'est exactement le n°450.
   // ============================================================
-  const dokBadgeQ=useQuery({queryKey:DOKUMENTE_QK,queryFn:()=>dokumentAblage.liste()});
+  const dokBadgeQ=useQuery({queryKey:["dokumente","zaehler","offenePflicht"],queryFn:()=>dokumentAblage[DOKUMENTE_ZAEHLEN]("offenePflicht",(d)=>offenePflicht(d).length>0)});   // W2 P05 (26.10.2026) : un NOMBRE, retenu par empreinte du catalogue (ablage.js) — plus les 604 fiches à chaque invalidation
   const dokOffen=dokBadgeQ.data===undefined?undefined
-    :(dokBadgeQ.data||[]).filter(d=>offenePflicht(d).length>0).length;
+    :dokBadgeQ.data;
   const kundenOffen=(()=>{
     const sd=data&&data.stammdaten;if(!sd)return 0;
     const fichen=kundenStammVon(sd)||[];

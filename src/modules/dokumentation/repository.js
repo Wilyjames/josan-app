@@ -578,13 +578,13 @@ async function dateiNamenFuer(eintraege) {
   const ids = new Set();
   for (const e of leer(eintraege)) for (const d of leer(e && e.dateien)) if (d) ids.add(String(d));
   if (!ids.size) return {};
-  const { getFile } = await import("../../lib/files.js");
-  const out = {};
-  for (const id of ids) {
-    try { const f = await getFile(id); if (f && f.name) out[id] = f.name; }
-    catch { /* une pièce introuvable garde son identifiant : on ne l'invente pas */ }
-  }
-  return out;
+  const { dateiNamen } = await import("../../lib/files.js");
+  // W2 P08 (26.10.2026) : plus une lecture par pièce l'une après l'autre, mais
+  // des lectures groupées (`dateiNamen`, lib/files.js) — même verdict : une
+  // pièce introuvable garde son identifiant, on ne l'invente pas.
+  try { return await dateiNamen([...ids]); }
+  catch { return {}; /* idem : aucun nom n'est inventé */ }
+  // (le serveur ne sait pas encore rendre un nom sans ses octets : voir files.js)
 }
 
 // ============================================================

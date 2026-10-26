@@ -1,4 +1,4 @@
-import { sGet, sSet, sSeriell } from "./storage.js";
+import { sGet, sSet, sSeriell, sKopf, sGetViele } from "./storage.js";
 import { FILEINDEX_KEY, fileindexIds } from "./fileindex.js";
 import { sha256VonDatenUrl, empreinteBeurteilen } from "./dokument/empreinte.js";
 
@@ -28,8 +28,8 @@ export async function saveFile(id,f){
   await sSet("file:"+id,sha256?{...roh,sha256}:roh);
   // window.storage masque historiquement certaines erreurs réseau. Ne jamais
   // créer ensuite une pièce jointe dont le binaire n'a pas été enregistré.
-  const gespeichert=await sGet("file:"+id,null);
-  if(!gespeichert||!gespeichert.data)throw new Error("Datei konnte nicht gespeichert werden");
+  const kopf=await sKopf("file:"+id),gespeichert=kopf?(kopf.da?kopf:null):await sGet("file:"+id,null);   // W2 P09 (26.10.2026) : le serveur confirme une valeur NON NULLE sous cette clef (quelques octets) au lieu de rendre le binaire entier (jusqu'à 3,4 Mo) ; sans ce reçu (démo, poste seul, hôte ancien, lecture tombée), relecture entière comme avant
+  if(!gespeichert||!(kopf?gespeichert.da:gespeichert.data))throw new Error("Datei konnte nicht gespeichert werden");
   // Index incrémental pour le BACKUP (audit 23.07 : les file:* étaient perdus
   // à la restauration — pas d'API de listage de clés).
   // 03.09.2026, R21 (défauts ① et ②) — CE N'EST PLUS « best-effort ».
@@ -62,23 +62,23 @@ export async function saveFile(id,f){
 //    DIT désormais — et on ne le « répare » pas en écrasant : ce que porte un
 //    index qu'on ne sait pas lire n'est pas à nous de le jeter.
 // ------------------------------------------------------------
-export async function dateiIndexieren(id){
+let indexStapel=null;export async function dateiIndexieren(id){
   const dateiId=String(id||"");
   if(!dateiId)throw new Error("Datei ist leer");
-  return sSeriell(FILEINDEX_KEY,async()=>{
+  if(!indexStapel){const st={ids:new Set()};indexStapel=st;st.lauf=sSeriell(FILEINDEX_KEY,async()=>{if(indexStapel===st)indexStapel=null;const ids=[...st.ids];   // W2 P09 (26.10.2026) : les dépôts arrivés pendant que la file tenait l'index partagent UNE lecture-écriture (import de cent pièces : 2 passes au lieu de cent) ; chacun reçoit le même verdict
     const roh=await sGet(FILEINDEX_KEY,[]);
     if(roh!=null&&!Array.isArray(roh))
-      throw new Error("Dateiindex unlesbar — Datei nicht indexiert: "+dateiId);
+      throw new Error("Dateiindex unlesbar — Datei nicht indexiert: "+ids.join(", "));
     const idx=Array.isArray(roh)?roh:[];
     // L'index a porté des chaînes ET des objets `{id,name}` selon les époques
     // (cf. fileindex.js) : la comparaison passe par la même lecture, sinon un
     // fichier déjà indexé sous forme d'objet prendrait une SECONDE ligne.
-    if(fileindexIds(idx).includes(dateiId))return idx;
-    const neu=[...idx,dateiId];
+    const da=new Set(fileindexIds(idx)),fehlt=ids.filter((x)=>!da.has(x));if(!fehlt.length)return idx;
+    const neu=[...idx,...fehlt];
     await sSet(FILEINDEX_KEY,neu);
     return neu;
-  });
-}
+  });}
+  indexStapel.ids.add(dateiId);return indexStapel.lauf;}
 // ------------------------------------------------------------
 //  05.09.2026, S39 (confirmation KONF2) — LA PIÈCE PARTAIT, LE FICHIER
 //  RESTAIT.
@@ -157,4 +157,38 @@ export function demoPreviewDataUrl(titel="Dokument",untertitel="Vorschau",art="d
     <text x="480" y="505" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="5" fill="#9a7735">JOSAN COCKPIT · DEMO</text>
   </svg>`;
   return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
+
+// ------------------------------------------------------------
+//  26.10.2026 · W2 P08 — LES NOMS DES PIÈCES, EN LECTURES GROUPÉES.
+//
+//  `dossier zusammenstellen` (modules/dokumentation/repository.js) relisait
+//  chaque `file:<id>` EN SÉRIE pour n'en garder que `name` : quarante pièces,
+//  quarante allers-retours l'un après l'autre. Ici, quelques pièces par
+//  aller-retour (`sGetViele`, groupe borné pour tenir la mémoire : un binaire
+//  pèse jusqu'à 3,4 Mo), et une lecture groupée qui lève repasse pièce par
+//  pièce, comme avant. Une pièce introuvable n'a pas de nom : l'appelant garde
+//  son identifiant, l'indication de la pièce manquante reste. Pas de cache de
+//  noms : une pièce effacée ailleurs doit se lire manquante.
+//  SUITE NOMMÉE (pas cette vague) : les octets voyagent encore. Le catalogue
+//  de métadonnées côté serveur (nom/type/taille/empreinte, lu sans octets)
+//  vient avec le passage des binaires à Supabase Storage (migration de données).
+// ------------------------------------------------------------
+export const DATEI_NAMEN_GRUPPE=8;
+/** `{ [dateiId]: name }` pour les pièces dont le nom se trouve. */
+export async function dateiNamen(ids){
+  const offen=[...new Set((Array.isArray(ids)?ids:[]).map((x)=>String(x==null?"":x)).filter(Boolean))];
+  const out={};
+  for(let i=0;i<offen.length;i+=DATEI_NAMEN_GRUPPE){
+    const teil=offen.slice(i,i+DATEI_NAMEN_GRUPPE);
+    let gelesen;
+    try{gelesen=await sGetViele(teil.map((id)=>"file:"+id),null);}
+    catch{gelesen=null;/* la lecture groupée a levé : pièce par pièce */}
+    for(const id of teil){
+      let f=gelesen?gelesen["file:"+id]:undefined;
+      if(f===undefined){try{f=await sGet("file:"+id,null);}catch{f=null;}}
+      if(f&&f.name)out[id]=f.name;
+    }
+  }
+  return out;
 }
