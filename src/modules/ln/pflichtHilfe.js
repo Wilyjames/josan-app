@@ -18,7 +18,9 @@ export const PFLICHT_TEXT = Object.freeze({
   titel: "Pflichtangaben offen",
   trotzdem: "Die Vorbereitung kann trotzdem angelegt, geöffnet und korrigiert werden. An den Sakra gesendet (und damit unterschrieben) wird sie erst, wenn alle Pflichtangaben behoben sind.",
   uebernehmen: "Behobene Angaben übernehmen",
-  uebernommen: "Behobene Angaben in die Vorbereitung übernommen",
+  aktualisieren: "Vorbereitung aktualisieren",
+  neuHinweis: "Im Plan offen, in der abgelegten Vorbereitung noch nicht vermerkt",
+  uebernommen: "Vorbereitung aktualisiert — die offenen Pflichtangaben entsprechen jetzt dem Plan",
   behobenHinweis: "An der Quelle bereits behoben, in der abgelegten Vorbereitung noch offen",
   schonGleich: "Diese Vorbereitung liegt bereits in diesem Stand vor.",
   laeuftSchon: "Die Vorbereitung wird gerade angelegt — bitte einen Moment warten.",
@@ -67,6 +69,17 @@ export function pflichtGruppen(liste) {
     else m.set(k, { schluessel: k, feld: o.feld, label: o.label, grund: o.grund || "", anzahl: 1, anleitung: pflichtAnleitung(o) });
   }
   return [...m.values()];
+}
+
+const schluessel = (o) => `${o && o.feld}\u0000${o && o.label}`;
+
+/** Ce que la pièce DÉPOSÉE porte, plus ce que le plan réclame et qu'elle
+ *  ignore encore (un dépôt automatique du `planFolger`, composé sans le
+ *  matériel, n'a pas les mètres de la FA) : rien d'ouvert ne se tait. */
+export function pflichtVereinigt(abgelegt, vorschau) {
+  const a = Array.isArray(abgelegt) ? abgelegt.filter(Boolean) : [];
+  const da = new Set(a.map(schluessel));
+  return [...a, ...(Array.isArray(vorschau) ? vorschau : []).filter((o) => o && !da.has(schluessel(o)))];
 }
 
 /** Combien de points de la pièce DÉPOSÉE la source a déjà levés : ceux que

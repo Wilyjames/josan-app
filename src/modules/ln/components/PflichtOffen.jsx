@@ -10,13 +10,18 @@
 // ============================================================
 import { tt } from "../../../i18n.js";
 import { letzterStandInhalt } from "../../../lib/lnwStand.js";
+import { offenePflicht } from "../../../lib/dokument/objekt.js";
 import { PFLICHT_TEXT, pflichtGruppen, behobeneAnzahl } from "../pflichtHilfe.js";
 
 export default function PflichtOffen({
   v, schon = null, pflicht = [], vorschauPflicht = [], planStaende = null,
   darfSchreiben = false, laeuft = false, onUebernehmen = null,
 }) {
-  const behoben = schon ? behobeneAnzahl(pflicht, vorschauPflicht) : 0;
+  // `pflicht` est déjà l'union (pièce déposée + plan) ; on compare ici la
+  // pièce SEULE au plan, dans les deux sens.
+  const abgelegt = schon ? offenePflicht(schon) : [];
+  const behoben = schon ? behobeneAnzahl(abgelegt, vorschauPflicht) : 0;
+  const neu = schon ? behobeneAnzahl(vorschauPflicht, abgelegt) : 0;
   if (!pflicht.length && !behoben) return null;
   const gruppen = pflichtGruppen(pflicht);
   const uebernehmen = () => onUebernehmen && onUebernehmen(letzterStandInhalt({
@@ -36,12 +41,14 @@ export default function PflichtOffen({
           </li>
         ))}
       </ul>
-      {behoben > 0 && darfSchreiben && onUebernehmen &&
+      {(behoben > 0 || neu > 0) && darfSchreiben && onUebernehmen &&
         <p className="lnwv-quelle">
-          <span>{tt(PFLICHT_TEXT.behobenHinweis)}: {behoben}</span>{" "}
+          {behoben > 0 && <span>{tt(PFLICHT_TEXT.behobenHinweis)}: {behoben}</span>}
+          {behoben > 0 && neu > 0 && " · "}
+          {neu > 0 && <span>{tt(PFLICHT_TEXT.neuHinweis)}: {neu}</span>}{" "}
           <button className="btn-ghost" disabled={laeuft} onClick={uebernehmen}
             data-testid={"lnwv-uebernehmen-" + v.periode.von}>
-            {tt(PFLICHT_TEXT.uebernehmen)}</button>
+            {tt(behoben > 0 ? PFLICHT_TEXT.uebernehmen : PFLICHT_TEXT.aktualisieren)}</button>
         </p>}
     </div>
   );

@@ -109,6 +109,18 @@ describe("W2 ② · l'écran : jamais une impasse", () => {
     expect(html).toContain('data-testid="lnwv-uebernehmen-' + v.periode.von + '"');
   });
 
+  it("la pièce rangée SANS les points du plan (dépôt du planFolger, sans matériel) : les points se montrent quand même, et « Vorbereitung aktualisieren » est offert", () => {
+    const v = vorbereitung();
+    const dok = { id: "dok-w2c", ...v.entwurf, zuErgaenzen: (v.entwurf.zuErgaenzen || []).filter((o) => !o.pflicht), baustelle: KEY, version: 1, zustand: "Entwurf", erstelltAm: "2026-10-26T10:00:00.000Z" };
+    const html = renderToStaticMarkup(createElement(LnwVorbereitung, props({ dokumente: [dok] })));
+    expect(html).toContain("Material FA — material.meter");
+    expect(html).toContain(PFLICHT_TEXT.neuHinweis);
+    expect(html).toMatch(/data-testid="lnwv-uebernehmen-[^"]*"[^>]*>Vorbereitung aktualisieren</);
+    expect(html).toMatch(/wchip red[^<]*>Pflichtangaben offen \(\d+\)</);
+    // et l'envoi reste fermé : le plan dit qu'il manque quelque chose
+    expect(html).not.toContain('data-testid="lnwv-senden-');
+  });
+
   it("un refus de la porte se dit dans la carte ET en toast — jamais muet (source)", () => {
     const VUE = readFileSync(new URL("../components/LnwVorbereitung.jsx", import.meta.url), "utf8");
     expect(VUE.split("\n").length, "zeilenneutral").toBe(528);

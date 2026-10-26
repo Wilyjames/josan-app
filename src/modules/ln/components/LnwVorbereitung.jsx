@@ -45,7 +45,7 @@ import { lnwVorbereiten, lnwEmpfaenger, planzeitenHinweis, datumDeutsch, UNTERSC
 // 01.10.2026 · décision 39 — le nombre tel que le formulaire l'écrit.
 import { zahlSchreiben } from "../../../lib/lnwMaterial.js";
 // Wortlaut 255 : les concernés d'un document ont UNE règle, celle du LN.
-import { dokumentEmpfaenger, EMPFANG_GRUND } from "../../../lib/dokument/teilen.js"; import PflichtOffen from "./PflichtOffen.jsx"; import { PFLICHT_TEXT } from "../pflichtHilfe.js"; // W2 (26.10.2026) — en fin de ligne : ce fichier ne bouge pas d'une ligne
+import { dokumentEmpfaenger, EMPFANG_GRUND } from "../../../lib/dokument/teilen.js"; import PflichtOffen from "./PflichtOffen.jsx"; import { PFLICHT_TEXT, pflichtVereinigt } from "../pflichtHilfe.js"; // W2 (26.10.2026) — en fin de ligne : ce fichier ne bouge pas d'une ligne
 import { neuesDokument, offenePflicht, offeneErgaenzungen, Z_GESENDET } from "../../../lib/dokument/objekt.js";
 // 07.10.2026 · Wortlaut 410 ① à ③ — le dernier état modifié, tranché hors de l'écran.
 import { dokumentLetzterStand, abgelegteVorbereitung, lnwOriginal, STAND_QUELLE, STAND_TEXT, STAND_AKTION } from "../../../lib/lnwStand.js";
@@ -375,7 +375,7 @@ export default function LnwVorbereitung({
               // 07.10.2026 · Wortlaut 410 : la DERNIÈRE version de la chaîne,
               // pas la première trouvée (`abgelegteVorbereitung`).
               const st = staende[v.periode.von] || { schon: null, stand: null, inhalt: null, planBekannt: false };
-              const schon = st.schon; const sperre = schon ? offenePflicht(schon) : pflicht; // W2 : ce qui ferme l'ENVOI est ce que la pièce DÉPOSÉE porte encore (`senden` le rejuge)
+              const schon = st.schon; const sperre = schon ? pflichtVereinigt(offenePflicht(schon), pflicht) : pflicht; // W2 : ce qui ferme l'ENVOI est ce que la pièce DÉPOSÉE porte encore (`senden` le rejuge)
               // 26.10.2026 — WORTLAUT 449 LEVÉ, SUR L'ORDRE DE WILFRID.
               // Ici se tenait une carte « blockiert » qui n'offrait AUCUN geste :
               // sans formulaire original, le Leistungsnachweis préparé par le
