@@ -10,7 +10,7 @@ import { clean, gleicherName } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { berlinTag } from "../../lib/dates.js";
-import { fahrtFehler, freiePlaetze, fahrzeugEinsatzFehler, fuehrerscheinPruefen } from "./logic.js";
+import { fahrtFehler, freiePlaetze, fahrzeugEinsatzFehler, fuehrerscheinPruefen, maFahrtAm } from "./logic.js";
 // La règle du TÜV vit chez le Fuhrpark : on l'importe, on ne la recopie pas.
 import { fahrzeugNutzungssperre } from "../fuhrpark/logic.js";
 // VT10F-G4-001 (10.09.2026) — le droit AVANT le magasin, comme chez Fuhrpark
@@ -290,7 +290,7 @@ const _roh = {
     // n°321 : « est-il déjà assis ? » est une question d'identité. Répondre
     // « non » à l'octet près, c'est l'asseoir deux fois et manger une place.
     const schon = (f.mitfahrer || []).some((m) => (maId && m.maId === maId) || (name && gleicherName(m.name, name)));
-    if (schon) throw new Error("Sitzt schon in diesem Auto.");
+    if (schon) throw new Error("Sitzt schon in diesem Auto."); einsteigenPruefen(alt, f, { maId, name }); // 27.10.2026 · audit FG n°10
     // 17.09.2026 (Gate Sweep ④) — monter dans une voiture d'un mois clos
     // changerait le partage des frais d'un mois déjà payé.
     await monatSperrePruefen(f.datum, "Einsteigen");
@@ -1759,4 +1759,20 @@ function vorschlaegeMitEntschiedenen(bisher, neu) {
   const entschieden = (bisher || []).filter((v) => v && clean(v.status) && v.status !== "Vorschlag");
   const ids = new Set(entschieden.map((v) => v.id));
   return [...entschieden, ...(neu || []).filter((v) => !ids.has(v.id))];
+}
+
+/** n°10 — MONTER DANS UNE FAHRT : ni le conducteur sur sa propre banquette
+ *  (une place mangée), ni un homme qui voyage déjà dans une AUTRE Fahrt ce
+ *  jour-là (deux voitures l'attendent, il n'en prend qu'une). La question
+ *  « où voyage-t-il ce jour-là » a sa réponse unique : `maFahrtAm`. Lève. */
+function einsteigenPruefen(alle, f, { maId = null, name = "" } = {}) {
+  if ((maId && f.fahrerId && maId === f.fahrerId)
+    || (clean(name) && clean(f.fahrerName) && gleicherName(name, f.fahrerName)))
+    throw new Error("Ist Fahrer dieser Fahrt — kann nicht zugleich mitfahren.");
+  const andere = [maId, clean(name)].filter(Boolean)
+    .map((k) => maFahrtAm(alle, k, f.datum))
+    .find((r) => r && r.fahrt && r.fahrt.id !== f.id);
+  if (andere)
+    throw new Error(`Fährt am ${f.datum} schon mit: ${andere.fahrt.baustelle || "—"}`
+      + ` (${andere.rolle === "fahrer" ? "als Fahrer" : "als Mitfahrer"}) — erst dort aussteigen.`);
 }
