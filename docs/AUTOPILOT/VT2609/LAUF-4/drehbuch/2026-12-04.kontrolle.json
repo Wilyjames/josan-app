@@ -12305,7 +12305,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20217 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft",
@@ -13582,7 +13582,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5674 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungSchliessen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Entscheiden und schließen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5652 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungSchliessen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Entscheiden und schließen »"
    }
   },
   {
@@ -13650,7 +13650,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5674 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungVertagen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Aufschieben bis … »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5652 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungVertagen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Aufschieben bis … »"
    }
   },
   {
@@ -21246,7 +21246,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5674 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.anlegen : ansicht « lage », chemin « Lage › Verbunden › le dossier s'ouvre sur le fait »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5652 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.anlegen : ansicht « lage », chemin « Lage › Verbunden › le dossier s'ouvre sur le fait »"
    }
   },
   {
@@ -22155,7 +22155,7 @@
     "anker": [
      "wochenplan.unterkunft-berechtigt"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10872 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftElMarkeRepository.setzen : ansicht « plan », chemin « Wochenplan › Kasten › colonne 🏠 d'un homme › case « Unterkunft nötig » »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10850 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftElMarkeRepository.setzen : ansicht « plan », chemin « Wochenplan › Kasten › colonne 🏠 d'un homme › case « Unterkunft nötig » »"
    }
   },
   {
@@ -22644,7 +22644,7 @@
     "anker": [
      "stammdaten.funktionen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19482 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenBestaetigen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19425 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenBestaetigen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen »"
    }
   },
   {
@@ -23180,7 +23180,7 @@
     "anker": [
      "teamleiter-antrag-urlaub"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeAnfordern : ansicht « antr », chemin « Anträge › Urlaub genehmigen (la demande de libération part toute seule, sans bouton propre) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13534 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeAnfordern : ansicht « antr », chemin « Anträge › Urlaub genehmigen (la demande de libération part toute seule, sans bouton propre) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-antrag-urlaub"
@@ -23684,7 +23684,7 @@
     "anker": [
      "teamleiter-antrag-urlaub"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubVerbuchen : ansicht « antr », chemin « Anträge › Urlaub genehmigen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13534 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubVerbuchen : ansicht « antr », chemin « Anträge › Urlaub genehmigen »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-antrag-urlaub"
@@ -24424,7 +24424,7 @@
     "anker": [
      "kasten.person-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10854 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10832 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
    }
   },
   {
@@ -25978,7 +25978,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5674 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungAufschubZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen (report) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5652 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungAufschubZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen (report) »"
    }
   },
   {
@@ -26047,7 +26047,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5674 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5652 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen »"
    }
   },
   {
@@ -28340,7 +28340,7 @@
     "anker": [
      "stammdaten.funktionen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19482 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenZuruecknehmen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19425 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenZuruecknehmen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen »"
    }
   },
   {

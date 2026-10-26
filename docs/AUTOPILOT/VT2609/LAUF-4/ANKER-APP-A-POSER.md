@@ -92,7 +92,7 @@ même prise désigne tous ses appels à la fois. Les appels sont comptés dans `
 
 Appels :
 
-- `src/legacy/App.jsx:6144`
+- `src/legacy/App.jsx:6122`
 - `src/lib/profil-laden.js:56`
 
 Ce qu’il faut pouvoir lire : l'ELEMENT RACINE de l'ecran « todos », avec le nom de la vue lui-meme (`data-anker="todos"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja
@@ -106,8 +106,8 @@ Ce qu’il faut pouvoir lire : l'ELEMENT RACINE de l'ecran « todos », avec le 
 
 Appels :
 
-- `src/legacy/App.jsx:12217`
-- `src/legacy/App.jsx:5957`
+- `src/legacy/App.jsx:12195`
+- `src/legacy/App.jsx:5935`
 
 Ce qu’il faut pouvoir lire : la piece archivee d'une Baustelle supprimee (son entree dans state:dateien_archiv, avec entfallenGrund), et les trois poses soeurs nommees au motif : la reclamation refermee (LnManagementView), les echeances du plan engendre (UnterkunftVertraege), l'Antrag en corbeille (SonstigeAntraegeBereich)
 
@@ -119,7 +119,7 @@ Ce qu’il faut pouvoir lire : la piece archivee d'une Baustelle supprimee (son 
 
 Appels :
 
-- `src/legacy/App.jsx:12695`
+- `src/legacy/App.jsx:12673`
 - `src/modules/lohn/components/LohnBereich.jsx:1274`
 
 Ce qu’il faut pouvoir lire : la REOUVERTURE du mois : la fermeture est ancree deux fois (`lohn-abschluss-schliessen` l.313, `lohn-abschluss-erzwungen` l.315), le retour ne l'est pas — c'est la meme pose que `master-mois-reouvrir` du lot `kontrolle`, et la meme question de Drehbuch l'accompagne (le lecteur nomme `lohnmonat`, l'ecran qui rend est `monat` ou `lohnauto`)
@@ -132,8 +132,8 @@ Ce qu’il faut pouvoir lire : la REOUVERTURE du mois : la fermeture est ancree 
 
 Appels :
 
-- `src/legacy/App.jsx:5970`
-- `src/legacy/App.jsx:6052`
+- `src/legacy/App.jsx:5948`
+- `src/legacy/App.jsx:6030`
 
 Ce qu’il faut pouvoir lire : l'ELEMENT RACINE de l'ecran « verlauf », avec le nom de la vue lui-meme (`data-anker="verlauf"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja
 
