@@ -81,9 +81,8 @@ function logHolen() {
 // ------------------------------------------------------------
 function archivHolen() {
   if (!ARCHIV_CACHE) {
-    // 26.10.2026 · W2 P16 : la MÊME réduction, lue CIBLÉE — seules les tranches
-    // qui portent une rectification ou sa cible quittent la base (≈ 33 Mo → quelques tranches).
-    ARCHIV_CACHE = richtigstellungsArchivGezielt(logHolen());
+    ARCHIV_CACHE = richtigstellungsArchivGezielt(logHolen());   // 26.10.2026 · W2 P16 : verlaufArchiv() réduit, lu CIBLÉ (lib/verlauf.js)
+    // — seules les tranches qui portent une rectification ou sa cible quittent la base (≈ 33 Mo → quelques tranches).
   }
   return ARCHIV_CACHE;
 }

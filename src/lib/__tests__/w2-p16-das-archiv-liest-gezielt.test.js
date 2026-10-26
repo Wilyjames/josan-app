@@ -118,7 +118,8 @@ describe("① la marque lit l'archive CIBLÉE et rend la même paire", () => {
   it("la marque de l'écran passe par la lecture ciblée (source)", () => {
     const src = readFileSync(fileURLToPath(new URL("../../components/RichtigstellungMarke.jsx", import.meta.url)), "utf8");
     expect(src).toMatch(/ARCHIV_CACHE = richtigstellungsArchivGezielt\(logHolen\(\)\)/);
-    expect(src).not.toMatch(/verlaufArchiv\(\)/);
+    const code = src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
+    expect(code, "plus aucun appel de l'archive entière").not.toMatch(/verlaufArchiv\(\)/);
   });
 });
 

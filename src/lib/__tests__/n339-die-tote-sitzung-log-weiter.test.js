@@ -352,7 +352,9 @@ describe("n°339 — KETTE (sens 2) : les vrais consommateurs sont câblés à l
       // 26.10.2026, PERF WP3 : `getViele` (plusieurs clefs nommées en un
       // aller-retour, les portraits) jette avec son statut sur ses deux
       // chemins (avec et sans colonne `version`), comme `get` : 8 → 10.
-      "chaque jet de window.storage doit porter son statut").toBe(10);
+      // 26.10.2026, W2 P16 : `seiteLesen` (la page de reprise après le plafond
+      // max_rows, et la lecture ciblée `getPraefixMit`) jette avec son statut : 10 → 11.
+      "chaque jet de window.storage doit porter son statut").toBe(11);
   });
 
   it("⑯ `AuthGate.jsx` lit le 401 AVANT d'accuser le câble", () => {
