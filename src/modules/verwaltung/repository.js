@@ -21,7 +21,7 @@
 //  par un flux LOGGÉ (miroir de dokument_medizinisch_oeffnen, Art. 9 DSGVO).
 // ============================================================
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, sSeriell } from "../../lib/storage.js";
-import { torWache } from "../../lib/torwache.js";
+import { torWache } from "../../lib/torwache.js"; import { ablaufBestandLesen, ablaufDrosselSchluessel, ablaufGedrosselt, ablaufDrosselMerken } from "./ablaufBestand.js"; // 26.10.2026 perf WP1 — même ligne : ce fichier est cité par numéro de ligne
 import { queryClient } from "../../data/queryClient.js";
 // 28.09.2026 (F3) : le levier de lecture d'équipe, celui que System-Health pose.
 import { backendFuer } from "../../data/backendFlag.js";
@@ -2617,23 +2617,23 @@ const kv = {
     // cloche déjà posée EST la marque : son identifiant est déterministe
     // (document + échéance + palier), donc il se relit. Conséquence : un
     // palier ne sonne qu'UNE fois — pas une par rendu, pas une par jour.
-    let schonDa = new Set();
-    try {
-      const alt = await notificationsRepository.list({ art: "dispo", drole: "verwaltung" });
-      schonDa = new Set((alt || []).map((m) => String(m.id || "")));
-    } catch (e) { console.warn("[verwaltung] Ablauf-Meldungen lesen", e); }
+    // 26.10.2026 (perf WP1) — LE BESTAND SE LIT UNE FOIS POUR TOUS (ablaufBestand.js).
+    // Mesure staging : 168 `list()` par passe, un par homme, chacun ~1 700 lignes du
+    // compte connecté (le backend tables ignore `who`) ; la cloche du porteur n'y
+    // figurait jamais et repartait à chaque passe. Désormais : UNE lecture d'émetteur
+    // (`meldungenVomTyp`), la même règle de livraison, bureau et porteurs ensemble.
+    // Et une passe déjà jouée pour ce compte, ce jour, ce Datenstand ne se rejoue pas
+    // dans cet onglet (drossel) — hors session, rien ne change.
+    const drossel = ablaufDrosselSchluessel(liste, S.maDokumente, now);
+    if (ablaufGedrosselt(drossel)) return { geprueft: liste.length, gesendet: 0, meldungen: [],
+      anMitarbeiter: 0, maMeldungen: [], zurueckgezogen: 0, gedrosselt: true };
     // S22 — la même lecture, chez le PORTEUR : une liste par homme concerné,
     // lue une seule fois (pas une par document), et jamais écrite.
-    const maSchonDa = new Map();
-    for (const maId of new Set(liste.map((d) => d.mitarbeiterId).filter(Boolean))) {
-      try {
-        const alt = await notificationsRepository.list({ art: "ma", id: maId });
-        maSchonDa.set(maId, new Set((alt || []).map((m) => String(m.id || ""))));
-      } catch (e) {
-        console.warn("[verwaltung] Ablauf-Meldungen des Mitarbeiters lesen", e);
-        maSchonDa.set(maId, new Set());
-      }
-    }
+    const bestand = await ablaufBestandLesen([...new Set(liste.map((d) => d.mitarbeiterId).filter(Boolean))]);
+    const schonDa = bestand.schonDa;
+    const maSchonDa = bestand.maSchonDa;
+    // Une passe qui a trébuché (lecture, envoi, retrait) n'est pas « jouée » :
+    let gestolpert = bestand.fehler;              // elle se rejoue au prochain appel.
     // 09.10.2026 : l'avis dont le document a changé de date (ou a disparu) part
     // de la cloche, chez le bureau et chez le porteur. Sans cela, un Schein
     // prolongé gardait « bis <ancienne date> » à la cloche pour toujours.
@@ -2642,7 +2642,7 @@ const kv = {
     const inPaketen = async (ids, was) => {
       for (let i = 0; i < ids.length; i += 50) {
         try { await notificationsRepository.zurueckziehenAlle(ids.slice(i, i + 50)); }
-        catch (e) { console.warn(`[verwaltung] veraltete Ablauf-Meldungen zurückziehen (${was})`, e); }
+        catch (e) { gestolpert = true; console.warn(`[verwaltung] veraltete Ablauf-Meldungen zurückziehen (${was})`, e); }
       }
     };
     if (veraltet.length) {
@@ -2669,7 +2669,7 @@ const kv = {
               ? `${wer} · ${d.typName || ""} — ${tt("seit")} ${d.ablaufAm || "?"} ${tt("abgelaufen")} — ${tt("nicht mehr planbar")}`
               : `${wer} · ${d.typName || ""} — ${tt("bis")} ${d.ablaufAm || "?"}`,
             ziel: { view: "dokumente" } });
-        } catch (e) { console.warn("[verwaltung] Ablauf-Meldung", e); }
+        } catch (e) { gestolpert = true; console.warn("[verwaltung] Ablauf-Meldung", e); }
       }
       // ---- et le PORTEUR, sur SA cloche (S22) ----
       // BESTANDSSCHUTZ (S22, 22.fix.json ①) : un palier FRANCHI AVANT le
@@ -2700,13 +2700,13 @@ const kv = {
               : [{ v: d.typName || "" }, { v: "—" }, { t: "gültig bis" }, { v: datum },
                 { v: "·" }, { t: "Bitte lade das neue Dokument in deiner Personalakte hoch." }],
             ziel: { tab: "profil" } });
-        } catch (e) { console.warn("[verwaltung] Ablauf-Meldung an den Mitarbeiter", e); }
+        } catch (e) { gestolpert = true; console.warn("[verwaltung] Ablauf-Meldung an den Mitarbeiter", e); }
       }
     }
     // Cette porte ne touche PAS `state:verwaltung` : elle lit, elle sonne.
     // C'est ce qui la rend appelable au chargement d'un écran sans qu'un
     // simple regard devienne une écriture.
-    return { geprueft: liste.length, gesendet: gesendet.length, meldungen: gesendet,
+    if (!gestolpert) ablaufDrosselMerken(drossel); return { geprueft: liste.length, gesendet: gesendet.length, meldungen: gesendet,
       anMitarbeiter: anMitarbeiter.length, maMeldungen: anMitarbeiter, zurueckgezogen: veraltet.length };
   },
 

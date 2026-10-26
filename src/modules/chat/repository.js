@@ -785,8 +785,10 @@ const tables = {
     const kid = await konvUuid(konvId);
     if (!kid) return kv.alsGelesen(konvId, michId);
     const supabase = await sb();
-    const { data: auth } = await supabase.auth.getUser();
-    const uid = auth && auth.user && auth.user.id;
+    // 26.10.2026 (perf WP1) : la session LOCALE suffit — l'id n'est qu'un filtre,
+    // la RLS juge ; `getUser()` coûtait un /auth/v1/user par appel.
+    const { data: auth } = await supabase.auth.getSession();
+    const uid = auth && auth.session && auth.session.user && auth.session.user.id;
     if (!uid) return;
     // « La quittance de lecture valide seule hors-ligne / en 401 » (02.09.2026,
     // agents) : la réponse { error } n'était jamais lue — hors ligne ou session
@@ -805,8 +807,8 @@ const tables = {
     if (!kid) return kv.bilanz(konvId, michId);
     // Approximation : messages postérieurs à letzte_lesung_am du lecteur.
     const supabase = await sb();
-    const { data: auth } = await supabase.auth.getUser();
-    const uid = auth && auth.user && auth.user.id;
+    const { data: auth } = await supabase.auth.getSession();   // 26.10.2026 : locale, voir alsGelesen
+    const uid = auth && auth.session && auth.session.user && auth.session.user.id;
     // BUGS-947 S099-8 — SANS SESSION, IL N'Y A PAS DE LECTEUR A COMPTER. Les
     // deux requetes filtraient sur `profil_id = undefined` et `autor_id !=
     // undefined` : le serveur les refuse, et `bilanz` jetait au lieu de rendre

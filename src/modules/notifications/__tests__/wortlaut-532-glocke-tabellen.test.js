@@ -36,7 +36,8 @@ function anfrage(tabelle) {
 }
 vi.mock("../../../supabase.js", () => ({
   supabase: {
-    auth: { getUser: async () => ({ data: { user: faux.uid ? { id: faux.uid } : null } }) },
+    // 26.10.2026 (perf WP1) : `eigeneId` lit la session LOCALE (getSession), plus `getUser()` (réseau).
+    auth: { getSession: async () => ({ data: { session: faux.uid ? { user: { id: faux.uid } } : null } }) },
     from: (t) => anfrage(t),
     rpc: async (nom, args) => {
       faux.aufrufe.push({ art: "rpc", nom, args, kvVorher: JSON.parse(globalThis.localStorage.getItem("state:notifv2") || "[]").length });
