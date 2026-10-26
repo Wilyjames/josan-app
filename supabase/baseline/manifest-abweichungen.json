@@ -239,6 +239,19 @@
       "funktion:kvs_sentinelle_paritaet()",
       "koerper:kvs_sentinelle(p_alt text, p_neu text, p_version bigint, p_key text)",
       "koerper:kvs_sentinelle_paritaet()"
+    ],
+    "20261026231000": [
+      "funktion:sd_id(f jsonb)",
+      "koerper:sd_austritt_ablegen(p_ref text, f jsonb)",
+      "koerper:sd_fiche_ablegen(f jsonb, p_quelle text)",
+      "koerper:sd_id(f jsonb)",
+      "koerper:stammdaten_fiche_schreiben(p_liste jsonb)",
+      "koerper:uebernahme_stammdaten()"
+    ],
+    "20261026210500": [
+      "index:notifications_empfaenger_updated_idx",
+      "spalte:notifications.updated_at",
+      "trigger:notifications.trg_90_updated_at"
     ]
   }
 }

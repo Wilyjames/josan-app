@@ -11,6 +11,8 @@
 //  il reste deux écarts de RÈGLE, épinglés ici et au banc
 //  `s04-stammdaten-paritaet` :
 //
+//   (①② ALIGNÉS le 26.10 par 20261026231000, décision S04 : le SQL rogne le nom
+//   et prend l'id nombre. Le texte ci-dessous dit l'écart tel qu'il était.)
 //   ① UN NOM FAIT D'ESPACES. Le client l'écarte (`trim` : `fichenAbgleichen`,
 //     `maZeileBauen`, `austrittZeileBauen` par `clean`) ; le SQL l'accepte
 //     (`coalesce(sd_text(f,'name'),'') = ''` ne rogne pas). Effet : seule la
@@ -29,14 +31,17 @@
 // ============================================================
 import { ficheAusZeile, ficheGleich } from "./repositories/stammdatenTabellen.js";
 
-/** ① — la règle du nom, côté client et côté SQL. */
+/** ① — la règle du nom, côté client et côté SQL. Alignées par
+ *  20261026231000 (décision S04 du 26.10) : `btrim` des deux côtés. */
 export function nameZeilenfaehig(name, regel = "client") {
   if (typeof name !== "string") return false;
-  return regel === "sql" ? name !== "" : name.trim() !== "";
+  return name.trim() !== "";
 }
-/** ② — la règle de l'id, côté client et côté SQL. */
+/** ② — la règle de l'id. Le SQL (`sd_id`, 20261026231000) prend la chaîne ou
+ *  le nombre écrit en texte ; le client prend tout id non nul. Ils diffèrent
+ *  encore pour un id objet ou booléen — que le bloc ne porte pas. */
 export function idZeilenfaehig(id, regel = "client") {
-  if (regel === "sql") return typeof id === "string" && id !== "";
+  if (regel === "sql") return (typeof id === "string" || typeof id === "number") && String(id) !== "";
   return id != null && String(id) !== "";
 }
 
