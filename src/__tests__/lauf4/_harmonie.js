@@ -71,7 +71,9 @@ export async function feuilleVon(ref, chemin = "src/styles.js") {
   // la révision pour que deux versions ne se partagent pas le cache d'ESM.
   const dossier = mkdtempSync(join(tmpdir(), "harmonie-"));
   const f = join(dossier, `styles-${String(ref).replace(/[^\w.-]/g, "_")}.mjs`);
-  writeFileSync(f, brut);
+  // 26.10.2026 · P18 : depuis que la palette vit dans src/styles/tokens.js, la feuille
+  // l'importe en relatif ; copiée dans un dossier temporaire, elle doit viser le fichier du dépôt.
+  writeFileSync(f, brut.replace('from "./styles/tokens.js"', `from "${pathToFileURL(join(RACINE, "src/styles/tokens.js")).href}"`));
   const mod = await import(pathToFileURL(f).href);
   const out = String(mod.css || "");
   CACHE.set(cle, out);

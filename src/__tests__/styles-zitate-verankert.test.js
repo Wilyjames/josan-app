@@ -38,12 +38,14 @@ export const TRACES = Object.freeze([
     "citant": "src/modules/einsatzsteuerung/__tests__/harmonie-m3-jeton-au-lieu-du-hex.test.jsx",
     "ligneCitante": 9,
     "citee": 23,
+    "datei": "src/styles/tokens.js",
     "jeton": "green:\"#376E44\", greenSoft:\"#EAF2EB\", red:\"#A2332F\", redSoft"
   },
   {
     "citant": "src/modules/einsatzsteuerung/__tests__/harmonie-m3-jeton-au-lieu-du-hex.test.jsx",
     "ligneCitante": 11,
     "citee": 24,
+    "datei": "src/styles/tokens.js",
     "jeton": "amber:\"#8A5119\", /* 04.09.2026 (04 h 30), K-1902 : #B06A22 l"
   },
   {
@@ -152,6 +154,7 @@ export const TRACES = Object.freeze([
     "citant": "src/styles.js",
     "ligneCitante": 11735,
     "citee": 15,
+    "datei": "src/styles/tokens.js",
     "jeton": "nachtFlaeche:\"#161C26\", nachtLinie:\"#28323F\", nachtTief:\"#12"
   },
   {
@@ -188,6 +191,7 @@ export const TRACES = Object.freeze([
     "citant": "src/__tests__/lauf4/harmonie-app-wchip-jeton.test.js",
     "ligneCitante": 87,
     "citee": 23,
+    "datei": "src/styles/tokens.js",
     "jeton": "green:\"#376E44\", greenSoft:\"#EAF2EB\", red:\"#A2332F\", redSoft"
   },
   {
@@ -260,8 +264,8 @@ export const TRACES = Object.freeze([
 
 const CE_BANC = "styles-zitate-verankert.test.js";
 
-function lireStyles() {
-  return readFileSync("src/styles.js", "utf8").split("\n");
+function lireStyles(datei = "src/styles.js") {
+  return readFileSync(datei, "utf8").split("\n");
 }
 
 function* fichiers(dossier) {
@@ -284,7 +288,9 @@ describe("garde styles.js : citations ancrées", () => {
 
   it("② chaque ligne citée porte encore son jeton gelé", () => {
     const lignes = lireStyles();
-    const rouges = TRACES.filter((t) => !zitatTient(lignes, t.citee, t.jeton)).map(
+    // 26.10.2026 · P18 : la palette (lignes 15, 23, 24) est dans src/styles/tokens.js, aux MÊMES numéros.
+    const tokens = lireStyles("src/styles/tokens.js");
+    const rouges = TRACES.filter((t) => !zitatTient(t.datei ? tokens : lignes, t.citee, t.jeton)).map(
       (t) => `styles.js:${t.citee} ne porte plus « ${t.jeton} » (cité par ${t.citant}) — insertion au-dessus, ou ligne remplacée : recale le lecteur puis regèle l'entrée.`
     );
     expect(rouges).toEqual([]);

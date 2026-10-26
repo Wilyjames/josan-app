@@ -17,7 +17,7 @@ import { IST_STAGING, UMGEBUNG } from "./supabase.js";
 // déclenche donc pas d'injection de feuille de style avant l'heure. Rester
 // en style INLINE, et ne pas en faire une classe du gabarit : ce badge doit
 // s'afficher juste avant même que la feuille principale soit posée.
-import { C } from "./styles.js";
+import { C } from "./styles/tokens.js";
 const AMBER_RGB = [1, 3, 5].map((i) => parseInt(C.amber.slice(i, i + 2), 16));
 
 // ------------------------------------------------------------

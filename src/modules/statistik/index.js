@@ -6,7 +6,7 @@
 //  Rentabilität je Baustelle / Kostenmodell / Defizit-Analyse), hooks,
 //  repository, logic, seed démo.
 // ============================================================
-export { default as StatistikBereich } from "./components/StatistikBereich.jsx";
+// 26.10.2026 · P20 : StatistikBereich non re-exporté — écran chargé À LA DEMANDE (App.jsx, faul(import())).
 export { useStatistik } from "./hooks.js";
 export { statistikRepository, statistikBackend, seedeDemoStatistik, STATISTIK_KEY } from "./repository.js";
 export {
