@@ -11,7 +11,7 @@
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import { readFileSync } from "node:fs"; import process from "node:process";
 import { bootVorab } from "../ladeplan.js";
 import { gemerkt } from "../planSelektoren.js";
 import { materialIndex, baustellenIndex, sucheAlles } from "../globalSuche.js";
