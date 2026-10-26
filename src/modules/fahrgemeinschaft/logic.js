@@ -1327,14 +1327,14 @@ export function fahrtenOhneSchicht({ fahrten = [], eintraege = [] } = {}) {
 
 export function fgStornoWirkung(fg, { eintraege = [] } = {}) {
   const leer = { wirkung: "unberuehrt", weg: [], bleiben: [] };
-  if (!fg || !["Bestätigt", "Änderung erforderlich"].includes(fg.status)) return leer;
+  if (!fg || !["Bestätigt", "Änderung erforderlich", "Problem"].includes(fg.status)) return leer; // 27.10.2026 · audit FG n°9
   const daNamen = nochGeplantNamen(fg, eintraege);
   const leute = trajektPersonen(fg);
   if (!leute.length) return leer;
   const bleiben = leute.filter((p) => daNamen.has(norm(p.name)));
   const weg = leute.filter((p) => !daNamen.has(norm(p.name)));
   if (!weg.length) return { ...leer, bleiben };
-  return { wirkung: bleiben.length ? "pruefen" : "aufloesen", weg, bleiben };
+  return { wirkung: bleiben.length ? (fg.status === "Problem" ? "unberuehrt" : "pruefen") : "aufloesen", weg, bleiben }; // n°9 : déjà « Problem » = déjà à reprendre
 }
 
 /** Les FG de CE jour et de CE chantier, avec l'effet de l'annulation sur
@@ -1504,7 +1504,7 @@ export function fgStatistik(fahrgemeinschaften = [], vorschlaege = []) {
       const g = clean(fg.ablehnGrund) || "ohne Grund";
       st.ablehnGruende[g] = (st.ablehnGruende[g] || 0) + 1;
     }
-    if (fg.status === "Beendet") st.beendet++;
+    if (fg.status === "Beendet") { st.beendet++; if (fg.durchgefuehrt) beendetErsparnisZaehlen(st, fg, R2_); } // 27.10.2026 · audit FG n°7
     if (fg.status === "Problem") st.problem++;
   }
   st.auslastung = sitze > 0 ? Math.round(besetzt / sitze * 100) / 100 : null;
@@ -1544,4 +1544,20 @@ function fgPersonenFehler(fg) {
   if (mf.some((m, i) => mf.some((n, j) => j < i && gleichePerson(m, n))))
     return "Mitfahrer doppelt eingetragen";
   return null;
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 · audit FG n°7 — « BEENDET » N'EFFACE PAS CE QUI A ROULÉ.
+//  Konzept §11 : « Beendet = Schicht/période terminée ». Un équipage
+//  durchgeführt puis clos a RÉELLEMENT évité ses kilomètres (§15) : il
+//  compte à l'estimé et au réel, comme un « Bestätigt » durchgeführt. Un
+//  « Beendet » sans trajet (dissous par un Storno) ne compte toujours rien.
+// ------------------------------------------------------------
+function beendetErsparnisZaehlen(st, fg, R2_) {
+  if (!fg || fg.kmErsparnis == null) return;
+  for (const topf of [st.geschaetzt, st.bestaetigtReal]) {
+    topf.km = R2_(topf.km + fg.kmErsparnis);
+    topf.liter = R2_(topf.liter + (fg.liter || 0));
+    topf.betrag = R2_(topf.betrag + (fg.betrag || 0));
+  }
 }
