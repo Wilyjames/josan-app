@@ -185,7 +185,19 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   //  (planStille.js) ; c'est ce geste-ci, explicite et vérifié par un humain,
   //  qui annonce à chaque homme planifié qu'il a une Schicht à confirmer.
   //  La porte est injectable pour que le banc la regarde sans réseau.
-  melde = (n) => notificationsRepository.sende(n) }) {
+  melde = null,
+  //  26.10.2026 (ordre « ça doit être optimisé ») — LES CLOCHES PARTENT EN UN
+  //  LOT. `sende` relit et réécrit toute la liste `state:notifv2` à chaque
+  //  avis : quarante hommes, quarante allers-retours en série. `sendeAlle`
+  //  pose le lot en une seule photo. `melde` reste injectable (un avis à la
+  //  fois) pour les bancs qui regardent la porte une par une.
+  meldeAlle = (liste) => notificationsRepository.sendeAlle(liste) }) {
+  //  26.10.2026 — UN SECOND CLIC PENDANT L'ENVOI NE RENVOIE RIEN : la semaine
+  //  est tenue jusqu'à ce que le premier envoi ait fini (réussi ou non).
+  const sperre = String((week && week.tag) || "");
+  if (LAUFEND.has(sperre)) return false;
+  LAUFEND.add(sperre);
+  try {
   const einsaetze = eins || planSendenEinsaetze(week);
   const names = nurNeue
     ? planSendenLage({ week, waState, stammdaten, eins: einsaetze }).zuSenden
@@ -203,13 +215,27 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   if (!add.length) { toast(`${tt("Niemand angesprochen")} · 📵 ${ohneStamm.join(", ")} — ${tt("Keine Kontaktdaten hinterlegt")}`, "err"); return false; }
   setMsgs((p) => [...(p || []), ...add]);
   setWaState((p) => { const ws = { ...(p || {}) }; add.forEach((a) => { ws[wKey(week.tag, a.name)] = now; }); return ws; });
+  //  Le toast dit l'envoi dès que les Mitteilungen sont posées : les cloches
+  //  suivent, et leur attente réseau ne retient plus l'écran.
+  toast(`Plan an ${add.length} Mitarbeiter gesendet (In-App-Mitteilung)`
+    + (ohneStamm.length ? ` · 📵 ${ohneStamm.join(", ")} — ${tt("Keine Kontaktdaten hinterlegt")}` : ""));
   //  UN avis par homme planifie, jamais un par case : `zuweisungAvise` plie
   //  les cinq jours d'un meme homme en une seule cloche. Un echec de la porte
   //  ne defait pas l'envoi — la Mitteilung, elle, est deja posee.
-  for (const avis of zuweisungAvise(einsaetze, { wi })) {
-    try { await melde(avis); } catch (e) { console.warn("[plan] zuweisung", e); }
+  //  26.10.2026 : la cloche ne sonne QUE chez ceux qui viennent de recevoir
+  //  la Mitteilung (`add`). Avant, en « nurNeue », elle sonnait chez chaque
+  //  homme planifié — celui qui avait déjà son plan était redérangé.
+  const empfangen = new Set(add.map((a) => a.maId));
+  const avise = zuweisungAvise(einsaetze.filter((e) => e && empfangen.has(e.maId)), { wi });
+  if (melde) {
+    for (const avis of avise) {
+      try { await melde(avis); } catch (e) { console.warn("[plan] zuweisung", e); }
+    }
+  } else if (avise.length) {
+    try { await meldeAlle(avise); } catch (e) { console.warn("[plan] zuweisung", e); }
   }
-  toast(`Plan an ${add.length} Mitarbeiter gesendet (In-App-Mitteilung)`
-    + (ohneStamm.length ? ` · 📵 ${ohneStamm.join(", ")} — ${tt("Keine Kontaktdaten hinterlegt")}` : ""));
   return true;
+  } finally { LAUFEND.delete(sperre); }
 }
+/** Les semaines dont un envoi est en cours (garde du double clic). */
+const LAUFEND = new Set();

@@ -116,13 +116,13 @@ describe("HOTFIX ② — le bouton sonne une fois par Mitarbeiter planifié", ()
     //  l'APPEL, et l'attente de la porte — mutation refaite après correction :
     //  la même suppression rend maintenant 1 rouge.
     expect(SENDEN, "l'envoi APPELLE les avis d'affectation, il ne les importe pas seulement")
-      .toMatch(/for \(const avis of zuweisungAvise\(einsaetze/);
-    expect(SENDEN, "et chaque avis passe VRAIMENT par la porte, attendu")
-      .toMatch(/await melde\(avis\)/);
+      .toMatch(/const avise = zuweisungAvise\(einsaetze\.filter\(/);   // 26.10 : seulement ceux qui viennent de recevoir
+    expect(SENDEN, "et le lot passe VRAIMENT par la porte, attendu (26.10 : en un seul lot)")
+      .toMatch(/await meldeAlle\(avise\)/);
     expect(SENDEN, "la porte par défaut est celle de la maison")
-      .toContain("notificationsRepository.sende(n)");
+      .toContain("notificationsRepository.sendeAlle(liste)");
     expect(SENDEN, "et elle est injectable, pour que le banc la regarde sans réseau")
-      .toMatch(/melde = \(n\) =>/);
+      .toMatch(/meldeAlle = \(liste\) =>/);
     expect(KNOPF, "le bouton appelle le fabricant unique").toContain("planAnAlleSenden({");
   });
 });
