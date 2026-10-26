@@ -58,7 +58,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 //  Modele : `kanalRepository.senden` / `SakraKanal.jsx` (L09), et
 //  `StellungnahmeBereich.jsx` l.43 dans ce lot.
 // ============================================================
-const neuerZahlungsRuf = () => "r-uk-zahlung-" + Math.random().toString(36).slice(2, 12);
+const neuerZahlungsRuf = () => "r-uk-zahlung-" + Math.random().toString(36).slice(2, 12); const neuerBelegRuf = () => "r-uk-beleg-" + Math.random().toString(36).slice(2, 12);   // 26.10 : la même garde pour « Einquartieren »
 
 import { belegungAm, auslastungAm, kostenJeKopf, koepfeAm, zahlungsStand,
   unterkunftStatus, UNTERKUNFT_STATUS, UNTERKUNFT_TYPEN, kapazitaetsBilanz,
@@ -241,7 +241,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
   //  La clef du geste en cours : frappee a la demande par la fabrique du
   //  module, retenue hors du rendu, EFFACEE AU SUCCES SEULEMENT. Vide =
   //  aucun geste en vol.
-  const zahlungRufRef = useRef("");
+  const zahlungRufRef = useRef(""); const belegRufRef = useRef("");   // 26.10 : un double clic sur « Einquartieren » ne pose plus deux séjours
 
   const anlegen = async () => {
     try {
@@ -262,14 +262,14 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
       // champ que l'écran annonce LIBRE, tombait dans la branche « sans
       // compte » — jamais prévenu de son logement, et une cloche
       // `uk-belegt-namenlos` irrétractable posée à sa place.
-      const ma = mitarbeiter.find((m) => gleicherName(m.name, beleg.wer));
+      const ma = mitarbeiter.find((m) => gleicherName(m.name, beleg.wer)); if (!belegRufRef.current) belegRufRef.current = neuerBelegRuf();
       const { auswirkungen } = await unterkunftZuordnen({
         unterkunftId: beleg.unterkunftId, akteur, drole,
         // C1 : le lit voyage avec le séjour. `unterkunftZuordnen` (befehle.metier)
         // transmet la Belegung telle quelle — rien à changer côté lib.
         belegung: { maId: (ma && ma.id) || null, name: beleg.wer, von: beleg.von,
-          bis: beleg.bis || "", bett: beleg.bett || "" } });
-      setBeleg(null);
+          bis: beleg.bis || "", bett: beleg.bett || "", clientRequestId: belegRufRef.current } });
+      setBeleg(null); belegRufRef.current = "";
       const k = auswirkungen.find((a) => a.was === "kosten");
       // ============================================================
       //  05.09.2026 · S98 — LE MÊME TOAST POUR DEUX GESTES OPPOSÉS.
@@ -617,7 +617,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                   onClick={() => setAendern(aendern && aendern.id === u.id ? null : { id: u.id, ...felderVon(u) })}>
                   ✏️ {tt("Ändern")}</button>
                 <button className="btn-ghost sm" data-anker="unterkunft.haeuser.karte.einquartieren"
-                  onClick={() => setBeleg({ unterkunftId: u.id, wer: "", von: heute(), bis: "", bett: "" })}>
+                  onClick={() => { belegRufRef.current = ""; setBeleg({ unterkunftId: u.id, wer: "", von: heute(), bis: "", bett: "" }); }}>
                   + {tt("einquartieren")}</button>
                 {/* 05.09.2026 · S54 — LA BOÎTE PROPOSE LE RESTE, PLUS JAMAIS
                     LE LOYER ENTIER. Elle offrait `u.kostenMonat` : un mois
@@ -719,11 +719,11 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                 <div className="fgrid no-print" style={{ marginTop: 8 }}>
                   <label className="f2">{tt("Name (frei oder aus der Liste)")}
                     <input className="inp" list="uk-manames" value={beleg.wer}
-                      onChange={(e) => setBeleg({ ...beleg, wer: e.target.value })} /></label>
+                      onChange={(e) => { belegRufRef.current = ""; setBeleg({ ...beleg, wer: e.target.value }); }} /></label>
                   <label>{tt("von")}
-                    <DatumFeld className="inp" value={beleg.von} onChange={(e) => setBeleg({ ...beleg, von: e.target.value })} /></label>
+                    <DatumFeld className="inp" value={beleg.von} onChange={(e) => { belegRufRef.current = ""; setBeleg({ ...beleg, von: e.target.value }); }} /></label>
                   <label>{tt("bis")}
-                    <DatumFeld className="inp" value={beleg.bis} onChange={(e) => setBeleg({ ...beleg, bis: e.target.value })} /></label>
+                    <DatumFeld className="inp" value={beleg.bis} onChange={(e) => { belegRufRef.current = ""; setBeleg({ ...beleg, bis: e.target.value }); }} /></label>
                   {/* 04.09.2026, ronde ABC — DÉCISION C1 : LE LIT SE NOMME.
                       « Six places » ne dit pas qui dort où. Le champ reste
                       FACULTATIF : un séjour sans lit nommé s'écrit comme
@@ -732,7 +732,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                       et la cloche part au profil Unterkunft. */}
                   <label>{tt("Bett (optional)")}
                     <JosanWahl className="inp" data-testid={"uk-bett-" + u.id} value={beleg.bett || ""}
-                      onChange={(e) => setBeleg({ ...beleg, bett: e.target.value })}>
+                      onChange={(e) => { belegRufRef.current = ""; setBeleg({ ...beleg, bett: e.target.value }); }}>
                       <option value="">{tt("— kein bestimmtes Bett —")}</option>
                       {/* n°480 : les lits que la maison CONNAÎT — son catalogue
                           et les noms que ses séjours portent déjà (« M06 »),

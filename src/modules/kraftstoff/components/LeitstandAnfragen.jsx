@@ -6,7 +6,7 @@
 //  ÉDITABLE, pièce jointe — actions Annehmen (notiz Pflicht) /
 //  Ablehnen (grund Pflicht).
 // ============================================================
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { tt } from "../../../i18n.js";
 import { euro, clean, tsLabel } from "../../../lib/format.js";
 import { monthKey, berlinTag } from "../../../lib/dates.js";
@@ -78,7 +78,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
   const [betrag, setBetrag] = useState(a.betragVorschlag != null ? String(a.betragVorschlag) : "");
   const [notiz, setNotiz] = useState("");
   const [grund, setGrund] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(false); const laeuftRef = useRef(false);   // 26.10 : verrou d'ENTRÉE, pris avant la boîte de confirmation (motif de LeitstandRueckzahlungen)
   // Le motif de la révision — Pflicht, comme celui du Monatsabschluss rouvert.
   const [revGrund, setRevGrund] = useState("");
   const [revBetrag, setRevBetrag] = useState(a.betragFreigegeben != null ? String(a.betragFreigegeben) : "");
@@ -116,7 +116,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
         .filter(Boolean).join(" · ")
       : tt("Schicht"));
 
-  const tuAnnehmen = async () => {
+  const tuAnnehmen = async () => { if (laeuftRef.current) return; laeuftRef.current = true; try {
     if (!dateiGeprueft) return toast && toast(tt("Bitte zuerst den hochgeladenen Beleg öffnen"), "warn");
     const b = parseFloat(String(betrag).replace(",", "."));
     if (!(b >= 0)) { toast && toast(tt("Freigegebenen Betrag angeben"), "warn"); return; }
@@ -161,10 +161,10 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
         + (r.aufrechnung > 0 ? ` · ${tt("Aufrechnung")} ${euro(r.aufrechnung)} → ${tt("gesendet")} ${euro(r.auszahlung)}` : ""));
       setModus(null);
     } catch (e) { toast && toast(e.message, "err"); }
-    setBusy(false);
+    setBusy(false); } finally { laeuftRef.current = false; }
   };
 
-  const tuAblehnen = async () => {
+  const tuAblehnen = async () => { if (laeuftRef.current) return; laeuftRef.current = true; try {
     if (!dateiGeprueft) return toast && toast(tt("Bitte zuerst den hochgeladenen Beleg öffnen"), "warn");
     if (!clean(grund)) { toast && toast(tt("Ablehnungsgrund ist Pflicht"), "warn"); return; }
     // §F — le motif est DÉJÀ saisi à l'écran (Pflicht, ligne au-dessus) : la
@@ -188,7 +188,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
       toast && toast("✕ " + tt("Anfrage abgelehnt — der Mitarbeiter wurde benachrichtigt"));
       setModus(null);
     } catch (e) { toast && toast(e.message, "err"); }
-    setBusy(false);
+    setBusy(false); } finally { laeuftRef.current = false; }
   };
 
   // 04.09.2026 — rouvrir un refus : la demande retourne dans la file, avec

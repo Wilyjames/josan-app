@@ -937,7 +937,7 @@ export const UNTERKUNFT_ENTSCHEIDUNG_REGELN_KEY = "state:unterkunft_entscheidung
 async function melde(n) {
   try { await notificationsRepository.sende(n); }
   catch (e) { console.warn("[unterkunft] notification", e); }
-}
+} async function meldeAlle(liste) { try { await notificationsRepository.sendeAlle(liste); } catch (e) { console.warn("[unterkunft] notification", e); } }   // 26.10 : le lot, une seule écriture — même contrat best-effort
 
 /** ============================================================
  *  21.08 · DÉFAUT n°315 — L'ALERTE RESTAIT APRÈS LE PROBLÈME.
@@ -2112,14 +2112,14 @@ const _entscheidungen = {
         angebot: e.angebotName, quelle: e.quelle, von: e.von, bis: e.bis || "offen",
         kosten: e.kostenEuro == null ? "unbekannt" : euro(e.kostenEuro) } });
     invalidiere();
-    for (const drole of UNTERKUNFT_ENTSCHEIDUNG_EMPFAENGER)
-      await melde({ an: "dispo:" + drole, typ: "unterkunft_entscheidung",
-        prioritaet: "info", id: "uk-entscheidung:" + e.id,
+    await meldeAlle(UNTERKUNFT_ENTSCHEIDUNG_EMPFAENGER.map((drole) => ({   // 26.10 : UN lot, et un id PAR profil — avec un id commun, chaque avis écrasait le précédent : seul l'Einsatzleiter recevait
+      an: "dispo:" + drole, typ: "unterkunft_entscheidung",
+        prioritaet: "info", id: "uk-entscheidung:" + e.id + ":" + drole,
         titel: `Unterkunft-Entscheidung: ${e.baustelle}`,
         text: `${e.mitarbeiterName || e.mitarbeiterId || "?"} — ${e.wahl}`
           + (e.kostenEuro == null ? "" : `, ${euro(e.kostenEuro)}`)
           + `, ab ${e.von}. Entschieden von ${e.entschiedenVon}.`,
-        ziel: { view: "unterkunft" } });
+        ziel: { view: "unterkunft" } })));
     return e;
   },
 
@@ -2147,12 +2147,12 @@ const _entscheidungen = {
       akteur, ref: id, vorher: e.wahl, nachher: "zurueckgenommen", grund: clean(grund),
       details: { baustelle: e.baustelle, person: e.mitarbeiterName, von: e.von } });
     invalidiere();
-    for (const drole of UNTERKUNFT_ENTSCHEIDUNG_EMPFAENGER)
-      await melde({ an: "dispo:" + drole, typ: "unterkunft_entscheidung",
-        prioritaet: "wichtig", id: "uk-entscheidung-zurueck:" + id,
+    await meldeAlle(UNTERKUNFT_ENTSCHEIDUNG_EMPFAENGER.map((drole) => ({   // 26.10 : un lot, un id par profil (même défaut qu'au festhalten)
+      an: "dispo:" + drole, typ: "unterkunft_entscheidung",
+        prioritaet: "wichtig", id: "uk-entscheidung-zurueck:" + id + ":" + drole,
         titel: `Unterkunft-Entscheidung zurückgenommen: ${e.baustelle}`,
         text: `${e.mitarbeiterName || e.mitarbeiterId || "?"} — ${clean(grund)}`,
-        ziel: { view: "unterkunft" } });
+        ziel: { view: "unterkunft" } })));
     return neu;
   },
 };

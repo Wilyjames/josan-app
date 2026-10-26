@@ -208,7 +208,7 @@ const schuldVon = (bewegungen, maId) => {
 async function melde(n) {
   try { await notificationsRepository.sende(n); }
   catch (e) { console.warn("[kraftstoff] notification", e); }
-}
+} async function meldeAlle(liste) { try { await notificationsRepository.sendeAlle(liste); } catch (e) { console.warn("[kraftstoff] notification", e); } }   // 26.10 : le lot, une seule écriture — même contrat best-effort
 
 // ------------------------------------------------------------
 //  04.09.2026 — L'OUTILLAGE COMMUN DES TROIS PORTES DE RETOUR.
@@ -384,11 +384,11 @@ async function monatsTor(monat, ausweg) {
 // ============================================================
 export const KRAFTSTOFF_FREIGABE_UEBERWACHUNG = ["chefin", "teamleiter", "statistiker"];
 
-async function meldeUeberwachung(a, betrag) {
+async function meldeUeberwachung(a, betrag, vorab = []) {   // 26.10 : UN lot — `vorab` (l'avis au Mitarbeiter) puis les trois surveillants, une écriture au lieu de quatre
   const text = `${a.name || a.maId} — Vorschlag ${a.betragVorschlag != null ? euro(a.betragVorschlag) : "—"} → freigegeben ${euro(betrag)}.`;
-  for (const drole of KRAFTSTOFF_FREIGABE_UEBERWACHUNG)
-    await melde({ an: "dispo:" + drole, typ: "kraftstoff_freigabe", prioritaet: "info",
-      titel: `Kraftstoff-Freigabe: ${euro(betrag)}`, text, ziel: { view: "fuel" } });
+  await meldeAlle([...vorab, ...KRAFTSTOFF_FREIGABE_UEBERWACHUNG.map((drole) =>
+    ({ an: "dispo:" + drole, typ: "kraftstoff_freigabe", prioritaet: "info",
+      titel: `Kraftstoff-Freigabe: ${euro(betrag)}`, text, ziel: { view: "fuel" } }))]);
 }
 
 // ============================================================
@@ -1289,7 +1289,7 @@ const kv = {
     // ============================================================
     const abw = a.betragVorschlag != null ? rund2(betrag - a.betragVorschlag) : 0;
     const weicht = a.betragVorschlag != null && Math.abs(abw) >= 0.005;
-    await melde({ an: "ma:" + a.maId, typ: "kraftstoff_anfrage_angenommen", prioritaet: "wichtig",
+    const anMa = ({ an: "ma:" + a.maId, typ: "kraftstoff_anfrage_angenommen", prioritaet: "wichtig",
       titel: `Kraftstoff freigegeben: ${euro(betrag)}`,
       text: `Gesendet: ${euro(auszahlung)}.`
         + (weicht ? ` Abweichung zum Vorschlag (${euro(a.betragVorschlag)}): `
@@ -1297,7 +1297,7 @@ const kv = {
         + (aufrechnung > 0 ? ` Aufrechnung offener Differenzen: ${euro(aufrechnung)}.` : "")
         + " Bitte Tankbeleg einreichen.",
       ziel: { tab: "antr" } });
-    await meldeUeberwachung(a, betrag);
+    await meldeUeberwachung(a, betrag, [anMa]);
     // JOSAN-P1-021 — l'ACCEPTATION non plus n'entrait pas au Verlauf. C'est
     // pourtant elle qui libère l'argent : montant accordé, versement,
     // compensation d'un solde négatif. Le §1 la nomme parmi « les validations,
