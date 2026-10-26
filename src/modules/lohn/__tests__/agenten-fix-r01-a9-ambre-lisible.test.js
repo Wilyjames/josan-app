@@ -79,7 +79,7 @@ describe("R01 · A9 ① — l'encre accusee par la sonde est bien C.amber, et le
 
   it("LA DETTE EST PAYEE (04.09.2026, session, K-1902) : le siege dans styles.js porte l'encre relevee, 4,5:1 tenu a la source", () => {
     const styles = lire("styles.js");
-    expect(styles).toMatch(/amber:"#8A5119"/);
+    expect(lire("styles/tokens.js")).toMatch(/amber:"#8A5119"/); // 26.10.2026 · P18 : la palette vit dans styles/tokens.js
     expect(styles).toMatch(/\.wchip\.amber\{background:\$\{C\.amberSoft\};color:\$\{C\.amber\}\}/);
     expect(kontrast(C.amber, C.amberSoft)).toBeGreaterThanOrEqual(4.5);
   });
