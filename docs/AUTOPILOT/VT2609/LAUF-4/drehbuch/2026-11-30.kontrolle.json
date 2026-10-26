@@ -9851,7 +9851,7 @@
      "porte": "unterkunftEntscheidungRepository.entscheidungFesthalten",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2116",
+     "zeile": "src/modules/unterkunft/repository.js:2115",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -32114,7 +32114,7 @@
      "porte": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2151",
+     "zeile": "src/modules/unterkunft/repository.js:2150",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
