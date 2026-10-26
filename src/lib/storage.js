@@ -2408,3 +2408,32 @@ function mitLeseFrist(lauf,key){
     },SCHREIB_FRIST_MS);}),
   ]);
 }
+
+// ============================================================
+//  26.10.2026 · W2 P16 — LIRE D'UNE FAMILLE LES SEULES TRANCHES QUI PORTENT
+//  UN JETON (code d'action, identifiant d'entrée).
+//
+//  Pour la marque de rectification et la carte Erfahrung, qui lisaient
+//  l'archive ENTIÈRE (≈ 33 Mo logiques) pour en garder une poignée d'entrées.
+//  Le contrat est un SUR-ENSEMBLE : au moins chaque tranche dont le texte
+//  porte un des jetons, et l'appelant trie au jeton près. C'est ce qui rend
+//  le repli trivial et jamais faux : démo, poste seul, backend sans la porte
+//  — on relit la famille entière par `sGetPraefix`, comme avant.
+//  Même forme de retour que `sGetPraefix`, mêmes clefs ROH, même levée.
+//  En fin de fichier : `storage.js` est cité par numéro de ligne.
+// ============================================================
+export async function sGetPraefixMit(rohPraefix, jetons){
+  if(typeof rohPraefix!=="string"||!rohPraefix)throw new Error("sGetPraefixMit : préfixe vide");
+  if(DEMO||!istTeamModus()||typeof window.storage.getPraefixMit!=="function")return sGetPraefix(rohPraefix);
+  const praefix=echteKey(rohPraefix);
+  const zusatz=praefix.length-rohPraefix.length;
+  const r=await window.storage.getPraefixMit(praefix,jetons);
+  sitzungWiederDa();
+  const zeilen=[];
+  for(const z of (r&&Array.isArray(r.zeilen)?r.zeilen:[])){
+    if(!z||typeof z.key!=="string"||z.value==null)continue;
+    try{zeilen.push({key:zusatz?z.key.slice(zusatz):z.key,wert:typeof z.value==="string"?JSON.parse(z.value):z.value});}
+    catch{/* idem `sGetPraefix` : une tranche abîmée n'emporte pas la lecture */}
+  }
+  return {zeilen,abgeschnitten:!!(r&&r.abgeschnitten)};
+}
