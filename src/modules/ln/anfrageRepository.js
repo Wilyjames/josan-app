@@ -109,7 +109,7 @@ const _lnAnfrageRepositoryRoh = {
         an: "ma:" + e.id, typ: "ln_angefordert",
         prioritaet: eintrag.mahnungen ? "kritisch" : "wichtig",
         // id déterministe : une relance REMPLACE l'ancienne dans la cloche.
-        id: "ln-anfrage:" + eintrag.id,
+        id: "ln-anfrage:" + eintrag.id + ":" + e.id,   // 26.10 : le destinataire DANS l'id — un id commun gardait la cloche chez le dernier Sakra seulement
         titel: eintrag.mahnungen ? "Leistungsnachweis — Erinnerung" : "Leistungsnachweis angefordert",
         text: `${eintrag.titel}${zeit} — bitte den Leistungsnachweis hochladen.`
           + (ganzesTeam ? " (kein Sakra: das ganze Team ist zuständig)" : ""),

@@ -424,7 +424,7 @@ describe("⑧ Stammdaten — « Schreibrecht geändert » sonne chez master et c
     const bloc = APP.slice(i, fin + 3);
     expect(bloc).toMatch(/\["master","chefin"\]\.forEach\(ziel=>\{/);
     expect(bloc).toMatch(/an:"dispo:"\+ziel,typ:"recht_geaendert"/);
-    expect(bloc).toMatch(/id:`recht-geaendert:\$\{bereich\}`/);
+    expect(bloc).toMatch(/id:`recht-geaendert:\$\{bereich\}:\$\{ziel\}`/);   // 26.10 : un id PAR destinataire — l'id commun ne laissait la cloche qu'à la Chefin
     // La ligne du journal reste la même : aucun code d'action neuf.
     expect(bloc).toMatch(/text:`\$\{feld\} — \$\{vorher\|\|tt\("\(keine\)"\)\} → \$\{nachher\|\|tt\("\(keine\)"\)\}/);
   });

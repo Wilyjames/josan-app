@@ -18438,7 +18438,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
     const feld=tt((SCHREIB_BEREICHE[bereich]||{}).label||bereich);
     ["master","chefin"].forEach(ziel=>{
       notificationsRepository.sende({an:"dispo:"+ziel,typ:"recht_geaendert",prioritaet:"wichtig",
-        id:`recht-geaendert:${bereich}`,titel:tt("Schreibrecht geändert"),
+        id:`recht-geaendert:${bereich}:${ziel}`,titel:tt("Schreibrecht geändert"),
         text:`${feld} — ${vorher||tt("(keine)")} → ${nachher||tt("(keine)")} · ${wer}`,
         ziel:{view:"stamm"}}).catch(e=>console.warn("[stamm] Recht-Notif",e));});
     // ============================================================
