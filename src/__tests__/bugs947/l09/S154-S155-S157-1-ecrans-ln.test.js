@@ -284,6 +284,9 @@ describe("S155-2 — l'infobulle ne promet plus la clôture pendant une écritur
 // ------------------------------------------------------------
 describe("S157-1 — la fusion des lignes ne déborde plus sur les lignes « alt »", () => {
   it("le Kasten entre dans la clé d'une ligne « alt », jamais dans celle du plan", () => {
+    // W2 · 26.10.2026 : le bloc a déménagé, mot pour mot, dans la routine
+    // commune de l'écran et du planFolger (lib/lnwPlanEingaben.js).
+    const LNW = lies("../../../lib/lnwPlanEingaben.js");
     expect(LNW).toMatch(/for \(const \[kIdx, nw\] of \(proKasten\.length \? proKasten : \[null\]\)\.entries\(\)\)/);
     expect(LNW).toMatch(/const k = \(z\.quelle === "plan" \? "plan\|" : `alt\|\$\{kIdx\}\|`\)/);
     expect(LNW, "c'était exactement le relevé S157-1")

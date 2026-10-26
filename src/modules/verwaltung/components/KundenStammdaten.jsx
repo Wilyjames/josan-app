@@ -308,7 +308,7 @@ export default function KundenStammdaten({
                 <option value="">{tt("Standardregel des Hauses")}</option>
                 {PERIODIZITAETEN.map((p) => <option key={p} value={p}>{tt(PERIODIZITAET_LABEL[p])}</option>)}
               </JosanWahl>
-            </label>
+            </label>{/* 26.10.2026 — Wilfrid : le LN suit les heures du Wochenplan ; l'Ist n'y entre que si on le veut. */}<label className="kst-feld"><span>{tt("Zeiten im Leistungsnachweis")}</span><JosanWahl value={fiche.lnwMitIstzeiten === true ? "ist" : ""} disabled={!darfSchreiben} title={ohneRecht} onChange={(e) => feldSetzen("lnwMitIstzeiten", e.target.value === "ist")} data-anker="kunden.lnw-istzeiten" data-testid="kst-lnw-istzeiten"><option value="">{tt("Aus dem Wochenplan (Standard)")}</option><option value="ist">{tt("Mit bestätigten Ist-Zeiten verbinden")}</option></JosanWahl></label>
 
             <label className="kst-feld kst-breit">
               <span>{tt("Ausfallschichten laut Vertrag")}</span>

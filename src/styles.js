@@ -1789,7 +1789,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
  .mode-badge,.mode-badge.team{max-width:100%;white-space:normal;height:auto;line-height:1.4}
  .matrix-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
  .table-scroll{overflow:auto;-webkit-overflow-scrolling:touch;max-width:100%;max-height:70vh}
- .content{overflow-x:hidden}
+ .content{overflow-x:hidden;overflow-x:clip}/* W2 · 26.10.2026 : « hidden » faisait de .content un conteneur de défilement (overflow-y passe à auto) qui ne défile jamais — et tout position:sticky dessous (barre des jours du Wochenplan, en-têtes) collait à LUI, donc à rien. « clip » coupe pareil sans créer de conteneur ; « hidden » reste le repli des navigateurs anciens. */
 }
 @media(max-width:540px){
  .lg-brand h1{font-size:clamp(22px,7.2vw,31px)!important}
@@ -5493,7 +5493,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
      nommee (--mobbar-raum, bloc ANKER-P3-COQUE) et non recopiee, pour qu une
      barre plus haute ne laisse pas cette regle derriere elle. Le !important
      etait deja la et le reste : le bloc @media(max-width:1020px) en pose un. */
-  .content{padding:10px 10px calc(var(--mobbar-raum) + var(--sicher-unten))!important;min-width:0;max-width:100%;overflow-x:hidden}
+  .content{padding:10px 10px calc(var(--mobbar-raum) + var(--sicher-unten))!important;min-width:0;max-width:100%;overflow-x:hidden;overflow-x:clip}/* W2 : clip, pas hidden — voir l.1792 */
   .sec{margin-bottom:12px;border-radius:14px;min-width:0}
   .sec-b{padding:11px 12px}
   .sec-sub{padding:9px 12px 0}
@@ -15024,8 +15024,8 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .wm-grid.wm-zeilen.wm-linien{display:block;min-width:0;--wm-karte-h:150px;--wm-abstand:8px}
 .wm-dichte-normal .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:122px}
 .wm-dichte-uebersicht .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:64px}
-.wm-linien .wm-kopfzeile{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--wm-abstand);position:sticky;top:0;z-index:3;background:${C.paper};padding:2px 0 8px}
-.wm-linien .wm-kopfzeile .wm-kopf{position:static;box-shadow:none}
+.wm-linien .wm-kopfzeile{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--wm-abstand);position:sticky;top:0;z-index:3;background:${C.paper};padding:2px 0 8px}@media screen and (min-width:621px){.wm-scroll:has(.wm-linien):not([style*="max-height"]){overflow:visible}.wm-scroll:has(.wm-linien):not([style*="max-height"]) .wm-kopfzeile{top:var(--wm-kopf-oben,0px)}}/* W2 · 26.10.2026 — « la Datumsleiste reste FIXÉE ». Mesuré sur Staging : sans Kasten ouvert le style « maxH » est nul et c'est la PAGE qui défile ; or « .wm-scroll » (overflow:auto, pour l'horizontal) restait le conteneur de référence du sticky, et l'en-tête partait avec la page. Au-dessus de 620 px les colonnes sont en minmax(0,1fr) : rien ne déborde à l'horizontale, la boîte n'a pas à défiler, et l'en-tête colle à la PAGE juste sous la barre du haut (--wm-kopf-oben, mesurée par WochenboardGrid). Kasten ouvert (maxHeight en ligne) : la boîte défile elle-même et l'en-tête colle à son bord (top:0). Au téléphone, la boîte défile à l'horizontale (une colonne par écran) et c'est la barre des jours « .wm-tage-leiste » qui reste fixée sous la barre du haut. Impression non touchée. Posé en fin de ligne : le fichier garde ses 21440 lignes. */
+.wm-linien .wm-kopfzeile .wm-kopf{position:static;box-shadow:none}[data-theme=dark] .wm-linien .wm-kopfzeile{background:${C.nachtTief};box-shadow:0 1px 0 ${C.nachtLinie}}.wm-linien .wm-kopfzeile{box-shadow:0 1px 0 ${C.lineSoft}}[data-theme=dark] .wm-tage-leiste{background:${C.nachtTief};border-bottom-color:${C.nachtLinie}}/* W2 : l'en-tête fixé et la barre des jours du téléphone portaient le fond CLAIR en mode nuit ; et un filet le sépare des Baustellen qui passent dessous. */
 .wm-linie{background:${C.card};border:1px solid ${C.wmLinie};border-radius:12px;margin:0 0 12px;overflow:hidden}
 .wm-linie.wm-zl-rot{box-shadow:inset 3px 0 0 ${C.red}}
 .wm-band{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 12px;border-bottom:1px solid ${C.lineSoft}}

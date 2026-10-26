@@ -105,7 +105,7 @@ import { DAYS_S, isoDay, isoWeek, revDate } from "./dates.js";
 import { istEinsatz } from "./lohn.js";
 // Z3 (clause 226) — la porte de lecture du Zeitbefund. `leser.js` est pur :
 // ce fichier reste sans I/O, comme son en-tête le promet.
-import { karteOder } from "../modules/zeitbefund/leser.js";
+import { karteOder } from "../modules/zeitbefund/leser.js"; /** 26.10.2026 · Wilfrid : « le ln se fait avec les heures qui sont sur le wochenplan..les istzeiten c est pour le lohn ». Le Leistungsnachweis ne lit plus l'Ist (ni `ist`, ni la carte du Zeitbefund) : ses heures sont celles du Wochenplan, à l'écran comme dans le planFolger. Les paramètres `ist`/`befund` restent acceptés et sont ignorés. */ export const LNW_LIEST_IST = false; /** 26.10.2026 — le réglage du Kunde qui relie le LN aux Istzeiten (désactivé par défaut). */ export const lnwMitIstzeiten = (kunde) => !!(kunde && kunde.lnwMitIstzeiten === true);
 import { funktionsCode } from "./funktionen.js";
 import { ZU_ERGAENZEN_TEXT, zuErgaenzenEintrag } from "./dokument/objekt.js";
 import {
@@ -348,7 +348,7 @@ export function lnwZeile(einsatz, { kunde, ist = null, personalnummern = null,
   // c'est `zeitbefund/adapter.js#eKey` qui en est l'autorité depuis l'update
   // 17, et elle seule (n°323 : deux fabricants d'une clé finissent toujours
   // par diverger).
-  const istRec = karteOder(befund, { ist }).istFuer(e);
+  const mitIst = lnwMitIstzeiten(kunde); const istRec = mitIst ? karteOder(befund, { ist }).istFuer(e) : null; // 26.10.2026 — Wilfrid : « le Ln-vorbereitung doit suivre les heures mit ds le wochenplan..mais le ln manager peut les changer a sa guise...le istzeiten n a erstmal rien avoir avec..on doit peut etre ds la mesure du possible avoir un parametre qui verbunden ca avec les istzeit si on veut » — l'Ist n'entre que si le Kunde le demande (Kundenstammdaten)
   const { e: eff, ist: istTranche } = istEinsatz(e, istRec);
 
   // — les heures —
@@ -370,12 +370,12 @@ export function lnwZeile(einsatz, { kunde, ist = null, personalnummern = null,
   // au-delà (les trois manuels). `pauseMinFor` reste la règle de `lib/lohn.js`.
   const pauseMin = von && bis ? pauseMinuten(von, bis) : null;
   const pause = pauseMin == null ? null : String(pauseMin);
-  const geplant = !leereZeiten && hatZeiten && !istTranche;
+  const geplant = mitIst && !leereZeiten && hatZeiten && !istTranche; // sans le réglage, les heures du plan SONT celles du LN : aucune marque « geplant »
 
   if (!leereZeiten && !hatZeiten) {
     offen.push(zuErgaenzenEintrag({
       feld: `zeit_${e.id}`, label: `Arbeitszeit — ${txt(e.name)}, ${datumDeutsch(datum)}`,
-      pflicht: true, grund: "Weder eine freigegebene Ist-Zeit noch eine geplante Uhrzeit vorhanden.",
+      pflicht: true, grund: "Im Wochenplan ist für diese Schicht keine Uhrzeit eingetragen.",
     }));
   }
 
