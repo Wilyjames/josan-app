@@ -23,7 +23,7 @@
 //      dateien,                   — ids des documents/justificatifs associés
 //      ref, details }             — ancrage métier libre (semaine, bloc, id…)
 // ============================================================
-import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix, sGetBereich } from "./storage.js";
+import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix, sGetBereich, aufSchreiben } from "./storage.js";
 import { queryClient } from "../data/queryClient.js";
 import { DISPO_ALLOW, DROLE_LABEL } from "./roles.js";
 
@@ -852,7 +852,7 @@ export async function verlaufListe(domaene = null, spanne = null) {   // OPT-01 
   // ============================================================
   let scheiben = [];
   try {
-    const { zeilen, abgeschnitten } = await scheibenLesen(EVENTLOG_TAG_PRAEFIX, spanne);
+    const { zeilen, abgeschnitten } = await liveScheibenGemerkt(spanne);   // PERF WP3 : voir en fin de fichier
     if (abgeschnitten) {
       console.warn("[verlauf] fenêtre vive tronquée par le plafond du serveur : "
         + zeilen.length + " tranches lues, il y en a peut-être davantage");
@@ -1264,4 +1264,69 @@ export async function archivStandNur() {
     const n = stand && Number(stand.anzahl);
     return Number.isFinite(n) && n >= 0 ? n : null;
   } catch { return null; }
+}
+
+// ============================================================
+//  26.10.2026 · PERF WP3 — LES TRANCHES VIVES DU LECTEUR SE GARDENT ENTRE
+//  DEUX ÉCRITURES.
+//
+//  MESURÉ (staging, Admin, 240 s sans un geste) : 43 `verlaufListe`, chacune
+//  avec sa lecture par préfixe `state:eventlog_tag_%` — 2,5 Mo pour des
+//  tranches qui ne bougent qu'à la rotation du jour et quand un paquet de
+//  cinquante sort de la fenêtre vive. La tranche du JOUR (`state:eventlog`),
+//  elle, reste relue à chaque appel : c'est elle que chaque acte réécrit.
+//
+//  LA GARDE. Les tranches lues sont gardées tant qu'aucune n'a été écrite :
+//  une écriture LOCALE d'une tranche (bus `aufSchreiben`) les oublie, une
+//  écriture DISTANTE aussi — c'est l'app qui la relaie (`verlaufScheiben
+//  Vergessen`, cycle temps réel d'App.jsx), et c'est pourquoi la garde ne
+//  s'allume QUE là où ce relais existe (`verlaufScheibenCache(true)`). Hors
+//  de l'app (bancs, scripts), rien ne change. Une lecture tronquée ou tombée
+//  n'est jamais gardée, et rien ne dure plus de `SCHEIBEN_FRIST_MS`.
+//  Chaque appelant reçoit sa COPIE : personne ne modifie la mémoire d'un autre.
+//  Le chemin d'écriture (`logEreignis`, rotation, compteur) ne passe pas ici :
+//  il relit toujours le serveur.
+// ============================================================
+export const SCHEIBEN_FRIST_MS = 120_000;
+const SCHEIBEN_CACHE = new Map();   // "von|bis" ou "*" → { p, gen, am }
+let scheibenGen = 0;
+let scheibenCacheAn = false;
+let scheibenHorcht = false;
+
+/** Oublie les tranches gardées (écriture distante, relecture totale). */
+export function verlaufScheibenVergessen() {
+  scheibenGen++;
+  SCHEIBEN_CACHE.clear();
+}
+/** Allume (ou éteint) la garde — l'app seule, qui relaie les écritures distantes. */
+export function verlaufScheibenCache(an = true) {
+  scheibenCacheAn = !!an;
+  verlaufScheibenVergessen();
+  if (scheibenCacheAn && !scheibenHorcht) {
+    try {
+      aufSchreiben((key) => {
+        if (String(key || "").includes(EVENTLOG_TAG_PRAEFIX)) verlaufScheibenVergessen();
+      });
+      scheibenHorcht = true;
+    } catch { scheibenCacheAn = false; }   // sans bus, pas de garde
+  }
+}
+const scheibenKopie = (r) => {
+  try { return typeof structuredClone === "function" ? structuredClone(r) : JSON.parse(JSON.stringify(r)); }
+  catch { return JSON.parse(JSON.stringify(r)); }
+};
+async function liveScheibenGemerkt(spanne) {
+  if (!scheibenCacheAn) return scheibenLesen(EVENTLOG_TAG_PRAEFIX, spanne);
+  const weit = spanneWeit(spanne);
+  const k = weit ? weit.von + "|" + weit.bis : "*";
+  const jetzt = Date.now();
+  let e = SCHEIBEN_CACHE.get(k);
+  if (!e || e.gen !== scheibenGen || jetzt - e.am >= SCHEIBEN_FRIST_MS) {
+    const p = scheibenLesen(EVENTLOG_TAG_PRAEFIX, spanne);
+    e = { p, gen: scheibenGen, am: jetzt };
+    SCHEIBEN_CACHE.set(k, e);
+    const weg = () => { if (SCHEIBEN_CACHE.get(k) === e) SCHEIBEN_CACHE.delete(k); };
+    p.then((r) => { if (!r || r.abgeschnitten) weg(); }, weg);
+  }
+  return scheibenKopie(await e.p);
 }

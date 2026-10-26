@@ -122,7 +122,9 @@ describe("n°160 · KETTE — du journal jusqu'au jour affiché", () => {
     expect(MARKE, "le composant lit encore le journal pour lui seul")
       .not.toMatch(/useEffect[\s\S]{0,200}verlaufListe\(\)/);
     // …et jetée dès qu'une écriture passe, sinon la marque daterait.
-    expect(MARKE).toMatch(/aufSchreiben\(\(\)\s*=>\s*\{\s*LOG_CACHE\s*=\s*null;?\s*\}\)/);
+    // 26.10.2026 · PERF WP3 : jetée à la première écriture DU JOURNAL (et non plus de n'importe
+    // quelle clé — présence, sentinelles et cloche écrivent sans cesse au repos).
+    expect(MARKE).toMatch(/aufSchreiben\(\(key\)\s*=>\s*\{\s*if\s*\(journalSchluessel\(key\)\)\s*LOG_CACHE\s*=\s*null;?\s*\}\)/);
   });
 
   it("⑧ composant → écran : la marque est posée AUX DEUX endroits qui montrent le statut", () => {

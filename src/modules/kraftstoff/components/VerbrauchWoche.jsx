@@ -22,6 +22,7 @@ import { DAYS_S, dateLabel, revDate, heuteIso } from "../../../lib/dates.js";
 // ne servaient plus qu'au controle editable, desormais dans Einstellungen
 // (KraftstoffEinstellungen.jsx) -- ce fichier ne les importe plus.
 import { notificationsRepository } from "../../notifications/repository.js";
+import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js";
 import { useVerbrauchsWochen } from "../hooks.js";
 import {
   FAHRT_MOTIVE, SCHAETZ_WORT, VERBRAUCH_QUELLE, wochenTage, aktuelleWoche,
@@ -224,15 +225,17 @@ export function VerbrauchAlarm({ lt, weeks = [], mitarbeiter = [], preisEurL = n
   //  Chaque semaine se balaie sous SON prefixe : une semaine plus ancienne,
   //  que ce volet ne regarde plus, garde sa cloche tant que son fait dure.
   // ============================================================
+  // 26.10.2026 · PERF WP3 : la cloche ne repart que sur un soll NEUF, un tour à la fois.
+  const [tor] = useState(() => waechterTor());
   useEffect(() => {
     if (!wochen) return;
     const g = verbrauchAlarmGlocken(wochen, { tt });
-    (async () => {
+    tor.lauf(sollSignatur(g.lot, g.jeWoche), async () => {
       if (g.lot.length) await notificationsRepository.sendeAlle(g.lot);
       for (const w of g.jeWoche)
         await notificationsRepository.raeumeAuf({ praefix: w.praefix,
           typen: [VERBRAUCH_PRUEF_TYP], sollIds: w.sollIds });
-    })().catch((e) => console.warn("[kraftstoff] Wochenschätzung Cloche", e));
+    }).catch((e) => console.warn("[kraftstoff] Wochenschätzung Cloche", e));
   }, [wochen]);
   if (!alarme.length) return null;
   return (

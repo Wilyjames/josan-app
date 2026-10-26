@@ -8,16 +8,20 @@
 // ============================================================
 //  n°266 — et elle sait SORTIR : une TÜV renouvelée (ou un véhicule mis hors
 //  service) retire ses propres relances. Voir `hinfaelligeMeldungIds`.
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useFuhrpark } from "../hooks.js";
 import { tuevMeldungStufen } from "../logic.js";
 import { notificationsRepository } from "../../notifications/repository.js";
+import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js";
 
 const STUFE_TEXT = { 60: "in weniger als 2 Monaten", 30: "in weniger als 1 Monat", 7: "in weniger als 1 Woche" };
 
 export default function FuhrparkWaechter() {
   const fp = useFuhrpark();
   const gesendet = useRef(new Set());
+  // 26.10.2026 · PERF WP3 : un tour par soll NEUF, jamais deux en parallèle
+  // (mesuré : `raeumeAuf` relisait `state:notifv2` à chaque relecture du parc).
+  const [tor] = useState(() => waechterTor());
 
   useEffect(() => {
     // ============================================================
@@ -33,6 +37,7 @@ export default function FuhrparkWaechter() {
     const lot = [];
     const soll = []; // ce que la règle émettrait MAINTENANT — cache ignoré
     const neueKeys = [];
+    const sig = []; // ce que la règle dirait, cache compris : la signature du tour
     for (const f of fp.fahrzeuge) {
       if (f.status === "stillgelegt") continue;
       for (const { stufe, tage, abgelaufen } of tuevMeldungStufen(f)) {
@@ -55,6 +60,7 @@ export default function FuhrparkWaechter() {
         const key = `fz-tuev:${f.id}:${f.tuevBis || "-"}:${abgelaufen ? "abgelaufen" : stufe}`;
         const empfaenger = ["dispo:fuhrpark", "dispo:chefin"];
         for (const an of empfaenger) soll.push(`${key}:${an}`);
+        sig.push(`${key}|${f.kennzeichen || ""}|${f.name || ""}`);
         if (gesendet.current.has(key)) continue;
         neueKeys.push(key);
         const text = tage < 0
@@ -79,7 +85,7 @@ export default function FuhrparkWaechter() {
     // n°266 — SORTIE (§11.1) : une TÜV repoussée, un véhicule `stillgelegt`,
     // et l'étage franchi ne concerne plus personne. La source est chargée (le
     // garde ci-dessus), donc une famille absente du soll est vraiment réglée.
-    (async () => {
+    tor.lauf(sollSignatur(sig, soll), async () => {
       if (lot.length) await notificationsRepository.sendeAlle(lot);
       // BUGS-947 S137-3 — LE CACHE NE RETIENT QUE CE QUI EST PARTI. Les cles
       // etaient posees dans `gesendet` AVANT l envoi, et le `catch` ne faisait
@@ -89,7 +95,7 @@ export default function FuhrparkWaechter() {
       // succes ; une prochaine passe de l effet reessaiera.
       for (const k of neueKeys) gesendet.current.add(k);
       await notificationsRepository.raeumeAuf({ praefix: "fz-tuev:", typen: ["fz_tuev"], sollIds: soll });
-    })().catch((e) => console.warn("[fuhrpark] tuev notification", e));
+    }).catch((e) => console.warn("[fuhrpark] tuev notification", e));
   }, [fp.fahrzeuge]);
 
   return null;

@@ -36,7 +36,7 @@
 //  SESSION (ce que cet onglet a déjà tenté ne se retente pas), et le refus de
 //  doublon de la PORTE (le dernier mot, même entre deux onglets).
 // ============================================================
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import {
@@ -49,6 +49,7 @@ import { kraftstoffRepository } from "../../kraftstoff/repository.js";
 import { fahrgemeinschaftenRepository, fgVorschlagRepository } from "../../fahrgemeinschaft/repository.js";
 import { distanzRepository, DISTANZ_QK } from "../../einsatzsteuerung/repository.js";
 import { notificationsRepository } from "../../notifications/repository.js";
+import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js";
 import { pruefungLauf, kandidatSchluessel, PRUEFUNG_AKTEUR,
   laufFassen, UNTERKUNFT_LAUF_QK } from "../pruefung.js";
 import { regelMitKraftstoff } from "../entscheidung.js"; import { freigabeGlocken, UK_FREIGABE_PRAEFIX, UK_FREIGABE_TYP } from "../planFreigabe.js";
@@ -100,6 +101,11 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
   const qc = useQueryClient();
   const getan = useRef(new Set());
   const zuletzt = useRef("");
+  // 26.10.2026 · PERF WP3 : chaque famille de cloches part sur un soll NEUF,
+  // un tour à la fois. Mesuré au repos : `sendeAlle` + `raeumeAuf` repartaient
+  // à chaque nouvelle référence du plan ou d'une requête, à l'identique.
+  const [tore] = useState(() => ({ pruefung: waechterTor(), leerstand: waechterTor(),
+    bedarf: waechterTor(), freigabe: waechterTor() }));
 
   useEffect(() => {
     if (!aktiv) return;
@@ -185,13 +191,15 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
         text: `${k.mitarbeiterName} · ${k.baustelle}${k.grund ? ` — ${k.grund}` : ""}`,
         ziel: { tab: "dispo", bereich: "unterkunft" },
       }));
-      if (lot.length) await notificationsRepository.sendeAlle(lot);
-      // ET LA SORTIE, dans le même tour (§11.1) : ce que la règle émettrait
-      // MAINTENANT est la seule liste légitime. Un candidat examiné, écarté ou
-      // disparu du plan emporte sa cloche ; sans cela elle affirmerait un fait
-      // qui n'est plus vrai.
-      await notificationsRepository.raeumeAuf({ praefix: UK_PRUEFUNG_PRAEFIX,
-        typen: ["unterkunft_pruefung_kandidat"], sollIds: lot.map((n) => n.id) });
+      await tore.pruefung.lauf(sollSignatur(lot), async () => {
+        if (lot.length) await notificationsRepository.sendeAlle(lot);
+        // ET LA SORTIE, dans le même tour (§11.1) : ce que la règle émettrait
+        // MAINTENANT est la seule liste légitime. Un candidat examiné, écarté ou
+        // disparu du plan emporte sa cloche ; sans cela elle affirmerait un fait
+        // qui n'est plus vrai.
+        await notificationsRepository.raeumeAuf({ praefix: UK_PRUEFUNG_PRAEFIX,
+          typen: ["unterkunft_pruefung_kandidat"], sollIds: lot.map((n) => n.id) });
+      });
     })().catch((e) => console.warn("[unterkunft] Prüfung im Hintergrund", e));
   }, [qc, aktiv, weeks, mitarbeiter, baustellenAdr, kraftstoffWerte, verbrauch,
     qU.isSuccess, qU.data, qZ.isSuccess, qZ.data, qK.isSuccess, qK.data,
@@ -218,17 +226,21 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
       if (unterkuenfte && zuordnungen && vertraege) {
         const l = leerstandGlocken({ unterkuenfte, zuordnungen, vertraege, heute,
           warnAuslastung: regeln.warnAuslastung, tt });
-        if (l.lot.length) await notificationsRepository.sendeAlle(l.lot);
-        await notificationsRepository.raeumeAuf({ praefix: UK_LEERSTAND_PRAEFIX,
-          typen: [UK_LEERSTAND_TYP], sollIds: l.sollIds });
+        await tore.leerstand.lauf(sollSignatur(l.lot, l.sollIds), async () => {
+          if (l.lot.length) await notificationsRepository.sendeAlle(l.lot);
+          await notificationsRepository.raeumeAuf({ praefix: UK_LEERSTAND_PRAEFIX,
+            typen: [UK_LEERSTAND_TYP], sollIds: l.sollIds });
+        });
       }
       if (unterkuenfte && zuordnungen && Array.isArray(weeks) && Array.isArray(mitarbeiter)) {
         const b = bedarfGlocken({ planEintraege: planEintraegeAb(weeks, mitarbeiter, heute),
           baustellenAdr: (n) => baustellenAdresse(baustellenAdr, n), zuordnungen, unterkuenfte,
           regeln, heute, tt });
-        if (b.lot.length) await notificationsRepository.sendeAlle(b.lot);
-        await notificationsRepository.raeumeAuf({ praefix: UK_BEDARF_PRAEFIX,
-          typen: [UK_BEDARF_TYP], sollIds: b.sollIds });
+        await tore.bedarf.lauf(sollSignatur(b.lot, b.sollIds), async () => {
+          if (b.lot.length) await notificationsRepository.sendeAlle(b.lot);
+          await notificationsRepository.raeumeAuf({ praefix: UK_BEDARF_PRAEFIX,
+            typen: [UK_BEDARF_TYP], sollIds: b.sollIds });
+        });
       }
     })().catch((e) => console.warn("[unterkunft] Bedarf und Leerstand", e));
   }, [aktiv, weeks, mitarbeiter, baustellenAdr, qU.isSuccess, qU.data, qZ.isSuccess, qZ.data,
@@ -256,11 +268,11 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
       mitarbeiter: Array.isArray(mitarbeiter) ? mitarbeiter : [], tt });
     if (f.ohneKonto.length)
       console.warn("[unterkunft] freigegeben ohne Mitarbeiter-ID — kein Empfänger:", f.ohneKonto);
-    (async () => {
+    tore.freigabe.lauf(sollSignatur(f.lot, f.sollIds), async () => {
       if (f.lot.length) await notificationsRepository.sendeAlle(f.lot);
       await notificationsRepository.raeumeAuf({ praefix: UK_FREIGABE_PRAEFIX,
         typen: [UK_FREIGABE_TYP], sollIds: f.sollIds });
-    })().catch((e) => console.warn("[unterkunft] Unterkunft freigegeben", e));
+    }).catch((e) => console.warn("[unterkunft] Unterkunft freigegeben", e));
   }, [aktiv, mitarbeiter, qEnt.isSuccess, qEnt.data]);
 
   return null;
