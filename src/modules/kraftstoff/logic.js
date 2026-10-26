@@ -260,7 +260,7 @@ export function belegFehlt(anfrage) {
   if (!anfrage || !anfrage.transaktion) return false;
   // Cahier §7 (Bloc 4.2) : un Belegverlust ENREGISTRÉ par le Tank-Manager
   // clôt la chasse au Beleg — plus de badge, plus de Mahnungen.
-  if (anfrage.belegVerlust) return false;
+  if (anfrage.belegVerlust || anfrage.fehlendesGeld || anfrage.rueckzahlungStatus === "offen" || anfrage.rueckzahlungStatus === "erledigt") return false; // 27.10.2026 (audit, défaut 4) : l'argent réclamé (Rückzahlung ouverte ou soldée) ou posé en fehlendes Geld clôt la chasse de la même façon
   const b = anfrage.beleg;
   return !b || b.status === "fehlt";
 }

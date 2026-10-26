@@ -523,7 +523,7 @@ const kv = {
       .filter((a) => a.maId === maId)
       .map((a) => {
         const transaktion = txVon.get(a.id) || null;
-        return { ...a, transaktion, beleg: transaktion ? belegVon.get(transaktion.id) || null : null };
+        return { ...a, transaktion, beleg: transaktion ? belegVon.get(transaktion.id) || null : null, rueckzahlungStatus: rueckzahlungStatusVon(S, a.id) }; // 27.10.2026 (défaut 4) : la réclamation voyage avec la carte — `belegFehlt` la lit
       })
       .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
     const bewegungen = S.bewegungen
@@ -1178,7 +1178,7 @@ const kv = {
     const belegVon = new Map(S.belege.filter((b) => !b.geloescht).map((b) => [b.transaktionId, b]));
     const anfragen = S.anfragen.map((a) => {
       const transaktion = txVon.get(a.id) || null;
-      return { ...a, transaktion, beleg: transaktion ? belegVon.get(transaktion.id) || null : null };
+      return { ...a, transaktion, beleg: transaktion ? belegVon.get(transaktion.id) || null : null, rueckzahlungStatus: rueckzahlungStatusVon(S, a.id) }; // 27.10.2026 (défaut 4) : la réclamation voyage avec la carte — `belegFehlt` la lit
     });
     // DEFAUT n248 — §4.3 exige un VERLAUF de la perte (« qui, quand, pourquoi »).
     // Le Belegverlust s'ecrivait dans `belegverluste`, mais le modele de lecture
@@ -1510,7 +1510,7 @@ const kv = {
       anfragen: S.anfragen.map((x) => (x.id === tx.anfrageId ? { ...x, fehlendesGeld: true } : x)) });
     await logEreignis({ domaene: "kraftstoff", aktion: "vorschuss_fehlend", akteur: akteur || "Kraftstoff",
       grund: clean(grund), ref: transaktionId,
-      details: { maId, betrag: rund2(tx.betrag), gebucht: rest } });
+      details: { maId, betrag: rund2(tx.betrag), gebucht: rest } }); await belegGlockenZurueckziehen(S, tx.anfrageId); // 27.10.2026 (défaut 4) : la dette est posée, la chasse au Beleg s'arrête
     return bewegung;
   },
 
@@ -2682,7 +2682,7 @@ const _kraftstoffRepositoryRoh = {
       prioritaet: "kritisch", id: "ks-rueckzahlung:" + anfrageId,
       titel: "Kraftstoff zurückzahlen",
       text: `${euro(neu.betrag.toFixed(2))} — ${neu.grund || "Schicht entfallen"}. Bitte zurückzahlen oder mit dem Kraftstoff-Manager klären.`,
-      ziel: { tab: "antr", bereich: "kraftstoff" } });
+      ziel: { tab: "antr", bereich: "kraftstoff" } }); await belegGlockenZurueckziehen(S, anfrageId); // 27.10.2026 (défaut 4) : l'argent est réclamé, le Beleg n'est plus chassé
     // 03.09.2026 — n°158 (banc SPUR). Réclamer de l'argent à un salarié est la
     // demande la plus lourde du module — la cloche part en « kritisch » — et
     // elle n'existait que là : une notification se marque lue, puis disparaît.
@@ -3111,4 +3111,34 @@ function freigabeKorrekturBewegung(S, tx, auszahlungNeu, maId, notiz, jetzt) {
   if (!betrag) return null;
   return { id: uid(), maId, betrag, grund: "korrektur", art: "freigabe_korrektur", refId: tx.id,
     notiz, createdAt: jetzt };
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 · AUDIT KRAFTSTOFF (défaut 4) — QUAND L'ARGENT EST RÉCLAMÉ,
+//  LE BELEG N'EST PLUS CHASSÉ. Une Rückzahlung ouverte ou soldée (l'avance
+//  revient ou est revenue) et l'argent manquant posé (`fehlendesGeld`)
+//  ferment la chasse au justificatif comme le Belegverlust : plus de badge,
+//  plus de Mahnungen. `rueckzahlungStatusVon` est la lecture DÉRIVÉE que les
+//  deux modèles de lecture (`uebersicht`, `leitstand`) joignent à la carte —
+//  aucun drapeau stocké qui mentirait après une réouverture.
+//  `belegGlockenZurueckziehen` retire, au moment même, la cloche
+//  `beleg-fehlt:` de la relance et les étages des Mahnungen (le Wächter les
+//  balaierait aussi, mais seulement au prochain passage d'un écran ouvert).
+// ------------------------------------------------------------
+function rueckzahlungStatusVon(S, anfrageId) {
+  const rz = ((S && S.rueckzahlungen) || []).filter((r) => r && r.anfrageId === anfrageId);
+  if (rz.some((r) => r.status === "offen")) return "offen";
+  if (rz.some((r) => r.status === "erledigt")) return "erledigt";
+  return null;
+}
+
+async function belegGlockenZurueckziehen(S, anfrageId) {
+  try {
+    const tx = ((S && S.transaktionen) || []).find((t) => t && t.anfrageId === anfrageId);
+    const b = tx && ((S && S.belege) || []).find((x) => x && x.transaktionId === tx.id);
+    if (!b) return;
+    await notificationsRepository.zurueckziehen("beleg-fehlt:" + b.id);
+    await notificationsRepository.zurueckziehenAlle([3, 7, 14].flatMap((t) =>
+      [`ks-beleg-mahnung:${b.id}:${t}`, `ks-beleg-mahnung:${b.id}:${t}:kf`]));
+  } catch (e) { console.warn("[kraftstoff] Beleg-Glocken zurückziehen", e); }
 }
