@@ -971,8 +971,8 @@ const _fahrgemeinschaften = {
     await monatSperrePruefen(fg.datum, "Fahrer wechseln");
     fuehrerscheinPruefen(fahrerId, fuehrerscheine, fg.datum);
     const altFahrer = fg.fahrer || {};
-    const neu = { ...fg,
-      fahrer: { ...altFahrer, maId: fahrerId || null, name: clean(fahrerName) || altFahrer.name || "" } };
+    // 27.10.2026 · audit FG n°1 — un conducteur NEUF : ni la panne (fahrerFehlt…) ni les marques `weg` de l ancien.
+    const neu = fahrerWechselStand(fg, { fahrerId, fahrerName });
     // Le nouveau conducteur ne peut pas déjà rouler ailleurs ce jour-là.
     if (neu.status === "Bestätigt") pruefeKollision(alt, neu, id);
     await sSet(FAHRGN_KEY, { fahrgemeinschaften: alt.map((x) => (x.id === id ? neu : x)) });
@@ -981,7 +981,7 @@ const _fahrgemeinschaften = {
       vorher: altFahrer.name || "—", nachher: neu.fahrer.name,
       details: { datum: fg.datum, baustelle: fg.baustelle } });
     invalidiereAlles();
-    await meldeTeilnehmer(neu, "fahrgemeinschaft_geaendert", "Neuer Fahrer");
+    await meldeTeilnehmer(neu, "fahrgemeinschaft_geaendert", "Neuer Fahrer"); await fahrerWechselNachlauf(alt, fg, neu);
     return neu;
   },
 
@@ -1127,7 +1127,7 @@ const _fahrgemeinschaften = {
     const alt = await _fahrgemeinschaften.liste();
     const betroffen = alt.filter((fg) => fg && fg.fahrerFehlt
       && fg.fahrerAusgefallenId === maId
-      && String(fg.datum || "").slice(0, 10) === tag);
+      && String(fg.datum || "").slice(0, 10) === tag && !(fg.fahrer && fg.fahrer.maId)); // 27.10.2026 · audit FG n°1 : un volant déjà repris ne se réécrit pas
     if (!betroffen.length) return { fahrten: 0 };
     await sSet(FAHRGN_KEY, { fahrgemeinschaften: alt.map((fg) => {
       if (!betroffen.includes(fg)) return fg;
@@ -1637,4 +1637,38 @@ function pruefeKollision(alle, fg, ausserId) {
       && ((p.maId && beteiligte.has(p.maId)) || (norm2(p.name) && beteiligte.has(norm2(p.name))))));
   if (kollision)
     throw new Error(`Schon in einer bestätigten Fahrgemeinschaft am ${fg.datum} (${kollision.baustelle}) — erst dort austragen.`);
+}
+
+// ============================================================
+//  27.10.2026 · AUDIT FG (fix/audit-fg) — LES AIDES DES CORRECTIFS DU JOUR.
+//  Posées en fin de fichier, à dessein : d'autres bancs citent les numéros
+//  de ligne du corps. Les portes ci-dessus les appellent en fin de ligne.
+// ============================================================
+
+/** n°1 — le conducteur qu'on pose est un homme NEUF : `{maId, name}`, rien
+ *  de plus. Il n'hérite ni des marques `weg`/`wegGrund` d'un conducteur
+ *  retiré de la maison, ni de la panne constatée de l'ancien : poser un
+ *  conducteur efface `fahrerFehlt` et ses trois compagnons, exactement comme
+ *  `_roh.aendern` le fait pour les Fahrten (VT10F-G4-003). */
+function fahrerWechselStand(fg, { fahrerId = null, fahrerName = "" } = {}) {
+  const altFahrer = fg.fahrer || {};
+  const name = clean(fahrerName)
+    || (!fahrerId || altFahrer.maId === fahrerId ? altFahrer.name || "" : "");
+  const neu = { ...fg, fahrer: { maId: fahrerId || null, name } };
+  if ("fahrerFehlt" in fg) neu.fahrerFehlt = false;
+  delete neu.fahrerAusgefallenId; delete neu.fahrerFehltSeit; delete neu.fahrerFehltGrund;
+  return neu;
+}
+
+/** n°1 — après le changement de conducteur : la cloche « Fahrer fehlt » de
+ *  l'homme constaté absent part avec le fait qu'elle nommait (n°184), sauf si
+ *  une autre FG l'attend encore. (Le conducteur retiré de la maison ne laisse
+ *  pas d'id — doctrine S33, le lien est coupé — sa cloche reste à la main.) */
+async function fahrerWechselNachlauf(alt, fg, neu) {
+  void neu;
+  const weg = fg && fg.fahrerFehlt && fg.fahrerAusgefallenId;
+  if (!weg) return;
+  const noch = (alt || []).some((x) => x && x.id !== fg.id && x.fahrerFehlt
+    && x.fahrerAusgefallenId === weg);
+  if (!noch) await zieheZurueck([`fg-fahrer-fehlt:${weg}`]);
 }
