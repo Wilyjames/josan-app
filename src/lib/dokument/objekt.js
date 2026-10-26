@@ -912,8 +912,8 @@ export function zelleSetzen(dok, tabelle, zeile, feld, wert, schicht, herkunft =
 // ------------------------------------------------------------
 /** Une entrée de la liste : le champ, son libellé, s'il est obligatoire, et
  *  POURQUOI il manque. Un manque sans motif ne se corrige pas. */
-export const zuErgaenzenEintrag = ({ feld, label, pflicht = false, grund = "" }) => ({
-  feld: txt(feld), label: txt(label) || txt(feld), pflicht: !!pflicht, grund: txt(grund),
+export const zuErgaenzenEintrag = ({ feld, label, pflicht = false, grund = "", quittung = null }) => ({
+  feld: txt(feld), label: txt(label) || txt(feld), pflicht: !!pflicht, grund: txt(grund), ...(quittung && typeof quittung === "object" && txt(quittung.motiv) ? { quittung: { von: txt(quittung.von) || null, am: txt(quittung.am) || null, motiv: txt(quittung.motiv) } } : {}), // W2 · 26.10.2026 : la quittance du LN-Manager (dokument/quittung.js) voyage avec son entrée
 });
 
 /** Les manques encore ouverts, obligatoires d'abord. */
@@ -927,7 +927,7 @@ export function offeneErgaenzungen(dok) {
 }
 
 /** Ceux qui BLOQUENT la sortie. */
-export const offenePflicht = (dok) => offeneErgaenzungen(dok).filter((z) => z.pflicht);
+export const offenePflicht = (dok) => offeneErgaenzungen(dok).filter((z) => z.pflicht && !z.quittung); // W2 : un point QUITTANCÉ (motif, Verlauf) ne ferme plus l'envoi — dokument/quittung.js
 
 // ------------------------------------------------------------
 //  LES TRANSITIONS.

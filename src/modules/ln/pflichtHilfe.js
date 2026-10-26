@@ -26,6 +26,19 @@ export const PFLICHT_TEXT = Object.freeze({
   laeuftSchon: "Die Vorbereitung wird gerade angelegt — bitte einen Moment warten.",
   angelegt: "Vorbereitung angelegt — sie ist kein angenommener Leistungsnachweis.",
   fehlgeschlagen: "Die Vorbereitung konnte nicht angelegt werden",
+  // Quittance du LN-Manager (Inhaber : « Oui, avec motif »), dokument/quittung.js
+  quittieren: "Als erledigt quittieren",
+  quittierenTitel: "Pflichtangabe als erledigt quittieren",
+  quittierenText: "Nur nach einer Korrektur von Hand (Vorbereitung öffnen). Die Quittung steht mit Ihrem Namen und Ihrer Begründung im Verlauf und lässt sich zurücknehmen. Die Quelle (Stammdaten, Wochenplan, Schicht) bleibt zu korrigieren.",
+  begruendung: "Begründung (Pflicht)",
+  quittiertListe: "Als erledigt quittiert",
+  quittiertVon: "Quittiert von",
+  quelleNoch: "Quelle noch korrigieren",
+  zuruecknehmen: "Quittung zurücknehmen",
+  zuruecknehmenTitel: "Quittung zurücknehmen",
+  zuruecknehmenText: "Die Pflichtangabe ist danach wieder offen, und das Senden an den Sakra wartet wieder auf sie.",
+  quittiert: "Pflichtangabe quittiert — sie steht im Verlauf",
+  quittungZurueck: "Quittung zurückgenommen — die Pflichtangabe ist wieder offen",
 });
 
 import { lnwPlanErgaenzt } from "../../lib/lnwPlanEingaben.js";
