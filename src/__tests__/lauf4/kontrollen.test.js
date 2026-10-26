@@ -360,7 +360,7 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
       // un motif de la garde se lit sur son gabarit (src/lib/torwache.js:80-81) ;
       // la phrase de collision aussi (K7, RAPPORTS/K7-SPEC-KONTROLLEN-MOTIF.md) —
       // la clef mesurée (« Kollision: state:material ») est une valeur d'essai,
-      // jamais littérale à src/supabase.js:348, qui n'écrit que « Kollision: " + k ».
+      // jamais littérale à src/supabase.js:360, qui n'écrit que « Kollision: " + k ».
       const teile = quelle === "src/lib/torwache.js:80" ? ["Keine Berechtigung: Rolle „", "darf im Bereich „", "nicht schreiben"]
         : quelle === KOLLISION_QUELLE ? KOLLISION_GABARIT.split(/\{[^}]*\}/).map(norm).filter((x) => x.length >= 3)
         : motif.split(/\{[^}]*\}/).map(norm).filter((x) => x.length >= 3);

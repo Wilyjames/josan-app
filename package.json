@@ -11,6 +11,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:db": "node scripts/db-test.mjs",
+    "test:db:rekonstruktion": "node scripts/db-manifest.mjs vergleich",
     "build:staging": "npm run build",
     "deploy": "npm run build && node scripts/deploy-guard.mjs produktion && npx wrangler deploy",
     "deploy:staging": "npm run build && node scripts/deploy-guard.mjs staging && npx wrangler deploy --config wrangler.staging.jsonc && node scripts/deploy-zeuge.mjs",

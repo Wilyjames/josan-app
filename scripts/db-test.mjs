@@ -71,6 +71,7 @@
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { readdir, readFile } from "node:fs/promises";
+import { SUPABASE_DEKOR, SUPABASE_STANDARDRECHTE, migrationsReihenfolge, ohneSupabaseExtension } from "./lib/migrations-bootstrap.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -131,6 +132,23 @@ async function erwarteAffected(bez, sql, params, soll) {
     ko(bez, e);
   }
 }
+// Écriture directe refusée, QUEL QUE SOIT le verrou qui la refuse : pas de
+// GRANT (permission denied), ou GRANT reçu à la naissance de la table sur
+// Supabase mais aucune policy d'écriture (RLS : erreur à l'INSERT, 0 ligne à
+// l'UPDATE/DELETE). Depuis le décor SUPABASE_STANDARDRECHTE (M02, 26.10) le
+// banc porte les GRANTs d'origine de la plateforme : c'est la RLS qui tient.
+async function erwarteKeinSchreiben(bez, sql, params = []) {
+  try {
+    const r = await db.query(sql, params);
+    const n = Number(r.affectedRows ?? 0);
+    if (n === 0) ok(`${bez} (0 ligne : RLS)`);
+    else ko(`${bez} — ${n} ligne(s) écrite(s)`);
+  } catch (e) {
+    const msg = String(e.message || e);
+    if (/permission denied|row-level security/.test(msg)) ok(`${bez} (refusé : ${msg.split("\n")[0].slice(0, 90)})`);
+    else ko(`${bez} — refusé mais pour une autre raison`, e);
+  }
+}
 // Simule un client Supabase : rôle Postgres authenticated + claims JWT.
 async function als(rolle, sub) {
   await db.query(`reset role`);
@@ -156,46 +174,11 @@ abschnitt("Application des migrations + seed (prérequis)");
   // src/__tests__/push-kette-uhr-pglite.test.js : Vault en clair, net.http_post
   // retient la requete, cron.schedule range une ligne. Les « create extension »
   // pg_cron / pg_net sont retires du texte joue, le reste est le SQL du depot.
-  await db.exec(`
-    create schema if not exists extensions;
-    create extension if not exists pgcrypto schema extensions;
-    create schema if not exists vault;
-    create table vault.secrets (id uuid primary key default gen_random_uuid(), name text unique,
-      description text, secret text not null, created_at timestamptz default now());
-    create view vault.decrypted_secrets as select id, name, description, secret as decrypted_secret from vault.secrets;
-    create function vault.create_secret(new_secret text, new_name text default null,
-      new_description text default '', new_key_id uuid default null) returns uuid language sql as $$
-      insert into vault.secrets (name, description, secret) values (new_name, new_description, new_secret) returning id $$;
-    create schema if not exists cron;
-    create table cron.job (jobid bigserial primary key, jobname text unique, schedule text, command text, active boolean default true);
-    create table cron.job_run_details (runid bigserial primary key, end_time timestamptz);
-    create function cron.schedule(job_name text, schedule text, command text) returns bigint language sql as $$
-      insert into cron.job (jobname, schedule, command) values (job_name, schedule, command)
-      on conflict (jobname) do update set schedule = excluded.schedule, command = excluded.command
-      returning jobid $$;
-    create schema if not exists net;
-    create table net.aufrufe (id bigserial primary key, url text, body jsonb, headers jsonb, timeout int);
-    create table net._http_response (id bigint primary key, status_code int, timed_out boolean, error_msg text);
-    create function net.http_post(url text, body jsonb default '{}', params jsonb default '{}',
-      headers jsonb default '{}', timeout_milliseconds int default 5000) returns bigint language sql as $$
-      insert into net.aufrufe (url, body, headers, timeout) values (url, body, headers, timeout_milliseconds) returning id $$;
-    create schema if not exists supabase_migrations;
-    create table supabase_migrations.schema_migrations (version text primary key, statements text[], name text);
-  `);
-  const ohneSupabaseExtension = (sql) =>
-    sql.replace(/^create extension if not exists pg_(cron|net)\b[^;]*;$/gim, "-- (banc) extension retiree");
-  // L ORDRE DE LA PRODUCTION, PAS CELUI DES NOMS. Les deux migrations du
-  // 12.09 sont nees dans le meme commit (04063c104) : 20260912160000 (LN et
-  // Rechnungen) COMPLETE la table tankbeleg_zuordnungen que 20260912180000
-  // (Kraftstoff) POSE (« une table, un proprietaire », dit son commentaire).
-  // Par l ordre des noms, la premiere modifie une table qui n existe pas
-  // encore. La production les a recues Kraftstoff d abord ; le registre porte
-  // deja la version 20260912180000, on ne renomme donc pas : le banc joue
-  // l ordre reel.
-  const VORHER = { "20260912160000_ln_und_rechnungen_prozesstabellen.sql": "20260912180000_kv_kraftstoff_fuhrpark_je_vorgang_eine_zeile.sql" };
-  const dateien = (await readdir(MIGRATIONS)).filter((f) => f.endsWith(".sql")).sort()
-    .filter((f) => !Object.values(VORHER).includes(f))
-    .flatMap((f) => (VORHER[f] ? [VORHER[f], f] : [f]));
+  // Décor Supabase + ordre réel : scripts/lib/migrations-bootstrap.mjs (M01/M04),
+  // la même procédure que db-apply et docs/DB-BOOTSTRAP.md.
+  await db.exec(SUPABASE_DEKOR);
+  await db.exec(SUPABASE_STANDARDRECHTE);
+  const dateien = await migrationsReihenfolge(MIGRATIONS);
   for (const f of dateien) {
     try {
       await db.exec(ohneSupabaseExtension(await readFile(path.join(MIGRATIONS, f), "utf8")));
@@ -1306,7 +1289,11 @@ const A1 = rA1.anfrage_id;
 await alsServer();
 await erwarte("A1 eingereicht", `select status from public.kraftstoff_anfragen where id = $1`, [A1], "eingereicht");
 await erwarte("km serveur : 25×2 + 6 Umweg = 56", `select km_berechnet from public.kraftstoff_anfragen where id = $1`, [A1], 56);
-await erwarte("Vorschlag serveur : 56 km × 8 l/100 × 2 €/l = 8.96", `select betrag_vorschlag from public.kraftstoff_anfragen where id = $1`, [A1], "8.96");
+// M03 (26.10) : depuis 20261024150000 (Weg-Toleranz), le Vorschlag porte la
+// tolérance de trajet : absente → 5 % (le défaut de la maison), 0 réglé = 0,
+// sinon la valeur de state:fuelreq.verbrauchRegeln.wegToleranzProzent.
+// Les attentes d'avant (8.96, 2.40, 13.00) gelaient la formule d'hier.
+await erwarte("Vorschlag serveur : 56 km × 1,05 (Toleranz défaut 5 %) × 8 l/100 × 2 €/l = 9.41", `select betrag_vorschlag from public.kraftstoff_anfragen where id = $1`, [A1], "9.41");
 await erwarte("Umweg enregistré avec son grund", `select count(*) from public.kraftstoff_umwege where anfrage_id = $1 and grund = 'Material abholen'`, [A1], 1);
 await erwarte(
   "notification au rôle kraftstoff (anfrage eingereicht)",
@@ -1349,9 +1336,25 @@ const rOff = js(await un(`select public.kraftstoff_anfrage_einreichen($1::jsonb,
 const AOFF = rOff.anfrage_id;
 await alsServer();
 await erwarte("A2 : Besonderheit détectée (hors Schicht)", `select besonderheit from public.kraftstoff_anfragen where id = $1`, [A2], "true");
-await erwarte("A2 : Bus via app_config → 2.40", `select betrag_vorschlag from public.kraftstoff_anfragen where id = $1`, [A2], "2.40");
-await erwarte("A3 : verbrauch propre du véhicule (6,5) → 13.00", `select betrag_vorschlag from public.kraftstoff_anfragen where id = $1`, [A3], "13.00");
+await erwarte("A2 : Bus via app_config → 10 × 1,05 × 12/100 × 2 = 2.52", `select betrag_vorschlag from public.kraftstoff_anfragen where id = $1`, [A2], "2.52");
+await erwarte("A3 : verbrauch propre du véhicule (6,5) → 100 × 1,05 × 6,5/100 × 2 = 13.65", `select betrag_vorschlag from public.kraftstoff_anfragen where id = $1`, [A3], "13.65");
 await erwarte("A_OFF : offline (sans km) → Vorschlag null, calcul à la réception", `select km_berechnet is null and betrag_vorschlag is null from public.kraftstoff_anfragen where id = $1`, [AOFF], "true");
+// M03 : les deux autres branches du contrat — 0 explicite (formule d'hier)
+// et une valeur réglée (10 %). Le réglage est retiré ensuite : la suite
+// garde le défaut.
+for (const [tol, soll, rid] of [[0, "2.40", "req-p3-tol0"], [10, "2.64", "req-p3-tol10"]]) {
+  await db.query(`insert into public.app_state (key, value) values ('state:fuelreq', $1)
+    on conflict (key) do update set value = excluded.value`,
+    [JSON.stringify({ verbrauchRegeln: { wegToleranzProzent: tol } })]);
+  await als("mitarbeiter", U.ma1);
+  const rT = js(await un(`select public.kraftstoff_anfrage_einreichen($1::jsonb, $2) as r`, [JSON.stringify({
+    fahrzeug_id: FZ2, besonderheit_grund: "Toleranzprobe", hin_rueck: false, km_einfach: 10,
+  }), rid]));
+  await alsServer();
+  await erwarte(`Weg-Toleranz ${tol} % réglée → 10 km Bus = ${soll}`, `select betrag_vorschlag from public.kraftstoff_anfragen where id = $1`, [rT.anfrage_id], soll);
+  await db.query(`delete from public.kraftstoff_anfragen where id = $1`, [rT.anfrage_id]);
+}
+await db.query(`delete from public.app_state where key = 'state:fuelreq'`);
 
 // Idempotence de l'einreichen (rejeu de l'outbox offline).
 await als("mitarbeiter", U.ma1);
@@ -1378,8 +1381,8 @@ const BLG1 = rAn1.tankbeleg_id;
 await alsServer();
 await erwarte("A1 angenommen", `select status from public.kraftstoff_anfragen where id = $1`, [A1], "angenommen");
 await erwarte(
-  "les DEUX montants stockés et visibles (vorschlag 8.96 / freigegeben 20.00)",
-  `select betrag_vorschlag = 8.96 and betrag_freigegeben = 20.00 from public.kraftstoff_anfragen where id = $1`,
+  "les DEUX montants stockés et visibles (vorschlag 9.41 / freigegeben 20.00)",
+  `select betrag_vorschlag = 9.41 and betrag_freigegeben = 20.00 from public.kraftstoff_anfragen where id = $1`,
   [A1], "true"
 );
 await erwarte("bearbeiter + notiz documentés", `select bearbeiter_id = $2 and bearbeitung_notiz like '%B96%' from public.kraftstoff_anfragen where id = $1`, [A1, U.kraft], "true");
@@ -1618,7 +1621,7 @@ await erwarte(`… ses transactions (${totTx})`, `select count(*) from public.kr
 await erwarte(`… ses Tankbelege (${totBlg})`, `select count(*) from public.tankbelege`, [], totBlg);
 await erwarte("… et uniquement SON saldo", `select count(*) from public.ma_konten where mitarbeiter_id <> $1`, [M1], 0);
 await erwarte("… et uniquement SES bewegungen", `select count(*) from public.ma_konto_bewegungen where mitarbeiter_id <> $1`, [M1], 0);
-await erwarteFehler("aucune écriture directe (INSERT sans GRANT)", `insert into public.kraftstoff_anfragen (mitarbeiter_id, besonderheit, besonderheit_grund) values ('${M1}', true, 'x')`, [], "permission denied");
+await erwarteKeinSchreiben("aucune écriture directe (INSERT : ni policy ni GRANT)", `insert into public.kraftstoff_anfragen (mitarbeiter_id, besonderheit, besonderheit_grund) values ('${M1}', true, 'x')`);
 await als("mitarbeiter", U.ma2);
 await erwarte("l'autre MA ne voit RIEN des Anfragen de M1", `select count(*) from public.kraftstoff_anfragen`, [], 0);
 await erwarte("… ni ses transactions", `select count(*) from public.kraftstoff_transaktionen`, [], 0);
@@ -1628,7 +1631,7 @@ await erwarte("… mais bien SON propre saldo (-3.00)", `select saldo from publi
 // Direction / Statistiker : lecture überwacht, PAS d'écriture.
 await als("teamleiter", U.tl);
 await erwarte(`le Teamleiter lit tout (überwacht, ${totAnf})`, `select count(*) from public.kraftstoff_anfragen`, [], totAnf);
-await erwarteFehler("… mais ne modifie rien (aucun GRANT d'écriture)", `update public.kraftstoff_anfragen set betrag_freigegeben = 1 where mitarbeiter_id = '${M1}'`, [], "permission denied");
+await erwarteKeinSchreiben("… mais ne modifie rien (aucune policy d'écriture)", `update public.kraftstoff_anfragen set betrag_freigegeben = 1 where mitarbeiter_id = '${M1}'`);
 await als("geschaeftsfuehrung", U.gf);
 await erwarte(`la GF lit tout (${totBlg} Belege, saldi inclus)`, `select count(*) from public.tankbelege`, [], totBlg);
 await als("statistiker", U.stat);
@@ -1639,7 +1642,7 @@ await erwarte("l'Einsatzplaner (hors matrice §15) ne voit AUCUNE Anfrage", `sel
 // kraftstoff : rw via RPC uniquement — jamais en direct ; agrégats interdits.
 await als("kraftstoff", U.kraft);
 await erwarte(`le gestionnaire voit toutes les Anfragen (${totAnf})`, `select count(*) from public.kraftstoff_anfragen`, [], totAnf);
-await erwarteFehler("écriture directe interdite même au gestionnaire (RPC only)", `update public.kraftstoff_anfragen set betrag_freigegeben = 999 where id = '${A5}'`, [], "permission denied");
+await erwarteKeinSchreiben("écriture directe interdite même au gestionnaire (RPC only)", `update public.kraftstoff_anfragen set betrag_freigegeben = 999 where id = '${A5}'`);
 await erwarteFehler("agg_kraftstoff inaccessible aux clients (§3.4)", `select count(*) from public.agg_kraftstoff`, [], "permission denied");
 
 // anon : rien.
@@ -1851,7 +1854,7 @@ await als("mitarbeiter", U.ma1);
 await erwarte("un MA non-Sakra ne voit aucun LN", `select count(*) from public.leistungsnachweise`, [], 0);
 await als("ln_manager", U.lnman);
 await erwarte(`le LN-Manager lit tous les LN (${totLN})`, `select count(*) from public.leistungsnachweise`, [], totLN);
-await erwarteFehler("… mais aucune écriture directe (RPC only)", `update public.leistungsnachweise set status = 'akzeptiert' where id = '${LN2}'`, [], "permission denied");
+await erwarteKeinSchreiben("… mais aucune écriture directe (RPC only)", `update public.leistungsnachweise set status = 'akzeptiert' where id = '${LN2}'`);
 await als("geschaeftsfuehrung", U.gf);
 await erwarte("la GF lit les Rechnungen (ro, rentabilité)", `select count(*) >= 1 from public.rechnungen`, [], "true");
 await als("statistiker", U.stat);
@@ -2904,6 +2907,139 @@ for (const f of ["schicht_bestaetigen", "plan_woche_lesen", "glocke_senden", "ta
       where n.nspname = 'public' and p.proname = $1`, [f], "true");
 }
 await alsServer();
+
+// ---------------------------------------------------------------------------
+// E01 (26.10) — le backfill remplace les Zuweisungen d'une Schicht en UNE
+// transaction : version attendue, tout ou rien, bilan.
+// ---------------------------------------------------------------------------
+abschnitt("E01 — backfill_zuweisungen_ersetzen : atomique");
+{
+  await alsServer();
+  const bst = await wert(`insert into public.baustellen (name) values ('E01 Probe') returning id`);
+  const sch = await wert(`insert into public.schichten (baustelle_id, datum) values ($1, date '2026-11-02') returning id`, [bst]);
+  await db.query(`insert into public.zuweisungen (schicht_id, mitarbeiter_id, funktion) values ($1, $2, 'SIPO')`, [sch, M1]);
+  const ver = await wert(`select version from public.schichten where id = $1`, [sch]);
+  const zeilen = (arr) => JSON.stringify(arr);
+  const zw = async () => wert(`select string_agg(mitarbeiter_id::text || ':' || coalesce(funktion, ''), ',' order by mitarbeiter_id) from public.zuweisungen where schicht_id = $1`, [sch]);
+  const vorher = await zw();
+
+  await erwarteFehler("version attendue périmée → refus, rien supprimé",
+    `select public.backfill_zuweisungen_ersetzen($1, $2::jsonb, $3)`, [sch, zeilen([{ mitarbeiter_id: M2, funktion: "SAKRA" }]), ver + 99], "modifiée pendant le backfill");
+  await erwarte("… Zuweisungen intactes après refus de version", `select ${"$"}2::text = coalesce((select string_agg(mitarbeiter_id::text || ':' || coalesce(funktion, ''), ',' order by mitarbeiter_id) from public.zuweisungen where schicht_id = ${"$"}1), '')`, [sch, vorher], "true");
+
+  await erwarteFehler("ligne invalide (MA inexistant) au milieu → tout annulé",
+    `select public.backfill_zuweisungen_ersetzen($1, $2::jsonb, $3)`,
+    [sch, zeilen([{ mitarbeiter_id: M2, funktion: "SAKRA" }, { mitarbeiter_id: "00000000-0000-4000-8000-0000000000ff" }]), ver]);
+  await erwarte("… la suppression est annulée avec l'insertion (zéro perte)", `select count(*) from public.zuweisungen where schicht_id = $1 and mitarbeiter_id = $2`, [sch, M1], 1);
+
+  const r = js(await un(`select public.backfill_zuweisungen_ersetzen($1, $2::jsonb, $3) as r`,
+    [sch, zeilen([{ mitarbeiter_id: M2, funktion: "SAKRA", status: "bestaetigt", bestaetigte_version: 1 }, { mitarbeiter_id: M1, mit_auto: true }]), ver]));
+  if (r.geloescht === 1 && r.eingefuegt === 2) ok("remplacement : bilan rendu (1 supprimée, 2 insérées)");
+  else ko(`remplacement : bilan inattendu ${JSON.stringify(r)}`);
+  await erwarte("… les nouvelles Zuweisungen sont là", `select count(*) from public.zuweisungen where schicht_id = $1`, [sch], 2);
+  await erwarte("… statut et mit_auto repris", `select count(*) from public.zuweisungen where schicht_id = $1 and ((mitarbeiter_id = $2 and status = 'bestaetigt') or (mitarbeiter_id = $3 and mit_auto))`, [sch, M2, M1], 2);
+  const r0 = js(await un(`select public.backfill_zuweisungen_ersetzen($1, '[]'::jsonb) as r`, [sch]));
+  if (r0.geloescht === 2 && r0.eingefuegt === 0) ok("liste vide → la Schicht se vide (KV = vérité), bilan 2/0");
+  else ko(`liste vide : bilan inattendu ${JSON.stringify(r0)}`);
+  await erwarte("droit : authenticated n'exécute pas la RPC du backfill",
+    `select has_function_privilege('authenticated', 'public.backfill_zuweisungen_ersetzen(uuid, jsonb, integer)', 'EXECUTE')`, [], "false");
+  await erwarte("droit : service_role l'exécute",
+    `select has_function_privilege('service_role', 'public.backfill_zuweisungen_ersetzen(uuid, jsonb, integer)', 'EXECUTE')`, [], "true");
+  await db.query(`delete from public.schichten where id = $1`, [sch]);
+  await db.query(`delete from public.baustellen where id = $1`, [bst]);
+}
+
+// ---------------------------------------------------------------------------
+// D01 (26.10) — app_state_praefix_lesen : même famille que LIKE, même RLS,
+// mais l'index sert sous authenticated (LIKE n'est pas leakproof).
+// ---------------------------------------------------------------------------
+abschnitt("D01 — app_state_praefix_lesen : index sous RLS");
+{
+  await alsServer();
+  await db.query(`insert into public.app_state (key, value) values
+    ('state:eventlog_archiv_tag_2026-10-01', '{"a":1}'), ('state:eventlog_archiv_tag_2026-10-02', '{"a":2}'),
+    ('state:eventlogXarchivXtagX2026', '{"faux":1}'), ('state:eventlog_archiv', '{"kopf":1}'),
+    ('state:lohn_d01', '{"geheim":1}')
+    on conflict (key) do nothing`);
+  for (const [rolle, uid] of [["mitarbeiter", U.ma1], ["einsatzplaner", U.planer]]) {
+    await als(rolle, uid);
+    for (const p of ["state:eventlog_archiv_tag_", "state:", "state:lohn"]) {
+      const like = await wert(`select coalesce(string_agg(key, ',' order by key), '') from public.app_state where key like $1 || '%' and starts_with(key, $1)`, [p]);
+      await erwarte(`${rolle} · préfixe ${p} : RPC = LIKE (même RLS, même famille)`,
+        `select coalesce(string_agg(key, ',' order by key), '') from public.app_state_praefix_lesen($1)`, [p], like);
+    }
+  }
+  await als("mitarbeiter", U.ma1);
+  await erwarte("le joker _ n'élargit pas : la RPC rend la famille exacte",
+    `select count(*) from public.app_state_praefix_lesen('state:eventlog_archiv_tag_') where key = 'state:eventlogXarchivXtagX2026'`, [], 0);
+  await erwarte("p_limit borne la réponse", `select count(*) <= 1 from public.app_state_praefix_lesen('state:', 1)`, [], "true");
+  await erwarte("préfixe vide → rien (jamais toute la table)", `select count(*) from public.app_state_praefix_lesen('')`, [], 0);
+  await db.query(`set enable_seqscan = off`);
+  const plan = (await db.query(`explain select key, value from public.app_state where key ~>=~ 'state:eventlog_archiv_tag_' and key ~<~ ('state:eventlog_archiv_tag_' || chr(1114111))`)).rows.map((r) => Object.values(r)[0]).join(" ");
+  const planLike = (await db.query(`explain select key, value from public.app_state where key like 'state:eventlog\\_archiv\\_tag\\_%'`)).rows.map((r) => Object.values(r)[0]).join(" ");
+  await db.query(`reset enable_seqscan`);
+  if (/app_state_key_prefix_idx/.test(plan) && /Index Cond/.test(plan)) ok("sous authenticated, les bornes de motif prennent app_state_key_prefix_idx");
+  else ko(`bornes de motif sans index : ${plan.slice(0, 200)}`);
+  if (!/Index Cond: \(\(key ~>=~/.test(planLike)) ok("… et le LIKE, lui, ne le peut pas (filtre RLS d'abord) — le constat du 26.10");
+  else ko(`LIKE prend l'index sous RLS : le constat ne tient plus (${planLike.slice(0, 200)})`);
+  await alsServer();
+  await erwarte("M02 : authenticated n'exécute plus event_log_partition_anlegen (DDL definer sans contrôle)",
+    `select has_function_privilege('authenticated', 'public.event_log_partition_anlegen(date)', 'EXECUTE')`, [], "false");
+  await erwarte("droit : anon n'exécute pas app_state_praefix_lesen",
+    `select has_function_privilege('anon', 'public.app_state_praefix_lesen(text, integer)', 'EXECUTE')`, [], "false");
+  await db.query(`delete from public.app_state where key in ('state:eventlog_archiv_tag_2026-10-01', 'state:eventlog_archiv_tag_2026-10-02', 'state:eventlogXarchivXtagX2026', 'state:eventlog_archiv', 'state:lohn_d01')`);
+}
+
+// ---------------------------------------------------------------------------
+// D03 (26.10) — les six vues : invoker pour les deux sans filtre, lecture
+// seule pour les quatre projections definer. On rejoue d'abord le décor de
+// Supabase (ses privilèges par défaut donnent ALL à authenticated sur toute
+// vue neuve), on montre la faille, puis on rejoue la migration D03.
+// ---------------------------------------------------------------------------
+abschnitt("D03 — vues : RLS de l'appelant, aucune écriture");
+{
+  const VIEWS = ["urlaub_stand", "notation_regeln_stand", "team_kontakte", "mitarbeiter_bewertung", "ma_dokumente_meta", "stats_rentabilitaet_baustelle"];
+  const D03 = await readFile(path.join(MIGRATIONS, "20261026200000_d03_views_rechte.sql"), "utf8");
+  await db.exec(`grant all on ${VIEWS.map((v) => `public.${v}`).join(", ")} to authenticated;
+    alter view public.urlaub_stand reset (security_invoker); alter view public.notation_regeln_stand reset (security_invoker);`);
+  const telM2 = await wert(`select tel from public.mitarbeiter where id = $1`, [M2]);
+  await als("mitarbeiter", U.ma1);
+  await erwarteAffected("AVANT D03 : un MA réécrit le tel d'un collègue via team_kontakte (la faille)",
+    `update public.team_kontakte set tel = 'd03-faille' where id = $1`, [M2], 1);
+  await erwarte("AVANT D03 : un MA lit le solde de congés de tout le personnel via urlaub_stand",
+    `select count(*) from public.urlaub_stand`, [], await (async () => { await alsServer(); const n = await wert(`select count(*) from public.urlaub_konto`); await als("mitarbeiter", U.ma1); return n; })());
+  await alsServer();
+  await db.query(`update public.mitarbeiter set tel = $2 where id = $1`, [M2, telM2]);
+  await db.exec(D03);
+  ok("migration D03 rejouée (idempotente)");
+  for (const v of VIEWS) {
+    await erwarte(`${v} : authenticated n'a que SELECT`,
+      `select has_table_privilege('authenticated', 'public.${v}', 'SELECT')
+          and not has_table_privilege('authenticated', 'public.${v}', 'INSERT')
+          and not has_table_privilege('authenticated', 'public.${v}', 'UPDATE')
+          and not has_table_privilege('authenticated', 'public.${v}', 'DELETE')
+          and not has_table_privilege('authenticated', 'public.${v}', 'TRUNCATE')
+          and not has_table_privilege('anon', 'public.${v}', 'SELECT')`, [], "true");
+  }
+  await erwarte("urlaub_stand et notation_regeln_stand en security_invoker",
+    `select count(*) from pg_class where relname in ('urlaub_stand', 'notation_regeln_stand') and 'security_invoker=true' = any(reloptions)`, [], 2);
+  await db.query(`insert into public.notation_regeln (schluessel, wert, gueltig_ab) values ('d03.probe', '1'::jsonb, now() - interval '1 day') on conflict do nothing`);
+  const nRegeln = await wert(`select count(*) from public.notation_regeln_stand`);
+  if (Number(nRegeln) > 0) ok(`notation_regeln_stand porte ${nRegeln} règle(s) côté serveur`); else ko("notation_regeln_stand vide côté serveur — le test ne prouverait rien");
+  await als("mitarbeiter", U.ma1);
+  await erwarteFehler("APRÈS : team_kontakte refuse l'UPDATE d'un collègue",
+    `update public.team_kontakte set tel = 'd03' where id = $1`, [M2], "permission denied");
+  await erwarteFehler("APRÈS : mitarbeiter_bewertung refuse l'UPDATE de la note",
+    `update public.mitarbeiter_bewertung set zuverlaessigkeit = 5`, [], "permission denied");
+  await erwarte("APRÈS : MA ne lit que SON urlaub_stand (verboten : les autres)", `select count(*) from public.urlaub_stand`, [], 1);
+  await erwarte("APRÈS : MA ne lit pas notation_regeln_stand (bewertung.select requis)", `select count(*) from public.notation_regeln_stand`, [], 0);
+  await erwarte(`APRÈS : team_kontakte toujours lisible pour le MA (${erwMitarbeiterM1})`, `select count(*) from public.team_kontakte`, [], erwMitarbeiterM1);
+  await als("teamleiter", U.tl);
+  await erwarte("APRÈS : Teamleiter (urlaub.select) lit tout urlaub_stand (erlaubt)", `select count(*) from public.urlaub_stand`, [], 2);
+  await erwarte(`APRÈS : Teamleiter (bewertung.select) lit notation_regeln_stand (${nRegeln})`, `select count(*) from public.notation_regeln_stand`, [], nRegeln);
+  await alsServer();
+  await erwarte("tel du collègue intact", `select tel is not distinct from $2 from public.mitarbeiter where id = $1`, [M2, telM2], "true");
+}
 
 // ---------------------------------------------------------------------------
 // Bilan

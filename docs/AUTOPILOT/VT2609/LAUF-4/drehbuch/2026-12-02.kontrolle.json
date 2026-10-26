@@ -272,7 +272,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:ketten",
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "clefQuelle": "src/lib/ketten/repository.js:734"
      },
      {
@@ -307,7 +307,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:ketten",
       "clefQuelle": "src/lib/ketten/repository.js:734"
@@ -617,7 +617,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:ketten",
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "clefQuelle": "src/lib/ketten/repository.js:875"
      },
      {
@@ -654,7 +654,7 @@
      "motif": "Dieser Schritt ist bereits erledigt: er wird nicht zweimal ausgeführt.",
      "quelle": "src/lib/ketten/kette.js:100",
      "kollision": {
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:ketten",
       "clefQuelle": "src/lib/ketten/repository.js:875"
@@ -929,7 +929,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "lacune": "aucune écriture de magasin lue dans src/lib/ketten/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -953,7 +953,7 @@
      "motif": "Dieser Schritt ist bereits erledigt: er wird nicht zweimal ausgeführt.",
      "quelle": "src/lib/ketten/kette.js:100",
      "kollision": {
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/lib/ketten/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
@@ -1237,7 +1237,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "lacune": "aucune écriture de magasin lue dans src/lib/ketten/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -1272,7 +1272,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/lib/ketten/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
@@ -1593,7 +1593,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:ketten",
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "clefQuelle": "src/lib/ketten/repository.js:680"
      },
      {
@@ -1628,7 +1628,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:ketten",
       "clefQuelle": "src/lib/ketten/repository.js:680"
@@ -1922,7 +1922,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -1957,7 +1957,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
@@ -2299,7 +2299,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:nichtkonformitaeten",
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "clefQuelle": "src/lib/audit/nichtkonformitaeten.js:536"
      },
      {
@@ -2336,7 +2336,7 @@
      "motif": "Dieselbe Nichtkonformität ist für dieses Objekt schon offen: sie wird nicht ein zweites Mal erfasst.",
      "quelle": "src/lib/audit/nichtkonformitaeten.js:97",
      "kollision": {
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:nichtkonformitaeten",
       "clefQuelle": "src/lib/audit/nichtkonformitaeten.js:536"
@@ -2625,7 +2625,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:nichtkonformitaeten",
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "clefQuelle": "src/lib/audit/nichtkonformitaeten.js:536"
      },
      {
@@ -2660,7 +2660,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:nichtkonformitaeten",
       "clefQuelle": "src/lib/audit/nichtkonformitaeten.js:536"
@@ -3696,7 +3696,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:ketten",
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "clefQuelle": "src/lib/ketten/repository.js:1028"
      },
      {
@@ -3720,7 +3720,7 @@
      "motif": "Diese Kette ist schon abgebrochen.",
      "quelle": "src/lib/ketten/repository.js:212",
      "kollision": {
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:ketten",
       "clefQuelle": "src/lib/ketten/repository.js:1028"
@@ -4114,7 +4114,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:ketten",
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "clefQuelle": "src/lib/ketten/repository.js:1004"
      },
      {
@@ -4151,7 +4151,7 @@
      "motif": "Dieser Schritt ist nicht fehlgeschlagen: es gibt nichts zu wiederholen.",
      "quelle": "src/lib/ketten/kette.js:102",
      "kollision": {
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:ketten",
       "clefQuelle": "src/lib/ketten/repository.js:1004"
@@ -4365,7 +4365,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:antraege",
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "clefQuelle": "src/modules/zeitbefund/repository.js:1219"
      },
      {
@@ -4402,7 +4402,7 @@
      "motif": "Diesen Abwesenheits-Eintrag des Büros gibt es nicht",
      "quelle": "src/modules/zeitbefund/repository.js:1328",
      "kollision": {
-      "quelle": "src/supabase.js:348",
+      "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:antraege",
       "clefQuelle": "src/modules/zeitbefund/repository.js:1219"
