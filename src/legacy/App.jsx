@@ -126,7 +126,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import SitzungsWache from "../components/SitzungsWache.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 import { qualisVon, qualisMit, qualisOhne, qualisMitDatei, qualisAusLesung, QUALIS_UNGELESEN_TEXT } from "../lib/qualisStand.js";
-import { frischGelesen, kontoAktuell, sGetViele } from "../lib/storage.js";
+import { frischGelesen, kontoAktuell } from "../lib/storage.js";
 import { anzeigeDokumente } from "../lib/unterwegs-mappe.js";
 // ============================================================
 //  W5 · 30.09.2026 — L'INTÉGRATION DE LA PHASE W (clause 241).
@@ -607,7 +607,7 @@ import { baustellenLoeschplan, baustelleSidecarsLoeschen, nachDuplikationReindex
   DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER, nachZeilenLoeschungReindexieren } from "../lib/baustelleCascade.js";
 import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel } from "../lib/vertrag.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
-import { setGlobalDemo, kuerzlichGeschrieben, antwortAnwenden } from "../lib/storage.js";
+import { setGlobalDemo, kuerzlichGeschrieben, antwortAnwenden, sGetViele } from "../lib/storage.js";   // W2 P03 : sGetViele (relecture groupée)
 import TutorialHost, { TutorialLeiste } from "../modules/tutorial/TutorialHost.jsx";
 import { tutorialAuftrag, tutorialBeenden } from "../modules/tutorial/sitzung.js";
 import { demoRolle as tutorialRolle } from "../lib/tutorial/welt.js";
