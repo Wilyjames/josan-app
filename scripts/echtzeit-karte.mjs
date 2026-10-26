@@ -127,6 +127,8 @@ function lesungen(abs, code, info, qkName, offen = [], istKnoten = () => false) 
     if ((t = nach.match(/^\[\s*["'`]([\w:-]+)["'`]/))) wurzeln = [t[1]];
     else if ((t = nach.match(/^\[\s*\.\.\.\s*([A-Za-z_$][\w$]*)/))) wurzeln = [...(qkName.get(t[1]) || [])];
     else if ((t = nach.match(/^([A-Za-z_$][\w$]*)/))) wurzeln = [...(qkName.get(t[1]) || [])];
+    // `cond ? [...A_QK, "nur", …] : A_QK` : les deux branches partagent la racine de la première.
+    if (!wurzeln.length && (t = nach.match(/^[A-Za-z_$][\w$.]*\s*\?\s*\[\s*\.\.\.\s*([A-Za-z_$][\w$]*)/))) wurzeln = [...(qkName.get(t[1]) || [])];
     if (!wurzeln.length) { offen.push(relative(RACINE, abs).split("\\").join("/") + " · queryKey: " + nach.split("\n")[0].slice(0, 50)); continue; }
     const rest = code.slice(m.index, m.index + 900);
     const naechste = rest.indexOf("queryKey", 9);

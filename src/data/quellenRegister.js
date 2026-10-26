@@ -87,7 +87,7 @@ export const QUELLEN_REGISTER = Object.freeze({
           schreiber: [{ wer: "wocheAblage.ablegen → plan_woche_schreiben", bedingung: "read_from=tables" }],
           kopie: "kv:plan:week:<tag> (kvKopie)", topic: [KV_RT],
           gewinntBeiAbweichung: "kv", abgleich: "tabellenAbgleichen" },
-        code: [{ datei: "src/data/repositories/planung.js", muster: "const w = await tabellenLesen\\(tag\\);" },
+        code: [{ datei: "src/data/repositories/planung.js", muster: "const \\[w, ausKv\\] = await Promise.all\\(\\[tabellenLesen\\(tag\\)" },
           { datei: "src/data/repositories/planung.js", muster: "abgleichBeimLesen\\(\"planung\"\\)" }],
       },
       wocheSchreiben: {
