@@ -258,7 +258,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
   // 06.09.2026 · DÉCISION 42 — la fenêtre vive est-elle PLEINE ? Le drapeau
   // se prend sur la liste BRUTE, avant le filtre de domaine : une part d'une
   // fenêtre pleine reste un plancher (`zaehler.js`).
-  const [voll, setVoll] = useState(false);
+  const [voll, setVoll] = useState(false);  const [unvollstaendig, setUnvollstaendig] = useState(false);   // W2 P16 : une lecture coupée ou tombée se DIT à l'écran (verlauf.js#verlaufMarkiert), pas seulement à la console
 
   useEffect(() => {
     let ok = true;
@@ -282,7 +282,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
       // AUSSI l'archive — la fenêtre se vide par paquets et n'est plus toujours
       // pleine à l'entrée près.
       setVoll(fensterVoll(live, undefined, (arch || []).length > 0));  if (stand == null || stand > 0) setVoll(true);   // OPT-02 : l'archive n'est plus CHARGÉE à l'ouverture, donc sa longueur ne dit plus si elle existe — le COMPTE le dit, et un compte inconnu penche du côté prudent (« 500+ », jamais un chiffre qui se lirait comme un total)
-      setAlle(nur(live)); setArchiv(nur(arch)); setLaedt(false);  setArchivStand(nurKey && stand !== 0 ? null : stand);   // OPT-02 : `arch` est vide tant que personne n'a cliqué — et le COMPTE, lui, est su · relecture T5 : le compteur compte TOUS les domaines ; une vue bornée (Verwaltung) ne le montre pas, sauf vide
+      setUnvollstaendig(!!(live && live.unvollstaendig) || !!(arch && arch.unvollstaendig));  setAlle(nur(live)); setArchiv(nur(arch)); setLaedt(false);  setArchivStand(nurKey && stand !== 0 ? null : stand);   // OPT-02 : `arch` est vide tant que personne n'a cliqué — et le COMPTE, lui, est su · relecture T5 : le compteur compte TOUS les domaines ; une vue bornée (Verwaltung) ne le montre pas, sauf vide
     })().catch(() => setLaedt(false));
     return () => { ok = false; };
   }, [nurKey, mitArchiv, verlaufSpanne(fPeriode, { tag: fTag, woche: fWoche, monat: fMonat, jahr: fJahr }).von, verlaufSpanne(fPeriode, { tag: fTag, woche: fWoche, monat: fMonat, jahr: fJahr }).bis]);   // OPT-01 : on se rejoue quand les BORNES changent — et PAS quand l'effet sème ses propres champs (« alle » ne porte aucune borne, donc le semis ne relit rien) · OPT-02 : et au CLIC sur l'archive, qui est le moment où ses entrées se lisent
@@ -496,7 +496,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
                 qu'un plancher — sans filtre, la tuile dirait « 500+ » et cette
                 ligne « 500 » sur le même écran. Archive dépliée, le compte est
                 entier : le « + » tombe de lui-même. */}
-            <b>{eintraegeAnzeige(gefiltert.length, voll && !mitArchiv)}</b> {tt("Einträge")}
+            <b>{eintraegeAnzeige(gefiltert.length, voll && !mitArchiv)}</b> {tt("Einträge")}{unvollstaendig ? <span className="vlf-luecke" role="status"> · ⚠ {tt("unvollständig gelesen — der Speicher hat nicht alles geliefert")}</span> : null}
             {gefiltert.length > limit
               ? <span>· {tt("angezeigt")}: <b>{limit}</b></span> : null}
           </div>
