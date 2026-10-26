@@ -259,7 +259,7 @@ describe("R03 · A13 — les quatre portes d'argent du territoire laissent leur 
       const bw = await kraftstoffRepository.vorschussFehlend(
         { transaktionId: tx.id, grund: "Schicht storniert, Geld nicht zurueck" },
         "Wilfrid", "kraftstoff");
-      expect(bw.betrag, "la dette doit etre NEGATIVE au compte de l'homme").toBe(-50);
+      expect(bw.betrag, "la dette doit etre NEGATIVE au compte de l'homme").toBe(-40); // 27.10.2026 (audit défaut 1) : le Beleg de 40 € a déjà porté −10 € — seul le reste (−40) s'écrit, la dette totale vaut les 50 € reçus
       const e = await eintragVon("vorschuss_fehlend", tx.id);
       expect(e, "50,00 EUR portes au debit sans une ligne").toBeTruthy();
       expect(e.details.betrag).toBe(50);
