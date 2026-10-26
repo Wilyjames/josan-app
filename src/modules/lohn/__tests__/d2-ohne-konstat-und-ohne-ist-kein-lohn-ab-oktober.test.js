@@ -14,6 +14,8 @@ import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { lohnVoll, statusWirkung, konstatOffen, KONSTAT_PFLICHT_AB, KONSTAT_OFFEN } from "../../../lib/lohn.js";
 import { nachweisMonat } from "../nachweis.js";
 import { berechneLohnMonat, lohnkostenJeBaustelle } from "../logic.js";
+import { setDurchfuehrung } from "../../../lib/woche.js";
+import { welt, einsaetzeVon } from "./e2b-welt.js";
 
 const NAME = "P-D2";
 const SD = { mitarbeiter: [{ id: "u1", name: NAME, vertrag: "teilzeit_80" }], loehne: { u1: { std: 18 } } };
@@ -23,7 +25,7 @@ const schicht = (monday, { durchgefuehrt, status = "", id } = {}) => {
   const e = { id: id || "d2-" + monday.getTime() + "-" + status, name: NAME, date: d, monday, tag: 1, funktion: "100 SI",
     von: "07:00", bis: "15:00", net: 450, uhrzeit: "07:00-15:00", baustelle: "P-D2",
     status, wirk: statusWirkung(status) };
-  if (durchgefuehrt !== undefined) e.durchgefuehrt = durchgefuehrt;
+  if (durchgefuehrt !== undefined) { e.durchgefuehrt = durchgefuehrt; e.konstatOffen = !durchgefuehrt; }   // ce que pose weekEinsaetze, état chargé
   return e;
 };
 const SEPT = new Date(2026, 8, 28);   // mardi 29.09 — mois payé
@@ -109,5 +111,19 @@ describe("D2 KETTE — paie, Stundenzettel et chantier disent la même chose", (
     const ist = { [OFFEN.id]: IST };
     const res = berechneLohnMonat({ einsaetze: ALLE, sd: SD, konfig: {}, ist, monat: "2026-10" });
     expect(res.rows[0].brutto).toBe(GRUND + 99);
+  });
+});
+
+describe("D2 SOURCE — weekEinsaetze marque la Schicht, et seulement quand l'état est chargé", () => {
+  it("sans état de Durchführung posé, la porte reste muette (banc, import, démo hors app)", () => {
+    const ein = einsaetzeVon(welt());
+    expect(ein.length).toBeGreaterThan(0);
+    expect(ein.some((e) => e.konstatOffen)).toBe(false);
+  });
+  it("état posé (même vide) : chaque Schicht sans constat est marquée « offen »", () => {
+    setDurchfuehrung({});
+    const ein = einsaetzeVon(welt()).filter((e) => e.wirk && e.wirk.zuschl);
+    expect(ein.length).toBeGreaterThan(0);
+    expect(ein.every((e) => e.konstatOffen === true)).toBe(true);
   });
 });

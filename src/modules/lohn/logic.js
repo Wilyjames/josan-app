@@ -26,7 +26,7 @@
 // Les trois dernières portes qui l'appelaient (la ligne du mois, les
 // catégories payées du mois, celles du Verlauf) passent par `lohnStamm` —
 // la porte unique de la paie, qui connaît aussi celui qui vient de partir.
-import { lohnVoll, zuschlaegeFuer, statusWirkung, lohnStamm, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, regelGiltAm, vmaRegelAm, vmaTagesSatz, mindestAufstockung, MINDEST_PFLICHT_AB, ausfallZuschlagAltRecht, KONSTAT_OFFEN } from "../../lib/lohn.js";
+import { lohnVoll, zuschlaegeFuer, statusWirkung, lohnStamm, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, regelGiltAm, vmaRegelAm, vmaTagesSatz, mindestAufstockung, MINDEST_PFLICHT_AB, ausfallZuschlagAltRecht, konstatOffen } from "../../lib/lohn.js";
 import { gleicherName, namensSchluessel } from "../../lib/format.js";
 import { zuschlaegeErlaubt } from "../../lib/vertrag.js";
 import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js";
@@ -236,7 +236,7 @@ export function lohnEinsatz(sd, konfig, e, istRec) {
     zuschlaege,           // { list:[{name,proz,h,eur}], sum }
     brutto,
     netMin: base.net,
-    ausfallBezahlt, konstatOffen: base.wirk === KONSTAT_OFFEN,   // D2 : attend son constat — hors de la paie tant que ce n'est pas tranché
+    ausfallBezahlt,   // D2 : une Schicht qui attend son constat n'arrive pas ici — les portes la retiennent avant (`konstatOffen`)
     ist: base.ist,        // true = heures IST (pointage) utilisées
     // n°275 (balayage de famille) : la PLAGE effectivement retenue voyage avec
     // le montant. Sans elle, les écrans reprenaient `e.uhrzeit` — le plan — à
@@ -326,7 +326,7 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
     if (!e || !e.date) continue;
     if (monat && monthKey(e.date) !== monat) continue;
     if (!zaehltMit(e, K, statusMap)) continue;
-    const L = lohnEinsatz(sd, K, e, karte.istFuer(e)); if (L.konstatOffen) continue;
+    if (konstatOffen(e, karte.istFuer(e), e.date)) continue; const L = lohnEinsatz(sd, K, e, karte.istFuer(e));   // D2
     // n°321 — DEUX PORTES REMPLISSENT CETTE CARTE, ET ELLES NE POSAIENT PAS LA
     // MÊME CLÉ. Ici le nom de la CELLULE du plan (déjà `clean`é par
     // weekEinsaetze) ; vingt lignes plus bas, celui des STAMMDATEN, qui ne
@@ -533,7 +533,7 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
     const key = periodenKey(e.date, periode);
     if (key == null) continue;
     merkeMonat(key, monthKey(e.date));
-    const L = lohnEinsatz(sd, K, e, karte.istFuer(e)); if (L.konstatOffen) continue;
+    if (konstatOffen(e, karte.istFuer(e), e.date)) continue; const L = lohnEinsatz(sd, K, e, karte.istFuer(e));   // D2
     const g = groups[key] || (groups[key] = {
       key, titel: periodenTitel(key, periode), n: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, einsatzStd: 0,
       zuschlaege: {},
@@ -673,7 +673,7 @@ export function maMonatDetail({ einsaetze = [], sd, konfig, ist = {}, name, mona
     if (!e || !gleicherName(e.name, name) || !e.date) continue;
     if (monat && monthKey(e.date) !== monat) continue;
     if (!zaehltMit(e, K, statusMap)) continue;
-    { const L = lohnEinsatz(sd, K, e, karte.istFuer(e)); if (!L.konstatOffen) rows.push({ ...e, L }); }   // D2
+    if (!konstatOffen(e, karte.istFuer(e), e.date)) rows.push({ ...e, L: lohnEinsatz(sd, K, e, karte.istFuer(e)) });   // D2
   }
   rows.sort((a, b) => a.date - b.date);
   return rows;
@@ -1815,7 +1815,7 @@ export function lohnkostenJeBaustelle({ einsaetze = [], sd, konfig = null, ist =
     if (!e || !e.date) continue;
     if (!inPeriode(monthKey(e.date))) continue;
     if (!zaehltMit(e, K, statusMap)) continue;
-    const L = lohnEinsatz(sd, K, e, karte.istFuer(e)); if (L.konstatOffen) continue;
+    if (konstatOffen(e, karte.istFuer(e), e.date)) continue; const L = lohnEinsatz(sd, K, e, karte.istFuer(e));   // D2
     const b = String(e.baustelle == null ? "" : e.baustelle).trim() || "(ohne Baustelle)"; const k = monthKey(e.date) + "|" + namensSchluessel(e.name);
     const g = baustellen[b] || (baustellen[b] = { baustelle: b, count: 0, minuten: 0, grund: 0, zuschlagSum: 0, zuschlaege: {}, gesamt: 0 });
     g.count += 1; g.minuten += L.netMin; g.grund += L.grund; g.zuschlagSum += L.zuschlaege.sum; teil(k + "|G", null, b, L.grund);
