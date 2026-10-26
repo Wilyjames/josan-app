@@ -1,0 +1,285 @@
+// ============================================================
+//  lnwPlanEingaben — 26.10.2026 · W2 : UNE SEULE ROUTINE POUR LE LN DU PLAN.
+//
+//  Le Leistungsnachweis d'une grappe se composait par DEUX chemins :
+//  l'écran (LnwTab → LnwVorbereitung) avec le matériel, la Sakra du jour, les
+//  quantités déclarées et les numéros du Kasten, et le planFolger (dérivation
+//  automatique, Wortlaut 452/516) SANS eux. Les deux rangeaient leur fassung
+//  par la même porte `nachfuehren` : à chaque passage l'une remplaçait
+//  l'autre (mesuré sur Staging : la version du planFolger n'avait ni les
+//  mètres de la FA ni leurs Pflichtangaben).
+//
+//  Tout ce que le plan apporte au LN se lit ICI, une fois, pour les deux :
+//  les entrées du plan (`lnwPlanEingaben`), les Personalnummern, l'en-tête,
+//  la clé du chantier, les Pflichtangaben que la dérivation ajoute, et le
+//  brouillon lui-même (`lnwPlanFassung`). Fonctions pures.
+//
+//  Les heures sont celles du WOCHENPLAN (Wilfrid, 26.10.2026 : « le
+//  Ln-vorbereitung doit suivre les heures mit ds le wochenplan..mais le ln
+//  manager peut les changer a sa guise...le istzeiten n a erstmal rien avoir
+//  avec »). L'Ist n'entre que par le réglage du Kunde `lnwMitIstzeiten`.
+// ============================================================
+import { kundeEntscheidung, lnwTypAusName, LNW_FWD, normKunde } from "./kunden.js";
+import { lnwVorbereiten, lnwMitIstzeiten } from "./lnw.js";
+import { postfachDerGruppe, gruppenKaesten } from "./checkliste.js";
+import { dokumentEmpfaenger, EMPFANG_GRUND } from "./dokument/teilen.js";
+import { zuErgaenzenEintrag } from "./dokument/objekt.js";
+import { isoDay, dayDate } from "./dates.js";
+import { sidFuer } from "./schichtId.js";
+import { schichtInhalt, schichtHatInhalt } from "./planStand.js";
+import { materialAusPlan, nachweisMaterial, KOPF_FELDER } from "./nachweis.js";
+
+const txt = (v) => String(v == null ? "" : v).trim();
+const clean = txt;
+
+/** Le `sid` d'un Einsatz : celui qu'il porte, sinon celui de sa cellule
+ *  (`week.blocks[block].days[tag].sid`), sinon le dérivé stable, comme
+ *  `unpackWeek` le dérive. Le `sid` ne voyage pas avec `weekEinsaetze` (F1). */
+export function schichtSid(e) {
+  if (!e) return null;
+  if (txt(e.sid)) return txt(e.sid);
+  const w = e.week && typeof e.week === "object" ? e.week : null;
+  const tag = txt(e.weekTag) || txt(w && w.tag);
+  const D = w && Array.isArray(w.blocks) && w.blocks[e.block] && w.blocks[e.block].days ? w.blocks[e.block].days[e.tag] : null;
+  return sidFuer(D && D.sid, tag, e.block, e.tag);
+}
+
+
+/** Les motifs, en allemand, des Pflichtangaben que la dérivation ouvre dans
+ *  le document au lieu de le refuser (516). L'écran les passe à `tt()`. */
+export const PLANFOLGER_OFFEN = Object.freeze({
+  lnwTyp: "LNW-Typ des Kunden bestätigen",
+  lnwTypGrund: "Für diesen Kunden ist in den Stammdaten kein LNW-Typ geregelt. Der Nachweis wurde auf dem Standard-Vordruck angelegt; der Typ ist beim Kunden zu bestätigen.",
+  kunde: "Auftraggeber",
+  kundeGrund: "Im Wochenplan trägt diese Baustelle keinen Kunden.",
+  sakra: "Sakra",
+  sakraGrund: "Auf keiner Schicht dieser Baustelle ist eine Sakra geplant. Der Nachweis geht an das ganze Team, bis eine Sakra eingetragen ist.",
+});
+
+
+/** Le gabarit par défaut quand ni les Stammdaten ni le nom ne le disent. */
+export const PLANFOLGER_STANDARD_TYP = LNW_FWD;
+
+
+/** La marque que le registre pose à une grappe dont le plan n'a pas de Kunde. */
+export const OHNE_KUNDE = "— ohne Kunde —";
+
+
+/**
+ *  Le Kunde avec lequel le Leistungsnachweis se dérive, et ce qui reste
+ *  ouvert : `{ kunde, offen[], vorgabe }`. `vorgabe` vaut `"stammdaten"`
+ *  (réglé), `"name"` (déduit du nom), `"standard"` (défaut FWD). Pur.
+ */
+export function kundeFuerPlan(sd, name) {
+  const n = txt(name) === OHNE_KUNDE ? "" : txt(name);
+  const k = kundeEntscheidung(sd, n);
+  if (k && k.geregelt && k.kunde) return { kunde: k.kunde, offen: [], vorgabe: k.quelle || "stammdaten" };
+  const offen = [];
+  const ausName = lnwTypAusName(n);
+  const basis = (k && k.kunde) || normKunde({ name: n || "" });
+  const kunde = { ...basis, name: txt(basis && basis.name) || n, lnwTyp: ausName || PLANFOLGER_STANDARD_TYP };
+  if (!n) offen.push(zuErgaenzenEintrag({ feld: "auftraggeber", label: PLANFOLGER_OFFEN.kunde, pflicht: true, grund: PLANFOLGER_OFFEN.kundeGrund }));
+  offen.push(zuErgaenzenEintrag({ feld: "lnwTyp", label: PLANFOLGER_OFFEN.lnwTyp, pflicht: true, grund: PLANFOLGER_OFFEN.lnwTypGrund }));
+  return { kunde, offen, vorgabe: ausName ? "name" : "standard" };
+}
+
+
+/** Les Einsätze d'un bund, la date en ISO (comme l'écran de la Disposition). */
+export function einsaetzeIso(bund) {
+  // 516 : le `sid` voyage ici ; c'est par lui que l'écran Leistungsnachweises
+  // retrouve la pièce (`lnwEntwurf` pose `sids`).
+  return (bund && Array.isArray(bund.einsaetze) ? bund.einsaetze : []).map((e) => ({
+    ...e, sid: schichtSid(e), datum: e && e.datum instanceof Date ? isoDay(e.datum) : txt(e && e.datum),
+  }));
+}
+
+
+const LEER = Object.freeze({ material: null, sakraProTag: null, gemeldetProTag: null, bemerkungProTag: null, kopfKasten: null, planStaende: null });
+
+/**
+ *  CE QUE LE PLAN APPORTE AU LN, au-delà des Einsätze — repris tel quel de
+ *  LnwTab (30.09.2026 · P5, clause 237 ; 01.10.2026 ; Wortlaut 410 ① ;
+ *  BUGS-947 S157-1).  au Kasten,  au jour, la date de chaque case. RIEN NE S'INVENTE :
+ *  un Kasten sans  n'ajoute aucune ligne ; un jour sans 
+ *  n'écrit aucune clé.  partout quand la grappe n'est pas lue.
+ */
+export function lnwPlanEingaben(weeks, gruppe) {
+  if (!gruppe) return { ...LEER };
+  // 01.10.2026 · Wilfrid : le matériel se planifie UNE fois, au Kasten. Les
+  // jours de la grappe donnent la commande (`materialAusPlan`), puis chaque
+  // Kasten ajoute ce qui avait été saisi au Schicht-Detail avant ce jour et
+  // que le plan ne porte pas (`nachweisMaterial`), avec son statut posé.
+  const planTage = [];
+  const proKasten = [];
+  const sakraProTag = {};
+  const gemeldetProTag = {};
+  const bemerkungProTag = {};
+  // Wortlaut 410 ① : la date du dernier changement de CHAQUE case de la
+  // grappe, même vide (vider une Schicht est un changement du plan). Elle
+  // est lue, jamais calculée ici : `lnwStand.js` tranche.
+  const planStaende = [];
+  for (const { kasten, week: w } of gruppenKaesten(weeks, gruppe)) {
+    const b = w && Array.isArray(w.blocks) ? w.blocks[Number(kasten.bi)] : null;
+    if (!b) continue;
+    proKasten.push(b.nachweis || null);
+    const tage = Array.isArray(b.days) ? b.days : [];
+    for (let d = 0; d < tage.length; d += 1) {
+      const iso = isoDay(dayDate(w.monday, d));
+      if (iso) planTage.push({ datum: iso, mat: (Array.isArray(b.mat) ? b.mat : []).filter((m) => Number(m && m.tag != null ? m.tag : 0) === d) });
+      if (iso && tage[d]) {
+        planStaende.push({
+          sid: tage[d].sid || null, datum: iso, stand: tage[d].stand || null,
+          inhalt: schichtHatInhalt(schichtInhalt(b, d)),
+        });
+      }
+    }
+    for (let d = 0; d < tage.length; d += 1) {
+      const lnw = tage[d] && tage[d].z && tage[d].z.lnw ? tage[d].z.lnw : null;
+      if (!lnw) continue;
+      const iso = isoDay(dayDate(w.monday, d));
+      if (!iso) continue;
+      if (clean(lnw.sakra)) sakraProTag[iso] = clean(lnw.sakra);
+      if (lnw.gemeldet && typeof lnw.gemeldet === "object") gemeldetProTag[iso] = lnw.gemeldet;
+      if (clean(lnw.bemerkung)) bemerkungProTag[iso] = clean(lnw.bemerkung);
+    }
+  }
+  const plan = materialAusPlan(planTage);
+  const material = [];
+  for (const [kIdx, nw] of (proKasten.length ? proKasten : [null]).entries()) {
+    for (const z of nachweisMaterial(nw, plan)) {
+      // Une ligne du plan vaut pour toute la grappe : elle ne s'écrit qu'une
+      // fois, même si plusieurs Kästen la portent ; son statut posé, lui,
+      // vient du Kasten qui l'a posé.
+      // ------------------------------------------------------------
+      //  16.10.2026 · BUGS-947 S157-1 — LA FUSION DÉBORDAIT SUR LES LIGNES
+      //  « alt ». La clé de dédoublonnage couvrait les deux sources : deux
+      //  Kästen portant chacun une ligne saisie à la main avec le même
+      //  artikel, les mêmes bornes et la même quantité se repliaient en UNE
+      //  seule ligne — une commande de deux chantiers lue comme une. Or le
+      //  commentaire ci-dessus ne promet la fusion que des lignes DU PLAN :
+      //  celles-là sont la même ligne, vue depuis plusieurs Kästen. Une
+      //  ligne « alt » appartient à SON Kasten, et son index entre dans la clé.
+      // ------------------------------------------------------------
+      const k = (z.quelle === "plan" ? "plan|" : `alt|${kIdx}|`) + JSON.stringify([z.artikel, z.von, z.bis, z.menge]);
+      const i = material.findIndex((x) => x.__k === k);
+      if (i < 0) material.push({ ...z, __k: k });
+      else if (z.statusProTag) material[i] = { ...material[i], statusProTag: { ...(material[i].statusProTag || {}), ...z.statusProTag } };
+    }
+  }
+  for (const z of material) delete z.__k;
+  // Les numéros du donneur d'ordre saisis au Kasten (`block.nachweis.kopf`) :
+  // jusqu'ici l'écran ne les lisait PAS, et un numéro tapé n'arrivait jamais
+  // sur le Nachweis. Le premier Kasten qui porte un champ le donne.
+  const kopfKasten = {};
+  for (const nw of proKasten) {
+    const k = nw && nw.kopf ? nw.kopf : null;
+    if (!k) continue;
+    for (const f of KOPF_FELDER) if (f !== "anr" && !kopfKasten[f] && clean(k[f])) kopfKasten[f] = clean(k[f]);
+  }
+  return { material, sakraProTag, gemeldetProTag, bemerkungProTag, kopfKasten, planStaende };
+}
+
+/** La table des Personalnummern, par NOM, depuis les Stammdaten. 
+ *  quand les Stammdaten ne sont pas lues (une table vide dirait « aucun n'a
+ *  de numéro », un fait non mesuré). */
+export function lnwPersonalnummern(sd) {
+  const liste = sd && Array.isArray(sd.mitarbeiter) ? sd.mitarbeiter : null;
+  if (!liste) return null;
+  const t = {};
+  for (const m of liste) if (m && clean(m.name) && clean(m.personalnr)) t[clean(m.name)] = clean(m.personalnr);
+  return t;
+}
+
+/**
+ *  L'EN-TÊTE DU LN. Les numéros saisis au Kasten d'abord ; ce que le plan
+ *  porte (A-Nummer, titre, adresse) les complète. Le Kasten qui parle est le
+ *  PREMIER de la grappe — celui dont la clé nomme la pièce (`baustelleKey`).
+ *  BUGS-947/S055-5 : l'Auftraggeber s'écrit comme la fiche des Stammdaten
+ *  quand elle est retrouvée, sinon comme le plan.
+ */
+export function lnwPlanKopf({ kasten = null, kopfKasten = null, kunde = null, kundeName = "", baustelle = "", anrs = null } = {}) {
+  const k = kasten || {};
+  const kk = kopfKasten || {};
+  return {
+    ...kk,
+    ...(kk.ort ? {} : { ort: clean(k.addr) }),
+    auftraggeber: clean(kunde && kunde.name) || clean(kundeName),
+    baustelle: clean(baustelle) || clean(k.title),
+    // Une grappe à PLUSIEURS A-Nummern n'en imprime aucune au hasard : la case
+    // reste « zu ergänzen » (règle du planFolger, reprise par l'écran).
+    anr: Array.isArray(anrs) ? (anrs.length === 1 ? anrs[0] : "") : ((k.anrs || [])[0] || ""),
+    pnr: (k.pnrs || [])[0] || "",
+    sap: (k.saps || [])[0] || "",
+    shareId: (k.shareIds || [])[0] || "",
+  };
+}
+
+/**
+ *  TOUT CE QUI FAIT LE LN D'UNE GRAPPE, sauf le Kunde réglé ou non (que
+ *  l'écran demande et que le planFolger remplace par le gabarit par défaut).
+ *    data   { weeks, stammdaten }
+ *  Rend `null` quand la grappe n'a aucun Kasten.
+ */
+export function lnwPlanGrundlage(data, gruppe) {
+  const weeks = data && Array.isArray(data.weeks) ? data.weeks : [];
+  const sd = data && data.stammdaten ? data.stammdaten : null;
+  if (!gruppe) return null;
+  const bund = postfachDerGruppe(weeks, gruppe);
+  const paare = gruppenKaesten(weeks, gruppe);
+  const baustellen = paare.map((x) => x && x.kasten && x.kasten.key).filter(Boolean);
+  if (!bund || !baustellen.length) return null;
+  // La grappe du registre (`checklisteGrappen`, planFolger) porte son Kunde ;
+  // celle que l'écran retrouve par la clé du Kasten (`gruppeAusBaustelleKey`)
+  // ne le porte pas : il se lit alors sur le bund, la même lecture du plan.
+  const roh = Object.prototype.hasOwnProperty.call(gruppe, "kunde") ? gruppe.kunde : bund.kunde;
+  const kundeName = txt(roh) === OHNE_KUNDE ? "" : txt(roh);
+  const kp = kundeFuerPlan(sd, kundeName);
+  const einsaetze = einsaetzeIso(bund);
+  const eingaben = lnwPlanEingaben(weeks, gruppe);
+  const kopf = lnwPlanKopf({ kasten: paare[0].kasten, kopfKasten: eingaben.kopfKasten, kunde: kp.kunde, kundeName, baustelle: gruppe.baustelle, anrs: Array.isArray(bund.anrs) ? bund.anrs : [] });
+  const offen = kp.offen.slice();
+  const empfaenger = dokumentEmpfaenger(einsaetze, sd);
+  if (!empfaenger.some((p) => p.grund === EMPFANG_GRUND.SAKRA)) {
+    offen.push(zuErgaenzenEintrag({ feld: "sakra", label: PLANFOLGER_OFFEN.sakra, pflicht: true, grund: PLANFOLGER_OFFEN.sakraGrund }));
+  }
+  return {
+    bund, baustellen, baustelleKey: baustellen[0], kundeName, kp, einsaetze, eingaben,
+    personalnummern: lnwPersonalnummern(sd), kopf, offen,
+  };
+}
+
+/** Les Pflichtangaben de la dérivation, ajoutées au brouillon sans doublon. */
+export function lnwPlanErgaenzt(entwurf, offen) {
+  if (!entwurf) return entwurf;
+  const schon = new Set((entwurf.zuErgaenzen || []).map((z) => txt(z && z.feld)));
+  const dazu = (Array.isArray(offen) ? offen : []).filter((o) => o && !schon.has(o.feld));
+  return dazu.length ? { ...entwurf, zuErgaenzen: [...(entwurf.zuErgaenzen || []), ...dazu] } : entwurf;
+}
+
+/** Les entrées de , LES MÊMES pour l'écran et le planFolger. */
+export function lnwPlanVorbereitenArgs(g, kunde) {
+  return {
+    kunde, einsaetze: g.einsaetze, personalnummern: g.personalnummern,
+    material: g.eingaben.material, sakraProTag: g.eingaben.sakraProTag,
+    gemeldetProTag: g.eingaben.gemeldetProTag, bemerkungProTag: g.eingaben.bemerkungProTag,
+    baustelleKey: g.baustelleKey, kopf: g.kopf,
+  };
+}
+
+/**
+ *  LA FASSUNG DU PLAN, telle que le planFolger la range. Le Kunde est celui
+ *  de `kundeFuerPlan` (réglé, déduit du nom, ou FWD par défaut). Un Kunde qui
+ *  relie son LN aux Istzeiten (`lnwMitIstzeiten`) n'est PAS dérivé ici : le
+ *  planFolger ne lit pas l'Ist, et sa fassung contredirait celle de l'écran.
+ */
+export function lnwPlanFassung(data, gruppe) {
+  const g = lnwPlanGrundlage(data, gruppe);
+  if (!g) return { grundlage: null, vorbereitungen: [], uebersprungen: ["kein_kasten"] };
+  if (lnwMitIstzeiten(g.kp.kunde)) return { grundlage: g, vorbereitungen: [], uebersprungen: ["lnw_mit_istzeiten"] };
+  const r = lnwVorbereiten(lnwPlanVorbereitenArgs(g, g.kp.kunde));
+  const uebersprungen = r && r.refus ? ["lnw_" + (r.refus.code || "refus")] : [];
+  const vorbereitungen = (r && Array.isArray(r.vorbereitungen) ? r.vorbereitungen : [])
+    .filter((v) => v && v.entwurf)
+    .map((v) => ({ periode: v.periode || null, entwurf: lnwPlanErgaenzt(v.entwurf, g.offen) }));
+  return { grundlage: g, vorbereitungen, uebersprungen };
+}

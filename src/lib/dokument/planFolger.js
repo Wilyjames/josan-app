@@ -75,62 +75,19 @@
 //  Idempotence inchangée : la porte `nachfuehren` ne réécrit pas un contenu
 //  égal, et rejouer ne double rien.
 // ============================================================
-import { kundeEntscheidung, lnwTypAusName, LNW_FWD, normKunde } from "../kunden.js";
-import { lnwVorbereiten } from "../lnw.js";
 import { checklisteGrappen, postfachDerGruppe, checklisteEntwurf, gruppenKaesten } from "../checkliste.js";
-import { dokumentEmpfaenger, EMPFANG_GRUND } from "./teilen.js";
-import { zuErgaenzenEintrag } from "./objekt.js";
-import { isoDay } from "../dates.js";
-import { sidFuer } from "../schichtId.js";
+// 26.10.2026 · W2 — le LN du plan se compose dans `lnwPlanEingaben.js`, LA
+// routine que l'écran (LnwTab) appelle aussi : une seule fassung, plus deux
+// chemins qui se remplaçaient l'un l'autre à chaque passage. Les helpers qui
+// vivaient ici y ont déménagé ; ils restent exportés d'ici, à l'identique.
+import { lnwPlanFassung, kundeFuerPlan, einsaetzeIso, PLANFOLGER_OFFEN, PLANFOLGER_STANDARD_TYP } from "../lnwPlanEingaben.js";
+export { kundeFuerPlan, einsaetzeIso, PLANFOLGER_OFFEN, PLANFOLGER_STANDARD_TYP };
 
-const txt = (v) => String(v == null ? "" : v).trim();
 
-/** Le `sid` d'un Einsatz : celui qu'il porte, sinon celui de sa cellule
- *  (`week.blocks[block].days[tag].sid`), sinon le dérivé stable, comme
- *  `unpackWeek` le dérive. Le `sid` ne voyage pas avec `weekEinsaetze` (F1). */
-function schichtSid(e) {
-  if (!e) return null;
-  if (txt(e.sid)) return txt(e.sid);
-  const w = e.week && typeof e.week === "object" ? e.week : null;
-  const tag = txt(e.weekTag) || txt(w && w.tag);
-  const D = w && Array.isArray(w.blocks) && w.blocks[e.block] && w.blocks[e.block].days ? w.blocks[e.block].days[e.tag] : null;
-  return sidFuer(D && D.sid, tag, e.block, e.tag);
-}
 
-/** Les motifs, en allemand, des Pflichtangaben que la dérivation ouvre dans
- *  le document au lieu de le refuser (516). L'écran les passe à `tt()`. */
-export const PLANFOLGER_OFFEN = Object.freeze({
-  lnwTyp: "LNW-Typ des Kunden bestätigen",
-  lnwTypGrund: "Für diesen Kunden ist in den Stammdaten kein LNW-Typ geregelt. Der Nachweis wurde auf dem Standard-Vordruck angelegt; der Typ ist beim Kunden zu bestätigen.",
-  kunde: "Auftraggeber",
-  kundeGrund: "Im Wochenplan trägt diese Baustelle keinen Kunden.",
-  sakra: "Sakra",
-  sakraGrund: "Auf keiner Schicht dieser Baustelle ist eine Sakra geplant. Der Nachweis geht an das ganze Team, bis eine Sakra eingetragen ist.",
-});
 
-/** Le gabarit par défaut quand ni les Stammdaten ni le nom ne le disent. */
-export const PLANFOLGER_STANDARD_TYP = LNW_FWD;
 
-/** La marque que le registre pose à une grappe dont le plan n'a pas de Kunde. */
-const OHNE_KUNDE = "— ohne Kunde —";
 
-/**
- *  Le Kunde avec lequel le Leistungsnachweis se dérive, et ce qui reste
- *  ouvert : `{ kunde, offen[], vorgabe }`. `vorgabe` vaut `"stammdaten"`
- *  (réglé), `"name"` (déduit du nom), `"standard"` (défaut FWD). Pur.
- */
-export function kundeFuerPlan(sd, name) {
-  const n = txt(name) === OHNE_KUNDE ? "" : txt(name);
-  const k = kundeEntscheidung(sd, n);
-  if (k && k.geregelt && k.kunde) return { kunde: k.kunde, offen: [], vorgabe: k.quelle || "stammdaten" };
-  const offen = [];
-  const ausName = lnwTypAusName(n);
-  const basis = (k && k.kunde) || normKunde({ name: n || "" });
-  const kunde = { ...basis, name: txt(basis && basis.name) || n, lnwTyp: ausName || PLANFOLGER_STANDARD_TYP };
-  if (!n) offen.push(zuErgaenzenEintrag({ feld: "auftraggeber", label: PLANFOLGER_OFFEN.kunde, pflicht: true, grund: PLANFOLGER_OFFEN.kundeGrund }));
-  offen.push(zuErgaenzenEintrag({ feld: "lnwTyp", label: PLANFOLGER_OFFEN.lnwTyp, pflicht: true, grund: PLANFOLGER_OFFEN.lnwTypGrund }));
-  return { kunde, offen, vorgabe: ausName ? "name" : "standard" };
-}
 
 /** Les motifs écrits au Verlauf par la porte. */
 export const PLANFOLGER_GRUND_LN = "Leistungsnachweis aus dem aktuellen Wochenplan abgeleitet (Echtzeit, 452)";
@@ -139,21 +96,12 @@ export const PLANFOLGER_GRUND_CKL = "Checkliste aus dem aktuellen Wochenplan abg
 /** La pause après le dernier changement du plan avant de dériver, en ms. */
 export const PLANFOLGER_PAUSE_MS = 2000;
 
-/** Les Einsätze d'un bund, la date en ISO (comme l'écran de la Disposition). */
-export function einsaetzeIso(bund) {
-  // 516 : le `sid` voyage ici ; c'est par lui que l'écran Leistungsnachweises
-  // retrouve la pièce (`lnwEntwurf` pose `sids`).
-  return (bund && Array.isArray(bund.einsaetze) ? bund.einsaetze : []).map((e) => ({
-    ...e, sid: schichtSid(e), datum: e && e.datum instanceof Date ? isoDay(e.datum) : txt(e && e.datum),
-  }));
-}
 
 /** Ce que le plan DÉRIVE pour une grappe, sans rien écrire : les brouillons
  *  du Leistungsnachweis (un par période) et de la Checkliste, ou la raison
  *  pour laquelle il n'y en a pas. Pur : un banc le mesure sans magasin. */
 export function planAbleiten(data, gruppe) {
   const weeks = data && Array.isArray(data.weeks) ? data.weeks : [];
-  const sd = data && data.stammdaten ? data.stammdaten : null;
   const out = { ln: [], checkliste: null, checklisten: [], uebersprungen: [], offen: [], vorgabe: null };
   if (!gruppe) return out;
   const bund = postfachDerGruppe(weeks, gruppe);
@@ -163,36 +111,17 @@ export function planAbleiten(data, gruppe) {
   if (!bund || !schluessel.length) { out.uebersprungen.push("kein_kasten"); return out; }
   // ---- le Leistungsnachweis (516) : le Kunde tel qu'il est, le gabarit par
   //      défaut quand rien ne le règle, et ce qui manque écrit DANS la pièce.
-  const kundeName = txt(gruppe.kunde) === OHNE_KUNDE ? "" : txt(gruppe.kunde);
-  const kp = kundeFuerPlan(sd, kundeName);
-  out.vorgabe = kp.vorgabe;
-  const offen = kp.offen.slice();
-  const einsaetze = einsaetzeIso(bund);
-  const empfaenger = dokumentEmpfaenger(einsaetze, sd);
-  if (!empfaenger.some((p) => p.grund === EMPFANG_GRUND.SAKRA)) {
-    offen.push(zuErgaenzenEintrag({ feld: "sakra", label: PLANFOLGER_OFFEN.sakra, pflicht: true, grund: PLANFOLGER_OFFEN.sakraGrund }));
-  }
-  out.offen = offen.map((o) => o.feld);
+  //      26.10.2026 · W2 — LA MÊME FASSUNG QUE L'ÉCRAN (`lnwPlanFassung`) :
+  //      matériel du Kasten, Sakra du jour, quantités déclarées, numéros du
+  //      Kasten, Personalnummern, en-tête (S055-5 compris). Avant, ce chemin
+  //      rangeait un LN sans eux, et les deux fassungen se remplaçaient.
+  const fassung = lnwPlanFassung(data, gruppe);
+  const g = fassung.grundlage;
+  out.vorgabe = g ? g.kp.vorgabe : null;
+  out.offen = g ? g.offen.map((o) => o.feld) : [];
+  for (const u of fassung.uebersprungen) if (u !== "kein_kasten") out.uebersprungen.push(u);
+  for (const v of fassung.vorbereitungen) out.ln.push(v);
   const anrs = Array.isArray(bund.anrs) ? bund.anrs : [];
-  const r = lnwVorbereiten({
-    kunde: kp.kunde, einsaetze, baustelleKey: schluessel[0],
-    //  BUGS-947/S055-5 — L'EN-TÊTE PORTAIT LE NOM ÉCRIT DANS LE PLAN, PAS
-    //  CELUI DE LA FICHE. `kundeName` est la cellule du Wochenplan, saisie à la
-    //  main ; `kp.kunde.name` est l'orthographe des Stammdaten, celle que le
-    //  client lit sur ses autres papiers. Deux orthographes du même client sur
-    //  deux documents du même chantier se remarquent. La fiche décide quand
-    //  elle a été retrouvée ; sinon le nom du plan reste, faute de mieux.
-    kopf: { auftraggeber: txt(kp && kp.kunde && kp.kunde.name) || kundeName,
-      baustelle: gruppe.baustelle || "", anr: anrs.length === 1 ? anrs[0] : "" },
-  });
-  if (r && r.refus) out.uebersprungen.push("lnw_" + (r.refus.code || "refus"));
-  for (const v of (r && Array.isArray(r.vorbereitungen) ? r.vorbereitungen : [])) {
-    if (!v || !v.entwurf) continue;
-    const e = v.entwurf;
-    const schon = new Set((e.zuErgaenzen || []).map((z) => txt(z && z.feld)));
-    const dazu = offen.filter((o) => !schon.has(o.feld));
-    out.ln.push({ periode: v.periode || null, entwurf: dazu.length ? { ...e, zuErgaenzen: [...(e.zuErgaenzen || []), ...dazu] } : e });
-  }
   // ---- la Checkliste : UNE A-Nummer par fiche (Wortlaut 246). Sans
   //      A-Nummer elle naît avec son manque écrit ; à plusieurs, une par
   //      A-Nummer (516).

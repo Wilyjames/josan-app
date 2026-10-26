@@ -28,6 +28,8 @@ export const PFLICHT_TEXT = Object.freeze({
   fehlgeschlagen: "Die Vorbereitung konnte nicht angelegt werden",
 });
 
+import { lnwPlanErgaenzt } from "../../lib/lnwPlanEingaben.js";
+
 const QUELLE_DANN = "Die Vorbereitung übernimmt die Angabe danach von selbst; ist sie schon angelegt, hier „Behobene Angaben übernehmen“ wählen.";
 const VON_HAND = "Alternativ die Vorbereitung öffnen und die Angabe von Hand korrigieren.";
 
@@ -49,7 +51,7 @@ export function pflichtAnleitung(o) {
     was = `Im Wochenplan für diese Schicht eine Uhrzeit eintragen oder die Ist-Zeit freigeben lassen. ${QUELLE_DANN} ${VON_HAND}`;
   } else if (feld.startsWith("ausfall_")) {
     was = `Die Ausfallschicht klären: die Ausfallregel in den Kundenstammdaten wählen oder die Schicht im Wochenplan anpassen. ${QUELLE_DANN}`;
-  } else if (feld.startsWith("sakra_")) {
+  } else if (feld.startsWith("sakra")) {
     was = `Im Wochenplan für diesen Tag eine Sakra benennen. ${QUELLE_DANN}`;
   } else {
     was = `Die fehlende Angabe an ihrer Quelle (Wochenplan, Schicht oder Kundenstammdaten) ergänzen. ${QUELLE_DANN} ${VON_HAND}`;
@@ -87,4 +89,13 @@ export function pflichtVereinigt(abgelegt, vorschau) {
 export function behobeneAnzahl(abgelegt, vorschau) {
   const jetzt = new Set((Array.isArray(vorschau) ? vorschau : []).map((o) => `${o.feld}\u0000${o.label}`));
   return (Array.isArray(abgelegt) ? abgelegt : []).filter((o) => o && !jetzt.has(`${o.feld}\u0000${o.label}`)).length;
+}
+
+/** W2 · 26.10.2026 — les Pflichtangaben de la routine commune
+ *  (`lnwPlanGrundlage().offen`, p. ex. « Sakra ») posées sur CHAQUE brouillon
+ *  du résultat de `lnwVorbereiten`, comme le planFolger les pose : l'écran et
+ *  la dérivation rangent ainsi la même fassung. */
+export function lnwPlanErgaenztAlle(r, ergaenzen) {
+  if (!r || !Array.isArray(r.vorbereitungen) || !Array.isArray(ergaenzen) || !ergaenzen.length) return r;
+  return { ...r, vorbereitungen: r.vorbereitungen.map((v) => (v && v.entwurf ? { ...v, entwurf: lnwPlanErgaenzt(v.entwurf, ergaenzen) } : v)) };
 }

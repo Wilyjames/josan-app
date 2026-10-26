@@ -52,7 +52,7 @@ import { kundeEntscheidung } from "../../../lib/kunden.js";
 // Le Kunde se LIT par la porte de la maison, jamais fabriqué à la main :
 // `lnwVorbereiten` refuse « kein_muster » sans un `lnwTyp` reconnu, et c'est
 // `kundeEntscheidung` qui le pose. Premier instrument corrigé de ce banc.
-const SD = { mitarbeiter: [{ id: "ma-lng", name: "Zora Musterfall", tel: "" }] };
+const SD = { mitarbeiter: [{ id: "ma-lng", name: "Zora Musterfall", tel: "" }], kundenStammdaten: [{ name: "InfraGO", lnwMitIstzeiten: true }] }; /* 26.10.2026 — le LN suit le Wochenplan ; ce banc mesure la liaison à l'Ist, qui ne vit plus que sous le réglage du Kunde `lnwMitIstzeiten`. */
 const KUNDE = kundeEntscheidung(SD, "InfraGO").kunde;
 const einsatz = (tag, over = {}) => ({
   id: "LNG-" + tag, sid: "s-lng-" + tag, name: "Zora Musterfall", funktion: "150 SA",

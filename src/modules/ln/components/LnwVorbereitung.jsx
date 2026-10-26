@@ -45,7 +45,7 @@ import { lnwVorbereiten, lnwEmpfaenger, planzeitenHinweis, datumDeutsch, UNTERSC
 // 01.10.2026 · décision 39 — le nombre tel que le formulaire l'écrit.
 import { zahlSchreiben } from "../../../lib/lnwMaterial.js";
 // Wortlaut 255 : les concernés d'un document ont UNE règle, celle du LN.
-import { dokumentEmpfaenger, EMPFANG_GRUND } from "../../../lib/dokument/teilen.js"; import PflichtOffen from "./PflichtOffen.jsx"; import { PFLICHT_TEXT, pflichtVereinigt } from "../pflichtHilfe.js"; // W2 (26.10.2026) — en fin de ligne : ce fichier ne bouge pas d'une ligne
+import { dokumentEmpfaenger, EMPFANG_GRUND } from "../../../lib/dokument/teilen.js"; import PflichtOffen from "./PflichtOffen.jsx"; import { PFLICHT_TEXT, pflichtVereinigt, lnwPlanErgaenztAlle } from "../pflichtHilfe.js"; // W2 (26.10.2026) — en fin de ligne : ce fichier ne bouge pas d'une ligne
 import { neuesDokument, offenePflicht, offeneErgaenzungen, Z_GESENDET } from "../../../lib/dokument/objekt.js";
 // 07.10.2026 · Wortlaut 410 ① à ③ — le dernier état modifié, tranché hors de l'écran.
 import { dokumentLetzterStand, abgelegteVorbereitung, lnwOriginal, STAND_QUELLE, STAND_TEXT, STAND_AKTION } from "../../../lib/lnwStand.js";
@@ -97,7 +97,7 @@ export default function LnwVorbereitung({
   planStaende = null,
   sakra = "", verantwortlich = "", dokumente = [],
   darfSchreiben = false, akteur = "",
-  onEntwurfAnlegen, onSenden, onOeffnen, onZuStammdaten, onSchliessen, toast,
+  onEntwurfAnlegen, onSenden, onOeffnen, onZuStammdaten, onSchliessen, toast, baustellen = null, ergaenzen = null, // W2 : les clés de la grappe, et les Pflichtangaben de la routine commune (lnwPlanEingaben.js)
 }) {
   const [laeuft, setLaeuft] = useState(false);
   const [refusText, setRefusText] = useState(""); const [refusBei, setRefusBei] = useState(null); // W2 : la période dont la porte a refusé — le refus se dit DANS sa carte, pas seulement en tête
@@ -110,13 +110,13 @@ export default function LnwVorbereitung({
 
   const lage = useMemo(() => {
     if (!entscheidung.geregelt || entscheidung.refus) return null;
-    return lnwVorbereiten({
+    const r = lnwVorbereiten({
       kunde, einsaetze, ist, befund, personalnummern, material,
       sakraProTag, gemeldetProTag, bemerkungProTag,
       akte, baustelleKey, kopf,
-    });
+    }); return lnwPlanErgaenztAlle(r, ergaenzen); // W2 : la MÊME fassung que le planFolger
   }, [entscheidung, kunde, einsaetze, ist, befund, personalnummern, material,
-    sakraProTag, gemeldetProTag, bemerkungProTag, akte, baustelleKey, kopf]);
+    sakraProTag, gemeldetProTag, bemerkungProTag, akte, baustelleKey, kopf, ergaenzen]);
 
   // ============================================================
   //  07.10.2026 · Wortlaut 410 ① à ③ — LE DERNIER ÉTAT MODIFIÉ PRIME.
@@ -135,7 +135,7 @@ export default function LnwVorbereitung({
       // INFORMATION, et non plus une barrière : la pièce est déjà composée sur
       // un Muster connu, seul le papier manque. Il se dit dans la carte.
       const ohneOriginal = !lnwOriginal(v.gabarit || (v.entwurf && v.entwurf.vorlage));
-      const schon = Array.isArray(dokumente) ? abgelegteVorbereitung(dokumente, v.periode, baustelleKey) : null;
+      const schon = Array.isArray(dokumente) ? abgelegteVorbereitung(dokumente, v.periode, Array.isArray(baustellen) && baustellen.length ? baustellen : baustelleKey) : null;
       // Wortlaut 452 : LA fonction unique des trois documents.
       const r = dokumentLetzterStand({
         entwurf: v.entwurf, zeilen: v.zeilen, dokument: schon,
@@ -147,7 +147,7 @@ export default function LnwVorbereitung({
       };
     }
     return m;
-  }, [lage, dokumente, baustelleKey, planStaende]);
+  }, [lage, dokumente, baustelleKey, baustellen, planStaende]);
 
   // ============================================================
   //  30.09.2026 · Wortlaut 255 — LE NACHWEIS PART À LA SAKRA DE LA SCHICHT.

@@ -269,7 +269,7 @@ export function normKunde(k) {
     periodizitaet: PERIODIZITAETEN.includes(per) ? per : null,
     ausfallRegel: AUSFALL_REGELN.includes(aus) ? aus : null,
     ausfallHinweis: txt(k.ausfallHinweis) || null,
-    rollenCodes: normRollenCodes(k.rollenCodes),
+    rollenCodes: normRollenCodes(k.rollenCodes), lnwMitIstzeiten: k.lnwMitIstzeiten === true, // 26.10.2026 : le LN suit le Wochenplan ; l'Ist seulement sur ce réglage
     bemerkung: txt(k.bemerkung) || null,
   };
 }
@@ -301,7 +301,7 @@ export function normKundenStamm(liste) {
       periodizitaet: txt(k.periodizitaet),
       ausfallRegel: txt(k.ausfallRegel),
       ausfallHinweis: txt(k.ausfallHinweis),
-      rollenCodes: normRollenCodes(k.rollenCodes),
+      rollenCodes: normRollenCodes(k.rollenCodes), lnwMitIstzeiten: k.lnwMitIstzeiten === true,
       bemerkung: txt(k.bemerkung),
     });
   }
