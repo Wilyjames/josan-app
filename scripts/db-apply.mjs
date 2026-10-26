@@ -111,6 +111,10 @@ console.log("\n— Tests de fumée : invariants du socle —");
 const U_PLANER = "00000000-0000-4000-8000-000000000001";
 const U_MA = "00000000-0000-4000-8000-000000000002";
 
+// A03 (26.10) : un compte qui a une ligne profiles est jugé sur ses rôles réels
+// (aktuelle_rollen), plus sur le claim. Les essais qui « jouent » un rôle par le
+// claim seul passent par un compte SANS profil, où le claim fait foi.
+const U_PROBE = "00000000-0000-4000-8000-0000000000aa";
 await db.exec(`
   insert into auth.users (id, email) values
     ('${U_PLANER}', 'planer@test'), ('${U_MA}', 'ma@test');
@@ -195,7 +199,7 @@ await erwarte("idempotenz_key : un seul événement", `select count(*) from publ
 console.log("\n— Tests de fumée : RLS & plan_spalten_rechte —");
 
 // Kraftstoff : lecture plan ok, mit_auto ok, funktion refusée, insert baustelle refusé
-await als("kraftstoff", U_PLANER);
+await als("kraftstoff", U_PROBE);
 await erwarte("kraftstoff lit le planning", `select count(*) from public.schichten`, [], "1");
 try {
   await db.query(`update public.zuweisungen set mit_auto = true where id = $1`, [Z1]);
@@ -210,7 +214,7 @@ await erwarteFehler("kraftstoff ne lit pas agg_ma_stunden", `select count(*) fro
 
 // Teamleiter : Verlauf global lisible
 await alsServer();
-await als("teamleiter", U_PLANER);
+await als("teamleiter", U_PROBE);
 const verlauf = await wert(`select count(*) from public.event_log`);
 if (Number(verlauf) > 0) ok(`teamleiter lit le Verlauf global (${verlauf} événements)`);
 else ko("teamleiter ne voit pas event_log");

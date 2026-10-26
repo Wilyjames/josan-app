@@ -61,6 +61,10 @@ const MA = "00000000-0000-4000-8000-0000000005a2";
 
 /** Joue `fn` sous un compte connecté portant le rôle donné, puis rend la main. */
 async function als(rolle, sub, fn) {
+  // A03 (26.10.2026) : le serveur lit les rôles dans profiles (aktuelle_rollen),
+  // plus dans le claim. Un jeton FRAIS dit ce que dit le profil : on aligne donc
+  // profiles.rolle sur le rôle joué (les salariés gardent leur rôle).
+  await db.query("update public.profiles set rolle = $1::public.rolle where id = $2 and role <> 'mitarbeiter'", [rolle, sub]);
   const claims = JSON.stringify({ sub, user_role: rolle, role: "authenticated" });
   await db.query("select set_config('request.jwt.claims', $1, false)", [claims]);
   await db.query("select set_config('request.jwt.claim.sub', $1, false)", [sub]);

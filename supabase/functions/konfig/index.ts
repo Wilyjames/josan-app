@@ -65,12 +65,17 @@ Deno.serve(async (req) => {
         einsatzleiter: "einsatzleiter", statistiker: "statistiker", kraftstoff: "kraftstoff",
         fuhrpark: "fuhrpark", verwaltung: "verwaltung", lohn: "lohn",
         material: "materialwirtschaft", lnb: "ln_manager",
+        // A03 (26.10.2026) : la même table que public.rolle_aus_drole — sans
+        // ces quatre, la vérification de bascule ne voyait pas leurs rôles.
+        unterkunft: "unterkunft", fahrgemeinschaft: "fahrgemeinschaft",
+        projektmanager: "projektmanager", qm: "qualitaetsmanagement",
       };
       const alleRollen = (p: any): string[] => {
         if (p.role === "mitarbeiter") return ["mitarbeiter"];
         const v1 = [p.drole, ...(Array.isArray(p.droles) ? p.droles : [])].filter(Boolean);
         const v2 = v1.map((d: string) => V1_V2[d]).filter(Boolean);
-        return v2.length ? [...new Set(v2)] : (p.rolle ? [p.rolle] : []);
+        // A03 : comme aktuelle_rollen() — principal (rolle) ET profils v1, unis.
+        return [...new Set([...(p.rolle ? [p.rolle] : []), ...v2])];
       };
       const dispoOhnePlanSelect = aktiv.filter((p: any) =>
         p.role === "disposition" && p.rolle
@@ -111,6 +116,10 @@ Deno.serve(async (req) => {
         einsatzleiter: "einsatzleiter", statistiker: "statistiker", kraftstoff: "kraftstoff",
         fuhrpark: "fuhrpark", verwaltung: "verwaltung", lohn: "lohn",
         material: "materialwirtschaft", lnb: "ln_manager",
+        // A03 (26.10.2026) : la même table que public.rolle_aus_drole — sans
+        // ces quatre, la vérification de bascule ne voyait pas leurs rôles.
+        unterkunft: "unterkunft", fahrgemeinschaft: "fahrgemeinschaft",
+        projektmanager: "projektmanager", qm: "qualitaetsmanagement",
       };
       const { data: alle } = await admin.from("profiles")
         .select("id,email,role,drole,droles,rolle,aktiv");
@@ -135,7 +144,11 @@ Deno.serve(async (req) => {
       const domain = String(body.domain || "");
       const wert = String(body.wert || "");
       if (!DOMAENEN.includes(domain)) return json({ error: "Unbekannte Domäne: " + domain }, 400);
-      if (wert !== "kv" && wert !== "tables") return json({ error: "wert muss kv|tables sein" }, 400);
+      // P15 (26.10.2026) : le journal passe par un état intermédiaire « dual »
+      // (KV + table, lecture unie) avant « tables ». Les autres domaines n'en
+      // ont pas de branche : pour eux, « dual » reste refusé.
+      const erlaubt = domain === "verlauf" ? ["kv", "dual", "tables"] : ["kv", "tables"];
+      if (!erlaubt.includes(wert)) return json({ error: `wert muss ${erlaubt.join("|")} sein` }, 400);
       const neu = { ...karte, [domain]: wert };
       const { error } = await admin.from("app_config")
         .upsert({ key: "read_from", value: neu, geaendert_von: u.user.id, geaendert_am: new Date().toISOString() },
