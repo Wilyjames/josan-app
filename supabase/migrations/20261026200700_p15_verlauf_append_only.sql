@@ -47,6 +47,7 @@
 --   drop function if exists public.verlauf_anhaengen(jsonb);
 --   drop index if exists public.event_log_verlauf_am_idx, public.event_log_verlauf_domaene_idx,
 --     public.event_log_verlauf_ref_idx;
+--   delete from public.tabellen_klassen where tabelle = 'verlauf_domaenen';
 --   drop table if exists public.verlauf_domaenen;
 --   (les lignes quelle_key = 'verlauf' restent : append-only, elles ne gênent rien)
 -- =============================================================================
@@ -67,6 +68,12 @@ select unnest(array[
   'plan', 'planung', 'projekte', 'smart', 'stammdaten', 'statistik', 'system', 'test',
   'unterkunft', 'verwaltung', 'zeitbefund', 'zugaenge'])
 on conflict do nothing;
+insert into public.tabellen_klassen (tabelle, klasse, begruendung)
+values ('verlauf_domaenen', 'referenz',
+  'P15 (Audit W2, 26.10.2026) : la liste des domaines que verlauf_anhaengen accepte. Un reglage du schema, pas une saisie : '
+  'il survit a la sortie d usine, comme les codes d action du Verlauf.')
+on conflict (tabelle) do update
+  set klasse = excluded.klasse, begruendung = excluded.begruendung, geaendert_am = now();
 
 -- ④ --------------------------------------------------------------------------
 create index if not exists event_log_verlauf_am_idx
