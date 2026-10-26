@@ -33,6 +33,11 @@ refuse en environnement non interactif faute de `CLOUDFLARE_API_TOKEN` »
 (`docs/TEST-ULTIME/RETEST-QUEUE.md:41`), puis `EXIT=0` le jour où le jeton fut
 disponible.
 
+**③bis Le réseau de l'environnement**, trouvé en lisant la documentation des
+environnements cloud le 26.10 : au niveau **Trusted**, qui est le défaut,
+`api.cloudflare.com` n'est pas dans la liste autorisée. Un conteneur peut donc tout
+compiler et ne joindre personne. Le remède est au §3c.
+
 **④ Et la porte qui n'est pas technique.** La production ne part que sur l'ordre de
 Wilfrid donné DANS la fenêtre qui exécute. Une session cloud ne se joint pas depuis une
 autre session : le canal enfant vers parent est refusé, et la veille sur sa branche est
@@ -127,13 +132,43 @@ la variable d'environnement). `TZ=Europe/Berlin` est posé, le conteneur tournan
 
 ---
 
-## 3. Les deux choses que Wilfrid seul peut faire
+## 3. Les trois choses que Wilfrid seul peut faire
 
-### a. Coller six secrets dans l'environnement cloud
+### a. Coller six valeurs dans l'environnement cloud
 
 Ce sont des identifiants : je ne les lis pas, je ne les transporte pas, je ne les écris
-pas dans le dépôt. Ils vont dans les secrets de l'environnement qui sert les sessions
-cloud, jamais dans un fichier suivi par git.
+pas dans le dépôt. Ils vont dans l'environnement qui sert les sessions cloud, jamais dans
+un fichier suivi par git.
+
+L'environnement s'appelle **Nya** (le seul, et celui par défaut). Le chemin, avec les
+libellés de l'interface : sur l'écran de nouvelle session de `claude.ai/code`, le premier
+contrôle de la rangée sous la boîte de message ouvre le sélecteur d'environnements ;
+survoler la ligne de **Nya** sous **Cloud**, cliquer l'icône de réglages à sa droite, puis
+la ligne **Environment variables**. Depuis une session cloud déjà ouverte : le chevron
+après le titre, puis **Edit cloud environment**. On enregistre avec **Save changes**.
+
+Le champ prend le format `.env`, une paire `KEY=value` par ligne :
+
+```text
+VITE_SUPABASE_URL_PRODUKTION=https://<ref-produktion>.supabase.co
+VITE_SUPABASE_KEY_PRODUKTION=sb_publishable_…
+VITE_SUPABASE_URL_STAGING=https://<ref-staging>.supabase.co
+VITE_SUPABASE_KEY_STAGING=sb_publishable_…
+VITE_VAPID_PUBLIC_KEY=…
+CLOUDFLARE_API_TOKEN=…
+```
+
+**Les six vont en « Environment variables », aucune en « Network secrets »**, et ce n'est
+pas un choix de commodité. Un network secret ne descend jamais dans la machine : le
+mandataire d'Anthropic l'accroche aux requêtes qui sortent, après coup. Or les cinq
+`VITE_*` doivent être **cuites dans le paquet** par vite, à la compilation, et wrangler
+lit son jeton **dans l'environnement** : sans jeton il ne tente même pas de requête, donc
+il n'y a aucune requête à décorer.
+
+⚠ La conséquence est à connaître, et la documentation d'Anthropic la dit en propre :
+*« Anyone who uses the environment can read the values »*. Le jeton Cloudflare sera donc
+lisible par toute session qui tourne dans Nya. C'est précisément pourquoi la portée du
+jeton doit être étroite (§b) : il doit pouvoir publier ces deux Workers, et rien d'autre.
 
 | nom | ce que c'est |
 |---|---|
@@ -153,15 +188,64 @@ ajouter alors `CLOUDFLARE_ACCOUNT_ID`.
 
 ### b. Fabriquer le jeton Cloudflare
 
-Il doit couvrir les deux Workers (`josan-app`, `josan-app-staging`) et, pour la
-production, le domaine propre `josan-cockpit.de` et `www`, dont wrangler maintient le DNS
-et le certificat (`wrangler.jsonc`). Les portées vraisemblables : *Workers Scripts :
-Edit* sur le compte, *Workers Routes : Edit* et *DNS : Edit* sur la zone.
+La documentation de Cloudflare pour une intégration continue extérieure ne demande
+**qu'une seule portée** : **Edit Cloudflare Workers**, choisie dans le menu **Custom**
+sous **Permission policies**. Elle ajoute un conseil qu'on suit ici à la lettre : limiter
+les ressources de compte et de zone au plus étroit.
 
-**Non mesuré** : le jeu minimal exact qu'exige wrangler 4.152. Le premier
-`pose-cloud.sh pruefen` dans un conteneur le dira, et c'est précisément à cela que sert
-ce mode. Un jeton qui ne porte que les Workers posera le staging et butera sur le
-domaine propre de la production.
+Le chemin : `dash.cloudflare.com` → **My Profile** → **API Tokens** → **Create Token** →
+**Create Custom Token**, puis sous **Permissions** la politique **Edit Cloudflare
+Workers** ; **Account Resources** = le seul compte qui porte `josan-app` ;
+**Zone Resources** = la seule zone `josan-cockpit.de`.
+
+Ce que cette politique contient, d'après des sources tierces et **non** d'après la
+documentation de Cloudflare : au compte *Workers Scripts : Edit*, *Workers KV Storage :
+Edit*, *Workers Tail : Read*, *Account Settings : Read* ; à la zone *Workers Routes :
+Edit* ; à l'utilisateur *User Details : Read*. **L'écran de résumé, juste avant de créer
+le jeton, est la seule autorité** : c'est lui qu'il faut lire, pas cette liste.
+
+**Le domaine propre, le seul point douteux.** La page de Cloudflare sur les Custom
+Domains ne nomme aucune portée : elle dit seulement que Cloudflare crée un enregistrement
+DNS. `wrangler.jsonc` déclare `josan-cockpit.de` et `www` en `custom_domain: true`, et ces
+deux domaines **existent déjà** — la production est en ligne. Il est donc probable qu'une
+publication n'ait rien à créer. Si la jambe de production refuse quand même en parlant du
+domaine ou du DNS, ajouter **Zone → DNS → Edit** sur `josan-cockpit.de`, et rien de plus.
+
+C'est pour cela que l'ordre compte : `pruefen` puis `staging` ne touchent aucune zone
+(le worker de test vit sur `workers.dev`). Si ces deux passent et que seule la production
+bute, le diagnostic est déjà fait.
+
+Et si le jeton donne accès à plusieurs comptes, wrangler demandera lequel : ajouter alors
+`CLOUDFLARE_ACCOUNT_ID` aux variables.
+
+### c. Ouvrir le réseau de l'environnement
+
+C'est le piège discret de cette affaire. Un environnement cloud porte un niveau d'accès
+réseau, et le niveau par défaut, **Trusted**, n'autorise qu'une liste de domaines
+d'outillage. **`api.cloudflare.com` n'y est pas** : la liste porte
+`*.r2.cloudflarestorage.com` et `production.cloudflare.docker.com`, qui sont autre chose.
+Les deux hôtes de l'app n'y sont pas non plus.
+
+Donc : ouvrir la ligne **Network access** de Nya. Si elle est déjà sur **Full**, il n'y a
+rien à faire. Si elle est sur **Trusted**, passer à **Custom**, cocher **Also include
+default list of common package managers** (sans quoi `npm ci` et `npx` ne joignent plus
+rien), et lister dans **Allowed domains** :
+
+```text
+api.cloudflare.com
+josan-app-staging.josan-cockpit.workers.dev
+josan-cockpit.de
+```
+
+Les deux derniers ne sont pas du luxe : la porte de production **lit le staging** par
+HTTP quand le témoin n'est plus frais (`deploy-guard.mjs`, `STAGING_URL`), et l'A/B
+d'après pose lit les deux mondes. Sans ces hôtes, la porte refuserait pour une raison qui
+n'a rien à voir avec la pose.
+
+**Non mesuré** : le niveau que porte Nya aujourd'hui, que cette fenêtre ne voit pas, et
+les autres hôtes que wrangler joindrait (sa télémétrie, par exemple ; `WRANGLER_SEND_METRICS=false`
+la ferme, mais je ne l'ai pas vérifié ici). Un refus nomme son hôte : on l'ajoute alors à
+la liste.
 
 ---
 
