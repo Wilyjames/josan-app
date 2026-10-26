@@ -321,7 +321,7 @@ function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
       for (let i = 0; i < fotos.length; i++) await saveFile(ids[i], fotos[i]);
       const r = await onErgaenzen({
         transaktionId: anfrage.transaktion.id,
-        dateiId: ids[0], dateiIds: ids.slice(1),
+        dateiId: ids[0], dateiIds: ids.slice(1), clientRequestId: "ks-ergaenzen:" + ids.join("+"), // 27.10.2026 (défaut 2) : la clef d'envoi suit les ids gardés d'un essai à l'autre
         belegBetrag: b, ocrBetrag: ocr,
         ocrTickets: tickets, ocrNichtGelesen: ungelesen,
       });

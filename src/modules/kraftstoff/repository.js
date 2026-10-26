@@ -1347,12 +1347,12 @@ const kv = {
    *     décision sans décideur. On refuse AVEC LE MOTIF (n°xxx : un refus
    *     exige son motif), le fil de discussion reste ouvert pour la suite. */
   async belegErgaenzen({ transaktionId, dateiId, dateiIds = [], belegBetrag = null,
-    ocrBetrag = null, ocrTickets = [], ocrNichtGelesen = [] }, akteur) {
+    ocrBetrag = null, ocrTickets = [], ocrNichtGelesen = [], clientRequestId = null }, akteur) {
     const neueDateien = [dateiId, ...(Array.isArray(dateiIds) ? dateiIds : [])].filter(Boolean);
     if (!neueDateien.length) throw new Error("Datei fehlt");
     const S = norm(await sGet(FUELREQ_KEY, null));
     const alt = S.belege.find((b) => b.transaktionId === transaktionId);
-    if (!alt) throw new Error("Kein Beleg zu dieser Transaktion");
+    if (!alt) throw new Error("Kein Beleg zu dieser Transaktion"); if ((clientRequestId && (alt.ergaenzungIds || []).includes(clientRequestId)) || neueDateien.every((d) => (alt.dateien || [alt.dateiId]).includes(d))) return { beleg: alt, korrektur: 0 }; // 27.10.2026 (défaut 2) : le rejeu (même clef d'envoi, ou fichiers déjà portés) rend le Beleg tel quel — avant les gardes de phase, une réponse perdue n'est pas un refus
     // ③ — chaque refus dit POURQUOI, et ce qu'il faut faire à la place.
     if (alt.status === "fehlt")
       throw new Error("Noch kein Tankbeleg eingereicht — bitte zuerst den Beleg senden");
@@ -1382,7 +1382,7 @@ const kv = {
 
     const jetzt = new Date().toISOString();
     const beleg = { ...alt, dateien, belegBetrag: summe,
-      ocrBetrag: ocrSumme,
+      ocrBetrag: ocrSumme, ...(clientRequestId ? { ergaenzungIds: [...(alt.ergaenzungIds || []), clientRequestId] } : {}),
       ocrStatus: ocrSumme == null ? alt.ocrStatus : (alt.ocrStatus || "vorschlag"),
       ocrTickets: [...(alt.ocrTickets || []), ...(Array.isArray(ocrTickets) ? ocrTickets : [])],
       // MESURÉ À L'ÉCRAN, sur le chunk du correctif — un garde-fou qui cachait
