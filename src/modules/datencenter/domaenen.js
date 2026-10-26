@@ -33,6 +33,10 @@ export const K2_DOMAENEN = Object.freeze([
     id: "tankbelege", reihenfolge: 1,
     module: Object.freeze(["tb", "anf"]),
     quellen: Object.freeze(["state:fuelreq"]),
+    // 26.10.2026 · W2 P02 — ce que le semis de CE domaine doit LIRE (clés de
+    // `datencenterRepository.quellen`) : les pièces `tb`/`anf` naissent toutes
+    // dans `state:fuelreq`. Un domaine sans `lesen` relit les seize sources.
+    lesen: Object.freeze(["state:fuelreq"]),
     autoritaet: "kraftstoff",
     nachfuehren: true,
     // Ce que le module Kraftstoff écrit ENCORE comme forme documentaire sur

@@ -24,6 +24,8 @@
 //     ce que l'app vient de charger n'est pas un changement.
 // ============================================================
 
+import { ECHTZEIT_KARTE, ECHTZEIT_KARTE_PRAEFIX, ECHTZEIT_OHNE_LESER, ECHTZEIT_OHNE_LESER_PRAEFIX } from "./echtzeitKarte.js";   // W2 P04 — données pures, sans client
+
 export const ABGLEICH_MS = 20_000;
 export const ABGLEICH_MARGE_MS = 10 * 60_000;
 
@@ -57,6 +59,14 @@ export function relesenAuftrag(arg) {
   }
   const k = arg && typeof arg.key === "string" ? arg.key : "";
   return k ? { tout: false, keys: [k] } : { tout: true, keys: [] };
+}
+
+/** 26.10.2026 · W2 P03 — deux demandes de relecture fusionnées en une
+ *  (`einzelLauf`, lib/refreshLauf.js) : « tout » l'emporte, sinon l'union des clés. */
+export function relesenVereinen(a, b) {
+  const x = relesenAuftrag(a), y = relesenAuftrag(b);
+  if (x.tout || y.tout) return { tout: true, keys: [] };
+  return { tout: false, keys: [...new Set([...x.keys, ...y.keys])] };
 }
 
 /** ② Le relevé est-il dû ? Seulement onglet visible ET canal pas vivant. */
@@ -148,6 +158,10 @@ export const ECHTZEIT_ZIELE = {
   // (verlauf.js), elle n'est pas couverte par le préfixe `state:eventlog_archiv`
   // et passait pour inconnue — chaque geste relançait toutes les requêtes.
   "state:eventlog_stand": [["eventlog"]],
+  // 26.10.2026 · W2 P04 : la cloche dérivée du planning — lue par la liste
+  // des notifications (et l'union du Postfach qui la reprend), pas par les
+  // modules qui ne font qu'ENVOYER une cloche (la carte générée les y met).
+  "state:hinweise": [["notifications"], ["postfach"]],
 };
 
 /** Les FAMILLES de clés dont les lecteurs sont connus (préfixe → requêtes).
@@ -166,16 +180,51 @@ export const ECHTZEIT_PRAEFIX_ZIELE = {
  *  inconnue ne part qu'une fois par intervalle : entre-temps on relance les
  *  lecteurs connus et on rend `aufgeschoben: true`, à l'appelant de la
  *  reporter (`drossel.nachholen`). Sans drossel, la règle d'avant, mot pour mot. */
+// ============================================================
+//  26.10.2026 · W2 P04 — LA CARTE EST COMPLÈTE, ET UN BANC LA TIENT.
+//  Après les cibles écrites à la main (ci-dessus, prioritaires), la carte
+//  GÉNÉRÉE (`echtzeitKarte.js`, scripts/echtzeit-karte.mjs) dit pour chaque
+//  clé nommée par le code les racines des requêtes qui la lisent, ou qu'aucune
+//  requête ne la lit. Seule une clé que le code ne nomme NULLE PART reste
+//  « inconnue » : relecture totale freinée comme avant, et un diagnostic
+//  (`unbekannteSchluessel`) pour qu'elle entre dans la carte.
+// ============================================================
+const laengster = (liste, k) => {
+  let best = null;
+  for (const p of liste) if (k.startsWith(p) && (!best || p.length > best.length)) best = p;
+  return best;
+};
+const UNBEKANNT_GESEHEN = new Set();
+/** Les clés inconnues vues par cet onglet (diagnostic). */
+export function unbekannteSchluessel() { return [...UNBEKANNT_GESEHEN]; }
+/** Les lecteurs d'une clé : `[queryKey…]`, `[]` (personne), ou `null` (inconnue). */
+export function zieleFuer(k) {
+  if (typeof k !== "string" || !k) return null;
+  if (ECHTZEIT_LEISE.some((p) => k.startsWith(p))) return [];
+  if (ECHTZEIT_ZIELE[k]) return ECHTZEIT_ZIELE[k];
+  const pz = laengster(Object.keys(ECHTZEIT_PRAEFIX_ZIELE), k);
+  if (pz) return ECHTZEIT_PRAEFIX_ZIELE[pz];
+  if (ECHTZEIT_KARTE[k]) return ECHTZEIT_KARTE[k];
+  const pk = laengster(Object.keys(ECHTZEIT_KARTE_PRAEFIX), k);
+  if (pk) return ECHTZEIT_KARTE_PRAEFIX[pk];
+  if (ECHTZEIT_OHNE_LESER.includes(k) || laengster(ECHTZEIT_OHNE_LESER_PRAEFIX, k)) return [];
+  return null;
+}
+
 export function invalidierungFuer({ tout = false, keys = [] } = {}, drossel = null) {
   if (tout) { if (drossel) drossel.merken(); return { alle: true, queryKeys: [] }; }
   const qk = new Map();
   let unbekannt = false;
   for (const k of keys) {
-    if (typeof k !== "string" || !k) { unbekannt = true; continue; }
-    if (ECHTZEIT_LEISE.some((p) => k.startsWith(p))) continue;
-    const pz = Object.keys(ECHTZEIT_PRAEFIX_ZIELE).find((p) => k.startsWith(p));
-    const ziele = ECHTZEIT_ZIELE[k] || (pz ? ECHTZEIT_PRAEFIX_ZIELE[pz] : null);
-    if (!ziele) { unbekannt = true; continue; }   // inconnue : tout relire, comme avant
+    const ziele = zieleFuer(k);
+    if (!ziele) {   // inconnue : tout relire (freiné), comme avant — et on la nomme
+      unbekannt = true;
+      if (typeof k === "string" && k && !UNBEKANNT_GESEHEN.has(k)) {
+        UNBEKANNT_GESEHEN.add(k);
+        try { console.info("[echtzeit] Schlüssel ohne Zuordnung (alles neu lesen):", k); } catch { /* sans console */ }
+      }
+      continue;
+    }
     for (const z of ziele) qk.set(JSON.stringify(z), z);
   }
   if (unbekannt && (!drossel || drossel.darf())) return { alle: true, queryKeys: [] };

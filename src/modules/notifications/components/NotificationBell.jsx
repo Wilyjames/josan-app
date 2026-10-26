@@ -15,7 +15,7 @@ import { zaehleUngelesen, tieflinkLesen } from "../logic.js";import { usePostfac
 import NotificationCenter from "./NotificationCenter.jsx";import PostfachWahl from "../../../components/PostfachWahl.jsx";
 import { notificationsRepository } from "../repository.js";
 import { relaisAntworten } from "../../../lib/assistent/staffelstab.js";
-import { neueAnkuenfte, titelMitZahl } from "../ankunft.js";
+import { neueAnkuenfte, titelMitZahl } from "../ankunft.js"; import { glockeVollFaellig } from "../glockeZeilen.js";   // W2 P14 — la cloche ouverte se relit en entier
 
 // Wortlaut 531 : combien de temps la carte d'arrivée reste sous la cloche.
 const RUF_MS = 9000;
@@ -239,7 +239,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
         title={tt("Benachrichtigungen")}
         aria-label={tt("Benachrichtigungen") + (anzahl ? ` (${anzahl})` : "")}
         aria-expanded={open}
-        onClick={() => { setRuf(null); setOpen((o) => !o); }}>
+        onClick={() => { setRuf(null); if (!open) { glockeVollFaellig(); refresh(); } setOpen((o) => !o); }}>
         {GLOCKE}
         {anzahl > 0 && <i className="nbell-badge">{anzahl > 99 ? "99+" : anzahl}</i>}
       </button>

@@ -33,7 +33,7 @@ const FWD = normKunde({
   vorlageVersion: "FB B1-02-01 (erfunden)", ausfallRegel: AUSFALL_NACH_STATUS,
 });
 const INFRA = normKunde({
-  name: "Alpha Schiene AG", lnwTyp: LNW_INFRAGO,
+  name: "Alpha Schiene AG", lnwTyp: LNW_INFRAGO, lnwMitIstzeiten: true, /* 26.10.2026 — le LN suit le Wochenplan ; ce banc mesure la liaison à l'Ist, qui ne vit plus que sous le réglage du Kunde `lnwMitIstzeiten`. */
   vorlageVersion: "SiLei (erfunden)", ausfallRegel: AUSFALL_IMMER,
 });
 

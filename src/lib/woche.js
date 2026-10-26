@@ -42,8 +42,8 @@ export { tagGeplant, markenVon, markenNormalisieren, markeSetzen } from "./tagMa
 // l'enregistre ici, à la source de TOUTES les listes d'Einsätze, pour que Lohn,
 // Statistik, Rentabilität et Kraftstoff l'appliquent sans exception — même
 // procédé que setPausenregel() pour la règle de pause.
-let DURCHFUEHRUNG={};
-export function setDurchfuehrung(state){DURCHFUEHRUNG=state&&typeof state==="object"?state:{};}
+let DURCHFUEHRUNG={};let DURCHFUEHRUNG_GELADEN=false; // D2 (26.10) : la porte « constat obligatoire » ne s'arme qu'une fois l'état posé — comme le Bestätigungs-Tor, le banc choisit son monde
+export function setDurchfuehrung(state){DURCHFUEHRUNG=state&&typeof state==="object"?state:{};DURCHFUEHRUNG_GELADEN=true;}
 export function durchfuehrungStatus(weekTag,name,block,tag,pi){
   // n°323 : la clé est POSÉE par `dwKey` (durchfuehrung/logic.js) et DEMANDÉE
   // ici. Deux fabricants d'une même clé finissent toujours par diverger — le
@@ -843,7 +843,7 @@ export function weekEinsaetze(week){const out=[];if(!week)return out;
       // naissance, repérée le 09.08, réveillée ici.
       // `false` = aucun Nachweis positif (offen OU nicht_durchgefuehrt) — c'est
       // exactement ce que dit le texte de la règle.
-      e.durchgefuehrt=dst==="durchgefuehrt";
+      e.durchgefuehrt=dst==="durchgefuehrt"; if(DURCHFUEHRUNG_GELADEN&&dst==="offen")e.konstatOffen=true; // D2 : lu par lib/lohn.js#konstatOffen — posée seulement quand vraie, la forme de l'Einsatz ne change pas ailleurs
       const basis=nd?NICHT_DURCHGEFUEHRT:statusWirkung(D.status);
       // …et elle voyage avec l'Einsatz, pour que le Lohn n'ait pas à la refaire.
       e.bestandGeschuetzt=istBestandGeschuetzt(week.monday,e);

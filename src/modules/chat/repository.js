@@ -13,8 +13,8 @@
 //  Mode DÉMO : backend 'kv' EN MÉMOIRE (sGet/sSet → MEM), seedé par
 //  seedeDemoChat(data) — même convention que le Sakra-Kanal (ln/kanalRepository).
 // ============================================================
-import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
-import { torWache } from "../../lib/torwache.js";
+import { sGet, sGetViele, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js"; import { imFlugLesen } from "../../lib/imFlug.js";
 import { queryClient } from "../../data/queryClient.js";
 import { backendFuer } from "../../data/backendFlag.js";
 import { baueChatNachricht, sortNachrichten, chatBilanz, maBaustellen, direktKonvId,
@@ -285,10 +285,10 @@ async function fragmenteVon(konvId) {
   if (!m) return [];
   try {
     const { slug } = await import("../../lib/format.js");
-    const idx = (await sGet("plan:index", [])) || [];
+    const idx = (await imFlugLesen("plan:index", () => sGet("plan:index", []))) || []; // W2 P11 (26.10.2026) : les badges de N fils du chantier partagent CETTE lecture en vol
     const tag = idx.find((t) => slug(t) === m[1]);
     if (!tag) return [];
-    const roh = await sGet("plan:week:" + tag, null);
+    const roh = await imFlugLesen("plan:week:" + tag, () => sGet("plan:week:" + tag, null)); // … et celle de la semaine (un blob entier par badge, avant)
     if (!roh) return [];
     const { unpackWeek } = await import("../../lib/woche.js");
     const w = { ...unpackWeek(roh), tag };
@@ -1293,12 +1293,12 @@ const _chatRepositoryRoh = {
     // courrier ne disparaît pas de la boîte parce qu'il est parti.
     for (const k of index) { if (!gesehen.has(k)) { gesehen.add(k); kandidaten.push(k); } }
     const imIndex = new Set(index);
-    const out = [];
-    for (const konvId of kandidaten) {
+    const out = []; const zuLesen = kandidaten.filter((k) => { const t = abteilungAusKonvId(k); return !!t && ids.has(t.abteilungId); });
+    // 26.10.2026 · W2 P10 — UNE lecture groupée (`sGetViele` : 60 clefs par aller, seules les clefs qui EXISTENT reviennent) au lieu d'un `sGet` en série par candidat (870 pour la direction, 7 fils réels) ; versions, miroir et file d'attente restent ceux de `sGet`, et le repli clef par clef garde l'ancien isolement.
+    let gelesen; try { gelesen = await sGetViele(zuLesen.map(CHAT_KONV_KEY), null); } catch { gelesen = {}; for (const k of zuLesen) { try { gelesen[CHAT_KONV_KEY(k)] = await sGet(CHAT_KONV_KEY(k), null); } catch { gelesen[CHAT_KONV_KEY(k)] = null; } } }
+    for (const konvId of zuLesen) {
       const t = abteilungAusKonvId(konvId);
-      if (!t || !ids.has(t.abteilungId)) continue;
-      let store;
-      try { store = await sGet(CHAT_KONV_KEY(konvId), null); } catch { store = null; }
+      const store = gelesen[CHAT_KONV_KEY(konvId)] ?? null;
       const messages = (store && Array.isArray(store.messages) ? store.messages : []).filter(Boolean);
       if (!messages.length) continue;
       // n°442 — LA RÉPARATION AU PASSAGE. Ce fil porte des messages et n'était

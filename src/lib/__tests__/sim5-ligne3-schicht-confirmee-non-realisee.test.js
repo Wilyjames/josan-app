@@ -102,16 +102,16 @@ describe("SIM5 ligne ③ — les trois cas de la Schicht confirmée non réalis�
 //  levier existe et qu'il suffit à violer la règle. Il n'enferme pas le
 //  comportement, il le documente — et il devra DISPARAÎTRE avec le levier,
 //  dans la branche qui retirera la case (jamais ici : la correction de code
-//  n'est pas de cette ligne de mesure).
+//  n'est pas de cette ligne de mesure). D1, 26.10.2026 : le levier est FERMÉ dès le 01.10.
 // ============================================================
-describe("le levier qui permet de violer la règle — défaut DÉCLARÉ, pas corrigé ici", () => {
-  it("case cochée, un Ausfall bezahlt gagnerait des Zuschläge — ce que la règle interdit sans condition", () => {
+describe("le levier qui permettait de violer la règle — FERMÉ par D1 à partir du 01.10.2026", () => {
+  it("case cochée, un Ausfall bezahlt d'octobre ne gagne PLUS de Zuschläge — la règle vaut sans condition", () => {
     const w = statusWirkung("Ausfallschicht bezahlt");
     expect(zuschlagPflicht(w)).toBe(false);          // défaut par défaut : §2.7
     try {
       setAusfallBezahltZuschlaege(true);
-      //  LA VIOLATION, en une ligne : `lohn` vrai + le drapeau levé suffisent.
-      expect(zuschlagPflicht(w)).toBe(true);
+      //  D1 : `lohn` vrai + le drapeau levé ne suffisent plus — ni sans jour, ni à partir du 01.10.
+      expect(zuschlagPflicht(w)).toBe(false); expect(zuschlagPflicht(w, "2026-10-01")).toBe(false); expect(zuschlagPflicht(w, "2026-09-30")).toBe(true);
       //  Et elle ne touche QUE l'Ausfall payé : storniert et unbezahlt restent
       //  à zéro, le levier ne les ressuscite pas.
       expect(zuschlagPflicht(statusWirkung("Storniert"))).toBe(false);

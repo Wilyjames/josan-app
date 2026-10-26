@@ -29,7 +29,7 @@ import { dayDate, isoDay } from "../../lib/dates.js";
 // aussi par l'autorité unique : un Stundennachweis vide n'est pas un mois sans
 // travail, c'est un nom qu'on n'a pas su reconnaître.
 import { gleicherName } from "../../lib/format.js"; import { mindestJeTag } from "./logic.js"; // 22.10 : le plancher de 8 h — la MÊME règle que la paie, jamais recopiée
-import { prozentSatz, rateFor, zuschlaegeFuer, maByName, satzHerkunft, kategorienLohn, grundlohnAm, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF, zuschlagAusserKraftAm, regelStichtag, VMA_DEF, vmaRegelAm, vmaTagesSatz, vmaMonatLinie } from "../../lib/lohn.js";
+import { prozentSatz, rateFor, zuschlaegeFuer, maByName, satzHerkunft, kategorienLohn, grundlohnAm, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF, zuschlagAusserKraftAm, regelStichtag, VMA_DEF, vmaRegelAm, vmaTagesSatz, vmaMonatLinie, konstatOffen } from "../../lib/lohn.js";
 import { funktionsCode, funktionsLabel, funktionAnzeige, funktionenTeilen, abrechnungsCode, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie } from "../../lib/funktionen.js";
 import { vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat } from "../../lib/vertrag.js";
 // Z3 (clause 226) — la porte de lecture du Zeitbefund. Pure : ni magasin, ni
@@ -286,7 +286,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     // le plan sinon. Toute la ligne (plage, pause, heures, Zuschläge, VMA) se
     // bâtit sur LUI : une heure qui n'a pas été travaillée ne s'imprime pas,
     // et une fenêtre de nuit qu'on n'a pas atteinte ne se majore pas.
-    const { e: eff, ist: aufIst } = istEinsatz(e, karte.istFuer(e)); // `ist` etait JETE : l'ecran ne pouvait pas savoir que l'euro reposait sur le plan (ABW-NULL-OHNE-IST-01)
+    const { e: eff, ist: aufIst } = istEinsatz(e, karte.istFuer(e)); if (konstatOffen(e, karte.istFuer(e), d)) continue; // D2 : attend son constat · `ist` etait JETE : l'ecran ne pouvait pas savoir que l'euro reposait sur le plan (ABW-NULL-OHNE-IST-01)
     // 29.09.2026 — WORTLAUT 229 : le code sous lequel la paie compte est celui
     // de la PREMIÈRE fonction, quelle que soit l'écriture (« 300 SAS »,
     // « 300 SAS / 250 BE », « SAS/BE », « 302 SAS/BE ») : `abrechnungsCode`.
@@ -304,7 +304,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     // ligne de paie et le DATEV les versaient (mesuré : 558,00 € contre
     // 621,29 €, le même mois, le même homme). Une seule question, posée par
     // `zuschlagPflicht`, qui connaît la case des Konditionen.
-    const zs = zuschlagPflicht(e.wirk) ? zuschlagStunden(sd, eff, d) : { nz: 0, sz: 0, fz: 0, teile: [] };
+    const zs = zuschlagPflicht(e.wirk, d) ? zuschlagStunden(sd, eff, d) : { nz: 0, sz: 0, fz: 0, teile: [] };
     const std = H(eff.net);
     zeilen.push({
       art: "einsatz", datum: isoDay(d), tagKurz: TAGE_KURZ[d.getDay() === 0 ? 6 : d.getDay() - 1],

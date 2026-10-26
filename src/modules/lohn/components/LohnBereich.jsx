@@ -31,7 +31,7 @@ import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S, heuteIso, berlinDatum
 // seule source qui puisse encore le dire, la fiche ayant disparu.
 import { austrittsDatum } from "../../../lib/stammdaten.js";
 import { allEinsaetze, blockDays, FUNKTIONEN } from "../../../lib/woche.js";
-import { setPausenregel, maByName, einsatzAnzeigeTotal, ZUSCHLAG_DEF, lohnartFuerRegel, mitFestenLohnarten, lohnartKollisionen, satzHerkunft, gueltigAbVon, regelGiltAm, vmaRegelAm } from "../../../lib/lohn.js";
+import { setPausenregel, maByName, einsatzAnzeigeTotal, ZUSCHLAG_DEF, lohnartFuerRegel, mitFestenLohnarten, lohnartKollisionen, satzHerkunft, gueltigAbVon, regelGiltAm, vmaRegelAm, AUSFALL_OHNE_ZUSCHLAEGE_AB } from "../../../lib/lohn.js";
 // 05.09.2026 · DÉCISION 3 — la date d'effet d'une règle de Zuschlag se saisit
 // dans le champ de date de la maison, ici comme dans l'éditeur Stammdaten.
 import DatumFeld from "../../../components/DatumFeld.jsx";
@@ -407,7 +407,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // Les puces comptent les jours, le moteur paie les heures : un seul pont.
   // n°223 : la liste 🎌 (sd.zuschlaege.feiertage) et les Einsätze du mois
   // voyagent avec — un férié chômé devient une journée, un férié travaillé non.
-  const vwQ = useQuery({ queryKey: ["verwaltung", "lohnsperre"], queryFn: () => verwaltungRepository.uebersicht() });
+  const vwQ = useQuery({ queryKey: ["verwaltung", "uebersicht"], queryFn: () => verwaltungRepository.uebersicht() }); // W2 P12 : la clé canonique de useVerwaltung
   const antraegeQ = useQuery({ queryKey: ["antraege", "lohn"], queryFn: () => sGet("state:antraege", []) });
   // BUGS-947 · S165-3 — LA CARTE DES CATEGORIES SE CONSTRUIT POUR UN MOIS
   // QUELCONQUE, plus seulement pour celui qu'on regarde. Le brut du mois
@@ -543,10 +543,10 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     const v = vorMonat(mk);
     return imFenster(v) ? v : null;
   }, [mk, imFenster]);
-  const vormonatBrutto = useMemo(() => (vormonat
+  const vormonatRes = useMemo(() => (vormonat   // E, 26.10.2026 : le mois précédent se calcule UNE fois — le Brutto de la comparaison et la mémoire du Prüfassistent lisent le même objet
     ? berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: vormonat, statusMap,
-      kategorienJeMa: kategorienJeMaFuer(vormonat), befund }).summe.brutto
-    : null), [vormonat, einsaetze, sd, konfig, ist, statusMap, kategorienJeMaFuer, befund]);
+      kategorienJeMa: kategorienJeMaFuer(vormonat), befund })
+    : null), [vormonat, einsaetze, sd, konfig, ist, statusMap, kategorienJeMaFuer, befund]); const vormonatBrutto = vormonatRes ? vormonatRes.summe.brutto : null;
   // 07.10.2026 · SMART v2 §7.5.6 — LA MÉMOIRE DU PRÜFASSISTENT : les deux mois
   // d'avant, calculés par la MÊME fonction que le mois courant. Sans mois
   // précédent (premier mois de la liste), la liste est vide et la mémoire
@@ -555,10 +555,10 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     const eins = vorMonat(mk);
     return [eins, vorMonat(eins)].filter(imFenster).map((m) => ({
       monat: m,
-      res: berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: m, statusMap,
+      res: m === vormonat && vormonatRes ? vormonatRes : berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: m, statusMap,
         kategorienJeMa: kategorienJeMaFuer(m), befund }),
     }));
-  }, [mk, imFenster, einsaetze, sd, konfig, ist, statusMap, kategorienJeMaFuer, befund]);
+  }, [mk, imFenster, einsaetze, sd, konfig, ist, statusMap, kategorienJeMaFuer, befund, vormonat, vormonatRes]);
 
   // Cahier §12 (Bloc 4.5) : un document bloquant gèle AUSSI la libération du
   // salaire — la ligne du MA le dit en rouge, avec le nom du document.
@@ -1100,7 +1100,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
             <div className="hint">🔒 {tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.")}</div>}
           <div className="hint">
             {tt("Grundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln (Reiter Konditionen). Storniert & Ausfall (unbezahlt/offen) zählen nicht · Ausfall (bezahlt) = Grundlohn")}
-            {" "}{konfig.ausfallBezahltZuschlaege ? tt("inkl. Zuschläge.") : tt("ohne Zuschläge.")}
+            {" "}{konfig.ausfallBezahltZuschlaege && mk && mk + "-01" < AUSFALL_OHNE_ZUSCHLAEGE_AB ? tt("inkl. Zuschläge.") : tt("ohne Zuschläge.")}{/* D1 : la case ne parle plus que pour un mois payé (avant le 01.10.2026) */}
             {konfig.nurBestaetigt ? " " + tt("Es zählen nur bestätigte Stunden (grün).") : ""}
             {/* n°224 : le Brutto porte aussi les absences payées — l'écran le dit. */}
             {" "}{tt("Bezahlte Abwesenheiten (Urlaub, Krank, UP, Feiertag) zählen im Brutto — nackter Grundlohn, ohne Zuschläge.")}
@@ -1523,7 +1523,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
   // exclu (n°143 : paie séparée). Mêmes queryKeys que MonatTab → un seul
   // fetch, un seul cache. Sans elles, cet onglet disait 135,00 € quand le
   // Lohn-Monat du même mois payait 1143,00 €.
-  const vwQ = useQuery({ queryKey: ["verwaltung", "lohnsperre"], queryFn: () => verwaltungRepository.uebersicht() });
+  const vwQ = useQuery({ queryKey: ["verwaltung", "uebersicht"], queryFn: () => verwaltungRepository.uebersicht() }); // W2 P12 : la clé canonique de useVerwaltung
   const antraegeQ = useQuery({ queryKey: ["antraege", "lohn"], queryFn: () => sGet("state:antraege", []) });
   const kategorien = useMemo(() => {
     const ma = maByName(sd, name);
@@ -1865,10 +1865,10 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
   // 24.09.2026 (VT2609, BE|lohn|lohn-stundenloehne) — les fonctions que
   // chaque homme exerce, pour les nommer sous son nom au tableau des
   // Stundensätze. Même clé de cache que `VerlaufTab` plus haut dans ce
-  // fichier (`["verwaltung", "lohnsperre"]`) : les deux onglets partagent
+  // fichier (`["verwaltung", "uebersicht"]`, W2 P12) : les onglets partagent
   // la même lecture, jamais un second aller réseau si l'un des deux est
   // déjà monté.
-  const vwQ = useQuery({ queryKey: ["verwaltung", "lohnsperre"], queryFn: () => verwaltungRepository.uebersicht() });
+  const vwQ = useQuery({ queryKey: ["verwaltung", "uebersicht"], queryFn: () => verwaltungRepository.uebersicht() }); // W2 P12 : la clé canonique de useVerwaltung
   // n°226 (TEST 46, famille du n°134) : CE panneau décide de la paie de tous —
   // grille n°104, %-Sätze, Pausen, Regeln, Konfig. Mesuré en production : sept
   // Vertragsarten portaient « urlaub:false » sans auteur, sans date, sans
@@ -2244,9 +2244,9 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
           <span className="sec-t">{tt("AUTOMATISCHER LOHN — REGELN")}</span></div>
         <div className="sec-b">
           <div className="st-form">
-            <label className="chk"><input type="checkbox" data-anker="lohn.konfig.ausfallBezahltZuschlaege" checked={!!konfig.ausfallBezahltZuschlaege}
-              onChange={(e) => setKonfig({ ausfallBezahltZuschlaege: e.target.checked })} />
-              {tt("Ausfall (bezahlt): Zuschläge einrechnen")}</label>
+            {/* D1, 26.10.2026 — décision de Wilfrid : « jamais de Zuschläge » sur un Ausfall bezahlt. La case
+                « Ausfall (bezahlt): Zuschläge einrechnen » est RETIRÉE : à partir du 01.10.2026 le moteur ne l'écoute
+                plus (lib/lohn.js#ausfallZuschlagAltRecht) ; la valeur rangée ne vaut que pour les mois déjà payés. */}
             <label className="chk"><input type="checkbox" data-anker="lohn.konfig.nurBestaetigt" checked={!!konfig.nurBestaetigt}
               onChange={(e) => setKonfig({ nurBestaetigt: e.target.checked })} />
               {tt("Nur bestätigte Stunden zählen (grün)")}</label>

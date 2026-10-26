@@ -3,33 +3,33 @@
 
 // Palette « Atelier » : ivoire chaud + or profond + neutres tièdes + statuts raffinés.
 // (Recolore toute l'app d'un coup — toutes les règles CSS passent par cet objet.)
-export const C={
-  shell:"#0C1826", shell2:"#13233A", shell3:"#1B324E",
-  ink:"#1A2738", ink2:"#28384B", body:"#45505F",
-  prim:"#B0893C", primSoft:"#D4BC85", primPale:"#F4EBD6", primDeep:"#8F7434",
-  // 07.10.2026 · Wortlaut 374 : le bordeaux de la Schicht incomplète et les
-  // teintes du Wochenplan en lignes, en jetons (le plafond des couleurs en
-  // dur de la feuille ne monte pas).
-  bordeaux:"#7F1D1D", bordeauxPale:"#FCEEEE", bordeauxHell:"#FBE3E3",
-  wmLinie:"#EBE4D7", wmWe:"#A9A399", wmHeute:"#8F6E2C", wmLeer:"#E6DFD2",
-  nachtFlaeche:"#161C26", nachtLinie:"#28323F", nachtTief:"#12171F", nachtText:"#9AA6B4",
-  nachtRot:"#2A1416", nachtRotLinie:"#C04848", nachtRotText:"#F2B8B8",
-  sky:"#E4D3A6", skyPale:"#F7F1E3",
-  paper:"#FAF8F4", card:"#FFFFFF", line:"#EAE5DB", lineSoft:"#F1ECE2",
-  slate:"#5F656F", slate2:"#9AA0A8", muted:"#5F656F", /* 04.09 : 4,05:1 sur crème (R01 Lohn-Monat, sonde a9) -> ≥5:1 */
-  // 05.09 : #3E7A4C rendait 4,36:1 sur le beige de la maison (#F1ECE2, pastille
-  // « BEREIT ») et 4,50:1 tout juste sur greenSoft — mesuré par a9-r01 à P5.
-  // Un ton plus sombre, même vert : ≥ 4,9:1 sur les deux fonds.
-  green:"#376E44", greenSoft:"#EAF2EB", red:"#A2332F", redSoft:"#F7E9E7",
-  amber:"#8A5119", /* 04.09.2026 (04 h 30), K-1902 : #B06A22 lisait 3,74:1 sur amberSoft — relevee a 5,64:1, meme teinte */ amberSoft:"#F8EFE3", blue:"#3C6598", lilac:"#5B3E7A", lilacSoft:"#F0EBF7"
-};
+import { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA } from "./styles/tokens.js";
+export { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA };
+// 26.10.2026 · P18 — LA PALETTE A QUITTÉ CETTE FEUILLE.
+// Cette feuille est un gabarit de 1,4 Mo (21 000 lignes, dont 40 % de
+// commentaires). main.jsx n'en voulait que la couleur C, et l'importait
+// statiquement : toute la chaîne partait donc dans le paquet d'entrée, avant
+// même l'écran de connexion (qui a sa propre feuille, AuthGate CSS). Les
+// jetons (C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA) vivent maintenant
+// dans src/styles/tokens.js ; main.jsx, AuthGate et lib/ui-schrift.js n'y
+// importent plus que lui. Ce fichier les RÉ-EXPORTE : tous les importeurs
+// existants (et les bancs) continuent de marcher sans changement.
+// La feuille css elle-même ne se charge qu'avec l'App (après la connexion).
+// ZEILENNEUTRAL : ces lignes remplacent 1:1 l'ancien bloc de la palette, pour
+// que les citations par numéro de ligne (styles.js:83, :1147 …) tiennent.
+// Les lignes 23 et 24 de la palette sont citées par des bancs : elles sont
+// maintenant dans styles/tokens.js, aux MÊMES numéros de ligne.
+// Ajouter une couleur : dans tokens.js (jamais ici). Ajouter une règle :
+// dans css ci-dessous, à la place voulue de la cascade — l'ordre compte.
+//
+// (fin du bloc de la palette)
 
 // UNE SEULE PILE DE POLICES pour toute l'app et pour les documents qu'elle
 // génère (08.08.2026). Les écrans héritent de var(--jf) — défini dans
 // index.html ; les fenêtres d'impression et les PDF n'héritent de rien, on
 // leur passe donc la même pile en clair, par cette constante.
-export const FONT_STACK = "'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
-export const FONT_MONO = "ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace";
+// FONT_STACK et FONT_MONO : voir styles/tokens.js (ré-exportés plus haut).
+// (les documents imprimés les importent d ici comme avant.)
 
 // L'ÉCHELLE TYPOGRAPHIQUE (08.08.2026). L'app portait 34 tailles éparses —
 // 12, 12.5, 13, 13.5, 11, 11.5, 10, 10.5 … — posées au coup par coup : deux
@@ -38,11 +38,11 @@ export const FONT_MONO = "ui-monospace,'SFMono-Regular',Consolas,'Liberation Mon
 // corps de texte n'a bougé que d'un demi-pixel : on range, on ne redessine
 // pas. Les documents IMPRIMÉS gardent leurs valeurs en dur — ce sont des
 // pages autonomes, avec leurs propres contraintes de mise en page.
-export const FS_SKALA = {
-  "--fs-3xs": 9, "--fs-xxs": 10, "--fs-xs": 11, "--fs-sm": 12, "--fs-md": 13,
-  "--fs-lg": 15, "--fs-xl": 17, "--fs-2xl": 19, "--fs-3xl": 22,
-  "--fs-4xl": 26, "--fs-5xl": 30,
-};
+// FS_SKALA, l'échelle des tailles de texte : voir styles/tokens.js (ré-exportée
+// plus haut). Onze paliers --fs-3xs … --fs-5xl, de 9 à 30 px ; fsVariablen
+// (lib/ui-schrift.js) les recalcule au cran de lecture choisi.
+//
+//
 
 // ============================================================
 //  CLAUSE 441 (07.10.2026, citee 437 par erreur jusqu au 08.10) — LA LARGEUR DU MENU SUIT L'ECHELLE DE LA POLICE.
@@ -71,11 +71,11 @@ export const FS_SKALA = {
 //  dessin. La colonne passe donc de 236 a 280 px, soit le besoin mesure plus
 //  huit pixels de marge pour les cinq autres langues ; la colonne etroite
 //  (sous 1020 px) suit dans la meme proportion.
-export const SEITE_SKALA = {
-  "--side-w": 280,      // la colonne du menu au bureau
-  "--side-w-eng": 236,  // la meme sous 1020 px, ou l'ecran est compte
-  "--side-w-max": 320,  // le plafond du tiroir, sous 86vw
-};
+// SEITE_SKALA, les trois largeurs de la colonne du menu (280 / 236 / 320 px) :
+// voir styles/tokens.js (ré-exportée plus haut). Le commentaire ci-dessus
+// (clauses 441, 443 et 459) dit pourquoi elles suivent l'échelle de la police.
+//
+//
 
 export const css=`
 :root{--r:14px;--r2:18px;--sh:0 1px 2px rgba(16,19,25,.05),0 4px 16px rgba(16,19,25,.06);--sh2:0 8px 30px rgba(16,19,25,.12);
@@ -1013,7 +1013,7 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .team-pill em{font-style:normal}
 /* P6 — Chat par Schicht (liste des Schichten = fils de discussion) */
 .chat-schichtliste{display:flex;flex-direction:column;gap:10px}
-.chat-schicht-karte{display:flex;flex-direction:column;gap:6px;text-align:left;width:100%;background:#fff;border:1px solid ${C.line};border-radius:14px;padding:12px 14px;cursor:pointer;font-family:inherit;transition:box-shadow .15s,border-color .15s}
+.chat-schicht-karte{display:flex;flex-direction:column;gap:6px;text-align:left;width:100%;background:#fff;border:1px solid ${C.line};border-radius:14px;padding:12px 14px;cursor:pointer;font-family:inherit;transition:box-shadow .15s,border-color .15s;flex-shrink:0}/* 26.10.2026 — « corrige ceci urgemment » : depuis fcf0c2e11 (25.10, D2) la liste est bornée et défile, et au téléphone « button{min-height:44px} » (l.4856) remplace le minimum automatique d'un élément flex — les cartes, des <button>, s'écrasaient à 44 px et l'équipe passait SOUS la carte suivante (mesuré : boîte 47 px, contenu 98 px, 9/9). Une carte ne rétrécit jamais : c'est la liste qui défile. Posé en fin de ligne : le fichier garde ses 21440 lignes. */
 .chat-schicht-karte:hover{border-color:${C.prim};box-shadow:0 3px 12px rgba(16,24,38,.10)}
 /* 12.09.2026 — LE COURRIER DES MITARBEITER (ordre de Wilfrid : écrire à une
    Abteilung, et un écran de réception côté Disposition). */
@@ -1789,7 +1789,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
  .mode-badge,.mode-badge.team{max-width:100%;white-space:normal;height:auto;line-height:1.4}
  .matrix-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
  .table-scroll{overflow:auto;-webkit-overflow-scrolling:touch;max-width:100%;max-height:70vh}
- .content{overflow-x:hidden}
+ .content{overflow-x:hidden;overflow-x:clip}/* W2 · 26.10.2026 : « hidden » faisait de .content un conteneur de défilement (overflow-y passe à auto) qui ne défile jamais — et tout position:sticky dessous (barre des jours du Wochenplan, en-têtes) collait à LUI, donc à rien. « clip » coupe pareil sans créer de conteneur ; « hidden » reste le repli des navigateurs anciens. */
 }
 @media(max-width:540px){
  .lg-brand h1{font-size:clamp(22px,7.2vw,31px)!important}
@@ -5493,7 +5493,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
      nommee (--mobbar-raum, bloc ANKER-P3-COQUE) et non recopiee, pour qu une
      barre plus haute ne laisse pas cette regle derriere elle. Le !important
      etait deja la et le reste : le bloc @media(max-width:1020px) en pose un. */
-  .content{padding:10px 10px calc(var(--mobbar-raum) + var(--sicher-unten))!important;min-width:0;max-width:100%;overflow-x:hidden}
+  .content{padding:10px 10px calc(var(--mobbar-raum) + var(--sicher-unten))!important;min-width:0;max-width:100%;overflow-x:hidden;overflow-x:clip}/* W2 : clip, pas hidden — voir l.1792 */
   .sec{margin-bottom:12px;border-radius:14px;min-width:0}
   .sec-b{padding:11px 12px}
   .sec-sub{padding:9px 12px 0}
@@ -11732,7 +11732,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    [data-theme=dark] ne reprenait ces classes lnp (zero occurrence, mesure).
    LA CORRECTION EST LE JETON, PAS UNE REPRISE SOMBRE : --card, --linie et
    --tx-body valent exactement ces constantes en clair et portent deja leur
-   valeur sombre (celle des jetons de styles.js:15). Poser une reprise par-dessus la
+   valeur sombre (celle des jetons de styles/tokens.js:15). Poser une reprise par-dessus la
    constante aurait laisse DEUX peintures a tenir pour un seul fond. Une
    constante de build n est pas un theme : c est tout ce que le jeton apporte.
    .lnp-v-kopf n etait pas dans la mesure de M3 ; elle est dans la MEME
@@ -15024,8 +15024,8 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .wm-grid.wm-zeilen.wm-linien{display:block;min-width:0;--wm-karte-h:150px;--wm-abstand:8px}
 .wm-dichte-normal .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:122px}
 .wm-dichte-uebersicht .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:64px}
-.wm-linien .wm-kopfzeile{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--wm-abstand);position:sticky;top:0;z-index:3;background:${C.paper};padding:2px 0 8px}
-.wm-linien .wm-kopfzeile .wm-kopf{position:static;box-shadow:none}
+.wm-linien .wm-kopfzeile{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--wm-abstand);position:sticky;top:0;z-index:3;background:${C.paper};padding:2px 0 8px}@media screen and (min-width:621px){.wm-scroll:has(.wm-linien):not([style*="max-height"]){overflow:visible}.wm-scroll:has(.wm-linien):not([style*="max-height"]) .wm-kopfzeile{top:var(--wm-kopf-oben,0px)}}/* W2 · 26.10.2026 — « la Datumsleiste reste FIXÉE ». Mesuré sur Staging : sans Kasten ouvert le style « maxH » est nul et c'est la PAGE qui défile ; or « .wm-scroll » (overflow:auto, pour l'horizontal) restait le conteneur de référence du sticky, et l'en-tête partait avec la page. Au-dessus de 620 px les colonnes sont en minmax(0,1fr) : rien ne déborde à l'horizontale, la boîte n'a pas à défiler, et l'en-tête colle à la PAGE juste sous la barre du haut (--wm-kopf-oben, mesurée par WochenboardGrid). Kasten ouvert (maxHeight en ligne) : la boîte défile elle-même et l'en-tête colle à son bord (top:0). Au téléphone, la boîte défile à l'horizontale (une colonne par écran) et c'est la barre des jours « .wm-tage-leiste » qui reste fixée sous la barre du haut. Impression non touchée. Posé en fin de ligne : le fichier garde ses 21440 lignes. */
+.wm-linien .wm-kopfzeile .wm-kopf{position:static;box-shadow:none}[data-theme=dark] .wm-linien .wm-kopfzeile{background:${C.nachtTief};box-shadow:0 1px 0 ${C.nachtLinie}}.wm-linien .wm-kopfzeile{box-shadow:0 1px 0 ${C.lineSoft}}[data-theme=dark] .wm-tage-leiste{background:${C.nachtTief};border-bottom-color:${C.nachtLinie}}/* W2 : l'en-tête fixé et la barre des jours du téléphone portaient le fond CLAIR en mode nuit ; et un filet le sépare des Baustellen qui passent dessous. */
 .wm-linie{background:${C.card};border:1px solid ${C.wmLinie};border-radius:12px;margin:0 0 12px;overflow:hidden}
 .wm-linie.wm-zl-rot{box-shadow:inset 3px 0 0 ${C.red}}
 .wm-band{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 12px;border-bottom:1px solid ${C.lineSoft}}

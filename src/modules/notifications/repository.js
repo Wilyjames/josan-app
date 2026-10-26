@@ -24,7 +24,7 @@ import { torWache, mitWache } from "../../lib/torwache.js";
 import { backendFuer, edgeFehler, kvAus } from "../../data/backendFlag.js";
 import { notifyKoerper, notifyKoerperFehler, notifyAbweisungMelden } from "./notifyForm.js";
 import { DISPO_ALLOW } from "../../lib/roles.js";
-import { queryClient } from "../../data/queryClient.js";
+import { queryClient } from "../../data/queryClient.js"; import { glockeZeilen, zeilenSeit } from "./glockeZeilen.js";   // W2 P14 — lecture incrémentale de la table
 // 04.09.2026 - R6 : le motif obligatoire d une correction se nettoie comme partout.
 import { clean } from "../../lib/format.js";
 // 04.09.2026 - K-0318 : la garde de pose lit la cellule, donc elle doit savoir
@@ -1124,7 +1124,7 @@ const tables = {
     const uid = await eigeneId();
     // Sans compte, il n'y a pas de cloche à lire : une liste LUE et vide.
     if (!uid) return [];
-    const zeilen = await zeilenGeteilt(uid, () => tables._zeilenLesen(uid));
+    const zeilen = await zeilenGeteilt(uid, () => glockeZeilen.lesen(uid, { voll: () => tables._zeilenLesen(uid), seit: async (ab, mitUpd) => zeilenSeit(await sb(), uid, ab, mitUpd), stand: tabellenStand }));   // W2 P14 : complète la 1re fois / toutes les 10 min / à l'ouverture, sinon seulement le neuf
     const eigene = zeilen.map(zeileAlsMeldung).filter((n) => wirdGeliefert(n, who));
     if (!who || who.art !== "dispo") return eigene;
     // Les cloches dérivées du Planning : même règle que le magasin (kv.list).

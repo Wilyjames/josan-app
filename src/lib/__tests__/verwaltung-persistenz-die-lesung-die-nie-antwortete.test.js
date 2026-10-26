@@ -175,7 +175,8 @@ describe("ABW-PERSISTANCE SOURCE — une file bornee, une file sans borne", () =
       STORAGE_QUELLE.indexOf("export async function sGetPraefix("),
     );
     // Le correctif, en toutes lettres : la lecture reseau est bornee.
-    expect(sGet).toMatch(/await mitLeseFrist\(window\.storage\.get\(key,true\),key\)/);
+    // W2 S03 (26.10.2026) : la lecture reçoit désormais le signal de la borne.
+    expect(sGet).toMatch(/await mitLeseFrist\(\(signal\)=>window\.storage\.get\(key,true,\{signal\}\),key\)/);
     // Et elle emprunte LE MEME chiffre que l'ecriture — un seul nombre dans la maison.
     const frist = STORAGE_QUELLE.slice(STORAGE_QUELLE.indexOf("function mitLeseFrist(lauf,key){"));
     expect(frist).toContain("SCHREIB_FRIST_MS");

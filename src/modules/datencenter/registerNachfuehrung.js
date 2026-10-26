@@ -60,7 +60,10 @@ export function registerNachfuehrerStarten({ weeksLesen = () => [], von = null, 
     laufend.add(d.id);
     try {
       const weeks = (() => { try { const w = weeksLesen(); return Array.isArray(w) ? w : []; } catch { return []; } })();
-      const bericht = await registerSaen({ weeks, dry: false, module: [...d.module], von: typeof von === "function" ? von() : von });
+      // 26.10.2026 · W2 P02 — seules les sources que le domaine LIT (`d.lesen`)
+      // partent : pour les Tankbelege, `state:fuelreq` au lieu des seize magasins.
+      const bericht = await registerSaen({ weeks, dry: false, module: [...d.module], quellen: d.lesen ? [...d.lesen] : null,
+        von: typeof von === "function" ? von() : von });
       letzte.set(d.id, { am: bericht.gelesenAm, dokumente: bericht.dokumente, zeiger: bericht.zeiger,
         fehler: bericht.fehler, vollstaendig: bericht.vollstaendig });
       // K3 : une pièce NEUVE au registre reçoit ses propositions de rattachement

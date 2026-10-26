@@ -73,7 +73,9 @@ export const STAND_TEXT = Object.freeze({
   plan: "Wochenplan",
   korrektur: "Korrektur des Leistungsnachweis-Managers",
   vorbereitung: "Abgelegte Vorbereitung",
-  vorlageFehlt: "Für diesen Kunden liegt kein Original-Formular des Leistungsnachweises vor. Ohne das Original wird keine Vorbereitung erstellt.",
+  // 26.10.2026 · Wortlaut 449 LEVÉ — la phrase disait le contraire de ce que
+  // l'écran fait désormais : la Vorbereitung se fait, l'original se réclame.
+  vorlageFehlt: "Für diesen Kunden liegt kein Original-Formular des Leistungsnachweises vor. Die Vorbereitung wird trotzdem erstellt; das Original ist vor der Unterschrift nachzureichen.",
   geaendertAm: "geändert am",
   von: "von",
   unbekannt: "Änderungszeit unbekannt",
@@ -339,7 +341,7 @@ export function abgelegteVorbereitung(dokumente, periode, baustelleKey = null) {
     && lnwOriginal(d.vorlage)
     && d.zeitraum.von === periode.von && d.zeitraum.bis === periode.bis
     && (!baustelleKey
-      || (Array.isArray(d.baustellen) && d.baustellen.includes(baustelleKey))));
+      || (Array.isArray(baustelleKey) ? (baustelleKey.includes(d.baustelle) || (Array.isArray(d.baustellen) && d.baustellen.some((k) => baustelleKey.includes(k)))) : ((Array.isArray(d.baustellen) && d.baustellen.includes(baustelleKey)) || d.baustelle === baustelleKey))));/* 26.10.2026 — W2 : `normDokument` ne garde pas `baustellen`, la pièce que `nachfuehren` range NOMME son chantier par `baustelle` ; sans ce terme la carte ne retrouvait jamais sa Vorbereitung et « Vorbereitung anlegen » restait un clic mort (rendu « unveraendert »). */ /* W2 (bis) : `baustelleKey` peut être la LISTE des Kästen de la grappe — une pièce nommée par n'importe lequel d'entre eux est la sienne (le planFolger nomme la pièce par le premier, l'écran choisissait un Kasten de la semaine). */
   if (!passt.length) return null;
   return passt.reduce((best, d) => {
     const v = Number(d.version) || 1;

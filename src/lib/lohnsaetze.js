@@ -72,7 +72,7 @@ import { ansichtenVon, darfDokumentRegel, darfSchreiben, schreibRechteAktuell } 
 // choisit sa source et que l'écriture pose son miroir. `backendFuer` pour
 // lire, `dualSchreiben` pour écrire — le même couple que chat, kraftstoff,
 // ln et notifications.
-import { backendFuer } from "../data/backendFlag.js";
+import { backendFuer } from "../data/backendFlag.js"; import { abgleichBeimLesen } from "../data/quellenRegister.js"; import { abgleichZaehlen, abgleichListeZaehlen, lohnAbweichungsArt } from "../data/abgleichBilanz.js";   // 26.10.2026 · S01/S02
 import { stammdatenTeilen, lohnsaetzeTeilen,
   stammdatenSatzSchreiben, ficheGleich, fichenZeilenLesen, fichenSchreiben,
   lohnZeilenLesen, lohnSchreiben, satzGerundet, lohnsatzQuelle, funktionszusatzQuelle }
@@ -234,14 +234,14 @@ export async function stammdatenLesen() {
   // par-dessus un bloc à jour. Les fiches se lisent par leur propre fonction
   // serveur, indépendamment des taux : `stammdatenSatzLesen` lit des colonnes
   // que les droits de colonne de `mitarbeiter` ne donnent pas.
-  if (sdTab && sd) await fichenAbgleichen(sd);
+  if (sdTab && sd) await fichenAbgleichen(sd, abgleichBeimLesen("verwaltung"));   // 26.10.2026 · S02 : rapprochement NOMMÉ, coupable par domaine au registre (quellenRegister.js)
   // 10.10.2026 · Wortlaut 532 — les Stundenlöhne : même règle que les fiches.
   // Le taux s'écrit dans sa ligne d'abord, le bloc suit dans le même geste ;
   // un bloc qui diffère de ses lignes gagne et y retourne (`lohnAbgleichen`).
   // L'ancienne surcouche (« la ligne fait foi », `tabellenNieBefuellt` pour ne
   // pas vider l'écran sur une table jamais remplie) n'a plus d'objet : le bloc
   // est ce que l'écran lit.
-  if (lsTab && ls) await lohnAbgleichen(ls);
+  if (lsTab && ls) await lohnAbgleichen(ls, abgleichBeimLesen("lohn"));
   return verschmelzen(sd, ls);
 }
 
@@ -320,20 +320,20 @@ function lohnAenderungen(soll, ist) {
 /** LE RATTRAPAGE DE LECTURE des taux : le bloc gagne. Un profil sans droit sur
  *  les barèmes voit des tables vides (RLS) : le serveur refuse l'écriture une
  *  fois, on ne redemande pas. */
-async function lohnAbgleichen(ls) {
+async function lohnAbgleichen(ls, schreiben = true) {   // 26.10.2026 · S02 : `schreiben` vient du registre ; chaque cas est compté (abgleichBilanz.js), sans valeur ni nom
   if (nichtJetzt(RECHT_LOHN)) return;
   let ist;
   try { ist = await lohnZeilenLesen(); }
-  catch (e) { rueckschlagMerken(RECHT_LOHN); console.warn("[lohnsaetze] Tabellen nicht gelesen:", e && e.message); return; }
+  catch (e) { rueckschlagMerken(RECHT_LOHN); abgleichZaehlen("lohn", "lesen_fehlgeschlagen"); console.warn("[lohnsaetze] Tabellen nicht gelesen:", e && e.message); return; }
   const liste = lohnAenderungen(lohnKarte(ls), ist);
-  if (!liste.length) return;
+  if (!liste.length) { abgleichZaehlen("lohn", "gleich"); return; } abgleichListeZaehlen("lohn", liste, lohnAbweichungsArt); if (!schreiben) { abgleichZaehlen("lohn", "abweichend_ungeschrieben"); return; }
   try {
-    await lohnSchreiben(liste); erfolgMerken(RECHT_LOHN);
+    await lohnSchreiben(liste); erfolgMerken(RECHT_LOHN); abgleichZaehlen("lohn", "nachgezogen");
     try {
       await logEreignis({ domaene: "lohn", aktion: "lohn_tabellen_nachgezogen", ref: "state:lohnsaetze",
         details: { anzahl: liste.length, grund: "Stundenlöhne ausserhalb der Tabellen geschrieben" } });
     } catch { /* journal best-effort */ }
-  } catch (e) { rueckschlagMerken(RECHT_LOHN);
+  } catch (e) { rueckschlagMerken(RECHT_LOHN); abgleichZaehlen("lohn", e && e.code === "kein_recht" ? "kein_recht" : "fehlgeschlagen");
     if (e && e.code === "kein_recht") { rechtVerweigertMerken(RECHT_LOHN); return; }
     console.warn("[lohnsaetze] Sätze nicht in die Tabellen nachgezogen — das KV gilt:", e && e.message);
   }
@@ -372,11 +372,11 @@ export function fichenRechtVergessen() { rechtWiederFragen(RECHT_FICHEN); }
  *  dont la ligne dit autre chose, repart à sa ligne sur la version qu'on vient
  *  de lire. Un échec ne prive personne de ses Stammdaten : le bloc est lu de
  *  toute façon, et le manque se dit au journal de la console. */
-async function fichenAbgleichen(sd) {
+async function fichenAbgleichen(sd, schreiben = true) {   // 26.10.2026 · S02 : même régime que `lohnAbgleichen`
   if (nichtJetzt(RECHT_FICHEN) || !sd || !Array.isArray(sd.mitarbeiter)) return;
   let fichen;
   try { fichen = await fichenZeilenLesen(null); }
-  catch (e) { rueckschlagMerken(RECHT_FICHEN);
+  catch (e) { rueckschlagMerken(RECHT_FICHEN); abgleichZaehlen("verwaltung", e && e.code === "kein_recht" ? "kein_recht" : "lesen_fehlgeschlagen");
     if (e && e.code === "kein_recht") { rechtVerweigertMerken(RECHT_FICHEN); return; }
     console.warn("[stammdaten] Fichen nicht gelesen — das KV gilt:", e && e.message);
     return;
@@ -388,15 +388,15 @@ async function fichenAbgleichen(sd) {
     if (z && ficheGleich(z.fiche, m)) continue;
     liste.push({ fiche: m, version: z ? z.version : null });
   }
-  if (!liste.length) return;
+  if (!liste.length) { abgleichZaehlen("verwaltung", "gleich"); return; } abgleichListeZaehlen("verwaltung", liste, (x) => (x.version == null ? "fiche_ohne_zeile" : "fiche_abweichend")); if (!schreiben) { abgleichZaehlen("verwaltung", "abweichend_ungeschrieben"); return; }
   try {
-    await fichenSchreiben(liste); erfolgMerken(RECHT_FICHEN);
+    await fichenSchreiben(liste); erfolgMerken(RECHT_FICHEN); abgleichZaehlen("verwaltung", "nachgezogen");
     try {
       await logEreignis({ domaene: "verwaltung", aktion: "stammdaten_tabellen_nachgezogen", ref: "app:stammdaten",
         details: { anzahl: liste.length, refs: liste.slice(0, 20).map((x) => String(x.fiche.id)),
           grund: "Stammdaten ausserhalb der Tabellen geschrieben" } });
     } catch { /* journal best-effort */ }
-  } catch (e) { rueckschlagMerken(RECHT_FICHEN);
+  } catch (e) { rueckschlagMerken(RECHT_FICHEN); abgleichZaehlen("verwaltung", e && e.code === "kein_recht" ? "kein_recht" : "fehlgeschlagen");
     if (e && e.code === "kein_recht") { rechtVerweigertMerken(RECHT_FICHEN); return; }
     console.warn("[stammdaten] Fichen nicht in die Tabellen nachgezogen — das KV gilt:", e && e.message);
   }

@@ -43,7 +43,7 @@ describe("M3-HARMONIE chantier D · src/main.jsx — le badge de staging sort du
   });
 
   it("l'import de C depuis styles.js existe, et la décomposition hex→RGB est bien celle de C.amber", () => {
-    expect(MAIN).toMatch(/import \{ C \} from ".\/styles\.js";/);
+    expect(MAIN).toMatch(/import \{ C \} from ".\/styles\/tokens\.js";/);
     expect(MAIN).toMatch(/C\.amber\.slice/);
   });
 

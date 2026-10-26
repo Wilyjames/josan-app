@@ -164,9 +164,9 @@ export function useStatistik() {
       // KOSTEN ». Six domaines produisent de l'argent — on les lit tous.
       const [st, vw, fp, mat, fuelreq, tbZuordnung, sd, uk, ukZu, ukVer, ukZahl] = await Promise.all([
         statistikRepository.uebersicht(),
-        verwaltungRepository.uebersicht(),
-        fuhrparkRepository.uebersicht(),
-        materialRepository.uebersicht(),
+        queryClient.fetchQuery({ queryKey: ["verwaltung", "uebersicht"], queryFn: () => verwaltungRepository.uebersicht() }), // W2 P12 (26.10.2026) : la requête CANONIQUE de la source,
+        queryClient.fetchQuery({ queryKey: ["fuhrpark", "uebersicht"], queryFn: () => fuhrparkRepository.uebersicht() }), // partagée avec l'écran du domaine : une invalidation
+        queryClient.fetchQuery({ queryKey: ["material", "inventar"], queryFn: () => materialRepository.uebersicht() }), // ne relit plus deux fois la même source
         sGet(FUELREQ_KEY, {}),
         sGet(TANKBELEG_ZUORDNUNG_KEY, {}),
         sGet("app:stammdaten", null),

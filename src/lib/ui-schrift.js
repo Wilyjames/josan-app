@@ -26,7 +26,7 @@
 //  d'impression écrivent leurs tailles en dur) : la lisibilité à l'écran d'un
 //  lecteur ne doit pas déplacer le texte d'une pièce qui part chez un client.
 // ============================================================
-import { FS_SKALA, SEITE_SKALA, FONT_STACK, FONT_MONO } from "../styles.js";
+import { FS_SKALA, SEITE_SKALA, FONT_STACK, FONT_MONO } from "../styles/tokens.js";
 import { UI_LOKAL_KEY } from "./geraete-schluessel.js";
 import { anzeigeStand, anzeigeSchreiben } from "./geraete-konto.js";
 /** Les crans, en pour cent. Du plus petit lisible au très grand. */
