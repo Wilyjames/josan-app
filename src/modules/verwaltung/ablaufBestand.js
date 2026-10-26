@@ -124,3 +124,20 @@ export function ablaufEingabeNeu(maDokumente, dokumentTypen, mitarbeiter, now = 
   letzteEingabe = sig;
   return true;
 }
+
+// 26.10.2026 (perf WP1c) — LES CLOCHES D'UNE PASSE PARTENT EN LOT.
+// Mesuré (staging, démarrage Admin) : 61 `sende` en SÉRIE, un toutes les
+// ~2,5 s pendant 3 min, chacun RPC + GET/PATCH notifv2 + Verlauf (~10
+// requêtes). `sendeAlle` fait la même chose une fois par paquet : un RPC, une
+// lecture-écriture de la copie, une ligne de Verlauf. Paquets de 200 (le
+// RPC n'a pas de borne ; 200 avis ≈ 80 kB) : une passe ordinaire = UN appel.
+// Rend `false` si un paquet a échoué.
+export const ABLAUF_LOT_MAX = 200;
+export async function ablaufLotSenden(lot) {
+  let ok = true;
+  for (let i = 0; i < (lot || []).length; i += ABLAUF_LOT_MAX) {
+    try { await notificationsRepository.sendeAlle(lot.slice(i, i + ABLAUF_LOT_MAX)); }
+    catch (e) { ok = false; console.warn("[verwaltung] Ablauf-Meldungen senden", e); }
+  }
+  return ok;
+}
