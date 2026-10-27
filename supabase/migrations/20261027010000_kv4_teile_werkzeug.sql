@@ -11,16 +11,22 @@
 --
 --  ① kv4_teile(texte, spec) : les entités d'une valeur KV selon une
 --     SPÉCIFICATION, tableau de parties { teil, pfad, form, id } :
---       form 'liste'  : tableau d'objets ; l'identité est le champ `id`
---                       (ou celui que nomme la partie, p. ex. `nummer`) ; un
---                       id en double garde sa PREMIÈRE occurrence (comme
---                       kv_eintraege) ; un élément sans identité n'est PAS
---                       inventé, il se compte (kv4_ohne_id) ;
+--       form 'liste'  : tableau d'objets ; l'identité est le champ `id`, ou
+--                       celui que nomme la partie (`"id": "nummer"`), ou
+--                       plusieurs champs joints par « | »
+--                       (`"id": ["abIso", "baremId"]`) ; un id en double
+--                       garde sa PREMIÈRE occurrence (comme kv_eintraege) ;
+--                       un élément sans identité n'est PAS inventé, il se
+--                       compte (kv4_ohne_id) ;
 --       form 'objekt' : objet indexé, la clé est l'identité ;
 --       form 'objekt2': objet d'objets (« <mois> » → « <homme> » → valeur) ;
 --                       l'identité est « <clé1>|<clé2> » ; une valeur de
 --                       premier niveau qui n'est pas un objet se compte
 --                       (kv4_ohne_id) ;
+--       form 'objektliste' : objet de listes de valeurs simples (« <semaine>_<nom> »
+--                       → [horodatages]) ; l'identité est « <clé>|<valeur> » ;
+--                       une valeur en double compte une fois ; ce qui n'est
+--                       ni une liste ni une valeur simple se compte (kv4_ohne_id) ;
 --       form 'wert'   : la valeur entière est UNE entité (identité '') ;
 --     un chemin absent ou JSON null = aucune entité (la clé pas encore
 --     remplie, ou vidée par la sortie d'usine) ; un chemin présent dans une
@@ -48,6 +54,26 @@
 --   drop function if exists public.kv4_teile(text, jsonb);
 -- =============================================================================
 
+-- L'identité d'un élément de liste : un champ (`"id": "nummer"`), ou plusieurs
+-- joints par « | » (`"id": ["abIso", "baremId"]`) ; NULL si l'un manque.
+create or replace function public.kv4_id(p_e jsonb, p_idspec jsonb)
+returns text
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select case
+    when jsonb_typeof(p_e) <> 'object' then null
+    when p_idspec is null or jsonb_typeof(p_idspec) = 'null' then nullif(p_e ->> 'id', '')
+    when jsonb_typeof(p_idspec) = 'string' then nullif(p_e ->> (p_idspec #>> '{}'), '')
+    when jsonb_typeof(p_idspec) = 'array' then
+      case when bool_and(coalesce(p_e ->> f, '') <> '') then string_agg(p_e ->> f, '|' order by o) end
+  end
+  from (select f, o from jsonb_array_elements_text(case when jsonb_typeof(p_idspec) = 'array' then p_idspec else '[""]'::jsonb end)
+                 with ordinality as x(f, o)) z
+$$;
+revoke all on function public.kv4_id(jsonb, jsonb) from public, anon, authenticated;
+
 create or replace function public.kv4_teile(p_text text, p_spec jsonb)
 returns table (teil text, eintrag_id text, daten jsonb)
 language plpgsql
@@ -60,7 +86,6 @@ declare
   s    jsonb;
   w    jsonb;
   pf   text[];
-  idf  text;
 begin
   if p_text is null then return; end if;
   j := p_text::jsonb;
@@ -81,12 +106,11 @@ begin
       if jsonb_typeof(w) <> 'array' then
         raise exception 'kv4_teile : liste attendue sous %, % lu', s ->> 'teil', jsonb_typeof(w) using errcode = '22023';
       end if;
-      idf := coalesce(s ->> 'id', 'id');
       return query
         select distinct on (x.i) s ->> 'teil', x.i, x.e
-          from (select e ->> idf as i, e, o
-                  from jsonb_array_elements(w) with ordinality as t(e, o)
-                 where jsonb_typeof(e) = 'object' and coalesce(e ->> idf, '') <> '') x
+          from (select public.kv4_id(e, s -> 'id') as i, e, o
+                  from jsonb_array_elements(w) with ordinality as t(e, o)) x
+         where x.i is not null
          order by x.i, x.o;
     elsif s ->> 'form' = 'objekt' then
       if jsonb_typeof(w) <> 'object' then
@@ -101,6 +125,17 @@ begin
         select s ->> 'teil', a.k || '|' || b.k, b.v
           from jsonb_each(w) as a(k, v),
                jsonb_each(case when jsonb_typeof(a.v) = 'object' then a.v else '{}'::jsonb end) as b(k, v);
+    elsif s ->> 'form' = 'objektliste' then
+      if jsonb_typeof(w) <> 'object' then
+        raise exception 'kv4_teile : objet attendu sous %, % lu', s ->> 'teil', jsonb_typeof(w) using errcode = '22023';
+      end if;
+      return query
+        select distinct on (a.k, b.v #>> '{}') s ->> 'teil', a.k || '|' || (b.v #>> '{}'), b.v
+          from jsonb_each(w) as a(k, v),
+               jsonb_array_elements(case when jsonb_typeof(a.v) = 'array' then a.v else '[]'::jsonb end)
+                 with ordinality as b(v, o)
+         where jsonb_typeof(b.v) in ('string', 'number', 'boolean')
+         order by a.k, b.v #>> '{}', b.o;
     else
       raise exception 'kv4_teile : forme inconnue %', s ->> 'form' using errcode = '22023';
     end if;
@@ -138,23 +173,28 @@ declare
   s  jsonb;
   w  jsonb;
   n  int := 0;
-  idf text;
 begin
   if not public.kv4_lesbar(p_text, p_spec) then return 0; end if;
   j := p_text::jsonb;
   if jsonb_typeof(j) = 'null' then return 0; end if;
-  for s in select x from jsonb_array_elements(p_spec) x where x ->> 'form' in ('liste', 'objekt2') loop
+  for s in select x from jsonb_array_elements(p_spec) x where x ->> 'form' in ('liste', 'objekt2', 'objektliste') loop
     w := case when jsonb_array_length(coalesce(s -> 'pfad', '[]'::jsonb)) = 0 then j
               else j #> array(select jsonb_array_elements_text(s -> 'pfad')) end;
+    if s ->> 'form' = 'objektliste' then
+      if w is null or jsonb_typeof(w) <> 'object' then continue; end if;
+      n := n + (select count(*) from jsonb_each(w) e where jsonb_typeof(e.value) <> 'array')
+             + (select count(*) from jsonb_each(w) e,
+                     jsonb_array_elements(case when jsonb_typeof(e.value) = 'array' then e.value else '[]'::jsonb end) x
+                 where jsonb_typeof(x) not in ('string', 'number', 'boolean'));
+      continue;
+    end if;
     if s ->> 'form' = 'objekt2' then
       if w is null or jsonb_typeof(w) <> 'object' then continue; end if;
       n := n + (select count(*) from jsonb_each(w) e where jsonb_typeof(e.value) <> 'object');
       continue;
     end if;
     if w is null or jsonb_typeof(w) <> 'array' then continue; end if;
-    idf := coalesce(s ->> 'id', 'id');
-    n := n + (select count(*) from jsonb_array_elements(w) e
-               where jsonb_typeof(e) <> 'object' or coalesce(e ->> idf, '') = '');
+    n := n + (select count(*) from jsonb_array_elements(w) e where public.kv4_id(e, s -> 'id') is null);
   end loop;
   return n;
 end;

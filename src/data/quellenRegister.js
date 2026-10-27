@@ -382,6 +382,12 @@ export const KV_SPIEGEL = Object.freeze({
   lohnabschluss: { quelle: "kv:state:lohnabschluss", tabelle: "lohn_abrechnungsstand", migration: "20261027011100_kvs_lohn.sql" },
   lohnklaerung: { quelle: "kv:state:lohnklaerung", tabelle: "lohn_klaerungsfaelle", migration: "20261027011100_kvs_lohn.sql" },
   lohnkosten: { quelle: "kv:state:lohnkosten", tabelle: "lohnkosten_kv_perioden", migration: "20261027011200_kvs_lohnkosten.sql" },
+  erinner: { quelle: "kv:state:erinner", tabelle: "bestaetigung_erinnerungen", migration: "20261027011300_kvs_erinner.sql" },
+  koordination: { quelle: "kv:state:koordination", tabelle: "koordination_kv_eintraege", migration: "20261027011400_kvs_koordination.sql" },
+  notation: { quelle: "kv:state:notation", tabelle: "notation_kv_eintraege", migration: "20261027011500_kvs_notation.sql" },
+  rechnreg: { quelle: "kv:state:rechnreg", tabelle: "rechnung_kv_eintraege", migration: "20261027011600_kvs_rechnung.sql" },
+  rechnungzuordnung: { quelle: "kv:state:rechnungzuordnung", tabelle: "rechnung_kv_eintraege", migration: "20261027011600_kvs_rechnung.sql" },
+  bareme: { quelle: "kv:state:bareme", tabelle: "bareme", migration: "20261027011700_kvs_bareme.sql" },
   // ↑ Lot 4 — fin
 });
 

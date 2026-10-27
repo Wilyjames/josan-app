@@ -189,6 +189,58 @@ const FAELLE = [
     b: { "2026-10": { "Baustelle A": 7000 } },
     n: [2, 1], spalte: ["stand", "2026-10-01T00:00:00Z"], illisible: "[1]",
   },
+  {
+    dom: "erinner", key: "state:erinner", tabelle: "bestaetigung_erinnerungen",
+    zaehle: "select count(*)::int n from public.bestaetigung_erinnerungen where daten is not null",
+    a: { "19.10-25.10.26_Anna Probe": ["2026-10-18T10:00:00Z", "2026-10-19T10:00:00Z"], "19.10-25.10.26_Bert Probe": ["2026-10-18T10:00:00Z"] },
+    b: { "19.10-25.10.26_Anna Probe": ["2026-10-18T10:00:00Z"] },
+    n: [3, 1], illisible: "[1]",
+    pruefe: async () => expect(await eins("select woche_tag, name from public.bestaetigung_erinnerungen where source_key like 'state:erinner|19.10-25.10.26_Bert%'"))
+      .toMatchObject({ woche_tag: "19.10-25.10.26", name: "Bert Probe" }),
+  },
+  {
+    dom: "koordination", key: "state:koordination", tabelle: "koordination_kv_eintraege",
+    a: { todos: [{ id: "t1", titel: "A", status: "offen", besitzerRolle: "lohn" }], ziele: [{ id: "z1", text: "Z" }], berichte: [],
+      entscheidungen: [{ id: "e1", grund: "g" }],
+      entscheidungAufschuebe: [{ lfd: "e1|vertagt|2026-11-01", id: "e1" }, { lfd: "e1|vertagt|2026-11-08", id: "e1" }, { id: "alt" }] },
+    b: { todos: [{ id: "t1", titel: "A", status: "erledigt", besitzerRolle: "lohn" }], ziele: [], berichte: [], entscheidungen: [{ id: "e1", grund: "g" }],
+      entscheidungAufschuebe: [{ lfd: "e1|vertagt|2026-11-01", id: "e1" }] },
+    n: [5, 3], spalte: ["besitzer", "lohn"],
+    pruefe: async () => expect((await paritaet("koordination")).ohne_id).toBe(1),
+  },
+  {
+    dom: "notation", key: "state:notation", tabelle: "notation_kv_eintraege",
+    a: { regeln: { schwelle: 3 }, stellungnahmen: [], bewertungEreignisse: [{ id: "b1", mitarbeiterId: "ma1" }],
+      notenVorschlaege: [{ id: "v1", mitarbeiterId: "ma1", status: "offen", delta: -1 }] },
+    b: { regeln: null, stellungnahmen: [], bewertungEreignisse: [{ id: "b1", mitarbeiterId: "ma1" }],
+      notenVorschlaege: [{ id: "v1", mitarbeiterId: "ma1", status: "angenommen", delta: -1 }] },
+    n: [3, 2], spalte: ["mitarbeiter_id", "ma1"],
+  },
+  {
+    dom: "rechnreg", key: "state:rechnreg", tabelle: "rechnung_kv_eintraege",
+    a: { stand: "2026-10-01T00:00:00Z", rows: [{ nr: "R1", brutto: 100 }, { nr: "R2", brutto: 50 }] },
+    b: { stand: "2026-10-02T00:00:00Z", rows: [{ nr: "R1", brutto: 110 }] },
+    n: [3, 2], spalte: ["nr", "R1"],
+  },
+  {
+    dom: "rechnungzuordnung", key: "state:rechnungzuordnung", tabelle: "rechnung_kv_eintraege",
+    a: { "19.10-25.10.26|8": { nr: "R1", betrag: 100, bestaetigt: true }, "19.10-25.10.26|9": { nr: "R2", bestaetigt: false } },
+    b: { "19.10-25.10.26|8": { nr: "R1", betrag: 90, bestaetigt: true } },
+    n: [2, 1], spalte: ["bestaetigt", true], illisible: "[1]",
+  },
+  {
+    dom: "bareme", key: "state:bareme", tabelle: "bareme",
+    zaehle: "select count(*)::int n from public.bareme where daten is not null",
+    a: { historie: [
+      { abIso: "2026-10-20", wer: "A", strategie: "ausgewogen", baremId: "b1", gewichte: { x: 1 }, ohneWirkung: false },
+      { abIso: "2026-10-20", wer: "A", strategie: "ausgewogen", baremId: "b1", gewichte: { x: 1 }, ohneWirkung: true },
+      { abIso: "2026-10-27", wer: "B", strategie: "guenstig", baremId: "b2", gewichte: { x: 2 } },
+    ] },
+    b: { historie: [{ abIso: "2026-10-20", wer: "A2", strategie: "ausgewogen", baremId: "b1", gewichte: { x: 1 } }] },
+    n: [2, 1], illisible: "{\"historie\": 1}",
+    pruefe: async () => expect(await eins("select strategie, wer, ohne_wirkung from public.bareme where barem_id = 'b2'"))
+      .toMatchObject({ strategie: "guenstig", wer: "B", ohne_wirkung: false }),
+  },
   ...[["geo", "geo:0766eb320b6a12e6", { lat: 49.0, lon: 8.4 }, { lat: 49.1, lon: 8.4 }],
     ["geoadr", "geoadr:bda36b0d", { strasse: "Weg", hausnummer: "1", plz: "76131", ort: "K", punkt: { lat: 49, lon: 8 } }, { strasse: "Weg", plz: "76131" }],
     ["route", "route:44b874df", 12.5, 13]].map(([dom, key, a, b]) => ({
