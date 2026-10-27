@@ -33,9 +33,9 @@ l’ancre (`[data-anker="antrag"][data-id="…"]`), ce que `selektorVon` accepte
 
 | forme | lignes |
 |---|---|
-| `data-anker="…"` littéral | 2 394 |
+| `data-anker="…"` littéral | 2 402 |
 | dont au schéma K16 (`data-id` à côté) | 110 |
-| `data-anker={… + …}` **cuite** | 203 |
+| `data-anker={… + …}` **cuite** | 205 |
 | `data-testid={… + …}` **cuite** | 53 |
 
 La forme cuite existe donc déjà — `SonstigeAntraegeBereich.jsx:164` en est l’exemple cité par la
@@ -71,7 +71,7 @@ Il n’en reste aucun. Les dix que `ENTSCHEIDUNG_ANKER` (`src/lib/entscheidungen
 `REF_TABELLEN` (`src/modules/todo/aufgabe.js:102-120`) nommaient sans qu’aucun composant les
 rende sont posés dans `src/` par la fenêtre « Ancres d’app ».
 
-## ① D’abord : les 4 composants **partagés** — 4 poses pour 5 noms
+## ① D’abord : les 5 composants **partagés** — 5 poses pour 18 noms
 
 Un composant qui a son propre fichier et qui est rendu depuis plusieurs endroits : **la pose y est
 une seule ligne**, et c’est précisément là que l’identité doit voyager à côté de l’ancre, sinon la
@@ -81,6 +81,7 @@ même prise désigne tous ses appels à la fois. Les appels sont comptés dans `
 |---|---|---|---|---|
 | `src/modules/todo/components/AufgabeSchirm.jsx` | 2 | 0 | 1 | 1 |
 | `src/modules/dateien/components/BaustellenPostfach.jsx` | 2 | 0 | 2 | 42 |
+| `src/modules/diagnose/components/DiagnoseView.jsx` | 2 | 0 | 13 | 60 |
 | `src/modules/abschluss/components/MonatsAbschluss.jsx` | 2 | 0 | 1 | 2 |
 | `src/modules/verlauf/components/VerlaufView.jsx` | 2 | 0 | 1 | 4 |
 
@@ -110,6 +111,31 @@ Appels :
 - `src/legacy/App.jsx:5935`
 
 Ce qu’il faut pouvoir lire : la piece archivee d'une Baustelle supprimee (son entree dans state:dateien_archiv, avec entfallenGrund), et les trois poses soeurs nommees au motif : la reclamation refermee (LnManagementView), les echeances du plan engendre (UnterkunftVertraege), l'Antrag en corbeille (SonstigeAntraegeBereich)
+
+### `DiagnoseView` — 2 appel(s), 13 nom(s), 60 citation(s)
+
+| nom cité | cit. | lots |
+|---|---|---|
+| `master-backup-mois-reouvert` | 10 | KONTROLLE, V3 |
+| `master-dashboards-zuruecksetzen` | 9 | KONTROLLE, V3 |
+| `master-protokolle-leeren` | 9 | KONTROLLE, V3 |
+| `master-demo-globale-off` | 8 | KONTROLLE, V3 |
+| `master-demo-globale-on` | 8 | KONTROLLE, V3 |
+| `hoch474-diagnose` | 4 | V3 |
+| `gate-sweep` | 2 | V3 |
+| `master-backup-rueckgaengig` | 2 | V3 |
+| `master-lese-umschalter` | 2 | V3 |
+| `master-lupe-datei` | 2 | V3 |
+| `master-lupe-warteschlange` | 2 | V3 |
+| `master-backup-restaurer` | 1 | V3 |
+| `master-v2-rollen` | 1 | V3 |
+
+Appels :
+
+- `src/legacy/App.jsx:5945`
+- `src/legacy/App.jsx:5945`
+
+Ce qu’il faut pouvoir lire : le bouton « Stand vor letztem Reset wiederherstellen » (rendu deux fois, l.1285 et l.1287) et le « Backup herunterladen » qui le precede (l.1281)
 
 ### `MonatsAbschluss` — 2 appel(s), 1 nom(s), 2 citation(s)
 
@@ -341,22 +367,22 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 
 | nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
 |---|---|---|---|---|
-| `master-backup-mois-reouvert` | 10 | KONTROLLE, V3 | DiagnoseView (1285+) | le bouton « Stand vor letztem Reset wiederherstellen » (rendu deux fois, l.1285 et l.1287) et le « Backup herunterladen » qui le precede (l.1281) |
+| `master-backup-mois-reouvert` ① | 10 | KONTROLLE, V3 | DiagnoseView (1285+) | le bouton « Stand vor letztem Reset wiederherstellen » (rendu deux fois, l.1285 et l.1287) et le « Backup herunterladen » qui le precede (l.1281) |
 | `master-baustellen-waisen` | 9 | K7, KONTROLLE, V3 | ADMINISTRATOR-WERKZEUGE (1402+) | le bouton « Verwaiste Baustellendaten loeschen » et le compte de donnees orphelines |
-| `master-dashboards-zuruecksetzen` | 9 | KONTROLLE, V3 | DiagnoseView (1401+) | le bouton « Alle Dashboards zurücksetzen », premier des trois boutons rouges du bloc d'administration |
-| `master-protokolle-leeren` | 9 | KONTROLLE, V3 | DiagnoseView (1403+) | le bouton « Nur Protokolle leeren » du bloc d'administration (`mat-admin-danger`), voisin de « Alle Dashboards zurücksetzen » (l.1401) et « Verwaiste Baustellendaten löschen » (l.1402) ; il existe aussi un « Journal leeren » plus haut (l.1082) |
+| `master-dashboards-zuruecksetzen` ① | 9 | KONTROLLE, V3 | DiagnoseView (1401+) | le bouton « Alle Dashboards zurücksetzen », premier des trois boutons rouges du bloc d'administration |
+| `master-protokolle-leeren` ① | 9 | KONTROLLE, V3 | DiagnoseView (1403+) | le bouton « Nur Protokolle leeren » du bloc d'administration (`mat-admin-danger`), voisin de « Alle Dashboards zurücksetzen » (l.1401) et « Verwaiste Baustellendaten löschen » (l.1402) ; il existe aussi un « Journal leeren » plus haut (l.1082) |
 | `master-warnungen-bereiche` | 9 | K7, V3 | Sec « WARNUNGEN ALLER BEREICHE » (1104+) | ajouter la prop `anker` a ce `Sec`, comme ses voisines en portent une |
-| `master-demo-globale-off` | 8 | KONTROLLE, V3 | DiagnoseView (1013+) | LE MEME BOUTON que `master-demo-globale-on` : « Demo AUSSCHALTEN » quand la demo est allumee. Une seule pose sert les deux noms, et c'est le libelle qui dit le sens |
-| `master-demo-globale-on` | 8 | KONTROLLE, V3 | DiagnoseView (1013+) | la bascule « Demo einschalten » / « Demo AUSSCHALTEN » — un seul bouton pour les deux sens |
+| `master-demo-globale-off` ① | 8 | KONTROLLE, V3 | DiagnoseView (1013+) | LE MEME BOUTON que `master-demo-globale-on` : « Demo AUSSCHALTEN » quand la demo est allumee. Une seule pose sert les deux noms, et c'est le libelle qui dit le sens |
+| `master-demo-globale-on` ① | 8 | KONTROLLE, V3 | DiagnoseView (1013+) | la bascule « Demo einschalten » / « Demo AUSSCHALTEN » — un seul bouton pour les deux sens |
 | `master-lupe-sentinelle` | 5 | K7, V3 | SYSTEM-LUPE / Sentinelle | la liste des Konstate de la Sentinelle et son etat vide |
-| `hoch474-diagnose` ② | 4 | V3 | DiagnoseView (148+) | l'ELEMENT RACINE de l'ecran « diagnose », avec le nom de la vue lui-meme (`data-anker="diagnose"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
-| `gate-sweep` | 2 | V3 | DiagnoseView (1060+) | le « neu prüfen » du Gate Sweep (l.1060) — le nom n'a pas de fiche et il est lu sur `diagnose` ; c'est la relance de la passe de portes |
-| `master-backup-rueckgaengig` | 2 | V3 | DiagnoseView (1285+) | le bouton « Stand vor letztem Reset wiederherstellen » (rendu deux fois, l.1285 et l.1287) |
-| `master-lese-umschalter` | 2 | V3 | DiagnoseView (1167+) | le bouton « Lese-Umschalter (Team) anzeigen » (bascule KV/Tables) |
-| `master-lupe-datei` | 2 | V3 | DiagnoseView (1212+) | la System-Lupe, volet « KV » / « Tables » (l.1212-1215) : l'integrite des fichiers |
-| `master-lupe-warteschlange` | 2 | V3 | DiagnoseView (1158+) | la file d'attente de la System-Lupe (« Befülle Tables … », « Tables aus KV befüllen (Phase 1+2) ») |
-| `master-backup-restaurer` | 1 | V3 | DiagnoseView (1281+) | le bouton « Backup herunterladen » / la restauration depuis un fichier |
-| `master-v2-rollen` | 1 | V3 | DiagnoseView (1171+) | « v2-Rollen simulieren » (l.1171) et « v2-Rollen jetzt setzen » (l.1174) |
+| `hoch474-diagnose` ① ② | 4 | V3 | DiagnoseView (148+) | l'ELEMENT RACINE de l'ecran « diagnose », avec le nom de la vue lui-meme (`data-anker="diagnose"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
+| `gate-sweep` ① | 2 | V3 | DiagnoseView (1060+) | le « neu prüfen » du Gate Sweep (l.1060) — le nom n'a pas de fiche et il est lu sur `diagnose` ; c'est la relance de la passe de portes |
+| `master-backup-rueckgaengig` ① | 2 | V3 | DiagnoseView (1285+) | le bouton « Stand vor letztem Reset wiederherstellen » (rendu deux fois, l.1285 et l.1287) |
+| `master-lese-umschalter` ① | 2 | V3 | DiagnoseView (1167+) | le bouton « Lese-Umschalter (Team) anzeigen » (bascule KV/Tables) |
+| `master-lupe-datei` ① | 2 | V3 | DiagnoseView (1212+) | la System-Lupe, volet « KV » / « Tables » (l.1212-1215) : l'integrite des fichiers |
+| `master-lupe-warteschlange` ① | 2 | V3 | DiagnoseView (1158+) | la file d'attente de la System-Lupe (« Befülle Tables … », « Tables aus KV befüllen (Phase 1+2) ») |
+| `master-backup-restaurer` ① | 1 | V3 | DiagnoseView (1281+) | le bouton « Backup herunterladen » / la restauration depuis un fichier |
+| `master-v2-rollen` ① | 1 | V3 | DiagnoseView (1171+) | « v2-Rollen simulieren » (l.1171) et « v2-Rollen jetzt setzen » (l.1174) |
 
 ### `src/modules/kraftstoff/components/LeitstandBelege.jsx` — 4 ancre(s), 83 citation(s)
 

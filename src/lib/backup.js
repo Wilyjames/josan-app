@@ -88,6 +88,7 @@ import { FIN_DEF } from "./geld.js";
 // R25 (03.09) : la clé photo d'un accès Disposition — la règle vit dans
 // roles.js, on ne la ré-écrit pas ici.
 import { dpAvatarId } from "./roles.js";
+import { rechtOderStandard } from "./rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 // Sidecars state:* connus (miroir des *_KEY des modules). Un state:* inconnu
 // (nouveau module) n'est pas perdu : sammleBackup complète avec plan:* + app:*.
@@ -1039,7 +1040,7 @@ export async function sicherungAblegen(key, neu) {
 //  trace (n°159) ; `rolle` est le DROIT, et les deux ne se confondent pas.
 // ============================================================
 const nurMaster = (rolle) => {
-  if (rolle !== "master") throw new Error("Nur der Administrator (Master) darf das.");
+  if (!rechtOderStandard("sonder.werksreset", rolle, ["master"])) throw new Error("Nur der Administrator (Master) darf das.");   // W4 · 27.10.2026 : `sonder.werksreset`
 };
 
 export async function dashboardsZuruecksetzen({ wer, grund, rolle = null, clientRequestId = null } = {}) {

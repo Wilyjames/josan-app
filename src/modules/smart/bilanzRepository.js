@@ -20,6 +20,7 @@
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { logEreignis, zugriffVerweigert } from "../../lib/verlauf.js";
 import { wochenLesen, wochenbildEintragen } from "../../lib/smart/bilanzWoche.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 export const BILANZ_KEY = "state:smart-bilanz";
 export const BILANZ_QK = ["smart", "bilanz"];
@@ -32,7 +33,7 @@ export const BILANZ_PROFILE = Object.freeze(["master", "chefin", "teamleiter", "
 export const BILANZ_RECHT_TEXT = "Nur Geschäftsführung, Teamleitung, Qualitätsmanagement und Administration legen die Momentaufnahme an.";
 
 const rolleFehler = async (rolle, porte) => {
-  if (BILANZ_PROFILE.includes(String(rolle || ""))) return null;
+  if (rechtOderStandard("sonder.josan_bilanz", String(rolle || ""), BILANZ_PROFILE)) return null;   // W4 · 27.10.2026 : `sonder.josan_bilanz`
   await zugriffVerweigert({ domaene: BILANZ_DOMAENE, porte, rolle: rolle || null, grund: BILANZ_RECHT_TEXT });
   return BILANZ_RECHT_TEXT;
 };

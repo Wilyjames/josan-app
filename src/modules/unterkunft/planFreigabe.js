@@ -21,6 +21,7 @@
 // ============================================================
 import { clean, gleicherName } from "../../lib/format.js";
 import { UNTERKUNFT_SCHRITTE, naechteRechnen, tageZwischen } from "./entscheidung.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 /** LE PAS QUE LE PLAN POSE : le PREMIER de la liste de la maison. Le plan
  *  accorde le logement et ne choisit aucune offre — le manager cherchera.
@@ -243,5 +244,5 @@ export function freigabeGlocken({ entscheidungen = [], mitarbeiter = [], tt = (x
 // ============================================================
 export function sucheSichtbarFuer(drole) {
   const p = clean(drole);
-  return !!p && UK_SUCHE_LESER.includes(p);
+  return !!p && rechtOderStandard("sonder.uk_suche_sehen", p, UK_SUCHE_LESER);   // W4 · 27.10.2026 : `sonder.uk_suche_sehen`
 }

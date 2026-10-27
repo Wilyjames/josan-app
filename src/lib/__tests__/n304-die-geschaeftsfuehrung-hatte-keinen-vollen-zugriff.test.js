@@ -132,6 +132,10 @@ describe("n304 · SOURCE — une seule autorité, huit sites, une exception nomm
     expect(APP).not.toContain("function istAdmin");
   });
 
+  // 27.10.2026 · Inhaber (via coordination) : « QM: auch System-Health/Diagnose
+  // lesend geben (alle Menüs) ». La porte du master reste mot pour mot ; une
+  // SECONDE branche, à côté, ouvre la vue EN LECTURE (nurLesen, gestes grisés)
+  // au profil qui porte `ansicht.diagnose` — jamais par istAdmin.
   it("⑩ LIMITE INCHANGÉE — diagnose garde sa propre porte et n'appelle jamais istAdmin", () => {
     expect(zaehl(APP, 'view==="diagnose"&&drole==="master"')).toBe(1);
     expect(zaehl(APP, 'view==="diagnose"&&istAdmin')).toBe(0);

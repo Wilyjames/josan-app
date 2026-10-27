@@ -23,7 +23,7 @@ import { sGet, sSet, sSeriell, DEMO, dualSchreiben, KOLLISION_MELDUNG } from "..
 import { torWache, mitWache } from "../../lib/torwache.js";
 import { backendFuer, edgeFehler, kvAus } from "../../data/backendFlag.js";
 import { notifyKoerper, notifyKoerperFehler, notifyAbweisungMelden } from "./notifyForm.js";
-import { DISPO_ALLOW } from "../../lib/roles.js";
+import { DISPO_ALLOW, ansichtenVon } from "../../lib/roles.js";
 import { queryClient } from "../../data/queryClient.js"; import { glockeZeilen, zeilenSeit } from "./glockeZeilen.js";   // W2 P14 — lecture incrémentale de la table
 // 04.09.2026 - R6 : le motif obligatoire d une correction se nettoie comme partout.
 import { clean } from "../../lib/format.js";
@@ -414,7 +414,7 @@ const kv = {
     if (!who || who.art !== "dispo") return eigene; // MA : seulement le sidecar v2
     // Baustellen-Hinweise v1 = domaine Planung — seuls les profils qui voient
     // le Plan les reçoivent, pas tous.
-    if (!(DISPO_ALLOW[who.drole || "master"] || []).includes("plan")) return eigene;
+    if (!ansichtenVon(who.drole || "master").includes("plan")) return eigene;   // W4 · 27.10.2026 : `ansicht.plan`
     const hinweise = await sGet("state:hinweise", {});
     return [...eigene, ...wendeStatusAn(hinweiseZuNotifications(hinweise, null), status)];
   },
@@ -1128,7 +1128,7 @@ const tables = {
     const eigene = zeilen.map(zeileAlsMeldung).filter((n) => wirdGeliefert(n, who));
     if (!who || who.art !== "dispo") return eigene;
     // Les cloches dérivées du Planning : même règle que le magasin (kv.list).
-    if (!(DISPO_ALLOW[who.drole || "master"] || []).includes("plan")) return eigene;
+    if (!ansichtenVon(who.drole || "master").includes("plan")) return eigene;   // W4 · 27.10.2026 : `ansicht.plan`
     const [hinweise, statusRaw] = await Promise.all([sGet("state:hinweise", {}), sGet(KV_STATUS_KEY, {})]);
     return [...eigene, ...wendeStatusAn(hinweiseZuNotifications(hinweise, null), statusFuer(statusRaw, nsVon(who)))];
   },

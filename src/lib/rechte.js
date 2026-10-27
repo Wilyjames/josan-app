@@ -1,0 +1,91 @@
+// ============================================================
+//  W4 · RECHTE-EINHEIT (27.10.2026) — LE HELPER DES PORTES : hatRecht(name).
+//
+//  Une seule source de vérité : `public.role_permissions` (rolle → permission).
+//  Le serveur juge avec `public.hat_recht(name)` (union des rôles du compte,
+//  comme authorize()/A03) ; l'écran juge ici avec la MÊME table, lue une fois
+//  au démarrage, gardée en mémoire, relue à chaque changement (Realtime).
+//  On change un droit par `rechte_setzen` (RPC) : il vaut tout de suite des
+//  deux côtés, sans une ligne de code.
+//
+//  Nommage : `<domaine>.select|write` (droits serveur historiques),
+//  `schreiben.<bereich>`, `ansicht.<vue>`, `lesen.<…>`, `sonder.<nom>`.
+// ============================================================
+import { liveRollen, setRechteZeilen, rechteGeladen, rechteAbonnieren, DROLE_ZU_ROLLE } from "./rechteSpeicher.js";
+import { standardRollen, rechteKatalog } from "./rechteKatalog.js";
+
+export { rechteGeladen, rechteAbonnieren };
+
+/** Le profil courant de l'onglet (posé par App au changement de session). */
+let AKTUELL = null;
+export function setRechteProfil(drole) { AKTUELL = drole == null ? null : String(drole); }
+
+/** Ce profil porte-t-il ce droit ? Table vivante d'abord, standard du code
+ *  ensuite, `fallback` (liste) pour un droit serveur que le code ne connaît pas.
+ *  `drole` peut être une LISTE (union, comme le serveur). */
+export function hatRecht(name, drole = AKTUELL, fallback = null) {
+  const rollen = Array.isArray(drole) ? drole.map(String) : [String(drole == null ? "" : drole)];
+  const liste = liveRollen(name) || standardRollen(name) || fallback || [];
+  return rollen.some((r) => liste.includes(r));
+}
+
+/** Les profils qui portent ce droit (table, sinon standard). */
+export const rollenMitRecht = (name) => liveRollen(name) || standardRollen(name) || [];
+
+/** Le catalogue de l'écran : celui du serveur (droits de la base compris),
+ *  complété par celui du code pour ce que le serveur ne connaît pas encore. */
+export function katalogZusammen(serverZeilen, code = rechteKatalog()) {
+  const m = new Map(code.map((e) => [e.recht, e]));
+  for (const z of serverZeilen || []) m.set(z.recht, { ...m.get(z.recht), ...z });
+  return [...m.values()];
+}
+
+/** « Was sieht Rolle X ? » — la vue de l'écran de réglage. */
+export function rechteVorschau(drole, katalog = rechteKatalog()) {
+  return katalog.filter((e) => hatRecht(e.recht, drole)).map((e) => e.recht);
+}
+
+// ------------------------------------------------------------
+//  Lecture + temps réel. Un échec garde l'état d'avant (jamais « personne »).
+// ------------------------------------------------------------
+export async function rechteLaden(supabase) {
+  const { data, error } = await supabase.from("role_permissions").select("rolle, permission");
+  if (error) throw error;
+  return setRechteZeilen(data || []);
+}
+
+let KANAL = null;
+export function starteRechte(supabase) {
+  if (!supabase || KANAL) return;
+  const neu = () => rechteLaden(supabase).catch((e) => console.warn("[rechte] lecture", e));
+  try {
+    supabase.auth.onAuthStateChange((evt, s) => { if (s) neu(); else setRechteZeilen([]); });
+    KANAL = supabase.channel("rechte_rt")
+      .on("postgres_changes", { event: "*", schema: "public", table: "role_permissions" }, neu)
+      .subscribe();
+  } catch (e) { console.warn("[rechte] temps réel", e); }
+  neu();
+}
+
+/** Change des droits côté serveur, en une transaction. `aenderungen` =
+ *  [{ drole, recht, an }]. Le serveur refuse (42501/P0001) avec un motif
+ *  allemand : Administrator, dernière rôle, auto-verrouillage. */
+export async function rechteSetzen(supabase, aenderungen) {
+  const liste = (aenderungen || []).map((a) => ({
+    rolle: DROLE_ZU_ROLLE[a.drole] || a.drole, recht: a.recht, an: !!a.an }));
+  const { error } = await supabase.rpc("rechte_setzen", { p_aenderungen: liste });
+  if (error) throw new Error(error.message || "Rechte nicht gespeichert");
+  await rechteLaden(supabase);
+  return true;
+}
+
+/** Une ligne de la matrice des Schreibrechte : de la liste `alt` à `neu`. */
+export function schreibListeSetzen(supabase, bereich, alt, neu) {
+  const a = new Set(alt || []), n = new Set(neu || []);
+  const recht = "schreiben." + bereich;
+  const aenderungen = [
+    ...[...n].filter((r) => !a.has(r)).map((drole) => ({ drole, recht, an: true })),
+    ...[...a].filter((r) => !n.has(r)).map((drole) => ({ drole, recht, an: false })),
+  ];
+  return aenderungen.length ? rechteSetzen(supabase, aenderungen) : Promise.resolve(false);
+}

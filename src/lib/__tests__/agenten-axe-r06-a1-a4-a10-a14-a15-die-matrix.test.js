@@ -28,8 +28,7 @@ import {
   STATS_BASE, SCHREIB_BEREICHE, DARF_RECHTE_AENDERN, BILANZ_SECS, ROLE_TOPICS, TOPICS,
   KEIN_PROFIL, KEIN_PROFIL_TEXT,
   istProfil, ansichtenVon, startAnsicht, metierAnsicht, droleListe, bilanzAbschnitte,
-  schreibRollen, darfSchreiben, schreibRechteFehler, unentziehbar, istAdmin, themenVon,
-} from "../roles.js";
+  schreibRollen, darfSchreiben, schreibRechteFehler, unentziehbar, istAdmin, themenVon, BETRIEBSREGELN_ROLLEN } from "../roles.js";
 
 const PROFILE = Object.keys(DISPO_ALLOW);
 const BEREICHE = Object.keys(SCHREIB_BEREICHE);
@@ -349,7 +348,8 @@ describe("A4 · les declencheurs de l ecran des roles", () => {
   });
 
   it("les trois profils qui CHANGENT les droits gardent le leur — mais seulement la ou le standard les porte deja (Q9)", () => {
-    expect(DARF_RECHTE_AENDERN).toEqual(["master", "chefin", "teamleiter"]);
+    // 27.10.2026 · INHABER (W4) : « La modification des droits dans l'app doit être EXCLUSIVEMENT réservée à l'admin. » — remplace l'ordre du 24.10 pour CHANGER LES DROITS (DARF_RECHTE_AENDERN = master seul) ; les trois profils gardent les règles d'exploitation (BETRIEBSREGELN_ROLLEN).
+    expect(DARF_RECHTE_AENDERN).toEqual(["master"]);
     for (const b of BEREICHE) {
       const u = unentziehbar(b);
       expect(u.every((r) => SCHREIB_BEREICHE[b].standard.includes(r)), b).toBe(true);

@@ -30,6 +30,7 @@ import { maByName } from "../../lib/lohn.js";
 // (roles.js l.69), déjà utilisée par la photo et le Showroom. On ne s'en
 // invente pas une seconde ici.
 import { SCHREIB_BEREICHE, darfSchreiben, schreibRollen, dpAvatarId } from "../../lib/roles.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 // ------------------------------------------------------------
 //  Identités de conversation (stables, sûres pour clé KV / topic broadcast)
@@ -650,7 +651,7 @@ export function abteilungAusKonvId(konvId) {
 export function chatAbteilungenFuer(drole) {
   const r = clean(drole);
   if (!r) return [];
-  if (CHAT_ALLES_LESER.includes(r)) return [...CHAT_ABTEILUNGEN];
+  if (rechtOderStandard("sonder.chat_alle_abteilungen", r, CHAT_ALLES_LESER)) return [...CHAT_ABTEILUNGEN];   // W4 · 27.10.2026 : `sonder.chat_alle_abteilungen`
   return CHAT_ABTEILUNGEN.filter((a) => a.rollen.includes(r));
 }
 

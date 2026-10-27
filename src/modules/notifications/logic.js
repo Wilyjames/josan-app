@@ -12,7 +12,7 @@
 //            · { route } quand un module v2 existera) }
 // ============================================================
 import { tt } from "../../i18n.js";
-import { DISPO_ALLOW, startAnsicht } from "../../lib/roles.js";
+import { DISPO_ALLOW, ansichtenVon, startAnsicht } from "../../lib/roles.js";
 import { montagVonWeekTag } from "../../lib/dates.js";
 
 export const PRIO_RANG = { kritisch: 0, wichtig: 1, info: 2 };
@@ -163,7 +163,7 @@ export function zielErreichbar(n, who) {
   if (istKontoZiel(n.an) && z.view === "konto") return true;
   // Q06/Q41 (03.09) : un profil que la matrice ignore n hérite plus du menu du
   // Master — sans droits déclarés, la cloche ne lui ouvre rien.
-  return (DISPO_ALLOW[who.drole] || []).includes(z.view);
+  return ansichtenVon(who.drole).includes(z.view);   // W4 · 27.10.2026
 }
 
 /** A5 — livraison stricte : le destinataire matche `an` ET la notif le concerne.
@@ -202,7 +202,7 @@ export function sicheresZiel(n, who) {
   // seule la vue `konto` est concernée.
   if (istKontoZiel(n && n.an) && z.view === "konto") return z;
   // Q06/Q41 (03.09) : plus de repli sur le menu du Master pour un profil inconnu.
-  const allow = DISPO_ALLOW[who.drole] || [];
+  const allow = ansichtenVon(who.drole);   // W4 · 27.10.2026
   if (allow.includes(z.view)) return z;
   // n°156 : dernier recours = l'accueil DÉCLARÉ du profil (startAnsicht), plus
   // la première entrée d'une liste. STATS_BASE rend ce recours quasi théorique ;

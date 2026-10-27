@@ -1451,7 +1451,7 @@ const _fahrgemeinschaften = {
   },
 };
 export const fahrgemeinschaftenRepository =
-  seriellesRepository(FAHRGN_KEY, _fahrgemeinschaften, { nurLesen: ["liste"],
+  seriellesRepository(FAHRGN_KEY, _fahrgemeinschaften, { nurLesen: ["liste"], still: ["aktualitaetPruefen"],   // W4 · 27.10.2026 : le constat d'ouverture, sauté sans trace sans le droit
   wache: torWache("fahrgemeinschaft", {
     ohneWache: ["mitarbeiterEntfernt", "stornoKaskade"],
   }),

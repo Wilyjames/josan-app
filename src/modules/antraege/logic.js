@@ -15,6 +15,7 @@ import { tagGeplant } from "../../lib/tagMarken.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { niemandVorOrt } from "../../lib/woche.js";
 import { isoDay, BERLIN_TZ } from "../../lib/dates.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -322,7 +323,7 @@ export function kannBearbeiten(drole, typ) {
 // Einsatzplanung, Lohn) » — la VISIBILITÉ est plus large que la décision.
 const SICHTBAR_ALLE = ["verwaltung", "einsatzleiter", "lohn", "chefin", "teamleiter", "master"];
 export function sichtbarTyp(drole, typ) {
-  return SICHTBAR_ALLE.includes(drole) || kannBearbeiten(drole, typ);
+  return rechtOderStandard("sonder.antraege_alle_sehen", drole, SICHTBAR_ALLE) || kannBearbeiten(drole, typ);   // W4 · 27.10.2026 : `sonder.antraege_alle_sehen`
 }
 
 // ------------------------------------------------------------

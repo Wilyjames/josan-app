@@ -32,7 +32,7 @@ import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
 // 11.09.2026 — le catalogue des fonctions est la SOURCE des Prüfungsscheine :
 // ajouter une fonction au Nachweis ajoutera son Schein (sauf si la table des
 // fusions la fait couvrir par le Schein d'une autre, comme SA W par SA).
-import { FUNKTIONS_KATALOG, FRUEHERE_KUERZEL, FRUEHERE_NAMEN, funktionsKuerzel, funktionsLabel } from "../../lib/funktionen.js";
+import { FUNKTIONS_KATALOG, FRUEHERE_KUERZEL, FRUEHERE_NAMEN, funktionsKuerzel, funktionsLabel } from "../../lib/funktionen.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; // W4 · 27.10.2026
 // n°473 : la MEME garde du catalogue que `funktionenBestaetigen` et que
 // l ecran de la Zuordnung — une fonction ecrite ici part au miroir SQL,
 // qui ne connait pas les anciennes graphies (voir le banc n°473).
@@ -278,7 +278,7 @@ export const VERWALTUNG_RUECKWEG_ROLLEN = ["master", "chefin", "verwaltung"];
 
 /** Le refus de rôle des portes de retour — une seule phrase, un seul endroit. */
 function rueckwegRolleWache(drole) {
-  if (!VERWALTUNG_RUECKWEG_ROLLEN.includes(clean(drole)))
+  if (!rechtOderStandard("sonder.verwaltung_rueckweg", clean(drole), VERWALTUNG_RUECKWEG_ROLLEN))   // W4 · 27.10.2026 : `sonder.verwaltung_rueckweg`
     throw new Error("Keine Berechtigung — die Verwaltung entscheidet darüber");
 }
 

@@ -47,7 +47,7 @@ import { naehe } from "../geo.js";
 import { arbzgMessung, ARBZG_MINUTEN, ARBZG_TEXT } from "../arbzg.js";
 import { kandidatenBefund, qualifikationFuer } from "../planungsAssistent.js";
 import { kandidatenLage } from "../ketten/abwesenheit.js";
-import { DISPO_PLAN_SCHREIBT, ansichtenVon } from "../roles.js";
+import { schreibRollen, ansichtenVon } from "../roles.js";
 import { sakraMappe, stummeAbschnitte } from "../sakra-mappe.js";
 // 01.10.2026 · QM5 (lot G) — le registre des écarts se lit par le MODULE qui
 // le sert déjà : la file de décision, l Audit-Probe et la chronique lisent ces
@@ -381,7 +381,7 @@ export const REFUS = Object.freeze({
   },
 });
 
-const darfPlanen = (k) => (k && DISPO_PLAN_SCHREIBT.includes(txt(k.drole)) ? null : REFUS.kein_recht_planung);
+const darfPlanen = (k) => (k && schreibRollen("plan", null).includes(txt(k.drole)) ? null : REFUS.kein_recht_planung);
 const darfLn = (k) => (k && ansichtenVon(txt(k.drole)).includes("ln") ? null : REFUS.kein_recht_ln);
 const darfPlanLesen = (k) => (k && ansichtenVon(txt(k.drole)).includes("plan") ? null : REFUS.kein_recht_plan);
 const personVon = (k) => (k && k.person && txt(k.person.name) ? { name: txt(k.person.name), maId: txt(k.person.maId) } : null);

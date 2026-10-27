@@ -44,6 +44,7 @@ import { clean } from "../../lib/format.js";
 import { netMinutes } from "../../lib/lohn.js";
 import { minutenSeitBasis } from "../../lib/dates.js";
 import { GESEHEN_ROLLEN, KORREKTUR_KATEGORIEN } from "./logic.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 // ------------------------------------------------------------
 //  ① LES QUATRE MOTIFS DE L'UPDATE 16.
@@ -143,7 +144,7 @@ export const NACHTRAG_MONAT_OFFEN =
 
 /** Ce qui empêche ce profil de poser un Nachtrag — "" quand il le peut. */
 export function nachtragRolleFehler(rolle) {
-  return NACHTRAG_ROLLEN.includes(clean(rolle).toLowerCase())
+  return rechtOderStandard("sonder.zeit_nachtrag", clean(rolle).toLowerCase(), NACHTRAG_ROLLEN)
     ? "" : NACHTRAG_FALSCHE_ROLLE;
 }
 
@@ -216,7 +217,7 @@ export function belegOptionen(dokumente, { baustelle = "" } = {}) {
 
 /** Ce qui empêche ce profil de décompter — "" quand il le peut. */
 export function abrechnungRolleFehler(rolle) {
-  return ABRECHNUNG_ROLLEN.includes(clean(rolle).toLowerCase())
+  return rechtOderStandard("sonder.zeit_abrechnen", clean(rolle).toLowerCase(), ABRECHNUNG_ROLLEN)
     ? "" : ABRECHNUNG_FALSCHE_ROLLE;
 }
 
@@ -258,13 +259,13 @@ export const IST_FREIGABE_FALSCHE_ROLLE =
 
 /** Ce qui empêche ce profil de libérer une Ist-Zeit — "" quand il le peut. */
 export function istFreigabeRolleFehler(rolle) {
-  return IST_FREIGABE_ROLLEN.includes(clean(rolle).toLowerCase())
+  return rechtOderStandard("sonder.ist_freigabe", clean(rolle).toLowerCase(), IST_FREIGABE_ROLLEN)
     ? "" : IST_FREIGABE_FALSCHE_ROLLE;
 }
 
 /** Ce qui empêche de poser le « gesehen » — "" quand ce profil le peut. */
 export function blickRolleFehler(rolle) {
-  return BLICK_ROLLEN.includes(clean(rolle).toLowerCase())
+  return rechtOderStandard("sonder.korrektur_gesehen", clean(rolle).toLowerCase(), BLICK_ROLLEN)
     ? "" : "Dieses Profil kann eine Korrektur nicht als gesehen markieren";
 }
 

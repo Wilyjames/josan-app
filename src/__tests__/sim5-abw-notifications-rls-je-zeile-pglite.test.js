@@ -228,7 +228,11 @@ describe("ABW-STAGING-NOTIFICATIONS-LANGSAM-01 · la policy installée", () => {
     // 17, et non 9 : plusieurs qual la citent deux fois, et deux policies la
     // portent dans leur `using` ET dans leur `with check`. (Chiffre MESURÉ —
     // je l'avais d'abord estimé à 13, ce qui était faux.)
-    expect(occurrences, "appels de la fonction par ligne, toutes policies confondues").toBe(17);
+    // 27.10.2026 · W4 030400 (Inhaber « der Administrator … sieht alles ») : la
+    // paire interne_post ↔ interne_post_empfaenger se lisait l'une l'autre
+    // (« infinite recursion ») ; chaque EXISTS croisé passe par une fonction
+    // SECURITY DEFINER, qui cite la fonction HORS policy : 17 → 15.
+    expect(occurrences, "appels de la fonction par ligne, toutes policies confondues").toBe(15);
   });
 
 });

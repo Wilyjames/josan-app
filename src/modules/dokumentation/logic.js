@@ -42,6 +42,7 @@ import { clean, euro } from "../../lib/format.js";
 import { isoDay, isoWeek, monthLabel, revDate, berlinTag, BERLIN_TZ } from "../../lib/dates.js";
 import { neuesDokument, tabelleBlock, textBlock, kpiBlock } from "../../lib/export/dokument.js";
 import { DROLE_LABEL, istProfil, schreibRollen } from "../../lib/roles.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 /** Le domaine de droits de ce module dans `SCHREIB_BEREICHE` (lib/roles.js). */
 export const DOKU_BEREICH = "dokumentation";
@@ -294,7 +295,7 @@ export const ALLE_ABTEILUNGEN_PROFILE = ["master", "chefin"];
 export function abteilungenFuer(drole, schreibRechte = null) {
   if (!istProfil(drole)) return [];
   if (!schreibRollen(DOKU_BEREICH, schreibRechte).includes(drole)) return [];
-  if (ALLE_ABTEILUNGEN_PROFILE.includes(drole)) return [...ABTEILUNGEN];
+  if (rechtOderStandard("sonder.doku_alle_abteilungen", drole, ALLE_ABTEILUNGEN_PROFILE)) return [...ABTEILUNGEN];   // W4 · 27.10.2026 : `sonder.doku_alle_abteilungen`
   return ABTEILUNGEN.filter((a) => a.profile.includes(drole));
 }
 

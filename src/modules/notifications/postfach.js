@@ -54,6 +54,7 @@ import { DISPO_ALLOW, DROLE_IC, DROLE_LABEL } from "../../lib/roles.js";
 import { istDispoZiel, wendeStatusAn, SIEHT_ALLE_DISPO } from "./logic.js";
 import { KV_NOTIF_V2_KEY, KV_STATUS_KEY, notificationsRepository } from "./repository.js";
 import { kvAus } from "../../data/backendFlag.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 /** Le Postfach GÉNÉRAL de l'app : l'union de toutes les boîtes. Ce n'est pas
  *  une adresse — aucun émetteur ne peut y écrire — c'est une vue. */
@@ -71,7 +72,7 @@ export function postfachId(who) {
  *  boîtes. C'est la même porte que le n°59 (`SIEHT_ALLE_DISPO`), étendue de
  *  la Disposition à l'app entière : lui seul ouvrait déjà tous les écrans. */
 export function istAllesSeher(who) {
-  return !!who && who.art === "dispo" && (who.drole || "master") === SIEHT_ALLE_DISPO;
+  return !!who && who.art === "dispo" && rechtOderStandard("sonder.alle_postfaecher", who.drole || "master", [SIEHT_ALLE_DISPO]);   // W4 · 27.10.2026
 }
 
 /** Vrai si l'avis `n` appartient à la boîte `boxId`.

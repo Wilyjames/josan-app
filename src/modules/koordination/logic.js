@@ -30,6 +30,7 @@ import { isoWeek, berlinTag } from "../../lib/dates.js";
 // `roles.js` n'importe rien : aucun cycle ne naît de cette ligne.
 import { schreibRollen } from "../../lib/roles.js";
 import { periodenKey, periodenLabel } from "../kraftstoff/logic.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 export { periodenKey, periodenLabel };
 
 // ---------- Rôles-cibles d'une tâche / d'un rapport (= Abteilungen Dispo) ----------
@@ -517,7 +518,7 @@ export function zielPoseur(z) {
 export function darfZielMelden(z, rolle) {
   const r = String(rolle || "");
   if (!r || !z) return false;
-  if (KOORD_UEBER.includes(r)) return true;
+  if (rechtOderStandard("sonder.koordination_ueber", r, KOORD_UEBER)) return true;
   return !!z.rolle && z.rolle === r;
 }
 
@@ -527,7 +528,7 @@ export function darfZielMelden(z, rolle) {
 export function darfZielPruefen(z, rolle) {
   const r = String(rolle || "");
   if (!r) return false;
-  if (KOORD_UEBER.includes(r)) return true;
+  if (rechtOderStandard("sonder.koordination_ueber", r, KOORD_UEBER)) return true;
   return zielPoseur(z) === r;
 }
 
@@ -1922,7 +1923,7 @@ export const KOORD_UEBER = ["chefin", "master"];
 export function darfOrganisationZuruecknehmen(todo, wer) {
   const r = String(wer || "");
   if (!r) return false;
-  if (KOORD_UEBER.includes(r)) return true;
+  if (rechtOderStandard("sonder.koordination_ueber", r, KOORD_UEBER)) return true;
   return !!(todo && todo.zugewiesenVon && todo.zugewiesenVon === r);
 }
 
@@ -1933,7 +1934,7 @@ export function darfOrganisationZuruecknehmen(todo, wer) {
 export function darfPruefungAufheben(todo, wer) {
   const r = String(wer || "");
   if (!r) return false;
-  if (KOORD_UEBER.includes(r) || r === "teamleiter") return true;
+  if (rechtOderStandard("sonder.koordination_ueber", r, KOORD_UEBER) || r === "teamleiter") return true;
   return !!(todo && todo.geprueftVon && todo.geprueftVon === r);
 }
 
@@ -2018,7 +2019,7 @@ export function eskalationsFaelligeAufgaben(todos, now = new Date(),
 export function darfAufgabeMelden(t, rolle) {
   const r = String(rolle || "");
   if (!r || !t) return false;
-  if (KOORD_UEBER.includes(r)) return true;
+  if (rechtOderStandard("sonder.koordination_ueber", r, KOORD_UEBER)) return true;
   // Une tâche confiée à une PERSONNE et à personne d'autre (`besitzerId`
   // seul — `todoFehler` l'autorise explicitement : « un destinataire NOMMÉ
   // suffit, même sans rôle ») n'a pas d'Abteilung à protéger. La refuser ici
@@ -2035,7 +2036,7 @@ export function darfAufgabeMelden(t, rolle) {
 export function darfAufgabePruefen(t, rolle) {
   const r = String(rolle || "");
   if (!r) return false;
-  if (KOORD_UEBER.includes(r)) return true;
+  if (rechtOderStandard("sonder.koordination_ueber", r, KOORD_UEBER)) return true;
   const p = aufgabePoseur(t);
   return !!p && p === r;
 }
