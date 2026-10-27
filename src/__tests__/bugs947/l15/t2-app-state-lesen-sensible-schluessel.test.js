@@ -101,12 +101,13 @@ describe("T2 — la lecture des cles sensibles de app_state", () => {
     // 27.10.2026 (W2) — une cle ARMEE plus tard, apres mesure de ses lecteurs
     // (20261027001300, state:azkkorrektur), n'est pas de ce lot : ce banc juge
     // les DEUX cles que T2 a posees.
+    // 27.10.2026 (W4 RLS-Lesen) — app:stammdaten est armee apres sa scission
+    // par champ (20261027040750/040760) : elle a son propre test plus bas.
     const etat = await q(`select grundschluessel, permission, scharf from public.app_state_lesematrix
-                           where grundschluessel in ('app:stammdaten', 'state:finanzen') order by 1`);
-    expect(etat.map((r) => r.grundschluessel)).toEqual(["app:stammdaten", "state:finanzen"]);
-    expect(etat.every((r) => r.scharf === false), "aucune cle n'est armee").toBe(true);
+                           where grundschluessel = 'state:finanzen'`);
+    expect(etat.map((r) => r.grundschluessel)).toEqual(["state:finanzen"]);
+    expect(etat.every((r) => r.scharf === false), "la cle n'est pas armee").toBe(true);
 
-    expect((await liestAls("mitarbeiter", MA, "app:stammdaten")).length).toBe(1);
     expect((await liestAls("mitarbeiter", MA, "state:finanzen")).length).toBe(1);
     // le verdict ne se prononce pas
     const u = await als("mitarbeiter", MA, () => q("select public.app_state_lese_urteil('state:finanzen') as u"));
@@ -126,9 +127,6 @@ describe("T2 — la lecture des cles sensibles de app_state", () => {
     expect(traeger.map((r) => r.rolle)).toContain("lohn");
     expect((await liestAls("lohn", LOHN, "state:finanzen")).length,
       "celui qui porte la permission lit encore").toBe(1);
-
-    // et l'autre cle, restee desarmee, n'a pas bouge
-    expect((await liestAls("mitarbeiter", MA, "app:stammdaten")).length).toBe(1);
 
     // desarmer rend exactement l'etat d'avant
     await db.exec("update public.app_state_lesematrix set scharf = false where grundschluessel = 'state:finanzen'");
@@ -163,17 +161,21 @@ describe("T2 — la lecture des cles sensibles de app_state", () => {
     expect(e).toMatch(/permission denied/i);
   });
 
-  it("app:stammdaten reste DESARMEE, et le banc dit pourquoi", async () => {
+  it("app:stammdaten : armee apres sa SCISSION par champ — la ligne a config.write, les autres leur projection", async () => {
     // La cle MELANGE la fiche personnelle (pin, tel, notfall) et la
     // configuration de la maison (funktionen, schreibrechte, kunden, preis).
-    // La RLS juge la LIGNE, pas le champ : aucun verrou pose sur cette cle ne
-    // peut rendre `schreibrechte` a tous et `pin` a la seule Verwaltung.
-    // L'armer aujourd'hui couperait la configuration a toute la maison.
-    // La correction reelle est de SCINDER la cle — c'est ecrit dans le
-    // rapport, et route.
-    const [{ scharf, notiz }] = await q(
-      "select scharf, notiz from public.app_state_lesematrix where grundschluessel = 'app:stammdaten'");
-    expect(scharf).toBe(false);
-    expect(notiz).toMatch(/scission|MELANGE/i);
+    // La RLS juge la LIGNE, pas le champ. 27.10.2026 (W4 RLS-Lesen) — la
+    // scission est faite par champ : app_state_eigen_lesen rend a chacun la
+    // cle sans PIN et sans la part personnelle des autres ; la ligne entiere
+    // reste a config.write (20261027040750, armee en 040760).
+    const [{ scharf, permission, notiz }] = await q(
+      "select scharf, permission, notiz from public.app_state_lesematrix where grundschluessel = 'app:stammdaten'");
+    expect(scharf).toBe(true);
+    expect(permission).toBe("config.write");
+    expect(notiz).toMatch(/app_state_eigen_lesen/);
+    expect((await liestAls("mitarbeiter", MA, "app:stammdaten")).length, "la ligne entiere est cachee").toBe(0);
+    const [{ r }] = await als("mitarbeiter", MA, () => q("select public.app_state_eigen_lesen('app:stammdaten') r"));
+    const [fiche] = JSON.parse(r.value).mitarbeiter;
+    expect(fiche).toEqual({ name: "Anna Muster", tel: "+49 170 1" });
   });
 });

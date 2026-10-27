@@ -188,7 +188,8 @@ describe("écran MA historique", () => {
     nein(await aendern(db, "anna", "plan:week:KW44", () => WOCHE));
   });
   it("app:stammdaten : ses six champs passent, le reste du blob reste celui de la base", async () => {
-    ok(await aendern(db, "anna", "app:stammdaten", (sd) => ({
+    // 27.10.2026 — app:stammdaten est projetée (W4 RLS-Lesen 040750) : le MA écrit par la RPC, trg_15 juge.
+    ok(await eigenAendern(db, "anna", "app:stammdaten", (sd) => ({
       ...sd, firma: "Gefälscht", verbrauch: 8,
       mitarbeiter: [...sd.mitarbeiter].reverse().map((m) => (m.id === "anna-a" ? { ...m, tel: "0170", notfallName: "Mama" } : m)),
     })));
@@ -196,8 +197,8 @@ describe("écran MA historique", () => {
     expect(sd.firma).toBe("Josan");
     expect(sd.mitarbeiter.map((m) => m.id)).toEqual(["anna-a", "bert-b"]);
     expect(sd.mitarbeiter[0]).toMatchObject({ tel: "0170", notfallName: "Mama" });
-    nein(await aendern(db, "anna", "app:stammdaten", (x) => ({ ...x, mitarbeiter: x.mitarbeiter.map((m) => (m.id === "bert-b" ? { ...m, tel: "666" } : m)) })));
-    nein(await aendern(db, "anna", "app:stammdaten", (x) => ({ ...x, mitarbeiter: x.mitarbeiter.map((m) => (m.id === "anna-a" ? { ...m, name: "Chefin" } : m)) })));
+    nein(await eigenAendern(db, "anna", "app:stammdaten", (x) => ({ ...x, mitarbeiter: x.mitarbeiter.map((m) => (m.id === "bert-b" ? { ...m, tel: "666" } : m)) })));
+    nein(await eigenAendern(db, "anna", "app:stammdaten", (x) => ({ ...x, mitarbeiter: x.mitarbeiter.map((m) => (m.id === "anna-a" ? { ...m, name: "Chefin" } : m)) })));
     nein(await upsert(db, "anna", "app:stammdaten", { mitarbeiter: [] }));
   });
   it("foto: et file: : les siens", async () => {
