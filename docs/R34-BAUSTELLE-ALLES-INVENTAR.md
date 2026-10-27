@@ -1,0 +1,96 @@
+# R3.4 · „Baustelle löschen = alles löschen“ — Inventar (RENDU 1, nur gelesen)
+
+Inhaber-Order (27.10): « en retirant une Baustelle tout ce qui concerne la Baustelle doit être
+également supprimé. Je dis bien tout (dans l'application). » Koordinator-Wache: Daten eines
+abgeschlossenen Lohnmonats werden nicht still geändert. Nichts gebaut; Stand integration/r34 +
+fix/r34-ohne-geste.
+
+## Wie die Kaskade heute arbeitet
+
+- Client `src/lib/baustelleCascade.js#baustelleSidecarsLoeschen`: fester Satz KV-Schlüssel
+  (`LESE_KEYS`), im Lot zurückgeschrieben; Namensabgleich `hatBaustellenFeld` nur auf
+  `baustelle`, `bauvorhaben`, `baustellen[]` — nicht `anr`/`pnr`, nicht anders benannte Felder.
+- Server `baustelle_tabellen_loeschen` (k6b 20260912390000): ① FK auf `baustellen.id`,
+  ② Name in text-Spalten `%baustelle%|%bauvorhaben%`, ③ Slug, ④ Kastenschlüssel `tag|bi` per
+  LIKE in `*_key`-Spalten. Nie: Tabellen außerhalb `betrieb`/`gemischt`, jsonb/text[]/varchar,
+  `*_id`-Spalten, `anr`/`pnr`. Name exakt (`= btrim`), Client normalisiert (`norm`).
+- Aufrufer: App.jsx Geste (Monatssperre `planMonatsStopp` nur für geladene Wochen; kein
+  `drole` → `darfKaskade(null)` lässt durch); SaatPanel ohne Monatssperre.
+
+## Tabelle: Ort → heute abgedeckt?
+
+| Ort | Bezug | Abgedeckt | Lohnmonat |
+|---|---|---|---|
+| `plan:week:*` geladene Wochen | Titel | ja | ja (Sperre) |
+| `plan:week:*` außerhalb des Fensters | Titel | **nein** (KV bleibt veraltet; Read-Repair aus seit 0a86b8d7, also keine Wiederkehr mehr) | **ja, ungeschützt** |
+| `baustellen`, `plan_bloecke`, `schichten`, `schicht_zeilen`, `plan_wochen` | id/FK | ja (①), aber Schichten **aller Monate**; FK NO ACTION aus `kraftstoff_anfragen.schicht_id`, `lohn_klaerungsfaelle.schicht_id` → RPC scheitert (23503), Zweig bleibt offen; `block_index` rückt nicht nach | **ja** |
+| `state:dokumente` / `ausgangsdokumente` (LN, Checkliste, `tag\|bi`) | Index | **nein** – Dokumente des Kastens weder archiviert noch umgehängt, landen am Nachbarn | ja (LN) |
+| `state:ln`, `rechnungzuordnung`, `baustellenfotos` (Postfach), `dateien_status`, `elkontrolle` | `tag\|bi` | ja (umnummeriert, archiviert) | ja |
+| LN-/Rechnungstabellen (`leistungsnachweise`, `ln_*`, `rechnung_*`) | id/Name/Schlüssel | teilweise – hart gelöscht (gegen Archiv-Grundsatz S77); ④ LIKE trifft `tag\|1` auch in `tag\|10…19` | ja |
+| `einsatz_kontrollen` u. a. Spiegel mit Pipe-Schlüssel | Schlüssel | **Risiko**: Lot nummeriert/spiegelt vor der RPC, ④ löscht dann vermutlich die Zeilen des Nachbarn | – |
+| `state:material` / `material_*` | Name/id | KV ja (Draußen bleibt markiert); Tabellen löschen alles → Widerspruch | nein |
+| Kraftstoff `fuelreq`, `tankbelegzuordnung` | Name/`tag\|bi` | ja | teilweise |
+| `state:fuelwk` | ? | nein (ungeprüft) | ? |
+| `state:unterkunft` / `unterkuenfte` | Name/id | KV ja; Tabelle `referenz` ausgelassen, Textspalte bleibt | nein |
+| `unterkunft_zuordnungen` | Name | ja | nein |
+| `unterkunft_entscheidungen`, `unterkunft_kandidaten` | Name | **nein** im KV, Tabelle gelöscht → Widerspruch | nein |
+| Fahrgemeinschaft (4 KV + Tabellen) | Name/Slug | ja | nein |
+| Papierkörbe (`fahrgemeinschaft_papierkorb`, `baustellenfotos_papierkorb`) | Name/Schlüssel | nein | nein |
+| MA-Bestätigungen `conf2`, `conf`, `wa`, `erinner`, `warueck` | b<bi>/Woche | ja (nur geladene Wochen) | ja |
+| `durchfuehrung`, `ist`, `anwesen`, `psaq` / `ist_zeiten`, `durchfuehrung_befunde` | b<bi>/Name | ja; außerhalb des Fensters nicht umnummeriert | **ja** |
+| `state:zeitbefunde` / `zeitbefunde` | Index | **nein** | **ja** |
+| `state:lohn` (Korrekturen) | Name | ja, **ohne Monatsprüfung** | **ja** |
+| `state:lohnklaerung` / `lohn_klaerungsfaelle` | Name/Index | nein | **ja** |
+| `state:lohnkosten` / `lohnkosten_kv_perioden`, `lohnkosten_ablage` | Name als Schlüssel | nein (Monatsaggregat) | **ja** |
+| `monatsabschluss`, `lohnabschluss`, `bueroabschluss`, `lohn_*` | – | keine Baustellenfelder; `source_key`-Spalten geraten in ④ | ja |
+| Glocke `notifv2`, `notifstatus` | Text/Index | ja (Volltext erst ab 4 Zeichen) | – |
+| Tabelle `notifications` | – | teilweise (nur IDs der KV-Kopie) | – |
+| `stat-alarm:*` | Titel | teilweise | – |
+| Chat `chatindex`, `chat:konv:*` | b<bi> | ja | – |
+| `state:projekte` / `projekt_baustellen` | Name | ja | nein |
+| `projekt_anummern`, `projekte.pnr`, `state:nachtraege` | anr/pnr | nein | nein |
+| Statistik `statistik`, `verwaltung`, `finanzen` / Kosten-Tabellen | Name/id | ja | teilweise |
+| `statistik_entscheidungen`, `statistik_befunde` | Name | nein im KV; Tabelle gelöscht | nein |
+| `app:stammdaten.baustellenAdr` | Name | ja | nein |
+| `geo:*` / `geo_cache` | Adresse | nein (Cache) | nein |
+| `steuerfaelle`, `distanzmatrix` | Name | ja | nein |
+| Bewertungen `notation` u. a. | Name | ja | nein |
+| `hinweise` | `wi_bi`/Name | ja | – |
+| `state:akten` / `akten` (Checkliste/Kontrolle/Akte) | Name | teilweise – KV nicht gelesen, Tabelle gelöscht → Akte weg, KV bleibt | nein |
+| `state:nichtkonformitaeten` | Titel | nein | nein |
+| `ln_postfach`, `lnanfragen`, `sakrakanal` | Schlüssel/anr/Name | nein im KV; Tabellen gelöscht → Widerspruch | nein |
+| `auditmappen`, `dossiers`, `ketten` | Name/Index | nein | nein |
+| `plan:praesenz:*` | Kasten | nein (flüchtig) | nein |
+| `dateien_archiv` / `dokument_archiv` | Name/Schlüssel | **Risiko**: ②④ treffen das Archiv selbst | nein |
+| Dateien `file:<id>`, `fileindex` | fileId | teilweise (`dateiId`/`dateien[]` unbekannt → Waisen) | – |
+| `eigen_*`-Projektionen | – | folgen dem KV | – |
+
+## Lücken nach Wichtigkeit
+
+1. Lohnmonat-Schutz fehlt außerhalb der geladenen Wochen, in der RPC (Schichten/LN aller
+   Monate), bei `state:lohn`/`ist`/`durchfuehrung`; SaatPanel prüft gar nicht.
+2. `state:dokumente`/`ausgangsdokumente`: LN/Checkliste des Kastens landen am Nachbarn.
+3. RPC ④ (LIKE `%tag|bi%`) + Reihenfolge Lot→RPC: trifft Nachbar-Kästen und `source_key`.
+4. FK NO ACTION (`kraftstoff_anfragen`, `lohn_klaerungsfaelle` → `schichten`): RPC scheitert.
+5. Wochen außerhalb des Fensters: weder KV-Wochen noch Nebendaten umnummeriert.
+6. KV ↔ Tabelle widersprechen sich (Material, LN hart gelöscht, akten, unterkunft_entscheidungen,
+   ln_anfragen, sakra_kanal, statistik_entscheidungen).
+7. `zeitbefunde`, `lohnklaerung`: Bezüge bleiben (Lohn).
+8. Gar nicht: `ln_postfach`, `lnanfragen`, `sakrakanal`, `nichtkonformitaeten`, `auditmappen`,
+   `dossiers`, `ketten`, `statistik_befunde`, Papierkörbe, `fuelwk`.
+9. `notifications`: nur KV-IDs; Namen < 4 Zeichen nie.
+10. `anr`/`pnr` nirgends; Name exakt (Server) vs. `norm` (Client).
+11. Klein: Datei-Waisen, `unterkuenfte.baustelle`, Geo-/Präsenz-Cache.
+
+## Vorschlag Bau (zur Freigabe)
+
+- E1 Löschplan über ALLE Wochen (listWeeks + readWeek), Umnummerierung aller `tag|bi`-Nebendaten
+  für alle betroffenen Wochen, Schreiben über `planungRepository.writeWeek` (Tabellen + KV).
+- E2 Vorschau-Zählung je Domäne im Bestätigungsdialog (App.jsx zeilenneutral, SaatPanel),
+  inkl. „gesperrt: abgeschlossener Lohnmonat (Monat …)“; gesperrte Teile werden nicht gelöscht.
+- E3 Server: neue RPC `baustelle_alles_loeschen_vorschau` (Lese-RPC, STABLE) und Korrektur von ④
+  (exakter Schlüsselvergleich statt LIKE, nach neuer Nummerierung) + FK-Reihenfolge — Migrationen
+  im Bereich 20261029165000–169999. Lohnmonat-Wache serverseitig über `monatsabschluss`.
+- E4 Lücken 2, 6, 7, 8, 10 schließen (KV-Schlüssel + Tabellen), Archiv statt hart löschen bei LN.
+- E5 Bank: Baustelle mit Eintrag in jeder Domäne → löschen → 0 Bezüge, auch nach Neuladen und
+  Lesen aller Wochen; Lohnmonat geschlossen → Teil bleibt, Dialog nennt ihn.
