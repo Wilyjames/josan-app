@@ -68,6 +68,7 @@ import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 // part parce qu'il a sa propre densite : le melanger a ce fichier aurait rendu
 // les deux illisibles.
 import NachweisPanel from "./NachweisPanel.jsx";
+import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import {
   KONTAKT_ARTEN, HINWEIS_KATEGORIEN, EIGENTUM_WERT,
   EINWEISUNG_LABEL, KONTAKT_LABEL, KATEGORIE_LABEL, EIGENTUM_LABEL,
@@ -572,9 +573,12 @@ export default function SchichtDetail({
             <span className="sd-wert sd-eigentum-f">{tt(label)}</span>
             {lesen
               ? <span className="sd-wert">{zed[feld] || tt("noch einzutragen")}</span>
-              : <input className="inp" aria-label={tt(label)} value={zed[feld] || ""}
+              /* 27.10.2026 · R3.3 — geschrieben wird beim Verlassen/Enter, nicht je
+                 Taste: textFeldSetzen trimmt, und ein Leerzeichen am Ende verschwand
+                 sofort wieder (« Gleis 3 » wurde « Gleis3 »). */
+              : <GeduldigesFeld className="inp" aria-label={tt(label)} value={zed[feld] || ""}
                 placeholder={tt("noch einzutragen")}
-                onChange={(e) => aendern(() => textFeldSetzen(zed, feld, e.target.value))} />}
+                onCommit={(wert) => aendern(() => textFeldSetzen(zed, feld, wert))} />}
           </div>
         ))}
         {/* 29.09.2026 · Wortlaut 247 — « le betra doit tjrs ce prendre dans
@@ -587,9 +591,9 @@ export default function SchichtDetail({
           <span className="sd-wert sd-eigentum-f">{tt("Betra")}</span>
           {lesen
             ? <span className="sd-wert">{zed.betra || tt("noch einzutragen")}</span>
-            : <input className="inp" aria-label={tt("Betra")} value={zed.betra || ""}
+            : <GeduldigesFeld className="inp" aria-label={tt("Betra")} value={zed.betra || ""}
               placeholder={tt("noch einzutragen")}
-              onChange={(e) => aendern(() => textFeldSetzen(zed, "betra", e.target.value))} />}
+              onCommit={(wert) => aendern(() => textFeldSetzen(zed, "betra", wert))} />}
         </div>
       </div>
 
