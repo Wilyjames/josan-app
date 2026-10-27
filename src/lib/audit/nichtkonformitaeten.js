@@ -935,18 +935,18 @@ const _nkRoh = {
   /** L'EXPLICATION DONNÉE, sous le nom de la personne interrogée et d'elle
    *  seule. Elle n'emporte aucune décision : le dossier la range, la file
    *  prévient ceux qui l'évaluent. */
-  async erklaerungAbgeben({ id, erklaerungId, antwort = "", von = null, maId = null, drole = null, jetzt = null } = {}) {
+  async erklaerungAbgeben({ id, erklaerungId, antwort = "", von = null, drole = null, jetzt = null } = {}) {
     if (!txt(antwort)) return nkRefus("ohne_erklaerung");
     return aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
       // La personne de la SESSION (`handelnde`), jamais celle qu'un appelant
       // prétend : on ne répond pas à la place d'un autre.
       // R3.3 : l IDENTIFIANT du Mitarbeiter d abord (`gleichePerson`), le
-      //  nom seulement en repli. La vue du Mitarbeiter trouve la question par
-      //  sa maId ; la porte ne comparait que le nom, et une correction du nom
-      //  dans les Stammdaten apres la question rendait la reponse impossible
-      //  (« nicht angefragt ») — alors qu un homonyme passait sur le nom.
+      //  nom seulement en repli — et l identifiant vient de la SESSION
+      //  (`setVerlaufAkteur`, App.jsx), jamais de l appelant (Inhaber 27.10,
+      //  Etappe 2 point 6) : une maId passee en argument se choisirait.
+      //  Une correction du nom n empeche plus de repondre.
       const d = darfErklaerungAbgeben(n, erklaerungId,
-        { name: akteurPerson(verlaufAkteur()) || person, maId: txt(maId) });
+        { name: akteurPerson(verlaufAkteur()) || person, maId: txt((verlaufAkteur() || {}).maId) });
       if (!d.ok) return { refus: nkRefus(d.code).refus };
       const erklaerungen = liste(n.erklaerungen).map((e) => (e.id === txt(erklaerungId)
         ? { ...e, antwort: txt(antwort), antwortAm: am } : e));
