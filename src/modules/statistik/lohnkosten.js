@@ -195,7 +195,7 @@ const _lohnkostenRepositoryRoh = {
 };
 // 17.09.2026 — domaine `kosten` (Kosten-Zuordnung), celui de l'ecran qui
 // depose cet agregat (StatistikBereich.jsx:320).
-export const lohnkostenRepository = mitWache(_lohnkostenRepositoryRoh, torWache("kosten"), { nurLesen: ["liste"] });
+export const lohnkostenRepository = mitWache(_lohnkostenRepositoryRoh, torWache("kosten"), { nurLesen: ["liste"], still: ["hinterlegen"] });   // R3.3 P2 : le dépôt d'ouverture de « Rentabilität », sauté sans trace sans le droit
 
 
 // ------------------------------------------------------------

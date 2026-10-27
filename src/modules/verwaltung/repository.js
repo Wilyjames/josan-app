@@ -3590,7 +3590,7 @@ const _verwaltungRepositoryRoh = {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const verwaltungRepository = seriellesRepository(VERWALTUNG_KEY, _verwaltungRepositoryRoh, { nurLesen: ["uebersicht"],
+export const verwaltungRepository = seriellesRepository(VERWALTUNG_KEY, _verwaltungRepositoryRoh, { nurLesen: ["uebersicht"], still: ["uebertragVerfallBuchen"],   // R3.3 P2 : le constat de fin de report, posé à l'ouverture de « Urlaub » — sauté sans trace sans le droit
   // 17.09.2026 — LE DOSSIER DU PERSONNEL, D'UN SEUL TENANT. Le domaine
   // `verwaltung` est EXACTEMENT la liste des profils qui ouvrent aujourd'hui
   // « dokumente », « schulungen », « urlaubverw », « psakleidung »,

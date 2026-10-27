@@ -800,7 +800,7 @@ SUPABASE_SPEICHER.setTeil = async function setTeil(key, value, erwartung, teil) 
     && typeof teil.dok.id === "string" && teil.dok.id && versionSpalteDa === true
     && erwartung && erwartung.da && erwartung.v != null && !eigenGelesen.hat(aktuellesKonto, key);
   if (passt) {
-    const { data, error, status } = await supabase.rpc("dokument_setzen", { p_key: key, p_dok: teil.dok, p_version: erwartung.v });
+    const { data, error, status } = await supabase.rpc("dokument_setzen", { p_key: key, p_dok: JSON.stringify(teil.dok), p_version: erwartung.v });
     if (!error && data && data.ok) return { version: data.version };
     if (error && (error.code === "PGRST202" || error.code === "42883" || status === 404)) dokTeilTuerFehlt = true;
     else if (error) throw mitStatus(error, status);

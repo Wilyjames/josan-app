@@ -69,7 +69,7 @@ async function tour(identisch, teil) {
     const doks = Array.from({ length: M }, () => { rev += 1; return JSON.stringify(dok(rev % N, rev)); });
     const t0 = performance.now();
     for (const d of doks) {
-      const r = (await db.query(`select public.dokument_setzen('state:dokumente', $1::jsonb, $2) r`, [d, v])).rows[0].r;
+      const r = (await db.query(`select public.dokument_setzen('state:dokumente', $1, $2) r`, [d, v])).rows[0].r;
       if (!r.ok) throw new Error("dokument_setzen : " + JSON.stringify(r));
       v = Number(r.version);
     }

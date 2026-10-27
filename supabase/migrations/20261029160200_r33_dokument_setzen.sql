@@ -28,29 +28,41 @@
 --  cette porte (démo, hors ligne, clé jamais lue, porte absente) écrit la clé
 --  entière comme avant.
 --  Rejouable : create or replace ; revoke/grant idempotents.
---  ROLLBACK : drop function if exists public.dokument_setzen(text, jsonb, bigint);
+--  ROLLBACK : drop function if exists public.dokument_setzen(text, text, bigint);
 --             puis rejouer kvs_dokumente de 20261026230100.
 -- ============================================================
 
-create or replace function public.dokument_setzen(p_key text, p_dok jsonb, p_version bigint)
+create or replace function public.dokument_setzen(p_key text, p_dok text, p_version bigint)
 returns jsonb
 language plpgsql
 volatile
 security invoker
 set search_path = public, pg_temp
 as $$
+-- LE TEXTE, PAS jsonb. `jsonb` range les clés d'un objet à sa façon : une
+-- fiche relue n'aurait plus le texte que le navigateur a écrit, et le client
+-- compare des contenus par JSON.stringify (ablage.js, `inhalt`) — chaque
+-- démarrage aurait vu « changé » et réécrit (mesuré au banc de démarrage).
+-- La liste est donc recousue en TEXTE : les autres fiches gardent leur texte
+-- à l'octet, la fiche posée est le texte reçu. jsonb ne sert qu'à vérifier.
 declare
-  v_id    text := p_dok ->> 'id';
+  v_dok   jsonb;
+  v_id    text;
   v_alt   text;
-  v_liste jsonb;
   v_pos   bigint;
-  v_neu   jsonb;
+  v_neu   text;
   v_ver   bigint;
 begin
   if p_key is null or p_key not in ('state:dokumente', 'demo:state:dokumente') then
     raise exception 'dokument_setzen : clé non admise (%)', p_key using errcode = '22023';
   end if;
-  if p_dok is null or jsonb_typeof(p_dok) <> 'object' or coalesce(v_id, '') = '' then
+  begin
+    v_dok := p_dok::jsonb;
+  exception when others then
+    raise exception 'dokument_setzen : document sans id (JSON illisible)' using errcode = '22023';
+  end;
+  v_id := v_dok ->> 'id';
+  if v_dok is null or jsonb_typeof(v_dok) <> 'object' or coalesce(v_id, '') = '' then
     raise exception 'dokument_setzen : document sans id' using errcode = '22023';
   end if;
   if p_version is null then
@@ -60,26 +72,26 @@ begin
   -- La ligne telle que la RLS la montre, à la version lue par le navigateur.
   select a.value into v_alt from public.app_state a where a.key = p_key and a.version = p_version;
   if not found then return jsonb_build_object('ok', false, 'grund', 'kollision'); end if;
-  v_liste := coalesce(v_alt, '[]')::jsonb;
-  if jsonb_typeof(v_liste) <> 'array' then
+  v_alt := coalesce(v_alt, '[]');
+  if json_typeof(v_alt::json) <> 'array' then
     raise exception 'dokument_setzen : la clé ne porte pas une liste' using errcode = '22023';
   end if;
 
-  select min(o) into v_pos from jsonb_array_elements(v_liste) with ordinality t(e, o)
-   where jsonb_typeof(e) = 'object' and e ->> 'id' = v_id;
-  if v_pos is null then
-    v_neu := v_liste || jsonb_build_array(p_dok);
-  else
-    select jsonb_agg(case when o = v_pos then p_dok else e end order by o) into v_neu
-      from jsonb_array_elements(v_liste) with ordinality t(e, o);
-  end if;
+  -- `json` (et non jsonb) rend chaque élément dans son texte d'origine.
+  select min(o) into v_pos from json_array_elements(v_alt::json) with ordinality t(e, o)
+   where json_typeof(e) = 'object' and e ->> 'id' = v_id;
+  select '[' || coalesce(string_agg(x.t, ',' order by x.o), '') || ']' into v_neu
+    from (select case when o = v_pos then p_dok else e::text end as t, o
+            from json_array_elements(v_alt::json) with ordinality t(e, o)
+          union all
+          select p_dok, 9223372036854775807 where v_pos is null) x;
 
   -- Le miroir (kvs_dokumente) apprend QUEL document a changé : il ne relira
   -- pas les deux listes. Local à la transaction ; effacé juste après.
   perform set_config('josan.dokument_teil', v_id, true);
-  perform set_config('josan.dokument_teil_daten', p_dok::text, true);
+  perform set_config('josan.dokument_teil_daten', p_dok, true);
   update public.app_state a
-     set value = v_neu::text, version = p_version + 1, updated_at = now()
+     set value = v_neu, version = p_version + 1, updated_at = now()
    where a.key = p_key and a.version = p_version
   returning a.version into v_ver;
   perform set_config('josan.dokument_teil', '', true);
@@ -88,10 +100,12 @@ begin
   return jsonb_build_object('ok', true, 'version', v_ver);
 end;
 $$;
-revoke all on function public.dokument_setzen(text, jsonb, bigint) from public, anon;
-grant execute on function public.dokument_setzen(text, jsonb, bigint) to authenticated, service_role;
-comment on function public.dokument_setzen(text, jsonb, bigint) is
-  'R3.3 perf P3 : ein Dokument in state:dokumente setzen (CAS auf version, RLS des Aufrufers); der Spiegel nimmt nur dieses Dokument.';
+-- Rejouable : la forme jsonb d'un premier jet (jamais déployée) s'efface.
+drop function if exists public.dokument_setzen(text, jsonb, bigint);
+revoke all on function public.dokument_setzen(text, text, bigint) from public, anon;
+grant execute on function public.dokument_setzen(text, text, bigint) to authenticated, service_role;
+comment on function public.dokument_setzen(text, text, bigint) is
+  'R3.3 perf P3 : ein Dokument in state:dokumente setzen (CAS auf version, RLS des Aufrufers, Text zeichengenau); der Spiegel nimmt nur dieses Dokument.';
 
 -- Le miroir : le document nommé par la transaction, sinon le rapprochement d'avant.
 create or replace function public.kvs_dokumente(p_alt text, p_neu text, p_version bigint, p_key text)
