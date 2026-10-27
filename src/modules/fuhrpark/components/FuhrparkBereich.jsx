@@ -77,6 +77,7 @@ import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import FahrzeugProtokollSheet from "./FahrzeugProtokollSheet.jsx";
+import { periodeGrundKlaeren } from "../periodeGrund.js";
 // 11.09.2026 · ORDRE DE WILFRID — « le Fahrzeug-Postfach doit pouvoir être
 // téléchargeable ». Le bouton vit dans le module Dokumentation, avec celui du
 // Baustellen-Postfach : un seul comportement, un seul journal.
@@ -782,7 +783,15 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
     try {
       const m = (mitarbeiter || []).find((x) => x.id === mitarbeiterId) || null;
       // n°405 : l'écran dit ce qu'il a vu — le conducteur au moment du geste.
-      await zuordnen({ fahrzeugId: f.id, mitarbeiterId: mitarbeiterId || null, mitarbeiterName: m ? m.name : null, akteur, erwartetMaId: f.mitarbeiterId || null });
+      const ruf = (grund) => zuordnen({ fahrzeugId: f.id, mitarbeiterId: mitarbeiterId || null, mitarbeiterName: m ? m.name : null, akteur, erwartetMaId: f.mitarbeiterId || null, ...(grund ? { grund } : {}) });
+      try { await ruf(null); } catch (e) {
+        // R33 · décision du 27.10 : une seconde voiture se donne AVEC motif —
+        // la porte le réclame (« … Grund angeben »), l'écran le demande.
+        const k = await periodeGrundKlaeren({ fehler: e && e.message, frage });
+        if (!k.ok && k.meldung) throw e;
+        if (k.ok) await ruf(k.grund);
+        if (!k.ok) { setBusy(false); return; }
+      }
       toast && toast("✓ " + tt("Zuordnung gespeichert"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
     setBusy(false);
@@ -797,11 +806,14 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
     // le dépôt, et refuse AVANT l'aller-retour (DOSSIER R12 §IV).
     const fehler = zuordnungPeriodeFehler({ mitarbeiterId: pMa, von: pVon, bis: pBis || null,
       fahrzeugId: f.id, zuordnungen });
-    if (fehler) return toast && toast(tt(fehler), "warn");
+    // R33 : « Grund angeben » verlangte einen Grund, den dieses Formular nicht
+    // erfassen konnte — die Periode war nie speicherbar. Er wird jetzt erfragt.
+    const k = await periodeGrundKlaeren({ fehler, frage });
+    if (!k.ok) return k.meldung && toast && toast(tt(k.meldung), "warn");
     setBusy(true);
     try {
       const m = (mitarbeiter || []).find((x) => x.id === pMa) || null;
-      await zuordnenPeriode({ fahrzeugId: f.id, mitarbeiterId: pMa, mitarbeiterName: m ? m.name : null, von: pVon, bis: pBis || null, akteur });
+      await zuordnenPeriode({ fahrzeugId: f.id, mitarbeiterId: pMa, mitarbeiterName: m ? m.name : null, von: pVon, bis: pBis || null, akteur, ...(k.grund ? { grund: k.grund } : {}) });
       toast && toast("✓ " + tt("Periode gespeichert"));
       setPeriodeOffen(false); setPMa(""); setPBis("");
     } catch (e) { toast && toast(tt(e.message), "err"); }
@@ -1263,7 +1275,7 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
     // réponse vide — la demande était close sans qu'un mot lui soit dit.
     const r = await frage({
       titel: tt("Anfrage beantworten"), gefahr: false, text: a.maName,
-      details: a.text || undefined,
+      details: a.grund || a.text || undefined,   // R33 : die Anfrage trägt `grund` (repository.js#fahrzeugAnfrageStellen), nie `text`
       eingabe: { label: "Antwort an den Mitarbeiter", mehrzeilig: true },
       okLabel: tt("Antworten & erledigen"),
     });

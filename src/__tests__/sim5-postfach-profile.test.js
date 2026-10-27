@@ -277,7 +277,8 @@ describe("SIM5 · Postfach — dans la boîte d'un autre, aucun geste n'est arm�
     expect(GLOCKE_SRC, "les trois portes de correction du 04.09 sont tenues par `quittiert`")
       .toContain("const korrigieren = quittiert ? async (n, art, grund) => {");
     expect(GLOCKE_SRC, "R6 : 🧹 n'est pas offert dans la boîte d'un autre")
-      .toContain("onAufgeraeumt={pf.fremd ? null : refresh}");
+      // R33 Etappe 2 : zusätzlich nur für Dispo-Profile mit Schreibrecht „meldungen“
+      .toContain("onAufgeraeumt={quittiert && darfAufraeumen(who) ? refresh : null}");
   });
 
   it("le sélecteur DIT qu'on ne fait que regarder — il ne porte aucun geste d'écriture", () => {

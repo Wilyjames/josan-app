@@ -54,7 +54,7 @@ const SCHREIBT = /\bsSet\s*\(|\bschreibungVormerken\s*\(|\.\s*(?:setItem|removeI
 /** Une lecture se lit sur sa ligne : une primitive de lecture, ou l'appel du
  *  dernier maillon de son chemin (la porte ou la fonction par laquelle elle lit). */
 function liestAufZeile(text, l) {
-  if (/\bsGet(?:Praefix)?\s*\(|\.\s*getItem\s*\(|\.\s*rpc\s*\(|\.\s*from\s*\(|\.\s*select\s*\(|queryKey/.test(text)) return true;
+  if (/\bsGet(?:Praefix|Viele)?\s*\(|\.\s*getItem\s*\(|\.\s*rpc\s*\(|\.\s*from\s*\(|\.\s*select\s*\(|queryKey/.test(text)) return true;
   const via = l.via || [];
   if (!via.length) return false;
   const letzter = String(via[via.length - 1]);

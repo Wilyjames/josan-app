@@ -541,7 +541,7 @@ export const DISPO_ALLOW={
      "entscheidungen",
      "ln","bestaetigungen","durchfuehrung",
      "dokumente","schulungen","psakleidung",
-     "material","fzliste","unterkunft","fahrgemeinschaft","fuel",
+     "material","fzliste","fzzuord","fzprotokoll","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","unterkunft","fahrgemeinschaft","fuel",
      "lohnauto","loehne",
      "berichte","verlauf",
      "msgs","todos","konto","showroom",
@@ -579,7 +579,7 @@ export const ansichtenVon = (drole) => (istProfil(drole) ? ansichtenLive(drole) 
  *  aussi chez lui, sans qu'une ligne change. Rend [] pour une vue inconnue —
  *  et l'appelant doit alors le dire, jamais l'avaler. */
 export const profileMitAnsicht = (ansicht) =>
-  ALLE_PROFILE.filter((r) => DISPO_ALLOW[r].includes(ansicht));
+  ALLE_PROFILE.filter((r) => ansichtenVon(r).includes(ansicht));   // R3.3 (c) : die LIVE-Matrix (role_permissions, `ansichtenVon`), nicht die Code-Liste DISPO_ALLOW — sonst gingen die LN-Glocken an die alten Halter
 
 // ============================================================
 //  15.08 · DÉFAUT n°156 — LE PROFIL S'OUVRAIT SUR L'ÉCRAN D'UN AUTRE MÉTIER.
@@ -1572,7 +1572,7 @@ export const SCHREIB_BEREICHE = {
     standard: ["master", "chefin", "einsatzleiter"] },  // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter PERD l ecriture ici — « tout ce qui n est pas de son travail il doit lire uniquement.. tout ce qui touche les autres profils c est lecture uniquement ». Il garde la VUE (DISPO_ALLOW, intact) : « il peut voir sans ecrire ». « Noter un homme, et trancher une faute » (la ligne au-dessus) : une Bewertung et une Schuldfrage TOUCHENT un autre profil et DECIDENT — les deux mots de l ordre. C est le domaine ou il etait le plus clairement juge hors de son travail.
   //  vue « projekte » — projets, catalogues et Nachträge.
   projekte: { label: "Projekte & Kataloge",
-    standard: ["master", "chefin", "statistiker", "projektmanager"] }, checkliste_abzeichnen: { label: "Checkliste abzeichnen", standard: ["master", "chefin", "statistiker", "projektmanager", "qm"] } /* 27.10.2026 A14 : Note 29 « wer kontrolliert hat, zeichnet ab » — projekte + QM */,  // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter PERD l ecriture ici — « tout ce qui n est pas de son travail il doit lire uniquement.. tout ce qui touche les autres profils c est lecture uniquement ». Il garde la VUE (DISPO_ALLOW, intact) : « il peut voir sans ecrire ». Les Projekte et leurs catalogues sont le metier du Projektmanager, leurs chiffres celui du Statistiker. CE QU IL GARDE A COTE, et ce n est pas un oubli : `akte` (ouvrir le dossier d un chantier, ouvert aux quinze depuis le 29.09) et `kette` (les Handlungsketten, sa coordination).
+    standard: ["master", "chefin", "statistiker", "projektmanager"] }, checkliste_abzeichnen: { label: "Checkliste abzeichnen", standard: ["master", "chefin", "statistiker", "projektmanager", "qm", "einsatzleiter", "material"] } /* 27.10.2026 A14 : Note 29 « wer kontrolliert hat, zeichnet ab » — projekte + QM ; r34 (Inhaber 27.10) : + Einsatzleitung und Lagerist (20261029170000) */,  // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter PERD l ecriture ici — « tout ce qui n est pas de son travail il doit lire uniquement.. tout ce qui touche les autres profils c est lecture uniquement ». Il garde la VUE (DISPO_ALLOW, intact) : « il peut voir sans ecrire ». Les Projekte et leurs catalogues sont le metier du Projektmanager, leurs chiffres celui du Statistiker. CE QU IL GARDE A COTE, et ce n est pas un oubli : `akte` (ouvrir le dossier d un chantier, ouvert aux quinze depuis le 29.09) et `kette` (les Handlungsketten, sa coordination).
   //  29.09.2026 — OUVRIR LE DOSSIER D'UN CHANTIER (AKTE), les quatorze.
   //  Décision de Wilfrid, sur la Checkliste de la phase C : « le bouton doit
   //  s'afficher pour tout le monde ». Il ne s'affichait que pour qui écrivait

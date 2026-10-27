@@ -52,7 +52,7 @@
 //  sort jamais (Wilfrid, update 13 : « Ne pas exposer l'adresse privée du
 //  salarié au destinataire d'un lien externe »).
 // ============================================================
-import { clean, euro } from "../../lib/format.js";
+import { clean, euro, anzahlText } from "../../lib/format.js";
 import { isoDay, revDate, heuteIso, berlinDatum } from "../../lib/dates.js";
 // DÉCISION 37 : la garde « qui confirme a un NOM » compare aux libellés de
 // rôle, et les lit de leur seule source. Un tableau recopié ici divergerait au
@@ -381,8 +381,8 @@ export function naechteRechnen({ tage = 0, nachtSchicht = false,
   const teile = [];
   const grund = nachtSchicht ? n : n - 1;
   teile.push({ was: nachtSchicht ? "Nachtschicht" : "Tagschicht",
-    formel: nachtSchicht ? `${n} Nächte (Nachtschicht: der Folgetag wird geschlafen)`
-      : `${n} Tage − 1 = ${n - 1} Nächte`, naechte: grund });
+    formel: nachtSchicht ? `${anzahlText(n, "Nacht", "Nächte")} (Nachtschicht: der Folgetag wird geschlafen)`
+      : `${anzahlText(n, "Tag", "Tage")} − 1 = ${anzahlText(n - 1, "Nacht", "Nächte")}`, naechte: grund });
   let summe = grund;
   if (anreiseVorabend) { teile.push({ was: "Anreise am Vorabend", formel: "+ 1 Nacht", naechte: 1 }); summe += 1; }
   if (abreiseFolgetag) { teile.push({ was: "Abreise am Folgetag", formel: "+ 1 Nacht", naechte: 1 }); summe += 1; }
@@ -678,7 +678,7 @@ export function dringlichkeit({ abfahrtDatum = "", heute = "", tageInFolge: tif 
   // place, et ne doit donc pas monter l'urgence.
   if (freiePlaetze === 0) gruende.push("kein freier Platz in den eigenen Unterkünften");
   const ers = ersparnis && ersparnis.empfehlung === "unterkunft" ? ersparnis : null;
-  if (ers) gruende.push(`Ersparnis ${euro(ers.ersparnisEuro)} (${ers.ersparnisProzent} %)`);
+  if (ers) gruende.push(`Ersparnis ${euro(ers.ersparnisEuro)} (${String(ers.ersparnisProzent).replace(".", ",")} %)`); // R33 : la virgule allemande
   const nah = tageBis <= vorlauf;
   const stufe = !gruende.length ? "keine"
     : (nah && gruende.length >= 3 ? "hoch" : (gruende.length >= 2 ? "mittel" : "niedrig"));

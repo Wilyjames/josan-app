@@ -79,7 +79,7 @@ describe("W4 — hatRecht", () => {
     expect(rollenMitRecht("schreiben.plan")).toContain("master");
     const rufe = [];
     const sb = { rpc: async (n, a) => { rufe.push([n, a]); return { error: null }; },
-      from: () => ({ select: async () => ({ data: [], error: null }) }) };
+      from: () => { const q = { select: () => q, order: () => q, range: async () => ({ data: [], error: null }) }; return q; } };   // 27.10.2026 (R3.2) : rechteLaden lit par pages (order + range)
     await schreibListeSetzen(sb, "plan", ["master", "chefin"], ["master", "teamleiter"]);
     expect(rufe).toEqual([["rechte_setzen", { p_aenderungen: [
       { rolle: "teamleiter", recht: "schreiben.plan", an: true },

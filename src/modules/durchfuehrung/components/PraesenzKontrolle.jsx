@@ -33,6 +33,7 @@ import { korrekturKontext, durchfuehrungRepository } from "../repository.js";
 // calcul vit dans la logique pure, pas dans le JSX.
 import { istAbweichung } from "../differenz.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
+import { istMarkeNachKorrektur } from "../../zeitbefund/abrechnung.js";
 import { verlaufAkteur, logEreignis } from "../../../lib/verlauf.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 // S119-5 : `schreibFehlerText` est LE mot de la maison pour une ecriture qui
@@ -474,10 +475,12 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
             // moitie. `istRef` garde aussitot ce qu'on vient d'ecrire, pour
             // que la sortie de champ suivante parte de la.
             const jetzt = istRef.current || ist || {};
-            const neu = { ...jetzt,
-              [pk]: { ...(jetzt[pk] || {}), st: "ok",
-                von: feld === "von" ? wert : (jetzt[pk] && jetzt[pk].von) || (p.real && p.real.von) || "",
-                bis: feld === "bis" ? wert : (jetzt[pk] && jetzt[pk].bis) || (p.real && p.real.bis) || "" } };
+            const nv = feld === "von" ? wert : (jetzt[pk] && jetzt[pk].von) || (p.real && p.real.von) || "";
+            const nb = feld === "bis" ? wert : (jetzt[pk] && jetzt[pk].bis) || (p.real && p.real.bis) || "";
+            // R3.3 · F5 : « ok » (= payé sur l'Ist) seulement par un profil qui libère (sonder.ist_freigabe).
+            const st = istMarkeNachKorrektur({ rolle: drole, vorher: jetzt[pk] || null, von: nv, bis: nb });
+            const { st: _altSt, ...ohneSt } = jetzt[pk] || {};
+            const neu = { ...jetzt, [pk]: { ...ohneSt, ...(st ? { st } : {}), von: nv, bis: nb } };
             istRef.current = neu;
             if (el) el.value = wert;
             setIst && setIst(neu, typeof frei === "string" ? { grund: frei } : undefined);   // 27.10.2026 : la phrase du mois clos part avec l'heure

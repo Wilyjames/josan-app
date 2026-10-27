@@ -57,7 +57,7 @@ import { clean } from "../../../lib/format.js";
 // Les sept jours en abrégé viennent de `lib/dates.js` : on ne recopie pas la
 // liste — deux listes auraient divergé au premier correctif.
 import { berlinDatum, DAYS_S } from "../../../lib/dates.js";
-import DokumentAnsicht from "../../dateien/components/DokumentAnsicht.jsx";
+import DokumentAnsicht from "../../dateien/components/DokumentAnsicht.jsx"; import { gabaritFuerDokument } from "../../../lib/dokument/gabarite.js";
 import { frage } from "../../../lib/frage.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import {
@@ -535,7 +535,7 @@ export default function KontrolleVorbereiten({
           <DokumentAnsicht
             dokument={aktuellesDokument}
             kette={Array.isArray(kette) ? kette : []}
-            gabarit={gabarit}
+            gabarit={gabarit || gabaritFuerDokument(aktuellesDokument) /* R34 : sans jour choisi, le bogen rangé garde son gabarit */}
             darfSchreiben={darfSchreiben}
             akteur={akteur}
             onVersion={onVersion}

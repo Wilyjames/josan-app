@@ -144,7 +144,7 @@ const BASELINE_AUTRES = {
   "notation": ["chefin","einsatzleiter","master"],
   "projekte": ["chefin","master","projektmanager","statistiker"],
   // 27.10.2026 (W4, A14, coordination) : nouveau domaine, porteurs de projekte + qm (Note 29).
-  "checkliste_abzeichnen": ["chefin","master","projektmanager","qm","statistiker"],
+  "checkliste_abzeichnen": ["chefin","einsatzleiter","master","material","projektmanager","qm","statistiker"],   // 27.10.2026 R34 : + einsatzleiter, material (Note 29, Migration 20261029170000, Inhaber)
   // 27.10.2026 R3.3 Inhaber-Entscheid : QM verliert `akte` (Migration 20261029144000) — seul changement voulu.
   "akte": ["chefin","einsatzleiter","fahrgemeinschaft","fuhrpark","kraftstoff","lnb","lohn","master","material","projektmanager","statistiker","unterkunft","verwaltung"],
   "dokument-senden": ["chefin","einsatzleiter","fahrgemeinschaft","fuhrpark","kraftstoff","lnb","lohn","master","material","projektmanager","statistiker","unterkunft","verwaltung"],   // 27.10.2026 Inhaber : sans qm
@@ -396,7 +396,7 @@ describe("⑸ SIM5 — garde-fou : personne d'autre ne gagne ni ne perd un droit
     const TAILLES = {
       master: 68, chefin: 67, teamleiter: 36, einsatzleiter: 36, unterkunft: 17,
       fahrgemeinschaft: 19, statistiker: 20, kraftstoff: 26, fuhrpark: 26,
-      verwaltung: 27, lohn: 23, material: 16, lnb: 16, projektmanager: 16, qm: 35,
+      verwaltung: 27, lohn: 23, material: 16, lnb: 16, projektmanager: 16, qm: 44,   // R33 · 27.10.2026 (Koordinator b) : qm 35 → 44, neun Fuhrpark-Menüs nur lesend
     };
     for (const [r, n] of Object.entries(TAILLES)) {
       expect(DISPO_ALLOW[r], r).toHaveLength(n);

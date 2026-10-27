@@ -12,7 +12,7 @@
 //  Rien n'est décidé ici : chaque constat porte une EMPFEHLUNG, et
 //  l'attribution reste validée par le Fuhrpark (§4.1 in fine).
 // ============================================================
-import { clean, euro } from "../../lib/format.js";
+import { clean, euro, anzahlText } from "../../lib/format.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -94,7 +94,7 @@ export function fahrzeugEffizienz(fahrzeug, daten = {}, regeln = null, { sitzeFn
 
   const stillstand = +d.stillstandTage || 0;
   if (stillstand > 0 && periodeTage > 0 && stillstand / periodeTage > 0.2)
-    add(-15, `${stillstand} Tage stillgelegt oder in der Werkstatt`);
+    add(-15, `${anzahlText(stillstand, "Tag", "Tage")} stillgelegt oder in der Werkstatt`);
 
   const summe = punkte.reduce((s, x) => s + x.p, 0);
   const stufe = summe >= 40 ? "wirtschaftlich" : summe >= 10 ? "in_ordnung"
@@ -124,8 +124,14 @@ export function unnoetigeFahrzeuge(fahrzeuge = [], daten = {}, regeln = null, { 
     const eff = fahrzeugEffizienz(f, d, R, { sitzeFn });
     const label = clean(f.kennzeichen) || f.id;
 
+    // R33 — un vehicule A L'ATELIER ne roule pas parce qu'on le repare : ni
+    // « kaum genutzt » ni « Kosten ohne Aktivität ». Sa facture de reparation
+    // devenait une « economie » mensuelle (5 360 €/Monat dans la demo) et la
+    // recommandation « abziehen » visait la voiture qu'on remet en etat.
+    const inWerkstatt = f.status === "werkstatt";
+
     // ① affecté mais peu utilisé
-    if (eff.auslastung != null && eff.auslastung <= R.auslastungNiedrig && (+d.kostenMonat || 0) > 0)
+    if (!inWerkstatt && eff.auslastung != null && eff.auslastung <= R.auslastungNiedrig && (+d.kostenMonat || 0) > 0)
       out.push({ typ: "kaum_genutzt", fahrzeugId: f.id, kennzeichen: label,
         ersparnisMonat: R2(+d.kostenMonat || 0),
         text: `${label}: ${Math.round(eff.auslastung * 100)} % genutzt, ${euro(R2(d.kostenMonat))}/Monat`,
@@ -145,7 +151,7 @@ export function unnoetigeFahrzeuge(fahrzeuge = [], daten = {}, regeln = null, { 
         empfehlung: "kleineres Fahrzeug einsetzen" });
 
     // ⑤ coûteux sans activité suffisante
-    if ((+d.kostenMonat || 0) > 0 && d.km != null && (+d.km || 0) === 0)
+    if (!inWerkstatt && (+d.kostenMonat || 0) > 0 && d.km != null && (+d.km || 0) === 0)
       out.push({ typ: "kosten_ohne_aktivitaet", fahrzeugId: f.id, kennzeichen: label,
         ersparnisMonat: R2(+d.kostenMonat || 0),
         text: `${label}: ${euro(R2(d.kostenMonat))}/Monat ohne gefahrene Kilometer`,
@@ -287,11 +293,15 @@ export function einsatzTageImMonat(zuordnungen, fahrzeugId, monat, tageImMonat) 
   const belegt = new Set();
   for (const z of zuordnungen || []) {
     if (!z || z.fahrzeugId !== fahrzeugId) continue;
-    const von = String(z.von || "");
+    // R33 — le JOUR, pas l'horodatage : `von`/`bis` sont stockes en ISO
+    // complet (`toISOString`), et "2026-10-15T00:00:00.000Z" > "2026-10-15"
+    // ecartait le premier jour de chaque Zuordnung (meme lecture que `dtag`,
+    // logic.js).
+    const von = String(z.von || "").slice(0, 10);
     // Une Zuordnung sans debut ne dit pas quand elle commence : on n invente
     // pas une couverture qu elle n affirme pas.
     if (!von) continue;
-    const bis = String(z.bis || "");
+    const bis = String(z.bis || "").slice(0, 10);
     for (let d = 1; d <= tageImMonat; d++) {
       const iso = `${monat}-${String(d).padStart(2, "0")}`;
       if (von > iso) continue;

@@ -13,7 +13,7 @@ import { frage } from "../../../lib/frage.js";
 import { useNotifications } from "../hooks.js";
 import { zaehleUngelesen, tieflinkLesen } from "../logic.js";import { usePostfach } from "../postfach.js";
 import NotificationCenter from "./NotificationCenter.jsx";import PostfachWahl from "../../../components/PostfachWahl.jsx";
-import { notificationsRepository } from "../repository.js";
+import { notificationsRepository } from "../repository.js"; import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../../lib/roles.js";
 import { relaisAntworten } from "../../../lib/assistent/staffelstab.js";
 import { neueAnkuenfte, titelMitZahl } from "../ankunft.js"; import { glockeVollFaellig } from "../glockeZeilen.js";   // W2 P14 — la cloche ouverte se relit en entier
 
@@ -33,6 +33,11 @@ const GLOCKE = (
 //  Mitarbeiter) le passe à `false` : on navigue, on n'accuse rien.
 //  Défaut = `true` : le montage Dispo et la vraie session du salarié ne
 //  changent pas d'un iota.
+// R33 · Etappe 2 — 🧹 zieht hausweit zurück (aufraeumen.js, zweite Passe):
+//  nur ein Dispo-Profil mit Schreibrecht „meldungen“ bekommt den Besen.
+const darfAufraeumen = (who) => !!who && who.art === "dispo" && istProfil(who.drole)
+  && darfSchreiben("meldungen", who.drole, schreibRechteAktuell());
+
 export default function NotificationBell({ who, userId, onOpen, onEntscheidung, toast, quittiert: quittProp = true }) {
   //  24.09.2026 (chaîne push) — LA CLOCHE S'OUVRE DÈS LE PREMIER RENDU quand
   //  le doigt vient du téléphone. L'état est DÉRIVÉ de l'adresse, il n'est pas
@@ -45,8 +50,8 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   const wrapRef = useRef(null);const pf = usePostfach(who);const quittiert = quittProp && !pf.fremd;
   const { list, laedt, bereit, markGelesen, markAlleGelesen, bestaetigen, ablehnen, erinnern, refresh,
     markUngelesen, quittungZuruecknehmen, letzteLesemarkierungZuruecknehmen,
-    ablehnungGrundKorrigieren } =
-    useNotifications(who, { userId });
+    ablehnungGrundKorrigieren, lesemarkierungOffen } =
+    useNotifications(who, { userId, lesemarkierung: open && quittiert });
   const anzahl = zaehleUngelesen(list);
 
   // ------------------------------------------------------------
@@ -151,7 +156,10 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
     // VRAIE Bestätigung (tri-état) — pas seulement l'accusé de la notification.
     // L'hôte (profil MA) fournit onEntscheidung(n, kind) ; s'il renvoie false
     // (Einsatz introuvable…), on n'accuse PAS la notif — le MA voit l'échec.
-    if ((aktion.kind === "bestaetigen" || aktion.kind === "ablehnen") && onEntscheidung
+    // R33 · Etappe 3 — das §5-Accusé „Zur Kenntnis genommen“ (key "ack",
+    // aktionenFuer) ist KEINE Schicht-Bestätigung: nach Schichtende lehnte
+    // onEntscheidung ab, das kritische Avis blieb ewig im Zähler.
+    if ((aktion.kind === "bestaetigen" || aktion.kind === "ablehnen") && onEntscheidung && aktion.key !== "ack"
         && (n.typ === "schicht_zuweisung" || n.typ === "schicht_aenderung")) {
       const ok = await onEntscheidung(n, aktion.kind);
       if (!ok) return;
@@ -283,8 +291,8 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
               onAktion={handleAktion}
               onAlleGelesen={quittiert ? markAlleGelesen : null}
               onKorrigieren={korrigieren}
-              onLesemarkierungZurueck={lesemarkierungZurueck}
-              onAufgeraeumt={pf.fremd ? null : refresh} toast={toast}
+              onLesemarkierungZurueck={lesemarkierungOffen ? lesemarkierungZurueck : null}
+              onAufgeraeumt={quittiert && darfAufraeumen(who) ? refresh : null} toast={toast}
               onClose={() => setOpen(false)} />
           </div>
         </>

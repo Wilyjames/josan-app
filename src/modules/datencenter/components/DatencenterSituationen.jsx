@@ -43,7 +43,9 @@ async function porte(aufruf, { toast, ok }) {
   }
 }
 
-export default function DatencenterSituationen({ situationen, zielName, akteur, weeks, toast, onFiche, registerFehler }) {
+// R3.3 — `darfSchreiben` : die Porte des Registers (Wache « dateien ») lehnt
+// Rollen ohne dieses Recht ab ; ihre Knöpfe erscheinen dann nicht (QM liest).
+export default function DatencenterSituationen({ situationen, zielName, akteur, weeks, toast, onFiche, registerFehler, darfSchreiben = true }) {
   const [laeuft, setLaeuft] = useState(null);
   const s = situationen || { vorschlaege: null, deckung: null, ohneZeiger: [], fehlendeQuellen: null, anzahl: 0 };
   const zielText = (z) => `${tt(ZIEL_ART_LABEL[z.art] || z.art)} · ${zielName(z) || z.id}`;
@@ -99,10 +101,10 @@ export default function DatencenterSituationen({ situationen, zielName, akteur, 
           <b>{tt("Zuordnungen zu bestätigen")}</b>
           <span className="dc-zahl">{s.vorschlaege ? s.vorschlaege.length : "—"}</span>
           <span className="grow" />
-          <button className="btn-ghost sm dc-tap" data-anker="datencenter.vorschlaege.suchen"
+          {darfSchreiben && <button className="btn-ghost sm dc-tap" data-anker="datencenter.vorschlaege.suchen"
             disabled={laeuft === "suche"} onClick={suchen}
             title={tt("Sucht für Dokumente im Register ohne Zuordnung einen Vorschlag — mit seinen Indizien, nie erfunden.")}>
-            {laeuft === "suche" ? tt("Wird gesucht …") : "✦ " + tt("Vorschläge suchen")}</button>
+            {laeuft === "suche" ? tt("Wird gesucht …") : "✦ " + tt("Vorschläge suchen")}</button>}
         </div>
         {s.vorschlaege === null
           ? <div className="empty vw-leer">{tt("Nicht gemessen: das Dokumentregister ist noch nicht gelesen.")}</div>
@@ -121,10 +123,12 @@ export default function DatencenterSituationen({ situationen, zielName, akteur, 
                       {v.zeiger.indizien.map((i, n) => <li key={n} className="fns">◦ {tt(i.text || i.art)}</li>)}
                     </ul>}
                   <div className="dc-akt">
+                    {darfSchreiben && <>
                     <button className="btn-prim sm dc-tap" data-anker="datencenter.vorschlag.bestaetigen"
                       disabled={laeuft === v.zeiger.id} onClick={() => bestaetigen(v)}>✓ {tt("Bestätigen")}</button>
                     <button className="btn-ghost sm dc-tap" data-anker="datencenter.vorschlag.verwerfen"
                       disabled={laeuft === v.zeiger.id} onClick={() => verwerfen(v)}>✕ {tt("Verwerfen")}</button>
+                    </>}
                     {v.eintrag &&
                       <button className="linkbtn dc-tap" onClick={() => onFiche(v.eintrag)}>ⓘ {tt("Details")}</button>}
                   </div>

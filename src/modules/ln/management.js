@@ -27,7 +27,7 @@ import { weekEinsaetze } from "../../lib/woche.js";
 import { statusWirkung, isSakraFn, maByName } from "../../lib/lohn.js";
 import { isX, clean, gleicherName } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { lnKey, mapStatus, traegtLn, deckenderLn, lnVorhanden } from "./logic.js";
+import { lnKey, mapStatus, traegtLn, deckenderLn, lnVorhanden, LN_AKZEPTIERT_ST } from "./logic.js";
 import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleitet.js";
 import { sidFuer } from "../../lib/schichtId.js";
 // 24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung) : la MÊME autorité
@@ -572,6 +572,30 @@ export function wochenTage(week) {
 /** n°61 (04.08) : les jours zählenden d'un bloc couverts par un Zeitraum ISO
  *  [von,bis] — la base de « le LN est zugeordnet au chantier dans tout son
  *  Zeitraum » quand le Sakra a saisi la période à l'upload. */
+/**
+ *  R3.3 — DIE TAGE, DEREN HAKEN EINE ZURÜCKGENOMMENE ENTSCHEIDUNG MITNIMMT.
+ *  `akzeptieren` setzt den LN-Haken auf jeden zählenden Tag des Zeitraums ;
+ *  Zurücknehmen, Entkoppeln und Ablehnen nahmen nur den Tag der Clé zurück —
+ *  Di–Fr blieben « X » und lasen sich später als « akzeptiert ». Hier : der
+ *  Tag der Clé und jeder Tag des Zeitraums, außer ein ANDERER akzeptierter
+ *  Nachweis desselben Kastens deckt ihn (eigene Clé oder eigener Zeitraum).
+ */
+export function hakenTageZurueck(week, bi, key, zeitraum, lnState) {
+  const eigen = Number(String(key || "").split("|")[2]);
+  const tage = new Set(Number.isInteger(eigen) ? [eigen] : []);
+  if (zeitraum && zeitraum.von && zeitraum.bis)
+    tageImZeitraum(week, bi, zeitraum.von, zeitraum.bis).forEach((d) => tage.add(d));
+  const andere = Object.entries(lnState || {}).filter(([k, rec]) => k !== key
+    && k.startsWith(`${week && week.tag}|${bi}|`) && LN_AKZEPTIERT_ST.includes(rec && rec.st));
+  const gedeckt = new Set();
+  for (const [k, rec] of andere) {
+    gedeckt.add(Number(k.split("|")[2]));
+    const zr = rec.zeitraum;
+    if (zr && zr.von && zr.bis) tageImZeitraum(week, bi, zr.von, zr.bis).forEach((d) => gedeckt.add(d));
+  }
+  return [...tage].filter((d) => !gedeckt.has(d)).sort((a, b) => a - b);
+}
+
 export function tageImZeitraum(week, bi, vonIso, bisIso) {
   if (!week || !week.blocks || !week.blocks[bi] || !vonIso || !bisIso) return [];
   const lo = vonIso <= bisIso ? vonIso : bisIso;
