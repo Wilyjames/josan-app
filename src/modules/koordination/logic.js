@@ -671,7 +671,12 @@ export function montagVon(iso) {
 export function berichtPeriode(b) {
   const x = b || {};
   const periode = x.periode === "tag" ? "tag" : "woche";
-  const iso = String(x.datum || x.createdAt || "").slice(0, 10);
+  // 27.10.2026 · R3.3 — un rapport ANCIEN sans `datum` se date par son
+  // `createdAt`, qui est un INSTANT UTC : le trancher rendait le jour UTC, et
+  // un rapport tapé entre 00:00 et 02:00 à Berlin se rangeait la veille (et,
+  // un lundi, dans la semaine d'avant). On lit le jour de BERLIN.
+  const iso = x.datum ? String(x.datum).slice(0, 10)
+    : (x.createdAt ? (berlinTag(x.createdAt) || String(x.createdAt).slice(0, 10)) : "");
   const d = tagAusIso(iso);
   let zeitraum = "—";
   if (d && periode === "tag") {
