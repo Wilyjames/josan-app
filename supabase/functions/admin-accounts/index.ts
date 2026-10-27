@@ -331,8 +331,35 @@ Deno.serve(async (req) => {
             userId: inv!.user.id, aufraeumen: wegFehler.message }, 500);
         return json({ error: pErr.message, grund: "profil_abgelehnt", zurueckgenommen: true }, 400);
       }
+      // ============================================================
+      //  27.10.2026 · r33 — L'ADRESSE CORRIGÉE NE LAISSE PLUS UN SECOND
+      //  COMPTE SUR LA MÊME FICHE.
+      //
+      //  Une invitation partie à une adresse mal tapée reste un compte
+      //  NON confirmé, lié à la fiche. Quand la Verwaltung corrige l'e-mail
+      //  et invite à nouveau, la fiche portait DEUX comptes — et l'ancien,
+      //  jamais réclamé, restait une porte ouverte sur la fiche pour qui
+      //  lirait un jour ce courriel égaré. On retire donc ici les comptes de
+      //  la MÊME fiche, d'une AUTRE adresse, JAMAIS confirmés. Un compte
+      //  confirmé n'est jamais touché : il appartient à quelqu'un qui s'est
+      //  déjà connecté, et le retirer est le geste `delete` (Master/Chefin).
+      // ============================================================
+      let ersetzt = 0;
+      if (role === "mitarbeiter" && mitarbeiter_id) {
+        const { data: alte } = await admin.from("profiles").select("id,email")
+          .eq("mitarbeiter_id", mitarbeiter_id).neq("id", inv!.user.id);
+        for (const alt of alte || []) {
+          if (normalizeEmail(alt.email) === email) continue;
+          const { data: au } = await admin.auth.admin.getUserById(alt.id);
+          if (!au?.user || au.user.email_confirmed_at || au.user.last_sign_in_at) continue;
+          const { error: pWeg } = await admin.from("profiles").delete().eq("id", alt.id);
+          if (pWeg) continue;
+          await admin.auth.admin.deleteUser(alt.id);
+          ersetzt++;
+        }
+      }
       const recipientDomain = email.split("@")[1];
-      console.info("Invitation handed to Supabase Auth", { recipientDomain, userId: inv!.user.id });
+      console.info("Invitation handed to Supabase Auth", { recipientDomain, userId: inv!.user.id, ersetzt });
       return json({
         ok: true,
         userId: inv!.user.id,
@@ -340,6 +367,7 @@ Deno.serve(async (req) => {
         recipientDomain,
         invitedAt: new Date().toISOString(),
         delivery: ohneMail ? "nicht_gesendet_testadresse" : "smtp_accepted",
+        ersetzt,
       });
     }
 

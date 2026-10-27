@@ -376,7 +376,9 @@ export function DispoFaden({ faden, data, me, tt, toast, drole, schreibRechte, n
             avant d'apprendre qu'on ne pouvait pas y répondre. */}
         {!darf && (
           <div className="hint">
-            {faden.archiviert
+            {faden.archiviert && faden.abteilungId
+              ? tt("Archivierte Unterhaltung — zum Antworten erst „Wieder öffnen“.")
+              : faden.archiviert
               ? tt("Diese Baustelle ist abgeschlossen — der Chat ist archiviert (nur lesen).")
               : tt("Nur Lesen — für das Schreiben im Baustellen-Chat fehlt dir das Recht.")}
           </div>
@@ -404,7 +406,8 @@ export function DispoFaden({ faden, data, me, tt, toast, drole, schreibRechte, n
               })}
             </Fragment>
           )) : (
-            <div className="hint">{tt("Noch keine Nachrichten in diesem Baustellen-Team — schreib die erste! 👋")}</div>
+            <div className="hint">{faden.abteilungId ? tt("Noch keine Nachricht")
+              : tt("Noch keine Nachrichten in diesem Baustellen-Team — schreib die erste! 👋")}</div>
           )}
         </div>
 
@@ -414,7 +417,7 @@ export function DispoFaden({ faden, data, me, tt, toast, drole, schreibRechte, n
           <div className="chat-input big">
             {hinweis && <div className="chat-note" role="alert">{wort(hinweis)}</div>}
             <textarea className="inp chat-ta" rows={3}
-              placeholder={tt("Nachricht an das Baustellen-Team …")}
+              placeholder={faden.abteilungId ? tt("Antwort an den Mitarbeiter …") : tt("Nachricht an das Baustellen-Team …")}
               value={txt} onChange={(e) => setTxt(e.target.value)}
               onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); senden(); } }} />
             <div className="chat-send-row">
@@ -424,8 +427,12 @@ export function DispoFaden({ faden, data, me, tt, toast, drole, schreibRechte, n
             </div>
           </div>
         )}
+        {/* R33 : sous le courrier d'UN Mitarbeiter (Posteingang), pas de
+            phrase de chantier — elle dirait faux sur qui lit. */}
         <div className="hint">
-          {tt("Sichtbar für alle, die auf dieser Baustelle geplant sind — dein Name steht an der Nachricht.")}
+          {faden.abteilungId
+            ? tt("Nur dieser Mitarbeiter, deine Abteilung und die Geschäftsführung lesen mit — dein Name steht an der Nachricht.")
+            : tt("Sichtbar für alle, die auf dieser Baustelle geplant sind — dein Name steht an der Nachricht.")}
         </div>
       </div>
     </section>

@@ -51,7 +51,7 @@ import { useQuery } from "@tanstack/react-query";
 import { sGet, aufSchreiben } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { DISPO_ALLOW, DROLE_IC, DROLE_LABEL } from "../../lib/roles.js";
-import { istDispoZiel, wendeStatusAn, SIEHT_ALLE_DISPO } from "./logic.js";
+import { istDispoZiel, wendeStatusAn, wirdGeliefert, SIEHT_ALLE_DISPO } from "./logic.js";
 import { KV_NOTIF_V2_KEY, KV_STATUS_KEY, notificationsRepository } from "./repository.js";
 import { kvAus } from "../../data/backendFlag.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
@@ -95,8 +95,11 @@ export function imPostfach(n, boxId) {
   if (box.startsWith("konto:")) return an === box;
   if (box.startsWith("dispo:")) {
     const drole = box.slice(6);
+    // R33 : der Tronc commun (`an: "dispo"`) erreicht ein Profil nur, wenn es
+    // das Ziel öffnen darf (A5, `wirdGeliefert`) — die Box zeigt dasselbe.
+    if (an === "dispo") return wirdGeliefert(n, { art: "dispo", drole });
     if (drole === SIEHT_ALLE_DISPO) return istDispoZiel(an);
-    return an === "dispo" || an === "dispo:" + drole;
+    return an === "dispo:" + drole;
   }
   return false;
 }

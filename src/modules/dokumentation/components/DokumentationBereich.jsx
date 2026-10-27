@@ -207,6 +207,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
         variante: dokFuer !== r.dok ? "ohneBetraege" : "",
         akteur, drole, schreibRechte: schreibRechte || null,
         clientRequestId: (vorschau && vorschau.sendeRuf) || null,
+        betraege: dokFuer === r.dok && !!(r.varianten && r.varianten.ohneBetraege),   // R33
       });
       // L'envoi est parti : le suivant, s'il est voulu, est un NOUVEL envoi —
       // il reçoit sa propre clef (deux envois délibérés restent deux envois).
@@ -225,7 +226,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
   const [archiv, setArchiv] = useState([]);
   const ladeArchiv = () => {
     if (!abteilungId) return;
-    dokumentationRepository.archivListe({ abteilungIds: [abteilungId] }).then((l) => setArchiv(l || [])).catch(() => setArchiv([]));
+    dokumentationRepository.archivListe({ abteilungIds: [abteilungId], drole }).then((l) => setArchiv(l || [])).catch(() => setArchiv([]));
   };
   useEffect(() => { ladeArchiv(); }, [abteilungId]); // eslint-disable-line react-hooks/exhaustive-deps
   //  23.10.2026 — la piece d archive se REGARDE. Elle tombait dans le dossier
