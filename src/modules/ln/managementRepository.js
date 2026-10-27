@@ -1278,7 +1278,7 @@ export const lnManagementRepository = seriellesRepository(LN_KEY, _lnManagementR
   // (`vorher`, `details.ersetzt`) ; le refuser est une question posee a Wilfrid.
   wache: torWache("ln", {
     je: { lnHochladen: "dateien", boxManuellZuordnen: "dateien", dateiLoeschen: "dateien", tankbelegAufheben: "dateien", tankbelegDateiLoeschen: "dateien", tankbelegMehrfachZuordnen: "dateien", tankbelegZuordnen: "tankbeleg_zuordnung" },
-    ohneWache: ["list", "tankbelegZuordnungList"],
+    ohneWache: ["list", "tankbelegZuordnungList", "verlaufListe"],   // W4 · 27.10.2026 : verlaufListe est une LECTURE (le Verlauf LN, smoke Staging tl/qm)
   }),
 });
 
