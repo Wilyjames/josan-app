@@ -330,6 +330,19 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
 
       {n.beschreibung ? <p className="nk-d-grund">{n.beschreibung}</p> : null}
 
+      {/* R3.3 (Inhaber, Etappe 2 point 5) : les Meldungen qui completent ce
+          dossier — qui, quand, quoi. */}
+      {Array.isArray(n.ergaenzungen) && n.ergaenzungen.length
+        ? <ul className="nk-m-liste" data-anker="nk.ergaenzungen">
+          {n.ergaenzungen.map((e, i) => (
+            <li key={i} className="nk-m" data-anker="nk.ergaenzung">
+              <span><b>{e.von || ""}</b>{" · "}{tag(e.am)}</span>
+              <span className="nk-m-t">{e.beschreibung || tt("zu ergänzen")}</span>
+            </li>
+          ))}
+        </ul>
+        : null}
+
       <dl className="nk-gitter">
         <div className="nk-paar">
           <dt>{tt("Schwere")}</dt>
