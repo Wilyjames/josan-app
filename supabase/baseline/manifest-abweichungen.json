@@ -1441,6 +1441,11 @@
     ],
     "20261027110600": [
       "koerper:kv_tabellen_lesen(p_keys text[])"
+    ],
+    "20261029130100": [
+      "funktion:mitarbeiter_planbar_bei_wiedereintritt()",
+      "koerper:mitarbeiter_planbar_bei_wiedereintritt()",
+      "trigger:mitarbeiter.trg_61_planbar_wiedereintritt"
     ]
   }
 }
