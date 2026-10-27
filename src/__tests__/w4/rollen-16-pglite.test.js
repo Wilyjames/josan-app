@@ -127,7 +127,9 @@ const DOMAENEN = [
 // colonnes dans l'ordre de ROLLEN.
 const ERWARTET = {
   "Planung (Wochenplan)": "LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSMᵗ Ls·",
-  "Stammdaten (Personal-Fiche)": "LSM LSM L–M LSM L–– L–– L–– L–– L–– LSM L–– L–– L–– L–– L–– Ls·",
+  // 27.10.2026 (R3.2, RLS-Schreiben) : kraftstoff et lohn écrivent LEURS champs de la fiche
+  // (groupes `kraftstoff` et `lohn` de 20261028020400, `oeffnet`), le reste reste projeté.
+  "Stammdaten (Personal-Fiche)": "LSM LSM L–M LSM L–– L–– L–– LS– L–– LSM LS– L–– L–– L–– L–– Ls·",
   "Personalakte": "LS– LS– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– ––– ––·",
   "Verwaltung (Dossiers, Urlaub, Schulung, PSA)": "LSM LSM LS– LS– L–– L–– L–– L–– L–– LSM LS– L–– L–– L–– L–Mᵗ e–·",
   "Gesundheit (AU/medizinisch)": "L–M L–M L–– L–– ––– ––– ––– ––– ––– L–M ––– ––– ––– ––– ––– ––·",
