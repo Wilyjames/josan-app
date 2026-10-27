@@ -139,6 +139,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `sonder.woche_abrechnen` Woche als abgerechnet markieren | sonder | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `sonder.wochenabschluss_sehen` Wochen-Abschluss sehen | sonder | ✓ | ✓ | · | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
 | `sonder.doku_alle_abteilungen` Dokumentation aller Abteilungen | sonder | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `sonder.doku_schwellen` Dokumentation: Schwellen regeln | sonder | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `rechte.write` Rechte ändern | sonder | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `sonder.betriebsregeln` Betriebsregeln einstellen | sonder | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `sonder.vollzugriff` Voller Zugriff (Administrator-Ebene) | sonder | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
@@ -408,7 +409,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `notation.daten_lesen` Notation vollständig lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `verlauf.alle_lesen` Verlauf aller lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 
-Summe je Rolle: Admin 303 · GF 277 · TL 170 · EL 145 · UK 60 · FG 61 · Stat 80 · PM 60 · Lohn 95 · KS 74 · FP 74 · Verw 110 · Mat 59 · LN 76 · QM 150 · MA 0 (von 303).
+Summe je Rolle: Admin 304 · GF 278 · TL 170 · EL 145 · UK 60 · FG 61 · Stat 80 · PM 60 · Lohn 95 · KS 74 · FP 74 · Verw 110 · Mat 59 · LN 76 · QM 150 · MA 0 (von 304).
 <!-- <<< W4-ROLLEN-TABELLE -->
 
 ## 9. Smoke Staging 16 Rollen (27.10.2026): Menü sichtbar, Ansicht „Keine Berechtigung“

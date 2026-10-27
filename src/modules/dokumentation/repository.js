@@ -59,7 +59,7 @@ import { unternehmensbuch } from "./buecher/unternehmen.js";
 import { mitarbeiterChronik, CHRONIK_REIHENFOLGE } from "./buecher/mitarbeiter.js";
 import { ABTEILUNGEN } from "./logic.js";
 import { montagVonWeekTag } from "../../lib/dates.js";
-import { DROLE_LABEL as ROLLEN_LABEL, LOHN_JE_PERSON, siehtLohnJePerson } from "../../lib/roles.js";
+import { DROLE_LABEL as ROLLEN_LABEL, LOHN_JE_PERSON, siehtLohnJePerson } from "../../lib/roles.js"; import { hatRecht } from "../../lib/rechte.js";
 
 export const DOKU_DOMAENE = "dokumentation";
 
@@ -940,7 +940,8 @@ const _dokumentationRepositoryRoh = {
   /** Régler les seuils — Geschäftsführung et Administrator seulement, avec la
    *  trace. Un refus dit son motif. */
   async regelnSpeichern({ schwellen: werte = {}, drole = null, akteur = null } = {}) {
-    if (!["master", "chefin"].includes(clean(drole))) throw new Error("Nur Geschäftsführung und Administrator dürfen die Schwellen regeln");
+    // r33 : le droit nommé `sonder.doku_schwellen` (role_permissions), plus une liste écrite ici.
+    if (!hatRecht("sonder.doku_schwellen", clean(drole))) throw new Error("Die Schwellen regelt nur, wer das Recht „Dokumentation: Schwellen regeln“ trägt (Standard: Geschäftsführung und Administrator)");
     const fehler = schwellenFehler(werte);
     if (fehler) throw new Error(fehler);
     // 16.10.2026 · BUGS-947 S118-4 — LIRE, FONDRE, ÉCRIRE, SANS FILE. Deux
