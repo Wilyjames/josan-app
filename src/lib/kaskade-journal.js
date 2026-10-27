@@ -343,7 +343,8 @@ const HIER_LAUFEND_MAX_MS = 15 * 60 * 1000;   // un geste tombé sans se fermer 
 export function kaskadeLaeuftHier(id, an = true, jetzt = Date.now()) {
   const kid = clean(id);
   if (!kid) return;
-  if (an) hierLaufend.set(kid, jetzt); else hierLaufend.delete(kid);
+  // Un geste neuf ouvre une intention neuve : le sommeil de la reprise d'avant ne la couvre pas.
+  if (an) { hierLaufend.set(kid, jetzt); zuletztHier.delete(kid); } else hierLaufend.delete(kid);
 }
 const journalStand = (e) => [+e.wiederaufnahmen || 0, e.letzteWiederaufnahmeAm || "", e.versuche || 0,
   JSON.stringify([e.zweige || null, Object.keys(e.erledigt || {}).sort()])].join("|");

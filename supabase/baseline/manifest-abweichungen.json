@@ -1483,6 +1483,9 @@
       "koerper:dispo_verzeichnis_folgen()",
       "trigger:profiles.trg_96_dispo_verzeichnis"
     ],
+    "20261029165100": [
+      "koerper:baustelle_tabellen_loeschen(p_baustelle text, p_lauf_id uuid, p_trocken boolean)"
+    ],
     "20261029160100": [
       "funktion:chatindex_folgen()",
       "koerper:chatindex_folgen()",

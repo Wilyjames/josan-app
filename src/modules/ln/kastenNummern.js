@@ -28,7 +28,7 @@ const txt = (v) => String(v == null ? "" : v).trim();
 const NUR_ENTWURF = new Set(["Entwurf", "zu ergänzen"]);
 
 /** Hat das LN einen Stand, den eine Verschiebung verfälschen würde? */
-function hatStand(dok) {
+export function hatStand(dok) {
   if (!NUR_ENTWURF.has(txt(dok.zustand) || "Entwurf")) return true;
   return (Array.isArray(dok.entscheidungen) ? dok.entscheidungen : [])
     .some((e) => e && e.art === "zuordnung");

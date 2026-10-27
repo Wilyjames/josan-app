@@ -94,3 +94,13 @@ fix/r34-ohne-geste.
 - E4 Lücken 2, 6, 7, 8, 10 schließen (KV-Schlüssel + Tabellen), Archiv statt hart löschen bei LN.
 - E5 Bank: Baustelle mit Eintrag in jeder Domäne → löschen → 0 Bezüge, auch nach Neuladen und
   Lesen aller Wochen; Lohnmonat geschlossen → Teil bleibt, Dialog nennt ihn.
+
+## Bau (freigegeben 27.10) — Stand
+
+### P1 · Nachbar bleibt unberührt
+- ④ exakt: `20261029165100_r34_kaskade_kastenschluessel_exakt.sql`. `woche|bi` zählt nur noch als ganzes Segment (weder vorn noch hinten eine Ziffer), Unterschlüssel und eingebettete Schlüssel bleiben erfasst; sonst wortgleich k6b. Bank: `src/__tests__/r34-kaskade-kastenschluessel-exakt-pglite.test.js`. Ohne die Migration ist sie rot (gegengeprüft), mit ihr bleiben die Nachbarn `|10`, `|12|3`, `|2`, `|0` byte-identisch, ebenso der plan_bloecke-Block des Nachbarn.
+- Reihenfolge: die Branche `tabellen` (`baustelle_tabellen_loeschen`) läuft jetzt VOR dem Lot (`baustelleCascade.js`, Kasten R3.4).
+- Alle Wochen: `baustellenLoeschplanAlle` liest bei einer Löschung per Name die Wochen außerhalb des Fensters (`wochenLesen`, ohne Merge-Basis). Die Kaskade schreibt diese Wochen nach einem erfolgreichen Lot selbst (`planungRepository.writeWeek`, also Tabellen + KV). Eine unlesbare Woche ergibt `plan.stopp`, das gemeldet wird, bevor gefragt oder geschrieben wird. Die Monatssperre und die MA-Glocke lesen `plan.quellWochen`. App.jsx bleibt zeilenneutral.
+- `state:dokumente`: Die Fiche des gelöschten Kastens wird bei einem Stand `archiviert` (Schlüssel `entfallen:<woche|bi>`, `baustelleEntfallen.key`); ein Entwurf geht mit. Die Fiche eines nachrückenden Kastens folgt ihm. Die R3.3-Sperre (Fiche mit Stand hinter dem Kasten → Abbruch) bleibt; seit P1 könnte sie aufgehoben werden, das entscheidet der Inhaber.
+- Bank: `src/lib/__tests__/r34-kaskade-alle-wochen-nachbar-identisch.test.js` ①–⑥. Darin der Nachbar-Block und die LN (unter neuer Nummer) byte-identisch, in und außerhalb des Fensters; RPC vor Lot; Stopp ohne Schreibung.
+- Nebenbei behoben (Regression aus 0a86b8d7, Kaskaden-Sperre): Eine Geste, die mitten in der Kaskade wirft, gibt ihre Sperre jetzt frei (`finally`), und eine neue Geste setzt den Seitenschlaf zurück. Gefunden hat das `agenten-phase2-kaskade-s33-rand2` (4 rote Tests, auf der Basis grün).
