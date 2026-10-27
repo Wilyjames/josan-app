@@ -32,7 +32,7 @@ const tagLabel = (iso) => {
   return isNaN(d) ? "—" : dateLabel(d);
 };
 
-const ART_IC = { Urlaub: "🏖", Krank: "🤒", "Nicht verfügbar": "⛔" };
+const ART_IC = { Urlaub: "🏖", Krank: "🤒", Abwesend: "📅", "Nicht verfügbar": "⛔" };
 
 function StatusPille({ status }) {
   return <span className={"abw-pille " + status}>{tt(status)}</span>;
@@ -499,6 +499,9 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
       <AuFehlt antraege={antraege || []} setAntraege={setAntraege} toast={toast} akteur={akteur} />
       <Familie icon="🏖" titel={tt("URLAUB (GENEHMIGT)")} zeilen={liste.urlaub} mitQuelle nurAktuelle={nurAktuelle} />
       <Familie icon="🤒" titel={tt("KRANK (BESTÄTIGT)")} zeilen={liste.krank} mitQuelle nurAktuelle={nurAktuelle} />
+      {/* 27.10.2026 (W4) : l'absence d'un autre sans motif, pour qui ne lit pas la santé */}
+      {liste.abwesend.length > 0 && (
+        <Familie icon="📅" titel={tt("ABWESEND (OHNE GRUND)")} zeilen={liste.abwesend} mitQuelle nurAktuelle={nurAktuelle} />)}
       <Familie icon="⛔" titel={tt("NICHT VERFÜGBAR (SELBST GEMELDET)")} zeilen={liste.nichtVerfuegbar} nurAktuelle={nurAktuelle} />
     </div>
   );
