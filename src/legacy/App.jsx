@@ -404,9 +404,9 @@ import { abwesenheitTor } from "../modules/abwesenheit/repository.js"; import { 
 import AbwesenheitWaechter from "../modules/abwesenheit/components/AbwesenheitWaechter.jsx";
 import { useAbweichungenWelt } from "../modules/audit/hooks.js";
 import MaNkErklaerungen from "../modules/audit/components/MaNkErklaerungen.jsx"; import NachfassMarke, { useNachfassRegarde } from "../modules/audit/components/NachfassMarke.jsx"; // TRAIN 5 (23.10) : la relance du QM, vue par celui qui decide un Antrag — posee sur la ligne de sa voisine, aucune ligne ne bouge
-import { stornoNotifikationen, materialGeplantNotif, stornoMeldungFaellig, stornoAufgehoben, hinfaelligeStornoNotifs, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs, DISPO_BOXEN_BEI_STORNO, rechtEntzogenNotif, mitteilungNotif } from "../modules/notifications/ereignisse.js"; import { zuweisungStill } from "../modules/einsatzsteuerung/planStille.js"; // 24.10 hotfix : la planification est SILENCIEUSE — l'avis d'affectation part du bouton, pas du geste qui ecrit (import pose sur une ligne existante, App.jsx est cite par numero de ligne)
+import { stornoNotifikationen, materialGeplantNotif, stornoMeldungFaellig, stornoAufgehoben, hinfaelligeStornoNotifs, schichtZuweisungNotif, schichtAenderungNotif, uhrzeitAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs, DISPO_BOXEN_BEI_STORNO, rechtEntzogenNotif, mitteilungNotif } from "../modules/notifications/ereignisse.js"; import { zuweisungStill } from "../modules/einsatzsteuerung/planStille.js"; // 24.10 hotfix : la planification est SILENCIEUSE — l'avis d'affectation part du bouton, pas du geste qui ecrit (import pose sur une ligne existante, App.jsx est cite par numero de ligne)
 import { sicheresZiel } from "../modules/notifications/logic.js";
-import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, BestaetigungsStand, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, wKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten, selbstAntwortErlaubt, wochenBilanz, zaehlungVon, unbestaetigteVon } from "../modules/bestaetigung/index.js";
+import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, BestaetigungsStand, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, wKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten, selbstAntwortErlaubt, wochenBilanz, zaehlungVon, unbestaetigteVon, uhrzeitMarke } from "../modules/bestaetigung/index.js";
 // 03.09.2026 (14 h) — le §3.4 relu du SNAPSHOT, pour la garde de `tauschAnwenden`.
 // `index.js` n'en réexporte pas encore la variante « ausSnap » (renvoi « offen ») :
 // on lit la logique à sa source, sans en écrire une seconde.
@@ -9096,7 +9096,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       // `maByName` ne sert plus que de repli pour une semaine ancienne, où
       // aucune cellule ne portait d'identifiant.
       betroffen.forEach(e=>{const id=clean(e.maId)||maByName(data.stammdaten,e.name)?.id;
-        if(id&&!seen.has(id)){seen.add(id);melde(schichtAenderungNotif(id,baustelle,{wi,weekTag:week.tag,block:bi,tag:d},aenderung));}});
+        if(id&&!seen.has(id)){seen.add(id);melde(aenderung&&aenderung.feld==="uhrzeit"?uhrzeitAenderungNotif(id,baustelle,{wi,weekTag:week.tag,block:bi,tag:d},aenderung,{tagText:(()=>{const dd9=dayDate(week.monday,d);return tt(DAYS[d])+(dd9?" "+dateLabel(dd9):"");})()}):schichtAenderungNotif(id,baustelle,{wi,weekTag:week.tag,block:bi,tag:d},aenderung));/* R34 · B5 : l'heure seule se DIT (ordre du 22.10), elle ne se re-signe pas */}});
     }
     if(!verlauf)return;
     // §12.3 — LE VERLAUF DIT CE QUE ÇA A ENTRAÎNÉ. C'est l'exemple même du
@@ -10765,7 +10765,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               // dès qu'il est rempli, « gemeldet als » seulement quand il est
               // vide (c'est alors lui qui part, `effektiveZelle`).
               const bstAufAb=!!clean(pd.abgerechnet);
-              const bstTitel=bstFarbe==="gruen"?tt("bestätigt"):bstFarbe==="orange"?tt("unsicher / neu zu bestätigen"):bstFarbe==="rot"?tt("nicht bestätigt"):"";
+              const uzM=uhrzeitMarke(best.statusVon({id:`${week.tag}_${bi}_${d}_${pi}`}),{id:`${week.tag}_${bi}_${d}_${pi}`});/* R34 · B5 : bestätigt, Uhrzeit seither geändert */const bstTitel=(uzM?tt(uzM.text)+" · ":"")+(bstFarbe==="gruen"?tt("bestätigt"):bstFarbe==="orange"?tt("unsicher / neu zu bestätigen"):bstFarbe==="rot"?tt("nicht bestätigt"):"");
               return(<tr key={pi}>
                 <td>{/* 13.10.2026 · K16 (renfort conversion) — LA PRISE DU CHOIX DE FONCTION.
                       Mesuré : les gestes du Drehbuch qui posent une Schicht étaient écartés
@@ -10829,7 +10829,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   onWahl={({wert})=>setP(bi,pi,d,"gemeldet",wert)}
                   onLeeren={()=>setP(bi,pi,d,"gemeldet","")}
                   zeileChips={(en)=>(<>{auslChip(en.name)}{ruheChip(en.name,week.tag,d)}{noteChip(en.name,{gemeldet:en.name,maId:en.maId})}</>)}
-                  chips={<>{dbl&&<span className="wchip amber" title={tt("Am selben Tag mehrfach eingeplant")+": "+dblWo}>{tt("Doppel:")} {dayCount[namensSchluessel(pd.gemeldet)+"|"+d]}{tt("×")}</span>}</>}/>{!nurLesen&&<button type="button" className="k2-mini danger k2-zeile-weg" data-anker="kasten.person-loeschen" data-kasten={bi} data-zeile={pi}
+                  chips={<>{uzM&&<span className="wchip amber" data-anker="kasten.uhrzeit-geaendert" title={tt(uzM.text)+" — "+tt("bestätigt")}>🕒 <s>{uzM.alt}</s></span>}{dbl&&<span className="wchip amber" title={tt("Am selben Tag mehrfach eingeplant")+": "+dblWo}>{tt("Doppel:")} {dayCount[namensSchluessel(pd.gemeldet)+"|"+d]}{tt("×")}</span>}</>}/>{!nurLesen&&<button type="button" className="k2-mini danger k2-zeile-weg" data-anker="kasten.person-loeschen" data-kasten={bi} data-zeile={pi}
                   title={tt("Diese Personenzeile löschen")} onClick={()=>delPersonenZeile(bi,pi)}>🗑</button>}</td>
                 <td><NamensWahl anker="k2-abgerechnet" kennung={{"data-tag":dd,"data-kasten":bi,"data-zeile":pi,"data-ma":effektiveZelle(pd).maId||"","data-baustelle":clean(b.titles&&b.titles[d])||""}} wert={pd.abgerechnet||""} eintraege={maEintraegeFuer(pd.funktion)} tt={tt}
                   className={"k2-in cell"+(bstFarbe&&bstAufAb?" bst-nm-"+bstFarbe:"")}

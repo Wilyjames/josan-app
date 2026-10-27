@@ -24,7 +24,7 @@
 // ============================================================
 import { dayDate } from "../../lib/dates.js";
 import { parseHM, splitUhrzeit, gleicherName, namensSchluessel } from "../../lib/format.js";
-import { weekEinsaetze, schnappschuss, fingerprint, gleicherFingerprint } from "../../lib/woche.js"; import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
+import { weekEinsaetze, schnappschuss, fingerprint, gleicherFingerprint, normZeit } from "../../lib/woche.js"; import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
 import { bestaetigungErneutNoetig, bestaetigungDeckt } from "./versionierung.js";
 
 // ============================================================
@@ -217,6 +217,13 @@ export function statusFuer(e, monday, legacyVal, eintrag, hatConf2Woche = false)
       if (!gleicherFingerprint(fingerprint(neu), E.v))
         return { ...E, st: "geaendert", aenderungen: vergleicheSchnappschuss(E.snap, neu) };
     }
+    // R34 · B5 (réponse du propriétaire, 27.10) — l'ordre du 22.10 tient : une
+    // heure changée ne périme pas la confirmation. Mais elle se VOIT : le
+    // statut reste « bestätigt » et porte l'heure confirmée, que l'écran du
+    // Mitarbeiter et le Wochenboard marquent « Uhrzeit geändert ».
+    const uAlt = E.snap && E.snap.u;
+    if (uAlt && normZeit(uAlt) !== normZeit(e && e.uhrzeit))
+      return { ...E, st: "bestaetigt", uhrzeitAlt: uAlt, uhrzeitNeu: (e && e.uhrzeit) || "" };
     return { ...E, st: "bestaetigt" };
   }
   return E; // pendeln / abgelehnt (avec grund éventuel)
@@ -471,4 +478,15 @@ export function optimistischeAntwort(daten, week, e, status, grund = null, jetzt
   if (status === "abgelehnt" && grund) eintrag.grund = grund;
   schichten[sKey(e)] = eintrag;
   return { ...daten, conf2: { ...conf2, [k]: { ...alt, ts, schichten } } };
+}
+
+/** R34 · B5 — la marque « Uhrzeit geändert » d'une Schicht confirmée dont
+ *  seule l'heure a bougé depuis : `{ alt, neu, text, schluessel }` ou `null`.
+ *  `schluessel` nomme CE changement (Schicht + nouvelle heure) : la mémoire
+ *  « déjà vu » du Mitarbeiter s'y accroche, un changement suivant se remontre. */
+export function uhrzeitMarke(status, e) {
+  if (!status || status.st !== "bestaetigt" || !status.uhrzeitAlt) return null;
+  const alt = String(status.uhrzeitAlt), neu = String(status.uhrzeitNeu || "");
+  return { alt, neu, text: `Uhrzeit geändert: ${alt} → ${neu || "—"}`,
+    schluessel: `uz-gesehen:${(e && e.id) || ""}:${normZeit(neu)}` };
 }
