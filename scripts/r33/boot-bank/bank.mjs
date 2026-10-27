@@ -164,7 +164,9 @@ async function messen(drole) {
     konsole: konsole.slice(0, 5),
     reqs: bisMenue.sort((a, b) => a.s - b.s).map((x) => `${x.s}-${x.e} ${x.m === "GET" ? "" : x.m + " "}${x.k} ${x.b > 50000 ? Math.round(x.b / 1024) + "KB" : ""}`.trim()),
   };
-  if (flag("rundgang")) aus.rundgang = await rundgang(page, () => schreib.length, (a) => { aktion = a; }, schreib);
+  // Zwei Durchgänge: der erste darf Einmal-Nachzüge (erste Ableitung) tragen, der zweite muss 0 sein.
+  if (flag("rundgang")) aus.rundgang = [await rundgang(page, () => schreib.length, (a) => { aktion = a; }, schreib),
+    await rundgang(page, () => schreib.length, (a) => { aktion = a; }, schreib)];
   await browser.close();
   return aus;
 }
