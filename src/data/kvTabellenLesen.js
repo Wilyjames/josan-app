@@ -37,11 +37,12 @@ export function tabellenSchluessel(keys, modusVon) {
 const gemeldet = new Set();
 let porteFehlt = false;
 
-/** Lit `keys` par la porte, en UNE requête. Rend { [key]: { value, version, da } }
- *  (clé absente : da faux ; clé REFUSÉE par la lecture du KV : absente du
- *  résultat — l'appelant la relit par son chemin ordinaire, où vit la
- *  projection du Mitarbeiter, lib/kvEigen.js du lot RLS-Lesen), ou null si la
- *  porte n'a pas répondu — l'appelant lit alors app_state. */
+/** Lit `keys` par la porte, en UNE requête. Rend { [key]: { value, version, da, eigen } }
+ *  (clé absente, ou refusée sans part : da faux ; refusée avec une part : la
+ *  part, eigen vrai — la projection du Mitarbeiter, lib/kvEigen.js du lot
+ *  RLS-Lesen ; une clé dont la part a échoué manque : l'appelant la relit par
+ *  son chemin ordinaire), ou null si la porte n'a pas répondu — l'appelant
+ *  lit alors app_state. */
 export async function ueberTabellenLesen(supabase, keys, sig) {
   if (porteFehlt || !keys.length || !supabase || typeof supabase.rpc !== "function") return null;
   let antwort;
@@ -65,8 +66,10 @@ export async function ueberTabellenLesen(supabase, keys, sig) {
   for (const z of Array.isArray(data) ? data : []) {
     if (!z || typeof z.key !== "string") continue;
     // da faux = clé absente (lisible) ; une clé refusée n'est PAS dans la réponse (l'appelant prend son chemin ordinaire)
-    aus[z.key] = z.da === false ? { value: null, version: null, da: false }
-      : { value: z.value, version: z.version == null ? null : z.version, da: true };
+    // 27.10.2026 R3.2 : quelle 'eigen' = la PART d'une clé refusée (app_state_eigen_lesen,
+    // 20261027070000) ; `eigen` dit à supabase.js d'écrire ensuite sur la part (kvEigen).
+    aus[z.key] = z.da === false ? { value: null, version: null, da: false, eigen: false }
+      : { value: z.value, version: z.version == null ? null : z.version, da: true, eigen: z.quelle === "eigen" };
     if (z.abweichung && z.abweichung !== "keine") {
       const m = z.key + "@" + z.version + ":" + z.abweichung;
       if (!gemeldet.has(m)) {

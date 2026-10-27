@@ -13,7 +13,7 @@ Der KV (`app_state`) bleibt der Schreibweg und der Rückweg, bis der Inhaber das
 | Lesepfad (Client) | `src/data/kvTabellenLesen.js`, `src/supabase.js` (`get`, `getViele`) | Schlüssel einer offenen Domäne in `dual`/`tables` gehen über die Tür, alle anderen über `app_state` wie bisher |
 | Messung | `scripts/w4/lese-messung.mjs` | vor dem Einspielen: lässt sich der KV-Wert aus seinen Entitäten zusammensetzen? (nur lesend, nur Zahlen) |
 | Schalter | `scripts/w4/lese-schalter.mjs` | `status` (lesend) · `form` · `quittieren` · `schalten --modus dual\|tables\|kv` (nur Deploy-Agent, `--ref` + `--ja`) |
-| Bänke | `src/__tests__/w4/` | PGlite: jede Domäne × 5 Rollen, Lesen aus Tabelle == KV; Gardes; Skript-SQL. Unit: Client-Weg |
+| Bänke | `src/__tests__/w4/` | PGlite: jede Domäne × 16 Rollen (44 × 16, 1312 Fälle), Lesen aus Tabelle == KV, verweigert == verweigert; Gardes; Skript-SQL. Unit: Client-Weg |
 
 **Schalter:** `app_config.read_from["kvs:<domäne>"]` = `kv` (Standard) | `dual` | `tables`.
 Das Präfix `kvs:` ist Absicht: `read_from.chat`, `read_from.ln`, `read_from.kraftstoff` bezeichnen schon die
@@ -28,11 +28,19 @@ was der KV liefert, liefert die Tür vollständig. Damit ist die Umstellung **ke
 Leere**, unabhängig von der eigenen RLS der Spiegeltabelle. Schränkt der Agent „RLS-Lesen“ die
 Lesematrix ein (`app_state_lesbar`/`app_state_lesematrix`), folgt die Tür automatisch.
 **Verweigert ≠ abwesend:** ein abwesender (lesbarer) Schlüssel kommt als `da = false` zurück (keine zweite
-Anfrage); ein **verweigerter** Schlüssel fehlt in der Antwort, und der Client nimmt seinen gewöhnlichen Weg —
-dort hängt `lib/kvEigen.js` von „RLS-Lesen“ (`app_state_eigen_lesen`: Projektion + Version für den MA).
-Die Tür überdeckt diese Projektion also nie.
-Bank: `w4-lese-tabellen-pglite` (Rollen mitarbeiter, verwaltung, lohn, einsatzleiter, administrator;
-`state:personalakte` und `state:lohnkosten` für den Mitarbeiter: 0 Zeilen auf beiden Wegen).
+Anfrage). Ein **verweigerter** Schlüssel kommt seit Release 3.2 (`20261027070000`) als die Part des Kontos zurück
+(`quelle = 'eigen'`, genau `app_state_eigen_lesen` von „RLS-Lesen“), ohne Part als `quelle = 'verweigert'`,
+`da = false` — eine Anfrage. Der Client merkt sich „eigen“ (`eigenGelesen`), damit die nächste Schreibung über
+`app_state_eigen_schreiben` geht. Nur wenn die Part-Abfrage fehlschlägt, fehlt die Zeile und der Client nimmt
+seinen gewöhnlichen Weg (`lib/kvEigen.js`).
+Bank: `w4-lese-tabellen-pglite` — alle 16 Server-Rollen als echte Konten in `profiles`
+(15 Dispo-Profile über `drole` → `rolle_aus_drole` → `aktuelle_rollen`: master, chefin, teamleiter,
+einsatzleiter, unterkunft, fahrgemeinschaft, statistiker, projektmanager, lohn, kraftstoff, fuhrpark,
+verwaltung, material, lnb, qm; dazu der Mitarbeiter). 44 Domänen × 16 Rollen über 82 Werte = 1312 Fälle:
+Tabelle == KV (Wert, Version); verweigert → Part == `app_state_eigen_lesen` (Wert, Version) oder
+`verweigert` auf beiden Wegen; keine Rolle weicht ab. `state:personalakte` und `state:lohnkosten` für den
+Mitarbeiter: keine Werte auf beiden Wegen. Lesen über die Tür → Schreiben über die Part:
+`w4-lese-zeitbefunde-smoke-pglite`.
 
 Eigene RLS der Spiegeltabellen (Staging, Katalog gelesen) — betrifft den **direkten** REST-Zugriff, nicht die Tür:
 
@@ -101,20 +109,23 @@ eigene Prod-Messung war in dieser Sitzung nicht freigegeben). Struktur: Staging-
 | elkontrolle | state:elkontrolle | einsatz_kontrollen | aus | 1/1/1 | ja | bereit für dual |
 | warueck | state:warueck | bestaetigung_kv_rueckmeldungen | aus | 1/1/1 | ja | bereit für dual |
 | verf | state:verf | ma_verfuegbarkeit | aus | 0/1/1 (`r` 26 B) | ja | bereit für dual |
-| zeitbefunde | state:zeitbefunde | zeitbefunde | **an** | leer | ja | blockiert (€-Projektion RLS-Lesen) |
+| zeitbefunde | state:zeitbefunde | zeitbefunde | **an** | leer | ja (verweigert: Part ohne € über die Tür, Schreiben über `app_state_eigen_schreiben`) | bereit für dual (Freigabe RLS-Lesen 27.10.; Bank `w4-lese-zeitbefunde-smoke-pglite`) |
 | ist | state:ist | ist_zeiten | aus | 1/1/1 | ja | bereit für dual |
 | fuelwk | state:fuelwk | kraftstoff_wochen | aus | 1/1/1 | ja | bereit für dual |
 | unterkunft_entscheidungen | state:unterkunft_entscheidungen | unterkunft_entscheidungen + unterkunft_kandidaten | aus | 0/1/1 | ja | bereit für dual |
+| fuelreq | state:fuelreq | kraftstoff_kv_eintraege | aus | Gateway-Timeout | ja (MA: Part über die Tür, R3.2) | bereit für dual (Freigabe 27.10.; Messung per `kv_lese_paritaet`) |
+| fuhrpark | state:fuhrpark | fuhrpark_kv_eintraege + fahrzeuge | aus | nicht gemessen | ja (MA: Part über die Tür, R3.2) | bereit für dual (Freigabe 27.10.; `fahrzeuge_select: true` bleibt, RLS-Lesen) |
+| notation | state:notation | notation_kv_eintraege | aus | nicht gemessen | ja (MA: Part über die Tür, R3.2) | bereit für dual (Freigabe 27.10.; Messung per `kv_lese_paritaet`) |
 
 ### Gruppe C – Lohn, Personal, Bestätigung, Planung (zuletzt)
 
 | Domäne | KV-Schlüssel | Tabelle(n) | Spiegel Stg | Struktur Stg | Lesepfad | Status |
 |---|---|---|---|---|---|---|
 | erinner | state:erinner | bestaetigung_erinnerungen | aus | 1/1/1 | ja | bereit für dual |
-| lohnkonfig | state:lohnkonfig | lohn_konfig | aus | 1/1/1 | ja | blockiert (€-Projektion RLS-Lesen) |
-| lohnabschluss | state:lohnabschluss | lohn_abrechnungsstand | aus | 1/1/1 | ja | blockiert (€-Projektion RLS-Lesen) |
-| lohnklaerung | state:lohnklaerung | lohn_klaerungsfaelle | aus | 0/1/1 | ja | blockiert (€-Projektion RLS-Lesen) |
-| lohnkosten | state:lohnkosten | lohnkosten_kv_perioden | aus | 1/1/1 | ja | blockiert (€-Projektion RLS-Lesen) |
+| lohnkonfig | state:lohnkonfig | lohn_konfig | aus | 1/1/1 | ja | bereit für dual (RLS-Lesen: frei) |
+| lohnabschluss | state:lohnabschluss | lohn_abrechnungsstand | aus | 1/1/1 | ja | bereit für dual (RLS-Lesen: frei) |
+| lohnklaerung | state:lohnklaerung | lohn_klaerungsfaelle | aus | 0/1/1 | ja | bereit für dual (RLS-Lesen: frei) |
+| lohnkosten | state:lohnkosten | lohnkosten_kv_perioden | aus | 1/1/1 | ja | bereit für dual (RLS-Lesen: frei) |
 | personalakte | state:personalakte | personalakte_kv_dokumente + medizinisch_zugriffe | aus | 1/1/1 | ja | bereit für dual |
 | planung | plan:week:* | plan_wochen/plan_bloecke | – | – | eigener Zweig (planung.js) | Prod `tables` seit R2, unverändert |
 | lohn / verwaltung (Fiches, Sätze) | state:lohnsaetze, app:stammdaten | lohn_stundensaetze, mitarbeiter | – | – | eigener Zweig (lohnsaetze.js) | Prod `tables` mit KV-Abgleich, unverändert |
@@ -125,11 +136,7 @@ eigene Prod-Messung war in dieser Sitzung nicht freigegeben). Struktur: Staging-
 
 | Domäne | Grund | Weg |
 |---|---|---|
-| fuelreq | „RLS-Lesen“ schränkt `state:fuelreq` ein | Tür + Register fertig (`sperre` in kvLeseQuellen.js); nach dessen Lesematrix Sperre entfernen |
-| fuhrpark | „RLS-Lesen“ schränkt `state:fuhrpark` ein; `fahrzeuge_select: true` | dito; Tabellen-RLS von `fahrzeuge` angleichen |
-| notation | „RLS-Lesen“ schränkt `state:notation` ein | dito |
 | tankbelegzuordnung | „RLS-Schreiben“ überarbeitet die Zuordnung | nach dessen Abschluss |
-| zeitbefunde, lohnkonfig, lohnabschluss, lohnklaerung, lohnkosten | „RLS-Lesen“ projiziert €-Beträge je Person (nur master/chefin/lohn sehen sie) | Sperre heben, sobald dessen Tabellenfolgen feststehen |
 | kaskaden, sentinelle | Historien-Spiegel: Tabelle behält, was der KV vergisst | Inhaber-Entscheid, ob die Tabelle (mit Historie) die neue Wahrheit wird |
 | bestaetigungen (conf/conf2) | Spiegel über `uebernahme_bestaetigungen()`: Spalten statt `daten`, löscht nicht | Spiegel mit `daten` nötig (DB-Agent) |
 | stammdaten, lohnsaetze | eigener Zweig, Fiche/Sätze in Spalten | bleibt bei `read_from.verwaltung/lohn` |

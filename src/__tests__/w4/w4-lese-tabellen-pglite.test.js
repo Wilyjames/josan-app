@@ -8,6 +8,8 @@
 //     depuis les tables — parité de lecture 0 écart ;
 //   ② read_from["kvs:<d>"] = tables : la porte rend, pour CHAQUE rôle, ce que
 //     le KV lui rend sous sa propre RLS (zéro ligne quand le KV refuse) ;
+//     27.10.2026 : les 16 rôles (15 profils Dispo par drole → rolle_aus_drole,
+//     + le Mitarbeiter), comptes réels dans profiles, plus de rôle par claim ;
 //   ③ la valeur suivante (une entité changée, une retirée) : toujours égale.
 //  Puis les gardes : dual mesure sans changer la valeur, repli sur le KV
 //  (miroir éteint, forme d'une autre version, erreur de miroir), plafond de
@@ -22,8 +24,12 @@ import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../b
 import { KV_LESE_QUELLEN } from "../../data/kvLeseQuellen.js";
 
 const FAELLE = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/__tests__/w4/lese-faelle.json"), "utf8"));
-const ROLLEN = ["mitarbeiter", "verwaltung", "lohn", "einsatzleiter", "administrator"];
-const SUB = "00000000-0000-4000-8000-000000400001";
+// 27.10.2026 — les 16 rôles du serveur : 15 drole Dispo + le Mitarbeiter (profils réels, aktuelle_rollen)
+const DISPO = ["master", "chefin", "teamleiter", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "statistiker",
+  "projektmanager", "lohn", "kraftstoff", "fuhrpark", "verwaltung", "material", "lnb", "qm"];
+const ROLLEN = [...DISPO, "mitarbeiter"];
+const SUB = Object.fromEntries(ROLLEN.map((r, i) => [r, `00000000-0000-4000-8000-0000004${String(i + 1).padStart(5, "0")}`]));
+const faelle = { gleich: 0, eigen: 0, verweigert: 0 };
 
 let db;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
@@ -31,7 +37,8 @@ const eins = async (sql, p) => (await q(sql, p))[0];
 const fehler = async (p) => { try { await p; return null; } catch (e) { return String(e.message || e); } };
 
 async function als(rolle, fn) {
-  const claims = JSON.stringify({ sub: SUB, user_role: rolle, user_roles: [rolle], role: "authenticated" });
+  if (!SUB[rolle]) throw new Error("rôle inconnu du banc : " + rolle);
+  const claims = JSON.stringify({ sub: SUB[rolle], role: "authenticated" });
   await db.query("select set_config('request.jwt.claims', $1, false)", [claims]);
   await db.exec("set role authenticated");
   try { return await fn(); } finally {
@@ -72,7 +79,13 @@ beforeAll(async () => {
   for (const f of migrationsListe()) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
-  await q(`insert into public.mitarbeiter (name, source_key) values ('Probe Person', 'sp-uk'), ('Verf Probe', 'ma:vf1')`);
+  await q(`insert into public.mitarbeiter (name, source_key) values ('Probe Person', 'sp-uk'), ('Verf Probe', 'ma:vf1'), ('Rolle Probe', 'w4-r16')`);
+  for (const r of ROLLEN) {
+    await q("insert into auth.users (id, email) values ($1, $2)", [SUB[r], r + "@w4r16.test"]);
+    if (r === "mitarbeiter")
+      await q("insert into public.profiles (id, email, role, mitarbeiter_id, name) values ($1, $2, 'mitarbeiter', 'w4-r16', 'Rolle Probe')", [SUB[r], r + "@w4r16.test"]);
+    else await q("insert into public.profiles (id, email, role, drole) values ($1, $2, 'dispo', $3)", [SUB[r], r + "@w4r16.test", r]);
+  }
   await setze("kv_spiegel", Object.fromEntries(DOMAENEN.map((d) => [spiegelVon(d), "an"])));
 }, 300000);
 afterAll(async () => { if (db) await db.close(); });
@@ -119,8 +132,22 @@ describe("W4 · ① ② ③ — recomposition exacte, pour chaque domaine et cha
         for (const rolle of ROLLEN) {
           const t = await lesenTabellen(rolle, key);
           const k = await lesenKv(rolle, key);
-          expect(t.length, `${dom}/${schritt}/${rolle} lignes`).toBe(k.length);
-          if (!k.length) continue;
+          if (!k.length) {
+            // R3.2 (20261027070000) : refusée → la part du compte (eigen), ou rien (verweigert, da faux) — jamais la valeur
+            expect(t.length, `${dom}/${schritt}/${rolle} lignes`).toBe(1);
+            const eigen = (await als(rolle, () => q("select public.app_state_eigen_lesen($1) r", [key])))[0].r;
+            if (eigen) {
+              expect({ quelle: t[0].quelle, value: JSON.parse(t[0].value), version: Number(t[0].version) }, `${dom}/${schritt}/${rolle} part`)
+                .toEqual({ quelle: "eigen", value: JSON.parse(eigen.value), version: Number(eigen.version) });
+              faelle.eigen += 1;
+            } else {
+              expect(t[0], `${dom}/${schritt}/${rolle} refus`).toMatchObject({ quelle: "verweigert", value: null });
+              faelle.verweigert += 1;
+            }
+            continue;
+          }
+          expect(t.length, `${dom}/${schritt}/${rolle} lignes`).toBe(1);
+          faelle.gleich += 1;
           expect(t[0].quelle, `${dom}/${schritt}/${rolle} source`).toBe("tabellen");
           expect(JSON.parse(t[0].value), `${dom}/${schritt}/${rolle} valeur`).toEqual(JSON.parse(k[0].value));
           expect(Number(t[0].version)).toBe(Number(k[0].version));
@@ -128,6 +155,24 @@ describe("W4 · ① ② ③ — recomposition exacte, pour chaque domaine et cha
       }
     });
   }
+});
+
+describe("W4 · les 16 rôles (27.10.2026)", () => {
+  it("chaque compte du banc porte un rôle serveur (aktuelle_rollen), le Mitarbeiter le sien seul", async () => {
+    for (const r of ROLLEN) {
+      const [{ rollen }] = await als(r, () => q("select public.aktuelle_rollen() rollen"));
+      expect(rollen.length, r).toBeGreaterThan(0);
+      if (r === "mitarbeiter") expect(rollen).toEqual(["mitarbeiter"]);
+      else expect(rollen, r).not.toContain("mitarbeiter");
+    }
+  });
+  it("cas comptés : chaque domaine × chaque valeur × 16 rôles — égal, la part (eigen), ou refusé", () => {
+    const werte = DOMAENEN.reduce((n, d) => n + (FAELLE[d].b === undefined ? 1 : 2), 0);
+    expect(ROLLEN).toHaveLength(16);
+    expect(faelle.gleich + faelle.eigen + faelle.verweigert).toBe(werte * 16);
+    expect(faelle.eigen, "la part du Mitarbeiter passe au moins une fois par la porte").toBeGreaterThan(0);
+    console.log(`[w4-16] ${DOMAENEN.length} domaines × 16 rôles ; ${werte * 16} cas : ${faelle.gleich} égaux, ${faelle.eigen} parts, ${faelle.verweigert} refusés`);
+  });
 });
 
 describe("W4 · les gardes de la porte", () => {
@@ -176,11 +221,11 @@ describe("W4 · les gardes de la porte", () => {
     await q("update public.kv_lese_quellen set quittiert_am = now() + interval '1 second' where domaene = $1", [dom]);
     expect((await lesenTabellen("verwaltung", key))[0]).toMatchObject({ quelle: "tabellen" });
   });
-  it("une clé que la RLS du KV refuse : zéro ligne, comme app_state", async () => {
+  it("une clé que la RLS du KV refuse : aucune valeur (verweigert), comme app_state", async () => {
     await setze("read_from", { "kvs:personalakte": "tables", "kvs:lohnkosten": "tables" });
     for (const key2 of ["state:personalakte", "state:lohnkosten"]) {
       expect(await lesenKv("mitarbeiter", key2), key2).toHaveLength(0);
-      expect(await lesenTabellen("mitarbeiter", key2), key2).toHaveLength(0);
+      expect(await lesenTabellen("mitarbeiter", key2), key2).toEqual([{ key: key2, value: null, version: null, quelle: "verweigert", abweichung: null }]);
     }
   });
   it("clé absente : une ligne da faux ; clé hors registre : la valeur du KV", async () => {
@@ -198,11 +243,11 @@ describe("W4 · les gardes de la porte", () => {
   });
   it("les fonctions internes restent fermées aux rôles d'API", async () => {
     for (const fn of ["kvl_zeilen('qualis', 'state:qualis')", "kv_lese_paritaet('qualis', false)", "kvl_domaene('state:qualis')"]) {
-      expect(await fehler(als("administrator", () => q(`select public.${fn}`))), fn).toMatch(/permission/);
+      expect(await fehler(als("master", () => q(`select public.${fn}`))), fn).toMatch(/permission/);
     }
     // RLS sans policy : zéro ligne, même avec les droits de table par défaut
     for (const t of ["kv_lese_form", "kv_lese_quellen", "kv_lese_abweichungen"]) {
-      expect(await als("administrator", () => q(`select * from public.${t}`)), t).toHaveLength(0);
+      expect(await als("master", () => q(`select * from public.${t}`)), t).toHaveLength(0);
     }
   });
   it("clé effacée : la forme part avec elle", async () => {
@@ -238,8 +283,8 @@ describe("W4 · scripts/w4/lese-schalter.mjs — son SQL sur la base reconstruit
   });
   it("les domaines gelés sont refusés ; un domaine hors liste ne passe pas dans le SQL", async () => {
     const { sqlFuer, bedingungen } = await import("../../../scripts/w4/lese-schalter.mjs");
-    expect(bedingungen("fuelreq", "dual", { stand: { spiegel_an: true }, paritaet: { schluessel: 1, gleich: 1 } })[0]).toMatch(/^gesperrt/);
-    expect(bedingungen("fuelreq", "kv", {})).toEqual([]);
+    expect(bedingungen("kaskaden", "dual", { stand: { spiegel_an: true }, paritaet: { schluessel: 1, gleich: 1 } })[0]).toMatch(/^gesperrt/);
+    expect(bedingungen("kaskaden", "kv", {})).toEqual([]);
     expect(() => sqlFuer("schalten", "wa'; drop table x; --", "dual")).toThrow(/domaine inconnu/);
     expect(() => sqlFuer("schalten", "wa", "alles")).toThrow(/--modus/);
   });
