@@ -377,6 +377,18 @@ export function abgleichBeimSpeichern(ist, von, bis) {
   return gleich ? (ist.abgleich ?? null) : null;
 }
 
+/** R3.3 · F5 — LA MARQUE APRÈS UNE CORRECTION D'HEURE SUR LA PRÄSENZ-KONTROLLE
+ *  (Durchführung). L'écran posait `st: "ok"` à toute heure corrigée, donc la
+ *  libérait pour la paie sans le droit `sonder.ist_freigabe`. Désormais : un
+ *  profil qui libère pose « ok » ; les autres gardent la marque d'avant tant
+ *  que les heures n'ont pas bougé, et la perdent dès qu'elles bougent. */
+export function istMarkeNachKorrektur({ rolle, vorher = null, von, bis } = {}) {
+  if (istFreigabeRolleFehler(rolle) === "") return IST_MARKE_OK;
+  const alt = vorher || {};
+  const gleich = clean(von) === clean(alt.von) && clean(bis) === clean(alt.bis);
+  return gleich && clean(alt.st) ? clean(alt.st) : null;
+}
+
 export function vorschlagVon(zb) {
   const leer = { minuten: null, herkunft: null, von: null, bis: null };
   if (!zb) return leer;
