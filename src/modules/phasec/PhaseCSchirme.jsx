@@ -50,7 +50,7 @@ import { lnwPerioden } from "../../lib/lnw.js";
 // Wortlaut 248 — la sortie d'un document : le gabarit par son modèle, le
 // message et les destinataires (pur), et la porte de l'appareil.
 import { gabaritFuerDokument } from "../../lib/dokument/gabarite.js";
-import { messeDokumentPdf, dokumentPdfDatenUrl, dokumentPdfDrucken } from "../../lib/dokument/pdf.js";
+import { messeDokumentPdf, dokumentPdfDatei, dokumentPdfDrucken } from "../../lib/dokument/pdf.js";
 import {
   dokumentBetreff, teilenText, whatsappLink, versandSperre, dokumentEmpfaenger,
 } from "../../lib/dokument/teilen.js";
@@ -585,8 +585,8 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   const pdfErzeugen = async (dok, gab = null) => {
     const g = gab || gabaritVon(dok);
     const plan = await messeDokumentPdf(g, dok);
-    const datei = await dokumentPdfDatenUrl(g, dok, { plan, pruefungen: pruefungenFuer(dok) });
-    return { plan, datei };
+    const { datei, gekuerzt } = await dokumentPdfDatei(g, dok, { plan, pruefungen: pruefungenFuer(dok) });
+    return { plan, datei, gekuerzt }; // R34 : `gekuerzt` — le texte entier de ce que le formulaire a coupé
   };
   const herunterladenGeste = async (id) => {
     const dok = dokVon(id);
@@ -614,8 +614,8 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     const dok = dokVon(id);
     const gab = gabaritVon(dok);
     if (!dok || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };
-    const { plan, datei } = await pdfErzeugen(dok, gab);
-    return { ...(await pdfAnsehen(datei)), plan };
+    const { plan, datei, gekuerzt } = await pdfErzeugen(dok, gab);
+    return { ...(await pdfAnsehen(datei)), plan, gekuerzt };
   };
   const druckenGeste = async (id) => {
     const dok = dokVon(id);

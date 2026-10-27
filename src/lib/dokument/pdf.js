@@ -845,7 +845,7 @@ export async function dokumentPdfAusgabe(gabarit, dokument, opt = {}) {
   const abschnitte = r.beiblatt.abschnitte.slice();
   const tabellen = { ...D.tabellen, ...r.beiblatt.tabellen };
   if (r.protokoll.gekuerzt.length) {
-    tabellen.im_formular_gekuerzt = r.protokoll.gekuerzt.map((g) => ({ seite: String(g.seite), text: g.text }));
+    tabellen.im_formular_gekuerzt = r.protokoll.gekuerzt.map((g) => ({ seite: String(g.seite), text: (g.marke ? g.marke + " " : "") + g.text }));
     abschnitte.push({ art: "tabelle", titel: GEKUERZT_TITEL, tabelle: "im_formular_gekuerzt",
       spalten: [{ feld: "seite", label: "Seite", gewicht: 1 }, { feld: "text", label: "Wortlaut", gewicht: 9 }] });
   }
@@ -895,6 +895,7 @@ export async function dokumentPdfDatei(gabarit, dokument, opt = {}) {
       data: "data:application/pdf;base64," + base64(a.bytes),
     },
     seiten: a.seiten, original: a.original, formularSeiten: a.formularSeiten, beiblattSeiten: a.beiblattSeiten,
+    gekuerzt: (a.protokoll && a.protokoll.gekuerzt) || [], // R34 : ce qui est coupé sur le formulaire, pour l'écran
   };
 }
 

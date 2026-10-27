@@ -120,7 +120,8 @@ const DETAIL = Object.freeze({ bezugX: 46, angabeX: 143, angabeMax: 326, datumX:
 /** L'en-tête, commun aux deux pages : le nom au-dessus du trait, puis la
  *  ligne AKTE où la valeur REMPLACE le texte d'attente quand elle est connue. */
 function kopf(s, D, y) {
-  s.zelle("baustelle", wert(D, "baustelle"), { x: 44, y: y.name, max: 236, size: 10.5, min: 6.5, fett: true });
+  // R34 : un nom long se replie vers le haut, dans le blanc sous le titre.
+  s.zelle("baustelle", wert(D, "baustelle"), { x: 44, y: y.name, max: 236, size: 10.5, min: 6, fett: true, zeilenMax: 2, umbruchAb: 8.5, aufwaerts: true });
   const akte = wert(D, "akte"), zeitraum = wert(D, "zeitraum");
   if (akte || zeitraum) {
     s.decke({ x: 68, y: y.akte - 3, w: 118, h: 11 });
