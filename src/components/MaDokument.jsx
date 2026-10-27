@@ -138,7 +138,7 @@ export default function MaDokument({
   // signe pas, ni par le Sakra ni par le client sur son appareil. Le refus dit
   // quand et par qui le plan a changé (fassungStand.js).
   const ueberholt = useMemo(
-    () => (dokument ? fassungUeberholt(dokument, data && data.weeks) : null), [data, dokument]);
+    () => (dokument ? fassungUeberholt(dokument, data && data.weeks, data ? data.stammdaten : undefined) : null), [data, dokument]);
   // 08.10.2026 · Wortlaut 513 — le nom proposé pour le Bauüberwacher : les
   // contacts du Zusatz et l'Ansprechpartner de la cellule du Kasten, des
   // Schichten de CE document. "" quand rien n'est connu : le champ se tape.

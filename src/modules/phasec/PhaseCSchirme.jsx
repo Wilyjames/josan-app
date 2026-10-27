@@ -763,14 +763,14 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     const einsaetze = (dok && einsaetzeVon(dok)) || [];
     // 08.10.2026 · Wortlaut 452 : une version que le Wochenplan a dépassée ne
     // se signe pas ; le refus dit quand le plan a changé (fassungStand.js).
-    const ueberholt = dok ? fassungUeberholt(dok, weeks) : null;
+    const ueberholt = dok ? fassungUeberholt(dok, weeks, data ? data.stammdaten : undefined) : null;
     return {
       unterschriftPruefen: (zone, o) => ueberholt || darfZoneUnterschreiben(zone, unterzeichner, dok, einsaetze, o),
       onUnterschreiben: async (id, { zone, bild, kundenName = "" } = {}) => {
         const d = dokVon(id);
         const gab = gabaritVon(d);
         if (!d || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };
-        const veraltet = fassungUeberholt(d, weeks);
+        const veraltet = fassungUeberholt(d, weeks, data ? data.stammdaten : undefined);
         if (veraltet) return { refus: veraltet };
         const r = await dokumentAblage.unterschreiben(id, gab, {
           zone, bild, person: unterzeichner, kundenName, einsaetze: einsaetzeVon(d) || [],
