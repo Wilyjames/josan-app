@@ -874,6 +874,7 @@ export const AKTION_LABEL = {
   vertrag_angelegt: "Vertrag angelegt",
   vertrag_beendet: "Vertrag beendet",
   vertrag_geaendert: "Vertrag geändert",
+  vertrag_storniert: "Vertrag storniert",   // R33 : unterkunftVertragRepository.stornieren (vor Beginn)
   "vertragsart geaendert": "Vertragsart geändert",
   "verwaister stundenlohn entfernt": "Verwaister Stundenlohn entfernt",
   vorschlaege_berechnet: "Vorschläge berechnet",
