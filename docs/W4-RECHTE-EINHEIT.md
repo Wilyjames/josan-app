@@ -217,7 +217,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `schreiben.antraege` Anträge (Urlaub, Tausch, Vorschuss) | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | · | · | ✓ | · | · | · | · |
 | `schreiben.bestaetigung` Bestätigungen (stellvertretend) | schreiben | ✓ | ✓ | · | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
 | `schreiben.dateien` Dateien & Postfach | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | ✓ | ✓ | ✓ | · | ✓ | · | · |
-| `schreiben.dokument-senden` Dokumente in der App senden | schreiben | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `schreiben.dokument-senden` Dokumente in der App senden | schreiben | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
 | `schreiben.durchfuehrung` Durchführung | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | · | · | · | · | · | · | · |
 | `schreiben.lesequittung` Lesebestätigungen | schreiben | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `schreiben.meldungen` Benachrichtigungen | schreiben | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
@@ -225,13 +225,13 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `schreiben.sakra` Sakra-Kanal | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · |
 | `schreiben.erfahrung` Erfahrungsgedächtnis (Lehren) | schreiben | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `schreiben.kette` Handlungsketten | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
-| `schreiben.koordination` Aufgaben & Berichte | schreiben | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `schreiben.koordination` Aufgaben & Berichte | schreiben | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
 | `schreiben.ziele` Tages- & Wochenziele | schreiben | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `schreiben.kraftstoff` Kraftstoff | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | · | · | · | · |
 | `schreiben.tankbeleg_zuordnung` Tankbeleg zuordnen | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | · | ✓ | · | · |
 | `schreiben.dokument_archivieren` Leistungsnachweis archivieren | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `schreiben.ln` Leistungsnachweise | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | ✓ | · | · |
-| `schreiben.ln_anforderung` LN anfordern | schreiben | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | ✓ | · |
+| `schreiben.ln_anforderung` LN anfordern | schreiben | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · | · |
 | `lohn.vertragsstunden_pflegen` Vertragsstunden pflegen | schreiben | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `schreiben.abschluss` Monatsabschluss | schreiben | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
 | `schreiben.buero` Büro-Stunden | schreiben | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
@@ -248,7 +248,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `schreiben.nachtrag` Nachträge einreichen | schreiben | ✓ | ✓ | · | · | · | · | · | ✓ | · | · | · | · | · | · | · | · |
 | `schreiben.nachtrag_entscheiden` Nachträge entscheiden | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `schreiben.projekte` Projekte & Kataloge | schreiben | ✓ | ✓ | · | · | · | · | ✓ | ✓ | · | · | · | · | · | · | · | · |
-| `schreiben.dokumentation` Dokumentation (erstellen & senden) | schreiben | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `schreiben.dokumentation` Dokumentation (erstellen & senden) | schreiben | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
 | `schreiben.verlauf` Verlauf richtigstellen | schreiben | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `schreiben.audit_mappe` Audit-Mappe vorbereiten | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | ✓ | · |
 | `schreiben.nachfassen` Nachfassen (Erinnerung ohne Entscheidung) | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | ✓ | · |
@@ -398,7 +398,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `notation.daten_lesen` Notation vollständig lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `verlauf.alle_lesen` Verlauf aller lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 
-Summe je Rolle: Admin 293 · GF 266 · TL 163 · EL 138 · UK 53 · FG 54 · Stat 72 · PM 52 · Lohn 86 · KS 67 · FP 68 · Verw 103 · Mat 52 · LN 70 · QM 143 · MA 0 (von 293).
+Summe je Rolle: Admin 293 · GF 266 · TL 163 · EL 138 · UK 53 · FG 54 · Stat 72 · PM 52 · Lohn 86 · KS 67 · FP 68 · Verw 103 · Mat 52 · LN 70 · QM 139 · MA 0 (von 293).
 <!-- <<< W4-ROLLEN-TABELLE -->
 
 ## 9. Smoke Staging 16 Rollen (27.10.2026): Menü sichtbar, Ansicht „Keine Berechtigung“
@@ -440,6 +440,13 @@ Bestehende QM-Schreibrechte (unverändert, aus dem Code-Standard): Audit-Mappe, 
 
 Weitere Punkte der Rollen-Prüfung (Koordination 27.10.2026, „A5, A9, A10: JA, sofort“):
 * **A9:** `rolle_v2(text)` ist tot (von niemandem gerufen; kannte nur 11 Rollen). Sie leitet jetzt auf `rolle_aus_drole` weiter und ist für `authenticated` nicht mehr ausführbar. Migration `20261028030500_w4_rolle_v2_tot.sql`. `einsatzplaner` bleibt als Enum-Rest ohne Profil.
+* **A4 (geklärt mit RLS-Lesen, 27.10.2026):** `verwaltung.daten_lesen`, `fuhrpark.daten_lesen` und `verlauf.alle_lesen` bleiben bei allen 15 Profilen. `state:verwaltung` und `state:fuhrpark` werden in JEDER Dispo-Sitzung global geladen (App.jsx: vwAssistent, Schale/Lage-Fakten, FuhrparkWaechter). Ein Entzug träfe die Schale (z. B. Plan-Sperre „Dokument fehlt“), nicht nur das Modul. `notation.daten_lesen` bleibt ebenfalls bei allen 15: plan, postfach und dokumentation lesen es mit, und diese Menüs haben alle 15. Erst wenn die globalen Lader auf benannte Teil-Lesungen umgestellt sind, kann die Saat auf die Modul-Rollen schrumpfen.
+* **dateien.select:** RLS-Lesen bestätigt, dass die Tabelle `dateien` alle `file:*`-Inhalte spiegelt (auch AU, ärztliche Dokumente, Lohndateien), ungeschützt. Die Korrektur baut RLS-Lesen (Migration 040790 auf fix/r31-stammdaten-pin). Danach kommt `dateien.select` wieder an Postfach/Datencenter.
+* **QM-Schreiben (Inhaber, 27.10.2026):** „QM behält seine eigenen QM-Schreibgesten laut Wortlaut 287 … Schreiben NUR diese QM-Bereiche“. Belegt aus Wortlaut 287 („il propose, il n'ordonne pas“), dem QM-Konzept §11 („trois domaines et pas un de plus“) und `roles.js`:
+  * QM schreibt in seinen Bereichen `qm_freigabe`, `nichtkonformitaet`, `nichtkonformitaet_massnahme`, `nichtkonformitaet_melden`, `akte` (Audit-Probe, Nachweis-Paket), `audit_mappe` und `nachfassen`.
+  * Es bleiben die eigenen Kommunikations-Quittungen: `nachrichten`, `meldungen`, `lesequittung`, `berichte_lesen`.
+  * Entzogen werden `ln_anforderung`, `dokumentation`, `koordination` und `dokument-senden` (030300 ③).
+  * **Offen:** Die Baustellenkontrolle (`durchfuehrung/kontrolle.js`) ist im Code mit `torWache("durchfuehrung")` bewacht, einem Bereich, den QM nie hatte. Wenn QM Kontrollen selbst erfassen soll, braucht es einen Fachentscheid: `durchfuehrung` für QM, oder die Kontrolle bekommt per `je` den Bereich `akte`.
 * **A10: nicht umgesetzt, Konflikt gemeldet.** (a) Der Statistiker ohne Themen ist ein früherer Entscheid (n°51, `audit.themen-leer`: „le Statistiker n'a AUCUN sujet — c'est le catalogue qui le dit“; ebenso `agenten-rollen-mitteilungs-themen`). (b) `qm` in `ROLLEN_DEF` lässt die Bank n°53 (`interaktion.cloche-tous-profils` ⑦) rot werden: QM ist nirgends Empfänger eines Ereignisses, seine Glocke läutet nie. Beides braucht einen Fachentscheid; eine Glocke für QM wäre ein eigenes Los.
 
 ## 11. Module je Profil — die Karte

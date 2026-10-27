@@ -204,6 +204,16 @@ describe("W4 — alle 16 Rollen vollständig eingerichtet", () => {
     expect(alle.filter((v) => !ansichtenVon("qm").includes(v))).toEqual([]);
     setRechteZeilen([]);
     expect(rows.some((x) => x.rolle === "einsatzleiter" && x.permission === "lohn.saetze_lesen"), "A5 : EL sans taux").toBe(false);
+    // Inhaber 27.10.2026 : « QM behält seine eigenen QM-Schreibgesten laut Wortlaut 287 … Schreiben NUR diese QM-Bereiche ».
+    expect([...qm].filter((p) => p.startsWith("schreiben.")).sort()).toEqual([
+      "schreiben.akte", "schreiben.audit_mappe", "schreiben.berichte_lesen", "schreiben.lesequittung",
+      "schreiben.meldungen", "schreiben.nachfassen", "schreiben.nachrichten", "schreiben.nichtkonformitaet",
+      "schreiben.nichtkonformitaet_massnahme", "schreiben.nichtkonformitaet_melden", "schreiben.qm_freigabe"]);
+    const QM = uid(ROLLEN.indexOf("qualitaetsmanagement"));
+    const s = (await als("qualitaetsmanagement", QM, () => q(`select public.hat_recht('schreiben.qm_freigabe') as freigabe,
+      public.hat_recht('schreiben.nichtkonformitaet') as nk, public.hat_recht('schreiben.plan') as plan,
+      public.hat_recht('schreiben.verwaltung') as verwaltung, public.hat_recht('schreiben.koordination') as koord`)))[0];
+    expect(s).toEqual({ freigabe: true, nk: true, plan: false, verwaltung: false, koord: false });
   });
 
   // Smoke Staging 16 Rollen (Deploy-Agent, 106cb2bac) : « Menüpunkt sichtbar,

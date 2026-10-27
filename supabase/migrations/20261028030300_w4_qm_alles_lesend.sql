@@ -21,7 +21,17 @@
 --     27.10.2026 : « Einsatzleitung sieht keine €; QM nur lesend ohne € ») :
 --     lohnsatz.select et lohn.saetze_lesen sont RETIRÉS à qm, lohn.saetze_lesen
 --     à l'einsatzleiter. Le menu Stundenlöhne reste ouvert à qm, sans taux ;
---  ③ AUCUN droit d'écriture nouveau (`schreiben.*`, `*.write`, `sonder.*`) : les
+--  ③ INHABER-ENTSCHEID (coordination, 27.10.2026) : « QM behält seine eigenen
+--     QM-Schreibgesten laut Wortlaut 287 (QM-Freigabe der Vorlagen, Abweichungen
+--     & Maßnahmen, Baustellenkontrollen) … Schreiben NUR diese QM-Bereiche ».
+--     Wortlaut 287 « il propose, il n'ordonne pas » ; concept QM §11 « trois
+--     domaines et pas un de plus » : qm_freigabe, nichtkonformitaet(_massnahme,
+--     _melden), akte (Audit-Probe, Nachweis-Paket, Baustellenkontrolle dans
+--     l'AKTE) ; et audit_mappe, nachfassen (« Erinnerung ohne Entscheidung »).
+--     Restent les accusés de communication (nachrichten, meldungen,
+--     lesequittung, berichte_lesen) : les siens, pas le domaine d'un autre.
+--     RETIRÉS : ln_anforderung, dokumentation, koordination, dokument-senden ;
+--  ③b AUCUN autre droit d'écriture nouveau (`schreiben.*`, `*.write`, `sonder.*`) : les
 --     écritures de fond d'un lecteur sont sautées sans trace (torwache.still),
 --     un geste de la main reçoit le refus nommé.
 --
@@ -43,3 +53,9 @@ on conflict do nothing;
 delete from public.role_permissions
  where (rolle = 'qualitaetsmanagement' and permission in ('lohnsatz.select', 'lohn.saetze_lesen'))
     or (rolle = 'einsatzleiter' and permission = 'lohn.saetze_lesen');
+
+-- ③ ---------------------------------------------------------------------------
+delete from public.role_permissions
+ where rolle = 'qualitaetsmanagement'
+   and permission in ('schreiben.ln_anforderung', 'schreiben.dokumentation',
+                      'schreiben.koordination', 'schreiben.dokument-senden');
