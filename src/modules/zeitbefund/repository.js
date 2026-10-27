@@ -548,7 +548,7 @@ const _roh = {
     const ts = jetztIso();
     const quelle = quelleVon({ wer: akteur, wann: ts, kanal });
     const eintrag = { id: rid(), name, maId, typ: a, von: v, bis: b,
-      status: "genehmigt", quelle: "buero", akteur: clean(akteur) || null, ts,
+      status: "genehmigt", quelle: "buero", akteur: clean(akteur) || null, ts, erstellt: ts,   // R3.3 : la liste des Anträge affiche `erstellt` (« Invalid Date » sans lui)
       clientRequestId: ruf, grund: clean(grund) || null };
     // LA CLEF SE RELIT ET S'ECRIT DANS LA MEME FILE que la liste (`sSeriell`) :
     // deux appels simultanes ne peuvent pas lire tous les deux avant d'ecrire.

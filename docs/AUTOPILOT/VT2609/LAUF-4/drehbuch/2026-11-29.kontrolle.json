@@ -6314,7 +6314,7 @@
     "anker": [
      "fuhrpark-kfzkosten-erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2133 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenSpeichern : ansicht « fzkosten », chemin « Kfz-Kosten › ＋ Kfz-Kosten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2137 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenSpeichern : ansicht « fzkosten », chemin « Kfz-Kosten › ＋ Kfz-Kosten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-erfassen"
@@ -6394,7 +6394,7 @@
     "anker": [
      "fuhrpark-kfzkosten-erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2133 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenSpeichern : ansicht « fzkosten », chemin « Kfz-Kosten › ＋ Kfz-Kosten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2137 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenSpeichern : ansicht « fzkosten », chemin « Kfz-Kosten › ＋ Kfz-Kosten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-erfassen"
@@ -6498,7 +6498,7 @@
     "anker": [
      "fuhrpark-kfzkosten-erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2133 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenSpeichern : ansicht « fzkosten », chemin « Kfz-Kosten › ＋ Kfz-Kosten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2137 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenSpeichern : ansicht « fzkosten », chemin « Kfz-Kosten › ＋ Kfz-Kosten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-erfassen"
@@ -6649,7 +6649,7 @@
     "anker": [
      "fuhrpark-fahrzeug-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:349 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.speichern : ansicht « fzliste », chemin « Fahrzeugliste › ＋ Fahrzeug hinzufügen / ✎ Bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:350 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.speichern : ansicht « fzliste », chemin « Fahrzeugliste › ＋ Fahrzeug hinzufügen / ✎ Bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-fahrzeug-anlegen",
@@ -6733,7 +6733,7 @@
     "anker": [
      "fuhrpark-fahrzeug-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:349 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.speichern : ansicht « fzliste », chemin « Fahrzeugliste › ＋ Fahrzeug hinzufügen / ✎ Bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:350 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.speichern : ansicht « fzliste », chemin « Fahrzeugliste › ＋ Fahrzeug hinzufügen / ✎ Bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-fahrzeug-anlegen",
@@ -6840,7 +6840,7 @@
     "anker": [
      "fuhrpark-fahrzeug-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:349 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.speichern : ansicht « fzliste », chemin « Fahrzeugliste › ＋ Fahrzeug hinzufügen / ✎ Bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:350 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.speichern : ansicht « fzliste », chemin « Fahrzeugliste › ＋ Fahrzeug hinzufügen / ✎ Bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-fahrzeug-anlegen",
@@ -7001,7 +7001,7 @@
     "anker": [
      "fuhrpark-versicherung-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2040 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2044 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-anlegen"
@@ -7084,7 +7084,7 @@
     "anker": [
      "fuhrpark-versicherung-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2040 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2044 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-anlegen"
@@ -7191,7 +7191,7 @@
     "anker": [
      "fuhrpark-versicherung-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2040 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2044 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-anlegen"
@@ -7374,7 +7374,7 @@
     "anker": [
      "bericht-leser-anlage-senden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:502 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageNachreichen : ansicht « koord », chemin « Koordination › Bericht-Leser › Anhang nachreichen »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:506 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageNachreichen : ansicht « koord », chemin « Koordination › Bericht-Leser › Anhang nachreichen »"
    },
    "funktion": [
     "U|bericht-leser|bl-r2"
@@ -7457,7 +7457,7 @@
     "anker": [
      "bericht-leser-anlage-senden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:502 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageNachreichen : ansicht « koord », chemin « Koordination › Bericht-Leser › Anhang nachreichen »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:506 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageNachreichen : ansicht « koord », chemin « Koordination › Bericht-Leser › Anhang nachreichen »"
    },
    "funktion": [
     "U|bericht-leser|bl-r2"
@@ -7564,7 +7564,7 @@
     "anker": [
      "bericht-leser-anlage-senden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:502 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageNachreichen : ansicht « koord », chemin « Koordination › Bericht-Leser › Anhang nachreichen »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:506 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageNachreichen : ansicht « koord », chemin « Koordination › Bericht-Leser › Anhang nachreichen »"
    },
    "funktion": [
     "U|bericht-leser|bl-r2"
@@ -8406,7 +8406,7 @@
     "anker": [
      "lohn-abzuege-kraftstoff-decide"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:616 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugBestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:621 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugBestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-kraftstoff-decide · H2|lohn|lohn-abzuege-kraftstoff-decide"
@@ -8482,7 +8482,7 @@
     "anker": [
      "lohn-abzuege-kraftstoff-decide"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:616 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugBestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:621 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugBestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-kraftstoff-decide · H2|lohn|lohn-abzuege-kraftstoff-decide"
@@ -8586,7 +8586,7 @@
     "anker": [
      "lohn-abzuege-kraftstoff-decide"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:616 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugBestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:621 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugBestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-kraftstoff-decide · H2|lohn|lohn-abzuege-kraftstoff-decide"
@@ -12626,9 +12626,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:844)",
+   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:845)",
    "tor": "ln.sakraAnschreiben",
-   "torOrt": "src/modules/ln/hooks.js:844",
+   "torOrt": "src/modules/ln/hooks.js:845",
    "eingabe": {
     "key": "23.11-29.11.26|5",
     "baustelle": "VT2609-B06 Nürnberg",
@@ -12674,7 +12674,7 @@
      "porte": "ln.sakraAnschreiben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/hooks.js:844",
+     "zeile": "src/modules/ln/hooks.js:845",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -12682,7 +12682,7 @@
      "porte": "ln.sakraAnschreiben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/ln/hooks.js:854",
+     "zeile": "src/modules/ln/hooks.js:855",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "sakra_angeschrieben",
@@ -12761,9 +12761,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:844)",
+   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:845)",
    "tor": "ln.sakraAnschreiben",
-   "torOrt": "src/modules/ln/hooks.js:844",
+   "torOrt": "src/modules/ln/hooks.js:845",
    "eingabe": {
     "key": "23.11-29.11.26|5",
     "baustelle": "VT2609-B06 Nürnberg",
@@ -12794,7 +12794,7 @@
      "porte": "ln.sakraAnschreiben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/hooks.js:849",
+     "zeile": "src/modules/ln/hooks.js:850",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Leistungsnachweise“ nicht schreiben",
@@ -12844,9 +12844,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:844)",
+   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:845)",
    "tor": "ln.sakraAnschreiben",
-   "torOrt": "src/modules/ln/hooks.js:844",
+   "torOrt": "src/modules/ln/hooks.js:845",
    "eingabe": {
     "key": "23.11-29.11.26|5",
     "baustelle": "VT2609-B06 Nürnberg",
@@ -20540,7 +20540,7 @@
     "anker": [
      "bericht-leser-anlage-senden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:502 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageNachreichen : ansicht « koord », chemin « Koordination › Bericht-Leser › Anhang nachreichen »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:506 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageNachreichen : ansicht « koord », chemin « Koordination › Bericht-Leser › Anhang nachreichen »"
    },
    "funktion": [
     "U|bericht-leser|bl-r2"
@@ -24115,9 +24115,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungZuruecknehmen (src/modules/notation/repository.js:1085)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungZuruecknehmen (src/modules/notation/repository.js:1097)",
    "tor": "notationRepository.bewertungZuruecknehmen",
-   "torOrt": "src/modules/notation/repository.js:1085",
+   "torOrt": "src/modules/notation/repository.js:1097",
    "eingabe": {
     "mitarbeiterId": "m13",
     "quelle": "manuell",
@@ -28002,7 +28002,7 @@
     "anker": [
      "fuhrpark-kfzkosten-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2173 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2177 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-loeschen"
@@ -28162,7 +28162,7 @@
     "anker": [
      "fuhrpark-kfzkosten-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2173 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2177 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-loeschen"
@@ -28246,7 +28246,7 @@
     "anker": [
      "fuhrpark-kfzkosten-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2173 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2177 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-loeschen"
@@ -28346,7 +28346,7 @@
     "anker": [
      "fuhrpark-kfzkosten-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2173 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2177 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-loeschen"
@@ -28514,7 +28514,7 @@
     "anker": [
      "fuhrpark-fahrzeug-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:234 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.loeschen : ansicht « fzliste », chemin « Fahrzeugliste › 🗑 Löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:235 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.loeschen : ansicht « fzliste », chemin « Fahrzeugliste › 🗑 Löschen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-fahrzeug-loeschen"
@@ -28593,7 +28593,7 @@
     "anker": [
      "fuhrpark-versicherung-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2054 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2058 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-loeschen"
@@ -28743,7 +28743,7 @@
     "anker": [
      "fuhrpark-versicherung-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2054 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2058 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-loeschen"
@@ -28827,7 +28827,7 @@
     "anker": [
      "fuhrpark-versicherung-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2054 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2058 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-loeschen"
@@ -28927,7 +28927,7 @@
     "anker": [
      "fuhrpark-versicherung-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2054 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2058 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-loeschen"
@@ -33605,9 +33605,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungZuruecknehmen (src/modules/notation/repository.js:1085)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungZuruecknehmen (src/modules/notation/repository.js:1097)",
    "tor": "notationRepository.bewertungZuruecknehmen",
-   "torOrt": "src/modules/notation/repository.js:1085",
+   "torOrt": "src/modules/notation/repository.js:1097",
    "eingabe": {
     "mitarbeiterId": "m15",
     "quelle": "manuell",
@@ -33677,9 +33677,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungZuruecknehmen (src/modules/notation/repository.js:1085)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungZuruecknehmen (src/modules/notation/repository.js:1097)",
    "tor": "durchfuehrungRepository.setzen",
-   "torOrt": "src/modules/notation/repository.js:1085",
+   "torOrt": "src/modules/notation/repository.js:1097",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "name": "Piotr Zieliński",
@@ -37883,7 +37883,7 @@
     "anker": [
      "fuhrpark-versicherung-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2040 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2044 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-anlegen"
@@ -38260,9 +38260,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:844)",
+   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:845)",
    "tor": "ln.sakraAnschreiben",
-   "torOrt": "src/modules/ln/hooks.js:844",
+   "torOrt": "src/modules/ln/hooks.js:845",
    "eingabe": {
     "key": "23.11-29.11.26|5",
     "baustelle": "VT2609-B06 Nürnberg",
@@ -40035,7 +40035,7 @@
     "anker": [
      "lohn-abzuege-kraftstoff-decide"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:616 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugBestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:621 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugBestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-kraftstoff-decide · H2|lohn|lohn-abzuege-kraftstoff-decide"

@@ -214,9 +214,12 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
                 onClick={() => wrap("rueckfrage")}>❔ {tt("Rückfrage stellen")}</button>}
             {/* S38 (11.09.2026) — accorder est une DÉCISION : le bouton reprend
                 la phrase de la garde du clic (l.60), la même que le toast. */}
+            {/* R3.3 : depuis « Rückfrage », accorder n'est pas un passage permis
+                (ANTRAG_UEBERGANG) — le bouton n'apporte qu'un toast d'erreur. */}
+            {ANTRAG_UEBERGANG[a.status].includes("genehmigt") &&
             <button className="btn-ghost sm" disabled={!dateiGeprueft}
               title={dateiGeprueft ? "" : tt("Bitte zuerst das hochgeladene Dokument öffnen")}
-              onClick={() => wrap("genehmigt")}>✓ {tt("Genehmigen")}</button>
+              onClick={() => wrap("genehmigt")}>✓ {tt("Genehmigen")}</button>}
             {/* n°221 : même verrou que la Rückfrage une ligne plus haut —
                 un refus exige son motif (décision 09.08 ; frères n214/n220). */}
             {/* S38 (11.09.2026) — le motif ne couvrait QU'UN des deux verrous :
@@ -229,7 +232,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
           </div>
         // n°96 : visible pour Verwaltung/Einsatzplanung/Lohn — la décision
         // attend la GF ou le Teamleiter.
-        : <div className="fns">⏳ {tt("Entscheidung: Geschäftsführung / Teamleiter")}</div>)}
+        : <div className="fns">⏳ {tt("Entscheidung")}: {zustaendigFuer(a.typ).map(rolleLabel).join(" / ")}</div>)}
       {/* 11.08 — ON N'ÉCHANGE PAS SANS L'ACCORD DU COLLÈGUE. Tant qu'il n'a
           pas répondu, l'écran dit chez QUI l'affaire attend, au lieu d'offrir
           un bouton que le magasin refuserait. */}
@@ -485,7 +488,7 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
           <div className="sec-b">
             <div className="hint antrag-einzeln-hint">{tt(typ === "tausch"
               ? "Eigener Tausch-Bereich — zuständig ist die Einsatzleitung."
-              : "Eigener Vorschuss-Bereich — die Entscheidung treffen Geschäftsführung oder Teamleiter.")}</div>
+              : "Eigener Vorschuss-Bereich — die Entscheidung treffen Geschäftsführung und Lohnbuchhaltung.")}</div>
             {!offen.length && <div className="hint" style={{ marginTop: "var(--sp-2)" }}>{tt(typ === "tausch" ? "Keine offenen Tauschanträge." : "Keine offenen Vorschüsse.")}</div>}
             <div className="kf-liste" style={{ marginTop: "var(--sp-3)" }}>
               {offen.map((a) => <AntragKarte key={a.id} a={a} sa={sa} drole={drole} toast={toast} mitarbeiter={mitarbeiter} tauschAnwenden={tauschAnwenden} />)}

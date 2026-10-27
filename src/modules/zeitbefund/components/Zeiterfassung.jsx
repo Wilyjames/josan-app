@@ -59,7 +59,7 @@ import {
   historieVon, abschlussHindernis, abschlussSperrGrund,
   fuerNachweis, fuerLnwVorbereitung, satzFuer,
   kastenAnwesendAuftrag, kastenNachPlanAuftrag, kastenDurchfuehrungAuftrag,
-  exportWo, ABSCHLUSS_OHNE_ZIEL, ruecknahmeUebersprungen,
+  exportWo, ABSCHLUSS_OHNE_ZIEL, ruecknahmeUebersprungen, abwesenheitPerson,
 } from "../zeiterfassung.js";
 // 30.09.2026 · update 16 (clauses 222 et 223) — le décompte du Lohn-Manager.
 import { ABRECHNUNG_KATEGORIEN, BLICK_ROLLEN, abrechnungFehler,
@@ -73,7 +73,7 @@ import { ABRECHNUNG_KATEGORIEN, BLICK_ROLLEN, abrechnungFehler,
   nachtragRolleFehler, NACHTRAG_OHNE_GRUND, belegOptionen,
   // 02.10.2026 — libérer une Ist-Zeit : la marque « ok » qu'aucun écran ne
   // posait, et sans laquelle le Leistungsnachweis gardait « geplant ».
-  IST_MARKE_OK, istFreigabeRolleFehler } from "../abrechnung.js";
+  IST_MARKE_OK, istFreigabeRolleFehler, abgleichBeimSpeichern } from "../abrechnung.js";
 import { ABRECHNUNG_NACH_ABSCHLUSS } from "../repository.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { akteurPerson } from "../../../lib/verlauf.js";
@@ -352,7 +352,7 @@ export default function Zeiterfassung({
   const istSetzen = (z, von, bis) => mitLauf(async () => {
     await zeitbefundRepository.istSetzen({ sid: z.sid, tag: z.tag, person: z.person,
       ort: z.ort, von, bis, pause: z.ist ? z.ist.pause : null,
-      abgleich: z.ist ? z.ist.abgleich : null,
+      abgleich: abgleichBeimSpeichern(z.ist, von, bis),
       planNetto: z.plan ? z.plan.netto : null,
       akteur, rolle: drole, kanal: regel.kanal });
     sage(tt("Gespeichert."));
@@ -584,7 +584,11 @@ export default function Zeiterfassung({
       okLabel: tt("Abwesenheit eintragen"),
       eingabe: { label: "Name; Urlaub|Krank; 2026-09-21; 2026-09-25", pflicht: true } });
     if (!p || !p.ok) return;
-    const [name, art, von, bis] = String(p.text || "").split(";").map((x) => clean(x));
+    const [eingabeName, art, von, bis] = String(p.text || "").split(";").map((x) => clean(x));
+    // R3.3 : la graphie et l'identifiant de la fiche — le Wochenplan lit par la graphie.
+    const person = abwesenheitPerson(data && data.stammdaten, eingabeName);
+    if (person.fehler) { sage(`${tt(person.fehler)}: ${eingabeName}`, "err"); return; }
+    const name = person.name;
     // CE QUI MANQUE SE DIT AVANT LA PORTE, ET SE NOMME. La porte refuserait
     // elle aussi — c'est elle qui tient la règle — mais elle ne peut pas dire
     // LAQUELLE des quatre parties a été oubliée dans une ligne saisie à la
@@ -592,7 +596,7 @@ export default function Zeiterfassung({
     const fehlt = [!name && tt("Name"), !art && tt("Art"),
       !von && tt("von"), !bis && tt("bis")].filter(Boolean);
     if (fehlt.length) { sage(`${tt("Es fehlt")}: ${fehlt.join(", ")}`, "err"); return; }
-    const e = await zeitbefundRepository.abwesenheitEintragen({ person: { name }, art,
+    const e = await zeitbefundRepository.abwesenheitEintragen({ person: { name }, maId: person.maId, art,
       von, bis, akteur, rolle: drole, kanal: regel.kanal, clientRequestId: neuerRuf() });
     if (e && e.id) merkeRuecknahme({ art: "abwesenheit", antragId: e.id, eintrag: e,
       label: `${tt("Abwesenheit")} · ${name}` });

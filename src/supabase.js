@@ -748,3 +748,33 @@ SUPABASE_SPEICHER.getPraefixMit = async function getPraefixMit(praefix, jetons) 
 function mitAbbruch(q, sig) {
   return sig && q && typeof q.abortSignal === "function" ? q.abortSignal(sig) : q;
 }
+
+// 27.10.2026 · R3.2 — getPraefixMit sans regex : la RPC app_state_praefix_marken ne rend que les
+// tranches marquées par un jeton (aktion/id, 20261029150000), même contrat (sur-ensemble), même RLS.
+// Staging : la regex sur l'archive coûtait 808 ms en moyenne. Repli sur la regex si la RPC manque.
+// En fin de fichier : ce fichier est cité par numéro de ligne.
+const praefixMitRegex = SUPABASE_SPEICHER.getPraefixMit;
+SUPABASE_SPEICHER.getPraefixMit = async function getPraefixMitMarken(praefix, jetons) {
+  if (typeof supabase.rpc !== "function" || typeof praefix !== "string" || !praefix || /[%*]/.test(praefix)) {
+    return praefixMitRegex.call(SUPABASE_SPEICHER, praefix, jetons);
+  }
+  const liste = [...new Set(Array.isArray(jetons) ? jetons : [])];
+  if (!liste.length || liste.some((j) => typeof j !== "string" || !/^[A-Za-z0-9_-]+$/.test(j))) {
+    return praefixMitRegex.call(SUPABASE_SPEICHER, praefix, jetons);
+  }
+  const zeilen = [];
+  let nach = null;
+  for (let seite = 0; ; seite += 1) {
+    if (seite >= SUPABASE_SPEICHER.SEITEN_MAX) return { zeilen, abgeschnitten: true };
+    const { data, error, status } = await supabase.rpc("app_state_praefix_marken",
+      { p_praefix: praefix, p_jetons: liste, p_nach: nach, p_limit: SUPABASE_SPEICHER.PRAEFIX_MAX });
+    if (error && (error.code === "PGRST202" || error.code === "42883" || status === 404)) {
+      return praefixMitRegex.call(SUPABASE_SPEICHER, praefix, jetons);
+    }
+    if (error) throw mitStatus(error, status);
+    const roh = Array.isArray(data) ? data : [];
+    zeilen.push(...roh.filter((z) => z && typeof z.key === "string" && z.key.startsWith(praefix)));
+    if (roh.length < SUPABASE_SPEICHER.SEITE_MIN || !roh.length) return { zeilen, abgeschnitten: false };
+    nach = roh[roh.length - 1].key;
+  }
+};

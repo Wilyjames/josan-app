@@ -154,8 +154,12 @@ describe("Q4 · traiter un écart revient à qui commande le chantier", () => {
       /anker="(nk\.geste\.[a-z]+)"[\s\S]{0,400}?bereich=\{NK_BEREICH\.(\w+)\}/g)]
       .map((m) => [m[1], m[2]]);
     const parDomaine = (d) => gestes.filter(([, b]) => b === d).map(([a]) => a).sort();
+    // R3.3 (27.10.2026) : plus le RETRAIT de la mesure — la porte
+    // `massnahmeZurueckziehen` le garde sous ce domaine depuis le train 4
+    // (18.10, « le Rückweg vit sous le droit de son aller ») ; le bouton
+    // demandait encore `nichtkonformitaet` et restait ferme a l Einsatzleitung.
     expect(parDomaine("massnahme")).toEqual(
-      ["nk.geste.korrektur", "nk.geste.massnahme", "nk.geste.sofort"]);
+      ["nk.geste.korrektur", "nk.geste.massnahme", "nk.geste.sofort", "nk.geste.zuruecknehmen"]);
     // L'évaluation, les causes et l'efficacité restent au Qualitätsmanagement.
     expect(parDomaine("bearbeiten")).toEqual(
       expect.arrayContaining(["nk.geste.bewerten", "nk.geste.ursache", "nk.geste.wirksamkeit"]));
