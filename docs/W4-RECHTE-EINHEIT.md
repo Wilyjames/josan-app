@@ -147,7 +147,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `sonder.gewinn_sehen` Gewinn je Woche sehen | sonder | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `sonder.werksreset` Werksreset, Demo-Welt und Sicherung zurückspielen | sonder | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `sonder.uk_suche_sehen` Unterkunft: Suchaufgaben sehen | sonder | ✓ | · | · | · | ✓ | · | · | · | · | · | · | · | · | · | · | · |
-| `schreiben.checkliste_abzeichnen` Checkliste abzeichnen | schreiben | ✓ | ✓ | · | · | · | · | ✓ | ✓ | · | · | · | · | · | · | ✓ | · |
+| `schreiben.checkliste_abzeichnen` Checkliste abzeichnen | schreiben | ✓ | ✓ | · | ✓ | · | · | ✓ | ✓ | · | · | · | · | ✓ | · | ✓ | · |
 | `abschluss.write` abschluss.write | schreiben | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
 | `anschlaege.write` anschlaege.write | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | · | · |
 | `antraege.daten_lesen` antraege.daten_lesen | schreiben | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
@@ -409,7 +409,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `notation.daten_lesen` Notation vollständig lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `verlauf.alle_lesen` Verlauf aller lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 
-Summe je Rolle: Admin 304 · GF 278 · TL 170 · EL 145 · UK 60 · FG 61 · Stat 80 · PM 60 · Lohn 95 · KS 74 · FP 74 · Verw 110 · Mat 59 · LN 76 · QM 150 · MA 0 (von 304).
+Summe je Rolle: Admin 304 · GF 278 · TL 170 · EL 146 · UK 60 · FG 61 · Stat 80 · PM 60 · Lohn 95 · KS 74 · FP 74 · Verw 110 · Mat 60 · LN 76 · QM 150 · MA 0 (von 304).
 <!-- <<< W4-ROLLEN-TABELLE -->
 
 ## 9. Smoke Staging 16 Rollen (27.10.2026): Menü sichtbar, Ansicht „Keine Berechtigung“
