@@ -518,7 +518,7 @@ const _ablageRoh = {
    *  de la clause 235 appellera à la naissance d'un chantier.
    *  @rueckweg archivieren  (Q-B1 : le retour d'une création est l'archivage)
    */
-  async nachfuehren({ vorlage, vorlageVersion = null, akte = null, anr = null, baustelle = null, baustellen = [], sids = null, zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null, von = null, grund = "" } = {}) {
+  async nachfuehren({ vorlage, vorlageVersion = null, akte = null, anr = null, baustelle = null, baustellen = [], sids = null, zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null, von = null, grund = "", id = null, am = null } = {}) { // R3.4 · 27.10.2026 : `id`, `am` — le planFolger (planFolger.js) nomme une id déterministe et l'heure du changement du plan
     const nein = wache("nachfuehren");
     if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     if (!vorlage) return { refus: refus("kein_feldname") };
@@ -535,10 +535,10 @@ const _ablageRoh = {
         && (!nr || String(d.anr || "").trim().toLowerCase() === nr))
       .sort((a, b) => (a.version || 1) - (b.version || 1) || String(a.erstelltAm || "").localeCompare(String(b.erstelltAm || "")))
       .pop() || null;
-    const jetzt = new Date().toISOString();
+    const jetzt = String(am || "").trim() || new Date().toISOString();
     if (!letzte) {
       const dok = neuesDokument({
-        id: "dok-" + uid(), vorlage, vorlageVersion, akte: nummer || null, anr: String(anr || "").trim() || null, baustelle, sids,
+        id: String(id || "").trim() || "dok-" + uid(), vorlage, vorlageVersion, akte: nummer || null, anr: String(anr || "").trim() || null, baustelle, sids,
         zeitraum, felder, tabellen, zuErgaenzen, jetzt, erstelltVon: von,
       });
       await sSet(DOKUMENTE_KEY, setze(liste, dok), nurDok(dok));
@@ -551,7 +551,7 @@ const _ablageRoh = {
     const inhalt = (d) => JSON.stringify([d.akte || null, d.zeitraum || null, d.felder, d.tabellen, d.zuErgaenzen]); zuErgaenzen = quittungenUebernehmen(letzte.zuErgaenzen, zuErgaenzen); // W2 · 26.10.2026 : la quittance du LN-Manager passe sur la fassung recomposée (dokument/quittung.js)
     const kandidat = normDokument({ ...letzte, akte: nummer || letzte.akte || null, zeitraum, felder, tabellen, zuErgaenzen });
     if (kandidat && inhalt(kandidat) === inhalt(letzte)) return { art: "unveraendert", dokument: letzte };
-    const r = neueVersion(letzte, { id: "dok-" + uid(), jetzt, von, grund, felder, tabellen, zuErgaenzen });
+    const r = neueVersion(letzte, { id: String(id || "").trim() || "dok-" + uid(), jetzt, von, grund, felder, tabellen, zuErgaenzen });
     if (r.refus) return r;
     // Le numéro d'AKTE a pu naître après la version précédente : la version
     // neuve le porte, et la période suit le plan.
@@ -2091,14 +2091,14 @@ async function nachfuehrenAbgleich() {
   if (wache.still("nachfuehren")) return null;   // W4 · 27.10.2026 : jugé sans trace (voir NACHFUEHREN_STILL)
   let liste = await sSeriell(DOKUMENTE_KEY, () => lies());
   return {
-    pruefe: (auftrag) => nachfuehrenUnveraendert(liste, auftrag),
+    pruefe: (auftrag) => nachfuehrenUnveraendert(liste, auftrag), letzte: (auftrag) => nachfuehrenLetzte(liste, auftrag), // R3.4 · 27.10.2026 : la dernière version de la chaîne, sur le même cliché (planFolger : le plan a-t-il changé depuis ?)
     gesehen: (dok) => {
       const d = dok && dok.id ? normDokument(JSON.parse(JSON.stringify(dok))) : null;
       if (d) liste = setze(liste, d);
     },
   };
 }
-Object.defineProperty(dokumentAblage, NACHFUEHREN_ABGLEICH, { value: nachfuehrenAbgleich });
+Object.defineProperty(dokumentAblage, NACHFUEHREN_ABGLEICH, { value: nachfuehrenAbgleich }); /** R3.4 · 27.10.2026 — la chaîne de `nachfuehren`, à la lettre (même filtre, même tri). */ export function nachfuehrenLetzte(liste, { vorlage, akte = null, anr = null, baustelle = null, baustellen = [] } = {}) { if (!vorlage || !Array.isArray(liste)) return null; const nummer = String(akte || "").trim(), nr = String(anr || "").trim().toLowerCase(), kaesten = new Set([baustelle, ...(Array.isArray(baustellen) ? baustellen : [])].map((k) => String(k || "").trim()).filter(Boolean)); return liste.filter((d) => d.vorlage === vorlage && ((nummer && d.akte === nummer) || kaesten.has(d.baustelle)) && (!nr || String(d.anr || "").trim().toLowerCase() === nr)).sort((a, b) => (a.version || 1) - (b.version || 1) || String(a.erstelltAm || "").localeCompare(String(b.erstelltAm || ""))).pop() || null; }
 // W4 · 27.10.2026 — smoke Staging des 16 rôles : le planFolger tourne pour
 // chaque session ; chez un lecteur, chaque brouillon frappait la porte, qui
 // refusait ET inscrivait « zugriff_verweigert » au Verlauf (Postfach). Le

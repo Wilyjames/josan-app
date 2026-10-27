@@ -82,6 +82,10 @@ import { checklisteGrappen, postfachDerGruppe, checklisteEntwurf, gruppenKaesten
 // vivaient ici y ont déménagé ; ils restent exportés d'ici, à l'identique.
 import { lnwPlanFassung, kundeFuerPlan, einsaetzeIso, PLANFOLGER_OFFEN, PLANFOLGER_STANDARD_TYP } from "../lnwPlanEingaben.js";
 export { kundeFuerPlan, einsaetzeIso, PLANFOLGER_OFFEN, PLANFOLGER_STANDARD_TYP };
+import { planStaendeDerGruppe } from "./nachfuehrung.js";
+import { letzterStand } from "../lnwStand.js";
+import { einmalJeTab } from "./einmalJeTab.js";
+import { isoDay } from "../dates.js";
 
 
 
@@ -92,6 +96,19 @@ export { kundeFuerPlan, einsaetzeIso, PLANFOLGER_OFFEN, PLANFOLGER_STANDARD_TYP 
 /** Les motifs écrits au Verlauf par la porte. */
 export const PLANFOLGER_GRUND_LN = "Leistungsnachweis aus dem aktuellen Wochenplan abgeleitet (Echtzeit, 452)";
 export const PLANFOLGER_GRUND_CKL = "Checkliste aus dem aktuellen Wochenplan abgeleitet (Echtzeit, 452)";
+
+/** R3.4 · l'auteur d'un document né du plan quand le plan ne nomme personne. */
+export const PLANFOLGER_VON_PLAN = "Wochenplan";
+
+/** R3.4 · la période d'un brouillon en jours ISO, comme `day.stand` est daté
+ *  (`planStaendeDesKastens`). La Checkliste porte un instant UTC
+ *  (« 2026-10-29T23:00:00.000Z » pour le 30.10) : comparé tel quel, son
+ *  dernier jour tombait hors de la période. */
+export function planPeriode(zeitraum) {
+  if (!zeitraum || typeof zeitraum !== "object") return null;
+  const tag = (v) => { const t = String(v == null ? "" : v).trim(); return t.includes("T") ? (isoDay(new Date(t)) || t) : t; };
+  return { von: tag(zeitraum.von), bis: tag(zeitraum.bis) };
+}
 
 /** La pause après le dernier changement du plan avant de dériver, en ms. */
 export const PLANFOLGER_PAUSE_MS = 2000;
@@ -149,13 +166,15 @@ export async function planFolgen(data, { ablage, von = "Disposition" } = {}) {
   const bilanz = { grappen: 0, ln: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] },
     checkliste: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] }, uebersprungen: [],
     // 516 : ce qui est né avec une Pflichtangabe ouverte, et sur quel gabarit.
-    offen: [], vorgabe: { standard: [], name: [] } };
+    offen: [], vorgabe: { standard: [], name: [] },
+    // R3.4 : ce que la dérivation voyait autrement, sans changement du plan depuis (rien d'écrit).
+    gehalten: 0 };
   if (!ablage || typeof ablage.nachfuehren !== "function") return { ...bilanz, nichtGemessen: true };
   const weeks = data && Array.isArray(data.weeks) ? data.weeks : null;
   if (!weeks || !weeks.length) return { ...bilanz, nichtGemessen: true };
   const zaehle = (ziel, r, was) => {
     if (!r || r.refus) { ziel.refus.push({ was, code: r && r.refus ? r.refus.code || "refus" : "keine_antwort" }); return; }
-    if (r.art === "unveraendert") ziel.unveraendert += 1;
+    if (r.art === "unveraendert") { ziel.unveraendert += 1; if (r.gehalten) bilanz.gehalten += 1; }
     else if (r.art === "neue_version") ziel.neue_version.push(r.dokument ? r.dokument.id : was);
     else ziel.angelegt.push(r.dokument ? r.dokument.id : was);
   };
@@ -179,11 +198,38 @@ export async function planFolgen(data, { ablage, von = "Disposition" } = {}) {
   // W4 · 27.10.2026 : la porte refuserait (lecteur) → refus compté, sans
   // frapper la porte ni inscrire un « zugriff_verweigert » par brouillon.
   const still = typeof ablage[PLANFOLGER_STILL] === "function" && ablage[PLANFOLGER_STILL]();
-  const fuehreNach = async (auftrag) => {
+  // R3.4 · 27.10.2026 (décision de coordination, ECRAN-TEST KW45) — AU
+  // CHARGEMENT, N'ÉCRIRE QUE CE QUE LE PLAN A CHANGÉ. Mesuré : chaque ouverture
+  // de la Disposition reliait une version dès que la DÉRIVATION différait du
+  // document rangé, même quand seul le code avait changé (nouvelle fassung,
+  // quittance…) ; l'auteur et l'heure étaient ceux de la personne qui
+  // regardait. Désormais, quand la porte offre son cliché (`letzte`) :
+  //   · document rangé, contenu différent : une version neuve SEULEMENT si le
+  //     plan a changé APRÈS lui (`letzterStand(...).veraltet === true`), au nom
+  //     et à l'heure de ce changement ; dérivation seule, ou plan sans date :
+  //     rien n'est écrit (`gehalten`) ;
+  //   · aucun document : il naît (Wortlaut 516), sous une id DÉTERMINISTE (deux
+  //     sessions n'en posent pas deux), au nom de qui a planifié, et UNE fois
+  //     par onglet, même si l'écriture échoue.
+  // Sans cliché (doublure, lecture tombée), la porte seule, comme avant.
+  const fuehreNach = async (auftrag, planStaende = []) => {
     if (still) return { refus: { code: "keine_berechtigung", still: true } };
     const p = await holePruefer();
     const schon = p ? p.pruefe(auftrag) : null;
     if (schon) return schon;
+    if (p && typeof p.letzte === "function") {
+      const letzte = p.letzte(auftrag);
+      const stand = letzterStand({ planStaende, periode: planPeriode(auftrag.zeitraum), dokument: letzte });
+      if (letzte) {
+        if (stand.veraltet !== true) return { art: "unveraendert", gehalten: true, dokument: letzte };
+        auftrag = { ...auftrag, von: stand.von || PLANFOLGER_VON_PLAN, am: stand.am, id: "dok-" + empreinte(JSON.stringify([letzte.id, stand.am])) };
+      } else {
+        const id = "dok-" + empreinte(JSON.stringify([auftrag.vorlage, auftrag.akte || null, auftrag.anr || null,
+          [auftrag.baustelle, ...(auftrag.baustellen || [])].filter(Boolean).map(String).sort(), (auftrag.zeitraum && auftrag.zeitraum.von) || null]));
+        if (!einmalJeTab("planfolger-geburt|" + id)) return { art: "unveraendert", gehalten: true, dokument: null };
+        auftrag = { ...auftrag, von: stand.von || PLANFOLGER_VON_PLAN, am: stand.am || null, id };
+      }
+    }
     const r = await ablage.nachfuehren(auftrag);
     if (p && r && !r.refus) {
       if (r.art === "unveraendert" || !r.dokument) pruefer = undefined;
@@ -194,12 +240,13 @@ export async function planFolgen(data, { ablage, von = "Disposition" } = {}) {
   for (const gruppe of checklisteGrappen({ weeks })) {
     bilanz.grappen += 1;
     const ab = planAbleiten(data, gruppe);
+    const planStaende = planStaendeDerGruppe(weeks, gruppe);
     for (const u of ab.uebersprungen) bilanz.uebersprungen.push(`${gruppe.baustelle || "?"}: ${u}`);
     if (ab.ln.length && ab.offen && ab.offen.length) bilanz.offen.push(`${gruppe.baustelle || "?"}: ${ab.offen.join(", ")}`);
     if (ab.ln.length && (ab.vorgabe === "standard" || ab.vorgabe === "name")) bilanz.vorgabe[ab.vorgabe].push(gruppe.baustelle || "?");
     for (const v of ab.ln) {
       let r;
-      try { r = await fuehreNach({ ...v.entwurf, baustellen: ab.baustellen, von, grund: PLANFOLGER_GRUND_LN }); }
+      try { r = await fuehreNach({ ...v.entwurf, baustellen: ab.baustellen, von, grund: PLANFOLGER_GRUND_LN }, planStaende); }
       catch (e) { r = { refus: { code: "fehler", text: String(e && e.message || e) } }; }
       zaehle(bilanz.ln, r, gruppe.baustelle || "?");
     }
@@ -211,7 +258,7 @@ export async function planFolgen(data, { ablage, von = "Disposition" } = {}) {
           baustelle: e.baustelle || null, zeitraum: e.zeitraum || null, felder: e.felder || null,
           tabellen: e.tabellen || null, zuErgaenzen: e.zuErgaenzen || null,
           baustellen: ab.baustellen, von, grund: PLANFOLGER_GRUND_CKL,
-        });
+        }, planStaende);
       } catch (err) { r = { refus: { code: "fehler", text: String(err && err.message || err) } }; }
       zaehle(bilanz.checkliste, r, gruppe.baustelle || "?");
     }
