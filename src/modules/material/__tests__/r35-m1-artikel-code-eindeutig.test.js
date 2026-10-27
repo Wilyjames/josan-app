@@ -108,7 +108,7 @@ describe("r35 M1 ③ · Bericht (nur lesen)", () => {
     const inhalt = JSON.stringify({ inventar: [art("std-fa-magnet", "FA Magnet", { stammdatum: true }),
       art("std-gleismagnet", "Gleismagnet", { stammdatum: true }), art("std-box", "Box")] });
     fs.writeFileSync(d, inhalt);
-    let out = "", code = 0;
+    let out, code = 0;
     try { out = execFileSync("node", [path.resolve("scripts/material-code-dubletten.mjs"), d], { encoding: "utf8" }); }
     catch (e) { out = e.stdout; code = e.status; }
     expect(code).toBe(1);
