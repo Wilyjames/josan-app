@@ -10,6 +10,7 @@
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
 import { DROLE_LABEL, DROLE_ORDER } from "../../lib/roles.js";
+import JosanWahl from "../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de liste native
 import { rechteTabelle, rechteAbonnieren } from "../../lib/rechteSpeicher.js";
 import { rechteSetzen, rollenMitRecht, katalogZusammen } from "../../lib/rechte.js";
 
@@ -66,13 +67,13 @@ export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s
     <div data-anker="rechte.matrix" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
         <label className="lbl" style={{ margin: 0 }}>{tt("Rolle")}{" "}
-          <select className="inp" data-anker="rechte.rolle" value={rolle} onChange={(ev) => setRolle(ev.target.value)}>
+          <JosanWahl className="inp" data-anker="rechte.rolle" value={rolle} onChange={(ev) => setRolle(ev.target.value)}>
             {ROLLEN.map((r) => <option key={r} value={r}>{tt(rolleLabel(r))}</option>)}
-          </select></label>
-        <select className="inp" value={art} onChange={(ev) => setArt(ev.target.value)} aria-label={tt("Art")}>
+          </JosanWahl></label>
+        <JosanWahl className="inp" value={art} onChange={(ev) => setArt(ev.target.value)} aria-label={tt("Art")}>
           <option value="alle">{tt("Alle Rechte")}</option>
           {Object.entries(ART_LABEL).map(([k, v]) => <option key={k} value={k}>{tt(v)}</option>)}
-        </select>
+        </JosanWahl>
         <input className="inp" type="search" placeholder={tt("Suchen …")} value={suche}
           onChange={(ev) => setSuche(ev.target.value)} style={{ flex: "1 1 160px", minWidth: 0 }} />
         <label className="lbl" style={{ margin: 0, display: "flex", gap: 4, alignItems: "center" }}>
