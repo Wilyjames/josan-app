@@ -320,6 +320,33 @@ export async function kaskadeLesen(id) {
 //  que les branches d'une cascade sont rejouables.
 // ------------------------------------------------------------
 const inFlug = new Map();
+// R3.4 · 27.10.2026 — LA BORNE TIENT AUSSI QUAND LE JOURNAL REFUSE SA MARQUE.
+// Mesuré au rundgang lesend de Prod 3.3 (écritures bloquées) : master/chefin
+// rejouaient la cascade ouverte à PRESQUE CHAQUE VUE (l'acteur se repose à
+// chaque relecture des dispoprofiles/Stammdaten, `aufAkteur` relance), parce
+// que `wiederaufnahmeVermerken` tombait et que l'Abklingzeit ne se lit QUE
+// dans le journal — et un PATCH coupé ne lève même pas (la file le garde).
+// La page se souvient donc de l'état du journal qu'elle a vu AVANT son tour :
+// si le journal relu est le même (la marque n'a pas pris), l'intention dort
+// ici jusqu'à l'Abklingzeit. Si le journal a bougé (marque posée, remise à
+// zéro par un nouveau geste, autre poste), c'est lui qui décide, comme avant.
+const zuletztHier = new Map();
+// R3.4 · 27.10.2026 (Prod, Baustelle « ( FSG ) Karlsruhe ») — UNE CASCADE QUE
+// LE GESTE EST EN TRAIN DE JOUER N'EST PAS UNE CASCADE INTERROMPUE. La cascade
+// fermée à 20:15:05 était « reprise » à 20:15:06 : la reprise avait lu le
+// journal pendant le geste (l'intention était encore ouverte), relancée par
+// `aufAkteur` quand le geste réécrivait les dispoprofiles. Le geste se déclare
+// donc ici (`kaskadeLaeuftHier`), et la reprise relit l'intention juste avant
+// de rejouer : fermée, elle ne repart jamais.
+const hierLaufend = new Map();
+const HIER_LAUFEND_MAX_MS = 15 * 60 * 1000;   // un geste tombé sans se fermer ne bloque pas la page pour toujours
+export function kaskadeLaeuftHier(id, an = true, jetzt = Date.now()) {
+  const kid = clean(id);
+  if (!kid) return;
+  if (an) hierLaufend.set(kid, jetzt); else hierLaufend.delete(kid);
+}
+const journalStand = (e) => [+e.wiederaufnahmen || 0, e.letzteWiederaufnahmeAm || "", e.versuche || 0,
+  JSON.stringify([e.zweige || null, Object.keys(e.erledigt || {}).sort()])].join("|");
 
 /** 24.09.2026 — LE TOUR SE COMPTE ICI, et il se compte AVANT le rejoueur.
  *  Ce que le rejoueur fait, ou ne fait pas, ne peut plus décider de la borne :
@@ -366,7 +393,15 @@ export async function kaskadenWiederaufnahme(art = null, laeufer = null,
     // jamais ce qui attend (voir `OfflineLeiste`). Un refus muet est un
     // mensonge, même quand il ne dure que six heures. L'intention, elle,
     // reste OUVERTE : rien n'est fermé de force, rien n'est abandonné.
-    if (!wiederaufnahmeFaellig(eintrag, jetzt, abklingzeit)) {
+    const geste = hierLaufend.get(eintrag.id);
+    if (geste != null && geste <= jetzt && jetzt - geste < HIER_LAUFEND_MAX_MS) {
+      raus.push({ id: eintrag.id, art: eintrag.art || null, ziele: eintrag.ziele || [],
+        wiederaufgenommen: false, ergebnis: null, offen: true, fehler: null, laeuftHier: true });
+      continue;
+    }
+    const hier = zuletztHier.get(eintrag.id);
+    const hierSchlaeft = !!hier && hier.stand === journalStand(eintrag) && hier.am <= jetzt && (jetzt - hier.am) < abklingzeit;
+    if (hierSchlaeft || !wiederaufnahmeFaellig(eintrag, jetzt, abklingzeit)) {
       raus.push({ id: eintrag.id, art: eintrag.art || null, ziele: eintrag.ziele || [],
         wiederaufgenommen: false, ergebnis: null, offen: true, fehler: null,
         abklingend: true, versuche: eintrag.versuche || 1,
@@ -374,12 +409,18 @@ export async function kaskadenWiederaufnahme(art = null, laeufer = null,
         letzteWiederaufnahmeAm: eintrag.letzteWiederaufnahmeAm || null });
       continue;
     }
+    zuletztHier.set(eintrag.id, { am: jetzt, stand: journalStand(eintrag) });
     const lauf = (async () => {
       // La marque est prise DANS la promesse partagée, et avant la moindre
       // ligne du rejoueur : deux appels simultanés attendent cette promesse-là
       // (`inFlug`) au lieu de compter deux tours pour une seule reprise.
+      // Fermée entre la lecture de la liste et maintenant (le geste a fini) : rien à reprendre.
+      const frisch = await kaskadeLesen(eintrag.id).catch(() => eintrag);
+      if (!frisch || !frisch.offen)
+        return { id: eintrag.id, art: eintrag.art || null, ziele: eintrag.ziele || [],
+          wiederaufgenommen: false, ergebnis: null, offen: false, fehler: null, geschlossen: true };
       try { await wiederaufnahmeVermerken(eintrag.id); }
-      catch (e) { console.warn("[kaskade] Wiederaufnahme nicht vermerkt — die Abklingzeit greift nicht:", e); }
+      catch (e) { console.warn("[kaskade] Wiederaufnahme nicht vermerkt — die Abklingzeit greift nur in dieser Seite:", e); }
       try {
         const ergebnis = await laeufer(eintrag, offeneZweige(eintrag));
         const nachher = await kaskadeLesen(eintrag.id);

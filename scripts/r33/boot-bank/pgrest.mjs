@@ -104,7 +104,9 @@ export class PgRest {
     this.dbMs = 0;
   }
   /** Alle Abfragen hintereinander (PGlite kennt eine Verbindung). */
-  seriell(fn) { const p = this.kette.then(fn, fn); this.kette = p.catch(() => {}); return p; }
+  // R3.4 : la file est celle de la BASE, pas de l'instance — deux rôles mesurés en parallèle
+  // (bank.mjs --parallel) ne s'intercalent jamais entre set_config et la requête.
+  seriell(fn) { const k = this.db.__kette || Promise.resolve(); const p = k.then(fn, fn); this.db.__kette = p.catch(() => {}); return p; }
 
   async alsKonto(sub, fn) {
     return this.seriell(async () => {
