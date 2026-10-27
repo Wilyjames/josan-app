@@ -13,9 +13,12 @@
 --            cette forme ; il ne pose ni un Vorschlag confirmé (manuell false)
 --            ni un refus.
 --   plan     duplication d'un Kasten (App.jsx:8580, nachDuplikationReindexieren)
---            et cascade de Baustelle (remapMap) : réindexer « tag|bi » (même
---            semaine, autre bi, valeur égale hors baustelleKey/kastenKey/key/
---            schichtKey), retirer.
+--            SEULEMENT (précision du Inhaber, 27.10.2026 : « le plan ne déplace
+--            que quand on duplique, sinon rien ») : réindexer « tag|bi » vers un
+--            bi plus grand, même semaine, valeur égale hors baustelleKey/
+--            kastenKey/key/schichtKey ; ni retirer, ni poser.
+--   Zeitraum / ANR : zeitraumZuordnen pose la période ou l'ANR comme but ;
+--            l'entrée de ln est reprise entière, quel que soit son but.
 --   ganz     config.write : restauration, sortie d'usine.
 -- La matrice (dateien, ln) juge toujours la CLÉ.
 --
@@ -29,7 +32,7 @@ insert into public.app_state_feldgruppe (grundschluessel, gruppe, bereiche, rech
 ('state:rechnungzuordnung', 'dateien', '{dateien}', '{}',
  'Postfach : rattacher une facture a une periode / ANR (entrees manuelles confirmees), detacher.'),
 ('state:rechnungzuordnung', 'plan', '{plan}', '{}',
- 'Duplication de Kasten, cascade de Baustelle : reindexer, retirer.'),
+ 'Duplication de Kasten : reindexer vers le haut, rien d autre (Inhaber, 27.10.2026).'),
 ('state:rechnungzuordnung', 'ganz', '{}', '{config.write}',
  'Restauration / sortie d usine.')
 on conflict (grundschluessel, gruppe) do update
@@ -39,9 +42,9 @@ insert into public.app_state_feldprojektion (grundschluessel, form, leer, notiz)
 ('state:rechnungzuordnung',
  '{"p":"karte",
    "neu":[{"g":"ln"},{"g":"dateien","wenn":["wert:bestaetigt=true","wert:manuell=true","wert:zeitraum=true||hat:anr"]}],
-   "weg":[{"g":["ln","dateien","plan"]}],
+   "weg":[{"g":["ln","dateien"]}],
    "wert":{"p":"wahl","zweige":[{"g":"ln"},{"g":"dateien","wenn":["wert:bestaetigt=true","wert:manuell=true","wert:zeitraum=true||hat:anr"]}]},
-   "verschieben":{"g":"plan","felder":["baustelleKey","kastenKey","key","schichtKey"]},
+   "verschieben":{"g":"plan","richtung":"auf","felder":["baustelleKey","kastenKey","key","schichtKey"]},
    "sonst":{"g":"-"}}',
  '{}',
  'Carte tag|bi -> Zuordnung ; une entree se juge entiere.')

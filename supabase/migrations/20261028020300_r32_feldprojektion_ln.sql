@@ -17,9 +17,15 @@
 --            { typ: "manuell", bestaetigt: true, … } ; dateiLoeschen : le
 --            fichier détaché (fileId → vide, freigegeben, freiTs,
 --            dateiPapierkorb), le reste de l'entrée intact
---   plan     duplication de Kasten et cascade de Baustelle : réindexer
---            (même semaine, même suite, autre bi, valeur égale hors
---            baustelleKey/kastenKey/key/schichtKey), retirer
+--   plan     PRÉCISION DU INHABER (27.10.2026, par la coordination) : « le plan
+--            ne déplace des entrées QUE quand on duplique ; sinon rien ; chaque
+--            domaine ne change que ses propres données ». Donc : réindexer vers
+--            un bi plus grand (même semaine, même suite, valeur égale hors
+--            baustelleKey/kastenKey/key/schichtKey) ; ni retirer, ni poser.
+--            Une cascade de Baustelle qui retire des LN est refusée au plan.
+--   Zeitraum / Baustelle : les entrées que ln et dateien posent (box
+--            manuelle von/bis/tage/baustelle, Hochladen von/bis/tage) sont
+--            reprises ENTIÈRES — tout but (période, chantier) passe.
 --   ganz     config.write : restauration, sortie d'usine
 -- Le domaine tankbeleg_zuordnung de la matrice n'écrit pas state:ln : aucune part.
 -- Le Sakra et le Mitarbeiter restent jugés par trg_15.
@@ -34,7 +40,7 @@ insert into public.app_state_feldgruppe (grundschluessel, gruppe, bereiche, rech
 ('state:ln', 'dateien', '{dateien}', '{}',
  'Postfach : deposer un LN (entree remplacee, forme ln_manager), Box manuelle, detacher un fichier.'),
 ('state:ln', 'plan', '{plan}', '{}',
- 'Duplication de Kasten, cascade de Baustelle : reindexer, retirer.'),
+ 'Duplication de Kasten : reindexer vers le haut, rien d autre (Inhaber, 27.10.2026).'),
 ('state:ln', 'ganz', '{}', '{config.write}',
  'Restauration / sortie d usine.')
 on conflict (grundschluessel, gruppe) do update
@@ -46,7 +52,7 @@ insert into public.app_state_feldprojektion (grundschluessel, form, leer, notiz)
    "neu":[{"g":"ln"},
           {"g":"dateien","wenn":["wert:st=hochgeladen","wert:quelle=ln_manager"]},
           {"g":"dateien","wenn":["wert:typ=manuell","wert:bestaetigt=true"]}],
-   "weg":[{"g":["ln","plan"]}],
+   "weg":[{"g":"ln"}],
    "wert":{"p":"wahl","zweige":[
      {"g":"ln"},
      {"g":"dateien","wenn":["wert:st=hochgeladen","wert:quelle=ln_manager"]},
@@ -55,7 +61,7 @@ insert into public.app_state_feldprojektion (grundschluessel, form, leer, notiz)
       "teile":{"fileId":{"p":"wahl","zweige":[{"g":"ln"},{"g":"dateien","nur_leer":true}]},
                "freigegeben":{"g":["ln","dateien"]},"freiTs":{"g":["ln","dateien"]},
                "dateiPapierkorb":{"g":["ln","dateien"]}}}]},
-   "verschieben":{"g":"plan","felder":["baustelleKey","kastenKey","key","schichtKey"]},
+   "verschieben":{"g":"plan","richtung":"auf","felder":["baustelleKey","kastenKey","key","schichtKey"]},
    "sonst":{"g":"-"}}',
  '{}',
  'Carte tag|bi|d et tag|bi|box -> LN.')

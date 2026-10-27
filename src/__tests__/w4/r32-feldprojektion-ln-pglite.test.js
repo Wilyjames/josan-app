@@ -39,11 +39,10 @@ const LN_PLAN = ["master", "chefin", "lnb", "einsatzleiter"];
 const HALTEN = {
   akzeptieren: LN, phaseSetzen: LN, neuZuordnen: LN, boxAkzeptieren: LN, dateiAnhaengen: LN, ablehnenAlsPostfach: LN,
   hochladen: DATEIEN, hochladenNeu: DATEIEN, boxManuell: DATEIEN, dateiLoeschen: DATEIEN,
-  dupReindex: LN_PLAN, kaskade: LN_PLAN,
+  dupReindex: LN_PLAN, kaskade: LN,   // Inhaber 27.10. : le plan ne retire rien
   zurueck: [...new Set([...DATEIEN, "kraftstoff"])],
 };
-// le plan sans ln : d'une réattribution (neuZuordnen), seul le retrait est sa part
-const TEIL = { neuZuordnen: { einsatzleiter: (z) => ohne(z, "KW43|2|0") } };
+const TEIL = {};
 
 let db;
 beforeAll(async () => { db = await r32Base(); }, 300000);
@@ -76,6 +75,12 @@ describe("la projection : par entrée et par champ", () => {
     await setzen(db, "state:ln", L());
     abgewiesen(await aendern(db, "teamleiter", "state:ln",
       (z) => ({ ...z, "KW43|2|0": { ...z["KW43|2|0"], st: "geprueft", quelle: "ln_manager" } })), "teamleiter");
+  });
+  it("le plan ne déplace que vers le haut (duplication) — la descente d'une cascade est refusée", async () => {
+    await setzen(db, "state:ln", L());
+    abgewiesen(await aendern(db, "einsatzleiter", "state:ln",
+      (z) => ({ "KW43|0|0": z["KW43|1|0"], "KW43|0|box": z["KW43|1|box"], "KW43|1|0": z["KW43|2|0"] })), "einsatzleiter");
+    expect((await lesen(db, "state:ln")).value).toEqual(L());
   });
   it("Ganz-Ersetzen : refusé au Postfach (il ne retire rien), la Geschäftsführung restaure", async () => {
     await setzen(db, "state:ln", L());
