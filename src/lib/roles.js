@@ -1583,7 +1583,7 @@ export const SCHREIB_BEREICHE = {
   //  lui, ouvert à tous, et la Geschäftsführung peut en retirer un profil
   //  comme de tout autre. Écrire le registre ENTIER (`aktenRepository.setzen`)
   //  reste l'affaire de « projekte ».
-  akte: { label: "Akte anlegen", standard: ALLE_PROFILE },
+  akte: { label: "Akte anlegen", standard: ALLE_PROFILE.filter((p) => p !== "qm") },   // 27.10.2026 R3.3 Inhaber-Entscheid : QM verliert schreiben.akte (Migration 20261029144000) — il garde checkliste_abzeichnen, qm_freigabe, nichtkonformitaet*.
   //  30.09.2026 — ENVOYER UN DOCUMENT DANS L'APP, les quatorze (Wortlaut 248,
   //  251). « oui pour tous les profils, continue » (Wilfrid) : l'envoi aux
   //  concernés par la cloche, PDF joint, est ouvert comme télécharger,
