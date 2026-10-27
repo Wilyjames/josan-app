@@ -9,8 +9,8 @@
 //  Puis le banc ROUGE sans la migration.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { setzen, lesen, upsert, aendern, R32_MIGRATIONEN } from "./_ma-schreiben.js";
-import { r32Base, PROFILE, ok, nein } from "./_r32.js";
+import { setzen, lesen, R32_MIGRATIONEN } from "./_ma-schreiben.js";
+import { r32Base, PROFILE, ok, nein, upsert, aendern } from "./_r32.js";
 
 const MIGRATION = "20261028020000_r32_feldprojektion_qualis.sql";
 const Q = () => [

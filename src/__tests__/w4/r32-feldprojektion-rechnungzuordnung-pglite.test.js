@@ -6,8 +6,8 @@
 //  profil. Hors de la matrice (dateien, ln) : refusé par la RLS de la clé.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { setzen, lesen, upsert, aendern } from "./_ma-schreiben.js";
-import { r32Base, PROFILE, ok, abgewiesen } from "./_r32.js";
+import { setzen, lesen } from "./_ma-schreiben.js";
+import { r32Base, PROFILE, ok, abgewiesen, upsert, aendern } from "./_r32.js";
 
 const MIGRATION = "20261028020200_r32_feldprojektion_rechnungzuordnung.sql";
 const R = () => ({

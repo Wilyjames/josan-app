@@ -125,7 +125,7 @@ vi.mock("@supabase/supabase-js", () => ({
   }),
 }));
 
-const roh = (text, p) => reihe(async () => (await G.db.query(text, p)).rows);
+const roh = (text, p) => reihe(async () => { await G.db.query("select set_config('request.jwt.claims', '', false)"); return (await G.db.query(text, p)).rows; });   // R3.2 : hors session (trg_17 projette toute écriture cliente)
 const voll = async (k) => JSON.parse((await roh("select value from public.app_state where key = $1", [k]))[0].value);
 const WERTE = {
   "state:fuelreq": {
@@ -392,8 +392,8 @@ describe("W4 · smoke par profil (vrais repositories, RLS de PGlite)", () => {
     const id = an.items.find((x) => x.titel === "R3.1").id;
     await als(DU.lnb, () => AN.alsGelesen({ id, leserId: "lnb", wann: "2026-10-27T10:00:00Z" }));
     expect(JSON.stringify(await voll("state:anschlag_lesungen"))).toMatch(/lnb/);
-    // koordination : tous les profils
-    await als(DU.qm, async () => { await S.sSet("state:koordination", { todos: [{ id: "r31", titel: "R3.1" }] }); });
+    // koordination : tous les profils (sauf le QM, lecteur)
+    await als(DU.lnb, async () => { await S.sSet("state:koordination", { todos: [{ id: "r31", titel: "R3.1" }] }); });   // W4 030300 ③ (Inhaber) : le QM ne l'écrit plus
     expect((await voll("state:koordination")).todos[0].id).toBe("r31");
     // kraftstoff : aucun des domaines — la base refuse, rien ne bouge
     for (const k of ["state:material", "state:fuhrpark", "state:anschlaege", "state:notation"]) {

@@ -58,7 +58,7 @@ describe("Dokumente & Befähigungen · le Fuhrpark pose le permis au lieu", () =
   it("⑥ le droit est nommé, semé sur les rôles fuhrpark.write, pas ailleurs", async () => {
     const mit = (await q("select rolle::text r from public.role_permissions where permission = 'sonder.fuehrerschein_pflegen' order by 1")).map((z) => z.r);
     const fw = (await q("select rolle::text r from public.role_permissions where permission = 'fuhrpark.write' order by 1")).map((z) => z.r);
-    expect(mit).toEqual(fw);
+    expect(mit).toEqual([...new Set([...fw, "geschaeftsfuehrung"])].sort());   // W4 (20261028030000) sème le standard du catalogue : master, chefin, fuhrpark
     expect(mit).toContain("fuhrpark");
     expect(mit).not.toContain("mitarbeiter");
     const src = (await q("select prosrc from pg_proc where proname = 'befaehigung_fuehrerschein_setzen'"))[0].prosrc;

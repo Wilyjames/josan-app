@@ -352,3 +352,22 @@ Ohne Daten-Bedarf: `lage`, `assistent`, `konto`, `showroom`.
 | `fix/r31-schreibmatrix-luecken` @ `12436c2d7` | A1 | Ohne Änderung genau 3 rot, alles andere unverändert: ② (nur S-Spalte von Fuhrpark, Notation, Material), Wächter „A1 · mesuré“, „A1 · hoch“ erfüllt. Mit den 3 neuen Zeilen, Wächter auf `false` und `it.fails`→`it`: **13 grün, 11 erwartet rot** (A2–A10, S1, S2 unverändert). Schreibende Bereiche wie im Fix gewollt: notation ∪ durchfuehrung ∪ plan, fuhrpark/material ∪ verwaltung ∪ plan (Client-Wege geprüft: `fuhrpark/repository.js:1651` torWache „fuhrpark“, Ausnahme `mitarbeiterEntfernt`; Material-Saat nur mit `darfSchreiben`). | 3 Zeilen + 2 Umkehrungen an RLS-Schreiben |
 | `fix/r31-stammdaten-pin` @ `63f96c63b` (geprüft als lokaler Merge mit `integration/r31` `754094be4`) | A2, A3, A8 (teilweise) | A2 und A3 **behoben**: die ganze Zeile `state:fuelreq` nur noch für master, chefin, kraftstoff, lohn; alle anderen bekommen eine Projektion ohne Lohnabzüge/Bewegungen/Rückzahlungen in €; Anträge: der Mitarbeiter sieht die eigenen ganz, bei anderen nur die Abwesenheit (Krank → „abwesend“, ohne Detail/fileId/Betrag), Krank-Details nur mit `personal.gesundheit_lesen`, € nur mit `lohn.betraege_lesen`. Stammdaten ohne PIN, ohne Personalteil fremder Fichen. A8: `app:stammdaten` und `state:finanzen` erledigt, `state:eventlog` bleibt désarmé → A8 bleibt `it.fails`. Neue Restlücke **A2b** (`konten[].saldo`). Meine Bank war in ③ zu streng: der Client liest für **jedes** Konto die Projektion, wenn die Zeile verborgen ist (`src/supabase.js:204`, `src/lib/kvEigen.js`). Korrigiert: ③ zählt eine Projektion als lesbar. Mit 5 neuen Tabellenzeilen, angepasster A2-Prüfung und A2/A3 `it.fails`→`it`: **15 grün, 10 erwartet rot**; im Merge-Baum `src/__tests__/w4/r31-ma-kraftstoff-alltag` grün. Merge-Konflikte: `src/__tests__/w4/rls-lesen-smoke-pglite.test.js` (beide Seiten hängen neue Tests ans Ende → beide behalten) und erzeugte Dateien (`manifest-abweichungen.json`, LIENS-*.json → neu erzeugen). | 5 Zeilen + 3 Änderungen an den Koordinator (für RLS-Lesen) |
 | Merge `fix/r31-stammdaten-pin` @ `7d29406fb` auf `integration/r31` `8e6253fd4` (dieser Branch) | A2, A2b, A3 | Alle drei behoben; Bank mit 5 neuen Tabellenzeilen, A2-Prüfung auf die vier ganzen Leser, A2/A2b/A3 `it.fails`→`it`: **16 grün, 9 erwartet rot**. Konflikte gelöst: `rls-lesen-smoke-pglite.test.js` = ihre Fassung + unser A1-Block (als ⑦), Manifest als Vereinigung, LIENS neu erzeugt. | Merge-Commit auf `fix/r31-rollen-16` |
+
+## Nachtrag R3.2 (27.10.2026) — nach W4-Rechte und R3.2-Feldprojektion
+
+Auf `integration/r32` gelten zusätzlich die Inhaber-Entscheide aus W4 (`20261028030000`–`030500`) und R3.2 E1 (`20261028020400`, `20261028050000`). Die Bank `rollen-16-pglite` misst den neuen Stand. Behoben und umgedreht:
+
+- **A5:** Die Stundensätze je Person sehen nur noch master, chefin und lohn (`030300` ②b).
+- **A6:** qm hat jetzt `plan.select`, `mitarbeiter.select` und `dokumentation.select`. Es fehlen ihm genau vier Schreibrechte, und das ist so entschieden (QM nur lesend, `030300` ③): `dokumentation.write`, `schreiben.dokument-senden`, `schreiben.dokumentation`, `schreiben.koordination`.
+- **A7:** Kein Menü ohne Tabellen-Leserecht mehr (`030200`).
+- **A9:** `rolle_v2` kennt alle 15 Profile (`030500`).
+- **S1:** Der Administrator hat alle Rechte (`030400`).
+
+Weitere Änderungen in der Tabelle:
+
+- **qm:** liest die Personalakte (`personal.select`, „QM liest alles, ohne € und Gesundheit“) und schreibt die Koordination nicht mehr.
+- **Gesundheitsdateien:** seit `20261027040800` scharf.
+- **Stammdaten:** lohn und kraftstoff schreiben ihre Part (`eS–`, R3.2 E1). Das geht über die Part-Tür (`app_state_eigen_schreiben`), die sich seit `20261028050000` wie die REST-Tür den `oeffnet`-Gruppen öffnet.
+- **ᵗ entfällt** überall, wo W4 das Tabellenrecht zum Menü gegeben hat.
+
+Offen bleiben A4, A8, A10 und S2 (`it.fails`).

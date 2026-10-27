@@ -112,7 +112,7 @@ describe("W4 — eine Quelle für alle Rechte", () => {
   it("① kein historisches Server-Recht ändert sich", () => {
     const k = (r) => r.rolle + "|" + r.permission;
     const neuePraefixe = /^(schreiben|ansicht|lesen|sonder)\./;
-    const alt = new Set(vorher.rows.map(k));
+    const alt = new Set(vorher.rows.filter((r) => !neuePraefixe.test(r.permission)).map(k));   // R3.1 (r31-schreibmatrix-luecken) sème déjà schreiben.* avant W4 : comparés par ① Alt = Neu
     const neu = new Set(vorher.nachW4.filter((r) => !neuePraefixe.test(r.permission)).map(k));
     expect([...neu].filter((x) => !alt.has(x))).toEqual([]);
     expect([...alt].filter((x) => !neu.has(x))).toEqual([]);

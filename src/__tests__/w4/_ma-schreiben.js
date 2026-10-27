@@ -122,3 +122,17 @@ export async function eigenAendern(db, wer, key, fn) {
     return { ok: true };
   } catch (e) { return { ok: false, code: e.code, message: String(e.message || e) }; }
 }
+
+/** R3.2 × R3.1 (27.10.2026) — ce que la session voit de la ligne par la RLS
+ *  (src/supabase.js `get` : visible → la ligne ; cachée → la part). */
+export async function zeileSichtbar(db, wer, key) {
+  return als(db, wer, async () => (await db.query("select 1 from public.app_state where key = $1", [key])).rows.length > 0);
+}
+/** Le `set` du client sur une clé lue en part, sans version attendue (écriture
+ *  inconditionnelle, comme `upsert`) : app_state_eigen_schreiben(key, wert, null). */
+export async function eigenSetzen(db, wer, key, wert) {
+  try {
+    await als(db, wer, () => db.query("select public.app_state_eigen_schreiben($1, $2, null)", [key, JSON.stringify(wert)]));
+    return { ok: true };
+  } catch (e) { return { ok: false, code: e.code, message: String(e.message || e) }; }
+}

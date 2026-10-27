@@ -27,7 +27,7 @@ const DISPO = ["master", "chefin", "teamleiter", "einsatzleiter", "unterkunft", 
   "kraftstoff", "fuhrpark", "verwaltung", "lohn", "material", "lnb", "projektmanager", "qm"];
 const DU = Object.fromEntries(DISPO.map((d, i) => [d, U(100 + i)]));
 const VOLL = ["master", "chefin"];
-const PERSONAL = ["master", "chefin", "teamleiter", "verwaltung"];               // personal.select | mitarbeiter.write
+const PERSONAL = ["master", "chefin", "teamleiter", "verwaltung", "qm"];         // personal.select | mitarbeiter.write (qm : W4 030300, QM liest alles)
 const LOHNTEIL = [...PERSONAL, "lohn"];                                          // + lohn.betraege_lesen
 
 const FICHE = (id, name, extra = {}) => ({ id, name, tel: "T-" + id, email: id + "@w4s.test", start: "Weg " + id,
@@ -134,13 +134,13 @@ describe("W4 · app:stammdaten projetée", () => {
     p = await eigen(MA1);
     p.value.mitarbeiter[1].name = "X";
     expect((await fehler(schreibt(MA1, p.value, p.version)))?.code).toBe("42501");
-    // Einsatzleitung (porte plan) : une fonction ; la part personnelle reste
+    // Einsatzleitung (porte plan) : une adresse de départ (R3.2 E1 : les fonctions sont à funktionen.write) ; la part personnelle reste
     p = await eigen(DU.einsatzleiter);
-    p.value.mitarbeiter[1].funktionen = ["sakra", "bahnerder"];
+    p.value.mitarbeiter[1].start = "Weg neu";
     p.value.mitarbeiter[1].pin = "erfunden";
     await schreibt(DU.einsatzleiter, p.value, p.version);
     s = await voll();
-    expect(s.mitarbeiter[1]).toEqual({ ...FICHE("ma-2", "Bert Beispiel"), funktionen: ["sakra", "bahnerder"] });
+    expect(s.mitarbeiter[1]).toEqual({ ...FICHE("ma-2", "Bert Beispiel"), start: "Weg neu" });
     // Verwaltung : une fiche neuve avec PIN — le PIN tombe, le reste passe
     p = await eigen(DU.verwaltung);
     p.value.mitarbeiter.push({ id: "ma-3", name: "Cem Neu", tel: "T-3", pin: "P-3", geburtstag: "2000-02-02" });
@@ -150,8 +150,8 @@ describe("W4 · app:stammdaten projetée", () => {
     expect(s.dispoPin).toBe("DP");
     // version périmée → collision ; un profil sans porte d'écriture → refus
     expect((await fehler(schreibt(DU.verwaltung, p.value, p.version)))?.code).toBe("PT409");
-    const k = await eigen(DU.kraftstoff);
-    expect((await fehler(schreibt(DU.kraftstoff, k.value, k.version)))?.code).toBe("42501");
+    const k = await eigen(DU.statistiker);   // R3.2 E1 : le Kraftstoff a sa part (fuelBudget, …) ; le Statistiker aucune
+    expect((await fehler(schreibt(DU.statistiker, k.value, k.version)))?.code).toBe("42501");
     await setze(WERT);
   });
 

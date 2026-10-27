@@ -123,41 +123,41 @@ const DOMAENEN = [
   ["Diagnose / Sicherungen", ["backup:x"], ["config.write"], ["diagnose"]],
 ];
 
-// 27.10.2026 — la table du document (Lesen·Schreiben·Menü, ᵗ = menu sans droit de table),
+// 27.10.2026 — la table du document (Lesen·Schreiben·Menü, ᵗ = menu sans droit de table) ; R3.2 : après W4 (030000–030500) et R3.2 E1, voir docs/W4-ROLLEN-16.md « Nachtrag R3.2 »,
 // colonnes dans l'ordre de ROLLEN.
 const ERWARTET = {
-  "Planung (Wochenplan)": "LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSMᵗ Ls·",
-  "Stammdaten (Personal-Fiche)": "LSM LSM e–M eSM e–– e–– e–– e–– e–– eSM e–– e–– e–– e–– e–– es·",
-  "Personalakte": "LS– LS– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– ––– ––·",
-  "Verwaltung (Dossiers, Urlaub, Schulung, PSA)": "LSM LSM LS– LS– L–– L–– L–– L–– L–– LSM LS– L–– L–– L–– L–Mᵗ e–·",
+  "Planung (Wochenplan)": "LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM Ls·",
+  "Stammdaten (Personal-Fiche)": "LSM LSM e–M eSM e–– e–– e–– eS– e–– eSM eS– e–– e–– e–– e–– es·",
+  "Personalakte": "LS– LS– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– L–– ––·",
+  "Verwaltung (Dossiers, Urlaub, Schulung, PSA)": "LSM LSM LS– LS– L–– L–– L–– L–– L–– LSM LS– L–– L–– L–– L–M e–·",
   "Gesundheit (AU/medizinisch)": "L–M L–M L–– L–– ––– ––– ––– ––– ––– L–M ––– ––– ––– ––– ––– ––·",
   "Lohn (Freigabe, Nachweis, Konfig)": "LSM LSM ––– L–M ––– ––– ––– ––– ––– ––– LSM ––– ––– ––– L–M ––·",
-  "Lohnsätze (Stundensätze je Person)": "LS– LS– ––– l–– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– L–– ––·",
+  "Lohnsätze (Stundensätze je Person)": "LS– LS– ––– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– ––·",
   "€ je Person (Monatsabschluss, Zeitbefunde)": "LS– LS– e–– e–– e–– e–– e–– e–– e–– e–– LS– e–– e–– e–– e–– e–·",
   "Lohnkosten (aggregiert)": "LSM LSM ––– L–– ––– ––– L–M ––– ––– ––– LS– ––– ––– L–– L–– ––·",
   "Büro-Stunden": "LS– LS– ––– L–– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– L–– ––·",
-  "Kraftstoff": "LsM LsM esM es– e–– e–– e–– LsM es– es– LsMᵗ e–– es– e–– e–Mᵗ es·",
-"Fuhrpark (Führerscheine, Protokolle)": "LSM LSM L–– LSMᵗ L–– L–M L–– L–M LSM LSM L–– L–– L–– L–– L–Mᵗ es·",
+  "Kraftstoff": "LsM LsM esM es– e–– e–– e–– LsM es– es– LsM e–– es– e–– e–M es·",
+"Fuhrpark (Führerscheine, Protokolle)": "LSM LSM L–– LSM L–– L–M L–– L–M LSM LSM L–– L–– L–– L–– L–M es·",
   "Notation (Bewertungen, Stellungnahmen)": "LSM LSM LSM LSM L–– L–– L–– L–– L–– L–– LS– L–– L–– L–– L–– es·",
-  "Verlauf (Journal)": "LSM LSM LSM LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LSMᵗ Ls·",
-  "Leistungsnachweise": "LSM LSM LSM LS– L–– L–– L–– LS– LS– LS– LS– L–– LSM L–– L–Mᵗ Ls·",
-  "Material": "LSM LSM L–M LSM L–– L–– L–– L–– L–– LS– L–– LSM L–– L–– L–Mᵗ Ls·",
-  "Unterkunft": "LSM LSM L–M LSM LSM L–M L–– L–– L–– LSM L–– L–– L–– L–– L–Mᵗ L–·",
-  "Fahrgemeinschaft": "LSM LSM L–M LSM L–M LSM L–– L–– LSM L–– L–– L–– L–– L–– L–Mᵗ L–·",
-  "Projekte & Nachträge": "LSM LSM L–M L–– L–– L–– LSM L–– L–– L–– L–– L–– L–– LSM L–Mᵗ ––·",
-  "Statistik & Kosten": "LsM LsM LsM Ls– Ls– Ls– LsM Ls– Ls– Ls– Ls– Ls– Ls– LsMᵗ Ls– L–·",
+  "Verlauf (Journal)": "LSM LSM LSM LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LSM Ls·",
+  "Leistungsnachweise": "LSM LSM LSM LS– L–– L–– L–– LS– LS– LS– LS– L–– LSM L–– L–M Ls·",
+  "Material": "LSM LSM L–M LSM L–– L–– L–– L–– L–– LS– L–– LSM L–– L–– L–M Ls·",
+  "Unterkunft": "LSM LSM L–M LSM LSM L–M L–– L–– L–– LSM L–– L–– L–– L–– L–M L–·",
+  "Fahrgemeinschaft": "LSM LSM L–M LSM L–M LSM L–– L–– LSM L–– L–– L–– L–– L–– L–M L–·",
+  "Projekte & Nachträge": "LSM LSM L–M L–– L–– L–– LSM L–– L–– L–– L–– L–– L–– LSM L–M ––·",
+  "Statistik & Kosten": "LsM LsM LsM Ls– Ls– Ls– LsM Ls– Ls– Ls– Ls– Ls– Ls– LsM Ls– L–·",
   "Finanzen (Erlöse)": "LSM LSM L–M LS– L–– L–– L–M L–– L–– L–– L–– L–– L–– L–– L–– ––·",
   "Anträge & Abwesenheiten": "LSM LSM eSM eSM eSM eSM eS– eS– eS– eSM eSM eS– eS– eS– eSM es·",
-  "Durchführung": "LSM LSM LSM LSM LS– LS– LS– LS– LS– LS– LSM LS– LS– LS– LSMᵗ Ls·",
+  "Durchführung": "LSM LSM LSM LSM LS– LS– LS– LS– LS– LS– LSM LS– LS– LS– LSM Ls·",
   "WhatsApp-Rückmeldungen": "LSM LSM LSM LSM LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– Ls·",
   "Nachrichten": "LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM Ls·",
   "Benachrichtigungen (Glocke)": "LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– Ls·",
-  "Koordination & Aufgaben": "LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM L–·",
+  "Koordination & Aufgaben": "LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM L–M L–·",
   "QM (Nichtkonformitäten, Freigaben)": "LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM Ls·",
-  "Berichte": "L–M L–M L–– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––Mᵗ ––·",
+  "Berichte": "L–M L–M L–– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– L–M ––·",
   "Entscheidungen": "LSM LSM LS– L–– L–– L–– LS– L–– L–– L–– L–– L–– L–– L–– L–M L–·",
   "Dateien & Datencenter": "LSM LSM LSM LSM L–M L–M L–M LSM LSM LSM LSM L–M LSM L–M L–M L–·",
-  "Bestätigungen": "LSM LSM LS– LS– LS– LS– LS– LS– LS– LSM LS– LS– LS– LS– LSMᵗ Ls·",
+  "Bestätigungen": "LSM LSM LS– LS– LS– LS– LS– LS– LS– LSM LS– LS– LS– LS– LSM Ls·",
   "Diagnose / Sicherungen": "LSM LS– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––·",
 };
 
@@ -268,14 +268,14 @@ afterAll(async () => { if (db) await db.close(); });
 const LOHN_JE_PERSON = ["master", "chefin", "lohn"];
 const dispoMit = (key) => ALLE_PROFILE.filter((d) => M.lesbar[d][key]);
 // 27.10.2026 — A7 tel que mesuré sur 17e3996d7 : menu → droit de table manquant.
-const BEKANNT_A7 = {
-  einsatzleiter: FZ.filter((v) => !["fzversicherung", "fzkosten"].includes(v)),
-  lohn: ["fuel"],
-  projektmanager: ["rentab"],
-  qm: ["plan", "quartal", "bilanz", "projekte", "ln", "bestaetigungen", "durchfuehrung", "dokumente", "schulungen",
-    "psakleidung", "material", "fzliste", "unterkunft", "fahrgemeinschaft", "fuel", "berichte", "verlauf"],
+const BEKANNT_A7 = {   // R3.2 : vide — W4 « Menü = Recht » (20261028030200) a donné à chaque menu son droit de table.
+  // avant (17e3996d7) :
+  //   einsatzleiter fz* sauf fzversicherung, fzkosten ;
+  //   lohn fuel ; projektmanager rentab ;
+  //   qm plan, quartal, bilanz, projekte, ln, bestaetigungen, durchfuehrung, dokumente, schulungen,
+  //      psakleidung, material, fzliste, unterkunft, fahrgemeinschaft, fuel, berichte, verlauf.
 };
-const A6_QM_FEHLT = ["dokumentation.select", "dokumentation.write", "mitarbeiter.select", "plan.select"];
+const A6_QM_FEHLT = ["dokumentation.write", "schreiben.dokument-senden", "schreiben.dokumentation", "schreiben.koordination"];   // R3.2 : W4 030300 ③ (QM nur lesend) ; avant : dokumentation.select/.write, mitarbeiter.select, plan.select
 const menueOhneTabelle = () => Object.fromEntries(ALLE_PROFILE
   .map((d) => [d, DISPO_ALLOW[d].filter((v) => tabFehlt(d, v).length)]).filter(([, l]) => l.length));
 
@@ -320,23 +320,23 @@ describe("W4 · les 16 rôles contre Release 3.1", () => {
   it("③ A7 est exactement la liste du document (rien de neu)", () => {
     expect(menueOhneTabelle()).toEqual(BEKANNT_A7);
   });
-  it.fails("A7 · Menü ⇒ Tabellen-Leserecht (einsatzleiter fz*, projektmanager rentab, qm, lohn fuel)", () => {
+  it("A7 · behoben (W4 030200) : Menü ⇒ Tabellen-Leserecht (einsatzleiter fz*, projektmanager rentab, qm, lohn fuel)", () => {
     expect(menueOhneTabelle()).toEqual({});
   });
 
   it("④ € je Person, Personalakte, Sicherungen : la ligne entière aux seuls ayants droit", () => {
     expect(dispoMit("state:monatsabschluss")).toEqual(LOHN_JE_PERSON);
     expect(dispoMit("state:zeitbefunde")).toEqual(LOHN_JE_PERSON);
-    expect(dispoMit("state:personalakte")).toEqual(["master", "chefin", "verwaltung"]);
+    expect(dispoMit("state:personalakte")).toEqual(["master", "chefin", "verwaltung", "qm"]);   // qm : personal.select, W4 030300 ② (QM liest alles, ohne € und Gesundheit)
     expect(dispoMit("backup:admin_reset:latest")).toEqual(["master", "chefin"]);
     for (const k of ["state:monatsabschluss", "state:zeitbefunde"]) expect(M.eigen.has(k), k).toBe(true);
   });
 
-  it("④ santé : personal.gesundheit_lesen nommé, fichiers désarmés en 3.1", async () => {
+  it("④ santé : personal.gesundheit_lesen nommé, fichiers armés en 3.2 (20261027040800)", async () => {
     const wer = Object.keys(M.rechte).filter((r) => M.rechte[r].has("personal.gesundheit_lesen")).sort();
     expect(wer).toEqual(["administrator", "einsatzleiter", "geschaeftsfuehrung", "teamleiter", "verwaltung"]);
     const z = (await q("select scharf from public.app_state_lesematrix where grundschluessel = '#gesundheitsdateien'"))[0];
-    expect(z.scharf).toBe(false);
+    expect(z.scharf).toBe(true);
   });
 
   it("④ le Mitarbeiter ne lit aucune ligne personnelle entière ; sa part sans collègue", async () => {
@@ -423,25 +423,25 @@ describe("W4 · les 16 rôles contre Release 3.1", () => {
     expect(ohne).toEqual([]);
   });
 
-  it.fails("A5 · mittel : Stundensätze je Person nur master/chefin/lohn (qm, einsatzleiter)", () => {
+  it("A5 · behoben (W4 030300 ②b) : Stundensätze je Person nur master/chefin/lohn (qm, einsatzleiter)", () => {
     expect(dispoMit("state:lohnsaetze")).toEqual(LOHN_JE_PERSON);
     expect(dispoMit("state:lohnkonditionen")).toEqual(LOHN_JE_PERSON);
   });
 
-  it("A6 · mesuré : qm manque exactement quatre droits que les 14 autres ont", () => {
+  it("A6 · mesuré : qm manque exactement quatre droits que les 14 autres ont (des écritures, par décision)", () => {
     const andere = ALLE_PROFILE.filter((d) => d !== "qm").map((d) => M.rechte[srv(d)]);
     const gemein = [...andere[0]].filter((p) => andere.every((s) => s.has(p)));
     expect(gemein.filter((p) => !hat("qm", p)).sort()).toEqual(A6_QM_FEHLT);
   });
-  it.fails("A6 · mittel : qm hat plan.select, mitarbeiter.select, dokumentation.select/.write", () => {
-    for (const p of A6_QM_FEHLT) expect(hat("qm", p), p).toBe(true);
+  it("A6 · behoben (W4 030300) : qm hat plan.select, mitarbeiter.select, dokumentation.select — .write nicht (nur lesend)", () => {
+    for (const p of ["plan.select", "mitarbeiter.select", "dokumentation.select"]) expect(hat("qm", p), p).toBe(true); expect(hat("qm", "dokumentation.write")).toBe(false);
   });
 
   it.fails("A8 · niedrig : der Mitarbeiter liest Journal, Stammdaten, Erlöse nicht ganz (désarmé)", () => {
     for (const k of ["state:eventlog", "app:stammdaten", "state:finanzen"]) expect(M.lesbar.mitarbeiter[k], k).toBe(false);
   });
 
-  it.fails("A9 · niedrig : rolle_v2 kennt die 15 Profile", async () => {
+  it("A9 · behoben (W4 030500) : rolle_v2 kennt die 15 Profile", async () => {
     for (const d of ALLE_PROFILE) expect((await q("select public.rolle_v2($1) r", [d]))[0].r, d).toBe(srv(d));
   });
 
@@ -450,7 +450,7 @@ describe("W4 · les 16 rôles contre Release 3.1", () => {
   });
 
   // 27.10.2026 — SOLL du Inhaber (document, section 7).
-  it.fails("S1 · Administrator hat alle Rechte (3.1 : lohnklaerung.antworten, material.status, personalkosten.select fehlen)", () => {
+  it("S1 · behoben (W4 030400) : Administrator hat alle Rechte (3.1 : lohnklaerung.antworten, material.status, personalkosten.select fehlten)", () => {
     const alle = new Set(Object.values(M.rechte).flatMap((s) => [...s]));
     expect([...alle].filter((p) => !hat("master", p)).sort()).toEqual([]);
   });

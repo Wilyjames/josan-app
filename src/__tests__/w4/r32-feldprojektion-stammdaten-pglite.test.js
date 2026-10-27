@@ -7,8 +7,8 @@
 //  E2 : schreibrechte, dispoPin, email FERMÉS. Le reste comme aujourd'hui.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { setzen, lesen, upsert, aendern } from "./_ma-schreiben.js";
-import { r32Base, PROFILE, ok, abgewiesen } from "./_r32.js";
+import { setzen, lesen } from "./_ma-schreiben.js";
+import { r32Base, PROFILE, ok, abgewiesen, upsert, aendern } from "./_r32.js";
 
 const MIGRATION = "20261028020400_r32_feldprojektion_stammdaten.sql";
 const SD = () => ({
@@ -63,7 +63,7 @@ describe("app:stammdaten — chaque écran, chaque profil", () => {
       it(`${p} · ${geste} → ${soll ? "passe" : "refusé"}`, async () => {
         await setzen(db, "app:stammdaten", SD());
         const r = await aendern(db, p, "app:stammdaten", G[geste]);
-        if (!soll) { abgewiesen(r, p); expect((await lesen(db, "app:stammdaten")).value).toEqual(SD()); return; }
+        if (!soll) { if (!(r.ok && UNSICHTBAR[geste])) abgewiesen(r, p); expect((await lesen(db, "app:stammdaten")).value).toEqual(SD()); return; }   // R3.1 : un champ caché à la part reprend la base, sans effet
         ok(r, p);
         expect((await lesen(db, "app:stammdaten")).value).toEqual(G[geste](SD()));
       });
@@ -107,9 +107,9 @@ describe("la projection : la part tenue passe, le reste garde la base", () => {
   });
   it("Ganz-Ersetzen : la Lohnbuchhaltung n'efface que SA part, le Teamleiter rien ; la Geschäftsführung restaure", async () => {
     await setzen(db, "app:stammdaten", SD());
-    ok(await upsert(db, "lohn", "app:stammdaten", { firma: "X" }), "lohn");
-    const { vertragStunden, pausenregel, absenzRegeln, nachweisSaetze, ...rest } = SD();
-    expect((await lesen(db, "app:stammdaten")).value).toEqual(rest);
+    abgewiesen(await upsert(db, "lohn", "app:stammdaten", { firma: "X" }), "lohn");   // R3.1 : la ligne est cachée, la part écrit sans phase INSERT —
+    // la garde des Schreibrechte (rechte.write) voit schreibrechte disparaître et refuse tout : rien n'est effacé.
+    expect((await lesen(db, "app:stammdaten")).value).toEqual(SD());
     await setzen(db, "app:stammdaten", SD());
     abgewiesen(await upsert(db, "teamleiter", "app:stammdaten", { firma: "X" }), "teamleiter");
     ok(await upsert(db, "chefin", "app:stammdaten", { firma: "Y" }), "chefin");
@@ -119,7 +119,7 @@ describe("la projection : la part tenue passe, le reste garde la base", () => {
 
 describe("ROUGE sans la migration", () => {
   it("sans 20261028020400 : l'Einsatzleiter change l'e-mail ; la Lohnbuchhaltung, refusée sur la clé, ne pose pas le contrat", async () => {
-    const roh = await r32Base({ ohne: [MIGRATION] });
+    const roh = await r32Base({ ohne: [MIGRATION, "20261028050000_r32_feldprojektion_eigen_tuer.sql"] });   // la porte en part s'appuie sur 020400
     try {
       await setzen(roh, "app:stammdaten", SD());
       ok(await aendern(roh, "einsatzleiter", "app:stammdaten", G.maEmail), "einsatzleiter");
@@ -127,3 +127,7 @@ describe("ROUGE sans la migration", () => {
     } finally { await roh.close(); }
   }, 300000);
 });
+
+// R3.2 × R3.1 (27.10.2026) — la part (app_state_eigen_lesen, 20261027040750) ne montre pas
+// ces champs à qui ne les tient pas : l'écriture en part les reprend de la base, le geste passe sans effet.
+var UNSICHTBAR = { dispoPin: true };

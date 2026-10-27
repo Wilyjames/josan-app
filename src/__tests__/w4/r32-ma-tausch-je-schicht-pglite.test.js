@@ -5,7 +5,7 @@
 //  (SCHICHT_HAT_SCHON_ANTRAG) est tenue par le serveur.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { baseAufbauen, setzen, lesen, schreiben } from "./_ma-schreiben.js";
+import { baseAufbauen, setzen, lesen, eigenAendern } from "./_ma-schreiben.js";
 import { schichtOrt } from "../../data/schichtTor.js";
 
 const BERT_OFFEN = { id: "t-bert", typ: "tausch", mitarbeiterId: "bert-b", name: "Bert Brandt",
@@ -19,7 +19,7 @@ afterAll(async () => { if (db) await db.close(); });
 
 async function versuch(vorher, neu) {
   await setzen(db, "state:sonstige_antraege", { antraege: vorher, checkins: [] });
-  return schreiben(db, "anna", "state:sonstige_antraege", { antraege: [...vorher, neu], checkins: [] });
+  return eigenAendern(db, "anna", "state:sonstige_antraege", (v) => ({ ...v, antraege: [...((v && v.antraege) || []), neu] }));   // R3.1 (040780) : la ligne est cachée au MA, il écrit SA part (kvEigen)
 }
 
 describe("R3.2 · trg_15_app_state_ma_tausch", () => {

@@ -50,7 +50,7 @@ export const REST_LESBAR = [
 /** Clés écartées mais jugées par une branche NOMMÉE de app_state_schreibbar. */
 const EIGENE_ZWEIGE = ["state:verwaltung", "state:woerterbuch", "state:nachweis"];
 
-const soll = (key) => new Set(LUECKEN[key].flatMap((b) => SCHREIB_BEREICHE[b].standard));
+const soll = (key) => new Set(LUECKEN[key].flatMap((b) => standardNachW4(b)));   // W4 : décisions du Inhaber (fin de fichier)
 const uid = (i) => `00000000-0000-4000-8000-0000031a${String(i).padStart(4, "0")}`;
 const MA = uid(99);
 
@@ -116,7 +116,7 @@ describe("R3.1 · Schreibmatrix-Lücken", () => {
         .map((x) => x.r);
       const erw = (await q(
         "select distinct public.rolle_aus_drole('dispo', d)::text as r from unnest($1::text[]) d order by 1",
-        [SCHREIB_BEREICHE[b].standard])).map((x) => x.r);
+        [standardNachW4(b)])).map((x) => x.r);
       expect(ist, b).toEqual(erw);
       expect(ist, b).toContain("administrator");
     }
@@ -165,3 +165,11 @@ describe("R3.1 · Schreibmatrix-Lücken", () => {
     expect(r).toBeNull();
   });
 });
+
+// R3.2 (27.10.2026) — W4 « QM sieht alles, nur lesend » (20261028030300 ③, Inhaber-Entscheid) :
+// le QM perd ces domaines d'écriture, en DONNÉES (role_permissions), le standard du code restant
+// la valeur d'usine. Le semis et l'urteil suivent la base décidée.
+function standardNachW4(b) {
+  const qmEntzogen = ["ln_anforderung", "dokumentation", "koordination", "dokument-senden"];
+  return SCHREIB_BEREICHE[b].standard.filter((d) => !(d === "qm" && qmEntzogen.includes(b)));
+}

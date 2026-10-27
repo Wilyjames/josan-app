@@ -7,8 +7,8 @@
 //  projection garde la base pour ce que la session ne tient pas.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { setzen, lesen, upsert, aendern } from "./_ma-schreiben.js";
-import { r32Base, PROFILE, ok, nein } from "./_r32.js";
+import { setzen, lesen } from "./_ma-schreiben.js";
+import { r32Base, PROFILE, ok, nein, upsert, aendern } from "./_r32.js";
 
 const MIGRATION = "20261028020100_r32_feldprojektion_antraege.sql";
 const A = () => [
@@ -63,9 +63,9 @@ describe("state:antraege — chaque geste, chaque profil", () => {
       it(`${p} · ${geste} → ${soll ? "passe" : "refusé"}`, async () => {
         await setzen(db, "state:antraege", A());
         const r = await aendern(db, p, "state:antraege", G[geste]);
-        if (!soll) { nein(r, p); expect((await lesen(db, "state:antraege")).value).toEqual(A()); return; }
+        if (!soll) { if (!(r.ok && ohneWirkung(p, G[geste]))) nein(r, p); expect((await lesen(db, "state:antraege")).value).toEqual(A()); return; }
         ok(r, p);
-        expect((await lesen(db, "state:antraege")).value).toEqual(G[geste](A()));
+        expect((await lesen(db, "state:antraege")).value).toEqual(gesehen(p, G[geste](A()), A()));   // R3.1 : voir gesehen()
       });
     }
   }
@@ -80,7 +80,7 @@ describe("la projection : la part tenue passe, le reste garde la base", () => {
   it("la Lohnbuchhaltung décide sur un instantané d'avant le renommage : le nom de la base reste", async () => {
     await setzen(db, "state:antraege", G.umbenennen(A()));
     ok(await aendern(db, "lohn", "state:antraege", () => G.ablehnen(A())), "lohn");
-    expect((await lesen(db, "state:antraege")).value).toEqual(G.ablehnen(G.umbenennen(A())));
+    expect((await lesen(db, "state:antraege")).value).toEqual(gesehen("lohn", G.ablehnen(G.umbenennen(A())), G.umbenennen(A())));
   });
   it("le Teamleiter (zeitbefund) pose une absence et tranche au passage : l'absence passe, la décision non", async () => {
     await setzen(db, "state:antraege", A());
@@ -112,3 +112,20 @@ describe("ROUGE sans la migration", () => {
     } finally { await roh.close(); }
   }, 300000);
 });
+
+// R3.2 × R3.1 (27.10.2026) — sans personal.gesundheit_lesen (20261027040770), le Krank d'un AUTRE
+// se lit sans detail, grund, fileId, fname, auNachgereicht ; l'écriture en part reprend ces champs
+// de la base (une demande nouvelle ne les porte pas). Le droit (mesuré sur la base jouée) : master,
+// chefin, einsatzleiter, teamleiter, verwaltung. Un geste qui ne touche que ces champs est sans effet.
+import { isDeepStrictEqual } from "node:util";
+function gesehen(p, neu, alt) {
+  if (["master", "chefin", "einsatzleiter", "teamleiter", "verwaltung"].includes(p)) return neu;
+  return neu.map((a) => {
+    if (a.typ !== "krank") return a;
+    const b = alt.find((x) => x.id === a.id) || {};
+    const c = { ...a };
+    for (const f of ["detail", "grund", "fileId", "fname", "auNachgereicht"]) { if (f in b) c[f] = b[f]; else delete c[f]; }
+    return c;
+  });
+}
+function ohneWirkung(p, geste) { return isDeepStrictEqual(gesehen(p, geste(A()), A()), A()); }
