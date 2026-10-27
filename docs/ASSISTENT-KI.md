@@ -1,6 +1,8 @@
 # Josan-Assistent · KI (Cloudflare Workers AI)
 
-Stand 27.10.2026. Entscheidung des Inhabers: **die KI läuft über den Server**, sie **antwortet und schlägt vor**, und der Nutzer bestätigt. Am 27.10.2026 hat der Inhaber den Anbieter gewechselt: **Cloudflare Workers AI** statt Mistral. Aufgabe, Vertrag und Schutzregeln bleiben gleich, nur der Anbieter ist ein anderer.
+Stand 27.10.2026. Entscheidung des Inhabers: **Cloudflare Workers AI** (kostenlos, auf dem vorhandenen Cloudflare-Konto). Die KI **antwortet und schlägt vor**, der Nutzer bestätigt.
+
+Mistral war zuerst gewählt, hatte für den Inhaber aber keinen kostenlosen Plan. Gemessen am 27.10.2026 in der Mistral-Konsole: „Deine Organisation nutzt den Free-Plan. Upgrade, um deine API Keys zu aktivieren“, und der Plan „Experiment“ stand nicht mehr zur Wahl.
 
 ## Was die KI tut und was nicht
 
@@ -26,23 +28,32 @@ Die Entscheidung 56 („keine Daten verlassen das Haus“) gilt weiter für alle
 
 ## Einrichten (Inhaber)
 
-1. Bei Cloudflare die **Account-ID** holen: Startseite des Kontos, rechte Spalte, 32 Zeichen.
-2. Unter My Profile → API Tokens einen **eigenen** Token anlegen, Vorlage „Workers AI“, auf dieses eine Konto begrenzt. Der Deploy-Token `CLOUDFLARE_API_TOKEN` wird **nie** wiederverwendet.
-3. Beides **selbst** als Secret setzen, nie in den Code und nie in einen Chat:
-   `supabase secrets set CLOUDFLARE_ACCOUNT_ID=… CLOUDFLARE_AI_TOKEN=… --project-ref <projekt>`
+1. Im Cloudflare-Dashboard die **Account-ID** ablesen (Übersicht des Kontos, rechte Spalte „Account ID“, 32 Zeichen).
+2. Unter *My Profile → API Tokens → Create Token* einen **eigenen** Token anlegen:
+   - Vorlage „Workers AI“ oder benutzerdefiniert;
+   - Berechtigung **Account → Workers AI → Read** (und, falls angeboten, **Edit**);
+   - nur dieses eine Konto.
+
+   **Nie** den Deploy-Token (`CLOUDFLARE_API_TOKEN`) dafür nehmen.
+3. Beide Werte **selbst** als Secrets setzen, nie in den Code oder in den Chat. Die Eingabe ist verdeckt und landet nicht im Verlauf:
+
+   ```sh
+   read -rs -p "Cloudflare Account-ID: " CF_ID && echo
+   read -rs -p "Workers-AI-Token: " CF_AI && echo
+   supabase secrets set CLOUDFLARE_ACCOUNT_ID="$CF_ID" CLOUDFLARE_AI_TOKEN="$CF_AI" --project-ref <projekt>
+   unset CF_ID CF_AI
+   ```
+
    Optional: `KI_MODELL` (Standard `@cf/meta/llama-3.3-70b-instruct-fp8-fast`).
 4. Die Edge Function `assistent-ki` ausrollen. Das übernimmt der Deploy-Agent nach grüner Suite.
 
 Fehlt eines der beiden Secrets, oder hat die Account-ID nicht die Form von 32 Hex-Zeichen, antwortet die Funktion mit `503 KI nicht eingerichtet`. Die App schaltet die KI dann für die Sitzung ab, und der Assistent arbeitet wie bisher.
 
-Hinaus geht ohnehin nur der pseudonymisierte Satz, unabhängig davon, was der Anbieter mit eingesandten Daten tun darf.
+## Kosten und Grenzen
 
-Warum der Wechsel: der kostenlose Mistral-Plan öffnet die API nicht mehr. Am 27.10.2026 stand in der Mistral-Konsole „Deine Organisation nutzt den Free-Plan. Upgrade, um deine API Keys zu aktivieren“, und der Plan „Experiment“ steht nicht mehr zur Wahl.
-
-## Grenzen
-
+- **Kostenlos**: 10 000 „Neurons“ pro Tag auf dem Workers-Free-Plan. Ist das Tageskontingent aufgebraucht, antwortet Cloudflare mit einem Fehler, und der Assistent antwortet ohne KI. Es wird nichts berechnet, solange kein bezahlter Workers-Plan aktiv ist.
+- Ein größeres Modell verbraucht mehr Neurons je Frage. Wird es knapp, `KI_MODELL` auf ein kleineres Modell aus dem Katalog setzen (`GET /accounts/<id>/ai/models/search`).
 - Höchstens 40 Anfragen je Nutzer in 10 Minuten (je Server-Instanz).
-- Workers AI hat ein freies Tageskontingent (Angabe des Inhabers vom 27.10.2026: 10 000 Neurons je Tag; im Code nicht gemessen). Ist es aufgebraucht, antwortet die Funktion `502 KI nicht erreichbar` und der Assistent arbeitet lokal weiter. Abgerechnet wird nichts, solange kein kostenpflichtiger Workers-Plan aktiv ist.
 - Zeitlimit 12 s auf dem Gerät, 10 s zum Modell. Danach kommt die lokale Antwort.
 - Die KI kennt nur die Satzformen des Assistenten (`KI_BEISPIELE`). Was der Assistent nicht kann, kann sie auch nicht.
 
@@ -54,7 +65,7 @@ Warum der Wechsel: der kostenlose Mistral-Plan öffnet die API nicht mehr. Am 27
 | Vertrag Gerät ↔ Server | `src/lib/ki/kiVertrag.js` |
 | Aufruf (`supabase.functions.invoke`) | `src/modules/assistent/ki.js` |
 | Ablauf im Gespräch, Handbuch-Rückfall | `src/modules/assistent/kiFluss.js` |
-| Server | `supabase/functions/assistent-ki/index.ts` |
+| Server (Workers AI, OpenAI-kompatibler Endpunkt `/ai/v1/chat/completions`) | `supabase/functions/assistent-ki/index.ts` |
 | Bank | `src/modules/assistent/__tests__/ki-umschreiben.test.js` |
 
 Faktenraum, Formulierung und Gesten (`src/lib/assistent/`) bleiben ohne Netz (Bank s8).

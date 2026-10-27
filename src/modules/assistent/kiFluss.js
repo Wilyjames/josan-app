@@ -1,6 +1,6 @@
 // ============================================================
-//  27.10.2026 — L'IA DU JOSAN-ASSISTENT (choix de Wilfrid : « Mistral via
-//  serveur », « Répondre + proposer »), ET LES MANUELS ENFIN BRANCHÉS.
+//  27.10.2026 — L'IA DU JOSAN-ASSISTENT (choix de Wilfrid : « Cloudflare
+//  Workers AI », « Répondre + proposer »), ET LES MANUELS ENFIN BRANCHÉS.
 //
 //  Quand le moteur local ne comprend pas une phrase :
 //   ① l'IA la REFORMULE en une phrase de la maison (modules/assistent/ki.js,
@@ -24,7 +24,7 @@ export function kiBereitFuer(ki) { return typeof ki === "function" && kiBereit()
 export function kiVerstanden(f, satz, sprache) {
   const t = (x) => ttFor(sprache, x);
   return { ...f, saetze: [{ schluessel: "ki_verstanden", werte: null, text: `${t("Verstanden als")}: „${satz}“`,
-    quelle: "ki", quelleText: t("KI (Mistral) — nur umformuliert"), grenze: true }, ...(f.saetze || [])] };
+    quelle: "ki", quelleText: t("KI — nur umformuliert"), grenze: true }, ...(f.saetze || [])] };
 }
 
 export function handbuchAntwort(q, e, sprache) {
@@ -50,7 +50,7 @@ export async function kiNachdenken({ ki, q, w0, sprache, jetzt, gross, zaehler, 
   const id = `a${zaehler.current}`;
   const t = (x) => ttFor(sprache, x);
   const warten = { id, text: q, e: { erkannt: false }, denkt: true, zeit: (jetzt || new Date()).toISOString(),
-    f: { sprache, art: "antwort", gesten: [], saetze: [{ schluessel: "ki_denkt", werte: null, text: t("Josan denkt nach …"), quelle: "ki", quelleText: t("KI (Mistral)"), grenze: true }] } };
+    f: { sprache, art: "antwort", gesten: [], saetze: [{ schluessel: "ki_denkt", werte: null, text: t("Josan denkt nach …"), quelle: "ki", quelleText: t("KI"), grenze: true }] } };
   setErgebnis(null);
   setFaden((alt) => (gross ? [...alt, warten] : [warten]));
   setText(""); setReiter("gespraech");

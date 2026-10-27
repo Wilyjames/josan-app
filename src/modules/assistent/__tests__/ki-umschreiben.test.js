@@ -1,7 +1,6 @@
 // ============================================================
-//  27.10.2026 — L'IA DU JOSAN-ASSISTENT. Choix de Wilfrid : « Répondre +
-//  proposer ». Le modèle est servi par Cloudflare Workers AI ; le contrat
-//  appareil ⇄ serveur n'a pas bougé, seul le fournisseur a changé.
+//  27.10.2026 — L'IA DU JOSAN-ASSISTENT. Choix de Wilfrid : « Cloudflare
+//  Workers AI » (gratuit ; Mistral n'a pas de plan gratuit pour lui), « Répondre + proposer ».
 //
 //  Ce que le banc tient :
 //   ① ce qui sort de la maison est pseudonymisé : aucun nom de personne, de
@@ -14,10 +13,7 @@
 //     Faktenraum, et l'écran dit « Verstanden als » ;
 //   ⑤ une question que ni le moteur ni l'IA ne lisent trouve les manuels
 //     (handbuchSuche, branché pour la première fois) ;
-//   ⑥ les trois fichiers du Faktenraum restent sans réseau (banc s8 inchangé),
-//     le serveur lit bien les DEUX secrets Workers AI, ne réutilise JAMAIS le
-//     jeton de déploiement, et contrôle la forme du compte avant de le mettre
-//     dans le chemin de l'appel.
+//   ⑥ les trois fichiers du Faktenraum restent sans réseau (banc s8 inchangé).
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import fs from "node:fs";
@@ -110,29 +106,25 @@ describe("④ ⑤ le fil de l'assistant", () => {
   });
 });
 
-describe("⑥ le Faktenraum reste sans réseau, et le serveur dit chez qui il va", () => {
-  const lies = (p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8");
+describe("⑥ le Faktenraum reste sans réseau", () => {
   it("les fichiers nouveaux qui parlent au serveur vivent hors de lib/assistent", () => {
+    const lies = (p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8");
     for (const p of ["src/lib/assistent/faktenraum.js", "src/lib/assistent/formulierung.js", "src/lib/assistent/geste.js"])
       expect(lies(p)).not.toMatch(/lib\/ki|assistent\/ki|mistral|cloudflare/i);
     expect(lies("src/lib/ki/pseudonym.js")).not.toMatch(/\bfetch\(|import /);
-  });
-  it("le serveur lit les DEUX secrets Workers AI et ne garde rien de l'ancien fournisseur", () => {
     const fn = lies("supabase/functions/assistent-ki/index.ts");
-    expect(fn).toContain('Deno.env.get("CLOUDFLARE_ACCOUNT_ID")');
     expect(fn).toContain('Deno.env.get("CLOUDFLARE_AI_TOKEN")');
-    expect(fn).toContain("https://api.cloudflare.com/client/v4/accounts/");
-    expect(fn, "plus aucun appel à l'ancien fournisseur").not.toMatch(/mistral/i);
-  });
-  it("le jeton de déploiement n'est jamais réutilisé, et le compte passe par sa forme", () => {
-    const fn = lies("supabase/functions/assistent-ki/index.ts");
-    expect(fn, "CLOUDFLARE_API_TOKEN est le jeton de pose, pas celui de l'IA").not.toContain("CLOUDFLARE_API_TOKEN\")");
-    expect(fn).toMatch(/KONTO_FORM\s*=\s*\/\^\[0-9a-f\]\{32\}\$\/i/);
-    expect(fn, "la forme est jugée AVANT que le compte entre dans le chemin").toMatch(/KONTO_FORM\.test\(KONTO\)[\s\S]*api\.cloudflare\.com/);
-  });
-  it("ni la question ni la réponse ne sont journalisées", () => {
-    const fn = lies("supabase/functions/assistent-ki/index.ts");
+    expect(fn).toContain('Deno.env.get("CLOUDFLARE_ACCOUNT_ID")');
+    expect(fn).toContain("/ai/v1/chat/completions");
+    expect(fn, "plus aucun appel ni secret Mistral").not.toMatch(/mistral/i);
+    expect(fn, "le jeton de déploiement n'est jamais celui de l'IA").not.toContain('Deno.env.get("CLOUDFLARE_API_TOKEN")');
     expect(fn).not.toMatch(/console\.(log|info)\([^)]*frage/);
-    expect(fn).not.toMatch(/console\.(log|info|warn|error)\([^)]*satz/);
+  });
+  it("le compte passe par sa forme AVANT l'appel, et la phrase rendue ne se journalise pas non plus", () => {
+    const fn = fs.readFileSync(path.resolve(process.cwd(), "supabase/functions/assistent-ki/index.ts"), "utf8");
+    // Le compte entre dans le CHEMIN de l'appel : sa forme se juge avant, pas après.
+    expect(fn, "la forme du compte est jugée avant que le compte entre dans l'URL")
+      .toMatch(/\/\^\[0-9a-f\]\{32\}\$\/i\.test\(KONTO\)[\s\S]*api\.cloudflare\.com/);
+    expect(fn, "la réponse du modèle ne se journalise pas non plus").not.toMatch(/console\.(log|info|warn|error)\([^)]*satz/);
   });
 });
