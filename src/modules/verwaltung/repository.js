@@ -32,7 +32,7 @@ import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
 // 11.09.2026 — le catalogue des fonctions est la SOURCE des Prüfungsscheine :
 // ajouter une fonction au Nachweis ajoutera son Schein (sauf si la table des
 // fusions la fait couvrir par le Schein d'une autre, comme SA W par SA).
-import { FUNKTIONS_KATALOG, FRUEHERE_KUERZEL, FRUEHERE_NAMEN, funktionsKuerzel, funktionsLabel } from "../../lib/funktionen.js";
+import { FUNKTIONS_KATALOG, FRUEHERE_KUERZEL, FRUEHERE_NAMEN, funktionsKuerzel, funktionsLabel } from "../../lib/funktionen.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; // W4 · 27.10.2026
 // n°473 : la MEME garde du catalogue que `funktionenBestaetigen` et que
 // l ecran de la Zuordnung — une fonction ecrite ici part au miroir SQL,
 // qui ne connait pas les anciennes graphies (voir le banc n°473).
@@ -240,7 +240,6 @@ import { darfSchreiben, schreibRechteAktuell, SCHREIB_BEREICHE, DOKUMENTREGEL_RO
 // repartait dans chaque sauvegarde. L'effaceur vit chez l'écrivain de l'index
 // (`lib/files.js`), la porte l'appelle — elle ne recopie pas sa discipline.
 import { dateiEntfernen } from "../../lib/files.js";
-import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 /** 04.09.2026 — QUI REPREND UNE EINSATZ-FREIGABE DÉJÀ TRANCHÉE.
  *  La liste n'est pas un arbitrage : c'est EXACTEMENT celle que l'écran

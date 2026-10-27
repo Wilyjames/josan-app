@@ -52,3 +52,16 @@ Rückfall: Solange die Tabelle nicht geladen ist (Demo, offline, Bank) oder ein 
 ## 5. Client-Inventar
 
 Vollständige Liste (70 RECHT-, 4 SPIEGEL-Treffer, ~300 Bereichsaufrufe, ~655 Adress-Zeilen) im Anhang `docs/W4-RECHTE-INVENTAR-CLIENT.md`; Spalte „Nach W4“ unten.
+
+## 6. Stand nach W4 (Client)
+
+* Über die lebende Tabelle (einstellbar): alle 49 Schreib-Bereiche, 68 Menüs, 9 Wochenbilanz-Blöcke, 6 Mitteilungsthemen und 41 Sonderrechte. Darunter Vollzugriff, Verdienst € je Person bzw. eigener Verdienst, Mitarbeiter-Stammdaten, Einladen, Sperrregel, Führerscheine, Betriebsregeln, Josan-Bilanz, Datencenter alles, Schicht nachbearbeiten, Note korrigieren, Verwaltungs-Rückweg, Zeit abrechnen/Nachtrag, Ist-Freigabe, Korrektur gesehen, Chat aller Abteilungen, Koordination, Vorschläge, Postfach LN/Rechnung/Tankbeleg/Foto, Anträge sehen und entscheiden (krank/Urlaub/sonstige), Unterkunft-Suche, Doku aller Abteilungen, Wochenabschluss, Woche abrechnen, Ist bestätigen, Gewinn, Plan mit Auto, Lohnschätzung, WA-Bestätigung, fehlendes Geld, alle Postfächer und Werksreset.
+* Test `src/lib/__tests__/w4-rechte-listen-gleich-katalog.test.js`: Jede Rückfall-Liste im Code entspricht dem Katalog-Standard, damit die Saat 1:1 bleibt.
+* **Bewusst fest im Code** (durch Inhaber-Wortlaut-Tests gepinnt): Kraftstoff-Leitstand `kann`/`canParam` [master, chefin, kraftstoff] (Tankanfragen-Bänke), System-Health nur `drole==="master"` (n304), „Anzeige — Standard für alle“ nur master (Hausstandard; serverseitig `anzeige.write`). Für eine Umstellung braucht es einen Fachentscheid; die Bänke müssten dann angepasst werden.
+* **Nicht umgestellt** (Unterschriftszonen und Identität, keine Rechte): LNW-Vorgesetzter, Checklisten-Signaturen, Sakra-Kanal-Mitglieder, Tutorial-Ansicht, Default-Rollen in Props.
+* **Inhaber 27.10.2026**: „La modification des droits dans l'app doit être EXCLUSIVEMENT réservée à l'admin.“ `rechte.write` ist nur beim Administrator, fest, und `rechte_setzen` verweigert jede Änderung daran. Die Rolle Administrator vergibt oder entzieht nur der Administrator (Edge `admin-accounts`). Betriebsregeln (Funktionen, Kombinationen, Vorschau-Horizont) bleiben 1:1 bei master/chefin/teamleiter (`sonder.betriebsregeln`).
+* Nachbar-Lose: Ihre Permission-Namen (RLS-Lesen, RLS-Schreiben, DB-2, W3, R3.2) kommen automatisch in den Katalog (Trigger `trg_rechte_katalog_nachziehen`); deutsche Texte stehen in der W4-Migration.
+
+## 7. Ausführung
+
+PGlite-Bänke grün. Staging und Prod setzt nur der Deploy-Agent um, in der Reihenfolge `20261027100000` → `20261027100100`, danach die Edge Functions `admin-accounts`, `konfig` und `backfill`. Der Client (Bundle) darf vorher oder nachher kommen: Ohne Server-Tabelle gilt der Code-Standard, ein noch nicht gesätes Recht fällt ebenfalls auf den Code-Standard zurück.

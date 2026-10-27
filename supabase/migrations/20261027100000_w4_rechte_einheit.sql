@@ -202,7 +202,6 @@ insert into public.rechte_katalog (recht, art, gruppe, label, erklaerung, standa
   ('sonder.antrag_sonstige', 'sonder', 'Kommunikation', 'Sonstige Anträge entscheiden', 'Entscheidet über die übrigen Anträge.', array['chefin', 'teamleiter', 'master']::text[], array['master']::text[]),
   ('sonder.uk_suche_sehen', 'sonder', 'Unterkunft & Fahrten', 'Unterkunft: Suchaufgaben sehen', 'Sieht die Tafel der offenen Unterkunfts-Suchen.', array['unterkunft']::text[], array['master']::text[]),
   ('sonder.doku_alle_abteilungen', 'sonder', 'Protokoll', 'Dokumentation aller Abteilungen', 'Erstellt die Dokumentation für jede Abteilung, nicht nur die eigene.', array['master', 'chefin']::text[], array['master']::text[]),
-  ('sonder.kraftstoff_leitstand', 'sonder', 'Kraftstoff', 'Kraftstoff-Leitstand bearbeiten', 'Bearbeitet den Kraftstoff-Leitstand und seine Parameter (Wochenbilanz Block 04).', array['master', 'chefin', 'kraftstoff']::text[], array['master']::text[]),
   ('sonder.wochenabschluss_sehen', 'sonder', 'Planung', 'Wochen-Abschluss sehen', 'Sieht im Monat den Block „Wochen-Abschluss“.', array['master', 'chefin', 'einsatzleiter']::text[], array['master']::text[]),
   ('sonder.woche_abrechnen', 'sonder', 'Planung', 'Woche als abgerechnet markieren', 'Markiert eine Woche als abgerechnet oder setzt sie zurück.', array['master', 'chefin']::text[], array['master']::text[]),
   ('sonder.ist_bestaetigen', 'sonder', 'Planung', 'Ist-Zeiten bestätigen (Monat)', 'Bestätigt offene Ist-Zeiten im Monatsblock.', array['master', 'chefin', 'einsatzleiter']::text[], array['master']::text[]),
@@ -442,9 +441,6 @@ insert into public.role_permissions (rolle, permission) values
   ('unterkunft', 'sonder.uk_suche_sehen'),
   ('administrator', 'sonder.doku_alle_abteilungen'),
   ('geschaeftsfuehrung', 'sonder.doku_alle_abteilungen'),
-  ('administrator', 'sonder.kraftstoff_leitstand'),
-  ('geschaeftsfuehrung', 'sonder.kraftstoff_leitstand'),
-  ('kraftstoff', 'sonder.kraftstoff_leitstand'),
   ('administrator', 'sonder.wochenabschluss_sehen'),
   ('geschaeftsfuehrung', 'sonder.wochenabschluss_sehen'),
   ('einsatzleiter', 'sonder.wochenabschluss_sehen'),
@@ -1135,7 +1131,11 @@ insert into public.rechte_katalog (recht, art, gruppe, label, erklaerung) values
   ('verwaltung.daten_lesen', 'lesen', 'Personal & Kosten', 'Verwaltungs-Daten vollständig lesen', 'Liest alle Daten der Verwaltung.'),
   ('verlauf.alle_lesen', 'lesen', 'Protokoll', 'Verlauf aller lesen', 'Sieht im Verlauf alle Einträge; ohne dieses Recht nur die eigenen.'),
   ('lohn.betraege_lesen', 'lesen', 'Lohn', 'Lohnbeträge je Person (Server)', 'Der Server liefert Euro-Beträge je Person (Monatsabschluss, Zeitbefunde, Lohnabrechnungen, Lohnbuch). Gehört zu „Verdienst € je Person sehen“.'),
-  ('abschluss.summen_lesen', 'lesen', 'Lohn', 'Monatssummen und Rentabilität lesen', 'Liest die Summen und die Rentabilität im Monatsfoto.')
+  ('abschluss.summen_lesen', 'lesen', 'Lohn', 'Monatssummen und Rentabilität lesen', 'Liest die Summen und die Rentabilität im Monatsfoto.'),
+  ('lohn.saetze_lesen', 'lesen', 'Lohn', 'Stundensätze und Lohnkonditionen lesen', 'Liest Stundensätze und Lohnkonditionen.'),
+  ('personal.gesundheit_lesen', 'lesen', 'Personal & Kosten', 'Gesundheitsunterlagen lesen', 'Liest AU-Bescheinigungen und medizinische Dokumente; der Mitarbeiter liest seine eigenen immer.'),
+  ('lohn.vertragsstunden_pflegen', 'schreiben', 'Lohn', 'Vertragsstunden pflegen', 'Pflegt die vertraglichen Wochenstunden (Stundenkonto nach Vertrag).'),
+  ('kraftstoff.doppelbeleg_freigeben', 'sonder', 'Kraftstoff', 'Doppelten Tankbeleg freigeben', 'Gibt einen echten Zweit-Tankbeleg frei, der sonst als Doppel abgewiesen würde; Grund ist Pflicht.')
 on conflict (recht) do update set art = excluded.art, gruppe = excluded.gruppe, label = excluded.label, erklaerung = excluded.erklaerung;
 
 -- Un droit semé plus tard (une migration d'un autre lot) entre au catalogue

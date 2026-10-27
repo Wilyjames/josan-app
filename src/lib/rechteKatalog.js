@@ -126,7 +126,6 @@ export const SONDERRECHTE = Object.freeze([
     ["sonder.antrag_sonstige", "Kommunikation", "Sonstige Anträge entscheiden", "Entscheidet über die übrigen Anträge.", ["chefin", "teamleiter", "master"]],
     ["sonder.uk_suche_sehen", "Unterkunft & Fahrten", "Unterkunft: Suchaufgaben sehen", "Sieht die Tafel der offenen Unterkunfts-Suchen.", ["unterkunft"]],
     ["sonder.doku_alle_abteilungen", "Protokoll", "Dokumentation aller Abteilungen", "Erstellt die Dokumentation für jede Abteilung, nicht nur die eigene.", ["master", "chefin"]],
-    ["sonder.kraftstoff_leitstand", "Kraftstoff", "Kraftstoff-Leitstand bearbeiten", "Bearbeitet den Kraftstoff-Leitstand und seine Parameter (Wochenbilanz Block 04).", ["master", "chefin", "kraftstoff"]],
     ["sonder.wochenabschluss_sehen", "Planung", "Wochen-Abschluss sehen", "Sieht im Monat den Block „Wochen-Abschluss“.", ["master", "chefin", "einsatzleiter"]],
     ["sonder.woche_abrechnen", "Planung", "Woche als abgerechnet markieren", "Markiert eine Woche als abgerechnet oder setzt sie zurück.", ["master", "chefin"]],
     ["sonder.ist_bestaetigen", "Planung", "Ist-Zeiten bestätigen (Monat)", "Bestätigt offene Ist-Zeiten im Monatsblock.", ["master", "chefin", "einsatzleiter"]],
