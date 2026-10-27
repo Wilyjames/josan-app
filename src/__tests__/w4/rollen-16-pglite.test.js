@@ -153,7 +153,8 @@ const ERWARTET = {
   // r35 (20261029180000, E4) : le Mitarbeiter lit sa part (ses mouvements ; ceux des autres sans personne).
   "Material": "LSM LSM L–M LSM L–– L–– L–– L–– L–– LS– L–– LSM L–– L–– L–M es·",
   "Unterkunft": "LSM LSM L–M LSM LSM L–M L–– L–– L–– LSM L–– L–– L–– L–– L–M L–·",
-  "Fahrgemeinschaft": "LSM LSM L–M LSM L–M LSM L–– L–– LSM L–– L–– L–– L–– L–– L–M L–·",
+  // r35 Nachzug (20261029180100) : le Mitarbeiter ne lit plus les propositions (part vide).
+  "Fahrgemeinschaft": "LSM LSM L–M LSM L–M LSM L–– L–– LSM L–– L–– L–– L–– L–– L–M e–·",
   "Projekte & Nachträge": "LSM LSM L–M L–– L–– L–– LSM L–– L–– L–– L–– L–– L–– LSM L–M ––·",
   "Statistik & Kosten": "LsM LsM LsM Ls– Ls– Ls– LsM Ls– Ls– Ls– Ls– Ls– Ls– LsM LsM L–·",
   "Finanzen (Erlöse)": "LSM LSM L–M LS– L–– L–– L–M L–– L–– L–– L–– L–– L–– L–– L–M ––·",

@@ -1385,7 +1385,7 @@ async function ausstandSendenIntern(){
     // n°404 : ce qu'une session morte a refusé ne repart pas seul. Il reste
     // dans la file (rien n'est perdu), visible (`wartetAufBestaetigung`), et
     // part au premier `ausstandSenden` qui suit `ausstandBestaetigen(key)`.
-    if(o[key]&&HALTEGRUENDE.has(o[key].grund)){try{if(await ausstandSelbstErledigen(key,o[key])==="gesendet")gesendet++;}catch(f){if(istSitzungTot(f)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");abbruch={grund:"sitzung_tot",key};break;}if(!netzFehler)netzFehler=key;}continue;}
+    if(o[key]&&teilWartet(o[key]))continue;if(o[key]&&HALTEGRUENDE.has(o[key].grund)){try{if(await ausstandSelbstErledigen(key,o[key])==="gesendet")gesendet++;}catch(f){if(istSitzungTot(f)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");abbruch={grund:"sitzung_tot",key};break;}if(!netzFehler)netzFehler=key;}continue;}
     try{
       // 03.09.2026, agents — LE REJEU PORTE LA VERSION LUE, PLUS UN BOOLEEN.
       // `true` ne satisfaisait ni `erwartung.v != null` ni `erwartung.da`
@@ -1400,7 +1400,7 @@ async function ausstandSendenIntern(){
       // S085-4 : on retient CE qu'on envoie, pour ne retirer de la file que
       // cela — et pas une saisie arrivee entre-temps.
       const gesendetJson=o[key].json;
-      const r=await seriellSchreiben(key,async()=>await window.storage.set(key,o[key].json,o[key].erw));
+      const r=await seriellSchreiben(key,async()=>{await teilVorlesen(key);return await window.storage.set(key,o[key].json,o[key].erw);});   // r35 : la part d'abord (fin du fichier)
       // S50 (05.09) — le rejeu qui PASSE fait avancer la version du serveur.
       // Sans ce souvenir, une seconde saisie hors ligne sur la même clef
       // repartirait avec l'attente d'AVANT le rejeu et se ferait refuser pour
@@ -1455,7 +1455,7 @@ async function ausstandSendenIntern(){
         // ligne raconte l'arrêt, elle ne compte pas les clés une à une.
         if(!abbruch)abbruch={grund:"kollision",key};
         console.warn("[storage] Kollision beim Nachsenden — wartet auf Bestaetigung:",key);continue;}
-      if(istVerweigert(e)){let sort="offen";try{sort=await ausstandSelbstErledigen(key,{...o[key],grund:"verweigert"},{schonAbgelehnt:true});}catch{/* la corbeille n'a pas pris : le filet prend la suite */}if(sort!=="beiseitegelegt"){ausstandGrundSetzen(key,"verweigert");zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};console.warn("[storage] vom Server abgelehnt beim Nachsenden — wartet auf Bestaetigung:",key);}continue;}   /* ABW-REFUS-MUET-NACHSENDEN-01 : le filet, borné au cas où la corbeille n'a pas pris — voir en fin de fichier */
+      if(istVerweigert(e)&&teilSchluessel(key)){teilVerweigertMerken(key);zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};continue;}if(istVerweigert(e)){let sort="offen";try{sort=await ausstandSelbstErledigen(key,{...o[key],grund:"verweigert"},{schonAbgelehnt:true});}catch{/* la corbeille n'a pas pris : le filet prend la suite */}if(sort!=="beiseitegelegt"){ausstandGrundSetzen(key,"verweigert");zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};console.warn("[storage] vom Server abgelehnt beim Nachsenden — wartet auf Bestaetigung:",key);}continue;}   /* ABW-REFUS-MUET-NACHSENDEN-01 : le filet, borné au cas où la corbeille n'a pas pris — voir en fin de fichier */
       // S89 — la clef reste en file avec son motif « netz » (rien n'est perdu,
       // rien n'est envoyé deux fois) ; on retient seulement LAQUELLE a lâché.
       if(!netzFehler)netzFehler=key;
@@ -2448,4 +2448,55 @@ export async function sGetPraefixMit(rohPraefix, jetons){
     catch{/* idem `sGetPraefix` : une tranche abîmée n'emporte pas la lecture */}
   }
   return {zeilen,abgeschnitten:!!(r&&r.abgeschnitten)};
+}
+
+// ============================================================
+//  r35 (27.10.2026) — LA FILE D'UNE CLÉ « À PART » NE SE PERD PLUS.
+//
+//  Depuis 20261029180000, le Mitarbeiter lit plan:week, msgs, material,
+//  anwesen, ln, psaq… par SA part (lib/kvEigen.js) et y écrit par
+//  `app_state_eigen_schreiben` — à condition que la session SACHE qu'elle a lu
+//  la part (mémoire `eigenGelesen` de supabase.js, en mémoire seulement). Un
+//  rechargement l'efface : une saisie hors ligne (LN, matériel, demande)
+//  rejouée AVANT toute lecture partait par REST, la ligne lui est cachée, le
+//  serveur refusait — et la corbeille la mettait de côté. Sur un chantier,
+//  c'est une saisie perdue.
+//   ① avant de rejouer une telle clé, on lit la part une fois
+//     (`window.storage.teilVorlesen`) : la mémoire est posée, l'envoi passe ;
+//   ② refusée quand même : elle RESTE dans la file, motif `teil_verweigert`,
+//     visible au bandeau (« konnte nicht gesendet werden — erneut
+//     versuchen »), jamais à la corbeille ; elle repart seule après
+//     TEIL_PAUSE_MS, ou tout de suite par `teilErneutSenden`.
+//  En fin de fichier : `storage.js` est cité par numéro de ligne.
+//  Banc : lib/__tests__/r35-offline-teil-nachsenden.test.js
+// ============================================================
+const TEIL_PAUSE_MS=5*60*1000;
+function teilSchluessel(key){
+  const s=typeof window!=="undefined"?window.storage:null;
+  return !!(s&&typeof s.teilSchluessel==="function"&&s.teilSchluessel(key));
+}
+async function teilVorlesen(key){
+  const s=typeof window!=="undefined"?window.storage:null;
+  if(s&&typeof s.teilVorlesen==="function"&&teilSchluessel(key))await s.teilVorlesen(key);
+}
+function teilWartet(eintrag){
+  return !!eintrag&&eintrag.grund==="teil_verweigert"&&Number.isFinite(eintrag.teilAm)&&Date.now()-eintrag.teilAm<TEIL_PAUSE_MS;
+}
+function teilVerweigertMerken(key){
+  const o=ausstandLesen();
+  if(!o[key])return;
+  ausstandSchreiben({...o,[key]:{...o[key],grund:"teil_verweigert",teilAm:Date.now()}});
+  console.warn("[storage] Teil-Schreibung abgelehnt — bleibt in der Warteschlange:",key);
+}
+/** Les saisies d'une clé « à part » que le serveur a refusées : elles restent
+ *  dans la file, le bandeau les dit. */
+export function teilAbgelehnteSchreibungen(){
+  return ausstehendeSchreibungen().filter((x)=>x.grund==="teil_verweigert");
+}
+/** « Erneut versuchen » : la pause tombe, la file repart maintenant. */
+export async function teilErneutSenden(){
+  const o=ausstandLesen();let n=false;
+  for(const k of Object.keys(o))if(o[k]&&o[k].grund==="teil_verweigert"){o[k]={...o[k],teilAm:0};n=true;}
+  if(n)ausstandSchreiben({...o});
+  return ausstandSenden();
 }

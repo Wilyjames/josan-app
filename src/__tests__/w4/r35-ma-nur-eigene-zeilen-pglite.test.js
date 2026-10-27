@@ -20,6 +20,8 @@ import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 
 const MIGRATION = "20261029180000_r35_ma_nur_eigene_zeilen.sql";
+// Ohne den Fix : auch der Nachzug (180100) fehlt, er baut auf 180000.
+const NACH_R35 = [MIGRATION, "20261029180100_r35_ma_fahrgemeinschaft_nachzug.sql"];
 const MA1 = "00000000-0000-4000-8000-0000035a0001";
 const MASTER = "00000000-0000-4000-8000-0000035a0002";
 // Fremde Namen — und Carlas Kontaktdaten : in stammdaten zeigt der alte Stand die
@@ -119,7 +121,7 @@ const zaehle = (wert) => {
 async function bauen(mitFix) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
-  for (const f of migrationsListe()) if (mitFix || f !== MIGRATION) await spielen(db, f);
+  for (const f of migrationsListe()) if (mitFix || !NACH_R35.some((m) => f === m)) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   const q = async (sql, p) => (await db.query(sql, p)).rows;

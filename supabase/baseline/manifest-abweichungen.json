@@ -1592,6 +1592,14 @@
       "koerper:app_state_ma_verborgen(p_key text)",
       "koerper:app_state_ma_woche_zellen(p_w jsonb)",
       "koerper:app_state_ma_wochen_zellen(p_praefix text, p_tags text[], p_id text, p_name text)"
+    ],
+    "20261029180100": [
+      "funktion:app_state_ma_fahrt_sicht(p_wert jsonb, p_id text, p_name text)",
+      "funktion:app_state_ma_fg_probleme_sicht(p_wert jsonb, p_id text, p_name text)",
+      "funktion:app_state_ma_lese_urteil(p_key text)",
+      "koerper:app_state_ma_fahrt_sicht(p_wert jsonb, p_id text, p_name text)",
+      "koerper:app_state_ma_fg_probleme_sicht(p_wert jsonb, p_id text, p_name text)",
+      "koerper:app_state_ma_lese_urteil(p_key text)"
     ]
   }
 }

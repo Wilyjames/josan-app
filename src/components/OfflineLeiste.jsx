@@ -14,7 +14,7 @@
 import { useEffect, useState } from "react";
 import { tt } from "../i18n.js";
 import { C } from "../styles.js";
-import { ausstehendeSchreibungen, ausstandSenden, ausstandBeimStart, ausstandBestaetigen, ausstandVerwerfen, ausstehendeFremdeKonten, aufSchreiben, modus } from "../lib/storage.js";
+import { ausstehendeSchreibungen, ausstandSenden, ausstandBeimStart, ausstandBestaetigen, ausstandVerwerfen, ausstehendeFremdeKonten, aufSchreiben, modus, teilAbgelehnteSchreibungen, teilErneutSenden } from "../lib/storage.js";
 import { MA_ANSICHT_SPERRWORT } from "../lib/roles.js"; import { haltGrundSatz, haltZeile, schluesselText } from "../lib/kollisionsText.js"; // 14.10.2026 : le bandeau dit POURQUOI une saisie attend (collision, refus) ; la session morte ne retient plus
 // 05.09.2026 · S33 bord (2) — la MÊME leçon que le n°166, un cran plus haut :
 // ce que la session précédente a laissé à moitié ne se rattrape que si
@@ -110,6 +110,10 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   // r35 (27.10.2026) : une projection vide d'une clé qui a des données se DIT (kvEigen.js#quelleFehltMelden).
   const [quelleFehlt, setQuelleFehlt] = useState(() => quelleFehltListe());
   useEffect(() => aufQuelleFehlt(setQuelleFehlt), []);
+  // r35 (27.10.2026) : une saisie d'une clé « à part » refusée au rejeu reste dans la file et se DIT
+  // (storage.js, fin du fichier : teil_verweigert) — même en ligne, avec « Erneut versuchen ».
+  const [teilAb, setTeilAb] = useState(() => { try { return teilAbgelehnteSchreibungen(); } catch { return []; } });
+  const teilZaehlen = () => { try { setTeilAb(teilAbgelehnteSchreibungen()); } catch { /* file illisible */ } };
   // Le motif est nommé UNE fois, pour les trois gestes (rejeu automatique,
   // « Prüfen & senden ») — voir le pavé S41 plus bas ; déclaré avant l'effet
   // qui s'en sert.
@@ -119,7 +123,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
     if (modus() !== "team") return undefined;
     const zaehlen = () => {
       setOffen(ausstehendeSchreibungen().length);   // des CLES, jamais des ecrans (n°429)
-      const w = ausstehendeSchreibungen().filter((x) => x.wartetAufBestaetigung); setWartend(w.length); setGruende([...new Set(w.map((x) => x.grund))]); setHalt(w);
+      const w = ausstehendeSchreibungen().filter((x) => x.wartetAufBestaetigung); setWartend(w.length); setGruende([...new Set(w.map((x) => x.grund))]); setHalt(w); teilZaehlen();
       // Une lecture ratée ne doit pas faire disparaître le bandeau : on garde
       // ce qu'on a déjà su, plutôt que d'annoncer « rien » par ignorance.
       try { setFremd(ausstehendeFremdeKonten()); } catch { /* file illisible */ }
@@ -221,7 +225,17 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
     </div>) : null;
   // S86 : « rien à dire » inclut désormais la file d'un AUTRE compte — sinon
   // le bandeau se taisait précisément dans le cas qu'il vient d'apprendre.
-  if (fehltHinweis && online && !offen && !fremd.length) return fehltHinweis;   // r35 : « Quelle fehlt » passe avant le silence
+  const teilHinweis = teilAb.length > 0 ? (
+    <div className="off-leiste no-print" role="alert" style={{ background: C.amber }}>
+      <span className="off-punkt" />
+      <b>{teilAb.length} {teilAb.length === 1 ? tt("Eingabe konnte nicht gesendet werden") : tt("Eingaben konnten nicht gesendet werden")}</b>
+      <span>{teilAb.map((x) => schluesselText(x.key).text).join(", ")} — {tt("sie bleiben gespeichert. Erneut versuchen?")}</span>
+      <button className="off-btn" disabled={busy || nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
+        onClick={() => { teilErneutSenden().catch((e) => console.warn("[warteschlange] erneut", e)).finally(teilZaehlen); }}>
+        {tt("Erneut versuchen")}</button>
+    </div>) : null;
+  const r35Hinweis = (fehltHinweis || teilHinweis) ? <>{teilHinweis}{fehltHinweis}</> : null;
+  if (r35Hinweis && online && !offen && !fremd.length) return r35Hinweis;   // r35 : « Quelle fehlt » et la saisie refusée passent avant le silence
   if (online && !offen && !fremd.length) return null;
   // ============================================================
   //  16.10 puis 22.10.2026 · ORDRE DE WILFRID — « je ne veux plus voir ces
@@ -235,7 +249,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   //  ligne grise dit que l'écran montre du déjà-chargé, sans aucun bouton :
   //  c'est un fait à savoir, pas une question.
   // ============================================================
-  if (online && fehltHinweis) return fehltHinweis;
+  if (online && r35Hinweis) return r35Hinweis;
   if (online) return null;
 
   // ============================================================
@@ -270,7 +284,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
       for (const x of ausstehendeSchreibungen()) if (x.wartetAufBestaetigung) ausstandBestaetigen(x.key);
       const r = await ausstandSenden();
       setOffen(r.offen);
-      const w = ausstehendeSchreibungen().filter((x) => x.wartetAufBestaetigung); setWartend(w.length); setGruende([...new Set(w.map((x) => x.grund))]); setHalt(w);
+      const w = ausstehendeSchreibungen().filter((x) => x.wartetAufBestaetigung); setWartend(w.length); setGruende([...new Set(w.map((x) => x.grund))]); setHalt(w); teilZaehlen();
       // S41 : la personne a RELU et dit oui. Si la session est encore morte,
       // elle doit l'apprendre ici — pas le découvrir à un chiffre qui n'a
       // pas bougé, ni sur l'écran de choix de profil où la session morte
@@ -311,7 +325,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
     try {
       const r = await ausstandVerwerfen(key, a.text, wer());
       setOffen(ausstehendeSchreibungen().length);
-      const w = ausstehendeSchreibungen().filter((x) => x.wartetAufBestaetigung); setWartend(w.length); setGruende([...new Set(w.map((x) => x.grund))]); setHalt(w);
+      const w = ausstehendeSchreibungen().filter((x) => x.wartetAufBestaetigung); setWartend(w.length); setGruende([...new Set(w.map((x) => x.grund))]); setHalt(w); teilZaehlen();
       setMeldung(r && r.ok ? tt("Eingabe verworfen — sie liegt im Papierkorb.") : tt((r && r.fehler) || "Nichts wurde verworfen"));
     } finally { setBusy(false); }
   };
