@@ -21409,7 +21409,7 @@
      "porte": "lohnkostenRepository.hinterlegen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/lohnkosten.js:198",
+     "zeile": "src/modules/statistik/lohnkosten.js:200",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -21531,7 +21531,7 @@
      "porte": "lohnkostenRepository.hinterlegen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/lohnkosten.js:198",
+     "zeile": "src/modules/statistik/lohnkosten.js:200",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",

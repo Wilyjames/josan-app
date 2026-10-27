@@ -127,7 +127,9 @@ describe("S257 · rouge par manque de recette · S258 · rouge par coûts multip
     const p = prognoseRechnen({ erloesIst: 50000, erloesOffen: 10000, kostenIst: 40000,
       restKosten: 5000, tageGelaufen: 20, tageRest: 10 });
     expect(p.kostenEnde, "40000 + 5000 + (40000/20)×10").toBe(65000);
-    expect(p.erloesEnde).toBe(60000);
+    // 27.10.2026 R3.3 Inhaber-Entscheid (Etappe 2, 2): Prognose symmetrisch — der Erlös läuft im selben Tagesrhythmus weiter wie die Kosten.
+    // vorher 60000 (nur 50000 + 10000 offen) ; jetzt + (50000/20)×10 = 85000.
+    expect(p.erloesEnde).toBe(85000);
   });
   it("sans temps couru, on ne projette rien — on additionne ce qu'on sait", () => {
     const p = prognoseRechnen({ erloesIst: 100, kostenIst: 80, restKosten: 10 });

@@ -42,6 +42,7 @@ beforeAll(async () => {
     await db.query("insert into public.profiles (id, email, role, drole) values ($1, $2, 'dispo', $3)", [id, drole + "-r33@test", drole]);
   }
   messung.schreibenKosten = (await q("select rolle::text as r from public.role_permissions where permission = 'schreiben.kosten' order by 1")).map((x) => x.r);
+  messung.ablage = (await q("select rolle::text as r from public.role_permissions where permission = 'schreiben.lohnkosten_ablage' order by 1")).map((x) => x.r);
   messung.saetze = (await q("select rolle::text as r from public.role_permissions where permission = 'lohnsatz.select' order by 1")).map((x) => x.r);
   messung.server = {};
   for (const drole of Object.keys(IDS)) {
@@ -64,13 +65,17 @@ describe("R3.3 — Ablage des Lohnkosten-Aggregats je Rolle (Messung)", () => {
     expect(messung.server.master).toBe("ok");
     expect(messung.server.chefin).toBe("ok");
   });
-  it("GEMELDET: Lohn hat die Sätze, die Datenbank nimmt die Ablage an — aber der Client-Wächter (schreiben.kosten) verweigert sie", () => {
+  // 27.10.2026 R3.3 Inhaber-Entscheid — UMGEDREHT. Vorher (gemeldet): Lohn hatte die Sätze, die
+  // Datenbank nahm an, aber der Client-Wächter schreiben.kosten verweigerte still. Jetzt: das Recht
+  // schreiben.lohnkosten_ablage (administrator, geschaeftsfuehrung, lohn) entscheidet auf BEIDEN Seiten.
+  it("Lohn legt ab: das Recht schreiben.lohnkosten_ablage trägt Client und Datenbank", () => {
     expect(messung.saetze).toContain("lohn");
+    expect(messung.ablage).toEqual(["administrator", "geschaeftsfuehrung", "lohn"]);
     expect(messung.server.lohn).toBe("ok");
-    expect(messung.schreibenKosten).not.toContain("lohn");
   });
-  it("der Statistiker (ohne Sätze) kann nichts Falsches ablegen: die Datenbank verweigert", () => {
-    expect(messung.saetze).not.toContain("statistiker");
+  it("eine Rolle ohne das Recht wird abgewiesen (statistiker — auch mit schreiben.kosten)", () => {
+    expect(messung.schreibenKosten).toContain("statistiker");
+    expect(messung.ablage).not.toContain("statistiker");
     expect(messung.server.statistiker).toMatch(/^verweigert/);
   });
 });

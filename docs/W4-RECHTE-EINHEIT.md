@@ -268,6 +268,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `schreiben.entscheidung` Entscheidungen umsetzen | schreiben | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `schreiben.entscheidung_vorschlag` Entscheidungen vorschlagen & berichtigen | schreiben | ✓ | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | · | · | · | · |
 | `schreiben.kosten` Kosten-Zuordnung | schreiben | ✓ | ✓ | · | · | · | · | ✓ | · | · | · | · | · | · | · | · | · |
+| `schreiben.lohnkosten_ablage` Lohnkosten-Ablage (Statistik) | schreiben | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
 | `schreiben.fahrgemeinschaft` Fahrgemeinschaften | schreiben | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | · | ✓ | · | · | · | · | · |
 | `schreiben.unterkunft` Unterkunft | schreiben | ✓ | ✓ | · | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · |
 | `ansicht.fzadac` Menü: ADAC | ansicht | ✓ | ✓ | · | ✓ | · | · | · | · | · | ✓ | ✓ | · | · | · | ✓ | · |
@@ -408,7 +409,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `notation.daten_lesen` Notation vollständig lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `verlauf.alle_lesen` Verlauf aller lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 
-Summe je Rolle: Admin 303 · GF 277 · TL 170 · EL 145 · UK 60 · FG 61 · Stat 80 · PM 60 · Lohn 95 · KS 74 · FP 74 · Verw 110 · Mat 59 · LN 76 · QM 149 · MA 0 (von 303).
+Summe je Rolle: Admin 304 · GF 278 · TL 170 · EL 145 · UK 60 · FG 61 · Stat 80 · PM 60 · Lohn 96 · KS 74 · FP 74 · Verw 110 · Mat 59 · LN 76 · QM 149 · MA 0 (von 304).
 <!-- <<< W4-ROLLEN-TABELLE -->
 
 ## 9. Smoke Staging 16 Rollen (27.10.2026): Menü sichtbar, Ansicht „Keine Berechtigung“
