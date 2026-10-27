@@ -1888,9 +1888,9 @@
     "konto": "p-vt2609-m10"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1638)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1659)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1638",
+   "torOrt": "src/modules/fuhrpark/repository.js:1659",
    "eingabe": {
     "maId": "m10",
     "maName": "Tobias Reim",
@@ -1926,7 +1926,7 @@
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1136",
+     "zeile": "src/modules/fuhrpark/repository.js:1143",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -1965,9 +1965,9 @@
     "konto": "p-vt2609-m10"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1638)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1659)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1638",
+   "torOrt": "src/modules/fuhrpark/repository.js:1659",
    "eingabe": {
     "maId": "m10",
     "maName": "Tobias Reim",
@@ -2027,7 +2027,7 @@
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1657",
+     "zeile": "src/modules/fuhrpark/repository.js:1678",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2035,7 +2035,7 @@
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1135",
+     "zeile": "src/modules/fuhrpark/repository.js:1142",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -2045,27 +2045,27 @@
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1149",
+     "zeile": "src/modules/fuhrpark/repository.js:1156",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répéter la demande en écrit une seconde (id neuf, nouvelle cloche, nouvelle ligne de Verlauf) : la porte n'est pas idempotente",
-     "quelle": "src/modules/fuhrpark/repository.js:1143"
+     "quelle": "src/modules/fuhrpark/repository.js:1150"
     },
     {
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1158",
+     "zeile": "src/modules/fuhrpark/repository.js:1165",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrzeug_anfrage_gestellt",
-     "quelle": "src/modules/fuhrpark/repository.js:1148"
+     "quelle": "src/modules/fuhrpark/repository.js:1155"
     },
     {
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1164",
+     "zeile": "src/modules/fuhrpark/repository.js:1171",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -2112,9 +2112,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1638)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1659)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1638",
+   "torOrt": "src/modules/fuhrpark/repository.js:1659",
    "eingabe": {
     "maId": "m10",
     "maName": "Tobias Reim",
@@ -2150,7 +2150,7 @@
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1657",
+     "zeile": "src/modules/fuhrpark/repository.js:1678",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -2201,9 +2201,9 @@
     "konto": "p-vt2609-m10"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1638)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1659)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1638",
+   "torOrt": "src/modules/fuhrpark/repository.js:1659",
    "eingabe": {
     "maId": "m02",
     "maName": "Emre Kaya",
@@ -2220,7 +2220,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1153"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1160"
      },
      {
       "was": "état final",
@@ -2250,14 +2250,14 @@
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1153",
+     "zeile": "src/modules/fuhrpark/repository.js:1160",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1153"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1160"
      },
      "endzustand": "les deux Anfragen (m10 et m02) sont offen dans state:fuhrpark ; la seconde, rejouée sur l'état frais, s'ajoute ; deux lignes fahrzeug_anfrage_gestellt"
     }
@@ -2297,9 +2297,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1645)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1666)",
    "tor": "fuhrparkRepository.panneMelden",
-   "torOrt": "src/modules/fuhrpark/repository.js:1645",
+   "torOrt": "src/modules/fuhrpark/repository.js:1666",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-05",
     "maId": "m01",
@@ -2367,7 +2367,7 @@
      "porte": "fuhrparkRepository.panneMelden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1657",
+     "zeile": "src/modules/fuhrpark/repository.js:1678",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2375,7 +2375,7 @@
      "porte": "fuhrparkRepository.panneMelden",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1384",
+     "zeile": "src/modules/fuhrpark/repository.js:1405",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -2385,27 +2385,27 @@
      "porte": "fuhrparkRepository.panneMelden",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1382",
+     "zeile": "src/modules/fuhrpark/repository.js:1403",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répéter la même panne en écrit une seconde (id neuf, nouvelle cloche, nouvelle ligne de Verlauf) : la porte n'est pas idempotente",
-     "quelle": "src/modules/fuhrpark/repository.js:1394"
+     "quelle": "src/modules/fuhrpark/repository.js:1415"
     },
     {
      "porte": "fuhrparkRepository.panneMelden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1425",
+     "zeile": "src/modules/fuhrpark/repository.js:1446",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "panne_gemeldet",
-     "quelle": "src/modules/fuhrpark/repository.js:1415"
+     "quelle": "src/modules/fuhrpark/repository.js:1436"
     },
     {
      "porte": "fuhrparkRepository.panneMelden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1431",
+     "zeile": "src/modules/fuhrpark/repository.js:1452",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -2460,9 +2460,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1645)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1666)",
    "tor": "fuhrparkRepository.panneMelden",
-   "torOrt": "src/modules/fuhrpark/repository.js:1645",
+   "torOrt": "src/modules/fuhrpark/repository.js:1666",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-05",
     "maId": "m01",
@@ -2499,7 +2499,7 @@
      "porte": "fuhrparkRepository.panneMelden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1657",
+     "zeile": "src/modules/fuhrpark/repository.js:1678",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -2550,9 +2550,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1645)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1666)",
    "tor": "fuhrparkRepository.panneMelden",
-   "torOrt": "src/modules/fuhrpark/repository.js:1645",
+   "torOrt": "src/modules/fuhrpark/repository.js:1666",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-05",
     "maId": "m01",
@@ -2570,7 +2570,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1404"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1425"
      },
      {
       "was": "état final",
@@ -2600,14 +2600,14 @@
      "porte": "fuhrparkRepository.panneMelden",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1404",
+     "zeile": "src/modules/fuhrpark/repository.js:1425",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1404"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1425"
      },
      "endzustand": "les deux pannes (Reifendruck, Motorkontrollleuchte) sont au dossier du véhicule, chacune en panneStatus gemeldet : la seconde écriture, rejouée sur l'état frais, s'ajoute ; deux lignes panne_gemeldet"
     }
@@ -10533,9 +10533,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2332)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2359)",
    "tor": "unterkunft.problemMelden",
-   "torOrt": "src/modules/unterkunft/repository.js:2332",
+   "torOrt": "src/modules/unterkunft/repository.js:2359",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
     "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
@@ -10547,7 +10547,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Beschreibung ist Pflicht.",
-    "quelle": "src/modules/unterkunft/repository.js:2341"
+    "quelle": "src/modules/unterkunft/repository.js:2368"
    },
    "lesen": [
     {
@@ -10569,7 +10569,7 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "refus",
      "motif": "Beschreibung ist Pflicht.",
-     "quelle": "src/modules/unterkunft/repository.js:2341",
+     "quelle": "src/modules/unterkunft/repository.js:2368",
      "erwartung": "G1 : le texte EST le motif, et il est exigé. Texte vide ou blanc : la porte JETTE « Beschreibung ist Pflicht. » avant toute écriture, donc ni Verlauf ni cloche ; l'écran demande d'ailleurs le champ en obligatoire (pflicht: true, App.jsx:19633). C'est le seul refus que cette porte sache prononcer."
     }
    ],
@@ -10604,9 +10604,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2332)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2359)",
    "tor": "unterkunft.problemMelden",
-   "torOrt": "src/modules/unterkunft/repository.js:2332",
+   "torOrt": "src/modules/unterkunft/repository.js:2359",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
     "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
@@ -10667,7 +10667,7 @@
      "porte": "unterkunft.problemMelden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2332",
+     "zeile": "src/modules/unterkunft/repository.js:2359",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -10675,27 +10675,27 @@
      "porte": "unterkunft.problemMelden",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2342",
+     "zeile": "src/modules/unterkunft/repository.js:2369",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "defaut : le même problème signalé deux fois est écrit deux fois. Pas de clé déterministe (contrairement à la règle 19 de la maison, suivie par exemple par nichtPlanbarGlockeId chez verwaltung), pas de fenêtre de temps, pas de comparaison de texte. Une pression répétée du bouton remplit la cloche des trois profils.",
-     "quelle": "src/modules/unterkunft/repository.js:2118"
+     "quelle": "src/modules/unterkunft/repository.js:2145"
     },
     {
      "porte": "unterkunft.problemMelden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2343",
+     "zeile": "src/modules/unterkunft/repository.js:2370",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "problem_gemeldet",
-     "quelle": "src/modules/unterkunft/repository.js:2115"
+     "quelle": "src/modules/unterkunft/repository.js:2142"
     },
     {
      "porte": "unterkunft.problemMelden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2346",
+     "zeile": "src/modules/unterkunft/repository.js:2373",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -10752,9 +10752,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2332)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2359)",
    "tor": "unterkunft.problemMelden",
-   "torOrt": "src/modules/unterkunft/repository.js:2332",
+   "torOrt": "src/modules/unterkunft/repository.js:2359",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
     "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
@@ -10784,7 +10784,7 @@
      "porte": "unterkunft.problemMelden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2339",
+     "zeile": "src/modules/unterkunft/repository.js:2366",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.",
@@ -10836,9 +10836,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2332)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2359)",
    "tor": "unterkunft.problemMelden",
-   "torOrt": "src/modules/unterkunft/repository.js:2332",
+   "torOrt": "src/modules/unterkunft/repository.js:2359",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
     "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
@@ -11037,7 +11037,7 @@
     "anker": [
      "unterkunft.uebersicht.nachfassen.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftUebersicht.jsx:780 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.nachfassBestaetigen : ansicht « unterkunft », chemin « Unterkunft › Übersicht › ⏰ Noch aktuell »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftUebersicht.jsx:767 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.nachfassBestaetigen : ansicht « unterkunft », chemin « Unterkunft › Übersicht › ⏰ Noch aktuell »"
    },
    "funktion": [
     "U|unterkunft-uebersicht|uu-r4"
@@ -11115,7 +11115,7 @@
     "anker": [
      "unterkunft.uebersicht.nachfassen.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftUebersicht.jsx:780 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.nachfassBestaetigen : ansicht « unterkunft », chemin « Unterkunft › Übersicht › ⏰ Noch aktuell »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftUebersicht.jsx:767 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.nachfassBestaetigen : ansicht « unterkunft », chemin « Unterkunft › Übersicht › ⏰ Noch aktuell »"
    },
    "funktion": [
     "U|unterkunft-uebersicht|uu-r4"
@@ -11217,7 +11217,7 @@
     "anker": [
      "unterkunft.uebersicht.nachfassen.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftUebersicht.jsx:780 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.nachfassBestaetigen : ansicht « unterkunft », chemin « Unterkunft › Übersicht › ⏰ Noch aktuell »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftUebersicht.jsx:767 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.nachfassBestaetigen : ansicht « unterkunft », chemin « Unterkunft › Übersicht › ⏰ Noch aktuell »"
    },
    "funktion": [
     "U|unterkunft-uebersicht|uu-r4"
@@ -14390,9 +14390,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2332)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2359)",
    "tor": "unterkunft.problemMelden",
-   "torOrt": "src/modules/unterkunft/repository.js:2332",
+   "torOrt": "src/modules/unterkunft/repository.js:2359",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
     "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
@@ -14421,7 +14421,7 @@
      "porte": "unterkunft.problemMelden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2339",
+     "zeile": "src/modules/unterkunft/repository.js:2366",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.",
@@ -22938,9 +22938,9 @@
     "konto": "p-vt2609-m10"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1638)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1659)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1638",
+   "torOrt": "src/modules/fuhrpark/repository.js:1659",
    "eingabe": {
     "maId": "m10",
     "maName": "Tobias Reim",
@@ -23705,9 +23705,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2332)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2359)",
    "tor": "unterkunft.problemMelden",
-   "torOrt": "src/modules/unterkunft/repository.js:2332",
+   "torOrt": "src/modules/unterkunft/repository.js:2359",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
     "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
@@ -23837,7 +23837,7 @@
     "anker": [
      "unterkunft.uebersicht.nachfassen.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftUebersicht.jsx:780 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.nachfassBestaetigen : ansicht « unterkunft », chemin « Unterkunft › Übersicht › ⏰ Noch aktuell »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftUebersicht.jsx:767 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.nachfassBestaetigen : ansicht « unterkunft », chemin « Unterkunft › Übersicht › ⏰ Noch aktuell »"
    },
    "funktion": [
     "U|unterkunft-uebersicht|uu-r4"
@@ -24508,9 +24508,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1645)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1666)",
    "tor": "fuhrparkRepository.panneStatusSetzen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1645",
+   "torOrt": "src/modules/fuhrpark/repository.js:1666",
    "eingabe": {
     "id": "<id de l'Ereignis rendu par panneMelden>",
     "panneStatus": "erledigt"

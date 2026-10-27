@@ -5,6 +5,10 @@
 //     « Grund angeben », das Formular hatte kein Grund-Feld — die Periode war
 //     nie speicherbar. Der Grund wird jetzt erfragt (`periodeGrundKlaeren`)
 //     und reicht bis zur Porte.
+//  ② « Aktueller Fahrer (sofort) » setzte denselben Mitarbeiter ohne ein Wort
+//     auf ein ZWEITES Fahrzeug. Entscheid 27.10 : nur mit Grund ; die
+//     Übernahme per Protokoll blockiert nie, trägt den Grund selbst ein und
+//     meldet dem Fuhrpark « Mitarbeiter hat jetzt 2 Fahrzeuge ».
 //  ③ ✎ einer geschlossenen Periode, « Bis » geleert : zwei offene Perioden auf
 //     demselben Fahrzeug, zwei « aktuelle » Fahrer.
 //  ④ Effizienz : `von` ist ein ISO-Zeitstempel ; der Stringvergleich gegen den
@@ -81,6 +85,65 @@ describe("① der verlangte Grund wird erfragt und gespeichert", () => {
       mitarbeiterName: "Max", von, bis, grund: "Ersatz" });
     const u = await fuhrparkRepository.uebersicht();
     expect(u.zuordnungen.find((z) => z.mitarbeiterId === "max").grund).toBe("Ersatz");
+  });
+});
+
+describe("② ein zweites aktuelles Fahrzeug nur mit Grund (Entscheid 27.10)", () => {
+  it("ohne Grund verweigert, mit Grund gespeichert und im Verlauf", async () => {
+    const a = await fuhrparkRepository.speichern({ kennzeichen: "GG-A 1", typ: "auto" });
+    const b = await fuhrparkRepository.speichern({ kennzeichen: "GG-B 2", typ: "bus" });
+    await schein("dorian");
+    await fuhrparkRepository.zuordnen({ fahrzeugId: a.id, mitarbeiterId: "dorian", mitarbeiterName: "Dorian" });
+    await expect(fuhrparkRepository.zuordnen({ fahrzeugId: b.id, mitarbeiterId: "dorian", mitarbeiterName: "Dorian" }))
+      .rejects.toThrow(/^Dorian fährt bereits GG-A 1 — dort zuerst freigeben oder Grund angeben$/);
+    await fuhrparkRepository.zuordnen({ fahrzeugId: b.id, mitarbeiterId: "dorian", mitarbeiterName: "Dorian", grund: "Bus für Materialtransport" });
+    const u = await fuhrparkRepository.uebersicht();
+    expect(u.fahrzeuge.filter((x) => x.mitarbeiterId === "dorian")).toHaveLength(2);
+    expect(u.zuordnungen.find((z) => z.fahrzeugId === b.id && !z.bis).grund).toBe("Bus für Materialtransport");
+    const { verlaufListe } = await import("../../../lib/verlauf.js");
+    const ev = (await verlaufListe("fuhrpark")).find((e) => e.aktion === "zuordnung_angelegt" && e.ref === b.id);
+    expect(ev.details.grund).toBe("Bus für Materialtransport");
+  });
+
+  it("nach dem Freigeben braucht es keinen Grund", async () => {
+    const a = await fuhrparkRepository.speichern({ kennzeichen: "GG-A 1", typ: "auto" });
+    const b = await fuhrparkRepository.speichern({ kennzeichen: "GG-B 2", typ: "bus" });
+    await schein("dorian");
+    await fuhrparkRepository.zuordnen({ fahrzeugId: a.id, mitarbeiterId: "dorian", mitarbeiterName: "Dorian" });
+    await fuhrparkRepository.zuordnen({ fahrzeugId: a.id, mitarbeiterId: null });
+    await fuhrparkRepository.zuordnen({ fahrzeugId: b.id, mitarbeiterId: "dorian", mitarbeiterName: "Dorian" });
+    const u = await fuhrparkRepository.uebersicht();
+    expect(u.fahrzeuge.find((x) => x.id === b.id).mitarbeiterId).toBe("dorian");
+  });
+
+  it("die Sofort-Auswahl fragt den Grund und ruft erneut (Quelle)", async () => {
+    const { readFileSync } = await import("node:fs");
+    const src = readFileSync(new URL("../components/FuhrparkBereich.jsx", import.meta.url), "utf8");
+    const i = src.indexOf("const tuZuordnen = async");
+    const block = src.slice(i, src.indexOf("const periodeSpeichern", i));
+    expect(block).toContain("await periodeGrundKlaeren({ fehler: e && e.message, frage })");
+    expect(block).toContain("if (k.ok) await ruf(k.grund);");
+    expect(block, "Abbrechen gibt den Select wieder frei").toContain("if (!k.ok) { setBusy(false); return; }");
+  });
+
+  it("Übernahme per Protokoll/QR blockiert nie : Grund automatisch, Hinweis an den Fuhrpark", async () => {
+    const notif = await import("../../notifications/repository.js");
+    const a = await fuhrparkRepository.speichern({ kennzeichen: "GG-1", typ: "auto" });
+    const b = await fuhrparkRepository.speichern({ kennzeichen: "GG-2", typ: "auto" });
+    await schein("ma-a");
+    const pv = (fahrzeugId) => ({ fahrzeugId, maId: "ma-a", maName: "A", art: "uebernahme", km: 1000,
+      tank: "voll", zustand: "gut", bedingungenOk: true, schaedenUebernahme: true,
+      unterschriftId: "sig-" + fahrzeugId, wer: "A", selbstAbholung: true });
+    await fuhrparkRepository.protokollAnlegen(pv(a.id));
+    const p2 = await fuhrparkRepository.protokollAnlegen(pv(b.id));
+    const u = await fuhrparkRepository.uebersicht();
+    expect(u.fahrzeuge.filter((x) => x.mitarbeiterId === "ma-a").map((x) => x.kennzeichen).sort()).toEqual(["GG-1", "GG-2"]);
+    expect(u.zuordnungen.find((z) => z.fahrzeugId === b.id && !z.bis).grund).toMatch(/^Übergabe per Protokoll \d{2}\.\d{2}\.\d{4}$/);
+    await new Promise((r) => setTimeout(r, 0));
+    const liste = await notif.notificationsRepository.meldungenVomTyp(["fz_protokoll"]);
+    const hinweis = (liste || []).find((n) => n.id === `fz-zweitwagen:${p2.id}` && n.an === "dispo:fuhrpark");
+    expect(hinweis, "der Fuhrpark erfährt es").toBeTruthy();
+    expect(hinweis.titel).toBe("Mitarbeiter hat jetzt 2 Fahrzeuge");
   });
 });
 

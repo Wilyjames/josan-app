@@ -236,7 +236,9 @@ describe("SIM5 T6-U — cascade ⑯ : le refus du mois clos se propage", () => {
     // Train 12 (24.10 soir) : epingle recalee sur l'arbre fondu — 
     // unterkunft/repository.js porte le fil rearme du 24.10 (fonte deux
     // lignees, 2295 -> 2393), que la branche T11 n'avait pas ; mesure 2393.
-    expect(lignes("../../unterkunft/repository.js").length).toBe(2393);
+    // R33 (27.10.2026, Koordinator-Entscheid c) : +27 lignes, la porte « stornieren » des contrats avant leur début
+    // et ses deux gardes (beenden, planErzeugen refusent un contrat storniert) ; mesure 2420.
+    expect(lignes("../../unterkunft/repository.js").length).toBe(2420);
     expect(V[1097].startsWith('    if (!clean(grund)) throw new Error("Grund ist Pflicht");'), "l.1098 garde son motif en tête")
       .toBe(true);
     expect(V[3487].startsWith("    return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName, grund"),

@@ -248,7 +248,7 @@ describe("W4 — eine Quelle für alle Rechte", () => {
     await spielen(db, QM_LESEND);
     const neu = [...await qm()].filter((p) => !vor.has(p));
     const art = Object.fromEntries((await q("select recht, art from public.rechte_katalog")).map((x) => [x.recht, x.art]));
-    expect(neu.length).toBeGreaterThan(50);
+    expect(neu.length).toBeGreaterThanOrEqual(50);   // R33 · 27.10.2026 : 59 → 50, die neun Fuhrpark-Menüs von QM (fzzuord … fzkosten) kommen jetzt aus dem Standard (030000, 20261029120100)
     expect(neu.filter((p) => !["ansicht", "lesen"].includes(art[p]))).toEqual([]);
     // A5 : les taux par personne quittent qm (et l'einsatzleiter)
     expect([...await qm()].filter((p) => ["lohnsatz.select", "lohn.saetze_lesen"].includes(p))).toEqual([]);

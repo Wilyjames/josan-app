@@ -541,7 +541,7 @@ export const DISPO_ALLOW={
      "entscheidungen",
      "ln","bestaetigungen","durchfuehrung",
      "dokumente","schulungen","psakleidung",
-     "material","fzliste","unterkunft","fahrgemeinschaft","fuel",
+     "material","fzliste","fzzuord","fzprotokoll","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","unterkunft","fahrgemeinschaft","fuel",
      "lohnauto","loehne",
      "berichte","verlauf",
      "msgs","todos","konto","showroom",

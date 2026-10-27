@@ -783,7 +783,15 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
     try {
       const m = (mitarbeiter || []).find((x) => x.id === mitarbeiterId) || null;
       // n°405 : l'écran dit ce qu'il a vu — le conducteur au moment du geste.
-      await zuordnen({ fahrzeugId: f.id, mitarbeiterId: mitarbeiterId || null, mitarbeiterName: m ? m.name : null, akteur, erwartetMaId: f.mitarbeiterId || null });
+      const ruf = (grund) => zuordnen({ fahrzeugId: f.id, mitarbeiterId: mitarbeiterId || null, mitarbeiterName: m ? m.name : null, akteur, erwartetMaId: f.mitarbeiterId || null, ...(grund ? { grund } : {}) });
+      try { await ruf(null); } catch (e) {
+        // R33 · décision du 27.10 : une seconde voiture se donne AVEC motif —
+        // la porte le réclame (« … Grund angeben »), l'écran le demande.
+        const k = await periodeGrundKlaeren({ fehler: e && e.message, frage });
+        if (!k.ok && k.meldung) throw e;
+        if (k.ok) await ruf(k.grund);
+        if (!k.ok) { setBusy(false); return; }
+      }
       toast && toast("✓ " + tt("Zuordnung gespeichert"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
     setBusy(false);
@@ -1267,7 +1275,7 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
     // réponse vide — la demande était close sans qu'un mot lui soit dit.
     const r = await frage({
       titel: tt("Anfrage beantworten"), gefahr: false, text: a.maName,
-      details: a.text || undefined,
+      details: a.grund || a.text || undefined,   // R33 : die Anfrage trägt `grund` (repository.js#fahrzeugAnfrageStellen), nie `text`
       eingabe: { label: "Antwort an den Mitarbeiter", mehrzeilig: true },
       okLabel: tt("Antworten & erledigen"),
     });
