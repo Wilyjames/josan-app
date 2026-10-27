@@ -115,3 +115,66 @@ describe("⑤ planSatz", () => {
     expect(r.werte.d).toBe(0);
   });
 });
+
+describe("⑥ eine Quelle für Nachweise : qualis + Dokumente & Scheine", () => {
+  const dd = new Date(2026, 9, 27);
+  const typen = [{ id: "t-sakra", name: "Sakra-Ausweis", voraussetzungFuerFunktionen: ["150 SA"] }, { id: "t-info", name: "Info" }];
+  const dok = (x) => ({ id: "d1", mitarbeiterId: "m1", typId: "t-sakra", ablaufAm: "2027-03-31", pruefung: { status: "geprueft" }, createdAt: "2026-10-01", ...x });
+
+  it("ein geprüftes, gültiges Dokument zählt wie ein Schein — auch wenn andere qualis haben", async () => {
+    const { qualisMitDokumenten, qualifikationFuer } = await import("../../planungsAssistent.js");
+    const qualis = [{ id: "q9", maId: "m2", name: "Sakra-Schein", ablauf: "2027-01-01" }];
+    expect(qualifikationFuer(qualis, "Egal", "150 SA", dd, "m1"), "vorher : fehlt").toBe("fehlt");
+    const q = qualisMitDokumenten(qualis, [dok()], typen);
+    expect(qualifikationFuer(q, "Egal", "150 SA", dd, "m1")).toBe("ja");
+    expect(qualifikationFuer(q, "Egal", "100 SI", dd, "m1"), "nur für die Funktionen des Typs").toBe("fehlt");
+  });
+
+  it("abgelaufen, ungeprüft, gelöscht, ohne Voraussetzung : zählt nicht als gültig ; ungelesene qualis bleiben ungelesen", async () => {
+    const { qualisMitDokumenten, qualifikationFuer } = await import("../../planungsAssistent.js");
+    expect(qualifikationFuer(qualisMitDokumenten([], [dok({ ablaufAm: "2026-01-01" })], typen), "E", "150 SA", dd, "m1")).toBe("abgelaufen");
+    expect(qualifikationFuer(qualisMitDokumenten([], [dok({ pruefung: { status: "ungeprueft" } })], typen), "E", "150 SA", dd, "m1")).toBe("fehlt");
+    expect(qualifikationFuer(qualisMitDokumenten([], [dok({ deletedAt: "2026-10-02" })], typen), "E", "150 SA", dd, "m1")).toBe("fehlt");
+    expect(qualisMitDokumenten([], [dok({ typId: "t-info" })], typen)).toEqual([]);
+    expect(qualisMitDokumenten(null, [dok()], typen), "B3 : nicht gelesen bleibt nicht gelesen").toBeNull();
+  });
+});
+
+describe("⑦ die Nähe im Ranking liest die Entfernungs-Matrix, wenn sie gemessen ist", () => {
+  it("eine gemessene Route schlägt die gleiche PLZ ; geschätzt oder fehlend : PLZ wie bisher", async () => {
+    const { kandidatScore } = await import("../../planungsAssistent.js");
+    const { matrixSchreiben: schreiben, MATRIX_ART, DISTANZ_QUELLE, distanzLage } = await import("../../../modules/einsatzsteuerung/logic.js");
+    const matrixSchreiben = (m, k, e) => schreiben(m, k, { ...e, lage: distanzLage(e.quelle) });
+    const { NAEHE_BONUS } = await import("../../geo.js");
+    const sd = { mitarbeiter: [{ id: "m1", name: "Probe Person", start: "Weg 1, 76870 Musterstadt" }] };
+    const adresse = "Bahnhof 2, 76870 Musterstadt";
+    const k = { art: MATRIX_ART.MA_BAU, von: sd.mitarbeiter[0].start, nach: adresse };
+    const score = (matrix) => kandidatScore("Probe Person", { sd, tuerKontext: matrix ? { distanzMatrix: matrix } : undefined }, { adresse });
+    const ohne = score(null);
+    expect(score(matrixSchreiben({}, k, { km: 80, quelle: DISTANZ_QUELLE.ROUTE })) - ohne).toBe(NAEHE_BONUS.fern - NAEHE_BONUS.nah);
+    expect(score(matrixSchreiben({}, k, { km: 80, quelle: DISTANZ_QUELLE.LUFTLINIE })), "geschätzt entscheidet nicht").toBe(ohne);
+    expect(score({}), "nicht berechnet : PLZ").toBe(ohne);
+    expect(score(matrixSchreiben({}, k, { km: 30, quelle: DISTANZ_QUELLE.MANUELL })) - ohne).toBe(NAEHE_BONUS.mittel - NAEHE_BONUS.nah);
+  });
+});
+
+describe("⑧ das Wochenbild liest nur die Wochen, die es braucht — mit demselben Ergebnis", () => {
+  it("Monatsstunden und Ruhe-Pastillen : Ausschnitt = ganze Historie", async () => {
+    const { wochenFuerMonate, wochenUm } = await import("../../planSelektoren.js");
+    const { allEinsaetze, ruheVerstoesse } = await import("../../woche.js");
+    const { dayDate, monthKey } = await import("../../dates.js");
+    const zeiten = ["06:00-14:00", "22:00-06:00", "14:00-22:00", "05:00-13:00"];
+    const weeks = Array.from({ length: 12 }, (_, i) => ({ tag: "W" + i, monday: new Date(2026, 7, 3 + 7 * i),
+      blocks: [kasten("B" + i, Object.fromEntries([0, 2, 4, 6].map((d, j) => [d, { uhrzeit: zeiten[(i + j) % 4], p: [[NAMEN[(i + j) % 3], "150 SA"], [NAMEN[(i + 2 * j) % 4], "150 SA"]] }])))] }));
+    const data = { weeks, stammdaten: W.data.stammdaten };
+    for (const week of weeks) {
+      const monate = [0, 6].map((t) => monthKey(dayDate(week.monday, t)));
+      const stunden = (ws) => { const m = {}; allEinsaetze({ ...data, weeks: ws }).forEach((x) => { const dd = dayDate(x.monday, x.tag); if (monate.includes(monthKey(dd))) m[x.name] = (m[x.name] || 0) + x.net; }); return m; };
+      expect(stunden(wochenFuerMonate(weeks, monate)), week.tag).toEqual(stunden(weeks));
+      const pastillen = (ws) => ruheVerstoesse({ ...data, weeks: ws }).flatMap((v) => [v.vonE, v.zuE].filter((e) => e && e.weekTag === week.tag)
+        .map((e) => `${v.name}|${e.tag}|${v.gap}`)).sort();
+      expect(pastillen(wochenUm(weeks, week.monday)), week.tag).toEqual(pastillen(weeks));
+    }
+    expect(ruheVerstoesse(data).length, "die Probe enthält echte Ruhe-Verstöße").toBeGreaterThan(0);
+  });
+});
