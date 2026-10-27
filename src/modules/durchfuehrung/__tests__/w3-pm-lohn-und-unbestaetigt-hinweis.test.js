@@ -70,3 +70,14 @@ describe("W3c (2) · Konstat d'une Schicht non confirmée : permis, et le board 
     expect(BOARD).toContain('{z.unbestaetigt && <div className="kf-item-z" data-testid="df-unbestaetigt"><span className="fns">⚠ {tt("Schicht nicht bestätigt – Lohn erst nach Bestätigung")}</span></div>}');
   });
 });
+
+// W3d · 27.10.2026 — le chip du constat « offen » ne dit plus « Noch nicht
+// bestätigt » à côté de l'avertissement « Schicht nicht bestätigt » : deux
+// faits différents, deux mots (décision du coordinateur).
+import { durchMeta } from "../logic.js";
+describe("W3d · le constat ouvert a son propre mot", () => {
+  it("« Noch nicht festgestellt »", () => {
+    expect(durchMeta("offen").label).toBe("Noch nicht festgestellt");
+    expect(durchMeta("offen").label).not.toMatch(/bestätigt/);
+  });
+});

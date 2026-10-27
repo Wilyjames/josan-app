@@ -38,7 +38,7 @@ export const dsKey = (e) => `b${e.block}:t${e.tag}:p${e.pi}`;
 
 export const DURCH_STATUS = ["offen", "durchgefuehrt", "nicht_durchgefuehrt"];
 export const DURCH_META = {
-  offen:               { label: "Noch nicht bestätigt", ic: "○", chip: "slate", farbe: "" },
+  offen:               { label: "Noch nicht festgestellt", ic: "○", chip: "slate", farbe: "" },   // W3 · 27.10 (coordinateur) : « bestätigt » nomme la Zusage du MA ; le constat a son propre mot
   durchgefuehrt:       { label: "Durchgeführt",         ic: "✓", chip: "green", farbe: "gruen" },
   nicht_durchgefuehrt: { label: "Nicht durchgeführt",   ic: "✗", chip: "red",   farbe: "rot" },
 };
