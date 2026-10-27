@@ -179,7 +179,7 @@ const setze = (liste, dok) => {
   const kopie = liste.slice();
   kopie[i] = dok;
   return kopie;
-};
+};  /* R3.3 P3 : le document seul pour dokument_setzen (storage → setTeil), un seul point */ const nurDok = (dok) => ({ dok });
 
 // L'ENVELOPPE PORTE LE CODE AU PREMIER RANG, ET ELLE EST NOMMÉE AU BALAYAGE.
 // Leçon de `klaerungSpur` (05.09, écart Abbildung) : une enveloppe que le
@@ -493,7 +493,7 @@ const _ablageRoh = {
       id, vorlage, vorlageVersion, akte, baustelle, sids,
       zeitraum, felder, tabellen, zuErgaenzen, jetzt, erstelltVon: von,
     });
-    await sSet(DOKUMENTE_KEY, setze(liste, dok));
+    await sSet(DOKUMENTE_KEY, setze(liste, dok), nurDok(dok));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_erzeugt", dok, { vorlage: dok.vorlage, akte: dok.akte, zustand: dok.zustand });
     return { dokument: dok, wiederholung: false, ...(k ? {} : { ohneKennung: true }) };
@@ -541,7 +541,7 @@ const _ablageRoh = {
         id: "dok-" + uid(), vorlage, vorlageVersion, akte: nummer || null, anr: String(anr || "").trim() || null, baustelle, sids,
         zeitraum, felder, tabellen, zuErgaenzen, jetzt, erstelltVon: von,
       });
-      await sSet(DOKUMENTE_KEY, setze(liste, dok));
+      await sSet(DOKUMENTE_KEY, setze(liste, dok), nurDok(dok));
       invalidateDokumente();
       dokumentSpur("ausgangsdokument_erzeugt", dok, { vorlage: dok.vorlage, akte: dok.akte, zustand: dok.zustand });
       return { art: "angelegt", dokument: dok };
@@ -556,7 +556,7 @@ const _ablageRoh = {
     // Le numéro d'AKTE a pu naître après la version précédente : la version
     // neuve le porte, et la période suit le plan.
     const neu = { ...r.dokument, akte: nummer || r.dokument.akte || null, zeitraum: zeitraum || r.dokument.zeitraum || null };
-    await sSet(DOKUMENTE_KEY, setze(liste, neu));
+    await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_version", neu, { vorgaenger: letzte.id, vorgaengerVersion: letzte.version, grund: grund || null });
     return { art: "neue_version", dokument: neu };
@@ -597,7 +597,7 @@ const _ablageRoh = {
       grund: "Freigabe zurückgenommen: der Entwurf wurde nach der Freigabe geändert",
     });
     const neu = { ...(zurueck ? zurueck.dokument : d), geaendertAm: jetzt };
-    await sSet(DOKUMENTE_KEY, setze(liste, neu));
+    await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu));
     invalidateDokumente();
     if (zurueck) {
       dokumentSpur("ausgangsdokument_freigabe_zurueck", neu, {
@@ -709,7 +709,7 @@ const _ablageRoh = {
         felder: arbeit.felder, tabellen: arbeit.tabellen, zuErgaenzen: arbeit.zuErgaenzen,
       });
       if (r.refus) return r;
-      await sSet(DOKUMENTE_KEY, setze(liste, r.dokument));
+      await sSet(DOKUMENTE_KEY, setze(liste, r.dokument), nurDok(r.dokument));
       invalidateDokumente();
       dokumentSpur("ausgangsdokument_version", r.dokument, {
         vorgaenger: dok.id, vorgaengerVersion: dok.version,
@@ -738,7 +738,7 @@ const _ablageRoh = {
       grund: "Freigabe zurückgenommen: der Entwurf wurde nach der Freigabe geändert",
     });
     const neu = { ...(zurueck ? zurueck.dokument : arbeit), geaendertAm: jetzt };
-    await sSet(DOKUMENTE_KEY, setze(liste, neu));
+    await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_korrigiert", neu, {
       felder: geprueft.aenderungen.filter((a) => a.art === KORREKTUR_ART.FELD).length,
@@ -875,7 +875,7 @@ const _ablageRoh = {
       ...dok, ausgabe: tirage.ausgabe, geaendertAm: eintrag.am,
       entscheidungen: [...dok.entscheidungen, eintrag],
     });
-    await sSet(DOKUMENTE_KEY, setze(liste, neu));
+    await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_freigegeben", neu, {
       wer: person, grund: grund || null, version: neu.version,
@@ -1003,7 +1003,7 @@ const _ablageRoh = {
       return { dokument: dok, korrektur: gleicheOffen, anfrage: schon, aufgabe: schon ? schon.aufgabe : null, wiederholung: true };
     }
     const neu = normDokument({ ...dok, geaendertAm: jetzt, entscheidungen: [...dok.entscheidungen, eintrag] });
-    await sSet(DOKUMENTE_KEY, setze(liste, neu));
+    await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu));
     invalidateDokumente();
     const gelesen = korrekturAnfrageAusEntscheidung(eintrag);
     dokumentSpur("ausgangsdokument_korrektur_angefordert", neu, {
@@ -1045,7 +1045,7 @@ const _ablageRoh = {
     });
     if (r.refus) return r;
     if (r.wiederholung) return { dokument: dok, eintrag: r.eintrag, wiederholung: true };
-    await sSet(DOKUMENTE_KEY, setze(liste, r.dokument));
+    await sSet(DOKUMENTE_KEY, setze(liste, r.dokument), nurDok(r.dokument));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_geoeffnet", r.dokument, { wer: person, maId: maId || null });
     return { dokument: r.dokument, eintrag: r.eintrag, wiederholung: false };
@@ -1106,7 +1106,7 @@ const _ablageRoh = {
     // `teilen`, et le fait du téléchargement est déjà écrit par la ligne
     // ci-dessus. `verteilt` rend l'état du document, pas l'effet de ce geste.
     const neu = r.dokument;
-    await sSet(DOKUMENTE_KEY, setze(liste, neu));
+    await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_heruntergeladen", neu, { wer: person, datei: dateiId });
     return { dokument: neu, eintrag: r.eintrag, verteilt: !!neu.verteilt };
@@ -1173,7 +1173,7 @@ const _ablageRoh = {
         rueckmeldung: r.rueckmeldung, datei: null, plan: null,
       };
     }
-    await sSet(DOKUMENTE_KEY, setze(liste, r.dokument));
+    await sSet(DOKUMENTE_KEY, setze(liste, r.dokument), nurDok(r.dokument));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_zurueck_an_manager", r.dokument, {
       datei: r.datei.name, seiten: r.plan.seiten, ueberlaeufe: r.plan.ueberlaeufe.length,
@@ -1276,7 +1276,7 @@ const _ablageRoh = {
       ...dok, ...ziel, geaendertAm: jetzt,
       entscheidungen: [...dok.entscheidungen, entscheidung],
     });
-    await sSet(DOKUMENTE_KEY, setze(liste, neu));
+    await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_zugeordnet", neu, {
       vorher: vorher.baustelle, nachher: ziel.baustelle,
@@ -1374,7 +1374,7 @@ const _ablageRoh = {
       verlauf: [{ von: null, nach: Z_ZURUECK, am: jetzt, wer: von || null,
         grund: grund || "Papier-Leistungsnachweis erfasst" }],
     });
-    await sSet(DOKUMENTE_KEY, setze(liste, fertig));
+    await sSet(DOKUMENTE_KEY, setze(liste, fertig), nurDok(fertig));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_papier_erfasst", fertig, {
       datei: fertig.rueckgabe.name || null, herkunft: fertig.eingang.quelle,
@@ -1431,7 +1431,7 @@ const _ablageRoh = {
     });
     if (!eintrag) return { refus: refus("ohne_person") };
     const neu = normDokument({ ...dok, geaendertAm: jetzt, entscheidungen: [...dok.entscheidungen, eintrag] });
-    await sSet(DOKUMENTE_KEY, setze(liste, neu));
+    await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_angenommen", neu, {
       wer: von || null, grund: grund || null, version: neu.version,
@@ -1460,7 +1460,7 @@ const _ablageRoh = {
     const jetzt = new Date().toISOString();
     const r = neueVersion(alt, { id: "dok-" + uid(), jetzt, von, grund, felder, tabellen, zuErgaenzen });
     if (r.refus) return r;
-    await sSet(DOKUMENTE_KEY, setze(liste, r.dokument));
+    await sSet(DOKUMENTE_KEY, setze(liste, r.dokument), nurDok(r.dokument));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_version", r.dokument, { vorgaenger: alt.id, vorgaengerVersion: alt.version, grund: grund || null });
     return r;
@@ -1480,7 +1480,7 @@ const _ablageRoh = {
     if (!alt) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
     const r = zustandSetzen(alt, nach, { jetzt: new Date().toISOString(), von, grund });
     if (r.refus) return r;
-    await sSet(DOKUMENTE_KEY, setze(liste, r.dokument));
+    await sSet(DOKUMENTE_KEY, setze(liste, r.dokument), nurDok(r.dokument));
     invalidateDokumente();
     if (nach === Z_GESENDET) dokumentSpur("ausgangsdokument_gesendet", r.dokument, { grund: grund || null });
     else if (nach === Z_ABGELEHNT) dokumentSpur("ausgangsdokument_abgelehnt", r.dokument, { grund: grund || null });
@@ -1521,7 +1521,7 @@ const _ablageRoh = {
     const person = akteurPerson(von);
     const r = zustandSetzen(alt, Z_ARCHIVIERT, { jetzt: new Date().toISOString(), von: person, grund: clean(grund) });
     if (r.refus) return r;
-    await sSet(DOKUMENTE_KEY, setze(liste, r.dokument));
+    await sSet(DOKUMENTE_KEY, setze(liste, r.dokument), nurDok(r.dokument));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_archiviert", r.dokument, {
       von: alt.zustand, wer: person, grund: clean(grund), version: alt.version,
@@ -1571,7 +1571,7 @@ const _ablageRoh = {
     // La pièce est là : l'état peut maintenant dire « zurück erhalten ».
     const z = zustandSetzen(r.dokument, "zurück erhalten", { jetzt, von, grund: "Rückgabe hinterlegt" });
     const fertig = z.refus ? r.dokument : z.dokument;
-    await sSet(DOKUMENTE_KEY, setze(liste, fertig));
+    await sSet(DOKUMENTE_KEY, setze(liste, fertig), nurDok(fertig));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_rueckgabe", fertig, { woche: woche || null, version, datei: eintrag.name || null });
     return { dokument: fertig, wiederholung: false, ...(z.refus ? { hinweis: z.refus } : {}) };
@@ -1612,7 +1612,7 @@ const _ablageRoh = {
     if (schonUnterwegs) {
       // rien a ranger : la feuille partie garde sa fiche telle quelle
     } else {
-      await sSet(DOKUMENTE_KEY, setze(liste, neu));
+      await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu));
       invalidateDokumente();
     }
     dokumentSpur("ausgangsdokument_exportiert", neu, {
@@ -1758,7 +1758,7 @@ const _ablageRoh = {
     // §3.3 — la version est PARTIE : son contenu est arrêté ici, sans attendre
     // une signature. Une correction ultérieure fera la version suivante.
     neu = verteiltMarkieren(neu, { am: jetzt, von, dateiId, weg: VERTEIL_WEG.APP, empreinte: tirage.empreinte });
-    await sSet(DOKUMENTE_KEY, setze(liste, neu));
+    await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_exportiert", neu, {
       datei: datei.name, seiten: plan.seiten, ueberlaeufe: plan.ueberlaeufe.length, offenePflicht: 0,
@@ -1840,7 +1840,7 @@ const _ablageRoh = {
       dateiId: neu.ausgabe && neu.ausgabe.dateiId ? String(neu.ausgabe.dateiId) : null,
     });
     if (neu !== dok) {
-      await sSet(DOKUMENTE_KEY, setze(liste, neu));
+      await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu));
       invalidateDokumente();
     }
     dokumentSpur("ausgangsdokument_gesendet", neu, {
@@ -1980,7 +1980,7 @@ const _ablageRoh = {
         }) };
       }
     }
-    await sSet(DOKUMENTE_KEY, setze(liste, fertig));
+    await sSet(DOKUMENTE_KEY, setze(liste, fertig), nurDok(fertig));
     invalidateDokumente();
     // Wortlaut 526 ② — une signature qui ne clôt pas le LN sonne aussi chez
     // le manager (`unterschriftMeldungen`). Après l'écriture : une cloche ne
