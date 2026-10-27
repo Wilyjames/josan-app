@@ -497,7 +497,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                           await fahrgemeinschaftenRepository.ablehnungAufheben(f.id, grund, akteur);
                           toast && toast(tt("Ablehnung aufgehoben — die Fahrgemeinschaft gilt wieder"));
                         })}>↩ {tt("Ablehnung aufheben (mit Grund)")}</button>}
-                  {darfIchSchreiben && (f.status === "Beendet" || f.status === "Änderung erforderlich") &&
+                  {darfIchSchreiben && (f.status === "Beendet" || f.status === "Änderung erforderlich" || f.status === "Problem" /* 27.10.2026 · audit FG n°12 : la cloche « Fahrer fehlt » demande ce geste */) &&
                     <button className="btn-ghost sm" data-geste="wieder-aktivieren"
                       title={tt("Wieder aktivieren — die Regeln 9/10 werden neu geprüft")}
                       onClick={() => mitGrund("Wieder aktivieren — warum? (Pflicht)", "Wieder aktivieren",
@@ -506,7 +506,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                           toast && toast(tt("Wieder aktiv — bestätigt"));
                         })}>↺ {tt("wieder aktivieren")}</button>}
                   {/* Le CONDUCTEUR d'un équipage confirmé — sans dissoudre. */}
-                  {darfIchSchreiben && (f.status === "Bestätigt" || f.status === "Änderung erforderlich") &&
+                  {darfIchSchreiben && (f.status === "Bestätigt" || f.status === "Änderung erforderlich" || f.status === "Problem" /* 27.10.2026 · audit FG n°12 */) &&
                     <button className="btn-ghost sm" data-geste="fahrer-wechseln"
                       title={tt("Fahrer wechseln — der Führerschein wird geprüft, alle werden informiert")}
                       onClick={async () => {
