@@ -195,7 +195,7 @@ function zeichneSeite(doc, autoTable, d) {
   kopfTitelSchreiben(doc, d.kopf.titel, M + contentW * 0.24, M + contentW * 0.55 - 6);
   doc.text(`Monat: ${monatLang(d.kopf.monat)}`, M + contentW * 0.55, 32);
   doc.text("Stand - Arbeitsvertrag", W - M, 32, { align: "right" });
-  doc.text(`Mitarbeiter: ${d.kopf.mitarbeiter}`, M, 50);
+  const maText = `Mitarbeiter: ${d.kopf.mitarbeiter}`; for (const gr of [9, 8.5, 8, 7.5, 7, 6.5]) { doc.setFontSize(gr); if (doc.getTextWidth(maText) <= contentW * 0.55 - 6) break; } doc.text(maText, M, 50); doc.setFontSize(9); // R34 : un nom très long ne mord plus sur « Jahr: » (paliers comme le titre, n°452)
   doc.text(`Jahr: ${d.kopf.jahr}`, M + contentW * 0.55, 50);
   doc.setFont("helvetica", "normal"); doc.setFontSize(7.5);
   doc.text(String(d.kopf.standArbeitsvertrag || ""), W - M, 44, { align: "right" });
@@ -244,8 +244,8 @@ function zeichneSeite(doc, autoTable, d) {
   const panelW = contentW * 0.34;
   const tagW = contentW - panelW - 10;
 
-  //  3a. Le tableau journalier — en-têtes groupés Funktion / Arbeitstunden.
-  autoTable(doc, {
+  //  3a. Le tableau journalier — en-têtes groupés Funktion / Arbeitstunden. R34 (27.10.2026) — LE SAUT DE PAGE : un mois chargé dépasse une page ; avant, le pied « Gesamt » du MOIS tombait au bas de la page 1, la page 2 ne disait ni QUI ni QUEL mois, et le panneau Lohnkosten partait en page 2. Maintenant : pied à la fin seulement, rappel d'en-tête sur chaque page de suite, panneau en page 1 à côté du tableau.
+  const seite = () => (doc.getCurrentPageInfo() || {}).pageNumber || 1, seiteStart = seite(); const fortsetzungKopf = () => { if (seite() <= seiteStart) return; const t = `${d.kopf.firma} · Mitarbeiter: ${d.kopf.mitarbeiter} · Monat: ${monatLang(d.kopf.monat)} (Fortsetzung)`; doc.setFont("helvetica", "bold"); doc.setTextColor(...INK); for (const gr of [8, 7, 6]) { doc.setFontSize(gr); if (doc.getTextWidth(t) <= contentW) break; } doc.text(t, M, 28); }; autoTable(doc, { showFoot: "lastPage", didDrawPage: fortsetzungKopf,
     startY: yStart,
     head: [[
       { content: "Tag", rowSpan: 2 }, { content: "Datum", rowSpan: 2 },
@@ -265,7 +265,7 @@ function zeichneSeite(doc, autoTable, d) {
     columnStyles: { 5: { halign: "right" }, 6: { halign: "right" }, 7: { halign: "right" },
       8: { halign: "right" }, 9: { halign: "right" }, 10: { halign: "right" }, 12: { halign: "right" } },
   });
-  const tagEndY = doc.lastAutoTable.finalY;
+  const tagEndY = doc.lastAutoTable.finalY, tagEndSeite = seite(); doc.setPage(seiteStart); // R34 : le panneau Lohnkosten revient en page 1
 
   //  3b. Le panneau Lohnkosten — l'ordre du gabarit, ligne vide avant le bloc
   //  AZK, totaux en pied.
@@ -337,10 +337,10 @@ function zeichneSeite(doc, autoTable, d) {
       if (String(label).startsWith("Lohnkosten-")) h.cell.styles.fontStyle = "bold";
     },
   });
-  const panelEndY = doc.lastAutoTable.finalY;
+  const panelEndY = doc.lastAutoTable.finalY, panelEndSeite = seite(); doc.setPage(Math.max(tagEndSeite, panelEndSeite)); // R34 : la note sous la DERNIÈRE page du corps
 
   // La note Unterdeckung (le compte AZK est dans le minus) — sous le corps.
-  const notizY = Math.max(tagEndY, panelEndY) + 12; const ohneIst = d.istzeitFehlt || []; if (d.azk.unterdeckung) { // T5 #13 : les journees payees sur le plan faute d'Istzeit (`nachweisVorlageDaten`), sous le corps comme l'Unterdeckung
+  let notizY = (tagEndSeite === panelEndSeite ? Math.max(tagEndY, panelEndY) : tagEndSeite > panelEndSeite ? tagEndY : panelEndY) + 12; const ohneIst = d.istzeitFehlt || []; if ((d.azk.unterdeckung || ohneIst.length) && notizY > doc.internal.pageSize.getHeight() - 40) { doc.addPage(); notizY = 40; } /* R34 : la note ne tombe plus hors de la feuille */ if (d.azk.unterdeckung) { // T5 #13 : les journees payees sur le plan faute d'Istzeit (`nachweisVorlageDaten`), sous le corps comme l'Unterdeckung
     doc.setFont("helvetica", "italic"); doc.setFontSize(7); doc.setTextColor(180, 57, 43);
     doc.text("AZK-Unterdeckung: das Konto ist im Minus.", M, notizY);
   } if (ohneIst.length) { doc.setFont("helvetica", "italic"); doc.setFontSize(7); doc.setTextColor(180, 57, 43); doc.text(doc.splitTextToSize(`${tt("Istzeit fehlt — der Lohn rechnet auf dem Plan, nicht auf erfassten Zeiten.")} ${ohneIst.map((t) => `${t.slice(8, 10)}.${t.slice(5, 7)}.${t.slice(0, 4)}`).join(", ")}`, contentW), M, notizY + (d.azk.unterdeckung ? 10 : 0)); } // T5 #13 : le feuillet dit sur quoi il a compte ; la MEME cle que l'ecran (5 langues), aucune neuve. 1:1 — ce bloc garde ses quatre lignes
