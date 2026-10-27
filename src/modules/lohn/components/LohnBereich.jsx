@@ -1860,7 +1860,10 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
 // n°226 : la valeur d'avant de chaque champ à frappe libre, prise au focus,
 // comparée au blur — hors composant pour rester hors du rendu React.
 const spurVorher = {};
-function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
+// Un taux en lecture : « 16,50 » (virgule allemande), ou le signe du vide.
+const satzText = (v, leer) => (v === "" || v == null ? leer : String(+v).replace(".", ","));
+
+function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = null }) {
   const konfig = kf.konfig;
   // 24.09.2026 (VT2609, BE|lohn|lohn-stundenloehne) — les fonctions que
   // chaque homme exerce, pour les nommer sous son nom au tableau des
@@ -1895,11 +1898,11 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
       delete spurVorher[k];
     },
   });
-  const setLohnSatz = (id, key, v) => {
-    const L = { ...(sd.loehne || {}) };
-    L[id] = { ...(L[id] || {}), [key]: v === "" ? "" : +v };
-    setStammdaten({ ...sd, loehne: L });
-  };
+  // W3f · 27.10.2026 — « UN SEUL ÉDITEUR » DES STUNDENSÄTZE. Cet onglet
+  // écrivait `sd.loehne` par `setStammdaten`, SANS date d'effet : un taux
+  // changé le 3 changeait aussi le mois d'avant pour qui le rejouait. Le
+  // Schreibpfad est retiré ; les taux se changent sous « Stundenlöhne »
+  // (vue `loehne`), avec « gültig ab » (KonditionenGueltigAb). Ici : lecture.
   const regeln = (sd.zuschlaege && sd.zuschlaege.regeln) || [];
   // n°292 (Wortlaut 159 ④) : toute écriture de la liste GÈLE d'abord les
   // numéros de Lohnart. Après ce passage, chaque règle porte le sien —
@@ -2291,6 +2294,9 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
           <span className="sec-t">{tt("STUNDENSÄTZE (BRUTTO €/H) — JE MITARBEITER & FUNKTION")}</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Std. = Standardsatz. Leere Funktions-Felder nutzen den Standardsatz. Grundlage des automatischen Lohns.")}</div>
+          <div className="hint" role="note" data-testid="kond-saetze-nur-lesen">🔒 {tt("Nur lesen — Stundensätze werden unter „Stundenlöhne“ geändert, mit „gültig ab“.")}
+            {goto && <button type="button" className="btn-ghost sm" style={{ marginLeft: 8 }} data-testid="kond-saetze-zum-editor"
+              onClick={() => goto("loehne")}>{tt("Zu den Stundenlöhnen")}</button>}</div>
           <div className="tbl-wrap ts-karten"><table className="tbl loehne tbl-karten lohn-tbl">
             <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Std.")}</th>
               {FUNKTIONEN.map((f) => <th key={f} className="r" title={f}>{f.split(" ")[0]}<small>{f.split(" ").slice(1).join(" ")}</small></th>)}
@@ -2315,12 +2321,8 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
               const fn = funktionenVon(m, vwQ.data && vwQ.data.maFunktionen);
               return (<tr key={m.id}><td className="b" data-lbl={tt("Mitarbeiter")}>{m.name}
                 <div className="hint fn-liste">{fn.length ? fn.join(", ") : tt("keine Funktion hinterlegt")}</div></td>
-                <td className="r" data-lbl={tt("Std.")}><input className="inp cell lohn" type="number" step="0.5" value={L.std ?? ""}
-                  placeholder="—" {...spur(`std|${m.id}`, "grundlohn_geaendert", { mitarbeiter: m.name, einheit: "EUR/h" })}
-                  onChange={(e) => setLohnSatz(m.id, "std", e.target.value)} /></td>
-                {FUNKTIONEN.map((f) => <td key={f} className="r" data-lbl={f}><input className="inp cell lohn" type="number" step="0.5"
-                  value={L[f] ?? ""} placeholder="·" {...spur(`fn|${m.id}|${f}`, "fester_stundensatz_geaendert", { mitarbeiter: m.name, funktion: f })}
-                  onChange={(e) => setLohnSatz(m.id, f, e.target.value)} /></td>)}
+                <td className="r mono" data-lbl={tt("Std.")}>{satzText(L.std, "—")}</td>
+                {FUNKTIONEN.map((f) => <td key={f} className="r mono" data-lbl={f}>{satzText(L[f], "·")}</td>)}
               </tr>);
             })}</tbody></table></div>
         </div>
@@ -2509,7 +2511,11 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
   // (`state:zeitbefunde`). Sans elle, cet ecran paie la PROPOSITION du systeme
   // pendant que la Zeiterfassung montre le DECOMPTE — deux verites pour un
   // mois de paie (rapport E4, « ce qui reste ouvert » n°1).
-  befund = null }) {
+  befund = null,
+  // W3f · 27.10.2026 — n°60 « Raccourcis » : une cible d'onglet venue de
+  // l'hôte (`{ tab, t }`, voir lib/navigation/kurzwege.js). Le lien
+  // « In Konditionen bearbeiten » des écrans en lecture seule y mène.
+  tabZiel = null }) {
   const sd = data.stammdaten;
   const kf = useLohnKonfig();
   // Bloc 15 : l'Einsatzleitung accède au SUIVI Büro/Baustelle — et à rien
@@ -2528,6 +2534,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
   // recopiée dans un test cesse d'être vraie au premier changement.
   const nurSuivi = NUR_SUIVI_ROLLEN.includes(drole);
   const [seg, setSeg] = useState(nurSuivi ? "buero" : "monat");
+  useEffect(() => { if (tabZiel && tabZiel.tab && !nurSuivi) setSeg(tabZiel.tab); }, [tabZiel && tabZiel.t]); // eslint-disable-line react-hooks/exhaustive-deps
   // Bloc 11 (mission 48) : « Ajoute une recherche globale par Mitarbeiter
   // dans tout le module Lohn » — UN champ, valable pour TOUS les onglets
   // (Lohn-Monat, Verlauf, Nachweis/AZK, Büro, Abzüge/corrections).
@@ -2682,7 +2689,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
       {seg === "klaerung" && <KlaerungTab einsaetze={einsaetze} sd={sd} toast={toast} suche={suche} drole={drole} />}
       {/* BEFUND LNS-005 : le régime VMA passe par une PORTE gardée — l'onglet
           lui donne donc le profil de la session, comme les boutons d'export. */}
-      {seg === "konditionen" && <KonditionenTab sd={sd} setStammdaten={setStammdaten} kf={kf} toast={toast} drole={drole} />}
+      {seg === "konditionen" && <KonditionenTab sd={sd} setStammdaten={setStammdaten} kf={kf} toast={toast} drole={drole} goto={goto} />}
     </div>
   );
 }

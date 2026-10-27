@@ -82,15 +82,18 @@ describe("n°226 · UNIT — le journal est branché sur l'écran Konditionen", 
     // clause ⑨ de K-1676 le garde dans les deux sens.
     for (const aktion of ["nachweis_satz_geaendert", "zuschlag_regel_geaendert",
       "pausenregel_geaendert", "pausenregel_stufe_entfernt", "pausenregel_stufe_hinzugefuegt",
-      "lohn_regel_geaendert", "grundlohn_geaendert", "fester_stundensatz_geaendert"])
+      "lohn_regel_geaendert"])
       expect(KOND, `porte « ${aktion} »`).toContain(`"${aktion}"`);
+    // W3f (27.10.2026, « un seul éditeur ») : l'onglet n'ÉCRIT plus les
+    // Stundensätze — plus de porte `grundlohn_geaendert` /
+    // `fester_stundensatz_geaendert` ici. Elles vivent dans LohnSaetze
+    // (App.jsx), l'éditeur unique, que K-1676 ⑥ garde.
     // …et l'orthographe à espace ne peut pas revenir par mégarde.
     expect(KOND).not.toContain('"grundlohn geaendert"');
     expect(KOND).not.toContain('"fester stundensatz geaendert"');
   });
 
   it("⑥ le sujet part dans `ref` — le seul champ que l'afficheur rend (leçon n°129)", () => {
-    expect(KOND).toMatch(/\{ mitarbeiter: m\.name/);
     expect(KOND).toMatch(/\{ regel: r\.name \|\| "—", feld: "aktiv" \}/);
     expect(KOND).toMatch(/\{ stufe: String\(i \+ 1\)/);
   });
