@@ -419,3 +419,40 @@ Gesundheit (Projektion). Gemessen in 3.2: qm liest die Zeile `state:personalakte
 - **projektmanager:** Statistik `LsMᵗ` ⇒ `LsM` (A7).
 
 Die vollständige 3.2-Tabelle steht in `ERWARTET` der Bank (`src/__tests__/w4/rollen-16-pglite.test.js`).
+
+### Nachtrag: zusammen mit `fix/r32-rechte-integration` `117734d79` und `fix/r32-personalakte-qm` `70d52e3e6`
+
+Branch `fix/r32-rollen-16-auf-rechte`. Grün nur zusammen mit diesen beiden Branches; allein auf `integration/r32` ist er rot.
+- **A7 behoben:** `todosall` liest über das reine Leserecht `todos.alle_lesen` (030700, mit A03-Form
+  `= any(aktuelle_rollen())`). `todos.uebersicht` öffnet auch Schreibzugriffe und bleibt qm verwehrt.
+  Gewollt bleiben qm `medizinisch` und `diagnose`.
+- **A11 behoben:** Der Server verbirgt `backup:*` vor qm weiterhin (gewollt). Die Diagnose sagt in nurLesen
+  „Inhalt nur für den Administrator“ (Test `w4-diagnose-sicherung-nur-admin.test.jsx`).
+- **④b behoben:** qm liest `state:personalakte` über die Projektion (`personal.akte_lesen` 030800, 040820).
+  - Entfernt werden: Dokumente vom Typ „au“, mit medizinisch:true oder mit unbekanntem Typ, alle `betrag` und
+    `medizinischZugriffe`.
+  - Die ganze Zeile lesen weiter nur master, chefin, verwaltung (④). Alle anderen Profile bekommen auch über die
+    Projektion nichts.
+- **Messweise `e`:** `e` steht nur noch, wenn die Projektion für die Rolle wirklich einen Teil liefert. Die Bank legt
+  dafür eine leere Zeile je projiziertem Schlüssel an. Das ändert nur die Personalakte-Zeile (qm `e––`, sonst `–––`).
+- **Koordination qm:** `L–Mᵗ` ⇒ `L–M`.
+- **Ergebnis Bank:** 24 grün, 3 `it.fails` (A4, A8, A10).
+
+### Nachtrag: gegen `fix/r32-rechte-integration` `3b7963886` (auf `integration/r32` `bbfb60996`, Akte-Projektion enthalten)
+
+- **Koordinator-Entscheid QM:**
+  - QM behält `schreiben.dokumentation` und `schreiben.koordination` (Audit-Probe, Nachfassen), aber nicht
+    `ln_anforderung` und nicht `dokument-senden`. Koordination qm `L–M` ⇒ `LSM`.
+  - A6 misst jetzt nur noch `dokumentation.write` und `schreiben.dokument-senden`. `dokumentation.write` ist das
+    Recht der Spiegel-Tabelle; qm schreibt den KV-Schlüssel.
+- **QM ohne personenbezogene Ganz-Zeilen-Rechte** (`personal.*`, `lohn.*`, Gesundheit). Die Zeilen Lohn, Lohnkosten
+  und Büro-Stunden zeigen für qm jetzt `–`.
+- **A12 (neu, mittel, Fachentscheid):** qm behält die Menüs `lohn`, `lohnmonat`, `loehne`, `lohnauto` und
+  `statkosten` (`ansicht.*`), bekommt aber keine Daten.
+  - `lohn.select` fehlt; die KV-Schlüssel `state:lohnfreigabe`, `nachweis`, `lohnkonfig`, `buero` und
+    `state:lohnkosten` werden verweigert.
+  - Auch das *Aggregat* `state:lohnkosten` ist betroffen, obwohl statistiker es liest (es ist nicht personenbezogen).
+  - *Vorschlag:* entweder die Menüs für qm entfernen (`ansicht.lohn*`, `ansicht.statkosten`) oder eine maskierte
+    Lesung (Projektion ohne € je Person), wie bei der Personalakte. Für `state:lohnkosten` reicht das Leserecht,
+    mit dem statistiker es liest.
+- **Ergebnis Bank:** 24 grün, 4 `it.fails` (A4, A8, A10, A12).
