@@ -339,6 +339,39 @@ Chemin de réunion des nouvelles tables `*_kv_*` (même chemin que le lot 4) :
 | `personalakte_kv_dokumente` | `personalakte_dokumente` (par l'id de la pièce) | après `ma_dokumente`, donc après la décision `trg_60_planbar` |
 | `fuhrpark_kv_eintraege` | `fahrzeug_versicherungen`, `fahrzeug_protokolle`, `fahrzeug_ereignisse`… (par `fahrzeuge.source_key`), `fuehrerscheine` (un seul écrivain à choisir), `fahrzeug_zuordnungen` | le mapping Mitarbeiter v1 ↔ uuid, puis `trg_50_zuordnung` |
 
+## Stufe C du DB-Agent — hébergement et matériel (branche `fix/w2-kv3b`, base `release/3`, 27.10)
+
+Les lots de l'autre DB-Agent (`2026102702xxxx` : ist, elkontrolle, warueck, hinweise, verf,
+fuelwk, kraftstoff, antraege, personalakte, fuhrpark) font foi ; ici seulement ce qu'ils ne
+couvrent pas. Interrupteur **AUS**, aucune donnée changée, registre `src/data/kvSpiegelKv3.js`.
+
+| Migration | Clé → table(s) | Ce qui est copié |
+|---|---|---|
+| `20261027000200_kvs_unterkunft_entscheidungen` | `state:unterkunft_entscheidungen` → `unterkunft_entscheidungen` + `unterkunft_kandidaten` (neuves) | une ligne par entrée (`id` du KV) ; homme : référence KV + uuid si elle se résout ; Baustelle, von/bis, `wahl`, `zurueckgenommen` / `entfernt` en colonnes ; `daten` = l'entrée ; erreurs : empreinte + message fixe |
+| `20261027000300_kvs_material_inventar` | `state:material.inventar` → `material_inventar` (neuve, `referenz`) | une ligne par article ; **pas** `material_katalog` (autre écrivain : la reprise du plan, `on conflict (name)`) — le rapprochement par nom est une décision |
+
+**Werksreset (décision de la coordination, 27.10)** : mesuré, les décisions d'hébergement
+survivaient à la sortie d'usine. `state:unterkunft_entscheidungen` entre dans `KOMPLETT_LEEREN`
+(modules/demo/global.js) et les deux tables sont `betrieb` dans la même livraison ; ses règles
+(`state:unterkunft_entscheidung_regeln`) restent.
+
+**Correctif `20261027001200`** : la reprise `uebernahme_tankbelegzuordnung_kv` (20260912160000)
+écrivait cinq colonnes absentes de `tankbeleg_zuordnungen` (mesuré en Production) et tombait au
+premier Beleg ; elle écrit maintenant `baustelle`, `zeitraum_von/bis`, `freigegeben_von`.
+
+**P1 `20261027001100`** (Konto ↔ Mitarbeiter) : voir l'en-tête de la migration et
+`supabase/nur-produktion/20261027_profile_mitarbeiter_verknuepfen.mjs`.
+
+## Proposition (non construite) — une cloche `ma:<ref>` sans compte
+
+`glocke_empfaenger('ma:<ref>')` ne rend personne quand l'homme n'a pas de compte
+(Staging : 51 cloches du KV sans destinataire). Proposition : à l'émission, une cloche
+`ma:<ref>` dont l'homme n'a aucun profil est redirigée vers la Disposition
+(`dispo:verwaltung`), avec un `ziel` vers sa Personalakte — au lieu d'une ligne que personne
+ne lit. Décision de la coordination : documenter seulement (kvAus reste AUS). Le client reste
+le seul producteur des cloches d'échéance de document ; la passation au serveur n'arrive
+qu'avec un miroir de `ma_dokumente` (même identifiant déterministe).
+
 ## Rollback
 
 En tête de chaque migration. Couper un miroir :

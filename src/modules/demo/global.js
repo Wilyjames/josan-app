@@ -397,6 +397,12 @@ export const KOMPLETT_LEEREN = [
   // ============================================================
   "state:projekte", "state:nachtraege",          // les catalogues clients RESTENT
   "state:sonstige_antraege", "state:lohnklaerung", "state:verf",
+  // 27.10.2026 — W2 (Stufe C, mesuré en Production) : les DÉCISIONS
+  // d'hébergement et leurs candidats sont de la saisie — une maison neuve n'a
+  // décidé aucun hôtel. La clé survivait à la sortie d'usine (les tables
+  // unterkunft_entscheidungen / unterkunft_kandidaten la suivent, classe
+  // `betrieb`). Ses RÈGLES (`state:unterkunft_entscheidung_regeln`) restent.
+  "state:unterkunft_entscheidungen",
   // ============================================================
   //  03.09.2026 — LES DEUX DOCTRINES DE `state:monatsabschluss`, ÉCRITES
   //  AU MÊME ENDROIT, ET TRANCHÉES.

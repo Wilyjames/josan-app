@@ -42,6 +42,7 @@
 // (`VERDRAHTETE_DOMAENEN`, backendFlag.js) se passe à `registerPruefen` par
 // qui la vérifie.
 
+import { KV_SPIEGEL_KV3 } from "./kvSpiegelKv3.js";
 import { KV_SPIEGEL_KV4 } from "./kvSpiegelKv4.js";
 
 /** Les dix-neuf domaines que les migrations posent dans `app_config.read_from`
@@ -366,6 +367,8 @@ export const KV_SPIEGEL = Object.freeze({
     migration: "20261026231200_kvs_lohnsaetze.sql", readFrom: "lohn" },
   verwaltung: { quelle: "kv:state:verwaltung (urlaubKonto)", tabelle: "urlaub_konto",
     migration: "20261026231400_kvs_verwaltung_urlaubkonto.sql" },
+  // Stufe C du DB-Agent (27.10.2026) : src/data/kvSpiegelKv3.js.
+  ...KV_SPIEGEL_KV3,
   // Lots 4 et 5 (27.10.2026) : src/data/kvSpiegelKv4.js.
   ...KV_SPIEGEL_KV4,
 });
