@@ -510,9 +510,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1600)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1621)",
    "tor": "fuhrparkRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/fuhrpark/repository.js:1600",
+   "torOrt": "src/modules/fuhrpark/repository.js:1621",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer"
@@ -886,9 +886,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1179)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1207)",
    "tor": "dokumentationRepository.monatArchivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1179",
+   "torOrt": "src/modules/dokumentation/repository.js:1207",
    "eingabe": {
     "monat": "2026-11",
     "akteur": "Wilfrid Nya",

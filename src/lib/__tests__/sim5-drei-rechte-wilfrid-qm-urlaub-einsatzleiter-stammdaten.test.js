@@ -170,7 +170,7 @@ describe("SIM5 · les trois droits de Wilfrid (§0 bis, 23 h 20 / 23 h 25 / 23 h
       Object.keys(SCHREIB_BEREICHE).filter((b) => darfSchreiben(b, profil, null)).sort();
 
     expect(ecrit("einsatzleiter"), "les 24 domaines que l'Einsatzleiter ECRIVAIT deja").toEqual([
-      "abwesenheit", "akte", "anschlaege", "antraege", "bestaetigung", "dateien",
+      "abwesenheit", "akte", "anschlaege", "antraege", "bestaetigung", "checkliste_abzeichnen", "dateien", // + R34 (27.10.2026, Note 29, Inhaber) : Einsatzleitung zeichnet ab
       "dokument-senden", "dokumentation", "durchfuehrung", "einsatz_freigabe",
       "fahrgemeinschaft", "kette", "koordination", "lesequittung", "material",
       "meldungen", "nachrichten", "nichtkonformitaet_massnahme", "nichtkonformitaet_melden",
@@ -181,8 +181,10 @@ describe("SIM5 · les trois droits de Wilfrid (§0 bis, 23 h 20 / 23 h 25 / 23 h
     // remplace rien. C'est la seule ecriture que l'ordre donne au QM.
     // 27.10.2026 (Inhaber via coordination) : « QM schreibt NUR QM-Bereiche » — `dokument-senden` et
     // `ln_anforderung` partent ; dokumentation et koordination restent (Audit-Probe, Nachfassen, rapport).
-    expect(ecrit("qm"), "les 14 domaines d avant, plus « nachfassen », moins les deux du 27.10").toEqual([
-      "akte", "audit_mappe", "berichte_lesen", "checkliste_abzeichnen", "dokumentation",   // + A14 (27.10.2026, Note 29)
+    // 27.10.2026 R3.3 Inhaber-Entscheid (Migration 20261029144000) : QM verliert `akte` (Akte anlegen/konsolidieren) ;
+    //  Abzeichnen bleibt (checkliste_abzeichnen), Freigabe, Abweichungen & Massnahmen, Nachfassen bleiben.
+    expect(ecrit("qm"), "les 14 domaines d avant, plus « nachfassen », moins les deux du 27.10, moins akte (R3.3)").toEqual([
+      "audit_mappe", "berichte_lesen", "checkliste_abzeichnen", "dokumentation",   // + A14 (27.10.2026, Note 29)
       "koordination", "lesequittung", "meldungen", "nachfassen",
       "nachrichten", "nichtkonformitaet", "nichtkonformitaet_massnahme",
       "nichtkonformitaet_melden", "qm_freigabe",

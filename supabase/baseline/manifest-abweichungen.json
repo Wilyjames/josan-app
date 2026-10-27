@@ -9,6 +9,12 @@
     "policy:profiles.auth_admin_liest_profile": "Le rôle supabase_auth_admin n'existe pas sous PGlite ; 20261026200100 pose la policy là où le rôle existe."
   },
   "ausstehend": {
+    "20261029110100": [
+      "funktion:mitarbeiter_umbenennen(p_mitarbeiter_id text, p_alt text, p_neu text)",
+      "funktion:r33_umbenennen_karte(p_karte jsonb, p_form text, p_a text, p_neu text)",
+      "koerper:mitarbeiter_umbenennen(p_mitarbeiter_id text, p_alt text, p_neu text)",
+      "koerper:r33_umbenennen_karte(p_karte jsonb, p_form text, p_a text, p_neu text)"
+    ],
     "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit.",
     "20261026200000": [
       "recht:ma_dokumente_meta authenticated",
@@ -1311,6 +1317,9 @@
       "tabelle:app_state_feldprojektion",
       "trigger:app_state.trg_17_app_state_feldprojektion"
     ],
+    "20261029140000": [
+      "koerper:app_state_schreibbar(p_key text)"
+    ],
     "20261028020400": [
       "funktion:app_state_feld_oeffnet(p_key text)",
       "koerper:app_state_feld_oeffnet(p_key text)",
@@ -1464,6 +1473,7 @@
       "trigger:app_state.trg_97_archiv_marken",
       "trigger:app_state.trg_97_archiv_marken_weg"
     ],
+    "20261029120100": [],
     "20261029160000": [
       "funktion:plan_wochen_lesen(p_tags text[])",
       "koerper:plan_wochen_lesen(p_tags text[])"
@@ -1473,10 +1483,39 @@
       "koerper:chatindex_folgen()",
       "trigger:app_state.trg_97_chatindex_folgen"
     ],
+    "20261029130100": [
+      "funktion:mitarbeiter_planbar_bei_wiedereintritt()",
+      "koerper:mitarbeiter_planbar_bei_wiedereintritt()",
+      "trigger:mitarbeiter.trg_61_planbar_wiedereintritt"
+    ],
     "20261029160200": [
       "funktion:dokument_setzen(p_key text, p_dok text, p_version bigint)",
       "koerper:dokument_setzen(p_key text, p_dok text, p_version bigint)",
       "koerper:kvs_dokumente(p_alt text, p_neu text, p_version bigint, p_key text)"
+    ],
+    "20261029130200": [
+      "constraint:notification_gelesen.notification_gelesen_notification_id_fkey",
+      "constraint:notification_gelesen.notification_gelesen_pkey",
+      "constraint:notification_gelesen.notification_gelesen_profil_check",
+      "funktion:glocke_lesestand(p_profil text, p_quelle_ids text[], p_gelesen boolean, p_an text[])",
+      "funktion:glocke_profile_des_kontos(p_uid uuid)",
+      "funktion:notification_gelesen_nachfuehren()",
+      "funktion:notification_lesestand_folgt()",
+      "index:notification_gelesen_pkey",
+      "koerper:glocke_lesestand(p_profil text, p_quelle_ids text[], p_gelesen boolean, p_an text[])",
+      "koerper:glocke_profile_des_kontos(p_uid uuid)",
+      "koerper:notification_gelesen_nachfuehren()",
+      "koerper:notification_lesestand_folgt()",
+      "policy:notification_gelesen.notification_gelesen_select",
+      "recht:notification_gelesen anon",
+      "recht:notification_gelesen authenticated",
+      "recht:notification_gelesen service_role",
+      "spalte:notification_gelesen.gelesen_am",
+      "spalte:notification_gelesen.notification_id",
+      "spalte:notification_gelesen.profil",
+      "tabelle:notification_gelesen",
+      "trigger:notification_gelesen.trg_10_nachfuehren",
+      "trigger:notifications.trg_80_lesestand_folgt"
     ]
   }
 }

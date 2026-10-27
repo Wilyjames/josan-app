@@ -57,8 +57,8 @@ beforeEach(async () => {
   setVerlaufAkteur({ name: "Lohnbuchhaltung", rolle: "lohn" });
   ZEILEN.length = 0;
   // Die Tabelle: A schon einzeln gelesen, B ungelesen.
-  ZEILEN.push({ quelle_id: "A", empfaenger_id: UID, gelesen_am: "2026-10-27T09:00:00.000Z", zurueckgezogen_am: null });
-  ZEILEN.push({ quelle_id: "B", empfaenger_id: UID, gelesen_am: null, zurueckgezogen_am: null });
+  ZEILEN.push({ quelle_id: "A", an: "dispo:lohn", empfaenger_id: UID, gelesen_am: "2026-10-27T09:00:00.000Z", zurueckgezogen_am: null });
+  ZEILEN.push({ quelle_id: "B", an: "dispo:lohn", empfaenger_id: UID, gelesen_am: null, zurueckgezogen_am: null });
   // Die mitgeschriebene KV-Kopie kennt beide — ohne Lesestatus.
   await sSet(KV_NOTIF_V2_KEY, [meldung("A"), meldung("B")]);
 });
@@ -74,5 +74,19 @@ describe("R33 · Tabellen-Backend: der Lot von „Alle als gelesen“ nennt nur,
     expect(ZEILEN.find((z) => z.quelle_id === "A").gelesen_am,
       "A war vor dem Klick gelesen und bleibt gelesen").toBe("2026-10-27T09:00:00.000Z");
     expect(r.anzahl, "der Toast nennt genau eine Meldung").toBe(1);
+  });
+});
+
+// R33 · Etappe 3 — die Glocke bietet „↩ Alle-gelesen zurücknehmen“ nur an,
+// solange dieser Lot offen ist (lesemarkierungOffen.js liest dasselbe Journal).
+describe("R33 · E3 · die Glocke sieht, ob es etwas zurückzunehmen gibt", () => {
+  it("vor dem Klick nein, danach ja, nach dem Zurücknehmen wieder nein", async () => {
+    const { lesemarkierungAbfrage } = await import("../lesemarkierungOffen.js");
+    const offen = () => lesemarkierungAbfrage(WHO, true).queryFn();
+    expect(await offen()).toBe(false);
+    await _tablesBackend.markAlleGelesen(WHO);
+    expect(await offen()).toBe(true);
+    await _tablesBackend.letzteLesemarkierungZuruecknehmen(WHO, { grund: "versehentlich" });
+    expect(await offen()).toBe(false);
   });
 });

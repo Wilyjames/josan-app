@@ -1191,7 +1191,7 @@ function csvMonatKern(res, sd, abschluss, { istFrei = null, gesamt = false, abge
   //  « Brutto − Abzuege » ne fait plus l'Auszahlung de la ligne.
   // ------------------------------------------------------------
   const vmaAn = auswahl.rows.some((A) => A && A.vma);
-  const vmaF = (x) => (vmaAn ? [String(+(x && x.vmaTage) || 0), rund2((x && x.vma) || 0).toFixed(2)] : []);
+  const vmaF = (x) => (vmaAn ? [String(+(x && x.vmaTage) || 0), rund2((x && x.vma) || 0).toFixed(2)] : []); const miAn = auswahl.rows.some((A) => A && +A.mindest > 0); const miF = (x) => (miAn ? [rund2((x && x.mindest) || 0).toFixed(2)] : []); const miSumme = { mindest: auswahl.rows.reduce((s, A) => s + (+(A && A.mindest) || 0), 0) };   // R3.3 : Grundlohn + Zuschlaege + Abwesenheit + Aufstockung = Brutto
   // Décision 40 : la colonne du Nachtrag, seulement quand il en existe un
   // dans le fichier ; la Summe porte le total des journées rattrapées.
   const ntAn = nachtragAn(auswahl.rows);
@@ -1206,18 +1206,18 @@ function csvMonatKern(res, sd, abschluss, { istFrei = null, gesamt = false, abge
     const ja = auswahl.rows.filter((A) => abgerechnetWort(abgerechnet, A) === "ja").length;
     return [`${ja}/${auswahl.rows.length}`];
   };
-  let out = "Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;Brutto;Abzuege;Auszahlung;Rundung;"
+  let out = "Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;" + (miAn ? MINDEST_SPALTE + ";" : "") + "Brutto;Abzuege;Auszahlung;Rundung;"
     + (vmaAn ? VMA_SPALTEN + ";" : "")
     + (ntAn ? NACHTRAG_SPALTE + ";" : "")
     + (gesamt ? ABGERECHNET_SPALTE + ";" : "")
     + VERMERK_SPALTEN + (vmk ? ";" + FREIGABE_VERMERK_SPALTE : "") + "\n";
   for (const A of auswahl.rows) {
     out += [esc(A.name), stkl(A.name), A.count, h2(A.netMin), rund2(A.grund).toFixed(2),
-      rund2(A.zuschlagSum).toFixed(2), kat(A), rund2(A.brutto).toFixed(2),
+      rund2(A.zuschlagSum).toFixed(2), kat(A), ...miF(A), rund2(A.brutto).toFixed(2),
       abz(A), aus(A), rdg(A), ...vmaF(A), ...ntF(A), ...abF(A), vm].join(";") + fg + "\n";
   }
   out += [esc("Summe"), "", S.count, h2(S.netMin), rund2(S.grund).toFixed(2),
-    rund2(S.zuschlagSum).toFixed(2), kat(S), rund2(S.brutto).toFixed(2),
+    rund2(S.zuschlagSum).toFixed(2), kat(S), ...miF(miSumme), rund2(S.brutto).toFixed(2),
     abz(S), aus(S), rdg(S), ...vmaF(S), ...ntF(ntSumme), ...abSumme(), vm].join(";") + fg + "\n";
   return out;
 }
@@ -1232,7 +1232,7 @@ export const KATEGORIE_LOHNART = { up: 1001, krank: 1002, urlaub: 1003, feiertag
 
 /** BEFUND LNS-005 : les deux colonnes du VMA au CSV du mois, dans l'ordre de
  *  `vmaF`. Elles n'apparaissent que si le mois en verse — voir `csvMonat`. */
-export const VMA_SPALTEN = "VMATage;VMA";
+export const VMA_SPALTEN = "VMATage;VMA"; export const MINDEST_SPALTE = "Aufstockung8h";   // R3.3 : le plancher de 8 h, colonne propre seulement quand il existe (comme VMA/Nachtrag)
 // Le numéro et le libellé viennent de la table des Lohnarten de la maison :
 // re-exportés ici pour les lecteurs du module, comme `ABZUG_LOHNARTEN`.
 export { VMA_LOHNART, VMA_BEZEICHNUNG };
@@ -1696,19 +1696,19 @@ export function csvVerlauf(verlauf, { istFreiMonat = null } = {}) {
   const auswahl = verlaufFreigabeAuswahl(verlauf, istFreiMonat);
   const vmk = freigabeVermerk(auswahl);
   const fg = vmk ? ";" + esc(vmk) : "";
-  const S = auswahl.summe;
-  let out = "Mitarbeiter;Zeitraum;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;Brutto;Abzuege;Auszahlung"
+  const S = auswahl.summe; const miAn = auswahl.rows.some((g) => g && +g.mindest > 0); const miF = (x) => (miAn ? [rund2((x && x.mindest) || 0).toFixed(2)] : []); const miS = { mindest: auswahl.rows.reduce((s, g) => s + (+(g && g.mindest) || 0), 0) };   // R3.3 : la colonne du plancher, comme au CSV du mois
+  let out = "Mitarbeiter;Zeitraum;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;" + (miAn ? MINDEST_SPALTE + ";" : "") + "Brutto;Abzuege;Auszahlung"
     + (vmk ? ";" + FREIGABE_VERMERK_SPALTE : "") + "\n";
   for (const g of auswahl.rows) {
     out += [esc(verlauf.name), esc(g.titel), g.n, h2(g.netMin), rund2(g.grund).toFixed(2),
-      rund2(g.zuschlagSum).toFixed(2), rund2(g.katBetrag || 0).toFixed(2),
+      rund2(g.zuschlagSum).toFixed(2), rund2(g.katBetrag || 0).toFixed(2), ...miF(g),
       rund2(g.brutto).toFixed(2),
       rund2(g.abzuege || 0).toFixed(2),
       rund2(g.auszahlung != null ? g.auszahlung : g.brutto).toFixed(2)].join(";") + fg + "\n";
   }
   out += [esc(verlauf.name), esc("Summe"), S.n, h2(S.netMin),
     rund2(S.grund).toFixed(2), rund2(S.zuschlagSum).toFixed(2),
-    rund2(S.katBetrag || 0).toFixed(2),
+    rund2(S.katBetrag || 0).toFixed(2), ...miF(miS),
     rund2(S.brutto).toFixed(2),
     rund2(S.abzuege || 0).toFixed(2),
     rund2(S.auszahlung != null ? S.auszahlung : S.brutto).toFixed(2)].join(";") + fg + "\n";
@@ -1758,7 +1758,7 @@ export function mindestJeTag(rows, { name = "", sonderfaelle = undefined } = {})
     // deux formes légitimes, comme `tagIsoVon` (zeitbefund/leser.js).
     const roh = r.date instanceof Date ? isoDay(r.date) : String(r.date || "").slice(0, 10);
     const tag = /^\d{4}-\d{2}-\d{2}$/.test(roh) ? roh : ""; if (!tag) continue;
-    (jeTag[tag] || (jeTag[tag] = [])).push({ netMin: +L.netMin || 0, rate: +L.rate || 0 });
+    (jeTag[tag] || (jeTag[tag] = [])).push({ netMin: +(L.netMin != null ? L.netMin : L.net) || 0, rate: +L.rate || 0 });   // R3.3 : `lohnVoll` rend `net` (les écrans du Lohn-Monat, du Verlauf et du PDF), `lohnEinsatz` `netMin`
   }
   const tage = []; let minuten = 0, eur = 0, sonder = 0;
   for (const tag of Object.keys(jeTag).sort()) {

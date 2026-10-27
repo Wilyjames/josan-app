@@ -33,11 +33,12 @@ import {
 import { lnManagementRepository, logEreignis, TANKBELEG_ZUORDNUNG_QK } from "./managementRepository.js";
 import { lnMonatVerriegeltFuer } from "./managementRepository.js"; // R3.3 (c) : die Monatssperre von « RE setzen ✓ »
 import { lnAnfrageRepository, LNANFRAGE_QK } from "./anfrageRepository.js";
-import { rechnungAbgleich, vorschlaegeAndereWochen, baustellenImZeitraum, baustellenNachAnr } from "./rechnung.js";
+import { rechnungAbgleich, vorschlaegeAndereWochen, baustellenImZeitraum, baustellenNachAnr, zeileZeitraum } from "./rechnung.js";
 import { rechnungRepository, RECHNUNG_QK } from "./rechnungRepository.js";
-import { kanalBilanz, sakraKanalMitglieder, istKanalRolle, gepinnteNachrichten,
-  // Inventaire 08.08 : elle existait, testee, jamais appelee.
-  nachrichtenFuerLeser } from "./kanal.js";
+import { sakraKanalMitglieder, istKanalRolle,
+  // Inventaire 08.08 : `nachrichtenFuerLeser` existait, testee, jamais appelee.
+  // R3.3 : elle porte maintenant aussi les epingles et le badge.
+  kanalSichtFuerLeser } from "./kanal.js";
 import { kanalRepository, KANAL_QK, KANAL_TOPIC } from "./kanalRepository.js";
 import { subscribeBroadcast } from "../../data/broadcast.js";
 import { DROLE_LABEL, darfSchreiben } from "../../lib/roles.js";
@@ -1063,8 +1064,11 @@ export function useLnManagement(data, week, wi, opts = {}) {
     const reAufGleicheBaustellen = (e) => {
       const anr = clean(e && (e.anrs || [])[0]);
       if (!anr || !e || !e.title) return { boxen: [], wochen: 0 };
+      // R3.3 — nie ohne Grenze : die Woche der Zeile (rechnung.js, zeileZeitraum).
+      const zr = (e.von && e.bis) ? { von: e.von, bis: e.bis } : zeileZeitraum(week, e);
+      if (!zr) return { boxen: [], wochen: 0 };
       return gleicheBaustellenZuordnen({ titel: e.title, anr,
-        von: e.von || null, bis: e.bis || null, feld: "re" });
+        von: zr.von, bis: zr.bis, feld: "re" });
     };
 
     // ============ Rapprochement Rechnung ============
@@ -1102,16 +1106,20 @@ export function useLnManagement(data, week, wi, opts = {}) {
         eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
       });
       if (!a || !a.ok) return;
-      await rechnungRepository.ablehnen({ key: e.key,
-        nr: e.vorschlag && e.vorschlag.nr, betrag: e.vorschlag && e.vorschlag.betrag,
-        akteur: ref.current.akteur, baustelle: e.title, grund: String(a.text || "").trim() });
+      // R3.3 — der Refus der Porte (Monatssperre, Recht) wird gesagt.
+      try {
+        await rechnungRepository.ablehnen({ key: e.key,
+          nr: e.vorschlag && e.vorschlag.nr, betrag: e.vorschlag && e.vorschlag.betrag,
+          akteur: ref.current.akteur, baustelle: e.title, grund: String(a.text || "").trim() });
+      } catch (err) { toast && toast(String((err && err.message) || err), "err"); return; }
       zuordnungQ.refetch();
       verlaufQ.refetch();
       toast && toast(tt("Vorschlag abgelehnt — nichts zugeordnet"));
     };
     // Re-proposer un Vorschlag refusé (retire la trace → redevient Vorschlag auto).
     const rechnungVorschlagWiederherstellen = async (e) => {
-      await rechnungRepository.vorschlagWiederherstellen({ key: e.key, akteur: ref.current.akteur, baustelle: e.title });
+      try { await rechnungRepository.vorschlagWiederherstellen({ key: e.key, akteur: ref.current.akteur, baustelle: e.title }); }
+      catch (err) { toast && toast(String((err && err.message) || err), "err"); return; }
       zuordnungQ.refetch();
       verlaufQ.refetch();
       toast && toast(tt("Vorschlag wiederhergestellt"));
@@ -1193,7 +1201,8 @@ export function useLnManagement(data, week, wi, opts = {}) {
           const b = ww.blocks[o.bi];
           if (!b) return;
           b.rechnr = nr;
-          (o.tage || []).forEach((d) => { if (b.days[d]) b.days[d].re = "X"; });
+          // R3.3 — nur die Tage IM gewählten Zeitraum (wie der A-Nr-Modus unten).
+          (o.gedeckteTage || []).forEach((d) => { if (b.days[d]) b.days[d].re = "X"; });
         });
       });
       zuordnungQ.refetch();
@@ -1307,11 +1316,11 @@ export function useSakraKanal(data, mich = {}) {
   // La règle qu'elle applique : aucun destinataire = message de groupe, visible
   // de tous · destinataires nommés = visible d'eux seuls · et l'auteur voit
   // toujours ce qu'il a écrit.
-  const nachrichten = useMemo(
-    () => nachrichtenFuerLeser(storeQ.data, { michId, michName: (mich && mich.name) || "" }),
+  // R3.3 : épinglés et badge se calculent sur la même liste filtrée.
+  const sicht = useMemo(
+    () => kanalSichtFuerLeser(storeQ.data, { michId, michName: (mich && mich.name) || "" }),
     [storeQ.data, michId, mich]);
-  const gepinnt = useMemo(() => gepinnteNachrichten(storeQ.data), [storeQ.data]);
-  const bilanz = useMemo(() => kanalBilanz(storeQ.data, michId), [storeQ.data, michId]);
+  const { nachrichten, gepinnt, bilanz } = sicht;
 
   // Un membre non-Sakra (LN-Manager, Chefin, Admin, Teamleiter) peut épingler.
   const darfPinnen = !!(mich && mich.drole && istKanalRolle(mich.drole));

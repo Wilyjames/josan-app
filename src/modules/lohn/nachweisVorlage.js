@@ -38,7 +38,7 @@ import { tt } from "../../i18n.js"; import { tageOhneIstzeit } from "./component
  *  ne la compte pas. UNE fonction pour le PDF et pour l'écran : deux
  *  formulations divergeraient au premier correctif. */
 export const vmaLabel = (lk) => (lk && lk.vmaHinweis
-  ? tt("VMA (Hinweis — nicht ausgezahlt)") : tt("Lohnkosten-VMA"));
+  ? tt("VMA (Hinweis — nicht ausgezahlt)") : tt("Lohnkosten-VMA")); export const mindestLabel = (lk) => tt("Mindestvergütung 8 h (Aufstockung)") + (lk && lk.mindestTage ? ` · ${lk.mindestTage} ${lk.mindestTage === 1 ? tt("Tag") : tt("Tage")}` : "");   // R3.3 : la ligne du plancher, même mot à l écran et au PDF
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -252,7 +252,7 @@ export function nachweisVorlageDaten(n) {
     vmaSatz: n.lohnkosten.vmaSatz || 0,
     vmaAusgezahlt: n.lohnkosten.vmaAusgezahlt || 0,
     vmaLohnart: n.lohnkosten.vmaLohnart || null,
-    gesamt: n.lohnkosten.gesamt,
+    gesamt: n.lohnkosten.gesamt, ...(n.lohnkosten.mindest ? { mindest: n.lohnkosten.mindest, mindestTage: n.lohnkosten.mindestTage || 0, mindestMin: n.lohnkosten.mindestMin || 0 } : {}),   // R3.3 : le plancher de 8 h, compté dans gesamt, a sa ligne (nachweisPdf.js)
   };
 
   // ---------- L'AZK complet (Bloc 12 : Soll/Ist/Überschreitung inclus) ----------

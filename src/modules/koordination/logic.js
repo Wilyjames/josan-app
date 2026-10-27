@@ -13,7 +13,7 @@
 //    · escalations & Anfragen-Radar : ce que le Teamleiter überwacht.
 //  Réutilise periodenKey/periodenLabel du module kraftstoff (Tag/Woche/Monat).
 // ============================================================
-import { clean, euro } from "../../lib/format.js";
+import { clean, euro, anzahlText } from "../../lib/format.js";
 // 04.09.2026 (17 h 45) — la SEMAINE d'un Bericht se nomme par sa KW, et le
 // calcul de la KW existe depuis toujours dans la maison des dates (`isoWeek`,
 // l'année ISO du jeudi). On ne le réécrit pas ici : une seconde arithmétique
@@ -671,7 +671,12 @@ export function montagVon(iso) {
 export function berichtPeriode(b) {
   const x = b || {};
   const periode = x.periode === "tag" ? "tag" : "woche";
-  const iso = String(x.datum || x.createdAt || "").slice(0, 10);
+  // 27.10.2026 · R3.3 — un rapport ANCIEN sans `datum` se date par son
+  // `createdAt`, qui est un INSTANT UTC : le trancher rendait le jour UTC, et
+  // un rapport tapé entre 00:00 et 02:00 à Berlin se rangeait la veille (et,
+  // un lundi, dans la semaine d'avant). On lit le jour de BERLIN.
+  const iso = x.datum ? String(x.datum).slice(0, 10)
+    : (x.createdAt ? (berlinTag(x.createdAt) || String(x.createdAt).slice(0, 10)) : "");
   const d = tagAusIso(iso);
   let zeitraum = "—";
   if (d && periode === "tag") {
@@ -1683,7 +1688,7 @@ export function abteilungsKacheln(d = {}) {
   const ez = d.einsatz || {};
   K.push({
     rolle: "einsatzleiter", ic: abteilungIc("einsatzleiter"), titel: "Einsatzleitung",
-    haupt: `${num(ez.schichten)} Schichten`,
+    haupt: anzahlText(num(ez.schichten), "Schicht", "Schichten"),
     metriken: [
       { label: "nicht bestätigt", wert: num(ez.unbestaetigt), alarm: num(ez.unbestaetigt) > 0 },
       { label: "Stellungnahmen", wert: num(ez.stellungnahmen) },
@@ -1961,6 +1966,26 @@ export function darfOrganisationZuruecknehmen(todo, wer) {
   if (!r) return false;
   if (rechtOderStandard("sonder.koordination_ueber", r, KOORD_UEBER)) return true;
   return !!(todo && todo.zugewiesenVon && todo.zugewiesenVon === r);
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 · R3.3 — INHABER-ENTSCHEID : `geprueft`, `storniert` et
+//  `verworfen` sont des ÉTATS FINAUX. La porte `todoStatus` refuse d'en
+//  sortir ; le seul chemin est le WIEDERÖFFNEN, avec motif obligatoire, par
+//  la Geschäftsführung ou l'Administrator — le droit nommé
+//  `sonder.koordination_ueber` (role_permissions : geschaeftsfuehrung,
+//  administrator ; repli KOORD_UEBER), le même que le retrait d'une
+//  organisation acceptée.
+// ------------------------------------------------------------
+export const AUFGABE_ENDZUSTAENDE = Object.freeze(["geprueft", "storniert", "verworfen"]);
+/** Les états vers lesquels une tâche close se rouvre. */
+export const AUFGABE_WIEDEROEFFNEN_ZIELE = Object.freeze(["offen", "zugewiesen", "in_arbeit"]);
+export const istEndzustand = (t) => !!t && AUFGABE_ENDZUSTAENDE.includes(t.status);
+/** Qui rouvre une tâche close : GF ou Administrator (droit nommé). */
+export function darfAufgabeWiederoeffnen(wer) {
+  const r = String(wer || "");
+  if (!r) return false;
+  return rechtOderStandard("sonder.koordination_ueber", r, KOORD_UEBER);
 }
 
 /** L'Endabnahme se défait par CELUI QUI L'A POSÉE (`geprueftVon`), ou plus

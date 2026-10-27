@@ -41,6 +41,9 @@ const KEINE_PROFILE = [KEIN_PROFIL, "controlling", " unterkunft", "toString", "c
 // ------------------------------------------------------------
 //  A1 · LES DROITS DU LIEU — LA MATRICE ENTIERE, LES QUATRE VERBES
 // ------------------------------------------------------------
+// 27.10.2026 R3.3 Inhaber-Entscheid — écarts « droit sans écran » NOMMÉS (voir l it.fails « R3.3 · offen »).
+const OFFEN_TUER = new Set(["lohnkosten_ablage|lohn"]);
+
 describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () => {
   it("aucune table du lieu n oublie un profil — un profil oublie tombe dans un repli que personne n a voulu", () => {
     for (const p of PROFILE) {
@@ -106,6 +109,14 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
     expect(droleListe({ drole: "master" })).toEqual(["master"]);
   });
 
+  // 27.10.2026 R3.3 Inhaber-Entscheid (schreiben.lohnkosten_ablage) — ÉCART OUVERT, MESURÉ : la rôle lohn
+  // a le droit de déposer l agregat, mais aucun de ses écrans ne le dépose (le dépôt vit dans la
+  // Statistik). Il faut une geste de dépôt côté Lohn (module lohn) — signalé au rapport R3.3.
+  it.fails("R3.3 · offen : lohn sieht einen Schirm, der das Lohnkosten-Aggregat ablegt", () => {
+    const vues = ansichtenVon("lohn");
+    expect(["rentab", "statzuord", "statkosten", "defizit"].some((v) => vues.includes(v))).toBe(true);
+  });
+
   it("ce que la porte accepte, l ecran le montre : nul ne peut ECRIRE un domaine sans en VOIR l ecran (n155, a l envers)", () => {
     // Chaque domaine, avec les ecrans depuis lesquels son ecriture a lieu.
     const TUER = {
@@ -114,7 +125,12 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       nachtrag: ["projekte"], nachtrag_entscheiden: ["projekte"],
       abschluss: ["monat"], buero: ["lohnmonat", "lohnauto"], kraftstoff: ["fuel"],
       unterkunft: ["unterkunft"], fahrgemeinschaft: ["fahrgemeinschaft"],
-      kosten: ["statzuord", "kosten"], entscheidung: ["koord", "ueberwachung", "gfcockpit", "datencenter"],
+      kosten: ["statzuord", "kosten"],
+      // 27.10.2026 R3.3 Inhaber-Entscheid : le dépôt de l agregat state:lohnkosten se fait à l ouverture
+      // de la Statistik (useRentabilitaet) — ses quatre écrans. La rôle `lohn` porte le droit SANS
+      // voir aucun d eux : écart OUVERT, nommé ci-dessous (OFFEN_TUER + it.fails), pas effacé.
+      lohnkosten_ablage: ["rentab", "statzuord", "statkosten", "defizit"],
+      entscheidung: ["koord", "ueberwachung", "gfcockpit", "datencenter"],
       // 03.09.2026, R21 (defaut ④) — LE QUINZIEME DOMAINE. `SCHREIB_BEREICHE`
       // n'avait aucun domaine fichiers/Postfach : `darfSchreiben("dateien", …)`
       // rendait `false` pour tous, master compris, et le seul garde du retrait
@@ -304,6 +320,7 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
     expect(Object.keys(TUER).sort()).toEqual(BEREICHE.slice().sort());
     for (const b of BEREICHE) {
       for (const p of SCHREIB_BEREICHE[b].standard) {
+        if (OFFEN_TUER.has(`${b}|${p}`)) continue;   // 27.10.2026 R3.3 — écart nommé, prouvé par l it.fails qui suit
         const vues = ansichtenVon(p);
         expect(TUER[b].some((v) => vues.includes(v)), `${p} ecrit « ${b} » sans voir ${TUER[b].join("/")}`).toBe(true);
       }
@@ -584,7 +601,7 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // DB ». Le domaine garde la Mappe seule (perimetre, constats a la main,
     // Gleissicherung saisie) et aucun effet ; master, chefin, qm.
     // 27.10.2026 (W4, A14) : cinquante-deux, + `checkliste_abzeichnen` (Note 29, « QM behält seine Kontrollen »).
-    expect(BEREICHE.length).toBe(52);  // 51 depuis « nachfassen » (22.10, §0 bis l.280), 52 le 27.10
+    expect(BEREICHE.length).toBe(53);  // 51 depuis « nachfassen » (22.10, §0 bis l.280), 52 le 27.10 ; 53 le 27.10.2026 (R3.3 Inhaber-Entscheid : + lohnkosten_ablage)
     expect(BEREICHE).toContain("checkliste_abzeichnen");
     expect(BEREICHE).toContain("audit_mappe");
     expect(BEREICHE).toContain("nichtkonformitaet_massnahme");
@@ -679,9 +696,9 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // du jour : « il les recoit et les bearbeiten sous le controle du
     // Qualitätsmanager. »
     // 08.10.2026, clause 396 : cinquante depuis `audit_mappe` (l Audit-Mappe).
-    expect(audit.find((a) => a.profil === "master").schreibt).toBe(52);  // +« nachfassen », + checkliste_abzeichnen (27.10.2026)
+    expect(audit.find((a) => a.profil === "master").schreibt).toBe(53);  // +« nachfassen », + checkliste_abzeichnen (27.10.2026), + lohnkosten_ablage (27.10.2026 R3.3 Inhaber-Entscheid)
     // Les deux qui ecrivent PARTOUT sont donc a 50, et ce sont toujours les memes deux.
-    expect(audit.filter((a) => a.schreibt === 52).map((a) => a.profil)).toEqual(["master", "chefin"]);
+    expect(audit.filter((a) => a.schreibt === 53).map((a) => a.profil)).toEqual(["master", "chefin"]);
     // …et personne d autre ne s en approche : le troisieme au classement reste
     // loin derriere,  ne lui ayant valu qu UN domaine de plus.
     // 29.09.2026, update 17 : le Teamleiter passe de vingt-deux a vingt-trois

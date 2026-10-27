@@ -9,6 +9,7 @@ import { dateLabel, DAYS_S } from "../../lib/dates.js";
 import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../lib/export/dokument.js";
 import { exEuro, exStundenDez, dateiName } from "../../lib/export/brand.js";
 import { periodeLabel } from "./logic.js";
+import { aufstockungAn, aufstockungSumme, mitAufstockung } from "./aufstockungSpalte.js";
 
 const leer = "-";
 
@@ -26,6 +27,15 @@ function zuschlaegeText(L) {
 export function mitarbeiterVerlaufDokument({ name, periode, verlauf, detail, konfig, vermerk = "" }) {
   const schichten = Array.isArray(detail) ? detail : [];
   const summe = verlauf?.summe || { n: 0, netMin: 0, grund: 0, zuschlagSum: 0, katBetrag: 0, brutto: 0 };
+  // R3.3 : la colonne du plancher de 8 h, seulement quand une période en porte.
+  const reihen = verlauf?.rows || [];
+  const miAn = aufstockungAn(reihen);
+  // R3.3 : la Summe de la table des Schichten est celle des Schichten MONTRÉES
+  // (le total du Verlauf porte aussi le plancher et les absences payées, qui
+  // n'ont pas de ligne ici — et peut couvrir une autre période).
+  const c = (x) => Math.round((+x || 0) * 100) / 100;   // la cellule telle qu'imprimée, au centime
+  const sch = schichten.reduce((a, e) => ({ netMin: a.netMin + (+e.L?.netMin || 0), grund: c(a.grund + c(e.L?.grund)),
+    zu: c(a.zu + c(e.L?.zuschlaege?.sum)), brutto: c(a.brutto + c(e.L?.brutto)) }), { netMin: 0, grund: 0, zu: 0, brutto: 0 });
   const erste = schichten[0]?.date;
   const letzte = schichten[schichten.length - 1]?.date;
   const zeitraum = erste && letzte ? `${dateLabel(erste)} - ${dateLabel(letzte)}` : leer;
@@ -46,18 +56,19 @@ export function mitarbeiterVerlaufDokument({ name, periode, verlauf, detail, kon
         { label: tt("Netto-Stunden"), wert: exStundenDez(summe.netMin) },
         { label: tt("Grundlohn"), wert: exEuro(summe.grund) },
         { label: tt("Zuschläge"), wert: exEuro(summe.zuschlagSum) },
+        ...(miAn ? [{ label: tt("Aufstockung 8 h"), wert: exEuro(aufstockungSumme(reihen)) }] : []),
         { label: tt("Brutto-Summe"), wert: exEuro(summe.brutto) },
       ]),
       tabelleBlock({
         titel: tt("MITARBEITER-VERLAUF"),
         // n°225 : la colonne « Abw. bez. » (catégories payées, Grundlohn nu) —
         // sans elle, Grundlohn + Zuschläge n'expliquait plus le Gesamt.
-        kopf: [tt("Zeitraum"), tt("Einsätze"), tt("Netto h"), tt("Grundlohn"), tt("Zuschläge"), tt("Abw. bez."), tt("Gesamt")],
-        ausrichtung: ["l", "r", "r", "r", "r", "r", "r"],
-        zeilen: (verlauf?.rows || []).map((g) => [
+        kopf: mitAufstockung([tt("Zeitraum"), tt("Einsätze"), tt("Netto h"), tt("Grundlohn"), tt("Zuschläge"), tt("Abw. bez."), tt("Gesamt")], miAn, tt("Aufstockung 8 h")),
+        ausrichtung: mitAufstockung(["l", "r", "r", "r", "r", "r", "r"], miAn, "r"),
+        zeilen: reihen.map((g) => mitAufstockung([
           g.titel, g.n, exStundenDez(g.netMin), exEuro(g.grund), exEuro(g.zuschlagSum), exEuro(g.katBetrag || 0), exEuro(g.brutto),
-        ]),
-        summe: [tt("Summe"), summe.n, exStundenDez(summe.netMin), exEuro(summe.grund), exEuro(summe.zuschlagSum), exEuro(summe.katBetrag || 0), exEuro(summe.brutto)],
+        ], miAn, exEuro(g.mindest || 0))),
+        summe: mitAufstockung([tt("Summe"), summe.n, exStundenDez(summe.netMin), exEuro(summe.grund), exEuro(summe.zuschlagSum), exEuro(summe.katBetrag || 0), exEuro(summe.brutto)], miAn, exEuro(aufstockungSumme(reihen))),
       }),
       tabelleBlock({
         titel: tt("Schichten"),
@@ -74,7 +85,7 @@ export function mitarbeiterVerlaufDokument({ name, periode, verlauf, detail, kon
           zuschlaegeText(e.L),
           exEuro(e.L?.brutto),
         ]),
-        summe: [tt("Summe"), "", "", "", exStundenDez(summe.netMin), "", exEuro(summe.grund), exEuro(summe.zuschlagSum), exEuro(summe.brutto)],
+        summe: [tt("Summe"), "", "", "", exStundenDez(sch.netMin), "", exEuro(sch.grund), exEuro(sch.zu), exEuro(sch.brutto)],
       }),
       textBlock(
         tt("Grundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln. Storniert & unbezahlter Ausfall zählen nicht.") +

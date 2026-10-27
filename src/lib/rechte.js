@@ -48,10 +48,10 @@ export function rechteVorschau(drole, katalog = rechteKatalog()) {
 // ------------------------------------------------------------
 //  Lecture + temps réel. Un échec garde l'état d'avant (jamais « personne »).
 // ------------------------------------------------------------
-export async function rechteLaden(supabase) {
-  const { data, error } = await supabase.from("role_permissions").select("rolle, permission");
-  if (error) throw error;
-  return setRechteZeilen(data || []);
+export async function rechteLaden(supabase, seite = 1000) {   // 27.10.2026 (R3.2) : par pages — PostgREST coupe à max-rows=1000 (1833 lignes en 3.2 : menus et droits manquants)
+  const zeilen = []; for (let ab = 0; ; ab += seite) { const { data, error } = await supabase.from("role_permissions").select("rolle, permission").order("rolle").order("permission").range(ab, ab + seite - 1);
+    if (error) throw error; zeilen.push(...(data || [])); if (!data || data.length < seite) break; }
+  return setRechteZeilen(zeilen);
 }
 
 let KANAL = null;
@@ -64,7 +64,7 @@ export function starteRechte(supabase) {
       .on("postgres_changes", { event: "*", schema: "public", table: "role_permissions" }, neu)
       .subscribe();
   } catch (e) { console.warn("[rechte] temps réel", e); }
-  neu();
+  Promise.resolve(supabase.auth.getSession?.()).then((r) => { if (r?.data?.session) neu(); }).catch(() => {});   // 27.10.2026 : pas de lecture anon avant login (401 role_permissions)
 }
 
 /** Change des droits côté serveur, en une transaction. `aenderungen` =

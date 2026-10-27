@@ -50,8 +50,8 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   const wrapRef = useRef(null);const pf = usePostfach(who);const quittiert = quittProp && !pf.fremd;
   const { list, laedt, bereit, markGelesen, markAlleGelesen, bestaetigen, ablehnen, erinnern, refresh,
     markUngelesen, quittungZuruecknehmen, letzteLesemarkierungZuruecknehmen,
-    ablehnungGrundKorrigieren } =
-    useNotifications(who, { userId });
+    ablehnungGrundKorrigieren, lesemarkierungOffen } =
+    useNotifications(who, { userId, lesemarkierung: open && quittiert });
   const anzahl = zaehleUngelesen(list);
 
   // ------------------------------------------------------------
@@ -156,7 +156,10 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
     // VRAIE Bestätigung (tri-état) — pas seulement l'accusé de la notification.
     // L'hôte (profil MA) fournit onEntscheidung(n, kind) ; s'il renvoie false
     // (Einsatz introuvable…), on n'accuse PAS la notif — le MA voit l'échec.
-    if ((aktion.kind === "bestaetigen" || aktion.kind === "ablehnen") && onEntscheidung
+    // R33 · Etappe 3 — das §5-Accusé „Zur Kenntnis genommen“ (key "ack",
+    // aktionenFuer) ist KEINE Schicht-Bestätigung: nach Schichtende lehnte
+    // onEntscheidung ab, das kritische Avis blieb ewig im Zähler.
+    if ((aktion.kind === "bestaetigen" || aktion.kind === "ablehnen") && onEntscheidung && aktion.key !== "ack"
         && (n.typ === "schicht_zuweisung" || n.typ === "schicht_aenderung")) {
       const ok = await onEntscheidung(n, aktion.kind);
       if (!ok) return;
@@ -288,7 +291,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
               onAktion={handleAktion}
               onAlleGelesen={quittiert ? markAlleGelesen : null}
               onKorrigieren={korrigieren}
-              onLesemarkierungZurueck={lesemarkierungZurueck}
+              onLesemarkierungZurueck={lesemarkierungOffen ? lesemarkierungZurueck : null}
               onAufgeraeumt={quittiert && darfAufraeumen(who) ? refresh : null} toast={toast}
               onClose={() => setOpen(false)} />
           </div>

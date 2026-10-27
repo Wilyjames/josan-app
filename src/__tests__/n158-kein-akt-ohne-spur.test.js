@@ -206,7 +206,7 @@ function balayeAlleRepositories() {
 // `rueckgabeEntscheiden` reste aussi — c'est la FAÇADE, dont le détecteur
 // large de ce banc avale la queue du fichier (voir l'en-tête ci-dessus) ;
 // l'implémentation kv, elle, trace.
-const BEKANNT_MATERIAL = ["uebersicht", "rueckgabeEntscheiden"];
+const BEKANNT_MATERIAL = ["rueckgabeEntscheiden"]; // R33 · 27.10.2026 : `uebersicht` sort — elle n'ecrit plus (le catalogue est derive dans `norm`)
 // 04.09.2026, ronde 7 (constructeur « app-jsx », propriétaire de cette liste) —
 // UN NOM SORT, UN NOM ENTRE, ET LE SECOND N'EST PAS UNE DETTE.
 //

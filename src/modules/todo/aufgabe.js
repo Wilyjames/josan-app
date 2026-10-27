@@ -81,6 +81,7 @@ import { istProfil } from "../../lib/roles.js";
 import {
   TODO_STATUS, massgeblicheFrist, aufgabePoseur, istUeberfaellig,
   darfAufgabeMelden, darfAufgabePruefen,
+  AUFGABE_ENDZUSTAENDE, AUFGABE_WIEDEROEFFNEN_ZIELE, darfAufgabeWiederoeffnen,
 } from "../koordination/logic.js";
 
 const text = (v) => clean(v == null ? "" : String(v));
@@ -246,10 +247,22 @@ export function poseurIstTraeger(t) {
  *  fonction reste pure et rejouable au banc. */
 export function aufgabeStatusFehler(t, {
   status, rolle = "", wer = "", nachbesserung = "",
-  blockGrund = undefined, nachweis = undefined, todos = null } = {}) {
+  blockGrund = undefined, nachweis = undefined, todos = null, grund = "" } = {}) {
   if (!TODO_STATUS.includes(status)) return "Unbekannter Status";
   if (!t) return "Aufgabe nicht gefunden";
   const r = text(rolle);
+
+  // — 27.10.2026 · R3.3, INHABER-ENTSCHEID : geprüft, storniert, verworfen
+  //   sont des ÉTATS FINAUX. On n'en sort que par le Wiederöffnen : vers un
+  //   état ouvert, avec motif, par GF ou Administrator (sonder.koordination_ueber).
+  if (AUFGABE_ENDZUSTAENDE.includes(t.status) && status !== t.status) {
+    if (!darfAufgabeWiederoeffnen(r))
+      return "Abgeschlossene Aufgabe — wieder öffnen nur durch Geschäftsführung oder Administrator";
+    if (!AUFGABE_WIEDEROEFFNEN_ZIELE.includes(status))
+      return "Eine abgeschlossene Aufgabe wird nur wieder geöffnet";
+    if (!text(grund)) return "Ohne Grund wird keine abgeschlossene Aufgabe wieder geöffnet";
+    return null;
+  }
 
   // — le blocage dit pourquoi —
   if (status === "blockiert") {
@@ -462,9 +475,26 @@ export const BEFEHLE = Object.freeze([
   Object.freeze({ id: "pruefen", label: "Prüfen", anker: "aufgabe-panel-pruefen", braucht: null, status: "geprueft" }),
 ]);
 
+// 27.10.2026 · R3.3, Inhaber-Entscheid — la SEULE commande d'une tâche close
+// (geprüft, storniert, verworfen) : la rouvrir, avec motif, réservée à la GF
+// et à l'Administrator (`darfAufgabeWiederoeffnen`). Hors de `BEFEHLE` : ce
+// n'est pas un pas du cycle, c'est la sortie d'un état final.
+export const WIEDEROEFFNEN_BEFEHL = Object.freeze({ id: "wiederoeffnen",
+  label: "Wieder öffnen", anker: "aufgabe-panel-wiederoeffnen", braucht: "grund", status: "offen" });
+
+/** Les commandes que le panneau offre pour CETTE tâche et CE profil : le cycle
+ *  tant qu'elle est ouverte ; close, seulement le Wiederöffnen, et seulement
+ *  pour qui en a le droit. */
+export function befehleFuer(t, rolle) {
+  if (t && AUFGABE_ENDZUSTAENDE.includes(t.status))
+    return darfAufgabeWiederoeffnen(text(rolle)) ? [WIEDEROEFFNEN_BEFEHL] : [];
+  return BEFEHLE;
+}
+
 /** Ce que la commande enverra à la porte, avec ce que l'écran a saisi. */
 export function befehlsNutzlast(befehl, eingabe) {
   const b = befehl || {};
+  if (b.braucht === "grund") return { grund: text(eingabe) };
   if (b.braucht === "blockGrund") return { blockGrund: text(eingabe) };
   if (b.braucht === "nachbesserung") return { nachbesserung: text(eingabe) };
   if (b.braucht === "nachweis") return { nachweis: text(eingabe) };

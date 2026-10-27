@@ -60,6 +60,7 @@ import { mitarbeiterChronik, CHRONIK_REIHENFOLGE } from "./buecher/mitarbeiter.j
 import { ABTEILUNGEN } from "./logic.js";
 import { montagVonWeekTag } from "../../lib/dates.js";
 import { DROLE_LABEL as ROLLEN_LABEL, LOHN_JE_PERSON, siehtLohnJePerson } from "../../lib/roles.js"; import { hatRecht } from "../../lib/rechte.js";
+import { liestGesundheit } from "../verwaltung/medizinSicht.js";
 
 export const DOKU_DOMAENE = "dokumentation";
 
@@ -813,6 +814,19 @@ LESER.koordination = async () => {
 LESER.bestaetigung = LESER.einsatzleitung;
 LESER.durchfuehrung = LESER.einsatzleitung;
 
+// r33 · Inhaber-Entscheid — die Chronik EINER Person für einen Leser ohne
+// Beträge je Person (Teamleiter) : jeder €-Betrag ihrer Teilbücher wird « — ».
+// Der Lohn hat seine eigene Fassung ohne Beträge ; die übrigen Teilbücher
+// (Vorschuss, Kraftstoff-Erstattung, Schulungskosten …) nennen ebenso Geld
+// DIESER Person.
+const EURO_BETRAG = /[-−]?\d[\d.\u00a0\u202f ]*(?:,\d+)?\s?€/g;
+function ohneEuro(x) {
+  if (typeof x === "string") return x.includes("€") ? x.replace(EURO_BETRAG, "—") : x;
+  if (Array.isArray(x)) return x.map(ohneEuro);
+  if (x && typeof x === "object") return Object.fromEntries(Object.entries(x).map(([k, v]) => [k, ohneEuro(v)]));
+  return x;
+}
+
 /** Les livres qui existent (phase A). Les autres Abteilungen rendent leurs
  *  Fachdaten (phase B à venir), et le document le dit. */
 export const BUECHER = {
@@ -941,7 +955,7 @@ const _dokumentationRepositoryRoh = {
    *  trace. Un refus dit son motif. */
   async regelnSpeichern({ schwellen: werte = {}, drole = null, akteur = null } = {}) {
     // r33 : le droit nommé `sonder.doku_schwellen` (role_permissions), plus une liste écrite ici.
-    if (!hatRecht("sonder.doku_schwellen", clean(drole))) throw new Error("Die Schwellen regelt nur, wer das Recht „Dokumentation: Schwellen regeln“ trägt (Standard: Geschäftsführung und Administrator)");
+    if (!hatRecht("sonder.doku_schwellen", clean(drole))) throw new Error("Nur Geschäftsführung und Administrator dürfen die Schwellen regeln");
     const fehler = schwellenFehler(werte);
     if (fehler) throw new Error(fehler);
     // 16.10.2026 · BUGS-947 S118-4 — LIRE, FONDRE, ÉCRIRE, SANS FILE. Deux
@@ -976,8 +990,16 @@ const _dokumentationRepositoryRoh = {
    *  annexe, sur demande (`mitVerlauf`, décision ⑨) ; `variante: "kunde"`
    *  rend AUSSI le Bautagebuch pour l'Auftraggeber (décision ④, Einsatzleitung). */
   async zusammenstellen({ abteilungId, art = "tag", datum = null, drole = null, akteur = null, schreibRechte = null,
-    jetzt = new Date(), fokus = "", mitVerlauf = false, mitBildern = false, variante = null } = {}) {
-    const fehler = dokuFehler(drole, abteilungId, schreibRechte);
+    jetzt = new Date(), fokus = "", mitVerlauf = false, mitBildern = false, variante = null, teilVon = null } = {}) {
+    // r33 · Inhaber-Entscheid — wer ein ZUSAMMENGESETZTES Buch erstellen darf
+    // (die Mitarbeiter-Chronik : der Teamleiter), LIEST dessen Teilbücher
+    // (`teilVon`), auch ohne die Abteilung selbst zu dokumentieren. Nur lesen :
+    // erstellen, senden und archivieren prüfen weiter dokuFehler der Abteilung.
+    const teilDef = teilVon ? BUECHER[teilVon] : null;
+    const fehler = teilVon
+      ? (!teilDef || !teilDef.zusammengesetzt || (teilDef.teile && !teilDef.teile.includes(abteilungId))
+        ? "Kein Teilbuch dieses Buches" : dokuFehler(drole, teilVon, schreibRechte))
+      : dokuFehler(drole, abteilungId, schreibRechte);
     if (fehler) throw new Error(fehler);
     const abteilung = abteilungVon(abteilungId);
     const spanne = periodeSpanne({ art, datum }, jetzt);
@@ -1022,7 +1044,7 @@ const _dokumentationRepositoryRoh = {
         if (a.id === abteilungId || (BUECHER[a.id] && BUECHER[a.id].zusammengesetzt)) continue;
         if (teile && !teile.includes(a.id)) continue;
         try {
-          const r = await this.zusammenstellen({ abteilungId: a.id, art, datum, drole, akteur, schreibRechte, jetzt, fokus });
+          const r = await this.zusammenstellen({ abteilungId: a.id, art, datum, drole, akteur, schreibRechte, jetzt, fokus, teilVon: abteilungId });
           buecher[a.id] = r.buch; labels[a.id] = a.label;
           buecherOhne[a.id] = r.buchOhneBetraege || r.buch;
           if (r.buchOhneBetraege) hatBetraege = true;
@@ -1033,9 +1055,14 @@ const _dokumentationRepositoryRoh = {
       }
       // R33 : la chronique d'un homme lit son NOM au Fokus (`welt.name`), et
       // ce qui n'a pas pu être lu se nomme, comme dans l'Unternehmensbuch.
-      buch = buchDef.bauen({ buecher, labels, fehlend, name: clean(fokus) }, { spanne }).buch;
+      // r33 : wer keine Beträge je Person sieht (Teamleiter), bekommt das Buch
+      // NUR aus den Fassungen ohne Beträge — auch in Vorschau und Download.
+      const ohneBetraegeLeser = !!clean(drole) && !siehtLohnJePerson(clean(drole));
+      const ohneGeld = ohneBetraegeLeser ? Object.fromEntries(Object.entries(buecherOhne).map(([k, b]) => [k, ohneEuro(b)])) : null;
+      buch = buchDef.bauen({ buecher: ohneBetraegeLeser ? ohneGeld : buecher, labels, fehlend, name: clean(fokus) }, { spanne }).buch;
       buch.verlauf = { eintraege: [], ausArchiv: 0 };
-      if (hatBetraege) {
+      if (ohneBetraegeLeser) buch.hinweise.push("Fassung ohne Beträge und ohne Gesundheitsangaben: Geldbeträge dieser Person, Krankheit, AU und medizinische Unterlagen stehen nur in der Fassung für Geschäftsführung, Administrator und die zuständigen Stellen.");
+      if (hatBetraege && !ohneBetraegeLeser) {
         const o = buchDef.bauen({ buecher: buecherOhne, labels, fehlend, name: clean(fokus) }, { spanne }).buch;
         o.verlauf = { eintraege: [], ausArchiv: 0 };
         o.hinweise.push("Fassung ohne Beträge (Entscheidung ③ vom 12.09.2026): die Lohnbeträge je Person stehen nur in der Fassung für Geschäftsführung, Administrator und Lohnbuchhaltung.");
@@ -1045,7 +1072,8 @@ const _dokumentationRepositoryRoh = {
     } else if (buchDef) {
       const welt = await LESER[abteilungId](spanne, { jetzt });
       welt.verlauf = eintraege;
-      const r = buchDef.bauen(welt, { spanne, schwellen: regeln.schwellen, fokus, jetzt, aktionName });
+      // r33 : ohne personal.gesundheit_lesen ein Buch ohne Gesundheitsangaben (Personalbuch).
+      const r = buchDef.bauen(welt, { spanne, schwellen: regeln.schwellen, fokus, jetzt, aktionName, mitGesundheit: !clean(drole) || liestGesundheit(clean(drole)) });
       buch = r.buch; maskieren = r.maskieren || [];
       buch.verlauf = { eintraege, ausArchiv };
       abschnitte = buch.objekte.map((o) => ({ titel: o.titel, anzahl: o.bloecke.filter((b) => b.typ === "tabelle").reduce((s, b) => s + (b.zeilen || []).length, 0) }));
@@ -1498,7 +1526,7 @@ const _dokumentationRepositoryRoh = {
 
     const { daten, motor } = await zipBauen(dateien, jetzt);
     const name = `Josan_Postfach_${art === "fahrzeug" ? "Fahrzeug" : "Baustelle"}_`
-      + (clean(titel).replace(/[^\w.-]+/g, "-") || "Dossier") + "_" + isoDay(jetzt) + ".zip";
+      + (clean(titel).replace(/[^\p{L}\p{N}_.-]+/gu, "-") || "Dossier") + "_" + isoDay(jetzt) + ".zip";
 
     await spure({
       aktion: "postfach_heruntergeladen",

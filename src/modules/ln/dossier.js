@@ -495,8 +495,10 @@ export function dossierDarfRaus(dossier) {
 // ------------------------------------------------------------
 //  ⑤ LE RAPPROCHEMENT FACTURE.
 // ------------------------------------------------------------
+const hatBetragWert = (v) => v != null && String(v).trim() !== "" && Number.isFinite(Number(v));
+
 /**
- *  Rend `{ stand, nummern, betrag, hinweis }`.
+ *  Rend `{ stand, nummern, betrag, gutschriften, hinweis }`.
  *  `stand` vaut « offen » (rien de rapproché), « teilweise » (une facture
  *  couvre une partie de la période) ou « zugeordnet ». `betrag: null` quand
  *  la maison ne tient pas le montant — jamais `0`, qui se lirait comme
@@ -504,7 +506,7 @@ export function dossierDarfRaus(dossier) {
  */
 export function rechnungAbgleich({ anr, zeitraum } = {}, rechnungen) {
   if (!Array.isArray(rechnungen)) {
-    return { stand: "unbekannt", nummern: [], betrag: null,
+    return { stand: "unbekannt", nummern: [], betrag: null, gutschriften: [],
       hinweis: "Rechnungsdaten nicht geladen — nicht gemessen." };
   }
   const a = clean(anr).toLowerCase();
@@ -527,11 +529,19 @@ export function rechnungAbgleich({ anr, zeitraum } = {}, rechnungen) {
     if (!rv || !rb) return !!a && anrs.includes(a);
     return !(rb < von || rv > bis);
   });
-  if (!treffer.length) {
-    return { stand: "offen", nummern: [], betrag: null,
+  // R3.3 · Koordinator-Entscheid — EINE GUTSCHRIFT BLEIBT SICHTBAR, ABER ALS
+  // GUTSCHRIFT. Sie gehört zur Geschichte des LN (anders als ein Storno-Paar,
+  // das sich aufhebt), ist aber keine Rechnung : sie zählt weder für den
+  // Stand noch für den Rechnungsbetrag und trägt ihren Bezug zur Ursprungsrechnung.
+  const gutschriften = treffer.filter((r) => r.gutschrift === true).map((r) => ({
+    nummer: clean(r.nummer), betrag: hatBetragWert(r.betrag) ? Number(r.betrag) : null,
+    bezug: Array.isArray(r.bezug) ? r.bezug.map(clean).filter(Boolean) : [] }));
+  const rechnungsTreffer = treffer.filter((r) => r.gutschrift !== true);
+  if (!rechnungsTreffer.length) {
+    return { stand: "offen", nummern: [], betrag: null, gutschriften,
       hinweis: "Keine Rechnung zugeordnet — Rechnung ausstehend, nicht 0 €." };
   }
-  const nummern = [...new Set(treffer.map((r) => clean(r.nummer)).filter(Boolean))];
+  const nummern = [...new Set(rechnungsTreffer.map((r) => clean(r.nummer)).filter(Boolean))];
   // 16.10.2026 · BUGS-947 / partie C JOSAN-V2-L13 — UNE SOMME ABSENTE N'EST
   // PAS ZERO EURO. `Number(null)` et `Number("")` valent 0, et 0 est fini :
   // une facture sans montant passait donc pour une facture a 0 euro, le total
@@ -543,16 +553,16 @@ export function rechnungAbgleich({ anr, zeitraum } = {}, rechnungen) {
     if (v == null || String(v).trim() === "") return false;
     return Number.isFinite(Number(v));
   };
-  const mitBetrag = treffer.filter(hatBetrag);
-  const betrag = mitBetrag.length === treffer.length
+  const mitBetrag = rechnungsTreffer.filter(hatBetrag);
+  const betrag = mitBetrag.length === rechnungsTreffer.length
     ? mitBetrag.reduce((s, r) => s + Number(r.betrag), 0) : null;
-  const deckt = treffer.some((r) => {
+  const deckt = rechnungsTreffer.some((r) => {
     const rv = clean(r.von) || clean(r.leistungVon);
     const rb = clean(r.bis) || clean(r.leistungBis);
     return von && bis && rv && rb && rv <= von && rb >= bis;
   });
   return {
-    stand: deckt ? "zugeordnet" : "teilweise", nummern, betrag,
+    stand: deckt ? "zugeordnet" : "teilweise", nummern, betrag, gutschriften,
     hinweis: betrag == null
       ? "Betrag unbekannt — mindestens eine Rechnung trägt keine Summe."
       : (deckt ? "" : "Die Rechnung deckt nicht den ganzen Leistungszeitraum."),

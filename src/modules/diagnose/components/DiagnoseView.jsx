@@ -76,7 +76,7 @@ import {
 // technique / métier.
 import { diagnose, reparaturPlan } from "../../../lib/diagnose.js";
 import { diagnoseDaten, syncFehlerAusJournal, kostenFuerDiagnose, rollenFuerDiagnose,
-  referenzenFuerDiagnose, meldungenFuerDiagnose, gueltigeZieleFuerDiagnose,
+  referenzenFuerDiagnose, meldungenFuerDiagnose, gueltigeZieleFuerDiagnose, kontenLeseHinweis,
   aktionenFuerDiagnose, aktionenQuelleFuerDiagnose, divergenzFuerDiagnose } from "../sammler.js";
 // 17.09.2026 — les trois contrôles qui n'avaient jamais reçu leurs données
 // lisent les MÊMES sources que les écrans qui en répondent : le modèle de coûts
@@ -191,7 +191,7 @@ const REPARATUREN = {
   },
 };
 
-function AutoPruefung({ befunde, toast }) {
+function AutoPruefung({ befunde, toast, kontenGrund = null }) {
   const [detail, setDetail] = useState(null);
   const [repariert, setRepariert] = useState("");
   if (!befunde) return null;
@@ -297,6 +297,9 @@ function AutoPruefung({ befunde, toast }) {
             ⓘ {tt("Nicht geprüft (keine Daten geladen)")}: {befunde.nichtGeprueft.join(", ")}
           </div>
         )}
+        {kontenGrund && (
+          <div className="hint orange dg-teil" role="status" data-testid="dg-konten-grund">🔒 {tt(kontenGrund)}</div>
+        )}
         {/* 06.09.2026, S100 (KONF2) — L'HOMONYME. Cette ligne partage sa
             classe avec la carte Datensicherung du bas de page et la précède
             dans le DOM : c'est elle que tout sélecteur de classe attrapait.
@@ -380,6 +383,7 @@ export default function DiagnoseView(props) {
   const st = useStatistik();
   const fp = useFuhrpark();
   const [konten, setKonten] = useState(null);
+  const [kontenGrund, setKontenGrund] = useState(null);   // r33 E3 : warum die Konten-Liste fehlt (kontenLeseHinweis)
   useEffect(() => {
     let lebt = true;
     // Sans client, `konten` reste ce qu'il est (null au départ) : le contrôle
@@ -389,8 +393,9 @@ export default function DiagnoseView(props) {
       .then(({ data, error }) => {
         if (!lebt) return;
         setKonten(!error && data && Array.isArray(data.profiles) ? data.profiles : null);
+        setKontenGrund(kontenLeseHinweis(error, data));
       })
-      .catch(() => { if (lebt) setKonten(null); });
+      .catch((e) => { if (lebt) { setKonten(null); setKontenGrund(kontenLeseHinweis(e || { status: 0 })); } });
     return () => { lebt = false; };
   }, [bump]);
 
@@ -1043,7 +1048,7 @@ export default function DiagnoseView(props) {
   return (
     <fieldset className="diagnose" disabled={!!props.nurLesen} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>   {/* W4 · 27.10.2026 : QM lit System-Health (Inhaber « alle Menüs »), chaque geste grisé */}
       {/* Konzept Optimierung 08.08 §13.2 — les douze auto-contrôles. */}
-      <AutoPruefung befunde={autoPruefung} bump={bump} toast={toast} />
+      <AutoPruefung befunde={autoPruefung} bump={bump} toast={toast} kontenGrund={kontenGrund} />
       {/* Bloc 6 (Wortlaut 41/42) : les interrupteurs du master. */}
       <section className="sec" data-anker="dg.master-schalter">
         <div className="sec-h"><span className="sec-n">🎛</span>

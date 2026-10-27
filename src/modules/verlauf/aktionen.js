@@ -299,7 +299,7 @@ export const AKTION_LABEL = {
   bestaetigt: "Bestätigt",
   bestaetigung_erinnert: "An die Bestätigung erinnert",
   bestaetigung_zurueckgenommen: "Bestätigung zurückgenommen",
-  bestaetigungen_verschoben: "Bestätigungen verschoben", bestaetigungen_umbenannt: "Bestätigungen auf den neuen Namen umgehängt", // 03.09 (R08, Kasten dupliziert) ; bestaetigungen_umbenannt : 27.10.2026 (Smoke R3, Umbenennung in den Stammdaten)
+  bestaetigungen_verschoben: "Bestätigungen verschoben", bestaetigungen_umbenannt: "Bestätigungen auf den neuen Namen umgehängt", zeitbefunde_umbenannt: "Zeitbefunde auf den neuen Namen umgehängt", lohn_sonderfaelle_umbenannt: "Lohn-Sonderfälle auf den neuen Namen umgehängt", lohn_freigaben_umbenannt: "Lohnfreigaben auf den neuen Namen umgehängt", // 03.09 (R08, Kasten dupliziert) ; bestaetigungen_umbenannt : 27.10.2026 (Smoke R3, Umbenennung in den Stammdaten) ; R3.3 (27.10.2026) : zeitbefunde/lohn_sonderfaelle/lohn_freigaben (client et mitarbeiter_umbenennen)
   bewegung_geloescht: "Bewegung gelöscht",
   bewertung_hinzugefuegt: "Bewertung hinzugefügt",
   bewertung_zurueckgenommen: "Bewertung zurückgenommen",
@@ -395,6 +395,8 @@ export const AKTION_LABEL = {
   nichtkonformitaet_ursache: "Ursachenanalyse festgehalten",
   nichtkonformitaet_massnahme: "Maßnahme zur Nichtkonformität erfasst",
   nichtkonformitaet_massnahme_zurueckgezogen: "Maßnahme zurückgezogen",
+  // 27.10.2026 R3.3 : zweite gleiche MA-Meldung ergaenzt den offenen Fall (Inhaber-Entscheid).
+  nichtkonformitaet_ergaenzt: "Nichtkonformität ergänzt",
   nichtkonformitaet_korrektur_gemeldet: "Korrektur gemeldet",
   nichtkonformitaet_wirksam: "Wirksamkeit geprüft und bestätigt",
   nichtkonformitaet_nicht_wirksam: "Wirksamkeit geprüft: nicht wirksam",
@@ -874,6 +876,7 @@ export const AKTION_LABEL = {
   vertrag_angelegt: "Vertrag angelegt",
   vertrag_beendet: "Vertrag beendet",
   vertrag_geaendert: "Vertrag geändert",
+  vertrag_storniert: "Vertrag storniert",   // R33 : unterkunftVertragRepository.stornieren (vor Beginn)
   "vertragsart geaendert": "Vertragsart geändert",
   "verwaister stundenlohn entfernt": "Verwaister Stundenlohn entfernt",
   vorschlaege_berechnet: "Vorschläge berechnet",

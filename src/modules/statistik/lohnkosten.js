@@ -195,7 +195,24 @@ const _lohnkostenRepositoryRoh = {
 };
 // 17.09.2026 — domaine `kosten` (Kosten-Zuordnung), celui de l'ecran qui
 // depose cet agregat (StatistikBereich.jsx:320).
-export const lohnkostenRepository = mitWache(_lohnkostenRepositoryRoh, torWache("kosten"), { nurLesen: ["liste"], still: ["hinterlegen"] });   // R3.3 P2 : le dépôt d'ouverture de « Rentabilität », sauté sans trace sans le droit
+// 27.10.2026 R3.3 Inhaber-Entscheid : le dépôt a son PROPRE droit (`schreiben.lohnkosten_ablage` :
+// master, chefin, lohn) — plus celui de la Kosten-Zuordnung, qui refusait la rôle lohn.
+export const lohnkostenRepository = mitWache(_lohnkostenRepositoryRoh, torWache("lohnkosten_ablage"), { nurLesen: ["liste"], still: ["hinterlegen"] });   // R3.3 P2 : sans le droit, le dépôt d'ouverture ne se tente pas (pas de ligne « zugriff_verweigert » à chaque ouverture)
+
+/** R3.3 Etappe 2 (1) — LE DÉPÔT NE SE TAIT PLUS. Il rend `{ geschrieben, fehler }`
+ *  et ne jette jamais : un refus (garde `kosten`, réseau) devient un MOT que
+ *  l'écran affiche, au lieu d'un `.catch(() => {})` qui laissait la Statistik
+ *  lire « Lohn fehlt » sans que personne sache pourquoi. Aucun droit ne change. */
+export async function lohnkostenAblegen(periodeKey, agregat) {
+  try {
+    const r = await lohnkostenRepository.hinterlegen(periodeKey, agregat);
+    // R3.3 P2 : sauté sans trace (`still`) — l'écran garde son MOT, le motif de la garde.
+    if (r && r.still) return { ...r, geschrieben: false, fehler: torWache("lohnkosten_ablage").still("hinterlegen") };
+    return { ...(r || {}), geschrieben: !!(r && r.geschrieben), fehler: null };
+  } catch (e) {
+    return { geschrieben: false, fehler: String((e && e.message) || e) };
+  }
+}
 
 
 // ------------------------------------------------------------

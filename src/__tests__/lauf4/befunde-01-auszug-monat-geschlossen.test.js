@@ -316,7 +316,9 @@ describe("③ Le Gate Sweep affiche CLOSED MONTH vert sur une preuve qui n'est p
     const uk = SWEEP.tore.filter((t) => t.datei === "src/modules/unterkunft/repository.js");
     // 12.10 : quarante-trois depuis que « unterkunft.problemMelden » est entrée
     // au registre (constat K5).
-    expect(uk).toHaveLength(43);
+    // R33 · 27.10.2026 : quarante-quatre — « unterkunftVertragRepository.stornieren » (décision c de la
+    // coordination) ; son CLOSED MONTH est « ohne M2 », pas vert, donc rien à juger ici.
+    expect(uk).toHaveLength(44);
 
     const q = REPO_SRC.split("\n");
     const ligneDe = (motif, quoi) => {

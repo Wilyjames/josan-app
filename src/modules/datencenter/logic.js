@@ -118,7 +118,15 @@ const ohneLohn = (drole, ids) => (siehtLohnJePerson(drole) ? ids : ids.filter((i
 /** Une pièce de la Dokumentation qui porte la paie d'une personne : le
  *  Lohnbuch et la Mitarbeiter-Chronik, hors leur fassung sans montants. */
 export function dokumentationMitBetraegen(d) {
-  return !!d && ["lohn", "mitarbeiter"].includes(String(d.abteilungId || "")) && d.variante !== "ohneBetraege";
+  if (!d) return false;
+  // R3.3 (Agent D, Archivfeld `betraege`) — die Pièce SAGT, ob sie Beträge je
+  // Person trägt. Die alte Regel hielt jede Chronik der Abteilungen lohn /
+  // mitarbeiter (außer `ohneBetraege`) für « mit Beträgen » : die eigenen
+  // Chroniken des Teamleiters verschwanden unter « Lohnabrechnungen ».
+  if (typeof d.betraege === "boolean") return d.betraege;
+  // Einträge von VOR dem Feld : die alte Regel, damit keine Lohnseite aus dem
+  // Schleier fällt.
+  return ["lohn", "mitarbeiter"].includes(String(d.abteilungId || "")) && d.variante !== "ohneBetraege";
 }
 
 /** Catégories qui « appartiennent » à un profil (routage repris de l'Eingang). */

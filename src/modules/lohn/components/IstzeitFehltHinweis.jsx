@@ -44,7 +44,7 @@ export function tageOhneIstzeit(n) {
   return ((n && n.zeilen) || [])
     .filter((z) => z.art === "einsatz" && z.netMin > 0 && !z.aufIst
       && String(z.datum || "") >= ISTZEIT_PFLICHT_AB)
-    .map((z) => z.datum);
+    .map((z) => z.datum).filter((t, i, a) => a.indexOf(t) === i); // R34 : deux Schichten le même jour = UNE date dans la liste
 }
 
 /** La ligne, sous le total, à côté de celle du n°138. Elle ne juge pas le

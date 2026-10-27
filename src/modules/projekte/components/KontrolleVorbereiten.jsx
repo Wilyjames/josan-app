@@ -57,7 +57,7 @@ import { clean } from "../../../lib/format.js";
 // Les sept jours en abrégé viennent de `lib/dates.js` : on ne recopie pas la
 // liste — deux listes auraient divergé au premier correctif.
 import { berlinDatum, DAYS_S } from "../../../lib/dates.js";
-import DokumentAnsicht from "../../dateien/components/DokumentAnsicht.jsx";
+import DokumentAnsicht from "../../dateien/components/DokumentAnsicht.jsx"; import { gabaritFuerDokument } from "../../../lib/dokument/gabarite.js"; import KontrolleErfassung from "./KontrolleErfassung.jsx"; import { erfassungUebernehmen } from "../../../lib/kontrolleErfassung.js";
 import { frage } from "../../../lib/frage.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import {
@@ -93,7 +93,7 @@ export default function KontrolleVorbereiten({
   // la donner, tel que la matrice le règle aujourd'hui.
   freigabeGelesen = true, darfFreigeben = false, freigabeRollen = null,
   onFreigeben, onFreigabeZurueckziehen,
-  onRueckgabe, onZustand, onNeueVersion, onVersion, onSchliessen, toast,
+  onRueckgabe, onZustand, onNeueVersion, onVersion, onSchliessen, toast, onErfassungSpeichern, onFoto, // R34 : la saisie « In der App ausfüllen »
 }) {
   const [umfang, setUmfang] = useState(UMFANG_SCHICHT);
   const [gewaehlt, setGewaehlt] = useState(
@@ -147,13 +147,13 @@ export default function KontrolleVorbereiten({
     if (!darfSchreiben || !onVorbereiten || !freigabeGelesen || !entwurf || vorbereitung.refus) return;
     if (!aktuellesDokument || !schonDa.some((d) => d && d.id === aktuellesDokument.id)) return;
     const u = nachfuehrEntscheid({
-      letzte: aktuellesDokument, entwurf, planStaende: planStaendeDesKastens(week, bi), ohneFelder: ["vorbereitet_von"],
+      letzte: aktuellesDokument, entwurf: erfassungUebernehmen(entwurf, aktuellesDokument) /* R34 : la saisie suit, sans version de plus */, planStaende: planStaendeDesKastens(week, bi), ohneFelder: ["vorbereitet_von"],
     });
     if (u.art !== NACHFUEHRUNG.NACHZIEHEN) return;
     const zeichen = aktuellesDokument.id + "|" + vorbereitungInhalt(u.inhalt, { ohneFelder: ["vorbereitet_von"] });
     if (nachgefuehrt.current === zeichen) return;
     nachgefuehrt.current = zeichen;
-    Promise.resolve(onVorbereiten({ ...entwurf, ...u.inhalt }, {
+    Promise.resolve(onVorbereiten({ ...erfassungUebernehmen(entwurf, aktuellesDokument), ...u.inhalt }, {
       gabarit, umfang: vorbereitung.umfang, nachfuehrung: true, von: u.von || null,
       grund: u.ohneDatum ? NACHFUEHRUNG_GRUND_OHNE_DATUM : NACHFUEHRUNG_GRUND,
     }))
@@ -530,12 +530,12 @@ export default function KontrolleVorbereiten({
       {/* ---- le document lui-même : aperçu, PDF, impression, versions,
               retour signé. Un seul moteur, celui de F4 — l'écran et la feuille
               lisent la même règle. ---- */}
-      {aktuellesDokument &&
+      {aktuellesDokument && <KontrolleErfassung dokument={aktuellesDokument} darfSchreiben={darfSchreiben} onSpeichern={onErfassungSpeichern ? (e) => onErfassungSpeichern(aktuellesDokument, e) : undefined} onFoto={onFoto} toast={toast} />}{aktuellesDokument &&
         <section className="kvb-block kvb-dok" data-testid="kvb-dokument" data-anker="kontrolle.dokument">
           <DokumentAnsicht
             dokument={aktuellesDokument}
             kette={Array.isArray(kette) ? kette : []}
-            gabarit={gabarit}
+            gabarit={gabarit || gabaritFuerDokument(aktuellesDokument) /* R34 : sans jour choisi, le bogen rangé garde son gabarit */}
             darfSchreiben={darfSchreiben}
             akteur={akteur}
             onVersion={onVersion}

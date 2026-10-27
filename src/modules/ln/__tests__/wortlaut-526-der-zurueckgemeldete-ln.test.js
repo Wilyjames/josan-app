@@ -121,14 +121,24 @@ describe("Wortlaut 526 ③ · les LN au pied de leur Kasten", () => {
   //  17.10.2026, Wilfrid : « le LN a 2 possibilités — signé sur papier, ou
   //  vorbereitet sur l'app et signé digitalement … am Ende ce qui compte
   //  c'est le LN qui a été zugeordnet par le LN-Manager. »
-  it("⑤ la DEUXIÈME forme aussi : un LN papier zugeordnet par le manager (state:ln) est au pied de son Kasten", () => {
+  //  27.10.2026 (R3.3, Koordinator-Entscheid) — DATIERT NACHGEZOGEN. Ce cas
+  //  posait un rec `hochgeladen` (déposé par le Sakra, PAS encore examiné) et
+  //  l'attendait au pied. La règle du 17.10, plus jeune que le Wortlaut 526,
+  //  tranche : seul le LN que le LN-Manager a zugeordnet — ici, GEPRÜFT dans le
+  //  flux classique — y figure. Le papier déposé et non examiné reste au Postfach.
+  it("⑤ la DEUXIÈME forme aussi : un LN papier GEPRÜFT par le manager (state:ln) est au pied de son Kasten", () => {
     const lesung = postfachLesen({ dokumente: [],
-      klassisch: { "05.10-11.10.26|2|0": { st: "hochgeladen", fileId: "f-papier", fname: "LN-papier.pdf" } },
+      klassisch: { "05.10-11.10.26|2|0": { st: "geprueft", fileId: "f-papier", fname: "LN-papier.pdf" } },
       kaesten: [KASTEN] });
     const l = fuerKasten(lesung.dossiers, { kastenKey: KASTEN.key, ...fenster, kaesten: [KASTEN] });
     expect(l).toHaveLength(1);
     expect(l[0].herkunft).toBe("klassisch");
     expect(nachweisDatei(l[0])).toMatchObject({ fileId: "f-papier" });
+    const offen = postfachLesen({ dokumente: [],
+      klassisch: { "05.10-11.10.26|2|0": { st: "hochgeladen", fileId: "f-papier", fname: "LN-papier.pdf" } },
+      kaesten: [KASTEN] });
+    expect(fuerKasten(offen.dossiers, { kastenKey: KASTEN.key, ...fenster, kaesten: [KASTEN] }),
+      "déposé, pas encore examiné : pas au pied").toEqual([]);
   });
 
   it("⑥ la Zuordnung fait foi : même A-Nr dans la même semaine, le LN ne double pas au pied du voisin", () => {

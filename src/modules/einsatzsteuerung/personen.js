@@ -246,3 +246,46 @@ export function empfaengerSpur(wechsel, ort = {}) {
     },
   }).catch(() => null);
 }
+
+// ============================================================
+//  27.10.2026 · R3.3 — WER AUS DER SCHICHT FAELLT, BEKOMMT KEIN « NEU
+//  BESTAETIGEN » MEHR.
+//
+//  Zwei Wege legten die Glocke « Schicht geändert — neu bestätigen » genau
+//  bei dem an, der die Schicht gerade VERLOR, und keiner zog sie zurueck:
+//   · Zeile loeschen (App.jsx `delPersonenZeile`) rief `meldeAenderung`
+//     VOR dem Loeschen — die geloeschte Zeile war noch « bestaetigt » und
+//     bekam die Glocke; ihre offene Zuweisungs-Glocke blieb stehen.
+//   · « Zwilling fertig » benachrichtigte die Person VORHER und NACHHER jeder
+//     geaenderten Zelle — auch die, die aus der Zelle entfernt worden war.
+//  Beide Entscheidungen leben jetzt hier, rein und pruefbar.
+// ============================================================
+/** Die bestaetigten (oder geaenderten) Einsaetze EINER Schicht, ohne die
+ *  Zeile `ohnePi` (die gerade geloescht wird). `statusMap`: Map Einsatz-id ->
+ *  { st }. */
+export function bestaetigteDerSchicht(einsaetze, statusMap, { block, tag, ohnePi = null } = {}) {
+  return (einsaetze || []).filter((e) => e && e.block === block && e.tag === tag
+    && (ohnePi == null || e.pi !== ohnePi))
+    .filter((e) => {
+      const s = statusMap && typeof statusMap.get === "function" ? statusMap.get(e.id) : null;
+      return !!s && (s.st === "bestaetigt" || s.st === "geaendert");
+    });
+}
+
+/** Wer nach « Zwilling fertig » neu bestaetigen muss: nur wer die geaenderte
+ *  Zelle JETZT traegt. Wer aus ihr entfernt wurde, hat dort nichts mehr zu
+ *  bestaetigen (sein Rueckzug laeuft ueber `meldeEntfernt`).
+ *  `seit`/`jetzt`: { "bi|pi|tag": { maId, … } }. Rend Map maId -> { block, tag }. */
+export function zwillingNeuBestaetigen(seit, jetzt) {
+  const vorher = seit || {}, nachher = jetzt || {};
+  const out = new Map();
+  for (const k of new Set([...Object.keys(vorher), ...Object.keys(nachher)])) {
+    const av = vorher[k] || null, ap = nachher[k] || null;
+    if (JSON.stringify(av) === JSON.stringify(ap)) continue;
+    const id = clean(ap && ap.maId);
+    if (!id || out.has(id)) continue;
+    const teile = k.split("|");
+    out.set(id, { block: Number(teile[0]), tag: Number(teile[2]) });
+  }
+  return out;
+}

@@ -10,7 +10,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import AdressenErfassen, { vorschlagLage, ADRESS_MOTIV_WORT } from "../components/AdressenErfassen.jsx";
+import AdressenErfassen from "../components/AdressenErfassen.jsx";
+// 27.10.2026 R3.3 : die reinen Teile wohnen seit dem Lint-Fix in adressVorschlag.js (Inhalt unveraendert).
+import { vorschlagLage, ADRESS_MOTIV_WORT } from "../adressVorschlag.js";
 
 const tt = (s) => s;
 const ADR = { anzeige: "Darmstadt Hauptbahnhof, Am Hauptbahnhof 20, 64293 Darmstadt", strasse: "Am Hauptbahnhof", hausnummer: "20", plz: "64293", ort: "Darmstadt", punkt: { lat: 49.87, lon: 8.63 } };

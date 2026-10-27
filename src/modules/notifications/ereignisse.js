@@ -507,7 +507,7 @@ export function schichtAenderungNotif(maId, baustelle, ziel = {}, aenderung = nu
   // — → — » n'apprendrait rien de plus que l'ancienne phrase.
   const sagbar = !!wort && !!(alt || neu);
   const spanne = `${alt || "—"} → ${neu || "—"}`;
-  return {
+  return { ...(schichtZuweisungId(maId, ziel) ? { id: schichtZuweisungId(maId, ziel).replace(SCHICHT_ZUWEISUNG_PRAEFIX, "schicht-aenderung:") } : {}),   // r33 : feste id (Person+Woche+Kasten+Tag) — eine neue Änderung ersetzt die offene Glocke
     an: "ma:" + maId,
     typ: "schicht_aenderung",
     prioritaet: "kritisch",
