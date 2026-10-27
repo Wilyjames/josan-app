@@ -67,6 +67,14 @@ export const KASKADE = { "src/lib/baustelleCascade.js": ["plan"] };
  *  dans le fichier — une déclaration que le code ne porte plus tombe d'elle-même. */
 export const HANDGARDE = [{ datei: "src/modules/projekte/repository.js", schluessel: "state:akten",
   bereich: "checkliste_abzeichnen", beleg: 'darfSchreiben("checkliste_abzeichnen"' }];
+/** 27.10.2026 (R33, coordination : variante A) — UNE CASCADE HORS PORTE COUVERTE PAR LA PORTE
+ *  DE SON APPELANT, déclarée et VÉRIFIÉE. `materialRepository.mitarbeiterEntfernt` (ohneWache)
+ *  n'est atteinte que par l'Austritt de la Verwaltung, sous `torWache("verwaltung")` : sa clé
+ *  entre donc dans la matrice avec le domaine de l'appelant. La déclaration tombe d'elle-même si
+ *  un autre fichier l'appelle, si l'appelant perd sa porte, ou s'il exempte sa propre méthode. */
+export const KASKADE_GEDECKT = [{ datei: "src/modules/material/repository.js", methode: "mitarbeiterEntfernt",
+  schluessel: "state:material", bereich: "verwaltung", aufrufer: "src/modules/verwaltung/repository.js",
+  aufruf: "materialRepository.mitarbeiterEntfernt(", seit: "27.10.2026 (R33, Koordinator Variante A)" }];
 const SCHREIB_PRIMITIVE = /\b(?:sSet|schreibe|setzeRoh)\s*\(\s*("(?:demo:)?(?:state|app):[A-Za-z0-9_]+"|[A-Z][A-Z0-9_]*)\s*,/g;
 const KEY_KONSTANTE = /(?:export\s+)?const\s+([A-Z][A-Z0-9_]*)\s*=\s*"((?:demo:)?(?:state|app):[A-Za-z0-9_]+)"/g;
 const IMPORT_SATZ = /import\s*\{([^}]*)\}\s*from\s*"([^"]+)"/g;
@@ -338,6 +346,15 @@ export function matrixAusDemCode(root) {
     if (quelle.has(h.datei) && quelle.get(h.datei).includes(h.beleg) && perKey.has(h.schluessel))
       perKey.get(h.schluessel).add(h.bereich);
 
+  // KASKADE_GEDECKT : la cascade est couverte seulement si la verification tient.
+  for (const g of KASKADE_GEDECKT) {
+    if (!kaskadeGedeckt(g, quelle) || !ausnahmen.has(g.schluessel) || !perKey.has(g.schluessel)) continue;
+    const rest = [...ausnahmen.get(g.schluessel)].filter((x) => !(x.startsWith(g.datei + " · ") && x.includes(g.methode)));
+    if (rest.length) ausnahmen.set(g.schluessel, new Set(rest));
+    else ausnahmen.delete(g.schluessel);
+    perKey.get(g.schluessel).add(g.bereich);
+  }
+
   const paare = [];
   for (const [k, bs] of perKey) {
     if (offen.has(k)) continue;        // un chemin sans porte l'ecrit encore
@@ -449,4 +466,17 @@ export function ausnahmenDieSchreiben(t, konst) {
     }
   }
   return aus;
+}
+
+/** KASKADE_GEDECKT : un seul fichier appelant, porte du domaine declare, methode
+ *  appelante ni exemptee (ohneWache/nurLesen) ni deportee (je). */
+export function kaskadeGedeckt(g, quelle) {
+  const aufrufer = [...quelle.entries()].filter(([, t]) => t.includes(g.aufruf)).map(([f]) => f);
+  if (aufrufer.length !== 1 || aufrufer[0] !== g.aufrufer) return false;
+  const t = quelle.get(g.aufrufer);
+  if (!t.includes(`wache: torWache("${g.bereich}"`)) return false;
+  const methode = g.aufruf.split(".")[1].replace("(", "");
+  for (const m of t.matchAll(AUSNAHME_LISTE)) if (m[1].includes(`"${methode}"`)) return false;
+  if (new RegExp(`\\bje\\s*:\\s*\\{[^}]*\\b${methode}\\s*:`).test(t)) return false;
+  return true;
 }
