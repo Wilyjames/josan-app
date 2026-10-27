@@ -11328,7 +11328,7 @@
     "anker": [
      "unterkunft-entscheidung.fall.festhalten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1424 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.entscheidungFesthalten : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Entscheidung festhalten »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1426 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.entscheidungFesthalten : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Entscheidung festhalten »"
    },
    "funktion": [
     "U|unterkunft-entscheidung|ue-r2",
@@ -11397,7 +11397,7 @@
     "anker": [
      "unterkunft-entscheidung.fall.schritt.weiter"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1429 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.schrittSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › étape suivante / étape précédente »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1431 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.schrittSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › étape suivante / étape précédente »"
    },
    "nach": [
     "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle"
@@ -17372,7 +17372,7 @@
     "anker": [
      "unterkunft-entscheidung.fall.zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1451 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.entscheidungZuruecknehmen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Entscheidung zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1453 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.entscheidungZuruecknehmen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Entscheidung zurücknehmen »"
    },
    "funktion": [
     "U|unterkunft-entscheidung|ue-r2"
