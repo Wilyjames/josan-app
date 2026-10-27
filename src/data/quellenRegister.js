@@ -44,6 +44,8 @@
 
 import { KV_SPIEGEL_KV3 } from "./kvSpiegelKv3.js";
 import { KV_SPIEGEL_KV4 } from "./kvSpiegelKv4.js";
+// 27.10.2026 · W4 Lese-Umstellung : comment chaque copie se RELIT (read_from["kvs:<d>"]) — feuille elle aussi.
+export { KV_LESE_QUELLEN, LESE_PRAEFIX } from "./kvLeseQuellen.js";
 
 /** Les dix-neuf domaines que les migrations posent dans `app_config.read_from`
  *  (20260718990000, 20260912170000, 20260912190000, 20260912210000,

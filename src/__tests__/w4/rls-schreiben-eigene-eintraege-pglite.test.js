@@ -1,5 +1,5 @@
 // ============================================================
-//  W4 « RLS-Schreiben » (27.10.2026) — migration 20261027040000.
+//  W4 « RLS-Schreiben » (27.10.2026) — migration 20261027035900.
 //  Le Mitarbeiter (rôle sans aucune permission) n'écrit par la porte REST
 //  que SES entrées des clés partagées. Pour chaque clé que l'écran MA écrit :
 //   · son geste réel (lecture-modification-écriture, CAS) passe ;
@@ -9,7 +9,7 @@
 //  la version ne saute pas ; les leviers ; et le banc ROUGE sans la migration.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { MIGRATION, baseAufbauen, setzen, lesen, schreiben, upsert, aendern, U } from "./_ma-schreiben.js";
+import { MIGRATION, baseAufbauen, setzen, lesen, schreiben, upsert, aendern, eigenAendern, U } from "./_ma-schreiben.js";
 
 let db;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
@@ -79,33 +79,54 @@ describe("state:tankbelegzuordnung (le cas du Befund)", () => {
 });
 
 describe("state:fuelreq", () => {
+  // 27.10.2026 — le MA écrit cette clé par SA part (app_state_eigen_lesen /
+  // _schreiben, 20261027040100) : la ligne lui est cachée, le REST direct ne
+  // touche aucune ligne. trg_15 juge l'écriture du RPC ; un élément qu'il ne
+  // voit pas, glissé dans sa valeur, est refusé (le merge du RPC ou trg_15).
   const K = "state:fuelreq";
+  const fremd = (s, liste, e) => ({ ...s, [liste]: [...s[liste], e] });
   it("einreichen : sa demande passe ; au nom d'un autre, refusée", async () => {
-    ok(await aendern(db, "anna", K, (s) => ({ ...s, anfragen: [...s.anfragen, { id: "an-a2", maId: "anna-a", status: "eingereicht" }] })));
-    nein(await aendern(db, "anna", K, (s) => ({ ...s, anfragen: [...s.anfragen, { id: "an-x", maId: "bert-b", status: "eingereicht" }] })));
-    nein(await aendern(db, "anna", K, (s) => ({ ...s, anfragen: [...s.anfragen, { id: "an-y", maId: "anna-a", status: "freigegeben" }] })));
+    ok(await eigenAendern(db, "anna", K, (s) => ({ ...s, anfragen: [...s.anfragen, { id: "an-a2", maId: "anna-a", status: "eingereicht" }] })));
+    nein(await eigenAendern(db, "anna", K, (s) => ({ ...s, anfragen: [...s.anfragen, { id: "an-x", maId: "bert-b", status: "eingereicht" }] })));
+    nein(await eigenAendern(db, "anna", K, (s) => ({ ...s, anfragen: [...s.anfragen, { id: "an-y", maId: "anna-a", status: "freigegeben" }] })));
   });
   it("belegEinreichen : son Beleg + statut + mouvement passent", async () => {
-    ok(await aendern(db, "anna", K, (s) => ({
+    ok(await eigenAendern(db, "anna", K, (s) => ({
       ...s,
       belege: s.belege.map((b) => (b.id === "bl-a" ? { ...b, status: "eingereicht", belegBetrag: 45 } : b)),
       anfragen: s.anfragen.map((a) => (a.id === "an-a" ? { ...a, status: "beleg_erhalten" } : a)),
       bewegungen: [...s.bewegungen, { id: "bw-1", maId: "anna-a", betrag: -5, grund: "tankbeleg_differenz", refId: "bl-a" }],
     })));
+    const v = (await lesen(db, K)).value;
+    expect(v.belege.find((b) => b.id === "bl-b")).toEqual(FUEL.belege[1]);   // le Beleg de Bert, intact
   });
-  it("le Beleg d'un autre, son statut, l'argent : refusés", async () => {
-    nein(await aendern(db, "anna", K, (s) => ({ ...s, belege: s.belege.map((b) => (b.id === "bl-b" ? { ...b, status: "eingereicht" } : b)) })));
-    nein(await aendern(db, "anna", K, (s) => ({ ...s, anfragen: s.anfragen.map((a) => (a.id === "an-b" ? { ...a, status: "beleg_erhalten" } : a)) })));
-    nein(await aendern(db, "anna", K, (s) => ({ ...s, transaktionen: s.transaktionen.map((t) => ({ ...t, betrag: 999 })) })));
-    nein(await aendern(db, "anna", K, (s) => ({ ...s, bewegungen: [...s.bewegungen, { id: "bw-x", maId: "anna-a", betrag: 500, grund: "auszahlung" }] })));
+  // refusé (42501) OU sans effet : le merge du RPC ne reprend pas ce que le MA
+  // ne voit pas ni ce qui n'est pas sa part — la valeur stockée ne bouge pas
+  const wirkungslos = async (fn) => {
+    const vor = (await lesen(db, K)).value;
+    const r = await eigenAendern(db, "anna", K, fn);
+    if (!r.ok) expect(r.code, r.message).toBe("42501");
+    expect((await lesen(db, K)).value).toEqual(vor);
+  };
+  it("le Beleg d'un autre, son statut, l'argent : refusés ou sans effet", async () => {
+    await wirkungslos((s) => fremd(s, "belege", { id: "bl-b", transaktionId: "tx-b", status: "eingereicht" }));
+    await wirkungslos((s) => fremd(s, "anfragen", { id: "an-b", maId: "bert-b", name: "Bert Brandt", status: "beleg_erhalten" }));
+    await wirkungslos((s) => ({ ...s, transaktionen: s.transaktionen.map((t) => ({ ...t, betrag: 999 })) }));
+    nein(await eigenAendern(db, "anna", K, (s) => ({ ...s, bewegungen: [...s.bewegungen, { id: "bw-x", maId: "anna-a", betrag: 500, grund: "auszahlung" }] })));
   });
   it("le fil : son message (von ma) sur sa transaction ; pas sur celle d'un autre, pas au nom du gestionnaire", async () => {
-    ok(await aendern(db, "anna", K, (s) => ({ ...s, chats: [...s.chats, { id: "c1", transaktionId: "tx-a", von: "ma", text: "hi" }] })));
-    nein(await aendern(db, "anna", K, (s) => ({ ...s, chats: [...s.chats, { id: "c2", transaktionId: "tx-b", von: "ma", text: "x" }] })));
-    nein(await aendern(db, "anna", K, (s) => ({ ...s, chats: [...s.chats, { id: "c3", transaktionId: "tx-a", von: "kraftstoff", text: "ok" }] })));
+    ok(await eigenAendern(db, "anna", K, (s) => ({ ...s, chats: [...s.chats, { id: "c1", transaktionId: "tx-a", von: "ma", text: "hi" }] })));
+    nein(await eigenAendern(db, "anna", K, (s) => ({ ...s, chats: [...s.chats, { id: "c2", transaktionId: "tx-b", von: "ma", text: "x" }] })));
+    nein(await eigenAendern(db, "anna", K, (s) => ({ ...s, chats: [...s.chats, { id: "c3", transaktionId: "tx-a", von: "kraftstoff", text: "ok" }] })));
   });
-  it("Ganz-Ersetzen : refusé", async () => {
-    nein(await upsert(db, "anna", K, { anfragen: [] }));
+  it("Ganz-Ersetzen : refusé — par REST la ligne est hors de portée (0 ligne), par le RPC trg_15 refuse", async () => {
+    const r = await upsert(db, "anna", K, { anfragen: [] });
+    expect(r.ok).toBe(false);
+    expect(["42501", "0ROWS"]).toContain(r.code);
+    const rest = await aendern(db, "anna", K, (s) => ({ ...s, anfragen: [] }));
+    expect(rest.ok).toBe(false);
+    nein(await eigenAendern(db, "anna", K, (s) => ({ ...s, anfragen: [], transaktionen: [], belege: [] })));
+    expect((await lesen(db, K)).value.anfragen.map((a) => a.id)).toEqual(expect.arrayContaining(["an-a", "an-b"]));
   });
 });
 
@@ -239,9 +260,10 @@ describe("modules MA", () => {
   it("state:fuhrpark : prendre un véhicule à son nom ; pas pour un autre", async () => {
     const K = "state:fuhrpark";
     await setzen(db, K, { fahrzeuge: [{ id: "fz1", mitarbeiterId: null }], zuordnungen: [], protokolle: [] });
-    ok(await aendern(db, "anna", K, (f) => ({ ...f, fahrzeuge: [{ id: "fz1", mitarbeiterId: "anna-a" }],
+    // par SA part (app_state_eigen_schreiben), comme pour state:fuelreq
+    ok(await eigenAendern(db, "anna", K, (f) => ({ ...f, fahrzeuge: [{ id: "fz1", mitarbeiterId: "anna-a" }],
       zuordnungen: [{ id: "z1", fahrzeugId: "fz1", mitarbeiterId: "anna-a" }], protokolle: [{ id: "p1", maId: "anna-a", art: "uebernahme" }] })));
-    nein(await aendern(db, "anna", K, (f) => ({ ...f, fahrzeuge: [{ id: "fz1", mitarbeiterId: "bert-b" }] })));
+    nein(await eigenAendern(db, "anna", K, (f) => ({ ...f, fahrzeuge: [{ id: "fz1", mitarbeiterId: "bert-b" }] })));
   });
   it("state:material : sa sortie ; l'inventaire non", async () => {
     const K = "state:material";
@@ -261,6 +283,21 @@ describe("modules MA", () => {
     expect(docs[0]).toMatchObject({ titel: "LN", zustand: "unterschrieben", unterschriften: [{ maId: "anna-a" }] });
     expect(docs[1].zustand).toBe("offen");
     nein(await upsert(db, "anna", K, []));
+  });
+});
+
+describe("state:nichtkonformitaeten (correction phase 2)", () => {
+  it("signaler ; répondre à SA question ; pas à celle d'un autre ; pas bewerten", async () => {
+    const K = "state:nichtkonformitaeten";
+    await setzen(db, K, [{ id: "NK-1", erklaerungen: [
+      { id: "NK-1-E01", name: "Anna Arndt", maId: "anna-a", antwort: null },
+      { id: "NK-1-E02", name: "Bert Brandt", maId: "bert-b", antwort: null }] }]);
+    ok(await aendern(db, "anna", K, (l) => [...l, { id: "NK-2", erfasstVon: "Anna Arndt", erfasstRolle: "mitarbeiter" }]));
+    ok(await aendern(db, "anna", K, (l) => l.map((n) => (n.id !== "NK-1" ? n : { ...n,
+      erklaerungen: n.erklaerungen.map((e) => (e.maId === "anna-a" ? { ...e, antwort: "Stau", antwortAm: "t" } : e)) }))));
+    nein(await aendern(db, "anna", K, (l) => l.map((n) => (n.id !== "NK-1" ? n : { ...n,
+      erklaerungen: n.erklaerungen.map((e) => (e.maId === "bert-b" ? { ...e, antwort: "x" } : e)) }))));
+    nein(await aendern(db, "anna", K, (l) => l.map((n) => ({ ...n, bewertung: "gering" }))));
   });
 });
 
@@ -293,7 +330,7 @@ describe("garde-fous généraux", () => {
 
 describe("ROUGE sans la migration", () => {
   it("le MA remplace la carte entière de state:tankbelegzuordnung", async () => {
-    const roh = await baseAufbauen({ ohne: [MIGRATION] });
+    const roh = await baseAufbauen({ ohne: [MIGRATION, "20261027050000_w4_rls_schreiben_teilrechte.sql"] });
     try {
       await setzen(roh, "state:tankbelegzuordnung", { "bl-b": { baustelleKey: "KW43|1" } });
       expect((await upsert(roh, "anna", "state:tankbelegzuordnung", {})).ok).toBe(true);

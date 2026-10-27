@@ -10,7 +10,7 @@ import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import fs from "node:fs";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 
-export const MIGRATION = "20261027040000_w4_rls_schreiben_eigene_eintraege.sql";
+export const MIGRATION = "20261027035900_w4_rls_schreiben_eigene_eintraege.sql";
 export const U = {
   anna: "00000000-0000-4000-8000-0000000a4a01",
   bert: "00000000-0000-4000-8000-0000000a4a02",
@@ -96,4 +96,25 @@ export async function upsert(db, wer, key, value) {
 export async function aendern(db, wer, key, fn, leer = null) {
   const vor = await lesen(db, key);
   return schreiben(db, wer, key, fn(structuredClone(vor ? vor.value : leer)));
+}
+
+/** 27.10.2026 — le chemin RÉEL du Mitarbeiter pour les clés qu'il lit par sa
+ *  part (W4 RLS-Lesen, 20261027040100) : la ligne lui est cachée (un update
+ *  REST touche 0 ligne) ; il lit app_state_eigen_lesen et écrit par
+ *  app_state_eigen_schreiben(key, wert, version), que trg_15 juge ensuite.
+ *  fn reçoit SA vue (jamais la valeur entière). */
+export async function eigenLesen(db, wer, key) {
+  return als(db, wer, async () => {
+    const r = (await db.query("select public.app_state_eigen_lesen($1) r", [key])).rows[0].r;
+    return r ? { value: JSON.parse(r.value), version: Number(r.version) } : null;
+  });
+}
+export async function eigenAendern(db, wer, key, fn) {
+  try {
+    const vor = await eigenLesen(db, wer, key);
+    const wert = fn(structuredClone(vor ? vor.value : null));
+    await als(db, wer, () => db.query("select public.app_state_eigen_schreiben($1, $2, $3)",
+      [key, JSON.stringify(wert), vor ? vor.version : null]));
+    return { ok: true };
+  } catch (e) { return { ok: false, code: e.code, message: String(e.message || e) }; }
 }

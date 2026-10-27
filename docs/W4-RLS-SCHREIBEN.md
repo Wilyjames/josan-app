@@ -1,6 +1,6 @@
 # W4 „RLS-Schreiben“ — Inhalt geteilter KV-Schlüssel (27.10.2026)
 
-Migration `supabase/migrations/20261027040000_w4_rls_schreiben_eigene_eintraege.sql`,
+Migration `supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql`,
 Bank `src/__tests__/w4/rls-schreiben-eigene-eintraege-pglite.test.js`.
 
 ## Befund
@@ -118,6 +118,70 @@ Schlüssel die **Vereinigung** der Domänen, z. B. `state:fuelreq` und
 einsatzleiter, fuhrpark, verwaltung, lohn). → Fachentscheidung an den
 Koordinator gemeldet (Vorschlag: dieselbe Regeltabelle mit einer Spalte
 „drole“ für Teil-Schreibrechte je Domäne).
+
+## Phase 2 — Teil-Schreibrechte je Domäne (Migration 20261027050000)
+
+`app_state_teilrecht (grundschluessel, bereich, recht, regel)`: je geteiltem
+Schlüssel eine Zeile pro Schreibdomäne der Matrix mit der Regel IHRES Teils
+(Sprache der Phase 1). `trg_16_app_state_teilrecht` (Dispo- und andere
+Client-Sitzungen; Mitarbeiter bleibt bei trg_15): eine Schreibung geht durch,
+wenn EINE gehaltene Zeile sie zulässt. „Gehalten“ = Dispo-Profil in der Domäne
+(`app_state_bereich_droles`, also auch die In-App-Einstellung Schreibrechte)
+ODER Domänenrecht `schreiben.<bereich>` (Modell der Rechte-Einheit,
+20261027100000; `authorize`, Mehrfachrollen-Union). Spalte `recht` nur für
+Zeilen außerhalb der Matrix (`sicherung` → config.write). Eine Tabellen-Permission
+(z. B. kosten.write) erweitert den Teil einer Domäne NICHT. Keine Rollennamen.
+
+| Schlüssel | Domäne (Recht schreiben.&lt;domäne&gt;) | Teil |
+|---|---|---|
+| state:fuelreq | kraftstoff | alles |
+| | lohn_abzuege | `lohnabzuege` bestätigen/ablehnen/stornieren (id, maId fest), neue `bewegungen` lohnabzug/lohnabzug_storno |
+| | dateien | Direkt-Beleg (ohne Transaktion) anlegen/Papierkorb; Datei eines Belegs lösen |
+| | plan (nur Domäne*) | Kaskade Baustelle löschen: Einträge mit Baustellenbezug entfernen, Schlüssel umschlüsseln |
+| state:tankbelegzuordnung | kraftstoff | alles |
+| | tankbeleg_zuordnung | eine Zuordnung je Schreibvorgang |
+| | dateien | eine Zuordnung je Schreibvorgang (Postfach) |
+| | plan (nur Domäne*) | Kaskade: entfernen/umschlüsseln |
+
+Ungenutzte Matrix-Paare (kein Pfad): (fuelreq, ln), (fuelreq,
+tankbeleg_zuordnung), (tankbelegzuordnung, lohn_abzuege) — ohne Zeile, also
+gesperrt. Gleichheitsbank: `src/__tests__/w4/rls-schreiben-teilrechte-pglite.test.js`
+(je Profil echte Gesten ok, Fremdteil und Ganz-Ersetzen abgelehnt, rot ohne
+Migration). Hebel: `app_state_ma_schalter.teil_scharf`, `app_state_teilrecht.scharf`.
+\* Kaskade nur über die Domäne `plan` (master, chefin, einsatzleiter; in der App
+einstellbar): die Permission `baustellen.write` hielte auch teamleiter/einsatzplaner.
+Sitzungen ohne Dispo-Profil, die keine Zeile halten: Trigger schweigt (wie die Matrix).
+
+### Phase 2b — weitere Schlüssel
+
+| Schlüssel | Domäne (Recht schreiben.&lt;domäne&gt;) | Teil |
+|---|---|---|
+| state:dokumentationen | dokumentation | Eintrag anhängen, Zähler außer `akte\|*` |
+| | projekte | nur Zähler `akte\|*` |
+| state:lnklaerung | ln | alles |
+| | durchfuehrung | Antwort (antwort, antwortVon, antwortTs, status → beantwortet) |
+| | plan (Domäne) | Kaskade: entfernen, ref.bi umschlüsseln |
+| state:nichtkonformitaeten | nichtkonformitaet | bewertung, ursache, wirksamkeit, erklaerungen |
+| | nichtkonformitaet_melden | neue Meldung; Antwort auf Erklärung |
+| | nichtkonformitaet_massnahme | sofortmassnahme, massnahmen |
+| | nichtkonformitaet_abschluss | abschluss, wirksamkeit |
+| state:statistik | kosten | alles |
+| | verwaltung | eine `zuordnungen`-Zeile je Schreibvorgang |
+| | plan (Domäne) | Kaskade: eigeneKosten/zuordnungen entfernen |
+| state:warueck | bestaetigung | alles |
+| | plan (Domäne) | Kaskade: entfernen |
+| alle sieben | sicherung (config.write) | alles (Wiederherstellung, Werksreset) |
+
+Mehrfach-Union über Domänen: wer mehrere Domänen hält (Profil oder
+`schreiben.<bereich>`), darf jeden ihrer Teile.
+
+**Nicht teilbar** (Legacy-Bildschirme ohne Domänenprüfung schreiben den ganzen
+Wert für mehrere Profile): `app:stammdaten`, `state:antraege`, `state:qualis`,
+`state:ln`, `state:rechnungzuordnung` → Fachentscheidung (Projektion je Feld
+nach Permission, wie Phase 1 für den MA).
+
+Korrektur Phase 1 (in 20261027050000): MA-Regel `state:nichtkonformitaeten` —
+`erklaerungen` ist eine Liste, keine Karte.
 
 ## Prüfung
 
