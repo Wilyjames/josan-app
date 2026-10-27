@@ -1283,7 +1283,7 @@ export function kraftstoffProBaustelle(fuelreq, {
     }
   }
 
-  const passt = (a) => {
+  const passt = (a) => { if (kastenKey && freigabeZieleAusserhalb(a, [{ baustelleKey: kastenKey }]).length) return false;   // 27.10.2026 (Inhaber 3) : libérée pour d'autres chantiers, la demande ne pèse pas sur celui-ci
     if (schichtPrefix && String(a.schichtId || "").startsWith(schichtPrefix)) return true;
     if (namenSet.size) {
       if (namenSet.has(normName(a.schichtInfo && a.schichtInfo.baustelle))) return true;
@@ -1803,4 +1803,44 @@ export function verbuchteBelegDifferenz(beleg) {
   const v = beleg.verbuchtDifferenz != null ? +beleg.verbuchtDifferenz
     : Math.min(belegDifferenz(beleg.belegBetrag, beleg.betragGesendet), 0);
   return Number.isFinite(v) && v < 0 ? rund2(v) : 0;
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 — ENTSCHEID DES INHABERS (3) : `freigegebenFuer` est TENU.
+//  À la libération d'une demande qui sert plusieurs chantiers, le Kraftstoff-
+//  Manager coche les Schichten servies (`LeitstandAnfragen`, `schichtId` =
+//  `${weekTag}_${bi}_${tag}`) ; la liste était écrite et lue par personne.
+//  Désormais un Tankbeleg de cette demande ne se rattache qu'à ces chantiers
+//  (`${weekTag}|${bi}`), et la demande ne pèse que sur eux. Sans liste — une
+//  demande d'un seul chantier, ou d'avant — rien n'est restreint. La même règle
+//  est jugée côté serveur (migration 20261027100000).
+// ------------------------------------------------------------
+export function freigabeZieleAusserhalb(anfrage, ziele = []) {
+  const frei = (anfrage && Array.isArray(anfrage.freigegebenFuer) ? anfrage.freigegebenFuer : [])
+    .map((x) => clean(x)).filter(Boolean);
+  if (!frei.length) return [];
+  return (ziele || []).filter((z) => {
+    const m = /^(.*)\|(\d+)$/.exec(String((z && z.baustelleKey) || ""));
+    if (!m) return false;
+    const praefix = `${m[1]}_${m[2]}_`;
+    return !frei.some((f) => f.startsWith(praefix));
+  });
+}
+
+/** La demande d'un Tankbeleg, par beleg → transaktion → anfrage ; `null` pour
+ *  un Beleg du Postfach (sans transaction). */
+export function anfrageDesBelegs(fuelreq, belegId) {
+  const S = fuelreq || {};
+  const b = (S.belege || []).find((x) => x && x.id === belegId);
+  if (!b || !b.transaktionId) return null;
+  const tx = (S.transaktionen || []).find((t) => t && t.id === b.transaktionId);
+  return (tx && (S.anfragen || []).find((a) => a && a.id === tx.anfrageId)) || null;
+}
+
+/** Le refus d'une Zuordnung hors de la Freigabe, ou `null`. */
+export function freigabeZielFehler(fuelreq, belegId, rec) {
+  const aus = freigabeZieleAusserhalb(anfrageDesBelegs(fuelreq, belegId), zuordnungZiele(rec));
+  if (!aus.length) return null;
+  return "Dieser Tankbeleg ist nur für die freigegebenen Baustellen verwendbar — nicht für "
+    + aus.map((z) => clean(z.baustelle) || z.baustelleKey).join(", ");
 }

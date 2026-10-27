@@ -49,7 +49,7 @@ import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark
 // neuf : ce module importe déjà `fuhrpark/repository.js`, qui importe déjà
 // `fuhrpark/logic.js`.
 import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../fuhrpark/logic.js";
-import { rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, verbuchteBelegDifferenz } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; // 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
+import { rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, verbuchteBelegDifferenz, freigabeZielFehler, freigabeZieleAusserhalb } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; // 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
 import { belegverlustPruefung } from "./plausibilitaet.js";
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
@@ -767,7 +767,7 @@ const kv = {
     const ziele = (Array.isArray(baustellen) ? baustellen : []).map((b) => {
       const parts = String(b.schichtId || "").split("_");
       return parts.length >= 2 ? { baustelleKey: `${parts[0]}|${parts[1]}`, baustelle: b.baustelle || "" } : null;
-    }).filter(Boolean);
+    }).filter(Boolean).filter((z) => !freigabeZieleAusserhalb(aBeleg, [z]).length);   // 27.10.2026 (Inhaber 3) : le Beleg ne se range que sur les chantiers libérés
     if (ziele.length) {
       // 27.10.2026 (audit, défaut 8) : plus de lecture de toute la carte ici — `zuordnungAendern` la relit dans sa file.
       const note = [clean(trajektReal), ziele.length > 1 ? `${ziele.length} Baustellen` : ""].filter(Boolean).join(" · ");
@@ -3185,7 +3185,7 @@ function zuordnungAendern(belegId, fn) {
     const roh = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
     const z = roh && typeof roh === "object" && !Array.isArray(roh) ? roh : {};
     const alt = z[belegId] === undefined ? null : z[belegId];
-    const neu = fn(alt);
+    const neu = fn(alt); if (neu) { const fF = freigabeZielFehler(await sGet(FUELREQ_KEY, null), belegId, neu); if (fF) throw new Error(fF); }   // 27.10.2026 (Inhaber 3) : `freigegebenFuer` est tenu
     if (neu === undefined) return { geschrieben: false, zuordnung: z, rec: alt };
     const naechste = { ...z };
     if (neu === null) delete naechste[belegId];

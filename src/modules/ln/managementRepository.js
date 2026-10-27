@@ -26,7 +26,7 @@ import { LN_KEY, lnIdFinden, spiegleLnRec } from "./repository.js";
 import { grundLabel, boxKey, kaestenDerWoche } from "./management.js";
 import { lnRecAkzeptiert, lnMonatAusKey, monateImZeitraum } from "./logic.js";
 import { demoPreviewDataUrl } from "../../lib/files.js";
-import { clean as sauber } from "../../lib/format.js";
+import { clean as sauber } from "../../lib/format.js"; import { freigabeZielFehler } from "../kraftstoff/logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { ttFor } from "../../i18n.js";
 // 04.09.2026 — reprendre une décision LN : le profil qui l'a le droit, et le
@@ -1516,7 +1516,7 @@ async function zuordnungAendern(belegId, fn) {
     const roh = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
     const z = { ...(roh && typeof roh === "object" && !Array.isArray(roh) ? roh : {}) };
     const alt = z[belegId] === undefined ? null : z[belegId];
-    const neu = fn(alt);
+    const neu = fn(alt); if (neu) { const fF = freigabeZielFehler(await sGet("state:fuelreq", null), belegId, neu); if (fF) throw new Error(fF); }   // 27.10.2026 (Inhaber 3) : la même règle que la file du Kraftstoff
     if (neu === undefined) return { geschrieben: false, zuordnung: z, rec: alt };
     if (neu === null) delete z[belegId];
     else z[belegId] = neu;
