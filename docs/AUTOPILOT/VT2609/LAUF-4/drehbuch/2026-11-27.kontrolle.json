@@ -6810,7 +6810,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/lib/dokument/ablage.js:600"
+      "clefQuelle": "src/lib/dokument/ablage.js:609"
      },
      {
       "was": "état final",
@@ -6834,7 +6834,7 @@
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:600"
+      "clefQuelle": "src/lib/dokument/ablage.js:609"
      },
      "endzustand": "la fiche porte l'écriture du second onglet ENTIÈRE : la porte remplace la fiche passée par l'écran, elle ne la fusionne pas avec la fiche fraîche, donc la modification du premier onglet (baustelle) est perdue ; la liste des autres fiches est, elle, protégée"
     }

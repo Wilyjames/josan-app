@@ -6,9 +6,11 @@
 //  Verantwortlichem und Fotos. Das Modell ist `lib/kontrolleErfassung.js`,
 //  das Speichern `kontrolleErfassungSpeichern.js` (über das Hôte).
 //
-//  RECHTE : schreiben darf, wer den Bogen anlegt (`darfSchreiben`, Domäne
-//  „dateien“) ; alle anderen sehen die Erfassung, ohne sie zu ändern (QM
-//  liest). Ein unterschriebener Bogen ändert sich nur in einer neuen Version.
+//  RECHTE : schreiben darf, wer „dateien“ ODER „qm_freigabe“ hat (Koordinator
+//  27.10, Variante a ; das Hôte rechnet `darfSchreiben`, die Tür
+//  `dokumentAblage.kontrolleErfassen` prüft es noch einmal) ; alle anderen
+//  sehen die Erfassung, ohne sie zu ändern. Ein unterschriebener Bogen
+//  ändert sich nur in einer neuen Version.
 //
 //  CHARTE 4B : nur bestehende Klassen (`kvb-`, `chip-pick`, `inp`, Knöpfe),
 //  jedes Wort durch `tt()`.
@@ -92,7 +94,7 @@ export default function KontrolleErfassung({ dokument, darfSchreiben = false, on
         {[[ERFASSUNG.PAPIER, "Auf Papier ausfüllen"], [ERFASSUNG.APP, "In der App ausfüllen"]].map(([m, label]) => (
           <button key={m} type="button" className={"chip-pick" + (e.modus === m ? " on" : "")}
             aria-pressed={e.modus === m} disabled={!kannAendern || laeuft}
-            title={!darfSchreiben ? tt("Nur lesen: das Recht für Dateien und Postfach fehlt.") : gesperrt ? tt("Unterschrieben — Änderungen nur in einer neuen Version.") : ""}
+            title={!darfSchreiben ? tt("Nur lesen: es fehlt das Recht für Dateien und Postfach oder für die QM-Freigabe.") : gesperrt ? tt("Unterschrieben — Änderungen nur in einer neuen Version.") : ""}
             data-testid={"kvb-erfassung-" + m} data-anker="kontrolle.erfassung-modus" onClick={() => modusWaehlen(m)}>
             {tt(label)}
           </button>
@@ -112,7 +114,7 @@ export default function KontrolleErfassung({ dokument, darfSchreiben = false, on
               <span className="kvb-wahl">
                 {BEWERTUNG_SKALA.map((s) => (
                   <button key={s.wert} type="button" disabled={!kannAendern}
-                    title={!darfSchreiben ? tt("Nur lesen: das Recht für Dateien und Postfach fehlt.") : gesperrt ? tt("Unterschrieben — Änderungen nur in einer neuen Version.") : ""}
+                    title={!darfSchreiben ? tt("Nur lesen: es fehlt das Recht für Dateien und Postfach oder für die QM-Freigabe.") : gesperrt ? tt("Unterschrieben — Änderungen nur in einer neuen Version.") : ""}
                     className={"chip-pick" + (e.bewertungen[p.feld] === s.wert ? " on" : "")}
                     aria-pressed={e.bewertungen[p.feld] === s.wert} data-testid={`kvb-${p.feld}-${s.wert}`}
                     onClick={() => setze({ bewertungen: { ...e.bewertungen,
