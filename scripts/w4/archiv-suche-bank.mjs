@@ -11,7 +11,9 @@
 //  Deux lectures, comme la marque de rectification : [R], puis [R] + 40 ids.
 //  Et le prix à l'écriture d'une tranche (le déclencheur des marques).
 //  PGlite, un seul cœur : les rapports comptent, pas l'absolu.
-//    node scripts/w4/archiv-suche-bank.mjs
+//  FORM=staging : la forme relevée sur Staging le 27.10 (34 lignes, 14,3 Mo,
+//  la plus grosse 4,8 Mo, l'ancienne clé 3,6 Mo ; une ligne rendue par appel).
+//    node scripts/w4/archiv-suche-bank.mjs   |   FORM=staging node scripts/w4/archiv-suche-bank.mjs
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -34,7 +36,8 @@ let n = 0;
 const eintrag = () => { n += 1; return { id: `ev-${n}`, aktion: n % 4999 ? "schicht_geaendert" : R, akteur: "Probe Person", rolle: "dispo",
   domaene: "planung", ref: n % 4999 ? { schicht: `s-${n}` } : { korrigiert: `ev-${n - 50}` }, details: { text: "x".repeat(170) },
   ts: "2026-10-01T08:00:00Z" }; };
-const scheibe = (k) => Array.from({ length: 150 }, eintrag);
+const scheibe = (k, m = 150) => Array.from({ length: m }, eintrag);
+const STAGING = process.env.FORM === "staging";
 
 const db = new PGlite({ extensions: { pgcrypto } });
 await db.exec(SUPABASE_DEKOR);
@@ -54,13 +57,15 @@ async function als(fn) {
   try { return await fn(); } finally { await db.exec("reset role"); }
 }
 
-const keys = Array.from({ length: 300 }, (_, t) => `${P}_tag_2026-${String(7 + Math.floor(t / 28 / 24)).padStart(2, "0")}-${String(1 + (Math.floor(t / 24) % 28)).padStart(2, "0")}__${String(t % 24).padStart(2, "0")}`);
-for (const k of keys) await schreiben(k, scheibe(k));
+const keys = Array.from({ length: STAGING ? 32 : 300 }, (_, t) => `${P}_tag_2026-${String(7 + Math.floor(t / 28 / 24)).padStart(2, "0")}-${String(1 + (Math.floor(t / 24) % 28)).padStart(2, "0")}__${String(t % 24).padStart(2, "0")}`);
+// Staging : 32 tranches de ≈ 190 Ko, une de 4,8 Mo, l'ancienne clé 3,6 Mo
+for (const k of keys) await schreiben(k, scheibe(k, STAGING ? 600 : 150));
+if (STAGING) await schreiben(`${P}_tag_2026-10-27`, scheibe(null, 15000));
 await schreiben(P, Array.from({ length: 11000 }, eintrag));
 const bytes = (await db.query(`select count(*)::int n, sum(octet_length(value))::bigint b from public.app_state where key like '${P}%'`)).rows[0];
 const ids = Array.from({ length: 40 }, (_, i) => `ev-${1 + i * 997}`);
 
-const r = { tranchen: bytes.n, mo: (Number(bytes.b) / 1e6).toFixed(1) };
+const r = { form: STAGING ? "staging" : "prod-21.10", tranchen: bytes.n, mo: (Number(bytes.b) / 1e6).toFixed(1) };
 for (const [name, jetons] of [["R", [R]], ["R+40ids", [R, ...ids]]]) {
   let a, b;
   r[`vorher_${name}_ms`] = await als(() => zeit(async () => { a = (await db.query(`select key, value from public.app_state

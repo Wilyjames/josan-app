@@ -53,9 +53,9 @@ create policy eventlog_archiv_marken_lesen on public.eventlog_archiv_marken for 
   using (public.app_state_lesbar(quelle));
 
 insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key) values
-  ('eventlog_archiv_marken', 'system',
+  ('eventlog_archiv_marken', 'betrieb',
    'R3.2 (27.10.2026) : index des tranches de l archive du Verlauf (aktion et id de leurs entrees). '
-   'Suit les cles state:eventlog_archiv* par declencheur ; ne porte aucune donnee qui n y soit.',
+   'Suit les cles state:eventlog_archiv* par declencheur (videes par la sortie d usine : la table aussi).',
    'state:eventlog_archiv')
 on conflict (tabelle) do update
   set klasse = excluded.klasse, begruendung = excluded.begruendung,
