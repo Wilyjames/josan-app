@@ -34967,7 +34967,7 @@
     "anker": [
      "teamleiter-verlauf-richtigstellen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verlauf/components/VerlaufView.jsx:641 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verlaufRepository.richtigstellen : ansicht « verlauf », chemin « Verlauf › Richtigstellung d'une ligne »"
+    "quelle": "ancre relevée dans le code : src/modules/verlauf/components/VerlaufView.jsx:643 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verlaufRepository.richtigstellen : ansicht « verlauf », chemin « Verlauf › Richtigstellung d'une ligne »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-verlauf-richtigstellen"
