@@ -176,6 +176,9 @@ const WERTE = {
   "app:stammdaten": { mitarbeiter: [{ id: "ma-2", name: "Bert Beispiel", pin: "1234", tel: "0170" }] },
   "state:finanzen": { erloese: [{ id: "r1", betrag: 1000 }] },
   "state:lohnsaetze": { "ma-2": { satz: 19 } },
+  // 27.10.2026 (R3.2) — une akte avec un AU, un accès médical et un montant (Inhaber : qm lit sans €/santé).
+  "state:personalakte": { dokumente: { au2: { typ: "au", medizinisch: true, dateiId: "f-au-bert", fname: "AU_Bert.pdf", notiz: "krank" },
+    gehalt2: { typ: "gehalt", betrag: 2345, notiz: "Gehaltsnachweis" } }, medizinischZugriffe: [{ id: "z2", maId: "ma-2" }] },
 };
 // 27.10.2026 — clés « demo: » : mêmes règles (app_state_grundschluessel), aucune donnée réelle touchée.
 // 27.10.2026 — « ziele » vit dans state:koordination (pas de clé state:ziele) : hors sonde, voir A1 du document.
@@ -340,10 +343,21 @@ describe("W4 · les 16 rôles contre Release 3.2", () => {
   it("④ € je Person, Personalakte, Sicherungen : la ligne entière aux seuls ayants droit", () => {
     expect(dispoMit("state:monatsabschluss")).toEqual(LOHN_JE_PERSON);
     expect(dispoMit("state:zeitbefunde")).toEqual(LOHN_JE_PERSON);
-    // 27.10.2026 (R3.2) : qm lit, n'écrit pas (Inhaber « QM sieht alles, nur lesend », 030300 ②).
+    // 27.10.2026 (R3.2) : qm lit, n'écrit pas (Inhaber « QM sieht alles, nur lesend », 030300 ②) —
+    // sans € ni santé : voir ④b (fix/r32-rechte-integration).
     expect(dispoMit("state:personalakte")).toEqual(["master", "chefin", "verwaltung", "qm"]);
     expect(dispoMit("backup:admin_reset:latest")).toEqual(["master", "chefin"]);
     for (const k of ["state:monatsabschluss", "state:zeitbefunde"]) expect(M.eigen.has(k), k).toBe(true);
+  });
+
+  // 27.10.2026 — INHABER-ENTSCHEID (coordination) : « QM liest die Personalakte, aber OHNE € und OHNE
+  // Gesundheit (Projektion) ». Construit par la Rechte-Einheit sur fix/r32-rechte-integration : rouge voulu d'ici là.
+  it.fails("④b · qm liest die Personalakte ohne € und ohne Gesundheit (Projektion, fix/r32-rechte-integration)", async () => {
+    const ganz = await liestZeile("qm", "state:personalakte");
+    const v = ganz ?? (await als(KONTO.qm, () => q("select public.app_state_eigen_lesen('state:personalakte') r")))[0].r;
+    expect(v, "qm sieht die Akte").toBeTruthy();
+    expect(JSON.stringify(v)).toMatch(/gehalt2|Gehaltsnachweis/);
+    expect(JSON.stringify(v)).not.toMatch(/2345|AU_Bert|f-au-bert|krank|"z2"/);
   });
 
   // 27.10.2026 — Release 3.2 : 20261027040800 arme l'interrupteur des fichiers de santé.

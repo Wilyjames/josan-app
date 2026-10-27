@@ -39,9 +39,13 @@ Administrator sichtbar“. Die Zeile nicht für qm öffnen.
 030300 ② es qm nicht gegeben, obwohl qm das Menü `todosall` sieht.
 *Vorschlag:* `todos.uebersicht` für qm säen oder `art='lesen'` setzen.
 
-**Bitte bestätigen (Fachentscheid).** qm liest jetzt `state:personalakte` ganz. Das ergibt sich aus 030300 ②
-(alle `lesen`-Rechte); schreiben kann qm sie nicht. Die Bank erwartet das so. Falls die Personalakte wie
-€ je Person und Gesundheit maskiert bleiben soll: Ausnahme in 030300 ② ergänzen und ④ zurückdrehen.
+**Inhaber-Entscheid (27.10.2026): Personalakte für qm.** QM liest die Personalakte, aber ohne € und ohne
+Gesundheit (Projektion). Gemessen in 3.2: qm liest die Zeile `state:personalakte` heute ganz (030300 ②).
+- ④ erwartet weiterhin, dass qm die Akte lesen kann.
+- Neu ④b (`it.fails`): Die Bank legt eine Akte mit AU-Eintrag, medizinischem Zugriff und Betrag an. qm muss die Akte
+  sehen, aber nicht `2345`, `AU_Bert`, `f-au-bert`, `krank` und nicht den Zugriff `z2`.
+- Die Rechte-Einheit baut die Projektion auf `fix/r32-rechte-integration`, zusammen mit dem A7-Rest
+  (`todos.uebersicht`) und A11 (Diagnose-Metadaten). Mit deren Hash werden ④b, A7 und A11 zu `it`.
 
 ### Tabelle: was sich gegenüber 3.1 ändert (Rolle → Zelle 3.1 ⇒ 3.2)
 
