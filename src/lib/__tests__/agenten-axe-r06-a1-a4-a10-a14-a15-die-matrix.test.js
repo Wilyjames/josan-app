@@ -331,7 +331,9 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
     expect(ROLE_TOPICS.toString, "le prototype repond encore : c est bien la porte qui garde").toBeTypeOf("function");
     // les quatorze vrais profils gardent EXACTEMENT ce que le catalogue leur donne
     for (const p of PROFILE) expect(themenVon(p), p).toEqual(ROLE_TOPICS[p]);
-    expect(themenVon("statistiker")).toEqual([]);       // zero sujet reste zero sujet
+    // 27.10.2026 · coordination (Rollen-Prüfung A10) : « statistiker ohne
+    // Nachrichtenthemen (nachziehen) » — le menu msgs reçoit le socle §14.
+    expect(themenVon("statistiker")).toEqual(["allgemein", "problem"]);
   });
 });
 

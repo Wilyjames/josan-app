@@ -247,6 +247,8 @@ describe("W4 — eine Quelle für alle Rechte", () => {
     const art = Object.fromEntries((await q("select recht, art from public.rechte_katalog")).map((x) => [x.recht, x.art]));
     expect(neu.length).toBeGreaterThan(50);
     expect(neu.filter((p) => !["ansicht", "lesen"].includes(art[p]))).toEqual([]);
+    // A5 : les taux par personne quittent qm (et l'einsatzleiter)
+    expect([...await qm()].filter((p) => ["lohnsatz.select", "lohn.saetze_lesen"].includes(p))).toEqual([]);
   });
 
   it("⑨ 030400: interne_post liest ohne Rekursion, der Administrator liest Konten und Post", async () => {

@@ -306,7 +306,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `ansicht.cockpit` Menü: Cockpit | ansicht | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · |
 | `ansicht.finanzen` Menü: Kosten & Erlöse | ansicht | ✓ | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | · | · | ✓ | · |
 | `ansicht.monat` Menü: Monat & Statistik | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
-| `ansicht.diagnose` Menü: System-Health | ansicht | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `ansicht.diagnose` Menü: System-Health | ansicht | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | ✓ | · |
 | `ansicht.speicher` Menü: Speicher | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | ✓ | ✓ | · |
 | `ansicht.konto` Menü: Mein Konto | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `ansicht.showroom` Menü: Showroom | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
@@ -334,7 +334,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `ln.kanal.select` ln.kanal.select | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | ✓ | · |
 | `ln.select` ln.select | lesen | ✓ | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | · | ✓ | ✓ | · |
 | `lohn.select` lohn.select | lesen | ✓ | ✓ | · | ✓ | · | · | · | · | ✓ | · | · | · | · | · | ✓ | · |
-| `lohnsatz.select` lohnsatz.select | lesen | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | ✓ | · |
+| `lohnsatz.select` lohnsatz.select | lesen | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
 | `material.select` material.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `mitarbeiter.select` mitarbeiter.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `mitteilungen.select` mitteilungen.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
@@ -357,16 +357,16 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `whatsapp.select` whatsapp.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · |
 | `zeitbefund.select` zeitbefund.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | ✓ | · | · | ✓ | · | ✓ | ✓ | · |
 | `fuhrpark.daten_lesen` Fuhrpark-Daten vollständig lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
-| `lesen.thema.allgemein` Mitteilungen: Thema „Allgemein“ | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | ✓ | · | · | ✓ | ✓ | · | · | ✓ | · |
+| `lesen.thema.allgemein` Mitteilungen: Thema „Allgemein“ | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | ✓ | · | · | ✓ | · |
 | `lesen.thema.kraftstoff` Mitteilungen: Thema „Kraftstoff“ | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | ✓ | · |
 | `lesen.thema.ln` Mitteilungen: Thema „LN“ | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | ✓ | · |
 | `lesen.thema.lohn` Mitteilungen: Thema „Lohn“ | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
 | `lesen.thema.material` Mitteilungen: Thema „Material“ | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | ✓ | · |
-| `lesen.thema.problem` Mitteilungen: Thema „Problem“ | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | ✓ | · | · | ✓ | ✓ | · | · | ✓ | · |
+| `lesen.thema.problem` Mitteilungen: Thema „Problem“ | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | ✓ | · | · | ✓ | · |
 | `kraftstoff.daten_lesen` Kraftstoff-Anfragen aller lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `abschluss.summen_lesen` Monatssummen und Rentabilität lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `lohn.betraege_lesen` Lohnbeträge je Person (Server) | lesen | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
-| `lohn.saetze_lesen` Stundensätze und Lohnkonditionen lesen | lesen | ✓ | ✓ | · | ✓ | · | · | · | · | ✓ | · | · | · | · | · | ✓ | · |
+| `lohn.saetze_lesen` Stundensätze und Lohnkonditionen lesen | lesen | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
 | `personal.gesundheit_lesen` Gesundheitsunterlagen lesen | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | · | · |
 | `verwaltung.daten_lesen` Verwaltungs-Daten vollständig lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `lesen.bilanz.01` Wochenbilanz 01: Wochenübersicht | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
@@ -381,7 +381,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `notation.daten_lesen` Notation vollständig lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `verlauf.alle_lesen` Verlauf aller lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 
-Summe je Rolle: Admin 293 · GF 266 · TL 163 · EL 138 · UK 52 · FG 53 · Stat 72 · PM 50 · Lohn 86 · KS 67 · FP 68 · Verw 103 · Mat 52 · LN 70 · QM 145 · MA 0 (von 293).
+Summe je Rolle: Admin 293 · GF 266 · TL 163 · EL 137 · UK 52 · FG 53 · Stat 74 · PM 50 · Lohn 86 · KS 67 · FP 68 · Verw 103 · Mat 52 · LN 70 · QM 144 · MA 0 (von 293).
 <!-- <<< W4-ROLLEN-TABELLE -->
 
 ## 9. Smoke Staging 16 Rollen (27.10.2026): Menü sichtbar, Ansicht „Keine Berechtigung“
@@ -417,6 +417,10 @@ Der Hinweis „Keine Berechtigung: Rolle … darf im Bereich … nicht schreiben
 |---|---|---|---|---|
 | Administrator: nichts verweigert | alle Katalog-Rechte schon da (030200). Zwei RLS-Sperren, auch auf Staging: `profiles` nur „self read“; `interne_post` ↔ `interne_post_empfaenger` endlos rekursiv | `profiles`: Lesen mit `sonder.vollzugriff`; Rekursion über SECURITY-DEFINER-Funktionen aufgelöst (gleiche Regel); der Administrator liest alle interne Post | `20261028030400_w4_administrator_sieht_alles.sql` | alle-rollen ⑦ (jede Tabelle, jede Zeile), einheit ⑨ |
 | Verwaltung: anlegen + einladen | Rechte waren schon da: `mitarbeiter.write`, `schreiben.verwaltung` (öffnet `app:stammdaten`), `sonder.mitarbeiter_einladen` (Edge admin-accounts: EINLADE_ROLLEN + Recht). Der „Keine Berechtigung“ war die Präsenz | Präsenz still (siehe §9) | torwache/planung | alle-rollen ⑧, hintergrund ② |
-| QM: alle Menüs, nur lesend | 14 Menüs | jedes Menü (außer System-Health, im Code fest nur master) und jedes Leserecht. Ausgenommen: `lohn.betraege_lesen`, `personalkosten.select`, `personal.gesundheit_lesen`, `dokumente.medizinisch.select`, `lesen.thema.lohn` (Ansicht offen, Werte maskiert). **Kein** neues Schreibrecht | `20261028030300_w4_qm_alles_lesend.sql` | einheit ⑧ (nur Menü/Lesen), alle-rollen ⑨ |
+| QM: alle Menüs, nur lesend | 14 Menüs | jedes Menü, System-Health eingeschlossen (Koordination 27.10.: „auch System-Health/Diagnose lesend“; die Ansicht öffnet mit `nurLesen`, jede Geste ist gesperrt), und jedes Leserecht. Ausgenommen: `lohn.betraege_lesen`, `personalkosten.select`, `personal.gesundheit_lesen`, `dokumente.medizinisch.select`, `lesen.thema.lohn` (Ansicht offen, Werte maskiert). A5: `lohnsatz.select` und `lohn.saetze_lesen` werden QM entzogen, `lohn.saetze_lesen` dem Einsatzleiter (keine Sätze je Person). **Kein** neues Schreibrecht | `20261028030300_w4_qm_alles_lesend.sql` | einheit ⑧ (nur Menü/Lesen), alle-rollen ⑨ |
 
 Bestehende QM-Schreibrechte (unverändert, aus dem Code-Standard): Audit-Mappe, Nachfassen, Nichtkonformitäten (bewerten, Maßnahmen, melden), QM-Freigabe, LN anfordern, Berichte, Koordination, Dokumentation, Nachrichten, Meldungen, Lesequittung, Akte, Dokument senden. Ob „nur lesend“ auch diese eigenen QM-Werkzeuge schließen soll, ist ein Fachentscheid.
+
+Weitere Punkte der Rollen-Prüfung (Koordination 27.10.2026, „A5, A9, A10: JA, sofort“):
+* **A9:** `rolle_v2(text)` ist tot (von niemandem gerufen; kannte nur 11 Rollen). Sie leitet jetzt auf `rolle_aus_drole` weiter und ist für `authenticated` nicht mehr ausführbar. Migration `20261028030500_w4_rolle_v2_tot.sql`. `einsatzplaner` bleibt als Enum-Rest ohne Profil.
+* **A10:** `ROLLEN_DEF` enthält `qm`; der Statistiker bekommt die Themen `allgemein` und `problem` (Menü `msgs`, Sockel §14). `roles.js` bleibt zeilenneutral. Die Saat (`lesen.thema.*`) ist neu erzeugt.

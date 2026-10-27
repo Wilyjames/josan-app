@@ -1229,6 +1229,10 @@
       "policy:interne_post.interne_post_select",
       "policy:interne_post_empfaenger.interne_post_empfaenger_select",
       "policy:profiles.profiles_administrator_lesen"
+    ],
+    "20261028030500": [
+      "funktion:rolle_v2(p_v1 text)",
+      "koerper:rolle_v2(p_v1 text)"
     ]
   }
 }

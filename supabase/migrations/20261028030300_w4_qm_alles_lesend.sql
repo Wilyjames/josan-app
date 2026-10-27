@@ -6,15 +6,19 @@
 -- Gesundheitsdateien bleiben für qm nach den früheren Inhaber-Entscheiden
 -- maskiert (Ansicht offen, Werte maskiert). »
 --
---  ① chaque menu du catalogue (`ansicht.*`), sauf System-Health (`ansicht.diagnose`) :
---     l'écran ne s'ouvre qu'au master (fixé dans le code, Wortlaut n304) — le
---     donner rendrait le menu visible sur un refus ;
+--  ① chaque menu du catalogue (`ansicht.*`), System-Health compris (coordination
+--     27.10.2026 : « QM: auch System-Health/Diagnose lesend geben ») — la vue
+--     s'ouvre EN LECTURE (App.jsx, nurLesen : chaque geste grisé) ;
 --  ② chaque droit de LECTURE du catalogue (art 'lesen'), SAUF les montants par
 --     personne et la santé : lohn.betraege_lesen, personalkosten.select,
 --     personal.gesundheit_lesen, dokumente.medizinisch.select — la vue s'ouvre,
 --     les projections de RLS-Lesen masquent ces valeurs ; et lesen.thema.lohn
 --     (les Mitteilungen de paie se lisent en clair, aucune projection ne les
 --     masque) ;
+--  ②b les TAUX par personne non plus (Rollen-Prüfung A5, coordination
+--     27.10.2026 : « Einsatzleitung sieht keine €; QM nur lesend ohne € ») :
+--     lohnsatz.select et lohn.saetze_lesen sont RETIRÉS à qm, lohn.saetze_lesen
+--     à l'einsatzleiter. Le menu Stundenlöhne reste ouvert à qm, sans taux ;
 --  ③ AUCUN droit d'écriture nouveau (`schreiben.*`, `*.write`, `sonder.*`) : les
 --     écritures de fond d'un lecteur sont sautées sans trace (torwache.still),
 --     un geste de la main reçoit le refus nommé.
@@ -29,5 +33,10 @@ select 'qualitaetsmanagement', k.recht
  where k.art in ('ansicht', 'lesen')
    and k.recht not in ('lohn.betraege_lesen', 'personalkosten.select',
                        'personal.gesundheit_lesen', 'dokumente.medizinisch.select',
-                       'lesen.thema.lohn', 'ansicht.diagnose')
+                       'lesen.thema.lohn', 'lohnsatz.select', 'lohn.saetze_lesen')
 on conflict do nothing;
+
+-- ②b ---------------------------------------------------------------------------
+delete from public.role_permissions
+ where (rolle = 'qualitaetsmanagement' and permission in ('lohnsatz.select', 'lohn.saetze_lesen'))
+    or (rolle = 'einsatzleiter' and permission = 'lohn.saetze_lesen');

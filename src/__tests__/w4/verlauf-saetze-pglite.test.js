@@ -74,21 +74,24 @@ describe("W4 · Verlauf sans montants, taux nommés", () => {
   });
 
   it("② les taux : les lecteurs d'aujourd'hui lisent ; retirer lohn.saetze_lesen au qm les ferme", async () => {
-    for (const d of ["master", "chefin", "lohn", "qm"]) expect(await liest(DU[d], "state:lohnsaetze"), d).toBe(true);
-    for (const d of ["master", "chefin", "lohn", "qm", "einsatzleiter"]) expect(await liest(DU[d], "state:lohnkonditionen"), d).toBe(true);
-    for (const d of ["einsatzleiter", "teamleiter"]) expect(await liest(DU[d], "state:lohnsaetze"), d).toBe(false);
+    // 27.10.2026 · coordination (Rollen-Prüfung A5) : « Einsatzleitung sieht
+    // keine €; QM nur lesend ohne € » — W4 030300 retire les taux à qm et à l'EL.
+    for (const d of ["master", "chefin", "lohn"]) expect(await liest(DU[d], "state:lohnsaetze"), d).toBe(true);
+    for (const d of ["master", "chefin", "lohn"]) expect(await liest(DU[d], "state:lohnkonditionen"), d).toBe(true);
+    for (const d of ["einsatzleiter", "teamleiter", "qm"]) expect(await liest(DU[d], "state:lohnsaetze"), d).toBe(false);
+    for (const d of ["einsatzleiter", "qm"]) expect(await liest(DU[d], "state:lohnkonditionen"), d).toBe(false);
     expect(await liest(DU.teamleiter, "state:lohnkonditionen")).toBe(false);
     const pol = (await q("select qual from pg_policies where tablename = 'lohn_stundensaetze' and policyname = 'lohn_stundensaetze_select'"))[0].qual;
     expect(pol).toMatch(/lohnsatz\.select/);
     expect(pol).toMatch(/lohn\.saetze_lesen/);
-    await q("delete from public.role_permissions where rolle = 'qualitaetsmanagement' and permission = 'lohn.saetze_lesen'");
+    // 27.10.2026 (A5) : qm n'a plus le droit ; le rendre est UNE ligne, et la retirer referme.
+    await q("insert into public.role_permissions (rolle, permission) values ('qualitaetsmanagement', 'lohn.saetze_lesen')");
     try {
-      expect(await liest(DU.qm, "state:lohnsaetze")).toBe(false);
-      expect(await liest(DU.qm, "state:lohnkonditionen")).toBe(false);
-      expect(await liest(DU.lohn, "state:lohnsaetze")).toBe(true);
+      expect(await liest(DU.qm, "state:lohnkonditionen")).toBe(true);
     } finally {
-      await q("insert into public.role_permissions (rolle, permission) values ('qualitaetsmanagement', 'lohn.saetze_lesen')");
+      await q("delete from public.role_permissions where rolle = 'qualitaetsmanagement' and permission = 'lohn.saetze_lesen'");
     }
-    expect(await liest(DU.qm, "state:lohnsaetze")).toBe(true);
+    expect(await liest(DU.qm, "state:lohnkonditionen")).toBe(false);
+    expect(await liest(DU.lohn, "state:lohnsaetze")).toBe(true);
   });
 });

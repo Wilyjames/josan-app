@@ -185,20 +185,24 @@ describe("W4 — alle 16 Rollen vollständig eingerichtet", () => {
 
   // Inhaber 27.10.2026 : « QM: sieht ALLE Menüs, aber nur LESEND … Beträge € je
   // Person und Gesundheitsdateien bleiben für qm … maskiert ».
-  it("⑨ QM: jedes Menü (außer System-Health), jedes Leserecht außer Beträgen und Gesundheit", async () => {
+  it("⑨ QM: jedes Menü (System-Health lesend), jedes Leserecht außer Beträgen, Sätzen und Gesundheit", async () => {
     const rows = await zeilen();
     const qm = new Set(rows.filter((x) => x.rolle === "qualitaetsmanagement").map((x) => x.permission));
     const kat = await q("select recht, art from public.rechte_katalog");
+    // A5 (coordination 27.10.2026) : « QM nur lesend ohne € » — ni taux ni montants.
     const MASKE = ["lohn.betraege_lesen", "personalkosten.select", "personal.gesundheit_lesen",
-      "dokumente.medizinisch.select", "lesen.thema.lohn", "sonder.verdienst_je_person"];
-    expect(kat.filter((e) => e.art === "ansicht" && !qm.has(e.recht)).map((e) => e.recht)).toEqual(["ansicht.diagnose"]);
+      "dokumente.medizinisch.select", "lesen.thema.lohn", "sonder.verdienst_je_person",
+      "lohnsatz.select", "lohn.saetze_lesen"];
+    // « QM: auch System-Health/Diagnose lesend geben » — chaque menu, sans exception.
+    expect(kat.filter((e) => e.art === "ansicht" && !qm.has(e.recht)).map((e) => e.recht)).toEqual([]);
     expect(kat.filter((e) => e.art === "lesen" && !qm.has(e.recht)).map((e) => e.recht).sort())
       .toEqual(MASKE.filter((m) => m !== "sonder.verdienst_je_person").sort());
     expect(MASKE.filter((m) => qm.has(m))).toEqual([]);
     setRechteZeilen(rows);
     const alle = [...new Set(kat.filter((e) => e.art === "ansicht").map((e) => e.recht.slice(8)))];
-    expect(alle.filter((v) => v !== "diagnose" && !ansichtenVon("qm").includes(v))).toEqual([]);
+    expect(alle.filter((v) => !ansichtenVon("qm").includes(v))).toEqual([]);
     setRechteZeilen([]);
+    expect(rows.some((x) => x.rolle === "einsatzleiter" && x.permission === "lohn.saetze_lesen"), "A5 : EL sans taux").toBe(false);
   });
 
   // Smoke Staging 16 Rollen (Deploy-Agent, 106cb2bac) : « Menüpunkt sichtbar,
