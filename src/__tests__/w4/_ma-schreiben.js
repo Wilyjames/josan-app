@@ -11,6 +11,10 @@ import fs from "node:fs";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 
 export const MIGRATION = "20261027035900_w4_rls_schreiben_eigene_eintraege.sql";
+// R3.2 (28.10.2026) : les migrations de la projection par champ s'appuient
+// sur la phase 1 (app_state_ma_schalter, app_state_ma_sitzung) — un banc rouge
+// sans la phase 1 les retire avec elle.
+export const R32_MIGRATIONEN = migrationsListe().filter((f) => f.includes("_r32_feld"));
 export const U = {
   anna: "00000000-0000-4000-8000-0000000a4a01",
   bert: "00000000-0000-4000-8000-0000000a4a02",
