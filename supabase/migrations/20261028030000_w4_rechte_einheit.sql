@@ -180,7 +180,9 @@ create table if not exists public.ansicht_rechte (
   -- droits ni config (KOPPLUNG_NIE du code ; le menu s'ouvre sans ces données).
   constraint ansicht_rechte_kopplung_nie check (permission not in ('lohn.betraege_lesen',
     'sonder.verdienst_je_person', 'lohn.saetze_lesen', 'personal.gesundheit_lesen',
-    'rechte.write', 'config.write', 'lohn.select', 'lohnsatz.select'))
+    'rechte.write', 'config.write', 'lohn.select', 'lohnsatz.select',
+    -- 27.10.2026 : avance (040785, RLS-Lesen) — jamais par un menu
+    'antraege.vorschuss_entscheiden'))
 );
 comment on table public.ansicht_rechte is
   'W4 : vue de menu -> droits serveur qu''elle lit à l''ouverture. rechte_setzen couple : donner le menu donne ces droits, retirer un de ces droits retire le menu.';

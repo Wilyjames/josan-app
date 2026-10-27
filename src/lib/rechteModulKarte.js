@@ -22,10 +22,12 @@
 /** Koordination 27.10.2026 (Fachentscheid « GEBEN », exception fixe) : ni le
  *  couplage menu → droit, ni le mode « Lesen » ne donnent ces droits — paie,
  *  taux, santé, droits, config. Ils ont leur propre Haken dans ALLE RECHTE.
- *  lohn.select / lohnsatz.select : les mêmes montants et taux sous l'ancien nom. */
+ *  lohn.select / lohnsatz.select : les mêmes montants et taux sous l'ancien nom.
+ *  antraege.vorschuss_entscheiden (27.10.2026, Inhaber via RLS-Lesen, 040785) :
+ *  accorder/refuser une avance — jamais par un menu ni un module. */
 export const KOPPLUNG_NIE_LISTE = Object.freeze(["lohn.betraege_lesen", "sonder.verdienst_je_person",
   "lohn.saetze_lesen", "personal.gesundheit_lesen", "rechte.write", "config.write",
-  "lohn.select", "lohnsatz.select"]);
+  "lohn.select", "lohnsatz.select", "antraege.vorschuss_entscheiden"]);
 
 export const MODUL_KARTE = Object.freeze({
   // Planung
