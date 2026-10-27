@@ -172,6 +172,9 @@ describe("W4 · les gardes de la porte", () => {
   });
   it("dual : le KV fait foi ; une ligne de table faussée se note (spiegel), une fois par version", async () => {
     await setze("read_from", { ["kvs:" + dom]: "dual" });
+    // 27.10.2026 perf : écrite en mode kv, la clé n'a pas de forme — la bascule en dual la pose (lese-schalter)
+    expect((await lesenTabellen("verwaltung", key))[0]).toMatchObject({ quelle: "kv", abweichung: "form" });
+    await q("select public.kv_lese_paritaet($1, true)", [dom]);
     expect((await lesenTabellen("verwaltung", key))[0]).toMatchObject({ quelle: "kv", abweichung: "keine" });
     await q(`update public.ma_kv_qualis set daten = daten || '{"name": "faux"}' where quelle = $1 and eintrag_id = 'q1'`, [key]);
     for (let i = 0; i < 2; i++) {

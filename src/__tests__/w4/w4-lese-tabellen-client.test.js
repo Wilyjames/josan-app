@@ -36,7 +36,7 @@ describe("W4 · registre de lecture", () => {
     expect(leseDomaeneVon("plan:week:x")).toBe(null);
   });
   it("les domaines gelés ne s'ouvrent jamais, quel que soit le drapeau", () => {
-    for (const d of ["kaskaden", "sentinelle", "bestaetigungen", "stammdaten", "lohnsaetze", "verwaltung", "material",
+    for (const d of ["dokumente", "kaskaden", "sentinelle", "bestaetigungen", "stammdaten", "lohnsaetze", "verwaltung", "material",
       "fuelreq", "fuhrpark", "notation", "tankbelegzuordnung", "zeitbefunde", "lohnkonfig", "lohnabschluss", "lohnklaerung", "lohnkosten"]) {
       expect(leseOffen(d), d).toBe(false);
       expect(leseModusFuer(KV_LESE_QUELLEN[d].schluessel, () => "tables"), d).toBe("kv");

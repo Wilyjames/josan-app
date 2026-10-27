@@ -1212,6 +1212,10 @@
       "funktion:app_state_vorschuss_garde()",
       "koerper:app_state_vorschuss_garde()",
       "trigger:app_state.trg_17_app_state_vorschuss"
+    ],
+    "20261027110500": [
+      "funktion:kvl_max_bytes()",
+      "koerper:kvl_max_bytes()"
     ]
   }
 }
