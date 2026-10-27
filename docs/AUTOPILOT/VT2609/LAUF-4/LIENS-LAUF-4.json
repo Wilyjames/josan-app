@@ -1,5 +1,5 @@
 {
-  "erzeugtAm": "2026-10-27T06:42:24.551Z",
+  "erzeugtAm": "2026-10-27T06:48:48.014Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -366,6 +366,7 @@
       "akten",
       "app_config",
       "app_state",
+      "app_state_eigen_spec",
       "app_state_lesematrix",
       "ausgangsdokumente",
       "bareme",
@@ -37516,7 +37517,7 @@
     "orte": [
      {
       "datei": "src/data/kvTabellenLesen.js",
-      "zeile": 49,
+      "zeile": 50,
       "einheit": "ueberTabellenLesen"
      }
     ]
