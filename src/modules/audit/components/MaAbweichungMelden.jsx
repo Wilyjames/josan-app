@@ -130,7 +130,11 @@ export default function MaAbweichungMelden({
         return;
       }
       await qc.invalidateQueries({ queryKey: NK_QK });
-      if (toast) toast(tt("Abweichung gemeldet. Die Qualitätsstelle sieht sie."));
+      // R3.3 (Inhaber, Etappe 2 point 5) : le meme fait etait deja signale —
+      // la Meldung le complete, elle n est pas perdue.
+      if (toast) toast(r && r.art === "ergaenzt"
+        ? tt("Diese Abweichung war schon gemeldet. Deine Angaben wurden ergänzt.")
+        : tt("Abweichung gemeldet. Die Qualitätsstelle sieht sie."));
       schliessen();
     } catch (e) {
       // S093-3 (BUGS-947) : il y avait un `try/finally` SANS `catch`. Si

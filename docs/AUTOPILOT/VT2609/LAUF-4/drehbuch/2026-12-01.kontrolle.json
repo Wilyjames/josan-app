@@ -119,7 +119,7 @@
      "porte": "nachfassenRepository.nachfassen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/audit/nachfassenRepository.js:127",
+     "zeile": "src/modules/audit/nachfassenRepository.js:130",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -127,7 +127,7 @@
      "porte": "nachfassenRepository.nachfassen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/audit/nachfassenRepository.js:111",
+     "zeile": "src/modules/audit/nachfassenRepository.js:114",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -137,7 +137,7 @@
      "porte": "nachfassenRepository.nachfassen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/audit/nachfassenRepository.js:115",
+     "zeile": "src/modules/audit/nachfassenRepository.js:118",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la clé est déterministe (qm-nachfass:{art}:{refId}, src/modules/audit/nachfassen.js:70-74) : un même regard sur une même demande occupe TOUJOURS la même case. Un rejeu dans la même seconde rend la pièce déjà posée (wiederholung) ; un regard plus tard REMPLACE le ts, et c'est voulu, « le dernier regard » est un fait qui se met à jour, pas une liste qui s'empile.",
@@ -147,7 +147,7 @@
      "porte": "nachfassenRepository.nachfassen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/audit/nachfassenRepository.js:118",
+     "zeile": "src/modules/audit/nachfassenRepository.js:121",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "qm_nachgefasst",
@@ -202,7 +202,7 @@
      "filter": {
       "key": "eq.state:nachfassen"
      },
-     "quelle": "src/modules/audit/nachfassenRepository.js:116"
+     "quelle": "src/modules/audit/nachfassenRepository.js:119"
     }
    },
    "erwartet": {
@@ -226,7 +226,7 @@
      "porte": "nachfassenRepository.nachfassen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/audit/nachfassenRepository.js:127",
+     "zeile": "src/modules/audit/nachfassenRepository.js:130",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nachfassen (Erinnerung ohne Entscheidung)“ nicht schreiben",
@@ -288,7 +288,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:nachfassen",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/audit/nachfassenRepository.js:116"
+      "clefQuelle": "src/modules/audit/nachfassenRepository.js:119"
      },
      {
       "was": "état final"
@@ -317,14 +317,14 @@
      "porte": "nachfassenRepository.nachfassen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/audit/nachfassenRepository.js:116",
+     "zeile": "src/modules/audit/nachfassenRepository.js:119",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:nachfassen",
-      "clefQuelle": "src/modules/audit/nachfassenRepository.js:116"
+      "clefQuelle": "src/modules/audit/nachfassenRepository.js:119"
      }
     }
    ],
@@ -1925,7 +1925,7 @@
      "filter": {
       "key": "eq.state:nachfassen"
      },
-     "quelle": "src/modules/audit/nachfassenRepository.js:116"
+     "quelle": "src/modules/audit/nachfassenRepository.js:119"
     }
    },
    "erwartet": {
@@ -1949,7 +1949,7 @@
      "porte": "nachfassenRepository.nachfassen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/audit/nachfassenRepository.js:127",
+     "zeile": "src/modules/audit/nachfassenRepository.js:130",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nachfassen (Erinnerung ohne Entscheidung)“ nicht schreiben",

@@ -412,7 +412,10 @@ export function nkSichtbarFuer(alle, { drole = "", person = null, schreibRechte 
   //  le même, au lieu de comparer une forme à une autre.
   const wer = akteurPerson(person);
   if (!wer) return [];
-  return liste0.filter((n) => n && txt(n.erfasstVon) === wer);
+  // R3.3 (Inhaber, Etappe 2 point 5) : celui qui a COMPLETE un dossier par
+  //  sa propre Meldung le voit aussi.
+  return liste0.filter((n) => n && (txt(n.erfasstVon) === wer
+    || liste(n.ergaenzungen).some((e) => e && txt(e.von) === wer)));
 }
 
 export function nkFuerProbe(alle, { ziel = null, zeitraum = null } = {}) {
@@ -539,6 +542,33 @@ const _nkRoh = {
     const zwilling = alt.find((x) => x && !x.abschluss && txt(x.titel) === txt(titel)
       && x.herkunft && x.herkunft.art === h && txt(x.herkunft.ref) === txt(herkunftRef)
       && x.ziel && x.ziel.art === zArt && x.ziel.id === zId);
+    // 27.10.2026 R3.3 — INHABER-ENTSCHEID (Etappe 2, point 5) : LA SECONDE
+    //  MELDUNG D UN MEME FAIT COMPLETE LE DOSSIER OUVERT. Le refus jetait la
+    //  description, la date et le nom du second Mitarbeiter, qui ne voyait pas
+    //  non plus le cas. Un seul dossier (le compte que la DB lira ne double
+    //  pas) ; le second temoignage s y range comme ERGAENZUNG. Le double clic
+    //  de la meme personne avec le meme texte ne range rien deux fois. Les
+    //  autres origines (Kontrolle, Ereignis …) gardent le refus.
+    if (zwilling && h === "meldung") {
+      const text = txt(beschreibung) || null;
+      const ergaenzungen = liste(zwilling.ergaenzungen);
+      const schon = (txt(zwilling.erfasstVon) === txt(person) && (txt(zwilling.beschreibung) || null) === text)
+        || ergaenzungen.some((e) => e && txt(e.von) === txt(person) && (txt(e.beschreibung) || null) === text);
+      if (schon) return { art: "ergaenzt", unveraendert: true, nichtkonformitaet: { ...zwilling, status: nkStatus(zwilling) } };
+      const e = { von: person, rolle, am, beschreibung: text, ref: txt(herkunftRef) || null };
+      const neu = { ...zwilling, ergaenzungen: [...ergaenzungen, e] };
+      await sSet(NK_KEY, alt.map((x) => (x.id === zwilling.id ? neu : x)));
+      await spure({
+        aktion: "nichtkonformitaet_ergaenzt", akteur: person, rolle: DROLE_LABEL[rolle] || rolle,
+        ref: zwilling.id, vorher: null, nachher: text, details: { herkunft: h },
+      });
+      await melde({
+        id: `nk-ergaenzt:${zwilling.id}:${ergaenzungen.length + 1}`, typ: "nichtkonformitaet", prioritaet: "normal",
+        titel: "Meldung ergänzt", text: `${zwilling.titel}${text ? " · " + text : ""}`,
+        ziel: { view: NK_ZIEL_VIEW, anker: "nk.dossier", nk: zwilling.id },
+      }, rolle);
+      return { art: "ergaenzt", nichtkonformitaet: { ...neu, status: nkStatus(neu) } };
+    }
     if (zwilling) return nkRefus("schon_erfasst", { id: zwilling.id });
     // L'identifiant ne vient PAS de l'horloge seule : deux saisies dans la
     // même milliseconde se confondraient (défaut mesuré par L3 le 01.10 sur
@@ -1105,3 +1135,30 @@ export const nichtkonformitaetenRepository = seriellesRepository(NK_KEY, _nkRoh,
     //  portes. C'est l'idiome de `lib/dokument/ablage.js`.
     verweigert: (grund) => nkRefus("keine_berechtigung", { grund }),
   });
+
+// ------------------------------------------------------------
+//  27.10.2026 R3.3 — INHABER-ENTSCHEID (Etappe 2, point 7) : L AUDIT-PROBE DE
+//  L AKTE LIT LES ECARTS DE SON CHANTIER.
+//
+//  Le registre, la Meldung du Mitarbeiter et la Demo-Welt rangent un ecart
+//  sous `{ art: "baustelle", id: <titre du Kasten> }`. AkteAnsicht demandait
+//  `{ art: "akte", id: <numero> }` : la ligne de la probe restait vide. Ici
+//  la question porte sur TOUS les noms de la grappe (et, en plus, sur le
+//  numero d Akte quand un dossier le porte), sans doublon. Sans nom ni
+//  numero : rien — jamais le registre entier.
+//  Pose en FIN de fichier : les lignes des portes au-dessus ne bougent pas.
+// ------------------------------------------------------------
+export function nkFuerBaustellen(alle, { namen = [], akte = null, zeitraum = null } = {}) {
+  const ziele = [...new Set(liste(namen).map(txt).filter(Boolean))].map((id) => ({ art: "baustelle", id }));
+  if (txt(akte)) ziele.push({ art: "akte", id: txt(akte) });
+  const gesehen = new Set();
+  const aus = [];
+  for (const ziel of ziele) {
+    for (const x of nkFuerProbe(alle, { ziel, zeitraum })) {
+      if (gesehen.has(x.id)) continue;
+      gesehen.add(x.id);
+      aus.push(x);
+    }
+  }
+  return aus;
+}
