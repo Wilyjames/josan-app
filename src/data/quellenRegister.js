@@ -362,6 +362,14 @@ export const KV_SPIEGEL = Object.freeze({
     migration: "20261026231200_kvs_lohnsaetze.sql", readFrom: "lohn" },
   verwaltung: { quelle: "kv:state:verwaltung (urlaubKonto)", tabelle: "urlaub_konto",
     migration: "20261026231400_kvs_verwaltung_urlaubkonto.sql" },
+  // Stufe C (27.10) : copies sans lecteur — la clé reste la source, la table suit.
+  unterkunft_entscheidungen: { quelle: "kv:state:unterkunft_entscheidungen", tabelle: "unterkunft_entscheidungen + unterkunft_kandidaten",
+    migration: "20261027000200_kvs_unterkunft_entscheidungen.sql" },
+  material: { quelle: "kv:state:material (inventar)", tabelle: "material_inventar",
+    migration: "20261027000300_kvs_material_inventar.sql" },
+  ist: { quelle: "kv:state:ist", tabelle: "ist_zeiten", migration: "20261027000400_kvs_ist.sql" },
+  verf: { quelle: "kv:state:verf", tabelle: "ma_verfuegbarkeit", migration: "20261027000500_kvs_verf.sql" },
+  antraege: { quelle: "kv:state:antraege", tabelle: "abwesenheit_antraege", migration: "20261027000600_kvs_antraege.sql" },
 });
 
 // Interrupteur de banc : il ne se pose QUE dans un test (jamais persisté,

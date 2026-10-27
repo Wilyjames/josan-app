@@ -196,6 +196,46 @@ Proposition d'ordre (rien n'est construit sans accord) :
 3. `fuhrpark`, après avoir choisi l'écrivain unique de `fahrzeuge`.
 4. `personalakte`, après la décision sur les pièces et `trg_60_planbar`.
 
+## Stufe C — hébergement, matériel, heures réelles, disponibilités, demandes d'absence (branche `fix/w2-kv3`, livré le 27.10)
+
+Cinq miroirs, interrupteur **AUS**, aucune donnée changée, aucune lecture déplacée :
+
+| Migration | Clé → table(s) | Ce qui est copié |
+|---|---|---|
+| `20261027000200_kvs_unterkunft_entscheidungen` | `state:unterkunft_entscheidungen` → `unterkunft_entscheidungen` + `unterkunft_kandidaten` | une ligne par entrée (`id` du KV) ; homme : référence KV + uuid de la fiche si elle se résout ; Baustelle, von/bis (texte), `wahl`, `zurueckgenommen` / `entfernt` en colonnes ; `daten` = l'entrée |
+| `20261027000300_kvs_material_inventar` | `state:material.inventar` → `material_inventar` | une ligne par article, nombres typés seulement s'ils sont des nombres ; les autres listes (vides) comptées dans `nicht_gespiegelt` |
+| `20261027000400_kvs_ist` | `state:ist` → `ist_zeiten` (existante, 0 ligne, `betrieb` comme la clé) | la correspondance de la reprise `reprise_durchfuehrung_aus_kv` ; clé `<semaine>_<bloc>_<jour>_<poste>` → l'unique de la table ; une heure hors HH:MM ou un refus sans motif reste au KV et va au journal (mesuré : 0) |
+| `20261027000500_kvs_verf` | `state:verf` → `ma_verfuegbarkeit` (existante, 0 ligne, `betrieb`) | homme × jour ; « plus » → `ja` (seule valeur positive écrite), « nein » → `nein`, case vide sans ligne ; un homme changé est réécrit en entier ; sans fiche → compté, jamais inventé |
+| `20261027000600_kvs_antraege` | `state:antraege` → `abwesenheit_antraege` (neuve, `betrieb` comme la clé) | une ligne par demande ; typ/art/status/von/bis en colonnes ; l'homme n'est nommé que par son nom → NON résolu (le nom n'est pas une clé), reste dans `daten` |
+
+Écarts au concept ci-dessus, et pourquoi :
+- **classe `referenz`, pas `betrieb`** : la sortie d'usine ne vide pas ces clés
+  (`state:unterkunft_entscheidungen` n'est pas dans `KOMPLETT_LEEREN` ; l'inventaire
+  matériel reste, garde wache2). Une table `betrieb` serait vidée quand sa clé reste :
+  le Werksreset créerait l'écart au lieu de le suivre.
+- **matériel : sa propre table, pas `material_katalog`** : le catalogue a déjà un
+  écrivain (la reprise du plan, `on conflict (name)`) ; fondre deux sources par le nom
+  est une décision, pas un miroir. La table est liée par l'id du KV ; le rapprochement
+  `material_inventar` ↔ `material_katalog` reste à trancher.
+- **le retrait d'une entrée est miroité** (comme les dossiers) : l'écran marque
+  (`zurueckgenommen`, `entfernt`) au lieu d'effacer ; la règle « une décision ne
+  s'efface jamais » reste celle du code client, la table la suit.
+- erreurs de l'hébergement : empreinte + message fixe (l'entrée porte un nom).
+
+**CONSTAT à trancher (produit)** : les décisions et candidats d'hébergement
+**survivent au Werksreset** (la clé n'est pas dans `KOMPLETT_LEEREN`). Les tables
+suivent la clé ; si la sortie d'usine doit les vider, c'est la clé qu'il faut ajouter
+à `KOMPLETT_LEEREN` — et passer les deux tables en `betrieb` dans la même livraison.
+
+## Proposition (non construite) — une cloche `ma:<ref>` sans compte
+
+`glocke_empfaenger('ma:<ref>')` ne rend personne quand l'homme n'a pas de compte
+(Staging : 51 cloches du KV sans destinataire). Proposition : à l'émission, une
+cloche `ma:<ref>` dont l'homme n'a aucun profil **est redirigée vers la Disposition**
+(`dispo:verwaltung`), avec le nom de l'homme dans le texte et un `ziel` vers sa
+Personalakte — au lieu d'une ligne que personne ne lit. Décision du coordinateur :
+documenter seulement (kvAus reste AUS).
+
 ## Rollback
 
 En tête de chaque migration. Couper un miroir :
