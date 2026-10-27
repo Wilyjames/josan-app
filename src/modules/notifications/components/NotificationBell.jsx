@@ -284,7 +284,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
               onAlleGelesen={quittiert ? markAlleGelesen : null}
               onKorrigieren={korrigieren}
               onLesemarkierungZurueck={lesemarkierungZurueck}
-              onAufgeraeumt={pf.fremd ? null : refresh} toast={toast}
+              onAufgeraeumt={quittiert ? refresh : null} toast={toast}
               onClose={() => setOpen(false)} />
           </div>
         </>
