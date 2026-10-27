@@ -1069,7 +1069,9 @@
       "policy:zeitbefunde.zeitbefunde_select"
     ],
     "20261027040600": [
+      "funktion:app_state_lohn_enger(p_key text)",
       "koerper:app_state_lesbar(p_key text)",
+      "koerper:app_state_lohn_enger(p_key text)",
       "policy:lohn_stundensaetze.lohn_stundensaetze_select"
     ],
     "20261027040700": [

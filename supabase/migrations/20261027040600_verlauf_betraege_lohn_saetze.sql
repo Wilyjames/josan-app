@@ -78,6 +78,21 @@ begin
 end;
 $function$;
 
+-- La matrice RESSERRE une clé de paie : une ligne armée qui dit non l'emporte,
+-- sans ligne la branche nommée juge seule (le CASE de app_state_lesbar garde
+-- ses branches nommées en tête, banc T2 ③).
+create or replace function public.app_state_lohn_enger(p_key text)
+returns boolean
+language sql
+stable
+security definer
+set search_path to 'public', 'pg_temp'
+as $$
+  select coalesce(public.app_state_lese_urteil(p_key), true);
+$$;
+revoke all on function public.app_state_lohn_enger(text) from public, anon;
+grant execute on function public.app_state_lohn_enger(text) to authenticated, service_role;
+
 create or replace function public.app_state_lesbar(p_key text)
 returns boolean
 language sql
@@ -86,11 +101,11 @@ security definer
 set search_path to 'public', 'pg_temp'
 as $$
   select case when public.app_state_grundschluessel(p_key) = 'state:lohnsaetze'
-                   then public.authorize('lohnsatz.select') and coalesce(public.app_state_lese_urteil(p_key), true)
+                   then public.authorize('lohnsatz.select') and public.app_state_lohn_enger(p_key)
               when public.app_state_grundschluessel(p_key) = 'state:lohnkosten'
                    then public.authorize('lohn.select') or public.authorize('personalkosten.select')
               when public.app_state_ist_lohn(p_key)
-                   then public.authorize('lohn.select') and coalesce(public.app_state_lese_urteil(p_key), true)
+                   then public.authorize('lohn.select') and public.app_state_lohn_enger(p_key)
               when public.app_state_ist_personal(p_key) then public.authorize('personal.select')
               when public.app_state_lese_urteil(p_key) is not null
                    then public.app_state_lese_urteil(p_key)
