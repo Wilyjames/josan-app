@@ -21,6 +21,7 @@
 // ============================================================
 import { sGet, sSet } from "./storage.js";
 import { isoDay, dayDate } from "./dates.js";
+import { alsSaatSitzung } from "./demo/saatSitzung.js";
 
 const AKTEUR = "Demo";
 const monatVon = (iso) => String(iso || "").slice(0, 7);
@@ -298,6 +299,9 @@ async function rechnungZuordnung(l) {
 
 /** Le semis du reste : joué après les vingt semis de la démo, jamais avant (il lit ce qu'ils ont posé). */
 export async function seedeDemoRest(d) {
+  return alsSaatSitzung(() => seedeDemoRestOhneSitzung(d));   // R33 : die Saat ist keine Sitzung (demo/saatSitzung.js)
+}
+async function seedeDemoRestOhneSitzung(d) {
   const l = lage(d);
   if (!l.ma.length || !l.w1) return { fehler: ["demoData sans Mitarbeiter ou sans semaine"], stand: {} };
   const schritte = { lohnsaetze, fahrgemeinschaften, unterkunft, durchfuehrung, personalakte, projekte, lohn, statistik, rechnungZuordnung };
