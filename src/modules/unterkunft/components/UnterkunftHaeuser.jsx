@@ -304,6 +304,13 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
       else toast && toast(tt("Belegt ✓") + (k ? " · " + tt(k.text) : ""));
     } catch (e) { toast && toast(e.message, "err"); }
   };
+  // R33 — LES CELLULES DE DATE SUIVENT LA DONNÉE. `DatumFeld` non contrôlé
+  // ne lit `defaultValue` qu'au montage : après « ↩ auszieht heute » ou
+  // « ↺ Auszug zurücknehmen » le calque disait encore l'ancienne date (et un
+  // champ déjà touché pouvait la réécrire au blur suivant). La clef porte la
+  // date — elle remonte au changement ; un refus remonte aussi la cellule
+  // pour qu'elle reprenne la valeur gardée.
+  const [neuZeichnen, setNeuZeichnen] = useState(0);
   const periodeSetzen = async (u, b, feld, wert) => {
     try {
       // S98 : déplacer les dates peut créer le même chevauchement que la
@@ -316,7 +323,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
       if (nb && nb.hausWarnung) toast && toast(hausKonfliktSatz(nb.hausKonflikte), "warn");
       else if (nb && nb.bettWarnung) toast && toast(bettKonfliktSatz(nb.bett, nb.bettKonflikte), "warn");
       else toast && toast(tt("Periode angepasst ✓"));
-    } catch (e) { toast && toast(e.message, "err"); }
+    } catch (e) { toast && toast(e.message, "err"); setNeuZeichnen((n) => n + 1); }
   };
   // n°176 — la correction. `aendern` valide, préserve occupations et
   // paiements, et journalise les champs touchés : on n'envoie que ce qui a
@@ -538,11 +545,11 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                         })()
                         : <span className="dim">—</span>}</td>
                       <td data-label={tt("von")}>{darfIchSchreiben
-                        ? <DatumFeld className="inp cell" defaultValue={b.von}
+                        ? <DatumFeld key={`${b.id}:von:${b.von}:${neuZeichnen}`} className="inp cell" defaultValue={b.von}
                           onBlur={(e) => e.target.value !== b.von && periodeSetzen(u, b, "von", e.target.value)} />
                         : <span className="tnum">{b.von || "—"}</span>}</td>
                       <td data-label={tt("bis")}>{darfIchSchreiben
-                        ? <DatumFeld className="inp cell" defaultValue={b.bis || ""}
+                        ? <DatumFeld key={`${b.id}:bis:${b.bis || ""}:${neuZeichnen}`} className="inp cell" defaultValue={b.bis || ""}
                           title={b.bis ? "" : tt("offen — Ende setzen = Auszug")}
                           onBlur={(e) => (e.target.value || "") !== (b.bis || "") && periodeSetzen(u, b, "bis", e.target.value)} />
                         : <span className="tnum">{b.bis || tt("offen")}</span>}</td>

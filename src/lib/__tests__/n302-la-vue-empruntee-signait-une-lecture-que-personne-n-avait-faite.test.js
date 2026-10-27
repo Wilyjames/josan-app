@@ -161,7 +161,11 @@ describe("n302 SOURCE — les trois écritures de lecture lisent enfin le drapea
   it("⑧ ③ le Schwarzes Brett ne fait plus signer « gelesen & verstanden » par un tiers", () => {
     expect(APP).toMatch(/<MaAnschlaege [^/]*quittiert=\{quittiert\}\/>/);
     expect(BRETT).toMatch(/quittiert = true/);
-    expect(BRETT).toMatch(/: quittiert\s*\n?\s*\? <button className="linkbtn" onClick=\{\(\) => an\.alsGelesen\(a\.id\)\}/);
+    // R3.3 : le clic passe par `lesen(a)`, qui dit le refus de la porte —
+    // toujours SEULEMENT dans la branche `quittiert`, et toujours la même porte.
+    expect(BRETT).toMatch(/: quittiert\s*\n?\s*\? <button className="linkbtn" onClick=\{\(\) => lesen\(a\)\}/);
+    expect(BRETT).toMatch(/const lesen = async \(a\) => \{\s*try \{ await an\.alsGelesen\(a\.id\); \}/);
+    expect(BRETT.match(/lesen\(a\)\}/g) || []).toHaveLength(1);
     // l'ÉTAT affiché, lui, ne bouge pas : ce qui est lu reste lu.
     expect(BRETT).toMatch(/\{tt\("gelesen ✓"\)\}/);
   });

@@ -340,7 +340,10 @@ export function wasFehlt(zb) {
   if (zb.praesenz && zb.praesenz.status === "offen") out.push("praesenz");
   if (zb.praesenz && zb.praesenz.status === "abwesend" && !clean(zb.praesenz.grund))
     out.push("abwesenheitsgrund");
-  if (zb.durchfuehrung && zb.durchfuehrung.status === "offen") out.push("durchfuehrung");
+  // 27.10.2026 (R3.3) : le constat n'existe QUE sur une Schicht — la porte le
+  // refuse sans `ort` (DURCHFUEHRUNG_OHNE_SCHICHT). Le réclamer d'une journée
+  // d'absence sans Schicht bloquait la clôture du mois sans aucun geste possible.
+  if (zb.ort && zb.durchfuehrung && zb.durchfuehrung.status === "offen") out.push("durchfuehrung");
   // L'Ist ne se réclame que d'une personne qu'on dit PRÉSENTE : réclamer les
   // heures d'un absent, c'est réclamer des heures qui n'existent pas.
   if (zb.praesenz && zb.praesenz.status === "anwesend"

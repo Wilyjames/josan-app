@@ -83,7 +83,7 @@ export function abwesenheitsListe({ antraege = [], verf = {}, mitarbeiter = [], 
   const mach = (a, art) => ({
     name: a.name, art, von: tag(a.von), bis: tag(a.bis || a.von),
     status: periodenStatus(a.von, a.bis, heuteIso),
-    quelle: a.quelle === "buero" ? "telefonisch erfasst" : "vom Mitarbeiter beantragt",
+    quelle: a.quelle === "buero" ? "telefonisch erfasst" : a.quelle === "durchfuehrung" ? "aus der Durchführung gemeldet" : "vom Mitarbeiter beantragt",   // R3.3 : la Krankmeldung de la Durchführung (F9) n'est pas une demande du Mitarbeiter
     fileId: a.fileId || null, antragId: a.id,
   });
   // Z3 : `antragInKraft` est le SEUL mot qui met un Antrag en vigueur, et

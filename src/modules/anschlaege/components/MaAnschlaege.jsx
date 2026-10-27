@@ -36,6 +36,13 @@ export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = 
   // pas de phrase ; efface une signature déjà posée »). Le titre n'était même
   // pas une QUESTION, et rien ne disait ce qu'on retire : « gelesen &
   // verstanden ✓ » est une signature (n°302), pas une case à cocher.
+  // R3.3 — die Bestätigung, die die Porte ablehnt (Recht aus der Matrix
+  // genommen, Kollision erschöpft), sagt es : vorher lief der Fehler
+  // ungefangen ins Leere und der Knopf tat schlicht nichts.
+  const lesen = async (a) => {
+    try { await an.alsGelesen(a.id); }
+    catch (e) { toast && toast(tt((e && e.message) || "Speichern fehlgeschlagen"), "err"); }
+  };
   const zurueckziehen = async (a) => {
     const r = await frage({ titel: tt("Lesebestätigung zurücknehmen?"), text: a && a.titel,
       details: tt("Die bereits gegebene Unterschrift „gelesen & verstanden“ wird endgültig entfernt. Sie kann nur durch ein erneutes Bestätigen wieder entstehen — mit dem heutigen Datum, nicht mit dem alten."),
@@ -137,7 +144,7 @@ export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = 
                     )}
                   </>
                 : quittiert
-                  ? <button className="linkbtn" onClick={() => an.alsGelesen(a.id)}>{tt("gelesen & verstanden ✓")}</button>
+                  ? <button className="linkbtn" onClick={() => lesen(a)}>{tt("gelesen & verstanden ✓")}</button>
                   : null}
             </div>
           </div>

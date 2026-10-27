@@ -49,7 +49,7 @@ import {
   wirkungFuer, wirkungMeta, kostenmodell,
   // n°88 : le CSV se fabrique dans le moteur, testable, et se télécharge par
   // le même chemin que le DATEV (BOM UTF-8).
-  rentabilitaetCsv,
+  rentabilitaetCsv, seauExportZeilen,
   kostenQuelleLabel,
   // 03.09.2026 · K-1677 (vague de rejeu) — le mot du régime a UN domicile :
   // le moteur. Cet écran ne le recopie plus, il le lit (et le re-exporte
@@ -987,6 +987,10 @@ export function RentabilitaetTab({ ctx, goto }) {
   const kopf = [tt("Baustelle"), tt("Kunde"), tt("Erlös"), tt("Lohn"), tt("Kraftstoff"),
     tt("Material"), tt("Sonstige"), tt("Pauschal-Umlage"), tt("Kosten"), tt("Gewinn"), tt("Marge %")];
   const summeRow = res.summe;
+  // R3.3 : les seaux « ohne Baustelle » sont dans la Summe — PDF et Excel les portent en lignes, comme le CSV.
+  const exportZeilen = [...res.zeilen, ...seauExportZeilen(res)];
+  const resExport = { ...res, zeilen: exportZeilen };
+  const anzahlBaustellen = res.zeilen.length;
   const kpis = () => [
     { label: tt("Erlös"), wert: exEuro(summeRow.erloes) },
     { label: tt("Kosten"), wert: exEuro(summeRow.kosten) },
@@ -1079,10 +1083,11 @@ export function RentabilitaetTab({ ctx, goto }) {
   //  temoin se recadre sur la propriete, et ce recadrage n'est pas a L13.
   // ============================================================
   const pdf = async () => {
+    const res = resExport;   // R3.3 : lignes = chantiers + seaux
     try {
       const dok = neuesDokument({
         titel: tt("Rentabilität je Baustelle"), untertitel,
-        meta: [[tt("Zeitraum"), res.ankerKey], [tt("Baustellen"), String(res.zeilen.length)], erstelltVonZeile(ctx.drole)],
+        meta: [[tt("Zeitraum"), res.ankerKey], [tt("Baustellen"), String(anzahlBaustellen)], erstelltVonZeile(ctx.drole)],
         querformat: true,
         dateiname: dateiName("Rentabilitaet", "pdf", res.ankerKey),
         bloecke: [
@@ -1115,6 +1120,7 @@ export function RentabilitaetTab({ ctx, goto }) {
   };
 
   const excel = async () => {
+    const res = resExport;   // R3.3 : lignes = chantiers + seaux
     try {
       const untertitelEx = untertitel + " · " + erstelltVonZeile(ctx.drole).join(": ");
       await erzeugePremiumExcel({

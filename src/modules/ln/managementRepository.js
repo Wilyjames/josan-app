@@ -227,7 +227,8 @@ const lnMonatVerriegelt = async (monat) => {
 //  LE DOUTE NE REFUSE JAMAIS : une clé illisible et un mois absent rendent
 //  `null`, exactement comme `lnMonatVerriegelt` le fait déjà.
 // ------------------------------------------------------------
-const lnMonatVerriegeltFuer = async (monat, key) => {
+// R3.3 — exportiert : « RE setzen ✓ » (hooks.js `reSetzen`) fragt dieselbe Sperre.
+export const lnMonatVerriegeltFuer = async (monat, key) => {
   const m = String(monat || "").trim() || lnMonatAusKey(key);
   return lnMonatVerriegelt(m);
 };

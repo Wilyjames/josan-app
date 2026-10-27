@@ -57,7 +57,7 @@ import { frage } from "../../../lib/frage.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { useKoordination } from "../hooks.js";
 import {
-  zieleDerPeriode, zielFortschritt, zielStatusInfo, klickbar,
+  zieleDerPeriode, zielFortschritt, zielStatusInfo, klickbar, zieleAusserhalbDerPeriode,
   // 04.09.2026 (19 h 55) — la règle PURE du droit de melden : l'écran refuse
   // ce que la porte refuse, et il ne le réécrit pas à sa façon (A1).
   darfZielMelden, ZIEL_MELDBAR,
@@ -215,6 +215,10 @@ export function MeineZieleTafel({ drole, ziele, anker = null, melden = null }) {
   const heute = anker || new Date().toISOString();
   const tagZiele = zieleMeinerAbteilung(ziele, "tag", drole, heute);
   const wochenZiele = zieleMeinerAbteilung(ziele, "woche", drole, heute);
+  // R3.3 — un objectif rendu `unzureichend` hier, ou posé pour demain, reste
+  // lisible (et remeldable) au lieu de disparaître : voir logic.js.
+  const weitereZiele = drole
+    ? zieleAusserhalbDerPeriode(ziele, heute).filter((z) => z.rolle === drole) : [];
   const nichts = () => {};
   return (
     <>
@@ -230,6 +234,8 @@ export function MeineZieleTafel({ drole, ziele, anker = null, melden = null }) {
       </section>
       <ZielBlock titel="TAGESZIELE HEUTE" ziele={tagZiele} drole={drole} melden={melden || nichts} />
       <ZielBlock titel="WOCHENZIELE" ziele={wochenZiele} drole={drole} melden={melden || nichts} />
+      {weitereZiele.length > 0 &&
+        <ZielBlock titel="WEITERE OFFENE ZIELE (ANDERER ZEITRAUM)" ziele={weitereZiele} drole={drole} melden={melden || nichts} />}
     </>
   );
 }

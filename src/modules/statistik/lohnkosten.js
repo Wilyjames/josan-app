@@ -62,6 +62,7 @@
 import { sGet, sSet } from "../../lib/storage.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
 import { logEreignis } from "../../lib/verlauf.js";
+import { sortiereRentabilitaet } from "./logic.js";
 
 export const LOHNKOSTEN_KEY = "state:lohnkosten";
 export const LOHNKOSTEN_QK = ["lohnkosten"];
@@ -215,7 +216,7 @@ export const lohnkostenRepository = mitWache(_lohnkostenRepositoryRoh, torWache(
 export function mitLohnkosten(res, agregat) {
   if (!res || !agregat) return { res, ergaenzt: 0, fehlend: 0 };
   let ergaenzt = 0, fehlend = 0;
-  const zeilen = (res.zeilen || []).map((z) => {
+  const neu = (res.zeilen || []).map((z) => {
     const lohnCt = agregat[clean(z.baustelle)];
     if (!Number.isFinite(lohnCt)) { fehlend++; return z; }
     ergaenzt++;
@@ -247,6 +248,9 @@ export function mitLohnkosten(res, agregat) {
       erloesFehlt: (c.erloes || 0) === 0 && kostenCt > 0,
       _ct: { ...c, lohn: lohnCt, kosten: kostenCt, gewinn: gewinnCt } };
   });
+  // R3.3 : les Gewinne viennent de changer — le tri choisi se refait sur eux
+  // (sinon « Defizit zuerst » montrait l'ordre calculé avec un Lohn à zéro).
+  const zeilen = res.sortBy ? sortiereRentabilitaet(neu, res.sortBy) : neu;
   const s = zeilen.reduce((a, z) => {
     const c = z._ct || {};
     return { lohn: a.lohn + (c.lohn || 0), kosten: a.kosten + (c.kosten || 0),

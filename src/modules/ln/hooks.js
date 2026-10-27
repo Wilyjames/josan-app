@@ -21,16 +21,17 @@ import { tt, ttFor } from "../../i18n.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { FUELREQ_KEY } from "../kraftstoff/repository.js";
 import { lnRepository } from "./repository.js";
-import { lnEintraege, lnBilanz, istLnPflichtig, lnKey } from "./logic.js";
+import { lnEintraege, lnBilanz, istLnPflichtig, lnKey, sakraZielKey } from "./logic.js";
 import {
   lnManagementListe, arbeitsliste, pruefliste, mgmtBilanz, sakraQualitaet,
   tankbelegDateien, sakraZiele,
   lnBaustellenboxen, boxenArbeitsliste, boxenBilanz, boxenImZeitraum, boxenNachAnr,
   boxenGleicherBaustelle, boxenNachWoche, verantwortlicheDerBox,
   kaestenImZeitraum, kaestenNachAnr,
-  tageImZeitraum,
+  tageImZeitraum, hakenTageZurueck,
 } from "./management.js";
 import { lnManagementRepository, logEreignis, TANKBELEG_ZUORDNUNG_QK } from "./managementRepository.js";
+import { lnMonatVerriegeltFuer } from "./managementRepository.js"; // R3.3 (c) : die Monatssperre von « RE setzen ✓ »
 import { lnAnfrageRepository, LNANFRAGE_QK } from "./anfrageRepository.js";
 import { rechnungAbgleich, vorschlaegeAndereWochen, baustellenImZeitraum, baustellenNachAnr } from "./rechnung.js";
 import { rechnungRepository, RECHNUNG_QK } from "./rechnungRepository.js";
@@ -73,7 +74,7 @@ export function useSakraLn(data, name, { onSync } = {}) {
         dateien.push({ fileId, fname: pf.name });
       }
       await lnRepository.einreichen({
-        key: eintrag.key, fileId: dateien[0] && dateien[0].fileId,
+        key: sakraZielKey(eintrag), fileId: dateien[0] && dateien[0].fileId,
         fname: dateien[0] && dateien[0].fname, dateien,
         wer: name, lnId: eintrag.lnId || null,
         zeitraum: zeitraum || eintrag.zeitraum || null,
@@ -89,7 +90,7 @@ export function useSakraLn(data, name, { onSync } = {}) {
     const entfernen = async (eintrag, grund = "") => {
       // 17.09.2026 (Gate Sweep ⑤) — le motif saisi à l'écran voyage jusqu'à la
       // porte : c'est LUI qui refuse un retrait sans raison, pas le bouton.
-      const r = await lnRepository.entfernen({ key: eintrag.key, grund });
+      const r = await lnRepository.entfernen({ key: sakraZielKey(eintrag), grund });
       if (onSyncRef.current) await onSyncRef.current();
       refresh();
       return r;
@@ -201,6 +202,14 @@ export function useLnManagement(data, week, wi, opts = {}) {
     const setHaken = (e, feld, on) => {
       const { updateWeek: uw, wi: w } = ref.current;
       if (uw) uw(w, (ww) => { ww.blocks[e.bi].days[e.d][feld] = on ? "X" : ""; });
+    };
+    // R3.3 — eine zurückgenommene/abgelehnte Entscheidung nimmt den Haken auf
+    // ALLEN Tagen zurück, die `akzeptieren` über den Zeitraum gesetzt hat.
+    const hakenZurueck = (e, rec) => {
+      const { lnState: ls } = ref.current;
+      const tage = hakenTageZurueck(week, e.bi, e.key, rec && rec.zeitraum, ls);
+      if (tage.length) setHakenTage(e.bi, [], tage);
+      else setHaken(e, "ln", false);
     };
     // Attribution Rechnung au Kasten + haken RE sur les jours zählenden du bloc
     // (« le RE se coche sur le chantier ») — même écriture que FinanzenView/LNView v1.
@@ -331,7 +340,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
         monat: e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null,
         baustelle: e.title, wer: ziel, maId: sakraId(ziel), sprache: sakraSprache(ziel),
       });
-      setHaken(e, "ln", false);
+      hakenZurueck(e, e.rec);
       sync(r.ln);
       verlaufQ.refetch();
       toast && toast(tt("Entscheidung zurückgenommen"));
@@ -352,7 +361,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
         monat: e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null,
         baustelle: e.title, wer: ziel, maId: sakraId(ziel), sprache: sakraSprache(ziel),
       });
-      setHaken(e, "ln", false);
+      hakenZurueck(e, e.rec);
       sync(r.ln);
       verlaufQ.refetch();
       toast && toast(tt("Baustelle entfallen — Nachweis wird neu zugeordnet"));
@@ -368,12 +377,15 @@ export function useLnManagement(data, week, wi, opts = {}) {
       try {
         r = await lnManagementRepository.ablehnen({ key: e.key, rec: e.rec, grundId, note,
           akteur: ref.current.akteur, baustelle: e.title, wer: ziel,
-          maId: sakraId(ziel), sprache: sakraSprache(ziel) });
+          maId: sakraId(ziel), sprache: sakraSprache(ziel),
+          // R3.3 — der Tag reist zur Monatssperre (vorher nie : ein Ablehnen
+          // im abgeschlossenen Monat ging durch).
+          datum: e.dd instanceof Date ? isoDay(e.dd) : null });
       } catch (err) {
         toast && toast(String((err && err.message) || err), "err");
         return null;
       }
-      setHaken(e, "ln", false);
+      hakenZurueck(e, e.rec);
       sync(r.ln);
       // L'escalade Teamleiter au 2ᵉ rejet (Wortlaut §14) part aussi du
       // repository — voir ablehnen(). Rien à émettre ici.
@@ -813,7 +825,17 @@ export function useLnManagement(data, week, wi, opts = {}) {
       toast && toast(tt("LN als erhalten markiert — Haken gesetzt ✓"));
     };
 
-    const reSetzen = async (e, on = true) => {
+    // R3.3 (Koordinator-Entscheid c) — « RE setzen ✓ » schrieb direkt in den
+    // Plan, ohne Recht und ohne Monatssperre : auch der Teamleiter ohne
+    // `schreiben.ln` setzte RE, und ein abgeschlossener Monat bekam eine
+    // Rechnungsmarke. Beides gilt jetzt, wie für jede andere LN-Entscheidung.
+    const reSetzen = async (e, on = true, rolle = null, schreibRechte = null) => {
+      if (!darfSchreiben("ln", rolle, schreibRechte)) {
+        toast && toast(tt("Keine Berechtigung"), "err");
+        return null;
+      }
+      const zu = await lnMonatVerriegeltFuer(e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null, e.key);
+      if (zu) { toast && toast(zu, "err"); return null; }
       setHaken(e, "re", on);
       await logEreignis({ aktion: "re_gesetzt", akteur: ref.current.akteur, ref: e.key, details: { baustelle: e.title, on } });
       verlaufQ.refetch();
@@ -892,8 +914,10 @@ export function useLnManagement(data, week, wi, opts = {}) {
         eingabe: { label: tt("Grund"), pflicht: true },
       });
       if (!antwort || !antwort.ok) return;
-      await lnManagementRepository.tankbelegDateiLoeschen({ belegId: b.belegId, dateiId: b.dateiId,
-        akteur: ref.current.akteur, grund: String(antwort.text || "").trim() });
+      // R3.3 — der Refus der Porte wird gesagt (vorher: ungefangen, stummer Klick).
+      try { await lnManagementRepository.tankbelegDateiLoeschen({ belegId: b.belegId, dateiId: b.dateiId,
+        akteur: ref.current.akteur, grund: String(antwort.text || "").trim() }); }
+      catch (err) { toast && toast(String((err && err.message) || err), "err"); return null; }
       fuelreqQ.refetch();
       verlaufQ.refetch();
       toast && toast(tt("Tankbeleg-Datei gelöscht"));
@@ -902,7 +926,9 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // --- Tankbeleg → Baustellenkasten (+ note) : Wortlaut §94 ---
     const tankbelegZuordnen = async (b, baustelleKey, baustelle, note) => {
       if (!baustelleKey) { toast && toast(tt("Bitte einen Baustellenkasten wählen"), "warn"); return; }
-      await lnManagementRepository.tankbelegZuordnen({ belegId: b.belegId, baustelleKey, baustelle, note, akteur: ref.current.akteur });
+      // R3.3 — der Refus der Porte wird gesagt (vorher: ungefangen, stummer Klick).
+      try { await lnManagementRepository.tankbelegZuordnen({ belegId: b.belegId, baustelleKey, baustelle, note, akteur: ref.current.akteur }); }
+      catch (err) { toast && toast(String((err && err.message) || err), "err"); return null; }
       tbZuordnungQ.refetch();
       verlaufQ.refetch();
       toast && toast(`${tt("Tankbeleg zugeordnet")} → ${baustelle}`);
@@ -934,7 +960,9 @@ export function useLnManagement(data, week, wi, opts = {}) {
         eingabe: { label: tt("Grund"), pflicht: true },
       });
       if (!ja || !ja.ok) return;
-      await lnManagementRepository.tankbelegAufheben({ belegId: b.belegId, akteur: ref.current.akteur, baustelle: b.baustelle, grund: String(ja.text || "").trim() });
+      // R3.3 — der Refus der Porte wird gesagt (vorher: ungefangen, stummer Klick).
+      try { await lnManagementRepository.tankbelegAufheben({ belegId: b.belegId, akteur: ref.current.akteur, baustelle: b.baustelle, grund: String(ja.text || "").trim() }); }
+      catch (err) { toast && toast(String((err && err.message) || err), "err"); return null; }
       tbZuordnungQ.refetch();
       verlaufQ.refetch();
       toast && toast(tt("Tankbeleg-Zuordnung aufgehoben"));
@@ -954,7 +982,9 @@ export function useLnManagement(data, week, wi, opts = {}) {
     //  porte), d'où le motif obligatoire sur `verwerfen` seulement.
     // ============================================================
     const tankbelegZuordnungFreigeben = async (b) => {
-      await lnManagementRepository.tankbelegZuordnungFreigeben({ belegId: b.belegId, akteur: ref.current.akteur });
+      // R3.3 — der Refus der Porte wird gesagt (vorher: ungefangen, stummer Klick).
+      try { await lnManagementRepository.tankbelegZuordnungFreigeben({ belegId: b.belegId, akteur: ref.current.akteur }); }
+      catch (err) { toast && toast(String((err && err.message) || err), "err"); return null; }
       tbZuordnungQ.refetch();
       verlaufQ.refetch();
       toast && toast(`✓ ${tt("Zuordnung freigegeben")} → ${b.baustelle}`);
@@ -969,7 +999,9 @@ export function useLnManagement(data, week, wi, opts = {}) {
         eingabe: { label: tt("Grund"), pflicht: true },
       });
       if (!ja || !ja.ok) return;
-      await lnManagementRepository.tankbelegZuordnungVerwerfen({ belegId: b.belegId, akteur: ref.current.akteur, grund: String(ja.text || "").trim() });
+      // R3.3 — der Refus der Porte wird gesagt (vorher: ungefangen, stummer Klick).
+      try { await lnManagementRepository.tankbelegZuordnungVerwerfen({ belegId: b.belegId, akteur: ref.current.akteur, grund: String(ja.text || "").trim() }); }
+      catch (err) { toast && toast(String((err && err.message) || err), "err"); return null; }
       tbZuordnungQ.refetch();
       verlaufQ.refetch();
       toast && toast(tt("Vorschlag verworfen"));

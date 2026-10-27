@@ -22,7 +22,8 @@ import ContactActions from "../../../components/ContactActions.jsx";
 // du verrou — roles.js l. 400-402.
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
-import { prepFile, saveFile, getFile } from "../../../lib/files.js";
+import { prepFile, saveFile } from "../../../lib/files.js";
+import ChatAnhang from "./ChatAnhang.jsx";
 
 import { activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -270,7 +271,11 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLese
                   {/* 04.09.2026 — ronde ABC : QUELS jours, nommément
                       (`useMaSchichten`, branchée plus haut). */}
                   <div className="chat-tage-liste">
-                    {(tageJeFaden.get(`${s.weekTag}|${s.block}`) || []).map((t) => (
+                    {/* R33 : le fil porte le block du PLUS PETIT Kasten (n°485) ;
+                        les jours se lisent sous CHAQUE Kasten où l'homme est
+                        planifié (`s.blocks`), pas sous le block du fil. */}
+                    {(s.blocks || [s.block]).flatMap((b) => tageJeFaden.get(`${s.weekTag}|${b}`) || [])
+                      .sort((a, b) => a.tag - b.tag).map((t) => (
                       <span key={t.id} className="wchip" title={t.funktion || ""}>
                         {t.wochentag}{t.uhrzeit ? " · " + t.uhrzeit : ""}
                       </span>
@@ -570,7 +575,9 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nu
           <div className="hint" style={{ marginTop: 12 }}>
             {art === "direkt"
               ? tt("Noch keine Privatnachrichten — schreib die erste! 👋")
-              : tt("Noch keine Nachrichten in diesem Baustellen-Team — schreib die erste! 👋")}
+              : art === "abteilung"
+                ? tt("Noch keine Nachricht")
+                : tt("Noch keine Nachrichten in diesem Baustellen-Team — schreib die erste! 👋")}
           </div>
         )}
         <div ref={endRef} />
@@ -594,7 +601,9 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nu
           <textarea className="inp chat-ta" rows={3}
             placeholder={art === "direkt"
               ? tt("Privatnachricht schreiben …")
-              : tt("Nachricht an dein Schicht-Team …")}
+              : art === "abteilung"
+                ? tt("Nachricht an die Abteilung …")
+                : tt("Nachricht an dein Schicht-Team …")}
             value={txt} onChange={(e) => setTxt(e.target.value)}
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); senden(); } }} />
           {anhang && <div className="chat-anhang-chip">
@@ -612,9 +621,13 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nu
       )}
       {vorschau && <DateiVorschau file={vorschau} name={vorschau.name} onClose={() => setVorschau(null)} />}
       <div className="hint">
+        {/* R33 : un fil d'Abteilung n'est lu ni par l'équipe ni par le
+            chantier — le dire autrement serait mentir sur QUI lit. */}
         {art === "direkt"
           ? tt("Privat — nur du und diese Person seht diese Nachrichten.")
-          : tt("Sichtbar für alle, die auf dieser Baustelle geplant sind. Nach Abschluss der Baustelle wird der Chat archiviert.")}
+          : art === "abteilung"
+            ? tt("Direkt an die Abteilung — nur sie und die Geschäftsführung lesen mit.")
+            : tt("Sichtbar für alle, die auf dieser Baustelle geplant sind. Nach Abschluss der Baustelle wird der Chat archiviert.")}
       </div>
     </div>
   );
@@ -624,28 +637,4 @@ function fmtZeit(ts) {
   try {
     return new Date(ts).toLocaleString(activeLocale(), { weekday: "short", hour: "2-digit", minute: "2-digit" });
   } catch { return ""; }
-}
-
-// Pièce jointe d'une bulle : miniature (image) ou lien 📎 (PDF/autre) —
-// l'ouverture passe TOUJOURS par DateiVorschau (les data:-URLs ne peuvent
-// pas s'ouvrir en nouvel onglet).
-function ChatAnhang({ dateiId, name, tt, onOpen }) {
-  const [datei, setDatei] = useState(() => (dateiId ? undefined : null));
-  useEffect(() => { let aktiv = true;
-    if (!dateiId) return undefined;
-    getFile(dateiId).then((f) => { if (aktiv) setDatei(f && f.data ? f : null); })
-      .catch(() => { if (aktiv) setDatei(null); });
-    return () => { aktiv = false; };
-  }, [dateiId]);
-  if (datei === undefined) return <span className="chat-datei">📎 {name || "…"} </span>;
-  if (datei === null) return <span className="chat-datei" title={tt("Datei nicht gefunden")}>📎 {name || tt("Datei")} ⚠ </span>;
-  const istBild = String(datei.type || "").startsWith("image/") || String(datei.data || "").startsWith("data:image/");
-  return (
-    <button type="button" className="chat-anhang" onClick={() => onOpen({ ...datei, name: datei.name || name })}
-      title={tt("Anhang öffnen")}>
-      {istBild
-        ? <img src={datei.data} alt={name || tt("Anhang")} />
-        : <span className="chat-datei">📎 {name || datei.name || tt("Datei")}</span>}
-    </button>
-  );
 }

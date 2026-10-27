@@ -445,7 +445,7 @@ const _roh = {
     const b = u && (u.belegungen || []).find((x) => x.id === belegungId);
     if (!b) throw new Error("Belegung nicht gefunden.");
     const nb = { ...b, ...patch, id: b.id };
-    if (!nb.von) throw new Error("Beginn (von) ist Pflicht.");
+    if (!nb.von) throw new Error("Beginn (von) ist Pflicht."); if (b.bis && patch && patch.bis !== undefined && !clean(patch.bis)) throw new Error("Auszug zurücknehmen nur über „↺ Auszug zurücknehmen“ — mit Grund."); // R33 : vider « bis » rouvrait le séjour SANS motif, sans trace « wieder geöffnet » et sans prévenir l'homme — la porte de retour (`belegungWiederOeffnen`) est la seule
     if (nb.bis && nb.bis < nb.von) throw new Error("Ende liegt vor dem Beginn.");
     // 18.10.2026 · train 4 — LE ✎ FAIT LA MÊME ÉCRITURE QUE LA PORTE DE
     // SORTIE, IL PASSE PAR LE MÊME VERROU. Un patch qui déplace von ou bis
