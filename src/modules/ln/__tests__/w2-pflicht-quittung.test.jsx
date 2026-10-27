@@ -125,3 +125,21 @@ describe("Q ③ · l'écran", () => {
     expect(html).not.toMatch(/wchip red[^<]*>Pflichtangaben offen/);
   });
 });
+
+// 27.10.2026 — Inhaber, après la capture du téléphone en mode sombre : « oui
+// corrige les deux défauts ». ① les lignes grises (« Quittiert von … »,
+// « Quelle noch korrigieren ») gardaient C.slate sur le fond sombre ; ② le
+// point quittancé portait le liseré ROUGE des points ouverts.
+import { readFileSync } from "node:fs";
+describe("W2 · quittance lisible en mode sombre", () => {
+  const CSS = readFileSync(new URL("../../../styles.js", import.meta.url), "utf8");
+  const JSX = readFileSync(new URL("../components/PflichtOffen.jsx", import.meta.url), "utf8");
+  it("① en sombre, les lignes d'un point lisent la couleur muette du thème", () => {
+    expect(CSS).toContain("[data-theme=dark] .lnwv-offen li span{color:var(--tx-muted)}");
+  });
+  it("② la liste des quittancés a son propre liseré, vert, dans les deux thèmes", () => {
+    expect(JSX).toContain('<ul className="lnwv-offen pflicht-ok">');
+    // le jeton du thème : vert foncé en clair, #8FD19E en sombre — aucune couleur en dur (charte 4B)
+    expect(CSS).toContain(".lnwv-offen.pflicht-ok li{border-left-color:var(--green)}");
+  });
+});

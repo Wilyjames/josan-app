@@ -74,7 +74,7 @@ export default function PflichtOffen({
       {quittiert.length > 0 &&
         <div data-testid="lnwv-quittiert" data-anker="lnw.pflicht-quittiert">
           <p className="lnwv-quelle"><b>{tt(PFLICHT_TEXT.quittiertListe)} ({quittiert.length})</b></p>
-          <ul className="lnwv-offen">
+          <ul className="lnwv-offen pflicht-ok">
             {quittiert.map((g) => {
               const q = (quittiertePflicht(schon).find((z) => z.feld === g.feld && z.label === g.label) || {}).quittung || {};
               return (
