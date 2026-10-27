@@ -229,7 +229,7 @@
      "porte": "anschlaegeRepository.aendern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:490",
+     "zeile": "src/modules/anschlaege/repository.js:499",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -353,7 +353,7 @@
      "porte": "anschlaegeRepository.aendern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:490",
+     "zeile": "src/modules/anschlaege/repository.js:499",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
@@ -562,7 +562,7 @@
      "porte": "anschlaegeRepository.erstellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:490",
+     "zeile": "src/modules/anschlaege/repository.js:499",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -689,7 +689,7 @@
      "porte": "anschlaegeRepository.erstellen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:490",
+     "zeile": "src/modules/anschlaege/repository.js:499",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
@@ -886,7 +886,7 @@
      "porte": "anschlaegeRepository.migriereVomLegacy",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:456",
+     "zeile": "src/modules/anschlaege/repository.js:435",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -894,7 +894,7 @@
      "porte": "anschlaegeRepository.migriereVomLegacy",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:432",
+     "zeile": "src/modules/anschlaege/repository.js:441",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -904,7 +904,7 @@
      "porte": "anschlaegeRepository.migriereVomLegacy",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:450",
+     "zeile": "src/modules/anschlaege/repository.js:459",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "legacy_migriert",
@@ -957,6 +957,65 @@
    "text": "Wilfrid Nya : la reprise unique de l'ancien Schwarzes Brett (state:brett, state:brettack) dans les Aushänge (state:anschlaege, state:anschlag_lesungen), sans réécrire les clés v1 (anschlaegeRepository.migriereVomLegacy), passage du geste"
   },
   {
+   "id": "2026-11-26|statistiker|falscher-akteur|anschlaegeRepository.migriereVomLegacy#kontrolle",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T18:04",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.migriereVomLegacy (src/modules/anschlaege/repository.js:429)",
+   "tor": "anschlaegeRepository.migriereVomLegacy",
+   "torOrt": "src/modules/anschlaege/repository.js:429",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "anschlaegeRepository.migriereVomLegacy",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/anschlaege/repository.js:437",
+     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": false,
+     "bereich": "anschlaege"
+    }
+   ],
+   "deckt": [
+    "kontrolle:anschlaegeRepository.migriereVomLegacy|WRONG ACTOR",
+    "tor:anschlaegeRepository.migriereVomLegacy"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "Démarrage de l'app (legacy/App.jsx:1573), sans écran"
+   },
+   "text": "Jonas Reuter (sans le droit) tente anschlaegeRepository.migriereVomLegacy : refus, l'action est absente de son écran",
+   "nach": [
+    "2026-11-26|master|passage|anschlaegeRepository.migriereVomLegacy#kontrolle"
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
+  },
+  {
    "id": "2026-11-26|gf|veraltet|anschlaegeRepository.migriereVomLegacy#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T18:04",
@@ -997,7 +1056,7 @@
      "porte": "anschlaegeRepository.migriereVomLegacy",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:438",
+     "zeile": "src/modules/anschlaege/repository.js:447",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -1021,53 +1080,6 @@
     "motif": "Démarrage de l'app (legacy/App.jsx:1573), sans écran"
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit anschlaegeRepository.migriereVomLegacy depuis sa lecture périmée : collision, reprise sur l'état frais",
-   "nach": [
-    "2026-11-26|master|passage|anschlaegeRepository.migriereVomLegacy#kontrolle"
-   ]
-  },
-  {
-   "id": "2026-11-26|lohn|ohne-w2|anschlaegeRepository.migriereVomLegacy#kontrolle",
-   "tag": "2026-11-26",
-   "uhr": "2026-11-26T18:04",
-   "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.migriereVomLegacy (src/modules/anschlaege/repository.js:429)",
-   "tor": "anschlaegeRepository.migriereVomLegacy",
-   "torOrt": "src/modules/anschlaege/repository.js:429",
-   "eingabe": {},
-   "erwartet": {
-    "ergebnis": "ok"
-   },
-   "lesen": [],
-   "kontrollen": [
-    "WRONG ACTOR"
-   ],
-   "pruefungen": [
-    {
-     "porte": "anschlaegeRepository.migriereVomLegacy",
-     "kontrolle": "WRONG ACTOR",
-     "stand": "ohne",
-     "grund": "W2",
-     "bedeutung": "Systemtor oder benannte Kaskade (Migration, Standardwerte, Abgleich, Storno-Kaskade): sie folgt einer Entscheidung, die anderswo getroffen und dort geprüft wurde",
-     "ergebnis": "ok",
-     "erwartung": "W2 : aucune porte appelante ne refuse. Un profil réel sans le droit anschlaege (Lohn) ouvre l'app : la migration démarre pour lui sans refus (ohneWache), l'Aushang migré se relit au Brett"
-    }
-   ],
-   "deckt": [
-    "kontrolle:anschlaegeRepository.migriereVomLegacy|WRONG ACTOR",
-    "tor:anschlaegeRepository.migriereVomLegacy"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": false,
-    "motif": "Démarrage de l'app (legacy/App.jsx:1573), sans écran"
-   },
-   "text": "WRONG ACTOR (W2) de anschlaegeRepository.migriereVomLegacy : W2 : aucune porte appelante ne refuse. Un profil réel sans le droit anschlaege (Lohn) ouvre l'app : la migration démarre pour lui sans refus (ohneWache), l'Aushang migré se relit au Brett",
    "nach": [
     "2026-11-26|master|passage|anschlaegeRepository.migriereVomLegacy#kontrolle"
    ]
@@ -35792,61 +35804,9 @@
    ]
   },
   {
-   "id": "2026-11-26|material|ohne-v1|anschlaegeRepository.migriereVomLegacy#kontrolle",
-   "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:40",
-   "akteur": {
-    "profil": "material",
-    "konto": "p-rolle-material"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.migriereVomLegacy (src/modules/anschlaege/repository.js:429)",
-   "tor": "anschlaegeRepository.migriereVomLegacy",
-   "torOrt": "src/modules/anschlaege/repository.js:429",
-   "eingabe": {},
-   "erwartet": {
-    "ergebnis": "ok"
-   },
-   "lesen": [],
-   "kontrollen": [
-    "LIVE RIGHT REMOVED"
-   ],
-   "pruefungen": [
-    {
-     "porte": "anschlaegeRepository.migriereVomLegacy",
-     "kontrolle": "LIVE RIGHT REMOVED",
-     "stand": "ohne",
-     "grund": "V1",
-     "bedeutung": "Keine Rechteprüfung vorhanden: es gibt nichts, was lebendig bleiben müsste (siehe WRONG ACTOR)",
-     "ergebnis": "ok",
-     "erwartung": "V1 : la porte ne juge pas le droit. Le droit anschlaege est retiré à Material ; la migration lancée pour sa session passe quand même, le refus n'existe chez aucun appelant (App.jsx:1573 la lance au démarrage)"
-    }
-   ],
-   "deckt": [
-    "kontrolle:anschlaegeRepository.migriereVomLegacy|LIVE RIGHT REMOVED",
-    "tor:anschlaegeRepository.migriereVomLegacy"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": false,
-    "motif": "Démarrage de l'app (legacy/App.jsx:1573), sans écran"
-   },
-   "text": "LIVE RIGHT REMOVED (V1) de anschlaegeRepository.migriereVomLegacy : V1 : la porte ne juge pas le droit. Le droit anschlaege est retiré à Material ; la migration lancée pour sa session passe quand même, le refus n'existe chez aucun appelant (App.jsx:1573 la lance au démarrage)",
-   "nach": [
-    "2026-11-26|master|passage|anschlaegeRepository.migriereVomLegacy#kontrolle"
-   ],
-   "kontrollParameter": {
-    "LIVE RIGHT REMOVED": {
-     "bereich": "anschlaege"
-    }
-   }
-  },
-  {
    "id": "2026-11-26|einsatzleiter|ohne-v1|notationRepository.bewertungEinmalig#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:41",
+   "uhr": "2026-11-26T20:40",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -35989,7 +35949,7 @@
   {
    "id": "2026-11-26|verwaltung|ohne-v1|verwaltungRepository.dokumentTypenDublettenZusammenfuehren#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:42",
+   "uhr": "2026-11-26T20:41",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -36119,7 +36079,7 @@
   {
    "id": "2026-11-26|master|rechte-entzug|anschlaege|projektmanager#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:43",
+   "uhr": "2026-11-26T20:42",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -36215,7 +36175,7 @@
      "porte": "anschlaegeRepository.aendern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:490",
+     "zeile": "src/modules/anschlaege/repository.js:499",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
@@ -36259,7 +36219,7 @@
   {
    "id": "2026-11-26|projektmanager|recht-entzogen|anschlaegeRepository.erstellen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T20:44",
+   "uhr": "2026-11-26T20:43",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -36299,7 +36259,7 @@
      "porte": "anschlaegeRepository.erstellen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:490",
+     "zeile": "src/modules/anschlaege/repository.js:499",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
@@ -36382,7 +36342,7 @@
      "porte": "anschlaegeRepository.loeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:490",
+     "zeile": "src/modules/anschlaege/repository.js:499",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
@@ -36416,6 +36376,63 @@
    "nach": [
     "2026-11-26|master|rechte-entzug|anschlaege|projektmanager#kontrolle",
     "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "anschlaege"
+    }
+   }
+  },
+  {
+   "id": "2026-11-26|projektmanager|recht-entzogen|anschlaegeRepository.migriereVomLegacy#kontrolle",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T20:44",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.migriereVomLegacy (src/modules/anschlaege/repository.js:429)",
+   "tor": "anschlaegeRepository.migriereVomLegacy",
+   "torOrt": "src/modules/anschlaege/repository.js:429",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "anschlaegeRepository.migriereVomLegacy",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/anschlaege/repository.js:437",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "projektmanager",
+     "bereich": "anschlaege"
+    }
+   ],
+   "deckt": [
+    "kontrolle:anschlaegeRepository.migriereVomLegacy|LIVE RIGHT REMOVED",
+    "tor:anschlaegeRepository.migriereVomLegacy"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "Démarrage de l'app (legacy/App.jsx:1573), sans écran"
+   },
+   "text": "Ruben Alt, droit retiré dans la même session, tente anschlaegeRepository.migriereVomLegacy : refus",
+   "nach": [
+    "2026-11-26|master|rechte-entzug|anschlaege|projektmanager#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -36475,7 +36492,8 @@
    "nach": [
     "2026-11-26|projektmanager|recht-entzogen|anschlaegeRepository.aendern#kontrolle",
     "2026-11-26|projektmanager|recht-entzogen|anschlaegeRepository.erstellen#kontrolle",
-    "2026-11-26|projektmanager|recht-entzogen|anschlaegeRepository.loeschen#kontrolle"
+    "2026-11-26|projektmanager|recht-entzogen|anschlaegeRepository.loeschen#kontrolle",
+    "2026-11-26|projektmanager|recht-entzogen|anschlaegeRepository.migriereVomLegacy#kontrolle"
    ]
   },
   {
@@ -38845,7 +38863,7 @@
      "porte": "anschlaegeRepository.loeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:490",
+     "zeile": "src/modules/anschlaege/repository.js:499",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -38975,7 +38993,7 @@
      "porte": "anschlaegeRepository.loeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:490",
+     "zeile": "src/modules/anschlaege/repository.js:499",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
