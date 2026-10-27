@@ -64,8 +64,8 @@
 //     quel que soit l'appelant.
 // ============================================================
 import { sGet, schreibAbsichtMerken, DEMO, dualSchreiben, zeilenZuerst, KOLLISION_MELDUNG } from "./storage.js";
-import { logEreignis } from "./verlauf.js";
-import { ansichtenVon, darfDokumentRegel, darfSchreiben, schreibRechteAktuell } from "./roles.js";   // J-LOHN-BLOCK : le droit d'ÉCRIRE la paie (voir en fin de fichier)
+import { logEreignis, verlaufAkteur } from "./verlauf.js";
+import { ansichtenVon, darfDokumentRegel, darfSchreiben, schreibRechteAktuell, fichenServerLesbar } from "./roles.js";   // J-LOHN-BLOCK : le droit d'ÉCRIRE la paie (voir en fin de fichier)
 // 28.09.2026 (F3) — LE CABLAGE VERS LES TABLES, DERRIERE LE DRAPEAU.
 // Ce fichier est le point de passage UNIQUE des deux clés (son en-tête le dit
 // depuis le n°370) : c'est donc ici, et nulle part ailleurs, que la lecture
@@ -373,7 +373,7 @@ export function fichenRechtVergessen() { rechtWiederFragen(RECHT_FICHEN); }
  *  de lire. Un échec ne prive personne de ses Stammdaten : le bloc est lu de
  *  toute façon, et le manque se dit au journal de la console. */
 async function fichenAbgleichen(sd, schreiben = true) {   // 26.10.2026 · S02 : même régime que `lohnAbgleichen`
-  if (nichtJetzt(RECHT_FICHEN) || !sd || !Array.isArray(sd.mitarbeiter)) return;
+  if (nichtJetzt(RECHT_FICHEN) || !sd || !Array.isArray(sd.mitarbeiter)) return; if (!fichenServerLesbar((verlaufAkteur() || {}).drole)) { abgleichZaehlen("verwaltung", "kein_recht"); return; }   // W3 · 27.10 : un profil que `mitarbeiter.write` ne nomme pas ne DEMANDE plus — le 403 par session (lohn, einsatzleiter, fuhrpark, salarié) n'était que du bruit
   let fichen;
   try { fichen = await fichenZeilenLesen(null); }
   catch (e) { rueckschlagMerken(RECHT_FICHEN); abgleichZaehlen("verwaltung", e && e.code === "kein_recht" ? "kein_recht" : "lesen_fehlgeschlagen");
