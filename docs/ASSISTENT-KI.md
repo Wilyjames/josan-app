@@ -1,6 +1,6 @@
-# Josan-Assistent · KI (Mistral)
+# Josan-Assistent · KI (Cloudflare Workers AI)
 
-Stand 27.10.2026. Entscheidung des Inhabers: **Mistral über den Server**, die KI **antwortet und schlägt vor**, und der Nutzer bestätigt.
+Stand 27.10.2026. Entscheidung des Inhabers: **die KI läuft über den Server**, sie **antwortet und schlägt vor**, und der Nutzer bestätigt. Am 27.10.2026 hat der Inhaber den Anbieter gewechselt: **Cloudflare Workers AI** statt Mistral. Aufgabe, Vertrag und Schutzregeln bleiben gleich, nur der Anbieter ist ein anderer.
 
 ## Was die KI tut und was nicht
 
@@ -26,19 +26,23 @@ Die Entscheidung 56 („keine Daten verlassen das Haus“) gilt weiter für alle
 
 ## Einrichten (Inhaber)
 
-1. Bei Mistral (console.mistral.ai) einen API-Schlüssel anlegen. Der kostenlose Plan „Experiment“ reicht und ist mengenbegrenzt.
-2. Den Schlüssel **selbst** als Secret setzen, nie in den Code oder in den Chat:
-   `supabase secrets set MISTRAL_API_KEY=… --project-ref <projekt>`
-   Optional: `MISTRAL_MODEL` (Standard `mistral-small-latest`).
-3. Die Edge Function `assistent-ki` ausrollen. Das übernimmt der Deploy-Agent nach grüner Suite.
+1. Bei Cloudflare die **Account-ID** holen: Startseite des Kontos, rechte Spalte, 32 Zeichen.
+2. Unter My Profile → API Tokens einen **eigenen** Token anlegen, Vorlage „Workers AI“, auf dieses eine Konto begrenzt. Der Deploy-Token `CLOUDFLARE_API_TOKEN` wird **nie** wiederverwendet.
+3. Beides **selbst** als Secret setzen, nie in den Code und nie in einen Chat:
+   `supabase secrets set CLOUDFLARE_ACCOUNT_ID=… CLOUDFLARE_AI_TOKEN=… --project-ref <projekt>`
+   Optional: `KI_MODELL` (Standard `@cf/meta/llama-3.3-70b-instruct-fp8-fast`).
+4. Die Edge Function `assistent-ki` ausrollen. Das übernimmt der Deploy-Agent nach grüner Suite.
 
-Ohne Schlüssel antwortet die Funktion mit `503 KI nicht eingerichtet`. Die App schaltet die KI dann für die Sitzung ab, und der Assistent arbeitet wie bisher.
+Fehlt eines der beiden Secrets, oder hat die Account-ID nicht die Form von 32 Hex-Zeichen, antwortet die Funktion mit `503 KI nicht eingerichtet`. Die App schaltet die KI dann für die Sitzung ab, und der Assistent arbeitet wie bisher.
 
-Beim kostenlosen Mistral-Plan können eingesandte Daten zum Training verwendet werden. Deshalb geht nur der pseudonymisierte Satz hinaus.
+Hinaus geht ohnehin nur der pseudonymisierte Satz, unabhängig davon, was der Anbieter mit eingesandten Daten tun darf.
+
+Warum der Wechsel: der kostenlose Mistral-Plan öffnet die API nicht mehr. Am 27.10.2026 stand in der Mistral-Konsole „Deine Organisation nutzt den Free-Plan. Upgrade, um deine API Keys zu aktivieren“, und der Plan „Experiment“ steht nicht mehr zur Wahl.
 
 ## Grenzen
 
 - Höchstens 40 Anfragen je Nutzer in 10 Minuten (je Server-Instanz).
+- Workers AI hat ein freies Tageskontingent (Angabe des Inhabers vom 27.10.2026: 10 000 Neurons je Tag; im Code nicht gemessen). Ist es aufgebraucht, antwortet die Funktion `502 KI nicht erreichbar` und der Assistent arbeitet lokal weiter. Abgerechnet wird nichts, solange kein kostenpflichtiger Workers-Plan aktiv ist.
 - Zeitlimit 12 s auf dem Gerät, 10 s zum Modell. Danach kommt die lokale Antwort.
 - Die KI kennt nur die Satzformen des Assistenten (`KI_BEISPIELE`). Was der Assistent nicht kann, kann sie auch nicht.
 
@@ -51,6 +55,6 @@ Beim kostenlosen Mistral-Plan können eingesandte Daten zum Training verwendet w
 | Aufruf (`supabase.functions.invoke`) | `src/modules/assistent/ki.js` |
 | Ablauf im Gespräch, Handbuch-Rückfall | `src/modules/assistent/kiFluss.js` |
 | Server | `supabase/functions/assistent-ki/index.ts` |
-| Bank | `src/modules/assistent/__tests__/ki-mistral-umschreiben.test.js` |
+| Bank | `src/modules/assistent/__tests__/ki-umschreiben.test.js` |
 
 Faktenraum, Formulierung und Gesten (`src/lib/assistent/`) bleiben ohne Netz (Bank s8).

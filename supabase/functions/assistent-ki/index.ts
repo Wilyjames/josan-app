@@ -1,5 +1,7 @@
-// Edge Function "assistent-ki" — 27.10.2026, choix de Wilfrid : « Mistral via
-// serveur », « Répondre + proposer ».
+// Edge Function "assistent-ki" — 27.10.2026, choix de Wilfrid : « Répondre +
+// proposer ». Le modèle est servi par CLOUDFLARE WORKERS AI ; le métier, le
+// contrat avec l'appareil (src/lib/ki/kiVertrag.js) et les gardes n'ont pas
+// bougé — seul le fournisseur a changé.
 //
 // UN métier : reformuler une phrase que le moteur local du Josan-Assistent n'a
 // pas comprise en une phrase de la maison (celles qu'il sait lire). Le modèle
@@ -11,9 +13,12 @@
 // pseudonym.js) : les noms de la maison sont des jetons « ⟦P1⟧ ». Cette
 // fonction ne journalise JAMAIS la phrase, ni ce que le modèle rend.
 //
-// Clé : MISTRAL_API_KEY (secret Supabase, posé par le propriétaire). Sans
-// elle : 503 « nicht eingerichtet », et l'appareil éteint l'appel pour la
-// session. Modèle : MISTRAL_MODEL (défaut mistral-small-latest).
+// Secrets : CLOUDFLARE_ACCOUNT_ID et CLOUDFLARE_AI_TOKEN, posés par le
+// propriétaire. Le jeton du déploiement (CLOUDFLARE_API_TOKEN) n'est PAS
+// réutilisé : celui-ci ne porte que Workers AI. Sans l'un des deux, ou avec un
+// identifiant de compte malformé : 503 « nicht eingerichtet », et l'appareil
+// éteint l'appel pour la session.
+// Modèle : KI_MODELL (défaut @cf/meta/llama-3.3-70b-instruct-fp8-fast).
 // Confiance : tout profil AUTHENTIFIÉ et non désactivé. Plafond : 40 appels
 // par utilisateur et par dix minutes (par instance).
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -31,6 +36,12 @@ const FENSTER_MS = 10 * 60 * 1000, PLAFOND = 40;
 const zaehler = new Map<string, number[]>();
 const JETON = /⟦[A-Z]\d{1,3}⟧/g;
 
+// Le compte et le modèle entrent dans le CHEMIN de l'appel : ils ne passent
+// qu'après leur forme, jamais tels quels.
+const MODELL_STANDARD = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
+const KONTO_FORM = /^[0-9a-f]{32}$/i;
+const MODELL_FORM = /^[A-Za-z0-9@._\/-]{3,120}$/;
+
 const SYSTEM = [
   "Du bist der Übersetzer des Josan-Assistenten (Disposition einer Bahn-Sicherungsfirma).",
   "Deine EINZIGE Aufgabe: die Frage oder Bitte des Nutzers in GENAU EINEN deutschen Satz umformulieren,",
@@ -40,13 +51,29 @@ const SYSTEM = [
   "Funktionskürzel (SA, SiPO, BÜP, SAS …) und Uhrzeiten übernimmst du.",
   "Passt kein Beispielsatz, antworte {\"art\":\"unklar\"}.",
   "Antworte NUR mit JSON: {\"art\":\"umschreibung\",\"satz\":\"…\"} oder {\"art\":\"unklar\"}.",
+  "Gib NUR dieses JSON aus: kein Fließtext davor oder danach, keine Code-Zäune.",
 ].join(" ");
+
+// Workers AI rend du TEXTE, là où le mode json_object rendait un objet : on
+// prend l'objet s'il vient déjà monté, sinon on lit le premier objet de la
+// chaîne, fût-elle entourée de prose ou d'une clôture de code.
+function jsonAusText(inhalt: unknown): { art?: string; satz?: string } | null {
+  if (inhalt && typeof inhalt === "object") return inhalt as { art?: string; satz?: string };
+  if (typeof inhalt !== "string") return null;
+  const s = inhalt.trim().replace(/^```(?:json)?/i, "").replace(/```$/, "").trim();
+  const i = s.indexOf("{"), j = s.lastIndexOf("}");
+  if (i < 0 || j <= i) return null;
+  try { return JSON.parse(s.slice(i, j + 1)); } catch { return null; }
+}
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ error: "POST attendu" }, 405);
-  const KEY = Deno.env.get("MISTRAL_API_KEY");
-  if (!KEY) return json({ error: "KI nicht eingerichtet" }, 503);
+  const KONTO = String(Deno.env.get("CLOUDFLARE_ACCOUNT_ID") || "").trim();
+  const TOKEN = String(Deno.env.get("CLOUDFLARE_AI_TOKEN") || "").trim();
+  if (!TOKEN || !KONTO_FORM.test(KONTO)) return json({ error: "KI nicht eingerichtet" }, 503);
+  const gewuenscht = String(Deno.env.get("KI_MODELL") || "").trim();
+  const MODELL = MODELL_FORM.test(gewuenscht) ? gewuenscht : MODELL_STANDARD;
   try {
     const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
       { auth: { persistSession: false } });
@@ -81,13 +108,11 @@ Deno.serve(async (req) => {
     const zeit = setTimeout(() => ctl.abort(), 10000);
     let r: Response;
     try {
-      r = await fetch("https://api.mistral.ai/v1/chat/completions", {
+      r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${KONTO}/ai/run/${MODELL}`, {
         method: "POST", signal: ctl.signal,
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${KEY}` },
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${TOKEN}` },
         body: JSON.stringify({
-          model: Deno.env.get("MISTRAL_MODEL") || "mistral-small-latest",
           temperature: 0.1, max_tokens: 200,
-          response_format: { type: "json_object" },
           messages: [{ role: "system", content: SYSTEM }, { role: "user", content: nutzer }],
         }),
       });
@@ -95,9 +120,10 @@ Deno.serve(async (req) => {
     if (r.status === 429) return json({ error: "KI ausgelastet" }, 429);
     if (!r.ok) return json({ error: "KI nicht erreichbar" }, 502);
     const daten = await r.json().catch(() => null);
-    const inhalt = daten?.choices?.[0]?.message?.content;
-    let a: { art?: string; satz?: string } | null = null;
-    try { a = typeof inhalt === "string" ? JSON.parse(inhalt) : null; } catch { a = null; }
+    // Workers AI peut rendre 200 avec success:false (quota du jour épuisé,
+    // modèle retiré) : ce n'est pas une réponse, c'est une panne.
+    if (!daten || daten.success === false) return json({ error: "KI nicht erreichbar" }, 502);
+    const a = jsonAusText(daten?.result?.response);
     if (!a || a.art !== "umschreibung") return json({ art: "unklar" });
     const satz = String(a.satz ?? "").trim();
     // Le modèle n'invente pas de personne : un jeton que la question ne
