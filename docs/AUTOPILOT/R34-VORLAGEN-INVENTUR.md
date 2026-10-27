@@ -1,4 +1,4 @@
-# R34 · Inventur der Vorlagen (Lieferung 1, 27.10.2026)
+# R34 · Inventur der Vorlagen (Lieferungen 1 und 2, 27.10.2026)
 
 Branch `fix/r34-vorlagen` (von `integration/r33` @ c3cbf8e9f). Geprüft lokal mit
 Demo-Daten; PDFs per pdfjs-dist zurückgelesen. Befund: **ok** = geprüft, kein
@@ -16,14 +16,22 @@ Fix) · **offen** = gemeldet, nicht behoben (Frage an Inhaber/Koordinator).
 | 4 | Baustellen-Checkliste (Schirm, Abzeichnen, Original-PDF) | `lib/checkliste.js`, `lib/dokument/original/checkliste.js`, `phasec/PhaseCSchirme.jsx`, `projekte/components/Checkliste.jsx` | checkliste_abzeichnen (admin, GF, statistiker, PM, QM); Leser alle | **Fehler 7** behoben (Abzeichnung galt für alle A-Nummern der Akte); **Fehler 8** behoben (Folgeseiten der Personal-Anlage trugen „Seite 2“); offen O1–O4 |
 | 5 | LN-Dossier / Fehler-Checkliste | `ln/dossier.js`, `LnDossier.jsx`, `LnwTab.jsx` | LN, Einsatzleitung | ok |
 | 6 | Einsatz-Zusatz (Betra/SiPla, Kontakte) | `einsatzsteuerung/zusatz.js`, `KastenAuftrag.jsx`, `SchichtDetail.jsx` | Dispo | ok |
-| 7 | Baustellen-Kontrolle / QM | `audit/*`, `projekte`, `datencenter` | QM, GF | in Arbeit (Lieferung 2) |
+| 7 | Baustellen-Kontrolle (Original JOS-QM-FB-IBK-001, Vorbereiten-Schirm) | `lib/kontrolle.js`, `lib/dokument/original/kontrolle.js`, `projekte/components/KontrolleVorbereiten.jsx` | alle Leser; Freigabe qm_freigabe | **Fehler 11, 12** behoben; ok: Monatswechsel, Nachtschicht, TZ Berlin, Zonen Kontrolleur/SA; offen O7–O9 |
+| 7a | QM-Lage, Nichtkonformitäten (Fristen) | `audit/qmLage.js`, `QmUebersicht.jsx`, `lib/audit/nichtkonformitaeten.js` | qm, chefin, master | ok (Frist am Fristtag nicht überschritten, berlinTag) |
 | 8 | Wochenplan-Nachricht (WhatsApp) | `lib/planNachricht.js` | Dispo → MA | **Fehler 9** behoben („1 Einsätze“) |
 | 9 | Nachtrag-PDF / Projekt-PDF (an Kunden) | `projekte/export.js` | PM, GF | **Fehler 10** behoben (ISO-Datum, „12.50“, „2.5 h“) |
 | 10 | Lohn-CSV (Monat, DATEV-Lohn, Verlauf), Büro-DATEV-CSV, Kosten-CSV | `lohn/components/LohnBereich.jsx#ladeCsv`, `BueroTab.jsx`, `App.jsx` | lohn, chefin | **offen O5** (kein UTF-8-BOM → Umlaute in Excel kaputt) |
 | 11 | DATEV-Export (lib) | `lib/export/datev.js` | lohn | ok (BOM gesetzt) |
 | 12 | Statistik-CSV | `statistik/logic.js` | statistiker, GF | ok (n°88: BOM, Komma, Escaping) |
 | 13 | Verlauf-CSV | `verlauf/csv.js` | admin, GF | ok (Reihenfolge, Spalte Richtigstellung) |
-| 14 | MaDokument, Fahrzeug-Übergabe/QR, Anschläge, AkteAnsicht-Druck, Lohn-Verlauf-PDF | `components/MaDokument.jsx`, `components/QrCode.jsx`, `projekte/components/AkteAnsicht.jsx`, `lohn/export.js` | div. | noch nicht geprüft (Lieferung 2) |
+| 14 | MaDokument / Teilen-Text | `components/MaDokument.jsx`, `lib/dokument/teilen.js` | MA, Sakra | ok |
+| 15 | QR-Etiketten Material | `components/QrCode.jsx` | material | ok (Escaping, UTF-8) |
+| 16 | Anschläge / Aushang | `modules/anschlaege/*` | alle | ok (Gültigkeit TZ, DE/ISO-Datum) |
+| 17 | AkteAnsicht-Druck | `projekte/components/AkteAnsicht.jsx` → Nachweis-Paket | PM, QM | ok (siehe 2) |
+| 18 | Dokumentations-Bücher je Abteilung (17 Bücher, Tag/Monat) | `modules/dokumentation/buecher/*` | je Abteilung | ok: kein rohes ISO, kein „1.234.50 €“, kein undefined/NaN |
+| 19 | LN-Original (FWD, InfraGO), Seitenzahl | `lib/dokument/original/lnw.js` | LN | ok (Original druckt keine Seitenzahl; O6 erledigt) |
+| 20 | Lohn-Verlauf-PDF, Lohn-Monat PDF/Excel/CSV, Verlauf-CSV | `lohn/export.js`, `LohnBereich.jsx`, `lohn/logic.js` | lohn, chefin | **Fehler (gemeldet, an B übergeben)**: 8-h-Aufstockung im Brutto ohne eigene Spalte |
+| 21 | Alle jsPDF-Dokumente (Premium, Vorlagen, Stundenzettel) | `lib/export/pdf.js`, `lib/dokument/pdf.js`, `lohn/nachweisPdf.js` | alle | **Fehler 13** behoben (ı ş ł ż → Müll) |
 
 ## Gefundene und behobene Fehler
 
@@ -39,12 +47,22 @@ Fix) · **offen** = gemeldet, nicht behoben (Frage an Inhaber/Koordinator).
 | 8 | Checkliste-Original-PDF | alle Drucker | Ab 17 Personen: Folgeseiten tragen „Seite 2“ | kopierte Originalseite behält ihre Zahl | Zahl abgedeckt und neu geschrieben | `lib/dokument/__tests__/ckl-r34-die-wiederholte-seite-traegt-ihre-nummer.test.js` |
 | 9 | Wochenplan-Nachricht | Dispo → MA | „1 Einsätze“ | feste Mehrzahl | Singular | `lib/__tests__/r34-plan-nachricht-ein-einsatz.test.js` |
 | 10 | Nachtrag-/Projekt-PDF | PM, GF → Kunde | ISO-Datum, „12.50“, „2.5 h“ | `toFixed`, Rohwerte | `exZahl`, deutsches Datum | `projekte/__tests__/r34-projekt-pdf-deutsch.test.js` |
+| 11 | Kontrolle-Original-PDF | alle | Mit „ı“, „ł“ oder „→“ in Besonderheiten/Bemerkung entsteht gar kein PDF (`WinAnsi cannot encode`) | erste Zeile auf Rohtext gemessen | `sicherText` vor dem Messen | `lib/dokument/__tests__/r34-kontrolle-original-fremde-zeichen.test.js` |
+| 12 | Kontrolle vorbereiten (Schirm) | alle | Aus Postfach/Akte geöffnet (ohne Tag) verschwindet der gespeicherte Bogen, nur „Herunterladen“ bleibt | ohne Tag kein Gabarit | Rückfall auf `gabaritFuerDokument` | `projekte/__tests__/r34-kontrolle-ohne-tag-zeigt-den-bogen.test.js` |
+| 13 | Premium-/Vorlagen-PDF, Stundenzettel | alle | „Kılıç Şahin“ → „K1l1ç ^ahin“, „Łukasz Żółć“ → „Aukasz {óB“ | Helvetica/WinAnsi kennt die Zeichen nicht, jsPDF druckt Müll | `winAnsiSchuetzen` je jsPDF-Instanz (Regel wie `sicherText`) | `lib/export/__tests__/r34-pdf-fremde-namen.test.js` |
+| 14 | Lohn-CSVs (Monat, Verlauf, Grundlage, Kosten) | lohn, chefin | Excel zeigt „MÃ¼ller“ | kein UTF-8-BOM | BOM nur im Download, DATEV ausgenommen (Entscheid a) | `lib/export/__tests__/r34-lohn-csv-bom.test.js` |
+| 15 | Checkliste abzeichnen (Recht) | einsatzleiter, materialwirtschaft | Note 29 nennt sie, Recht fehlte | — | Migration 20261029170000 (vom Koordinator eingespielt); Bänke ⑨d und sim5 ⑪ nachgezogen | `w4-rechte-alle-rollen-pglite` ⑨d, `r34-checkliste-abzeichnen-vor-ort-pglite` |
 
 ## Offene Punkte (Fragen an Inhaber/Koordinator)
 
 - **O1** Checkliste: Spalte IST wird nie befüllt (Verbrauch aus dem Material-Modul wird nicht übergeben). Fremdes Modul.
-- **O2** Rechte: `checkliste_abzeichnen` fehlt für einsatzleiter und material, Note 29 nennt sie als Prüfer vor Ort. Nicht geändert.
+- **O2** erledigt (Fehler 15, Inhaber-Entscheid 27.10).
 - **O3** Checkliste-PDF zeigt abgezeichnete Punkte nicht (OK-Kästchen absichtlich leer). Soll der Ausdruck Name/Zeit zeigen?
 - **O4** Was nicht aufs Original passt (`ausserhalb`), wird nirgends angezeigt.
-- **O5** Lohn-CSVs ohne UTF-8-BOM → „MÃ¼ller“ in Excel. Fix berührt die Empreinte (Décision 28: Text = Prüfsumme). Soll die Prüfsumme den BOM einschließen?
-- **O6** `original/lnw.js` wiederholt Seiten wie die Checkliste; Seitenzahl noch nicht geprüft.
+- **O5** erledigt (Fehler 14, Entscheid a).
+- **O6** erledigt: das LN-Original druckt keine Seitenzahl.
+- **O7** Kontrolle: zu lange Texte werden mit „…“ gekürzt, `ausserhalb.gekuerzt` liest kein Schirm (gilt auch für die Checkliste, O4). Wo soll der Hinweis erscheinen?
+- **O8** Kontrolle Abschnitt 7: das Original hat zwei Antwortbereiche (SA belehrt / Sicherungsposten belehrt), die App nur einen (`bemerkung_7`). Erst relevant, wenn Bemerkungen in der App erfasst werden.
+- **O9** Rechte QM: QM schreibt laut roles.js/Migrationen noch `qm_freigabe` (und laut Kommentar nichtkonformitaet*, akte, audit_mappe, nachfassen) — Inhaber-Vorgabe nennt nur dokumentation, koordination, checkliste_abzeichnen. Nicht geändert.
+- **O10** Lohn-Exporte ohne Spalte für die 8-h-Aufstockung → an B übergeben (Koordinator 27.10).
+- **O11** Texte „1 Tage“, „1 Schichten“ (feste Mehrzahl) in rund 40 Meldungs-/Buchtexten verschiedener Module; nur die Wochenplan-Nachricht ist korrigiert.
