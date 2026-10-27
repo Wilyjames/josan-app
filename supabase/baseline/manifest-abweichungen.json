@@ -936,6 +936,24 @@
       "funktion:kvs_verf_wert(p_e jsonb)",
       "koerper:kvs_dokumentationen_stand(p_e jsonb)",
       "koerper:kvs_verf_wert(p_e jsonb)"
+    ],
+    "20261027104400": [
+      "constraint:kv_dateien_stand.kv_dateien_stand_pkey",
+      "funktion:kv_dateien_stand_folgen()",
+      "index:kv_dateien_stand_pkey",
+      "koerper:kv_dateien_stand_folgen()",
+      "policy:kv_dateien_stand.kv_dateien_stand_lesen",
+      "recht:kv_dateien_stand anon",
+      "recht:kv_dateien_stand authenticated",
+      "recht:kv_dateien_stand service_role",
+      "spalte:kv_dateien_stand.bytes",
+      "spalte:kv_dateien_stand.key",
+      "spalte:kv_dateien_stand.sha256",
+      "spalte:kv_dateien_stand.updated_at",
+      "spalte:kv_dateien_stand.version",
+      "tabelle:kv_dateien_stand",
+      "trigger:app_state.trg_96_kv_dateien_stand",
+      "trigger:app_state.trg_96_kv_dateien_stand_weg"
     ]
   }
 }

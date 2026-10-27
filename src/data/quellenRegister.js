@@ -373,6 +373,19 @@ export const KV_SPIEGEL = Object.freeze({
   ...KV_SPIEGEL_KV4,
 });
 
+/** W2 Stufe D + W4 Storage (27.10.2026) — LES BINAIRES. `file:*`/`foto:*`
+ *  font foi au KV ; le bucket privé `kv-dateien` en tient la copie quand
+ *  `read_from.dateien` = dual|storage (hors des dix-neuf domaines : un
+ *  interrupteur par famille de clés, lib/dateienSpeicher.js). En `storage`,
+ *  la lecture prend l'objet seulement s'il porte l'empreinte serveur
+ *  (`kv_dateien_stand`, tenue par déclencheur) ; sinon le KV. */
+export const DATEIEN_QUELLE = Object.freeze({
+  quelle: "kv:file:<id> + kv:foto:<id>", autoritativ: "kv", kopie: "storage:kv-dateien",
+  empreinte: "tabelle:kv_dateien_stand", schalter: "read_from.dateien",
+  migrationen: ["20261027030000_dateien_storage_bucket.sql", "20261027104400_w4_dateien_stand.sql"],
+  code: [{ datei: "src/lib/dateienAnbindung.js", muster: "from\\(\"kv_dateien_stand\"\\)" }],
+});
+
 // Interrupteur de banc : il ne se pose QUE dans un test (jamais persisté,
 // jamais lu d'un drapeau). Le registre reste la seule décision de l'équipe.
 const _bankUeberschreibung = new Map();

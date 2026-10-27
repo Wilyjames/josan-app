@@ -410,6 +410,8 @@ Le seul lecteur est Diagnose (vue master = administrator).
 
 Coupé par défaut : sans `app_config.read_from.dateien`, rien ne change.
 
+> **W4 (27.10.2026, `fix/w4-storage`)** : la fraîcheur se juge désormais par l'empreinte serveur (`kv_dateien_stand`, migration 20261027104400) et non plus par la version — un `upsert` change la valeur sans changer la version ; l'objet est la valeur KV telle quelle ; lecture par URL signées en lot. Voir `docs/W4-STORAGE.md`, qui remplace le tableau ci-dessous.
+
 **Où l'on branche, et pourquoi.** Les binaires ne passent pas tous par
 `lib/files.js` (`saveFile`/`getFile`) ni par `fotoLader.js` : `ln/`,
 `dateien/`, `demo/global.js`, `backup.js` et l'avatar de `legacy/App.jsx`
