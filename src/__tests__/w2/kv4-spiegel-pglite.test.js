@@ -134,10 +134,20 @@ const FAELLE = [
       expect((await eins("select count(*)::int n from public.notifications")).n).toBe(0);
     },
   },
+  ...[["geo", "geo:0766eb320b6a12e6", { lat: 49.0, lon: 8.4 }, { lat: 49.1, lon: 8.4 }],
+    ["geoadr", "geoadr:bda36b0d", { strasse: "Weg", hausnummer: "1", plz: "76131", ort: "K", punkt: { lat: 49, lon: 8 } }, { strasse: "Weg", plz: "76131" }],
+    ["route", "route:44b874df", 12.5, 13]].map(([dom, key, a, b]) => ({
+    dom, key, tabelle: "geo_cache", praefix: dom + ":", a, b, n: [1, 1], illisible: false,
+    zaehle: "select count(*)::int n from public.geo_cache where key = $1 and kv_version is not null",
+    verfaelsche: "update public.geo_cache set value = '{\"faux\":1}' where key = $1",
+    pruefe: async () => expect((await eins("select value from public.geo_cache where key = $1", [key])).value).toEqual(a),
+  })),
 ];
 
-const zeilen = async (f) => (await eins(f.zaehle || `select count(*)::int n from public.${f.tabelle} where quelle = $1`,
-  f.zaehle ? [] : [f.key])).n;
+const zeilen = async (f) => {
+  const sql = f.zaehle || `select count(*)::int n from public.${f.tabelle} where quelle = $1`;
+  return (await eins(sql, sql.includes("$1") ? [f.key] : [])).n;
+};
 
 beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
@@ -203,6 +213,13 @@ describe.each(FAELLE)("Plan KV · lot 4 · $dom ($key → $tabelle)", (f) => {
 
   it("④ illisible : le KV s'écrit quand même, l'erreur est notée", async () => {
     const vorher = await fehler(f.dom);
+    if (f.illisible === false) {
+      // une clé = une valeur : toute valeur JSON se recopie telle quelle (app_state refuse le non-JSON)
+      await kv(f.key, "\"kaputt\"");
+      expect(await fehler(f.dom)).toBe(vorher);
+      expect(await paritaet(f.dom)).toMatchObject({ fehlt: 0, abweichend: 0 });
+      return;
+    }
     await kv(f.key, f.illisible || "\"kaputt\"");
     expect((await eins("select value from public.app_state where key = $1", [f.key])).value).toBe(f.illisible || "\"kaputt\"");
     expect(await fehler(f.dom)).toBe(vorher + 1);
@@ -212,7 +229,8 @@ describe.each(FAELLE)("Plan KV · lot 4 · $dom ($key → $tabelle)", (f) => {
   it("⑤ backfill puis parité : 0 écart", async () => {
     await schalter(f.dom, "aus");
     await kv(f.key, f.a);                                  // éteint : la table a du retard
-    if (f.zaehle) await db.query(`update public.${f.tabelle} set daten = '{"faux":1}' where daten is not null`);
+    if (f.verfaelsche) await db.query(f.verfaelsche, [f.key]);
+    else if (f.zaehle) await db.query(`update public.${f.tabelle} set daten = '{"faux":1}' where daten is not null`);
     else await db.query(`update public.${f.tabelle} set daten = '{"faux":1}' where quelle = $1`, [f.key]);
     const r = (await eins("select public.kv_spiegel_angleichen($1, true) r", [f.dom])).r;
     expect(r.paritaet).toMatchObject({ fehlt: 0, ueberzaehlig: 0, abweichend: 0, unlesbar: 0, kv: f.n[0] });

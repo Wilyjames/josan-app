@@ -422,12 +422,27 @@
       "koerper:kvs_notifstatus_lesbar(p_text text)",
       "koerper:kvs_notifstatus_paritaet()",
       "spalte:akten.daten",
-      "spalte:akten.kv_version",
       "spalte:notification_quittungen.daten",
-      "spalte:notification_quittungen.kv_version",
       "spalte:psa_quittungen.daten",
+      "spalte:wochenplan_versand.daten"
+    ],
+    "20261027010900": [
+      "funktion:kv_lesbar_json(p_text text)",
+      "funktion:kvs_geo_cache(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_geo_cache_paritaet(p_domaene text, p_praefix text)",
+      "funktion:kvs_geo_paritaet()",
+      "funktion:kvs_geoadr_paritaet()",
+      "funktion:kvs_route_paritaet()",
+      "koerper:kv_lesbar_json(p_text text)",
+      "koerper:kvs_geo_cache(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_geo_cache_paritaet(p_domaene text, p_praefix text)",
+      "koerper:kvs_geo_paritaet()",
+      "koerper:kvs_geoadr_paritaet()",
+      "koerper:kvs_route_paritaet()",
+      "spalte:akten.kv_version",
+      "spalte:geo_cache.kv_version",
+      "spalte:notification_quittungen.kv_version",
       "spalte:psa_quittungen.kv_version",
-      "spalte:wochenplan_versand.daten",
       "spalte:wochenplan_versand.kv_version"
     ]
   }

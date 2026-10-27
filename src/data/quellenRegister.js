@@ -374,6 +374,9 @@ export const KV_SPIEGEL = Object.freeze({
   psaq: { quelle: "kv:state:psaq", tabelle: "psa_quittungen", migration: "20261027010600_kvs_psaq.sql" },
   wa: { quelle: "kv:state:wa", tabelle: "wochenplan_versand", migration: "20261027010700_kvs_wa.sql" },
   notifstatus: { quelle: "kv:state:notifstatus", tabelle: "notification_quittungen", migration: "20261027010800_kvs_notifstatus.sql" },
+  geo: { quelle: "kv:geo:<empreinte>", tabelle: "geo_cache", migration: "20261027010900_kvs_geo.sql" },
+  geoadr: { quelle: "kv:geoadr:<empreinte>", tabelle: "geo_cache", migration: "20261027010900_kvs_geo.sql" },
+  route: { quelle: "kv:route:<empreinte>", tabelle: "geo_cache", migration: "20261027010900_kvs_geo.sql" },
   // ↑ Lot 4 — fin
 });
 
