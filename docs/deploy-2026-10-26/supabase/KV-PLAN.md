@@ -249,6 +249,52 @@ Mise en route d'un domaine : la même que plus haut (`kv-spiegel.mjs schalter <d
 `anwenden`, puis `paritaet`), un domaine à la fois ; pour le registre des documents,
 `dokumentregister` avant `dokumentregister_zeiger`.
 
+### Lot 4 — chemin de réunion : UNE table par entité, pas de double tenue
+
+Une table `*_kv_*` est un **échafaudage**, pas une seconde maison. Elle sert à observer
+(miroir allumé, parité 0) jusqu'à la bascule de lecture du module, puis elle disparaît ou
+devient elle-même LA table. À aucun moment deux tables ne portent la même entité comme
+vérité : avant la bascule, la vérité est le KV ; après, c'est la table finale.
+
+Chemin commun, un domaine à la fois :
+
+1. **Observer** : `schalter <dom> an`, `anwenden`, `paritaet` → 0 écart pendant la période
+   d'observation. La table `*_kv_*` est complète et suit chaque écriture.
+2. **Reprendre dans la table finale** (une fois, idempotent, SQL de déploiement) : chaque ligne
+   `*_kv_*` devient une ligne de la table de processus, identifiée par
+   `source_key = '<quelle>|<eintrag_id>'` (le pont que les tables du 12.09 portent déjà). On lit
+   `daten`, pas le KV : la correspondance est celle des reprises du 12.09, mais en **upsert**
+   (elles faisaient `do nothing`). Les déclencheurs métier de la table finale se tranchent ICI,
+   domaine par domaine, une fois, devant le Inhaber : les laisser jouer (p. ex. le chiffre
+   d'affaires de `trg_45_erloes`, voulu quand la table devient la vérité) ou les tenir pendant la
+   reprise seulement (`josan.intern = 'on'` là où la fonction l'écoute ; sinon, désactivation
+   du déclencheur dans la transaction de reprise). Jamais une cloche pour un fait déjà connu.
+3. **Basculer la lecture** : `read_from.<module> = tables` ; l'écran lit la table finale.
+   Parité `*_kv_*` ↔ table finale = 0 exigée avant.
+4. **Couper l'écrivain KV** : le repository écrit la table finale (porte RPC par ligne) et plus
+   la clé ; le miroir n'a plus rien à suivre.
+5. **Démonter** : `delete from kv_spiegel_quellen where domaene = '<dom>'`,
+   `kv_spiegel_ausloeser_bauen()`, `drop table <dom>_kv_*`. Il reste une table par entité.
+
+Table finale de chaque échafaudage :
+
+| Table `*_kv_*` | Table finale (étape 2) | Ce qui se tranche à l'étape 2 |
+|---|---|---|
+| `chat_kv_nachrichten` | `konversationen` (par `source_key` = konvId) + `nachrichten` (`source_id`) + `nachricht_lesungen` (`gelesenVon`) | `trg_04_nachricht_basis` force l'auteur : la reprise pose `autor_id` / `von_ma_id` depuis `vonId` sous `josan.intern` ; `state:msgs` devient le fil `abteilung` de chaque homme |
+| `ln_kv_nachweise` | `leistungsnachweise` + `ln_baustellen` / `ln_dateien` / `ln_entscheidungen` (`uebernahme_ln_kv` en upsert) | aucun déclencheur métier ; la bascule = `read_from.ln = tables` |
+| `ln_kv_anfragen` | `ln_anfragen` + `ln_anfrage_empfaenger` (+ `ln_anfrage_mahnungen` : le compte, pas des relances inventées) | aucun |
+| `ma_kv_qualis` | `ma_nachweise` (`source_key = 'qualis:<id>'`) | à faire APRÈS la décision Personalakte (deux sources pour `ma_nachweise`) |
+| `lohnkosten_kv_perioden` | **elle-même** : aucune table de processus n'existe ; renommée `lohnkosten_perioden`, `quelle`/`teil` retirées, `periode` en clé primaire, écrite par une RPC | aucun |
+| `koordination_kv_eintraege` | `todos` (+ `todo_*`), `ziele`, `berichte` ; `entscheidungen` / `entscheidungAufschuebe` : **elle-même**, renommée `koordination_entscheidungen` (pas de table de processus) | `trg_60_zuweisung` sur `todos` : TENU pendant la reprise (les tâches existent déjà, aucune cloche) ; `trg_20_todo_rolle` joue (il contrôle) |
+| `notation_kv_eintraege` | `stellungnahmen`, `ma_bewertung_ereignis`, `notation_regeln` (`uebernahme_notation` en upsert) ; `notenVorschlaege` : elle-même, renommée, s'il n'y a pas de table | `trg_60_stell_aktiv` : TENU pendant la reprise (la note ne baisse pas deux fois pour le même fait), puis joue |
+| `rechnung_kv_eintraege` | `rechnung_register_importe` / `rechnung_register_zeilen` (`rows`, `stand`) et `rechnung_zuordnungen` | `trg_45_erloes` : décision du Inhaber — le chiffre d'affaires se recalcule quand la table devient la vérité |
+
+Les tables EXISTANTES déjà miroitées (`akten`, `psa_quittungen`, `wochenplan_versand`,
+`notification_quittungen`, `geo_cache`, `dokumentationen`, `dokumentregister*`, `lohn_*`,
+`bestaetigung_erinnerungen`, `bareme`) sont déjà la table finale : pour elles, les étapes 2 et 5
+se réduisent à retirer le miroir après la bascule ; `daten` et `kv_version` peuvent rester
+(ou partir avec le miroir).
+
 ## Rollback
 
 En tête de chaque migration. Couper un miroir :
