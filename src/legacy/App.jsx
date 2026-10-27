@@ -6244,7 +6244,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
     // « Rechnungen − Lohn − Kraftstoff » propre au Cockpit. Sans Erlös ni coût mesuré : rien.
     // (une semaine sans mesure compte 0 dans le trait, comme avant).
     const gw=trendErg&&trendErg.some(e=>e&&e.res&&e.res.summe&&(+e.res.summe.erloes||+e.res.summe.kosten))?trendErg.map(e=>(e&&e.res&&e.res.summe?+e.res.summe.gewinn||0:0)):null;
-    return{wks,hs,gw};},[data,trendErg]);
+    return{wks,hs,gw,gwLohnFehlt:(trendErg||[]).filter(e=>e&&e.lohnFehlt).length};},[data,trendErg]);   /* R3.3 : semaines sans Lohn (ni taux ni agrégat) — pas de Gewinn, et on le dit */
   const withE=[...new Set(E.map(e=>e.name))];
   // ============================================================
   //  SCÉNARIO S003/S011 (campagne 150, 08.08) — LE COCKPIT COMPTAIT SUR
@@ -6457,9 +6457,9 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
           est l'étiquette de la maison : 800, capitales larges, deux thèmes. */}
       <div className="fns trend-lbl">{tt("NETTO-STUNDEN / WOCHE")}</div>
       <Spark values={trend.hs} color={C.prim} h={42}/>
-      {trend.gw&&rechtOderStandard("sonder.gewinn_sehen",drole||"",["master","chefin"])&&<><div className="fns trend-lbl zweit">{tt("GEWINN / WOCHE (Statistik: Erlös − alle Kosten)")}</div>
-        <Spark values={trend.gw.map(x=>Math.max(0,x))} color={C.green} h={42}/>
-        {trend.gw.some(x=>x<0)&&<div className="hint">{tt("Wochen mit Verlust erscheinen im Balken als 0 — Details in der Statistik (Rentabilität je Baustelle).")}</div>}</>}
+      {(trend.gw||trend.gwLohnFehlt>0)&&rechtOderStandard("sonder.gewinn_sehen",drole||"",["master","chefin"])&&<><div className="fns trend-lbl zweit">{tt("GEWINN / WOCHE (Statistik: Erlös − alle Kosten)")}</div>
+        {trend.gw&&<Spark values={trend.gw.map(x=>Math.max(0,x))} color={C.green} h={42}/>}{trend.gwLohnFehlt>0&&<div className="hint">{trend.gwLohnFehlt} {tt("Woche(n): Lohn noch nicht berechnet — Gewinn nicht angezeigt (erscheint, sobald jemand mit Lohnsätzen die Woche in der Statistik öffnet).")}</div>}
+        {trend.gw&&trend.gw.some(x=>x<0)&&<div className="hint">{tt("Wochen mit Verlust erscheinen im Balken als 0 — Details in der Statistik (Rentabilität je Baustelle).")}</div>}</>}
       <div className="spark-legend"><span>{trend.wks[0]?.tag||""}</span><span>{trend.wks[trend.wks.length-1]?.tag||""}</span></div>
     </Sec>}
   </div>);
@@ -17243,7 +17243,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     const flopB=topB.slice(-1)[0];const best=topB[0];
 
     let t=mode==="woche"?`JOSAN-BAHNBETRIEB · WOCHENBERICHT ${String(label).toUpperCase()}\n\n`:`JOSAN-BAHNBETRIEB · MONATSBERICHT ${monthLabel(selM).toUpperCase()}\n\n`;
-    t+=SE?`ERGEBNIS (Statistik)\n${label}: Erlös ${euro(SE.erloes)} · alle Kosten ${euro(SE.kosten)} → GEWINN ${euro(gw)}${marge!=null?` (Marge ${marge} %)`:""}.\n`:`ERGEBNIS\n${label}: Gewinn nicht gemessen — die Statistik hat für diesen Zeitraum nichts berechnet.\n`;
+    t+=SE?`ERGEBNIS (Statistik)\n${label}: Erlös ${euro(SE.erloes)} · alle Kosten ${euro(SE.kosten)} → GEWINN ${euro(gw)}${marge!=null?` (Marge ${marge} %)`:""}.\n`:`ERGEBNIS\n${label}: Gewinn nicht gemessen — ${erg&&erg[0]&&erg[0].lohnFehlt?"Lohn noch nicht berechnet (kein Lohnkosten-Stand für diesen Zeitraum).":"die Statistik hat für diesen Zeitraum nichts berechnet."}\n`;
     if(prev&&mode!=="woche"){const d=cur.ein-prev.ein;t+=`Einnahmen ${d>=0?"+":""}${euro(d)} gegenüber Vormonat.\n`;}
     if(vorjahr&&mode!=="woche")t+=`Vorjahresmonat: ${euro(vorjahr.ein)} eingegangen (${vorjahr.n} Rechnungen) → ${sum.ein>=vorjahr.ein?"+":""}${euro(sum.ein-vorjahr.ein)}.\n`;
     t+=`Geleistet: ${sum.h.toFixed(1)} Netto-Stunden${SE?` · Lohn ${euro(SE.lohn)} · Kraftstoff ${euro(SE.kraftstoff)} · übrige Kosten ${euro(Math.round((SE.kosten-SE.lohn-SE.kraftstoff)*100)/100)}`:""}.\n\n`;
@@ -17251,7 +17251,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     if(flopB&&flopB.gewinn<0)t+=`VERLUSTBAUSTELLE: ${flopB.baustelle} (${euro(flopB.gewinn)}) — prüfen.\n`;
     if(radar.length)t+=`\nHINWEISE\n${radar.map(r=>"• "+r.t).join("\n")}\n`;
     t+=`\nStand: ${new Date().toLocaleDateString(activeLocale())} · Quelle: Einsatzplanung + Rechnungsausgang${rechnreg&&rechnreg.stand?` (Register vom ${new Date(rechnreg.stand).toLocaleDateString(activeLocale())})`:""}`;
-    return t;},[proMonat,selM,sum,SE,SZ,G,radar,vorjahr]);
+    return t;},[proMonat,selM,sum,SE,SZ,G,radar,vorjahr,erg]);
   const copyB=async()=>{try{await navigator.clipboard.writeText(bericht);}catch{
     const ta=document.createElement("textarea");ta.value=bericht;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();}
     toast(tt("Bericht kopiert"));};
@@ -17497,7 +17497,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     {tab==="blick"&&<>
     <div className="kpis big">
       <Kpi l={"Eingegangen (netto) "+label} v={euro(sum.ein)} c={C.green}/>
-      <Kpi l={"GEWINN "+label} v={SE?euro(SE.gewinn):tt("nicht gemessen")} c={SE&&SE.gewinn<0?C.red:C.green} onOpen={kannStatistik?()=>goto("rentab"):undefined}/>
+      <Kpi l={"GEWINN "+label} v={SE?euro(SE.gewinn):(erg&&erg[0]&&erg[0].lohnFehlt?tt("Lohn noch nicht berechnet"):tt("nicht gemessen"))} c={SE&&SE.gewinn<0?C.red:C.green} onOpen={kannStatistik?()=>goto("rentab"):undefined}/>
       <Kpi l="Marge" v={SE&&SE.marge!=null?Math.round(SE.marge)+" %":"–"} c={SE&&SE.gewinn<0?C.red:C.green}/>
       <Kpi l="Lohn" v={SE?euro(SE.lohn):"–"}/>
       <Kpi l="Kraftstoff" v={SE&&SE.kraftstoff?euro(SE.kraftstoff):"–"} c={C.amber}/>

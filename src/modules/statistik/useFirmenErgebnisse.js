@@ -14,7 +14,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useStatistik } from "./hooks.js";
 import { useFirmenQuellen } from "./firmenQuellen.js";
 import { LOHNKOSTEN_QK, lohnkostenRepository } from "./lohnkosten.js";
-import { firmenErgebnisse } from "./firmenkosten.js";
+import { firmenErgebnisse, ohneLohnKeinGewinn } from "./firmenkosten.js";
 
 const ankerText = (a) => (a instanceof Date ? a.toISOString() : String(a || ""));
 
@@ -26,7 +26,8 @@ export function useFirmenErgebnisse({ data, fin, fuelwk, rechnreg, ist, perioden
   return useMemo(() => {
     if (!data || !data.weeks || !data.weeks.length || !(perioden || []).length) return null;
     try {
-      return firmenErgebnisse({ data, fin, fuelwk, rechnreg, ist, st, quellen: fkQ.data, lohnAgregate: lkQ.data, perioden });
+      // R3.3 : sans Lohn (ni taux ni agrégat déposé), pas de Gewinn affiché — il serait trop haut.
+      return ohneLohnKeinGewinn(firmenErgebnisse({ data, fin, fuelwk, rechnreg, ist, st, quellen: fkQ.data, lohnAgregate: lkQ.data, perioden }));
     } catch (e) {
       console.warn("[statistik] firmenErgebnisse", e);
       return null;

@@ -589,6 +589,7 @@ export function AufgabeKarte({ t, td, wer, toast }) {
     catch (e) { toast && toast(tt(e.message), "err"); return false; }
   };
   const zugewiesen = t.quelle === "zugewiesen";
+  const abgeschlossen = ["geprueft", "storniert", "verworfen"].includes(t.status);
   const anzahlMsg = (t.nachrichten || []).length;
   return (
     <div className={"kf-item " + st.farbe}>
@@ -643,7 +644,10 @@ export function AufgabeKarte({ t, td, wer, toast }) {
         </div>}
 
       <div className="kf-lt-akt no-print">
-        {t.status !== "in_arbeit" && t.status !== "erledigt" &&
+        {/* R3.3 — une tâche close (geprüft, storniert, verworfen) n'offre plus
+            « In Arbeit » / « Erledigt » au porteur : la même règle que la ligne
+            du Teamleiter (TeamleiterBereich, AufgabeZeile). */}
+        {t.status !== "in_arbeit" && t.status !== "erledigt" && !abgeschlossen &&
           <button className="btn-ghost sm" onClick={() => wrap(() => td.todoStatus({ id: t.id, status: "in_arbeit" }), "Aufgabe aktualisiert")}>▶ {tt("In Arbeit")}</button>}
         {/* 04.09.2026 (20 h 00) — « ERLEDIGT » EST UNE RÜCKMELDUNG. Le geste ne
             change pas de nom ni de place ; ce qui change, c'est qu'il PARLE :
@@ -651,7 +655,7 @@ export function AufgabeKarte({ t, td, wer, toast }) {
             `rolle` de la session lui dit qui rend compte (il refuse un service
             tiers). Le toast le dit aussi, sinon le porteur croirait avoir
             simplement coché une case. */}
-        {t.status !== "erledigt" &&
+        {t.status !== "erledigt" && !abgeschlossen &&
           <button className="btn-ghost sm" onClick={() => wrap(() => td.todoStatus({ id: t.id, status: "erledigt", rolle: wer.rolle }),
             t.zugewiesenVon || t.gesetztVon ? "Erledigt gemeldet — der Auftraggeber prüft" : "Aufgabe erledigt")}>✓ {tt("Erledigt")}</button>}
         {t.status === "erledigt" &&

@@ -386,6 +386,13 @@ function abschliessen(z, ctx) {
       wirkung: hatte ? { art: WIRKUNG.LEEREN } : KEINE,
     };
   }
+  // 27.10.2026 · R3.3 — UNVERAENDERT IST KEINE EINGABE. Wer nur durch die
+  // Zelle geht (blur, Tab, Enter ohne Markierung), hat nichts gewaehlt: ein
+  // alter Name (« Ali », nicht mehr im Stamm) wurde sonst per Teiltreffer
+  // still auf eine andere Person (« Alina Schmidt ») umgeschrieben.
+  if (clean(z.text) === clean(c.aktuell)) {
+    return { zustand: { text: z.text, offen: false, markiert: -1, refus: "", refusGrund: "" }, wirkung: KEINE };
+  }
   if (r.eindeutig) return posen(r.eindeutig, c);
   if (r.mehrdeutig) {
     // AUCUNE ERREUR : la question reste posée, la liste reste ouverte, et

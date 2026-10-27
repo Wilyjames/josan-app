@@ -16,7 +16,7 @@ import { clean, euro, prozent, zahlAusDe } from "../../lib/format.js";
 // c'est précisément la médiane qui décide ici si un chantier est « au-dessus
 // des autres » — deux médianes, deux verdicts.
 import { isoWeek } from "../../lib/dates.js";
-import { median } from "./logic.js";
+import { median, inPeriode } from "./logic.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -1335,4 +1335,24 @@ export function startBaustelle(zeilen = [], gemerkt = "") {
   if (gemerkt && (!zeilen.length || zeilen.some((r) => r.baustelle === gemerkt))) return gemerkt;
   const defizit = zeilen.find((r) => r.defizit) || zeilen.find((r) => r.erloesFehlt);
   return (defizit || zeilen[0] || { baustelle: "" }).baustelle;
+}
+
+// ============================================================
+//  R3.3 — LES HEURES ET LES SCHICHTEN NON CONFIRMÉES D'UNE PÉRIODE.
+//  Le cockpit divisait les coûts DE LA PÉRIODE par les heures de TOUS les
+//  temps (« Kosten je Mitarbeiterstunde »), et comptait les Schichten non
+//  confirmées d'autres mois. Les deux se lisent désormais sur la période
+//  affichée. Clé : le nom de Baustelle en minuscules (celle du cockpit).
+// ============================================================
+export function einsatzKennzahlenJeBaustelle({ einsaetze = [], periode = "jahr", anker = new Date() } = {}) {
+  const stunden = Object.create(null);
+  const unbestaetigt = Object.create(null);
+  for (const e of einsaetze || []) {
+    if (!e || !inPeriode(e.date, periode, anker)) continue;
+    const k = clean(e.baustelle).toLowerCase();
+    if (!k) continue;
+    if (e.unbestaetigt) unbestaetigt[k] = (unbestaetigt[k] || 0) + 1;
+    if (e.wirk && e.wirk.zaehlt && +e.net > 0) stunden[k] = (stunden[k] || 0) + e.net / 60;
+  }
+  return { stunden, unbestaetigt };
 }
