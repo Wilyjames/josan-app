@@ -70,6 +70,9 @@ async function als(db, wer, fn) {
  *  insert si la clé n'existe pas. Rend { ok, code, message }. */
 export async function schreiben(db, wer, key, value) {
   const vor = await lesen(db, key);
+  // 27.10.2026 (intégration 3.1→3.2) : ligne cachée par 040750/040770 → la
+  // porte du magasin (supabase.js set) écrit sur la part, comme le client.
+  if (vor && await verborgen(db, wer, key)) return eigenSetzen(db, wer, key, value, vor.version);
   try {
     await als(db, wer, async () => {
       if (vor) {
@@ -89,6 +92,7 @@ export async function schreiben(db, wer, key, value) {
 
 /** Le « Ganz-Ersetzen » par REST : upsert aveugle de la valeur entière. */
 export async function upsert(db, wer, key, value) {
+  if (await lesen(db, key) && await verborgen(db, wer, key)) return eigenSetzen(db, wer, key, value, null);
   try {
     await als(db, wer, () => db.query(`insert into public.app_state (key, value) values ($1, $2)
                                         on conflict (key) do update set value = excluded.value`, [key, JSON.stringify(value)]));
@@ -98,6 +102,8 @@ export async function upsert(db, wer, key, value) {
 
 /** Lecture-modification-écriture du client : fn reçoit la valeur fraîche. */
 export async function aendern(db, wer, key, fn, leer = null) {
+  // ligne cachée : l'écran ne voit que SA part (eigen_lesen) et écrit sur elle
+  if (await lesen(db, key) && await verborgen(db, wer, key)) return eigenAendern(db, wer, key, fn);
   const vor = await lesen(db, key);
   return schreiben(db, wer, key, fn(structuredClone(vor ? vor.value : leer)));
 }
@@ -119,6 +125,20 @@ export async function eigenAendern(db, wer, key, fn) {
     const wert = fn(structuredClone(vor ? vor.value : null));
     await als(db, wer, () => db.query("select public.app_state_eigen_schreiben($1, $2, $3)",
       [key, JSON.stringify(wert), vor ? vor.version : null]));
+    return { ok: true };
+  } catch (e) { return { ok: false, code: e.code, message: String(e.message || e) }; }
+}
+
+/** 27.10.2026 — la ligne existe mais la RLS la cache à `wer` (clé partagée
+ *  lue par sa part : kvEigen.js EIGEN_SCHLUESSEL). */
+export async function verborgen(db, wer, key) {
+  const { EIGEN_SCHLUESSEL } = await import("../../lib/kvEigen.js");
+  if (!EIGEN_SCHLUESSEL.includes(String(key).replace(/^demo:/, ""))) return false;
+  return als(db, wer, async () => !(await db.query("select 1 from public.app_state where key = $1", [key])).rows.length);
+}
+async function eigenSetzen(db, wer, key, value, version) {
+  try {
+    await als(db, wer, () => db.query("select public.app_state_eigen_schreiben($1, $2, $3)", [key, JSON.stringify(value), version]));
     return { ok: true };
   } catch (e) { return { ok: false, code: e.code, message: String(e.message || e) }; }
 }

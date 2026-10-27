@@ -117,9 +117,26 @@ describe("la projection : la part tenue passe, le reste garde la base", () => {
   });
 });
 
+describe("sans compte (service, scripts du Deploy-Agent) : la ligne entière, rien ne se perd (020700)", () => {
+  // 27.10.2026 : trg_17 se tait sans session — claims vides (migration, psql) ou service_role.
+  const GANZ = (s) => ({ ...G.dispoPin(G.maEmail(G.vertrag(G.fuelBudget(s)))), loehne: { "anna-a": 20 } });
+  for (const [art, claims] of [["sans claims", ""], ["service_role", JSON.stringify({ role: "service_role" })]]) {
+    it(`${art} : upsert de la valeur entière, chaque champ arrive`, async () => {
+      await setzen(db, "app:stammdaten", SD());
+      await db.query("select set_config('request.jwt.claims', $1, false)", [claims]);
+      try {
+        await db.query(`insert into public.app_state (key, value) values ('app:stammdaten', $1)
+                        on conflict (key) do update set value = excluded.value`, [JSON.stringify(GANZ(SD()))]);
+      } finally { await db.query("select set_config('request.jwt.claims', '', false)"); }
+      expect((await lesen(db, "app:stammdaten")).value).toEqual(GANZ(SD()));
+    });
+  }
+});
+
 describe("ROUGE sans la migration", () => {
   it("sans 20261028020400 : l'Einsatzleiter change l'e-mail ; la Lohnbuchhaltung, refusée sur la clé, ne pose pas le contrat", async () => {
-    const roh = await r32Base({ ohne: [MIGRATION] });
+    // 020700 (la porte eigen suit app_state_feld_oeffnet) s'appuie sur 020400 : elle part avec.
+    const roh = await r32Base({ ohne: [MIGRATION, "20261028020700_r32_feldprojektion_eigen.sql"] });
     try {
       await setzen(roh, "app:stammdaten", SD());
       ok(await aendern(roh, "einsatzleiter", "app:stammdaten", G.maEmail), "einsatzleiter");

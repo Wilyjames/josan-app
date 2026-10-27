@@ -47,7 +47,9 @@ function sql(text, params) {
     await db.exec("set role authenticated");
     try { return { rows: (await db.query(text, params)).rows, error: null }; }
     catch (e) { return { rows: null, error: { code: e.code || "XX000", message: String(e.message || e) } }; }
-    finally { await db.exec("reset role"); }
+    // 27.10.2026 : la session ne survit pas à la requête — sinon `roh()` (superuser)
+    // hérite des claims du dernier compte et trg_15 le prend pour un MA.
+    finally { await db.exec("reset role"); await db.query("select set_config('request.jwt.claims', '', false)"); }
   });
 }
 const status = (e) => (!e ? 200 : e.code === "42501" ? 403 : e.code === "23505" ? 409 : e.code === "42P01" || e.code === "42883" ? 404 : 400);
@@ -375,12 +377,19 @@ describe("W4 · smoke par profil (vrais repositories, RLS de PGlite)", () => {
     for (const k of ["state:material", "state:anschlaege", "state:anschlag_lesungen", "state:koordination"])
       await roh("insert into public.app_state (key, value, version) values ($1, '{}', 1) on conflict (key) do nothing", [k]);
     // Verwaltung, mitarbeiterEntfernt : fuhrpark et material (hors porte de ces domaines)
+    // 27.10.2026 (3.2) : depuis Dokumente & Befähigungen, le Führerschein n'est plus
+    // touché — il faut une période ouverte d'Anna pour que le geste écrive.
+    const fp = await voll("state:fuhrpark");
+    fp.zuordnungen = [...(fp.zuordnungen || []), { id: "z-r31", fahrzeugId: "f2", mitarbeiterId: "ma-1",
+      mitarbeiterName: "Anna Muster", von: "2026-10-01T08:00:00Z", bis: null }];
+    await roh("update public.app_state set value = $2, version = version + 1 where key = $1", ["state:fuhrpark", JSON.stringify(fp)]);
     const fVorher = JSON.stringify(await voll("state:fuhrpark"));
     await als(DU.verwaltung, async () => {
       await FP.mitarbeiterEntfernt("ma-1", "Verwaltung");
       await MR.mitarbeiterEntfernt("ma-1", "Verwaltung", "Anna Muster");
     });
     expect(JSON.stringify(await voll("state:fuhrpark"))).not.toBe(fVorher);
+    expect((await voll("state:fuhrpark")).zuordnungen.find((z) => z.id === "z-r31").bis).toBeTruthy();
     // Durchführung → notation (teamleiter n'a pas « notation »)
     await als(DU.teamleiter, () => NO.bewertungEinmalig({ mitarbeiterId: "ma-2", quelle: "durchfuehrung", delta: -1,
       refTabelle: "r31", refId: "r31-1", notiz: "R3.1", erstelltVon: "Teamleiter" }));
@@ -393,7 +402,12 @@ describe("W4 · smoke par profil (vrais repositories, RLS de PGlite)", () => {
     await als(DU.lnb, () => AN.alsGelesen({ id, leserId: "lnb", wann: "2026-10-27T10:00:00Z" }));
     expect(JSON.stringify(await voll("state:anschlag_lesungen"))).toMatch(/lnb/);
     // koordination : tous les profils
-    await als(DU.qm, async () => { await S.sSet("state:koordination", { todos: [{ id: "r31", titel: "R3.1" }] }); });
+    await als(DU.lnb, async () => { await S.sSet("state:koordination", { todos: [{ id: "r31", titel: "R3.1" }] }); });
+    expect((await voll("state:koordination")).todos[0].id).toBe("r31");
+    // 27.10.2026 (3.2, Inhaber : QM nur lesend, 20261028030300) : koordination retirée à qm
+    await als(DU.qm, async () => {
+      try { await S.sSet("state:koordination", { todos: [{ id: "qm", titel: "QM" }] }); } catch { /* refus : attendu */ }
+    });
     expect((await voll("state:koordination")).todos[0].id).toBe("r31");
     // kraftstoff : aucun des domaines — la base refuse, rien ne bouge
     for (const k of ["state:material", "state:fuhrpark", "state:anschlaege", "state:notation"]) {

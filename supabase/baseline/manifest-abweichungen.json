@@ -1327,6 +1327,13 @@
       "koerper:app_state_schicht_schluessel(p_ref jsonb)",
       "trigger:app_state.trg_15_app_state_ma_tausch"
     ],
+    "20261028020700": [
+      "funktion:app_state_feld_scharf(p_key text)",
+      "koerper:app_state_eigen_schreiben(p_key text, p_wert text, p_version bigint)",
+      "koerper:app_state_feld_scharf(p_key text)",
+      "koerper:app_state_feldprojektion_garde()",
+      "koerper:app_state_pfad_ohne(p_neu jsonb, p_alt jsonb, p_pfad text[], p_ids text[], p_regel jsonb)"
+    ],
     "20261028030000": [
       "constraint:ansicht_rechte.ansicht_rechte_kopplung_nie",
       "constraint:ansicht_rechte.ansicht_rechte_pkey",
