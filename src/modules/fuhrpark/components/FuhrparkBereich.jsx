@@ -1275,7 +1275,7 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
     // réponse vide — la demande était close sans qu'un mot lui soit dit.
     const r = await frage({
       titel: tt("Anfrage beantworten"), gefahr: false, text: a.maName,
-      details: a.text || undefined,
+      details: a.grund || a.text || undefined,   // R33 : die Anfrage trägt `grund` (repository.js#fahrzeugAnfrageStellen), nie `text`
       eingabe: { label: "Antwort an den Mitarbeiter", mehrzeilig: true },
       okLabel: tt("Antworten & erledigen"),
     });
