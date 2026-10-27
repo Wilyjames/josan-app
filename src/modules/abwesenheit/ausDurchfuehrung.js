@@ -32,7 +32,7 @@ export async function krankAusDurchfuehrung({ name, maId = null, tag, akteur = n
   // sans pouvoir poser d'absence (Teamleiter) est refusé — la Verwaltung est
   // alors sonnée quand même, pour qu'elle la saisisse elle-même.
   let tor = null;
-  try { tor = await abwesenheitTor.ausDurchfuehrungErfassen({ neu }); }
+  try { tor = await abwesenheitTor.erfassen({ neu, schreibe: "direkt", akteur }); }
   catch (e) { console.warn("[abwesenheit] Krank aus Durchführung", e); }
   if (tor && !tor.ok && tor.konflikt) return { angelegt: false, grund: "schon erfasst" };
   const angelegt = !!(tor && tor.ok && !tor.doppelt);
