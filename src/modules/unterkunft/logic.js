@@ -2024,3 +2024,33 @@ export function kommendeAufenthalte(unterkuenfte, { maId = "", name = "" } = {},
   }
   return aus.sort((a, b) => tag(a.belegung.von).localeCompare(tag(b.belegung.von)));
 }
+
+// ============================================================
+//  R34 · Unterkunft (Écran-Test, 27.10) — « „+ einquartieren“ ne se voit
+//  qu'après rechargement („1 Änderung wartet“) ». L'écran attendait que
+//  l'écriture atteigne le serveur. Le séjour se pose d'abord dans la liste en
+//  cache, marqué `vorlaeufig`, et l'écran le retire si la porte refuse.
+// ============================================================
+/** Les maisons avec les séjours provisoires `vorlaeufige` ([{unterkunftId,
+ *  belegung}]) que le serveur ne porte pas ENCORE — reconnus par leur clef
+ *  de geste (`clientRequestId`). Dès que la lecture les contient, le
+ *  provisoire s'efface de lui-même : pas de doublon, pas de nettoyage. */
+export function mitVorlaeufigenBelegungen(unterkuenfte, vorlaeufige = []) {
+  if (!Array.isArray(unterkuenfte) || !Array.isArray(vorlaeufige) || !vorlaeufige.length) return unterkuenfte;
+  return unterkuenfte.map((u) => {
+    if (!u) return u;
+    const da = new Set((u.belegungen || []).map((b) => b && b.clientRequestId).filter(Boolean));
+    const neu = vorlaeufige.filter((v) => v && v.unterkunftId === u.id && v.belegung
+      && !(v.belegung.clientRequestId && da.has(v.belegung.clientRequestId)));
+    if (!neu.length) return u;
+    return { ...u, belegungen: [...(u.belegungen || []), ...neu.map((v) => ({ ...v.belegung,
+      id: `vorlaeufig:${v.belegung.clientRequestId}`, vorlaeufig: true }))] };
+  });
+}
+
+/** Les provisoires encore utiles : ceux que la lecture ne porte pas encore. */
+export function offeneVorlaeufige(unterkuenfte, vorlaeufige = []) {
+  const da = new Set((unterkuenfte || []).flatMap((u) => ((u && u.belegungen) || [])
+    .map((b) => b && b.clientRequestId)).filter(Boolean));
+  return (vorlaeufige || []).filter((v) => v && v.belegung && !da.has(v.belegung.clientRequestId));
+}
