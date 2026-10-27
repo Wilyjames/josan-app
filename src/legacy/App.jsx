@@ -271,7 +271,7 @@ import { planZuruecknehmenTuer } from "../lib/assistent/planZurueck.js";
 // états, gestes), la liste et ses trois piles, la chaîne d'un fait, le relais.
 import DossierListe from "../modules/smart/components/DossierListe.jsx";
 import { dossierFinden, dossierListe as dossierListeLesen, istDossierId, dossierVerlaufFuerSchirm,
-  dossiersAbgleichen, ketteFuerFakt, DOSSIER_STAND } from "../lib/smart/dossierBestand.js";
+  dossiersAbgleichen, dossierAnzeige, ketteFuerFakt, DOSSIER_STAND } from "../lib/smart/dossierBestand.js";
 import { traegerFuer, profilWort } from "../lib/assistent/staffelstab.js";
 import { kettenRepository } from "../lib/ketten/repository.js";
 import { useKoordination } from "../modules/koordination/hooks.js";
@@ -374,7 +374,7 @@ import { hinweisSetzen as zusatzHinweisSetzen,
 // lien de carte très long. Une seule règle décide ce qui s'affiche et où mène
 // le bouton Route, pour les six écrans qui le montrent.
 import { treffpunktTeile, treffpunktRoute, treffpunktLinkLabel } from "../lib/treffpunkt.js";
-import { planungRepository, planBasisUebernehmen, istRechtRefus, planungBackendBereit, wochenLesen } from "../data/repositories/planung.js"; import PlanSpeicherWartet from "../components/PlanSpeicherWartet.jsx";
+import { planungRepository, planBasisUebernehmen, istRechtRefus, planungBackendBereit, wochenLesen, planGeschriebenAbonnieren } from "../data/repositories/planung.js"; import PlanSpeicherWartet from "../components/PlanSpeicherWartet.jsx";
 import { maPasst } from "../lib/maSuche.js"; import { maKennungen } from "../lib/maKennungen.js"; // 25.10 (Wilfrid) : SAP-Nr. et Share-ID se LISENT du Wochenplan — plus de champ de fiche, donc plus de `kennungWert` ici (import en fin de ligne existante, 1:1)
 import { queryClient } from "../data/queryClient.js";
 import { useQuery } from "@tanstack/react-query";
@@ -1365,7 +1365,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   //  la demande : App.jsx ne tire pas lnw.js et checkliste.js au démarrage.
   // ============================================================
   const planFolgerLauf=useRef(false);const planFolgerWartet=useRef(false);const frisch=useRef({});const verankerRef=useRef(null);const kopierRef=useRef(null);const[planFolgerAnstoss,setPlanFolgerAnstoss]=useState(0);
-  const planFolgerSatzRef=useRef("");const planFolgerSigRef=useRef(null);
+  const planFolgerSatzRef=useRef("");const planFolgerSigRef=useRef(null);useEffect(()=>planGeschriebenAbonnieren(()=>setPlanFolgerAnstoss(x=>x+1)),[]);   // R3.3 P2 : en plus du chargement, la dérivation suit chaque écriture du plan de CETTE session (planung.js#planGeschriebenAbonnieren)
   // 516 : la dérivation part AU CHARGEMENT de toute session de la Disposition
   // (data.weeks change de « rien » à « lu », l'effet part), pas seulement à
   // un changement du plan, et pour tout compte dont la session lit le plan
@@ -4882,11 +4882,11 @@ function Dispo(props){
   //    au Verlauf (dossierRepository).
   // ============================================================
   const dossierWer=()=>akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole;
-  const dossierWoche=week&&week.monday?isoDay(revDate(week.monday)):null;
-  const dossierAkte=useMemo(()=>smartDossier?dossierFinden(smartDossiers.liste,smartDossier):null,
-    [smartDossier,smartDossiers.liste]);
+  const dossierWoche=week&&week.monday?isoDay(revDate(week.monday)):null;const dossierSicht=useMemo(()=>dossierAnzeige(smartDossiers.liste,{welt:menueWelt,profil:drole,woche:dossierWoche,jetzt:new Date().toISOString()}),[smartDossiers.liste,menueWelt,drole,dossierWoche]);   // R3.3 P2 : le constat d'un dossier d'AUTRUI se voit sans s'écrire (seul son profil le persiste)
+  const dossierAkte=useMemo(()=>smartDossier?dossierFinden(dossierSicht,smartDossier):null,
+    [smartDossier,dossierSicht]);
   const dossierFaktId=dossierAkte?dossierAkte.faktId:(smartDossier&&!istDossierId(smartDossier)?smartDossier:null);
-  const dossierUebersicht=useMemo(()=>dossierListeLesen(smartDossiers.liste,{profil:drole}),[smartDossiers.liste,drole]);
+  const dossierUebersicht=useMemo(()=>dossierListeLesen(dossierSicht,{profil:drole}),[dossierSicht,drole]);
   const dossierAnlegenLaeuft=useRef(null);
   useEffect(()=>{
     if(!smartDossier||istDossierId(smartDossier))return;
@@ -4909,7 +4909,7 @@ function Dispo(props){
     const l=smartDossiers.liste;
     if(!Array.isArray(l)||!l.length||!menueWelt||dossierAbgleichLaeuft.current)return;
     const jetzt=new Date().toISOString();
-    let probe;try{probe=dossiersAbgleichen(l,{welt:menueWelt,profil:drole,woche:dossierWoche,jetzt});}catch{probe=null;}
+    let probe;try{probe=dossiersAbgleichen(l,{welt:menueWelt,profil:drole,woche:dossierWoche,jetzt,nurProfil:drole});}catch{probe=null;}   // R3.3 P2 : seuls MES dossiers se persistent ici
     if(!probe||!probe.geaendert)return;
     dossierAbgleichLaeuft.current=true;
     smartDossiers.abgleichen({welt:menueWelt,profil:drole,woche:dossierWoche,jetzt})

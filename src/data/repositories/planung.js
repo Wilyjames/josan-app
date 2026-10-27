@@ -801,7 +801,7 @@ async function wocheSchreiben(tag, roh) {
   // VT10F-G1-003 — le droit AVANT le magasin, KV et tables confondus.
   const rf = await planRechtFehler(tag, roh);
   if (rf) throw new Error(rf);
-  return wocheAblage.ablegen(tag, roh);
+  const r = await wocheAblage.ablegen(tag, roh); planGeschriebenMelden(tag); return r;   // R3.3 · Perf P2 : la semaine est ÉCRITE — ses documents suivent (planFolger), ici et nulle part ailleurs
 }
 
 /** 08.10.2026 · chaîne 6 — LE MAGASIN DE LA SEMAINE DATÉE, en objet local.
@@ -884,7 +884,7 @@ const _planungRepositoryRoh = {
     // VT10F-G1-003 — le droit AVANT le magasin, KV et tables confondus.
     const rf = await planRechtFehler(tag, week);
     if (rf) throw new Error(rf);
-    await wocheAblage.ablegen(tag, week);
+    await wocheAblage.ablegen(tag, week); planGeschriebenMelden(tag);   // R3.3 · Perf P2 : même signal que wocheSchreiben
   },
 
   // ------------------------------------------------------------
@@ -1025,7 +1025,7 @@ const _planungRepositoryRoh = {
   //  pas ne doit pas empêcher quelqu'un de planifier — mais l'appelant a le
   //  droit de savoir qu'elle n'est pas posée.
   async praesenzSetzen(tag, kasten) {
-    const sz = sitzungsKennung();
+    if (!String(kasten || "")) return planungRepository.praesenzVerlassen(tag); const sz = sitzungsKennung();   // R3.3 · Perf P2 : SANS KASTEN OUVERT, ON REGARDE — ni pastille ni trace (rundgang 3.1 : ouvrir la semaine écrivait la présence et « plan_kasten_uebernommen » sans Kasten) ; un Kasten refermé rend sa pastille, comme le départ
     const a = verlaufAkteur();
     return sSeriell(praesenzKey(tag), async () => {
       const jetzt = Date.now();
@@ -1293,3 +1293,21 @@ export async function wochenLesen(tags, { basis = true } = {}) {
 import { sGetViele } from "../../lib/storage.js";   // R3.3 P1 — import en bas (hissé par le langage) : les lignes du haut sont citées par numéro
 /** Banc : la porte groupée est-elle à nouveau à essayer. */
 export function _wochenTuerFuerBank() { _wochenTuerFehlt = false; }
+
+// ============================================================
+//  R3.3 · PERF P2 (27.10.2026) — « LA SEMAINE EST ÉCRITE ». Les documents
+//  dérivés du plan (planFolger, Wortlaut 507/516) suivent un CHANGEMENT du
+//  plan, chez qui l'écrit — plus le regard ni le changement de semaine
+//  (rundgang de lecture 3.1 : state:dokumente écrit en ouvrant Bestätigungen,
+//  Unbestätigt, WA). Le signal part après l'écriture réussie, jamais avant ;
+//  un abonné qui lève ne casse ni l'écriture ni les autres abonnés.
+// ============================================================
+const _planGeschriebenHoerer = new Set();
+function planGeschriebenMelden(tag) {
+  for (const f of [..._planGeschriebenHoerer]) { try { f(tag); } catch (e) { console.warn("[planung] planGeschrieben", e); } }
+}
+export function planGeschriebenAbonnieren(f) {
+  if (typeof f !== "function") return () => {};
+  _planGeschriebenHoerer.add(f);
+  return () => { _planGeschriebenHoerer.delete(f); };
+}
