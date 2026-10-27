@@ -275,9 +275,7 @@ export default function AkteAnsicht({
     if (abgleich && abgleich.stand === ABGLEICH.OHNE_AKTE) {
       out.push({ art: "abgleich", text: tt("Diese Baustelle hat noch keine Akte."), detail: "" });
     }
-    if (abgleich && abgleich.stand === ABGLEICH.OHNE_PROJEKT) {
-      out.push({ art: "abgleich", text: tt("Kein bekanntes Projekt zu dieser Baustelle — die Zuordnung ist zu bestätigen."), detail: "" });
-    }
+    // R35 · 27.10.2026 (Inhaber) : la Baustelle n'a pas à avoir de projet — plus d'entrée « kein Projekt ».
     for (const d of dokumente || []) {
       for (const p of offenePflicht(d)) {
         out.push({ art: "dokument", text: `${d.vorlage} · ${p.label || p.feld}`, detail: p.grund || "" });

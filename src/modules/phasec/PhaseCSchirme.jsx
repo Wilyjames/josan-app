@@ -39,7 +39,7 @@ import { AKTEN_KEY, aktenRegisterAus } from "../../lib/akte.js";
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
 import { dokumentAblage, DOKUMENTE_QK } from "../../lib/dokument/ablage.js";
 import { baustelleAusKey } from "../dateien/logic.js";
-import { checklisteAbgleich, checklisteAnrWahl, checklisteEntwurf, gruppenKaesten, postfachDerGruppe, CHECKLISTE_VORLAGE, pruefSchluessel, pruefungenDerAnr, verbrauchIndexFuer, istQuelle, checklisteNachfuehrBereit } from "../../lib/checkliste.js";
+import { checklisteAbgleich, checklisteAnrWahl, checklisteEntwurf, gruppenKaesten, postfachDerGruppe, CHECKLISTE_VORLAGE, pruefSchluessel, pruefungenDerAnr, verbrauchIndexFuer, istQuelle, checklisteNachfuehrBereit, checklistenZeitraeume, pruefAnr } from "../../lib/checkliste.js"; import { zeitraumKetteGleich, gewaehlterZeitraum } from "../../lib/dokument/zeitraumKette.js";
 // Clause 236 — la Baustellenkontrolle : son modèle, et la période du chantier
 // par la porte de L1. `lnwPerioden` est la SEULE règle de l'Einsatzzeitraum :
 // la recalculer ici ferait dater deux documents différemment le même chantier.
@@ -163,7 +163,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   // désigne sans ambiguïté (le jour de la Schicht, sinon l'unique du Kasten ou
   // de la grappe) ; sinon, l'humain choisit — et rien n'est choisi pour lui.
   // Le choix ne vaut que pour CE panneau : un autre descripteur le remet à zéro.
-  const [anrWahl, setAnrWahl] = useState(null);
+  const [anrWahl, setAnrWahl] = useState(null); const [zrWahl, setZrWahl] = useState(null); // R35 : le Zeitraum choisi, pour CE panneau et CETTE A-Nummer
   const zielKennung = ziel
     ? [ziel.schirm, ziel.baustelleKey || "", ziel.tag === null || ziel.tag === undefined ? "" : ziel.tag].join("|")
     : "";
@@ -175,8 +175,8 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   const gewaehlteAnr = (anrWahl && anrWahl.fuer === zielKennung && anrWahl.anr)
     || (anrAuswahl && anrAuswahl.vorgabe) || null;
   const checklistenGruppe = useMemo(
-    () => (gruppe && gewaehlteAnr ? { ...gruppe, nurAnr: gewaehlteAnr } : null),
-    [gruppe, gewaehlteAnr]);
+    () => (gruppe && gewaehlteAnr ? { ...gruppe, nurAnr: gewaehlteAnr, zeitraum: (zrWahl && zrWahl.fuer === zielKennung + "|" + gewaehlteAnr && zrWahl.zeitraum) || null } : null),
+    [gruppe, gewaehlteAnr, zrWahl, zielKennung]);
 
   const dokument = useMemo(() => {
     if (!ziel || !ziel.dokumentId || alleDok === null) return null;
@@ -326,9 +326,9 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     if (!Array.isArray(alle)) return;
     const schon = alle.some((d) => d && d.vorlage === CHECKLISTE_VORLAGE
       && ((nummer && d.akte === nummer) || kaesten.has(d.baustelle))
-      && clean(d.anr).toLowerCase() === nr);
+      && clean(d.anr).toLowerCase() === nr && zeitraumKetteGleich(d.zeitraum, checklistenGruppe && checklistenGruppe.zeitraum));
     if (schon) return;
-    const bund = postfachDerGruppe(weeks, { ...g, nurAnr: gewaehlteAnr });
+    const bund = postfachDerGruppe(weeks, { ...g, nurAnr: gewaehlteAnr, zeitraum: (checklistenGruppe && checklistenGruppe.zeitraum) || null });
     const entwurf = bund ? checklisteEntwurf(bund, { akte: nummer || null, verbrauchIndex: matQuelle ? verbrauchIndexFuer(bund, weeks, matQuelle) : null }) : null;
     if (!entwurf) return;
     const r = await dokumentAblage.nachfuehren({
@@ -365,9 +365,9 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     const nr = clean(gewaehlteAnr).toLowerCase();
     return alleDok
       .filter((d) => d && d.vorlage === CHECKLISTE_VORLAGE && ((nummer && d.akte === nummer) || kaesten.has(d.baustelle))
-        && clean(d.anr).toLowerCase() === nr)
+        && clean(d.anr).toLowerCase() === nr && zeitraumKetteGleich(d.zeitraum, checklistenGruppe && checklistenGruppe.zeitraum))
       .sort((x, y) => (x.version || 1) - (y.version || 1));
-  }, [gruppe, gewaehlteAnr, alleDok, aktenRegister, projekte, checklistenKaesten]);
+  }, [gruppe, gewaehlteAnr, alleDok, aktenRegister, projekte, checklistenKaesten, checklistenGruppe]); const checklistenKetten = useMemo(() => (gruppe && gewaehlteAnr && alleDok !== null ? checklistenZeitraeume(alleDok, { nummer: (aktenRegister && checklisteAbgleich(aktenRegister, gruppe, projekte).akte || {}).nummer || "", kaesten: checklistenKaesten, anr: gewaehlteAnr }) : null), [gruppe, gewaehlteAnr, alleDok, aktenRegister, projekte, checklistenKaesten]); // R35 : toutes les Checklisten (une par Zeitraum) de cette A-Nummer
   const entwurfLaeuft = useRef(false);
   const entwurfLegen = (entwurf, akte) => {
     if (entwurfLaeuft.current || !entwurf) return;
@@ -475,7 +475,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
       ? (checklisteAbgleich(aktenRegister, checklistenGruppe, projekte).akte || null) : null;
     // 27.10.2026 — les coches de CETTE A-Nummer seulement (pruefungenDerAnr).
     return a && a.pruefungen && typeof a.pruefungen === "object"
-      ? pruefungenDerAnr(a.pruefungen, gewaehlteAnr, { einzigeAnr: !!anrAuswahl && anrAuswahl.anrs.length === 1 }) : null;
+      ? pruefungenDerAnr(a.pruefungen, pruefAnr(gewaehlteAnr, checklistenGruppe.zeitraum), { einzigeAnr: !!anrAuswahl && anrAuswahl.anrs.length === 1 && !gewaehlterZeitraum(checklistenGruppe.zeitraum) }) : null;
   }, [aktenRegister, checklistenGruppe, projekte, gewaehlteAnr, anrAuswahl]);
   const punktLaeuft = useRef(false);
   //  Le geste est SYNCHRONE et avale sa promesse lui-même, comme ses frères :
@@ -491,7 +491,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
       return;
     }
     punktLaeuft.current = true;
-    aktenRepository.punktGeprueft(a.nummer, pruefSchluessel(gewaehlteAnr, schluessel), geprueft, { drole, schreibRechte, akteur })
+    aktenRepository.punktGeprueft(a.nummer, pruefSchluessel(pruefAnr(gewaehlteAnr, checklistenGruppe.zeitraum), schluessel), geprueft, { drole, schreibRechte, akteur })
       .then(() => { sag(geprueft ? tt("Punkt abgezeichnet") : tt("Prüfung zurückgenommen")); })
       .catch((e) => sag(tt(schreibFehlerText(e)), "err"))
       .finally(() => { punktLaeuft.current = false; });
@@ -586,7 +586,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   // disant « dieses Dokument gibt es nicht » alors qu'il existe. Le gabarit
   // se relit donc par le modèle du document qu'on lui passe — pour la branche
   // DOKUMENT c'est exactement `dokGabarit`, rien ne change pour elle.
-  const gabaritVon = (dok) => (dok ? gabaritFuerDokument(dok) : null); const pruefungenFuer = (dok) => { if (!dok || dok.vorlage !== CHECKLISTE_VORLAGE) return null; const a = aktenRegister && checklistenGruppe ? (checklisteAbgleich(aktenRegister, checklistenGruppe, projekte).akte || null) : null; return a && a.pruefungen && typeof a.pruefungen === "object" ? pruefungenDerAnr(a.pruefungen, dok.anr || gewaehlteAnr, { einzigeAnr: !!anrAuswahl && anrAuswahl.anrs.length === 1 }) : null; }; // R34 : Note 29 — les coches de SA Checkliste vont sur le PDF
+  const gabaritVon = (dok) => (dok ? gabaritFuerDokument(dok) : null); const pruefungenFuer = (dok) => { if (!dok || dok.vorlage !== CHECKLISTE_VORLAGE) return null; const a = aktenRegister && checklistenGruppe ? (checklisteAbgleich(aktenRegister, checklistenGruppe, projekte).akte || null) : null; return a && a.pruefungen && typeof a.pruefungen === "object" ? pruefungenDerAnr(a.pruefungen, pruefAnr(dok.anr || gewaehlteAnr, dok.zeitraum), { einzigeAnr: !!anrAuswahl && anrAuswahl.anrs.length === 1 && !gewaehlterZeitraum(dok.zeitraum) }) : null; }; // R34 : Note 29 — les coches de SA Checkliste vont sur le PDF
   const pdfErzeugen = async (dok, gab = null) => {
     const g = gab || gabaritVon(dok);
     const plan = await messeDokumentPdf(g, dok);
@@ -941,7 +941,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
                « Akte anlegen » s'affiche pour les quatorze, et le dépôt au
                Postfach pour qui écrit les documents. */
             dokumente={checklistenKette} darfSchreiben={kannSchreiben || kannAkteAnlegen || kannPunktPruefen}
-            pruefungen={checklistenPruefungen} material={matQuelle}
+            pruefungen={checklistenPruefungen} material={matQuelle} ketten={checklistenKetten} darfZeitraum={kannEntwurfLegen} onZeitraum={(z) => setZrWahl({ fuer: zielKennung + "|" + gewaehlteAnr, zeitraum: z })}
             onPunktGeprueft={kannPunktPruefen ? punktPruefen : undefined}
             onAkteAnlegen={kannAkteAnlegen ? akteAnlegen : undefined}
             onEntwurfSpeichern={kannEntwurfLegen ? entwurfLegen : undefined}

@@ -3,6 +3,10 @@
 //  « Une Baustellen-Checkliste vivante par chantier » : un brouillon UNIQUE
 //  par AKTE, visible dans son dossier, consolidant toutes les semaines de la
 //  grappe — jamais une nouvelle checkliste chaque KW.
+//  R35 · 27.10.2026 (Inhaber) : « la checklist, c'est par Baustelle. Et on doit
+//  pouvoir mettre le temps, le Zeitraum ». Une Checkliste par Baustelle (Akte,
+//  A-Nummer) ET par Zeitraum — par défaut les jours travaillés ; jamais par
+//  projet (`ZeitraumWahl`, plus bas ; lib/dokument/zeitraumKette.js).
 //
 //  IL VIT DANS LE DOSSIER DU CHANTIER. D'où sa place dans
 //  `modules/projekte/components/`, à côté de `ProjekteBereich.jsx` : c'est là
@@ -74,7 +78,10 @@ import {
   CHECKLISTE_VORLAGE_VERSION, CHECKLISTE_QUELLE, CHECKLISTE_VERSIONSKONFLIKT,
   KEIN_MATERIAL_GEPLANT, ABGLEICH, PERSONAL_STATUS, ENTFAELLT, AUFTRAG,
   postfachDerGruppe, checklisteEntwurf, checklisteAbgleich, gabaritDatum, verbrauchIndexFuer,
+  abgleichProjektText, zeitraumUeberlappungen,
 } from "../../../lib/checkliste.js";
+import { zeitraumWaehlen, zeitraumTage, zeitraumKennung } from "../../../lib/dokument/zeitraumKette.js";
+import DatumFeld from "../../../components/DatumFeld.jsx";
 // La borne du téléphone est celle de la maison (430 px, charte 4B point 3) et
 // elle n'a qu'un seul fabricant — celui que `SchichtDetail` emploie déjà. Une
 // seconde définition divergerait au premier réglage.
@@ -92,14 +99,83 @@ function fensterBreite() {
 /** Un statut se lit dans sa pastille, jamais dans la couleur d'un bouton
  *  (charte 4B point 6 — le faux vert du pictogramme a été mesuré une fois). */
 const ABGLEICH_CHIP = {
-  ok: "green", ohne_akte: "amber", mehrdeutig: "red", ohne_projekt: "amber",
+  ok: "green", ohne_akte: "amber", mehrdeutig: "red",
 };
 const ABGLEICH_TEXT = {
   ok: "Akte zugeordnet",
   ohne_akte: "Noch keine Akte für diese Baustelle",
   mehrdeutig: "Mehrdeutig: mehrere Akten betroffen",
-  ohne_projekt: "Kein Projekt zu dieser Baustelle gefunden",
 };
+/** « AAAA-MM-JJ » → « JJ.MM.AAAA », comme le reste de la fiche. */
+const tagText = (t) => (t ? String(t).split("-").reverse().join(".") : "");
+
+/** R35 · 27.10.2026 (Inhaber) — LE ZEITRAUM DE CETTE CHECKLISTE.
+ *  « on doit pouvoir mettre le temps, le Zeitraum de cette checklist-là. »
+ *  Par défaut, les jours réellement travaillés. Qui écrit pose von/bis ;
+ *  l'écran ne fait que CHOISIR (il n'écrit rien) : la Checkliste du Zeitraum
+ *  naît par le geste du dépôt, et la porte le trace au Verlauf. Chaque
+ *  Zeitraum déjà rangé se rouvre d'un clic. Un recouvrement avertit, il ne
+ *  bloque pas. */
+function ZeitraumWahl({ bund, zeitraum, ketten, darf, onZeitraum }) {
+  const gearbeitet = bund.gearbeitet ? zeitraumTage({ von: bund.gearbeitet.von.toISOString(), bis: bund.gearbeitet.bis.toISOString() }) : null;
+  const aktuell = zeitraumTage(zeitraum) || gearbeitet;
+  const [von, setVon] = useState(aktuell ? aktuell.von : "");
+  const [bis, setBis] = useState(aktuell ? aktuell.bis : "");
+  const eigen = zeitraumKennung(zeitraum);
+  const ueber = aktuell ? zeitraumUeberlappungen(ketten, zeitraum, aktuell) : [];
+  const gewaehlt = zeitraumWaehlen(von, bis);
+  const uebernehmen = () => {
+    if (!gewaehlt || !onZeitraum) return;
+    const standard = gearbeitet && gewaehlt.von === gearbeitet.von && gewaehlt.bis === gearbeitet.bis;
+    onZeitraum(standard ? null : gewaehlt);
+  };
+  return (
+    <div className="ckl-sek" data-anker="checkliste.zeitraum">
+      <h4 className="ckl-h4">{tt("Zeitraum dieser Checkliste")}</h4>
+      <div className="ckl-zeile">
+        <span className={"wchip " + (eigen ? "blue" : "slate")}>
+          {eigen ? tt("Gewählter Zeitraum") : tt("Gearbeitete Tage")}
+        </span>
+        {aktuell && <span className="ckl-zeitraum">{tagText(aktuell.von)} – {tagText(aktuell.bis)}</span>}
+      </div>
+      {Array.isArray(ketten) && ketten.length > 0 && (
+        <div className="ckl-zeile" role="group" aria-label={tt("Checklisten dieser Baustelle")}>
+          {ketten.map((k) => (
+            <button key={k.kennung || "standard"} type="button" data-anker="checkliste.zeitraum-kette"
+              className={"chip-pick" + (k.kennung === eigen ? " on" : "")}
+              aria-pressed={k.kennung === eigen ? "true" : "false"}
+              onClick={() => onZeitraum && onZeitraum(k.gewaehlt ? zeitraumWaehlen(k.tage.von, k.tage.bis) : null)}>
+              {k.tage ? `${tagText(k.tage.von)} – ${tagText(k.tage.bis)}` : tt("Ohne Zeitraum")}
+              {k.gewaehlt ? "" : ` · ${tt("Gearbeitete Tage")}`}
+            </button>
+          ))}
+        </div>
+      )}
+      {darf && onZeitraum && (
+        <div className="ckl-zeile" data-anker="checkliste.zeitraum-setzen">
+          <label className="ckl-paar">{tt("von")} <DatumFeld value={von} onChange={(e) => setVon(e.target.value)} aria-label={tt("Zeitraum von")} data-anker="checkliste.zeitraum-von" /></label>
+          <label className="ckl-paar">{tt("bis")} <DatumFeld value={bis} onChange={(e) => setBis(e.target.value)} aria-label={tt("Zeitraum bis")} data-anker="checkliste.zeitraum-bis" /></label>
+          <button type="button" className="ckl-akt-btn" disabled={!gewaehlt} data-anker="checkliste.zeitraum-uebernehmen"
+            title={gewaehlt ? tt("Diesen Zeitraum für die Checkliste übernehmen.") : tt("Der Zeitraum braucht ein Von- und ein Bis-Datum, das Bis nicht vor dem Von.")}
+            onClick={uebernehmen}>{tt("Zeitraum übernehmen")}</button>
+          {eigen && (
+            <button type="button" className="chip-pick" data-anker="checkliste.zeitraum-standard"
+              onClick={() => onZeitraum(null)}>{tt("Gearbeitete Tage")}</button>
+          )}
+        </div>
+      )}
+      {darf && onZeitraum && !gewaehlt && (von || bis) && (
+        <div className="ckl-hinweis ckl-warn" role="alert">{tt("Der Zeitraum braucht ein Von- und ein Bis-Datum, das Bis nicht vor dem Von.")}</div>
+      )}
+      {ueber.length > 0 && (
+        <div className="ckl-hinweis ckl-warn" role="status" data-anker="checkliste.zeitraum-ueberlappung">
+          {tt("Dieser Zeitraum überschneidet sich mit einer anderen Checkliste dieser Baustelle — erlaubt, bitte prüfen:")}
+          <div className="ckl-nummern">{ueber.map((k) => `${tagText(k.tage.von)} – ${tagText(k.tage.bis)}`).join(" · ")}</div>
+        </div>
+      )}
+    </div>
+  );
+}
 /** QUELLE SECTION S'APPLIQUE (Wortlaut 246) — dit dans sa pastille, jamais
  *  dans la couleur d'un bouton (charte 4B point 6). Inconnu est ambre et
  *  contradictoire est rouge : ni l'un ni l'autre ne remplit une section. */
@@ -263,6 +339,7 @@ function Kontrolltabelle({ titel, zeilen, wertLabel, mitSollIst = false, leer = 
 export default function Checkliste({
   weeks = [], gruppe = null, aktenRegister = null, projekte = null,
   quellen = null, dokumente = null, darfSchreiben = false, pruefungen = null, material = null,
+  ketten = null, darfZeitraum = false, onZeitraum,
   onAkteAnlegen, onEntwurfSpeichern, onDokumentOeffnen, onSchliessen, onPunktGeprueft,
 }) {
   const [zeigeAlles, setZeigeAlles] = useState(false);
@@ -338,6 +415,12 @@ export default function Checkliste({
             {tt(ABGLEICH_TEXT[abgleich.stand] || abgleich.stand)}
           </span>
           {abgleich.akte && <span className="ckl-akte">{abgleich.akte.nummer}</span>}
+          {/* R35 : la Projekt-Nr de la Baustelle (Akte, puis plan) ; un vrai projet passe devant. */}
+          {abgleichProjektText(abgleich) && (
+            <span className="wchip slate" data-anker="checkliste.projekt">
+              {tt("Projekt-Nr.")} {abgleichProjektText(abgleich)}
+            </span>
+          )}
           <span className="wchip slate">
             {(bund.wochen.length === 1
               ? tt("1 Kalenderwoche")
@@ -354,11 +437,6 @@ export default function Checkliste({
           <div className="ckl-hinweis ckl-warn" role="alert">
             {tt("Diese Baustelle berührt mehrere Akten. Es wird nichts zusammengeführt: ein Mensch entscheidet.")}
             <div className="ckl-nummern">{abgleich.nummern.join(" · ")}</div>
-          </div>
-        )}
-        {abgleich.stand === ABGLEICH.OHNE_PROJEKT && (
-          <div className="ckl-hinweis">
-            {tt("Zu dieser Baustelle wurde kein Projekt gefunden. Die Zuordnung ist vorzuschlagen und zu bestätigen — sie wird nicht angenommen.")}
           </div>
         )}
         {abgleich.stand === ABGLEICH.OHNE_AKTE && darfSchreiben && onAkteAnlegen && (
@@ -383,6 +461,9 @@ export default function Checkliste({
           data-info={`${tt(CHECKLISTE_VERSIONSKONFLIKT)} ${CHECKLISTE_QUELLE}`}>{tt(CHECKLISTE_VERSIONSKONFLIKT)}
           <span className="ckl-quelle"> {CHECKLISTE_QUELLE}</span></div>
       </div>
+
+      <ZeitraumWahl key={zeitraumKennung(gruppe.zeitraum) || "standard"} bund={bund} zeitraum={gruppe.zeitraum || null}
+        ketten={ketten} darf={darfZeitraum} onZeitraum={onZeitraum} />
 
       {/* ---------------- QUELLE SECTION S'APPLIQUE (Wortlaut 246) ----------------
           « si le auftrag est de josan tu remplis le A … si le auftrag est d'une

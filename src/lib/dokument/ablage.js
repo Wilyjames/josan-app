@@ -63,7 +63,7 @@ import {
   feldSetzen, zelleSetzen, entscheidungEintrag,
   D_ZUORDNUNG, D_FREIGABE, D_ANGENOMMEN, D_KORREKTUR,
   Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT,
-} from "./objekt.js"; import { quittungenUebernehmen } from "./quittung.js"; import { fassungKandidatGleich } from "./fassungInhalt.js";
+} from "./objekt.js"; import { quittungenUebernehmen } from "./quittung.js"; import { fassungKandidatGleich } from "./fassungInhalt.js"; import { zeitraumKetteGleich, zeitraumSpur } from "./zeitraumKette.js";
 import { dokumentPdfDatei, messeDokumentPdf, normGabarit } from "./pdf.js";
 import { versandSperre, appMeldungen, managerMeldungen, unterschriftMeldungen } from "./teilen.js";
 import {
@@ -532,7 +532,7 @@ const _ablageRoh = {
       .map((k) => String(k || "").trim()).filter(Boolean));
     const letzte = liste
       .filter((d) => d.vorlage === vorlage && ((nummer && d.akte === nummer) || kaesten.has(d.baustelle))
-        && (!nr || String(d.anr || "").trim().toLowerCase() === nr))
+        && (!nr || String(d.anr || "").trim().toLowerCase() === nr) && zeitraumKetteGleich(d.zeitraum, zeitraum)) // R35 : une chaîne par Zeitraum choisi (zeitraumKette.js)
       .sort((a, b) => (a.version || 1) - (b.version || 1) || String(a.erstelltAm || "").localeCompare(String(b.erstelltAm || "")))
       .pop() || null;
     const jetzt = new Date().toISOString();
@@ -543,7 +543,7 @@ const _ablageRoh = {
       });
       await sSet(DOKUMENTE_KEY, setze(liste, dok), nurDok(dok));
       invalidateDokumente();
-      dokumentSpur("ausgangsdokument_erzeugt", dok, { vorlage: dok.vorlage, akte: dok.akte, zustand: dok.zustand });
+      dokumentSpur("ausgangsdokument_erzeugt", dok, { vorlage: dok.vorlage, akte: dok.akte, zustand: dok.zustand, ...zeitraumSpur(zeitraum) });
       return { art: "angelegt", dokument: dok };
     }
     // Le contenu se compare sous la MÊME forme normale des deux côtés : un
@@ -558,7 +558,7 @@ const _ablageRoh = {
     const neu = { ...r.dokument, akte: nummer || r.dokument.akte || null, zeitraum: zeitraum || r.dokument.zeitraum || null };
     await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu));
     invalidateDokumente();
-    dokumentSpur("ausgangsdokument_version", neu, { vorgaenger: letzte.id, vorgaengerVersion: letzte.version, grund: grund || null });
+    dokumentSpur("ausgangsdokument_version", neu, { vorgaenger: letzte.id, vorgaengerVersion: letzte.version, grund: grund || null, ...zeitraumSpur(zeitraum) });
     return { art: "neue_version", dokument: neu };
   },
 
@@ -2072,7 +2072,7 @@ export function nachfuehrenUnveraendert(liste, { vorlage, akte = null, anr = nul
     .map((k) => String(k || "").trim()).filter(Boolean));
   const letzte = liste
     .filter((d) => d.vorlage === vorlage && ((nummer && d.akte === nummer) || kaesten.has(d.baustelle))
-      && (!nr || String(d.anr || "").trim().toLowerCase() === nr))
+      && (!nr || String(d.anr || "").trim().toLowerCase() === nr) && zeitraumKetteGleich(d.zeitraum, zeitraum))
     .sort((a, b) => (a.version || 1) - (b.version || 1) || String(a.erstelltAm || "").localeCompare(String(b.erstelltAm || "")))
     .pop() || null;
   if (!letzte) return null;
