@@ -917,7 +917,7 @@ function Kpi({l,v,c,ic,onOpen}){
     onClick:onOpen,onKeyDown:(ev)=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();onOpen();}}}
     :{className:"kpi"};
   return(<div {...auf}><div className="ka" style={{background:c||C.ink}}/>
-  <div className="kpi-row"><div className={"kv"+(String(v??"").length>10?" long":"")} style={{color:c||C.ink}}>{v}</div>{ic&&<span className="kic" style={{color:c||C.slate}}>{ic}</span>}</div>
+  <div className="kpi-row"><div className={"kv"+(String(v??"").length>10?" long":"")} style={c?{color:c}:undefined}>{v}</div>{ic&&<span className="kic" style={{color:c||C.slate}}>{ic}</span>}</div>
   <div className="kl">{tt(l)}</div></div>);}
 function Empty({children}){return<div className="empty">{typeof children==="string"?tt(children):children}</div>;}
 // n°105 : un état vide n'est jamais un cul-de-sac — il mène à la Planung,
