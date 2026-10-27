@@ -17,7 +17,7 @@ export function tsLabel(ts){const d=new Date(ts);
   const time=d.toLocaleTimeString(activeLocale(),opt);
   return tag(d)===tag(new Date())?time:tag(d)+" "+time;}
 // ---------- Helpers ----------
-export const clean=(x)=>String(x??"").replace(/\s+/g," ").trim();
+const CLEAN_PUFFER=new Map(),PUFFER_MAX=50000,PUFFER_LAENGE=256;const gepuffert=(m,x,f)=>{if(typeof x!=="string"||x.length>PUFFER_LAENGE)return f(x);let r=m.get(x);if(r===undefined){r=f(x);if(m.size>=PUFFER_MAX)m.clear();m.set(x,r);}return r;};const cleanRoh=(x)=>String(x??"").replace(/\s+/g," ").trim();export const clean=(x)=>gepuffert(CLEAN_PUFFER,x,cleanRoh);   // R3.3 P5b : profil Staging (CPU×4) — `clean` 1,6 à 2,9 s de temps propre par vue, appelé en boucle sur les mêmes noms ; même résultat, mis en mémoire (chaînes courtes, borné)
 // ============================================================
 //  12.10.2026 · n°482 — DEUX DÉCIMALES, UNE SEULE FOIS.
 //
