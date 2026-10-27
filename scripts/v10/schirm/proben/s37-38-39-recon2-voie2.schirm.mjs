@@ -55,7 +55,7 @@ export const probe = {
       const corps = await page.evaluate(() => (document.body.innerText || "").replace(/\s+/g, " "));
       o.mesure("recon2_frei_apres_clic_corps", corps.slice(0, 800));
     }
-    const navD = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+    const navD = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
     o.ok(navD.ok, `recon2 : Dokumente & Scheine atteint${navD.ok ? "" : ` — ${navD.grund}`}`);
     if (navD.ok) {
       await o.attendre(1500);

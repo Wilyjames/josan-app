@@ -10969,7 +10969,7 @@
      "porte": "fuhrparkRepository.fuehrerscheinSetzen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1041",
+     "zeile": "src/modules/fuhrpark/repository.js:1044",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "reposer la même fiche à l'identique rend la fiche existante : ni écriture, ni ligne de Verlauf",
@@ -14517,7 +14517,7 @@
      "porte": "kraftstoffRepository.annehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2863",
+     "zeile": "src/modules/kraftstoff/repository.js:2867",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -14652,7 +14652,7 @@
      "porte": "kraftstoffRepository.annehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2863",
+     "zeile": "src/modules/kraftstoff/repository.js:2867",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -14944,7 +14944,7 @@
      "porte": "kraftstoffRepository.belegverlustErfassen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2863",
+     "zeile": "src/modules/kraftstoff/repository.js:2867",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -15069,7 +15069,7 @@
      "porte": "kraftstoffRepository.belegverlustErfassen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2863",
+     "zeile": "src/modules/kraftstoff/repository.js:2867",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -15395,7 +15395,7 @@
      "porte": "kraftstoffRepository.einreichen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2863",
+     "zeile": "src/modules/kraftstoff/repository.js:2867",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -15536,7 +15536,7 @@
      "porte": "kraftstoffRepository.einreichen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2863",
+     "zeile": "src/modules/kraftstoff/repository.js:2867",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -15766,7 +15766,7 @@
      "porte": "kraftstoffRepository.erinnern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2863",
+     "zeile": "src/modules/kraftstoff/repository.js:2867",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -15893,7 +15893,7 @@
      "porte": "kraftstoffRepository.erinnern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2863",
+     "zeile": "src/modules/kraftstoff/repository.js:2867",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -34449,7 +34449,7 @@
     "anker": [
      "ze-durch-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1182 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1199 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    }
   },
   {
@@ -34534,7 +34534,7 @@
     "anker": [
      "ze-durch-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1182 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1199 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.durchfuehrungSetzen#kontrolle"
@@ -34651,7 +34651,7 @@
     "anker": [
      "ze-durch-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1182 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1199 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.durchfuehrungSetzen#kontrolle"
@@ -34811,7 +34811,7 @@
     "anker": [
      "ze-ist-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1081 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1098 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    }
   },
   {
@@ -34894,7 +34894,7 @@
     "anker": [
      "ze-ist-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1081 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1098 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.istSetzen#kontrolle"
@@ -35009,7 +35009,7 @@
     "anker": [
      "ze-ist-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1081 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1098 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.istSetzen#kontrolle"
@@ -35170,7 +35170,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1138 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.melden : ansicht « ma », chemin « Mappe (App Mitarbeiter) › Zeiterfassung, mein Team »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1155 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.melden : ansicht « ma », chemin « Mappe (App Mitarbeiter) › Zeiterfassung, mein Team »"
    }
   },
   {
@@ -35252,7 +35252,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1138 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.melden : ansicht « ma », chemin « Mappe (App Mitarbeiter) › Zeiterfassung, mein Team »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1155 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.melden : ansicht « ma », chemin « Mappe (App Mitarbeiter) › Zeiterfassung, mein Team »"
    },
    "nach": [
     "2026-11-26|mitarbeiter|passage|zeitbefundRepository.melden#kontrolle"
@@ -35366,7 +35366,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1138 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.melden : ansicht « ma », chemin « Mappe (App Mitarbeiter) › Zeiterfassung, mein Team »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1155 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.melden : ansicht « ma », chemin « Mappe (App Mitarbeiter) › Zeiterfassung, mein Team »"
    },
    "nach": [
     "2026-11-26|mitarbeiter|passage|zeitbefundRepository.melden#kontrolle"
@@ -35447,7 +35447,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1138 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1155 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    }
   },
   {
@@ -35590,7 +35590,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1138 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1155 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|ohne-grund|zeitbefundRepository.qualifizieren#kontrolle"
@@ -35673,7 +35673,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1138 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1155 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.qualifizieren#kontrolle"
@@ -35785,7 +35785,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1138 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1155 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.qualifizieren#kontrolle"
@@ -44607,7 +44607,7 @@
      "porte": "kraftstoffRepository.ablehnen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2863",
+     "zeile": "src/modules/kraftstoff/repository.js:2867",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -44737,7 +44737,7 @@
      "porte": "kraftstoffRepository.ablehnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2863",
+     "zeile": "src/modules/kraftstoff/repository.js:2867",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -44954,7 +44954,7 @@
      "porte": "kraftstoffRepository.belegverlustZuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2863",
+     "zeile": "src/modules/kraftstoff/repository.js:2867",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -45197,7 +45197,7 @@
      "porte": "kraftstoffRepository.freigabeKorrigieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2863",
+     "zeile": "src/modules/kraftstoff/repository.js:2867",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -45332,7 +45332,7 @@
      "porte": "kraftstoffRepository.freigabeKorrigieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2863",
+     "zeile": "src/modules/kraftstoff/repository.js:2867",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -45531,7 +45531,7 @@
      "porte": "kraftstoffRepository.tuevAbweisen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2863",
+     "zeile": "src/modules/kraftstoff/repository.js:2867",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -57692,7 +57692,7 @@
     "anker": [
      "ze-korrektur"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1202 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrigieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1219 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrigieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "kontrollParameter": {
     "RÜCKWEG": {
@@ -57859,7 +57859,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:987 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizierungZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1004 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizierungZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.qualifizieren#kontrolle"
@@ -58624,7 +58624,7 @@
      "porte": "kraftstoffRepository.anfrageWiederOeffnen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2863",
+     "zeile": "src/modules/kraftstoff/repository.js:2867",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -58753,7 +58753,7 @@
      "porte": "kraftstoffRepository.anfrageWiederOeffnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2863",
+     "zeile": "src/modules/kraftstoff/repository.js:2867",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -66080,7 +66080,7 @@
     "anker": [
      "ze-durch-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1182 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1199 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.durchfuehrungSetzen#kontrolle"
@@ -66167,7 +66167,7 @@
     "anker": [
      "ze-ist-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1081 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1098 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.istSetzen#kontrolle"

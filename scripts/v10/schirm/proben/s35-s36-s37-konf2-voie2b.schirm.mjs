@@ -103,10 +103,10 @@ export const probe = {
       const rV = await profilWechseln(page, o, "Verwaltung");
       o.ok(rV.ok, `role Verwaltung actif${rV.ok ? "" : ` — ${rV.grund}`}`);
       if (rV.ok) {
-        const nav = await naviZu(page, o, "VERWALTUNG", "Dokumente & Scheine");
+        const nav = await naviZu(page, o, "VERWALTUNG", "Dokumente & Befähigungen");
         o.ok(nav.ok, `Dokumente & Scheine (Verwaltung) atteint${nav.ok ? "" : ` — ${nav.grund}`}`);
         if (nav.ok) {
-          navRegime = { groupe: "VERWALTUNG", entree: "Dokumente & Scheine" };
+          navRegime = { groupe: "VERWALTUNG", entree: "Dokumente & Befähigungen" };
           await o.attendre(2000);
           // Cherche le reglage n'importe ou sur l'ecran (radios/boutons/select).
           const controles = await page.evaluate(() => {

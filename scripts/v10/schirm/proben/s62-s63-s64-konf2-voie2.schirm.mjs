@@ -583,7 +583,7 @@ async function jouerS63(page, o) {
   }
 
   // ---- (2) Dokumente & Scheine : les six pieces Pflicht, geprueft.
-  const navDoc = await atteindre(page, o, "s63_dokumente", "PERSONAL & KOSTEN", "Dokumente & Scheine", "Administrator");
+  const navDoc = await atteindre(page, o, "s63_dokumente", "PERSONAL & KOSTEN", "Dokumente & Befähigungen", "Administrator");
   let docsOk = false;
   if (navDoc.ok) {
     const ouvert = await page.evaluate((n) => {

@@ -967,7 +967,7 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast }) {
             <label className="lbl">{tt("Führerschein-Nr.")} *<input className="inp" value={edit.nummer || ""} onChange={(e) => setEdit({ ...edit, nummer: e.target.value })} /></label>
             <label className="lbl">{tt("Klasse")}<JosanWahl className="inp" value={edit.klasse || "B"} onChange={(e) => setEdit({ ...edit, klasse: e.target.value })}>
               {FS_KLASSEN.map((k) => <option key={k} value={k}>{k}</option>)}</JosanWahl></label>
-            <span className="lbl" data-testid="fs-ablauf-aus-dokumenten">{tt("Gültig bis")}: {(fp.fuehrerscheine || {})[edit.maId]?.gueltigBis ? fuehrerscheinDatumLabel((fp.fuehrerscheine || {})[edit.maId].gueltigBis) : "—"} <small className="fns">· {tt("Ablauf und Scan werden in Dokumente & Scheine erfasst")}</small></span>
+            <label className="lbl">{tt("Gültig bis")}<DatumFeld className="inp" value={edit.gueltigBis || ""} onChange={(e) => setEdit({ ...edit, gueltigBis: e.target.value })} /></label>
             <label className="lbl fz-prot-check">{/* Wortlaut 23.07 (11) : le planner doit savoir qui a une voiture privée */}
               <input type="checkbox" checked={!!edit.privatAuto} onChange={(e) => setEdit({ ...edit, privatAuto: e.target.checked })} />
               <span>🚙 {tt("Hat ein PRIVATES Auto")}</span></label>
@@ -1001,10 +1001,10 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast }) {
                   « 2029-03-12 ». Le mesureur a posé le permis, cherché
                   « 12.03.2029 » et conclu à un défaut de son instrument ;
                   c'était l'écran. Même formateur pur que le TÜV (S44). */}
-              <td className="fns" data-l={tt("Gültig bis")}>{f?.gueltigBis ? fuehrerscheinDatumLabel(f.gueltigBis) : "—"}{f?.dokumentId ? " 📄" : ""}</td>
+              <td className="fns" data-l={tt("Gültig bis")}>{f?.gueltigBis ? fuehrerscheinDatumLabel(f.gueltigBis) : "—"}</td>
               <td data-l={tt("Status")}><span className={"kf-chip " + st.farbe}>{tt(st.label)}</span></td>
               <td data-l={tt("Auto")}>{f?.privatAuto ? <span className="kf-chip gruen">🚙 {tt("privat")}</span> : <span className="fns">—</span>}</td>
-              <td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" onClick={() => setEdit({ maId: m.id, nummer: f?.nummer || "", klasse: f?.klasse || "B", privatAuto: !!f?.privatAuto })}>✎</button></td>
+              <td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" onClick={() => setEdit({ maId: m.id, nummer: f?.nummer || "", klasse: f?.klasse || "B", gueltigBis: f?.gueltigBis || "", privatAuto: !!f?.privatAuto })}>✎</button></td>
             </tr>);
           })}</tbody></table></div>
       </div>

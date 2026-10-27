@@ -20,7 +20,7 @@
 //  seedeDemoKraftstoff() : 3 Anfragen (eingereicht / angenommen /
 //  abgelehnt), 1 transaction au Beleg manquant, saldo −12,40 €.
 // ============================================================
-import { sGet, sSet, DEMO, MEM, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, MEM, dualSchreiben, seriellesRepository } from "../../lib/storage.js"; import { einreichDoppel, doppelSperrText } from "./doppelbeleg.js"; import { getFile } from "../../lib/files.js"; import { sha256VonDatenUrl } from "../../lib/dokument/empreinte.js"; import { darfDoppelbelegFreigeben } from "./logic.js";
 import { torWache } from "../../lib/torwache.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { backendFuer } from "../../data/backendFlag.js";
@@ -697,19 +697,19 @@ const kv = {
   /** Upload du Tankbeleg par le MA (cahier §15) : la SAISIE du MA fait foi,
    *  l'OCR n'est stocké que comme Vorschlag ; Beleg < gesendet → bewegung
    *  négative (dette) sur le konto — miroir exact de la RPC serveur. */
-  async belegEinreichen({ maId, transaktionId, dateiId, dateiIds = [], belegBetrag, ocrBetrag, ocrTickets = [], ocrNichtGelesen = [], baustellen = [], trajektReal = "", kmStand = null, tankstelle = "" }) {
+  async belegEinreichen({ maId, transaktionId, dateiId, dateiIds = [], belegBetrag, ocrBetrag, ocrTickets = [], ocrNichtGelesen = [], baustellen = [], trajektReal = "", kmStand = null, tankstelle = "", clientRequestId = null }) {
     const S = norm(await sGet(FUELREQ_KEY, null));
     const tx = S.transaktionen.find((t) => t.id === transaktionId);
     if (!tx) throw new Error("Transaktion nicht gefunden");
     const alt = S.belege.find((b) => b.transaktionId === transaktionId);
-    if (alt && alt.status !== "fehlt") throw new Error("Tankbeleg bereits eingereicht");
+    if (alt && alt.status !== "fehlt") { if (clean(clientRequestId) && alt.clientRequestId === clean(clientRequestId)) return { beleg: alt, differenz: 0, schon: true }; throw new Error("Tankbeleg bereits eingereicht"); }   // 27.10.2026 (R3.2) : le même envoi rejoué (double clic, file hors ligne) rend le Beleg déjà posé
     // 17.09.2026 (Gate Sweep ④) — le dépôt du justificatif est le moment où
     // l'argent versé devient une DETTE : une différence négative part au konto
     // dans la même passe (`bewegungen`, plus bas). Elle tombe dans le mois de
     // la demande, et un mois clos ne la reprend plus.
     const aBeleg = S.anfragen.find((x) => x.id === tx.anfrageId) || null;
     await monatsTor(aBeleg ? monatDerAnfrage(aBeleg) : monatAus(tx.createdAt));
-    const jetzt = new Date().toISOString();
+    const jetzt = new Date().toISOString(); const dateienSha256 = await belegShasLesen([dateiId, ...(Array.isArray(dateiIds) ? dateiIds : [])]); const doppel = await doppelTor(S, { id: alt ? alt.id : null, dateiId, dateien: [dateiId, ...(Array.isArray(dateiIds) ? dateiIds : [])], dateienSha256, ocrTickets, kmStand, belegBetrag, createdAt: jetzt }, { transaktionId, maId, weg: "app" });   // 27.10.2026 (R3.2) : un même Tankbeleg ne s'envoie pas deux fois
     const basis = aBeleg && aBeleg.betragFreigegeben != null ? rund2(aBeleg.betragFreigegeben) : tx.betrag; const diff = belegDifferenz(belegBetrag, basis);   // 27.10.2026 : l'Aufrechnung compte comme versée — le Beleg se compare au montant LIBÉRÉ
     const beleg = {
       id: alt ? alt.id : uid(), transaktionId,
@@ -731,7 +731,7 @@ const kv = {
       // qu'une partie.
       ocrNichtGelesen: (Array.isArray(ocrNichtGelesen) ? ocrNichtGelesen : [])
         .map((x) => ({ datei: (x && x.datei) || "", ticket: !!(x && x.ticket) })),
-      status: "eingereicht", createdAt: jetzt,
+      status: "eingereicht", createdAt: jetzt, dateienSha256, clientRequestId: clean(clientRequestId) || null, doppelFreigabeId: doppel.freigabe ? doppel.freigabe.id : null,
       verbuchtDifferenz: Math.min(diff, 0), // pour le rebooking de la Prüfung
       // Wortlaut 19.07 : le MA déclare le trajet RÉEL + les Baustellen servies.
       baustellen: Array.isArray(baustellen) ? baustellen : [], trajektReal: clean(trajektReal),
@@ -759,7 +759,7 @@ const kv = {
       ...S,
       belege: [...S.belege.filter((b) => b.transaktionId !== transaktionId), beleg],
       anfragen: S.anfragen.map((a) => a.id === tx.anfrageId ? { ...a, status: "beleg_erhalten" } : a),
-      bewegungen,
+      bewegungen, ...(doppel.freigabe ? { doppelFreigaben: freigabeVerbrauchen(S, doppel, beleg.id, jetzt) } : {}),
     });
     // Attribution par chantier : les Baustellen servies (schichtId → `${weekTag}|${bi}`)
     // deviennent la Zuordnung multi-cible du Tankbeleg (lue par kraftstoffProBaustelle
@@ -832,7 +832,7 @@ const kv = {
    *  être ensuite zugeordnet à un Kasten via lnManagementRepository.tankbelegZuordnen.
    *  Aucun impact konto/bewegung (pas de transaction de référence). */
   async tankbelegDirektAnlegen({ dateiId, belegBetrag = null, note = "", akteur = "", von = null, bis = null, tankstelle = "",
-    clientRequestId = null }) {
+    clientRequestId = null, doppelFreigabe = null, rolle = null, schreibRechte = null }) {
     const S = norm(await sGet(FUELREQ_KEY, null));
     // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — LA GARDE
     // DU 17.09 CI-DESSOUS EST BONNE, ET ELLE NE POUVAIT PAS SE DECLENCHER.
@@ -862,10 +862,10 @@ const kv = {
     // le Statistiker relit (`kraftstoffProBaustelle`). Il tombe dans le mois
     // de son Einsatzzeitraum, et un mois clos ne le reprend plus.
     await monatsTor(monatAus(von) || String(von || "").slice(0, 7));
-    const jetzt = new Date().toISOString();
+    const jetzt = new Date().toISOString(); const dateienSha256 = await belegShasLesen([dateiId]); const doppel = await doppelTor(S, { id: null, dateiId, dateien: [dateiId], dateienSha256, belegBetrag, createdAt: jetzt }, { freigabe: doppelFreigabe, rolle, schreibRechte, akteur, weg: "postfach" });   // 27.10.2026 (R3.2) : le Postfach (Dispo, LN) ne pose pas deux fois le même Tankbeleg
     const beleg = {
       id: uid(), transaktionId: null, direkt: true, quelle: "postfach",
-      dateiId: dateiId || null, clientRequestId: ruf,
+      dateiId: dateiId || null, clientRequestId: ruf, dateienSha256, doppelFreigabeId: doppel.freigabe ? doppel.freigabe.id : null,
       belegBetrag: belegBetrag == null ? null : rund2(belegBetrag),
       betragGesendet: null, ocrBetrag: null, ocrStatus: null,
       status: "eingereicht", createdAt: jetzt,
@@ -875,7 +875,7 @@ const kv = {
       // doublons est aveugle au même ticket déposé deux fois.
       tankstelle: clean(tankstelle),
     };
-    await sSet(FUELREQ_KEY, { ...S, belege: [...S.belege, beleg] });
+    await sSet(FUELREQ_KEY, { ...S, belege: [...S.belege, beleg], ...(doppel.freigabe ? { doppelFreigaben: freigabeVerbrauchen(S, doppel, beleg.id, jetzt) } : {}) });
     // 03.09.2026 — n°158 (banc SPUR). Sa jumelle tankbelegDirektLoeschen s'est
     // vue poser sa ligne ce matin ; la CRÉATION restait muette, donc le journal
     // savait dire qu'une pièce comptable avait disparu et jamais qu'elle était
@@ -1380,8 +1380,8 @@ const kv = {
     const neuDiff = Math.min(belegDifferenz(summe, belegBasis(alt)), 0);
     const delta = rund2(neuDiff - verbucht);
 
-    const jetzt = new Date().toISOString();
-    const beleg = { ...alt, dateien, belegBetrag: summe,
+    const jetzt = new Date().toISOString(); const frischeDateien = neueDateien.filter((d) => !(alt.dateien || [alt.dateiId]).includes(d)); const neuSha = await belegShasLesen(frischeDateien); const doppel = await doppelTor(S, { id: null, dateiId: frischeDateien[0] || null, dateien: frischeDateien, dateienSha256: neuSha, ocrTickets, belegBetrag: zusatz, createdAt: jetzt }, { transaktionId, maId, akteur, weg: "nachreichen" });   // 27.10.2026 (R3.2) : le Nachreichen n'ajoute pas un Beleg déjà envoyé — ni un autre, ni une page déjà jointe à celui-ci
+    const beleg = { ...alt, dateien, belegBetrag: summe, dateienSha256: [...new Set([...(alt.dateienSha256 || []), ...neuSha])],
       ocrBetrag: ocrSumme, ...(clientRequestId ? { ergaenzungIds: [...(alt.ergaenzungIds || []), clientRequestId] } : {}),
       ocrStatus: ocrSumme == null ? alt.ocrStatus : (alt.ocrStatus || "vorschlag"),
       ocrTickets: [...(alt.ocrTickets || []), ...(Array.isArray(ocrTickets) ? ocrTickets : [])],
@@ -1419,7 +1419,7 @@ const kv = {
       verbuchtDifferenz: neuDiff };
     await sSet(FUELREQ_KEY, {
       ...S,
-      belege: S.belege.map((b) => (b.id === alt.id ? beleg : b)),
+      belege: S.belege.map((b) => (b.id === alt.id ? beleg : b)), ...(doppel.freigabe ? { doppelFreigaben: freigabeVerbrauchen(S, doppel, alt.id, jetzt) } : {}),
       bewegungen: delta !== 0 && maId
         ? [...S.bewegungen, { id: uid(), maId, betrag: delta, grund: "korrektur",
             refId: alt.id, notiz: `Beleg nachgereicht: ${euro(summe)}`, createdAt: jetzt }]
@@ -2610,8 +2610,8 @@ const _kraftstoffRepositoryRoh = {
     return tuevAbweisungSchreiben(anfrage, t.fahrzeug, t.sperre);
   },
 
-  async belegEinreichen(args) {
-    if (dualSchreiben())
+  async belegEinreichen(args) { const r = await kv.belegEinreichen(args);   // 27.10.2026 (R3.2) : la porte KV juge D'ABORD — un doublon refusé, ou un envoi rejoué, n'atteint pas la table
+    if (dualSchreiben() && !(r && r.schon))
       await (async () => {
         const transaktionUuid = args.transaktionUuid || await transaktionUuidFinden(args.transaktionId);
         return rpcBeleg({
@@ -2619,7 +2619,7 @@ const _kraftstoffRepositoryRoh = {
           belegBetrag: args.belegBetrag, ocrBetrag: args.ocrBetrag,
         });
       })().catch((e) => console.error("[kraftstoff] RPC", e));
-    return kv.belegEinreichen(args);
+    return r;
   },
 
   // Cahier §7 (Bloc 4.2) : Belegverlust / fehlendes Geld / PDF nachreichen.
@@ -2848,12 +2848,16 @@ const _kraftstoffRepositoryRoh = {
   // déplacerait cette dispense sur la nouvelle venue et ferait rougir la
   // maison pour une raison qui n'a rien à voir avec sa trace.
   async lohnabzuege(monat) { return kv.lohnabzuege(monat); },
+  // 27.10.2026 (R3.2) : la décision du Kraftstoff-Manager sur un Tankbeleg refusé comme doublon (fin de fichier).
+  async doppelbelegFreigeben(args) { return doppelbelegFreigebenTor(args); },
+  async doppelVersuchVerwerfen(args) { return doppelVersuchVerwerfenTor(args); },
+  async doppelVersuche() { return doppelVersucheLesen(); },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const kraftstoffRepository = seriellesRepository(FUELREQ_KEY, _kraftstoffRepositoryRoh, { nurLesen: ["uebersicht", "liste", "offeneAnfragen", "tankbelegPapierkorb", "verbrauchRegeln"],
+export const kraftstoffRepository = seriellesRepository(FUELREQ_KEY, _kraftstoffRepositoryRoh, { nurLesen: ["uebersicht", "liste", "offeneAnfragen", "tankbelegPapierkorb", "verbrauchRegeln", "doppelVersuche"],
   // 17.09.2026 — domaine `kraftstoff`, avec DEUX METIERS VOISINS nommes :
   // la RETENUE SUR SALAIRE se decide depuis l'ecran de la Lohnbuchhaltung
   // (LohnabzuegeTab.jsx) et releve donc de `lohn_abzuege` ; le TANKBELEG
@@ -3214,4 +3218,186 @@ async function rueckzahlungsLohnzeile(rz, bearbeiter) {
     status: "bestaetigt", rueckzahlungId: rz.id, anfrageId: rz.anfrageId || null,
     vorgeschlagenVon: bearbeiter || null, vorgeschlagenAm: jetzt,
     bestaetigtVon: bearbeiter || null, bestaetigtAm: jetzt, createdAt: jetzt };
+}
+
+// ============================================================
+//  27.10.2026 — ORDRE DU INHABER (R3.2) : « on ne doit pas envoyer un même
+//  Tankbeleg deux fois ». LA PORTE, commune aux trois chemins d'envoi :
+//  l'app du salarié (`belegEinreichen`), le Postfach de la Dispo et du LN
+//  (`tankbelegDirektAnlegen`), le Nachreichen (`belegErgaenzen`). La règle
+//  du « même » vit dans doppelbeleg.js (`einreichDoppel`, le certain
+//  seulement) ; ici : lire les empreintes, refuser en le disant, garder la
+//  trace du refus pour le Kraftstoff-Manager, et laisser passer un second
+//  Beleg réel libéré avec motif — au Leitstand (`doppelbelegFreigeben`) ou
+//  sur place par qui en a le droit. Le serveur tient la même règle
+//  (migration 20261027120000) : un client qui contourne cette porte bute.
+// ============================================================
+const DOPPEL_RECHT_TEXT = "Einen zweiten Tankbeleg gibt nur der Kraftstoff-Manager frei (Recht „kraftstoff.doppelbeleg_freigeben“)";
+
+/** Les empreintes sha256 des fichiers déposés — celle que `saveFile` a posée,
+ *  sinon recalculée sur les octets. Un fichier illisible ne bloque rien. */
+async function belegShasLesen(ids) {
+  const aus = [];
+  for (const id of [...new Set((ids || []).map((x) => clean(x)).filter(Boolean))]) {
+    try {
+      const f = await getFile(id);
+      const h = (f && clean(f.sha256)) || (f && f.data ? await sha256VonDatenUrl(f.data) : null);
+      if (h) aus.push(String(h).toLowerCase());
+    } catch { /* le doute ne refuse jamais */ }
+  }
+  return [...new Set(aus)];
+}
+
+/** Qui a envoyé le Beleg d'avant — pour la phrase du refus. */
+function belegWer(S, b) {
+  if (!b) return "";
+  if (clean(b.erfasstVon)) return clean(b.erfasstVon);
+  const tx = b.transaktionId ? S.transaktionen.find((t) => t.id === b.transaktionId) : null;
+  const a = tx ? S.anfragen.find((x) => x.id === tx.anfrageId) : null;
+  return clean(a && a.name);
+}
+
+/** La clef d'un ENVOI : la transaction (un Beleg par transaction), sinon la
+ *  première empreinte, sinon le fichier. Elle survit à l'essai suivant, qui
+ *  frappe pourtant un `dateiId` neuf (BaustellenPostfach) : la libération du
+ *  Leitstand retrouve ainsi l'envoi qu'elle libère. */
+function doppelSchluessel(transaktionId, kandidat) {
+  if (clean(transaktionId)) return "tx:" + clean(transaktionId);
+  const sha = (kandidat.dateienSha256 || [])[0];
+  return sha ? "sha:" + sha : "datei:" + clean(kandidat.dateiId);
+}
+
+async function doppelTor(S, kandidat, { transaktionId = null, maId = null, freigabe = null, rolle = null, schreibRechte = null, akteur = "", weg = "" } = {}) {
+  const befund = einreichDoppel(kandidat, S.belege);
+  if (!befund) return { befund: null, freigabe: null };
+  const gegen = befund.andere;
+  const schluessel = doppelSchluessel(transaktionId, kandidat);
+  const jetzt = new Date().toISOString();
+  // ① libéré d'avance au Leitstand, pour CET envoi et CE Beleg-là
+  const frei = ALS_LISTE(S.doppelFreigaben).find((f) => f && !f.verbrauchtVon
+    && f.schluessel === schluessel && f.gegenBelegId === gegen.id);
+  if (frei) return { befund, freigabe: frei };
+  // ② libéré sur place, avec motif, par qui en a le droit
+  if (freigabe) {
+    if (!darfDoppelbelegFreigeben(rolle, schreibRechte)) throw new Error(DOPPEL_RECHT_TEXT);
+    const grund = clean(freigabe.grund);
+    if (!grund) throw new Error("Grund für den zweiten Beleg fehlt");
+    // Le refus d'avant (même envoi) est tranché par ce geste : il quitte la
+    // liste du Leitstand avec l'écriture du Beleg (les appelants écrivent `...S`).
+    const offen = ALS_LISTE(S.doppelVersuche).find((v) => v && v.status === "offen" && v.schluessel === schluessel && v.gegenBelegId === gegen.id);
+    const f = { id: uid(), schluessel, transaktionId: clean(transaktionId) || null, gegenBelegId: gegen.id, rang: befund.rang, grund,
+      freigegebenVon: clean(akteur) || rolle || null, freigegebenAm: jetzt, versuchId: offen ? offen.id : null };
+    if (offen) {
+      S.doppelVersuche = S.doppelVersuche.map((v) => (v === offen
+        ? { ...v, status: "freigegeben", freigabeId: f.id, entschiedenVon: f.freigegebenVon, entschiedenAm: jetzt } : v));
+      await glockeZurueckziehen("ks-doppel:" + offen.id);
+    }
+    return { befund, freigabe: f };
+  }
+  // ③ refusé — dit, tracé une fois par envoi, signalé au Kraftstoff-Manager
+  const text = doppelSperrText(befund, { wer: belegWer(S, gegen), am: gegen.createdAt });
+  const versuchId = await doppelVersuchMerken(S, { schluessel, gegen, befund, transaktionId, maId, weg, akteur, kandidat, text, jetzt });
+  const e = new Error(text);
+  e.code = "DOPPELBELEG"; e.rang = befund.rang; e.gegenBelegId = gegen.id; e.versuchId = versuchId;
+  throw e;
+}
+
+/** Le refus se garde (`doppelVersuche`) : un envoi rejoué ne fait pas deux
+ *  traces ni deux cloches. Best-effort : la trace manquée ne lève pas le refus. */
+async function doppelVersuchMerken(S, { schluessel, gegen, befund, transaktionId, maId, weg, akteur, kandidat, text, jetzt }) {
+  const liste = ALS_LISTE(S.doppelVersuche);
+  const basis = "dv:" + schluessel + ":" + gegen.id;
+  const offen = liste.find((v) => v && v.status === "offen" && v.schluessel === schluessel && v.gegenBelegId === gegen.id);
+  if (offen) return offen.id;
+  const n = liste.filter((v) => v && String(v.id || "").startsWith(basis)).length;
+  const id = n ? basis + ":" + (n + 1) : basis;
+  const versuch = { id, schluessel, gegenBelegId: gegen.id, rang: befund.rang, grund: befund.grund,
+    transaktionId: clean(transaktionId) || null, maId: maId || null, weg: weg || null, akteur: clean(akteur) || null,
+    dateienSha256: kandidat.dateienSha256 || [], belegBetrag: kandidat.belegBetrag == null || kandidat.belegBetrag === "" ? null : rund2(kandidat.belegBetrag),
+    text, status: "offen", am: jetzt };
+  try { await sSet(FUELREQ_KEY, { ...S, doppelVersuche: [...liste, versuch] }); }
+  catch (e) { console.warn("[kraftstoff] Doppelbeleg-Versuch", e); return id; }
+  await melde({ an: "dispo:kraftstoff", typ: "tankbeleg_doppelt", prioritaet: "wichtig", id: "ks-doppel:" + id,
+    titel: "Doppelter Tankbeleg abgewiesen", text, ziel: { view: "fuel" } });
+  await logEreignis({ domaene: "kraftstoff", aktion: "doppelbeleg_abgelehnt",
+    ref: gegen.id, vorher: null, nachher: "abgelehnt", grund: befund.grund,
+    details: { weg: weg || null, transaktion: clean(transaktionId) || null, rang: befund.rang } });
+  return id;
+}
+
+/** La libération est CONSOMMÉE par le Beleg qu'elle laisse passer : une
+ *  libération, un Beleg. */
+function freigabeVerbrauchen(S, doppel, belegId, jetzt) {
+  const f = doppel.freigabe;
+  return [...ALS_LISTE(S.doppelFreigaben).filter((x) => x && x.id !== f.id),
+    { ...f, verbrauchtVon: belegId, verbrauchtAm: jetzt }];
+}
+
+function doppelVersuchEntscheiden(S, versuchId, rolle, schreibRechte) {
+  if (!darfDoppelbelegFreigeben(rolle, schreibRechte)) throw new Error(DOPPEL_RECHT_TEXT);
+  const v = ALS_LISTE(S.doppelVersuche).find((x) => x && x.id === versuchId);
+  if (!v) throw new Error("Abgewiesener Tankbeleg nicht gefunden");
+  if (v.status !== "offen") throw new Error("Über diesen Tankbeleg ist bereits entschieden");
+  return v;
+}
+
+/** LE KRAFTSTOFF-MANAGER LIBÈRE UN VRAI SECOND BELEG (motif obligatoire) :
+ *  le prochain envoi de la même clef contre le même Beleg passe, une fois. */
+async function doppelbelegFreigebenTor({ versuchId, grund, bearbeiter = "", rolle = null, schreibRechte = null } = {}) {
+  const S = norm(await sGet(FUELREQ_KEY, null));
+  const v = doppelVersuchEntscheiden(S, versuchId, rolle, schreibRechte);
+  if (!clean(grund)) throw new Error("Grund für den zweiten Beleg fehlt");
+  const jetzt = new Date().toISOString();
+  const f = { id: uid(), schluessel: v.schluessel, transaktionId: v.transaktionId || null, gegenBelegId: v.gegenBelegId, rang: v.rang, grund: clean(grund),
+    freigegebenVon: clean(bearbeiter) || rolle || null, freigegebenAm: jetzt, versuchId: v.id, verbrauchtVon: null, verbrauchtAm: null };
+  await sSet(FUELREQ_KEY, { ...S, doppelFreigaben: [...ALS_LISTE(S.doppelFreigaben), f],
+    doppelVersuche: ALS_LISTE(S.doppelVersuche).map((x) => (x && x.id === v.id
+      ? { ...x, status: "freigegeben", freigabeId: f.id, entschiedenVon: f.freigegebenVon, entschiedenAm: jetzt } : x)) });
+  await glockeZurueckziehen("ks-doppel:" + v.id);
+  if (v.maId)
+    await melde({ an: "ma:" + v.maId, typ: "tankbeleg_doppelt_freigegeben", prioritaet: "wichtig",
+      titel: "Zweiter Tankbeleg freigegeben — bitte erneut senden",
+      text: `Der Kraftstoff-Manager hat den zweiten Beleg freigegeben (${clean(grund)}).`, ziel: { tab: "antr" } });
+  await logEreignis({ domaene: "kraftstoff", aktion: "doppelbeleg_freigegeben",
+    ref: v.gegenBelegId, vorher: "abgelehnt", nachher: "freigegeben", grund: clean(grund),
+    details: { weg: v.weg || null, transaktion: v.transaktionId || null, rang: v.rang } });
+  return { freigabe: f };
+}
+
+/** … ou confirme le refus : c'était bien le même Beleg. C'est aussi le
+ *  RETOUR d'une libération tant que le second Beleg n'est pas arrivé : la
+ *  libération non consommée est retirée, la Sperre revient (motif obligatoire). */
+async function doppelVersuchVerwerfenTor({ versuchId, grund, bearbeiter = "", rolle = null, schreibRechte = null } = {}) {
+  const S = norm(await sGet(FUELREQ_KEY, null));
+  if (!darfDoppelbelegFreigeben(rolle, schreibRechte)) throw new Error(DOPPEL_RECHT_TEXT);
+  const v = ALS_LISTE(S.doppelVersuche).find((x) => x && x.id === versuchId);
+  if (!v) throw new Error("Abgewiesener Tankbeleg nicht gefunden");
+  const frei = v.status === "freigegeben" ? ALS_LISTE(S.doppelFreigaben).find((f) => f && f.id === v.freigabeId) || null : null;
+  if (v.status === "freigegeben" && (!frei || frei.verbrauchtVon)) throw new Error("Der zweite Beleg ist schon eingegangen — die Freigabe ist verbraucht");
+  if (v.status !== "offen" && !frei) throw new Error("Über diesen Tankbeleg ist bereits entschieden");
+  if (!clean(grund)) throw new Error("Grund für das Verwerfen fehlt");
+  const jetzt = new Date().toISOString();
+  await sSet(FUELREQ_KEY, { ...S, doppelVersuche: ALS_LISTE(S.doppelVersuche).map((x) => (x && x.id === v.id
+    ? { ...x, status: "verworfen", grund: clean(grund), entschiedenVon: clean(bearbeiter) || rolle || null, entschiedenAm: jetzt,
+      ...(frei ? { zurueckgenommeneFreigabeId: frei.id } : {}) } : x)),
+    ...(frei ? { doppelFreigaben: ALS_LISTE(S.doppelFreigaben).filter((f) => f && f.id !== frei.id) } : {}) });
+  await glockeZurueckziehen("ks-doppel:" + v.id);
+  if (v.maId)
+    await melde({ an: "ma:" + v.maId, typ: "tankbeleg_doppelt_verworfen", prioritaet: "normal",
+      titel: frei ? "Freigabe des zweiten Tankbelegs zurückgenommen" : "Tankbeleg bleibt als doppelt abgewiesen",
+      text: `Der Kraftstoff-Manager bestätigt: derselbe Beleg (${clean(grund)}).`, ziel: { tab: "antr" } });
+  await logEreignis({ domaene: "kraftstoff", aktion: "doppelbeleg_verworfen",
+    ref: v.gegenBelegId, vorher: frei ? "freigegeben" : "abgelehnt", nachher: "verworfen", grund: clean(grund),
+    details: { weg: v.weg || null, transaktion: v.transaktionId || null, rang: v.rang, ...(frei ? { freigabe: frei.id } : {}) } });
+  return { versuch: { ...v, status: "verworfen", grund: clean(grund) } };
+}
+
+/** Ce que le Leitstand décide encore : les refus ouverts, et les libérations
+ *  qui attendent leur second Beleg (elles se reprennent par « Verwerfen »). */
+async function doppelVersucheLesen() {
+  const S = norm(await sGet(FUELREQ_KEY, null));
+  const wartend = (v) => v.status === "freigegeben"
+    && ALS_LISTE(S.doppelFreigaben).some((f) => f && f.id === v.freigabeId && !f.verbrauchtVon);
+  return ALS_LISTE(S.doppelVersuche).filter((v) => v && (v.status === "offen" || wartend(v)))
+    .map((v) => ({ ...v, wartet: v.status !== "offen", gegen: S.belege.find((b) => b.id === v.gegenBelegId) || null }));
 }

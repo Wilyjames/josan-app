@@ -2944,7 +2944,7 @@
      "porte": "kraftstoffRepository.tankbelegDirektAnlegen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2863",
+     "zeile": "src/modules/kraftstoff/repository.js:2867",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3073,7 +3073,7 @@
      "porte": "kraftstoffRepository.tankbelegDirektAnlegen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2863",
+     "zeile": "src/modules/kraftstoff/repository.js:2867",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -3279,7 +3279,7 @@
      "porte": "kraftstoffRepository.verbrauchRegelnSpeichern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2863",
+     "zeile": "src/modules/kraftstoff/repository.js:2867",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3405,7 +3405,7 @@
      "porte": "kraftstoffRepository.verbrauchRegelnSpeichern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2863",
+     "zeile": "src/modules/kraftstoff/repository.js:2867",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -3609,7 +3609,7 @@
      "porte": "kraftstoffRepository.wegToleranzSpeichern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2863",
+     "zeile": "src/modules/kraftstoff/repository.js:2867",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3729,7 +3729,7 @@
      "porte": "kraftstoffRepository.wegToleranzSpeichern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2863",
+     "zeile": "src/modules/kraftstoff/repository.js:2867",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -3994,7 +3994,7 @@
     "anker": [
      "lohn-konfig-auto"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2157 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2166 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
    },
    "funktion": [
     "BE|lohn|lohn-konfig-auto"
@@ -4076,7 +4076,7 @@
     "anker": [
      "lohn-konfig-auto"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2157 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2166 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
    },
    "funktion": [
     "BE|lohn|lohn-konfig-auto"
@@ -4182,7 +4182,7 @@
     "anker": [
      "lohn-konfig-auto"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2157 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2166 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
    },
    "funktion": [
     "BE|lohn|lohn-konfig-auto"
@@ -23170,7 +23170,7 @@
      "porte": "kraftstoffRepository.lohnabzugAblehnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2863",
+     "zeile": "src/modules/kraftstoff/repository.js:2867",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohnabzüge“ nicht schreiben",
@@ -23254,7 +23254,7 @@
      "porte": "kraftstoffRepository.lohnabzugBestaetigen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2863",
+     "zeile": "src/modules/kraftstoff/repository.js:2867",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohnabzüge“ nicht schreiben",
@@ -23341,7 +23341,7 @@
      "porte": "kraftstoffRepository.lohnabzugStornieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2863",
+     "zeile": "src/modules/kraftstoff/repository.js:2867",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohnabzüge“ nicht schreiben",
@@ -28582,7 +28582,7 @@
      "porte": "kraftstoffRepository.lohnabzugAblehnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2863",
+     "zeile": "src/modules/kraftstoff/repository.js:2867",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohnabzüge“ nicht schreiben",
@@ -28846,7 +28846,7 @@
      "porte": "kraftstoffRepository.lohnabzugStornieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2863",
+     "zeile": "src/modules/kraftstoff/repository.js:2867",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohnabzüge“ nicht schreiben",
@@ -29133,7 +29133,7 @@
      "porte": "kraftstoffRepository.tankbelegDirektLoeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2863",
+     "zeile": "src/modules/kraftstoff/repository.js:2867",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -29263,7 +29263,7 @@
      "porte": "kraftstoffRepository.tankbelegDirektLoeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2863",
+     "zeile": "src/modules/kraftstoff/repository.js:2867",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -34713,7 +34713,7 @@
      "porte": "kraftstoffRepository.tankbelegWiederherstellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2863",
+     "zeile": "src/modules/kraftstoff/repository.js:2867",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -34843,7 +34843,7 @@
      "porte": "kraftstoffRepository.tankbelegWiederherstellen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2863",
+     "zeile": "src/modules/kraftstoff/repository.js:2867",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -36187,7 +36187,7 @@
     "anker": [
      "lohn-konfig-auto"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2157 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2166 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
    },
    "funktion": [
     "BE|lohn|lohn-konfig-auto"

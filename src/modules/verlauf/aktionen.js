@@ -124,7 +124,7 @@ export const AKTION_LABEL = {
   bericht_gelesen_markiert: "Bericht als gelesen markiert",
   bericht_anlage_nachgereicht: "Bericht-Anhang nachgereicht",
   antrag_gestellt: "Antrag gestellt",
-  antrag_telefonisch: "Antrag telefonisch aufgenommen",
+  antrag_telefonisch: "Antrag telefonisch aufgenommen", antrag_aus_durchfuehrung: "Krankmeldung aus der Durchführung (zu klären)",
   artikel_angelegt: "Artikel angelegt",
   artikel_geaendert: "Artikel geändert",
   artikel_geloescht: "Artikel gelöscht",
@@ -1031,7 +1031,7 @@ export const AKTION_LABEL = {
   //  au-dessus, marquées historiques : le Verlauf de production en porte
   //  depuis le 17.08.
   // ----------------------------------------------------------
-  absenz_regel_geaendert: "Abwesenheitsregel geändert",
+  absenz_regel_geaendert: "Abwesenheitsregel geändert", urlaubsentgelt_geaendert: "Urlaubsentgelt-Regel geändert",
   absenz_regeln_standard: "Abwesenheitsregeln zurückgesetzt",
   lohn_regel_geaendert: "Lohnregel geändert",
   nachweis_satz_geaendert: "Nachweissatz geändert",
@@ -1227,7 +1227,7 @@ export const AKTION_LABEL = {
   // Verbrauch solde ce qui est dehors. Elle déplace le compte « draußen » de
   // chantiers réels : le Verlauf doit dire QUOI en clair (K-1676).
   material_verbrauchsart_gesetzt: "Verbrauchsart eines Artikels festgelegt",
-  material_verlust: "Material als verloren gemeldet", material_defekt_erledigt: "Defektes Material erledigt (repariert oder verschrottet)",   // 27.10.2026 : audit Material n°12
+  material_verlust: "Material als verloren gemeldet", material_defekt_erledigt: "Defektes Material erledigt (repariert oder verschrottet)", doppelbeleg_abgelehnt: "Doppelter Tankbeleg abgewiesen", doppelbeleg_freigegeben: "Zweiten Tankbeleg freigegeben", doppelbeleg_verworfen: "Doppelten Tankbeleg bestätigt abgewiesen",   // 27.10.2026 : audit Material n°12
   // 01.10.2026 · S7 — « Machbarkeit prüfen » : la variante tracée au projet.
   machbarkeit_variante_gespeichert: "Machbarkeit: Variante gespeichert",
   machbarkeit_variante_angenommen: "Machbarkeit: Auftrag unter Bedingungen angenommen",

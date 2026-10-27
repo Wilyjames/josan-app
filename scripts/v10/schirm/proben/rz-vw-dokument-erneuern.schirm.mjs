@@ -160,7 +160,7 @@ export const probe = {
       for (const g of gestes) gesteErgebnis(o, g, "BLOCKED", null, "session Verwaltung absente");
       return;
     }
-    const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+    const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
     o.ok(nav.ok, `écran « Dokumente & Scheine » atteint${nav.ok ? "" : " — " + nav.grund}`);
     if (!nav.ok) {
       for (const g of gestes) gesteErgebnis(o, g, "BLOCKED", null, `écran « Dokumente & Scheine » non atteint — ${nav.grund}`);

@@ -76,7 +76,7 @@ export function firmenSeaue({ geld = null, sd = {}, einsaetze = [], antraege = [
     if (!st || !st.ma || gesehen.has(st.ma.id || st.ma.name)) continue;
     gesehen.add(st.ma.id || st.ma.name);
     for (const monat of monate) {
-      const kats = kategorienAusDaten({ monat, ma: st.ma, antraege, schulungen, feiertage, einsaetze }).filter((k) => drin(k.datum));
+      const kats = kategorienAusDaten({ monat, ma: st.ma, antraege, schulungen, feiertage, einsaetze, sd: st.sd || sd }).filter((k) => drin(k.datum));
       if (!kats.length) continue;
       kategorien += geldLinie(kategorienLohn(st.sd || sd, st.ma, kats).betrag);
     }

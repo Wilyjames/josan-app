@@ -24,7 +24,7 @@
 // ============================================================
 import { tagGeplant } from "../../lib/tagMarken.js";
 // n°482 : `rund2` est l'arrondi de la maison, écrit une seule fois.
-import { clean, rund2 } from "../../lib/format.js";
+import { clean, rund2 } from "../../lib/format.js"; import { abwesenheitInKraft } from "../abwesenheit/regeln.js";
 // U0.2 : la regle des documents vit dans verwaltung et y RESTE. La porte
 // l'appelle — la dupliquer ici recreerait le probleme qu'elle ferme.
 import { maPlanbar, funktionenVon, PRUEF_LABEL } from "../verwaltung/logic.js";
@@ -380,7 +380,7 @@ export function abwesenheitAm(quelle, ma, iso) {
   const antraege = Array.isArray(quelle) ? quelle : (quelle && quelle.antraege);
   const n = norm(ma.name);
   return ((antraege || []).find((a) => {
-    if (!a || !(a.typ === "urlaub" || a.typ === "krank") || a.status !== "genehmigt") return false;
+    if (!a || !(a.typ === "urlaub" || a.typ === "krank") || !abwesenheitInKraft(a)) return false;
     if (!imZeitraum(iso, a.von, a.bis)) return false;
     const aid = clean(a.mitarbeiterId);
     // un enregistrement qui SAIT de qui il parle ne se laisse pas
@@ -1052,7 +1052,7 @@ export function planungsKontext(roh) {
   const abw = new Map(), abwName = new Map(), sch = new Map();
 
   for (const a of (r.antraege || [])) {
-    if (!a || !(a.typ === "urlaub" || a.typ === "krank") || a.status !== "genehmigt") continue;
+    if (!a || !(a.typ === "urlaub" || a.typ === "krank") || !abwesenheitInKraft(a)) continue;
     // Doctrine U0.1 : l'identifiant d'abord, le nom pour les enregistrements
     // qui n'en portent pas (les anciens, et ceux saisis par téléphone).
     const id = clean(a.mitarbeiterId);
@@ -1318,7 +1318,7 @@ export function meineAngaben(kontext, ma, { heute = new Date() } = {}) {
   // Même doctrine que les Scheine : un identifiant répond, un nom partagé se
   // tait, et la lacune PERSON_UNKLAR plus bas dit déjà pourquoi.
   const abwesenheiten = (k.antraege || [])
-    .filter((a) => a && (a.typ === "urlaub" || a.typ === "krank") && a.status === "genehmigt"
+    .filter((a) => a && (a.typ === "urlaub" || a.typ === "krank") && abwesenheitInKraft(a)
       && (clean(a.mitarbeiterId)
         ? clean(a.mitarbeiterId) === ma.id
         : (!nameGeteilt && norm(a.name) === norm(ma.name))))

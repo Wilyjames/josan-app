@@ -70,8 +70,10 @@ describe("DÉCISION 15 ① l'homme interrogé lit un mot, pas un état-machine",
       .toContain("welcher Zeitraum gilt?");
     expect(APP, "l'écran assemble bien la question avant de la poser")
       .toContain("RUECKFRAGE_UEBERSCHNEIDUNG");
-    expect(APP, "et il la joint au message du Mitarbeiter, pas seulement au journal")
-      .toContain('status==="rueckfrage"&&grund');
+    // 27.10.2026 · R3.2 : le message est bâti par la suite unique (wirkung.js).
+    expect(readFileSync(new URL("../../abwesenheit/wirkung.js", import.meta.url), "utf8"),
+      "et il la joint au message du Mitarbeiter, pas seulement au journal")
+      .toContain('(status === "rueckfrage" || status === "storniert") && grund');
   });
 });
 

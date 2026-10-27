@@ -693,7 +693,7 @@ async function zumBereich(page, o, gruppe, eintrag, vue) {
   return { ok: false, grund: r.grund || `entree « ${eintrag} » (vue ${vue}) non atteinte`, aktiv: r.aktiv };
 }
 
-const zuDokumente = (page, o) => zumBereich(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine", "dokumente");
+const zuDokumente = (page, o) => zumBereich(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen", "dokumente");
 const zuSchulungen = (page, o) => zumBereich(page, o, "PERSONAL & KOSTEN", "Schulungen", "schulungen");
 const zuUrlaub = (page, o) => zumBereich(page, o, "PERSONAL & KOSTEN", "Urlaub", "urlaubverw");
 

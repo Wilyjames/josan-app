@@ -337,7 +337,7 @@ const s35 = {
     }
 
     const rV = await role(page, o, "S35", "Verwaltung");
-    if (rV.ok) await atteindre(page, o, "s35_dokumente_verwaltung", "PERSONAL & KOSTEN", "Dokumente & Scheine", "Verwaltung");
+    if (rV.ok) await atteindre(page, o, "s35_dokumente_verwaltung", "PERSONAL & KOSTEN", "Dokumente & Befähigungen", "Verwaltung");
 
     const rF = await role(page, o, "S35", "Fuhrpark");
     if (rF.ok) await atteindre(page, o, "s35_fuehrerscheine", "FUHRPARK", "Führerscheine", "Fuhrpark");

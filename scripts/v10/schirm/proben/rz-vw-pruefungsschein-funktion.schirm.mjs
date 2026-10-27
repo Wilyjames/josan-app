@@ -1057,7 +1057,7 @@ async function schrittBestimmen(page) {
       navDa: !!document.querySelector("nav.side-nav"),
       // `data-view` est le nom unique ; le LIBELLÉ reste un repli, pour un
       // build antérieur au 06.09 qui ne le porterait pas encore.
-      dokumente: btns.some((b) => b.getAttribute("data-view") === "dokumente" || /Dokumente & Scheine/.test(b.innerText || "")),
+      dokumente: btns.some((b) => b.getAttribute("data-view") === "dokumente" || /Dokumente & Befähigungen/.test(b.innerText || "")),
       plan: btns.some((b) => b.getAttribute("data-view") === "plan" || /Wochenplan/.test(b.innerText || "")),
       profilWahl: /Profil w[äa]hlen/i.test(txt),
       tuerText: /Profil w[äa]hlen/i.test(txt) ? txt.slice(0, 200) : "",
@@ -1095,7 +1095,7 @@ async function verwaltungSpielen(page, o, schritt, mann) {
     o.ok(da, `la barre de travail de la Verwaltung est là${da ? "" : " — " + (tuer.grund || "la porte de profil n'a pas été franchie")}`);
     if (!da) return;
   }
-  const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine", { vue: "dokumente" });
+  const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen", { vue: "dokumente" });
   o.mesure("vw_navi", nav);
   o.ok(nav.ok, `l'écran « Dokumente & Scheine » est atteint${nav.ok ? "" : " — " + (nav.grund || nav.aktiv)}`);
   if (!nav.ok) return;

@@ -272,7 +272,7 @@ try {
   // disque separes -- jamais deux roles dans la MEME session localStorage) ----------
   const kf = await connexionEcran(konto("kraftstoff").mail, pw, "kraftstoff");
   try {
-    const kfDok = await menuPorte(kf.page, "Dokumente & Scheine");
+    const kfDok = await menuPorte(kf.page, "Dokumente & Befähigungen");
     const kfMed = await menuPorte(kf.page, "Medizin. Unterlagen");
     dit("ecran", "kraftstoff_voit_dokumente", kfDok, kfDok === false);
     dit("ecran", "kraftstoff_voit_medizinisch", kfMed, kfMed === false);
@@ -285,7 +285,7 @@ try {
 
   const vw = await connexionEcran(konto("verwaltung").mail, pw, "verwaltung");
   try {
-    const vwDok = await menuPorte(vw.page, "Dokumente & Scheine");
+    const vwDok = await menuPorte(vw.page, "Dokumente & Befähigungen");
     const vwMed = await menuPorte(vw.page, "Medizin. Unterlagen");
     dit("ecran", "verwaltung_voit_dokumente", vwDok, vwDok === true);
     dit("ecran", "verwaltung_voit_medizinisch", vwMed, vwMed === true);

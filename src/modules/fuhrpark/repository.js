@@ -20,7 +20,7 @@
 //  exerce EXACTEMENT le code de prod, seedé par seedeDemoFuhrpark()
 //  (4 véhicules : 2 Autos, 2 Busse, 1 TÜV proche, 1 Werkstatt).
 // ============================================================
-import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, istTeamModus } from "../../lib/storage.js"; import { fuehrerscheineSicht, fuehrerscheinEinsetzen } from "../../lib/befaehigungen.js";
 import { torWache } from "../../lib/torwache.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -33,7 +33,7 @@ import { FUHRPARK_SCHREIBT, darfSchreiben } from "../../lib/roles.js";
 // révoquer un procès-verbal déplace la responsabilité d'un véhicule et les
 // kilomètres d'un mois qui a pu être payé.
 import { abschlussRepository } from "../abschluss/repository.js";
-import { fuehrerscheineMitDokumenten, FS_VERWALTUNG_KEY,
+import {
   kennzeichenNorm, fahrzeugFehler, einstellungenFehler,
   zuordnungenAktualisiert, fahrzeugeSortiert, listeFuerAnfrage,
   ereignisFehler, kfzKostenFehler,
@@ -215,7 +215,7 @@ const kv = {
       ereignisse: S.ereignisse,
       kfzKosten: S.kfzKosten,
       versicherungen: S.versicherungen || [],
-      fuehrerscheine: await fuehrerscheineWirksam(S),   // n°8 : la date vient de Dokumente & Scheine
+      fuehrerscheine: await fuehrerscheineLesen(S),   // Dokumente & Befähigungen (27.10.2026) : lu au lieu, l'ancienne fiche en repli
       protokolle: S.protokolle || [],
       dokumente: S.dokumente || [],
       fahrzeugAnfragen: S.fahrzeugAnfragen || [],
@@ -315,7 +315,7 @@ const kv = {
     if (neuId) {
       // n°332 : le refus reste le refus (décision 07.08), mais il NOMME son
       // sujet et distingue la lacune de dossier du document périmé.
-      const txt = fuehrerscheinSperrText((await fuehrerscheineWirksam(S))[neuId], mitarbeiterName);
+      const txt = fuehrerscheinSperrText((await fuehrerscheineLesen(S))[neuId], mitarbeiterName);
       if (txt) throw new Error(txt);
     }
     // n°418 : un véhicule à l'atelier s'assigne, mais ça se dit et ça se note.
@@ -396,7 +396,7 @@ const kv = {
     // Retirer une affectation (mitarbeiterId vide) reste toujours permis.
     if (mitarbeiterId) {
       // n°408 : le permis est jugé sur TOUTE la période, pas aujourd'hui.
-      const txt = fuehrerscheinSperrTextFuerZeitraum((await fuehrerscheineWirksam(S))[mitarbeiterId], mitarbeiterName, von, bis);
+      const txt = fuehrerscheinSperrTextFuerZeitraum((await fuehrerscheineLesen(S))[mitarbeiterId], mitarbeiterName, von, bis);
       if (txt) throw new Error(txt);
     }
     const vonIso = new Date(von).toISOString();
@@ -476,7 +476,7 @@ const kv = {
     if (fehler) throw new Error(fehler);
     // n°408 : déplacer ou prolonger une période ne contourne pas le permis.
     if (alt.mitarbeiterId) {
-      const txt = fuehrerscheinSperrTextFuerZeitraum((await fuehrerscheineWirksam(S))[alt.mitarbeiterId], alt.mitarbeiterName, vonIso, bisIso);
+      const txt = fuehrerscheinSperrTextFuerZeitraum((await fuehrerscheineLesen(S))[alt.mitarbeiterId], alt.mitarbeiterName, vonIso, bisIso);
       if (txt) throw new Error(txt);
     }
     const zuordnungen = periodeBearbeiten(S.zuordnungen, id, { von: vonIso, bis: bisIso });
@@ -1026,22 +1026,22 @@ const kv = {
     // portes à qui n'a plus le droit d'en ouvrir aucune. `neu` (juste dessous)
     // recopie champ par champ — le droit n'entre pas dans le dossier.
     const rf = fuhrparkRechtFehler(daten && daten.rolle, daten && daten.schreibRechte);
-    if (rf) throw new Error(rf);
+    if (rf) throw new Error(rf);   // W4 → hatRecht('sonder.fuehrerschein_pflegen') (le serveur le juge déjà, migration 20261028010000)
     if (!maId) throw new Error("Mitarbeiter wählen");
     const S = norm(await sGet(FUHRPARK_KEY, null));
-    const alt = (S.fuehrerscheine || {})[maId] || {};
+    const alt = (S.fuehrerscheine || {})[maId] || {}; const altSicht = (await fuehrerscheineLesen(S))[maId] || alt;   // 27.10 : le permis vit AU LIEU (Dokumente & Befähigungen) — la garde juge ce qui y est
     // 17.09.2026 (Gate Sweep (7)) — LE MEME PERMIS, REPOSE A L'IDENTIQUE, n'est
     // pas une seconde verification : ni ecriture, ni ligne de Verlauf. La garde
     // vient APRES la serrure — une porte qui lit avant de juger a deja ouvert
     // (S45/K035).
-    if (daten && Object.keys(alt).length
-      && JSON.stringify({ ...alt, ...daten, geprueftAm: alt.geprueftAm })
-        === JSON.stringify(alt)) return alt;
+    if (daten && Object.keys(altSicht).length
+      && JSON.stringify({ ...altSicht, ...daten, geprueftAm: altSicht.geprueftAm })
+        === JSON.stringify(altSicht)) return altSicht;
     const neu = { ...alt, nummer: clean(daten?.nummer) || null, klasse: clean(daten?.klasse) || "B",
-      gueltigBis: daten && "gueltigBis" in daten ? (daten.gueltigBis || null) : (alt.gueltigBis || null), geprueftAm: heuteIso(),
+      gueltigBis: daten?.gueltigBis || null, geprueftAm: heuteIso(),
       geprueftVon: clean(daten?.geprueftVon) || null,
       privatAuto: !!daten?.privatAuto }; // Wortlaut 23.07 (11) : voiture privée ?
-    await sSet(FUHRPARK_KEY, { ...S, fuehrerscheine: { ...(S.fuehrerscheine || {}), [maId]: neu } });
+    await fuehrerscheinInsZiel(maId, neu); await sSet(FUHRPARK_KEY, { ...S, fuehrerscheine: { ...(S.fuehrerscheine || {}), [maId]: neu } });   // 27.10 : d'abord AU LIEU (sonder.fuehrerschein_pflegen) ; l'ancienne fiche suit, lisible
     // 03.09.2026 — dette des écritures muettes (n°158). CE champ est le verrou
     // de tout le module : `zuordnen`, la Zuordnung par période et la remise des
     // clés refusent sur lui (décision Wilfrid 07.08, JOSAN-P1-033). Repousser
@@ -1226,7 +1226,7 @@ const kv = {
     if (p.art === "uebernahme") {
       const sperre = fahrzeugNutzungssperre(fz);
       if (sperre) throw new Error(sperre);
-      const txt = fuehrerscheinSperrText((await fuehrerscheineWirksam(S))[p.maId], p.maName);
+      const txt = fuehrerscheinSperrText((await fuehrerscheineLesen(S))[p.maId], p.maName);
       if (txt) throw new Error(txt);
     }
     // Q58 — 02.09.2026, agents : « N'importe qui peut signer la Ruckgabe de la
@@ -1763,14 +1763,38 @@ export function seedeDemoFuhrpark(jetzt = new Date()) {
 }
 
 // ============================================================
-//  27.10.2026 — LISTE DES MODULES DE WILFRID, n°8 : un Führerschein, un
-//  magasin. L'Ablauf se saisit dans Dokumente & Scheine ; les portes du
-//  Fuhrpark (Zuordnung, période, remise des clés, Ausgabe-Protokoll) et
-//  l'écran jugent sur le permis WIRKSAM : la fiche du Fuhrpark (numéro,
-//  classe, contrôle du Halter, voiture privée) avec la date du document.
-//  Sans lecture possible du registre (droit, hors ligne), la fiche seule.
+//  27.10.2026 · DOKUMENTE & BEFÄHIGUNGEN — LE PERMIS SE LIT AU LIEU.
+//  Décision du Inhaber : le permis vit désormais dans « Dokumente &
+//  Befähigungen » (`state:verwaltung`, type `typ-fuehrerschein`,
+//  lib/befaehigungen.js). La sperre de remise, la Zuordnung, le QR et
+//  l'écran le lisent là ; l'ancienne fiche (`state:fuhrpark.fuehrerscheine`)
+//  reste le repli de qui n'y est pas encore. Une lecture tombée du lieu
+//  laisse l'ancienne fiche seule : jamais moins que l'état d'avant. En fin de
+//  fichier : ce fichier est cité par numéro de ligne.
 // ============================================================
-async function fuehrerscheineWirksam(S) {
-  const V = await sGet(FS_VERWALTUNG_KEY, null).catch(() => null);
-  return fuehrerscheineMitDokumenten((S && S.fuehrerscheine) || {}, V);
+async function fuehrerscheineLesen(S) {
+  let V;
+  try { V = await sGet("state:verwaltung", null); } catch { V = null; }
+  return fuehrerscheineSicht((S && S.fuehrerscheine) || {}, V);
+}
+
+/** 27.10.2026 · Dokumente & Befähigungen — le Fuhrpark pose le permis AU LIEU.
+ *  En équipe : par la fonction serveur `befaehigung_fuehrerschein_setzen`
+ *  (droit `sonder.fuehrerschein_pflegen` ; elle ne touche QUE la pièce du
+ *  permis de cet homme). En démo, au poste seul ou sur un autre magasin : la même règle, écrite ici
+ *  (`fuehrerscheinEinsetzen`). Un refus arrête tout : l'ancienne fiche n'est
+ *  pas écrite seule, sinon les deux lieux diraient deux choses. */
+async function fuehrerscheinInsZiel(maId, neu) {
+  const sb = !DEMO && istTeamModus() ? await import("../../supabase.js") : null;
+  if (sb && window.storage === sb.supabaseSpeicher) {   // le vrai serveur ; un autre magasin d'équipe (banc, hôte) suit la règle du lieu ci-dessous
+    const { error } = await sb.supabase.rpc("befaehigung_fuehrerschein_setzen", {
+      p_mitarbeiter_id: maId, p_nummer: neu.nummer, p_klasse: neu.klasse, p_gueltig_bis: neu.gueltigBis,
+      p_privat_auto: !!neu.privatAuto, p_geprueft_von: neu.geprueftVon || null });
+    if (error) throw new Error("Führerschein nicht gespeichert (Dokumente & Befähigungen): " + (error.message || error));
+  } else {
+    const V = await sGet("state:verwaltung", null);
+    const W = fuehrerscheinEinsetzen(V, maId, neu, { heute: neu.geprueftAm, wer: neu.geprueftVon });
+    if (W) await sSet("state:verwaltung", W);
+  }
+  try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
 }

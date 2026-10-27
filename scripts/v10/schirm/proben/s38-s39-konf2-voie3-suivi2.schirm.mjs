@@ -191,7 +191,7 @@ export const probe = {
     // le panneau Dokumente & Scheine est deja scope a Daniel Frei).
     try {
       await profilWechseln(page, o, "Administrator");
-      const navD = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+      const navD = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
       o.ok(navD.ok, `Dokumente & Scheine atteint${navD.ok ? "" : ` — ${navD.grund}`}`);
       let cliquePurge = null, reponsePurge = null, archiveAvant = null, archiveApres = null;
       if (navD.ok) {
@@ -252,7 +252,7 @@ export const probe = {
         verdikt: (cliquePurge && cliquePurge.ok && reponsePurge && reponsePurge.resultat && reponsePurge.resultat.ok && archiveApres === "aucune section archivee (liste vide)") ? "VERT — purge reelle executee, l'archive de Daniel Frei est desormais vide" : "ROUGE — la purge n'a pas abouti comme attendu",
       });
     } catch (e) {
-      akteS39.push({ akt: "SUIVI2 S39 — purge", bildschirm: "Dokumente & Scheine", knopf: "n/a", gelesen: `EXCEPTION: ${String(e).slice(0, 250)}`, verdikt: "ROUGE — exception" });
+      akteS39.push({ akt: "SUIVI2 S39 — purge", bildschirm: "Dokumente & Befähigungen", knopf: "n/a", gelesen: `EXCEPTION: ${String(e).slice(0, 250)}`, verdikt: "ROUGE — exception" });
     }
     o.mesure("akte_s39_v3", akteS39);
   },
