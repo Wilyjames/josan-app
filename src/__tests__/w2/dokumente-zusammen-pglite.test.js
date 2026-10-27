@@ -31,7 +31,8 @@ const VERWALTUNG = {
 const PERSONALAKTE = { dokumente: { d1: { dateiId: "f-d1", fname: "d1.pdf", notiz: null } }, medizinischZugriffe: [] };
 const FUHRPARK = { fahrzeuge: [{ id: "f1", kennzeichen: "KL-X 1" }], fuehrerscheine: {
   m1: { nummer: "B1", klasse: "B", gueltigBis: "2028-01-01", geprueftAm: "2026-02-01", geprueftVon: "FP" },
-  m2: { nummer: "B2", klasse: "BE", gueltigBis: "2026-12-01" } } };
+  m2: { nummer: "B2", klasse: "BE", gueltigBis: "2026-12-01" },
+  geist: { nummer: "B9", klasse: "B", gueltigBis: "2027-01-01" } } };
 const QUALIS = [
   { id: "q1", maId: "m1", name: "fit", ablauf: "2027-03-01", fileId: "f-q1", fname: "fit.pdf" },
   { id: "q2", maId: "m2", name: "Prüfungsschein 150 SA Sakra", ablauf: "2027-06-30" },
@@ -48,6 +49,7 @@ beforeAll(async () => {
   await rein("state:personalakte", PERSONALAKTE, 7);
   await rein("state:fuhrpark", FUHRPARK, 12);
   await rein("state:qualis", QUALIS, 3);
+  await rein("app:stammdaten", { mitarbeiter: [{ id: "m1", name: "Probe Eins" }, { id: "m2", name: "Probe Zwei" }] }, 5);
   for (const k of B.SCHLUESSEL) STAND[k] = (await block(k));
 }, 300000);
 afterAll(async () => { if (db) await db.close(); });
@@ -57,10 +59,11 @@ describe("Dokumente & Befähigungen · la reprise", () => {
     const zeilen = [];
     const r = await B.ausfuehren({ abfrage, log: (s) => zeilen.push(s) });
     expect(r.geschrieben).toBe(false);
-    expect(r.plan.n).toMatchObject({ fuehrerscheine: 2, nachweise: 2, neu: 3, konflikt_neuer: 1, typen_neu: 2, dateien: 1 });
+    expect(r.plan.n).toMatchObject({ fuehrerscheine: 3, nachweise: 2, neu: 3, konflikt_neuer: 1, typen_neu: 2, dateien: 1, verwaist: 1 });
     expect(r.plan.aenderungen).toBe(4);
     expect(zeilen.join("\n")).toContain("Änderungen (für --erwartet): 4");
-    expect(zeilen.join("\n")).not.toMatch(/m1|m2|q1|fit/);         // aucun identifiant ni nom
+    expect(zeilen.join("\n")).not.toMatch(/m1|m2|q1|fit|geist/);         // aucun identifiant ni nom
+    expect(zeilen.join("\n")).toContain("ohne Fiche (bleiben im alten Feld): 1");
     for (const k of B.SCHLUESSEL) expect(await block(k)).toEqual(STAND[k]);
   });
 
@@ -100,7 +103,7 @@ describe("Dokumente & Befähigungen · la reprise", () => {
     const gesichert = await abfrage("select key, version from befaehigung_sicherung.lauf_20261027_060000 order by key");
     expect(gesichert.map((z) => [z.key, Number(z.version)])).toEqual([["state:fuhrpark", 12], ["state:personalakte", 7], ["state:qualis", 3], ["state:verwaltung", 40]]);
     const j = await abfrage(`select aktion, count(*)::int n from public.event_log where quelle_key = '${B.QUELLE_KEY}' group by 1 order by 1`);
-    expect(j).toEqual([{ aktion: "befaehigung_konflikt_neuer", n: 1 }, { aktion: "befaehigung_neu", n: 3 }, { aktion: "befaehigung_typ_neu", n: 2 }]);
+    expect(j).toEqual([{ aktion: "befaehigung_konflikt_neuer", n: 1 }, { aktion: "befaehigung_neu", n: 3 }, { aktion: "befaehigung_typ_neu", n: 2 }, { aktion: "befaehigung_verwaist", n: 1 }]);
   });
 
   it("④ second passage : rien à faire", async () => {

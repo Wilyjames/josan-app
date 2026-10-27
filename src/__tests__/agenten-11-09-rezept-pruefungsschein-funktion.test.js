@@ -197,7 +197,7 @@ describe("③ chaque libellé allemand attendu par la recette existe dans le cod
     ["fehlt", ["REGEL"]],
     ["noch nicht kontrolliert", ["REGEL"]],
     // le menu et le refus de la cellule
-    ["Dokumente & Scheine", ["APP"]],
+    ["Dokumente & Befähigungen", ["APP"]],   // 27.10.2026 : le menu porte le nom du lieu (décision du Inhaber)
     ["Wochenplan", ["APP"]],
     ["kann nicht eingeplant werden", ["PORTE"]],
   ];

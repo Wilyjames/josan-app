@@ -37,12 +37,13 @@ const STAGING = "sbiwnyrmfroabvnbjslj";
 export const SCHEMA = "befaehigung_sicherung";
 export const QUELLE_KEY = "befaehigung_zusammen";
 export const SCHLUESSEL = ["state:verwaltung", "state:personalakte", "state:fuhrpark", "state:qualis"];
+const GELESEN = [...SCHLUESSEL, "app:stammdaten"];   // les fiches : qui a une personne (le reste n'est pas repris)
 export const GRUND = "Dokumente & Befähigungen: Führerschein und Nachweise zusammengeführt, Entscheidung Inhaber 27.10.";
 
 const lit = (s) => "'" + String(s).replace(/'/g, "''") + "'";
 const json = (v) => lit(JSON.stringify(v));
 
-export const LESEN_SQL = `select key, value, version from public.app_state where key in (${SCHLUESSEL.map(lit).join(", ")}) order by key`;
+export const LESEN_SQL = `select key, value, version from public.app_state where key in (${GELESEN.map(lit).join(", ")}) order by key`;
 
 /** Les quatre blocs lus : { [key]: { wert, version } }. Un bloc illisible arrête tout. */
 export function bloeckeAus(zeilen) {
@@ -58,8 +59,11 @@ export function bloeckeAus(zeilen) {
 /** Le plan sur les blocs lus. */
 export function planen(bloecke, am) {
   const w = (k) => (bloecke[k] ? bloecke[k].wert : null);
+  const sd = w("app:stammdaten");
+  const ids = sd && Array.isArray(sd.mitarbeiter) ? sd.mitarbeiter.map((m) => m && m.id).filter(Boolean) : null;
+  if (!ids) throw new Error("app:stammdaten illisible — rien n'est écrit");
   const plan = zusammenfuehren({ verwaltung: w("state:verwaltung"), personalakte: w("state:personalakte"),
-    fuhrpark: w("state:fuhrpark"), qualis: w("state:qualis"), am });
+    fuhrpark: w("state:fuhrpark"), qualis: w("state:qualis"), am, mitarbeiterIds: ids });
   return { ...plan, aenderungen: plan.n.neu + plan.n.konflikt_neuer };
 }
 
@@ -69,7 +73,7 @@ export function bericht(plan) {
     `Führerscheine gelesen: ${n.fuehrerscheine} · Nachweise gelesen: ${n.nachweise}`,
     `neu anzulegen: ${n.neu} · schon da: ${n.schon_da} · neue Typen: ${n.typen_neu} · Dateien: ${n.dateien}`,
     `Konflikte: neueres Datum übernommen ${n.konflikt_neuer} · älteres verworfen ${n.konflikt_aelter}`,
-    `ohne Person: ${n.ohne_person} · ohne Namen: ${n.ohne_name}`,
+    `ohne Person: ${n.ohne_person} · ohne Fiche (bleiben im alten Feld): ${n.verwaist} · ohne Namen: ${n.ohne_name}`,
     `Änderungen (für --erwartet): ${plan.aenderungen}`,
   ].join("\n");
 }

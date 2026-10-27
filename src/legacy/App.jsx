@@ -125,7 +125,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx";
 // lint le disait en un mot et aucun banc ne le lisait.
 import SitzungsWache from "../components/SitzungsWache.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
-import { qualisVon, qualisMit, qualisOhne, qualisMitDatei, qualisAusLesung, QUALIS_UNGELESEN_TEXT } from "../lib/qualisStand.js";
+import { qualisVon, qualisMit, qualisOhne, qualisMitDatei, qualisAusLesung, QUALIS_UNGELESEN_TEXT } from "../lib/qualisStand.js"; import { nachweisSicht, qualisZumSchreiben } from "../lib/befaehigungen.js";   // Dokumente & Befähigungen (27.10.2026)
 import { frischGelesen, kontoAktuell } from "../lib/storage.js";
 import { anzeigeDokumente } from "../lib/unterwegs-mappe.js";
 // ============================================================
@@ -1981,7 +1981,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   //  prestations. Sans cette invalidation, un Schein ajouté ici n'apparaissait
   //  là-bas qu'au balayage global des quinze secondes : « immédiatement » ne
   //  veut pas dire « dans un quart de minute » (n°39).
-  const setQualis=(v)=>{const n=typeof v==="function"?v(frisch.current.qualis||qualis):v;if(!Array.isArray(n))return;   // B3 : jamais écrire un registre « pas lu »
+  const setQualis=(v)=>{const n=qualisZumSchreiben(typeof v==="function"?v(frisch.current.qualis||qualis):v,frisch.current.qualis||qualis);if(!Array.isArray(n))return;   // B3 : jamais écrire un registre « pas lu » · 27.10 : une entrée tirée de « Dokumente & Befähigungen » n'y retourne jamais (lib/befaehigungen.js)
     frisch.current.qualis=n;setQualisS(n);spiegelSchreiben("state:qualis",n);
     try{queryClient.invalidateQueries({queryKey:["qualis"]});}catch{/* hors React */}};
   const setRechnreg=(v)=>{setRechnregS(v);spiegelSchreiben("state:rechnreg",v);};
@@ -3470,7 +3470,7 @@ const NAVG=[
  ["FUHRPARK",[["fzliste","Fahrzeugliste",I.grid],["fzzuord","Auto ↔ Mitarbeiter",I.users],["fzprotokoll","Übergabe-Protokolle",I.doc],["fzpostfach","Fahrzeugpostfach",I.inbox],["fzfuehrerschein","Führerscheine",I.user],["fzadac","ADAC",I.check],["fzwartung","TÜV & Wartung",I.clock],["fzereignis","Ereignisse",I.alert],["fzfahrten","Fahrten je Fahrzeug",I.chart],["fzversicherung","Versicherung",I.doc],["fzkosten","Kfz-Kosten",I.euro]]],
  // P5 : profil Verwaltung — cinq menus détaillés (Dokumente pilote le blocage
  // planbar J-30/J-7 ; les Kosten remontent au Statistiker ; medizinisch = DSGVO).
- ["PERSONAL & KOSTEN",[["dokumente","Dokumente & Scheine",I.doc],["schulungen","Schulungen",I.check],["urlaubverw","Urlaub",I.calc],["bestaetigungen","Bestätigungen",I.check],["kosten","Kosten",I.euro],["psakleidung","PSA & Kleidung",I.box],["medizinisch","Medizin. Unterlagen",I.users]]],
+ ["PERSONAL & KOSTEN",[["dokumente","Dokumente & Befähigungen",I.doc],["schulungen","Schulungen",I.check],["urlaubverw","Urlaub",I.calc],["bestaetigungen","Bestätigungen",I.check],["kosten","Kosten",I.euro],["psakleidung","PSA & Kleidung",I.box],["medizinisch","Medizin. Unterlagen",I.users]]],
  // n°60 (04.08) : « restaure tout..meme les menu lohn d avant..tout les 3 menu
  // lohn d avant » — la ligne d'AVANT le commit 12f0ef4, à l'identique.
  ["VERWALTUNG",[["lohnauto","Lohn (automatisch)",I.calc],["lohn","Lohnabrechnungen",I.doc],["lohnmonat","Lohn-Monat",I.calc],["loehne","Stundenlöhne",I.wallet],["speicher","Speicher",I.grid],["stamm","Stammdaten",I.users]]],
@@ -3990,7 +3990,7 @@ function Dispo(props){
   // 01.10.2026 · Wortlaut 327 et 329 : l assistant lit la Zuordnung des
   // fonctions (`state:verwaltung.maFunktionen`). Meme cache TanStack que les
   // autres `useVerwaltung()` de ce fichier : aucune requete de plus.
-  const vwAssistent=useVerwaltung();
+  const vwAssistent=useVerwaltung();const qualisSicht=useMemo(()=>nachweisSicht(props.qualis,vwAssistent),[props.qualis,vwAssistent]);props={...props,qualis:qualisSicht};   // 27.10 · Dokumente & Befähigungen : les Nachweise repris se lisent au lieu
   // QM5 : le registre des ecarts pour la famille « Abweichungen » de l assistant.
   // `null` = non lu, et la reponse le dit au lieu d annoncer « aucun ecart ».
   const abwWelt=useAbweichungenWelt();
@@ -6307,7 +6307,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
   // perdait un jour. Une échéance illisible rend `null` et ne crie pas.
   (Array.isArray(qualis)?qualis:[]).forEach(qq=>{if(!qq.ablauf)return;const dl=berlinTageDiff(today0(),qq.ablauf);
     if(dl!=null&&dl<30){const nm=data.stammdaten.mitarbeiter.find(m=>m.id===qq.maId)?.name||"?";
-      warns.push({t:dl<0?`Nachweis ABGELAUFEN: ${qq.name} — ${nm}`:`Nachweis läuft in ${dl} Tagen ab: ${qq.name} — ${nm}`,c:dl<0?C.red:C.amber,ziel:{view:"stamm"}});}});
+      warns.push({t:dl<0?`Nachweis ABGELAUFEN: ${qq.name} — ${nm}`:`Nachweis läuft in ${dl} Tagen ab: ${qq.name} — ${nm}`,c:dl<0?C.red:C.amber,ziel:{view:qq.ausDokument?"dokumente":"stamm"}});}});
   msgs.filter(m=>m.from==="ma"&&!m.rd&&msgTopic(m)==="problem").forEach(m=>
     warns.push({t:`⚠ Problem gemeldet — ${m.name}: ${m.text.replace(/^⚠?\s*PROBLEM\s*·?\s*/i,"").slice(0,90)}`,c:C.red,ziel:{view:"msgs"}}));
   // Test final 09.08 · S-075 : le cockpit savait nommer le problème REMONTÉ par
@@ -17636,32 +17636,32 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
 // ---------- STAMMDATEN (+ Zugriff/Rollen · Stundenlöhne je MA/Funktion) ----------
 function ZertPflege({sd,qualis,setQualis,toast}){
   const[maId,setMaId]=useState(sd.mitarbeiter[0]?.id||"");
-  const[n,setN]=useState("");const[abl,setAbl]=useState("");const[f,setF]=useState(null);const[zVorschau,setZVorschau]=useState(null);/* 23.10 · Wortlaut : le bouton disait « ansehen » et TELECHARGEAIT */
+  const[zVorschau,setZVorschau]=useState(null);/* 23.10 · Wortlaut : le bouton disait « ansehen » et TELECHARGEAIT */
   const list=qualisVon(qualis,maId);   // B3 : null = pas lu
-  const add=async()=>{const nn=clean(n);if(!nn)return toast(tt("Bezeichnung angeben"),"warn");
-    if(!Array.isArray(qualis))return toast(tt(QUALIS_UNGELESEN_TEXT),"warn");
-    try{let fileId,fname;
-      if(f){const pf=await prepFile(f,1400);fileId=uid();await saveFile(fileId,pf);fname=pf.name;}
-      setQualis(qualisMit(qualis,{id:uid(),maId,name:nn,ablauf:abl||"",fileId,fname,von:"Disposition"}));
-      setN("");setAbl("");setF(null);toast(tt("Nachweis gespeichert"));}
-    catch(err){toast(err.message,"err");}};
+  // 27.10.2026 · Dokumente & Befähigungen (décision du Inhaber) : la saisie de Nachweise a déménagé — elle se fait sous Personal → Dokumente & Befähigungen (type, échéance, fichier, contrôle).
+  // Ici reste la liste par personne : les entrées libres d'avant et les pièces du lieu (lib/befaehigungen.js,
+  // `nachweisSicht`). Une pièce du lieu ne s'efface pas d'ici (pas de ×) : elle se gère là-bas.
+  // Les Mitarbeiter déposent toujours les leurs dans le profil ; la Verwaltung les reprend d'un geste
+  // (« Eingereichte Nachweise » → « übernehmen »). L'ancienne liste `state:qualis` n'est jamais vidée.
+  // (ancien formulaire : nom, échéance, fichier — voir l'historique git de ce composant)
+  // ————————————————————————————————————————————————————————————————————
   return(<div>
     <div className="fin-form">
       <JosanWahl className="inp" value={maId} onChange={e=>setMaId(e.target.value)}>
         {sd.mitarbeiter.map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</JosanWahl>
-      <input className="inp" placeholder={tt("Bezeichnung (z. B. Sehtest G25, ärztliches Attest …)")} value={n} onChange={e=>setN(e.target.value)}/>
-      <DatumFeld className="inp" title={tt("Ablaufdatum")} value={abl} onChange={e=>setAbl(e.target.value)}/>
-      <label className="btn-ghost filebtn">{I.doc}<span>{f?.name||tt("Datei (optional)")}</span>
-        <input type="file" accept="image/*,application/pdf" style={{display:"none"}} onChange={e=>setF(e.target.files?.[0]||null)}/></label>{f&&<button type="button" className="linkbtn" style={{color:C.red}} onClick={()=>setF(null)}>✕</button>}
-      <button className="btn-prim" style={{width:"auto"}} onClick={add}>{tt("Speichern")}</button></div>
+      <div className="hint">{tt("Neue Nachweise und Zertifikate (Sehtest, G25, Atteste …) werden jetzt unter Personal → Dokumente & Befähigungen erfasst und geprüft. Hier bleibt die Übersicht je Mitarbeiter.")}</div>
+      {/* 27.10.2026 · la saisie a déménagé (Dokumente & Befähigungen) */}
+      {/* l'ancien champ « Datei (optional) » vivait ici */}
+      {/* l'ancien bouton « ✕ » du fichier vivait ici */}
+      </div>
     {list===null?<Empty>{tt(QUALIS_UNGELESEN_TEXT)}</Empty>:list.length?list.map(q=>{const dl=q.ablauf?berlinTageDiff(today0(),q.ablauf):null;
       return(<div key={q.id} className="drow"><span className="b w150">{q.name}</span>
         <span className="mono">{q.ablauf||tt("ohne Ablauf")}</span>
         {dl!=null&&dl<30&&<span className={"wchip "+(dl<0?"red":"amber")}>{dl<0?tt("abgelaufen"):`${tt("noch")} ${dl} ${tt("Tage")}`}</span>}
         {q.fileId&&<button className="linkbtn" onClick={async()=>{const ff=await getFile(q.fileId);
           if(!ff)return toast(tt("Datei nicht gefunden"),"err");setZVorschau({...ff,name:ff.name||q.name});}}>👁 {tt("ansehen")}</button>}
-        <span className="grow"/><span className="fns">{q.von||""}</span>
-        <button className="edp-del" onClick={()=>setQualis(qualisOhne(qualis,q.id))}>{tt("×")}</button></div>);})
+        <span className="grow"/><span className="fns">{q.ausDokument?tt("Dokumente & Befähigungen"):(q.von||"")}</span>
+        {!q.ausDokument&&<button className="edp-del" onClick={()=>setQualis(qualisOhne(qualis,q.id))}>{tt("×")}</button>}</div>);})
       :<Empty>{tt("Noch keine Nachweise für diese Person.")}</Empty>}{zVorschau&&<DateiVorschau file={zVorschau} name={zVorschau.name} onClose={()=>setZVorschau(null)}/>}
   </div>);}
 // Simulation de la gestion des comptes en mode DÉMO (aucun vrai compte / e-mail)
@@ -19437,7 +19437,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
       sub="Umgezogen: Team-Rollen einladen, zuweisen und verwalten jetzt gebündelt im Bereich Mein Konto.">
       <div className="hint">{tt("👉 Die Verwaltung der Dispositions-Rollen (Einladen, Rolle zuweisen, Passwort zurücksetzen, aktivieren/deaktivieren) findest du jetzt im Menüpunkt")} <b>{tt("Mein Konto")}</b>.</div></Sec>}
     <Sec n="🎓" t="NACHWEISE & ZERTIFIKATE JE MITARBEITER"
-      sub="Sehtest, Tauglichkeit, ärztliche Atteste / Krankenhaus-Zertifikate, Schulungen … Mit Ablaufdatum pflegen — 30 Tage vor Ablauf warnt das Cockpit automatisch. Der Mitarbeiter sieht seine Nachweise im Profil.">
+      sub="Übersicht: Sehtest, Tauglichkeit, ärztliche Atteste, Schulungen … Erfassen und prüfen unter Personal → Dokumente & Befähigungen — 30 Tage vor Ablauf warnt das Cockpit automatisch. Der Mitarbeiter sieht seine Nachweise im Profil.">
       <ZertPflege sd={sd} qualis={qualis} setQualis={setQualis} toast={toast}/></Sec>
     {/* ============================================================
         05.09.2026 · S08 (KONF2) — UN CHAMP D'ARGENT OFFERT A QUI NE PEUT
@@ -19594,7 +19594,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
   // maison et ne garde que SES pièces et SES vacations, AVANT l'écran. La
   // Verwaltung se lit sous la MÊME clé de cache que partout ; si ce compte n'y a
   // pas droit, la requête ne rend rien et la carte dit « nicht gemessen ».
-  const vwMaLage=useVerwaltung();
+  const vwMaLage=useVerwaltung();qualis=useMemo(()=>nachweisSicht(qualis,vwMaLage),[qualis,vwMaLage]);   // 27.10 · Dokumente & Befähigungen
   const maVorschau=useMemo(()=>vorschauFuerPerson({
     maDokumente:vwMaLage.maDokumente!=null?vwMaLage.maDokumente:null,
     dokumentTypen:vwMaLage.dokumentTypen!=null?vwMaLage.dokumentTypen:null,
@@ -21759,7 +21759,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
           {dl!=null&&dl<30&&<span className={"wchip "+(dl<0?"red":"amber")}>{dl<0?tt("abgelaufen"):`noch ${dl} Tage`}</span>}
           {q.fileId&&<button className="linkbtn" onClick={()=>maAnsehen(q.fileId,q.name)}>👁 {tt("ansehen")}</button>}
             {/* 23.10 · Wortlaut : « ansehen » montre la piece ; il la telechargeait */}
-          <button className="edp-del" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();setQualis(qualisOhne(qualis,q.id));}}>{tt("×")}</button></div>);})
+          {!q.ausDokument&&<button className="edp-del" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();setQualis(qualisOhne(qualis,q.id));}}>{tt("×")}</button>}</div>);})
         :<Empty>{tt("Noch keine Nachweise hinterlegt.")}</Empty>}
       <div className="fin-form" style={{marginTop:10}}>
         <input className="inp" placeholder={tt("Bezeichnung (z. B. Sehtest G25)")} value={qn} {...nurLesenFeld} onChange={e=>setQn(e.target.value)}/>

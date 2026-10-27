@@ -20,7 +20,7 @@
 //  exerce EXACTEMENT le code de prod, seedé par seedeDemoFuhrpark()
 //  (4 véhicules : 2 Autos, 2 Busse, 1 TÜV proche, 1 Werkstatt).
 // ============================================================
-import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js"; import { fuehrerscheineSicht } from "../../lib/befaehigungen.js";
 import { torWache } from "../../lib/torwache.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -215,7 +215,7 @@ const kv = {
       ereignisse: S.ereignisse,
       kfzKosten: S.kfzKosten,
       versicherungen: S.versicherungen || [],
-      fuehrerscheine: S.fuehrerscheine || {},
+      fuehrerscheine: await fuehrerscheineLesen(S),   // Dokumente & Befähigungen (27.10.2026) : lu au lieu, l'ancienne fiche en repli
       protokolle: S.protokolle || [],
       dokumente: S.dokumente || [],
       fahrzeugAnfragen: S.fahrzeugAnfragen || [],
@@ -315,7 +315,7 @@ const kv = {
     if (neuId) {
       // n°332 : le refus reste le refus (décision 07.08), mais il NOMME son
       // sujet et distingue la lacune de dossier du document périmé.
-      const txt = fuehrerscheinSperrText((S.fuehrerscheine || {})[neuId], mitarbeiterName);
+      const txt = fuehrerscheinSperrText((await fuehrerscheineLesen(S))[neuId], mitarbeiterName);
       if (txt) throw new Error(txt);
     }
     // n°418 : un véhicule à l'atelier s'assigne, mais ça se dit et ça se note.
@@ -396,7 +396,7 @@ const kv = {
     // Retirer une affectation (mitarbeiterId vide) reste toujours permis.
     if (mitarbeiterId) {
       // n°408 : le permis est jugé sur TOUTE la période, pas aujourd'hui.
-      const txt = fuehrerscheinSperrTextFuerZeitraum((S.fuehrerscheine || {})[mitarbeiterId], mitarbeiterName, von, bis);
+      const txt = fuehrerscheinSperrTextFuerZeitraum((await fuehrerscheineLesen(S))[mitarbeiterId], mitarbeiterName, von, bis);
       if (txt) throw new Error(txt);
     }
     const vonIso = new Date(von).toISOString();
@@ -476,7 +476,7 @@ const kv = {
     if (fehler) throw new Error(fehler);
     // n°408 : déplacer ou prolonger une période ne contourne pas le permis.
     if (alt.mitarbeiterId) {
-      const txt = fuehrerscheinSperrTextFuerZeitraum((S.fuehrerscheine || {})[alt.mitarbeiterId], alt.mitarbeiterName, vonIso, bisIso);
+      const txt = fuehrerscheinSperrTextFuerZeitraum((await fuehrerscheineLesen(S))[alt.mitarbeiterId], alt.mitarbeiterName, vonIso, bisIso);
       if (txt) throw new Error(txt);
     }
     const zuordnungen = periodeBearbeiten(S.zuordnungen, id, { von: vonIso, bis: bisIso });
@@ -1226,7 +1226,7 @@ const kv = {
     if (p.art === "uebernahme") {
       const sperre = fahrzeugNutzungssperre(fz);
       if (sperre) throw new Error(sperre);
-      const txt = fuehrerscheinSperrText((S.fuehrerscheine || {})[p.maId], p.maName);
+      const txt = fuehrerscheinSperrText((await fuehrerscheineLesen(S))[p.maId], p.maName);
       if (txt) throw new Error(txt);
     }
     // Q58 — 02.09.2026, agents : « N'importe qui peut signer la Ruckgabe de la
@@ -1760,4 +1760,20 @@ export function seedeDemoFuhrpark(jetzt = new Date()) {
     queryClient.invalidateQueries({ queryKey: ["fuhrpark"] });
     queryClient.invalidateQueries({ queryKey: ["kraftstoff", "fahrzeuge"] });
   } catch { /* hors React */ }
+}
+
+// ============================================================
+//  27.10.2026 · DOKUMENTE & BEFÄHIGUNGEN — LE PERMIS SE LIT AU LIEU.
+//  Décision du Inhaber : le permis vit désormais dans « Dokumente &
+//  Befähigungen » (`state:verwaltung`, type `typ-fuehrerschein`,
+//  lib/befaehigungen.js). La sperre de remise, la Zuordnung, le QR et
+//  l'écran le lisent là ; l'ancienne fiche (`state:fuhrpark.fuehrerscheine`)
+//  reste le repli de qui n'y est pas encore. Une lecture tombée du lieu
+//  laisse l'ancienne fiche seule : jamais moins que l'état d'avant. En fin de
+//  fichier : ce fichier est cité par numéro de ligne.
+// ============================================================
+async function fuehrerscheineLesen(S) {
+  let V;
+  try { V = await sGet("state:verwaltung", null); } catch { V = null; }
+  return fuehrerscheineSicht((S && S.fuehrerscheine) || {}, V);
 }

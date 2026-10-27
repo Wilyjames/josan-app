@@ -949,7 +949,7 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast }) {
       <div className="sec-h"><span className="sec-n">🪪</span>
         <span className="sec-t">{tt("FÜHRERSCHEIN-DATENBANK")} ({bestand.erfasst}/{bestand.gesamt})</span></div>
       <div className="sec-b">
-        <div className="hint">{tt("Der Führerschein JEDES Mitarbeiters wird hier geprüft und erfasst — ohne gültigen Führerschein keine Fahrzeug-Übernahme (auch nicht per QR).")}</div>
+        <div className="hint">{tt("Führerscheine werden unter Personal → Dokumente & Befähigungen gepflegt. Hier die Übersicht für den Fuhrpark — ohne gültigen Führerschein keine Fahrzeug-Übernahme (auch nicht per QR).")}</div>
         {/* n°333 : les quatre états, comptés sur le MÊME ensemble que le
             tableau — et les entrées qui n'appartiennent à personne se disent
             au lieu d'être silencieusement retirées du compte. */}
@@ -1004,7 +1004,7 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast }) {
               <td className="fns" data-l={tt("Gültig bis")}>{f?.gueltigBis ? fuehrerscheinDatumLabel(f.gueltigBis) : "—"}</td>
               <td data-l={tt("Status")}><span className={"kf-chip " + st.farbe}>{tt(st.label)}</span></td>
               <td data-l={tt("Auto")}>{f?.privatAuto ? <span className="kf-chip gruen">🚙 {tt("privat")}</span> : <span className="fns">—</span>}</td>
-              <td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" onClick={() => setEdit({ maId: m.id, nummer: f?.nummer || "", klasse: f?.klasse || "B", gueltigBis: f?.gueltigBis || "", privatAuto: !!f?.privatAuto })}>✎</button></td>
+              <td className="no-print" data-l={tt("Aktionen")}>{/* 27.10.2026 · Dokumente & Befähigungen : la fiche se pflegt là-bas (décision du Inhaber) */}{f && f.dokId ? <span className="fns">{tt("in Dokumente & Befähigungen")}</span> : <span className="fns">—</span>}</td>
             </tr>);
           })}</tbody></table></div>
       </div>

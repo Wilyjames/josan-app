@@ -88,7 +88,11 @@ export function nachweisDokument(q, typId) {
  *  bouge pas.
  */
 export function zusammenfuehren({ verwaltung, personalakte, fuhrpark, qualis, am = new Date().toISOString(),
-  akteur = "Übernahme Dokumente & Befähigungen" } = {}) {
+  akteur = "Übernahme Dokumente & Befähigungen", mitarbeiterIds = null } = {}) {
+  // Une entrée dont la personne n'a pas de fiche (`app:stammdaten`) n'est pas
+  // reprise : elle reste dans l'ancien magasin, nommée au journal (« verwaist »).
+  // Sans liste (banc, appelant qui ne la connaît pas), personne n'est écarté.
+  const bekannt = Array.isArray(mitarbeiterIds) ? new Set(mitarbeiterIds.map(String)) : null;
   const V = verwaltung && typeof verwaltung === "object" ? verwaltung : {};
   const typen = Array.isArray(V.dokumentTypen) ? V.dokumentTypen.map((t) => ({ ...t })) : [];
   const doks = Array.isArray(V.maDokumente) ? V.maDokumente.map((d) => ({ ...d })) : [];
@@ -96,7 +100,7 @@ export function zusammenfuehren({ verwaltung, personalakte, fuhrpark, qualis, am
   const akte = { ...(A.dokumente && typeof A.dokumente === "object" ? A.dokumente : {}) };
   const journal = [];
   const n = { fuehrerscheine: 0, nachweise: 0, neu: 0, schon_da: 0, konflikt_neuer: 0, konflikt_aelter: 0,
-    ohne_person: 0, ohne_name: 0, typen_neu: 0, dateien: 0 };
+    ohne_person: 0, ohne_name: 0, verwaist: 0, typen_neu: 0, dateien: 0 };
   let geaendertV = false, geaendertA = false;
   const typById = new Map(typen.map((t) => [t.id, t]));
   const typByName = new Map(typen.filter((t) => t && t.name).map((t) => [nachweisSchluessel(t.name), t]));
@@ -113,6 +117,7 @@ export function zusammenfuehren({ verwaltung, personalakte, fuhrpark, qualis, am
   const aufnehmen = (dok, quelle) => {
     if (dokIds.has(dok.id)) { n.schon_da += 1; return false; }
     if (!txt(dok.mitarbeiterId)) { n.ohne_person += 1; journal.push({ art: "ohne_person", quelle }); return false; }
+    if (bekannt && !bekannt.has(String(dok.mitarbeiterId))) { n.verwaist += 1; journal.push({ art: "verwaist", quelle }); return false; }
     const gleich = doks.find((d) => aktiv(d) && d.mitarbeiterId === dok.mitarbeiterId && d.typId === dok.typId);
     if (gleich) {
       const alt = datum(gleich.ablaufAm), neu = dok.ablaufAm;
