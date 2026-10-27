@@ -67,7 +67,7 @@ import { maPlanbarFuerEinsaetze } from "../../verwaltung/logic.js";
 // porte déjà cette réponse (le même catalogue de codes, posé par Verwaltung,
 // lu par `maPlanbar`/`nichtPlanbar`) ; il ne manquait qu'à l'écran de la lire.
 import { funktionenVon } from "../../verwaltung/logic.js";
-import { useLohnKonfig, useLohnVorschauQuellen, useLohnSonderfaelle } from "../hooks.js"; import { AZK_KORREKTUR_KEY } from "../azk.js";
+import { useLohnKonfig, useLohnVorschauQuellen, useLohnSonderfaelle } from "../hooks.js"; import { AZK_KORREKTUR_KEY } from "../azk.js"; import { aufstockungAn, aufstockungSumme, mitAufstockung } from "../aufstockungSpalte.js";
 // Wortlaut 25.07 (24) : les coupures carburant remontent dans la paie et se
 // tranchent ici — la confirmation remet le compte du Mitarbeiter à zéro.
 import LohnabzuegeTab from "./LohnabzuegeTab.jsx";
@@ -943,7 +943,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       // Et il la porte TRADUITE — un PDF se lit, il n'entre pas dans un
       // logiciel comptable (R01/A8 : c'est le CSV qui reste en allemand).
       const A0 = freigabeAuswahl(resA, istFreiFuerExport);
-      const S = A0.summe;
+      const S = A0.summe; const miAn = aufstockungAn(A0.rows);   // R3.3 : la colonne du plancher de 8 h, seulement quand il existe
       const vmk = freigabeVermerk(A0, tt);
       const dok = neuesDokument({
         titel: tt("Lohn-Monat"), untertitel: monthLabel(mk),
@@ -957,16 +957,16 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
           ]),
           tabelleBlock({
             titel: tt("LOHN-MONAT — AUTOMATISCH"),
-            kopf: lohnKopf, ausrichtung: ["l", "r", "r", "r", "r", "r", "r", "r", "r"],
-            zeilen: A0.rows.map((A) => [A.name, A.count, exStundenDez(A.netMin),
+            kopf: mitAufstockung(lohnKopf, miAn, tt("Aufstockung 8 h")), ausrichtung: mitAufstockung(["l", "r", "r", "r", "r", "r", "r", "r", "r"], miAn, "r"),
+            zeilen: A0.rows.map((A) => mitAufstockung([A.name, A.count, exStundenDez(A.netMin),
               exEuro(A.grund), exEuro(A.zuschlagSum), exEuro(A.katBetrag || 0), exEuro(brutto(A)),
-              A.abzuege ? "−" + exEuro(A.abzuege) : "–", exEuro(A.auszahlung)]),
-            summe: [tt("Summe"), S.count, exStundenDez(S.netMin),
+              A.abzuege ? "−" + exEuro(A.abzuege) : "–", exEuro(A.auszahlung)], miAn, exEuro(A.mindest || 0))),
+            summe: mitAufstockung([tt("Summe"), S.count, exStundenDez(S.netMin),
               exEuro(S.grund), exEuro(S.zuschlagSum),
               exEuro(S.katBetrag || 0),
               exEuro(S.bruttoGerundet != null ? S.bruttoGerundet : S.brutto),
               S.abzuege ? "−" + exEuro(S.abzuege) : "–",
-              exEuro(S.auszahlung)],
+              exEuro(S.auszahlung)], miAn, exEuro(aufstockungSumme(A0.rows))),
           }),
           textBlock(tt("Grundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln. Storniert & unbezahlter Ausfall zählen nicht.") +
             (konfig.nurBestaetigt ? " " + tt("Es zählen nur bestätigte Stunden (grün).") : ""), "hinweis"),
@@ -986,21 +986,21 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       // Décision 27 : mêmes lignes, même total refait, même mention que le PDF
       // — les deux documents premium sortent du même geste, et se lisent.
       const A0 = freigabeAuswahl(resA, istFreiFuerExport);
-      const S = A0.summe;
+      const S = A0.summe; const miAn = aufstockungAn(A0.rows);   // R3.3 : même colonne que le PDF
       const vmk = freigabeVermerk(A0, tt);
       const untertitel = monthLabel(mk) + (vmk ? " · " + vmk : "");
       await erzeugePremiumExcel({
         titel: tt("Lohn-Monat"), untertitel, dateiname: dateiName("Lohn", "xlsx", mk),
         blaetter: [{
           name: tt("Lohn"), titel: tt("Lohn-Monat"), untertitel,
-          kopf: lohnKopf, format: ["text", "int", "num2", "euro", "euro", "euro", "euro", "euro", "euro"],
-          breiten: [28, 10, 12, 14, 14, 14, 14, 14, 16],
-          zeilen: A0.rows.map((A) => [A.name, A.count, +(A.netMin / 60).toFixed(2), A.grund, A.zuschlagSum,
-            A.katBetrag || 0, brutto(A), -A.abzuege, A.auszahlung]),
-          summe: [tt("Summe"), S.count, +(S.netMin / 60).toFixed(2),
+          kopf: mitAufstockung(lohnKopf, miAn, tt("Aufstockung 8 h")), format: mitAufstockung(["text", "int", "num2", "euro", "euro", "euro", "euro", "euro", "euro"], miAn, "euro"),
+          breiten: mitAufstockung([28, 10, 12, 14, 14, 14, 14, 14, 16], miAn, 14),
+          zeilen: A0.rows.map((A) => mitAufstockung([A.name, A.count, +(A.netMin / 60).toFixed(2), A.grund, A.zuschlagSum,
+            A.katBetrag || 0, brutto(A), -A.abzuege, A.auszahlung], miAn, A.mindest || 0)),
+          summe: mitAufstockung([tt("Summe"), S.count, +(S.netMin / 60).toFixed(2),
             S.grund, S.zuschlagSum, S.katBetrag || 0,
             S.bruttoGerundet != null ? S.bruttoGerundet : S.brutto,
-            -S.abzuege, S.auszahlung],
+            -S.abzuege, S.auszahlung], miAn, aufstockungSumme(A0.rows)),
         }],
       });
       exportSpur("excel", { modul: "Lohn-Monat", monat: mk, datei: dateiName("Lohn", "xlsx", mk),
