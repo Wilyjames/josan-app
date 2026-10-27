@@ -1158,7 +1158,7 @@ insert into public.rechte_katalog (recht, art, gruppe, label, erklaerung) values
   ('lohn.betraege_lesen', 'lesen', 'Lohn', 'Lohnbeträge je Person (Server)', 'Der Server liefert Euro-Beträge je Person (Monatsabschluss, Zeitbefunde, Lohnabrechnungen, Lohnbuch). Gehört zu „Verdienst € je Person sehen“.'),
   ('abschluss.summen_lesen', 'lesen', 'Lohn', 'Monatssummen und Rentabilität lesen', 'Liest die Summen und die Rentabilität im Monatsfoto.'),
   ('lohn.saetze_lesen', 'lesen', 'Lohn', 'Stundensätze und Lohnkonditionen lesen', 'Liest Stundensätze und Lohnkonditionen.'),
-  ('personal.gesundheit_lesen', 'lesen', 'Personal & Kosten', 'Gesundheitsunterlagen lesen', 'Liest AU-Bescheinigungen und medizinische Dokumente; der Mitarbeiter liest seine eigenen immer.'),
+  ('personal.gesundheit_lesen', 'lesen', 'Personal & Kosten', 'Gesundheitsunterlagen lesen', 'Liest die AU-Dateien der Krankmeldungen; medizinische Dokumente der Personalakte brauchen zusätzlich „Personal lesen“ (personal.select). Der Mitarbeiter liest seine eigene Datei immer.'),
   ('lohn.vertragsstunden_pflegen', 'schreiben', 'Lohn', 'Vertragsstunden pflegen', 'Pflegt die vertraglichen Wochenstunden (Stundenkonto nach Vertrag).'),
   ('kraftstoff.doppelbeleg_freigeben', 'sonder', 'Kraftstoff', 'Doppelten Tankbeleg freigeben', 'Gibt einen echten Zweit-Tankbeleg frei, der sonst als Doppel abgewiesen würde; Grund ist Pflicht.')
 on conflict (recht) do update set art = excluded.art, gruppe = excluded.gruppe, label = excluded.label, erklaerung = excluded.erklaerung;
