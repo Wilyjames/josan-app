@@ -698,3 +698,8 @@ export function abwesenheitDatumFehler(neu) {
   }
   return null;
 }
+
+
+// 27.10.2026 · R3.2 — les règles partagées par le compte, le Nachweis et la
+// suite d'une absence vivent dans regeln.js (sans import : le Nachweis les lit).
+export { krankMitAU, urlaubUnbezahlt, krankVerdraengtUrlaub } from "./regeln.js";

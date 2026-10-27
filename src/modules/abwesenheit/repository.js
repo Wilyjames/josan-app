@@ -141,6 +141,12 @@ const kv = {
     const verdikt = a.status === status ? null : ueberschneidungVerdikt(status, konflikt);
     if (verdikt) return { ok: false, rueckfrage: true, verdikt, konflikt,
       antrag: a, antraege: frisch, fehlt: false };
+    // 27.10.2026 · R3.2 — UN SECOND CLIC N'EST PAS UNE SECONDE DÉCISION. L'état
+    // frais porte déjà ce statut (et ce motif) : rien à écrire, et l'appelant ne
+    // rejoue aucune suite (compte, libération, message).
+    if (a.status === status && (!grund || a.grund === grund))
+      return { ok: true, unveraendert: true, rueckfrage: false, verdikt: null, konflikt: null,
+        antrag: a, antraege: frisch, fehlt: false };
     const stempel = jetzt || new Date().toISOString();
     const liste = frisch.map((x) => (x && x.id === id
       ? { ...x, status, ...(grund ? { grund } : {}), entschieden: stempel }

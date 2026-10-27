@@ -77,6 +77,7 @@ import { ABRECHNUNG_KATEGORIEN, BLICK_ROLLEN, abrechnungFehler,
 import { ABRECHNUNG_NACH_ABSCHLUSS } from "../repository.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { akteurPerson } from "../../../lib/verlauf.js";
+import { abwesenheitWirkung } from "../../abwesenheit/wirkung.js";
 
 /** Le mot d'un canal, d'un champ, d'un statut — des LIBELLÉS, jamais l'
  *  identifiant nu. Un `tt("praesenz")` chercherait une clé qui n'existe pas et
@@ -132,6 +133,10 @@ export default function Zeiterfassung({
   // Les sorties que l'hôte sait recevoir (`["lnw"]` au LN-Management) ;
   // `null` = toutes celles qu'`onExport` reçoit.
   exportZiele = null,
+  // 27.10.2026 · R3.2 — ce que la suite d'une absence lit (Stammdaten, Schichten
+  // touchées) et l'écrivain des messages du Mitarbeiter. Absents : la suite
+  // joue le compte et les avis, sans message.
+  data = null, setMsgs = null,
 }) {
   const regel = sichtRegel(sicht);
   const darf = rechteDienst.darf("zeitbefund", drole, schreibRechte);
@@ -589,8 +594,15 @@ export default function Zeiterfassung({
     if (fehlt.length) { sage(`${tt("Es fehlt")}: ${fehlt.join(", ")}`, "err"); return; }
     const e = await zeitbefundRepository.abwesenheitEintragen({ person: { name }, art,
       von, bis, akteur, rolle: drole, kanal: regel.kanal, clientRequestId: neuerRuf() });
-    if (e && e.id) merkeRuecknahme({ art: "abwesenheit", antragId: e.id,
+    if (e && e.id) merkeRuecknahme({ art: "abwesenheit", antragId: e.id, eintrag: e,
       label: `${tt("Abwesenheit")} · ${name}` });
+    // 27.10.2026 · R3.2 — la MÊME suite que l'Antrag accordé : compte d'Urlaub,
+    // libération par l'Einsatzleitung, Krank im Urlaub, message au Mitarbeiter.
+    // Un rejeu (même clientRequestId) rend l'entrée déjà posée : la suite est
+    // idempotente (compte par antragId, avis et message par clef).
+    if (e && e.id) await abwesenheitWirkung({ vorher: null, nachher: e, data,
+      antraege: [...(Array.isArray(antraege) ? antraege : []).filter((x) => x && x.id !== e.id), e],
+      akteur, sage, setMsgs, herkunft: "zeiterfassung" });
     sage(tt("Abwesenheit eingetragen."));
   });
 
@@ -630,8 +642,13 @@ export default function Zeiterfassung({
           person: z.person, ort: z.ort, akteur, rolle: drole, grund });
       }
     } else if (e.art === "abwesenheit") {
-      await zeitbefundRepository.abwesenheitZuruecknehmen({ antragId: e.antragId,
+      const weg = await zeitbefundRepository.abwesenheitZuruecknehmen({ antragId: e.antragId,
         akteur, rolle: drole, grund });
+      // 27.10.2026 · R3.2 : la reprise rend les jours au compte (elle les
+      // effaçait sans storno) et le dit au Mitarbeiter ; le motif suit.
+      await abwesenheitWirkung({ vorher: weg || e.eintrag || null, nachher: null, data,
+        akteur, sage, setMsgs, herkunft: "zeiterfassung", grund,
+        korrektur: { rolle: drole, grund } });
     }
     setRuecknahmen((l) => l.filter((x) => x.ts !== e.ts));
     if (uebersprungen.length) {

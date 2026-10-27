@@ -28,7 +28,7 @@ import { dayDate, isoDay } from "../../lib/dates.js";
 // Anträge (saisis). La question « est-ce le même homme ? » passe désormais ici
 // aussi par l'autorité unique : un Stundennachweis vide n'est pas un mois sans
 // travail, c'est un nom qu'on n'a pas su reconnaître.
-import { gleicherName } from "../../lib/format.js"; import { mindestJeTag } from "./logic.js"; // 22.10 : le plancher de 8 h — la MÊME règle que la paie, jamais recopiée
+import { gleicherName } from "../../lib/format.js"; import { krankVerdraengtUrlaub, urlaubUnbezahlt } from "../abwesenheit/regeln.js"; import { mindestJeTag } from "./logic.js"; // 22.10 : le plancher de 8 h — la MÊME règle que la paie, jamais recopiée
 import { prozentSatz, rateFor, zuschlaegeFuer, maByName, satzHerkunft, kategorienLohn, grundlohnAm, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF, zuschlagAusserKraftAm, regelStichtag, VMA_DEF, vmaRegelAm, vmaTagesSatz, vmaMonatLinie, konstatOffen } from "../../lib/lohn.js";
 import { funktionsCode, funktionsLabel, funktionAnzeige, funktionenTeilen, abrechnungsCode, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie } from "../../lib/funktionen.js";
 import { vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat } from "../../lib/vertrag.js";
@@ -1171,12 +1171,12 @@ export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], 
       const iso = isoDay(d);
       if (iso.slice(0, 7) === monat) f(iso);
     }
-  };
+  }; const urlaubTage = new Set(); for (const u of antraege) if (u && u.status === "genehmigt" && u.typ === "urlaub" && !urlaubUnbezahlt(u) && gleicherName(u.name, ma && ma.name)) jeTag(u.von, u.bis, (iso) => urlaubTage.add(iso));   // 27.10.2026 (R3.2)
   for (const a of antraege) {
     if (a.status !== "genehmigt" || !gleicherName(a.name, ma && ma.name)) continue;
-    const kuerzel = a.typ === "krank" ? "Krank" : a.typ === "urlaub" ? "Urlaub" : null;
+    const kuerzel = a.typ === "krank" ? "Krank" : a.typ === "urlaub" && !urlaubUnbezahlt(a) ? "Urlaub" : null;   // 27.10.2026 (R3.2) : « Unbezahlt frei » ne se paie pas
     if (!kuerzel) continue;
-    jeTag(a.von, a.bis, (iso) => out.push({ datum: iso, kuerzel, stunden: stundenProTag }));
+    jeTag(a.von, a.bis, (iso) => { if (a.typ === "krank" && !krankVerdraengtUrlaub(a) && urlaubTage.has(iso)) return; out.push({ datum: iso, kuerzel, stunden: stundenProTag }); });   // sans AU, le jour d'Urlaub reste Urlaub (même règle que le compte)
   }
   for (const s of schulungen) {
     if (s.mitarbeiterId !== (ma && ma.id)) continue;

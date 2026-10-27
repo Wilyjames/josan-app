@@ -1035,7 +1035,7 @@ export function urlaubAnspruchAnzeige(konto, standard = null) {
 //  (`einTagEineKategorie`, venu de `../lohn/nachweis.js`), et `antraege/logic.js`
 //  ne lit rien de la Verwaltung : aucun cycle.
 // ------------------------------------------------------------
-export { URLAUB_ARTEN } from "../antraege/logic.js";
+export { URLAUB_ARTEN } from "../antraege/logic.js"; import { krankVerdraengtUrlaub } from "../abwesenheit/regeln.js";
 const URLAUB_NICHT_ANGERECHNET = new Set([
   "unbezahlt frei", "unbezahlt", "unbezahlter urlaub",
   "fortbildung", "weiterbildung", "schulung",
@@ -1162,7 +1162,7 @@ export function belegteTageAusFakten({ ma, antraege = [], buero = [], schulungen
     // une espace — un solde de congés faux, donc de l'argent.
     if (!a || a.status !== "genehmigt" || !gleicherName(a.name, ma.name)) continue;
     const kuerzel = a.typ === "krank" ? "Krank" : a.typ === "urlaub" ? "Urlaub" : null;
-    if (!kuerzel) continue;
+    if (!kuerzel || (a.typ === "krank" && !krankVerdraengtUrlaub(a))) continue;   // 27.10.2026 (R3.2) : le jour revient au compte AVEC l'AU (§ 9 BUrlG)
     for (const t of urlaubstageListe(a.von, a.bis)) liste.push({ datum: t, kuerzel });
   }
   for (const s of schulungen || []) {

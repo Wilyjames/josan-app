@@ -226,7 +226,7 @@ import { tt } from "../../i18n.js";
 // 04.09 (ENTSCHEIDUNGEN §« ce qui manque », transversal) :
 // `abschlussRepository.istGeschlossen` n'avait que DEUX appelants dans tout le
 // dépôt, tous deux dans `durchfuehrung`. Toute reprise écrite ici le consulte.
-import { abschlussRepository } from "../abschluss/repository.js";
+import { abschlussRepository } from "../abschluss/repository.js"; import { abwesenheitMonatsWache } from "../zeitbefund/repository.js";
 // 04.09.2026, ronde 7 — LE DROIT SE LIT, IL NE SE RECOPIE PAS. `darfSchreiben`
 // est la seule autorité de la maison sur « qui écrit où » ; les portes de
 // retour ci-dessous la consultent au lieu de porter leur propre liste en dur.
@@ -2187,7 +2187,7 @@ const kv = {
   // VIDE : ce registre est celui des jours PAYÉS, et une Fortbildung n'en
   // consomme aucun — un vrai congé posé sur les mêmes jours doit donc encore
   // pouvoir les compter.
-  async urlaubVerbuchen({ maId, antragId, von, bis, akteur, art = null }) {
+  async urlaubVerbuchen({ maId, antragId, von, bis, akteur, art = null, feiertage = [] }) {   // 27.10.2026 (R3.2) : `feiertage` — un férié n'est pas un jour de congé
     if (!maId) throw new Error("Mitarbeiter fehlt");
     if (!(urlaubstage(von, bis) > 0)) return { tage: 0, konto: null };
     const S = norm(await sGet(VERWALTUNG_KEY, null));
@@ -2211,7 +2211,7 @@ const kv = {
       return { tage: 0, konto: antragId ? ohne : konto, nichtAngerechnet: true,
         art: clean(String(art)) };
     }
-    const tageListe = neueUrlaubstage(gebucht, von, bis);
+    const ferien = new Set((feiertage || []).map((f) => String(f || "").slice(0, 10))); const tageListe = neueUrlaubstage(gebucht, von, bis).filter((t) => !ferien.has(t));
     const tage = tageListe.length;
     if (antragId) gebucht[antragId] = { tage, tageListe, am: new Date().toISOString(), von, bis,
       ...(clean(String(art == null ? "" : art)) ? { art: clean(String(art)) } : {}) };
@@ -2722,7 +2722,7 @@ const kv = {
    *  encore ne se libère pas — il se transfère à cet Antrag (le jour reste
    *  pris). Un jour qu'une entrée restante compte déjà disparaît sans rendre
    *  (double historique). Le plan est calculé en pur par `urlaubStornoPlan`. */
-  async urlaubStornieren({ maId, antragId, akteur, grund = "" }) {
+  async urlaubStornieren({ maId, antragId, akteur, grund = "", korrektur = null }) {   // 27.10.2026 (R3.2) : `korrektur` { rolle, grund } — le mois clos se corrige avec un motif, comme les Ist-Zeiten
     // 17.09.2026 (Gate Sweep ⑤) — ANNULER UN CONGE DEJA COMPTE, c'est rendre
     // des jours et remettre un homme dans ses Schichten : le journal dit
     // pourquoi. L'ecran des Antraege pose la question avant d'appeler.
@@ -2748,8 +2748,8 @@ const kv = {
     // rendrait sinon des jours à un mois fermé par sa seule date de fin.
     const stornoVon = (eintrag && eintrag.von) || (offenJetzt && offenJetzt.von) || null;
     const stornoBis = (eintrag && eintrag.bis) || (offenJetzt && offenJetzt.bis) || null;
-    await monatsWache(stornoVon);
-    if (stornoBis && String(stornoBis).slice(0, 7) !== String(stornoVon || "").slice(0, 7))
+    if (korrektur) await abwesenheitMonatsWache({ von: stornoVon, bis: stornoBis || stornoVon, rolle: korrektur.rolle, grund: korrektur.grund }); else await monatsWache(stornoVon);
+    if (!korrektur && stornoBis && String(stornoBis).slice(0, 7) !== String(stornoVon || "").slice(0, 7))
       await monatsWache(stornoBis);
     // 03.09.2026, agents (REJEU de R04 ④) — LA FILE DE L'EINSATZLEITUNG AVAIT
     // ENCORE SA POCHE D'ORPHELINS. La réparation du 02.09 retire la demande de

@@ -305,10 +305,15 @@ describe("R04 · A7 — le refus d'écriture doit se dire", () => {
     // dans setStatus ») et ferait un faux positif. Ce qui est mesuré est
     // inchangé : la phrase ne peut pas être écrite avant que l'écriture ait
     // rendu son verdict.
-    const i = APP.indexOf("Antrag storniert — Tage zurückgebucht");
-    expect(i, "la phrase existe bien dans l'écran").toBeGreaterThan(0);
-    const j = APP.indexOf("verwaltungRepository.urlaubStornieren", i);
-    expect(j, "la promesse est faite APRÈS que le retour soit connu").toBe(-1);
+    // 27.10.2026 · R3.2 : la suite vit dans modules/abwesenheit/wirkung.js ;
+    // la phrase y est composée APRÈS l'appel attendu, et App.jsx la reçoit.
+    const W = readFileSync(new URL("../../abwesenheit/wirkung.js", import.meta.url), "utf8");
+    const appel = W.indexOf("await verwaltungRepository.urlaubStornieren(");
+    const i = W.indexOf("Antrag storniert — Tage zurückgebucht");
+    expect(i, "la phrase existe bien").toBeGreaterThan(0);
+    expect(appel, "la promesse est faite APRÈS que le retour soit connu").toBeGreaterThan(0);
+    expect(appel).toBeLessThan(i);
+    expect(APP, "l'écran annonce ce que la suite a rendu").toContain("if(w.storno)stornoSatz=w.storno.satz;");
   });
 
   it("KETTE RÉPARÉ — l'échec d'écriture du compteur atteint l'humain, pas seulement la console", () => {
@@ -317,11 +322,13 @@ describe("R04 · A7 — le refus d'écriture doit se dire", () => {
     // l'écran et le compte n'avait pas bougé — sans un mot.
     // MAINTENANT — l.5372 et l.5526 : le `console.warn` est doublé d'un
     // `toast(…, "err")` qui NOMME ce qui n'a pas eu lieu. A7 tenu.
-    for (const m of ["[urlaub] Verbuchung", "[urlaub] Storno"]) {
-      const i = APP.indexOf(m);
-      const zeile = APP.slice(APP.lastIndexOf("\n", i) + 1, APP.indexOf("\n", i));
-      expect(zeile, `${m} : l'échec doit atteindre l'humain, pas la console`).toMatch(/toast/);
-    }
+    // 27.10.2026 · R3.2 : le bloc d'échec de la suite (wirkung.js) parle par
+    // `sage` — le toast de l'écran qui l'appelle.
+    const W = readFileSync(new URL("../../abwesenheit/wirkung.js", import.meta.url), "utf8");
+    const v = W.indexOf('console.warn("[urlaub] Verbuchung"');
+    expect(W.slice(v, W.indexOf("return", v)), "Verbuchung : l'échec atteint l'humain").toMatch(/sage\(/);
+    expect(W).toContain("Rückbuchung fehlgeschlagen — das Konto wurde NICHT geändert");
+    expect(W).toContain('console.warn("[urlaub] Storno"');
   });
 });
 
