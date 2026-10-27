@@ -28,14 +28,24 @@
 --   delete from public.app_state_feldgruppe where grundschluessel = 'app:stammdaten' and gruppe = 'vertragsstunden';
 -- =============================================================================
 
-insert into public.app_state_feldgruppe (grundschluessel, gruppe, bereiche, rechte, oeffnet, notiz) values
-('app:stammdaten', 'vertragsstunden', '{}', '{lohn.vertragsstunden_pflegen}', true,
- 'R3.3 : vertragsWochenstunden (Stundenkonto nach Vertrag, Lohnbuchhaltung).')
-on conflict (grundschluessel, gruppe) do update
-  set bereiche = excluded.bereiche, rechte = excluded.rechte, oeffnet = excluded.oeffnet, notiz = excluded.notiz;
+-- Sans la projection des champs (20261028020000 / 020400 absentes — bancs qui
+-- rejouent sans elles), il n'y a rien à classer : la migration se tait.
+do $$
+begin
+  if to_regclass('public.app_state_feldgruppe') is null or to_regclass('public.app_state_feldprojektion') is null then
+    return;
+  end if;
 
-update public.app_state_feldprojektion
-   set form = jsonb_set(form, '{teile,vertragsWochenstunden}', '{"g":"vertragsstunden"}'::jsonb, true)
- where grundschluessel = 'app:stammdaten'
-   and jsonb_typeof(form -> 'teile') = 'object'
-   and (form #> '{teile,vertragsWochenstunden}') is distinct from '{"g":"vertragsstunden"}'::jsonb;
+  insert into public.app_state_feldgruppe (grundschluessel, gruppe, bereiche, rechte, oeffnet, notiz) values
+  ('app:stammdaten', 'vertragsstunden', '{}', '{lohn.vertragsstunden_pflegen}', true,
+   'R3.3 : vertragsWochenstunden (Stundenkonto nach Vertrag, Lohnbuchhaltung).')
+  on conflict (grundschluessel, gruppe) do update
+    set bereiche = excluded.bereiche, rechte = excluded.rechte, oeffnet = excluded.oeffnet, notiz = excluded.notiz;
+
+  update public.app_state_feldprojektion
+     set form = jsonb_set(form, '{teile,vertragsWochenstunden}', '{"g":"vertragsstunden"}'::jsonb, true)
+   where grundschluessel = 'app:stammdaten'
+     and jsonb_typeof(form -> 'teile') = 'object'
+     and (form #> '{teile,vertragsWochenstunden}') is distinct from '{"g":"vertragsstunden"}'::jsonb;
+end;
+$$;
