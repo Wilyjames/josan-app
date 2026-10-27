@@ -21294,7 +21294,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 .ckl-ok-zurueck{color:${C.amber};font-style:italic}
 [data-theme=dark] .ckl-box-ok{background:${C.green};border-color:${C.green};color:${C.greenSoft}}
 /* ---- fin ANKER-A14 ---- */
-/* ============================================================
+${CSS_RESPONSIVE_GESAMT}/* ============================================================
    WORTLAUT 507, 08.10.2026 : AU TELEPHONE, LE DEFILEMENT BUGUE, SURTOUT A
    LA SIGNATURE DU LEISTUNGSNACHWEIS.
    « sur lentelephone dans l app beugue ..on arrive pas a scroller
@@ -21437,4 +21437,4 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 }
 /* ---- fin WORTLAUT 517 ---- */
 
-${CSS_RESPONSIVE_GESAMT}`;
+`;

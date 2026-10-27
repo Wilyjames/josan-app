@@ -9,9 +9,11 @@
 //
 //  WARUM EINE EIGENE DATEI. src/styles.js ist nur zeilenneutral zu ändern
 //  (Bänke zitieren Zeilennummern). Dieser Block hängt deshalb über EINE
-//  Interpolation am Ende des Templates (letzte Zeile von styles.js) : er
-//  steht zuletzt in der Kaskade und gewinnt bei gleicher Spezifität, ohne
-//  ein einziges !important. Dieselben Hausregeln wie in styles.js : keine
+//  Interpolation im Template, unmittelbar VOR dem Block WORTLAUT 507 : nach
+//  ihm kommen nur die etikettierten WORTLAUT-Blöcke 507 bis 517 (Bank
+//  wortlaut-507 : die Feuille endet auf WORTLAUT-Blöcken), die keine seiner
+//  Klassen berühren. Er gewinnt so bei gleicher Spezifität gegen alles
+//  davor, ohne ein einziges !important. Dieselben Hausregeln wie in styles.js : keine
 //  Backticks, keine Farbe in hex, nur Jetons (--linie, --flaeche, …), und
 //  jede neue Fläche hat ihr Dunkel-Pendant über diese Jetons.
 // ============================================================
@@ -119,7 +121,7 @@ export const CSS_RESPONSIVE_GESAMT = `
    dem Ort ; der Rest der Zeile bleibt leer, statt sie auseinanderzuziehen. Darunter bleibt die
    Flex-Zeile, die am Telefon umbricht, wie bisher.
    ============================================================ */
-[data-anker="einsatzleiter-cockpit-accueil"]>.sec{container-type:inline-size;container-name:cockheute}
+[data-anker=einsatzleiter-cockpit-accueil]>.sec{container-type:inline-size;container-name:cockheute}
 @container cockheute (min-width:520px){
  .sec-b:has(>.drow){display:grid;justify-content:start;column-gap:var(--sp-3);
   grid-template-columns:max-content minmax(0,14em) max-content minmax(0,11em) repeat(4,max-content)}
@@ -127,7 +129,6 @@ export const CSS_RESPONSIVE_GESAMT = `
  .sec-b>:not(.drow){grid-column:1/-1}
  .drow>.w150{width:auto;min-width:0}
  .drow>.time-pill,.drow>.tagfn{justify-self:start}
- .drow>.grow{min-width:0}
 }
 /* Die Etiketten der acht Kacheln : 10 px Versalien waren auf 2 000 px
    Fläche unlesbar. Eine Stufe höher (--fs-xs), nur im Cockpit-Kachelband. */
@@ -136,8 +137,8 @@ export const CSS_RESPONSIVE_GESAMT = `
    6 + 2 um (auto-fit, 150 px Mindestbreite) : eine verwaiste Zeile mit zwei
    Kacheln und sechs leeren Plätzen. Jetzt 4 + 4, ab 1 800 px alle acht in
    einer Reihe. Unter 1 021 px gelten die Regeln von styles.js (4, dann 2). */
-@media screen and (min-width:1021px){[data-anker="cockpit"]>.kpis.big{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media screen and (min-width:1800px){[data-anker="cockpit"]>.kpis.big{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media screen and (min-width:1021px){[data-anker=cockpit]>.kpis.big{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media screen and (min-width:1800px){[data-anker=cockpit]>.kpis.big{grid-template-columns:repeat(8,minmax(0,1fr))}}
 /* ---- fin (b) ---- */
 /* ============================================================
    (c) TABELLEN UND LISTEN.
@@ -161,11 +162,12 @@ export const CSS_RESPONSIVE_GESAMT = `
    Ansicht. inline-block gibt dem Chip seine Höhe in der Zeile zurück.
    Eine Chip-Reihe (.kf-item-g mit Chips) wird zudem eine Flex-Reihe mit
    Lücke, damit Chips nicht aneinanderkleben.
-   Dasselbe für .wchip (Lohn-Monat, Lohn automatisch : « Abw. bez. 355,20 € »
-   und « 4× nicht bestätigt » lagen bei 768 px übereinander, 19 Überlappungen).
-   Nur wo der Chip bisher inline war : jede Regel, die ihm ein anderes display
-   gibt, ist spezifischer und bleibt. :not(:where([hidden])) hat die
-   Spezifität null und lässt das hidden-Attribut wirken.
+   Dasselbe für .wchip in Tabellenzellen (Lohn-Monat, Lohn automatisch :
+   « Abw. bez. 355,20 € » und « 4× nicht bestätigt » lagen bei 768 px
+   übereinander, 19 Überlappungen). NUR in Zellen und Chip-Reihen :
+   .wchip und .kf-chip selbst bleiben inline, das ist die Entscheidung der
+   Bank w270 (« ce choix appartient à qui tient .wchip »). :not(:where(
+   [hidden])) hat die Spezifität null und lässt das hidden-Attribut wirken.
 
    3 · LOHN (automatisch) : die letzte Spalte trug « 🔒 SIM5 — Pièce de jeu
    (exercice S010) » UND den Knopf « Lohn freigeben » in nowrap : 419 px.
@@ -195,7 +197,7 @@ export const CSS_RESPONSIVE_GESAMT = `
  .ki-zeile{grid-template-columns:1fr}
  .ki-wirkt,.ki-betrag{grid-column:1/-1;justify-content:space-between}
 }
-.kf-chip:not(:where([hidden])),.wchip:not(:where([hidden])){display:inline-block}
+.kf-item-g>.kf-chip:not(:where([hidden])),.lohn-tbl .wchip:not(:where([hidden])),.tbl td>.wchip:not(:where([hidden])){display:inline-block}
 .kf-item-g:has(>.kf-chip){display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2)}
 @media (min-width:621px){
  .lohn-tbl>tbody>tr>td:first-child{min-width:12em}

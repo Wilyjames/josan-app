@@ -24,9 +24,12 @@ const STYLES = fs.readFileSync(path.resolve(process.cwd(), "src/styles.js"), "ut
 const QUELLE = fs.readFileSync(path.resolve(process.cwd(), "src/styles/responsive-gesamt.js"), "utf8");
 
 describe("R3.1.1 — responsive-gesamt hängt am Ende von styles.js", () => {
-  it("der Block steht im css und ZULETZT (er gewinnt bei gleicher Spezifität)", () => {
-    expect(css.endsWith(R)).toBe(true);
-    expect(STYLES.trimEnd().endsWith("${CSS_RESPONSIVE_GESAMT}`;")).toBe(true);
+  it("der Block steht im css unmittelbar VOR dem Block WORTLAUT 507 (danach nur noch WORTLAUT-Blöcke)", () => {
+    const i = css.indexOf(R);
+    expect(i).toBeGreaterThan(css.indexOf("fin WORTLAUT 495"));
+    expect(css.indexOf("WORTLAUT 507, 08.10.2026")).toBeGreaterThan(i + R.length);
+    expect(css.slice(i + R.length, css.indexOf("WORTLAUT 507, 08.10.2026")).trim()).toMatch(/^\/\* =+$/);
+    expect(STYLES).toContain("${CSS_RESPONSIVE_GESAMT}/* ====");
   });
 
   it("styles.js bleibt zeilenneutral : 21 440 Zeilen", () => {
@@ -76,8 +79,8 @@ describe("(b)-(e) die gemessenen Befunde", () => {
   });
 
   it("(b) die acht Kacheln des Cockpits : 4 + 4, ab 1 800 px eine Reihe", () => {
-    expect(R).toContain('[data-anker="cockpit"]>.kpis.big{grid-template-columns:repeat(4,minmax(0,1fr))}');
-    expect(R).toContain('[data-anker="cockpit"]>.kpis.big{grid-template-columns:repeat(8,minmax(0,1fr))}');
+    expect(R).toContain('[data-anker=cockpit]>.kpis.big{grid-template-columns:repeat(4,minmax(0,1fr))}');
+    expect(R).toContain('[data-anker=cockpit]>.kpis.big{grid-template-columns:repeat(8,minmax(0,1fr))}');
   });
 
   it("(c) Kosten-Inventar stapelt nach der Breite der Tabelle (Container), die festen Spuren bleiben fest", () => {
@@ -87,8 +90,9 @@ describe("(b)-(e) die gemessenen Befunde", () => {
     expect(gross).not.toMatch(/\bauto\b/);
   });
 
-  it("(c) Chips im Fliesstext sind inline-block, ohne das hidden-Attribut zu brechen", () => {
-    expect(R).toContain(".kf-chip:not(:where([hidden])),.wchip:not(:where([hidden])){display:inline-block}");
+  it("(c) Chips sind inline-block NUR an den zwei gemessenen Orten (w270 : .wchip selbst bleibt inline)", () => {
+    expect(R).toContain(".kf-item-g>.kf-chip:not(:where([hidden])),.lohn-tbl .wchip:not(:where([hidden])),.tbl td>.wchip:not(:where([hidden])){display:inline-block}");
+    expect(R).not.toMatch(/(^|[},])\.(wchip|kf-chip)[^\s{,]*\{display/m);
   });
 
   it("(c) Wochenplan am Telefon : die Schicht-Tür hat ihre eigene volle Zeile", () => {
