@@ -27,7 +27,7 @@ import { mindestAusGeld } from "../lohn/logic.js";
 import { kategorienAusDaten } from "../lohn/nachweis.js";
 import { bueroLohnMonat } from "../lohn/buero.js";
 import { kategorienLohn, lohnStamm, geldLinie } from "../../lib/lohn.js";
-import { inPeriode, rentabilitaetJeBaustelle, expandRecurring } from "./logic.js";
+import { inPeriode, rentabilitaetJeBaustelle, expandRecurring, kostenHorizont } from "./logic.js";
 import { buildGeld } from "../../lib/geld.js"; import { mitLohnkosten } from "./lohnkosten.js";
 
 export const FIRMEN_SEAUE = ["mindest", "kategorien", "buero", "gemeinkosten", "offen"];
@@ -147,7 +147,8 @@ export function rentabilitaetGesamt({ geld, st, besondereKosten = 0, periode, an
     // 05.09.2026 · DÉCISION 4 — le coût Lohn d'un chantier s'agrège COMME LA
     // PAIE : par ligne de Lohnart, par mois (n°230).
     lohnTeile: geld.lohnTeileBy,
-    kostenPositionen: expandRecurring((st && st.alleKosten) || []), decisions: (st && st.zuordnungen) || {},
+    // 27.10.2026 R3.3 (Etappe 2, Punkt 5) : dépliées jusqu'au horizon affiché, pas 60 mois.
+    kostenPositionen: expandRecurring((st && st.alleKosten) || [], { bis: kostenHorizont(periode, anker) }), decisions: (st && st.zuordnungen) || {},
     // Le modèle réglé décide de la répartition (Wortlaut 25.07, 26-27).
     einstellungen: st && st.einstellungen,
     // Là où le carburant RÉEL est connu, l'estimation se tait (25.07) :

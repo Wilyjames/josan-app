@@ -1194,7 +1194,7 @@ export function RentabilitaetTab({ ctx, goto }) {
       const ausgaben = (fin2.ausgaben || []).filter((a) => inP(a.datum))
         .map((a) => ({ id: a.id, kategorie: a.typ, bezeichnung: a.notiz, betrag: a.betrag, datum: a.datum }));
       // Les MÊMES positions que la colonne Kosten de la table (Verwaltung/Fuhrpark/eigene)
-      const positionen = expandRecurring(ctx.st.alleKosten).filter((k) => k && inP(k.datum));
+      const positionen = expandRecurring(ctx.st.alleKosten, { bis: periodeGrenzen().bis }).filter((k) => k && inP(k.datum));   // 27.10.2026 R3.3 E2 (5) : jusqu'au horizon affiché
       // n°280 : la SECONDE porte de recette. Les dépenses saisies à la main
       // partaient déjà (`fin.ausgaben`, juste au-dessus) ; les recettes, non.
       // Le dédoublonnage se demande au registre ENTIER, jamais à `regRows` :

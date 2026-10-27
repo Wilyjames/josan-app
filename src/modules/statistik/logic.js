@@ -136,6 +136,31 @@ export function periodenTitel(key, periode) {
   return key;
 }
 
+/** 27.10.2026 R3.3 : la fenêtre {von, bis} (ISO local) de la période ancrée. */
+export function periodenFenster(periode, ankerIso) {
+  const d = new Date(ankerIso);
+  if (ankerIso == null || isNaN(d)) return null;
+  const iso = (x) => `${x.getFullYear()}-${p2(x.getMonth() + 1)}-${p2(x.getDate())}`;
+  if (periode === "tag") { const i = iso(d); return { von: i, bis: i }; }
+  if (periode === "woche") {
+    const m = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7), 12);
+    const s = new Date(m.getFullYear(), m.getMonth(), m.getDate() + 6, 12);
+    return { von: iso(m), bis: iso(s) };
+  }
+  if (periode === "monat") return { von: iso(new Date(d.getFullYear(), d.getMonth(), 1, 12)), bis: iso(new Date(d.getFullYear(), d.getMonth() + 1, 0, 12)) };
+  return { von: `${d.getFullYear()}-01-01`, bis: `${d.getFullYear()}-12-31` };
+}
+
+/** 27.10.2026 R3.3 (Etappe 2, Punkt 5) : le horizon du dépliage des coûts
+ *  récurrents — le dernier jour du MOIS qui contient la fin de la période
+ *  (une semaine à cheval sur deux mois a besoin de l'occurrence du second). */
+export function kostenHorizont(periode, ankerIso) {
+  const f = periodenFenster(periode, ankerIso);
+  if (!f) return null;
+  const [y, m] = f.bis.split("-").map(Number);
+  return `${y}-${p2(m)}-${p2(new Date(y, m, 0, 12).getDate())}`;
+}
+
 /** Un ISO/Date tombe-t-il dans la période ancrée sur `ankerIso` ? */
 export function inPeriode(iso, periode, ankerIso) {
   const kA = periodenKey(ankerIso, periode);
@@ -284,7 +309,7 @@ export function kostenInventar({ kostenPositionen = [], einstellungen = null,
   periode = null, ankerIso = new Date(), satzBasis = {} } = {}) {
   const modell = kostenmodell(einstellungen);
   const alle = periode
-    ? satzEinmalJePeriode(expandRecurring(kostenPositionen || []).filter((kp) => !kp || !kp.datum || inPeriode(kp.datum, periode, ankerIso)))
+    ? satzEinmalJePeriode(expandRecurring(kostenPositionen || [], { bis: kostenHorizont(periode, ankerIso) }).filter((kp) => !kp || !kp.datum || inPeriode(kp.datum, periode, ankerIso)))
     : (kostenPositionen || []);
   const kats = [...new Set([...Object.keys(KOSTENMODELL_STANDARD), ...Object.keys(modell),
     ...alle.map(modellSchluessel)])];
@@ -1594,8 +1619,17 @@ export const RHYTHMUS = ["einmalig", "monatlich", "quartalsweise", "jaehrlich"];
 export function rhythmusLabel(r) {
   return ({ einmalig: "einmalig", monatlich: "monatlich", quartalsweise: "quartalsweise", jaehrlich: "jährlich" })[r] || "einmalig";
 }
-export function expandRecurring(positionen, { maxSteps = 60 } = {}) {
+// 27.10.2026 R3.3 Inhaber-Entscheid (Etappe 2, Punkt 5) : sans fin
+// (`guelltigBis`), on dépliait 60 occurrences depuis le datum — 60 mois
+// d'avance, et un leasing commencé en 2020 s'ARRÊTAIT en silence en 2024.
+// Avec `bis` (le horizon = fin de la période affichée), on déplie jusque-là,
+// pas plus loin ; sans `bis`, l'ancien plafond `maxSteps` reste.
+const HORIZONT_DECKEL = 1200;
+export function expandRecurring(positionen, { maxSteps = 60, bis: horizont = null } = {}) {
   const out = [];
+  const hz = horizont ? new Date(String(horizont).slice(0, 10) + "T23:59:59") : null;
+  const mitHorizont = !!hz && !isNaN(hz.getTime());
+  const schritte = mitHorizont ? HORIZONT_DECKEL : maxSteps;
   for (const kp of (positionen || [])) {
     const step = kp && kp.rhythmus === "monatlich" ? 1
       : kp && kp.rhythmus === "quartalsweise" ? 3
@@ -1623,12 +1657,13 @@ export function expandRecurring(positionen, { maxSteps = 60 } = {}) {
     //  mois + 1, 0)` donne sans table écrite à la main.
     // ============================================================
     const tagImMonat = start.getDate();
-    for (let i = 0; i < maxSteps; i++) {
+    for (let i = 0; i < schritte; i++) {
       const jahr = start.getFullYear();
       const monat = start.getMonth() + i * step;
       const letzter = new Date(jahr, monat + 1, 0, 12).getDate();
       const d = new Date(jahr, monat, Math.min(tagImMonat, letzter), 12);
       if (bis && d > bis) break;
+      if (mitHorizont && d > hz) break;
       // MÊME id que la ligne source → la décision de Zuordnung s'applique à
       // chaque occurrence (decisions[kp.id]). Seul le datum change.
       out.push({ ...kp, datum: isoLocal(d), _wiederkehrend: i > 0 });
