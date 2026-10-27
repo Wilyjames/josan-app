@@ -188,12 +188,19 @@ describe("n287 KETTE — du magasin réel jusqu'à l'étiquette et retour", () =
     expect(hit.mehrdeutig.sort()).toEqual(["FA Magnet", "Gleismagnet bis 1000 Hz"]);
   });
 
-  it("AMONT · un article ajouté par l'écran peut créer la collision — elle est vue tout de suite", async () => {
-    const neu = await materialRepository.inventarSpeichern({ rolle: "material",
-      id: "eigen-gleismagnet", name: "Gleismagnet Reserve", kategorie: "signalmittel", bestand: 2 });
+  // r35 M1 (27.10.2026, décision de la coordination) : l'écran ne PEUT plus
+  // créer la collision — la porte refuse un article dont le code est déjà
+  // porté, en le nommant (logic.js#matCodeVergebenFehler, serveur trg_18).
+  // Ce qui reste vrai et reste mesuré : la collision des Stammdaten livrées est
+  // vue, et le lecteur refuse de trancher (cas voisins).
+  it("AMONT · un article ajouté par l'écran ne peut plus créer la collision — refusé avec son motif", async () => {
+    await expect(materialRepository.inventarSpeichern({ rolle: "material",
+      id: "eigen-gleismagnet", name: "Gleismagnet Reserve", kategorie: "signalmittel", bestand: 2 }))
+      .rejects.toThrow(/Artikel-Code M-MAGNET ist schon vergeben/);
     const { inventar } = await materialRepository.uebersicht();
-    expect(matArtikelCode(neu)).toBe("M-MAGNET");
-    expect(matCodeMehrdeutig(neu, inventar).sort())
+    expect(matArtikelCode({ id: "eigen-gleismagnet" })).toBe("M-MAGNET");
+    expect(inventar.map((a) => a.id)).not.toContain("eigen-gleismagnet");
+    expect(matCodeMehrdeutig({ id: "eigen-gleismagnet" }, inventar).sort())
       .toEqual(["FA Magnet", "Gleismagnet bis 1000 Hz"]);
     expect(scanArtikel("M-MAGNET", inventar).artikelId).toBe(null);
   });

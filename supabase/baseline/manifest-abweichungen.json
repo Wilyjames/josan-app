@@ -1600,6 +1600,15 @@
       "koerper:app_state_ma_fahrt_sicht(p_wert jsonb, p_id text, p_name text)",
       "koerper:app_state_ma_fg_probleme_sicht(p_wert jsonb, p_id text, p_name text)",
       "koerper:app_state_ma_lese_urteil(p_key text)"
+    ],
+    "20261029180200": [
+      "funktion:app_state_material_code_garde()",
+      "funktion:material_artikel_code(p_id text)",
+      "funktion:material_code_zaehlung(p_inventar jsonb)",
+      "koerper:app_state_material_code_garde()",
+      "koerper:material_artikel_code(p_id text)",
+      "koerper:material_code_zaehlung(p_inventar jsonb)",
+      "trigger:app_state.trg_18_app_state_material_code"
     ]
   }
 }

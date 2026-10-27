@@ -774,6 +774,16 @@ export function matCodeMehrdeutig(artikel, inventar = []) {
     .map((a) => clean(a.name) || a.id);
 }
 
+/** r35 M1 (27.10.2026, Écran-Tester) — le motif d'un article dont le code
+ *  court est DÉJÀ porté par un autre, "" sinon. La porte d'écriture le pose à
+ *  la création ; le serveur tient la même règle (trg_18, 20261029180200). */
+export function matCodeVergebenFehler(artikel, inventar = []) {
+  // Les Stammdaten livrées portent elles-mêmes une collision connue (M-MAGNET) :
+  // la règle juge l'article qu'on CRÉE, jamais le réensemencement.
+  const zw = matCodeMehrdeutig(artikel, inventar);
+  return zw.length ? `Artikel-Code ${matArtikelCode(artikel)} ist schon vergeben (${zw.join(" / ")}) — ein Artikel-Code muss eindeutig sein.` : "";
+}
+
 /** Toutes les collisions de l'inventaire : code court → articles. */
 export function matCodeKollisionen(inventar = []) {
   const je = new Map();

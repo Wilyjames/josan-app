@@ -46,7 +46,7 @@ import { berlinTag } from "../../lib/dates.js";
 // chose : une pièce qui porte de l'argent ne se corrige pas en silence.
 import { darfSchreiben } from "../../lib/roles.js";
 import { abschlussRepository } from "../abschluss/repository.js";
-import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle, einheitSaldo, stornoStand, entlasteteTraeger } from "./logic.js";
+import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle, einheitSaldo, stornoStand, entlasteteTraeger, matCodeVergebenFehler } from "./logic.js";
 // 30.09.2026 · F1 (update 12) — LE JUGE DE LA CONSOMMATION EST PUR, ET IL
 // EST LE MÊME POUR L'ÉCRAN ET POUR LA PORTE. Deux juges divergent au premier
 // correctif : c'est la loi de la maison (`einheitFehler`, `rueckgabeFehler`,
@@ -802,7 +802,17 @@ const kv = {
     const gleicherRuf = clientRequestId
       && S.inventar.find((x) => x && x.clientRequestId === clientRequestId);
     if (gleicherRuf) return gleicherRuf;
-    const neu = alt ? { ...alt, ...felder } : { id: artikel.id || uid(), ...felder, clientRequestId, createdAt: new Date().toISOString() };
+    // r35 M1 (27.10.2026) — LE CODE DE L'ÉTIQUETTE EST UNIQUE. Il dérive de
+    // l'id (`matArtikelCode`) : une id frappée ici qui tomberait sur un code
+    // déjà porté est refrappée ; une id APPORTÉE par l'appelant (import,
+    // Stammdaten) qui le ferait est REFUSÉE en le nommant. Une modification ne
+    // change pas l'id, donc pas le code : les doublons d'avant restent
+    // modifiables (rapport : scripts/material-code-dubletten.mjs).
+    let neueId = artikel.id || uid();
+    for (let i = 0; !alt && !artikel.id && i < 5 && matCodeVergebenFehler({ id: neueId }, S.inventar); i++) neueId = uid();
+    const codeFehler = !alt ? matCodeVergebenFehler({ id: neueId }, S.inventar) : "";
+    if (codeFehler) throw new Error(codeFehler);
+    const neu = alt ? { ...alt, ...felder } : { id: neueId, ...felder, clientRequestId, createdAt: new Date().toISOString() };
     await sSet(MATERIAL_KEY, {
       ...S,
       inventar: alt ? S.inventar.map((a) => (a.id === neu.id ? neu : a)) : [...S.inventar, neu],
