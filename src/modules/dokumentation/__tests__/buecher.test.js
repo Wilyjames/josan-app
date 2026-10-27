@@ -491,7 +491,9 @@ describe("Ⓑ La démo hors ligne : les livres se construisent pour chaque Abtei
     expect(neu.dokumentationen.fehler, "aucune Abteilung ne doit échouer sur la démo").toEqual([]);
     const nachher = (await sGet(DOKUMENTATIONEN_KEY, null)).eintraege.length;
     // 01.10.2026 : + le livre du Qualitaetsmanagement (Wortlaut 286).
-    expect(nachher - vorher).toBe(15);
+    // 27.10.2026 — Inhaber-QCM : le Lohnbuch du mois s'archive en DEUX fassungen
+    // (avec montants, confidentielle ; sans montants, pour les autres services).
+    expect(nachher - vorher).toBe(16);
     const st = await dokumentationRepository.zusammenstellen({ abteilungId: "kraftstoff", art: "monat", datum: monat + "-01", drole: "kraftstoff", akteur: "Rita" });
     expect(st.stand, "le mois clos rend une pièce endgültig").toBe("endgueltig");
   }, 300000);

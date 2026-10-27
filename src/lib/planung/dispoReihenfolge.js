@@ -93,3 +93,13 @@ export const DISPO_FALTEN = Object.freeze([
 export function bandInDerReihe(telefon, view) {
   return !!telefon && view === "plan";
 }
+
+/** La bande se PLIE-t-elle en une ligne en tête d'écran ? Au téléphone en
+ *  portrait, sur Material-QR (demande du propriétaire, 27.10.2026 : ses
+ *  rappels « Rückgabe überfällig » prenaient tout le premier écran et
+ *  repoussaient « Scannen » en bas). Une ligne « Josan denkt mit » avec le
+ *  nombre de points ; un toucher l'ouvre. */
+export const BAND_GEFALTET = Object.freeze(["matverfolgung"]);
+export function bandGefaltet(telefon, view) {
+  return !!telefon && BAND_GEFALTET.includes(view);
+}

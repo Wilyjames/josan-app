@@ -23,6 +23,7 @@ import { clean, euro } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { herkunftText } from "../../lib/herkunft.js";
 import { vomSystemErzeugt, KATEGORIE_SYSTEM_ERZEUGT } from "../../lib/dokument/nurOriginal.js";
+import { siehtLohnJePerson } from "../../lib/roles.js";
 
 /** Catégories automatiques. `ord` = ordre d'affichage par défaut, que
  *  l'utilisateur peut réordonner (Wortlaut : « on peut nous meme modifier le
@@ -107,6 +108,18 @@ export const KATEGORIEN = [
 /** Profils au droit de regard global — ils voient TOUTES les catégories. */
 export const ALLES_ROLLEN = ["master", "chefin", "teamleiter"];
 
+/** 27.10.2026 — Inhaber-QCM : « Verdienst € » je Person nur master / chefin /
+ *  lohn (`LOHN_JE_PERSON`). Le regard global du Teamleiter ne couvre donc PAS
+ *  les Lohnabrechnungen ; chacun des autres profils les reçoit seulement s'il
+ *  est de la liste. */
+const ohneLohn = (drole, ids) => (siehtLohnJePerson(drole) ? ids : ids.filter((id) => id !== "lohn"));   // W4 → hatRecht('sonder.verdienst_je_person')
+
+/** Une pièce de la Dokumentation qui porte la paie d'une personne : le
+ *  Lohnbuch et la Mitarbeiter-Chronik, hors leur fassung sans montants. */
+export function dokumentationMitBetraegen(d) {
+  return !!d && ["lohn", "mitarbeiter"].includes(String(d.abteilungId || "")) && d.variante !== "ohneBetraege";
+}
+
 /** Catégories qui « appartiennent » à un profil (routage repris de l'Eingang). */
 /** Catégories que personne ne voit « par défaut » : elles touchent la santé
  *  ou la paie d'une personne. Elles n'appartiennent qu'à leur service. */
@@ -121,7 +134,7 @@ export function kategorienFuer(drole) {
   // tranché : bug franc. Un profil qu'on ne connaît pas n'obtient pas plus
   // qu'un profil sans domaine propre — il tombe dans le repli du bas, qui
   // refuse déjà la santé et la paie.
-  if (ALLES_ROLLEN.includes(drole)) return KATEGORIEN.map((k) => k.id);
+  if (ALLES_ROLLEN.includes(drole)) return ohneLohn(drole, KATEGORIEN.map((k) => k.id));
   const eigene = KATEGORIEN.filter((k) => (k.rollen || []).includes(drole)).map((k) => k.id);
   if (eigene.length) return eigene;
   // AUDIT 24.07 (scénario Verwaltung) : un profil sans domaine propre
@@ -615,7 +628,12 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
     out.push(dok({
       id: "dokumentation:" + d.id, dateiId: d.dateiId,
       name: d.dateiName || d.titel || d.nummer,
-      kategorie: "dokumentation", bezug: `${d.nummer} · Version ${d.version}${d.titel ? " · " + d.titel : ""}`,
+      // 27.10.2026 — Inhaber-QCM « € je Person nur master / chefin / lohn » :
+      // le Lohnbuch complet et la Mitarbeiter-Chronik (« Brutto ») portent la
+      // paie d'une personne. Ils vont sous « Lohnabrechnungen » (VERTRAULICH,
+      // service `lohn`) ; leur fassung sans montants reste ici.
+      kategorie: dokumentationMitBetraegen(d) ? "lohn" : "dokumentation",
+      bezug: `${d.nummer} · Version ${d.version}${d.titel ? " · " + d.titel : ""}`,
       datum: d.erstelltAm || null, wer: d.von || "",
       herkunft: { view: "dokumentation", id: d.id },
       startStatus: d.stand === "endgueltig" ? "bearbeitet" : "neu",
@@ -890,7 +908,7 @@ export function nurMeineKategorien(dokumente, drole) {
  * qui n'est pas confidentiel, PLUS le confidentiel de son propre domaine.
  */
 export function sichtbareKategorien(drole) {
-  if (ALLES_ROLLEN.includes(drole)) return KATEGORIEN.map((k) => k.id);
+  if (ALLES_ROLLEN.includes(drole)) return ohneLohn(drole, KATEGORIEN.map((k) => k.id));
   const eigene = KATEGORIEN.filter((k) => (k.rollen || []).includes(drole)).map((k) => k.id);
   const offen = KATEGORIEN.filter((k) => !VERTRAULICH.has(k.id)).map((k) => k.id);
   return [...new Set([...eigene, ...offen])];
