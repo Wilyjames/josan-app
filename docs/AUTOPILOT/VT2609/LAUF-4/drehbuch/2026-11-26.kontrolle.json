@@ -12803,12 +12803,12 @@
    ]
   },
   {
-   "id": "2026-11-26|mitarbeiter|falscher-akteur|koordinationRepository.berichtSpeichern#kontrolle",
+   "id": "2026-11-26|qm|falscher-akteur|koordinationRepository.berichtSpeichern#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T18:56",
    "akteur": {
-    "profil": "mitarbeiter",
-    "konto": "p-vt2609-m01"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtSpeichern (src/modules/koordination/repository.js:1931)",
@@ -12820,7 +12820,7 @@
     "text": "Die Schichten der Woche sind geplant, die Rückmeldungen der Mitarbeiter laufen.",
     "periode": "tag",
     "datum": "2026-11-26",
-    "autor": "Marek Wolf",
+    "autor": "Qualitätsmanagement",
     "clientRequestId": "r-vt2609-bericht-einsatzleiter-01",
     "baustelle": "VT2609-B05",
     "sid": "",
@@ -12836,12 +12836,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
-    "quelle": null
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "mitarbeiter",
+     "profil": "qm",
      "schirm": "todos",
      "anker": "einsatzleiter-todos-ziele-bericht",
      "ort": "Meine Aufgaben › Bericht an die Leitung › ＋ Bericht"
@@ -12858,9 +12858,9 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
-     "quelle": null,
-     "sieht": false,
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": true,
      "bereich": "koordination"
     }
    ],
@@ -12869,13 +12869,12 @@
     "tor:koordinationRepository.berichtSpeichern"
    ],
    "banc": {
-    "spielbar": false,
-    "motif": "aucun profil de la matrice n'est sans le droit koordination (src/lib/roles.js, SCHREIB_BEREICHE) ; la garde se tait devant une session Mitarbeiter (src/lib/torwache.js:77) : la porte appelée au banc accepterait. berichtFehler (logic.js:589) exige seulement une Abteilung connue de KOORD_ROLLEN (les quinze profils de bureau y sont), un titre, une période et une date lisibles ; le corps ne compare l'auteur à aucun profil : tout profil de bureau remonte un rapport"
+    "spielbar": true
    },
    "ecran": {
     "spielbar": true
    },
-   "text": "mitarbeiter (sans le droit) tente koordinationRepository.berichtSpeichern : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente koordinationRepository.berichtSpeichern : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "todos",
     "anker": [
@@ -12893,8 +12892,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "mitarbeiter",
-      "konto": "p-vt2609-m01"
+      "profil": "qm"
      }
     }
    }
@@ -13154,12 +13152,12 @@
    ]
   },
   {
-   "id": "2026-11-26|mitarbeiter|falscher-akteur|koordinationRepository.todoOrganisation#kontrolle",
+   "id": "2026-11-26|qm|falscher-akteur|koordinationRepository.todoOrganisation#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T18:58",
    "akteur": {
-    "profil": "mitarbeiter",
-    "konto": "p-vt2609-m01"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisation (src/modules/koordination/repository.js:1918)",
@@ -13179,12 +13177,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
-    "quelle": null
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "mitarbeiter",
+     "profil": "qm",
      "schirm": "todos",
      "anker": "einsatzleiter-todos-meine-aufgaben",
      "ort": "Meine Aufgaben › Organisation vorschlagen (Frist)"
@@ -13201,9 +13199,9 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
-     "quelle": null,
-     "sieht": false,
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": true,
      "bereich": "koordination"
     }
    ],
@@ -13212,13 +13210,12 @@
     "tor:koordinationRepository.todoOrganisation"
    ],
    "banc": {
-    "spielbar": false,
-    "motif": "aucun profil de la matrice n'est sans le droit koordination (src/lib/roles.js, SCHREIB_BEREICHE) ; la garde se tait devant une session Mitarbeiter (src/lib/torwache.js:77) : la porte appelée au banc accepterait. le corps ne lit que id et organisationDeadline (wer ne sert qu'à nommer la ligne de statut) ; la seule garde est la tâche déjà akzeptiert (l.525-526), qui ne regarde aucun profil ; les quinze profils de bureau écrivent"
+    "spielbar": true
    },
    "ecran": {
     "spielbar": true
    },
-   "text": "mitarbeiter (sans le droit) tente koordinationRepository.todoOrganisation : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente koordinationRepository.todoOrganisation : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "todos",
     "ankerVorschlag": [
@@ -13235,8 +13232,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "mitarbeiter",
-      "konto": "p-vt2609-m01"
+      "profil": "qm"
      }
     }
    }
@@ -13486,12 +13482,12 @@
    ]
   },
   {
-   "id": "2026-11-26|mitarbeiter|falscher-akteur|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
+   "id": "2026-11-26|qm|falscher-akteur|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T18:59",
    "akteur": {
-    "profil": "mitarbeiter",
-    "konto": "p-vt2609-m01"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationAkzeptieren (src/modules/koordination/repository.js:1919)",
@@ -13510,12 +13506,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
-    "quelle": null
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "mitarbeiter",
+     "profil": "qm",
      "schirm": "ueberwachung",
      "anker": "teamleiter-aufgabe-organisation",
      "ort": "Überwachung › Organisation akzeptieren"
@@ -13532,8 +13528,8 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
-     "quelle": null,
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
      "sieht": false,
      "bereich": "koordination"
     }
@@ -13543,13 +13539,12 @@
     "tor:koordinationRepository.todoOrganisationAkzeptieren"
    ],
    "banc": {
-    "spielbar": false,
-    "motif": "aucun profil de la matrice n'est sans le droit koordination (src/lib/roles.js, SCHREIB_BEREICHE) ; la garde se tait devant une session Mitarbeiter (src/lib/torwache.js:77) : la porte appelée au banc accepterait. le corps ne reçoit que l'id et ne compare pas l'acceptant au demandeur (zugewiesenVon) : tout profil qui appelle la porte accepte"
+    "spielbar": true
    },
    "ecran": {
     "spielbar": true
    },
-   "text": "mitarbeiter (sans le droit) tente koordinationRepository.todoOrganisationAkzeptieren : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente koordinationRepository.todoOrganisationAkzeptieren : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "ueberwachung",
     "ankerVorschlag": [
@@ -13566,8 +13561,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "mitarbeiter",
-      "konto": "p-vt2609-m01"
+      "profil": "qm"
      }
     }
    }
@@ -13828,12 +13822,12 @@
    ]
   },
   {
-   "id": "2026-11-26|mitarbeiter|falscher-akteur|koordinationRepository.todoSpeichern#kontrolle",
+   "id": "2026-11-26|qm|falscher-akteur|koordinationRepository.todoSpeichern#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T19:01",
    "akteur": {
-    "profil": "mitarbeiter",
-    "konto": "p-vt2609-m01"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoSpeichern (src/modules/koordination/repository.js:1916)",
@@ -13862,12 +13856,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
-    "quelle": null
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "mitarbeiter",
+     "profil": "qm",
      "schirm": "todosall",
      "anker": "teamleiter-aufgabe-zuweisen",
      "ort": "Alle Aufgaben › ＋ Aufgabe zuweisen"
@@ -13884,8 +13878,8 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
-     "quelle": null,
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
      "sieht": false,
      "bereich": "koordination"
     }
@@ -13895,13 +13889,12 @@
     "tor:koordinationRepository.todoSpeichern"
    ],
    "banc": {
-    "spielbar": false,
-    "motif": "aucun profil de la matrice n'est sans le droit koordination (src/lib/roles.js, SCHREIB_BEREICHE) ; la garde se tait devant une session Mitarbeiter (src/lib/torwache.js:77) : la porte appelée au banc accepterait. todoFehler (logic.js:142) ne juge que le contenu (titre, Empfänger, Rolle, priorité, date, statut, Quelle) et le corps ne lit aucun profil, aucun propriétaire : les quinze profils de bureau écrivent dans le domaine koordination, aucun profil réel n'est refusé"
+    "spielbar": true
    },
    "ecran": {
     "spielbar": true
    },
-   "text": "mitarbeiter (sans le droit) tente koordinationRepository.todoSpeichern : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente koordinationRepository.todoSpeichern : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "todosall",
     "ankerVorschlag": [
@@ -13919,8 +13912,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "mitarbeiter",
-      "konto": "p-vt2609-m01"
+      "profil": "qm"
      }
     }
    }

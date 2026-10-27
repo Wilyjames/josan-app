@@ -1210,7 +1210,7 @@ export const SCHREIB_BEREICHE = {
   //  voit cet ecran par le §12 du concept, pour la couverture et les
   //  divergences. Reclamer un nachweis manquant n est pas ordonner : c est
   //  demander une piece que la maison doit, et le Teamleiter y etait deja.
-  ln_anforderung: { label: "LN anfordern", standard: ["master", "chefin", "lnb", "teamleiter", "qm"] },
+  ln_anforderung: { label: "LN anfordern", standard: ["master", "chefin", "lnb", "teamleiter"] },  // 27.10.2026 W4 : QM n'écrit que ses domaines QM (Inhaber, 030300 ③)
   // ------------------------------------------------------------
   //  04.09.2026, ronde 7 — LA REPRISE D'UNE EINSATZ-FREIGABE ENTRE DANS LA
   //  MATRICE.
@@ -1504,7 +1504,7 @@ export const SCHREIB_BEREICHE = {
   dokumentation: { label: "Dokumentation (erstellen & senden)",
     standard: ["master", "chefin", "teamleiter", "einsatzleiter", "unterkunft",
       "fahrgemeinschaft", "statistiker", "projektmanager", "lohn", "kraftstoff",
-      "fuhrpark", "verwaltung", "material", "lnb", "qm"] },
+      "fuhrpark", "verwaltung", "material", "lnb"] },  // 27.10.2026 W4 : sans qm — Inhaber « QM schreibt NUR QM-Bereiche » (030300 ③)
   // ============================================================
   //  17.09.2026 · LES DOUZE DOMAINES QUI MANQUAIENT — ordre de Wilfrid,
   //  « GATE SWEEP · REPOSITORY-TORE doit être corrigé et tout vert ».
@@ -1564,7 +1564,7 @@ export const SCHREIB_BEREICHE = {
   sakra: { label: "Sakra-Kanal", standard: ["master", "chefin", "teamleiter", "einsatzleiter", "lnb"] },
   //  vue « todos » — une tâche se pose et se reprend dans toute la maison ;
   //  les OBJECTIFS, eux, ont leur propre domaine juste en dessous.
-  koordination: { label: "Aufgaben & Berichte", standard: ALLE_PROFILE },
+  koordination: { label: "Aufgaben & Berichte", standard: ALLE_PROFILE.filter((p) => p !== "qm") },  // 27.10.2026 W4 : sans qm (030300 ③)
   //  vue « ziele » — les objectifs du jour et de la semaine.
   ziele: { label: "Tages- & Wochenziele", standard: ["master", "chefin", "teamleiter"] },
   //  vue « notation » — noter un homme, et trancher une faute.
@@ -1591,7 +1591,7 @@ export const SCHREIB_BEREICHE = {
   //  `dokumentAblage.versenden` ne juge QUE ce domaine : ranger, versionner,
   //  changer l'état à la main restent l'affaire de « dateien ». La
   //  Geschäftsführung peut en retirer un profil comme de tout autre.
-  "dokument-senden": { label: "Dokumente in der App senden", standard: ALLE_PROFILE },
+  "dokument-senden": { label: "Dokumente in der App senden", standard: ALLE_PROFILE.filter((p) => p !== "qm") },  // 27.10.2026 W4 : sans qm (030300 ③)
   //  30.09.2026 · Wortlaut 270 ④ — LA QM-FREIGABE D'UN MODÈLE. Wilfrid, le
   //  30.09 au soir : « teamleiter , geschaftführen , administrateur ». Sans
   //  elle, un Kontrollbogen se prépare, s'imprime et se télécharge, mais ne

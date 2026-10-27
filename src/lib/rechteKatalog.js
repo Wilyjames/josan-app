@@ -102,7 +102,7 @@ export const SONDERRECHTE = Object.freeze([
     standard: DOKUMENTREGEL_ROLLEN },
   { recht: "sonder.fuehrerschein_pflegen", gruppe: "Fuhrpark", label: "Führerscheine pflegen",
     erklaerung: "Trägt Führerscheine ein, ändert Klassen und Ablaufdaten.",
-    standard: ["master", "chefin", "fuhrpark"] },
+    standard: ["master", "fuhrpark"] },   // 27.10.2026 : = porteurs de fuhrpark.write (20261028010000), GF ajoutée à tort
   // 27.10.2026 · W4, 2e vague : les listes écrites dans les modules et l'écran,
   // reprises 1:1 (le standard = la liste du code, le banc les compare).
   ...[

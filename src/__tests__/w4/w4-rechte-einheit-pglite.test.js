@@ -112,7 +112,10 @@ describe("W4 — eine Quelle für alle Rechte", () => {
   it("① kein historisches Server-Recht ändert sich", () => {
     const k = (r) => r.rolle + "|" + r.permission;
     const neuePraefixe = /^(schreiben|ansicht|lesen|sonder)\./;
-    const alt = new Set(vorher.rows.map(k));
+    // 27.10.2026 (intégration r32) : R3.1 (20261027110000/110200) sème déjà des `schreiben.<bereich>`
+    // AVANT W4 — l'espace de noms de W4, que la saat recalcule (banc r31-schreibmatrix-luecken ②).
+    // « Historique » = hors de ces préfixes, des deux côtés.
+    const alt = new Set(vorher.rows.filter((r) => !neuePraefixe.test(r.permission)).map(k));
     const neu = new Set(vorher.nachW4.filter((r) => !neuePraefixe.test(r.permission)).map(k));
     expect([...neu].filter((x) => !alt.has(x))).toEqual([]);
     expect([...alt].filter((x) => !neu.has(x))).toEqual([]);

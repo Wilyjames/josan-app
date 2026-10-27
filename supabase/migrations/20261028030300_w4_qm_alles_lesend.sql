@@ -59,3 +59,7 @@ delete from public.role_permissions
  where rolle = 'qualitaetsmanagement'
    and permission in ('schreiben.ln_anforderung', 'schreiben.dokumentation',
                       'schreiben.koordination', 'schreiben.dokument-senden');
+-- 27.10.2026 (intégration r32) : le standard de roles.js suit (sans qm) — la
+-- copie serveur du standard aussi (banc bugs947/l15 ⑥ : elle = roles.js).
+delete from public.app_state_bereich_standard
+ where drole = 'qm' and bereich in ('ln_anforderung', 'dokumentation', 'koordination', 'dokument-senden');

@@ -992,20 +992,20 @@
    }
   },
   {
-   "id": "2026-12-08|mitarbeiter|falscher-akteur|todoRepository.aufgabeErinnerungenSenden#kontrolle",
+   "id": "2026-12-08|qm|falscher-akteur|todoRepository.aufgabeErinnerungenSenden#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:09",
    "akteur": {
-    "profil": "mitarbeiter",
-    "konto": "p-vt2609-m01"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:131)",
    "tor": "todoRepository.aufgabeErinnerungenSenden",
    "torOrt": "src/modules/todo/repository.js:131",
    "eingabe": {
-    "drole": "mitarbeiter",
-    "akteur": "Marco Lenz",
+    "drole": "qm",
+    "akteur": "Qualitätsmanagement",
     "schreibRechte": null,
     "now": "2026-12-08T07:30:00.000Z",
     "basis": {
@@ -1019,8 +1019,8 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
-    "quelle": null
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [],
    "kontrollen": [
@@ -1034,8 +1034,8 @@
      "zeile": "src/modules/todo/repository.js:133",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
-     "quelle": null,
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
      "sieht": false,
      "bereich": "koordination"
     }
@@ -1045,13 +1045,12 @@
     "tor:todoRepository.aufgabeErinnerungenSenden"
    ],
    "banc": {
-    "spielbar": false,
-    "motif": "aucun profil de la matrice n'est sans le droit koordination (src/lib/roles.js, SCHREIB_BEREICHE) ; la garde se tait devant une session Mitarbeiter (src/lib/torwache.js:77) : la porte appelée au banc accepterait. koordination est ouvert aux quinze profils de bureau : la porte ne juge ni auteur, ni propriétaire, ni destinataire (la relance va au porteur de chaque tâche, quel que soit l'appelant) et ne refuse aucun profil réel par défaut ; seul le retrait du droit « Aufgaben & Berichte » dans les Stammdaten la fait refuser (LIVE RIGHT REMOVED)"
+    "spielbar": true
    },
    "ecran": {
     "spielbar": true
    },
-   "text": "mitarbeiter (sans le droit) tente todoRepository.aufgabeErinnerungenSenden : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente todoRepository.aufgabeErinnerungenSenden : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests)",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche todoRepository.aufgabeErinnerungenSenden : ansicht « aucune », chemin « Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests) »"
@@ -1062,8 +1061,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "mitarbeiter",
-      "konto": "p-vt2609-m01"
+      "profil": "qm"
      }
     }
    }
@@ -4654,12 +4652,12 @@
    }
   },
   {
-   "id": "2026-12-08|mitarbeiter|falscher-akteur|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
+   "id": "2026-12-08|qm|falscher-akteur|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:53",
    "akteur": {
-    "profil": "mitarbeiter",
-    "konto": "p-vt2609-m01"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenZuruecknehmen (src/modules/todo/repository.js:180)",
@@ -4668,8 +4666,8 @@
    "eingabe": {
     "aufgabeId": "{id de l'Aufgabe du Lohn échue le 07.12.}",
     "grund": "Frist wurde verlängert : die Erinnerung ist falsch geworden",
-    "akteur": "Marco Lenz",
-    "drole": "mitarbeiter",
+    "akteur": "Qualitätsmanagement",
+    "drole": "qm",
     "schreibRechte": null,
     "basis": {
      "art": "rest",
@@ -4682,8 +4680,8 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
-    "quelle": null
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [],
    "kontrollen": [
@@ -4697,8 +4695,8 @@
      "zeile": "src/modules/todo/repository.js:182",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
-     "quelle": null,
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
      "sieht": false,
      "bereich": "koordination"
     }
@@ -4708,13 +4706,12 @@
     "tor:todoRepository.aufgabeErinnerungenZuruecknehmen"
    ],
    "banc": {
-    "spielbar": false,
-    "motif": "aucun profil de la matrice n'est sans le droit koordination (src/lib/roles.js, SCHREIB_BEREICHE) ; la garde se tait devant une session Mitarbeiter (src/lib/torwache.js:77) : la porte appelée au banc accepterait. koordination est ouvert aux quinze profils de bureau : la porte ne juge ni auteur, ni propriétaire, ni destinataire (la relance va au porteur de chaque tâche, quel que soit l'appelant) et ne refuse aucun profil réel par défaut ; seul le retrait du droit « Aufgaben & Berichte » dans les Stammdaten la fait refuser (LIVE RIGHT REMOVED)"
+    "spielbar": true
    },
    "ecran": {
     "spielbar": true
    },
-   "text": "mitarbeiter (sans le droit) tente todoRepository.aufgabeErinnerungenZuruecknehmen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente todoRepository.aufgabeErinnerungenZuruecknehmen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests)",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche todoRepository.aufgabeErinnerungenZuruecknehmen : ansicht « aucune », chemin « Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests) »"
@@ -4725,8 +4722,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "mitarbeiter",
-      "konto": "p-vt2609-m01"
+      "profil": "qm"
      }
     }
    }

@@ -8065,12 +8065,12 @@
    ]
   },
   {
-   "id": "2026-11-29|mitarbeiter|falscher-akteur|koordinationRepository.todoNachricht#kontrolle",
+   "id": "2026-11-29|qm|falscher-akteur|koordinationRepository.todoNachricht#kontrolle",
    "tag": "2026-11-29",
    "uhr": "2026-11-29T18:36",
    "akteur": {
-    "profil": "mitarbeiter",
-    "konto": "p-vt2609-m01"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoNachricht (src/modules/koordination/repository.js:1923)",
@@ -8091,12 +8091,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
-    "quelle": null
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "mitarbeiter",
+     "profil": "qm",
      "schirm": "todosall",
      "anker": "teamleiter-aufgabe-kommentare",
      "ort": "Alle Aufgaben › 💬 Kommentare"
@@ -8113,8 +8113,8 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
-     "quelle": null,
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
      "sieht": false,
      "bereich": "koordination"
     }
@@ -8124,13 +8124,12 @@
     "tor:koordinationRepository.todoNachricht"
    ],
    "banc": {
-    "spielbar": false,
-    "motif": "aucun profil de la matrice n'est sans le droit koordination (src/lib/roles.js, SCHREIB_BEREICHE) ; la garde se tait devant une session Mitarbeiter (src/lib/torwache.js:77) : la porte appelée au banc accepterait. le corps ne juge que le texte non vide et l'existence de la tâche ; ni l'auteur du message ni le porteur ne sont comparés à un profil : tout profil de bureau écrit dans le fil"
+    "spielbar": true
    },
    "ecran": {
     "spielbar": true
    },
-   "text": "mitarbeiter (sans le droit) tente koordinationRepository.todoNachricht : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente koordinationRepository.todoNachricht : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "todosall",
     "ankerVorschlag": [
@@ -8147,8 +8146,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "mitarbeiter",
-      "konto": "p-vt2609-m01"
+      "profil": "qm"
      }
     }
    }
@@ -9876,12 +9874,12 @@
    ]
   },
   {
-   "id": "2026-11-29|mitarbeiter|falscher-akteur|dokumentAblage.geteilt#kontrolle",
+   "id": "2026-11-29|qm|falscher-akteur|dokumentAblage.geteilt#kontrolle",
    "tag": "2026-11-29",
    "uhr": "2026-11-29T18:45",
    "akteur": {
-    "profil": "mitarbeiter",
-    "konto": "p-vt2609-m01"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.geteilt (src/lib/dokument/ablage.js:1797)",
@@ -9889,7 +9887,7 @@
    "torOrt": "src/lib/dokument/ablage.js:1797",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
-    "von": "Marek Wolf",
+    "von": "Qualitätsmanagement",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -9901,13 +9899,13 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
-    "quelle": null
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Dokumente in der App senden“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "mitarbeiter",
-     "schirm": "ma:plan",
+     "profil": "qm",
+     "schirm": "plan",
      "anker": "dokument.whatsapp",
      "ort": "Akte › Dokument-Ansicht › Per WhatsApp"
     }
@@ -9923,9 +9921,9 @@
      "zeile": "src/lib/dokument/ablage.js:2038",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
-     "quelle": null,
-     "sieht": false,
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Dokumente in der App senden“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": true,
      "bereich": "dokument-senden"
     }
    ],
@@ -9934,15 +9932,14 @@
     "tor:dokumentAblage.geteilt"
    ],
    "banc": {
-    "spielbar": false,
-    "motif": "aucun profil de la matrice n'est sans le droit dokument-senden (src/lib/roles.js, SCHREIB_BEREICHE) ; la garde se tait devant une session Mitarbeiter (src/lib/torwache.js:77) : la porte appelée au banc accepterait. dokument-senden est ouvert aux quinze profils de bureau par défaut (ohneRecht vide) et la porte n'a aucune autre garde de profil : pflichtfelder_offen juge le document, pas la personne"
+    "spielbar": true
    },
    "ecran": {
     "spielbar": true
    },
-   "text": "mitarbeiter (sans le droit) tente dokumentAblage.geteilt : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente dokumentAblage.geteilt : refus, l'action est visible et refusée",
    "rezept": {
-    "schirm": "ma:plan",
+    "schirm": "plan",
     "anker": [
      "dokument.whatsapp"
     ],
@@ -9958,8 +9955,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "mitarbeiter",
-      "konto": "p-vt2609-m01"
+      "profil": "qm"
      }
     }
    }
@@ -11288,12 +11284,12 @@
    ]
   },
   {
-   "id": "2026-11-29|mitarbeiter|falscher-akteur|dokumentAblage.versenden#kontrolle",
+   "id": "2026-11-29|qm|falscher-akteur|dokumentAblage.versenden#kontrolle",
    "tag": "2026-11-29",
    "uhr": "2026-11-29T18:51",
    "akteur": {
-    "profil": "mitarbeiter",
-    "konto": "p-vt2609-m01"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versenden (src/lib/dokument/ablage.js:1658)",
@@ -11310,7 +11306,7 @@
       "grund": "sakra"
      }
     ],
-    "von": "Marek Wolf",
+    "von": "Qualitätsmanagement",
     "sammelverantwortlicher": null,
     "basis": {
      "art": "rest",
@@ -11324,13 +11320,13 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
-    "quelle": null
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Dokumente in der App senden“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "mitarbeiter",
-     "schirm": "ma:plan",
+     "profil": "qm",
+     "schirm": "plan",
      "anker": "dokument.app-senden",
      "ort": "Akte › Dokument-Ansicht › In der App senden"
     }
@@ -11346,9 +11342,9 @@
      "zeile": "src/lib/dokument/ablage.js:2038",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
-     "quelle": null,
-     "sieht": false,
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Dokumente in der App senden“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": true,
      "bereich": "dokument-senden"
     }
    ],
@@ -11357,15 +11353,14 @@
     "tor:dokumentAblage.versenden"
    ],
    "banc": {
-    "spielbar": false,
-    "motif": "aucun profil de la matrice n'est sans le droit dokument-senden (src/lib/roles.js, SCHREIB_BEREICHE) ; la garde se tait devant une session Mitarbeiter (src/lib/torwache.js:77) : la porte appelée au banc accepterait. dokument-senden est ouvert aux quinze profils de bureau par défaut (ohneRecht vide) et la porte n'a aucune autre garde de profil : sammelverantwortlicherPruefen juge la personne désignée comme responsable de collecte, pas le profil qui envoie"
+    "spielbar": true
    },
    "ecran": {
     "spielbar": true
    },
-   "text": "mitarbeiter (sans le droit) tente dokumentAblage.versenden : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente dokumentAblage.versenden : refus, l'action est visible et refusée",
    "rezept": {
-    "schirm": "ma:plan",
+    "schirm": "plan",
     "anker": [
      "dokument.app-senden"
     ],
@@ -11380,8 +11375,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "mitarbeiter",
-      "konto": "p-vt2609-m01"
+      "profil": "qm"
      }
     }
    }
@@ -13078,12 +13072,12 @@
    ]
   },
   {
-   "id": "2026-11-29|statistiker|falscher-akteur|lnAnfrageRepository.anfordern#kontrolle",
+   "id": "2026-11-29|qm|falscher-akteur|lnAnfrageRepository.anfordern#kontrolle",
    "tag": "2026-11-29",
    "uhr": "2026-11-29T19:00",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnAnfrageRepository.anfordern (src/modules/ln/anfrageRepository.js:57)",
@@ -13103,7 +13097,7 @@
       "name": "Lukas Brandt"
      }
     ],
-    "wer": "Jonas Reuter",
+    "wer": "Qualitätsmanagement",
     "ganzesTeam": false,
     "basis": {
      "art": "rest",
@@ -13116,12 +13110,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „LN anfordern“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „LN anfordern“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "ln",
      "anker": "lnb-ln-anfordern",
      "ort": "Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi)"
@@ -13138,9 +13132,9 @@
      "zeile": "src/modules/ln/anfrageRepository.js:181",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „LN anfordern“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „LN anfordern“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "ln_anforderung"
     }
    ],
@@ -13154,7 +13148,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente lnAnfrageRepository.anfordern : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente lnAnfrageRepository.anfordern : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -13172,7 +13166,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }
@@ -29379,12 +29373,12 @@
    ]
   },
   {
-   "id": "2026-11-29|mitarbeiter|falscher-akteur|koordinationRepository.todoLoeschen#kontrolle",
+   "id": "2026-11-29|qm|falscher-akteur|koordinationRepository.todoLoeschen#kontrolle",
    "tag": "2026-11-29",
    "uhr": "2026-11-29T20:22",
    "akteur": {
-    "profil": "mitarbeiter",
-    "konto": "p-vt2609-m01"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoLoeschen (src/modules/koordination/repository.js:1925)",
@@ -29404,12 +29398,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
-    "quelle": null
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "mitarbeiter",
+     "profil": "qm",
      "schirm": "todosall",
      "anker": "teamleiter-aufgabe-loeschen",
      "ort": "Alle Aufgaben › 🗑 (corbeille d'une tâche)"
@@ -29426,8 +29420,8 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
-     "quelle": null,
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
      "sieht": false,
      "bereich": "koordination"
     }
@@ -29437,13 +29431,12 @@
     "tor:koordinationRepository.todoLoeschen"
    ],
    "banc": {
-    "spielbar": false,
-    "motif": "aucun profil de la matrice n'est sans le droit koordination (src/lib/roles.js, SCHREIB_BEREICHE) ; la garde se tait devant une session Mitarbeiter (src/lib/torwache.js:77) : la porte appelée au banc accepterait. le corps ne compare l'auteur de la suppression ni au porteur ni au poseur (il nomme seulement la personne de la session dans le Verlauf) ; tout profil de bureau qui appelle la porte supprime"
+    "spielbar": true
    },
    "ecran": {
     "spielbar": true
    },
-   "text": "mitarbeiter (sans le droit) tente koordinationRepository.todoLoeschen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente koordinationRepository.todoLoeschen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "todosall",
     "ankerVorschlag": [
@@ -29460,8 +29453,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "mitarbeiter",
-      "konto": "p-vt2609-m01"
+      "profil": "qm"
      }
     }
    }

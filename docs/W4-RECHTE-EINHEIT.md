@@ -104,7 +104,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 <!-- >>> W4-ROLLEN-TABELLE (generiert: node scripts/w4/rollen-tabelle.mjs --schreiben) -->
 | Recht | Art | Admin | GF | TL | EL | UK | FG | Stat | PM | Lohn | KS | FP | Verw | Mat | LN | QM | MA |
 |---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| `sonder.fuehrerschein_pflegen` Führerscheine pflegen | sonder | ✓ | ✓ | · | · | · | · | · | · | · | · | ✓ | · | · | · | · | · |
+| `sonder.fuehrerschein_pflegen` Führerscheine pflegen | sonder | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · | · |
 | `sonder.alle_postfaecher` Alle Benachrichtigungs-Postfächer sehen | sonder | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `sonder.antraege_alle_sehen` Alle Anträge sehen | sonder | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | · | · | ✓ | · | · | · | · |
 | `sonder.antrag_krank` Krankmeldung entscheiden | sonder | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
@@ -115,7 +115,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `sonder.wa_bestaetigen` WhatsApp-Rückmeldungen als Bestätigung setzen | sonder | ✓ | ✓ | · | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
 | `sonder.koordination_ueber` Aufgaben und Ziele aller prüfen | sonder | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `sonder.vorschlaege_alle` Vorschläge aller Abteilungen sehen | sonder | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
-| `kraftstoff.doppelbeleg_freigeben` Doppelten Tankbeleg freigeben | sonder | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `kraftstoff.doppelbeleg_freigeben` Doppelten Tankbeleg freigeben | sonder | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | · | · | · | · |
 | `sonder.fehlendes_geld_buchen` Fehlendes Geld / Belegverlust buchen | sonder | ✓ | · | · | · | · | · | · | · | · | ✓ | · | · | · | · | · | · |
 | `sonder.postfach_tankbeleg` Baustellen-Postfach: Tankbeleg ablegen | sonder | ✓ | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | ✓ | · | · |
 | `sonder.postfach_ln` Baustellen-Postfach: LN ablegen | sonder | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · | · |
@@ -399,7 +399,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `notation.daten_lesen` Notation vollständig lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `verlauf.alle_lesen` Verlauf aller lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 
-Summe je Rolle: Admin 294 · GF 267 · TL 164 · EL 139 · UK 53 · FG 54 · Stat 72 · PM 52 · Lohn 87 · KS 67 · FP 68 · Verw 103 · Mat 52 · LN 70 · QM 140 · MA 0 (von 294).
+Summe je Rolle: Admin 294 · GF 267 · TL 164 · EL 139 · UK 53 · FG 54 · Stat 72 · PM 52 · Lohn 87 · KS 68 · FP 68 · Verw 103 · Mat 52 · LN 70 · QM 140 · MA 0 (von 294).
 <!-- <<< W4-ROLLEN-TABELLE -->
 
 ## 9. Smoke Staging 16 Rollen (27.10.2026): Menü sichtbar, Ansicht „Keine Berechtigung“

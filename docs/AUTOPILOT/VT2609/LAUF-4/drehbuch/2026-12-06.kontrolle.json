@@ -162,12 +162,12 @@
    }
   },
   {
-   "id": "2026-12-06|mitarbeiter|falscher-akteur|dokumentationRepository.archivieren#kontrolle",
+   "id": "2026-12-06|qm|falscher-akteur|dokumentationRepository.archivieren#kontrolle",
    "tag": "2026-12-06",
    "uhr": "2026-12-06T18:01",
    "akteur": {
-    "profil": "mitarbeiter",
-    "konto": "p-vt2609-m01"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1085)",
@@ -187,8 +187,8 @@
     },
     "fokus": "",
     "variante": "kunde",
-    "akteur": "Marek Wolf",
-    "drole": "mitarbeiter",
+    "akteur": "Qualitätsmanagement",
+    "drole": "qm",
     "stand": "vorlaeufig",
     "basis": {
      "art": "rest",
@@ -201,12 +201,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
-    "quelle": null
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "mitarbeiter",
+     "profil": "qm",
      "schirm": "dokumentation",
      "anker": "dokumentation",
      "ort": "Dokumentation (cascade interne à erstellen, aucun bouton dédié)"
@@ -223,9 +223,9 @@
      "zeile": "src/modules/dokumentation/repository.js:1494",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
-     "quelle": null,
-     "sieht": false,
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": true,
      "bereich": "dokumentation"
     }
    ],
@@ -234,13 +234,12 @@
     "tor:dokumentationRepository.archivieren"
    ],
    "banc": {
-    "spielbar": false,
-    "motif": "aucun profil de la matrice n'est sans le droit dokumentation (src/lib/roles.js, SCHREIB_BEREICHE) ; la garde se tait devant une session Mitarbeiter (src/lib/torwache.js:77) : la porte appelée au banc accepterait. le domaine « dokumentation » (SCHREIB_BEREICHE.dokumentation) couvre les quinze profils de bureau (ohneRecht vide dans le squelette) ; aucun profil réel n'est refusé par la matrice elle-même, et cette porte ne porte aucune autre garde de rôle."
+    "spielbar": true
    },
    "ecran": {
     "spielbar": true
    },
-   "text": "mitarbeiter (sans le droit) tente dokumentationRepository.archivieren : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente dokumentationRepository.archivieren : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.archivieren : ansicht « dokumentation », chemin « Dokumentation (cascade interne à erstellen, aucun bouton dédié) »"
@@ -251,8 +250,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "mitarbeiter",
-      "konto": "p-vt2609-m01"
+      "profil": "qm"
      }
     }
    }
@@ -506,12 +504,12 @@
    }
   },
   {
-   "id": "2026-12-06|mitarbeiter|falscher-akteur|dokumentationRepository.archivMitBelegen#kontrolle",
+   "id": "2026-12-06|qm|falscher-akteur|dokumentationRepository.archivMitBelegen#kontrolle",
    "tag": "2026-12-06",
    "uhr": "2026-12-06T18:04",
    "akteur": {
-    "profil": "mitarbeiter",
-    "konto": "p-vt2609-m01"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1383)",
@@ -533,17 +531,17 @@
       "objekt": "VT2609-B01"
      }
     ],
-    "akteur": "Tim Reuter",
-    "drole": "mitarbeiter"
+    "akteur": "Qualitätsmanagement",
+    "drole": "qm"
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
-    "quelle": null
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "mitarbeiter",
+     "profil": "qm",
      "schirm": "dokumentation",
      "anker": "dokumentation",
      "ort": "Dokumentation"
@@ -560,9 +558,9 @@
      "zeile": "src/modules/dokumentation/repository.js:1494",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
-     "quelle": null,
-     "sieht": false,
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": true,
      "bereich": "dokumentation"
     }
    ],
@@ -571,13 +569,12 @@
     "tor:dokumentationRepository.archivMitBelegen"
    ],
    "banc": {
-    "spielbar": false,
-    "motif": "aucun profil de la matrice n'est sans le droit dokumentation (src/lib/roles.js, SCHREIB_BEREICHE) ; la garde se tait devant une session Mitarbeiter (src/lib/torwache.js:77) : la porte appelée au banc accepterait. le domaine « dokumentation » (SCHREIB_BEREICHE.dokumentation) couvre les quinze profils de bureau (ohneRecht vide dans le squelette) ; aucun profil réel n'est refusé par la matrice elle-même, et cette porte ne porte aucune autre garde de rôle."
+    "spielbar": true
    },
    "ecran": {
     "spielbar": true
    },
-   "text": "mitarbeiter (sans le droit) tente dokumentationRepository.archivMitBelegen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente dokumentationRepository.archivMitBelegen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.archivMitBelegen : ansicht « dokumentation », chemin « Dokumentation »"
@@ -588,8 +585,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "mitarbeiter",
-      "konto": "p-vt2609-m01"
+      "profil": "qm"
      }
     }
    }
@@ -1076,12 +1072,12 @@
    }
   },
   {
-   "id": "2026-12-06|mitarbeiter|falscher-akteur|dokumentationRepository.monatArchivieren#kontrolle",
+   "id": "2026-12-06|qm|falscher-akteur|dokumentationRepository.monatArchivieren#kontrolle",
    "tag": "2026-12-06",
    "uhr": "2026-12-06T18:10",
    "akteur": {
-    "profil": "mitarbeiter",
-    "konto": "p-vt2609-m01"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1158)",
@@ -1089,17 +1085,17 @@
    "torOrt": "src/modules/dokumentation/repository.js:1158",
    "eingabe": {
     "monat": "2026-11",
-    "akteur": "Wilfrid Nya",
-    "drole": "mitarbeiter"
+    "akteur": "Qualitätsmanagement",
+    "drole": "qm"
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
-    "quelle": null
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "mitarbeiter",
+     "profil": "qm",
      "schirm": "dokumentation",
      "anker": "dokumentation",
      "ort": "Dokumentation (cascade interne à abschlussRepository.schliessen, aucun bouton dédié)"
@@ -1116,9 +1112,9 @@
      "zeile": "src/modules/dokumentation/repository.js:1494",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
-     "quelle": null,
-     "sieht": false,
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": true,
      "bereich": "dokumentation"
     }
    ],
@@ -1127,13 +1123,12 @@
     "tor:dokumentationRepository.monatArchivieren"
    ],
    "banc": {
-    "spielbar": false,
-    "motif": "aucun profil de la matrice n'est sans le droit dokumentation (src/lib/roles.js, SCHREIB_BEREICHE) ; la garde se tait devant une session Mitarbeiter (src/lib/torwache.js:77) : la porte appelée au banc accepterait. le domaine « dokumentation » (SCHREIB_BEREICHE.dokumentation) couvre les quinze profils de bureau (ohneRecht vide dans le squelette) ; aucun profil réel n'est refusé par la matrice elle-même, et cette porte ne porte aucune autre garde de rôle."
+    "spielbar": true
    },
    "ecran": {
     "spielbar": true
    },
-   "text": "mitarbeiter (sans le droit) tente dokumentationRepository.monatArchivieren : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente dokumentationRepository.monatArchivieren : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.monatArchivieren : ansicht « dokumentation », chemin « Dokumentation (cascade interne à abschlussRepository.schliessen, aucun bouton dédié) »"
@@ -1144,8 +1139,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "mitarbeiter",
-      "konto": "p-vt2609-m01"
+      "profil": "qm"
      }
     }
    }
@@ -1360,12 +1354,12 @@
    }
   },
   {
-   "id": "2026-12-06|mitarbeiter|falscher-akteur|dokumentationRepository.postfachArchiv#kontrolle",
+   "id": "2026-12-06|qm|falscher-akteur|dokumentationRepository.postfachArchiv#kontrolle",
    "tag": "2026-12-06",
    "uhr": "2026-12-06T18:13",
    "akteur": {
-    "profil": "mitarbeiter",
-    "konto": "p-vt2609-m01"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1434)",
@@ -1384,17 +1378,17 @@
       "notiz": ""
      }
     ],
-    "akteur": "Marco Lenz",
-    "drole": "mitarbeiter"
+    "akteur": "Qualitätsmanagement",
+    "drole": "qm"
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
-    "quelle": null
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "mitarbeiter",
+     "profil": "qm",
      "schirm": "postfach",
      "anker": "postfach",
      "ort": "Baustellen-Postfach"
@@ -1411,9 +1405,9 @@
      "zeile": "src/modules/dokumentation/repository.js:1494",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
-     "quelle": null,
-     "sieht": false,
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": true,
      "bereich": "dokumentation"
     }
    ],
@@ -1422,13 +1416,12 @@
     "tor:dokumentationRepository.postfachArchiv"
    ],
    "banc": {
-    "spielbar": false,
-    "motif": "aucun profil de la matrice n'est sans le droit dokumentation (src/lib/roles.js, SCHREIB_BEREICHE) ; la garde se tait devant une session Mitarbeiter (src/lib/torwache.js:77) : la porte appelée au banc accepterait. le domaine « dokumentation » (SCHREIB_BEREICHE.dokumentation) couvre les quinze profils de bureau (ohneRecht vide dans le squelette) ; aucun profil réel n'est refusé par la matrice elle-même, et cette porte ne porte aucune autre garde de rôle."
+    "spielbar": true
    },
    "ecran": {
     "spielbar": true
    },
-   "text": "mitarbeiter (sans le droit) tente dokumentationRepository.postfachArchiv : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente dokumentationRepository.postfachArchiv : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "postfach",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.postfachArchiv : ansicht « postfach », chemin « Baustellen-Postfach »"
@@ -1439,8 +1432,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "mitarbeiter",
-      "konto": "p-vt2609-m01"
+      "profil": "qm"
      }
     }
    }
