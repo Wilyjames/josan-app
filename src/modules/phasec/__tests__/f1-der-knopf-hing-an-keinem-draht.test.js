@@ -277,7 +277,10 @@ describe("CHAÎNE · le geste passe la porte, et l'écran se relit", () => {
     const hote = ohneKommentare(readFileSync(new URL("../PhaseCSchirme.jsx", import.meta.url), "utf8"));
     expect(hote).toMatch(/const kannAkteAnlegen = darfSchreiben\("akte", drole, schreibRechte\);/);
     expect(hote).toMatch(/onAkteAnlegen=\{kannAkteAnlegen \? akteAnlegen : undefined\}/);
-    expect(hote).toMatch(/darfSchreiben=\{kannSchreiben \|\| kannAkteAnlegen\}/);
+    // 27.10.2026 R3.3 Inhaber-Entscheid (Etappe 2, Punkt 2) : das Abzeichnen
+    // haengt nur an checkliste_abzeichnen — der dritte Term haelt es offen,
+    // wenn akte und dateien fehlen (QM). Die beiden ersten bleiben.
+    expect(hote).toMatch(/darfSchreiben=\{kannSchreiben \|\| kannAkteAnlegen \|\| kannPunktPruefen\}/);
     expect(hote).toMatch(/aktenRepository\.konsolidieren\(/);
     const akte = ohneKommentare(readFileSync(new URL("../../projekte/components/AkteAnsicht.jsx", import.meta.url), "utf8"));
     expect(akte).toMatch(/gruppeAusBaustelleKey\(weeks, baustelleKey\)/);
