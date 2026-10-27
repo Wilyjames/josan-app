@@ -269,10 +269,14 @@ describe("JOSAN-V2-001 — la matrice des droits d'ecriture, cote serveur", () =
 
     // Le temoin, nomme et mesure : `state:material` est hors matrice, et un
     // profil sans le domaine `material` l'ecrit donc encore.
-    expect([...aus.ausnahmen.get("state:material") || []].join(" "))
-      .toMatch(/uebersicht/);
+    // R33 · 27.10.2026 : `uebersicht` n'ecrit plus (catalogue derive dans
+    // `norm`) et sort de la liste ; reste la cascade de l'Austritt
+    // (`mitarbeiterEntfernt`, ohneWache), conduite par la Verwaltung.
+    const horsPorte = [...aus.ausnahmen.get("state:material") || []].join(" ");
+    expect(horsPorte).not.toMatch(/uebersicht/);
+    expect(horsPorte).toMatch(/mitarbeiterEntfernt/);
     const dans = await q("select 1 from public.app_state_schreibmatrix where grundschluessel = 'state:material'");
-    expect(dans.length, "state:material doit rester hors matrice tant que uebersicht ecrit").toBe(0);
+    expect(dans.length, "state:material reste hors matrice tant que la cascade mitarbeiterEntfernt ecrit hors porte").toBe(0);
     // 27.10.2026 (Release 3.1, Befund A1) — le trou est FERME hors matrice :
     // uebersicht ne persiste plus que sous darfSchreiben("material"), et
     // app_state_luecken_urteil (20261027110000) couvre la porte ET les
