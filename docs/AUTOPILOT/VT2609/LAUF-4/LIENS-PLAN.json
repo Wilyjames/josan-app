@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-27T01:54:37.986Z",
+ "erzeugtAm": "2026-10-27T03:44:36.134Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -82532,7 +82532,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.setAbsenzRegel",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:1992"
+    "src/modules/lohn/components/LohnBereich.jsx:1995"
    ],
    "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (LohnBereich.setAbsenzRegel), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
@@ -82565,7 +82565,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.pauseSchreiben",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:1922"
+    "src/modules/lohn/components/LohnBereich.jsx:1925"
    ],
    "parCeQuElleAppelle": [
     "normPausen",
@@ -82583,7 +82583,12 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.setLohnSatz",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:1898"
+    "src/legacy/App.jsx:14004"
+   ],
+   "parCeQuElleAppelle": [
+    "mitarbeiterAlphabetisch",
+    "setStammdaten",
+    "stammdatenFolge.plane"
    ],
    "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (LohnBereich.setLohnSatz), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
@@ -82597,7 +82602,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.setRegel",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:1907"
+    "src/modules/lohn/components/LohnBereich.jsx:1910"
    ],
    "parCeQuElleAppelle": [
     "lohnartFuerRegel",

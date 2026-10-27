@@ -523,7 +523,7 @@ td.r,th.r{white-space:nowrap}
 .edpers{padding-left:88px}
 .edp-row{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
 .edp-row .ed-in{min-width:168px}
-.edp-del{background:transparent;border:none;color:${C.red};font-size:var(--fs-2xl);line-height:1}
+.edp-del{background:transparent;border:none;color:${C.red};font-size:var(--fs-2xl);line-height:1} fieldset.nur-lesen{border:0;padding:0;margin:0;min-width:0}
 .btn-addp{background:${C.lineSoft};border:1.5px dashed ${C.slate2};color:${C.ink2};padding:8px 14px;border-radius:10px;font-size:var(--fs-sm);font-weight:700;transition:all .13s}
 .btn-addp:hover{border-color:${C.prim};color:${C.prim}}
 
