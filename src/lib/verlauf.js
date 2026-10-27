@@ -199,7 +199,32 @@ let AKTEUR = null; // { name, rolle, drole } | null (hors session)
 export function setVerlaufAkteur(a) {
   AKTEUR = a && (a.name || a.rolle || a.drole)
     ? { name: a.name || "", rolle: a.rolle || "", drole: a.drole || "" } : null;
+  if (AKTEUR && AKTEUR.drole)
+    for (const f of [...AKTEUR_HOERER]) {
+      try { f(AKTEUR); } catch { /* un auditeur ne bloque jamais la session */ }
+    }
 }
+
+// ------------------------------------------------------------
+//  W3f · 27.10.2026 — LE PROFIL ARRIVE APRÈS LA PREMIÈRE LECTURE.
+//
+//  L'app lit les Stammdaten au démarrage, AVANT que la connexion ne pose
+//  l'acteur. Une porte qui juge un droit sur `verlaufAkteur().drole` voyait
+//  donc « aucun rôle » et laissait passer : la Lohnbuchhaltung, l'Einsatz-
+//  leitung, le Fuhrpark et un Mitarbeiter recevaient chacun un 403
+//  (`stammdaten_fichen_lesen`) mesuré sur le staging.
+//
+//  L'app ANNONCE maintenant qu'une session vient (`akteurErwarten`). Tant que
+//  l'acteur n'a pas de profil, une telle porte attend (`aufAkteur`) au lieu
+//  de demander. Hors de l'app (bancs, outils) rien n'est annoncé : le
+//  comportement d'avant reste entier.
+// ------------------------------------------------------------
+let AKTEUR_ERWARTET = false;
+const AKTEUR_HOERER = new Set();
+export function akteurErwarten(an = true) { AKTEUR_ERWARTET = !!an; }
+export function akteurWirdErwartet() { return AKTEUR_ERWARTET; }
+/** Appelée à chaque acteur qui porte un profil ; rend sa désinscription. */
+export function aufAkteur(f) { AKTEUR_HOERER.add(f); return () => AKTEUR_HOERER.delete(f); }
 export function verlaufAkteur() { return AKTEUR; }
 
 const rid = () =>
