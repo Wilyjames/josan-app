@@ -1,6 +1,6 @@
 # W4 „RLS-Schreiben“ — Inhalt geteilter KV-Schlüssel (27.10.2026)
 
-Migration `supabase/migrations/20261027040000_w4_rls_schreiben_eigene_eintraege.sql`,
+Migration `supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql`,
 Bank `src/__tests__/w4/rls-schreiben-eigene-eintraege-pglite.test.js`.
 
 ## Befund

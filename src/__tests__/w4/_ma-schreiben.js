@@ -10,7 +10,7 @@ import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import fs from "node:fs";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 
-export const MIGRATION = "20261027040000_w4_rls_schreiben_eigene_eintraege.sql";
+export const MIGRATION = "20261027035900_w4_rls_schreiben_eigene_eintraege.sql";
 export const U = {
   anna: "00000000-0000-4000-8000-0000000a4a01",
   bert: "00000000-0000-4000-8000-0000000a4a02",

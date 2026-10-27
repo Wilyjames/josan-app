@@ -1,5 +1,5 @@
 // ============================================================
-//  W4 « RLS-Schreiben » (27.10.2026) — migration 20261027040000.
+//  W4 « RLS-Schreiben » (27.10.2026) — migration 20261027035900.
 //  Le Mitarbeiter (rôle sans aucune permission) n'écrit par la porte REST
 //  que SES entrées des clés partagées. Pour chaque clé que l'écran MA écrit :
 //   · son geste réel (lecture-modification-écriture, CAS) passe ;
