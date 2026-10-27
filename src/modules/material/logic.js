@@ -1209,7 +1209,7 @@ export function einheitHalter(artikelId, einheitNr, bewegungen = []) {
 // la forme fermée par le n°288, puis par le n°394 pour le plafond de la
 // Rückgabe. Le juge reçoit désormais l'ARTICLE et porte les DEUX règles ;
 // sans `artikel` il juge comme avant — le solde de l'unité, rien d'autre.
-export function einheitFehler({ artikel, artikelId, einheitNr, typ }, bewegungen = []) {
+export function einheitFehler({ artikel, artikelId, einheitNr, typ, baustelle = null }, bewegungen = []) {
   if (einheitNr == null) return null;
   const id = artikelId != null ? artikelId : (artikel && artikel.id);
   const nr = Math.floor(Number(einheitNr));
@@ -1218,11 +1218,11 @@ export function einheitFehler({ artikel, artikelId, einheitNr, typ }, bewegungen
   // virgule faisait tomber le plafond a ZERO et l'ecran refusait TOUTES les
   // unites de l'article (« liegt außerhalb des Bestands » pour la n° 1 d'un
   // article a cinq pieces). `mengeZahl` est le lecteur de nombres du module.
-  if (artikel && nr > 0 && nr > Math.floor(mengeZahl(artikel.bestand) || 0))
+  if (artikel && nr > 0 && nr > Math.floor(mengeZahl(artikel.bestand) || 0) && !(typ === "rueckgabe" && einheitDraussen(id, einheitNr, bewegungen))) // 27.10.2026 · audit n°8 ② — le plafond vaut pour SORTIR ; une unité dehors rentre toujours
     return "QR-Einheit liegt außerhalb des Bestands";
   const draussen = einheitDraussen(id, einheitNr, bewegungen);
   if (typ === "ausgabe" && draussen) return "Diese QR-Einheit ist bereits ausgegeben";
-  if (typ === "rueckgabe" && !draussen) return "Diese QR-Einheit ist bereits im Lager";
+  if (typ === "rueckgabe" && !draussen) return "Diese QR-Einheit ist bereits im Lager"; if (typ === "rueckgabe" && clean(baustelle) && einheitAnderswo(id, einheitNr, bewegungen, baustelle)) return "Auf dieser Baustelle liegt nicht so viel"; // 27.10.2026 · audit n°8 ① (fin de fichier)
   return null;
 }
 
@@ -3036,4 +3036,23 @@ export function entlasteteTraeger(bewegungen, bewegung) {
     const b = letzteJe.get(k);
     return { name: clean(b && b.empfaenger) || k, menge: m, empfaengerId: clean(b && b.empfaengerId) || null };
   });
+}
+
+// ============================================================
+//  27.10.2026 · AUDIT MATERIAL n°8 (QR) ① — UNE UNITÉ RENTRE DEPUIS LE
+//  CHANTIER OÙ ELLE EST.
+//
+//  Le juge d'unité savait si le n° 3 était dehors ; il ne demandait pas OÙ.
+//  Le GMSR n° 3 chez Chris sur « Süd », 2 GMSR sans numéro chez Bertil sur
+//  « Nord » : la feuille du comptoir présélectionnait « Nord » (la première
+//  Baustelle du stand), la porte bookait le retour du n° 3 sur « Nord » —
+//  le registre de l'unité la disait rentrée, « Nord » perdait une pièce que
+//  Bertil tient, « Süd » gardait pour toujours une pièce que personne ne porte
+//  (banc `audit-mat-08-…`). Une unité est un OBJET (n°293) : elle est sur le
+//  chantier de sa dernière sortie, et c'est de là qu'elle rentre — ou qu'elle
+//  se perd. Sans Baustelle transmise, le juge ne devine rien.
+// ============================================================
+function einheitAnderswo(artikelId, einheitNr, bewegungen, baustelle) {
+  const halter = einheitHalter(artikelId, einheitNr, bewegungen);
+  return !!halter && normName(clean(halter.baustelle) || "—") !== normName(clean(baustelle) || "—");
 }

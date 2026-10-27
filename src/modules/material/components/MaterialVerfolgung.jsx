@@ -783,7 +783,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
       okLabel: art === "verlust" ? tt("Verlust buchen") : tt("Schaden buchen") });
     if (!t || !t.ok) return;
     try { await mat.verlustBuchen({ artikelId: b.artikelId, art, baustelle: b.baustelle,
-      menge: a.menge, grund: a.grund, wer, rolle: drole,
+      menge: a.menge, grund: a.grund, wer, rolle: drole, einheitNr: b.einheitNr ?? null, // 27.10.2026 · audit n°8 ③ — la ligne d'une unité perd CETTE unité
       empfaenger: clean(t.text) || null,
       empfaengerId: normName(clean(t.text)) === normName(b.empfaenger) ? (b.empfaengerId || null) : null });
       toast && toast(art === "verlust"

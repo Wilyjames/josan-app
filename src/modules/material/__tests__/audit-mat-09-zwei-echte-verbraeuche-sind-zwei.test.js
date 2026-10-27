@@ -71,7 +71,7 @@ describe("Audit n°9 · deux poses réelles sont deux Verbrauch", () => {
 
   it("l'écran pose le ref AVANT le premier await et envoie la clef avec la saisie", () => {
     const buchen = SCHIRM.slice(SCHIRM.indexOf("const buchen = async () => {"), SCHIRM.indexOf("const buchenJetzt"));
-    expect(buchen).toMatch(/if \(busy \|\| sendung\.current\) return; sendung\.current = verbrauchEreignisId\(\);/);
+    expect(buchen).toMatch(/if \(sendung\.current\) return; sendung\.current = verbrauchEreignisId\(\);/);
     expect(buchen.indexOf("sendung.current = verbrauchEreignisId()")).toBeLessThan(buchen.indexOf("await"));
     expect(SCHIRM).toContain("geplant: gewaehlt.geplant, ereignisId: sendung.current });");
   });

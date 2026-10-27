@@ -952,7 +952,7 @@ const kv = {
     // SEULEMENT, comme celui de la Rückgabe avant le n°394. Il est passé au
     // juge pur, à qui l'on donne donc l'ARTICLE : un SEUL juge sert les deux
     // bouts, et l'écran refuse maintenant AVANT le formulaire.
-    const einheitProblem = einheitFehler({ artikel, artikelId, einheitNr: unit, typ }, S.bewegungen);
+    const einheitProblem = einheitFehler({ artikel, artikelId, einheitNr: unit, typ, baustelle }, S.bewegungen); // 27.10.2026 · audit n°8 ① — une unité rentre depuis SON chantier
     if (einheitProblem) throw new Error(einheitProblem);
     // Bloc 19 : « protégé contre les doubles scans » — la MÊME écriture
     // (artikel, typ, Baustelle, Menge, Empfänger) dans les 10 secondes est
@@ -1818,7 +1818,7 @@ const kv = {
       .find((x) => x.artikelId === artikelId && normName(x.baustelle) === normName(baustelle));
     const pending = offeneRueckgabeMenge(S.rueckgaben, { artikelId, baustelle, maId, maName });
     if (!offen || m > Math.max(0, offen.menge - pending))
-      throw new Error("Rückgabemenge ist höher als die noch zugeordnete Menge");
+      throw new Error("Rückgabemenge ist höher als die noch zugeordnete Menge"); const einheitProblem = einheitFehler({ artikel, artikelId, einheitNr: unit, typ: "rueckgabe", baustelle }, S.bewegungen); if (einheitProblem) throw new Error(einheitProblem); // 27.10.2026 · audit n°8 ① — le registre de l'unité est lu DÈS le dépôt
     const neu = {
       id: uid(), artikelId, baustelle: clean(baustelle), menge: m,
       maId: clean(maId) || null, maName: clean(maName), fotoId, einheitNr: unit,
@@ -2459,7 +2459,7 @@ const kv = {
    *  l'autorité que `bewegungBuchen` interroge, l'exclut.
    *  ============================================================ */
   async verlustBuchen({ artikelId, art, baustelle, menge, grund, wer, fotoId, fotoName,
-    empfaenger, empfaengerId, rolle, schreibRechte }) {
+    empfaenger, empfaengerId, rolle, schreibRechte, einheitNr = null }) {
     const rechtFehler = materialRechtFehler(rolle, schreibRechte);
     if (rechtFehler) throw new Error(rechtFehler);
     if (art !== "verlust" && art !== "schaden") throw new Error("Unbekannte Bewegung");
@@ -2469,13 +2469,13 @@ const kv = {
     if (!clean(baustelle)) throw new Error("Baustelle wählen");
     if (!clean(grund)) throw new Error(art === "verlust"
       ? "Der Grund des Verlusts ist Pflicht" : "Die Beschreibung des Schadens ist Pflicht");
-    const m = zahl(menge);
+    const unit = einheitZahl(einheitNr); const m = unit ? 1 : zahl(menge); // 27.10.2026 · audit n°8 ③ — une unité perdue est UNE pièce, et nommée
     if (!(m > 0)) throw new Error("Menge muss größer 0 sein");
     const stand = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
     const key = Object.keys(stand.jeBaustelle).find((k) => normName(k) === normName(baustelle));
     const draussen = key ? stand.jeBaustelle[key] : 0;
     if (m > draussen)
-      throw new Error("Auf dieser Baustelle liegt nicht so viel");
+      throw new Error("Auf dieser Baustelle liegt nicht so viel"); const einheitProblem = einheitFehler({ artikel, artikelId, einheitNr: unit, typ: "rueckgabe", baustelle }, S.bewegungen); if (einheitProblem) throw new Error(einheitProblem); // audit n°8 ③ — l'unité doit être dehors, sur CE chantier
     // ============================================================
     //  05.09.2026, S43 — LE PORTEUR QUE LA PERTE DÉCHARGE (ordre de Wilfrid).
     //
@@ -2509,7 +2509,7 @@ const kv = {
     const neu = { id: uid(), artikelId, typ: art, menge: m,
       baustelle: clean(baustelle), wer: clean(wer) || null,
       empfaenger: traeger || null, empfaengerId: clean(empfaengerId) || null,
-      einheitNr: null,
+      einheitNr: unit, // 27.10.2026 · audit n°8 ③ — l'unité perdue se solde à SON registre (n°293), elle ne reste plus « bei mir »
       zustand: art === "schaden" ? "defekt" : "verloren",
       grund: clean(grund), notiz: (art === "verlust" ? "Verlust — " : "Schaden — ") + clean(grund),
       fotoId: fotoId || null, fotoName: clean(fotoName) || null, ts };
@@ -2973,6 +2973,15 @@ function journalMonate(S) {
 //  du fichier ne change pas d'une ligne.
 // ============================================================
 export const DEFEKT_ERLEDIGT_ARTEN = ["repariert", "verschrottet"];
+// La porte d'abord, son corps ensuite : la file et la garde de ses sœurs, et
+// une méthode à part entière pour les bancs qui découpent la source par
+// méthode (n°158) — le corps qui trace est le SIEN, pas celui de la dernière
+// porte de la façade.
+const _defektTor = seriellesRepository(MATERIAL_KEY, {
+  /** @rueckweg bewegungLoeschen — une réparation ou une mise au rebut se retire, le Bestand rendu. */
+  async defektErledigen(a) { return defektErledigenRoh(a); },
+}, { wache: torWache("material") });
+materialRepository.defektErledigen = _defektTor.defektErledigen;
 async function defektErledigenRoh({ artikelId, menge, art, grund, wer = null, notiz = null,
   clientRequestId = null, rolle, schreibRechte } = {}) {
   const rechtFehler = materialRechtFehler(rolle, schreibRechte);
@@ -3020,8 +3029,3 @@ async function defektErledigenRoh({ artikelId, menge, art, grund, wer = null, no
   try { queryClient.invalidateQueries({ queryKey: ["material"] }); } catch { /* hors React */ }
   return neu;
 }
-const _defektTor = seriellesRepository(MATERIAL_KEY,
-  { async defektErledigen(a) { return defektErledigenRoh(a); } },
-  { wache: torWache("material") });
-/** @rueckweg bewegungLoeschen — une réparation ou une mise au rebut se retire, le Bestand rendu. */
-materialRepository.defektErledigen = _defektTor.defektErledigen;

@@ -210,9 +210,9 @@ export default function MaterialLageVerbrauch({
     // pendant toute l'attente de `onVerbrauchBuchen`, donc un double clic
     // bookait la consommation DEUX fois. Le formulaire ne se vide qu'apres le
     // retour, ce qui laissait la fenetre grande ouverte.
-    if (busy || sendung.current) return; sendung.current = verbrauchEreignisId(); // 27.10.2026 · audit n°9 — le ref AVANT le premier await, et une clef par envoi
+    if (busy) return; if (sendung.current) return; sendung.current = verbrauchEreignisId(); // 27.10.2026 · audit n°9 — le ref AVANT le premier await, et une clef par envoi
     setBusy(true);
-    try { await buchenJetzt(); } finally { sendung.current = null; setBusy(false); }
+    try { try { await buchenJetzt(); } finally { sendung.current = null; } } finally { setBusy(false); }
   };
   const buchenJetzt = async () => {
     setFehler("");
