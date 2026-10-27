@@ -53,7 +53,7 @@ export default function MaNkErklaerungen({ me = null, toast = null, nurLesen = f
     setLaeuft(x.erklaerungId); setRefus("");
     try {
       const r = await nichtkonformitaetenRepository.erklaerungAbgeben({
-        id: x.nkId, erklaerungId: x.erklaerungId, antwort: text[x.erklaerungId] || "", von: person.name, maId: person.maId });
+        id: x.nkId, erklaerungId: x.erklaerungId, antwort: text[x.erklaerungId] || "", von: person.name });
       if (r && r.refus) { setRefus(r.refus.text || r.refus.code); return; }
       await qc.invalidateQueries({ queryKey: NK_QK });
       if (typeof toast === "function") toast("✓ " + tt("Erklärung gesendet"));

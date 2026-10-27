@@ -9,7 +9,7 @@
 //    · kosten_positionen / schulungen / urlaub_konto
 //  Aucune I/O ici — le repository (kv/tables) branche ces fonctions.
 // ============================================================
-import { clean, gleicherName } from "../../lib/format.js"; import { antragGehoertZu } from "./antragZuordnung.js";
+import { clean } from "../../lib/format.js"; import { antragGehoertZu } from "./antragZuordnung.js";
 import { isoDay, berlinDatum } from "../../lib/dates.js";
 // 11.09.2026 — le blocage est PRO FUNKTION : la comparaison des fonctions
 // passe par le catalogue officiel, jamais par une égalité de chaînes (« 375 »,

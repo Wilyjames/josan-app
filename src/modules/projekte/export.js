@@ -6,9 +6,13 @@
 // ============================================================
 import { tt } from "../../i18n.js";
 import { neuesDokument, tabelleBlock, textBlock, kpiBlock } from "../../lib/export/dokument.js";
-import { exEuro, dateiName } from "../../lib/export/brand.js";
+import { exEuro, exZahl, dateiName } from "../../lib/export/brand.js";
 
 const oder = (x) => (x && String(x).trim()) || "—";
+// R34 (27.10.2026) : un document remis au Kunde parle allemand — « 01.10.2026 »
+// et « 12,50 », jamais l'ISO brut ni le point décimal.
+const tagDe = (x) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(x || "")); return m ? `${m[3]}.${m[2]}.${m[1]}` : oder(x); };
+const mengeDe = (x) => (Number(x) || 0).toLocaleString("de-DE", { maximumFractionDigits: 2 });
 
 /** Le PDF d'UN Nachtrag — prêt à envoyer au Kunde. */
 export function nachtragDokument({ projekt, nachtrag }) {
@@ -22,14 +26,14 @@ export function nachtragDokument({ projekt, nachtrag }) {
       ...(p.shareId ? [["Share-ID", p.shareId]] : []),
       ...(p.sap ? [["SAP-Nr.", p.sap]] : []),
       [tt("A-Nummern"), oder((p.anrs || []).join(", "))],
-      [tt("Zeitraum"), `${oder(p.zeitraum && p.zeitraum.von)} – ${oder(p.zeitraum && p.zeitraum.bis)}`],
+      [tt("Zeitraum"), `${tagDe(p.zeitraum && p.zeitraum.von)} – ${tagDe(p.zeitraum && p.zeitraum.bis)}`],
       [tt("Status"), oder(n.status)],
     ],
     dateiname: dateiName("Nachtrag", "pdf", `${oder(p.pnr)}-${n.nr || ""}`),
     bloecke: [
       kpiBlock([
         { label: tt("Nachtrag"), wert: n.nr || "—" },
-        { label: tt("Menge"), wert: `${n.menge || 0} ${n.einheit || ""}`.trim() },
+        { label: tt("Menge"), wert: `${mengeDe(n.menge)} ${n.einheit || ""}`.trim() },
         { label: tt("Betrag"), wert: exEuro(n.betrag || 0) },
       ]),
       tabelleBlock({
@@ -37,7 +41,7 @@ export function nachtragDokument({ projekt, nachtrag }) {
         kopf: [tt("Art"), tt("Betreff"), tt("Menge"), tt("Betrag")],
         ausrichtung: ["l", "l", "r", "r"],
         zeilen: [[n.typLabel || n.typ || "—", n.betreff || "—",
-          `${n.menge || 0} ${n.einheit || ""}`.trim(), exEuro(n.betrag || 0)]],
+          `${mengeDe(n.menge)} ${n.einheit || ""}`.trim(), exEuro(n.betrag || 0)]],
         summe: [tt("Summe"), "", "", exEuro(n.betrag || 0)],
       }),
       textBlock((tt("Begründung") + ": " + oder(n.begruendung)), "hinweis"),
@@ -50,7 +54,7 @@ export function nachtragDokument({ projekt, nachtrag }) {
 export function projektDokument({ projekt, ist, budget, ansicht = "kw" }) {
   const p = projekt || {};
   const reihen = ((ist && ist.perioden && ist.perioden[ansicht]) || []).map((z) => [
-    z.label, z.schichten, z.stunden.toFixed(2), exEuro(z.verbraucht),
+    z.label, z.schichten, exZahl(z.stunden, 2), exEuro(z.verbraucht),
   ]);
   return neuesDokument({
     titel: tt("Projekt") + " — " + oder(p.titel || p.pnr),
@@ -68,7 +72,7 @@ export function projektDokument({ projekt, ist, budget, ansicht = "kw" }) {
         { label: tt("Verbraucht"), wert: exEuro(budget.verbraucht) },
         { label: tt("Rest"), wert: exEuro(budget.rest) },
         { label: tt("Schichten"), wert: String((ist && ist.schichten) || 0) },
-        { label: tt("Stunden"), wert: ((ist && ist.gesamtStunden) || 0).toFixed(2) },
+        { label: tt("Stunden"), wert: exZahl((ist && ist.gesamtStunden) || 0, 2) },
       ]),
       tabelleBlock({
         titel: ansicht === "kw" ? "KW" : ansicht === "monat" ? tt("MONAT") : tt("JAHR"),
@@ -76,7 +80,7 @@ export function projektDokument({ projekt, ist, budget, ansicht = "kw" }) {
         ausrichtung: ["l", "r", "r", "r"],
         zeilen: reihen,
         summe: [tt("Summe"), (ist && ist.schichten) || 0,
-          ((ist && ist.gesamtStunden) || 0).toFixed(2), exEuro((ist && ist.verbraucht) || 0)],
+          exZahl((ist && ist.gesamtStunden) || 0, 2), exEuro((ist && ist.verbraucht) || 0)],
       }),
     ],
   });

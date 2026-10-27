@@ -410,10 +410,15 @@ const istVorbei = (bis, jetzt) => {
  *  @param woche  le lundi (ISO) de la semaine affichée.
  *  @returns { liste, geaendert, ereignisse: [{ dossierId, aktion }] }.
  */
-export function dossiersAbgleichen(liste, { welt = null, profil = null, woche = null, jetzt = null } = {}) {
+export function dossiersAbgleichen(liste, { welt = null, profil = null, woche = null, jetzt = null, nurProfil = null } = {}) {
   const l = liesListe(liste);
   if (!l || !welt || typeof welt !== "object") return { liste: l, geaendert: false, ereignisse: [] };
-  const zuPruefen = l.filter((d) => d.stand !== DOSSIER_STAND.ERLEDIGT);
+  // R3.3 · Perf P2 (27.10.2026, décision de coordination) : `nurProfil` = le
+  // constat ne touche que les dossiers DE ce profil (`d.profil`, celui qui l'a
+  // ouvert) — c'est la seule session qui le persiste. Un dossier sans profil
+  // (ancien) reste à qui le voit, comme avant.
+  const np = txt(nurProfil);
+  const zuPruefen = l.filter((d) => d.stand !== DOSSIER_STAND.ERLEDIGT && (!np || !txt(d.profil) || txt(d.profil) === np));
   if (!zuPruefen.length) return { liste: l, geaendert: false, ereignisse: [] };
   const stand = entscheidungAbgleich(zuPruefen.map((d) => d.faktId), welt);
   const akten = entscheidungsAktenIndex(welt.akten);
@@ -479,6 +484,22 @@ export function dossiersAbgleichen(liste, { welt = null, profil = null, woche = 
     if (d !== d0) neu = ersetzen(neu, d);
   }
   return { liste: neu, geaendert: neu !== l, ereignisse };
+}
+
+/**
+ *  R3.3 · Perf P2 — LE CONSTAT POUR L'ÉCRAN, SANS RIEN ÉCRIRE. Un profil qui
+ *  n'est pas le propriétaire d'un dossier voit ce que le constat dirait,
+ *  sans le persister (seule la session de `d.profil` écrit). La version
+ *  reste celle du magasin : un geste fait depuis cet écran garde son CAS.
+ */
+export function dossierAnzeige(liste, { welt = null, profil = null, woche = null, jetzt = null } = {}) {
+  const l = liesListe(liste);
+  if (!l) return l;
+  let r;
+  try { r = dossiersAbgleichen(l, { welt, profil, woche, jetzt }); } catch { return l; }
+  if (!r || !r.geaendert) return l;
+  const version = new Map(l.map((d) => [d.id, d.version]));
+  return r.liste.map((d) => (version.has(d.id) && d.version !== version.get(d.id) ? { ...d, version: version.get(d.id) } : d));
 }
 
 // ------------------------------------------------------------

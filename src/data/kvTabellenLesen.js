@@ -45,6 +45,61 @@ let porteFehlt = false;
  *  lit alors app_state. */
 export async function ueberTabellenLesen(supabase, keys, sig) {
   if (porteFehlt || !keys.length || !supabase || typeof supabase.rpc !== "function") return null;
+  return gebuendelt(supabase, keys, sig);
+}
+
+// ------------------------------------------------------------
+//  R3.3 · PERF P4 (27.10.2026) — LES LECTURES D'UN MÊME TOUR PARTAGENT UN
+//  APPEL. `get()` lit UNE clé par appel (temps réel, écrans qui montent
+//  ensemble) : dix clés lues dans le même tour faisaient dix allers-retours
+//  de la porte. Elles partent maintenant ensemble (60 clés au plus, comme la
+//  porte), chaque appelant reçoit SES clés. La porte juge toujours chaque clé
+//  (app_state_lesbar, puis la part) : seule l'enveloppe HTTP est partagée.
+//  Un appelant seul garde son signal sur la requête ; dans un lot partagé,
+//  chacun abandonne SON attente, et la requête tombe quand tous ont abandonné.
+// ------------------------------------------------------------
+const LOT_MAX = 60;
+let lot = null;   // { supabase, keys: Set, warten: [{ keys, sig, ok, nein }] }
+function gebuendelt(supabase, keys, sig) {
+  return new Promise((ok, nein) => {
+    if (sig && sig.aborted) { nein(abbruchFehler(sig)); return; }
+    if (lot && (lot.supabase !== supabase || new Set([...lot.keys, ...keys]).size > LOT_MAX)) lotAbschicken();
+    if (!lot) { lot = { supabase, keys: new Set(), warten: [] }; setTimeout(lotAbschicken, 0); }
+    for (const k of keys) lot.keys.add(k);
+    lot.warten.push({ keys, sig, ok, nein });
+  });
+}
+function abbruchFehler(sig) {
+  const r = sig && sig.reason;
+  if (r instanceof Error) return r;
+  const e = new Error("Lesung abgebrochen"); e.name = "AbortError"; return e;
+}
+async function lotAbschicken() {
+  const l = lot;
+  if (!l) return;
+  lot = null;
+  const allein = l.warten.length === 1;
+  let sig = allein ? l.warten[0].sig : null;
+  if (!allein && l.warten.every((w) => w.sig)) {
+    const ctrl = new AbortController();
+    const pruefe = () => { if (l.warten.every((w) => w.sig.aborted)) ctrl.abort(); };
+    for (const w of l.warten) w.sig.addEventListener("abort", pruefe, { once: true });
+    sig = ctrl.signal;
+  }
+  if (!allein) for (const w of l.warten) if (w.sig) w.sig.addEventListener("abort", () => w.nein(abbruchFehler(w.sig)), { once: true });
+  let aus;
+  try { aus = await einmalLesen(l.supabase, [...l.keys], sig); }
+  catch (e) { for (const w of l.warten) w.nein(allein ? e : abbruchFehler(w.sig)); return; }
+  for (const w of l.warten) {
+    if (aus === null) { w.ok(null); continue; }
+    const teil = {};
+    for (const k of w.keys) if (k in aus) teil[k] = aus[k];
+    w.ok(teil);
+  }
+}
+
+async function einmalLesen(supabase, keys, sig) {
+  if (porteFehlt) return null;
   let antwort;
   try {
     let rq = supabase.rpc("kv_tabellen_lesen", { p_keys: keys });

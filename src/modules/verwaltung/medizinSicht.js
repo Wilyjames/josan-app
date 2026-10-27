@@ -58,3 +58,14 @@ export function medizinSicht(vw, drole) {
   if (!vw || liestGesundheit(drole)) return vw;
   return { ...vw, dokumentTypen: typenMaskiert(vw.dokumentTypen) };
 }
+
+// ============================================================
+//  r33 · Etappe 3 (Koordinator, Befund 2) — « Medizin. Unterlagen » PRÜFT
+//  SELBST. Der Menüpunkt hing nur an der Menü-Liste des Profils (role
+//  menu.medizinisch). Wird `personal.gesundheit_lesen` einem Profil entzogen
+//  (z. B. der Verwaltung über role_permissions), blieb der Punkt stehen und
+//  der Reiter öffnete — die Dateien sperrte erst der Server (040700). Jetzt
+//  zeigt der Reiter selbst ohne das Recht nur einen Hinweis. Der Menüpunkt
+//  bleibt (Inhaber 3.2 : QM sieht alle Menüs lesend, rollen-16-pglite). Keine Rechte-Änderung: dasselbe hatRecht, dieselbe Saat.
+// ============================================================
+export const MEDIZIN_GESPERRT_TEXT = "Medizinische Unterlagen sind nur mit dem Recht „Gesundheitsdaten lesen“ sichtbar.";

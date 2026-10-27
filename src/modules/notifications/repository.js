@@ -31,7 +31,7 @@ import { clean } from "../../lib/format.js";
 // quel homme un NOM designe (les semaines anciennes n'ont pas d'identifiant).
 import { maByName } from "../../lib/lohn.js";
 import { tt } from "../../i18n.js";
-import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert, istKontoZiel, SIEHT_ALLE_DISPO } from "./logic.js";
+import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert, istKontoZiel, kontoAdresse, SIEHT_ALLE_DISPO } from "./logic.js";
 import { hinfaelligeMeldungIds, beantworteteSchichtNotifs, SCHICHT_ANTWORT_TYPEN } from "./ereignisse.js";
 
 export function notificationsBackend() {
@@ -1084,6 +1084,18 @@ function zeilenGeteilt(uid, lesen) {
   laufendeLesungen.set(k, p);
   return p;
 }
+/** Die Adressen (`an`), die `passtZuWho` diesem Leser zustellt — dieselbe
+ *  Regel als Liste, für Schreibfilter auf der Tabelle (R33 · Etappe 3). */
+function adressenVon(who) {
+  if (!who) return [];
+  const konto = who.kontoId ? [kontoAdresse(who.kontoId)] : [];
+  if (who.art === "dispo") {
+    if (who.drole === SIEHT_ALLE_DISPO)
+      return ["dispo", ...Object.keys(DISPO_ALLOW).map((d) => "dispo:" + d), ...konto];
+    return ["dispo", "dispo:" + (who.drole || ""), ...konto];
+  }
+  return ["ma:*", "ma:" + who.id, ...konto];
+}
 /** Une cloche dérivée du Planning (state:hinweise) : pas de ligne en table. */
 const istHinweis = (id) => String(id || "").startsWith("hinweis:");
 /** Wortlaut 532 : une ligne de la table rendue dans la forme de la cloche du
@@ -1192,8 +1204,15 @@ const tables = {
     const uid = await eigeneId();
     if (!uid) return;
     const supabase = await sb();
+    // R33 · Etappe 3 — NUR DIE ADRESSEN DES AKTIVEN PROFILS. Ein Konto mit
+    // mehreren Profilen (profiles.droles) bekommt eine Zeile je Profil-Adresse
+    // (glocke_empfaenger: `dispo:<d>` für jedes d aus drole+droles);
+    // `list(who)` zeigt nur die des aktiven Profils. Ohne diesen Filter
+    // markierte „Alle als gelesen“ im Profil Lohn auch die Glocke des Profils
+    // Verwaltung — dort nie gezeigt, und ihr Zähler stand danach auf 0.
     const { error, data } = await supabase.from("notifications")
       .update({ gelesen_am: new Date().toISOString() }).eq("empfaenger_id", uid)
+      .in("an", adressenVon(who))
       .is("gelesen_am", null).is("zurueckgezogen_am", null).select("quelle_id");
     tabelleGeaendert();
     if (error) throw new Error("notifications (alle gelesen): " + error.message);

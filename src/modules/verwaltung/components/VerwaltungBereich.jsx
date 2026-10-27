@@ -29,7 +29,7 @@ import { VERWALTUNG_RUECKWEG_ROLLEN, VERWALTUNG_KEY, PERSONALAKTE_KEY } from "..
 // S41 (KONF2) — ce que la maison DIT d'une saisie retenue, et à qui elle
 // appartient : écrit une seule fois, ici seulement lu.
 import { haltGrundSatz, ausstandStempel, neuZurueckgehalten } from "../../../lib/kollisionsText.js";
-import { verlaufAkteur } from "../../../lib/verlauf.js"; import { useSchreibWache } from "./schreibWache.js";
+import { verlaufAkteur } from "../../../lib/verlauf.js"; import { useSchreibWache } from "./schreibWache.js"; import { zeigtSchulungsEuro, SCHULUNG_EURO_VERBORGEN } from "../schulungBetraege.js";
 import { ortMelden } from "../../../lib/navigation/ort.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 // 04.09.2026 (14 h 30) — les props qui rendent un conteneur ouvrable au clic ET
@@ -50,7 +50,7 @@ import AufgabenKetteBlock from "../../ketten/components/AufgabenKetteBlock.jsx";
 import { KETTE_AUFNAHME, aufnahmeLage } from "../../../lib/ketten/aufnahme.js";
 import { funktionsKuerzel, funktionsCode, FUNKTIONS_KATALOG, normFunktion } from "../../../lib/funktionen.js";
 // clause 519 : la MEME garde du catalogue que la porte de la Zuordnung.
-import { normCodes } from "../../../lib/funktionsliste.js"; import { medizinSicht } from "../medizinSicht.js"; import { antragGehoertZu } from "../antragZuordnung.js";
+import { normCodes } from "../../../lib/funktionsliste.js"; import { medizinSicht, liestGesundheit, MEDIZIN_GESPERRT_TEXT } from "../medizinSicht.js"; import { antragGehoertZu } from "../antragZuordnung.js";
 import {
   DOKUMENT_KATEGORIEN, KOSTEN_KATEGORIEN, KOSTEN_VERTEILUNG,
   kategorieLabel, kostenKategorieLabel, verteilungLabel, statusInfo,
@@ -1476,7 +1476,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
 //  2) SCHULUNGEN
 // ============================================================
 export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [], rolle = "", darfRueckweg = false }) {
-  const [form, setForm] = useState(null); const wacheFehler = useSchreibWache("verwaltung", "schulungSpeichern");
+  const [form, setForm] = useState(null); const wacheFehler = useSchreibWache("verwaltung", "schulungSpeichern"); const euroSicht = zeigtSchulungsEuro(rolle, wacheFehler);
   const korb = vw.schulungenPapierkorb || [];
   const list = useMemo(() => schulungenAngereichert(vw.schulungen, mitarbeiter, new Date()),
     [vw.schulungen, mitarbeiter]);
@@ -1572,15 +1572,15 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
         {/* n°72 : une Schulung est une PÉRIODE von–bis (pas une Bescheinigung
              à Ablaufdatum) — pendant, le MA n'est pas programmable ; ses
              Kosten portent un statut de paiement et vont au Statistiker. */}
-        <div className="conf-pill" style={{ display: "inline-block", marginBottom: 10 }}>
+        {euroSicht && <div className="conf-pill" style={{ display: "inline-block", marginBottom: 10 }}>
           {tt("Kosten gesamt")}: {euro(summe)} · {tt("fließt in die Statistik (Statistiker, Gewinn je Baustelle)")}
-        </div>
+        </div>}
         {/* S23 — l'imputation, à côté du total : une Gruppenschulung de maison
             ne charge aucun chantier, et cela se LIT au lieu de se supposer. */}
-        <div className="conf-pill" data-testid="schulung-kosten-verteilung"
+        {euroSicht && <div className="conf-pill" data-testid="schulung-kosten-verteilung"
           style={{ display: "inline-block", marginBottom: 10, marginLeft: 8 }}>
           {tt("davon allgemein")}: {euro(allgemein)} · {tt("davon Baustellen")}: {euro(jeBaustelle)}
-        </div>
+        </div>}
         <div className="hint">{tt("Während der Schulung (von–bis) ist der Mitarbeiter NICHT planbar — die Planung verweigert die Zuweisung mit Grund und Daten. Die Tage zählen als UP im Nachweis.")}</div>
         {form && (
           <div className="kf-item blau" style={{ marginBottom: 10, marginTop: 10 }}>
@@ -1674,7 +1674,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
                   <td data-lbl={tt("Status")}><span className={"kf-chip " + (phase === tt("läuft — MA nicht planbar") ? "orange" : "grau")}>{phase}</span></td>
                   {/* S23 — l'imputation se lit DANS la cellule d'argent : une
                       huitième colonne ne tiendrait pas dans 360 px. */}
-                  <td className="r tnum" data-lbl={tt("Kosten")}>{euro(s.kosten)}
+                  <td className="r tnum" data-lbl={tt("Kosten")}>{euroSicht ? euro(s.kosten) : <span title={tt(SCHULUNG_EURO_VERBORGEN)}>—</span>}
                     <span className="kf-item-g"> · {s.baustelle
                       ? "🏗 " + s.baustelle : tt("allgemein")}</span></td>
                   <td data-lbl={tt("Bezahlt")}>{s.bezahlt === "bezahlt"
@@ -1707,7 +1707,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
                 <div key={s.id} className="kf-item grau" data-papierkorb={s.id}>
                   <div className="kf-item-h">
                     <b className="kf-item-t">🎓 {s.thema}</b>
-                    <span className="kf-chip grau">{euro(s.kosten)}</span>
+                    {euroSicht && <span className="kf-chip grau">{euro(s.kosten)}</span>}
                     <span className="kf-chip grau">{tt("entfernt")} · {berlinZeit(s.deletedAt)}</span>
                     <span className="grow" />
                     <RueckwegKnopf darf={darfRueckweg} testId={"schulung-zurueck-" + s.id} anker="verwaltung-schulung-loeschen-retour" datenId={s.id}
@@ -3101,7 +3101,7 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
     case "urlaubverw":   return <div className="jt-tor" data-anker="urlaubverw"><UrlaubTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} /></div>;
     case "kosten":       return <div className="jt-tor" data-anker="kosten"><KostenTab vw={vw} mitarbeiter={ma} toast={toast} baustellen={baustellen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} /></div>;
     case "psakleidung":  return <div className="jt-tor" data-anker="psakleidung"><PsaKleidungTab vw={vw} toast={toast} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} /></div>;
-    case "medizinisch":  return <div className="jt-tor" data-anker="medizinisch"><MedizinischTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} /></div>;
+    case "medizinisch":  return liestGesundheit(rolle) ? <div className="jt-tor" data-anker="medizinisch"><MedizinischTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} /></div> : <div className="hint orange" role="status" data-testid="medizinisch-ohne-recht">🔒 {tt(MEDIZIN_GESPERRT_TEXT)}</div>;
     // 04.09.2026, ronde ABC (liste A n°4) — la confirmation par procuration
     // dans la Personalakte. Lecture seule : aucune porte, donc aucune garde
     // ici ; c'est le menu qui décide qui atteint la Personalakte.

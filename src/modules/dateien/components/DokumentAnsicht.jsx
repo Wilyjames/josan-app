@@ -1334,7 +1334,7 @@ export default function DokumentAnsicht({
             <button className="btn-ghost" disabled={laeuft} onClick={() => setAnsicht(null)}
               data-anker="dokument.pdf-ansicht.schliessen">{tt("Ansicht schließen")}</button>
           </div>
-          <p className="dka-hinweis">{tt("So sieht die Datei aus, die heruntergeladen oder gesendet wird.")}</p>
+          <p className="dka-hinweis">{tt("So sieht die Datei aus, die heruntergeladen oder gesendet wird.")}</p>{Array.isArray(ansicht.gekuerzt) && ansicht.gekuerzt.length > 0 && <div className="dka-hinweis" data-anker="dokument.pdf-ansicht.gekuerzt"><b>{tt("Im Formular gekürzt")}</b><ul>{ansicht.gekuerzt.map((g, i) => <li key={i}>{g.marke ? <b>{g.marke} </b> : null}{tt("Seite")} {g.seite}: {g.text}</li>)}</ul></div>}
           <div className="dka-pdf-seiten">
             {ansicht.seiten.map((s) => (
               <img key={s.nr} className="dka-pdf-seite" src={s.bild} width={s.breite} height={s.hoehe}

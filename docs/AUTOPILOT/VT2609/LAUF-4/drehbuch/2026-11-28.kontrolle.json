@@ -17498,12 +17498,12 @@
    ]
   },
   {
-   "id": "2026-11-28|mitarbeiter|falscher-akteur|aktenRepository.konsolidieren#kontrolle",
+   "id": "2026-11-28|qm|falscher-akteur|aktenRepository.konsolidieren#kontrolle",
    "tag": "2026-11-28",
    "uhr": "2026-11-28T19:21",
    "akteur": {
-    "profil": "mitarbeiter",
-    "konto": "p-vt2609-m01"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#aktenRepository.konsolidieren (src/modules/projekte/repository.js:253)",
@@ -17530,12 +17530,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
-    "quelle": null
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Akte anlegen“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "mitarbeiter",
+     "profil": "qm",
      "schirm": "ln",
      "anker": "lnw-vorbereitung-r3",
      "ort": "Leistungsnachweise › LNW-Vorbereitung › Akte anlegen"
@@ -17552,9 +17552,9 @@
      "zeile": "src/modules/projekte/repository.js:255",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
-     "quelle": null,
-     "sieht": false,
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Akte anlegen“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": true,
      "bereich": "akte"
     }
    ],
@@ -17563,13 +17563,12 @@
     "tor:aktenRepository.konsolidieren"
    ],
    "banc": {
-    "spielbar": false,
-    "motif": "aucun profil de la matrice n'est sans le droit akte (src/lib/roles.js, SCHREIB_BEREICHE) ; la garde se tait devant une session Mitarbeiter (src/lib/torwache.js:77) : la porte appelée au banc accepterait. le domaine akte est ouvert aux quinze profils de bureau (roles.js:1580, ALLE_PROFILE) et la porte n'a pas d'autre garde : aucun profil réel n'est refusé, seul un appel sans profil (drole vide) l'est"
+    "spielbar": true
    },
    "ecran": {
     "spielbar": true
    },
-   "text": "mitarbeiter (sans le droit) tente aktenRepository.konsolidieren : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente aktenRepository.konsolidieren : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "ln",
     "ankerVorschlag": [
@@ -17587,8 +17586,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "mitarbeiter",
-      "konto": "p-vt2609-m01"
+      "profil": "qm"
      }
     }
    }
@@ -21687,7 +21685,7 @@
      "porte": "lohnkostenRepository.hinterlegen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/lohnkosten.js:198",
+     "zeile": "src/modules/statistik/lohnkosten.js:200",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -21809,7 +21807,7 @@
      "porte": "lohnkostenRepository.hinterlegen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/lohnkosten.js:198",
+     "zeile": "src/modules/statistik/lohnkosten.js:200",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",

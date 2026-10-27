@@ -8,7 +8,7 @@
 //  wurde der Name in den Stammdaten danach korrigiert („Adel Muster“ →
 //  „Adel Mustermann“), konnte er nicht mehr antworten.
 //
-//  Jetzt: die maId des Mitarbeiters geht mit; trägt die Frage eine maId,
+//  Jetzt (27.10.2026, Etappe 2 Punkt 6: aus der Sitzung): die maId des Mitarbeiters geht mit; trägt die Frage eine maId,
 //  entscheidet sie, der Name ist nur der Rückfall. Ein anderer Mitarbeiter
 //  bleibt abgewiesen, auch mit dem richtigen Namen.
 // ============================================================
@@ -45,17 +45,19 @@ describe("R3.3 · Erklärung nach Namenskorrektur", () => {
     const ich = { name: "Adel Mustermann", maId: "ma-adel" };
     expect(erklaerungenFuer(await NK.liste(), ich).map((x) => x.erklaerungId), "Prämisse: er sieht sie")
       .toEqual([e.id]);
-    setVerlaufAkteur({ name: ich.name, drole: "mitarbeiter" });
+    // 27.10.2026 R3.3 Inhaber-Entscheid (Etappe 2, Punkt 6) : la maId vient de la SESSION.
+    setVerlaufAkteur({ name: ich.name, drole: "mitarbeiter", maId: ich.maId });
     const r = await NK.erklaerungAbgeben({ id: n.id, erklaerungId: e.id, antwort: "Süd.",
-      von: ich.name, maId: ich.maId });
+      von: ich.name });
     expect(r.refus).toBeUndefined();
   });
 
   it("ein anderer Mitarbeiter mit dem alten Namen bleibt abgewiesen", async () => {
     const { n, e } = await frage();
-    setVerlaufAkteur({ name: "Adel Muster", drole: "mitarbeiter" });
+    // 27.10.2026 R3.3 Inhaber-Entscheid (Etappe 2, Punkt 6) : la maId vient de la SESSION.
+    setVerlaufAkteur({ name: "Adel Muster", drole: "mitarbeiter", maId: "ma-anderer" });
     const r = await NK.erklaerungAbgeben({ id: n.id, erklaerungId: e.id, antwort: "Nicht ich.",
-      von: "Adel Muster", maId: "ma-anderer" });
+      von: "Adel Muster" });
     expect(r.refus.code).toBe("nicht_angefragt");
   });
 });

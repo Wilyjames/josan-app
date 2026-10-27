@@ -1498,7 +1498,7 @@ const _dokumentationRepositoryRoh = {
 
     const { daten, motor } = await zipBauen(dateien, jetzt);
     const name = `Josan_Postfach_${art === "fahrzeug" ? "Fahrzeug" : "Baustelle"}_`
-      + (clean(titel).replace(/[^\w.-]+/g, "-") || "Dossier") + "_" + isoDay(jetzt) + ".zip";
+      + (clean(titel).replace(/[^\p{L}\p{N}_.-]+/gu, "-") || "Dossier") + "_" + isoDay(jetzt) + ".zip";
 
     await spure({
       aktion: "postfach_heruntergeladen",

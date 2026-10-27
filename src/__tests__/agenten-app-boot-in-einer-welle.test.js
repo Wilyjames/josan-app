@@ -35,8 +35,15 @@ const BOOT = APP.slice(deb, fin);
 describe("le demarrage part en une vague (03.09.2026)", () => {
   it("① la fenetre de semaines et les clefs d'etat se lisent en Promise.all", () => {
     expect(deb).toBeGreaterThan(0); expect(fin).toBeGreaterThan(deb);
-    expect(BOOT).toMatch(/weeks\.push\(\.\.\.\(await Promise\.all\(fenster\.sofort\.map/);
-    expect(BOOT).toMatch(/=await Promise\.all\(\[\s*sGet\("state:antraege"/);
+    // 27.10.2026 · R3.3 perf P1 : plus groupé encore — la fenêtre en DEUX lectures
+    // (`wochenLesen` : plan_wochen_lesen + copies KV groupées) et les clefs
+    // d'état en UNE lecture groupée, partie AVEC les semaines (`bootVorab`,
+    // `bootZustandLesen(sGetViele)`, liste BOOT_ZUSTAND) puis attendue à sa place.
+    expect(BOOT).toMatch(/weeks\.push\(\.\.\.\(await wochenLesen\(fenster\.sofort\)\)/);
+    expect(BOOT).toMatch(/const vorab=bootVorab\(\{[^\n]*zust:\(\)=>bootZustandLesen\(sGetViele\)/);
+    expect(BOOT).toMatch(/const \[vAntraege,[^\]]*\]=await vorab\.zust\(\);/);
+    expect(BOOT.indexOf("const vorab=bootVorab("), "la vague part AVANT les semaines")
+      .toBeLessThan(BOOT.indexOf("await wochenLesen(fenster.sofort)"));
   });
 
   it("② plus une seule lecture d'etat en serie dans le chargement initial", () => {

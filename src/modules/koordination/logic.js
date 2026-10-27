@@ -13,7 +13,7 @@
 //    · escalations & Anfragen-Radar : ce que le Teamleiter überwacht.
 //  Réutilise periodenKey/periodenLabel du module kraftstoff (Tag/Woche/Monat).
 // ============================================================
-import { clean, euro } from "../../lib/format.js";
+import { clean, euro, anzahlText } from "../../lib/format.js";
 // 04.09.2026 (17 h 45) — la SEMAINE d'un Bericht se nomme par sa KW, et le
 // calcul de la KW existe depuis toujours dans la maison des dates (`isoWeek`,
 // l'année ISO du jeudi). On ne le réécrit pas ici : une seconde arithmétique
@@ -1688,7 +1688,7 @@ export function abteilungsKacheln(d = {}) {
   const ez = d.einsatz || {};
   K.push({
     rolle: "einsatzleiter", ic: abteilungIc("einsatzleiter"), titel: "Einsatzleitung",
-    haupt: `${num(ez.schichten)} Schichten`,
+    haupt: anzahlText(num(ez.schichten), "Schicht", "Schichten"),
     metriken: [
       { label: "nicht bestätigt", wert: num(ez.unbestaetigt), alarm: num(ez.unbestaetigt) > 0 },
       { label: "Stellungnahmen", wert: num(ez.stellungnahmen) },

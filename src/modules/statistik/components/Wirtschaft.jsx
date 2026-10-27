@@ -170,8 +170,9 @@ function WirtschaftInhalt({ ctx }) {
 
   /* ---------- ③ LES TROIS NIVEAUX ---------- */
   const stufen = useMemo(
-    () => erloesStufenJeBaustelle({ zeile, forderungen }),
-    [zeile, forderungen]);
+    // 27.10.2026 R3.3 E2 (6) : « fakturiert » de la PÉRIODE ; les Forderungen à part.
+    () => erloesStufenJeBaustelle({ zeile, forderungen, periode: ctx.periode, anker: ctx.anker }),
+    [zeile, forderungen, ctx.periode, ctx.anker]);
 
   /* ---------- ⑤ LA RÉFÉRENCE COMPARABLE ---------- */
   const vergleich = useMemo(
@@ -417,6 +418,7 @@ function WirtschaftInhalt({ ctx }) {
           <StufenKarte summe={stufen.fakturiert} ton="eins" anker="wirtschaft.erloes.fakturiert" />
           <StufenKarte summe={stufen.eingegangen} ton="zwei" anker="wirtschaft.erloes.eingegangen" />
           <StufenKarte summe={stufen.erbrachtOffen} ton="drei" anker="wirtschaft.erloes.erbracht" />
+          <StufenKarte summe={stufen.forderung} ton="eins" anker="wirtschaft.erloes.forderung" />
         </div>
         <div className="wis-gegen" data-anker="wirtschaft.kosten">
           <span>{tt("Kosten")}</span><b>{euro(zeile.kosten)}</b>

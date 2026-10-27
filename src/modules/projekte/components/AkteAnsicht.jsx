@@ -66,7 +66,7 @@ import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 //  objet ne peuvent pas avoir deux règles.
 // ------------------------------------------------------------
 import { auditProbe, probeMaengel } from "../../../lib/audit/probe.js";
-import { nichtkonformitaetenRepository, NK_QK, nkFuerProbe } from "../../../lib/audit/nichtkonformitaeten.js";
+import { nichtkonformitaetenRepository, NK_QK, nkFuerBaustellen } from "../../../lib/audit/nichtkonformitaeten.js";
 // K2 (01.10.2026, Wortlaut 330) : le paquet se prépare AVEC sa couverture.
 import { nachweisPaketVorbereiten } from "../../datencenter/nachweisPaketVorbereiten.js";
 // SMART · lot E (§2.4) — « Verbunden » : tout ce qui est relié à cette
@@ -425,7 +425,7 @@ export default function AkteAnsicht({
       if (quali) q.qualifikationen = quali;
     }
     if (nkQ.data !== undefined) {
-      q.nichtkonformitaeten = nkFuerProbe(nkQ.data || [], { ziel: probeZiel, zeitraum: probeZeitraum });
+      q.nichtkonformitaeten = nkFuerBaustellen(nkQ.data || [], { namen: [...((bund && bund.namen) || []), clean(kasten && kasten.title)], akte: nummer, zeitraum: probeZeitraum });   // R3.3 27.10.2026 Inhaber (Etappe 2, 7) : les ecarts sont ranges par chantier (art baustelle)
     }
     // ③ L'HISTORIQUE. Les objets lus sont l'AKTE par son numéro, ses Kästen par
     // leur clé, et les Schichten par leur sid : une entrée qui touche l'un

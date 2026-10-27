@@ -125,7 +125,7 @@ describe("A4 · R08 — les declencheurs : qui recoit, quand, une seule fois, et
     const eins = weekEinsaetze(w);
     expect(planEmpfaenger(eins)).toEqual([MA]);
     const msg = planNachricht(MA, w, eins, 0, {}, SD);
-    expect(msg).toContain("1 Einsätze");
+    expect(msg).toContain("1 Einsatz ·"); // R34 : le singulier — le compte reste 1
     expect(msg).toContain("P-R08-BAUSTELLE");
     expect(computeWeek(w).schichten).toBe(1);
   });

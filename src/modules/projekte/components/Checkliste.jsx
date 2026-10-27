@@ -73,7 +73,7 @@ import { tsLabel, clean } from "../../../lib/format.js";
 import {
   CHECKLISTE_VORLAGE_VERSION, CHECKLISTE_QUELLE, CHECKLISTE_VERSIONSKONFLIKT,
   KEIN_MATERIAL_GEPLANT, ABGLEICH, PERSONAL_STATUS, ENTFAELLT, AUFTRAG,
-  postfachDerGruppe, checklisteEntwurf, checklisteAbgleich, gabaritDatum,
+  postfachDerGruppe, checklisteEntwurf, checklisteAbgleich, gabaritDatum, verbrauchIndexFuer,
 } from "../../../lib/checkliste.js";
 // La borne du téléphone est celle de la maison (430 px, charte 4B point 3) et
 // elle n'a qu'un seul fabricant — celui que `SchichtDetail` emploie déjà. Une
@@ -262,7 +262,7 @@ function Kontrolltabelle({ titel, zeilen, wertLabel, mitSollIst = false, leer = 
 
 export default function Checkliste({
   weeks = [], gruppe = null, aktenRegister = null, projekte = null,
-  quellen = null, dokumente = null, darfSchreiben = false, pruefungen = null,
+  quellen = null, dokumente = null, darfSchreiben = false, pruefungen = null, material = null,
   onAkteAnlegen, onEntwurfSpeichern, onDokumentOeffnen, onSchliessen, onPunktGeprueft,
 }) {
   const [zeigeAlles, setZeigeAlles] = useState(false);
@@ -274,8 +274,8 @@ export default function Checkliste({
   const bund = useMemo(() => (gruppe ? postfachDerGruppe(weeks, gruppe, quellen) : null),
     [weeks, gruppe, quellen]);
   const entwurf = useMemo(
-    () => (bund ? checklisteEntwurf(bund, { akte: abgleich && abgleich.akte ? abgleich.akte.nummer : null }) : null),
-    [bund, abgleich]);
+    () => (bund ? checklisteEntwurf(bund, { akte: abgleich && abgleich.akte ? abgleich.akte.nummer : null, verbrauchIndex: material ? verbrauchIndexFuer(bund, weeks, material) : null }) : null),
+    [bund, abgleich, material, weeks]);
 
   const telefon = istTelefon(fensterBreite());
 
