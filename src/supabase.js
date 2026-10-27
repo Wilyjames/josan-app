@@ -7,7 +7,7 @@ import { umgebungVonHost } from "./lib/umgebung.js"; import { nullZeilenIstRefus
 import { kanalStatusLeser, kanalAbsichtlichSchliessen } from "./lib/kanalstatus.js";
 // S70 (05.09) — le geste que `signOut()` refuse de faire précisément quand on
 // en a besoin. Module-feuille sans aucun import, lui aussi (n°98).
-import { sitzungsSchluessel, sitzungMagazinLeeren } from "./lib/sitzungsmagazin.js";
+import { sitzungsSchluessel, sitzungMagazinLeeren } from "./lib/sitzungsmagazin.js"; import { tabellenSchluessel, ueberTabellenLesen } from "./data/kvTabellenLesen.js"; let leseModus = null; import("./data/backendFlag.js").then((m) => { leseModus = m.modusFuer; }).catch((e) => console.warn("[w4-lesen] backendFlag nicht ladbar — alles bleibt beim KV", e));   // 27.10.2026 W4 Lese-Umstellung : les clés miroitées se relisent par leurs tables (read_from["kvs:<d>"]) ; backendFlag par import dynamique (n°98) ; ligne neutre : supabase.js est cité par numéro de ligne (LAUF 4)
 // W4 (27.10.2026) — la part du Mitarbeiter des clés partagées (lib/kvEigen.js). Module-feuille sans import (n°98).
 import { eigenSchluessel, eigenGedaechtnis, eigenLesen, eigenSchreiben } from "./lib/kvEigen.js";
 
@@ -212,7 +212,7 @@ const SUPABASE_SPEICHER = {
    *  écriture ne peut pas attendre un aller-retour d'authentification. */
   kontoId() { return aktuellesKonto; },
   // Lire une clé -> { value, version, da } ou null
-  async get(key, _frisch, opts) { const sig = opts && opts.signal;   // 26.10.2026 W2 S03 — la borne de lecture coupe aussi le fetch
+  async get(key, _frisch, opts) { const sig = opts && opts.signal; if (tabellenSchluessel([key], leseModus).length) { const ueber = await ueberTabellenLesen(supabase, [key], sig); if (ueber && ueber[key]) { if (ueber[key].version != null) versionSpalteDa = true; return ueber[key].da ? ueber[key] : null; } }   // 26.10.2026 W2 S03 — la borne de lecture coupe aussi le fetch ; 27.10.2026 W4 : la porte remplace app_state (même requête, même forme, version du KV → le CAS de set() s'arme) ; refusée ou sans réponse : app_state
     if (versionSpalteDa !== false) {
       const { data, error, status } = await mitAbbruch(supabase
         .from("app_state").select("value,version").eq("key", key), sig).maybeSingle();
@@ -262,10 +262,10 @@ const SUPABASE_SPEICHER = {
   // sans colonne `version`. Le plafond (`VIELE_MAX`) tient l'URL courte.
   VIELE_MAX: 60,
   async getViele(keys, opts) { const sig = opts && opts.signal;   // W2 S03
-    const liste = [...new Set((Array.isArray(keys) ? keys : []).filter((k) => typeof k === "string" && k))];
+    let liste = [...new Set((Array.isArray(keys) ? keys : []).filter((k) => typeof k === "string" && k))];
     if (!liste.length) return {};
     if (liste.length > SUPABASE_SPEICHER.VIELE_MAX) throw new Error("getViele : trop de clefs (" + liste.length + ")");
-    const aus = {};
+    const aus = {}; const tk = tabellenSchluessel(liste, leseModus); const ueber = tk.length ? await ueberTabellenLesen(supabase, tk, sig) : null; if (ueber) { if (Object.values(ueber).some((z) => z.version != null)) versionSpalteDa = true; for (const [k, z] of Object.entries(ueber)) if (z.da) aus[k] = z; liste = liste.filter((k) => !(k in ueber)); if (!liste.length) return aus; }   // 27.10.2026 W4 : les clés miroitées par la porte, en une requête ; refusées et le reste : app_state
     if (versionSpalteDa !== false) {
       const { data, error, status } = await mitAbbruch(supabase
         .from("app_state").select("key,value,version").in("key", liste), sig);
