@@ -18,7 +18,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
-import { verlaufListe, verlaufArchiv, gedeckteTage, verlaufAkteur } from "../../../lib/verlauf.js"; import { gehaltMaskieren } from "../lohnMaske.js"; import { archivStandNur } from "../../../lib/verlauf.js";   // OPT-02 : le COMPTE de l'archive sans lire l'archive — en SECOND import, pour laisser mot pour mot la citation de n192-die-woche-nannte-ihre-tage-nicht.test.js
+import { verlaufListe, verlaufArchiv, gedeckteTage } from "../../../lib/verlauf.js"; import { gehaltMaskieren } from "../lohnMaske.js"; import { archivStandNur, verlaufAkteur } from "../../../lib/verlauf.js";   // OPT-02 : le COMPTE de l'archive sans lire l'archive — en SECOND import, pour laisser mot pour mot la citation de n192-die-woche-nannte-ihre-tage-nicht.test.js
 import { berlinZeit, berlinDatum, DAYS, isoDay, heuteIso, monthKey } from "../../../lib/dates.js";
 // 05.09.2026 · S69 — les bornes de calendrier d'une période nommée.
 import { verlaufSpanne, isoWochenWert } from "../zeitraum.js";
