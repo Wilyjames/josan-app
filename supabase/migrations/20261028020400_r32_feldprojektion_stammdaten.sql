@@ -82,6 +82,9 @@ as $$
               when public.app_state_ist_lohn(p_key)   then public.authorize('lohn.write')
               when public.app_state_matrix_urteil(p_key) is not null
                    then public.app_state_matrix_urteil(p_key) or public.app_state_feld_oeffnet(p_key)
+              -- 27.10.2026 (rebase sur R3.1) : la branche des lacunes (20261027110000) reste.
+              when public.app_state_luecken_urteil(p_key) is not null
+                   then public.app_state_luecken_urteil(p_key) or public.app_state_feld_oeffnet(p_key)
               else public.app_state_lesbar(p_key) end;
 $$;
 
