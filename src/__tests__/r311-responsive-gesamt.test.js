@@ -56,16 +56,28 @@ describe("(a) die Schrift wächst mit dem grossen Bildschirm", () => {
     for (const n of ["w", "w-eng", "w-max"]) expect(R).toContain(`--side-${n}:round(calc(var(--sideb-${n}) * var(--gross-faktor)),1px)`);
   });
 
+  it("breite Datentabellen wachsen mit dem HALBEN Faktor (1,05 / 1,1 / 1,15)", () => {
+    expect(R).toMatch(/min-width:1920px\)\{:root\{--tabellen-faktor:1\.1\}/);
+    expect(R).toContain(":is(.table-scroll,.tbl-wrap,.matrix-scroll){");
+    expect(R).toContain("--fs-md:round(calc(var(--fsb-md) * var(--tabellen-faktor)),1px)");
+  });
+
   it("die sechs Rollen --t-* werden auf body neu gebunden (auf :root sind sie schon aufgelöst)", () => {
     for (const n of ["display", "titel", "kopf", "text", "klein", "mikro"]) expect(R).toMatch(new RegExp(`--t-${n}:var\\(--fs-`));
   });
 });
 
 describe("(b)-(e) die gemessenen Befunde", () => {
-  it("(b) Heute im Einsatz : Container-Query, feste Spuren in em, keine auto-Spur", () => {
+  it("(b) Heute im Einsatz : EINE Grid für die Liste, jede Zeile ein Subgrid (keine Spur je Zeile)", () => {
     const block = R.slice(R.indexOf("@container cockheute"), R.indexOf("/* ---- fin (b)"));
-    expect(block).toMatch(/grid-template-columns:8\.6em minmax\(0,14em\) 6\.4em minmax\(0,15em\)/);
+    expect(block).toContain(".sec-b>.drow{display:grid;grid-column:1/-1;grid-template-columns:subgrid");
+    expect(block).toMatch(/grid-template-columns:max-content minmax\(0,14em\) max-content minmax\(0,11em\) repeat\(4,max-content\)/);
     expect(block).toContain("justify-content:start");
+  });
+
+  it("(b) die acht Kacheln des Cockpits : 4 + 4, ab 1 800 px eine Reihe", () => {
+    expect(R).toContain('[data-anker="cockpit"]>.kpis.big{grid-template-columns:repeat(4,minmax(0,1fr))}');
+    expect(R).toContain('[data-anker="cockpit"]>.kpis.big{grid-template-columns:repeat(8,minmax(0,1fr))}');
   });
 
   it("(c) Kosten-Inventar stapelt nach der Breite der Tabelle (Container), die festen Spuren bleiben fest", () => {
