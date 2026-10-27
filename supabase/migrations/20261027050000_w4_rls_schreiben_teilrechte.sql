@@ -36,8 +36,12 @@
 -- cliente (hors service_role, hors Mitarbeiter — jugé par trg_15) écrit
 -- seulement si UNE ligne qu'elle tient laisse passer le changement. « Tenir »
 -- une ligne = son profil Dispo est dans le domaine (app_state_bereich_droles :
--- le réglage Schreibrechte de l'app, surcharge comprise) OU elle porte la
--- permission nommée (authorize, union des rôles). Aucun nom de rôle ici.
+-- le réglage Schreibrechte de l'app, surcharge comprise) OU elle porte le
+-- droit du domaine `schreiben.<bereich>` (modèle de la Rechte-Einheit,
+-- 20261027100000 : chaque domaine de la matrice devient une permission ;
+-- authorize = union des rôles). `recht` ne sert qu'aux lignes hors matrice
+-- (sicherung : config.write). Aucun nom de rôle ici. Une permission de TABLE
+-- (kosten.write…) n'élargit pas la part d'un domaine : la part suit le domaine.
 -- Un geste de porte ne touche qu'une part : une ligne suffit à le juger.
 --
 -- CE QUI NE CHANGE PAS : chaque geste réel d'aujourd'hui, profil par profil
@@ -490,6 +494,7 @@ begin
     select t.bereich, t.regel from public.app_state_teilrecht t
      where t.grundschluessel = v_gk and t.scharf
        and ((v_drole is not null and v_drole = any (public.app_state_bereich_droles(t.bereich)))
+            or public.authorize('schreiben.' || t.bereich)
             or (t.recht is not null and public.authorize(t.recht)))
      order by t.bereich
   loop
@@ -522,15 +527,15 @@ revoke all on function public.app_state_teilrecht_garde() from public, anon, aut
 -- en réindexer les clés — jamais un montant, jamais une entrée sans chantier.
 -- -----------------------------------------------------------------------------
 insert into public.app_state_teilrecht (grundschluessel, bereich, recht, regel, notiz) values
-('state:fuelreq', 'kraftstoff', 'kraftstoff.bearbeiten',
+('state:fuelreq', 'kraftstoff', null,
  '{"form":"frei"}',
  'Le Kraftstoff-Management : toute la cle (demandes, transactions, Belege, mouvements, comptes, retenues proposees).'),
-('state:fuelreq', 'lohn_abzuege', 'lohn.write',
+('state:fuelreq', 'lohn_abzuege', null,
  '{"form":"objekt","rest":{"form":"gleich"},"teile":{
    "lohnabzuege":{"form":"liste","kein_neu":true,"kein_weg":true,"fremd":{"form":"objekt","rest":{"form":"frei"},"teile":{"id":{"form":"gleich"},"maId":{"form":"gleich"}}}},
    "bewegungen":{"form":"liste","nur_neu":true,"kein_weg":true,"neu":"in:grund=lohnabzug,lohnabzug_storno"}}}',
  'La paie : confirmer/refuser/annuler une retenue proposee, et son mouvement (lohnabzugBestaetigen/Ablehnen/Stornieren).'),
-('state:fuelreq', 'dateien', 'dateien.write',
+('state:fuelreq', 'dateien', null,
  '{"form":"objekt","rest":{"form":"gleich"},"teile":{
    "belege":{"form":"oder","regeln":[
      {"form":"liste","kein_weg":true,"neu":["wert:direkt=true","ohne:transaktionId"],
@@ -545,13 +550,13 @@ insert into public.app_state_teilrecht (grundschluessel, bereich, recht, regel, 
    "chats":{"$ref":"kaskade"},"rueckzahlungen":{"$ref":"kaskade"},"lohnabzuege":{"$ref":"kaskade"},"belegverluste":{"$ref":"kaskade"}},
    "rest":{"form":"gleich"}}',
  'La cascade de suppression d une Baustelle (baustelleSidecarsLoeschen) : retirer ce qui la nomme, reindexer les cles.'),
-('state:tankbelegzuordnung', 'kraftstoff', 'kraftstoff.bearbeiten',
+('state:tankbelegzuordnung', 'kraftstoff', null,
  '{"form":"frei"}',
  'Le Kraftstoff-Management : la carte entiere (attribution du MA, propositions, corbeille).'),
-('state:tankbelegzuordnung', 'tankbeleg_zuordnung', 'ln.bearbeiten',
+('state:tankbelegzuordnung', 'tankbeleg_zuordnung', null,
  '{"form":"karte","max":1,"wert":{"form":"frei"}}',
  'LN-Management : une attribution par geste (tankbelegZuordnen, Freigeben, Verwerfen).'),
-('state:tankbelegzuordnung', 'dateien', 'dateien.write',
+('state:tankbelegzuordnung', 'dateien', null,
  '{"form":"karte","max":1,"wert":{"form":"frei"}}',
  'Le Postfach : une attribution posee ou retiree par geste (tankbelegMehrfachZuordnen, tankbelegAufheben).'),
 ('state:tankbelegzuordnung', 'plan', null,
@@ -578,12 +583,12 @@ update public.app_state_teilrecht
 -- valeur ENTIÈRE pour plusieurs profils ; une part par domaine n'y existe pas.
 -- -----------------------------------------------------------------------------
 insert into public.app_state_teilrecht (grundschluessel, bereich, recht, regel, notiz) values
-('state:dokumentationen', 'dokumentation', 'dokumentation.write',
+('state:dokumentationen', 'dokumentation', null,
  '{"form":"objekt","rest":{"form":"weg"},"teile":{
    "eintraege":{"form":"liste","nur_neu":true,"neu":"immer","kein_weg":true,"weg":"ohne:id"},
    "zaehler":{"form":"karte","schluessel":"ohne_praefix:akte|"}}}',
  'Archiver un document (archivieren) : une entree ajoutee, son compteur ; normArchiv retire le reste.'),
-('state:dokumentationen', 'projekte', 'projekte.write',
+('state:dokumentationen', 'projekte', null,
  '{"form":"objekt","rest":{"form":"weg"},"teile":{
    "eintraege":{"form":"liste","kein_neu":true,"kein_weg":true,"weg":"ohne:id"},
    "zaehler":{"form":"karte","schluessel":"praefix:akte|"}}}',
@@ -591,9 +596,9 @@ insert into public.app_state_teilrecht (grundschluessel, bereich, recht, regel, 
 ('state:dokumentationen', 'sicherung', 'config.write', '{"form":"frei"}',
  'Restauration / sortie d usine.'),
 
-('state:lnklaerung', 'ln', 'ln.bearbeiten', '{"form":"frei"}',
+('state:lnklaerung', 'ln', null, '{"form":"frei"}',
  'LN-Management : poser une question, trancher (fragen, abschliessen).'),
-('state:lnklaerung', 'durchfuehrung', 'ln.klaerung.antworten',
+('state:lnklaerung', 'durchfuehrung', null,
  '{"form":"liste","kein_neu":true,"kein_weg":true,"fremd":{"form":"objekt","rest":{"form":"gleich"},"teile":{
    "antwort":{"form":"frei"},"antwortVon":{"form":"frei"},"antwortTs":{"form":"frei"},
    "status":{"form":"wert_in","werte":["beantwortet"]}}}}',
@@ -625,9 +630,9 @@ insert into public.app_state_teilrecht (grundschluessel, bereich, recht, regel, 
 ('state:nichtkonformitaeten', 'sicherung', 'config.write', '{"form":"frei"}',
  'Restauration / sortie d usine.'),
 
-('state:statistik', 'kosten', 'kosten.write', '{"form":"frei"}',
+('state:statistik', 'kosten', null, '{"form":"frei"}',
  'Statistik : modele de couts, attributions, couts propres, corbeille.'),
-('state:statistik', 'verwaltung', 'verwaltung.write',
+('state:statistik', 'verwaltung', null,
  '{"form":"objekt","rest":{"form":"gleich"},"teile":{"zuordnungen":{"form":"karte","max":1,"wert":{"form":"frei"}}}}',
  'Verwaltung : retirer/remettre l attribution d un cout qu elle supprime (kostenLoeschen, kostenWiederherstellen).'),
 ('state:statistik', 'plan', null,

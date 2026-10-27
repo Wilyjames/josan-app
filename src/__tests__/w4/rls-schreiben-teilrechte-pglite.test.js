@@ -129,7 +129,7 @@ const ZWEI_B = [
   ["state:dokumentationen", null, "lohn", (v) => ({ ...v, eintraege: [] }), false],
   ["state:dokumentationen", null, "lohn", (v) => ({ ...v, zaehler: { ...v.zaehler, "akte|P1": 9 } }), false],
   ["state:dokumentationen", null, "projektmanager", (v) => ({ ...v, zaehler: { ...v.zaehler, "akte|P1": 2 } }), true],
-  // le Projektmanager porte aussi dokumentation.write : archiver lui est ouvert, retirer non
+  // le Projektmanager est aussi du domaine dokumentation : archiver lui est ouvert, retirer non
   ["state:dokumentationen", null, "projektmanager", (v) => ({ ...v, eintraege: [...v.eintraege, { id: "X" }] }), true],
   ["state:dokumentationen", null, "projektmanager", (v) => ({ ...v, eintraege: [] }), false],
   // lnklaerung
@@ -152,8 +152,9 @@ const ZWEI_B = [
   // statistik
   ["state:statistik", () => ({ zuordnungen: { k1: { baustelle: "A" }, k2: { baustelle: "B" } }, eigeneKosten: [{ id: "e1", baustelle: "A", betrag: 10 }], einstellungen: { satz: 1 } }),
     "verwaltung", (v) => { delete v.zuordnungen.k1; return v; }, true],
-  // la Verwaltung porte AUSSI kosten.write (role_permissions) : la clé entière, par cette permission
-  ["state:statistik", null, "verwaltung", (v) => ({ ...v, einstellungen: { satz: 9 } }), true],
+  // la part suit le DOMAINE : kosten.write (permission de table) n'élargit pas la Verwaltung
+  ["state:statistik", null, "verwaltung", (v) => ({ ...v, zuordnungen: {} }), false],
+  ["state:statistik", null, "verwaltung", (v) => ({ ...v, einstellungen: { satz: 9 } }), false],
   ["state:statistik", null, "einsatzleiter", (v) => ({ ...v, einstellungen: { satz: 9 } }), false],
   ["state:statistik", null, "statistiker", (v) => ({ ...v, einstellungen: { satz: 9 }, zuordnungen: {} }), true],
   ["state:statistik", null, "einsatzleiter", (v) => { delete v.zuordnungen.k1; return { ...v, eigeneKosten: [] }; }, true],
@@ -176,6 +177,20 @@ describe("2b — dokumentationen, lnklaerung, nichtkonformitaeten, statistik, wa
       else if (erwartet) ok(r, wer); else nein(r, wer);
     });
   }
+  it("le droit de domaine schreiben.<bereich> (Rechte-Einheit) tient la part, sans profil Dispo", async () => {
+    const id = "00000000-0000-4000-8000-0000000b4b98";
+    U.recht = id;
+    await db.query("insert into auth.users (id, email) values ($1, 'recht@test')", [id]);
+    await db.query("insert into public.profiles (id, email, role, drole, rolle) values ($1, 'recht@test', 'disposition', null, 'unterkunft')", [id]);
+    await db.query("insert into public.role_permissions (rolle, permission) values ('unterkunft', 'schreiben.lohn_abzuege') on conflict do nothing");
+    try {
+      await setzen(db, "state:fuelreq", FUEL());
+      ok(await aendern(db, "recht", "state:fuelreq", G.lohnabzugBestaetigen), "recht");
+      nein(await aendern(db, "recht", "state:fuelreq", G.geldAendern), "recht");
+    } finally {
+      await db.query("delete from public.role_permissions where rolle = 'unterkunft' and permission = 'schreiben.lohn_abzuege'");
+    }
+  });
   it("un compte sans profil Dispo ni permission tenante : la base se tait (comme la matrice)", async () => {
     const id = "00000000-0000-4000-8000-0000000b4b99";
     U.ohne = id;

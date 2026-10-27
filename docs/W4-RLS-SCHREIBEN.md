@@ -127,17 +127,20 @@ Schlüssel eine Zeile pro Schreibdomäne der Matrix mit der Regel IHRES Teils
 Client-Sitzungen; Mitarbeiter bleibt bei trg_15): eine Schreibung geht durch,
 wenn EINE gehaltene Zeile sie zulässt. „Gehalten“ = Dispo-Profil in der Domäne
 (`app_state_bereich_droles`, also auch die In-App-Einstellung Schreibrechte)
-ODER Permission `recht` (`authorize`, Mehrfachrollen-Union). Keine Rollennamen.
+ODER Domänenrecht `schreiben.<bereich>` (Modell der Rechte-Einheit,
+20261027100000; `authorize`, Mehrfachrollen-Union). Spalte `recht` nur für
+Zeilen außerhalb der Matrix (`sicherung` → config.write). Eine Tabellen-Permission
+(z. B. kosten.write) erweitert den Teil einer Domäne NICHT. Keine Rollennamen.
 
-| Schlüssel | Domäne (Permission) | Teil |
+| Schlüssel | Domäne (Recht schreiben.&lt;domäne&gt;) | Teil |
 |---|---|---|
-| state:fuelreq | kraftstoff (kraftstoff.bearbeiten) | alles |
-| | lohn_abzuege (lohn.write) | `lohnabzuege` bestätigen/ablehnen/stornieren (id, maId fest), neue `bewegungen` lohnabzug/lohnabzug_storno |
-| | dateien (dateien.write) | Direkt-Beleg (ohne Transaktion) anlegen/Papierkorb; Datei eines Belegs lösen |
+| state:fuelreq | kraftstoff | alles |
+| | lohn_abzuege | `lohnabzuege` bestätigen/ablehnen/stornieren (id, maId fest), neue `bewegungen` lohnabzug/lohnabzug_storno |
+| | dateien | Direkt-Beleg (ohne Transaktion) anlegen/Papierkorb; Datei eines Belegs lösen |
 | | plan (nur Domäne*) | Kaskade Baustelle löschen: Einträge mit Baustellenbezug entfernen, Schlüssel umschlüsseln |
-| state:tankbelegzuordnung | kraftstoff (kraftstoff.bearbeiten) | alles |
-| | tankbeleg_zuordnung (ln.bearbeiten) | eine Zuordnung je Schreibvorgang |
-| | dateien (dateien.write) | eine Zuordnung je Schreibvorgang (Postfach) |
+| state:tankbelegzuordnung | kraftstoff | alles |
+| | tankbeleg_zuordnung | eine Zuordnung je Schreibvorgang |
+| | dateien | eine Zuordnung je Schreibvorgang (Postfach) |
 | | plan (nur Domäne*) | Kaskade: entfernen/umschlüsseln |
 
 Ungenutzte Matrix-Paare (kein Pfad): (fuelreq, ln), (fuelreq,
@@ -151,27 +154,26 @@ Sitzungen ohne Dispo-Profil, die keine Zeile halten: Trigger schweigt (wie die M
 
 ### Phase 2b — weitere Schlüssel
 
-| Schlüssel | Domäne (Permission) | Teil |
+| Schlüssel | Domäne (Recht schreiben.&lt;domäne&gt;) | Teil |
 |---|---|---|
-| state:dokumentationen | dokumentation (dokumentation.write) | Eintrag anhängen, Zähler außer `akte\|*` |
-| | projekte (projekte.write) | nur Zähler `akte\|*` |
-| state:lnklaerung | ln (ln.bearbeiten) | alles |
-| | durchfuehrung (ln.klaerung.antworten) | Antwort (antwort, antwortVon, antwortTs, status → beantwortet) |
+| state:dokumentationen | dokumentation | Eintrag anhängen, Zähler außer `akte\|*` |
+| | projekte | nur Zähler `akte\|*` |
+| state:lnklaerung | ln | alles |
+| | durchfuehrung | Antwort (antwort, antwortVon, antwortTs, status → beantwortet) |
 | | plan (Domäne) | Kaskade: entfernen, ref.bi umschlüsseln |
 | state:nichtkonformitaeten | nichtkonformitaet | bewertung, ursache, wirksamkeit, erklaerungen |
 | | nichtkonformitaet_melden | neue Meldung; Antwort auf Erklärung |
 | | nichtkonformitaet_massnahme | sofortmassnahme, massnahmen |
 | | nichtkonformitaet_abschluss | abschluss, wirksamkeit |
-| state:statistik | kosten (kosten.write) | alles |
-| | verwaltung (verwaltung.write) | eine `zuordnungen`-Zeile je Schreibvorgang |
+| state:statistik | kosten | alles |
+| | verwaltung | eine `zuordnungen`-Zeile je Schreibvorgang |
 | | plan (Domäne) | Kaskade: eigeneKosten/zuordnungen entfernen |
 | state:warueck | bestaetigung | alles |
 | | plan (Domäne) | Kaskade: entfernen |
 | alle sieben | sicherung (config.write) | alles (Wiederherstellung, Werksreset) |
 
-NK-Domänen haben keine Permission in role_permissions (nur Domäne). Mehrfach-Union:
-wer zusätzlich eine passende Permission hält (z. B. verwaltung → kosten.write,
-projektmanager → dokumentation.write), darf entsprechend mehr — wie in der App.
+Mehrfach-Union über Domänen: wer mehrere Domänen hält (Profil oder
+`schreiben.<bereich>`), darf jeden ihrer Teile.
 
 **Nicht teilbar** (Legacy-Bildschirme ohne Domänenprüfung schreiben den ganzen
 Wert für mehrere Profile): `app:stammdaten`, `state:antraege`, `state:qualis`,
