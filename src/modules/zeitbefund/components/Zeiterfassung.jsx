@@ -73,7 +73,7 @@ import { ABRECHNUNG_KATEGORIEN, BLICK_ROLLEN, abrechnungFehler,
   nachtragRolleFehler, NACHTRAG_OHNE_GRUND, belegOptionen,
   // 02.10.2026 — libérer une Ist-Zeit : la marque « ok » qu'aucun écran ne
   // posait, et sans laquelle le Leistungsnachweis gardait « geplant ».
-  IST_MARKE_OK, istFreigabeRolleFehler } from "../abrechnung.js";
+  IST_MARKE_OK, istFreigabeRolleFehler, abgleichBeimSpeichern } from "../abrechnung.js";
 import { ABRECHNUNG_NACH_ABSCHLUSS } from "../repository.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { akteurPerson } from "../../../lib/verlauf.js";
@@ -352,7 +352,7 @@ export default function Zeiterfassung({
   const istSetzen = (z, von, bis) => mitLauf(async () => {
     await zeitbefundRepository.istSetzen({ sid: z.sid, tag: z.tag, person: z.person,
       ort: z.ort, von, bis, pause: z.ist ? z.ist.pause : null,
-      abgleich: z.ist ? z.ist.abgleich : null,
+      abgleich: abgleichBeimSpeichern(z.ist, von, bis),
       planNetto: z.plan ? z.plan.netto : null,
       akteur, rolle: drole, kanal: regel.kanal });
     sage(tt("Gespeichert."));
