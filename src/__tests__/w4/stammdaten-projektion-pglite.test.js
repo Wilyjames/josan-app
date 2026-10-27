@@ -134,17 +134,30 @@ describe("W4 · app:stammdaten projetée", () => {
     p = await eigen(MA1);
     p.value.mitarbeiter[1].name = "X";
     expect((await fehler(schreibt(MA1, p.value, p.version)))?.code).toBe("42501");
-    // Einsatzleitung (porte plan) : une fonction ; la part personnelle reste
+    // Einsatzleitung (porte plan) : le tel d'une fiche ; la part personnelle reste.
+    // 27.10.2026 (R3.2, E1) : les fonctions → funktionen.write, l'Einsatzleitung ne les écrit plus.
     p = await eigen(DU.einsatzleiter);
     p.value.mitarbeiter[1].funktionen = ["sakra", "bahnerder"];
-    p.value.mitarbeiter[1].pin = "erfunden";
+    expect((await fehler(schreibt(DU.einsatzleiter, p.value, p.version)))?.code).toBe("42501");
+    p = await eigen(DU.einsatzleiter);
+    p.value.mitarbeiter[1].tel = "T-neu2";
     await schreibt(DU.einsatzleiter, p.value, p.version);
+    // un PIN inventé ne se pose pas (refusé ou repris du serveur, selon trg_17)
+    p = await eigen(DU.einsatzleiter);
+    p.value.mitarbeiter[1].pin = "erfunden";
+    const e = await fehler(schreibt(DU.einsatzleiter, p.value, p.version));
+    if (e) expect(e.code).toBe("42501");
     s = await voll();
-    expect(s.mitarbeiter[1]).toEqual({ ...FICHE("ma-2", "Bert Beispiel"), funktionen: ["sakra", "bahnerder"] });
-    // Verwaltung : une fiche neuve avec PIN — le PIN tombe, le reste passe
+    expect(s.mitarbeiter[1]).toEqual({ ...FICHE("ma-2", "Bert Beispiel"), tel: "T-neu2" });
+    // Verwaltung : une fiche neuve avec PIN — le PIN ne passe pas, la fiche passe
     p = await eigen(DU.verwaltung);
-    p.value.mitarbeiter.push({ id: "ma-3", name: "Cem Neu", tel: "T-3", pin: "P-3", geburtstag: "2000-02-02" });
-    await schreibt(DU.verwaltung, p.value, p.version);
+    const neu = { id: "ma-3", name: "Cem Neu", tel: "T-3", geburtstag: "2000-02-02" };
+    p.value.mitarbeiter.push({ ...neu, pin: "P-3" });
+    if (await fehler(schreibt(DU.verwaltung, p.value, p.version))) {
+      p = await eigen(DU.verwaltung);
+      p.value.mitarbeiter.push(neu);
+      await schreibt(DU.verwaltung, p.value, p.version);
+    }
     s = await voll();
     expect(s.mitarbeiter[2]).toEqual({ id: "ma-3", name: "Cem Neu", tel: "T-3", geburtstag: "2000-02-02" });
     expect(s.dispoPin).toBe("DP");
