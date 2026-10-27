@@ -196,7 +196,9 @@ describe("W4 — alle 16 Rollen vollständig eingerichtet", () => {
       "dokumente.medizinisch.select", "lesen.thema.lohn", "sonder.verdienst_je_person",
       "lohnsatz.select", "lohn.saetze_lesen",   // dateien.select : rendu le 27.10.2026 (040790 + 040800)
       // 27.10.2026 (r32) Inhaber : Personalakte « LESEN, aber OHNE € und OHNE Gesundheit » — la ligne entière, non.
-      "personal.select"];
+      "personal.select",
+      // 27.10.2026 (coordination) : « die personenbezogenen Ganz-Zeilen-Rechte (personal.select, lohn.*, gesundheit) für QM ausnehmen »
+      "lohn.select"];
     // « QM: auch System-Health/Diagnose lesend geben » — chaque menu, sans exception.
     expect(kat.filter((e) => e.art === "ansicht" && !qm.has(e.recht)).map((e) => e.recht)).toEqual([]);
     expect(kat.filter((e) => e.art === "lesen" && !qm.has(e.recht)).map((e) => e.recht).sort())
@@ -211,7 +213,7 @@ describe("W4 — alle 16 Rollen vollständig eingerichtet", () => {
     expect(rows.some((x) => x.rolle === "einsatzleiter" && x.permission === "lohn.saetze_lesen"), "A5 : EL sans taux").toBe(false);
     // Inhaber 27.10.2026 : « QM behält seine eigenen QM-Schreibgesten laut Wortlaut 287 … Schreiben NUR diese QM-Bereiche ».
     expect([...qm].filter((p) => p.startsWith("schreiben.")).sort()).toEqual([
-      "schreiben.akte", "schreiben.audit_mappe", "schreiben.berichte_lesen", "schreiben.dokumentation",
+      "schreiben.akte", "schreiben.audit_mappe", "schreiben.berichte_lesen", "schreiben.checkliste_abzeichnen", "schreiben.dokumentation",
       "schreiben.koordination", "schreiben.lesequittung",   // 27.10.2026 : gardés (Audit-Probe, Nachfassen, rapport qualité)
       "schreiben.meldungen", "schreiben.nachfassen", "schreiben.nachrichten", "schreiben.nichtkonformitaet",
       "schreiben.nichtkonformitaet_massnahme", "schreiben.nichtkonformitaet_melden", "schreiben.qm_freigabe"]);
@@ -231,6 +233,25 @@ describe("W4 — alle 16 Rollen vollständig eingerichtet", () => {
     expect(await urteil("qualitaetsmanagement")).toEqual({ a: true, d: false });
     expect(await urteil("teamleiter")).toEqual({ a: true, d: true });
     expect(fs.readFileSync("src/modules/durchfuehrung/kontrolle.js", "utf8")).toMatch(/wache: torWache\("durchfuehrung"\)/);
+  });
+
+  // A14 (coordination 27.10.2026) : « QM behält seine Kontrollen » + Note 29 « wer kontrolliert hat,
+  // zeichnet ab » → domaine étroit checkliste_abzeichnen = porteurs de projekte + QM (030900).
+  it("⑨d Checkliste abzeichnen: QM ja, Kraftstoff nein, projekte-Halter weiter ja", async () => {
+    const rows = await zeilen();
+    const halter = (p) => rows.filter((x) => x.permission === p).map((x) => x.rolle).sort();
+    expect(halter("schreiben.checkliste_abzeichnen")).toEqual([...new Set([...halter("schreiben.projekte"), "qualitaetsmanagement"])].sort());
+    const urteil = async (r) => (await als(r, uid(ROLLEN.indexOf(r)), () => q("select public.hat_recht('schreiben.checkliste_abzeichnen') as a, public.hat_recht('schreiben.projekte') as p")))[0];
+    expect(await urteil("qualitaetsmanagement")).toEqual({ a: true, p: false });
+    expect(await urteil("kraftstoff")).toEqual({ a: false, p: false });
+    expect(await urteil("projektmanager")).toEqual({ a: true, p: true });
+    expect((await q("select bereich from public.app_state_schreibmatrix where grundschluessel = 'state:akten' order by 1")).map((x) => x.bereich))
+      .toEqual(["checkliste_abzeichnen", "projekte"]);
+    expect(fs.readFileSync("src/modules/projekte/repository.js", "utf8")).toMatch(/darfSchreiben\("checkliste_abzeichnen"/);
+    setRechteZeilen(rows);
+    expect(["qm", "projektmanager", "kraftstoff", "teamleiter"].map((d) => darfSchreiben("checkliste_abzeichnen", d, schreibRechteAktuell())))
+      .toEqual([true, true, false, false]);
+    setRechteZeilen([]);
   });
 
   // A7 (Rollen-Prüfung, 27.10.2026) : « qm sieht Menü todosall ohne Leserecht ». todos.uebersicht écrit

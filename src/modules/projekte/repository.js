@@ -72,7 +72,7 @@ const akteAnlegenRechtFehlt = (drole) => new Error(
 //  le document de correction.
 // ---------------------------------------------------------------------------
 const punktRechtFehlt = () => new Error(
-  "Keine Berechtigung: einen Punkt der Checkliste zeichnet nur ab, wer Projekte schreiben darf.");
+  "Keine Berechtigung: einen Punkt der Checkliste zeichnet nur ab, wer die Checkliste abzeichnen darf (Projekte oder Qualitätsmanagement).");
 const punktOhneAkte = () => new Error(
   "Für diese Baustelle gibt es keine Akte: ein Punkt wird erst nach dem Anlegen der Akte abgezeichnet.");
 const punktOhneSchluessel = () => new Error(
@@ -203,7 +203,7 @@ export const aktenRepository = {
    *  @leser aktenRegisterAus src/modules/phasec/PhaseCSchirme.jsx */
   async punktGeprueft(akteNr, punkt, geprueft, { drole = null, schreibRechte = undefined, akteur = null, grund = "" } = {}) {
     const wer = aktenRolle(drole);
-    if (!darfSchreiben("projekte", wer, schreibRechte === undefined ? schreibRechteAktuell() : schreibRechte)) throw punktRechtFehlt();
+    if (!darfSchreiben("checkliste_abzeichnen", wer, schreibRechte === undefined ? schreibRechteAktuell() : schreibRechte)) throw punktRechtFehlt();   // 27.10.2026 A14 : projekte + QM (Note 29)
     const schluessel = clean(punkt);
     if (!schluessel) throw punktOhneSchluessel();
     const nummer = clean(akteNr);

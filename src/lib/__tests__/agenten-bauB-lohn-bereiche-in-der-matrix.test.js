@@ -252,7 +252,8 @@ describe("④ AUCUN domaine preexistant n'a bouge d'un profil", () => {
       // 08.10.2026 (clause 396, lot Q6) : + `audit_mappe`, un domaine NEUF
       // (l Audit-Mappe : master, chefin, qm) ; aucun domaine preexistant n a
       // change de profil.
-      .toBe(Object.keys(AVANT).length + NEU.length + 3 + 12 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 3 + 1 + 1 + 1 + 1);  // 22.10.2026, §0 bis l.280 (Wilfrid, 21 h 05) : + « nachfassen », un domaine NEUF — le geste du QM qui POINTE sans decider. Aucun domaine preexistant n a change de profil ; la boucle ci-dessus le verifie liste par liste. Terme ajoute SUR CETTE LIGNE : ce fichier est cite l.232.
+      // 27.10.2026 (W4, A14, coordination) : + `checkliste_abzeichnen`, un domaine NEUF (projekte + qm, Note 29).
+      .toBe(Object.keys(AVANT).length + NEU.length + 3 + 12 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 3 + 1 + 1 + 1 + 1 + 1);  // 22.10.2026, §0 bis l.280 (Wilfrid, 21 h 05) : + « nachfassen », un domaine NEUF — le geste du QM qui POINTE sans decider. Aucun domaine preexistant n a change de profil ; la boucle ci-dessus le verifie liste par liste. Terme ajoute SUR CETTE LIGNE : ce fichier est cite l.232.
   });
 
   it("et rien du reste de la matrice n'a bouge : accueils et vues intacts", () => {

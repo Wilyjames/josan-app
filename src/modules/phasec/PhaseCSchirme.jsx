@@ -461,7 +461,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   //  `dateien` ou `akte` — ni d'usine, ni avec une surcharge qui retire les
   //  deux. Un `|| kannPunktPruefen` de plus là-haut serait donc du code mort,
   //  et il aurait fait rougir la clause ⑧ du banc f1-der-knopf pour rien.
-  const kannPunktPruefen = darfSchreiben("projekte", drole, schreibRechte);
+  const kannPunktPruefen = darfSchreiben("checkliste_abzeichnen", drole, schreibRechte);   // 27.10.2026 A14 : projekte + QM (Note 29), le domaine de la porte
   //  L'ÉTAT DES CONTRÔLES vit sur l'entrée de l'AKTE, rangé sous la CLÉ
   //  STABLE : l'écran la retrouve par `z.schluessel`, la porte écrit dessus.
   //  Rien n'est deviné ici — sans dossier, il n'y a pas de contrôle à montrer.

@@ -61,6 +61,12 @@ import { balayen } from "../../../../scripts/v10/gardes/gate-sweep.mjs";
 
 const EXEMPT = /^src\/(modules\/demo\/|lib\/demo|lib\/backup\.js$|modules\/einsatzsteuerung\/saat\.js$)/;
 export const KASKADE = { "src/lib/baustelleCascade.js": ["plan"] };
+/** 27.10.2026 (W4, A14) — UNE PORTE À GARDE MANUELLE, déclarée et VÉRIFIÉE : `punktGeprueft`
+ *  juge `checkliste_abzeichnen` par `darfSchreiben` (pas de torWache : la route ② donnerait ce
+ *  domaine à TOUTES les clés de projekte/repository.js). La paire n'entre que si le `beleg` est
+ *  dans le fichier — une déclaration que le code ne porte plus tombe d'elle-même. */
+export const HANDGARDE = [{ datei: "src/modules/projekte/repository.js", schluessel: "state:akten",
+  bereich: "checkliste_abzeichnen", beleg: 'darfSchreiben("checkliste_abzeichnen"' }];
 const SCHREIB_PRIMITIVE = /\b(?:sSet|schreibe|setzeRoh)\s*\(\s*("(?:demo:)?(?:state|app):[A-Za-z0-9_]+"|[A-Z][A-Z0-9_]*)\s*,/g;
 const KEY_KONSTANTE = /(?:export\s+)?const\s+([A-Z][A-Z0-9_]*)\s*=\s*"((?:demo:)?(?:state|app):[A-Za-z0-9_]+)"/g;
 const IMPORT_SATZ = /import\s*\{([^}]*)\}\s*from\s*"([^"]+)"/g;
@@ -327,6 +333,10 @@ export function matrixAusDemCode(root) {
         bs.forEach((b) => perKey.get(k).add(b));
       }
   }
+
+  for (const h of HANDGARDE)
+    if (quelle.has(h.datei) && quelle.get(h.datei).includes(h.beleg) && perKey.has(h.schluessel))
+      perKey.get(h.schluessel).add(h.bereich);
 
   const paare = [];
   for (const [k, bs] of perKey) {

@@ -53,8 +53,16 @@ select 'qualitaetsmanagement', k.recht
                        -- 27.10.2026 (r32, Inhaber) : Personalakte pour QM « LESEN, aber OHNE € und OHNE
                        -- Gesundheit » — projection à venir (RLS-Lesen) ; d'ici là rien plutôt que la ligne entière
                        'personal.select')
+   -- 27.10.2026 (coordination) : « generell die personenbezogenen Ganz-Zeilen-Rechte (personal.select,
+   -- lohn.*, gesundheit) für QM ausnehmen » — la Personalakte se lit par personal.akte_lesen (030800).
+   and (k.art = 'ansicht' or (k.recht not like 'lohn.%' and k.recht not like 'lohnsatz.%'
+        and k.recht not like 'personal.%' and k.recht not like '%gesundheit%' and k.recht not like '%medizin%'))
 on conflict do nothing;
-delete from public.role_permissions where rolle = 'qualitaetsmanagement' and permission = 'personal.select';
+delete from public.role_permissions
+ where rolle = 'qualitaetsmanagement'
+   and (permission = 'personal.select' or permission like 'lohn.%' or permission like 'lohnsatz.%'
+        or permission like '%gesundheit%' or permission like '%medizin%')
+   and permission not like 'schreiben.%' and permission not like 'ansicht.%';
 
 -- ②b ---------------------------------------------------------------------------
 delete from public.role_permissions

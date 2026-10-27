@@ -146,6 +146,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `sonder.gewinn_sehen` Gewinn je Woche sehen | sonder | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `sonder.werksreset` Werksreset, Demo-Welt und Sicherung zurückspielen | sonder | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `sonder.uk_suche_sehen` Unterkunft: Suchaufgaben sehen | sonder | ✓ | · | · | · | ✓ | · | · | · | · | · | · | · | · | · | · | · |
+| `schreiben.checkliste_abzeichnen` Checkliste abzeichnen | schreiben | ✓ | ✓ | · | · | · | · | ✓ | ✓ | · | · | · | · | · | · | ✓ | · |
 | `abschluss.write` abschluss.write | schreiben | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
 | `anschlaege.write` anschlaege.write | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | · | · |
 | `antraege.daten_lesen` antraege.daten_lesen | schreiben | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
@@ -357,7 +358,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `kraftstoff.select` kraftstoff.select | lesen | ✓ | ✓ | ✓ | · | · | · | ✓ | · | ✓ | ✓ | · | · | · | ✓ | ✓ | · |
 | `ln.kanal.select` ln.kanal.select | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | ✓ | · |
 | `ln.select` ln.select | lesen | ✓ | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | · | ✓ | ✓ | · |
-| `lohn.select` lohn.select | lesen | ✓ | ✓ | · | ✓ | · | · | · | · | ✓ | · | · | · | · | · | ✓ | · |
+| `lohn.select` lohn.select | lesen | ✓ | ✓ | · | ✓ | · | · | · | · | ✓ | · | · | · | · | · | · | · |
 | `lohnsatz.select` lohnsatz.select | lesen | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
 | `material.select` material.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `mitarbeiter.select` mitarbeiter.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
@@ -407,7 +408,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `notation.daten_lesen` Notation vollständig lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `verlauf.alle_lesen` Verlauf aller lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 
-Summe je Rolle: Admin 302 · GF 276 · TL 170 · EL 145 · UK 60 · FG 61 · Stat 79 · PM 59 · Lohn 95 · KS 74 · FP 74 · Verw 110 · Mat 59 · LN 76 · QM 149 · MA 0 (von 302).
+Summe je Rolle: Admin 303 · GF 277 · TL 170 · EL 145 · UK 60 · FG 61 · Stat 80 · PM 60 · Lohn 95 · KS 74 · FP 74 · Verw 110 · Mat 59 · LN 76 · QM 149 · MA 0 (von 303).
 <!-- <<< W4-ROLLEN-TABELLE -->
 
 ## 9. Smoke Staging 16 Rollen (27.10.2026): Menü sichtbar, Ansicht „Keine Berechtigung“
@@ -456,6 +457,10 @@ Weitere Punkte der Rollen-Prüfung (Koordination 27.10.2026, „A5, A9, A10: JA,
   * Es bleiben die eigenen Kommunikations-Quittungen: `nachrichten`, `meldungen`, `lesequittung`, `berichte_lesen`.
   * Entzogen werden `ln_anforderung`, `dokumentation`, `koordination` und `dokument-senden` (030300 ③).
   * **Baustellenkontrolle (Inhaber 27.10.2026: „QM behält Baustellenkontrollen, QM bekommt NICHT durchfuehrung“):** Korrektur nach Messung (Wortlaut 236 / 250 ⑤): Die Baustellenkontrolle ist das Phase-C-Schirm der Akte — Knopf für alle Profile, „ouvrir la Kontrolle n’est PAS un domaine“; sie schreibt über `akte` (QM hat es), das Abzeichnen eines Checklisten-Punktes über `projekte`. `kontrolleRepository` (`state:elkontrolle`, `durchfuehrung`) ist die Präsenzkontrolle des Einsatzleiters — NICHT die Baustellenkontrolle. Der zwischenzeitliche Bereich `schreiben.baustellenkontrolle` (030600) ist deshalb zurückgenommen. Offen: QM ohne `projekte` kann Checklisten-Punkte nicht abzeichnen.
+  * **A14 Checklisten-Punkt abzeichnen (Koordinator 27.10.2026, Note 29 „wer kontrolliert hat, zeichnet ab“):** eigener schmaler Bereich `schreiben.checkliste_abzeichnen` = heutige `projekte`-Halter (Administrator, GF, Statistiker, Projektmanager) + QM (Migration 20261028030900). `aktenRepository.punktGeprueft` und das Phase-C-Schirm prüfen diesen Bereich; Server-Matrix `state:akten` = projekte ∪ checkliste_abzeichnen (der Server sieht nur den Schlüssel). Die Ableitung der Matrix kennt die Hand-Garde als verifizierte Paarung (`HANDGARDE`, Beleg im Quelltext). Bank ⑨d: QM ja, Kraftstoff/Teamleiter nein, Projektmanager ja.
+  * **QM ohne personenbezogene Ganz-Zeilen (Koordinator 27.10.2026):** 030300 ② gibt QM kein `personal.*`, `lohn.*`, `lohnsatz.*`, `*gesundheit*`, `*medizin*` (Menüs ausgenommen). Gemessen vorher: QM hatte `personal.select` (ganze Akte, Geburtstag/Notfall in den Stammdaten) und `lohn.select`. Die Akte liest QM über `personal.akte_lesen` (030800, Projektion 040820 von RLS-Lesen).
+  * **QM-Schreibbereiche (Koordinator 27.10.2026):** QM behält `dokumentation` und `koordination` (Audit-Probe, Nachfassen, Qualitätsbericht — gemessen: ohne sie brechen QM-eigene Gesten); ohne `ln_anforderung` und `dokument-senden`.
+  * **dateien.select an Postfach/Datencenter (27.10.2026):** gekoppelt, seit 040790 (Register folgt den Dateiregeln) und 040800 (Gesundheit scharf) im Stand sind.
   * **Personalakte für QM (Inhaber, 27.10.2026, r32):** „LESEN, aber OHNE € und OHNE Gesundheit“. `personal.select` gibt heute die ganze Zeile `state:personalakte` — QM bekommt es daher NICHT (030300 ② Ausnahme + Löschen). Die Projektion (Akte ohne €/Gesundheit, eigenes Recht) baut RLS-Lesen in ihrer Lesematrix; danach wird QM mit diesem Recht gesät.
   * **A7-Rest „Alle Aufgaben“ (todosall):** `todos.uebersicht` ist KEIN Leserecht (gibt auch UPDATE auf alle Aufgaben und Schreiben in den fünf Tochtertabellen). Daher eigenes Leserecht `todos.alle_lesen` (Migration 20261028030700): nur die SELECT-Policies von `todos` und Töchtern nehmen es an; gekoppelt an das Menü `todosall`. Bank ⑨c: Menü-Halter = Leserecht-Halter, QM liest fremde Aufgabe, ändert sie nicht.
   * **A11 Diagnose (QM, nurLesen):** der Server verbirgt `backup:*` (config.write); die Ansicht sagt jetzt „Inhalt nur für den Administrator“ statt „—“. Bank: w4-diagnose-sicherung-nur-admin.

@@ -235,6 +235,9 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       // Wochenplan : deux ecrans que les quatorze voient, la clause ci-dessous
       // le verifie d elle-meme.
       akte: ["postfach", "plan"],
+      // 27.10.2026 (W4, A14, coordination) : cocher un point de la Checkliste — le même écran Phase C
+      // que l'Akte (Schicht du plan, Baustellen-Postfach) ; porteurs de projekte + qm.
+      checkliste_abzeichnen: ["postfach", "plan"],
       // 30.09.2026, Wortlaut 251 — envoyer un document dans l app, les
       // quatorze profils. Le geste vit dans la Dokument-Ansicht de la phase C,
       // qui s ouvre depuis le Baustellen-Postfach et depuis le Schicht-Detail
@@ -580,7 +583,9 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // « il doi avoir tout les outils necessaires pour preparer un audit de la
     // DB ». Le domaine garde la Mappe seule (perimetre, constats a la main,
     // Gleissicherung saisie) et aucun effet ; master, chefin, qm.
-    expect(BEREICHE.length).toBe(51);  // 51 depuis « nachfassen » (22.10, §0 bis l.280)
+    // 27.10.2026 (W4, A14) : cinquante-deux, + `checkliste_abzeichnen` (Note 29, « QM behält seine Kontrollen »).
+    expect(BEREICHE.length).toBe(52);  // 51 depuis « nachfassen » (22.10, §0 bis l.280), 52 le 27.10
+    expect(BEREICHE).toContain("checkliste_abzeichnen");
     expect(BEREICHE).toContain("audit_mappe");
     expect(BEREICHE).toContain("nichtkonformitaet_massnahme");
     expect(BEREICHE).toContain("dokument_archivieren");
@@ -674,9 +679,9 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // du jour : « il les recoit et les bearbeiten sous le controle du
     // Qualitätsmanager. »
     // 08.10.2026, clause 396 : cinquante depuis `audit_mappe` (l Audit-Mappe).
-    expect(audit.find((a) => a.profil === "master").schreibt).toBe(51);  // +« nachfassen »
+    expect(audit.find((a) => a.profil === "master").schreibt).toBe(52);  // +« nachfassen », + checkliste_abzeichnen (27.10.2026)
     // Les deux qui ecrivent PARTOUT sont donc a 50, et ce sont toujours les memes deux.
-    expect(audit.filter((a) => a.schreibt === 51).map((a) => a.profil)).toEqual(["master", "chefin"]);
+    expect(audit.filter((a) => a.schreibt === 52).map((a) => a.profil)).toEqual(["master", "chefin"]);
     // …et personne d autre ne s en approche : le troisieme au classement reste
     // loin derriere,  ne lui ayant valu qu UN domaine de plus.
     // 29.09.2026, update 17 : le Teamleiter passe de vingt-deux a vingt-trois

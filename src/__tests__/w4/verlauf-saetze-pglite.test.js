@@ -85,11 +85,13 @@ describe("W4 · Verlauf sans montants, taux nommés", () => {
     expect(pol).toMatch(/lohnsatz\.select/);
     expect(pol).toMatch(/lohn\.saetze_lesen/);
     // 27.10.2026 (A5) : qm n'a plus le droit ; le rendre est UNE ligne, et la retirer referme.
-    await q("insert into public.role_permissions (rolle, permission) values ('qualitaetsmanagement', 'lohn.saetze_lesen')");
+    // 27.10.2026 (coordination) : QM n'a plus non plus lohn.select (« lohn.* für QM ausnehmen ») — le
+    // rendre est donc DEUX lignes, la clé de paie (lohn.select) et le taux (lohn.saetze_lesen).
+    await q("insert into public.role_permissions (rolle, permission) values ('qualitaetsmanagement', 'lohn.saetze_lesen'), ('qualitaetsmanagement', 'lohn.select') on conflict do nothing");
     try {
       expect(await liest(DU.qm, "state:lohnkonditionen")).toBe(true);
     } finally {
-      await q("delete from public.role_permissions where rolle = 'qualitaetsmanagement' and permission = 'lohn.saetze_lesen'");
+      await q("delete from public.role_permissions where rolle = 'qualitaetsmanagement' and permission in ('lohn.saetze_lesen', 'lohn.select')");
     }
     expect(await liest(DU.qm, "state:lohnkonditionen")).toBe(false);
     expect(await liest(DU.lohn, "state:lohnsaetze")).toBe(true);
