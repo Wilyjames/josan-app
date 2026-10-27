@@ -1643,7 +1643,7 @@ export function rueckzahlungsFaelle({ anfragen = [], weeks = [], rueckzahlungen 
         grund = "nicht_durchgefuehrt"; // Bloc 17 : « non exécutée »
     }
     if (!grund) continue;
-    const betrag = (a.betragFreigegeben != null ? +a.betragFreigegeben : betragDerAnfrage(a)) + verbuchteBelegDifferenz(a.beleg); // 27.10.2026 (défaut 1) : l'écart du Beleg est déjà au compte — on ne réclame que le reste
+    const betrag = rueckforderungBetrag(a, a.beleg); // 27.10.2026 (défaut 1) : l'écart du Beleg est déjà au compte — on ne réclame que le reste
     if (!(betrag > 0)) continue;
     out.push({ anfrage: a, grund, grundLabel: RUECKZAHLUNG_GRUND[grund], betrag: Math.round(betrag * 100) / 100 });
   }
@@ -1843,4 +1843,20 @@ export function freigabeZielFehler(fuelreq, belegId, rec) {
   if (!aus.length) return null;
   return "Dieser Tankbeleg ist nur für die freigegebenen Baustellen verwendbar — nicht für "
     + aus.map((z) => clean(z.baustelle) || z.baustelleKey).join(", ");
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 — UNE RÉCLAMATION, UNE RÈGLE (Inhaber-Entscheide Kraftstoff,
+//  coordinateur : « celle dont la Lohn-Aufrechnung a besoin, et qu'elle soit
+//  la seule »). Ce qu'une demande tombée réclame : le montant LIBÉRÉ — l'argent
+//  envoyé ET la dette ancienne que la libération a compensée
+//  (`aufrechnung`) —, moins l'écart du Beleg déjà porté au compte. C'est le
+//  chiffre de la Rückzahlung, donc de sa ligne de paie (Entscheid 1) ; et c'est
+//  désormais celui de « fehlendes Geld », qui ne réclamait que l'argent envoyé :
+//  la dette compensée restait éteinte pour un trajet qui n'a pas eu lieu.
+// ------------------------------------------------------------
+export function rueckforderungBetrag(anfrage, beleg) {
+  const a = anfrage || {};
+  const basis = a.betragFreigegeben != null ? +a.betragFreigegeben : betragDerAnfrage(a);
+  return rund2((Number.isFinite(basis) ? basis : 0) + verbuchteBelegDifferenz(beleg));
 }
