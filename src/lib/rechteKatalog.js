@@ -14,7 +14,7 @@
 // ============================================================
 import {
   SCHREIB_BEREICHE, ALLE_PROFILE, DISPO_ALLOW, unentziehbar, BILANZ_SECS, ROLE_TOPICS, TOPICS,
-  DARF_RECHTE_AENDERN, LOHN_JE_PERSON, MITARBEITER_WRITE_SERVER, DOKUMENTREGEL_ROLLEN,
+  DARF_RECHTE_AENDERN, BETRIEBSREGELN_ROLLEN, LOHN_JE_PERSON, MITARBEITER_WRITE_SERVER, DOKUMENTREGEL_ROLLEN,
 } from "./roles.js";
 
 /** Les menus de la Disposition (NAVG, legacy/App.jsx) : vue → [libellé, groupe]. */
@@ -75,8 +75,11 @@ const BEREICH_GRUPPE = {
 /** Les droits SPÉCIAUX : une décision qui n'est ni un menu ni un domaine. */
 export const SONDERRECHTE = Object.freeze([
   { recht: "rechte.write", gruppe: "Rechte", label: "Rechte ändern",
-    erklaerung: "Darf diese Rechte-Tabelle ändern (Haken setzen und entfernen). Der Administrator behält dieses Recht immer.",
+    erklaerung: "Darf diese Rechte-Tabelle ändern. Nur der Administrator — fest, in der Tabelle nicht einstellbar (Inhaber-Entscheid 27.10.2026).",
     standard: DARF_RECHTE_AENDERN },
+  { recht: "sonder.betriebsregeln", gruppe: "Rechte", label: "Betriebsregeln einstellen",
+    erklaerung: "Stellt die Betriebsregeln in den Stammdaten ein: eigene Funktionen, Doppelfunktionen, Kombinationen, Vorschau-Horizont.",
+    standard: BETRIEBSREGELN_ROLLEN },
   { recht: "sonder.vollzugriff", gruppe: "Rechte", label: "Voller Zugriff (Administrator-Ebene)",
     erklaerung: "Sieht und bedient die Administrator-Funktionen der Oberfläche (Zugänge, Hausstandard, Sicherungen).",
     standard: ["master", "chefin"] },

@@ -21,11 +21,11 @@ import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 import {
   ALLE_PROFILE, schreibRollen, ansichtenVon, bilanzAbschnitte, themenVon, istAdmin, siehtLohnJePerson,
-  fichenServerLesbar, darfDokumentRegel, darfMitarbeiterEinladen, darfRechteAendern, SCHREIB_BEREICHE,
+  fichenServerLesbar, darfDokumentRegel, darfMitarbeiterEinladen, darfRechteAendern, darfBetriebsregeln, SCHREIB_BEREICHE,
 } from "../../lib/roles.js";
 import { rechteKatalog } from "../../lib/rechteKatalog.js";
 import { setRechteZeilen, DROLE_ZU_ROLLE } from "../../lib/rechteSpeicher.js";
-import { saatBlock, saatAusMigration } from "../../../scripts/w4/rechte-saat.mjs";
+import { saatBlock, saatAusMigration, SERVER_VORHANDEN } from "../../../scripts/w4/rechte-saat.mjs";
 
 const NEU = "20261027100000_w4_rechte_einheit.sql";
 const ENTSCHEID = "20261027100100_w4_rechte_inhaber_entscheide.sql";
@@ -93,7 +93,9 @@ describe("W4 — eine Quelle für alle Rechte", () => {
 
   it("① Alt = Neu, je Rolle und je Schlüssel (Surcharge der Stammdaten inklusive)", () => {
     const abw = [];
-    for (const e of rechteKatalog()) {
+    // Les droits serveur historiques (rechte.write, mitarbeiter.write) ne sont
+    // pas ressemés : leur égalité est le test suivant, ligne à ligne.
+    for (const e of rechteKatalog().filter((x) => !SERVER_VORHANDEN.has(x.recht))) {
       for (const d of ROLLEN) {
         const alt = e.art === "schreiben"
           ? schreibRollen(e.recht.slice(10), OVERRIDE).includes(d)
@@ -116,7 +118,7 @@ describe("W4 — eine Quelle für alle Rechte", () => {
   it("② der Bildschirm antwortet mit geladener Tabelle wie der Code vorher", () => {
     const urteile = () => Object.fromEntries(ALLE_PROFILE.map((d) => [d, JSON.stringify({
       a: ansichtenVon(d), b: bilanzAbschnitte(d), t: themenVon(d), i: istAdmin(d), l: siehtLohnJePerson(d),
-      f: fichenServerLesbar(d), r: darfDokumentRegel(d), e: darfMitarbeiterEinladen(d), x: darfRechteAendern(d),
+      f: fichenServerLesbar(d), r: darfDokumentRegel(d), e: darfMitarbeiterEinladen(d), x: darfBetriebsregeln(d),
       s: Object.keys(SCHREIB_BEREICHE).map((b) => [...schreibRollen(b, OVERRIDE)].sort().join()),
     })]));
     setRechteZeilen([]);
@@ -139,7 +141,9 @@ describe("W4 — eine Quelle für alle Rechte", () => {
 
   it("④ Selbstaussperrung, Administrator und letzte Rolle sind unmöglich", async () => {
     expect(await fehler(setzen(TL, "teamleiter", [{ rolle: "teamleiter", recht: "rechte.write", an: false }])))
-      .toMatch(/aussperren/);
+      .toMatch(/nur der Administrator/);
+    expect(await fehler(setzen(ADMIN, "administrator", [{ rolle: "lohn", recht: "rechte.write", an: true }])), "niemand bekommt es")
+      .toMatch(/nur der Administrator/);
     expect(await fehler(setzen(TL, "teamleiter", [{ rolle: "teamleiter", recht: "ansicht.stamm", an: false }])))
       .toMatch(/aussperren/);
     expect(await fehler(setzen(TL, "teamleiter", [{ rolle: "administrator", recht: "schreiben.plan", an: false }])))
@@ -175,5 +179,15 @@ describe("W4 — eine Quelle für alle Rechte", () => {
     expect(await rollen("sonder.verdienst_je_person")).toEqual(["administrator", "geschaeftsfuehrung", "lohn"]);
     expect(await rollen("sonder.verdienst_eigen")).not.toContain("mitarbeiter");
     expect(await rollen("sonder.fuehrerschein_pflegen")).toContain("fuhrpark");
+    // Inhaber 27.10.2026 : « La modification des droits dans l'app doit être EXCLUSIVEMENT réservée à l'admin. »
+    expect(await rollen("rechte.write")).toEqual(["administrator"]);
+    expect(await fehler(setzen(TL, "teamleiter", [{ rolle: "kraftstoff", recht: "schreiben.projekte", an: true }])))
+      .toMatch(/Rechte ändern/);
+    const chefin = await als("geschaeftsfuehrung", TL, () => q("select public.hat_recht('rechte.write') as v"));
+    expect(chefin[0].v).toBe(false);
+    setRechteZeilen(await q("select rolle::text as rolle, permission from public.role_permissions"));
+    expect(["master", "chefin", "teamleiter"].map(darfRechteAendern)).toEqual([true, false, false]);
+    expect(darfBetriebsregeln("teamleiter"), "les règles d'exploitation ne bougent pas").toBe(true);
+    setRechteZeilen([]);
   });
 });

@@ -30,8 +30,7 @@ import { describe, it, expect } from "vitest";
 import {
   SCHREIB_BEREICHE, DARF_RECHTE_AENDERN, DISPO_ALLOW,
   schreibRollen, darfSchreiben, unentziehbar, schreibRechteFehler,
-  istProfil, ansichtenVon, startAnsicht,
-} from "../roles.js";
+  istProfil, ansichtenVon, startAnsicht, BETRIEBSREGELN_ROLLEN } from "../roles.js";
 import { LN_ENTSCHEIDER_STANDARD } from "../../modules/ln/managementRepository.js";
 import { EINSATZ_FREIGABE_ROLLEN } from "../../modules/verwaltung/repository.js";
 
@@ -145,7 +144,9 @@ describe("les deux domaines respectent le contrat de la table", () => {
 
 describe("③ « stamm » pour le Teamleiter — le droit existait, l'écran était fermé", () => {
   it("le constat : il PEUT changer les règles, l'écran qui les porte le laisse passer", () => {
-    expect(DARF_RECHTE_AENDERN, "le Wortlaut le nomme").toContain("teamleiter");
+    // 27.10.2026 · INHABER (W4) : « La modification des droits dans l'app doit être EXCLUSIVEMENT réservée à l'admin. » — remplace l'ordre du 24.10 pour CHANGER LES DROITS (DARF_RECHTE_AENDERN = master seul) ; les trois profils gardent les règles d'exploitation (BETRIEBSREGELN_ROLLEN).
+    expect(DARF_RECHTE_AENDERN, "Inhaber 27.10 : plus le Teamleiter").not.toContain("teamleiter");
+    expect(BETRIEBSREGELN_ROLLEN, "les règles d'exploitation lui restent").toContain("teamleiter");
   });
 
   it("il atteint enfin l'écran des Stammdaten", () => {

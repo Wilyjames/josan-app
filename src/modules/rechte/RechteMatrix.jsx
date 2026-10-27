@@ -60,7 +60,8 @@ export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s
     setLaeuft("");
   };
 
-  const gesperrt = (e) => rolle === "master" || (e.unentziehbar || []).includes(rolle);
+  // `rechte.write` : Administrator seul, fixe (Inhaber 27.10.2026) — jamais une case.
+  const gesperrt = (e) => e.recht === "rechte.write" || rolle === "master" || (e.unentziehbar || []).includes(rolle);
   const anzahl = katalog.filter((e) => hat(e.recht, rolle)).length;
 
   return (
@@ -94,7 +95,7 @@ export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s
               return (
                 <li key={e.recht} style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
                   <input type="checkbox" data-anker={"recht." + e.recht + "." + rolle} checked={an}
-                    disabled={!darf || laeuft === e.recht || (an && gesperrt(e))}
+                    disabled={!darf || laeuft === e.recht || (an && gesperrt(e)) || e.recht === "rechte.write"}
                     onChange={(ev) => umschalten(e, ev.target.checked)} style={{ marginTop: 3 }} />
                   <div style={{ minWidth: 0 }}>
                     <div><b>{tt(e.label)}</b> <code className="muted" style={{ fontSize: "0.8em" }}>{e.recht}</code></div>

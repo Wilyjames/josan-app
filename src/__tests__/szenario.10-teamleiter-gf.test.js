@@ -24,7 +24,7 @@ import { notationRepository } from "../modules/notation/repository.js";
 import { verwaltungRepository } from "../modules/verwaltung/repository.js";
 import { nichtPlanbar } from "../modules/verwaltung/logic.js";
 import { materialRepository } from "../modules/material/repository.js";
-import { schreibRollen, darfSchreiben, DARF_RECHTE_AENDERN } from "../lib/roles.js";
+import { schreibRollen, darfSchreiben, DARF_RECHTE_AENDERN, BETRIEBSREGELN_ROLLEN } from "../lib/roles.js";
 import { stellungnahmenFuerBaustelle } from "../modules/notation/logic.js";
 
 const TL = "teamleiter";
@@ -175,7 +175,8 @@ describe("Szenario 10A — Teamleiter : la semaine de coordination, seul", () =>
     expect(ko.ziele.map((x) => x.id), "…et un supprimé").not.toContain(ziele[4].id);
 
     // ⑮ il change les droits d'écriture : Material au Kraftstoff
-    expect(DARF_RECHTE_AENDERN, "⑮ il en a le droit").toContain(TL);
+    // 27.10.2026 · INHABER (W4) : « La modification des droits dans l'app doit être EXCLUSIVEMENT réservée à l'admin. » — remplace l'ordre du 24.10 pour CHANGER LES DROITS (DARF_RECHTE_AENDERN = master seul) ; les trois profils gardent les règles d'exploitation (BETRIEBSREGELN_ROLLEN).
+    expect(DARF_RECHTE_AENDERN, "⑮ il ne l'a plus (Inhaber 27.10)").not.toContain(TL);
     const ov = { material: ["material", "einsatzleiter", "kraftstoff"] };
     expect(darfSchreiben("material", "kraftstoff", ov), "le Kraftstoff peut désormais").toBe(true);
     expect(schreibRollen("material", ov), "…et l'Administrator reste toujours").toContain("master");
@@ -383,7 +384,8 @@ describe("Szenario 11A — Geschäftsführung : le lundi matin, seule", () => {
     expect(letzteBerichte(ko.berichte).get(GF), "⑬ sa synthèse est enregistrée").toBeTruthy();
 
     // ⑭ elle change les droits d'écriture d'un service
-    expect(DARF_RECHTE_AENDERN, "⑭ elle en a le droit").toContain(GF);
+    // 27.10.2026 · INHABER (W4) : « La modification des droits dans l'app doit être EXCLUSIVEMENT réservée à l'admin. » — remplace l'ordre du 24.10 pour CHANGER LES DROITS (DARF_RECHTE_AENDERN = master seul) ; les trois profils gardent les règles d'exploitation (BETRIEBSREGELN_ROLLEN).
+    expect(DARF_RECHTE_AENDERN, "⑭ elle ne l'a plus (Inhaber 27.10)").not.toContain(GF);
     expect(darfSchreiben("plan", "kraftstoff", { plan: ["einsatzleiter", "kraftstoff"] })).toBe(true);
 
     // ⑮⑯ notes et Stellungnahmen : elle les voit, le MA ne voit pas sa note

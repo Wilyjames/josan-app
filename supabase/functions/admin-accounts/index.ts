@@ -146,6 +146,25 @@ Deno.serve(async (req) => {
     if (!isAdmin && action === "invite" && body.role !== "mitarbeiter")
       return json({ error: "Dieses Profil darf nur Mitarbeiter einladen — Dispositions-Rollen lädt die Geschäftsführung ein." }, 403);
 
+    // ============================================================
+    //  27.10.2026 · INHABER (W4) — « La modification des droits dans l'app doit
+    //  être EXCLUSIVEMENT réservée à l'admin. » Donner ou retirer le profil
+    //  Administrator (master), c'est donner ou retirer TOUS les droits : sans
+    //  cette garde, la Geschäftsführung (isAdmin) se nommait elle-même master
+    //  par setDroles et contournait la décision. Seul qui porte `rechte.write`
+    //  (= l'Administrator) change le statut master d'un compte.
+    // ============================================================
+    if (action === "invite" || action === "setRole" || action === "setDroles") {
+      const nachher = [body.drole, ...(Array.isArray(body.droles) ? body.droles : [])].includes("master");
+      let vorher = false;
+      if (body.userId) {
+        const { data: z } = await admin.from("profiles").select("drole,droles").eq("id", body.userId).maybeSingle();
+        vorher = [z?.drole, ...(Array.isArray(z?.droles) ? z.droles : [])].includes("master");
+      }
+      if (nachher !== vorher && !(await rechtFuer("rechte.write", meineRollen.includes("master"))))
+        return json({ error: "Die Rolle Administrator vergibt und entzieht nur der Administrator.", grund: "nur_administrator" }, 403);
+    }
+
     // Rôles Disposition valides (multi-profils inclus). Doit rester aligné avec
     // DISPO_ALLOW côté client (roles.js).
     // 06.08 (n°108) : + "projektmanager" — son absence faisait échouer

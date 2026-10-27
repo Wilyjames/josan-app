@@ -36,7 +36,8 @@ describe("W4 — hatRecht", () => {
     expect(liveRollen("ansicht.plan")).toBe(null);
     expect(ansichtenVon("lohn")).toEqual(DISPO_ALLOW.lohn);
     expect(istAdmin("chefin")).toBe(true);
-    expect(darfRechteAendern("teamleiter")).toBe(true);
+    expect(darfRechteAendern("teamleiter"), "Inhaber 27.10.2026 : Administrator seul").toBe(false);
+    expect(darfRechteAendern("master")).toBe(true);
   });
 
   it("le menu suit `ansicht.<vue>` : retirer et accorder", () => {

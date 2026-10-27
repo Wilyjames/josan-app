@@ -171,7 +171,8 @@ on conflict (tabelle) do update
 -- ③ ---------------------------------------------------------------------------
 -- >>> W4-SAAT (generiert: node scripts/w4/rechte-saat.mjs — nicht von Hand ändern)
 insert into public.rechte_katalog (recht, art, gruppe, label, erklaerung, standard, unentziehbar) values
-  ('rechte.write', 'sonder', 'Rechte', 'Rechte ändern', 'Darf diese Rechte-Tabelle ändern (Haken setzen und entfernen). Der Administrator behält dieses Recht immer.', array['master', 'chefin', 'teamleiter']::text[], array['master']::text[]),
+  ('rechte.write', 'sonder', 'Rechte', 'Rechte ändern', 'Darf diese Rechte-Tabelle ändern. Nur der Administrator — fest, in der Tabelle nicht einstellbar (Inhaber-Entscheid 27.10.2026).', array['master']::text[], array['master']::text[]),
+  ('sonder.betriebsregeln', 'sonder', 'Rechte', 'Betriebsregeln einstellen', 'Stellt die Betriebsregeln in den Stammdaten ein: eigene Funktionen, Doppelfunktionen, Kombinationen, Vorschau-Horizont.', array['master', 'chefin', 'teamleiter']::text[], array['master']::text[]),
   ('sonder.vollzugriff', 'sonder', 'Rechte', 'Voller Zugriff (Administrator-Ebene)', 'Sieht und bedient die Administrator-Funktionen der Oberfläche (Zugänge, Hausstandard, Sicherungen).', array['master', 'chefin']::text[], array['master']::text[]),
   ('sonder.verdienst_je_person', 'sonder', 'Lohn', 'Verdienst € je Person sehen', 'Sieht Lohn- und Verdienstbeträge in Euro für einzelne Personen. Stunden je Person und Kosten je Baustelle bleiben für die anderen sichtbar.', array['master', 'chefin', 'lohn']::text[], array['master']::text[]),
   ('sonder.verdienst_eigen', 'sonder', 'Lohn', 'Eigenen Verdienst in € sehen (Mitarbeiter-App)', 'Der Mitarbeiter sieht in seiner App die Euro-Beträge seines eigenen Verdienstes.', array['mitarbeiter']::text[], array['master']::text[]),
@@ -316,6 +317,9 @@ insert into public.rechte_katalog (recht, art, gruppe, label, erklaerung, standa
 on conflict (recht) do update set art = excluded.art, gruppe = excluded.gruppe, label = excluded.label,
   erklaerung = excluded.erklaerung, standard = excluded.standard, unentziehbar = excluded.unentziehbar;
 insert into public.role_permissions (rolle, permission) values
+  ('administrator', 'sonder.betriebsregeln'),
+  ('geschaeftsfuehrung', 'sonder.betriebsregeln'),
+  ('teamleiter', 'sonder.betriebsregeln'),
   ('administrator', 'sonder.vollzugriff'),
   ('geschaeftsfuehrung', 'sonder.vollzugriff'),
   ('administrator', 'sonder.verdienst_je_person'),
@@ -1238,6 +1242,12 @@ begin
     v_an := coalesce((e ->> 'an')::boolean, false);
     if v_recht is null or not exists (select 1 from public.rechte_katalog k where k.recht = v_recht) then
       raise exception 'Unbekanntes Recht: %', coalesce(v_recht, '—') using errcode = '22023';
+    end if;
+    -- Inhaber, 27.10.2026 : « La modification des droits dans l'app doit être
+    -- EXCLUSIVEMENT réservée à l'admin. » Le droit de changer les droits ne se
+    -- règle donc pas lui-même : personne ne se le donne, personne ne le reçoit.
+    if v_recht = 'rechte.write' then
+      raise exception '„Rechte ändern“ hat nur der Administrator — fest, nicht einstellbar.' using errcode = '42501';
     end if;
     if v_an then
       insert into public.role_permissions (rolle, permission) values (v_rolle, v_recht)
