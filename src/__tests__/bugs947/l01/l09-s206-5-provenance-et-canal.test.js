@@ -89,7 +89,7 @@ describe("② S206-5 — la provenance nomme enfin la bonne plume", () => {
     expect(SRC).toContain("kanal = \"einsatzleiter\"");
     // et desormais les DEUX appels de `App.jsx` le disent :
     expect(APP).toContain("akteur:zbAkteur(),rolle:zbRolle(),kanal:zeitKanal(session),...(kontext||{})});");
-    expect(APP).toContain("akteur:zbAkteur(),rolle:zbRolle(),kanal:zeitKanal(session)});");
+    expect(APP).toContain("akteur:zbAkteur(),rolle:zbRolle(),kanal:zeitKanal(session),grund:grund||\"\"});");   // 27.10.2026 : le motif du mois clos voyage aussi (ist-eine-regel-drei-schirme)
     expect(APP).not.toContain("akteur:zbAkteur(),rolle:zbRolle()});");
   });
 

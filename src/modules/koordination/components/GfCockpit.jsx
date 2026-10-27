@@ -862,7 +862,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
   // ------------------------------------------------------------
   const archivieren = async (b) => {
     try {
-      await ko.berichtArchivieren({ id: b.id, rolle: akteur });
+      await ko.berichtArchivieren({ id: b.id, akteur: wer, rolle: akteur });   // 27.10.2026 : la personne signe, comme chez le Teamleiter (BUGS-947 S141-6, qui n'avait corrigé que la copie de TeamleiterBereich)
       toast && toast("✓ " + tt("Bericht archiviert"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -877,7 +877,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
     // `eingabe` → la réponse est `{ ok, text }`, jamais la chaîne nue.
     if (!a || !a.ok || !String(a.text || "").trim()) return;
     try {
-      await ko.berichtWiederherstellen({ id: b.id, grund: a.text, rolle: akteur });
+      await ko.berichtWiederherstellen({ id: b.id, grund: a.text, akteur: wer, rolle: akteur });
       toast && toast("✓ " + tt("Bericht wiederhergestellt"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };

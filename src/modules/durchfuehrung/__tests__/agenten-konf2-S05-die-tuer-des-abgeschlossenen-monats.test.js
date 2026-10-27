@@ -236,7 +236,7 @@ describe("S05 KONF2 ③ — l'écran porte bien le nouvel ordre", () => {
     // n°239 non désarmé : la porte du mois clos existe et interroge.
     expect(PKX).toMatch(/if \(!imAbschluss\(g\)\) return true;/);
     // son second appelant n'a pas bougé (contrat booléen intact)
-    expect(PKX).toMatch(/&& !await korrekturFreigabe\(g, \{ feld: "ist_" \+ feld/);
+    expect(PKX).toMatch(/&& !\(frei = await korrekturFreigabe\(g, \{ feld: "ist_" \+ feld/);   // 27.10.2026 : toujours lu en booléen — la phrase est gardée pour la porte (ist-eine-regel-drei-schirme)
   });
 
   it("sur un mois clos on n'écrit toujours qu'UNE ligne de Verlauf", () => {

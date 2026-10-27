@@ -486,7 +486,7 @@ import { durchfuehrungRepository } from "../modules/durchfuehrung/repository.js"
 //  vit dans un module PUR (`einbindung.js`) et y est mesurée : une règle
 //  écrite dans ce fichier-ci n'aurait pas de banc, donc pas de preuve.
 // ============================================================
-import { zeitbefundRepository } from "../modules/zeitbefund/repository.js";
+import { zeitbefundRepository, abwesenheitMonatsWache } from "../modules/zeitbefund/repository.js";
 import { anwesenAuftrag, istAuftrag, einzelneAenderung } from "../modules/zeitbefund/einbindung.js";import { zeitKanal } from "../lib/bugs947/zeitKanal.js";
 // ============================================================
 //  30.09.2026 · I1 (update 16, Wortlaut 222 / 222 bis) — LE POINT DE LECTURE
@@ -2029,8 +2029,8 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     return zeitbefundRepository[a.befehl](a.args);
   };
   /** L'ordre d'une case d'heures réelles, joué par sa porte. */
-  const istDurchZeitbefund=(id,wert)=>{
-    const a=istAuftrag({wochen:zbWochen(),id,wert,akteur:zbAkteur(),rolle:zbRolle(),kanal:zeitKanal(session)});
+  const istDurchZeitbefund=(id,wert,grund)=>{
+    const a=istAuftrag({wochen:zbWochen(),id,wert,akteur:zbAkteur(),rolle:zbRolle(),kanal:zeitKanal(session),grund:grund||""});
     if(a.fehlt){console.info("[zeitbefund] state:ist bleibt beim alten Schreiber —",a.fehlt,"·",id);return null;}
     return zeitbefundRepository.istSetzen(a.args);
   };
@@ -2051,7 +2051,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     const einzeln=(opt&&opt.durchTor===false)?null:einzelneAenderung(alt,n);
     setIstS(n);
     if(einzeln){
-      const p=istDurchZeitbefund(einzeln.id,einzeln.wert);
+      const p=istDurchZeitbefund(einzeln.id,einzeln.wert,opt&&opt.grund);
       // Le verdict a la MÊME forme que celui de `spiegelSchreiben` (n°119) :
       // un appelant qui attend de savoir ne doit pas changer de langage selon
       // la plume qui a servi.
@@ -6433,7 +6433,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
               deux boutons décident d'un relevé d'heures qui ENTRE DANS LE LOHN.
               Le refus part avec sa raison ; l'acceptation nomme la personne et
               les heures qu'elle fait payer. */}
-          <button className="linkbtn" disabled={!(r.von&&r.bis)} title={!(r.von&&r.bis)?tt("Keine Ist-Zeiten erfasst — es gibt nichts zu bestätigen."):""} onClick={async()=>{if(!(r.von&&r.bis))return;const mkB=e&&e.date?monthKey(e.date):null;if(mkB&&await abschlussRepository.istGeschlossen(mkB))return;
+          <button className="linkbtn" disabled={!(r.von&&r.bis)} title={!(r.von&&r.bis)?tt("Keine Ist-Zeiten erfasst — es gibt nichts zu bestätigen."):""} onClick={async()=>{if(!(r.von&&r.bis))return;const mkB=e&&e.date?monthKey(e.date):null;if(mkB&&await abschlussRepository.istGeschlossen(mkB)){await frage({titel:tt("Monat abgeschlossen: keine Änderung mehr möglich."),text:`${e?e.name:id} · ${r.von||"—"}–${r.bis||"—"}`,gefahr:false,okLabel:tt("Schließen")});return;}
             if(!await frage({titel:tt("Ist-Zeiten bestätigen?"),
               text:`${e?e.name:id} · ${r.von}–${r.bis} (${fmtH(netMinutes(r.von,r.bis))})`,
               details:tt("Die bestätigten Ist-Zeiten fließen in den Lohn dieses Monats."),
@@ -6442,7 +6442,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
           {/* 05.09 (design premium) : le refus portait son rouge EN LIGNE — donc
               sans pendant sombre (#A2332F sur charbon ≈ 3:1). `.linkbtn.gefahr`
               porte les deux thèmes. */}
-          <button className="linkbtn gefahr" onClick={async()=>{
+          <button className="linkbtn gefahr" onClick={async()=>{const mkA=e&&e.date?monthKey(e.date):null;if(mkA&&await abschlussRepository.istGeschlossen(mkA)){await frage({titel:tt("Monat abgeschlossen: keine Änderung mehr möglich."),text:`${e?e.name:id} · ${r.von||"—"}–${r.bis||"—"}`,gefahr:false,okLabel:tt("Schließen")});return;}
             const a=await frage({titel:tt("Ist-Zeiten ablehnen?"),
               text:`${e?e.name:id} · ${r.von}–${r.bis} (${fmtH(netMinutes(r.von,r.bis))})`,
               details:tt("Die gemeldeten Zeiten zählen dann nicht für den Lohn. Der Mitarbeiter wird benachrichtigt."),
@@ -13297,7 +13297,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
       toast(ueberschneidungZeitraum(konflikt)+" — "+tt(ueberschneidungWort(konflikt)),"err");
       return;
     }
-    const sofort=darfEntscheiden(teTyp);
+    const sofort=darfEntscheiden(teTyp);if(sofort){try{await abwesenheitMonatsWache({von:teVon,bis:teBis||teVon,rolle:drole,grund:teNotiz});}catch(e){toast(tt(e.message),"err");return;}}   // 27.10.2026 : une absence accordée sur-le-champ passe le verrou du mois, comme celle de la Zeiterfassung
     const jetzt=new Date().toISOString();
     const basis=tt("telefonisch gemeldet")+" — "+tt("erfasst von")+" "+(DROLE_LABEL[drole]||drole);
     const neu={id:uid(),typ:teTyp,name:teName,status:sofort?"genehmigt":"eingereicht",
@@ -18962,12 +18962,12 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
       </div>}
       <div className="hint" style={{marginTop:10}}>{tt("Export enthält Stammdaten, alle Wochen (Marker-Struktur inkl. Treffpunkt & Ansprechpartner — re-importierbar) und eine flache Einsatzliste. „App-Datei mit Daten“: erzeugt eine HTML-Datei mit eingebettetem Plan — Mitarbeiter öffnen sie direkt und brauchen kein Excel; Rollen- und Master-PIN werden dabei entfernt.")}</div></Sec>
     <Sec n="€" t="PARAMETER"><div className="param-grid">
-      <label className="lbl">{tt("Verbrauch l/100 km")}<input className="inp" type="number" value={sd.verbrauch}
-        onChange={e=>setStammdaten({...sd,verbrauch:e.target.value===""?"":+e.target.value})}/></label>
-      <label className="lbl">{tt("Verbrauch Bus l/100 km")}<input className="inp" type="number" step="0.1" value={sd.verbrauchBus??12}
-        onChange={e=>setStammdaten({...sd,verbrauchBus:+e.target.value||12})}/></label>
-      <label className="lbl">{tt("Kraftstoffpreis €/l")}<input className="inp" type="number" step="0.01" value={sd.preis}
-        onChange={e=>setStammdaten({...sd,preis:e.target.value===""?"":+e.target.value})}/></label>
+      <label className="lbl">{tt("Verbrauch l/100 km")}<input className="inp" type="number" value={sd.verbrauch} readOnly disabled title={tt("Wird im Modul Kraftstoff geändert (Auswertung › Woche)")}
+        />{/* 27.10.2026 · ORDRE DE WILFRID (« rien ne doit être redondant », choix « module Carburant ») : ces trois valeurs ne se modifient plus qu'au module Kraftstoff ; ici on les LIT */}</label>
+      <label className="lbl">{tt("Verbrauch Bus l/100 km")}<input className="inp" type="number" step="0.1" value={sd.verbrauchBus??12} readOnly disabled title={tt("Wird im Modul Kraftstoff geändert (Auswertung › Woche)")}
+        /></label>
+      <label className="lbl">{tt("Kraftstoffpreis €/l")}<input className="inp" type="number" step="0.01" value={sd.preis} readOnly disabled title={tt("Wird im Modul Kraftstoff geändert (Auswertung › Woche)")}
+        /></label><div className="hint" data-anker="stamm.kraftstoff-parameter-lesend">{tt("Verbrauch und Kraftstoffpreis werden im Modul Kraftstoff geändert (Auswertung › Woche).")}{onZiel&&<> <button className="linkbtn" onClick={()=>onZiel({view:"fuel"})}>{tt("→ Kraftstoff")}</button></>}</div>
       <label className="lbl">{tt("Telefon Chefin (WhatsApp-Berichte)")}<input className="inp" value={sd.chefTel||""} placeholder="+49 …"
         onChange={e=>setStammdaten({...sd,chefTel:e.target.value})}/></label>
       <label className="lbl">{tt("Ziel-Stunden/Woche (Auslastung)")}<input className="inp" type="number" value={sd.zielStunden||40}

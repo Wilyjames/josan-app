@@ -47,7 +47,7 @@ import {
   erloesStufenJeBaustelle, lueckenJeBaustelle, vollstaendigkeit, defizitUrteil,
   herkunft, betragWort, beitragsRangliste, vergleichsReferenz, VERGLEICH_NENNER,
   NENNER_WORT, reihen, REIHEN_ACHSEN, budgetAbweichung, szenarioRechnen,
-  ursacheArt, befundFehler, doppelVerdacht, nennerWert,
+  ursacheArt, befundFehler, doppelVerdacht, nennerWert, DEFIZIT_SEL, startBaustelle,
 } from "../wirtschaft.js";
 
 /** Les profils qui peuvent PORTER un Befund (koordination/logic.js#KOORD_ROLLEN,
@@ -145,8 +145,8 @@ function WirtschaftInhalt({ ctx }) {
   const akteur = drole || "Statistiker";
 
   const [sel, setSel] = useState(() => {
-    const defizit = zeilen.find((r) => r.defizit) || zeilen.find((r) => r.erloesFehlt);
-    return (defizit || zeilen[0] || { baustelle: "" }).baustelle;
+    let gemerkt = ""; try { gemerkt = sessionStorage.getItem(DEFIZIT_SEL) || ""; } catch { /* noop */ }   // 27.10.2026 : « Analysieren » de la Rentabilität
+    return startBaustelle(zeilen, gemerkt);
   });
   const [nenner, setNenner] = useState("einsatztag");
   const [achse, setAchse] = useState("monat");
