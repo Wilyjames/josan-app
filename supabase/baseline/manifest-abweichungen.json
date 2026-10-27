@@ -1170,6 +1170,13 @@
     "20261027040700": [
       "funktion:app_state_datei_gesundheit(p_key text)",
       "koerper:app_state_datei_gesundheit(p_key text)"
+    ],
+    "20261027110000": [
+      "funktion:app_state_luecken_rechte(p_key text)",
+      "funktion:app_state_luecken_urteil(p_key text)",
+      "koerper:app_state_luecken_rechte(p_key text)",
+      "koerper:app_state_luecken_urteil(p_key text)",
+      "koerper:app_state_schreibbar(p_key text)"
     ]
   }
 }

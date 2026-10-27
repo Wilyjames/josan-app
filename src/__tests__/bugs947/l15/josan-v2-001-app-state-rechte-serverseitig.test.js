@@ -273,8 +273,12 @@ describe("JOSAN-V2-001 — la matrice des droits d'ecriture, cote serveur", () =
       .toMatch(/uebersicht/);
     const dans = await q("select 1 from public.app_state_schreibmatrix where grundschluessel = 'state:material'");
     expect(dans.length, "state:material doit rester hors matrice tant que uebersicht ecrit").toBe(0);
+    // 27.10.2026 (Release 3.1, Befund A1) — le trou est FERME hors matrice :
+    // uebersicht ne persiste plus que sous darfSchreiben("material"), et
+    // app_state_luecken_urteil (20261027110000) couvre la porte ET les
+    // chemins hors porte. kraftstoff n'a aucun de ces domaines.
     await db.exec("insert into public.app_state (key, value) values ('state:material', '{}') on conflict (key) do nothing");
     const u = await schreibenAls("kraftstoff", KRAFTSTOFF, "state:material", '{"artikel":["trou-ouvert"]}');
-    expect(geschrieben(u), "le trou de state:material reste ouvert, et il est nomme dans le rapport").toBe(true);
+    expect(geschrieben(u), "le trou de state:material est ferme par la table des lacunes").toBe(false);
   });
 });
