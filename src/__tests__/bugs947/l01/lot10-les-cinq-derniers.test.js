@@ -147,13 +147,13 @@ describe("S030-5 — le tableau par Mitarbeiter montre le NOM, pas la clef", () 
 
 describe("S030-8 — « Vormonat » designe enfin le mois precedent", () => {
   it("les deux lectures passent par la clef du mois civil precedent", () => {
-    expect(APP.split("proMonat[vorMonatSchluessel(selM)]").length - 1).toBe(2);
+    expect(APP.split("proMonat[vorMonatSchluessel(selM)]").length - 1).toBe(1); expect(APP).toContain("anker:vorMonatSchluessel(selM)+\"-15\"");   // n°6 (27.10.2026) : la marge du radar lit le mois civil précédent dans la Statistik
     expect(APP).not.toContain("proMonat[mks[i-1]]");
   });
 
   it("un mois sans donnees n'est pas un mois a zero : on ne compare pas", () => {
     expect(APP).toContain("prev=proMonat[vorMonatSchluessel(selM)]||null;");
-    expect(APP).toContain("const m0=prev&&prev.ein>0?");
+    expect(APP).toContain("const m0=SV&&SV.marge!=null?");   // n°6 : sans Erlös, la Statistik rend marge null — pas de comparaison
     expect(APP).toContain("if(prev&&mode!==\"woche\")");
   });
 
