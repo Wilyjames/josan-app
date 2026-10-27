@@ -91,10 +91,13 @@ describe("V1 · V2 · U1/U2 · U3 — la garde est posée sur la même liste", (
     expect(S).toContain('{euroJePerson ? <span data-anker="ze-abr-euro"');
   });
   it("U1/U2 Finanzen : « PRO MITARBEITER » et la ligne CSV « Mitarbeiter »", () => {
+    // 27.10.2026 (liste des modules n°6, « Statistik seule ») — mis à jour 1:1 :
+    // les deux sont PARTIS de Kosten & Erlöse ; l'argent par personne vit au
+    // Lohn, le Gewinn dans la Statistik. Rien à masquer, donc plus de garde.
     const S = lies("../legacy/App.jsx");
-    expect(S).toContain("abschluss,drole}){const geldJePerson=siehtLohnJePerson(drole);");
-    expect(S).toContain('if(geldJePerson)dump("Mitarbeiter",byMA);');
-    expect(S).toContain("{geldJePerson&&<Sec n=\"MA\" t={`PRO MITARBEITER");
+    expect(S).toContain("abschluss,drole,goto}){const kannStatistik=");
+    expect(S).not.toContain('dump("Mitarbeiter",byMA)');
+    expect(S).not.toContain("t={`PRO MITARBEITER");
   });
   it("U3 Statistik : « DATEV Lohn » (bouton et porte)", () => {
     const S = lies("../modules/statistik/components/StatistikBereich.jsx");
@@ -147,7 +150,7 @@ describe("MA-Welt · rôle mitarbeiter : aucun € de gain, les heures restent",
 describe("W4 · une seule garde nommée, marquée pour hatRecht", () => {
   const M = "W4 → hatRecht('sonder.verdienst_je_person')";
   const STELLEN = [
-    "../lib/roles.js", "../legacy/App.jsx", "../modules/lohn/components/BueroTab.jsx",
+    "../lib/roles.js", "../modules/lohn/components/BueroTab.jsx",   // 27.10.2026 (n°6) : App.jsx sort de la liste — Kosten & Erlöse ne montre plus d’argent par personne, plus rien à garder
     "../modules/zeitbefund/components/Zeiterfassung.jsx", "../modules/datencenter/logic.js",
     "../modules/verlauf/lohnMaske.js", "../modules/statistik/components/StatistikBereich.jsx",
   ];
