@@ -176,7 +176,11 @@ export async function planFolgen(data, { ablage, von = "Disposition" } = {}) {
     catch { pruefer = null; }
     return pruefer;
   };
+  // W4 · 27.10.2026 : la porte refuserait (lecteur) → refus compté, sans
+  // frapper la porte ni inscrire un « zugriff_verweigert » par brouillon.
+  const still = typeof ablage[PLANFOLGER_STILL] === "function" && ablage[PLANFOLGER_STILL]();
   const fuehreNach = async (auftrag) => {
+    if (still) return { refus: { code: "keine_berechtigung", still: true } };
     const p = await holePruefer();
     const schon = p ? p.pruefe(auftrag) : null;
     if (schon) return schon;
@@ -219,6 +223,7 @@ export async function planFolgen(data, { ablage, von = "Disposition" } = {}) {
  *  portes énumérées (ablage.js, `Symbol.for` : aucun import ici). */
 const PLANFOLGER_ABGLEICH = Symbol.for("josan.dokumentAblage.nachfuehrenAbgleich");
 const PLANFOLGER_KATALOG_STAND = Symbol.for("josan.dokumentAblage.katalogStand");
+const PLANFOLGER_STILL = Symbol.for("josan.dokumentAblage.nachfuehrenStill");
 
 /** Empreinte 53 bits (cyrb53) d'une chaîne : comparer deux passages sans
  *  garder le plan entier en mémoire. */
