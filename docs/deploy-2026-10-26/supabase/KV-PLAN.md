@@ -196,6 +196,59 @@ Proposition d'ordre (rien n'est construit sans accord) :
 3. `fuhrpark`, après avoir choisi l'écrivain unique de `fahrzeuge`.
 4. `personalakte`, après la décision sur les pièces et `trg_60_planbar`.
 
+## Lot 4 — une ligne par entité, outil commun (branche `fix/w2-kv4`, base `fix/w2-kv2`)
+
+Même gabarit, miroirs coupés (aucune ligne `app_config.kv_spiegel` posée), migrations
+`2026102701xxxx`. Formes mesurées en Production (lecture seule, 27.10.2026), contenu jamais copié.
+
+- `20261027010000_kv4_teile_werkzeug.sql` : l'outil commun. `kv4_teile(valeur, spec)` lit les
+  entités d'une clé selon une spécification de parties `{ teil, pfad, form, id }` : `liste`
+  (identité = un champ ou plusieurs joints par `|`), `objekt`, `objekt2` (objet d'objets),
+  `objektliste` (objet de listes d'horodatages), `wert` (la valeur entière). `kv4_spiegeln` applique
+  le diff à une table de forme commune `(quelle, teil, eintrag_id, daten, kv_version)` ;
+  `kv4_paritaet` compte (`fehlt`, `ueberzaehlig`, `abweichend`, `unlesbar`, `ohne_id`). Aucun rôle
+  d'API n'y a accès.
+- Deux familles de cibles :
+  - **table existante** quand elle est dessinée pour la forme, sans autre écrivain ni règle
+    métier : elle reçoit `daten` et `kv_version` ; le miroir n'efface que **ses** lignes
+    (`daten` non NULL) ; la parité compte à part `andere_quelle` ;
+  - **table neuve `<domaine>_kv_*`** quand la table de processus est celle d'un backend
+    `tables` de l'application (second écrivain → doublons) ou que ses déclencheurs font une
+    règle métier (cloche, note, chiffre d'affaires). Lecture : la règle de la clé
+    (`app_state_lesbar(quelle)`), écriture : le miroir seul.
+
+| Domaine (interrupteur) | Clé KV | Table | Pourquoi cette table |
+|---|---|---|---|
+| `chat` (préfixe), `msgs`, `dispomsgs` | `chat:konv:*`, `state:msgs`, `state:dispomsgs` | `chat_kv_nachrichten` (neuve) | `nachrichten` = backend tables du chat (il écrit la ligne ET le KV) ; `trg_04_nachricht_basis` force l'auteur |
+| `ln` | `state:ln` | `ln_kv_nachweise` (neuve) | `leistungsnachweise` = backend tables du LN |
+| `lnanfragen` | `state:lnanfragen` | `ln_kv_anfragen` (neuve) | la reprise `uebernahme_lnanfragen_kv` ne met rien à jour |
+| `akten` | `state:akten` | `akten` | dessinée pour (nummer) |
+| `qualis` | `state:qualis` | `ma_kv_qualis` (neuve) | `ma_nachweise` a deux sources (qualis + personalakte, lot 1) |
+| `psaq` | `state:psaq` | `psa_quittungen` | `einsatz_ref` = la clé |
+| `wa` | `state:wa` | `wochenplan_versand` | (semaine, nom) = la clé ; `whatsapp_rueckmeldungen` = les réponses, avec cloche |
+| `notifstatus` | `state:notifstatus` | `notification_quittungen` | (notif, lecteur) ; `notifications` jamais touchée |
+| `geo`, `geoadr`, `route` (préfixes) | `geo:*`, `geoadr:*`, `route:*` | `geo_cache` | copie 1:1 clé/valeur |
+| `dokumentationen` | `state:dokumentationen` | `dokumentationen` | `kv_id` ; les compteurs (`zaehler`) ne sont PAS miroités (`dokumentation_nummernkreise` a sa numérotation) |
+| `dokumentregister`, `dokumentregister_zeiger` | idem | idem | dessinées pour ; backfill du registre AVANT les liens (clé étrangère) |
+| `lohnkonfig`, `lohnabschluss`, `lohnklaerung` | idem | `lohn_konfig`, `lohn_abrechnungsstand`, `lohn_klaerungsfaelle` | identité = `source_key` de la reprise du 12.09 : une ligne reprise est reconnue |
+| `lohnkosten` | `state:lohnkosten` | `lohnkosten_kv_perioden` (neuve) | une ligne par période |
+| `erinner` | `state:erinner` | `bestaetigung_erinnerungen` (+`source_key`) | `erinnerungen` porte `trg_50_tankbeleg_stufe` |
+| `koordination` | `state:koordination` | `koordination_kv_eintraege` (neuve) | `todos` : `trg_60_zuweisung` prévient le propriétaire |
+| `notation` | `state:notation` | `notation_kv_eintraege` (neuve) | `stellungnahmen` : `trg_60_stell_aktiv` abaisse la note |
+| `rechnreg`, `rechnungzuordnung` | idem | `rechnung_kv_eintraege` (neuve) | `rechnung_zuordnungen` : `trg_45_erloes` recalcule le CA |
+| `bareme` | `state:bareme` | `bareme` (+`source_key`) | identité (abIso, baremId) = `barem_version_je_tag` |
+
+Non miroité : `state:chatindex` (un index d'identifiants de fils, pas des entités).
+
+Banc : `src/__tests__/w2/kv4-spiegel-pglite.test.js` (PGlite, un même banc par domaine : éteint
+= rien ; allumé = une ligne par entité ; changée/retirée suivie ; illisible = KV écrit, erreur
+notée ; backfill puis parité 0 ; lignes d'une autre source jamais effacées). Les objets neufs
+sont « ausstehend » dans `supabase/baseline/manifest-abweichungen.json`, par migration.
+
+Mise en route d'un domaine : la même que plus haut (`kv-spiegel.mjs schalter <dom> an`, puis
+`anwenden`, puis `paritaet`), un domaine à la fois ; pour le registre des documents,
+`dokumentregister` avant `dokumentregister_zeiger`.
+
 ## Rollback
 
 En tête de chaque migration. Couper un miroir :
