@@ -1612,7 +1612,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer regelnSpeichern avec les mêmes valeurs écrit le même objet schwellen (aucune accumulation, la clé entière est remplacée) ; reposer une valeur vide («») supprime ce seuil et revient au standard (schwellen())",
-     "quelle": "src/modules/dokumentation/repository.js:920"
+     "quelle": "src/modules/dokumentation/repository.js:934"
     },
     {
      "porte": "dokumentationRepository.regelnSpeichern",
@@ -1622,7 +1622,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentation_regeln_geaendert",
-     "quelle": "src/modules/dokumentation/repository.js:953"
+     "quelle": "src/modules/dokumentation/repository.js:967"
     },
     {
      "porte": "dokumentationRepository.regelnSpeichern",
@@ -1694,7 +1694,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur Geschäftsführung und Administrator dürfen die Schwellen regeln",
-    "quelle": "src/modules/dokumentation/repository.js:944"
+    "quelle": "src/modules/dokumentation/repository.js:958"
    },
    "lesen": [
     {
@@ -1716,7 +1716,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur Geschäftsführung und Administrator dürfen die Schwellen regeln",
-     "quelle": "src/modules/dokumentation/repository.js:944",
+     "quelle": "src/modules/dokumentation/repository.js:958",
      "sieht": true,
      "garde": "eigen"
     }
