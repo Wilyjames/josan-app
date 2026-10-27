@@ -284,7 +284,7 @@ export function kostenInventar({ kostenPositionen = [], einstellungen = null,
   periode = null, ankerIso = new Date(), satzBasis = {} } = {}) {
   const modell = kostenmodell(einstellungen);
   const alle = periode
-    ? expandRecurring(kostenPositionen || []).filter((kp) => !kp || !kp.datum || inPeriode(kp.datum, periode, ankerIso))
+    ? satzEinmalJePeriode(expandRecurring(kostenPositionen || []).filter((kp) => !kp || !kp.datum || inPeriode(kp.datum, periode, ankerIso)))
     : (kostenPositionen || []);
   const kats = [...new Set([...Object.keys(KOSTENMODELL_STANDARD), ...Object.keys(modell),
     ...alle.map(modellSchluessel)])];
@@ -702,6 +702,19 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
  *  (datum du coût). */
 // betragCt d'une position : montant fixe OU taux × base (€/Einsatztag, €/Einsatz).
 // satzBasis = { einsatztag: ΣEinsatz-Tage, einsatz: ΣEinsätze } de la période.
+// R3.3 : un TAUX se vaut sur la base de la période ENTIÈRE — ses occurrences
+// dépliées (`expandRecurring`, même id) ne le multiplient pas : 12 × satz × base
+// de l'année en vue « Jahr ». Une occurrence par id et par période.
+export function satzEinmalJePeriode(positionen = []) {
+  const gesehen = new Set();
+  return (positionen || []).filter((kp) => {
+    if (!kp || kp.satzModus !== "satz" || kp.id == null) return true;
+    if (gesehen.has(kp.id)) return false;
+    gesehen.add(kp.id);
+    return true;
+  });
+}
+
 export function positionBetragCt(kp, satzBasis = {}) {
   if (kp && kp.satzModus === "satz") {
     const basis = kp.einheit === "einsatz" ? (satzBasis.einsatz || 0) : (satzBasis.einsatztag || 0);
@@ -860,8 +873,7 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
   // Les Baustellen connues, pour résoudre une A-Nummer en nom de chantier.
   const bekannt = [...bs.values()].map((z) => ({ baustelle: z.baustelle, anr: z.anr }));
   let nichtUmgelegtCt = 0;
-  for (const kp of kostenPositionen || []) {
-    if (kp.datum && !inPeriode(kp.datum, periode, ankerIso)) continue;
+  for (const kp of satzEinmalJePeriode((kostenPositionen || []).filter((x) => !x.datum || inPeriode(x.datum, periode, ankerIso)))) {
     const eff = effektiveZuordnung(kp, decisions[kp.id], modell, bekannt);
     // Gemeinkosten : réglés pour ne peser sur AUCUN chantier. On les compte à
     // part — un montant écarté doit rester visible, jamais s'évaporer.
