@@ -362,7 +362,7 @@ export const KV_SPIEGEL = Object.freeze({
     migration: "20261026231200_kvs_lohnsaetze.sql", readFrom: "lohn" },
   verwaltung: { quelle: "kv:state:verwaltung (urlaubKonto)", tabelle: "urlaub_konto",
     migration: "20261026231400_kvs_verwaltung_urlaubkonto.sql" },
-  // Lot 4 (27.10.2026) : une ligne par entité, outil commun kv4_teile
+  // Lots 4 et 5 (27.10.2026) : une ligne par entité, outil commun kv4_teile
   // (20261027010000). Mêmes règles : coupé par défaut, le KV reste la source.
   chat: { quelle: "kv:chat:konv:<fil>", tabelle: "chat_kv_nachrichten", migration: "20261027010100_kvs_chat.sql" },
   msgs: { quelle: "kv:state:msgs", tabelle: "chat_kv_nachrichten", migration: "20261027010100_kvs_chat.sql" },
@@ -390,6 +390,18 @@ export const KV_SPIEGEL = Object.freeze({
   bareme: { quelle: "kv:state:bareme", tabelle: "bareme", migration: "20261027011700_kvs_bareme.sql" },
   dokumentregister: { quelle: "kv:state:dokumentregister", tabelle: "dokumentregister", migration: "20261027011800_kvs_dokumentregister.sql" },
   dokumentregister_zeiger: { quelle: "kv:state:dokumentregister_zeiger", tabelle: "dokumentregister_zeiger", migration: "20261027011800_kvs_dokumentregister.sql" },
+  ist: { quelle: "kv:state:ist", tabelle: "ist_zeiten", migration: "20261027020000_kvs_ist.sql" },
+  elkontrolle: { quelle: "kv:state:elkontrolle", tabelle: "einsatz_kontrollen", migration: "20261027020100_kvs_elkontrolle.sql" },
+  warueck: { quelle: "kv:state:warueck", tabelle: "bestaetigung_kv_rueckmeldungen", migration: "20261027020200_kvs_warueck.sql" },
+  hinweise: { quelle: "kv:state:hinweise", tabelle: "baustellen_kv_hinweise", migration: "20261027020300_kvs_hinweise.sql" },
+  verf: { quelle: "kv:state:verf", tabelle: "ma_verfuegbarkeit", migration: "20261027020400_kvs_verf.sql" },
+  fuelwk: { quelle: "kv:state:fuelwk", tabelle: "kraftstoff_wochen", migration: "20261027020500_kvs_fuelwk.sql" },
+  fuelreq: { quelle: "kv:state:fuelreq", tabelle: "kraftstoff_kv_eintraege", migration: "20261027020600_kvs_kraftstoff.sql" },
+  tankbelegzuordnung: { quelle: "kv:state:tankbelegzuordnung", tabelle: "kraftstoff_kv_eintraege", migration: "20261027020600_kvs_kraftstoff.sql" },
+  antraege: { quelle: "kv:state:antraege", tabelle: "antraege_kv_eintraege", migration: "20261027020700_kvs_antraege.sql" },
+  sonstige_antraege: { quelle: "kv:state:sonstige_antraege", tabelle: "antraege_kv_eintraege", migration: "20261027020700_kvs_antraege.sql" },
+  personalakte: { quelle: "kv:state:personalakte", tabelle: "personalakte_kv_dokumente + medizinisch_zugriffe", migration: "20261027020800_kvs_personalakte.sql" },
+  fuhrpark: { quelle: "kv:state:fuhrpark", tabelle: "fahrzeuge + fuhrpark_kv_eintraege", migration: "20261027020900_kvs_fuhrpark.sql" },
   // ↑ Lot 4 — fin
 });
 
