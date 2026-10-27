@@ -111,10 +111,10 @@ eigene Prod-Messung war in dieser Sitzung nicht freigegeben). Struktur: Staging-
 | Domäne | KV-Schlüssel | Tabelle(n) | Spiegel Stg | Struktur Stg | Lesepfad | Status |
 |---|---|---|---|---|---|---|
 | erinner | state:erinner | bestaetigung_erinnerungen | aus | 1/1/1 | ja | bereit für dual |
-| lohnkonfig | state:lohnkonfig | lohn_konfig | aus | 1/1/1 | ja | blockiert (€-Projektion RLS-Lesen) |
-| lohnabschluss | state:lohnabschluss | lohn_abrechnungsstand | aus | 1/1/1 | ja | blockiert (€-Projektion RLS-Lesen) |
-| lohnklaerung | state:lohnklaerung | lohn_klaerungsfaelle | aus | 0/1/1 | ja | blockiert (€-Projektion RLS-Lesen) |
-| lohnkosten | state:lohnkosten | lohnkosten_kv_perioden | aus | 1/1/1 | ja | blockiert (€-Projektion RLS-Lesen) |
+| lohnkonfig | state:lohnkonfig | lohn_konfig | aus | 1/1/1 | ja | bereit für dual (RLS-Lesen: frei) |
+| lohnabschluss | state:lohnabschluss | lohn_abrechnungsstand | aus | 1/1/1 | ja | bereit für dual (RLS-Lesen: frei) |
+| lohnklaerung | state:lohnklaerung | lohn_klaerungsfaelle | aus | 0/1/1 | ja | bereit für dual (RLS-Lesen: frei) |
+| lohnkosten | state:lohnkosten | lohnkosten_kv_perioden | aus | 1/1/1 | ja | bereit für dual (RLS-Lesen: frei) |
 | personalakte | state:personalakte | personalakte_kv_dokumente + medizinisch_zugriffe | aus | 1/1/1 | ja | bereit für dual |
 | planung | plan:week:* | plan_wochen/plan_bloecke | – | – | eigener Zweig (planung.js) | Prod `tables` seit R2, unverändert |
 | lohn / verwaltung (Fiches, Sätze) | state:lohnsaetze, app:stammdaten | lohn_stundensaetze, mitarbeiter | – | – | eigener Zweig (lohnsaetze.js) | Prod `tables` mit KV-Abgleich, unverändert |
@@ -125,11 +125,11 @@ eigene Prod-Messung war in dieser Sitzung nicht freigegeben). Struktur: Staging-
 
 | Domäne | Grund | Weg |
 |---|---|---|
-| fuelreq | „RLS-Lesen“ schränkt `state:fuelreq` ein | Tür + Register fertig (`sperre` in kvLeseQuellen.js); nach dessen Lesematrix Sperre entfernen |
-| fuhrpark | „RLS-Lesen“ schränkt `state:fuhrpark` ein; `fahrzeuge_select: true` | dito; Tabellen-RLS von `fahrzeuge` angleichen |
-| notation | „RLS-Lesen“ schränkt `state:notation` ein | dito |
+| fuelreq | Rechte gleichwertig (MA: Tür verweigert → Eigen-Weg von RLS-Lesen); offen: MA-Sitzungen bräuchten +1 Anfrage | Vorschlag: die Tür liefert für verweigerte Schlüssel direkt `app_state_eigen_lesen` |
+| fuhrpark | dito; `fahrzeuge_select: true` (direkter REST-Zugriff) | dito |
+| notation | dito | dito |
 | tankbelegzuordnung | „RLS-Schreiben“ überarbeitet die Zuordnung | nach dessen Abschluss |
-| zeitbefunde, lohnkonfig, lohnabschluss, lohnklaerung, lohnkosten | „RLS-Lesen“ projiziert €-Beträge je Person (nur master/chefin/lohn sehen sie) | Sperre heben, sobald dessen Tabellenfolgen feststehen |
+| zeitbefunde | „RLS-Lesen“: Projektion ohne € (`app_state_eigen_lesen`), Tabelle `zeitbefunde` verlangt `lohn.betraege_lesen` | Tabellenweg erst mit einer Sicht ohne € |
 | kaskaden, sentinelle | Historien-Spiegel: Tabelle behält, was der KV vergisst | Inhaber-Entscheid, ob die Tabelle (mit Historie) die neue Wahrheit wird |
 | bestaetigungen (conf/conf2) | Spiegel über `uebernahme_bestaetigungen()`: Spalten statt `daten`, löscht nicht | Spiegel mit `daten` nötig (DB-Agent) |
 | stammdaten, lohnsaetze | eigener Zweig, Fiche/Sätze in Spalten | bleibt bei `read_from.verwaltung/lohn` |
