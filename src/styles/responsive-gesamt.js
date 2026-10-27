@@ -168,4 +168,42 @@ export const CSS_RESPONSIVE_GESAMT = `
 }
 /* ---- fin (c) ---- */
 
+/* ============================================================
+   (d) DIALOGE WACHSEN MIT DER SCHRIFT.
+
+   Ab 1 600 px wächst die Schrift (Block a), die Dialoge aber hatten feste
+   Pixel-Breiten (500, 420, 760, 880, 900 px) : derselbe Text in 20 %
+   größerer Schrift hätte in derselben Breite 20 % mehr Zeilen gebraucht.
+   Die fünf Breiten der Maison wachsen deshalb mit demselben Faktor. Am
+   Telefon und am Tablet (unter 1 600 px) ändert sich nichts.
+   ============================================================ */
+@media screen and (min-width:1600px){
+ .modal{max-width:calc(500px * var(--gross-faktor))}
+ .modal.schmal{max-width:calc(420px * var(--gross-faktor))}
+ .modal.mittel{max-width:calc(760px * var(--gross-faktor))}
+ .modal.modal-weit{max-width:calc(880px * var(--gross-faktor))}
+ .modal.gross{max-width:calc(900px * var(--gross-faktor))}
+}
+/* ---- fin (d) ---- */
+
+/* ============================================================
+   (d2) DIE LOI DU POUCE AUCH AM TABLET (langue §9.3 : 44 px).
+
+   Die 44-px-Regeln der Maison hängen fast alle an max-width:620px. Ein
+   Tablet (768-1 366 px) oder ein Telefon quer liegt darüber und bekam die
+   Desktop-Maße : gemessen bei 768 px die Knöpfe « Warum? / Erledigen /
+   Später » der Bande Josan denkt mit (32 px hoch), « Öffnen » der Lage
+   (36 px), die Mülleimer- und Stift-Knöpfe (10-12 px breit), Eingabefelder
+   (43 px). Ob ein Finger tippt, sagt pointer:coarse, nicht die Breite. Unter
+   621 px gelten weiter die Regeln von styles.js, hier ändert sich nichts.
+   ============================================================ */
+@media (pointer:coarse) and (min-width:621px){
+ :is(.content,.macontent,.modal) :is(button,[role=button],summary,a.ca-btn){min-height:44px}
+ :is(.content,.macontent,.modal) :is(button,[role=button],a.ca-btn){min-width:44px}
+ :is(.content,.macontent,.modal) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]):not([type=color]),select){min-height:44px}
+ :is(.content,.macontent,.modal) .linkbtn{display:inline-flex;align-items:center;justify-content:center}
+ :is(.content,.macontent,.modal) :is(.jd-g,.ja-chip){display:inline-flex;align-items:center}
+}
+/* ---- fin (d2) ---- */
+
 `;
