@@ -124,8 +124,14 @@ export function unnoetigeFahrzeuge(fahrzeuge = [], daten = {}, regeln = null, { 
     const eff = fahrzeugEffizienz(f, d, R, { sitzeFn });
     const label = clean(f.kennzeichen) || f.id;
 
+    // R33 — un vehicule A L'ATELIER ne roule pas parce qu'on le repare : ni
+    // « kaum genutzt » ni « Kosten ohne Aktivität ». Sa facture de reparation
+    // devenait une « economie » mensuelle (5 360 €/Monat dans la demo) et la
+    // recommandation « abziehen » visait la voiture qu'on remet en etat.
+    const inWerkstatt = f.status === "werkstatt";
+
     // ① affecté mais peu utilisé
-    if (eff.auslastung != null && eff.auslastung <= R.auslastungNiedrig && (+d.kostenMonat || 0) > 0)
+    if (!inWerkstatt && eff.auslastung != null && eff.auslastung <= R.auslastungNiedrig && (+d.kostenMonat || 0) > 0)
       out.push({ typ: "kaum_genutzt", fahrzeugId: f.id, kennzeichen: label,
         ersparnisMonat: R2(+d.kostenMonat || 0),
         text: `${label}: ${Math.round(eff.auslastung * 100)} % genutzt, ${euro(R2(d.kostenMonat))}/Monat`,
@@ -145,7 +151,7 @@ export function unnoetigeFahrzeuge(fahrzeuge = [], daten = {}, regeln = null, { 
         empfehlung: "kleineres Fahrzeug einsetzen" });
 
     // ⑤ coûteux sans activité suffisante
-    if ((+d.kostenMonat || 0) > 0 && d.km != null && (+d.km || 0) === 0)
+    if (!inWerkstatt && (+d.kostenMonat || 0) > 0 && d.km != null && (+d.km || 0) === 0)
       out.push({ typ: "kosten_ohne_aktivitaet", fahrzeugId: f.id, kennzeichen: label,
         ersparnisMonat: R2(+d.kostenMonat || 0),
         text: `${label}: ${euro(R2(d.kostenMonat))}/Monat ohne gefahrene Kilometer`,

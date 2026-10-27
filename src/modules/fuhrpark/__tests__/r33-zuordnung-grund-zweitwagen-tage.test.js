@@ -149,3 +149,16 @@ describe("④ der erste Tag einer Zuordnung zählt", () => {
       "f", "2026-10", 31)).toBe(1);
   });
 });
+
+describe("⑤ ein Fahrzeug in der Werkstatt ist nicht « unnötig »", async () => {
+  const { unnoetigeFahrzeuge } = await import("../effizienz.js");
+  const daten = { fz1: { periodeTage: 31, einsatzTage: 0, kostenMonat: 5360, km: 0, pannen: 1 } };
+  it("Werkstatt : keine Abzieh-Empfehlung, keine Reparatur als Monatsersparnis", () => {
+    const out = unnoetigeFahrzeuge([{ id: "fz1", kennzeichen: "GG-JS 152", status: "werkstatt" }], daten);
+    expect(out.filter((x) => x.typ === "kaum_genutzt" || x.typ === "kosten_ohne_aktivitaet")).toEqual([]);
+  });
+  it("dasselbe Fahrzeug verfügbar und ungenutzt wird weiter gemeldet", () => {
+    const out = unnoetigeFahrzeuge([{ id: "fz1", kennzeichen: "GG-JS 152", status: "verfuegbar" }], daten);
+    expect(out.map((x) => x.typ)).toContain("kaum_genutzt");
+  });
+});
