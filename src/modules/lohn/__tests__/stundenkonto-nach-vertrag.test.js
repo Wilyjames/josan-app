@@ -73,9 +73,11 @@ describe("wochenstundenSetzen — la donnée réglée", () => {
 describe("les écrans", () => {
   it("MaStunden : le Soll passe par stundenkontoSoll, le libellé dit le contrat", () => {
     expect(APP).toContain("const sk=stundenkontoSoll(sd,ma,all,ziel);");
-    expect(APP).toContain('{tt("Vertrag")} {String(sk.von).replace(".",",")}');
-    expect(APP).toContain('{tt("h/Woche ×")} {sk.wochen} {tt("Wochen")}');
-    expect(APP).toContain('{sk.fehlt&&<div className="hint" data-testid="stundenkonto-vertrag-fehlt">{tt("Vertragsstunden fehlen');
+    expect(APP).toContain('`${tt("Vertrag")} ${String(sk.von).replace(".",",")}');
+    expect(APP).toContain('${tt("h/Woche ×")} ${sk.wochen} ${tt("Wochen")}`');
+    expect(APP).toContain('{tt("Stundenkonto —")} {skLbl}</span>');
+    expect(APP).toContain('const skFehlt=sk.fehlt&&<div className="hint" data-testid="stundenkonto-vertrag-fehlt">{tt("Vertragsstunden fehlen');
+    expect(APP).toContain("{skFehlt}");
   });
   it("Stundenlöhne : l'éditeur suit la garde d'écriture de la paie (lohnSperre), marqué pour W4", () => {
     expect(APP).toContain("<VertragsWochenstunden sd={sd} setStammdaten={setStammdaten} gesperrt={!!lohnSperre} journal={journal}");
