@@ -1473,6 +1473,11 @@
       "funktion:chatindex_folgen()",
       "koerper:chatindex_folgen()",
       "trigger:app_state.trg_97_chatindex_folgen"
+    ],
+    "20261029130100": [
+      "funktion:mitarbeiter_planbar_bei_wiedereintritt()",
+      "koerper:mitarbeiter_planbar_bei_wiedereintritt()",
+      "trigger:mitarbeiter.trg_61_planbar_wiedereintritt"
     ]
   }
 }

@@ -80,7 +80,7 @@ import { verbundenFuer } from "../lib/smart/verbunden.js";
 import VerbundenPanel from "../modules/smart/components/VerbundenPanel.jsx";
 import { urlaubsAnspruchStandard, vertragsAnspruch } from "../lib/vertrag.js";
 // S24 (KONF2) : `sperrGruendeText` — la phrase du motif vient de la règle.
-import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, urlaubKontoAnzeige, uebertragGueltig, belegteTageAusFakten, urlaubGenommenEffektiv, sperrGruendeText } from "../modules/verwaltung/logic.js"; import { mailGleich, mailAndererTraeger, kontoDerAdresse, einladungAnAlteAdresse } from "../modules/verwaltung/einladung.js";
+import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, urlaubKontoAnzeige, uebertragGueltig, belegteTageAusFakten, urlaubGenommenEffektiv, sperrGruendeText } from "../modules/verwaltung/logic.js"; import { mailGleich, mailAndererTraeger, kontoDerAdresse, einladungAnAlteAdresse } from "../modules/verwaltung/einladung.js"; import { darfZugaengeLesen } from "../modules/verwaltung/zugaengeLesen.js";
 // 04.09.2026 — S86/S97 : `ausstehendeSchreibungen` / `ausstehendeFremdeKonten`
 // existaient depuis R24 et n'étaient importées par AUCUN écran de la Dispo :
 // la file hors ligne se DIT maintenant ici (compteur, déconnexion, comptes garés).
@@ -13680,10 +13680,10 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles}){
     .sort((a,b)=>(b.u-a.u)||String(b.last?.ts||"").localeCompare(String(a.last?.ts||""))||a.m.name.localeCompare(b.m.name));
   const thread=msgs.filter(m=>m.maId===sel&&vis(m)).sort((a,b)=>a.ts.localeCompare(b.ts));
   const selMa=mas.find(m=>m.id===sel);
-  useEffect(()=>{if(!sel)return;
+  useEffect(()=>{if(!sel)return;if(mobV!=="thread"&&typeof window!=="undefined"&&typeof window.matchMedia==="function"&&window.matchMedia("(max-width:820px)").matches)return;/* R33 · Etappe 3 : am Telefon zeigt die Listen-Ansicht keinen Faden — nichts als gelesen markieren, was nicht gezeigt wurde */
     if(msgs.some(m=>m.maId===sel&&m.from==="ma"&&!m.rd&&vis(m)))
       setMsgs(p=>(p||[]).map(m=>m.maId===sel&&m.from==="ma"&&vis(m)?{...m,rd:true}:m));
-  },[sel,msgs]);
+  },[sel,msgs,mobV]);
   useEffect(()=>{endRef.current?.scrollIntoView?.({block:"end"});},[thread.length,sel]);
   // 04.09.2026 (20 h 05) — WILFRID : « les profils ne reçoivent pas de
   // notifications centrales quand ils reçoivent les messages ». Le même tort
@@ -17756,7 +17756,7 @@ function meldeZugangEntzug(kontoId,name,wer,art){
 // Master/Chefin vergeben & ändern hier die Rollen des Dispositions-Teams.
 // ================================================================
 function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfiles,droleList,onProfilwahl,ui,setUiStandard,eigeneAkte=null}){
-  const isAdmin=istAdmin(drole);
+  const isAdmin=istAdmin(drole);const kontenLesen=!isAdmin&&darfZugaengeLesen(drole);   // r33 E3 : QM liest die Zugänge (ansicht.diagnose), verwaltet sie nicht
   const mehrDispo=(droleList||[]).length>1&&typeof onProfilwahl==="function";
   // 14.10.2026 · URGENCE — la fiche rattachée n'est plus un profil d'ici : elle s'ouvre par l'onglet « Mitarbeiter » de la porte.
   const mehrProfile=mehrDispo;
@@ -17803,7 +17803,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
   // S32 — « échec ≠ absence » (même famille que les n°57 / n°165 / n°339).
   const loadKonten=async()=>{try{const d=await callAdmin({action:"list"});setKonten(d.profiles||[]);setKontenFehler("");}
     catch(e){setKonten([]);setKontenFehler((e&&e.message)||tt("Dieser Bereich konnte nicht geladen werden."));toast&&toast(e.message,"warn");}};
-  useEffect(()=>{if(isAdmin)loadKonten(); },[]);
+  useEffect(()=>{if(isAdmin||kontenLesen)loadKonten(); },[]);
   const roleKonten=(konten||[]).filter(p=>p.role==="disposition");
   // 09.10.2026 : « la recherche même dans l'Einladung » — les Zugänge de la
   // Disposition se cherchent par e-mail ou par rôle, comme la liste des
@@ -18122,7 +18122,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
           fait — sinon l'app promettrait de nouveau l'inverse de ce qu'elle
           fait, dans l'autre sens. */}
       <div className="hint" style={{marginTop:8}}>{tt("Die Rolle wird sofort gespeichert. Wer die App gerade offen hat, sieht die Änderung beim nächsten Wechsel des Bildschirms.")}</div>
-    </Sec>}
+    </Sec>}{kontenLesen&&<Sec n="🔐" t="TEAM & ROLLEN" sub="Zugänge der Disposition — nur lesend."><div className="hint orange" role="status" data-testid="konto-zugaenge-nur-lesen">🔒 {tt("Nur lesen: Zugänge einladen, ändern, zurücksetzen oder löschen dürfen Administrator und Geschäftsführung.")}</div>{konten===null?<div className="hint" style={{marginTop:10}}>{tt("Lädt …")}</div>:<div className="table-scroll" style={{marginTop:12}}><table className="tbl"><thead><tr><th>E-Mail</th><th>{tt("Rolle")}</th><th>{tt("Status")}</th></tr></thead><tbody>{roleKonten.length?roleKonten.map(p=>(<tr key={p.id}><td>{p.email}</td><td><div style={{display:"flex",flexWrap:"wrap",gap:4}}>{droleListe(p).map(d=><span key={d} className="wchip" title={tt(DROLE_LABEL[d]||d)}>{DROLE_IC[d]||"•"} {tt(DROLE_LABEL[d]||d)}</span>)}</div></td><td>{p.aktiv===false?tt("⛔ Deaktiviert"):p.confirmed?tt("✓ Aktiv"):tt("⏳ Eingeladen")}</td></tr>)):<tr><td colSpan={3} className="hint">{kontenFehler||tt("Noch keine Rollen-Zugänge.")}</td></tr>}</tbody></table></div>}</Sec>}   {/* r33 E3 : QM liest die Zugänge (ansicht.diagnose) — eigene Sektion, ohne einen Schreibknopf */}
 
     {pwOpen&&<PasswordModal onClose={()=>setPwOpen(false)} toast={toast} demo={demoOn}/>}
   </div>);

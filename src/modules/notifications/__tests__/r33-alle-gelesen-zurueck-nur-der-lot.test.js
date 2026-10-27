@@ -57,8 +57,8 @@ beforeEach(async () => {
   setVerlaufAkteur({ name: "Lohnbuchhaltung", rolle: "lohn" });
   ZEILEN.length = 0;
   // Die Tabelle: A schon einzeln gelesen, B ungelesen.
-  ZEILEN.push({ quelle_id: "A", empfaenger_id: UID, gelesen_am: "2026-10-27T09:00:00.000Z", zurueckgezogen_am: null });
-  ZEILEN.push({ quelle_id: "B", empfaenger_id: UID, gelesen_am: null, zurueckgezogen_am: null });
+  ZEILEN.push({ quelle_id: "A", an: "dispo:lohn", empfaenger_id: UID, gelesen_am: "2026-10-27T09:00:00.000Z", zurueckgezogen_am: null });
+  ZEILEN.push({ quelle_id: "B", an: "dispo:lohn", empfaenger_id: UID, gelesen_am: null, zurueckgezogen_am: null });
   // Die mitgeschriebene KV-Kopie kennt beide — ohne Lesestatus.
   await sSet(KV_NOTIF_V2_KEY, [meldung("A"), meldung("B")]);
 });
