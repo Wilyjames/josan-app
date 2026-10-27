@@ -28,7 +28,7 @@ import { kategorienAusDaten } from "../lohn/nachweis.js";
 import { bueroLohnMonat } from "../lohn/buero.js";
 import { kategorienLohn, lohnStamm, geldLinie } from "../../lib/lohn.js";
 import { inPeriode, rentabilitaetJeBaustelle, expandRecurring } from "./logic.js";
-import { buildGeld } from "../../lib/geld.js";
+import { buildGeld } from "../../lib/geld.js"; import { mitLohnkosten } from "./lohnkosten.js";
 
 export const FIRMEN_SEAUE = ["mindest", "kategorien", "buero", "gemeinkosten", "offen"];
 const LOHN_SEAUE = new Set(["mindest", "kategorien", "buero"]);
@@ -180,12 +180,12 @@ export function mitFirmenSeaue(res, { geld, sd, quellen, lohnDatenFehlen = false
 }
 
 /** Le résultat complet d'une période — ce que lisent la Statistik et le Cockpit. */
-export function firmenErgebnis({ data, fin, fuelwk, rechnreg, ist, st, quellen, periode = "jahr", anker = new Date(), sortBy = "gewinn" }) {
+export function firmenErgebnis({ data, fin, fuelwk, rechnreg, ist, st, quellen, periode = "jahr", anker = new Date(), sortBy = "gewinn", lohnAgregate = null }) {
   const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist });
   const roh = rentabilitaetGesamt({ geld, st, periode, anker, sortBy });
-  const lohnDatenFehlen = lohnDatenFehlenIn(geld, roh);
-  const { res, lohnSeaue } = mitFirmenSeaue(roh, { geld, sd: (data && data.stammdaten) || {}, quellen, lohnDatenFehlen, periode, anker });
-  return { geld, res, lohnDatenFehlen, lohnSeaue };
+  const lohnDatenFehlen = lohnDatenFehlenIn(geld, roh); const lk = mitLohnAgregat({ geld, res: roh, lohnDatenFehlen }, lohnAgregate);   // 27.10.2026 · Smoke R3 : sans taux, l'agrégat déposé — la règle de la Statistik
+  const { res, lohnSeaue } = mitFirmenSeaue(lk.res, { geld, sd: (data && data.stammdaten) || {}, quellen, lohnDatenFehlen, periode, anker });
+  return { geld, res, lohnDatenFehlen, lohnSeaue, ausAgregat: lk.ausAgregat, fehlend: lk.fehlend, lohnFehlt: lohnDatenFehlen && !lk.ausAgregat };
 }
 
 /** Les postes du Cockpit, lus sur le résultat de l'année : leur somme fait
@@ -204,4 +204,20 @@ export function kostenPostenAus(summe = {}) {
   const rest = (ct(summe.kosten) - p.reduce((a, x) => a + ct(x.betrag), 0)) / 100;
   p.push({ key: "verwaltung", label: "Verwaltung & Sonstige", betrag: rest });
   return p.filter((x) => ct(x.betrag) !== 0);
+}
+
+// ============================================================
+//  27.10.2026 · BEFUND DU STAGING-SMOKE RELEASE 3 — chefin : Statistik
+//  « Jahr » 50 023,82 €, Zahlen-Cockpit 48 433,22 € ; Δ = la colonne Lohn.
+//  Qui n'a pas les taux (chefin) reçoit de `buildGeld` un Lohn à zéro ; la
+//  Statistik lisait alors l'agrégat déposé par un profil qui les a
+//  (lohnkosten.js), le Cockpit non. La règle, sortie de StatistikBereich
+//  telle quelle, sert désormais aux deux.
+// ============================================================
+export function mitLohnAgregat(roh, agregate) {
+  if (!roh.lohnDatenFehlen) return { ...roh, ausAgregat: false, fehlend: 0, agregatTs: null };
+  const ag = (agregate || {})[roh.res && roh.res.ankerKey];
+  if (!ag) return { ...roh, ausAgregat: false, fehlend: (roh.res && roh.res.zeilen ? roh.res.zeilen.length : 0), agregatTs: null };
+  const { res: ergaenzt, fehlend } = mitLohnkosten(roh.res, ag);
+  return { ...roh, res: ergaenzt, ausAgregat: true, fehlend, agregatTs: ag._ts || null };
 }

@@ -23,7 +23,7 @@ import { tt, activeLocale } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
-import { buildGeld, normFin } from "../../../lib/geld.js"; import { firmenErgebnis, kostenPostenAus } from "../../statistik/firmenkosten.js"; import { useFirmenQuellen } from "../../statistik/firmenQuellen.js"; import { useStatistik } from "../../statistik/hooks.js";
+import { normFin } from "../../../lib/geld.js"; import { firmenErgebnis, kostenPostenAus } from "../../statistik/firmenkosten.js"; import { useFirmenQuellen } from "../../statistik/firmenQuellen.js"; import { useStatistik } from "../../statistik/hooks.js"; import { lohnkostenRepository, LOHNKOSTEN_QK } from "../../statistik/lohnkosten.js";
 // 29.09.2026 · D4 — LES DEUX COCKPITS LISENT LA MÊME SOURCE. `problemSchichten`
 // alimentait le seul radar du Teamleiter : la Geschäftsführung ne voyait pas
 // une Schicht en défaut. Le fait est le même, il porte le même identifiant.
@@ -177,7 +177,7 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
   const mat = useMaterial();
   const lt = useLeitstand({ enabled: true });
   const ub = useUnbestaetigt(week, { waState });
-  const dokVeille = useDokumentAuffaelligkeiten((data && data.weeks) || []); const st = useStatistik(); const fkQ = useFirmenQuellen();   // 26.10.2026 : les entrées de la Statistik « Jahr »
+  const dokVeille = useDokumentAuffaelligkeiten((data && data.weeks) || []); const st = useStatistik(); const fkQ = useFirmenQuellen(); const lkQ = useQuery({ queryKey: LOHNKOSTEN_QK, queryFn: () => lohnkostenRepository.liste() });   // 26.10.2026 : les entrées de la Statistik « Jahr »
 
   return useMemo(() => {
     let erloese = 0, lohn = 0, kraftstoff = 0, stundenJeName = new Map(), baustellen = new Map();
@@ -203,7 +203,7 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
     let geldFehler = false, jahr = null;
     try {
       if (data && data.weeks && data.weeks.length) {
-        jahr = firmenErgebnis({ data, fin, fuelwk, rechnreg, ist, st, quellen: fkQ.data, periode: "jahr", anker: new Date() }); const G = jahr.geld; const S = jahr.res.summe;   // 26.10.2026 · DÉCISION DE WILFRID : l'ANNÉE EN COURS, par la fonction de la Statistik « Jahr » (firmenkosten.js)
+        jahr = firmenErgebnis({ data, fin, fuelwk, rechnreg, ist, st, quellen: fkQ.data, lohnAgregate: lkQ.data, periode: "jahr", anker: new Date() }); const G = jahr.geld; const S = jahr.res.summe;   // 26.10.2026 · DÉCISION DE WILFRID : l'ANNÉE EN COURS, par la fonction de la Statistik « Jahr » (firmenkosten.js)
         erloese = +S.erloes || 0;
         lohn = +S.lohn || 0;   // les chantiers + les seaux de paie « ohne Baustelle » (plancher 8 h, absences payées, Büro)
         kraftstoff = +S.kraftstoff || 0;   // payé, sinon estimation (echterKraftstoff)
@@ -226,7 +226,7 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
 
     const kfz = jahr ? +jahr.res.summe.kfz || 0 : kfzKostenSumme(fp.kfzKosten);   // 26.10.2026 : le poste Kfz de l'année (LNS-007), sinon le parc seul
     const verwaltungKosten = jahr ? (Math.round((+jahr.res.summe.kosten || 0) * 100) - Math.round(lohn * 100) - Math.round(kraftstoff * 100) - Math.round(kfz * 100)) / 100 : kostenSumme(vw.kostenPositionen);   // tout le reste de l'année : Material, Unterkunft, Verwaltung, Gemeinkosten
-    const kennzahlen = gfKennzahlen({ erloese, lohn, kraftstoff, kfzKosten: kfz, verwaltungKosten }); if (jahr) kennzahlen.posten = kostenPostenAus(jahr.res.summe);   // chaque poste sous son nom, Σ = Kosten de l'année
+    const kennzahlen = gfKennzahlen({ erloese, lohn, kraftstoff, kfzKosten: kfz, verwaltungKosten }); if (jahr) kennzahlen.posten = kostenPostenAus(jahr.res.summe); if (jahr && jahr.lohnFehlt && !kennzahlen.posten.some((p) => p.key === "lohn")) kennzahlen.posten.unshift({ key: "lohn", label: "Lohn", betrag: 0 });   // 27.10.2026 · Smoke R3 : sans taux ni agrégat, le Lohn n'est pas mesuré   // chaque poste sous son nom, Σ = Kosten de l'année
 
     // Statistiker : chantiers dans le plus / dans le moins.
     //
@@ -344,7 +344,7 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
     });
 
     return {
-      kennzahlen, kacheln, stundenJeName, fuelModus, welt, geldFehler,
+      kennzahlen, kacheln, stundenJeName, fuelModus, welt, geldFehler, lohnFehlt: !!(jahr && jahr.lohnFehlt),
       digest: {
         unbestaetigt: ub.badge || 0, belegeFehlen, dokAb: dokAb.length,
         // n°334 : un seul nom pour ce fait, dans les DEUX cockpits — c'est
@@ -354,7 +354,7 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
       },
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, fin, fuelwk, rechnreg, ist, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, fkQ.data, week, lnState, waState, mitarbeiter, dokVeille, fp.kfzKosten, fp.fahrzeuge,
+  }, [data, fin, fuelwk, rechnreg, ist, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, fkQ.data, lkQ.data, week, lnState, waState, mitarbeiter, dokVeille, fp.kfzKosten, fp.fahrzeuge,
       vw.kostenPositionen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, lt.anfragen, ub.badge, ub.laedt, mat.inventar, mat.bewegungen, mat.rueckgaben,
       qualis]);
 }
@@ -532,7 +532,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
               {/* 03.09.2026 · K-1677 — la pastille est COLLÉE au poste
                   Kraftstoff, le seul des quatre qui soit une estimation
                   répartie dans le temps par une règle qu'on peut nommer. */}
-              {k.posten.map((p) => <div key={p.key} className="kf-lt-b"><span className="lbl">{tt(p.label)}</span><b>{geld(p.betrag)}</b>
+              {k.posten.map((p) => <div key={p.key} className="kf-lt-b"><span className="lbl">{tt(p.label)}</span><b>{p.key === "lohn" && zahlen.lohnFehlt ? tt("nicht gemessen") : geld(p.betrag)}</b>
                 {p.key === "kraftstoff" && <KraftstoffModusPastille fuelModus={zahlen.fuelModus} />}</div>)}
             </div>
           )}

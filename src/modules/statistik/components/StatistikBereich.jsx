@@ -27,7 +27,7 @@ import { useLeitstand } from "../../kraftstoff/hooks.js";
 // 26.10.2026 : `istGenehmigt`/`betragDerAnfrage` ne servaient qu'au second comptage des Besondere Fahrten (retiré, voir useRentabilitaet).
 import { kostenKategorieLabel } from "../../verwaltung/logic.js";
 import { useStatistik } from "../hooks.js";
-import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon, mitLohnkosten } from "../lohnkosten.js"; import { rentabilitaetGesamt, lohnDatenFehlenIn, mitFirmenSeaue } from "../firmenkosten.js"; import { useFirmenQuellen } from "../firmenQuellen.js";
+import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon } from "../lohnkosten.js"; import { rentabilitaetGesamt, lohnDatenFehlenIn, mitFirmenSeaue, mitLohnAgregat } from "../firmenkosten.js"; import { useFirmenQuellen } from "../firmenQuellen.js";
 // La garde du mois clos — la MÊME fonction que la porte, jamais une copie.
 // `statistikRepository` (04.09, ronde 7) : la reprise EN MASSE et le journal
 // du Leistungszeitraum passent par la porte, pas par un geste d'écran.
@@ -37,7 +37,7 @@ import {
   // S76, bord (3) : la periode choisie se souvient (sessionStorage).
   periodeLesen, periodeSchreiben,
   zuordnungStatusInfo, kostenZuordnungListe, kostenPositionLabel,
-  rentabilitaetJeBaustelle, SORT_FELDER, defizitAnalyse,
+  SORT_FELDER, defizitAnalyse,   // rentabilitaetJeBaustelle : par firmenkosten.js (26.10.2026)
   EIGEN_KATEGORIEN, eigeneKostenFehler, expandRecurring, RHYTHMUS, rhythmusLabel,
   EINHEIT, einheitLabel,
   // n°79 : le formulaire lit le CATALOGUE du moteur au lieu de recopier ses
@@ -342,11 +342,11 @@ function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, pe
   const lkQ = useQuery({ queryKey: LOHNKOSTEN_QK, queryFn: () => lohnkostenRepository.liste() }); const fkQ = useFirmenQuellen();
 
   const fertigOhne = useMemo(() => {
-    if (!roh.lohnDatenFehlen) return { ...roh, ausAgregat: false, fehlend: 0, agregatTs: null };
-    const ag = (lkQ.data || {})[roh.res && roh.res.ankerKey];
-    if (!ag) return { ...roh, ausAgregat: false, fehlend: (roh.res && roh.res.zeilen ? roh.res.zeilen.length : 0), agregatTs: null };
-    const { res: ergaenzt, fehlend } = mitLohnkosten(roh.res, ag);
-    return { ...roh, res: ergaenzt, ausAgregat: true, fehlend, agregatTs: ag._ts || null };
+    return mitLohnAgregat(roh, lkQ.data);   // 27.10.2026 · Smoke R3 : la même règle sert le Cockpit (firmenkosten.js)
+    // const ag = (lkQ.data || {})[roh.res && roh.res.ankerKey];
+    // if (!ag) return { ...roh, ausAgregat: false, fehlend: (roh.res && roh.res.zeilen ? roh.res.zeilen.length : 0), agregatTs: null };
+    // const { res: ergaenzt, fehlend } = mitLohnkosten(roh.res, ag);
+    // return { ...roh, res: ergaenzt, ausAgregat: true, fehlend, agregatTs: ag._ts || null };
   }, [roh, lkQ.data]); const fertig = useFirmenKosten(fertigOhne, roh, fkQ, data, periode, anker);   // 26.10.2026 : TOUS les Kosten au total de l'entreprise (firmenkosten.js)
 
   //  LE DEPOT. Il n'a lieu que chez qui CALCULE vraiment (taux en main), et

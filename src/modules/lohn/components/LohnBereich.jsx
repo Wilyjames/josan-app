@@ -122,7 +122,7 @@ import {
   // a REJOINT la porte qui la consomme : elle doit connaître, comme la paie,
   // celui qui vient de partir. Voir `logic.js#lohnFreigabeId`.
   lohnFreigabeId,
-} from "../logic.js"; import { konstatOffenImMonat } from "../logic.js";
+} from "../logic.js"; import { konstatOffenImMonat, fremdeBestaetigungenJeWoche, bestaetigungsStandImMonat } from "../logic.js";
 // §8.2 — le Prüfassistent alimente AUSSI le contrôle de clôture (08.08).
 import { lohnZeilenAus, lohnAnomalien, lohnBlocker as lohnBlockerVon } from "../pruefassistent.js";
 // Export premium (gabarit unique navy/or — PLAN-V2 §11)
@@ -299,7 +299,7 @@ function PeriodSwitch({ periode, setPeriode, anker, setAnker }) {
 // ============================================================
 //  1) LOHN-MONAT AUTOMATISCH
 // ============================================================
-function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, goto, onZiel, lnState = {},
+function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, goto, onZiel, lnState = {}, fremdJeWoche = [],
   // S06 (KONF2) : les jours de chantier actifs avec leur clé de LN et leur
   // date. Ils arrivent tout faits de `LohnBereich` — le banc voisin
   // `agenten-r01-monatstab-freier-bezeichner` ② interdit le mot `data` nu
@@ -437,7 +437,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   const res = useMemo(
     () => berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: mk, statusMap, kategorienJeMa, befund }),
     [einsaetze, sd, konfig, ist, mk, statusMap, kategorienJeMa, befund]
-  ); const konstatOffenAnzahl = useMemo(() => konstatOffenImMonat({ einsaetze, konfig, ist, befund, monat: mk, statusMap }), [einsaetze, konfig, ist, befund, mk, statusMap]);   // 27.10.2026 : D2, ce que la paie retient, dit au Prüfassistent
+  ); const konstatOffenAnzahl = useMemo(() => konstatOffenImMonat({ einsaetze, konfig, ist, befund, monat: mk, statusMap }), [einsaetze, konfig, ist, befund, mk, statusMap]); const bstStand = useMemo(() => bestaetigungsStandImMonat({ einsaetze, monat: mk, fremdJeWoche }), [einsaetze, mk, fremdJeWoche]);   // 27.10.2026 : D2, ce que la paie retient, dit au Prüfassistent ; Smoke R3 : et pourquoi 0 Einsätze
 
   // P8 : l'état du mois — ce qui reste ouvert avant de pouvoir le fermer.
   // CORRECTION 08.08 : `offeneIstZeiten` n'était alimenté PAR PERSONNE. Le
@@ -1015,7 +1015,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       <PruefassistentPanel res={res} monat={mk} sd={sd} statusMap={statusMap}
         vorschuesse={vorschuesseOffen} kraftstoff={kraftstoffOffen}
         vormonatBrutto={vormonatBrutto} onZiel={onZiel} vormonate={vormonate}
-        kraftstoffVerbrauch={kraftstoffVerbrauch} konstatOffen={konstatOffenAnzahl} />
+        kraftstoffVerbrauch={kraftstoffVerbrauch} konstatOffen={konstatOffenAnzahl} bstStand={bstStand} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">€</span>
           <span className="sec-t" data-anker="lohn-monat-ouvrir">{tt("LOHN-MONAT — AUTOMATISCH")}</span>
@@ -2600,7 +2600,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
       ? statusMapAlle(data, (confQ.data || {}).conf || {}, (confQ.data || {}).conf2 || {})
       : null),
     [kfg.nurBestaetigt, confQ.data, data]
-  );
+  ); const fremdJeWoche = useMemo(() => fremdeBestaetigungenJeWoche(data.weeks || [], einsaetze, (confQ.data || {}).conf || {}, (confQ.data || {}).conf2 || {}), [data, einsaetze, confQ.data]);   // 27.10.2026 · Smoke R3
 
   // 05.09.2026 — PREMIUM §7 : un contenu de FORME CONNUE charge en squelette.
   // Trois barres disent déjà où le tableau du mois se posera ; le mot « Lädt … »
@@ -2665,7 +2665,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
           placeholder={tt("Mitarbeiter suchen …")} onChange={(e) => setSuche(e.target.value)}
           title={tt("Gilt in allen Lohn-Bereichen: Monat, Verlauf, Nachweis/AZK, Büro, Abzüge")}/>
       </div>
-      {seg === "monat" && <MonatTab {...gemein} />}
+      {seg === "monat" && <MonatTab {...gemein} fremdJeWoche={fremdJeWoche} />}
       {seg === "verlauf" && <VerlaufTab {...gemein} />}
       {/* n°275 : le Stundenzettel reçoit le constat de Durchführung, comme la
           porte de paie. Sans lui il imprimait le PLAN à côté d'un euro calculé

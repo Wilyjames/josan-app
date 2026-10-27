@@ -1915,3 +1915,30 @@ export function konstatOffenImMonat({ einsaetze = [], konfig = null, ist = {}, b
   }
   return n;
 }
+
+// ============================================================
+//  27.10.2026 · BEFUND DU STAGING-SMOKE RELEASE 3 — « Einsätze 0 bei ALLEN
+//  MA », sans un mot. Deux comptes pour le Prüfassistent : les Schichten du
+//  mois que la porte de confirmation tient dehors (`unbestaetigt`, posé par
+//  lib/woche.js — on ne rejuge pas), et les confirmations d'une semaine dont
+//  le nom n'est porté par AUCUN Einsatz du plan (renommage, saisie hors app) :
+//  la trace qui mène à la cause. Une clef présente dans `conf` ET `conf2`
+//  compte une fois.
+// ============================================================
+export function fremdeBestaetigungenJeWoche(weeks = [], einsaetze = [], conf = {}, conf2 = {}) {
+  const namen = (weeks || []).map(() => new Set());
+  for (const e of einsaetze || []) if (e && namen[e.wi]) namen[e.wi].add(namensSchluessel(e.name));
+  const schluessel = [...new Set([...Object.keys(conf || {}), ...Object.keys(conf2 || {})])];
+  return (weeks || []).map((w, wi) => {
+    const vor = `${(w && w.tag) || ""}_`;
+    if (vor === "_") return 0;
+    return schluessel.filter((k) => k.startsWith(vor) && !namen[wi].has(k.slice(vor.length))).length;
+  });
+}
+export function bestaetigungsStandImMonat({ einsaetze = [], monat, fremdJeWoche = [] } = {}) {
+  const im = (einsaetze || []).filter((e) => e && e.date && monthKey(e.date) === monat);
+  const wochen = new Set(im.map((e) => e.wi));
+  let fremd = 0;
+  for (const wi of wochen) fremd += +(fremdJeWoche || [])[wi] || 0;
+  return { unbestaetigt: im.filter((e) => e.unbestaetigt).length, fremd };
+}
