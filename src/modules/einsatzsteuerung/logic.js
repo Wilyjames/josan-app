@@ -494,7 +494,8 @@ export function darfEingeplantWerden(ma, schicht, kontext) {
   if (abw) {
     gruende.push({
       code: SPERRE.ABWESEND,
-      text: abw.typ === "krank" ? "Krank" : "Urlaub genehmigt",
+      // R3.3 : « abwesend » (Krank fremder ohne Gesundheitsrecht) ist kein Urlaub.
+      text: abw.typ === "krank" ? "Krank" : abw.typ === "abwesend" ? "Abwesend" : "Urlaub genehmigt",
       von: abw.von, bis: abw.bis || abw.von,
     });
   }
@@ -1327,7 +1328,7 @@ export function meineAngaben(kontext, ma, { heute = new Date() } = {}) {
       && (clean(a.mitarbeiterId)
         ? clean(a.mitarbeiterId) === ma.id
         : (!nameGeteilt && norm(a.name) === norm(ma.name))))
-    .map((a) => ({ art: a.typ === "krank" ? "Krank" : "Urlaub genehmigt", von: a.von, bis: a.bis || a.von }));
+    .map((a) => ({ art: a.typ === "krank" ? "Krank" : a.typ === "abwesend" ? "Abwesend" : "Urlaub genehmigt", von: a.von, bis: a.bis || a.von }));
 
   const adresse = clean(ma.start);
 
