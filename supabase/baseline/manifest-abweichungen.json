@@ -1016,6 +1016,51 @@
       "tabelle:app_state_ma_schalter",
       "tabelle:app_state_ma_schreibregel",
       "trigger:app_state.trg_15_app_state_ma_eigene"
+    ],
+    "20261027040010": [
+      "funktion:app_state_lese_recht(p_permission text)",
+      "koerper:app_state_lese_recht(p_permission text)"
+    ],
+    "20261027040100": [
+      "constraint:app_state_eigen_spec.app_state_eigen_spec_pkey",
+      "funktion:app_state_eigen_id(p_e jsonb, p_idspec jsonb)",
+      "koerper:app_state_eigen_id(p_e jsonb, p_idspec jsonb)",
+      "funktion:app_state_eigen_ist(p_e jsonb, p_regel jsonb, p_ids text[], p_name text, p_verweise jsonb, p_schluessel text)",
+      "koerper:app_state_eigen_ist(p_e jsonb, p_regel jsonb, p_ids text[], p_name text, p_verweise jsonb, p_schluessel text)",
+      "funktion:app_state_eigen_lesen(p_key text)",
+      "koerper:app_state_eigen_lesen(p_key text)",
+      "funktion:app_state_eigen_mischen(p_spec jsonb, p_voll jsonb, p_neu jsonb, p_ids text[], p_name text)",
+      "koerper:app_state_eigen_mischen(p_spec jsonb, p_voll jsonb, p_neu jsonb, p_ids text[], p_name text)",
+      "funktion:app_state_eigen_projektion(p_spec jsonb, p_wert jsonb, p_ids text[], p_name text)",
+      "koerper:app_state_eigen_projektion(p_spec jsonb, p_wert jsonb, p_ids text[], p_name text)",
+      "funktion:app_state_eigen_schreiben(p_key text, p_wert text, p_version bigint)",
+      "koerper:app_state_eigen_schreiben(p_key text, p_wert text, p_version bigint)",
+      "funktion:app_state_eigen_zeigen(p_e jsonb, p_teil jsonb, p_eigen boolean, p_ids text[])",
+      "koerper:app_state_eigen_zeigen(p_e jsonb, p_teil jsonb, p_eigen boolean, p_ids text[])",
+      "funktion:app_state_eigene_ids()",
+      "koerper:app_state_eigene_ids()",
+      "funktion:app_state_eigener_name()",
+      "koerper:app_state_eigener_name()",
+      "index:app_state_eigen_spec_pkey",
+      "recht:app_state_eigen_spec anon",
+      "recht:app_state_eigen_spec authenticated",
+      "recht:app_state_eigen_spec service_role",
+      "spalte:app_state_eigen_spec.grundschluessel",
+      "spalte:app_state_eigen_spec.notiz",
+      "spalte:app_state_eigen_spec.spec",
+      "tabelle:app_state_eigen_spec"
+    ],
+    "20261027040400": [
+      "funktion:app_state_datei_urteil(p_key text)",
+      "funktion:app_state_eigen_ohne(p_spec jsonb, p_wert jsonb, p_alt jsonb)",
+      "funktion:app_state_hat_eigen(p_key text)",
+      "funktion:app_state_pfad_ohne(p_neu jsonb, p_alt jsonb, p_pfad text[])",
+      "koerper:app_state_datei_urteil(p_key text)",
+      "koerper:app_state_eigen_ohne(p_spec jsonb, p_wert jsonb, p_alt jsonb)",
+      "koerper:app_state_hat_eigen(p_key text)",
+      "koerper:app_state_pfad_ohne(p_neu jsonb, p_alt jsonb, p_pfad text[])",
+      "policy:app_state_signal.app_state_signal_lesen",
+      "policy:zeitbefunde.zeitbefunde_select"
     ]
   }
 }

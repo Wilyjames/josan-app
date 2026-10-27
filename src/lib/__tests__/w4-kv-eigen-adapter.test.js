@@ -1,0 +1,187 @@
+// ============================================================
+//  W4 · 27.10.2026 — LA PORTE DU MAGASIN DEMANDE LA PART, ET SEULEMENT ELLE.
+//
+//  Joue le VRAI `src/supabase.js` puis le vrai `storage.js` (seul
+//  `createClient` est feint, comme T6-S) : une table `app_state` en mémoire
+//  que la RLS cache au Mitarbeiter pour les quatre clés partagées, et les
+//  deux RPC de 20261027040100.
+//   ① un profil Dispo lit la ligne : aucune RPC, rien ne change ;
+//   ② le Mitarbeiter : la ligne cachée → sa part ; l'écriture part en part,
+//     avec la version lue — jamais d'UPDATE ni d'INSERT du blob ;
+//   ③ version périmée (PT409) → une collision, comme la maison les connaît ;
+//   ④ RPC pas encore posée → le repli d'avant ; une clé hors liste ne
+//     demande jamais la part ;
+//   ⑤ la lecture groupée (getViele) demande la part des clés partagées ;
+//   ⑥ la liste du client = les clés de app_state_eigen_spec.
+// ============================================================
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { readFileSync, readdirSync } from "node:fs";
+import { EIGEN_SCHLUESSEL, eigenSchluessel } from "../kvEigen.js";
+
+const FUEL = "state:fuelreq";
+const VOLL = { anfragen: [{ id: "a1", maId: "ma-1" }, { id: "a2", maId: "ma-2" }], konten: {} };
+const DB = { rows: new Map(), ma: false, rpc: [], allers: [], ohneRpc: false };
+const versteckt = (key) => DB.ma && EIGEN_SCHLUESSEL.includes(String(key).replace(/^demo:/, ""));
+
+function abfrage() {
+  const st = { op: "select", f: {}, p: null, sel: "", in: null };
+  const lauf = async (einzeln) => {
+    DB.allers.push(st.op);
+    if (st.op === "select") {
+      if (st.in) {
+        const z = st.in.filter((k) => DB.rows.has(k) && !versteckt(k)).map((k) => ({ key: k, ...DB.rows.get(k) }));
+        return { data: z, error: null, status: 200 };
+      }
+      const r = DB.rows.get(st.f.key);
+      if (!r || versteckt(st.f.key)) return { data: einzeln ? null : [], error: null, status: 200 };
+      return { data: einzeln ? { value: r.value, version: r.version } : [r], error: null, status: 200 };
+    }
+    if (st.op === "update") {
+      const r = DB.rows.get(st.f.key);
+      if (!r || versteckt(st.f.key) || r.version !== st.f.version) return { data: [], error: null, status: 200 };
+      Object.assign(r, st.p);
+      return { data: [{ version: r.version }], error: null, status: 200 };
+    }
+    return { data: null, status: 403, error: { code: "42501", message: "rls" } };
+  };
+  const b = {
+    select(sel) { if (st.op === "select") st.sel = sel; return b; },
+    update(p) { st.op = "update"; st.p = p; return b; },
+    insert(p) { st.op = "insert"; st.p = p; return b; },
+    upsert(p) { st.op = "upsert"; st.p = p; return b; },
+    eq(c, v) { st.f[c] = v; return b; },
+    in(c, v) { st.in = v; return b; },
+    not() { return b; }, like() { return b; }, order() { return b; }, limit() { return b; }, gt() { return b; }, gte() { return b; }, lte() { return b; },
+    abortSignal() { return b; },
+    maybeSingle() { return lauf(true); },
+    then(ok, nein) { return lauf(false).then(ok, nein); },
+  };
+  return b;
+}
+
+function rpc(name, args) {
+  DB.rpc.push([name, args]);
+  const lauf = async () => {
+    if (DB.ohneRpc) return { data: null, status: 404, error: { code: "PGRST202", message: "not found" } };
+    if (name === "app_state_eigen_lesen") {
+      const r = DB.rows.get(args.p_key);
+      if (!r) return { data: null, error: null, status: 200 };
+      const v = JSON.parse(r.value);
+      const teil = { ...v, anfragen: (v.anfragen || []).filter((a) => a.maId === "ma-1") };
+      return { data: { value: JSON.stringify(teil), version: r.version }, error: null, status: 200 };
+    }
+    if (name === "app_state_eigen_schreiben") {
+      const r = DB.rows.get(args.p_key);
+      if (args.p_version != null && r.version !== args.p_version)
+        return { data: null, status: 409, error: { code: "PT409", message: "Kollision" } };
+      const neu = JSON.parse(args.p_wert);
+      const alt = JSON.parse(r.value);
+      const fremd = alt.anfragen.filter((a) => a.maId !== "ma-1");
+      r.value = JSON.stringify({ ...alt, anfragen: [...neu.anfragen, ...fremd] });
+      r.version += 1;
+      return { data: { version: r.version }, error: null, status: 200 };
+    }
+    return { data: null, status: 404, error: { code: "PGRST202", message: "not found" } };
+  };
+  const p = { abortSignal() { return p; }, then(ok, nein) { return lauf().then(ok, nein); } };
+  return p;
+}
+
+vi.mock("@supabase/supabase-js", () => ({
+  createClient: () => ({
+    from: () => abfrage(),
+    rpc: (n, a) => rpc(n, a),
+    auth: {
+      onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
+      getSession: async () => ({ data: { session: null } }),
+      refreshSession: async () => ({ data: { session: null }, error: null }),
+      signOut: async () => ({}),
+    },
+    channel: () => ({ on() { return this; }, subscribe() { return this; } }),
+    removeChannel: () => {},
+  }),
+}));
+
+let S;
+beforeEach(async () => {
+  vi.resetModules();
+  DB.rows.clear(); DB.ma = false; DB.rpc.length = 0; DB.allers.length = 0; DB.ohneRpc = false;
+  const ls = new Map();
+  vi.stubGlobal("localStorage", {
+    getItem: (k) => (ls.has(k) ? ls.get(k) : null), setItem: (k, v) => ls.set(k, String(v)),
+    removeItem: (k) => ls.delete(k), key: (i) => [...ls.keys()][i] ?? null, get length() { return ls.size; },
+  });
+  vi.stubGlobal("navigator", { onLine: true });
+  vi.stubGlobal("window", { addEventListener: () => {}, removeEventListener: () => {},
+    dispatchEvent: () => true, location: { search: "" }, localStorage: globalThis.localStorage });
+  vi.spyOn(console, "warn").mockImplementation(() => {});
+  vi.spyOn(console, "log").mockImplementation(() => {});
+  await import("../../supabase.js");
+  S = await import("../storage.js");
+  S.setDemo(false);
+  DB.rows.set(FUEL, { value: JSON.stringify(VOLL), version: 3, updated_at: "2026-10-27T08:00:00.000Z" });
+  DB.rows.set("state:material", { value: JSON.stringify({ inventar: [] }), version: 1, updated_at: "2026-10-27T08:00:00.000Z" });
+});
+afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); });
+
+describe("W4 — la part du Mitarbeiter par la porte du magasin", () => {
+  it("① Dispo : la ligne, sans RPC ; l'écriture reste l'UPDATE à version", async () => {
+    const v = await S.sGet(FUEL, null);
+    expect(v).toEqual(VOLL);
+    await S.sSet(FUEL, { ...v, konten: { x: 1 } });
+    expect(DB.rpc).toEqual([]);
+    expect(DB.rows.get(FUEL).version).toBe(4);
+  });
+
+  it("② Mitarbeiter : sa part, puis l'écriture en part avec la version lue", async () => {
+    DB.ma = true;
+    const v = await S.sGet(FUEL, null);
+    expect(v.anfragen.map((a) => a.id)).toEqual(["a1"]);
+    DB.allers.length = 0;
+    await S.sSet(FUEL, { ...v, anfragen: [...v.anfragen, { id: "a9", maId: "ma-1" }] });
+    const schreiben = DB.rpc.filter(([n]) => n === "app_state_eigen_schreiben");
+    expect(schreiben).toHaveLength(1);
+    expect(schreiben[0][1].p_version).toBe(3);
+    expect(DB.allers.filter((a) => a !== "select")).toEqual([]);
+    expect(JSON.parse(DB.rows.get(FUEL).value).anfragen.map((a) => a.id)).toEqual(["a1", "a9", "a2"]);
+  });
+
+  it("③ version périmée : une collision", async () => {
+    DB.ma = true;
+    const v = await S.sGet(FUEL, null);
+    DB.rows.get(FUEL).version = 7;
+    const e = await S.sSet(FUEL, { ...v, x: 1 }).then(() => null, (x) => x);
+    expect(e && S.istKollision(e)).toBe(true);
+  });
+
+  it("④ RPC absente : le repli d'avant ; une clé hors liste ne demande jamais la part", async () => {
+    DB.ma = true; DB.ohneRpc = true;
+    expect(await S.sGet(FUEL, { leer: true })).toEqual({ leer: true });
+    DB.ohneRpc = false; DB.rpc.length = 0;
+    DB.rows.delete("state:material");
+    expect(await S.sGet("state:material", null)).toBeNull();
+    expect(DB.rpc).toEqual([]);
+  });
+
+  it("⑤ la lecture groupée demande la part des clés partagées", async () => {
+    DB.ma = true;
+    const o = await S.sGetViele([FUEL, "state:material"], null);
+    expect(o[FUEL].anfragen.map((a) => a.id)).toEqual(["a1"]);
+    expect(o["state:material"]).toEqual({ inventar: [] });
+    expect(DB.rpc.map(([n, a]) => [n, a.p_key])).toEqual([["app_state_eigen_lesen", FUEL]]);
+  });
+
+  it("⑥ la liste du client = les clés de app_state_eigen_spec ; demo: suit son nom réel", () => {
+    // 27.10.2026 — deux migrations sèment la liste (040100 : les parts, 040400 : sans montants).
+    const keys = readdirSync(new URL("../../../supabase/migrations/", import.meta.url))
+      .filter((f) => f.startsWith("20261027040100") || f.startsWith("20261027040400"))
+      .flatMap((mig) => {
+        const sql = readFileSync(new URL("../../../supabase/migrations/" + mig, import.meta.url), "utf8");
+        const teil = sql.slice(sql.indexOf("insert into public.app_state_eigen_spec"));
+        return [...teil.matchAll(/^\s*\('(state:[a-z_]+)', '\{/gm)].map((m) => m[1]);
+      });
+    expect([...keys].sort()).toEqual([...EIGEN_SCHLUESSEL].sort());
+    expect(eigenSchluessel("demo:state:notation")).toBe(true);
+    expect(eigenSchluessel("state:material")).toBe(false);
+  });
+});

@@ -1,5 +1,5 @@
 {
-  "erzeugtAm": "2026-10-27T06:01:56.038Z",
+  "erzeugtAm": "2026-10-27T06:06:44.626Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -124,6 +124,37 @@
       "storage.objects"
      ]
     },
+    "app_state_eigen_lesen": {
+     "schreibt": [],
+     "liest": [
+      "app_state",
+      "app_state_eigen_spec",
+      "mitarbeiter",
+      "profiles",
+      "role_permissions"
+     ]
+    },
+    "app_state_eigen_schreiben": {
+     "schreibt": [
+      "app_state",
+      "app_state_bereich_override",
+      "app_state_ma_dateiautor",
+      "app_state_signal",
+      "kv_dateien_stand"
+     ],
+     "liest": [
+      "app_state_bereich_standard",
+      "app_state_dispo_profil",
+      "app_state_eigen_spec",
+      "app_state_ma_schalter",
+      "app_state_ma_schreibregel",
+      "app_state_matrix_schalter",
+      "app_state_schreibmatrix",
+      "mitarbeiter",
+      "profiles",
+      "role_permissions"
+     ]
+    },
     "app_state_praefix_lesen": {
      "schreibt": [],
      "liest": [
@@ -230,7 +261,9 @@
     "glocke_meldungen": {
      "schreibt": [],
      "liest": [
+      "app_state",
       "app_state_lesematrix",
+      "mitarbeiter",
       "notifications",
       "profiles",
       "role_permissions"
@@ -646,8 +679,10 @@
     "verlauf_seite": {
      "schreibt": [],
      "liest": [
+      "app_state",
       "app_state_lesematrix",
       "event_log",
+      "mitarbeiter",
       "profiles",
       "role_permissions"
      ]
@@ -700,7 +735,7 @@
    },
    "serveur": {
     "migrations": "supabase/migrations/*.sql",
-    "fonctions": 447,
+    "fonctions": 461,
     "triggers": 362,
     "note": "les tables écrites par un rpc sont une borne haute statique : les branches et les clauses when des triggers ne sont pas évaluées ; ueberTrigger marque la table atteinte seulement par un trigger"
    },
@@ -746,9 +781,9 @@
     "ouvert": 0,
     "regle": "une fonction à un côté vide reçoit son lien, son geste au Drehbuch, ou une ligne motivée dans EXCLUSIONS-PHASE-B.md ; ouvert = hors classe, ou classée trou-du-releve"
    },
-   "sites": 1727,
+   "sites": 1729,
    "sitesNonResolus": 33,
-   "ecrituresHorsPortes": 80,
+   "ecrituresHorsPortes": 82,
    "rayesSignes": 1,
    "liensSansEcran": 505,
    "liensSansEcranParHypothese": {
@@ -37372,11 +37407,31 @@
     ]
    },
    {
+    "fait": "rpc:app_state_eigen_lesen",
+    "orte": [
+     {
+      "datei": "src/lib/kvEigen.js",
+      "zeile": 48,
+      "einheit": "eigenLesen"
+     }
+    ]
+   },
+   {
+    "fait": "rpc:app_state_eigen_schreiben",
+    "orte": [
+     {
+      "datei": "src/lib/kvEigen.js",
+      "zeile": 59,
+      "einheit": "eigenSchreiben"
+     }
+    ]
+   },
+   {
     "fait": "rpc:app_state_praefix_lesen",
     "orte": [
      {
       "datei": "src/supabase.js",
-      "zeile": 309,
+      "zeile": 321,
       "einheit": "SUPABASE_SPEICHER.getPraefix"
      }
     ]
@@ -37521,17 +37576,17 @@
     "orte": [
      {
       "datei": "src/supabase.js",
-      "zeile": 371,
+      "zeile": 386,
       "einheit": "SUPABASE_SPEICHER.set"
      },
      {
       "datei": "src/supabase.js",
-      "zeile": 384,
+      "zeile": 399,
       "einheit": "SUPABASE_SPEICHER.set"
      },
      {
       "datei": "src/supabase.js",
-      "zeile": 394,
+      "zeile": 409,
       "einheit": "SUPABASE_SPEICHER.set"
      }
     ]
