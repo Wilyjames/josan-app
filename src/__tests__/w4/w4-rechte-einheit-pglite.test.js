@@ -23,12 +23,13 @@ import {
   ALLE_PROFILE, schreibRollen, ansichtenVon, bilanzAbschnitte, themenVon, istAdmin, siehtLohnJePerson,
   fichenServerLesbar, darfDokumentRegel, darfMitarbeiterEinladen, darfRechteAendern, darfBetriebsregeln, SCHREIB_BEREICHE,
 } from "../../lib/roles.js";
-import { rechteKatalog } from "../../lib/rechteKatalog.js";
+import { rechteKatalog, ANSICHT_BRAUCHT } from "../../lib/rechteKatalog.js";
 import { setRechteZeilen, DROLE_ZU_ROLLE } from "../../lib/rechteSpeicher.js";
 import { saatBlock, saatAusMigration, SERVER_VORHANDEN } from "../../../scripts/w4/rechte-saat.mjs";
 
 const NEU = "20261028030000_w4_rechte_einheit.sql";
 const ENTSCHEID = "20261028030100_w4_rechte_inhaber_entscheide.sql";
+const MENUE = "20261028030200_w4_menue_gleich_recht.sql";
 const ADMIN = "00000000-0000-4000-8000-000000004001";
 const TL = "00000000-0000-4000-8000-000000004002";
 const KS = "00000000-0000-4000-8000-000000004003";
@@ -115,20 +116,6 @@ describe("W4 — eine Quelle für alle Rechte", () => {
     expect([...alt].filter((x) => !neu.has(x))).toEqual([]);
   });
 
-  it("② der Bildschirm antwortet mit geladener Tabelle wie der Code vorher", () => {
-    const urteile = () => Object.fromEntries(ALLE_PROFILE.map((d) => [d, JSON.stringify({
-      a: ansichtenVon(d), b: bilanzAbschnitte(d), t: themenVon(d), i: istAdmin(d), l: siehtLohnJePerson(d),
-      f: fichenServerLesbar(d), r: darfDokumentRegel(d), e: darfMitarbeiterEinladen(d), x: darfBetriebsregeln(d),
-      s: Object.keys(SCHREIB_BEREICHE).map((b) => [...schreibRollen(b, OVERRIDE)].sort().join()),
-    })]));
-    setRechteZeilen([]);
-    const alt = urteile();
-    expect(setRechteZeilen(vorher.nachW4)).toBe(true);
-    const neu = urteile();
-    setRechteZeilen([]);
-    expect(neu).toEqual(alt);
-  });
-
   it("③ ein Haken wirkt sofort auf dem Server", async () => {
     expect(await schreibtProjekte('{"artikel":["vorher"]}')).toBe(false);
     await setzen(ADMIN, "administrator", [{ rolle: "kraftstoff", recht: "schreiben.projekte", an: true }]);
@@ -179,6 +166,7 @@ describe("W4 — eine Quelle für alle Rechte", () => {
     expect(await rollen("sonder.verdienst_je_person")).toEqual(["administrator", "geschaeftsfuehrung", "lohn"]);
     expect(await rollen("sonder.verdienst_eigen")).not.toContain("mitarbeiter");
     expect(await rollen("sonder.fuehrerschein_pflegen")).toContain("fuhrpark");
+    expect(await rollen("personal.gesundheit_lesen")).toEqual(["administrator", "einsatzleiter", "geschaeftsfuehrung", "teamleiter", "verwaltung"]);
     // Inhaber 27.10.2026 : « La modification des droits dans l'app doit être EXCLUSIVEMENT réservée à l'admin. »
     expect(await rollen("rechte.write")).toEqual(["administrator"]);
     expect(await fehler(setzen(TL, "teamleiter", [{ rolle: "kraftstoff", recht: "schreiben.projekte", an: true }])))
@@ -189,5 +177,51 @@ describe("W4 — eine Quelle für alle Rechte", () => {
     expect(["master", "chefin", "teamleiter"].map(darfRechteAendern)).toEqual([true, false, false]);
     expect(darfBetriebsregeln("teamleiter"), "les règles d'exploitation ne bougent pas").toBe(true);
     setRechteZeilen([]);
+    await spielen(db, MENUE);
+  });
+  it("② der Bildschirm antwortet mit der geladenen Tabelle (nach allen W4-Migrationen) wie der Code vorher", async () => {
+    const rows = await q("select rolle::text as rolle, permission from public.role_permissions");
+    const urteile = () => Object.fromEntries(ALLE_PROFILE.map((d) => [d, JSON.stringify({
+      a: ansichtenVon(d), b: bilanzAbschnitte(d), t: themenVon(d), i: istAdmin(d), l: siehtLohnJePerson(d),
+      f: fichenServerLesbar(d), r: darfDokumentRegel(d), e: darfMitarbeiterEinladen(d), x: darfBetriebsregeln(d),
+      s: Object.keys(SCHREIB_BEREICHE).map((b) => [...schreibRollen(b, OVERRIDE)].sort().join()),
+    })]));
+    setRechteZeilen([]);
+    const alt = urteile();
+    expect(setRechteZeilen(rows)).toBe(true);
+    const neu = urteile();
+    setRechteZeilen([]);
+    expect(neu).toEqual(alt);
+  });
+
+  it("⑦ Menü = Recht: jede Rolle liest, was ihr sichtbares Menü öffnet; der Administrator hat jedes Recht", async () => {
+    const rows = await q("select rolle::text as rolle, permission from public.role_permissions");
+    const hat = (r, p) => rows.some((x) => x.rolle === r && x.permission === p);
+    const luecken = [];
+    for (const [v, ps] of Object.entries(ANSICHT_BRAUCHT))
+      for (const x of rows.filter((y) => y.permission === "ansicht." + v))
+        for (const p of ps) if (!hat(x.rolle, p)) luecken.push(`${x.rolle}: ${v} ohne ${p}`);
+    expect(luecken).toEqual([]);
+    const alle = [...new Set(rows.map((x) => x.permission))];
+    expect(alle.filter((p) => !hat("administrator", p))).toEqual([]);
+    // et l'écran : chaque menu visible s'ouvre sur un droit
+    setRechteZeilen(rows);
+    for (const d of ALLE_PROFILE)
+      for (const v of ansichtenVon(d))
+        for (const p of ANSICHT_BRAUCHT[v] || []) expect(hatZeile(rows, d, p), `${d} sieht ${v}, liest ${p}`).toBe(true);
+    setRechteZeilen([]);
+  });
+
+  it("⑦ der Haken koppelt: Leserecht weg ⇒ Menü weg, Menü geben ⇒ Leserecht dazu", async () => {
+    const r = async (p) => (await q("select rolle::text as r from public.role_permissions where permission = $1", [p])).map((x) => x.r);
+    expect(await r("ansicht.fuel")).toContain("lohn");
+    await setzen(ADMIN, "administrator", [{ rolle: "lohn", recht: "kraftstoff.select", an: false }]);
+    expect(await r("ansicht.fuel")).not.toContain("lohn");
+    await setzen(ADMIN, "administrator", [{ rolle: "lohn", recht: "ansicht.fuel", an: true }]);
+    expect(await r("kraftstoff.select")).toContain("lohn");
+    // un droit semé plus tard par un autre lot : au catalogue, et à l'Administrator
+    await db.exec("insert into public.role_permissions (rolle, permission) values ('lohn', 'w4.spaeter_gesaet')");
+    expect(await r("w4.spaeter_gesaet")).toEqual(expect.arrayContaining(["lohn", "administrator"]));
+    expect((await q("select 1 from public.rechte_katalog where recht = 'w4.spaeter_gesaet'")).length).toBe(1);
   });
 });

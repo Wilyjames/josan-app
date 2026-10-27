@@ -1162,6 +1162,7 @@
       "trigger:app_state.trg_16_app_state_teilrecht"
     ],
     "20261028030000": [
+      "constraint:ansicht_rechte.ansicht_rechte_pkey",
       "constraint:rechte_katalog.rechte_katalog_art_check",
       "constraint:rechte_katalog.rechte_katalog_pkey",
       "funktion:drole_aus_rolle(p_rolle rolle)",
@@ -1172,6 +1173,7 @@
       "funktion:rollen_von(p_uid uuid)",
       "funktion:schreibrecht_angleichen(p_bereich text, p_droles text[])",
       "funktion:schreibrecht_effektiv(p_bereich text, p_override text[])",
+      "index:ansicht_rechte_pkey",
       "index:rechte_katalog_pkey",
       "koerper:app_speicher_statistik()",
       "koerper:app_state_bereich_droles(p_bereich text)",
@@ -1186,11 +1188,17 @@
       "koerper:rollen_von(p_uid uuid)",
       "koerper:schreibrecht_angleichen(p_bereich text, p_droles text[])",
       "koerper:schreibrecht_effektiv(p_bereich text, p_override text[])",
+      "policy:ansicht_rechte.ansicht_rechte_select",
       "policy:rechte_katalog.rechte_katalog_select",
       "policy:role_permissions.role_permissions_schreiben",
+      "recht:ansicht_rechte anon",
+      "recht:ansicht_rechte authenticated",
+      "recht:ansicht_rechte service_role",
       "recht:rechte_katalog anon",
       "recht:rechte_katalog authenticated",
       "recht:rechte_katalog service_role",
+      "spalte:ansicht_rechte.ansicht",
+      "spalte:ansicht_rechte.permission",
       "spalte:rechte_katalog.art",
       "spalte:rechte_katalog.erklaerung",
       "spalte:rechte_katalog.gruppe",
@@ -1198,6 +1206,7 @@
       "spalte:rechte_katalog.recht",
       "spalte:rechte_katalog.standard",
       "spalte:rechte_katalog.unentziehbar",
+      "tabelle:ansicht_rechte",
       "tabelle:rechte_katalog",
       "trigger:role_permissions.trg_rechte_katalog_nachziehen"
     ]

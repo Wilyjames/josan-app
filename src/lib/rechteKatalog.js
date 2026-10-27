@@ -16,6 +16,8 @@ import {
   SCHREIB_BEREICHE, ALLE_PROFILE, DISPO_ALLOW, unentziehbar, BILANZ_SECS, ROLE_TOPICS, TOPICS,
   DARF_RECHTE_AENDERN, BETRIEBSREGELN_ROLLEN, LOHN_JE_PERSON, MITARBEITER_WRITE_SERVER, DOKUMENTREGEL_ROLLEN,
 } from "./roles.js";
+import { ANSICHT_BRAUCHT } from "./rechteSpeicher.js";
+export { ANSICHT_BRAUCHT };
 
 /** Les menus de la Disposition (NAVG, legacy/App.jsx) : vue → [libellé, groupe]. */
 export const ANSICHT_LABEL = Object.freeze({

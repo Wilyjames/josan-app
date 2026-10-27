@@ -7,7 +7,7 @@
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
-import { rechteKatalog } from "../../src/lib/rechteKatalog.js";
+import { rechteKatalog, ANSICHT_BRAUCHT } from "../../src/lib/rechteKatalog.js";
 import { DROLE_ZU_ROLLE } from "../../src/lib/rechteSpeicher.js";
 
 export const MIGRATION = path.join(process.cwd(), "supabase", "migrations", "20261028030000_w4_rechte_einheit.sql");
@@ -33,6 +33,9 @@ export function saatBlock() {
   }
   z.push("insert into public.role_permissions (rolle, permission) values");
   z.push(zeilen.join(",\n"));
+  z.push("on conflict do nothing;");
+  z.push("insert into public.ansicht_rechte (ansicht, permission) values");
+  z.push(Object.entries(ANSICHT_BRAUCHT).flatMap(([v, ps]) => ps.map((p) => `  (${lit(v)}, ${lit(p)})`)).join(",\n"));
   z.push("on conflict do nothing;");
   z.push(ENDE);
   return z.join("\n");

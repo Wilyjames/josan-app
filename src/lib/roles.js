@@ -1,4 +1,4 @@
-﻿import { emLow } from "./format.js"; import { liveRollen, rechtOderStandard } from "./rechteSpeicher.js"; // W4 · 27.10.2026 : la table vivante des droits (role_permissions), module-feuille
+﻿import { emLow } from "./format.js"; import { liveRollen, rechtOderStandard, ansichtOffen } from "./rechteSpeicher.js"; // W4 · 27.10.2026 : la table vivante des droits (role_permissions), module-feuille
 
 // ---------- Rollen & Zugriff Disposition (V10) ----------
 // P5 (décision 18.07) : ROLLEN_DEF porte le code démo (PIN) de chaque profil
@@ -567,7 +567,7 @@ export const istProfil = (drole) => PROFIL_NAMEN.has(drole);
  *  copie : une liste recopiée oublie le quinzième profil du jour où il naît. */
 export const ALLE_PROFILE = Object.keys(DISPO_ALLOW);
 /** Les vues d'un profil — [] pour tout ce qui n'en est pas un. */
-export const ansichtenVon = (drole) => (istProfil(drole) ? ansichtenLive(drole) : []); const ansichtenLive = (d) => { const hat = (v) => { const l = liveRollen("ansicht." + v); return l ? l.includes(d) : DISPO_ALLOW[d].includes(v); }; return [...DISPO_ALLOW[d].filter(hat), ...[...new Set(Object.values(DISPO_ALLOW).flat())].filter((v) => !DISPO_ALLOW[d].includes(v) && hat(v))]; };   // W4 · 27.10.2026 : le menu suit `ansicht.<vue>` de role_permissions (réglable dans la matrice) ; sans table, la liste du code. Ordre du code d'abord, les vues accordées en plus ensuite.
+export const ansichtenVon = (drole) => (istProfil(drole) ? ansichtenLive(drole) : []); const ansichtenLive = (d) => { const hat = (v) => { const o = ansichtOffen(v, d); return o === null ? DISPO_ALLOW[d].includes(v) : o; }; return [...DISPO_ALLOW[d].filter(hat), ...[...new Set(Object.values(DISPO_ALLOW).flat())].filter((v) => !DISPO_ALLOW[d].includes(v) && hat(v))]; };   // W4 · 27.10.2026 : le menu suit `ansicht.<vue>` de role_permissions (réglable dans la matrice) ET les droits que la vue lit (ANSICHT_BRAUCHT : pas de menu sur un refus, Inhaber 27.10) ; sans table, la liste du code. Ordre du code d'abord, les vues accordées en plus ensuite.
 /** LE SENS INVERSE : quels profils portent CETTE vue dans leur menu.
  *
  *  30.09.2026 · Wortlaut 263 ⑥ — « le LN signé … revient par PDF au

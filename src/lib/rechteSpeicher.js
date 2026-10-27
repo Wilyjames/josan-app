@@ -23,6 +23,18 @@ export const ROLLE_ZU_DROLE = Object.freeze({
 export const DROLE_ZU_ROLLE = Object.freeze(Object.fromEntries(
   Object.entries(ROLLE_ZU_DROLE).map(([r, d]) => [d, r])));
 
+/** 27.10.2026 · Inhaber (via coordination) : « kein sichtbarer Menüpunkt ohne
+ *  Recht ». Les droits serveur qu'une vue LIT à l'ouverture — mesurés (porte
+ *  serveur nommée), pas devinés. `ansicht.<vue>` sans eux = un menu qui
+ *  s'ouvre sur un refus : `rechte_setzen` les couple, l'écran cache la vue. */
+export const ANSICHT_BRAUCHT = Object.freeze({
+  fuel: ["kraftstoff.select"],              // Leitstand : tables kraftstoff_* (RLS)
+  lohn: ["lohn.select"], lohnmonat: ["lohn.select"], lohnauto: ["lohn.select"],   // app_state_ist_lohn → lohn.select
+  loehne: ["lohnsatz.select"],              // state:lohnsaetze → lohnsatz.select
+  verlauf: ["verlauf.select"],              // journal entier (app_state_lesbar state:eventlog)
+  medizinisch: ["personal.gesundheit_lesen"], // AU / documents médicaux (RLS-Lesen)
+});
+
 let TABELLE = null;            // Map<permission, Set<drole>> | null
 const HOERER = new Set();
 
@@ -66,3 +78,12 @@ function melden() { for (const fn of HOERER) { try { fn(); } catch { /* un abonn
 
 /** La table entière (lecture seule) : Map<permission, Set<drole>> ou null. */
 export const rechteTabelle = () => TABELLE;
+
+/** La vue est-elle ouvrable par ce profil d'après la table ? `null` = la table
+ *  ne dit rien (pas lue, ou droit pas encore semé) : l'appelant garde sa règle. */
+export function ansichtOffen(ansicht, drole) {
+  const menue = liveRollen("ansicht." + ansicht);
+  if (!menue) return null;
+  if (!menue.includes(drole)) return false;
+  return (ANSICHT_BRAUCHT[ansicht] || []).every((p) => { const l = liveRollen(p); return !l || l.includes(drole); });
+}

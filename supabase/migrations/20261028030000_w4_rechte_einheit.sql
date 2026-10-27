@@ -168,6 +168,22 @@ values ('rechte_katalog', 'referenz',
 on conflict (tabelle) do update
   set klasse = excluded.klasse, begruendung = excluded.begruendung, geaendert_am = now();
 
+-- Les droits serveur qu'une vue lit à l'ouverture (src/lib/rechteKatalog.js,
+-- ANSICHT_BRAUCHT) : « kein sichtbarer Menüpunkt ohne Recht ».
+create table if not exists public.ansicht_rechte (
+  ansicht    text not null,
+  permission text not null,
+  primary key (ansicht, permission)
+);
+comment on table public.ansicht_rechte is
+  'W4 : vue de menu -> droits serveur qu''elle lit à l''ouverture. rechte_setzen couple : donner le menu donne ces droits, retirer un de ces droits retire le menu.';
+alter table public.ansicht_rechte enable row level security;
+drop policy if exists ansicht_rechte_select on public.ansicht_rechte;
+create policy ansicht_rechte_select on public.ansicht_rechte for select to authenticated using (true);
+insert into public.tabellen_klassen (tabelle, klasse, begruendung)
+values ('ansicht_rechte', 'referenz', 'W4 : couplage menu -> droits de lecture, semé depuis le code. Se garde.')
+on conflict (tabelle) do update set klasse = excluded.klasse, begruendung = excluded.begruendung, geaendert_am = now();
+
 -- ③ ---------------------------------------------------------------------------
 -- >>> W4-SAAT (generiert: node scripts/w4/rechte-saat.mjs — nicht von Hand ändern)
 insert into public.rechte_katalog (recht, art, gruppe, label, erklaerung, standard, unentziehbar) values
@@ -1048,6 +1064,15 @@ insert into public.role_permissions (rolle, permission) values
   ('teamleiter', 'lesen.thema.ln'),
   ('ln_manager', 'lesen.thema.ln')
 on conflict do nothing;
+insert into public.ansicht_rechte (ansicht, permission) values
+  ('fuel', 'kraftstoff.select'),
+  ('lohn', 'lohn.select'),
+  ('lohnmonat', 'lohn.select'),
+  ('lohnauto', 'lohn.select'),
+  ('loehne', 'lohnsatz.select'),
+  ('verlauf', 'verlauf.select'),
+  ('medizinisch', 'personal.gesundheit_lesen')
+on conflict do nothing;
 -- <<< W4-SAAT
 
 -- `schreiben.<bereich>` : la liste EFFECTIVE d'aujourd'hui — surcharge des
@@ -1153,6 +1178,12 @@ begin
           'Datenbank', new.permission,
           'Datenbank-Recht (' || new.permission || ').')
   on conflict do nothing;
+  -- 27.10.2026 · Inhaber : « master/administrator hat immer alles » — aussi
+  -- pour un droit semé plus tard par un autre lot.
+  if new.rolle <> 'administrator' then
+    insert into public.role_permissions (rolle, permission) values ('administrator', new.permission)
+    on conflict do nothing;
+  end if;
   return new;
 end $$;
 revoke all on function public.rechte_katalog_nachziehen() from public, anon, authenticated;
@@ -1418,6 +1449,12 @@ begin
     if v_an then
       insert into public.role_permissions (rolle, permission) values (v_rolle, v_recht)
       on conflict do nothing;
+      get diagnostics v_n = row_count;
+      -- un menu donné emporte les droits qu'il lit (pas de menu sur un refus)
+      insert into public.role_permissions (rolle, permission)
+      select v_rolle, a.permission from public.ansicht_rechte a
+       where 'ansicht.' || a.ansicht = v_recht
+      on conflict do nothing;
     else
       if v_rolle = 'administrator' then
         raise exception 'Der Administrator behält jedes Recht.' using errcode = '42501';
@@ -1427,8 +1464,12 @@ begin
         raise exception 'Dieses Recht kann der Rolle „%“ nicht entzogen werden.', v_drole using errcode = '42501';
       end if;
       delete from public.role_permissions where rolle = v_rolle and permission = v_recht;
+      get diagnostics v_n = row_count;
+      -- un droit lu retiré emporte les menus qui en dépendent
+      delete from public.role_permissions rp
+       where rp.rolle = v_rolle
+         and rp.permission in (select 'ansicht.' || a.ansicht from public.ansicht_rechte a where a.permission = v_recht);
     end if;
-    get diagnostics v_n = row_count;
     if v_n > 0 then
       v_summe := v_summe + 1;
       perform public.log_event('rechte.geaendert', 'role_permissions', null,

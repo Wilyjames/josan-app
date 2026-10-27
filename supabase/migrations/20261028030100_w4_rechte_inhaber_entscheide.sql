@@ -3,7 +3,7 @@
 -- =============================================================================
 -- La migration précédente (20261028030000) a semé les droits d'AUJOURD'HUI, 1:1.
 -- Celle-ci pose ensuite, par de simples lignes de role_permissions (réglables
--- dans l'app, sans code), les quatre décisions transmises par la coordination :
+-- dans l'app, sans code), les cinq décisions transmises par la coordination :
 --
 --  ① « Verdienst € je Person » : nur Administrator, Geschäftsführung, Lohn.
 --  ② « Mitarbeiter sieht keine eigenen €-Beträge » : la rôle `mitarbeiter`
@@ -53,3 +53,15 @@ insert into public.role_permissions (rolle, permission) values
 on conflict do nothing;
 delete from public.role_permissions
  where permission = 'rechte.write' and rolle <> 'administrator';
+
+-- ⑤ ---------------------------------------------------------------------------
+-- Coordination 27.10.2026 : `personal.gesundheit_lesen` (lot RLS-Lesen) aussi
+-- au Teamleiter et à l'Einsatzleitung — pas au QM. La saat du lot voisin et
+-- celle-ci s'additionnent (on conflict do nothing) : l'ordre ne compte pas.
+insert into public.role_permissions (rolle, permission) values
+  ('administrator', 'personal.gesundheit_lesen'),
+  ('geschaeftsfuehrung', 'personal.gesundheit_lesen'),
+  ('verwaltung', 'personal.gesundheit_lesen'),
+  ('teamleiter', 'personal.gesundheit_lesen'),
+  ('einsatzleiter', 'personal.gesundheit_lesen')
+on conflict do nothing;
