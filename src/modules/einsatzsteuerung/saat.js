@@ -141,7 +141,8 @@ export function stammdatenMitSaat(sd, gross = false) {
     .filter((l) => !vorhanden.has(saatId(l.code)))
     .map((l) => ({
       id: saatId(l.code), name: saatName(l.code), start: l.ort,
-      tel: "", pin: "0000", sprache: "de", setupOk: true,
+      // 27.10.2026 (R3.2) : plus de PIN « 0000 » — la connexion PIN est éteinte.
+      tel: "", sprache: "de", setupOk: true,
     }));
   // Les taux : `rateFor` lit `sd.loehne[maId].std`. Sans Grundlohn il rend 0,
   // et un 0 fait disparaitre le poste Lohn du total (U5.1) — on testerait

@@ -3024,7 +3024,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
         if(satz){console.warn("[demo] Oktober",satz);toast(satz,"err");}})
       .catch((e)=>{console.warn("[demo] Oktober",e);
         toast("Demo-Saat fehlgeschlagen: "+String((e&&e.message)||e).slice(0,90),"err");});
-    toast("Demo geladen — alle Rollen & Szenarien aktiv (Rollen-PINs 1111–7777, Master 2026)");};
+    toast("Demo geladen — alle Rollen & Szenarien aktiv");};
 
   if(kundenSperre)return<div className="app-bg"><style>{css}</style>
     <KundenModusSperre gemerkt={kundenSperre}
@@ -3373,19 +3373,19 @@ function Login({data,onFile,onDemo,onDispo,onMA,onSharePoint}){
               premier écran de l'app ne peut pas se permettre un bouton gris
               muet : l'homme qui arrive n'a aucun autre écran où chercher. */}
           <button className="btn-prim" disabled={!sel} title={sel?"":tt("Zuerst den Namen wählen")} onClick={()=>{if(!onMA(sel,pin))setErr(tt("Name oder PIN falsch."));}}>{tt("Anmelden")}</button>
-          <div className="hint">{tt("PIN: letzte 4 Ziffern der Telefonnummer, sonst 0000 — änderbar im Profil oder durch die Disposition.")}</div></>)
+          <div className="hint">{tt("PIN-Anmeldung ist abgeschaltet — bitte mit dem eigenen Konto (E-Mail) anmelden.")}</div></>)
         :(<>
           <label className="lbl">{tt("Rolle")}</label>
           <JosanWahl className="inp" value={dsel} onChange={e=>{setDsel(e.target.value);setErr("");}}>
             {["master",...DROLE_ORDER].map(k=><option key={k} value={k}>{tt(DROLE_LABEL[k])}</option>)}</JosanWahl>
           <label className="lbl">PIN</label>
           <input className="inp" inputMode="numeric" type="password" value={dpin}
-            placeholder={dsel==="master"?"Standard: 2026":"PIN — Rolle "+DROLE_LABEL[dsel]}
+            placeholder={"PIN-Anmeldung abgeschaltet"}
             onChange={e=>{setDpin(e.target.value);setErr("");}}
             onKeyDown={e=>{if(e.key==="Enter"){const r=onDispo(dpin,dsel);if(r!==true)setErr(r||"PIN falsch.");}}}/>
           {err&&<div className="errbox">{err}</div>}
           <button className="btn-prim" onClick={()=>{const r=onDispo(dpin,dsel);if(r!==true)setErr(r||"PIN falsch.");}}>{tt("Disposition öffnen")}</button>
-          <div className="hint">{tt("Zuerst Rolle wählen, dann PIN. Master-Standard: 2026. Rollen-PINs vergibt Master/Chefin unter Stammdaten → ZUGRIFF (leeres Feld = Rolle deaktiviert).")}</div></>)}
+          <div className="hint">{tt("PIN-Anmeldung ist abgeschaltet — bitte mit dem eigenen Konto (E-Mail) anmelden.")}</div></>)}
         <div className="lg-div"/>
         <div className="lg-src">
           <button className="btn-dark sm" onClick={onFile}>{I.excel}<span>{tt("Excel importieren")}</span></button>
