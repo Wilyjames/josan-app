@@ -1262,20 +1262,33 @@ export function abschlussBild({ vorher = null, nachher = null } = {}) {
  *  « Erlöse fakturiert » est `zeile.erloes`, c'est-à-dire l'ENCAISSÉ : il
  *  devient la stufe 2, et la stufe 1 reçoit enfin son vrai contenu.
  * ---------------------------------------------------------- */
-export function erloesStufenJeBaustelle({ zeile = null, forderungen = [], erbracht = [] } = {}) {
+// 27.10.2026 R3.3 INHABER-ENTSCHEID (Etappe 2, Punkt 6) — « fakturiert » mêlait
+// l'encaissé DE LA PÉRIODE et TOUTES les créances ouvertes, de n'importe quelle
+// date : une facture de juin, encore ouverte, gonflait « fakturiert » d'octobre.
+// Avec `periode`/`anker` : « fakturiert (in der Periode) » = encaissé de la
+// période + créances dont la facture (datum, sinon von) tombe dans la période ;
+// « offene Forderungen » reste à part : TOUTES, au jour (Stichtag).
+// Sans période : la lecture d'avant, inchangée.
+export function erloesStufenJeBaustelle({ zeile = null, forderungen = [], erbracht = [], periode = null, anker = null } = {}) {
   const z = zeile || {};
+  const mitPeriode = !!periode && anker != null;
+  const rechnungsTag = (f) => String((f && (f.datum || f.von)) || "").slice(0, 10);
+  const inDerPeriode = (f) => { const t = rechnungsTag(f); return !!t && inPeriode(t, periode, anker); };
   const name = clean(z.baustelle);
   const eingPosten = [betragPosten({
     wert: z.erloes == null || z.erloes === "" ? null : +z.erloes,
     art: "rentabilitaet", id: name || null, quelle: "geld.erloes",
     label: "Zugeordnete Zahlungseingänge",
     grund: z.erloes == null ? "kein Erlös zugeordnet" : "" })];
-  const fordPosten = (Array.isArray(forderungen) ? forderungen : [])
-    .filter((f) => f && clean(f.baustelle).toLowerCase() === name.toLowerCase())
+  const fordDerBaustelle = (Array.isArray(forderungen) ? forderungen : [])
+    .filter((f) => f && clean(f.baustelle).toLowerCase() === name.toLowerCase());
+  const alsPosten = (liste) => liste
     .map((f) => betragPosten({ wert: f.offen == null || f.offen === "" ? null : +f.offen,
       art: "rechnung", id: clean(f.nr) || null, quelle: "rechnungsregister",
       label: `${clean(f.nr) || "Rechnung"} offen`,
       grund: f.offen == null ? "Offener Betrag unbekannt" : "" }));
+  const fordPosten = alsPosten(fordDerBaustelle);
+  const fordPeriode = mitPeriode ? alsPosten(fordDerBaustelle.filter(inDerPeriode)) : fordPosten;
   // Stufe 3 — ce qui est fait et pas encore facturé. Sans liste fournie, on
   // n'INVENTE pas : quand la ligne dit elle-même qu'aucun Erlös n'existe en
   // face de ses coûts (`erloesFehlt`), on pose UN état « facture en attente »
@@ -1294,13 +1307,16 @@ export function erloesStufenJeBaustelle({ zeile = null, forderungen = [], erbrac
       label: "Leistung erbracht, keine Rechnung zugeordnet",
       grund: "Rechnung ausstehend — Betrag unbekannt" }));
   return {
-    fakturiert: betragSumme([...eingPosten, ...fordPosten], { titel: "Erlöse fakturiert",
-      formel: "zugeordnete Zahlungseingänge + offene Forderungen dieser Baustelle" }),
+    fakturiert: mitPeriode
+      ? betragSumme([...eingPosten, ...fordPeriode], { titel: "Erlöse fakturiert (in der Periode)",
+        formel: "Zahlungseingänge der Periode + offene Rechnungen mit Rechnungsdatum in der Periode" })
+      : betragSumme([...eingPosten, ...fordPosten], { titel: "Erlöse fakturiert",
+        formel: "zugeordnete Zahlungseingänge + offene Forderungen dieser Baustelle" }),
     eingegangen: betragSumme(eingPosten, { titel: "Erlöse eingegangen",
       formel: "was der Geld-Motor dieser Baustelle an Zahlungseingängen zugeordnet hat" }),
     erbrachtOffen: betragSumme(erbPosten, { titel: "Erbracht, noch nicht fakturiert",
       formel: "Leistungen ohne zugeordnete Rechnung — Schätzung, kein Erlös" }),
-    forderung: betragSumme(fordPosten, { titel: "Offene Forderungen",
+    forderung: betragSumme(fordPosten, { titel: mitPeriode ? "Offene Forderungen (alle, Stichtag)" : "Offene Forderungen",
       formel: "Summe der offenen Beträge im Rechnungsregister" }),
   };
 }
