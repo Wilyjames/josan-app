@@ -10669,7 +10669,7 @@
     "anker": [
      "chefin-schuldfrage"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notation/components/StellungnahmeBereich.jsx:352 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.schuldEntscheiden : ansicht « notation », chemin « Notation & Stellungnahme › ⚖ Schuldfrage entscheiden »"
+    "quelle": "ancre relevée dans le code : src/modules/notation/components/StellungnahmeBereich.jsx:355 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.schuldEntscheiden : ansicht « notation », chemin « Notation & Stellungnahme › ⚖ Schuldfrage entscheiden »"
    },
    "funktion": [
     "BE|gf|chefin-schuldfrage"
@@ -16689,7 +16689,7 @@
     "anker": [
      "chefin-note-korrektur"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notation/components/StellungnahmeBereich.jsx:472 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.bewertungLoeschen : ansicht « notation », chemin « Notation & Stellungnahme › Note corriger (retirer un point manuellement) »"
+    "quelle": "ancre relevée dans le code : src/modules/notation/components/StellungnahmeBereich.jsx:475 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.bewertungLoeschen : ansicht « notation », chemin « Notation & Stellungnahme › Note corriger (retirer un point manuellement) »"
    },
    "funktion": [
     "BE|gf|chefin-note-korrektur"
