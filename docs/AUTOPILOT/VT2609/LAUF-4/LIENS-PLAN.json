@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-27T08:32:54.249Z",
+ "erzeugtAm": "2026-10-27T08:56:33.139Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7374
+   "gestes": 7381
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -27,8 +27,8 @@
   "liens": 2660,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7374,
-  "gestesPorteurs": 5471,
+  "gestes": 7381,
+  "gestesPorteurs": 5476,
   "liensOuverts": 2660,
   "liensFermes": 0,
   "liensSansGeste": 0,
@@ -36,7 +36,7 @@
   "portesEcriture": 528,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13445,
+  "lectures": 13449,
   "ancresIntrouvables": 573
  },
  "parJour": {
@@ -12098,6 +12098,17 @@
      ]
     },
     {
+     "id": "2026-11-27|gf|veraltet|abwesenheitTor.erfassen#kontrolle",
+     "tor": "abwesenheitTor.erfassen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
+    },
+    {
      "id": "2026-11-27|gf|veraltet|aktenRepository.punktGeprueft#kontrolle",
      "tor": "aktenRepository.punktGeprueft",
      "akteur": "gf",
@@ -14220,6 +14231,17 @@
      ]
     },
     {
+     "id": "2026-11-27|statistiker|falscher-akteur|abwesenheitTor.erfassen#kontrolle",
+     "tor": "abwesenheitTor.erfassen",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
+    },
+    {
      "id": "2026-11-27|statistiker|falscher-akteur|distanzRepository.entfernenWo#kontrolle",
      "tor": "distanzRepository.entfernenWo",
      "akteur": "statistiker",
@@ -14947,6 +14969,17 @@
      ]
     },
     {
+     "id": "2026-11-27|verwaltung|passage|abwesenheitTor.erfassen#kontrolle",
+     "tor": "abwesenheitTor.erfassen",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
+    },
+    {
      "id": "2026-11-27|verwaltung|passage|funktionenRepository.funktionenBestaetigen#kontrolle",
      "tor": "funktionenRepository.funktionenBestaetigen",
      "akteur": "verwaltung",
@@ -15083,6 +15116,17 @@
       "lien:verwaltungRepository.urlaubVorlageSetzen>kv:state:verwaltung",
       "lien:verwaltungRepository.urlaubVorlageSetzen>lokal:verlauf:offen",
       "lien:verwaltungRepository.urlaubVorlageSetzen>tabelle:event_log"
+     ]
+    },
+    {
+     "id": "2026-11-27|verwaltung|recht-entzogen|abwesenheitTor.erfassen#kontrolle",
+     "tor": "abwesenheitTor.erfassen",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
      ]
     },
     {
@@ -59553,6 +59597,17 @@
      ]
     },
     {
+     "id": "2026-12-04|verwaltung|ohne-m2|abwesenheitTor.erfassen#kontrolle",
+     "tor": "abwesenheitTor.erfassen",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
+    },
+    {
      "id": "2026-12-04|verwaltung|ohne-m2|bestaetigungNamenRepository.umhaengen#kontrolle",
      "tor": "bestaetigungNamenRepository.umhaengen",
      "akteur": "verwaltung",
@@ -83122,7 +83177,7 @@
     "2026-11-26|master|rechte-rueckgabe|buero|lohn#kontrolle",
     "2026-11-26|master|rechte-rueckgabe|entscheidung_vorschlag|statistiker#kontrolle"
    ],
-   "gestesCompte": 99,
+   "gestesCompte": 101,
    "acteSigne": {
     "schreiber": "App.setStammdaten"
    },
