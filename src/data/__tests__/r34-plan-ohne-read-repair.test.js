@@ -28,6 +28,7 @@ vi.mock("../../supabase.js", () => ({
 
 import { planungRepository, FLAG_KEY, rejeuInDieTabellen } from "../repositories/planung.js";
 import { packWeek, emptyBlock } from "../../lib/woche.js";
+import { setVerlaufAkteur } from "../../lib/verlauf.js";
 
 const TAG = "12.10-18.10.26";
 const MONDAY = new Date(2026, 9, 12).toISOString();
@@ -58,6 +59,15 @@ describe("R3.4 · Plan: Lesen schreibt nicht", () => {
     const w = await planungRepository.readWeek(TAG);
     expect(w.blocks.map((b) => b.titles[0])).toEqual(["Mannheim Rbf"]);
     expect(geschrieben()).toHaveLength(0);
+  });
+
+  it("①b Staging 0440fc7d9: qm (ohne plan.write) öffnet „konto“ — kein plan_woche_schreiben (vorher 403)", async () => {
+    setVerlaufAkteur({ name: "Q", rolle: "qm", drole: "qm" });
+    store["plan:week:" + TAG] = JSON.stringify(packWeek(woche(["Mannheim Rbf", "Nur im KV"])));
+    faux.antworten.plan_woche_lesen = { woche: packWeek(woche(["Mannheim Rbf"])), gelesen: GELESEN, version: 2 };
+    await planungRepository.readWeek(TAG);
+    expect(geschrieben()).toHaveLength(0);
+    setVerlaufAkteur(null);
   });
 
   it("③ Rejeu des Dernier-Souffle: abweichend → in die Tabellen; gleich → nichts", async () => {
