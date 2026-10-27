@@ -9,13 +9,20 @@
 //  das von C auf nichts. Der Inhaber hat entschieden: nicht umnummerieren,
 //  sondern sauber abbrechen.
 //
-//  REINE DATEI. Sie liest und schreibt nichts: sie sagt, welche LN durch den
-//  Löschplan ihre Kasten-Nummer verlören. Ein Entwurf, den der Plan selbst
+//  Die Regel ist rein : sie sagt, welche LN (und Checklisten) durch den
+//  Löschplan ihre Kasten-Nummer verlören. Nur `kastenDuplikatZiel` liest
+//  (state:dokumente), geschrieben wird hier nichts. Ein Entwurf, den der Plan selbst
 //  ableitet (planFolger) und den niemand zugeordnet hat, zählt nicht — er
 //  wird aus dem Plan neu abgeleitet, und sonst würde jede Löschung an den
 //  automatisch angelegten Entwürfen scheitern.
 // ============================================================
 import { istLeistungsnachweisVorlage } from "../../lib/lnwVordruck.js";
+import { sGet } from "../../lib/storage.js";
+
+// Der Vordruck der Checkliste (lib/checkliste.js, CHECKLISTE_VORLAGE). Nicht
+// importiert : checkliste.js zieht Plan- und Projekt-Module nach, und diese
+// Datei wird von der Lösch-Kaskade geladen. Ein Test hält beide gleich.
+export const CHECKLISTE_VORLAGE_ID = "baustellen-checkliste";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 const NUR_ENTWURF = new Set(["Entwurf", "zu ergänzen"]);
@@ -38,7 +45,11 @@ export function lnUmnummerierung(plan, dokumente) {
   const out = [];
   for (const dok of dokumente) {
     if (!dok || txt(dok.zustand) === "archiviert") continue;
-    if (!istLeistungsnachweisVorlage(dok.vorlage)) continue;
+    // Koordinator-Entscheid (R3.3, b) : Checklisten-Dokumente tragen dieselbe
+    // Positions-Clé und werden genauso geschützt.
+    const art = istLeistungsnachweisVorlage(dok.vorlage) ? "ln"
+      : String(dok.vorlage || "").trim() === CHECKLISTE_VORLAGE_ID ? "checkliste" : null;
+    if (!art) continue;
     const m = txt(dok.baustelle).match(/^(.+)\|(\d+)$/);
     if (!m) continue;
     const map = plan.maps.get(m[1]);
@@ -50,7 +61,7 @@ export function lnUmnummerierung(plan, dokumente) {
     if (!hatStand(dok)) continue;
     const nr = dok.felder && dok.felder.lnNr;
     const bezeichnung = txt(dok.anr) || txt(nr && typeof nr === "object" ? nr.wert : nr) || txt(dok.id);
-    out.push({ id: txt(dok.id), key: `${m[1]}|${alt}`, neu: `${m[1]}|${neu}`, bezeichnung });
+    out.push({ id: txt(dok.id), art, key: `${m[1]}|${alt}`, neu: `${m[1]}|${neu}`, bezeichnung });
   }
   return out;
 }
@@ -62,5 +73,37 @@ export function lnUmnummerierungText(treffer) {
     const [woche, bi] = t.key.split("|");
     return `${woche} · Kasten ${Number(bi) + 1}`;
   }))];
-  return `Löschen abgebrochen: ${treffer.length} Leistungsnachweis(e) hängen an nachfolgenden Baustellenkästen (${kaesten.join(", ")}) und würden sonst einem anderen Kasten zugeordnet. Es wurde nichts gelöscht.`;
+  const was = [
+    treffer.some((t) => t.art !== "checkliste") ? "Leistungsnachweise" : null,
+    treffer.some((t) => t.art === "checkliste") ? "Checklisten" : null,
+  ].filter(Boolean).join(" und ");
+  return `Löschen abgebrochen: ${treffer.length} ${was} hängen an nachfolgenden Baustellenkästen (${kaesten.join(", ")}) und würden sonst einem anderen Kasten zugeordnet. Es wurde nichts gelöscht.`;
 }
+
+/**
+ *  Koordinator-Entscheid (R3.3, a) — KASTEN DUPLIZIEREN. Die Kopie wurde
+ *  direkt HINTER die Quelle geschoben (`splice(bi+1)`) : jeder Kasten dahinter
+ *  rückte eine Nummer weiter, und seine Dokumente (`<woche>|<bi>`) hingen
+ *  danach am Nachbarn. Liegt hinter der Einfügestelle ein Kasten mit LN oder
+ *  Checkliste mit Stand, kommt die Kopie ans ENDE der Woche : dann rückt
+ *  nichts. Sonst wie bisher. Rend `{ ziel, ansEnde }`.
+ */
+export function duplikatZiel(week, bi, dokumente) {
+  const n = (week && Array.isArray(week.blocks)) ? week.blocks.length : 0;
+  const normal = { ziel: bi + 1, ansEnde: false };
+  if (!week || bi + 1 >= n) return normal;
+  // Der Plan, als würde an bi+1 eingefügt : jeder Kasten ab bi+1 rückt um eins.
+  const indexMap = new Map();
+  for (let i = 0; i < n; i += 1) indexMap.set(i, i > bi ? i + 1 : i);
+  const plan = { maps: new Map([[week.tag, { entfernen: new Set(), indexMap }]]) };
+  return lnUmnummerierung(plan, dokumente).length ? { ziel: n, ansEnde: true } : normal;
+}
+
+/** Dasselbe, mit den Dokumenten aus dem Magasin (für App.jsx `dupB`). */
+export async function kastenDuplikatZiel(week, bi) {
+  let dokumente = [];
+  try { dokumente = await sGet("state:dokumente", []); } catch { dokumente = []; }
+  return duplikatZiel(week, bi, Array.isArray(dokumente) ? dokumente : []);
+}
+
+export const DUPLIKAT_ANS_ENDE_HINWEIS = "Kopie ans Ende gesetzt, damit Leistungsnachweise ihrem Kasten zugeordnet bleiben";

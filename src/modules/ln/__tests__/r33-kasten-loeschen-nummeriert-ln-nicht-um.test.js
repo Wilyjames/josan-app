@@ -29,7 +29,7 @@ describe("Kasten löschen nummeriert kein LN um", () => {
   it("ein vom LN-Manager zugeordneter Entwurf zählt auch", () => {
     const plan = baustellenLoeschplan(woche(), { weekTag: TAG, bi: 0 });
     const t = lnUmnummerierung(plan, [ln("d2", 2, { entscheidungen: [{ art: "zuordnung" }] })]);
-    expect(t).toEqual([{ id: "d2", key: `${TAG}|2`, neu: `${TAG}|1`, bezeichnung: "X-2" }]);
+    expect(t).toEqual([{ id: "d2", art: "ln", key: `${TAG}|2`, neu: `${TAG}|1`, bezeichnung: "X-2" }]);
   });
 
   it("löscht weiter, wenn nur abgeleitete Entwürfe, das LN des gelöschten Kastens oder LN davor betroffen sind", async () => {
