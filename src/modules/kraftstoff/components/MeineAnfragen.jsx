@@ -136,7 +136,7 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
         // Beleg. Il ne servait qu'ici, à celui qui n'arbitre pas.
         ocrNichtGelesen: ungelesen,
         baustellen: belegOpt.filter((o) => served.has(o.schichtId)),
-        trajektReal: trajekt, kmStand,
+        trajektReal: trajekt, kmStand, clientRequestId: ids[0] ? "beleg-" + ids[0] : null,   // 27.10.2026 (R3.2) : la clef de CET envoi (les ids des fichiers, gardés jusqu au succès) — un double clic ou un essai rejoué rend le Beleg déjà posé
       });
       dateiIdsRef.current = null;
       const diff = r && r.differenz != null ? r.differenz : belegDifferenz(b, anfrage.betragFreigegeben != null ? +anfrage.betragFreigegeben : anfrage.transaktion.betrag);

@@ -649,9 +649,9 @@ export function ocrFelderAusText(text) {
   const fz = t.match(KENNZEICHEN_RE);
   const fahrzeug = fz ? `${fz[1]}-${fz[2]} ${fz[3]}` : null;
   // Devise : l'euro se reconnaît au signe/au code ; tout le reste est incertain.
-  const waehrung = /€|\bEUR\b/i.test(t) ? "EUR" : /\bCHF\b/i.test(t) ? "CHF" : /\bPLN\b|ZŁ/i.test(t) ? "PLN" : null;
+  const waehrung = /€|\bEUR\b/i.test(t) ? "EUR" : /\bCHF\b/i.test(t) ? "CHF" : /\bPLN\b|ZŁ/i.test(t) ? "PLN" : null; const zm = t.match(/(?:^|\s)([01]?\d|2[0-3]):([0-5]\d)(?::[0-5]\d)?(?=\s|$)/m); const uhrzeit = zm ? `${zm[1].padStart(2, "0")}:${zm[2]}` : null;   // 27.10.2026 (R3.2, Doppelbeleg) : l\'heure du ticket, quand elle se lit — deux pleins du même montant le même jour ne sont pas le même ticket
 
-  const felder = { betrag, betraege, datum, station, kraftstoff, menge, ticketNr, fahrzeug, waehrung };
+  const felder = { betrag, betraege, datum, station, kraftstoff, menge, ticketNr, fahrzeug, waehrung, uhrzeit };
   const unsicher = ["betrag", "datum", "station", "kraftstoff", "menge", "ticketNr", "fahrzeug", "waehrung"]
     .filter((k) => felder[k] == null);
   return { ...felder, unsicher };
@@ -1875,4 +1875,19 @@ export function belegBasis(beleg) {
   const b = beleg || {};
   const v = b.betragAusgezahlt != null ? +b.betragAusgezahlt : +b.betragGesendet;
   return Number.isFinite(v) ? v : 0;
+}
+
+// ============================================================
+//  27.10.2026 — ORDRE DU INHABER (R3.2, Doppel-Tankbeleg) : un vrai second
+//  Beleg qui ressemble CERTAINEMENT à un Beleg déjà envoyé ne passe que par
+//  un geste nommé, avec motif. Le droit porte un nom
+//  (`kraftstoff.doppelbeleg_freigeben`, semé côté serveur pour les rôles qui
+//  ont `kraftstoff.bearbeiten`) ; côté client il se lit comme le geste voisin
+//  du même domaine, « fehlendes Geld » (`darfFehlendesGeldBuchen`) : le profil
+//  Kraftstoff, le Master, ou un profil à qui le tableau des droits a ouvert
+//  l'écriture du domaine Kraftstoff.
+// ============================================================
+export const DOPPELBELEG_RECHT = "kraftstoff.doppelbeleg_freigeben";
+export function darfDoppelbelegFreigeben(rolle, schreibRechte = null) {   // W4 → hatRecht('kraftstoff.doppelbeleg_freigeben') : nach dem Merge von fix/w4-rechte rechtOderStandard('kraftstoff.doppelbeleg_freigeben', rolle, ["kraftstoff","master"]) (src/lib/rechteSpeicher.js)
+  return darfFehlendesGeldBuchen(rolle, schreibRechte);
 }

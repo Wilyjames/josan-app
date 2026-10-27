@@ -26,7 +26,7 @@ import { getFile, prepFile, saveFile } from "../../../lib/files.js";
 import { sGet } from "../../../lib/storage.js";
 import { herkunftFuerRechnung } from "../../../lib/herkunft.js";
 import { doppelteZuordnung, doppeltMitFuer, manuelleRechnungenFuer } from "../../../lib/geld.js";
-import { DROLE_LABEL } from "../../../lib/roles.js"; import { useSchreibWache } from "../../verwaltung/components/schreibWache.js";
+import { DROLE_LABEL, schreibRechteAktuell } from "../../../lib/roles.js"; import { useSchreibWache } from "../../verwaltung/components/schreibWache.js"; import { darfDoppelbelegFreigeben } from "../../kraftstoff/logic.js";
 import ContactActions from "../../../components/ContactActions.jsx";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { NOTATION_KEY } from "../../notation/repository.js";
@@ -451,7 +451,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
       // — et ce depot a trois maillons (Datei, Beleg, Zuordnung) dont le
       // dernier peut ceder seul : c'est precisement le cas ou l'on reprend, et
       // ou l'on ne doit pas poser un second Beleg.
-      const { beleg } = await kraftstoffRepository.tankbelegDirektAnlegen({
+      const { beleg } = await tankbelegAnlegenMitDoppelFrage(drole, {   // 27.10.2026 (R3.2) : un Tankbeleg déjà envoyé est refusé ; qui en a le droit le libère ici, avec motif
         dateiId: fileId, belegBetrag: bet, note: clean(note), akteur, von: vD_iso, bis: bD_iso,
         clientRequestId: tankRuf(),
       });
@@ -1617,4 +1617,25 @@ export default function BaustellenPostfach(props) {
       </div>);
   }
   return <>{body}{preview}</>;
+}
+
+// ============================================================
+//  27.10.2026 — ORDRE DU INHABER (R3.2) : le Postfach ne pose pas deux fois
+//  le même Tankbeleg. La porte du magasin refuse (`code: "DOPPELBELEG"`) et
+//  dit quand et par qui il a déjà été envoyé. Qui tient le droit
+//  `kraftstoff.doppelbeleg_freigeben` peut, ICI, libérer un vrai second Beleg
+//  — motif obligatoire, gardé avec la libération. Les autres lisent le refus ;
+//  le Kraftstoff-Manager a reçu la cloche et décide au Leitstand.
+// ============================================================
+async function tankbelegAnlegenMitDoppelFrage(drole, args) {
+  try { return await kraftstoffRepository.tankbelegDirektAnlegen(args); }
+  catch (e) {
+    if (!e || e.code !== "DOPPELBELEG" || !darfDoppelbelegFreigeben(drole, schreibRechteAktuell())) throw e;
+    const a = await frage({ titel: tt("Doppelter Tankbeleg"), text: e.message,
+      eingabe: { label: tt("Grund für den zweiten Beleg (Pflicht)"), pflicht: true, mehrzeilig: true },
+      okLabel: tt("Zweiten Beleg freigeben") });
+    if (!a || !a.ok) throw e;
+    return kraftstoffRepository.tankbelegDirektAnlegen({ ...args,
+      doppelFreigabe: { grund: (a.text || "").trim() }, rolle: drole, schreibRechte: schreibRechteAktuell() });
+  }
 }

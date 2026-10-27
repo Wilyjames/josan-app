@@ -269,7 +269,7 @@ const BEKANNT = {
   // du helper `spure` (ou de la porte du magasin), que le detecteur de ⑦ ne
   // voit pas parce qu'il ne lit que le CORPS de la methode.
   koordination: ["berichtLoeschen"],
-  kraftstoff: ["lohnabzuege"],
+  kraftstoff: [],   // 27.10.2026 (R3.2) : « lohnabzuege » SORT — pure lecture ; son corps courait jusqu’à la fin du fichier (dernière méthode de l’objet), il s’arrête désormais à la porte suivante
     // lohnabzuege : PURE LECTURE — `async lohnabzuege(monat = null)` (repository.js:1001 cote kv) ne fait que filtrer et trier S.l
   // 03.09 (14 h) : entfernen — PROUVE PAR EXECUTION, pas par lecture. Le banc
   // agenten-n158-die-sechs-die-spure-tragen.test.js appelle la methode par la

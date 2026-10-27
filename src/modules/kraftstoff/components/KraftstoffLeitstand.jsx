@@ -19,7 +19,7 @@ import LeitstandAnfragen from "./LeitstandAnfragen.jsx";
 import LeitstandBelege from "./LeitstandBelege.jsx";
 import LeitstandRueckzahlungen from "./LeitstandRueckzahlungen.jsx";
 import LeitstandBericht from "./LeitstandBericht.jsx";
-import LeitstandZuordnung from "./LeitstandZuordnung.jsx";
+import LeitstandZuordnung from "./LeitstandZuordnung.jsx"; import LeitstandDoppelbelege from "./LeitstandDoppelbelege.jsx";
 // Clauses 416 et 419 : la semaine estimee, ce qui s en defalque, et l alerte.
 import VerbrauchWoche, { VerbrauchAlarm } from "./VerbrauchWoche.jsx";
 import { tankbelegeLeitstand, rueckzahlungsFaelle, belegFehlt } from "../logic.js";
@@ -90,7 +90,7 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
       {/* Clause 419 ④ : au-dela du seuil, la Kraftstoff-Leitung le lit ici,
           en tete, sans ouvrir le volet. Rien n est bloque. */}
       <VerbrauchAlarm lt={lt} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL}
-        onOeffnen={() => setSeg("verbrauch")} />
+        onOeffnen={() => setSeg("verbrauch")} /><LeitstandDoppelbelege wer={wer} drole={drole} schreibRechte={schreibRechte} toast={toast} />{/* 27.10.2026 (R3.2) : les Belege refusés comme doublons, et la décision du Kraftstoff-Manager */}
       <div className="seg2 wide no-print" role="tablist">
         <button className={seg === "anfragen" ? "on" : ""} role="tab" data-anker="kraftstoff.reiter-anfragen" aria-selected={seg === "anfragen"}
           onClick={() => setSeg("anfragen")}>⛽ {tt("Anfragen")}{offen > 0 && <i className="seg-badge">{offen}</i>}</button>

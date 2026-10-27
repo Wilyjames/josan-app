@@ -1227,7 +1227,7 @@ export const AKTION_LABEL = {
   // Verbrauch solde ce qui est dehors. Elle déplace le compte « draußen » de
   // chantiers réels : le Verlauf doit dire QUOI en clair (K-1676).
   material_verbrauchsart_gesetzt: "Verbrauchsart eines Artikels festgelegt",
-  material_verlust: "Material als verloren gemeldet", material_defekt_erledigt: "Defektes Material erledigt (repariert oder verschrottet)",   // 27.10.2026 : audit Material n°12
+  material_verlust: "Material als verloren gemeldet", material_defekt_erledigt: "Defektes Material erledigt (repariert oder verschrottet)", doppelbeleg_abgelehnt: "Doppelter Tankbeleg abgewiesen", doppelbeleg_freigegeben: "Zweiten Tankbeleg freigegeben", doppelbeleg_verworfen: "Doppelten Tankbeleg bestätigt abgewiesen",   // 27.10.2026 : audit Material n°12
   // 01.10.2026 · S7 — « Machbarkeit prüfen » : la variante tracée au projet.
   machbarkeit_variante_gespeichert: "Machbarkeit: Variante gespeichert",
   machbarkeit_variante_angenommen: "Machbarkeit: Auftrag unter Bedingungen angenommen",
