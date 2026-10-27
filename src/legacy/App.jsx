@@ -593,7 +593,7 @@ import { installFehlerCapture, seedeDemoDiagnose, ladeDiagnose } from "../module
 import { seedeDemoSonstigeAntraege, sonstigeAntraegeRepository, tauschImPlan, TAUSCH_REFUS, TAUSCH_REFUS_TEXT, ueberschneidungVerdikt, RUECKFRAGE_UEBERSCHNEIDUNG, antragDetailTeile } from "../modules/antraege/index.js";
 // 05.09.2026 — S62 : `AushangWarnung` est le jeton du Kasten (« il n a pas
 // signe l avis »). Il AVERTIT, il ne bloque pas.
-import { seedeDemoAnschlaege, anschlaegeRepository, AushangWarnung } from "../modules/anschlaege/index.js";
+import { seedeDemoAnschlaege, anschlaegeRepository, AushangWarnung, brettMigrationErlaubt } from "../modules/anschlaege/index.js";
 import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, artikelLoeschreichweite, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, MaterialWaechter, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben, ueberfaelligGrundLabel, DRAUSSEN_STATUS, normName, mengeZahl, planBedarf, bewegungenLesen, bewegungLesen, gehoertZu } from "../modules/material/index.js"; import LagerAbgleich from "../modules/material/components/LagerAbgleich.jsx"; import { artikelZuName, einheitlicherName } from "../modules/material/materialName.js"; import { engpassKurz, engpassDetail } from "../modules/material/lagerBedarf.js";
 // 30.09.2026 · F1 (update 12) — le volet Material d'un Kasten, lu par la
 // Material-Lage exactement comme le Baustellen-Postfach et la Checkliste le
@@ -1514,7 +1514,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // Bloc 4 (mission 48) : « Ne charge pas toutes les années en une seule
     // fois » — la FENÊTRE récente d'abord (peinture rapide), le reste du
     // plan s'hydrate en arrière-plan par vagues, dans l'ordre de l'index.
-    const fenster=wochenFenster(idx||[]);const vorab=bootVorab({sd:()=>stammdatenLesen(),mig:()=>anschlaegeRepository.migriereVomLegacy().catch(e=>{console.warn("[anschlaege] Migration",e);}),lohn:()=>Promise.all([sGet(LOHN_KONFIG_KEY,{}),sGet(LOHN_KONDITIONEN_KEY,[])])});   // W2 P17 (26.10.2026) : trois barrières en série de moins — elles partent AVEC les semaines, et sont attendues à leur place d'avant
+    const fenster=wochenFenster(idx||[]);const vorab=bootVorab({sd:()=>stammdatenLesen(),mig:()=>(brettMigrationErlaubt(verlaufAkteur())?anschlaegeRepository.migriereVomLegacy():Promise.resolve({migriert:0})).catch(e=>{console.warn("[anschlaege] Migration",e);}),lohn:()=>Promise.all([sGet(LOHN_KONFIG_KEY,{}),sGet(LOHN_KONDITIONEN_KEY,[])])});   // W2 P17 (26.10.2026) : trois barrières en série de moins — elles partent AVEC les semaines, et sont attendues à leur place d'avant
     const weeks=[];
     // 03.09.2026 — LE DEMARRAGE LISAIT EN SERIE. Mesure en production : chaque
     // aller-retour Supabase coute 150 a 400 ms depuis ici ; la fenetre de

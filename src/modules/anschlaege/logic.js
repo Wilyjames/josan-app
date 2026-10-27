@@ -15,7 +15,7 @@ import { isoDay } from "../../lib/dates.js";
 // S62 (05.09) — le libellé allemand d'un profil de bureau, et le prénom dont
 // l'écran fabrique sa clé de signature. Deux constantes pures : `roles.js` ne
 // tire que `format.js`, il n'entre donc aucune base ni aucun React ici.
-import { DROLE_LABEL, vornameVon } from "../../lib/roles.js";
+import { DROLE_LABEL, vornameVon, darfSchreiben, istProfil, schreibRechteAktuell } from "../../lib/roles.js";
 
 // ------------------------------------------------------------
 //  Zielgruppen (destinataires d'une annonce)
@@ -550,4 +550,16 @@ export function offeneLesebestaetigungen(anschlaege, lesungen, personen = [],
     if (anzahl) out.push({ id, name: (p && p.name) || id, anzahl });
   }
   return out.sort((a, b) => String(a.name).localeCompare(String(b.name)));
+}
+
+// 27.10.2026 (Release 3.1) — QUI LANCE LA BASCULE DU VIEUX BRETT AU DÉMARRAGE.
+// Le Mitarbeiter n'a pas de règle pour state:anschlaege (trg_15), et un profil
+// sans `anschlaege` est refusé par la base (20261027110000) : leur démarrage
+// recevait un 403. La question se pose CHEZ L'APPELANT (App.jsx, bootVorab),
+// pas dans la porte : la porte reste ce qu'elle était, et la session suivante
+// d'un ayant droit migre. Acteur inconnu = on ne décide pas (la base juge).
+export function brettMigrationErlaubt(akteur) {
+  const drole = clean(akteur && akteur.drole);
+  if (drole === "mitarbeiter") return false;
+  return !(istProfil(drole) && !darfSchreiben("anschlaege", drole, schreibRechteAktuell()));
 }
