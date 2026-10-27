@@ -1323,3 +1323,16 @@ export function lueckenJeBaustelle({ zeile = null, stufen = null, vergleich = nu
       text: `Kein belastbarer Vergleich: ${vergleich.grund}` });
   return out;
 }
+
+// 27.10.2026 · ORDRE DE WILFRID — « rien ne doit être redondant » : l'ancienne
+// Defizitanalyse (`DefizitTab`) quitte l'écran Wirtschaft qu'elle doublait.
+// La Baustelle que « Analysieren » de la Rentabilität a choisie était lue par
+// elle SEULE : la clé vit désormais ici, et l'écran Wirtschaft la lit.
+export const DEFIZIT_SEL = "statistik:defizit:baustelle";
+/** La Baustelle à ouvrir : celle que la Rentabilität a choisie si elle est
+ *  connue (ou si les lignes ne sont pas encore là), sinon le premier déficit. */
+export function startBaustelle(zeilen = [], gemerkt = "") {
+  if (gemerkt && (!zeilen.length || zeilen.some((r) => r.baustelle === gemerkt))) return gemerkt;
+  const defizit = zeilen.find((r) => r.defizit) || zeilen.find((r) => r.erloesFehlt);
+  return (defizit || zeilen[0] || { baustelle: "" }).baustelle;
+}

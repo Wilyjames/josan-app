@@ -27,7 +27,7 @@ import { useLeitstand } from "../../kraftstoff/hooks.js";
 // 26.10.2026 : `istGenehmigt`/`betragDerAnfrage` ne servaient qu'au second comptage des Besondere Fahrten (retiré, voir useRentabilitaet).
 import { kostenKategorieLabel } from "../../verwaltung/logic.js";
 import { useStatistik } from "../hooks.js";
-import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon } from "../lohnkosten.js"; import { rentabilitaetGesamt, lohnDatenFehlenIn, mitFirmenSeaue, mitLohnAgregat } from "../firmenkosten.js"; import { useFirmenQuellen } from "../firmenQuellen.js";
+import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon } from "../lohnkosten.js"; import { rentabilitaetGesamt, lohnDatenFehlenIn, mitFirmenSeaue, mitLohnAgregat } from "../firmenkosten.js"; import { useFirmenQuellen } from "../firmenQuellen.js"; import { DEFIZIT_SEL as DEFIZIT_SEL_WIRTSCHAFT } from "../wirtschaft.js";
 // La garde du mois clos — la MÊME fonction que la porte, jamais une copie.
 // `statistikRepository` (04.09, ronde 7) : la reprise EN MASSE et le journal
 // du Leistungszeitraum passent par la porte, pas par un geste d'écran.
@@ -86,7 +86,7 @@ function erstelltVonZeile(drole) {
 const zahl = (s) => (clean(String(s)) === "" ? null : parseFloat(String(s).replace(",", ".")));
 const eur = (x) => euro(Math.round((+x || 0) * 100) / 100);
 const tag = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
-const DEFIZIT_SEL = "statistik:defizit:baustelle";
+const DEFIZIT_SEL = DEFIZIT_SEL_WIRTSCHAFT;   // 27.10.2026 : une seule clé, celle que l'écran Wirtschaft lit (../wirtschaft.js)
 
 // 04.09.2026 · S76, bord (3) — la periode choisie SURVIT au rechargement.
 // La regle (que garder, sur quoi retomber) vit dans le moteur ; l'ecran ne
@@ -1812,7 +1812,7 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
 
 // ============================================================
 //  4) DEFIZIT-ANALYSE — mesures + chiffres (Wortlaut §20)
-// ============================================================
+// eslint-disable-next-line no-unused-vars -- 27.10.2026 : plus monté (voir `view === "defizit"`) ; le corps reste pour que les lignes citées par les registres ne bougent pas
 function DefizitTab({ ctx }) {
   const { res } = ctx.rentab;
   const zeilen = res.zeilen;
@@ -2069,7 +2069,7 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
   // fait disparaître le précédent oblige à rechercher ce qu'on lisait hier.
   if (view === "defizit")   return (<div data-anker="statistik.wirtschaft">
     <Wirtschaft ctx={ctx} />
-    <DefizitTab ctx={ctx} />
+    {/* 27.10.2026 · ORDRE DE WILFRID (« rien ne doit être redondant », choix « retirer l'ancien ») : `DefizitTab` n'est plus monté sous Wirtschaft — le détail par poste vit en ④, la liste des déficits au Wirtschafts-Cockpit, et la Baustelle de « Analysieren » est lue par Wirtschaft. */}
   </div>);
   return <RentabilitaetTab ctx={ctx} goto={goto} />;
 }
