@@ -7,7 +7,9 @@
 //     pas la version (le défaut de Stufe D) — et l'effacement de la ligne ;
 //   ③ lire une empreinte = lire la clé app_state = lire l'objet du bucket,
 //     rôle par rôle, matrice de lecture armée comprise ;
-//   ④ personne n'écrit la table à la main ; anon : rien ; les autres clés : rien.
+//   ④ personne n'écrit la table à la main ; anon : rien ; un Mitarbeiter qui
+//     dépose SON fichier tient l'empreinte, celui qui réécrit le fichier d'un
+//     autre est refusé (trg_15_app_state_ma_eigene, W4 RLS-Schreiben) sans la toucher.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -127,10 +129,20 @@ describe("W4 · kv_dateien_stand", () => {
     try { expect(await fehler(q("select * from public.kv_dateien_stand"))).toMatch(/permission denied/); }
     finally { await db.exec("reset role"); }
   });
-  it("④ une écriture app_state par un Mitarbeiter (RLS) tient aussi l'empreinte (SECURITY DEFINER)", async () => {
-    const neu = JSON.stringify("data:image/jpeg;base64,MA");
-    await als("mitarbeiter", MA, () => q("update public.app_state set value = $1 where key = 'foto:s2'", [neu]));
-    expect((await stand("foto:s2")).sha256).toBe(sha(neu));
+  it("④ un Mitarbeiter (RLS) dépose SON fichier neuf puis le réécrit : l'empreinte suit (SECURITY DEFINER)", async () => {
+    const neu = JSON.stringify({ name: "ma.jpg", data: "data:image/jpeg;base64,MA" });
+    const neu2 = JSON.stringify({ name: "ma.jpg", data: "data:image/jpeg;base64,MA2" });
+    await als("mitarbeiter", MA, () => q("insert into public.app_state (key, value) values ('file:ma-eigen', $1)", [neu]));
+    expect((await stand("file:ma-eigen")).sha256).toBe(sha(neu));
+    await als("mitarbeiter", MA, () => q("update public.app_state set value = $1 where key = 'file:ma-eigen'", [neu2]));
+    expect((await stand("file:ma-eigen")).sha256).toBe(sha(neu2));
+  });
+  it("④ un Mitarbeiter qui réécrit le fichier d'un AUTRE : refus 42501 (trg_15), empreinte inchangée", async () => {
+    const vorher = await stand("foto:s2");
+    const e = await als("mitarbeiter", MA, () =>
+      fehler(q("update public.app_state set value = $1 where key = 'foto:s2'", [JSON.stringify("data:image/jpeg;base64,FREMD")])));
+    expect(e).toMatch(/Keine Berechtigung|fremde/);
+    expect(await stand("foto:s2")).toEqual(vorher);
   });
 });
 
