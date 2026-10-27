@@ -357,6 +357,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `mitarbeiter.select` mitarbeiter.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `mitteilungen.select` mitteilungen.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `nachweise.select` nachweise.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | ✓ | · |
+| `personal.akte_lesen` personal.akte_lesen | lesen | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | ✓ | · |
 | `personal.select` personal.select | lesen | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
 | `personalkosten.select` personalkosten.select | lesen | ✓ | · | · | · | · | · | ✓ | ✓ | · | · | · | · | · | · | · | · |
 | `plan.select` plan.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
@@ -400,7 +401,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `notation.daten_lesen` Notation vollständig lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `verlauf.alle_lesen` Verlauf aller lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 
-Summe je Rolle: Admin 295 · GF 269 · TL 165 · EL 139 · UK 53 · FG 54 · Stat 72 · PM 52 · Lohn 88 · KS 68 · FP 68 · Verw 103 · Mat 52 · LN 70 · QM 140 · MA 0 (von 295).
+Summe je Rolle: Admin 296 · GF 270 · TL 165 · EL 139 · UK 53 · FG 54 · Stat 72 · PM 52 · Lohn 88 · KS 68 · FP 68 · Verw 104 · Mat 52 · LN 70 · QM 141 · MA 0 (von 296).
 <!-- <<< W4-ROLLEN-TABELLE -->
 
 ## 9. Smoke Staging 16 Rollen (27.10.2026): Menü sichtbar, Ansicht „Keine Berechtigung“

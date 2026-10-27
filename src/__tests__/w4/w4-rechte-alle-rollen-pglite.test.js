@@ -202,6 +202,8 @@ describe("W4 — alle 16 Rollen vollständig eingerichtet", () => {
     expect(kat.filter((e) => e.art === "lesen" && !qm.has(e.recht)).map((e) => e.recht).sort())
       .toEqual(MASKE.filter((m) => m !== "sonder.verdienst_je_person").sort());
     expect(MASKE.filter((m) => qm.has(m))).toEqual([]);
+    // la Personalakte projetée (sans €, sans santé — RLS-Lesen 040820), pas la ligne entière (030800)
+    expect(qm.has("personal.akte_lesen"), "QM liest die Akte als Projektion").toBe(true);
     setRechteZeilen(rows);
     const alle = [...new Set(kat.filter((e) => e.art === "ansicht").map((e) => e.recht.slice(8)))];
     expect(alle.filter((v) => !ansichtenVon("qm").includes(v))).toEqual([]);
