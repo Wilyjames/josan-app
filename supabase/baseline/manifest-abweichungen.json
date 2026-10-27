@@ -1517,6 +1517,21 @@
       "trigger:notification_gelesen.trg_10_nachfuehren",
       "trigger:notifications.trg_80_lesestand_folgt"
     ],
-    "20261029120200": []
+    "20261029120200": [],
+    "20261029130300": [
+      "constraint:verlauf_domaene_recht.verlauf_domaene_recht_domaene_check",
+      "constraint:verlauf_domaene_recht.verlauf_domaene_recht_pkey",
+      "constraint:verlauf_domaene_recht.verlauf_domaene_recht_recht_check",
+      "funktion:verlauf_lesbare_domaenen()",
+      "index:verlauf_domaene_recht_pkey",
+      "koerper:verlauf_lesbare_domaenen()",
+      "policy:verlauf_domaene_recht.verlauf_domaene_recht_select",
+      "recht:verlauf_domaene_recht anon",
+      "recht:verlauf_domaene_recht authenticated",
+      "recht:verlauf_domaene_recht service_role",
+      "spalte:verlauf_domaene_recht.domaene",
+      "spalte:verlauf_domaene_recht.recht",
+      "tabelle:verlauf_domaene_recht"
+    ]
   }
 }

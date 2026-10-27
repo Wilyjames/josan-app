@@ -506,6 +506,9 @@ describe("W4 · les 16 rôles contre Release 3.2", () => {
     for (const p of A6_QM_LESEN) expect(hat("qm", p), p).toBe(true);
   });
 
+  // r35 (27.10.2026) : app:stammdaten (projection) et state:finanzen (false) sont déjà fermés ; reste le journal,
+  // dont la ligne state:eventlog* (ansicht.verlauf, 20261029130300) arrive DÉSARMÉE — elle s'arme à l'étape 3 de
+  // docs/BETRIEB-VERLAUF-TABELLE.md, après la reprise du KV et read_from.verlauf = tables. Jusque-là : it.fails.
   it.fails("A8 · niedrig : der Mitarbeiter liest Journal, Stammdaten, Erlöse nicht ganz (désarmé)", () => {
     for (const k of ["state:eventlog", "app:stammdaten", "state:finanzen"]) expect(M.lesbar.mitarbeiter[k], k).toBe(false);
   });

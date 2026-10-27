@@ -339,7 +339,9 @@ describe("W4 · lecture des clés personnelles", () => {
   it("⑧ state:eventlog* est posée désarmée ; les autres clés ne bougent pas", async () => {
     expect(await liest(MA1, "state:eventlog")).toBe(true);
     const z = (await q("select permission, scharf from public.app_state_lesematrix where grundschluessel = 'state:eventlog*'"))[0];
-    expect(z).toEqual({ permission: "verlauf.alle_lesen", scharf: false });
+    // r35 (27.10.2026, 20261029130300) : la ligne exige le MENU (ansicht.verlauf) — verlauf.alle_lesen
+    // est porté par les 15 profils Dispo (040150). Toujours désarmée (docs/BETRIEB-VERLAUF-TABELLE.md, étape 3).
+    expect(z).toEqual({ permission: "ansicht.verlauf", scharf: false });
     expect((await q("select public.app_state_lese_urteil('state:material') u"))[0].u).toBeNull();
     expect((await q("select permission from public.app_state_lesematrix where grundschluessel = 'state:azkkorrektur'"))[0].permission).toBe("lohn.select");
   });
