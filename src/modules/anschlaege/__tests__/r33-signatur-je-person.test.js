@@ -50,3 +50,18 @@ it("die Liste « ohne Lesebestätigung » folgt derselben Regel", () => {
   const offen = offeneLeser({ ...a, zielgruppe: ["einsatzleiter", "lohn"] }, les, Q).map((p) => p.an);
   expect(offen).toContain("dispo:lohn");
 });
+
+it("die Sitzung trägt die E-Mail, und das Brett signiert über dispoLeser", async () => {
+  const { setVerlaufAkteur, verlaufAkteur } = await import("../../../lib/verlauf.js");
+  setVerlaufAkteur({ name: "Anna", rolle: "lohn", drole: "lohn", email: "anna.w@josan.de" });
+  expect(verlaufAkteur().email).toBe("anna.w@josan.de");
+  setVerlaufAkteur({ name: "Bert", rolle: "x", drole: "einsatzleiter" });
+  expect(verlaufAkteur().email).toBeUndefined();
+  setVerlaufAkteur(null);
+  const { readFileSync } = await import("node:fs");
+  const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+  expect(app).toMatch(/droles:droleList,email:account\?\.email\|\|""\}\);/);
+  expect(app).toMatch(/const dl=dispoLeser\(\{email:\(a&&a\.email\)\|\|"",name:n,drole\},\{dispoProfile:dispoProfiles\}\);/);
+  expect(app).toMatch(/return \{istDispo:true,drole,id:dl\.id,frueher:dl\.frueher,/);
+  expect(app).not.toMatch(/id:n\?\("d:"\+slug\(n\)\):\("drole:"\+drole\)/);
+});
