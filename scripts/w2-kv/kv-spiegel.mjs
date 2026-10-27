@@ -23,7 +23,7 @@ const STAGING = "sbiwnyrmfroabvnbjslj";
 export const DOMAENEN = ["dokumente", "praesenz", "dispoprofile", "dossiers", "kaskaden", "sentinelle", "zeitbefunde", "bestaetigungen",
   "stammdaten", "lohnsaetze", "verwaltung",
   // Lot 4 (2026102701xxxx)
-  "chat", "msgs", "dispomsgs", "lnanfragen", "akten", "ln", "qualis", "psaq", "wa", "notifstatus", "geo", "geoadr", "route", "dokumentationen", "lohnkonfig", "lohnabschluss", "lohnklaerung", "lohnkosten", "erinner", "koordination", "notation", "rechnreg", "rechnungzuordnung", "bareme", "dokumentregister", "dokumentregister_zeiger"];
+  "chat", "msgs", "dispomsgs", "lnanfragen", "akten", "ln", "qualis", "psaq", "wa", "notifstatus", "geo", "geoadr", "route", "dokumentationen", "lohnkonfig", "lohnabschluss", "lohnklaerung", "lohnkosten", "erinner", "koordination", "notation", "rechnreg", "rechnungzuordnung", "bareme", "dokumentregister", "dokumentregister_zeiger", "ist", "elkontrolle", "warueck", "hinweise"];
 // Parité seule, sans miroir (20261026231300) : le plan.
 const NUR_PARITAET = { glocke: "glocke_kv_paritaet", plan: "kvs_plan_paritaet" };
 

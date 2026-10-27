@@ -362,7 +362,7 @@ export const KV_SPIEGEL = Object.freeze({
     migration: "20261026231200_kvs_lohnsaetze.sql", readFrom: "lohn" },
   verwaltung: { quelle: "kv:state:verwaltung (urlaubKonto)", tabelle: "urlaub_konto",
     migration: "20261026231400_kvs_verwaltung_urlaubkonto.sql" },
-  // Lot 4 (27.10.2026) : une ligne par entité, outil commun kv4_teile
+  // Lots 4 et 5 (27.10.2026) : une ligne par entité, outil commun kv4_teile
   // (20261027010000). Mêmes règles : coupé par défaut, le KV reste la source.
   chat: { quelle: "kv:chat:konv:<fil>", tabelle: "chat_kv_nachrichten", migration: "20261027010100_kvs_chat.sql" },
   msgs: { quelle: "kv:state:msgs", tabelle: "chat_kv_nachrichten", migration: "20261027010100_kvs_chat.sql" },
@@ -390,6 +390,10 @@ export const KV_SPIEGEL = Object.freeze({
   bareme: { quelle: "kv:state:bareme", tabelle: "bareme", migration: "20261027011700_kvs_bareme.sql" },
   dokumentregister: { quelle: "kv:state:dokumentregister", tabelle: "dokumentregister", migration: "20261027011800_kvs_dokumentregister.sql" },
   dokumentregister_zeiger: { quelle: "kv:state:dokumentregister_zeiger", tabelle: "dokumentregister_zeiger", migration: "20261027011800_kvs_dokumentregister.sql" },
+  ist: { quelle: "kv:state:ist", tabelle: "ist_zeiten", migration: "20261027020000_kvs_ist.sql" },
+  elkontrolle: { quelle: "kv:state:elkontrolle", tabelle: "einsatz_kontrollen", migration: "20261027020100_kvs_elkontrolle.sql" },
+  warueck: { quelle: "kv:state:warueck", tabelle: "bestaetigung_kv_rueckmeldungen", migration: "20261027020200_kvs_warueck.sql" },
+  hinweise: { quelle: "kv:state:hinweise", tabelle: "baustellen_kv_hinweise", migration: "20261027020300_kvs_hinweise.sql" },
   // ↑ Lot 4 — fin
 });
 
