@@ -394,6 +394,12 @@ plus, l'avis reste dans `ohne_empfaenger` sous son adresse d'origine.
 - **Avant d'armer** : `select public.kv_spiegel_angleichen('verwaltung', false)`, la
   partie `dokumente`. Regarder les 4 cas avec la Verwaltung, puis allumer
   `verwaltung_dokumente`, puis `kv_spiegel_angleichen('verwaltung', true)`.
+- **Sperrregel des Stammdaten (`20261027030500`)** : la règle serveur lit
+  `app:stammdaten.dokumentRegel`, comme le client. Avec `nur_abgelaufen` (le défaut, en
+  Production), seul un justificatif expiré ferme ; avec `auch_fehlend`, un type exigé
+  sans exemplaire ferme aussi. Le client, joué sur le KV de Production, bloque déjà
+  5 personnes actives : les 4 ci-dessus et 1 pour une pièce « unklar », que le serveur
+  ne juge pas. Le backfill pose planbar sans cloche ni todo, avec le journal seul.
 - La passation des cloches d'échéance au serveur reste à faire. Elle peut maintenant
   s'appuyer sur ces tables, avec le même identifiant déterministe.
 

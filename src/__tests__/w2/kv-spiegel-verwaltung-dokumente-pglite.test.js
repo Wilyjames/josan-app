@@ -12,7 +12,11 @@
 //     planbar = false ;
 //   ④ une pièce retirée du KV → deleted_at ; plus de 20 d'un coup → aucune
 //     retirée, la garde se nomme ;
-//   ⑤ backfill puis parité : 0 écart.
+//   ⑤ backfill puis parité : 0 écart ;
+//   ⑥ (030500) la Sperrregel des Stammdaten est la source : « nur_abgelaufen »
+//     (défaut, « ouvert ») ne ferme pas un homme sans exemplaire ;
+//     « auch_fehlend » le ferme ;
+//   ⑦ (030500) le backfill pose planbar en silence : ni cloche ni todo.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
@@ -134,5 +138,40 @@ describe("Plan KV · pièces du personnel", () => {
     expect((await paritaet()).dokumente.abweichend).toBe(1);
     const r = (await eins("select public.kv_spiegel_angleichen('verwaltung', true) r")).r;
     expect(r.paritaet.dokumente).toMatchObject({ fehlt: 0, abweichend: 0, typen_fehlt: 0, typen_abweichend: 0 });
+  });
+
+  it("⑥ Sperrregel : ouverte (nur_abgelaufen) → l'homme sans exemplaire reste planifiable ; stricte → fermé", async () => {
+    await q("insert into public.mitarbeiter (name, source_key, aktiv, planbar, funktionen) values ('Probe Ohne', 'vd-ohne', true, true, '{\"375 HIB\"}')");
+    const sd = (regel) => db.query(`insert into public.app_state (key, value, version) values ('app:stammdaten', $1, 1)
+      on conflict (key) do update set value = excluded.value`, [JSON.stringify({ mitarbeiter: [], dokumentRegel: regel })]);
+    const basis = { urlaubKonto: {}, dokumentTypen: typen, dokumentTypenPapierkorb: korb };
+    const ohneT1 = { id: "dok-ohne-t1", mitarbeiterId: "vd-ohne", typId: T2, ablaufAm: null, createdAt: "2026-01-06T00:00:00Z", deletedAt: null };
+    await sd("nur_abgelaufen");
+    expect((await eins("select public.dokument_sperrregel() r")).r).toBe("nur_abgelaufen");
+    await kv({ ...basis, maDokumente: [...dokumente, ohneT1] });
+    expect(await planbar("vd-ohne")).toBe(true);
+    await sd("auch_fehlend");
+    await kv({ ...basis, maDokumente: [...dokumente, { ...ohneT1, notiz: "x" }] });
+    expect(await planbar("vd-ohne")).toBe(false);
+    await sd("erfunden");
+    expect((await eins("select public.dokument_sperrregel() r")).r).toBe("nur_abgelaufen");
+    await kv({ ...basis, maDokumente: [...dokumente, { ...ohneT1, notiz: "y" }] });
+    expect(await planbar("vd-ohne")).toBe(true);
+  });
+
+  it("⑦ le backfill pose planbar sans cloche ni todo", async () => {
+    const todos = async () => (await eins("select count(*)::int n from public.todos where titel = 'Voraussetzungs-Dokument erneuern'")).n;
+    const glocken = async () => (await eins("select count(*)::int n from public.notifications where typ = 'dokument_planbar'")).n;
+    await kv({ urlaubKonto: {}, dokumentTypen: typen, dokumentTypenPapierkorb: korb, maDokumente: [...dokumente,
+      { id: "dok-aktiv-alt", mitarbeiterId: "vd-aktiv", typId: T1, ablaufAm: "2020-01-01", createdAt: "2026-01-04T00:00:00Z", deletedAt: null }] });
+    // la ligne disparaît (comme une table vide avant le premier backfill)
+    await db.exec("delete from public.ma_dokumente where source_key = 'dok-aktiv-alt'");
+    await db.exec("update public.mitarbeiter set planbar = true where source_key = 'vd-aktiv'");
+    const [t0, g0] = [await todos(), await glocken()];
+    await eins("select public.kv_spiegel_angleichen('verwaltung', true) r");
+    expect(await planbar("vd-aktiv")).toBe(false);
+    expect(await todos()).toBe(t0);
+    expect(await glocken()).toBe(g0);
+    expect((await eins("select current_setting('josan.planbar_still', true) s")).s || "").toBe("");
   });
 });

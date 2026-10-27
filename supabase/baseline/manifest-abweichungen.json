@@ -915,6 +915,12 @@
     "20261027030300": [
       "koerper:glocke_senden(p_liste jsonb)"
     ],
+    "20261027030500": [
+      "funktion:dokument_sperrregel()",
+      "koerper:dokument_sperrregel()",
+      "koerper:ma_gesperrte_funktionen(p_ma uuid)",
+      "koerper:ma_voraussetzung_offen(p_ma uuid)"
+    ],
     "20261027030400": [
       "funktion:kv_doktyp_id(p text)",
       "funktion:kv_madok_id(p text)",
