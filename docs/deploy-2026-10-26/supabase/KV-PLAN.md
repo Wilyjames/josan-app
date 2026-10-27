@@ -339,6 +339,67 @@ Chemin de réunion des nouvelles tables `*_kv_*` (même chemin que le lot 4) :
 | `personalakte_kv_dokumente` | `personalakte_dokumente` (par l'id de la pièce) | après `ma_dokumente`, donc après la décision `trg_60_planbar` |
 | `fuhrpark_kv_eintraege` | `fahrzeug_versicherungen`, `fahrzeug_protokolle`, `fahrzeug_ereignisse`… (par `fahrzeuge.source_key`), `fuehrerscheine` (un seul écrivain à choisir), `fahrzeug_zuordnungen` | le mapping Mitarbeiter v1 ↔ uuid, puis `trg_50_zuordnung` |
 
+## Stufe D — `file:*` / `foto:*` vers Supabase Storage (branche `fix/w2-dateien`, base `fix/w2-kv5`)
+
+Coupé par défaut : sans `app_config.read_from.dateien`, rien ne change.
+
+**Où l'on branche, et pourquoi.** Les binaires ne passent pas tous par
+`lib/files.js` (`saveFile`/`getFile`) ni par `fotoLader.js` : `ln/`,
+`dateien/`, `demo/global.js`, `backup.js` et l'avatar de `legacy/App.jsx`
+appellent `sGet`/`sSet`/`sGetViele` directement sur `file:<id>`/`foto:<id>`.
+Le seul passage commun est l'adaptateur du magasin d'équipe
+(`supabaseSpeicher`). `lib/dateienSpeicher.js` (module feuille) enveloppe ses
+`get`/`getViele`/`set` pour ces deux familles seulement ;
+`lib/dateienAnbindung.js` le câble, chargé par `main.jsx` sur la ligne de
+`supabase.js` (aucune citation de ligne décalée ; `supabase.js` et
+`storage.js` ne sont pas touchés). `files.js`, `fotoLader.js`, l'index
+`state:fileindex`, les versions, la file hors ligne et le CAS restent tels quels.
+
+| `read_from.dateien` | écriture | lecture |
+|---|---|---|
+| `kv` (défaut, toute valeur inconnue) | KV | KV |
+| `dual` | KV (source, version) puis l'objet | KV |
+| `storage` | KV puis l'objet | l'objet **s'il porte la version que le KV annonce** (`select key,version`, sans la valeur) ; sinon KV |
+
+- **L'objet** : nom = la clé KV (`file:<id>`, `foto:<id>`, `demo:…`), contenu
+  `{"v": <version KV>, "wert": <valeur KV>}` (JSON, sans perte). Un objet en
+  retard (écrit avant un retour à `kv`, dépôt tombé) ne se lit jamais.
+- **Effacer** (`sSet(key, null)`, Art. 17) dépose `wert: null` : le contenu
+  quitte le bucket comme le KV, sans policy DELETE.
+- **Un dépôt tombé** ne fait pas tomber l'écriture : le KV reste la source.
+- **Le KV n'est ni vidé ni remplacé par un pointeur** : retour à `kv`
+  immédiat et sans perte. Sortir les octets du KV (pointeur + arrêt de
+  l'écriture KV, puis nettoyage) est l'étape suivante, à décider à part.
+
+**Bucket et policies** (`20261027030000_dateien_storage_bucket.sql`) : bucket
+privé `kv-dateien`, `application/json`, 8 Mo par objet. Les policies sur
+`storage.objects` jugent le nom par les fonctions de app_state :
+`kv_dateien_lesbar(name)` = `app_state_lesbar`, `kv_dateien_schreibbar(name)`
+= `app_state_schreibbar`, plus la garde `^(demo:)?(file|foto):`. select /
+insert / update pour `authenticated`, pas de delete, rien pour anon. Sans
+schéma `storage` (PGlite, base nue) seules les deux fonctions naissent.
+
+**Le schalter** : la fonction Edge `konfig` accepte `dateien` = `kv|dual|storage`
+(à redéployer). Valeur par monde : chaque projet a son `app_config`.
+
+**Übernahme** (`scripts/w2-kv/dateien-uebernahme.mjs`, service_role seulement) :
+trockenlauf par défaut ; `--ref <ref> --ja` dépose ; idempotent par clé +
+sha256 de l'objet attendu (même fonction `objektInhalt` que l'application) ;
+chaque dépôt relu ; app_state jamais écrit. Sortie : comptes, octets,
+empreintes courtes.
+
+**Ordre de mise en service (par monde, staging d'abord)** :
+1. migration 20261027030000 + redéploiement de `konfig` ;
+2. `read_from.dateien = dual` (les nouveaux dépôts vont aussi au bucket) ;
+3. übernahme trockenlauf, puis `--ja`, puis second passage : `neu = veraltet = 0` ;
+4. `read_from.dateien = storage` ; retour : `kv` (rien à rattraper).
+
+**Bancs** : `src/__tests__/w2/dateien-storage.test.js` (enveloppe sur
+doublure de Storage, übernahme) et
+`src/__tests__/w2/dateien-storage-policies-pglite.test.js` (policies sur une
+doublure du schéma `storage` : lecture = app_state rôle par rôle, matrice de
+lecture armée comprise ; écriture, delete, anon).
+
 ## Rollback
 
 En tête de chaque migration. Couper un miroir :

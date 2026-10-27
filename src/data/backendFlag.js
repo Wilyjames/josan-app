@@ -221,3 +221,13 @@ export async function setzeReadFrom(domain, wert) {
   konfig = (data && data.read_from) || konfig; // effet immédiat sur CE navigateur
   return konfig;
 }
+
+/** W2 Stufe D (27.10.2026) — où vivent les binaires `file:*`/`foto:*` :
+ *  'kv' | 'dual' | 'storage' (`read_from.dateien`, lib/dateienSpeicher.js).
+ *  Toute autre valeur, ou rien = 'kv' : le comportement d'aujourd'hui.
+ *  En fin de fichier : backendFlag.js est cité par numéro de ligne. */
+export function dateienModus() {
+  ladeKonfig();
+  const w = konfig && konfig.dateien;
+  return w === "dual" || w === "storage" ? w : "kv";
+}

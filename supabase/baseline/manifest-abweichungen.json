@@ -787,6 +787,12 @@
       "spalte:wochenplan_versand.daten",
       "spalte:wochenplan_versand.kv_version",
       "tabelle:fuhrpark_kv_eintraege"
+    ],
+    "20261027030000": [
+      "funktion:kv_dateien_lesbar(p_name text)",
+      "funktion:kv_dateien_schreibbar(p_name text)",
+      "koerper:kv_dateien_lesbar(p_name text)",
+      "koerper:kv_dateien_schreibbar(p_name text)"
     ]
   }
 }
