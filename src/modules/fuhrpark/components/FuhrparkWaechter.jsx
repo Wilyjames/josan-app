@@ -31,6 +31,11 @@ export default function FuhrparkWaechter() {
     //  restaient dans les cloches (son `loeschen` ne les retire pas non plus).
     //  On ne sort donc que tant que la liste n est pas LUE.
     // ============================================================
+    // R33 — UND « NICHT GELESEN » IST NICHT « LEER ». Der Hook liefert beim
+    // Laden und nach einem Lesefehler `fahrzeuge: []` ; der Garde darunter
+    // griff also nie, und `raeumeAuf` mit leerem Soll zog JEDE TÜV-Glocke
+    // zurück (bei jedem Start, nach einem Lesefehler endgültig).
+    if (!fp.geladen) return;
     if (!fp.fahrzeuge) return;
     // On rassemble d'abord, on envoie ensuite EN UN LOT : avec vingt véhicules
     // à deux destinataires, la boucle relisait quarante fois la même liste.
@@ -96,7 +101,7 @@ export default function FuhrparkWaechter() {
       for (const k of neueKeys) gesendet.current.add(k);
       await notificationsRepository.raeumeAuf({ praefix: "fz-tuev:", typen: ["fz_tuev"], sollIds: soll });
     }).catch((e) => console.warn("[fuhrpark] tuev notification", e));
-  }, [fp.fahrzeuge]);
+  }, [fp.fahrzeuge, fp.geladen]);
 
   return null;
 }
