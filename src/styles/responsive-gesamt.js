@@ -206,4 +206,19 @@ export const CSS_RESPONSIVE_GESAMT = `
 }
 /* ---- fin (d2) ---- */
 
+/* ============================================================
+   (e) MA-WELT AM TELEFON.
+
+   « Deine Lage » : die drei Horizonte (Heute, Nächste 7 Tage, Nächste 30
+   Tage) sollten EINE Liste mit Filets über die volle Breite sein, Titel
+   links, Zahlen rechts (Wortlaut-Block in styles.js, .maapp .lma-h). Die
+   Liste erbte aber align-items:start aus ihrer Grid-Zeit : als Flex-Spalte
+   schrumpfte jede Zeile auf ihren Inhalt, gemessen 263, 275 und 357 px bei
+   390 px Fenster. Die Filets endeten an drei verschiedenen Stellen, und
+   « Nichts offen » stand nicht rechts. stretch stellt die Flucht her.
+   ============================================================ */
+@media (max-width:620px){
+ .maapp .lma-horizonte{align-items:stretch}
+}
+/* ---- fin (e) ---- */
 `;
