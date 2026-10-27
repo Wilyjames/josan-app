@@ -284,7 +284,7 @@ export function kostenInventar({ kostenPositionen = [], einstellungen = null,
   periode = null, ankerIso = new Date(), satzBasis = {} } = {}) {
   const modell = kostenmodell(einstellungen);
   const alle = periode
-    ? expandRecurring(kostenPositionen || []).filter((kp) => !kp || !kp.datum || inPeriode(kp.datum, periode, ankerIso))
+    ? satzEinmalJePeriode(expandRecurring(kostenPositionen || []).filter((kp) => !kp || !kp.datum || inPeriode(kp.datum, periode, ankerIso)))
     : (kostenPositionen || []);
   const kats = [...new Set([...Object.keys(KOSTENMODELL_STANDARD), ...Object.keys(modell),
     ...alle.map(modellSchluessel)])];
@@ -702,6 +702,19 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
  *  (datum du coût). */
 // betragCt d'une position : montant fixe OU taux × base (€/Einsatztag, €/Einsatz).
 // satzBasis = { einsatztag: ΣEinsatz-Tage, einsatz: ΣEinsätze } de la période.
+// R3.3 : un TAUX se vaut sur la base de la période ENTIÈRE — ses occurrences
+// dépliées (`expandRecurring`, même id) ne le multiplient pas : 12 × satz × base
+// de l'année en vue « Jahr ». Une occurrence par id et par période.
+export function satzEinmalJePeriode(positionen = []) {
+  const gesehen = new Set();
+  return (positionen || []).filter((kp) => {
+    if (!kp || kp.satzModus !== "satz" || kp.id == null) return true;
+    if (gesehen.has(kp.id)) return false;
+    gesehen.add(kp.id);
+    return true;
+  });
+}
+
 export function positionBetragCt(kp, satzBasis = {}) {
   if (kp && kp.satzModus === "satz") {
     const basis = kp.einheit === "einsatz" ? (satzBasis.einsatz || 0) : (satzBasis.einsatztag || 0);
@@ -860,8 +873,7 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
   // Les Baustellen connues, pour résoudre une A-Nummer en nom de chantier.
   const bekannt = [...bs.values()].map((z) => ({ baustelle: z.baustelle, anr: z.anr }));
   let nichtUmgelegtCt = 0;
-  for (const kp of kostenPositionen || []) {
-    if (kp.datum && !inPeriode(kp.datum, periode, ankerIso)) continue;
+  for (const kp of satzEinmalJePeriode((kostenPositionen || []).filter((x) => !x.datum || inPeriode(x.datum, periode, ankerIso)))) {
     const eff = effektiveZuordnung(kp, decisions[kp.id], modell, bekannt);
     // Gemeinkosten : réglés pour ne peser sur AUCUN chantier. On les compte à
     // part — un montant écarté doit rester visible, jamais s'évaporer.
@@ -1433,6 +1445,12 @@ export function csvFeld(v) {
   return /[";\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
+const CSV_LOHN_SEAUE = new Set(["mindest", "kategorien", "buero"]);
+const CSV_SEAU_WORT = {
+  kategorien: "Bezahlte Abwesenheiten (ohne Baustelle)", mindest: "Mindestlohn-Aufstockung (ohne Baustelle)",
+  buero: "Büro-Lohn (ohne Baustelle)", gemeinkosten: "Gemeinkosten / Leerstand (ohne Baustelle)",
+  offen: "Nicht zugeordnet / ohne aktive Baustelle",
+};
 /** Le CSV de la Rentabilität — mêmes colonnes que l'écran, total compris. */
 export function rentabilitaetCsv(res) {
   const kopf = ["Baustelle", "Kunde", "Erloes", "Lohn", "Kraftstoff", "Material",
@@ -1441,9 +1459,16 @@ export function rentabilitaetCsv(res) {
     r.material, r.sonstige, r.pauschalUmlage, r.kosten, r.gewinn,
     r.marge == null ? "" : r.marge].map(csvFeld).join(";");
   const zeilen = (res && res.zeilen ? res.zeilen : []).map((r) => zeile(r, r.baustelle));
+  // R3.3 : les seaux « ohne Baustelle » sont DANS la Summe (Kosten, et Lohn pour
+  // ceux de la paie) — sans leur ligne, la colonne Kosten ne refaisait pas le total.
+  const seauZeilen = ((res && res.summe && res.summe.seaue) || []).map((x) => {
+    const b = +x.betrag || 0;
+    const lohn = CSV_LOHN_SEAUE.has(x.art) ? b : 0;
+    return [CSV_SEAU_WORT[x.art] || x.art, "", 0, lohn, 0, 0, 0, 0, b, -b, ""].map(csvFeld).join(";");
+  });
   // La somme du fichier est celle de l'écran — sinon l'export ne se vérifie pas.
   const summe = res && res.summe ? [zeile({ ...res.summe, kunde: "" }, "Summe")] : [];
-  return [kopf.join(";"), ...zeilen, ...summe].join("\r\n") + "\r\n";
+  return [kopf.join(";"), ...zeilen, ...seauZeilen, ...summe].join("\r\n") + "\r\n";
 }
 
 export function defizitAnalyse(row, alle = []) {
