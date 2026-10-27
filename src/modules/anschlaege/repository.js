@@ -13,7 +13,7 @@ import { queryClient } from "../../data/queryClient.js";
 import { isoDay } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
 import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
-import { darfSchreiben, istProfil } from "../../lib/roles.js";
+import { darfSchreiben, istProfil, schreibRechteAktuell } from "../../lib/roles.js";
 import { torWache } from "../../lib/torwache.js";
 import { dateienRepository } from "../dateien/repository.js";
 import { baueAnschlag, migriereBrett } from "./logic.js";
@@ -427,6 +427,15 @@ const _anschlaegeRepositoryRoh = {
   /** Migration unique du legacy Schwarzes Brett vers les Anschläge (idempotent).
    *  Ne touche PAS state:brett/state:brettack (rétrocompat legacy). */
   async migriereVomLegacy() {
+    // 27.10.2026 (Release 3.1) — LA BASCULE N'EST FAITE QUE PAR QUI PEUT ÉCRIRE
+    // les Aushänge : le Mitarbeiter n'a pas de règle pour state:anschlaege
+    // (trg_15) et un profil sans `anschlaege` est refusé par la base
+    // (20261027110000). Leur démarrage recevait un 403 ; la session suivante
+    // d'un ayant droit migre.
+    const akteur = verlaufAkteur();
+    const drole = clean(akteur && akteur.drole);
+    if (drole === "mitarbeiter" || (istProfil(drole) && !darfSchreiben("anschlaege", drole, schreibRechteAktuell())))
+      return { migriert: 0, uebersprungen: true };
     const brett = await sGet("state:brett", []);
     const brettAck = await sGet("state:brettack", {});
     if (!brett || !brett.length) return { migriert: 0 };

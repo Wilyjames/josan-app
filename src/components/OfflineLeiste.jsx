@@ -20,11 +20,11 @@ import { MA_ANSICHT_SPERRWORT } from "../lib/roles.js"; import { haltGrundSatz, 
 // ce que la session précédente a laissé à moitié ne se rattrape que si
 // quelqu'un le rouvre. La file d'écritures a ce bandeau depuis le n°166 ; la
 // cascade de suppression, elle, n'avait personne. Voir `lib/kaskade-journal.js`.
-import { baustelleKaskadenWiederaufnehmen } from "../lib/baustelleCascade.js";
+import { baustelleKaskadenWiederaufnehmen, kaskadenNachholenErlaubt } from "../lib/baustelleCascade.js";
 // J-LOHN-BLOCK (23.10) — la boîte au motif obligatoire et le nom de qui jette :
 // les mêmes que le pied du tiroir (App.jsx, `WarteschlangeFuss`, S97).
 import { frage } from "../lib/frage.js";
-import { verlaufAkteur } from "../lib/verlauf.js";
+import { verlaufAkteur, aufAkteur } from "../lib/verlauf.js";
 
 // 05.09 (a9-r06, ma-ansicht-serrure) : en VUE EMPRUNTÉE (la Disposition regarde
 // l'écran d'un Mitarbeiter, `viewAsMa`), aucune commande d'écriture n'est armée —
@@ -153,7 +153,9 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
     // cas-là. C'est un RÉGLAGE, pas un fait mesuré : la valeur vit dans
     // `KASKADE_ABKLINGZEIT_MS` (lib/kaskade-journal.js) et une seule ligne la
     // change.
-    const kaskadenNachholen = () => baustelleKaskadenWiederaufnehmen()
+    // 27.10.2026 (R3.2) : seule une session qui écrit `plan` rejoue — la porte
+    // est demandée AVANT, sans bruit ; l'acteur arrivé plus tard relance.
+    const kaskadenNachholen = () => (kaskadenNachholenErlaubt() ? baustelleKaskadenWiederaufnehmen() : Promise.resolve([]))
       .then((r) => {
         const liste = Array.isArray(r) ? r : [];
         const getan = liste.filter((x) => x && x.wiederaufgenommen).length;
@@ -163,6 +165,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
       })
       .catch(() => { /* le prochain démarrage repassera */ });
     kaskadenNachholen();
+    const abAkteur = aufAkteur(() => { kaskadenNachholen(); });
     const auf = () => { setOnline(true); zaehlen(); kaskadenNachholen(); };
     const ab = () => { setOnline(false); zaehlen(); };
     window.addEventListener("online", auf);
@@ -199,6 +202,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
       window.removeEventListener("online", auf);
       window.removeEventListener("offline", ab);
       try { abHorcher && abHorcher(); } catch { /* déjà libéré */ }
+      try { abAkteur && abAkteur(); } catch { /* déjà libéré */ }
       clearInterval(timer);
       clearInterval(autoTimer);
     };

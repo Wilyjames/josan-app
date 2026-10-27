@@ -183,6 +183,95 @@ nach Permission, wie Phase 1 für den MA).
 Korrektur Phase 1 (in 20261027050000): MA-Regel `state:nichtkonformitaeten` —
 `erklaerungen` ist eine Liste, keine Karte.
 
+## R3.2 — Projektion je Feld (Migrationen 20261028020000–020400)
+
+Für die fünf nicht teilbaren Schlüssel lehnt der Server nicht ab, sondern
+**projiziert**: Der Wert kommt aus der DB, übernommen werden nur die Feldgruppen,
+die die Sitzung hält. Grund: Diese Bildschirme schreiben den ganzen Wert aus
+einem React-Schnappschuss oder normalisiert (normSd). Eine Ablehnung träfe
+Felder, die der Nutzer gar nicht angefasst hat.
+
+* Tabellen `app_state_feldgruppe` (Gruppe → Domänen ∪ benannte Rechte, `oeffnet`)
+  und `app_state_feldprojektion` (Form des Werts). Trigger
+  `trg_17_app_state_feldprojektion` läuft nach trg_15/trg_16. MA-Sitzungen
+  bleiben bei trg_15; service_role und Nicht-Dispo-Sitzungen ohne Recht bleiben
+  unberührt.
+* Ergebnis = Schreiben → durch. Ergebnis = DB, obwohl sich etwas ändert → 42501.
+  Ausnahme app:stammdaten: Fügt das Schreiben nur fehlende Schlüssel hinzu
+  (normSd), passiert es still. Sonst wird der projizierte Wert geschrieben.
+  Version, CAS und Offline-Queue bleiben unverändert.
+* Listen werden je `id` gepaart, Karten je Schlüssel. `verschieben`: Ein
+  Umschlüsseln `tag|bi|…` mit gleichem Wert ist plan-Anteil.
+
+| Schlüssel | Gruppe | Recht | Felder / Gesten |
+|---|---|---|---|
+| state:qualis | nachweise | nachweise.write ∪ plan/verwaltung | Titel anlegen/entfernen, Felder |
+| | archiv | verwaltung | deletedAt, archiviertGrund |
+| | saat, ganz | config.write | saat-*, ganzer Wert |
+| state:antraege | abwesenheit | abwesenheit | Büro-Antrag anlegen, status/grund/entschieden, AU-Datei (fileId nur setzen) |
+| | zeitbefund | zeitbefund | Büro-Abwesenheit anlegen/entfernen |
+| | archiv | verwaltung | deletedAt, archiviertGrund |
+| | umbenennen | mitarbeiter.write ∪ plan/verwaltung | name |
+| | plan | plan | Kaskade: entfernen (Baustellenbezug), Schlüssel umschreiben |
+| | speicher, ganz | config.write | fileId→leer, freigegeben; ganzer Wert |
+| state:rechnungzuordnung | ln | ln | ganzer Eintrag |
+| | dateien | dateien | Eintrag nur als bestätigte manuelle Zeitraum-/ANR-Zuordnung; aufheben |
+| | plan | plan | nur Duplizieren: umschlüsseln zu höherem bi |
+| state:ln | ln | ln | ganzer Eintrag |
+| | dateien | dateien | Hochladen (ln_manager, auch über geprüften LN), Box manuell, Datei lösen |
+| | plan | plan | nur Duplizieren: umschlüsseln zu höherem bi |
+| app:stammdaten | mitarbeiter | mitarbeiter.write ∪ plan/verwaltung | MA anlegen/entfernen/Felder, austritte |
+| | stamm | plan/verwaltung | alles Übrige (PSA, Social, kunden, baustellenAdr …) |
+| | lohn (öffnet) | lohn.write | vertrag, steuerklasse, vertragStunden, pausenregel, absenzRegeln, nachweisSaetze |
+| | kraftstoff (öffnet) | kraftstoff.bearbeiten | verbrauch, verbrauchBus, preis, fuelBudget |
+| | funktionen | funktionen.write | funktionen, doppelfunktionen, kombinationen, mitarbeiter[].funktionen |
+| | email | mitarbeiter.write | mitarbeiter[].email (E2) |
+| | dokumentregel | dokumentregel.write | dokumentRegel |
+| | config, ganz | config.write | schreibrechte, dispoPin (E2), saat-*, ganzer Wert |
+| | — | niemand | loehne, zuschlaege, funktionsZusaetze, vma |
+
+„öffnet“: Die Rechte der Gruppe öffnen auch den Schlüssel
+(`app_state_schreibbar` → `app_state_feld_oeffnet`). Lohn und Kraftstoff
+schreiben app:stammdaten jetzt also, aber nur ihre Felder (E1).
+
+Bewusste Verhaltensänderungen gegenüber heute, laut Entscheid:
+* Einsatzleiter: E-Mail, Fuel-Parameter (PARAMETER-Maske) und Funktionskatalog
+  werden verworfen.
+* Die Domäne meldungen schreibt state:qualis/state:antraege nicht mehr.
+* Teamleiter: ZertPflege und Antrag-Entscheid bleiben abgelehnt.
+
+Inhaber-Präzisierung (27.10.2026) zu E3: Bei state:ln und state:rechnungzuordnung
+verschiebt der Plan Einträge nur beim Duplizieren (Umschlüsseln zu einem
+höheren bi in derselben Woche, Wert gleich). Er entfernt und setzt nichts.
+Eine Baustellen-Kaskade, die LN entfernt, wird für plan abgelehnt. Zeitraum-
+und Baustellen-Ziele übernimmt die besitzende Domäne (ln, dateien) als ganzen
+Eintrag.
+
+**Kein halber Zustand bei der Baustellen-Kaskade** (20261028020500, `app_state_probe`):
+Vor dem Journal und vor dem ersten Schreiben berechnet `baustelleSidecarsLoeschen`
+die neuen Werte für state:ln, state:rechnungzuordnung, state:tankbelegzuordnung
+und state:fuelreq. Diese Werte gehen an `app_state_probe`: Der Server spielt das
+Schreiben mit den Rechten der Sitzung durch und rollt es zurück. Liefert ein
+Schlüssel nicht „ok“, bricht die Kaskade ab, bevor etwas gelöscht ist. Die
+Meldung nennt dann, wie viele Einträge welchem Bereich gehören („… erst umhängen
+lassen oder mit deren Recht löschen“). Ohne Server (Demo, lokal) oder ohne
+lesbare Antwort wird nicht blockiert.
+Folge der strengen Lesart: Löscht die Einsatzleitung einen Kasten, rücken die
+LN der folgenden Kästen derselben Woche nach unten (bi−1). Auch das gilt als
+Verschieben ohne Duplizieren und wird abgelehnt.
+
+Restrisiko: Ein veralteter Schnappschuss kann *innerhalb* einer gehaltenen
+Gruppe zurücksetzen, wie heute. dateien darf jeden Eintrag von
+state:rechnungzuordnung aufheben; aus einem Umschlüsseln ohne plan bleibt daher
+nur das Entfernen übrig.
+
+Hebel: `app_state_ma_schalter.feld_scharf` (alle Schlüssel),
+`app_state_feldprojektion.scharf` (je Schlüssel),
+`app_state_feldgruppe.oeffnet` (Öffnung des Schlüssels).
+Bänke: `src/__tests__/w4/r32-feldprojektion-*-pglite.test.js`. Je Profil und
+Geste gibt es eine Erwartung, außerdem Projektionsfälle und einen roten Lauf
+ohne die Migration.
+
 ## Prüfung
 
 * `npx vitest run src/__tests__/w4/` — je Schlüssel: eigener Eintrag ok,
@@ -194,3 +283,21 @@ Korrektur Phase 1 (in 20261027050000): MA-Regel `state:nichtkonformitaeten` —
   Bestätigung, Chat, Dokument unterschreiben, Material) und die Postgres-Logs
   auf `42501 … Mitarbeiterkonto` prüfen; bei unerwarteter Ablehnung den
   Schlüssel per Hebel freigeben und melden.
+
+## R3.2 · Ein offener Tausch je Schicht (27.10.2026)
+
+Seit 040770 liest der MA in `state:sonstige_antraege` nur noch eigene Anträge,
+Tausch-Anfragen an ihn und eigene Check-ins. Die Client-Regel
+`SCHICHT_HAT_SCHON_ANTRAG` (antraege/repository.js) sieht den Tausch eines
+Kollegen also nicht mehr. Deshalb prüft jetzt der Server:
+
+- **Wo:** `trg_15_app_state_ma_tausch` (Migration `20261028020600`), nur in
+  einer Mitarbeiter-Sitzung.
+- **Was abgelehnt wird (42501):** ein neuer Antrag mit `typ` `tausch`, wenn auf
+  derselben Schicht schon ein offener Tausch liegt.
+  - Schicht-Schlüssel: wie `schichtOrt`, also `weekTag|block|tag`.
+  - Offen heißt: nicht `geloescht` und Status nicht in `ANTRAG_ERLEDIGT`.
+    `genehmigt` gilt noch als offen.
+- **Was durchgeht:** eine unlesbare Schicht-Referenz wird nicht abgelehnt
+  (n°245).
+- **Test:** `src/__tests__/w4/r32-ma-tausch-je-schicht-pglite.test.js`.

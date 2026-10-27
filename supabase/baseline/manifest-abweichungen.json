@@ -1249,6 +1249,83 @@
       "spalte:sentinelle_kv_eintraege.updated_at",
       "tabelle:kaskade_kv_eintraege",
       "tabelle:sentinelle_kv_eintraege"
+    ],
+    "20261027110000": [
+      "funktion:app_state_luecken_rechte(p_key text)",
+      "funktion:app_state_luecken_urteil(p_key text)",
+      "koerper:app_state_luecken_rechte(p_key text)",
+      "koerper:app_state_luecken_urteil(p_key text)",
+      "koerper:app_state_schreibbar(p_key text)"
+    ],
+    "20261027110100": [
+      "funktion:app_state_ma_fiche_eigen(p_fiche jsonb)",
+      "funktion:app_state_ma_register(p_alt jsonb, p_neu jsonb)",
+      "funktion:app_state_ma_register_zeiger(p_alt jsonb, p_neu jsonb, p_key text)",
+      "koerper:app_state_ma_fiche_eigen(p_fiche jsonb)",
+      "koerper:app_state_ma_register(p_alt jsonb, p_neu jsonb)",
+      "koerper:app_state_ma_register_zeiger(p_alt jsonb, p_neu jsonb, p_key text)"
+    ],
+    "20261028020000": [
+      "constraint:app_state_feldgruppe.app_state_feldgruppe_pkey",
+      "constraint:app_state_feldprojektion.app_state_feldprojektion_pkey",
+      "funktion:app_state_feld_bedingung(p_conds jsonb, p_halt text[], p_e jsonb)",
+      "funktion:app_state_feld_gehalten(p_g jsonb, p_halt text[])",
+      "funktion:app_state_feld_halt(p_gk text)",
+      "funktion:app_state_feld_ident(p_e jsonb, p_feld text)",
+      "funktion:app_state_feld_nur_ergaenzt(p_alt jsonb, p_neu jsonb)",
+      "funktion:app_state_feld_projizieren(p_spec jsonb, p_alt jsonb, p_neu jsonb, p_halt text[])",
+      "funktion:app_state_feld_verschoben(p_spec jsonb, p_halt text[], p_alt jsonb, p_k text, p_n jsonb)",
+      "funktion:app_state_feld_wenn(p_pred jsonb, p_e jsonb)",
+      "funktion:app_state_feldprojektion_garde()",
+      "index:app_state_feldgruppe_pkey",
+      "index:app_state_feldprojektion_pkey",
+      "koerper:app_state_feld_bedingung(p_conds jsonb, p_halt text[], p_e jsonb)",
+      "koerper:app_state_feld_gehalten(p_g jsonb, p_halt text[])",
+      "koerper:app_state_feld_halt(p_gk text)",
+      "koerper:app_state_feld_ident(p_e jsonb, p_feld text)",
+      "koerper:app_state_feld_nur_ergaenzt(p_alt jsonb, p_neu jsonb)",
+      "koerper:app_state_feld_projizieren(p_spec jsonb, p_alt jsonb, p_neu jsonb, p_halt text[])",
+      "koerper:app_state_feld_verschoben(p_spec jsonb, p_halt text[], p_alt jsonb, p_k text, p_n jsonb)",
+      "koerper:app_state_feld_wenn(p_pred jsonb, p_e jsonb)",
+      "koerper:app_state_feldprojektion_garde()",
+      "recht:app_state_feldgruppe anon",
+      "recht:app_state_feldgruppe authenticated",
+      "recht:app_state_feldgruppe service_role",
+      "recht:app_state_feldprojektion anon",
+      "recht:app_state_feldprojektion authenticated",
+      "recht:app_state_feldprojektion service_role",
+      "spalte:app_state_feldgruppe.bereiche",
+      "spalte:app_state_feldgruppe.grundschluessel",
+      "spalte:app_state_feldgruppe.gruppe",
+      "spalte:app_state_feldgruppe.notiz",
+      "spalte:app_state_feldgruppe.oeffnet",
+      "spalte:app_state_feldgruppe.rechte",
+      "spalte:app_state_feldprojektion.form",
+      "spalte:app_state_feldprojektion.grundschluessel",
+      "spalte:app_state_feldprojektion.leer",
+      "spalte:app_state_feldprojektion.notiz",
+      "spalte:app_state_feldprojektion.scharf",
+      "spalte:app_state_feldprojektion.still_ergaenzt",
+      "spalte:app_state_ma_schalter.feld_scharf",
+      "tabelle:app_state_feldgruppe",
+      "tabelle:app_state_feldprojektion",
+      "trigger:app_state.trg_17_app_state_feldprojektion"
+    ],
+    "20261028020400": [
+      "funktion:app_state_feld_oeffnet(p_key text)",
+      "koerper:app_state_feld_oeffnet(p_key text)",
+      "koerper:app_state_schreibbar(p_key text)"
+    ],
+    "20261028020500": [
+      "funktion:app_state_probe(p_key text, p_wert text)",
+      "koerper:app_state_probe(p_key text, p_wert text)"
+    ],
+    "20261028020600": [
+      "funktion:app_state_ma_tausch_garde()",
+      "funktion:app_state_schicht_schluessel(p_ref jsonb)",
+      "koerper:app_state_ma_tausch_garde()",
+      "koerper:app_state_schicht_schluessel(p_ref jsonb)",
+      "trigger:app_state.trg_15_app_state_ma_tausch"
     ]
   }
 }
