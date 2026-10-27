@@ -239,6 +239,15 @@ export function ergebnisAusGeld({ geld, data, st, quellen, lohnAgregate = null, 
   return { geld, res, lohnDatenFehlen, lohnSeaue, ausAgregat: lk.ausAgregat, fehlend: lk.fehlend, lohnFehlt: lohnDatenFehlen && !lk.ausAgregat };
 }
 
+/** R3.3 — POUR LES ÉCRANS QUI N'AFFICHENT QUE LE GEWINN (Cockpit « Gewinn /
+ *  Woche », Kosten & Erlöse) : une période dont le Lohn n'est ni calculé (pas
+ *  de taux) ni déposé (aucun agrégat) n'a PAS de Gewinn — sans la main-d'œuvre
+ *  il serait trop haut, en silence. Le résultat s'efface (`res: null`, « nicht
+ *  gemessen ») et `lohnFehlt` reste, pour que l'écran dise pourquoi. */
+export function ohneLohnKeinGewinn(ergebnisse) {
+  return (ergebnisse || []).map((e) => (e && e.lohnFehlt ? { ...e, res: null } : e));
+}
+
 /** Plusieurs périodes (`[{ periode, anker }]`), un seul `buildGeld`. */
 export function firmenErgebnisse({ data, fin, fuelwk, rechnreg, ist, st, quellen, lohnAgregate = null, perioden = [], sortBy = "gewinn" }) {
   const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist });
