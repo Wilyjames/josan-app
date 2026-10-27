@@ -4011,7 +4011,7 @@ function Dispo(props){
     const e=dispoEintragFaellig({email:props.account.email,drole,
       dispoProfiles:props.dispoProfiles,zuletzt:ref?ref.current:null});
     if(ref)ref.current=drole;
-    if(e.schreiben)props.setDispoProfiles({...(props.dispoProfiles||{}),[e.schluessel]:e.eintrag});
+    void e;/* R3.4 (27.10.2026, coordination) : l'entrée naît AU SERVEUR (trigger profiles, 20261029165000) — l'ouverture n'écrit plus (Prod 3.3 lesend : 137 ×). L'urteil reste lu pour dpEintragRef. */
   },[props.account?.email,drole,props.dispoProfiles]);
   // 02.09.2026 — décision de Wilfrid, les 245 : UN PROFIL QUE LA MATRICE NE
   // CONNAÎT PAS NE REÇOIT PAS LE TROUSSEAU DE L'ADMINISTRATOR. La ligne disait

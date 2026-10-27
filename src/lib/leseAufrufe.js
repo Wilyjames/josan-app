@@ -61,19 +61,15 @@ export function istLeseFunktion(name, body) {
 //     ein POST je neuer Adresse (GEO_VERSUCHT) ;
 //   · kaskade_wiederaufnahme: eine offene Baustellen-Löschung, die eine Geste
 //     begonnen hat, wird höchstens einmal je Seite fortgesetzt
-//     (lib/kaskade-journal.js), und nur vor der ersten Ansicht ;
-//   · verzeichnis_eintrag: ein Konto ohne Eintrag im Dispo-Verzeichnis trägt sich
-//     einmal je Sitzung beim Start ein (lib/roles.js#dispoEintragFaellig).
+//     (lib/kaskade-journal.js), und nur vor der ersten Ansicht.
+//  Das Dispo-Verzeichnis ist KEINE Ausnahme: der Eintrag entsteht serverseitig
+//  (Trigger auf profiles, Migration 20261029165000), der Client schreibt ihn nicht.
 // ============================================================
 export const BENANNTE_AUSNAHMEN = Object.freeze([
   Object.freeze({ name: "cache_fuellung", schluessel: /^(geo|route|geoadr):/, jeSchluessel: 1, nurBoot: false }),
   Object.freeze({ name: "kaskade_wiederaufnahme",
     schluessel: /^(state:kaskade_journal|state:baustelle_delete_audit|rpc\/(baustellen_loeschlauf_oeffnen|baustelle_tabellen_loeschen|baustellen_loeschlauf_schliessen|divergenz_setzen|divergenz_quelle_aufheben)(\[.*\])?)$/,
     jeSchluessel: 1, nurBoot: true }),
-  // Zur Bestätigung beim Koordinator vorgelegt (27.10) : die Selbst-Eintragung eines Kontos
-  // OHNE Verzeichniseintrag (roles.js#dispoEintragFaellig), einmal je Sitzung, nur beim Start.
-  Object.freeze({ name: "verzeichnis_eintrag",
-    schluessel: /^(state:dispoprofiles|rpc\/app_state_eigen_schreiben\[state:dispoprofiles\])$/, jeSchluessel: 1, nurBoot: true }),
 ]);
 
 /** Die Ausnahme, unter die dieser Versuch fällt — oder `null`. `zaehler` = Map je Seitenladung. */
