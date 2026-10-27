@@ -43,7 +43,7 @@ import { dayDate, isoDay, heuteIso } from "../../lib/dates.js";
 import { naehe } from "../../lib/geo.js";
 import { niemandVorOrt, ruheVerstoesse } from "../../lib/woche.js";
 import { bettFuerBaustelle, kapazitaetsBilanz, unterkunftStatus } from "./logic.js";
-import { istNachtschicht, tageZwischen, entscheidungFuerMitarbeiter,
+import { istNachtschicht, tageZwischen, entscheidungFuerMitarbeiter, tageInFolge,
   AUSWAHL_GRUENDE, auswahlGruendeVon, nieKandidatVon } from "./entscheidung.js";
 import { tankProTagAusVerlauf, kmEinfachAusAnfragen, tagesKosten, planSignal } from "./tankgeld.js";
 import { verbundSignal } from "./verbund.js";
@@ -776,7 +776,12 @@ export function signalFuerFall({ fall = null, regeln = null } = {}) {
   const nurMitfahrer = !!(f.fgRolle && f.fgRolle.gemessen && f.fgRolle.nurMitfahrer);
   const kosten = tagesKosten({ verlaufProTag: f.tankProTag, kmEinfach: f.routeKm,
     regeln, nurMitfahrer });
-  const signal = planSignal({ proTag: kosten.proTag, planTage: (f.tage || []).length,
+  // R33 — « TAGE IN FOLGE » SE COMPTE EN JOURS QUI SE SUIVENT. Le dossier
+  // passait TOUS ses jours planifiés (lundi, mercredi, vendredi sur deux
+  // semaines = « 6 Tage in Folge », famille « ruhe », stufe « hoch »), là où
+  // le repère du Wochenplan (`wochenplanSignal`) et le repli S200-1 comptent
+  // le BLOC. Même règle ici : le plus long bloc du séjour.
+  const signal = planSignal({ proTag: kosten.proTag, planTage: tageInFolge(f.tage || []).laenge,
     nachtSchicht: f.nachtSchicht === true, unterkunftVorhanden: f.vorhandeneUnterkunft || null,
     // Le lit d'un AUTRE chantier ne tait pas le signal : il dit seulement d'où
     // part la route.
