@@ -30,17 +30,22 @@ export const LUECKEN = {
   "state:anschlaege": ["anschlaege"],
   "state:anschlag_lesungen": ["lesequittung", "anschlaege"],
   "state:koordination": ["koordination"],
+  "state:unterkunft": ["unterkunft", "verwaltung", "plan"],
+  "state:fahrgemeinschaft": ["fahrgemeinschaft", "verwaltung", "plan"],
+  "state:personalakte": ["verwaltung"],
+  "state:dateien_status": ["dateien", "plan", "anschlaege"],
+  "state:dateien_archiv": ["dateien", "plan"],
 };
 
 /** Clés que la dérivation écarte et qui RESTENT au repli lesbar (doc §Reste). */
 export const REST_LESBAR = [
   "app:demoglobal", "state:admin_reset_audit", "state:anwesen", "state:aufgabenerinnerung",
   "state:brett", "state:brettack", "state:chatindex", "state:conf", "state:conf2",
-  "state:dateien_archiv", "state:dateien_status", "state:dokumente", "state:dossiers",
+  "state:dokumente", "state:dossiers",
   "state:durchfuehrung", "state:eventlog", "state:eventlog_archiv", "state:eventlog_archiv_stand",
-  "state:eventlog_stand", "state:fahrgemeinschaft", "state:fahrgemeinschaften", "state:fileindex",
-  "state:hinweise", "state:kaskade_journal", "state:personalakte", "state:sentinelle",
-  "state:unterkunft", "state:wa",
+  "state:eventlog_stand", "state:fahrgemeinschaften", "state:fileindex",
+  "state:hinweise", "state:kaskade_journal", "state:sentinelle",
+  "state:wa",
 ];
 /** Clés écartées mais jugées par une branche NOMMÉE de app_state_schreibbar. */
 const EIGENE_ZWEIGE = ["state:verwaltung", "state:woerterbuch", "state:nachweis"];
