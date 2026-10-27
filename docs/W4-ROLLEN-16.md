@@ -456,3 +456,11 @@ Branch `fix/r32-rollen-16-auf-rechte`. Grün nur zusammen mit diesen beiden Bran
     Lesung (Projektion ohne € je Person), wie bei der Personalakte. Für `state:lohnkosten` reicht das Leserecht,
     mit dem statistiker es liest.
 - **Ergebnis Bank:** 24 grün, 4 `it.fails` (A4, A8, A10, A12).
+
+**A12, Koordinator-Entscheid (27.10.2026):** QM behält die Lohn-Menüs. Die Seiten mit Daten je Person zeigen einen
+klaren Hinweis statt Daten (gewollt, keine maskierte Lohn-Projektion in 3.2). Das Aggregat `state:lohnkosten` liest
+qm wie der Statistiker.
+- Die Bank prüft in A12 nur noch das Aggregat (`it.fails` bis zur Umsetzung durch die Rechte-Einheit).
+- Beim Umdrehen auf `it` ändert sich zusätzlich:
+  - ③ ohne `qm:statkosten state:lohnkosten` (aus `A12_KV` streichen);
+  - ② Lohnkosten qm `––M` ⇒ `L–M`.

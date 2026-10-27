@@ -288,12 +288,14 @@ const dispoMit = (key) => ALLE_PROFILE.filter((d) => M.lesbar[d][key]);
 // (santé masquée, Inhaber) et diagnose (config.write = écriture, la vue s'ouvre nurLesen).
 const A7_GEWOLLT = { qm: ["diagnose", "medizinisch"] };
 // 27.10.2026 (R3.2, 3b7963886) — A12 : qm garde les menus Lohn (ansicht.*) mais plus aucun lohn.* (coordination :
-// « personenbezogene Ganz-Zeilen-Rechte für QM ausnehmen ») — menu sans donnée, l'agrégat state:lohnkosten compris.
+// « personenbezogene Ganz-Zeilen-Rechte für QM ausnehmen »). DÉCISION (coordination) : les pages Lohn par personne
+// restent SANS donnée (un avis à la place, voulu) ; l'AGRÉGAT state:lohnkosten se lit comme le statistiker.
 const A12_QM_LOHN = ["lohnauto", "loehne", "lohn", "lohnmonat"];
 const A12_KV = ["qm:lohnauto state:buero", "qm:lohnauto state:nachweis", "qm:loehne state:lohnkonfig", "qm:loehne state:nachweis",
   // 27.10.2026 A12 (coordination) : « state:lohnkosten (Aggregat) für qm lesbar » — personalkosten.select rendu.
   "qm:lohn state:lohnfreigabe", "qm:lohn state:lohnkonfig", "qm:lohn state:nachweis",
   "qm:lohnmonat state:lohnfreigabe", "qm:lohnmonat state:nachweis"];
+const A12_AGGREGAT = ["qm:statkosten state:lohnkosten"];
 const BEKANNT_A7 = { qm: [...A12_QM_LOHN, "diagnose", "medizinisch"] };
 // 27.10.2026 (R3.2, 3b7963886) — coordination : qm garde dokumentation/koordination (Audit-Probe, Nachfassen), pas
 // dokument-senden ; dokumentation.write est le droit de la TABLE miroir — qm écrit la clé KV (schreiben.dokumentation).
@@ -352,6 +354,8 @@ describe("W4 · les 16 rôles contre Release 3.2", () => {
   it("A12 · mittel : qm-Menüs Lohn — Statkosten mit Daten, Lohn/Lohnmonat/Löhne/Lohnauto mit Hinweis statt leer", () => {
     const qmFehlt = kvFehlt().filter((x) => x.startsWith("qm:") && !BEKANNT_A11.includes(x));
     expect(qmFehlt.filter((x) => x.startsWith("qm:statkosten "))).toEqual([]);
+    expect(M.lesbar.qm["state:lohnkosten"]).toBe(true);   // 952392e55 : l'agrégat comme le statistiker
+    expect(kvFehlt().filter((x) => A12_AGGREGAT.includes(x))).toEqual([]);
     expect([...new Set(qmFehlt.map((x) => x.slice(3).split(" ")[0]))].filter((v) => !A12_QM_LOHN.includes(v))).toEqual([]);
     const app = fs.readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
     for (const v of A12_QM_LOHN)
