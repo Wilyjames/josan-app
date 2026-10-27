@@ -299,6 +299,10 @@ export const PHASEC_SCHIRME_ANKER = [
       zone("kontrolle.schon-da", "les contrôles déjà préparés"),
       zone("kontrolle.aktionen", "le pied de gestes de l'écran"),
       zone("kontrolle.dokument", "le document préparé, monté dans cet écran"),
+      // R34 · 27.10.2026 (Inhaber : « on doit pouvoir choisir ») — la saisie
+      // « In der App ausfüllen » (KontrolleErfassung.jsx, montée ici).
+      zone("kontrolle.erfassung", "papier ou app : Bewertungen, Sicherungskräfte, Bemerkungen, Mängel"),
+      geste("kontrolle.erfassung-modus", "choisir « Auf Papier » ou « In der App ausfüllen »", false),
       geste("kontrolle.schliessen", "fermer le panneau"),
       geste("kontrolle.umfang-waehlen", "choisir l'étendue", false),
       geste("kontrolle.tag-waehlen", "choisir ou retirer un jour", false),
