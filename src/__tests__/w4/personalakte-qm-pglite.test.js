@@ -11,7 +11,10 @@
 //   ③ ni l'un ni l'autre : rien (ni table, ni part) ;
 //   ④ le QM n'écrit pas par la part (42501) ; la ligne reste intacte ;
 //   ⑤ demo: suit sa propre verwaltung.
-//  Le droit est semé par la Rechte-Einheit : le banc le pose lui-même.
+//  Le droit est semé par la Rechte-Einheit : le banc le pose lui-même, et
+//  retire au QM personal.select (20261028030300 le lui donne avec tout droit
+//  « lesen » du catalogue : ligne entière, santé comprise — signalé à la
+//  Rechte-Einheit le 27.10.2026).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
@@ -92,6 +95,10 @@ beforeAll(async () => {
   vorher.vwTabelle = await liest(VW, "state:personalakte");
 
   for (const f of dateien.filter((x) => x >= ERSTE)) await spielen(db, f);
+  // la Saat visée (Rechte-Einheit) : le QM lit par personal.akte_lesen, pas par personal.select
+  await q("delete from public.role_permissions where rolle = 'qualitaetsmanagement' and permission = 'personal.select'");
+  await q(`insert into public.role_permissions (rolle, permission) values ('qualitaetsmanagement', 'personal.akte_lesen')
+           on conflict do nothing`);
 }, 300000);
 afterAll(async () => { if (db) await db.close(); });
 
