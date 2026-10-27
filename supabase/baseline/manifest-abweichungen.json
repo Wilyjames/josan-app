@@ -1065,6 +1065,10 @@
     "20261027040600": [
       "koerper:app_state_lesbar(p_key text)",
       "policy:lohn_stundensaetze.lohn_stundensaetze_select"
+    ],
+    "20261027040700": [
+      "funktion:app_state_datei_gesundheit(p_key text)",
+      "koerper:app_state_datei_gesundheit(p_key text)"
     ]
   }
 }
