@@ -903,8 +903,10 @@ export function useLnManagement(data, week, wi, opts = {}) {
         eingabe: { label: tt("Grund"), pflicht: true },
       });
       if (!antwort || !antwort.ok) return;
-      await lnManagementRepository.tankbelegDateiLoeschen({ belegId: b.belegId, dateiId: b.dateiId,
-        akteur: ref.current.akteur, grund: String(antwort.text || "").trim() });
+      // R3.3 — der Refus der Porte wird gesagt (vorher: ungefangen, stummer Klick).
+      try { await lnManagementRepository.tankbelegDateiLoeschen({ belegId: b.belegId, dateiId: b.dateiId,
+        akteur: ref.current.akteur, grund: String(antwort.text || "").trim() }); }
+      catch (err) { toast && toast(String((err && err.message) || err), "err"); return null; }
       fuelreqQ.refetch();
       verlaufQ.refetch();
       toast && toast(tt("Tankbeleg-Datei gelöscht"));
@@ -913,7 +915,9 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // --- Tankbeleg → Baustellenkasten (+ note) : Wortlaut §94 ---
     const tankbelegZuordnen = async (b, baustelleKey, baustelle, note) => {
       if (!baustelleKey) { toast && toast(tt("Bitte einen Baustellenkasten wählen"), "warn"); return; }
-      await lnManagementRepository.tankbelegZuordnen({ belegId: b.belegId, baustelleKey, baustelle, note, akteur: ref.current.akteur });
+      // R3.3 — der Refus der Porte wird gesagt (vorher: ungefangen, stummer Klick).
+      try { await lnManagementRepository.tankbelegZuordnen({ belegId: b.belegId, baustelleKey, baustelle, note, akteur: ref.current.akteur }); }
+      catch (err) { toast && toast(String((err && err.message) || err), "err"); return null; }
       tbZuordnungQ.refetch();
       verlaufQ.refetch();
       toast && toast(`${tt("Tankbeleg zugeordnet")} → ${baustelle}`);
@@ -945,7 +949,9 @@ export function useLnManagement(data, week, wi, opts = {}) {
         eingabe: { label: tt("Grund"), pflicht: true },
       });
       if (!ja || !ja.ok) return;
-      await lnManagementRepository.tankbelegAufheben({ belegId: b.belegId, akteur: ref.current.akteur, baustelle: b.baustelle, grund: String(ja.text || "").trim() });
+      // R3.3 — der Refus der Porte wird gesagt (vorher: ungefangen, stummer Klick).
+      try { await lnManagementRepository.tankbelegAufheben({ belegId: b.belegId, akteur: ref.current.akteur, baustelle: b.baustelle, grund: String(ja.text || "").trim() }); }
+      catch (err) { toast && toast(String((err && err.message) || err), "err"); return null; }
       tbZuordnungQ.refetch();
       verlaufQ.refetch();
       toast && toast(tt("Tankbeleg-Zuordnung aufgehoben"));
@@ -965,7 +971,9 @@ export function useLnManagement(data, week, wi, opts = {}) {
     //  porte), d'où le motif obligatoire sur `verwerfen` seulement.
     // ============================================================
     const tankbelegZuordnungFreigeben = async (b) => {
-      await lnManagementRepository.tankbelegZuordnungFreigeben({ belegId: b.belegId, akteur: ref.current.akteur });
+      // R3.3 — der Refus der Porte wird gesagt (vorher: ungefangen, stummer Klick).
+      try { await lnManagementRepository.tankbelegZuordnungFreigeben({ belegId: b.belegId, akteur: ref.current.akteur }); }
+      catch (err) { toast && toast(String((err && err.message) || err), "err"); return null; }
       tbZuordnungQ.refetch();
       verlaufQ.refetch();
       toast && toast(`✓ ${tt("Zuordnung freigegeben")} → ${b.baustelle}`);
@@ -980,7 +988,9 @@ export function useLnManagement(data, week, wi, opts = {}) {
         eingabe: { label: tt("Grund"), pflicht: true },
       });
       if (!ja || !ja.ok) return;
-      await lnManagementRepository.tankbelegZuordnungVerwerfen({ belegId: b.belegId, akteur: ref.current.akteur, grund: String(ja.text || "").trim() });
+      // R3.3 — der Refus der Porte wird gesagt (vorher: ungefangen, stummer Klick).
+      try { await lnManagementRepository.tankbelegZuordnungVerwerfen({ belegId: b.belegId, akteur: ref.current.akteur, grund: String(ja.text || "").trim() }); }
+      catch (err) { toast && toast(String((err && err.message) || err), "err"); return null; }
       tbZuordnungQ.refetch();
       verlaufQ.refetch();
       toast && toast(tt("Vorschlag verworfen"));
