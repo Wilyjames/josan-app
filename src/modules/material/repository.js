@@ -46,7 +46,7 @@ import { berlinTag } from "../../lib/dates.js";
 // chose : une pièce qui porte de l'argent ne se corrige pas en silence.
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
 import { abschlussRepository } from "../abschluss/repository.js";
-import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle } from "./logic.js";
+import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle, einheitSaldo, stornoStand } from "./logic.js";
 // 30.09.2026 · F1 (update 12) — LE JUGE DE LA CONSOMMATION EST PUR, ET IL
 // EST LE MÊME POUR L'ÉCRAN ET POUR LA PORTE. Deux juges divergent au premier
 // correctif : c'est la loi de la maison (`einheitFehler`, `rueckgabeFehler`,
@@ -1160,16 +1160,16 @@ const kv = {
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = S.bewegungen.find((b) => b.id === id);
     if (!alt) return { id };
-    // 17.09.2026 (Gate Sweep ⑤) — LE MOTIF SE DEMANDE ICI AUSSI. L'ecran
-    // l'exige depuis le 04.09 (`MaterialVerfolgung.jsx`, `pflicht: true`) et
-    // la porte l'ecrivait sans jamais le reclamer : un appel direct, un rejeu
-    // de file ou un second ecran effacait la preuve d'un mouvement de stock
+    // 17.09.2026 (Gate Sweep ⑤) — LE MOTIF SE DEMANDE ICI AUSSI. L'ecran l'exige depuis le 04.09
+    // (`MaterialVerfolgung.jsx`, `pflicht: true`) et la porte l'ecrivait sans jamais le reclamer : un
+    // appel direct, un rejeu de file ou un second ecran effacait la preuve d'un mouvement de stock
     // en laissant « grund: null » au journal.
     if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht");
+    await monatSperrePruefen(alt.ts, "Buchung löschen"); // 27.10.2026 · audit n°11 — LE MOIS CLOS, comme `inventarLoeschen` (R1-14) : retirer un mouvement réécrit la valeur d'un mois déjà payé
     const audit = [...S.audit, { id: uid(), aktion: "bewegung_geloescht", zielId: id,
       // BUGS-947 · 009 (P3) — le repli fabrique est parti : voir `loeschAkteur`.
       wer: loeschAkteur(wer), grund: clean(grund) || null, ts: new Date().toISOString(), daten: alt }];
-    await sSet(MATERIAL_KEY, { ...S, bewegungen: S.bewegungen.filter((b) => b.id !== id), audit });
+    await sSet(MATERIAL_KEY, { ...S, inventar: loeschBestand(S, alt), bewegungen: S.bewegungen.filter((b) => b.id !== id), audit }); // 27.10.2026 · audit n°4 — ce que le mouvement avait retiré au Bestand lui revient (`loeschBestand`, fin de fichier)
     // 03.09.2026 — banc SPUR (A10). Le journal Material (audit) est PROPRE au
     // module : l'écran Verlauf, dont le titre annonce « Jede Entscheidung der
     // App steht hier », ne le lisait pas. Les deux histoires coexistent —
@@ -1196,9 +1196,9 @@ const kv = {
     if (!S.bewegungen.length && !(S.rueckgaben || []).length
       && !Object.keys(S.vorschlagEntscheidungen || {}).length)
       return { anzahl: 0 };
+    for (const m of journalMonate(S)) await monatSperrePruefen(m, "Journal zurücksetzen"); // 27.10.2026 · audit n°11 — CHAQUE mois touché, comme `inventarLoeschen` (R1-14)
     const audit = [...S.audit, { id: uid(), aktion: "material_dashboard_zurueckgesetzt",
-      // BUGS-947 · 009 (P3) — meme regle pour la remise a zero du journal,
-      // qui est la plus large des deux suppressions.
+      // BUGS-947 · 009 (P3) — meme regle pour la remise a zero du journal, qui est la plus large des deux suppressions.
       wer: loeschAkteur(wer), grund: clean(grund) || null, ts: new Date().toISOString(), anzahl: S.bewegungen.length }];
     await sSet(MATERIAL_KEY, { ...S, bewegungen: [], rueckgaben: [], vorschlagEntscheidungen: {}, audit });
     // 03.09.2026 — banc SPUR (A10). C'est la suppression la plus large du
@@ -1298,7 +1298,7 @@ const kv = {
     const strittig = zurueck > 0 && !!vonBs;
     const rueck = zurueck > 0 ? {
       id: uid(), artikelId: alt.artikelId, typ: "rueckgabe", menge: zurueck,
-      baustelle: alt.baustelle, wer: clean(maName) || null, einheitNr: null,
+      baustelle: alt.baustelle, wer: clean(maName) || null, einheitNr: alt.einheitNr || null, // 27.10.2026 · audit n°6 — l'unité refusée rentre AUSSI à son registre
       // Bloc 21 : le refusé/défectueux repart DANS SON ÉTAT — pas « einsatzbereit ».
       // S42 : sauf s'il ne rentre pas au Lager du tout — la marchandise d'un
       // transfert en litige n'est pas au comptoir, elle ne peut pas y être
@@ -1715,7 +1715,7 @@ const kv = {
     if (alt.storniert) return alt; // idempotent
     if (!clean(grund)) throw new Error("Der Grund des Stornos ist Pflicht");
     const artikel = S.inventar.find((a) => a.id === alt.artikelId);
-    const stand = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
+    const stand = stornoStand(artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch }), alt, S.bewegungen); // 27.10.2026 · audit n°1 — le chantier VU PAR CETTE sortie (`stornoStand`, logic.js)
     const key = Object.keys(stand.jeBaustelle).find((k) => normName(k) === normName(alt.baustelle));
     const draussen = key ? stand.jeBaustelle[key] : 0;
     const m = Math.min(zahl(alt.menge), draussen);
@@ -1900,8 +1900,8 @@ const kv = {
       if (mein != null && (mengeZahl(alt.menge) || 0) > mein)
         throw new Error("Material wurde bereits zurückgebucht — Rückgabe bitte ablehnen");
       if (alt.einheitNr != null) {
-        const saldo = S.bewegungen.filter((b) => b.artikelId === alt.artikelId && Number(b.einheitNr) === Number(alt.einheitNr))
-          .reduce((s, b) => s + (b.typ === "rueckgabe" ? -1 : 1), 0);
+        const saldo = einheitSaldo(alt.artikelId, alt.einheitNr, S.bewegungen);
+        // 27.10.2026 · audit n°5 — LA fonction de l'unité (storno/Fehlschlag écartés avec leur contre-écriture), plus une somme recopiée ici.
         if (saldo <= 0) throw new Error("Diese QR-Einheit ist bereits im Lager — Rückgabe bitte ablehnen");
       }
     }
@@ -2041,22 +2041,22 @@ const kv = {
       // zero et ne mesurerait rien. On compare la QUANTITE au disponible.)
       if (rueck) {
         const stand = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
-        if ((zahl(rueck.menge) || 0) > stand.imLager)
+        if (rueck.zustand !== "defekt" && (zahl(rueck.menge) || 0) > stand.imLager) // 27.10.2026 · audit n°10 — un retour defekt n'est jamais entré au disponible : le retirer ne lui prend rien
           throw new Error("Diese Menge ist nicht im Lager verfügbar");
       }
       bewegungId = rueck ? rueck.id : null;
       bewegungen = rueck ? S.bewegungen.filter((b) => b.id !== rueck.id) : S.bewegungen;
     } else {
-      // Même verrou anti-double-retour que la première acceptation : on ne
-      // rend jamais plus que ce qui est encore dehors.
+      // Même verrou anti-double-retour que la première acceptation : on ne rend jamais plus que ce qui est encore dehors —
+      // ni plus que ce que CET homme porte encore (27.10.2026 · audit n°3 : le verrou S177-1 manquait ici).
       const standJetzt = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
       const key = Object.keys(standJetzt.jeBaustelle).find((k) => normName(k) === normName(alt.baustelle));
       const nochDraussen = key ? standJetzt.jeBaustelle[key] : 0;
       if ((mengeZahl(alt.menge) || 0) > nochDraussen)
-        throw new Error("Material wurde bereits zurückgebucht — Rückgabe bitte ablehnen");
+        throw new Error("Material wurde bereits zurückgebucht — Rückgabe bitte ablehnen"); const mein = traegerBestand(S.bewegungen, { artikelId: alt.artikelId, baustelle: alt.baustelle, gesamtDraussen: nochDraussen, maId: alt.maId, maName: alt.maName }); if (mein != null && (mengeZahl(alt.menge) || 0) > mein) throw new Error("Material wurde bereits zurückgebucht — Rückgabe bitte ablehnen");
       if (alt.einheitNr != null) {
-        const saldo = S.bewegungen.filter((b) => b.artikelId === alt.artikelId && Number(b.einheitNr) === Number(alt.einheitNr))
-          .reduce((s, b) => s + (b.typ === "rueckgabe" ? -1 : 1), 0);
+        const saldo = einheitSaldo(alt.artikelId, alt.einheitNr, S.bewegungen);
+        // 27.10.2026 · audit n°5 — LA fonction de l'unité, comme `rueckgabeEntscheiden` juste au-dessus.
         if (saldo <= 0) throw new Error("Diese QR-Einheit ist bereits im Lager — Rückgabe bitte ablehnen");
       }
       const rueckBewegung = { id: uid(), artikelId: alt.artikelId, typ: "rueckgabe", menge: alt.menge,
@@ -2182,7 +2182,7 @@ const kv = {
     // Lager les quatre pieces qu'il ne rapporte plus, et rien ne verifiait
     // qu'elles y sont encore. Le Lager pouvait passer sous zero — le meme
     // fantome que S177-2, par l'autre porte.
-    if (alt.typ === "rueckgabe" && delta < 0 && -delta > stand.imLager)
+    if (alt.typ === "rueckgabe" && alt.zustand !== "defekt" && delta < 0 && -delta > stand.imLager) // 27.10.2026 · audit n°10 — abaisser un retour defekt ne prend rien au disponible
       throw new Error("Diese Menge ist nicht im Lager verfügbar");
     const ts = new Date().toISOString();
     const neu = { ...alt, menge: neuM,
@@ -2299,7 +2299,7 @@ const kv = {
     // zero, donc on compare la QUANTITE au disponible, pas un stand negatif.)
     if (altRueck && !altRueck.transferId && !altStrittig) {
       const standJetzt = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
-      if ((zahl(altRueck.menge) || 0) > standJetzt.imLager)
+      if (altRueck.zustand !== "defekt" && (zahl(altRueck.menge) || 0) > standJetzt.imLager) // 27.10.2026 · audit n°10 — idem
         throw new Error("Diese Menge ist nicht im Lager verfügbar");
     }
     const zurueck = Math.round(Math.max(0, gesamt - erhalten) * 100) / 100;
@@ -2316,7 +2316,7 @@ const kv = {
     const korrStrittig = !!korrVonBs && zurueck > 0;
     const rueck = zurueck > 0 ? {
       id: uid(), artikelId: alt.artikelId, typ: "rueckgabe", menge: zurueck,
-      baustelle: alt.baustelle, wer: clean(wer) || null, einheitNr: null,
+      baustelle: alt.baustelle, wer: clean(wer) || null, einheitNr: alt.einheitNr || null, // 27.10.2026 · audit n°6 — idem à la correction
       zustand: (!korrStrittig && (zs === "defekt" || zs === "beschaedigt")) ? "defekt" : "einsatzbereit",
       notiz: `Annahme korrigiert — ${clean(grund)}`
         + (korrStrittig ? ` (strittig zurück auf ${korrVonBs}, nicht ins Lager)` : ""),
@@ -2887,4 +2887,39 @@ export async function seedeDemoMaterial() {
   // personne n'ecoute.
   await Promise.all(semis);
   try { queryClient.invalidateQueries({ queryKey: ["material"] }); } catch { /* hors React */ }
+}
+
+// ============================================================
+//  27.10.2026 · AUDIT MATERIAL n°4 — CE QU'UN MOUVEMENT RETIRÉ REND AU BESTAND.
+//
+//  `verlustBuchen` écrit le trou dans le patrimoine (`bestand − menge`, S43) ;
+//  son chemin de retour déclaré est `bewegungLoeschen` (`@rueckweg` de la
+//  façade). Le mouvement partait, la marchandise redevenait « draußen », et le
+//  Bestand restait amputé : 8 lampes réelles, 6 comptées, 4 disponibles au
+//  lieu de 6 (banc `audit-mat-04-…`). Ce que l'écriture avait retiré au
+//  patrimoine lui revient dans la MÊME écriture que le retrait.
+//
+//  Un Schaden, lui, n'avait rien pris au Bestand (la pièce cassée est au
+//  dépôt, S43) : le retirer ne rend rien — `defekt` se recalcule seul.
+// ============================================================
+function loeschBestand(S, alt) {
+  const inventar = (S && S.inventar) || [];
+  const zurueck = alt && alt.typ === "verlust" ? (zahl(alt.menge) || 0) : 0;
+  if (!(zurueck > 0)) return inventar;
+  return inventar.map((a) => (a && a.id === alt.artikelId
+    ? { ...a, bestand: Math.round(((zahl(a.bestand) || 0) + zurueck) * 100) / 100 } : a));
+}
+
+// ============================================================
+//  27.10.2026 · AUDIT MATERIAL n°11 — LES MOIS QUE LA REMISE À ZÉRO TOUCHE.
+//
+//  `bewegungenLeeren` emporte TOUS les mouvements et TOUTES les Rückgaben :
+//  chacun de leurs mois est interrogé, exactement comme `inventarLoeschen`
+//  (R1-14) le fait pour la cascade d'un article. Le mois se lit à Berlin.
+// ============================================================
+function journalMonate(S) {
+  return [...new Set([
+    ...((S && S.bewegungen) || []).filter(Boolean).map((b) => monatVonBerlin(b.ts)),
+    ...((S && S.rueckgaben) || []).filter(Boolean).map((r) => monatVonBerlin(r.createdAt || r.ts)),
+  ].filter((m) => /^\d{4}-\d{2}$/.test(m)))].sort();
 }

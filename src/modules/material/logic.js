@@ -1137,7 +1137,7 @@ export function einheitSaldo(artikelId, einheitNr, bewegungen = []) {
   // Et un mouvement STORNIERT ou FEHLGESCHLAGEN ne compte pas du tout : le
   // reste du module l'ecarte partout, ce juge etait le seul a le compter.
   return (bewegungen || []).reduce((s, b) => (b && b.artikelId === artikelId
-    && Number(b.einheitNr) === unit && !b.storniert && !b.fehlgeschlagen)
+    && Number(b.einheitNr) === unit && !b.storniert && !b.fehlgeschlagen && !gegenbuchungRaus(b, bewegungen)) // 27.10.2026 · audit n°5 — et la contre-écriture d'une sortie écartée s'écarte avec elle
     ? s + (MAT_ABGANG.has(b.typ) ? -1 : 1) : s, 0);
 }
 export const einheitDraussen = (artikelId, einheitNr, bewegungen = []) =>
@@ -1337,16 +1337,16 @@ export function unterwegsAnteile(bewegungen = [], { artikelId, baustelle, drauss
     const key = Object.keys(st.jeBaustelle).find((k) => normName(k) === normName(baustelle));
     rest = key ? st.jeBaustelle[key] : 0;
   }
-  const anteile = [];
+  const anteile = []; const traegerRest = unterwegsTraegerRest(bewegungen, { artikelId, baustelle, draussen: rest }); // 27.10.2026 · audit n°2 — et ce que SON destinataire porte encore (fin de fichier)
   const offene = (bewegungen || [])
     .filter((b) => uebergabeUnbeantwortet(b) && b.artikelId === artikelId
       && normName(clean(b.baustelle) || "—") === normName(baustelle))
     .sort((x, y) => String(y.ts || "").localeCompare(String(x.ts || "")));
   for (const b of offene) {
     if (rest <= 0) break;
-    const teil = Math.round(Math.min(mengeZahl(b.menge) || 0, rest) * 100) / 100;
+    const teil = Math.round(Math.min(mengeZahl(b.menge) || 0, rest, traegerRest(b)) * 100) / 100;
     if (teil <= 0) continue;
-    rest = Math.round((rest - teil) * 100) / 100;
+    rest = Math.round((rest - teil) * 100) / 100; traegerRest.nimm(b, teil);
     anteile.push({ bewegung: b, menge: teil });
   }
   return anteile;
@@ -2891,4 +2891,122 @@ export async function materialPlanMonatStopp(weeks, ref, istGeschlossen) {
   if (!mk) return "";
   const zu = await ersterGesperrterMonat([mk], istGeschlossen);
   return zu === mk ? `${monthLabel(mk)} — ${tt("Monat abgeschlossen: keine Änderung mehr möglich.")}` : "";
+}
+
+// ============================================================
+//  27.10.2026 · AUDIT MATERIAL n°2 — LA PART EN ROUTE D'UNE REMISE EST AUSSI
+//  BORNÉE PAR CE QUE SON DESTINATAIRE PORTE ENCORE.
+//
+//  `unterwegsAnteile` ne plafonnait que par le total dehors du chantier. Une
+//  remise `depot` de 3 à Chris, 2 en main propre à Bertil, Chris rapporte ses
+//  3 au comptoir : 2 dehors — ceux de Bertil — et la remise de Chris s'en
+//  voyait attribuer 2. La veille des 14 jours (`fehlschlagVerbuchen`) et le
+//  refus (`uebergabeBestaetigen`) rendaient alors au Lager les pièces de
+//  Bertil : du stock créé de rien (banc `audit-mat-02-…`).
+//
+//  Le solde d'un homme a UNE autorité, le rejeu des porteurs (`traegerAnteile`,
+//  n°295). On le lit une fois par chantier, et chaque remise servie y
+//  prélève sa part — deux remises au même homme ne comptent pas deux fois son
+//  solde. Une remise sans destinataire nommé (sidecars anciens) garde
+//  l'ancienne règle : seul le chantier la borne.
+// ============================================================
+function unterwegsTraegerRest(bewegungen, { artikelId, baustelle, draussen } = {}) {
+  const { anteile } = traegerAnteile(bewegungen, { artikelId, baustelle, menge: draussen });
+  const rest = new Map();
+  for (const t of anteile) {
+    const k = clean(t.name).toLowerCase();
+    rest.set(k, Math.round(((rest.get(k) || 0) + t.menge) * 100) / 100);
+  }
+  const schluessel = (b) => clean(b && b.empfaenger).toLowerCase();
+  const f = (b) => { const k = schluessel(b); return k ? (rest.get(k) || 0) : Infinity; };
+  f.nimm = (b, teil) => {
+    const k = schluessel(b);
+    if (k && rest.has(k)) rest.set(k, Math.round((rest.get(k) - teil) * 100) / 100);
+  };
+  return f;
+}
+
+// ============================================================
+//  27.10.2026 · AUDIT MATERIAL n°1 — CE QU'UN STORNO PEUT RENDRE : LA PART DE
+//  CETTE SORTIE, PAS LE CHANTIER.
+//
+//  `ausgabeStornieren` plafonnait à `min(menge, draußen du chantier)`. Bertil
+//  reçoit 3 pièces et les rend LUI-MÊME (Rückgabe à son nom) ; Chris en reçoit
+//  ensuite 2 sur le même chantier. Storner l'ancienne ligne de Bertil rendait
+//  au Lager les 2 pièces que Chris porte (banc `audit-mat-01-…`).
+//
+//  POURQUOI CE N'EST PAS LE REJEU LIFO TEL QUEL. Le n°317 épingle exprès
+//  (décor T-PAAR) qu'un retour ANONYME — booké par l'opérateur du comptoir,
+//  qui n'a rien porté — ne dit pas QUELLE ligne il solde : `verteilungRejeu`
+//  l'attribue au dernier servi par CONVENTION, et un storno ne peut pas se
+//  fonder sur une convention pour refuser. Ce qui est un FAIT, c'est ce qui
+//  NOMME le porteur de cette sortie : une Rückgabe à son nom (`wer`, ou le
+//  détenteur de l'unité au moment du retour, n°293), une perte qui le nomme
+//  (`empfaenger`, S43). La part de la sortie est donc ce que son porteur a
+//  reçu sur la position moins ce qui l'a NOMMÉMENT déchargé — les paires
+//  storno/Fehlschlag écartées des deux côtés, comme au rejeu (n°295 ①).
+//  Les retours anonymes restent bornés par le chantier, comme avant.
+//
+//  · une UNITÉ numérotée est un objet : cette ligne n'a quelque chose dehors
+//    que si elle est sa dernière sortie et que l'unité n'est pas rentrée ;
+//  · une sortie SANS porteur nommé (sidecars anciens) garde l'ancien plafond.
+//
+//  `stornoStand` rend le stand du chantier VU PAR CETTE sortie : la porte ET
+//  l'écran (`MaterialVerfolgung`, boîte du Storno de ligne) le lisent — une
+//  seule règle, deux lecteurs.
+// ============================================================
+export function stornoTeil(bewegung, bewegungen = []) {
+  const alt = bewegung;
+  if (!alt) return 0;
+  if (alt.einheitNr != null)
+    return einheitHalter(alt.artikelId, alt.einheitNr, bewegungen) === alt ? 1 : 0;
+  const name = clean(alt.empfaenger).toLowerCase();
+  if (!name) return Infinity;
+  const jeId = new Map((bewegungen || []).map((b) => [b && b.id, b]));
+  const raus = (b) => !!b && !!(b.storniert || b.fehlgeschlagen);
+  let saldo = 0;
+  for (const b of bewegungen || []) {
+    if (!b || b.artikelId !== alt.artikelId || normName(b.baustelle) !== normName(alt.baustelle) || raus(b)) continue;
+    const m = mengeZahl(b.menge) || 0;
+    if (b.typ === "ausgabe") {
+      if (clean(b.empfaenger).toLowerCase() === name) saldo += m;
+      continue;
+    }
+    if (!MAT_ABGANG.has(b.typ)) continue;
+    const ref = b.stornoVon || b.fehlschlagVon || b.annahmeVon;
+    if (ref && raus(jeId.get(ref))) continue;
+    const halter = b.typ === "rueckgabe" && b.einheitNr != null
+      ? einheitTraeger(b.artikelId, b.einheitNr, bewegungen, b.ts) : null;
+    const genannt = b.typ === "rueckgabe" ? (halter ? halter.empfaenger : b.wer) : b.empfaenger;
+    if (clean(genannt).toLowerCase() === name) saldo -= m;
+  }
+  return Math.max(0, Math.round(saldo * 100) / 100);
+}
+export function stornoStand(stand, bewegung, bewegungen = []) {
+  if (!stand || !bewegung) return stand;
+  const je = stand.jeBaustelle || {};
+  const k = Object.keys(je).find((x) => normName(x) === normName(bewegung.baustelle));
+  if (!k) return stand;
+  return { ...stand, jeBaustelle: { ...je, [k]: Math.min(je[k], stornoTeil(bewegung, bewegungen)) } };
+}
+
+// ============================================================
+//  27.10.2026 · AUDIT MATERIAL n°5 (QR) — LA CONTRE-ÉCRITURE D'UNE SORTIE
+//  ÉCARTÉE S'ÉCARTE AVEC ELLE, AUSSI POUR L'UNITÉ.
+//
+//  `einheitSaldo` écartait la sortie stornée ou en Fehlschlag (S175-1), mais
+//  comptait sa contre-écriture, qui GARDE l'`einheitNr` (`ausgabeStornieren`,
+//  `fehlschlagVerbuchen`) : solde −1, et l'unité ressortie une fois passait
+//  pour rentrée — elle pouvait sortir une seconde fois (banc
+//  `audit-mat-05-…`). C'est mot pour mot la règle ① du rejeu des porteurs
+//  (n°295) : le lien est dans la donnée (`stornoVon` / `fehlschlagVon`), et
+//  une contre-écriture dont la sortie est écartée — ou n'existe plus — ne
+//  défait rien.
+// ============================================================
+function gegenbuchungRaus(b, bewegungen = []) {
+  if (!b || b.typ !== "rueckgabe") return false;
+  const ref = b.stornoVon || b.fehlschlagVon;
+  if (!ref) return false;
+  const quelle = (bewegungen || []).find((x) => x && x.id === ref);
+  return !quelle || !!(quelle.storniert || quelle.fehlgeschlagen);
 }

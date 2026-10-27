@@ -35,7 +35,7 @@ import {
   // 05.09.2026 · S33 (KONF2, 2ᵉ passe) : la condition du chip « 🚪 Empfänger
   // entfernt » vivait en clair ici — elle est devenue une autorité du module,
   // pour qu'un banc mesure CE QUE L'ÉCRAN LIT et non une copie de la règle.
-  empfaengerEntferntAuf,
+  empfaengerEntferntAuf, stornoStand,
   // n°314 : les boîtes qui PROMETTENT un retour lisent la même autorité que
   // la porte qui le plafonne — jamais la quantité de l'écriture d'origine.
   uebergabeUnterwegsMenge, mengeZahl,
@@ -1478,7 +1478,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                         {(admin || darfStorno) && b.typ === "ausgabe" && !b.storniert &&
                           <button className="linkbtn no-print" title={tt("Ausgabe stornieren — Menge kehrt ins Lager zurück, die Buchung bleibt dokumentiert")}
                             onClick={async()=>{
-                              const stand=artikelStand(artById.get(b.artikelId), bewegungen);
+                              const stand=stornoStand(artikelStand(artById.get(b.artikelId), bewegungen), b, bewegungen); // 27.10.2026 · audit n°1 — le chantier vu par CETTE sortie, comme la porte
                               const k=Object.keys(stand.jeBaustelle).find((x)=>normName(x)===normName(b.baustelle));
                               const gesamt=mengeZahl(b.menge);const rueck=Math.min(gesamt, k?stand.jeBaustelle[k]:0);
                               // n°317 — LE REFUS VIENT AVANT LA QUESTION.
