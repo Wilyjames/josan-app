@@ -71,6 +71,32 @@ export const CSS_RESPONSIVE_GESAMT = `
   --t-text:var(--fs-md);--t-klein:var(--fs-sm);--t-mikro:var(--fs-xxs);
  }
 }
+/* Die breiten Datentabellen (Stammdaten, Stundenlöhne, Wochen-Übersicht,
+   System-Health) passten bei 1 920 px mit vollem Faktor nicht mehr in ihren
+   Rahmen : gemessen 1 571 und 1 595 px in 1 470. Sie wachsen deshalb mit dem
+   HALBEN Faktor (1,05 / 1,1 / 1,15) : lesbarer als vorher, und die Spalten
+   bleiben im Rahmen. Dieselben zwei Ebenen : --fsb-* kommt von :root. */
+:root{--tabellen-faktor:1}
+@media screen and (min-width:1600px){:root{--tabellen-faktor:1.05}}
+@media screen and (min-width:1920px){:root{--tabellen-faktor:1.1}}
+@media screen and (min-width:2400px){:root{--tabellen-faktor:1.15}}
+@media screen and (min-width:1600px){
+ :is(.table-scroll,.tbl-wrap,.matrix-scroll){
+  --fs-3xs:round(calc(var(--fsb-3xs) * var(--tabellen-faktor)),1px);
+  --fs-xxs:round(calc(var(--fsb-xxs) * var(--tabellen-faktor)),1px);
+  --fs-xs:round(calc(var(--fsb-xs) * var(--tabellen-faktor)),1px);
+  --fs-sm:round(calc(var(--fsb-sm) * var(--tabellen-faktor)),1px);
+  --fs-md:round(calc(var(--fsb-md) * var(--tabellen-faktor)),1px);
+  --fs-lg:round(calc(var(--fsb-lg) * var(--tabellen-faktor)),1px);
+  --fs-xl:round(calc(var(--fsb-xl) * var(--tabellen-faktor)),1px);
+  --fs-2xl:round(calc(var(--fsb-2xl) * var(--tabellen-faktor)),1px);
+  --fs-3xl:round(calc(var(--fsb-3xl) * var(--tabellen-faktor)),1px);
+  --fs-4xl:round(calc(var(--fsb-4xl) * var(--tabellen-faktor)),1px);
+  --fs-5xl:round(calc(var(--fsb-5xl) * var(--tabellen-faktor)),1px);
+  --t-display:var(--fs-3xl);--t-titel:var(--fs-2xl);--t-kopf:var(--fs-lg);
+  --t-text:var(--fs-md);--t-klein:var(--fs-sm);--t-mikro:var(--fs-xxs);
+ }
+}
 /* ---- fin (a) ---- */
 /* ============================================================
    (b) COCKPIT — « HEUTE IM EINSATZ » IN DER FLUCHT, NICHT GESTRECKT.
@@ -83,18 +109,22 @@ export const CSS_RESPONSIVE_GESAMT = `
    einer anderen Stelle (Name 1 oder 2 Zeilen, Pille 9 oder 13 Zeichen).
 
    Ab 520 px Breite der SPALTE (Container-Query, nicht Fenster : die Spalte
-   ist unter 1 020 px die ganze Breite, darüber 55 %) wird die Zeile eine
-   Grid mit FESTEN Spuren in em : Zeit, Name, Funktion, Ort. Fest, weil jede
-   Zeile ihre eigene Grid ist (dieselbe Falle wie .ki-zeile im
-   Kosten-Inventar) : auto-Spuren würden wieder je Zeile springen. Die
-   Badges folgen direkt hinter dem Ort, in einer eigenen Flucht ; der Rest
-   der Zeile bleibt leer statt sie auseinanderzuziehen. Darunter bleibt die
+   ist unter 1 020 px die ganze Breite, darüber 55 %) wird die Liste EINE
+   Grid und jede Zeile ein Subgrid : Zeit, Name, Funktion, Ort und bis zu
+   vier Badges teilen dieselben Spuren über alle Zeilen. Eine Grid je Zeile
+   (die Falle von .ki-zeile im Kosten-Inventar) löste minmax() je Zeile
+   nach ihrem Inhalt auf : gemessen sprang der Funktions-Chip bei 1 440 px
+   zwischen 600, 630 und 637 px. Name und Ort haben eine Obergrenze (14 und
+   11 em ; der Ort ist kurz, der Name nicht), die Badges folgen direkt hinter
+   dem Ort ; der Rest der Zeile bleibt leer, statt sie auseinanderzuziehen. Darunter bleibt die
    Flex-Zeile, die am Telefon umbricht, wie bisher.
    ============================================================ */
-[data-anker="einsatzleiter-cockpit-accueil"]>.sec>.sec-b{container-type:inline-size;container-name:cockheute}
+[data-anker="einsatzleiter-cockpit-accueil"]>.sec{container-type:inline-size;container-name:cockheute}
 @container cockheute (min-width:520px){
- .drow{display:grid;grid-template-columns:8.6em minmax(0,14em) 6.4em minmax(0,15em);
-  grid-auto-flow:column;grid-auto-columns:max-content;justify-content:start;column-gap:var(--sp-3);align-items:center}
+ .sec-b:has(>.drow){display:grid;justify-content:start;column-gap:var(--sp-3);
+  grid-template-columns:max-content minmax(0,14em) max-content minmax(0,11em) repeat(4,max-content)}
+ .sec-b>.drow{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center}
+ .sec-b>:not(.drow){grid-column:1/-1}
  .drow>.w150{width:auto;min-width:0}
  .drow>.time-pill,.drow>.tagfn{justify-self:start}
  .drow>.grow{min-width:0}
@@ -102,6 +132,12 @@ export const CSS_RESPONSIVE_GESAMT = `
 /* Die Etiketten der acht Kacheln : 10 px Versalien waren auf 2 000 px
    Fläche unlesbar. Eine Stufe höher (--fs-xs), nur im Cockpit-Kachelband. */
 .kpis.big .kl{font-size:var(--fs-xs)}
+/* Die acht Kacheln des Cockpits brachen zwischen 1 021 und ~1 900 px als
+   6 + 2 um (auto-fit, 150 px Mindestbreite) : eine verwaiste Zeile mit zwei
+   Kacheln und sechs leeren Plätzen. Jetzt 4 + 4, ab 1 800 px alle acht in
+   einer Reihe. Unter 1 021 px gelten die Regeln von styles.js (4, dann 2). */
+@media screen and (min-width:1021px){[data-anker="cockpit"]>.kpis.big{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media screen and (min-width:1800px){[data-anker="cockpit"]>.kpis.big{grid-template-columns:repeat(8,minmax(0,1fr))}}
 /* ---- fin (b) ---- */
 /* ============================================================
    (c) TABELLEN UND LISTEN.
