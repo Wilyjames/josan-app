@@ -1354,12 +1354,19 @@ export function darfAnlageNachreichen(b, akteur, drole = "", schreibRechte = nul
  *  connaît champ pour champ, et RIEN de plus. `beschreibung` reste nulle :
  *  la tâche RENVOIE au rapport, elle ne le recopie pas. `null` quand le
  *  rapport n'a pas d'identité — on ne fabrique pas une référence. */
+// R3.3 · 27.10.2026 — LA VORLAGE N'AVAIT PAS DE PORTEUR. Sans `besitzerRolle`
+// ni `besitzerId`, `todoFehler` rendait « Empfänger (Rolle) wählen » : le
+// bouton « Als Aufgabe übernehmen » du lecteur échouait À CHAQUE CLIC, chez la
+// GF comme chez le Teamleiter. La tâche née d'un rapport va à l'Abteilung qui
+// l'a remonté (quand c'est une Abteilung connue) ; le lecteur qui la pose
+// devient son `zugewiesenVon` (BerichtLeser) et reçoit la Rückmeldung.
 export function berichtAufgabeVorlage(b) {
   const x = b || {};
   if (!x.id) return null;
   const ort = berichtOrt(x);
   return {
     titel: clean(x.titel) || "Bericht",
+    besitzerRolle: KOORD_ROLLEN.includes(x.abteilung) ? x.abteilung : null,
     beschreibung: null,
     refTabelle: "berichte",
     refId: x.id,
