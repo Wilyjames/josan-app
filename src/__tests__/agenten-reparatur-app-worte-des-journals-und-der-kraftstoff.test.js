@@ -186,8 +186,9 @@ describe("⑤ R19 · K-1677 — un seul domicile pour le mot du régime carburan
 // ============================================================
 describe("⑥ K-1676 — l'onglet Konditionen écrit la MÊME clé que son écran jumeau", () => {
   it("MESURE puis PREUVE VERTE — les deux codes sont passés au souligné", () => {
-    expect(KOND).toContain('"grundlohn_geaendert"');
-    expect(KOND).toContain('"fester_stundensatz_geaendert"');
+    // W3f (27.10.2026, « un seul éditeur ») : Konditionen n'écrit plus les
+    // taux ; l'éditeur unique (App.jsx, LohnSaetze) porte les deux clés.
+    expect(KOND).not.toContain("setLohnSatz");
     expect(KOND).not.toContain('"grundlohn geaendert"');
     expect(KOND).not.toContain('"fester stundensatz geaendert"');
     // …et c'est bien la MÊME clé que l'écran jumeau des Stammdaten (App.jsx).
