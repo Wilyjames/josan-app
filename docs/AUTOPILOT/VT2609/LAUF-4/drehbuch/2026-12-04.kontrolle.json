@@ -4460,7 +4460,7 @@
     "anker": [
      "ln-postfach.annehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:675 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.akzeptieren : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Annehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:679 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.akzeptieren : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Annehmen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r4"
@@ -5095,7 +5095,7 @@
     "anker": [
      "ln-postfach.papier-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:905 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.papierLnAnlegen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Papier-Leistungsnachweis anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:909 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.papierLnAnlegen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Papier-Leistungsnachweis anlegen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r3",
@@ -5431,7 +5431,7 @@
     "anker": [
      "ln-postfach.zu-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:761 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zuordnen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Zuordnung bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:765 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zuordnen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Zuordnung bestätigen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r1",
@@ -6161,7 +6161,7 @@
     "anker": [
      "ln-postfach.ausnahme-setzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1100 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeSetzen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme nennen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1104 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeSetzen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme nennen »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
@@ -6245,7 +6245,7 @@
     "anker": [
      "ln-postfach.ausnahme-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1105 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1109 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme zurücknehmen »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
@@ -6501,7 +6501,7 @@
     "anker": [
      "ln-postfach.kw-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1132 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.kwOeffnen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Woche wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1136 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.kwOeffnen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Woche wieder öffnen »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
@@ -8800,9 +8800,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.alsGelesen (src/modules/anschlaege/repository.js:416)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.alsGelesen (src/modules/anschlaege/repository.js:418)",
    "tor": "anschlaegeRepository.alsGelesen",
-   "torOrt": "src/modules/anschlaege/repository.js:416",
+   "torOrt": "src/modules/anschlaege/repository.js:418",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
     "leserId": "m05",
@@ -8849,7 +8849,7 @@
     "anker": [
      "mitarbeiter-schwarzes-brett"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/MaAnschlaege.jsx:75 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.alsGelesen : ansicht « ma », chemin « Chat › Schwarzes Brett (gelesen & verstanden ✓) »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/MaAnschlaege.jsx:82 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.alsGelesen : ansicht « ma », chemin « Chat › Schwarzes Brett (gelesen & verstanden ✓) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-schwarzes-brett"
@@ -8921,7 +8921,7 @@
     "anker": [
      "pm-aushang-veroeffentlichen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:294 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-veroeffentlichen",
@@ -8940,9 +8940,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.migriereVomLegacy (src/modules/anschlaege/repository.js:429)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.migriereVomLegacy (src/modules/anschlaege/repository.js:439)",
    "tor": "anschlaegeRepository.migriereVomLegacy",
-   "torOrt": "src/modules/anschlaege/repository.js:429",
+   "torOrt": "src/modules/anschlaege/repository.js:439",
    "eingabe": {},
    "erwartet": {
     "ergebnis": "ok"
@@ -15056,9 +15056,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:2077)",
+   "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:2093)",
    "tor": "baustelleCascade.verwaisteBaustellendatenBereinigen",
-   "torOrt": "src/lib/baustelleCascade.js:2077",
+   "torOrt": "src/lib/baustelleCascade.js:2093",
    "eingabe": {
     "weeks": "props.data?.weeks — les semaines ACTUELLEMENT CHARGÉES par l'écran au moment du clic (DiagnoseView.jsx:902), pas nécessairement toute l'histoire du plan",
     "wer": "Wilfrid Nya"
@@ -15176,7 +15176,7 @@
     "anker": [
      "ln-postfach.annehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:675 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.akzeptieren : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Annehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:679 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.akzeptieren : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Annehmen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r4"
@@ -15861,7 +15861,7 @@
     "anker": [
      "ln-postfach.papier-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:905 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.papierLnAnlegen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Papier-Leistungsnachweis anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:909 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.papierLnAnlegen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Papier-Leistungsnachweis anlegen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r3",
@@ -16277,7 +16277,7 @@
     "anker": [
      "ln-postfach.zu-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:761 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zuordnen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Zuordnung bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:765 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zuordnen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Zuordnung bestätigen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r1",
@@ -17461,9 +17461,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.abschliessen (src/modules/ln/klaerung.js:135)",
+   "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.abschliessen (src/modules/ln/klaerung.js:146)",
    "tor": "klaerungRepository.abschliessen",
-   "torOrt": "src/modules/ln/klaerung.js:135",
+   "torOrt": "src/modules/ln/klaerung.js:146",
    "eingabe": {
     "id": "{id de la Klärung posée par klaerungRepository.fragen}",
     "entscheidung": "Akzeptiert : der vierte Mann war ein Springer, der Nachweis bleibt gültig.",
@@ -17536,9 +17536,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.antworten (src/modules/ln/klaerung.js:106)",
+   "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.antworten (src/modules/ln/klaerung.js:117)",
    "tor": "klaerungRepository.antworten",
-   "torOrt": "src/modules/ln/klaerung.js:106",
+   "torOrt": "src/modules/ln/klaerung.js:117",
    "eingabe": {
     "id": "{id de la Klärung posée par klaerungRepository.fragen}",
     "antwort": "Der vierte Mann war ein Springer der Einsatzleitung, der Nachweis stimmt.",
@@ -17611,9 +17611,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.fragen (src/modules/ln/klaerung.js:56)",
+   "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.fragen (src/modules/ln/klaerung.js:67)",
    "tor": "klaerungRepository.fragen",
-   "torOrt": "src/modules/ln/klaerung.js:56",
+   "torOrt": "src/modules/ln/klaerung.js:67",
    "eingabe": {
     "ref": {
      "weekTag": "30.11-06.12.26",
@@ -17681,9 +17681,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:823)",
+   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:834)",
    "tor": "ln.sakraAnschreiben",
-   "torOrt": "src/modules/ln/hooks.js:823",
+   "torOrt": "src/modules/ln/hooks.js:834",
    "eingabe": {
     "key": "23.11-29.11.26|5",
     "baustelle": "VT2609-B06 Nürnberg",
@@ -18146,7 +18146,7 @@
     "anker": [
      "ln-postfach.ausnahme-setzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1100 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeSetzen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme nennen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1104 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeSetzen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme nennen »"
    }
   },
   {
@@ -24220,9 +24220,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.lesungZuruecknehmen (src/modules/anschlaege/repository.js:294)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.lesungZuruecknehmen (src/modules/anschlaege/repository.js:296)",
    "tor": "anschlaegeRepository.lesungZuruecknehmen",
-   "torOrt": "src/modules/anschlaege/repository.js:294",
+   "torOrt": "src/modules/anschlaege/repository.js:296",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
     "leserId": "m05",
@@ -24271,7 +24271,7 @@
     "anker": [
      "mitarbeiter-schwarzes-brett"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/MaAnschlaege.jsx:75 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schwarzes Brett › Lesebestätigung zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/MaAnschlaege.jsx:82 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schwarzes Brett › Lesebestätigung zurücknehmen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
@@ -24290,9 +24290,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.loeschen (src/modules/anschlaege/repository.js:319)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.loeschen (src/modules/anschlaege/repository.js:321)",
    "tor": "anschlaegeRepository.loeschen",
-   "torOrt": "src/modules/anschlaege/repository.js:319",
+   "torOrt": "src/modules/anschlaege/repository.js:321",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
     "titel": "LAUF 4, essai M2 : Weihnachtsfeier am 11.12.",
@@ -27372,7 +27372,7 @@
     "anker": [
      "ln-postfach.ausnahme-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1105 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1109 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme zurücknehmen »"
    }
   },
   {
@@ -27499,7 +27499,7 @@
     "anker": [
      "ln-postfach.kw-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1132 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.kwOeffnen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Woche wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1136 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.kwOeffnen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Woche wieder öffnen »"
    }
   },
   {
@@ -27511,9 +27511,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnRepository.entfernen (src/modules/ln/repository.js:317)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnRepository.entfernen (src/modules/ln/repository.js:327)",
    "tor": "lnRepository.entfernen",
-   "torOrt": "src/modules/ln/repository.js:317",
+   "torOrt": "src/modules/ln/repository.js:327",
    "eingabe": {
     "key": "30.11-06.12.26|0|2",
     "grund": "LAUF 4, essai : retrait après la clôture de novembre"

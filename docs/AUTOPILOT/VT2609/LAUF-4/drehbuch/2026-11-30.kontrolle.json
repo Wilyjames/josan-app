@@ -20877,9 +20877,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.abschliessen (src/modules/ln/klaerung.js:135)",
+   "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.abschliessen (src/modules/ln/klaerung.js:146)",
    "tor": "klaerungRepository.abschliessen",
-   "torOrt": "src/modules/ln/klaerung.js:135",
+   "torOrt": "src/modules/ln/klaerung.js:146",
    "eingabe": {
     "id": "{id de la Klärung posée par klaerungRepository.fragen}",
     "entscheidung": "Akzeptiert : der vierte Mann war ein Springer, der Nachweis bleibt gültig.",
@@ -20914,7 +20914,7 @@
      "porte": "klaerungRepository.abschliessen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/klaerung.js:166",
+     "zeile": "src/modules/ln/klaerung.js:177",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Leistungsnachweise“ nicht schreiben",
@@ -20963,9 +20963,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.fragen (src/modules/ln/klaerung.js:56)",
+   "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.fragen (src/modules/ln/klaerung.js:67)",
    "tor": "klaerungRepository.fragen",
-   "torOrt": "src/modules/ln/klaerung.js:56",
+   "torOrt": "src/modules/ln/klaerung.js:67",
    "eingabe": {
     "ref": {
      "weekTag": "23.11-29.11.26",
@@ -21006,7 +21006,7 @@
      "porte": "klaerungRepository.fragen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/klaerung.js:166",
+     "zeile": "src/modules/ln/klaerung.js:177",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Leistungsnachweise“ nicht schreiben",
@@ -21054,9 +21054,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:823)",
+   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:834)",
    "tor": "ln.sakraAnschreiben",
-   "torOrt": "src/modules/ln/hooks.js:823",
+   "torOrt": "src/modules/ln/hooks.js:834",
    "eingabe": {
     "key": "23.11-29.11.26|5",
     "baustelle": "VT2609-B06 Nürnberg",
@@ -21087,7 +21087,7 @@
      "porte": "ln.sakraAnschreiben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/hooks.js:828",
+     "zeile": "src/modules/ln/hooks.js:839",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Leistungsnachweise“ nicht schreiben",
@@ -22564,9 +22564,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnRepository.einreichen (src/modules/ln/repository.js:288)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnRepository.einreichen (src/modules/ln/repository.js:295)",
    "tor": "lnRepository.einreichen",
-   "torOrt": "src/modules/ln/repository.js:288",
+   "torOrt": "src/modules/ln/repository.js:295",
    "eingabe": {
     "key": "23.11-29.11.26|0|3",
     "fileId": "ln-vt2609-b01-2026-11-26",
@@ -22611,7 +22611,7 @@
      "porte": "lnRepository.einreichen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/repository.js:391",
+     "zeile": "src/modules/ln/repository.js:401",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Leistungsnachweise“ nicht schreiben",
@@ -22659,9 +22659,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnRepository.entfernen (src/modules/ln/repository.js:317)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnRepository.entfernen (src/modules/ln/repository.js:327)",
    "tor": "lnRepository.entfernen",
-   "torOrt": "src/modules/ln/repository.js:317",
+   "torOrt": "src/modules/ln/repository.js:327",
    "eingabe": {
     "key": "23.11-29.11.26|0|4",
     "grund": "LAUF 4, essai : mauvais fichier déposé",
@@ -22672,7 +22672,7 @@
      "filter": {
       "key": "eq.state:ln"
      },
-     "quelle": "src/modules/ln/repository.js:190"
+     "quelle": "src/modules/ln/repository.js:197"
     }
    },
    "erwartet": {
@@ -22696,7 +22696,7 @@
      "porte": "lnRepository.entfernen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/repository.js:391",
+     "zeile": "src/modules/ln/repository.js:401",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Leistungsnachweise“ nicht schreiben",

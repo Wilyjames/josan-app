@@ -229,7 +229,7 @@
      "porte": "anschlaegeRepository.aendern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:504",
+     "zeile": "src/modules/anschlaege/repository.js:514",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -257,7 +257,7 @@
      "porte": "anschlaegeRepository.aendern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:269",
+     "zeile": "src/modules/anschlaege/repository.js:271",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "anschlag_geaendert",
@@ -353,7 +353,7 @@
      "porte": "anschlaegeRepository.aendern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:504",
+     "zeile": "src/modules/anschlaege/repository.js:514",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
@@ -425,7 +425,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:anschlaege",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/anschlaege/repository.js:260"
+      "clefQuelle": "src/modules/anschlaege/repository.js:262"
      },
      {
       "was": "état final",
@@ -455,14 +455,14 @@
      "porte": "anschlaegeRepository.aendern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:260",
+     "zeile": "src/modules/anschlaege/repository.js:262",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:anschlaege",
-      "clefQuelle": "src/modules/anschlaege/repository.js:260"
+      "clefQuelle": "src/modules/anschlaege/repository.js:262"
      },
      "endzustand": "l'Aushang porte le titre du premier onglet ET la validité du second (les champs non fournis gardent la valeur de l'état frais) ; deux lignes anschlag_geaendert, rien de perdu"
     }
@@ -562,7 +562,7 @@
      "porte": "anschlaegeRepository.erstellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:504",
+     "zeile": "src/modules/anschlaege/repository.js:514",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -636,7 +636,7 @@
     "anker": [
      "pm-aushang-veroeffentlichen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:294 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-veroeffentlichen",
@@ -689,7 +689,7 @@
      "porte": "anschlaegeRepository.erstellen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:504",
+     "zeile": "src/modules/anschlaege/repository.js:514",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
@@ -714,7 +714,7 @@
     "anker": [
      "pm-aushang-veroeffentlichen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:294 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-veroeffentlichen",
@@ -824,7 +824,7 @@
     "anker": [
      "pm-aushang-veroeffentlichen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:294 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-veroeffentlichen",
@@ -846,9 +846,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.migriereVomLegacy (src/modules/anschlaege/repository.js:429)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.migriereVomLegacy (src/modules/anschlaege/repository.js:439)",
    "tor": "anschlaegeRepository.migriereVomLegacy",
-   "torOrt": "src/modules/anschlaege/repository.js:429",
+   "torOrt": "src/modules/anschlaege/repository.js:439",
    "eingabe": {},
    "erwartet": {
     "ergebnis": "ok",
@@ -886,7 +886,7 @@
      "porte": "anschlaegeRepository.migriereVomLegacy",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:438",
+     "zeile": "src/modules/anschlaege/repository.js:448",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -894,7 +894,7 @@
      "porte": "anschlaegeRepository.migriereVomLegacy",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:446",
+     "zeile": "src/modules/anschlaege/repository.js:456",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -904,7 +904,7 @@
      "porte": "anschlaegeRepository.migriereVomLegacy",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:464",
+     "zeile": "src/modules/anschlaege/repository.js:474",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "legacy_migriert",
@@ -965,9 +965,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.migriereVomLegacy (src/modules/anschlaege/repository.js:429)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.migriereVomLegacy (src/modules/anschlaege/repository.js:439)",
    "tor": "anschlaegeRepository.migriereVomLegacy",
-   "torOrt": "src/modules/anschlaege/repository.js:429",
+   "torOrt": "src/modules/anschlaege/repository.js:439",
    "eingabe": {},
    "erwartet": {
     "ergebnis": "refus",
@@ -983,7 +983,7 @@
      "porte": "anschlaegeRepository.migriereVomLegacy",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:442",
+     "zeile": "src/modules/anschlaege/repository.js:452",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
@@ -1024,9 +1024,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.migriereVomLegacy (src/modules/anschlaege/repository.js:429)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.migriereVomLegacy (src/modules/anschlaege/repository.js:439)",
    "tor": "anschlaegeRepository.migriereVomLegacy",
-   "torOrt": "src/modules/anschlaege/repository.js:429",
+   "torOrt": "src/modules/anschlaege/repository.js:439",
    "eingabe": {
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|master|passage|anschlaegeRepository.migriereVomLegacy#kontrolle"
@@ -1056,7 +1056,7 @@
      "porte": "anschlaegeRepository.migriereVomLegacy",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:452",
+     "zeile": "src/modules/anschlaege/repository.js:462",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -17070,9 +17070,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.abschliessen (src/modules/ln/klaerung.js:135)",
+   "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.abschliessen (src/modules/ln/klaerung.js:146)",
    "tor": "klaerungRepository.abschliessen",
-   "torOrt": "src/modules/ln/klaerung.js:135",
+   "torOrt": "src/modules/ln/klaerung.js:146",
    "eingabe": {
     "id": "{id de la Klärung posée par klaerungRepository.fragen}",
     "entscheidung": "Akzeptiert : der vierte Mann war ein Springer, der Nachweis bleibt gültig.",
@@ -17128,7 +17128,7 @@
      "porte": "klaerungRepository.abschliessen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/klaerung.js:166",
+     "zeile": "src/modules/ln/klaerung.js:177",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -17136,7 +17136,7 @@
      "porte": "klaerungRepository.abschliessen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/ln/klaerung.js:138",
+     "zeile": "src/modules/ln/klaerung.js:149",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejoué sur la même Klärung : un seul enregistrement abgeschlossen (entscheidung réécrite, nouvel abschlussTs), cloche inchangée, mais une seconde ligne de Verlauf (vorher abgeschlossen)",
@@ -17146,7 +17146,7 @@
      "porte": "klaerungRepository.abschliessen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/ln/klaerung.js:144",
+     "zeile": "src/modules/ln/klaerung.js:155",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "klaerung_abgeschlossen",
@@ -17156,7 +17156,7 @@
      "porte": "klaerungRepository.abschliessen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/ln/klaerung.js:152",
+     "zeile": "src/modules/ln/klaerung.js:163",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -17221,9 +17221,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.abschliessen (src/modules/ln/klaerung.js:135)",
+   "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.abschliessen (src/modules/ln/klaerung.js:146)",
    "tor": "klaerungRepository.abschliessen",
-   "torOrt": "src/modules/ln/klaerung.js:135",
+   "torOrt": "src/modules/ln/klaerung.js:146",
    "eingabe": {
     "id": "{id de la Klärung posée par klaerungRepository.fragen}",
     "entscheidung": "Akzeptiert : der vierte Mann war ein Springer, der Nachweis bleibt gültig.",
@@ -17258,7 +17258,7 @@
      "porte": "klaerungRepository.abschliessen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/klaerung.js:166",
+     "zeile": "src/modules/ln/klaerung.js:177",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Leistungsnachweise“ nicht schreiben",
@@ -17309,9 +17309,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.abschliessen (src/modules/ln/klaerung.js:135)",
+   "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.abschliessen (src/modules/ln/klaerung.js:146)",
    "tor": "klaerungRepository.abschliessen",
-   "torOrt": "src/modules/ln/klaerung.js:135",
+   "torOrt": "src/modules/ln/klaerung.js:146",
    "eingabe": {
     "id": "{id d'une seconde Klärung}",
     "entscheidung": "Abgelehnt : der Kunde muss den Nachweis unterschreiben.",
@@ -17327,7 +17327,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lnklaerung",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/ln/klaerung.js:143"
+      "clefQuelle": "src/modules/ln/klaerung.js:154"
      },
      {
       "was": "état final",
@@ -17357,14 +17357,14 @@
      "porte": "klaerungRepository.abschliessen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/ln/klaerung.js:143",
+     "zeile": "src/modules/ln/klaerung.js:154",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:lnklaerung",
-      "clefQuelle": "src/modules/ln/klaerung.js:143"
+      "clefQuelle": "src/modules/ln/klaerung.js:154"
      },
      "endzustand": "les deux Klärungen sont abgeschlossen avec leur propre entscheidung : la seconde écriture, rejouée sur l'état frais, relit la liste avant de remplacer sa Klärung"
     }
@@ -17403,9 +17403,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.fragen (src/modules/ln/klaerung.js:56)",
+   "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.fragen (src/modules/ln/klaerung.js:67)",
    "tor": "klaerungRepository.fragen",
-   "torOrt": "src/modules/ln/klaerung.js:56",
+   "torOrt": "src/modules/ln/klaerung.js:67",
    "eingabe": {
     "ref": {
      "weekTag": "23.11-29.11.26",
@@ -17471,7 +17471,7 @@
      "porte": "klaerungRepository.fragen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/klaerung.js:166",
+     "zeile": "src/modules/ln/klaerung.js:177",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -17479,7 +17479,7 @@
      "porte": "klaerungRepository.fragen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/ln/klaerung.js:73",
+     "zeile": "src/modules/ln/klaerung.js:84",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -17489,7 +17489,7 @@
      "porte": "klaerungRepository.fragen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/ln/klaerung.js:72",
+     "zeile": "src/modules/ln/klaerung.js:83",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la même question sur la même Schicht tant que le fil est offen rend la Klärung déjà posée (même id, aucune ligne de Verlauf ni cloche de plus) ; une fois le fil abgeschlossen la même question ouvre un nouveau fil",
@@ -17499,7 +17499,7 @@
      "porte": "klaerungRepository.fragen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/ln/klaerung.js:76",
+     "zeile": "src/modules/ln/klaerung.js:87",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "klaerung_gefragt",
@@ -17509,7 +17509,7 @@
      "porte": "klaerungRepository.fragen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/ln/klaerung.js:97",
+     "zeile": "src/modules/ln/klaerung.js:108",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -17562,9 +17562,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.fragen (src/modules/ln/klaerung.js:56)",
+   "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.fragen (src/modules/ln/klaerung.js:67)",
    "tor": "klaerungRepository.fragen",
-   "torOrt": "src/modules/ln/klaerung.js:56",
+   "torOrt": "src/modules/ln/klaerung.js:67",
    "eingabe": {
     "ref": {
      "weekTag": "23.11-29.11.26",
@@ -17605,7 +17605,7 @@
      "porte": "klaerungRepository.fragen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/klaerung.js:166",
+     "zeile": "src/modules/ln/klaerung.js:177",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Leistungsnachweise“ nicht schreiben",
@@ -17655,9 +17655,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.fragen (src/modules/ln/klaerung.js:56)",
+   "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.fragen (src/modules/ln/klaerung.js:67)",
    "tor": "klaerungRepository.fragen",
-   "torOrt": "src/modules/ln/klaerung.js:56",
+   "torOrt": "src/modules/ln/klaerung.js:67",
    "eingabe": {
     "ref": {
      "weekTag": "23.11-29.11.26",
@@ -17679,7 +17679,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lnklaerung",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/ln/klaerung.js:74"
+      "clefQuelle": "src/modules/ln/klaerung.js:85"
      },
      {
       "was": "état final",
@@ -17709,14 +17709,14 @@
      "porte": "klaerungRepository.fragen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/ln/klaerung.js:74",
+     "zeile": "src/modules/ln/klaerung.js:85",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:lnklaerung",
-      "clefQuelle": "src/modules/ln/klaerung.js:74"
+      "clefQuelle": "src/modules/ln/klaerung.js:85"
      },
      "endzustand": "state:lnklaerung porte les deux Klärungen ouvertes (Frankfurt et Darmstadt) : la seconde écriture, rejouée sur l'état frais, relit la liste avant d'ajouter la sienne"
     }
@@ -36175,7 +36175,7 @@
      "porte": "anschlaegeRepository.aendern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:504",
+     "zeile": "src/modules/anschlaege/repository.js:514",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
@@ -36259,7 +36259,7 @@
      "porte": "anschlaegeRepository.erstellen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:504",
+     "zeile": "src/modules/anschlaege/repository.js:514",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
@@ -36284,7 +36284,7 @@
     "anker": [
      "pm-aushang-veroeffentlichen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:294 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-veroeffentlichen",
@@ -36311,9 +36311,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.loeschen (src/modules/anschlaege/repository.js:319)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.loeschen (src/modules/anschlaege/repository.js:321)",
    "tor": "anschlaegeRepository.loeschen",
-   "torOrt": "src/modules/anschlaege/repository.js:319",
+   "torOrt": "src/modules/anschlaege/repository.js:321",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
     "titel": "LAUF 4, essai : Betriebsversammlung am Freitag, 14:30 Uhr",
@@ -36342,7 +36342,7 @@
      "porte": "anschlaegeRepository.loeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:504",
+     "zeile": "src/modules/anschlaege/repository.js:514",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
@@ -36392,9 +36392,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.migriereVomLegacy (src/modules/anschlaege/repository.js:429)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.migriereVomLegacy (src/modules/anschlaege/repository.js:439)",
    "tor": "anschlaegeRepository.migriereVomLegacy",
-   "torOrt": "src/modules/anschlaege/repository.js:429",
+   "torOrt": "src/modules/anschlaege/repository.js:439",
    "eingabe": {},
    "erwartet": {
     "ergebnis": "refus",
@@ -36410,7 +36410,7 @@
      "porte": "anschlaegeRepository.migriereVomLegacy",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:442",
+     "zeile": "src/modules/anschlaege/repository.js:452",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
@@ -38734,9 +38734,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.loeschen (src/modules/anschlaege/repository.js:319)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.loeschen (src/modules/anschlaege/repository.js:321)",
    "tor": "anschlaegeRepository.loeschen",
-   "torOrt": "src/modules/anschlaege/repository.js:319",
+   "torOrt": "src/modules/anschlaege/repository.js:321",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
     "titel": "LAUF 4, essai : Betriebsversammlung am Freitag, 14:30 Uhr",
@@ -38765,7 +38765,7 @@
      "porte": "anschlaegeRepository.loeschen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:355",
+     "zeile": "src/modules/anschlaege/repository.js:357",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
@@ -38807,9 +38807,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.loeschen (src/modules/anschlaege/repository.js:319)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.loeschen (src/modules/anschlaege/repository.js:321)",
    "tor": "anschlaegeRepository.loeschen",
-   "torOrt": "src/modules/anschlaege/repository.js:319",
+   "torOrt": "src/modules/anschlaege/repository.js:321",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
     "titel": "LAUF 4, essai : Betriebsversammlung am Freitag, 14:30 Uhr",
@@ -38863,7 +38863,7 @@
      "porte": "anschlaegeRepository.loeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:504",
+     "zeile": "src/modules/anschlaege/repository.js:514",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -38871,7 +38871,7 @@
      "porte": "anschlaegeRepository.loeschen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:344",
+     "zeile": "src/modules/anschlaege/repository.js:346",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -38881,7 +38881,7 @@
      "porte": "anschlaegeRepository.loeschen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:345",
+     "zeile": "src/modules/anschlaege/repository.js:347",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un Aushang déjà retiré, la porte rend { ok: true, unterschriften: 0, unbekannt: true } : aucune écriture, aucune seconde ligne de Verlauf",
@@ -38891,7 +38891,7 @@
      "porte": "anschlaegeRepository.loeschen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:398",
+     "zeile": "src/modules/anschlaege/repository.js:400",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "geloescht",
@@ -38962,9 +38962,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.loeschen (src/modules/anschlaege/repository.js:319)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.loeschen (src/modules/anschlaege/repository.js:321)",
    "tor": "anschlaegeRepository.loeschen",
-   "torOrt": "src/modules/anschlaege/repository.js:319",
+   "torOrt": "src/modules/anschlaege/repository.js:321",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
     "titel": "LAUF 4, essai : Betriebsversammlung am Freitag, 14:30 Uhr",
@@ -38993,7 +38993,7 @@
      "porte": "anschlaegeRepository.loeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:504",
+     "zeile": "src/modules/anschlaege/repository.js:514",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
@@ -39045,9 +39045,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.loeschen (src/modules/anschlaege/repository.js:319)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.loeschen (src/modules/anschlaege/repository.js:321)",
    "tor": "anschlaegeRepository.loeschen",
-   "torOrt": "src/modules/anschlaege/repository.js:319",
+   "torOrt": "src/modules/anschlaege/repository.js:321",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
     "titel": "LAUF 4, essai : Betriebsversammlung am Freitag, 14:30 Uhr",
@@ -39095,7 +39095,7 @@
      "porte": "anschlaegeRepository.loeschen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:357",
+     "zeile": "src/modules/anschlaege/repository.js:359",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -62669,7 +62669,7 @@
     "anker": [
      "pm-aushang-veroeffentlichen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:287 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:294 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-veroeffentlichen",
@@ -62703,9 +62703,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.migriereVomLegacy (src/modules/anschlaege/repository.js:429)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.migriereVomLegacy (src/modules/anschlaege/repository.js:439)",
    "tor": "anschlaegeRepository.migriereVomLegacy",
-   "torOrt": "src/modules/anschlaege/repository.js:429",
+   "torOrt": "src/modules/anschlaege/repository.js:439",
    "eingabe": {},
    "erwartet": {
     "ergebnis": "ok"
@@ -64818,9 +64818,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.abschliessen (src/modules/ln/klaerung.js:135)",
+   "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.abschliessen (src/modules/ln/klaerung.js:146)",
    "tor": "klaerungRepository.abschliessen",
-   "torOrt": "src/modules/ln/klaerung.js:135",
+   "torOrt": "src/modules/ln/klaerung.js:146",
    "eingabe": {
     "id": "{id de la Klärung posée par klaerungRepository.fragen}",
     "entscheidung": "Akzeptiert : der vierte Mann war ein Springer, der Nachweis bleibt gültig.",
@@ -67587,9 +67587,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.fragen (src/modules/ln/klaerung.js:56)",
+   "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.fragen (src/modules/ln/klaerung.js:67)",
    "tor": "klaerungRepository.abschliessen",
-   "torOrt": "src/modules/ln/klaerung.js:56",
+   "torOrt": "src/modules/ln/klaerung.js:67",
    "eingabe": {
     "id": "{id de la Klärung posée par fragen}",
     "entscheidung": "LAUF 4, essai Rückweg : fil clos sans suite",

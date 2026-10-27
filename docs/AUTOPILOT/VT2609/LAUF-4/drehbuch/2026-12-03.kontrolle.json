@@ -9215,9 +9215,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnRepository.einreichen (src/modules/ln/repository.js:288)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnRepository.einreichen (src/modules/ln/repository.js:295)",
    "tor": "lnRepository.einreichen",
-   "torOrt": "src/modules/ln/repository.js:288",
+   "torOrt": "src/modules/ln/repository.js:295",
    "eingabe": {
     "key": "30.11-06.12.26|0|2",
     "fileId": "ln-vt2609-b01-2026-12-02",
@@ -9258,7 +9258,7 @@
      "porte": "lnRepository.einreichen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/ln/repository.js:90",
+     "zeile": "src/modules/ln/repository.js:92",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist geschlossen — kein Leistungsnachweis mehr. Erst den Monatsabschluss öffnen.",
