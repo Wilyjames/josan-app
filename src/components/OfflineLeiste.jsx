@@ -221,7 +221,8 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
     </div>) : null;
   // S86 : « rien à dire » inclut désormais la file d'un AUTRE compte — sinon
   // le bandeau se taisait précisément dans le cas qu'il vient d'apprendre.
-  if (online && !offen && !fremd.length) return fehltHinweis;
+  if (fehltHinweis && online && !offen && !fremd.length) return fehltHinweis;   // r35 : « Quelle fehlt » passe avant le silence
+  if (online && !offen && !fremd.length) return null;
   // ============================================================
   //  16.10 puis 22.10.2026 · ORDRE DE WILFRID — « je ne veux plus voir ces
   //  bandes jaunes. tout doit se faire automatiquement, sans qu'on ne clique
@@ -234,7 +235,8 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   //  ligne grise dit que l'écran montre du déjà-chargé, sans aucun bouton :
   //  c'est un fait à savoir, pas une question.
   // ============================================================
-  if (online) return fehltHinweis;
+  if (online && fehltHinweis) return fehltHinweis;
+  if (online) return null;
 
   // ============================================================
   //  05.09.2026 · S41 — CONFIRMATION KONF2 : LE MOT VISAIT LE MAUVAIS FAIT.
