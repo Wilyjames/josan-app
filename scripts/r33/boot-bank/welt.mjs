@@ -63,7 +63,7 @@ export const LESETUER_STAGING = Object.freeze(("akten antraege bareme chat dispo
   "notifstatus personalakte praesenz psaq qualis rechnreg rechnungzuordnung route sonstige_antraege " +
   "unterkunft_entscheidungen verf wa warueck").split(" "));
 
-export async function weltBauen({ groessen = {}, log = () => {}, lesetuer = null } = {}) {
+export async function weltBauen({ groessen = {}, log = () => {}, lesetuer = null, ma = 0 } = {}) {
   const t0 = performance.now();
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(SUPABASE_DEKOR);
@@ -76,6 +76,13 @@ export async function weltBauen({ groessen = {}, log = () => {}, lesetuer = null
   log(`Migrationen + Seed: ${Math.round(performance.now() - t0)} ms`);
 
   const d = demoData();
+  // --ma N : so viele Mitarbeiter wie Staging (Stundenlöhne : 1 Zeile je Mitarbeiter). ERFUNDEN.
+  const L0 = Object.values(d.stammdaten.loehne || {})[0] || {};
+  for (let i = d.stammdaten.mitarbeiter.length; i < ma; i++) {
+    const id = `bank-ma-${i}`;
+    d.stammdaten.mitarbeiter.push({ id, name: `Bank Person ${String(i).padStart(3, "0")}`, sprache: "de", setupOk: true });
+    d.stammdaten.loehne = { ...(d.stammdaten.loehne || {}), [id]: JSON.parse(JSON.stringify(L0)) };
+  }
   for (const k of KONTEN) {
     await db.query("insert into auth.users (id, email) values ($1, $2) on conflict do nothing", [k.id, k.email]);
     await db.query(`insert into public.profiles (id, email, role, drole, mitarbeiter_id, aktiv) values ($1, $2, $3, $4, $5, true)
