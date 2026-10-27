@@ -444,3 +444,31 @@ export const STAND_WORT = {
   abgelehnt: "abgelehnt",
   offen: "offen",
 };
+
+// ------------------------------------------------------------
+//  R34 · B4 (test d'écran 03.11) — LE CLIC SE VOIT TOUT DE SUITE.
+//  Après « ✓ Bestätigen », la vue MA restait sur « 0/1 · nicht bestätigt »
+//  jusqu'au rechargement : l'écran attendait le magasin. Cette projection
+//  PURE écrit dans les données en cache ce que `kv.antwort` va écrire —
+//  même entrée, même dépliage de la confirmation v1 à la première écriture.
+//  Le hook la pose avant l'appel et remet l'ancien cache si la porte refuse.
+// ------------------------------------------------------------
+export function optimistischeAntwort(daten, week, e, status, grund = null, jetzt = new Date()) {
+  if (!daten || !week || !e) return daten;
+  const conf = daten.conf || {}, conf2 = daten.conf2 || {};
+  const k = wKey(week.tag, e.name);
+  const alt = conf2[k] || { schichten: {} };
+  const schichten = { ...(alt.schichten || {}) };
+  const legacy = leseLegacyConf(conf[k]);
+  if (legacy && !(k in conf2))
+    for (const s of alleSchichtenVon(week, e.name))
+      if (!schichten[s.schichtKey])
+        schichten[s.schichtKey] = { st: "bestaetigt", ts: legacy.ts, quelle: legacy.quelle,
+          v: fingerprint(s.snap), snap: s.snap };
+  const ts = jetzt.toISOString();
+  const eintrag = { st: status, ts, quelle: "app", optimistisch: true };
+  if (status === "bestaetigt") { const snap = schnappschuss(e, week.monday); eintrag.v = fingerprint(snap); eintrag.snap = snap; }
+  if (status === "abgelehnt" && grund) eintrag.grund = grund;
+  schichten[sKey(e)] = eintrag;
+  return { ...daten, conf2: { ...conf2, [k]: { ...alt, ts, schichten } } };
+}
