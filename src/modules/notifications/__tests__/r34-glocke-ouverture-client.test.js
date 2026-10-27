@@ -7,8 +7,8 @@
 //   ① tout déjà là : AUCUN glocke_senden, aucune copie, aucune invalidation
 //     (ROUGE SANS LE CORRECTIF) ; le tour suivant ne relit même pas ;
 //   ② une partie déjà là : seul le reste part, l'ordre du lot est gardé ;
-//   ③ sans destinataire : ne part pas quand la table est seule (kvAus), part
-//     comme avant avec la copie au magasin ;
+//   ③ sans destinataire : ne part pas, table seule (kvAus) ou avec la copie
+//     au magasin (R3.4 · 28.10.2026 : la copie non plus n'a pas de lecteur) ;
 //   ④ lecture refusée : on envoie comme avant ; porte absente (PGRST202) : on
 //     envoie, et on ne la redemande plus ;
 //   ⑤ un avis sans clef ne se demande pas : il part.
@@ -74,7 +74,7 @@ describe("R3.4 P2 · le client demande avant de sonner", () => {
     expect(faux.aufrufe[0].args.p_liste.map((n) => n.id)).toEqual(["k1", "k2", "k3"]);
   });
 
-  it("③ sans destinataire : retenu quand la table est seule, envoyé avec la copie au magasin", async () => {
+  it("③ sans destinataire : retenu, table seule ou avec la copie au magasin", async () => {
     faux.rpc.glocke_unveraendert_lesen = { unveraendert: [], ohne_empfaenger: ["k1"] };
     faux.rpc.glocke_senden = { geschrieben: 0, empfaenger: 0, unveraendert: 0, ohne_empfaenger: ["k1"] };
     faux.aus = true;
@@ -82,7 +82,8 @@ describe("R3.4 P2 · le client demande avant de sonner", () => {
     expect(gesendet()).toEqual([]);
     _gesendetVergessen(); faux.aufrufe = []; faux.aus = false;
     await notificationsRepository.sende(AVIS("k1"));
-    expect(gesendet()).toEqual(["k1"]);
+    expect(gesendet()).toEqual([]);
+    expect(store["state:notifv2"]).toBeUndefined();
   });
 
   it("④ lecture refusée : envoyé ; porte absente : envoyé, plus jamais redemandée", async () => {
@@ -102,5 +103,28 @@ describe("R3.4 P2 · le client demande avant de sonner", () => {
     faux.rpc.glocke_senden = { geschrieben: 1, empfaenger: 1, unveraendert: 0 };
     await notificationsRepository.sende({ an: "dispo:fuhrpark", typ: "nachricht", titel: "Ohne Schlüssel" });
     expect(namen()).toEqual(["glocke_senden"]);
+  });
+
+  it("⑥ R3.4 · 28.10 : un envoi refusé ne se rejoue pas à chaque ouverture", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    faux.rpc.glocke_unveraendert_lesen = { unveraendert: [], ohne_empfaenger: [] };
+    faux.fehler.glocke_senden = { code: "42501", message: "blockiert" };
+    const oeffnen = () => notificationsRepository.sendeAlle([AVIS("u1"), AVIS("u2")]).catch((e) => e);
+    await oeffnen();                    // 1er échec
+    await oeffnen();                    // rejeu immédiat (S137-3), 2e échec
+    const e = await oeffnen();          // pause : refusé sans appel
+    for (let i = 0; i < 5; i++) await oeffnen();
+    expect(gesendet()).toEqual(["u1", "u2", "u1", "u2"]);
+    expect(e && e.pausiert).toBe(true);
+    // un contenu CHANGÉ repart aussitôt
+    await notificationsRepository.sendeAlle([AVIS("u1", "neu")]).catch(() => {});
+    expect(gesendet().slice(4)).toEqual(["u1"]);
+    // la pause passée, l'avis repart ; réussi, la pause s'efface
+    const jetzt = Date.now();
+    vi.spyOn(Date, "now").mockReturnValue(jetzt + 31_000);
+    delete faux.fehler.glocke_senden;
+    faux.rpc.glocke_senden = { geschrieben: 1, empfaenger: 1, unveraendert: 0 };
+    await notificationsRepository.sende(AVIS("u2"));
+    expect(gesendet().slice(5)).toEqual(["u2"]);
   });
 });

@@ -1627,7 +1627,39 @@ function merkeGesendet(n, r) {
 }
 function vergiss(ids) { for (const id of Array.isArray(ids) ? ids : []) zuletztGesendet.delete(String(id)); }
 /** Pour les bancs. */
-export function _gesendetVergessen() { zuletztGesendet.clear(); unveraendertTuerFehlt = false; }
+export function _gesendetVergessen() { zuletztGesendet.clear(); fehlversuche.clear(); unveraendertTuerFehlt = false; }
+// ============================================================
+//  R3.4 · 28.10.2026 (Écran-Test Staging) — UN ENVOI REFUSÉ NE SE REJOUE PAS À
+//  CHAQUE OUVERTURE. Mesuré : unterkunft, 1 à 8 `glocke_senden` à CHAQUE
+//  ouverture de la vue, 1 à 2 à chaque changement d'onglet — l'envoi échouait,
+//  rien n'était retenu, chaque effet le relançait. La règle de la porte des
+//  sentinelles (waechterTor.js), ici pour TOUS les émetteurs : le premier
+//  rejeu reste immédiat (BUGS-947 S137-3 : un échec n'endort rien) ; à partir
+//  du deuxième échec du même avis (même id, même contenu), il attend 30 s,
+//  puis le double, au plus GESENDET_NACHLAUF_MS. Un lot dont TOUS les avis
+//  attendent ne part pas : il est refusé sans appel (`pausiert`).
+// ============================================================
+export const SENDE_PAUSE_MS = 30_000;
+const fehlversuche = new Map();   // id -> { sig, n, bis }
+function pausiert(n) {
+  const e = n && n.id ? fehlversuche.get(String(n.id)) : null;
+  return !!e && e.sig === sendeSignatur(n) && Date.now() < e.bis;
+}
+function merkeFehlversuch(liste) {
+  for (const n of liste) {
+    if (!n || !n.id) continue;
+    const id = String(n.id), sig = sendeSignatur(n), alt = fehlversuche.get(id);
+    const zahl = alt && alt.sig === sig ? alt.n + 1 : 1;
+    fehlversuche.set(id, { sig, n: zahl, bis: zahl >= 2 ? Date.now() + Math.min(GESENDET_NACHLAUF_MS, SENDE_PAUSE_MS * 2 ** (zahl - 2)) : 0 });
+  }
+}
+async function senden(offen, fn) {
+  if (offen.length && offen.every(pausiert)) {
+    const e = new Error("glocke_senden pausiert (wiederholter Fehlversuch)"); e.pausiert = true; throw e;
+  }
+  try { const r = await fn(); for (const n of offen) if (n && n.id) fehlversuche.delete(String(n.id)); return r; }
+  catch (e) { merkeFehlversuch(offen); throw e; }
+}
 // ============================================================
 //  R3.4 · PERF P2 (27.10.2026) — L'OUVERTURE NE SONNE PAS.
 //  MESURÉ (Production 3.3, Rundgang 16 rôles, lecture seule) : 422
@@ -1653,7 +1685,11 @@ async function serverHatSchon(offen) {
   catch (e) { console.warn("[notifications] glocke_unveraendert_lesen", e); return 0; }
   if (!r) { unveraendertTuerFehlt = true; return 0; }
   const da = new Set((Array.isArray(r.unveraendert) ? r.unveraendert : []).map(String));
-  if (kvAus("notifications")) for (const id of Array.isArray(r.ohne_empfaenger) ? r.ohne_empfaenger : []) da.add(String(id));
+  // R3.4 · 28.10.2026 : sans destinataire, dans TOUS les modes. glocke_senden
+  // n'écrirait rien, et la copie au magasin ne serait lue par personne non
+  // plus (les mêmes profils la filtrent par `an`) ; l'envoyer quand même
+  // faisait un glocke_senden et une écriture de `state:notifv2` par session.
+  for (const id of Array.isArray(r.ohne_empfaenger) ? r.ohne_empfaenger : []) da.add(String(id));
   let n = 0;
   for (const m of mitId) if (da.has(quelleVon(m))) { merkeGesendet(m, m); n++; }
   return n;
@@ -1878,12 +1914,12 @@ const _notificationsRepositoryRoh = {
       // naît ici, pour que l'avis reste retirable par son émetteur.
       if (kvAus("notifications")) {
         const m = ohneKvMeldung(n);
-        const srvOhne = await tables.tabelleSenden([m]);
+        const srvOhne = await senden([n], () => tables.tabelleSenden([m]));
         merkeGesendet(n, m);
         if (etwasGeschrieben(srvOhne, [])) queryClient.invalidateQueries({ queryKey: ["notifications"] });
         return m;
       }
-      const srv = await tables.tabelleSenden([n]);
+      const srv = await senden([n], () => tables.tabelleSenden([n]));
       if (serverUnveraendert(srv)) { merkeGesendet(n, n); return n; }   // WP1c : ni copie, ni Verlauf, ni invalidation
       const r = await kv.sende(n);
       merkeGesendet(n, r);
@@ -1920,13 +1956,13 @@ const _notificationsRepositoryRoh = {
       if (!offen.length) return schon;
       if (kvAus("notifications")) {   // Plan KV, étape 3 : la table seule
         const ms = offen.map(ohneKvMeldung);
-        const srvOhne = await tables.tabelleSenden(ms);
+        const srvOhne = await senden(offen, () => tables.tabelleSenden(ms));
         offen.forEach((n, i) => merkeGesendet(n, ms[i]));
         if (etwasGeschrieben(srvOhne, [])) queryClient.invalidateQueries({ queryKey: ["notifications"] });
         let k = 0;
         return lot.map((_, i) => schon[i] || ms[k++]);
       }
-      const srv = await tables.tabelleSenden(offen);
+      const srv = await senden(offen, () => tables.tabelleSenden(offen));
       // WP1c : le serveur dit « rien n'a changé » pour TOUT le paquet → ni
       // copie KV, ni Verlauf, ni invalidation (il ne le dit pas par avis).
       const unveraendert = serverUnveraendert(srv);
