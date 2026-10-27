@@ -24,7 +24,7 @@
 // ============================================================
 import { dayDate } from "../../lib/dates.js";
 import { parseHM, splitUhrzeit, gleicherName, namensSchluessel } from "../../lib/format.js";
-import { weekEinsaetze, schnappschuss, fingerprint, gleicherFingerprint } from "../../lib/woche.js";
+import { weekEinsaetze, schnappschuss, fingerprint, gleicherFingerprint } from "../../lib/woche.js"; import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
 import { bestaetigungErneutNoetig, bestaetigungDeckt } from "./versionierung.js";
 
 // ============================================================
@@ -423,7 +423,7 @@ export function zaehlungVon(week, name, statusMap) {
 export function standProPerson(week, statusMap) {
   const pro = new Map();
   for (const e of zaehlende(week)) {
-    if (!e.name) continue;
+    if (!e.name || istKeinName(e.name)) continue; // W3 : une remarque de la Dispo n'a pas de « Stand »
     const k = namensSchluessel(e.name);
     if (!pro.has(k)) pro.set(k, { name: e.name, schluessel: k, stati: [], n: 0, m: 0 });
     const p = pro.get(k);

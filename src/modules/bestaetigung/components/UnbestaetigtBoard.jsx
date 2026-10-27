@@ -43,7 +43,7 @@ import { rueckRepository, CONF_KEY } from "../repository.js";
 // §14.1 — l'écran ne décide plus qui a le droit ni ce qu'il faut rafraîchir :
 // il commande, et la commande porte les sept étapes.
 import { rueckmeldungErfassen, rueckmeldungValidieren, rueckmeldungZuruecknehmen, projektionAus } from "../befehle.js";
-import { useUnbestaetigt } from "../hooks.js";
+import { useUnbestaetigt } from "../hooks.js"; import { schichtFreigegeben } from "../../einsatzsteuerung/planSenden.js";
 
 const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const schichtLabel = (e) => `${TAGE[e.tag] || "?"} ${e.uhrzeit || ""} · ${e.baustelle || "Einsatz"}`;
@@ -245,7 +245,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   // On ne relance QUE ceux dont on attend encore une réponse. Envoyer
   // « bestätige deinen Wochenplan (0 offen) » à quelqu'un qui vient de refuser
   // avec un motif, c'est lui répondre qu'on ne l'a pas lu.
-  const zuErinnern = ub.zeilen.filter((z) => z.wartend > 0);
+  const frei = (n) => !week || schichtFreigegeben({ tag: week.tag, monday: week.monday, name: n, waState }); const zuErinnern = ub.zeilen.filter((z) => z.wartend > 0 && frei(z.name)); // W3 : on ne relance pas pour une semaine à venir qu'il n'a pas reçue (planSenden.js:78) — il ne peut pas encore confirmer
   const alleErinnern = async () => {
     if (!zuErinnern.length || busy) return;
     // Un envoi groupé : la boîte NOMME qui va recevoir la relance.
@@ -656,7 +656,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
                 matériel pose déjà sur un porteur injoignable
                 (MaterialVerfolgung.jsx l.1034) : traduite dans les cinq
                 langues, et le même manque y porte le même nom. */}
-            {z.wartend > 0 && (tel
+            {z.wartend > 0 && (!frei(z.name) ? <span className="fns" data-testid="ub-erst-senden">📤 {tt("Erst den Plan senden — vorher kann er nicht bestätigen")}</span> : tel
               ? <a className="btn-wa sm" href={waLink(tel, erinnerText(z))} target="_blank" rel="noreferrer"
                   onClick={() => rueckRepository.erinnern(week.tag, [z.name])
                     .then(ub.refresh)
@@ -748,7 +748,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
             </div>);
           })()}
         </div>);
-      })}</div> : <div className="hint">✓ {tt("Alle eingeplanten Mitarbeiter haben ihre Woche bestätigt.")}</div>}
+      })}</div> : <div className="hint">{personen.length ? <>✓ {tt("Alle eingeplanten Mitarbeiter haben ihre Woche bestätigt.")}</> : tt("Keine Schichten in dieser Woche")}</div>}
       </div>
     </section>
 

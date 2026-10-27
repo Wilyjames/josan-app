@@ -83,7 +83,7 @@ export const FICHES_ANLEGEN = Object.freeze([Object.freeze({ name: "Frau von Jur
 //  main qui pose, jamais à cette fonction.
 // ------------------------------------------------------------
 export const KEINE_NAMEN = Object.freeze(["Kein Bestellung"]);
-const istKeinName = (roh) => KEINE_NAMEN.some((x) => norm(x) === norm(roh));
+export const istKeinName = (roh) => KEINE_NAMEN.some((x) => norm(x) === norm(roh));
 
 /** Les fiches à créer qui n'existent pas encore (casse mise à part). Idempotent :
  *  une fiche déjà là n'est jamais créée deux fois. `idGeber` fabrique l'identifiant. */
