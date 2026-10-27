@@ -1185,6 +1185,11 @@
       "koerper:app_state_ohne_mein(p_e jsonb, p_eigen jsonb, p_ids text[], p_name text)",
       "koerper:app_state_pfad_ohne(p_neu jsonb, p_alt jsonb, p_pfad text[], p_ids text[])",
       "koerper:app_state_pfad_ohne(p_neu jsonb, p_alt jsonb, p_pfad text[], p_ids text[], p_regel jsonb)"
+    ],
+    "20261027040790": [
+      "funktion:dateien_register_lesbar(p_source text, p_klassifikation text, p_autor uuid)",
+      "koerper:dateien_register_lesbar(p_source text, p_klassifikation text, p_autor uuid)",
+      "policy:dateien.dateien_select"
     ]
   }
 }
