@@ -1133,7 +1133,11 @@ function dayDateVon(monday, tag) {
   // cran. Meme porte que `isoVon` l.318-325, qui refuse deja de passer une
   // chaine ISO a `new Date`. Une date deja ecrite en ISO se construit depuis
   // ses morceaux, donc sans fuseau du tout.
-  const iso = typeof monday === "string" ? /^(\d{4})-(\d{2})-(\d{2})/.exec(monday) : null;
+  // 27.10.2026 · R3.3 — NUR der nackte Tag « AAAA-MM-JJ » (ohne Uhrzeit).
+  // Der Plan speichert `monday` als Zeitstempel (`m.toISOString()`, Berlin:
+  // « 2026-08-16T22:00:00.000Z » = Mo 17.08) : dessen erste zehn Zeichen
+  // nennen den Sonntag. Ein Zeitstempel geht wie in `dayDate` ueber `new Date`.
+  const iso = typeof monday === "string" ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(monday.trim()) : null;
   const m = iso
     ? new Date(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3]))
     : (monday instanceof Date ? new Date(monday) : new Date(monday));
