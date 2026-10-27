@@ -47,7 +47,7 @@ import {
   KOORD_ROLLEN, TODO_PRIO, TODO_STATUS, TODO_QUELLE, abteilungIc,
   statusInfo, quelleInfo, prioInfo, istUeberfaellig,
   todosNachRolle, todosSortiert, todosFiltern, todoZusammenfassung, ueberwachung,
-  zielStatusInfo, zieleDerPeriode, zielFortschritt,
+  zielStatusInfo, zieleDerPeriode, zielFortschritt, zieleAusserhalbDerPeriode,
   // 05.09.2026 — décision 22 : la Frist ACCEPTÉE est l'opposable. D4 la donne
   // à la file : la file et le calendrier ne peuvent pas porter deux dates
   // pour la même urgence.
@@ -1298,6 +1298,9 @@ function ZieleTab({ ko, toast, akteur = "teamleiter" }) {
   const heute = new Date().toISOString();
   const tagZiele = zieleDerPeriode(ko.ziele, "tag", heute);
   const wochenZiele = zieleDerPeriode(ko.ziele, "woche", heute);
+  // R3.3 — ce qui attend encore un geste hors de la période courante
+  // (Rückmeldung d'hier, objectif posé pour demain) : voir logic.js.
+  const weitereZiele = zieleAusserhalbDerPeriode(ko.ziele, heute);
   const pTag = zielFortschritt(tagZiele);
   const pWoche = zielFortschritt(wochenZiele);
 
@@ -1398,6 +1401,11 @@ function ZieleTab({ ko, toast, akteur = "teamleiter" }) {
       <ZielBlock titel="WOCHENZIELE" ziele={wochenZiele} p={pWoche} setStatus={setStatus}
         loeschen={ko.zielLoeschen} abschliessen={abschliessen} zurueckgeben={zurueckgeben}
         akteur={akteur} />
+      {weitereZiele.length > 0 &&
+        <ZielBlock titel="WEITERE OFFENE ZIELE (ANDERER ZEITRAUM)" ziele={weitereZiele}
+          p={zielFortschritt(weitereZiele)} setStatus={setStatus}
+          loeschen={ko.zielLoeschen} abschliessen={abschliessen} zurueckgeben={zurueckgeben}
+          akteur={akteur} />}
     </div>
   );
 }
