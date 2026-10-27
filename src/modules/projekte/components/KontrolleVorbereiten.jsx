@@ -93,7 +93,7 @@ export default function KontrolleVorbereiten({
   // la donner, tel que la matrice le règle aujourd'hui.
   freigabeGelesen = true, darfFreigeben = false, freigabeRollen = null,
   onFreigeben, onFreigabeZurueckziehen,
-  onRueckgabe, onZustand, onNeueVersion, onVersion, onSchliessen, toast, onErfassungSpeichern, onFoto, // R34 : la saisie « In der App ausfüllen »
+  onRueckgabe, onZustand, onNeueVersion, onVersion, onSchliessen, toast, onErfassungSpeichern, onFoto, darfErfassen = darfSchreiben, // R34 : la saisie « In der App ausfüllen » (dateien || qm_freigabe)
 }) {
   const [umfang, setUmfang] = useState(UMFANG_SCHICHT);
   const [gewaehlt, setGewaehlt] = useState(
@@ -530,7 +530,7 @@ export default function KontrolleVorbereiten({
       {/* ---- le document lui-même : aperçu, PDF, impression, versions,
               retour signé. Un seul moteur, celui de F4 — l'écran et la feuille
               lisent la même règle. ---- */}
-      {aktuellesDokument && <KontrolleErfassung dokument={aktuellesDokument} darfSchreiben={darfSchreiben} onSpeichern={onErfassungSpeichern ? (e) => onErfassungSpeichern(aktuellesDokument, e) : undefined} onFoto={onFoto} toast={toast} />}{aktuellesDokument &&
+      {aktuellesDokument && <KontrolleErfassung dokument={aktuellesDokument} darfSchreiben={darfErfassen} onSpeichern={onErfassungSpeichern ? (e) => onErfassungSpeichern(aktuellesDokument, e) : undefined} onFoto={onFoto} toast={toast} />}{aktuellesDokument &&
         <section className="kvb-block kvb-dok" data-testid="kvb-dokument" data-anker="kontrolle.dokument">
           <DokumentAnsicht
             dokument={aktuellesDokument}

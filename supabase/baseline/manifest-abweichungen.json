@@ -1516,6 +1516,7 @@
       "tabelle:notification_gelesen",
       "trigger:notification_gelesen.trg_10_nachfuehren",
       "trigger:notifications.trg_80_lesestand_folgt"
-    ]
+    ],
+    "20261029120200": []
   }
 }

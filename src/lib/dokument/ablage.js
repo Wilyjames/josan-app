@@ -46,7 +46,7 @@
 //  cinq traductions (banc k1676).
 // ============================================================
 import { sGet, sSet, sSeriell, seriellesRepository, gelesenVersion, sKopf, frischGelesen, ausstehendeSchreibungen } from "../storage.js";
-import { torWache } from "../torwache.js";
+import { torWache } from "../torwache.js"; import { kontrolleErfassenTuer } from "./kontrolleErfassenTuer.js"; // R34 : la saisie de la Kontrolle, sous dateien || qm_freigabe
 // n°159 — QUI A FAIT QUOI EST UNE PERSONNE, PAS UN LIBELLÉ DE PROFIL. Chaque
 // champ rangé par ce fichier qui nomme quelqu'un — qui a libéré, qui a signé,
 // qui a demandé une correction, qui a ouvert, qui a rendu — passe par
@@ -140,7 +140,7 @@ function invalidateDokumente() {
 // reste sous « dateien », comme `korrigieren`.
 const wache = torWache(DOKUMENTE_BEREICH, {
   ohneWache: ["liste", "kette", "aktuell", "fuerBaustelle", "fuerAkte", "revision",
-    "unterschreiben", "anManagerZurueck", "geoeffnet", "heruntergeladen", "korrekturAnfordern"],
+    "unterschreiben", "anManagerZurueck", "geoeffnet", "heruntergeladen", "korrekturAnfordern", "kontrolleErfassen"],
   // 01.10.2026 . décision n°26 : `archivieren` a SON domaine, étroit, parce
   // que retirer une pièce de la circulation n est pas la même chose que la
   // corriger ou l envoyer. « dateien » ouvre à neuf profils ; celui-ci à deux.
@@ -606,7 +606,7 @@ const _ablageRoh = {
       });
     }
     return { dokument: neu, freigabeZurueckgenommen: zurueck ? zurueck.freigabe : null };
-  },
+  }, /** R34 · 27.10.2026 (Koordinator, Variante a) — la saisie « In der App ausfüllen » de la Kontrolle : SEULS ses champs, droit dateien || qm_freigabe jugé dans la porte (kontrolleErfassenTuer.js). */ async kontrolleErfassen(dokument, opt = {}) { return kontrolleErfassenTuer(dokument, opt, { lies, schreibe: async (liste, neu) => { await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu)); }, invalidate: invalidateDokumente }); },
 
   /**
    *  30.09.2026 · Wortlaut 263 ② — LA CORRECTION À LA MAIN DU
@@ -2036,7 +2036,7 @@ const _ablageRoh = {
 export const dokumentAblage = seriellesRepository(DOKUMENTE_KEY, _ablageRoh, {
   nurLesen: ["liste", "kette", "aktuell", "fuerBaustelle", "fuerAkte", "revision"],
   wache: torWache("dateien", {
-    ohneWache: ["unterschreiben", "anManagerZurueck", "geoeffnet", "heruntergeladen", "korrekturAnfordern"],
+    ohneWache: ["unterschreiben", "anManagerZurueck", "geoeffnet", "heruntergeladen", "korrekturAnfordern", "kontrolleErfassen"],
     // Décision Q-B1, ordre de fusion : `archivieren` a ici le même domaine
     // étroit que dans la garde interne (décision 26). Sans lui, l'export
     // jugeait l'archivage sous « dateien », et les deux gardes divergeaient.

@@ -79,6 +79,15 @@ const CONNUS = new Map(Object.entries({
   // falscher-akteur de lnAnfrageRepository.anfordern est désormais qm. Le geste qui le
   // remplace a été rejoué par le joueur du banc (BEWEIS-BANC-2026-11-29.jsonl:704, PASS).
   "2026-11-29|statistiker|falscher-akteur|lnAnfrageRepository.anfordern#kontrolle": "ln (R3.2, rejoué : qm falscher-akteur)",
+  // 27.10.2026, R33 (coordination, trou state:material) : materialRepository.uebersicht
+  // n'ecrit plus (catalogue derive dans norm) ; ses gestes de controle quittent le
+  // Drehbuch. La mesure passe a la porte d'ecriture vivante inventarFeld, rejouee par
+  // le joueur du banc (BEWEIS-BANC-2026-11-30.jsonl et -12-04.jsonl, fin de fichier).
+  "2026-11-26|material|passage|materialRepository.uebersicht#kontrolle": "material (R33, rejoué : inventarFeld passage)",
+  "2026-11-26|qm|falscher-akteur|materialRepository.uebersicht#kontrolle": "material (R33, rejoué : inventarFeld qm falscher-akteur)",
+  "2026-11-26|gf|veraltet|materialRepository.uebersicht#kontrolle": "material (R33, rejoué : inventarFeld gf veraltet)",
+  "2026-11-30|material|recht-entzogen|materialRepository.uebersicht#kontrolle": "material (R33, rejoué : inventarFeld recht-entzogen)",
+  "2026-12-04|material|ohne-m2|materialRepository.uebersicht#kontrolle": "material (R33, rejoué : inventarFeld ohne-m2)",
   // Jours 2026-11-26/27/30 : hors unterkunft, hors train 6.
   "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.antragBearbeiten#kontrolle": "sonstigeAntraege",
   "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle": "sonstigeAntraege",

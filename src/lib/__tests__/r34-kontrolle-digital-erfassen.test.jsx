@@ -23,7 +23,7 @@ import { nachfuehrEntscheid, NACHFUEHRUNG } from "../dokument/nachfuehrung.js";
 import { nichtkonformitaetenRepository } from "../audit/nichtkonformitaeten.js";
 import { kontrolleGabarit, KONTROLLE_VORLAGE_ID } from "../kontrolle.js";
 import {
-  erfassungLesen, erfassungsModus, erfassungUebernehmen, ERFASSUNG,
+  erfassungLesen, erfassungsModus, erfassungUebernehmen, ERFASSUNG, ERFASSUNG_VORLAGE,
 } from "../kontrolleErfassung.js";
 import { kontrolleErfassungSpeichern } from "../../modules/projekte/kontrolleErfassungSpeichern.js";
 import KontrolleErfassung from "../../modules/projekte/components/KontrolleErfassung.jsx";
@@ -165,23 +165,47 @@ describe("R34 · Kontrolle digital: Mängel mit Frist im Nichtkonformitäten-Reg
   }, 60000);
 });
 
-describe("R34 · Kontrolle digital: Rechte je Rolle (keine neue Vergabe)", () => {
-  it("wer die Kontrolle anlegt (Domäne „dateien“), schreibt; QM liest nur — die Tür lehnt ab, nichts geändert", async () => {
-    const dok = await anlegen();
-    expect(darfSchreiben("dateien", "einsatzleiter", null)).toBe(true);
+describe("R34 · Kontrolle digital: Rechte je Rolle — „dateien“ ODER „qm_freigabe“ (Koordinator 27.10, Variante a; keine neue Vergabe)", () => {
+  it("die Tür gilt für die Vorlage der Kontrolle", () => {
+    expect(ERFASSUNG_VORLAGE).toBe(KONTROLLE_VORLAGE_ID);
+  });
+
+  it("qm (nur qm_freigabe) schreibt die Erfassung; der Mangel mit Frist geht mit Maßnahme ins Register", async () => {
     expect(darfSchreiben("dateien", "qm", null)).toBe(false);
-    const nein = await speichernAls("qm", dok, ERFASSUNG_APP(null));
+    expect(darfSchreiben("qm_freigabe", "qm", null)).toBe(true);
+    const dok = await anlegen();
+    const r = await speichernAls("qm", dok, ERFASSUNG_APP(null));
+    expect(r.refus).toBeFalsy();
+    const [zurueck] = await dokumentAblage.liste();
+    expect(erfassungsModus(zurueck)).toBe(ERFASSUNG.APP);
+    expect(erfassungLesen(zurueck).maengel).toHaveLength(2);
+    expect(r.nk.massnahmen).toHaveLength(1);
+  }, 60000);
+
+  it("einsatzleiter (dateien) schreibt", async () => {
+    expect(darfSchreiben("dateien", "einsatzleiter", null)).toBe(true);
+    const dok = await anlegen();
+    const r = await speichernAls("einsatzleiter", dok, ERFASSUNG_APP(null));
+    expect(r.refus).toBeFalsy();
+    expect(erfassungsModus((await dokumentAblage.liste())[0])).toBe(ERFASSUNG.APP);
+  }, 60000);
+
+  it("ein Profil ohne beide Domänen (statistiker) wird abgelehnt, nichts geändert; der Schirm ist nur lesend", async () => {
+    expect(darfSchreiben("dateien", "statistiker", null)).toBe(false);
+    expect(darfSchreiben("qm_freigabe", "statistiker", null)).toBe(false);
+    const dok = await anlegen();
+    const nein = await speichernAls("statistiker", dok, ERFASSUNG_APP(null));
     expect(nein.refus && nein.refus.code).toBe("keine_berechtigung");
+    expect(nein.refus.grund).toMatch(/Statistik/);
     const [unveraendert] = await dokumentAblage.liste();
     expect(erfassungsModus(unveraendert)).toBe(ERFASSUNG.PAPIER);
     expect(await nichtkonformitaetenRepository.liste()).toEqual([]);
-    // Der Schirm : QM sieht die Erfassung, ohne Knopf zum Speichern, alles gesperrt.
     const html = renderToStaticMarkup(<KontrolleErfassung dokument={unveraendert} darfSchreiben={false} onSpeichern={() => null} />);
     expect(html).toContain("kvb-erfassung-nur-lesen");
     expect(html).not.toContain("kvb-erfassung-speichern");
   }, 60000);
 
-  it("ein Profil mit „dateien“, aber ohne NK-Maßnahmenrecht: der Bogen speichert, der Mangel bleibt ohne Maßnahme und die Antwort sagt es", async () => {
+  it("lohn: hat „dateien“, schreibt also nach der Regel; ohne NK-Maßnahmenrecht bleibt der Mangel ohne Maßnahme, die Antwort sagt es", async () => {
     expect(darfSchreiben("dateien", "lohn", null)).toBe(true);
     expect(darfSchreiben("nichtkonformitaet_massnahme", "lohn", null)).toBe(false);
     const dok = await anlegen();
@@ -189,6 +213,25 @@ describe("R34 · Kontrolle digital: Rechte je Rolle (keine neue Vergabe)", () =>
     expect(r.refus).toBeFalsy();
     expect(r.nk.massnahmen).toEqual([]);
     expect(r.nk.ohneRecht.length).toBeGreaterThan(0);
+  }, 60000);
+
+  it("die Tür ändert NUR die Erfassung: Kopfangaben des Plans bleiben, auch wenn der Aufrufer sie mitschickt", async () => {
+    const dok = await anlegen();
+    setVerlaufAkteur({ name: "P-qm", drole: "qm" });
+    const gefaelscht = { ...dok, felder: { ...dok.felder, baustelle: { wert: "Andere Baustelle", schicht: "plan" },
+      erfassung: { wert: "app", schicht: "befund", herkunft: "kontrolleur" } } };
+    const r = await dokumentAblage.kontrolleErfassen(gefaelscht, { von: "P-qm" });
+    expect(r.refus).toBeFalsy();
+    const [zurueck] = await dokumentAblage.liste();
+    expect(zurueck.felder.baustelle.wert).toBe("Musterstrecke Nord");
+    expect(erfassungsModus(zurueck)).toBe(ERFASSUNG.APP);
+  }, 60000);
+
+  it("die Tür lehnt einen anderen Dokumenttyp ab", async () => {
+    const r0 = await dokumentAblage.entwurfAnlegen({ vorlage: "P-ANDERE-VORLAGE", vorlageVersion: "1", baustelle: "26.10-01.11.26|0",
+      felder: {}, tabellen: {}, zuErgaenzen: [], von: "Eva Einsatz" });
+    const r = await dokumentAblage.kontrolleErfassen({ ...r0.dokument, felder: { erfassung: { wert: "app" } } }, { von: "Eva Einsatz" });
+    expect(r.refus && r.refus.code).toBe("keine_kontrolle");
   }, 60000);
 
   it("ein unterschriebener Bogen ändert sich nicht (neue Version nötig); der Schirm sperrt", async () => {
@@ -227,7 +270,7 @@ describe("R34 · Kontrolle digital: Nachführen ohne Schleife und ohne Verlust",
     expect(kv).toContain("entwurf: erfassungUebernehmen(entwurf, aktuellesDokument)");
     expect(kv).toContain("onVorbereiten({ ...erfassungUebernehmen(entwurf, aktuellesDokument), ...u.inhalt }");
     const host = readFileSync("src/modules/phasec/PhaseCSchirme.jsx", "utf8");
-    expect(host).toContain("onErfassungSpeichern={kannSchreiben ? async (dok, erfassung) => { const r = await kontrolleErfassungSpeichern({ dokument: dok, erfassung, ablage: dokumentAblage, nk: nichtkonformitaetenRepository");
+    expect(host).toContain("darfErfassen={kannSchreiben || kannFreigeben} onErfassungSpeichern={kannSchreiben || kannFreigeben ? async (dok, erfassung) => { const r = await kontrolleErfassungSpeichern({ dokument: dok, erfassung, ablage: dokumentAblage, nk: nichtkonformitaetenRepository");
     expect(host).toContain("await saveFile(id, pf)");
   });
 });

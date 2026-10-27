@@ -73,7 +73,7 @@ import { todoFehler, zielFehler, berichtFehler, TODO_STATUS, ZIEL_STATUS,
   // porte ne recopie aucune de ces regles : elle les lit.
   darfAnlageNachreichen, anlageFehler, berichtAnlageNachgereichtNotifs, berichtText,
   // 27.10.2026 · R3.3 — les états finaux d une Aufgabe (Inhaber-Entscheid).
-  istEndzustand,
+  istEndzustand, aufgabeWiedergeoeffnetNotifs, wiederoeffnenNr,
 } from "./logic.js";
 // ------------------------------------------------------------
 //  29.09.2026 — MISSION D2 (F6) : la colonne vertébrale de la tâche.
@@ -542,6 +542,12 @@ const kv = {
     if ((status === "geprueft" || status === "unzureichend") && t.besitzerRolle)
       await melde(aufgabeUrteilNotif(t.besitzerRolle, { aufgabeId: id, titel: t.titel,
         status, nachbesserung: nb || null, wer: wer || null }));
+    // 27.10.2026 · R3.3 — storniert/verworfen rouverte : les anciens
+    // responsables et le poseur l'apprennent, une cloche par Vorgang.
+    if (wieder && t.status !== "geprueft")
+      for (const n of aufgabeWiedergeoeffnetNotifs(t, { nr: wiederoeffnenNr(t),
+        grund: wGrund, wer: wer || alsRolle || null, status }))
+        await melde(n);
     if (wieder && t.status === "geprueft" && t.besitzerRolle)
       await melde(aufgabePruefungAufgehobenNotif(t.besitzerRolle, { aufgabeId: id,
         titel: t.titel, status, grund: wGrund, wer: wer || alsRolle || null }));
@@ -699,6 +705,9 @@ const kv = {
   //     (« les signatures survivent : elles datent un fait »). L'écran cesse
   //     d'affirmer ; le journal continue de savoir.
   // ------------------------------------------------------------
+  // 27.10.2026 R3.3: bleibt, kein Inhaber-Entscheid für Verengung; „Wiederöffnen
+  // nur GF/Admin“ betrifft End-Zustände, nicht das Aufheben der Endabnahme
+  // (auch Teamleiter und geprueftVon dürfen aufheben, darfPruefungAufheben).
   async todoPruefungAufheben({ id, wer, grund, status = "erledigt" }) {
     const S = norm(await sGet(KOORD_KEY, null));
     const t = S.todos.find((x) => x.id === id);

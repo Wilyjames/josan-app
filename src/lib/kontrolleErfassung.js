@@ -235,3 +235,8 @@ export function maengelFuerNk(dok, { baustelle = "" } = {}) {
       clientRequestId: `${dok.id}#${m.id}` },
   }));
 }
+
+/** Die Vorlage, für die die Erfassung gilt (= `KONTROLLE_VORLAGE_ID`,
+ *  lib/kontrolle.js ; hier als Wert, damit die Tür des Magasins keinen
+ *  Kreis über lib/kontrolle.js zieht — der Test vergleicht beide). */
+export const ERFASSUNG_VORLAGE = "JOS-QM-FB-IBK-001";
