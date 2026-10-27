@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-27T09:15:56.301Z",
+ "erzeugtAm": "2026-10-27T09:37:51.023Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -24,12 +24,12 @@
   ]
  },
  "summe": {
-  "liens": 2660,
+  "liens": 2661,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 7381,
   "gestesPorteurs": 5476,
-  "liensOuverts": 2660,
+  "liensOuverts": 2661,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
@@ -3476,18 +3476,6 @@
      ]
     },
     {
-     "id": "2026-11-26|lohn|ohne-w2|anschlaegeRepository.migriereVomLegacy#kontrolle",
-     "tor": "anschlaegeRepository.migriereVomLegacy",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:anschlaegeRepository.migriereVomLegacy>kv:state:anschlaege",
-      "lien:anschlaegeRepository.migriereVomLegacy>kv:state:anschlag_lesungen",
-      "lien:anschlaegeRepository.migriereVomLegacy>kv:state:eventlog",
-      "lien:anschlaegeRepository.migriereVomLegacy>lokal:verlauf:offen",
-      "lien:anschlaegeRepository.migriereVomLegacy>tabelle:event_log"
-     ]
-    },
-    {
      "id": "2026-11-26|lohn|passage|azkKorrekturRepository.korrigieren#kontrolle",
      "tor": "azkKorrekturRepository.korrigieren",
      "akteur": "lohn",
@@ -4174,18 +4162,6 @@
       "lien:materialRepository.verlustBuchen>lokal:verlauf:offen",
       "lien:materialRepository.verlustBuchen>tabelle:event_log",
       "lien:materialRepository.verlustBuchen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-26|material|ohne-v1|anschlaegeRepository.migriereVomLegacy#kontrolle",
-     "tor": "anschlaegeRepository.migriereVomLegacy",
-     "akteur": "material",
-     "deckt": [
-      "lien:anschlaegeRepository.migriereVomLegacy>kv:state:anschlaege",
-      "lien:anschlaegeRepository.migriereVomLegacy>kv:state:anschlag_lesungen",
-      "lien:anschlaegeRepository.migriereVomLegacy>kv:state:eventlog",
-      "lien:anschlaegeRepository.migriereVomLegacy>lokal:verlauf:offen",
-      "lien:anschlaegeRepository.migriereVomLegacy>tabelle:event_log"
      ]
     },
     {
@@ -5211,6 +5187,18 @@
      ]
     },
     {
+     "id": "2026-11-26|projektmanager|recht-entzogen|anschlaegeRepository.migriereVomLegacy#kontrolle",
+     "tor": "anschlaegeRepository.migriereVomLegacy",
+     "akteur": "projektmanager",
+     "deckt": [
+      "lien:anschlaegeRepository.migriereVomLegacy>kv:state:anschlaege",
+      "lien:anschlaegeRepository.migriereVomLegacy>kv:state:anschlag_lesungen",
+      "lien:anschlaegeRepository.migriereVomLegacy>kv:state:eventlog",
+      "lien:anschlaegeRepository.migriereVomLegacy>lokal:verlauf:offen",
+      "lien:anschlaegeRepository.migriereVomLegacy>tabelle:event_log"
+     ]
+    },
+    {
      "id": "2026-11-26|projektmanager|rueckweg|projekteRepository.nachtragErfassen#kontrolle",
      "tor": "projekteRepository.nachtragStatus",
      "akteur": "projektmanager",
@@ -6133,6 +6121,18 @@
       "lien:anschlaegeRepository.loeschen>kv:state:eventlog",
       "lien:anschlaegeRepository.loeschen>lokal:verlauf:offen",
       "lien:anschlaegeRepository.loeschen>tabelle:event_log"
+     ]
+    },
+    {
+     "id": "2026-11-26|statistiker|falscher-akteur|anschlaegeRepository.migriereVomLegacy#kontrolle",
+     "tor": "anschlaegeRepository.migriereVomLegacy",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:anschlaegeRepository.migriereVomLegacy>kv:state:anschlaege",
+      "lien:anschlaegeRepository.migriereVomLegacy>kv:state:anschlag_lesungen",
+      "lien:anschlaegeRepository.migriereVomLegacy>kv:state:eventlog",
+      "lien:anschlaegeRepository.migriereVomLegacy>lokal:verlauf:offen",
+      "lien:anschlaegeRepository.migriereVomLegacy>tabelle:event_log"
      ]
     },
     {
@@ -11881,6 +11881,7 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:eventlog",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:fileindex",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2",
+      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:app_state",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
@@ -12923,6 +12924,7 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:eventlog",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:fileindex",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2",
+      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:app_state",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
@@ -13100,6 +13102,7 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:eventlog",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:fileindex",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2",
+      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:app_state",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
@@ -13254,6 +13257,7 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:eventlog",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:fileindex",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2",
+      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:app_state",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
@@ -16308,6 +16312,7 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:eventlog",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:fileindex",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2",
+      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:app_state",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
@@ -17657,6 +17662,7 @@
     "baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:eventlog",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:fileindex",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2",
+    "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:app_state",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
@@ -50608,18 +50614,6 @@
      ]
     },
     {
-     "id": "2026-12-03|master|ohne-m3|anschlaegeRepository.migriereVomLegacy#kontrolle",
-     "tor": "anschlaegeRepository.migriereVomLegacy",
-     "akteur": "master",
-     "deckt": [
-      "lien:anschlaegeRepository.migriereVomLegacy>kv:state:anschlaege",
-      "lien:anschlaegeRepository.migriereVomLegacy>kv:state:anschlag_lesungen",
-      "lien:anschlaegeRepository.migriereVomLegacy>kv:state:eventlog",
-      "lien:anschlaegeRepository.migriereVomLegacy>lokal:verlauf:offen",
-      "lien:anschlaegeRepository.migriereVomLegacy>tabelle:event_log"
-     ]
-    },
-    {
      "id": "2026-12-03|master|ohne-m3|verwaltungRepository.personalakteTrennen#kontrolle",
      "tor": "verwaltungRepository.personalakteTrennen",
      "akteur": "master",
@@ -53672,11 +53666,6 @@
     "aktenRepository.setzen>lokal:verlauf:offen",
     "aktenRepository.setzen>tabelle:event_log",
     "anschlaegeRepository.alsGelesen>kv:state:anschlag_lesungen",
-    "anschlaegeRepository.migriereVomLegacy>kv:state:anschlaege",
-    "anschlaegeRepository.migriereVomLegacy>kv:state:anschlag_lesungen",
-    "anschlaegeRepository.migriereVomLegacy>kv:state:eventlog",
-    "anschlaegeRepository.migriereVomLegacy>lokal:verlauf:offen",
-    "anschlaegeRepository.migriereVomLegacy>tabelle:event_log",
     "azkKorrekturRepository.korrigieren>kv:state:eventlog",
     "azkKorrekturRepository.korrigieren>kv:state:notifv2",
     "azkKorrekturRepository.korrigieren>lokal:verlauf:offen",
@@ -57770,6 +57759,18 @@
      ]
     },
     {
+     "id": "2026-12-04|master|ohne-m2|anschlaegeRepository.migriereVomLegacy#kontrolle",
+     "tor": "anschlaegeRepository.migriereVomLegacy",
+     "akteur": "master",
+     "deckt": [
+      "lien:anschlaegeRepository.migriereVomLegacy>kv:state:anschlaege",
+      "lien:anschlaegeRepository.migriereVomLegacy>kv:state:anschlag_lesungen",
+      "lien:anschlaegeRepository.migriereVomLegacy>kv:state:eventlog",
+      "lien:anschlaegeRepository.migriereVomLegacy>lokal:verlauf:offen",
+      "lien:anschlaegeRepository.migriereVomLegacy>tabelle:event_log"
+     ]
+    },
+    {
      "id": "2026-12-04|master|ohne-m2|backup.adminProtokolleLoeschen#kontrolle",
      "tor": "backup.adminProtokolleLoeschen",
      "akteur": "master",
@@ -57875,6 +57876,7 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:eventlog",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:fileindex",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2",
+      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:app_state",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
@@ -60865,6 +60867,11 @@
     "anschlaegeRepository.loeschen>kv:state:eventlog",
     "anschlaegeRepository.loeschen>lokal:verlauf:offen",
     "anschlaegeRepository.loeschen>tabelle:event_log",
+    "anschlaegeRepository.migriereVomLegacy>kv:state:anschlaege",
+    "anschlaegeRepository.migriereVomLegacy>kv:state:anschlag_lesungen",
+    "anschlaegeRepository.migriereVomLegacy>kv:state:eventlog",
+    "anschlaegeRepository.migriereVomLegacy>lokal:verlauf:offen",
+    "anschlaegeRepository.migriereVomLegacy>tabelle:event_log",
     "backup.adminProtokolleLoeschen>kv:state:eventlog",
     "backup.adminProtokolleLoeschen>kv:state:eventlog_archiv",
     "backup.adminProtokolleLoeschen>kv:state:material",
@@ -60949,6 +60956,7 @@
     "baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:eventlog",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:fileindex",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2",
+    "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:app_state",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
@@ -81238,6 +81246,7 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:eventlog",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:fileindex",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2",
+      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:app_state",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
@@ -81432,6 +81441,7 @@
     "baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:eventlog",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:fileindex",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2",
+    "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:app_state",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
