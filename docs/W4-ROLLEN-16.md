@@ -437,3 +437,22 @@ Branch `fix/r32-rollen-16-auf-rechte`. Grün nur zusammen mit diesen beiden Bran
   dafür eine leere Zeile je projiziertem Schlüssel an. Das ändert nur die Personalakte-Zeile (qm `e––`, sonst `–––`).
 - **Koordination qm:** `L–Mᵗ` ⇒ `L–M`.
 - **Ergebnis Bank:** 24 grün, 3 `it.fails` (A4, A8, A10).
+
+### Nachtrag: gegen `fix/r32-rechte-integration` `3b7963886` (auf `integration/r32` `bbfb60996`, Akte-Projektion enthalten)
+
+- **Koordinator-Entscheid QM:**
+  - QM behält `schreiben.dokumentation` und `schreiben.koordination` (Audit-Probe, Nachfassen), aber nicht
+    `ln_anforderung` und nicht `dokument-senden`. Koordination qm `L–M` ⇒ `LSM`.
+  - A6 misst jetzt nur noch `dokumentation.write` und `schreiben.dokument-senden`. `dokumentation.write` ist das
+    Recht der Spiegel-Tabelle; qm schreibt den KV-Schlüssel.
+- **QM ohne personenbezogene Ganz-Zeilen-Rechte** (`personal.*`, `lohn.*`, Gesundheit). Die Zeilen Lohn, Lohnkosten
+  und Büro-Stunden zeigen für qm jetzt `–`.
+- **A12 (neu, mittel, Fachentscheid):** qm behält die Menüs `lohn`, `lohnmonat`, `loehne`, `lohnauto` und
+  `statkosten` (`ansicht.*`), bekommt aber keine Daten.
+  - `lohn.select` fehlt; die KV-Schlüssel `state:lohnfreigabe`, `nachweis`, `lohnkonfig`, `buero` und
+    `state:lohnkosten` werden verweigert.
+  - Auch das *Aggregat* `state:lohnkosten` ist betroffen, obwohl statistiker es liest (es ist nicht personenbezogen).
+  - *Vorschlag:* entweder die Menüs für qm entfernen (`ansicht.lohn*`, `ansicht.statkosten`) oder eine maskierte
+    Lesung (Projektion ohne € je Person), wie bei der Personalakte. Für `state:lohnkosten` reicht das Leserecht,
+    mit dem statistiker es liest.
+- **Ergebnis Bank:** 24 grün, 4 `it.fails` (A4, A8, A10, A12).

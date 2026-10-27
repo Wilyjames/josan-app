@@ -136,11 +136,11 @@ const ERWARTET = {
   "Personalakte": "LS– LS– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– e–– ––·",
   "Verwaltung (Dossiers, Urlaub, Schulung, PSA)": "LSM LSM LS– LS– L–– L–– L–– L–– L–– LSM LS– L–– L–– L–– L–M e–·",
   "Gesundheit (AU/medizinisch)": "L–M L–M L–– L–– ––– ––– ––– ––– ––– L–M ––– ––– ––– ––– ––Mᵗ ––·",
-  "Lohn (Freigabe, Nachweis, Konfig)": "LSM LSM ––– L–M ––– ––– ––– ––– ––– ––– LSM ––– ––– ––– L–M ––·",
+  "Lohn (Freigabe, Nachweis, Konfig)": "LSM LSM ––– L–M ––– ––– ––– ––– ––– ––– LSM ––– ––– ––– ––Mᵗ ––·",
   "Lohnsätze (Stundensätze je Person)": "LS– LS– ––– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– ––·",
   "€ je Person (Monatsabschluss, Zeitbefunde)": "LS– LS– e–– e–– e–– e–– e–– e–– e–– e–– LS– e–– e–– e–– e–– e–·",
-  "Lohnkosten (aggregiert)": "LSM LSM ––– L–– ––– ––– L–M ––– ––– ––– LS– ––– ––– L–– L–M ––·",
-  "Büro-Stunden": "LS– LS– ––– L–– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– L–– ––·",
+  "Lohnkosten (aggregiert)": "LSM LSM ––– L–– ––– ––– L–M ––– ––– ––– LS– ––– ––– L–– ––M ––·",
+  "Büro-Stunden": "LS– LS– ––– L–– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– ––·",
   "Kraftstoff": "LsM LsM esM es– e–– e–– e–– LsM es– es– LsM e–– es– e–– e–M es·",
   "Fuhrpark (Führerscheine, Protokolle)": "LSM LSM L–– LSM L–– L–M L–– L–M LSM LSM L–– L–– L–– L–– L–M es·",
   "Notation (Bewertungen, Stellungnahmen)": "LSM LSM LSM LSM L–– L–– L–– L–– L–– L–– LS– L–– L–– L–– L–M es·",
@@ -157,7 +157,7 @@ const ERWARTET = {
   "WhatsApp-Rückmeldungen": "LSM LSM LSM LSM LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LSM Ls·",
   "Nachrichten": "LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM Ls·",
   "Benachrichtigungen (Glocke)": "LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– Ls·",
-  "Koordination & Aufgaben": "LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM L–M L–·",
+  "Koordination & Aufgaben": "LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM L–·",
   "QM (Nichtkonformitäten, Freigaben)": "LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM Ls·",
   "Berichte": "L–M L–M L–– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– L–M ––·",
   "Entscheidungen": "LSM LSM LS– L–– L–– L–– LS– L–– L–– L–– L–– L–– L–– L–– L–M L–·",
@@ -285,10 +285,17 @@ const LOHN_JE_PERSON = ["master", "chefin", "lohn"];
 const dispoMit = (key) => ALLE_PROFILE.filter((d) => M.lesbar[d][key]);
 // 27.10.2026 (R3.2) — A7 mesuré sur 117734d79 : todosall réparé (030700). Restent, VOULUS : medizinisch
 // (santé masquée, Inhaber) et diagnose (config.write = écriture, la vue s'ouvre nurLesen).
-const BEKANNT_A7 = { qm: ["diagnose", "medizinisch"] };
 const A7_GEWOLLT = { qm: ["diagnose", "medizinisch"] };
-// 27.10.2026 (R3.2) — qm ne lit plus rien de moins que les autres ; il lui manque des ÉCRITURES (Wortlaut 287, 030300 ③).
-const A6_QM_FEHLT = ["dokumentation.write", "schreiben.dokument-senden", "schreiben.dokumentation", "schreiben.koordination"];
+// 27.10.2026 (R3.2, 3b7963886) — A12 : qm garde les menus Lohn (ansicht.*) mais plus aucun lohn.* (coordination :
+// « personenbezogene Ganz-Zeilen-Rechte für QM ausnehmen ») — menu sans donnée, l'agrégat state:lohnkosten compris.
+const A12_QM_LOHN = ["lohnauto", "loehne", "lohn", "lohnmonat"];
+const A12_KV = ["qm:lohnauto state:buero", "qm:lohnauto state:nachweis", "qm:loehne state:lohnkonfig", "qm:loehne state:nachweis",
+  "qm:statkosten state:lohnkosten", "qm:lohn state:lohnfreigabe", "qm:lohn state:lohnkonfig", "qm:lohn state:nachweis",
+  "qm:lohnmonat state:lohnfreigabe", "qm:lohnmonat state:nachweis"];
+const BEKANNT_A7 = { qm: [...A12_QM_LOHN, "diagnose", "medizinisch"] };
+// 27.10.2026 (R3.2, 3b7963886) — coordination : qm garde dokumentation/koordination (Audit-Probe, Nachfassen), pas
+// dokument-senden ; dokumentation.write est le droit de la TABLE miroir — qm écrit la clé KV (schreiben.dokumentation).
+const A6_QM_FEHLT = ["dokumentation.write", "schreiben.dokument-senden"];
 const A6_QM_LESEN = ["dokumentation.select", "mitarbeiter.select", "plan.select"];
 // 27.10.2026 (R3.2) — A11 : la Diagnose de qm (nurLesen) charge la sauvegarde ; le serveur la lui cache, VOULU
 // (€ je Person dedans). La vue le dit au lieu de « aucune sauvegarde » (30d8b12cb).
@@ -333,8 +340,12 @@ describe("W4 · les 16 rôles contre Release 3.2", () => {
     }
     return fehlt;
   };
-  it("③ aucun menu dont le serveur refuse la donnée (KV) — les 15 profils, hors A11", () => {
-    expect(kvFehlt()).toEqual(BEKANNT_A11);
+  it("③ aucun menu dont le serveur refuse la donnée (KV) — les 15 profils, hors A11 et A12", () => {
+    expect(kvFehlt()).toEqual([...A12_KV, ...BEKANNT_A11]);
+  });
+  it.fails("A12 · mittel : qm-Menüs Lohn/Lohnmonat/Löhne/Lohnauto/Statkosten nur mit Daten (oder ohne Menü)", () => {
+    expect(kvFehlt().filter((x) => !BEKANNT_A11.includes(x))).toEqual([]);
+    expect(menueOhneTabelle().qm.filter((v) => !A7_GEWOLLT.qm.includes(v))).toEqual([]);
   });
   // 27.10.2026 — le rendu est prouvé par w4-diagnose-sicherung-nur-admin.test.jsx ; ici, l'ancre dans la vue.
   it("A11 · niedrig : qm-Diagnose (nurLesen) sagt « nur für den Administrator » statt « keine Sicherung »", () => {
@@ -348,7 +359,8 @@ describe("W4 · les 16 rôles contre Release 3.2", () => {
   });
   it("A7 · Menü ⇒ Tabellen-Leserecht (3.2 : qm todosall über todos.alle_lesen, 030700)", () => {
     const rest = Object.fromEntries(Object.entries(menueOhneTabelle())
-      .map(([d, l]) => [d, l.filter((v) => !(A7_GEWOLLT[d] || []).includes(v))]).filter(([, l]) => l.length));
+      .map(([d, l]) => [d, l.filter((v) => !(A7_GEWOLLT[d] || []).includes(v) && !(d === "qm" && A12_QM_LOHN.includes(v)))])
+      .filter(([, l]) => l.length));   // A12 : écart à part
     expect(rest).toEqual({});
   });
 
@@ -468,7 +480,7 @@ describe("W4 · les 16 rôles contre Release 3.2", () => {
     expect(dispoMit("state:lohnkonditionen")).toEqual(LOHN_JE_PERSON);
   });
 
-  it("A6 · mesuré : qm manque exactement quatre ÉCRITURES que les 14 autres ont (voulu, Wortlaut 287)", () => {
+  it("A6 · mesuré : qm manque exactement deux ÉCRITURES que les 14 autres ont (voulu, coordination 27.10)", () => {
     const andere = ALLE_PROFILE.filter((d) => d !== "qm").map((d) => M.rechte[srv(d)]);
     const gemein = [...andere[0]].filter((p) => andere.every((s) => s.has(p)));
     expect(gemein.filter((p) => !hat("qm", p)).sort()).toEqual(A6_QM_FEHLT);
