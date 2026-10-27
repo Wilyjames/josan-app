@@ -77,6 +77,56 @@ const FAELLE = [
     b: { "0_3": "Schlüssel beim Pförtner holen" },
     n: [2, 1], spalte: ["text", "Zufahrt Tor 2"], illisible: "[1]",
   },
+  {
+    dom: "verf", key: "state:verf", tabelle: "ma_verfuegbarkeit",
+    zaehle: "select count(*)::int n from public.ma_verfuegbarkeit where daten is not null",
+    vorher: async () => {
+      await db.query(`insert into public.mitarbeiter (name, source_key) values ('Verf Probe', 'ma:vf1')
+                      on conflict do nothing`);
+    },
+    a: { vf1: { "2026-11-02": "ja", "2026-11-03": "nein" } },
+    b: { vf1: { "2026-11-02": "nein" } },
+    n: [2, 1], illisible: "[1]",
+    pruefe: async () => expect((await eins("select wert from public.ma_verfuegbarkeit where tag = '2026-11-03'")).wert).toBe("nein"),
+  },
+  {
+    dom: "fuelwk", key: "state:fuelwk", tabelle: "kraftstoff_wochen",
+    zaehle: "select count(*)::int n from public.kraftstoff_wochen where daten is not null",
+    a: { "19.10-25.10.26": { km: 120.5, l: 9.6, eur: 17.28, n: 3, fails: 1, proTag: { "2026-10-20": { km: 40 } }, proTagVollstaendig: true, undatiert: 0, ts: "2026-10-26T08:00:00Z" },
+      "26.10-01.11.26": { km: 10, l: 1, eur: 1.8, n: 1, fails: 0 } },
+    b: { "19.10-25.10.26": { km: 130, l: 10.4, eur: 18.72, n: 3, fails: 0, proTagVollstaendig: false, undatiert: 1, ts: "2026-10-27T08:00:00Z" } },
+    n: [2, 1], illisible: "[1]",
+    pruefe: async () => expect(await eins("select km, liter, anzahl, ohne_route from public.kraftstoff_wochen where woche_tag = '19.10-25.10.26'"))
+      .toMatchObject({ km: "120.5", liter: "9.6", anzahl: 3, ohne_route: 1 }),
+  },
+  {
+    dom: "fuelreq", key: "state:fuelreq", tabelle: "kraftstoff_kv_eintraege",
+    a: { anfragen: [{ id: "fa1", status: "offen", mitarbeiterId: "ma1" }], transaktionen: [{ id: "tx1" }], belege: [], bewegungen: [],
+      konten: { ma1: { saldo: 10 } }, chats: [], rueckzahlungen: [], lohnabzuege: [], belegverluste: [], verbrauchRegeln: { schwelleProzent: 20 } },
+    b: { anfragen: [{ id: "fa1", status: "beleg_erhalten", mitarbeiterId: "ma1" }], transaktionen: [], belege: [], bewegungen: [],
+      konten: { ma1: { saldo: 10 } }, chats: [], rueckzahlungen: [], lohnabzuege: [], belegverluste: [], verbrauchRegeln: { schwelleProzent: 20 } },
+    n: [4, 3], spalte: ["mitarbeiter_id", "ma1"],
+    pruefe: async () => expect((await eins("select count(*)::int n from public.kraftstoff_anfragen")).n).toBe(0),
+  },
+  {
+    dom: "tankbelegzuordnung", key: "state:tankbelegzuordnung", tabelle: "kraftstoff_kv_eintraege",
+    a: { b1: { baustelleKey: "19.10-25.10.26|8", modus: "direkt" }, b2: { ziele: [{ baustelleKey: "19.10-25.10.26|9" }] } },
+    b: { b1: { baustelleKey: "19.10-25.10.26|8", modus: "manuell" } },
+    n: [2, 1], illisible: "[1]",
+  },
+  {
+    dom: "antraege", key: "state:antraege", tabelle: "antraege_kv_eintraege",
+    a: [{ id: "an1", typ: "urlaub", maId: "ma1", von: "2026-11-02", bis: "2026-11-06", status: "beantragt" }, { id: "an2", typ: "gespraech", name: "B" }],
+    b: [{ id: "an1", typ: "urlaub", maId: "ma1", von: "2026-11-02", bis: "2026-11-06", status: "genehmigt" }],
+    n: [2, 1], spalte: ["typ", "urlaub"],
+    pruefe: async () => expect((await eins("select count(*)::int n from public.presence")).n).toBe(0),
+  },
+  {
+    dom: "sonstige_antraege", key: "state:sonstige_antraege", tabelle: "antraege_kv_eintraege",
+    a: { antraege: [{ id: "sa1", typ: "vorschuss", mitarbeiterId: "ma1", betrag: 100 }], checkins: [{ id: "ci1", mitarbeiterId: "ma1" }] },
+    b: { antraege: [{ id: "sa1", typ: "vorschuss", mitarbeiterId: "ma1", betrag: 150 }], checkins: [] },
+    n: [2, 1], spalte: ["typ", "vorschuss"],
+  },
 ];
 
 const zeilen = async (f) => {
@@ -94,6 +144,7 @@ afterAll(async () => { if (db) await db.close(); });
 
 describe.each(FAELLE)("Plan KV · lot 5 · $dom ($key → $tabelle)", (f) => {
   it("① éteint : le KV s'écrit, aucune ligne", async () => {
+    if (f.vorher) await f.vorher();
     await kv(f.key, f.a);
     expect(await zeilen(f)).toBe(0);
   });
