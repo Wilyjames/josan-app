@@ -333,11 +333,12 @@ describe("W4 · les 16 rôles contre Release 3.1", () => {
     for (const k of ["state:monatsabschluss", "state:zeitbefunde"]) expect(M.eigen.has(k), k).toBe(true);
   });
 
-  it("④ santé : personal.gesundheit_lesen nommé, fichiers désarmés en 3.1", async () => {
+  // 27.10.2026 — Release 3.2 : 20261027040800 arme l'interrupteur des fichiers de santé.
+  it("④ santé : personal.gesundheit_lesen nommé, fichiers armés en 3.2 (040800)", async () => {
     const wer = Object.keys(M.rechte).filter((r) => M.rechte[r].has("personal.gesundheit_lesen")).sort();
     expect(wer).toEqual(["administrator", "einsatzleiter", "geschaeftsfuehrung", "teamleiter", "verwaltung"]);
     const z = (await q("select scharf from public.app_state_lesematrix where grundschluessel = '#gesundheitsdateien'"))[0];
-    expect(z.scharf).toBe(false);
+    expect(z.scharf).toBe(true);
   });
 
   it("④ le Mitarbeiter ne lit aucune ligne personnelle entière ; sa part sans collègue", async () => {
