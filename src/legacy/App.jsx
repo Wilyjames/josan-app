@@ -19619,7 +19619,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
   useEffect(()=>{if(!fzDeepId)return;setTab("profil");
     try{const u=new URL(window.location.href);u.searchParams.delete("fz");window.history.replaceState({},"",u.pathname+u.search+u.hash);}catch{/* noop */}
   },[]);
-  const dispoUnread=msgs.filter(m=>m.maId===me?.id&&m.from==="dispo"&&!m.rm).length;
+  const dispoUnread=msgs.filter(m=>m.maId===me?.id&&m.from==="dispo"&&!m.rm).length+((me&&!nurLesen&&geburtstagHeute(me.geburtstag)&&!msgs.some(m=>m.id===("bday-"+me.id+"-"+new Date().getFullYear())))?1:0);
   // Badge « Mein Material » : matériel encore chez ce MA (à rapporter).
   const maMat=useMaterial();
   // décision 32 — la fonction de la Mappe se charge à la demande ; `null`
@@ -19766,17 +19766,17 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
   const bd=geburtstagHeute(me?.geburtstag);
   const bdId=(bd&&me)?("bday-"+me.id+"-"+new Date().getFullYear()):null;
   const bdNeu=!!bdId&&!(msgs||[]).some(m=>m.id===bdId);
-  // n°303 : le seul fait d'OUVRIR la vue empruntée un jour d'anniversaire
-  // déposait un message dans sa boîte. Même famille que le n°302 : une visite
-  // n'est pas un geste. Le vœu n'est pas perdu — il naîtra quand LUI ouvrira
-  // son app (la garde `msgs.some(idb)` le rend idempotent).
-  useEffect(()=>{if(!bdNeu||!me||nurLesen)return;
-    const idb=bdId;
-    if(!idb)return;
-    setMsgs(p=>{const a=p||[];if(a.some(m=>m.id===idb))return a;return[...a,{id:idb,maId:me.id,name:me.name,from:"dispo",von:"Josan-Bahnbetrieb",topic:"allgemein",
+  // R3.4 (27.10.2026, coordination) : le vœu ne s'écrit plus À L'OUVERTURE (banc Wächter :
+  // 468 PATCH state:msgs un jour d'anniversaire, rejoués à chaque relecture tant que
+  // l'écriture tombait). Il s'AFFICHE (msgsSicht) et naît au premier geste sur la boîte
+  // (setMsgsSicht ; garde DANS l'écriture : une seule fois). Vue empruntée : ni l'un ni l'autre (n°303).
+  const idb=(bdNeu&&me&&!nurLesen)?bdId:null;
+  const bdMsg=idb?{id:idb,maId:me.id,name:me.name,from:"dispo",von:"Josan-Bahnbetrieb",topic:"allgemein",
       text:"🎂 "+tt("Herzlichen Glückwunsch zum Geburtstag! Das ganze Josan-Team wünscht dir alles Gute, Gesundheit und einen wunderbaren Tag.")+" 🎉",
-      ts:new Date().toISOString(),rd:false,rm:false}];});
-  },[bdNeu,bdId,me?.id,nurLesen]);
+      ts:new Date(new Date().toDateString()).toISOString(),rd:false,rm:false}:null;
+  const msgsSicht=bdMsg?[...(msgs||[]),bdMsg]:msgs;
+  const setMsgsSicht=(v)=>setMsgs(p=>{const a=p||[];const b=(!bdMsg||a.some(m=>m.id===idb))?a:[...a,bdMsg];return typeof v==="function"?v(b):v;});
+  // (msgsSicht/setMsgsSicht : MaPlan et MaChat ci-dessous ; le compteur `dispoUnread` compte le vœu affiché.)
   return(<div className="maapp">
     {/* CLAUSE 395 — ET LE MITARBEITER D'ABORD. Le garde posé dans le pied du
         tiroir ne couvre que les profils de bureau : cet écran-ci n'a pas ce
@@ -20004,12 +20004,12 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
       {tab==="heute"&&!maDokId&&<MaGrosseWarnung data={data} name={name} me={me}/>}
       {tab==="plan"&&<MaGrosseWarnung data={data} name={name} me={me}/>}
       {tab==="plan"&&<MaPlan wocheFreigegeben={schichtFreigegeben({tag:week&&week.tag,monday:week&&week.monday,name,waState})} data={data} name={name} wi={wi} setWi={setWi} week={week} me={me}
-        hinweise={hinweise} conf={conf} setConf={setConf} abs={abs} toast={toast} msgs={msgs} setMsgs={setMsgs}
+        hinweise={hinweise} conf={conf} setConf={setConf} abs={abs} toast={toast} msgs={msgsSicht} setMsgs={setMsgsSicht}
         lnState={lnState} setLnState={setLnState} ist={ist} setIst={setIst} psaq={psaq} setPsaq={setPsaq}
         anwesen={anwesen} setAnwesen={setAnwesen} mutiereAnwesen={mutiereAnwesen} schichtZiel={schichtZiel} nurLesen={nurLesen}
         antraege={antraege} durchfuehrung={durchfuehrung} conf2={conf2} befund={befund}/>}
       {tab==="stunden"&&<MaStunden data={data} name={name} befund={befund}/>}
-      {tab==="chat"&&<MaChat data={data} name={name} me={me} msgs={msgs} setMsgs={setMsgs} toast={toast} viewAs={viewAs} nurLesen={nurLesen}/>}
+      {tab==="chat"&&<MaChat data={data} name={name} me={me} msgs={msgsSicht} setMsgs={setMsgsSicht} toast={toast} viewAs={viewAs} nurLesen={nurLesen}/>}
       {/* 12.09.2026 — LE LIVRE DU SALARIÉ N'EST PLUS CHEZ LE SALARIÉ.
           Deux ordres de Wilfrid le même jour. D'abord « Mein Buch ne doit pas
           être dans la nav pour les Mitarbeiter, c'est trop serré ; intègre ce
