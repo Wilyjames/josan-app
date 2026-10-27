@@ -82,7 +82,7 @@ export function isoJahr(d){
   return x.getUTCFullYear();}
 export function excelDate(n){return new Date(Math.round((n-25569)*86400*1000));}
 const dateTagLabel=(d)=>d instanceof Date&&!isNaN(d)?`${String(d.getDate()).padStart(2,"0")}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getFullYear()).slice(2)}`:"";
-export function dateLabel(d){return d instanceof Date&&!isNaN(d)?d.toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit",year:"2-digit"}):"";}
+const DTF_PUFFER=new Map(),REV_PUFFER=new Map();export function datumsFormat(loc,schluessel,opt){const k=String(loc)+"\u0001"+schluessel;let f=DTF_PUFFER.get(k);if(!f){f=new Intl.DateTimeFormat(loc,opt);DTF_PUFFER.set(k,f);}return f;};export function dateLabel(d){return d instanceof Date&&!isNaN(d)?datumsFormat(activeLocale(),"dateLabel",{day:"2-digit",month:"2-digit",year:"2-digit"}).format(d):"";}   // R3.3 P5b : profil Staging (CPU×4) — `toLocaleDateString(loc, opts)` reconstruit un formateur Intl À CHAQUE appel (≈ 90 µs) ; le même formateur, gardé par (langue, site), rend la même chaîne (≈ 2 µs). Les sites passent des champs explicites : aucun défaut implicite ne change.
 // 03.09 (banc zeit-datumsautoritaet ②) — `instanceof Date` est vrai pour une Date
 // INVALIDE : `NaN` traversait les gabarits et `padStart`, et `isoDay` rendait la
 // CLÉ « NaN-NaN-NaN ». Ce n'est pas un formateur d'écran, c'est ce qui DATE ce que
@@ -149,7 +149,7 @@ export function montagVonWeekTag(tag){
   const d=new Date(jahrMo,monMo-1,tagMo);
   return isNaN(d)||d.getMonth()!==monMo-1?null:d;}
 export function weekLabel(w){const m=revDate(w.monday),e=m?new Date(m.getTime()+6*86400000):null;
-  const range=m&&e?`${m.toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit"}).replace(/\.$/,"")}-${e.toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit",year:"2-digit"})}`:w.tag;
+  const range=m&&e?`${datumsFormat(activeLocale(),"weekLabelA",{day:"2-digit",month:"2-digit"}).format(m).replace(/\.$/,"")}-${datumsFormat(activeLocale(),"dateLabel",{day:"2-digit",month:"2-digit",year:"2-digit"}).format(e)}`:w.tag;
   return `${tt("KW")} ${m?String(isoWeek(m)).padStart(2,"0"):"?"} · ${range}`;}
 // 03.09 (banc zeit-datumsautoritaet ③) — `tag` n'était ni validé ni converti :
 // `d.getDate()+"3"` ne s'additionne pas, il CONCATÈNE (10+"3" → "103"), et
@@ -219,7 +219,7 @@ export function dayDate(mon,tag){const m=revDate(mon);if(!m)return null;const t=
 //  ECRIT a l'INSTANT PRESENT se fait par `berlinTag` / `berlinTageDiff`, et
 //  `isoDay` juste au-dessus le nomme desormais aussi (defaut route par L06).
 // ============================================================
-export function revDate(x){if(x instanceof Date)return isNaN(x)?null:x;if(typeof x==="string"){const d=new Date(x);return isNaN(d)?null:d;}return null;}
+export function revDate(x){if(x instanceof Date)return isNaN(x)?null:x;if(typeof x==="string"){let ms=REV_PUFFER.get(x);if(ms===undefined){ms=new Date(x).getTime();if(REV_PUFFER.size>=20000)REV_PUFFER.clear();REV_PUFFER.set(x,ms);}return Number.isNaN(ms)?null:new Date(ms);}return null;}   // R3.3 P5b : la chaîne déjà lue n'est plus re-analysée (profil Staging : dates.js:222 0,4–0,7 s au boot) ; une Date NEUVE à chaque appel, comme avant (l'appelant peut la modifier)
 export const today0=()=>{const t=new Date();t.setHours(0,0,0,0);return t;};
 
 // ------------------------------------------------------------
@@ -465,9 +465,9 @@ export function berlinTageDiff(von,bis){const a=berlinTag(von),b=berlinTag(bis);
   if(!a||!b)return null;
   return Math.round((Date.parse(`${b}T00:00:00Z`)-Date.parse(`${a}T00:00:00Z`))/86400000);}
 export function berlinDatum(iso){const d=revDate(iso);
-  return d?d.toLocaleDateString("de-DE",{timeZone:BERLIN_TZ,day:"2-digit",month:"2-digit",year:"numeric"}):"—";}
+  return d?datumsFormat("de-DE","berlinDatum",{timeZone:BERLIN_TZ,day:"2-digit",month:"2-digit",year:"numeric"}).format(d):"—";}
 export function berlinZeit(iso){const d=revDate(iso);
-  return d?d.toLocaleString("de-DE",{timeZone:BERLIN_TZ,day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}):"—";}
+  return d?datumsFormat("de-DE","berlinZeit",{timeZone:BERLIN_TZ,day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}).format(d):"—";}
 // 03.09 (banc zeit-datumsautoritaet ④) — la clé du mois n'avait aucune serrure. Une
 // Date invalide rendait « NaN-NaN » : App.jsx l.4906 en fait une ENTRÉE DE MENU,
 // l.7663 et l.9683 un seau d'agrégation d'heures et d'euros — de l'argent rangé

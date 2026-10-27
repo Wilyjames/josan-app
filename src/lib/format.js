@@ -1,5 +1,5 @@
 import { activeLocale } from "../i18n.js";
-import { BERLIN_TZ } from "./dates.js";
+import { BERLIN_TZ, datumsFormat } from "./dates.js";
 
 export function emLow(e){return String(e||"").trim().toLowerCase();}
 // 02.09.2026, agents — « L'horodatage de la trace perd son année et son
@@ -13,8 +13,8 @@ export function emLow(e){return String(e||"").trim().toLowerCase();}
 export function tsLabel(ts){const d=new Date(ts);
   if(ts==null||ts===""||isNaN(d.getTime()))return "";
   const opt={timeZone:BERLIN_TZ,hour:"2-digit",minute:"2-digit"};
-  const tag=(x)=>x.toLocaleDateString("de-DE",{timeZone:BERLIN_TZ,day:"2-digit",month:"2-digit",year:"numeric"});
-  const time=d.toLocaleTimeString(activeLocale(),opt);
+  const tag=(x)=>datumsFormat("de-DE","berlinDatum",{timeZone:BERLIN_TZ,day:"2-digit",month:"2-digit",year:"numeric"}).format(x);   // R3.3 P5b : formateur gardé (dates.js `datumsFormat`)
+  const time=datumsFormat(activeLocale(),"tsLabelZeit",opt).format(d);
   return tag(d)===tag(new Date())?time:tag(d)+" "+time;}
 // ---------- Helpers ----------
 const CLEAN_PUFFER=new Map(),PUFFER_MAX=50000,PUFFER_LAENGE=256;const gepuffert=(m,x,f)=>{if(typeof x!=="string"||x.length>PUFFER_LAENGE)return f(x);let r=m.get(x);if(r===undefined){r=f(x);if(m.size>=PUFFER_MAX)m.clear();m.set(x,r);}return r;};const cleanRoh=(x)=>String(x??"").replace(/\s+/g," ").trim();export const clean=(x)=>gepuffert(CLEAN_PUFFER,x,cleanRoh);   // R3.3 P5b : profil Staging (CPU×4) — `clean` 1,6 à 2,9 s de temps propre par vue, appelé en boucle sur les mêmes noms ; même résultat, mis en mémoire (chaînes courtes, borné)
