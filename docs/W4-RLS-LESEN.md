@@ -45,6 +45,9 @@ Bänke:
 | `040300` | **Scharf:** `state:fuelreq`, `state:notation`, `state:fuhrpark`, `state:verwaltung` → je `<bereich>.daten_lesen`. |
 | `040400` | **€ je Person**, siehe die Erläuterung unter der Tabelle. Neue Permissions `lohn.betraege_lesen` (administrator, geschaeftsfuehrung, lohn) und `abschluss.summen_lesen` (alle Serverrollen außer `mitarbeiter`). Alles unscharf. |
 | `040500` | **Scharf:** `state:monatsabschluss`, `state:zeitbefunde`, `#lohndateien` → `lohn.betraege_lesen`. |
+| `040600` | `verlauf_seite` entfernt `details.abweichungCent`/`satzCentProStunde` ohne `lohn.betraege_lesen`. Neue Permission `lohn.saetze_lesen` (Saat = heutige Leser: administrator, GF, lohn, einsatzleiter, qm). `state:lohnsaetze`, `state:lohnkonditionen` und die Tabelle `lohn_stundensaetze` verlangen sie zusätzlich. `app_state_lesbar` lässt die Lesematrix Lohnschlüssel **verengen** (nie erweitern). Scharf; ändert nichts, bis der Admin die Permission entzieht. |
+| `040700` | **Gesundheitsdateien:** `app_state_datei_gesundheit`, Permission `personal.gesundheit_lesen` (administrator, GF, verwaltung, teamleiter, einsatzleiter; nicht qm, Entscheidung 27.10.), Schalter `#gesundheitsdateien` (unscharf). Medizinische Dokumente verlangen zusätzlich `personal.select` (Personalakte). Betroffen sind die AU eines Antrags `typ=krank` (`state:antraege[].fileId`; Eigentümer `maId`, sonst Name) und medizinische Dokumente (`state:personalakte.dokumente[doc].dateiId` → `state:verwaltung.maDokumente[doc]` → Typ `kategorie=medizinisch` oder unbekannt; Eigentümer `mitarbeiterId`). Lesen dürfen nur der eigene MA und Inhaber der Permission. Bucket und `kv_dateien_stand` ziehen mit. |
+| `040800` | **Scharf:** `#gesundheitsdateien`. **Release 3.2**, Branch `fix/r32-gesundheit-scharf` (nicht in 3.1). |
 
 **Zu `040100`, Eigen-Mechanismus:**
 - `app_state_eigen_spec` beschreibt je Schlüssel die Teile, die Regel „das gehört mir“ und die Schreibrechte.
@@ -188,12 +191,25 @@ Heute (vor W4) liest jede angemeldete Rolle alles, außer:
 10. **€ in `state:fuelreq`**: Kraftstoff-Erstattungen und `lohnabzuege` des MA sieht der MA weiter (eigene Teile). Fällt das unter „keine eigenen €-Beträge“? Frage an den Koordinator.
 11. **Wer `abschluss.write` hat, aber nicht `lohn.betraege_lesen`** (nach einer Umkonfiguration), kann den Monat nicht mehr schließen (42501 über den Eigen-Weg). Die Saat vergibt beide Permissions an dieselben drei Rollen.
 
+12. **Gesundheit – Antrags-Entscheidung**:
+   - Die Ansicht „Anträge“ gibt bei einer Krankmeldung die Entscheidung erst frei, wenn die AU geöffnet wurde.
+   - Teamleiter, Einsatzleiter und QM öffnen die AU heute. Ohne `personal.gesundheit_lesen` sehen sie nach `040800` „Datei nicht gefunden“ und können nicht entscheiden. Dasselbe gilt für das Datencenter (Kategorie `au`, Teamleiter).
+   - Entweder bekommen diese Rollen die Permission, oder die Ansicht entscheidet ohne AU-Pflicht für Rollen ohne Recht.
+   - **Entschieden (27.10.):** Teamleiter und Einsatzleiter erhalten `personal.gesundheit_lesen`. QM erhält sie nicht; QM sieht die AU nicht und entscheidet keine Krankmeldungen mehr.
+13. **Gesundheit – Lücken**:
+   - In `state:qualis` stehen auch ärztliche Atteste (z. B. Sehtest G25). Es gibt kein Kategoriefeld, daher bleibt dieser Teil offen.
+   - Die Speicher-Ansicht (master, chefin, lnb) misst gesperrte Dateien als fehlend.
+14. **`lohn.select`-Schlüssel**: Neben den Sätzen tragen auch weitere Schlüssel Beträge (z. B. `state:lohnabschluss`, `state:bueroabschluss`). Das ist noch nicht je Schlüssel geprüft. Mit `040600` kann jeder Lohnschlüssel per Lesematrix-Zeile verengt werden.
+15. **Verlauf im KV**: Die Maske gilt für `verlauf_seite` (Tabellen). `state:eventlog` im KV trägt `abweichungCent` weiter, bis die Zeile `state:eventlog*` scharf ist (nach `read_from.verlauf=tables`).
+
 ## 7. Reihenfolge für den Deploy-Agenten
 
 1. `040000`, `040100`, `040150`, `040200`, `040400`: entziehen niemandem etwas, außer `backup:*` (nur Skripte und master lesen dort) und der (ungelesenen) Tabelle `zeitbefunde`.
 2. **Client-Release mit `src/lib/kvEigen.js` + `src/supabase.js`.** Ohne `040100` fällt der Client lautlos zurück (RPC fehlt → altes Verhalten).
 3. `040300` (scharf). Davor Punkt 4 aus §6 auf Prod lesend messen. Rückweg: `update app_state_lesematrix set scharf=false where grundschluessel in (…)`.
 4. `040500` (scharf, € je Person). Rückweg ebenso (`state:monatsabschluss`, `state:zeitbefunde`, `#lohndateien`).
+5. `040600`, `040700`: ändern heute nichts für niemanden (Saat = heutiger Stand bzw. unscharf).
+6. `040800` (scharf, Gesundheit): erst mit Release 3.2 (`fix/r32-gesundheit-scharf`).
 
 ## 8. Smoke je Rolle (PGlite, echte Repositories)
 

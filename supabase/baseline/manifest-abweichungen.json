@@ -1161,6 +1161,16 @@
       "tabelle:app_state_teilrecht",
       "trigger:app_state.trg_16_app_state_teilrecht"
     ],
+    "20261027040600": [
+      "funktion:app_state_lohn_enger(p_key text)",
+      "koerper:app_state_lesbar(p_key text)",
+      "koerper:app_state_lohn_enger(p_key text)",
+      "policy:lohn_stundensaetze.lohn_stundensaetze_select"
+    ],
+    "20261027040700": [
+      "funktion:app_state_datei_gesundheit(p_key text)",
+      "koerper:app_state_datei_gesundheit(p_key text)"
+    ],
     "20261028030000": [
       "constraint:ansicht_rechte.ansicht_rechte_kopplung_nie",
       "constraint:ansicht_rechte.ansicht_rechte_pkey",
