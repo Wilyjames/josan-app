@@ -2,8 +2,8 @@
 // scripts/w4/lese-schalter.mjs — W4 Lese-Umstellung (27.10.2026) : d'où un
 // domaine miroité se LIT (app_config.read_from["kvs:<d>"]).
 // =============================================================================
-// LIRE (par défaut, transaction read only, Production sauf --staging) :
-//   node scripts/w4/lese-schalter.mjs status [--dom <d>] [--staging]
+// LIRE (transaction read only ; cible toujours explicite) :
+//   node scripts/w4/lese-schalter.mjs status [--dom <d>] --staging | --ref <ref>
 //
 // ÉCRIRE — Deploy-Agent seulement, référence EN TOUTES LETTRES et --ja :
 //   … form       --dom <d> --ref <ref> --ja   pose la forme de chaque clé (backfill, idempotent)
@@ -105,7 +105,13 @@ async function main() {
   const geste = argv[0] || "status";
   const dom = opt("--dom");
   if (geste === "status") {
-    const ref = argv.includes("--staging") ? STAGING : PRODUKTION;
+    // 27.10.2026 : plus de cible implicite — sans --staging ni --ref, la lecture visait la Production (remarque du Deploy-Agent)
+    const ref = argv.includes("--staging") ? STAGING : opt("--ref");
+    if (![PRODUKTION, STAGING].includes(ref)) {
+      console.error("status exige une cible : --staging, ou --ref <référence du projet>.");
+      process.exitCode = 2;
+      return;
+    }
     console.log("Umgebung:", ref === STAGING ? "Staging" : "Produktion");
     for (const z of await sql(ref, sqlFuer("status", dom), { lesen: true })) {
       let par = "";
@@ -151,7 +157,7 @@ async function main() {
     console.log("read_from", LESE_PRAEFIX + dom, "=", z.r == null ? "kv (entfernt)" : z.r);
     return;
   }
-  console.error("usage : status [--dom d] [--staging] | form|quittieren --dom d --ref r --ja | schalten --dom d --modus kv|dual|tables --ref r --ja");
+  console.error("usage : status [--dom d] --staging|--ref r | form|quittieren --dom d --ref r --ja | schalten --dom d --modus kv|dual|tables --ref r --ja");
   process.exit(2);
 }
 

@@ -12,7 +12,7 @@ Der KV (`app_state`) bleibt der Schreibweg und der Rückweg, bis der Inhaber das
 | Lesetür (DB) | `supabase/migrations/20261027060000_w4_kv_lesen_tabellen.sql` | `kv_tabellen_lesen(keys[])`: eine RPC je Liste; dazu `kv_lese_quellen`, `kv_lese_form` (+ Trigger `trg_96_kv_lese_form`), `kv_lese_paritaet`, `kv_lese_abweichungen` |
 | Lesepfad (Client) | `src/data/kvTabellenLesen.js`, `src/supabase.js` (`get`, `getViele`) | Schlüssel einer offenen Domäne in `dual`/`tables` gehen über die Tür, alle anderen über `app_state` wie bisher |
 | Messung | `scripts/w4/lese-messung.mjs` | vor dem Einspielen: lässt sich der KV-Wert aus seinen Entitäten zusammensetzen? (nur lesend, nur Zahlen) |
-| Schalter | `scripts/w4/lese-schalter.mjs` | `status` (lesend) · `form` · `quittieren` · `schalten --modus dual\|tables\|kv` (nur Deploy-Agent, `--ref` + `--ja`) |
+| Schalter | `scripts/w4/lese-schalter.mjs` | `status` (lesend, Ziel immer ausdrücklich: `--staging` oder `--ref`) · `form` · `quittieren` · `schalten --modus dual\|tables\|kv` (nur Deploy-Agent, `--ref` + `--ja`) |
 | Bänke | `src/__tests__/w4/` | PGlite: jede Domäne × 16 Rollen (44 × 16, 1312 Fälle), Lesen aus Tabelle == KV, verweigert == verweigert; Gardes; Skript-SQL. Unit: Client-Weg |
 
 **Schalter:** `app_config.read_from["kvs:<domäne>"]` = `kv` (Standard) | `dual` | `tables`.
@@ -156,7 +156,7 @@ eigene Prod-Messung war in dieser Sitzung nicht freigegeben). Struktur: Staging-
 3. Je Domäne (Reihenfolge Gruppe A → B → C):
    `lese-schalter.mjs form --dom <d> --ref <ref> --ja` → Lese-Parität `gleich = schluessel`, `abweichend = form_fehlt = 0`;
    `quittieren` (setzt `quittiert_am`, nur bei Spiegel-Parität 0);
-   `schalten --modus dual` → Smoke-Rundgang aller Rollen → `status --dom <d>` 0 Abweichungen;
+   `schalten --modus dual` → Smoke-Rundgang aller Rollen → `status --dom <d> --ref <ref>` 0 Abweichungen;
    `schalten --modus tables` (verweigert ohne vorheriges dual oder bei Abweichungen seit dual).
 4. Rückweg jederzeit: `schalten --dom <d> --modus kv --ref <ref> --ja` (Browser folgen binnen 5 min).
 
