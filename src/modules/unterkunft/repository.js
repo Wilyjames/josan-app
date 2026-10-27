@@ -30,7 +30,7 @@ import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
   hausKonflikte, hausWarnungText,
   // 05.09.2026 · S98 — la relance 168 h : la règle vit dans logic.js, cette
   // porte ne fait que l'appliquer et sonner.
-  nachfassLage, nachfassFaelligAm, NACHFASS_STUNDEN } from "./logic.js";
+  nachfassLage, nachfassFaelligAm, NACHFASS_STUNDEN, vertragStornoFehler, vertragStorniert, VERTRAG_STORNIERT } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
 // Ordre du 24.10 : la Weg-Toleranz du Tankgeld, lue à la PORTE du module
 // Kraftstoff et injectée dans les Regeln de l'Entscheidung à la lecture —
@@ -1516,6 +1516,7 @@ const _vertraege = {
     const alt = await _vertraege.liste();
     const v = alt.find((x) => x.id === id);
     if (!v) throw new Error("Vertrag nicht gefunden.");
+    if (vertragStorniert(v)) throw new Error("Ein stornierter Vertrag wird nicht beendet.");
     const ende = bis || heuteIso();
     // 03.09.2026, agents (R13 · A5 / T-integrite) — la troisieme porte de la
     // meme famille. `vertragFehler` refuse une fin avant le debut ; `beenden`
@@ -1567,6 +1568,32 @@ const _vertraege = {
         text: `${vertragBezeichnung(v, haus)}: beendet zum ${ende}.`, ziel: { view: "unterkunft" } });
     return nv;
   },
+
+  /** R33 · décision du 27.10 — L'ANNULATION AVANT LE DÉBUT. Rien ne se
+   *  supprime (règle 13) : le contrat reste lisible, « Storniert », sans Soll
+   *  (`vertragAktivAm` l'écarte), motif Pflicht, trace et avis. */
+  async stornieren(id, grund, akteur, clientRequestId = null) {
+    const alt = await _vertraege.liste();
+    const v = alt.find((x) => x.id === id);
+    const ruf = clean(clientRequestId) || null;
+    if (v && ruf && v.storniertClientRequestId === ruf) return v;
+    if (!clean(grund)) throw new Error("Grund der Stornierung ist Pflicht.");
+    const fehler = vertragStornoFehler(v, heuteIso(), await _zahlungenNeu.liste());
+    if (fehler) throw new Error(fehler);
+    const nv = { ...v, status: VERTRAG_STORNIERT, storniertAm: heuteIso(), storniertGrund: clean(grund),
+      storniertVorherStatus: v.status || "Aktiv", ...(ruf ? { storniertClientRequestId: ruf } : {}) };
+    await sSet(UNTERKUNFT_VERTRAG_KEY, { vertraege: alt.map((x) => (x.id === id ? nv : x)) });
+    await logEreignis({ domaene: "unterkunft", aktion: "vertrag_storniert", akteur,
+      grund: clean(grund), ref: id, vorher: `${v.status || "Aktiv"} · ab ${v.von}`, nachher: VERTRAG_STORNIERT });
+    invalidiere();
+    const haus = (await _roh.liste()).find((x) => x.id === v.unterkunftId);
+    for (const drole of UNTERKUNFT_VERTRAG_EMPFAENGER)
+      await melde({ an: "dispo:" + drole, typ: "unterkunft_vertrag_storniert", prioritaet: "info",
+        titel: "Unterkunft-Vertrag storniert",
+        text: `${vertragBezeichnung(v, haus)}: vor Beginn (${v.von}) storniert — ${clean(grund)}.`,
+        ziel: { view: "unterkunft" } });
+    return nv;
+  },
 };
 export const unterkunftVertragRepository =
   seriellesRepository(UNTERKUNFT_VERTRAG_KEY, _vertraege, { nurLesen: ["liste"],
@@ -1613,7 +1640,7 @@ const _zahlungenNeu = {
   /** @rueckweg loeschen — une échéance du plan se retire. */
   async planErzeugen(vertragId, bisMonat, akteur) {
     const v = (await _vertraege.liste()).find((x) => x.id === vertragId);
-    if (!v) throw new Error("Vertrag nicht gefunden.");
+    if (!v) throw new Error("Vertrag nicht gefunden."); if (vertragStorniert(v)) throw new Error("Ein stornierter Vertrag hat keinen Zahlungsplan.");
     const proxy = { vertragsBeginn: v.von, vertragsEnde: v.bis, belegungen: [], zahlungen: [] };
     // LOT 524 (09.10.2026, audit LAUF 3, classe B) : LE MOIS CLOS EST SAUTE,
     // PAS LA SUITE. Mesure au code : `planen` refuse un mois clos (verrou du

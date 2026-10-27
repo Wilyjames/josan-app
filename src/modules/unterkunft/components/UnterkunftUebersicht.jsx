@@ -305,7 +305,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
     const warnTage = Number.isFinite(warnZahl) && warnZahl >= 0 ? warnZahl : 60;
     const out = [];
     for (const v of vertraege || []) {
-      if ((v.status || "Aktiv") === "Beendet") continue;
+      if ((v.status || "Aktiv") === "Beendet" || v.status === "Storniert") continue;
       const haus = unterkuenfte.find((u) => u.id === v.unterkunftId);
       const rest = v.bis ? Math.round((new Date(v.bis + "T00:00:00") - new Date(tag + "T00:00:00")) / 86400000) : null;
       if (rest != null && rest >= 0 && rest <= warnTage)

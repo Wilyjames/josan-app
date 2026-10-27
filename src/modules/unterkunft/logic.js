@@ -494,7 +494,7 @@ export function maUnterkunftAm(unterkuenfte, maIdOderName, datum) {
  *  `quelle: "vertrag"` quand la collection répond, `"fiche"` pour le repli. */
 export function vertragsZeitraum(u, vertraege = null, datum = new Date()) {
   const eigene = (vertraege || []).filter((v) => v && v.unterkunftId === (u && u.id)
-    && clean(v.status) !== "Beendet");
+    && clean(v.status) !== "Beendet" && !vertragStorniert(v));
   if (eigene.length) {
     // ============================================================
     //  BUGS-947 · S198-4 — LE REPLI PRÉFÉRAIT L'AVENIR AU PASSÉ.
@@ -1342,7 +1342,7 @@ export function vertragAktivAm(vertraege = [], unterkunftId, datum = new Date())
   // (Altbestand) bleibt aus.
   const passend = (vertraege || []).filter((v) => v && v.unterkunftId === unterkunftId
     && zeitraumUeberlappt(v.von, v.bis, heute, heute)
-    && (clean(v.status) !== "Beendet" || !!tag(v.bis)));
+    && (clean(v.status) !== "Beendet" || !!tag(v.bis)) && !vertragStorniert(v));
   return passend.sort((a, b) => String(b.von || "").localeCompare(String(a.von || "")))[0] || null;
 }
 
@@ -1745,6 +1745,26 @@ export function anteilSummeFehler(zuordnungen = [], kandidat = null) {
   const summe = R2(mitAnteil.reduce((s, z) => s + (+z.anteilProzent || 0), 0));
   if (summe === 100) return null;
   return `Manuelle Anteile müssen zusammen 100 % ergeben — aktuell ${summe} %.`;
+}
+
+/** R33 · DÉCISION DU 27.10 — « VERTRAG STORNIEREN ». Un contrat qui n'a pas
+ *  COMMENCÉ ne peut pas être « beendet » (la fin tomberait avant le début) et
+ *  ne se supprime pas (règle 13). Il s'annule : status « Storniert », jamais
+ *  de Soll, motif Pflicht, trace au Verlauf. */
+export const VERTRAG_STORNIERT = "Storniert";
+export const vertragStorniert = (v) => clean(v && v.status) === VERTRAG_STORNIERT;
+
+/** Peut-on annuler ce contrat AUJOURD'HUI ? Le message allemand, ou null.
+ *  `heute` = jour ISO de Berlin. */
+export function vertragStornoFehler(v, heute, zahlungen = []) {
+  if (!v) return "Vertrag nicht gefunden.";
+  if (vertragStorniert(v)) return "Vertrag ist bereits storniert.";
+  if (clean(v.status) === "Beendet") return "Ein beendeter Vertrag wird nicht storniert.";
+  if (!tag(v.von) || !(tag(v.von) > tag(heute)))
+    return "Stornieren nur vor Vertragsbeginn — ein laufender Vertrag wird beendet.";
+  if ((zahlungen || []).some((z) => z && z.vertragId === v.id && +z.betragIst > 0))
+    return "Für diesen Vertrag sind bereits Zahlungen erfasst — erst korrigieren.";
+  return null;
 }
 
 export function vertragFehler(v) {
