@@ -34,7 +34,7 @@ const fs = (h) => (Math.round((+h || 0) * 100) / 100).toLocaleString("de-DE");
  *  imprime une PLAGE HORAIRE à côté d'un EURO ; les deux doivent venir de la
  *  même durée. La porte de paie lisait déjà le réel, ce Nachweis lisait le
  *  plan : 4 h · 88,00 € contre 7,5 h · 165,00 € pour la même Schicht. */
-export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, befund = null }) {
+export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, befund = null, sonderfaelle = undefined }) {
   const [name, setName] = useState("");
   const [monat, setMonat] = useState(monthKey(new Date()));
   // Wortlaut n°143 (09.08) : « un mitarbeiter qui travaille au bureau peut
@@ -203,7 +203,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
     return nachweisMonat({ monat, name: ma.name, sd, einsaetze, ist, befund,
       kategorien: aufteilung.baustelleKategorien, azkVormonat,
       azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: "baustelle" }) });
-  }, [ma, monat, sd, einsaetze, ist, befund, aufteilung, azkVormonat, nurBuero, quellen]);
+  }, [ma, monat, sd, einsaetze, ist, befund, aufteilung, azkVormonat, nurBuero, quellen, sonderfaelle]);   // R3.3 : nachweisMonat lit le drapeau des Sonderfaelle — la carte chargée relance le calcul
 
   const nBuero = useMemo(() => {
     if (!ma || !bueroTage.length) return null;
@@ -436,7 +436,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                       <td className="r tnum" data-lbl={tt("Summe")}>{x.summe ? euro(x.summe) : "—"}</td></tr>);
                   })}
                   <tr><td className="b" data-lbl={tt("Funktion")}>{tt("Lohnkosten-Std. + Zulagen")}</td><td /><td />
-                    <td className="r tnum b" data-lbl={tt("Summe")}>{euro(n.lohnkosten.stdUndZulagen)}</td></tr>{n.lohnkosten.mindest ? (<tr><td data-lbl={tt("Funktion")}>{mindestLabel(n.lohnkosten)}</td><td /><td /><td className="r tnum" data-lbl={tt("Summe")}>{euro(n.lohnkosten.mindest)}</td></tr>) : null}
+                    <td className="r tnum b" data-lbl={tt("Summe")}>{euro(n.lohnkosten.stdUndZulagen)}</td></tr>{n.lohnkosten.mindest ? <tr><td data-lbl={tt("Funktion")}>{mindestLabel(n.lohnkosten)}</td><td className="r tnum" data-lbl={tt("Total (h)")}>{n.lohnkosten.mindestMin ? fh(n.lohnkosten.mindestMin / 60) : "—"}</td><td className="r tnum" data-lbl={tt("Menge (€)")}>—</td><td className="r tnum" data-lbl={tt("Summe")}>{euro(n.lohnkosten.mindest)}</td></tr> : null}
                   {/* BEFUND LNS-005 : la MÊME étiquette qu'au PDF (`vmaLabel`),
                       donc la même vérité sur les deux surfaces — en régime
                       « hinweis » la ligne s'annonce comme information et le

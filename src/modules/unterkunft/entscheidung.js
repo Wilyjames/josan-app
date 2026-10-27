@@ -678,7 +678,7 @@ export function dringlichkeit({ abfahrtDatum = "", heute = "", tageInFolge: tif 
   // place, et ne doit donc pas monter l'urgence.
   if (freiePlaetze === 0) gruende.push("kein freier Platz in den eigenen Unterkünften");
   const ers = ersparnis && ersparnis.empfehlung === "unterkunft" ? ersparnis : null;
-  if (ers) gruende.push(`Ersparnis ${euro(ers.ersparnisEuro)} (${ers.ersparnisProzent} %)`);
+  if (ers) gruende.push(`Ersparnis ${euro(ers.ersparnisEuro)} (${String(ers.ersparnisProzent).replace(".", ",")} %)`); // R33 : la virgule allemande
   const nah = tageBis <= vorlauf;
   const stufe = !gruende.length ? "keine"
     : (nah && gruende.length >= 3 ? "hoch" : (gruende.length >= 2 ? "mittel" : "niedrig"));

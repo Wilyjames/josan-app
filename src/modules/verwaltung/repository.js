@@ -2222,7 +2222,7 @@ const kv = {
     // SES jours ; les autres attendent dans `genommenJahre`, prêts à être
     // repris quand le compte passera à cette année-là (le report du 30.03 part
     // sinon d'un solde faux).
-    const jahrKonto = +konto.jahr || +String(von).slice(0, 4) || new Date().getFullYear();
+    const jahrKonto = +konto.jahr || new Date().getFullYear();   // r33 (V2) : sans année posée, le compte est celui de l année EN COURS — plus l année du premier congé, qui faisait disparaître les jours de l année courante
     const jeJahr = jahreVonTagen(tageListe);
     const eigene = jeJahr[String(jahrKonto)] || 0;
     const fremdeJahre = { ...(konto.genommenJahre || {}) };
@@ -2804,7 +2804,7 @@ const kv = {
     // Wilfrid) : ce qui revient revient à l'ANNÉE d'où c'était parti. Les
     // jours d'une autre année rentrent dans leur propre poche, pas dans le
     // droit du compte.
-    const jahrKonto = +konto.jahr || +String(eintrag.von || "").slice(0, 4) || new Date().getFullYear();
+    const jahrKonto = +konto.jahr || new Date().getFullYear();   // r33 (V2) : la même année que la réservation
     // les jours qui reviennent VRAIMENT au compte : ceux de l'entrée annulée
     // qu'aucun Antrag restant n'a hérités (`plan.umbuchung`).
     const umgebucht = new Set(Object.values(plan.umbuchung).flat());

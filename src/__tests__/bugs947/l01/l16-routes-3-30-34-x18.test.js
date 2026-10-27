@@ -131,6 +131,10 @@ describe("X18 — les compteurs du Cockpit sont filtres par role", () => {
     for (const c of corps) {
       expect(c, c).toContain('a.typ==="tausch"||a.typ==="vorschuss"');
       expect(c, c).toContain('drole==="lohn"');
+      // 27.10.2026 · R3.3 F1 (Inhaber via Koordinator) : le Lohn n'est plus
+      // EXCLU — il voit Urlaub et Krank (n°96, sonder.antrag_urlaub). La règle
+      // reste la MÊME des deux côtés : Zähler = Liste.
+      expect(c, c).toContain('if(drole==="lohn")return a.typ==="urlaub"||a.typ==="krank";');
       expect(c, c).toMatch(/\?\(a\.typ==="urlaub"\|\|a\.typ==="krank"\):true;/);
     }
     // La dedoublonner demande de realigner des lignes : c'est un geste

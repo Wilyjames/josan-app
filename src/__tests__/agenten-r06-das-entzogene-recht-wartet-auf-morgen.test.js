@@ -315,8 +315,10 @@ describe("R06 · A12 — ce qui est DÉJÀ acquis, et qu'il ne faut pas défaire
     // monte parce qu'un droit lui a été DONNÉ — celui de dire qu'elle a vu
     // quelque chose qui ne va pas. Les deux autres sont absents de cette liste,
     // et leur absence est la preuve que le cloisonnement tient.
+    // 27.10.2026 R3.3 Inhaber-Entscheid : + « lohnkosten_ablage » — le droit de DÉPOSER l agregat des
+    // coûts salariaux par chantier (state:lohnkosten) lui est DONNÉ ; un domaine neuf, rien d autre ne bouge.
     expect(schreibt).toEqual(["durchfuehrung", "zeitbefund", "abschluss", "buero", "dateien",
-      "lohn", "lohn_abzuege", "lohn_export", "dokumentation",
+      "lohnkosten_ablage", "lohn", "lohn_abzuege", "lohn_export", "dokumentation",
       "antraege", "abwesenheit", "nachrichten", "koordination", "akte", "dokument-senden",
       "nichtkonformitaet_melden", "meldungen", "lesequittung"]);
     for (const eng of ["nichtkonformitaet", "nichtkonformitaet_abschluss"]) {

@@ -22,7 +22,7 @@ import { statusWirkung } from "../../lib/lohn.js";
 import { isRegStorno, istSammelZeile, doppelteZuordnung, doppeltMitFuer,
   manuelleRechnungenFuer } from "../../lib/geld.js";
 import { clean } from "../../lib/format.js";
-import { revDate } from "../../lib/dates.js";
+import { revDate, dayDate, isoDay } from "../../lib/dates.js";
 
 // ------------------------------------------------------------
 //  Prédicats sur une ligne du Rechnungsausgang (rechnreg.rows)
@@ -358,6 +358,44 @@ export function ausgangNummern(rechnreg) {
     .sort((a, b) => String(b.nr).localeCompare(String(a.nr), undefined, { numeric: true }));
 }
 
+/** R3.3 — Le sélecteur « Rechnung zuordnen … » d'une Baustelle : d'abord ses
+ *  candidats, puis le reste du registre — Storno exclus des deux, comme dans
+ *  `ausgangNummern`. Les candidats (`e.kandidaten`) portent TOUTES les lignes
+ *  du registre pour cette Baustelle, Storno compris : le premier, présélectionné,
+ *  pouvait être une facture stornée, et la Zuordnung retombait aussitôt en
+ *  « Zugeordnete Rechnung ist storniert ». Gutschriften ebenso (Koordinator).
+ *  Rend `{ kand, rest, vorwahl }`. */
+export function rechnungAuswahl(e, rows) {
+  // Koordinator-Entscheid : eine Gutschrift ist keine Rechnung, auf die man
+  // ein RE setzt — sie bleibt aus dem Wähler wie Storno.
+  const gueltig = (r) => r && r.nr != null && String(r.nr).trim() !== "" && !istStorno(r) && !istGutschrift(r);
+  const kand = ((e && e.kandidaten) || []).filter(gueltig);
+  const kandNr = new Set(kand.map((r) => clean(r.nr)));
+  const stornoNr = new Set(((e && e.kandidaten) || []).filter((r) => r && !gueltig(r)).map((r) => clean(r.nr)));
+  const rest = (rows || []).filter((r) => gueltig(r) && !kandNr.has(clean(r.nr)) && !stornoNr.has(clean(r.nr)));
+  return { kand, rest, vorwahl: kand[0] ? clean(kand[0].nr) : "" };
+}
+
+/** R3.3 · Koordinator-Entscheid — DER BEZUG EINER GUTSCHRIFT. Das Register
+ *  hat keine eigene Spalte dafür. Gelesen wird : (1) eine Rechnungsnummer des
+ *  Registers, die im Status oder im Baustellen-Text der Gutschrift steht
+ *  (« Gutschrift zu 26001 ») ; sonst (2) die Rechnungen derselben A-Nummer
+ *  (weder Storno noch Gutschrift). Rend die Nummern, `[]` wenn unbekannt —
+ *  nie eine erfundene. */
+export function gutschriftBezug(row, rows) {
+  if (!row) return [];
+  const eigene = clean(row.nr);
+  const andere = (rows || []).filter((r) => r && clean(r.nr) && clean(r.nr) !== eigene && !istStorno(r) && !istGutschrift(r));
+  const text = `${row.status || ""} ${row.baustelle || ""}`;
+  // Die Nummer als ganzes Wort : « 2600 » steckt nicht in « 26001 ».
+  const nennt = (nr) => text.split(/[^\w-]+/).some((w) => w === nr);
+  const genannt = andere.filter((r) => nennt(clean(r.nr)));
+  if (genannt.length) return [...new Set(genannt.map((r) => clean(r.nr)))];
+  const a = new Set(rowAnrs(row).map((x) => x.toLowerCase()));
+  if (!a.size) return [];
+  return [...new Set(andere.filter((r) => rowAnrs(r).some((x) => a.has(x.toLowerCase()))).map((r) => clean(r.nr)))];
+}
+
 // ------------------------------------------------------------
 //  Einsatzzeitraum PORTÉ PAR LA RECHNUNG (Wortlaut §88 : « si le Rechnung a un
 //  Leistungszeitraum il doit pouvoir saisir le einsatzzeitraum et l'attribuer a
@@ -440,3 +478,19 @@ export const RECHNUNG_VERLAUF = {
   rechnung_vorschlag_abgelehnt: { label: "Rechnungs-Vorschlag abgelehnt", ic: "€", farbe: "slate" },
   rechnung_vorschlag_wiederhergestellt: { label: "Rechnungs-Vorschlag wiederhergestellt", ic: "€", farbe: "blue" },
 };
+
+// ------------------------------------------------------------
+//  R3.3 — DIE GRENZEN DER ZEILE, AUS IHRER WOCHE. Nach « Bestätigen & RE
+//  setzen » (und der manuellen Zuordnung) sucht der Hook dieselbe Baustelle
+//  mit derselben A-Nummer in ANDEREN Kästen (`boxenGleicherBaustelle`). Die
+//  Zeile aus `baustellenDerWoche` trägt aber kein `von`/`bis` : ohne Grenze
+//  setzte EINE Rechnung den RE-Haken auf jede Woche dieser Baustelle —
+//  vergangene, künftige, abgeschlossene Monate — ohne Rechnungsnummer.
+//  Die Grenze ist die Woche der Zeile (ihre zählenden Tage) ; ohne Tage keine.
+// ------------------------------------------------------------
+export function zeileZeitraum(week, zeile) {
+  const t = (zeile && Array.isArray(zeile.tage) ? zeile.tage : []).filter((d) => Number.isInteger(d));
+  if (!week || !week.monday || !t.length) return null;
+  const von = dayDate(week.monday, Math.min(...t)), bis = dayDate(week.monday, Math.max(...t));
+  return von && bis ? { von: isoDay(von), bis: isoDay(bis) } : null;
+}

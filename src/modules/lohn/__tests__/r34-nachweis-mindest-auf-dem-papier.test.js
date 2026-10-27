@@ -50,14 +50,14 @@ describe("R34 · Aufstockung 8 h im Lohnkosten-Panel", () => {
     expect(nachweisVorlageDaten(n).lohnkosten.mindest).toBe(18);
   });
   it("das PDF druckt die Zeile mit Tagen und Betrag", () => {
-    const z = zeile(/^Mindestverguetung 8 h/);
+    const z = zeile(/^Mindestverg(ü|ue)tung 8 h/);   // 27.10.2026 R3.3 (Merge mit B) : un seul libellé écran = PDF, avec son ü (winAnsiSchuetzen)
     expect(z, JSON.stringify(zeilen)).toBeTruthy();
     expect(zeilen.flat().join(" ")).toContain("(Aufstockung) · 2 Tage");
     expect(zahl(z[z.length - 1])).toBe(18);
   });
   it("Gesamt = Std.+Zulagen + Aufstockung + ausgezahlte VMA, alles aus dem Papier gelesen", () => {
     const std = zahl(zeile(/^Lohnkosten-Std\./).at(-1));
-    const mi = zahl(zeile(/^Mindestverguetung/).at(-1));
+    const mi = zahl(zeile(/^Mindestverg(ü|ue)tung/).at(-1));
     const ges = zahl(zeile(/^Lohnkosten-Gesamt/).at(-1));
     expect(n.lohnkosten.vmaHinweis).toBe(true); // VMA zählt nicht
     expect(Math.round((std + mi) * 100) / 100).toBe(ges);
@@ -65,6 +65,6 @@ describe("R34 · Aufstockung 8 h im Lohnkosten-Panel", () => {
   it("ohne kurzen Tag keine Zeile (kein 0,00-Eintrag)", () => {
     const m = nachweisMonat({ monat: "2026-10", name: NAME, sd: SD, kategorien: [], einsaetze: [mk("2026-10-28", "06:00", "15:00", 510)] });
     expect(m.lohnkosten.mindest || 0).toBe(0);
-    expect(nachweisVorlageDaten(m).lohnkosten.mindest).toBe(0);
+    expect(nachweisVorlageDaten(m).lohnkosten.mindest || 0).toBe(0);   // 27.10.2026 R3.3 (Merge mit B) : ohne Aufstockung fehlt das Feld ganz (r33-e2) — kein 0,00 auf dem Papier
   });
 });

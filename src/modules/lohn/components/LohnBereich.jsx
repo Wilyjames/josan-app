@@ -67,7 +67,7 @@ import { maPlanbarFuerEinsaetze } from "../../verwaltung/logic.js";
 // porte déjà cette réponse (le même catalogue de codes, posé par Verwaltung,
 // lu par `maPlanbar`/`nichtPlanbar`) ; il ne manquait qu'à l'écran de la lire.
 import { funktionenVon } from "../../verwaltung/logic.js";
-import { useLohnKonfig, useLohnVorschauQuellen } from "../hooks.js";
+import { useLohnKonfig, useLohnVorschauQuellen, useLohnSonderfaelle } from "../hooks.js"; import { AZK_KORREKTUR_KEY } from "../azk.js";
 // Wortlaut 25.07 (24) : les coupures carburant remontent dans la paie et se
 // tranchent ici — la confirmation remet le compte du Mitarbeiter à zéro.
 import LohnabzuegeTab from "./LohnabzuegeTab.jsx";
@@ -300,7 +300,7 @@ function PeriodSwitch({ periode, setPeriode, anker, setAnker }) {
 // ============================================================
 //  1) LOHN-MONAT AUTOMATISCH
 // ============================================================
-function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, goto, onZiel, lnState = {}, fremdJeWoche = [], monatZiel = null,
+function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, goto, onZiel, lnState = {}, fremdJeWoche = [], monatZiel = null, sonderfaelle = undefined,
   // S06 (KONF2) : les jours de chantier actifs avec leur clé de LN et leur
   // date. Ils arrivent tout faits de `LohnBereich` — le banc voisin
   // `agenten-r01-monatstab-freier-bezeichner` ② interdit le mot `data` nu
@@ -436,8 +436,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   const kategorienJeMa = useMemo(() => kategorienJeMaFuer(mk), [kategorienJeMaFuer, mk]);
 
   const res = useMemo(
-    () => berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: mk, statusMap, kategorienJeMa, befund }),
-    [einsaetze, sd, konfig, ist, mk, statusMap, kategorienJeMa, befund]
+    () => berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: mk, statusMap, kategorienJeMa, befund, sonderfaelle }),
+    [einsaetze, sd, konfig, ist, mk, statusMap, kategorienJeMa, befund, sonderfaelle]
   ); const konstatOffenAnzahl = useMemo(() => konstatOffenImMonat({ einsaetze, konfig, ist, befund, monat: mk, statusMap }), [einsaetze, konfig, ist, befund, mk, statusMap]); const bstStand = useMemo(() => bestaetigungsStandImMonat({ einsaetze, monat: mk, fremdJeWoche }), [einsaetze, mk, fremdJeWoche]);   // 27.10.2026 : D2, ce que la paie retient, dit au Prüfassistent ; Smoke R3 : et pourquoi 0 Einsätze
 
   // P8 : l'état du mois — ce qui reste ouvert avant de pouvoir le fermer.
@@ -546,8 +546,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   }, [mk, imFenster]);
   const vormonatRes = useMemo(() => (vormonat   // E, 26.10.2026 : le mois précédent se calcule UNE fois — le Brutto de la comparaison et la mémoire du Prüfassistent lisent le même objet
     ? berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: vormonat, statusMap,
-      kategorienJeMa: kategorienJeMaFuer(vormonat), befund })
-    : null), [vormonat, einsaetze, sd, konfig, ist, statusMap, kategorienJeMaFuer, befund]); const vormonatBrutto = vormonatRes ? vormonatRes.summe.brutto : null;
+      kategorienJeMa: kategorienJeMaFuer(vormonat), befund, sonderfaelle })
+    : null), [vormonat, einsaetze, sd, konfig, ist, statusMap, kategorienJeMaFuer, befund, sonderfaelle]); const vormonatBrutto = vormonatRes ? vormonatRes.summe.brutto : null;
   // 07.10.2026 · SMART v2 §7.5.6 — LA MÉMOIRE DU PRÜFASSISTENT : les deux mois
   // d'avant, calculés par la MÊME fonction que le mois courant. Sans mois
   // précédent (premier mois de la liste), la liste est vide et la mémoire
@@ -557,9 +557,9 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     return [eins, vorMonat(eins)].filter(imFenster).map((m) => ({
       monat: m,
       res: m === vormonat && vormonatRes ? vormonatRes : berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: m, statusMap,
-        kategorienJeMa: kategorienJeMaFuer(m), befund }),
+        kategorienJeMa: kategorienJeMaFuer(m), befund, sonderfaelle }),
     }));
-  }, [mk, imFenster, einsaetze, sd, konfig, ist, statusMap, kategorienJeMaFuer, befund, vormonat, vormonatRes]);
+  }, [mk, imFenster, einsaetze, sd, konfig, ist, statusMap, kategorienJeMaFuer, befund, vormonat, vormonatRes, sonderfaelle]);
 
   // Cahier §12 (Bloc 4.5) : un document bloquant gèle AUSSI la libération du
   // salaire — la ligne du MA le dit en rouge, avec le nom du document.
@@ -1429,7 +1429,7 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
 // ============================================================
 //  2) MITARBEITER-VERLAUF (base d'export §24)
 // ============================================================
-function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befund = null }) {
+function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befund = null, sonderfaelle = undefined }) {
   // Bloc 11 : la recherche globale filtre le sélecteur du Verlauf. Le nom
   // EFFECTIF est dérivé au rendu (pas de setState dans un effet) : si la
   // recherche exclut le nom choisi, le premier de la liste filtrée prend.
@@ -1535,8 +1535,8 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
   }, [antraegeQ.data, vwQ.data, sd, name, einsaetze]);
 
   const verlauf = useMemo(
-    () => maVerlauf({ einsaetze, sd, konfig, ist, name, periode, statusMap, abzuegeJeKey, kategorien, abzugMonate, befund }),
-    [einsaetze, sd, konfig, ist, name, periode, statusMap, abzuegeJeKey, kategorien, abzugMonate, befund]
+    () => maVerlauf({ einsaetze, sd, konfig, ist, name, periode, statusMap, abzuegeJeKey, kategorien, abzugMonate, befund, sonderfaelle }),
+    [einsaetze, sd, konfig, ist, name, periode, statusMap, abzuegeJeKey, kategorien, abzugMonate, befund, sonderfaelle]
   );
   const detail = useMemo(
     () => maMonatDetail({ einsaetze, sd, konfig, ist, name, monat: monthKey(anker), statusMap }),
@@ -1623,12 +1623,12 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
       // Stammsatz a disparu (BueroTab.jsx l.530 et l.829) : même module,
       // même fait, et elle vit dans les cinq langues.
       if (!ma) { toast && toast(tt("Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt.")); return; }
-      const [antraege, verwaltung, merk, buero, bkonfig] = await Promise.all([
+      const [antraege, verwaltung, merk, buero, bkonfig, azkAlle] = await Promise.all([   // R3.3 : + les corrections AZK, comme l écran du Nachweis
         sGet("state:antraege", []), sGet("state:verwaltung", {}),
         sGet("state:nachweis", {}), bueroRepository.liste(),
         // n°143 : le Soll du document Büro vient de SES Konditionen — sans lui,
         // la série jugerait les heures de bureau contre le contrat de chantier.
-        bueroRepository.konfigListe(),
+        bueroRepository.konfigListe(), sGet(AZK_KORREKTUR_KEY, []),
       ]);
       // n°277 : les mois de la série sont ceux des Einsätze ET ceux des jours
       // Büro validés. Un mois où le Mitarbeiter n'a fait QUE du bureau a bel et
@@ -1697,7 +1697,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
       // il compte donc les heures réellement constatées, jamais le plan.
       // n°277 : …et c'est bien « le MÊME » : deux documents par mois quand le
       // Mitarbeiter a fait les deux, jamais un total commun.
-      const ns = nachweisReihe({ name, sd, einsaetze, kategorienVon, merk, maId: ma.id, monate, ist, bueroSoll });
+      const ns = nachweisReihe({ name, sd, einsaetze, kategorienVon, merk, maId: ma.id, monate, ist, bueroSoll, befund, azkKorrekturen: (Array.isArray(azkAlle) ? azkAlle : []).filter((k) => k && String(k.maId) === String(ma.id)) });   // R3.3 : le MÊME document que l écran — décompte (befund) et corrections AZK compris
       const { nachweisVerlaufPdfErzeugen } = await import("../nachweisPdf.js");
       await nachweisVerlaufPdfErzeugen(ns);
       // n°378 : le document officiel remis a l'homme — il laisse QUI l'a
@@ -2553,7 +2553,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
   // « In Konditionen bearbeiten » des écrans en lecture seule y mène.
   tabZiel = null }) {
   const sd = data.stammdaten;
-  const kf = useLohnKonfig();
+  const kf = useLohnKonfig(); const sfall = useLohnSonderfaelle(); const sonderfaelle = sfall.karte ?? undefined;   // R3.3 : la carte des Sonderfaelle du plancher de 8 h, lue ICI aussi — sans elle, Lohn-Monat, Verlauf, Nachweis et DATEV du module payaient le plancher les jours Sonderfall tant que l écran legacy n avait pas été ouvert
   // Bloc 15 : l'Einsatzleitung accède au SUIVI Büro/Baustelle — et à rien
   // d'autre du module Lohn (pas de Nachweis, Abzüge, Klärung, Konditionen).
   //
@@ -2680,7 +2680,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
   };
 
   const gemein = { einsaetze, sd, konfig: kfg, ist, statusMap, toast, drole, suche,
-    goto, onZiel: zielOeffnen, lnState, nachweisTage, befund, verbrauchWochen: verbrauch.wochen, onVorschau };
+    goto, onZiel: zielOeffnen, lnState, nachweisTage, befund, sonderfaelle, verbrauchWochen: verbrauch.wochen, onVorschau };
   /* 14.10.2026, ANC3 — la racine de l'écran porte le nom de la vue : `lohnauto`
      (7 cit., KONTROLLE) et `hoch474-lohnauto` (4 cit., V3) demandent la MÊME
      valeur, comme `BilanzSchirm.jsx:39`. Une seule pose. */
@@ -2713,7 +2713,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
       {/* n°275 : le Stundenzettel reçoit le constat de Durchführung, comme la
           porte de paie. Sans lui il imprimait le PLAN à côté d'un euro calculé
           sur le RÉEL — 7,5 h · 165,00 € contre 4 h · 88,00 € le 19.08. */}
-      {seg === "nachweis" && <NachweisTab einsaetze={einsaetze} sd={sd} ist={ist} toast={toast} suche={suche} befund={befund} />}
+      {seg === "nachweis" && <NachweisTab einsaetze={einsaetze} sd={sd} ist={ist} toast={toast} suche={suche} befund={befund} sonderfaelle={sonderfaelle} />}
       {seg === "buero" && <BueroTab {...gemein} />}
       {/* 11.08 — « refuse la coupe qui dépasse, reporte le reste au mois
           suivant ». Pour connaître le plafond, celui qui coupe doit connaître
@@ -2721,7 +2721,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
           appelle la MÊME fonction — deux calculs pour un même chiffre
           finissent toujours par ne plus dire pareil. */}
       {seg === "abzuege" && <LohnabzuegeTab bearbeiter={tt("Lohnbuchhaltung")} toast={toast} suche={suche}
-        einsaetze={einsaetze} sd={sd} konfig={kfg} ist={ist} statusMap={statusMap} drole={drole} befund={befund} kategorienJeMaFuer={kategorienJeMaFuer} />}
+        einsaetze={einsaetze} sd={sd} konfig={kfg} ist={ist} statusMap={statusMap} drole={drole} befund={befund} kategorienJeMaFuer={kategorienJeMaFuer} sonderfaelle={sonderfaelle} />}
       {seg === "klaerung" && <KlaerungTab einsaetze={einsaetze} sd={sd} toast={toast} suche={suche} drole={drole} />}
       {/* BEFUND LNS-005 : le régime VMA passe par une PORTE gardée — l'onglet
           lui donne donc le profil de la session, comme les boutons d'export. */}

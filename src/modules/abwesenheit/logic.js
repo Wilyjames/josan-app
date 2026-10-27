@@ -26,7 +26,7 @@ import { KATEGORIE_VORRANG } from "../lohn/nachweis.js";
 // question (un Antrag en vigueur recouvre-t-il ce jour ?) avec deux écritures
 // différentes. Une seule vit désormais, dans l'adaptateur, et les deux la
 // lisent. `adapter.js` est pur : ce fichier reste sans I/O.
-import { antragInKraft, antragDecktTag } from "../zeitbefund/adapter.js";
+import { antragInKraft, antragDecktTag } from "../zeitbefund/adapter.js"; import { krankMitAU } from "./regeln.js";
 
 const tag = (x) => String(x || "").slice(0, 10);
 
@@ -301,7 +301,7 @@ export const AU_ABSCHLUSS_GRUND = "AU nie erhalten";
 export function krankOhneAU(antraege, heute = new Date()) {
   const h = heute instanceof Date ? heute : new Date(heute);
   return (antraege || [])
-    .filter((a) => a && a.typ === "krank" && antragInKraft(a) && !a.fileId && a.von)   // Z3
+    .filter((a) => a && a.typ === "krank" && antragInKraft(a) && !krankMitAU(a) && a.von)   // Z3
     .map((a) => {
       // 16.10.2026 · BUGS-947 S089-7 — DES JOURS DE CALENDRIER, PAS DES
       // TRANCHES DE 24 HEURES. La soustraction de millisecondes divisée par
@@ -453,7 +453,7 @@ const txt = (x) => String(x == null ? "" : x).trim();
 export function auNachreichenFehler(antrag, { fileId } = {}) {
   if (!antrag) return "Krankmeldung nicht gefunden";
   if (antrag.typ !== "krank") return "Nur eine Krankmeldung trägt eine AU-Bescheinigung";
-  if (antrag.fileId) return "Für diese Krankmeldung liegt bereits eine AU vor";
+  if (antrag.fileId || antrag.auVorhanden === true) return "Für diese Krankmeldung liegt bereits eine AU vor";
   if (!txt(fileId)) return "Ohne Datei kann nichts nachgereicht werden";
   return null;
 }
@@ -475,7 +475,7 @@ export function auNachreichenFehler(antrag, { fileId } = {}) {
 export function mitAuNachgereicht(antraege, id, { fileId, fname, akteur, jetzt } = {}) {
   const stempel = { am: jetzt || new Date().toISOString(), von: txt(akteur) };
   return (antraege || []).map((a) => (a && a.id === id && !auNachreichenFehler(a, { fileId })
-    ? { ...a, fileId, fname: txt(fname) || "AU-Bescheinigung", auNachgereicht: stempel }
+    ? { ...a, fileId, fname: txt(fname) || "AU-Bescheinigung", auNachgereicht: stempel, auVorhanden: true }
     : a));
 }
 

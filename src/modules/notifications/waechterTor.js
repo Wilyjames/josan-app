@@ -22,38 +22,66 @@
 // ============================================================
 
 export const WAECHTER_NACHLAUF_MS = 15 * 60_000;
+// R3.3 · Perf P2 (27.10.2026) — PAS DE TEMPÊTE SUR UNE PANNE QUI DURE.
+// Rundgang de lecture 3.2.1 (production, écritures bloquées) : 399
+// `glocke_senden` en 16 sessions — chaque relecture des sources rejouait le
+// tour échoué. Le premier rejeu reste IMMÉDIAT (S137-3) ; à partir du
+// deuxième échec de suite, le tour suivant attend 30 s, puis le double, au
+// plus `nachlaufMs` — et il part SEUL à la fin de l'attente, avec la demande
+// la plus récente : rien ne s'endort, rien ne bat.
+export const WAECHTER_PAUSE_MS = 30_000;
 
 /** Une porte par sentinelle (`useRef(waechterTor())`). `lauf(signatur, fn)`
  *  rend une promesse : `true` si `fn` a tourné, `false` si le tour a été
  *  sauté (identique) ou remplacé par une demande plus récente. Le refus de
  *  `fn` remonte tel quel à l'appelant de CE tour. */
-export function waechterTor({ nachlaufMs = WAECHTER_NACHLAUF_MS, jetztMs = () => Date.now() } = {}) {
+export function waechterTor({ nachlaufMs = WAECHTER_NACHLAUF_MS, jetztMs = () => Date.now(), pauseMs = WAECHTER_PAUSE_MS } = {}) {
   let erledigt = null;          // signature du dernier tour RÉUSSI
   let erledigtAm = -Infinity;
   let laeuft = false;
   let wartend = null;           // { signatur, fn, ok, nein } — la plus récente seulement
+  let fehlschlaege = 0;         // échecs de suite
+  let pauseBis = -Infinity;     // pas de tour avant (à partir du 2e échec)
+  let wecker = null;
 
   const frisch = (s) => s === erledigt && jetztMs() - erledigtAm < nachlaufMs;
+
+  const weiter = () => {
+    const w = wartend; wartend = null;
+    if (!w) return;
+    if (frisch(w.signatur)) { w.ok(false); return; }
+    if (jetztMs() < pauseBis) { wartend = w; wecken(); return; }
+    starte(w.signatur, w.fn, w.ok, w.nein);
+  };
+  const wecken = () => {
+    if (wecker) return;
+    wecker = setTimeout(() => { wecker = null; if (!laeuft) weiter(); }, Math.max(0, pauseBis - jetztMs()));
+  };
 
   const starte = (signatur, fn, ok, nein) => {
     laeuft = true;
     Promise.resolve()
       .then(fn)
-      .then(() => { erledigt = signatur; erledigtAm = jetztMs(); ok(true); },
-        (e) => { if (erledigt === signatur) erledigt = null; nein(e); })
-      .finally(() => {
-        laeuft = false;
-        const w = wartend; wartend = null;
-        if (!w) return;
-        if (frisch(w.signatur)) { w.ok(false); return; }
-        starte(w.signatur, w.fn, w.ok, w.nein);
-      });
+      .then(() => { erledigt = signatur; erledigtAm = jetztMs(); fehlschlaege = 0; pauseBis = -Infinity; ok(true); },
+        (e) => {
+          if (erledigt === signatur) erledigt = null;
+          fehlschlaege += 1;
+          if (fehlschlaege >= 2) pauseBis = jetztMs() + Math.min(nachlaufMs, pauseMs * 2 ** (fehlschlaege - 2));
+          nein(e);
+        })
+      .finally(() => { laeuft = false; weiter(); });
   };
 
   return {
     lauf(signatur, fn) {
       const s = String(signatur);
       return new Promise((ok, nein) => {
+        if (!laeuft && jetztMs() < pauseBis && !frisch(s)) {
+          if (wartend) wartend.ok(false);
+          wartend = { signatur: s, fn, ok, nein };
+          wecken();
+          return;
+        }
         if (laeuft) {
           if (wartend) wartend.ok(false);     // remplacée : la plus récente parle
           wartend = { signatur: s, fn, ok, nein };
@@ -65,6 +93,8 @@ export function waechterTor({ nachlaufMs = WAECHTER_NACHLAUF_MS, jetztMs = () =>
     },
     /** Oublie le dernier tour réussi : le prochain repart quoi qu'il dise. */
     vergessen() { erledigt = null; erledigtAm = -Infinity; },
+    /** Banc : la pause en cours (ms restantes, 0 si aucune). */
+    pauseRest() { return Math.max(0, pauseBis - jetztMs()); },
   };
 }
 

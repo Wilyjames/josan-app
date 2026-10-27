@@ -11,7 +11,9 @@
 const txt = (x) => String(x == null ? "" : x).trim();
 
 /** Une Krankmeldung porte-t-elle son AU (déposée ou nachgereicht) ? */
-export const krankMitAU = (a) => !!(a && a.typ === "krank" && txt(a.fileId));
+// R3.3 · F2 (Inhaber via Koordinator) : `auVorhanden` est le FAIT sans la pièce —
+// le serveur retire fileId à qui ne lit pas la santé (Lohn), le Boolean reste.
+export const krankMitAU = (a) => !!(a && a.typ === "krank" && (txt(a.fileId) || a.auVorhanden === true));
 
 /** Ordre du 27.10 : « Krank im Urlaub → Urlaubstag zurück aufs Konto mit AU »
  *  (§ 9 BUrlG). Un Krank ne reprend un jour d'Urlaub accordé — au compte comme

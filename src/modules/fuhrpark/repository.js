@@ -24,7 +24,7 @@ import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, istTeamModus } fr
 import { torWache } from "../../lib/torwache.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { queryClient } from "../../data/queryClient.js";
-import { isoDay, heuteIso } from "../../lib/dates.js";
+import { isoDay, heuteIso, berlinTag, berlinDatum } from "../../lib/dates.js";
 import { clean, euro } from "../../lib/format.js";
 // Q58 (02.09.2026) — la Rückgabe ne se signe pas par n'importe qui : le rôle
 // qui écrit sur le Fuhrpark est nommé une seule fois, dans roles.js.
@@ -39,7 +39,7 @@ import {
   ereignisFehler, kfzKostenFehler,
   zuordnungMitPeriode, zuordnungPeriodeFehler, periodeBearbeiten, periodeLoeschen,
   protokollFehler, fuehrerscheinSperrText, fuehrerscheinSperrTextFuerZeitraum, fahrzeugWarnung, fahrzeugNutzungssperre, PANNE_STATUS,
-  fahrzeugKaskadeUmfang, offeneFahrzeugAnfragen,
+  fahrzeugKaskadeUmfang, offeneFahrzeugAnfragen, fahrzeugAndersBesetzt, fahrzeugeVon, zweitesFahrzeugText,
 } from "./logic.js";
 
 /** S46 (05.09.2026) — le motif de fermeture d'une demande dont la voiture
@@ -286,7 +286,7 @@ const kv = {
    *  la période ouverte est close, une nouvelle s'ouvre si un MA est
    *  nommé ; mitarbeiterId null = véhicule freigegeben. */
   async zuordnen({ fahrzeugId, mitarbeiterId, mitarbeiterName, akteur, erwartetMaId,
-                   rolle = null, schreibRechte = null }) {
+                   rolle = null, schreibRechte = null, grund = null }) {
     // S45 (05.09.2026) — le droit AVANT le magasin : c'est la porte que le
     // scénario fait jouer à Adam une fois son droit retiré.
     const rf = fuhrparkRechtFehler(rolle, schreibRechte);
@@ -317,6 +317,11 @@ const kv = {
       // sujet et distingue la lacune de dossier du document périmé.
       const txt = fuehrerscheinSperrText((await fuehrerscheineLesen(S))[neuId], mitarbeiterName);
       if (txt) throw new Error(txt);
+      // R33 · décision du 27.10 — une seconde voiture courante SEULEMENT AVEC
+      // MOTIF, comme la période (`zuordnungPeriodeFehler`). L'écran demande le
+      // motif quand la porte le réclame.
+      const zweites = fahrzeugAndersBesetzt(S, fahrzeugId, neuId);
+      if (zweites && !clean(grund)) throw new Error(zweitesFahrzeugText(clean(mitarbeiterName) || neuId, zweites));
     }
     // n°418 : un véhicule à l'atelier s'assigne, mais ça se dit et ça se note.
     const hinweis = neuId ? fahrzeugWarnung(f) : null;
@@ -326,6 +331,7 @@ const kv = {
       fahrzeuge: S.fahrzeuge.map((x) => x.id === fahrzeugId ? { ...x, mitarbeiterId: neuId } : x),
       zuordnungen: zuordnungenAktualisiert(S.zuordnungen,
         { id: uid(), fahrzeugId, mitarbeiterId: neuId, mitarbeiterName,
+          ...(neuId && clean(grund) ? { grund: clean(grund) } : {}),
           ...herkunftFelder(akteur, jetzt) }, jetzt),
     });
     // AUDIT 24.07 : le conducteur désigné n'était prévenu par RIEN. Il est
@@ -358,7 +364,8 @@ const kv = {
       vorher: altFahrerName, nachher: neuId ? (clean(mitarbeiterName) || neuId) : null,
       details: { kennzeichen: f.kennzeichen || null, fahrzeugId,
         mitarbeiterId: neuId, mitarbeiterName: clean(mitarbeiterName) || null,
-        vorherMitarbeiterId: f.mitarbeiterId || null, sofort: true } });
+        vorherMitarbeiterId: f.mitarbeiterId || null, sofort: true,
+        ...(neuId && clean(grund) ? { grund: clean(grund) } : {}) } });
     if (hinweis) {
       try {
         const { logEreignis } = await import("../../lib/verlauf.js");
@@ -1229,6 +1236,11 @@ const kv = {
       const txt = fuehrerscheinSperrText((await fuehrerscheineLesen(S))[p.maId], p.maName);
       if (txt) throw new Error(txt);
     }
+    // R33 · décision du 27.10 — LA REMISE DES CLÉS NE BLOQUE JAMAIS (elle se
+    // fait sur place, signée). Si l'homme tient déjà une autre voiture, le
+    // motif s'écrit tout seul et le Fuhrpark est prévenu.
+    const zweitwagen = p.art === "uebernahme" ? fahrzeugAndersBesetzt(S, p.fahrzeugId, p.maId) : null;
+    const zweitGrund = zweitwagen ? `Übergabe per Protokoll ${berlinDatum(new Date().toISOString())}` : null;
     // Q58 — 02.09.2026, agents : « N'importe qui peut signer la Ruckgabe de la
     // voiture d'un autre ». TOUTES les gardes etaient sous le `if` de
     // l'uebernahme ; la Ruckgabe n'en avait aucune, et la l. « mitarbeiterId:
@@ -1266,6 +1278,7 @@ const kv = {
         { id: uid(), fahrzeugId: fz.id,
           mitarbeiterId: p.art === "uebernahme" ? (p.maId || null) : null,
           mitarbeiterName: p.art === "uebernahme" ? (clean(p.maName) || null) : null,
+          ...(zweitGrund ? { grund: zweitGrund } : {}),
           ...herkunftFelder(clean(p.wer) || clean(p.maName)) },
         new Date().toISOString()) });
     // 03.09.2026 — dette des écritures muettes (n°158). Le procès-verbal SIGNÉ
@@ -1281,13 +1294,21 @@ const kv = {
       details: { fahrzeugId: fz.id, kennzeichen: fz.kennzeichen, art: neu.art,
         maId: neu.maId, maName: neu.maName, km: neu.km, tank: neu.tank,
         maengel: neu.maengel, selbstAbholung: neu.selbstAbholung,
-        unterschriftId: neu.unterschriftId || null } });
+        unterschriftId: neu.unterschriftId || null,
+        ...(zweitGrund ? { grund: zweitGrund, zweitwagen: zweitwagen.kennzeichen || zweitwagen.id } : {}) } });
     // Notification : self-service QR → contrôle par le Manager ; sinon copie au MA.
     const titel = p.art === "uebernahme" ? "Fahrzeug übernommen" : "Fahrzeug zurückgegeben";
     const text = `${fz.kennzeichen} · ${neu.maName} · ${neu.km} km${neu.tank ? " · Tank " + neu.tank : ""}${neu.selbstAbholung ? " · per QR (ohne Manager)" : ""}`;
     fpMelden({ an: "dispo:fuhrpark", typ: "fz_protokoll", prioritaet: neu.selbstAbholung ? "hoch" : "normal",
       titel: titel + (neu.selbstAbholung ? " — Protokoll prüfen" : ""), text,
       id: `fz-protokoll:${neu.id}`, ziel: { view: "fzzuord" } });
+    if (zweitwagen) {
+      const anzahl = fahrzeugeVon(S, neu.maId) + (fz.mitarbeiterId === neu.maId ? 0 : 1);
+      fpMelden({ an: "dispo:fuhrpark", typ: "fz_protokoll", prioritaet: "hoch",
+        titel: `Mitarbeiter hat jetzt ${anzahl} Fahrzeuge`,
+        text: `${neu.maName}: ${fz.kennzeichen} übernommen, fährt weiterhin ${zweitwagen.kennzeichen || zweitwagen.id} — ${zweitGrund}`,
+        id: `fz-zweitwagen:${neu.id}`, ziel: { view: "fzzuord" } });
+    }
     if (neu.maId) fpMelden({ an: "ma:" + neu.maId, typ: "fz_protokoll", prioritaet: "normal",
       titel, text: `${fz.kennzeichen} — ${"Protokoll gespeichert, unterschrieben am Telefon."}`,
       id: `fz-protokoll-ma:${neu.id}`, ziel: { tab: "profil" } });
@@ -1324,7 +1345,7 @@ const kv = {
     if (!p) throw new Error("Protokoll nicht gefunden");
     if (p.widerrufen) return p; // idempotent — pas de trace pour un non-geste
     if (!clean(grund)) throw new Error("Der Grund des Widerrufs ist Pflicht");
-    const monat = String(p.ts || "").slice(0, 7);
+    const monat = (berlinTag(p.ts) || String(p.ts || "")).slice(0, 7); // R33 : le mois de BERLIN — `ts` est un horodatage UTC, signé le 1er entre 00 et 02 h il tombait sur le mois d'avant
     if (/^\d{4}-\d{2}$/.test(monat)) {
       let zu; try { zu = await abschlussRepository.istGeschlossen(monat); } catch { zu = false; }
       if (zu) throw new Error(`Monat ${monat} ist geschlossen — Protokoll-Widerruf nicht mehr möglich. Erst den Monatsabschluss öffnen.`);
@@ -1753,7 +1774,7 @@ export function seedeDemoFuhrpark(jetzt = new Date()) {
     // Verbrauch propre) le reflète partout (Stepper ④, Leitstand, Recap).
     einstellungen: { verbrauchAuto: null, verbrauchBus: 12.5 },
     ereignisse,
-    kfzKosten,
+    kfzKosten, fuehrerscheine: demoFuehrerscheine(jetzt),   // R33 : die Demo-Fahrer haben Führerscheine (Funktion am Dateiende)
   });
 
   try {
@@ -1797,4 +1818,25 @@ async function fuehrerscheinInsZiel(maId, neu) {
     if (W) await sSet("state:verwaltung", W);
   }
   try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+}
+
+// ============================================================
+//  R33 · 27.10.2026 — DIE DEMO-FAHRER HATTEN KEINEN FÜHRERSCHEIN.
+//  Browser-Probe : « FÜHRERSCHEIN-DATENBANK (0/5) », drei fuhren trotzdem, und
+//  jede Protokoll-Übernahme war in der Demo gesperrt. Koordinator : gültige
+//  Führerscheine, realistische Klassen und Ablaufdaten, einer bald ablaufend
+//  (Fabian Nack, 40 Tage : « läuft … ab », orange, fahrbereit). Nur Demo-Daten,
+//  erfundene Nummern. Am Dateiende : die Datei wird nach Zeilen zitiert.
+// ============================================================
+function demoFuehrerscheine(jetzt = new Date()) {
+  const inTagen = (t) => isoDay(new Date(jetzt.getTime() + t * 86400000));
+  const fs = (nummer, klasse, gueltigTage, geprueftVorTagen) => ({ nummer, klasse, gueltigBis: inTagen(gueltigTage),
+    geprueftAm: inTagen(-geprueftVorTagen), geprueftVon: "Fuhrpark (Demo)", privatAuto: false });
+  return {
+    "dorian-hellmann": fs("DEMO-B0714-DH", "B", 1580, 120),
+    "fabian-nack": fs("DEMO-B0922-FN", "B", 40, 30),
+    "timon-neuber": fs("DEMO-C1E0311-TN", "C1E", 910, 60),    // fährt den Crafter
+    "milan-alder": fs("DEMO-BE0517-MA", "BE", 1490, 180),
+    "bertil-bornemann": { ...fs("DEMO-B1103-BB", "B", 2400, 200), privatAuto: true },
+  };
 }

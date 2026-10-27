@@ -57,6 +57,17 @@ async function alleAuthKonten(admin: { auth: { admin: { listUsers: (o: { page: n
 const normalizeEmail = (value: unknown) => String(value || "").trim().normalize("NFKC").toLowerCase();
 const isValidEmail = (value: string) => value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
+// ---- kontoTor (r33 · Etappe 3) — reine Entscheidung, ohne Typen: der Test
+//      src/modules/verwaltung/__tests__/r33-e3-admin-accounts-qm-liest.test.js liest sie aus dieser Datei.
+export const LESE_AKTIONEN: string[] = ["list"];
+export function kontoTor({ action, isAdmin, darfEinladen, darfLesen }:
+  { action: string; isAdmin: boolean; darfEinladen: boolean; darfLesen: boolean }): "ok" | "403" {
+  if (isAdmin || darfEinladen) return "ok";
+  if (darfLesen && LESE_AKTIONEN.includes(action)) return "ok";
+  return "403";
+}
+// ---- /kontoTor
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ error: "POST attendu" }, 405);
@@ -139,7 +150,15 @@ Deno.serve(async (req) => {
     // n°2 : la porte etroite de la Verwaltung juge la meme chose — un compte
     // desactive n'invite pas davantage qu'il n'administre.
     if (!ichBinAktiv) return json({ error: "Dieses Konto ist deaktiviert." }, 403);
-    if (!isAdmin && !darfEinladen)
+    // r33 · Etappe 3 (Koordination, Entscheid a) — QM LIEST, SCHREIBT NICHT.
+    // System-Health (DiagnoseView) liest die Zugangsliste; QM hat die Ansicht
+    // seit 20261028030300 („alles lesend“) und bekam hier 403. Die LESENDE
+    // Aktion öffnet sich über das bestehende Recht `ansicht.diagnose`
+    // (Administrator, QM) — NICHT über `ansicht.konto`, das jedes Dispo-Profil
+    // trägt. Jede schreibende Aktion bleibt bei isAdmin / der Verwaltungs-Tür.
+    const darfLesen = LESE_AKTIONEN.includes(action) && prof?.role === "disposition"
+      && await rechtFuer("ansicht.diagnose", meineRollen.some((r) => r === "master"));
+    if (kontoTor({ action, isAdmin, darfEinladen, darfLesen }) !== "ok")
       return json({ error: `Keine Berechtigung (role=${prof?.role ?? "null"}, drole=${prof?.drole ?? "null"}, uid=${u.user.id})` }, 403);
     // Ce profil-là n'invite QUE des Mitarbeiter. Le refus NOMME la limite —
     // un 403 nu se lit comme une panne de session.

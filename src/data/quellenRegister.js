@@ -396,14 +396,32 @@ export function _abgleichFuerBank(domaene, wert) {
   else _bankUeberschreibung.set(domaene, !!wert);
 }
 
+// R3.3 · Perf P2 (27.10.2026) — L'ÉTAT DES COPIES SERVEUR, tel que
+// `app_config.kv_spiegel` le dit ({ <miroir>: "an" | … }). Ce module ne lit
+// rien : backendFlag.js le pose, dans la MÊME lecture que `read_from` (aucun
+// aller-retour de plus). Jamais lu = inconnu = comme si tout était coupé.
+let _spiegelStand = null;
+export function spiegelStandSetzen(wert) {
+  _spiegelStand = wert && typeof wert === "object" && !Array.isArray(wert) ? { ...wert } : null;
+}
+/** La copie serveur `miroir` (clé de KV_SPIEGEL) est-elle allumée ? */
+export function serverSpiegelAn(miroir) {
+  return !!(miroir && _spiegelStand && _spiegelStand[miroir] === "an");
+}
+
 /** S02 — le rapprochement « le KV gagne et retourne aux tables » tourne-t-il
  *  encore à la lecture de ce domaine ? `true` tant que le registre le dit
- *  (aujourd'hui : planung, verwaltung, lohn). Un domaine sans rapprochement
- *  déclaré rend `false` — il n'en a pas. */
+ *  (aujourd'hui : planung, verwaltung, lohn) ET que la copie serveur du
+ *  domaine (`serverSpiegel`) n'est pas allumée. Miroir allumé : le serveur
+ *  recopie le KV dans les tables au moment même où il s'écrit — le
+ *  rapprochement de l'écran n'aurait rien à faire que réécrire en regardant
+ *  (rundgang de lecture 3.1 : lohnsatz_schreiben, stammdaten_fiche_schreiben).
+ *  Un domaine sans rapprochement déclaré rend `false` — il n'en a pas. */
 export function abgleichBeimLesen(domaene) {
   if (_bankUeberschreibung.has(domaene)) return _bankUeberschreibung.get(domaene);
   const e = QUELLEN_REGISTER[domaene];
-  return !!(e && e.abgleichBeimLesen && e.abgleichBeimLesen.aktiv);
+  const a = e && e.abgleichBeimLesen;
+  return !!(a && a.aktiv) && !serverSpiegelAn(a.serverSpiegel);
 }
 
 const liestTabellen = (q) => !!q && /^(tabelle|rpc):/.test(String(q.autoritativ || ""));
@@ -419,7 +437,8 @@ const liestTabellen = (q) => !!q && /^(tabelle|rpc):/.test(String(q.autoritativ 
  *   · quelle_ohne_topic        une source sans canal pour les autres navigateurs ;
  *   · unbekannte_bedingung     un écrivain sans condition connue ;
  *   · abgleich_aus_trotz_kv_schreiber  le rapprochement coupé alors qu'un
- *                              écrivain du KV existe (son écriture se perdrait).
+ *                              écrivain du KV existe ET que la copie serveur
+ *                              est coupée (son écriture se perdrait).
  *  `hinweise` : kv_gewinnt_beim_lesen — read_from = tables, mais la lecture
  *  rend encore le KV gagnant (S01 : « tables » n'est pas « migré »). */
 export function registerPruefen(register = QUELLEN_REGISTER, { readFrom = READ_FROM_PRODUKTION_2026_10_26,
@@ -453,7 +472,7 @@ export function registerPruefen(register = QUELLEN_REGISTER, { readFrom = READ_F
           text: `${d}.${name}: bei Abweichung gewinnt das KV (${t.abgleich}).` });
     }
     const a = e && e.abgleichBeimLesen;
-    if (a && !a.aktiv && (a.kvSchreiber || []).length)
+    if (a && !a.aktiv && (a.kvSchreiber || []).length && !serverSpiegelAn(a.serverSpiegel))
       inkonsistenzen.push({ art: "abgleich_aus_trotz_kv_schreiber", domaene: d,
         text: `${d}: Abgleich beim Lesen aus, obwohl noch KV-Schreiber existieren (${a.kvSchreiber.join(", ")}).` });
   }

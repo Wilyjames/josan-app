@@ -456,6 +456,11 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   //  `entwurfLegen`, chacun sous SON droit — l'écran n'écrit pas, il rend.
   //  Le droit est celui de la porte : le domaine `projekte`.
   //
+  //  27.10.2026 R3.3 Inhaber-Entscheid (Etappe 2, point 2) : le paragraphe
+  //  ci-dessous est DEPASSE. Le domaine est devenu `checkliste_abzeichnen`
+  //  (QM inclus) et le QM perd `akte` : sans `|| kannPunktPruefen` dans le
+  //  `darfSchreiben` passe a la Checkliste, ses cases redevenaient des images.
+  //  Les autres gestes restent gardes par LEUR callback, passe sous leur droit.
   //  IL N'ENTRE PAS DANS `darfSchreiben` de l'écran, et c'est MESURÉ, pas
   //  supposé : aucun des quatorze profils n'a `projekte` sans avoir aussi
   //  `dateien` ou `akte` — ni d'usine, ni avec une surcharge qui retire les
@@ -935,7 +940,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
                et `darfSchreiben` dit « au moins un geste ». Ainsi le bouton
                « Akte anlegen » s'affiche pour les quatorze, et le dépôt au
                Postfach pour qui écrit les documents. */
-            dokumente={checklistenKette} darfSchreiben={kannSchreiben || kannAkteAnlegen}
+            dokumente={checklistenKette} darfSchreiben={kannSchreiben || kannAkteAnlegen || kannPunktPruefen}
             pruefungen={checklistenPruefungen} material={matQuelle}
             onPunktGeprueft={kannPunktPruefen ? punktPruefen : undefined}
             onAkteAnlegen={kannAkteAnlegen ? akteAnlegen : undefined}

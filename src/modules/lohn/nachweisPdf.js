@@ -305,14 +305,14 @@ function zeichneSeite(doc, autoTable, d) {
     ["", "", "", ""], // la ligne vide du gabarit avant le bloc AZK
     ...lz.slice(azkStart).map((z) => [z.label, fh(z.total),
       z.menge == null ? "" : eu(z.menge), z.summe == null ? "" : eu(z.summe)]),
-    ["Lohnkosten-Std. + Zulagen", "", "", eu(d.lohnkosten.stdUndZulagen)],
+    ["Lohnkosten-Std. + Zulagen", "", "", eu(d.lohnkosten.stdUndZulagen)], ...(d.lohnkosten.mindest ? [[mindestLabel(d.lohnkosten), d.lohnkosten.mindestMin ? fh(d.lohnkosten.mindestMin / 60) : "", "", eu(d.lohnkosten.mindest)]] : []),   // R3.3 : le plancher de 8 h est DANS « Lohnkosten-Gesamt » — sa ligne le dit, sinon Std.+Zulagen + VMA ne font pas le total
     // 05.09.2026 · BEFUND LNS-005 — LA GRILLE NE BOUGE PAS, L'ÉTIQUETTE DIT
     // LA VÉRITÉ. Même ligne, même place, mêmes quatre cellules ; en régime
     // « hinweis » elle s'annonce comme une INFORMATION, et « Lohnkosten-
     // Gesamt » (calculé par `nachweis.js`) ne la compte plus. Le document
     // remis au Mitarbeiter cesse ainsi d'annoncer un montant que sa fiche de
     // paie ne verse pas — 910,00 € sur six documents du monde VT-LNS.
-    ...(d.lohnkosten.mindest ? [[mindestLabel(d.lohnkosten), "", "", eu(d.lohnkosten.mindest)]] : []), [vmaLabel(d.lohnkosten), "", "", eu(d.lohnkosten.vma)], // R34 : sans cette ligne, Gesamt ≠ somme des lignes imprimées
+    [vmaLabel(d.lohnkosten), "", "", eu(d.lohnkosten.vma)], // 27.10.2026 R3.3 (Koordinator, Merge) : la ligne du plancher est UNE fois, plus haut (B, avec ses heures) — R34 en avait posé une seconde
     ["Lohnkosten-Gesamt", "", "", eu(d.lohnkosten.gesamt)],
   ];
   const farbeVon = (label) => {

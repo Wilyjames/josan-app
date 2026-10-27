@@ -246,6 +246,7 @@ export function syncFehlerAusJournal(fehler) {
 // ============================================================
 import { kostenmodell, wirkungFuer } from "../statistik/logic.js";
 import { DISPO_ALLOW } from "../../lib/roles.js";
+import { kontenStatus, kontenFehlerText } from "../../lib/kontenFehler.js";
 
 /**
  * Les positions de coût, vues par le contrôle ④ (« Kosten ohne Zuordnung »).
@@ -270,6 +271,23 @@ export function kostenFuerDiagnose(positionen, einstellungen) {
       baustelle: ziel || (wirkung === "direkt" ? "" : `⟨${wirkung}⟩`),
     };
   });
+}
+
+/**
+ * r33 · Etappe 3 (Koordination) — LE REFUS DIT SON NOM. Quand `admin-accounts`
+ * refuse la liste (403 : le profil ne porte pas `ansicht.diagnose` côté
+ * serveur, ou la fonction n'est pas encore déployée), `konten` reste `null` et
+ * les deux contrôles qui en dépendent (⑤ Empfänger, ⑪ Rollen) se disaient
+ * « nicht geprüft » sans dire POURQUOI. Rend la phrase à afficher, ou `null`
+ * quand la liste a été lue.
+ */
+export function kontenLeseHinweis(error, data = null) {
+  if (!error && data && Array.isArray(data.profiles)) return null;
+  const st = kontenStatus(error);
+  const grund = st === 403
+    ? "Keine Berechtigung für die Konten-Liste"
+    : st === 0 ? "Konten-Liste nicht erreichbar (keine Verbindung)" : kontenFehlerText(st, "") ;
+  return `${grund} (admin-accounts${st ? ", HTTP " + st : ""}) — „Meldungen ohne Empfänger“ und „Rollen“ bleiben nicht geprüft.`;
 }
 
 /**

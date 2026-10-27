@@ -109,6 +109,9 @@ const kv = {
    */
   async erfassen({ neu, schreibe, akteur = null } = {}) {
     if (!neu || !neu.id) throw new Error("Antrag ohne Kennung");
+    // R3.3 · F2 : une Krankmeldung déposée AVEC son AU porte le fait `auVorhanden`
+    // — la seule trace que voit qui ne lit pas la santé (Lohn).
+    if (neu.typ === "krank" && String(neu.fileId || "").trim() && neu.auVorhanden !== true) neu = { ...neu, auVorhanden: true };
     // 27.10.2026 · R3.2 F9 — sans écran, la porte prend `direktSchreiber`.
     if (schreibe === "direkt") schreibe = direktSchreiber(neu, akteur);
     const frisch = await frischeListe();

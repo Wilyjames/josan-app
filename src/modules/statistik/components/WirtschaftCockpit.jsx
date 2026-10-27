@@ -440,7 +440,7 @@ export default function WirtschaftCockpit({ ctx }) {
         return <BaustellenDetail key={r.baustelle} row={r} alle={pilot.rows}
           entscheidungen={entscheidungen} regeln={regeln} toast={toast} akteur={akteur} drole={drole}
           schreibRechte={schreibRechte}
-          forderungen={geld.forderungen}
+          forderungen={geld.forderungen} periode={ctx.periode} anker={ctx.anker}
           unbestaetigt={unbestBy[schluessel(r.baustelle)] || 0}
           stunden={stundenBy[schluessel(r.baustelle)] || 0} />;
       })()}
@@ -502,13 +502,14 @@ export default function WirtschaftCockpit({ ctx }) {
 // §14.2 — `drole` descend jusqu ici : le droit de faire avancer une
 // decision se lit dans la matrice, il ne se devine pas du libelle d acteur.
 function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, drole,
-  unbestaetigt = 0, stunden = 0, schreibRechte = null, forderungen = null }) {
+  unbestaetigt = 0, stunden = 0, schreibRechte = null, forderungen = null, periode = null, anker = null }) {
   // §F (E1, update 9) — `row.erloes` est l'ENCAISSÉ : les Zahlungseingänge que
   // le Geld-Motor a rattachés à la Baustelle. Il se lisait « fakturiert », et
   // « offene Forderungen » lisait un champ que personne ne remplissait. Les
   // trois niveaux viennent d'une seule fonction ; sans registre lu, on l'écrit.
   const forderungenGelesen = Array.isArray(forderungen);
-  const stufen = erloesStufenJeBaustelle({ zeile: row, forderungen: forderungenGelesen ? forderungen : [] });
+  // 27.10.2026 R3.3 E2 (6) : « fakturiert » de la période ; les Forderungen ouvertes à part (toutes, au jour).
+  const stufen = erloesStufenJeBaustelle({ zeile: row, forderungen: forderungenGelesen ? forderungen : [], periode, anker });
   const betragWort = (s, gelesen = true) => (!gelesen ? tt("nicht gemessen") : (s.fest ? euro(s.wert) : tt("unbekannt")));
   const [neuForm, setNeuForm] = useState(null);
   const [massnahmen, setMassnahmen] = useState([]);
@@ -715,8 +716,8 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
           {/* §F : les niveaux d'Erlös — le payé n'est jamais confondu avec le facturé ni avec l'ouvert (E1). */}
           <div className="uk-fakten" style={{ marginTop: "var(--sp-2)" }} data-anker="wirtschaft-cockpit.erloes-stufen">
             <span>✅ {tt("Erlöse eingegangen")}: <b>{betragWort(stufen.eingegangen)}</b></span>
-            <span>⏳ {tt("offene Forderungen")}: <b>{betragWort(stufen.forderung, forderungenGelesen)}</b></span>
-            <span>💰 {tt("Erlöse fakturiert")}: <b>{betragWort(stufen.fakturiert, forderungenGelesen)}</b></span>
+            <span>⏳ {tt("offene Forderungen (alle, Stichtag)")}: <b>{betragWort(stufen.forderung, forderungenGelesen)}</b></span>
+            <span>💰 {tt("Erlöse fakturiert (in der Periode)")}: <b>{betragWort(stufen.fakturiert, forderungenGelesen)}</b></span>
             {row.prognose && <span>🔮 {tt("Prognose")}: <b>{euro(row.prognose.ergebnis)}</b> <span className="fns">({tt("geschätzt")})</span></span>}
           </div>
         </div>

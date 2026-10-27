@@ -74,6 +74,8 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 // tapé « 1.200,50 » doit valoir 1200,50 €, ici comme partout ailleurs — et
 // « partout » est devenu un seul endroit, `lib/format.js`.
 import { euro, clean, zahlAusDe } from "../../../lib/format.js";
+// R33 (Etappe 3, Browser) : « FAHRBELASTUNG 469.2 km » — km und Stunden mit deutschem Komma.
+const deZahl = (n) => String(n).replace(".", ",");
 import {
   unterkunftEntscheidungRepository, unterkunftEntscheidungRegelnRepository,
   unterkunftZuordnungRepository,
@@ -900,13 +902,13 @@ export default function UnterkunftEntscheidung({
                   <dd>
                     {last.taeglichKm != null
                       ? <>
-                        <span className="num">{`${last.taeglichKm} km`}</span>
+                        <span className="num">{`${deZahl(last.taeglichKm)} km`}</span>
                         <span className="uke-formel">
-                          {`${tt("täglich hin und zurück")} · ${tt("mit Unterkunft")}: ${last.mitUnterkunftKm} km`
+                          {`${tt("täglich hin und zurück")} · ${tt("mit Unterkunft")}: ${deZahl(last.mitUnterkunftKm)} km`
                             + (last.lokaleBekannt ? "" : ` ${tt("(ohne lokale Fahrten)")}`)}
                         </span>
                         {last.taeglichStunden != null && (
-                          <span className="hint">{`${last.taeglichStunden} h ${tt("am Steuer")} · ${tt("mit Unterkunft")}: ${last.mitUnterkunftStunden} h`}</span>
+                          <span className="hint">{`${deZahl(last.taeglichStunden)} h ${tt("am Steuer")} · ${tt("mit Unterkunft")}: ${deZahl(last.mitUnterkunftStunden)} h`}</span>
                         )}
                       </>
                       : <span className="hint">{tt("unbekannt")}</span>}

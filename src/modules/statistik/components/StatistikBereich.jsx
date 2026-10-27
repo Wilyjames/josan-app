@@ -27,7 +27,7 @@ import { useLeitstand } from "../../kraftstoff/hooks.js";
 // 26.10.2026 : `istGenehmigt`/`betragDerAnfrage` ne servaient qu'au second comptage des Besondere Fahrten (retiré, voir useRentabilitaet).
 import { kostenKategorieLabel } from "../../verwaltung/logic.js";
 import { useStatistik } from "../hooks.js";
-import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon } from "../lohnkosten.js"; import { rentabilitaetGesamt, lohnDatenFehlenIn, mitFirmenSeaue, mitLohnAgregat } from "../firmenkosten.js"; import { useFirmenQuellen } from "../firmenQuellen.js"; import { DEFIZIT_SEL } from "../wirtschaft.js";
+import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon, lohnkostenAblegen } from "../lohnkosten.js"; import { rentabilitaetGesamt, lohnDatenFehlenIn, mitFirmenSeaue, mitLohnAgregat } from "../firmenkosten.js"; import { useFirmenQuellen } from "../firmenQuellen.js"; import { DEFIZIT_SEL } from "../wirtschaft.js";
 // La garde du mois clos — la MÊME fonction que la porte, jamais une copie.
 // `statistikRepository` (04.09, ronde 7) : la reprise EN MASSE et le journal
 // du Leistungszeitraum passent par la porte, pas par un geste d'écran.
@@ -353,16 +353,21 @@ function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, pe
   //  `hinterlegen` ne reecrit rien si le contenu n'a pas bouge : un ecran
   //  qu'on ouvre dix fois n'ecrit pas dix fois.
   const ankerKey = roh.res && roh.res.ankerKey;
+  const [ablageFehler, setAblageFehler] = useState(null);
   useEffect(() => {
     if (roh.lohnDatenFehlen || !ankerKey || !roh.res || !(roh.res.zeilen || []).length || !fertig.lohnSeaue) return;
     let vivant = true;
-    lohnkostenRepository.hinterlegen(ankerKey, agregatVon(roh.res.zeilen, fertig.lohnSeaue))   // les seaux de paie voyagent avec : le Statistiker les lit sans les taux
-      .then((r) => { if (vivant && r && r.geschrieben) queryClient.invalidateQueries({ queryKey: LOHNKOSTEN_QK }); })
-      .catch(() => {});   // un depot qui echoue ne casse pas une lecture
+    // R3.3 Etappe 2 (1) : un dépôt refusé ne casse pas la lecture — mais il se DIT.
+    lohnkostenAblegen(ankerKey, agregatVon(roh.res.zeilen, fertig.lohnSeaue))   // les seaux de paie voyagent avec : le Statistiker les lit sans les taux
+      .then((r) => {
+        if (!vivant) return;
+        setAblageFehler(r.fehler || null);
+        if (r.geschrieben) queryClient.invalidateQueries({ queryKey: LOHNKOSTEN_QK });
+      });
     return () => { vivant = false; };
   }, [ankerKey, roh.lohnDatenFehlen, roh.res, fertig.lohnSeaue]);
 
-  return fertig;
+  return useMemo(() => ({ ...fertig, ablageFehler }), [fertig, ablageFehler]);
 }
 
 // Baustellen-Namen candidates pour la Zuordnung manuelle (depuis le plan).
@@ -1189,7 +1194,7 @@ export function RentabilitaetTab({ ctx, goto }) {
       const ausgaben = (fin2.ausgaben || []).filter((a) => inP(a.datum))
         .map((a) => ({ id: a.id, kategorie: a.typ, bezeichnung: a.notiz, betrag: a.betrag, datum: a.datum }));
       // Les MÊMES positions que la colonne Kosten de la table (Verwaltung/Fuhrpark/eigene)
-      const positionen = expandRecurring(ctx.st.alleKosten).filter((k) => k && inP(k.datum));
+      const positionen = expandRecurring(ctx.st.alleKosten, { bis: periodeGrenzen().bis }).filter((k) => k && inP(k.datum));   // 27.10.2026 R3.3 E2 (5) : jusqu'au horizon affiché
       // n°280 : la SECONDE porte de recette. Les dépenses saisies à la main
       // partaient déjà (`fin.ausgaben`, juste au-dessus) ; les recettes, non.
       // Le dédoublonnage se demande au registre ENTIER, jamais à `regRows` :
@@ -1413,6 +1418,9 @@ export function RentabilitaetTab({ ctx, goto }) {
                 {tt("Bezahlt, aber keiner Baustelle zugeordnet — im Unternehmens-Gesamt, in keiner Baustellen-Marge.")}
               </div>
             </>
+          )}
+          {ctx.rentab.ablageFehler && (
+            <div className="hint st-warnhint" role="alert">⚠️ {tt("Lohnkosten konnten nicht für die Statistik abgelegt werden — Profile ohne Lohnsätze sehen für diesen Zeitraum keinen Lohn.")} ({ctx.rentab.ablageFehler})</div>
           )}
           {!!res.summe.defizitaer && (
             <div className="hint st-warnhint">⚠️ {res.summe.defizitaer} {tt("Baustelle(n) im Minus — im Reiter Defizit-Analyse prüfen.")}</div>

@@ -1,16 +1,16 @@
 {
- "erzeugtAm": "2026-10-27T18:06:05.801Z",
+ "erzeugtAm": "2026-10-27T18:12:45.042Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
    "fichier": "scripts/v10/lauf4/liens.mjs",
-   "empreinte": "a0e248c7ae75"
+   "empreinte": "d983804a6e3e"
   },
   "drehbuch": {
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7381
+   "gestes": 7410
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -24,19 +24,19 @@
   ]
  },
  "summe": {
-  "liens": 2665,
+  "liens": 2680,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7381,
-  "gestesPorteurs": 5476,
-  "liensOuverts": 2665,
+  "gestes": 7410,
+  "gestesPorteurs": 5496,
+  "liensOuverts": 2680,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
-  "portesEcriture": 528,
+  "portesEcriture": 531,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13449,
+  "lectures": 13474,
   "ancresIntrouvables": 573
  },
  "parJour": {
@@ -1148,6 +1148,16 @@
       "lien:fgVorschlagRepository.speichern>lokal:verlauf:offen",
       "lien:fgVorschlagRepository.speichern>tabelle:event_log",
       "lien:fgVorschlagRepository.speichern>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-26|fuhrpark|ohne-grund|fuhrparkRepository.zuordnen#kontrolle",
+     "tor": "fuhrparkRepository.zuordnen",
+     "akteur": "fuhrpark",
+     "deckt": [
+      "lien:fuhrparkRepository.zuordnen>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.zuordnen>kv:state:notifv2",
+      "lien:fuhrparkRepository.zuordnen>tabelle:notifications"
      ]
     },
     {
@@ -3932,6 +3942,29 @@
       "lien:global.globalDemoDeaktivieren>kv:state:eventlog",
       "lien:global.globalDemoDeaktivieren>lokal:verlauf:offen",
       "lien:global.globalDemoDeaktivieren>tabelle:event_log"
+     ]
+    },
+    {
+     "id": "2026-11-26|master|ohne-r2|sonderfallNamenRepository.umhaengen#kontrolle",
+     "tor": "sonderfallNamenRepository.umhaengen",
+     "akteur": "master",
+     "deckt": [
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnfreigabe",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
+      "lien:sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:sonderfallNamenRepository.umhaengen>tabelle:event_log"
+     ]
+    },
+    {
+     "id": "2026-11-26|master|ohne-r2|zeitbefundNamenRepository.umhaengen#kontrolle",
+     "tor": "zeitbefundNamenRepository.umhaengen",
+     "akteur": "master",
+     "deckt": [
+      "lien:zeitbefundNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:zeitbefundNamenRepository.umhaengen>kv:state:zeitbefunde",
+      "lien:zeitbefundNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:zeitbefundNamenRepository.umhaengen>tabelle:event_log"
      ]
     },
     {
@@ -11362,6 +11395,11 @@
     "rueckRepository.erinnern>kv:state:eventlog",
     "rueckRepository.erinnern>lokal:verlauf:offen",
     "rueckRepository.erinnern>tabelle:event_log",
+    "sonderfallNamenRepository.umhaengen>kv:state:eventlog",
+    "sonderfallNamenRepository.umhaengen>kv:state:lohnfreigabe",
+    "sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
+    "sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
+    "sonderfallNamenRepository.umhaengen>tabelle:event_log",
     "sonderfallRepository.aufheben>kv:state:eventlog",
     "sonderfallRepository.aufheben>kv:state:lohnsonderfall",
     "sonderfallRepository.aufheben>lokal:verlauf:offen",
@@ -11619,6 +11657,10 @@
     "wirtschaftRegelnRepository.zuruecksetzen>lokal:verlauf:offen",
     "wirtschaftRegelnRepository.zuruecksetzen>tabelle:event_log",
     "wirtschaftRegelnRepository.zuruecksetzen>tabelle:notifications",
+    "zeitbefundNamenRepository.umhaengen>kv:state:eventlog",
+    "zeitbefundNamenRepository.umhaengen>kv:state:zeitbefunde",
+    "zeitbefundNamenRepository.umhaengen>lokal:verlauf:offen",
+    "zeitbefundNamenRepository.umhaengen>tabelle:event_log",
     "zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
     "zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege",
     "zeitbefundRepository.durchfuehrungSetzen>kv:state:durchfuehrung",
@@ -20414,6 +20456,18 @@
      ]
     },
     {
+     "id": "2026-11-28|gf|veraltet|sonderfallNamenRepository.umhaengen#kontrolle",
+     "tor": "sonderfallNamenRepository.umhaengen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnfreigabe",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
+      "lien:sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:sonderfallNamenRepository.umhaengen>tabelle:event_log"
+     ]
+    },
+    {
      "id": "2026-11-28|gf|veraltet|unterkunftElMarkeRepository.setzen#kontrolle",
      "tor": "unterkunftElMarkeRepository.setzen",
      "akteur": "gf",
@@ -20587,6 +20641,17 @@
       "lien:verwaltungRepository.personalakteTrennen>kv:state:verwaltung",
       "lien:verwaltungRepository.personalakteTrennen>lokal:verlauf:offen",
       "lien:verwaltungRepository.personalakteTrennen>tabelle:event_log"
+     ]
+    },
+    {
+     "id": "2026-11-28|gf|veraltet|zeitbefundNamenRepository.umhaengen#kontrolle",
+     "tor": "zeitbefundNamenRepository.umhaengen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:zeitbefundNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:zeitbefundNamenRepository.umhaengen>kv:state:zeitbefunde",
+      "lien:zeitbefundNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:zeitbefundNamenRepository.umhaengen>tabelle:event_log"
      ]
     },
     {
@@ -22011,6 +22076,29 @@
      ]
     },
     {
+     "id": "2026-11-28|master|passage|sonderfallNamenRepository.umhaengen#kontrolle",
+     "tor": "sonderfallNamenRepository.umhaengen",
+     "akteur": "master",
+     "deckt": [
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnfreigabe",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
+      "lien:sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:sonderfallNamenRepository.umhaengen>tabelle:event_log"
+     ]
+    },
+    {
+     "id": "2026-11-28|master|passage|zeitbefundNamenRepository.umhaengen#kontrolle",
+     "tor": "zeitbefundNamenRepository.umhaengen",
+     "akteur": "master",
+     "deckt": [
+      "lien:zeitbefundNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:zeitbefundNamenRepository.umhaengen>kv:state:zeitbefunde",
+      "lien:zeitbefundNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:zeitbefundNamenRepository.umhaengen>tabelle:event_log"
+     ]
+    },
+    {
      "id": "2026-11-28|master|recht-entzogen|dossierRepository.abgleichen#kontrolle",
      "tor": "dossierRepository.abgleichen",
      "akteur": "master",
@@ -22259,18 +22347,6 @@
       "lien:koordinationRepository.entscheidungAblehnen>lokal:verlauf:offen",
       "lien:koordinationRepository.entscheidungAblehnen>tabelle:event_log",
       "lien:koordinationRepository.entscheidungAblehnen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-28|mitarbeiter|falscher-akteur|aktenRepository.konsolidieren#kontrolle",
-     "tor": "aktenRepository.konsolidieren",
-     "akteur": "mitarbeiter",
-     "deckt": [
-      "lien:aktenRepository.konsolidieren>kv:state:akten",
-      "lien:aktenRepository.konsolidieren>kv:state:dokumentationen",
-      "lien:aktenRepository.konsolidieren>kv:state:eventlog",
-      "lien:aktenRepository.konsolidieren>lokal:verlauf:offen",
-      "lien:aktenRepository.konsolidieren>tabelle:event_log"
      ]
     },
     {
@@ -22781,6 +22857,18 @@
       "lien:projekteRepository.varianteVerwerfen>lokal:verlauf:offen",
       "lien:projekteRepository.varianteVerwerfen>tabelle:event_log",
       "lien:projekteRepository.varianteVerwerfen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-28|qm|falscher-akteur|aktenRepository.konsolidieren#kontrolle",
+     "tor": "aktenRepository.konsolidieren",
+     "akteur": "qm",
+     "deckt": [
+      "lien:aktenRepository.konsolidieren>kv:state:akten",
+      "lien:aktenRepository.konsolidieren>kv:state:dokumentationen",
+      "lien:aktenRepository.konsolidieren>kv:state:eventlog",
+      "lien:aktenRepository.konsolidieren>lokal:verlauf:offen",
+      "lien:aktenRepository.konsolidieren>tabelle:event_log"
      ]
     },
     {
@@ -23525,6 +23613,18 @@
      ]
     },
     {
+     "id": "2026-11-28|statistiker|falscher-akteur|sonderfallNamenRepository.umhaengen#kontrolle",
+     "tor": "sonderfallNamenRepository.umhaengen",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnfreigabe",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
+      "lien:sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:sonderfallNamenRepository.umhaengen>tabelle:event_log"
+     ]
+    },
+    {
      "id": "2026-11-28|statistiker|falscher-akteur|unterkunftElMarkeRepository.setzen#kontrolle",
      "tor": "unterkunftElMarkeRepository.setzen",
      "akteur": "statistiker",
@@ -23532,6 +23632,17 @@
       "lien:unterkunftElMarkeRepository.setzen>kv:state:eventlog",
       "lien:unterkunftElMarkeRepository.setzen>lokal:verlauf:offen",
       "lien:unterkunftElMarkeRepository.setzen>tabelle:event_log"
+     ]
+    },
+    {
+     "id": "2026-11-28|statistiker|falscher-akteur|zeitbefundNamenRepository.umhaengen#kontrolle",
+     "tor": "zeitbefundNamenRepository.umhaengen",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:zeitbefundNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:zeitbefundNamenRepository.umhaengen>kv:state:zeitbefunde",
+      "lien:zeitbefundNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:zeitbefundNamenRepository.umhaengen>tabelle:event_log"
      ]
     },
     {
@@ -27282,6 +27393,11 @@
     "rueckRepository.erinnern>kv:state:eventlog",
     "rueckRepository.erinnern>lokal:verlauf:offen",
     "rueckRepository.erinnern>tabelle:event_log",
+    "sonderfallNamenRepository.umhaengen>kv:state:eventlog",
+    "sonderfallNamenRepository.umhaengen>kv:state:lohnfreigabe",
+    "sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
+    "sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
+    "sonderfallNamenRepository.umhaengen>tabelle:event_log",
     "sonstigeAntraegeRepository.antragStellen>kv:state:eventlog",
     "sonstigeAntraegeRepository.antragStellen>kv:state:notifv2",
     "sonstigeAntraegeRepository.antragStellen>kv:state:sonstige_antraege",
@@ -27407,6 +27523,10 @@
     "verwaltungRepository.personalakteTrennen>kv:state:verwaltung",
     "verwaltungRepository.personalakteTrennen>lokal:verlauf:offen",
     "verwaltungRepository.personalakteTrennen>tabelle:event_log",
+    "zeitbefundNamenRepository.umhaengen>kv:state:eventlog",
+    "zeitbefundNamenRepository.umhaengen>kv:state:zeitbefunde",
+    "zeitbefundNamenRepository.umhaengen>lokal:verlauf:offen",
+    "zeitbefundNamenRepository.umhaengen>tabelle:event_log",
     "zeitbefundRepository.istSetzen>kv:state:anwesen",
     "zeitbefundRepository.istSetzen>kv:state:eventlog",
     "zeitbefundRepository.istSetzen>kv:state:ist",
@@ -37458,6 +37578,19 @@
      ]
     },
     {
+     "id": "2026-11-30|gf|veraltet|unterkunftVertragRepository.stornieren#kontrolle",
+     "tor": "unterkunftVertragRepository.stornieren",
+     "akteur": "gf",
+     "deckt": [
+      "lien:unterkunftVertragRepository.stornieren>kv:state:eventlog",
+      "lien:unterkunftVertragRepository.stornieren>kv:state:notifv2",
+      "lien:unterkunftVertragRepository.stornieren>kv:state:unterkunft_vertraege",
+      "lien:unterkunftVertragRepository.stornieren>lokal:verlauf:offen",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:event_log",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-11-30|gf|veraltet|unterkunftVertragRepository.wiederOeffnen#kontrolle",
      "tor": "unterkunftVertragRepository.wiederOeffnen",
      "akteur": "gf",
@@ -39205,6 +39338,19 @@
      ]
     },
     {
+     "id": "2026-11-30|qm|falscher-akteur|unterkunftVertragRepository.stornieren#kontrolle",
+     "tor": "unterkunftVertragRepository.stornieren",
+     "akteur": "qm",
+     "deckt": [
+      "lien:unterkunftVertragRepository.stornieren>kv:state:eventlog",
+      "lien:unterkunftVertragRepository.stornieren>kv:state:notifv2",
+      "lien:unterkunftVertragRepository.stornieren>kv:state:unterkunft_vertraege",
+      "lien:unterkunftVertragRepository.stornieren>lokal:verlauf:offen",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:event_log",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-11-30|qm|falscher-akteur|unterkunftVertragRepository.wiederOeffnen#kontrolle",
      "tor": "unterkunftVertragRepository.wiederOeffnen",
      "akteur": "qm",
@@ -39927,6 +40073,19 @@
      ]
     },
     {
+     "id": "2026-11-30|unterkunft|ohne-grund|unterkunftVertragRepository.stornieren#kontrolle",
+     "tor": "unterkunftVertragRepository.stornieren",
+     "akteur": "unterkunft",
+     "deckt": [
+      "lien:unterkunftVertragRepository.stornieren>kv:state:eventlog",
+      "lien:unterkunftVertragRepository.stornieren>kv:state:notifv2",
+      "lien:unterkunftVertragRepository.stornieren>kv:state:unterkunft_vertraege",
+      "lien:unterkunftVertragRepository.stornieren>lokal:verlauf:offen",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:event_log",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-11-30|unterkunft|ohne-grund|unterkunftVertragRepository.wiederOeffnen#kontrolle",
      "tor": "unterkunftVertragRepository.wiederOeffnen",
      "akteur": "unterkunft",
@@ -39959,6 +40118,19 @@
       "lien:unterkunftZahlungRepository.loeschen>kv:state:unterkunft_zahlungen",
       "lien:unterkunftZahlungRepository.loeschen>lokal:verlauf:offen",
       "lien:unterkunftZahlungRepository.loeschen>tabelle:event_log"
+     ]
+    },
+    {
+     "id": "2026-11-30|unterkunft|ohne-r0|unterkunftVertragRepository.stornieren#kontrolle",
+     "tor": "unterkunftVertragRepository.stornieren",
+     "akteur": "unterkunft",
+     "deckt": [
+      "lien:unterkunftVertragRepository.stornieren>kv:state:eventlog",
+      "lien:unterkunftVertragRepository.stornieren>kv:state:notifv2",
+      "lien:unterkunftVertragRepository.stornieren>kv:state:unterkunft_vertraege",
+      "lien:unterkunftVertragRepository.stornieren>lokal:verlauf:offen",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:event_log",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:notifications"
      ]
     },
     {
@@ -40097,6 +40269,19 @@
       "lien:unterkunftVertragRepository.beenden>lokal:verlauf:offen",
       "lien:unterkunftVertragRepository.beenden>tabelle:event_log",
       "lien:unterkunftVertragRepository.beenden>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-30|unterkunft|passage|unterkunftVertragRepository.stornieren#kontrolle",
+     "tor": "unterkunftVertragRepository.stornieren",
+     "akteur": "unterkunft",
+     "deckt": [
+      "lien:unterkunftVertragRepository.stornieren>kv:state:eventlog",
+      "lien:unterkunftVertragRepository.stornieren>kv:state:notifv2",
+      "lien:unterkunftVertragRepository.stornieren>kv:state:unterkunft_vertraege",
+      "lien:unterkunftVertragRepository.stornieren>lokal:verlauf:offen",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:event_log",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:notifications"
      ]
     },
     {
@@ -43656,6 +43841,12 @@
     "unterkunftVertragRepository.beenden>lokal:verlauf:offen",
     "unterkunftVertragRepository.beenden>tabelle:event_log",
     "unterkunftVertragRepository.beenden>tabelle:notifications",
+    "unterkunftVertragRepository.stornieren>kv:state:eventlog",
+    "unterkunftVertragRepository.stornieren>kv:state:notifv2",
+    "unterkunftVertragRepository.stornieren>kv:state:unterkunft_vertraege",
+    "unterkunftVertragRepository.stornieren>lokal:verlauf:offen",
+    "unterkunftVertragRepository.stornieren>tabelle:event_log",
+    "unterkunftVertragRepository.stornieren>tabelle:notifications",
     "unterkunftVertragRepository.wiederOeffnen>kv:state:eventlog",
     "unterkunftVertragRepository.wiederOeffnen>kv:state:notifv2",
     "unterkunftVertragRepository.wiederOeffnen>kv:state:unterkunft_vertraege",
@@ -50609,6 +50800,18 @@
      ]
     },
     {
+     "id": "2026-12-03|lohn|recht-entzogen|sonderfallNamenRepository.umhaengen#kontrolle",
+     "tor": "sonderfallNamenRepository.umhaengen",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnfreigabe",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
+      "lien:sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:sonderfallNamenRepository.umhaengen>tabelle:event_log"
+     ]
+    },
+    {
      "id": "2026-12-03|lohn|recht-entzogen|sonderfallRepository.aufheben#kontrolle",
      "tor": "sonderfallRepository.aufheben",
      "akteur": "lohn",
@@ -54540,6 +54743,11 @@
     "rechnungRepository.zeitraumZuordnen>lokal:verlauf:offen",
     "rechnungRepository.zeitraumZuordnen>tabelle:event_log",
     "rechnungRepository.zeitraumZuordnen>tabelle:notifications",
+    "sonderfallNamenRepository.umhaengen>kv:state:eventlog",
+    "sonderfallNamenRepository.umhaengen>kv:state:lohnfreigabe",
+    "sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
+    "sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
+    "sonderfallNamenRepository.umhaengen>tabelle:event_log",
     "sonderfallRepository.aufheben>kv:state:eventlog",
     "sonderfallRepository.aufheben>kv:state:lohnsonderfall",
     "sonderfallRepository.aufheben>lokal:verlauf:offen",
@@ -55948,6 +56156,17 @@
       "lien:nichtkonformitaetenRepository.erklaerungAbgeben>kv:state:notifv2",
       "lien:nichtkonformitaetenRepository.erklaerungAbgeben>tabelle:event_log",
       "lien:nichtkonformitaetenRepository.erklaerungAbgeben>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-12-04|einsatzleiter|recht-entzogen|zeitbefundNamenRepository.umhaengen#kontrolle",
+     "tor": "zeitbefundNamenRepository.umhaengen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:zeitbefundNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:zeitbefundNamenRepository.umhaengen>kv:state:zeitbefunde",
+      "lien:zeitbefundNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:zeitbefundNamenRepository.umhaengen>tabelle:event_log"
      ]
     },
     {
@@ -58272,6 +58491,18 @@
      ]
     },
     {
+     "id": "2026-12-04|master|ohne-m2|sonderfallNamenRepository.umhaengen#kontrolle",
+     "tor": "sonderfallNamenRepository.umhaengen",
+     "akteur": "master",
+     "deckt": [
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnfreigabe",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
+      "lien:sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:sonderfallNamenRepository.umhaengen>tabelle:event_log"
+     ]
+    },
+    {
      "id": "2026-12-04|master|ohne-m2|verwaltung.dokumentRegelSetzen#kontrolle",
      "tor": "verwaltung.dokumentRegelSetzen",
      "akteur": "master",
@@ -58318,6 +58549,17 @@
       "lien:woerterbuchRepository.vorschlagen>kv:state:woerterbuch",
       "lien:woerterbuchRepository.vorschlagen>lokal:verlauf:offen",
       "lien:woerterbuchRepository.vorschlagen>tabelle:event_log"
+     ]
+    },
+    {
+     "id": "2026-12-04|master|ohne-m2|zeitbefundNamenRepository.umhaengen#kontrolle",
+     "tor": "zeitbefundNamenRepository.umhaengen",
+     "akteur": "master",
+     "deckt": [
+      "lien:zeitbefundNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:zeitbefundNamenRepository.umhaengen>kv:state:zeitbefunde",
+      "lien:zeitbefundNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:zeitbefundNamenRepository.umhaengen>tabelle:event_log"
      ]
     },
     {
@@ -59621,6 +59863,19 @@
       "lien:unterkunftRepository.nachfassBestaetigen>lokal:verlauf:offen",
       "lien:unterkunftRepository.nachfassBestaetigen>tabelle:event_log",
       "lien:unterkunftRepository.nachfassBestaetigen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-12-04|unterkunft|ohne-m2|unterkunftVertragRepository.stornieren#kontrolle",
+     "tor": "unterkunftVertragRepository.stornieren",
+     "akteur": "unterkunft",
+     "deckt": [
+      "lien:unterkunftVertragRepository.stornieren>kv:state:eventlog",
+      "lien:unterkunftVertragRepository.stornieren>kv:state:notifv2",
+      "lien:unterkunftVertragRepository.stornieren>kv:state:unterkunft_vertraege",
+      "lien:unterkunftVertragRepository.stornieren>lokal:verlauf:offen",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:event_log",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:notifications"
      ]
     },
     {
@@ -62174,6 +62429,11 @@
     "rueckRepository.zuruecknehmen>kv:state:warueck",
     "rueckRepository.zuruecknehmen>lokal:verlauf:offen",
     "rueckRepository.zuruecknehmen>tabelle:event_log",
+    "sonderfallNamenRepository.umhaengen>kv:state:eventlog",
+    "sonderfallNamenRepository.umhaengen>kv:state:lohnfreigabe",
+    "sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
+    "sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
+    "sonderfallNamenRepository.umhaengen>tabelle:event_log",
     "sonstigeAntraegeRepository.antragBearbeiten>kv:state:eventlog",
     "sonstigeAntraegeRepository.antragBearbeiten>kv:state:notifv2",
     "sonstigeAntraegeRepository.antragBearbeiten>kv:state:sonstige_antraege",
@@ -62273,6 +62533,12 @@
     "unterkunftRepository.nachfassBestaetigen>lokal:verlauf:offen",
     "unterkunftRepository.nachfassBestaetigen>tabelle:event_log",
     "unterkunftRepository.nachfassBestaetigen>tabelle:notifications",
+    "unterkunftVertragRepository.stornieren>kv:state:eventlog",
+    "unterkunftVertragRepository.stornieren>kv:state:notifv2",
+    "unterkunftVertragRepository.stornieren>kv:state:unterkunft_vertraege",
+    "unterkunftVertragRepository.stornieren>lokal:verlauf:offen",
+    "unterkunftVertragRepository.stornieren>tabelle:event_log",
+    "unterkunftVertragRepository.stornieren>tabelle:notifications",
     "unterkunftZahlungRepository.klaerung>kv:state:eventlog",
     "unterkunftZahlungRepository.klaerung>kv:state:unterkunft_zahlungen",
     "unterkunftZahlungRepository.klaerung>lokal:verlauf:offen",
@@ -62432,6 +62698,10 @@
     "woerterbuchRepository.vorschlagen>kv:state:woerterbuch",
     "woerterbuchRepository.vorschlagen>lokal:verlauf:offen",
     "woerterbuchRepository.vorschlagen>tabelle:event_log",
+    "zeitbefundNamenRepository.umhaengen>kv:state:eventlog",
+    "zeitbefundNamenRepository.umhaengen>kv:state:zeitbefunde",
+    "zeitbefundNamenRepository.umhaengen>lokal:verlauf:offen",
+    "zeitbefundNamenRepository.umhaengen>tabelle:event_log",
     "zeitbefundRepository.abrechnungNachtragen>kv:state:eventlog",
     "zeitbefundRepository.abrechnungNachtragen>kv:state:notifv2",
     "zeitbefundRepository.abrechnungNachtragen>kv:state:zeitbefunde",
@@ -68617,6 +68887,19 @@
      ]
     },
     {
+     "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.stornieren#kontrolle",
+     "tor": "unterkunftVertragRepository.stornieren",
+     "akteur": "unterkunft",
+     "deckt": [
+      "lien:unterkunftVertragRepository.stornieren>kv:state:eventlog",
+      "lien:unterkunftVertragRepository.stornieren>kv:state:notifv2",
+      "lien:unterkunftVertragRepository.stornieren>kv:state:unterkunft_vertraege",
+      "lien:unterkunftVertragRepository.stornieren>lokal:verlauf:offen",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:event_log",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.wiederOeffnen#kontrolle",
      "tor": "unterkunftVertragRepository.wiederOeffnen",
      "akteur": "unterkunft",
@@ -70545,6 +70828,12 @@
     "unterkunftVertragRepository.beenden>lokal:verlauf:offen",
     "unterkunftVertragRepository.beenden>tabelle:event_log",
     "unterkunftVertragRepository.beenden>tabelle:notifications",
+    "unterkunftVertragRepository.stornieren>kv:state:eventlog",
+    "unterkunftVertragRepository.stornieren>kv:state:notifv2",
+    "unterkunftVertragRepository.stornieren>kv:state:unterkunft_vertraege",
+    "unterkunftVertragRepository.stornieren>lokal:verlauf:offen",
+    "unterkunftVertragRepository.stornieren>tabelle:event_log",
+    "unterkunftVertragRepository.stornieren>tabelle:notifications",
     "unterkunftVertragRepository.wiederOeffnen>kv:state:eventlog",
     "unterkunftVertragRepository.wiederOeffnen>kv:state:notifv2",
     "unterkunftVertragRepository.wiederOeffnen>kv:state:unterkunft_vertraege",
@@ -82404,7 +82693,7 @@
     "schreiber": null
    },
    "definiEn": [
-    "src/data/backendFlag.js:215"
+    "src/data/backendFlag.js:222"
    ],
    "parCeQuElleAppelle": [
     "edgeFehler",
@@ -82422,7 +82711,7 @@
     "schreiber": null
    },
    "definiEn": [
-    "src/data/backendFlag.js:202"
+    "src/data/backendFlag.js:209"
    ],
    "parCeQuElleAppelle": [
     "edgeFehler",
@@ -83811,6 +84100,7 @@
     "rueckRepository.validieren>tabelle:event_log",
     "rueckRepository.verwerfen>tabelle:event_log",
     "rueckRepository.zuruecknehmen>tabelle:event_log",
+    "sonderfallNamenRepository.umhaengen>tabelle:event_log",
     "sonderfallRepository.aufheben>tabelle:event_log",
     "sonderfallRepository.setzen>tabelle:event_log",
     "sonstigeAntraegeRepository.abzugStornieren>tabelle:event_log",
@@ -83863,6 +84153,7 @@
     "unterkunftVertragRepository.aendern>tabelle:event_log",
     "unterkunftVertragRepository.anlegen>tabelle:event_log",
     "unterkunftVertragRepository.beenden>tabelle:event_log",
+    "unterkunftVertragRepository.stornieren>tabelle:event_log",
     "unterkunftVertragRepository.wiederOeffnen>tabelle:event_log",
     "unterkunftZahlungRepository.erfassen>tabelle:event_log",
     "unterkunftZahlungRepository.klaerung>tabelle:event_log",
@@ -83923,6 +84214,7 @@
     "woerterbuchRepository.ablehnen>tabelle:event_log",
     "woerterbuchRepository.annehmen>tabelle:event_log",
     "woerterbuchRepository.vorschlagen>tabelle:event_log",
+    "zeitbefundNamenRepository.umhaengen>tabelle:event_log",
     "zeitbefundRepository.abrechnungNachtragen>tabelle:event_log",
     "zeitbefundRepository.abrechnungSetzen>tabelle:event_log",
     "zeitbefundRepository.abrechnungZuruecknehmen>tabelle:event_log",
@@ -84359,6 +84651,7 @@
     "rueckRepository.validieren>tabelle:event_log",
     "rueckRepository.verwerfen>tabelle:event_log",
     "rueckRepository.zuruecknehmen>tabelle:event_log",
+    "sonderfallNamenRepository.umhaengen>tabelle:event_log",
     "sonderfallRepository.aufheben>tabelle:event_log",
     "sonderfallRepository.setzen>tabelle:event_log",
     "sonstigeAntraegeRepository.abzugStornieren>tabelle:event_log",
@@ -84411,6 +84704,7 @@
     "unterkunftVertragRepository.aendern>tabelle:event_log",
     "unterkunftVertragRepository.anlegen>tabelle:event_log",
     "unterkunftVertragRepository.beenden>tabelle:event_log",
+    "unterkunftVertragRepository.stornieren>tabelle:event_log",
     "unterkunftVertragRepository.wiederOeffnen>tabelle:event_log",
     "unterkunftZahlungRepository.erfassen>tabelle:event_log",
     "unterkunftZahlungRepository.klaerung>tabelle:event_log",
@@ -84471,6 +84765,7 @@
     "woerterbuchRepository.ablehnen>tabelle:event_log",
     "woerterbuchRepository.annehmen>tabelle:event_log",
     "woerterbuchRepository.vorschlagen>tabelle:event_log",
+    "zeitbefundNamenRepository.umhaengen>tabelle:event_log",
     "zeitbefundRepository.abrechnungNachtragen>tabelle:event_log",
     "zeitbefundRepository.abrechnungSetzen>tabelle:event_log",
     "zeitbefundRepository.abrechnungZuruecknehmen>tabelle:event_log",
