@@ -112,8 +112,9 @@ describe("KONF2 · S08 ② SOURCE — les DEUX écrans du Lohn-Monat disent la m
   it("le menu VERWALTUNG porte bien DEUX entrées, et elles rendent deux vues différentes", () => {
     expect(APP).toMatch(/\["lohnauto","Lohn \(automatisch\)"/);
     expect(APP).toMatch(/\["lohnmonat","Lohn-Monat"/);
-    expect(APP).toMatch(/view==="lohnmonat"&&<LohnMonatView/);
-    expect(APP).toMatch(/view==="lohnauto"&&<LohnBereich/);
+    // 27.10.2026 (W4 A12, coordination) : le bandeau des montants précède la vue (même vue, mêmes props).
+    expect(APP).toMatch(/view==="lohnmonat"&&<><LohnBetragHinweis drole=\{drole\}\/><LohnMonatView/);
+    expect(APP).toMatch(/view==="lohnauto"&&<><LohnBetragHinweis drole=\{drole\}\/><LohnBereich/);   // 27.10.2026 A12 : bandeau des montants devant
   });
 
   it("la vue « Lohn-Monat » (legacy) porte enfin la composition — même autorité que le module", () => {

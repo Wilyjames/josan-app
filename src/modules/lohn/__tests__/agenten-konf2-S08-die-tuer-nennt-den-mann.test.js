@@ -108,7 +108,9 @@ describe("S08 · KONF2 ① — la porte du Prüfassistent nomme l'homme", () => 
 
   it("l'etat traverse la vue jusqu'a la table, et rejoue au second clic", () => {
     expect(APP).toContain("const[satzZiel,setSatzZiel]=useState(null);");
-    expect(APP).toContain('{view==="loehne"&&<LohnSaetzeView {...props} satzZiel={satzZiel}/>}');
+    // 27.10.2026 (W4 A12, coordination) : le bandeau « Beträge je Person nur für Lohn, Geschäftsführung und
+    // Administrator » précède la vue ; la vue et ses props sont inchangées.
+    expect(APP).toContain('{view==="loehne"&&<><LohnBetragHinweis drole={drole}/><LohnSaetzeView {...props} satzZiel={satzZiel}/></>}');
     expect(APP).toContain("<LohnSaetze data={props.data} setStammdaten={props.setStammdaten} satzZiel={props.satzZiel}/>");
     expect(APP).toContain("function LohnSaetze({data,setStammdaten,satzZiel}){");
     // consomme par un effet horodate — un second clic sur le MEME nom rejoue
