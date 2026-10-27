@@ -1454,5 +1454,89 @@
     "m2"
    ]
   }
+ },
+ "kaskaden": {
+  "key": "state:kaskade_journal",
+  "a": [
+   {
+    "id": "k1",
+    "art": "ersatz",
+    "wer": "ma-1",
+    "drole": "teamleiter",
+    "grund": "krank",
+    "offen": true,
+    "versuche": 1,
+    "begonnenAm": "2026-10-20T06:00:00Z",
+    "zweige": [
+     {
+      "an": "ma-2",
+      "status": "offen"
+     }
+    ]
+   },
+   {
+    "id": "k2",
+    "art": "ersatz",
+    "wer": "ma-3",
+    "offen": false,
+    "begonnenAm": "2026-10-19T06:00:00Z",
+    "beendetAm": "2026-10-19T07:00:00Z",
+    "zweige": []
+   }
+  ],
+  "b": [
+   {
+    "id": "k1",
+    "art": "ersatz",
+    "wer": "ma-1",
+    "drole": "teamleiter",
+    "grund": "krank",
+    "offen": false,
+    "versuche": 2,
+    "begonnenAm": "2026-10-20T06:00:00Z",
+    "beendetAm": "2026-10-20T08:00:00Z",
+    "zweige": [
+     {
+      "an": "ma-2",
+      "status": "angenommen"
+     }
+    ]
+   }
+  ]
+ },
+ "sentinelle": {
+  "key": "state:sentinelle",
+  "a": {
+   "konstate": [
+    {
+     "am": "2026-10-20T06:00:00Z",
+     "art": "schreiben_beim_laden",
+     "schluessel": "state:fuelreq",
+     "was": "409"
+    },
+    {
+     "am": "2026-10-20T06:05:00Z",
+     "art": "schreiben_beim_laden",
+     "schluessel": "state:notation",
+     "was": "409"
+    }
+   ]
+  },
+  "b": {
+   "konstate": [
+    {
+     "am": "2026-10-20T06:05:00Z",
+     "art": "schreiben_beim_laden",
+     "schluessel": "state:notation",
+     "was": "409"
+    },
+    {
+     "am": "2026-10-20T07:00:00Z",
+     "art": "lohn_cent",
+     "schluessel": "state:ist",
+     "was": "timeout"
+    }
+   ]
+  }
  }
 }

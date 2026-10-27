@@ -285,8 +285,8 @@ describe("W4 · scripts/w4/lese-schalter.mjs — son SQL sur la base reconstruit
   });
   it("les domaines gelés sont refusés ; un domaine hors liste ne passe pas dans le SQL", async () => {
     const { sqlFuer, bedingungen } = await import("../../../scripts/w4/lese-schalter.mjs");
-    expect(bedingungen("kaskaden", "dual", { stand: { spiegel_an: true }, paritaet: { schluessel: 1, gleich: 1 } })[0]).toMatch(/^gesperrt/);
-    expect(bedingungen("kaskaden", "kv", {})).toEqual([]);
+    expect(bedingungen("verwaltung", "dual", { stand: { spiegel_an: true }, paritaet: { schluessel: 1, gleich: 1 } })[0]).toMatch(/^gesperrt/);
+    expect(bedingungen("verwaltung", "kv", {})).toEqual([]);
     expect(() => sqlFuer("schalten", "wa'; drop table x; --", "dual")).toThrow(/domaine inconnu/);
     expect(() => sqlFuer("schalten", "wa", "alles")).toThrow(/--modus/);
   });

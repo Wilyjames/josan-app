@@ -36,7 +36,7 @@ seinen gewöhnlichen Weg (`lib/kvEigen.js`).
 Bank: `w4-lese-tabellen-pglite` — alle 16 Server-Rollen als echte Konten in `profiles`
 (15 Dispo-Profile über `drole` → `rolle_aus_drole` → `aktuelle_rollen`: master, chefin, teamleiter,
 einsatzleiter, unterkunft, fahrgemeinschaft, statistiker, projektmanager, lohn, kraftstoff, fuhrpark,
-verwaltung, material, lnb, qm; dazu der Mitarbeiter). 47 Domänen × 16 Rollen über 88 Werte = 1408 Fälle:
+verwaltung, material, lnb, qm; dazu der Mitarbeiter). 49 Domänen × 16 Rollen über 92 Werte = 1472 Fälle:
 Tabelle == KV (Wert, Version); verweigert → Part == `app_state_eigen_lesen` (Wert, Version) oder
 `verweigert` auf beiden Wegen; keine Rolle weicht ab. `state:personalakte` und `state:lohnkosten` für den
 Mitarbeiter: keine Werte auf beiden Wegen. Lesen über die Tür → Schreiben über die Part:
@@ -126,6 +126,8 @@ eigene Prod-Messung war in dieser Sitzung nicht freigegeben). Struktur: Staging-
 | bestaetigungen | state:conf2 | bestaetigung_kv_eintraege (neu, `20261027080000`) | **an** | nicht gemessen | ja | bereit für dual, sobald `kv_spiegel_angleichen('bestaetigungen', true)` gelaufen ist |
 | bestaetigungen_v1 | state:conf (v1, nur noch gelesen) | bestaetigung_kv_eintraege | **an** (Spiegel `bestaetigungen`) | nicht gemessen | ja | dito (das Angleichen von conf2 gleicht conf mit an) |
 | material | state:material | material_kv_eintraege (neu, `20261027080000`) | aus | nicht gemessen | ja | bereit für dual nach Spiegel an + Angleichen |
+| kaskaden | state:kaskade_journal | kaskade_kv_eintraege (neu, `20261027080100`; Historie bleibt in `kaskaden`) | **an** | nicht gemessen | ja | bereit für dual nach `kv_spiegel_angleichen('kaskaden', true)` |
+| sentinelle | state:sentinelle | sentinelle_kv_eintraege (neu, `20261027080100`; Historie bleibt in `sentinelle_konstate`) | **an** | nicht gemessen | ja | bereit für dual nach `kv_spiegel_angleichen('sentinelle', true)` |
 | lohnkonfig | state:lohnkonfig | lohn_konfig | aus | 1/1/1 | ja | bereit für dual (RLS-Lesen: frei) |
 | lohnabschluss | state:lohnabschluss | lohn_abrechnungsstand | aus | 1/1/1 | ja | bereit für dual (RLS-Lesen: frei) |
 | lohnklaerung | state:lohnklaerung | lohn_klaerungsfaelle | aus | 0/1/1 | ja | bereit für dual (RLS-Lesen: frei) |
@@ -141,7 +143,6 @@ eigene Prod-Messung war in dieser Sitzung nicht freigegeben). Struktur: Staging-
 | Domäne | Grund | Weg |
 |---|---|---|
 | tankbelegzuordnung | „RLS-Schreiben“ überarbeitet die Zuordnung | nach dessen Abschluss |
-| kaskaden, sentinelle | Historien-Spiegel: Tabelle behält, was der KV vergisst | Inhaber-Entscheid, ob die Tabelle (mit Historie) die neue Wahrheit wird |
 | stammdaten, lohnsaetze | eigener Zweig, Fiche/Sätze in Spalten | bleibt bei `read_from.verwaltung/lohn` |
 | verwaltung (Dokument) | Teilspiegel (nur urlaubKonto); maDokumente → `trg_60_planbar` | Inhaber-Entscheid (planbar-Regel) |
 | ohne Spiegel | z. B. state:anschlaege, state:buero*, state:finanzen, state:durchfuehrung, state:datencenter … | erst Spiegel (DB-Agent), dann Registerzeile |
@@ -150,6 +151,8 @@ eigene Prod-Messung war in dieser Sitzung nicht freigegeben). Struktur: Staging-
 
 1. Migration `20261027060000` einspielen (Staging, dann Prod), **nach** den RLS-Lesen-Migrationen
    `20261027040000–040300` (die Tür nutzt deren finale `app_state_lesbar`). Wirkung null: alle `kvs:*` fehlen = `kv`.
+   Release 3.2: danach `20261027070000`, `080000`, `080100` — nach allen 3.1-Migrationen, außer der Zahlenreihe (§7);
+   dann `kv_spiegel_angleichen` für bestaetigungen, material, kaskaden, sentinelle (Parität oben = 0).
 2. **Staging ≠ Prod bei den Spiegelschaltern:** auf Staging sind nur 8 Spiegel an (dokumente, praesenz,
    dispoprofile, dossiers, kaskaden, sentinelle, zeitbefunde, bestaetigungen). Je Domäne zuerst
    `kv-spiegel.mjs schalter <d> an` + `anwenden <d>` + `paritaet <d>` = 0.
@@ -183,3 +186,23 @@ Parität: oberste Ebene = die exakte Parität der neuen Tabelle (liest `lese-sch
 (`spalten`, `inventar`). Schalter unverändert (`kv_spiegel.bestaetigungen` / `.material`).
 Deploy-Agent: Migration einspielen → `kv_spiegel_angleichen('<d>', true)` → Parität 0 → `lese-schalter form`.
 Bank: `w4-spiegel-bestaetigungen-material-pglite` und die 16-Rollen-Bank.
+
+## 6. kaskaden und sentinelle: das KV-Fenster (`20261027080100`)
+
+Entscheid (Inhaber, an die Koordinatorin delegiert, 27.10.2026): die App liest weiter **genau das Fenster des KV**;
+die Historientabellen `kaskaden` / `sentinelle_konstate` (append-only) bleiben Audit, unverändert. Kein Verhaltenswechsel.
+Gleiches Muster wie §5: je eine Tabelle in Formgemeinschaft, die dem KV folgt (löscht, was der KV entfernt),
+Hülle `kvs_<d>_voll` (alter Spiegel unverändert, dann `kv4_spiegeln`), Parität oben exakt, die alte darunter
+(`historie`, dort ist `ueberzaehlig` > 0 gewollt). Identität: Absicht = `id`; Konstat = `art|schluessel|am`
+(Dedup-Regel von `sentinelle_konstate`). Bank: `w4-spiegel-kaskaden-sentinelle-pglite`.
+
+## 7. Reihenfolge des Einspielens: 3.1 vor 3.2
+
+Die W4-Migrationen der Release 3.2 (`20261027070000`, `080000`, `080100`) tragen **kleinere Nummern** als
+3.1-Migrationen (`20261027100000`, `104400` und folgende), die in Produktion **früher** laufen. Der Deploy-Agent
+spielt sie deshalb außer der Zahlenreihe ein (`supabase db push --include-all` oder einzeln, in ihrer Reihenfolge).
+Bank `w4-reihenfolge-31-32-pglite`: Basis A = alle Migrationen in Zahlenreihe; Basis B = alles außer W4-3.2, dann
+W4-3.2, dann W4-3.2 **ein zweites Mal** (Idempotenz auf dem Stand nach 3.1). A und B: gleicher Katalog (Abdruck aus
+`scripts/db-manifest.mjs`: Tabellen, Spalten, Funktionen samt Körper, Policies, Rechte, Auslöser …) und gleiche
+Register (`kv_spiegel_quellen`, `kv_lese_quellen`, `tabellen_klassen`, Auslöser auf `app_state`). Gegenprobe: ohne
+`080100` in B → rot. Kommt eine weitere 3.1-Migration hinzu, prüft die Bank sie automatisch mit.

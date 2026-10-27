@@ -92,6 +92,10 @@ export const KV_LESE_QUELLEN = Object.freeze({
     spec: [{ teil: "bewertungEreignisse", pfad: ["bewertungEreignisse"], form: "liste" }, { teil: "stellungnahmen", pfad: ["stellungnahmen"], form: "liste" },
       { teil: "notenVorschlaege", pfad: ["notenVorschlaege"], form: "liste" }, { teil: "regeln", pfad: ["regeln"], form: "wert" }] },
   // --- Lohn, Bestätigung, Personal (zuletzt) --------------------------------
+  // 27.10.2026 : la FENÊTRE du KV en forme commune (20261027080100) ; l'historique reste dans kaskaden / sentinelle_konstate (audit)
+  kaskaden: { schluessel: "state:kaskade_journal", spec: [L([])], zeilen: "kv4", tabelle: "kaskade_kv_eintraege", sperre: null },
+  sentinelle: { schluessel: "state:sentinelle", zeilen: "kv4", tabelle: "sentinelle_kv_eintraege", sperre: null,
+    spec: [{ teil: "konstate", pfad: ["konstate"], form: "liste", id: ["art", "schluessel", "am"] }] },
   // 27.10.2026 : conf2 et conf (v1) en forme commune (20261027080000), un seul miroir « bestaetigungen »
   bestaetigungen: { schluessel: "state:conf2", spec: [O([])], zeilen: "kv4", tabelle: "bestaetigung_kv_eintraege", sperre: null },
   bestaetigungen_v1: { schluessel: "state:conf", spiegel: "bestaetigungen", spec: [O([])], zeilen: "kv4", tabelle: "bestaetigung_kv_eintraege", sperre: null },
@@ -103,10 +107,6 @@ export const KV_LESE_QUELLEN = Object.freeze({
   personalakte: { schluessel: "state:personalakte", zeilen: "eigen", tabelle: "personalakte_kv_dokumente + medizinisch_zugriffe", sperre: null,
     spec: [{ teil: "dokumente", pfad: ["dokumente"], form: "objekt" }, { teil: "medizinischZugriffe", pfad: ["medizinischZugriffe"], form: "liste" }] },
   // --- Spiegel, die den Wert NICHT ganz tragen (gesperrt, Grund) ------------
-  kaskaden: { schluessel: "state:kaskade_journal", spec: [L([])], zeilen: null, tabelle: "kaskaden",
-    sperre: "Historien-Spiegel: die Tabelle behält, was der KV vergisst (ueberzaehlig_historie) — der KV-Wert ist aus ihr nicht eindeutig." },
-  sentinelle: { schluessel: "state:sentinelle", spec: [L(["konstate"])], zeilen: null, tabelle: "sentinelle_konstate",
-    sperre: "Historien-Spiegel ohne `daten` (append-only, KV rotiert bei 200)." },
   stammdaten: { schluessel: "app:stammdaten", spec: [O([])], zeilen: null, tabelle: "mitarbeiter",
     sperre: "Eigener Lesezweig read_from.verwaltung (stammdatenTabellen.js); Fiche in Spalten, Blockfelder (funktionen, kunden …) ohne Tabelle." },
   lohnsaetze: { schluessel: "state:lohnsaetze", spec: [O([])], zeilen: null, tabelle: "lohn_stundensaetze + lohn_funktionszusaetze",
