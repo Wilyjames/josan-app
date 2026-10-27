@@ -1201,7 +1201,7 @@ const kv = {
    *  le gestionnaire (les DEUX montants restent stockés), transaction +
    *  Beleg 'fehlt', Aufrechnung du saldo négatif si freigeschaltet. */
   async annehmen({ anfrageId, betragFreigegeben, notiz, bearbeiter, freigegebenFuer = null,
-                   rolle = null, schreibRechte = null }, { geschrieben } = {}) {
+                   rolle = null, schreibRechte = null, geschrieben: geschriebenArg = null }, { geschrieben = geschriebenArg } = {}) {
     // S71 (05.09.2026) — le droit AVANT le magasin : un rôle à qui la maison
     // vient de retirer `kraftstoff` ne libère plus rien, sur sa session vivante.
     const rf = entscheidungsRechtFehler(rolle, schreibRechte);
@@ -1515,7 +1515,7 @@ const kv = {
     return bewegung;
   },
 
-  async ablehnen({ anfrageId, grund, bearbeiter, rolle = null, schreibRechte = null }, { geschrieben } = {}) {
+  async ablehnen({ anfrageId, grund, bearbeiter, rolle = null, schreibRechte = null, geschrieben: geschriebenArg = null }, { geschrieben = geschriebenArg } = {}) {
     // S71 (05.09.2026) — voir `annehmen` : fermer la demande d'un homme est
     // une décision de carburant, elle demande le droit du domaine.
     const rf = entscheidungsRechtFehler(rolle, schreibRechte);

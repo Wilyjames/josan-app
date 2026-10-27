@@ -168,7 +168,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
     };
     try {
       fertig(await annehmen({ anfrageId: a.id, betragFreigegeben: b, notiz: notizMitPruefung,
-        freigegebenFuer: (a.baustellen && a.baustellen.length) ? [...nurFuer] : null }, { geschrieben: fertig }));
+        freigegebenFuer: (a.baustellen && a.baustellen.length) ? [...nurFuer] : null, geschrieben: fertig }));
     } catch (e) { if (quittiert) console.warn("[kraftstoff] nach der Freigabe", e); else toast && toast(e.message, "err"); }
     if (!quittiert) setBusy(false); } finally { laeuftRef.current = false; }
   };
@@ -200,7 +200,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
       setModus(null); setBusy(false);
     };
     try {
-      await ablehnen({ anfrageId: a.id, grund }, { geschrieben: fertig });
+      await ablehnen({ anfrageId: a.id, grund, geschrieben: fertig });
       fertig();
     } catch (e) { if (quittiert) console.warn("[kraftstoff] nach der Ablehnung", e); else toast && toast(e.message, "err"); }
     if (!quittiert) setBusy(false); } finally { laeuftRef.current = false; }

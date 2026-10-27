@@ -192,8 +192,8 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
     // maison — le magasin ne pouvait donc rien refuser, faute de recevoir de
     // quoi décider. Le tableau SCHREIBRECHTE des Stammdaten voyage désormais
     // jusqu'à la porte : le retrait mord sur la session vivante, sans reload.
-    const entscheidung = (fn) => async (args, opt) => {   // R3.4 : `opt.geschrieben` traverse jusqu'au magasin
-      const r = await fn({ bearbeiter, rolle, schreibRechte, ...args }, mitRelesen(opt, refresh));
+    const entscheidung = (fn) => async (args) => {
+      const r = await fn({ bearbeiter, rolle, schreibRechte, ...args });
       refresh();
       return r;
     };
@@ -204,8 +204,8 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       konten: daten.konten,
       chats: daten.chats,
       refresh,
-      annehmen: entscheidung((a, o) => kraftstoffRepository.annehmen(a, o)),
-      ablehnen: entscheidung((a, o) => kraftstoffRepository.ablehnen(a, o)),
+      annehmen: entscheidung((a) => kraftstoffRepository.annehmen({ ...a, geschrieben: mitRelesen(a, refresh).geschrieben })),   // R3.4 : `geschrieben` voyage dans les arguments ; la relecture part à l'écriture
+      ablehnen: entscheidung((a) => kraftstoffRepository.ablehnen({ ...a, geschrieben: mitRelesen(a, refresh).geschrieben })),
       schreibRechte,
       // « Wieder öffnen » et « Korrigieren » sur la carte TRANCHÉE (Wilfrid,
       // 04.09) — la porte de retour que le module n'avait pas.
