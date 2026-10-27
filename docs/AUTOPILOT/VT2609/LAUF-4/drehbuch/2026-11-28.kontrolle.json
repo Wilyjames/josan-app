@@ -41966,9 +41966,425 @@
    ]
   },
   {
-   "id": "2026-11-28|unterkunft|ohne-grund|unterkunftRepository.belegungWiederOeffnen#kontrolle",
+   "id": "2026-11-28|unterkunft|ohne-grund|aufenthaltRepository.aufenthaltEntfernen#kontrolle",
    "tag": "2026-11-28",
    "uhr": "2026-11-28T21:23",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#aufenthaltRepository.aufenthaltEntfernen (src/modules/unterkunft/aufenthaltEntfernen.js:28)",
+   "tor": "aufenthaltRepository.aufenthaltEntfernen",
+   "torOrt": "src/modules/unterkunft/aufenthaltEntfernen.js:28",
+   "eingabe": {
+    "id": "vt2609-uk-02",
+    "belegungId": "<id de la Belegung de m05 (von 2026-11-30) posée par unterkunftRepository.belegen>",
+    "grund": "",
+    "akteur": "Rita Falk",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Grund ist Pflicht.",
+    "quelle": "src/modules/unterkunft/aufenthaltEntfernen.js:29"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft",
+     "anker": "unterkunft.haeuser.karte.aufenthalt-entfernen",
+     "ort": "Unterkunft › Häuser › carte du logement › ligne du séjour à venir › ✕ Aufenthalt entfernen"
+    }
+   ],
+   "kontrollen": [
+    "MISSING REASON"
+   ],
+   "pruefungen": [
+    {
+     "porte": "aufenthaltRepository.aufenthaltEntfernen",
+     "kontrolle": "MISSING REASON",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/aufenthaltEntfernen.js:29",
+     "erwartung": "sans motif : refus avec sa phrase",
+     "ergebnis": "refus",
+     "motif": "Grund ist Pflicht.",
+     "quelle": "src/modules/unterkunft/aufenthaltEntfernen.js:29"
+    }
+   ],
+   "deckt": [
+    "kontrolle:aufenthaltRepository.aufenthaltEntfernen|MISSING REASON",
+    "tor:aufenthaltRepository.aufenthaltEntfernen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Rita Falk tente aufenthaltRepository.aufenthaltEntfernen sans motif : refus (un séjour À VENIR retiré d'un logement (la Belegung part, elle n'est pas close) : seul un séjour dont la première nuit est après aujourd'hui se retire ; un séjour commencé se termine par freigeben. Motif obligatoire, même magasin et même file sérielle que unterkunftRepository (state:unterkunft))",
+   "rezept": {
+    "schirm": "unterkunft",
+    "anker": [
+     "unterkunft.haeuser.karte.aufenthalt-entfernen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftHaeuser.jsx:578 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche aufenthaltRepository.aufenthaltEntfernen : ansicht « unterkunft », chemin « Unterkunft › Häuser › carte du logement › ligne du séjour à venir › ✕ Aufenthalt entfernen »"
+   },
+   "nach": [
+    "2026-11-28|unterkunft|passage|unterkunftRepository.belegen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-11-28|unterkunft|passage|aufenthaltRepository.aufenthaltEntfernen#kontrolle",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T21:23",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#aufenthaltRepository.aufenthaltEntfernen (src/modules/unterkunft/aufenthaltEntfernen.js:28)",
+   "tor": "aufenthaltRepository.aufenthaltEntfernen",
+   "torOrt": "src/modules/unterkunft/aufenthaltEntfernen.js:28",
+   "eingabe": {
+    "id": "vt2609-uk-02",
+    "belegungId": "<id de la Belegung de m05 (von 2026-11-30) posée par unterkunftRepository.belegen>",
+    "grund": "LAUF 4, essai : Einsatz verschoben, Aufenthalt entfällt",
+    "akteur": "Rita Falk",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft",
+     "anker": "unterkunft.haeuser.karte.aufenthalt-entfernen",
+     "ort": "Unterkunft › Häuser › carte du logement › ligne du séjour à venir › ✕ Aufenthalt entfernen"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "aufenthalt_entfernt"
+    },
+    {
+     "profil": "mitarbeiter",
+     "konto": "p-vt2609-m05",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "unterkunft_zugewiesen"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION",
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "aufenthaltRepository.aufenthaltEntfernen",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/aufenthaltEntfernen.js:54",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "aufenthaltRepository.aufenthaltEntfernen",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/aufenthaltEntfernen.js:34",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "gelesen": "une seule ligne aufenthalt_entfernt et une seule cloche « Aufenthalt entfernt » chez m05 : le second clic ne trouve plus la Belegung et rend null sans rien écrire (l.34)"
+    },
+    {
+     "porte": "aufenthaltRepository.aufenthaltEntfernen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/aufenthaltEntfernen.js:32",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "rejouée sur un séjour déjà retiré, la porte rend null : aucune écriture, aucune trace, aucune cloche ; la cloche réutilise l'id déterministe de l'avis d'entrée uk-belegt:<maId>:<id> (l.44), elle remplace, elle n'empile pas",
+     "quelle": "src/modules/unterkunft/aufenthaltEntfernen.js:34"
+    },
+    {
+     "porte": "aufenthaltRepository.aufenthaltEntfernen",
+     "kontrolle": "AUDIT",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/aufenthaltEntfernen.js:39",
+     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
+     "ergebnis": "ok",
+     "aktion": "aufenthalt_entfernt",
+     "quelle": "src/modules/unterkunft/aufenthaltEntfernen.js:39"
+    },
+    {
+     "porte": "aufenthaltRepository.aufenthaltEntfernen",
+     "kontrolle": "NOTIFICATION",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/aufenthaltEntfernen.js:44",
+     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
+     "ergebnis": "ok",
+     "an": [
+      "ma:{maId}"
+     ]
+    },
+    {
+     "porte": "aufenthaltRepository.aufenthaltEntfernen",
+     "kontrolle": "RÜCKWEG",
+     "stand": "ohne",
+     "grund": "R0",
+     "bedeutung": "Dieses Tor IST ein Rückweg",
+     "ergebnis": "ok",
+     "erwartung": "R0 : la porte défait le séjour posé par belegen ; l'écran Häuser relit la carte sans la ligne de m05 et la cloche de m05 dit « Aufenthalt entfernt ». Le retour du retrait est un nouveau « + einquartieren »"
+    }
+   ],
+   "deckt": [
+    "kontrolle:aufenthaltRepository.aufenthaltEntfernen|GOOD ACTOR",
+    "kontrolle:aufenthaltRepository.aufenthaltEntfernen|DOUBLE CLICK",
+    "kontrolle:aufenthaltRepository.aufenthaltEntfernen|IDEMPOTENCE",
+    "kontrolle:aufenthaltRepository.aufenthaltEntfernen|AUDIT",
+    "kontrolle:aufenthaltRepository.aufenthaltEntfernen|NOTIFICATION",
+    "kontrolle:aufenthaltRepository.aufenthaltEntfernen|RÜCKWEG",
+    "tor:aufenthaltRepository.aufenthaltEntfernen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Rita Falk : un séjour À VENIR retiré d'un logement (la Belegung part, elle n'est pas close) : seul un séjour dont la première nuit est après aujourd'hui se retire ; un séjour commencé se termine par freigeben. Motif obligatoire, même magasin et même file sérielle que unterkunftRepository (state:unterkunft) (aufenthaltRepository.aufenthaltEntfernen), passage du geste",
+   "rezept": {
+    "schirm": "unterkunft",
+    "anker": [
+     "unterkunft.haeuser.karte.aufenthalt-entfernen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftHaeuser.jsx:578 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche aufenthaltRepository.aufenthaltEntfernen : ansicht « unterkunft », chemin « Unterkunft › Häuser › carte du logement › ligne du séjour à venir › ✕ Aufenthalt entfernen »"
+   },
+   "nach": [
+    "2026-11-28|unterkunft|ohne-grund|aufenthaltRepository.aufenthaltEntfernen#kontrolle",
+    "2026-11-28|unterkunft|passage|unterkunftRepository.belegen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "unterkunftRepository.belegen"
+    }
+   }
+  },
+  {
+   "id": "2026-11-28|qm|falscher-akteur|aufenthaltRepository.aufenthaltEntfernen#kontrolle",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T21:24",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#aufenthaltRepository.aufenthaltEntfernen (src/modules/unterkunft/aufenthaltEntfernen.js:28)",
+   "tor": "aufenthaltRepository.aufenthaltEntfernen",
+   "torOrt": "src/modules/unterkunft/aufenthaltEntfernen.js:28",
+   "eingabe": {
+    "id": "vt2609-uk-02",
+    "belegungId": "<id de la Belegung de m05 (von 2026-11-30) posée par unterkunftRepository.belegen>",
+    "grund": "LAUF 4, essai : Einsatz verschoben, Aufenthalt entfällt",
+    "akteur": "Qualitätsmanagement",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "unterkunft",
+     "anker": "unterkunft.haeuser.karte.aufenthalt-entfernen",
+     "ort": "Unterkunft › Häuser › carte du logement › ligne du séjour à venir › ✕ Aufenthalt entfernen"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "aufenthaltRepository.aufenthaltEntfernen",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/aufenthaltEntfernen.js:54",
+     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": true,
+     "bereich": "unterkunft"
+    }
+   ],
+   "deckt": [
+    "kontrolle:aufenthaltRepository.aufenthaltEntfernen|WRONG ACTOR",
+    "tor:aufenthaltRepository.aufenthaltEntfernen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Qualitätsmanagement (sans le droit) tente aufenthaltRepository.aufenthaltEntfernen : refus, l'action est visible et refusée",
+   "rezept": {
+    "schirm": "unterkunft",
+    "anker": [
+     "unterkunft.haeuser.karte.aufenthalt-entfernen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftHaeuser.jsx:578 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche aufenthaltRepository.aufenthaltEntfernen : ansicht « unterkunft », chemin « Unterkunft › Häuser › carte du logement › ligne du séjour à venir › ✕ Aufenthalt entfernen »"
+   },
+   "nach": [
+    "2026-11-28|unterkunft|passage|aufenthaltRepository.aufenthaltEntfernen#kontrolle",
+    "2026-11-28|unterkunft|passage|unterkunftRepository.belegen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|aufenthaltRepository.aufenthaltEntfernen#kontrolle",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T21:24",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#aufenthaltRepository.aufenthaltEntfernen (src/modules/unterkunft/aufenthaltEntfernen.js:28)",
+   "tor": "aufenthaltRepository.aufenthaltEntfernen",
+   "torOrt": "src/modules/unterkunft/aufenthaltEntfernen.js:28",
+   "eingabe": {
+    "id": "vt2609-uk-02",
+    "belegungId": "<id de la Belegung de m05 (von 2026-11-30) posée par unterkunftRepository.belegen>",
+    "grund": "second onglet, même retrait",
+    "akteur": "Bettina Rau",
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-11-28|unterkunft|passage|aufenthaltRepository.aufenthaltEntfernen#kontrolle"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: state:unterkunft",
+      "quelle": "src/supabase.js:375",
+      "clefQuelle": "src/modules/unterkunft/aufenthaltEntfernen.js:38"
+     },
+     {
+      "was": "état final",
+      "wert": "le séjour est retiré une seule fois : la porte est sérialisée sur state:unterkunft (seriellesRepository, l.54), la seconde, rejouée sur l'état frais, ne trouve plus la Belegung et rend null (l.34)"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft",
+     "anker": "unterkunft.haeuser.karte.aufenthalt-entfernen",
+     "ort": "Unterkunft › Häuser › carte du logement › ligne du séjour à venir › ✕ Aufenthalt entfernen"
+    },
+    {
+     "profil": "gf",
+     "schirm": "unterkunft",
+     "anker": "unterkunft.haeuser.karte.aufenthalt-entfernen",
+     "ort": "Unterkunft › Häuser › carte du logement › ligne du séjour à venir › ✕ Aufenthalt entfernen"
+    }
+   ],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "aufenthaltRepository.aufenthaltEntfernen",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/aufenthaltEntfernen.js:38",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
+     "ergebnis": "ok",
+     "kollision": {
+      "quelle": "src/supabase.js:375",
+      "reprise": "src/lib/storage.js:1575",
+      "motif": "Kollision: state:unterkunft",
+      "clefQuelle": "src/modules/unterkunft/aufenthaltEntfernen.js:38"
+     },
+     "endzustand": "le séjour est retiré une seule fois : la porte est sérialisée sur state:unterkunft (seriellesRepository, l.54), la seconde, rejouée sur l'état frais, ne trouve plus la Belegung et rend null (l.34)"
+    }
+   ],
+   "deckt": [
+    "kontrolle:aufenthaltRepository.aufenthaltEntfernen|STALE VERSION/CAS",
+    "tor:aufenthaltRepository.aufenthaltEntfernen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit aufenthaltRepository.aufenthaltEntfernen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "unterkunft",
+    "anker": [
+     "unterkunft.haeuser.karte.aufenthalt-entfernen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftHaeuser.jsx:578 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche aufenthaltRepository.aufenthaltEntfernen : ansicht « unterkunft », chemin « Unterkunft › Häuser › carte du logement › ligne du séjour à venir › ✕ Aufenthalt entfernen »"
+   },
+   "nach": [
+    "2026-11-28|unterkunft|passage|aufenthaltRepository.aufenthaltEntfernen#kontrolle",
+    "2026-11-28|unterkunft|passage|unterkunftRepository.belegen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-11-28|unterkunft|ohne-grund|unterkunftRepository.belegungWiederOeffnen#kontrolle",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T21:25",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -42047,7 +42463,7 @@
   {
    "id": "2026-11-28|unterkunft|passage|unterkunftRepository.belegungWiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:23",
+   "uhr": "2026-11-28T21:25",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -42211,7 +42627,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|unterkunftRepository.belegungWiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:24",
+   "uhr": "2026-11-28T21:26",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -42300,7 +42716,7 @@
   {
    "id": "2026-11-28|gf|veraltet|unterkunftRepository.belegungWiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:24",
+   "uhr": "2026-11-28T21:26",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -42396,7 +42812,7 @@
   {
    "id": "2026-11-28|unterkunft|ohne-grund|unterkunftRepository.loeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:25",
+   "uhr": "2026-11-28T21:27",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -42467,7 +42883,7 @@
   {
    "id": "2026-11-28|unterkunft|passage|unterkunftRepository.loeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:25",
+   "uhr": "2026-11-28T21:27",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -42630,7 +43046,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|unterkunftRepository.loeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:26",
+   "uhr": "2026-11-28T21:28",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -42711,7 +43127,7 @@
   {
    "id": "2026-11-28|gf|veraltet|unterkunftRepository.loeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:26",
+   "uhr": "2026-11-28T21:28",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -42807,7 +43223,7 @@
   {
    "id": "2026-11-28|verwaltung|passage|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:27",
+   "uhr": "2026-11-28T21:29",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -42968,7 +43384,7 @@
   {
    "id": "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungLoeschen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:27",
+   "uhr": "2026-11-28T21:29",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -43128,7 +43544,7 @@
   {
    "id": "2026-11-28|unterkunft|ohne-grund|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:28",
+   "uhr": "2026-11-28T21:30",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -43206,7 +43622,7 @@
   {
    "id": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:28",
+   "uhr": "2026-11-28T21:30",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -43385,7 +43801,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:29",
+   "uhr": "2026-11-28T21:31",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -43473,7 +43889,7 @@
   {
    "id": "2026-11-28|gf|veraltet|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:29",
+   "uhr": "2026-11-28T21:31",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -43568,7 +43984,7 @@
   {
    "id": "2026-11-28|gf|veraltet|verwaltungRepository.personalakteTrennen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:30",
+   "uhr": "2026-11-28T21:32",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -43646,7 +44062,7 @@
   {
    "id": "2026-11-28|kraftstoff|ohne-w2|verwaltungRepository.personalakteTrennen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:30",
+   "uhr": "2026-11-28T21:32",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -43702,7 +44118,7 @@
   {
    "id": "2026-11-28|einsatzleiter|ohne-grund|zeitbefundRepository.kastenNachPlanZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:31",
+   "uhr": "2026-11-28T21:33",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -43782,7 +44198,7 @@
   {
    "id": "2026-11-28|qm|falscher-akteur|zeitbefundRepository.kastenNachPlanZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:31",
+   "uhr": "2026-11-28T21:33",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -43874,7 +44290,7 @@
   {
    "id": "2026-11-28|gf|veraltet|zeitbefundRepository.kastenNachPlanZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:32",
+   "uhr": "2026-11-28T21:34",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -43981,7 +44397,7 @@
   {
    "id": "2026-11-28|einsatzleiter|ohne-r2|bestaetigungRepository.bloeckeVerschieben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:32",
+   "uhr": "2026-11-28T21:34",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -44060,7 +44476,7 @@
   {
    "id": "2026-11-28|einsatzleiter|ohne-r2|chatRepository.bloeckeVerschieben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:33",
+   "uhr": "2026-11-28T21:35",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -44131,7 +44547,7 @@
   {
    "id": "2026-11-28|einsatzleiter|ohne-r2|chatRepository.dispoSenden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:33",
+   "uhr": "2026-11-28T21:35",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -44219,7 +44635,7 @@
   {
    "id": "2026-11-28|master|ohne-r2|datencenterRepository.einstellungenSpeichern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:34",
+   "uhr": "2026-11-28T21:36",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -44305,7 +44721,7 @@
   {
    "id": "2026-11-28|master|ohne-r2|dokumentregisterZeigerRepository.zeigerSetzenViele#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:34",
+   "uhr": "2026-11-28T21:36",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -44386,7 +44802,7 @@
   {
    "id": "2026-11-28|einsatzleiter|ohne-r2|distanzRepository.adresseGeaendert#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:35",
+   "uhr": "2026-11-28T21:37",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -44461,7 +44877,7 @@
   {
    "id": "2026-11-28|fahrgemeinschaft|ohne-r2|fahrgemeinschaftenRepository.durchgefuehrtSetzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:35",
+   "uhr": "2026-11-28T21:37",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -44547,7 +44963,7 @@
   {
    "id": "2026-11-28|fuhrpark|ohne-r2|fuhrparkRepository.fahrzeugAnfrageErledigen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:36",
+   "uhr": "2026-11-28T21:38",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -44631,7 +45047,7 @@
   {
    "id": "2026-11-28|fuhrpark|ohne-r2|fuhrparkRepository.fahrzeugDokumentAnlegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:36",
+   "uhr": "2026-11-28T21:38",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -44721,7 +45137,7 @@
   {
    "id": "2026-11-28|fuhrpark|ohne-r2|fuhrparkRepository.panneStatusSetzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:37",
+   "uhr": "2026-11-28T21:39",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -44809,7 +45225,7 @@
   {
    "id": "2026-11-28|gf|ohne-r2|koordinationRepository.berichtArchivieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:37",
+   "uhr": "2026-11-28T21:39",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -44895,7 +45311,7 @@
   {
    "id": "2026-11-28|einsatzleiter|ohne-r2|koordinationRepository.todoStatus#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:38",
+   "uhr": "2026-11-28T21:40",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -44982,7 +45398,7 @@
   {
    "id": "2026-11-28|kraftstoff|ohne-r2|kraftstoffRepository.aufrechnungFreischalten#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:38",
+   "uhr": "2026-11-28T21:40",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -45059,7 +45475,7 @@
   {
    "id": "2026-11-28|kraftstoff|ohne-r2|kraftstoffRepository.chatSenden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:39",
+   "uhr": "2026-11-28T21:41",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -45140,7 +45556,7 @@
   {
    "id": "2026-11-28|kraftstoff|ohne-r2|kraftstoffRepository.lohnabzugVorschlagen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:39",
+   "uhr": "2026-11-28T21:41",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -45224,7 +45640,7 @@
   {
    "id": "2026-11-28|kraftstoff|ohne-r2|kraftstoffRepository.rueckzahlungAnfordern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:40",
+   "uhr": "2026-11-28T21:42",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -45311,7 +45727,7 @@
   {
    "id": "2026-11-28|kraftstoff|ohne-r2|kraftstoffRepository.rueckzahlungErledigen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:40",
+   "uhr": "2026-11-28T21:42",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -45397,7 +45813,7 @@
   {
    "id": "2026-11-28|lnb|ohne-r2|lnPostfachRepository.prioritaetSetzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:41",
+   "uhr": "2026-11-28T21:43",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -45484,7 +45900,7 @@
   {
    "id": "2026-11-28|gf|ohne-r2|notationRepository.regelnSpeichern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:41",
+   "uhr": "2026-11-28T21:43",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -45563,7 +45979,7 @@
   {
    "id": "2026-11-28|gf|ohne-r2|notationRepository.stellungnahmeAntworten#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:42",
+   "uhr": "2026-11-28T21:44",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -45641,7 +46057,7 @@
   {
    "id": "2026-11-28|lnb|ohne-r2|aktenRepository.konsolidieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:42",
+   "uhr": "2026-11-28T21:44",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -45743,7 +46159,7 @@
   {
    "id": "2026-11-28|projektmanager|ohne-r2|aktenRepository.setzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:43",
+   "uhr": "2026-11-28T21:45",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -45815,7 +46231,7 @@
   {
    "id": "2026-11-28|master|ohne-r2|dossierRepository.abgleichen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:43",
+   "uhr": "2026-11-28T21:45",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -45890,7 +46306,7 @@
   {
    "id": "2026-11-28|master|ohne-r2|dossierRepository.anlegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:44",
+   "uhr": "2026-11-28T21:46",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -45998,7 +46414,7 @@
   {
    "id": "2026-11-28|master|ohne-r2|dossierRepository.aufschieben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:44",
+   "uhr": "2026-11-28T21:46",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -46080,7 +46496,7 @@
   {
    "id": "2026-11-28|master|ohne-r2|dossierRepository.entscheiden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:45",
+   "uhr": "2026-11-28T21:47",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -46162,7 +46578,7 @@
   {
    "id": "2026-11-28|master|ohne-r2|dossierRepository.ketteVermerken#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:45",
+   "uhr": "2026-11-28T21:47",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -46248,7 +46664,7 @@
   {
    "id": "2026-11-28|master|ohne-r2|dossierRepository.loesungBestaetigen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:46",
+   "uhr": "2026-11-28T21:48",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -46336,7 +46752,7 @@
   {
    "id": "2026-11-28|master|ohne-r2|dossierRepository.weitergeben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:46",
+   "uhr": "2026-11-28T21:48",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -46428,7 +46844,7 @@
   {
    "id": "2026-11-28|master|ohne-r2|lohnkostenRepository.hinterlegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:47",
+   "uhr": "2026-11-28T21:49",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -46511,7 +46927,7 @@
   {
    "id": "2026-11-28|einsatzleiter|ohne-r2|unterkunftElMarkeRepository.setzen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:47",
+   "uhr": "2026-11-28T21:49",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -46597,7 +47013,7 @@
   {
    "id": "2026-11-28|unterkunft|ohne-r2|unterkunftRepository.aendern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:48",
+   "uhr": "2026-11-28T21:50",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -46689,7 +47105,7 @@
   {
    "id": "2026-11-28|unterkunft|ohne-r2|unterkunftRepository.belegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:48",
+   "uhr": "2026-11-28T21:50",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -46785,7 +47201,7 @@
   {
    "id": "2026-11-28|unterkunft|ohne-r2|unterkunftRepository.belegungAendern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:49",
+   "uhr": "2026-11-28T21:51",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -46877,7 +47293,7 @@
   {
    "id": "2026-11-28|unterkunft|ohne-r2|unterkunftRepository.freigeben#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:49",
+   "uhr": "2026-11-28T21:51",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -46964,7 +47380,7 @@
   {
    "id": "2026-11-28|unterkunft|ohne-r2|unterkunftRepository.zahlungErfassen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:50",
+   "uhr": "2026-11-28T21:52",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -47058,7 +47474,7 @@
   {
    "id": "2026-11-28|unterkunft|ohne-r2|unterkunftZuordnungRepository.aendern#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:50",
+   "uhr": "2026-11-28T21:52",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -47141,7 +47557,7 @@
   {
    "id": "2026-11-28|material|ohne-r0|koordinationRepository.entscheidungAblehnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:51",
+   "uhr": "2026-11-28T21:53",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -47216,7 +47632,7 @@
   {
    "id": "2026-11-28|kraftstoff|ohne-r0|kraftstoffRepository.bewegungStornieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:51",
+   "uhr": "2026-11-28T21:53",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -47299,7 +47715,7 @@
   {
    "id": "2026-11-28|lohn|ohne-r0|kraftstoffRepository.lohnabzugAblehnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:52",
+   "uhr": "2026-11-28T21:54",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -47377,7 +47793,7 @@
   {
    "id": "2026-11-28|kraftstoff|ohne-r0|kraftstoffRepository.pruefungWiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:52",
+   "uhr": "2026-11-28T21:54",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -47452,7 +47868,7 @@
   {
    "id": "2026-11-28|kraftstoff|ohne-r0|kraftstoffRepository.rueckzahlungWiederOeffnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:53",
+   "uhr": "2026-11-28T21:55",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -47532,7 +47948,7 @@
   {
    "id": "2026-11-28|lnb|ohne-r0|lnManagementRepository.ablehnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:53",
+   "uhr": "2026-11-28T21:55",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -47622,7 +48038,7 @@
   {
    "id": "2026-11-28|lnb|ohne-r0|lnManagementRepository.akzeptanzZuruecknehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:54",
+   "uhr": "2026-11-28T21:56",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -47719,7 +48135,7 @@
   {
    "id": "2026-11-28|lnb|ohne-r0|lnManagementRepository.entkoppeln#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:54",
+   "uhr": "2026-11-28T21:56",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -47816,7 +48232,7 @@
   {
    "id": "2026-11-28|lnb|ohne-r0|lnManagementRepository.tankbelegZuordnungVerwerfen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:55",
+   "uhr": "2026-11-28T21:57",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -47894,7 +48310,7 @@
   {
    "id": "2026-11-28|einsatzleiter|rueckweg|dateienRepository.baustelleArchivieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:55",
+   "uhr": "2026-11-28T21:57",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -47959,7 +48375,7 @@
   {
    "id": "2026-11-28|master|rueckweg|dokumentregisterRepository.ablegenViele#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:56",
+   "uhr": "2026-11-28T21:58",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -48010,7 +48426,7 @@
   {
    "id": "2026-11-28|lnb|rueckweg|dokumentAblage.akzeptieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:56",
+   "uhr": "2026-11-28T21:58",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -48078,7 +48494,7 @@
   {
    "id": "2026-11-28|lnb|rueckweg|dokumentAblage.papierLnAnlegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:57",
+   "uhr": "2026-11-28T21:59",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -48147,7 +48563,7 @@
   {
    "id": "2026-11-28|lnb|rueckweg|dokumentAblage.zuordnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:57",
+   "uhr": "2026-11-28T21:59",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -48221,7 +48637,7 @@
   {
    "id": "2026-11-28|lnb|rueckweg|lnManagementRepository.boxAkzeptieren#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:58",
+   "uhr": "2026-11-28T22:00",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -48294,7 +48710,7 @@
   {
    "id": "2026-11-28|lnb|rueckweg|lnManagementRepository.neuZuordnen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:58",
+   "uhr": "2026-11-28T22:00",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -48373,7 +48789,7 @@
   {
    "id": "2026-11-28|mitarbeiter|rueckweg|materialRepository.rueckgabeEinreichen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:59",
+   "uhr": "2026-11-28T22:01",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -48443,7 +48859,7 @@
   {
    "id": "2026-11-28|mitarbeiter|rueckweg|materialRepository.uebergabeBestaetigen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T21:59",
+   "uhr": "2026-11-28T22:01",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -48514,7 +48930,7 @@
   {
    "id": "2026-11-28|gf|rueckweg|notationRepository.bewertungHinzufuegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T22:00",
+   "uhr": "2026-11-28T22:02",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -48577,7 +48993,7 @@
   {
    "id": "2026-11-28|einsatzleiter|rueckweg|notationRepository.ereignisEntscheiden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T22:00",
+   "uhr": "2026-11-28T22:02",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -48639,7 +49055,7 @@
   {
    "id": "2026-11-28|gf|rueckweg|notationRepository.schuldEntscheiden#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T22:01",
+   "uhr": "2026-11-28T22:03",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -48707,7 +49123,7 @@
   {
    "id": "2026-11-28|gf|rueckweg|projekteRepository.varianteAnnehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T22:01",
+   "uhr": "2026-11-28T22:03",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -48781,7 +49197,7 @@
   {
    "id": "2026-11-28|unterkunft|rueckweg|unterkunftZuordnungRepository.anlegen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T22:02",
+   "uhr": "2026-11-28T22:04",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
