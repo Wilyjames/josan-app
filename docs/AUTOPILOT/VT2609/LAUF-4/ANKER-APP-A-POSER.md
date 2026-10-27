@@ -120,7 +120,7 @@ Ce qu’il faut pouvoir lire : la piece archivee d'une Baustelle supprimee (son 
 Appels :
 
 - `src/legacy/App.jsx:12673`
-- `src/modules/lohn/components/LohnBereich.jsx:1274`
+- `src/modules/lohn/components/LohnBereich.jsx:1275`
 
 Ce qu’il faut pouvoir lire : la REOUVERTURE du mois : la fermeture est ancree deux fois (`lohn-abschluss-schliessen` l.313, `lohn-abschluss-erzwungen` l.315), le retour ne l'est pas — c'est la meme pose que `master-mois-reouvrir` du lot `kontrolle`, et la meme question de Drehbuch l'accompagne (le lecteur nomme `lohnmonat`, l'ecran qui rend est `monat` ou `lohnauto`)
 
