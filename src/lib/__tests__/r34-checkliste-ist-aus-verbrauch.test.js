@@ -9,7 +9,10 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { emptyBlock } from "../woche.js";
-import { checklisteGrappen, postfachDerGruppe, checklisteEntwurf, verbrauchIndexFuer } from "../checkliste.js";
+import { checklisteGrappen, postfachDerGruppe, checklisteEntwurf, verbrauchIndexFuer, istQuelle } from "../checkliste.js";
+import { nachfuehrEntscheid, vorbereitungInhalt, NACHFUEHRUNG } from "../dokument/nachfuehrung.js";
+import { nachfuehrenUnveraendert } from "../dokument/ablage.js";
+import { normDokument } from "../dokument/objekt.js";
 
 const NAME = "Musterstrecke Nord";
 const KUNDE = "Muster Infra AG";
@@ -83,5 +86,57 @@ describe("R34 · IST aus dem bestätigten Verbrauch", () => {
     expect(phasec).toContain("material={matQuelle}");
     const ckl = readFileSync("src/modules/projekte/components/Checkliste.jsx", "utf8");
     expect(ckl).toContain("verbrauchIndex: material ? verbrauchIndexFuer(bund, weeks, material) : null");
+  });
+});
+
+// Koordinator 27.10 : IST darf eine neue Version anlegen — aber nur bei
+// echter Änderung des Verbrauchs, nie beim bloßen Öffnen (keine Schleife).
+describe("R34 · IST ohne Versions-Schleife", () => {
+  const entwurfMit = (verbrauch) => {
+    const b = bund();
+    return checklisteEntwurf(b, { verbrauchIndex: verbrauchIndexFuer(b, WEEKS, { inventar: INVENTAR, verbrauch }) });
+  };
+  const gespeichert = (e) => ({ ...e, id: "ckl-1", version: 1, erstelltAm: "2026-08-20T10:00:00.000Z" });
+
+  it("Erneutes Öffnen mit demselben Verbrauch (andere Reihenfolge) → keine neue Version", () => {
+    const v = [verbrauchAm("2026-08-04", 4), verbrauchAm("2026-08-03", 2)];
+    const letzte = gespeichert(entwurfMit(v));
+    const wieder = entwurfMit([...v].reverse());
+    expect(vorbereitungInhalt(wieder)).toBe(vorbereitungInhalt(letzte));
+    expect(nachfuehrEntscheid({ letzte, entwurf: wieder, planStaende: [] }).art).toBe(NACHFUEHRUNG.KEINE);
+  });
+  it("Echtzeit-Abgleich: echte Änderung des Verbrauchs → genau eine neue Version, danach Ruhe", () => {
+    const letzte = gespeichert(entwurfMit([verbrauchAm("2026-08-04", 4)]));
+    const neu = entwurfMit([verbrauchAm("2026-08-04", 4), verbrauchAm("2026-08-03", 3)]);
+    const u = nachfuehrEntscheid({ letzte, entwurf: neu, planStaende: [] });
+    expect(u.art).toBe(NACHFUEHRUNG.NACHZIEHEN);
+    expect(istZeile({ tabellen: u.inhalt.tabellen }).ist).toBe("7 Stk");
+    const v2 = { ...letzte, ...u.inhalt, id: "ckl-2", version: 2 };
+    expect(nachfuehrEntscheid({ letzte: v2, entwurf: neu, planStaende: [] }).art).toBe(NACHFUEHRUNG.KEINE);
+  });
+  it("„Neue Version“ (nachfuehren): gleicher Verbrauch → unverändert; echter Mehrverbrauch → genau eine neue, danach unverändert", () => {
+    const e1 = entwurfMit([verbrauchAm("2026-08-04", 4)]);
+    const v1 = normDokument(gespeichert(e1));
+    const auftrag = (e) => ({ ...e, baustellen: [e.baustelle].filter(Boolean) });
+    expect(nachfuehrenUnveraendert([v1], auftrag(entwurfMit([verbrauchAm("2026-08-04", 4)])))).toMatchObject({ art: "unveraendert" });
+    const e2 = entwurfMit([verbrauchAm("2026-08-04", 4), verbrauchAm("2026-08-03", 3)]);
+    expect(nachfuehrenUnveraendert([v1], auftrag(e2))).toBeNull();
+    const v2 = normDokument({ ...gespeichert(e2), id: "ckl-2", version: 2 });
+    expect(nachfuehrenUnveraendert([v1, v2], auftrag(entwurfMit([verbrauchAm("2026-08-03", 3), verbrauchAm("2026-08-04", 4)])))).toMatchObject({ art: "unveraendert" });
+  });
+  it("Material noch nicht gelesen (lädt, Lesefehler) → keine IST-Quelle, der Schirm führt nicht nach", () => {
+    expect(istQuelle({ laedt: true, verbrauch: [], bewegungen: [], inventar: [], nichtErhalten: null })).toBeNull();
+    expect(istQuelle({ laedt: false, verbrauch: [], bewegungen: [], inventar: [], nichtErhalten: null })).toBeNull();
+    expect(istQuelle(null)).toBeNull();
+    expect(istQuelle({ laedt: false, verbrauch: [], bewegungen: [], inventar: INVENTAR, nichtErhalten: [] }))
+      .toEqual({ verbrauch: [], bewegungen: [], inventar: INVENTAR });
+    const phasec = readFileSync("src/modules/phasec/PhaseCSchirme.jsx", "utf8");
+    expect(phasec).toContain("const matQuelle = useMemo(() => istQuelle(mat)");
+    expect(phasec).toContain("!checklistenKette.length || !matQuelle) return;");
+  });
+  it("ohne Guard: ein Entwurf ohne Verbrauch gegen eine Version mit IST wäre eine neue Version (darum warten)", () => {
+    const letzte = gespeichert(entwurfMit([verbrauchAm("2026-08-04", 6)]));
+    const ohne = checklisteEntwurf(bund(), { verbrauchIndex: null });
+    expect(vorbereitungInhalt(ohne)).not.toBe(vorbereitungInhalt(letzte));
   });
 });

@@ -39,7 +39,7 @@ import { AKTEN_KEY, aktenRegisterAus } from "../../lib/akte.js";
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
 import { dokumentAblage, DOKUMENTE_QK } from "../../lib/dokument/ablage.js";
 import { baustelleAusKey } from "../dateien/logic.js";
-import { checklisteAbgleich, checklisteAnrWahl, checklisteEntwurf, gruppenKaesten, postfachDerGruppe, CHECKLISTE_VORLAGE, pruefSchluessel, pruefungenDerAnr, verbrauchIndexFuer } from "../../lib/checkliste.js";
+import { checklisteAbgleich, checklisteAnrWahl, checklisteEntwurf, gruppenKaesten, postfachDerGruppe, CHECKLISTE_VORLAGE, pruefSchluessel, pruefungenDerAnr, verbrauchIndexFuer, istQuelle } from "../../lib/checkliste.js";
 // Clause 236 — la Baustellenkontrolle : son modèle, et la période du chantier
 // par la porte de L1. `lnwPerioden` est la SEULE règle de l'Einsatzzeitraum :
 // la recalculer ici ferait dater deux documents différemment le même chantier.
@@ -90,7 +90,7 @@ import AkteAnsicht from "../projekte/components/AkteAnsicht.jsx";
 export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = "", schreibRechte = null, toast, unterzeichner: unterzeichnerVonOben = null }) {
   const qc = useQueryClient();
 
-  const weeks = useMemo(() => (data && data.weeks) || [], [data]); const mat = useMaterial(); const matQuelle = useMemo(() => (mat.laedt ? null : { bewegungen: mat.bewegungen, verbrauch: mat.verbrauch, inventar: mat.inventar }), [mat.laedt, mat.bewegungen, mat.verbrauch, mat.inventar]); // R34 : le Verbrauch confirmé, pour l'IST de la Checkliste (null tant qu'il charge)
+  const weeks = useMemo(() => (data && data.weeks) || [], [data]); const mat = useMaterial(); const matQuelle = useMemo(() => istQuelle(mat), [mat.laedt, mat.nichtErhalten, mat.bewegungen, mat.verbrauch, mat.inventar]); // R34 : le Verbrauch confirmé, pour l'IST de la Checkliste (null tant qu'il n'est pas lu)
   const schirm = ziel && ziel.schirm;
 
   // LE DROIT VIENT DE LA MATRICE, jamais d'un `false` gravé ni d'un `true`
@@ -409,7 +409,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   }, [schirm, checklistenGruppe, weeks, aktenRegister, projekte, matQuelle]);
   const checklisteNachgefuehrt = useRef("");
   useEffect(() => {
-    if (!kannEntwurfLegen || !checklisteLive || !checklistenKette || !checklistenKette.length) return;
+    if (!kannEntwurfLegen || !checklisteLive || !checklistenKette || !checklistenKette.length || !matQuelle) return; // R34 : sans Verbrauch lu, pas de suivi (sinon une version sans IST)
     const letzte = checklistenKette[checklistenKette.length - 1];
     const u = nachfuehrEntscheid({ letzte, entwurf: checklisteLive, planStaende: planStaendeDerGruppe(weeks, checklistenGruppe) });
     if (u.art !== NACHFUEHRUNG.NACHZIEHEN) return;
@@ -427,7 +427,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     }).catch(() => { /* le bouton « Neue Version » reste là, et dira le motif */ });
     // `toast` et `akteur` ne déclenchent pas un recalcul : seul le plan le fait.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [checklisteLive, checklistenKette, kannEntwurfLegen, checklistenKaesten]);
+  }, [checklisteLive, checklistenKette, kannEntwurfLegen, checklistenKaesten, matQuelle]);
 
   // ------------------------------------------------------------
   //  30.09.2026 · P5 (Wortlaut 236) — LA BAUSTELLENKONTROLLE DU CHANTIER.
