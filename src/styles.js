@@ -3,7 +3,7 @@
 
 // Palette « Atelier » : ivoire chaud + or profond + neutres tièdes + statuts raffinés.
 // (Recolore toute l'app d'un coup — toutes les règles CSS passent par cet objet.)
-import { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA } from "./styles/tokens.js";
+import { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA } from "./styles/tokens.js"; import { CSS_RESPONSIVE_GESAMT } from "./styles/responsive-gesamt.js";
 export { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA };
 // 26.10.2026 · P18 — LA PALETTE A QUITTÉ CETTE FEUILLE.
 // Cette feuille est un gabarit de 1,4 Mo (21 000 lignes, dont 40 % de
@@ -21437,4 +21437,4 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 }
 /* ---- fin WORTLAUT 517 ---- */
 
-`;
+${CSS_RESPONSIVE_GESAMT}`;
