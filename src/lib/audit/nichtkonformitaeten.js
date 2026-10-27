@@ -1105,3 +1105,30 @@ export const nichtkonformitaetenRepository = seriellesRepository(NK_KEY, _nkRoh,
     //  portes. C'est l'idiome de `lib/dokument/ablage.js`.
     verweigert: (grund) => nkRefus("keine_berechtigung", { grund }),
   });
+
+// ------------------------------------------------------------
+//  27.10.2026 R3.3 — INHABER-ENTSCHEID (Etappe 2, point 7) : L AUDIT-PROBE DE
+//  L AKTE LIT LES ECARTS DE SON CHANTIER.
+//
+//  Le registre, la Meldung du Mitarbeiter et la Demo-Welt rangent un ecart
+//  sous `{ art: "baustelle", id: <titre du Kasten> }`. AkteAnsicht demandait
+//  `{ art: "akte", id: <numero> }` : la ligne de la probe restait vide. Ici
+//  la question porte sur TOUS les noms de la grappe (et, en plus, sur le
+//  numero d Akte quand un dossier le porte), sans doublon. Sans nom ni
+//  numero : rien — jamais le registre entier.
+//  Pose en FIN de fichier : les lignes des portes au-dessus ne bougent pas.
+// ------------------------------------------------------------
+export function nkFuerBaustellen(alle, { namen = [], akte = null, zeitraum = null } = {}) {
+  const ziele = [...new Set(liste(namen).map(txt).filter(Boolean))].map((id) => ({ art: "baustelle", id }));
+  if (txt(akte)) ziele.push({ art: "akte", id: txt(akte) });
+  const gesehen = new Set();
+  const aus = [];
+  for (const ziel of ziele) {
+    for (const x of nkFuerProbe(alle, { ziel, zeitraum })) {
+      if (gesehen.has(x.id)) continue;
+      gesehen.add(x.id);
+      aus.push(x);
+    }
+  }
+  return aus;
+}
