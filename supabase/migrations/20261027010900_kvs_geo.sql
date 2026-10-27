@@ -121,9 +121,19 @@ revoke all on function public.kvs_geoadr_paritaet() from public, anon, authentic
 revoke all on function public.kvs_route_paritaet() from public, anon, authenticated;
 
 insert into public.kv_spiegel_quellen (domaene, schluessel, praefix, funktion, paritaet)
-values ('geo', 'geo:', true, 'kvs_geo_cache', 'kvs_geo_paritaet'),
-       ('geoadr', 'geoadr:', true, 'kvs_geo_cache', 'kvs_geoadr_paritaet'),
-       ('route', 'route:', true, 'kvs_geo_cache', 'kvs_route_paritaet')
+values ('geo', 'geo:', true, 'kvs_geo_cache', 'kvs_geo_paritaet')
+on conflict (domaene) do update
+  set schluessel = excluded.schluessel, praefix = excluded.praefix,
+      funktion = excluded.funktion, paritaet = excluded.paritaet;
+
+insert into public.kv_spiegel_quellen (domaene, schluessel, praefix, funktion, paritaet)
+values ('geoadr', 'geoadr:', true, 'kvs_geo_cache', 'kvs_geoadr_paritaet')
+on conflict (domaene) do update
+  set schluessel = excluded.schluessel, praefix = excluded.praefix,
+      funktion = excluded.funktion, paritaet = excluded.paritaet;
+
+insert into public.kv_spiegel_quellen (domaene, schluessel, praefix, funktion, paritaet)
+values ('route', 'route:', true, 'kvs_geo_cache', 'kvs_route_paritaet')
 on conflict (domaene) do update
   set schluessel = excluded.schluessel, praefix = excluded.praefix,
       funktion = excluded.funktion, paritaet = excluded.paritaet;
