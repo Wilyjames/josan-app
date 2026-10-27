@@ -169,7 +169,9 @@ const WERTE = {
     lohnabzuege: [{ id: "l2", maId: "ma-2", maName: "Bert Beispiel", betrag: 55 }], konten: { "ma-2": { saldo: -55 } } },
   "state:notation": { bewertungEreignisse: [{ id: "e2", mitarbeiterId: "ma-2", delta: -3 }], stellungnahmen: [], notenVorschlaege: [] },
   "state:fuhrpark": { fahrzeuge: [{ id: "f1", mitarbeiterId: "ma-2" }], fuehrerscheine: { "ma-2": { klasse: "C" } } },
-  "state:verwaltung": { maDokumente: [{ id: "d2", mitarbeiterId: "ma-2" }], urlaubKonto: { "ma-2": { anspruch: 24 } } },
+  // 27.10.2026 (R3.2) — gehalt2 a un type NON médical (040820 : un type introuvable compte comme médical).
+  "state:verwaltung": { maDokumente: [{ id: "d2", mitarbeiterId: "ma-2" }, { id: "gehalt2", mitarbeiterId: "ma-2", typId: "t-gehalt" }],
+    dokumentTypen: [{ id: "t-gehalt", kategorie: "lohn" }], urlaubKonto: { "ma-2": { anspruch: 24 } } },
   "state:antraege": [{ id: "an2", maId: "ma-2", name: "Bert Beispiel", typ: "krank", von: "2026-10-20" }],
   "state:sonstige_antraege": [{ id: "so2", maId: "ma-2", typ: "vorschuss", betrag: 300 }],
   "state:eventlog": [{ id: "ev2", aktion: "x", details: { maId: "ma-2" } }],
