@@ -101,17 +101,40 @@ const SUMME = zaehle(TORE);
 const ALT = existsSync(ZIEL) ? JSON.parse(readFileSync(ZIEL, "utf8")) : null;
 const GLEICHE_REGEL = !!ALT && ALT.kriterien === KRITERIEN;
 
+// ============================================================
+//  R33 · 27.10.2026 — UNE PORTE QUI CESSE D'ECRIRE NE PERD PAS SES CONTROLES,
+//  ELLE N'EN A PLUS L'OBJET. Les verts d'une porte d'ecriture deviennent
+//  « ohne » (grund L) le jour ou elle ne lit plus que : ce n'est pas une
+//  surveillance qui tombe, c'est un sujet qui sort. La garde ne l'admet que
+//  NOMMEMENT, avec un motif et le banc qui prouve « 0 ecriture » ; la clause
+//  « LESEND_GEWORDEN » plus bas verifie la porte, le motif et le banc, et
+//  qu'une porte NON declaree qui cesse d'ecrire rougit toujours.
+// ============================================================
+const LESEND_GEWORDEN = {
+  "materialRepository.uebersicht": {
+    motif: "R33 (coordination, trou state:material) : le catalogue Stammdaten est derive dans norm "
+      + "et n'entre au magasin qu'avec une vraie geste ; la porte nurLesen n'ecrit plus, ce qui "
+      + "permet a state:material d'entrer dans la matrice d'ecriture.",
+    banc: "src/__tests__/bugs947/l06/uebersicht-ecrit-sans-garde.test.js",
+    preuve: "ouvrir l'ecran = 0 ecriture",
+  },
+};
+
 /** Les contrôles qui étaient VERTS et ne le sont plus — une ligne par
  *  cellule, avec l'état qu'elle a PRIS : un `rot` dit que l'instrument juge
  *  encore et refuse, un `ohne` dit qu'il a cessé de juger. Les deux sont des
  *  pertes ; elles ne se lisent pas de la même façon. */
-function verlusteVon(alt, neu) {
+function verlusteVon(alt, neu, lesendGeworden = LESEND_GEWORDEN) {
   if (!alt || !Array.isArray(alt.tore)) return [];
   const jetzt = new Map(neu.map((t) => [t.porte, t]));
   const raus = [];
   for (const a of alt.tore) {
     const n = jetzt.get(a.porte);
     if (!n) continue;                     // porte disparue : ce n'est pas une régression de contrôle
+    // R33 : une porte DECLAREE devenue lecture pure n'a plus d'ecriture a
+    // garder — comme une porte disparue, mais seulement si elle est nommee
+    // (LESEND_GEWORDEN) ET que le balayage la lit bien non ecrivante.
+    if (a.schreibend && !n.schreibend && lesendGeworden[a.porte]) continue;
     for (const k of KONTROLLEN) {
       const avant = ((a.kontrollen || {})[k] || {}).stand;
       const apres = ((n.kontrollen || {})[k] || {}).stand;
@@ -1073,6 +1096,24 @@ describe("GATE SWEEP · la mémoire du fichier committé", () => {
     // Et sous une règle INCHANGÉE, aucune déclaration n'excuse quoi que ce
     // soit : une déclaration oubliée ne devient pas un passe-droit.
     expect(unerklaerteVerluste(v, { "CLOSED MONTH": { wort: "monatSoeur", motif: "x" } }, true)).toHaveLength(1);
+  });
+
+  it("GARDE — LESEND_GEWORDEN : chaque porte declaree ne lit plus, a son motif et son banc ; une porte non declaree rougit", () => {
+    for (const [porte, d] of Object.entries(LESEND_GEWORDEN)) {
+      const t = TORE.find((x) => x.porte === porte);
+      expect(t, `${porte} n'est plus une porte du balayage`).toBeTruthy();
+      expect(t.schreibend, `${porte} est declaree lecture pure mais le balayage la voit ecrire`).toBe(false);
+      expect(d.motif && d.motif.length, `${porte} sans motif`).toBeGreaterThan(30);
+      const banc = readFileSync(join(RACINE_PROJEKT, d.banc), "utf8");
+      expect(banc, `le banc de ${porte} ne porte pas sa preuve`).toContain(d.preuve);
+    }
+    // Le temoin : la meme porte, NON declaree, qui passe d'ecrivante a
+    // lecture pure, est une perte.
+    const echt = TORE.find((t) => !t.schreibend);
+    const gedaechtnis = { tore: [{ porte: echt.porte, schreibend: true,
+      kontrollen: { "GOOD ACTOR": { stand: "gruen", zeile: 1, beleg: "témoin" } } }] };
+    expect(verlusteVon(gedaechtnis, TORE, {}).map((v) => v.porte)).toEqual([echt.porte]);
+    expect(verlusteVon(gedaechtnis, TORE, { [echt.porte]: {} }), "declaree, elle sort").toEqual([]);
   });
 
   it("le registre est écrit dans src/diagnose/gate-sweep.json, pour l'écran du Master", () => {
