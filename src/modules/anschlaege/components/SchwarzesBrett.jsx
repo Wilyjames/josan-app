@@ -15,7 +15,7 @@ import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { uid } from "../../../lib/format.js";
 import { useAnschlaege } from "../hooks.js";
-import { ZIELGRUPPEN, anschlagEmpfaenger, leserTokens, sichtbarFuer, istGueltig } from "../logic.js";
+import { ZIELGRUPPEN, anschlagEmpfaenger, leserTokens, sichtbarFuer, istGueltig, gueltigBisVorbei } from "../logic.js";
 
 function zielgruppeLabel(z) {
   if (!z || z === "alle") return tt("Alle");
@@ -143,6 +143,13 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
   //  réseau obligerait à tout retaper, alors que le geste est à reprendre.
   const erstellen = async () => {
     if (!titel.trim() && !text.trim()) { toast && toast(tt("Bitte Titel oder Text eingeben"), "warn"); return; }
+    // R3.3 (Koordinator-Entscheid) — ein « Gültig bis » in der Vergangenheit
+    // beim ANLEGEN : der Aushang ginge an alle hinaus und wäre sofort für alle
+    // Leser unsichtbar. Warnen und bestätigen lassen (Bearbeiten : wie bisher).
+    if (gueltigBisVorbei(gueltigBis) && !await frage({ gefahr: true,
+      titel: tt("„Gültig bis“ liegt in der Vergangenheit"), text: gueltigBis,
+      details: tt("Der Aushang wäre sofort für alle Leser unsichtbar. Trotzdem veröffentlichen?"),
+      okLabel: tt("Trotzdem veröffentlichen") })) return;
     setBusy(true);
     try {
       await an.erstellen({

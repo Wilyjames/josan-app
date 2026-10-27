@@ -147,6 +147,14 @@ export function gueltigBisTag(bis) {
 }
 
 /** Encore valide ? (pas de date de fin, ou date de fin ≥ aujourd'hui.) */
+/** R3.3 (Koordinator-Entscheid) — liegt ein « Gültig bis » schon in der
+ *  Vergangenheit ? Beim ANLEGEN fragt das Brett dann nach : der Aushang wäre
+ *  sofort für alle Leser unsichtbar (`istGueltig`). Beim Bearbeiten nicht —
+ *  dort ist « gestern » der Weg, einen Aushang außer Kraft zu setzen (S62). */
+export function gueltigBisVorbei(gueltigBis, now = new Date()) {
+  return !!gueltigBisTag(gueltigBis) && !istGueltig({ gueltigBis }, now);
+}
+
 export function istGueltig(anschlag, now = new Date()) {
   const bis = anschlag && anschlag.gueltigBis;
   if (!bis) return true;
