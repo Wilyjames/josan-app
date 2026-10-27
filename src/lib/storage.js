@@ -717,7 +717,7 @@ function seriellSchreiben(key,fn){
   return lauf;
 }
 
-export async function sSet(rohKey,val){const key=echteKey(rohKey);
+export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);   // R3.3 P3 : `teil` = { dok } — la SEULE fiche qui change d'une clé-liste ; l'hôte peut l'écrire seule (window.storage.setTeil), le reste de sSet est inchangé (MEM, file, version, miroir portent la valeur entière)
   // n°428 : refusée par le serveur, et rien relu depuis — écrire maintenant,
   // c'est écrire l'état périmé SANS condition. On refuse, avec le même fait
   // qu'une vraie collision. (Avant `MEM` et avant l'horodatage : ce refus ne
@@ -754,7 +754,7 @@ export async function sSet(rohKey,val){const key=echteKey(rohKey);
     if(!versionen.has(key)&&!nachKollision.has(key)&&zuletztBekannt.has(key))versionen.set(key,zuletztBekannt.get(key));zuletztBekannt.delete(key);if(nachKollision.has(key)&&!versionen.has(key)){   // SIM5 conf2 : jamais d'upsert aveugle sur une cle deja lue
       const warSchon460=ausstandHat(key);ausstandMerken(key,json,"kollision");ausstandBasisMerken(key,spiegelLesen(key,undefined),warSchon460);
       const k=new Error("Kollision (veraltet): "+key);k.kollision=true;throw k;}
-    try{const r=await window.storage.set(key,json,versionen.get(key));
+    try{const r=teil&&teil.dok&&typeof window.storage.setTeil==="function"?await window.storage.setTeil(key,json,versionen.get(key),teil):await window.storage.set(key,json,versionen.get(key));
       sitzungWiederDa();       // l'écriture est passée : la session est vivante
       // Notre écriture devient la nouvelle référence : deux écritures de suite
       // dans le même onglet passent sans relire.

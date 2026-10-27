@@ -63,7 +63,11 @@ describe("le Zwilling du Kasten (ordre de Wilfrid, 16.10.2026)", () => {
     const i = APP.indexOf("const zwillingFertig=()=>");
     expect(i, "la clôture de la bulle a disparu").toBeGreaterThan(0);
     const corps = koerperAb(APP, i);
-    expect(corps, "le diff compare la photo d'armement à l'état présent").toMatch(/JSON\.stringify\(av\)===JSON\.stringify\(ap\)/);
+    // 27.10.2026 R3.3 (Befund Koordinator/Agent D) : le diff vit dans
+    // `zwillingNeuBestaetigen` (einsatzsteuerung/personen.js) ; il ne prévient
+    // plus la personne RETIRÉE de la case (elle n'a plus rien à reconfirmer).
+    expect(corps, "le diff compare la photo d'armement à l'état présent").toMatch(/zwillingNeuBestaetigen\(bl\.seit,jetzt\)/);
+    expect(readFileSync(new URL("../modules/einsatzsteuerung/personen.js", import.meta.url), "utf8")).toMatch(/JSON\.stringify\(av\) === JSON\.stringify\(ap\)/);
     expect(corps, "l'avis part par personne CHANGÉE, jamais à tous").toMatch(/betroffen\.forEach/);
     expect(corps).toMatch(/schichtAenderungNotif/);
     expect(corps, "rien de changé : personne n'est prévenu").toMatch(/nichts geändert, niemand benachrichtigt/);
