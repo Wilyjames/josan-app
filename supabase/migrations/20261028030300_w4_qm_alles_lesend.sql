@@ -10,8 +10,8 @@
 --     27.10.2026 : « QM: auch System-Health/Diagnose lesend geben ») — la vue
 --     s'ouvre EN LECTURE (App.jsx, nurLesen : chaque geste grisé) ;
 --  ② chaque droit de LECTURE du catalogue (art 'lesen'), SAUF les montants par
---     personne et la santé : lohn.betraege_lesen, personalkosten.select,
---     personal.gesundheit_lesen, dokumente.medizinisch.select — la vue s'ouvre,
+--     personne et la santé : lohn.betraege_lesen (personalkosten.select rendu le
+--     27.10, A12 : l'agrégat state:lohnkosten), personal.gesundheit_lesen, dokumente.medizinisch.select — la vue s'ouvre,
 --     les projections de RLS-Lesen masquent ces valeurs ; et lesen.thema.lohn
 --     (les Mitteilungen de paie se lisent en clair, aucune projection ne les
 --     masque) ;
@@ -46,7 +46,9 @@ insert into public.role_permissions (rolle, permission)
 select 'qualitaetsmanagement', k.recht
   from public.rechte_katalog k
  where k.art in ('ansicht', 'lesen')
-   and k.recht not in ('lohn.betraege_lesen', 'personalkosten.select',
+   -- personalkosten.select : RENDU le 27.10.2026 (coordination A12) — state:lohnkosten est l'agrégat,
+   -- sans personne ; les menus de paie s'ouvrent avec un bandeau « Beträge je Person nur … »
+   and k.recht not in ('lohn.betraege_lesen',
                        'personal.gesundheit_lesen', 'dokumente.medizinisch.select',
                        'lesen.thema.lohn', 'lohnsatz.select', 'lohn.saetze_lesen',
                        -- dateien.select : plus exclu (27.10.2026) — 040790/040800 filtrent les lignes `au`

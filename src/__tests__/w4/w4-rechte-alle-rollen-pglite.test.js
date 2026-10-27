@@ -192,7 +192,8 @@ describe("W4 — alle 16 Rollen vollständig eingerichtet", () => {
     const qm = new Set(rows.filter((x) => x.rolle === "qualitaetsmanagement").map((x) => x.permission));
     const kat = await q("select recht, art from public.rechte_katalog");
     // A5 (coordination 27.10.2026) : « QM nur lesend ohne € » — ni taux ni montants.
-    const MASKE = ["lohn.betraege_lesen", "personalkosten.select", "personal.gesundheit_lesen",
+    // 27.10.2026 A12 : personalkosten.select rendu à QM (state:lohnkosten, agrégat sans personne)
+    const MASKE = ["lohn.betraege_lesen", "personal.gesundheit_lesen",
       "dokumente.medizinisch.select", "lesen.thema.lohn", "sonder.verdienst_je_person",
       "lohnsatz.select", "lohn.saetze_lesen",   // dateien.select : rendu le 27.10.2026 (040790 + 040800)
       // 27.10.2026 (r32) Inhaber : Personalakte « LESEN, aber OHNE € und OHNE Gesundheit » — la ligne entière, non.
