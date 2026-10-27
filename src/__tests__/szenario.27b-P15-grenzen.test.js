@@ -527,9 +527,17 @@ describe("G · Koordination aux limites", () => {
     // 30.09.2026 · D5 — chaque `blockiert` porte son motif (règle de D2,
     // `todo/aufgabe.js` : « Ohne Grund wird keine Aufgabe blockiert »). Le banc
     // passe le motif ; la garde ne s'affaiblit pas pour lui faire place.
+    // 27.10.2026 R3.3 Inhaber-Entscheid : `geprueft` est un état FINAL ; le
+    // pas suivant (geprueft → offen) est un Wiederöffnen, que seule la GF ou
+    // l'Administrator pose, avec motif. Le banc le joue ainsi — l'historique
+    // garde toujours ses vingt lignes, dans l'ordre.
+    let vorher = null;
     for (const s of folge) {
+      const wieder = vorher === "geprueft";
       await koordinationRepository.todoStatus({ id: t.id, status: s,
-        ...(s === "blockiert" ? { blockGrund: "Zufahrt gesperrt" } : {}) });
+        ...(s === "blockiert" ? { blockGrund: "Zufahrt gesperrt" } : {}),
+        ...(wieder ? { rolle: "chefin", grund: "Nachprüfung" } : {}) });
+      vorher = s;
     }
     const neu = (await koordinationRepository.uebersicht()).todos[0];
     expect(neu.statusVerlauf).toHaveLength(20);
