@@ -1,6 +1,6 @@
 // ============================================================
-//  W4 · 27.10.2026 — LES FICHIERS DE SANTÉ (040700 ; l'armement vient avec
-//  Release 3.2 — le banc arme la ligne lui-même, comme le fera la migration).
+//  W4 · 27.10.2026 — LES FICHIERS DE SANTÉ (040700, Release 3.1 ; armement
+//  040800, Release 3.2).
 //
 //  Joue les migrations jusqu'à 20261027040700 (exclue), MESURE le rouge
 //  d'avant (tout compte lisait l'AU d'un autre), puis joue la suite. Par la
@@ -81,8 +81,8 @@ beforeAll(async () => {
   vorher.tlMedizin = await liest(DU.teamleiter, "file:file-med-anna");
 
   for (const f of dateien.filter((x) => x >= ERSTE)) await spielen(db, f);
-  // 27.10.2026 — Release 3.1 pose la règle désarmée ; 3.2 l'arme (fix/r32-gesundheit-scharf).
-  await q("update public.app_state_lesematrix set scharf = true where grundschluessel = '#gesundheitsdateien'");
+  // 27.10.2026 — Release 3.2 : l'armement est la migration 20261027040800 ; le banc l'exige.
+  expect((await q("select scharf from public.app_state_lesematrix where grundschluessel = '#gesundheitsdateien'"))[0].scharf).toBe(true);
 }, 300000);
 afterAll(async () => { if (db) await db.close(); });
 

@@ -1,0 +1,13 @@
+-- =============================================================================
+-- W4 « RLS-Lesen » (27.10.2026) — ARMEMENT des fichiers de santé
+-- =============================================================================
+-- RELEASE 3.2. Après 20261027040700 (Release 3.1). Effet : l'AU d'un Antrag
+-- krank ne se lit plus que par le Mitarbeiter concerné et par
+-- personal.gesundheit_lesen (administrator, GF, verwaltung, teamleiter,
+-- einsatzleiter) ; le document médical de la Personalakte en plus par
+-- personal.select. Décision du 27.10.2026 : qualitaetsmanagement ne voit plus
+-- l'AU et ne décide plus les Krankmeldungen.
+-- ROLLBACK : update public.app_state_lesematrix set scharf = false
+--             where grundschluessel = '#gesundheitsdateien';
+-- =============================================================================
+update public.app_state_lesematrix set scharf = true where grundschluessel = '#gesundheitsdateien';

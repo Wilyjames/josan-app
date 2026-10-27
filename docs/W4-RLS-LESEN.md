@@ -225,3 +225,32 @@ Für den Mitarbeiter:
 - MA, teamleiter, einsatzleiter und qm: Monatsstatus und Stunden sind da, Beträge fehlen.
 - lohn, chefin und master sehen die Beträge.
 - Eine Schreibung des ganzen `state:zeitbefunde` durch MA oder Teamleiter erhält die Beträge am Server.
+
+## 9. Übergabe an Release 3.2 (27.10.2026)
+
+Release 3.1 (`17e3996d7`) enthält `040010`–`040700`. In 3.2 kommt **`040800`** dazu (Branch `fix/r32-gesundheit-scharf`). Es schaltet die Gesundheitsdateien scharf, mit der Saat aus `040700`: administrator, GF, verwaltung, teamleiter, einsatzleiter, nicht qm.
+
+**Offen aus §6:**
+
+| Nr. | Punkt | Vorschlag |
+|---|---|---|
+| 12 | QM sieht nach `040800` keine AU mehr und entscheidet keine Krankmeldungen. Die Ansicht „Anträge“ zeigt QM dann „Datei nicht gefunden“. | Im Client die Krankmeldungen für Rollen ohne `personal.gesundheit_lesen` ausblenden oder als „nicht zuständig“ kennzeichnen (UI-Runde). |
+| 13 | Ärztliche Atteste in `state:qualis` haben kein Kategoriefeld. Die Speicher-Ansicht misst gesperrte Dateien als fehlend. | Feld `kategorie` in Qualis, dann dieselbe Funktion `app_state_datei_gesundheit`. Speicher misst über `kv_dateien_stand` (Größe ohne Inhalt). |
+| 14 | Weitere `lohn.select`-Schlüssel mit Beträgen (`state:lohnabschluss`, `state:bueroabschluss`, `state:lohnfreigabe` …) sind nicht je Schlüssel geprüft. | Inventar je Schlüssel, dann je eine Lesematrix-Zeile (`040600` erlaubt das Verengen) oder eine Projektion `ohne` wie `040400`. |
+| 15 | `state:eventlog*` im KV trägt `abweichungCent` und wird von jeder Sitzung ganz gelesen. | Scharf schalten nach `read_from.verlauf = tables`. Die Maske gilt in `verlauf_seite` schon. |
+
+**Nach 3.1 noch für alle Dispo-Rollen und den MA lesbar.** Messung DB-1, nur lesend, Prod-Schlüsselfamilien. Vorschlag DB-1 zur Reihenfolge: zuerst die Ablage, dann Stammdaten, Nachrichten/Glocken, Fachschlüssel, zuletzt das Eventlog.
+
+| Schlüssel | Größe Prod | Inhalt / Leser | Vorschlag |
+|---|---|---|---|
+| `file:dokp-*`, `file:*`, `foto:*`, `chat:konv:*` | 11 / 14 / 10 Stück | Personalakte-Stücke, Fotos (Schlüssel = Name/E-Mail), Chat-Schlüssel mit Namen | Ablage nach Storage (Stufe D); `dokp-` über `state:personalakte` wie `040700` |
+| `app:stammdaten` | 34 KB | Tel, E-Mail, Geburtstag, PIN, Steuerklasse, Notfallkontakt; überall gelesen | Scission (bekannt T2): öffentliche Fiche / Personalteil |
+| `state:msgs`, `state:notifv2` | 276 / 273 KB | Nachrichten und Glocken aller | Eigen-Projektion (Empfänger/Kanal) wie fuelreq |
+| `state:dokumente` | 6,4 MB | Ausgangsdokumente mit Namen; datencenter, ln, zeitbefund | Dispo-Rechte nach Leser-Modulen |
+| `state:conf2`, `state:warueck`, `state:anwesen` | 110 / 34 / 16 KB | Bestätigungen und Anwesenheit je Name | MA: Eigen-Projektion; Dispo: nach Modul |
+| `state:antraege`, `state:sonstige_antraege` | — | Urlaubs- und Abwesenheitsgründe | MA: eigene Anträge (Name/maId); Dispo nach Modul |
+| `state:qualis`, `state:psaq`, `state:dispoprofiles` | 2 KB (dispoprofiles) | Nachweise, PSA, Profile (PINs prüfen!) | dispoprofiles sofort prüfen |
+| `state:unterkunft_entscheidungen`, `state:lnanfragen`, `state:planungsfaelle`, `state:dossiers`, `state:smart-bilanz` | 66 KB (unterkunft) | Fachdaten mit Namen | nach Modul |
+| `state:dokumentregister(+_zeiger)`, `state:dateien_archiv`, Audit-Journale (`baustelle_delete_audit`, `admin_reset_audit`, `kaskade_journal`) | — | Register, Journale | `config.write` bzw. Audit-Rollen |
+| `plan:week:*` | 211 KB | Plan (Namen, Funktionen) | fachlich nötig für Dispo; MA: eigene Zellen (Phase 2) |
+| `state:eventlog*` | ≈ 35 MB | Verlauf | Punkt 15 |
