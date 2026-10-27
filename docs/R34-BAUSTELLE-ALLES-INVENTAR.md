@@ -114,3 +114,20 @@ fix/r34-ohne-geste.
 - PGlite (alle Migrationen) gemessen: genau zwei FKs ohne Löschregel halten Zeilen, die ① löscht. Beide zeigen auf `schichten`: `kraftstoff_anfragen.schicht_id` und `lohn_klaerungsfaelle.schicht_id`.
 - `20261029165300_r34_kaskade_no_action_abhaengige.sql`: Vor jeder Tabelle aus ① sucht die Funktion im Katalog die NO-ACTION/RESTRICT-Halter und löscht deren Zeilen zuerst. Das Ergebnis steht als `abhaengig:<tabelle>.<spalte>` in `details` (auch im Trockenlauf). Hält eine Nicht-Betriebstabelle eine solche Zeile, verweigert die Funktion benannt (23503). Die Funktion ist eine Transaktion; jede Verweigerung macht alles rückgängig.
 - Bank: `src/__tests__/r34-kaskade-no-action-abhaengige-pglite.test.js` ①–④. Ohne die Migration ist ① rot (23503), mit ihr grün. ② prüft: Bei einer Verweigerung bleiben Schicht, Kraftstoff, Klärungsfall, plan_bloecke und Baustelle vollständig erhalten.
+
+### P4 · Volle Abdeckung, Vorschau im Dialog
+- Server `20261029165400_r34_kaskade_vorschau_name_glocke.sql`:
+  - (10) Name ohne Groß/Klein: Suche und ② vergleichen `lower()`. Akzente bleiben exakt, weil es kein unaccent gibt.
+  - `dokument_archiv` und die append-only-Journale (`trg_00_unveraenderlich`, z. B. `material_journal`) fallen aus ①②④ heraus. Deren DELETE ließ die ganze Funktion scheitern; die P5-Bank hat das gefunden.
+  - (9) Glocken der Tabelle, die die Baustelle per Feld nennen (`ziel.baustelle`, `daten.baustelle`, `ziel {art:baustelle,id}`), werden **zurückgezogen**, nicht gelöscht.
+  - Neue Lese-RPC `baustelle_loeschen_vorschau(name)` (STABLE, INVOKER): der Trockenlauf; eine Verweigerung kommt als Daten zurück.
+- Client:
+  - `baustellenLoeschplanAlle` liest die Vorschau. Der Dialog zeigt dann „Server: N Einträge in M Tabellen (…)“ (`plan.zaehlung`, App.jsx zeilenneutral). Abgeschlossene Monate und Server-Verweigerungen (gleichnamige Baustellen) erscheinen als `plan.stopp` vor der Frage.
+  - (6)(7)(8) `TIEF_SPEICHER` liest in der Tiefe: Name, `ziel {art:baustelle}`, Position `{weekTag|tag, bi|block}`, Pipe-Schlüssel in `key/baustelleKey/kastenKey` und `sid` der gelöschten Schichten. Erfasst sind statistik_befunde, statistik_entscheidungen, unterkunft_entscheidungen (+kandidaten), fahrgemeinschaft_papierkorb, baustellenfotos_papierkorb, lnanfragen, sakrakanal, nichtkonformitaeten, dossiers, ketten, ln_postfach (erwartungen, ausnahmen; kwAbschluesse bleiben) und zeitbefunde. Positionen des nachrückenden Kastens werden umnummeriert.
+  - Die Register `state:akten` und `state:auditmappen` löschen nicht (Nummern werden nie neu vergeben), ihre Einträge werden mit `baustelleEntfallen` **markiert**.
+  - Die Sonde `app_state_probe` deckt die neuen Speicher mit ab (alles oder nichts, R3.2).
+- Bewusst nicht angefasst (keine strukturierte Baustellen-Referenz, laut Inventar des Explore-Laufs): `state:lohnklaerung` (nur Freitext „Baustelle · Datum“, Lohn) und `state:fuelwk` (Wochen-Aggregat). Ebenfalls offen: anr/pnr (`projekt_anummern`, `state:nachtraege`) — eine Auftragsnummer kann noch an einem anderen Kasten hängen, deshalb braucht das eine Entscheidung.
+
+### P5 · Bänke „jede Domäne → 0“
+- Client `src/lib/__tests__/r34-kaskade-jede-domaene-null.test.js`: 17 Speicher mit Ziel- und Nachbar-Eintrag. Danach steht das Ziel nirgends mehr, außer in den benannten Archiven (Dokument archiviert, Akte und Auditmappe markiert) und im Löschjournal; jeder Nachbar ist da und nachgerückt. Ein zweiter Lauf ändert nichts mehr. Gegenprobe: ohne die TIEF-Zeile sind 12 Speicher rot.
+- Server `src/__tests__/r34-kaskade-jede-tabelle-null-pglite.test.js`: Die Bank sät aus dem Katalog in 62 Tabellen-Spalten je eine Ziel- und eine Nachbar-Zeile. Ergebnis: Ziel 0 (außer Archiv und Journale), Nachbar byte-identisch. Spalten, die ein CHECK ablehnt, werden genannt (14) statt verschwiegen. Ohne 165400 ist die Bank rot (`material_journal`).

@@ -196,10 +196,14 @@ export async function baustellenLoeschplanAlle(weeks = [], optionen = {}) {
   const plan = baustellenLoeschplan(quellWochen, optionen);
   plan.quellWochen = quellWochen;
   plan.ausserhalb = ausserhalbWochen.map((w) => w.tag);
-  // P2 : le mois clos se dit AVANT la question (le geste le refuserait aussi).
+  // P2 + P4 : le mois clos et le refus du serveur se disent AVANT la question,
+  //  et le dialogue montre ce que les tables perdraient (`zaehlung`).
   if (nachName) {
-    const zu = await kaskadeLohnmonateGesperrt(plan);
-    if (zu.length) { plan.lohnmonate = zu; plan.stopp = lohnmonatSatz(zu); }
+    const v = await kaskadeVorschau(plan);
+    plan.vorschau = v;
+    if (v.gesperrt.length) { plan.lohnmonate = v.gesperrt; plan.stopp = lohnmonatSatz(v.gesperrt); }
+    else if (v.verweigert) plan.stopp = `Löschen abgebrochen: ${v.verweigert}. Es wurde nichts gelöscht.`;
+    plan.zaehlung = vorschauText(v);
   }
   return plan;
 }
@@ -283,6 +287,143 @@ function dokumenteNachKasten(liste, plan, { wer = "", grund = "", removed = [] }
     neu.push(dok);
   }
   return geaendert ? neu : liste;
+}
+
+// ============================================================
+//  R3.4 · 27.10.2026 · P4 — LES MAGASINS QUE LA CASCADE NE LISAIT PAS
+//  (inventaire, lacunes 6–8). Formes relevées module par module : le chantier
+//  y est un NOM (champ `baustelle`/`bauvorhaben`, `ziel {art:"baustelle", id}`,
+//  `titel` d'une demande LN), une POSITION (`{weekTag|tag, bi|block}`, une clef
+//  `<semaine>|<bi>` dans `key`/`baustelleKey`/`kastenKey`), ou une SCHICHT
+//  (`sid`). `tiefUmbau` lit le tout en profondeur : un enregistrement qui
+//  désigne le chantier part ; un enregistrement d'un Kasten qui recule suit sa
+//  nouvelle position. Deux registres ne s'effacent pas (« RIEN NE S'EFFACE »,
+//  numéros jamais réattribués) : `state:akten` et `state:auditmappen` — leur
+//  entrée est MARQUÉE `baustelleEntfallen`, jamais retirée.
+// ============================================================
+const WOCHEN_TAG = /^\d{2}\.\d{2}-\d{2}\.\d{2}\.\d{2}$/;
+function entfallendeSids(plan) {
+  const out = new Set();
+  const wochen = new Map(((plan && plan.quellWochen) || []).map((w) => [w && w.tag, w]));
+  for (const r of (plan && plan.refs) || []) {
+    const b = ((wochen.get(r.weekTag) || {}).blocks || [])[r.bi];
+    for (const d of (b && b.days) || []) if (d && clean(d.sid)) out.add(clean(d.sid));
+  }
+  return out;
+}
+function tiefUmbau(v, plan, sids, tiefe = 0) {
+  if (!v || typeof v !== "object" || tiefe > 6) return { weg: false, wert: v };
+  if (Array.isArray(v)) {
+    let weg = false;
+    const wert = v.map((x) => { const r = tiefUmbau(x, plan, sids, tiefe + 1); if (r.weg) weg = true; return r.wert; });
+    return { weg, wert };
+  }
+  if (clean(v.sid) && sids.has(clean(v.sid))) return { weg: true, wert: v };
+  if (v.ziel && typeof v.ziel === "object" && v.ziel.art === "baustelle" && istBaustelle(v.ziel.id, plan)) return { weg: true, wert: v };
+  let wert = v;
+  const tag = clean(v.weekTag) || (WOCHEN_TAG.test(clean(v.tag)) ? clean(v.tag) : "");
+  const feld = Number.isInteger(v.bi) ? "bi" : Number.isInteger(v.block) ? "block" : null;
+  if (tag && feld) {
+    const m = plan.maps.get(tag);
+    if (m) {
+      if (m.entfernen.has(v[feld])) return { weg: true, wert: v };
+      const n = m.indexMap.get(v[feld]);
+      if (n != null && n !== v[feld]) wert = { ...wert, [feld]: n };
+    }
+  }
+  for (const [k, x] of Object.entries(v)) {
+    if (typeof x === "string" && /^(key|baustelleKey|kastenKey)$/.test(k) && /\|\d+/.test(x)) {
+      const nk = remapPipeKey(x, plan);
+      if (nk == null) return { weg: true, wert: v };
+      if (nk !== x) wert = { ...wert, [k]: nk };
+    } else if (typeof x === "string" && /^(baustelle|bauvorhaben)$/.test(k) && istBaustelle(x, plan)) {
+      return { weg: true, wert: v };
+    } else if (x && typeof x === "object") {
+      const r = tiefUmbau(x, plan, sids, tiefe + 1);
+      if (r.weg) return { weg: true, wert: v };
+      if (r.wert !== x) wert = { ...wert, [k]: r.wert };
+    }
+  }
+  return { weg: false, wert };
+}
+/** Une liste, sans ce qui désigne le chantier, positions suivies. */
+function tiefListe(liste, plan, sids, removed, { titel = false } = {}) {
+  if (!Array.isArray(liste)) return liste;
+  let geaendert = false;
+  const out = [];
+  for (const x of liste) {
+    const r = tiefUmbau(x, plan, sids);
+    if (r.weg || (titel && x && istBaustelle(x.titel, plan))) { removed.push(x); geaendert = true; continue; }
+    if (r.wert !== x) geaendert = true;
+    out.push(r.wert);
+  }
+  return geaendert ? out : liste;
+}
+const TIEF_SPEICHER = Object.freeze({
+  // clef : null = la valeur est la liste ; [champs] = listes nommées ; "map" = objet d'enregistrements
+  "state:statistik_befunde": ["befunde"],
+  "state:statistik_entscheidungen": ["entscheidungen"],
+  "state:unterkunft_entscheidungen": ["entscheidungen", "kandidaten"],
+  "state:fahrgemeinschaft_papierkorb": null,
+  "state:baustellenfotos_papierkorb": null,
+  "state:lnanfragen": null,
+  "state:sakrakanal": ["messages"],
+  "state:nichtkonformitaeten": null,
+  "state:dossiers": null,
+  "state:ketten": null,
+  "state:ln_postfach": ["erwartungen", "ausnahmen"],
+  "state:zeitbefunde": "map",
+});
+export const KASKADE_TIEF_SPEICHER = Object.keys(TIEF_SPEICHER);
+function tiefSpeicherUmbau(key, alt, plan, sids, removed) {
+  const form = TIEF_SPEICHER[key];
+  if (alt == null) return alt;
+  if (form === null) return tiefListe(alt, plan, sids, removed, { titel: key === "state:lnanfragen" });
+  if (form === "map") {
+    if (typeof alt !== "object" || Array.isArray(alt)) return alt;
+    let geaendert = false; const out = {};
+    for (const [k, x] of Object.entries(alt)) {
+      const r = tiefUmbau(x, plan, sids);
+      if (r.weg) { removed.push(x); geaendert = true; continue; }
+      if (r.wert !== x) geaendert = true;
+      out[k] = r.wert;
+    }
+    return geaendert ? out : alt;
+  }
+  if (typeof alt !== "object" || Array.isArray(alt)) return alt;
+  let neu = alt;
+  for (const f of form) {
+    const l = tiefListe(alt[f], plan, sids, removed);
+    if (l !== alt[f]) neu = { ...neu, [f]: l };
+  }
+  return neu;
+}
+/** Registres : l'entrée qui nomme le chantier est MARQUÉE, jamais retirée. */
+function registerMarkieren(key, alt, plan, { grund = "" } = {}) {
+  const am = new Date().toISOString();
+  const marke = (x) => (x && !x.baustelleEntfallen ? { ...x, baustelleEntfallen: { am, grund: clean(grund) || null } } : x);
+  if (key === "state:akten") {
+    if (!alt || !Array.isArray(alt.eintraege)) return alt;
+    let n = 0;
+    const eintraege = alt.eintraege.map((e) => {
+      const trifft = e && (istBaustelle(e.baustelle, plan)
+        || (Array.isArray(e.schluessel) && e.schluessel.some((k) => typeof k === "string" && k.startsWith("n:") && istBaustelle(k.slice(2), plan))));
+      if (!trifft || e.baustelleEntfallen) return e;
+      n += 1; return marke(e);
+    });
+    return n ? { ...alt, eintraege } : alt;
+  }
+  if (key === "state:auditmappen") {
+    if (!Array.isArray(alt)) return alt;
+    let n = 0;
+    const neu = alt.map((m) => {
+      if (!m || !Array.isArray(m.baustellen)) return m;
+      const bs = m.baustellen.map((b) => (b && typeof b === "object" && istBaustelle(b.name, plan) && !b.baustelleEntfallen ? (n += 1, marke(b)) : b));
+      return bs.some((b, i) => b !== m.baustellen[i]) ? { ...m, baustellen: bs } : m;
+    });
+    return n ? neu : alt;
+  }
+  return alt;
 }
 
 function remapPipeKey(key, plan) {
@@ -686,6 +827,7 @@ const KASKADE_GEPRUEFT = {
   "state:tankbelegzuordnung": "Tankbeleg-Zuordnung(en) — Kraftstoff-Verantwortliche",
   "state:fuelreq": "Kraftstoff-Vorgang/-Beleg(e) — Kraftstoff-Verantwortliche",
 };
+const KASKADE_TIEF_WER = "Einträge anderer Bereiche — deren Verantwortliche";
 const geaenderteEintraege = (alt, neu) => {
   if (Array.isArray(alt)) return alt.filter((x) => !(neu || []).some((y) => JSON.stringify(y) === JSON.stringify(x))).length;
   if (!alt || typeof alt !== "object") return 0;
@@ -712,6 +854,14 @@ export async function kaskadeVorpruefung(plan) {
     for (const [feld, value] of Object.entries(neu["state:fuelreq"]))
       if (Array.isArray(value)) neu["state:fuelreq"][feld] = filterListe(value, plan, []);
   }
+  // R3.4 · P4 — les magasins lus en profondeur passent par la même sonde.
+  const tiefAlt = Object.fromEntries(await Promise.all(KASKADE_TIEF_SPEICHER.map(async (k) => [k, await sGet(k, null)])));
+  const sids = entfallendeSids(plan);
+  for (const k of KASKADE_TIEF_SPEICHER) {
+    if (tiefAlt[k] == null) continue;
+    const n = tiefSpeicherUmbau(k, tiefAlt[k], plan, sids, []);
+    if (n !== tiefAlt[k]) { alt[k] = tiefAlt[k]; neu[k] = n; }
+  }
   const fremd = [];
   for (const [k, wert] of Object.entries(neu)) {
     if (JSON.stringify(wert) === JSON.stringify(alt[k])) continue;
@@ -721,7 +871,7 @@ export async function kaskadeVorpruefung(plan) {
       urteil = error ? null : data;
     } catch { urteil = null; }
     if (typeof urteil === "string" && urteil !== "ok")
-      fremd.push({ key: k, anzahl: geaenderteEintraege(alt[k], wert), urteil, wer: KASKADE_GEPRUEFT[k] });
+      fremd.push({ key: k, anzahl: geaenderteEintraege(alt[k], wert), urteil, wer: KASKADE_GEPRUEFT[k] || KASKADE_TIEF_WER });
   }
   return fremd;
 }
@@ -751,6 +901,43 @@ export async function kaskadeLohnmonateGesperrt(plan) {
     } catch { /* la garde du serveur reste */ }
   }
   return [...monate].sort();
+}
+// R3.4 · P4 — LA VUE AVANT LA QUESTION : `baustelle_loeschen_vorschau`
+//  (20261029165400), le dry-run de la fonction serveur, par nom. Rien n'est
+//  écrit. Sans serveur ou porte absente : une vue vide (le dialogue dit alors
+//  ce qu'il disait avant).
+export async function kaskadeVorschau(plan) {
+  const leer = { zeilen: 0, je: {}, gesperrt: [], verweigert: null, gelesen: false };
+  if (DEMO || istGlobalDemo()) return leer;
+  const namen = [...new Set([...((plan && plan.baustellen) || []), plan && plan.baustelle].map(clean).filter(Boolean))];
+  if (!namen.length) return leer;
+  const { supabase } = await import("../supabase.js").catch(() => ({}));
+  if (!supabase || typeof supabase.rpc !== "function") return leer;
+  const v = { ...leer, je: {}, gesperrt: [] };
+  const monate = new Set();
+  for (const nom of namen) {
+    try {
+      const { data, error } = await supabase.rpc("baustelle_loeschen_vorschau", { p_baustelle: nom });
+      if (error || !data || typeof data !== "object") continue;
+      v.gelesen = true;
+      if (data.verweigert) { v.verweigert = clean(data.grund) || "vom Server verweigert"; continue; }
+      (Array.isArray(data.gesperrt) ? data.gesperrt : []).forEach((m) => clean(m) && monate.add(clean(m)));
+      for (const [k, n] of Object.entries(data.details || {})) {
+        const tab = String(k).replace(/^[^:]+:/, "").split(".")[0];
+        v.je[tab] = (v.je[tab] || 0) + (Number(n) || 0);
+        v.zeilen += Number(n) || 0;
+      }
+    } catch { /* la vue est un appui */ }
+  }
+  v.gesperrt = [...monate].sort();
+  return v;
+}
+export function vorschauText(v) {
+  if (!v || !v.gelesen || !v.zeilen) return "";
+  const top = Object.entries(v.je).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  const teile = top.slice(0, 6).map(([t, n]) => `${t} ${n}`);
+  if (top.length > 6) teile.push("…");
+  return `\nServer: ${v.zeilen} Einträge in ${top.length} Tabellen (${teile.join(", ")})`;
 }
 export const lohnmonatSatz = (monate) =>
   `${KASKADE_LOHNMONAT_ZU} (${monate.join(", ")}). Diese Baustelle hat Einsätze in einem abgeschlossenen Monat; es wurde nichts gelöscht.`;
@@ -920,6 +1107,8 @@ async function sidecarsLoeschenIntern(plan, { wer = "Disposition", grund = "Baus
     "state:steuerfaelle", "state:distanzmatrix",
     // R3.4 · P1 — les documents sortants, rangés sous la clef `<semaine>|<bi>`.
     "state:dokumente",
+    // R3.4 · P4 — les magasins que la cascade ne lisait pas (TIEF_SPEICHER, registres).
+    ...KASKADE_TIEF_SPEICHER, "state:akten", "state:auditmappen",
     BAUSTELLE_DELETE_AUDIT_KEY];
   const geladen = new Map(await Promise.all(LESE_KEYS.map(async (k) => [k, await sGet(k, null)])));
   const lese = (k, def) => { const v = geladen.get(k); return (v === null || v === undefined) ? def : v; };
@@ -1171,6 +1360,11 @@ async function sidecarsLoeschenIntern(plan, { wer = "Disposition", grund = "Baus
   }
   await schreibe("state:hinweise", remapHinweise(lese("state:hinweise", {}), plan));
   await schreibe("state:dokumente", dokumenteNachKasten(lese("state:dokumente", null), plan, { wer, grund, removed }));
+  {
+    const sids = entfallendeSids(plan);
+    for (const key of KASKADE_TIEF_SPEICHER) await schreibe(key, tiefSpeicherUmbau(key, lese(key, null), plan, sids, removed));
+    for (const key of ["state:akten", "state:auditmappen"]) await schreibe(key, registerMarkieren(key, lese(key, null), plan, { grund }));
+  }
 
   // R1-15 (annexe B) — LES DEUX MAGASINS DONT LA CLEF PORTE LE NOM.
   // `state:steuerfaelle` = { faeden: { "fall:<art>:<baustelle>:<datum>": [...] } }

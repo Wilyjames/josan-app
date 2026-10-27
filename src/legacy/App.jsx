@@ -8647,7 +8647,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         details:`${plan.refs.length} ${tt("Baustellenkasten")} · ${tt("nur diese Woche")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen\n\n${tt("Die Baustelle bleibt in den anderen Wochen bestehen.")}\n${tt("Dieser Schritt ist unwiderruflich.")}`,
         wort:tt("LÖSCHEN"),okLabel:tt("OK, Zeile löschen")}))return;
     }else if(!await frage({titel:tt("Baustelle wirklich vollständig löschen?"),text:titel,
-      details:`${plan.refs.length} ${tt("Baustellenkasten")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen\n\n${tt("Diese Löschung betrifft die ganze Anwendung und kann nur über ein Backup wiederhergestellt werden.")}\n${tt("Dieser Schritt ist unwiderruflich.")}\n${tt("Klassierte Dokumente werden nicht gelöscht: sie werden archiviert und bleiben im Datencenter lesbar.")}`,
+      details:`${plan.refs.length} ${tt("Baustellenkasten")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen${plan.zaehlung||""}\n\n${tt("Diese Löschung betrifft die ganze Anwendung und kann nur über ein Backup wiederhergestellt werden.")}\n${tt("Dieser Schritt ist unwiderruflich.")}\n${tt("Klassierte Dokumente werden nicht gelöscht: sie werden archiviert und bleiben im Datencenter lesbar.")}`,
       wort:tt("LÖSCHEN"),okLabel:tt("OK, löschen")}))return;
     // Le mot est écrit, la maison part : le verrou s'arme AVANT le premier
     // `await`, et l'écran le dit (bord (1) du récit : après un « Abbrechen »,

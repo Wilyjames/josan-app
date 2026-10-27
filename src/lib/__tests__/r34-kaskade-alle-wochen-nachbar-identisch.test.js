@@ -41,6 +41,7 @@ vi.mock("../../supabase.js", () => ({
       if (nom === "baustellen_loeschlauf_oeffnen") return { data: "11111111-2222-3333-4444-555555555555", error: null };
       if (nom === "baustelle_tabellen_loeschen") return { data: { zeilen: 3 }, error: null };
       if (nom === "baustelle_lohnmonate_gesperrt") return { data: reihe.zuMonate, error: null };
+      if (nom === "baustelle_loeschen_vorschau") return { data: { simulation: true, gesperrt: reihe.zuMonate, details: { "id:schichten.baustelle_id": 4, "kasten:ln_kv_anfragen.kasten_key": 1 } }, error: null };
       return { data: null, error: null };
     },
     from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null }) }) }) }),
@@ -83,6 +84,7 @@ describe("R3.4 P1 · Kaskade über alle Wochen", () => {
   it("① + ② Woche außerhalb: Kasten weg, Woche geschrieben, Nachbarn byte-identisch", async () => {
     const plan = await baustellenLoeschplanAlle(fenster(), { weekTag: W1, bi: 1, baustelle: ZIEL });
     expect(plan.stopp).toBeUndefined();
+    expect(plan.zaehlung).toBe("\nServer: 5 Einträge in 2 Tabellen (schichten 4, ln_kv_anfragen 1)");
     expect(plan.ausserhalb).toEqual([W2]);
     expect(plan.refs.map((r) => r.key)).toEqual([`${W1}|1`, `${W2}|0`]);
     await baustelleSidecarsLoeschen(plan, { wer: "Bank", drole: "master" });
