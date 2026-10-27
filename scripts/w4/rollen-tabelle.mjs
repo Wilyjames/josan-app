@@ -18,7 +18,7 @@ import { modulListe } from "../../src/lib/rechteModule.js";
 export const DOC = path.join(process.cwd(), "docs", "W4-RECHTE-EINHEIT.md");
 export const ANFANG = "<!-- >>> W4-ROLLEN-TABELLE (generiert: node scripts/w4/rollen-tabelle.mjs --schreiben) -->";
 export const ENDE = "<!-- <<< W4-ROLLEN-TABELLE -->";
-export const LETZTE = "20261028030400_w4_administrator_sieht_alles.sql";
+export const LETZTE = "20261028030600_w4_baustellenkontrolle.sql";
 const ERSTE = "20261028030000_w4_rechte_einheit.sql";
 
 // Les 16 valeurs de l'enum `rolle`, dans l'ordre de la matrice.

@@ -77,7 +77,7 @@ export const MODUL_KARTE = Object.freeze({
   // Kommunikation
   wa:              { liest: ["whatsapp.select"], schreibt: [] },
   unbest:          { liest: ["durchfuehrung.select"], schreibt: ["bestaetigung"] },
-  durchfuehrung:   { liest: ["durchfuehrung.select"], schreibt: ["durchfuehrung"] },
+  durchfuehrung:   { liest: ["durchfuehrung.select"], schreibt: ["durchfuehrung", "baustellenkontrolle"] },   // 27.10.2026 : la Kontrolle a son domaine (030600)
   msgs:            { liest: ["mitteilungen.select"], schreibt: ["nachrichten"] },
   antr:            { liest: [], schreibt: ["antraege"] },
   abwesenheiten:   { liest: [], schreibt: ["abwesenheit"] },

@@ -146,6 +146,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `sonder.gewinn_sehen` Gewinn je Woche sehen | sonder | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `sonder.werksreset` Werksreset, Demo-Welt und Sicherung zurückspielen | sonder | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `sonder.uk_suche_sehen` Unterkunft: Suchaufgaben sehen | sonder | ✓ | · | · | · | ✓ | · | · | · | · | · | · | · | · | · | · | · |
+| `schreiben.baustellenkontrolle` Baustellenkontrolle | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | · | · | · | · | · | ✓ | · |
 | `abschluss.write` abschluss.write | schreiben | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
 | `anschlaege.write` anschlaege.write | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | · | · |
 | `antraege.sonstige.write` antraege.sonstige.write | schreiben | ✓ | · | · | ✓ | · | · | · | · | ✓ | · | · | ✓ | · | · | · | · |
@@ -398,7 +399,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `notation.daten_lesen` Notation vollständig lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `verlauf.alle_lesen` Verlauf aller lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 
-Summe je Rolle: Admin 293 · GF 266 · TL 163 · EL 138 · UK 53 · FG 54 · Stat 72 · PM 52 · Lohn 86 · KS 67 · FP 68 · Verw 103 · Mat 52 · LN 70 · QM 139 · MA 0 (von 293).
+Summe je Rolle: Admin 294 · GF 267 · TL 164 · EL 139 · UK 53 · FG 54 · Stat 72 · PM 52 · Lohn 87 · KS 67 · FP 68 · Verw 103 · Mat 52 · LN 70 · QM 140 · MA 0 (von 294).
 <!-- <<< W4-ROLLEN-TABELLE -->
 
 ## 9. Smoke Staging 16 Rollen (27.10.2026): Menü sichtbar, Ansicht „Keine Berechtigung“
@@ -446,7 +447,7 @@ Weitere Punkte der Rollen-Prüfung (Koordination 27.10.2026, „A5, A9, A10: JA,
   * QM schreibt in seinen Bereichen `qm_freigabe`, `nichtkonformitaet`, `nichtkonformitaet_massnahme`, `nichtkonformitaet_melden`, `akte` (Audit-Probe, Nachweis-Paket), `audit_mappe` und `nachfassen`.
   * Es bleiben die eigenen Kommunikations-Quittungen: `nachrichten`, `meldungen`, `lesequittung`, `berichte_lesen`.
   * Entzogen werden `ln_anforderung`, `dokumentation`, `koordination` und `dokument-senden` (030300 ③).
-  * **Offen:** Die Baustellenkontrolle (`durchfuehrung/kontrolle.js`) ist im Code mit `torWache("durchfuehrung")` bewacht, einem Bereich, den QM nie hatte. Wenn QM Kontrollen selbst erfassen soll, braucht es einen Fachentscheid: `durchfuehrung` für QM, oder die Kontrolle bekommt per `je` den Bereich `akte`.
+  * **Entschieden 27.10.2026 (Koordinator/Inhaber):** QM behält die Baustellenkontrollen, bekommt aber NICHT `durchfuehrung`. Gemessen: `schreiben.akte` haben alle 15 Profile — „je → akte“ hätte die Kontrolle für alle geöffnet. Umsetzung: eigener Bereich `schreiben.baustellenkontrolle` = heutige `durchfuehrung`-Halter (Administrator, GF, Einsatzleiter, Teamleiter, Lohn) + QM; `kontrolleRepository` wacht mit `torWache("baustellenkontrolle")`, Server-Matrix `state:elkontrolle → baustellenkontrolle` (Migration 20261028030600). Bank ⑨b: QM erlaubt (ohne durchfuehrung), Kraftstoff verweigert, Teamleiter erlaubt.
 * **A10: nicht umgesetzt, Konflikt gemeldet.** (a) Der Statistiker ohne Themen ist ein früherer Entscheid (n°51, `audit.themen-leer`: „le Statistiker n'a AUCUN sujet — c'est le catalogue qui le dit“; ebenso `agenten-rollen-mitteilungs-themen`). (b) `qm` in `ROLLEN_DEF` lässt die Bank n°53 (`interaktion.cloche-tous-profils` ⑦) rot werden: QM ist nirgends Empfänger eines Ereignisses, seine Glocke läutet nie. Beides braucht einen Fachentscheid; eine Glocke für QM wäre ein eigenes Los.
 
 ## 11. Module je Profil — die Karte
@@ -505,7 +506,7 @@ Inhaber (über die Koordination, 27.10.2026): Der Administrator stellt je Profil
 | System | Speicher (`speicher`) | `ln.select` | — | — (nur Lesen) |
 | Kommunikation | WhatsApp (`wa`) | `whatsapp.select` | — | — (nur Lesen) |
 | Kommunikation | Bestätigungen (`unbest`) | `durchfuehrung.select` | — | `schreiben.bestaetigung` |
-| Kommunikation | Durchführung (`durchfuehrung`) | `durchfuehrung.select` | — | `schreiben.durchfuehrung` |
+| Kommunikation | Durchführung (`durchfuehrung`) | `durchfuehrung.select` | — | `schreiben.durchfuehrung`, `schreiben.baustellenkontrolle` |
 | Kommunikation | Mitteilungen (`msgs`) | `mitteilungen.select` | — | `schreiben.nachrichten` |
 | Kommunikation | Anträge (`antr`) | — | — | `schreiben.antraege` |
 | Kommunikation | Abwesenheiten (`abwesenheiten`) | — | — | `schreiben.abwesenheit` |
