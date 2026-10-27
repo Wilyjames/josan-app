@@ -548,6 +548,35 @@ export function zieleDerPeriode(ziele, periode, ankerIso) {
     .sort((a, b) => String(b.datum || "").localeCompare(String(a.datum || "")));
 }
 
+// ------------------------------------------------------------
+//  R3.3 · 27.10.2026 — LES ZIELE HORS DE LA PÉRIODE COURANTE ÉTAIENT
+//  INVISIBLES PARTOUT.
+//
+//  Les deux écrans (Teamleiter `ZieleTab`, Abteilung `MeineZiele`) ne
+//  montraient que `zieleDerPeriode(…, heute)`. Conséquences mesurées :
+//   · un Tagesziel posé pour DEMAIN (le formulaire le permet) disparaissait
+//     dès l'enregistrement — « Ziel gespeichert », et la liste restait vide ;
+//   · une Rückmeldung arrivée à 23:30 (`gemeldet`) sortait de l'écran du
+//     poseur à minuit : plus aucun bouton « Abschließen / Unzureichend »,
+//     l'objectif attendait sa Prüfung pour toujours ;
+//   · un Ziel `unzureichend` d'hier ne pouvait plus être remeldé.
+//  Ce qui attend encore un geste (ni erreicht ni verfehlt) et tombe hors de
+//  la période courante se lit donc ici, dans son propre bac.
+// ------------------------------------------------------------
+/** Ziele encore OUVERTS (ni erreicht ni verfehlt) hors de la période
+ *  courante de leur type (jour pour « tag », semaine pour « woche »). */
+export function zieleAusserhalbDerPeriode(ziele, ankerIso) {
+  const anker = ankerIso || new Date().toISOString();
+  return (ziele || [])
+    .filter((z) => z && z.status !== "erreicht" && z.status !== "verfehlt")
+    .filter((z) => {
+      const p = z.periode === "woche" ? "woche" : "tag";
+      const k = periodenKey(z.datum, p);
+      return k == null || k !== periodenKey(anker, p) || z.periode !== p;
+    })
+    .sort((a, b) => String(a.datum || "").localeCompare(String(b.datum || "")));
+}
+
 /** Taux d'atteinte d'un lot d'objectifs (pour le suivi « atteints ? »). */
 export function zielFortschritt(ziele) {
   const l = ziele || [];
@@ -1325,12 +1354,19 @@ export function darfAnlageNachreichen(b, akteur, drole = "", schreibRechte = nul
  *  connaît champ pour champ, et RIEN de plus. `beschreibung` reste nulle :
  *  la tâche RENVOIE au rapport, elle ne le recopie pas. `null` quand le
  *  rapport n'a pas d'identité — on ne fabrique pas une référence. */
+// R3.3 · 27.10.2026 — LA VORLAGE N'AVAIT PAS DE PORTEUR. Sans `besitzerRolle`
+// ni `besitzerId`, `todoFehler` rendait « Empfänger (Rolle) wählen » : le
+// bouton « Als Aufgabe übernehmen » du lecteur échouait À CHAQUE CLIC, chez la
+// GF comme chez le Teamleiter. La tâche née d'un rapport va à l'Abteilung qui
+// l'a remonté (quand c'est une Abteilung connue) ; le lecteur qui la pose
+// devient son `zugewiesenVon` (BerichtLeser) et reçoit la Rückmeldung.
 export function berichtAufgabeVorlage(b) {
   const x = b || {};
   if (!x.id) return null;
   const ort = berichtOrt(x);
   return {
     titel: clean(x.titel) || "Bericht",
+    besitzerRolle: KOORD_ROLLEN.includes(x.abteilung) ? x.abteilung : null,
     beschreibung: null,
     refTabelle: "berichte",
     refId: x.id,
