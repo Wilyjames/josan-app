@@ -26,7 +26,7 @@
 import { mindestAusGeld } from "../lohn/logic.js";
 import { kategorienAusDaten } from "../lohn/nachweis.js";
 import { bueroLohnMonat } from "../lohn/buero.js";
-import { kategorienLohn, lohnStamm, geldLinie } from "../../lib/lohn.js";
+import { kategorienLohn, lohnStamm, geldLinie } from "../../lib/lohn.js"; import { namensSchluessel } from "../../lib/format.js";
 import { inPeriode, rentabilitaetJeBaustelle, expandRecurring, kostenHorizont } from "./logic.js";
 import { buildGeld } from "../../lib/geld.js"; import { mitLohnkosten } from "./lohnkosten.js";
 
@@ -70,13 +70,13 @@ export function firmenSeaue({ geld = null, sd = {}, einsaetze = [], antraege = [
   const namen = new Set([...(sd.mitarbeiter || []).map((m) => m && m.name),
     ...(antraege || []).filter((a) => a && a.status === "genehmigt").map((a) => a.name)].filter(Boolean));
   let kategorien = 0;
-  const gesehen = new Set();   // deux graphies d'un même homme ne paient pas deux fois
+  const gesehen = new Set(); const jeSchluessel = (liste) => { const m = new Map(); for (const x of liste || []) if (x) { const k = namensSchluessel(x.name); if (!m.has(k)) m.set(k, []); m.get(k).push(x); } return m; }, einsaetzeJe = jeSchluessel(einsaetze), antraegeJe = jeSchluessel(antraege), lebend = new Map(); for (const m of (sd && sd.mitarbeiter) || []) if (m && !lebend.has(namensSchluessel(m.name))) lebend.set(namensSchluessel(m.name), m);   // deux graphies d'un même homme ne paient pas deux fois · R3.4 perf : gleicherName ≡ même namensSchluessel — chaque ligne rangée UNE fois
   for (const name of namen) {
-    const st = lohnStamm(sd || {}, name);
+    const st = lebend.has(namensSchluessel(name)) ? { ma: lebend.get(namensSchluessel(name)), sd: sd || {}, ausgeschieden: false } : lohnStamm(sd || {}, name);   // ≡ lohnStamm (maByName : la 1re fiche vivante de ce nom), sans relire la liste pour chaque nom
     if (!st || !st.ma || gesehen.has(st.ma.id || st.ma.name)) continue;
-    gesehen.add(st.ma.id || st.ma.name);
+    gesehen.add(st.ma.id || st.ma.name); const eig = einsaetzeJe.get(namensSchluessel(st.ma.name)) || [], ant = antraegeJe.get(namensSchluessel(st.ma.name)) || [];   // R3.4 perf : la part de CET homme, triée une fois — pas à chacun de ses mois (kategorienAusDaten ne lit que ses lignes à lui)
     for (const monat of monate) {
-      const kats = kategorienAusDaten({ monat, ma: st.ma, antraege, schulungen, feiertage, einsaetze, sd: st.sd || sd }).filter((k) => drin(k.datum));
+      const kats = kategorienAusDaten({ monat, ma: st.ma, antraege: ant, schulungen, feiertage, einsaetze: eig, sd: st.sd || sd }).filter((k) => drin(k.datum));
       if (!kats.length) continue;
       kategorien += geldLinie(kategorienLohn(st.sd || sd, st.ma, kats).betrag);
     }
