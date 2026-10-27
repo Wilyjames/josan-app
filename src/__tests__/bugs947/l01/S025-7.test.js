@@ -14,7 +14,11 @@ const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "u
 describe("S025-7 · le Soll du Stundenkonto comptait les semaines ou la personne n a rien fait", () => {
   it("le Soll compte les semaines ou cette personne a travaille", () => {
     expect(APP).not.toContain("        const soll=data.weeks.length*ziel*60;const saldo=qNet-soll;");
-    expect(APP).toContain("        const soll=new Set(all.map(e=>e.weekTag).filter(Boolean)).size*ziel*60;const saldo=qNet-soll;");
+    // 27.10.2026 (Inhaber, Stundenkonto nach Vertrag) : le Soll passe par
+    // `stundenkontoSoll`, qui garde LA MÊME règle — une fois par semaine
+    // SERVIE (rejouée ci-dessous et dans vertragsWochen.test.js).
+    expect(APP).toContain("const sk=stundenkontoSoll(sd,ma,all,ziel);");
+    expect(APP).toContain("        const soll=sk.sollMin;const saldo=qNet-soll;");
   });
 
   it("il compte la MEME source que qNet", () => {
@@ -37,5 +41,11 @@ describe("S025-7 · le Soll du Stundenkonto comptait les semaines ou la personne
     const ziel=40;
     expect(5*ziel*60).toBe(12000);
     expect(new Set(all.map(e=>e.weekTag)).size*ziel*60).toBe(4800);
+  });
+
+  it("LA REGLE, rejouee sur stundenkontoSoll : deux semaines servies, pas trois Einsätze", async () => {
+    const { stundenkontoSoll } = await import("../../../modules/lohn/vertragsWochen.js");
+    const all=[{weekTag:"17.08-23.08.26"},{weekTag:"17.08-23.08.26"},{weekTag:"24.08-30.08.26"}];
+    expect(stundenkontoSoll({},{id:"x"},all,40).sollMin).toBe(4800);
   });
 });

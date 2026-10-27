@@ -411,7 +411,9 @@ describe("L16 · II — reparations gardees dans legacy/App.jsx et AuthGate.jsx"
   });
 
   it("A#54 — le Soll du Stundenkonto ne compte que les semaines servies", () => {
-    expect(APP).toContain("const soll=new Set(all.map(e=>e.weekTag).filter(Boolean)).size*ziel*60;const saldo=qNet-soll;");
+    // 27.10.2026 (Inhaber) : même règle, portée par `stundenkontoSoll` (Soll nach Vertrag).
+    expect(APP).toContain("const sk=stundenkontoSoll(sd,ma,all,ziel);");
+    expect(APP).toContain("const soll=sk.sollMin;const saldo=qNet-soll;");
     expect(APP).not.toContain("const soll=data.weeks.length*ziel*60;");
   });
 
