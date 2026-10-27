@@ -132,9 +132,9 @@ const zertpflegeSchreibtNicht = (hote) => {
     && schreiber.every((x) => x === "setQualis(qualisOhne(");
 };
 export const HOTE_LIGNES = [
-  { id: "import",
-    vorher: `import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";`,
-    nachher: `import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";\nimport { qualisVon, qualisMit, qualisOhne, qualisMitDatei, qualisAusLesung, QUALIS_UNGELESEN_TEXT } from "../lib/qualisStand.js";\nimport { frischGelesen, kontoAktuell } from "../lib/storage.js";` },
+  { id: "import",   // 27.10.2026 (Wochenplan) : `qualisMitDokumenten` rejoint l'import — l'ancre suit 1:1, la migration B3 ne bouge pas
+    vorher: `import { expiredCerts, arbzgMap, kandidatenBefund, qualisMitDokumenten } from "../lib/planungsAssistent.js";`,
+    nachher: `import { expiredCerts, arbzgMap, kandidatenBefund, qualisMitDokumenten } from "../lib/planungsAssistent.js";\nimport { qualisVon, qualisMit, qualisOhne, qualisMitDatei, qualisAusLesung, QUALIS_UNGELESEN_TEXT } from "../lib/qualisStand.js";\nimport { frischGelesen, kontoAktuell } from "../lib/storage.js";` },
   // La LECTURE : quatre lignes, trois chemins (le premier chargement, le
   // rechargement périodique, la relecture après le retrait d'un homme). Aucune
   // ne rend plus `[]` pour « la lecture est tombée ».

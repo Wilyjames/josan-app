@@ -137,7 +137,7 @@ export function arbzgEinstellungen(einstellungen) {
  *  une Schicht annulée ne contraint plus le repos (n°177), et la clé du nom
  *  se normalise des deux côtés (n°321 puis n°393).
  */
-export function arbzgMessung(woche, name, vorwoche = null) {
+export function arbzgMessung(woche, name, vorwoche = null, { einsaetze = null } = {}) {   // 27.10.2026 : `einsaetze` = weekEinsaetze(woche) déjà lu par l'appelant (le brouillon de la semaine les lit une fois, pas deux fois par candidat)
   const schluessel = namensSchluessel(text(name));
   // UNE SEMAINE EST LUE QUAND ELLE PORTE SES BLOCS. Un objet sans `blocks`
   // n'est pas une semaine vide, c'est une semaine qu'on n'a pas lue, et
@@ -155,7 +155,7 @@ export function arbzgMessung(woche, name, vorwoche = null) {
     const D = w.blocks && w.blocks[e.block] && w.blocks[e.block].days && w.blocks[e.block].days[e.tag];
     return text(e.sid) || text(D && D.sid);
   };
-  const meine = (w) => weekEinsaetze(w)
+  const meine = (w) => (w === woche && Array.isArray(einsaetze) ? einsaetze : weekEinsaetze(w))
     .filter((e) => e && e.name && e.von && e.bis && geplanteSchicht(e))
     .filter((e) => namensSchluessel(e.name) === schluessel)
     .map((e) => ({ ...e, sid: zelleSid(w, e) }));
