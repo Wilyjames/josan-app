@@ -299,7 +299,7 @@ export const AKTION_LABEL = {
   bestaetigt: "Bestätigt",
   bestaetigung_erinnert: "An die Bestätigung erinnert",
   bestaetigung_zurueckgenommen: "Bestätigung zurückgenommen",
-  bestaetigungen_verschoben: "Bestätigungen verschoben", bestaetigungen_umbenannt: "Bestätigungen auf den neuen Namen umgehängt", // 03.09 (R08, Kasten dupliziert) ; bestaetigungen_umbenannt : 27.10.2026 (Smoke R3, Umbenennung in den Stammdaten)
+  bestaetigungen_verschoben: "Bestätigungen verschoben", bestaetigungen_umbenannt: "Bestätigungen auf den neuen Namen umgehängt", zeitbefunde_umbenannt: "Zeitbefunde auf den neuen Namen umgehängt", lohn_sonderfaelle_umbenannt: "Lohn-Sonderfälle auf den neuen Namen umgehängt", // 03.09 (R08, Kasten dupliziert) ; bestaetigungen_umbenannt : 27.10.2026 (Smoke R3, Umbenennung in den Stammdaten)
   bewegung_geloescht: "Bewegung gelöscht",
   bewertung_hinzugefuegt: "Bewertung hinzugefügt",
   bewertung_zurueckgenommen: "Bewertung zurückgenommen",
@@ -872,7 +872,7 @@ export const AKTION_LABEL = {
   versicherung_geaendert: "Versicherung geändert",
   versicherung_geloescht: "Versicherung gelöscht",
   vertrag_angelegt: "Vertrag angelegt",
-  vertrag_beendet: "Vertrag beendet",
+  vertrag_beendet: "Vertrag beendet", vertrag_storniert: "Vertrag storniert",   // 27.10.2026 R33 (Unterkunft: Storno vor Beginn)
   vertrag_geaendert: "Vertrag geändert",
   "vertragsart geaendert": "Vertragsart geändert",
   "verwaister stundenlohn entfernt": "Verwaister Stundenlohn entfernt",

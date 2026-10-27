@@ -88,7 +88,7 @@ const VUES = [
   // droit d ecriture, et le banc q1-q4 le mesure domaine par domaine.
   "durchfuehrung",                                         // le CONSTATE (§9 : prevu, constate, confirme)
   "dokumente", "schulungen", "psakleidung",                // les Scheine, les Unterweisungen, l EH&S
-  "material", "fzliste", "unterkunft", "fahrgemeinschaft", "fuel", // les faits traversés
+  "material", "fzliste", "fzzuord", "fzprotokoll", "fzfuehrerschein", "fzadac", "fzwartung", "fzereignis", "fzfahrten", "fzversicherung", "fzkosten", "unterkunft", "fahrgemeinschaft", "fuel", // les faits traversés — 27.10.2026 R33 (Koordinator b, Inhaber : QM sieht alle Menüs nur lesend) : + die neun Fuhrpark-Ansichten (20261029120100)
   "lohnauto", "loehne",                                    // la paie, EN LECTURE
   "berichte", "verlauf",                                   // son Qualitatsbericht (Aufgabe 8), l analyse de cause (Aufgabe 7)
   "msgs", "todos", "konto", "showroom",                    // le socle commun
