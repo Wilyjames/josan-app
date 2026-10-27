@@ -43,6 +43,8 @@ Bänke:
 | `040200` | `verlauf_seite`: Dispo-Rollen sehen weiter alles (wie im KV). Für den MA siehe die Erläuterung unter der Tabelle. Die Prüfung ist `verlauf.alle_lesen`; die Zeile `state:eventlog*` (`verlauf.alle_lesen`) wird **unscharf** angelegt. |
 | `040150` | Neue Permissions `kraftstoff.daten_lesen`, `notation.daten_lesen`, `fuhrpark.daten_lesen`, `verwaltung.daten_lesen`, `verlauf.alle_lesen` — vergeben an alle 16 Serverrollen außer `mitarbeiter` (= heutiger Stand). Entzug = eine Zeile in `role_permissions`; die Rolle liest dann nur noch ihren eigenen Teil (Bank ⑨). |
 | `040300` | **Scharf:** `state:fuelreq`, `state:notation`, `state:fuhrpark`, `state:verwaltung` → je `<bereich>.daten_lesen`. |
+| `040400` | **€ je Person**, siehe die Erläuterung unter der Tabelle. Neue Permissions `lohn.betraege_lesen` (administrator, geschaeftsfuehrung, lohn) und `abschluss.summen_lesen` (alle Serverrollen außer `mitarbeiter`). Alles unscharf. |
+| `040500` | **Scharf:** `state:monatsabschluss`, `state:zeitbefunde`, `#lohndateien` → `lohn.betraege_lesen`. |
 
 **Zu `040100`, Eigen-Mechanismus:**
 - `app_state_eigen_spec` beschreibt je Schlüssel die Teile, die Regel „das gehört mir“ und die Schreibrechte.
@@ -56,6 +58,18 @@ Bänke:
   - Sonst kommt 42501; bei veralteter Version PT409 (Kollision, die Warteschlange liest neu und spielt nach).
 - Identität: `profiles.mitarbeiter_id`, sonst die verknüpfte Fiche, sonst die eindeutige lebende Fiche zum Profilnamen.
 
+**Zu `040400`, € je Person:**
+- `app_state_eigen_spec` lernt `ohne`: Pfade (`*` = jeder Objektschlüssel bzw. jedes Array-Element), die entfernt werden, wenn das Konto die genannte Permission nicht hat. Ein Schlüssel ohne `teile` wird ganz gelesen, nur ohne diese Pfade.
+- Beim Schreiben (`schreiben: "ganz"`) setzt der Server die entfernten Pfade aus seinem Wert wieder ein. Array-Elemente werden über `id` zugeordnet, sonst über die Position. Ein Bildschirm, der den ganzen Wert zurückschreibt, löscht also keine Beträge und kann auch keine setzen. Zusätzlich muss die Schreibmatrix zustimmen (schweigt sie, gilt wie vorher: erlaubt).
+- `state:monatsabschluss`: Ohne `lohn.betraege_lesen` fehlen `schnappschuss.lohn.jeMitarbeiter[].{brutto, abzuege, auszahlung}`. Ohne `abschluss.summen_lesen` (betrifft nur den MA) fehlen außerdem die Monatssummen und `rentabilitaet`. Status, Stunden (`netMin`) und Verlauf bleiben für alle. Geschrieben wird nur über die Zeile (`abschluss.write`).
+- `state:zeitbefunde`: Ohne `lohn.betraege_lesen` fehlen `korrekturen[].{satzCentProStunde, abweichungCent}`. Minuten, Quellen und Notizen bleiben.
+- Dateien (`app_state_datei_urteil`, Schalter und Permission: Zeile `#lohndateien`):
+  - Ein `file:`, das in `state:lohn` genannt ist (Lohnabrechnung), lesen nur Inhaber der Permission und der eigene MA.
+  - Ein `file:` des archivierten Lohnbuchs (`state:dokumentationen`, `abteilungId = lohn`, nicht `ohneBetraege`) lesen nur Inhaber der Permission.
+  - Alle anderen Dateien bleiben unverändert.
+- Das Echtzeit-Signal (`app_state_signal`) eines Schlüssels mit Eigen-Spezifikation bleibt für alle sichtbar; es trägt nur den Schlüssel. Das behebt auch den früheren Punkt „keine Echtzeit für den MA“.
+- Die Tabelle `zeitbefunde` verlangt zusätzlich `lohn.betraege_lesen` (heute liest sie kein Bildschirm).
+
 **Zu `040200`, MA-Regel in `verlauf_seite`:** Der MA bekommt nur Einträge, die er selbst geschrieben hat (`akteur = auth.uid()`) oder in denen `ref` bzw. `details.{maId, mitarbeiterId, mitarbeiter, ma, name, person, wer, empfaenger, fahrer}` ihn bezeichnen.
 
 **Client:**
@@ -66,7 +80,7 @@ Bänke:
 - Die Bildschirme ändern sich nicht: `sGet`/`sSet`, Version und CAS bleiben.
 - Es gibt kein 403-Rauschen. Eine verborgene Zeile wirft nicht, und der RPC wird nur für die vier Schlüssel und nur bei verborgener Zeile gerufen.
 
-## 3. Rollen-Matrix (nach `040300`)
+## 3. Rollen-Matrix (nach `040300` und `040500`)
 
 V = ganzer Wert · T = nur eigene Teile (Eigen-RPC) · — = nichts · (V) = unverändert offen
 
@@ -86,6 +100,14 @@ V = ganzer Wert · T = nur eigene Teile (Eigen-RPC) · — = nichts · (V) = unv
 | **mitarbeiter** | **T** | **T** | **T** | **T** (nur lesen) | — | — | — | (V) | **nur eigene** |
 
 `plan.write` haben: administrator, einsatzleiter, einsatzplaner, fuhrpark, geschaeftsfuehrung, kraftstoff, ln_manager, materialwirtschaft, teamleiter. `abschluss.write` haben: administrator, geschaeftsfuehrung, lohn. Gemessen in PGlite mit der SQL-Saat.
+
+**€ je Person (nach `040500`):** P = ganzer Wert · o€ = Projektion ohne Beträge je Person (Status, Stunden bleiben) · o€Σ = zusätzlich ohne Monatssummen
+
+| Rolle | monatsabschluss | zeitbefunde | Lohnabrechnung-PDF | Lohnbuch (archiviert, mit €) |
+|---|---|---|---|---|
+| master, chefin, lohn | P | P | alle | ja |
+| alle anderen Dispo-Rollen | o€ | o€ | — | — |
+| **mitarbeiter** | **o€Σ** | **o€** | **nur eigene** | — |
 
 **Was der MA aus jedem Schlüssel sieht (T):**
 
@@ -153,15 +175,25 @@ Heute (vor W4) liest jede angemeldete Rolle alles, außer:
 3. **`fahrzeuge_select = true`** bleibt, weil eine Fachinvariante den MA braucht, der alle Fahrzeuge zur Anfrage wählt (`db-test`). Seit `20261027020900` trägt die Spalte `daten` dort aber den ganzen KV-Eintrag, inklusive `mitarbeiterId` (Fahrer). Vorschlag: Die Lese-Umstellung liest für den MA über den Eigen-RPC. Alternativ entsteht eine Sicht ohne `daten`/`aktueller_mitarbeiter_id` für die Rolle mitarbeiter.
 4. **Identität des MA**: Die Teilmenge hängt an `profiles.mitarbeiter_id` (in Prod nicht gemessen; AuthGate setzt es) bzw. an der P1-Verknüpfung. Ein MA-Konto ohne beides und ohne eindeutigen Namen sieht keine eigenen Einträge (Anzeige leer, kein Fehler) und kann keine Anfrage anlegen (42501). Vor dem Scharfschalten auf Prod prüfen:
    `select count(*) from profiles where role='mitarbeiter' and coalesce(mitarbeiter_id,'')='' and mitarbeiter_uuid is null`.
-5. **Echtzeit für den MA**: Für die vier Schlüssel bekommt der MA keine Realtime-Zeilen mehr (RLS). Seine Bildschirme frischen sich beim nächsten Lesen auf (Fokus, Navigation). Das ist hinnehmbar, aber zu wissen.
+5. **Echtzeit**: Mit `040400` bleibt das Signal eines Schlüssels mit Eigen-Spezifikation sichtbar; der Bildschirm liest dann seine Projektion. Der Rückfall `aenderungenSeit` (wenn der Kanal tot ist) sieht verborgene Zeilen nicht; dort greift das Zwei-Minuten-Netz.
 6. **Kaskaden-Nachlauf** (`baustelleKaskadenWiederaufnehmen`, läuft in jeder Sitzung): In einer MA-Sitzung kann er fremde Einträge der vier Schlüssel nicht mehr entfernen (42501). Die Kaskade bleibt offen, bis eine Dispo-Sitzung sie nachholt. Vorher konnte jeder MA den ganzen Blob umschreiben.
 7. **Phase 2** (§4): antraege, msgs/chat, conf/conf2/wa, ist/verf/anwesen/psaq, qualis, ln, unterkunft/fahrgemeinschaft/material, finanzen. Es ist derselbe Mechanismus, je Schlüssel mit Spezifikation und Bank. Alle diese Schlüssel lädt die Boot-Welle **jeder** Sitzung, und der MA schreibt mehrere davon.
 
+8. **€ – Entscheidung Q15 kollidiert**: BueroTab zeigt Einsatzleitung und QM bisher das Brutto je Person (`fotoBetrag`). Nach `040500` steht dort „—“. Das ist so gewollt (Auftrag: € je Person nur master/chefin/lohn); bitte bestätigen.
+9. **€ – weitere Lecks außerhalb dieser Runde**:
+   - Der Verlauf (`logEreignis` von `abrechnungSetzen`/`Nachtragen`) trägt `abweichungCent` in `details`. Das ist für alle mit `verlauf.alle_lesen` sichtbar, und solange `state:eventlog` unscharf ist, für jede Sitzung.
+   - `lohnsatz.select` (Stundensätze) hat auch qualitaetsmanagement.
+   - `lohn.select` (u. a. `state:lohn`, `state:buero`, `state:nachweis`) haben auch einsatzleiter und qualitaetsmanagement.
+   - Vorschlag: eigene Runde, oder `lohn.betraege_lesen` an diesen Stellen ebenfalls verlangen.
+10. **€ in `state:fuelreq`**: Kraftstoff-Erstattungen und `lohnabzuege` des MA sieht der MA weiter (eigene Teile). Fällt das unter „keine eigenen €-Beträge“? Frage an den Koordinator.
+11. **Wer `abschluss.write` hat, aber nicht `lohn.betraege_lesen`** (nach einer Umkonfiguration), kann den Monat nicht mehr schließen (42501 über den Eigen-Weg). Die Saat vergibt beide Permissions an dieselben drei Rollen.
+
 ## 7. Reihenfolge für den Deploy-Agenten
 
-1. `040000`, `040100`, `040200`: entziehen niemandem etwas, außer `backup:*` (nur Skripte und master lesen dort).
+1. `040000`, `040100`, `040150`, `040200`, `040400`: entziehen niemandem etwas, außer `backup:*` (nur Skripte und master lesen dort) und der (ungelesenen) Tabelle `zeitbefunde`.
 2. **Client-Release mit `src/lib/kvEigen.js` + `src/supabase.js`.** Ohne `040100` fällt der Client lautlos zurück (RPC fehlt → altes Verhalten).
 3. `040300` (scharf). Davor Punkt 4 aus §6 auf Prod lesend messen. Rückweg: `update app_state_lesematrix set scharf=false where grundschluessel in (…)`.
+4. `040500` (scharf, € je Person). Rückweg ebenso (`state:monatsabschluss`, `state:zeitbefunde`, `#lohndateien`).
 
 ## 8. Smoke je Rolle (PGlite, echte Repositories)
 
@@ -172,3 +204,8 @@ Für den Mitarbeiter:
 - Eigene Kraftstoff-Übersicht, Stellungnahmen, Fahrzeuge, Führerschein, Unterlagen, Urlaubskonto und Unterweisungen sind sichtbar, ohne Daten eines Kollegen.
 - Diese MA-Gesten laufen durch: Chat, Antwort auf Stellungnahme, Check-in, Fahrzeuganfrage, Panne, Beleg, Übernahme per QR, Kraftstoff-Anfrage.
 - Danach bleiben Fremddaten am Server unverändert.
+
+€ je Person (Smoke ④, `lohn-betraege-pglite.test.js`):
+- MA, teamleiter, einsatzleiter und qm: Monatsstatus und Stunden sind da, Beträge fehlen.
+- lohn, chefin und master sehen die Beträge.
+- Eine Schreibung des ganzen `state:zeitbefunde` durch MA oder Teamleiter erhält die Beträge am Server.

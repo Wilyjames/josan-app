@@ -12,7 +12,9 @@
 //     véhicule, pièces, congés, Unterweisungen), rien d'un collègue ;
 //   ③ ses gestes passent (Kraftstoff-Anfrage, Beleg, Chat, réponse à une
 //     Stellungnahme, Check-in, protocole/Übernahme, panne, Fahrzeug-Anfrage), et ce
-//     qu'il ne voit pas reste intact au serveur.
+//     qu'il ne voit pas reste intact au serveur ;
+//   ④ montants par personne (040400/040500) : statut et heures pour tous,
+//     € pour lohn.betraege_lesen ; l'écriture entière ne les perd pas.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
@@ -155,7 +157,7 @@ const WERTE = {
   },
 };
 
-let S, KS, NO, FP, VW, EU;
+let S, KS, NO, FP, VW, EU, ZB, AB;
 async function als(sub, fn) {
   G.sub = sub;
   try { return await fn(); } finally { /* la session suivante pose la sienne */ }
@@ -174,6 +176,11 @@ beforeAll(async () => {
     await roh("insert into auth.users (id, email) values ($1, $2)", [DU[d], d + "@w4.test"]);
     await roh("insert into public.profiles (id, email, role, drole, name) values ($1, $2, 'dispo', $3, $3)", [DU[d], d + "@w4.test", d]);
   }
+  // 27.10.2026 — les deux clés aux montants par personne (20261027040400/040500).
+  WERTE["state:monatsabschluss"] = { "2026-09": { monat: "2026-09", status: "geschlossen",
+    schnappschuss: { lohn: { brutto: 3200, jeMitarbeiter: [{ maId: "ma-1", netMin: 4800, brutto: 1700, auszahlung: 1650 }] } } } };
+  WERTE["state:zeitbefunde"] = { "s:1|p:anna": { sid: "1", tag: "2026-10-20", person: { name: "Anna Muster", maId: "ma-1" },
+    quellen: {}, korrekturen: [{ id: "k1", art: "abrechnung", minuten: 480, satzCentProStunde: 1800, abweichungCent: 900 }] } };
   for (const [k, v] of Object.entries(WERTE))
     await roh("insert into public.app_state (key, value, version) values ($1, $2, 1) on conflict (key) do update set value = excluded.value, version = 1", [k, JSON.stringify(v)]);
 
@@ -196,6 +203,8 @@ beforeAll(async () => {
   ({ fuhrparkRepository: FP } = await import("../../modules/fuhrpark/repository.js"));
   ({ verwaltungRepository: VW } = await import("../../modules/verwaltung/repository.js"));
   ({ eigeneUnterweisungen: EU } = await import("../../lib/eigene-unterweisungen.js"));
+  ({ zeitbefundRepository: ZB } = await import("../../modules/zeitbefund/repository.js"));
+  ({ abschlussRepository: AB } = await import("../../modules/abschluss/repository.js"));
 }, 300000);
 afterAll(async () => { vi.unstubAllGlobals(); vi.restoreAllMocks(); if (G.db) await G.db.close(); });
 
@@ -275,5 +284,35 @@ describe("W4 · smoke par profil (vrais repositories, RLS de PGlite)", () => {
     expect(f.fahrzeuge[0].mitarbeiterId).toBe("ma-1");   // Übernahme per QR
     expect(f.zuordnungen.map((z) => [z.mitarbeiterId, z.mitarbeiterName, !!z.bis])).toEqual([["ma-2", "Bert Beispiel", true], ["ma-1", "Anna Muster", false]]);
     expect(f.protokolle.map((x) => [x.maId, x.unterschriftId])).toEqual([["ma-2", "sig-b"], ["ma-1", "sig-a"]]);
+  });
+  // 27.10.2026 — les montants par personne : le statut du mois et les heures
+  // pour tous, les montants pour lohn.betraege_lesen ; l'écriture entière d'un
+  // écran non-paie (lecture-modification-écriture, comme zusatzSchreiben) ne
+  // les perd pas.
+  it("④ montants : statut et heures pour tous, € pour la paie ; l'écriture entière les garde", async () => {
+    for (const sub of [MA1, DU.teamleiter, DU.einsatzleiter, DU.qm]) {
+      await als(sub, async () => {
+        expect(await AB.istGeschlossen("2026-09")).toBe(true);
+        const m = await AB.list();
+        expect(m["2026-09"].schnappschuss.lohn.jeMitarbeiter[0]).toEqual({ maId: "ma-1", netMin: 4800 });
+        const z = await ZB.list();
+        expect(z["s:1|p:anna"].korrekturen[0]).toEqual({ id: "k1", art: "abrechnung", minuten: 480 });
+      });
+    }
+    for (const sub of [DU.lohn, DU.chefin, DU.master]) {
+      await als(sub, async () => {
+        expect((await AB.list())["2026-09"].schnappschuss.lohn.jeMitarbeiter[0].brutto).toBe(1700);
+        expect((await ZB.list())["s:1|p:anna"].korrekturen[0].satzCentProStunde).toBe(1800);
+      });
+    }
+    for (const sub of [MA1, DU.teamleiter]) {
+      await als(sub, async () => {
+        const z = await S.sGet("state:zeitbefunde", {});
+        await S.sSet("state:zeitbefunde", { ...z, "s:1|p:anna": { ...z["s:1|p:anna"], quellen: { praesenz: { wer: sub } } } });
+      });
+      const v = await voll("state:zeitbefunde");
+      expect(v["s:1|p:anna"].quellen.praesenz).toEqual({ wer: sub });
+      expect(v["s:1|p:anna"].korrekturen[0]).toMatchObject({ satzCentProStunde: 1800, abweichungCent: 900 });
+    }
   });
 });

@@ -951,6 +951,18 @@
       "funktion:kvs_verf_wert(p_e jsonb)",
       "koerper:kvs_dokumentationen_stand(p_e jsonb)",
       "koerper:kvs_verf_wert(p_e jsonb)"
+    ],
+    "20261027040400": [
+      "funktion:app_state_datei_urteil(p_key text)",
+      "funktion:app_state_eigen_ohne(p_spec jsonb, p_wert jsonb, p_alt jsonb)",
+      "funktion:app_state_hat_eigen(p_key text)",
+      "funktion:app_state_pfad_ohne(p_neu jsonb, p_alt jsonb, p_pfad text[])",
+      "koerper:app_state_datei_urteil(p_key text)",
+      "koerper:app_state_eigen_ohne(p_spec jsonb, p_wert jsonb, p_alt jsonb)",
+      "koerper:app_state_hat_eigen(p_key text)",
+      "koerper:app_state_pfad_ohne(p_neu jsonb, p_alt jsonb, p_pfad text[])",
+      "policy:app_state_signal.app_state_signal_lesen",
+      "policy:zeitbefunde.zeitbefunde_select"
     ]
   }
 }
