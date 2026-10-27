@@ -8,7 +8,7 @@
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { DROLE_LABEL } from "../../../lib/roles.js";
+import { DROLE_LABEL, darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { C } from "../../../styles.js";
 import { tt, activeLocale } from "../../../i18n.js";
@@ -21,7 +21,7 @@ import { useDatencenter } from "../hooks.js"; import { werWort } from "../hausWo
 // PHASE C · 29.09.2026 (clause 219) — la porte des quatre écrans, sans JSX.
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 import { dateienRepository } from "../../dateien/repository.js";
-import { KATEGORIEN, SORT_FELDER, katMeta, kategorieReihenfolge, BEARB_STATUS, bearbMeta, istAutoName, nurSichtbareKategorien, hatManuellenStand } from "../logic.js";
+import { KATEGORIEN, SORT_FELDER, katMeta, kategorieReihenfolge, BEARB_STATUS, bearbMeta, istAutoName, nurSichtbareKategorien, hatManuellenStand, bearbeitungGeaendert } from "../logic.js";
 // §12.1/§12.2 — doublons et complétude par Baustelle.
 import DokumentPruefung from "./DokumentPruefung.jsx";
 // 04.09.2026, S68 — la PRÜFUNG d'UNE pièce : stand + note + demande au porteur.
@@ -80,6 +80,12 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   // une personne dans chaque écriture ; la personne de la session d'abord, le
   // rôle en dernier recours (patron de la maison, App.jsx l.2530).
   const akteur = akteurPerson(verlaufAkteur()) || DROLE_LABEL[drole] || tt("Datencenter");
+  // R3.3 — WER NICHT SCHREIBT, SIEHT KEINE SCHREIBKNÖPFE. Die Porte (Wache
+  // « dateien ») lehnt ab ; die Ansicht bot Stand, Prüfen, Bearbeiten, 🗑 …
+  // trotzdem an, und jeder Klick endete in « Keine Berechtigung » — nach
+  // einer Rückfrage oder einem Pflicht-Grund. QM liest das ganze Haus nur.
+  // Dieselbe Regel wie die Porte : role_permissions über `darfSchreiben`.
+  const darfDateien = darfSchreiben("dateien", drole, schreibRechteAktuell());
   const [ordnen, setOrdnen] = useState(false);
   const [ansicht, setAnsicht] = useState(null); const fondAnsicht = useRef(false);   // { dok, datei } — aperçu ; le fond lit les DEUX bouts du geste (l.792)
   const [bearbeiten, setBearbeiten] = useState(null); const fondBearb = useRef(false); const [fondFehler, setFondFehler] = useState("");   // { id, name, kategorie, urspruenglich } ; n°83 au fond (l.383, l.834)
@@ -380,6 +386,10 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   const bearbeitenSpeichern = async () => {
     // S102-6 : le refus garde la boite OUVERTE — fermer sur un refus ferait
     // croire que le nom est change.
+    // R3.3 — Speichern OHNE Änderung schreibt nichts. Vorher bekam die Zeile
+    // « bearbeitet » und « Zugeordnet von <mir> », eine Verlauf-Zeile, und die
+    // Kategorie war danach gegen Änderungen der Quelle eingefroren.
+    if (!bearbeitungGeaendert(bearbeiten)) { setBearbeiten(null); return; }
     if (!await schichtSetzen(bearbeiten.id, { name: bearbeiten.name, kategorie: bearbeiten.kategorie })) return;
     setBearbeiten(null);
     toast && toast(tt("Gespeichert — nur im Datencenter, die App-Daten bleiben unverändert."));
@@ -451,7 +461,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
 
           {blick === "dossiers" && <DatencenterDossiers dossiers={dossiers} onFiche={ficheVonEintrag} />}
           {blick === "situationen" &&
-            <DatencenterSituationen situationen={situationen} zielName={zielName} akteur={akteur} weeks={weeks}
+            <DatencenterSituationen situationen={situationen} zielName={zielName} akteur={akteur} weeks={weeks} darfSchreiben={darfDateien}
               toast={toast} onFiche={ficheVonEintrag} registerFehler={lz.registerFehler} />}
 
           {blick === "dokumente" && <>
@@ -651,7 +661,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                           mais un controle pose sur une piece absente est un
                           controle qui ne veut rien dire. */}
                       <JosanWahl className="inp sm" data-anker={"datencenter.stand." + d.id} value={d.bearbStatus || "neu"}
-                        disabled={!!dz.papierkorb}
+                        disabled={!!dz.papierkorb || !darfDateien}
                         onChange={(e) => standSetzen(d, e.target.value)}>
                         {BEARB_STATUS.map((st) =>
                           <option key={st} value={st}>{bearbMeta(st).ic + " " + tt(bearbMeta(st).label)}</option>)}
@@ -696,7 +706,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                           onClick={() => dokumentAnsicht(d)}>📤 {tt("Dokument-Ansicht")}</button>
                         {" "}
                       </>}
-                      {dz.papierkorb
+                      {!darfDateien ? null : dz.papierkorb
                         ? <button className="linkbtn" onClick={() => wiederherstellen(d)}>↩ {tt("Wiederherstellen")}</button>
                         : <>
                           {/* 04.09.2026, S68 — LA PORTE DE LA PRÜFUNG. Le
