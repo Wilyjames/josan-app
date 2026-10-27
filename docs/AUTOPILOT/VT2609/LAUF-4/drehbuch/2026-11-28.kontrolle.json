@@ -21347,9 +21347,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnkostenRepository.hinterlegen (src/modules/statistik/lohnkosten.js:174)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnkostenRepository.hinterlegen (src/modules/statistik/lohnkosten.js:175)",
    "tor": "lohnkostenRepository.hinterlegen",
-   "torOrt": "src/modules/statistik/lohnkosten.js:174",
+   "torOrt": "src/modules/statistik/lohnkosten.js:175",
    "eingabe": {
     "periodeKey": "2026-11",
     "agregat": {
@@ -21411,7 +21411,7 @@
      "porte": "lohnkostenRepository.hinterlegen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/lohnkosten.js:197",
+     "zeile": "src/modules/statistik/lohnkosten.js:198",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -21419,7 +21419,7 @@
      "porte": "lohnkostenRepository.hinterlegen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/lohnkosten.js:178",
+     "zeile": "src/modules/statistik/lohnkosten.js:179",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -21429,7 +21429,7 @@
      "porte": "lohnkostenRepository.hinterlegen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/lohnkosten.js:179",
+     "zeile": "src/modules/statistik/lohnkosten.js:180",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "déposer le même agrégat deux fois n'écrit qu'une fois (gleich rend « unverändert »), le _ts ne bouge pas",
@@ -21439,7 +21439,7 @@
      "porte": "lohnkostenRepository.hinterlegen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/lohnkosten.js:188",
+     "zeile": "src/modules/statistik/lohnkosten.js:189",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohnkosten_hinterlegt",
@@ -21494,9 +21494,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnkostenRepository.hinterlegen (src/modules/statistik/lohnkosten.js:174)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnkostenRepository.hinterlegen (src/modules/statistik/lohnkosten.js:175)",
    "tor": "lohnkostenRepository.hinterlegen",
-   "torOrt": "src/modules/statistik/lohnkosten.js:174",
+   "torOrt": "src/modules/statistik/lohnkosten.js:175",
    "eingabe": {
     "periodeKey": "2026-11",
     "agregat": {
@@ -21533,7 +21533,7 @@
      "porte": "lohnkostenRepository.hinterlegen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/lohnkosten.js:197",
+     "zeile": "src/modules/statistik/lohnkosten.js:198",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -21577,9 +21577,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnkostenRepository.hinterlegen (src/modules/statistik/lohnkosten.js:174)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnkostenRepository.hinterlegen (src/modules/statistik/lohnkosten.js:175)",
    "tor": "lohnkostenRepository.hinterlegen",
-   "torOrt": "src/modules/statistik/lohnkosten.js:174",
+   "torOrt": "src/modules/statistik/lohnkosten.js:175",
    "eingabe": {
     "periodeKey": "2026-12",
     "agregat": {
@@ -21599,7 +21599,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnkosten",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/statistik/lohnkosten.js:179"
+      "clefQuelle": "src/modules/statistik/lohnkosten.js:180"
      },
      {
       "was": "état final",
@@ -21629,7 +21629,7 @@
      "porte": "lohnkostenRepository.hinterlegen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/lohnkosten.js:179",
+     "zeile": "src/modules/statistik/lohnkosten.js:180",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Kollision: state:lohnkosten",
@@ -21638,7 +21638,7 @@
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:lohnkosten",
-      "clefQuelle": "src/modules/statistik/lohnkosten.js:179"
+      "clefQuelle": "src/modules/statistik/lohnkosten.js:180"
      },
      "endzustand": "l'agrégat du premier onglet reste ; la porte n'est pas dans sSeriell (mitWache), la collision n'est donc pas rejouée mais remontée, l'écran l'avale (.catch) et redépose à la prochaine ouverture, le dépôt étant idempotent"
     }
@@ -45884,9 +45884,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnkostenRepository.hinterlegen (src/modules/statistik/lohnkosten.js:174)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnkostenRepository.hinterlegen (src/modules/statistik/lohnkosten.js:175)",
    "tor": "lohnkostenRepository.hinterlegen",
-   "torOrt": "src/modules/statistik/lohnkosten.js:174",
+   "torOrt": "src/modules/statistik/lohnkosten.js:175",
    "eingabe": {
     "periodeKey": "2026-11",
     "agregat": {

@@ -7374,7 +7374,7 @@
     "anker": [
      "bericht-leser-anlage-senden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:502 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageNachreichen : ansicht « koord », chemin « Koordination › Bericht-Leser › Anhang nachreichen »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:506 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageNachreichen : ansicht « koord », chemin « Koordination › Bericht-Leser › Anhang nachreichen »"
    },
    "funktion": [
     "U|bericht-leser|bl-r2"
@@ -7457,7 +7457,7 @@
     "anker": [
      "bericht-leser-anlage-senden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:502 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageNachreichen : ansicht « koord », chemin « Koordination › Bericht-Leser › Anhang nachreichen »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:506 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageNachreichen : ansicht « koord », chemin « Koordination › Bericht-Leser › Anhang nachreichen »"
    },
    "funktion": [
     "U|bericht-leser|bl-r2"
@@ -7564,7 +7564,7 @@
     "anker": [
      "bericht-leser-anlage-senden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:502 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageNachreichen : ansicht « koord », chemin « Koordination › Bericht-Leser › Anhang nachreichen »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:506 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageNachreichen : ansicht « koord », chemin « Koordination › Bericht-Leser › Anhang nachreichen »"
    },
    "funktion": [
     "U|bericht-leser|bl-r2"
@@ -20540,7 +20540,7 @@
     "anker": [
      "bericht-leser-anlage-senden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:502 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageNachreichen : ansicht « koord », chemin « Koordination › Bericht-Leser › Anhang nachreichen »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:506 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageNachreichen : ansicht « koord », chemin « Koordination › Bericht-Leser › Anhang nachreichen »"
    },
    "funktion": [
     "U|bericht-leser|bl-r2"
