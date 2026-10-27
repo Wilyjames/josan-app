@@ -182,10 +182,10 @@ export function mitFirmenSeaue(res, { geld, sd, quellen, lohnDatenFehlen = false
 /** Le résultat complet d'une période — ce que lisent la Statistik et le Cockpit. */
 export function firmenErgebnis({ data, fin, fuelwk, rechnreg, ist, st, quellen, periode = "jahr", anker = new Date(), sortBy = "gewinn", lohnAgregate = null }) {
   const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist });
-  const roh = rentabilitaetGesamt({ geld, st, periode, anker, sortBy });
-  const lohnDatenFehlen = lohnDatenFehlenIn(geld, roh); const lk = mitLohnAgregat({ geld, res: roh, lohnDatenFehlen }, lohnAgregate);   // 27.10.2026 · Smoke R3 : sans taux, l'agrégat déposé — la règle de la Statistik
-  const { res, lohnSeaue } = mitFirmenSeaue(lk.res, { geld, sd: (data && data.stammdaten) || {}, quellen, lohnDatenFehlen, periode, anker });
-  return { geld, res, lohnDatenFehlen, lohnSeaue, ausAgregat: lk.ausAgregat, fehlend: lk.fehlend, lohnFehlt: lohnDatenFehlen && !lk.ausAgregat };
+  // 27.10.2026 (liste des modules n°6) : le calcul d'une période vit dans
+  // `ergebnisAusGeld` (fin de fichier) — `firmenErgebnisse` le rejoue sur
+  // plusieurs périodes sans refaire `buildGeld`. Une règle, plusieurs lecteurs.
+  return ergebnisAusGeld({ geld, data, st, quellen, lohnAgregate, periode, anker, sortBy });
 }
 
 /** Les postes du Cockpit, lus sur le résultat de l'année : leur somme fait
@@ -221,3 +221,27 @@ export function mitLohnAgregat(roh, agregate) {
   const { res: ergaenzt, fehlend } = mitLohnkosten(roh.res, ag);
   return { ...roh, res: ergaenzt, ausAgregat: true, fehlend, agregatTs: ag._ts || null };
 }
+
+// ============================================================
+//  27.10.2026 — LISTE DES MODULES DE WILFRID, n°6 : « la rentabilité vit
+//  seulement dans la Statistik ». Kosten & Erlöse (Finanzen) et le Cockpit
+//  calculaient chacun LEUR Gewinn (Einnahmen − Lohn − Kraftstoff [− Ausgaben]),
+//  sans Material, Unterkunft, Kfz, Pauschal-Umlage ni seaux « ohne Baustelle »
+//  — trois chiffres pour la même semaine. Ils lisent désormais celui-ci.
+// ============================================================
+
+/** Le résultat d'UNE période sur un `geld` déjà construit — le cœur de
+ *  `firmenErgebnis`, mot pour mot. */
+export function ergebnisAusGeld({ geld, data, st, quellen, lohnAgregate = null, periode = "jahr", anker = new Date(), sortBy = "gewinn" }) {
+  const roh = rentabilitaetGesamt({ geld, st, periode, anker, sortBy });
+  const lohnDatenFehlen = lohnDatenFehlenIn(geld, roh); const lk = mitLohnAgregat({ geld, res: roh, lohnDatenFehlen }, lohnAgregate);   // 27.10.2026 · Smoke R3 : sans taux, l'agrégat déposé — la règle de la Statistik
+  const { res, lohnSeaue } = mitFirmenSeaue(lk.res, { geld, sd: (data && data.stammdaten) || {}, quellen, lohnDatenFehlen, periode, anker });
+  return { geld, res, lohnDatenFehlen, lohnSeaue, ausAgregat: lk.ausAgregat, fehlend: lk.fehlend, lohnFehlt: lohnDatenFehlen && !lk.ausAgregat };
+}
+
+/** Plusieurs périodes (`[{ periode, anker }]`), un seul `buildGeld`. */
+export function firmenErgebnisse({ data, fin, fuelwk, rechnreg, ist, st, quellen, lohnAgregate = null, perioden = [], sortBy = "gewinn" }) {
+  const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist });
+  return (perioden || []).map((p) => ergebnisAusGeld({ geld, data, st, quellen, lohnAgregate, periode: p.periode, anker: p.anker, sortBy }));
+}
+

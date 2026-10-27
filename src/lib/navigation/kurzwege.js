@@ -14,7 +14,7 @@
 /** La cible d'onglet d'une navigation, horodatée (`t`) pour qu'un second clic
  *  y ramène même après un changement d'onglet ; `null` sans onglet nommé. */
 export function tabZielFuer(v, ziel, allow = [], t = Date.now()) {
-  if (ziel && ziel.tab && allow.includes(v)) return { view: v, tab: ziel.tab, t };
+  if (ziel && ziel.tab && allow.includes(v)) return { view: v, tab: ziel.tab, t, ...(ziel.monat ? { monat: ziel.monat } : {}) };   // 27.10.2026 (liste n°5) : le mois voyage avec l'onglet
   return null;
 }
 

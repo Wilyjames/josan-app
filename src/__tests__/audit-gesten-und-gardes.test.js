@@ -126,7 +126,7 @@ function boutonsSansGeste() {
       const fin = finDeBalise(s, i + 7);
       if (fin < 0) break;
       const balise = s.slice(i, fin + 1);
-      if (!/onClick|onPointer|onMouseDown|type\s*=\s*["']submit|form\s*=/.test(balise))
+      if (!/onClick|onPointer|onMouseDown|type\s*=\s*["']submit|form\s*=|\sdisabled(?=[\s>/])/.test(balise))   // 27.10.2026 : un bouton grisé À DEMEURE (`disabled` sans expression : « Einladen » sans courriel, « Diese Woche keine Einsätze ») dit un état, il ne promet pas de geste — le balayage, aveugle après App.jsx:17484 (balise jamais fermée, lexème désaligné), ne les voyait pas
         out.push(court(f) + ":" + s.slice(0, i).split("\n").length + " " + balise.replace(/\s+/g, " ").slice(0, 90));
       i = fin + 1;
     }

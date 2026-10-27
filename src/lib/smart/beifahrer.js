@@ -159,18 +159,52 @@ export function beifahrerFuer(profil, view, welt, opt = {}) {
   const lektionen = erfahrung.gelesen ? erfahrung.saetze.map(fremderSatz) : [];
 
   //  Une phrase déjà portée par le Kompass (même identifiant) ne se dit pas deux fois.
-  const alle = [];
+  const einzeln = [];
   const gesehen = new Set();
   for (const s of [...hier.map(satzVon), ...plan, ...lektionen]) {
     if (!s.id || gesehen.has(s.id)) continue;
     gesehen.add(s.id);
-    alle.push(s);
+    einzeln.push(s);
   }
+  const alle = gleicheZusammen(einzeln);
   const saetze = alle.slice(0, BEIFAHRER_MAX);
   const grund = saetze.length ? null
     : (anderswo > 0 ? BEIFAHRER_GRUND.ANDERSWO : BEIFAHRER_GRUND.NICHTS);
   return { gelesen: true, grund, saetze, weitere: alle.length - saetze.length,
     anderswo, dringend, stumm, kompassAnsicht: ziel };
+}
+
+/**
+ *  27.10.2026 — UNE PHRASE QUE L'ÉCRAN DIT À L'IDENTIQUE NE SE DIT QU'UNE FOIS.
+ *
+ *  MESURÉ SUR STAGING (Material-QR, téléphone) : « Material-Rückgabe ist
+ *  überfällig · BE-EL2 Probekasten 2026-10-07 » trois fois de suite, et la
+ *  bande pleine. Ce n'étaient pas trois copies d'un fait : trois ARTICLES
+ *  (Verbrauchsmaterial, Absperrmaterial, Werkzeugkoffer) sortis sur le même
+ *  chantier, donc trois identifiants distincts (`regel:artikel|baustelle`).
+ *  Mais la lecture des objets (`objektLesen`, lib/entscheidungen.js) prend
+ *  le PREMIER des champs de nom dans l'ordre de `eskalationsNamen` — `title`,
+ *  `baustelle`, `name` — : le chantier passe devant l'article, et les trois
+ *  phrases portaient les mêmes mots. Cet ordre sert aussi les clés des
+ *  autres règles ; on n'y touche pas d'ici.
+ *
+ *  LA RÈGLE DE LA BANDE : des phrases de même règle, même texte et mêmes noms
+ *  sont UNE phrase, qui compte ses objets (`anzahl`) et garde ses membres
+ *  (`gleiche`) — « Später » les reporte tous (lib/smart/aufschub.js). Une
+ *  phrase qui diffère d'un mot reste à part : rien d'autre ne change.
+ */
+export function gleicheZusammen(saetze) {
+  const aus = [];
+  const nach = new Map();
+  for (const s of Array.isArray(saetze) ? saetze : []) {
+    const k = [s.regel, s.text, (s.namen || []).join(" · "), s.wochentag || ""].join("|");
+    const da = nach.get(k);
+    if (!da) { const neu = { ...s }; nach.set(k, neu); aus.push(neu); continue; }
+    if (!da.gleiche) da.gleiche = [{ ...da }];
+    da.gleiche.push(s);
+    da.anzahl = da.gleiche.reduce((n, g) => n + (g.anzahl || 1), 0);
+  }
+  return aus;
 }
 
 /**
