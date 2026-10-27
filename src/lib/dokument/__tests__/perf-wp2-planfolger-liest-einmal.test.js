@@ -102,14 +102,18 @@ describe("perf WP2 · planFolgen lit le catalogue une fois", () => {
     expect([zaehler.gelesen, zaehler.geschrieben]).toEqual([1, 0]);
   });
 
-  it("④ sans droit : refus AVANT lecture, bilan de refus comme avant", async () => {
+  it("④ sans droit : rien n'est lu, rien n'est tenté (27.10.2026 · Release 3.1)", async () => {
+    // Avant : un refus PAR brouillon, chacun consigné, et une signature nulle
+    // qui relançait le passage — la boucle mesurée sur staging. Désormais
+    // l'automatisme demande d'abord, sans trace, et s'arrête.
     setSchreibRechteAktuell({ dateien: ["chefin"] });
     setVerlaufAkteur({ name: "Anna Muster", drole: "teamleiter" });
     const b = await planFolgen(data, { ablage: dokumentAblage });
     expect(zaehler.gelesen).toBe(0);
     expect(zaehler.geschrieben).toBe(0);
-    expect(summe(b).refus).toBe(auftraegeZahl());
-    expect(b.ln.refus.concat(b.checkliste.refus).every((r) => r.code === "keine_berechtigung")).toBe(true);
+    expect(b.ohneRecht).toBe(true);
+    expect(summe(b).refus).toBe(0);
+    expect(planFolgerSignatur(data, { ablage: dokumentAblage, wer: "teamleiter", bilanz: b })).toBeTruthy();
     expect(await dokumentAblage[NACHFUEHREN_ABGLEICH]()).toBeNull();
   });
 

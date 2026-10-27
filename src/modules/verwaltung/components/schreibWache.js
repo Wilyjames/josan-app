@@ -28,16 +28,17 @@
 //  exactement ce qu'il rendait hier. C'est ce qui fait que cette regle ne
 //  retire un ecran a PERSONNE : ni aux bancs, ni aux semis, ni au Mitarbeiter.
 //
-//  LE REFUS SE TRACE, ET C'EST VOULU. `torWache` appelle `zugriffVerweigert`
-//  quand elle refuse (torwache.js:82) : poser la question depuis l'ecran ecrit
-//  donc une ligne `zugriff_verweigert` au Verlauf. Elle se de-doublonne a la
-//  minute (verlauf.js:616-644) et le `useMemo` ci-dessous ne refait la demande
-//  qu'au changement de session ou de surcharge : une ligne a l'ouverture de
-//  l'ecran, pas une par rendu. Un refus MONTRE est un refus : il merite sa
-//  trace autant que celui qui tombe au clic.
+//  27.10.2026 · Release 3.1 — OUVRIR UN ECRAN N'ECRIT PLUS. Jusqu'ici la
+//  question passait par `torWache`, qui consigne chaque refus : ouvrir le
+//  Baustellen-Postfach ou les Stundenloehne avec un profil en lecture seule
+//  ecrivait une ligne `zugriff_verweigert` (smoke 16 profils, staging). Savoir
+//  d'avance qu'on ne peut pas ecrire n'est pas une tentative : la question
+//  passe desormais par `torGrundStill` (meme matrice, meme surcharge, meme
+//  phrase), SANS trace. La PORTE, elle, consigne toujours le refus de qui
+//  tente vraiment d'ecrire.
 // ============================================================
 import { useMemo } from "react";
-import { torWache } from "../../../lib/torwache.js";
+import { torGrundStill } from "../../../lib/torwache.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { schreibRechteAktuell } from "../../../lib/roles.js";
 
@@ -51,7 +52,7 @@ import { schreibRechteAktuell } from "../../../lib/roles.js";
  *  elle le faisait un jour, un ecran mort serait un degat plus grand qu'un
  *  bouton de trop — et la PORTE, elle, refuse toujours. */
 export function schreibWacheFehler(bereich, porte) {
-  try { return torWache(bereich)(porte) || null; }
+  try { return torGrundStill(bereich, porte) || null; }
   catch { return null; }
 }
 

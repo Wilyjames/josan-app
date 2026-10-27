@@ -46,7 +46,7 @@
 //  cinq traductions (banc k1676).
 // ============================================================
 import { sGet, sSet, sSeriell, seriellesRepository, gelesenVersion, sKopf, frischGelesen, ausstehendeSchreibungen } from "../storage.js";
-import { torWache } from "../torwache.js";
+import { torWache, torDarf } from "../torwache.js";
 // n°159 — QUI A FAIT QUOI EST UNE PERSONNE, PAS UN LIBELLÉ DE PROFIL. Chaque
 // champ rangé par ce fichier qui nomme quelqu'un — qui a libéré, qui a signé,
 // qui a demandé une correction, qui a ouvert, qui a rendu — passe par
@@ -138,14 +138,15 @@ function invalidateDokumente() {
 // fiche sur ce qui est sorti de la maison.
 // `freigeben`, elle, est le geste du MANAGER sur le document qu'il tient : elle
 // reste sous « dateien », comme `korrigieren`.
-const wache = torWache(DOKUMENTE_BEREICH, {
+const WACHE_REGELN = {
   ohneWache: ["liste", "kette", "aktuell", "fuerBaustelle", "fuerAkte", "revision",
     "unterschreiben", "anManagerZurueck", "geoeffnet", "heruntergeladen", "korrekturAnfordern"],
   // 01.10.2026 . décision n°26 : `archivieren` a SON domaine, étroit, parce
   // que retirer une pièce de la circulation n est pas la même chose que la
   // corriger ou l envoyer. « dateien » ouvre à neuf profils ; celui-ci à deux.
   je: { versenden: VERSAND_BEREICH, geteilt: VERSAND_BEREICH, archivieren: "dokument_archivieren" },
-});
+};
+const wache = torWache(DOKUMENTE_BEREICH, WACHE_REGELN);
 
 /** La liste du magasin, toujours une LISTE (le magasin est un tableau de
  *  fiches). Un magasin jamais écrit rend `[]` — et c'est la vérité : il n'y a
@@ -2088,7 +2089,9 @@ export function nachfuehrenUnveraendert(liste, { vorlage, akte = null, anr = nul
  *    gesehen(dokument) → la fiche que la porte vient d'écrire entre au cliché
  *                        (sous la forme relue : JSON puis `normDokument`). */
 async function nachfuehrenAbgleich() {
-  if (wache("nachfuehren")) return null;
+  // 27.10.2026 · Release 3.1 : la question se pose SANS trace (torDarf) — un
+  // automatisme qui demande n'a rien tenté ; `wache` consignait un refus.
+  if (!nachfuehrenDarf()) return null;
   let liste = await sSeriell(DOKUMENTE_KEY, () => lies());
   return {
     pruefe: (auftrag) => nachfuehrenUnveraendert(liste, auftrag),
@@ -2099,6 +2102,15 @@ async function nachfuehrenAbgleich() {
   };
 }
 Object.defineProperty(dokumentAblage, NACHFUEHREN_ABGLEICH, { value: nachfuehrenAbgleich });
+// 27.10.2026 · Release 3.1 — L'AUTOMATISME DEMANDE AVANT D'ESSAYER. Un profil
+// sans droit « dateien » (Projektmanager, Material, QM…) ne doit pas faire
+// tourner `planFolger` jusqu'à la porte : chaque brouillon y était refusé et
+// consigné, et le refus, jamais mémorisé, relançait le passage au rafraîchis-
+// sement suivant (93 lignes en quelques minutes sur staging). Même garde que
+// la porte (WACHE_REGELN), sans trace.
+export const NACHFUEHREN_DARF = Symbol.for("josan.dokumentAblage.nachfuehrenDarf");
+function nachfuehrenDarf() { return torDarf(DOKUMENTE_BEREICH, "nachfuehren", WACHE_REGELN); }
+Object.defineProperty(dokumentAblage, NACHFUEHREN_DARF, { value: nachfuehrenDarf });
 // La révision que CETTE page a lue, sans lecture (`revision()` relit) : la
 // signature de `planFolger` s'en sert pour savoir si le catalogue a bougé.
 Object.defineProperty(dokumentAblage, KATALOG_STAND, { value: () => gelesenVersion(DOKUMENTE_KEY) });
