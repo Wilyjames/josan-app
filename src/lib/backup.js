@@ -1095,6 +1095,10 @@ export async function dashboardsZuruecksetzen({ wer, grund, rolle = null, client
   // les papiers (Q46, Q47). Le Werksreset gardait déjà qualis ; l'autre
   // bouton du même écran l'emportait.
   const behaltenKeys = new Set(["state:dispoprofiles", "state:lohnkonfig", "state:personalakte", "state:qualis"]);
+  // 27.10.2026 · W2 (Glocke) — les cloches d'AVANT la purge, pour retirer de la
+  // table celles que la purge fait disparaître (voir kvRueckzugNachziehen).
+  let glockenVorher = [];
+  try { glockenVorher = await sGet("state:notifv2", []); } catch { /* best effort */ }
   let anzahl = 0;
   for (const k of STATE_KEYS) {
     if (behaltenKeys.has(k)) {
@@ -1201,6 +1205,10 @@ export async function dashboardsZuruecksetzen({ wer, grund, rolle = null, client
   //  du Postfach : « une cloche par pièce, jamais deux ») : une réémission à
   //  l'identique rend l'entrée d'origine avec sa date de naissance.
   //  Best effort — une cloche cassée ne défait pas un reset déjà fait.
+  try {
+    const { notificationsRepository } = await import("../modules/notifications/repository.js");
+    await notificationsRepository.kvRueckzugNachziehen(glockenVorher, await sGet("state:notifv2", []));
+  } catch (e) { console.warn("[reset] Glocken in der Tabelle nicht zurückgezogen", e); }
   try {
     const { notificationsRepository } = await import("../modules/notifications/repository.js");
     await notificationsRepository.sende({
@@ -1708,6 +1716,10 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
     }
   }
   const keys = obj.keys || {};
+  // 27.10.2026 · W2 (Glocke) — les cloches d'avant la restauration : celles que
+  // la photo ne porte pas quittent aussi la table (après l'écriture, plus bas).
+  let glockenVorher = [];
+  try { glockenVorher = await sGet("state:notifv2", []); } catch { /* best effort */ }
   // Décision n°24 (S39) — CE QUE CETTE RESTAURATION VA DÉFAIRE, retenu AVANT
   // que le journal de la photo n'écrase celui d'aujourd'hui. La liste voyage
   // ensuite dans la ligne du geste, écrite après le plan (voir plus bas).
@@ -1913,6 +1925,10 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
     }
     geschriebeneKeys.push(k); n++;
   }
+  try {
+    const { notificationsRepository } = await import("../modules/notifications/repository.js");
+    await notificationsRepository.kvRueckzugNachziehen(glockenVorher, await sGet("state:notifv2", []));
+  } catch (e) { console.warn("[backup] Glocken in der Tabelle nicht zurückgezogen", e); }
   try { await logEreignis({ domaene: "system", aktion: "backup_wiederhergestellt",
     akteur: String(wer || "").trim() || null,
     details: { geschrieben: n, wochen: neuerIndex.length, entfernteWochen: wegfallende.length, erstelltAm: obj.erstelltAm || null, welt: obj.welt || null,
