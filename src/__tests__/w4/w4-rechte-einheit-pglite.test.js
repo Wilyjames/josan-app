@@ -30,6 +30,8 @@ import { saatBlock, saatAusMigration, SERVER_VORHANDEN } from "../../../scripts/
 const NEU = "20261028030000_w4_rechte_einheit.sql";
 const ENTSCHEID = "20261028030100_w4_rechte_inhaber_entscheide.sql";
 const MENUE = "20261028030200_w4_menue_gleich_recht.sql";
+const QM_LESEND = "20261028030300_w4_qm_alles_lesend.sql";
+const ADMIN_ALLES = "20261028030400_w4_administrator_sieht_alles.sql";
 const ADMIN = "00000000-0000-4000-8000-000000004001";
 const TL = "00000000-0000-4000-8000-000000004002";
 const KS = "00000000-0000-4000-8000-000000004003";
@@ -234,5 +236,26 @@ describe("W4 — eine Quelle für alle Rechte", () => {
     const vorher = await q("select rolle::text as r from public.role_permissions where permission = 'personal.gesundheit_lesen' order by 1");
     await setzen(ADMIN, "administrator", [{ rolle: "qualitaetsmanagement", recht: "ansicht.medizinisch", an: true }]);
     expect(await q("select rolle::text as r from public.role_permissions where permission = 'personal.gesundheit_lesen' order by 1")).toEqual(vorher);
+  });
+
+  // Inhaber 27.10.2026 : « QM: sieht ALLE Menüs, aber nur LESEND (kein Schreibrecht) ».
+  it("⑧ 030300 gibt QM nur Menüs und Leserechte — kein einziges Schreibrecht", async () => {
+    const qm = async () => new Set((await q("select permission from public.role_permissions where rolle = 'qualitaetsmanagement'")).map((x) => x.permission));
+    const vor = await qm();
+    await spielen(db, QM_LESEND);
+    const neu = [...await qm()].filter((p) => !vor.has(p));
+    const art = Object.fromEntries((await q("select recht, art from public.rechte_katalog")).map((x) => [x.recht, x.art]));
+    expect(neu.length).toBeGreaterThan(50);
+    expect(neu.filter((p) => !["ansicht", "lesen"].includes(art[p]))).toEqual([]);
+  });
+
+  it("⑨ 030400: interne_post liest ohne Rekursion, der Administrator liest Konten und Post", async () => {
+    await spielen(db, ADMIN_ALLES);
+    for (const [rolle, sub] of [["teamleiter", TL], ["administrator", ADMIN]])
+      expect(await fehler(als(rolle, sub, () => q("select count(*) from public.interne_post p join public.interne_post_empfaenger e on e.post_id = p.id"))), rolle).toBe(null);
+    const n = await als("administrator", ADMIN, () => q("select count(*)::int as n from public.profiles"));
+    expect(n[0].n).toBe((await q("select count(*)::int as n from public.profiles"))[0].n);
+    const t = await als("teamleiter", TL, () => q("select count(*)::int as n from public.profiles"));
+    expect(t[0].n).toBe(1);
   });
 });

@@ -76,7 +76,7 @@ Vollständige Liste (70 RECHT-, 4 SPIEGEL-Treffer, ~300 Bereichsaufrufe, ~655 Ad
 
 PGlite-Bänke grün. Staging und Prod setzt nur der Deploy-Agent um, in der Reihenfolge `20261028030000` → `20261028030100` → `20261028030200` (Basis `integration/r31`, Release 3.2), danach die Edge Functions `admin-accounts`, `konfig` und `backfill`. Der Client (Bundle) darf vorher oder nachher kommen: Ohne Server-Tabelle gilt der Code-Standard, ein noch nicht gesätes Recht fällt ebenfalls auf den Code-Standard zurück.
 
-## 8. Rolle × Recht (alle 16 Rollen, nach 030000–030200)
+## 8. Rolle × Recht (alle 16 Rollen, nach 030000–030400)
 
 Nachweis (Inhaber, 27.10.2026): Bank `src/__tests__/w4/w4-rechte-alle-rollen-pglite.test.js` (alle 16 Rollen × alle Katalog-Rechte: eine Entscheidung je Zelle, nie null; `hat_recht` = `hatRecht`; Menü = Recht je Rolle; `rechte_setzen` trifft jede Rolle, nur der Administrator ruft; KOPPLUNG_NIE hält) und `src/__tests__/w4/w4-rechte-matrix-16-rollen.test.jsx` (die Matrix zeigt alle 16 Rollen mit einem Haken je Recht). Die Tabelle unten ist aus der Datenbank erzeugt; die Bank vergleicht sie.
 
@@ -245,48 +245,48 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `schreiben.kosten` Kosten-Zuordnung | schreiben | ✓ | ✓ | · | · | · | · | ✓ | · | · | · | · | · | · | · | · | · |
 | `schreiben.fahrgemeinschaft` Fahrgemeinschaften | schreiben | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | · | ✓ | · | · | · | · | · |
 | `schreiben.unterkunft` Unterkunft | schreiben | ✓ | ✓ | · | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · |
-| `ansicht.fzadac` Menü: ADAC | ansicht | ✓ | ✓ | · | ✓ | · | · | · | · | · | ✓ | ✓ | · | · | · | · | · |
-| `ansicht.fzereignis` Menü: Ereignisse | ansicht | ✓ | ✓ | · | ✓ | · | · | · | · | · | ✓ | ✓ | · | · | · | · | · |
-| `ansicht.fzfahrten` Menü: Fahrten je Fahrzeug | ansicht | ✓ | ✓ | · | ✓ | · | · | · | · | · | ✓ | ✓ | · | · | · | · | · |
-| `ansicht.fzfuehrerschein` Menü: Führerscheine | ansicht | ✓ | ✓ | · | ✓ | · | · | · | · | · | ✓ | ✓ | · | · | · | · | · |
-| `ansicht.fzkosten` Menü: Kfz-Kosten | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | ✓ | ✓ | · | · | · | · |
+| `ansicht.fzadac` Menü: ADAC | ansicht | ✓ | ✓ | · | ✓ | · | · | · | · | · | ✓ | ✓ | · | · | · | ✓ | · |
+| `ansicht.fzereignis` Menü: Ereignisse | ansicht | ✓ | ✓ | · | ✓ | · | · | · | · | · | ✓ | ✓ | · | · | · | ✓ | · |
+| `ansicht.fzfahrten` Menü: Fahrten je Fahrzeug | ansicht | ✓ | ✓ | · | ✓ | · | · | · | · | · | ✓ | ✓ | · | · | · | ✓ | · |
+| `ansicht.fzfuehrerschein` Menü: Führerscheine | ansicht | ✓ | ✓ | · | ✓ | · | · | · | · | · | ✓ | ✓ | · | · | · | ✓ | · |
+| `ansicht.fzkosten` Menü: Kfz-Kosten | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | ✓ | ✓ | · | · | ✓ | · |
 | `ansicht.fzliste` Menü: Fahrzeugliste | ansicht | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | ✓ | · | · | · | ✓ | · |
-| `ansicht.fzpostfach` Menü: Fahrzeugpostfach | ansicht | ✓ | ✓ | · | ✓ | · | · | · | · | · | ✓ | ✓ | · | · | · | · | · |
-| `ansicht.fzprotokoll` Menü: Übergabe-Protokolle | ansicht | ✓ | ✓ | · | ✓ | · | · | · | · | · | ✓ | ✓ | · | · | · | · | · |
-| `ansicht.fzversicherung` Menü: Versicherung | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | ✓ | ✓ | · | · | · | · |
-| `ansicht.fzwartung` Menü: TÜV & Wartung | ansicht | ✓ | ✓ | · | ✓ | · | · | · | · | · | ✓ | ✓ | · | · | · | · | · |
-| `ansicht.fzzuord` Menü: Auto ↔ Mitarbeiter | ansicht | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | ✓ | · | · | · | · | · |
+| `ansicht.fzpostfach` Menü: Fahrzeugpostfach | ansicht | ✓ | ✓ | · | ✓ | · | · | · | · | · | ✓ | ✓ | · | · | · | ✓ | · |
+| `ansicht.fzprotokoll` Menü: Übergabe-Protokolle | ansicht | ✓ | ✓ | · | ✓ | · | · | · | · | · | ✓ | ✓ | · | · | · | ✓ | · |
+| `ansicht.fzversicherung` Menü: Versicherung | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | ✓ | ✓ | · | · | ✓ | · |
+| `ansicht.fzwartung` Menü: TÜV & Wartung | ansicht | ✓ | ✓ | · | ✓ | · | · | · | · | · | ✓ | ✓ | · | · | · | ✓ | · |
+| `ansicht.fzzuord` Menü: Auto ↔ Mitarbeiter | ansicht | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | ✓ | · | · | · | ✓ | · |
 | `ansicht.berichte` Menü: Berichte | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | ✓ | · |
-| `ansicht.gfcockpit` Menü: Zahlen-Cockpit | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `ansicht.gfcockpit` Menü: Zahlen-Cockpit | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | ✓ | · |
 | `ansicht.abwesenheiten` Menü: Abwesenheiten | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | · | ✓ | · | · | ✓ | · |
 | `ansicht.antr` Menü: Anträge | ansicht | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | · | · | ✓ | · | · | ✓ | · |
 | `ansicht.durchfuehrung` Menü: Durchführung | ansicht | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | · | · | · | · | · | ✓ | · |
 | `ansicht.msgs` Menü: Mitteilungen | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
-| `ansicht.unbest` Menü: Bestätigungen | ansicht | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | · | · | · | · | · | · | · |
-| `ansicht.wa` Menü: WhatsApp | ansicht | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
-| `ansicht.koord` Menü: Koordination | ansicht | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `ansicht.unbest` Menü: Bestätigungen | ansicht | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | · | · | · | · | · | ✓ | · |
+| `ansicht.wa` Menü: WhatsApp | ansicht | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · |
+| `ansicht.koord` Menü: Koordination | ansicht | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | ✓ | · |
 | `ansicht.todos` Menü: Meine Aufgaben | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
-| `ansicht.todosall` Menü: Alle Aufgaben | ansicht | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
-| `ansicht.ueberwachung` Menü: Überwachung | ansicht | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
-| `ansicht.ziele` Menü: Ziele | ansicht | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `ansicht.todosall` Menü: Alle Aufgaben | ansicht | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | ✓ | · |
+| `ansicht.ueberwachung` Menü: Überwachung | ansicht | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | ✓ | · |
+| `ansicht.ziele` Menü: Ziele | ansicht | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | ✓ | · |
 | `ansicht.fuel` Menü: Kraftstoff | ansicht | ✓ | ✓ | ✓ | · | · | · | · | · | ✓ | ✓ | · | · | · | · | ✓ | · |
 | `ansicht.ln` Menü: Leistungsnachweise | ansicht | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | ✓ | · |
 | `ansicht.loehne` Menü: Stundenlöhne | ansicht | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | ✓ | · |
-| `ansicht.lohn` Menü: Lohnabrechnungen | ansicht | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
+| `ansicht.lohn` Menü: Lohnabrechnungen | ansicht | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | ✓ | · |
 | `ansicht.lohnauto` Menü: Lohn (automatisch) | ansicht | ✓ | ✓ | · | ✓ | · | · | · | · | ✓ | · | · | · | · | · | ✓ | · |
-| `ansicht.lohnmonat` Menü: Lohn-Monat | ansicht | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
+| `ansicht.lohnmonat` Menü: Lohn-Monat | ansicht | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | ✓ | · |
 | `ansicht.material` Menü: Material | ansicht | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | ✓ | · | ✓ | · |
-| `ansicht.matverfolgung` Menü: Material-QR | ansicht | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | ✓ | · | · | · |
+| `ansicht.matverfolgung` Menü: Material-QR | ansicht | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | ✓ | · | ✓ | · |
 | `ansicht.bestaetigungen` Menü: Bestätigungen (Personal) | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | ✓ | · |
 | `ansicht.dokumente` Menü: Dokumente & Scheine | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | ✓ | · |
-| `ansicht.kosten` Menü: Kosten | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
-| `ansicht.medizinisch` Menü: Medizin. Unterlagen | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `ansicht.kosten` Menü: Kosten | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | ✓ | · |
+| `ansicht.medizinisch` Menü: Medizin. Unterlagen | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | ✓ | · |
 | `ansicht.psakleidung` Menü: PSA & Kleidung | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | ✓ | · |
 | `ansicht.schulungen` Menü: Schulungen | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | ✓ | · |
-| `ansicht.urlaubverw` Menü: Urlaub | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `ansicht.urlaubverw` Menü: Urlaub | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | ✓ | · |
 | `ansicht.bilanz` Menü: Wochenbilanz | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `ansicht.datencenter` Menü: Datencenter | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
-| `ansicht.notation` Menü: Notation & Stellungnahme | ansicht | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `ansicht.notation` Menü: Notation & Stellungnahme | ansicht | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · |
 | `ansicht.plan` Menü: Wochenplan | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `ansicht.postfach` Menü: Baustellen-Postfach | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `ansicht.quartal` Menü: Wochen-Übersicht | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
@@ -299,69 +299,69 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `ansicht.assistent` Menü: Josan-Assistent | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `ansicht.entscheidungen` Menü: Entscheidungen | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | ✓ | · |
 | `ansicht.lage` Menü: Lage | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
-| `ansicht.defizit` Menü: Wirtschaft | ansicht | ✓ | ✓ | · | · | · | · | ✓ | · | · | · | · | · | · | · | · | · |
-| `ansicht.rentab` Menü: Rentabilität je Baustelle | ansicht | ✓ | ✓ | ✓ | · | · | · | ✓ | ✓ | · | · | · | · | · | · | · | · |
-| `ansicht.statkosten` Menü: Kostenmodell | ansicht | ✓ | ✓ | · | · | · | · | ✓ | · | · | · | · | · | · | · | · | · |
-| `ansicht.statzuord` Menü: Kosten-Zuordnung | ansicht | ✓ | ✓ | · | · | · | · | ✓ | · | · | · | · | · | · | · | · | · |
-| `ansicht.cockpit` Menü: Cockpit | ansicht | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
-| `ansicht.finanzen` Menü: Kosten & Erlöse | ansicht | ✓ | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | · | · | · | · |
+| `ansicht.defizit` Menü: Wirtschaft | ansicht | ✓ | ✓ | · | · | · | · | ✓ | · | · | · | · | · | · | · | ✓ | · |
+| `ansicht.rentab` Menü: Rentabilität je Baustelle | ansicht | ✓ | ✓ | ✓ | · | · | · | ✓ | ✓ | · | · | · | · | · | · | ✓ | · |
+| `ansicht.statkosten` Menü: Kostenmodell | ansicht | ✓ | ✓ | · | · | · | · | ✓ | · | · | · | · | · | · | · | ✓ | · |
+| `ansicht.statzuord` Menü: Kosten-Zuordnung | ansicht | ✓ | ✓ | · | · | · | · | ✓ | · | · | · | · | · | · | · | ✓ | · |
+| `ansicht.cockpit` Menü: Cockpit | ansicht | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · |
+| `ansicht.finanzen` Menü: Kosten & Erlöse | ansicht | ✓ | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | · | · | ✓ | · |
 | `ansicht.monat` Menü: Monat & Statistik | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `ansicht.diagnose` Menü: System-Health | ansicht | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
-| `ansicht.speicher` Menü: Speicher | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | ✓ | · | · |
+| `ansicht.speicher` Menü: Speicher | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | ✓ | ✓ | · |
 | `ansicht.konto` Menü: Mein Konto | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `ansicht.showroom` Menü: Showroom | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `ansicht.fahrgemeinschaft` Menü: Fahrgemeinschaft | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | · | · | · | ✓ | · |
 | `ansicht.unterkunft` Menü: Unterkunft | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | ✓ | · | · | ✓ | · |
-| `ansicht.stamm` Menü: Stammdaten | ansicht | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | · | · |
-| `abschluss.select` abschluss.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | ✓ | · | · | · | · | ✓ | · | · |
-| `anschlaege.select` anschlaege.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | · | · |
-| `antraege.sonstige.select` antraege.sonstige.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | · | · | ✓ | · | · | · | · |
-| `berichte.select` berichte.select | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
-| `bewertung.select` bewertung.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
-| `chat.archiv.select` chat.archiv.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | · | · | · | · | · | ✓ | · | · |
-| `dateien.select` dateien.select | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | ✓ | ✓ | ✓ | · | ✓ | · | · |
-| `dokumentation.select` dokumentation.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
+| `ansicht.stamm` Menü: Stammdaten | ansicht | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | ✓ | · |
+| `abschluss.select` abschluss.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | ✓ | · | · | · | · | ✓ | ✓ | · |
+| `anschlaege.select` anschlaege.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | ✓ | · |
+| `antraege.sonstige.select` antraege.sonstige.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | · | · | ✓ | · | · | ✓ | · |
+| `berichte.select` berichte.select | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | ✓ | · |
+| `bewertung.select` bewertung.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · |
+| `chat.archiv.select` chat.archiv.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | · | · | · | · | · | ✓ | ✓ | · |
+| `dateien.select` dateien.select | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | ✓ | ✓ | ✓ | · | ✓ | ✓ | · |
+| `dokumentation.select` dokumentation.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `dokumente.medizinisch.select` dokumente.medizinisch.select | lesen | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
-| `dokumente.meta.select` dokumente.meta.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | · | · |
-| `dokumente.select` dokumente.select | lesen | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
-| `durchfuehrung.select` durchfuehrung.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | ✓ | · | · | ✓ | · | ✓ | · | · |
-| `einsatzsteuerung.select` einsatzsteuerung.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · |
-| `erinnerungen.select` erinnerungen.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
-| `fahrgemeinschaft.select` fahrgemeinschaft.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · |
-| `fuhrpark.select` fuhrpark.select | lesen | ✓ | ✓ | ✓ | · | · | ✓ | ✓ | · | · | ✓ | ✓ | ✓ | · | · | · | · |
-| `kosten.select` kosten.select | lesen | ✓ | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | ✓ | · | · | · | · |
+| `dokumente.meta.select` dokumente.meta.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | ✓ | · |
+| `dokumente.select` dokumente.select | lesen | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | ✓ | · |
+| `durchfuehrung.select` durchfuehrung.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | ✓ | · | · | ✓ | · | ✓ | ✓ | · |
+| `einsatzsteuerung.select` einsatzsteuerung.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | ✓ | · |
+| `erinnerungen.select` erinnerungen.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · |
+| `fahrgemeinschaft.select` fahrgemeinschaft.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · | · | ✓ | · | · | · | ✓ | · |
+| `fuhrpark.select` fuhrpark.select | lesen | ✓ | ✓ | ✓ | · | · | ✓ | ✓ | · | · | ✓ | ✓ | ✓ | · | · | ✓ | · |
+| `kosten.select` kosten.select | lesen | ✓ | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | ✓ | · | · | ✓ | · |
 | `kraftstoff.select` kraftstoff.select | lesen | ✓ | ✓ | ✓ | · | · | · | ✓ | · | ✓ | ✓ | · | · | · | ✓ | ✓ | · |
-| `ln.kanal.select` ln.kanal.select | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · | · |
-| `ln.select` ln.select | lesen | ✓ | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | · | ✓ | · | · |
+| `ln.kanal.select` ln.kanal.select | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | ✓ | · |
+| `ln.select` ln.select | lesen | ✓ | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | · | ✓ | ✓ | · |
 | `lohn.select` lohn.select | lesen | ✓ | ✓ | · | ✓ | · | · | · | · | ✓ | · | · | · | · | · | ✓ | · |
 | `lohnsatz.select` lohnsatz.select | lesen | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | ✓ | · |
-| `material.select` material.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
-| `mitarbeiter.select` mitarbeiter.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
-| `mitteilungen.select` mitteilungen.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
-| `nachweise.select` nachweise.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | · | · |
-| `personal.select` personal.select | lesen | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `material.select` material.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `mitarbeiter.select` mitarbeiter.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `mitteilungen.select` mitteilungen.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `nachweise.select` nachweise.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | ✓ | · |
+| `personal.select` personal.select | lesen | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | ✓ | · |
 | `personalkosten.select` personalkosten.select | lesen | ✓ | · | · | · | · | · | ✓ | ✓ | · | · | · | · | · | · | · | · |
-| `plan.select` plan.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
-| `planungsfaelle.select` planungsfaelle.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
-| `presence.select` presence.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | · | ✓ | · | · | · | · |
-| `projekte.select` projekte.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | ✓ | ✓ | · | · | · | · | ✓ | · | · |
-| `psa.select` psa.select | lesen | ✓ | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | ✓ | ✓ | · | · | · |
-| `rentabilitaet.select` rentabilitaet.select | lesen | ✓ | ✓ | ✓ | · | · | · | ✓ | ✓ | ✓ | · | · | · | · | · | · | · |
-| `schulungen.select` schulungen.select | lesen | ✓ | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | ✓ | · | · | · | · |
-| `statistik.select` statistik.select | lesen | ✓ | ✓ | ✓ | · | · | · | ✓ | · | ✓ | · | · | · | · | · | · | · |
-| `stellungnahmen.select` stellungnahmen.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
-| `unterkunft.select` unterkunft.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | · | · | · | · |
-| `urlaub.freigabe.select` urlaub.freigabe.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | · | · |
-| `urlaub.select` urlaub.select | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | ✓ | · | · | ✓ | · | · | · | · |
+| `plan.select` plan.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `planungsfaelle.select` planungsfaelle.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · |
+| `presence.select` presence.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | · | ✓ | · | · | ✓ | · |
+| `projekte.select` projekte.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | ✓ | ✓ | · | · | · | · | ✓ | ✓ | · |
+| `psa.select` psa.select | lesen | ✓ | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | ✓ | ✓ | · | ✓ | · |
+| `rentabilitaet.select` rentabilitaet.select | lesen | ✓ | ✓ | ✓ | · | · | · | ✓ | ✓ | ✓ | · | · | · | · | · | ✓ | · |
+| `schulungen.select` schulungen.select | lesen | ✓ | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | ✓ | · | · | ✓ | · |
+| `statistik.select` statistik.select | lesen | ✓ | ✓ | ✓ | · | · | · | ✓ | · | ✓ | · | · | · | · | · | ✓ | · |
+| `stellungnahmen.select` stellungnahmen.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · |
+| `unterkunft.select` unterkunft.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | · | · | ✓ | · |
+| `urlaub.freigabe.select` urlaub.freigabe.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | ✓ | · |
+| `urlaub.select` urlaub.select | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | ✓ | · | · | ✓ | · | · | ✓ | · |
 | `verlauf.select` verlauf.select | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | ✓ | · |
-| `whatsapp.select` whatsapp.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
-| `zeitbefund.select` zeitbefund.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | ✓ | · | · | ✓ | · | ✓ | · | · |
+| `whatsapp.select` whatsapp.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · |
+| `zeitbefund.select` zeitbefund.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | ✓ | · | · | ✓ | · | ✓ | ✓ | · |
 | `fuhrpark.daten_lesen` Fuhrpark-Daten vollständig lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `lesen.thema.allgemein` Mitteilungen: Thema „Allgemein“ | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | ✓ | · | · | ✓ | ✓ | · | · | ✓ | · |
-| `lesen.thema.kraftstoff` Mitteilungen: Thema „Kraftstoff“ | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · |
-| `lesen.thema.ln` Mitteilungen: Thema „LN“ | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · | · |
+| `lesen.thema.kraftstoff` Mitteilungen: Thema „Kraftstoff“ | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | ✓ | · |
+| `lesen.thema.ln` Mitteilungen: Thema „LN“ | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | ✓ | · |
 | `lesen.thema.lohn` Mitteilungen: Thema „Lohn“ | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
-| `lesen.thema.material` Mitteilungen: Thema „Material“ | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | · |
+| `lesen.thema.material` Mitteilungen: Thema „Material“ | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | ✓ | · |
 | `lesen.thema.problem` Mitteilungen: Thema „Problem“ | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | ✓ | · | · | ✓ | ✓ | · | · | ✓ | · |
 | `kraftstoff.daten_lesen` Kraftstoff-Anfragen aller lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `abschluss.summen_lesen` Monatssummen und Rentabilität lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
@@ -372,7 +372,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `lesen.bilanz.01` Wochenbilanz 01: Wochenübersicht | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `lesen.bilanz.02` Wochenbilanz 02: Stunden pro Funktion | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `lesen.bilanz.03` Wochenbilanz 03: Mitarbeiter der Woche | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
-| `lesen.bilanz.04` Wochenbilanz 04: Kraftstoff (Euro-Beträge) | lesen | ✓ | ✓ | · | · | · | · | ✓ | · | · | ✓ | ✓ | · | · | · | · | · |
+| `lesen.bilanz.04` Wochenbilanz 04: Kraftstoff (Euro-Beträge) | lesen | ✓ | ✓ | · | · | · | · | ✓ | · | · | ✓ | ✓ | · | · | · | ✓ | · |
 | `lesen.bilanz.05` Wochenbilanz 05: Alle Einsätze pro Tag | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `lesen.bilanz.06` Wochenbilanz 06: Material im Einsatz | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | · | · | · | · | ✓ | · | ✓ | · |
 | `lesen.bilanz.07` Wochenbilanz 07: Ohne Leistungsnachweis | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | · | · | · | · | · | ✓ | ✓ | · |
@@ -381,5 +381,42 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `notation.daten_lesen` Notation vollständig lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `verlauf.alle_lesen` Verlauf aller lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 
-Summe je Rolle: Admin 293 · GF 266 · TL 163 · EL 138 · UK 52 · FG 53 · Stat 72 · PM 50 · Lohn 86 · KS 67 · FP 68 · Verw 103 · Mat 52 · LN 70 · QM 72 · MA 0 (von 293).
+Summe je Rolle: Admin 293 · GF 266 · TL 163 · EL 138 · UK 52 · FG 53 · Stat 72 · PM 50 · Lohn 86 · KS 67 · FP 68 · Verw 103 · Mat 52 · LN 70 · QM 145 · MA 0 (von 293).
 <!-- <<< W4-ROLLEN-TABELLE -->
+
+## 9. Smoke Staging 16 Rollen (27.10.2026): Menü sichtbar, Ansicht „Keine Berechtigung“
+
+Gemessen im Staging-Verlauf (`event_log`, Aktion `zugriff_verweigert`, nur lesend): **keine einzige Lese-Sperre.** Jeder Eintrag war eine Schreib-Prüfung beim Öffnen. Es gab drei Arten:
+* **Hintergrund-Schreibungen:** Präsenz des Plans, planFolger, FG-Aktualität.
+* **Eine als Schreibung bewachte Lesung:** LN-Verlauf.
+* **Schirme, die ihre Felder beim Öffnen sperren** (`useSchreibWache`): Sie schrieben bei jedem Öffnen einen Refus in den Verlauf.
+
+Die Lösung kommt aus derselben Regel: `wache.still(porte)` urteilt wie die Wache, mit demselben Motiv, aber ohne Verlauf-Zeile. Ein Lesender versucht keine Hintergrund-Schreibung mehr. Die Handgeste bleibt voll bewacht (Spur + Motiv).
+
+| # | Rolle | Ansicht | Ursache (gemessen) | Lösung | Test |
+|---|---|---|---|---|---|
+| 1 | master | Verlauf | keine Sperre: „Zugriff verweigert“ ist die Bezeichnung der Verlauf-Zeilen (Refus der anderen Rollen) | die Zeilen entstehen nicht mehr (siehe 3–17) | ⑩, hintergrund ①–⑤ |
+| 2 | chefin | Verlauf | wie 1 | wie 1 | ⑩ |
+| 3 | verwaltung | Stammdaten | `praesenzSetzen/-Verlassen` (plan) beim Öffnen | Präsenz `still`: nur wer planen darf, setzt die Pastille | ⑧, hintergrund ② |
+| 4 | teamleiter | Kraftstoff | `praesenzSetzen` (plan) | wie 3; `kraftstoff.select` vorhanden | ⑩, hintergrund ② |
+| 5 | teamleiter | Verlauf | `verlaufListe` (ln) als Schreibung bewacht; `aktualitaetPruefen` (FG) | `verlaufListe` ist Lesung (`ohneWache`); Aktualität `still` | hintergrund ③ |
+| 6 | lohn | Kraftstoff | `praesenzSetzen` (plan) | wie 3; `kraftstoff.select` über 030200 | ⑩, hintergrund ② |
+| 7–11 | projektmanager, material, fahrgemeinschaft, unterkunft, statistiker | Baustellen-Postfach | planFolger → `nachfuehren` (dateien) für jeden Entwurf | planFolger fragt still; der Refus wird gezählt, ohne Geste | hintergrund ④ |
+| 12 | qm | Baustellen-Postfach | wie 7; dazu `fotoHinzufuegen` (Handgeste, richtig verweigert) | wie 7 | hintergrund ④ |
+| 13 | qm | Dokumente & Scheine | `dokumentTypSpeichern`: Feldsperre beim Öffnen (useSchreibWache) | still; Felder bleiben gesperrt (nur lesen); `dokumente.select` über 030300 | hintergrund ⑤, ⑨ |
+| 14 | qm | Schulungen | `schulungSpeichern` (Feldsperre) | wie 13; `schulungen.select` über 030300 | hintergrund ⑤, ⑨ |
+| 15 | qm | PSA & Kleidung | `psaArtikelSpeichern`, `psaBestellungSpeichern` (Feldsperre) | wie 13; `psa.select` über 030300 | hintergrund ⑤, ⑨ |
+| 16 | qm | Stundenlöhne | `lohnsaetzeSetzen`, `konditionenSetzen` (Feldsperre) | wie 13; Menü bleibt (Vorschlag „ausblenden“ zurückgezogen); `lohnsatz.select` war schon da | hintergrund ⑤, ⑨ |
+| 17 | qm | Verlauf | `verlaufListe` (ln) | wie 5; `verlauf.select` vorhanden | hintergrund ③, ⑩ |
+
+Der Hinweis „Keine Berechtigung: Rolle … darf im Bereich … nicht schreiben“ bleibt in den gesperrten Schirmen stehen: Er erklärt, warum die Felder grau sind (nur lesen). Der Wortlaut ist durch die LAUF-4-Kontrollen gepinnt.
+
+## 10. Inhaber-Entscheide 27.10.2026 (Admin, Verwaltung, QM)
+
+| Punkt | Vorher (gemessen) | Änderung | Migration / Code | Test |
+|---|---|---|---|---|
+| Administrator: nichts verweigert | alle Katalog-Rechte schon da (030200). Zwei RLS-Sperren, auch auf Staging: `profiles` nur „self read“; `interne_post` ↔ `interne_post_empfaenger` endlos rekursiv | `profiles`: Lesen mit `sonder.vollzugriff`; Rekursion über SECURITY-DEFINER-Funktionen aufgelöst (gleiche Regel); der Administrator liest alle interne Post | `20261028030400_w4_administrator_sieht_alles.sql` | alle-rollen ⑦ (jede Tabelle, jede Zeile), einheit ⑨ |
+| Verwaltung: anlegen + einladen | Rechte waren schon da: `mitarbeiter.write`, `schreiben.verwaltung` (öffnet `app:stammdaten`), `sonder.mitarbeiter_einladen` (Edge admin-accounts: EINLADE_ROLLEN + Recht). Der „Keine Berechtigung“ war die Präsenz | Präsenz still (siehe §9) | torwache/planung | alle-rollen ⑧, hintergrund ② |
+| QM: alle Menüs, nur lesend | 14 Menüs | jedes Menü (außer System-Health, im Code fest nur master) und jedes Leserecht. Ausgenommen: `lohn.betraege_lesen`, `personalkosten.select`, `personal.gesundheit_lesen`, `dokumente.medizinisch.select`, `lesen.thema.lohn` (Ansicht offen, Werte maskiert). **Kein** neues Schreibrecht | `20261028030300_w4_qm_alles_lesend.sql` | einheit ⑧ (nur Menü/Lesen), alle-rollen ⑨ |
+
+Bestehende QM-Schreibrechte (unverändert, aus dem Code-Standard): Audit-Mappe, Nachfassen, Nichtkonformitäten (bewerten, Maßnahmen, melden), QM-Freigabe, LN anfordern, Berichte, Koordination, Dokumentation, Nachrichten, Meldungen, Lesequittung, Akte, Dokument senden. Ob „nur lesend“ auch diese eigenen QM-Werkzeuge schließen soll, ist ein Fachentscheid.

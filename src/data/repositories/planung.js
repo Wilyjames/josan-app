@@ -1147,7 +1147,7 @@ const _planungRepositoryRoh = {
 // elles passent par la garde du domaine comme tout le monde.
 export const planungRepository = mitWache(_planungRepositoryRoh,
   torWache("plan", { ohneWache: ["writeWeek", "writeWeekZusammengefuehrt"] }),
-  { nurLesen: ["readWeek", "listWeeks", "offeneKonflikte", "praesenzLesen"] });
+  { nurLesen: ["readWeek", "listWeeks", "offeneKonflikte", "praesenzLesen"], still: ["praesenzSetzen", "praesenzVerlassen"] });   // W4 · 27.10.2026 : la pastille « wer plant gerade » est celle de qui PEUT planifier ; un lecteur ne la pose pas
 
 
 /** KASTEN-01 · UNE LECTURE N'APPAUVRIT PAS LES TABLES.  23.10.2026

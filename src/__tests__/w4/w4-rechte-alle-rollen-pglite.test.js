@@ -2,7 +2,7 @@
 //  W4 · RECHTE-EINHEIT (27.10.2026) — LES 16 RÔLES, TOUS RÉGLÉS.
 //
 //  Inhaber (via coordination) : « Nachweis, dass ALLE 16 Rollen in der
-//  Rechte-Einheit vollständig eingerichtet sind ». Après 030000–030200 :
+//  Rechte-Einheit vollständig eingerichtet sind ». Après 030000–030400 :
 //  ① l'enum `rolle` = les 16 rôles de la matrice ; ② chaque droit du
 //  catalogue a une décision par rôle (ligne ou pas de ligne, jamais null),
 //  et chaque rôle a des lignes — mitarbeiter excepté, NOMMÉ : il ne garde
@@ -13,7 +13,8 @@
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { w4Datenbank, tabelleAusDb, tabelleAusDoc, ROLLEN_16 } from "../../../scripts/w4/rollen-tabelle.mjs";
-import { setRechteZeilen, ROLLE_ZU_DROLE, ANSICHT_BRAUCHT, KOPPLUNG_NIE } from "../../lib/rechteSpeicher.js";
+import { supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
+import { setRechteZeilen, ROLLE_ZU_DROLE, DROLE_ZU_ROLLE, ANSICHT_BRAUCHT, KOPPLUNG_NIE } from "../../lib/rechteSpeicher.js";
 import { hatRecht } from "../../lib/rechte.js";
 import { ansichtenVon } from "../../lib/roles.js";
 
@@ -40,6 +41,7 @@ let katalog = [];
 
 beforeAll(async () => {
   db = await w4Datenbank();
+  await supabaseTischrechte(db);   // comme Supabase : les privilèges par défaut de `authenticated`
   for (const [i, r] of ROLLEN.entries()) {
     const ma = r === "mitarbeiter";
     await db.query("insert into auth.users (id, email) values ($1, $2)", [uid(i), `${r}.w4r@test`]);
@@ -138,5 +140,85 @@ describe("W4 — alle 16 Rollen vollständig eingerichtet", () => {
 
   it("⑥ die Tabelle Rolle × Recht in der Doku ist die Datenbank", async () => {
     expect(tabelleAusDoc()).toBe(await tabelleAusDb(db));
+  });
+
+  // Inhaber 27.10.2026 : « Administrator: es darf ihm NICHTS verweigert werden –
+  // alle Rechte, sieht alles, weiß alles ».
+  it("⑦ Administrator: jedes Recht, jede Tabelle ohne Fehler, jede Zeile", async () => {
+    const tabs = (await q(`select c.relname as t, c.relrowsecurity as rls,
+        (select count(*) from pg_policies p where p.schemaname = 'public' and p.tablename = c.relname)::int as pol
+      from pg_class c join pg_namespace n on n.oid = c.relnamespace
+     where n.nspname = 'public' and c.relkind in ('r', 'p') order by 1`));
+    const voll = {};
+    for (const { t } of tabs) voll[t] = Number((await q(`select count(*) as n from public."${t}"`))[0].n);
+    const abw = await als("administrator", ADMIN, async () => {
+      const a = [];
+      for (const { t } of tabs) {
+        try { const n = Number((await q(`select count(*) as n from public."${t}"`))[0].n); if (n !== voll[t]) a.push(t); }
+        catch (e) { a.push(t + ": " + String(e.message).slice(0, 40)); }
+      }
+      return a;
+    });
+    // Tables techniques (RLS sans aucune policy : lues seulement par les
+    // fonctions SECURITY DEFINER) — personne ne les lit en direct, pas un refus.
+    const technisch = new Set(tabs.filter((x) => x.rls && x.pol === 0).map((x) => x.t));
+    // MESURÉ 27.10.2026 (aussi sur Staging) : `profiles` (self read seul) et la
+    // récursion interne_post ↔ interne_post_empfaenger — corrigés par 030400.
+    expect(abw.filter((t) => !technisch.has(t))).toEqual([]);
+    const k = await als("administrator", ADMIN, () =>
+      q("select count(*) filter (where not public.hat_recht(recht))::int as n from public.rechte_katalog"));
+    expect(k[0].n).toBe(0);
+  });
+
+  // Inhaber 27.10.2026 : « Verwaltung: darf Mitarbeiter anlegen UND Einladungen verschicken ».
+  it("⑧ Verwaltung: Stammdaten öffnen, Mitarbeiter anlegen, einladen", async () => {
+    const V = uid(ROLLEN.indexOf("verwaltung"));
+    const r = await als("verwaltung", V, () => q(`select public.hat_recht('mitarbeiter.write') as mw,
+      public.hat_recht('sonder.mitarbeiter_einladen') as ein, public.hat_recht('schreiben.verwaltung') as sv,
+      public.hat_recht('ansicht.stamm') as menue, public.app_state_schreibbar('app:stammdaten') as stamm`));
+    expect(r[0]).toEqual({ mw: true, ein: true, sv: true, menue: true, stamm: true });
+    expect(await fehler(als("verwaltung", V, () => q("select public.stammdaten_fichen_lesen() as f")))).toBe(null);
+    setRechteZeilen(await zeilen());
+    expect(ansichtenVon("verwaltung")).toContain("stamm");
+    setRechteZeilen([]);
+  });
+
+  // Inhaber 27.10.2026 : « QM: sieht ALLE Menüs, aber nur LESEND … Beträge € je
+  // Person und Gesundheitsdateien bleiben für qm … maskiert ».
+  it("⑨ QM: jedes Menü (außer System-Health), jedes Leserecht außer Beträgen und Gesundheit", async () => {
+    const rows = await zeilen();
+    const qm = new Set(rows.filter((x) => x.rolle === "qualitaetsmanagement").map((x) => x.permission));
+    const kat = await q("select recht, art from public.rechte_katalog");
+    const MASKE = ["lohn.betraege_lesen", "personalkosten.select", "personal.gesundheit_lesen",
+      "dokumente.medizinisch.select", "lesen.thema.lohn", "sonder.verdienst_je_person"];
+    expect(kat.filter((e) => e.art === "ansicht" && !qm.has(e.recht)).map((e) => e.recht)).toEqual(["ansicht.diagnose"]);
+    expect(kat.filter((e) => e.art === "lesen" && !qm.has(e.recht)).map((e) => e.recht).sort())
+      .toEqual(MASKE.filter((m) => m !== "sonder.verdienst_je_person").sort());
+    expect(MASKE.filter((m) => qm.has(m))).toEqual([]);
+    setRechteZeilen(rows);
+    const alle = [...new Set(kat.filter((e) => e.art === "ansicht").map((e) => e.recht.slice(8)))];
+    expect(alle.filter((v) => v !== "diagnose" && !ansichtenVon("qm").includes(v))).toEqual([]);
+    setRechteZeilen([]);
+  });
+
+  // Smoke Staging 16 Rollen (Deploy-Agent, 106cb2bac) : « Menüpunkt sichtbar,
+  // Ansicht sagt Keine Berechtigung ». Les 17 paires : menu ET droits de la vue
+  // sur la même table ; les écritures de fond : w4-hintergrund-schreibt-still.
+  it("⑩ die 17 Paare: Menü sichtbar ⇔ Recht, und die Leserechte der Ansicht sind da", async () => {
+    const PAARE = [["master", "verlauf"], ["chefin", "verlauf"], ["verwaltung", "stamm"],
+      ["teamleiter", "fuel"], ["teamleiter", "verlauf"], ["lohn", "fuel"],
+      ...["projektmanager", "material", "fahrgemeinschaft", "unterkunft", "statistiker"].map((d) => [d, "postfach"]),
+      ...["postfach", "dokumente", "schulungen", "psakleidung", "loehne", "verlauf"].map((v) => ["qm", v])];
+    expect(PAARE.length).toBe(17);
+    const rows = await zeilen();
+    setRechteZeilen(rows);
+    const fehlt = [];
+    for (const [d, v] of PAARE) {
+      const r = DROLE_ZU_ROLLE[d];
+      if (!hatRecht("ansicht." + v, d) || !ansichtenVon(d).includes(v)) fehlt.push(`${d} ${v}: Menü`);
+      for (const p of ANSICHT_BRAUCHT[v] || []) if (!rows.some((x) => x.rolle === r && x.permission === p)) fehlt.push(`${d} ${v}: ${p}`);
+    }
+    setRechteZeilen([]);
+    expect(fehlt).toEqual([]);
   });
 });

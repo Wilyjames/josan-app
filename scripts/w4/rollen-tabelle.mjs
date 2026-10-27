@@ -3,7 +3,7 @@
 //
 //  Inhaber (via coordination) : « Nachweis, dass ALLE 16 Rollen in der
 //  Rechte-Einheit vollständig eingerichtet sind ». La table de la doc est
-//  RENDUE depuis la base après 030000–030200 (PGlite), jamais écrite à la
+//  RENDUE depuis la base après 030000–030400 (PGlite), jamais écrite à la
 //  main ; le banc w4-rechte-alle-rollen-pglite la compare.
 //
 //    node scripts/w4/rollen-tabelle.mjs --schreiben   (écrit la doc)
@@ -17,7 +17,7 @@ import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../.
 export const DOC = path.join(process.cwd(), "docs", "W4-RECHTE-EINHEIT.md");
 export const ANFANG = "<!-- >>> W4-ROLLEN-TABELLE (generiert: node scripts/w4/rollen-tabelle.mjs --schreiben) -->";
 export const ENDE = "<!-- <<< W4-ROLLEN-TABELLE -->";
-export const LETZTE = "20261028030200_w4_menue_gleich_recht.sql";
+export const LETZTE = "20261028030400_w4_administrator_sieht_alles.sql";
 const ERSTE = "20261028030000_w4_rechte_einheit.sql";
 
 // Les 16 valeurs de l'enum `rolle`, dans l'ordre de la matrice.
@@ -31,7 +31,7 @@ export const ROLLEN_16 = [
 ];
 const ART = { sonder: 0, schreiben: 1, ansicht: 2, lesen: 3 };
 
-/** La base W4 complète : toutes les migrations jusqu'à 030200 incluse. */
+/** La base W4 complète : toutes les migrations jusqu'à 030400 incluse. */
 export async function w4Datenbank() {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
@@ -75,7 +75,7 @@ if (process.argv[1] && import.meta.url.endsWith(path.basename(process.argv[1])))
   if (process.argv.includes("--schreiben")) {
     const md = fs.readFileSync(DOC, "utf8");
     const alt = tabelleAusDoc(md);
-    fs.writeFileSync(DOC, alt ? md.replace(alt, t) : md.trimEnd() + "\n\n## 8. Rolle × Recht (alle 16 Rollen, nach 030000–030200)\n\n" + t + "\n");
+    fs.writeFileSync(DOC, alt ? md.replace(alt, t) : md.trimEnd() + "\n\n## 8. Rolle × Recht (alle 16 Rollen, nach 030000–030400)\n\n" + t + "\n");
     console.log("geschrieben");
   } else console.log(tabelleAusDoc() === t ? "Tabelle = Datenbank" : "Tabelle WEICHT AB");
 }

@@ -1220,6 +1220,15 @@
       "tabelle:ansicht_rechte",
       "tabelle:rechte_katalog",
       "trigger:role_permissions.trg_rechte_katalog_nachziehen"
+    ],
+    "20261028030400": [
+      "funktion:interne_post_ist_absender(p_post uuid)",
+      "funktion:interne_post_ist_empfaenger(p_post uuid)",
+      "koerper:interne_post_ist_absender(p_post uuid)",
+      "koerper:interne_post_ist_empfaenger(p_post uuid)",
+      "policy:interne_post.interne_post_select",
+      "policy:interne_post_empfaenger.interne_post_empfaenger_select",
+      "policy:profiles.profiles_administrator_lesen"
     ]
   }
 }
