@@ -1,6 +1,6 @@
 // ============================================================
-//  27.10.2026 — L'IA DU JOSAN-ASSISTENT. Choix de Wilfrid : « Mistral via
-//  serveur », « Répondre + proposer ».
+//  27.10.2026 — L'IA DU JOSAN-ASSISTENT. Choix de Wilfrid : « Cloudflare
+//  Workers AI » (gratuit ; Mistral n'a pas de plan gratuit pour lui), « Répondre + proposer ».
 //
 //  Ce que le banc tient :
 //   ① ce qui sort de la maison est pseudonymisé : aucun nom de personne, de
@@ -110,10 +110,14 @@ describe("⑥ le Faktenraum reste sans réseau", () => {
   it("les fichiers nouveaux qui parlent au serveur vivent hors de lib/assistent", () => {
     const lies = (p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8");
     for (const p of ["src/lib/assistent/faktenraum.js", "src/lib/assistent/formulierung.js", "src/lib/assistent/geste.js"])
-      expect(lies(p)).not.toMatch(/lib\/ki|assistent\/ki|mistral/i);
+      expect(lies(p)).not.toMatch(/lib\/ki|assistent\/ki|mistral|cloudflare/i);
     expect(lies("src/lib/ki/pseudonym.js")).not.toMatch(/\bfetch\(|import /);
     const fn = lies("supabase/functions/assistent-ki/index.ts");
-    expect(fn).toContain('Deno.env.get("MISTRAL_API_KEY")');
+    expect(fn).toContain('Deno.env.get("CLOUDFLARE_AI_TOKEN")');
+    expect(fn).toContain('Deno.env.get("CLOUDFLARE_ACCOUNT_ID")');
+    expect(fn).toContain("/ai/v1/chat/completions");
+    expect(fn, "plus aucun appel ni secret Mistral").not.toMatch(/mistral/i);
+    expect(fn, "le jeton de déploiement n'est jamais celui de l'IA").not.toContain('Deno.env.get("CLOUDFLARE_API_TOKEN")');
     expect(fn).not.toMatch(/console\.(log|info)\([^)]*frage/);
   });
 });

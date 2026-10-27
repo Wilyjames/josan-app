@@ -1,5 +1,6 @@
-// Edge Function "assistent-ki" — 27.10.2026, choix de Wilfrid : « Mistral via
-// serveur », « Répondre + proposer ».
+// Edge Function "assistent-ki" — 27.10.2026, choix de Wilfrid : « Cloudflare
+// Workers AI » (gratuit, sur le compte Cloudflare déjà existant ; le premier
+// fournisseur choisi n'avait pas de plan gratuit pour lui), « Répondre + proposer ».
 //
 // UN métier : reformuler une phrase que le moteur local du Josan-Assistent n'a
 // pas comprise en une phrase de la maison (celles qu'il sait lire). Le modèle
@@ -11,9 +12,11 @@
 // pseudonym.js) : les noms de la maison sont des jetons « ⟦P1⟧ ». Cette
 // fonction ne journalise JAMAIS la phrase, ni ce que le modèle rend.
 //
-// Clé : MISTRAL_API_KEY (secret Supabase, posé par le propriétaire). Sans
-// elle : 503 « nicht eingerichtet », et l'appareil éteint l'appel pour la
-// session. Modèle : MISTRAL_MODEL (défaut mistral-small-latest).
+// Secrets Supabase, posés par le propriétaire : CLOUDFLARE_ACCOUNT_ID et
+// CLOUDFLARE_AI_TOKEN — un jeton DÉDIÉ, droit « Workers AI » seulement,
+// jamais celui du déploiement. Sans eux : 503 « nicht eingerichtet », et
+// l'appareil éteint l'appel pour la session. Modèle : KI_MODELL (défaut
+// ci-dessous). Quota gratuit épuisé (429) : l'appareil répond sans l'IA.
 // Confiance : tout profil AUTHENTIFIÉ et non désactivé. Plafond : 40 appels
 // par utilisateur et par dix minutes (par instance).
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -30,6 +33,18 @@ const MAX_FRAGE = 400, MAX_SATZ = 240, MAX_BEISPIELE = 40;
 const FENSTER_MS = 10 * 60 * 1000, PLAFOND = 40;
 const zaehler = new Map<string, number[]>();
 const JETON = /⟦[A-Z]\d{1,3}⟧/g;
+// Le modèle par défaut du catalogue Workers AI ; KI_MODELL le remplace sans
+// toucher au code (la liste vivante : GET /accounts/<id>/ai/models/search).
+const STANDARD_MODELL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
+
+// Le premier objet JSON de la réponse : les modèles ouverts entourent parfois
+// le JSON de texte ou d'une clôture ```json. Illisible : null (→ « unklar »).
+function jsonAus(inhalt: unknown): { art?: string; satz?: string } | null {
+  if (typeof inhalt !== "string") return null;
+  const a = inhalt.indexOf("{"), b = inhalt.lastIndexOf("}");
+  if (a < 0 || b <= a) return null;
+  try { const o = JSON.parse(inhalt.slice(a, b + 1)); return o && typeof o === "object" ? o : null; } catch { return null; }
+}
 
 const SYSTEM = [
   "Du bist der Übersetzer des Josan-Assistenten (Disposition einer Bahn-Sicherungsfirma).",
@@ -45,8 +60,9 @@ const SYSTEM = [
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ error: "POST attendu" }, 405);
-  const KEY = Deno.env.get("MISTRAL_API_KEY");
-  if (!KEY) return json({ error: "KI nicht eingerichtet" }, 503);
+  const KEY = Deno.env.get("CLOUDFLARE_AI_TOKEN");
+  const KONTO = (Deno.env.get("CLOUDFLARE_ACCOUNT_ID") || "").trim();
+  if (!KEY || !/^[0-9a-f]{32}$/i.test(KONTO)) return json({ error: "KI nicht eingerichtet" }, 503);
   try {
     const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
       { auth: { persistSession: false } });
@@ -81,13 +97,12 @@ Deno.serve(async (req) => {
     const zeit = setTimeout(() => ctl.abort(), 10000);
     let r: Response;
     try {
-      r = await fetch("https://api.mistral.ai/v1/chat/completions", {
+      r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${KONTO}/ai/v1/chat/completions`, {
         method: "POST", signal: ctl.signal,
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${KEY}` },
         body: JSON.stringify({
-          model: Deno.env.get("MISTRAL_MODEL") || "mistral-small-latest",
+          model: Deno.env.get("KI_MODELL") || STANDARD_MODELL,
           temperature: 0.1, max_tokens: 200,
-          response_format: { type: "json_object" },
           messages: [{ role: "system", content: SYSTEM }, { role: "user", content: nutzer }],
         }),
       });
@@ -97,7 +112,7 @@ Deno.serve(async (req) => {
     const daten = await r.json().catch(() => null);
     const inhalt = daten?.choices?.[0]?.message?.content;
     let a: { art?: string; satz?: string } | null = null;
-    try { a = typeof inhalt === "string" ? JSON.parse(inhalt) : null; } catch { a = null; }
+    a = jsonAus(inhalt);
     if (!a || a.art !== "umschreibung") return json({ art: "unklar" });
     const satz = String(a.satz ?? "").trim();
     // Le modèle n'invente pas de personne : un jeton que la question ne

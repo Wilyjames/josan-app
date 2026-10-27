@@ -1,6 +1,6 @@
 // ============================================================
-//  27.10.2026 — L'IA DU JOSAN-ASSISTENT (choix de Wilfrid : « Mistral via
-//  serveur », « Répondre + proposer »). CE QUI SORT DE LA MAISON.
+//  27.10.2026 — L'IA DU JOSAN-ASSISTENT (choix de Wilfrid : « Cloudflare
+//  Workers AI », « Répondre + proposer »). CE QUI SORT DE LA MAISON.
 //
 //  La décision 56 (« aucune donnée ne sort de la maison ») cède sur UN point,
 //  et un seul : la PHRASE de l'utilisateur, quand le moteur local ne l'a pas
