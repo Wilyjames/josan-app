@@ -69,7 +69,7 @@ const ANSICHT_DATEN = {
   wa: { kv: ["state:wa"], tab: ["whatsapp.select"] },
   msgs: { kv: ["state:msgs", "state:dispomsgs"], tab: [] },
   todosall: { kv: ["state:koordination", "state:todos"], tab: ["todos.uebersicht"] },
-  koord: { kv: ["state:koordination"], tab: [] }, ziele: { kv: ["state:ziele"], tab: [] },
+  koord: { kv: ["state:koordination"], tab: [] }, ziele: { kv: ["state:koordination"], tab: [] },
   ueberwachung: { kv: ["state:koordination"], tab: [] }, todos: { kv: ["state:todos"], tab: [] },
   qmcockpit: { kv: ["state:nichtkonformitaeten", "state:qm_freigaben"], tab: [] },
   abweichungen: { kv: ["state:nichtkonformitaeten"], tab: [] },
@@ -175,7 +175,8 @@ const WERTE = {
   "state:lohnsaetze": { "ma-2": { satz: 19 } },
 };
 // 27.10.2026 — clés « demo: » : mêmes règles (app_state_grundschluessel), aucune donnée réelle touchée.
-const SCHREIB_PROBE = ["state:notation", "state:fuhrpark", "state:material", "state:ziele", "state:anschlaege"];
+// 27.10.2026 — « ziele » vit dans state:koordination (pas de clé state:ziele) : hors sonde, voir A1 du document.
+const SCHREIB_PROBE = ["state:notation", "state:fuhrpark", "state:material", "state:anschlaege"];
 
 let db;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
@@ -370,12 +371,16 @@ describe("W4 · les 16 rôles contre Release 3.1", () => {
   it("A1 · mesuré : un profil hors Bereich écrit des clés sans ligne de schreibmatrix", async () => {
     expect(await schreibtZeile("material", "demo:state:notation")).toBe(true);
   });
-  it.fails("A1 · hoch : state:notation/fuhrpark/material/ziele/anschlaege nur für den Client-Bereich schreibbar", async () => {
-    const BEREICH = { "state:notation": "notation", "state:fuhrpark": "fuhrpark", "state:material": "material",
-      "state:ziele": "ziele", "state:anschlaege": "anschlaege" };
+  // 27.10.2026 — les Bereiche dont le client écrit vraiment la clé (RLS-Schreiben, 12436c2d7) :
+  // notation aussi par la Durchführung (bewertungEinmalig) et le plan ; fuhrpark/material aussi par
+  // la Verwaltung (mitarbeiterEntfernt) et la cascade Baustelle (plan).
+  it.fails("A1 · hoch : state:notation/fuhrpark/material/anschlaege nur für die schreibenden Bereiche", async () => {
+    const BEREICHE = { "state:notation": ["notation", "durchfuehrung", "plan"], "state:fuhrpark": ["fuhrpark", "verwaltung", "plan"],
+      "state:material": ["material", "verwaltung", "plan"], "state:anschlaege": ["anschlaege"] };
+    const darf = (d, k) => BEREICHE[k].some((b) => SCHREIB_BEREICHE[b].standard.includes(d));
     const durch = [];
     for (const k of SCHREIB_PROBE) for (const d of ALLE_PROFILE)
-      if (!SCHREIB_BEREICHE[BEREICH[k]].standard.includes(d) && await schreibtZeile(d, "demo:" + k)) durch.push(`${d}:${k}`);
+      if (!darf(d, k) && await schreibtZeile(d, "demo:" + k)) durch.push(`${d}:${k}`);
     expect(durch).toEqual([]);
   });
 
