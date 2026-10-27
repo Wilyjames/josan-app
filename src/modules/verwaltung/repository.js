@@ -27,7 +27,7 @@ import { queryClient } from "../../data/queryClient.js";
 import { backendFuer } from "../../data/backendFlag.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js";
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { befaehigungsFelder } from "../../lib/befaehigungen.js";
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
 // 11.09.2026 — le catalogue des fonctions est la SOURCE des Prüfungsscheine :
 // ajouter une fonction au Nachweis ajoutera son Schein (sauf si la table des
@@ -618,7 +618,7 @@ const kv = {
       warnungTage: warnungTage.length ? warnungTage : [...WARNUNG_STANDARD],
     };
     const alt = typ.id && S.dokumentTypen.find((t) => t.id === typ.id);
-    const neu = alt ? { ...alt, ...felder } : { id: typ.id || uid(), ...felder };
+    const neu = alt ? { ...alt, ...felder } : { id: typ.id || uid(), ...felder, ...(typ.ausNachweis ? { ausNachweis: true } : {}) };   // Dokumente & Befähigungen : un type né d'un Nachweis le reste
     await sSet(VERWALTUNG_KEY, {
       ...S,
       dokumentTypen: alt ? S.dokumentTypen.map((t) => (t.id === neu.id ? neu : t)) : [...S.dokumentTypen, neu],
@@ -781,7 +781,7 @@ const kv = {
       mitarbeiterId: dok.mitarbeiterId,
       typId: dok.typId,
       ausgestelltAm: dok.ausgestelltAm || null,
-      ablaufAm: dok.ablaufAm || null,
+      ablaufAm: dok.ablaufAm || null, ...befaehigungsFelder(dok),   // Dokumente & Befähigungen : le permis (nummer, klasse, privatAuto) et l'origine d'une pièce reprise
     };
     const sensibel = {
       dateiId: dok.dateiId || null,

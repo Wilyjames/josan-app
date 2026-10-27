@@ -14,7 +14,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
-import { dateLabel, berlinZeit, isoDay, heuteIso } from "../../../lib/dates.js";
+import { dateLabel, berlinZeit, isoDay, heuteIso } from "../../../lib/dates.js"; import { FS_TYP_ID } from "../../../lib/befaehigungen.js"; import { FuehrerscheinFelder, EingereichteNachweise } from "../BefaehigungFelder.jsx";
 import { clean, euro, prozent } from "../../../lib/format.js";
 import { prepFile, saveFile } from "../../../lib/files.js"; /* 23.10.2026 · Wortlaut : « visible etreouvrable..lorsquon clik dessus » — le geste d ouverture est celui de la maison, une fois */ import { useDateiAnsicht } from "../../../components/dateiAnsicht.js"; import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { sGet, ausstehendeSchreibungen } from "../../../lib/storage.js";
@@ -535,7 +535,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
               maison et pourrait contredire le Wochenplan. */}
           {maId && <MaDokumente vw={vw} maId={maId} mitarbeiter={mitarbeiter} toast={toast}
             akteur={akteur} unterzeichner={unterzeichner} rolle={rolle} darfRueckweg={darfRueckweg}
-            einstellungen={einstellungen} />}
+            einstellungen={einstellungen} qualis={qualis} />}
         </div>
       </section>
     </div>
@@ -953,7 +953,7 @@ export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle =
   );
 }
 
-export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichner = "", rolle = "", darfRueckweg = false,
+export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichner = "", rolle = "", darfRueckweg = false, qualis = null,
   einstellungen = null }) {
   //  Le repli `|| {}` fabriquait un objet NEUF a chaque rendu, ce qui faisait
   //  changer la dependance ci-dessous a chaque fois : la memorisation ne
@@ -1330,7 +1330,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
               </JosanWahl></label>
             <label className="lbl">{tt("Ausgestellt am")}
               <DatumFeld className="inp" value={form.ausgestelltAm || ""} onChange={(e) => setForm({ ...form, ausgestelltAm: e.target.value })} /></label>
-            <label className="lbl">{tt("Ablaufdatum (leer = unbefristet)")}
+            {form.typId === FS_TYP_ID && <FuehrerscheinFelder form={form} setForm={setForm} />}<label className="lbl">{tt("Ablaufdatum (leer = unbefristet)")}
               <DatumFeld className="inp" value={form.ablaufAm || ""} onChange={(e) => setForm({ ...form, ablaufAm: e.target.value })} /></label>
             {/* 04.09.2026, audit des champs — partout ailleurs dans la maison
                 une Notiz est une textarea : ce qu'on note sur un document ne
@@ -1352,12 +1352,12 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
         </div>
       )}
 
-      {!docs.length && <div className="empty vw-leer"><span className="empty-ic">📄</span>{tt("Noch keine Dokumente für diesen Mitarbeiter.")}</div>}
+      <EingereichteNachweise qualis={qualis} maId={maId} toast={toast} gesperrt={!!wacheFehler} />{!docs.length && <div className="empty vw-leer"><span className="empty-ic">📄</span>{tt("Noch keine Dokumente für diesen Mitarbeiter.")}</div>}
       <div className="kf-liste">
         {docs.map((d) => (
           <div key={d.id} data-anker="verwaltung.dokument" className={"kf-item " + statusInfo(d.status).farbe}>
             <div className="kf-item-h">
-              <b className="kf-item-t">{istMedizinisch(d.kategorie) ? "🔒 " : "📄 "}{d.typName}</b>
+              <b className="kf-item-t">{istMedizinisch(d.kategorie) ? "🔒 " : "📄 "}{d.typName}{d.fuehrerschein && d.fuehrerschein.nummer ? ` · ${tt("Klasse")} ${d.fuehrerschein.klasse || "B"} · ${d.fuehrerschein.nummer}` : ""}</b>
               {/* 11.09.2026 — LA PASTILLE DIT POUR QUOI. Un homme peut porter
                   plusieurs Prüfungsscheine ; « ⚠ Voraussetzung » sur chacun ne
                   distinguait pas celui qui ferme sa Schicht de Sipo de celui

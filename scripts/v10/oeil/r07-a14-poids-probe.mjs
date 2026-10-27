@@ -144,7 +144,7 @@ try {
       cible.click();
       return true;
     };
-    return clic("Dokumente & Scheine");
+    return clic("Dokumente & Befähigungen");
   });
   if (!okNav) throw new Error("onglet 'Dokumente & Scheine' introuvable au menu");
   const stab1 = await stabil(page);

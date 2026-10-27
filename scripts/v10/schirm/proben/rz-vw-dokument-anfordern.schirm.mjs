@@ -171,7 +171,7 @@ export const probe = {
       try {
         // ---------- acte 1 : « Dokument M06 à J-7 → nicht planbar » ----------
         const idJ7 = `${g.id}-j7-nicht-planbar`;
-        const navD = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+        const navD = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
         if (!navD.ok) {
           const motif = `écran « Dokumente & Scheine » hors d'atteinte : ${navD.grund || navD.aktiv}`;
           o.mesure(`geste:${idJ7}`, { navD });
