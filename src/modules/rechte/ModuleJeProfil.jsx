@@ -109,6 +109,8 @@ export default function ModuleJeProfil({ supabase, toast = () => {}, tt = (s) =>
             </ul>)}
           {vorschau.hinweise.map((h, i) => <div key={i} className="muted" style={{ fontSize: "0.85em" }}>{tt(h)}</div>)}
           <button className="btn-prim" disabled={!darf || !live || laeuft || !vorschau.aenderungen.length || !!fehler}
+            title={!darf ? tt("Nur der Administrator ändert Rechte") : !live ? tt("Server-Tabelle nicht geladen")
+              : laeuft ? tt("Wird gespeichert …") : fehler ? tt(fehler) : !vorschau.aenderungen.length ? tt("Keine Änderung") : ""}
             onClick={speichern} data-anker="module.speichern">{tt("Speichern")}</button>
         </div>)}
     </div>);
