@@ -8,22 +8,31 @@
 //  Akteur OHNE Profil-Code, den die Torwache als « hors session » liest. Nur
 //  Demo, keine Rechteänderung : die Matrix bleibt, wie sie ist.
 //
-//  Danach kehrt das aktive Profil zurück — aber nur, wenn die App es in der
-//  Zwischenzeit nicht selbst neu gesetzt hat (Profilwechsel während der
-//  Saat) : dann gilt das neue, und die Saat überschreibt es nicht.
+//  DIE APP SETZT DAS PROFIL MITTEN IN DER SAAT NEU (Browser-Probe, Etappe 3) :
+//  ihr Effekt hängt an den Dispo-Profilen (App.jsx), und die Saat schreibt
+//  genau diese. Ohne Gegenwehr liefen die letzten Schritte (zwillingKette)
+//  wieder unter dem Profil und wurden verweigert — je nach Takt, also nur
+//  manchmal. Ein Profil, das die App während der Saat setzt, wird daher
+//  GEMERKT und die System-Sitzung sofort wiederhergestellt ; am Ende gilt das
+//  zuletzt gesetzte Profil. Der Preis, ausgesprochen : was die Oberfläche in
+//  diesen Sekunden schreibt, schreibt sie ohne Profil — nur in der Demo.
 // ============================================================
-import { setVerlaufAkteur, verlaufAkteur } from "../verlauf.js";
+import { setVerlaufAkteur, verlaufAkteur, aufAkteur } from "../verlauf.js";
 
 export const SAAT_AKTEUR = Object.freeze({ name: "Demo-Saat", rolle: "System" });
 
 /** Spielt `fn` als System-Sitzung und setzt danach das aktive Profil zurück. */
 export async function alsSaatSitzung(fn) {
-  const vorher = verlaufAkteur();
+  let nachher = verlaufAkteur();
   setVerlaufAkteur(SAAT_AKTEUR);
-  const saat = verlaufAkteur();
+  // Ein Akteur mit Profil, gesetzt während der Saat : merken, Saat behalten.
+  // SAAT_AKTEUR hat keinen Profil-Code — setVerlaufAkteur ruft die Hörer
+  // dafür nicht, es gibt also keine Schleife.
+  const weg = aufAkteur((a) => { nachher = a; setVerlaufAkteur(SAAT_AKTEUR); });
   try {
     return await fn();
   } finally {
-    if (verlaufAkteur() === saat) setVerlaufAkteur(vorher);
+    weg();
+    setVerlaufAkteur(nachher);
   }
 }
