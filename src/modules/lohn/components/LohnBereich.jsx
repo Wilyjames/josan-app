@@ -76,7 +76,7 @@ import NachweisTab from "./NachweisTab.jsx";
 // Bloc 13 : les défauts ÜZ/NZ/SZ/FZ — placeholders de l'éditeur Konditionen.
 import { NACHWEIS_SAETZE_STANDARD } from "../nachweis.js";
 // n°104 : la grille Absenz × Vertragsart — quand l'absence est-elle payée ?
-import { VERTRAGSARTEN as VERTRAGS_KATALOG, absenzBezahlt } from "../../../lib/vertrag.js";
+import { VERTRAGSARTEN as VERTRAGS_KATALOG, absenzBezahlt } from "../../../lib/vertrag.js"; import { urlaubsentgelt13Wochen } from "../urlaubsentgelt.js";
 import { ZEIT_KATEGORIEN } from "../../../lib/funktionen.js";
 const ABSENZ_KATEGORIEN = ZEIT_KATEGORIEN.filter((z) => z.bezahlt);
 // Bloc 2.3 : Baustelle et Büro — deux calculs jamais mélangés.
@@ -423,7 +423,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     const schulungen = (vwQ.data && vwQ.data.schulungen) || [];
     const feiertage = (sd.zuschlaege && sd.zuschlaege.feiertage) || [];
     for (const ma of (sd.mitarbeiter || [])) {
-      const kats = kategorienAusDaten({ monat, ma, antraege, schulungen, feiertage, einsaetze });
+      const kats = kategorienAusDaten({ monat, ma, antraege, schulungen, feiertage, einsaetze, sd });
       // n°321 : cette carte est posée sous le nom des STAMMDATEN et demandée
       // (l. 396) sous le nom de la ligne de paie, qui vient de la cellule du
       // plan. Une espace de différence éteignait les puces `🤒 KRANK` et
@@ -1530,7 +1530,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
     if (!ma) return [];
     return kategorienVerlauf({ ma, antraege: antraegeQ.data || [],
       schulungen: (vwQ.data && vwQ.data.schulungen) || [],
-      feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze });
+      feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd });
   }, [antraegeQ.data, vwQ.data, sd, name, einsaetze]);
 
   const verlauf = useMemo(
@@ -1689,7 +1689,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
       // n°223 : la Vorlage-Serie voit aussi les fériés — mêmes sources que l'écran.
       const kategorienVon = (m) => kategorienAusDaten({ monat: m, ma, antraege,
         schulungen: (verwaltung && verwaltung.schulungen) || [], buero,
-        feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze });
+        feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd });
       const bk = (bkonfig || {})[ma.id];
       const bueroSoll = bk && +bk.stundenMonat > 0 ? +bk.stundenMonat : null;
       // n°275 : le PDF remis au Mitarbeiter est le MÊME document que l'écran —
@@ -1997,6 +1997,15 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
     A[vertragId] = { ...(A[vertragId] || {}), [katId]: bezahlt };
     setStammdaten({ ...sd, absenzRegeln: A });
   };
+  // 27.10.2026 · R3.2 F1 : l'option « Urlaubsentgelt 13 Wochen » — la règle
+  // d'abord, le témoin ensuite (S164-5).
+  const urlaubsentgeltSetzen = (an) => {
+    if (an === urlaubsentgelt13Wochen(sd)) return;
+    const neu = { ...sd }; if (an) neu.urlaubsentgelt = "13wochen"; else delete neu.urlaubsentgelt;
+    setStammdaten(neu);
+    journal("urlaubsentgelt_geaendert", { regel: "Urlaubsentgelt" },
+      an ? "8 Std. × Grundlohn" : "13-Wochen-Durchschnitt", an ? "13-Wochen-Durchschnitt" : "8 Std. × Grundlohn");
+  };
   const absenzStandard = (vertragId) => {
     const A = { ...(sd.absenzRegeln || {}) };
     delete A[vertragId];
@@ -2237,6 +2246,24 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
                 </tr>);
               })}</tbody>
             </table>
+          </div>
+          {/* 27.10.2026 · R3.2 F1 — décision du propriétaire : une ALTERNATIVE que la
+              Lohnbuchhaltung active ou non ; le standard reste 8 h × Grundlohn. */}
+          <div className="urlaubsentgelt-wahl" data-anker="lohn-urlaubsentgelt" style={{ marginTop: 12 }}>
+            <b>{tt("Urlaubsentgelt — womit wird ein Urlaubstag bezahlt?")}</b>
+            <label style={{ display: "block", marginTop: 6 }}>
+              <input type="radio" name="urlaubsentgelt" checked={!urlaubsentgelt13Wochen(sd)}
+                onChange={() => urlaubsentgeltSetzen(false)} />{" "}
+              <b>{tt("Standard: 8 Std. × Grundlohn")}</b>
+              {" — "}{tt("ein Urlaubstag wird wie ein normaler Arbeitstag ohne Zuschläge bezahlt (Grundlohn am Urlaubstag).")}
+            </label>
+            <label style={{ display: "block", marginTop: 4 }}>
+              <input type="radio" name="urlaubsentgelt" checked={urlaubsentgelt13Wochen(sd)}
+                onChange={() => urlaubsentgeltSetzen(true)} />{" "}
+              <b>{tt("Durchschnitt der letzten 13 Wochen (§ 11 BUrlG)")}</b>
+              {" — "}{tt("der Stundensatz eines Urlaubstags ist der durchschnittliche Verdienst pro bezahlter Stunde in den 13 Wochen vor Urlaubsbeginn: Grundlohn plus regelmäßige Zuschläge (Nacht, Sonntag, Feiertag), ohne Überstunden. Bezahlt werden weiter 8 Std. pro Urlaubstag. Nie weniger als der Grundlohn; ohne Einsätze in den 13 Wochen gilt der Grundlohn.")}
+            </label>
+            <div className="hint" style={{ marginTop: 4 }}>{tt("Beispiel: Grundlohn 18 €/Std., in den 13 Wochen davor viele Nachtschichten — Durchschnitt 21 €/Std. Standard: 8 × 18 € = 144 € pro Urlaubstag. Durchschnitt: 8 × 21 € = 168 € pro Urlaubstag. Die Zahl der Urlaubstage auf dem Urlaubskonto ändert sich dadurch nicht.")}</div>
           </div>
         </div>
       </section>

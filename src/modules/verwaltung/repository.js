@@ -2514,7 +2514,7 @@ const kv = {
     if (marken[j]) return { schonGebucht: true, jahr: j };
     await sSet(VERWALTUNG_KEY, { ...S, uebertragVerfallGebucht: { ...marken, [j]: new Date().toISOString() } });
     await spure({ aktion: "urlaub_uebertrag_verfallen", akteur: akteur || "System",
-      nachher: "verfallen", grund: "Restanspruch des Vorjahres verfällt am 30.03 (automatisch)",
+      nachher: "verfallen", grund: "Restanspruch des Vorjahres verfällt nach dem 31.03 (automatisch)",
       details: { jahr: j, betroffene } });
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     return { schonGebucht: false, jahr: j };

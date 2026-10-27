@@ -1822,7 +1822,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
     // où l'app retirait des jours de congé sans dire pourquoi. Le fait et sa
     // trace se produisent désormais le MÊME jour (marque anti-double : une
     // seule ligne par année, `uebertragVerfallBuchen`).
-    if (isoDay(now) < `${jahr}-03-30`) return;
+    if (isoDay(now) < uebertragVerfaelltAm(jahr)) return;   // 27.10.2026 (F3) : la même date que la règle — le 01.04
     if (verfallAufgehoben.current.has(jahr)) return;
     const betroffene = mitarbeiter
       .filter((m) => { const k = vw.urlaubKonto[m.id]; return k && +k.uebertrag > 0 && !uebertragGueltig(k, now); })
@@ -1934,7 +1934,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
           <button className="btn-ghost sm" onClick={() => vorlageRef.current && vorlageRef.current.click()}>📤 {tt("Vorlage hochladen")}</button>
           <input ref={vorlageRef} type="file" accept="application/pdf,image/*" style={{ display: "none" }} onChange={vorlageWaehlen}/>
         </div>
-        <div className="hint">{tt("Wird beim Mitarbeiter angezeigt. Anspruch-Standard: Vollzeit 24 · Teilzeit 12 Tage (aus dem Vertrag, von Hand änderbar). Übertrag aus dem Vorjahr verfällt am 30.03 — automatisch, einmal dokumentiert.")}</div>
+        <div className="hint">{tt("Wird beim Mitarbeiter angezeigt. Anspruch-Standard: Vollzeit 24 · Teilzeit 12 Tage (aus dem Vertrag, von Hand änderbar). Übertrag aus dem Vorjahr gilt bis 31.03 — am 01.04 verfällt er automatisch, einmal dokumentiert.")}</div>
 
         {/* ---------- n°73 : LE DOSSIER PRO MITARBEITER — d'abord ---------- */}
         <div className="ln-panel" style={{ marginTop: 10 }}>

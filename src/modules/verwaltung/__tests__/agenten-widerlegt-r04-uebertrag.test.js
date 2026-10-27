@@ -1,3 +1,4 @@
+// 27.10.2026 · R3.2 F3 — décision du propriétaire : le report vaut jusqu'au 31.03 inclus, il tombe le 01.04 (dates de ce banc décalées d'autant).
 // ============================================================
 //  03.09.2026 — REJEU DU REFUTE · R04
 //  « Le Verfall du 30.03 derive d'une annee que rien ne maintient »
@@ -71,9 +72,9 @@ describe("R04 · le 30 mars, mesure a la date", () => {
   const K = { anspruch: 30, genommen: 5, uebertrag: 4, jahr: 2026 };
 
   it("le report tient au 29.03, tombe le 30.03 — et l'echeance se NOMME", () => {
-    expect(uebertragVerfaelltAm(2026)).toBe("2026-03-30");
-    expect(uebertragGueltig(K, new Date("2026-03-29T23:00:00"))).toBe(true);
-    expect(uebertragGueltig(K, new Date("2026-03-30T00:00:00"))).toBe(false);
+    expect(uebertragVerfaelltAm(2026)).toBe("2026-04-01");
+    expect(uebertragGueltig(K, new Date("2026-03-31T23:00:00"))).toBe(true);
+    expect(uebertragGueltig(K, new Date("2026-04-01T00:00:00"))).toBe(false);
   });
 
   it("le 2 janvier suivant ne lui prend rien : il etait deja eteint le 30 mars", () => {
@@ -85,8 +86,8 @@ describe("R04 · le 30 mars, mesure a la date", () => {
   });
 
   it("`urlaubRest` raconte la MEME histoire : 29 le 29 mars, 25 ensuite", () => {
-    expect(urlaubRest(K, new Date("2026-03-29T09:00:00"), 30)).toBe(29);
-    expect(urlaubRest(K, new Date("2026-03-30T09:00:00"), 30)).toBe(25);
+    expect(urlaubRest(K, new Date("2026-03-31T09:00:00"), 30)).toBe(29);
+    expect(urlaubRest(K, new Date("2026-04-01T09:00:00"), 30)).toBe(25);
     expect(urlaubRest(K, new Date("2027-01-02T09:00:00"), 30)).toBe(25);
   });
 });

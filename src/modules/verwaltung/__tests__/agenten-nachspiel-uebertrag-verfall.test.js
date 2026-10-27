@@ -1,3 +1,4 @@
+// 27.10.2026 · R3.2 F3 — décision du propriétaire : le report vaut jusqu'au 31.03 inclus, il tombe le 01.04 (dates de ce banc décalées d'autant).
 // ============================================================
 //  03.09.2026 — NACHSPIEL (rejeu) · « Le Verfall du 30.03 dérive d'une année
 //  que rien ne maintient » (R04 ③).
@@ -79,17 +80,17 @@ describe("NACHSPIEL R04③ ⓑ — le report meurt-il au 1er janvier ?", () => {
       { anspruch: 24, genommen: 0, uebertrag: 5, jahr: 2026 }, "Verwaltung");
     const k = kontoAus();
     expect(k.jahr).toBe(2026);
-    expect(uebertragVerfaelltAm(2026)).toBe("2026-03-30");
+    expect(uebertragVerfaelltAm(2026)).toBe("2026-04-01");
 
     // Les quatre dates qui comptent, sur le compte RELU du magasin.
-    expect(uebertragGueltig(k, new Date("2026-03-29T23:00:00")), "le 29.03 : vivant").toBe(true);
-    expect(uebertragGueltig(k, new Date("2026-03-30T00:00:00")), "le 30.03 : éteint").toBe(false);
+    expect(uebertragGueltig(k, new Date("2026-03-31T23:00:00")), "le 29.03 : vivant").toBe(true);
+    expect(uebertragGueltig(k, new Date("2026-04-01T00:00:00")), "le 30.03 : éteint").toBe(false);
     expect(uebertragGueltig(k, new Date("2026-12-31T23:00:00")), "le 31.12 : DÉJÀ éteint").toBe(false);
     expect(uebertragGueltig(k, new Date("2027-01-02T09:00:00")), "le 02.01 : rien de neuf").toBe(false);
 
     // Et le solde raconte la même histoire — c'est lui qu'on lit à l'écran.
-    expect(urlaubRest(k, new Date("2026-03-29T23:00:00"))).toBe(29);
-    expect(urlaubRest(k, new Date("2026-03-30T00:00:00"))).toBe(24);
+    expect(urlaubRest(k, new Date("2026-03-31T23:00:00"))).toBe(29);
+    expect(urlaubRest(k, new Date("2026-04-01T00:00:00"))).toBe(24);
     expect(urlaubRest(k, new Date("2026-12-31T23:00:00"))).toBe(24);
     expect(urlaubRest(k, new Date("2027-01-02T09:00:00"))).toBe(24);
   });

@@ -1329,13 +1329,13 @@ export function jahresUebergang(konto, jahr) {
 /** Date de remise à zéro du Übertrag pour un Jahr donné : LE 30 MARS.
  *  « Remis à zéro le 30 mars » = le 30, c'est déjà zéro — le report se
  *  prend jusqu'au 29 inclus. */
-export function uebertragVerfaelltAm(jahr) { return `${jahr}-03-30`; }
-/** Le Übertrag est-il encore valable (avant le 30.03 du Jahr du compte) ? */
+export function uebertragVerfaelltAm(jahr) { return `${jahr}-04-01`; }   // 27.10.2026 (R3.2, F3, décision du propriétaire) : le report vaut JUSQU'AU 31.03 inclus — le 01.04, c'est zéro
+/** Le Übertrag est-il encore valable (jusqu'au 31.03 inclus du Jahr du compte) ? */
 export function uebertragGueltig(konto, now = new Date()) {
   const k = konto || {};
   if (!(+k.uebertrag > 0)) return false;
   const jahr = k.jahr || now.getFullYear();
-  return new Date(now) < new Date(`${jahr}-03-30T00:00:00`);
+  return new Date(now) < new Date(`${uebertragVerfaelltAm(jahr)}T00:00:00`);
 }
 export function urlaubFehler(k) {
   for (const f of ["anspruch", "genommen", "uebertrag"]) {

@@ -1,3 +1,4 @@
+// 27.10.2026 · R3.2 F3 — décision du propriétaire : le report vaut jusqu'au 31.03 inclus, il tombe le 01.04 (dates de ce banc décalées d'autant).
 // ------------------------------------------------------------
 //  R04 · URLAUB, KRANK ET COMPTEURS — CE QUE LA MESURE A TROUVÉ ENCORE OUVERT.
 //
@@ -193,9 +194,9 @@ describe("R04 · A13 — l'approbation et le storno face au Verlauf", () => {
 describe("R04 · A4/A12 — le 30.03 est un déclencheur DATÉ (Wortlaut 144)", () => {
   it("mesure de contrôle : avec son année, le report tient jusqu'au 29 et tombe le 30", () => {
     const k = { uebertrag: 5, jahr: 2026 };
-    expect(uebertragGueltig(k, new Date("2026-03-29T23:00:00"))).toBe(true);
-    expect(uebertragGueltig(k, new Date("2026-03-30T00:00:00"))).toBe(false);
-    expect(uebertragVerfaelltAm(2026)).toBe("2026-03-30");
+    expect(uebertragGueltig(k, new Date("2026-03-31T23:00:00"))).toBe(true);
+    expect(uebertragGueltig(k, new Date("2026-04-01T00:00:00"))).toBe(false);
+    expect(uebertragVerfaelltAm(2026)).toBe("2026-04-01");
   });
 
   it("un compte sans Übertrag ne consulte jamais l'horloge : la garde sort avant le repli", () => {
@@ -223,16 +224,16 @@ describe("R04 · A4/A12 — le 30.03 est un déclencheur DATÉ (Wortlaut 144)", 
 
   it("le report appartient à SON année : le 1er janvier ne lui prend rien, le 30 mars l'avait déjà pris", () => {
     const k = { uebertrag: 5, jahr: 2026 };
-    expect(uebertragGueltig(k, new Date("2026-03-29T23:00:00")), "veille du terme : vivant").toBe(true);
-    expect(uebertragGueltig(k, new Date("2026-03-30T00:00:00")), "son terme, à sa date").toBe(false);
+    expect(uebertragGueltig(k, new Date("2026-03-31T23:00:00")), "veille du terme : vivant").toBe(true);
+    expect(uebertragGueltig(k, new Date("2026-04-01T00:00:00")), "son terme, à sa date").toBe(false);
     expect(uebertragGueltig(k, new Date("2026-12-31T23:00:00")), "déjà éteint AVANT le changement d'année").toBe(false);
     expect(uebertragGueltig(k, new Date("2027-01-02T09:00:00")), "le 2 janvier ne retire donc rien").toBe(false);
   });
 
   it("et le solde AFFICHÉ raconte la même histoire : la perte est datée du 30 mars, pas du 1er janvier", () => {
     const k = { anspruch: 24, genommen: 0, uebertrag: 5, jahr: 2026 };
-    expect(urlaubRest(k, new Date("2026-03-29T23:00:00")), "24 + 5 tant que le report tient").toBe(29);
-    expect(urlaubRest(k, new Date("2026-03-30T00:00:00")), "le 30 mars, le report tombe").toBe(24);
+    expect(urlaubRest(k, new Date("2026-03-31T23:00:00")), "24 + 5 tant que le report tient").toBe(29);
+    expect(urlaubRest(k, new Date("2026-04-01T00:00:00")), "le 30 mars, le report tombe").toBe(24);
     expect(urlaubRest(k, new Date("2026-12-31T23:00:00")), "le 31 décembre : rien à perdre, c'est déjà 24").toBe(24);
     expect(urlaubRest(k, new Date("2027-01-02T09:00:00")), "aucun jour ne s'évapore au changement d'année").toBe(24);
   });

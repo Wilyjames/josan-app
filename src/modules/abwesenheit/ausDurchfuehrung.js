@@ -13,10 +13,9 @@
 //  l'état frais, et une Krankmeldung déjà posée sur ce jour (ouverte ou
 //  accordée) ne se double pas.
 // ============================================================
-import { sSet } from "../../lib/storage.js";
 import { clean } from "../../lib/format.js";
 import { notificationsRepository } from "../notifications/repository.js";
-import { abwesenheitTor, ABWESENHEIT_KEY } from "./repository.js";
+import { abwesenheitTor } from "./repository.js";
 
 /** Rend `{ angelegt, antrag, grund }` — `angelegt: false` quand une absence
  *  couvre déjà ce jour (ou que le jour n'est pas une date). */
@@ -29,13 +28,20 @@ export async function krankAusDurchfuehrung({ name, maId = null, tag, akteur = n
     quelle: "durchfuehrung", erstellt: new Date().toISOString(),
     detail: "Durchführung: Krank gemeldet — zu klären" + (clean(baustelle) ? ` (${clean(baustelle)})` : "")
       + (clean(akteur) ? ` · erfasst von ${clean(akteur)}` : "") };
-  const tor = await abwesenheitTor.erfassen({ neu,
-    schreibe: async (liste) => { await sSet(ABWESENHEIT_KEY, liste); return true; } });
-  if (!tor.ok) return { angelegt: false, grund: tor.konflikt ? "schon erfasst" : "nicht geschrieben" };
+  // La porte des absences a sa garde (`abwesenheit`) : un profil qui constate
+  // sans pouvoir poser d'absence (Teamleiter) est refusé — la Verwaltung est
+  // alors sonnée quand même, pour qu'elle la saisisse elle-même.
+  let tor = null;
+  try { tor = await abwesenheitTor.ausDurchfuehrungErfassen({ neu }); }
+  catch (e) { console.warn("[abwesenheit] Krank aus Durchführung", e); }
+  if (tor && !tor.ok && tor.konflikt) return { angelegt: false, grund: "schon erfasst" };
+  const angelegt = !!(tor && tor.ok && !tor.doppelt);
   await notificationsRepository.sende({ an: "dispo:verwaltung", typ: "krank_aus_durchfuehrung",
-    prioritaet: "wichtig", id: "krank-aus-durchfuehrung:" + neu.id,
+    prioritaet: "wichtig", id: "krank-aus-durchfuehrung:" + (angelegt ? neu.id : `${wer}:${t}`),
     titel: "Krank gemeldet (Durchführung) — Krankmeldung klären",
-    text: `${wer}: ${t} — die Schicht ist als „Krank gemeldet“ nicht durchgeführt. Die Krankmeldung wartet auf Bestätigung (erst dann Lohnfortzahlung, AU anfordern).`,
+    text: `${wer}: ${t} — die Schicht ist als „Krank gemeldet“ nicht durchgeführt. `
+      + (angelegt ? "Die Krankmeldung wartet auf Bestätigung (erst dann Lohnfortzahlung, AU anfordern)."
+        : "Bitte die Krankmeldung erfassen (sie konnte nicht automatisch angelegt werden)."),
     ziel: { view: "antr" } }).catch(() => {});
-  return { angelegt: true, antrag: neu };
+  return { angelegt, antrag: angelegt ? neu : null };
 }

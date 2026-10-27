@@ -48,7 +48,7 @@
 //  le journal, avant la cloche : c'est ce que S25 et S36 exigent d'elle. Ce
 //  qu'elle perd, c'est le dernier mot.
 // ============================================================
-import { sGet, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { abwesenheitUeberschneidung, abwesenheitDatumFehler } from "./logic.js";
 import { ueberschneidungVerdikt } from "../antraege/logic.js";
@@ -153,6 +153,14 @@ const kv = {
       : x));
     return { ok: await durchSchreiber(schreibe, liste), rueckfrage: false,
       verdikt: null, konflikt: null, antrag: a, antraege: liste, fehlt: false };
+  },
+
+  /** 27.10.2026 · R3.2 F9 — la Krankmeldung « zu klären » née d'un constat de
+   *  Durchführung (modules/abwesenheit/ausDurchfuehrung.js). Pas d'écran, donc
+   *  pas de `setAntraege` : la porte tient ici la plume elle-même — DANS sa
+   *  file et sous sa garde (`abwesenheit`), jamais par un chemin à côté. */
+  async ausDurchfuehrungErfassen({ neu } = {}) {
+    return kv.erfassen({ neu, schreibe: async (liste) => { await sSet(ABWESENHEIT_KEY, liste); return true; } });
   },
 };
 

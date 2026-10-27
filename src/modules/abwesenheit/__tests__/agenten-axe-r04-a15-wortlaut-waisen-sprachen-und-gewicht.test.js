@@ -1,3 +1,4 @@
+// 27.10.2026 · R3.2 F3 — décision du propriétaire : le report vaut jusqu'au 31.03 inclus, il tombe le 01.04 (dates de ce banc décalées d'autant).
 // ============================================================
 //  03.09.2026 — R04 · BATTERIE V10, AXES A8 (les six langues), A9 (l'écran),
 //  A10 (orphelins et cascades), A14 (le poids) et A15 (les clauses du
@@ -105,9 +106,9 @@ describe("R04 · A15 — les sept entrées du Wortlaut revendiquées, une par un
     // TRANCHE PAR WILFRID. L app etait juste (uebertragVerfaelltAm ->
     // ${jahr}-03-30, coherent en 3 endroits). C est la spec de campagne qui
     // portait 31.03 ; corrigee. »
-    for (const j of [2025, 2026, 2027]) expect(uebertragVerfaelltAm(j)).toBe(`${j}-03-30`);
-    expect(uebertragGueltig({ uebertrag: 5, jahr: 2026 }, new Date("2026-03-29T23:59:59"))).toBe(true);
-    expect(uebertragGueltig({ uebertrag: 5, jahr: 2026 }, new Date("2026-03-30T00:00:01"))).toBe(false);
+    for (const j of [2025, 2026, 2027]) expect(uebertragVerfaelltAm(j)).toBe(`${j}-04-01`);
+    expect(uebertragGueltig({ uebertrag: 5, jahr: 2026 }, new Date("2026-03-31T23:59:59"))).toBe(true);
+    expect(uebertragGueltig({ uebertrag: 5, jahr: 2026 }, new Date("2026-04-01T00:00:01"))).toBe(false);
     // Et JAMAIS le 31 : la spec de campagne avait tort, l'app a raison.
     expect(uebertragVerfaelltAm(2026)).not.toBe("2026-03-31");
   });

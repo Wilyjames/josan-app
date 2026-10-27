@@ -1031,7 +1031,7 @@ export const AKTION_LABEL = {
   //  au-dessus, marquées historiques : le Verlauf de production en porte
   //  depuis le 17.08.
   // ----------------------------------------------------------
-  absenz_regel_geaendert: "Abwesenheitsregel geändert",
+  absenz_regel_geaendert: "Abwesenheitsregel geändert", urlaubsentgelt_geaendert: "Urlaubsentgelt-Regel geändert",
   absenz_regeln_standard: "Abwesenheitsregeln zurückgesetzt",
   lohn_regel_geaendert: "Lohnregel geändert",
   nachweis_satz_geaendert: "Nachweissatz geändert",

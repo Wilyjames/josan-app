@@ -78,6 +78,24 @@ Regeln, die für alle Wege gelten:
 - **F1–F7, F10:** Der Koordinator fragt den Inhaber. Bis dahin bleibt das heutige Verhalten.
 - **F1/F2:** Abstimmung mit dem Feature-Agenten Stundenkonto (session_01HeR8qWXwKL3N1sp5PwhoLX).
 
+
+### Entscheide des Inhabers (27.10., per Koordinator) — umgesetzt bzw. belassen
+
+| # | Entscheid | Stand im Code |
+|---|---|---|
+| F1 | Urlaubsentgelt nach § 11 BUrlG (13-Wochen-Durchschnitt, regelmäßige Zuschläge ja, Überstunden nein), **als Alternative**. Standard bleibt 8 h × Grundlohn. | Schalter unter Lohn → Konditionen → „Absenzen & Lohn“ → „Urlaubsentgelt“ (`sd.urlaubsentgelt = "13wochen"`, sonst Standard), mit Erklärung und Rechenbeispiel für die Lohnbuchhaltung. Jede Änderung wird im Verlauf protokolliert (`urlaubsentgelt_geaendert`). Rechnung: `lohn/urlaubsentgelt.js` `urlaubStundensatz` (Details unter der Tabelle). |
+| F2 / F7 | Lohnfortzahlung unverändert (nur Vollzeit, unbegrenzt) | nicht geändert |
+| F3 / F10 | Werktage Mo–Fr; Übertrag gilt bis 31.03 (statt 30.03) | `uebertragVerfaelltAm` = 01.04, `uebertragGueltig` bis 31.03 einschließlich; Texte (MA-Ansicht, Verwaltung, Verlauf) angepasst |
+| F4 / F5 / F6 | keine Präferenz → heutiges Verhalten | nicht geändert, hier dokumentiert |
+
+Rechnung F1 (`urlaubStundensatz`):
+- Satz je bezahlter Stunde = (Grundlohn + Zuschläge) geteilt durch die bezahlten Stunden der 91 Tage vor dem ersten Urlaubstag.
+- Gerechnet wird je Einsatz über `lohnVoll`, dieselbe Rechnung wie in der Lohnabrechnung.
+- Stunden je Urlaubstag bleiben 8, denn es gibt kein Tagessoll (Feature-Agent Stundenkonto).
+- Der Satz liegt nie unter dem Grundlohn am Urlaubsbeginn. Ohne Einsätze im Zeitraum gilt der Grundlohn.
+- Überstunden fließen nicht ein, weil der Durchschnitt je Stunde gebildet wird, nicht über die Menge der Stunden; einen Überstundenzuschlag gibt es in der Maison nicht.
+- Gelesen werden die Einsätze, die der Aufrufer geladen hat (`einsaetze`). Fehlen Wochen, zählt nur, was geladen ist.
+
 ## 5. Code
 
 - `src/modules/abwesenheit/wirkung.js` — die eine Wirkung:
@@ -102,7 +120,7 @@ Regeln, die für alle Wege gelten:
 |---|---|---|---|
 | F1 | Urlaubsentgelt | 8 h × Grundlohn am Tag, ohne Zuschläge; Teilzeit ebenfalls 8 h | § 11 BUrlG: Durchschnitt der letzten 13 Wochen, mindestens Vertragsstunden/Tag (Stundenkonto-Agent: Soll je Vertrag) |
 | F2 | Lohnfortzahlung Krankheit | nur Vollzeit bezahlt (`krankBezahlt = istVollzeit`), unbegrenzt | EFZG: alle Verträge nach 4 Wochen Beschäftigung, höchstens 6 Wochen je Erkrankung |
-| F3 | Übertrag | verfällt am 30.03 (Q-Entscheid) | gesetzlich 31.03; bestätigen oder belassen |
+| ~~F3~~ (entschieden: bis 31.03) | Übertrag | verfällt am 30.03 (Q-Entscheid) | gesetzlich 31.03; bestätigen oder belassen |
 | F4 | Halbe Urlaubstage | nur im Büro-Kalender, nicht in `state:antraege`, Konto und Plan | Feld `halbtag` nur bei eintägigem Urlaub; Konto 0,5; Lohn 50 % der Tagesstunden; Plan: Tag bleibt gesperrt |
 | F5 | Fortbildung / Sonstiges (Urlaubs-Art) | Konto: nicht angerechnet. Lohn: bezahlt wie Urlaub | Fortbildung bezahlt (wie UP), Sonstiges: Entscheid |
 | F6 | Feiertag im Urlaub, Baustelle | Lohn zahlt den Tag als Urlaub (8 h), das Konto zählt ihn nicht mehr | Feiertagsvergütung (EFZG § 2) als „Feiertag“ zahlen, oder nach Inhaber-Regel (nur gearbeitet) gar nicht — Entscheid |
