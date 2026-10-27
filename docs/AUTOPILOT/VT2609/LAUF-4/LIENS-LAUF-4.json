@@ -1,5 +1,5 @@
 {
-  "erzeugtAm": "2026-10-27T17:07:13.868Z",
+  "erzeugtAm": "2026-10-27T17:44:20.741Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -319,6 +319,30 @@
       "profiles",
       "role_permissions",
       "tabellen_klassen"
+     ]
+    },
+    "dokument_setzen": {
+     "schreibt": [
+      "app_state",
+      "app_state_bereich_override",
+      "app_state_ma_dateiautor",
+      "app_state_signal",
+      "event_idempotenz",
+      "event_log",
+      "eventlog_archiv_marken",
+      "kv_dateien_stand",
+      "rechte_katalog",
+      "role_permissions"
+     ],
+     "liest": [
+      "app_state_dispo_profil",
+      "app_state_feldgruppe",
+      "app_state_feldprojektion",
+      "app_state_ma_schalter",
+      "app_state_ma_schreibregel",
+      "app_state_teilrecht",
+      "mitarbeiter",
+      "profiles"
      ]
     },
     "eigene_mitarbeiter_id": {
@@ -874,7 +898,7 @@
    },
    "serveur": {
     "migrations": "supabase/migrations/*.sql",
-    "fonctions": 532,
+    "fonctions": 533,
     "triggers": 372,
     "note": "les tables écrites par un rpc sont une borne haute statique : les branches et les clauses when des triggers ne sont pas évaluées ; ueberTrigger marque la table atteinte seulement par un trigger"
    },
@@ -920,9 +944,9 @@
     "ouvert": 0,
     "regle": "une fonction à un côté vide reçoit son lien, son geste au Drehbuch, ou une ligne motivée dans EXCLUSIONS-PHASE-B.md ; ouvert = hors classe, ou classée trou-du-releve"
    },
-   "sites": 1755,
+   "sites": 1756,
    "sitesNonResolus": 34,
-   "ecrituresHorsPortes": 87,
+   "ecrituresHorsPortes": 88,
    "rayesSignes": 1,
    "liensSansEcran": 511,
    "liensSansEcranParHypothese": {
@@ -37984,6 +38008,16 @@
       "datei": "src/lib/baustelleCascade.js",
       "zeile": 1674,
       "einheit": "baustelleSidecarsLoeschen"
+     }
+    ]
+   },
+   {
+    "fait": "rpc:dokument_setzen",
+    "orte": [
+     {
+      "datei": "src/supabase.js",
+      "zeile": 803,
+      "einheit": "<module>"
      }
     ]
    },

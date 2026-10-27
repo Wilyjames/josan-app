@@ -1472,6 +1472,11 @@
       "funktion:chatindex_folgen()",
       "koerper:chatindex_folgen()",
       "trigger:app_state.trg_97_chatindex_folgen"
+    ],
+    "20261029160200": [
+      "funktion:dokument_setzen(p_key text, p_dok jsonb, p_version bigint)",
+      "koerper:dokument_setzen(p_key text, p_dok jsonb, p_version bigint)",
+      "koerper:kvs_dokumente(p_alt text, p_neu text, p_version bigint, p_key text)"
     ]
   }
 }
