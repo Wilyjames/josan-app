@@ -309,7 +309,7 @@ export function kostenInventar({ kostenPositionen = [], einstellungen = null,
   periode = null, ankerIso = new Date(), satzBasis = {} } = {}) {
   const modell = kostenmodell(einstellungen);
   const alle = periode
-    ? satzEinmalJePeriode(expandRecurring(kostenPositionen || [], { bis: kostenHorizont(periode, ankerIso) }).filter((kp) => !kp || !kp.datum || inPeriode(kp.datum, periode, ankerIso)))
+    ? positionenDerPeriode(expandRecurring(kostenPositionen || [], { bis: kostenHorizont(periode, ankerIso) }), periode, ankerIso)
     : (kostenPositionen || []);
   const kats = [...new Set([...Object.keys(KOSTENMODELL_STANDARD), ...Object.keys(modell),
     ...alle.map(modellSchluessel)])];
@@ -740,6 +740,59 @@ export function satzEinmalJePeriode(positionen = []) {
   });
 }
 
+// ============================================================
+//  27.10.2026 R3.3 INHABER-ENTSCHEID (Etappe 2, Punkt 3) — MONATSPOSTEN
+//  TAGEWEISE AUF DIE PERIODE.
+//
+//  Un poste MENSUEL (loyer Unterkunft, part mensuelle d'une Versicherung,
+//  coût récurrent « monatlich ») portait la date du 1er (ou de l'échéance) :
+//  la semaine qui contenait ce jour portait le mois ENTIER, les autres rien.
+//  Désormais il se répartit au jour près sur sa fenêtre (son mois, ou son
+//  von/bis s'il en porte) : la période reçoit la part de ses jours.
+//  Centgenau : part = round(ct·fin/N) − round(ct·début/N) — des périodes
+//  voisines se recollent exactement au montant du mois.
+// ============================================================
+const ISO_RE = /^\d{4}-\d{2}-\d{2}$/;
+const tagNr = (iso) => { const [y, m, d] = iso.split("-").map(Number); return Math.round(Date.UTC(y, m - 1, d) / 86400000); };
+const isoVonTagNr = (n) => new Date(n * 86400000).toISOString().slice(0, 10);
+function monatsFenster(datum) {
+  const [y, m] = String(datum).slice(0, 7).split("-").map(Number);
+  if (!y || !m) return null;
+  return { von: `${y}-${p2(m)}-01`, bis: `${y}-${p2(m)}-${p2(new Date(y, m, 0, 12).getDate())}` };
+}
+/** La fenêtre de répartition d'une position, ou null (elle compte par datum). */
+export function anteilsFenster(kp) {
+  if (!kp || kp.satzModus === "satz") return null;
+  const monatlich = kp.monatsposten === true || kp.rhythmus === "monatlich";
+  if (!monatlich) return null;
+  const von = clean(kp.von), bis = clean(kp.bis);
+  if (ISO_RE.test(von) && ISO_RE.test(bis) && von <= bis) return { von, bis };
+  return kp.datum ? monatsFenster(kp.datum) : null;
+}
+/** Les positions de la période, chacune avec SA part (même règle partout :
+ *  Rentabilität, Kosten-Inventar). Le reste : filtre par datum, comme avant. */
+export function positionenDerPeriode(positionen = [], periode, ankerIso) {
+  const pf = periodenFenster(periode, ankerIso);
+  const out = [];
+  for (const kp of positionen || []) {
+    const f = pf && anteilsFenster(kp);
+    if (!f) {
+      if (!kp || !kp.datum || inPeriode(kp.datum, periode, ankerIso)) out.push(kp);
+      continue;
+    }
+    const a = tagNr(f.von), b = tagNr(f.bis) + 1, n = b - a;
+    const s = Math.max(a, tagNr(pf.von)), e = Math.min(b, tagNr(pf.bis) + 1);
+    if (!(n > 0) || e <= s) continue;
+    if (s === a && e === b) { out.push(kp); continue; }
+    const gesamtCt = ct(kp.betrag);
+    const teilCt = Math.round(gesamtCt * (e - a) / n) - Math.round(gesamtCt * (s - a) / n);
+    const teil = { ...kp, betrag: eur2(teilCt), anteilTage: e - s, anteilVonTagen: n };
+    if (clean(kp.von) && clean(kp.bis)) { teil.von = isoVonTagNr(s); teil.bis = isoVonTagNr(e - 1); }
+    out.push(teil);
+  }
+  return satzEinmalJePeriode(out);
+}
+
 export function positionBetragCt(kp, satzBasis = {}) {
   if (kp && kp.satzModus === "satz") {
     const basis = kp.einheit === "einsatz" ? (satzBasis.einsatz || 0) : (satzBasis.einsatztag || 0);
@@ -898,7 +951,7 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
   // Les Baustellen connues, pour résoudre une A-Nummer en nom de chantier.
   const bekannt = [...bs.values()].map((z) => ({ baustelle: z.baustelle, anr: z.anr }));
   let nichtUmgelegtCt = 0;
-  for (const kp of satzEinmalJePeriode((kostenPositionen || []).filter((x) => !x.datum || inPeriode(x.datum, periode, ankerIso)))) {
+  for (const kp of positionenDerPeriode(kostenPositionen, periode, ankerIso)) {   // 27.10.2026 R3.3 E2 (3) : la part de la période
     const eff = effektiveZuordnung(kp, decisions[kp.id], modell, bekannt);
     // Gemeinkosten : réglés pour ne peser sur AUCUN chantier. On les compte à
     // part — un montant écarté doit rester visible, jamais s'évaporer.
