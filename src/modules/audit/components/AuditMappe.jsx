@@ -433,7 +433,12 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
           <section className="amp-teil" data-anker="auditmappe.kette">
             <h4 className="amp-h4"><span className="amp-n" aria-hidden="true">2</span>{tt("Nachweiskette")}</h4>
             {!ketten.length ? <p className="amp-leer">{tt("Noch kein Umfang festgelegt.")}</p> : null}
-            <ul className="amp-baustellen">
+            {/* R3.3 : la liste porte la MAPPE comme clef. Sans elle, changer
+                de mappe gardait le formulaire Gleissicherung d une A-Nummer
+                commune avec sa saisie non enregistree, et « Speichern » la
+                posait dans l AUTRE mappe. Une nouvelle version de la meme
+                mappe ne remonte rien (S093-1). */}
+            <ul className="amp-baustellen" key={mappe.id}>
               {ketten.map((k) => {
                 const auf = (offen === null ? ketten[0] && ketten[0].aNummer : offen) === k.aNummer;
                 return (

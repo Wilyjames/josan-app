@@ -156,7 +156,7 @@ const jetzt = () => new Date().toISOString();
 const schichtSchluessel = (ref) => {
   const o = schichtOrt(ref);
   return o ? `${o.weekTag}|${o.block}|${o.tag}` : null;
-};
+}; const zeileVon = (ref) => (ref && typeof ref === "object" && ref.pi != null && ref.pi !== "" && Number.isFinite(+ref.pi) ? +ref.pi : null); const gleicheTauschCase = (r1, r2) => { const k = schichtSchluessel(r1); if (!k || k !== schichtSchluessel(r2)) return false; const p1 = zeileVon(r1), p2 = zeileVon(r2); return p1 == null || p2 == null || p1 === p2; };   // R3.3 : la même case = même Schicht ET même ligne du Kasten (deux hommes de la même équipe ne se bloquent plus) ; une référence ancienne sans `pi` reste comparée au bloc
 
 /** À qui l'on rend compte d'une demande tombée : celui qui l'aurait tranchée
  *  (n°96 — Tausch → Einsatzleitung, Vorschuss → Verwaltung/GF). */
@@ -166,7 +166,7 @@ const entscheiderAdresse = (typ) =>
 /** LES CLOCHES SEMÉES PAR LE CYCLE D'UNE DEMANDE — la liste du n°Q33
  *  (`antragLoeschen`), réutilisée telle quelle : une demande tombée est un
  *  fait réglé, exactement comme une demande supprimée. */
-const zyklusMeldungen = (id) => ["antrag:" + id, "antrag:" + id + ":lohn",
+const zyklusMeldungen = (id) => ["antrag:" + id, "antrag:" + id + ":lohn", "antrag:" + id + ":gf",
   "tausch-anfrage:" + id, "tausch-kollege:" + id, "tausch-entscheiden:" + id,
   "tausch-umsetzen:" + id, "antrag-lohn:" + id, "antrag-rueckfrage:" + id];
 
@@ -355,7 +355,7 @@ const kv = {
     //  `!x.geloescht` est celui que `antraegeEntfallenLassen` (l.187) applique
     //  déjà à la même question.
     if (schluessel && S.antraege.some((x) => x && x.typ === "tausch" && !x.geloescht
-      && antragOffen(x.status) && schichtSchluessel(x.schichtRef) === schluessel))
+      && antragOffen(x.status) && gleicheTauschCase(x.schichtRef, a.schichtRef)))
       throw new Error(SCHICHT_HAT_SCHON_ANTRAG);
     const neu = {
       id: a.id || uid(), mitarbeiterId: a.mitarbeiterId || null,
@@ -398,7 +398,7 @@ const kv = {
     await melde({ ...meldung, an: "dispo:verwaltung", id: "antrag:" + neu.id });
     // n°114 : le Vorschuss retombe AUSSI chez le Lohn — il doit le considérer.
     if (neu.typ === "vorschuss")
-      await melde({ ...meldung, an: "dispo:lohn", id: "antrag:" + neu.id + ":lohn" });
+      { await melde({ ...meldung, an: "dispo:lohn", id: "antrag:" + neu.id + ":lohn" }); await melde({ ...meldung, an: "dispo:chefin", id: "antrag:" + neu.id + ":gf" }); }   // R3.3 · F3 (Inhaber via Koordinator) : la GF décide le Vorschuss avec le Lohn — elle reçoit la cloche
     // 11.08 — LE COLLÈGUE NOMMÉ N'APPRENAIT RIEN. `zielMitarbeiterId` était
     // stocké et affiché à la Disposition, mais celui qu'on voulait faire
     // travailler à sa place ne recevait aucune notification. Il doit répondre
@@ -604,7 +604,7 @@ const kv = {
       const schluessel = schichtSchluessel(neu.schichtRef);
       if (schluessel)
         await antraegeEntfallenLassen({
-          trifft: (x) => x.typ === "tausch" && schichtSchluessel(x.schichtRef) === schluessel,
+          trifft: (x) => x.typ === "tausch" && gleicheTauschCase(x.schichtRef, neu.schichtRef),
           grund: ENTFALLEN_SCHON_GETAUSCHT, akteur: bearbeitetVon || null, ausser: id });
     }
     // n°114 : un Vorschuss GENEHMIGT re-sonne chez le Lohn — à déduire.
@@ -1229,7 +1229,7 @@ const kv = {
     //  (la famille du n°220).
     // ------------------------------------------------------------
     if (alt) {
-      for (const mId of ["antrag:" + id, "antrag:" + id + ":lohn",
+      for (const mId of ["antrag:" + id, "antrag:" + id + ":lohn", "antrag:" + id + ":gf",
         "tausch-anfrage:" + id, "tausch-kollege:" + id, "tausch-entscheiden:" + id,
         "tausch-umsetzen:" + id, "antrag-lohn:" + id, "antrag-rueckfrage:" + id,
         "antrag-entscheid:" + id]) {
@@ -1289,7 +1289,7 @@ const kv = {
       if (schonHeute) throw new Error(vorschussHeuteSchonText(schonHeute));
       const sk = alt.typ === "tausch" ? schichtSchluessel(alt.schichtRef) : null;
       if (sk && S.antraege.some((x) => x && x.id !== id && x.typ === "tausch" && !x.geloescht
-        && antragOffen(x.status) && schichtSchluessel(x.schichtRef) === sk))
+        && antragOffen(x.status) && gleicheTauschCase(x.schichtRef, alt.schichtRef)))
         throw new Error(SCHICHT_HAT_SCHON_ANTRAG);
     }
     const jetztIso = jetzt();
@@ -1502,7 +1502,7 @@ const kv = {
     if (!id) return [];
     // Le parti ne reçoit pas de cloche : l'application vient de le retirer.
     const seine = await antraegeEntfallenLassen({
-      trifft: (x) => x.mitarbeiterId === id, grund: ENTFALLEN_MITARBEITER_WEG,
+      trifft: (x) => x.mitarbeiterId === id && !(x.typ === "vorschuss" && x.status === "genehmigt"), grund: ENTFALLEN_MITARBEITER_WEG,   // R3.3 : un Vorschuss GENEHMIGT est une dette, pas une demande — il reste ouvert pour la dernière paie (Lohn › Abzüge)
       akteur: wer, demandeurMelden: false });
     const alsKollege = await antraegeEntfallenLassen({
       trifft: (x) => x.zielMitarbeiterId === id, grund: ENTFALLEN_KOLLEGE_WEG, akteur: wer });

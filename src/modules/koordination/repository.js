@@ -72,6 +72,8 @@ import { todoFehler, zielFehler, berichtFehler, TODO_STATUS, ZIEL_STATUS,
   // (Baustelle, Schicht), le complement date apres depot et sa cloche. La
   // porte ne recopie aucune de ces regles : elle les lit.
   darfAnlageNachreichen, anlageFehler, berichtAnlageNachgereichtNotifs, berichtText,
+  // 27.10.2026 · R3.3 — les états finaux d une Aufgabe (Inhaber-Entscheid).
+  istEndzustand,
 } from "./logic.js";
 // ------------------------------------------------------------
 //  29.09.2026 — MISSION D2 (F6) : la colonne vertébrale de la tâche.
@@ -247,6 +249,11 @@ const kv = {
     if (anlagen) throw new Error(anlagen);
     const S = norm(await sGet(KOORD_KEY, null));
     const bisher = t.id && S.todos.find((x) => x.id === t.id);
+    // 27.10.2026 · R3.3 (Inhaber-Entscheid) — une correction ne fait pas
+    // sortir une tâche close de son état final : seul `todoStatus` le peut,
+    // par le Wiederöffnen (motif, GF/Administrator).
+    if (bisher && istEndzustand(bisher) && t.status !== undefined && t.status !== bisher.status)
+      throw new Error("Abgeschlossene Aufgabe — Status nur über „Wieder öffnen“ änderbar");
     // « Une correction de titre efface la delegation (quelle, zugewiesenVon,
     // status, deadline, organisation) » (02.09.2026, agents). La leçon des
     // quatre champs du Bloc 26 — « une édition du titre n'efface pas la
@@ -403,7 +410,7 @@ const kv = {
   //     elles refusent la Rückmeldung d'un service tiers et la Prüfung de qui
   //     n'a pas donné la tâche.
   // ------------------------------------------------------------
-  async todoStatus({ id, status, wer, rolle, nachbesserung, blockGrund, nachweis }) {
+  async todoStatus({ id, status, wer, rolle, nachbesserung, blockGrund, nachweis, grund }) {
     if (!TODO_STATUS.includes(status)) throw new Error("Unbekannter Status");
     const S = norm(await sGet(KOORD_KEY, null));
     const t = S.todos.find((x) => x.id === id);
@@ -437,14 +444,18 @@ const kv = {
     const alsRolle = urteilRolle(rolle);
     const nb = clean(nachbesserung);
     const verbot = aufgabeStatusFehler(t, { status, rolle: alsRolle, wer,
-      nachbesserung: nb, blockGrund, nachweis, todos: S.todos });
+      nachbesserung: nb, blockGrund, nachweis, todos: S.todos, grund });
     if (verbot) throw new Error(verbot);
+    // 27.10.2026 · R3.3 (Inhaber-Entscheid) — le WIEDERÖFFNEN d'une tâche
+    // close : la porte ci-dessus a déjà exigé GF/Administrator et le motif.
+    const wieder = istEndzustand(t) && status !== t.status;
+    const wGrund = wieder ? clean(grund) : "";
     // La rolle entre dans l'histoire LOCALE : sans elle, « qui a rendu
     // compte » n'est lisible que par le nom de la personne — et deux profils
     // d'une même personne se confondraient. C'est cette ligne que relit
     // `melderDerErledigung`, donc la garde ci-dessus.
     const eintrag = { von: t.status || "offen", nach: status, wer: wer || null,
-      rolle: alsRolle || null, ts: jetzt() };
+      rolle: alsRolle || null, ts: jetzt(), ...(wieder ? { grund: wGrund } : {}) };
     const neu = { ...t, status, updatedAt: jetzt(),
       statusVerlauf: [...(t.statusVerlauf || []), eintrag],
       // Le motif du blocage vit tant que la tâche est bloquée, et s'efface
@@ -455,7 +466,19 @@ const kv = {
         : { blockGrund: null, blockiertAm: null }),
       // La preuve, elle, RESTE : elle est le fait, pas une consigne.
       ...(status === "erledigt" && clean(nachweis) ? { nachweis: clean(nachweis) } : {}),
-      erledigtAm: status === "erledigt" ? jetzt() : (status === "offen" || status === "in_arbeit" ? null : t.erledigtAm),
+      // 27.10.2026 · R3.3 — une tâche REPARTIE (rouverte, blockiert,
+      // unzureichend) n'est plus faite : `erledigtAm` s'efface. Geprüft et
+      // storniert gardent la date à laquelle le travail avait été rendu.
+      erledigtAm: status === "erledigt" ? jetzt()
+        : (["offen", "zugewiesen", "in_arbeit", "blockiert", "unzureichend"].includes(status) ? null : t.erledigtAm),
+      // Le Wiederöffnen d'une tâche geprüft : la marque cesse d'affirmer, et
+      // le fait reste daté — même forme que `todoPruefungAufheben`.
+      ...(wieder && t.status === "geprueft"
+        ? { geprueftVon: null, geprueftAm: null,
+            pruefungVerlauf: [...(t.pruefungVerlauf || []),
+              { von: t.geprueftVon || null, am: t.geprueftAm || null,
+                aufgehobenVon: wer || alsRolle || null, aufgehobenAm: jetzt(), grund: wGrund }] }
+        : {}),
       // Ce qui reste à compléter vit sur la tâche tant qu'elle est rendue, et
       // s'efface dès qu'elle repart : une consigne périmée sous les yeux du
       // porteur vaudrait un écran qui ment.
@@ -486,6 +509,7 @@ const kv = {
       vorher: t.status || "offen", nachher: status,
       ...(status === "unzureichend" ? { grund: nb } : {}),
       ...(status === "blockiert" ? { grund: blockG } : {}),
+      ...(wieder ? { grund: wGrund } : {}),
       details: { titel: t.titel || null, quelle: t.quelle || null,
         besitzerRolle: t.besitzerRolle || null,
         zugewiesenVon: t.zugewiesenVon || null, deadline: t.deadline || null,
@@ -494,6 +518,7 @@ const kv = {
         // garde « qui a rendu compte ne juge pas » serait invérifiable au
         // journal — on lirait un refus possible sans savoir contre qui.
         alsRolle: alsRolle || null,
+        ...(wieder ? { wiedergeoeffnet: true, wiederGrund: wGrund } : {}),
         ...(status === "blockiert" ? { blockGrund: blockG } : {}),
         ...(status === "erledigt" && neu.nachweis ? { nachweis: clean(neu.nachweis) } : {}),
         ...(status === "unzureichend" ? { nachbesserung: nb } : {}),
@@ -517,6 +542,9 @@ const kv = {
     if ((status === "geprueft" || status === "unzureichend") && t.besitzerRolle)
       await melde(aufgabeUrteilNotif(t.besitzerRolle, { aufgabeId: id, titel: t.titel,
         status, nachbesserung: nb || null, wer: wer || null }));
+    if (wieder && t.status === "geprueft" && t.besitzerRolle)
+      await melde(aufgabePruefungAufgehobenNotif(t.besitzerRolle, { aufgabeId: id,
+        titel: t.titel, status, grund: wGrund, wer: wer || alsRolle || null }));
     if (status !== "erledigt") await ziehZurueck(`aufgabe:${id}:rueckmeldung`);
     // 29.09.2026 — D2 : LE RAPPEL S'ÉTEINT AVEC LE FAIT. Une tâche close
     // garderait sinon sa relance sous les yeux de son porteur jusqu'à la

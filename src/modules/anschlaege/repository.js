@@ -16,7 +16,7 @@ import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
 import { darfSchreiben, istProfil, schreibRechteAktuell } from "../../lib/roles.js";
 import { torWache } from "../../lib/torwache.js";
 import { dateienRepository } from "../dateien/repository.js";
-import { baueAnschlag, migriereBrett } from "./logic.js";
+import { baueAnschlag, migriereBrett, lesungGueltig } from "./logic.js";
 
 export const ANSCHLAEGE_KEY = "state:anschlaege";
 export const LESUNGEN_KEY = "state:anschlag_lesungen";
@@ -226,8 +226,10 @@ const _anschlaegeRepositoryRoh = {
     const beruehrt = titel !== undefined || text !== undefined;
     if (beruehrt && !clean(titel) && !clean(text)) throw new Error("Bitte Titel oder Text eingeben");
     const jetzt = new Date().toISOString();
-    const titelNeu = titel === undefined ? alt.titel : clean(titel) || alt.titel;
     const textNeu = text === undefined ? alt.text : text;
+    // R3.3 — ein geleerter Titel wird wie beim Anlegen aus dem Text gebildet ;
+    // vorher kam der alte still zurück, während die Meldung « geändert » sagte.
+    const titelNeu = titel === undefined ? alt.titel : clean(titel) || clean(textNeu).slice(0, 60) || alt.titel;
     // ------------------------------------------------------------
     //  05.09.2026, S72 — LE FOND A-T-IL BOUGE ?
     //  « la modification remet-elle a zero les accuses de lecture ? Oui, quand
@@ -417,7 +419,15 @@ const _anschlaegeRepositoryRoh = {
     if (!id || !leserId) return;
     const les = await sGet(LESUNGEN_KEY, {});
     const fuer = (les && les[id]) || {};
-    if (fuer[leserId]) return { store: les };
+    // R3.3 — eine Signatur auf einem INZWISCHEN GEÄNDERTEN Text gilt nicht
+    // mehr (« Bitte erneut lesen ») : die neue Bestätigung ersetzt sie. Vorher
+    // kehrte die Porte bei jeder vorhandenen Signatur zurück, und der Knopf
+    // « gelesen & verstanden » blieb für immer wirkungslos.
+    if (fuer[leserId]) {
+      const st = await sGet(ANSCHLAEGE_KEY, { items: [] });
+      const anschlag = ((st && st.items) || []).find((a) => a && a.id === id);
+      if (!anschlag || lesungGueltig(anschlag, fuer[leserId])) return { store: les };
+    }
     const neu = { ...(les || {}), [id]: { ...fuer, [leserId]: wann || new Date().toISOString() } };
     await sSet(LESUNGEN_KEY, neu);
     invalidate();

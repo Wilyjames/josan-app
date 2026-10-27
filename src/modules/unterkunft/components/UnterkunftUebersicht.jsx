@@ -37,7 +37,7 @@ import { verschwendung, doppelBelegungen, zahlungsStand, unterkunftImpakt,
   auslastungsScore, AUSLASTUNG_WORT, unterkunftZusammenlegung,
   kuendigungsEmpfehlung,
   // §13 — l occupation en pourcentage (inventaire 08.08 : jamais appelee).
-  sollIstLeerstand, kostenProNacht, belegungSagen,
+  sollIstLeerstand, kostenProNacht, belegungSagen, kapazitaetGesamt,
   // n°256 — le total du KPI des échéances, écrit une seule fois.
   fristenImBlick,
   // 05.09.2026 · S98 — « armée pour B3/B4 seulement, B1/B2 muets ».
@@ -151,22 +151,9 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
   const tag = heute();
 
   // §8 — la capacité GLOBALE : Kapazität − untergebracht = frei.
-  const kap = useMemo(() => {
-    let kapazitaet = 0, geplant = 0, tatsaechlich = 0, frei = 0, ueber = 0;
-    for (const u of unterkuenfte) {
-      const s = unterkunftStatus(u, zuordnungen, tag);
-      if (s === "Beendet" || s === "Nicht verfügbar") continue;
-      const b = kapazitaetsBilanz(u, zuordnungen, tag);
-      kapazitaet += b.kapazitaet; geplant += b.geplant;
-      tatsaechlich += b.tatsaechlich; frei += b.frei;
-      // n°106 : `frei` est plafonné à 0 par maison — sinon une maison
-      // sur-réservée « rendrait » des places aux autres. L'excédent doit donc
-      // se compter à part, faute de quoi le KPI affiche trois nombres dont la
-      // somme dépasse la capacité, sans jamais dire pourquoi.
-      ueber += Math.max(0, b.geplant - b.kapazitaet);
-    }
-    return { kapazitaet, geplant, tatsaechlich, frei, ueber };
-  }, [unterkuenfte, zuordnungen, tag]);
+  // R33 : dieselbe Regel wie die Hauskarte (logic.js#kapazitaetGesamt) — die
+  // Belegungen des Tages zählen mit, n°106 (Überbuchung je Haus) bleibt.
+  const kap = useMemo(() => kapazitaetGesamt(unterkuenfte, zuordnungen, tag), [unterkuenfte, zuordnungen, tag]);
   // n°99 : une seule règle pour dire une occupation — voir logic.js.
   const sagen = useMemo(() => belegungSagen(kap), [kap]);
 
@@ -305,7 +292,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
     const warnTage = Number.isFinite(warnZahl) && warnZahl >= 0 ? warnZahl : 60;
     const out = [];
     for (const v of vertraege || []) {
-      if ((v.status || "Aktiv") === "Beendet") continue;
+      if ((v.status || "Aktiv") === "Beendet" || v.status === "Storniert") continue;
       const haus = unterkuenfte.find((u) => u.id === v.unterkunftId);
       const rest = v.bis ? Math.round((new Date(v.bis + "T00:00:00") - new Date(tag + "T00:00:00")) / 86400000) : null;
       if (rest != null && rest >= 0 && rest <= warnTage)

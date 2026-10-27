@@ -119,11 +119,23 @@ describe("CHAÎNE · le paquet du Datencenter et sa couverture", () => {
     expect(r.manifest.bewertung).toBe("nicht_bewertet");
   });
 
-  it("sous des droits qui ne voient pas les LN : non évalué, jamais « fehlt »", async () => {
+  //  27.10.2026 (R3.3, Koordinator-Entscheid d, Grund : Menü = Recht, eine
+  //  Quelle) — DATIERT NACHGEZOGEN. Dieser Fall nahm « lohn » als Profil, das
+  //  die LN nicht sieht : gemessen wurde aber « Mein Bereich » (`kategorienFuer`),
+  //  nicht das Leserecht. Lohn und Einsatzleitung LESEN die LN im ganzen Haus
+  //  (`sichtbareKategorien`) — ihr Paket wird jetzt bewertet wie das des
+  //  Administrators. « Ohne Zugriff → nicht bewertet, nie fehlt » bleibt die
+  //  Regel des Richters, getestet in lib/dokument/__tests__/k2-ein-richter-nicht-drei
+  //  und k2-die-schichten-einer-periode.
+  it("Lohn und Einsatzleitung lesen die LN : ihr Paket wird bewertet, nie « kein Zugriff »", async () => {
     await bestaetigen([0, 1]);
-    const r = await nachweisPaketVorbereiten({ ziele: ZIELE, zeitraum: ZEITRAUM, weeks: WEEKS, drole: "lohn", jetzt: JETZT });
-    expect(r.deckung.ergebnis).toBe(DECKUNG.NICHT_BEWERTET);
-    expect(r.deckung.fehlend[0].art).toBe("zugriff");
+    await sSet("state:dokumente", [LN]);
+    for (const drole of ["lohn", "einsatzleiter"]) {
+      const r = await nachweisPaketVorbereiten({ ziele: ZIELE, zeitraum: { von: "2026-09-28", bis: "2026-09-29" },
+        weeks: WEEKS, drole, jetzt: JETZT });
+      expect(r.deckung.ergebnis, drole).toBe(DECKUNG.GEDECKT);
+      expect((r.deckung.fehlend || []).some((f) => f.art === "zugriff"), drole).toBe(false);
+    }
   });
 
   it("le catalogue est NOTÉ avant la décision, une fois", async () => {

@@ -541,7 +541,7 @@ export const DISPO_ALLOW={
      "entscheidungen",
      "ln","bestaetigungen","durchfuehrung",
      "dokumente","schulungen","psakleidung",
-     "material","fzliste","unterkunft","fahrgemeinschaft","fuel",
+     "material","fzliste","fzzuord","fzprotokoll","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","unterkunft","fahrgemeinschaft","fuel",
      "lohnauto","loehne",
      "berichte","verlauf",
      "msgs","todos","konto","showroom",
@@ -579,7 +579,7 @@ export const ansichtenVon = (drole) => (istProfil(drole) ? ansichtenLive(drole) 
  *  aussi chez lui, sans qu'une ligne change. Rend [] pour une vue inconnue —
  *  et l'appelant doit alors le dire, jamais l'avaler. */
 export const profileMitAnsicht = (ansicht) =>
-  ALLE_PROFILE.filter((r) => DISPO_ALLOW[r].includes(ansicht));
+  ALLE_PROFILE.filter((r) => ansichtenVon(r).includes(ansicht));   // R3.3 (c) : die LIVE-Matrix (role_permissions, `ansichtenVon`), nicht die Code-Liste DISPO_ALLOW — sonst gingen die LN-Glocken an die alten Halter
 
 // ============================================================
 //  15.08 · DÉFAUT n°156 — LE PROFIL S'OUVRAIT SUR L'ÉCRAN D'UN AUTRE MÉTIER.

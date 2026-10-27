@@ -19626,6 +19626,87 @@
      ]
     },
     {
+     "view": "fzzuord",
+     "label": "Auto ↔ Mitarbeiter",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-qm-fzzuord#deckung"
+     ]
+    },
+    {
+     "view": "fzprotokoll",
+     "label": "Übergabe-Protokolle",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-qm-fzprotokoll#deckung"
+     ]
+    },
+    {
+     "view": "fzfuehrerschein",
+     "label": "Führerscheine",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-qm-fzfuehrerschein#deckung"
+     ]
+    },
+    {
+     "view": "fzadac",
+     "label": "ADAC",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-qm-fzadac#deckung"
+     ]
+    },
+    {
+     "view": "fzwartung",
+     "label": "TÜV & Wartung",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-qm-fzwartung#deckung"
+     ]
+    },
+    {
+     "view": "fzereignis",
+     "label": "Ereignisse",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-qm-fzereignis#deckung"
+     ]
+    },
+    {
+     "view": "fzfahrten",
+     "label": "Fahrten je Fahrzeug",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-qm-fzfahrten#deckung"
+     ]
+    },
+    {
+     "view": "fzversicherung",
+     "label": "Versicherung",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-qm-fzversicherung#deckung"
+     ]
+    },
+    {
+     "view": "fzkosten",
+     "label": "Kfz-Kosten",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-qm-fzkosten#deckung"
+     ]
+    },
+    {
      "view": "dokumente",
      "label": "Dokumente & Scheine",
      "gruppe": "PERSONAL & KOSTEN",

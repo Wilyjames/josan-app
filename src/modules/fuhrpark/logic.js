@@ -313,6 +313,34 @@ export function historieVon(zuordnungen, fahrzeugId) {
 //  QUEL véhicule à QUELLE date — utilisé par « Fahrten je Fahrzeug » et la conso.
 const dtag = (x) => (x ? String(x).slice(0, 10) : null);
 
+/** R33 · DÉCISION DU 27.10 (Koordinator, par délégation du Inhaber) —
+ *  PLUSIEURS VOITURES COURANTES POUR UN HOMME : SEULEMENT AVEC MOTIF, PARTOUT.
+ *  Rend le véhicule COURANT, autre que `fahrzeugId`, que `mitarbeiterId`
+ *  tient déjà (miroir `fahrzeug.mitarbeiterId`, ou période ouverte), sinon
+ *  null. `S` = { fahrzeuge, zuordnungen }. */
+export function fahrzeugAndersBesetzt(S, fahrzeugId, mitarbeiterId) {
+  if (!mitarbeiterId) return null;
+  const fz = (S && S.fahrzeuge) || [];
+  const direkt = fz.find((x) => x && x.id !== fahrzeugId && x.mitarbeiterId === mitarbeiterId);
+  if (direkt) return direkt;
+  const offen = ((S && S.zuordnungen) || []).find((z) => z && z.fahrzeugId !== fahrzeugId
+    && z.mitarbeiterId === mitarbeiterId && !z.bis);
+  return offen ? (fz.find((x) => x && x.id === offen.fahrzeugId) || { id: offen.fahrzeugId, kennzeichen: offen.fahrzeugId }) : null;
+}
+
+/** Combien de véhicules courants l'homme tient (miroir), `fahrzeugId` compris. */
+export function fahrzeugeVon(S, mitarbeiterId) {
+  if (!mitarbeiterId) return 0;
+  return ((S && S.fahrzeuge) || []).filter((x) => x && x.mitarbeiterId === mitarbeiterId).length;
+}
+
+/** Le refus nomme QUI et QUELLE plaque ; il finit par « Grund angeben » :
+ *  l'écran pose alors la question du motif (`periodeGrundKlaeren`). */
+export function zweitesFahrzeugText(wer, fahrzeug) {
+  const k = (fahrzeug && (fahrzeug.kennzeichen || fahrzeug.id)) || "?";
+  return `${wer || "Mitarbeiter"} fährt bereits ${k} — dort zuerst freigeben oder Grund angeben`;
+}
+
 /** Affectation (période) couvrant `dateIso` pour un véhicule (la plus récemment
  *  ouverte en cas de chevauchement au jour de bascule). von ≤ jour ≤ bis (bis
  *  null = ouverte). @returns la zuordnung ou null. */
@@ -389,6 +417,13 @@ export function zuordnungPeriodeFehler({ mitarbeiterId, von, bis, fahrzeugId, id
     if (belegt) return `Fahrzeug ist in diesem Zeitraum bereits vergeben (${belegt.mitarbeiterName || belegt.mitarbeiterId}) — Grund angeben`;
   }
   if (!bis) {
+    // R33 — UNE PERIODE QU'ON ROUVRE (edition, `id` connu) ne ferme rien :
+    // contrairement a la saisie neuve (`zuordnungMitPeriode` clot l'ouverte),
+    // `periodeBearbeiten` ne touche qu'elle. Vider « Bis » derriere une autre
+    // periode ouverte du meme vehicule posait donc DEUX conducteurs courants.
+    const nochOffen = id && fahrzeugId && zuordnungen.find((z) => z && z.id !== id
+      && z.fahrzeugId === fahrzeugId && !z.bis && z.mitarbeiterId);
+    if (nochOffen) return `Fahrzeug hat bereits eine offene Periode (${nochOffen.mitarbeiterName || nochOffen.mitarbeiterId}) — diese zuerst beenden`;
     const anderes = zuordnungen.find((z) => z && z.id !== id && z.mitarbeiterId === mitarbeiterId
       && !z.bis && z.fahrzeugId && z.fahrzeugId !== fahrzeugId);
     if (anderes) return "Mitarbeiter hat bereits ein anderes Fahrzeug offen — Grund angeben";

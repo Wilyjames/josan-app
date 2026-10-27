@@ -14,7 +14,7 @@ import { euro } from "../../../lib/format.js";
 import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
 import { unterkunftVertragRepository, unterkunftZahlungRepository,
   unterkunftRegelnRepository } from "../repository.js";
-import { zahlungStatus, zahlungDifferenz, zahlungVorgabe, zahlungBetragFehler, kuendigungsDeadline,
+import { zahlungStatus, zahlungDifferenz, zahlungVorgabe, zahlungBetragFehler, zahlungBetragZahl, vertragStorniert, kuendigungsDeadline,
   vertragBezeichnung, VERTRAG_ZYKLEN } from "../logic.js";
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
@@ -86,6 +86,22 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
       toast && toast(tt("Vertrag beendet — bleibt dokumentiert."));
     } catch (e) { toast && toast(e.message, "err"); }
   };
+  // R33 · décision du 27.10 — l'annulation d'un contrat PAS ENCORE COMMENCÉ.
+  const stornoRufRef = useRef({});
+  const stornieren = async (v) => {
+    const a = await frage({ titel: tt("Vertrag stornieren?"),
+      text: vertragBezeichnung(v, hausVon(v.unterkunftId)),
+      details: tt("Der Vertrag hat noch nicht begonnen. Er bleibt dokumentiert, erzeugt aber nie ein Soll."),
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true }, okLabel: tt("Stornieren"), gefahr: true });
+    if (!a || !a.ok) return;
+    const ruf = stornoRufRef.current[v.id] = stornoRufRef.current[v.id]
+      || ("ukv-storno-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36));
+    try {
+      await unterkunftVertragRepository.stornieren(v.id, a.text, akteur, ruf);
+      delete stornoRufRef.current[v.id];
+      toast && toast(tt("Vertrag storniert — bleibt dokumentiert."));
+    } catch (e) { toast && toast(e.message, "err"); }
+  };
   const planErzeugen = async (v) => {
     try {
       const plan = await unterkunftZahlungRepository.planErzeugen(v.id, monthKey(new Date()), akteur);
@@ -122,7 +138,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
         okLabel: tt("Erfassen") });
       if (!a || !a.ok) return;
       const grund = zahlungBetragFehler(a.text);
-      if (!grund) { betrag = String(a.text).trim().replace(",", "."); break; }
+      if (!grund) { betrag = zahlungBetragZahl(a.text); break; }
       fehler = tt(grund);
       letzte = String(a.text);
       toast && toast(fehler, "err");
@@ -170,12 +186,13 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
       eingabe: { label: tt("Gezahlt € (Ist)"), pflicht: true, vorgabe: String(+z.betragIst || 0) },
       okLabel: tt("Weiter") });
     if (!a || !a.ok) return;
-    const betrag = String(a.text).replace(",", ".");
+    const betrag = zahlungBetragZahl(a.text);
+    if (betrag == null || betrag < 0) { toast && toast(tt("Bitte einen gültigen Betrag eintragen."), "err"); return; }
     // Le MOTIF est une question à part entière — la boîte de la maison n'a
     // qu'un champ (frage.js l.44), et un motif glissé dans le même champ que
     // le montant serait perdu ou pris pour un chiffre.
     const g = await frage({ titel: tt("Warum wird der Betrag korrigiert? (Pflicht)"),
-      text: `${euro(+z.betragIst || 0)} → ${euro(+String(betrag).replace(",", ".") || 0)}`,
+      text: `${euro(+z.betragIst || 0)} → ${euro(betrag)}`,
       eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Korrigieren") });
     if (!g || !g.ok) return;
     const grund = String(g.text || "").trim();
@@ -228,7 +245,9 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
           {vertraege.map((v) => {
             const haus = hausVon(v.unterkunftId);
             const deadline = kuendigungsDeadline(v);
-            const beendet = (v.status || "Aktiv") === "Beendet";
+            const storniert = vertragStorniert(v);
+            const beendet = (v.status || "Aktiv") === "Beendet" || storniert;
+            const vorBeginn = !beendet && !!v.von && v.von > heute();
             const eigene = zahlungen.filter((z) => z.vertragId === v.id);
             // 05.09.2026 : l'opacité était posée à la main. La maison a sa
             // graphie nommée pour « rangé, encore lisible » — la même que
@@ -318,12 +337,15 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                   {darfIchSchreiben && !beendet && <button className="btn-ghost sm" onClick={() => planErzeugen(v)}
                     title={tt("Fällige Monate als Zahlungsplan anlegen — bereits vorhandene bleiben unangetastet")}>
                     📅 {tt("Zahlungsplan bis heute")}</button>}
-                  {darfIchSchreiben && !beendet && <button className="btn-ghost sm" onClick={() => beenden(v)}>⏹ {tt("Vertrag beenden")}</button>}
+                  {darfIchSchreiben && !beendet && !vorBeginn && <button className="btn-ghost sm" onClick={() => beenden(v)}>⏹ {tt("Vertrag beenden")}</button>}
+                  {darfIchSchreiben && vorBeginn && <button className="btn-ghost sm" data-anker="unterkunft.vertrag.stornieren"
+                    title={tt("Der Vertrag hat noch nicht begonnen — stornieren statt beenden")}
+                    onClick={() => stornieren(v)}>✖ {tt("Vertrag stornieren")}</button>}
                   {!darfIchSchreiben && !beendet && <span className="hint">
                     {tt("Nur lesen — Verträge und Zahlungen ändert die Unterkunftsverwaltung.")}</span>}
                   {/* R7 ③ — le retour du contrat terminé par erreur. Le loyer
                       dû reprend là où la clôture l'avait mis à zéro. */}
-                  {beendet && darfIchSchreiben &&
+                  {beendet && !storniert && darfIchSchreiben &&
                     <button className="btn-ghost sm" title={tt("Der Vertrag wurde irrtümlich beendet — die Miete läuft weiter")}
                       onClick={() => wiederOeffnen(v)}>↺ {tt("Vertrag wieder öffnen")}</button>}
                 </div>

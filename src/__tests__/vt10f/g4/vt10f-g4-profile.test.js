@@ -122,7 +122,7 @@ describe("Profil Fahrgemeinschaft — input (Fuhrpark) → action propre → out
       kennzeichen: "VT10F-G4-PR-03", typ: "auto", tuevBis: "2027-06-30", status: "verfuegbar",
     }));
     await alsAkteur(AKT_FP, () => fuhrparkRepository.zuordnen({
-      fahrzeugId: fz1.id, mitarbeiterId: t02().id, mitarbeiterName: t02().name, akteur: AKT_FP.name,
+      fahrzeugId: fz1.id, grund: "VT10F: zweites Fahrzeug der Bank (R33, Entscheid 27.10)", mitarbeiterId: t02().id, mitarbeiterName: t02().name, akteur: AKT_FP.name,
     }));
     const f = await alsAkteur(AKT_FG, () => fahrgemeinschaftRepository.anlegen({
       datum: "2026-10-02", baustelle: "VT10F-G4-PROFIL-Baustelle", abfahrtOrt: "VT10F-G4-PROFIL Betrieb",
@@ -138,7 +138,7 @@ describe("Profil Fahrgemeinschaft — input (Fuhrpark) → action propre → out
 
     // ACTION PROPRE — la Fahrgemeinschaft, et elle seule, re-route sur fz2.
     await alsAkteur(AKT_FP, () => fuhrparkRepository.zuordnen({
-      fahrzeugId: fz2.id, mitarbeiterId: t02().id, mitarbeiterName: t02().name, akteur: AKT_FP.name,
+      fahrzeugId: fz2.id, grund: "VT10F: zweites Fahrzeug der Bank (R33, Entscheid 27.10)", mitarbeiterId: t02().id, mitarbeiterName: t02().name, akteur: AKT_FP.name,
     }));
     const reroute = await alsAkteur(AKT_FG, () => fahrgemeinschaftRepository.aendern(f.id, {
       fahrzeugId: fz2.id,

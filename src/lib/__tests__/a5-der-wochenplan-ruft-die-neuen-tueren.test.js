@@ -162,7 +162,9 @@ describe("CHAÎNE · le Wochenplan appelle les portes là où le fait arrive", (
     // Wortlaut 374 (07.10.2026) : la copie quitte la ligne de sa source
     // (`ausDerZeile`) — dupliquer un Kasten fait une nouvelle Baustelle, pas
     // une seconde Spur de la même ligne. Les identités neuves restent posées.
-    expect(APP).toContain("w.blocks.splice(bi+1,0,blockMitNeuenSids(ausDerZeile(cp)));");
+    // R3.3 (Koordinator-Entscheid a) : dahinter wie bisher — ans Ende nur,
+    // wenn ein LN/eine Checkliste mit Stand sonst umnummeriert würde.
+    expect(APP).toContain("w.blocks.splice(dupEnde?w.blocks.length:bi+1,0,blockMitNeuenSids(ausDerZeile(cp)));");
     expect(APP).toContain("nachDuplikationReindexieren(");
     // La liste passée à la porte retire `state:conf2`, et elle le retire en
     // FILTRANT la liste de A4 : une liste recopiée divergerait au premier

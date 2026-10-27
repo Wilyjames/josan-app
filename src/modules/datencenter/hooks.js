@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { aufSchreiben } from "../../lib/storage.js";
+import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
 import { datencenterRepository, DATENCENTER_QK } from "./repository.js";
 import { ALLE_QUELLEN, quellenVereinen, quellenImFlugVergessen, quellenFuerKategorie } from "./quellenTeil.js";
 import { sammleDokumente, sortiereDokumente, filtereDokumente, zaehleNachKategorie, wendeOverlayAn,
@@ -161,9 +162,15 @@ export function useDatencenter(weeks, { drole = "", nurMeineStart = true, nurKat
 
   // Objet stable : recréé à chaque rendu, il ferait retourner tous les useMemo
   // qui en dépendent (tri, filtre) — donc une liste « qui bouge » à l'écran.
+  // R3.3 — DIE ANZEIGE-WAHL WIRKT SOFORT, AUCH OHNE SCHREIBRECHT. Sortieren
+  // und « Kategorien ordnen » gingen nur über die Porte des Magasins (Wache
+  // `dateien`) : QM, Statistik, Material … klickten, und nichts geschah (die
+  // Ablehnung lief ungefangen ins Leere). Die Wahl gilt jetzt zuerst in dieser
+  // Sitzung ; gespeichert wird sie nur, wo die Rolle `dateien` schreiben darf.
+  const [anzeigeLokal, setAnzeigeLokal] = useState(null);
   const einst = useMemo(
-    () => einstQ.data || { sortFeld: "datum", sortRichtung: "desc", kategorien: null },
-    [einstQ.data]
+    () => ({ ...(einstQ.data || { sortFeld: "datum", sortRichtung: "desc", kategorien: null }), ...(anzeigeLokal || {}) }),
+    [einstQ.data, anzeigeLokal]
   );
   const [papierkorb, setPapierkorb] = useState(false);
   const roh = useMemo(
@@ -242,6 +249,11 @@ export function useDatencenter(weeks, { drole = "", nurMeineStart = true, nurKat
       { feld: einst.sortFeld, richtung: einst.sortRichtung, kategorien: einst.kategorien });
   }, [meine, kategorie, einst, nurOffen]);
 
+  const anzeigeSetzen = (patch) => {
+    setAnzeigeLokal((v) => ({ ...(v || {}), ...patch }));
+    if (!darfSchreiben("dateien", drole, schreibRechteAktuell())) return Promise.resolve(null);
+    return datencenterRepository.einstellungenSpeichern(patch).catch(() => null);
+  };
   return {
     // S104-3 : la couche de suivi (`statusQ`) est l'une des trois lectures
     // dont cet ecran depend — son chargement comptait pour rien, et l'ecran
@@ -266,8 +278,8 @@ export function useDatencenter(weeks, { drole = "", nurMeineStart = true, nurKat
     dokumentSetzen: (id, patch, akteur) => datencenterRepository.dokumentSetzen(id, patch, akteur, drole),
     suche, setSuche, kategorie, setKategorie,
     einst,
-    sortSetzen: (feld, richtung) => datencenterRepository.einstellungenSpeichern({ sortFeld: feld, sortRichtung: richtung }),
-    kategorienSetzen: (ids) => datencenterRepository.einstellungenSpeichern({ kategorien: ids }),
+    sortSetzen: (feld, richtung) => anzeigeSetzen({ sortFeld: feld, sortRichtung: richtung }),
+    kategorienSetzen: (ids) => anzeigeSetzen({ kategorien: ids }),
     // S104-3 : « rafraichir » relisait deux magasins sur trois. Le Stand et
     // la note d'une piece (`state:dateien_status`) restaient a leur ancienne
     // valeur jusqu'au prochain rafraichissement que react-query decidait
