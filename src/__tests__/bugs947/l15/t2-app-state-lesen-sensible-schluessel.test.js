@@ -94,43 +94,40 @@ describe("T2 — la lecture des cles sensibles de app_state", () => {
     expect(vorher.maLiestFinanzen, "state:finanzen etait lisible").toBe(1);
   });
 
-  it("① DESARMEE, la migration ne change rien — et c'est VOULU, pas un oubli", async () => {
+  it("① DESARMEE, la migration ne changeait rien — et c'etait VOULU ; la cle s'arme apres mesure", async () => {
     // Une lecture refusee ne leve pas : elle rend zero ligne. Armer sans avoir
     // mesure quels profils ouvrent les ecrans qui lisent la cle viderait donc
-    // un ecran en silence. Les deux cles arrivent desarmees.
-    // 27.10.2026 (W2) — une cle ARMEE plus tard, apres mesure de ses lecteurs
-    // (20261027001300, state:azkkorrektur), n'est pas de ce lot : ce banc juge
-    // les DEUX cles que T2 a posees.
-    // 27.10.2026 (W4 RLS-Lesen) — app:stammdaten est armee apres sa scission
-    // par champ (20261027040750/040760) : elle a son propre test plus bas.
+    // un ecran en silence. T2 posait ses deux cles desarmees.
+    // 27.10.2026 (W4 RLS-Lesen 040770/040780) — state:finanzen est armee apres
+    // mesure de ses lecteurs : finanzen.daten_lesen (tous les profils Dispo :
+    // postfach, dokumentation, LN, finanzen) ; le monde MA ne l'affiche pas.
     const etat = await q(`select grundschluessel, permission, scharf from public.app_state_lesematrix
                            where grundschluessel = 'state:finanzen'`);
-    expect(etat.map((r) => r.grundschluessel)).toEqual(["state:finanzen"]);
-    expect(etat.every((r) => r.scharf === false), "la cle n'est pas armee").toBe(true);
-
-    expect((await liestAls("mitarbeiter", MA, "state:finanzen")).length).toBe(1);
-    // le verdict ne se prononce pas
-    const u = await als("mitarbeiter", MA, () => q("select public.app_state_lese_urteil('state:finanzen') as u"));
-    expect(u[0].u).toBe(null);
+    expect(etat).toEqual([{ grundschluessel: "state:finanzen", permission: "finanzen.daten_lesen", scharf: true }]);
+    expect((await liestAls("mitarbeiter", MA, "state:finanzen")).length).toBe(0);
+    // desarmer rend exactement l'etat d'avant, et le verdict se tait
+    await db.exec("update public.app_state_lesematrix set scharf = false where grundschluessel = 'state:finanzen'");
+    try {
+      expect((await liestAls("mitarbeiter", MA, "state:finanzen")).length).toBe(1);
+      const u = await als("mitarbeiter", MA, () => q("select public.app_state_lese_urteil('state:finanzen') as u"));
+      expect(u[0].u).toBe(null);
+    } finally {
+      await db.exec("update public.app_state_lesematrix set scharf = true where grundschluessel = 'state:finanzen'");
+    }
   });
 
   it("② ARMEE, la BASE refuse la lecture — et la rend a qui porte la permission", async () => {
-    await db.exec("update public.app_state_lesematrix set scharf = true where grundschluessel = 'state:finanzen'");
-
     expect((await liestAls("mitarbeiter", MA, "state:finanzen")).length,
       "le Mitarbeiter ne voit plus les recettes").toBe(0);
 
-    // `rentabilitaet.select` est la permission exigee ; le seed la donne au lohn.
     const traeger = await q(
-      "select rolle from public.role_permissions where permission = 'rentabilitaet.select' order by 1");
+      "select rolle from public.role_permissions where permission = 'finanzen.daten_lesen' order by 1");
     expect(traeger.length, "la permission exigee est bien attribuee a quelqu'un").toBeGreaterThan(0);
     expect(traeger.map((r) => r.rolle)).toContain("lohn");
+    expect(traeger.map((r) => r.rolle)).not.toContain("mitarbeiter");
     expect((await liestAls("lohn", LOHN, "state:finanzen")).length,
       "celui qui porte la permission lit encore").toBe(1);
-
-    // desarmer rend exactement l'etat d'avant
-    await db.exec("update public.app_state_lesematrix set scharf = false where grundschluessel = 'state:finanzen'");
-    expect((await liestAls("mitarbeiter", MA, "state:finanzen")).length).toBe(1);
+    expect((await liestAls("statistiker", STATIST, "state:finanzen")).length).toBe(1);
   });
 
   it("③ les quatre branches nommees du 09.10 jugent comme avant", async () => {

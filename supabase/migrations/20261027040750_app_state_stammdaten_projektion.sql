@@ -20,10 +20,16 @@
 --  · app_state_eigen_spec 'app:stammdaten' (clé entière, « ohne ») :
 --      config.write                           dispoPin, rollen, mitarbeiter[*].pin
 --      personal.select|mitarbeiter.write      geburtstag, notfallName, notfallTel, ausweisNr des AUTRES
---      lohn.select|personal.select|mitarbeiter.write
+--      lohn.betraege_lesen|personal.select|mitarbeiter.write
 --                                             steuerklasse, vertrag, urlaubTage des AUTRES
+--        (lecteurs mesurés : Lohn/LohnMonat App.jsx:14124-14135, 16518-16542 ;
+--        Urlaubverwaltung vertrag.js:40 ; Stammdaten 19336 — pas le QM ni
+--        l'Einsatzleitung, demande de la coordinatrice du 27.10)
 --      stammdaten.adressen_lesen (NEUE, Saat = tous les rôles serveur sauf
---      mitarbeiter)                           start, geo des AUTRES
+--      mitarbeiter)                           start, geo, personalnr des AUTRES
+--        (Plan : distances App.jsx:7351, export LNW 12322)
+--    Restent pour tous : id, name, tel, email, funktionen, sprache, setupOk,
+--    eintritt, austritt, aktiv, gesperrteFunktionen (Plan, chat, canal Sakra).
 --    L'écriture entière (Verwaltung, Plan, MA updMe) REPREND du serveur ce
 --    qu'elle ne voit pas : rien ne se perd, rien ne se pose sans le droit ;
 --  · la ligne de lecture passe à config.write (lu entier : administrator, GF) ;
@@ -152,11 +158,12 @@ insert into public.app_state_eigen_spec (grundschluessel, spec, notiz) values
      {"recht": "personal.select|mitarbeiter.write", "pfade": [
        ["mitarbeiter", "*fremd", "geburtstag"], ["mitarbeiter", "*fremd", "notfallName"],
        ["mitarbeiter", "*fremd", "notfallTel"], ["mitarbeiter", "*fremd", "ausweisNr"]]},
-     {"recht": "lohn.select|personal.select|mitarbeiter.write", "pfade": [
+     {"recht": "lohn.betraege_lesen|personal.select|mitarbeiter.write", "pfade": [
        ["mitarbeiter", "*fremd", "steuerklasse"], ["mitarbeiter", "*fremd", "vertrag"],
        ["mitarbeiter", "*fremd", "urlaubTage"]]},
      {"recht": "stammdaten.adressen_lesen", "pfade": [
-       ["mitarbeiter", "*fremd", "start"], ["mitarbeiter", "*fremd", "geo"]]}]}',
+       ["mitarbeiter", "*fremd", "start"], ["mitarbeiter", "*fremd", "geo"],
+       ["mitarbeiter", "*fremd", "personalnr"]]}]}',
    'W4 27.10.2026 : sans PIN (config.write), sans la part personnelle des autres fiches (droits nommes) ; le Mitarbeiter garde sa fiche entiere.')
 on conflict (grundschluessel) do update set spec = excluded.spec, notiz = excluded.notiz;
 

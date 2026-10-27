@@ -28,7 +28,7 @@ const DISPO = ["master", "chefin", "teamleiter", "einsatzleiter", "unterkunft", 
 const DU = Object.fromEntries(DISPO.map((d, i) => [d, U(100 + i)]));
 const VOLL = ["master", "chefin"];
 const PERSONAL = ["master", "chefin", "teamleiter", "verwaltung"];               // personal.select | mitarbeiter.write
-const LOHNTEIL = [...PERSONAL, "einsatzleiter", "lohn", "qm"];                   // + lohn.select
+const LOHNTEIL = [...PERSONAL, "lohn"];                                          // + lohn.betraege_lesen
 
 const FICHE = (id, name, extra = {}) => ({ id, name, tel: "T-" + id, email: id + "@w4s.test", start: "Weg " + id,
   geo: { lat: 1 }, pin: "P-" + id, setupOk: true, funktionen: ["sakra"], geburtstag: "1990-01-01", notfallName: "N-" + id,
@@ -92,7 +92,7 @@ describe("W4 · app:stammdaten projetée", () => {
     expect(await liest(MA1)).toBe(false);
   });
 
-  it("② chaque profil Dispo : sans PIN ; la part personnelle des autres selon ses droits ; tel, email, start pour tous", async () => {
+  it("② chaque profil Dispo : sans PIN ; la part personnelle des autres selon ses droits ; tel, email, start, personalnr pour la Dispo", async () => {
     for (const d of DISPO.filter((x) => !VOLL.includes(x))) {
       const v = (await eigen(DU[d])).value;
       expect(v.dispoPin, d).toBeUndefined();
@@ -100,14 +100,15 @@ describe("W4 · app:stammdaten projetée", () => {
       expect(v.chefTel, d).toBe("C");
       for (const m of v.mitarbeiter) {
         expect(m.pin, d).toBeUndefined();
-        expect(m, d).toMatchObject({ tel: "T-" + m.id, email: m.id + "@w4s.test", start: "Weg " + m.id, personalnr: "PN-" + m.id });
+        expect(m, d).toMatchObject({ tel: "T-" + m.id, email: m.id + "@w4s.test", start: "Weg " + m.id, personalnr: "PN-" + m.id,
+          setupOk: true, funktionen: ["sakra"] });
         for (const f of PERS) expect(m[f] !== undefined, `${d} ${f}`).toBe(PERSONAL.includes(d));
         for (const f of LOHNF) expect(m[f] !== undefined, `${d} ${f}`).toBe(LOHNTEIL.includes(d));
       }
     }
   });
 
-  it("③ le Mitarbeiter : sa fiche entière sans PIN ; des collègues, nom, tel, email seulement", async () => {
+  it("③ le Mitarbeiter : sa fiche entière sans PIN ; des collègues, nom, tel, email, fonctions seulement", async () => {
     const v = (await eigen(MA1)).value;
     expect(v.dispoPin).toBeUndefined();
     const [ich, bert] = v.mitarbeiter;
@@ -115,7 +116,7 @@ describe("W4 · app:stammdaten projetée", () => {
     delete ohnePin.pin;
     expect(ich).toEqual(ohnePin);
     expect(bert).toEqual({ id: "ma-2", name: "Bert Beispiel", tel: "T-ma-2", email: "ma-2@w4s.test", setupOk: true,
-      funktionen: ["sakra"], personalnr: "PN-ma-2" });
+      funktionen: ["sakra"] });
     expect(v.chefTel).toBe("C");
   });
 

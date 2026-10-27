@@ -15,7 +15,9 @@
 //     qu'il ne voit pas reste intact au serveur ;
 //   ④ montants par personne (040400/040500) : statut et heures pour tous,
 //     € pour lohn.betraege_lesen ; l'écriture entière ne les perd pas ;
-//   ⑤ app:stammdaten (040750/040760) : sans PIN ni part personnelle des autres.
+//   ⑤ app:stammdaten (040750/040760) : sans PIN ni part personnelle des autres ;
+//   ⑥ Anträge, finanzen (040770/040780) : le MA ses demandes et l'absence des
+//     autres, pas les finances ; sa demande passe sans rien perdre.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
@@ -340,6 +342,27 @@ describe("W4 · smoke par profil (vrais repositories, RLS de PGlite)", () => {
       expect(v.dispoPin).toBeUndefined();
       expect(v.mitarbeiter[1]).toMatchObject({ geburtstag: "1991-01-01", notfallTel: "N2", start: "Weg 2" });
       expect(v.mitarbeiter[1].pin).toBeUndefined();
+    });
+  });
+
+  it("⑥ Anträge et finanzen : le MA ses demandes, l'absence des autres ; sa demande passe sans perte", async () => {
+    const an = [{ id: "a1", typ: "urlaub", name: "Anna Muster", von: "2026-11-02", status: "eingereicht", detail: "D1" },
+      { id: "a2", typ: "krank", name: "Bert Beispiel", maId: "ma-2", von: "2026-10-22", status: "genehmigt", detail: "Rücken", fileId: "au-b" }];
+    await roh("insert into public.app_state (key, value, version) values ('state:antraege', $1, 1) on conflict (key) do update set value = excluded.value, version = 1", [JSON.stringify(an)]);
+    await roh("insert into public.app_state (key, value, version) values ('state:finanzen', '{\"einnahmen\":[1]}', 1) on conflict (key) do update set value = excluded.value, version = 1");
+    await als(MA1, async () => {
+      expect(await S.sGet("state:finanzen", null)).toBeNull();
+      const v = await S.sGet("state:antraege", []);
+      expect(v).toEqual([an[0], { id: "a2", typ: "krank", name: "Bert Beispiel", maId: "ma-2", von: "2026-10-22", status: "genehmigt" }]);
+      await S.sSet("state:antraege", [...v, { id: "a3", typ: "urlaub", name: "Anna Muster", von: "2027-01-04", status: "eingereicht" }]);
+    });
+    const s = await voll("state:antraege");
+    expect(s).toEqual([...an, { id: "a3", typ: "urlaub", name: "Anna Muster", von: "2027-01-04", status: "eingereicht" }]);
+    await als(DU.qm, async () => {
+      const v = await S.sGet("state:antraege", []);
+      expect(v[1].detail).toBeUndefined();
+      expect(v[0].detail).toBe("D1");
+      expect(await S.sGet("state:finanzen", null)).toEqual({ einnahmen: [1] });
     });
   });
 });
