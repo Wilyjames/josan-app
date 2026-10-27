@@ -582,7 +582,8 @@
         "NOTIFICATION": {
           "an": [
             "dispo:verwaltung",
-            "dispo:lohn"
+            "dispo:lohn",
+            "dispo:chefin"
           ]
         },
         "RÜCKWEG": {

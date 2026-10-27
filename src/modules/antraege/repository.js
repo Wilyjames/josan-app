@@ -166,7 +166,7 @@ const entscheiderAdresse = (typ) =>
 /** LES CLOCHES SEMÉES PAR LE CYCLE D'UNE DEMANDE — la liste du n°Q33
  *  (`antragLoeschen`), réutilisée telle quelle : une demande tombée est un
  *  fait réglé, exactement comme une demande supprimée. */
-const zyklusMeldungen = (id) => ["antrag:" + id, "antrag:" + id + ":lohn",
+const zyklusMeldungen = (id) => ["antrag:" + id, "antrag:" + id + ":lohn", "antrag:" + id + ":gf",
   "tausch-anfrage:" + id, "tausch-kollege:" + id, "tausch-entscheiden:" + id,
   "tausch-umsetzen:" + id, "antrag-lohn:" + id, "antrag-rueckfrage:" + id];
 
@@ -398,7 +398,7 @@ const kv = {
     await melde({ ...meldung, an: "dispo:verwaltung", id: "antrag:" + neu.id });
     // n°114 : le Vorschuss retombe AUSSI chez le Lohn — il doit le considérer.
     if (neu.typ === "vorschuss")
-      await melde({ ...meldung, an: "dispo:lohn", id: "antrag:" + neu.id + ":lohn" });
+      { await melde({ ...meldung, an: "dispo:lohn", id: "antrag:" + neu.id + ":lohn" }); await melde({ ...meldung, an: "dispo:chefin", id: "antrag:" + neu.id + ":gf" }); }   // R3.3 · F3 (Inhaber via Koordinator) : la GF décide le Vorschuss avec le Lohn — elle reçoit la cloche
     // 11.08 — LE COLLÈGUE NOMMÉ N'APPRENAIT RIEN. `zielMitarbeiterId` était
     // stocké et affiché à la Disposition, mais celui qu'on voulait faire
     // travailler à sa place ne recevait aucune notification. Il doit répondre
@@ -1229,7 +1229,7 @@ const kv = {
     //  (la famille du n°220).
     // ------------------------------------------------------------
     if (alt) {
-      for (const mId of ["antrag:" + id, "antrag:" + id + ":lohn",
+      for (const mId of ["antrag:" + id, "antrag:" + id + ":lohn", "antrag:" + id + ":gf",
         "tausch-anfrage:" + id, "tausch-kollege:" + id, "tausch-entscheiden:" + id,
         "tausch-umsetzen:" + id, "antrag-lohn:" + id, "antrag-rueckfrage:" + id,
         "antrag-entscheid:" + id]) {

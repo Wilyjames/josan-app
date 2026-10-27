@@ -95,9 +95,11 @@ describe("② La demande de Vorschuss (300 € · M01), poussée par la porte", 
     expect(spur[0].ref).toMatchObject({ antragId: neu.id, typ: "vorschuss" });
   });
 
-  it("avertit LES DEUX qui décident : la Verwaltung et le Lohn (n°114)", async () => {
+  it("avertit ceux qui décident et la Verwaltung : Lohn, GF et Verwaltung (n°114 ; GF depuis R3.3 · F3, 27.10.2026)", async () => {
     const neu = await vorschussBeantragen();
-    expect(avisAn("antrag_neu")).toEqual(["dispo:lohn", "dispo:verwaltung"]);
+    // 27.10.2026 · R3.3 F3 (Inhaber via Koordinator) : la GF décide le Vorschuss
+    // avec le Lohn (§6.17 ①) — elle reçoit désormais l'avis elle aussi.
+    expect(avisAn("antrag_neu")).toEqual(["dispo:chefin", "dispo:lohn", "dispo:verwaltung"]);
     const an = GESENDET.find((n) => n.an === "dispo:verwaltung");
     expect(an.titel).toBe("Neuer Vorschuss-Antrag");
     expect(an.text).toContain(NAME);
@@ -206,7 +208,7 @@ describe("④ Un Vorschuss « beantragt » SANS acte : ce que l'absence accuse",
   it("et la même demande par la PORTE laisse les deux traces (la comparaison qui tranche)", async () => {
     await vorschussBeantragen();
     expect((await verlaufListe("antraege")).length).toBeGreaterThan(0);
-    expect(GESENDET.length).toBe(2);
+    expect(GESENDET.length).toBe(3);   // Verwaltung, Lohn — et la GF depuis R3.3 · F3 (27.10.2026)
   });
 
   it("la décision prise sur une ligne semée trace quand même — la porte ne dépend pas du passé", async () => {
