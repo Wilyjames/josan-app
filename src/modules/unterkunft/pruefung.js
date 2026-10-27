@@ -931,5 +931,10 @@ export function erholungGrund(fall) {
   if (!e || !e.gemessen || !e.anzahl || e.kleinsteStunden == null) return "";
   // Le nombre d'heures porte UNE décimale, comme la pastille du Wochenplan.
   const h = String(Math.round(e.kleinsteStunden * 10) / 10).replace(".", ",");
+  // R33 — UN REPOS NÉGATIF EST UN CHEVAUCHEMENT. `ruheVerstoesse` rend le
+  // `gap` tel quel quand deux Schichten du même homme se recouvrent (BUGS-947
+  // A.2) ; l'écran écrivait alors « Ruhezeit … nur -8 h ». Le fait se nomme.
+  if (e.kleinsteStunden < 0)
+    return `Zwei Schichten überschneiden sich um ${h.replace("-", "")} h (Doppeleinsatz)`;
   return `Ruhezeit zwischen zwei Schichten nur ${h} h (ArbZG: 11 h)`;
 }
