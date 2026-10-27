@@ -14,7 +14,7 @@
 //  leistungsnachweise), que seul write_to=tables remplit — deux sens pour un
 //  nom, c'était le piège du 24.07.
 //
-//  Module FEUILLE : aucun import. La migration 20261027040000 sème la même
+//  Module FEUILLE : aucun import. La migration 20261027060000 sème la même
 //  table côté serveur (kv_lese_quellen) ; le banc w4-lese-quellen.test.js
 //  exige que les deux disent la même chose.
 // ============================================================
@@ -66,7 +66,7 @@ export const KV_LESE_QUELLEN = Object.freeze({
   elkontrolle: { schluessel: "state:elkontrolle", spec: [O([])], zeilen: "eigen", tabelle: "einsatz_kontrollen", sperre: null },
   warueck: { schluessel: "state:warueck", spec: [L([])], zeilen: "kv4", tabelle: "bestaetigung_kv_rueckmeldungen", sperre: null },
   verf: { schluessel: "state:verf", spec: [{ teil: "", pfad: [], form: "objekt2" }], zeilen: "eigen", tabelle: "ma_verfuegbarkeit", sperre: null },
-  zeitbefunde: { schluessel: "state:zeitbefunde", spec: [O([])], zeilen: "eigen", tabelle: "zeitbefunde", sperre: null },
+  zeitbefunde: { schluessel: "state:zeitbefunde", spec: [O([])], zeilen: "eigen", tabelle: "zeitbefunde", sperre: "Agent RLS-Lesen projiziert €-Beträge je Person (state:zeitbefunde, Lohnbuch) — erst nach dessen Tabellenfolgen." },
   ist: { schluessel: "state:ist", spec: [O([])], zeilen: "eigen", tabelle: "ist_zeiten", sperre: null },
   fuelwk: { schluessel: "state:fuelwk", spec: [O([])], zeilen: "eigen", tabelle: "kraftstoff_wochen", sperre: null },
   tankbelegzuordnung: { schluessel: "state:tankbelegzuordnung", spec: [O([])], zeilen: "kv4", tabelle: "kraftstoff_kv_eintraege",
@@ -92,10 +92,10 @@ export const KV_LESE_QUELLEN = Object.freeze({
       { teil: "notenVorschlaege", pfad: ["notenVorschlaege"], form: "liste" }, { teil: "regeln", pfad: ["regeln"], form: "wert" }] },
   // --- Lohn, Bestätigung, Personal (zuletzt) --------------------------------
   erinner: { schluessel: "state:erinner", spec: [{ teil: "", pfad: [], form: "objektliste" }], zeilen: "eigen", tabelle: "bestaetigung_erinnerungen", sperre: null },
-  lohnkonfig: { schluessel: "state:lohnkonfig", spec: [O([])], zeilen: "eigen", tabelle: "lohn_konfig", sperre: null },
-  lohnabschluss: { schluessel: "state:lohnabschluss", spec: [{ teil: "", pfad: [], form: "objekt2" }], zeilen: "eigen", tabelle: "lohn_abrechnungsstand", sperre: null },
-  lohnklaerung: { schluessel: "state:lohnklaerung", spec: [L([])], zeilen: "eigen", tabelle: "lohn_klaerungsfaelle", sperre: null },
-  lohnkosten: { schluessel: "state:lohnkosten", spec: [O([])], zeilen: "kv4", tabelle: "lohnkosten_kv_perioden", sperre: null },
+  lohnkonfig: { schluessel: "state:lohnkonfig", spec: [O([])], zeilen: "eigen", tabelle: "lohn_konfig", sperre: "Agent RLS-Lesen projiziert €-Beträge je Person (state:zeitbefunde, Lohnbuch) — erst nach dessen Tabellenfolgen." },
+  lohnabschluss: { schluessel: "state:lohnabschluss", spec: [{ teil: "", pfad: [], form: "objekt2" }], zeilen: "eigen", tabelle: "lohn_abrechnungsstand", sperre: "Agent RLS-Lesen projiziert €-Beträge je Person (state:zeitbefunde, Lohnbuch) — erst nach dessen Tabellenfolgen." },
+  lohnklaerung: { schluessel: "state:lohnklaerung", spec: [L([])], zeilen: "eigen", tabelle: "lohn_klaerungsfaelle", sperre: "Agent RLS-Lesen projiziert €-Beträge je Person (state:zeitbefunde, Lohnbuch) — erst nach dessen Tabellenfolgen." },
+  lohnkosten: { schluessel: "state:lohnkosten", spec: [O([])], zeilen: "kv4", tabelle: "lohnkosten_kv_perioden", sperre: "Agent RLS-Lesen projiziert €-Beträge je Person (state:zeitbefunde, Lohnbuch) — erst nach dessen Tabellenfolgen." },
   personalakte: { schluessel: "state:personalakte", zeilen: "eigen", tabelle: "personalakte_kv_dokumente + medizinisch_zugriffe", sperre: null,
     spec: [{ teil: "dokumente", pfad: ["dokumente"], form: "objekt" }, { teil: "medizinischZugriffe", pfad: ["medizinischZugriffe"], form: "liste" }] },
   // --- Spiegel, die den Wert NICHT ganz tragen (gesperrt, Grund) ------------

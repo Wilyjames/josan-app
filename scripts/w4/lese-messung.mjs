@@ -13,7 +13,7 @@
 //                    rien à lire ses tables) ;
 //   unlesbar         la valeur ne se lit pas dans la forme du miroir.
 // Les corps SQL de kvl_* sont relus DANS la migration
-// 20261027040000 (entre leurs balises) et posés en ligne : rien n'est créé,
+// 20261027060000 (entre leurs balises) et posés en ligne : rien n'est créé,
 // la requête part dans une transaction read only, annulée. Par défaut Production (la décision du
 // Inhaber : Supabase se mesure sur la Production) ; --staging sinon.
 // Aucune valeur ne sort : des nombres. Le jeton ne s'imprime jamais.
@@ -26,7 +26,7 @@ import { KV_LESE_QUELLEN } from "../../src/data/kvLeseQuellen.js";
 const PRODUKTION = "uvtruhrykxkvjutbzkup";
 const STAGING = "sbiwnyrmfroabvnbjslj";
 const HIER = path.dirname(fileURLToPath(import.meta.url));
-const MIGRATION = path.join(HIER, "../../supabase/migrations/20261027040000_w4_kv_lesen_tabellen.sql");
+const MIGRATION = path.join(HIER, "../../supabase/migrations/20261027060000_w4_kv_lesen_tabellen.sql");
 
 function koerper(sql, marke) {
   const m = sql.match(new RegExp(`-- ${marke}-ANFANG[\\s\\S]*?create or replace function public\\.\\w+\\(([^)]*)\\)[\\s\\S]*?as \\$\\$([\\s\\S]*?)\\$\\$;[\\s\\S]*?-- ${marke}-ENDE`));

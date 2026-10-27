@@ -1,6 +1,6 @@
 // ============================================================
 //  W4 « Lese-Umstellung » (27.10.2026) — LIRE UNE CLÉ KV DEPUIS SES TABLES
-//  (migration 20261027040000_w4_kv_lesen_tabellen).
+//  (migration 20261027060000_w4_kv_lesen_tabellen).
 //
 //  Pour CHAQUE domaine du registre qui a des lignes (kvLeseQuellen.js) :
 //   ① miroir + forme allumés, la valeur KV (listes à l'envers de l'ordre des
@@ -183,8 +183,9 @@ describe("W4 · les gardes de la porte", () => {
       expect(await lesenTabellen("mitarbeiter", key2), key2).toHaveLength(0);
     }
   });
-  it("clé absente : zéro ligne ; clé hors registre : la valeur du KV", async () => {
-    expect(await lesenTabellen("verwaltung", "state:qualis_gibtsnicht")).toHaveLength(0);
+  it("clé absente : une ligne da faux ; clé hors registre : la valeur du KV", async () => {
+    expect(await als("verwaltung", () => q("select key, value, da from public.kv_tabellen_lesen(array['geo:gibtsnicht'])")))
+      .toEqual([{ key: "geo:gibtsnicht", value: null, da: false }]);
     await kv("state:w4_frei", { a: 1 });
     expect((await lesenTabellen("verwaltung", "state:w4_frei"))[0]).toMatchObject({ quelle: "kv", value: '{"a":1}' });
   });

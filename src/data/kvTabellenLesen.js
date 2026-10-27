@@ -3,7 +3,7 @@
 //  TABLES, côté navigateur.
 //
 //  supabase.js (get, getViele) demande ici quelles clés passent par la porte
-//  kv_tabellen_lesen (migration 20261027040000) : celles d'un domaine du
+//  kv_tabellen_lesen (migration 20261027060000) : celles d'un domaine du
 //  registre (kvLeseQuellen.js) dont read_from["kvs:<d>"] vaut dual ou tables.
 //  Toutes les autres lisent app_state, comme avant. Même forme de retour que
 //  app_state ({ value, version, da }) : storage.js, le CAS des écritures et
@@ -38,8 +38,10 @@ const gemeldet = new Set();
 let porteFehlt = false;
 
 /** Lit `keys` par la porte, en UNE requête. Rend { [key]: { value, version, da } }
- *  (clé absente ou refusée : absente du résultat, comme app_state), ou null
- *  si la porte n'a pas répondu — l'appelant lit alors app_state. */
+ *  (clé absente : da faux ; clé REFUSÉE par la lecture du KV : absente du
+ *  résultat — l'appelant la relit par son chemin ordinaire, où vit la
+ *  projection du Mitarbeiter, lib/kvEigen.js du lot RLS-Lesen), ou null si la
+ *  porte n'a pas répondu — l'appelant lit alors app_state. */
 export async function ueberTabellenLesen(supabase, keys, sig) {
   if (porteFehlt || !keys.length || !supabase || typeof supabase.rpc !== "function") return null;
   let antwort;
@@ -62,7 +64,9 @@ export async function ueberTabellenLesen(supabase, keys, sig) {
   const aus = {};
   for (const z of Array.isArray(data) ? data : []) {
     if (!z || typeof z.key !== "string") continue;
-    aus[z.key] = { value: z.value, version: z.version == null ? null : z.version, da: true };
+    // da faux = clé absente (lisible) ; une clé refusée n'est PAS dans la réponse (l'appelant prend son chemin ordinaire)
+    aus[z.key] = z.da === false ? { value: null, version: null, da: false }
+      : { value: z.value, version: z.version == null ? null : z.version, da: true };
     if (z.abweichung && z.abweichung !== "keine") {
       const m = z.key + "@" + z.version + ":" + z.abweichung;
       if (!gemeldet.has(m)) {

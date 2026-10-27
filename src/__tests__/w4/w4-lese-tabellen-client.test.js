@@ -37,7 +37,7 @@ describe("W4 · registre de lecture", () => {
   });
   it("les domaines gelés ne s'ouvrent jamais, quel que soit le drapeau", () => {
     for (const d of ["kaskaden", "sentinelle", "bestaetigungen", "stammdaten", "lohnsaetze", "verwaltung", "material",
-      "fuelreq", "fuhrpark", "notation", "tankbelegzuordnung"]) {
+      "fuelreq", "fuhrpark", "notation", "tankbelegzuordnung", "zeitbefunde", "lohnkonfig", "lohnabschluss", "lohnklaerung", "lohnkosten"]) {
       expect(leseOffen(d), d).toBe(false);
       expect(leseModusFuer(KV_LESE_QUELLEN[d].schluessel, () => "tables"), d).toBe("kv");
     }
@@ -57,10 +57,13 @@ describe("W4 · la porte", () => {
   });
   it("une requête pour la liste ; forme { value, version, da }", async () => {
     const sb = fakeSupabase({ data: [{ key: "geo:a", value: "{\"lat\":1}", version: 7, quelle: "tabellen", abweichung: null },
-      { key: "geo:b", value: "null", version: null, quelle: "kv", abweichung: null }], error: null });
-    const aus = await ueberTabellenLesen(sb, ["geo:a", "geo:b", "geo:c"]);
-    expect(sb.aufrufe).toEqual([["kv_tabellen_lesen", { p_keys: ["geo:a", "geo:b", "geo:c"] }]]);
-    expect(aus).toEqual({ "geo:a": { value: "{\"lat\":1}", version: 7, da: true }, "geo:b": { value: "null", version: null, da: true } });
+      { key: "geo:b", value: "null", version: null, quelle: "kv", abweichung: null },
+      { key: "geo:c", value: null, version: null, da: false, quelle: "kv", abweichung: null }], error: null });
+    const aus = await ueberTabellenLesen(sb, ["geo:a", "geo:b", "geo:c", "geo:d"]);
+    expect(sb.aufrufe).toEqual([["kv_tabellen_lesen", { p_keys: ["geo:a", "geo:b", "geo:c", "geo:d"] }]]);
+    // geo:c absente (da faux) ; geo:d refusée → pas dans la réponse : l'appelant la relit par son chemin
+    expect(aus).toEqual({ "geo:a": { value: "{\"lat\":1}", version: 7, da: true }, "geo:b": { value: "null", version: null, da: true },
+      "geo:c": { value: null, version: null, da: false } });
   });
   it("porte absente (PGRST202) : null, puis plus aucune tentative dans la session", async () => {
     const sb = fakeSupabase({ data: null, error: { code: "PGRST202", message: "not found" }, status: 404 });
@@ -97,14 +100,17 @@ describe("W4 · la porte", () => {
 
 describe("W4 · supabase.js branche la porte sans changer le contrat", () => {
   const SRC = readFileSync(new URL("../../supabase.js", import.meta.url), "utf8");
-  it("get : la porte d'abord, app_state sans réponse ; le CAS s'arme", () => {
-    expect(SRC).toMatch(/async get\(key, _frisch, opts\)[\s\S]{0,200}tabellenSchluessel\(\[key\], leseModus\)[\s\S]{0,300}if \(ueber\) \{ if \(ueber\[key\] && ueber\[key\]\.version != null\) versionSpalteDa = true; return ueber\[key\] \|\| null; \}/);
+  it("get : la porte d'abord, app_state sans réponse ou si refusée ; le CAS s'arme", () => {
+    expect(SRC).toContain("async get(key, _frisch, opts) { const sig = opts && opts.signal; if (tabellenSchluessel([key], leseModus).length) { const ueber = await ueberTabellenLesen(supabase, [key], sig); if (ueber && ueber[key]) { if (ueber[key].version != null) versionSpalteDa = true; return ueber[key].da ? ueber[key] : null; } }");
   });
-  it("getViele : les clés miroitées par la porte, le reste par app_state", () => {
-    expect(SRC).toMatch(/const tk = tabellenSchluessel\(liste, leseModus\);[\s\S]{0,200}versionSpalteDa = true;[\s\S]{0,120}liste = liste\.filter\(\(k\) => !tk\.includes\(k\)\);/);
+  it("getViele : les clés miroitées par la porte, le reste (et les refusées) par app_state", () => {
+    expect(SRC).toContain("const tk = tabellenSchluessel(liste, leseModus); const ueber = tk.length ? await ueberTabellenLesen(supabase, tk, sig) : null; if (ueber) { if (Object.values(ueber).some((z) => z.version != null)) versionSpalteDa = true; for (const [k, z] of Object.entries(ueber)) if (z.da) aus[k] = z; liste = liste.filter((k) => !(k in ueber)); if (!liste.length) return aus; }");
+  });
+  it("supabase.js reste ligne pour ligne : la citation src/supabase.js:360 tient", () => {
+    expect(SRC.split("\n")[359]).toContain('"Kollision: "');
   });
   it("backendFlag arrive par import dynamique (n°98)", () => {
-    expect(SRC).toMatch(/import\("\.\/data\/backendFlag\.js"\)\.then\(\(m\) => \{ leseModus = m\.modusFuer; \}\)/);
-    expect(SRC).not.toMatch(/^import .*backendFlag/m);
+    expect(SRC).toMatch(/import\("\.\/data\/backendFlag\.js"\)\.then\(\(m\) => \{ leseModus = m\.modusFuer; \}\)\.catch\(\(e\) => console\.warn\(/);
+    expect(SRC).not.toMatch(/from "\.\/data\/backendFlag\.js"/);
   });
 });

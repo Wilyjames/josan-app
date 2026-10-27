@@ -26,7 +26,8 @@
 --     de LECTURE (recomposition = KV, clé par clé ; comptes seulement).
 --  ⑤ kv_tabellen_lesen(clés[]) : la porte du client, UNE requête pour une
 --     liste de clés (comme getViele). SECURITY DEFINER, et pour chaque clé la
---     MÊME décision que la RLS du KV : app_state_lesbar(clé). La lecture par
+--     MÊME décision que la RLS du KV : app_state_lesbar(clé) — refus = aucune
+--     ligne, clé absente = une ligne da faux. La lecture par
 --     les tables n'ouvre ni ne ferme donc rien par rapport au KV, quel que
 --     soit le RLS propre de la table. Mode lu ICI, app_config.read_from["kvs:<d>"] :
 --       kv      → la valeur du KV (rien ne change) ;
@@ -613,7 +614,13 @@ begin
     if k is null or not public.app_state_lesbar(k) then continue; end if;
     select s.value, s.version into a from public.app_state s where s.key = k;
     v_da := found;
-    if not v_da then continue; end if;          -- clé absente : zéro ligne, comme app_state
+    -- clé absente mais lisible : une ligne da = false. Le client n'a pas à relire
+    -- app_state ; une clé REFUSÉE ne rend rien, et le client prend son chemin
+    -- ordinaire (app_state, puis app_state_eigen_lesen du lot RLS-Lesen).
+    if not v_da then
+      key := k; value := null; version := null; da := false; quelle := 'kv'; abweichung := null; return next;
+      continue;
+    end if;
     d := public.kvl_domaene(k);
     modus := case when d is null then 'kv'
                   else coalesce((select c.value ->> ('kvs:' || d) from public.app_config c where c.key = 'read_from'), 'kv') end;

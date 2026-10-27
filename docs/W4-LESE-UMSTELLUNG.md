@@ -9,7 +9,7 @@ Der KV (`app_state`) bleibt der Schreibweg und der Rückweg, bis der Inhaber das
 | Teil | Datei | Aufgabe |
 |---|---|---|
 | Register | `src/data/kvLeseQuellen.js` | je Spiegel-Domäne: Schlüssel/Präfix, Zerlegung (`kv4_teile`-Spezifikation), Tabelle, Sperrgrund |
-| Lesetür (DB) | `supabase/migrations/20261027040000_w4_kv_lesen_tabellen.sql` | `kv_tabellen_lesen(keys[])`: eine RPC je Liste; dazu `kv_lese_quellen`, `kv_lese_form` (+ Trigger `trg_96_kv_lese_form`), `kv_lese_paritaet`, `kv_lese_abweichungen` |
+| Lesetür (DB) | `supabase/migrations/20261027060000_w4_kv_lesen_tabellen.sql` | `kv_tabellen_lesen(keys[])`: eine RPC je Liste; dazu `kv_lese_quellen`, `kv_lese_form` (+ Trigger `trg_96_kv_lese_form`), `kv_lese_paritaet`, `kv_lese_abweichungen` |
 | Lesepfad (Client) | `src/data/kvTabellenLesen.js`, `src/supabase.js` (`get`, `getViele`) | Schlüssel einer offenen Domäne in `dual`/`tables` gehen über die Tür, alle anderen über `app_state` wie bisher |
 | Messung | `scripts/w4/lese-messung.mjs` | vor dem Einspielen: lässt sich der KV-Wert aus seinen Entitäten zusammensetzen? (nur lesend, nur Zahlen) |
 | Schalter | `scripts/w4/lese-schalter.mjs` | `status` (lesend) · `form` · `quittieren` · `schalten --modus dual\|tables\|kv` (nur Deploy-Agent, `--ref` + `--ja`) |
@@ -27,6 +27,10 @@ Entscheidung der KV-Lesematrix. Was der KV verweigert, liefert die Tür nicht (n
 was der KV liefert, liefert die Tür vollständig. Damit ist die Umstellung **kein Datenleck und keine stille
 Leere**, unabhängig von der eigenen RLS der Spiegeltabelle. Schränkt der Agent „RLS-Lesen“ die
 Lesematrix ein (`app_state_lesbar`/`app_state_lesematrix`), folgt die Tür automatisch.
+**Verweigert ≠ abwesend:** ein abwesender (lesbarer) Schlüssel kommt als `da = false` zurück (keine zweite
+Anfrage); ein **verweigerter** Schlüssel fehlt in der Antwort, und der Client nimmt seinen gewöhnlichen Weg —
+dort hängt `lib/kvEigen.js` von „RLS-Lesen“ (`app_state_eigen_lesen`: Projektion + Version für den MA).
+Die Tür überdeckt diese Projektion also nie.
 Bank: `w4-lese-tabellen-pglite` (Rollen mitarbeiter, verwaltung, lohn, einsatzleiter, administrator;
 `state:personalakte` und `state:lohnkosten` für den Mitarbeiter: 0 Zeilen auf beiden Wegen).
 
@@ -97,7 +101,7 @@ eigene Prod-Messung war in dieser Sitzung nicht freigegeben). Struktur: Staging-
 | elkontrolle | state:elkontrolle | einsatz_kontrollen | aus | 1/1/1 | ja | bereit für dual |
 | warueck | state:warueck | bestaetigung_kv_rueckmeldungen | aus | 1/1/1 | ja | bereit für dual |
 | verf | state:verf | ma_verfuegbarkeit | aus | 0/1/1 (`r` 26 B) | ja | bereit für dual |
-| zeitbefunde | state:zeitbefunde | zeitbefunde | **an** | leer | ja | bereit für dual |
+| zeitbefunde | state:zeitbefunde | zeitbefunde | **an** | leer | ja | blockiert (€-Projektion RLS-Lesen) |
 | ist | state:ist | ist_zeiten | aus | 1/1/1 | ja | bereit für dual |
 | fuelwk | state:fuelwk | kraftstoff_wochen | aus | 1/1/1 | ja | bereit für dual |
 | unterkunft_entscheidungen | state:unterkunft_entscheidungen | unterkunft_entscheidungen + unterkunft_kandidaten | aus | 0/1/1 | ja | bereit für dual |
@@ -107,10 +111,10 @@ eigene Prod-Messung war in dieser Sitzung nicht freigegeben). Struktur: Staging-
 | Domäne | KV-Schlüssel | Tabelle(n) | Spiegel Stg | Struktur Stg | Lesepfad | Status |
 |---|---|---|---|---|---|---|
 | erinner | state:erinner | bestaetigung_erinnerungen | aus | 1/1/1 | ja | bereit für dual |
-| lohnkonfig | state:lohnkonfig | lohn_konfig | aus | 1/1/1 | ja | bereit für dual |
-| lohnabschluss | state:lohnabschluss | lohn_abrechnungsstand | aus | 1/1/1 | ja | bereit für dual |
-| lohnklaerung | state:lohnklaerung | lohn_klaerungsfaelle | aus | 0/1/1 | ja | bereit für dual |
-| lohnkosten | state:lohnkosten | lohnkosten_kv_perioden | aus | 1/1/1 | ja | bereit für dual |
+| lohnkonfig | state:lohnkonfig | lohn_konfig | aus | 1/1/1 | ja | blockiert (€-Projektion RLS-Lesen) |
+| lohnabschluss | state:lohnabschluss | lohn_abrechnungsstand | aus | 1/1/1 | ja | blockiert (€-Projektion RLS-Lesen) |
+| lohnklaerung | state:lohnklaerung | lohn_klaerungsfaelle | aus | 0/1/1 | ja | blockiert (€-Projektion RLS-Lesen) |
+| lohnkosten | state:lohnkosten | lohnkosten_kv_perioden | aus | 1/1/1 | ja | blockiert (€-Projektion RLS-Lesen) |
 | personalakte | state:personalakte | personalakte_kv_dokumente + medizinisch_zugriffe | aus | 1/1/1 | ja | bereit für dual |
 | planung | plan:week:* | plan_wochen/plan_bloecke | – | – | eigener Zweig (planung.js) | Prod `tables` seit R2, unverändert |
 | lohn / verwaltung (Fiches, Sätze) | state:lohnsaetze, app:stammdaten | lohn_stundensaetze, mitarbeiter | – | – | eigener Zweig (lohnsaetze.js) | Prod `tables` mit KV-Abgleich, unverändert |
@@ -125,6 +129,7 @@ eigene Prod-Messung war in dieser Sitzung nicht freigegeben). Struktur: Staging-
 | fuhrpark | „RLS-Lesen“ schränkt `state:fuhrpark` ein; `fahrzeuge_select: true` | dito; Tabellen-RLS von `fahrzeuge` angleichen |
 | notation | „RLS-Lesen“ schränkt `state:notation` ein | dito |
 | tankbelegzuordnung | „RLS-Schreiben“ überarbeitet die Zuordnung | nach dessen Abschluss |
+| zeitbefunde, lohnkonfig, lohnabschluss, lohnklaerung, lohnkosten | „RLS-Lesen“ projiziert €-Beträge je Person (nur master/chefin/lohn sehen sie) | Sperre heben, sobald dessen Tabellenfolgen feststehen |
 | kaskaden, sentinelle | Historien-Spiegel: Tabelle behält, was der KV vergisst | Inhaber-Entscheid, ob die Tabelle (mit Historie) die neue Wahrheit wird |
 | bestaetigungen (conf/conf2) | Spiegel über `uebernahme_bestaetigungen()`: Spalten statt `daten`, löscht nicht | Spiegel mit `daten` nötig (DB-Agent) |
 | stammdaten, lohnsaetze | eigener Zweig, Fiche/Sätze in Spalten | bleibt bei `read_from.verwaltung/lohn` |
@@ -134,7 +139,8 @@ eigene Prod-Messung war in dieser Sitzung nicht freigegeben). Struktur: Staging-
 
 ## 3. Schalter-Plan (nur Deploy-Agent; PGlite → Staging → Prod mit Inhaber-OK)
 
-1. Migration `20261027040000` einspielen (Staging, dann Prod). Wirkung null: alle `kvs:*` fehlen = `kv`.
+1. Migration `20261027060000` einspielen (Staging, dann Prod), **nach** den RLS-Lesen-Migrationen
+   `20261027040000–040300` (die Tür nutzt deren finale `app_state_lesbar`). Wirkung null: alle `kvs:*` fehlen = `kv`.
 2. **Staging ≠ Prod bei den Spiegelschaltern:** auf Staging sind nur 8 Spiegel an (dokumente, praesenz,
    dispoprofile, dossiers, kaskaden, sentinelle, zeitbefunde, bestaetigungen). Je Domäne zuerst
    `kv-spiegel.mjs schalter <d> an` + `anwenden <d>` + `paritaet <d>` = 0.
