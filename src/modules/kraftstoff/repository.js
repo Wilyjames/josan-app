@@ -204,7 +204,7 @@ const schuldVon = (bewegungen, maId) => {
 };
 
 /** Notification best-effort (miroir des benachrichtige_* serveur) — un échec de cloche ne doit jamais faire échouer l'action métier. */
-async function meldeAlle(liste) { try { await notificationsRepository.sendeAlle(liste); } catch (e) { console.warn("[kraftstoff] notification", e); } }   // 26.10 : le lot, une seule écriture — même contrat best-effort
+function quittiert(geschrieben, wert) { if (typeof geschrieben === "function") { try { geschrieben(wert); } catch (e) { console.warn("[kraftstoff] Quittung", e); } } return wert; } async function meldeAlle(liste) { try { await notificationsRepository.sendeAlle(liste); } catch (e) { console.warn("[kraftstoff] notification", e); } }   // 26.10 : le lot, une seule écriture — même contrat best-effort ·R3.4 (Kraftstoff zu langsam) : L'ÉCRITURE a passé — l'écran confirme ici ; cloche et Verlauf suivent sans retenir le bouton
 async function melde(n) {
   try { await notificationsRepository.sende(n); }
   catch (e) { console.warn("[kraftstoff] notification", e); }
@@ -545,7 +545,7 @@ const kv = {
   },
 
   /** Le MA soumet — statut 'eingereicht', les montants restent des Vorschläge. */
-  async einreichen(anfrage) {
+  async einreichen(anfrage, { geschrieben } = {}) {
     // §6 (500 scenarios, famille 06) : « le repository doit bloquer une
     // demande invalide MEME SI L UI EST CONTOURNEE ». Une demande de
     // carburant sans Mitarbeiter est un virement sans destinataire : le
@@ -557,7 +557,7 @@ const kv = {
     // Idempotence (rejeu outbox/offline) : même clientRequestId → rien de ré-appliqué.
     if (anfrage.clientRequestId &&
         S.anfragen.some((a) => a.clientRequestId === anfrage.clientRequestId))
-      return S.anfragen.find((a) => a.clientRequestId === anfrage.clientRequestId);
+      return quittiert(geschrieben, S.anfragen.find((a) => a.clientRequestId === anfrage.clientRequestId));
     // n°245 — LA SCHICHT, ET PAS SEULEMENT LE DESTINATAIRE. La garde ci-dessus
     // est arrivée APRÈS l'idempotence à dessein : un rejeu d'outbox porte le
     // même clientRequestId, il rend l'enregistrement existant et n'a rien de
@@ -633,7 +633,7 @@ const kv = {
       betragVorschlag: anfrage.betragVorschlag == null ? null : rund2(anfrage.betragVorschlag),
       betragFreigegeben: null,
     };
-    await sSet(FUELREQ_KEY, { ...S, anfragen: [...S.anfragen, neu] });
+    await sSet(FUELREQ_KEY, { ...S, anfragen: [...S.anfragen, neu] }); quittiert(geschrieben, neu);
     // Correctif 24.07 : une demande deposee n'alertait PERSONNE — le
     // gestionnaire devait ouvrir l'ecran par hasard pour la decouvrir.
     await melde({ an: "dispo:kraftstoff", typ: "kraftstoff_anfrage", prioritaet: "wichtig",
@@ -1200,7 +1200,7 @@ const kv = {
    *  le gestionnaire (les DEUX montants restent stockés), transaction +
    *  Beleg 'fehlt', Aufrechnung du saldo négatif si freigeschaltet. */
   async annehmen({ anfrageId, betragFreigegeben, notiz, bearbeiter, freigegebenFuer = null,
-                   rolle = null, schreibRechte = null }) {
+                   rolle = null, schreibRechte = null }, { geschrieben } = {}) {
     // S71 (05.09.2026) — le droit AVANT le magasin : un rôle à qui la maison
     // vient de retirer `kraftstoff` ne libère plus rien, sur sa session vivante.
     const rf = entscheidungsRechtFehler(rolle, schreibRechte);
@@ -1287,7 +1287,7 @@ const kv = {
     //  champ) — l'envoyer à chaque fois serait du bruit, pas de la
     //  transparence.
     // ============================================================
-    const abw = a.betragVorschlag != null ? rund2(betrag - a.betragVorschlag) : 0;
+    quittiert(geschrieben, { anfrageId, transaktionId: tx.id, tankbelegId: beleg.id, betragFreigegeben: betrag, auszahlung, aufrechnung }); const abw = a.betragVorschlag != null ? rund2(betrag - a.betragVorschlag) : 0;
     const weicht = a.betragVorschlag != null && Math.abs(abw) >= 0.005;
     const anMa = ({ an: "ma:" + a.maId, typ: "kraftstoff_anfrage_angenommen", prioritaet: "wichtig",
       titel: `Kraftstoff freigegeben: ${euro(betrag)}`,
@@ -1514,7 +1514,7 @@ const kv = {
     return bewegung;
   },
 
-  async ablehnen({ anfrageId, grund, bearbeiter, rolle = null, schreibRechte = null }) {
+  async ablehnen({ anfrageId, grund, bearbeiter, rolle = null, schreibRechte = null }, { geschrieben } = {}) {
     // S71 (05.09.2026) — voir `annehmen` : fermer la demande d'un homme est
     // une décision de carburant, elle demande le droit du domaine.
     const rf = entscheidungsRechtFehler(rolle, schreibRechte);
@@ -1535,7 +1535,7 @@ const kv = {
       anfragen: S.anfragen.map((x) => x.id === anfrageId
         ? { ...x, status: "abgelehnt", ablehnungsgrund: clean(grund), bearbeiter: bearbeiter || null }
         : x),
-    });
+    }); quittiert(geschrieben, { anfrageId, status: "abgelehnt" });
     await melde({ an: "ma:" + a.maId, typ: "kraftstoff_anfrage_abgelehnt", prioritaet: "wichtig",
       titel: "Kraftstoff-Anfrage abgelehnt", text: `Grund: ${clean(grund)}`, ziel: { tab: "antr" } });
     // AUDIT 06.08 (JOSAN-P1-021) — le REFUS n'était daté nulle part. Le §1
@@ -2564,7 +2564,7 @@ const _kraftstoffRepositoryRoh = {
 
   /** 'tables' : RPC en plus (best-effort) — le sidecar KV reste le modèle
    *  de lecture jusqu'au câblage des ids (comme bestaetigung en P2). */
-  async einreichen(anfrage) {
+  async einreichen(anfrage, opt) {
     // S50 bord ① (05.09.2026) : la clef de l'appelant PRIME, et un
     // `clientRequestId: undefined` passé explicitement ne l'efface plus —
     // `{ clientRequestId: uid(), ...anfrage }` la remplaçait par undefined et
@@ -2576,7 +2576,7 @@ const _kraftstoffRepositoryRoh = {
         const schichtUuid = anfrage.schichtUuid || await schichtUuidFinden(anfrage.schichtId);
         return rpcEinreichen({ ...voll, schichtUuid });
       })().catch((e) => console.error("[kraftstoff] RPC", e));
-    return kv.einreichen(voll);
+    return kv.einreichen(voll, opt);
   },
 
   // ============================================================
@@ -2738,7 +2738,7 @@ const _kraftstoffRepositoryRoh = {
    *  23.09.2026 : cette ligne nommait `anfrageWiederOeffnen` et disait « une demande acceptée se
    *  rouvre » ; le contrôle ⑪ du Gate Sweep ne vérifie que l'EXISTENCE de la sœur, il la tenait
    *  donc pour vraie. */
-  async annehmen(args) {
+  async annehmen(args, opt) {
     // S71 — le droit se demande AVANT le RPC : en mode 'tables' l'écriture
     // serveur partait la première, et un magasin KV qui refuse après coup
     // laisserait la table libérée. Le magasin KV garde sa propre garde.
@@ -2752,10 +2752,10 @@ const _kraftstoffRepositoryRoh = {
           p_notiz: args.notiz, p_request_id: uid(),
         }, !!anfrageUuid);
       })().catch((e) => console.error("[kraftstoff] RPC", e));
-    return kv.annehmen(args);
+    return kv.annehmen(args, opt);
   },
 
-  async ablehnen(args) {
+  async ablehnen(args, opt) {
     const rfB = entscheidungsRechtFehler(args && args.rolle, args && args.schreibRechte);
     if (rfB) throw new Error(rfB);
     if (dualSchreiben())
@@ -2765,7 +2765,7 @@ const _kraftstoffRepositoryRoh = {
           p_anfrage_id: anfrageUuid, p_grund: args.grund, p_request_id: uid(),
         }, !!anfrageUuid);
       })().catch((e) => console.error("[kraftstoff] RPC", e));
-    return kv.ablehnen(args);
+    return kv.ablehnen(args, opt);
   },
 
   // ============================================================
@@ -2857,7 +2857,7 @@ const _kraftstoffRepositoryRoh = {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const kraftstoffRepository = seriellesRepository(FUELREQ_KEY, _kraftstoffRepositoryRoh, { nurLesen: ["uebersicht", "liste", "offeneAnfragen", "tankbelegPapierkorb", "verbrauchRegeln", "doppelVersuche"],
+export const kraftstoffRepository = seriellesRepository(FUELREQ_KEY, _kraftstoffRepositoryRoh, { versuche: 2, nurLesen: ["uebersicht", "liste", "offeneAnfragen", "tankbelegPapierkorb", "verbrauchRegeln", "doppelVersuche"],
   // 17.09.2026 — domaine `kraftstoff`, avec DEUX METIERS VOISINS nommes :
   // la RETENUE SUR SALAIRE se decide depuis l'ecran de la Lohnbuchhaltung
   // (LohnabzuegeTab.jsx) et releve donc de `lohn_abzuege` ; le TANKBELEG

@@ -58,8 +58,8 @@ export function useKraftstoff(me) {
         refresh();
         return r;
       },
-      einreichen: async (anfrage) => {
-        const r = await kraftstoffRepository.einreichen({ ...anfrage, maId });
+      einreichen: async (anfrage, opt) => {   // R3.4 : `opt.geschrieben` — l'écran confirme dès l'écriture
+        const r = await kraftstoffRepository.einreichen({ ...anfrage, maId }, mitRelesen(opt, refresh));
         refresh();
         return r;
       },
@@ -99,7 +99,7 @@ export function useKraftstoff(me) {
   }, [maId, maName, q.data, q.isLoading]);
 }
 
-export function useFahrzeuge() {
+function mitRelesen(opt, refresh) { const g = opt && opt.geschrieben; return { ...opt, geschrieben: (w) => { refresh(); if (typeof g === "function") g(w); } }; } export function useFahrzeuge() {   // R3.4 (mitRelesen) : la relecture part dès l'écriture, en fond
   const q = useQuery({
     queryKey: ["kraftstoff", "fahrzeuge"],
     queryFn: () => kraftstoffRepository.fahrzeuge(),
@@ -192,8 +192,8 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
     // maison — le magasin ne pouvait donc rien refuser, faute de recevoir de
     // quoi décider. Le tableau SCHREIBRECHTE des Stammdaten voyage désormais
     // jusqu'à la porte : le retrait mord sur la session vivante, sans reload.
-    const entscheidung = (fn) => async (args) => {
-      const r = await fn({ bearbeiter, rolle, schreibRechte, ...args });
+    const entscheidung = (fn) => async (args, opt) => {   // R3.4 : `opt.geschrieben` traverse jusqu'au magasin
+      const r = await fn({ bearbeiter, rolle, schreibRechte, ...args }, mitRelesen(opt, refresh));
       refresh();
       return r;
     };
@@ -204,8 +204,8 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       konten: daten.konten,
       chats: daten.chats,
       refresh,
-      annehmen: entscheidung((a) => kraftstoffRepository.annehmen(a)),
-      ablehnen: entscheidung((a) => kraftstoffRepository.ablehnen(a)),
+      annehmen: entscheidung((a, o) => kraftstoffRepository.annehmen(a, o)),
+      ablehnen: entscheidung((a, o) => kraftstoffRepository.ablehnen(a, o)),
       schreibRechte,
       // « Wieder öffnen » et « Korrigieren » sur la carte TRANCHÉE (Wilfrid,
       // 04.09) — la porte de retour que le module n'avait pas.

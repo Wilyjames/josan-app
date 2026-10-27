@@ -154,14 +154,23 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
       return;
     }
     setBusy(true);
-    try {
-      const r = await annehmen({ anfrageId: a.id, betragFreigegeben: b, notiz: notizMitPruefung,
-        freigegebenFuer: (a.baustellen && a.baustellen.length) ? [...nurFuer] : null });
+    // R3.4 (Kraftstoff zu langsam) : ✓ dès que L'ÉCRITURE de la Freigabe a
+    // passé (`geschrieben`) ; les avis (Mitarbeiter, surveillance) et le
+    // Verlauf suivent sans retenir la carte. Le verrou d'entrée reste tenu
+    // jusqu'au bout : un second clic n'écrit jamais une seconde fois.
+    let quittiert = false;
+    const fertig = (r) => {
+      if (quittiert) return;
+      quittiert = true;
       toast && toast(`✓ ${tt("Angenommen")} — ${euro(r.betragFreigegeben)}`
         + (r.aufrechnung > 0 ? ` · ${tt("Aufrechnung")} ${euro(r.aufrechnung)} → ${tt("gesendet")} ${euro(r.auszahlung)}` : ""));
-      setModus(null);
-    } catch (e) { toast && toast(e.message, "err"); }
-    setBusy(false); } finally { laeuftRef.current = false; }
+      setModus(null); setBusy(false);
+    };
+    try {
+      fertig(await annehmen({ anfrageId: a.id, betragFreigegeben: b, notiz: notizMitPruefung,
+        freigegebenFuer: (a.baustellen && a.baustellen.length) ? [...nurFuer] : null }, { geschrieben: fertig }));
+    } catch (e) { if (quittiert) console.warn("[kraftstoff] nach der Freigabe", e); else toast && toast(e.message, "err"); }
+    if (!quittiert) setBusy(false); } finally { laeuftRef.current = false; }
   };
 
   const tuAblehnen = async () => { if (laeuftRef.current) return; laeuftRef.current = true; try {
@@ -183,12 +192,18 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
       okLabel: tt("Ja, ablehnen"),
     })) return;
     setBusy(true);
-    try {
-      await ablehnen({ anfrageId: a.id, grund });
+    let quittiert = false;   // R3.4 : même contrat que `tuAnnehmen` — l'écran confirme à l'écriture
+    const fertig = () => {
+      if (quittiert) return;
+      quittiert = true;
       toast && toast("✕ " + tt("Anfrage abgelehnt — der Mitarbeiter wurde benachrichtigt"));
-      setModus(null);
-    } catch (e) { toast && toast(e.message, "err"); }
-    setBusy(false); } finally { laeuftRef.current = false; }
+      setModus(null); setBusy(false);
+    };
+    try {
+      await ablehnen({ anfrageId: a.id, grund }, { geschrieben: fertig });
+      fertig();
+    } catch (e) { if (quittiert) console.warn("[kraftstoff] nach der Ablehnung", e); else toast && toast(e.message, "err"); }
+    if (!quittiert) setBusy(false); } finally { laeuftRef.current = false; }
   };
 
   // 04.09.2026 — rouvrir un refus : la demande retourne dans la file, avec
