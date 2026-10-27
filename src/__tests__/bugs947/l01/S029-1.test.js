@@ -58,7 +58,7 @@ describe("S029-1 · le bouton confirmait un releve d heures qui n avait pas d he
     const i=APP.indexOf('disabled={!(r.von&&r.bis)}');
     const l=APP.slice(i,APP.indexOf("\n",i));
     expect(l).toContain("const mkB=e&&e.date?monthKey(e.date):null;");
-    expect(l).toContain("if(mkB&&await abschlussRepository.istGeschlossen(mkB))return;");
+    expect(l).toContain("if(mkB&&await abschlussRepository.istGeschlossen(mkB)){await frage(");   // 27.10.2026 : le refus dit pourquoi (ist-eine-regel-drei-schirme), il est toujours demandé AVANT l'écriture
   });
 
   it("les deux ecritures partent de la valeur FRAICHE (S029-2)", () => {

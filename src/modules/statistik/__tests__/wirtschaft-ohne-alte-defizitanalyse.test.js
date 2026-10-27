@@ -28,7 +28,7 @@ describe("Wirtschaft seul, et il ouvre la Baustelle qu'on a choisie", () => {
     const w = lies("../components/Wirtschaft.jsx");
     expect(w).toContain("sessionStorage.getItem(DEFIZIT_SEL)");
     const sb = lies("../components/StatistikBereich.jsx");
-    expect(sb).toContain("const DEFIZIT_SEL = DEFIZIT_SEL_WIRTSCHAFT;");
+    expect(sb).toMatch(/import \{[^}]*\bDEFIZIT_SEL\b[^}]*\} from "\.\.\/wirtschaft\.js"/);
     expect(sb).toContain("sessionStorage.setItem(DEFIZIT_SEL, r.baustelle)");
   });
   it("la vue `defizit` ne monte plus l'ancienne analyse", () => {

@@ -27,7 +27,7 @@ import { useLeitstand } from "../../kraftstoff/hooks.js";
 // 26.10.2026 : `istGenehmigt`/`betragDerAnfrage` ne servaient qu'au second comptage des Besondere Fahrten (retiré, voir useRentabilitaet).
 import { kostenKategorieLabel } from "../../verwaltung/logic.js";
 import { useStatistik } from "../hooks.js";
-import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon } from "../lohnkosten.js"; import { rentabilitaetGesamt, lohnDatenFehlenIn, mitFirmenSeaue, mitLohnAgregat } from "../firmenkosten.js"; import { useFirmenQuellen } from "../firmenQuellen.js"; import { DEFIZIT_SEL as DEFIZIT_SEL_WIRTSCHAFT } from "../wirtschaft.js";
+import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon } from "../lohnkosten.js"; import { rentabilitaetGesamt, lohnDatenFehlenIn, mitFirmenSeaue, mitLohnAgregat } from "../firmenkosten.js"; import { useFirmenQuellen } from "../firmenQuellen.js"; import { DEFIZIT_SEL } from "../wirtschaft.js";
 // La garde du mois clos — la MÊME fonction que la porte, jamais une copie.
 // `statistikRepository` (04.09, ronde 7) : la reprise EN MASSE et le journal
 // du Leistungszeitraum passent par la porte, pas par un geste d'écran.
@@ -86,7 +86,7 @@ function erstelltVonZeile(drole) {
 const zahl = (s) => (clean(String(s)) === "" ? null : parseFloat(String(s).replace(",", ".")));
 const eur = (x) => euro(Math.round((+x || 0) * 100) / 100);
 const tag = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
-const DEFIZIT_SEL = DEFIZIT_SEL_WIRTSCHAFT;   // 27.10.2026 : une seule clé, celle que l'écran Wirtschaft lit (../wirtschaft.js)
+// 27.10.2026 : DEFIZIT_SEL — une seule clé, celle que l'écran Wirtschaft lit, importée telle quelle de ../wirtschaft.js (l. 30)
 
 // 04.09.2026 · S76, bord (3) — la periode choisie SURVIT au rechargement.
 // La regle (que garder, sur quoi retomber) vit dans le moteur ; l'ecran ne
