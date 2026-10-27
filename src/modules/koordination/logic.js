@@ -2032,6 +2032,24 @@ export const AUFGABE_ESKALATION_STUNDEN = 24;
  *  poseur l'a laissée. Tout autre statut ouvert est une réponse. */
 const AUFGABE_UNBERUEHRT = ["offen", "zugewiesen"];
 
+/** R3.3 · 27.10.2026 — L'INSTANT OÙ LA PROCHAINE ESCALADE DEVIENT DUE.
+ *  Le garde (`KoordinationWaechter`) ne recalculait qu'au changement des
+ *  tâches : une Aufgabe qui franchissait ses 24 h app ouverte, sans qu'aucune
+ *  donnée ne bouge, n'escaladait qu'au prochain rechargement. Cette fonction
+ *  dit QUAND réveiller le garde (ms epoch), ou `null` si rien n'attend. */
+export function naechsteEskalationsZeit(todos, now = new Date(),
+  stunden = AUFGABE_ESKALATION_STUNDEN) {
+  const jetzt = (now instanceof Date ? now : new Date(now)).getTime();
+  const dauer = Math.max(0, +stunden || 0) * 3600 * 1000;
+  let min = null;
+  // Les mêmes conditions que l'escalade, l'heure mise à part.
+  for (const t of eskalationsFaelligeAufgaben(todos, new Date(8.64e15), stunden)) {
+    const faellig = new Date(t.createdAt).getTime() + dauer;
+    if (faellig > jetzt && (min == null || faellig < min)) min = faellig;
+  }
+  return min;
+}
+
 /** Une Aufgabe donnée, ouverte, sans la moindre réponse depuis `stunden`
  *  heures. `now` et `stunden` sont explicites : un banc doit pouvoir poser
  *  l'heure au lieu d'attendre 24 h réelles. */
