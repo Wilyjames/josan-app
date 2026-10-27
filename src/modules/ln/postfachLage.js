@@ -88,10 +88,12 @@ export function postfachRechnen({
  *  écrit « nicht gemessen ». Les deux requêtes sont celles de l'écran du
  *  Postfach (mêmes clés) : le cache de react-query les partage.
  */
-export function useLnPostfachQuellen({ weeks = null, lnState = null } = {}) {
-  const dokQ = useQuery({ queryKey: DOKUMENTE_QK, queryFn: () => dokumentAblage.liste() });
-  const standQ = useQuery({ queryKey: LN_POSTFACH_STAND_QK, queryFn: () => lnPostfachRepository.stand() });
-  const zeigerQ = useQuery({ queryKey: LN_ZEIGER_QK, queryFn: () => registerRepository.zeiger() });
+// R3.4 · 28.10.2026 (perf boot) : `aktiv` false → rien n'est lu (le catalogue
+// entier, 8 Mo au boot-bank), chaque source reste `undefined` (non mesurée).
+export function useLnPostfachQuellen({ weeks = null, lnState = null, aktiv = true } = {}) {
+  const dokQ = useQuery({ queryKey: DOKUMENTE_QK, queryFn: () => dokumentAblage.liste(), enabled: aktiv });
+  const standQ = useQuery({ queryKey: LN_POSTFACH_STAND_QK, queryFn: () => lnPostfachRepository.stand(), enabled: aktiv });
+  const zeigerQ = useQuery({ queryKey: LN_ZEIGER_QK, queryFn: () => registerRepository.zeiger(), enabled: aktiv });
   return useMemo(() => {
     const leer = {
       lnScanOhneZuordnung: undefined, lnFreigabeOhneEmpfaenger: undefined,
@@ -124,11 +126,11 @@ export function useLnPostfachQuellen({ weeks = null, lnState = null } = {}) {
  *  Chaque clé vaut `undefined` tant que sa donnée n'a pas répondu : la file
  *  écrit « nicht gemessen », jamais zéro.
  */
-export function useLnMenueQuellen({ week = null, lnState = null } = {}) {
+export function useLnMenueQuellen({ week = null, lnState = null, aktiv = true } = {}) {
   const wochen = useMemo(() => (week ? [week] : null), [week]);
-  const postfach = useLnPostfachQuellen({ weeks: wochen, lnState });
-  const dokQ = useQuery({ queryKey: DOKUMENTE_QK, queryFn: () => dokumentAblage.liste() });
-  return useMemo(() => lnMenueQuellen({
+  const postfach = useLnPostfachQuellen({ weeks: wochen, lnState, aktiv });
+  const dokQ = useQuery({ queryKey: DOKUMENTE_QK, queryFn: () => dokumentAblage.liste(), enabled: aktiv });
+  return useMemo(() => (aktiv ? lnMenueQuellen({
     postfach, dokumente: dokQ.data, lnState, schwelle: LN_ESKALATION_SCHWELLE,
-  }), [postfach, dokQ.data, lnState]);
+  }) : {}), [aktiv, postfach, dokQ.data, lnState]);
 }

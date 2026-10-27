@@ -46,7 +46,7 @@
 //  cinq traductions (banc k1676).
 // ============================================================
 import { sGet, sSet, sSeriell, seriellesRepository, gelesenVersion, sKopf, frischGelesen, ausstehendeSchreibungen } from "../storage.js";
-import { torWache } from "../torwache.js"; import { kontrolleErfassenTuer } from "./kontrolleErfassenTuer.js"; // R34 : la saisie de la Kontrolle, sous dateien || qm_freigabe
+import { torWache } from "../torwache.js"; import { serverZaehlen } from "./serverZaehler.js"; import { kontrolleErfassenTuer } from "./kontrolleErfassenTuer.js"; // R34 : la saisie de la Kontrolle, sous dateien || qm_freigabe
 // n°159 — QUI A FAIT QUOI EST UNE PERSONNE, PAS UN LIBELLÉ DE PROFIL. Chaque
 // champ rangé par ce fichier qui nomme quelqu'un — qui a libéré, qui a signé,
 // qui a demandé une correction, qui a ouvert, qui a rendu — passe par
@@ -2165,7 +2165,7 @@ async function dokumenteZaehlen(name, praedikat) {
   const kopf = await sKopf(DOKUMENTE_KEY);
   const marke = kopf && kopf.da && (kopf.v != null || kopf.am) ? [kopf.key, kopf.v, kopf.am].join("|") : null;
   const alt = zaehlerStaende.get(name);
-  if (marke && alt && alt.marke === marke) return alt.n;
+  if (marke && alt && alt.marke === marke) return alt.n; if (marke && !ausstehendeSchreibungen().some((x) => x.key === kopf.key)) { const s = await serverZaehlen(name); if (s != null) { zaehlerStaende.set(name, { marke, n: s }); return s; } } // R3.4 · 28.10.2026 (perf boot) : compté au serveur (serverZaehler.js), plus le catalogue entier à chaque démarrage
   const n = (await lies()).filter((d) => praedikat(d)).length;
   if (marke && frischGelesen(DOKUMENTE_KEY) && !ausstehendeSchreibungen().some((x) => x.key === kopf.key)) zaehlerStaende.set(name, { marke, n });
   else zaehlerStaende.delete(name);
