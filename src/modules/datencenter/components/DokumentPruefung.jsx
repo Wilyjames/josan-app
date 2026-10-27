@@ -135,8 +135,10 @@ export default function DokumentPruefung({ dokumente = [], baustellen = [], onOe
   // Le verdict n'est PAS recalculé ici : c'est `vollstaendigkeit` qui tranche,
   // la même autorité, la même règle de jour local — une seule règle de date
   // dans la maison (n°252).
+  // R3.3 — ein ersetztes, archiviertes Dokument ist erledigt : es blieb sonst
+  // für immer rot unter « abgelaufen » (dieselbe Ausnahme wie `doppelt`).
   const abgelaufen = useMemo(() => dokumente
-    .filter((d) => d && d.gueltigBis)
+    .filter((d) => d && d.gueltigBis && d.bearbStatus !== "archiviert")
     .map((d) => ({ d, v: vollstaendigkeit({ baustelle: d.name,
       erwartet: [{ typ: d.kategorie }],
       vorhanden: [{ typ: d.kategorie, gueltigBis: d.gueltigBis }] }) }))

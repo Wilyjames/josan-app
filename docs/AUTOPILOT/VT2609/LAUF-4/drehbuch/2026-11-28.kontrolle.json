@@ -9963,7 +9963,7 @@
     "anker": [
      "ln-postfach.annehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:675 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.akzeptieren : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Annehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:679 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.akzeptieren : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Annehmen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r4"
@@ -10108,7 +10108,7 @@
     "anker": [
      "ln-postfach.annehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:675 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.akzeptieren : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Annehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:679 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.akzeptieren : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Annehmen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r4"
@@ -10188,7 +10188,7 @@
     "anker": [
      "ln-postfach.annehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:675 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.akzeptieren : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Annehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:679 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.akzeptieren : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Annehmen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r4"
@@ -10293,7 +10293,7 @@
     "anker": [
      "ln-postfach.annehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:675 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.akzeptieren : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Annehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:679 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.akzeptieren : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Annehmen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r4"
@@ -10447,7 +10447,7 @@
     "anker": [
      "ln-postfach.papier-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:905 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.papierLnAnlegen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Papier-Leistungsnachweis anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:909 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.papierLnAnlegen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Papier-Leistungsnachweis anlegen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r3",
@@ -10534,7 +10534,7 @@
     "anker": [
      "ln-postfach.papier-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:905 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.papierLnAnlegen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Papier-Leistungsnachweis anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:909 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.papierLnAnlegen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Papier-Leistungsnachweis anlegen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r3",
@@ -10644,7 +10644,7 @@
     "anker": [
      "ln-postfach.papier-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:905 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.papierLnAnlegen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Papier-Leistungsnachweis anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:909 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.papierLnAnlegen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Papier-Leistungsnachweis anlegen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r3",
@@ -10719,7 +10719,7 @@
     "anker": [
      "ln-postfach.zu-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:761 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zuordnen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Zuordnung bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:765 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zuordnen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Zuordnung bestätigen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r1",
@@ -10870,7 +10870,7 @@
     "anker": [
      "ln-postfach.zu-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:761 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zuordnen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Zuordnung bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:765 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zuordnen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Zuordnung bestätigen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r1",
@@ -10961,7 +10961,7 @@
     "anker": [
      "ln-postfach.zu-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:761 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zuordnen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Zuordnung bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:765 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zuordnen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Zuordnung bestätigen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r1",
@@ -11077,7 +11077,7 @@
     "anker": [
      "ln-postfach.zu-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:761 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zuordnen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Zuordnung bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:765 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zuordnen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Zuordnung bestätigen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r1",
@@ -12227,7 +12227,7 @@
     "anker": [
      "ln-postfach.ausnahme-setzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1100 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeSetzen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme nennen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1104 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeSetzen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme nennen »"
    }
   },
   {
@@ -12371,7 +12371,7 @@
     "anker": [
      "ln-postfach.ausnahme-setzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1100 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeSetzen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme nennen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1104 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeSetzen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme nennen »"
    },
    "nach": [
     "2026-11-28|lnb|ohne-g0|lnPostfachRepository.ausnahmeSetzen#kontrolle"
@@ -12450,7 +12450,7 @@
     "anker": [
      "ln-postfach.ausnahme-setzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1100 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeSetzen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme nennen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1104 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeSetzen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme nennen »"
    },
    "nach": [
     "2026-11-28|lnb|passage|lnPostfachRepository.ausnahmeSetzen#kontrolle"
@@ -12550,7 +12550,7 @@
     "anker": [
      "ln-postfach.ausnahme-setzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1100 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeSetzen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme nennen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1104 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeSetzen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme nennen »"
    },
    "nach": [
     "2026-11-28|lnb|passage|lnPostfachRepository.ausnahmeSetzen#kontrolle"
@@ -38060,7 +38060,7 @@
     "anker": [
      "ln-postfach.ausnahme-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1105 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1109 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme zurücknehmen »"
    }
   },
   {
@@ -38225,7 +38225,7 @@
     "anker": [
      "ln-postfach.ausnahme-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1105 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1109 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme zurücknehmen »"
    },
    "nach": [
     "2026-11-28|lnb|passage|lnPostfachRepository.ausnahmeSetzen#kontrolle",
@@ -38310,7 +38310,7 @@
     "anker": [
      "ln-postfach.ausnahme-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1105 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1109 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme zurücknehmen »"
    },
    "nach": [
     "2026-11-28|lnb|passage|lnPostfachRepository.ausnahmeZuruecknehmen#kontrolle"
@@ -38414,7 +38414,7 @@
     "anker": [
      "ln-postfach.ausnahme-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1105 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1109 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme zurücknehmen »"
    },
    "nach": [
     "2026-11-28|lnb|passage|lnPostfachRepository.ausnahmeZuruecknehmen#kontrolle"
@@ -38955,7 +38955,7 @@
     "anker": [
      "ln-postfach.kw-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1132 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.kwOeffnen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Woche wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1136 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.kwOeffnen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Woche wieder öffnen »"
    }
   },
   {
@@ -39148,7 +39148,7 @@
     "anker": [
      "ln-postfach.kw-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1132 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.kwOeffnen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Woche wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1136 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.kwOeffnen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Woche wieder öffnen »"
    },
    "nach": [
     "2026-11-28|lnb|ohne-g0|lnPostfachRepository.kwOeffnen#kontrolle"
@@ -39230,7 +39230,7 @@
     "anker": [
      "ln-postfach.kw-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1132 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.kwOeffnen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Woche wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1136 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.kwOeffnen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Woche wieder öffnen »"
    },
    "nach": [
     "2026-11-28|lnb|passage|lnPostfachRepository.kwOeffnen#kontrolle"
@@ -39332,7 +39332,7 @@
     "anker": [
      "ln-postfach.kw-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1132 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.kwOeffnen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Woche wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1136 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.kwOeffnen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Woche wieder öffnen »"
    },
    "nach": [
     "2026-11-28|lnb|passage|lnPostfachRepository.kwOeffnen#kontrolle"
@@ -47516,7 +47516,7 @@
     "anker": [
      "ln-postfach.annehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:675 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.akzeptieren : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Annehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:679 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.akzeptieren : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Annehmen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r4"
@@ -47584,7 +47584,7 @@
     "anker": [
      "ln-postfach.papier-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:905 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.papierLnAnlegen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Papier-Leistungsnachweis anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:909 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.papierLnAnlegen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Papier-Leistungsnachweis anlegen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r3",
@@ -47657,7 +47657,7 @@
     "anker": [
      "ln-postfach.zu-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:761 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zuordnen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Zuordnung bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:765 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zuordnen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Zuordnung bestätigen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r1",

@@ -417,7 +417,7 @@ import { rueckRepository } from "../modules/bestaetigung/repository.js"; import 
 import { abschlussRepository } from "../modules/abschluss/repository.js";
 import { MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag, FUELREQ_KEY, kraftstoffProBaustelle, baustellenkaesten, pauschalKraftstoff, fuelPrognose, KraftstoffWaechter, belegFehlt, schichtKoordinaten } from "../modules/kraftstoff/index.js";
 // n°110 : le gros Warnung du Mitarbeiters — SES LN manquants (Sakra/BÜP).
-import { lnFehltFuerMa } from "../modules/ln/logic.js";
+import { lnFehltFuerMa } from "../modules/ln/logic.js"; import { kastenDuplikatZiel, DUPLIKAT_ANS_ENDE_HINWEIS } from "../modules/ln/kastenNummern.js"; /* R3.3 a : dupB, Kopie ans Ende statt Umnummerierung */
 import { lnAnfrageRepository } from "../modules/ln/anfrageRepository.js";
 // 30.09.2026 · E3 (update 11) — `lnKey` arrive d'ICI et n'est plus réécrit en
 // bas du fichier : « lnKey écrit une seule fois » est la phrase du concept, et
@@ -8503,7 +8503,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     //  revient sur un acte tranché).
     // ============================================================
     if(nurLesen)return;
-    const bTitel=clean(((week.blocks[bi]||{}).titles||[]).find(Boolean))||`${tt("Baustelle")} ${bi+1}`;
+    const bTitel=clean(((week.blocks[bi]||{}).titles||[]).find(Boolean))||`${tt("Baustelle")} ${bi+1}`;const {ansEnde:dupEnde}=await kastenDuplikatZiel(week,bi);/* R3.3 a : LN/Checkliste mit Stand dahinter → Kopie ans Ende, nichts rückt */
     if(!await frage({titel:tt("Baustellenkasten duplizieren?"),gefahr:true,text:bTitel,
       // F1 · 28.09.2026 — LA BOÎTE NOMME CE QUI BOUGE VRAIMENT. Elle
       // n'annonçait que les fils de discussion et les confirmations ; depuis
@@ -8511,7 +8511,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       // affectations de facture, les photos de chantier, le suivi des pièces,
       // les contrôles et les constats de Durchführung. Une boîte qui promet
       // moins que l'acte redevient l'étalon n°326 à l'envers.
-      details:tt("Die Kopie wird direkt daneben eingefügt. Leistungsnachweise, Rechnungszuordnungen, Baustellenfotos, Datei-Status, Kontrollen, Durchführungen, Chat-Threads und Bestätigungen der folgenden Kästen rücken mit — sie behalten ihre Baustelle, aber die Nummerierung ändert sich."),
+      details:dupEnde?tt("Die Kopie wird ans Ende der Woche gesetzt: Leistungsnachweise und Checklisten der folgenden Kästen bleiben ihrem Kasten zugeordnet, nichts rückt nach."):tt("Die Kopie wird direkt daneben eingefügt. Leistungsnachweise, Rechnungszuordnungen, Baustellenfotos, Datei-Status, Kontrollen, Durchführungen, Chat-Threads und Bestätigungen der folgenden Kästen rücken mit — sie behalten ihre Baustelle, aber die Nummerierung ändert sich."),
       okLabel:tt("Duplizieren")}))return;
     let abgewiesen=[];
     mut(w=>{const cp=JSON.parse(JSON.stringify(w.blocks[bi]));
@@ -8535,7 +8535,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // pointer deux cellules sur un seul Leistungsnachweis.
     // Wortlaut 374/375 : la copie d'un Kasten entier est une NOUVELLE
     // Baustelle ; elle quitte la ligne et la Spur de l'original.
-    w.blocks.splice(bi+1,0,blockMitNeuenSids(ausDerZeile(cp)));});
+    w.blocks.splice(dupEnde?w.blocks.length:bi+1,0,blockMitNeuenSids(ausDerZeile(cp)));});
     const refus=[...new Map(abgewiesen.map(a=>[a.name+"|"+(sperrText(a.gruende,tt,dateLabel)||""),a])).values()]
       .map(a=>{const gr=sperrText(a.gruende,tt,dateLabel);
         return "⛔ "+a.name+" "+tt("kann nicht eingeplant werden")+(gr?" — "+gr:"");}).join(" · ");
@@ -8546,14 +8546,14 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // pas venu avec le clone, et pourquoi.
     logEreignis({domaene:"plan",aktion:"kasten_dupliziert",ref:week.tag,
       vorher:null,nachher:clean((week.blocks[bi]&&week.blocks[bi].titles||[]).find(Boolean))||null,
-      details:{woche:week.tag,quelleBlock:bi,zielBlock:bi+1,
-        abgewiesen:abgewiesen.map(a=>({name:a.name,block:bi+1,tag:a.tag,gruende:a.gruende}))}}).catch(()=>{});
+      details:{woche:week.tag,quelleBlock:bi,zielBlock:dupEnde?week.blocks.length:bi+1,ansEnde:dupEnde,
+        abgewiesen:abgewiesen.map(a=>({name:a.name,block:dupEnde?week.blocks.length:bi+1,tag:a.tag,gruende:a.gruende}))}}).catch(()=>{});
     // n°189 : un écarté se NOMME. Aucun libellé neuf — c'est la phrase des
     // cinq autres écrans (`kann nicht eingeplant werden` + `sperrText`).
-    if(refus)toast(refus,"warn");
+    if(refus)toast(refus,"warn");if(dupEnde)toast(tt(DUPLIKAT_ANS_ENDE_HINWEIS));
     // Les fils de chat portent l'index du bloc : l'insertion décale bi+1…
     // (audit 23.07 — sinon une équipe voit les messages d'une autre Baustelle).
-    chatRepository.bloeckeVerschieben(week.tag,bi+1).catch(e=>console.warn("[plan] chat-verschub",e));
+    if(!dupEnde)chatRepository.bloeckeVerschieben(week.tag,bi+1).catch(e=>console.warn("[plan] chat-verschub",e));
     // 03.09.2026, agents (rejeu R08) — ET LES BESTÄTIGUNGEN AUSSI. La loi du
     // lieu est écrite trois cents lignes plus bas, dans `delP` : « JAMAIS de
     // splice au milieu : les Bestätigungen (conf2) sont clées par POSITION de
@@ -8565,7 +8565,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // mensonges d'un seul geste : le clone que personne n'a confirmé passait
     // BESTÄTIGT, et le voisin réellement confirmé retombait à « offen ».
     // Même remède que le chat, au même endroit, tracé de la même façon.
-    bestaetigungRepository.bloeckeVerschieben(week.tag,bi+1).catch(e=>console.warn("[plan] conf2-verschub",e));
+    if(!dupEnde)bestaetigungRepository.bloeckeVerschieben(week.tag,bi+1).catch(e=>console.warn("[plan] conf2-verschub",e));
     // ============================================================
     //  F1 · 28.09.2026 (clause 219, décision 16 du concept) — ET LES CINQ
     //  MAGASINS QUE PERSONNE NE DÉPLAÇAIT.
@@ -8591,7 +8591,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     //  perdue laisse le magasin d'un cran en arrière, et l'écran le DIT — un
     //  décalage muet serait exactement la faute qu'on répare.
     // ============================================================
-    (async()=>{
+    (async()=>{if(dupEnde)return;/* ans Ende : nichts rückt, nichts nachzuziehen */
       const namen=["state:hinweise",...DUPLIKATION_PIPE_SPEICHER,
         ...DUPLIKATION_SCHICHT_SPEICHER.filter(k=>k!=="state:conf2")];
       try{

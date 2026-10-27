@@ -42,7 +42,7 @@ import {
   dateienVonEintrag, ungeleseneDateien, entscheidungGesperrt,
 } from "../management.js";
 // Cahier §3/§4 (Bloc 4.3) : le fil de clarification rattaché à la Schicht.
-import { klaerungRepository, klaerungenFuer, offeneKlaerungen, KLAERUNG_QK } from "../klaerung.js";
+import { klaerungRepository, klaerungenFuer, offeneKlaerungen, KLAERUNG_QK, anhangAusDatencenter } from "../klaerung.js";
 // 04.09.2026 — qui reprend une décision LN : la MÊME liste que la porte.
 import { lnEntscheider } from "../managementRepository.js";
 import { useLnManagement } from "../hooks.js";
@@ -1554,8 +1554,7 @@ export default function LnManagementView(props) {
           weeks={(props.data && props.data.weeks) || []}
           titel={tt("Datei an die Rückfrage anhängen")}
           onWaehlen={(dok) => {
-            setKlaerDateien((v) => (v.some((x) => x.fileId === dok.fileId) ? v
-              : [...v, { fileId: dok.fileId, fname: dok.fname || dok.name || "" }]));
+            setKlaerDateien((v) => anhangAusDatencenter(v, dok));
             setKlaerDcOffen(false);
           }}
           onSchliessen={() => setKlaerDcOffen(false)} />}

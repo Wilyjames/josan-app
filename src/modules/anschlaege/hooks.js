@@ -11,7 +11,7 @@ import {
 import {
   anschlaegeFuer, alleAnschlaege, leserTokens, leserId as leserIdOf,
   hatGueltigGelesen, lesungenBilanz, ungeleseneAnzahl, anschlagEmpfaenger, anschlagZiel,
-  offeneLeser,
+  offeneLeser, dispoGelesenAnzahl,
 } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { anschlagNotif } from "../notifications/ereignisse.js";
@@ -220,6 +220,11 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
         if (!notifs.length) return { erinnert: 0 };
         await notificationsRepository.sendeAlle(notifs);
         return { erinnert: notifs.length };
+      },
+      dispoGelesen: (id) => {
+        const { empfaengerQuellen: Q } = ref.current;
+        const a = (liste || []).find((x) => x && x.id === id);
+        return a ? dispoGelesenAnzahl(a, lesungen, Q || {}) : 0;
       },
       offeneLeser: (id) => {
         const { empfaengerQuellen: Q } = ref.current;

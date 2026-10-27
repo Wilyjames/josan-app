@@ -58,6 +58,10 @@ import { chatRepository } from "../../chat/repository.js";
 // 03.09.2026 (rejeu des « refutes ») — le magasin des Bestaetigungen est
 // desormais une dependance de `dupB` : il entre au banc comme les autres.
 import { bestaetigungRepository } from "../../bestaetigung/repository.js";
+// R3.3 (Koordinator-Entscheid a) : `dupB` fragt vor dem Duplizieren, ob die
+// Kopie ans Ende muss. Die ECHTE Funktion wird injiziert ; ohne Dokumente im
+// Magasin bleibt es beim Einschieben dahinter — genau der Weg, den R08 misst.
+import { kastenDuplikatZiel, DUPLIKAT_ANS_ENDE_HINWEIS } from "../../ln/kastenNummern.js";
 import { kopieDurchDieTuer } from "../../../lib/kopieTuer.js";
 import { ausDerZeile } from "../../../lib/schichtSpuren.js";
 import { zeilenIdsVergeben, reihenfolgeFuerKopie } from "../../../lib/wochenplanZeilen.js";
@@ -325,7 +329,7 @@ describe("R08 rejoue · dupB, EXECUTE avec la vraie porte", () => {
       // describe etaient ROUGES : le banc mesurait un code qu'il ne pouvait
       // plus executer. La vraie porte du magasin est injectee telle quelle.
       week, clean, dayDate, dateLabel, sperrText, logEreignis, chatRepository, console, kopieDurchDieTuer, ausDerZeile,
-      bestaetigungRepository,
+      bestaetigungRepository, kastenDuplikatZiel, DUPLIKAT_ANS_ENDE_HINWEIS,
       // 28.09.2026 · A5 (F1) — les sept cellules du clone recoivent des
       // identites neuves, et les six magasins indexes par position sont
       // reindexes par la MEME porte que la suppression. Le magasin en memoire

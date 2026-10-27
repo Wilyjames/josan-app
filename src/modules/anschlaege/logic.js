@@ -481,7 +481,25 @@ export function leserAdresse(adresse, quellen = {}) {
  *  @returns [{ an, art, id, drole, name, personen, schluessel }] — les ouvriers
  *  d'abord, puis le bureau, et par nom à l'intérieur de chaque population :
  *  une liste relue deux fois se lit deux fois dans le même ordre. */
+/** R3.3 — wie viele angesprochene BÜRO-Profile haben gültig gelesen ? Das
+ *  Brett zeigte « b.dispo / gesamtDispo » : Zähler = jede Signatur-Clé `d:*`
+ *  (Personen), Nenner = angesprochene ROLLEN — « 2/1 Disposition », und der
+ *  Satz widersprach der Liste « ohne Lesebestätigung ». Hier zählt dieselbe
+ *  Regel wie `offeneLeser` : ein Profil, eine Adresse, gültig gelesen. */
+export function dispoGelesenAnzahl(anschlag, lesungen, quellen = {}) {
+  const gelesen = (lesungen || {})[(anschlag && anschlag.id) || ""] || {};
+  return anschlagEmpfaenger(anschlag, quellen)
+    .map((a) => leserAdresse(a, quellen))
+    .filter((p) => p && p.art === "dispo")
+    .filter((p) => p.schluessel.some((k) => lesungGueltig(anschlag, gelesen[k])))
+    .length;
+}
+
 export function offeneLeser(anschlag, lesungen, quellen = {}) {
+  // R3.3 — ein abgelaufener Aushang verlangt keine Lesebestätigung mehr : die
+  // Leser sehen ihn nicht (`anschlaegeFuer`), « Erinnern » schickte sie also
+  // zu einer Bestätigung, die niemand geben konnte.
+  if (anschlag && !istGueltig(anschlag, (quellen && quellen.jetzt) || new Date())) return [];
   const gelesen = (lesungen || {})[(anschlag && anschlag.id) || ""] || {};
   return anschlagEmpfaenger(anschlag, quellen)
     .map((a) => leserAdresse(a, quellen))

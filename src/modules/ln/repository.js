@@ -29,7 +29,7 @@ import { notificationsRepository } from "../notifications/repository.js";
 // lib/verlauf.js ; il le fait maintenant, comme koordination et material.
 import { logEreignis, ohneWarten } from "../../lib/verlauf.js";
 // S161-4 : le mois d'une cle de LN — le JOUR depose, annee comprise.
-import { sakraSchichten, lnMonatAusKey } from "./logic.js";
+import { sakraSchichten, lnMonatAusKey, LN_AKZEPTIERT_ST } from "./logic.js";
 
 /** Trace best-effort : un journal muet ne fait jamais échouer l'action. */
 async function spure(e) {
@@ -57,6 +57,8 @@ async function sb() {
 // ============================================================
 //  Backend KV (state:ln — format v1 strict)
 // ============================================================
+export const LN_SCHON_AKZEPTIERT = "Bereits akzeptiert — dieser Leistungsnachweis kann nicht mehr ersetzt werden";
+
 const kv = {
   async list() { return sGet(LN_KEY, {}); },
 
@@ -92,6 +94,11 @@ const kv = {
       if (zu) throw new Error(`Monat ${monat} ist geschlossen — kein Leistungsnachweis mehr. Erst den Monatsabschluss öffnen.`);
     }
     const alt = ln[key] || null;
+    // R3.3 — EIN AKZEPTIERTER NACHWEIS WIRD NICHT ÜBERSCHRIEBEN. Der Sakra sah
+    // noch « eingereicht », das LN-Management akzeptierte, der Sakra lud « neu »
+    // hoch : der Rec fiel auf « hochgeladen » zurück, der Haken im Plan blieb —
+    // Tagesansicht und Box widersprachen sich. `entfernen` sperrte das schon.
+    if (alt && LN_AKZEPTIERT_ST.includes(alt.st)) throw new Error(LN_SCHON_AKZEPTIERT);
     const alle = Array.isArray(dateien) && dateien.length
       ? dateien.filter((d) => d && d.fileId).map((d) => ({ fileId: d.fileId, fname: d.fname || "" }))
       : (fileId ? [{ fileId, fname: fname || "" }] : []);
@@ -291,6 +298,9 @@ const _lnRepositoryRoh = {
     const ohneDatei = !(args && (args.fileId
       || (Array.isArray(args.dateien) && args.dateien.some((d) => d && d.fileId))));
     if (ohneDatei) return kv.einreichen(args);
+    // R3.3 — die Sperre VOR der Server-RPC, nicht erst im Magasin.
+    const schon = ((await kv.list()) || {})[args && args.key];
+    if (schon && LN_AKZEPTIERT_ST.includes(schon.st)) throw new Error(LN_SCHON_AKZEPTIERT);
     if (dualSchreiben())
       await (async () => {
         const lnId = args.lnId || await lnIdFinden(args.key);

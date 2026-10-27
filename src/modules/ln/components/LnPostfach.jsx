@@ -314,10 +314,14 @@ export default function LnPostfach({
     if (!sp) return null;      // aucune semaine désignée : rien à mesurer
     return e.filter((x) => x.datum >= sp.von && x.datum <= sp.bis);
   }, [rechnung.erwartungen, von]);
-  const abschlussDeck = useMemo(() => deckung(abschlussErwartungen, lesung.dossiers, {
+  // R3.3 — auch die Dossiers OHNE Baustellen-Filter : in der eingebetteten
+  // Ansicht (`baustelleKey`) war `lesung` schon auf EINEN Kasten gefiltert,
+  // jede andere Baustelle der Woche zählte als ungedeckt, und « Woche
+  // abschließen » blieb für immer gesperrt.
+  const abschlussDeck = useMemo(() => deckung(abschlussErwartungen, (lesungAlle || lesung).dossiers, {
     ausnahmen: stand ? stand.ausnahmen : null,
     zeiger: Array.isArray(zeigerQ.data) ? zeigerQ.data : null,
-  }), [abschlussErwartungen, lesung.dossiers, stand, zeigerQ.data]);
+  }), [abschlussErwartungen, lesungAlle, lesung, stand, zeigerQ.data]);
   const schliessbar = useMemo(() => kwSchliessbar(abschlussDeck), [abschlussDeck]);
   const erwZeile = useMemo(() => new Map(
     rechnung.erw && Array.isArray(rechnung.erw.zeilen) ? rechnung.erw.zeilen.map((z) => [z.sid, z]) : []),
