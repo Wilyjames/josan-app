@@ -1,0 +1,134 @@
+// ============================================================
+//  27.10.2026 · W4 « Lese-Umstellung » — D'OÙ CHAQUE CLÉ MIROITÉE SE RELIT.
+//
+//  POURQUOI. Les copies serveur (KV_SPIEGEL, quellenRegister.js) remplissent
+//  une table par domaine, une ligne par entité, mais aucune lecture ne s'y
+//  branchait : l'écran lisait toujours le bloc app_state. Ce registre dit,
+//  par domaine de copie, comment la valeur KV se RECOMPOSE depuis ses lignes
+//  (la même spécification `kv4_teile` que le miroir), et ce qui l'empêche
+//  encore quand c'est le cas (`sperre`).
+//
+//  L'interrupteur est `app_config.read_from["kvs:<domaine>"]` = kv | dual |
+//  tables (backendFlag.modusFuer). Préfixe `kvs:` : `read_from.chat`,
+//  `read_from.ln`… désignent déjà les ANCIENNES branches v2 (nachrichten,
+//  leistungsnachweise), que seul write_to=tables remplit — deux sens pour un
+//  nom, c'était le piège du 24.07.
+//
+//  Module FEUILLE : aucun import. La migration 20261027040000 sème la même
+//  table côté serveur (kv_lese_quellen) ; le banc w4-lese-quellen.test.js
+//  exige que les deux disent la même chose.
+// ============================================================
+
+/** Préfixe des domaines de lecture dans app_config.read_from. */
+export const LESE_PRAEFIX = "kvs:";
+
+const L = (pfad, extra = {}) => ({ teil: "", pfad, form: "liste", ...extra });
+const O = (pfad) => ({ teil: "", pfad, form: "objekt" });
+
+// zeilen : « kv4 » = table de forme commune (quelle, teil, eintrag_id, daten) ;
+// « eigen » = table à elle, relue par sa propre requête (migration).
+// sperre : pourquoi la lecture tables n'est pas offerte (null = offerte).
+export const KV_LESE_QUELLEN = Object.freeze({
+  // --- Stammdaten, listes, caches (risque faible) ---------------------------
+  geo: { schluessel: "geo:", praefix: true, spec: [{ teil: "", pfad: [], form: "wert" }], zeilen: "eigen", tabelle: "geo_cache", sperre: null },
+  geoadr: { schluessel: "geoadr:", praefix: true, spec: [{ teil: "", pfad: [], form: "wert" }], zeilen: "eigen", tabelle: "geo_cache", sperre: null },
+  route: { schluessel: "route:", praefix: true, spec: [{ teil: "", pfad: [], form: "wert" }], zeilen: "eigen", tabelle: "geo_cache", sperre: null },
+  bareme: { schluessel: "state:bareme", spec: [L(["historie"], { id: ["abIso", "baremId"] })], zeilen: "eigen", tabelle: "bareme", sperre: null },
+  dokumentregister: { schluessel: "state:dokumentregister", spec: [L([], { id: "wurzel" })], zeilen: "eigen", tabelle: "dokumentregister", sperre: null },
+  dokumentregister_zeiger: { schluessel: "state:dokumentregister_zeiger", spec: [L([])], zeilen: "eigen", tabelle: "dokumentregister_zeiger", sperre: null },
+  qualis: { schluessel: "state:qualis", spec: [L([])], zeilen: "kv4", tabelle: "ma_kv_qualis", sperre: null },
+  dispoprofile: { schluessel: "state:dispoprofiles", spec: [O([])], zeilen: "eigen", tabelle: "dispo_profile", sperre: null },
+  akten: { schluessel: "state:akten", spec: [L(["eintraege"], { id: "nummer" })], zeilen: "eigen", tabelle: "akten", sperre: null },
+  dokumentationen: { schluessel: "state:dokumentationen", spec: [L(["eintraege"], { id: "id" })], zeilen: "eigen", tabelle: "dokumentationen", sperre: null },
+  dokumente: { schluessel: "state:dokumente", spec: [L([])], zeilen: "eigen", tabelle: "ausgangsdokumente", sperre: null },
+  dossiers: { schluessel: "state:dossiers", spec: [L([])], zeilen: "eigen", tabelle: "dossiers", sperre: null },
+  hinweise: { schluessel: "state:hinweise", spec: [O([])], zeilen: "kv4", tabelle: "baustellen_kv_hinweise", sperre: null },
+  koordination: { schluessel: "state:koordination", zeilen: "kv4", tabelle: "koordination_kv_eintraege", sperre: null,
+    spec: [{ teil: "todos", pfad: ["todos"], form: "liste" }, { teil: "ziele", pfad: ["ziele"], form: "liste" },
+      { teil: "berichte", pfad: ["berichte"], form: "liste" }, { teil: "entscheidungen", pfad: ["entscheidungen"], form: "liste" },
+      { teil: "entscheidungAufschuebe", pfad: ["entscheidungAufschuebe"], form: "liste", id: "lfd" }] },
+  rechnreg: { schluessel: "state:rechnreg", zeilen: "kv4", tabelle: "rechnung_kv_eintraege", sperre: null,
+    spec: [{ teil: "rows", pfad: ["rows"], form: "liste", id: "nr" }, { teil: "stand", pfad: ["stand"], form: "wert" }] },
+  rechnungzuordnung: { schluessel: "state:rechnungzuordnung", spec: [O([])], zeilen: "kv4", tabelle: "rechnung_kv_eintraege", sperre: null },
+  // --- Abläufe (risque moyen) ------------------------------------------------
+  chat: { schluessel: "chat:konv:", praefix: true, spec: [L(["messages"])], zeilen: "kv4", tabelle: "chat_kv_nachrichten", sperre: null },
+  msgs: { schluessel: "state:msgs", spec: [L([])], zeilen: "kv4", tabelle: "chat_kv_nachrichten", sperre: null },
+  dispomsgs: { schluessel: "state:dispomsgs", spec: [L([])], zeilen: "kv4", tabelle: "chat_kv_nachrichten", sperre: null },
+  praesenz: { schluessel: "plan:praesenz:", praefix: true, spec: [O([])], zeilen: "eigen", tabelle: "plan_praesenz", sperre: null },
+  notifstatus: { schluessel: "state:notifstatus", spec: [{ teil: "", pfad: [], form: "notifstatus" }], zeilen: "eigen", tabelle: "notification_quittungen", sperre: null },
+  wa: { schluessel: "state:wa", spec: [O([])], zeilen: "eigen", tabelle: "wochenplan_versand", sperre: null },
+  psaq: { schluessel: "state:psaq", spec: [O([])], zeilen: "eigen", tabelle: "psa_quittungen", sperre: null },
+  lnanfragen: { schluessel: "state:lnanfragen", spec: [L([])], zeilen: "kv4", tabelle: "ln_kv_anfragen", sperre: null },
+  ln: { schluessel: "state:ln", spec: [O([])], zeilen: "kv4", tabelle: "ln_kv_nachweise", sperre: null },
+  antraege: { schluessel: "state:antraege", spec: [L([])], zeilen: "kv4", tabelle: "antraege_kv_eintraege", sperre: null },
+  sonstige_antraege: { schluessel: "state:sonstige_antraege", zeilen: "kv4", tabelle: "antraege_kv_eintraege", sperre: null,
+    spec: [{ teil: "antraege", pfad: ["antraege"], form: "liste" }, { teil: "checkins", pfad: ["checkins"], form: "liste" }] },
+  elkontrolle: { schluessel: "state:elkontrolle", spec: [O([])], zeilen: "eigen", tabelle: "einsatz_kontrollen", sperre: null },
+  warueck: { schluessel: "state:warueck", spec: [L([])], zeilen: "kv4", tabelle: "bestaetigung_kv_rueckmeldungen", sperre: null },
+  verf: { schluessel: "state:verf", spec: [{ teil: "", pfad: [], form: "objekt2" }], zeilen: "eigen", tabelle: "ma_verfuegbarkeit", sperre: null },
+  zeitbefunde: { schluessel: "state:zeitbefunde", spec: [O([])], zeilen: "eigen", tabelle: "zeitbefunde", sperre: null },
+  ist: { schluessel: "state:ist", spec: [O([])], zeilen: "eigen", tabelle: "ist_zeiten", sperre: null },
+  fuelwk: { schluessel: "state:fuelwk", spec: [O([])], zeilen: "eigen", tabelle: "kraftstoff_wochen", sperre: null },
+  tankbelegzuordnung: { schluessel: "state:tankbelegzuordnung", spec: [O([])], zeilen: "kv4", tabelle: "kraftstoff_kv_eintraege",
+    sperre: "Agent RLS-Schreiben überarbeitet die Zuordnung (tankbelegzuordnung) — nach dessen Abschluss." },
+  fuelreq: { schluessel: "state:fuelreq", zeilen: "kv4", tabelle: "kraftstoff_kv_eintraege",
+    sperre: "Agent RLS-Lesen schränkt state:fuelreq ein — erst nach dessen Lesematrix.",
+    spec: [{ teil: "anfragen", pfad: ["anfragen"], form: "liste" }, { teil: "transaktionen", pfad: ["transaktionen"], form: "liste" },
+      { teil: "belege", pfad: ["belege"], form: "liste" }, { teil: "bewegungen", pfad: ["bewegungen"], form: "liste" },
+      { teil: "konten", pfad: ["konten"], form: "objekt" }, { teil: "chats", pfad: ["chats"], form: "liste" },
+      { teil: "rueckzahlungen", pfad: ["rueckzahlungen"], form: "liste" }, { teil: "lohnabzuege", pfad: ["lohnabzuege"], form: "liste" },
+      { teil: "belegverluste", pfad: ["belegverluste"], form: "liste" }, { teil: "verbrauchRegeln", pfad: ["verbrauchRegeln"], form: "wert" }] },
+  fuhrpark: { schluessel: "state:fuhrpark", zeilen: "eigen", tabelle: "fuhrpark_kv_eintraege + fahrzeuge",
+    sperre: "Agent RLS-Lesen schränkt state:fuhrpark ein — erst nach dessen Lesematrix.",
+    spec: [{ teil: "fahrzeuge", pfad: ["fahrzeuge"], form: "liste" },
+      { teil: "zuordnungen", pfad: ["zuordnungen"], form: "liste" }, { teil: "einstellungen", pfad: ["einstellungen"], form: "wert" },
+      { teil: "ereignisse", pfad: ["ereignisse"], form: "liste" }, { teil: "kfzKosten", pfad: ["kfzKosten"], form: "liste" },
+      { teil: "versicherungen", pfad: ["versicherungen"], form: "liste" }, { teil: "fuehrerscheine", pfad: ["fuehrerscheine"], form: "objekt" },
+      { teil: "protokolle", pfad: ["protokolle"], form: "liste" }, { teil: "dokumente", pfad: ["dokumente"], form: "liste" },
+      { teil: "fahrzeugAnfragen", pfad: ["fahrzeugAnfragen"], form: "liste" }] },
+  notation: { schluessel: "state:notation", zeilen: "kv4", tabelle: "notation_kv_eintraege",
+    sperre: "Agent RLS-Lesen schränkt state:notation ein — erst nach dessen Lesematrix.",
+    spec: [{ teil: "bewertungEreignisse", pfad: ["bewertungEreignisse"], form: "liste" }, { teil: "stellungnahmen", pfad: ["stellungnahmen"], form: "liste" },
+      { teil: "notenVorschlaege", pfad: ["notenVorschlaege"], form: "liste" }, { teil: "regeln", pfad: ["regeln"], form: "wert" }] },
+  // --- Lohn, Bestätigung, Personal (zuletzt) --------------------------------
+  erinner: { schluessel: "state:erinner", spec: [{ teil: "", pfad: [], form: "objektliste" }], zeilen: "eigen", tabelle: "bestaetigung_erinnerungen", sperre: null },
+  lohnkonfig: { schluessel: "state:lohnkonfig", spec: [O([])], zeilen: "eigen", tabelle: "lohn_konfig", sperre: null },
+  lohnabschluss: { schluessel: "state:lohnabschluss", spec: [{ teil: "", pfad: [], form: "objekt2" }], zeilen: "eigen", tabelle: "lohn_abrechnungsstand", sperre: null },
+  lohnklaerung: { schluessel: "state:lohnklaerung", spec: [L([])], zeilen: "eigen", tabelle: "lohn_klaerungsfaelle", sperre: null },
+  lohnkosten: { schluessel: "state:lohnkosten", spec: [O([])], zeilen: "kv4", tabelle: "lohnkosten_kv_perioden", sperre: null },
+  personalakte: { schluessel: "state:personalakte", zeilen: "eigen", tabelle: "personalakte_kv_dokumente + medizinisch_zugriffe", sperre: null,
+    spec: [{ teil: "dokumente", pfad: ["dokumente"], form: "objekt" }, { teil: "medizinischZugriffe", pfad: ["medizinischZugriffe"], form: "liste" }] },
+  // --- Spiegel, die den Wert NICHT ganz tragen (gesperrt, Grund) ------------
+  kaskaden: { schluessel: "state:kaskade_journal", spec: [L([])], zeilen: null, tabelle: "kaskaden",
+    sperre: "Historien-Spiegel: die Tabelle behält, was der KV vergisst (ueberzaehlig_historie) — der KV-Wert ist aus ihr nicht eindeutig." },
+  sentinelle: { schluessel: "state:sentinelle", spec: [L(["konstate"])], zeilen: null, tabelle: "sentinelle_konstate",
+    sperre: "Historien-Spiegel ohne `daten` (append-only, KV rotiert bei 200)." },
+  bestaetigungen: { schluessel: "state:conf2", weitere: ["state:conf"], spec: [O([])], zeilen: null, tabelle: "wochen_bestaetigungen + schicht_bestaetigungen",
+    sperre: "Spiegel über uebernahme_bestaetigungen(): Spalten statt `daten`, löscht nicht — nicht umkehrbar." },
+  stammdaten: { schluessel: "app:stammdaten", spec: [O([])], zeilen: null, tabelle: "mitarbeiter",
+    sperre: "Eigener Lesezweig read_from.verwaltung (stammdatenTabellen.js); Fiche in Spalten, Blockfelder (funktionen, kunden …) ohne Tabelle." },
+  lohnsaetze: { schluessel: "state:lohnsaetze", spec: [O([])], zeilen: null, tabelle: "lohn_stundensaetze + lohn_funktionszusaetze",
+    sperre: "Eigener Lesezweig read_from.lohn (lohnsaetze.js); Sätze als Zahlen (4 Dezimalen), nicht umkehrbar." },
+  verwaltung: { schluessel: "state:verwaltung", spec: [O([])], zeilen: null, tabelle: "urlaub_konto",
+    sperre: "Teilspiegel: nur urlaubKonto; maDokumente/maFunktionen/dokumentTypen ohne Spiegel (Inhaber-Entscheid trg_60_planbar)." },
+  material: { schluessel: "state:material", spec: [O([])], zeilen: null, tabelle: "material_inventar",
+    sperre: "Teilspiegel: nur inventar; audit/bewegungen/rueckgaben ohne Spiegel (nicht_gespiegelt)." },
+  unterkunft_entscheidungen: { schluessel: "state:unterkunft_entscheidungen", zeilen: "eigen", tabelle: "unterkunft_entscheidungen + unterkunft_kandidaten", sperre: null,
+    spec: [{ teil: "entscheidungen", pfad: ["entscheidungen"], form: "liste" }, { teil: "kandidaten", pfad: ["kandidaten"], form: "liste" }] },
+});
+
+/** Le domaine de lecture d'une clé KV, ou null (clé non miroitée). */
+export function leseDomaeneVon(key) {
+  if (typeof key !== "string" || !key) return null;
+  for (const [d, q] of Object.entries(KV_LESE_QUELLEN)) {
+    if (q.praefix ? key.startsWith(q.schluessel) && key.length > q.schluessel.length
+      : key === q.schluessel || (q.weitere || []).includes(key)) return d;
+  }
+  return null;
+}
+
+/** La lecture tables est-elle offerte pour ce domaine ? (pas de `sperre`) */
+export function leseOffen(domaene) {
+  const q = KV_LESE_QUELLEN[domaene];
+  return !!(q && q.zeilen && !q.sperre);
+}
