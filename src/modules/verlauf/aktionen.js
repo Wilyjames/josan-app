@@ -395,6 +395,8 @@ export const AKTION_LABEL = {
   nichtkonformitaet_ursache: "Ursachenanalyse festgehalten",
   nichtkonformitaet_massnahme: "Maßnahme zur Nichtkonformität erfasst",
   nichtkonformitaet_massnahme_zurueckgezogen: "Maßnahme zurückgezogen",
+  // 27.10.2026 R3.3 : zweite gleiche MA-Meldung ergaenzt den offenen Fall (Inhaber-Entscheid).
+  nichtkonformitaet_ergaenzt: "Nichtkonformität ergänzt",
   nichtkonformitaet_korrektur_gemeldet: "Korrektur gemeldet",
   nichtkonformitaet_wirksam: "Wirksamkeit geprüft und bestätigt",
   nichtkonformitaet_nicht_wirksam: "Wirksamkeit geprüft: nicht wirksam",
