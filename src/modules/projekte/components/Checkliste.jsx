@@ -23,10 +23,9 @@
 //  ============================================================
 //  CE QU'IL MONTRE, ET POURQUOI.
 //
-//  · LA VERSION QU'IL SUIT. Deux gabarits portent `JOS-QM-CL-BAU-001 V1.0`
-//    avec des champs différents (D3 §0). Le concept tranche : le PDF vierge
-//    fait foi sur le DOCX, « et l'écran affiche quelle version il suit ». Il
-//    est donc écrit en toutes lettres, en tête, avec le conflit à côté.
+//  · LA VERSION QU'IL SUIT. Le PDF vierge fait foi, « et l'écran affiche
+//    quelle version il suit » : elle est écrite en tête. R35 (Inhaber, a) : le
+//    DOCX n'est plus suivi, et le bandeau du conflit a quitté l'écran.
 //  · LE RAPPROCHEMENT À CONFIRMER. « Si le projet est absent ou l'identité
 //    ambiguë, le rapprochement à confirmer est affiché » (F1). Deux dossiers
 //    touchés : rien n'est fusionné, la question est posée.
@@ -75,7 +74,7 @@ import { ZU_ERGAENZEN_TEXT } from "../../../lib/dokument/objekt.js";
 // déjà « ✓ geprüft · tsLabel(...) » avec celui-là).
 import { tsLabel, clean } from "../../../lib/format.js";
 import {
-  CHECKLISTE_VORLAGE_VERSION, CHECKLISTE_QUELLE, CHECKLISTE_VERSIONSKONFLIKT,
+  CHECKLISTE_VORLAGE_VERSION,
   KEIN_MATERIAL_GEPLANT, ABGLEICH, PERSONAL_STATUS, ENTFAELLT, AUFTRAG,
   postfachDerGruppe, checklisteEntwurf, checklisteAbgleich, gabaritDatum, verbrauchIndexFuer,
   abgleichProjektText, zeitraumUeberlappungen,
@@ -453,13 +452,9 @@ export default function Checkliste({
             {tt("Weitere Schreibweisen dieses Namens im Plan:")} {bund.namen.slice(1).join(" · ")}
           </div>
         )}
-        {/* 01.10.2026 · Wortlaut 311 : une explication, pas un fait de ce
-            chantier : elle passe derrière une ⓘ (survol, focus clavier, appui).
-            Le texte reste dans le DOM, lu par le lecteur d'écran et par les
-            sondes ; seul l'affichage change. */}
-        <div className="ckl-hinweis ckl-klein ckl-info" tabIndex={0} role="note"
-          data-info={`${tt(CHECKLISTE_VERSIONSKONFLIKT)} ${CHECKLISTE_QUELLE}`}>{tt(CHECKLISTE_VERSIONSKONFLIKT)}
-          <span className="ckl-quelle"> {CHECKLISTE_QUELLE}</span></div>
+        {/* R35 · 27.10.2026 (Inhaber, Vorlage a) : le bandeau « Zwei Vorlagen … »
+            est retiré — la Vorlage est le PDF que l'app remplit, le DOCX
+            n'est plus suivi. La version suivie reste dite en tête. */}
       </div>
 
       <ZeitraumWahl key={zeitraumKennung(gruppe.zeitraum) || "standard"} bund={bund} zeitraum={gruppe.zeitraum || null}
