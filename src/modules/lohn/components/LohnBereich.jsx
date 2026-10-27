@@ -77,6 +77,7 @@ import NachweisTab from "./NachweisTab.jsx";
 import { NACHWEIS_SAETZE_STANDARD } from "../nachweis.js";
 // n°104 : la grille Absenz × Vertragsart — quand l'absence est-elle payée ?
 import { VERTRAGSARTEN as VERTRAGS_KATALOG, absenzBezahlt } from "../../../lib/vertrag.js"; import { urlaubsentgelt13Wochen } from "../urlaubsentgelt.js";
+import { wochenZiel } from "../vertragsWochen.js";
 import { ZEIT_KATEGORIEN } from "../../../lib/funktionen.js";
 const ABSENZ_KATEGORIEN = ZEIT_KATEGORIEN.filter((z) => z.bezahlt);
 // Bloc 2.3 : Baustelle et Büro — deux calculs jamais mélangés.
@@ -299,7 +300,7 @@ function PeriodSwitch({ periode, setPeriode, anker, setAnker }) {
 // ============================================================
 //  1) LOHN-MONAT AUTOMATISCH
 // ============================================================
-function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, goto, onZiel, lnState = {}, fremdJeWoche = [],
+function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, goto, onZiel, lnState = {}, fremdJeWoche = [], monatZiel = null,
   // S06 (KONF2) : les jours de chantier actifs avec leur clé de LN et leur
   // date. Ils arrivent tout faits de `LohnBereich` — le banc voisin
   // `agenten-r01-monatstab-freier-bezeichner` ② interdit le mot `data` nu
@@ -359,7 +360,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // L'atterrissage ne bouge pas : le mois courant s'il porte des données,
   // sinon le DERNIER mois qui en porte — jamais un écran vide à l'ouverture.
   // BUGS-947 (S165-1) : derive, pas un effet — le POURQUOI juste apres.
-  const [mkGewaehlt, setMk] = useState(null);
+  const [mkGewaehlt, setMk] = useState(null); const [zielT, setZielT] = useState(null); if (monatZiel && monatZiel.monat && monatZiel.t !== zielT) { setZielT(monatZiel.t); setMk(monatZiel.monat); }   // 27.10.2026 (liste n°5) : un lien qui nomme le mois l'ouvre (« Monat abschließen », la tuile « Lohnsumme ») — ajusté au rendu, pas dans un effet
   const mk = mkGewaehlt
     || (monateMitDaten.includes(monatJetzt)
       ? monatJetzt
@@ -1726,7 +1727,12 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
       toast && toast(tt("PDF exportiert"));
     } catch { toast && toast(tt("Export fehlgeschlagen"), "err"); }
   };
-  const zielMin = verlauf.zielStundenWoche * 60;
+  // 27.10.2026 (Inhaber, via Koordinator) — UNE RÈGLE PARTOUT : le Ziel d'une
+  // semaine est celui du CONTRAT de ce Mitarbeiter, valable ce lundi-là
+  // (vertragsWochen.js, la même que le Stundenkonto du MA). La valeur de la
+  // maison (`zielStundenWoche`) ne sert plus que quand aucun contrat n'est connu.
+  const zielMa = maByName(sd, name);
+  const zielFuer = (key) => wochenZiel(sd, zielMa, key, verlauf.zielStundenWoche);
 
   return (
     <div className="kf-lt stk">
@@ -1790,9 +1796,11 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
                         title={g.auszahlung < 0 ? tt("Die Abzüge übersteigen den Lohn dieses Monats") : ""}>
                         {minus(eur(g.auszahlung))}</td>
                       {periode === "woche" && (
-                        <td className={"r tnum " + (g.netMin >= zielMin ? "st-gruen" : "muted")} data-lbl={tt("Ziel")}>
-                          {g.netMin >= zielMin ? "+" : ""}{fmtH(Math.abs(g.netMin - zielMin))}
-                        </td>
+                        (() => { const z = zielFuer(g.key); return (
+                        <td className={"r tnum " + (g.netMin >= z.min ? "st-gruen" : "muted")} data-lbl={tt("Ziel")} data-ziel-quelle={z.quelle}
+                          title={`${String(z.stunden).replace(".", ",")} ${tt("h/Woche")} · ${z.fehlt ? tt("Vertragsstunden fehlen") : z.quelle === "eigen" ? tt("Vertrag (eingetragen)") : tt("aus Vertragsart")}`}>
+                          {g.netMin >= z.min ? "+" : ""}{fmtH(Math.abs(g.netMin - z.min))}
+                        </td>); })()
                       )}
                     </tr>
                   ))}
@@ -2700,7 +2708,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
           placeholder={tt("Mitarbeiter suchen …")} onChange={(e) => setSuche(e.target.value)}
           title={tt("Gilt in allen Lohn-Bereichen: Monat, Verlauf, Nachweis/AZK, Büro, Abzüge")}/>
       </div>
-      {seg === "monat" && <MonatTab {...gemein} fremdJeWoche={fremdJeWoche} />}
+      {seg === "monat" && <MonatTab {...gemein} fremdJeWoche={fremdJeWoche} monatZiel={tabZiel && tabZiel.monat ? tabZiel : null} />}
       {seg === "verlauf" && <VerlaufTab {...gemein} />}
       {/* n°275 : le Stundenzettel reçoit le constat de Durchführung, comme la
           porte de paie. Sans lui il imprimait le PLAN à côté d'un euro calculé
