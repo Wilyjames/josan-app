@@ -12,9 +12,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1102)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1103)",
    "tor": "dokumentationRepository.archivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1102",
+   "torOrt": "src/modules/dokumentation/repository.js:1103",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "spanne": {
@@ -87,7 +87,7 @@
      "porte": "dokumentationRepository.archivieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1515",
+     "zeile": "src/modules/dokumentation/repository.js:1516",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -95,7 +95,7 @@
      "porte": "dokumentationRepository.archivieren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1151",
+     "zeile": "src/modules/dokumentation/repository.js:1152",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -105,7 +105,7 @@
      "porte": "dokumentationRepository.archivieren",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1161",
+     "zeile": "src/modules/dokumentation/repository.js:1162",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer archivieren avec le même contenu rend neu:false et la pièce déjà numérotée ; le fichier déjà déposé n'est pas redéposé",
@@ -115,7 +115,7 @@
      "porte": "dokumentationRepository.archivieren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1160",
+     "zeile": "src/modules/dokumentation/repository.js:1161",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentation_archiviert",
@@ -170,9 +170,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1102)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1103)",
    "tor": "dokumentationRepository.archivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1102",
+   "torOrt": "src/modules/dokumentation/repository.js:1103",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "spanne": {
@@ -220,7 +220,7 @@
      "porte": "dokumentationRepository.archivieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1515",
+     "zeile": "src/modules/dokumentation/repository.js:1516",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -266,9 +266,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1102)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1103)",
    "tor": "dokumentationRepository.archivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1102",
+   "torOrt": "src/modules/dokumentation/repository.js:1103",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "spanne": {
@@ -294,7 +294,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumentationen",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/dokumentation/repository.js:1151"
+      "clefQuelle": "src/modules/dokumentation/repository.js:1152"
      },
      {
       "was": "état final",
@@ -324,14 +324,14 @@
      "porte": "dokumentationRepository.archivieren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1151",
+     "zeile": "src/modules/dokumentation/repository.js:1152",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumentationen",
-      "clefQuelle": "src/modules/dokumentation/repository.js:1151"
+      "clefQuelle": "src/modules/dokumentation/repository.js:1152"
      },
      "endzustand": "la collision sur state:dokumentationen se dit « Kollision: <clé> » (src/supabase.js:375) et sSeriell rejoue l'écriture du second onglet SUR LE CARNET RELU (storage.js:1552) : s'il porte la même empreinte, il obtient la même pièce (neu:false) ; le seul refus qui resterait est un numéro ou une version déjà pris entre-temps, rien n'est perdu côté registre"
     }
@@ -364,9 +364,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1404)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1405)",
    "tor": "dokumentationRepository.archivMitBelegen",
-   "torOrt": "src/modules/dokumentation/repository.js:1404",
+   "torOrt": "src/modules/dokumentation/repository.js:1405",
    "eingabe": {
     "dok": {
      "titel": "Materialwirtschaft — Woche KW49 2026",
@@ -423,7 +423,7 @@
      "porte": "dokumentationRepository.archivMitBelegen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1515",
+     "zeile": "src/modules/dokumentation/repository.js:1516",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -431,7 +431,7 @@
      "porte": "dokumentationRepository.archivMitBelegen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1441",
+     "zeile": "src/modules/dokumentation/repository.js:1442",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentation_mit_belegen",
@@ -514,9 +514,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1404)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1405)",
    "tor": "dokumentationRepository.archivMitBelegen",
-   "torOrt": "src/modules/dokumentation/repository.js:1404",
+   "torOrt": "src/modules/dokumentation/repository.js:1405",
    "eingabe": {
     "dok": {
      "titel": "Materialwirtschaft — Woche KW49 2026",
@@ -557,7 +557,7 @@
      "porte": "dokumentationRepository.archivMitBelegen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1515",
+     "zeile": "src/modules/dokumentation/repository.js:1516",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -603,9 +603,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1404)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1405)",
    "tor": "dokumentationRepository.archivMitBelegen",
-   "torOrt": "src/modules/dokumentation/repository.js:1404",
+   "torOrt": "src/modules/dokumentation/repository.js:1405",
    "eingabe": {
     "dok": {
      "titel": "Materialwirtschaft — Woche KW49 2026",
@@ -678,9 +678,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1215)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1216)",
    "tor": "dokumentationRepository.erstellen",
-   "torOrt": "src/modules/dokumentation/repository.js:1215",
+   "torOrt": "src/modules/dokumentation/repository.js:1216",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "art": "woche",
@@ -725,7 +725,7 @@
      "porte": "dokumentationRepository.erstellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1515",
+     "zeile": "src/modules/dokumentation/repository.js:1516",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -733,7 +733,7 @@
      "porte": "dokumentationRepository.erstellen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1253",
+     "zeile": "src/modules/dokumentation/repository.js:1254",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentation_erstellt",
@@ -806,9 +806,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1215)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1216)",
    "tor": "dokumentationRepository.erstellen",
-   "torOrt": "src/modules/dokumentation/repository.js:1215",
+   "torOrt": "src/modules/dokumentation/repository.js:1216",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "art": "woche",
@@ -838,7 +838,7 @@
      "porte": "dokumentationRepository.erstellen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1515",
+     "zeile": "src/modules/dokumentation/repository.js:1516",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur die eigene Abteilung — {rolle} dokumentiert nicht {abteilung}",
@@ -882,9 +882,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1215)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1216)",
    "tor": "dokumentationRepository.archivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1215",
+   "torOrt": "src/modules/dokumentation/repository.js:1216",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "art": "woche",
@@ -947,9 +947,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1178)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1179)",
    "tor": "dokumentationRepository.monatArchivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1178",
+   "torOrt": "src/modules/dokumentation/repository.js:1179",
    "eingabe": {
     "monat": "2026-11",
     "akteur": "Wilfrid Nya",
@@ -992,7 +992,7 @@
      "porte": "dokumentationRepository.monatArchivieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1515",
+     "zeile": "src/modules/dokumentation/repository.js:1516",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1000,7 +1000,7 @@
      "porte": "dokumentationRepository.monatArchivieren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1205",
+     "zeile": "src/modules/dokumentation/repository.js:1206",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentation_monat_archiviert",
@@ -1084,9 +1084,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1178)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1179)",
    "tor": "dokumentationRepository.monatArchivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1178",
+   "torOrt": "src/modules/dokumentation/repository.js:1179",
    "eingabe": {
     "monat": "2026-11",
     "akteur": "Wilfrid Nya",
@@ -1113,7 +1113,7 @@
      "porte": "dokumentationRepository.monatArchivieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1515",
+     "zeile": "src/modules/dokumentation/repository.js:1516",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -1159,9 +1159,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1178)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1179)",
    "tor": "dokumentationRepository.archivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1178",
+   "torOrt": "src/modules/dokumentation/repository.js:1179",
    "eingabe": {
     "monat": "2026-11",
     "akteur": "Wilfrid Nya",
@@ -1221,9 +1221,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1455)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1456)",
    "tor": "dokumentationRepository.postfachArchiv",
-   "torOrt": "src/modules/dokumentation/repository.js:1455",
+   "torOrt": "src/modules/dokumentation/repository.js:1456",
    "eingabe": {
     "art": "baustelle",
     "titel": "VT2609-B01 Frankfurt",
@@ -1277,7 +1277,7 @@
      "porte": "dokumentationRepository.postfachArchiv",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1515",
+     "zeile": "src/modules/dokumentation/repository.js:1516",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1285,7 +1285,7 @@
      "porte": "dokumentationRepository.postfachArchiv",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1502",
+     "zeile": "src/modules/dokumentation/repository.js:1503",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "postfach_heruntergeladen",
@@ -1368,9 +1368,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1455)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1456)",
    "tor": "dokumentationRepository.postfachArchiv",
-   "torOrt": "src/modules/dokumentation/repository.js:1455",
+   "torOrt": "src/modules/dokumentation/repository.js:1456",
    "eingabe": {
     "art": "baustelle",
     "titel": "VT2609-B01 Frankfurt",
@@ -1408,7 +1408,7 @@
      "porte": "dokumentationRepository.postfachArchiv",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1515",
+     "zeile": "src/modules/dokumentation/repository.js:1516",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -1454,9 +1454,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1455)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1456)",
    "tor": "dokumentationRepository.postfachArchiv",
-   "torOrt": "src/modules/dokumentation/repository.js:1455",
+   "torOrt": "src/modules/dokumentation/repository.js:1456",
    "eingabe": {
     "art": "baustelle",
     "titel": "VT2609-B01 Frankfurt",
@@ -1590,7 +1590,7 @@
      "porte": "dokumentationRepository.regelnSpeichern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1515",
+     "zeile": "src/modules/dokumentation/repository.js:1516",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1598,7 +1598,7 @@
      "porte": "dokumentationRepository.regelnSpeichern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:957",
+     "zeile": "src/modules/dokumentation/repository.js:958",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -1608,7 +1608,7 @@
      "porte": "dokumentationRepository.regelnSpeichern",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:957",
+     "zeile": "src/modules/dokumentation/repository.js:958",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer regelnSpeichern avec les mêmes valeurs écrit le même objet schwellen (aucune accumulation, la clé entière est remplacée) ; reposer une valeur vide («») supprime ce seuil et revient au standard (schwellen())",
@@ -1618,7 +1618,7 @@
      "porte": "dokumentationRepository.regelnSpeichern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:962",
+     "zeile": "src/modules/dokumentation/repository.js:963",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentation_regeln_geaendert",
@@ -1712,7 +1712,7 @@
      "porte": "dokumentationRepository.regelnSpeichern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1515",
+     "zeile": "src/modules/dokumentation/repository.js:1516",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur Geschäftsführung und Administrator dürfen die Schwellen regeln",
@@ -1778,7 +1778,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumentation_regeln",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/dokumentation/repository.js:959"
+      "clefQuelle": "src/modules/dokumentation/repository.js:960"
      },
      {
       "was": "état final",
@@ -1808,7 +1808,7 @@
      "porte": "dokumentationRepository.regelnSpeichern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:959",
+     "zeile": "src/modules/dokumentation/repository.js:960",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Daten wurden zwischenzeitlich geändert. Bitte prüfen Sie die neue Version.",
@@ -1817,7 +1817,7 @@
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumentation_regeln",
-      "clefQuelle": "src/modules/dokumentation/repository.js:959"
+      "clefQuelle": "src/modules/dokumentation/repository.js:960"
      },
      "endzustand": "regelnSpeichern écrit par un sSet() NU, sans la file sSeriell qu'archivieren emploie pour state:dokumentationen : une collision sur state:dokumentation_regeln REJETTE directement la promesse du second onglet (aucune reprise automatique sur l'état frais) ; seuls les seuils du premier onglet (lnTage:10) restent enregistrés, et le second doit relire puis réessayer lui-même pour que lnTage:14 soit pris en compte"
     }
@@ -1850,9 +1850,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1282)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1283)",
    "tor": "dokumentationRepository.senden",
-   "torOrt": "src/modules/dokumentation/repository.js:1282",
+   "torOrt": "src/modules/dokumentation/repository.js:1283",
    "eingabe": {
     "abteilungId": "kraftstoff",
     "spanne": {
@@ -1918,7 +1918,7 @@
      "porte": "dokumentationRepository.senden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1515",
+     "zeile": "src/modules/dokumentation/repository.js:1516",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1926,7 +1926,7 @@
      "porte": "dokumentationRepository.senden",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1316",
+     "zeile": "src/modules/dokumentation/repository.js:1317",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -1936,7 +1936,7 @@
      "porte": "dokumentationRepository.senden",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1314",
+     "zeile": "src/modules/dokumentation/repository.js:1315",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer senden avec le même clientRequestId trouve la cloche glockeId déjà posée chez ce destinataire pour cette pièce et rend l'envoi déjà fait (schon:true), sans nouveau fichier déposé",
@@ -1946,7 +1946,7 @@
      "porte": "dokumentationRepository.senden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1382",
+     "zeile": "src/modules/dokumentation/repository.js:1383",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentation_gesendet",
@@ -1956,7 +1956,7 @@
      "porte": "dokumentationRepository.senden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1311",
+     "zeile": "src/modules/dokumentation/repository.js:1312",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -2003,9 +2003,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1282)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1283)",
    "tor": "dokumentationRepository.senden",
-   "torOrt": "src/modules/dokumentation/repository.js:1282",
+   "torOrt": "src/modules/dokumentation/repository.js:1283",
    "eingabe": {
     "abteilungId": "kraftstoff",
     "spanne": {
@@ -2046,7 +2046,7 @@
      "porte": "dokumentationRepository.senden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1515",
+     "zeile": "src/modules/dokumentation/repository.js:1516",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur die eigene Abteilung — {rolle} dokumentiert nicht {abteilung}",
@@ -2090,9 +2090,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1282)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1283)",
    "tor": "dokumentationRepository.archivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1282",
+   "torOrt": "src/modules/dokumentation/repository.js:1283",
    "eingabe": {
     "abteilungId": "kraftstoff",
     "spanne": {
@@ -3237,9 +3237,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1102)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1103)",
    "tor": "dokumentationRepository.archivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1102",
+   "torOrt": "src/modules/dokumentation/repository.js:1103",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "spanne": {
@@ -3287,7 +3287,7 @@
      "porte": "dokumentationRepository.archivieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1515",
+     "zeile": "src/modules/dokumentation/repository.js:1516",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben",
@@ -3329,9 +3329,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1404)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1405)",
    "tor": "dokumentationRepository.archivMitBelegen",
-   "torOrt": "src/modules/dokumentation/repository.js:1404",
+   "torOrt": "src/modules/dokumentation/repository.js:1405",
    "eingabe": {
     "dok": {
      "titel": "Materialwirtschaft — Woche KW49 2026",
@@ -3372,7 +3372,7 @@
      "porte": "dokumentationRepository.archivMitBelegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1515",
+     "zeile": "src/modules/dokumentation/repository.js:1516",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben",
@@ -3414,9 +3414,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1215)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1216)",
    "tor": "dokumentationRepository.erstellen",
-   "torOrt": "src/modules/dokumentation/repository.js:1215",
+   "torOrt": "src/modules/dokumentation/repository.js:1216",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "art": "woche",
@@ -3446,7 +3446,7 @@
      "porte": "dokumentationRepository.erstellen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1515",
+     "zeile": "src/modules/dokumentation/repository.js:1516",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben",
@@ -3488,9 +3488,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1178)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1179)",
    "tor": "dokumentationRepository.monatArchivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1178",
+   "torOrt": "src/modules/dokumentation/repository.js:1179",
    "eingabe": {
     "monat": "2026-11",
     "akteur": "Marek Wolf",
@@ -3517,7 +3517,7 @@
      "porte": "dokumentationRepository.monatArchivieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1515",
+     "zeile": "src/modules/dokumentation/repository.js:1516",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben",
@@ -3559,9 +3559,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1455)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1456)",
    "tor": "dokumentationRepository.postfachArchiv",
-   "torOrt": "src/modules/dokumentation/repository.js:1455",
+   "torOrt": "src/modules/dokumentation/repository.js:1456",
    "eingabe": {
     "art": "baustelle",
     "titel": "VT2609-B01 Frankfurt",
@@ -3599,7 +3599,7 @@
      "porte": "dokumentationRepository.postfachArchiv",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1515",
+     "zeile": "src/modules/dokumentation/repository.js:1516",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben",
@@ -3680,7 +3680,7 @@
      "porte": "dokumentationRepository.regelnSpeichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1515",
+     "zeile": "src/modules/dokumentation/repository.js:1516",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben",
@@ -3722,9 +3722,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1282)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1283)",
    "tor": "dokumentationRepository.senden",
-   "torOrt": "src/modules/dokumentation/repository.js:1282",
+   "torOrt": "src/modules/dokumentation/repository.js:1283",
    "eingabe": {
     "abteilungId": "kraftstoff",
     "spanne": {
@@ -3765,7 +3765,7 @@
      "porte": "dokumentationRepository.senden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1515",
+     "zeile": "src/modules/dokumentation/repository.js:1516",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben",
@@ -5032,9 +5032,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1102)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1103)",
    "tor": "dokumentationRepository.archivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1102",
+   "torOrt": "src/modules/dokumentation/repository.js:1103",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "spanne": {
@@ -5114,9 +5114,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1404)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1405)",
    "tor": "dokumentationRepository.archivMitBelegen",
-   "torOrt": "src/modules/dokumentation/repository.js:1404",
+   "torOrt": "src/modules/dokumentation/repository.js:1405",
    "eingabe": {
     "dok": {
      "titel": "Materialwirtschaft — Woche KW49 2026",
@@ -5189,9 +5189,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1215)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1216)",
    "tor": "dokumentationRepository.erstellen",
-   "torOrt": "src/modules/dokumentation/repository.js:1215",
+   "torOrt": "src/modules/dokumentation/repository.js:1216",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "art": "monat",
@@ -5252,9 +5252,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1178)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1179)",
    "tor": "dokumentationRepository.monatArchivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1178",
+   "torOrt": "src/modules/dokumentation/repository.js:1179",
    "eingabe": {
     "monat": "2026-11",
     "akteur": "Wilfrid Nya",
@@ -5313,9 +5313,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1455)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1456)",
    "tor": "dokumentationRepository.postfachArchiv",
-   "torOrt": "src/modules/dokumentation/repository.js:1455",
+   "torOrt": "src/modules/dokumentation/repository.js:1456",
    "eingabe": {
     "art": "baustelle",
     "titel": "VT2609-B01 Frankfurt",
@@ -5456,9 +5456,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1282)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1283)",
    "tor": "dokumentationRepository.senden",
-   "torOrt": "src/modules/dokumentation/repository.js:1282",
+   "torOrt": "src/modules/dokumentation/repository.js:1283",
    "eingabe": {
     "abteilungId": "kraftstoff",
     "spanne": {
@@ -6410,9 +6410,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1102)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1103)",
    "tor": "dokumentationRepository.archivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1102",
+   "torOrt": "src/modules/dokumentation/repository.js:1103",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "spanne": {
@@ -6497,9 +6497,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1215)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1216)",
    "tor": "dokumentationRepository.erstellen",
-   "torOrt": "src/modules/dokumentation/repository.js:1215",
+   "torOrt": "src/modules/dokumentation/repository.js:1216",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "art": "woche",
@@ -6642,9 +6642,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1282)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1283)",
    "tor": "dokumentationRepository.senden",
-   "torOrt": "src/modules/dokumentation/repository.js:1282",
+   "torOrt": "src/modules/dokumentation/repository.js:1283",
    "eingabe": {
     "abteilungId": "kraftstoff",
     "spanne": {
