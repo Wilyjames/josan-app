@@ -74,7 +74,7 @@ import {
   NACHFUEHRUNG, NACHFUEHRUNG_GRUND, NACHFUEHRUNG_GRUND_OHNE_DATUM,
 } from "../../lib/dokument/nachfuehrung.js";
 import Checkliste from "../projekte/components/Checkliste.jsx";
-import KontrolleVorbereiten from "../projekte/components/KontrolleVorbereiten.jsx";
+import KontrolleVorbereiten from "../projekte/components/KontrolleVorbereiten.jsx"; import { kontrolleErfassungSpeichern } from "../projekte/kontrolleErfassungSpeichern.js"; import { nichtkonformitaetenRepository, NK_QK } from "../../lib/audit/nichtkonformitaeten.js"; import { saveFile } from "../../lib/files.js";
 import AkteAnsicht from "../projekte/components/AkteAnsicht.jsx";
 
 /**
@@ -991,7 +991,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
            borne lisible, la période de l'écran reste telle quelle : on ne
            fabrique pas une date pour un document qui se facture.
            ============================================================ */
-        onVorbereiten={kannSchreiben ? kontrolleVorbereitenGeste : undefined}
+        onVorbereiten={kannSchreiben ? kontrolleVorbereitenGeste : undefined} /* R34 : « In der App ausfüllen » — le bogen par `dokumentAblage.speichern`, les Mängel datés au registre NK, les photos par `saveFile` */ onErfassungSpeichern={kannSchreiben ? async (dok, erfassung) => { const r = await kontrolleErfassungSpeichern({ dokument: dok, erfassung, ablage: dokumentAblage, nk: nichtkonformitaetenRepository, darf: (b) => darfSchreiben(b, drole, schreibRechte), von: akteur, drole }); frisch(); qc.invalidateQueries({ queryKey: NK_QK }); return r; } : undefined} onFoto={kannSchreiben ? async (pf) => { const id = "kontrolle-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6); await saveFile(id, pf); return id; } : undefined}
         aktuellesDokument={kontrollDokument}
         kette={kontrollKette}
         /* Wortlaut 258 : le Kontrollbogen aussi se VOIT en PDF avant de
