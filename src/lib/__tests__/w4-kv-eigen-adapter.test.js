@@ -21,7 +21,7 @@ import { EIGEN_SCHLUESSEL, eigenSchluessel } from "../kvEigen.js";
 const FUEL = "state:fuelreq";
 const VOLL = { anfragen: [{ id: "a1", maId: "ma-1" }, { id: "a2", maId: "ma-2" }], konten: {} };
 const DB = { rows: new Map(), ma: false, rpc: [], allers: [], ohneRpc: false };
-const versteckt = (key) => DB.ma && EIGEN_SCHLUESSEL.includes(String(key).replace(/^demo:/, ""));
+const versteckt = (key) => DB.ma && eigenSchluessel(key);
 
 function abfrage() {
   const st = { op: "select", f: {}, p: null, sel: "", in: null };
@@ -120,7 +120,7 @@ beforeEach(async () => {
   S = await import("../storage.js");
   S.setDemo(false);
   DB.rows.set(FUEL, { value: JSON.stringify(VOLL), version: 3, updated_at: "2026-10-27T08:00:00.000Z" });
-  DB.rows.set("state:material", { value: JSON.stringify({ inventar: [] }), version: 1, updated_at: "2026-10-27T08:00:00.000Z" });
+  DB.rows.set("state:qualis", { value: JSON.stringify({ inventar: [] }), version: 1, updated_at: "2026-10-27T08:00:00.000Z" });
 });
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); });
 
@@ -158,30 +158,31 @@ describe("W4 — la part du Mitarbeiter par la porte du magasin", () => {
     DB.ma = true; DB.ohneRpc = true;
     expect(await S.sGet(FUEL, { leer: true })).toEqual({ leer: true });
     DB.ohneRpc = false; DB.rpc.length = 0;
-    DB.rows.delete("state:material");
-    expect(await S.sGet("state:material", null)).toBeNull();
+    DB.rows.delete("state:qualis");
+    expect(await S.sGet("state:qualis", null)).toBeNull();
     expect(DB.rpc).toEqual([]);
   });
 
   it("⑤ la lecture groupée demande la part des clés partagées", async () => {
     DB.ma = true;
-    const o = await S.sGetViele([FUEL, "state:material"], null);
+    const o = await S.sGetViele([FUEL, "state:qualis"], null);   // r35 : state:material a désormais une part
     expect(o[FUEL].anfragen.map((a) => a.id)).toEqual(["a1"]);
-    expect(o["state:material"]).toEqual({ inventar: [] });
+    expect(o["state:qualis"]).toEqual({ inventar: [] });
     expect(DB.rpc.map(([n, a]) => [n, a.p_key])).toEqual([["app_state_eigen_lesen", FUEL]]);
   });
 
   it("⑥ la liste du client = les clés de app_state_eigen_spec ; demo: suit son nom réel", () => {
     // 27.10.2026 — quatre migrations sèment la liste (040100 : les parts, 040400 : sans montants, 040750 : stammdaten, 040770 : Anträge, dispoprofiles, 040820 : Personalakte).
     const keys = readdirSync(new URL("../../../supabase/migrations/", import.meta.url))
-      .filter((f) => ["20261027040100", "20261027040400", "20261027040750", "20261027040770", "20261027040820"].some((v) => f.startsWith(v)))
+      .filter((f) => ["20261027040100", "20261027040400", "20261027040750", "20261027040770", "20261027040820", "20261029180000"].some((v) => f.startsWith(v)))
       .flatMap((mig) => {
         const sql = readFileSync(new URL("../../../supabase/migrations/" + mig, import.meta.url), "utf8");
         const teil = sql.slice(sql.indexOf("insert into public.app_state_eigen_spec"));
-        return [...teil.matchAll(/^\s*\('((?:state|app):[a-z_]+)', '\{/gm)].map((m) => m[1]);
+        return [...teil.matchAll(/^\s*\('((?:state|app|plan):[a-z_:]+\*?)', '\{/gm)].map((m) => m[1]);
       });
     expect([...keys].sort()).toEqual([...EIGEN_SCHLUESSEL].sort());
     expect(eigenSchluessel("demo:state:notation")).toBe(true);
-    expect(eigenSchluessel("state:material")).toBe(false);
+    expect(eigenSchluessel("state:qualis")).toBe(false);
+    expect(eigenSchluessel("plan:week:KW44")).toBe(true);   // r35 : « plan:week:* », la famille
   });
 });

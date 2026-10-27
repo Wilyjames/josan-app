@@ -71,8 +71,8 @@ Zelle = **Lesen · Schreiben · Menü**:
 | Fuhrpark (Führerscheine, Protokolle) <sub>state:fuhrpark</sub> | LSM | LSM | e–– | LSMᵗ | e–– | L–M | e–– | L–M | LSM | LSM | L–– | e–– | e–– | e–– | L–Mᵗ | es· |
 | Notation (Bewertungen, Stellungnahmen) <sub>state:notation</sub> | LSM | LSM | LSM | LSM | e–– | e–– | e–– | e–– | e–– | e–– | LS– | e–– | e–– | e–– | L–– | es· |
 | Verlauf (Journal) <sub>state:eventlog</sub> | LSM | LSM | LSM | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LSMᵗ | Ls· |
-| Leistungsnachweise <sub>state:ln</sub> | LSM | LSM | LSM | LS– | L–– | L–– | L–– | LS– | LS– | LS– | LS– | L–– | LSM | L–– | L–Mᵗ | Ls· |
-| Material <sub>state:material</sub> | LSM | LSM | L–M | LSM | L–– | L–– | L–– | L–– | L–– | LS– | L–– | LSM | L–– | L–– | L–Mᵗ | Ls· |
+| Leistungsnachweise <sub>state:ln</sub> | LSM | LSM | LSM | LS– | L–– | L–– | L–– | LS– | LS– | LS– | LS– | L–– | LSM | L–– | L–Mᵗ | es· |
+| Material <sub>state:material</sub> | LSM | LSM | L–M | LSM | L–– | L–– | L–– | L–– | L–– | LS– | L–– | LSM | L–– | L–– | L–Mᵗ | es· |
 | Unterkunft <sub>state:unterkunft_zuordnungen</sub> | LSM | LSM | L–M | LSM | LSM | L–M | L–– | L–– | L–– | LSM | L–– | L–– | L–– | L–– | L–Mᵗ | L–· |
 | Fahrgemeinschaft <sub>state:fahrgemeinschaft_vorschlaege</sub> | LSM | LSM | L–M | LSM | L–M | LSM | L–– | L–– | LSM | L–– | L–– | L–– | L–– | L–– | L–Mᵗ | L–· |
 | Projekte & Nachträge <sub>state:projekte</sub> | LSM | LSM | L–M | L–– | L–– | L–– | LSM | L–– | L–– | L–– | L–– | L–– | L–– | LSM | L–Mᵗ | ––· |
@@ -81,7 +81,7 @@ Zelle = **Lesen · Schreiben · Menü**:
 | Anträge & Abwesenheiten <sub>state:antraege</sub> | LSM | LSM | eSM | eSM | eSM | eSM | eS– | eS– | eS– | eSM | eSM | eS– | eS– | eS– | eSM | es· |
 | Durchführung <sub>state:durchfuehrung</sub> | LSM | LSM | LSM | LSM | LS– | LS– | LS– | LS– | LS– | LS– | LSM | LS– | LS– | LS– | LSMᵗ | Ls· |
 | WhatsApp-Rückmeldungen <sub>state:wa</sub> | LSM | LSM | LSM | LSM | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | Ls· |
-| Nachrichten <sub>state:msgs</sub> | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | Ls· |
+| Nachrichten <sub>state:msgs</sub> | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | es· |
 | Benachrichtigungen (Glocke) <sub>state:notifv2</sub> | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | Ls· |
 | Koordination & Aufgaben <sub>state:koordination</sub> | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | L–· |
 | QM (Nichtkonformitäten, Freigaben) <sub>state:nichtkonformitaeten</sub> | LsM | LsM | LsM | LsM | LsM | LsM | LsM | LsM | LsM | LsM | LsM | LsM | LsM | LsM | LsM | Ls· |
@@ -92,6 +92,8 @@ Zelle = **Lesen · Schreiben · Menü**:
 | Diagnose / Sicherungen <sub>backup:x</sub> | LSM | LS– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––· |
 
 > r35 (27.10.2026, Migration 20261029130400, Release 3.5) — A4: notation, fuhrpark und verwaltung liest ganz nur, wer das Menü hat (*.daten_lesen auf die Menü-Inhaber zurückgeschnitten, Kopplung Menü ⇒ Recht über `ansicht_rechte`). Ohne Menü: `e` = die benannte Dispo-Projektion (ganzer Wert minus Kosten ohne Statistik-/Cockpit-Menü, Gesundheit, Urlaubskonto, PSA). Benannte Ausnahmen am Recht (Lesezeile `a|b`): `schreiben.durchfuehrung` (bucht Bewertungen in notation) und `schreiben.abschluss` (Monatsabschluss archiviert alle Bücher) — heute nur lohn.
+
+> r35 (27.10.2026, Migration 20261029180000, Release 3.5) — der Mitarbeiter sieht nur sich selbst: plan:week, msgs, material, anwesen, ln, psaq und fahrgemeinschaften liest die MA-Sitzung nur noch als Projektion (`e`), antraege und stammdaten mit enger MA-Teil-Spec. Ausnahmen (Entscheid E1–E9): Kollegen derselben Schicht im Plan, Sakra-Team am selben Block und Tag (Anwesenheit st/grund, Abwesenheit nur „abwesend“), LN-Kasten der eigenen Schicht, eigene Fahrten; andere in stammdaten nur {id, name}. chat:konv:* nur bei Beteiligung. Bank: r35-ma-nur-eigene-zeilen-pglite.
 
 Lesart einiger Zeilen:
 

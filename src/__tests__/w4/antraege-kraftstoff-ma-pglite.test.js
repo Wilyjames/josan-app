@@ -174,14 +174,13 @@ describe("W4 · Anträge, Kraftstoff-€, clés hors du monde MA", () => {
   it("③ A3 : antraege — lecture par rôle", async () => {
     for (const d of DISPO) expect(await liest(DU[d], "state:antraege"), d).toBe(["master", "chefin"].includes(d));
     expect(await liest(MA1, "state:antraege")).toBe(false);
-    // le MA : les siens entiers (a1 par nom, a2 par nom aux espaces doublés), des autres l'absence
+    // le MA : les siens entiers (a1 par nom, a2 par nom aux espaces doublés)
     const ma = nachId((await eigen(MA1, "state:antraege")).value);
     expect(ma.a1).toEqual(ANTRAEGE[0]);
     expect(ma.a2).toEqual(ANTRAEGE_JETZT[1]);
-    // Inhaber 27.10 : chez un collègue, « Krank » se lit « abwesend »
-    expect(ma.a3).toEqual({ id: "a3", typ: "abwesend", name: "Bert Beispiel", maId: "ma-2", von: "2026-10-22", bis: "2026-10-23", status: "genehmigt" });
-    expect(ma.a4).toEqual({ id: "a4", typ: "urlaub", name: "Bert Beispiel", maId: "ma-2", von: "2026-12-01", bis: "2026-12-03", status: "genehmigt", art: "Urlaub" });
-    expect(ma.a5.betrag).toBeUndefined();
+    // r35 (20261029180000, E2) : plus rien des autres — l'absence d'un collègue ne
+    // se montre qu'au Sakra de son Block-Tag (r35-ma-nur-eigene-zeilen-pglite) ; ici, pas de plan.
+    expect(Object.keys(ma).sort()).toEqual(["a1", "a2"]);
     for (const d of DISPO.filter((x) => !["master", "chefin"].includes(x))) {
       const v = nachId((await eigen(DU[d], "state:antraege")).value);
       expect(v.a4.detail, d).toBe("Reise");                                   // antraege.daten_lesen
@@ -204,7 +203,8 @@ describe("W4 · Anträge, Kraftstoff-€, clés hors du monde MA", () => {
     expect(s.map((a) => a.id)).toEqual(["a1", "a2", "a3", "a4", "a5", "a6"]);
     expect(s.slice(0, 5)).toEqual(ANTRAEGE_JETZT);
     p = await eigen(MA1, "state:antraege");
-    p.value[2].von = "2026-01-01";
+    // r35 : a3 (Bert) n'est plus dans sa vue ; l'écrire quand même, sous son id, est refusé.
+    p.value.push({ ...ANTRAEGE_JETZT[2], von: "2026-01-01" });
     expect((await fehler(schreibt(MA1, "state:antraege", p.value, p.version)))?.code).toBe("42501");
     // Lohn (lohn.betraege_lesen, sans gesundheit) accorde l'Urlaub de Bert
     p = await eigen(DU.lohn, "state:antraege");

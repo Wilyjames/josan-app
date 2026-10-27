@@ -407,10 +407,10 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `lesen.bilanz.07` Wochenbilanz 07: Ohne Leistungsnachweis | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | · | · | · | · | · | ✓ | ✓ | · |
 | `lesen.bilanz.08` Wochenbilanz 08: Ohne Rechnungsfreigabe | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | · | · | · | · | · | ✓ | ✓ | · |
 | `lesen.bilanz.09` Wochenbilanz 09: Doppelschichten | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
-| `notation.daten_lesen` Notation vollständig lesen | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | · | · | · | · | · | ✓ | · |
+| `notation.daten_lesen` Notation vollständig lesen | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · |
 | `verlauf.alle_lesen` Verlauf aller lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 
-Summe je Rolle: Admin 305 · GF 279 · TL 169 · EL 146 · UK 57 · FG 59 · Stat 77 · PM 57 · Lohn 94 · KS 72 · FP 72 · Verw 109 · Mat 57 · LN 73 · QM 149 · MA 0 (von 305).
+Summe je Rolle: Admin 305 · GF 279 · TL 169 · EL 146 · UK 57 · FG 59 · Stat 77 · PM 57 · Lohn 93 · KS 72 · FP 72 · Verw 109 · Mat 57 · LN 73 · QM 149 · MA 0 (von 305).
 <!-- <<< W4-ROLLEN-TABELLE -->
 
 ## 9. Smoke Staging 16 Rollen (27.10.2026): Menü sichtbar, Ansicht „Keine Berechtigung“

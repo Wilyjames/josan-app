@@ -148,8 +148,10 @@ const ERWARTET = {
   "Fuhrpark (Führerscheine, Protokolle)": "LSM LSM e–– LSM e–– L–M e–– L–M LSM LSM L–– e–– e–– e–– L–M es·",
   "Notation (Bewertungen, Stellungnahmen)": "LSM LSM LSM LSM e–– e–– e–– e–– e–– e–– LS– e–– e–– e–– L–M es·",
   "Verlauf (Journal)": "LSM LSM LSM LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LSM Ls·",
-  "Leistungsnachweise": "LSM LSM LSM LS– L–– L–– L–– LS– LS– LS– LS– L–– LSM L–– L–M Ls·",
-  "Material": "LSM LSM L–M LSM L–– L–– L–– L–– L–– LS– L–– LSM L–– L–– L–M Ls·",
+  // r35 (20261029180000, E6) : le Mitarbeiter lit sa part (le Kasten de sa Schicht).
+  "Leistungsnachweise": "LSM LSM LSM LS– L–– L–– L–– LS– LS– LS– LS– L–– LSM L–– L–M es·",
+  // r35 (20261029180000, E4) : le Mitarbeiter lit sa part (ses mouvements ; ceux des autres sans personne).
+  "Material": "LSM LSM L–M LSM L–– L–– L–– L–– L–– LS– L–– LSM L–– L–– L–M es·",
   "Unterkunft": "LSM LSM L–M LSM LSM L–M L–– L–– L–– LSM L–– L–– L–– L–– L–M L–·",
   "Fahrgemeinschaft": "LSM LSM L–M LSM L–M LSM L–– L–– LSM L–– L–– L–– L–– L–– L–M L–·",
   "Projekte & Nachträge": "LSM LSM L–M L–– L–– L–– LSM L–– L–– L–– L–– L–– L–– LSM L–M ––·",
@@ -158,7 +160,8 @@ const ERWARTET = {
   "Anträge & Abwesenheiten": "LSM LSM eSM eSM eSM eSM eS– eS– eS– eSM eSM eS– eS– eS– eSM es·",
   "Durchführung": "LSM LSM LSM LSM LS– LS– LS– LS– LS– LS– LSM LS– LS– LS– LSM Ls·",
   "WhatsApp-Rückmeldungen": "LSM LSM LSM LSM LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LSM Ls·",
-  "Nachrichten": "LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM Ls·",
+  // r35 (20261029180000, E3) : le Mitarbeiter lit son fil seulement.
+  "Nachrichten": "LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM es·",
   "Benachrichtigungen (Glocke)": "LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– Ls·",
   "Koordination & Aufgaben": "LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM L–·",
   "QM (Nichtkonformitäten, Freigaben)": "LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM Ls·",

@@ -2535,7 +2535,8 @@ await db.query(`grant select on public.app_state to anon`);
 await db.query(`insert into public.app_state (key, value) values
    ('state:lohn', '{"geheim":"salaires de tout le monde"}'),
    ('state:nachweis', '{"m1|2026-08":{}}'),
-   ('state:material', '{"bewegungen":[]}')
+   ('state:material', '{"bewegungen":[]}'),
+   ('state:qualis', '[]')
  on conflict (key) do update set value = excluded.value`);
 
 // Le plancher : sans session, rien.
@@ -2602,8 +2603,14 @@ await alsServer();
 
 // CE QUI RESTE OUVERT, et doit le rester : le reste du KV.
 await als("materialwirtschaft", U.ma1);
-await erwarte("… mais il lit toujours state:material (on n'a fermé que la paie)",
-  `select count(*) from public.app_state where key = 'state:material'`, [], "1");
+await erwarte("… mais il lit toujours state:qualis (on n'a fermé que la paie)",
+  `select count(*) from public.app_state where key = 'state:qualis'`, [], "1");
+// r35 (27.10.2026, 20261029180000) : state:material, le MA ne le lit plus en
+// entier — seulement sa projection (ses mouvements ; ceux des autres sans personne).
+await erwarte("r35 — state:material : le MA ne lit plus la ligne entière",
+  `select count(*) from public.app_state where key = 'state:material'`, [], "0");
+await erwarte("r35 — state:material : le MA lit sa projection",
+  `select (public.app_state_eigen_lesen('state:material') ->> 'value') is not null`, [], "true");
 await alsServer();
 
 // LES AUTORISÉS PASSENT — la moitié qu'on oublie en fermant une porte.
@@ -2756,7 +2763,7 @@ await alsServer();
 // Ce qui reste ouvert doit rester ouvert : le KV hors paie, hors Personalakte.
 await als("unterkunft", U.ma1);
 await erwarte("Q15 — … et le reste du KV reste lisible (on n'a fermé que les taux)",
-  `select public.app_state_lesbar('state:material')`, [], "true");
+  `select public.app_state_lesbar('state:qualis')`, [], "true");
 await alsServer();
 
 // --- RENVOI #26 : LA RPC ACCEPTE CE QUE L'APPLICATION ENVOIE --------------

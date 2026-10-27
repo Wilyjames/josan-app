@@ -135,9 +135,16 @@ describe("écran MA historique", () => {
     // 27.10.2026 — state:antraege est projetée (W4 RLS-Lesen 040770) : le MA écrit par la RPC, trg_15 juge.
     await setzen(db, "state:antraege", [{ id: "a1", name: "Bert Brandt", typ: "Urlaub" }]);
     ok(await eigenAendern(db, "anna", "state:antraege", (l) => [...l, { id: "a2", name: "Anna Arndt", typ: "Urlaub" }]));
-    nein(await eigenAendern(db, "anna", "state:antraege", (l) => l.map((a) => (a.id === "a1" ? { ...a, status: "genehmigt" } : a))));
-    nein(await eigenAendern(db, "anna", "state:antraege", (l) => l.filter((a) => a.id !== "a1")));
-    nein(await upsert(db, "anna", "state:antraege", []));
+    // r35 (20261029180000) : la demande d'un autre n'est plus dans SA vue — la
+    // toucher ou la retirer ne change rien ; elle reste telle quelle en base.
+    const a1 = { id: "a1", name: "Bert Brandt", typ: "Urlaub" };
+    ok(await eigenAendern(db, "anna", "state:antraege", (l) => l.map((a) => (a.id === "a1" ? { ...a, status: "genehmigt" } : a))));
+    ok(await eigenAendern(db, "anna", "state:antraege", (l) => l.filter((a) => a.id !== "a1")));
+    expect((await lesen(db, "state:antraege")).value.find((a) => a.id === "a1")).toEqual(a1);
+    nein(await eigenAendern(db, "anna", "state:antraege", (l) => [...l, { ...a1, status: "genehmigt" }]));
+    // r35 : l'upsert aveugle ne remplace plus que SA vue — la demande de l'autre reste.
+    await upsert(db, "anna", "state:antraege", []);
+    expect((await lesen(db, "state:antraege")).value.find((a) => a.id === "a1")).toEqual(a1);
   });
   it("state:conf / conf2 : sa clé de semaine ; le rattrapage des clés au démarrage passe", async () => {
     await setzen(db, "state:conf", { "KW43_bert brandt": "2026-10-20", "KW42_Anna  Arndt": "2026-10-13" });
@@ -154,7 +161,11 @@ describe("écran MA historique", () => {
       { id: "m3", maId: "anna-a", from: "ma", text: "Danke" }, { id: "bday-anna-a-2026", maId: "anna-a", from: "dispo", text: "🎂" }]));
     nein(await aendern(db, "anna", "state:msgs", (l) => l.map((m) => (m.id === "m1" ? { ...m, text: "gefälscht" } : m))));
     nein(await aendern(db, "anna", "state:msgs", (l) => [...l, { id: "m4", maId: "anna-a", from: "dispo", text: "Du bist befördert" }]));
-    nein(await aendern(db, "anna", "state:msgs", (l) => l.filter((m) => m.id !== "m2")));
+    // r35 : le fil d'un autre n'est pas dans sa vue — le retirer ne change rien ;
+    // l'écrire tel quel avec une autre valeur est refusé (trg_15).
+    ok(await aendern(db, "anna", "state:msgs", (l) => l.filter((m) => m.id !== "m2")));
+    expect((await lesen(db, "state:msgs")).value.find((m) => m.id === "m2")).toEqual({ id: "m2", maId: "bert-b", from: "ma", text: "Bert" });
+    nein(await eigenAendern(db, "anna", "state:msgs", (l) => [...l, { id: "m2", maId: "bert-b", from: "ma", text: "gefälscht" }]));
   });
   it("state:qualis, state:verf : les siennes", async () => {
     await setzen(db, "state:qualis", [{ id: "q1", maId: "bert-b", name: "Schweißer" }]);
@@ -184,7 +195,9 @@ describe("écran MA historique", () => {
     const w = (await lesen(db, "plan:week:KW43")).value;
     expect(w.blocks[0].m[0][2]).toBe(7);
     expect(w.blocks[0].a).toBe("Baustelle A");
-    nein(await aendern(db, "anna", "plan:week:KW43", (x) => { x.blocks[1].m[0][2] = 99; return x; }));
+    // r35 : le bloc 1 est vide dans sa vue (pas son Block-Tag) ; y poser du matériel reste refusé.
+    const fremdM = (await lesen(db, "plan:week:KW43")).value.blocks[1].m;
+    nein(await aendern(db, "anna", "plan:week:KW43", (x) => { x.blocks[1].m = fremdM.map((m, i) => (i ? m : [m[0], m[1], 99, ...m.slice(3)])); return x; }));
     nein(await upsert(db, "anna", "plan:week:KW43", { tag: "KW43", blocks: [] }));
     nein(await aendern(db, "anna", "plan:week:KW44", () => WOCHE));
   });

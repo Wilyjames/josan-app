@@ -108,15 +108,16 @@ describe("W4 · app:stammdaten projetée", () => {
     }
   });
 
-  it("③ le Mitarbeiter : sa fiche entière sans PIN ; des collègues, nom, tel, email, fonctions seulement", async () => {
+  it("③ le Mitarbeiter : sa fiche entière sans PIN ; des autres (r35 : hors de ses Schichten) id et nom seulement", async () => {
     const v = (await eigen(MA1)).value;
     expect(v.dispoPin).toBeUndefined();
     const [ich, bert] = v.mitarbeiter;
     const ohnePin = FICHE("ma-1", "Anna Muster");
     delete ohnePin.pin;
     expect(ich).toEqual(ohnePin);
-    expect(bert).toEqual({ id: "ma-2", name: "Bert Beispiel", tel: "T-ma-2", email: "ma-2@w4s.test", setupOk: true,
-      funktionen: ["sakra"] });
+    // r35 (20261029180000, E8) : tel et fonctions seulement pour les collègues de ses
+    // Schichten (banc r35-ma-nur-eigene-zeilen-pglite) ; ici pas de plan → {id, name}.
+    expect(bert).toEqual({ id: "ma-2", name: "Bert Beispiel" });
     expect(v.chefTel).toBe("C");
   });
 
