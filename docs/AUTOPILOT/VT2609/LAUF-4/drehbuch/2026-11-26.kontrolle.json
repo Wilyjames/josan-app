@@ -65245,17 +65245,17 @@
    }
   },
   {
-   "id": "2026-11-26|verwaltung|ohne-r2|sonderfallNamenRepository.umhaengen#kontrolle",
+   "id": "2026-11-26|master|ohne-r2|sonderfallNamenRepository.umhaengen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T23:02",
    "akteur": {
-    "profil": "verwaltung",
-    "konto": "p-rolle-verwaltung"
+    "profil": "master",
+    "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonderfallNamenRepository.umhaengen (src/modules/lohn/sonderfallNamen.js:43)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonderfallNamenRepository.umhaengen (src/modules/lohn/sonderfallNamen.js:70)",
    "tor": "sonderfallNamenRepository.umhaengen",
-   "torOrt": "src/modules/lohn/sonderfallNamen.js:43",
+   "torOrt": "src/modules/lohn/sonderfallNamen.js:70",
    "eingabe": {
     "alt": "Camille Perrin",
     "neu": "Camille Perrin-Roth",
@@ -66086,12 +66086,12 @@
    }
   },
   {
-   "id": "2026-11-26|verwaltung|ohne-r2|zeitbefundNamenRepository.umhaengen#kontrolle",
+   "id": "2026-11-26|master|ohne-r2|zeitbefundNamenRepository.umhaengen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T23:07",
    "akteur": {
-    "profil": "verwaltung",
-    "konto": "p-rolle-verwaltung"
+    "profil": "master",
+    "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundNamenRepository.umhaengen (src/modules/zeitbefund/namenUmhaengen.js:52)",

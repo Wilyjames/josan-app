@@ -10,9 +10,12 @@ import { MEM, setDemo, sGet } from "../../../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { zeitbefundId, ZEITBEFUND_KEY } from "../logic.js";
 import { zeitbefundNamenRepository, zeitbefundeUmhaengen } from "../namenUmhaengen.js";
-import { sonderfallNamenRepository, sonderfaelleUmhaengen } from "../../lohn/sonderfallNamen.js";
+import { sonderfallNamenRepository, sonderfaelleUmhaengen, freigabenUmhaengen } from "../../lohn/sonderfallNamen.js";
 import { LOHN_SONDERFALL_KEY } from "../../lohn/sonderfall.js";
-import { lohnSonderfallKey, lohnSonderfall } from "../../lohn/logic.js";
+import { lohnSonderfallKey, lohnSonderfall, lohnFreigabeId } from "../../lohn/logic.js";
+import { LOHN_FREIGABE_KEY, istFreigegeben } from "../../lohn/repository.js";
+import { namensSchluessel } from "../../../lib/format.js";
+import { umbenennenAmServer, istTransportFehler } from "../../../lib/bugs947/umbenennenServer.js";
 
 const ALT = "Zoë D´Angelo", NEU = "Zoë D’Angelo";
 const MA = [{ id: "m-zoe", name: ALT }, { id: "m-bob", name: "Bob Bau" }];
@@ -68,11 +71,17 @@ describe("R3.3 Umbenennung: Zeitbefunde", () => {
     expect(r).toEqual({ zahl: 0, geteilt: true });
     expect(await sGet(ZEITBEFUND_KEY, {})).toEqual(ZB());
   });
-  it("das Recht ist das der Personalakte", async () => {
+  it("das Recht ist das des Speichers (Repli der Demo) — die Verwaltung geht über den Server", async () => {
+    // 27.10.2026 (Koordinator) : keine neuen Schreibrechte für die Verwaltung
+    // auf zeitbefund/lohn ; in Team-Betrieb renommiert sie über
+    // mitarbeiter_umbenennen (Recht schreiben.verwaltung, PGlite-Bank
+    // r33-mitarbeiter-umbenennen-pglite). Die Client-Porte trägt das Recht
+    // ihres Speichers, wie dessen eigene Pforten.
     MEM[ZEITBEFUND_KEY] = ZB();
-    setVerlaufAkteur({ name: "Petra Sommer", drole: "einsatzleiter" });
-    await expect(zeitbefundNamenRepository.umhaengen(ALT, NEU, { mitarbeiter: MA, id: "m-zoe" })).rejects.toThrow(/Keine Berechtigung/);
     setVerlaufAkteur({ name: "Vera Klein", drole: "verwaltung" });
+    await expect(zeitbefundNamenRepository.umhaengen(ALT, NEU, { mitarbeiter: MA, id: "m-zoe" })).rejects.toThrow(/Keine Berechtigung/);
+    expect(await sGet(ZEITBEFUND_KEY, {})).toEqual(ZB());
+    setVerlaufAkteur({ name: "Carla Chef", drole: "chefin" });
     expect((await zeitbefundNamenRepository.umhaengen(ALT, NEU, { mitarbeiter: MA, id: "m-zoe" })).zahl).toBe(2);
   });
 });
@@ -80,7 +89,7 @@ describe("R3.3 Umbenennung: Zeitbefunde", () => {
 describe("R3.3 Umbenennung: Lohn-Sonderfälle", () => {
   it("der Sonderfall gilt nach der Umbenennung weiter, alter Schlüssel bleibt, idempotent", async () => {
     MEM[LOHN_SONDERFALL_KEY] = SF();
-    expect(await sonderfallNamenRepository.umhaengen(ALT, NEU, { mitarbeiter: MA, id: "m-zoe" })).toEqual({ zahl: 1, geteilt: false });
+    expect(await sonderfallNamenRepository.umhaengen(ALT, NEU, { mitarbeiter: MA, id: "m-zoe" })).toEqual({ zahl: 1, freigaben: 0, geteilt: false });
     const k = await sGet(LOHN_SONDERFALL_KEY, {});
     expect(k[lohnSonderfallKey(NEU, "2026-10-13")]).toEqual(SF()[lohnSonderfallKey(ALT, "2026-10-13")]);
     expect(k[lohnSonderfallKey(ALT, "2026-10-13")]).toBeTruthy();
@@ -95,15 +104,52 @@ describe("R3.3 Umbenennung: Lohn-Sonderfälle", () => {
   it("rein: ein Name mit „|“-ähnlichem Ende bleibt korrekt getrennt", () => {
     expect(sonderfaelleUmhaengen(SF(), ALT, NEU).zahl).toBe(1);
   });
+  it("Lohnfreigabe-Altbestand ohne id (<monat>|<name>) zieht mit; eine Freigabe unter der id bleibt", async () => {
+    const a = namensSchluessel(ALT), b = namensSchluessel(NEU);
+    MEM[LOHN_FREIGABE_KEY] = {
+      [`2026-10|${a}`]: { status: "freigegeben", mitarbeiterId: a, name: ALT },
+      "2026-10|m-bob": { status: "freigegeben", mitarbeiterId: "m-bob" },
+      [`2026-11|${b}`]: { status: "freigegeben", mitarbeiterId: b, name: NEU, schon: true },
+      [`2026-11|${a}`]: { status: "zurückgenommen", mitarbeiterId: a },
+    };
+    const r = await sonderfallNamenRepository.umhaengen(ALT, NEU, { mitarbeiter: MA, id: "m-zoe" });
+    expect(r.freigaben).toBe(1);
+    const f = await sGet(LOHN_FREIGABE_KEY, {});
+    expect(f[`2026-10|${b}`]).toEqual({ status: "freigegeben", mitarbeiterId: b, name: NEU });
+    expect(f[`2026-10|${a}`]).toBeTruthy();                       // der alte bleibt
+    expect(f[`2026-11|${b}`].schon).toBe(true);                    // nie überschrieben
+    expect(f["2026-10|m-bob"]).toEqual({ status: "freigegeben", mitarbeiterId: "m-bob" });
+    expect(istFreigegeben(f, "2026-10", lohnFreigabeId({}, NEU))).toBe(true);
+    expect((await sonderfallNamenRepository.umhaengen(ALT, NEU, { mitarbeiter: MA, id: "m-zoe" })).freigaben).toBe(0);
+    expect(freigabenUmhaengen(f, ALT, NEU).zahl).toBe(0);
+  });
 });
 
-describe("R3.3 die Stammdaten-Umbenennung ruft beide auf (außer bei Homonymen)", () => {
-  it("App.jsx hängt sie neben bestaetigungNamenRepository.umhaengen ein", () => {
+describe("R3.3 die Stammdaten-Umbenennung: Server zuerst, Client nur als Rückfall", () => {
+  it("App.jsx ruft mitarbeiter_umbenennen und hält die Client-Kaskade als Rückfall (außer bei Homonymen)", () => {
     const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
     const i = app.indexOf("const mitarbeiterUmbenennen=");
     const zeile = app.slice(i, app.indexOf("\n", i));
+    expect(zeile).toContain("umbenennenAmServer(mid,alt,neu).then(r=>{if(r===null){imClient();return;}");
+    expect(zeile).toContain("const imClient=()=>{if(p.zahlen.conf)setConf(p.conf);");
     expect(zeile).toContain("zeitbefundNamenRepository.umhaengen(alt,neu,{mitarbeiter:data&&data.stammdaten&&data.stammdaten.mitarbeiter,id:mid})");
     expect(zeile).toContain("sonderfallNamenRepository.umhaengen(alt,neu,{mitarbeiter:data&&data.stammdaten&&data.stammdaten.mitarbeiter,id:mid})");
     expect(zeile).toContain("if(!p.geteilt){zeitbefundNamenRepository.umhaengen(");
+    // le plan reste au client, avant tout
+    expect(zeile.indexOf("p.wochen.forEach(")).toBeLessThan(zeile.indexOf("umbenennenAmServer("));
+  });
+});
+
+describe("R3.3 umbenennenAmServer", () => {
+  it("Demo: kein Server, null — die Client-Kaskade läuft", async () => {
+    expect(await umbenennenAmServer("m-zoe", ALT, NEU)).toBeNull();
+  });
+  it("nur ein Transportfehler erlaubt den Rückfall; ein Server-Nein nie", () => {
+    expect(istTransportFehler({ message: "TypeError: Failed to fetch" })).toBe(true);
+    expect(istTransportFehler({ code: "PGRST202", message: "Could not find the function" })).toBe(true);
+    expect(istTransportFehler({ code: "42501", message: "Keine Berechtigung" })).toBe(false);
+    expect(istTransportFehler({ code: "PT409", message: "geändert" })).toBe(false);
+    expect(istTransportFehler({ code: "22P02", message: "network nicht lesbar" })).toBe(false);
+    expect(istTransportFehler(null)).toBe(false);
   });
 });
