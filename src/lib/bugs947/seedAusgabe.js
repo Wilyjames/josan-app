@@ -76,11 +76,11 @@ function feiertageVon(sd){
   return Array.isArray(f)?{feiertage:f.map(x=>x)}:null;
 }
 
-/** Les stammdaten reduites a ce qui part. `dispoPin` est remplace par la
- *  valeur que l'appelant fournit (un aleatoire), et `rollen` par des PIN
- *  vides : les deux portes de la Disposition restent fermees.
+/** Les stammdaten reduites a ce qui part. `rollen` part avec des PIN vides.
+ *  27.10.2026 (R3.2) : plus de `dispoPin` du tout — la connexion PIN est
+ *  eteinte et les PIN quittent le serveur ; un seed n'en porte aucun.
  */
-export function seedStammdaten(sd,{dispoPin,rollen}={}){
+export function seedStammdaten(sd,{rollen}={}){
   const aus={};
   const quelle=sd||{};
   for(const k of SEED_STAMMDATEN_FELDER){
@@ -95,7 +95,6 @@ export function seedStammdaten(sd,{dispoPin,rollen}={}){
   });
   const fe=feiertageVon(quelle);
   if(fe)aus.zuschlaege=fe;
-  aus.dispoPin=dispoPin;
   aus.rollen=rollen?{...rollen}:{};
   return aus;
 }

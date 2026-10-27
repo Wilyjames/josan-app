@@ -1416,6 +1416,17 @@
       "funktion:app_state_vorschuss_garde()",
       "koerper:app_state_vorschuss_garde()",
       "trigger:app_state.trg_17_app_state_vorschuss"
+    ],
+    "20261027040820": [
+      "funktion:app_state_akte_medizinisch(p_key text)",
+      "koerper:app_state_akte_medizinisch(p_key text)",
+      "funktion:app_state_eintraege_ohne(p_neu jsonb, p_alt jsonb, p_regel jsonb, p_ids text[])",
+      "koerper:app_state_eintraege_ohne(p_neu jsonb, p_alt jsonb, p_regel jsonb, p_ids text[])",
+      "funktion:app_state_eintrag_getroffen(p_k text, p_e jsonb, p_regel jsonb, p_ids text[])",
+      "koerper:app_state_eintrag_getroffen(p_k text, p_e jsonb, p_regel jsonb, p_ids text[])",
+      "koerper:app_state_eigen_ohne(p_spec jsonb, p_wert jsonb, p_alt jsonb, p_lesen boolean)",
+      "koerper:app_state_eigen_lesen(p_key text)",
+      "koerper:app_state_eigen_schreiben(p_key text, p_wert text, p_version bigint)"
     ]
   }
 }

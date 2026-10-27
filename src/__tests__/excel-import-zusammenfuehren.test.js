@@ -92,7 +92,8 @@ describe("stammdatenZusammenfuehren — avec une feuille Stammdaten", () => {
   });
   it("un Mitarbeiter nouveau entre tel quel, langue « de » à défaut", () => {
     const n = neu.mitarbeiter.find((m) => m.id === "neuer-mann");
-    expect(n).toMatchObject({ id: "neuer-mann", name: "Neuer Mann", start: "Köln", pin: "7333", sprache: "de" });
+    expect(n).toMatchObject({ id: "neuer-mann", name: "Neuer Mann", start: "Köln", sprache: "de" });
+    expect(n.pin, "27.10.2026 (R3.2) : un PIN du fichier n'entre plus").toBeUndefined();
   });
   it("celui que la feuille ne nomme pas reste", () => {
     expect(neu.mitarbeiter.find((m) => m.id === "pn1accl")).toEqual(alt.mitarbeiter[1]);
@@ -112,13 +113,14 @@ describe("stammdatenZusammenfuehren — le premier import, et les formes dégrad
   it("sans blob en place, le fichier fait tout (défauts de parseWorkbook), langue « de » à défaut", () => {
     const p = mitBlatt();
     const neu = stammdatenZusammenfuehren(null, p.stammdaten, { blatt: p.blatt, dateiName: "Erst.xlsx", wochen: 4, jetzt: JETZT });
-    expect(neu).toMatchObject({ verbrauch: 7, preis: 2, dispoPin: "2026", imports: [{ name: "Erst.xlsx", ts: JETZT.toISOString(), n: 4 }] });
+    expect(neu).toMatchObject({ verbrauch: 7, preis: 2, imports: [{ name: "Erst.xlsx", ts: JETZT.toISOString(), n: 4 }] });
+    expect(neu.dispoPin, "27.10.2026 (R3.2) : plus de dispoPin « 2026 » par défaut").toBeUndefined();
     expect(neu.mitarbeiter.map((m) => m.sprache)).toEqual(["de", "de"]);
   });
   it("un blob sans imports, sans rollen, sans mitarbeiter ne casse rien", () => {
     const neu = stammdatenZusammenfuehren({ kunden: ["X"] }, ohneBlatt().stammdaten, { blatt: ohneBlatt().blatt, jetzt: JETZT });
     expect(neu.kunden).toEqual(["X"]); expect(neu.mitarbeiter).toEqual([]); expect(neu.rollen).toEqual(ROLLEN_DEF);
-    expect(neu.verbrauch).toBe(8); expect(neu.preis).toBe(2); expect(neu.dispoPin).toBe("2026");
+    expect(neu.verbrauch).toBe(8); expect(neu.preis).toBe(2); expect(neu.dispoPin).toBeUndefined();   // 27.10.2026 (R3.2)
     expect(neu.imports).toEqual([{ name: "Import", ts: JETZT.toISOString(), n: 0 }]);
   });
   it("un `blatt` absent vaut « rien lu dans une cellule »", () => {

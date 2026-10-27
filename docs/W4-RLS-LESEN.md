@@ -278,3 +278,26 @@ Release 3.1 (`17e3996d7`) enthält `040010`–`040700`. In 3.2 kommt **`040800`*
 | `state:dokumentregister(+_zeiger)`, `state:dateien_archiv`, Audit-Journale (`baustelle_delete_audit`, `admin_reset_audit`, `kaskade_journal`) | — | Register, Journale | `config.write` bzw. Audit-Rollen |
 | `plan:week:*` | 211 KB | Plan (Namen, Funktionen) | fachlich nötig für Dispo; MA: eigene Zellen (Phase 2) |
 | `state:eventlog*` | ≈ 35 MB | Verlauf | Punkt 15 |
+
+## 10. Release 3.2 — PINs entfernen (`fix/r32-pin-entfernen`)
+
+Inhaber-Entscheid 27.10.: Der PIN-Login ist tot (Befund 1), PINs werden nicht mehr erzeugt und vom Server entfernt.
+
+- **Client (ohne Migration):**
+  - `src/lib/excel.js`: Import setzt keinen `dispoPin` („2026“) und keine Fichen-PIN mehr; der Import-Merge übernimmt keine PIN aus der Datei (bestehende bleiben bis zum Skript).
+  - `src/lib/bugs947/seedAusgabe.js` und `App.jsx` (`exportSeedApp`): kein zufälliger `dispoPin` im Seed.
+  - `App.jsx` (zeilenneutral): `onDispo`/`onMA` der Login-Seite melden „PIN-Anmeldung ist abgeschaltet“ bzw. öffnen nichts. Die Login-Seite erscheint nur ohne Konto.
+  - `demoData.js` behält seine PINs (nur Demo).
+- **Daten (nur Deploy-Agent, nach 3.2):** `supabase/nur-produktion/20261027_pins_entfernen.mjs` — Trockenlauf (Anzahl je Art, nie Werte), `--ja --erwartet N`, Sicherung `s0x_sicherung._backup_pins_20261027`, ein atomarer Block (Tabelle `mitarbeiter.pin` → null, dann `app:stammdaten`: `dispoPin` weg, `rollen` → "", `mitarbeiter[].pin` weg, Version +1), Journal `sicherung.pins_entfernt` (nur Zahlen), zweiter Lauf verweigert, `--rollback --ja` (nur wo noch leer; später gesetzte PINs bleiben). `demo:*` wird nicht berührt. Bank: `pins-entfernen-pglite.test.js`.
+- **Texte (Koordinator 27.10., App nur Deutsch):** Login-Hinweise („Master-Standard: 2026“, „sonst 0000“), Platzhalter „Standard: 2026“ und der Demo-Hinweis „Rollen-PINs 1111–7777, Master 2026“ entfernt (App.jsx zeilenneutral); der Saat der Einsatzsteuerung (`saat.js`) setzt keine PIN „0000“ mehr.
+
+## 11. Release 3.2 — Personalakte für QM ohne € und Gesundheit (`fix/r32-personalakte-qm`, `040820`)
+
+Inhaber-Entscheid 27.10. (Rollen-Prüfung ④b): QM liest die Personalakte, aber weder Beträge noch Gesundheit.
+
+- **Befund:** `state:personalakte` = `{ dokumente: {docId: {dateiId, fname, notiz, pruefungNotiz}}, medizinischZugriffe: [...] }` (`verwaltung/repository.js:488-498, 848-853, 1754-1770`). „Medizinisch“ steht nicht in der Akte: docId → `state:verwaltung.maDokumente[].typId` → `dokumentTypen[].kategorie` (`medizinisch` oder Typ unbekannt = medizinisch). Bisher: ganze Zeile mit `personal.select`, sonst nichts.
+- **Neu:** Recht `personal.akte_lesen` (Saat: Rechte-Einheit). Eigen-Spec `state:personalakte`: `lesen_mit personal.akte_lesen|personal.select`; ohne `personal.select` werden **ganze Dokumente** entfernt (medizinisch über die Verwaltungs-Verknüpfung, `typ: "au"`, `medizinisch: true`), jedes `dokumente.*.betrag` und `medizinischZugriffe`. Kein Schreiben über den Teil (QM schreibt die Akte heute nicht). `personal.select` liest weiter die ganze Zeile; die Tabelle `app_state` bleibt für QM zu (`app_state_lesbar` unverändert).
+- **Mechanik:** Regel `entfernen {pfad, wenn_eines, ids_quelle}` in `app_state_eigen_ohne` (`app_state_eintraege_ohne`: Objekt oder Liste, beim Schreiben kommen die Einträge vom Server zurück); `app_state_eigen_ohne` erhält den Schlüssel (`_schluessel`) für `demo:`.
+- **Client:** `state:personalakte` in `src/lib/kvEigen.js`. Bank: `personalakte-qm-pglite.test.js`.
+- **Deploy:** `040820` mit dem Client-Release (vorher fällt der Client ohne Teil auf „nicht lesbar“ zurück = heutiger Stand); erst wirksam, wenn die Rechte-Einheit `personal.akte_lesen` sät. Rückweg: Kopf von `040820`.
+- **Offen (an den Koordinator):** Freitext `notiz`/`pruefungNotiz` und `fname` nicht-medizinischer Dokumente bleiben für QM sichtbar.

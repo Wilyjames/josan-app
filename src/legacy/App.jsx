@@ -809,7 +809,7 @@ const MaterialMaBereich=faul(()=>import("../modules/material/components/Material
 function exportSeedApp(data,hinweise,toast){
   try{
     const seed={weeks:data.weeks.map(packWeek),
-      stammdaten:seedStammdaten(data.stammdaten,{dispoPin:"x"+Math.random().toString(36).slice(2,10),rollen:ROLLEN_DEF}),
+      stammdaten:seedStammdaten(data.stammdaten,{rollen:ROLLEN_DEF}),   // 27.10.2026 (R3.2) : plus de dispoPin dans le seed — la connexion PIN est éteinte.
       hinweise:hinweise||{}};
     const doc=document.documentElement.cloneNode(true);
     const root=doc.querySelector("#root");
@@ -3024,7 +3024,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
         if(satz){console.warn("[demo] Oktober",satz);toast(satz,"err");}})
       .catch((e)=>{console.warn("[demo] Oktober",e);
         toast("Demo-Saat fehlgeschlagen: "+String((e&&e.message)||e).slice(0,90),"err");});
-    toast("Demo geladen — alle Rollen & Szenarien aktiv (Rollen-PINs 1111–7777, Master 2026)");};
+    toast("Demo geladen — alle Rollen & Szenarien aktiv");};
 
   if(kundenSperre)return<div className="app-bg"><style>{css}</style>
     <KundenModusSperre gemerkt={kundenSperre}
@@ -3261,17 +3261,17 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     </div>}
     {welcome&&<WelcomeSplash {...welcome} onDone={()=>setWelcome(null)}/>}
     {screen==="landing"&&<Login data={data} onFile={()=>fileRef.current.click()} onDemo={useDemo} onSharePoint={importSharePoint}
-      onDispo={(pin,role)=>{const p=String(pin||"");if(!p)return "Bitte PIN eingeben.";
-        const sd=data?.stammdaten;
-        if(role==="master"){
-          if(sd?.dispoPin&&p===String(sd.dispoPin)){setSession({role:"dispo",drole:"master"});setScreen("dispo");return true;}
-          return "PIN falsch.";}
-        const rl=(sd?.rollen)||{};
-        if(!rl[role])return "Rolle deaktiviert — PIN unter Stammdaten → ZUGRIFF hinterlegen.";
-        if(p===String(rl[role])){setSession({role:"dispo",drole:role});setScreen("dispo");return true;}
-        return "PIN falsch.";}}
-      onMA={(name,pin)=>{const m=data?.stammdaten?.mitarbeiter.find(x=>x.name===name);if(!m||!m.pin)return false;
-        if(String(pin||"")!==String(m.pin))return false;setSession({role:"ma",name});setScreen("ma");return true;}}/>}
+      onDispo={()=>{
+        // 27.10.2026 (R3.2) — la porte PIN est éteinte (Befund 1 : injoignable en
+        // Prod, l'app ne rend Login que sans compte). Les PIN quittent le serveur
+        // (supabase/nur-produktion/20261027_pins_entfernen.mjs, Deploy-Agent). Le
+        // compte e-mail est la seule entrée ; le Demo garde son sélecteur de rôle.
+        return "PIN-Anmeldung ist abgeschaltet — bitte mit dem eigenen Konto (E-Mail) anmelden.";}}
+      onMA={()=>{
+        // Même porte côté Mitarbeiter : aucune fiche ne s'ouvre par PIN.
+        return false;
+      }}
+      />}
     {screen==="dispo"&&viewAsMa&&data&&<MA {...shared} name={viewAsMa} viewAs
       onHome={()=>setViewAsMa(null)}/>}
     {screen==="profilwahl"&&<ProfilWahl account={account} droleList={droleList.filter(d=>d!==KEIN_PROFIL)} onPick={chooseDrole}
@@ -3373,19 +3373,19 @@ function Login({data,onFile,onDemo,onDispo,onMA,onSharePoint}){
               premier écran de l'app ne peut pas se permettre un bouton gris
               muet : l'homme qui arrive n'a aucun autre écran où chercher. */}
           <button className="btn-prim" disabled={!sel} title={sel?"":tt("Zuerst den Namen wählen")} onClick={()=>{if(!onMA(sel,pin))setErr(tt("Name oder PIN falsch."));}}>{tt("Anmelden")}</button>
-          <div className="hint">{tt("PIN: letzte 4 Ziffern der Telefonnummer, sonst 0000 — änderbar im Profil oder durch die Disposition.")}</div></>)
+          <div className="hint">{tt("PIN-Anmeldung ist abgeschaltet — bitte mit dem eigenen Konto (E-Mail) anmelden.")}</div></>)
         :(<>
           <label className="lbl">{tt("Rolle")}</label>
           <JosanWahl className="inp" value={dsel} onChange={e=>{setDsel(e.target.value);setErr("");}}>
             {["master",...DROLE_ORDER].map(k=><option key={k} value={k}>{tt(DROLE_LABEL[k])}</option>)}</JosanWahl>
           <label className="lbl">PIN</label>
           <input className="inp" inputMode="numeric" type="password" value={dpin}
-            placeholder={dsel==="master"?"Standard: 2026":"PIN — Rolle "+DROLE_LABEL[dsel]}
+            placeholder={"PIN-Anmeldung abgeschaltet"}
             onChange={e=>{setDpin(e.target.value);setErr("");}}
             onKeyDown={e=>{if(e.key==="Enter"){const r=onDispo(dpin,dsel);if(r!==true)setErr(r||"PIN falsch.");}}}/>
           {err&&<div className="errbox">{err}</div>}
           <button className="btn-prim" onClick={()=>{const r=onDispo(dpin,dsel);if(r!==true)setErr(r||"PIN falsch.");}}>{tt("Disposition öffnen")}</button>
-          <div className="hint">{tt("Zuerst Rolle wählen, dann PIN. Master-Standard: 2026. Rollen-PINs vergibt Master/Chefin unter Stammdaten → ZUGRIFF (leeres Feld = Rolle deaktiviert).")}</div></>)}
+          <div className="hint">{tt("PIN-Anmeldung ist abgeschaltet — bitte mit dem eigenen Konto (E-Mail) anmelden.")}</div></>)}
         <div className="lg-div"/>
         <div className="lg-src">
           <button className="btn-dark sm" onClick={onFile}>{I.excel}<span>{tt("Excel importieren")}</span></button>
