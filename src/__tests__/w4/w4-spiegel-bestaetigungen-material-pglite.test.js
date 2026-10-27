@@ -3,8 +3,8 @@
 //  pas la valeur (migration 20261027080000) :
 //   ① l'enveloppe appelle l'ancien miroir TEL QUEL (wochen_bestaetigungen,
 //     material_inventar se remplissent comme avant), puis la forme commune ;
-//   ② la parité du registre : premier niveau = la forme commune, exacte (0) ;
-//     l'ancienne suit, imbriquée ;
+//   ② la parité du registre reste l'ancienne (bancs du Plan KV) ; la parité
+//     EXACTE de la forme commune = celle que calcule lese-schalter.mjs (0) ;
 //   ③ ce que le KV retire quitte la table ; l'interrupteur éteint, rien ne bouge ;
 //   ④ l'alignement complet de conf2 aligne aussi state:conf (v1, plus jamais écrite) ;
 //   ⑤ l'échec d'une moitié ne retient pas l'autre : il se note.
@@ -25,7 +25,10 @@ const kv = (key, wert) => { v += 1; return q(`insert into public.app_state (key,
   on conflict (key) do update set value = excluded.value, version = excluded.version`, [key, JSON.stringify(wert), v]); };
 const schalter = (an) => q(`insert into public.app_config (key, value) values ('kv_spiegel', $1::jsonb)
   on conflict (key) do update set value = excluded.value`, [JSON.stringify({ bestaetigungen: an, material: an })]);
-const paritaet = async (d) => (await eins("select public.kv_spiegel_angleichen($1, false) r", [d])).r.paritaet;
+const registerParitaet = async (d) => (await eins("select public.kv_spiegel_angleichen($1, false) r", [d])).r.paritaet;
+// la parité exacte, par le SQL même du script (domaine de LECTURE)
+let sqlFuer;
+const paritaet = async (d) => (await eins(sqlFuer("spiegelparitaet", d))).r.paritaet;
 const fehler = async (d) => (await eins("select count(*)::int n from public.kv_spiegel_fehler where domaene = $1", [d])).n;
 
 beforeAll(async () => {
@@ -35,6 +38,7 @@ beforeAll(async () => {
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   await schalter("an");
+  ({ sqlFuer } = await import("../../../scripts/w4/lese-schalter.mjs"));
 }, 300000);
 afterAll(async () => { if (db) await db.close(); });
 
@@ -42,8 +46,8 @@ describe("W4 · miroirs bestaetigungen et material en forme commune", () => {
   it("le registre pointe vers les enveloppes, mêmes clés", async () => {
     expect(await q("select domaene, schluessel, funktion, paritaet, weitere_schluessel from public.kv_spiegel_quellen where domaene in ('bestaetigungen', 'material') order by 1"))
       .toEqual([
-        { domaene: "bestaetigungen", schluessel: "state:conf2", funktion: "kvs_bestaetigungen_voll", paritaet: "kvs_bestaetigungen_voll_paritaet", weitere_schluessel: ["state:conf"] },
-        { domaene: "material", schluessel: "state:material", funktion: "kvs_material_voll", paritaet: "kvs_material_voll_paritaet", weitere_schluessel: [] }]);
+        { domaene: "bestaetigungen", schluessel: "state:conf2", funktion: "kvs_bestaetigungen_voll", paritaet: "kvs_bestaetigungen_paritaet", weitere_schluessel: ["state:conf"] },
+        { domaene: "material", schluessel: "state:material", funktion: "kvs_material_voll", paritaet: "kvs_material_paritaet", weitere_schluessel: [] }]);
   });
 
   it("① ② bestaetigungen : l'ancien miroir remplit ses colonnes, la forme commune porte chaque entrée ; parité 0", async () => {
@@ -55,14 +59,14 @@ describe("W4 · miroirs bestaetigungen et material en forme commune", () => {
     expect(zeilen.filter((z) => z.quelle === "state:conf2").map((z) => [z.eintrag_id, z.daten]))
       .toEqual(Object.entries(FAELLE.bestaetigungen.a).sort(([a], [b]) => (a < b ? -1 : 1)));
     expect(zeilen.filter((z) => z.quelle === "state:conf")).toHaveLength(2);
-    const p = await paritaet("bestaetigungen");
-    expect(p).toMatchObject({ schluessel: 2, kv: 4, tabelle: 4, fehlt: 0, ueberzaehlig: 0, abweichend: 0, unlesbar: 0 });
-    expect(p.spalten).toBeTruthy();   // ② l'ancienne parité, pour information
+    expect(await paritaet("bestaetigungen")).toMatchObject({ schluessel: 1, kv: 2, tabelle: 2, fehlt: 0, ueberzaehlig: 0, abweichend: 0, unlesbar: 0 });
+    expect(await paritaet("bestaetigungen_v1")).toMatchObject({ schluessel: 1, kv: 2, tabelle: 2, fehlt: 0, ueberzaehlig: 0, abweichend: 0, unlesbar: 0 });
+    expect(await registerParitaet("bestaetigungen")).toHaveProperty("schicht_antworten");   // ② l'ancienne, inchangée
   });
 
   it("③ une entrée retirée du KV quitte la table ; miroir éteint, rien ne bouge", async () => {
     await kv("state:conf2", FAELLE.bestaetigungen.b);
-    expect((await paritaet("bestaetigungen"))).toMatchObject({ kv: 3, tabelle: 3, fehlt: 0, ueberzaehlig: 0, abweichend: 0 });
+    expect(await paritaet("bestaetigungen")).toMatchObject({ kv: 1, tabelle: 1, fehlt: 0, ueberzaehlig: 0, abweichend: 0 });
     await schalter("aus");
     await kv("state:conf2", {});
     expect((await eins("select count(*)::int n from public.bestaetigung_kv_eintraege where quelle = 'state:conf2'")).n).toBe(1);
@@ -74,7 +78,8 @@ describe("W4 · miroirs bestaetigungen et material en forme commune", () => {
     await q("delete from public.bestaetigung_kv_eintraege");
     const r = (await eins("select public.kv_spiegel_angleichen('bestaetigungen', true) r")).r;
     expect(r.schluessel_unlesbar).toBe(0);
-    expect(r.paritaet).toMatchObject({ kv: 3, tabelle: 3, fehlt: 0, ueberzaehlig: 0, abweichend: 0 });
+    expect(await paritaet("bestaetigungen")).toMatchObject({ kv: 1, tabelle: 1, fehlt: 0, ueberzaehlig: 0, abweichend: 0 });
+    expect(await paritaet("bestaetigungen_v1")).toMatchObject({ kv: 2, tabelle: 2, fehlt: 0, ueberzaehlig: 0, abweichend: 0 });
     expect((await eins("select count(*)::int n from public.bestaetigung_kv_eintraege where quelle = 'state:conf'")).n).toBe(2);
   });
 
@@ -85,7 +90,7 @@ describe("W4 · miroirs bestaetigungen et material en forme commune", () => {
       expect((await q("select id from public.material_inventar order by id")).map((z) => z.id)).toEqual(wert.inventar.map((a) => a.id).sort());
       const p = await paritaet("material");
       expect(p).toMatchObject({ schluessel: 1, fehlt: 0, ueberzaehlig: 0, abweichend: 0, unlesbar: 0 });
-      expect(p.inventar).toMatchObject({ fehlt: 0, ueberzaehlig: 0, abweichend: 0 });   // l'ancienne parité, imbriquée
+      expect(await registerParitaet("material")).toMatchObject({ fehlt: 0, ueberzaehlig: 0, abweichend: 0 });   // l'ancienne (inventar), inchangée
     }
     expect((await q("select teil, eintrag_id from public.material_kv_eintraege where teil = 'bewegungen' order by 2")).map((z) => z.eintrag_id)).toEqual(["b1", "b2"]);
     expect((await eins("select daten from public.material_kv_eintraege where teil = 'geloeschteStammdaten'")).daten).toEqual(["m9", "m2"]);

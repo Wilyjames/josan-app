@@ -6,7 +6,7 @@
 //     GARDENT ce que le KV oublie (append-only, leur parité « historie »
 //     compte ce surplus, voulu) ;
 //   ② la forme commune suit la fenêtre : ce que le KV retire la quitte ;
-//     parité de premier niveau 0 ;
+//     parité exacte (celle de lese-schalter.mjs) 0 ; celle du registre inchangée ;
 //   ③ la porte rend exactement la valeur du KV, jamais l'historique.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -23,7 +23,9 @@ const eins = async (sql, p) => (await q(sql, p))[0];
 let v = 9000;
 const kv = (key, wert) => { v += 1; return q(`insert into public.app_state (key, value, version) values ($1, $2, $3)
   on conflict (key) do update set value = excluded.value, version = excluded.version`, [key, JSON.stringify(wert), v]); };
-const paritaet = async (d) => (await eins("select public.kv_spiegel_angleichen($1, false) r", [d])).r.paritaet;
+const registerParitaet = async (d) => (await eins("select public.kv_spiegel_angleichen($1, false) r", [d])).r.paritaet;
+let sqlFuer;
+const paritaet = async (d) => (await eins(sqlFuer("spiegelparitaet", d))).r.paritaet;
 const n = async (t) => (await eins(`select count(*)::int n from public.${t}`)).n;
 const SUB = "00000000-0000-4000-8000-0000000a8101";
 
@@ -39,6 +41,7 @@ beforeAll(async () => {
            on conflict (key) do update set value = excluded.value`);
   await q(`insert into public.app_config (key, value) values ('read_from', '{"kvs:kaskaden": "tables", "kvs:sentinelle": "tables"}'::jsonb)
            on conflict (key) do update set value = excluded.value`);
+  ({ sqlFuer } = await import("../../../scripts/w4/lese-schalter.mjs"));
 }, 300000);
 afterAll(async () => { if (db) await db.close(); });
 
@@ -68,7 +71,7 @@ describe("W4 · kaskaden et sentinelle : la fenêtre du KV, l'historique à côt
       expect(await n(tabelle)).toBe(kvAnzahl);
       const p = await paritaet(dom);
       expect(p).toMatchObject({ schluessel: 1, kv: kvAnzahl, tabelle: kvAnzahl, fehlt: 0, ueberzaehlig: 0, abweichend: 0, unlesbar: 0 });
-      expect(p.historie).toBeTruthy();   // l'ancienne parité, imbriquée, pour information
+      expect(await registerParitaet(dom)).toHaveProperty("ueberzaehlig_historie");   // l'ancienne, inchangée (historique voulu)
       // ③ la porte : la valeur du KV, depuis les tables
       const z = await tuer(key);
       expect(z.quelle).toBe("tabellen");

@@ -18,11 +18,10 @@
 -- commune. Chacun dans son bloc : l'échec de l'un ne retient pas l'autre, il
 -- se note (kv_spiegel_fehler, même domaine).
 --
--- LA PARITÉ. Au premier niveau : la parité EXACTE des nouvelles tables
--- (kv4_paritaet ; conf2 + conf additionnées) — c'est elle que lit
--- scripts/w4/lese-schalter.mjs. L'ancienne parité suit, imbriquée, pour
--- information (« spalten », « inventar ») : celle des Bestätigungen garde
--- `ueberzaehlig` > 0 par construction (la reprise n'efface rien).
+-- LA PARITÉ DU REGISTRE NE CHANGE PAS (kvs_<d>_paritaet, celle que lisent les
+-- bancs du Plan KV). La parité EXACTE de la forme commune, scripts/w4/
+-- lese-schalter.mjs la calcule depuis kv_lese_quellen (kv4_paritaet, par clé)
+-- — celle des Bestätigungen garderait `ueberzaehlig` > 0 par construction.
 --
 -- INTERRUPTEURS INCHANGÉS. Mêmes domaines de miroir (app_config.kv_spiegel
 -- .bestaetigungen / .material), mêmes clés, même déclencheur. Sur une base où
@@ -36,15 +35,13 @@
 -- dès que le miroir est allumé.
 --
 -- ROLLBACK :
---   update public.kv_spiegel_quellen set funktion = 'kvs_bestaetigungen', paritaet = 'kvs_bestaetigungen_paritaet'
+--   update public.kv_spiegel_quellen set funktion = 'kvs_bestaetigungen'
 --    where domaene = 'bestaetigungen';
---   update public.kv_spiegel_quellen set funktion = 'kvs_material', paritaet = 'kvs_material_paritaet'
+--   update public.kv_spiegel_quellen set funktion = 'kvs_material'
 --    where domaene = 'material';
 --   delete from public.kv_lese_quellen where domaene in ('bestaetigungen', 'bestaetigungen_v1', 'material');
 --   select public.kv_spiegel_ausloeser_bauen(); select public.kv_lese_form_ausloeser_bauen();
---   drop function if exists public.kvs_bestaetigungen_voll_paritaet();
 --   drop function if exists public.kvs_bestaetigungen_voll(text, text, bigint, text);
---   drop function if exists public.kvs_material_voll_paritaet();
 --   drop function if exists public.kvs_material_voll(text, text, bigint, text);
 --   delete from public.tabellen_klassen where tabelle in ('bestaetigung_kv_eintraege', 'material_kv_eintraege');
 --   drop table if exists public.bestaetigung_kv_eintraege;
@@ -139,31 +136,6 @@ end;
 $$;
 revoke all on function public.kvs_bestaetigungen_voll(text, text, bigint, text) from public, anon, authenticated;
 
-create or replace function public.kvs_bestaetigungen_voll_paritaet()
-returns jsonb
-language sql
-stable
-security definer
-set search_path = public, pg_temp
-as $$
-  select jsonb_build_object(
-    'schluessel', (a ->> 'schluessel')::int + (b ->> 'schluessel')::int,
-    'unlesbar', (a ->> 'unlesbar')::int + (b ->> 'unlesbar')::int,
-    'kv', (a ->> 'kv')::int + (b ->> 'kv')::int,
-    'tabelle', (a ->> 'tabelle')::int + (b ->> 'tabelle')::int,
-    'fehlt', (a ->> 'fehlt')::int + (b ->> 'fehlt')::int,
-    'ueberzaehlig', (a ->> 'ueberzaehlig')::int + (b ->> 'ueberzaehlig')::int,
-    'abweichend', (a ->> 'abweichend')::int + (b ->> 'abweichend')::int,
-    'fehler_24h', (a ->> 'fehler_24h')::int,
-    'conf2', a, 'conf', b,
-    'spalten', public.kvs_bestaetigungen_paritaet())
-  from (select public.kv4_paritaet('bestaetigungen', 'bestaetigung_kv_eintraege',
-                 '[{"teil": "", "pfad": [], "form": "objekt"}]'::jsonb, 'state:conf2', false) a,
-               public.kv4_paritaet('bestaetigungen', 'bestaetigung_kv_eintraege',
-                 '[{"teil": "", "pfad": [], "form": "objekt"}]'::jsonb, 'state:conf', false) b) x
-$$;
-revoke all on function public.kvs_bestaetigungen_voll_paritaet() from public, anon, authenticated;
-
 create or replace function public.kvs_material_voll(p_alt text, p_neu text, p_version bigint, p_key text)
 returns jsonb
 language plpgsql
@@ -198,31 +170,12 @@ end;
 $$;
 revoke all on function public.kvs_material_voll(text, text, bigint, text) from public, anon, authenticated;
 
-create or replace function public.kvs_material_voll_paritaet()
-returns jsonb
-language sql
-stable
-security definer
-set search_path = public, pg_temp
-as $$
-  select public.kv4_paritaet('material', 'material_kv_eintraege',
-      '[{"teil": "inventar", "pfad": ["inventar"], "form": "liste"}, {"teil": "bewegungen", "pfad": ["bewegungen"], "form": "liste"},
-        {"teil": "rueckgaben", "pfad": ["rueckgaben"], "form": "liste"}, {"teil": "verbrauch", "pfad": ["verbrauch"], "form": "liste"},
-        {"teil": "nichtErhalten", "pfad": ["nichtErhalten"], "form": "liste"}, {"teil": "audit", "pfad": ["audit"], "form": "liste"},
-        {"teil": "vorschlagEntscheidungen", "pfad": ["vorschlagEntscheidungen"], "form": "wert"},
-        {"teil": "qrEinzelKategorien", "pfad": ["qrEinzelKategorien"], "form": "wert"},
-        {"teil": "geloeschteStammdaten", "pfad": ["geloeschteStammdaten"], "form": "wert"}]'::jsonb,
-      'state:material', false)
-    || jsonb_build_object('inventar', public.kvs_material_paritaet())
-$$;
-revoke all on function public.kvs_material_voll_paritaet() from public, anon, authenticated;
-
 -- ③ le registre des miroirs : mêmes domaines, mêmes clés, l'enveloppe --------
 update public.kv_spiegel_quellen
-   set funktion = 'kvs_bestaetigungen_voll', paritaet = 'kvs_bestaetigungen_voll_paritaet'
+   set funktion = 'kvs_bestaetigungen_voll'
  where domaene = 'bestaetigungen';
 update public.kv_spiegel_quellen
-   set funktion = 'kvs_material_voll', paritaet = 'kvs_material_voll_paritaet'
+   set funktion = 'kvs_material_voll'
  where domaene = 'material';
 select public.kv_spiegel_ausloeser_bauen();
 

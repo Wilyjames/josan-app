@@ -15,9 +15,10 @@
 -- CE QUI EST FAIT — le même modèle que 20261027080000 : une table de forme
 -- commune par domaine, qui suit le KV (elle efface ce que le KV retire), une
 -- enveloppe kvs_<d>_voll qui appelle d'abord l'ancien miroir TEL QUEL puis la
--- forme commune, une parité dont le premier niveau est celle de la forme
--- commune (exacte), l'ancienne imbriquée (« historie », où `ueberzaehlig` > 0
--- est voulu). Interrupteurs inchangés (kv_spiegel.kaskaden / .sentinelle).
+-- forme commune ; la parité du registre reste l'ancienne (« ueberzaehlig_historie »
+-- voulu) — la parité exacte de la forme commune, lese-schalter.mjs la calcule
+-- depuis kv_lese_quellen. Interrupteurs inchangés (kv_spiegel.kaskaden / .sentinelle).
+-- CLASSE system : les deux clés survivent à la sortie d'usine (journaux du système).
 --
 -- IDENTITÉS. Une intention : son `id`. Un constat : art|schluessel|am — la
 -- règle de dédoublonnage de sentinelle_konstate. Une entrée sans identité
@@ -25,15 +26,13 @@
 -- (kv_lese_form, « w ») garde alors la lecture exacte.
 --
 -- ROLLBACK :
---   update public.kv_spiegel_quellen set funktion = 'kvs_kaskaden', paritaet = 'kvs_kaskaden_paritaet'
+--   update public.kv_spiegel_quellen set funktion = 'kvs_kaskaden'
 --    where domaene = 'kaskaden';
---   update public.kv_spiegel_quellen set funktion = 'kvs_sentinelle', paritaet = 'kvs_sentinelle_paritaet'
+--   update public.kv_spiegel_quellen set funktion = 'kvs_sentinelle'
 --    where domaene = 'sentinelle';
 --   delete from public.kv_lese_quellen where domaene in ('kaskaden', 'sentinelle');
 --   select public.kv_spiegel_ausloeser_bauen(); select public.kv_lese_form_ausloeser_bauen();
---   drop function if exists public.kvs_kaskaden_voll_paritaet();
 --   drop function if exists public.kvs_kaskaden_voll(text, text, bigint, text);
---   drop function if exists public.kvs_sentinelle_voll_paritaet();
 --   drop function if exists public.kvs_sentinelle_voll(text, text, bigint, text);
 --   delete from public.tabellen_klassen where tabelle in ('kaskade_kv_eintraege', 'sentinelle_kv_eintraege');
 --   drop table if exists public.kaskade_kv_eintraege;
@@ -75,11 +74,11 @@ create policy sentinelle_kv_eintraege_lesen on public.sentinelle_kv_eintraege fo
   using (public.app_state_lesbar(quelle));
 
 insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key) values
-  ('kaskade_kv_eintraege', 'betrieb',
+  ('kaskade_kv_eintraege', 'system',
    'W4 Lese-Umstellung (27.10.2026) : la fenetre de state:kaskade_journal en forme commune, une ligne par intention. '
    'Elle suit la cle (efface ce que le KV retire) ; l historique reste dans kaskaden.',
    'state:kaskade_journal'),
-  ('sentinelle_kv_eintraege', 'betrieb',
+  ('sentinelle_kv_eintraege', 'system',
    'W4 Lese-Umstellung (27.10.2026) : la fenetre de state:sentinelle (200 constats) en forme commune. '
    'Elle suit la cle ; l historique reste dans sentinelle_konstate.',
    'state:sentinelle')
@@ -116,19 +115,6 @@ end;
 $$;
 revoke all on function public.kvs_kaskaden_voll(text, text, bigint, text) from public, anon, authenticated;
 
-create or replace function public.kvs_kaskaden_voll_paritaet()
-returns jsonb
-language sql
-stable
-security definer
-set search_path = public, pg_temp
-as $$
-  select public.kv4_paritaet('kaskaden', 'kaskade_kv_eintraege',
-           '[{"teil": "", "pfad": [], "form": "liste"}]'::jsonb, 'state:kaskade_journal', false)
-         || jsonb_build_object('historie', public.kvs_kaskaden_paritaet())
-$$;
-revoke all on function public.kvs_kaskaden_voll_paritaet() from public, anon, authenticated;
-
 create or replace function public.kvs_sentinelle_voll(p_alt text, p_neu text, p_version bigint, p_key text)
 returns jsonb
 language plpgsql
@@ -158,26 +144,12 @@ end;
 $$;
 revoke all on function public.kvs_sentinelle_voll(text, text, bigint, text) from public, anon, authenticated;
 
-create or replace function public.kvs_sentinelle_voll_paritaet()
-returns jsonb
-language sql
-stable
-security definer
-set search_path = public, pg_temp
-as $$
-  select public.kv4_paritaet('sentinelle', 'sentinelle_kv_eintraege',
-           '[{"teil": "konstate", "pfad": ["konstate"], "form": "liste", "id": ["art", "schluessel", "am"]}]'::jsonb,
-           'state:sentinelle', false)
-         || jsonb_build_object('historie', public.kvs_sentinelle_paritaet())
-$$;
-revoke all on function public.kvs_sentinelle_voll_paritaet() from public, anon, authenticated;
-
 -- ③ le registre des miroirs : mêmes domaines, mêmes clés, l'enveloppe --------
 update public.kv_spiegel_quellen
-   set funktion = 'kvs_kaskaden_voll', paritaet = 'kvs_kaskaden_voll_paritaet'
+   set funktion = 'kvs_kaskaden_voll'
  where domaene = 'kaskaden';
 update public.kv_spiegel_quellen
-   set funktion = 'kvs_sentinelle_voll', paritaet = 'kvs_sentinelle_voll_paritaet'
+   set funktion = 'kvs_sentinelle_voll'
  where domaene = 'sentinelle';
 select public.kv_spiegel_ausloeser_bauen();
 

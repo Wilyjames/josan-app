@@ -49,7 +49,12 @@ export function sqlFuer(geste, dom, modus) {
   const d = domPruefen(dom);
   if (geste === "paritaet") return `select public.kv_lese_paritaet('${d}', false) as r`;
   if (geste === "form") return `select public.kv_lese_paritaet('${d}', true) as r`;
-  if (geste === "spiegelparitaet") return `select public.kv_spiegel_angleichen((select spiegel from public.kv_lese_quellen where domaene = '${d}'), false) as r`;
+  // 27.10.2026 : forme commune (kv4) → la parité EXACTE de la clé, depuis le registre de lecture ; celle du
+  // registre des miroirs peut compter un historique voulu (kaskaden, sentinelle, conf2) et bloquerait à jamais
+  if (geste === "spiegelparitaet") return `select case when q.zeilen = 'kv4'
+      then jsonb_build_object('paritaet', public.kv4_paritaet(q.spiegel, q.tabelle, q.spec, q.schluessel, q.praefix))
+      else public.kv_spiegel_angleichen(q.spiegel, false) end as r
+    from public.kv_lese_quellen q where q.domaene = '${d}'`;
   if (geste === "quittieren") return `update public.kv_lese_quellen set quittiert_am = now() where domaene = '${d}' returning quittiert_am as r`;
   if (geste === "abweichungen_seit") return `select count(*)::int as n from public.kv_lese_abweichungen a
       where a.domaene = '${d}' and a.am > coalesce((select (c.value ->> '${LESE_PRAEFIX}${d}:seit')::timestamptz

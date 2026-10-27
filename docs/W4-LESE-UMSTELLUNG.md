@@ -152,7 +152,8 @@ eigene Prod-Messung war in dieser Sitzung nicht freigegeben). Struktur: Staging-
 1. Migration `20261027060000` einspielen (Staging, dann Prod), **nach** den RLS-Lesen-Migrationen
    `20261027040000–040300` (die Tür nutzt deren finale `app_state_lesbar`). Wirkung null: alle `kvs:*` fehlen = `kv`.
    Release 3.2: danach `20261027070000`, `080000`, `080100` — nach allen 3.1-Migrationen, außer der Zahlenreihe (§7);
-   dann `kv_spiegel_angleichen` für bestaetigungen, material, kaskaden, sentinelle (Parität oben = 0).
+   dann `kv_spiegel_angleichen` für bestaetigungen, material, kaskaden, sentinelle; `lese-schalter status/form`
+   prüft die exakte Formparität (= 0).
 2. **Staging ≠ Prod bei den Spiegelschaltern:** auf Staging sind nur 8 Spiegel an (dokumente, praesenz,
    dispoprofile, dossiers, kaskaden, sentinelle, zeitbefunde, bestaetigungen). Je Domäne zuerst
    `kv-spiegel.mjs schalter <d> an` + `anwenden <d>` + `paritaet <d>` = 0.
@@ -182,8 +183,10 @@ löscht nicht; material: nur `inventar`). Neu je eine Tabelle der Form (quelle, 
 gefüllt durch `kv4_spiegeln` mit der Spezifikation des **ganzen** Werts. Die alten Funktionen bleiben
 unverändert: der Spiegel-Registereintrag zeigt auf eine Hülle `kvs_<d>_voll`, die zuerst den alten Spiegel,
 dann die Formgemeinschaft ruft (jeder Teil in eigenem Block, Fehler → `kv_spiegel_fehler`).
-Parität: oberste Ebene = die exakte Parität der neuen Tabelle (liest `lese-schalter.mjs`), die alte darunter
-(`spalten`, `inventar`). Schalter unverändert (`kv_spiegel.bestaetigungen` / `.material`).
+Parität: die des Spiegel-Registers bleibt die alte (`kvs_<d>_paritaet`, die lesen die Plan-KV-Bänke).
+Die **exakte** Parität der Formtabelle rechnet `lese-schalter.mjs` für jede `kv4`-Domäne direkt aus
+`kv_lese_quellen` (`kv4_paritaet` je Schlüssel) — die alte Bestätigungs-Parität hätte `ueberzaehlig` > 0
+by design. Schalter unverändert (`kv_spiegel.bestaetigungen` / `.material`).
 Deploy-Agent: Migration einspielen → `kv_spiegel_angleichen('<d>', true)` → Parität 0 → `lese-schalter form`.
 Bank: `w4-spiegel-bestaetigungen-material-pglite` und die 16-Rollen-Bank.
 
@@ -192,8 +195,9 @@ Bank: `w4-spiegel-bestaetigungen-material-pglite` und die 16-Rollen-Bank.
 Entscheid (Inhaber, an die Koordinatorin delegiert, 27.10.2026): die App liest weiter **genau das Fenster des KV**;
 die Historientabellen `kaskaden` / `sentinelle_konstate` (append-only) bleiben Audit, unverändert. Kein Verhaltenswechsel.
 Gleiches Muster wie §5: je eine Tabelle in Formgemeinschaft, die dem KV folgt (löscht, was der KV entfernt),
-Hülle `kvs_<d>_voll` (alter Spiegel unverändert, dann `kv4_spiegeln`), Parität oben exakt, die alte darunter
-(`historie`, dort ist `ueberzaehlig` > 0 gewollt). Identität: Absicht = `id`; Konstat = `art|schluessel|am`
+Hülle `kvs_<d>_voll` (alter Spiegel unverändert, dann `kv4_spiegeln`); Register-Parität bleibt die alte
+(`ueberzaehlig_historie` gewollt), die exakte rechnet `lese-schalter.mjs`. Klasse `system`: beide Schlüssel
+überleben die Werksrückstellung. Identität: Absicht = `id`; Konstat = `art|schluessel|am`
 (Dedup-Regel von `sentinelle_konstate`). Bank: `w4-spiegel-kaskaden-sentinelle-pglite`.
 
 ## 7. Reihenfolge des Einspielens: 3.1 vor 3.2
