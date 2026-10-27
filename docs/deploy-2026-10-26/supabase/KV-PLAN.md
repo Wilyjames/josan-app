@@ -295,6 +295,50 @@ Les tables EXISTANTES déjà miroitées (`akten`, `psa_quittungen`, `wochenplan_
 se réduisent à retirer le miroir après la bascule ; `daten` et `kv_version` peuvent rester
 (ou partir avec le miroir).
 
+## Lot 5 — même outil (branche `fix/w2-kv5`, base `fix/w2-kv4`)
+
+Repris du premier agent KV. Miroirs coupés, migrations `2026102702xxxx`. **Les formes sont lues
+dans le code des écrivains et des reprises** : la mesure lue en Production n'a pas pu être
+refaite dans cette session (accès refusé). Personalakte et Fuhrpark s'appuient sur la mesure du
+27.10 ci-dessus. La parité du déploiement donne les écarts réels.
+
+| Domaine (interrupteur) | Clé KV | Table | Pourquoi cette table |
+|---|---|---|---|
+| `ist` | `state:ist` | `ist_zeiten` (+`source_key`) | la reprise w477 y écrit en upsert ; conflit sur la clé naturelle : une ligne reprise est reprise par le miroir, pas doublée |
+| `elkontrolle` | `state:elkontrolle` | `einsatz_kontrollen` (+`source_key`) | idem |
+| `warueck` | `state:warueck` | `bestaetigung_kv_rueckmeldungen` (neuve) | `whatsapp_rueckmeldungen` : `trg_70_eingang` sonne à chaque insertion |
+| `hinweise` | `state:hinweise` | `baustellen_kv_hinweise` (neuve) | la clé KV désigne la semaine par son INDEX ; `baustellen_hinweise` exige le tag stable |
+| `verf` | `state:verf` | `ma_verfuegbarkeit` (+`source_key`) | (homme, jour) ; homme via `ma_von_source` |
+| `fuelwk` | `state:fuelwk` | `kraftstoff_wochen` | une semaine calculée ; le détail par jour reste dans `daten` |
+| `fuelreq`, `tankbelegzuordnung` | idem | `kraftstoff_kv_eintraege` (neuve) | `kraftstoff_anfragen` : backend `tables` + `trg_20_verbuchung` / `trg_25_kosten_baustelle` ; `tankbeleg_zuordnungen` éclate un rattachement |
+| `antraege`, `sonstige_antraege` | idem | `antraege_kv_eintraege` (neuve) | `presence` : `trg_60_presence_konflikt` ; reprise partielle (gespraech/sonstige) |
+| `personalakte` | `state:personalakte` | `personalakte_kv_dokumente` (neuve) + `medizinisch_zugriffe` | `personalakte_dokumente` dépend de `ma_dokumente` (décision `trg_60_planbar`) |
+| `fuhrpark` | `state:fuhrpark` | `fahrzeuge` (`source_key` = id KV) + `fuhrpark_kv_eintraege` (neuve) | voir ci-dessous |
+
+**Qui écrit `fahrzeuge` (lu dans le code, 27.10).** Un seul écrivain de l'application :
+`fuhrpark/repository.js` `speichern` → `tSpeichern`, **seulement** dans un navigateur qui porte
+le drapeau local de recette `v2:write_to = "tables"` (`lib/storage.js` `dualSchreiben`).
+`fuhrparkBackend()` rend toujours `kv`. Il pose `source_key` = l'id du KV et quelques
+champs, jamais `aktueller_mitarbeiter_id`. Les 42 lignes viennent de ces sessions (copie
+best-effort sans retrait, d'où 6 manquants et 1 Kennzeichen). Le miroir garde la même
+identité : il reprend ces lignes et pose les manquantes. `trg_50_zuordnung` ne joue pas, car
+`aktueller_mitarbeiter_id` ne bouge jamais. **Le drapeau de recette doit être coupé quand
+le miroir s'allume** : une seule main par ligne.
+
+Banc : `src/__tests__/w2/kv5-spiegel-pglite.test.js`. Mise en route : comme plus haut, un domaine
+à la fois. Pour `verf`, après `stammdaten` (les fiches).
+
+Chemin de réunion des nouvelles tables `*_kv_*` (même chemin que le lot 4) :
+
+| Table `*_kv_*` | Table finale | Ce qui se tranche à la reprise |
+|---|---|---|
+| `bestaetigung_kv_rueckmeldungen` | `whatsapp_rueckmeldungen` (`uebernahme_rueckmeldungen` en upsert, `kv_id`) | `trg_70_eingang` TENU pendant la reprise (`josan.intern`) |
+| `baustellen_kv_hinweise` | `baustellen_hinweise` (`source_key = hinweis:<tag>:b<bloc>`) | l'index `wi` se traduit en tag avec `plan:index` lu à l'instant de la reprise |
+| `kraftstoff_kv_eintraege` | `kraftstoff_anfragen`, `tankbelege`, `kraftstoff_*`, `tankbeleg_zuordnungen` | `trg_20_verbuchung` / `trg_25_kosten_baustelle` : TENUS (les soldes et coûts sont déjà comptés au KV), puis jouent |
+| `antraege_kv_eintraege` | `presence` (urlaub, krank), `sonstige_antraege`, `checkins` ; gespraech/sonstige : enum à compléter | `trg_60_presence_konflikt` : à jouer une fois, en lecture des conflits, sans cloche |
+| `personalakte_kv_dokumente` | `personalakte_dokumente` (par l'id de la pièce) | après `ma_dokumente`, donc après la décision `trg_60_planbar` |
+| `fuhrpark_kv_eintraege` | `fahrzeug_versicherungen`, `fahrzeug_protokolle`, `fahrzeug_ereignisse`… (par `fahrzeuge.source_key`), `fuehrerscheine` (un seul écrivain à choisir), `fahrzeug_zuordnungen` | le mapping Mitarbeiter v1 ↔ uuid, puis `trg_50_zuordnung` |
+
 ## Rollback
 
 En tête de chaque migration. Couper un miroir :
