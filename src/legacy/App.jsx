@@ -271,7 +271,7 @@ import { planZuruecknehmenTuer } from "../lib/assistent/planZurueck.js";
 // états, gestes), la liste et ses trois piles, la chaîne d'un fait, le relais.
 import DossierListe from "../modules/smart/components/DossierListe.jsx";
 import { dossierFinden, dossierListe as dossierListeLesen, istDossierId, dossierVerlaufFuerSchirm,
-  dossiersAbgleichen, dossierAnzeige, ketteFuerFakt, DOSSIER_STAND } from "../lib/smart/dossierBestand.js";
+  dossiersAbgleichen, dossierAnzeige, ketteFuerFakt, DOSSIER_STAND } from "../lib/smart/dossierBestand.js"; import { planGeschriebenAbonnieren } from "../data/repositories/planung.js";   // R3.3 P2 : ligne neutre, l.377 reste celle de SIM5 T5
 import { traegerFuer, profilWort } from "../lib/assistent/staffelstab.js";
 import { kettenRepository } from "../lib/ketten/repository.js";
 import { useKoordination } from "../modules/koordination/hooks.js";
@@ -374,7 +374,7 @@ import { hinweisSetzen as zusatzHinweisSetzen,
 // lien de carte très long. Une seule règle décide ce qui s'affiche et où mène
 // le bouton Route, pour les six écrans qui le montrent.
 import { treffpunktTeile, treffpunktRoute, treffpunktLinkLabel } from "../lib/treffpunkt.js";
-import { planungRepository, planBasisUebernehmen, istRechtRefus, planungBackendBereit, wochenLesen, planGeschriebenAbonnieren } from "../data/repositories/planung.js"; import PlanSpeicherWartet from "../components/PlanSpeicherWartet.jsx";
+import { planungRepository, planBasisUebernehmen, istRechtRefus, planungBackendBereit, wochenLesen } from "../data/repositories/planung.js"; import PlanSpeicherWartet from "../components/PlanSpeicherWartet.jsx";
 import { maPasst } from "../lib/maSuche.js"; import { maKennungen } from "../lib/maKennungen.js"; // 25.10 (Wilfrid) : SAP-Nr. et Share-ID se LISENT du Wochenplan — plus de champ de fiche, donc plus de `kennungWert` ici (import en fin de ligne existante, 1:1)
 import { queryClient } from "../data/queryClient.js";
 import { useQuery } from "@tanstack/react-query";

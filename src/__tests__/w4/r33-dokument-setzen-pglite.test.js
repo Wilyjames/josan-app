@@ -12,6 +12,10 @@
 //     à zéro écart, aucune autre ligne de ausgangsdokumente n'est retouchée ;
 //   ⑤ ROUGE SANS LE CORRECTIF : sans `josan.dokument_teil`, le miroir
 //     repasse par le rapprochement des deux listes (teil = false).
+//   ⑥ le TEXTE : l'ordre des clés de la fiche posée et le texte des autres
+//     fiches restent ceux du navigateur, à l'octet (jsonb les rangeait : le
+//     client, qui compare par JSON.stringify, voyait « changé » à chaque
+//     démarrage et réécrivait — mesuré au banc de démarrage).
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -32,7 +36,7 @@ const dok = (i, extra = {}) => ({ id: "dok-" + i, wurzel: "dok-" + i, version: 1
   vorlageVersion: "3", zustand: "Entwurf", felder: { a: { wert: "w" + i } }, verlauf: [], ...extra });
 const admin = async (sql, p = []) => { await db.query("select set_config('request.jwt.claims', '', false)"); return (await db.query(sql, p)).rows; };
 const zeile = async () => { const r = (await db.query("select value, version from public.app_state where key = $1", [KEY])).rows[0]; return { liste: JSON.parse(r.value), v: Number(r.version) }; };
-const setzen = (sub, d, v) => als(sub, "select public.dokument_setzen($1, $2::jsonb, $3) r", [KEY, JSON.stringify(d), v]).then((r) => r[0].r);
+const setzen = (sub, d, v) => als(sub, "select public.dokument_setzen($1, $2, $3) r", [KEY, JSON.stringify(d), v]).then((r) => r[0].r);
 const ganz = async (sub, liste, v) => (await als(sub, "update public.app_state set value = $1, version = $2 + 1 where key = $3 and version = $2 returning version", [JSON.stringify(liste), v, KEY])
   .catch(() => [])).length;   // refusée par la RLS (0 ligne) ou par un déclencheur (exception) : pas de droit
 const zuruecksetzen = async () => {
@@ -75,7 +79,7 @@ describe("20261029160200 · dokument_setzen", () => {
     }
     await admin("drop policy r33_bank_verbot on public.app_state");
     expect(darf, "un oui, un non, chacun le même par les deux chemins").toEqual({ master: true, statistiker: false, ma: true });
-    const anon = (await db.query("select has_function_privilege('anon', 'public.dokument_setzen(text, jsonb, bigint)', 'execute') a")).rows[0].a;
+    const anon = (await db.query("select has_function_privilege('anon', 'public.dokument_setzen(text, text, bigint)', 'execute') a")).rows[0].a;
     expect(anon).toBe(false);
     expect((await db.query("select prosecdef from pg_proc where proname = 'dokument_setzen'")).rows[0].prosecdef).toBe(false);
   });
@@ -103,7 +107,7 @@ describe("20261029160200 · dokument_setzen", () => {
     expect(await setzen(U.master, dok(1, { zustand: "archiviert" }), v)).toEqual({ ok: false, grund: "kollision" });
     expect((await zeile()).liste[0].zustand).toBe("gesendet");
     await expect(setzen(U.master, { zustand: "ohne id" }, v + 1)).rejects.toThrow(/sans id/);
-    await expect(als(U.master, "select public.dokument_setzen('state:anderes', '{\"id\":\"x\"}'::jsonb, 1)")).rejects.toThrow(/non admise/);
+    await expect(als(U.master, "select public.dokument_setzen('state:anderes', '{\"id\":\"x\"}', 1)")).rejects.toThrow(/non admise/);
   });
 
   it("④ + ⑤ miroir allumé : CE document seul, parité à zéro ; sans le signal, le rapprochement complet", async () => {
@@ -125,5 +129,23 @@ describe("20261029160200 · dokument_setzen", () => {
     await db.query("select set_config('josan.dokument_teil', 'dok-2', true), set_config('josan.dokument_teil_daten', $1, true)", [JSON.stringify(dok(2, { zustand: "gesendet" }))]);
     expect((await db.query("select public.kvs_dokumente($1, $2, 99, $3) r", [alt, neu, KEY])).rows[0].r).toMatchObject({ teil: true, geschrieben: 1 });
     await db.query("rollback");
+  });
+
+  it("⑥ le texte reste celui du navigateur, à l'octet (ordre des clés compris)", async () => {
+    const roh = JSON.stringify([dok(1, { felder: { z: { wert: 1 }, a: { wert: 2 } } }), dok(2), dok(3)]);
+    await admin("update public.app_state set value = $1 where key = $2", [roh, KEY]);
+    const { v } = await zeile();
+    const neu = { zustand: "gesendet", id: "dok-2", felder: { zz: 1, b: 2, a: 3 }, version: 1 };
+    expect((await setzen(U.master, neu, v)).ok).toBe(true);
+    const text = (await db.query("select value from public.app_state where key = $1", [KEY])).rows[0].value;
+    const erwartet = JSON.parse(roh); erwartet[1] = neu;
+    expect(text).toBe(JSON.stringify(erwartet));
+    expect((await setzen(U.master, dok(7, { felder: { y: 1, b: 2 } }), v + 1)).ok).toBe(true);
+    const text2 = (await db.query("select value from public.app_state where key = $1", [KEY])).rows[0].value;
+    expect(text2).toBe(JSON.stringify([...erwartet, dok(7, { felder: { y: 1, b: 2 } })]));
+    await admin("update public.app_state set value = '[]', version = version + 1 where key = $1", [KEY]);
+    const leer = await zeile();
+    expect((await setzen(U.master, dok(8), leer.v)).ok).toBe(true);
+    expect((await db.query("select value from public.app_state where key = $1", [KEY])).rows[0].value).toBe(JSON.stringify([dok(8)]));
   });
 });

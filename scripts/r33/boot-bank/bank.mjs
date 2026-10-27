@@ -176,7 +176,7 @@ async function messen(drole) {
   const ruhig = async () => { const bis = performance.now() + 8000; let n = -1; let seit = performance.now();
     while (performance.now() < bis) { if (reqs.length !== n) { n = reqs.length; seit = performance.now(); } else if (performance.now() - seit > 1200) return; await new Promise((r) => setTimeout(r, 100)); } };
   if (flag("rundgang")) {
-    const r1 = await rundgang(page, () => schreib.length, (a) => { aktion = a; }, schreib, ruhig);
+    const r1 = await rundgang(page, () => schreib.length, (a) => { aktion = a; }, schreib, ruhig, reqs);
     // Der erste Durchgang endet auf irgendeinem Schirm (Mitarbeiter-Ansicht, Vollbild …):
     // neu laden — die Sitzung bleibt — und den zweiten Start mitzählen (auch er: 0).
     const n0 = schreib.length; aktion = "neustart";
@@ -184,7 +184,7 @@ async function messen(drole) {
     await page.waitForSelector("nav.side-nav, .ma-nav", { timeout: 60000 }).catch(() => {});
     await ruhig();
     const neustart = schreib.slice(n0).map((x) => `${x.m} ${x.k}`);
-    const r2 = await rundgang(page, () => schreib.length, (a) => { aktion = a; }, schreib, ruhig);
+    const r2 = await rundgang(page, () => schreib.length, (a) => { aktion = a; }, schreib, ruhig, reqs);
     aus.rundgang = [r1, { ...r2, neustart }];
   }
   if (BLOCK) { const je = {}; for (const x of geblockt) { const t = x.k.replace(/\[.*$/, "").replace(/^(geo|route|plan:praesenz):.*/, "$1:*"); je[t] = (je[t] || 0) + 1; } aus.geblockt = { gesamt: geblockt.length, je }; }
@@ -200,14 +200,16 @@ async function messen(drole) {
 const NAV = "nav.side-nav button, nav.side-nav a, .ma-nav button";
 const navPunkte = (page) => page.evaluate((sel) => [...document.querySelectorAll(sel)]
   .map((el, i) => ({ i, t: (el.innerText || el.getAttribute("aria-label") || "").trim().split("\n")[0] })).filter((x) => x.t && !/abmelden|logout/i.test(x.t)), NAV).catch(() => []);
-async function rundgang(page, zaehler, setzeAktion, schreib, ruhig) {
+async function rundgang(page, zaehler, setzeAktion, schreib, ruhig, reqs) {
   const vor = zaehler();
   let punkte = await navPunkte(page);
   // Der letzte Punkt des vorigen Durchgangs kann das Menü verdecken (Vollbild, Dialog): Escape, dann erneut suchen.
   for (let v = 0; !punkte.length && v < 3; v++) { await page.keyboard.press("Escape").catch(() => {}); await page.waitForTimeout(500); punkte = await navPunkte(page); }
   const je = [];
+  const lesen = [];   // P5a : ce que CHAQUE changement de vue recharge (octets, clés)
   for (const p of punkte) {
     const n0 = zaehler();
+    const r0 = reqs.length;
     setzeAktion("ansicht:" + p.t);
     // per Text, nicht per Index: Menüs mit aufklappenden Gruppen verschieben die Indizes.
     await page.evaluate(({ sel, t, i }) => { const alle = [...document.querySelectorAll(sel)];
@@ -215,9 +217,14 @@ async function rundgang(page, zaehler, setzeAktion, schreib, ruhig) {
     await page.waitForTimeout(300);
     await ruhig();
     const n1 = zaehler();
+    const neu = reqs.slice(r0);
+    const proKey = {};
+    for (const x of neu) { const k = x.k.replace(/\[.*$/, ""); proKey[k] = (proKey[k] || 0) + x.b; }
+    lesen.push({ ansicht: p.t, req: neu.length, kb: Math.round(neu.reduce((a, x) => a + x.b, 0) / 1024),
+      top: Object.entries(proKey).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, b]) => k + " " + Math.round(b / 1024) + "KB") });
     if (n1 > n0) je.push({ ansicht: p.t, schreib: schreib.slice(n0, n1).map((x) => `${x.m} ${x.k}`) });
   }
-  return { menuepunkte: punkte.length, schreib: zaehler() - vor, je };
+  return { menuepunkte: punkte.length, schreib: zaehler() - vor, je, lesen };
 }
 
 // VORLAUF: ein ungemessener master-Boot bis zur Ruhe. Die frische Welt trägt

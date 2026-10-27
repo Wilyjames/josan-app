@@ -197,7 +197,7 @@ const _lohnkostenRepositoryRoh = {
 // depose cet agregat (StatistikBereich.jsx:320).
 // 27.10.2026 R3.3 Inhaber-Entscheid : le dépôt a son PROPRE droit (`schreiben.lohnkosten_ablage` :
 // master, chefin, lohn) — plus celui de la Kosten-Zuordnung, qui refusait la rôle lohn.
-export const lohnkostenRepository = mitWache(_lohnkostenRepositoryRoh, torWache("lohnkosten_ablage"), { nurLesen: ["liste"] });
+export const lohnkostenRepository = mitWache(_lohnkostenRepositoryRoh, torWache("lohnkosten_ablage"), { nurLesen: ["liste"], still: ["hinterlegen"] });   // R3.3 P2 (Perf) : sans le droit, le dépôt d ouverture ne se TENTE pas — lohnkostenAblegen le dit à l écran
 
 /** R3.3 Etappe 2 (1) — LE DÉPÔT NE SE TAIT PLUS. Il rend `{ geschrieben, fehler }`
  *  et ne jette jamais : un refus (garde `kosten`, réseau) devient un MOT que
@@ -206,6 +206,7 @@ export const lohnkostenRepository = mitWache(_lohnkostenRepositoryRoh, torWache(
 export async function lohnkostenAblegen(periodeKey, agregat) {
   try {
     const r = await lohnkostenRepository.hinterlegen(periodeKey, agregat);
+    if (r && r.still) return { geschrieben: false, fehler: "Keine Berechtigung (Lohnkosten-Ablage)" };   // 27.10.2026 R3.3 (Koordinator, Merge E+Perf) : pas de requête, mais le MOT reste
     return { ...(r || {}), geschrieben: !!(r && r.geschrieben), fehler: null };
   } catch (e) {
     return { geschrieben: false, fehler: String((e && e.message) || e) };

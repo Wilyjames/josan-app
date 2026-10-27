@@ -109,9 +109,9 @@ describe("R3.3 P3 · sSet(state:dokumente, …, { dok }) → dokument_setzen", (
   });
 
   it("③ porte absente : écriture entière, et la porte n'est plus frappée", async () => {
-    await admin("drop function public.dokument_setzen(text, jsonb, bigint)");
+    await admin("drop function public.dokument_setzen(text, text, bigint)");
     try {
-      SB._dokTeilFuerBank();
+      SB.supabaseSpeicher._dokTeilFuerBank();
       let liste = await frisch();
       G.protokoll.length = 0;
       const a = dok(1, { zustand: "gesendet" });
@@ -123,7 +123,7 @@ describe("R3.3 P3 · sSet(state:dokumente, …, { dok }) → dokument_setzen", (
       expect((await zeile()).liste).toEqual([a, b, dok(3)]);
     } finally {
       await admin(fs.readFileSync(path.join(MIG, MIGRATION), "utf8"));
-      SB._dokTeilFuerBank();
+      SB.supabaseSpeicher._dokTeilFuerBank();
     }
   });
 
