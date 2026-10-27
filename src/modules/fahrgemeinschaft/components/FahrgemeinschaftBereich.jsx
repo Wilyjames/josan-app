@@ -395,7 +395,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                     <label className="lbl">{tt("Mitarbeiter")}
                     <JosanWahl className="inp" value={zustieg.maId} onChange={(e) => setZustieg({ ...zustieg, maId: e.target.value })}>
                       <option value="">{tt("— Mitarbeiter —")}</option>
-                      {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+                      {mitarbeiter.filter((m) => m.id !== f.fahrerId).map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
                     </JosanWahl></label>
                     <button className="btn-prim fp-einst-btn" onClick={async () => {
                       try {

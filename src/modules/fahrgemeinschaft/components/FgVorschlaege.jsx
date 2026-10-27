@@ -6,7 +6,7 @@
 //  À l'ouverture, les FG confirmées du jour sont confrontées au plan
 //  actuel (§14) : un conducteur tombé passe en Problem, cloches ciblées.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { fahrgemeinschaftBestaetigen, fahrgemeinschaftAblehnen } from "../../../lib/befehle.metier.js";
@@ -44,7 +44,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
   schreibRechte = null }) {
   const [zielBs, setZielBs] = useState("");
   const [bestForm, setBestForm] = useState(null); // { vorschlagId, treffpunkt, abfahrtZeit }
-  const [laeuft, setLaeuft] = useState(false);
+  const [laeuft, setLaeuft] = useState(false); const durchVerrou = useRef(new Set()); // 27.10.2026 · audit FG n°14 : un clic à la fois par FG
   // Adresse → {lat,lon}|null : rempli en tâche de fond, jamais bloquant.
   const [koords, setKoords] = useState({});
 
@@ -497,7 +497,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                           await fahrgemeinschaftenRepository.ablehnungAufheben(f.id, grund, akteur);
                           toast && toast(tt("Ablehnung aufgehoben — die Fahrgemeinschaft gilt wieder"));
                         })}>↩ {tt("Ablehnung aufheben (mit Grund)")}</button>}
-                  {darfIchSchreiben && (f.status === "Beendet" || f.status === "Änderung erforderlich") &&
+                  {darfIchSchreiben && (f.status === "Beendet" || f.status === "Änderung erforderlich" || f.status === "Problem" /* 27.10.2026 · audit FG n°12 : la cloche « Fahrer fehlt » demande ce geste */) &&
                     <button className="btn-ghost sm" data-geste="wieder-aktivieren"
                       title={tt("Wieder aktivieren — die Regeln 9/10 werden neu geprüft")}
                       onClick={() => mitGrund("Wieder aktivieren — warum? (Pflicht)", "Wieder aktivieren",
@@ -506,7 +506,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                           toast && toast(tt("Wieder aktiv — bestätigt"));
                         })}>↺ {tt("wieder aktivieren")}</button>}
                   {/* Le CONDUCTEUR d'un équipage confirmé — sans dissoudre. */}
-                  {darfIchSchreiben && (f.status === "Bestätigt" || f.status === "Änderung erforderlich") &&
+                  {darfIchSchreiben && (f.status === "Bestätigt" || f.status === "Änderung erforderlich" || f.status === "Problem" /* 27.10.2026 · audit FG n°12 */) &&
                     <button className="btn-ghost sm" data-geste="fahrer-wechseln"
                       title={tt("Fahrer wechseln — der Führerschein wird geprüft, alle werden informiert")}
                       onClick={async () => {
@@ -550,7 +550,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                       même carte obéirait à deux règles de droit.
                      ============================================================ */}
                   {darfIchSchreiben && f.status === "Bestätigt" && !f.durchgefuehrt &&
-                    <button className="btn-ghost sm" data-geste="durchgefuehrt" onClick={async () => {
+                    <button className="btn-ghost sm" data-geste="durchgefuehrt" onClick={async () => { if (durchVerrou.current.has(f.id)) return; durchVerrou.current.add(f.id);
                       try {
                         // §15 : le statut de la Schicht borne la réalité de l'économie.
                         // BUGS-947 S132-4 : le `find` prenait la PREMIERE ligne du
@@ -567,7 +567,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                         await fahrgemeinschaftenRepository.durchgefuehrtSetzen(f.id, true, akteur,
                           { schichtStatus: e ? e.status : null });
                         toast && toast(tt("Als durchgeführt markiert — Ersparnis zählt real"));
-                      } catch (e) { toast && toast(e.message, "err"); }
+                      } catch (e) { toast && toast(e.message, "err"); } finally { durchVerrou.current.delete(f.id); }
                     }}>✓ {tt("durchgeführt")}</button>}
                   {darfIchSchreiben && f.status === "Bestätigt" &&
                     <button className="btn-ghost sm" data-geste="treffpunkt-aendern" data-anker="fg.treffpunkt-aendern" title={tt("Treffpunkt / Abfahrt ändern — Beteiligte werden informiert")}

@@ -10,7 +10,7 @@
 //      fahrzeugId, fahrerId, fahrerName, plaetze,      — places PASSAGERS
 //      mitfahrer: [{ maId, name }] }
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean, gleicherName } from "../../lib/format.js";
 
 const norm = (s) => clean(s).toLowerCase();
 
@@ -1327,14 +1327,14 @@ export function fahrtenOhneSchicht({ fahrten = [], eintraege = [] } = {}) {
 
 export function fgStornoWirkung(fg, { eintraege = [] } = {}) {
   const leer = { wirkung: "unberuehrt", weg: [], bleiben: [] };
-  if (!fg || !["Bestätigt", "Änderung erforderlich"].includes(fg.status)) return leer;
+  if (!fg || !["Bestätigt", "Änderung erforderlich", "Problem"].includes(fg.status)) return leer; // 27.10.2026 · audit FG n°9
   const daNamen = nochGeplantNamen(fg, eintraege);
   const leute = trajektPersonen(fg);
   if (!leute.length) return leer;
   const bleiben = leute.filter((p) => daNamen.has(norm(p.name)));
   const weg = leute.filter((p) => !daNamen.has(norm(p.name)));
   if (!weg.length) return { ...leer, bleiben };
-  return { wirkung: bleiben.length ? "pruefen" : "aufloesen", weg, bleiben };
+  return { wirkung: bleiben.length ? (fg.status === "Problem" ? "unberuehrt" : "pruefen") : "aufloesen", weg, bleiben }; // n°9 : déjà « Problem » = déjà à reprendre
 }
 
 /** Les FG de CE jour et de CE chantier, avec l'effet de l'annulation sur
@@ -1504,7 +1504,7 @@ export function fgStatistik(fahrgemeinschaften = [], vorschlaege = []) {
       const g = clean(fg.ablehnGrund) || "ohne Grund";
       st.ablehnGruende[g] = (st.ablehnGruende[g] || 0) + 1;
     }
-    if (fg.status === "Beendet") st.beendet++;
+    if (fg.status === "Beendet") { st.beendet++; if (fg.durchgefuehrt) beendetErsparnisZaehlen(st, fg, R2_); } // 27.10.2026 · audit FG n°7
     if (fg.status === "Problem") st.problem++;
   }
   st.auslastung = sitze > 0 ? Math.round(besetzt / sitze * 100) / 100 : null;
@@ -1521,5 +1521,43 @@ export function fgFehler(fg) {
   if (!Array.isArray(fg.mitfahrer) || !fg.mitfahrer.length) return "Mindestens ein Mitfahrer";
   if (fg.plaetze != null && (+fg.plaetze || 0) < fg.mitfahrer.length)
     return "Mehr Mitfahrer als Plätze — Kapazität prüfen (Regel 8)";
+  return fgPersonenFehler(fg); // 27.10.2026 · audit FG n°6 : personne deux fois dans la voiture
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 · audit FG n°6 — PERSONNE N'EST DEUX FOIS DANS LA VOITURE.
+//  `fgFehler` acceptait un conducteur aussi inscrit parmi les passagers (une
+//  place mangée, deux cloches pour un homme) et un même passager deux fois.
+//  L'identité se juge par l'id quand les deux en portent un — deux homonymes
+//  ne sont pas un doublon —, sinon par le nom (n°321, `gleicherName`).
+// ------------------------------------------------------------
+export function gleichePerson(a, b) {
+  if (!a || !b) return false;
+  if (a.maId && b.maId) return a.maId === b.maId;
+  return !!clean(a.name) && !!clean(b.name) && gleicherName(a.name, b.name);
+}
+
+function fgPersonenFehler(fg) {
+  const mf = (fg && fg.mitfahrer) || [];
+  if (mf.some((m) => gleichePerson(m, fg.fahrer)))
+    return "Der Fahrer sitzt nicht zugleich als Mitfahrer im Auto";
+  if (mf.some((m, i) => mf.some((n, j) => j < i && gleichePerson(m, n))))
+    return "Mitfahrer doppelt eingetragen";
   return null;
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 · audit FG n°7 — « BEENDET » N'EFFACE PAS CE QUI A ROULÉ.
+//  Konzept §11 : « Beendet = Schicht/période terminée ». Un équipage
+//  durchgeführt puis clos a RÉELLEMENT évité ses kilomètres (§15) : il
+//  compte à l'estimé et au réel, comme un « Bestätigt » durchgeführt. Un
+//  « Beendet » sans trajet (dissous par un Storno) ne compte toujours rien.
+// ------------------------------------------------------------
+function beendetErsparnisZaehlen(st, fg, R2_) {
+  if (!fg || fg.kmErsparnis == null) return;
+  for (const topf of [st.geschaetzt, st.bestaetigtReal]) {
+    topf.km = R2_(topf.km + fg.kmErsparnis);
+    topf.liter = R2_(topf.liter + (fg.liter || 0));
+    topf.betrag = R2_(topf.betrag + (fg.betrag || 0));
+  }
 }
