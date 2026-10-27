@@ -1,5 +1,5 @@
 {
-  "erzeugtAm": "2026-10-27T20:13:02.065Z",
+  "erzeugtAm": "2026-10-27T20:32:01.416Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -493,6 +493,53 @@
       "zeitbefunde"
      ]
     },
+    "kv_tabellen_lesen_versioniert": {
+     "schreibt": [
+      "kv_lese_abweichungen"
+     ],
+     "liest": [
+      "akten",
+      "app_config",
+      "app_state",
+      "app_state_eigen_spec",
+      "app_state_feldprojektion",
+      "app_state_lesematrix",
+      "app_state_ma_schalter",
+      "ausgangsdokumente",
+      "bareme",
+      "bestaetigung_erinnerungen",
+      "dispo_profile",
+      "dokumentationen",
+      "dokumentregister",
+      "dokumentregister_zeiger",
+      "dossiers",
+      "einsatz_kontrollen",
+      "fahrzeuge",
+      "fuhrpark_kv_eintraege",
+      "geo_cache",
+      "ist_zeiten",
+      "kraftstoff_wochen",
+      "kv_lese_form",
+      "kv_lese_quellen",
+      "kv_spiegel_fehler",
+      "lohn_abrechnungsstand",
+      "lohn_klaerungsfaelle",
+      "lohn_konfig",
+      "ma_verfuegbarkeit",
+      "medizinisch_zugriffe",
+      "mitarbeiter",
+      "notification_quittungen",
+      "personalakte_kv_dokumente",
+      "plan_praesenz",
+      "profiles",
+      "psa_quittungen",
+      "role_permissions",
+      "unterkunft_entscheidungen",
+      "unterkunft_kandidaten",
+      "wochenplan_versand",
+      "zeitbefunde"
+     ]
+    },
     "ln_einreichen": {
      "schreibt": [
       "erinnerungen",
@@ -926,7 +973,7 @@
    },
    "serveur": {
     "migrations": "supabase/migrations/*.sql",
-    "fonctions": 540,
+    "fonctions": 541,
     "triggers": 375,
     "note": "les tables écrites par un rpc sont une borne haute statique : les branches et les clauses when des triggers ne sont pas évaluées ; ueberTrigger marque la table atteinte seulement par un trigger"
    },
@@ -972,9 +1019,9 @@
     "ouvert": 0,
     "regle": "une fonction à un côté vide reçoit son lien, son geste au Drehbuch, ou une ligne motivée dans EXCLUSIONS-PHASE-B.md ; ouvert = hors classe, ou classée trou-du-releve"
    },
-   "sites": 1768,
+   "sites": 1769,
    "sitesNonResolus": 34,
-   "ecrituresHorsPortes": 89,
+   "ecrituresHorsPortes": 90,
    "rayesSignes": 1,
    "liensSansEcran": 486,
    "liensSansEcranParHypothese": {
@@ -36965,7 +37012,17 @@
     "orte": [
      {
       "datei": "src/data/kvTabellenLesen.js",
-      "zeile": 105,
+      "zeile": 133,
+      "einheit": "einmalLesen"
+     }
+    ]
+   },
+   {
+    "fait": "rpc:kv_tabellen_lesen_versioniert",
+    "orte": [
+     {
+      "datei": "src/data/kvTabellenLesen.js",
+      "zeile": 132,
       "einheit": "einmalLesen"
      }
     ]
