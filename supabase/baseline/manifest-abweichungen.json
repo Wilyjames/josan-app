@@ -1487,6 +1487,11 @@
       "funktion:mitarbeiter_planbar_bei_wiedereintritt()",
       "koerper:mitarbeiter_planbar_bei_wiedereintritt()",
       "trigger:mitarbeiter.trg_61_planbar_wiedereintritt"
+    ],
+    "20261029160200": [
+      "funktion:dokument_setzen(p_key text, p_dok jsonb, p_version bigint)",
+      "koerper:dokument_setzen(p_key text, p_dok jsonb, p_version bigint)",
+      "koerper:kvs_dokumente(p_alt text, p_neu text, p_version bigint, p_key text)"
     ]
   }
 }
