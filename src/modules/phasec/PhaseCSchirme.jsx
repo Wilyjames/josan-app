@@ -39,7 +39,7 @@ import { AKTEN_KEY, aktenRegisterAus } from "../../lib/akte.js";
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
 import { dokumentAblage, DOKUMENTE_QK } from "../../lib/dokument/ablage.js";
 import { baustelleAusKey } from "../dateien/logic.js";
-import { checklisteAbgleich, checklisteAnrWahl, checklisteEntwurf, gruppenKaesten, postfachDerGruppe, CHECKLISTE_VORLAGE, pruefSchluessel, pruefungenDerAnr, verbrauchIndexFuer, istQuelle } from "../../lib/checkliste.js";
+import { checklisteAbgleich, checklisteAnrWahl, checklisteEntwurf, gruppenKaesten, postfachDerGruppe, CHECKLISTE_VORLAGE, pruefSchluessel, pruefungenDerAnr, verbrauchIndexFuer, istQuelle, checklisteNachfuehrBereit } from "../../lib/checkliste.js";
 // Clause 236 — la Baustellenkontrolle : son modèle, et la période du chantier
 // par la porte de L1. `lnwPerioden` est la SEULE règle de l'Einsatzzeitraum :
 // la recalculer ici ferait dater deux documents différemment le même chantier.
@@ -409,7 +409,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   }, [schirm, checklistenGruppe, weeks, aktenRegister, projekte, matQuelle]);
   const checklisteNachgefuehrt = useRef("");
   useEffect(() => {
-    if (!kannEntwurfLegen || !checklisteLive || !checklistenKette || !checklistenKette.length || !matQuelle) return; // R34 : sans Verbrauch lu, pas de suivi (sinon une version sans IST)
+    if (!checklisteNachfuehrBereit({ darf: kannEntwurfLegen, live: checklisteLive, kette: checklistenKette, matQuelle, aktenRegister })) return; // R34 + R35 : sans Verbrauch NI registre des Akten lus, pas de suivi (sinon une version sans IST, ou sans Akte puis avec)
     const letzte = checklistenKette[checklistenKette.length - 1];
     const u = nachfuehrEntscheid({ letzte, entwurf: checklisteLive, planStaende: planStaendeDerGruppe(weeks, checklistenGruppe) });
     if (u.art !== NACHFUEHRUNG.NACHZIEHEN) return;
@@ -427,7 +427,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     }).catch(() => { /* le bouton « Neue Version » reste là, et dira le motif */ });
     // `toast` et `akteur` ne déclenchent pas un recalcul : seul le plan le fait.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [checklisteLive, checklistenKette, kannEntwurfLegen, checklistenKaesten, matQuelle]);
+  }, [checklisteLive, checklistenKette, kannEntwurfLegen, checklistenKaesten, matQuelle, aktenRegister]);
 
   // ------------------------------------------------------------
   //  30.09.2026 · P5 (Wortlaut 236) — LA BAUSTELLENKONTROLLE DU CHANTIER.

@@ -1506,3 +1506,16 @@ export function istQuelle(mat) {
   if (!mat || mat.laedt || mat.nichtErhalten === null || !Array.isArray(mat.verbrauch)) return null;
   return { bewegungen: mat.bewegungen || [], verbrauch: mat.verbrauch, inventar: mat.inventar || [] };
 }
+
+/** R35 · 27.10.2026 — LE SUIVI EN TEMPS REEL N'ECRIT QUE SUR DES LECTURES FAITES.
+ *  Mesure en production (« Lohr Am Main ») : quatre versions le meme jour,
+ *  alternant « zu ergänzen » et « Entwurf ». Le premier rendu calcule le
+ *  brouillon avec `aktenRegister === null` (lecture pas encore faite) : sans
+ *  numero d'Akte, la liste est « zu ergänzen » et differe de la derniere
+ *  version, d'ou une version ; le registre arrive, l'Akte revient, d'ou une
+ *  autre. Deux versions par ouverture. Comme pour le Verbrauch (R34,
+ *  `istQuelle`), on attend : le registre des Akten (`null` = pas lu) et le
+ *  Verbrauch doivent etre lus avant tout suivi. */
+export function checklisteNachfuehrBereit({ darf = false, live = null, kette = null, matQuelle = null, aktenRegister = null } = {}) {
+  return !!(darf && live && Array.isArray(kette) && kette.length && matQuelle && aktenRegister !== null && aktenRegister !== undefined);
+}
