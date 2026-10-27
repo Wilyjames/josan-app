@@ -745,6 +745,10 @@ export default function DiagnoseView(props) {
         if (r.rueckwegVerloren) {
           toast && toast("⚠ " + tt("Kein Rückweg zur letzten Wiederherstellung") + ": " + r.rueckwegVerloren, "err");
         }
+        // r35 : une clé sauvegardée en part n'a pas été écrite — on dit laquelle et pourquoi.
+        if (r.uebersprungen && r.uebersprungen.length) {
+          toast && toast("⚠ " + tt("Übersprungen") + ": " + r.uebersprungen.map((u) => u.key + " (" + tt(u.grund) + ")").join(", "), "err");
+        }
         setTimeout(() => { try { window.location.reload(); } catch { /* noop */ } }, 1200);
       } catch (e) {
         toast && toast(tt("Wiederherstellung fehlgeschlagen") + ": " + e.message, "err");
@@ -856,6 +860,9 @@ export default function DiagnoseView(props) {
       const r = await backupWiederherstellen(vorMonat, { wer: adminName(), rolle: props.drole });
       toast && toast("✓ " + tt("Stand vor der Wiedereröffnung wiederhergestellt — App wird neu geladen …")
         + " (" + r.geschrieben + " " + tt("Einträge") + ")");
+      if (r.uebersprungen && r.uebersprungen.length) {   // r35 : la part n'écrase pas la valeur entière
+        toast && toast("⚠ " + tt("Übersprungen") + ": " + r.uebersprungen.map((u) => u.key + " (" + tt(u.grund) + ")").join(", "), "err");
+      }
       setTimeout(()=>window.location.reload(),1200);
     } catch(e) { toast && toast(tt(e.message),"err"); }
     finally { setBkBusy(false); }

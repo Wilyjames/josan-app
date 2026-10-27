@@ -69,6 +69,9 @@
 //  qui est un rôle et non quelqu'un (n°159). Voir `adminProtokolleLoeschen`.
 // ============================================================
 import { sGet, sSet, sSeriell, DEMO, istGlobalDemo, istKollision } from "./storage.js";
+/** r35 : la clé n'a-t-elle été lue qu'en part (projection) ? Le magasin d'équipe le sait (supabase.js). */
+const alsTeilGelesen = (k) => { try { return typeof window !== "undefined" && !!window.storage
+  && typeof window.storage.alsTeilGelesen === "function" && !!window.storage.alsTeilGelesen(k); } catch { return false; } };
 // 03.09.2026 — WILFRID TRANCHE (Q3) : le « qui » de l'audit se mesure avec la
 // règle de la maison (n°159, verlauf.js l.91) — un RÔLE n'est jamais un auteur.
 // 05.09.2026, S100 : `verlaufListe` — la trace du geste EXISTE depuis la ronde
@@ -839,6 +842,12 @@ export async function sammleBackup({ spur = false, wer = null, quelle = "sammeln
     if (v != null) keys[k] = v;
   }
 
+  // r35 (27.10.2026, Koordination) — UNE PART N'EST PAS UNE VALEUR. Une clé que
+  // ce compte ne lit qu'en projection (app_state_eigen_lesen : Dispo sans le
+  // menu, Mitarbeiter, QM-Akte…) entre dans la photo telle qu'il la voit ; la
+  // restaurer remplacerait la valeur entière par la part. La photo le DIT
+  // (`projiziert`), la restauration les saute en le disant.
+  const projiziert = Object.keys(keys).filter((k) => keys[k] != null && alsTeilGelesen(k)).sort();
   const nichtLeer = Object.entries(keys).filter(([, v]) => v != null);
   const bk = {
     app: "josan-cockpit",
@@ -852,6 +861,7 @@ export async function sammleBackup({ spur = false, wer = null, quelle = "sammeln
     // le compte annoncé est celui des semaines RÉELLEMENT emportées (ci-dessus)
     wochen: (keys["plan:index"] || []).length,
     schluessel: nichtLeer.length,
+    projiziert,
     keys,
   };
   // La ligne est écrite APRÈS la photo — sinon elle serait DANS la photo, et
@@ -1723,8 +1733,13 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
   const wegfallende = (Array.isArray(alterIndex) ? alterIndex : []).filter((t) => !neuerIndex.includes(t));
 
   const plan = [];
+  // r35 : les clés que la photo ne porte qu'en PART (voir sammleBackup) ne
+  // s'écrivent pas — ni leur part, ni une remise à vide. Elles sont NOMMÉES.
+  const projiziert = new Set(Array.isArray(obj.projiziert) ? obj.projiziert : []);
+  const uebersprungen = [...projiziert].filter((k) => k in keys).sort()
+    .map((k) => ({ key: k, grund: "nur als Projektion gesichert — der volle Wert bleibt unverändert" }));
   for (const [k, v] of Object.entries(keys)) {
-    if (k === "plan:index") continue;
+    if (k === "plan:index" || projiziert.has(k)) continue;
     if (v == null) {
       // vide dans la photo : les magasins du périmètre repartent à vide, le
       // reste (blobs, semaines non listées) n'existe simplement pas
@@ -2016,7 +2031,7 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
   // l'écran et mesuré par un banc.
   // `rueckwegVerloren` voyage avec le resultat : l ecran qui vient de jouer le
   // geste doit pouvoir le DIRE tout de suite, sans relire le magasin.
-  return { geschrieben: n, wochen: neuerIndex.length, entfernteWochen: wegfallende.length, tabellen, rueckwegVerloren };
+  return { geschrieben: n, wochen: neuerIndex.length, entfernteWochen: wegfallende.length, tabellen, rueckwegVerloren, uebersprungen };
 }
 
 /** La coupure déposée par la dernière restauration interrompue — `null` quand

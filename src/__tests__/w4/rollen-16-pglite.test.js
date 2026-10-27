@@ -134,7 +134,9 @@ const ERWARTET = {
   "Stammdaten (Personal-Fiche)": "LSM LSM e–M eSM e–– e–– e–– eS– e–– eSM eS– e–– e–– e–– e–M es·",
   // 27.10.2026 (R3.2) : qm par projection sans €/santé (personal.akte_lesen 030800, 040820), la ligne entière à personal.select.
   "Personalakte": "LS– LS– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– e–– ––·",
-  "Verwaltung (Dossiers, Urlaub, Schulung, PSA)": "LSM LSM LS– LS– L–– L–– L–– L–– L–– LSM LS– L–– L–– L–– L–M e–·",
+  // r35 (27.10.2026, 20261029130400) — A4 : sans menu, « e » = la projection Dispo (notation/fuhrpark/verwaltung) ;
+  // lohn lit les trois entières (exceptions nommées : schreiben.durchfuehrung, schreiben.abschluss).
+  "Verwaltung (Dossiers, Urlaub, Schulung, PSA)": "LSM LSM LS– LS– e–– e–– e–– e–– e–– LSM LS– e–– e–– e–– L–M e–·",
   "Gesundheit (AU/medizinisch)": "L–M L–M L–– L–– ––– ––– ––– ––– ––– L–M ––– ––– ––– ––– ––Mᵗ ––·",
   "Lohn (Freigabe, Nachweis, Konfig)": "LSM LSM ––– L–M ––– ––– ––– ––– ––– ––– LSM ––– ––– ––– ––Mᵗ ––·",
   "Lohnsätze (Stundensätze je Person)": "LS– LS– ––– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– ––·",
@@ -143,8 +145,8 @@ const ERWARTET = {
   "Lohnkosten (aggregiert)": "LSM LSM ––– L–– ––– ––– L–M ––– ––– ––– LS– ––– ––– L–– L–M ––·",
   "Büro-Stunden": "LS– LS– ––– L–– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– ––·",
   "Kraftstoff": "LsM LsM esM es– e–– e–– e–– LsM es– es– LsM e–– es– e–– e–M es·",
-  "Fuhrpark (Führerscheine, Protokolle)": "LSM LSM L–– LSM L–– L–M L–– L–M LSM LSM L–– L–– L–– L–– L–M es·",
-  "Notation (Bewertungen, Stellungnahmen)": "LSM LSM LSM LSM L–– L–– L–– L–– L–– L–– LS– L–– L–– L–– L–M es·",
+  "Fuhrpark (Führerscheine, Protokolle)": "LSM LSM e–– LSM e–– L–M e–– L–M LSM LSM L–– e–– e–– e–– L–M es·",
+  "Notation (Bewertungen, Stellungnahmen)": "LSM LSM LSM LSM e–– e–– e–– e–– e–– e–– LS– e–– e–– e–– L–M es·",
   "Verlauf (Journal)": "LSM LSM LSM LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LSM Ls·",
   "Leistungsnachweise": "LSM LSM LSM LS– L–– L–– L–– LS– LS– LS– LS– L–– LSM L–– L–M Ls·",
   "Material": "LSM LSM L–M LSM L–– L–– L–– L–– L–– LS– L–– LSM L–– L–– L–M Ls·",
@@ -483,13 +485,28 @@ describe("W4 · les 16 rôles contre Release 3.2", () => {
     expect(JSON.stringify([a, s])).not.toMatch(/ma-2|Bert/);
   });
 
-  it.fails("A4 · mittel : notation/verwaltung/fuhrpark/Journal nur lesbar mit Menü-Bedarf", () => {
-    const BEDARF = { "state:notation": ["notation"], "state:fuhrpark": FZ, "state:eventlog": ["verlauf"],
-      "state:verwaltung": ["dokumente", "schulungen", "urlaubverw", "psakleidung", "kosten", "medizinisch", "stamm"] };
+  // r35 (27.10.2026, 20261029130400) : notation/fuhrpark/verwaltung geschlossen — *.daten_lesen auf die
+  // Menü-Inhaber zurückgeschnitten, ohne Menü die Dispo-Projektion. Benannte Ausnahmen am RECHT (Lesezeile « a|b ») :
+  // schreiben.durchfuehrung (bucht Bewertungen in notation), schreiben.abschluss (Monatsabschluss archiviert alle Bücher)
+  // — heute über die Menü-Inhaber hinaus nur lohn.
+  const A4_BEDARF = { "state:notation": ["notation"], "state:fuhrpark": FZ,
+    "state:verwaltung": ["dokumente", "schulungen", "urlaubverw", "psakleidung", "kosten", "medizinisch", "stamm"] };
+  const A4_AUSNAHME = ["lohn:state:notation", "lohn:state:fuhrpark", "lohn:state:verwaltung"];
+  const a4Ohne = (bedarf) => {
     const ohne = [];
-    for (const [k, views] of Object.entries(BEDARF))
+    for (const [k, views] of Object.entries(bedarf))
       for (const d of dispoMit(k)) if (!views.some((v) => menueVon(d).includes(v))) ohne.push(`${d}:${k}`);
-    expect(ohne).toEqual([]);
+    return ohne;
+  };
+  it("A4 · mittel : notation/verwaltung/fuhrpark nur lesbar mit Menü-Bedarf (Ausnahme benannt)", () => {
+    expect(a4Ohne(A4_BEDARF)).toEqual(A4_AUSNAHME);
+    expect(hat("lohn", "schreiben.durchfuehrung"), "Grund der Ausnahme (notation)").toBe(true);
+    expect(hat("lohn", "schreiben.abschluss"), "Grund der Ausnahme (Monatsabschluss)").toBe(true);
+  });
+  // r35 : der Journal-Teil bleibt offen, bis Schritt 3 von docs/BETRIEB-VERLAUF-TABELLE.md die Lesezeile
+  // state:eventlog* (ansicht.verlauf, 20261029130300) scharf schaltet.
+  it.fails("A4 · mittel : Journal nur lesbar mit Menü-Bedarf (désarmé)", () => {
+    expect(a4Ohne({ "state:eventlog": ["verlauf"] })).toEqual([]);
   });
 
   it("A5 · mittel : Stundensätze je Person nur master/chefin/lohn (qm, einsatzleiter)", () => {

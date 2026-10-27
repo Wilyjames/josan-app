@@ -1532,6 +1532,20 @@
       "spalte:verlauf_domaene_recht.domaene",
       "spalte:verlauf_domaene_recht.recht",
       "tabelle:verlauf_domaene_recht"
+    ],
+    "20261029130400": [
+      "funktion:ansicht_rechte_menue_weg()",
+      "funktion:app_state_eigen_spec_fuer(p_spec jsonb)",
+      "funktion:app_state_felder_ohne(p_wert jsonb, p_regel jsonb, p_ids text[])",
+      "funktion:app_state_verwaltung_medizinisch(p_key text)",
+      "funktion:app_state_wert_leer(p_wert jsonb)",
+      "koerper:ansicht_rechte_menue_weg()",
+      "koerper:app_state_eigen_spec_fuer(p_spec jsonb)",
+      "koerper:app_state_felder_ohne(p_wert jsonb, p_regel jsonb, p_ids text[])",
+      "koerper:app_state_verwaltung_medizinisch(p_key text)",
+      "koerper:app_state_wert_leer(p_wert jsonb)",
+      "spalte:ansicht_rechte.folgt_menue",
+      "trigger:role_permissions.trg_50_menue_weg"
     ]
   }
 }

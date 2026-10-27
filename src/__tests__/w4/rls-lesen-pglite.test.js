@@ -148,9 +148,18 @@ describe("W4 · lecture des clés personnelles", () => {
     // 27.10.2026 (040780) — state:fuelreq : la ligne au Leitstand et à la paie ;
     // les autres profils la lisent entière par leur part (ganz_mit), sans les € des autres.
     const LEITSTAND = ["master", "chefin", "kraftstoff", "lohn"];
+    // r35 (27.10.2026, 20261029130400, Koordination A4) : notation/fuhrpark/verwaltung ENTIER pour qui porte
+    // *.daten_lesen — désormais les porteurs du menu (+ master, chefin) — ou une exception nommée de la ligne
+    // (schreiben.abschluss ; notation : schreiben.durchfuehrung) ; les autres lisent la projection Dispo (non nulle).
+    const RECHT = { "state:notation": "notation.daten_lesen", "state:fuhrpark": "fuhrpark.daten_lesen", "state:verwaltung": "verwaltung.daten_lesen" };
     for (const d of DISPO) for (const k of SCHLUESSEL) {
-      expect(await liest(DU[d], k), `${d} ${k}`).toBe(k !== "state:fuelreq" || LEITSTAND.includes(d));
+      const rechte = k === "state:notation" ? [RECHT[k], "schreiben.abschluss", "schreiben.durchfuehrung"] : [RECHT[k], "schreiben.abschluss"];
+      const soll = k === "state:fuelreq" ? LEITSTAND.includes(d)
+        : (await q("select 1 from public.role_permissions where rolle::text = public.rolle_v2($1) and permission = any($2)", [d, rechte])).length > 0;
+      expect(await liest(DU[d], k), `${d} ${k}`).toBe(soll);
+      if (!soll && k !== "state:fuelreq") expect(await eigen(DU[d], k), `${d} ${k} : projection Dispo`).not.toBeNull();
     }
+    expect(await liest(DU.kraftstoff, "state:notation"), "r35 : kraftstoff sans menu Notation").toBe(false);
     const voll = WERTE["state:fuelreq"];
     for (const d of DISPO.filter((x) => !LEITSTAND.includes(x))) {
       const v = (await eigen(DU[d], "state:fuelreq")).value;
@@ -347,18 +356,20 @@ describe("W4 · lecture des clés personnelles", () => {
   });
   // 27.10.2026 — règle du Inhaber : tout droit se règle dans l'app. Retirer
   // une ligne de role_permissions suffit ; aucune liste de rôles côté serveur.
-  it("⑨ les droits sont nommés : retirer notation.daten_lesen au teamleiter → sa part seule", async () => {
+  it("⑨ les droits sont nommés : retirer notation.daten_lesen au qm → sa part seule", async () => {
     const korpus = ["20261027040010", "20261027040200", "20261027040300"]
       .map((v) => fs.readFileSync(new URL(migrationsListe().find((f) => f.startsWith(v)), MIG), "utf8")).join("\n");
     expect(korpus).not.toMatch(/@dispo|<> 'mitarbeiter'/);
-    expect(await liest(DU.teamleiter, "state:notation")).toBe(true);
-    await q("delete from public.role_permissions where rolle = 'teamleiter' and permission = 'notation.daten_lesen'");
+    // r35 (27.10.2026) : le teamleiter lit notation aussi par l'exception nommée schreiben.durchfuehrung —
+    // la sonde prend qm (menu Notation, aucune exception).
+    expect(await liest(DU.qm, "state:notation")).toBe(true);
+    await q("delete from public.role_permissions where rolle = 'qualitaetsmanagement' and permission = 'notation.daten_lesen'");
     try {
-      expect(await liest(DU.teamleiter, "state:notation")).toBe(false);
-      expect(await liest(DU.teamleiter, "state:fuhrpark")).toBe(true);
+      expect(await liest(DU.qm, "state:notation")).toBe(false);
+      expect(await liest(DU.qm, "state:verwaltung")).toBe(true);
     } finally {
-      await q("insert into public.role_permissions (rolle, permission) values ('teamleiter', 'notation.daten_lesen')");
+      await q("insert into public.role_permissions (rolle, permission) values ('qualitaetsmanagement', 'notation.daten_lesen')");
     }
-    expect(await liest(DU.teamleiter, "state:notation")).toBe(true);
+    expect(await liest(DU.qm, "state:notation")).toBe(true);
   });
 });

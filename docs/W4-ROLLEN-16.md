@@ -60,7 +60,7 @@ Zelle = **Lesen · Schreiben · Menü**:
 | Planung (Wochenplan) <sub>plan:week:x</sub> | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSMᵗ | Ls· |
 | Stammdaten (Personal-Fiche) <sub>app:stammdaten</sub> | LSM | LSM | e–M | eSM | e–– | e–– | e–– | e–– | e–– | eSM | e–– | e–– | e–– | e–– | e–– | es· |
 | Personalakte <sub>state:personalakte</sub> | LS– | LS– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | LS– | ––– | ––– | ––– | ––– | ––– | ––· |
-| Verwaltung (Dossiers, Urlaub, Schulung, PSA) <sub>state:verwaltung</sub> | LSM | LSM | LS– | LS– | L–– | L–– | L–– | L–– | L–– | LSM | LS– | L–– | L–– | L–– | L–Mᵗ | e–· |
+| Verwaltung (Dossiers, Urlaub, Schulung, PSA) <sub>state:verwaltung</sub> | LSM | LSM | LS– | LS– | e–– | e–– | e–– | e–– | e–– | LSM | LS– | e–– | e–– | e–– | L–Mᵗ | e–· |
 | Gesundheit (AU/medizinisch) <sub>–</sub> | L–M | L–M | L–– | L–– | ––– | ––– | ––– | ––– | ––– | L–M | ––– | ––– | ––– | ––– | ––– | ––· |
 | Lohn (Freigabe, Nachweis, Konfig) <sub>state:lohnfreigabe, state:nachweis, state:lohnkonfig</sub> | LSM | LSM | ––– | L–M | ––– | ––– | ––– | ––– | ––– | ––– | LSM | ––– | ––– | ––– | L–M | ––· |
 | Lohnsätze (Stundensätze je Person) <sub>state:lohnsaetze, state:lohnkonditionen</sub> | LS– | LS– | ––– | l–– | ––– | ––– | ––– | ––– | ––– | ––– | LS– | ––– | ––– | ––– | L–– | ––· |
@@ -68,8 +68,8 @@ Zelle = **Lesen · Schreiben · Menü**:
 | Lohnkosten (aggregiert) <sub>state:lohnkosten</sub> | LSM | LSM | ––– | L–– | ––– | ––– | L–M | ––– | ––– | ––– | LS– | ––– | ––– | L–– | L–M | ––· |
 | Büro-Stunden <sub>state:buero</sub> | LS– | LS– | ––– | L–– | ––– | ––– | ––– | ––– | ––– | ––– | LS– | ––– | ––– | ––– | L–– | ––· |
 | Kraftstoff <sub>state:fuelreq</sub> | LsM | LsM | esM | es– | e–– | e–– | e–– | LsM | es– | es– | LsMᵗ | e–– | es– | e–– | e–Mᵗ | es· |
-| Fuhrpark (Führerscheine, Protokolle) <sub>state:fuhrpark</sub> | LSM | LSM | L–– | LSMᵗ | L–– | L–M | L–– | L–M | LSM | LSM | L–– | L–– | L–– | L–– | L–Mᵗ | es· |
-| Notation (Bewertungen, Stellungnahmen) <sub>state:notation</sub> | LSM | LSM | LSM | LSM | L–– | L–– | L–– | L–– | L–– | L–– | LS– | L–– | L–– | L–– | L–– | es· |
+| Fuhrpark (Führerscheine, Protokolle) <sub>state:fuhrpark</sub> | LSM | LSM | e–– | LSMᵗ | e–– | L–M | e–– | L–M | LSM | LSM | L–– | e–– | e–– | e–– | L–Mᵗ | es· |
+| Notation (Bewertungen, Stellungnahmen) <sub>state:notation</sub> | LSM | LSM | LSM | LSM | e–– | e–– | e–– | e–– | e–– | e–– | LS– | e–– | e–– | e–– | L–– | es· |
 | Verlauf (Journal) <sub>state:eventlog</sub> | LSM | LSM | LSM | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LSMᵗ | Ls· |
 | Leistungsnachweise <sub>state:ln</sub> | LSM | LSM | LSM | LS– | L–– | L–– | L–– | LS– | LS– | LS– | LS– | L–– | LSM | L–– | L–Mᵗ | Ls· |
 | Material <sub>state:material</sub> | LSM | LSM | L–M | LSM | L–– | L–– | L–– | L–– | L–– | LS– | L–– | LSM | L–– | L–– | L–Mᵗ | Ls· |
@@ -90,6 +90,8 @@ Zelle = **Lesen · Schreiben · Menü**:
 | Dateien & Datencenter <sub>state:datencenter</sub> | LSM | LSM | LSM | LSM | L–M | L–M | L–M | LSM | LSM | LSM | LSM | L–M | LSM | L–M | L–M | L–· |
 | Bestätigungen <sub>state:conf2</sub> | LSM | LSM | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LSM | LS– | LS– | LS– | LS– | LSMᵗ | Ls· |
 | Diagnose / Sicherungen <sub>backup:x</sub> | LSM | LS– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––· |
+
+> r35 (27.10.2026, Migration 20261029130400, Release 3.5) — A4: notation, fuhrpark und verwaltung liest ganz nur, wer das Menü hat (*.daten_lesen auf die Menü-Inhaber zurückgeschnitten, Kopplung Menü ⇒ Recht über `ansicht_rechte`). Ohne Menü: `e` = die benannte Dispo-Projektion (ganzer Wert minus Kosten ohne Statistik-/Cockpit-Menü, Gesundheit, Urlaubskonto, PSA). Benannte Ausnahmen am Recht (Lesezeile `a|b`): `schreiben.durchfuehrung` (bucht Bewertungen in notation) und `schreiben.abschluss` (Monatsabschluss archiviert alle Bücher) — heute nur lohn.
 
 Lesart einiger Zeilen:
 

@@ -25,6 +25,7 @@ import { baustelleKaskadenWiederaufnehmen, kaskadenNachholenErlaubt } from "../l
 // les mêmes que le pied du tiroir (App.jsx, `WarteschlangeFuss`, S97).
 import { frage } from "../lib/frage.js";
 import { verlaufAkteur, aufAkteur } from "../lib/verlauf.js";
+import { quelleFehltListe, aufQuelleFehlt } from "../lib/kvEigen.js";
 
 // 05.09 (a9-r06, ma-ansicht-serrure) : en VUE EMPRUNTÉE (la Disposition regarde
 // l'écran d'un Mitarbeiter, `viewAsMa`), aucune commande d'écriture n'est armée —
@@ -106,6 +107,9 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   //  (`sitzungTotBeimGeste`) et `storage.js`, `abbruchGrund`.
   // ============================================================
   const [nichtGesendet, setNichtGesendet] = useState(false);
+  // r35 (27.10.2026) : une projection vide d'une clé qui a des données se DIT (kvEigen.js#quelleFehltMelden).
+  const [quelleFehlt, setQuelleFehlt] = useState(() => quelleFehltListe());
+  useEffect(() => aufQuelleFehlt(setQuelleFehlt), []);
   // Le motif est nommé UNE fois, pour les trois gestes (rejeu automatique,
   // « Prüfen & senden ») — voir le pavé S41 plus bas ; déclaré avant l'effet
   // qui s'en sert.
@@ -209,9 +213,15 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   }, []);
 
   if (modus() !== "team") return null;
+  const fehltHinweis = quelleFehlt.length > 0 ? (
+    <div className="off-leiste no-print" role="alert" style={{ background: C.amber }}>
+      <span className="off-punkt" />
+      <b>{tt("Quelle fehlt")}</b>
+      <span>{quelleFehlt.map((k) => schluesselText(k).text).join(", ")} — {tt("die Daten konnten nicht gelesen werden. Angezeigtes kann unvollständig sein.")}</span>
+    </div>) : null;
   // S86 : « rien à dire » inclut désormais la file d'un AUTRE compte — sinon
   // le bandeau se taisait précisément dans le cas qu'il vient d'apprendre.
-  if (online && !offen && !fremd.length) return null;
+  if (online && !offen && !fremd.length) return fehltHinweis;
   // ============================================================
   //  16.10 puis 22.10.2026 · ORDRE DE WILFRID — « je ne veux plus voir ces
   //  bandes jaunes. tout doit se faire automatiquement, sans qu'on ne clique
@@ -224,7 +234,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   //  ligne grise dit que l'écran montre du déjà-chargé, sans aucun bouton :
   //  c'est un fait à savoir, pas une question.
   // ============================================================
-  if (online) return null;
+  if (online) return fehltHinweis;
 
   // ============================================================
   //  05.09.2026 · S41 — CONFIRMATION KONF2 : LE MOT VISAIT LE MAUVAIS FAIT.
