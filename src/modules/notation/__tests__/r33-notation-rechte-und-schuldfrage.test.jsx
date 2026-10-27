@@ -78,3 +78,59 @@ describe("R33 · Notation — Schreibrecht nach der Matrix", () => {
     expect(html).toContain("＋ Erfassen");
   });
 });
+
+// ============================================================
+//  R33 · NOTATION — die Antwort schloss die Akte, bevor entschieden war.
+//
+//  Weg des Nutzers: Einsatzleiter erfasst eine Stellungnahme und nennt
+//  Tomasz → Tomasz antwortet am Telefon (MaStellungnahme) → die Cloche sagt
+//  dem Büro « die Antwort liegt vor » (ziel: notation). `stellungnahmeAntworten`
+//  setzt die Akte auf « erledigt », sobald niemand mehr erwartet wird — und
+//  « ERLEDIGT » war reine Lektüre. Die Schuldfrage, für die man die Version
+//  des Mannes eingeholt hatte, ließ sich nirgends mehr entscheiden.
+// ============================================================
+describe("R33 · Notation — nach der Antwort bleibt die Schuldfrage entscheidbar", () => {
+  it("echte Kette über das Repository: Antwort → erledigt → ⚖ bleibt da", async () => {
+    const { MEM, setDemo } = await import("../../../lib/storage.js");
+    for (const k of Object.keys(MEM)) delete MEM[k];
+    setDemo(true);
+    const { notationRepository } = await import("../repository.js");
+    const s = await notationRepository.stellungnahmeSpeichern({ baustelle: "BS-R33",
+      betreff: "Verspätung 38 Min", verursacher: ["ma-1"], erstelltVon: "einsatzleiter" });
+    const neu = await notationRepository.stellungnahmeAntworten({ id: s.id, mitarbeiterId: "ma-1",
+      text: "Zug ausgefallen", sprache: "de", wer: "ma-1" });
+    expect(neu.status, "Voraussetzung: die Antwort schließt die Akte").toBe("erledigt");
+
+    const u = await notationRepository.uebersicht();
+    DATEN.wert = basis({ stellungnahmen: u.stellungnahmen, bewertungEreignisse: u.bewertungEreignisse,
+      notenVorschlaege: [] });
+    const html = render("einsatzleiter");
+    expect(html).toContain("ERLEDIGT");
+    expect(html, "die Schuldfrage ist offen, aber niemand kann sie mehr entscheiden")
+      .toContain("Schuldfrage entscheiden");
+    expect(html, "die Version des Mannes steht über dem Knopf").toContain("Zug ausgefallen");
+  });
+
+  it("eine bereits entschiedene erledigte Akte bleibt Lektüre", () => {
+    DATEN.wert = basis({ notenVorschlaege: [], stellungnahmen: [{ id: "st9", status: "erledigt",
+      betreff: "Alt", baustelle: "BS-9", verursacher: ["ma-1"], createdAt: "2026-09-01T08:00:00.000Z",
+      schuldfrage: { "ma-1": { status: "kein_verschulden", entschiedenVon: "einsatzleiter" } } }] });
+    const html = render("einsatzleiter");
+    expect(html).toContain("ERLEDIGT");
+    expect(html).not.toContain("Schuldfrage entscheiden");
+  });
+
+  it("der Teamleiter (nur Lesen) bekommt auch hier keinen Knopf", () => {
+    DATEN.wert = basis({ notenVorschlaege: [], stellungnahmen: [{ id: "st8", status: "erledigt",
+      betreff: "Neu", baustelle: "BS-8", verursacher: ["ma-1"], createdAt: "2026-10-01T08:00:00.000Z",
+      antworten: { "ma-1": { text: "Zug ausgefallen" } } }] });
+    expect(render("einsatzleiter"), "Gegenprobe").toContain("Schuldfrage entscheiden");
+    expect(render("teamleiter")).not.toContain("Schuldfrage entscheiden");
+  });
+
+  it("von Hand ohne Antwort geschlossen bleibt geschlossen (kein Rückweg in die Arbeitsliste)", () => {
+    DATEN.wert = basis({ notenVorschlaege: [], stellungnahmen: [{ id: "st7", status: "erledigt",
+      betreff: "Hand", baustelle: "BS-7", verursacher: ["ma-1"], createdAt: "2026-10-01T08:00:00.000Z" }] });
+    expect(render("einsatzleiter")).not.toContain("Schuldfrage entscheiden");
+  });
+});

@@ -644,6 +644,14 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
   const erledigt = useMemo(() => (no.stellungnahmen || []).filter((s) => s.status === "erledigt"), [no.stellungnahmen]);
   const offeneFragen = useMemo(() => offeneSchuldfragen(no.stellungnahmen, no.bewertungEreignisse),
     [no.stellungnahmen, no.bewertungEreignisse]);
+  // R33 : closes par la réponse, Schuldfrage pas encore tranchée (voir le
+  // bloc sous la liste des affaires ouvertes).
+  const wartenAufEntscheid = useMemo(() => erledigt
+    .map((s) => ({ s, maIds: (s.verursacher || []).filter((maId) =>
+      ((s.antworten || {})[maId] && clean(s.antworten[maId].text))
+      && schuldStand(s, maId, no.bewertungEreignisse).status === "offen") }))
+    .filter((x) => x.maIds.length > 0),
+  [erledigt, no.bewertungEreignisse]);
   // 05.09.2026 — décision n°20 : ce que la machine a constaté et que personne
   // n'a encore tranché. La règle de tri vit dans `logic.js` (les plus récentes
   // d'abord) — l'écran ne s'en refait pas une seconde.
@@ -823,6 +831,32 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
               </div>
             ))}
           </div>
+          {/* R33 — LA RÉPONSE CLÔT L'AFFAIRE AVANT LA DÉCISION.
+              `stellungnahmeAntworten` passe l'affaire « erledigt » dès que plus
+              personne n'est attendu (S65) ; la carte ERLEDIGT est une lecture
+              (C-18). La Schuldfrage pour laquelle on avait demandé la version
+              de l'homme ne se tranchait donc plus nulle part. Les affaires
+              closes dont un homme a RÉPONDU sans que sa Schuldfrage soit
+              tranchée se tranchent ici — et seulement elles : une affaire
+              close à la main sans réponse reste ce qu'on en a fait. */}
+          {darf && wartenAufEntscheid.length > 0 && (
+            <div className="kf-liste ganz st-liste">
+              {wartenAufEntscheid.map(({ s, maIds }) => (
+                <div key={s.id} className="kf-item orange" data-notation-key={s.id}>
+                  <div className="kf-item-h"><b className="kf-item-t">📝 {s.betreff}</b>
+                    <span className="grow" /><span className="kf-chip grau">{s.baustelle}</span>
+                    <span className="kf-chip orange">{tt("Antwort liegt vor — Schuldfrage noch offen")}</span></div>
+                  {s.text && <div className="kf-item-g">{s.text}</div>}
+                  {maIds.map((maId) => (
+                    <SchuldZeile key={maId} name={maName(mitarbeiter, maId)}
+                      stand={schuldStand(s, maId, no.bewertungEreignisse)}
+                      antwort={(s.antworten || {})[maId] || null}
+                      onEntscheiden={(e, g) => entscheiden(s.id, maId, e, g)} />
+                  ))}
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
