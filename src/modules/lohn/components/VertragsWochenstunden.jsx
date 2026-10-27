@@ -58,6 +58,7 @@ export default function VertragsWochenstunden({ sd, setStammdaten, gesperrt = fa
             <DatumFeld className="inp w-datum" value={ab} onChange={(e) => setAb(clean(e.target.value))} />
           </label>
           <button className="btn sm" data-testid="vws-uebernehmen" onClick={uebernehmen}
+            title={!maId || !(Number(String(stunden).replace(",", ".")) > 0) || !ab ? tt("Mitarbeiter, Stunden pro Woche und „gültig ab“ angeben") : ""}
             disabled={!maId || !(Number(String(stunden).replace(",", ".")) > 0) || !ab}>{tt("Übernehmen")}</button>
         </div>
       )}
