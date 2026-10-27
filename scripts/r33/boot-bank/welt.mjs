@@ -57,7 +57,13 @@ function aufGroesse(wert, bytes) {
   return wert;
 }
 
-export async function weltBauen({ groessen = {}, log = () => {} } = {}) {
+/** Staging, 27.10.2026 (Deploy-Agent) : les 34 domaines lus par la porte. */
+export const LESETUER_STAGING = Object.freeze(("akten antraege bareme chat dispomsgs dispoprofile dokumentationen dokumentregister " +
+  "dokumentregister_zeiger dossiers elkontrolle erinner fuelwk geo geoadr hinweise ist koordination ln lnanfragen msgs " +
+  "notifstatus personalakte praesenz psaq qualis rechnreg rechnungzuordnung route sonstige_antraege " +
+  "unterkunft_entscheidungen verf wa warueck").split(" "));
+
+export async function weltBauen({ groessen = {}, log = () => {}, lesetuer = null } = {}) {
   const t0 = performance.now();
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(SUPABASE_DEKOR);
@@ -116,6 +122,26 @@ export async function weltBauen({ groessen = {}, log = () => {} } = {}) {
   for (const k of Object.keys(groessen)) {
     const da = (await db.query("select 1 from public.app_state where key = $1", [k])).rows.length;
     if (!da) await kv(k, aufGroesse(k.startsWith("state:") ? {} : {}, groessen[k]));
+  }
+  // P4 : la porte de lecture comme sur Staging (27.10.2026, Deploy-Agent) —
+  // read_from["kvs:<d>"] = tables, le miroir du domaine allumé et rattrapé.
+  if (lesetuer && lesetuer.length) {
+    const rf = (await db.query("select value from public.app_config where key = 'read_from'")).rows[0];
+    const neu = { ...((rf && rf.value) || {}) };
+    const spiegel = new Set();
+    for (const dom of lesetuer) {
+      neu["kvs:" + dom] = "tables";
+      const q = (await db.query("select spiegel from public.kv_lese_quellen where domaene = $1", [dom])).rows[0];
+      if (q) spiegel.add(q.spiegel); else log(`Lesetür: ${dom} nicht in kv_lese_quellen`);
+    }
+    await db.query("insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = excluded.value", [JSON.stringify(neu)]);
+    const ks = (await db.query("select value from public.app_config where key = 'kv_spiegel'")).rows[0];
+    const an = { ...((ks && ks.value) || {}) };
+    for (const sp of spiegel) an[sp] = "an";
+    await db.query("insert into public.app_config (key, value) values ('kv_spiegel', $1::jsonb) on conflict (key) do update set value = excluded.value", [JSON.stringify(an)]);
+    const fehler = [];
+    for (const sp of spiegel) { try { await db.query("select public.kv_spiegel_angleichen($1, true)", [sp]); } catch (e) { fehler.push(sp + ": " + String(e.message).slice(0, 60)); } }
+    log(`Lesetür: ${lesetuer.length} Domänen auf tables, ${spiegel.size} Spiegel an${fehler.length ? " — Fehler: " + fehler.join(" | ") : ""}`);
   }
   const n = (await db.query("select count(*)::int n, sum(octet_length(value))::bigint b from public.app_state")).rows[0];
   log(`app_state: ${n.n} Schlüssel, ${(Number(n.b) / 1e6).toFixed(1)} MB — Welt in ${Math.round(performance.now() - t0)} ms`);

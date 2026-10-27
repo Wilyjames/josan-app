@@ -17,14 +17,14 @@
 //  Schreibvorgänge OHNE Nutzeraktion (P2: Boot + Ruhe, optional Rundgang).
 //
 //    node scripts/r33/boot-bank/bank.mjs [--rollen kraftstoff,lnb,master] [--rtt 250] [--bw 2e6]
-//        [--dist <dir>] [--neu-bauen] [--json <datei>] [--rundgang]
+//        [--dist <dir>] [--neu-bauen] [--json <datei>] [--rundgang] [--lesetuer staging]
 // ============================================================
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { execSync } from "node:child_process";
 import { chromium } from "playwright";
-import { weltBauen, KONTEN, PASSWORT } from "./welt.mjs";
+import { weltBauen, KONTEN, PASSWORT, LESETUER_STAGING } from "./welt.mjs";
 import { PgRest } from "./pgrest.mjs";
 
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
@@ -57,7 +57,7 @@ const PORT = server.address().port;
 const APP = `http://bank.staging.localhost:${PORT}/`;
 
 const groessen = arg("groessen") ? JSON.parse(fs.readFileSync(arg("groessen"), "utf8")) : {};
-const { db } = await weltBauen({ groessen, log: (s) => console.error("[welt] " + s) });
+const { db } = await weltBauen({ groessen, log: (s) => console.error("[welt] " + s), lesetuer: arg("lesetuer", "") === "staging" ? LESETUER_STAGING : null });
 const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
 
 // Welche RPCs schreiben? volatile und nicht nach Lesen benannt.
@@ -113,11 +113,12 @@ async function messen(drole) {
     const u = new URL(url);
     const k = decodeURIComponent((/key=(?:eq|in)\.([^&]+)/.exec(u.search) || [])[1] || u.pathname.replace(/^\/(rest|auth)\/v1\//, ""));
     let bodyKey = "";
-    try { const b = JSON.parse(r.postData() || "null"); const z = Array.isArray(b) ? b[0] : b; bodyKey = z ? String(z.key || z.p_key || (Array.isArray(z.p_keys) ? z.p_keys.slice(0, 3).join("+") : "")) : ""; } catch { /* kein JSON */ }
+    let nKeys = 0;
+    try { const b = JSON.parse(r.postData() || "null"); const z = Array.isArray(b) ? b[0] : b; nKeys = z && Array.isArray(z.p_keys) ? z.p_keys.length : 0; bodyKey = z ? String(z.key || z.p_key || (Array.isArray(z.p_keys) ? z.p_keys.slice(0, 3).join("+") : "")) : ""; } catch { /* kein JSON */ }
     const m = r.method();
     const schreibt = u.pathname.startsWith("/rest/v1/rpc/") ? istSchreibRpc(u.pathname.slice(13)) : u.pathname.startsWith("/rest/v1/") && m !== "GET" && m !== "HEAD";
     if (process.env.BANK_DEBUG && antwort.status >= 400) console.error("[debug]", antwort.status, m, url.slice(0, 120), String(r.headers().authorization || "").slice(0, 30), String(antwort.body).slice(0, 200));
-    const e = { k: (bodyKey && m !== "GET" ? k + "[" + bodyKey + "]" : k).slice(0, 90), m, s: Math.round(s), q: Math.round(q), e: t0 ? Math.round(performance.now() - t0) : -1, b: bytes, up: upBytes, db: Math.round(dbMs), st: antwort.status, schreibt, aktion };
+    const e = { k: (bodyKey && m !== "GET" ? k + "[" + bodyKey + "]" : k).slice(0, 90), m, s: Math.round(s), q: Math.round(q), e: t0 ? Math.round(performance.now() - t0) : -1, b: bytes, up: upBytes, db: Math.round(dbMs), st: antwort.status, schreibt, aktion, n: nKeys };
     reqs.push(e);
     if (schreibt && antwort.status < 300) schreib.push(e);
     return route.fulfill({ status: antwort.status, headers: { "content-type": "application/json", "access-control-allow-origin": "*", ...(antwort.headers || {}) }, body: antwort.body });
@@ -165,23 +166,47 @@ async function messen(drole) {
     reqs: bisMenue.sort((a, b) => a.s - b.s).map((x) => `${x.s}-${x.e} ${x.m === "GET" ? "" : x.m + " "}${x.k} ${x.b > 50000 ? Math.round(x.b / 1024) + "KB" : ""}`.trim()),
   };
   // Zwei Durchgänge: der erste darf Einmal-Nachzüge (erste Ableitung) tragen, der zweite muss 0 sein.
-  if (flag("rundgang")) aus.rundgang = [await rundgang(page, () => schreib.length, (a) => { aktion = a; }, schreib),
-    await rundgang(page, () => schreib.length, (a) => { aktion = a; }, schreib)];
+  // Ruhe je Ansicht: bis 1,2 s ohne neuen Request (höchstens 8 s) — späte Schreiber zählen zur Ansicht, die sie auslöste.
+  const ruhig = async () => { const bis = performance.now() + 8000; let n = -1; let seit = performance.now();
+    while (performance.now() < bis) { if (reqs.length !== n) { n = reqs.length; seit = performance.now(); } else if (performance.now() - seit > 1200) return; await new Promise((r) => setTimeout(r, 100)); } };
+  if (flag("rundgang")) {
+    const r1 = await rundgang(page, () => schreib.length, (a) => { aktion = a; }, schreib, ruhig);
+    // Der erste Durchgang endet auf irgendeinem Schirm (Mitarbeiter-Ansicht, Vollbild …):
+    // neu laden — die Sitzung bleibt — und den zweiten Start mitzählen (auch er: 0).
+    const n0 = schreib.length; aktion = "neustart";
+    await page.reload({ waitUntil: "domcontentloaded" }).catch(() => {});
+    await page.waitForSelector("nav.side-nav, .ma-nav", { timeout: 60000 }).catch(() => {});
+    await ruhig();
+    const neustart = schreib.slice(n0).map((x) => `${x.m} ${x.k}`);
+    const r2 = await rundgang(page, () => schreib.length, (a) => { aktion = a; }, schreib, ruhig);
+    aus.rundgang = [r1, { ...r2, neustart }];
+  }
+  // P4 : la porte kv_tabellen_lesen — combien d'appels, combien de clés par appel.
+  const tuer = reqs.filter((x) => /kv_tabellen_lesen/.test(x.k));
+  aus.tuer = { bis_menue: tuer.filter((x) => x.s >= 0 && x.s <= (ev.menue ?? 1e9)).length, bis_ruhe: tuer.filter((x) => x.s >= 0 && x.s <= (ev.ruhe ?? 1e9)).length,
+    gesamt: tuer.length, req_gesamt: reqs.length, schluessel: tuer.reduce((a, x) => a + (x.n || 1), 0) };
   await browser.close();
   return aus;
 }
 
 /** P2: alle Menüpunkte der Rolle nacheinander öffnen, ohne etwas anzufassen. */
-async function rundgang(page, zaehler, setzeAktion, schreib) {
+const NAV = "nav.side-nav button, nav.side-nav a, .ma-nav button";
+const navPunkte = (page) => page.evaluate((sel) => [...document.querySelectorAll(sel)]
+  .map((el, i) => ({ i, t: (el.innerText || el.getAttribute("aria-label") || "").trim().split("\n")[0] })).filter((x) => x.t && !/abmelden|logout/i.test(x.t)), NAV).catch(() => []);
+async function rundgang(page, zaehler, setzeAktion, schreib, ruhig) {
   const vor = zaehler();
-  const punkte = await page.evaluate(() => [...document.querySelectorAll("nav.side-nav button, nav.side-nav a, .ma-nav button")]
-    .map((el, i) => ({ i, t: (el.innerText || el.getAttribute("aria-label") || "").trim().split("\n")[0] })).filter((x) => x.t && !/abmelden|logout/i.test(x.t)));
+  let punkte = await navPunkte(page);
+  // Der letzte Punkt des vorigen Durchgangs kann das Menü verdecken (Vollbild, Dialog): Escape, dann erneut suchen.
+  for (let v = 0; !punkte.length && v < 3; v++) { await page.keyboard.press("Escape").catch(() => {}); await page.waitForTimeout(500); punkte = await navPunkte(page); }
   const je = [];
   for (const p of punkte) {
     const n0 = zaehler();
     setzeAktion("ansicht:" + p.t);
-    await page.evaluate((i) => { const el = [...document.querySelectorAll("nav.side-nav button, nav.side-nav a, .ma-nav button")][i]; if (el) el.click(); }, p.i).catch(() => {});
-    await page.waitForTimeout(1500);
+    // per Text, nicht per Index: Menüs mit aufklappenden Gruppen verschieben die Indizes.
+    await page.evaluate(({ sel, t, i }) => { const alle = [...document.querySelectorAll(sel)];
+      const el = alle.find((x) => (x.innerText || x.getAttribute("aria-label") || "").trim().split("\n")[0] === t) || alle[i]; if (el) el.click(); }, { sel: NAV, t: p.t, i: p.i }).catch(() => {});
+    await page.waitForTimeout(300);
+    await ruhig();
     const n1 = zaehler();
     if (n1 > n0) je.push({ ansicht: p.t, schreib: schreib.slice(n0, n1).map((x) => `${x.m} ${x.k}`) });
   }
