@@ -492,6 +492,16 @@ export function adresseGenau(s) {
     && /\b\d{5}\b\s+[A-Za-zÄÖÜäöüß]/.test(t);
 }
 
+/** R34 · U1 — le MÊME juge, dit au Kasten sans bloquer. « Mannheim
+ *  Hauptbahnhof » passait au Kasten sans un mot, puis la demande de carburant
+ *  la refusait. Rend "" quand l'adresse est vide ou genau. */
+export function adresseHinweis(s) {
+  const t = clean(s);
+  if (!t || adresseGenau(t)) return "";
+  const hatZahl = /\d/.test(t.split(/\b\d{5}\b/)[0] || "") || /\d/.test(t.split(",")[0] || "");
+  return hatZahl ? "Adresse unvollständig (Ort fehlt)" : "Adresse unvollständig (Straße fehlt)";
+}
+
 // n°76 — l'adresse d'EXEMPLE du refus. C'est une DONNÉE, pas une phrase : une
 // adresse allemande reste allemande dans les six langues, donc elle vit à côté
 // de la phrase traduite et non dedans.

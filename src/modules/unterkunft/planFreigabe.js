@@ -71,7 +71,20 @@ export function naechteDesDossiers(e) {
   const bis = clean(d.bis).slice(0, 10);
   if (!von || !bis) return null;
   return naechteRechnen({ tage: tageZwischen(von, bis).length,
-    nachtSchicht: d.nachtSchicht === true }).naechte;
+    nachtSchicht: d.nachtSchicht === true, anreiseVorabend: anreiseVorabendNoetig(d) }).naechte;
+}
+
+/** R34 · U1 — UN JOUR DE JOUR, UNE NUIT : LA VEILLE. Un logement demandé pour
+ *  une Schicht de jour isolée ne se compte pas « 0 Nächte » : il sert à dormir
+ *  sur place la veille. C'est le terme « Anreise am Vorabend » que
+ *  `naechteRechnen` connaît déjà — appliqué quand, sans lui, il n'y aurait
+ *  aucune nuit à chercher. */
+export function anreiseVorabendNoetig(e) {
+  const d = e || {};
+  if (d.nachtSchicht === true) return false;
+  const von = clean(d.von).slice(0, 10), bis = clean(d.bis).slice(0, 10);
+  if (!von || !bis) return false;
+  return naechteRechnen({ tage: tageZwischen(von, bis).length, nachtSchicht: false }).naechte === 0;
 }
 
 const zeitraum = (e) => {
@@ -285,7 +298,8 @@ export function sucheStart(eintrag, { ort = "", personen = 1 } = {}) {
   const e = eintrag || {};
   const ziel = clean(ort);
   const naechte = naechteDesDossiers(e);
-  const { anreise, abreise } = aufenthaltDaten({ von: e.von, naechte: naechte || 0 });
+  const { anreise, abreise } = aufenthaltDaten({ von: e.von, naechte: naechte || 0,
+    anreiseVorabend: e.naechte == null && anreiseVorabendNoetig(e) });
   const links = suchLinks({ ort: ziel, anreise, abreise, personen });
   const fehlt = !ziel ? "ort" : (links.length ? null : "naechte");
   return {
