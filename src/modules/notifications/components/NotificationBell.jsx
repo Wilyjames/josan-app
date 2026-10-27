@@ -50,8 +50,8 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   const wrapRef = useRef(null);const pf = usePostfach(who);const quittiert = quittProp && !pf.fremd;
   const { list, laedt, bereit, markGelesen, markAlleGelesen, bestaetigen, ablehnen, erinnern, refresh,
     markUngelesen, quittungZuruecknehmen, letzteLesemarkierungZuruecknehmen,
-    ablehnungGrundKorrigieren } =
-    useNotifications(who, { userId });
+    ablehnungGrundKorrigieren, lesemarkierungOffen } =
+    useNotifications(who, { userId, lesemarkierung: open && quittiert });
   const anzahl = zaehleUngelesen(list);
 
   // ------------------------------------------------------------
@@ -288,7 +288,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
               onAktion={handleAktion}
               onAlleGelesen={quittiert ? markAlleGelesen : null}
               onKorrigieren={korrigieren}
-              onLesemarkierungZurueck={lesemarkierungZurueck}
+              onLesemarkierungZurueck={lesemarkierungOffen ? lesemarkierungZurueck : null}
               onAufgeraeumt={quittiert && darfAufraeumen(who) ? refresh : null} toast={toast}
               onClose={() => setOpen(false)} />
           </div>
