@@ -13,7 +13,7 @@ Der KV (`app_state`) bleibt der Schreibweg und der Rückweg, bis der Inhaber das
 | Lesepfad (Client) | `src/data/kvTabellenLesen.js`, `src/supabase.js` (`get`, `getViele`) | Schlüssel einer offenen Domäne in `dual`/`tables` gehen über die Tür, alle anderen über `app_state` wie bisher |
 | Messung | `scripts/w4/lese-messung.mjs` | vor dem Einspielen: lässt sich der KV-Wert aus seinen Entitäten zusammensetzen? (nur lesend, nur Zahlen) |
 | Schalter | `scripts/w4/lese-schalter.mjs` | `status` (lesend) · `form` · `quittieren` · `schalten --modus dual\|tables\|kv` (nur Deploy-Agent, `--ref` + `--ja`) |
-| Bänke | `src/__tests__/w4/` | PGlite: jede Domäne × 5 Rollen, Lesen aus Tabelle == KV; Gardes; Skript-SQL. Unit: Client-Weg |
+| Bänke | `src/__tests__/w4/` | PGlite: jede Domäne × 16 Rollen (44 × 16, 1312 Fälle), Lesen aus Tabelle == KV, verweigert == verweigert; Gardes; Skript-SQL. Unit: Client-Weg |
 
 **Schalter:** `app_config.read_from["kvs:<domäne>"]` = `kv` (Standard) | `dual` | `tables`.
 Das Präfix `kvs:` ist Absicht: `read_from.chat`, `read_from.ln`, `read_from.kraftstoff` bezeichnen schon die
@@ -33,8 +33,14 @@ Anfrage). Ein **verweigerter** Schlüssel kommt seit Release 3.2 (`2026102707000
 `da = false` — eine Anfrage. Der Client merkt sich „eigen“ (`eigenGelesen`), damit die nächste Schreibung über
 `app_state_eigen_schreiben` geht. Nur wenn die Part-Abfrage fehlschlägt, fehlt die Zeile und der Client nimmt
 seinen gewöhnlichen Weg (`lib/kvEigen.js`).
-Bank: `w4-lese-tabellen-pglite` (Rollen mitarbeiter, verwaltung, lohn, einsatzleiter, administrator;
-`state:personalakte` und `state:lohnkosten` für den Mitarbeiter: 0 Zeilen auf beiden Wegen).
+Bank: `w4-lese-tabellen-pglite` — alle 16 Server-Rollen als echte Konten in `profiles`
+(15 Dispo-Profile über `drole` → `rolle_aus_drole` → `aktuelle_rollen`: master, chefin, teamleiter,
+einsatzleiter, unterkunft, fahrgemeinschaft, statistiker, projektmanager, lohn, kraftstoff, fuhrpark,
+verwaltung, material, lnb, qm; dazu der Mitarbeiter). 44 Domänen × 16 Rollen über 82 Werte = 1312 Fälle:
+Tabelle == KV (Wert, Version); verweigert → Part == `app_state_eigen_lesen` (Wert, Version) oder
+`verweigert` auf beiden Wegen; keine Rolle weicht ab. `state:personalakte` und `state:lohnkosten` für den
+Mitarbeiter: keine Werte auf beiden Wegen. Lesen über die Tür → Schreiben über die Part:
+`w4-lese-zeitbefunde-smoke-pglite`.
 
 Eigene RLS der Spiegeltabellen (Staging, Katalog gelesen) — betrifft den **direkten** REST-Zugriff, nicht die Tür:
 
