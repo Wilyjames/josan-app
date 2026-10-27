@@ -11962,9 +11962,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtAlsGelesen (src/modules/koordination/repository.js:1970)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtAlsGelesen (src/modules/koordination/repository.js:1979)",
    "tor": "koordinationRepository.berichtAlsGelesen",
-   "torOrt": "src/modules/koordination/repository.js:1970",
+   "torOrt": "src/modules/koordination/repository.js:1979",
    "eingabe": {
     "id": "vt2609-bericht-einsatzleiter-01",
     "akteur": "Marco Lenz",
@@ -12024,7 +12024,7 @@
      "porte": "koordinationRepository.berichtAlsGelesen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1999",
+     "zeile": "src/modules/koordination/repository.js:2008",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -12032,7 +12032,7 @@
      "porte": "koordinationRepository.berichtAlsGelesen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1539",
+     "zeile": "src/modules/koordination/repository.js:1548",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -12042,27 +12042,27 @@
      "porte": "koordinationRepository.berichtAlsGelesen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1530",
+     "zeile": "src/modules/koordination/repository.js:1539",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée par la même personne et le même profil, la porte rend le rapport tel quel : aucune écriture, aucune ligne de Verlauf, aucune cloche ; un second lecteur ajoute une ligne à leseHistorie mais pas de seconde cloche",
-     "quelle": "src/modules/koordination/repository.js:1539"
+     "quelle": "src/modules/koordination/repository.js:1548"
     },
     {
      "porte": "koordinationRepository.berichtAlsGelesen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1550",
+     "zeile": "src/modules/koordination/repository.js:1559",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "bericht_gelesen_markiert",
-     "quelle": "src/modules/koordination/repository.js:1550"
+     "quelle": "src/modules/koordination/repository.js:1559"
     },
     {
      "porte": "koordinationRepository.berichtAlsGelesen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1558",
+     "zeile": "src/modules/koordination/repository.js:1567",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -12116,9 +12116,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtAlsGelesen (src/modules/koordination/repository.js:1970)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtAlsGelesen (src/modules/koordination/repository.js:1979)",
    "tor": "koordinationRepository.berichtAlsGelesen",
-   "torOrt": "src/modules/koordination/repository.js:1970",
+   "torOrt": "src/modules/koordination/repository.js:1979",
    "eingabe": {
     "id": "vt2609-bericht-einsatzleiter-01",
     "akteur": "Jonas Reuter",
@@ -12153,7 +12153,7 @@
      "porte": "koordinationRepository.berichtAlsGelesen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1999",
+     "zeile": "src/modules/koordination/repository.js:2008",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Berichte lesen“ nicht schreiben",
@@ -12204,9 +12204,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtAlsGelesen (src/modules/koordination/repository.js:1970)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtAlsGelesen (src/modules/koordination/repository.js:1979)",
    "tor": "koordinationRepository.berichtAlsGelesen",
-   "torOrt": "src/modules/koordination/repository.js:1970",
+   "torOrt": "src/modules/koordination/repository.js:1979",
    "eingabe": {
     "id": "vt2609-bericht-einsatzleiter-01",
     "akteur": "Bettina Rau",
@@ -12222,7 +12222,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/koordination/repository.js:1549"
+      "clefQuelle": "src/modules/koordination/repository.js:1558"
      },
      {
       "was": "état final",
@@ -12252,14 +12252,14 @@
      "porte": "koordinationRepository.berichtAlsGelesen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1549",
+     "zeile": "src/modules/koordination/repository.js:1558",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1549"
+      "clefQuelle": "src/modules/koordination/repository.js:1558"
      },
      "endzustand": "leseHistorie porte les deux lecteurs (Marco Lenz puis Bettina Rau) ; gelesenAm/gelesenVon du premier conservés ; statut gelesen ; une seule cloche bericht_gelesen (la seconde, rejouée sur l'état frais, n'est plus un premier regard) ; deux lignes de Verlauf"
     }
@@ -12299,9 +12299,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtGelesen (src/modules/koordination/repository.js:1966)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtGelesen (src/modules/koordination/repository.js:1975)",
    "tor": "koordinationRepository.berichtGelesen",
-   "torOrt": "src/modules/koordination/repository.js:1966",
+   "torOrt": "src/modules/koordination/repository.js:1975",
    "eingabe": {
     "id": "vt2609-bericht-material-01",
     "akteur": "Marco Lenz",
@@ -12361,7 +12361,7 @@
      "porte": "koordinationRepository.berichtGelesen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1966",
+     "zeile": "src/modules/koordination/repository.js:1975",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -12369,7 +12369,7 @@
      "porte": "koordinationRepository.berichtGelesen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1539",
+     "zeile": "src/modules/koordination/repository.js:1548",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -12379,27 +12379,27 @@
      "porte": "koordinationRepository.berichtGelesen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1530",
+     "zeile": "src/modules/koordination/repository.js:1539",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée par la même personne et le même profil, la porte délègue à berichtAlsGelesen qui rend le rapport tel quel : aucune écriture, aucune ligne de Verlauf, aucune cloche",
-     "quelle": "src/modules/koordination/repository.js:1539"
+     "quelle": "src/modules/koordination/repository.js:1548"
     },
     {
      "porte": "koordinationRepository.berichtGelesen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1550",
+     "zeile": "src/modules/koordination/repository.js:1559",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "bericht_gelesen_markiert",
-     "quelle": "src/modules/koordination/repository.js:1550"
+     "quelle": "src/modules/koordination/repository.js:1559"
     },
     {
      "porte": "koordinationRepository.berichtGelesen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1558",
+     "zeile": "src/modules/koordination/repository.js:1567",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -12453,9 +12453,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtGelesen (src/modules/koordination/repository.js:1966)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtGelesen (src/modules/koordination/repository.js:1975)",
    "tor": "koordinationRepository.berichtGelesen",
-   "torOrt": "src/modules/koordination/repository.js:1966",
+   "torOrt": "src/modules/koordination/repository.js:1975",
    "eingabe": {
     "id": "vt2609-bericht-material-01",
     "akteur": "Marek Wolf",
@@ -12472,7 +12472,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung",
-    "quelle": "src/modules/koordination/repository.js:1528"
+    "quelle": "src/modules/koordination/repository.js:1537"
    },
    "lesen": [
     {
@@ -12490,11 +12490,11 @@
      "porte": "koordinationRepository.berichtGelesen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1528",
+     "zeile": "src/modules/koordination/repository.js:1537",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung",
-     "quelle": "src/modules/koordination/repository.js:1528",
+     "quelle": "src/modules/koordination/repository.js:1537",
      "sieht": false,
      "garde": "eigen"
     }
@@ -12541,9 +12541,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtGelesen (src/modules/koordination/repository.js:1966)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtGelesen (src/modules/koordination/repository.js:1975)",
    "tor": "koordinationRepository.berichtGelesen",
-   "torOrt": "src/modules/koordination/repository.js:1966",
+   "torOrt": "src/modules/koordination/repository.js:1975",
    "eingabe": {
     "id": "vt2609-bericht-material-01",
     "akteur": "Bettina Rau",
@@ -12589,7 +12589,7 @@
      "porte": "koordinationRepository.berichtGelesen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1549",
+     "zeile": "src/modules/koordination/repository.js:1558",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -12636,9 +12636,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtSpeichern (src/modules/koordination/repository.js:1959)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtSpeichern (src/modules/koordination/repository.js:1968)",
    "tor": "koordinationRepository.berichtSpeichern",
-   "torOrt": "src/modules/koordination/repository.js:1959",
+   "torOrt": "src/modules/koordination/repository.js:1968",
    "eingabe": {
     "abteilung": "einsatzleiter",
     "titel": "Tageslage 26.11. Einsatzleitung",
@@ -12717,7 +12717,7 @@
      "porte": "koordinationRepository.berichtSpeichern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1999",
+     "zeile": "src/modules/koordination/repository.js:2008",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -12725,7 +12725,7 @@
      "porte": "koordinationRepository.berichtSpeichern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1279",
+     "zeile": "src/modules/koordination/repository.js:1288",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -12735,27 +12735,27 @@
      "porte": "koordinationRepository.berichtSpeichern",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1238",
+     "zeile": "src/modules/koordination/repository.js:1247",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec la même clientRequestId elle rend le rapport déjà remonté ; rejouée avec l'id du rapport (correction) elle réécrit le même rapport, garde statut et pièces non nommés et ne crée aucun second rapport",
-     "quelle": "src/modules/koordination/repository.js:1204"
+     "quelle": "src/modules/koordination/repository.js:1213"
     },
     {
      "porte": "koordinationRepository.berichtSpeichern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1350",
+     "zeile": "src/modules/koordination/repository.js:1359",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "bericht_erstellt",
-     "quelle": "src/modules/koordination/repository.js:1350"
+     "quelle": "src/modules/koordination/repository.js:1359"
     },
     {
      "porte": "koordinationRepository.berichtSpeichern",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1369",
+     "zeile": "src/modules/koordination/repository.js:1378",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -12811,9 +12811,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtSpeichern (src/modules/koordination/repository.js:1959)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtSpeichern (src/modules/koordination/repository.js:1968)",
    "tor": "koordinationRepository.berichtSpeichern",
-   "torOrt": "src/modules/koordination/repository.js:1959",
+   "torOrt": "src/modules/koordination/repository.js:1968",
    "eingabe": {
     "abteilung": "einsatzleiter",
     "titel": "Tageslage 26.11. Einsatzleitung",
@@ -12855,7 +12855,7 @@
      "porte": "koordinationRepository.berichtSpeichern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1999",
+     "zeile": "src/modules/koordination/repository.js:2008",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -12908,9 +12908,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtSpeichern (src/modules/koordination/repository.js:1959)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtSpeichern (src/modules/koordination/repository.js:1968)",
    "tor": "koordinationRepository.berichtSpeichern",
-   "torOrt": "src/modules/koordination/repository.js:1959",
+   "torOrt": "src/modules/koordination/repository.js:1968",
    "eingabe": {
     "abteilung": "lohn",
     "titel": "Tageslage 26.11. Lohn",
@@ -12933,7 +12933,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/koordination/repository.js:1333"
+      "clefQuelle": "src/modules/koordination/repository.js:1342"
      },
      {
       "was": "état final",
@@ -12963,14 +12963,14 @@
      "porte": "koordinationRepository.berichtSpeichern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1333",
+     "zeile": "src/modules/koordination/repository.js:1342",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1333"
+      "clefQuelle": "src/modules/koordination/repository.js:1342"
      },
      "endzustand": "les deux rapports (Einsatzleitung et Lohn) sont dans state:koordination ; la seconde écriture, rejouée sur l'état frais, s'ajoute après la première ; deux lignes bericht_erstellt, six cloches bericht_gemeldet, rien de perdu"
     }
@@ -13010,9 +13010,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisation (src/modules/koordination/repository.js:1946)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisation (src/modules/koordination/repository.js:1955)",
    "tor": "koordinationRepository.todoOrganisation",
-   "torOrt": "src/modules/koordination/repository.js:1946",
+   "torOrt": "src/modules/koordination/repository.js:1955",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "organisationDeadline": "2026-11-30T00:00:00.000Z",
@@ -13071,7 +13071,7 @@
      "porte": "koordinationRepository.todoOrganisation",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1999",
+     "zeile": "src/modules/koordination/repository.js:2008",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -13079,7 +13079,7 @@
      "porte": "koordinationRepository.todoOrganisation",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:569",
+     "zeile": "src/modules/koordination/repository.js:575",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -13089,27 +13089,27 @@
      "porte": "koordinationRepository.todoOrganisation",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:561",
+     "zeile": "src/modules/koordination/repository.js:567",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée tant que l'organisation n'est pas akzeptiert, la porte repose la même organisation sans refus, écrit une seconde ligne de Verlauf et envoie une seconde cloche ; seule une organisation déjà akzeptiert est refusée (« Organisation bereits akzeptiert, erst zurückziehen »)",
-     "quelle": "src/modules/koordination/repository.js:569"
+     "quelle": "src/modules/koordination/repository.js:575"
     },
     {
      "porte": "koordinationRepository.todoOrganisation",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:616",
+     "zeile": "src/modules/koordination/repository.js:622",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "aufgabe_organisation_vorgeschlagen",
-     "quelle": "src/modules/koordination/repository.js:616"
+     "quelle": "src/modules/koordination/repository.js:622"
     },
     {
      "porte": "koordinationRepository.todoOrganisation",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:627",
+     "zeile": "src/modules/koordination/repository.js:633",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -13162,9 +13162,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisation (src/modules/koordination/repository.js:1946)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisation (src/modules/koordination/repository.js:1955)",
    "tor": "koordinationRepository.todoOrganisation",
-   "torOrt": "src/modules/koordination/repository.js:1946",
+   "torOrt": "src/modules/koordination/repository.js:1955",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "organisationDeadline": "2026-11-30T00:00:00.000Z",
@@ -13198,7 +13198,7 @@
      "porte": "koordinationRepository.todoOrganisation",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1999",
+     "zeile": "src/modules/koordination/repository.js:2008",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -13250,9 +13250,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisation (src/modules/koordination/repository.js:1946)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisation (src/modules/koordination/repository.js:1955)",
    "tor": "koordinationRepository.todoOrganisation",
-   "torOrt": "src/modules/koordination/repository.js:1946",
+   "torOrt": "src/modules/koordination/repository.js:1955",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "organisationDeadline": "2026-12-02T00:00:00.000Z",
@@ -13267,7 +13267,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/koordination/repository.js:606"
+      "clefQuelle": "src/modules/koordination/repository.js:612"
      },
      {
       "was": "état final",
@@ -13297,14 +13297,14 @@
      "porte": "koordinationRepository.todoOrganisation",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:606",
+     "zeile": "src/modules/koordination/repository.js:612",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:606"
+      "clefQuelle": "src/modules/koordination/repository.js:612"
      },
      "endzustand": "la seconde Frist (02.12) est rejouée sur l'état frais vorgeschlagen et remplace la première ; organisationDeadline finale 02.12 ; statusVerlauf n'a qu'une ligne offen→in_arbeit ; deux lignes de Verlauf et deux cloches chez le Teamleiter"
     }
@@ -13343,9 +13343,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationAkzeptieren (src/modules/koordination/repository.js:1947)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationAkzeptieren (src/modules/koordination/repository.js:1956)",
    "tor": "koordinationRepository.todoOrganisationAkzeptieren",
-   "torOrt": "src/modules/koordination/repository.js:1947",
+   "torOrt": "src/modules/koordination/repository.js:1956",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "basis": {
@@ -13403,7 +13403,7 @@
      "porte": "koordinationRepository.todoOrganisationAkzeptieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1999",
+     "zeile": "src/modules/koordination/repository.js:2008",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -13411,7 +13411,7 @@
      "porte": "koordinationRepository.todoOrganisationAkzeptieren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:749",
+     "zeile": "src/modules/koordination/repository.js:758",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -13421,27 +13421,27 @@
      "porte": "koordinationRepository.todoOrganisationAkzeptieren",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:738",
+     "zeile": "src/modules/koordination/repository.js:747",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une organisation déjà akzeptiert et datée, la porte rend la tâche telle quelle : aucune écriture, aucune seconde date, aucune seconde ligne de Verlauf, aucune seconde cloche",
-     "quelle": "src/modules/koordination/repository.js:756"
+     "quelle": "src/modules/koordination/repository.js:765"
     },
     {
      "porte": "koordinationRepository.todoOrganisationAkzeptieren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:765",
+     "zeile": "src/modules/koordination/repository.js:774",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "aufgabe_organisation_akzeptiert",
-     "quelle": "src/modules/koordination/repository.js:765"
+     "quelle": "src/modules/koordination/repository.js:774"
     },
     {
      "porte": "koordinationRepository.todoOrganisationAkzeptieren",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:773",
+     "zeile": "src/modules/koordination/repository.js:782",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -13494,9 +13494,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationAkzeptieren (src/modules/koordination/repository.js:1947)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationAkzeptieren (src/modules/koordination/repository.js:1956)",
    "tor": "koordinationRepository.todoOrganisationAkzeptieren",
-   "torOrt": "src/modules/koordination/repository.js:1947",
+   "torOrt": "src/modules/koordination/repository.js:1956",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "basis": {
@@ -13529,7 +13529,7 @@
      "porte": "koordinationRepository.todoOrganisationAkzeptieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1999",
+     "zeile": "src/modules/koordination/repository.js:2008",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -13581,9 +13581,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationAkzeptieren (src/modules/koordination/repository.js:1947)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationAkzeptieren (src/modules/koordination/repository.js:1956)",
    "tor": "koordinationRepository.todoOrganisationAkzeptieren",
-   "torOrt": "src/modules/koordination/repository.js:1947",
+   "torOrt": "src/modules/koordination/repository.js:1956",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "_zweitesOnglet": {
@@ -13597,7 +13597,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/koordination/repository.js:759"
+      "clefQuelle": "src/modules/koordination/repository.js:768"
      },
      {
       "was": "état final",
@@ -13627,14 +13627,14 @@
      "porte": "koordinationRepository.todoOrganisationAkzeptieren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:759",
+     "zeile": "src/modules/koordination/repository.js:768",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:759"
+      "clefQuelle": "src/modules/koordination/repository.js:768"
      },
      "endzustand": "l'organisation est akzeptiert une seule fois, avec la date de la première écriture ; la seconde, rejouée sur l'état frais, voit l'acceptation datée et rend la tâche sans écrire : une ligne de Verlauf, une cloche"
     }
@@ -13673,9 +13673,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoSpeichern (src/modules/koordination/repository.js:1944)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoSpeichern (src/modules/koordination/repository.js:1953)",
    "tor": "koordinationRepository.todoSpeichern",
-   "torOrt": "src/modules/koordination/repository.js:1944",
+   "torOrt": "src/modules/koordination/repository.js:1953",
    "eingabe": {
     "clientRequestId": "r-vt2609-aufg-einsatzleiter-01",
     "besitzerRolle": "einsatzleiter",
@@ -13744,7 +13744,7 @@
      "porte": "koordinationRepository.todoSpeichern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1999",
+     "zeile": "src/modules/koordination/repository.js:2008",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -13836,9 +13836,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoSpeichern (src/modules/koordination/repository.js:1944)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoSpeichern (src/modules/koordination/repository.js:1953)",
    "tor": "koordinationRepository.todoSpeichern",
-   "torOrt": "src/modules/koordination/repository.js:1944",
+   "torOrt": "src/modules/koordination/repository.js:1953",
    "eingabe": {
     "clientRequestId": "r-vt2609-aufg-einsatzleiter-01",
     "besitzerRolle": "einsatzleiter",
@@ -13881,7 +13881,7 @@
      "porte": "koordinationRepository.todoSpeichern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1999",
+     "zeile": "src/modules/koordination/repository.js:2008",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -13934,9 +13934,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoSpeichern (src/modules/koordination/repository.js:1944)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoSpeichern (src/modules/koordination/repository.js:1953)",
    "tor": "koordinationRepository.todoSpeichern",
-   "torOrt": "src/modules/koordination/repository.js:1944",
+   "torOrt": "src/modules/koordination/repository.js:1953",
    "eingabe": {
     "clientRequestId": "r-vt2609-aufg-lohn-01",
     "besitzerRolle": "lohn",
@@ -14037,9 +14037,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielSpeichern (src/modules/koordination/repository.js:1954)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielSpeichern (src/modules/koordination/repository.js:1963)",
    "tor": "koordinationRepository.zielSpeichern",
-   "torOrt": "src/modules/koordination/repository.js:1954",
+   "torOrt": "src/modules/koordination/repository.js:1963",
    "eingabe": {
     "periode": "woche",
     "datum": "2026-11-26",
@@ -14102,7 +14102,7 @@
      "porte": "koordinationRepository.zielSpeichern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1999",
+     "zeile": "src/modules/koordination/repository.js:2008",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -14110,7 +14110,7 @@
      "porte": "koordinationRepository.zielSpeichern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:904",
+     "zeile": "src/modules/koordination/repository.js:913",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -14120,27 +14120,27 @@
      "porte": "koordinationRepository.zielSpeichern",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:891",
+     "zeile": "src/modules/koordination/repository.js:900",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec l'id du Ziel (correction) elle réécrit le même Ziel sans doublon et garde statut et rôle non nommés ; rejouée sans id elle en crée un second",
-     "quelle": "src/modules/koordination/repository.js:891"
+     "quelle": "src/modules/koordination/repository.js:900"
     },
     {
      "porte": "koordinationRepository.zielSpeichern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:975",
+     "zeile": "src/modules/koordination/repository.js:984",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ziel_angelegt",
-     "quelle": "src/modules/koordination/repository.js:975"
+     "quelle": "src/modules/koordination/repository.js:984"
     },
     {
      "porte": "koordinationRepository.zielSpeichern",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:993",
+     "zeile": "src/modules/koordination/repository.js:1002",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -14193,9 +14193,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielSpeichern (src/modules/koordination/repository.js:1954)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielSpeichern (src/modules/koordination/repository.js:1963)",
    "tor": "koordinationRepository.zielSpeichern",
-   "torOrt": "src/modules/koordination/repository.js:1954",
+   "torOrt": "src/modules/koordination/repository.js:1963",
    "eingabe": {
     "periode": "woche",
     "datum": "2026-11-26",
@@ -14233,7 +14233,7 @@
      "porte": "koordinationRepository.zielSpeichern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1999",
+     "zeile": "src/modules/koordination/repository.js:2008",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
@@ -14283,9 +14283,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielSpeichern (src/modules/koordination/repository.js:1954)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielSpeichern (src/modules/koordination/repository.js:1963)",
    "tor": "koordinationRepository.zielSpeichern",
-   "torOrt": "src/modules/koordination/repository.js:1954",
+   "torOrt": "src/modules/koordination/repository.js:1963",
    "eingabe": {
     "periode": "tag",
     "datum": "2026-11-26",
@@ -14304,7 +14304,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/koordination/repository.js:962"
+      "clefQuelle": "src/modules/koordination/repository.js:971"
      },
      {
       "was": "état final",
@@ -14334,14 +14334,14 @@
      "porte": "koordinationRepository.zielSpeichern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:962",
+     "zeile": "src/modules/koordination/repository.js:971",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:962"
+      "clefQuelle": "src/modules/koordination/repository.js:971"
      },
      "endzustand": "les deux Ziele sont dans state:koordination (la seconde écriture, rejouée sur l'état frais, s'ajoute) ; deux lignes ziel_angelegt, une cloche ziel_zugewiesen chez le LN-Management et une chez l'Einsatzleitung, rien de perdu"
     }
@@ -43830,9 +43830,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtLoeschen (src/modules/koordination/repository.js:1988)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtLoeschen (src/modules/koordination/repository.js:1997)",
    "tor": "koordinationRepository.berichtLoeschen",
-   "torOrt": "src/modules/koordination/repository.js:1988",
+   "torOrt": "src/modules/koordination/repository.js:1997",
    "eingabe": {
     "id": "vt2609-bericht-statistiker-01",
     "grund": "LAUF 4, essai : Bericht doppelt eingereicht, das Duplikat wird gelöscht",
@@ -43891,7 +43891,7 @@
      "porte": "koordinationRepository.berichtLoeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1999",
+     "zeile": "src/modules/koordination/repository.js:2008",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -43899,7 +43899,7 @@
      "porte": "koordinationRepository.berichtLoeschen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1667",
+     "zeile": "src/modules/koordination/repository.js:1676",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -43909,21 +43909,21 @@
      "porte": "koordinationRepository.berichtLoeschen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1661",
+     "zeile": "src/modules/koordination/repository.js:1670",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte relit l'état, ne trouve plus le rapport, ne réécrit pas le magasin et laisse seulement une ligne bericht_geloescht {unbekannt: true} ; aucun refus",
-     "quelle": "src/modules/koordination/repository.js:1667"
+     "quelle": "src/modules/koordination/repository.js:1676"
     },
     {
      "porte": "koordinationRepository.berichtLoeschen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1668",
+     "zeile": "src/modules/koordination/repository.js:1677",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "bericht_geloescht",
-     "quelle": "src/modules/koordination/repository.js:1803"
+     "quelle": "src/modules/koordination/repository.js:1812"
     },
     {
      "porte": "koordinationRepository.berichtLoeschen",
@@ -43995,9 +43995,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoLoeschen (src/modules/koordination/repository.js:1953)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoLoeschen (src/modules/koordination/repository.js:1962)",
    "tor": "koordinationRepository.todoLoeschen",
-   "torOrt": "src/modules/koordination/repository.js:1953",
+   "torOrt": "src/modules/koordination/repository.js:1962",
    "eingabe": {
     "id": "vt2609-aufg-lohn-01",
     "grund": "LAUF 4, essai : Aufgabe doppelt zugewiesen, die zweite wird gelöscht",
@@ -44056,7 +44056,7 @@
      "porte": "koordinationRepository.todoLoeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1999",
+     "zeile": "src/modules/koordination/repository.js:2008",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -44064,14 +44064,14 @@
      "porte": "koordinationRepository.todoLoeschen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:825",
+     "zeile": "src/modules/koordination/repository.js:834",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Aufgabe nicht gefunden",
-      "quelle": "src/modules/koordination/repository.js:825"
+      "quelle": "src/modules/koordination/repository.js:834"
      },
      "gelesen": "une seule suppression, une seule ligne aufgabe_geloescht, une seule cloche aufgabe_geloescht chez la GF : le second appel ne trouve plus la tâche et refuse"
     },
@@ -44079,27 +44079,27 @@
      "porte": "koordinationRepository.todoLoeschen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:824",
+     "zeile": "src/modules/koordination/repository.js:833",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte relit l'état, ne trouve plus la tâche et refuse : aucune réécriture du magasin, aucune seconde ligne, aucune seconde cloche",
-     "quelle": "src/modules/koordination/repository.js:825"
+     "quelle": "src/modules/koordination/repository.js:834"
     },
     {
      "porte": "koordinationRepository.todoLoeschen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:857",
+     "zeile": "src/modules/koordination/repository.js:866",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "aufgabe_geloescht",
-     "quelle": "src/modules/koordination/repository.js:857"
+     "quelle": "src/modules/koordination/repository.js:866"
     },
     {
      "porte": "koordinationRepository.todoLoeschen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:872",
+     "zeile": "src/modules/koordination/repository.js:881",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -44167,9 +44167,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationZurueckziehen (src/modules/koordination/repository.js:1949)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationZurueckziehen (src/modules/koordination/repository.js:1958)",
    "tor": "koordinationRepository.todoOrganisationZurueckziehen",
-   "torOrt": "src/modules/koordination/repository.js:1949",
+   "torOrt": "src/modules/koordination/repository.js:1958",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "wer": "chefin",
@@ -44229,7 +44229,7 @@
      "porte": "koordinationRepository.todoOrganisationZurueckziehen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1999",
+     "zeile": "src/modules/koordination/repository.js:2008",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -44237,14 +44237,14 @@
      "porte": "koordinationRepository.todoOrganisationZurueckziehen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:661",
+     "zeile": "src/modules/koordination/repository.js:667",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Organisation ist nicht akzeptiert",
-      "quelle": "src/modules/koordination/repository.js:661"
+      "quelle": "src/modules/koordination/repository.js:667"
      },
      "gelesen": "un seul retrait, une seule ligne aufgabe_organisation_zurueckgezogen, une seule cloche aufgabe_organisation_zurueckgezogen chez l'Einsatzleitung : le second appel trouve l'organisation déjà vorgeschlagen et refuse"
     },
@@ -44252,27 +44252,27 @@
      "porte": "koordinationRepository.todoOrganisationZurueckziehen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:658",
+     "zeile": "src/modules/koordination/repository.js:664",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte relit l'état, voit que l'organisation n'est plus akzeptiert et refuse : aucune seconde ligne de Verlauf, aucune seconde cloche",
-     "quelle": "src/modules/koordination/repository.js:661"
+     "quelle": "src/modules/koordination/repository.js:667"
     },
     {
      "porte": "koordinationRepository.todoOrganisationZurueckziehen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:668",
+     "zeile": "src/modules/koordination/repository.js:674",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "aufgabe_organisation_zurueckgezogen",
-     "quelle": "src/modules/koordination/repository.js:668"
+     "quelle": "src/modules/koordination/repository.js:674"
     },
     {
      "porte": "koordinationRepository.todoOrganisationZurueckziehen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:678",
+     "zeile": "src/modules/koordination/repository.js:684",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -44334,9 +44334,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielLoeschen (src/modules/koordination/repository.js:1958)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielLoeschen (src/modules/koordination/repository.js:1967)",
    "tor": "koordinationRepository.zielLoeschen",
-   "torOrt": "src/modules/koordination/repository.js:1958",
+   "torOrt": "src/modules/koordination/repository.js:1967",
    "eingabe": {
     "id": "vt2609-ziel-fuhrpark-01",
     "grund": "LAUF 4, essai : Ziel für die falsche Woche gesetzt",
@@ -44395,7 +44395,7 @@
      "porte": "koordinationRepository.zielLoeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1999",
+     "zeile": "src/modules/koordination/repository.js:2008",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -44403,7 +44403,7 @@
      "porte": "koordinationRepository.zielLoeschen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1198",
+     "zeile": "src/modules/koordination/repository.js:1207",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -44413,21 +44413,21 @@
      "porte": "koordinationRepository.zielLoeschen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1193",
+     "zeile": "src/modules/koordination/repository.js:1202",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte relit l'état, ne trouve plus le Ziel, ne réécrit pas le magasin et laisse seulement une ligne ziel_geloescht {unbekannt: true} ; aucun refus, aucune cloche retirée une seconde fois",
-     "quelle": "src/modules/koordination/repository.js:1198"
+     "quelle": "src/modules/koordination/repository.js:1207"
     },
     {
      "porte": "koordinationRepository.zielLoeschen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1199",
+     "zeile": "src/modules/koordination/repository.js:1208",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ziel_geloescht",
-     "quelle": "src/modules/koordination/repository.js:1214"
+     "quelle": "src/modules/koordination/repository.js:1223"
     },
     {
      "porte": "koordinationRepository.zielLoeschen",
@@ -64401,9 +64401,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisation (src/modules/koordination/repository.js:1946)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisation (src/modules/koordination/repository.js:1955)",
    "tor": "koordinationRepository.todoOrganisation",
-   "torOrt": "src/modules/koordination/repository.js:1946",
+   "torOrt": "src/modules/koordination/repository.js:1955",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "organisationDeadline": "2026-11-30T00:00:00.000Z",
@@ -64484,9 +64484,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationAkzeptieren (src/modules/koordination/repository.js:1947)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationAkzeptieren (src/modules/koordination/repository.js:1956)",
    "tor": "koordinationRepository.todoOrganisationAkzeptieren",
-   "torOrt": "src/modules/koordination/repository.js:1947",
+   "torOrt": "src/modules/koordination/repository.js:1956",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "basis": {
@@ -67449,9 +67449,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtAlsGelesen (src/modules/koordination/repository.js:1970)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtAlsGelesen (src/modules/koordination/repository.js:1979)",
    "tor": "koordinationRepository.berichtWiederherstellen",
-   "torOrt": "src/modules/koordination/repository.js:1970",
+   "torOrt": "src/modules/koordination/repository.js:1979",
    "eingabe": {
     "id": "vt2609-bericht-einsatzleiter-01",
     "grund": "LAUF 4, essai : Bericht wieder in die Liste gestellt",
@@ -67518,9 +67518,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtGelesen (src/modules/koordination/repository.js:1966)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtGelesen (src/modules/koordination/repository.js:1975)",
    "tor": "koordinationRepository.berichtWiederherstellen",
-   "torOrt": "src/modules/koordination/repository.js:1966",
+   "torOrt": "src/modules/koordination/repository.js:1975",
    "eingabe": {
     "id": "vt2609-bericht-material-01",
     "grund": "LAUF 4, essai : Bericht wieder in die Liste gestellt",

@@ -1988,6 +1988,46 @@ export function darfAufgabeWiederoeffnen(wer) {
   return rechtOderStandard("sonder.koordination_ueber", r, KOORD_UEBER);
 }
 
+// ------------------------------------------------------------
+//  27.10.2026 · R3.3 (Entscheid du coordinateur) — UNE TÂCHE STORNIERT OU
+//  VERWORFEN QUI REVIENT SE DIT. Ceux qui l'avaient (l'Abteilung porteuse,
+//  `zugewiesenVon`) et celui qui l'a posée (`gesetztVon`) apprennent qu'elle
+//  est rouverte, avec le motif. UNE cloche par destinataire et par VORGANG :
+//  l'id porte le numéro du Wiederöffnen (`nr`), si bien qu'un double clic ne
+//  sonne pas deux fois et qu'un second Wiederöffnen, plus tard, sonne de
+//  nouveau.
+// ------------------------------------------------------------
+/** Le numéro du prochain Wiederöffnen de cette tâche (1, 2, …), lu dans son
+ *  histoire : chaque sortie d'un état final y a laissé sa ligne. */
+export function wiederoeffnenNr(t) {
+  const lauf = (t && Array.isArray(t.statusVerlauf)) ? t.statusVerlauf : [];
+  return lauf.filter((e) => e && AUFGABE_ENDZUSTAENDE.includes(e.von)
+    && !AUFGABE_ENDZUSTAENDE.includes(e.nach)).length + 1;
+}
+/** Les cloches d'un Wiederöffnen depuis storniert/verworfen. */
+export function aufgabeWiedergeoeffnetNotifs(t, { nr = 1, grund = "", wer = "", status = "offen" } = {}) {
+  const x = t || {};
+  const aid = clean(x.id);
+  if (!aid) return [];
+  const an = [];
+  for (const r of [x.besitzerRolle, x.zugewiesenVon, x.gesetztVon]) {
+    const k = clean(r);
+    if (k && !an.includes(k)) an.push(k);
+  }
+  const g = clean(grund);
+  const vorher = x.status === "verworfen" ? "verworfen" : "storniert";
+  return an.map((r) => ({
+    id: `aufgabe:${aid}:wiedergeoeffnet:${nr}:${r}`,
+    an: "dispo:" + r,
+    typ: "aufgabe_wiedergeoeffnet",
+    prioritaet: "wichtig",
+    titel: "Aufgabe wieder geöffnet",
+    text: `Aufgabe „${clean(x.titel) || "Aufgabe"}“ war ${vorher} und ist wieder offen (jetzt: ${status})`
+      + (g ? ` — ${g}` : "") + (clean(wer) ? ` · ${clean(wer)}` : "") + ".",
+    ziel: { view: "todos" },
+  }));
+}
+
 /** L'Endabnahme se défait par CELUI QUI L'A POSÉE (`geprueftVon`), ou plus
  *  haut, ou par le Teamleiter — le profil dont c'est l'écran (Überwachung).
  *  Le PORTEUR, lui, ne défait pas la validation d'un autre : c'est
