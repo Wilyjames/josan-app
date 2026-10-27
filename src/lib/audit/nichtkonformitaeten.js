@@ -107,6 +107,9 @@ export const NK_REFUS = {
   schon_gemeldet: "Diese Maßnahme ist bereits als erledigt gemeldet.",
   ohne_massnahme: "Noch keine Maßnahme erfasst: es gibt nichts, dessen Wirksamkeit geprüft werden könnte.",
   keine_korrektur_gemeldet: "Keine Korrektur gemeldet: erst wird die Maßnahme durchgeführt, dann ihre Wirksamkeit geprüft.",
+  // 27.10.2026 R3.3 Inhaber-Entscheid (Etappe 2, Punkt 3) : la verification
+  //  attend que TOUTES les mesures vivantes soient declarees faites.
+  massnahme_offen: "Noch nicht alle Maßnahmen sind erledigt gemeldet: die Wirksamkeit wird geprüft, wenn alle durchgeführt sind.",
   ohne_nachweis: "Ohne Nachweis: eine geprüfte Wirksamkeit ohne Beleg ist eine Behauptung.",
   wirksamkeit_offen: "Die Wirksamkeit ist nicht geprüft: das Dossier bleibt offen. Eine gemeldete Korrektur schließt nichts.",
   wirksamkeit_fehlgeschlagen: "Die geprüfte Maßnahme war nicht wirksam: das Dossier bleibt offen, bis eine neue Maßnahme wirkt.",
@@ -229,6 +232,21 @@ export function nkWirksamkeitVeraltet(n) {
     && txt(m.gemeldetAm) > am);
 }
 
+/** 27.10.2026 R3.3 — INHABER-ENTSCHEID (Etappe 2, point 3) : LA VERIFICATION
+ *  D EFFICACITE ATTEND QUE TOUTES LES MESURES SOIENT FAITES.
+ *
+ *  Le bouton de l ecran attendait deja que plus aucune mesure vivante ne soit
+ *  ouverte ; la file (`nk_wirksamkeit_offen`), le filtre « Wirksamkeit offen »
+ *  et la porte `wirksamkeitPruefen` se contentaient d UNE correction declaree.
+ *  Le Qualitaetsmanager etait donc appele a verifier un dossier sur lequel il
+ *  n avait pas de bouton. Une seule regle, ici, pour les quatre.
+ *  Vrai quand le dossier a au moins une mesure vivante et qu elles sont TOUTES
+ *  declarees faites. */
+export function nkAlleMassnahmenGemeldet(n) {
+  const lebend = liste(n && n.massnahmen).filter((m) => m && !m.zurueckgezogenAm);
+  return lebend.length > 0 && lebend.every((m) => m.gemeldetAm);
+}
+
 /** Le statut DÉRIVÉ d'un dossier. Il se lit, il ne se pose pas. */
 export function nkStatus(n) {
   if (!n || typeof n !== "object") return null;
@@ -298,7 +316,8 @@ export function nkOffeneSchritte(alle, { jetzt = null } = {}) {
     if (n.wirksamkeit && n.wirksamkeit.wirksam === true) continue;
     // R10 : une verification perimee rouvre la question — sinon une correction
     // declaree apres un NON n attendait plus personne.
-    if ((!n.wirksamkeit || nkWirksamkeitVeraltet(n)) && massnahmen.some((m) => m.gemeldetAm)) {
+    // R3.3 (Etappe 2, point 3) : TOUTES les mesures faites, pas une.
+    if ((!n.wirksamkeit || nkWirksamkeitVeraltet(n)) && nkAlleMassnahmenGemeldet(n)) {
       wirksamkeitOffen.push({ id: n.id, titel: clean(n.titel), ziel: n.ziel || null });
     }
     for (const m of massnahmen) {
@@ -797,6 +816,9 @@ const _nkRoh = {
       if (!massnahmen.length) return { refus: nkRefus("ohne_massnahme").refus };
       const gemeldet = massnahmen.filter((m) => m && m.gemeldetAm && !m.zurueckgezogenAm);
       if (!gemeldet.length) return { refus: nkRefus("keine_korrektur_gemeldet").refus };
+      // R3.3 (Etappe 2, point 3) : la porte attend, comme le bouton, que
+      // toutes les mesures vivantes soient declarees faites.
+      if (!nkAlleMassnahmenGemeldet(n)) return { refus: nkRefus("massnahme_offen").refus };
       // QUATRE YEUX, SIGNALÉS ET NON IMPOSÉS : l'app nomme le fait, l'humain
       // décide. Interdire bloquerait une maison de quatre personnes ; taire
       // rendrait la vérification sans valeur.
