@@ -5100,7 +5100,7 @@ function Dispo(props){
     //  quand il n'y a plus rien à décider. Un jugement qui dépend du moment
     //  où React se réveille n'est pas un jugement.
     // ------------------------------------------------------------
-    verdikt=tauschImPlan(JSON.parse(JSON.stringify(data.weeks[i])),r,ma.name);
+    verdikt=tauschImPlan(JSON.parse(JSON.stringify(data.weeks[i])),r,ma.name,{maId:ma.id,vonName:a.name,vonMaId:a.mitarbeiterId});
     if(!verdikt)throw new Error("Diese Schicht steht nicht mehr an ihrer Stelle im Plan");
     if(verdikt.grund===TAUSCH_REFUS.abgerechnet)
       throw new Error(`Diese Schicht ist bereits auf ${verdikt.wer} abgerechnet — ein Tausch würde nichts mehr ändern`);
@@ -13538,7 +13538,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
                   dictionnaire, le texte de l'homme n'en est pas une. */}
               <div className="antrag-d">{(()=>{const d=antragDetailTeile(a);
                 return <>{d.art?tt(d.art):""}{d.text}</>;})()}</div>
-              <div className="antrag-m">{new Date(a.erstellt).toLocaleDateString(activeLocale())}{a.betrag?` · ${euro(a.betrag)}`:""}{a.von?` · ${a.von} → ${a.bis||a.von}`:""}</div>{(st==="eingereicht"||st==="in_pruefung")&&<NachfassMarke eintrag={(nfRegarde||{})[a.id]} anker="antr.nachgefasst"/>}
+              <div className="antrag-m">{(a.erstellt||a.ts)?new Date(a.erstellt||a.ts).toLocaleDateString(activeLocale()):"—"}{a.betrag?` · ${euro(a.betrag)}`:""}{a.von?` · ${a.von} → ${a.bis||a.von}`:""}</div>{(st==="eingereicht"||st==="in_pruefung")&&<NachfassMarke eintrag={(nfRegarde||{})[a.id]} anker="antr.nachgefasst"/>}
               {/* Konzept Optimierung 08.08 §2.4/§3.3 — AVANT de décider, ce
                   que cette absence va toucher, et ce qu'on peut y faire.
                   Le motif médical ne quitte JAMAIS cet écran. */}
@@ -21474,7 +21474,7 @@ function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne,zurS
   const[bereich,setBereich]=useState(null); // null | "kraftstoff" | "ln" — monte le module v2
   // n°320 — ses ANTRÄGE : le nom porté par l'Antrag contre celui des
   // Stammdaten, deux saisies libres. Même clé que `buildAbsences`.
-  const meine=antraege.filter(a=>gleicherName(a.name,name)).sort((a,b)=>b.erstellt.localeCompare(a.erstellt));
+  const meine=antraege.filter(a=>gleicherName(a.name,name)).sort((a,b)=>String(b.erstellt||b.ts||"").localeCompare(String(a.erstellt||a.ts||"")));   // R3.3 : une absence de la Zeiterfassung n'avait pas d'« erstellt » — TypeError, écran du Mitarbeiter blanc
   // Wortlaut 24.07 : le Bereich LN s'ouvre à QUICONQUE répond d'un LN — le
   // Sakra, ou TOUTE L'ÉQUIPE quand la Schicht n'a pas de Sakra (avant :
   // istSakra seul → une équipe sans Sakra ne pouvait PAS déposer son LN).
