@@ -906,6 +906,12 @@
       "koerper:kv_dateien_lesbar(p_name text)",
       "koerper:kv_dateien_schreibbar(p_name text)"
     ],
+    "20261027030100": [
+      "koerper:profil_mitarbeiter_link_trg()"
+    ],
+    "20261027030200": [
+      "koerper:app_state_lese_urteil(p_key text)"
+    ],
     "20261027021000": [
       "enum:barem_strategie",
       "funktion:kvs_dokumentationen_stand(p_e jsonb)",

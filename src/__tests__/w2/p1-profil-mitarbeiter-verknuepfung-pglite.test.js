@@ -11,7 +11,9 @@
 //     explicitement est gardé ; eigene_mitarbeiter_id() rend la fiche ;
 //   ③ le script : trockenlauf compté par cas, --erwartet faux → rien,
 //     écriture → liens + sauvegarde + journal ; second passage refusé ;
-//     retour → null, sauvegarde retirée.
+//     retour → null, sauvegarde retirée ;
+//   ④ deux comptes sur une fiche, un seul connecté : le connecté est lié,
+//     l'autre reste sans lien ; réenregistrer le profil lié garde le lien.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
@@ -38,6 +40,8 @@ beforeAll(async () => {
   await db.exec(DECOR);
   for (const f of migrationsListe()) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
+  // la colonne de Supabase que le décor ne pose pas (le script la lit)
+  await db.exec("alter table auth.users add column if not exists last_sign_in_at timestamptz");
   for (const [name, sk] of [["P1 Eins", "r1"], ["P1 Zwei", "ma:r2"], ["P1 Drei", "r3"], ["P1 Vier", "r4"]])
     await q("insert into public.mitarbeiter (name, source_key) values ($1, $2)", [name, sk]);
   await q("update public.mitarbeiter set deleted_at = now() where source_key = 'r4'");
@@ -110,5 +114,33 @@ describe("P1 · le script des comptes existants", () => {
     await db.exec(P.ROLLBACK_SQL);
     expect(await link(1)).toBeNull();
     expect((await eins(`select to_regclass('${P.SICHERUNG}') t`)).t).toBeNull();
+  });
+
+  it("④ doublon, après le premier passage : le compte connecté est lié par --nachtrag, le lien survit", async () => {
+    // la Production le 27.10 : premier passage fait, un doublon dont un seul compte s'est connecté
+    await db.exec(P.anwendenSql({ erwartet: 2 }));
+    await q("update auth.users set last_sign_in_at = now() where id = $1", [U(3)]);
+    const fall = async () => Object.fromEntries((await q(P.trockenSql())).map((z) => [z.fall, z.n]));
+    const vor = await fall();
+    expect(vor).toMatchObject({ schon_richtig: 2, verknuepfen: 1, doppel_ungenutzt: 1 });
+    expect(vor.mehrdeutig).toBeUndefined();
+
+    expect(await fehler(db.exec(P.anwendenSql({ erwartet: 1 })))).toMatch(/déjà passée/);
+    await db.exec(P.anwendenSql({ erwartet: 1, sicherung: P.SICHERUNG_NACHTRAG }));
+    expect(await link(3)).toBe(await ma("r3"));
+    expect(await link(4)).toBeNull();
+
+    // réenregistrer les profils avec le même id KV ne déplace rien (20261027030100)
+    await q("update public.profiles set mitarbeiter_id = 'r3' where id = $1", [U(3)]);
+    expect(await link(3)).toBe(await ma("r3"));
+    await q("update public.profiles set mitarbeiter_id = 'r3' where id = $1", [U(4)]);
+    expect(await link(4)).toBeNull();
+
+    // chaque passage a son retour
+    await db.exec(P.rollbackSql(P.SICHERUNG_NACHTRAG));
+    expect(await link(3)).toBeNull();
+    expect(await link(1)).toBe(await ma("r1"));
+    await db.exec(P.ROLLBACK_SQL);
+    expect(await link(1)).toBeNull();
   });
 });
