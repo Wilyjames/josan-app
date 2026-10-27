@@ -327,10 +327,20 @@ describe("R20 · TRANSVERSAL koordination — concurrence, integrite, panne, rep
     // 29.09.2026 — D2 : `blockiert` rejoint `unzureichend` du côté des pas
     // qui EXIGENT leur motif (concept update 8). Le catalogue reste celui du
     // module ; ce banc nomme simplement ce que la porte demande.
-    for (const s of TODO_STATUS)
+    // 27.10.2026 R3.3 Inhaber-Entscheid : geprüft, storniert et verworfen
+    // sont des états FINAUX — on n'en sort que par le Wiederöffnen (motif,
+    // GF/Administrator). La boucle passe donc chaque état final, puis rouvre
+    // la tâche comme GF avec motif avant le suivant : la porte accepte
+    // toujours les neuf statuts du catalogue, aucun n'est retiré.
+    const ENDE = ["geprueft", "storniert", "verworfen"];
+    for (const s of TODO_STATUS) {
       await expect(koordinationRepository.todoStatus({ id: t.id, status: s,
         ...(s === "unzureichend" ? { nachbesserung: "Foto fehlt" } : {}),
         ...(s === "blockiert" ? { blockGrund: "Material fehlt" } : {}) })).resolves.toBeTruthy();
+      if (ENDE.includes(s))
+        await expect(koordinationRepository.todoStatus({ id: t.id, status: "offen",
+          rolle: "chefin", grund: "Banc : wieder öffnen" })).resolves.toBeTruthy();
+    }
     await expect(koordinationRepository.todoStatus({ id: t.id, status: "unzureichend" }))
       .rejects.toThrow(/nachzubessern/);
   });

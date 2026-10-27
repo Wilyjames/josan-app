@@ -1888,9 +1888,9 @@
     "konto": "p-vt2609-m10"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1638)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1659)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1638",
+   "torOrt": "src/modules/fuhrpark/repository.js:1659",
    "eingabe": {
     "maId": "m10",
     "maName": "Tobias Reim",
@@ -1926,7 +1926,7 @@
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1136",
+     "zeile": "src/modules/fuhrpark/repository.js:1143",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -1965,9 +1965,9 @@
     "konto": "p-vt2609-m10"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1638)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1659)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1638",
+   "torOrt": "src/modules/fuhrpark/repository.js:1659",
    "eingabe": {
     "maId": "m10",
     "maName": "Tobias Reim",
@@ -2027,7 +2027,7 @@
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1657",
+     "zeile": "src/modules/fuhrpark/repository.js:1678",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2035,7 +2035,7 @@
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1135",
+     "zeile": "src/modules/fuhrpark/repository.js:1142",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -2045,27 +2045,27 @@
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1149",
+     "zeile": "src/modules/fuhrpark/repository.js:1156",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répéter la demande en écrit une seconde (id neuf, nouvelle cloche, nouvelle ligne de Verlauf) : la porte n'est pas idempotente",
-     "quelle": "src/modules/fuhrpark/repository.js:1143"
+     "quelle": "src/modules/fuhrpark/repository.js:1150"
     },
     {
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1158",
+     "zeile": "src/modules/fuhrpark/repository.js:1165",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrzeug_anfrage_gestellt",
-     "quelle": "src/modules/fuhrpark/repository.js:1148"
+     "quelle": "src/modules/fuhrpark/repository.js:1155"
     },
     {
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1164",
+     "zeile": "src/modules/fuhrpark/repository.js:1171",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -2112,9 +2112,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1638)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1659)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1638",
+   "torOrt": "src/modules/fuhrpark/repository.js:1659",
    "eingabe": {
     "maId": "m10",
     "maName": "Tobias Reim",
@@ -2150,7 +2150,7 @@
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1657",
+     "zeile": "src/modules/fuhrpark/repository.js:1678",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -2201,9 +2201,9 @@
     "konto": "p-vt2609-m10"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1638)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1659)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1638",
+   "torOrt": "src/modules/fuhrpark/repository.js:1659",
    "eingabe": {
     "maId": "m02",
     "maName": "Emre Kaya",
@@ -2220,7 +2220,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1153"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1160"
      },
      {
       "was": "état final",
@@ -2250,14 +2250,14 @@
      "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1153",
+     "zeile": "src/modules/fuhrpark/repository.js:1160",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1153"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1160"
      },
      "endzustand": "les deux Anfragen (m10 et m02) sont offen dans state:fuhrpark ; la seconde, rejouée sur l'état frais, s'ajoute ; deux lignes fahrzeug_anfrage_gestellt"
     }
@@ -2297,9 +2297,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1645)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1666)",
    "tor": "fuhrparkRepository.panneMelden",
-   "torOrt": "src/modules/fuhrpark/repository.js:1645",
+   "torOrt": "src/modules/fuhrpark/repository.js:1666",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-05",
     "maId": "m01",
@@ -2367,7 +2367,7 @@
      "porte": "fuhrparkRepository.panneMelden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1657",
+     "zeile": "src/modules/fuhrpark/repository.js:1678",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2375,7 +2375,7 @@
      "porte": "fuhrparkRepository.panneMelden",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1384",
+     "zeile": "src/modules/fuhrpark/repository.js:1405",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -2385,27 +2385,27 @@
      "porte": "fuhrparkRepository.panneMelden",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1382",
+     "zeile": "src/modules/fuhrpark/repository.js:1403",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répéter la même panne en écrit une seconde (id neuf, nouvelle cloche, nouvelle ligne de Verlauf) : la porte n'est pas idempotente",
-     "quelle": "src/modules/fuhrpark/repository.js:1394"
+     "quelle": "src/modules/fuhrpark/repository.js:1415"
     },
     {
      "porte": "fuhrparkRepository.panneMelden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1425",
+     "zeile": "src/modules/fuhrpark/repository.js:1446",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "panne_gemeldet",
-     "quelle": "src/modules/fuhrpark/repository.js:1415"
+     "quelle": "src/modules/fuhrpark/repository.js:1436"
     },
     {
      "porte": "fuhrparkRepository.panneMelden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1431",
+     "zeile": "src/modules/fuhrpark/repository.js:1452",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -2460,9 +2460,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1645)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1666)",
    "tor": "fuhrparkRepository.panneMelden",
-   "torOrt": "src/modules/fuhrpark/repository.js:1645",
+   "torOrt": "src/modules/fuhrpark/repository.js:1666",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-05",
     "maId": "m01",
@@ -2499,7 +2499,7 @@
      "porte": "fuhrparkRepository.panneMelden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1657",
+     "zeile": "src/modules/fuhrpark/repository.js:1678",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -2550,9 +2550,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1645)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1666)",
    "tor": "fuhrparkRepository.panneMelden",
-   "torOrt": "src/modules/fuhrpark/repository.js:1645",
+   "torOrt": "src/modules/fuhrpark/repository.js:1666",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-05",
     "maId": "m01",
@@ -2570,7 +2570,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1404"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1425"
      },
      {
       "was": "état final",
@@ -2600,14 +2600,14 @@
      "porte": "fuhrparkRepository.panneMelden",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1404",
+     "zeile": "src/modules/fuhrpark/repository.js:1425",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1404"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1425"
      },
      "endzustand": "les deux pannes (Reifendruck, Motorkontrollleuchte) sont au dossier du véhicule, chacune en panneStatus gemeldet : la seconde écriture, rejouée sur l'état frais, s'ajoute ; deux lignes panne_gemeldet"
     }
@@ -2647,9 +2647,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1928)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1956)",
    "tor": "koordinationRepository.zielRueckmelden",
-   "torOrt": "src/modules/koordination/repository.js:1928",
+   "torOrt": "src/modules/koordination/repository.js:1956",
    "eingabe": {
     "id": "vt2609-ziel-einsatzleiter-01",
     "wer": "einsatzleiter",
@@ -2709,7 +2709,7 @@
      "porte": "koordinationRepository.zielRueckmelden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1971",
+     "zeile": "src/modules/koordination/repository.js:1999",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2717,14 +2717,14 @@
      "porte": "koordinationRepository.zielRueckmelden",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1000",
+     "zeile": "src/modules/koordination/repository.js:1028",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Rückmeldung liegt bereits vor — sie wartet auf Prüfung",
-      "quelle": "src/modules/koordination/repository.js:1005"
+      "quelle": "src/modules/koordination/repository.js:1033"
      },
      "gelesen": "une seule Rückmeldung, une seule ligne ziel_gemeldet, une seule cloche ziel_rueckmeldung chez le Teamleiter : le second appel trouve le Ziel déjà gemeldet et refuse"
     },
@@ -2732,27 +2732,27 @@
      "porte": "koordinationRepository.zielRueckmelden",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:997",
+     "zeile": "src/modules/koordination/repository.js:1025",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte relit l'état, voit status gemeldet et refuse : gemeldetAm n'est pas redaté, aucune seconde ligne, aucune seconde cloche",
-     "quelle": "src/modules/koordination/repository.js:1005"
+     "quelle": "src/modules/koordination/repository.js:1033"
     },
     {
      "porte": "koordinationRepository.zielRueckmelden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1017",
+     "zeile": "src/modules/koordination/repository.js:1045",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ziel_gemeldet",
-     "quelle": "src/modules/koordination/repository.js:1017"
+     "quelle": "src/modules/koordination/repository.js:1045"
     },
     {
      "porte": "koordinationRepository.zielRueckmelden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1024",
+     "zeile": "src/modules/koordination/repository.js:1052",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -2805,9 +2805,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1928)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1956)",
    "tor": "koordinationRepository.zielRueckmelden",
-   "torOrt": "src/modules/koordination/repository.js:1928",
+   "torOrt": "src/modules/koordination/repository.js:1956",
    "eingabe": {
     "id": "vt2609-ziel-einsatzleiter-01",
     "wer": "einsatzleiter",
@@ -2824,7 +2824,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur die betroffene Abteilung kann dieses Ziel melden",
-    "quelle": "src/modules/koordination/repository.js:1000"
+    "quelle": "src/modules/koordination/repository.js:1028"
    },
    "lesen": [
     {
@@ -2842,11 +2842,11 @@
      "porte": "koordinationRepository.zielRueckmelden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1971",
+     "zeile": "src/modules/koordination/repository.js:1999",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur die betroffene Abteilung kann dieses Ziel melden",
-     "quelle": "src/modules/koordination/repository.js:1000",
+     "quelle": "src/modules/koordination/repository.js:1028",
      "sieht": true,
      "garde": "eigen"
     }
@@ -2892,9 +2892,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1928)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1956)",
    "tor": "koordinationRepository.zielRueckmelden",
-   "torOrt": "src/modules/koordination/repository.js:1928",
+   "torOrt": "src/modules/koordination/repository.js:1956",
    "eingabe": {
     "id": "vt2609-ziel-einsatzleiter-01",
     "wer": "chefin",
@@ -2906,13 +2906,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Rückmeldung liegt bereits vor — sie wartet auf Prüfung",
-    "quelle": "src/modules/koordination/repository.js:1005",
+    "quelle": "src/modules/koordination/repository.js:1033",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/koordination/repository.js:1014"
+      "clefQuelle": "src/modules/koordination/repository.js:1042"
      },
      {
       "was": "état final",
@@ -2942,16 +2942,16 @@
      "porte": "koordinationRepository.zielRueckmelden",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1014",
+     "zeile": "src/modules/koordination/repository.js:1042",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Rückmeldung liegt bereits vor — sie wartet auf Prüfung",
-     "quelle": "src/modules/koordination/repository.js:1005",
+     "quelle": "src/modules/koordination/repository.js:1033",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1014"
+      "clefQuelle": "src/modules/koordination/repository.js:1042"
      },
      "endzustand": "le Ziel est gemeldet une seule fois (note et auteur du premier) ; la seconde écriture, rejouée sur l'état frais, voit le Ziel déjà gemeldet et est refusée"
     }
@@ -2990,9 +2990,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1929)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1957)",
    "tor": "koordinationRepository.zielStatus",
-   "torOrt": "src/modules/koordination/repository.js:1929",
+   "torOrt": "src/modules/koordination/repository.js:1957",
    "eingabe": {
     "id": "vt2609-ziel-einsatzleiter-01",
     "status": "erreicht",
@@ -3053,7 +3053,7 @@
      "porte": "koordinationRepository.zielStatus",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1971",
+     "zeile": "src/modules/koordination/repository.js:1999",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3061,7 +3061,7 @@
      "porte": "koordinationRepository.zielStatus",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1071",
+     "zeile": "src/modules/koordination/repository.js:1099",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -3071,27 +3071,27 @@
      "porte": "koordinationRepository.zielStatus",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1054",
+     "zeile": "src/modules/koordination/repository.js:1082",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même verdict elle ne refuse pas : elle réécrit le Ziel, redate entschiedenAm, ajoute une ligne de Verlauf ; la date de première atteinte erreichtAm ne bouge jamais (l.986-987)",
-     "quelle": "src/modules/koordination/repository.js:1106"
+     "quelle": "src/modules/koordination/repository.js:1134"
     },
     {
      "porte": "koordinationRepository.zielStatus",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1128",
+     "zeile": "src/modules/koordination/repository.js:1156",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ziel_status_geaendert",
-     "quelle": "src/modules/koordination/repository.js:1128"
+     "quelle": "src/modules/koordination/repository.js:1156"
     },
     {
      "porte": "koordinationRepository.zielStatus",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1147",
+     "zeile": "src/modules/koordination/repository.js:1175",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -3146,9 +3146,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1929)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1957)",
    "tor": "koordinationRepository.zielStatus",
-   "torOrt": "src/modules/koordination/repository.js:1929",
+   "torOrt": "src/modules/koordination/repository.js:1957",
    "eingabe": {
     "id": "vt2609-ziel-einsatzleiter-01",
     "status": "erreicht",
@@ -3166,7 +3166,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur wer das Ziel gesetzt hat, kann es prüfen",
-    "quelle": "src/modules/koordination/repository.js:1071"
+    "quelle": "src/modules/koordination/repository.js:1099"
    },
    "lesen": [
     {
@@ -3184,11 +3184,11 @@
      "porte": "koordinationRepository.zielStatus",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1971",
+     "zeile": "src/modules/koordination/repository.js:1999",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur wer das Ziel gesetzt hat, kann es prüfen",
-     "quelle": "src/modules/koordination/repository.js:1071",
+     "quelle": "src/modules/koordination/repository.js:1099",
      "sieht": false,
      "garde": "eigen"
     }
@@ -3236,9 +3236,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1929)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1957)",
    "tor": "koordinationRepository.zielStatus",
-   "torOrt": "src/modules/koordination/repository.js:1929",
+   "torOrt": "src/modules/koordination/repository.js:1957",
    "eingabe": {
     "id": "vt2609-ziel-einsatzleiter-01",
     "status": "verfehlt",
@@ -3255,7 +3255,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/koordination/repository.js:1114"
+      "clefQuelle": "src/modules/koordination/repository.js:1142"
      },
      {
       "was": "état final",
@@ -3285,14 +3285,14 @@
      "porte": "koordinationRepository.zielStatus",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1114",
+     "zeile": "src/modules/koordination/repository.js:1142",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1114"
+      "clefQuelle": "src/modules/koordination/repository.js:1142"
      },
      "endzustand": "le dernier verdict l'emporte : statut final verfehlt (entschiedenAm/Von de la seconde), mais erreichtAm/erreichtVon de la première atteinte restent sur le Ziel (le passé ne se réécrit pas, S74) ; deux lignes de Verlauf (offen→erreicht, erreicht→verfehlt), une cloche ziel_bewertet remplacée par son id fixe"
     }
@@ -5172,9 +5172,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:2077)",
+   "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:2093)",
    "tor": "baustelleCascade.verwaisteBaustellendatenBereinigen",
-   "torOrt": "src/lib/baustelleCascade.js:2077",
+   "torOrt": "src/lib/baustelleCascade.js:2093",
    "eingabe": {
     "weeks": "props.data?.weeks — les semaines ACTUELLEMENT CHARGÉES par l'écran au moment du clic (DiagnoseView.jsx:902), pas nécessairement toute l'histoire du plan",
     "wer": "Wilfrid Nya"
@@ -5226,7 +5226,7 @@
      "porte": "baustelleCascade.verwaisteBaustellendatenBereinigen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/baustelleCascade.js:2077",
+     "zeile": "src/lib/baustelleCascade.js:2093",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -5234,7 +5234,7 @@
      "porte": "baustelleCascade.verwaisteBaustellendatenBereinigen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/baustelleCascade.js:825",
+     "zeile": "src/lib/baustelleCascade.js:841",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -5244,7 +5244,7 @@
      "porte": "baustelleCascade.verwaisteBaustellendatenBereinigen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/baustelleCascade.js:828",
+     "zeile": "src/lib/baustelleCascade.js:844",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "Rejouer le geste juste après un premier passage réussi ne trouve plus de candidat (ils ont déjà été retirés de tous les magasins scannés) : la porte rend { namen:[], kaesten:0, bereiche:0, dateien:0 } sans écrire de seconde ligne de journal ni de second backup.",
@@ -5254,7 +5254,7 @@
      "porte": "baustelleCascade.verwaisteBaustellendatenBereinigen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/baustelleCascade.js:109",
+     "zeile": "src/lib/baustelleCascade.js:111",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "baustelle_geloescht (ou baustelle_teilweise_geloescht si une branche a échoué ou si l'état des tables est inconnu)",
@@ -5326,9 +5326,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:2077)",
+   "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:2093)",
    "tor": "baustelleCascade.verwaisteBaustellendatenBereinigen",
-   "torOrt": "src/lib/baustelleCascade.js:2077",
+   "torOrt": "src/lib/baustelleCascade.js:2093",
    "eingabe": {
     "weeks": "props.data?.weeks — les semaines ACTUELLEMENT CHARGÉES par l'écran au moment du clic (DiagnoseView.jsx:902), pas nécessairement toute l'histoire du plan",
     "wer": "Marek Wolf",
@@ -5339,7 +5339,7 @@
      "filter": {
       "key": "eq.backup:admin_reset:latest"
      },
-     "quelle": "src/lib/baustelleCascade.js:2113"
+     "quelle": "src/lib/baustelleCascade.js:2129"
     }
    },
    "erwartet": {
@@ -5363,7 +5363,7 @@
      "porte": "baustelleCascade.verwaisteBaustellendatenBereinigen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/baustelleCascade.js:2082",
+     "zeile": "src/lib/baustelleCascade.js:2098",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur die Administration darf Baustellendaten vollständig löschen.",
@@ -5413,9 +5413,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:2077)",
+   "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:2093)",
    "tor": "baustelleCascade.verwaisteBaustellendatenBereinigen",
-   "torOrt": "src/lib/baustelleCascade.js:2077",
+   "torOrt": "src/lib/baustelleCascade.js:2093",
    "eingabe": {
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-27|master|passage|baustelleCascade.verwaisteBaustellendatenBereinigen#kontrolle"
@@ -5428,7 +5428,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: backup:admin_reset:latest",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/lib/baustelleCascade.js:2113"
+      "clefQuelle": "src/lib/baustelleCascade.js:2129"
      },
      {
       "was": "état final",
@@ -5458,14 +5458,14 @@
      "porte": "baustelleCascade.verwaisteBaustellendatenBereinigen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/baustelleCascade.js:2113",
+     "zeile": "src/lib/baustelleCascade.js:2129",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: backup:admin_reset:latest",
-      "clefQuelle": "src/lib/baustelleCascade.js:2113"
+      "clefQuelle": "src/lib/baustelleCascade.js:2129"
      },
      "endzustand": "Pas un objet versionné : la liste de candidats est recalculée en lecture à chaque appel depuis les magasins réels ; un second onglet ouvert avant le passage verrait le même effet que `doppel` ci-dessus, pas une collision de version nommée (aucun champ `version` n'est comparé dans ce chemin)."
     }
@@ -10533,9 +10533,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2332)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2359)",
    "tor": "unterkunft.problemMelden",
-   "torOrt": "src/modules/unterkunft/repository.js:2332",
+   "torOrt": "src/modules/unterkunft/repository.js:2359",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
     "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
@@ -10547,7 +10547,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Beschreibung ist Pflicht.",
-    "quelle": "src/modules/unterkunft/repository.js:2341"
+    "quelle": "src/modules/unterkunft/repository.js:2368"
    },
    "lesen": [
     {
@@ -10569,7 +10569,7 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "refus",
      "motif": "Beschreibung ist Pflicht.",
-     "quelle": "src/modules/unterkunft/repository.js:2341",
+     "quelle": "src/modules/unterkunft/repository.js:2368",
      "erwartung": "G1 : le texte EST le motif, et il est exigé. Texte vide ou blanc : la porte JETTE « Beschreibung ist Pflicht. » avant toute écriture, donc ni Verlauf ni cloche ; l'écran demande d'ailleurs le champ en obligatoire (pflicht: true, App.jsx:19633). C'est le seul refus que cette porte sache prononcer."
     }
    ],
@@ -10604,9 +10604,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2332)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2359)",
    "tor": "unterkunft.problemMelden",
-   "torOrt": "src/modules/unterkunft/repository.js:2332",
+   "torOrt": "src/modules/unterkunft/repository.js:2359",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
     "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
@@ -10667,7 +10667,7 @@
      "porte": "unterkunft.problemMelden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2332",
+     "zeile": "src/modules/unterkunft/repository.js:2359",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -10675,27 +10675,27 @@
      "porte": "unterkunft.problemMelden",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2342",
+     "zeile": "src/modules/unterkunft/repository.js:2369",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "defaut : le même problème signalé deux fois est écrit deux fois. Pas de clé déterministe (contrairement à la règle 19 de la maison, suivie par exemple par nichtPlanbarGlockeId chez verwaltung), pas de fenêtre de temps, pas de comparaison de texte. Une pression répétée du bouton remplit la cloche des trois profils.",
-     "quelle": "src/modules/unterkunft/repository.js:2118"
+     "quelle": "src/modules/unterkunft/repository.js:2145"
     },
     {
      "porte": "unterkunft.problemMelden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2343",
+     "zeile": "src/modules/unterkunft/repository.js:2370",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "problem_gemeldet",
-     "quelle": "src/modules/unterkunft/repository.js:2115"
+     "quelle": "src/modules/unterkunft/repository.js:2142"
     },
     {
      "porte": "unterkunft.problemMelden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2346",
+     "zeile": "src/modules/unterkunft/repository.js:2373",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -10752,9 +10752,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2332)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2359)",
    "tor": "unterkunft.problemMelden",
-   "torOrt": "src/modules/unterkunft/repository.js:2332",
+   "torOrt": "src/modules/unterkunft/repository.js:2359",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
     "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
@@ -10784,7 +10784,7 @@
      "porte": "unterkunft.problemMelden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2339",
+     "zeile": "src/modules/unterkunft/repository.js:2366",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.",
@@ -10836,9 +10836,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2332)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2359)",
    "tor": "unterkunft.problemMelden",
-   "torOrt": "src/modules/unterkunft/repository.js:2332",
+   "torOrt": "src/modules/unterkunft/repository.js:2359",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
     "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
@@ -11037,7 +11037,7 @@
     "anker": [
      "unterkunft.uebersicht.nachfassen.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftUebersicht.jsx:780 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.nachfassBestaetigen : ansicht « unterkunft », chemin « Unterkunft › Übersicht › ⏰ Noch aktuell »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftUebersicht.jsx:767 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.nachfassBestaetigen : ansicht « unterkunft », chemin « Unterkunft › Übersicht › ⏰ Noch aktuell »"
    },
    "funktion": [
     "U|unterkunft-uebersicht|uu-r4"
@@ -11115,7 +11115,7 @@
     "anker": [
      "unterkunft.uebersicht.nachfassen.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftUebersicht.jsx:780 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.nachfassBestaetigen : ansicht « unterkunft », chemin « Unterkunft › Übersicht › ⏰ Noch aktuell »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftUebersicht.jsx:767 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.nachfassBestaetigen : ansicht « unterkunft », chemin « Unterkunft › Übersicht › ⏰ Noch aktuell »"
    },
    "funktion": [
     "U|unterkunft-uebersicht|uu-r4"
@@ -11217,7 +11217,7 @@
     "anker": [
      "unterkunft.uebersicht.nachfassen.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftUebersicht.jsx:780 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.nachfassBestaetigen : ansicht « unterkunft », chemin « Unterkunft › Übersicht › ⏰ Noch aktuell »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftUebersicht.jsx:767 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.nachfassBestaetigen : ansicht « unterkunft », chemin « Unterkunft › Übersicht › ⏰ Noch aktuell »"
    },
    "funktion": [
     "U|unterkunft-uebersicht|uu-r4"
@@ -14212,9 +14212,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:2077)",
+   "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:2093)",
    "tor": "baustelleCascade.verwaisteBaustellendatenBereinigen",
-   "torOrt": "src/lib/baustelleCascade.js:2077",
+   "torOrt": "src/lib/baustelleCascade.js:2093",
    "eingabe": {
     "weeks": "props.data?.weeks — les semaines ACTUELLEMENT CHARGÉES par l'écran au moment du clic (DiagnoseView.jsx:902), pas nécessairement toute l'histoire du plan",
     "wer": "Wilfrid Nya",
@@ -14225,7 +14225,7 @@
      "filter": {
       "key": "eq.backup:admin_reset:latest"
      },
-     "quelle": "src/lib/baustelleCascade.js:2113"
+     "quelle": "src/lib/baustelleCascade.js:2129"
     }
    },
    "erwartet": {
@@ -14249,7 +14249,7 @@
      "porte": "baustelleCascade.verwaisteBaustellendatenBereinigen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/baustelleCascade.js:2082",
+     "zeile": "src/lib/baustelleCascade.js:2098",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Nur die Administration darf Baustellendaten vollständig löschen.",
@@ -14390,9 +14390,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2332)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2359)",
    "tor": "unterkunft.problemMelden",
-   "torOrt": "src/modules/unterkunft/repository.js:2332",
+   "torOrt": "src/modules/unterkunft/repository.js:2359",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
     "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
@@ -14421,7 +14421,7 @@
      "porte": "unterkunft.problemMelden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2339",
+     "zeile": "src/modules/unterkunft/repository.js:2366",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.",
@@ -15020,9 +15020,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielLoeschen (src/modules/koordination/repository.js:1930)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielLoeschen (src/modules/koordination/repository.js:1958)",
    "tor": "koordinationRepository.zielLoeschen",
-   "torOrt": "src/modules/koordination/repository.js:1930",
+   "torOrt": "src/modules/koordination/repository.js:1958",
    "eingabe": {
     "id": "vt2609-ziel-fuhrpark-01",
     "grund": "LAUF 4, essai : Ziel für die falsche Woche gesetzt",
@@ -15056,7 +15056,7 @@
      "porte": "koordinationRepository.zielLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1971",
+     "zeile": "src/modules/koordination/repository.js:1999",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
@@ -15104,9 +15104,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielSpeichern (src/modules/koordination/repository.js:1926)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielSpeichern (src/modules/koordination/repository.js:1954)",
    "tor": "koordinationRepository.zielSpeichern",
-   "torOrt": "src/modules/koordination/repository.js:1926",
+   "torOrt": "src/modules/koordination/repository.js:1954",
    "eingabe": {
     "periode": "woche",
     "datum": "2026-11-26",
@@ -15144,7 +15144,7 @@
      "porte": "koordinationRepository.zielSpeichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1971",
+     "zeile": "src/modules/koordination/repository.js:1999",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
@@ -17246,9 +17246,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielLoeschen (src/modules/koordination/repository.js:1930)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielLoeschen (src/modules/koordination/repository.js:1958)",
    "tor": "koordinationRepository.zielLoeschen",
-   "torOrt": "src/modules/koordination/repository.js:1930",
+   "torOrt": "src/modules/koordination/repository.js:1958",
    "eingabe": {
     "id": "vt2609-ziel-fuhrpark-01",
     "grund": "",
@@ -17264,7 +17264,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund der Löschung ist Pflicht",
-    "quelle": "src/modules/koordination/repository.js:1178"
+    "quelle": "src/modules/koordination/repository.js:1206"
    },
    "lesen": [
     {
@@ -17282,11 +17282,11 @@
      "porte": "koordinationRepository.zielLoeschen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1178",
+     "zeile": "src/modules/koordination/repository.js:1206",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund der Löschung ist Pflicht",
-     "quelle": "src/modules/koordination/repository.js:1178"
+     "quelle": "src/modules/koordination/repository.js:1206"
     }
    ],
    "deckt": [
@@ -17320,9 +17320,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielLoeschen (src/modules/koordination/repository.js:1930)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielLoeschen (src/modules/koordination/repository.js:1958)",
    "tor": "koordinationRepository.zielLoeschen",
-   "torOrt": "src/modules/koordination/repository.js:1930",
+   "torOrt": "src/modules/koordination/repository.js:1958",
    "eingabe": {
     "id": "vt2609-ziel-fuhrpark-01",
     "grund": "LAUF 4, essai : Ziel für die falsche Woche gesetzt",
@@ -17356,7 +17356,7 @@
      "porte": "koordinationRepository.zielLoeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1971",
+     "zeile": "src/modules/koordination/repository.js:1999",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
@@ -17406,9 +17406,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielLoeschen (src/modules/koordination/repository.js:1930)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielLoeschen (src/modules/koordination/repository.js:1958)",
    "tor": "koordinationRepository.zielLoeschen",
-   "torOrt": "src/modules/koordination/repository.js:1930",
+   "torOrt": "src/modules/koordination/repository.js:1958",
    "eingabe": {
     "id": "vt2609-ziel-fuhrpark-01",
     "grund": "second onglet, même suppression",
@@ -17423,7 +17423,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/koordination/repository.js:1179"
+      "clefQuelle": "src/modules/koordination/repository.js:1207"
      },
      {
       "was": "état final",
@@ -17453,14 +17453,14 @@
      "porte": "koordinationRepository.zielLoeschen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/koordination/repository.js:1179",
+     "zeile": "src/modules/koordination/repository.js:1207",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1179"
+      "clefQuelle": "src/modules/koordination/repository.js:1207"
      },
      "endzustand": "le Ziel est supprimé une seule fois (motif du premier clic) ; la seconde écriture, rejouée sur l'état frais, ne trouve plus le Ziel et ne laisse que la ligne {unbekannt: true} ; rien d'autre ne change"
     }
@@ -17499,9 +17499,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegDateiLoeschen (src/modules/ln/managementRepository.js:1052)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegDateiLoeschen (src/modules/ln/managementRepository.js:1053)",
    "tor": "lnManagementRepository.tankbelegDateiLoeschen",
-   "torOrt": "src/modules/ln/managementRepository.js:1052",
+   "torOrt": "src/modules/ln/managementRepository.js:1053",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-6",
     "dateiId": "datei-tankbeleg-anfrage-nr-6",
@@ -17561,7 +17561,7 @@
      "porte": "lnManagementRepository.tankbelegDateiLoeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1279",
+     "zeile": "src/modules/ln/managementRepository.js:1280",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -17569,7 +17569,7 @@
      "porte": "lnManagementRepository.tankbelegDateiLoeschen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1080",
+     "zeile": "src/modules/ln/managementRepository.js:1081",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -17579,7 +17579,7 @@
      "porte": "lnManagementRepository.tankbelegDateiLoeschen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1081",
+     "zeile": "src/modules/ln/managementRepository.js:1082",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le rejeu ne réécrit pas le billet de corbeille déjà posé : le Beleg garde sa première pièce, son premier motif et dateiGeloescht true ; une ligne de Verlauf s'ajoute",
@@ -17589,7 +17589,7 @@
      "porte": "lnManagementRepository.tankbelegDateiLoeschen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1087",
+     "zeile": "src/modules/ln/managementRepository.js:1088",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "datei_geloescht",
@@ -22938,9 +22938,9 @@
     "konto": "p-vt2609-m10"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1638)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1659)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1638",
+   "torOrt": "src/modules/fuhrpark/repository.js:1659",
    "eingabe": {
     "maId": "m10",
     "maName": "Tobias Reim",
@@ -23025,9 +23025,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1928)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1956)",
    "tor": "koordinationRepository.zielRueckmelden",
-   "torOrt": "src/modules/koordination/repository.js:1928",
+   "torOrt": "src/modules/koordination/repository.js:1956",
    "eingabe": {
     "id": "vt2609-ziel-einsatzleiter-01",
     "wer": "einsatzleiter",
@@ -23112,9 +23112,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1929)",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1957)",
    "tor": "koordinationRepository.zielStatus",
-   "torOrt": "src/modules/koordination/repository.js:1929",
+   "torOrt": "src/modules/koordination/repository.js:1957",
    "eingabe": {
     "id": "vt2609-ziel-einsatzleiter-01",
     "status": "erreicht",
@@ -23705,9 +23705,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2332)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2359)",
    "tor": "unterkunft.problemMelden",
-   "torOrt": "src/modules/unterkunft/repository.js:2332",
+   "torOrt": "src/modules/unterkunft/repository.js:2359",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
     "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
@@ -23837,7 +23837,7 @@
     "anker": [
      "unterkunft.uebersicht.nachfassen.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftUebersicht.jsx:780 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.nachfassBestaetigen : ansicht « unterkunft », chemin « Unterkunft › Übersicht › ⏰ Noch aktuell »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftUebersicht.jsx:767 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.nachfassBestaetigen : ansicht « unterkunft », chemin « Unterkunft › Übersicht › ⏰ Noch aktuell »"
    },
    "funktion": [
     "U|unterkunft-uebersicht|uu-r4"
@@ -24120,9 +24120,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegDateiLoeschen (src/modules/ln/managementRepository.js:1052)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegDateiLoeschen (src/modules/ln/managementRepository.js:1053)",
    "tor": "lnManagementRepository.tankbelegDateiLoeschen",
-   "torOrt": "src/modules/ln/managementRepository.js:1052",
+   "torOrt": "src/modules/ln/managementRepository.js:1053",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-6",
     "dateiId": "datei-tankbeleg-anfrage-nr-6",
@@ -24508,9 +24508,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1645)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.panneMelden (src/modules/fuhrpark/repository.js:1666)",
    "tor": "fuhrparkRepository.panneStatusSetzen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1645",
+   "torOrt": "src/modules/fuhrpark/repository.js:1666",
    "eingabe": {
     "id": "<id de l'Ereignis rendu par panneMelden>",
     "panneStatus": "erledigt"

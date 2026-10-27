@@ -58,7 +58,8 @@ import {
 // vivent dans `aufgabe.js` : un banc doit pouvoir les jouer sans rendre un
 // seul pixel, et l'écran ne doit pouvoir recopier aucune règle.
 import {
-  AUFGABE_FILTER, FILTER_SCHALTER, BEFEHLE, befehlsNutzlast, filterLesen, filterSchreiben,
+  AUFGABE_FILTER, FILTER_SCHALTER, BEFEHLE, WIEDEROEFFNEN_BEFEHL, befehleFuer, befehlsNutzlast,
+  filterLesen, filterSchreiben,
   aufgabenFiltern, aufgabeStatusFehler, aufgabeQuelle,
   aufgabeAnlagen, abhaengigkeit, nachweisPflichtig, urteilRolle,
 } from "../aufgabe.js";
@@ -137,6 +138,11 @@ export function AufgabeDetail({ t, todos, profil, akteur, now, busy, onBefehl, o
       ...befehlsNutzlast(b, wert), todos,
     });
   }, [t, rolle, akteur, todos]);
+  // 27.10.2026 · R3.3 (Inhaber-Entscheid) : close, la tâche n'offre plus le
+  // cycle ; seulement « Wieder öffnen », et seulement à GF/Administrator.
+  const befehle = befehleFuer(t, rolle);
+  const zu = befehle !== BEFEHLE;
+  const darfWieder = befehle.includes(WIEDEROEFFNEN_BEFEHL);
 
   return (
     <section className="aufg-detail card hoch" data-anker="aufgabe-panel-detail" aria-label={tt("Aufgabe im Detail")}>
@@ -237,9 +243,22 @@ export function AufgabeDetail({ t, todos, profil, akteur, now, busy, onBefehl, o
           </div>
           : null}
 
-      {/* LES SIX COMMANDES. Chacune dit pourquoi elle refuse. */}
+      {/* LES SIX COMMANDES. Chacune dit pourquoi elle refuse.
+          27.10.2026 · R3.3 (Inhaber-Entscheid) : une tâche CLOSE n'offre plus
+          le cycle — seulement « Wieder öffnen » (motif), à la GF et à
+          l'Administrator ; aux autres, la phrase qui dit pourquoi rien. */}
+      {zu && !darfWieder
+        ? <p className="fns" data-anker="aufgabe-panel-abgeschlossen">
+            {tt("Abgeschlossen — wieder öffnen nur durch Geschäftsführung oder Administrator.")}</p>
+        : null}
       <div className="aktionen-unten aufg-d-befehle" data-anker="aufgabe-panel-befehle">
-        {BEFEHLE.map((b) => {
+        {darfWieder
+          ? <button type="button" className="btn-ghost" data-anker={WIEDEROEFFNEN_BEFEHL.anker}
+              disabled={busy}
+              onClick={() => { setOffen(offen === WIEDEROEFFNEN_BEFEHL.id ? "" : WIEDEROEFFNEN_BEFEHL.id); setEingabe(""); }}
+            >{tt(WIEDEROEFFNEN_BEFEHL.label)}</button>
+          : null}
+        {!zu && BEFEHLE.map((b) => {
           const grund = b.id === "zuweisen" ? null : urteil(b, eingabe);
           // Une commande qui DEMANDE quelque chose n'est jamais grisée par ce
           // qu'elle demande : elle ouvre son champ, et c'est « Bestätigen »
@@ -267,7 +286,7 @@ export function AufgabeDetail({ t, todos, profil, akteur, now, busy, onBefehl, o
       {/* LE CHAMP DE LA COMMANDE OUVERTE. */}
       {offen
         ? (() => {
-          const b = BEFEHLE.find((x) => x.id === offen);
+          const b = befehle.find((x) => x.id === offen);   // BEFEHLE, ou le seul Wiederöffnen d'une tâche close
           if (!b) return null;
           if (b.id === "zuweisen") {
             return (

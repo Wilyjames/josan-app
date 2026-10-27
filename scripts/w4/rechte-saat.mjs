@@ -15,7 +15,8 @@ export const ANFANG = "-- >>> W4-SAAT (generiert: node scripts/w4/rechte-saat.mj
 export const ENDE = "-- <<< W4-SAAT";
 /** Droits serveur déjà semés par leurs migrations : on ne les ressème pas. */
 export const SERVER_VORHANDEN = new Set(["rechte.write", "mitarbeiter.write",
-  "lohn.vertragsstunden_pflegen"]);   // 27.10.2026 : semé par 20261028040000 (Stundenkonto)
+  "lohn.vertragsstunden_pflegen",   // 27.10.2026 : semé par 20261028040000 (Stundenkonto)
+  "sonder.doku_schwellen"]);   // 27.10.2026 · r33 : semé par 20261029130000 (Dokumentation, Schwellen)
 
 const lit = (s) => "'" + String(s).replace(/'/g, "''") + "'";
 const arr = (l) => "array[" + l.map(lit).join(", ") + "]::text[]";

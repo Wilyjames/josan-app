@@ -24,6 +24,8 @@ import { istAdmin, istProfil, darfSchreiben, schreibRechteAktuell } from "./role
 // (decision 18 du 05.09). Aucune logique d'archive n'est recopiee ici : la
 // cascade rassemble les pieces et appelle LA porte.
 import { dateienRepository } from "../modules/dateien/repository.js";
+// R3.3 · Inhaber-Entscheid : Kasten löschen darf LN nicht umnummerieren.
+import { lnUmnummerierung, lnUmnummerierungText } from "../modules/ln/kastenNummern.js";
 // 05.09.2026 · S33 bord (2) / S77 bord (3) — L'ATOMICITE DE LA CASCADE.
 import { kaskadeId, absichtSchreiben, zweigErledigt, zweigGescheitert,
   absichtSchliessen, kaskadenWiederaufnahme } from "./kaskade-journal.js";
@@ -657,6 +659,20 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
     const e = new Error(`${KASKADE_FREMDE_DATEN}: ${was}. Bitte erst von ihnen umhängen lassen oder mit deren Recht löschen — es wurde nichts gelöscht.`);
     e.verweigert = true; e.fremd = fremd;
     throw e;
+  }
+  // R3.3 · Inhaber-Entscheid — KASTEN LÖSCHEN DARF LN NICHT UMNUMMERIEREN.
+  // Die Dokumente (`state:dokumente`) hängen per `<woche>|<bi>` an ihrem
+  // Kasten und werden unten NICHT neu indiziert: ein LN mit Stand, das hinter
+  // dem gelöschten Kasten liegt, zeigte danach auf den Nachbarn. Sauber
+  // abbrechen, vor der ersten Schreibung. Eine Wiederaufnahme läuft weiter:
+  // ihr Plan ist schon halb geschrieben.
+  if (!wiederaufnahme) {
+    const lnTreffer = lnUmnummerierung(plan, await sGet("state:dokumente", []));
+    if (lnTreffer.length) {
+      const e = new Error(lnUmnummerierungText(lnTreffer));
+      e.verweigert = true; e.lnUmnummerierung = lnTreffer;
+      throw e;
+    }
   }
   // ------------------------------------------------------------
   //  S33 bord (2) — L'INTENTION S'ECRIT AVANT LA PREMIERE BRANCHE.

@@ -548,6 +548,35 @@ export function zieleDerPeriode(ziele, periode, ankerIso) {
     .sort((a, b) => String(b.datum || "").localeCompare(String(a.datum || "")));
 }
 
+// ------------------------------------------------------------
+//  R3.3 · 27.10.2026 — LES ZIELE HORS DE LA PÉRIODE COURANTE ÉTAIENT
+//  INVISIBLES PARTOUT.
+//
+//  Les deux écrans (Teamleiter `ZieleTab`, Abteilung `MeineZiele`) ne
+//  montraient que `zieleDerPeriode(…, heute)`. Conséquences mesurées :
+//   · un Tagesziel posé pour DEMAIN (le formulaire le permet) disparaissait
+//     dès l'enregistrement — « Ziel gespeichert », et la liste restait vide ;
+//   · une Rückmeldung arrivée à 23:30 (`gemeldet`) sortait de l'écran du
+//     poseur à minuit : plus aucun bouton « Abschließen / Unzureichend »,
+//     l'objectif attendait sa Prüfung pour toujours ;
+//   · un Ziel `unzureichend` d'hier ne pouvait plus être remeldé.
+//  Ce qui attend encore un geste (ni erreicht ni verfehlt) et tombe hors de
+//  la période courante se lit donc ici, dans son propre bac.
+// ------------------------------------------------------------
+/** Ziele encore OUVERTS (ni erreicht ni verfehlt) hors de la période
+ *  courante de leur type (jour pour « tag », semaine pour « woche »). */
+export function zieleAusserhalbDerPeriode(ziele, ankerIso) {
+  const anker = ankerIso || new Date().toISOString();
+  return (ziele || [])
+    .filter((z) => z && z.status !== "erreicht" && z.status !== "verfehlt")
+    .filter((z) => {
+      const p = z.periode === "woche" ? "woche" : "tag";
+      const k = periodenKey(z.datum, p);
+      return k == null || k !== periodenKey(anker, p) || z.periode !== p;
+    })
+    .sort((a, b) => String(a.datum || "").localeCompare(String(b.datum || "")));
+}
+
 /** Taux d'atteinte d'un lot d'objectifs (pour le suivi « atteints ? »). */
 export function zielFortschritt(ziele) {
   const l = ziele || [];
@@ -642,7 +671,12 @@ export function montagVon(iso) {
 export function berichtPeriode(b) {
   const x = b || {};
   const periode = x.periode === "tag" ? "tag" : "woche";
-  const iso = String(x.datum || x.createdAt || "").slice(0, 10);
+  // 27.10.2026 · R3.3 — un rapport ANCIEN sans `datum` se date par son
+  // `createdAt`, qui est un INSTANT UTC : le trancher rendait le jour UTC, et
+  // un rapport tapé entre 00:00 et 02:00 à Berlin se rangeait la veille (et,
+  // un lundi, dans la semaine d'avant). On lit le jour de BERLIN.
+  const iso = x.datum ? String(x.datum).slice(0, 10)
+    : (x.createdAt ? (berlinTag(x.createdAt) || String(x.createdAt).slice(0, 10)) : "");
   const d = tagAusIso(iso);
   let zeitraum = "—";
   if (d && periode === "tag") {
@@ -1325,12 +1359,19 @@ export function darfAnlageNachreichen(b, akteur, drole = "", schreibRechte = nul
  *  connaît champ pour champ, et RIEN de plus. `beschreibung` reste nulle :
  *  la tâche RENVOIE au rapport, elle ne le recopie pas. `null` quand le
  *  rapport n'a pas d'identité — on ne fabrique pas une référence. */
+// R3.3 · 27.10.2026 — LA VORLAGE N'AVAIT PAS DE PORTEUR. Sans `besitzerRolle`
+// ni `besitzerId`, `todoFehler` rendait « Empfänger (Rolle) wählen » : le
+// bouton « Als Aufgabe übernehmen » du lecteur échouait À CHAQUE CLIC, chez la
+// GF comme chez le Teamleiter. La tâche née d'un rapport va à l'Abteilung qui
+// l'a remonté (quand c'est une Abteilung connue) ; le lecteur qui la pose
+// devient son `zugewiesenVon` (BerichtLeser) et reçoit la Rückmeldung.
 export function berichtAufgabeVorlage(b) {
   const x = b || {};
   if (!x.id) return null;
   const ort = berichtOrt(x);
   return {
     titel: clean(x.titel) || "Bericht",
+    besitzerRolle: KOORD_ROLLEN.includes(x.abteilung) ? x.abteilung : null,
     beschreibung: null,
     refTabelle: "berichte",
     refId: x.id,
@@ -1927,6 +1968,26 @@ export function darfOrganisationZuruecknehmen(todo, wer) {
   return !!(todo && todo.zugewiesenVon && todo.zugewiesenVon === r);
 }
 
+// ------------------------------------------------------------
+//  27.10.2026 · R3.3 — INHABER-ENTSCHEID : `geprueft`, `storniert` et
+//  `verworfen` sont des ÉTATS FINAUX. La porte `todoStatus` refuse d'en
+//  sortir ; le seul chemin est le WIEDERÖFFNEN, avec motif obligatoire, par
+//  la Geschäftsführung ou l'Administrator — le droit nommé
+//  `sonder.koordination_ueber` (role_permissions : geschaeftsfuehrung,
+//  administrator ; repli KOORD_UEBER), le même que le retrait d'une
+//  organisation acceptée.
+// ------------------------------------------------------------
+export const AUFGABE_ENDZUSTAENDE = Object.freeze(["geprueft", "storniert", "verworfen"]);
+/** Les états vers lesquels une tâche close se rouvre. */
+export const AUFGABE_WIEDEROEFFNEN_ZIELE = Object.freeze(["offen", "zugewiesen", "in_arbeit"]);
+export const istEndzustand = (t) => !!t && AUFGABE_ENDZUSTAENDE.includes(t.status);
+/** Qui rouvre une tâche close : GF ou Administrator (droit nommé). */
+export function darfAufgabeWiederoeffnen(wer) {
+  const r = String(wer || "");
+  if (!r) return false;
+  return rechtOderStandard("sonder.koordination_ueber", r, KOORD_UEBER);
+}
+
 /** L'Endabnahme se défait par CELUI QUI L'A POSÉE (`geprueftVon`), ou plus
  *  haut, ou par le Teamleiter — le profil dont c'est l'écran (Überwachung).
  *  Le PORTEUR, lui, ne défait pas la validation d'un autre : c'est
@@ -1995,6 +2056,24 @@ export const AUFGABE_ESKALATION_STUNDEN = 24;
 /** Les statuts qui prouvent que RIEN n'est venu : la tâche est là où le
  *  poseur l'a laissée. Tout autre statut ouvert est une réponse. */
 const AUFGABE_UNBERUEHRT = ["offen", "zugewiesen"];
+
+/** R3.3 · 27.10.2026 — L'INSTANT OÙ LA PROCHAINE ESCALADE DEVIENT DUE.
+ *  Le garde (`KoordinationWaechter`) ne recalculait qu'au changement des
+ *  tâches : une Aufgabe qui franchissait ses 24 h app ouverte, sans qu'aucune
+ *  donnée ne bouge, n'escaladait qu'au prochain rechargement. Cette fonction
+ *  dit QUAND réveiller le garde (ms epoch), ou `null` si rien n'attend. */
+export function naechsteEskalationsZeit(todos, now = new Date(),
+  stunden = AUFGABE_ESKALATION_STUNDEN) {
+  const jetzt = (now instanceof Date ? now : new Date(now)).getTime();
+  const dauer = Math.max(0, +stunden || 0) * 3600 * 1000;
+  let min = null;
+  // Les mêmes conditions que l'escalade, l'heure mise à part.
+  for (const t of eskalationsFaelligeAufgaben(todos, new Date(8.64e15), stunden)) {
+    const faellig = new Date(t.createdAt).getTime() + dauer;
+    if (faellig > jetzt && (min == null || faellig < min)) min = faellig;
+  }
+  return min;
+}
 
 /** Une Aufgabe donnée, ouverte, sans la moindre réponse depuis `stunden`
  *  heures. `now` et `stunden` sont explicites : un banc doit pouvoir poser

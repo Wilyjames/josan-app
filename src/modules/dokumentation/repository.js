@@ -59,7 +59,7 @@ import { unternehmensbuch } from "./buecher/unternehmen.js";
 import { mitarbeiterChronik, CHRONIK_REIHENFOLGE } from "./buecher/mitarbeiter.js";
 import { ABTEILUNGEN } from "./logic.js";
 import { montagVonWeekTag } from "../../lib/dates.js";
-import { DROLE_LABEL as ROLLEN_LABEL } from "../../lib/roles.js";
+import { DROLE_LABEL as ROLLEN_LABEL, LOHN_JE_PERSON, siehtLohnJePerson } from "../../lib/roles.js"; import { hatRecht } from "../../lib/rechte.js";
 
 export const DOKU_DOMAENE = "dokumentation";
 
@@ -940,7 +940,8 @@ const _dokumentationRepositoryRoh = {
   /** Régler les seuils — Geschäftsführung et Administrator seulement, avec la
    *  trace. Un refus dit son motif. */
   async regelnSpeichern({ schwellen: werte = {}, drole = null, akteur = null } = {}) {
-    if (!["master", "chefin"].includes(clean(drole))) throw new Error("Nur Geschäftsführung und Administrator dürfen die Schwellen regeln");
+    // r33 : le droit nommé `sonder.doku_schwellen` (role_permissions), plus une liste écrite ici.
+    if (!hatRecht("sonder.doku_schwellen", clean(drole))) throw new Error("Nur Geschäftsführung und Administrator dürfen die Schwellen regeln");
     const fehler = schwellenFehler(werte);
     if (fehler) throw new Error(fehler);
     // 16.10.2026 · BUGS-947 S118-4 — LIRE, FONDRE, ÉCRIRE, SANS FILE. Deux
@@ -990,7 +991,7 @@ const _dokumentationRepositoryRoh = {
     const erstelltVon = { name: clean(akteur) || "—", rolle: ROLLEN_LABEL[drole] || clean(drole) || "—" };
     const gemeinsam = { abteilung, spanne, erstelltVon, stand, datenstand, aktionName, dateiNamen };
 
-    let buch, maskieren = [], abschnitte;
+    let buch, maskieren = [], abschnitte, buchOhneBetraege = null;
     const varianten = {};
     if (buchDef && buchDef.zusammengesetzt) {
       // Décision ⑫ : une page par Abteilung, relue de son livre (même période, même Fokus).
@@ -999,6 +1000,12 @@ const _dokumentationRepositoryRoh = {
         throw new Error("Für die Mitarbeiter-Chronik fehlt der Name: bitte im Feld „Fokus“ den Mitarbeiter eintragen.");
       const teile = buchDef.teile || null;
       const buecher = {}; const labels = {};
+      // R33 · 27.10.2026 — « Verdienst € je Person nur master / chefin / lohn »
+      // et décision ③ : la chronique d'UN homme porte, avec son Lohnbuch, ses
+      // montants de paie à lui. Elle reçoit donc, comme le Lohnbuch, une
+      // fassung sans montants, composée des livres sans montants là où ils
+      // existent — sinon la Geschäftsführung l'envoyait entière au Teamleiter.
+      const buecherOhne = {}; let hatBetraege = false;
       // 16.10.2026 · BUGS-947 S118-5 — UNE ABTEILUNG QUI TOMBE SE TAISAIT.
       // Le `catch` ci-dessous n'appelait que `console.warn` et passait a la
       // suivante : le livre reuni, ses `abschnitte` et la fiche d'archive ne
@@ -1017,13 +1024,23 @@ const _dokumentationRepositoryRoh = {
         try {
           const r = await this.zusammenstellen({ abteilungId: a.id, art, datum, drole, akteur, schreibRechte, jetzt, fokus });
           buecher[a.id] = r.buch; labels[a.id] = a.label;
+          buecherOhne[a.id] = r.buchOhneBetraege || r.buch;
+          if (r.buchOhneBetraege) hatBetraege = true;
         } catch (e) {
           console.warn("[dokumentation] Unternehmensbuch", a.id, e);
           fehlend.push({ id: a.id, label: a.label, grund: clean(e && e.message) || "unbekannt" });
         }
       }
-      buch = buchDef.bauen({ buecher, labels, fehlend }, { spanne }).buch;
+      // R33 : la chronique d'un homme lit son NOM au Fokus (`welt.name`), et
+      // ce qui n'a pas pu être lu se nomme, comme dans l'Unternehmensbuch.
+      buch = buchDef.bauen({ buecher, labels, fehlend, name: clean(fokus) }, { spanne }).buch;
       buch.verlauf = { eintraege: [], ausArchiv: 0 };
+      if (hatBetraege) {
+        const o = buchDef.bauen({ buecher: buecherOhne, labels, fehlend, name: clean(fokus) }, { spanne }).buch;
+        o.verlauf = { eintraege: [], ausArchiv: 0 };
+        o.hinweise.push("Fassung ohne Beträge (Entscheidung ③ vom 12.09.2026): die Lohnbeträge je Person stehen nur in der Fassung für Geschäftsführung, Administrator und Lohnbuchhaltung.");
+        varianten.ohneBetraege = buchZuDokument(o, { ...gemeinsam, optionen: { mitVerlauf: !!mitVerlauf, variante: "ohneBetraege", fokus: fokus ? { label: fokus } : null } });
+      }
       abschnitte = buch.objekte.map((o) => ({ titel: o.titel, anzahl: o.bloecke.filter((b) => b.typ === "tabelle").reduce((s, b) => s + (b.zeilen || []).length, 0) }));
     } else if (buchDef) {
       const welt = await LESER[abteilungId](spanne, { jetzt });
@@ -1037,6 +1054,7 @@ const _dokumentationRepositoryRoh = {
         // construit, pour que l'envoi choisisse la bonne fassung (fuerEmpfaenger).
         const o = buchDef.bauen(welt, { spanne, schwellen: regeln.schwellen, fokus, jetzt, aktionName, mitBetraegen: false });
         o.buch.verlauf = { eintraege, ausArchiv };
+        buchOhneBetraege = o.buch;   // R33 : les livres composés (chronique) le relisent
         varianten.ohneBetraege = buchZuDokument(o.buch, { ...gemeinsam, optionen: { mitVerlauf: !!mitVerlauf, variante: "ohneBetraege", fokus: fokus ? { label: fokus } : null } });
       }
       if (variante === "kunde" && buchDef.varianten.includes("kunde")) {
@@ -1060,7 +1078,7 @@ const _dokumentationRepositoryRoh = {
       dok.bloecke.push(bilder);
       for (const v of Object.values(varianten)) if (v && Array.isArray(v.bloecke)) v.bloecke.push(bilder);
     }
-    return { dok, abteilung, spanne, eintraege, ausArchiv, abschnitte, maskieren, buch, varianten, stand, datenstand,
+    return { dok, abteilung, spanne, eintraege, ausArchiv, abschnitte, maskieren, buch, buchOhneBetraege, varianten, stand, datenstand,
       bilder: bilder ? bilder.bilder.length : 0, bildQuellen: bildbareAnlagen(buch.anlagen).length,
       schwellen: regeln.schwellen, hatBuch: !!buchDef, hatKundenVariante: !!(buchDef && buchDef.varianten.includes("kunde")) };
   },
@@ -1082,12 +1100,12 @@ const _dokumentationRepositoryRoh = {
   //  fichiers (la pièce voyage, s'ouvre, se retrouve au Datencenter sous
   //  « Dokumentationen »).
   // ------------------------------------------------------------
-  async archivieren({ abteilungId, spanne, dok, fokus = "", variante = "", akteur = null, drole = null, stand = "vorlaeufig", datei = null, jetzt = new Date() } = {}) {
+  async archivieren({ abteilungId, spanne, dok, fokus = "", variante = "", akteur = null, drole = null, stand = "vorlaeufig", datei = null, jetzt = new Date(), betraege = false } = {}) {
     if (!dok || !dok.titel) throw new Error("Kein Dokument zum Archivieren");
     const abteilung = abteilungVon(abteilungId);
     const alt = normArchiv(await sGet(DOKUMENTATIONEN_KEY, null));
     const erstelltVon = { name: clean(akteur) || "—", rolle: ROLLEN_LABEL[drole] || clean(drole) || "—" };
-    const { neu, eintrag, archiv } = archivEintragBauen(alt, { abteilungId, art: spanne.art, schluessel: spanne.schluessel, fokus, variante, dok, erstelltVon, stand, jetzt });
+    const { neu, eintrag, archiv } = archivEintragBauen(alt, { abteilungId, art: spanne.art, schluessel: spanne.schluessel, fokus, variante, dok, erstelltVon, stand, jetzt, betraege });
     const dokMitNummer = mitNummer(dok, eintrag);
     if (!neu) return { neu: false, eintrag, dok: dokMitNummer };
     // La pièce : le PDF, déposé AVANT que le registre ne le nomme (une entrée
@@ -1148,8 +1166,11 @@ const _dokumentationRepositoryRoh = {
   },
 
   /** Les pièces archivées d'une ou plusieurs Abteilungen, les plus récentes d'abord. */
-  async archivListe({ abteilungIds = null } = {}) {
-    return archivFuer(await sGet(DOKUMENTATIONEN_KEY, null), abteilungIds);
+  async archivListe({ abteilungIds = null, drole = null } = {}) {
+    // R33 : sans profil (banc, hors session), la liste entière, comme avant.
+    const siehtBetraege = !clean(drole) || siehtLohnJePerson(clean(drole));
+    return archivFuer(await sGet(DOKUMENTATIONEN_KEY, null), abteilungIds,
+      { siehtBetraege, betraegeRollen: LOHN_JE_PERSON.map((d) => ROLLEN_LABEL[d]).filter(Boolean) });
   },
 
   /** Décision ⑤ : au Monatsabschluss, le livre du mois de CHAQUE Abteilung se
@@ -1162,7 +1183,7 @@ const _dokumentationRepositoryRoh = {
       if (BUECHER[a.id] && BUECHER[a.id].zusammengesetzt) continue;
       try {
         const r = await this.zusammenstellen({ abteilungId: a.id, art: "monat", datum, drole: "master", akteur, jetzt });
-        const e = await this.archivieren({ abteilungId: a.id, spanne: r.spanne, dok: r.dok, akteur, drole, stand: "endgueltig", jetzt });
+        const e = await this.archivieren({ abteilungId: a.id, spanne: r.spanne, dok: r.dok, akteur, drole, stand: "endgueltig", jetzt, betraege: !!(r.varianten && r.varianten.ohneBetraege) });
         // 27.10.2026 — Inhaber-QCM « € je Person nur master / chefin / lohn » :
         // le livre du mois avec montants va, au Datencenter, sous « Lohn-
         // abrechnungen » (confidentiel) ; sa fassung SANS montants est archivée
@@ -1204,7 +1225,8 @@ const _dokumentationRepositoryRoh = {
       : await this.zusammenstellen(args);
     try {
       const a = await this.archivieren({ abteilungId: r.abteilung.id, spanne: r.spanne, dok: r.dok, fokus: clean(args && args.fokus), variante: "",
-        akteur: args && args.akteur, drole: args && args.drole, stand: r.stand, jetzt: (args && args.jetzt) || new Date() });
+        akteur: args && args.akteur, drole: args && args.drole, stand: r.stand, jetzt: (args && args.jetzt) || new Date(),
+        betraege: !!(r.varianten && r.varianten.ohneBetraege) });   // R33
       r.dok = a.dok; r.archiv = a.eintrag; r.archivNeu = a.neu;
     } catch (e) { console.warn("[dokumentation] Archiv", e); r.archivFehler = String((e && e.message) || e); }
     // 16.10.2026 · BUGS-947 S117-8 — LES DEUX ARCHIVAGES PARTAGEAIENT UN SEUL
@@ -1266,7 +1288,7 @@ const _dokumentationRepositoryRoh = {
     // DEJA fait. Un appelant qui ne dit rien laisse `undefined` et garde le
     // repli ; celui qui dit "" est cru.
     schreibRechte = null, hinweis = "", dok = null, fokus = "", variante,
-    clientRequestId = null } = {}) {
+    clientRequestId = null, betraege = false } = {}) {
     const fehler = dokuFehler(drole, abteilungId, schreibRechte);
     if (fehler) throw new Error(fehler);
     const ziel = empfaengerVon(an);
@@ -1312,7 +1334,7 @@ const _dokumentationRepositoryRoh = {
         const a = await this.archivieren({ abteilungId, spanne: sp, dok, fokus,
           variante: variante !== undefined ? variante
             : (clean(an) === "teamleiter" && /ohne Beträge|Fassung ohne/i.test(JSON.stringify(dok.bloecke && dok.bloecke.slice(0, 3))) ? "ohneBetraege" : ""),
-          akteur, drole, stand: "vorlaeufig", datei, jetzt: new Date() });
+          akteur, drole, stand: "vorlaeufig", datei, jetzt: new Date(), betraege: !!betraege && variante !== "ohneBetraege" });
         archivEintrag = a.eintrag;
         // ⑮ : le PDF tendu par l'appelant a pu être dessiné AVANT que l'archive
         // ne donne son numéro (c'est le cas de la fassung sans montants,

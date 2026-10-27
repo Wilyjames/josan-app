@@ -872,7 +872,7 @@ export const AKTION_LABEL = {
   versicherung_geaendert: "Versicherung geändert",
   versicherung_geloescht: "Versicherung gelöscht",
   vertrag_angelegt: "Vertrag angelegt",
-  vertrag_beendet: "Vertrag beendet",
+  vertrag_beendet: "Vertrag beendet", vertrag_storniert: "Vertrag storniert",   // 27.10.2026 R33 (Unterkunft: Storno vor Beginn)
   vertrag_geaendert: "Vertrag geändert",
   "vertragsart geaendert": "Vertragsart geändert",
   "verwaister stundenlohn entfernt": "Verwaister Stundenlohn entfernt",

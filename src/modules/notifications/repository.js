@@ -1223,7 +1223,11 @@ const tables = {
     if (who && who.art === "dispo") {
       try {
         const r = await kv.markAlleGelesen(who, { spur: false });
-        hinweisIds = ((r && r.ids) || []).filter(Boolean);
+        // R33 : `kv.list` liest die GANZE KV-Kopie (state:notifv2), deren
+        // Lesestatus im Tabellenmodus nicht gepflegt wird — nur die echten
+        // Planungs-Hinweise gehören in den Lot, sonst macht das Zurücknehmen
+        // vorher einzeln Gelesenes in der Tabelle wieder ungelesen.
+        hinweisIds = ((r && r.ids) || []).filter((x) => x && istHinweis(x));
       } catch (e) { console.warn("[notifications] Hinweise gelesen", e); }
     }
     const alleIds = [...ids, ...hinweisIds];

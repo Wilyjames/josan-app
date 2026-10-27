@@ -66,7 +66,7 @@ describe("① Fuhrpark · Zuordnung — le véhicule change de main, tracé", ()
 
   it("zuordnen assigne le véhicule à T02, ouvre une Zuordnung et laisse une trace", async () => {
     const r = await alsAkteur(AKT_FUHRPARK, () => fuhrparkRepository.zuordnen({
-      fahrzeugId: FZ.id, mitarbeiterId: t02().id, mitarbeiterName: t02().name,
+      fahrzeugId: FZ.id, grund: "VT10F: zweites Fahrzeug der Bank (R33, Entscheid 27.10)", mitarbeiterId: t02().id, mitarbeiterName: t02().name,
       akteur: AKT_FUHRPARK.name,
     }));
     expect(r.mitarbeiterId).toBe(t02().id);
@@ -91,7 +91,7 @@ describe("① Fuhrpark · Zuordnung — le véhicule change de main, tracé", ()
     expect(verlauf.some((e) => e.aktion === "zuordnung_beendet" && e.ref === FZ.id)).toBe(true);
     // remise en place pour la suite du banc
     await alsAkteur(AKT_FUHRPARK, () => fuhrparkRepository.zuordnen({
-      fahrzeugId: FZ.id, mitarbeiterId: t02().id, mitarbeiterName: t02().name, akteur: AKT_FUHRPARK.name,
+      fahrzeugId: FZ.id, grund: "VT10F: zweites Fahrzeug der Bank (R33, Entscheid 27.10)", mitarbeiterId: t02().id, mitarbeiterName: t02().name, akteur: AKT_FUHRPARK.name,
     }));
   });
 });
@@ -117,7 +117,7 @@ describe("② Fuhrpark · FS/TÜV — la garde documentaire avant tout geste", (
       tuevBis: "2027-06-30", status: "werkstatt",
     }));
     const r = await alsAkteur(AKT_FUHRPARK, () => fuhrparkRepository.zuordnen({
-      fahrzeugId: fz3.id, mitarbeiterId: t02().id, mitarbeiterName: t02().name,
+      fahrzeugId: fz3.id, grund: "VT10F: zweites Fahrzeug der Bank (R33, Entscheid 27.10)", mitarbeiterId: t02().id, mitarbeiterName: t02().name,
       akteur: AKT_FUHRPARK.name,
     }));
     expect(r.hinweis, "un véhicule en Werkstatt doit se dire, pas se taire").toBeTruthy();
@@ -266,7 +266,7 @@ describe("NEGATIVE RIGHTS · Fuhrpark — un mauvais acteur est refusé au repos
 
   it("le même geste réussit une fois le droit rendu (pas de F5 nécessaire)", async () => {
     const r = await fuhrparkRepository.zuordnen({
-      fahrzeugId: FZ.id, mitarbeiterId: t02().id, mitarbeiterName: t02().name,
+      fahrzeugId: FZ.id, grund: "VT10F: zweites Fahrzeug der Bank (R33, Entscheid 27.10)", mitarbeiterId: t02().id, mitarbeiterName: t02().name,
       akteur: AKT_FUHRPARK.name, rolle: "fuhrpark",
       schreibRechte: { fuhrpark: ["fuhrpark", "verwaltung"] },
     });

@@ -16,7 +16,10 @@ import { clean } from "../../lib/format.js";
 import { meldungenAufraeumen } from "../../lib/aktionen.js";
 import { sGet } from "../../lib/storage.js";
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
-import { istProfil } from "../../lib/roles.js";
+import { istProfil, darfSchreiben, schreibRechteAktuell, DROLE_LABEL, SCHREIB_BEREICHE } from "../../lib/roles.js";
+import { verlaufAkteur } from "../../lib/verlauf.js";
+import { torWache } from "../../lib/torwache.js";
+import { tt } from "../../i18n.js";
 import { sonstigeAntraegeRepository } from "../antraege/repository.js";
 import { vorschussRest } from "../antraege/timeline.js";
 import { kraftstoffRepository } from "../kraftstoff/repository.js";
@@ -181,6 +184,21 @@ export function unerreichbareIds(posee = []) {
   }).map((n) => n.id).filter(Boolean);
 }
 
+/** Darf die Sitzung aufräumen? Rend le refus, ou `null`. Ohne Profil
+ *  (Mitarbeiter, keine Sitzung) IMMER ein Refus — anders als `torWache`. */
+export function aufraeumenFehler() {
+  const a = verlaufAkteur();
+  const drole = clean(a && a.drole);
+  if (drole && istProfil(drole)) {
+    if (darfSchreiben("meldungen", drole, schreibRechteAktuell())) return null;
+    return torWache("meldungen")("aufraeumenAusfuehren")
+      || tt("Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben")
+        .replace("{rolle}", DROLE_LABEL[drole] || drole).replace("{bereich}", SCHREIB_BEREICHE.meldungen.label);
+  }
+  return tt("Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben")
+    .replace("{rolle}", drole || "—").replace("{bereich}", SCHREIB_BEREICHE.meldungen.label);
+}
+
 /**
  * Le balayage. Rend ce qu'il a fait, en toutes lettres :
  *   { entfernt: [{id, titel}], geprueft: n, uebersprungen: n,
@@ -194,6 +212,14 @@ export function unerreichbareIds(posee = []) {
  * l'entreprise. Un chiffre honnête compte aussi ce qui est tombé.
  */
 export async function aufraeumenAusfuehren(meldungen = []) {
+  // R33 · Etappe 2 — DER BESEN GEHÖRT DER DISPOSITION. Die zweite Passe
+  //  zieht HAUSWEIT zurück (`meldungenVomTyp` → `zurueckziehenAlle`), und
+  //  `torWache` schweigt ohne Profil — ein Mitarbeiter (drole "mitarbeiter"
+  //  oder keiner) zog so fremde Meldungen zurück. Hier wird VERWEIGERT, wo
+  //  die Torwache schweigen würde: nur ein Dispo-Profil mit Schreibrecht
+  //  „meldungen“ (role_permissions `schreiben.meldungen`) räumt auf.
+  const fehler = aufraeumenFehler();
+  if (fehler) throw new Error(fehler);
   const { fakten, gelesen } = await offeneFakten();
   const beurteilbar = [], rest = [];
   for (const n of meldungen || []) {

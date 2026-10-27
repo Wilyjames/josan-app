@@ -33,6 +33,11 @@ export function useFuhrpark() {
     };
     return {
       laedt: q.isLoading,
+      // R33 : « gelesen » ist nicht « leer ». Solange `uebersicht()` lädt oder
+      // gescheitert ist, liefert dieser Hook das Ersatzobjekt mit
+      // `fahrzeuge: []` — wer daraus Schlüsse zieht (der TÜV-Wächter räumt
+      // Glocken ab), fragt zuerst hier.
+      geladen: !!q.isSuccess,
       fahrzeuge: daten.fahrzeuge,
       zuordnungen: daten.zuordnungen,
       einstellungen: daten.einstellungen,
@@ -96,7 +101,7 @@ export function useFuhrpark() {
       panneStatusSetzen: aktion(({ id, ...p }) => fuhrparkRepository.panneStatusSetzen(id, p)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q.data, q.isLoading]);
+  }, [q.data, q.isLoading, q.isSuccess]);
 }
 
 /** Verbrauch programmé (Auto & Bus) — repli du calcul quand aucun

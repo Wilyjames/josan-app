@@ -382,6 +382,17 @@ export function nachfassLage(u, datum = new Date()) {
 //  Zuordnungen priment quand il y en a ; sinon les Belegungen — aucune
 //  donnée ancienne n'est perdue.
 // ------------------------------------------------------------
+/** R33 — für das GELD eines Monats heisst « beendet » « endet am `bis` ».
+ *  `beenden` setzt `beendet` UND `bis` ; `aufteilungJeBaustelle` fragte nur
+ *  `!z.beendet` und strich damit auch die VERGANGENEN Monate : der Mietanteil
+ *  fiel rückwirkend in den Leerstand, die Baustelle verlor ihn in der
+ *  Statistik. Mit Terme zählt sie bis zu ihm ; ohne Terme (Altbestand) bleibt
+ *  sie aus. Die Tagesleser (Kapazität HEUTE, n°315) behalten `!z.beendet` :
+ *  « heute beendet » räumt die Überbelegung von heute, das ist gewollt. */
+export function zuordnungZaehlt(z) {
+  return !!z && (!z.beendet || !!tag(z.bis));
+}
+
 export function koepfeAm(u, datum, zuordnungen = null) {
   const heute = tag(datum);
   if (Array.isArray(zuordnungen) && zuordnungen.length) {
@@ -483,7 +494,7 @@ export function maUnterkunftAm(unterkuenfte, maIdOderName, datum) {
  *  `quelle: "vertrag"` quand la collection répond, `"fiche"` pour le repli. */
 export function vertragsZeitraum(u, vertraege = null, datum = new Date()) {
   const eigene = (vertraege || []).filter((v) => v && v.unterkunftId === (u && u.id)
-    && clean(v.status) !== "Beendet");
+    && clean(v.status) !== "Beendet" && !vertragStorniert(v));
   if (eigene.length) {
     // ============================================================
     //  BUGS-947 · S198-4 — LE REPLI PRÉFÉRAIT L'AVENIR AU PASSÉ.
@@ -1081,7 +1092,9 @@ export function kapazitaetsBilanz(u, zuordnungen = [], datum = new Date()) {
     geplant += +z.geplant || 0;
     tatsaechlich += +z.tatsaechlich || 0;
   }
-  if (!aktive.length) tatsaechlich = belegungAm(u, heute).length;
+  // R33 · 27.10.2026 : wer heute im Haus schläft, zählt — auch neben einer Zuordnung, die ihn (noch) nicht zählt
+  // (Hauskarte « 1/3 belegt », Übersicht « 0/5 » und « KRITISCH LEER … noch niemand eingezogen » für dasselbe Haus).
+  tatsaechlich = Math.max(tatsaechlich, belegungAm(u, heute).length);
   const frei = Math.max(0, kapazitaet - Math.max(geplant, tatsaechlich));
   return { kapazitaet, geplant, tatsaechlich, frei,
     ueberplant: kapazitaet > 0 && geplant > kapazitaet,
@@ -1117,6 +1130,32 @@ export function belegungSagen(bilanz, belegtMindestens = 0) {
   return { belegt, kapazitaet, geplant, frei: +b.frei || 0,
     // On ne dit `geplant` que s'il ajoute un fait : sinon c'est du bruit.
     zeigeGeplant: geplant > belegt };
+}
+
+// ============================================================
+//  R33 · 27.10.2026 — DER KPI ZÄHLTE NUR DIE ZUORDNUNGEN.
+//  Rolle Unterkunft, Übersicht « Kapazität gesamt » : « 0/5 », während die
+//  Hauskarte « 1/3 belegt » sagte. Die Karte nimmt für « belegt » das Maximum
+//  aus Zuordnung (tatsächlich) und den Belegungen des Tages
+//  (`belegungsAnzeige(…, belegt.length)`) ; der KPI addierte nur
+//  `tatsaechlich` der Zuordnungen. Wer im Haus schläft, ohne dass die
+//  Zuordnung ihn zählt, fehlte im KPI. Jetzt dieselbe Regel je Haus, dann die
+//  Summe. Die Wurzel lag in `kapazitaetsBilanz` (Belegungen nur ohne aktive
+//  Zuordnung) ; sie zählt sie jetzt immer, und diese Summe liest nur sie.
+// ============================================================
+/** Die Kapazität aller Häuser, die zählen (nicht Beendet / Nicht verfügbar). */
+export function kapazitaetGesamt(unterkuenfte = [], zuordnungen = [], datum = new Date()) {
+  let kapazitaet = 0, geplant = 0, tatsaechlich = 0, frei = 0, ueber = 0;
+  for (const u of unterkuenfte || []) {
+    const s = unterkunftStatus(u, zuordnungen, datum);
+    if (s === "Beendet" || s === "Nicht verfügbar") continue;
+    const b = kapazitaetsBilanz(u, zuordnungen, datum);
+    kapazitaet += b.kapazitaet; geplant += b.geplant;
+    tatsaechlich += b.tatsaechlich; frei += b.frei;
+    // n°106 : l'excédent d'une maison sur-réservée se compte à part.
+    ueber += Math.max(0, b.geplant - b.kapazitaet);
+  }
+  return { kapazitaet, geplant, tatsaechlich, frei, ueber };
 }
 
 /** La même chose pour UNE maison, bilan compris. */
@@ -1323,8 +1362,15 @@ export function maHausStatus({ maStart, baustellenAdr, unterkuenfte = [], maIdOd
 /** Le contrat ACTIF d'une Unterkunft à une date (le plus récent qui couvre). */
 export function vertragAktivAm(vertraege = [], unterkunftId, datum = new Date()) {
   const heute = tag(datum);
+  // R33 — « Beendet » HEISST « ENDET AM `bis` », NICHT « HAT NIE BESTANDEN ».
+  // `beenden` setzt Status UND Terme ; der Filter auf den Status allein
+  // löschte das Soll ALLER vergangenen Monate (offene Mieten, Statistik, auch
+  // geschlossene Monate), sobald jemand « Vertrag beenden » drückte. Ein
+  // beendeter Vertrag mit Terme zählt also bis zu ihm ; nur einer OHNE Terme
+  // (Altbestand) bleibt aus.
   const passend = (vertraege || []).filter((v) => v && v.unterkunftId === unterkunftId
-    && zeitraumUeberlappt(v.von, v.bis, heute, heute) && clean(v.status) !== "Beendet");
+    && zeitraumUeberlappt(v.von, v.bis, heute, heute)
+    && (clean(v.status) !== "Beendet" || !!tag(v.bis)) && !vertragStorniert(v));
   return passend.sort((a, b) => String(b.von || "").localeCompare(String(a.von || "")))[0] || null;
 }
 
@@ -1406,7 +1452,7 @@ export function aufteilungJeBaustelle({ unterkunft, zuordnungen = [], monat, kos
   // seule écriture, lue par les deux branches ci-dessous.
   const quoteVon = (nP) => (kapazitaet > 0 && naechteMonat > 0
     ? Math.min(1, nP / (kapazitaet * naechteMonat)) : 1);
-  const aktive = (zuordnungen || []).filter((z) => z && z.unterkunftId === uid_ && !z.beendet
+  const aktive = (zuordnungen || []).filter((z) => z && z.unterkunftId === uid_ && zuordnungZaehlt(z)
     && naechteImMonat(z.von, z.bis, monat) > 0);
   if (!aktive.length) {
     // ============================================================
@@ -1586,6 +1632,12 @@ export const zahlungBetragFehler = (text) => {
   return n != null && n > 0 ? "" : ZAHLUNG_BETRAG_NICHT_POSITIV;
 };
 
+/** R33 — LE MONTANT ENREGISTRÉ EST CELUI QUE LA GARDE A LU. La garde lisait
+ *  « 1.200 » avec `zahlAusDe` (1 200 €) et l'écran enregistrait
+ *  `replace(",", ".")` (1,20 €) ; « 1.234,56 » passait la garde puis partait
+ *  en NaN. Une seule lecture : celle-ci. `null` = illisible. */
+export const zahlungBetragZahl = (text) => zahlAusDe(text);
+
 /** La date limite pour résilier : Vertragsende − Kündigungsfrist. */
 export function kuendigungsDeadline(v) {
   const ende = tag(v && v.bis);
@@ -1721,6 +1773,26 @@ export function anteilSummeFehler(zuordnungen = [], kandidat = null) {
   const summe = R2(mitAnteil.reduce((s, z) => s + (+z.anteilProzent || 0), 0));
   if (summe === 100) return null;
   return `Manuelle Anteile müssen zusammen 100 % ergeben — aktuell ${summe} %.`;
+}
+
+/** R33 · DÉCISION DU 27.10 — « VERTRAG STORNIEREN ». Un contrat qui n'a pas
+ *  COMMENCÉ ne peut pas être « beendet » (la fin tomberait avant le début) et
+ *  ne se supprime pas (règle 13). Il s'annule : status « Storniert », jamais
+ *  de Soll, motif Pflicht, trace au Verlauf. */
+export const VERTRAG_STORNIERT = "Storniert";
+export const vertragStorniert = (v) => clean(v && v.status) === VERTRAG_STORNIERT;
+
+/** Peut-on annuler ce contrat AUJOURD'HUI ? Le message allemand, ou null.
+ *  `heute` = jour ISO de Berlin. */
+export function vertragStornoFehler(v, heute, zahlungen = []) {
+  if (!v) return "Vertrag nicht gefunden.";
+  if (vertragStorniert(v)) return "Vertrag ist bereits storniert.";
+  if (clean(v.status) === "Beendet") return "Ein beendeter Vertrag wird nicht storniert.";
+  if (!tag(v.von) || !(tag(v.von) > tag(heute)))
+    return "Stornieren nur vor Vertragsbeginn — ein laufender Vertrag wird beendet.";
+  if ((zahlungen || []).some((z) => z && z.vertragId === v.id && +z.betragIst > 0))
+    return "Für diesen Vertrag sind bereits Zahlungen erfasst — erst korrigieren.";
+  return null;
 }
 
 export function vertragFehler(v) {
@@ -1879,7 +1951,9 @@ export function kuendigungsEmpfehlung(u, zuordnungen = [], vertraege = [],
   const bedarfsEnde = eigene.map((z) => tag(z.bis)).sort().pop();
   if (!bedarfsEnde || bedarfsEnde < heute) return null;   // déjà fini : c'est du Leerstand, pas une résiliation
   const v = vertragAktivAm(vertraege, u && u.id, datum);
-  if (!v) return null;
+  // R33 : un contrat déjà terminé ne se résilie plus — il compte jusqu'à son
+  // terme (vertragAktivAm), il n'appelle aucune Kündigung.
+  if (!v || clean(v.status) === "Beendet") return null;
   const vertragsEnde = tag(v.bis);
   // Un contrat qui finit AVANT le besoin n'appelle aucune résiliation.
   if (vertragsEnde && vertragsEnde <= bedarfsEnde) return null;

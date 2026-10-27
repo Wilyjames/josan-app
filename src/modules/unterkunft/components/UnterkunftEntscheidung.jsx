@@ -63,6 +63,7 @@
 import { useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
+import { darfSchreiben } from "../../../lib/roles.js";
 import { tt, ttSatz } from "../../../i18n.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 // 01.10.2026 : aucun écran ne rend un champ de date natif nu (banc
@@ -212,7 +213,15 @@ export default function UnterkunftEntscheidung({
   // « non comparable » au lieu de « la maison a disparu ».
   zuordnungen = null,
   kraftstoffWerte = null,
+  // R33 — le profil qui regarde. Fahrgemeinschaft et QM lisent cet onglet
+  // sans droit d'écrire (`schreiben.unterkunft`) : ils voyaient « Entscheidung
+  // festhalten », « Kandidat eintragen », « Parameter bearbeiten »… et la
+  // porte (torWache) refusait au clic. Le geste s'efface pour qui n'a pas le
+  // droit, comme dans les trois onglets voisins. Sans profil (banc, appel
+  // hors session) rien n'est jugé — même règle que la porte.
+  drole = null,
 }) {
+  const darfIchSchreiben = drole == null || darfSchreiben("unterkunft", drole);
   const [rueckblicke, setRueckblicke] = useState({});
   const [filter, setFilter] = useState("alle");
   const [neu, setNeu] = useState({ mitarbeiterName: "", baustelle: "", von: "", bis: "", grund: "" });
@@ -579,7 +588,7 @@ export default function UnterkunftEntscheidung({
             formulaire part des règles ENREGISTRÉES (`qP.data`), jamais de
             celles que Kraftstoff complète : sinon le premier enregistrement
             figerait les valeurs de Kraftstoff. */}
-        {paramOffen && qP.isSuccess && (
+        {darfIchSchreiben && paramOffen && qP.isSuccess && (
           <div className="uke-param-bearbeiten">
             <button type="button" className="chip-pick"
               aria-expanded={paramBearbeiten ? "true" : "false"}
@@ -600,7 +609,7 @@ export default function UnterkunftEntscheidung({
             seuil : il inscrit le jour et le NOM de qui tranche pour la maison.
             Et quand la session ne porte qu'une fonction, il ne se joue pas et
             dit pourquoi : un refus muet laisserait croire à une panne. */}
-        {paramOffen && !stand.bestaetigt && (
+        {darfIchSchreiben && paramOffen && !stand.bestaetigt && (
           <div className="uke-param-bestaetigen">
             <button type="button" className="btn primary"
               data-anker="unterkunft-entscheidung.parameter.bestaetigen"
@@ -675,7 +684,7 @@ export default function UnterkunftEntscheidung({
       </div>
 
       {/* CONCEPT §3 — « Ajouter manuellement un candidat ». */}
-      <details className="uke-neu" data-anker="unterkunft-entscheidung.kandidat-neu">
+      {darfIchSchreiben && <details className="uke-neu" data-anker="unterkunft-entscheidung.kandidat-neu">
         <summary className="chip-pick">{tt("Kandidat von Hand eintragen")}</summary>
         <div className="uke-angebot">
           <label className="uke-feld">
@@ -711,7 +720,7 @@ export default function UnterkunftEntscheidung({
             onClick={kandidatAnlegen}>{tt("Kandidat eintragen")}</button>
         </div>
         {neuFehler && <div className="uke-fehler" role="alert">{neuFehler}</div>}
-      </details>
+      </details>}
 
       {!dossiers.length && (
         <div className="empty" data-anker="unterkunft-entscheidung.leer">
@@ -1370,11 +1379,11 @@ export default function UnterkunftEntscheidung({
                           <GeduldigesFeld className="inp" value={r.notiz || ""}
                             placeholder={tt(r.wieder === false ? "Pflicht" : "optional")} onCommit={(v) => setze("notiz", v)} />
                         </label>
-                        <button type="button" className="btn-prim" data-anker="unterkunft-entscheidung.fall.rueckblick.speichern"
+                        {darfIchSchreiben && <button type="button" className="btn-prim" data-anker="unterkunft-entscheidung.fall.rueckblick.speichern"
                           disabled={r.wieder == null || (r.wieder === false && !clean(r.notiz))}
                           title={r.wieder == null ? tt("Bitte sagen: wieder buchen, ja oder nein.")
                             : (r.wieder === false && !clean(r.notiz) ? tt("„Nicht wieder“ braucht einen Grund.") : "")}
-                          onClick={() => rueckblickSpeichern(d, eintrag)}>{tt("Rückblick speichern")}</button>
+                          onClick={() => rueckblickSpeichern(d, eintrag)}>{tt("Rückblick speichern")}</button>}
                       </div>
                     );
                   })()}
@@ -1387,7 +1396,11 @@ export default function UnterkunftEntscheidung({
                 </div>
               )}
 
-              <footer className="uke-akt">
+              {!darfIchSchreiben && (
+                <footer className="uke-akt"><span className="hint" data-anker="unterkunft-entscheidung.fall.nur-lesen">
+                  {tt("Nur Lesen — dieses Profil darf im Bereich Unterkunft nicht schreiben.")}</span></footer>
+              )}
+              {darfIchSchreiben && <footer className="uke-akt">
                 {!eintrag && d.manuell && (
                   <button type="button" className="btn-ghost" disabled={!clean(gruende[k + "|kand"])}
                     title={clean(gruende[k + "|kand"]) ? "" : tt("Ein Entfernen braucht einen Grund.")}
@@ -1442,7 +1455,7 @@ export default function UnterkunftEntscheidung({
                       title={!clean(gruende[k]) ? tt("Eine Rücknahme braucht einen Grund — bitte die Notiz ausfüllen.") : ""}
                       onClick={() => zuruecknehmen(d, eintrag)}>{tt("Zurücknehmen")}</button>
                   </>}
-              </footer>
+              </footer>}
               </details>
 
               {fehler[k] && (

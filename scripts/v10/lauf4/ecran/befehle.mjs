@@ -49,7 +49,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { RACINE } from "../geste-schema.mjs";
-import { BEFEHLE } from "../../../../src/modules/todo/aufgabe.js";
+import { BEFEHLE, WIEDEROEFFNEN_BEFEHL } from "../../../../src/modules/todo/aufgabe.js";
 
 /** L'écran dont la loi est mesurée, et les deux lignes qui la fondent. */
 export const MECHANISMUS_DATEI = "src/modules/todo/components/AufgabePanel.jsx";
@@ -62,6 +62,10 @@ export const BEFEHLE_DATEI = "src/modules/todo/aufgabe.js";
  */
 export const TABELLEN = Object.freeze([
   Object.freeze({ name: "BEFEHLE", datei: BEFEHLE_DATEI, schirm: "le panneau des Aufgaben", befehle: BEFEHLE }),
+  // 27.10.2026 R3.3 Inhaber-Entscheid : la sortie d'un état final
+  // (geprüft/storniert/verworfen), seule commande d'une tâche close. Elle
+  // POSE une question (`braucht: "grund"`) : elle n'est pas aveugle.
+  Object.freeze({ name: "WIEDEROEFFNEN", datei: BEFEHLE_DATEI, schirm: "le panneau des Aufgaben (tâche close)", befehle: [WIEDEROEFFNEN_BEFEHL] }),
 ]);
 
 /** Une commande a-t-elle une question à poser avant d'agir ? */

@@ -32,6 +32,8 @@
 //   · aucune date écrite en dur : tout suit les semaines de la démo.
 // ============================================================
 
+import { alsSaatSitzung } from "./demo/saatSitzung.js";
+
 /** Les semis, dans l'ordre. Un module absent du dépôt n'est pas une erreur du
  *  semis : son chargement échoue, et l'échec est NOMMÉ dans `fehler`. */
 const SCHRITTE = Object.freeze([
@@ -103,6 +105,9 @@ export function semisOktoberSatz(ergebnis) {
 }
 
 export async function seedeDemoOktober(d, { schritte = SCHRITTE } = {}) {
+  return alsSaatSitzung(() => seedeDemoOktoberOhneSitzung(d, schritte));   // R33 : die Saat ist keine Sitzung (demo/saatSitzung.js)
+}
+async function seedeDemoOktoberOhneSitzung(d, schritte) {
   const l = lageVon(d);
   if (!l.ma.length || !l.w1) return { fehler: ["demoData sans Mitarbeiter ou sans semaine"], stand: {} };
   const stand = {}; const fehler = [];
