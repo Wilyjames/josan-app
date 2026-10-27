@@ -97,6 +97,13 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
   //  04.09.2026 — R7 · une signature posée par erreur se retire (même geste,
   //  même mot et même motif obligatoire que côté Mitarbeiter,
   //  MaAnschlaege.jsx l.39). Elle n'existait que sur le téléphone.
+  // R3.3 — die Bestätigung, die die Porte ablehnt (Recht aus der Matrix
+  // genommen, Kollision erschöpft), sagt es : vorher lief der Fehler
+  // ungefangen ins Leere und der Knopf tat schlicht nichts.
+  const lesen = async (a) => {
+    try { await an.alsGelesen(a.id); }
+    catch (e) { toast && toast(tt((e && e.message) || "Speichern fehlgeschlagen"), "err"); }
+  };
   const zurueckziehen = async (a) => {
     const r = await frage({
       titel: tt("Lesebestätigung zurücknehmen?"), text: a && a.titel,
@@ -444,7 +451,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                                 <button className="linkbtn" title={tt("Lesebestätigung zurücknehmen")}
                                   onClick={() => zurueckziehen(a)}>↩</button>
                               </>
-                            : <button className="linkbtn" onClick={() => an.alsGelesen(a.id)}>{tt("gelesen & verstanden ✓")}</button>)}
+                            : <button className="linkbtn" onClick={() => lesen(a)}>{tt("gelesen & verstanden ✓")}</button>)}
                     </div>
                     {/* ============================================================
                         04.09.2026 — R7 · ON NOMME CEUX QUI N'ONT PAS SIGNÉ.

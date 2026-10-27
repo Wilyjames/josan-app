@@ -226,8 +226,10 @@ const _anschlaegeRepositoryRoh = {
     const beruehrt = titel !== undefined || text !== undefined;
     if (beruehrt && !clean(titel) && !clean(text)) throw new Error("Bitte Titel oder Text eingeben");
     const jetzt = new Date().toISOString();
-    const titelNeu = titel === undefined ? alt.titel : clean(titel) || alt.titel;
     const textNeu = text === undefined ? alt.text : text;
+    // R3.3 — ein geleerter Titel wird wie beim Anlegen aus dem Text gebildet ;
+    // vorher kam der alte still zurück, während die Meldung « geändert » sagte.
+    const titelNeu = titel === undefined ? alt.titel : clean(titel) || clean(textNeu).slice(0, 60) || alt.titel;
     // ------------------------------------------------------------
     //  05.09.2026, S72 — LE FOND A-T-IL BOUGE ?
     //  « la modification remet-elle a zero les accuses de lecture ? Oui, quand
