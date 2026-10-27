@@ -26,7 +26,7 @@ export async function eigeneAntwortFehler(mitarbeiterId) {
   const name = clean(a.name);
   const id = clean(mitarbeiterId);
   if (!name || !id) return null;
-  let sd = null;
+  let sd;
   try { sd = await sGet(STAMMDATEN_KEY, null); } catch { sd = null; }
   const liste = sd && Array.isArray(sd.mitarbeiter) ? sd.mitarbeiter.filter((m) => m && typeof m === "object") : [];
   if (!liste.length) return null;
