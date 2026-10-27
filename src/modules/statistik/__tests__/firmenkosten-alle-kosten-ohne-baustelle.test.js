@@ -12,7 +12,7 @@
 //  (`mindestAusGeld`, `kategorienAusDaten` + `kategorienLohn`,
 //  `bueroLohnMonat`) — aucun second moteur.
 // ============================================================
-import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { firmenSeaue, mitFirmenKosten, FIRMEN_SEAUE, ohneBaustelleVon } from "../firmenkosten.js";
 import { buildGeld, normFin } from "../../../lib/geld.js";
 import { demoData } from "../../../lib/demoData.js";

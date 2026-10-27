@@ -286,7 +286,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 // et la PORTE y est un argument obligatoire — deux ecrans ne peuvent plus
 // ecrire le meme fichier pour le meme mois.
 import { lohnDateiname } from "../lib/export/brand.js";
-import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, darfMitarbeiterEinladen, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js"; import { siehtLohnJePerson, themenVon, darfRechteAendern, darfBetriebsregeln } from "../lib/roles.js"; import { rechteGeladen, schreibListeSetzen } from "../lib/rechte.js"; import { rechtOderStandard } from "../lib/rechteSpeicher.js"; import { standardRollen } from "../lib/rechteKatalog.js"; import RechteMatrix from "../modules/rechte/RechteMatrix.jsx"; import ModuleJeProfil from "../modules/rechte/ModuleJeProfil.jsx"; import LohnBetragHinweis from "../modules/lohn/components/LohnBetragHinweis.jsx";   // W4 · 27.10.2026 : Inhaber « Module je Profil »
+import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, darfMitarbeiterEinladen, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js"; import { themenVon, darfRechteAendern, darfBetriebsregeln } from "../lib/roles.js"; import { rechteGeladen, schreibListeSetzen } from "../lib/rechte.js"; import { rechtOderStandard } from "../lib/rechteSpeicher.js"; import { standardRollen } from "../lib/rechteKatalog.js"; import RechteMatrix from "../modules/rechte/RechteMatrix.jsx"; import ModuleJeProfil from "../modules/rechte/ModuleJeProfil.jsx"; import LohnBetragHinweis from "../modules/lohn/components/LohnBetragHinweis.jsx";   // W4 · 27.10.2026 : Inhaber « Module je Profil »
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, gueltigAbVon, regelGiltAm, MINDEST_PFLICHT_AB } from "../lib/lohn.js";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
@@ -1346,10 +1346,10 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     if(!session){setVerlaufAkteur(null);return;}
     // 10.09.2026 · VT10F-G1-003/004 : `drole` est le CODE que les portes jugent
     // (planung.writeWeek, bestaetigung.antwort) ; `rolle` reste l'étiquette du journal.
-    if(session.role==="ma")setVerlaufAkteur({name:session.name||"",rolle:"mitarbeiter",drole:"mitarbeiter"});
+    if(session.role==="ma")setVerlaufAkteur({name:session.name||"",rolle:"mitarbeiter",drole:"mitarbeiter",maId:account?.mitarbeiter_id||(maByName(data?.stammdaten,session.name)||{}).id||""});/* R3.3 27.10.2026 Inhaber : la maId de la SESSION (erklaerungAbgeben), jamais celle d un appelant */
     else setVerlaufAkteur({name:dispoVorname(account?.email,dispoProfiles)||account?.email||"",
       rolle:session.drole||"dispo",drole:session.drole||"",droles:droleList});
-  },[session,account,dispoProfiles]);
+  },[session,account,dispoProfiles,data?.stammdaten]);
   // ============================================================
   //  08.10.2026 · WORTLAUT 507 ② et 452 — LES DOCUMENTS NAISSENT DU PLAN,
   //  SANS GESTE. « il ya pas les ecrans neccessaire pour la signature...ca
@@ -10960,7 +10960,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               // sans alias l'appel se resolvait sur un OBJET et le tiroir
               // plantait a l'ouverture. eslint l'a vu comme un import inutilise
               // — le symptome, pas la cause.
-              const sekt=befundAnsicht(schichtBefund(planKontext,{datum:dayDate(week.monday,d),tag:d,baustelle:(b.titles[d]||b.titles.find(Boolean)||""),posten}));
+              const sekt=befundAnsicht(schichtBefund(planKontext,{datum:dayDate(week.monday,d),tag:d,baustelle:(b.titles[d]||b.titles.find(Boolean)||""),posten,woche:week}));
               if(!sekt.length)return null;
               // LES COULEURS DE NIVEAU VIVENT DANS LA FEUILLE, PAS ICI.
               // Elles etaient en styles en ligne : le filet d'un cote, la

@@ -143,7 +143,8 @@ const BASELINE_AUTRES = {
   "projekte": ["chefin","master","projektmanager","statistiker"],
   // 27.10.2026 (W4, A14, coordination) : nouveau domaine, porteurs de projekte + qm (Note 29).
   "checkliste_abzeichnen": ["chefin","master","projektmanager","qm","statistiker"],
-  "akte": ["chefin","einsatzleiter","fahrgemeinschaft","fuhrpark","kraftstoff","lnb","lohn","master","material","projektmanager","qm","statistiker","unterkunft","verwaltung"],
+  // 27.10.2026 R3.3 Inhaber-Entscheid : QM verliert `akte` (Migration 20261029144000) — seul changement voulu.
+  "akte": ["chefin","einsatzleiter","fahrgemeinschaft","fuhrpark","kraftstoff","lnb","lohn","master","material","projektmanager","statistiker","unterkunft","verwaltung"],
   "dokument-senden": ["chefin","einsatzleiter","fahrgemeinschaft","fuhrpark","kraftstoff","lnb","lohn","master","material","projektmanager","statistiker","unterkunft","verwaltung"],   // 27.10.2026 Inhaber : sans qm
   "qm_freigabe": ["chefin","master","qm"],
   "nachfassen": ["chefin","master","qm"],

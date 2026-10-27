@@ -39,7 +39,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 import { darfSchreiben, SCHREIB_BEREICHE } from "../../../lib/roles.js";
 import {
   nichtkonformitaetenRepository as REGISTER, NK_QK, NK_HERKUNFT, NK_SCHWERE,
-  NK_MASSNAHME_ART, nkStatus, nkSichtbarFuer,
+  NK_MASSNAHME_ART, nkStatus, nkSichtbarFuer, nkAlleMassnahmenGemeldet,
 } from "../../../lib/audit/nichtkonformitaeten.js";
 import { NK_BEREICH } from "../rechte.js";
 
@@ -84,7 +84,10 @@ const ART_WORT = Object.freeze({ korrektur: "Korrektur", vorbeugung: "Vorbeugung
  *  sa phrase : le compte vit dans la pastille à côté. */
 const FILTER = Object.freeze([
   { code: "offen", wort: "Offen", nimmt: (n) => nkStatus(n) !== "geschlossen" },
-  { code: "wirksamkeit", wort: "Wirksamkeit offen", nimmt: (n) => nkStatus(n) === "korrektur_gemeldet" },
+  // R3.3 (Inhaber, Etappe 2, point 3) : « Wirksamkeit offen » = ce que le bouton
+  //  permet de verifier — toutes les mesures declarees faites.
+  { code: "wirksamkeit", wort: "Wirksamkeit offen",
+    nimmt: (n) => nkStatus(n) === "korrektur_gemeldet" && nkAlleMassnahmenGemeldet(n) },
   { code: "nicht_wirksam", wort: "Nicht wirksam", nimmt: (n) => nkStatus(n) === "wirksamkeit_fehlgeschlagen" },
   { code: "geschlossen", wort: "Geschlossen", nimmt: (n) => nkStatus(n) === "geschlossen" },
   { code: "alle", wort: "Alle", nimmt: () => true },
@@ -306,7 +309,6 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
   const stand = n.status || nkStatus(n);
   const fehlt = Array.isArray(n.fehlendeSchritte) ? n.fehlendeSchritte : [];
   const massnahmen = Array.isArray(n.massnahmen) ? n.massnahmen.filter((m) => m && !m.zurueckgezogenAm) : [];
-  const offeneMassnahmen = massnahmen.filter((m) => !m.gemeldetAm);
   const geschlossen = stand === "geschlossen";
   const p = (geste) => () => onPanel(panel && panel.geste === geste ? null : { geste });
 
@@ -471,7 +473,7 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
             verdict n est pas « wirksam », et avec JOSAN-V2-R10 le dossier
             reclame lui-meme ce second controle. */}
         {!geschlossen && (!n.wirksamkeit || n.wirksamkeit.wirksam !== true)
-          && !offeneMassnahmen.length && massnahmen.length
+          && nkAlleMassnahmenGemeldet(n)
           ? <Geste anker="nk.geste.wirksamkeit" wort="Wirksamkeit prüfen" stark
             titel={tt("Mit Nachweis festhalten, ob die Maßnahme gewirkt hat — sie kann auch NICHT gewirkt haben.")}
             bereich={NK_BEREICH.bearbeiten} drole={drole} schreibRechte={schreibRechte} busy={busy}
