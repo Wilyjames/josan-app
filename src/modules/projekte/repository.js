@@ -390,7 +390,7 @@ const _projekteRepositoryRoh = {
       await sSet(PROJEKTE_KEY, alle);
     });
     if (unveraendert) return;
-    await logEreignis({ domaene: "projekte", aktion: "projekt_geaendert", akteur,
+    invalidiere(); await logEreignis({ domaene: "projekte", aktion: "projekt_geaendert", akteur,   // W3 · 27.10 : l'écran relit le projet DÈS qu'il est écrit — il attendait la file du Verlauf (« Verbraucht » restait à 0,00 €)
       ref: { projektId: id, felder: Object.keys(teil || {}) } });
     invalidiere();
   },

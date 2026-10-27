@@ -22,7 +22,7 @@ import { projekteRepository, PROJEKTE_QK } from "../repository.js";
 import {
   projektIst, budgetStand, budgetHinweis, nachtragKandidaten, unbekannteNummern, fnCode, mitIstKorrektur,
   baustellenRegister, baustellenVorschlaegeFuerProjekt,
-} from "../logic.js";
+} from "../logic.js"; import { zahlDe } from "../logic.js";
 // §9.3 : le chemin des statuts et la vue d'ensemble vivent ici — une seule
 // source pour l'écran et le repository.
 import { NACHTRAG_UEBERGANG, NACHTRAG_STATUS_WORT, nachtragUebersicht, forecast, nachtragErkennen } from "../nachtrag.js";
@@ -1009,7 +1009,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                 <span className="kf-chip orange">{tt(k.typLabel)}</span>
                 <b className="kf-item-t">{k.betreff}</b>
                 {k.betrag > 0 && <ZahlBlock gross={euro(k.betrag)}
-                  klein={k.menge ? `${k.menge} ${k.einheit || ""}`.trim() : tt("geschätzt")} />}
+                  klein={k.menge ? `${zahlDe(k.menge)} ${k.einheit || ""}`.trim() : tt("geschätzt")} />}
               </div>
               {darfSchreiben && <div className="fgrid no-print pj-abstand">
                 <label className="f2">{tt("Begründung (kommt ins Dokument)")}
@@ -1099,7 +1099,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                     {tt(NACHTRAG_STATUS_WORT[n.status] || n.status)}</span>
                   <b className="kf-item-t">{n.betreff}</b>
                   <ZahlBlock gross={euro(n.betrag)}
-                    klein={n.menge > 0 ? `${n.menge} ${n.einheit || ""}`.trim() : tt(n.typLabel || n.typ)} />
+                    klein={n.menge > 0 ? `${zahlDe(n.menge)} ${n.einheit || ""}`.trim() : tt(n.typLabel || n.typ)} />
                 </div>
                 <div className="kf-item-z">
                   <span className="fns">{tt(n.typLabel || n.typ)}</span>
