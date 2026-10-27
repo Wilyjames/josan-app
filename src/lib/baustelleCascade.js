@@ -5,7 +5,7 @@
 // carte. Un audit minimal est conserve, sans conserver les donnees supprimees.
 import { sGet, sSet, sSeriell, DEMO, istGlobalDemo } from "./storage.js";
 import { FILEINDEX_KEY } from "./fileindex.js";
-import { logEreignis } from "./verlauf.js";
+import { logEreignis, verlaufAkteur } from "./verlauf.js";
 import { clean, slug } from "./format.js";
 import { queryClient } from "../data/queryClient.js";
 import { blockHatEinsatz, aktiveBaustellenNamen } from "./woche.js";
@@ -18,7 +18,7 @@ import { planungRepository } from "../data/repositories/planung.js";
 // n°370 : la porte du blob ne laisse plus passer les champs de paie.
 import { ohneLohnTeil } from "./lohnsaetze.js";
 // Ronde ABC (04.09.2026) — LA CASCADE DEMANDE ENFIN QUI PARLE. Voir `darfKaskade`.
-import { istAdmin } from "./roles.js";
+import { istAdmin, istProfil, darfSchreiben, schreibRechteAktuell } from "./roles.js";
 // S77 (05.09.2026), moitie DOCUMENTS : les pieces classees ne se detruisent
 // pas, elles s'archivent — et c'est « Dateien & Postfach » qui archive
 // (decision 18 du 05.09). Aucune logique d'archive n'est recopiee ici : la
@@ -1901,6 +1901,17 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
 //  passage, l'Abklingzeit n'aurait eu aucun reglage et aucun banc n'aurait pu
 //  jouer son contre-essai : une porte qu'on ne peut pas mesurer n'est pas une
 //  porte. L'appelant normal (`OfflineLeiste`) ne les passe pas.
+/** 27.10.2026 (R3.2, Koordinator) — QUI REJOUE LE JOURNAL. Le journal des
+ *  cascades est partagé ; le rejeu au démarrage (OfflineLeiste) tournait dans
+ *  TOUTE session, et une session sans le droit `plan` y recevait des refus de
+ *  la base (matrice, lacunes 20261027110000). On demande donc la porte AVANT,
+ *  en silence : seul un profil Dispo qui écrit `plan` (surcharges comprises)
+ *  rejoue ; les autres laissent le journal à la prochaine session qui le peut. */
+export function kaskadenNachholenErlaubt(akteur = verlaufAkteur()) {
+  const drole = clean(akteur && akteur.drole);
+  return !!drole && istProfil(drole) && darfSchreiben("plan", drole, schreibRechteAktuell());
+}
+
 export async function baustelleKaskadenWiederaufnehmen(weeks = null,
   { wer = null, jetzt, abklingzeit } = {}) {
   // Les semaines ne se lisent QUE s'il y a quelque chose a reprendre. Cette
