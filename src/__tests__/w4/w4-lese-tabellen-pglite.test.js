@@ -119,8 +119,15 @@ describe("W4 · ① ② ③ — recomposition exacte, pour chaque domaine et cha
         for (const rolle of ROLLEN) {
           const t = await lesenTabellen(rolle, key);
           const k = await lesenKv(rolle, key);
-          expect(t.length, `${dom}/${schritt}/${rolle} lignes`).toBe(k.length);
-          if (!k.length) continue;
+          if (!k.length) {
+            // R3.2 (20261027070000) : refusée → la part du compte (eigen), ou rien (verweigert, da faux) — jamais la valeur
+            expect(t.length, `${dom}/${schritt}/${rolle} lignes`).toBe(1);
+            const eigen = (await als(rolle, () => q("select public.app_state_eigen_lesen($1) r", [key])))[0].r;
+            if (eigen) expect({ quelle: t[0].quelle, value: JSON.parse(t[0].value) }).toEqual({ quelle: "eigen", value: JSON.parse(eigen.value) });
+            else expect(t[0], `${dom}/${schritt}/${rolle} refus`).toMatchObject({ quelle: "verweigert", value: null });
+            continue;
+          }
+          expect(t.length, `${dom}/${schritt}/${rolle} lignes`).toBe(1);
           expect(t[0].quelle, `${dom}/${schritt}/${rolle} source`).toBe("tabellen");
           expect(JSON.parse(t[0].value), `${dom}/${schritt}/${rolle} valeur`).toEqual(JSON.parse(k[0].value));
           expect(Number(t[0].version)).toBe(Number(k[0].version));
@@ -176,11 +183,11 @@ describe("W4 · les gardes de la porte", () => {
     await q("update public.kv_lese_quellen set quittiert_am = now() + interval '1 second' where domaene = $1", [dom]);
     expect((await lesenTabellen("verwaltung", key))[0]).toMatchObject({ quelle: "tabellen" });
   });
-  it("une clé que la RLS du KV refuse : zéro ligne, comme app_state", async () => {
+  it("une clé que la RLS du KV refuse : aucune valeur (verweigert), comme app_state", async () => {
     await setze("read_from", { "kvs:personalakte": "tables", "kvs:lohnkosten": "tables" });
     for (const key2 of ["state:personalakte", "state:lohnkosten"]) {
       expect(await lesenKv("mitarbeiter", key2), key2).toHaveLength(0);
-      expect(await lesenTabellen("mitarbeiter", key2), key2).toHaveLength(0);
+      expect(await lesenTabellen("mitarbeiter", key2), key2).toEqual([{ key: key2, value: null, version: null, quelle: "verweigert", abweichung: null }]);
     }
   });
   it("clé absente : une ligne da faux ; clé hors registre : la valeur du KV", async () => {

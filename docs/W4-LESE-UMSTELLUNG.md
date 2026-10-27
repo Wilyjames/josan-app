@@ -28,9 +28,11 @@ was der KV liefert, liefert die Tür vollständig. Damit ist die Umstellung **ke
 Leere**, unabhängig von der eigenen RLS der Spiegeltabelle. Schränkt der Agent „RLS-Lesen“ die
 Lesematrix ein (`app_state_lesbar`/`app_state_lesematrix`), folgt die Tür automatisch.
 **Verweigert ≠ abwesend:** ein abwesender (lesbarer) Schlüssel kommt als `da = false` zurück (keine zweite
-Anfrage); ein **verweigerter** Schlüssel fehlt in der Antwort, und der Client nimmt seinen gewöhnlichen Weg —
-dort hängt `lib/kvEigen.js` von „RLS-Lesen“ (`app_state_eigen_lesen`: Projektion + Version für den MA).
-Die Tür überdeckt diese Projektion also nie.
+Anfrage). Ein **verweigerter** Schlüssel kommt seit Release 3.2 (`20261027070000`) als die Part des Kontos zurück
+(`quelle = 'eigen'`, genau `app_state_eigen_lesen` von „RLS-Lesen“), ohne Part als `quelle = 'verweigert'`,
+`da = false` — eine Anfrage. Der Client merkt sich „eigen“ (`eigenGelesen`), damit die nächste Schreibung über
+`app_state_eigen_schreiben` geht. Nur wenn die Part-Abfrage fehlschlägt, fehlt die Zeile und der Client nimmt
+seinen gewöhnlichen Weg (`lib/kvEigen.js`).
 Bank: `w4-lese-tabellen-pglite` (Rollen mitarbeiter, verwaltung, lohn, einsatzleiter, administrator;
 `state:personalakte` und `state:lohnkosten` für den Mitarbeiter: 0 Zeilen auf beiden Wegen).
 
@@ -125,7 +127,7 @@ eigene Prod-Messung war in dieser Sitzung nicht freigegeben). Struktur: Staging-
 
 | Domäne | Grund | Weg |
 |---|---|---|
-| fuelreq | Rechte gleichwertig (MA: Tür verweigert → Eigen-Weg von RLS-Lesen); offen: MA-Sitzungen bräuchten +1 Anfrage | Vorschlag: die Tür liefert für verweigerte Schlüssel direkt `app_state_eigen_lesen` |
+| fuelreq | R3.2: die Tür liefert dem MA seine Part selbst (eine Anfrage, `20261027070000`) | Freigabe, sobald die RLS-Integration (RLS-Lesen/RLS-Schreiben) grün ist |
 | fuhrpark | dito; `fahrzeuge_select: true` (direkter REST-Zugriff) | dito |
 | notation | dito | dito |
 | tankbelegzuordnung | „RLS-Schreiben“ überarbeitet die Zuordnung | nach dessen Abschluss |
