@@ -1061,6 +1061,10 @@
       "koerper:app_state_pfad_ohne(p_neu jsonb, p_alt jsonb, p_pfad text[])",
       "policy:app_state_signal.app_state_signal_lesen",
       "policy:zeitbefunde.zeitbefunde_select"
+    ],
+    "20261027040600": [
+      "koerper:app_state_lesbar(p_key text)",
+      "policy:lohn_stundensaetze.lohn_stundensaetze_select"
     ]
   }
 }
