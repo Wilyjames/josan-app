@@ -1107,7 +1107,7 @@ export function kategorienLohn(sd,ma,kategorien=[]){
     const z=zeitKategorie(k&&k.kuerzel);if(!z)continue;
     const std=+(k.stunden)||0;if(!std)continue;
     const bez=!!(z.bezahlt&&absenzBezahlt(sd,ma,z.id));
-    const satzK=k&&k.datum?grundlohnAm(sd,ma&&ma.id,k.datum):grundlohnAm(sd,ma&&ma.id);
+    const satzK=z.id==="urlaub"&&k&&Number.isFinite(+k.satz)&&+k.satz>0?+k.satz:(k&&k.datum?grundlohnAm(sd,ma&&ma.id,k.datum):grundlohnAm(sd,ma&&ma.id));   // 27.10.2026 (R3.2, F1) : le taux des 13 semaines, quand l'option l'a posé sur la ligne
     const rec=je[z.id]||(je[z.id]={kuerzel:z.kuerzel,stunden:0,bezahlt:bez,satz:bez?satzK:0,summe:0});
     rec.stunden=R2(rec.stunden+std);
     if(bez){rec.satz=satzK;satz=satzK;rec.summe=R2(rec.summe+std*satzK);stunden=R2(stunden+std);betrag=R2(betrag+std*satzK);}

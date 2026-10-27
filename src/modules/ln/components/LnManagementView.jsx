@@ -1339,7 +1339,7 @@ export default function LnManagementView(props) {
               ist={props.ist != null ? props.ist : null}
               durchfuehrung={props.durchfuehrung != null ? props.durchfuehrung : null}
               antraege={props.antraege != null ? props.antraege : null}
-              conf={props.conf2 != null ? props.conf2 : null}
+              conf={props.conf2 != null ? props.conf2 : null} data={data} setMsgs={setMsgs}   // 27.10.2026 (R3.2) : la suite d'une absence (compte, libération, message)
               // 12.10.2026 · M6 (U-ZE-10) — les Klärungen de la case. Cet
               // onglet lit DÉJÀ la file (`klaerQ`, l. 225) ; il la passait à
               // tout le monde sauf à la Zeiterfassung, dont la section

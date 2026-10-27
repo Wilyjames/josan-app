@@ -17,7 +17,7 @@ import { frage } from "../../../lib/frage.js";
 import { dateLabel, berlinZeit, isoDay, heuteIso } from "../../../lib/dates.js"; import { FS_TYP_ID } from "../../../lib/befaehigungen.js"; import { FuehrerscheinFelder, EingereichteNachweise } from "../BefaehigungFelder.jsx";
 import { clean, euro, prozent } from "../../../lib/format.js";
 import { prepFile, saveFile } from "../../../lib/files.js"; /* 23.10.2026 · Wortlaut : « visible etreouvrable..lorsquon clik dessus » — le geste d ouverture est celui de la maison, une fois */ import { useDateiAnsicht } from "../../../components/dateiAnsicht.js"; import DateiVorschau from "../../../components/DateiVorschau.jsx";
-import { sGet, ausstehendeSchreibungen } from "../../../lib/storage.js";
+import { sGet, ausstehendeSchreibungen } from "../../../lib/storage.js"; import { feiertageFuerKonto } from "../../abwesenheit/wirkung.js";
 import { useFuhrpark } from "../../fuhrpark/hooks.js";
 import { useVerwaltung } from "../hooks.js"; import { medizinischZugriffMeldung } from "../meldungen.js"; import { werWort } from "../../datencenter/hausWorte.js"; import SchulungOrtFeld from "./SchulungOrtFeld.jsx"; import { avisWeg, AVIS_WEG_TEXT } from "../schulungAvis.js"; import { schulungKonfliktSatz, schulungKonfliktMelden } from "../schulungPose.js";
 // 04.09.2026, ronde 7 — le bouton de retour (motif obligatoire) et la liste
@@ -1749,11 +1749,11 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
   // n°235 : les jours Büro VALIDÉS passent avant l'Urlaub, comme au Nachweis —
   // sans eux le solde ignorerait un homme venu travailler au bureau pendant
   // son congé.
-  const [bueroTage, setBueroTage] = useState([]);
+  const [bueroTage, setBueroTage] = useState([]); const [sdU, setSdU] = useState(null);   // 27.10.2026 (R3.2) : les fériés de la maison
   useEffect(() => {
     let ok = true;
     sGet("state:antraege", []).then((l) => { if (ok) setAntraege(Array.isArray(l) ? l : []); }).catch(() => {});
-    sGet("state:buero", []).then((l) => { if (ok) setBueroTage(Array.isArray(l) ? l : []); }).catch(() => {});
+    sGet("state:buero", []).then((l) => { if (ok) setBueroTage(Array.isArray(l) ? l : []); }).catch(() => {}); sGet("app:stammdaten", null).then((v) => { if (ok) setSdU(v); }).catch(() => {});
     return () => { ok = false; };
   }, [vw.urlaubKonto]);
   // n°235 — pour CHAQUE Mitarbeiter : qu'est devenu chacun de ses jours ?
@@ -1763,10 +1763,10 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
     const out = {};
     for (const m of mitarbeiter) {
       out[m.id] = belegteTageAusFakten({ ma: m, antraege, buero: bueroTage,
-        schulungen: vw.schulungen || [], feiertage: [] });
+        schulungen: vw.schulungen || [], feiertage: feiertageFuerKonto(sdU, (vw.urlaubKonto || {})[m.id]) });
     }
     return out;
-  }, [mitarbeiter, antraege, bueroTage, vw.schulungen]);
+  }, [mitarbeiter, antraege, bueroTage, vw.schulungen, vw.urlaubKonto, sdU]);
   const ansicht = useDateiAnsicht({ toast }); //  23.10.2026 — LE FORMULAIRE DEPOSE PAR L HOMME SE LIT : la Verwaltung decide sur lui, et il tombait dans le dossier des telechargements.
   const formularOeffnen = async (a) => {
     if (!a.fileId) return toast && toast(tt("Kein Formular beigefügt"), "err");
@@ -1822,7 +1822,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
     // où l'app retirait des jours de congé sans dire pourquoi. Le fait et sa
     // trace se produisent désormais le MÊME jour (marque anti-double : une
     // seule ligne par année, `uebertragVerfallBuchen`).
-    if (isoDay(now) < `${jahr}-03-30`) return;
+    if (isoDay(now) < uebertragVerfaelltAm(jahr)) return;   // 27.10.2026 (F3) : la même date que la règle — le 01.04
     if (verfallAufgehoben.current.has(jahr)) return;
     const betroffene = mitarbeiter
       .filter((m) => { const k = vw.urlaubKonto[m.id]; return k && +k.uebertrag > 0 && !uebertragGueltig(k, now); })
@@ -1934,7 +1934,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
           <button className="btn-ghost sm" onClick={() => vorlageRef.current && vorlageRef.current.click()}>📤 {tt("Vorlage hochladen")}</button>
           <input ref={vorlageRef} type="file" accept="application/pdf,image/*" style={{ display: "none" }} onChange={vorlageWaehlen}/>
         </div>
-        <div className="hint">{tt("Wird beim Mitarbeiter angezeigt. Anspruch-Standard: Vollzeit 24 · Teilzeit 12 Tage (aus dem Vertrag, von Hand änderbar). Übertrag aus dem Vorjahr verfällt am 30.03 — automatisch, einmal dokumentiert.")}</div>
+        <div className="hint">{tt("Wird beim Mitarbeiter angezeigt. Anspruch-Standard: Vollzeit 24 · Teilzeit 12 Tage (aus dem Vertrag, von Hand änderbar). Übertrag aus dem Vorjahr gilt bis 31.03 — am 01.04 verfällt er automatisch, einmal dokumentiert.")}</div>
 
         {/* ---------- n°73 : LE DOSSIER PRO MITARBEITER — d'abord ---------- */}
         <div className="ln-panel" style={{ marginTop: 10 }}>

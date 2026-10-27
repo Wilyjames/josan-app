@@ -719,7 +719,7 @@ async function lohnMonateLesen(spanne, weeks, sd) {
     const kats = new Map();
     for (const ma of sd.mitarbeiter || []) {
       if (!ma || !ma.name) continue;
-      try { kats.set(ma.name, kategorienAusDaten({ monat: m, ma, antraege: antraege || [], schulungen: (u && u.schulungen) || [], einsaetze, feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], buero: buero || [] })); } catch { /* sans catégories */ }
+      try { kats.set(ma.name, kategorienAusDaten({ monat: m, ma, antraege: antraege || [], schulungen: (u && u.schulungen) || [], einsaetze, sd, feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], buero: buero || [] })); } catch { /* sans catégories */ }
     }
     let res = null;
     try {

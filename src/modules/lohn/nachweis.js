@@ -28,7 +28,7 @@ import { dayDate, isoDay } from "../../lib/dates.js";
 // Anträge (saisis). La question « est-ce le même homme ? » passe désormais ici
 // aussi par l'autorité unique : un Stundennachweis vide n'est pas un mois sans
 // travail, c'est un nom qu'on n'a pas su reconnaître.
-import { gleicherName } from "../../lib/format.js"; import { mindestJeTag } from "./logic.js"; // 22.10 : le plancher de 8 h — la MÊME règle que la paie, jamais recopiée
+import { gleicherName } from "../../lib/format.js"; import { krankVerdraengtUrlaub, urlaubUnbezahlt, abwesenheitInKraft } from "../abwesenheit/regeln.js"; import { urlaubStundensatz, urlaubsentgelt13Wochen } from "./urlaubsentgelt.js"; import { mindestJeTag } from "./logic.js"; // 22.10 : le plancher de 8 h — la MÊME règle que la paie, jamais recopiée
 import { prozentSatz, rateFor, zuschlaegeFuer, maByName, satzHerkunft, kategorienLohn, grundlohnAm, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF, zuschlagAusserKraftAm, regelStichtag, VMA_DEF, vmaRegelAm, vmaTagesSatz, vmaMonatLinie, konstatOffen } from "../../lib/lohn.js";
 import { funktionsCode, funktionsLabel, funktionAnzeige, funktionenTeilen, abrechnungsCode, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie } from "../../lib/funktionen.js";
 import { vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat } from "../../lib/vertrag.js";
@@ -1150,7 +1150,7 @@ export function einsatzTageVon(einsaetze = [], name, monat) {
 }
 
 export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], buero = [],
-  stundenProTag = 8, feiertage = [], einsaetze = [] }) {
+  stundenProTag = 8, feiertage = [], einsaetze = [], sd = null }) {   // 27.10.2026 (R3.2, F1) : `sd` — l'option « Urlaubsentgelt 13 Wochen » se lit dans les Stammdaten
   const out = [];
   // n°71 (04.08) : « tout doit remonter dans le Nachweis » — chaque jour
   // Büro VALIDÉ (Bloc 15 : seul le validé fait foi) devient une ligne.
@@ -1171,12 +1171,12 @@ export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], 
       const iso = isoDay(d);
       if (iso.slice(0, 7) === monat) f(iso);
     }
-  };
+  }; const urlaubTage = new Set(); for (const u of antraege) if (u && abwesenheitInKraft(u) && u.typ === "urlaub" && !urlaubUnbezahlt(u) && gleicherName(u.name, ma && ma.name)) jeTag(u.von, u.bis, (iso) => urlaubTage.add(iso));   // 27.10.2026 (R3.2)
   for (const a of antraege) {
-    if (a.status !== "genehmigt" || !gleicherName(a.name, ma && ma.name)) continue;
-    const kuerzel = a.typ === "krank" ? "Krank" : a.typ === "urlaub" ? "Urlaub" : null;
-    if (!kuerzel) continue;
-    jeTag(a.von, a.bis, (iso) => out.push({ datum: iso, kuerzel, stunden: stundenProTag }));
+    if (!abwesenheitInKraft(a) || !gleicherName(a.name, ma && ma.name)) continue;
+    const kuerzel = a.typ === "krank" ? "Krank" : a.typ === "urlaub" && !urlaubUnbezahlt(a) ? "Urlaub" : null;   // 27.10.2026 (R3.2) : « Unbezahlt frei » ne se paie pas
+    if (!kuerzel) continue; const ue = kuerzel === "Urlaub" && urlaubsentgelt13Wochen(sd) ? urlaubStundensatz({ sd, ma, einsaetze, von: a.von }) : null;   // F1 (option) : § 11 BUrlG, une fois par congé
+    jeTag(a.von, a.bis, (iso) => { if (a.typ === "krank" && !krankVerdraengtUrlaub(a) && urlaubTage.has(iso)) return; out.push({ datum: iso, kuerzel, stunden: stundenProTag, ...(ue && ue.quelle === "13-wochen" ? { satz: ue.satz, satzQuelle: "13-wochen" } : {}) }); });   // sans AU, le jour d'Urlaub reste Urlaub (même règle que le compte)
   }
   for (const s of schulungen) {
     if (s.mitarbeiterId !== (ma && ma.id)) continue;
@@ -1249,7 +1249,7 @@ export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], 
  *  `kategorienAusDaten` ; `buero` reste ABSENT chez les appelants Lohn
  *  (n°143 : le Büro a sa propre paie). */
 export function kategorienVerlauf({ ma, antraege = [], schulungen = [], buero = [],
-  stundenProTag = 8, feiertage = [], einsaetze = [] }) {
+  stundenProTag = 8, feiertage = [], einsaetze = [], sd = null }) {
   const monate = new Set();
   const span = (von, bis) => {
     let k = String(von || "").slice(0, 7);
@@ -1267,7 +1267,7 @@ export function kategorienVerlauf({ ma, antraege = [], schulungen = [], buero = 
     if (b && b.maId === (ma && ma.id) && b.geprueft) span(b.datum, b.datum);
   }
   for (const a of antraege || []) {
-    if (!a || a.status !== "genehmigt" || !gleicherName(a.name, ma && ma.name)) continue;
+    if (!a || !abwesenheitInKraft(a) || !gleicherName(a.name, ma && ma.name)) continue;
     if (a.typ !== "krank" && a.typ !== "urlaub") continue;
     span(a.von, a.bis);
   }
@@ -1278,7 +1278,7 @@ export function kategorienVerlauf({ ma, antraege = [], schulungen = [], buero = 
   const out = [];
   for (const monat of [...monate].sort()) {
     out.push(...kategorienAusDaten({ monat, ma, antraege, schulungen, buero,
-      stundenProTag, feiertage, einsaetze }));
+      stundenProTag, feiertage, einsaetze, sd }));
   }
   return out;
 }

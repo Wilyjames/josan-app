@@ -260,7 +260,7 @@ describe("R04 · transversal — les cinq frontières, chacune des deux côtés"
   it("R01 · CE QUE LA PAIE PAIE — R04 donne la catégorie du jour, R01 donne l'euro ou non", () => {
     const urlaub = { id: "F-R1", name: MA.name, typ: "urlaub", status: "genehmigt",
       von: "2026-06-01", bis: "2026-06-05" };
-    const krank = { id: "F-R1b", name: MA.name, typ: "krank", status: "genehmigt",
+    const krank = { id: "F-R1b", name: MA.name, typ: "krank", status: "genehmigt", fileId: "AU-R1b" /* 27.10 R3.2 : avec AU */,
       von: "2026-06-03", bis: "2026-06-03" };
     // CÔTÉ R04 : la catégorie de chaque jour, une seule par jour.
     const belegt = belegteTageAusFakten({ ma: MA, antraege: [urlaub, krank] });

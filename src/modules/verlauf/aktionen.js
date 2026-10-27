@@ -124,7 +124,7 @@ export const AKTION_LABEL = {
   bericht_gelesen_markiert: "Bericht als gelesen markiert",
   bericht_anlage_nachgereicht: "Bericht-Anhang nachgereicht",
   antrag_gestellt: "Antrag gestellt",
-  antrag_telefonisch: "Antrag telefonisch aufgenommen",
+  antrag_telefonisch: "Antrag telefonisch aufgenommen", antrag_aus_durchfuehrung: "Krankmeldung aus der Durchführung (zu klären)",
   artikel_angelegt: "Artikel angelegt",
   artikel_geaendert: "Artikel geändert",
   artikel_geloescht: "Artikel gelöscht",
@@ -1031,7 +1031,7 @@ export const AKTION_LABEL = {
   //  au-dessus, marquées historiques : le Verlauf de production en porte
   //  depuis le 17.08.
   // ----------------------------------------------------------
-  absenz_regel_geaendert: "Abwesenheitsregel geändert",
+  absenz_regel_geaendert: "Abwesenheitsregel geändert", urlaubsentgelt_geaendert: "Urlaubsentgelt-Regel geändert",
   absenz_regeln_standard: "Abwesenheitsregeln zurückgesetzt",
   lohn_regel_geaendert: "Lohnregel geändert",
   nachweis_satz_geaendert: "Nachweissatz geändert",

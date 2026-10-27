@@ -31,7 +31,7 @@
 //  le constat vient du magasin qu'on lui passe, et de lui seul. Sans cela, la
 //  pureté serait une façade et le banc mesurerait un décor.
 // ============================================================
-import { clean, namensSchluessel } from "../../lib/format.js";
+import { clean, namensSchluessel } from "../../lib/format.js"; import { abwesenheitInKraft } from "../abwesenheit/regeln.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dwKey, dsKey } from "../durchfuehrung/logic.js";
 import { wKey, sKey } from "../bestaetigung/logic.js";
@@ -323,7 +323,7 @@ const tagVonAntrag = (x) => String(x || "").slice(0, 10);
  *  `krankOhneAU`, `urlaubstageImKrank`) ; un cinquième ici en aurait fait
  *  cinq. Un jour où l'un d'eux aurait accepté « bestaetigt » et pas les
  *  autres, la paie et le bandeau auraient dit deux choses du même homme. */
-export const antragInKraft = (a) => !!(a && a.status === "genehmigt");
+export const antragInKraft = (a) => abwesenheitInKraft(a);   // 27.10.2026 (R3.2, F8) : une absence archivée n'est plus en vigueur — la règle vit dans abwesenheit/regeln.js
 
 /** Cet Antrag recouvre-t-il CE jour ? Le statut n'est PAS jugé ici : la
  *  question « est-il en vigueur » a son propre nom (`antragInKraft`), et deux

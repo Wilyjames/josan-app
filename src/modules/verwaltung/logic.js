@@ -1035,7 +1035,7 @@ export function urlaubAnspruchAnzeige(konto, standard = null) {
 //  (`einTagEineKategorie`, venu de `../lohn/nachweis.js`), et `antraege/logic.js`
 //  ne lit rien de la Verwaltung : aucun cycle.
 // ------------------------------------------------------------
-export { URLAUB_ARTEN } from "../antraege/logic.js";
+export { URLAUB_ARTEN } from "../antraege/logic.js"; import { krankVerdraengtUrlaub, abwesenheitInKraft } from "../abwesenheit/regeln.js";
 const URLAUB_NICHT_ANGERECHNET = new Set([
   "unbezahlt frei", "unbezahlt", "unbezahlter urlaub",
   "fortbildung", "weiterbildung", "schulung",
@@ -1160,9 +1160,9 @@ export function belegteTageAusFakten({ ma, antraege = [], buero = [], schulungen
     // `Genommen 2026` remontait de 2 à 5 jours et la puce
     // « GEBUCHT 5 · −3 VERDRÄNGT » s'éteignait. C'est le n°235 ressuscité par
     // une espace — un solde de congés faux, donc de l'argent.
-    if (!a || a.status !== "genehmigt" || !gleicherName(a.name, ma.name)) continue;
+    if (!a || !abwesenheitInKraft(a) || !gleicherName(a.name, ma.name)) continue;
     const kuerzel = a.typ === "krank" ? "Krank" : a.typ === "urlaub" ? "Urlaub" : null;
-    if (!kuerzel) continue;
+    if (!kuerzel || (a.typ === "krank" && !krankVerdraengtUrlaub(a))) continue;   // 27.10.2026 (R3.2) : le jour revient au compte AVEC l'AU (§ 9 BUrlG)
     for (const t of urlaubstageListe(a.von, a.bis)) liste.push({ datum: t, kuerzel });
   }
   for (const s of schulungen || []) {
@@ -1329,13 +1329,13 @@ export function jahresUebergang(konto, jahr) {
 /** Date de remise à zéro du Übertrag pour un Jahr donné : LE 30 MARS.
  *  « Remis à zéro le 30 mars » = le 30, c'est déjà zéro — le report se
  *  prend jusqu'au 29 inclus. */
-export function uebertragVerfaelltAm(jahr) { return `${jahr}-03-30`; }
-/** Le Übertrag est-il encore valable (avant le 30.03 du Jahr du compte) ? */
+export function uebertragVerfaelltAm(jahr) { return `${jahr}-04-01`; }   // 27.10.2026 (R3.2, F3, décision du propriétaire) : le report vaut JUSQU'AU 31.03 inclus — le 01.04, c'est zéro
+/** Le Übertrag est-il encore valable (jusqu'au 31.03 inclus du Jahr du compte) ? */
 export function uebertragGueltig(konto, now = new Date()) {
   const k = konto || {};
   if (!(+k.uebertrag > 0)) return false;
   const jahr = k.jahr || now.getFullYear();
-  return new Date(now) < new Date(`${jahr}-03-30T00:00:00`);
+  return new Date(now) < new Date(`${uebertragVerfaelltAm(jahr)}T00:00:00`);
 }
 export function urlaubFehler(k) {
   for (const f of ["anspruch", "genommen", "uebertrag"]) {

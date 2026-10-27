@@ -149,7 +149,7 @@ const einsaetzeMitDatum = (zellName = ZELLE) =>
  *  (3 jours qui reprennent l'Urlaub). Ils portent le nom de la CELLULE. */
 const ANTRAEGE = [
   { id: "a1", name: ZELLE, typ: "urlaub", status: "genehmigt", von: "2026-08-24", bis: "2026-08-28" },
-  { id: "a2", name: ZELLE, typ: "krank", status: "genehmigt", von: "2026-08-25", bis: "2026-08-27" },
+  { id: "a2", name: ZELLE, typ: "krank", status: "genehmigt", fileId: "AU-a2" /* 27.10.2026 (R3.2) : Krank AVEC AU */, von: "2026-08-25", bis: "2026-08-27" },
 ];
 
 /** Le compte d'Urlaub tenu par la Verwaltung — 5 jours réservés. */
@@ -273,7 +273,7 @@ describe("n°321 · UNIT ⑤ — `Genommen` : le congé que personne n'a pris", 
   it("le contrôle interne de la production : l'homme dont le nom N'A PAS bougé garde tout", () => {
     const autre = { id: "qj97n7h", name: "T14-MA-C" };
     const belegt = belegteTageAusFakten({ ma: autre,
-      antraege: [{ name: "T14-MA-C", typ: "krank", status: "genehmigt", von: "2026-08-25", bis: "2026-08-27" }] });
+      antraege: [{ name: "T14-MA-C", typ: "krank", status: "genehmigt", fileId: "AU-C", von: "2026-08-25", bis: "2026-08-27" }] });
     expect(Object.keys(belegt)).toHaveLength(3);   // `T14-MA-C 🤒 5 KRANK` garde sa puce
   });
 });

@@ -601,7 +601,7 @@ export function abwesenheitUeberschneidung(antraege, neu, { ignoriereId = null }
     const aVon = tag(a.von);
     if (!aVon) continue;
     const aBis = tag(a.bis || a.von);
-    if (bis < aVon || von > aBis) continue;   // aucun jour en commun
+    if (bis < aVon || von > aBis || a.deletedAt) continue;   // aucun jour en commun (27.10 F8 : ni une absence archivée)
     const status = String(a.status || "").trim();
     const inKraft = ABW_IN_KRAFT.includes(status);
     if (!inKraft && !ABW_OFFEN.includes(status)) continue;
@@ -698,3 +698,8 @@ export function abwesenheitDatumFehler(neu) {
   }
   return null;
 }
+
+
+// 27.10.2026 · R3.2 — les règles partagées par le compte, le Nachweis et la
+// suite d'une absence vivent dans regeln.js (sans import : le Nachweis les lit).
+export { krankMitAU, urlaubUnbezahlt, krankVerdraengtUrlaub } from "./regeln.js";

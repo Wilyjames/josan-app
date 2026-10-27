@@ -48,8 +48,8 @@
 //  le journal, avant la cloche : c'est ce que S25 et S36 exigent d'elle. Ce
 //  qu'elle perd, c'est le dernier mot.
 // ============================================================
-import { sGet, seriellesRepository } from "../../lib/storage.js";
-import { torWache } from "../../lib/torwache.js";
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js"; import { logEreignis } from "../../lib/verlauf.js";
 import { abwesenheitUeberschneidung, abwesenheitDatumFehler } from "./logic.js";
 import { ueberschneidungVerdikt } from "../antraege/logic.js";
 
@@ -74,6 +74,19 @@ async function durchSchreiber(schreibe, liste) {
 const alsAbwesenheit = (a) => ({ typ: a && a.typ, name: a && a.name,
   von: a && a.von, bis: (a && a.bis) || (a && a.von) });
 
+// 27.10.2026 · R3.2 F9 — l'écrivain de `schreibe: "direkt"` : la Krankmeldung
+// « zu klären » née d'un constat de Durchführung n'a pas d'écran, donc pas de
+// `setAntraege`. La porte le prend DANS sa file et sous sa garde, et il laisse
+// sa trace (n°158), comme la saisie téléphonique.
+const direktSchreiber = (neu, akteur) => async (liste) => {
+  await sSet(ABWESENHEIT_KEY, liste);
+  await logEreignis({ domaene: "antraege", aktion: "antrag_aus_durchfuehrung", akteur: akteur || null,
+    nachher: neu.status, grund: "Durchführung: Krank gemeldet — zu klären",
+    ref: { antragId: neu.id, typ: neu.typ, name: neu.name, von: neu.von, bis: neu.bis } })
+    .catch((e) => console.warn("[abwesenheit] Verlauf", e));
+  return true;
+};
+
 const kv = {
   /** Lecture pure — hors file d'attente. */
   async liste() {
@@ -94,8 +107,10 @@ const kv = {
    *   · `ok` faux sans conflit : l'ecriture elle-meme n'a pas tenu, et
    *     `spiegelSchreiben` l'a deja dit a l'utilisateur.
    */
-  async erfassen({ neu, schreibe } = {}) {
+  async erfassen({ neu, schreibe, akteur = null } = {}) {
     if (!neu || !neu.id) throw new Error("Antrag ohne Kennung");
+    // 27.10.2026 · R3.2 F9 — sans écran, la porte prend `direktSchreiber`.
+    if (schreibe === "direkt") schreibe = direktSchreiber(neu, akteur);
     const frisch = await frischeListe();
     // 05.09.2026 · S23 (KONF2) — LA FORME AVANT TOUT LE RESTE. Une periode qui
     // n'est pas faite de jours ne se compare a rien (« 61005-02- » n'est en
@@ -141,6 +156,12 @@ const kv = {
     const verdikt = a.status === status ? null : ueberschneidungVerdikt(status, konflikt);
     if (verdikt) return { ok: false, rueckfrage: true, verdikt, konflikt,
       antrag: a, antraege: frisch, fehlt: false };
+    // 27.10.2026 · R3.2 — UN SECOND CLIC N'EST PAS UNE SECONDE DÉCISION. L'état
+    // frais porte déjà ce statut (et ce motif) : rien à écrire, et l'appelant ne
+    // rejoue aucune suite (compte, libération, message).
+    if (a.status === status && (!grund || a.grund === grund))
+      return { ok: true, unveraendert: true, rueckfrage: false, verdikt: null, konflikt: null,
+        antrag: a, antraege: frisch, fehlt: false };
     const stempel = jetzt || new Date().toISOString();
     const liste = frisch.map((x) => (x && x.id === id
       ? { ...x, status, ...(grund ? { grund } : {}), entschieden: stempel }
@@ -148,6 +169,7 @@ const kv = {
     return { ok: await durchSchreiber(schreibe, liste), rueckfrage: false,
       verdikt: null, konflikt: null, antrag: a, antraege: liste, fehlt: false };
   },
+
 };
 
 export const _abwesenheitTorRoh = kv;

@@ -315,7 +315,7 @@ import { adminAntwortFehler } from "../lib/kontenFehler.js";
 // S26 (04.09.2026) : « Lädt … » n'est plus le repli d'une fiche introuvable.
 import { maStartZiel, eigeneAkte, profilEinstieg, EIGENE_AKTE, sitzungsWelt, maWeltEinstieg, WELT_MA } from "../lib/profil-laden.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFuer, safeFuer } from "../lib/psa.js";
-import { FUNKTIONEN, FUNKTIONS_KATALOG, EINGEBAUTE_CODES, funktionAnzeige, funktionKurz, funktionsLabel, funktionsCode, funktionsKuerzel, DOPPELFUNKTIONEN_STANDARD, eigeneFunktionPruefen, setEigeneFunktionen, STATUS, statusLabel, einsaetzeImZeitraum, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, geplanteSchicht, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, istLetzteSchicht, tagHatDaten, tagAmBoard, setDurchfuehrung, setBestaetigungsTor,
+import { FUNKTIONEN, FUNKTIONS_KATALOG, EINGEBAUTE_CODES, funktionAnzeige, funktionKurz, funktionsLabel, funktionsCode, funktionsKuerzel, DOPPELFUNKTIONEN_STANDARD, eigeneFunktionPruefen, setEigeneFunktionen, STATUS, statusLabel, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, geplanteSchicht, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, istLetzteSchicht, tagHatDaten, tagAmBoard, setDurchfuehrung, setBestaetigungsTor,
   // F1 et update 15 (28.09.2026, clauses 219/220) — l'identité d'une Schicht et
   // les Box d'un ATWS. `lib/woche.js` ré-exporte `schichtId.js` et `atws.js` en
   // entier : l'écran n'a qu'UNE porte à connaître, et le jour où la règle bouge
@@ -390,7 +390,7 @@ import { notificationsRepository, seedeDemoNotifications, schichtGlockenErledige
 // les trois noms du chevauchement : le banc S36 ⑧ lit la FIN de cette ligne mot
 // pour mot (« … ueberschneidungZeitraum } from … »), et un garde voisin ne se
 // désarme pas pour une virgule.
-import { KRANK_IM_URLAUB_EMPFAENGER, urlaubstageImKrank, antragStatusMeldung, abwesenheitDatumFehler, DATUM_UNGUELTIG_TEXT, abwesenheitUeberschneidung, ueberschneidungWort, ueberschneidungZeitraum } from "../modules/abwesenheit/logic.js";
+import { abwesenheitUnentschieden, abwesenheitDatumFehler, DATUM_UNGUELTIG_TEXT, abwesenheitUeberschneidung, ueberschneidungWort, ueberschneidungZeitraum } from "../modules/abwesenheit/logic.js";
 // 05.09.2026 · S23 (confirmation KONF2) — le refus d'une date que la maison ne
 // sait pas lire se DIT, avec le champ et la valeur telle qu'elle a été reçue.
 // Le mot vient du module, la valeur se pose à côté : un gabarit ne se traduit pas.
@@ -400,7 +400,7 @@ const datumFehlerWort=(f)=>tt(DATUM_UNGUELTIG_TEXT)+" — "+tt(f&&f.feld==="bis"
 // secondes d'écart la franchissaient tous les deux. La garde DÉFINITIVE vit
 // dans la porte : elle relit l'état des absences JUSTE AVANT d'écrire.
 // L'écran garde son avertissement (il prévient tôt) ; il ne décide plus seul.
-import { abwesenheitTor } from "../modules/abwesenheit/repository.js";
+import { abwesenheitTor } from "../modules/abwesenheit/repository.js"; import { abwesenheitWirkung, feiertageFuerKonto } from "../modules/abwesenheit/wirkung.js";
 import AbwesenheitWaechter from "../modules/abwesenheit/components/AbwesenheitWaechter.jsx";
 import { useAbweichungenWelt } from "../modules/audit/hooks.js";
 import MaNkErklaerungen from "../modules/audit/components/MaNkErklaerungen.jsx"; import NachfassMarke, { useNachfassRegarde } from "../modules/audit/components/NachfassMarke.jsx"; // TRAIN 5 (23.10) : la relance du QM, vue par celui qui decide un Antrag — posee sur la ligne de sa voisine, aucune ligne ne bouge
@@ -4331,7 +4331,7 @@ function Dispo(props){
   //  pire que le trou. La ligne à poser et les deux ancres à déplacer sont
   //  nommées dans « offen » de cette ronde.
   const topics=ROLE_TOPICS[drole]||Object.keys(TOPICS);
-  const openA=antraege.filter(a=>(a.status==="eingereicht"||a.status==="in_pruefung")&&seesAntrag(a)).length;
+  const openA=antraege.filter(a=>abwesenheitUnentschieden(a.status)&&!a.deletedAt&&seesAntrag(a)).length;   // 27.10.2026 (R3.2, F11) : une Rückfrage attend encore une décision — même liste que la garde du chevauchement
   const unread=msgs.filter(m=>m.from==="ma"&&!m.rd&&topics.includes(msgTopic(m))).length;
   // Audit 23.07 : le badge doit décompter (a) le haken LN du plan, (b) une
   // acceptation par BOX (Leistungszeitraum, clé `${tag}|${bi}|box`), (c) les
@@ -4551,7 +4551,7 @@ function Dispo(props){
       // son jour se DÉRIVE du lundi et de son index. `e.datum` valait toujours
       // "" et ce compteur toujours 0, en silence.
       const tagVon=(e)=>{const d=dayDate(week.monday,e.tag);return d?isoDay(d):"";};
-      return (antraege||[]).filter(a=>a&&(a.typ==="urlaub"||a.typ==="krank")&&(a.status==="eingereicht"||a.status==="in_pruefung")&&a.von)
+      return (antraege||[]).filter(a=>a&&(a.typ==="urlaub"||a.typ==="krank")&&abwesenheitUnentschieden(a.status)&&!a.deletedAt&&a.von)
         .filter(a=>{const von=String(a.von).slice(0,10),bis=String(a.bis||a.von).slice(0,10);
           return E.some(e=>e&&nm(e.name)===nm(a.name)&&tagVon(e)>=von&&tagVon(e)<=bis&&clean(e.status)!=="Storniert");}).length;})():undefined,
     ...lnMenue,
@@ -5771,7 +5771,7 @@ function Dispo(props){
           {dfVolet==="zeit"&&<Zeiterfassung week={week} sicht="durchfuehrung" heute={isoDay(new Date())}
             drole={drole} schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
             anwesen={props.anwesen} ist={props.ist} durchfuehrung={props.durchfuehrung}
-            antraege={props.antraege} conf={props.conf2} toast={props.toast}
+            antraege={props.antraege} conf={props.conf2} toast={props.toast} data={data} setMsgs={props.setMsgs}
             saetzeCent={props.saetzeCent} klaerungen={zbKlaerungen}
             onKlaerung={zbKlaerungOeffnen}/>}
         </>:<KeineWoche go={go}/>)}
@@ -5863,7 +5863,7 @@ function Dispo(props){
           {abwVolet==="zeit"&&(week?<Zeiterfassung week={week} sicht="lohn" heute={isoDay(new Date())} drole={drole}
             schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
             anwesen={props.anwesen} ist={props.ist} durchfuehrung={props.durchfuehrung}
-            antraege={props.antraege} conf={props.conf2} toast={props.toast}
+            antraege={props.antraege} conf={props.conf2} toast={props.toast} data={data} setMsgs={props.setMsgs}
             saetzeCent={props.saetzeCent} klaerungen={zbKlaerungen}
             onKlaerung={zbKlaerungOeffnen}/>:<KeineWoche go={go}/>)}
         </>}
@@ -13173,9 +13173,10 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
   // Effets d'un Urlaub GENEHMIGT — décompte du solde (CORRECTION 25.07) +
   // libération Einsatzleitung si des Schichten sont touchées (Wortlaut 33).
   // Partagés entre la décision normale et la saisie téléphonique (n°103).
-  const urlaubGenehmigtWirkung=(a)=>{
-    const m=(a.maId&&(((data&&data.stammdaten&&data.stammdaten.mitarbeiter)||[]).find(x=>x&&x.id===a.maId)))||maByName(data&&data.stammdaten,a.name);
-    if(!m){toast(tt("Mitarbeiter nicht in Stammdaten — Urlaub nicht verbucht"),"err");return;}
+  // 27.10.2026 · R3.2 — LES SUITES ONT DÉMÉNAGÉ dans modules/abwesenheit/wirkung.js
+  // (`abwesenheitWirkung`) : la Zeiterfassung pose la même absence et doit
+  // déclencher les mêmes suites. Les règles ci-dessous y vivent, mot pour mot.
+  const wirkungKontext=()=>({data,akteur:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Verwaltung",sage:toast,setMsgs:setMsgs?(f=>setMsgs(alt=>f(alt===undefined?(msgs||[]):alt))):null});
     // ============================================================
     //  03.09.2026 (14 h) — LA LIBÉRATION NE PART PLUS AVANT SA CAUSE.
     //
@@ -13197,32 +13198,31 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
     // Schichten sont touchées, l'EINSATZLEITUNG doit libérer d'abord —
     // c'est elle qui sait si le chantier tient sans lui. Déclaré ici, JOUÉ
     // seulement après une réservation réussie (voir ci-dessous).
-    const freigabeAnfordern=()=>{
-    const betroffen=einsaetzeImZeitraum(data,a.name,a.von,a.bis);
-    if(!betroffen.length)return;
-    verwaltungRepository.einsatzFreigabeAnfordern({antragId:a.id,maId:m.id,maName:a.name,
-      von:a.von,bis:a.bis,schichten:betroffen}).catch(e=>console.warn("[urlaub] Freigabe",e));
-    notificationsRepository.sende({an:"dispo:einsatzleiter",typ:"urlaub_freigabe",
-      prioritaet:"wichtig",id:"urlaub-frei:"+a.id,
-      titel:tt("Urlaub genehmigt — Einsatz freigeben?"),
-      text:`${a.name}: ${betroffen.length} ${tt("geplante Schicht(en) betroffen")} (${a.von} – ${a.bis||a.von}).`,
       // La cible menait au Wochenplan, ou RIEN ne montrait la demande : on
       // reclamait une decision a quelqu'un qui n'avait nulle part ou la
       // prendre. Elle mene desormais a l'ecran qui porte l'arbitrage (n°33).
-      ziel:{view:"abwesenheiten"}}).catch(()=>{});
-    toast(`⚠ ${betroffen.length} ${tt("geplante Schicht(en) — Einsatzleitung muss freigeben")}`,"warn");};
-    verwaltungRepository.urlaubVerbuchen({maId:m.id,antragId:a.id,von:a.von,bis:a.bis,
-      akteur:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Verwaltung"})
-      .then(r=>{if(r.tage>0)toast(`🏖 ${r.tage} ${tt("Urlaubstag(e) vom Konto abgezogen")}`);
         // n°217 : deux Anträge chevauchants — les jours déjà comptés ne se
         // recomptent pas, et l'écran le DIT au lieu de se taire.
-        else if(r.schonGedeckt)toast(`🏖 ${tt("Tage schon durch anderen Urlaub gezählt — 0 abgezogen")}`,"warn");
-        freigabeAnfordern();})
       // 02.09.2026, agents — A7 « le refus d'écriture se dit » : hors ligne
       // ou sur un 401, le congé était approuvé à l'écran et le compte n'avait
       // pas bougé, sans un mot — l'échec n'allait qu'à la CONSOLE.
-      .catch(e=>{console.warn("[urlaub] Verbuchung",e);toast("Urlaubstage konnten NICHT vom Konto abgezogen werden","err");});
-  };
+  // R3.2 · matrice porte × suite : docs/R32-ABWESENHEIT.md.
+  //   Antrag-Entscheidung (setStatus)   → abwesenheitWirkung
+  //   Telefon-Erfassung (telErfassen)   → abwesenheitWirkung
+  //   Zeiterfassung (Eintragen/Zurück)  → abwesenheitWirkung
+  // Idempotent : compte par antragId, avis par id, message par clef.
+  // Mois clos : la décision passe le verrou avec un motif (Korrektur),
+  // comme les Ist-Zeiten — et le storno du compte reçoit ce motif.
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
   // ============================================================
   //  12.08 · DÉFAUT n°111, SECONDE MOITIÉ — LE COMPTE ET LE NACHWEIS NE
   //  DISAIENT PLUS LA MÊME CHOSE.
@@ -13247,26 +13247,26 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
   // lire est une règle que personne ne relit : c'est le n°53, puis le n°109
   // où un banc avait gelé une liste incomplète. Ce composant ne fait plus que
   // l'APPELER au bon moment ; le déclencheur était justement ce qui manquait.
-  const krankImUrlaubWirkung=(a)=>{
-    const jours=urlaubstageImKrank(antraege||[],a);
-    const tage=jours.length;
-    if(!tage)return;
-    const von=String(a.von||"").slice(0,10);
-    const bis=String(a.bis||a.von||"").slice(0,10);
-    const txt=`${a.name}: ${tage} ${tt("Urlaubstag(e) fallen in eine Krankmeldung")} `
-      +`(${von} – ${bis}). ${tt("Der Nachweis zählt den Tag als Krank — das Urlaubskonto noch nicht.")}`;
+  // 27.10.2026 · R3.2 : la règle (qui prévenir, AU ou non) vit dans wirkung.js.
     // L'ID PORTE LE DESTINATAIRE. Sans lui, le second avis écrase le premier
     // et un seul profil reçoit quoi que ce soit — le n°60 l'avait écrit noir
     // sur blanc dans ce dépôt, et j'ai refait la faute : mesuré à l'écran,
     // 223 → 224 notifications, seul le Lohn servi, la Verwaltung muette.
     // Une leçon déjà écrite ne protège personne tant qu'on ne la relit pas.
-    for(const rolle of KRANK_IM_URLAUB_EMPFAENGER)
-      notificationsRepository.sende({an:"dispo:"+rolle,typ:"krank_im_urlaub",
-        prioritaet:"wichtig",id:`krank-im-urlaub:${rolle}:${a.id}`,
-        titel:tt("Krank im genehmigten Urlaub — Urlaubskonto prüfen"),
-        text:txt,ziel:{view:"urlaubverw"}}).catch(()=>{});
-    toast(`⚠ ${tage} ${tt("Urlaubstag(e) fallen in eine Krankmeldung — Urlaubskonto prüfen")}`,"warn");
-  };
+  // L'AU décide (§ 9 BUrlG, ordre du 27.10) : avec elle le jour revient au
+  // solde, sans elle il reste un jour d'Urlaub — compte ET Nachweis le lisent
+  // par `krankMitAU` (abwesenheit/logic.js).
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
   // n°103 : « où est-ce qu'on écrit que X est malade de telle date à telle
   // date ? » — la saisie BUREAU d'une absence signalée par téléphone. Si le
   // rôle a le droit de décider ce type (Krank : aussi l'Einsatzleitung),
@@ -13301,7 +13301,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
     const jetzt=new Date().toISOString();
     const basis=tt("telefonisch gemeldet")+" — "+tt("erfasst von")+" "+(DROLE_LABEL[drole]||drole);
     const neu={id:uid(),typ:teTyp,name:teName,status:sofort?"genehmigt":"eingereicht",
-      erstellt:jetzt,von:teVon,bis:teBis||teVon,
+      erstellt:jetzt,von:teVon,bis:teBis||teVon,maId:(maByName(data&&data.stammdaten,teName)||{}).id||null,
       detail:teNotiz?basis+" · "+teNotiz:basis,quelle:"buero",
       ...(sofort?{entschieden:jetzt}:{})};
     // 05.09.2026 · S36, 3e ouverture — LA GARDE DÉFINITIVE EST DANS LA PORTE.
@@ -13317,22 +13317,22 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
       toast(ueberschneidungZeitraum(tor.konflikt)+" — "+tt(ueberschneidungWort(tor.konflikt)),"err");
       return;
     }
-    if(!tor.ok)return;   // l'écriture n'a pas tenu — spiegelSchreiben l'a déjà dit
+    if(!tor.ok||tor.doppelt)return;   // l'écriture n'a pas tenu — spiegelSchreiben l'a déjà dit (27.10 : un rejeu `doppelt` a déjà eu ses suites)
     logEreignis({domaene:"antraege",aktion:"antrag_telefonisch",nachher:neu.status,
       ref:{antragId:neu.id,typ:neu.typ,name:neu.name,von:neu.von,bis:neu.bis},
       grund:basis}).catch(e=>console.warn("[antraege] Verlauf",e));
-    if(sofort&&teTyp==="urlaub")urlaubGenehmigtWirkung(neu);
+    await abwesenheitWirkung({vorher:null,nachher:neu,antraege:tor.antraege,...wirkungKontext(),herkunft:"telefon",label:(ANTRAG_META[teTyp]&&ANTRAG_META[teTyp].label)||"Antrag"});
     // n°111 : la saisie téléphonique vaut TOUT DE SUITE quand le rôle a le
     // droit de décider — c'est donc une seconde porte vers le même fait, et
     // une règle ne vaut que le nombre de portes qu'elle garde.
-    if(sofort&&teTyp==="krank")krankImUrlaubWirkung(neu);
-    // le Mitarbeiter retrouve la saisie dans SES messages, dans SA langue
-    if(setMsgs&&data){const m=maByName(data.stammdaten,teName);const L=(m&&m.sprache)||"de";
-      const lbl=(ANTRAG_META[teTyp]&&ANTRAG_META[teTyp].label)||"Antrag";
-      setMsgs([...(msgs||[]),{id:uid(),maId:m?m.id:teName,name:teName,from:"dispo",
-        von:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Disposition",topic:"allgemein",
-        text:(sofort?"✅ ":"⏳ ")+ttFor(L,lbl)+" — "+ttFor(L,sofort?"telefonisch erfasst":"erfasst, wartet auf Entscheidung"),
-        ts:jetzt,rd:false,rm:false}]);}
+    // 27.10.2026 · R3.2 : UNE suite pour toutes les portes (wirkung.js) —
+    // Urlaub : compte + libération ; Krank : Krank im Urlaub ; et toujours
+    // le message au Mitarbeiter, dans SES messages, une fois (clef dérivée).
+    // Une absence posée « sofort » passe d'abord le verrou du mois (plus haut).
+    // Le message « erfasst, wartet » part aussi quand rien n'est encore accordé :
+    // la suite ne joue alors que ce message, aucune écriture de compte.
+    // (L'ancien message à uid() se doublait à chaque rejeu de la saisie.)
+    // Voir docs/R32-ABWESENHEIT.md, ligne « Telefon-Antrag Dispo ».
     setTeName("");setTeVon("");setTeBis("");setTeNotiz("");setTeOffen(false);
     toast(sofort?tt("Erfasst — gilt sofort und fließt in die Planung ein"):tt("Erfasst — wartet auf Entscheidung (GF / Teamleiter)"));
   };
@@ -13405,6 +13405,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
     // porte relit l'état des absences JUSTE AVANT d'écrire, applique le MÊME
     // verdict pur (`ueberschneidungVerdikt`, décision 15) et écrit la liste
     // FRAÎCHE. Ce que l'écran ne pouvait pas savoir, elle le sait.
+    if(a&&(a.typ==="urlaub"||a.typ==="krank")&&((status==="genehmigt")!==(a.status==="genehmigt"))){try{await abwesenheitMonatsWache({von:a.von,bis:a.bis||a.von,rolle:drole,grund});}catch(e){if(!clean(grund)){const g=await frage({titel:tt("Monat abgeschlossen — Korrektur mit Grund"),text:tt(e.message),eingabe:{label:tt("Grund der Korrektur (wirkt auf Lohn und Urlaubskonto)"),pflicht:true,mehrzeilig:true},okLabel:tt("Korrigieren")});if(g&&g.ok&&clean(g.text))return setStatus(id,status,clean(g.text));return;}toast(tt(e.message),"err");return;}}   // 27.10.2026 · R3.2 : accorder ou retirer une absence d'un mois clos est une Korrektur — avec motif, comme les Ist-Zeiten
     const tor=await abwesenheitTor.entscheiden({id,status,grund,schreibe:setAntraege});
     if(tor.rueckfrage){
       const frage=ueberschneidungZeitraum(tor.konflikt)+" — "+tt(ueberschneidungWort(tor.konflikt))
@@ -13412,7 +13413,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
       toast(frage,"warn");
       return setStatus(id,tor.verdikt.status,frage);}
     const ok=tor.ok;
-    if(!ok)return;   // le refus a déjà été dit, et il a été dit franchement
+    if(!ok||tor.unveraendert)return;   // le refus a déjà été dit, et il a été dit franchement (27.10 : un second clic sur un état déjà posé ne rejoue aucune suite)
     // ============================================================
     //  02.09.2026, agents — « L'écran promet "Tage zurückgebucht" AVANT de
     //  savoir, et l'échec d'écriture ne se dit pas » (A7).
@@ -13426,21 +13427,20 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
     //  (Allemand sans tt() : le banc interdit de créer une clef i18n.)
     // ============================================================
     let stornoSatz="Antrag storniert";
-    if(a&&a.typ==="urlaub"&&(!a.art||a.art==="Urlaub")&&status!=="genehmigt"&&a.status==="genehmigt"){
-      const m0=(a.maId&&(((data&&data.stammdaten&&data.stammdaten.mitarbeiter)||[]).find(x=>x&&x.id===a.maId)))||maByName(data&&data.stammdaten,a.name);
-      if(!m0)stornoSatz="Antrag storniert — kein Mitarbeiter zu diesem Namen: Konto NICHT geändert";
-      else{
-        // 17.09.2026 (Gate Sweep ⑤) — la porte exige la CAUSE du storno. Ici
-        // elle est ecrite noir sur blanc par le geste qui vient d'avoir lieu :
-        // la demande passe de « genehmigt » au statut choisi.
-        const r=await verwaltungRepository.urlaubStornieren({maId:m0.id,antragId:a.id,
-          akteur:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Verwaltung",
-          grund:`Antrag ${status||"storniert"} — Urlaub zurückgebucht`})
-          .catch(e=>{console.warn("[urlaub] Storno",e);toast("Rückbuchung fehlgeschlagen — das Konto wurde NICHT geändert","err");return null;});
-        stornoSatz=r&&r.tage>0?`Antrag storniert — Tage zurückgebucht: ${r.tage}`
-          :(r?"Antrag storniert — 0 Tage zurückgebucht (nichts war abgezogen)":"Antrag storniert — Konto NICHT geändert");
-      }
-    }
+    // 27.10.2026 · R3.2 — LA SUITE UNIQUE (modules/abwesenheit/wirkung.js) : le
+    // storno part D'ABORD et la phrase ne dit que ce qui a été rendu (A7) ;
+    // l'accord décompte, puis demande la libération ; un Krank confirmé dans
+    // un congé prévient Verwaltung et Lohn (n°111) ; le message au Mitarbeiter
+    // part une fois par décision. Toutes les natures de congé y passent : la
+    // porte du compte sait qu'« Unbezahlt frei » ne se prend pas sur le solde.
+    const neuA=(tor.antraege||[]).find(x=>x&&x.id===id)||(a?{...a,status}:null);
+    const w=await abwesenheitWirkung({vorher:tor.antrag||a,nachher:neuA,antraege:tor.antraege||antraege,...wirkungKontext(),grund:grund||"",korrektur:clean(grund)?{rolle:drole,grund}:null,label:(a&&ANTRAG_META[a.typ]&&ANTRAG_META[a.typ].label)||"Antrag",schluessel:status+":"+((neuA&&neuA.entschieden)||"")});
+    if(w.storno)stornoSatz=w.storno.satz;
+    // Mois clos : le verrou a été passé AVANT la porte (motif obligatoire, sinon
+    // `frage` le demande) ; le storno du compte reçoit ce même motif comme
+    // Korrektur. Sans motif, le compte garde son verrou dur (« Monat wieder
+    // öffnen ») — la décision ne peut donc plus partir sans que le compte suive.
+    // `tor.unveraendert` : un second clic sur un état déjà posé ne fait rien.
     toast((status==="genehmigt"?"Antrag genehmigt":status==="in_pruefung"?"Antrag in Prüfung":status==="rueckfrage"?"Rückfrage — wartet auf den Mitarbeiter":status==="abgelehnt"?"Antrag abgelehnt":status==="storniert"?stornoSatz:"Antrag wieder offen")+(status!=="storniert"&&stornoSatz!=="Antrag storniert"?" — "+stornoSatz.replace("Antrag storniert — ",""):""));
     // Bloc 2 (mission 48) : validation/refus TRACÉS — qui, rôle, ancien→nouveau
     // statut, entité concernée, documents. L'acteur/rôle viennent de la session.
@@ -13462,27 +13462,27 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
     // affiché au Mitarbeiter était donc faux toute l'année.
     // Retirer une approbation rend les jours — sinon le solde ne remonte jamais.
     // (le storno lui-même est joué plus haut, AVANT la phrase qui l'annonce)
-    if(a&&a.typ==="urlaub"&&(!a.art||a.art==="Urlaub")&&status==="genehmigt"&&a.status!=="genehmigt")
-      urlaubGenehmigtWirkung(a);
+    // (la suite — compte, libération, Krank im Urlaub, message — est jouée plus
+    // haut par `abwesenheitWirkung`, AVANT la phrase qui l'annonce.)
     // n°111 : le déclencheur qui manquait — un Krank confirmé PAR-DESSUS un
     // congé accordé change ce que paie le Nachweis, donc quelqu'un doit
-    // regarder le compte.
-    if(a&&a.typ==="krank"&&status==="genehmigt"&&a.status!=="genehmigt")
-      krankImUrlaubWirkung(a);
-    if(a&&setMsgs&&data){const m=maByName(data.stammdaten,a.name);const L=(m&&m.sprache)||"de";
-      const lbl=(ANTRAG_META[a.typ]&&ANTRAG_META[a.typ].label)||"Antrag";
-      const sm=antragStatusMeldung(status);
-      // n°219 : le message ecrasait cinq etats en deux libelles — « in
-      // Prüfung » et « storniert » arrivaient chez le Mitarbeiter comme
-      // « abgelehnt ». Un acte annonce SON nom (n°144, en miroir).
-      // 05.09.2026 · décision 15 : une RÜCKFRAGE sans sa question est une
-      // attente sans objet — la période en conflit part AVEC le message,
-      // comme le motif part avec un refus (n°214). La traduction du texte
-      // libre est le chantier de la décision 23, pas de cette ligne.
-      const txt=sm.zeichen+" "+ttFor(L,lbl)+" — "+ttFor(L,sm.label)
-        +(status==="rueckfrage"&&grund?" · "+grund:"");
-      setMsgs([...(msgs||[]),{id:uid(),maId:m?m.id:a.name,name:a.name,from:"dispo",von:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Disposition",topic:"allgemein",text:txt,ts:new Date().toISOString(),rd:false,rm:false}]);}};
-  const openAU=async(a)=>{const f=await getFile(a.fileId);
+    // regarder le compte (27.10 : et l'AU décide si le jour revient).
+    // n°219 : le message ecrasait cinq etats en deux libelles — « in
+    // Prüfung » et « storniert » arrivaient chez le Mitarbeiter comme
+    // « abgelehnt ». Un acte annonce SON nom (n°144, en miroir) :
+    // `antragStatusMeldung` (abwesenheit/logic.js) donne signe et libellé.
+    // 05.09.2026 · décision 15 : une RÜCKFRAGE sans sa question est une
+    // attente sans objet — la période en conflit part AVEC le message,
+    // comme le motif part avec un refus (n°214). 27.10 : le motif d'un
+    // storno part aussi — l'homme sait pourquoi son congé tombe.
+    // La clef du message porte le statut ET l'horodatage de la décision :
+    // une même décision ne se dit qu'une fois, une nouvelle décision (rouvrir
+    // puis accorder) se dit de nouveau.
+    // La Zeiterfassung (« Abwesenheit über einen Zeitraum ») passe par la même
+    // suite depuis le 27.10 : avant, elle posait l'absence sans compte, sans
+    // libération et sans message — et sa reprise ne rendait pas les jours.
+  };
+  const openAU=async(a)=>{if(a&&a.freigegeben)return toast(tt("AU lag vor — die Datei wurde im Speicher freigegeben"),"warn");const f=await getFile(a.fileId);
     if(!f)return toast(tt("Datei nicht gefunden"),"err");
     setAuVorschau({...f,name:f.name||("AU_"+a.name)});setSeenAU(v=>new Set(v).add(a.id));};/* 23.10 : le scan de l arret maladie tombait dans le dossier des telechargements */
   // Cahier §12 (Bloc 4.5) : le suivi complet — eingereicht → in Prüfung →
@@ -14896,7 +14896,7 @@ function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLohn,qual
       details:tt("Anträge & Entscheidungen bleiben.")+"\n"+tt("Dieser Schritt ist unwiderruflich."),wort:tt("LÖSCHEN")}))return;
     const weg=new Set();let fehlerAU=null;
     try{for(const a of auAlt){await sSet("file:"+a.fileId,null);weg.add(a.id);}}catch(e){fehlerAU=e;}
-    setAntraege(p=>(p||[]).map(a=>weg.has(a.id)?{...a,fileId:null,freigegeben:true}:a));if(fehlerAU)toast(tt("Nicht gespeichert")+": "+((fehlerAU&&fehlerAU.message)||String(fehlerAU)),"err");else toast(tt("AU-Dateien freigegeben"));};
+    setAntraege(p=>(p||[]).map(a=>weg.has(a.id)?{...a,freigegeben:true,freiTs:new Date().toISOString()}:a));/* 27.10.2026 (R3.2, F12) : la PIÈCE part, le FAIT reste — `fileId` dit « une AU a été déposée » (rappels, Krank im Urlaub) */if(fehlerAU)toast(tt("Nicht gespeichert")+": "+((fehlerAU&&fehlerAU.message)||String(fehlerAU)),"err");else toast(tt("AU-Dateien freigegeben"));};
   const freigebenLohn=async()=>{if(!lohnD.length)return;
     if(!await frage({titel:tt("Lohnabrechnungs-Dateien endgültig löschen?"),text:`${lohnD.length} ${tt("Datei(en)")}`,
       details:tt("Einträge bleiben sichtbar.")+"\n"+tt("Dieser Schritt ist unwiderruflich."),wort:tt("LÖSCHEN")}))return;
@@ -14912,7 +14912,7 @@ function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLohn,qual
       // le geste de MASSE ne le disait pas. L'incohérence est levée.
       details:tt("Status, Namen & Nachweise bleiben erhalten.")+"\n"+tt("Dieser Schritt ist unwiderruflich."),wort:tt("LÖSCHEN")}))return;
     const ns={...lnState};for(const x of lnAll){await sSet("file:"+x.rec.fileId,null);ns[x.k]={...x.rec,fileId:null,freigegeben:true,freiTs:new Date().toISOString()};}setLnState(ns);
-    if(vollzugriff){for(const a of auAlt)await sSet("file:"+a.fileId,null);setAntraege(antraege.map(a=>a.fileId?{...a,fileId:null,freigegeben:true}:a));
+    if(vollzugriff){for(const a of auAlt)await sSet("file:"+a.fileId,null);setAntraege(antraege.map(a=>a.fileId&&!a.freigegeben?{...a,freigegeben:true,freiTs:new Date().toISOString()}:a));
       for(const l of lohnD)await sSet("file:"+l.fileId,null);setLohn(lohn.map(l=>l.fileId?{...l,fileId:null,freigegeben:true}:l));}
     setSizes(null);toast(tt("Alle Upload-Dateien gelöscht"));};
   // Vider le cache local + recharger (les données de la base restent intactes)
@@ -16431,7 +16431,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       if(!ma||!ma.name)continue;
       const kats=kategorienAusDaten({monat:mk,ma,antraege:antraege||[],
         schulungen:(vwLohn&&vwLohn.schulungen)||[],
-        feiertage:(sd.zuschlaege&&sd.zuschlaege.feiertage)||[],einsaetze:all});
+        feiertage:(sd.zuschlaege&&sd.zuschlaege.feiertage)||[],einsaetze:all,sd});
       if(kats.length)map.set(namensSchluessel(ma.name),kats);}
     return map;
   },[sd,mk,antraege,vwLohn,all]);
@@ -16610,7 +16610,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     if(maK){
       const kats=kategorienVerlauf({ma:maK,antraege:antraege||[],
         schulungen:(vwLohn&&vwLohn.schulungen)||[],
-        feiertage:(sd.zuschlaege&&sd.zuschlaege.feiertage)||[],einsaetze:all});
+        feiertage:(sd.zuschlaege&&sd.zuschlaege.feiertage)||[],einsaetze:all,sd});
       const proWoche={};
       for(const k of kats){
         const d=new Date(String(k.datum)+"T00:00:00");if(isNaN(d))continue;
@@ -16864,7 +16864,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       <button className="btn-dark sm" onClick={()=>{const maP=maByName(sd,selMa);
         // n°225 : la fiche voit les catégories du mois — même pont que le tableau.
         printLohnabrechnung(data,sd,selMa,mk,ist,toast,maP?kategorienAusDaten({monat:mk,ma:maP,antraege:antraege||[],
-          schulungen:(vwLohn&&vwLohn.schulungen)||[],feiertage:(sd.zuschlaege&&sd.zuschlaege.feiertage)||[],einsaetze:all}):[],befund);}}>📄 <span>{tt("Lohnabrechnung als PDF")}</span></button>
+          schulungen:(vwLohn&&vwLohn.schulungen)||[],feiertage:(sd.zuschlaege&&sd.zuschlaege.feiertage)||[],einsaetze:all,sd}):[],befund);}}>📄 <span>{tt("Lohnabrechnung als PDF")}</span></button>
     </div>
     <Sec n="W" t={`WOCHEN-VERLAUF — ${selMa.toUpperCase()}`} sub="Alle Wochen, in denen der Mitarbeiter gearbeitet hat.">
       {/* 04.09 (ronde responsive) : cinq colonnes de lecture → cartes sous 620 px. */}
@@ -16921,7 +16921,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
         clôture du mois n avait aucun hôte. Elle se fait dans « Monat &
         Statistik » (MonatsAbschluss, mode « monat ») : cette porte y MÈNE,
         elle ne ferme rien elle-même, un mois se ferme avec sa photo. */}
-    {seg==="zeit"&&<Zeiterfassung wochen={zeitWochen} monat={mk} sicht="lohn" heute={isoDay(new Date())}
+    {seg==="zeit"&&<Zeiterfassung wochen={zeitWochen} monat={mk} sicht="lohn" heute={isoDay(new Date())} data={data}
       onMonatAbschliessen={oeffneZiel?(m)=>{oeffneZiel({view:"monat",monat:m});}:null}
       drole={drole} schreibRechte={(sd&&sd.schreibrechte)||null}
       anwesen={anwesen!=null?anwesen:null} ist={ist!=null?ist:null}
@@ -20806,7 +20806,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
           compléter un affichage. L'écran écrit donc « unbekannt » pour
           l'argent — ce qui est vrai de SON point de vue — et l'écart en
           minutes, lui, reste lisible. */}
-      <Zeiterfassung week={week} sicht="sakra" heute={sakraHeute.tag}
+      <Zeiterfassung week={week} sicht="sakra" heute={sakraHeute.tag} data={data} setMsgs={setMsgs}
         eigenesTeam={sakraHeute.baustelle} drole="mitarbeiter"
         schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
         anwesen={anwesen!=null?anwesen:null} ist={ist!=null?ist:null}
@@ -21336,7 +21336,7 @@ function MaStunden({data,name,befund}){ // 22.10, ordre de Wilfrid (volet 3) : l
         // par une journée de bureau n'est pas un congé pris. Même autorité que
         // le Nachweis, pour que les deux écrans disent le même nombre.
         const belegtU=belegteTageAusFakten({ma,antraege:antraegeU,buero:bueroU,
-          schulungen:(vwMa.schulungen||[])});
+          schulungen:(vwMa.schulungen||[]),feiertage:feiertageFuerKonto(data&&data.stammdaten,konto)});   // 27.10.2026 (R3.2) : un férié n'est pas un jour de congé pris
         const genU=urlaubGenommenEffektiv(konto,belegtU);
         const usedThis=genU.effektiv;
         const uebertrag=uebertragGueltig(konto,now)?(+konto.uebertrag||0):0;
@@ -21368,12 +21368,12 @@ function MaStunden({data,name,befund}){ // 22.10, ordre de Wilfrid (volet 3) : l
               Verfall tombait au 31.03, le Cahier dit le 30.03 ». La logique a
               été corrigée, l'affichage du Mitarbeiter ne l'a pas suivi.
               ============================================================ */}
-          {uebertrag>0&&<div className="drow"><span className="grow b">{tt("Übertrag aus")} {yr-1} <span className="fns">({tt("verfällt")} 30.03.{yr})</span></span><span className="mono" style={{color:C.amber}}>+{uebertrag} {tt("Tage")}</span></div>}
+          {uebertrag>0&&<div className="drow"><span className="grow b">{tt("Übertrag aus")} {yr-1} <span className="fns">({tt("gilt bis")} 31.03.{yr})</span></span><span className="mono" style={{color:C.amber}}>+{uebertrag} {tt("Tage")}</span></div>}
           <div className="drow"><span className="grow b">{tt("Resturlaub verfügbar")}</span><span className="b" title={restA.unbekannt?tt("Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen"):""} style={{color:restA.unbekannt?C.muted:rest<5?C.amber:"var(--green)"}}>{restA.unbekannt?"—":rest+" "+tt("Tage")}</span></div>
           <div className="drow" style={{marginTop:6,borderTop:"1px solid "+C.lineSoft,paddingTop:8}}>
             <span className="grow b">{tt("Stundenkonto —")} {data.weeks.length} {tt("Wochen ×")} {ziel} {tt("h Ziel")}</span>
             <span className="b" style={{color:saldo>=0?"var(--green)":C.red}}>{saldo>=0?"+":"−"}{fmtH(Math.abs(saldo))} h</span></div>
-          <div className="hint">{tt("Resturlaub aus dem Vorjahr verfällt am 30.03. — Stand aus der Urlaubs-Verwaltung, nicht neu berechnet.")}</div>
+          <div className="hint">{tt("Resturlaub aus dem Vorjahr gilt bis 31.03. — Stand aus der Urlaubs-Verwaltung, nicht neu berechnet.")}</div>
         </>);})()}</Sec>
   </div>);
 }
