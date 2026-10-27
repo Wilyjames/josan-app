@@ -8,7 +8,7 @@
 //  Backend : 'kv' (sert aussi la démo, en mémoire). Realtime : topic Broadcast
 //  « anschlaege » → invalidation debouncée (§1.3).
 // ============================================================
-import { sGet, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sGetViele, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { isoDay } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
@@ -451,11 +451,15 @@ const _anschlaegeRepositoryRoh = {
       throw new Error("Keine Berechtigung — das Mitarbeiterkonto verwaltet keine Aushänge");
     if (istProfil(drole) && !darfSchreiben("anschlaege", drole, schreibRechteAktuell()))
       throw new Error(torWache("anschlaege")("migriereVomLegacy") || "Diese Rolle darf keine Aushänge verwalten");
-    const brett = await sGet("state:brett", []);
-    const brettAck = await sGet("state:brettack", {});
+    // R3.3 · Perf P1 (27.10.2026) : UNE lecture groupée, plus quatre en série —
+    // cette porte est sur le chemin critique du démarrage (bootVorab.mig) :
+    // banc scripts/r33/boot-bank, quatre allers-retours avant le menu.
+    const v = await sGetViele(["state:brett", "state:brettack", ANSCHLAEGE_KEY, LESUNGEN_KEY]);
+    const brett = v["state:brett"] ?? [];
+    const brettAck = v["state:brettack"] ?? {};
     if (!brett || !brett.length) return { migriert: 0 };
-    const store = await sGet(ANSCHLAEGE_KEY, { items: [] });
-    const les = await sGet(LESUNGEN_KEY, {});
+    const store = v[ANSCHLAEGE_KEY] ?? { items: [] };
+    const les = v[LESUNGEN_KEY] ?? {};
     const r = migriereBrett(brett, brettAck, store, les);
     if (r.migriert > 0) {
       const vorherAnzahl = ((store && store.items) || []).length;

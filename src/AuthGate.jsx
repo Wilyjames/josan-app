@@ -555,6 +555,11 @@ export default function AuthGate() {
       } else { setProfile(null); setZustand("fehler"); }
     }, profilWartefrist({ online: netzDa() }));
     const fertig = () => { erledigt = true; clearTimeout(uhr); };
+    // R3.3 perf P1 (27.10.2026) : la lecture des multi-profils part AVEC celle
+    // du profil (avant : après elle, un aller-retour de plus avant le menu, banc
+    // scripts/r33/boot-bank). Même requête, même usage : best-effort, attendue
+    // plus bas à sa place d'avant ; un rejet n'est jamais orphelin.
+    const drolesLesung = supabase.from("profiles").select("droles").eq("id", session.user.id).maybeSingle().then((r) => r, () => null);
     supabase.from("profiles").select("role,drole,mitarbeiter_id,email,aktiv").eq("id", session.user.id).maybeSingle()
       .then(async ({ data, error, status }) => {
         if (cancel) return;
@@ -588,8 +593,8 @@ export default function AuthGate() {
         // base plus ancienne → lecture SÉPARÉE best-effort, ignorée en cas d'erreur.
         let droles = null;
         try {
-          const r = await supabase.from("profiles").select("droles").eq("id", session.user.id).maybeSingle();
-          if (!r.error && r.data && Array.isArray(r.data.droles) && r.data.droles.length) droles = r.data.droles;
+          const r = await drolesLesung;
+          if (r && !r.error && r.data && Array.isArray(r.data.droles) && r.data.droles.length) droles = r.data.droles;
         } catch { /* colonne absente : profil mono-rôle */ }
         fertig();
         if (!cancel) {

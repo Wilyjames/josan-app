@@ -140,7 +140,12 @@ export const HOTE_LIGNES = [
   // ne rend plus `[]` pour « la lecture est tombée ».
   { id: "lesen-boot-vague",
     vorher: `sGet("state:fuelwk",{}),sGet("state:lohnabschluss",{}),sGet("state:abschluss",{}),sGet("state:qualis",[]),`,
-    nachher: `sGet("state:fuelwk",{}),sGet("state:lohnabschluss",{}),sGet("state:abschluss",{}),sGet("state:qualis",null),` },
+    nachher: `sGet("state:fuelwk",{}),sGet("state:lohnabschluss",{}),sGet("state:abschluss",{}),sGet("state:qualis",null),`,
+    // 27.10.2026 · R3.3 perf P1 : la vague du démarrage est groupée — la liste
+    // (clef, repli) vit dans lib/ladeplan.js#BOOT_ZUSTAND et l'hôte l'attend par
+    // `vorab.zust()`. Le FAIT reste : qualis s'y lit avec le repli `null`.
+    posee: (text) => text.includes("]=await vorab.zust();")
+      && /\["state:qualis", null\]/.test(fs.readFileSync(path.join(SRC, "lib/ladeplan.js"), "utf8")) },
   { id: "lesen-boot-setzen",
     vorher: `setQualisS(vQualis);`,
     nachher: `setQualisS(qualisAusLesung(vQualis,frischGelesen("state:qualis")));   // B3 : absent = [] · tombé = null` },

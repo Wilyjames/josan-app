@@ -801,7 +801,7 @@ async function wocheSchreiben(tag, roh) {
   // VT10F-G1-003 — le droit AVANT le magasin, KV et tables confondus.
   const rf = await planRechtFehler(tag, roh);
   if (rf) throw new Error(rf);
-  return wocheAblage.ablegen(tag, roh);
+  const r = await wocheAblage.ablegen(tag, roh); planGeschriebenMelden(tag); return r;   // R3.3 · Perf P2 : la semaine est ÉCRITE — ses documents suivent (planFolger), ici et nulle part ailleurs
 }
 
 /** 08.10.2026 · chaîne 6 — LE MAGASIN DE LA SEMAINE DATÉE, en objet local.
@@ -884,7 +884,7 @@ const _planungRepositoryRoh = {
     // VT10F-G1-003 — le droit AVANT le magasin, KV et tables confondus.
     const rf = await planRechtFehler(tag, week);
     if (rf) throw new Error(rf);
-    await wocheAblage.ablegen(tag, week);
+    await wocheAblage.ablegen(tag, week); planGeschriebenMelden(tag);   // R3.3 · Perf P2 : même signal que wocheSchreiben
   },
 
   // ------------------------------------------------------------
@@ -1025,7 +1025,7 @@ const _planungRepositoryRoh = {
   //  pas ne doit pas empêcher quelqu'un de planifier — mais l'appelant a le
   //  droit de savoir qu'elle n'est pas posée.
   async praesenzSetzen(tag, kasten) {
-    const sz = sitzungsKennung();
+    if (!String(kasten || "")) return planungRepository.praesenzVerlassen(tag); const sz = sitzungsKennung();   // R3.3 · Perf P2 : SANS KASTEN OUVERT, ON REGARDE — ni pastille ni trace (rundgang 3.1 : ouvrir la semaine écrivait la présence et « plan_kasten_uebernommen » sans Kasten) ; un Kasten refermé rend sa pastille, comme le départ
     const a = verlaufAkteur();
     return sSeriell(praesenzKey(tag), async () => {
       const jetzt = Date.now();
@@ -1231,4 +1231,83 @@ function planLeseFrist(lauf, tag, ms = PLAN_LESE_FRIST_MS) {
       }, ms);
     }),
   ]);
+}
+
+// ============================================================
+//  27.10.2026 · R3.3 PERF P1 — LA FENÊTRE DU DÉMARRAGE EN DEUX LECTURES.
+//
+//  MESURÉ (banc scripts/r33/boot-bank) : `readWeek` une par une, c'est, en
+//  'tables', DEUX allers-retours par semaine (`plan_woche_lesen` + la copie
+//  KV) — trente-quatre pour les dix-sept semaines du Staging, la plus longue
+//  file avant le menu. `wochenLesen` rend EXACTEMENT ce que
+//  `tags.map(t => readWeek(t).catch(() => null))` rendait — semaine par
+//  semaine, mêmes rapprochements (`tabellenAbgleichen`, S02), même base de
+//  fusion (`basisMerken`), même empreinte `_gelesen` — mais en UNE lecture
+//  `plan_wochen_lesen` (20261029160000 : la même porte, par semaine) et UNE
+//  lecture groupée des copies KV (`sGetViele`). Une semaine qui échoue rend
+//  `null`, comme le `.catch(() => null)` de l'appelant. Porte groupée absente
+//  (base pas encore migrée) : retour au chemin d'avant, semaine par semaine.
+//  Défini ici, en bas : les lignes de ce fichier sont citées par numéro.
+// ============================================================
+let _wochenTuerFehlt = false;
+async function tabellenLesenViele(tags) {
+  if (_wochenTuerFehlt) return null;
+  const supabase = await sb();
+  const { data, error, status } = await planLeseFrist((sig) => planAbbruch(supabase.rpc("plan_wochen_lesen", { p_tags: tags }), sig), tags[0] + "…");
+  if (error && (error.code === "PGRST202" || error.code === "42883" || status === 404)) { _wochenTuerFehlt = true; return null; }
+  if (error) return null;   // toute autre erreur : chemin d'avant, qui lève semaine par semaine comme avant
+  const aus = new Map();
+  for (const tag of tags) {
+    const d = data && data[tag];
+    if (!d || !d.woche) { _gelesen.delete(tag); aus.set(tag, null); continue; }
+    _gelesen.set(tag, d.gelesen || null);
+    aus.set(tag, unpackWeek(d.woche));
+  }
+  return aus;
+}
+
+/** Les semaines `tags`, dans l'ordre, `null` pour celle qui n'a pas pu se lire. */
+export async function wochenLesen(tags, { basis = true } = {}) {
+  const liste = [...new Set((Array.isArray(tags) ? tags : []).filter(Boolean))];
+  const einzeln = () => Promise.all((Array.isArray(tags) ? tags : []).map((t) => planungRepository.readWeek(t, { basis }).catch(() => null)));
+  if (!liste.length || liste.length > 60 || DEMO || !istTeamModus()) return einzeln();
+  const tables = (await planungBackendBereit()) === "tables";
+  const kvRoh = sGetViele(liste.map((t) => "plan:week:" + t), null).catch(() => null);
+  const ausTab = tables ? await tabellenLesenViele(liste).catch(() => null) : null;
+  const kvWerte = await kvRoh;
+  if (!kvWerte || (tables && !ausTab)) return einzeln();
+  const je = new Map();
+  await Promise.all(liste.map(async (tag) => {
+    try {
+      const p = kvWerte["plan:week:" + tag];
+      const ausKv = p ? unpackWeek(p) : null;
+      if (!tables) { if (basis) basisMerken(tag, ausKv); je.set(tag, ausKv); return; }
+      const w = ausTab.get(tag);
+      const raus = w ? await tabellenAbgleichen(tag, w, ausKv, abgleichBeimLesen("planung")) : ausKv;
+      if (basis) basisMerken(tag, raus, { vomServer: !!w && !_kvOffen.has(tag) });
+      je.set(tag, raus);
+    } catch { je.set(tag, null); }
+  }));
+  return tags.map((t) => (je.has(t) ? je.get(t) : null));
+}
+import { sGetViele } from "../../lib/storage.js";   // R3.3 P1 — import en bas (hissé par le langage) : les lignes du haut sont citées par numéro
+/** Banc : la porte groupée est-elle à nouveau à essayer. */
+export function _wochenTuerFuerBank() { _wochenTuerFehlt = false; }
+
+// ============================================================
+//  R3.3 · PERF P2 (27.10.2026) — « LA SEMAINE EST ÉCRITE ». Les documents
+//  dérivés du plan (planFolger, Wortlaut 507/516) suivent un CHANGEMENT du
+//  plan, chez qui l'écrit — plus le regard ni le changement de semaine
+//  (rundgang de lecture 3.1 : state:dokumente écrit en ouvrant Bestätigungen,
+//  Unbestätigt, WA). Le signal part après l'écriture réussie, jamais avant ;
+//  un abonné qui lève ne casse ni l'écriture ni les autres abonnés.
+// ============================================================
+const _planGeschriebenHoerer = new Set();
+function planGeschriebenMelden(tag) {
+  for (const f of [..._planGeschriebenHoerer]) { try { f(tag); } catch (e) { console.warn("[planung] planGeschrieben", e); } }
+}
+export function planGeschriebenAbonnieren(f) {
+  if (typeof f !== "function") return () => {};
+  _planGeschriebenHoerer.add(f);
+  return () => { _planGeschriebenHoerer.delete(f); };
 }
