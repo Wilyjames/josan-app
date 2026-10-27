@@ -29,14 +29,14 @@
 //  par l'humain (Wortlaut 26-27) qui décide comment elle se répartit, pas ce
 //  fichier.
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { berlinTag } from "../../lib/dates.js";
 import { artikelStand } from "../material/logic.js";
 import { istGenehmigt, betragDerAnfrage, zuordnungZieleFreigegeben } from "../kraftstoff/logic.js";
 import { monateVon as unterkunftMonate, aufteilungJeBaustelle, sollKostenMonat } from "../unterkunft/logic.js";
 
 const zahl = (x) => (x == null || x === "" || isNaN(+x) ? 0 : +x);
 const r2 = (x) => Math.round((+x || 0) * 100) / 100;
-const tag = (iso) => (iso ? String(iso).slice(0, 10) : null);
+const tag = (iso) => (iso ? (/^\d{4}-\d{2}-\d{2}$/.test(String(iso)) ? String(iso) : (berlinTag(iso) || String(iso).slice(0, 10))) : null);   // 27.10.2026 : le jour de BERLIN d'un instant (00:30 le 01.10 n'est pas septembre) ; une date sans heure reste la sienne
 
 // ------------------------------------------------------------
 //  MATÉRIEL — la consommation réelle d'un chantier
@@ -131,23 +131,23 @@ export function kostenAusMaterial(material = {}, { nurMitPreis = true } = {}) {
     });
   }
 
-  // Les Rückgaben REFUSÉES : la pièce n'est pas revenue en état.
+  // 27.10.2026 · AUDIT MATERIAL ① — UNE PIÈCE NON RENDUE NE COÛTE QU'UNE FOIS.
+  // La sortie non rendue est déjà un coût, juste au-dessus ; le refus d'une
+  // Rückgabe la recomptait (mesuré : 1 ATWS à 3 200 € → 6 400 €, et 3 200 €
+  // restaient après son retour intact). Là où la SORTIE est connue, elle fait
+  // seule foi ; le refus ne compte que pour une pièce dont aucune sortie n'est
+  // enregistrée (reprise, import) — sinon cet euro-là disparaîtrait.
+  const mitAusgabe = new Set(bewegungen.filter((b) => b && b.typ === "ausgabe").map((b) => `${b.artikelId}|${clean(b.baustelle).toLowerCase()}`));
   for (const r of material.rueckgaben || []) {
-    if (!r || r.status !== "abgelehnt") continue;
+    if (!r || r.status !== "abgelehnt" || mitAusgabe.has(`${r.artikelId}|${clean(r.baustelle).toLowerCase()}`)) continue;
     const preis = preisVon.get(r.artikelId) || 0;
     if (nurMitPreis && !(preis > 0)) continue;
     const menge = zahl(r.menge);
     if (!(menge > 0)) continue;
-    out.push({
-      id: "material:verlust:" + r.id,
-      kategorie: "material",
-      bezeichnung: `${nameVon.get(r.artikelId) || "Material"} ×${menge} — Rückgabe abgelehnt`,
-      betrag: r2(menge * preis),
-      datum: tag(r.entschiedenAm || r.createdAt),
-      baustelle: clean(r.baustelle) || null,
-      quelle: "material_verlust", quelleId: r.id,
-      erstelltRolle: "material", eigen: false, abgeleitet: true,
-    });
+    out.push({ id: "material:verlust:" + r.id, kategorie: "material",
+      bezeichnung: `${nameVon.get(r.artikelId) || "Material"} ×${menge} — Rückgabe abgelehnt`, betrag: r2(menge * preis),
+      datum: tag(r.entschiedenAm || r.createdAt), baustelle: clean(r.baustelle) || null,
+      quelle: "material_verlust", quelleId: r.id, erstelltRolle: "material", eigen: false, abgeleitet: true });
   }
   return out;
 }
@@ -344,7 +344,7 @@ export function kostenAusKraftstoff(fuelreq = {}, { tankbelegZuordnung = {} } = 
       erstelltRolle: "kraftstoff", eigen: false, abgeleitet: true,
     });
   }
-  return out;
+  return [...out, ...rueckzahlungsPositionen(fuelreq, out)];   // 27.10.2026 : l'avance remboursée quitte le chantier (décision 34, le net)
 }
 
 /** Les chantiers pour lesquels on connaît le carburant RÉEL. Pour eux,
@@ -621,4 +621,51 @@ export function herkunftsBilanz(positionen = []) {
     z[k].summe = r2(z[k].summe + zahl(p.betrag));
   }
   return Object.values(z).sort((a, b) => b.summe - a.summe);
+}
+
+// ============================================================
+//  27.10.2026 · AUDIT KRAFTSTOFF ③ — L'AVANCE REMBOURSÉE QUITTE LE CHANTIER.
+//  Une Schicht entfallen, une Rückzahlung demandée puis SOLDÉE (rendue, prise
+//  sur la paie, ou portée au compte du Mitarbeiter comme fehlendes Geld) :
+//  l'argent n'est plus une dépense du chantier, c'est une créance réglée. La
+//  position reste, et une position NÉGATIVE la compense, datée du jour de
+//  Berlin où la Rückzahlung est soldée — jamais rétroactive (décision 33),
+//  au même chantier que l'avance (décision 34 : le chantier porte le net).
+//  Plafond : ce que l'Anfrage coûte encore — un remboursement ne fabrique
+//  jamais un gain. Une Rückzahlung rouverte (`offen`) ou stornée ne compte pas.
+// ============================================================
+function rueckzahlungsPositionen(fuelreq = {}, positionen = []) {
+  const jeAnfrage = new Map();
+  for (const p of positionen) {
+    if (!p || !p.quelleId) continue;
+    const alt = jeAnfrage.get(p.quelleId) || { betrag: 0, baustelle: p.baustelle, anr: p.anr, bezeichnung: p.bezeichnung };
+    alt.betrag = r2(alt.betrag + zahl(p.betrag));
+    jeAnfrage.set(p.quelleId, alt);
+  }
+  const erstattet = new Map();
+  for (const r of fuelreq.rueckzahlungen || []) {
+    if (!r || r.status !== "erledigt" || !r.anfrageId || !jeAnfrage.has(r.anfrageId)) continue;
+    const alt = erstattet.get(r.anfrageId) || { betrag: 0, tag: null, ids: [] };
+    alt.betrag = r2(alt.betrag + zahl(r.betrag));
+    const t = tag(r.erledigtAm || r.createdAt);
+    if (t && (!alt.tag || t > alt.tag)) alt.tag = t;
+    alt.ids.push(r.id);
+    erstattet.set(r.anfrageId, alt);
+  }
+  const out = [];
+  for (const [anfrageId, e] of erstattet) {
+    const a = jeAnfrage.get(anfrageId);
+    const betrag = r2(Math.min(e.betrag, Math.max(0, a.betrag)));
+    if (!(betrag > 0)) continue;
+    out.push({
+      id: "kraftstoff:rueckzahlung:" + anfrageId,
+      kategorie: "kraftstoff",
+      bezeichnung: `Kraftstoff-Rückzahlung${a.bezeichnung ? " — " + String(a.bezeichnung).replace(/^Kraftstoff\s*/, "").replace(/ \(Vorschuss\)$/, "") : ""}`,
+      betrag: -betrag, vorlaeufig: false,
+      datum: e.tag, baustelle: a.baustelle || null, anr: a.anr || null,
+      quelle: "kraftstoff_rueckzahlung", quelleId: anfrageId, rueckzahlungIds: e.ids,
+      erstelltRolle: "kraftstoff", eigen: false, abgeleitet: true,
+    });
+  }
+  return out;
 }

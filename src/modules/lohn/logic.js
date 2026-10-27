@@ -1894,3 +1894,24 @@ export function mindestAusGeld(G, { imZeitraum = null, sonderfaelle = undefined 
   }
   return { summe: geldLinie(summe), jeName };
 }
+
+// ============================================================
+//  27.10.2026 · BEFUND DU STAGING-SMOKE RELEASE 2 — « 0 h bei 9 897,60 € ».
+//  Combien de Schichten du mois attendent leur constat de Durchführung (D2) :
+//  passées, confirmées, sans constat et sans Ist-Zeit, donc non payées tant
+//  que ce n'est pas tranché. La MÊME porte que la paie (`zaehltMit`, la carte
+//  des Ist-Zeiten, `konstatOffen`) : le Prüfassistent dit le nombre que la
+//  paie a retenu, il ne le recompte pas autrement.
+// ============================================================
+export function konstatOffenImMonat({ einsaetze = [], konfig = null, ist = {}, befund = null, monat = null, statusMap = null } = {}) {
+  const K = normLohnKonfig(konfig);
+  const karte = karteOder(befund, { ist });
+  let n = 0;
+  for (const e of einsaetze || []) {
+    if (!e || !e.date) continue;
+    if (monat && monthKey(e.date) !== monat) continue;
+    if (!zaehltMit(e, K, statusMap)) continue;
+    if (konstatOffen(e, karte.istFuer(e), e.date)) n += 1;
+  }
+  return n;
+}
