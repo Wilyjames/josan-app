@@ -8,10 +8,12 @@
 //     son id, signature d'un autre, Umlauf, Entscheidung/Verlauf à son nom ou
 //     non, Rückmeldung, « unterschrieben », champs interdits, ordre changé,
 //     doublons d'id, document ajouté/retiré, forme fausse, liste vide ;
-//   ② LE TEMPS : 300 documents, un seul signé — la nouvelle tient sous le
-//     quart de l'ancienne (ROUGE SANS LE CORRECTIF : même fonction, même temps).
+//   ② LE TEMPS : 2000 documents, un seul signé — la nouvelle sous 1 s et sous
+//     le quart de l'ancienne, même résultat (ROUGE SANS LE CORRECTIF) ;
+//   ③ de bout en bout : un MA signe par dokument_setzen sur 2000 documents
+//     (garde trg_15, miroir) en moins d'1 s.
 //     Mesuré (PGlite) : 300 documents 391 → 31 ms ; 1000 documents 2128 → 78 ms
-//     (R34_N=1000 pour rejouer).
+//     (R34_N pour une autre taille).
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -20,7 +22,7 @@ import path from "node:path";
 import process from "node:process";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
-import { DECOR, SEED, migrationsListe, spielen } from "../bugs947/l15/_pglite-dekor.js";
+import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 
 let db;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
@@ -36,6 +38,7 @@ beforeAll(async () => {
   await db.exec(DECOR);
   for (const f of migrationsListe()) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
+  await supabaseTischrechte(db);
   // la garde d'AVANT, mot pour mot, sous un autre nom
   const w4 = fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql"), "utf8");
   const a = w4.indexOf("create or replace function public.app_state_ma_dokumente(");
@@ -76,8 +79,8 @@ describe("20261029160420 · app_state_ma_dokumente linéaire", () => {
     expect(await neu(alt, faelle.signatur_eigen)).toMatchObject({ wert: [{ id: "dok-1" }, { id: "dok-2", unterschriften: [SIG], zustand: "unterschrieben" }, { id: "dok-3" }] });
   });
 
-  it("② 300 documents, un seul signé : sous le quart du temps d'avant", async () => {
-    const alt = Array.from({ length: Number(process.env.R34_N || 300) }, (_, i) => dok(i));
+  it("② 2000 documents, un seul signé : sous 1 s, sous le quart du temps d'avant, même résultat", async () => {
+    const alt = Array.from({ length: Number(process.env.R34_N || 2000) }, (_, i) => dok(i));
     const n = alt.map((d, i) => (i === 150 ? { ...d, unterschriften: [SIG] } : d));
     const zeit = async (f) => { const t = performance.now(); const r = await f(alt, n); return [performance.now() - t, r]; };
     await zeit(neu);
@@ -86,5 +89,29 @@ describe("20261029160420 · app_state_ma_dokumente linéaire", () => {
     expect(rNeu).toEqual(rVorher);
     process.stderr.write(`R34-ZEIT neu ${Math.round(tNeu)} ms, vorher ${Math.round(tVorher)} ms\n`);
     expect(tNeu, `neu ${Math.round(tNeu)} ms, vorher ${Math.round(tVorher)} ms`).toBeLessThan(tVorher / 4);
-  }, 300000);
+    expect(tNeu).toBeLessThan(1000);
+  }, 600000);
+
+  it("③ de bout en bout : un MA signe un document sur 2000 (dokument_setzen, garde, miroir) en moins d'1 s", async () => {
+    const MA = "00000000-0000-4000-8000-0000034e0003";
+    await q("insert into auth.users (id, email) values ($1, 'ma@r34e.test')", [MA]);
+    await q("insert into public.profiles (id, email, role, mitarbeiter_id, name) values ($1, 'ma@r34e.test', 'mitarbeiter', $2, 'Anna Muster')", [MA, ID]);
+    await q("insert into public.app_state (key, value, version) values ('app:stammdaten', $1, 1) on conflict (key) do update set value = excluded.value",
+      [JSON.stringify({ mitarbeiter: [{ id: ID, name: "Anna Muster" }] })]);
+    const liste = Array.from({ length: 2000 }, (_, i) => dok(i));
+    await q("insert into public.app_state (key, value, version) values ('state:dokumente', $1, 1) on conflict (key) do update set value = excluded.value, version = 1", [JSON.stringify(liste)]);
+    await q("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: MA, role: "authenticated" })]);
+    await db.exec("set role authenticated");
+    let r, t;
+    try {
+      t = performance.now();
+      r = (await q("select public.dokument_setzen('state:dokumente', $1, 1) r", [JSON.stringify({ ...dok(1500), unterschriften: [SIG] })]))[0].r;
+      t = performance.now() - t;
+    } finally { await db.exec("reset role"); await q("select set_config('request.jwt.claims', '', false)"); }
+    process.stderr.write(`R34-ZEIT bout-en-bout ${Math.round(t)} ms\n`);
+    expect(r).toMatchObject({ ok: true });
+    const gespeichert = JSON.parse((await q("select value from public.app_state where key = 'state:dokumente'"))[0].value);
+    expect(gespeichert.find((d) => d.id === "dok-1500").unterschriften).toEqual([SIG]);
+    expect(t).toBeLessThan(1000);
+  }, 600000);
 });
