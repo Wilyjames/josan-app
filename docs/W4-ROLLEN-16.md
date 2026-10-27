@@ -221,8 +221,24 @@ Menüpunkte ist also genau `DISPO_ALLOW[drole].length`:
 
 Die Differenz kommt nicht aus der Rollenmatrix (keine Ansicht außerhalb von `DISPO_ALLOW` erreicht
 das Menü). Vermutlich zählt der Smoke Schalen-Einträge außerhalb `NAVG` mit (Δ 0 genau bei den drei
-Profilen mit Fuhrpark-Gruppe, Δ 2 bei material/qm). **Offen:** die Liste der gezählten Einträge für
-material, qm und einsatzleiter vom Deploy-Agenten.
+Profilen mit Fuhrpark-Gruppe, Δ 2 bei material/qm).
+
+**Nachtrag (Namensliste des Deploy-Agenten, 5 Rollen):** Die Rohzahl enthält Pseudo-Einträge
+(„<SMART“, „☰Mehr“, Schnellleisten-Duplikate mit Zähler wie „Material19“). Nach deren Abzug
+**fehlen** dem Smoke echte Einträge gegenüber `DISPO_ALLOW`, gemessen über die NAVG-Beschriftung:
+
+| Rolle | DISPO_ALLOW | Smoke echt | im Smoke nicht gefunden |
+|---|---|---|---|
+| material | 16 | 15 | `showroom` (Showroom) |
+| qm | 35 | 34 | `showroom` |
+| einsatzleiter | 36 | 34 | `fzadac` (ADAC), `showroom` |
+| kraftstoff | 26 | 24 | `fzadac`, `showroom` |
+| fuhrpark | 26 | 24 | `fzadac`, `showroom` |
+
+Kein Eintrag erscheint, der nicht in `DISPO_ALLOW` steht. Der Code rendert beide (`App.jsx:3470`
+FUHRPARK, `:3500` TEAM, Schleife `:5354`, kein Sonderfilter). Wahrscheinlich hat sie der Selektor
+des Smokes nicht erfasst (Gruppe TEAM/Fuhrpark-Ende zugeklappt oder außerhalb des Sichtbereichs) —
+zuverlässiger Selektor: `button[data-view]` im Menü, eindeutig je Ansicht. Kein Rechtebefund.
 
 **„Menü sichtbar, Ansicht verweigert“ — Ursache je Paar** (Menü-Regel ist immer `DISPO_ALLOW`, Zeilen siehe `src/lib/roles.js:198ff`):
 
