@@ -137,6 +137,7 @@ describe("⑥ eine Quelle für Nachweise : qualis + Dokumente & Scheine", () => 
     expect(qualifikationFuer(qualisMitDokumenten([], [dok({ deletedAt: "2026-10-02" })], typen), "E", "150 SA", dd, "m1")).toBe("fehlt");
     expect(qualisMitDokumenten([], [dok({ typId: "t-info" })], typen)).toEqual([]);
     expect(qualisMitDokumenten(null, [dok()], typen), "B3 : nicht gelesen bleibt nicht gelesen").toBeNull();
+    expect(qualisMitDokumenten([{ id: "d1", maId: "m1", name: "Sakra-Ausweis", ablauf: "2027-03-31", ausDokument: "d1" }], [dok()], typen), "schon aus nachweisSicht : nicht doppelt").toHaveLength(1);
   });
 });
 

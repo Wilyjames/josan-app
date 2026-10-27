@@ -692,8 +692,9 @@ export function qualisMitDokumenten(qualis, maDokumente, dokumentTypen) {
   if (!Array.isArray(qualis)) return qualis;
   const typen = new Map((dokumentTypen || []).map((t) => [t && t.id, t]));
   const aus = [];
+  const schon = new Set(qualis.map((q) => q && q.ausDokument).filter(Boolean));   // déjà là par `nachweisSicht` (lib/befaehigungen.js) : pas deux fois
   for (const d of maDokumente || []) {
-    if (!d || d.deletedAt || !d.mitarbeiterId) continue;
+    if (!d || d.deletedAt || !d.mitarbeiterId || schon.has(d.id)) continue;
     const t = typen.get(d.typId);
     const fuer = t ? voraussetzungsFunktionen(t) : [];
     if (!fuer.length || dokumentPruefung(d) !== "geprueft") continue;
