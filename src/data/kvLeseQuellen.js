@@ -66,7 +66,7 @@ export const KV_LESE_QUELLEN = Object.freeze({
   elkontrolle: { schluessel: "state:elkontrolle", spec: [O([])], zeilen: "eigen", tabelle: "einsatz_kontrollen", sperre: null },
   warueck: { schluessel: "state:warueck", spec: [L([])], zeilen: "kv4", tabelle: "bestaetigung_kv_rueckmeldungen", sperre: null },
   verf: { schluessel: "state:verf", spec: [{ teil: "", pfad: [], form: "objekt2" }], zeilen: "eigen", tabelle: "ma_verfuegbarkeit", sperre: null },
-  zeitbefunde: { schluessel: "state:zeitbefunde", spec: [O([])], zeilen: "eigen", tabelle: "zeitbefunde", sperre: "RLS-Lesen: Projektion ohne € (app_state_eigen_lesen); ein Tabellenweg bräuchte eine Sicht ohne €." },
+  zeitbefunde: { schluessel: "state:zeitbefunde", spec: [O([])], zeilen: "eigen", tabelle: "zeitbefunde", sperre: null },   // 27.10.2026 : freigegeben (RLS-Lesen) — verweigert = Part ohne € über die Tür, Schreiben über app_state_eigen_schreiben
   ist: { schluessel: "state:ist", spec: [O([])], zeilen: "eigen", tabelle: "ist_zeiten", sperre: null },
   fuelwk: { schluessel: "state:fuelwk", spec: [O([])], zeilen: "eigen", tabelle: "kraftstoff_wochen", sperre: null },
   tankbelegzuordnung: { schluessel: "state:tankbelegzuordnung", spec: [O([])], zeilen: "kv4", tabelle: "kraftstoff_kv_eintraege",

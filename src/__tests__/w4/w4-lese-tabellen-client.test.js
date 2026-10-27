@@ -37,7 +37,7 @@ describe("W4 · registre de lecture", () => {
   });
   it("les domaines gelés ne s'ouvrent jamais, quel que soit le drapeau", () => {
     for (const d of ["kaskaden", "sentinelle", "bestaetigungen", "stammdaten", "lohnsaetze", "verwaltung", "material",
-      "tankbelegzuordnung", "zeitbefunde"]) {
+      "tankbelegzuordnung"]) {
       expect(leseOffen(d), d).toBe(false);
       expect(leseModusFuer(KV_LESE_QUELLEN[d].schluessel, () => "tables"), d).toBe("kv");
     }

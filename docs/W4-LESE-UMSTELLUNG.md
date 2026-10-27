@@ -103,7 +103,7 @@ eigene Prod-Messung war in dieser Sitzung nicht freigegeben). Struktur: Staging-
 | elkontrolle | state:elkontrolle | einsatz_kontrollen | aus | 1/1/1 | ja | bereit für dual |
 | warueck | state:warueck | bestaetigung_kv_rueckmeldungen | aus | 1/1/1 | ja | bereit für dual |
 | verf | state:verf | ma_verfuegbarkeit | aus | 0/1/1 (`r` 26 B) | ja | bereit für dual |
-| zeitbefunde | state:zeitbefunde | zeitbefunde | **an** | leer | ja | blockiert (€-Projektion RLS-Lesen) |
+| zeitbefunde | state:zeitbefunde | zeitbefunde | **an** | leer | ja (verweigert: Part ohne € über die Tür, Schreiben über `app_state_eigen_schreiben`) | bereit für dual (Freigabe RLS-Lesen 27.10.; Bank `w4-lese-zeitbefunde-smoke-pglite`) |
 | ist | state:ist | ist_zeiten | aus | 1/1/1 | ja | bereit für dual |
 | fuelwk | state:fuelwk | kraftstoff_wochen | aus | 1/1/1 | ja | bereit für dual |
 | unterkunft_entscheidungen | state:unterkunft_entscheidungen | unterkunft_entscheidungen + unterkunft_kandidaten | aus | 0/1/1 | ja | bereit für dual |
@@ -131,7 +131,6 @@ eigene Prod-Messung war in dieser Sitzung nicht freigegeben). Struktur: Staging-
 | Domäne | Grund | Weg |
 |---|---|---|
 | tankbelegzuordnung | „RLS-Schreiben“ überarbeitet die Zuordnung | nach dessen Abschluss |
-| zeitbefunde | „RLS-Lesen“: Projektion ohne € (`app_state_eigen_lesen`), Tabelle `zeitbefunde` verlangt `lohn.betraege_lesen` | Tabellenweg erst mit einer Sicht ohne € |
 | kaskaden, sentinelle | Historien-Spiegel: Tabelle behält, was der KV vergisst | Inhaber-Entscheid, ob die Tabelle (mit Historie) die neue Wahrheit wird |
 | bestaetigungen (conf/conf2) | Spiegel über `uebernahme_bestaetigungen()`: Spalten statt `daten`, löscht nicht | Spiegel mit `daten` nötig (DB-Agent) |
 | stammdaten, lohnsaetze | eigener Zweig, Fiche/Sätze in Spalten | bleibt bei `read_from.verwaltung/lohn` |
