@@ -28,23 +28,26 @@ behielt die Baustelle; die nächste Lesung (Read-Repair „KV gewinnt“) schrie
 Die „Wiederaufnahme“ um :06 hatte die Liste während der Geste gelesen (Intention noch offen),
 ausgelöst über `aufAkteur`, als die Geste dispoprofiles schrieb.
 
-1. (1a) `baustelleCascade.js#kvWochenOhneBaustelle`: die Kaskade entfernt die Baustelle in
-   derselben Geste aus jeder KV-Woche, die die Geste nicht selbst neu schreibt.
-   Bank: `src/lib/__tests__/r34-kaskade-raeumt-kv-wochen.test.js`.
+1. (1a) ZURÜCKGENOMMEN (Inventar 27.10): Kästen aus KV-Wochen außerhalb des Fensters zu
+   entfernen, ohne ihre `tag|bi`-Nebendaten neu zu nummerieren, hätte Bezüge auf Nachbar-
+   Kästen verschoben. Die Wiederkehr ist durch das Abschalten des Read-Repairs gestoppt; die
+   veraltete KV-Kopie dieser Wochen wird nie mehr in die Tabellen geschrieben. Die vollständige
+   Lösung (alle Wochen im Löschplan, Umnummerierung inklusive) gehört zum Los „alles der Baustelle“.
 2. (2) Eine geschlossene Kaskade wird nie wieder aufgenommen: Relesen vor dem Lauf, und die
    Geste dieser Seite meldet sich (`kaskadeLaeuftHier`). Bank: r34-kaskade ④a/④b.
-3. (3) Löschen → Lesen → bleibt weg: r34-plan-ohne-read-repair ①+②.
+3. (3) Löschen → Lesen → bleibt weg: r34-plan-ohne-read-repair ①+② (Baustelle nur im KV: Lesen zeigt die Tabellen, schreibt nichts).
 4. Read-Repair beim Lesen für planung AUS — unter den drei Bedingungen des Koordinators:
    - (i) Schreiber, die nur den KV `plan:week:*` schreiben (Inventar):
      - App, Tabellen-Modus: `writeWeek`/`writeWeekZusammengefuehrt` → `plan_woche_schreiben` + KV-Kopie (beides). Offline wirft der Tabellenweg; KEIN reiner KV-Weg.
      - App, Dernier-Souffle `vormerkenWeek` → Warteschlange → Rejeu nur KV. **Nachgezogen:** `storage.js#aufRejeu` (zeilenneutral) + `planung.js#rejeuInDieTabellen` (nur bei Abweichung, nie ärmer). Bank r34-plan-ohne-read-repair ③.
      - Excel-Import am Schirm (`dispoSchreiben`) → `planungRepository.writeWeek` → beides.
-     - Kaskade (Fenster-Wochen über die Geste, übrige über 1a; Tabellen über `baustelle_tabellen_loeschen`).
+     - Kaskade: Fenster-Wochen über die Geste (beides), Tabellen aller Wochen über `baustelle_tabellen_loeschen`; KV außerhalb des Fensters bleibt veraltet (siehe 1a).
      - `scripts/dispo/woche-ersetzen.mjs` (inkl. `--wiederherstellen`) und `scripts/v10/balayage/excel-import-zuruecknehmen.mjs` (inkl. Rückbau): nur KV. **Nachgezogen** über `scripts/dispo/plan-tabellen.mjs` (plan_woche_lesen → plan_woche_schreiben unter einem master-Profil, kein neues Recht; nichts ausgeführt). Bank `src/__tests__/r34-werkzeug-kv-gleich-tabellen-pglite.test.js`.
      - Backup/Wiederherstellung (`backup.js`): Tabellen per `tabellenWiederherstellen` bzw. Divergenzmarke — unverändert.
      - Demo/Werksreset: eigene Welt bzw. eigener zweiter Stock — unverändert. Edge-Funktionen: kein `plan:week`-Schreiber.
      - Clients < 3.3: seit 10.10 liest jeder Client `read_from.planung = tables` und schreibt über `plan_woche_schreiben` + KV-Kopie; ein Tab von vor der Bascule ist nicht mehr realistisch (Chunk-Neuladen).
    - (ii) Lesende Prüfung: `node scripts/r34/plan-divergenz.mjs --welt=prod [--namen] [--json f]` — Wochen mit KV ≠ Tabellen und Grund (`baustelle_nur_im_kv`, `nur_kv`, `kaesten_zahl`, `inhalt` …). Schreibt nichts, repariert nichts.
+   - Prod-Lauf (Deploy, 27.10): 19 Wochen, keine inhaltliche Abweichung; 8 leere Wochen nur im KV (keine Schichten, daher nicht in den Tabellen).
    - (iii) Warum `plan_woche_schreiben` beim Öffnen trotz „0 Abweichungen auf 11 Wochen“ (26.10): die Messung ist vom 26.10; die Löschungen „( FSG ) Bruchsal“ (25.10, aber erst nach der Messung gelesen bzw. in einer der nicht gefüllten Wochen) und vor allem jede Kaskade erzeugen genau diese Abweichung „Baustelle nur im KV“ in Wochen außerhalb des Fensters. Der Rundgang las solche Wochen (einsatzleiter Start, teamleiter abweichungen) und der Read-Repair wollte sie zurückschreiben. Belegen lässt es sich nur lesend in Prod: Deploy bitte `plan-divergenz.mjs --welt=prod --namen` laufen lassen; erwartet wird `baustelle_nur_im_kv` für die Wochen der gelöschten Baustellen (sofern noch nicht zurückgeschrieben).
 
 ## Wächter-Bank (bleibend)

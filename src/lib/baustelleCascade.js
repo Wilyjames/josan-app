@@ -8,7 +8,7 @@ import { FILEINDEX_KEY } from "./fileindex.js";
 import { logEreignis, verlaufAkteur } from "./verlauf.js";
 import { clean, slug } from "./format.js";
 import { queryClient } from "../data/queryClient.js";
-import { blockHatEinsatz, aktiveBaustellenNamen, packWeek, unpackWeek } from "./woche.js";
+import { blockHatEinsatz, aktiveBaustellenNamen } from "./woche.js";
 import { DUPLIKATION_SCHICHT_SPEICHER } from "./schichtSpeicher.js";
 // S77 (05.09.2026) : « ce qui est encore dehors » se compte avec l'autorite du
 // module Materiel, jamais avec une seconde arithmetique recopiee ici.
@@ -124,38 +124,6 @@ const blockTitel = (b) => clean((b && b.titles || []).find(Boolean));
 // nom de Baustelle, le plan vise UNE semaine et une LISTE de Kasten (`bis`,
 // les Spuren d'une ligne), pas seulement un index : la Baustelle reste dans
 // les autres semaines, et ses magasins par nom ne sont pas touches.
-// ============================================================
-//  R3.4 · 27.10.2026 (Prod, « ( FSG ) Karlsruhe » 20:15 → 20:16, « ( FSG )
-//  Bruchsal » 25.10) — LA BAUSTELLE SUPPRIMÉE REVENAIT PAR LA COPIE KV.
-//  `baustelle_tabellen_loeschen` retire le chantier des tables de TOUTES les
-//  semaines ; le geste ne réécrit que les semaines CHARGÉES (fenêtre de
-//  démarrage). La copie `plan:week:<tag>` d'une semaine hors fenêtre gardait
-//  donc le chantier, et la lecture suivante (`tabellenAbgleichen`, « le KV
-//  gagne ») le réinsérait dans les tables. Dans le même geste, la cascade
-//  retire donc le chantier de chaque copie KV que le geste ne réécrit pas
-//  lui-même (`plan.maps` : semaines où le plan retire déjà un Kasten).
-//  Rend le nombre de semaines nettoyées. Lève si une écriture tombe.
-// ============================================================
-export async function kvWochenOhneBaustelle(noms = [], plan = null) {
-  const ziele = new Set((noms || []).map(norm).filter(Boolean));
-  if (!ziele.size) return 0;
-  const selbst = new Set([...((plan && plan.maps) || new Map()).entries()]
-    .filter(([, m]) => m && m.entfernen && m.entfernen.size).map(([t]) => t));
-  const tags = (await sGet("plan:index", null)) || [];
-  let n = 0;
-  for (const tag of Array.isArray(tags) ? tags : []) {
-    if (!tag || selbst.has(tag)) continue;
-    const roh = await sGet("plan:week:" + tag, null);
-    if (!roh || !Array.isArray(roh.blocks)) continue;
-    const w = unpackWeek(roh);
-    const rest = (w.blocks || []).filter((b) => !ziele.has(norm(blockTitel(b))));
-    if (rest.length === (w.blocks || []).length) continue;
-    await sSet("plan:week:" + tag, packWeek({ ...w, blocks: rest }));
-    n += 1;
-  }
-  return n;
-}
-
 export function baustellenLoeschplan(weeks = [], { weekTag, bi, bis = [], baustelle, baustellen: mehrere = [], alles = false } = {}) {
   const ziel = norm(baustelle);
   const ziele = new Set([ziel, ...(mehrere || []).map(norm)].filter(Boolean));
@@ -1625,8 +1593,6 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
         if (error) throw error;
         tabellenZeilen += (data && data.zeilen) || 0;
       }
-      // R3.4 : la copie KV des semaines que le geste ne réécrit pas (voir kvWochenOhneBaustelle).
-      await kvWochenOhneBaustelle(noms, plan);
       // 24.09.2026 — `.catch()` N EXISTE PAS SUR UN CONSTRUCTEUR SUPABASE, et
       //  cette ligne a coute cher. `supabase.rpc(...)` ne rend pas une Promise
       //  mais un `PostgrestFilterBuilder` : un THENABLE, qui porte `then` et

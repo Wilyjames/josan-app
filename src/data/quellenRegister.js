@@ -132,7 +132,7 @@ export const QUELLEN_REGISTER = Object.freeze({
       kvSchreiberNachgezogen: ["kvKopie (planung.js) — Kopie NACH plan_woche_schreiben, kein Alleinschreiber",
         "vormerkenWeek → Warteschlange → planung.js#rejeuInDieTabellen (nur bei Abweichung)",
         "scripts/dispo/woche-ersetzen.mjs und scripts/v10/balayage/excel-import-zuruecknehmen.mjs → scripts/dispo/plan-tabellen.mjs",
-        "baustelleCascade.js#kvWochenOhneBaustelle — Tabellen über baustelle_tabellen_loeschen",
+        "Baustellen-Kaskade: Tabellen ALLER Wochen über baustelle_tabellen_loeschen; KV der Wochen außerhalb des Fensters bleibt bis zum Los „alles der Baustelle“ eine veraltete Kopie (nie mehr zurückgeschrieben)",
         "Tabs vor der Bascule (10.10.2026): seit 3.3 nicht mehr in Betrieb"],
       gemessen: "Produktion 26.10.2026: 0 Abweichungen auf 11 gefüllten Wochen",
       // Kein Server-Spiegel : KASTEN-01 urteilt über die entpackte Form, und

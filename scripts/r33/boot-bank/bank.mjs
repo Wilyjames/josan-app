@@ -70,7 +70,7 @@ const PORT = server.address().port;
 const APP = `http://bank.staging.localhost:${PORT}/`;
 
 const groessen = arg("groessen") ? JSON.parse(fs.readFileSync(arg("groessen"), "utf8")) : {};
-const { db } = await weltBauen({ groessen, log: (s) => console.error("[welt] " + s), lesetuer: arg("lesetuer", "") === "staging" ? LESETUER_STAGING : null, ma: Number(arg("ma", 0)) });
+const { db } = await weltBauen({ groessen, prodLage: WAECHTER && arg("prod-lage", "ja") !== "nein", log: (s) => console.error("[welt] " + s), lesetuer: arg("lesetuer", "") === "staging" ? LESETUER_STAGING : null, ma: Number(arg("ma", 0)) });
 const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
 
 // Welche RPCs schreiben? volatile und nicht nach Lesen benannt.
@@ -147,7 +147,7 @@ async function messen(drole, { blockieren = BLOCK } = {}) {
     if (process.env.BANK_DEBUG && antwort.status >= 400) console.error("[debug]", antwort.status, m, url.slice(0, 120), String(r.headers().authorization || "").slice(0, 30), String(antwort.body).slice(0, 200));
     const e = { k: (bodyKey && m !== "GET" ? k + "[" + bodyKey + "]" : k).slice(0, 90), m, s: Math.round(s), q: Math.round(q), e: t0 ? Math.round(performance.now() - t0) : -1, b: bytes, up: upBytes, db: Math.round(dbMs), st: antwort.status, schreibt, aktion, n: nKeys };
     reqs.push(e);
-    const ausnahme = WAECHTER && schreibt ? benannteAusnahme(u.pathname.startsWith("/rest/v1/rpc/") ? "rpc/" + u.pathname.slice(13) : (bodyKey || k),
+    const ausnahme = WAECHTER && schreibt ? benannteAusnahme(u.pathname.startsWith("/rest/v1/rpc/") ? "rpc/" + u.pathname.slice(13) + (bodyKey ? "[" + bodyKey + "]" : "") : (bodyKey || k),
       { boot: aktion === "boot" || aktion === "neustart", zaehler: ladungsZaehler }) : null;
     if (ausnahme) ausnahmen.push({ ...e, ausnahme });
     else if (schreibt && (antwort.status < 300 || WAECHTER)) schreib.push(e);
