@@ -1496,3 +1496,13 @@ export function verbrauchIndexFuer(bund, weeks, { bewegungen = [], verbrauch = [
   return istJeArtikel(bilanz);
 }
 
+
+/** R34 — la source de l'IST, ou `null` tant que le magasin n'est pas LU
+ *  (chargement, échec de lecture : `nichtErhalten` reste `null`). Une
+ *  Checkliste recalculée sans le Verbrauch perdrait son IST, et le suivi en
+ *  temps réel relierait une version sans IST puis une avec : une version de
+ *  plus à chaque ouverture. On attend la lecture. */
+export function istQuelle(mat) {
+  if (!mat || mat.laedt || mat.nichtErhalten === null || !Array.isArray(mat.verbrauch)) return null;
+  return { bewegungen: mat.bewegungen || [], verbrauch: mat.verbrauch, inventar: mat.inventar || [] };
+}
