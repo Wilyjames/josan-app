@@ -122,6 +122,26 @@ function erstesArgument(roh, ab) {
   return s.trim();
 }
 
+/** `[a, "b", c]` → ["a", "\"b\"", "c"] : les éléments de premier niveau. */
+function listenElemente(roh) {
+  const t = String(roh || "").trim();
+  if (!t.startsWith("[") || !t.endsWith("]")) return [];
+  const innen = t.slice(1, -1);
+  const raus = [];
+  let tiefe = 0, q = null, s = "";
+  for (let i = 0; i < innen.length; i++) {
+    const c = innen[i];
+    if (q) { s += c; if (c === "\\") { s += innen[++i] || ""; continue; } if (c === q) q = null; continue; }
+    if (c === '"' || c === "'" || c === "`") { q = c; s += c; continue; }
+    if ("([{".includes(c)) tiefe++;
+    if (")]}".includes(c)) tiefe--;
+    if (c === "," && tiefe === 0) { if (s.trim()) raus.push(s.trim()); s = ""; continue; }
+    s += c;
+  }
+  if (s.trim()) raus.push(s.trim());
+  return raus;
+}
+
 // ------------------------------------------------------------
 //  2. LES CLEFS : une expression de clef du code devient une clef écrite
 //     en clair, ou un gabarit dont « * » marque la partie variable
@@ -586,6 +606,22 @@ export function sitesVon(q, sch) {
             if (mo.praefix) werte = werte.map((w) => (w.endsWith("*") ? w : w + "*"));
           }
           raus.push({ art: mo.art, modus: mo.modus, werte, datei: rel, zeile: i + 1, ausdruck: ausdruck.slice(0, 80) });
+        }
+      }
+      // R3.3 perf P1 : `sGetViele([a, b, …])` sur une LISTE LITTÉRALE — une
+      // lecture groupée ; chaque élément reste un site de lecture (une liste
+      // calculée, `x.map(…)`, n'est pas résolue : elle n'est pas comptée ici).
+      {
+        const gv = /\bsGetViele\s*\(\s*(?=\[)/g;
+        let mv, kv = 0;
+        while ((mv = gv.exec(n))) {
+          const ab = nteStelle(d.zeilen[i], /\bsGetViele\s*\(\s*(?=\[)/, kv);
+          kv++;
+          if (ab < 0) continue;
+          const liste = erstesArgument(d.zeilen[i] + "\n" + (d.zeilen[i + 1] || ""), ab);
+          for (const el of listenElemente(liste)) {
+            raus.push({ art: "kv", modus: "liest", werte: sch.werte(rel, el, i + 1), datei: rel, zeile: i + 1, ausdruck: ("sGetViele · " + el).slice(0, 80) });
+          }
         }
       }
       // .from("table") … .select|insert|update|upsert|delete(
