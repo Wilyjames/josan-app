@@ -77,7 +77,7 @@ const s21 = {
     const rV = await profilWechseln(page, o, "Verwaltung");
     o.ok(rV.ok, `S21 : role Verwaltung actif${rV.ok ? "" : ` — ${rV.grund}`}`);
     if (rV.ok) {
-      const dok = await atteindre(page, o, "s21_dokumente", "PERSONAL & KOSTEN", "Dokumente & Scheine", "Verwaltung");
+      const dok = await atteindre(page, o, "s21_dokumente", "PERSONAL & KOSTEN", "Dokumente & Befähigungen", "Verwaltung");
       if (dok.ok) {
         const aNichtPlanbar = /nicht planbar/i.test(dok.corps || "");
         const aT1T3 = /Sicherungsposten|Erste-Hilfe/i.test(dok.corps || "");
@@ -121,7 +121,7 @@ const s22 = {
     const rV = await profilWechseln(page, o, "Verwaltung");
     o.ok(rV.ok, `S22 : role Verwaltung actif${rV.ok ? "" : ` — ${rV.grund}`}`);
     if (rV.ok) {
-      const dok = await atteindre(page, o, "s22_dokumente", "PERSONAL & KOSTEN", "Dokumente & Scheine", "Verwaltung");
+      const dok = await atteindre(page, o, "s22_dokumente", "PERSONAL & KOSTEN", "Dokumente & Befähigungen", "Verwaltung");
       if (dok.ok) {
         const aRadarAb = /l.uft (bald |demn.chst )?ab/i.test(dok.corps || "");
         o.ok(aRadarAb, "S22 : le radar « läuft (demnächst) ab » est visible sur l'ecran Dokumente & Scheine");
@@ -242,7 +242,7 @@ const s24 = {
     // Personalakte T2 — reachabilite sous Verwaltung.
     const rV = await profilWechseln(page, o, "Verwaltung");
     o.ok(rV.ok, `S24 : role Verwaltung actif${rV.ok ? "" : ` — ${rV.grund}`}`);
-    if (rV.ok) await atteindre(page, o, "s24_dokumente", "PERSONAL & KOSTEN", "Dokumente & Scheine", "Verwaltung");
+    if (rV.ok) await atteindre(page, o, "s24_dokumente", "PERSONAL & KOSTEN", "Dokumente & Befähigungen", "Verwaltung");
 
     // Baustellen-Postfach (dépôt de la photo depuis le chantier).
     const rA = await profilWechseln(page, o, "Administrator");

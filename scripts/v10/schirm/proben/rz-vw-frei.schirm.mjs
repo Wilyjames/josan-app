@@ -229,7 +229,7 @@ const kastenLesen = (page) => page.evaluate(() => {
 /* ---------- les gestes ---------- */
 
 async function zuDokumente(page, o) {
-  const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+  const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
   await warten(2000);
   return nav;
 }

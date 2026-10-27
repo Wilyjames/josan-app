@@ -16,7 +16,8 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { MEM, setDemo, sSet, sGet } from "../../../lib/storage.js";
 import { fuhrparkRepository } from "../repository.js";
-import { verwaltungRepository, nachweisUebernehmen } from "../../verwaltung/repository.js";
+import { verwaltungRepository } from "../../verwaltung/repository.js";
+import { nachweisUebernehmen } from "../../verwaltung/nachweisUebernahme.js";
 import { FS_TYP, FS_TYP_ID, nachweisSicht } from "../../../lib/befaehigungen.js";
 
 const iso = (d) => { const x = new Date(); x.setDate(x.getDate() + d); return x.toISOString().slice(0, 10); };

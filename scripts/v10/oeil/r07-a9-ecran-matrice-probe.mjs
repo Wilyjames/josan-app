@@ -155,7 +155,7 @@ try {
       cible.click();
       return true;
     };
-    return clic("Dokumente & Scheine");
+    return clic("Dokumente & Befähigungen");
   });
   if (!okNav) {
     throw new Error("onglet 'Dokumente & Scheine' introuvable au menu — libelles lus : "
@@ -210,7 +210,7 @@ try {
   //     Re-navigation EXPLICITE par le burger apres le resize : ne JAMAIS
   //     supposer que la vue precedente survit au redimensionnement (la
   //     premiere tentative de ce tick a montre l'ecran atterrir sur
-  //     "Datencenter" au lieu de "Dokumente & Scheine" apres un simple
+  //     "Datencenter" au lieu de "Dokumente & Befähigungen" apres un simple
   //     resize sans re-navigation). ---
   await page.setViewport({ width: 390, height: 844 });
   await stabil(page, { maxS: 15 });
@@ -228,7 +228,7 @@ try {
   await new Promise((s) => setTimeout(s, 500));
   const navMobOk = await page.evaluate(() => {
     const els = [...document.querySelectorAll("button,a,li,div,span")];
-    const cible = els.find((e) => (e.innerText || "").trim() === "Dokumente & Scheine");
+    const cible = els.find((e) => (e.innerText || "").trim() === "Dokumente & Befähigungen");
     if (!cible) return false;
     cible.click();
     return true;

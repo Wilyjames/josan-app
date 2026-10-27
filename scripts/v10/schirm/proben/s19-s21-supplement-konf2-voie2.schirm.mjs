@@ -205,7 +205,7 @@ export const probe = {
     await o.attendre(1500);
     o.ok(rVw, `SUPP-S21 : role Verwaltung actif (${rVw})`);
     if (rVw) {
-      const navDoc = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+      const navDoc = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
       o.ok(navDoc.ok, `SUPP-S21 : Dokumente & Scheine atteint${navDoc.ok ? "" : ` — ${navDoc.grund}`}`);
       if (navDoc.ok) {
         await o.attendre(1500);

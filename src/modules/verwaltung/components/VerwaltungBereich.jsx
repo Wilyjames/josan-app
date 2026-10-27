@@ -14,7 +14,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
-import { dateLabel, berlinZeit, isoDay, heuteIso } from "../../../lib/dates.js"; import { FS_TYP_ID } from "../../../lib/befaehigungen.js"; import { nachweisUebernehmen } from "../repository.js";
+import { dateLabel, berlinZeit, isoDay, heuteIso } from "../../../lib/dates.js"; import { FS_TYP_ID } from "../../../lib/befaehigungen.js"; import { FuehrerscheinFelder, EingereichteNachweise } from "../BefaehigungFelder.jsx";
 import { clean, euro, prozent } from "../../../lib/format.js";
 import { prepFile, saveFile } from "../../../lib/files.js"; /* 23.10.2026 · Wortlaut : « visible etreouvrable..lorsquon clik dessus » — le geste d ouverture est celui de la maison, une fois */ import { useDateiAnsicht } from "../../../components/dateiAnsicht.js"; import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { sGet, ausstehendeSchreibungen } from "../../../lib/storage.js";
@@ -3110,55 +3110,4 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
     default:             return <div className="jt-tor" data-anker="dokumente"><DokumenteTab vw={vw} mitarbeiter={ma} toast={toast} einstellungen={einstellungen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg}
       unterzeichner={unterzeichner} weeks={weeks} qualis={qualis} onVorschauAktion={onVorschauAktion} /></div>;
   }
-}
-
-// ============================================================
-//  27.10.2026 · DOKUMENTE & BEFÄHIGUNGEN (décision du Inhaber) — le permis et
-//  les Nachweise se tiennent ici. En fin de fichier : ce fichier est cité par
-//  numéro de ligne.
-// ============================================================
-/** Les champs propres du permis, dans le formulaire d'une pièce de type Führerschein. */
-function FuehrerscheinFelder({ form, setForm }) {
-  const f = form.fuehrerschein || {};
-  const setze = (patch) => setForm({ ...form, fuehrerschein: { ...f, ...patch } });
-  return (
-    <>
-      <label className="lbl">{tt("Führerscheinnummer")} *
-        <input className="inp" value={f.nummer || ""} onChange={(e) => setze({ nummer: e.target.value })} /></label>
-      <label className="lbl">{tt("Klasse")}
-        <JosanWahl className="inp" value={f.klasse || "B"} onChange={(e) => setze({ klasse: e.target.value })}>
-          {["B", "BE", "C1", "C1E", "C", "CE"].map((k) => <option key={k} value={k}>{k}</option>)}
-        </JosanWahl></label>
-      <label className="lbl chk">
-        <input type="checkbox" checked={!!f.privatAuto} onChange={(e) => setze({ privatAuto: e.target.checked })} />
-        {tt("Fährt mit eigenem Auto")}</label>
-    </>
-  );
-}
-
-/** Ce que le Mitarbeiter a déposé lui-même (son profil) et qui n'est pas encore
- *  au lieu : la Verwaltung le reprend d'un geste, la pièce entre « noch nicht
- *  kontrolliert ». Jusque-là, l'entrée compte comme hier dans les alertes. */
-function EingereichteNachweise({ qualis, maId, toast, gesperrt = false }) {
-  const [busy, setBusy] = useState(null);
-  const offen = (Array.isArray(qualis) ? qualis : [])
-    .filter((q) => q && q.maId === maId && !q.ausDokument && !q.deletedAt);
-  if (!offen.length) return null;
-  const uebernehmen = async (q) => {
-    setBusy(q.id);
-    try { await nachweisUebernehmen(q); toast(tt("Nachweis übernommen — bitte kontrollieren")); }
-    catch (e) { toast(e.message, "err"); }
-    finally { setBusy(null); }
-  };
-  return (
-    <div className="kf-item amber" data-anker="verwaltung.nachweise-eingereicht" style={{ marginBottom: 10 }}>
-      <div className="kf-item-h"><b className="kf-item-t">📥 {tt("Eingereichte Nachweise")} ({offen.length})</b></div>
-      {offen.map((q) => (
-        <div key={q.id} className="kf-item-z">
-          <span>{q.name}</span><span>📅 {q.ablauf ? q.ablauf : tt("ohne Ablauf")}</span>
-          {!gesperrt && <button className="linkbtn no-print" disabled={busy === q.id} onClick={() => uebernehmen(q)}>{tt("übernehmen")}</button>}
-        </div>
-      ))}
-    </div>
-  );
 }

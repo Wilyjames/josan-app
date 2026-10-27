@@ -393,7 +393,7 @@ export const probe = {
       });
 
       // ---- Purge REELLE — RENAVIGATION EXPLICITE d'abord.
-      const navD = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+      const navD = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
       o.ok(navD.ok, `retour explicite sur Dokumente & Scheine avant la purge${navD.ok ? "" : ` — ${navD.grund}`}`);
       let cliquePurge = null, reponsePurge = null, archiveTexteApres = null;
       if (navD.ok) {

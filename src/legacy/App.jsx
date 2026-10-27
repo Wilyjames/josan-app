@@ -125,9 +125,9 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx";
 // lint le disait en un mot et aucun banc ne le lisait.
 import SitzungsWache from "../components/SitzungsWache.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
-import { qualisVon, qualisMit, qualisOhne, qualisMitDatei, qualisAusLesung, QUALIS_UNGELESEN_TEXT } from "../lib/qualisStand.js"; import { nachweisSicht, qualisZumSchreiben } from "../lib/befaehigungen.js";   // Dokumente & Befähigungen (27.10.2026)
+import { qualisVon, qualisMit, qualisOhne, qualisMitDatei, qualisAusLesung, QUALIS_UNGELESEN_TEXT } from "../lib/qualisStand.js";
 import { frischGelesen, kontoAktuell } from "../lib/storage.js";
-import { anzeigeDokumente } from "../lib/unterwegs-mappe.js";
+import { anzeigeDokumente } from "../lib/unterwegs-mappe.js"; import { nachweisSicht, qualisZumSchreiben } from "../lib/befaehigungen.js";   // Dokumente & Befähigungen (27.10.2026)
 // ============================================================
 //  W5 · 30.09.2026 — L'INTÉGRATION DE LA PHASE W (clause 241).
 //
@@ -1981,7 +1981,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   //  prestations. Sans cette invalidation, un Schein ajouté ici n'apparaissait
   //  là-bas qu'au balayage global des quinze secondes : « immédiatement » ne
   //  veut pas dire « dans un quart de minute » (n°39).
-  const setQualis=(v)=>{const n=qualisZumSchreiben(typeof v==="function"?v(frisch.current.qualis||qualis):v,frisch.current.qualis||qualis);if(!Array.isArray(n))return;   // B3 : jamais écrire un registre « pas lu » · 27.10 : une entrée tirée de « Dokumente & Befähigungen » n'y retourne jamais (lib/befaehigungen.js)
+  const setQualis=(v)=>{const n=typeof v==="function"?v(frisch.current.qualis||qualis):v;if(!Array.isArray(n))return;   // B3 : jamais écrire un registre « pas lu »
     frisch.current.qualis=n;setQualisS(n);spiegelSchreiben("state:qualis",n);
     try{queryClient.invalidateQueries({queryKey:["qualis"]});}catch{/* hors React */}};
   const setRechnreg=(v)=>{setRechnregS(v);spiegelSchreiben("state:rechnreg",v);};
@@ -3990,7 +3990,7 @@ function Dispo(props){
   // 01.10.2026 · Wortlaut 327 et 329 : l assistant lit la Zuordnung des
   // fonctions (`state:verwaltung.maFunktionen`). Meme cache TanStack que les
   // autres `useVerwaltung()` de ce fichier : aucune requete de plus.
-  const vwAssistent=useVerwaltung();const qualisSicht=useMemo(()=>nachweisSicht(props.qualis,vwAssistent),[props.qualis,vwAssistent]);props={...props,qualis:qualisSicht};   // 27.10 · Dokumente & Befähigungen : les Nachweise repris se lisent au lieu
+  const vwAssistent=useVerwaltung();const qualisRoh=props.qualis,setQualisRoh=props.setQualis;const qualisSicht=useMemo(()=>nachweisSicht(qualisRoh,vwAssistent),[qualisRoh,vwAssistent]);props={...props,qualis:qualisSicht,setQualis:(v)=>setQualisRoh&&setQualisRoh(qualisZumSchreiben(typeof v==="function"?v(qualisSicht):v,qualisRoh))};   // 27.10 · Dokumente & Befähigungen : les Nachweise repris se lisent au lieu
   // QM5 : le registre des ecarts pour la famille « Abweichungen » de l assistant.
   // `null` = non lu, et la reponse le dit au lieu d annoncer « aucun ecart ».
   const abwWelt=useAbweichungenWelt();
@@ -19594,7 +19594,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
   // maison et ne garde que SES pièces et SES vacations, AVANT l'écran. La
   // Verwaltung se lit sous la MÊME clé de cache que partout ; si ce compte n'y a
   // pas droit, la requête ne rend rien et la carte dit « nicht gemessen ».
-  const vwMaLage=useVerwaltung();qualis=useMemo(()=>nachweisSicht(qualis,vwMaLage),[qualis,vwMaLage]);   // 27.10 · Dokumente & Befähigungen
+  const vwMaLage=useVerwaltung();const qualisRoh=qualis,setQualisRoh=setQualis;qualis=useMemo(()=>nachweisSicht(qualisRoh,vwMaLage),[qualisRoh,vwMaLage]);setQualis=(v)=>setQualisRoh&&setQualisRoh(qualisZumSchreiben(typeof v==="function"?v(qualis):v,qualisRoh));   // 27.10 · Dokumente & Befähigungen
   const maVorschau=useMemo(()=>vorschauFuerPerson({
     maDokumente:vwMaLage.maDokumente!=null?vwMaLage.maDokumente:null,
     dokumentTypen:vwMaLage.dokumentTypen!=null?vwMaLage.dokumentTypen:null,

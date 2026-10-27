@@ -212,7 +212,7 @@ export function nachweisSicht(qualis, verwaltung) {
       ablauf: datum(d.ablaufAm) || "", ausDokument: d.id, ...(qid ? { ersetzt: qid } : {}) });
   }
   if (!abgeleitet.length && !ersetzt.size) return qualis;
-  return [...qualis.filter((q) => !(q && ersetzt.has(txt(q.id)))), ...abgeleitet];
+  return qualis.filter((q) => !(q && ersetzt.has(txt(q.id)))).concat(abgeleitet);
 }
 
 /** Ce qui s'écrit dans `state:qualis` quand un écran rend une liste issue de
@@ -233,5 +233,21 @@ export function qualisZumSchreiben(liste, roh) {
     else if (ersetzt.has(id)) { aus.push(q); gesetzt.add(id); }
   }
   for (const q of frei) if (!gesetzt.has(q && String(q.id))) aus.push(q);
+  return aus;
+}
+
+/** Les champs propres d'une pièce de ce lieu, nettoyés : le permis
+ *  (`fuehrerschein`) et l'origine d'une pièce reprise (`quelle`). */
+export function befaehigungsFelder(dok) {
+  const sauber = (v) => txt(v).replace(/\s+/g, " ");
+  const aus = {};
+  const f = dok && dok.fuehrerschein;
+  if (f && typeof f === "object") {
+    aus.fuehrerschein = { nummer: sauber(f.nummer) || null, klasse: sauber(f.klasse) || "B", privatAuto: !!f.privatAuto };
+  }
+  const q = dok && dok.quelle;
+  if (q && typeof q === "object" && ["qualis", "fuhrpark"].includes(q.art) && sauber(q.id)) {
+    aus.quelle = { art: q.art, id: sauber(q.id), ...(sauber(q.von) ? { von: sauber(q.von) } : {}) };
+  }
   return aus;
 }

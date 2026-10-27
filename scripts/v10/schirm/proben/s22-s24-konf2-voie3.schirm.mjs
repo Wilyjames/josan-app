@@ -136,7 +136,7 @@ async function lireVerlaufDernier(page, o, terme) {
 
 async function jouerS22(page, o) {
   const rV = await roleOuAdmin(page, o, "s22k2", "Verwaltung");
-  const navD = await atteindre(page, o, "s22k2", "PERSONAL & KOSTEN", "Dokumente & Scheine", rV.role);
+  const navD = await atteindre(page, o, "s22k2", "PERSONAL & KOSTEN", "Dokumente & Befähigungen", rV.role);
   if (!navD.ok) { o.mesure("s22k2_arret", "ecran Dokumente & Scheine injoignable"); return; }
   await o.attendre(800);
 
@@ -190,7 +190,7 @@ async function jouerS22(page, o) {
 
   // ---- retour a Dokumente & Scheine pour EDIT #2.
   await roleOuAdmin(page, o, "s22k2", "Verwaltung");
-  await atteindre(page, o, "s22k2b", "PERSONAL & KOSTEN", "Dokumente & Scheine", "Verwaltung");
+  await atteindre(page, o, "s22k2b", "PERSONAL & KOSTEN", "Dokumente & Befähigungen", "Verwaltung");
   await o.attendre(700);
 
   // ---- EDIT #2 : nom RESTAURE + warnstufen « sale » (doublon+desordre) —
@@ -803,7 +803,7 @@ async function jouerS24(page, o) {
 
   // ---- (2) le radar « WER IST NICHT PLANBAR », lecture seule ----
   await roleOuAdmin(page, o, "s24k2r", "Verwaltung");
-  const navR = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+  const navR = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
   if (!navR.ok) { o.mesure("s24k2_radar_arret", "ecran Dokumente & Scheine injoignable"); return; }
   await o.attendre(900);
   const radar = await page.evaluate(() => [...document.querySelectorAll(".kf-item.rot")].map((d) => {
@@ -825,7 +825,7 @@ async function jouerS24(page, o) {
 async function restaurerTypeS22(page, o) {
   try {
     await roleOuAdmin(page, o, "s22k2fin", "Verwaltung");
-    const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+    const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
     if (!nav.ok) { o.mesure("s22k2_finally_arret", "ecran injoignable pour restauration"); return; }
     await o.attendre(800);
     const chips = await lireChipsRegistre(page, TYPE_ORIG);
