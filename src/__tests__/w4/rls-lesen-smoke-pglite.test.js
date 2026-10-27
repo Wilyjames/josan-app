@@ -347,6 +347,38 @@ describe("W4 · smoke par profil (vrais repositories, RLS de PGlite)", () => {
     });
   });
 
+  // 27.10.2026 — Rundgang H (Deploy-Agent, Staging) : la vue Abwesenheiten par profil, avec les
+  // vrais repositories. Chacun des 16 voit le Urlaub d'un autre et son absence de maladie ;
+  // le motif (detail, AU) pour personal.gesundheit_lesen seul, le « Krank » nommé aussi pour
+  // la paie (lohn.betraege_lesen), le € du Vorschuss pour la paie seule. Avant le correctif,
+  // l'absence « abwesend » sortait de la liste et du bandeau « Heute abwesend ».
+  it("⑤b Abwesenheiten : chaque profil voit les absences des autres ; motif et € selon le droit", async () => {
+    const GESUND = ["master", "chefin", "verwaltung", "teamleiter", "einsatzleiter"];
+    const BETRAG = ["master", "chefin", "lohn"];
+    const an = [
+      { id: "u1", typ: "urlaub", name: "Bert Beispiel", maId: "ma-2", von: "2026-11-10", bis: "2026-11-14", status: "genehmigt" },
+      { id: "k1", typ: "krank", name: "Bert Beispiel", maId: "ma-2", von: "2026-10-26", bis: "2026-10-28", status: "genehmigt",
+        detail: "Rücken", fileId: "au-b" },
+      { id: "v1", typ: "vorschuss", name: "Bert Beispiel", maId: "ma-2", status: "eingereicht", betrag: 300 }];
+    await roh("insert into public.app_state (key, value, version) values ('state:antraege', $1, 1) on conflict (key) do update set value = excluded.value, version = 1", [JSON.stringify(an)]);
+    const { abwesenheitsListe, heuteAbwesend } = await import("../../modules/abwesenheit/logic.js");
+    const heute = new Date("2026-10-27T10:00:00Z");
+    for (const [rolle, sub] of [...DISPO.map((d) => [d, DU[d]]), ["mitarbeiter", MA1]]) {
+      await als(sub, async () => {
+        const v = await S.sGet("state:antraege", null);
+        const l = abwesenheitsListe({ antraege: v || [], heute });
+        expect(l.urlaub.map((a) => a.antragId), rolle).toEqual(["u1"]);
+        const krankSichtbar = GESUND.includes(rolle) || BETRAG.includes(rolle);
+        expect(l.krank.map((a) => a.antragId), rolle).toEqual(krankSichtbar ? ["k1"] : []);
+        expect(l.abwesend.map((a) => a.antragId), rolle).toEqual(krankSichtbar ? [] : ["k1"]);
+        expect(heuteAbwesend(l).map((h) => h.name), rolle).toEqual(["Bert Beispiel"]);
+        const k = v.find((a) => a.id === "k1");
+        expect(k.detail !== undefined || k.fileId !== undefined, rolle).toBe(GESUND.includes(rolle));
+        expect(v.find((a) => a.id === "v1").betrag !== undefined, rolle).toBe(BETRAG.includes(rolle));
+      });
+    }
+  });
+
   it("⑥ Anträge et finanzen : le MA ses demandes, l'absence des autres ; sa demande passe sans perte", async () => {
     const an = [{ id: "a1", typ: "urlaub", name: "Anna Muster", von: "2026-11-02", status: "eingereicht", detail: "D1" },
       { id: "a2", typ: "krank", name: "Bert Beispiel", maId: "ma-2", von: "2026-10-22", status: "genehmigt", detail: "Rücken", fileId: "au-b" }];
