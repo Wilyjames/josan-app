@@ -103,4 +103,69 @@ export const CSS_RESPONSIVE_GESAMT = `
    Fläche unlesbar. Eine Stufe höher (--fs-xs), nur im Cockpit-Kachelband. */
 .kpis.big .kl{font-size:var(--fs-xs)}
 /* ---- fin (b) ---- */
+/* ============================================================
+   (c) TABELLEN UND LISTEN.
+
+   1 · KOSTEN-INVENTAR (Kosten-Zuordnung) : die fünf Spuren brauchen 818 px
+   (160 + 176 + 150 + 128 + 128 + 4 × 12 Lücke + 28 Rand). Gestapelt wurde
+   aber erst unter 820 px FENSTER-Breite. Bei 1 024 px Fenster bleiben der
+   Tabelle neben dem Menü 648 px : gemessen 804 > 648, und die Spalten
+   « Ergebnis » und « Betrag » wurden vom overflow:hidden der Karte
+   abgeschnitten, ohne Rollbalken. Die Tabelle wird ein Container und stapelt
+   nach IHRER Breite, mit denselben Regeln wie die beiden Media-Queries in
+   styles.js (Bank agenten-design-kosten-inventar : Kopf weg, data-lbl,
+   unter 640 eine Spalte). Ab 1 600 px wachsen die festen Spuren mit der
+   Schrift (Block a), damit « 36× eigene Regel » in 150 px × Faktor bleibt ;
+   sie bleiben FEST, eine Spur pro Zeile gleich (keine auto-Spur).
+
+   2 · CHIPS IM FLIESSTEXT : .kf-chip war ein Inline-Element mit 3 px
+   Innenabstand oben und unten. Brach eine Chip-Reihe um (Dokumente &
+   Scheine, « Nachweise, die vor einer geplanten Schicht ablaufen », 390 px),
+   lagen die Zeilen übereinander : gemessen 20 bis 26 Überlappungen je
+   Ansicht. inline-block gibt dem Chip seine Höhe in der Zeile zurück.
+   Eine Chip-Reihe (.kf-item-g mit Chips) wird zudem eine Flex-Reihe mit
+   Lücke, damit Chips nicht aneinanderkleben.
+   Dasselbe für .wchip (Lohn-Monat, Lohn automatisch : « Abw. bez. 355,20 € »
+   und « 4× nicht bestätigt » lagen bei 768 px übereinander, 19 Überlappungen).
+   Nur wo der Chip bisher inline war : jede Regel, die ihm ein anderes display
+   gibt, ist spezifischer und bleibt. :not(:where([hidden])) hat die
+   Spezifität null und lässt das hidden-Attribut wirken.
+
+   3 · LOHN (automatisch) : die letzte Spalte trug « 🔒 SIM5 — Pièce de jeu
+   (exercice S010) » UND den Knopf « Lohn freigeben » in nowrap : 419 px.
+   Die Tabelle wurde 1 101 px breit in 1 066 px, der Knopf stand rechts
+   halb ausserhalb, und die Spalte « Mitarbeiter » fiel auf 114 px, wo Name
+   und Chips in fünf Zeilen zerbrachen. Die letzte Zelle darf umbrechen
+   (Sperrgrund über dem Knopf), der Name bekommt eine Mindestbreite. Die
+   Erläuterung der Abzüge (« −137,00 € · Vorschuss · Vorschuss-Grund … »,
+   ein .hint in einer nowrap-Zelle) machte die Spalte 436 px breit und die
+   Tabelle 1 226 px in 1 066 : sie bricht jetzt in höchstens 16 em um.
+   Unter 621 px ist die Tabelle eine Kartenliste (tbl-karten) : unberührt.
+   ============================================================ */
+.ki-tabelle{container-type:inline-size;container-name:kitab}
+@media screen and (min-width:1600px){
+ .ki-kopf,.ki-zeile{grid-template-columns:minmax(calc(160px * var(--gross-faktor)),1.3fr) minmax(calc(176px * var(--gross-faktor)),1.2fr) calc(150px * var(--gross-faktor)) minmax(calc(128px * var(--gross-faktor)),.9fr) calc(128px * var(--gross-faktor))}
+}
+@container kitab (max-width:839px){
+ .ki-kopf{display:none}
+ .ki-zeile{grid-template-columns:1fr auto;gap:8px;padding:12px 14px}
+ .ki-kat,.ki-wahl,.ki-wahl-z,.ki-status{grid-column:1/-1}
+ .ki-zeile>[data-lbl]:before{content:attr(data-lbl);font-size:var(--fs-xxs);font-weight:600;text-transform:uppercase;color:var(--tx-muted)}
+ .ki-wahl-z:before{display:block;margin-bottom:4px}
+ .ki-wirkt{justify-content:flex-start;gap:8px;text-align:left}
+ .ki-betrag{justify-content:flex-end;align-items:baseline;gap:8px}
+}
+@container kitab (max-width:639px){
+ .ki-zeile{grid-template-columns:1fr}
+ .ki-wirkt,.ki-betrag{grid-column:1/-1;justify-content:space-between}
+}
+.kf-chip:not(:where([hidden])),.wchip:not(:where([hidden])){display:inline-block}
+.kf-item-g:has(>.kf-chip){display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2)}
+@media (min-width:621px){
+ .lohn-tbl>tbody>tr>td:first-child{min-width:12em}
+ .lohn-tbl>tbody>tr>td:last-child{white-space:normal}
+ .lohn-tbl>tbody>tr>td>.hint{white-space:normal;min-width:10em;max-width:16em;margin-left:auto}
+}
+/* ---- fin (c) ---- */
+
 `;
