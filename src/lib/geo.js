@@ -1,5 +1,6 @@
 import { clean, slug } from "./format.js";
 import { sGet, sSet, istKollision } from "./storage.js";
+import { verlaufAkteur } from "./verlauf.js";
 
 // 24.09.2026 — L'ÉCRITURE D'UN CACHE NE LÈVE JAMAIS SUR LA PAGE. Mesuré sur
 // le staging (Diagnose › Fehler-Journal) : « Kollision: geo:04fe93c3… »,
@@ -9,7 +10,15 @@ import { sGet, sSet, istKollision } from "./storage.js";
 // tableau de santé pour un cache parfaitement rempli. Pour un cache la
 // collision est sans perte (même coordonnée, ou une valeur que le calcul
 // suivant refait) ; toute autre erreur se dit en console, jamais en rejet.
+//
+// 27.10.2026 (Release 3.1, Koordinator) — LE MITARBEITER NE POSE PAS CE CACHE
+// AU SERVEUR. routeKm nourrit km et frais de trajet (le Kraftstoff se compense
+// avec la paie) : un cache écrit par le MA serait de l'argent. trg_15 le
+// refuse (403 mesuré au staging, route:<empreinte>) ; ici la session MA garde
+// la valeur en mémoire (GEO, ADRESSE_CACHE) et n'envoie rien.
 function cacheSchreiben(key, wert) {
+  const akteur = verlaufAkteur();
+  if (akteur && akteur.drole === "mitarbeiter") return;
   sSet(key, wert).catch((e) => {
     if (!istKollision(e)) console.warn("[geo] cache", key, e && e.message);
   });
