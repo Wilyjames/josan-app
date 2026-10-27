@@ -68,3 +68,25 @@ describe("R33 · Mitarbeiter-Chronik : pas de montant de paie par personne chez 
     expect(tl2.some((e) => e.id === eigen.archiv.id), "sa propre pièce reste dans son archive").toBe(true);
   }, 240000);
 });
+
+// ============================================================
+//  R33 · LA CHRONIQUE DU TEAMLEITER SE DISAIT COMPLÈTE.
+//
+//  Sous le profil Teamleiter, les livres des Abteilungen qu'il ne documente
+//  pas (Einsatzleitung, Lohn, Kraftstoff, Material…) tombent un à un dans
+//  `zusammenstellen`, et la chronique les taisait : elle écrivait « alles, was
+//  diese Person in diesem Zeitraum in allen Abteilungen betrifft », avec le
+//  nom de la personne MANQUANT (« Mitarbeiter-Chronik — : »), alors qu'elle
+//  n'en portait que deux.
+// ============================================================
+describe("R33 · Mitarbeiter-Chronik : ce qui manque se nomme, le nom se lit", () => {
+  const datum = isoDay(new Date());
+  it("la chronique nomme la personne et les Abteilungen qu'elle ne contient pas", async () => {
+    const r = await dokumentationRepository.zusammenstellen({ abteilungId: "mitarbeiter", art: "monat", datum,
+      drole: "teamleiter", akteur: "Tom", fokus: "Dorian Hellmann" });
+    const h = r.buch.hinweise.join(" ");
+    expect(h, "le nom de la personne").toContain("Mitarbeiter-Chronik — Dorian Hellmann:");
+    expect(h, "les Abteilungen absentes sont nommées").toMatch(/Nicht enthalten:.*Lohnbuchhaltung/);
+    expect(h, "elle ne se dit plus complète").not.toMatch(/in allen Abteilungen betrifft/);
+  }, 240000);
+});

@@ -1030,10 +1030,12 @@ const _dokumentationRepositoryRoh = {
           fehlend.push({ id: a.id, label: a.label, grund: clean(e && e.message) || "unbekannt" });
         }
       }
-      buch = buchDef.bauen({ buecher, labels, fehlend }, { spanne }).buch;
+      // R33 : la chronique d'un homme lit son NOM au Fokus (`welt.name`), et
+      // ce qui n'a pas pu être lu se nomme, comme dans l'Unternehmensbuch.
+      buch = buchDef.bauen({ buecher, labels, fehlend, name: clean(fokus) }, { spanne }).buch;
       buch.verlauf = { eintraege: [], ausArchiv: 0 };
       if (hatBetraege) {
-        const o = buchDef.bauen({ buecher: buecherOhne, labels, fehlend }, { spanne }).buch;
+        const o = buchDef.bauen({ buecher: buecherOhne, labels, fehlend, name: clean(fokus) }, { spanne }).buch;
         o.verlauf = { eintraege: [], ausArchiv: 0 };
         o.hinweise.push("Fassung ohne Beträge (Entscheidung ③ vom 12.09.2026): die Lohnbeträge je Person stehen nur in der Fassung für Geschäftsführung, Administrator und Lohnbuchhaltung.");
         varianten.ohneBetraege = buchZuDokument(o, { ...gemeinsam, optionen: { mitVerlauf: !!mitVerlauf, variante: "ohneBetraege", fokus: fokus ? { label: fokus } : null } });
