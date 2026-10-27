@@ -488,7 +488,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       "fuhrpark/FuhrparkWaechter",        // les Wächter ne peignent que l'alerte
       "koordination/KoordinationWaechter",
       "kraftstoff/DateiLink",              // `if (!dateiId) return null`
-      "kraftstoff/KraftstoffWaechter",
+      "kraftstoff/KraftstoffWaechter", "kraftstoff/LeitstandDoppelbelege",   // 27.10.2026 (R3.2) : sans Beleg refusé comme doublon, rien à décider — il PEINT dès qu’un essai attend (kraftstoff/__tests__/r32-doppelbeleg-sperre)
       "ln/LnPruefPanel",                   // liste vide
       // 30.09.2026 · Wortlaut 263 ② — `if (!dokument || !gabarit) return null`.
       // L'écran de correction du Leistungsnachweis-Manager se monte DANS

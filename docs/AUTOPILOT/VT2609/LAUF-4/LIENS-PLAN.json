@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-27T06:47:27.016Z",
+ "erzeugtAm": "2026-10-27T07:41:52.742Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7362
+   "gestes": 7374
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -24,19 +24,19 @@
   ]
  },
  "summe": {
-  "liens": 2638,
+  "liens": 2652,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7362,
-  "gestesPorteurs": 5459,
-  "liensOuverts": 2638,
+  "gestes": 7374,
+  "gestesPorteurs": 5471,
+  "liensOuverts": 2652,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
-  "portesEcriture": 525,
+  "portesEcriture": 527,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13427,
+  "lectures": 13445,
   "ancresIntrouvables": 573
  },
  "parJour": {
@@ -20021,6 +20021,32 @@
      ]
     },
     {
+     "id": "2026-11-28|gf|veraltet|kraftstoffRepository.doppelVersuchVerwerfen#kontrolle",
+     "tor": "kraftstoffRepository.doppelVersuchVerwerfen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>kv:state:eventlog",
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>kv:state:notifv2",
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>lokal:verlauf:offen",
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>tabelle:event_log",
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-28|gf|veraltet|kraftstoffRepository.doppelbelegFreigeben#kontrolle",
+     "tor": "kraftstoffRepository.doppelbelegFreigeben",
+     "akteur": "gf",
+     "deckt": [
+      "lien:kraftstoffRepository.doppelbelegFreigeben>kv:state:eventlog",
+      "lien:kraftstoffRepository.doppelbelegFreigeben>kv:state:fuelreq",
+      "lien:kraftstoffRepository.doppelbelegFreigeben>kv:state:notifv2",
+      "lien:kraftstoffRepository.doppelbelegFreigeben>lokal:verlauf:offen",
+      "lien:kraftstoffRepository.doppelbelegFreigeben>tabelle:event_log",
+      "lien:kraftstoffRepository.doppelbelegFreigeben>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-11-28|gf|veraltet|kraftstoffRepository.lohnabzugVorschlagen#kontrolle",
      "tor": "kraftstoffRepository.lohnabzugVorschlagen",
      "akteur": "gf",
@@ -20574,6 +20600,32 @@
      ]
     },
     {
+     "id": "2026-11-28|kraftstoff|ohne-grund|kraftstoffRepository.doppelVersuchVerwerfen#kontrolle",
+     "tor": "kraftstoffRepository.doppelVersuchVerwerfen",
+     "akteur": "kraftstoff",
+     "deckt": [
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>kv:state:eventlog",
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>kv:state:notifv2",
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>lokal:verlauf:offen",
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>tabelle:event_log",
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-28|kraftstoff|ohne-grund|kraftstoffRepository.doppelbelegFreigeben#kontrolle",
+     "tor": "kraftstoffRepository.doppelbelegFreigeben",
+     "akteur": "kraftstoff",
+     "deckt": [
+      "lien:kraftstoffRepository.doppelbelegFreigeben>kv:state:eventlog",
+      "lien:kraftstoffRepository.doppelbelegFreigeben>kv:state:fuelreq",
+      "lien:kraftstoffRepository.doppelbelegFreigeben>kv:state:notifv2",
+      "lien:kraftstoffRepository.doppelbelegFreigeben>lokal:verlauf:offen",
+      "lien:kraftstoffRepository.doppelbelegFreigeben>tabelle:event_log",
+      "lien:kraftstoffRepository.doppelbelegFreigeben>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-11-28|kraftstoff|ohne-grund|kraftstoffRepository.pruefungWiederOeffnen#kontrolle",
      "tor": "kraftstoffRepository.pruefungWiederOeffnen",
      "akteur": "kraftstoff",
@@ -20777,6 +20829,32 @@
       "lien:kraftstoffRepository.chatSenden>lokal:verlauf:offen",
       "lien:kraftstoffRepository.chatSenden>tabelle:event_log",
       "lien:kraftstoffRepository.chatSenden>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-28|kraftstoff|passage|kraftstoffRepository.doppelVersuchVerwerfen#kontrolle",
+     "tor": "kraftstoffRepository.doppelVersuchVerwerfen",
+     "akteur": "kraftstoff",
+     "deckt": [
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>kv:state:eventlog",
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>kv:state:notifv2",
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>lokal:verlauf:offen",
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>tabelle:event_log",
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-28|kraftstoff|passage|kraftstoffRepository.doppelbelegFreigeben#kontrolle",
+     "tor": "kraftstoffRepository.doppelbelegFreigeben",
+     "akteur": "kraftstoff",
+     "deckt": [
+      "lien:kraftstoffRepository.doppelbelegFreigeben>kv:state:eventlog",
+      "lien:kraftstoffRepository.doppelbelegFreigeben>kv:state:fuelreq",
+      "lien:kraftstoffRepository.doppelbelegFreigeben>kv:state:notifv2",
+      "lien:kraftstoffRepository.doppelbelegFreigeben>lokal:verlauf:offen",
+      "lien:kraftstoffRepository.doppelbelegFreigeben>tabelle:event_log",
+      "lien:kraftstoffRepository.doppelbelegFreigeben>tabelle:notifications"
      ]
     },
     {
@@ -22788,6 +22866,32 @@
       "lien:kraftstoffRepository.chatSenden>lokal:verlauf:offen",
       "lien:kraftstoffRepository.chatSenden>tabelle:event_log",
       "lien:kraftstoffRepository.chatSenden>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-28|qm|falscher-akteur|kraftstoffRepository.doppelVersuchVerwerfen#kontrolle",
+     "tor": "kraftstoffRepository.doppelVersuchVerwerfen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>kv:state:eventlog",
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>kv:state:notifv2",
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>lokal:verlauf:offen",
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>tabelle:event_log",
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-28|qm|falscher-akteur|kraftstoffRepository.doppelbelegFreigeben#kontrolle",
+     "tor": "kraftstoffRepository.doppelbelegFreigeben",
+     "akteur": "qm",
+     "deckt": [
+      "lien:kraftstoffRepository.doppelbelegFreigeben>kv:state:eventlog",
+      "lien:kraftstoffRepository.doppelbelegFreigeben>kv:state:fuelreq",
+      "lien:kraftstoffRepository.doppelbelegFreigeben>kv:state:notifv2",
+      "lien:kraftstoffRepository.doppelbelegFreigeben>lokal:verlauf:offen",
+      "lien:kraftstoffRepository.doppelbelegFreigeben>tabelle:event_log",
+      "lien:kraftstoffRepository.doppelbelegFreigeben>tabelle:notifications"
      ]
     },
     {
@@ -26733,6 +26837,18 @@
     "kraftstoffRepository.chatSenden>lokal:verlauf:offen",
     "kraftstoffRepository.chatSenden>tabelle:event_log",
     "kraftstoffRepository.chatSenden>tabelle:notifications",
+    "kraftstoffRepository.doppelVersuchVerwerfen>kv:state:eventlog",
+    "kraftstoffRepository.doppelVersuchVerwerfen>kv:state:fuelreq",
+    "kraftstoffRepository.doppelVersuchVerwerfen>kv:state:notifv2",
+    "kraftstoffRepository.doppelVersuchVerwerfen>lokal:verlauf:offen",
+    "kraftstoffRepository.doppelVersuchVerwerfen>tabelle:event_log",
+    "kraftstoffRepository.doppelVersuchVerwerfen>tabelle:notifications",
+    "kraftstoffRepository.doppelbelegFreigeben>kv:state:eventlog",
+    "kraftstoffRepository.doppelbelegFreigeben>kv:state:fuelreq",
+    "kraftstoffRepository.doppelbelegFreigeben>kv:state:notifv2",
+    "kraftstoffRepository.doppelbelegFreigeben>lokal:verlauf:offen",
+    "kraftstoffRepository.doppelbelegFreigeben>tabelle:event_log",
+    "kraftstoffRepository.doppelbelegFreigeben>tabelle:notifications",
     "kraftstoffRepository.einreichen>kv:state:eventlog",
     "kraftstoffRepository.einreichen>kv:state:fuelreq",
     "kraftstoffRepository.einreichen>kv:state:notifv2",
@@ -36867,8 +36983,10 @@
      "deckt": [
       "lien:kraftstoffRepository.tankbelegDirektAnlegen>kv:state:eventlog",
       "lien:kraftstoffRepository.tankbelegDirektAnlegen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.tankbelegDirektAnlegen>kv:state:notifv2",
       "lien:kraftstoffRepository.tankbelegDirektAnlegen>lokal:verlauf:offen",
-      "lien:kraftstoffRepository.tankbelegDirektAnlegen>tabelle:event_log"
+      "lien:kraftstoffRepository.tankbelegDirektAnlegen>tabelle:event_log",
+      "lien:kraftstoffRepository.tankbelegDirektAnlegen>tabelle:notifications"
      ]
     },
     {
@@ -37397,8 +37515,10 @@
      "deckt": [
       "lien:kraftstoffRepository.tankbelegDirektAnlegen>kv:state:eventlog",
       "lien:kraftstoffRepository.tankbelegDirektAnlegen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.tankbelegDirektAnlegen>kv:state:notifv2",
       "lien:kraftstoffRepository.tankbelegDirektAnlegen>lokal:verlauf:offen",
-      "lien:kraftstoffRepository.tankbelegDirektAnlegen>tabelle:event_log"
+      "lien:kraftstoffRepository.tankbelegDirektAnlegen>tabelle:event_log",
+      "lien:kraftstoffRepository.tankbelegDirektAnlegen>tabelle:notifications"
      ]
     },
     {
@@ -39081,8 +39201,10 @@
      "deckt": [
       "lien:kraftstoffRepository.tankbelegDirektAnlegen>kv:state:eventlog",
       "lien:kraftstoffRepository.tankbelegDirektAnlegen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.tankbelegDirektAnlegen>kv:state:notifv2",
       "lien:kraftstoffRepository.tankbelegDirektAnlegen>lokal:verlauf:offen",
-      "lien:kraftstoffRepository.tankbelegDirektAnlegen>tabelle:event_log"
+      "lien:kraftstoffRepository.tankbelegDirektAnlegen>tabelle:event_log",
+      "lien:kraftstoffRepository.tankbelegDirektAnlegen>tabelle:notifications"
      ]
     },
     {
@@ -41215,8 +41337,10 @@
      "deckt": [
       "lien:kraftstoffRepository.tankbelegDirektAnlegen>kv:state:eventlog",
       "lien:kraftstoffRepository.tankbelegDirektAnlegen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.tankbelegDirektAnlegen>kv:state:notifv2",
       "lien:kraftstoffRepository.tankbelegDirektAnlegen>lokal:verlauf:offen",
-      "lien:kraftstoffRepository.tankbelegDirektAnlegen>tabelle:event_log"
+      "lien:kraftstoffRepository.tankbelegDirektAnlegen>tabelle:event_log",
+      "lien:kraftstoffRepository.tankbelegDirektAnlegen>tabelle:notifications"
      ]
     },
     {
@@ -42868,8 +42992,10 @@
     "kraftstoffRepository.lohnabzugVorschlagen>tabelle:notifications",
     "kraftstoffRepository.tankbelegDirektAnlegen>kv:state:eventlog",
     "kraftstoffRepository.tankbelegDirektAnlegen>kv:state:fuelreq",
+    "kraftstoffRepository.tankbelegDirektAnlegen>kv:state:notifv2",
     "kraftstoffRepository.tankbelegDirektAnlegen>lokal:verlauf:offen",
     "kraftstoffRepository.tankbelegDirektAnlegen>tabelle:event_log",
+    "kraftstoffRepository.tankbelegDirektAnlegen>tabelle:notifications",
     "kraftstoffRepository.tankbelegDirektLoeschen>kv:state:eventlog",
     "kraftstoffRepository.tankbelegDirektLoeschen>kv:state:fuelreq",
     "kraftstoffRepository.tankbelegDirektLoeschen>lokal:verlauf:offen",
@@ -48993,8 +49119,10 @@
      "deckt": [
       "lien:kraftstoffRepository.tankbelegDirektAnlegen>kv:state:eventlog",
       "lien:kraftstoffRepository.tankbelegDirektAnlegen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.tankbelegDirektAnlegen>kv:state:notifv2",
       "lien:kraftstoffRepository.tankbelegDirektAnlegen>lokal:verlauf:offen",
-      "lien:kraftstoffRepository.tankbelegDirektAnlegen>tabelle:event_log"
+      "lien:kraftstoffRepository.tankbelegDirektAnlegen>tabelle:event_log",
+      "lien:kraftstoffRepository.tankbelegDirektAnlegen>tabelle:notifications"
      ]
     },
     {
@@ -49190,6 +49318,32 @@
       "lien:kraftstoffRepository.chatSenden>lokal:verlauf:offen",
       "lien:kraftstoffRepository.chatSenden>tabelle:event_log",
       "lien:kraftstoffRepository.chatSenden>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.doppelVersuchVerwerfen#kontrolle",
+     "tor": "kraftstoffRepository.doppelVersuchVerwerfen",
+     "akteur": "kraftstoff",
+     "deckt": [
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>kv:state:eventlog",
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>kv:state:notifv2",
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>lokal:verlauf:offen",
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>tabelle:event_log",
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.doppelbelegFreigeben#kontrolle",
+     "tor": "kraftstoffRepository.doppelbelegFreigeben",
+     "akteur": "kraftstoff",
+     "deckt": [
+      "lien:kraftstoffRepository.doppelbelegFreigeben>kv:state:eventlog",
+      "lien:kraftstoffRepository.doppelbelegFreigeben>kv:state:fuelreq",
+      "lien:kraftstoffRepository.doppelbelegFreigeben>kv:state:notifv2",
+      "lien:kraftstoffRepository.doppelbelegFreigeben>lokal:verlauf:offen",
+      "lien:kraftstoffRepository.doppelbelegFreigeben>tabelle:event_log",
+      "lien:kraftstoffRepository.doppelbelegFreigeben>tabelle:notifications"
      ]
     },
     {
@@ -53809,6 +53963,18 @@
     "kraftstoffRepository.chatSenden>lokal:verlauf:offen",
     "kraftstoffRepository.chatSenden>tabelle:event_log",
     "kraftstoffRepository.chatSenden>tabelle:notifications",
+    "kraftstoffRepository.doppelVersuchVerwerfen>kv:state:eventlog",
+    "kraftstoffRepository.doppelVersuchVerwerfen>kv:state:fuelreq",
+    "kraftstoffRepository.doppelVersuchVerwerfen>kv:state:notifv2",
+    "kraftstoffRepository.doppelVersuchVerwerfen>lokal:verlauf:offen",
+    "kraftstoffRepository.doppelVersuchVerwerfen>tabelle:event_log",
+    "kraftstoffRepository.doppelVersuchVerwerfen>tabelle:notifications",
+    "kraftstoffRepository.doppelbelegFreigeben>kv:state:eventlog",
+    "kraftstoffRepository.doppelbelegFreigeben>kv:state:fuelreq",
+    "kraftstoffRepository.doppelbelegFreigeben>kv:state:notifv2",
+    "kraftstoffRepository.doppelbelegFreigeben>lokal:verlauf:offen",
+    "kraftstoffRepository.doppelbelegFreigeben>tabelle:event_log",
+    "kraftstoffRepository.doppelbelegFreigeben>tabelle:notifications",
     "kraftstoffRepository.einreichen>kv:state:eventlog",
     "kraftstoffRepository.einreichen>kv:state:fuelreq",
     "kraftstoffRepository.einreichen>kv:state:notifv2",
@@ -53879,8 +54045,10 @@
     "kraftstoffRepository.rueckzahlungWiederOeffnen>tabelle:notifications",
     "kraftstoffRepository.tankbelegDirektAnlegen>kv:state:eventlog",
     "kraftstoffRepository.tankbelegDirektAnlegen>kv:state:fuelreq",
+    "kraftstoffRepository.tankbelegDirektAnlegen>kv:state:notifv2",
     "kraftstoffRepository.tankbelegDirektAnlegen>lokal:verlauf:offen",
     "kraftstoffRepository.tankbelegDirektAnlegen>tabelle:event_log",
+    "kraftstoffRepository.tankbelegDirektAnlegen>tabelle:notifications",
     "kraftstoffRepository.tankbelegDirektLoeschen>kv:state:eventlog",
     "kraftstoffRepository.tankbelegDirektLoeschen>kv:state:fuelreq",
     "kraftstoffRepository.tankbelegDirektLoeschen>lokal:verlauf:offen",
@@ -56419,6 +56587,32 @@
      ]
     },
     {
+     "id": "2026-12-04|kraftstoff|ohne-m2|kraftstoffRepository.doppelVersuchVerwerfen#kontrolle",
+     "tor": "kraftstoffRepository.doppelVersuchVerwerfen",
+     "akteur": "kraftstoff",
+     "deckt": [
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>kv:state:eventlog",
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>kv:state:notifv2",
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>lokal:verlauf:offen",
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>tabelle:event_log",
+      "lien:kraftstoffRepository.doppelVersuchVerwerfen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-12-04|kraftstoff|ohne-m2|kraftstoffRepository.doppelbelegFreigeben#kontrolle",
+     "tor": "kraftstoffRepository.doppelbelegFreigeben",
+     "akteur": "kraftstoff",
+     "deckt": [
+      "lien:kraftstoffRepository.doppelbelegFreigeben>kv:state:eventlog",
+      "lien:kraftstoffRepository.doppelbelegFreigeben>kv:state:fuelreq",
+      "lien:kraftstoffRepository.doppelbelegFreigeben>kv:state:notifv2",
+      "lien:kraftstoffRepository.doppelbelegFreigeben>lokal:verlauf:offen",
+      "lien:kraftstoffRepository.doppelbelegFreigeben>tabelle:event_log",
+      "lien:kraftstoffRepository.doppelbelegFreigeben>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-12-04|kraftstoff|ohne-m2|kraftstoffRepository.erinnern#kontrolle",
      "tor": "kraftstoffRepository.erinnern",
      "akteur": "kraftstoff",
@@ -57119,8 +57313,10 @@
      "deckt": [
       "lien:kraftstoffRepository.tankbelegDirektAnlegen>kv:state:eventlog",
       "lien:kraftstoffRepository.tankbelegDirektAnlegen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.tankbelegDirektAnlegen>kv:state:notifv2",
       "lien:kraftstoffRepository.tankbelegDirektAnlegen>lokal:verlauf:offen",
-      "lien:kraftstoffRepository.tankbelegDirektAnlegen>tabelle:event_log"
+      "lien:kraftstoffRepository.tankbelegDirektAnlegen>tabelle:event_log",
+      "lien:kraftstoffRepository.tankbelegDirektAnlegen>tabelle:notifications"
      ]
     },
     {
@@ -59984,8 +60180,10 @@
      "deckt": [
       "lien:kraftstoffRepository.tankbelegDirektAnlegen>kv:state:eventlog",
       "lien:kraftstoffRepository.tankbelegDirektAnlegen>kv:state:fuelreq",
+      "lien:kraftstoffRepository.tankbelegDirektAnlegen>kv:state:notifv2",
       "lien:kraftstoffRepository.tankbelegDirektAnlegen>lokal:verlauf:offen",
-      "lien:kraftstoffRepository.tankbelegDirektAnlegen>tabelle:event_log"
+      "lien:kraftstoffRepository.tankbelegDirektAnlegen>tabelle:event_log",
+      "lien:kraftstoffRepository.tankbelegDirektAnlegen>tabelle:notifications"
      ]
     },
     {
@@ -61329,6 +61527,18 @@
     "kraftstoffRepository.chatSenden>lokal:verlauf:offen",
     "kraftstoffRepository.chatSenden>tabelle:event_log",
     "kraftstoffRepository.chatSenden>tabelle:notifications",
+    "kraftstoffRepository.doppelVersuchVerwerfen>kv:state:eventlog",
+    "kraftstoffRepository.doppelVersuchVerwerfen>kv:state:fuelreq",
+    "kraftstoffRepository.doppelVersuchVerwerfen>kv:state:notifv2",
+    "kraftstoffRepository.doppelVersuchVerwerfen>lokal:verlauf:offen",
+    "kraftstoffRepository.doppelVersuchVerwerfen>tabelle:event_log",
+    "kraftstoffRepository.doppelVersuchVerwerfen>tabelle:notifications",
+    "kraftstoffRepository.doppelbelegFreigeben>kv:state:eventlog",
+    "kraftstoffRepository.doppelbelegFreigeben>kv:state:fuelreq",
+    "kraftstoffRepository.doppelbelegFreigeben>kv:state:notifv2",
+    "kraftstoffRepository.doppelbelegFreigeben>lokal:verlauf:offen",
+    "kraftstoffRepository.doppelbelegFreigeben>tabelle:event_log",
+    "kraftstoffRepository.doppelbelegFreigeben>tabelle:notifications",
     "kraftstoffRepository.einreichen>kv:state:eventlog",
     "kraftstoffRepository.einreichen>kv:state:fuelreq",
     "kraftstoffRepository.einreichen>kv:state:notifv2",
@@ -61344,8 +61554,10 @@
     "kraftstoffRepository.erinnern>tabelle:notifications",
     "kraftstoffRepository.tankbelegDirektAnlegen>kv:state:eventlog",
     "kraftstoffRepository.tankbelegDirektAnlegen>kv:state:fuelreq",
+    "kraftstoffRepository.tankbelegDirektAnlegen>kv:state:notifv2",
     "kraftstoffRepository.tankbelegDirektAnlegen>lokal:verlauf:offen",
     "kraftstoffRepository.tankbelegDirektAnlegen>tabelle:event_log",
+    "kraftstoffRepository.tankbelegDirektAnlegen>tabelle:notifications",
     "kraftstoffRepository.tankbelegDirektLoeschen>kv:state:eventlog",
     "kraftstoffRepository.tankbelegDirektLoeschen>kv:state:fuelreq",
     "kraftstoffRepository.tankbelegDirektLoeschen>lokal:verlauf:offen",
@@ -82206,6 +82418,8 @@
     "kraftstoffRepository.belegverlustZuruecknehmen>kv:state:fuelreq",
     "kraftstoffRepository.bewegungStornieren>kv:state:fuelreq",
     "kraftstoffRepository.chatSenden>kv:state:fuelreq",
+    "kraftstoffRepository.doppelVersuchVerwerfen>kv:state:fuelreq",
+    "kraftstoffRepository.doppelbelegFreigeben>kv:state:fuelreq",
     "kraftstoffRepository.einreichen>kv:state:fuelreq",
     "kraftstoffRepository.erinnern>kv:state:fuelreq",
     "kraftstoffRepository.freigabeKorrigieren>kv:state:fuelreq",
@@ -83230,6 +83444,8 @@
     "kraftstoffRepository.belegverlustZuruecknehmen>tabelle:event_log",
     "kraftstoffRepository.bewegungStornieren>tabelle:event_log",
     "kraftstoffRepository.chatSenden>tabelle:event_log",
+    "kraftstoffRepository.doppelVersuchVerwerfen>tabelle:event_log",
+    "kraftstoffRepository.doppelbelegFreigeben>tabelle:event_log",
     "kraftstoffRepository.einreichen>tabelle:event_log",
     "kraftstoffRepository.erinnern>tabelle:event_log",
     "kraftstoffRepository.freigabeKorrigieren>tabelle:event_log",
