@@ -27,8 +27,7 @@ import { koerperAb } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre s
 import { readFileSync } from "node:fs";
 import {
   SCHREIB_BEREICHE, DARF_RECHTE_AENDERN, DISPO_PLAN_SCHREIBT,
-  schreibRollen, darfSchreiben, schreibRechteFehler, unentziehbar,
-} from "../lib/roles.js";
+  schreibRollen, darfSchreiben, schreibRechteFehler, unentziehbar, BETRIEBSREGELN_ROLLEN } from "../lib/roles.js";
 
 const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
 
@@ -49,7 +48,8 @@ describe("S31 ① 14 h 02 — le retrait s'écrit, et les deux saisies fausses s
     expect(fehler).toContain("Geschäftsführung");
     // La protection ne va pas au-delà du standard : protéger n'est pas élargir.
     expect(unentziehbar("plan")).toEqual(["master", "chefin"]);
-    expect(unentziehbar("plan").every((r) => DARF_RECHTE_AENDERN.includes(r))).toBe(true);
+    // 27.10.2026 · INHABER (W4) : « La modification des droits dans l'app doit être EXCLUSIVEMENT réservée à l'admin. » — remplace l'ordre du 24.10 pour CHANGER LES DROITS (DARF_RECHTE_AENDERN = master seul) ; les trois profils gardent les règles d'exploitation (BETRIEBSREGELN_ROLLEN).
+    expect(unentziehbar("plan").every((r) => BETRIEBSREGELN_ROLLEN.includes(r))).toBe(true);
   });
 
   it("la liste VIDE est refusée — jamais acceptée en silence avec retour au standard", () => {

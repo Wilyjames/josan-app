@@ -90,8 +90,15 @@ Deno.serve(async (req) => {
     const { data: prof } = await admin.from("profiles").select("role,drole,droles,aktiv").eq("id", u.user.id).maybeSingle();
     const meineRollen = [prof?.drole, ...(Array.isArray(prof?.droles) ? prof.droles : [])];
     const ichBinAktiv = prof?.aktiv !== false;
+    // W4 · 27.10.2026 : le serveur juge par DROIT NOMMÉ (role_permissions,
+    // réglable dans l'app). La liste écrite ne sert plus que de repli tant que
+    // la migration W4 n'est pas posée (RPC absente).
+    const rechtFuer = async (recht: string, repli: boolean) => {
+      const { data, error } = await admin.rpc("hat_recht_fuer", { p_uid: u.user.id, p_recht: recht });
+      return error ? repli : data === true;
+    };
     const isAdmin = ichBinAktiv && prof?.role === "disposition"
-      && meineRollen.some((r) => r === "master" || r === "chefin");
+      && await rechtFuer("sonder.vollzugriff", meineRollen.some((r) => r === "master" || r === "chefin"));
 
     // ============================================================
     //  07.10.2026 · Wortlaut 390 — « IL DOIT AVOIR LA POSSIBILITÉ D'INVITER
@@ -128,7 +135,7 @@ Deno.serve(async (req) => {
     const EINLADE_ROLLEN = ["master", "chefin", "verwaltung"];
     const darfEinladen = prof?.role === "disposition"
       && EINLADE_AKTIONEN.includes(action)
-      && meineRollen.some((r) => r && EINLADE_ROLLEN.includes(r));
+      && await rechtFuer("sonder.mitarbeiter_einladen", meineRollen.some((r) => r && EINLADE_ROLLEN.includes(r)));
     // n°2 : la porte etroite de la Verwaltung juge la meme chose — un compte
     // desactive n'invite pas davantage qu'il n'administre.
     if (!ichBinAktiv) return json({ error: "Dieses Konto ist deaktiviert." }, 403);
@@ -138,6 +145,25 @@ Deno.serve(async (req) => {
     // un 403 nu se lit comme une panne de session.
     if (!isAdmin && action === "invite" && body.role !== "mitarbeiter")
       return json({ error: "Dieses Profil darf nur Mitarbeiter einladen — Dispositions-Rollen lädt die Geschäftsführung ein." }, 403);
+
+    // ============================================================
+    //  27.10.2026 · INHABER (W4) — « La modification des droits dans l'app doit
+    //  être EXCLUSIVEMENT réservée à l'admin. » Donner ou retirer le profil
+    //  Administrator (master), c'est donner ou retirer TOUS les droits : sans
+    //  cette garde, la Geschäftsführung (isAdmin) se nommait elle-même master
+    //  par setDroles et contournait la décision. Seul qui porte `rechte.write`
+    //  (= l'Administrator) change le statut master d'un compte.
+    // ============================================================
+    if (action === "invite" || action === "setRole" || action === "setDroles") {
+      const nachher = [body.drole, ...(Array.isArray(body.droles) ? body.droles : [])].includes("master");
+      let vorher = false;
+      if (body.userId) {
+        const { data: z } = await admin.from("profiles").select("drole,droles").eq("id", body.userId).maybeSingle();
+        vorher = [z?.drole, ...(Array.isArray(z?.droles) ? z.droles : [])].includes("master");
+      }
+      if (nachher !== vorher && !(await rechtFuer("rechte.write", meineRollen.includes("master"))))
+        return json({ error: "Die Rolle Administrator vergibt und entzieht nur der Administrator.", grund: "nur_administrator" }, 403);
+    }
 
     // Rôles Disposition valides (multi-profils inclus). Doit rester aligné avec
     // DISPO_ALLOW côté client (roles.js).

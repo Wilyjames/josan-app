@@ -27,6 +27,7 @@ import {
   // ré-exportés ici comme tout le reste : une seule source de vérité.
   bereichZaehler, meinArbeitstag, offeneFristen, BEREICHE,
 } from "../koordination/logic.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 export {
   TODO_STATUS, TODO_QUELLE, TODO_PRIO, ORG_STATUS,
@@ -464,7 +465,7 @@ export function neueVorschlaege(drafts, todos) {
 /** Vorschläge d'une Abteilung (le coin d'un profil ne voit que les siens ;
  *  master/chefin/teamleiter voient tout). */
 export function vorschlaegeFuer(drafts, rolle) {
-  if (!rolle || rolle === "master" || rolle === "chefin" || rolle === "teamleiter")
+  if (!rolle || rechtOderStandard("sonder.vorschlaege_alle", rolle, ["master", "chefin", "teamleiter"]))   // W4 · 27.10.2026 : `sonder.vorschlaege_alle`
     return drafts || [];
   return (drafts || []).filter((d) => d.besitzerRolle === rolle);
 }

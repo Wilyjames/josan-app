@@ -1041,7 +1041,7 @@ export default function DiagnoseView(props) {
   };
 
   return (
-    <div className="diagnose">
+    <fieldset className="diagnose" disabled={!!props.nurLesen} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>   {/* W4 · 27.10.2026 : QM lit System-Health (Inhaber « alle Menüs »), chaque geste grisé */}
       {/* Konzept Optimierung 08.08 §13.2 — les douze auto-contrôles. */}
       <AutoPruefung befunde={autoPruefung} bump={bump} toast={toast} />
       {/* Bloc 6 (Wortlaut 41/42) : les interrupteurs du master. */}
@@ -1457,7 +1457,7 @@ export default function DiagnoseView(props) {
             {resetAudit.slice().reverse().map((a)=><div className="fns" key={a.id}>{tsOderStrich(a.ts)} · <b>{a.wer}</b> · {a.grund} · {a.bereiche} {tt("Bereiche")}</div>)}</details>}
         </div>
       </Sec>
-    </div>
+    </fieldset>
   );
 }
 

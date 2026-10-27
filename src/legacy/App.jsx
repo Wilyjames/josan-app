@@ -286,7 +286,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 // et la PORTE y est un argument obligatoire — deux ecrans ne peuvent plus
 // ecrire le meme fichier pour le meme mois.
 import { lohnDateiname } from "../lib/export/brand.js";
-import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, darfMitarbeiterEinladen, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js"; import { siehtLohnJePerson } from "../lib/roles.js";
+import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, darfMitarbeiterEinladen, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js"; import { siehtLohnJePerson, themenVon, darfRechteAendern, darfBetriebsregeln } from "../lib/roles.js"; import { rechteGeladen, schreibListeSetzen } from "../lib/rechte.js"; import { rechtOderStandard } from "../lib/rechteSpeicher.js"; import { standardRollen } from "../lib/rechteKatalog.js"; import RechteMatrix from "../modules/rechte/RechteMatrix.jsx"; import ModuleJeProfil from "../modules/rechte/ModuleJeProfil.jsx";   // W4 · 27.10.2026 : Inhaber « Module je Profil »
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, gueltigAbVon, regelGiltAm, MINDEST_PFLICHT_AB } from "../lib/lohn.js";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
@@ -4330,7 +4330,7 @@ function Dispo(props){
   //  sans changer son ancre ferait rougir un banc voisin, et le désarmer serait
   //  pire que le trou. La ligne à poser et les deux ancres à déplacer sont
   //  nommées dans « offen » de cette ronde.
-  const topics=ROLE_TOPICS[drole]||Object.keys(TOPICS);
+  const topics=ROLE_TOPICS[drole]?themenVon(drole):Object.keys(TOPICS);   // W4 · 27.10.2026 : `lesen.thema.<t>` (role_permissions)
   const openA=antraege.filter(a=>abwesenheitUnentschieden(a.status)&&!a.deletedAt&&seesAntrag(a)).length;   // 27.10.2026 (R3.2, F11) : une Rückfrage attend encore une décision — même liste que la garde du chevauchement
   const unread=msgs.filter(m=>m.from==="ma"&&!m.rd&&topics.includes(msgTopic(m))).length;
   // Audit 23.07 : le badge doit décompter (a) le haken LN du plan, (b) une
@@ -4585,7 +4585,7 @@ function Dispo(props){
   // la Lage et le bilan écrivent alors « nicht gemessen », jamais zéro.
   // ============================================================
   const aufLage=view==="lage";
-  const bilanzSichtbar=aufLage&&BILANZ_PROFILE.includes(drole);
+  const bilanzSichtbar=aufLage&&rechtOderStandard("sonder.josan_bilanz",drole,BILANZ_PROFILE);
   const kettenLageQ=useQuery({queryKey:["ketten","lage"],enabled:aufLage,
     queryFn:async()=>(await import("../lib/ketten/repository.js")).kettenRepository.liste()});
   const projekteLageQ=useQuery({queryKey:["projekte","lage"],enabled:aufLage,
@@ -5942,7 +5942,7 @@ function Dispo(props){
             il reste par décision de Wilfrid — Wortlaut 161, « LIMITE
             INCHANGÉE : diagnose reste réservé à l'Administrator ». Il ne pose
             donc PAS la question d'`istAdmin`, et ne doit jamais l'appeler. */}
-        {view==="diagnose"&&drole==="master"&&<DiagnoseView {...props} week={week} drole={drole}/>}
+        {view==="diagnose"&&drole==="master"&&<DiagnoseView {...props} week={week} drole={drole}/>}{view==="diagnose"&&drole!=="master"&&rechtOderStandard("ansicht.diagnose",drole,["master"])&&<DiagnoseView {...props} week={week} drole={drole} nurLesen/>}   {/* W4 · 27.10.2026 : Inhaber « QM sieht ALLE Menüs, nur lesend » — lecture seule, gestes grisés */}
         {/* n°99 : le journal global — lecture seule, filtres, archives, CSV.
             La garde `allow` (roles.js) le réserve à Admin/GF/Teamleiter. */}
         {view==="verlauf"&&<VerlaufView toast={props.toast}/>}
@@ -6385,7 +6385,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
         {unread>0&&<button className="linkbtn mt" onClick={()=>goto("msgs")}>{unread} {tt("neue Mitteilungen lesen →")}</button>}
       </Sec>
     </div>
-    {week&&S&&["master","chefin","einsatzleiter"].includes(drole||"")&&(()=>{
+    {week&&S&&rechtOderStandard("sonder.wochenabschluss_sehen",drole||"",["master","chefin","einsatzleiter"])&&(()=>{
       const sent=withE.length>0&&withE.every(n=>(waState||{})[wKey(week.tag,n)]);
       const ok={gesendet:sent,bestaetigt:withE.length>0&&confN===withE.length,ln:S.oLN===0,re:S.oRE===0};
       const ab=!!(abschluss&&abschluss[week.tag]&&abschluss[week.tag].abgerechnet);
@@ -6404,7 +6404,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
               une semaine déjà facturée redevenait ouverte en silence. La reprise
               part maintenant avec sa raison (motif obligatoire), la pose avec sa
               question. Les deux nomment la semaine. */}
-          {["master","chefin"].includes(drole||"")&&<button className="linkbtn" onClick={async()=>{
+          {rechtOderStandard("sonder.woche_abrechnen",drole||"",["master","chefin"])&&<button className="linkbtn" onClick={async()=>{
             if(!setAbschluss)return;
             const a=ab
               ? await frage({titel:tt("Abrechnung dieser Woche zurücksetzen?"),text:weekLabel(week),
@@ -6419,7 +6419,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
               abgerechnet:!ab,ts:new Date().toISOString(),
               ...(ab?{ruecksetzGrund:String((a&&a.text)||"")}:{})}}));}}>
             {ab?tt("abgerechnet zurücksetzen"):tt("als abgerechnet markieren")}</button>}</div></Sec>);})()}
-    {istOffen.length>0&&["master","chefin","einsatzleiter"].includes(drole||"")&&<Sec n="🕒" t={`IST-ZEITEN BESTÄTIGEN (${istOffen.length})`}
+    {istOffen.length>0&&rechtOderStandard("sonder.ist_bestaetigen",drole||"",["master","chefin","einsatzleiter"])&&<Sec n="🕒" t={`IST-ZEITEN BESTÄTIGEN (${istOffen.length})`}
       sub={`Abweichung größer als ±${data.stammdaten.istToleranz||15} Min — bitte prüfen. Bestätigte Ist-Zeiten fließen in den Lohn.`}>
       {istOffen.map(([id,r])=>{const e=allEinsaetze(data).find(x=>x.id===id);
         return(<div key={id} className="drow"><span className="b w150">{e?e.name:id}</span>
@@ -6457,7 +6457,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
           est l'étiquette de la maison : 800, capitales larges, deux thèmes. */}
       <div className="fns trend-lbl">{tt("NETTO-STUNDEN / WOCHE")}</div>
       <Spark values={trend.hs} color={C.prim} h={42}/>
-      {trend.gw&&["master","chefin"].includes(drole||"")&&<><div className="fns trend-lbl zweit">{tt("GEWINN / WOCHE (Rechnungen − Lohn − Kraftstoff)")}</div>
+      {trend.gw&&rechtOderStandard("sonder.gewinn_sehen",drole||"",["master","chefin"])&&<><div className="fns trend-lbl zweit">{tt("GEWINN / WOCHE (Rechnungen − Lohn − Kraftstoff)")}</div>
         <Spark values={trend.gw.map(x=>Math.max(0,x))} color={C.green} h={42}/>
         {trend.gw.some(x=>x<0)&&<div className="hint">{tt("Wochen mit Verlust erscheinen im Balken als 0 — Details im Gewinn-Cockpit.")}</div>}</>}
       <div className="spark-legend"><span>{trend.wks[0]?.tag||""}</span><span>{trend.wks[trend.wks.length-1]?.tag||""}</span></div>
@@ -7563,7 +7563,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // surcharge, la règle standard s'applique à l'identique.
   const schreibRechte=(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null;
   const nurLesen=!darfSchreiben("plan",drole,schreibRechte);
-  const kannAuto=drole==="kraftstoff"; // colonne « mit Auto » réservée au Kraftstoff
+  const kannAuto=rechtOderStandard("sonder.plan_mit_auto",drole||"",["kraftstoff"]); // colonne « mit Auto » réservée au Kraftstoff
   // Material : le Material-Manager (+ planificateurs) édite la mosaïque matériel
   // même si le reste du plan lui est en lecture seule (Wortlaut 19.07).
   const kannMaterial=darfSchreiben("material",drole,schreibRechte);
@@ -11168,7 +11168,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     {/* Wortlaut 474 : au telephone, la bande « Josan denkt mit » descend de la
         coque dans la rangee ; au bureau la coque la garde en tete d ecran. */}
     {telefon&&josanBand?<DispoFalte k="josan" telefon titel={tt("Josan denkt mit")} zahl={josanBandZahl}>{josanBand}</DispoFalte>:null}
-    {["master","chefin","einsatzleiter"].includes(drole||"")&&(()=>{
+    {rechtOderStandard("sonder.plan_lohnschaetzung",drole||"",["master","chefin","einsatzleiter"])&&(()=>{
       // CORRECTION 08.08 (S001, navigateur) : ce bandeau annonce des heures
       // « GEPLANT » et un Lohn ESTIME — deux chiffres de PLANIFICATION. Le
       // filtre `wirk.zaehlt` y faisait entrer la porte de confirmation : un
@@ -12797,7 +12797,7 @@ function heat(net){const h=net/60;const a=0.10+Math.min(0.45,h/70*0.45);return`r
 //  n'existe que chez lui : le texte, l'envoi, et le retrait jour par jour.
 // ============================================================
 function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,toast,setMsgs,drole,go}){
-  const darfConf=["master","chefin","einsatzleiter"].includes(drole||"");
+  const darfConf=rechtOderStandard("sonder.wa_bestaetigen",drole||"",["master","chefin","einsatzleiter"]);
   const[selName,setSelName]=useState("");
   // n°323 : le pendant DISPO de la clé `state:conf`. `names` vient du plan,
   // donc déjà `clean` — rien ne change aujourd'hui ; mais la clé cesse d'avoir
@@ -13165,10 +13165,10 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
   // en secours). Exception : la KRANKMELDUNG reste décidable par
   // l'Einsatzleitung — il faut remplacer quelqu'un le matin même.
   const darfEntscheiden=(t)=>t==="krank"
-    ?["einsatzleiter","chefin","teamleiter","master"].includes(drole)
+    ?rechtOderStandard("sonder.antrag_krank",drole,["einsatzleiter","chefin","teamleiter","master"])
     :t==="urlaub"
-      ?["chefin","teamleiter","master","lohn"].includes(drole)
-      :["chefin","teamleiter","master"].includes(drole);
+      ?rechtOderStandard("sonder.antrag_urlaub",drole,["chefin","teamleiter","master","lohn"])
+      :rechtOderStandard("sonder.antrag_sonstige",drole,["chefin","teamleiter","master"]);
   const[seenAU,setSeenAU]=useState(new Set());const[auVorschau,setAuVorschau]=useState(null);/* 23.10 · Wortlaut : une piece televersee se REGARDE au clic */const nfRegarde=useNachfassRegarde("antrag");/* TRAIN 5 (23.10) : le dernier regard du QM sur chaque Antrag — lu dans state:nachfassen, jamais ecrit dans la demande */
   // Effets d'un Urlaub GENEHMIGT — décompte du solde (CORRECTION 25.07) +
   // libération Einsatzleitung si des Schichten sont touchées (Wortlaut 33).
@@ -14837,7 +14837,7 @@ function LnDossierMontage({data,lnState,rechnreg,toast,drole,onKlassischOeffnen}
 
 // ---------- SPEICHER — Übersicht & Freigeben (Dateien löschen, Nachweis-Metadaten bleiben) ----------
 function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLohn,qualis,toast,drole}){
-  const vollzugriff=["master","chefin"].includes(drole||"");
+  const vollzugriff=istAdmin(drole||"");
   const[sizes,setSizes]=useState(null);
   const[busy,setBusy]=useState(false);
   const wochenLN={};
@@ -18320,7 +18320,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
   const werKlassiert=()=>akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole||"Verwaltung";
   // Seuls Administrator, GF et Teamleiter changent les règles d'exploitation
   // (Wortlaut) : une bascule ici bloque ou débloque toute la planification.
-  const darfRegelnAendern=DARF_RECHTE_AENDERN.includes(drole);
+  const darfRegelnAendern=darfBetriebsregeln(drole);const darfRechteRegeln=darfRechteAendern(drole);   // 27.10.2026 : règles d'exploitation = `sonder.betriebsregeln` ; changer les DROITS = `rechte.write`, Administrator seul (Inhaber)
   // S35 (04.09.2026) — LA SPERRREGEL A SON PROPRE DROIT, LU À LA PORTE.
   // Il ajoute la Verwaltung au cercle (c'est son métier, et le scénario
   // l'envoie basculer le régime) sans toucher au droit de régler la matrice.
@@ -18480,15 +18480,15 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
     // déjà la tête de phrase. Le manque était le branchement, pas le mot.
     if(fehler){toast(tt(fehler),"warn");return;}      // dit AVANT d'enregistrer
     const vorher=schreibRollen(bereich,schreibRechte).join(", ");
-    setStammdaten({...sd,schreibrechte:{...(sd.schreibrechte||{}),[bereich]:liste}});
-    rechteSpur(bereich,vorher,schreibRollen(bereich,{[bereich]:liste}).join(", "));};
+    if(rechteGeladen()){const neu=liste.includes("master")?liste:["master",...liste];schreibListeSetzen(supabase,bereich,schreibRollen(bereich,null),neu).then(()=>rechteSpur(bereich,vorher,neu.join(", "))).catch(e=>toast(tt(e&&e.message)||tt("Nicht möglich"),"err"));return;}   // W4 · 27.10.2026 : la table role_permissions est la vérité — `rechte_setzen` (RPC), plus les Stammdaten
+    setStammdaten({...sd,schreibrechte:{...(sd.schreibrechte||{}),[bereich]:liste}});rechteSpur(bereich,vorher,schreibRollen(bereich,{[bereich]:liste}).join(", "));};
   const rechtUmschalten=(bereich,rolle,an)=>{
     const jetzt=schreibRollen(bereich,schreibRechte);
     rechteSetzen(bereich,an?[...jetzt,rolle]:jetzt.filter(r=>r!==rolle));};
   const rechteStandard=(bereich)=>{
     const rest={...(sd.schreibrechte||{})};
     const vorher=schreibRollen(bereich,schreibRechte).join(", ");
-    delete rest[bereich];
+    delete rest[bereich];if(rechteGeladen()){const std=standardRollen("schreiben."+bereich)||[];schreibListeSetzen(supabase,bereich,schreibRollen(bereich,null),std).then(()=>rechteSpur(bereich,vorher,std.join(", "))).catch(e=>toast(tt(e&&e.message)||tt("Nicht möglich"),"err"));return;}   // W4 · 27.10.2026 : « Standard » = la règle du code, posée par `rechte_setzen`
     setStammdaten({...sd,schreibrechte:rest});
     rechteSpur(bereich,vorher,schreibRollen(bereich,null).join(", "));};
   // n°226 : la Pausenregel décide des NETTO-Stunden de toute la paie — même
@@ -19254,12 +19254,12 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
         standard du domaine ; l'Administrator n'est jamais décochable
         (garde-fou de `schreibRollen`, qui le remet toujours) ; « Standard »
         efface la surcharge et rend la règle du Wortlaut. */}
-    {darfRegelnAendern&&<Sec anker="stammdaten.schreibrechte" n="🔑" t="SCHREIBRECHTE — WER DARF IN WELCHEM BEREICH SCHREIBEN"
+    {darfRechteRegeln&&<Sec anker="stammdaten.schreibrechte" n="🔑" t="SCHREIBRECHTE — WER DARF IN WELCHEM BEREICH SCHREIBEN"
       sub={'Standard = Regel des Wortlauts. Ein Haken ersetzt die Standard-Liste dieses Bereichs; der Administrator bleibt immer dabei. Die letzte Rolle lässt sich nicht abwählen — eine leere Liste würde nichts ändern, der Standard bliebe stehen.'}>
       <div className="table-scroll"><table className="tbl">
         <thead><tr><th>{tt("Bereich")}</th><th>{tt("Rollen")}</th><th/></tr></thead>
         <tbody>{Object.keys(SCHREIB_BEREICHE).map(b=>{
-          const eigen=Array.isArray((sd.schreibrechte||{})[b])&&(sd.schreibrechte||{})[b].length>0;
+          const eigen=rechteGeladen()?[...schreibRollen(b,null)].sort().join()!==[...(standardRollen("schreiben."+b)||[])].sort().join():Array.isArray((sd.schreibrechte||{})[b])&&(sd.schreibrechte||{})[b].length>0;   // W4 : « eigen » = la table diffère du standard du code
           const aktiv=schreibRollen(b,schreibRechte);
           return(<tr key={b}>
             {/* 04.09.2026, ronde ABC — les dix-sept domaines sortaient EN
@@ -19276,7 +19276,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
                   onChange={e=>rechtUmschalten(b,r,e.target.checked)}/>
                 <span>{DROLE_LABEL[r]||r}</span></label>))}</div></td>
             <td>{eigen&&<button className="linkbtn" onClick={()=>rechteStandard(b)}>{tt("Standard")}</button>}</td></tr>);})}
-        </tbody></table></div></Sec>}
+        </tbody></table></div></Sec>}{darfRechteRegeln&&<Sec anker="stammdaten.alle_rechte" n="🛡" t="ALLE RECHTE — LESEN, SCHREIBEN, MENÜS, SONDERRECHTE" sub="Eine Quelle für Bildschirm und Server: ein Haken wirkt sofort. Der Administrator behält jedes Recht; die letzte Rolle eines Rechts und das eigene Recht „Rechte ändern“ lassen sich nicht entfernen."><RechteMatrix supabase={supabase} toast={toast} tt={tt}/></Sec>}{darfRechteRegeln&&<Sec anker="stammdaten.module_je_profil" n="🧩" t="MODULE JE PROFIL — KEIN · LESEN · SCHREIBEN · LESEN + SCHREIBEN" sub="Je Profil jedes Modul (Menüeintrag) einstellen: Lesen gibt Menü und Leserechte, Schreiben die Schreib-Bereiche. Beträge, Sätze und Gesundheit kommen nie über „Lesen“ — eigener Schalter oben. Vorschau, dann Speichern."><ModuleJeProfil supabase={supabase} toast={toast} tt={tt}/></Sec>}
     <Sec anker="stammdaten.mitarbeiter" n="MA" t={`MITARBEITER (${sd.mitarbeiter.length})`}>
       {/* ============================================================
           04.09.2026 — RONDE RESPONSIVE · LE GRAND TABLEAU MITARBEITER.

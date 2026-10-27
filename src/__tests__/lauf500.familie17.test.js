@@ -14,7 +14,7 @@ import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { MEM, setDemo, sSet, setGlobalDemo, istGlobalDemo } from "../lib/storage.js";
 import { DISPO_ALLOW, DROLE_ORDER, DROLE_LABEL, SCHREIB_BEREICHE, schreibRollen,
   darfSchreiben, schreibRechteFehler, DARF_RECHTE_AENDERN, STATS_BASE,
-  ROLE_TOPICS, TOPICS, unentziehbar } from "../lib/roles.js";
+  ROLE_TOPICS, TOPICS, unentziehbar, BETRIEBSREGELN_ROLLEN } from "../lib/roles.js";
 import { rechteDienst } from "../lib/dienste.js";
 import { kategorienFuer, ALLES_ROLLEN } from "../modules/datencenter/logic.js";
 import { sicheresZiel, wirdGeliefert } from "../modules/notifications/logic.js";
@@ -317,7 +317,8 @@ describe("S417 · modification du rôle CÔTÉ CLIENT · S422 · policy trop lar
     expect(schreibRollen("plan", { plan: ["master", "lohn"] })).toEqual(["master", "lohn"]);
   });
   it("changer les droits est lui-même un droit RESTREINT", () => {
-    expect(DARF_RECHTE_AENDERN).toEqual(["master", "chefin", "teamleiter"]);
+    // 27.10.2026 · INHABER (W4) : « La modification des droits dans l'app doit être EXCLUSIVEMENT réservée à l'admin. » — remplace l'ordre du 24.10 pour CHANGER LES DROITS (DARF_RECHTE_AENDERN = master seul) ; les trois profils gardent les règles d'exploitation (BETRIEBSREGELN_ROLLEN).
+    expect(DARF_RECHTE_AENDERN).toEqual(["master"]);
     for (const d of ["lohn", "material", "kraftstoff", "projektmanager"])
       expect(DARF_RECHTE_AENDERN, d).not.toContain(d);
   });

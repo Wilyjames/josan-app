@@ -38,7 +38,10 @@ Deno.serve(async (req) => {
     // desactive (aktiv = false) perd la main ; NULL (comptes anciens) passe.
     const { data: prof } = await admin.from("profiles").select("role,drole,droles,aktiv").eq("id", u.user.id).maybeSingle();
     const rollen = [prof?.drole, ...(Array.isArray(prof?.droles) ? prof.droles : [])];
-    if (!(prof?.aktiv !== false && prof?.role === "disposition" && rollen.some((r) => r === "master" || r === "chefin")))
+    // W4 · 27.10.2026 : droit nommé `sonder.vollzugriff` (role_permissions) ; la liste = repli sans migration W4.
+    const { data: recht, error: rechtFehler } = await admin.rpc("hat_recht_fuer", { p_uid: u.user.id, p_recht: "sonder.vollzugriff" });
+    const vollzugriff = rechtFehler ? rollen.some((r) => r === "master" || r === "chefin") : recht === true;
+    if (!(prof?.aktiv !== false && prof?.role === "disposition" && vollzugriff))
       return json({ error: "Keine Berechtigung" }, 403);
 
     const body = await req.json().catch(() => ({}));

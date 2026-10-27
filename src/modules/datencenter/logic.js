@@ -23,6 +23,7 @@ import { clean, euro } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { herkunftText } from "../../lib/herkunft.js";
 import { vomSystemErzeugt, KATEGORIE_SYSTEM_ERZEUGT } from "../../lib/dokument/nurOriginal.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 import { siehtLohnJePerson } from "../../lib/roles.js";
 
 /** Catégories automatiques. `ord` = ordre d'affichage par défaut, que
@@ -134,7 +135,7 @@ export function kategorienFuer(drole) {
   // tranché : bug franc. Un profil qu'on ne connaît pas n'obtient pas plus
   // qu'un profil sans domaine propre — il tombe dans le repli du bas, qui
   // refuse déjà la santé et la paie.
-  if (ALLES_ROLLEN.includes(drole)) return ohneLohn(drole, KATEGORIEN.map((k) => k.id));
+  if (rechtOderStandard("sonder.datencenter_alles", drole, ALLES_ROLLEN)) return ohneLohn(drole, KATEGORIEN.map((k) => k.id));
   const eigene = KATEGORIEN.filter((k) => (k.rollen || []).includes(drole)).map((k) => k.id);
   if (eigene.length) return eigene;
   // AUDIT 24.07 (scénario Verwaltung) : un profil sans domaine propre
@@ -908,7 +909,7 @@ export function nurMeineKategorien(dokumente, drole) {
  * qui n'est pas confidentiel, PLUS le confidentiel de son propre domaine.
  */
 export function sichtbareKategorien(drole) {
-  if (ALLES_ROLLEN.includes(drole)) return ohneLohn(drole, KATEGORIEN.map((k) => k.id));
+  if (rechtOderStandard("sonder.datencenter_alles", drole, ALLES_ROLLEN)) return ohneLohn(drole, KATEGORIEN.map((k) => k.id));
   const eigene = KATEGORIEN.filter((k) => (k.rollen || []).includes(drole)).map((k) => k.id);
   const offen = KATEGORIEN.filter((k) => !VERTRAULICH.has(k.id)).map((k) => k.id);
   return [...new Set([...eigene, ...offen])];

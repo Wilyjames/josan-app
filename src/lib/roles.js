@@ -1,4 +1,4 @@
-﻿import { emLow } from "./format.js";
+﻿import { emLow } from "./format.js"; import { liveRollen, rechtOderStandard, ansichtOffen } from "./rechteSpeicher.js"; // W4 · 27.10.2026 : la table vivante des droits (role_permissions), module-feuille
 
 // ---------- Rollen & Zugriff Disposition (V10) ----------
 // P5 (décision 18.07) : ROLLEN_DEF porte le code démo (PIN) de chaque profil
@@ -567,7 +567,7 @@ export const istProfil = (drole) => PROFIL_NAMEN.has(drole);
  *  copie : une liste recopiée oublie le quinzième profil du jour où il naît. */
 export const ALLE_PROFILE = Object.keys(DISPO_ALLOW);
 /** Les vues d'un profil — [] pour tout ce qui n'en est pas un. */
-export const ansichtenVon = (drole) => (istProfil(drole) ? DISPO_ALLOW[drole] : []);
+export const ansichtenVon = (drole) => (istProfil(drole) ? ansichtenLive(drole) : []); const ansichtenLive = (d) => { const hat = (v) => { const o = ansichtOffen(v, d); return o === null ? DISPO_ALLOW[d].includes(v) : o; }; return [...DISPO_ALLOW[d].filter(hat), ...[...new Set(Object.values(DISPO_ALLOW).flat())].filter((v) => !DISPO_ALLOW[d].includes(v) && hat(v))]; };   // W4 · 27.10.2026 : le menu suit `ansicht.<vue>` de role_permissions (réglable dans la matrice) ET les droits que la vue lit (ANSICHT_BRAUCHT : pas de menu sur un refus, Inhaber 27.10) ; sans table, la liste du code. Ordre du code d'abord, les vues accordées en plus ensuite.
 /** LE SENS INVERSE : quels profils portent CETTE vue dans leur menu.
  *
  *  30.09.2026 · Wortlaut 263 ⑥ — « le LN signé … revient par PDF au
@@ -830,7 +830,7 @@ export const MA_ANSICHT_SPERRWORT="Nur-Ansicht — im Namen des Mitarbeiters wir
  *  Master) ») ? Une seule autorité pour les huit sites que le Wortlaut
  *  161 nomme ; `diagnose` n'en fait pas partie. */
 export function istAdmin(drole){
-  return drole==="master"||drole==="chefin";}
+  return rechtOderStandard("sonder.vollzugriff",drole,["master","chefin"]);}   // W4 · 27.10.2026 : droit nommé, réglable
 // ============================================================
 //  07.10.2026 · Wortlaut 390 — « IL DOIT AVOIR LA POSSIBILITÉ D'INVITER LES
 //  MITARBEITER... SEULEMENT LES MITARBEITER, PAS LES GÉRANTS DES PROFILS ».
@@ -871,7 +871,7 @@ export function darfMitarbeiterEinladen(drole) {
 /** Les rôles qui portent ce droit, pour que le refus puisse les NOMMER au
  *  lieu de laisser deviner (S38). Sans surcharge : voir ci-dessus. */
 export const einladeRollen = () =>
-  [...new Set(["master", "chefin", ...schreibRollen("verwaltung", null)])];
+  liveRollen("sonder.mitarbeiter_einladen") || [...new Set(["master", "chefin", ...schreibRollen("verwaltung", null)])];   // W4 · 27.10.2026 : `sonder.mitarbeiter_einladen`
 // ---------- Multi-profils par compte (un e-mail → plusieurs rôles) ----------
 // Wortlaut 18.07 : « le multiple profil pour un email ». Un compte peut porter
 // plusieurs droles (profiles.droles = tableau). On renvoie la liste dédupliquée
@@ -963,7 +963,7 @@ export const MATERIAL_SCHREIBT=["master","chefin","einsatzleiter","material"];  
 /** Le plus petit découpage déjà écrit par la matrice (celui de la
  *  Lohnbuchhaltung) : la semaine, les heures, les gens, les Einsätze, les
  *  doubles — pas un euro (04), pas les listes de manque (06/07/08). */
-export const BILANZ_SOCKEL=["01","02","03","05","09"]; export const MITARBEITER_WRITE_SERVER=["master","chefin","verwaltung","teamleiter"]; export const fichenServerLesbar=(drole,droles=null)=>{const alle=[drole,...(Array.isArray(droles)?droles:[])].filter(Boolean).map(String);return !alle.length||alle.some(r=>MITARBEITER_WRITE_SERVER.includes(r));};   /* W3f · 27.10 : l UNION des rôles du compte (drole + droles), comme authorize() côté serveur (A03, 20261026200600) — un compte drole=lohn, droles={lohn,verwaltung} PEUT lire et doit demander. */   /* W3 · 27.10 : MIROIR de `mitarbeiter.write` côté serveur (20260718990000 + 20261010130000 ②, via rolle_aus_drole : master→administrator, chefin→geschaeftsfuehrung). Sans profil connu (banc, hors session) : on demande, le serveur juge. */ export const LOHN_JE_PERSON=["master","chefin","lohn"]; export const siehtLohnJePerson=(drole)=>LOHN_JE_PERSON.includes(String(drole||"")); /* W4 → hatRecht('sonder.verdienst_je_person') — LA garde « Verdienst € je Person » ; MA : sonder.verdienst_eigen = nein */   // W3 · 27.10.2026, décision du coordinateur (Datenschutz) : « Lohn ist Lohn-Rolle » — un montant de paie PAR PERSONNE ne se lit que par Admin, GF et Lohn. LISTE BLANCHE : un profil absent n'en voit aucun (même doctrine que BILANZ_SECS). Les heures par personne et les coûts AGRÉGÉS par chantier restent lisibles.
+export const BILANZ_SOCKEL=["01","02","03","05","09"]; export const MITARBEITER_WRITE_SERVER=["master","chefin","verwaltung","teamleiter"]; export const fichenServerLesbar=(drole,droles=null)=>{const alle=[drole,...(Array.isArray(droles)?droles:[])].filter(Boolean).map(String);return !alle.length||alle.some(r=>rechtOderStandard("mitarbeiter.write",r,MITARBEITER_WRITE_SERVER));};   /* W3f · 27.10 : l UNION des rôles du compte (drole + droles), comme authorize() côté serveur (A03, 20261026200600) — un compte drole=lohn, droles={lohn,verwaltung} PEUT lire et doit demander. */   /* W3 · 27.10 : MIROIR de `mitarbeiter.write` côté serveur (20260718990000 + 20261010130000 ②, via rolle_aus_drole : master→administrator, chefin→geschaeftsfuehrung). Sans profil connu (banc, hors session) : on demande, le serveur juge. */ export const LOHN_JE_PERSON=["master","chefin","lohn"]; export const siehtLohnJePerson=(drole)=>rechtOderStandard("sonder.verdienst_je_person",drole||"",LOHN_JE_PERSON);   /* W4 · 27.10.2026 : les deux juges lisent role_permissions (mitarbeiter.write, sonder.verdienst_je_person), le code reste le repli. */ /* W4 → hatRecht('sonder.verdienst_je_person') — LA garde « Verdienst € je Person » ; MA : sonder.verdienst_eigen = nein */   // W3 · 27.10.2026, décision du coordinateur (Datenschutz) : « Lohn ist Lohn-Rolle » — un montant de paie PAR PERSONNE ne se lit que par Admin, GF et Lohn. LISTE BLANCHE : un profil absent n'en voit aucun (même doctrine que BILANZ_SECS). Les heures par personne et les coûts AGRÉGÉS par chantier restent lisibles.
 export const BILANZ_SECS={
  master:["01","02","03","04","05","06","07","08","09"],
  chefin:["01","02","03","04","05","06","07","08","09"],
@@ -1002,7 +1002,7 @@ export const BILANZ_SECS={
  *  `toString` — R06) ne reçoit RIEN : le repli n'est plus le plus large des
  *  droits. */
 export function bilanzAbschnitte(drole){
-  return istProfil(drole)&&BILANZ_SECS[drole]?BILANZ_SECS[drole]:[];}
+  return istProfil(drole)&&BILANZ_SECS[drole]?BILANZ_SECS.master.filter(nr=>{const l=liveRollen("lesen.bilanz."+nr);return l?l.includes(drole):BILANZ_SECS[drole].includes(nr);}):[];}   // W4 · 27.10.2026 : `lesen.bilanz.<nr>`
 // ---------- Mitteilungs-Themen je Rolle (V10.1) ----------
 export const TOPICS={allgemein:"Allgemein",problem:"Problem",lohn:"Lohn",kraftstoff:"Kraftstoff",material:"Material",ln:"LN"};
 export const TOPIC_C={allgemein:"#31598A",problem:"#8B1E1E",lohn:"#8F7434",kraftstoff:"#B45A1B",material:"#5B3E7A",ln:"#2F6B33"};
@@ -1058,7 +1058,7 @@ export const ROLE_TOPICS={master:Object.keys(TOPICS),chefin:Object.keys(TOPICS),
 /** Les sujets de messagerie d un profil — [] pour tout ce qui n en est pas
  *  un (profil vide, renomme, espace collee, heritage d Object). */
 export function themenVon(drole){
-  return istProfil(drole)&&Array.isArray(ROLE_TOPICS[drole])?ROLE_TOPICS[drole]:[];}
+  return istProfil(drole)&&Array.isArray(ROLE_TOPICS[drole])?ROLE_TOPICS.master.filter(t=>{const l=liveRollen("lesen.thema."+t);return l?l.includes(drole):ROLE_TOPICS[drole].includes(t);}):[];}   // W4 · 27.10.2026 : `lesen.thema.<thème>`
 export const msgTopic=(m)=>(m&&m.topic)||"allgemein";
 
 // ------------------------------------------------------------
@@ -1751,7 +1751,7 @@ export const SCHREIB_BEREICHE = {
   lesequittung: { label: "Lesebestätigungen", standard: ALLE_PROFILE },
 };
 /** Profils autorisés à MODIFIER les droits d'écriture (Wortlaut). */
-export const DARF_RECHTE_AENDERN = ["master", "chefin", "teamleiter"];  /** 24.10.2026 · ORDRE DE WILFRID — « rends ce tableau parametrable pour le teamleiter ». QUI CHANGE LES DROITS N EST PLUS QUI LES GARDE : les deux listes etaient UNE SEULE (`unentziehbar` filtrait `DARF_RECHTE_AENDERN`), et c est ce qui GRISAIT la case TEAMLEITER dans la matrice SCHREIBRECHTE — l Administrateur voyait un droit qu il ne pouvait pas retirer. Elles se separent donc : le Teamleiter GARDE `DARF_RECHTE_AENDERN` (le Wortlaut le lui donne mot pour mot — la regle du tableau de planification « peut etre changee par l administrateur, le geschaeftsfuehrer ou le chef d equipe »), et il SORT de la protection : sa case se decoche et se recoche Bereich par Bereich. CE QUI NE BOUGE PAS : l Administrator n est JAMAIS retirable (il est ici, et `schreibRollen` le remet de toute facon), la Geschaeftsfuehrung reste protegee — l ordre ne parle que du Teamleiter —, et « la derniere rolle ne se decoche pas » tient toujours par `schreibRechteFehler` (liste vide refusee). Q9 (03.09) n est pas defaite, elle est RESSERREE a ses deux profils que l ordre ne nomme pas. DEUX EXPORTS SUR UNE LIGNE A DESSEIN, comme l.1608 : `wc -l` de ce fichier est un invariant du lot (1901), et cinq citations LAUF-4 vivent apres. */ export const SCHREIBRECHT_UNENTZIEHBAR = ["master", "chefin"];
+export const DARF_RECHTE_AENDERN = ["master"]; export const BETRIEBSREGELN_ROLLEN = ["master", "chefin", "teamleiter"]; export const darfBetriebsregeln = (drole) => rechtOderStandard("sonder.betriebsregeln", drole, BETRIEBSREGELN_ROLLEN);   /* 27.10.2026 · INHABER (via coordination W4) : « La modification des droits dans l'app doit être EXCLUSIVEMENT réservée à l'admin. » — remplace l'ordre du 24.10 ci-dessous pour le droit de CHANGER LES DROITS : master seul, fixe (rechte_setzen refuse de toucher `rechte.write`). Les règles d'exploitation (Funktionen, Kombinationen, Vorschau-Horizont) que la même liste gardait restent aux trois profils : `sonder.betriebsregeln`. */  /** 24.10.2026 · ORDRE DE WILFRID — « rends ce tableau parametrable pour le teamleiter ». QUI CHANGE LES DROITS N EST PLUS QUI LES GARDE : les deux listes etaient UNE SEULE (`unentziehbar` filtrait `DARF_RECHTE_AENDERN`), et c est ce qui GRISAIT la case TEAMLEITER dans la matrice SCHREIBRECHTE — l Administrateur voyait un droit qu il ne pouvait pas retirer. Elles se separent donc : le Teamleiter GARDE `DARF_RECHTE_AENDERN` (le Wortlaut le lui donne mot pour mot — la regle du tableau de planification « peut etre changee par l administrateur, le geschaeftsfuehrer ou le chef d equipe »), et il SORT de la protection : sa case se decoche et se recoche Bereich par Bereich. CE QUI NE BOUGE PAS : l Administrator n est JAMAIS retirable (il est ici, et `schreibRollen` le remet de toute facon), la Geschaeftsfuehrung reste protegee — l ordre ne parle que du Teamleiter —, et « la derniere rolle ne se decoche pas » tient toujours par `schreibRechteFehler` (liste vide refusee). Q9 (03.09) n est pas defaite, elle est RESSERREE a ses deux profils que l ordre ne nomme pas. DEUX EXPORTS SUR UNE LIGNE A DESSEIN, comme l.1608 : `wc -l` de ce fichier est un invariant du lot (1901), et cinq citations LAUF-4 vivent apres. */ export const SCHREIBRECHT_UNENTZIEHBAR = ["master", "chefin"]; export const darfRechteAendern = (drole) => rechtOderStandard("rechte.write", drole, DARF_RECHTE_AENDERN);   // W4 · 27.10.2026 : le droit de régler la matrice est lui-même une ligne de role_permissions
 
 // ------------------------------------------------------------
 //  05.09.2026 · S35, LE RÉSIDU — LE RÉGIME DOCUMENTAIRE AVAIT UNE PORTE,
@@ -1784,7 +1784,7 @@ export const DOKUMENTREGEL_ROLLEN = ["master", "chefin", "teamleiter", "verwaltu
 
 /** Qui décide du régime documentaire (`dokumentRegel`) — écran ET réseau. */
 export const darfDokumentRegel = (drole) =>
-  DOKUMENTREGEL_ROLLEN.includes(String(drole == null ? "" : drole).trim());
+  rechtOderStandard("sonder.dokumentregel", String(drole == null ? "" : drole).trim(), DOKUMENTREGEL_ROLLEN);   // W4 · 27.10.2026
 
 /** S078-7 — LE DOMAINE DEMANDE, ET SEULEMENT S'IL EST A NOUS. Un objet
  *  litteral repond pour « constructor », « toString » ou « valueOf » : la
@@ -1804,7 +1804,7 @@ export function schreibRollen(bereich, overrides) {
   // pourquoi cela se repare maintenant, avant qu'un nom de domaine ne vienne
   // d'une saisie ou d'un reglage.
   const def = bereichDef(bereich);
-  if (!def) return [];
+  if (!def) return []; const live = liveRollen("schreiben." + bereich); if (live && live.length) return live.includes("master") ? live : ["master", ...live];   // W4 · 27.10.2026 : role_permissions juge (`schreiben.<bereich>`) — la surcharge des Stammdaten n'est plus que le repli d'un navigateur sans table
   const roh = overrides && overrides[bereich];
   // R06 (02.09.2026, agents) : la liste standard partait par RÉFÉRENCE —
   // l'appelant pouvait muter la matrice du module pour toute la session. Elle

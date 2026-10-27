@@ -55,8 +55,7 @@ import { _resetDemo as glockenZuruecksetzen } from "../../notifications/reposito
 import {
   SCHREIB_BEREICHE, MATERIAL_SCHREIBT, DISPO_PLAN_SCHREIBT, FUHRPARK_SCHREIBT,
   DARF_RECHTE_AENDERN, schreibRollen, darfSchreiben, schreibRechteFehler,
-  unentziehbar, darfFuhrparkSchreiben,
-} from "../../../lib/roles.js";
+  unentziehbar, darfFuhrparkSchreiben, BETRIEBSREGELN_ROLLEN } from "../../../lib/roles.js";
 
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 const MAT_TUER = readFileSync(new URL("../../material/repository.js", import.meta.url), "utf8");
@@ -172,7 +171,8 @@ describe("S83 ② 08:12 le retrait s'écrit · 08:13 la porte le sait, sans F5",
   // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter ») — `unentziehbar` filtre `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1.
   it("il ne peut retirer la Geschäftsführung — la protection Q9 tient, resserree", () => {
     expect(unentziehbar("material")).toEqual(["master", "chefin"]);
-    expect(unentziehbar("material").every((r) => DARF_RECHTE_AENDERN.includes(r))).toBe(true);
+    // 27.10.2026 · INHABER (W4) : « La modification des droits dans l'app doit être EXCLUSIVEMENT réservée à l'admin. » — remplace l'ordre du 24.10 pour CHANGER LES DROITS (DARF_RECHTE_AENDERN = master seul) ; les trois profils gardent les règles d'exploitation (BETRIEBSREGELN_ROLLEN).
+    expect(unentziehbar("material").every((r) => BETRIEBSREGELN_ROLLEN.includes(r))).toBe(true);
     const fehler = schreibRechteFehler("material", ["einsatzleiter"]);
     expect(fehler).toMatch(/^Diese Profile behalten ihr Schreibrecht: /);
   });

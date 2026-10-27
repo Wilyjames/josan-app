@@ -46,6 +46,7 @@
 // ============================================================
 import { clean, namensSchluessel } from "../../lib/format.js";
 import { DURCH_STATUS, praesenzGrundFehler } from "../durchfuehrung/logic.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 export const ZEITBEFUND_KEY = "state:zeitbefunde";
 export const ZEITBEFUND_QK = ["zeitbefund"];
@@ -255,7 +256,7 @@ export function korrekturFehler({ kategorie = "", text = "" } = {}) {
 
 /** Ce qui empêche de poser le « gesehen » — "" si la personne peut le poser. */
 export function gesehenFehler(rolle) {
-  return GESEHEN_ROLLEN.includes(clean(rolle).toLowerCase()) ? "" : GESEHEN_FALSCHE_ROLLE;
+  return rechtOderStandard("sonder.korrektur_gesehen", clean(rolle).toLowerCase(), GESEHEN_ROLLEN) ? "" : GESEHEN_FALSCHE_ROLLE;   // W4 · 27.10.2026 : `sonder.korrektur_gesehen`
 }
 
 // ------------------------------------------------------------

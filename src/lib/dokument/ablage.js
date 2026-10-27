@@ -2088,7 +2088,7 @@ export function nachfuehrenUnveraendert(liste, { vorlage, akte = null, anr = nul
  *    gesehen(dokument) → la fiche que la porte vient d'écrire entre au cliché
  *                        (sous la forme relue : JSON puis `normDokument`). */
 async function nachfuehrenAbgleich() {
-  if (wache("nachfuehren")) return null;
+  if (wache.still("nachfuehren")) return null;   // W4 · 27.10.2026 : jugé sans trace (voir NACHFUEHREN_STILL)
   let liste = await sSeriell(DOKUMENTE_KEY, () => lies());
   return {
     pruefe: (auftrag) => nachfuehrenUnveraendert(liste, auftrag),
@@ -2099,6 +2099,12 @@ async function nachfuehrenAbgleich() {
   };
 }
 Object.defineProperty(dokumentAblage, NACHFUEHREN_ABGLEICH, { value: nachfuehrenAbgleich });
+// W4 · 27.10.2026 — smoke Staging des 16 rôles : le planFolger tourne pour
+// chaque session ; chez un lecteur, chaque brouillon frappait la porte, qui
+// refusait ET inscrivait « zugriff_verweigert » au Verlauf (Postfach). Le
+// planFolger demande ici, sans trace, si la porte refuserait.
+export const NACHFUEHREN_STILL = Symbol.for("josan.dokumentAblage.nachfuehrenStill");
+Object.defineProperty(dokumentAblage, NACHFUEHREN_STILL, { value: () => wache.still("nachfuehren") });
 // La révision que CETTE page a lue, sans lecture (`revision()` relit) : la
 // signature de `planFolger` s'en sert pour savoir si le catalogue a bougé.
 Object.defineProperty(dokumentAblage, KATALOG_STAND, { value: () => gelesenVersion(DOKUMENTE_KEY) });

@@ -589,6 +589,17 @@ try {
   }
 } catch { /* environnement sans window : rien à faire */ }
 
+// W4 · 27.10.2026 — la table des droits (role_permissions) : lue à la connexion,
+// relue à chaque changement (Realtime). Sans elle, chaque porte garde la règle
+// du code ; un échec de lecture ne retire jamais un droit.
+try {
+  if (!/[?&]dev=/.test(window.location.search)) {
+    import("./lib/rechte.js")
+      .then((m) => m.starteRechte(supabase))
+      .catch((e) => console.warn("[rechte]", e));
+  }
+} catch { /* environnement sans window : rien à faire */ }
+
 // ============================================================
 //  SIM5 · OPT-01 (23.10.2026, O4) — LA LECTURE BORNÉE D'UNE FAMILLE DE
 //  TRANCHES.

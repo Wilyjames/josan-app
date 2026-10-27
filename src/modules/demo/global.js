@@ -47,6 +47,7 @@ import { queryClient } from "../../data/queryClient.js";
 // phrase entiere (une seule clef) ; la seconde porte le pli « A — B » que
 // `tt()` sait couper, donc deux clefs courtes et reutilisables.
 import { tt } from "../../i18n.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 export const GLOBAL_DEMO_KEY = "app:demoglobal"; // hors préfixe — le drapeau vit dans le réel
 // R26 ⒟⒡ (02.09) : la clef vit désormais dans lib/backup.js, où vivent les
@@ -54,7 +55,7 @@ export const GLOBAL_DEMO_KEY = "app:demoglobal"; // hors préfixe — le drapeau
 export { WERKSRESET_BACKUP_KEY };
 
 const nurMaster = (rolle) => {
-  if (rolle !== "master") throw new Error(tt("Nur der Administrator (Master) darf das."));
+  if (!rechtOderStandard("sonder.werksreset", rolle, ["master"])) throw new Error(tt("Nur der Administrator (Master) darf das."));   // W4 · 27.10.2026 : `sonder.werksreset`
 };
 
 /** L'état du drapeau — lu par App au boot et par le temps réel. */

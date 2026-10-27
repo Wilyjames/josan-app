@@ -149,8 +149,10 @@ describe("SIM5 · les trois droits de Wilfrid (§0 bis, 23 h 20 / 23 h 25 / 23 h
     // rougir ce banc au premier reordonnancement legitime, sans defaut
     // (c'est la lecon des assertions epinglees du lot R08/A15).
     const regleDecision = expressionDe("const darfEntscheiden=");
+    // W4 · 27.10.2026 : la règle juge le drole par droit NOMMÉ (`sonder.antrag_*`,
+    // role_permissions) ; sa liste de repli reste écrite dans l'appel.
     expect(regleDecision, "la regle de decision existe et juge bien un drole")
-      .toContain("includes(drole)");
+      .toMatch(/includes\(drole\)|rechtOderStandard\("sonder\.antrag_[a-z]+",drole,/);
     expect(regleDecision, "AUCUN type d'Antrag n'est decidable par le QM — « lire » n'est pas « decider »")
       .not.toContain("qm");
   });
