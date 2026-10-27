@@ -75,6 +75,10 @@ const CONNUS = new Map(Object.entries({
   "2026-11-26|lohn|ohne-w2|anschlaegeRepository.migriereVomLegacy#kontrolle": "anschlaege (R3.1, rejoué : falscher-akteur)",
   "2026-11-26|material|ohne-v1|anschlaegeRepository.migriereVomLegacy#kontrolle": "anschlaege (R3.1, rejoué : recht-entzogen)",
   "2026-12-03|master|ohne-m3|anschlaegeRepository.migriereVomLegacy#kontrolle": "anschlaege (R3.1, rejoué : 2026-12-04 ohne-m2)",
+  // 27.10.2026, Release 3.2 (Inhaber : QM ohne ln_anforderung, 20261028030300) : le
+  // falscher-akteur de lnAnfrageRepository.anfordern est désormais qm. Le geste qui le
+  // remplace a été rejoué par le joueur du banc (BEWEIS-BANC-2026-11-29.jsonl:704, PASS).
+  "2026-11-29|statistiker|falscher-akteur|lnAnfrageRepository.anfordern#kontrolle": "ln (R3.2, rejoué : qm falscher-akteur)",
   // Jours 2026-11-26/27/30 : hors unterkunft, hors train 6.
   "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.antragBearbeiten#kontrolle": "sonstigeAntraege",
   "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle": "sonstigeAntraege",
