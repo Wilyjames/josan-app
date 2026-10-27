@@ -116,6 +116,11 @@ export async function weltBauen({ groessen = {}, log = () => {}, lesetuer = null
 
   await kv("app:stammdaten", d.stammdaten);
   for (const [k, w] of Object.entries(d.demoStates || {})) await kv("state:" + k, w);
+  // L'annuaire Dispo porte déjà chaque compte (comme Staging) : le premier démarrage
+  // d'une rôle ne s'y inscrit pas (dispoEintragFaellig « neu ») — l'état durable se mesure.
+  const dp = { ...((d.demoStates || {}).dispoprofiles || {}) };
+  for (const k of KONTEN) if (k.role === "disposition") dp[k.email.toLowerCase()] = { ...(dp[k.email.toLowerCase()] || {}), email: k.email, drole: k.drole };
+  await kv("state:dispoprofiles", dp);
   await kv("state:dokumente", dokumente());
   await kv("state:msgs", Array.from({ length: 160 }, (_, i) => ({ id: `m-${i}`, von: `ma-${i % 9}`, an: "dispo", text: fueller(360), ts: "2026-10-27T08:00:00Z" })));
   for (let i = 0; i < 85; i++) await kv(`geo:perf-${i}`, { lat: 49.4, lon: 8.6 });
