@@ -119,6 +119,34 @@ einsatzleiter, fuhrpark, verwaltung, lohn). → Fachentscheidung an den
 Koordinator gemeldet (Vorschlag: dieselbe Regeltabelle mit einer Spalte
 „drole“ für Teil-Schreibrechte je Domäne).
 
+## Phase 2 — Teil-Schreibrechte je Domäne (Migration 20261027050000)
+
+`app_state_teilrecht (grundschluessel, bereich, recht, regel)`: je geteiltem
+Schlüssel eine Zeile pro Schreibdomäne der Matrix mit der Regel IHRES Teils
+(Sprache der Phase 1). `trg_16_app_state_teilrecht` (Dispo- und andere
+Client-Sitzungen; Mitarbeiter bleibt bei trg_15): eine Schreibung geht durch,
+wenn EINE gehaltene Zeile sie zulässt. „Gehalten“ = Dispo-Profil in der Domäne
+(`app_state_bereich_droles`, also auch die In-App-Einstellung Schreibrechte)
+ODER Permission `recht` (`authorize`, Mehrfachrollen-Union). Keine Rollennamen.
+
+| Schlüssel | Domäne (Permission) | Teil |
+|---|---|---|
+| state:fuelreq | kraftstoff (kraftstoff.bearbeiten) | alles |
+| | lohn_abzuege (lohn.write) | `lohnabzuege` bestätigen/ablehnen/stornieren (id, maId fest), neue `bewegungen` lohnabzug/lohnabzug_storno |
+| | dateien (dateien.write) | Direkt-Beleg (ohne Transaktion) anlegen/Papierkorb; Datei eines Belegs lösen |
+| | plan (baustellen.write) | Kaskade Baustelle löschen: Einträge mit Baustellenbezug entfernen, Schlüssel umschlüsseln |
+| state:tankbelegzuordnung | kraftstoff (kraftstoff.bearbeiten) | alles |
+| | tankbeleg_zuordnung (ln.bearbeiten) | eine Zuordnung je Schreibvorgang |
+| | dateien (dateien.write) | eine Zuordnung je Schreibvorgang (Postfach) |
+| | plan (baustellen.write) | Kaskade: entfernen/umschlüsseln |
+
+Ungenutzte Matrix-Paare (kein Pfad): (fuelreq, ln), (fuelreq,
+tankbeleg_zuordnung), (tankbelegzuordnung, lohn_abzuege) — ohne Zeile, also
+gesperrt. Gleichheitsbank: `src/__tests__/w4/rls-schreiben-teilrechte-pglite.test.js`
+(je Profil echte Gesten ok, Fremdteil und Ganz-Ersetzen abgelehnt, rot ohne
+Migration). Hebel: `app_state_ma_schalter.teil_scharf`, `app_state_teilrecht.scharf`.
+Offen: übrige Schlüssel mit Domänen-Vereinigung (nächster Schritt).
+
 ## Prüfung
 
 * `npx vitest run src/__tests__/w4/` — je Schlüssel: eigener Eintrag ok,
