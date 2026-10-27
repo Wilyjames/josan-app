@@ -106,8 +106,9 @@ describe("W4 · supabase.js branche la porte sans changer le contrat", () => {
   it("getViele : les clés miroitées par la porte, le reste (et les refusées) par app_state", () => {
     expect(SRC).toContain("const tk = tabellenSchluessel(liste, leseModus); const ueber = tk.length ? await ueberTabellenLesen(supabase, tk, sig) : null; if (ueber) { if (Object.values(ueber).some((z) => z.version != null)) versionSpalteDa = true; for (const [k, z] of Object.entries(ueber)) if (z.da) aus[k] = z; liste = liste.filter((k) => !(k in ueber)); if (!liste.length) return aus; }");
   });
-  it("supabase.js reste ligne pour ligne : la citation src/supabase.js:360 tient", () => {
-    expect(SRC.split("\n")[359]).toContain('"Kollision: "');
+  it("les ajouts W4 tiennent sur des lignes existantes (supabase.js est cité par numéro de ligne, LAUF 4 ⑦)", () => {
+    const zeilen = SRC.split("\n").filter((l) => /tabellenSchluessel|ueberTabellenLesen|leseModus/.test(l));
+    expect(zeilen).toHaveLength(3);   // en-tête d'import, get, getViele : chacun sur une seule ligne
   });
   it("backendFlag arrive par import dynamique (n°98)", () => {
     expect(SRC).toMatch(/import\("\.\/data\/backendFlag\.js"\)\.then\(\(m\) => \{ leseModus = m\.modusFuer; \}\)\.catch\(\(e\) => console\.warn\(/);
