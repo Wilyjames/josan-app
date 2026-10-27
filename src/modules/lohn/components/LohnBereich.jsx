@@ -77,6 +77,7 @@ import NachweisTab from "./NachweisTab.jsx";
 import { NACHWEIS_SAETZE_STANDARD } from "../nachweis.js";
 // n°104 : la grille Absenz × Vertragsart — quand l'absence est-elle payée ?
 import { VERTRAGSARTEN as VERTRAGS_KATALOG, absenzBezahlt } from "../../../lib/vertrag.js";
+import { wochenZiel } from "../vertragsWochen.js";
 import { ZEIT_KATEGORIEN } from "../../../lib/funktionen.js";
 const ABSENZ_KATEGORIEN = ZEIT_KATEGORIEN.filter((z) => z.bezahlt);
 // Bloc 2.3 : Baustelle et Büro — deux calculs jamais mélangés.
@@ -1726,7 +1727,12 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
       toast && toast(tt("PDF exportiert"));
     } catch { toast && toast(tt("Export fehlgeschlagen"), "err"); }
   };
-  const zielMin = verlauf.zielStundenWoche * 60;
+  // 27.10.2026 (Inhaber, via Koordinator) — UNE RÈGLE PARTOUT : le Ziel d'une
+  // semaine est celui du CONTRAT de ce Mitarbeiter, valable ce lundi-là
+  // (vertragsWochen.js, la même que le Stundenkonto du MA). La valeur de la
+  // maison (`zielStundenWoche`) ne sert plus que quand aucun contrat n'est connu.
+  const zielMa = maByName(sd, name);
+  const zielFuer = (key) => wochenZiel(sd, zielMa, key, verlauf.zielStundenWoche);
 
   return (
     <div className="kf-lt stk">
@@ -1790,9 +1796,11 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
                         title={g.auszahlung < 0 ? tt("Die Abzüge übersteigen den Lohn dieses Monats") : ""}>
                         {minus(eur(g.auszahlung))}</td>
                       {periode === "woche" && (
-                        <td className={"r tnum " + (g.netMin >= zielMin ? "st-gruen" : "muted")} data-lbl={tt("Ziel")}>
-                          {g.netMin >= zielMin ? "+" : ""}{fmtH(Math.abs(g.netMin - zielMin))}
-                        </td>
+                        (() => { const z = zielFuer(g.key); return (
+                        <td className={"r tnum " + (g.netMin >= z.min ? "st-gruen" : "muted")} data-lbl={tt("Ziel")} data-ziel-quelle={z.quelle}
+                          title={`${String(z.stunden).replace(".", ",")} ${tt("h/Woche")} · ${z.fehlt ? tt("Vertragsstunden fehlen") : z.quelle === "eigen" ? tt("Vertrag (eingetragen)") : tt("aus Vertragsart")}`}>
+                          {g.netMin >= z.min ? "+" : ""}{fmtH(Math.abs(g.netMin - z.min))}
+                        </td>); })()
                       )}
                     </tr>
                   ))}

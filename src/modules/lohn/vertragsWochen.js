@@ -79,3 +79,22 @@ export function wochenstundenSetzen(sd, maId, ab, stunden) {
   if (neu.length) alle[maId] = neu; else delete alle[maId];
   return { ...sd, vertragsWochenstunden: alle };
 }
+
+/** Le lundi (AAAA-MM-JJ) d'une clé de semaine ISO « 2026-W35 » (celle de
+ *  lohn/logic.js#periodenKey), ou `null`. */
+export function montagVonIsoWoche(key) {
+  const m = /^(\d{4})-W(\d{1,2})$/.exec(String(key || "").trim());
+  if (!m) return null;
+  const jahr = Number(m[1]), kw = Number(m[2]);
+  const jan4 = new Date(jahr, 0, 4);
+  const montag1 = new Date(jahr, 0, 4 - ((jan4.getDay() + 6) % 7));
+  const d = new Date(montag1.getFullYear(), montag1.getMonth(), montag1.getDate() + (kw - 1) * 7);
+  return isNaN(d) ? null : isoDay(d);
+}
+
+/** Le Ziel d'UNE semaine du Mitarbeiter-Verlauf (Lohn), par la MÊME règle
+ *  que le Stundenkonto : `{ min, stunden, quelle, fehlt }`. */
+export function wochenZiel(sd, ma, wochenKey, standard = STUNDENKONTO_STANDARD) {
+  const v = vertragsWochenstunden(sd, ma, montagVonIsoWoche(wochenKey), standard);
+  return { min: Math.round(v.stunden * 60), stunden: v.stunden, quelle: v.quelle, fehlt: v.fehlt };
+}

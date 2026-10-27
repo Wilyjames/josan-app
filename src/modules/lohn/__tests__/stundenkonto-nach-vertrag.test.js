@@ -7,7 +7,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { vertragsWochenstunden, stundenkontoSoll, wochenstundenSetzen, wochenstundenEintraege, STUNDENKONTO_STANDARD }
+import { vertragsWochenstunden, stundenkontoSoll, wochenstundenSetzen, wochenstundenEintraege, STUNDENKONTO_STANDARD, montagVonIsoWoche, wochenZiel }
   from "../vertragsWochen.js";
 
 const lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
@@ -86,5 +86,28 @@ describe("les écrans", () => {
     expect(ED).toMatch(/if \(gesperrt\) return;/);
     expect(ED).toContain("{!gesperrt && (");
     expect(ED).toContain('journal("vertragsvolumen_geaendert"');
+  });
+});
+
+describe("Lohn › Mitarbeiter-Verlauf : la colonne « Ziel » suit la MÊME règle", () => {
+  const LB = lies("../components/LohnBereich.jsx");
+  it("la clé ISO de semaine rend son lundi (y compris à cheval sur l'an)", () => {
+    expect(montagVonIsoWoche("2026-W35")).toBe("2026-08-24");
+    expect(montagVonIsoWoche("2026-W01")).toBe("2025-12-29");
+    expect(montagVonIsoWoche("2026-W53")).toBe("2026-12-28");
+    expect(montagVonIsoWoche("2026-35")).toBeNull();
+  });
+  it("même source, même gültig ab, même défaut que le Stundenkonto", () => {
+    const sd = wochenstundenSetzen({}, "m2", "2026-08-31", 30);
+    expect(wochenZiel(sd, BEN, "2026-W35", 40)).toMatchObject({ min: 40 * 60, quelle: "standard", fehlt: true });
+    expect(wochenZiel(sd, BEN, "2026-W36", 40)).toMatchObject({ min: 30 * 60, quelle: "eigen", fehlt: false });
+    expect(wochenZiel({}, ANNA, "2026-W36", 40)).toMatchObject({ stunden: 38.8, quelle: "vertragsart" });
+    for (const k of ["2026-W35", "2026-W36"])
+      expect(wochenZiel(sd, BEN, k, 40).stunden).toBe(vertragsWochenstunden(sd, BEN, montagVonIsoWoche(k), 40).stunden);
+  });
+  it("l'écran ne lit plus la valeur pauschale comme Ziel", () => {
+    expect(LB).not.toContain("const zielMin = verlauf.zielStundenWoche * 60;");
+    expect(LB).toContain("const zielFuer = (key) => wochenZiel(sd, zielMa, key, verlauf.zielStundenWoche);");
+    expect(LB).toContain("const z = zielFuer(g.key);");
   });
 });
