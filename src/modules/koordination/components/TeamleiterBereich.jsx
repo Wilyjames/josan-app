@@ -1190,7 +1190,34 @@ export function zielUnzureichendFrage(z) {
  *  que le banc le RENDE au lieu de lire son texte : « deux boutons sur un Ziel
  *  gemeldet » est une promesse d'écran, elle se mesure à l'écran. Il reçoit ses
  *  Ziele au lieu de les chercher — même patron que `MeineZieleTafel`. */
-export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, zurueckgeben,
+// R3.3 · 27.10.2026 — LA CORBEILLE D'UN ZIEL NE DISAIT RIEN. Le `loeschen`
+// n'était ni attendu ni rattrapé : un refus de la porte (QM ou tout profil en
+// lecture seule sur `ziele`, Ziel déjà effacé ailleurs) devenait un rejet non
+// capturé — aucun toast, la liste inchangée, le bouton « sans effet ». Le
+// geste vit ici, exporté, pour que le banc le mette à l'épreuve.
+// 23.09.2026 (Gate Sweep ⑤) — et le MOTIF, que la porte exige : ce qui était
+// visé part, la raison reste.
+export async function zielLoeschenMitFrage(z, tor, toast = null) {
+  // La porte, enveloppée : son verdict (succès ou refus) devient un toast,
+  // jamais un rejet qui se perd.
+  let lauf = null;
+  const loeschen = (id, grund) => (lauf = Promise.resolve().then(() => tor(id, grund)).then(
+    () => { toast && toast("✓ " + tt("Ziel gelöscht")); return true; },
+    (e) => { toast && toast(tt(e && e.message ? e.message : String(e)), "err"); return false; }));
+  const a = await frage({
+    titel: tt("Ziel löschen?"),
+    text: z.titel || "",
+    details: tt("Das Ziel wird endgültig entfernt — auch das, was daran schon erreicht war."),
+    gefahr: true,
+    okLabel: tt("OK, löschen"),
+    eingabe: { label: tt("Grund der Löschung (Pflicht)"), pflicht: true },
+  });
+  if (!a || !a.ok) return;
+  loeschen(z.id, a.text);
+  return lauf;
+}
+
+export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, zurueckgeben, toast = null,
   // Le repli vaut `ZIEL_POSEUR_STANDARD` : un Ziel sans `gesetztVon` est réputé
   // posé par le teamleiter, donc le montage le plus pauvre garde ses boutons.
   akteur = "teamleiter" }) {
@@ -1260,20 +1287,7 @@ export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, 
                       des Aufgaben (todo/TodoEcke.jsx:210), déjà utilisé dans ce
                       fichier l.510 — même geste, même question. */}
                   <button className="linkbtn" title={tt("Löschen")}
-                    onClick={async () => {
-                      // 23.09.2026 (Gate Sweep ⑤) — et le MOTIF, que la porte
-                      // exige : ce qui était visé part, la raison reste.
-                      const a = await frage({
-                        titel: tt("Ziel löschen?"),
-                        text: z.titel || "",
-                        details: tt("Das Ziel wird endgültig entfernt — auch das, was daran schon erreicht war."),
-                        gefahr: true,
-                        okLabel: tt("OK, löschen"),
-                        eingabe: { label: tt("Grund der Löschung (Pflicht)"), pflicht: true },
-                      });
-                      if (!a || !a.ok) return;
-                      loeschen(z.id, a.text);
-                    }}>🗑</button>
+                    onClick={() => zielLoeschenMitFrage(z, loeschen, toast)}>🗑</button>
                 </div>
               </div>
             );
@@ -1397,15 +1411,15 @@ function ZieleTab({ ko, toast, akteur = "teamleiter" }) {
       </section>
       <ZielBlock titel="TAGESZIELE HEUTE" ziele={tagZiele} p={pTag} setStatus={setStatus}
         loeschen={ko.zielLoeschen} abschliessen={abschliessen} zurueckgeben={zurueckgeben}
-        akteur={akteur} />
+        akteur={akteur} toast={toast} />
       <ZielBlock titel="WOCHENZIELE" ziele={wochenZiele} p={pWoche} setStatus={setStatus}
         loeschen={ko.zielLoeschen} abschliessen={abschliessen} zurueckgeben={zurueckgeben}
-        akteur={akteur} />
+        akteur={akteur} toast={toast} />
       {weitereZiele.length > 0 &&
         <ZielBlock titel="WEITERE OFFENE ZIELE (ANDERER ZEITRAUM)" ziele={weitereZiele}
           p={zielFortschritt(weitereZiele)} setStatus={setStatus}
           loeschen={ko.zielLoeschen} abschliessen={abschliessen} zurueckgeben={zurueckgeben}
-          akteur={akteur} />}
+          akteur={akteur} toast={toast} />}
     </div>
   );
 }
