@@ -135,7 +135,10 @@ const ZWEI_B = [
   ["state:dokumentationen", () => ({ eintraege: [{ id: "D-1-v1" }], zaehler: { "2026|LN": 1, "akte|P1": 1 } }), "lohn",
     (v) => ({ eintraege: [...v.eintraege, { id: "D-2-v1" }], zaehler: { ...v.zaehler, "2026|LN": 2 } }), true],
   ["state:dokumentationen", null, "lohn", (v) => ({ ...v, eintraege: [] }), false],
-  ["state:dokumentationen", null, "lohn", (v) => ({ ...v, zaehler: { ...v.zaehler, "akte|P1": 9 } }), false],
+  // 27.10.2026 R35 (Koordinator, Variante 1 · 20261029170100) : lohn porte `akte` — le compteur akte|* est le sien ;
+  // le même geste reste refusé à qm, qui ne porte ni akte ni projekte (même force).
+  ["state:dokumentationen", null, "lohn", (v) => ({ ...v, zaehler: { ...v.zaehler, "akte|P1": 9 } }), true],
+  ["state:dokumentationen", null, "qm", (v) => ({ ...v, zaehler: { ...v.zaehler, "akte|P1": 9 } }), false],
   ["state:dokumentationen", null, "projektmanager", (v) => ({ ...v, zaehler: { ...v.zaehler, "akte|P1": 2 } }), true],
   // le Projektmanager est aussi du domaine dokumentation : archiver lui est ouvert, retirer non
   ["state:dokumentationen", null, "projektmanager", (v) => ({ ...v, eintraege: [...v.eintraege, { id: "X" }] }), true],
