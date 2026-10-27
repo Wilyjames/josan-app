@@ -321,7 +321,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
              tableau vide : sinon la reevaluation dirait « la maison a disparu »
              alors qu elle n a rien lu. */
           zuordnungen={qZ.isSuccess ? zuordnungen : null}
-          kraftstoffWerte={kraftstoffWerte} />}
+          kraftstoffWerte={kraftstoffWerte} drole={drole} />}
       {alleGeladen && seg === "uebersicht" &&
         <UnterkunftUebersicht unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
           vertraege={vertraege} zahlungen={zahlungen} regeln={regeln} baustellen={baustellen} sucheAufgaben={sucheSichtbarFuer(drole) && qEnt.isSuccess && Array.isArray(qEnt.data) ? planFreigaben({ entscheidungen: qEnt.data, tt }).aufgaben : []}

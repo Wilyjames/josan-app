@@ -389,6 +389,13 @@ export function zuordnungPeriodeFehler({ mitarbeiterId, von, bis, fahrzeugId, id
     if (belegt) return `Fahrzeug ist in diesem Zeitraum bereits vergeben (${belegt.mitarbeiterName || belegt.mitarbeiterId}) — Grund angeben`;
   }
   if (!bis) {
+    // R33 — UNE PERIODE QU'ON ROUVRE (edition, `id` connu) ne ferme rien :
+    // contrairement a la saisie neuve (`zuordnungMitPeriode` clot l'ouverte),
+    // `periodeBearbeiten` ne touche qu'elle. Vider « Bis » derriere une autre
+    // periode ouverte du meme vehicule posait donc DEUX conducteurs courants.
+    const nochOffen = id && fahrzeugId && zuordnungen.find((z) => z && z.id !== id
+      && z.fahrzeugId === fahrzeugId && !z.bis && z.mitarbeiterId);
+    if (nochOffen) return `Fahrzeug hat bereits eine offene Periode (${nochOffen.mitarbeiterName || nochOffen.mitarbeiterId}) — diese zuerst beenden`;
     const anderes = zuordnungen.find((z) => z && z.id !== id && z.mitarbeiterId === mitarbeiterId
       && !z.bis && z.fahrzeugId && z.fahrzeugId !== fahrzeugId);
     if (anderes) return "Mitarbeiter hat bereits ein anderes Fahrzeug offen — Grund angeben";

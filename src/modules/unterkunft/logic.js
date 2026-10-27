@@ -382,6 +382,17 @@ export function nachfassLage(u, datum = new Date()) {
 //  Zuordnungen priment quand il y en a ; sinon les Belegungen — aucune
 //  donnée ancienne n'est perdue.
 // ------------------------------------------------------------
+/** R33 — für das GELD eines Monats heisst « beendet » « endet am `bis` ».
+ *  `beenden` setzt `beendet` UND `bis` ; `aufteilungJeBaustelle` fragte nur
+ *  `!z.beendet` und strich damit auch die VERGANGENEN Monate : der Mietanteil
+ *  fiel rückwirkend in den Leerstand, die Baustelle verlor ihn in der
+ *  Statistik. Mit Terme zählt sie bis zu ihm ; ohne Terme (Altbestand) bleibt
+ *  sie aus. Die Tagesleser (Kapazität HEUTE, n°315) behalten `!z.beendet` :
+ *  « heute beendet » räumt die Überbelegung von heute, das ist gewollt. */
+export function zuordnungZaehlt(z) {
+  return !!z && (!z.beendet || !!tag(z.bis));
+}
+
 export function koepfeAm(u, datum, zuordnungen = null) {
   const heute = tag(datum);
   if (Array.isArray(zuordnungen) && zuordnungen.length) {
@@ -1323,8 +1334,15 @@ export function maHausStatus({ maStart, baustellenAdr, unterkuenfte = [], maIdOd
 /** Le contrat ACTIF d'une Unterkunft à une date (le plus récent qui couvre). */
 export function vertragAktivAm(vertraege = [], unterkunftId, datum = new Date()) {
   const heute = tag(datum);
+  // R33 — « Beendet » HEISST « ENDET AM `bis` », NICHT « HAT NIE BESTANDEN ».
+  // `beenden` setzt Status UND Terme ; der Filter auf den Status allein
+  // löschte das Soll ALLER vergangenen Monate (offene Mieten, Statistik, auch
+  // geschlossene Monate), sobald jemand « Vertrag beenden » drückte. Ein
+  // beendeter Vertrag mit Terme zählt also bis zu ihm ; nur einer OHNE Terme
+  // (Altbestand) bleibt aus.
   const passend = (vertraege || []).filter((v) => v && v.unterkunftId === unterkunftId
-    && zeitraumUeberlappt(v.von, v.bis, heute, heute) && clean(v.status) !== "Beendet");
+    && zeitraumUeberlappt(v.von, v.bis, heute, heute)
+    && (clean(v.status) !== "Beendet" || !!tag(v.bis)));
   return passend.sort((a, b) => String(b.von || "").localeCompare(String(a.von || "")))[0] || null;
 }
 
@@ -1406,7 +1424,7 @@ export function aufteilungJeBaustelle({ unterkunft, zuordnungen = [], monat, kos
   // seule écriture, lue par les deux branches ci-dessous.
   const quoteVon = (nP) => (kapazitaet > 0 && naechteMonat > 0
     ? Math.min(1, nP / (kapazitaet * naechteMonat)) : 1);
-  const aktive = (zuordnungen || []).filter((z) => z && z.unterkunftId === uid_ && !z.beendet
+  const aktive = (zuordnungen || []).filter((z) => z && z.unterkunftId === uid_ && zuordnungZaehlt(z)
     && naechteImMonat(z.von, z.bis, monat) > 0);
   if (!aktive.length) {
     // ============================================================
@@ -1585,6 +1603,12 @@ export const zahlungBetragFehler = (text) => {
   const n = zahlAusDe(text);
   return n != null && n > 0 ? "" : ZAHLUNG_BETRAG_NICHT_POSITIV;
 };
+
+/** R33 — LE MONTANT ENREGISTRÉ EST CELUI QUE LA GARDE A LU. La garde lisait
+ *  « 1.200 » avec `zahlAusDe` (1 200 €) et l'écran enregistrait
+ *  `replace(",", ".")` (1,20 €) ; « 1.234,56 » passait la garde puis partait
+ *  en NaN. Une seule lecture : celle-ci. `null` = illisible. */
+export const zahlungBetragZahl = (text) => zahlAusDe(text);
 
 /** La date limite pour résilier : Vertragsende − Kündigungsfrist. */
 export function kuendigungsDeadline(v) {
@@ -1879,7 +1903,9 @@ export function kuendigungsEmpfehlung(u, zuordnungen = [], vertraege = [],
   const bedarfsEnde = eigene.map((z) => tag(z.bis)).sort().pop();
   if (!bedarfsEnde || bedarfsEnde < heute) return null;   // déjà fini : c'est du Leerstand, pas une résiliation
   const v = vertragAktivAm(vertraege, u && u.id, datum);
-  if (!v) return null;
+  // R33 : un contrat déjà terminé ne se résilie plus — il compte jusqu'à son
+  // terme (vertragAktivAm), il n'appelle aucune Kündigung.
+  if (!v || clean(v.status) === "Beendet") return null;
   const vertragsEnde = tag(v.bis);
   // Un contrat qui finit AVANT le besoin n'appelle aucune résiliation.
   if (vertragsEnde && vertragsEnde <= bedarfsEnde) return null;
