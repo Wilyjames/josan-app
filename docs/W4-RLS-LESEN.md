@@ -38,10 +38,11 @@ Bänke:
 
 | Migration | Inhalt |
 |---|---|
-| `040000` | Die Lesematrix lernt drei Dinge: **Familien** (`präfix*`, die längste gewinnt, eine exakte Zeile geht vor), **Alternativen** (`a|b`) und das Token **`@dispo`** (jede Serverrolle außer `mitarbeiter`). Scharfe Zeilen: `backup:*` → `config.write`, `backup:excel-import:latest` → `plan.write`, `backup:vor_monat_oeffnen:latest` → `abschluss.write`. |
+| `040000` | Die Lesematrix lernt drei Dinge: **Familien** (`präfix*`, die längste gewinnt, eine exakte Zeile geht vor), **Alternativen** (`a|b`) aus **benannten Permissions** (keine Rollenlisten; Regel des Inhabers 27.10.2026). Scharfe Zeilen: `backup:*` → `config.write`, `backup:excel-import:latest` → `plan.write`, `backup:vor_monat_oeffnen:latest` → `abschluss.write`. |
 | `040100` | **Eigen-Mechanismus**, siehe die Erläuterung unter der Tabelle. |
-| `040200` | `verlauf_seite`: Dispo-Rollen sehen weiter alles (wie im KV). Für den MA siehe die Erläuterung unter der Tabelle. Die Zeile `state:eventlog*` (`@dispo`) wird **unscharf** angelegt. |
-| `040300` | **Scharf:** `state:fuelreq`, `state:notation`, `state:fuhrpark`, `state:verwaltung` → `@dispo`. |
+| `040200` | `verlauf_seite`: Dispo-Rollen sehen weiter alles (wie im KV). Für den MA siehe die Erläuterung unter der Tabelle. Die Prüfung ist `verlauf.alle_lesen`; die Zeile `state:eventlog*` (`verlauf.alle_lesen`) wird **unscharf** angelegt. |
+| `040150` | Neue Permissions `kraftstoff.daten_lesen`, `notation.daten_lesen`, `fuhrpark.daten_lesen`, `verwaltung.daten_lesen`, `verlauf.alle_lesen` — vergeben an alle 16 Serverrollen außer `mitarbeiter` (= heutiger Stand). Entzug = eine Zeile in `role_permissions`; die Rolle liest dann nur noch ihren eigenen Teil (Bank ⑨). |
+| `040300` | **Scharf:** `state:fuelreq`, `state:notation`, `state:fuhrpark`, `state:verwaltung` → je `<bereich>.daten_lesen`. |
 
 **Zu `040100`, Eigen-Mechanismus:**
 - `app_state_eigen_spec` beschreibt je Schlüssel die Teile, die Regel „das gehört mir“ und die Schreibrechte.

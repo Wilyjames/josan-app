@@ -16,7 +16,7 @@
 --    RÉÉCRIT par chaque session qui trace, Mitarbeiter compris
 --    (lib/verlauf.js#logEreignisKv, lecture-modification-écriture) : le fermer
 --    en lecture tant que read_from.verlauf = 'kv' casserait toutes les traces
---    du Mitarbeiter. La ligne state:eventlog* (@dispo) arrive DÉSARMÉE ; elle
+--    du Mitarbeiter. La ligne state:eventlog* (verlauf.alle_lesen) arrive DÉSARMÉE ; elle
 --    s'arme après la bascule read_from.verlauf = 'tables' (verlauf_anhaengen
 --    n'a pas besoin de lire).
 --  · fahrzeuge_select = true RESTE : le Mitarbeiter choisit son véhicule dans
@@ -46,7 +46,7 @@ begin
   end if;
   -- W4 27.10.2026 : le journal entier pour qui lit le KV du journal ET n'est
   -- pas seulement Mitarbeiter ; sinon, ce qui me regarde.
-  v_alle := public.app_state_lesbar('state:eventlog') and public.app_state_lese_recht('@dispo');
+  v_alle := public.app_state_lesbar('state:eventlog') and public.app_state_lese_recht('verlauf.alle_lesen');
   if not v_alle then
     v_ids  := public.app_state_eigene_ids();
     v_refs := v_ids || array(select 'ma:' || i from unnest(v_ids) i);
@@ -77,7 +77,7 @@ end;
 $function$;
 
 insert into public.app_state_lesematrix (grundschluessel, permission, scharf, notiz) values
-  ('state:eventlog*', '@dispo', false,
+  ('state:eventlog*', 'verlauf.alle_lesen', false,
    'W4 27.10.2026 : le journal (KV) et toutes ses tranches. DESARMEE : chaque session reecrit le KV en traçant (logEreignisKv). A armer APRES read_from.verlauf = tables ; le Mitarbeiter lit alors sa part par verlauf_seite.')
 on conflict (grundschluessel) do update
   set permission = excluded.permission, scharf = excluded.scharf, notiz = excluded.notiz;

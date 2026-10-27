@@ -13,7 +13,7 @@
 -- QUI LIT, QUI ÉCRIT (mesuré dans le code, docs/W4-RLS-LESEN.md) : les quinze
 -- profils Dispo lisent ces quatre clés par la coquille (Wächter, Lage,
 -- Leitstand) et par les vues que tous portent (plan, postfach, datencenter,
--- dokumentation, todos) : @dispo les garde tous. Le Mitarbeiter lit et écrit
+-- dokumentation, todos) : les profils Dispo les gardent tous (*.daten_lesen, 040150). Le Mitarbeiter lit et écrit
 -- sa part par app_state_eigen_lesen / _schreiben (20261027040100).
 -- EFFET SUR L'ÉCRITURE : state:fuelreq est dans la matrice d'écriture (le
 -- Mitarbeiter, sans drole, y retombait sur la lecture) ; state:notation et
@@ -29,13 +29,13 @@
 -- =============================================================================
 
 insert into public.app_state_lesematrix (grundschluessel, permission, scharf, notiz) values
-  ('state:fuelreq', '@dispo', true,
+  ('state:fuelreq', 'kraftstoff.daten_lesen', true,
    'W4 27.10.2026 : Kraftstoff (Anfragen, Belege, mouvements, Lohnabzuege de tous). Dispo : tous (coquille, plan, postfach, datencenter). Mitarbeiter : sa part, app_state_eigen_lesen.'),
-  ('state:notation', '@dispo', true,
+  ('state:notation', 'notation.daten_lesen', true,
    'W4 27.10.2026 : notes et Stellungnahmen. Dispo : tous (PlanEdit, Postfach, StellungnahmeBanner). Mitarbeiter : ses Stellungnahmen sans les autres noms, aucune note (n°32).'),
-  ('state:fuhrpark', '@dispo', true,
+  ('state:fuhrpark', 'fuhrpark.daten_lesen', true,
    'W4 27.10.2026 : Fuhrpark (permis, Zuordnungen, protocoles, couts). Dispo : tous (FuhrparkWaechter, PlanEdit). Mitarbeiter : vehicules, son permis, ses protocoles et demandes.'),
-  ('state:verwaltung', '@dispo', true,
+  ('state:verwaltung', 'verwaltung.daten_lesen', true,
    'W4 27.10.2026 : pieces du personnel, Urlaubskonten, Schulungen, PSA. Dispo : tous (Lage, PlanEdit, Todos). Mitarbeiter : sa part, lecture seule.')
 on conflict (grundschluessel) do update
   set permission = excluded.permission, scharf = excluded.scharf, notiz = excluded.notiz;

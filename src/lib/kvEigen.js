@@ -2,7 +2,7 @@
 //  W4 · 27.10.2026 — LA PART DU MITARBEITER DES CLÉS PARTAGÉES.
 //
 //  Depuis 20261027040300, quatre clés ne se lisent plus en entier que par les
-//  profils Dispo (@dispo). Le Mitarbeiter, lui, reçoit SA part par la RPC
+//  profils Dispo (*.daten_lesen, 20261027040150). Le Mitarbeiter, lui, reçoit SA part par la RPC
 //  `app_state_eigen_lesen` et écrit sur elle par `app_state_eigen_schreiben`,
 //  que le serveur fond dans la valeur complète (supabase/migrations/
 //  20261027040100_app_state_eigen.sql, docs/W4-RLS-LESEN.md).

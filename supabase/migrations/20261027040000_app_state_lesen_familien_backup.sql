@@ -1,6 +1,6 @@
 -- =============================================================================
 -- W4 « RLS-Lesen » (27.10.2026) — la matrice de LECTURE apprend les familles,
--- les alternatives et le jeton @dispo ; les sauvegardes backup:* ne se lisent
+-- les alternatives de permissions nommées ; les sauvegardes backup:* ne se lisent
 -- plus que par config.write
 -- =============================================================================
 -- BEFUND (Deploy-Agent sur Staging, puis code mesuré) : backup:woche-ersetzen:*
@@ -24,9 +24,9 @@
 --  1) app_state_lese_urteil : une ligne exacte d'abord ; sinon la FAMILLE la
 --     plus longue (« préfixe* ») ; la partie backup:vor_wiederherstellung:t:*
 --     reste jugée comme sa tête (20261027030200). `permission` peut nommer des
---     ALTERNATIVES « a|b » (une seule suffit) et le jeton @dispo = tout rôle
---     serveur autre que mitarbeiter (pour les clés dont le Mitarbeiter ne lit
---     que SA part, par app_state_eigen_lesen — 20261027040100).
+--     ALTERNATIVES « a|b » (une seule suffit), toujours des permissions
+--     nommées, jamais une liste de rôles (règle du Inhaber, 27.10.2026 ; les
+--     droits *.daten_lesen arrivent en 20261027040150).
 --  2) quatre lignes ARMÉES : backup:* → config.write ; excel-import →
 --     plan.write ; vor_monat_oeffnen → abschluss.write. Les trois photos
 --     complètes de 20261027030200 gardent leur ligne exacte.
@@ -49,15 +49,12 @@ set search_path to 'public', 'pg_temp'
 as $$
   select exists (
     select 1 from unnest(string_to_array(coalesce(p_permission, ''), '|')) as t(p)
-     where case when btrim(t.p) = '@dispo'
-                  then exists (select 1 from unnest(public.aktuelle_rollen()) r where r <> 'mitarbeiter')
-                when btrim(t.p) = '' then false
-                else public.authorize(btrim(t.p)) end);
+     where btrim(t.p) <> '' and public.authorize(btrim(t.p)));
 $$;
 revoke all on function public.app_state_lese_recht(text) from public, anon;
 grant execute on function public.app_state_lese_recht(text) to authenticated, service_role;
 comment on function public.app_state_lese_recht(text) is
-  'W4 27.10.2026 : le droit d''une ligne de app_state_lesematrix. « a|b » = une des permissions suffit ; @dispo = tout rôle serveur autre que mitarbeiter.';
+  'W4 27.10.2026 : le droit d''une ligne de app_state_lesematrix. « a|b » = une des permissions nommées suffit (jamais de liste de rôles).';
 
 create or replace function public.app_state_lese_urteil(p_key text)
 returns boolean
@@ -88,7 +85,7 @@ $$;
 comment on function public.app_state_lese_urteil(text) is
   'Le verdict de lecture pour cette cle : true/false quand une ligne de app_state_lesematrix la vise ET est armee, NULL sinon (le repli d''avant vaut). '
   'W2 27.10.2026 : une partie backup:vor_wiederherstellung:t:<cle> est jugee comme backup:vor_wiederherstellung:latest. '
-  'W4 27.10.2026 : ligne exacte d''abord, sinon la famille « prefixe* » la plus longue ; permission « a|b » et @dispo (app_state_lese_recht).';
+  'W4 27.10.2026 : ligne exacte d''abord, sinon la famille « prefixe* » la plus longue ; permission « a|b » nommée (app_state_lese_recht).';
 
 insert into public.app_state_lesematrix (grundschluessel, permission, scharf, notiz) values
   ('backup:*', 'config.write', true,

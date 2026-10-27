@@ -19,6 +19,8 @@ import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 import fs from "node:fs";
+import path from "node:path";
+const MIG = path.join(process.cwd(), "supabase/migrations"); // 27.10.2026 — lire le corps des migrations W4
 
 const ERSTE = "20261027040000";
 const U = (n) => `00000000-0000-4000-8000-0000000w4${String(n).padStart(3, "0")}`.replace("w", "a");
@@ -325,8 +327,24 @@ describe("W4 · lecture des clés personnelles", () => {
   it("⑧ state:eventlog* est posée désarmée ; les autres clés ne bougent pas", async () => {
     expect(await liest(MA1, "state:eventlog")).toBe(true);
     const z = (await q("select permission, scharf from public.app_state_lesematrix where grundschluessel = 'state:eventlog*'"))[0];
-    expect(z).toEqual({ permission: "@dispo", scharf: false });
+    expect(z).toEqual({ permission: "verlauf.alle_lesen", scharf: false });
     expect((await q("select public.app_state_lese_urteil('state:material') u"))[0].u).toBeNull();
     expect((await q("select permission from public.app_state_lesematrix where grundschluessel = 'state:azkkorrektur'"))[0].permission).toBe("lohn.select");
+  });
+  // 27.10.2026 — règle du Inhaber : tout droit se règle dans l'app. Retirer
+  // une ligne de role_permissions suffit ; aucune liste de rôles côté serveur.
+  it("⑨ les droits sont nommés : retirer notation.daten_lesen au teamleiter → sa part seule", async () => {
+    const korpus = ["20261027040000", "20261027040200", "20261027040300"]
+      .map((v) => fs.readFileSync(path.join(MIG, migrationsListe().find((f) => f.startsWith(v))), "utf8")).join("\n");
+    expect(korpus).not.toMatch(/@dispo|<> 'mitarbeiter'/);
+    expect(await liest(DU.teamleiter, "state:notation")).toBe(true);
+    await q("delete from public.role_permissions where rolle = 'teamleiter' and permission = 'notation.daten_lesen'");
+    try {
+      expect(await liest(DU.teamleiter, "state:notation")).toBe(false);
+      expect(await liest(DU.teamleiter, "state:fuhrpark")).toBe(true);
+    } finally {
+      await q("insert into public.role_permissions (rolle, permission) values ('teamleiter', 'notation.daten_lesen')");
+    }
+    expect(await liest(DU.teamleiter, "state:notation")).toBe(true);
   });
 });
