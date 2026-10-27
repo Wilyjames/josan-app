@@ -504,12 +504,12 @@ async function fileindexZeilenEntfernen(fileIds) {
  *  `sSeriell` — une collision de VERSION se résout en relisant ; un refus de
  *  DROIT (RLS) retombe et se nomme au lieu de passer pour une collision. */
 async function lotSchreiben(paare) {
-  const ergebnisse = await Promise.allSettled(paare.map(([k, v]) => sSet(k, v)));
+  const ergebnisse = await Promise.allSettled(paare.map(([k, v]) => paarSchreiben(k, v))); // 27.10.2026 · audit material n°13 — une valeur-FONCTION s'écrit dans la file de sa clef (`paarSchreiben`, fin de fichier)
   const nochmal = paare.filter((_, i) => ergebnisse[i].status === "rejected");
   // Les reprises partent ENSEMBLE : `sSeriell` sérialise déjà par clef, et deux
   // clefs différentes n'ont rien à s'attendre. Une flotte de refus de droit
   // coûte alors le temps d'UNE reprise, pas la somme de quarante.
-  const zweiter = await Promise.allSettled(nochmal.map(([k, v]) => sSeriell(k, () => sSet(k, v))));
+  const zweiter = await Promise.allSettled(nochmal.map(([k, v]) => (typeof v === "function" ? paarSchreiben(k, v) : sSeriell(k, () => sSet(k, v)))));
   return nochmal
     .map(([k], i) => [k, zweiter[i]])
     .filter(([, r]) => r.status === "rejected")
@@ -736,7 +736,7 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
   //  survit est ce qui appartient au LAGER et se trouve dehors — une dette
   //  materielle, pas une donnee de chantier.
   // ============================================================
-  const material = lese("state:material", {});
+  const materialUmbau = (material, removed) => { // 27.10.2026 · audit material n°13 — la transformation devient une FONCTION : une fois sur la lecture du début (récit, cloche), une fois DANS la file du magasin, sur le magasin relu
   const entfallenAm = new Date().toISOString();
   const posKey = (x) => `${clean(x && x.artikelId)}|${norm(x && x.baustelle)}`;
   const netto = new Map();
@@ -818,9 +818,9 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
   const matNichtErhalten = (material.nichtErhalten || []).filter((x) => {
     const del = hatBaustellenFeld(x, plan); if (del) removed.push(x); return !del;
   });
-  await schreibe("state:material", { ...material, bewegungen: matBew, rueckgaben: matRueck,
+  return { draussenJeBaustelle, wert: { ...material, bewegungen: matBew, rueckgaben: matRueck,
     verbrauch: matVerbrauch, nichtErhalten: matNichtErhalten,
-    vorschlagEntscheidungen: entscheidungen, audit: matAudit });
+    vorschlagEntscheidungen: entscheidungen, audit: matAudit } }; }; const { draussenJeBaustelle } = materialUmbau(lese("state:material", {}), removed); await schreibe("state:material", (frisch) => materialUmbau(frisch || {}, []).wert);
 
   // ============================================================
   //  05.09.2026 · S77 — LA MOITIE DOCUMENTS : « LES PIECES CLASSEES NE
@@ -1365,7 +1365,7 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
     return Object.values(v).every(leerAlsGanzes);
   };
   const unveraendertBleibt = (key, val) => {
-    const alt = geladen.get(key);
+    const alt = geladen.get(key); if (typeof val === "function") val = val(alt === undefined ? null : alt); // audit material n°13 — une valeur-fonction se juge sur la lecture du début
     if (alt === null || alt === undefined) return leerAlsGanzes(val);
     try { return JSON.stringify(alt) === JSON.stringify(val); } catch { return false; }
   };
@@ -2037,4 +2037,27 @@ export async function verwaisteBaustellendatenBereinigen(weeks = [], { wer = "Ad
   queryClient.invalidateQueries();
   if (fehler) throw fehler;
   return { ...ergebnis, namen, kaesten: plan.refs.length, backupAm: backup.erstelltAm };
+}
+
+// ============================================================
+//  27.10.2026 · AUDIT MATERIAL n°13 — `state:material` S'ÉCRIT DANS SA FILE.
+//
+//  La cascade lisait le magasin du module Material AU DÉBUT (`geladen`) et
+//  le réécrivait dans son lot, beaucoup plus tard, par un `sSet` nu : toute
+//  écriture du module passée entre-temps — une Ausgabe ordinaire, sérialisée
+//  par `sSeriell(MATERIAL_KEY)` comme toutes ses portes — était écrasée, ou
+//  défaisait la cascade en réécrivant le magasin d'avant (banc
+//  `src/modules/material/__tests__/audit-mat-13-…`).
+//
+//  Une paire du lot peut donc porter une FONCTION au lieu d'une valeur : elle
+//  est appelée DANS la file de sa clef, sur le magasin relu à l'intérieur — la
+//  file ne sert à rien si l'on y porte l'instantané d'avant (storage.js). Une
+//  valeur ordinaire part comme avant, mot pour mot.
+// ============================================================
+function paarSchreiben(key, wert) {
+  if (typeof wert !== "function") return sSet(key, wert);
+  return sSeriell(key, async () => {
+    const frisch = await sGet(key, null);
+    return sSet(key, wert(frisch));
+  });
 }

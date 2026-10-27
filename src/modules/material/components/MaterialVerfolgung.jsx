@@ -35,7 +35,7 @@ import {
   // 05.09.2026 · S33 (KONF2, 2ᵉ passe) : la condition du chip « 🚪 Empfänger
   // entfernt » vivait en clair ici — elle est devenue une autorité du module,
   // pour qu'un banc mesure CE QUE L'ÉCRAN LIT et non une copie de la règle.
-  empfaengerEntferntAuf,
+  empfaengerEntferntAuf, stornoStand,
   // n°314 : les boîtes qui PROMETTENT un retour lisent la même autorité que
   // la porte qui le plafonne — jamais la quantité de l'écriture d'origine.
   uebergabeUnterwegsMenge, mengeZahl,
@@ -154,7 +154,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   // Bloc 22 : « le matériel retourne AUTOMATIQUEMENT au Lager » — une
   // Übergabe jamais répondue depuis 14 jours est verbuchée fehlgeschlagen
   // (retour documenté, l'Ausgabe reste visible). Une seule fois par id.
-  const fehlschlagGebucht = useRef(new Set());
+  const fehlschlagGebucht = useRef(new Set()); const qrRufe = useRef(new Map()); // 27.10.2026 · audit n°7 — les envois en vol du réglage QR (`qrKategorieRuf`)
   useEffect(() => {
     for (const b of fehlgeschlageneKandidaten(bewegungen, new Date(), 14)) {
       if (fehlschlagGebucht.current.has(b.id)) continue;
@@ -783,7 +783,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
       okLabel: art === "verlust" ? tt("Verlust buchen") : tt("Schaden buchen") });
     if (!t || !t.ok) return;
     try { await mat.verlustBuchen({ artikelId: b.artikelId, art, baustelle: b.baustelle,
-      menge: a.menge, grund: a.grund, wer, rolle: drole,
+      menge: a.menge, grund: a.grund, wer, rolle: drole, einheitNr: b.einheitNr ?? null, // 27.10.2026 · audit n°8 ③ — la ligne d'une unité perd CETTE unité
       empfaenger: clean(t.text) || null,
       empfaengerId: normName(clean(t.text)) === normName(b.empfaenger) ? (b.empfaengerId || null) : null });
       toast && toast(art === "verlust"
@@ -1478,7 +1478,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                         {(admin || darfStorno) && b.typ === "ausgabe" && !b.storniert &&
                           <button className="linkbtn no-print" title={tt("Ausgabe stornieren — Menge kehrt ins Lager zurück, die Buchung bleibt dokumentiert")}
                             onClick={async()=>{
-                              const stand=artikelStand(artById.get(b.artikelId), bewegungen);
+                              const stand=stornoStand(artikelStand(artById.get(b.artikelId), bewegungen), b, bewegungen); // 27.10.2026 · audit n°1 — le chantier vu par CETTE sortie, comme la porte
                               const k=Object.keys(stand.jeBaustelle).find((x)=>normName(x)===normName(b.baustelle));
                               const gesamt=mengeZahl(b.menge);const rueck=Math.min(gesamt, k?stand.jeBaustelle[k]:0);
                               // n°317 — LE REFUS VIENT AVANT LA QUESTION.
@@ -1606,7 +1606,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
         {admin && <div className="mat-qr-settings no-print"><b>◈ {tt("Individuelle QR-Codes je Kategorie")}</b>
           <div className="fns">{tt("Nur aktivierte Kategorien erhalten einen eigenen QR-Code pro physischem Stück, zum Beispiel GMSR 1 bis GMSR 6.")}</div>
           <div className="mat-qr-switches">{kategorien.map((k)=>{const on=!!mat.qrEinzelKategorien?.[k];return <label key={k} className={`mat-qr-switch ${on?"on":""}`}>
-            <input type="checkbox" checked={on} onChange={(e)=>mat.qrEinzelKategorieSetzen(k,e.target.checked,wer)}/>{matKategorieIcon(k)} {tt(matKategorieLabel(k))}</label>;})}</div></div>}
+            <input type="checkbox" checked={on} onChange={(e)=>qrKategorieRuf(qrRufe,mat,k,e.target.checked,wer,toast)}/>{matKategorieIcon(k)} {tt(matKategorieLabel(k))}</label>;})}</div></div>}
         <section className="sec">
           <div className="sec-h"><span className="sec-n">📦</span>
             <span className="sec-t">{tt("ARTIKEL IM LAGER")} ({liste.length})</span></div>
@@ -1689,4 +1689,33 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
       {vorschau && <DateiVorschau file={vorschau} name={vorschau.name} onClose={() => setVorschau(null)} />}
     </div>
   );
+}
+
+// ============================================================
+//  27.10.2026 · AUDIT MATERIAL n°7 (QR) — UN GESTE SUR LA CASE, UNE CLEF.
+//
+//  La porte `qrEinzelKategorieSetzen` reconnaît un second départ du même
+//  geste par la clef de l'ÉMETTEUR (Gate Sweep ① du 24.10) ; la case n'en
+//  envoyait aucune et n'avait pas de verrou : un double déclenchement (double
+//  tap, rebond tactile) écrivait deux décisions à l'audit et au Verlauf.
+//
+//  Le verrou est un REF, posé AVANT le premier await — un `useState` ne se
+//  relit qu'au rendu suivant, et deux départs du même tick le voient encore
+//  ouvert. Il est tenu par geste (catégorie × valeur) : un second départ du
+//  même geste en vol rend le MÊME envoi ; il se relâche au retour, et le geste
+//  suivant frappe sa propre clef. Un refus de la porte se dit (toast), il ne
+//  s'avale pas en promesse rejetée.
+// ============================================================
+export function qrKategorieRuf(rufe, mat, kategorie, aktiv, wer, toast = null) {
+  const schluessel = `${kategorie}:${aktiv ? 1 : 0}`;
+  const offen = rufe.current.get(schluessel);
+  if (offen) return offen;
+  const ruf = (typeof crypto !== "undefined" && crypto.randomUUID)
+    ? crypto.randomUUID() : "qr-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+  const lauf = Promise.resolve()
+    .then(() => mat.qrEinzelKategorieSetzen(kategorie, aktiv, wer, ruf))
+    .catch((e) => { if (toast) toast(tt(e && e.message ? e.message : String(e)), "err"); })
+    .finally(() => { rufe.current.delete(schluessel); });
+  rufe.current.set(schluessel, lauf);
+  return lauf;
 }

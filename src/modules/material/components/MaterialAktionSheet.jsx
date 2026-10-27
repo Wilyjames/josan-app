@@ -14,7 +14,7 @@ import { prepFile, saveFile } from "../../../lib/files.js";
 import { QrCode, druckeQrEtiketten } from "../../../components/QrCode.jsx";
 import { matDeepLink } from "../../../lib/qr.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
-import { artikelStand, matEinheitCode, matKategorieLabel, matKategorieIcon, einheitFehler, rueckgabeFehler, rueckgabeStand } from "../logic.js";
+import { artikelStand, matEinheitCode, matKategorieLabel, matKategorieIcon, einheitFehler, rueckgabeFehler, rueckgabeStand, einheitHalter } from "../logic.js";
 
 export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = [], mitarbeiter = [], wer, mat, onClose, toast,
   vorgabe = null, einheitNr = null, startModus = null, onPlanMengeAendern, onGebucht, geplanteAuf = null }) {
@@ -95,8 +95,8 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
   const rueckgabeSperre = useMemo(() => rueckgabeFehler({ artikel, baustelle, menge }, bewegungen, rueckgabenOffen),
     [artikel, baustelle, menge, bewegungen, rueckgabenOffen]);
   // Le refus d'UNITÉ passe devant celui de MENGE — même ordre qu'à la sortie.
-  const rueckgabeWarnung = einheitRueckgabeFehler
-    ? tt(einheitRueckgabeFehler)
+  const einheitBsFehler = einheitRueckgabeFehler || (modus === "rueckgabe" ? einheitFehler({ artikel, artikelId: artikel.id, einheitNr, typ: "rueckgabe", baustelle }, bewegungen) : null); const rueckgabeWarnung = einheitBsFehler // 27.10.2026 · audit n°8 ① — le chantier CHOISI est jugé aussi
+    ? tt(einheitBsFehler)
     : (rueckgabeSperre
       ? `${tt(rueckgabeSperre)}: ${tt("gewählt")} ${mengeNum}, ${tt("möglich")} ${rueckgabeMoeglich}, ${tt("zu viel")} ${Math.round((mengeNum - rueckgabeFrei.frei) * 100) / 100}.`
       : null);
@@ -265,7 +265,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
               <button className="btn-ghost" disabled={!draussenListe.length || !!einheitRueckgabeFehler}
                 title={einheitRueckgabeFehler ? tt(einheitRueckgabeFehler)
                   : (!draussenListe.length ? tt("Von diesem Artikel ist nichts draußen") : "")}
-                onClick={() => { setModus("rueckgabe"); setBaustelle(draussenListe[0] ? draussenListe[0][0] : ""); setMenge(einheitNr ? "1" : ""); }}>↩ {tt("Zurücknehmen (zurück ins Lager)")}</button>
+                onClick={() => { setModus("rueckgabe"); setBaustelle(einheitNr && einheitHalter(artikel.id, einheitNr, bewegungen) ? einheitHalter(artikel.id, einheitNr, bewegungen).baustelle : (draussenListe[0] ? draussenListe[0][0] : "")); /* 27.10.2026 · audit n°8 ① — une unité s'ouvre sur SON chantier */ setMenge(einheitNr ? "1" : ""); }}>↩ {tt("Zurücknehmen (zurück ins Lager)")}</button>
             </div>
           </>)}
 

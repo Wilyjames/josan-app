@@ -31,7 +31,7 @@
 //  LES ANCRES. Chaque zone et chaque geste porte un `data-anker` stable ;
 //  la liste et la recette sont dans le rapport (registre F7).
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
@@ -193,7 +193,7 @@ export default function MaterialLageVerbrauch({
   const [neu, setNeu] = useState({ schluessel: "", menge: "" });
   const [fehler, setFehler] = useState("");
   // BUGS-947 · S170-8 — le drapeau d'occupation de la buchung.
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(false); const sendung = useRef(null); // 27.10.2026 · audit n°9 — l'envoi en vol et SA clef d'événement
   const [stornoId, setStornoId] = useState("");
   const [stornoGrund, setStornoGrund] = useState("");
 
@@ -210,9 +210,9 @@ export default function MaterialLageVerbrauch({
     // pendant toute l'attente de `onVerbrauchBuchen`, donc un double clic
     // bookait la consommation DEUX fois. Le formulaire ne se vide qu'apres le
     // retour, ce qui laissait la fenetre grande ouverte.
-    if (busy) return;
+    if (busy) return; if (sendung.current) return; sendung.current = verbrauchEreignisId(); // 27.10.2026 · audit n°9 — le ref AVANT le premier await, et une clef par envoi
     setBusy(true);
-    try { await buchenJetzt(); } finally { setBusy(false); }
+    try { try { await buchenJetzt(); } finally { sendung.current = null; } } finally { setBusy(false); }
   };
   const buchenJetzt = async () => {
     setFehler("");
@@ -231,7 +231,7 @@ export default function MaterialLageVerbrauch({
     try {
       await onVerbrauchBuchen({ artikelId: gewaehlt.artikelId, name: gewaehlt.name,
         menge: neu.menge, einheit: gewaehlt.einheit, schicht,
-        geplant: gewaehlt.geplant });
+        geplant: gewaehlt.geplant, ereignisId: sendung.current });
       setNeu({ schluessel: "", menge: "" });
     } catch (e) { setFehler(e && e.message ? e.message : String(e)); }
   };
@@ -470,4 +470,20 @@ export default function MaterialLageVerbrauch({
       )}
     </section>
   );
+}
+
+// ============================================================
+//  27.10.2026 · AUDIT MATERIAL n°9 — UNE CLEF D'ÉVÉNEMENT PAR ENVOI.
+//
+//  Sans `ereignisId`, la porte reconnaît un événement à son CONTENU (article,
+//  Schicht, Menge, acteur — `ereignisSchluessel`, bewegung.js) : une vraie
+//  seconde pose identique était rendue comme la première, et le bilan perdait
+//  la moitié de ce qui avait été posé (banc `audit-mat-09-…`). La clef est
+//  frappée par l'ÉMETTEUR, une fois par envoi, et elle voyage avec lui : la
+//  file qui rejoue retrouve l'enregistrement, un second envoi est un fait.
+// ============================================================
+export function verbrauchEreignisId() {
+  return (typeof crypto !== "undefined" && crypto.randomUUID)
+    ? "vb-" + crypto.randomUUID()
+    : "vb-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 }
