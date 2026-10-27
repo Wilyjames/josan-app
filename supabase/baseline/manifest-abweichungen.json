@@ -402,6 +402,15 @@
       "koerper:kvs_elkontrolle(p_alt text, p_neu text, p_version bigint, p_key text)",
       "koerper:kvs_elkontrolle_paritaet()",
       "spalte:einsatz_kontrollen.kv_version"
+    ],
+    "20261027000900": [
+      "funktion:kvs_fuelwk(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_fuelwk_paritaet()",
+      "funktion:kvs_zahl(p jsonb)",
+      "koerper:kvs_fuelwk(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_fuelwk_paritaet()",
+      "koerper:kvs_zahl(p jsonb)",
+      "spalte:kraftstoff_wochen.kv_version"
     ]
   }
 }

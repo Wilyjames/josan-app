@@ -196,9 +196,9 @@ Proposition d'ordre (rien n'est construit sans accord) :
 3. `fuhrpark`, après avoir choisi l'écrivain unique de `fahrzeuge`.
 4. `personalakte`, après la décision sur les pièces et `trg_60_planbar`.
 
-## Stufe C — hébergement, matériel, heures réelles, disponibilités, demandes d'absence, retours WhatsApp, contrôles EL (branche `fix/w2-kv3`, livré le 27.10)
+## Stufe C — hébergement, matériel, heures réelles, disponibilités, demandes d'absence, retours WhatsApp, contrôles EL, carburant de la semaine (branche `fix/w2-kv3`, livré le 27.10)
 
-Sept miroirs, interrupteur **AUS**, aucune donnée changée, aucune lecture déplacée :
+Huit miroirs, interrupteur **AUS**, aucune donnée changée, aucune lecture déplacée :
 
 | Migration | Clé → table(s) | Ce qui est copié |
 |---|---|---|
@@ -209,6 +209,7 @@ Sept miroirs, interrupteur **AUS**, aucune donnée changée, aucune lecture dép
 | `20261027000600_kvs_antraege` | `state:antraege` → `abwesenheit_antraege` (neuve, `betrieb` comme la clé) | une ligne par demande ; typ/art/status/von/bis en colonnes ; l'homme n'est nommé que par son nom → NON résolu (le nom n'est pas une clé), reste dans `daten` |
 | `20261027000700_kvs_warueck` | `state:warueck` → `whatsapp_rueckmeldungen` (existante, 0 ligne, `betrieb`) | la correspondance de la reprise `uebernahme_rueckmeldungen`, plus une colonne `daten` (l'enum de `quelle` n'a pas « telefon ») ; homme résolu par le nom SEULEMENT s'il est unique ; la décision déjà prise côté client est copiée sous `josan.intern`, valeur rendue ensuite |
 | `20261027000800_kvs_elkontrolle` | `state:elkontrolle` → `einsatz_kontrollen` (existante, 0 ligne, `betrieb`) | la correspondance de la reprise ; seules les deux décisions (`bestaetigt`, `abgeschlossen`) font une ligne, un état dérivé la retire |
+| `20261027000900_kvs_fuelwk` | `state:fuelwk` → `kraftstoff_wochen` + `kraftstoff_tageskosten` (existantes, 0 ligne, `betrieb`) | le dessin de la table : km, l → liter, eur, n → anzahl, fails → ohne_route… ; chaque jour de `proTag` → une ligne ; une semaine changée est réécrite en entier |
 
 Écarts au concept ci-dessus, et pourquoi :
 - **classe `referenz`, pas `betrieb`** : la sortie d'usine ne vide pas ces clés

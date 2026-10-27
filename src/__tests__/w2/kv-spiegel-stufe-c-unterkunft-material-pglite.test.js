@@ -26,7 +26,10 @@
 //     décision copiée, josan.intern RENDU à sa valeur dans la transaction ;
 //     un homonyme n'est pas résolu ; aucune cloche n'est émise ;
 //   ⑪ elkontrolle (20261027000800, state:elkontrolle → einsatz_kontrollen) :
-//     les deux décisions font une ligne, un état dérivé la retire ; parité 0.
+//     les deux décisions font une ligne, un état dérivé la retire ; parité 0 ;
+//   ⑫ fuelwk (20261027000900, state:fuelwk → kraftstoff_wochen + tageskosten) :
+//     la semaine et ses jours, un jour retiré part, la semaine retirée emporte
+//     ses jours ; parité 0.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
@@ -277,5 +280,32 @@ describe("Plan KV · Stufe C, elkontrolle → einsatz_kontrollen", () => {
     await db.exec("delete from public.einsatz_kontrollen");
     const r = (await eins("select public.kv_spiegel_angleichen('elkontrolle', true) r")).r;
     expect(r.paritaet).toMatchObject({ kv: 1, tabelle: 1, fehlt: 0 });
+  });
+});
+
+describe("Plan KV · Stufe C, fuelwk → kraftstoff_wochen + kraftstoff_tageskosten", () => {
+  const W = { km: 120, l: 9.6, eur: 17.28, n: 3, fails: 1, undatiert: 0, proTagVollstaendig: true, ts: "2026-11-09T08:00:00Z",
+    proTag: { "2026-11-02": { km: 80, l: 6.4, eur: 11.52, n: 2 }, "2026-11-03": { km: 40, l: 3.2, eur: 5.76, n: 1 } } };
+  const tage = async () => (await q("select to_char(tag, 'YYYY-MM-DD') tag, km::float km from public.kraftstoff_tageskosten order by 1"));
+  it("⑫ semaine et jours posés, jour retiré, semaine retirée, parité 0", async () => {
+    await kv("state:fuelwk", { "02.11-08.11.26": { ...W, km: 1 } });
+    expect(await tage()).toEqual([]);
+    await schalter({ fuelwk: "an" });
+    await kv("state:fuelwk", { "02.11-08.11.26": W });
+    const w = await eins("select km::float, liter::float, eur::float, anzahl, ohne_route from public.kraftstoff_wochen where woche_tag = '02.11-08.11.26'");
+    expect(w).toEqual({ km: 120, liter: 9.6, eur: 17.28, anzahl: 3, ohne_route: 1 });
+    expect(await tage()).toEqual([{ tag: "2026-11-02", km: 80 }, { tag: "2026-11-03", km: 40 }]);
+    expect(await paritaet("fuelwk")).toMatchObject({ kv: 1, tabelle: 1, fehlt: 0, abweichend: 0, ueberzaehlig: 0, tage_kv: 2, tage_tabelle: 2 });
+
+    await kv("state:fuelwk", { "02.11-08.11.26": { ...W, km: 80, proTag: { "2026-11-02": W.proTag["2026-11-02"] } } });
+    expect(await tage()).toEqual([{ tag: "2026-11-02", km: 80 }]);
+    await kv("state:fuelwk", { "09.11-15.11.26": { ...W, proTag: {} } });
+    expect(await tage()).toEqual([]);
+    expect((await eins("select count(*)::int n from public.kraftstoff_wochen")).n).toBe(1);
+
+    await db.exec("update public.kraftstoff_wochen set km = 0");
+    expect((await paritaet("fuelwk")).abweichend).toBe(1);
+    const r = (await eins("select public.kv_spiegel_angleichen('fuelwk', true) r")).r;
+    expect(r.paritaet).toMatchObject({ kv: 1, tabelle: 1, fehlt: 0, abweichend: 0, ueberzaehlig: 0 });
   });
 });
