@@ -287,11 +287,13 @@ const dispoMit = (key) => ALLE_PROFILE.filter((d) => M.lesbar[d][key]);
 // (santé masquée, Inhaber) et diagnose (config.write = écriture, la vue s'ouvre nurLesen).
 const A7_GEWOLLT = { qm: ["diagnose", "medizinisch"] };
 // 27.10.2026 (R3.2, 3b7963886) — A12 : qm garde les menus Lohn (ansicht.*) mais plus aucun lohn.* (coordination :
-// « personenbezogene Ganz-Zeilen-Rechte für QM ausnehmen ») — menu sans donnée, l'agrégat state:lohnkosten compris.
+// « personenbezogene Ganz-Zeilen-Rechte für QM ausnehmen »). DÉCISION (coordination) : les pages Lohn par personne
+// restent SANS donnée (un avis à la place, voulu) ; l'AGRÉGAT state:lohnkosten se lit comme le statistiker.
 const A12_QM_LOHN = ["lohnauto", "loehne", "lohn", "lohnmonat"];
 const A12_KV = ["qm:lohnauto state:buero", "qm:lohnauto state:nachweis", "qm:loehne state:lohnkonfig", "qm:loehne state:nachweis",
   "qm:statkosten state:lohnkosten", "qm:lohn state:lohnfreigabe", "qm:lohn state:lohnkonfig", "qm:lohn state:nachweis",
   "qm:lohnmonat state:lohnfreigabe", "qm:lohnmonat state:nachweis"];
+const A12_AGGREGAT = ["qm:statkosten state:lohnkosten"];
 const BEKANNT_A7 = { qm: [...A12_QM_LOHN, "diagnose", "medizinisch"] };
 // 27.10.2026 (R3.2, 3b7963886) — coordination : qm garde dokumentation/koordination (Audit-Probe, Nachfassen), pas
 // dokument-senden ; dokumentation.write est le droit de la TABLE miroir — qm écrit la clé KV (schreiben.dokumentation).
@@ -343,9 +345,9 @@ describe("W4 · les 16 rôles contre Release 3.2", () => {
   it("③ aucun menu dont le serveur refuse la donnée (KV) — les 15 profils, hors A11 et A12", () => {
     expect(kvFehlt()).toEqual([...A12_KV, ...BEKANNT_A11]);
   });
-  it.fails("A12 · mittel : qm-Menüs Lohn/Lohnmonat/Löhne/Lohnauto/Statkosten nur mit Daten (oder ohne Menü)", () => {
-    expect(kvFehlt().filter((x) => !BEKANNT_A11.includes(x))).toEqual([]);
-    expect(menueOhneTabelle().qm.filter((v) => !A7_GEWOLLT.qm.includes(v))).toEqual([]);
+  it.fails("A12 · mittel : qm liest das Aggregat state:lohnkosten (Statkosten) wie der Statistiker", () => {
+    expect(M.lesbar.qm["state:lohnkosten"]).toBe(true);
+    expect(kvFehlt().filter((x) => A12_AGGREGAT.includes(x))).toEqual([]);
   });
   // 27.10.2026 — le rendu est prouvé par w4-diagnose-sicherung-nur-admin.test.jsx ; ici, l'ancre dans la vue.
   it("A11 · niedrig : qm-Diagnose (nurLesen) sagt « nur für den Administrator » statt « keine Sicherung »", () => {
