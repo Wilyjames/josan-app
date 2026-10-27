@@ -46,12 +46,12 @@ const UHR = new Date(arg("uhr", "2026-12-10T09:00:00+01:00"));
 const ANSICHTEN = [
   { menue: "Lohn", tabSel: ".lohn-bar .seg2 button", tabs: ["Lohn-Monat", "Mitarbeiter-Verlauf", "Nachweis", "Büro", "Abzüge", "Klärung", "Konditionen"] },
   { menue: "Lohnabrechnungen" },
-  { menue: "Lohn-Monat" },
+  { menue: "Lohn-Monat", tabSel: "main.main .seg2 button", tabs: ["Alle Mitarbeiter", "Mitarbeiter-Verlauf", "Zuschläge & Feiertage", "Zeiterfassung"] },
   { menue: "Stundenlöhne" },
   { menue: "Bestätigungen" },
   { menue: "Durchführung", tabSel: "[data-anker=df-volet] button", tabs: ["Durchführungs-Board", "Zeiterfassung"] },
   { menue: "Anträge" },
-  { menue: "Abwesenheiten" },
+  { menue: "Abwesenheiten", tabSel: "[data-anker=abw-volet] button", tabs: ["-", "Zeiterfassung"] },
 ];
 
 if (flag("neu-bauen") || !fs.existsSync(path.join(DIST, "index.html"))) {
@@ -88,7 +88,7 @@ const NAV = "nav.side-nav button, nav.side-nav a";
 const ZUSTAND = () => {
   const m = document.querySelector("main.main") || document.body;
   const t = m.innerText || "";
-  return { len: t.length, kopf: t.slice(0, 200), busy: m.querySelectorAll(".skel,[aria-busy=true]").length, zeilen: m.querySelectorAll("tr").length, knoten: m.getElementsByTagName("*").length };
+  return { len: t.length, kopf: t.slice(0, 200), busy: m.querySelectorAll(".skel,[aria-busy=true]").length, zeilen: m.querySelectorAll("tr").length, platz: m.querySelectorAll("[data-platzhalter]").length, knoten: m.getElementsByTagName("*").length };
 };
 const norm = (t) => t.replace(/\b\d{1,2}:\d{2}(:\d{2})?\b/g, "hh:mm").replace(/vor \d+ (Sek|Min|Std)\.?\w*/g, "vor n").replace(/[ \t]+/g, " ");
 
@@ -161,6 +161,7 @@ async function messen(drole, texte, nurBoot = false) {
     const t0 = performance.now();
     const ok = await tun();
     if (!ok) { zeilen.push({ ansicht: name, fehlt: true }); return; }
+    if (process.env.BANK_EVAL) { await page.waitForTimeout(Number(process.env.BANK_EVAL_MS || 200)); console.error("    [eval]", name, JSON.stringify(await page.evaluate(process.env.BANK_EVAL).catch((e) => String(e))).slice(0, 1500)); }
     const s = await stabil(page, () => offen, () => letzteAntwort, t0, 30000, vor);
     const lt = await page.evaluate(() => window.__lt || []);
     if (arg("profil")) { const { profile } = await cdp.send("Profiler.stop"); fs.mkdirSync(arg("profil"), { recursive: true });
@@ -172,9 +173,27 @@ async function messen(drole, texte, nurBoot = false) {
       req: neu.length, kb: Math.round(neu.reduce((a, x) => a + x.b, 0) / 1024), schreib: neu.filter((x) => x.schreibt).map((x) => `${x.m} ${x.k}`),
       zeilen: s.zustand.zeilen, knoten: s.zustand.knoten,
       top: Object.entries(proKey).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, b]) => k + " " + Math.round(b / 1024) + "KB") };
+    // Interaction : focus sur trois cases de saisie (Zeiterfassung, `data-zelle`) —
+    // du geste au prochain dessin. Une case focalisée re-rend la ligne, pas l'écran.
+    z.klick_ms = await page.evaluate(async () => {
+      const zellen = [...document.querySelectorAll("main.main [data-zelle]")];
+      if (!zellen.length) return null;
+      let max = 0;
+      for (const el of [zellen[0], zellen[Math.min(4, zellen.length - 1)], zellen[Math.min(8, zellen.length - 1)]]) {
+        const t = performance.now();
+        el.focus(); el.click();
+        await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
+        max = Math.max(max, performance.now() - t);
+      }
+      return Math.round(max);
+    }).catch(() => null);
     zeilen.push(z);
+    // --texte : SichtbarZeilen pose toutes ses lignes à l'impression ; le texte
+    // compare donc la vue ENTIÈRE. Ce passage-là ne sert qu'au texte (les lignes
+    // restent posées ensuite) : ses temps ne se lisent pas.
+    if (texte) { await page.evaluate(() => window.dispatchEvent(new Event("beforeprint"))); await stabil(page, () => offen, () => letzteAntwort, performance.now(), 8000); }
     if (texte) texte[drole + " · " + name] = norm(await page.evaluate(() => (document.querySelector("main.main") || document.body).innerText));
-    console.error(`  ${drole} ${name}: erst ${z.erst_ms} · bereit ${z.bereit_ms} ms · lt_max ${z.lt_max} · ${z.req} req ${z.kb} KB · ${z.zeilen} Zeilen${z.schreib.length ? " · SCHREIB " + z.schreib.join(",") : ""}`);
+    console.error(`  ${drole} ${name}: erst ${z.erst_ms} · bereit ${z.bereit_ms} ms · lt_max ${z.lt_max} · klick ${z.klick_ms} · ${z.req} req ${z.kb} KB · ${z.zeilen} Zeilen${z.schreib.length ? " · SCHREIB " + z.schreib.join(",") : ""}`);
   };
   for (const a of ANSICHTEN) {
     const da = await page.evaluate(({ sel, t }) => [...document.querySelectorAll(sel)].some((x) => (x.innerText || "").trim().split("\n")[0] === t), { sel: NAV, t: a.menue });
@@ -199,7 +218,7 @@ async function stabil(page, offen, letzte, t0, max, vor = null, still = 1500) {
     if (z) {
       zustand = z;
       const s = `${z.len}|${z.busy}|${z.zeilen}|${z.kopf}`;
-      if (s !== sig) { sig = s; seit = jetzt; }
+      if (s !== sig) { sig = s; seit = jetzt; if (process.env.BANK_SPUR && vor) console.error(`    [spur] ${Math.round(jetzt - t0)} ms len ${z.len} platz ${z.platz} busy ${z.busy}`); }
       if (vor && erst == null && !z.busy && (z.len !== vor.len || z.kopf !== vor.kopf)) erst = Math.round(jetzt - t0);
     }
     const ruhe = Math.max(seit, letzte());
@@ -222,8 +241,8 @@ const alle = {}; const texte = arg("texte") ? {} : null;
 for (const r of ROLLEN) { console.error(`[${r}]`); alle[r] = await messen(r, texte); }
 if (arg("json")) fs.writeFileSync(arg("json"), JSON.stringify({ rtt: RTT, cpu: CPU, uhr: UHR.toISOString(), alle }, null, 1));
 if (texte) fs.writeFileSync(arg("texte"), JSON.stringify(texte, null, 1));
-console.log("\nRolle".padEnd(9) + "Ansicht".padEnd(42) + "erst".padStart(7) + "bereit".padStart(8) + "lt_max".padStart(8) + "req".padStart(5) + "KB".padStart(7) + "Zeilen".padStart(8) + "  schreib");
+console.log("\nRolle".padEnd(9) + "Ansicht".padEnd(42) + "erst".padStart(7) + "bereit".padStart(8) + "lt_max".padStart(8) + "req".padStart(5) + "KB".padStart(7) + "Zeilen".padStart(8) + "klick".padStart(7) + "  schreib");
 for (const [r, zs] of Object.entries(alle)) for (const z of zs)
-  console.log(r.padEnd(8) + z.ansicht.slice(0, 41).padEnd(42) + String(z.erst_ms ?? "-").padStart(7) + String(z.bereit_ms ?? "∞").padStart(8) + String(z.lt_max ?? "").padStart(8) + String(z.req ?? "").padStart(5) + String(z.kb ?? "").padStart(7) + String(z.zeilen ?? "").padStart(8) + "  " + ((z.schreib || []).length ? z.schreib.join(",") : (z.fehlt ? "FEHLT" : "0")));
+  console.log(r.padEnd(8) + z.ansicht.slice(0, 41).padEnd(42) + String(z.erst_ms ?? "-").padStart(7) + String(z.bereit_ms ?? "∞").padStart(8) + String(z.lt_max ?? "").padStart(8) + String(z.req ?? "").padStart(5) + String(z.kb ?? "").padStart(7) + String(z.zeilen ?? "").padStart(8) + String(z.klick_ms ?? "-").padStart(7) + "  " + ((z.schreib || []).length ? z.schreib.join(",") : (z.fehlt ? "FEHLT" : "0")));
 server.close();
 await db.close();
