@@ -146,7 +146,6 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `sonder.gewinn_sehen` Gewinn je Woche sehen | sonder | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `sonder.werksreset` Werksreset, Demo-Welt und Sicherung zurückspielen | sonder | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `sonder.uk_suche_sehen` Unterkunft: Suchaufgaben sehen | sonder | ✓ | · | · | · | ✓ | · | · | · | · | · | · | · | · | · | · | · |
-| `schreiben.baustellenkontrolle` Baustellenkontrolle | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | · | · | · | · | · | ✓ | · |
 | `abschluss.write` abschluss.write | schreiben | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
 | `anschlaege.write` anschlaege.write | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | · | · |
 | `antraege.sonstige.write` antraege.sonstige.write | schreiben | ✓ | · | · | ✓ | · | · | · | · | ✓ | · | · | ✓ | · | · | · | · |
@@ -401,7 +400,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `notation.daten_lesen` Notation vollständig lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `verlauf.alle_lesen` Verlauf aller lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 
-Summe je Rolle: Admin 296 · GF 270 · TL 165 · EL 139 · UK 53 · FG 54 · Stat 72 · PM 52 · Lohn 88 · KS 68 · FP 68 · Verw 104 · Mat 52 · LN 70 · QM 141 · MA 0 (von 296).
+Summe je Rolle: Admin 295 · GF 269 · TL 164 · EL 138 · UK 53 · FG 54 · Stat 72 · PM 52 · Lohn 87 · KS 68 · FP 68 · Verw 104 · Mat 52 · LN 70 · QM 140 · MA 0 (von 295).
 <!-- <<< W4-ROLLEN-TABELLE -->
 
 ## 9. Smoke Staging 16 Rollen (27.10.2026): Menü sichtbar, Ansicht „Keine Berechtigung“
@@ -449,7 +448,7 @@ Weitere Punkte der Rollen-Prüfung (Koordination 27.10.2026, „A5, A9, A10: JA,
   * QM schreibt in seinen Bereichen `qm_freigabe`, `nichtkonformitaet`, `nichtkonformitaet_massnahme`, `nichtkonformitaet_melden`, `akte` (Audit-Probe, Nachweis-Paket), `audit_mappe` und `nachfassen`.
   * Es bleiben die eigenen Kommunikations-Quittungen: `nachrichten`, `meldungen`, `lesequittung`, `berichte_lesen`.
   * Entzogen werden `ln_anforderung`, `dokumentation`, `koordination` und `dokument-senden` (030300 ③).
-  * **Entschieden 27.10.2026 (Koordinator/Inhaber):** QM behält die Baustellenkontrollen, bekommt aber NICHT `durchfuehrung`. Gemessen: `schreiben.akte` haben alle 15 Profile — „je → akte“ hätte die Kontrolle für alle geöffnet. Umsetzung: eigener Bereich `schreiben.baustellenkontrolle` = heutige `durchfuehrung`-Halter (Administrator, GF, Einsatzleiter, Teamleiter, Lohn) + QM; `kontrolleRepository` wacht mit `torWache("baustellenkontrolle")`, Server-Matrix `state:elkontrolle → baustellenkontrolle` (Migration 20261028030600). Bank ⑨b: QM erlaubt (ohne durchfuehrung), Kraftstoff verweigert, Teamleiter erlaubt.
+  * **Baustellenkontrolle (Inhaber 27.10.2026: „QM behält Baustellenkontrollen, QM bekommt NICHT durchfuehrung“):** Korrektur nach Messung (Wortlaut 236 / 250 ⑤): Die Baustellenkontrolle ist das Phase-C-Schirm der Akte — Knopf für alle Profile, „ouvrir la Kontrolle n’est PAS un domaine“; sie schreibt über `akte` (QM hat es), das Abzeichnen eines Checklisten-Punktes über `projekte`. `kontrolleRepository` (`state:elkontrolle`, `durchfuehrung`) ist die Präsenzkontrolle des Einsatzleiters — NICHT die Baustellenkontrolle. Der zwischenzeitliche Bereich `schreiben.baustellenkontrolle` (030600) ist deshalb zurückgenommen. Offen: QM ohne `projekte` kann Checklisten-Punkte nicht abzeichnen.
   * **Personalakte für QM (Inhaber, 27.10.2026, r32):** „LESEN, aber OHNE € und OHNE Gesundheit“. `personal.select` gibt heute die ganze Zeile `state:personalakte` — QM bekommt es daher NICHT (030300 ② Ausnahme + Löschen). Die Projektion (Akte ohne €/Gesundheit, eigenes Recht) baut RLS-Lesen in ihrer Lesematrix; danach wird QM mit diesem Recht gesät.
   * **A7-Rest „Alle Aufgaben“ (todosall):** `todos.uebersicht` ist KEIN Leserecht (gibt auch UPDATE auf alle Aufgaben und Schreiben in den fünf Tochtertabellen). Daher eigenes Leserecht `todos.alle_lesen` (Migration 20261028030700): nur die SELECT-Policies von `todos` und Töchtern nehmen es an; gekoppelt an das Menü `todosall`. Bank ⑨c: Menü-Halter = Leserecht-Halter, QM liest fremde Aufgabe, ändert sie nicht.
   * **A11 Diagnose (QM, nurLesen):** der Server verbirgt `backup:*` (config.write); die Ansicht sagt jetzt „Inhalt nur für den Administrator“ statt „—“. Bank: w4-diagnose-sicherung-nur-admin.
@@ -512,7 +511,7 @@ Inhaber (über die Koordination, 27.10.2026): Der Administrator stellt je Profil
 | System | Speicher (`speicher`) | `ln.select` | — | — (nur Lesen) |
 | Kommunikation | WhatsApp (`wa`) | `whatsapp.select` | — | — (nur Lesen) |
 | Kommunikation | Bestätigungen (`unbest`) | `durchfuehrung.select` | — | `schreiben.bestaetigung` |
-| Kommunikation | Durchführung (`durchfuehrung`) | `durchfuehrung.select` | — | `schreiben.durchfuehrung`, `schreiben.baustellenkontrolle` |
+| Kommunikation | Durchführung (`durchfuehrung`) | `durchfuehrung.select` | — | `schreiben.durchfuehrung` |
 | Kommunikation | Mitteilungen (`msgs`) | `mitteilungen.select` | — | `schreiben.nachrichten` |
 | Kommunikation | Anträge (`antr`) | — | — | `schreiben.antraege` |
 | Kommunikation | Abwesenheiten (`abwesenheiten`) | — | — | `schreiben.abwesenheit` |

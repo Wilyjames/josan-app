@@ -211,7 +211,7 @@ describe("W4 — alle 16 Rollen vollständig eingerichtet", () => {
     expect(rows.some((x) => x.rolle === "einsatzleiter" && x.permission === "lohn.saetze_lesen"), "A5 : EL sans taux").toBe(false);
     // Inhaber 27.10.2026 : « QM behält seine eigenen QM-Schreibgesten laut Wortlaut 287 … Schreiben NUR diese QM-Bereiche ».
     expect([...qm].filter((p) => p.startsWith("schreiben.")).sort()).toEqual([
-      "schreiben.akte", "schreiben.audit_mappe", "schreiben.baustellenkontrolle", "schreiben.berichte_lesen", "schreiben.lesequittung",
+      "schreiben.akte", "schreiben.audit_mappe", "schreiben.berichte_lesen", "schreiben.lesequittung",
       "schreiben.meldungen", "schreiben.nachfassen", "schreiben.nachrichten", "schreiben.nichtkonformitaet",
       "schreiben.nichtkonformitaet_massnahme", "schreiben.nichtkonformitaet_melden", "schreiben.qm_freigabe"]);
     const QM = uid(ROLLEN.indexOf("qualitaetsmanagement"));
@@ -222,22 +222,14 @@ describe("W4 — alle 16 Rollen vollständig eingerichtet", () => {
   });
 
   // Inhaber 27.10.2026 (coordination) : « QM behält Baustellenkontrollen, QM bekommt NICHT durchfuehrung ».
-  // Domaine propre (030600) : schreiben.akte (15 profils) l'aurait ouverte à tous.
-  it("⑨b Baustellenkontrolle: QM erlaubt, ohne durchfuehrung; Kraftstoff verweigert; Teamleiter weiter erlaubt", async () => {
-    const urteil = async (r) => (await als(r, uid(ROLLEN.indexOf(r)), () => q(`select public.hat_recht('schreiben.baustellenkontrolle') as k,
+  // La Baustellenkontrolle (Wortlaut 236/250 ⑤, écran Phase C de l'Akte) s'écrit par `akte` — QM l'a ;
+  // `kontrolleRepository` (state:elkontrolle, durchfuehrung) est la Präsenzkontrolle de l'Einsatzleiter.
+  it("⑨b Baustellenkontrolle: QM schreibt über die Akte, ohne durchfuehrung", async () => {
+    const urteil = async (r) => (await als(r, uid(ROLLEN.indexOf(r)), () => q(`select public.hat_recht('schreiben.akte') as a,
       public.hat_recht('schreiben.durchfuehrung') as d`)))[0];
-    expect(await urteil("qualitaetsmanagement")).toEqual({ k: true, d: false });
-    expect(await urteil("kraftstoff")).toEqual({ k: false, d: false });
-    expect(await urteil("teamleiter")).toEqual({ k: true, d: true });
-    expect((await q("select bereich from public.app_state_schreibmatrix where grundschluessel = 'state:elkontrolle'")).map((x) => x.bereich))
-      .toEqual(["baustellenkontrolle"]);
-    // le client : la porte de kontrolleRepository juge ce domaine, sur la même table
-    expect(fs.readFileSync("src/modules/durchfuehrung/kontrolle.js", "utf8")).toMatch(/wache: torWache\("baustellenkontrolle"\)/);
-    setRechteZeilen(await zeilen());
-    expect(["qm", "teamleiter", "kraftstoff"].map((d) => darfSchreiben("baustellenkontrolle", d, schreibRechteAktuell())))
-      .toEqual([true, true, false]);
-    expect(darfSchreiben("durchfuehrung", "qm", schreibRechteAktuell())).toBe(false);
-    setRechteZeilen([]);
+    expect(await urteil("qualitaetsmanagement")).toEqual({ a: true, d: false });
+    expect(await urteil("teamleiter")).toEqual({ a: true, d: true });
+    expect(fs.readFileSync("src/modules/durchfuehrung/kontrolle.js", "utf8")).toMatch(/wache: torWache\("durchfuehrung"\)/);
   });
 
   // A7 (Rollen-Prüfung, 27.10.2026) : « qm sieht Menü todosall ohne Leserecht ». todos.uebersicht écrit

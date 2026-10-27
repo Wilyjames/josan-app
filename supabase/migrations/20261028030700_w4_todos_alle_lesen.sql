@@ -12,8 +12,9 @@
 -- Le couplage menu → droit (rechteModulKarte todosall, ansicht_rechte) le
 -- sème déjà sur chaque porteur de ansicht.todosall (030200) ; ici, idempotent,
 -- la même chose pour une base où 030200 a déjà tourné.
--- ROLLBACK : rejouer todos_select de 20260718400000 et la boucle J.5 de
---   20260912220000 ; delete from public.role_permissions where permission = 'todos.alle_lesen';
+-- Forme A03 (20261026200600) : le rôle du propriétaire se compare à l'UNION
+-- des rôles du compte (aktuelle_rollen), jamais à jwt_rolle() seul.
+-- ROLLBACK : retirer « or authorize('todos.alle_lesen') » des cinq+une policies ; delete from public.role_permissions where permission = 'todos.alle_lesen';
 -- =============================================================================
 
 insert into public.ansicht_rechte (ansicht, permission) values ('todosall', 'todos.alle_lesen')
@@ -29,7 +30,7 @@ create policy todos_select on public.todos
   for select to authenticated
   using (
     besitzer_id = (select auth.uid())
-    or besitzer_rolle::text = (select public.jwt_rolle())
+    or besitzer_rolle::text = any ((select public.aktuelle_rollen())::text[])   -- A03 : union des rôles
     or (select public.authorize('todos.uebersicht'))
     or (select public.authorize('todos.alle_lesen'))
   );
@@ -44,7 +45,7 @@ begin
       'create policy %I on public.%I for select to authenticated using (exists ('
       '  select 1 from public.todos t where t.id = %I.todo_id and ('
       '    t.besitzer_id = (select auth.uid())'
-      '    or t.besitzer_rolle::text = (select public.jwt_rolle())'
+      '    or t.besitzer_rolle::text = any ((select public.aktuelle_rollen())::text[])'
       '    or (select public.authorize(''todos.uebersicht''))'
       '    or (select public.authorize(''todos.alle_lesen'')))))',
       t || '_select', t, t);
