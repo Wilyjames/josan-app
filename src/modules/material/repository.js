@@ -1160,12 +1160,12 @@ const kv = {
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = S.bewegungen.find((b) => b.id === id);
     if (!alt) return { id };
-    // 17.09.2026 (Gate Sweep ⑤) — LE MOTIF SE DEMANDE ICI AUSSI. L'ecran l'exige depuis le 04.09
-    // (`MaterialVerfolgung.jsx`, `pflicht: true`) et la porte l'ecrivait sans jamais le reclamer : un
-    // appel direct, un rejeu de file ou un second ecran effacait la preuve d'un mouvement de stock
+    // 17.09.2026 (Gate Sweep ⑤) — LE MOTIF SE DEMANDE ICI AUSSI. L'ecran
+    // l'exige depuis le 04.09 (`MaterialVerfolgung.jsx`, `pflicht: true`) et
+    // la porte l'ecrivait sans jamais le reclamer : un appel direct, un rejeu
+    // de file ou un second ecran effacait la preuve d'un mouvement de stock
     // en laissant « grund: null » au journal.
-    if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht");
-    await monatSperrePruefen(alt.ts, "Buchung löschen"); // 27.10.2026 · audit n°11 — LE MOIS CLOS, comme `inventarLoeschen` (R1-14) : retirer un mouvement réécrit la valeur d'un mois déjà payé
+    if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht"); await monatSperrePruefen(alt.ts, "Buchung löschen"); // 27.10.2026 · audit n°11 — LE MOIS CLOS, comme `inventarLoeschen` (R1-14) : retirer un mouvement réécrit la valeur d'un mois déjà payé
     const audit = [...S.audit, { id: uid(), aktion: "bewegung_geloescht", zielId: id,
       // BUGS-947 · 009 (P3) — le repli fabrique est parti : voir `loeschAkteur`.
       wer: loeschAkteur(wer), grund: clean(grund) || null, ts: new Date().toISOString(), daten: alt }];
@@ -1195,10 +1195,10 @@ const kv = {
     // n'a rien emporte.
     if (!S.bewegungen.length && !(S.rueckgaben || []).length
       && !Object.keys(S.vorschlagEntscheidungen || {}).length)
-      return { anzahl: 0 };
-    for (const m of journalMonate(S)) await monatSperrePruefen(m, "Journal zurücksetzen"); // 27.10.2026 · audit n°11 — CHAQUE mois touché, comme `inventarLoeschen` (R1-14)
+      return { anzahl: 0 }; for (const m of journalMonate(S)) await monatSperrePruefen(m, "Journal zurücksetzen"); // 27.10.2026 · audit n°11 — CHAQUE mois touché, comme `inventarLoeschen` (R1-14)
     const audit = [...S.audit, { id: uid(), aktion: "material_dashboard_zurueckgesetzt",
-      // BUGS-947 · 009 (P3) — meme regle pour la remise a zero du journal, qui est la plus large des deux suppressions.
+      // BUGS-947 · 009 (P3) — meme regle pour la remise a zero du journal,
+      // qui est la plus large des deux suppressions.
       wer: loeschAkteur(wer), grund: clean(grund) || null, ts: new Date().toISOString(), anzahl: S.bewegungen.length }];
     await sSet(MATERIAL_KEY, { ...S, bewegungen: [], rueckgaben: [], vorschlagEntscheidungen: {}, audit });
     // 03.09.2026 — banc SPUR (A10). C'est la suppression la plus large du
