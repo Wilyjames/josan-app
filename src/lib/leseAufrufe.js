@@ -72,13 +72,21 @@ export const BENANNTE_AUSNAHMEN = Object.freeze([
   Object.freeze({ name: "kaskade_wiederaufnahme",
     schluessel: /^(state:kaskade_journal|state:baustelle_delete_audit|rpc\/(baustellen_loeschlauf_oeffnen|baustelle_tabellen_loeschen|baustellen_loeschlauf_schliessen|divergenz_setzen|divergenz_quelle_aufheben)(\[.*\])?)$/,
     jeSchluessel: 1, nurBoot: true }),
+  // Koordinator (27.10.2026) : « Erststart » — les rattrapages uniques d'un monde NEUF (Brett →
+  // Anschläge, Lesungen, conf, Smart-Bilanz, Unterkunft-Entscheidungen, notifv2, naissance des
+  // documents du plan) et leurs traces. Ils ne tournent que si leur marque manque : le banc les
+  // lit au SEUL Vorlauf (session master, monde neuf) ; après lui — le monde de Prod, marques
+  // posées — chaque rôle doit rester à 0. Hors Vorlauf, cette exception ne couvre rien.
+  Object.freeze({ name: "erststart",
+    schluessel: /^(state:anschlaege|state:anschlag_lesungen|state:conf|state:smart-bilanz|state:unterkunft_entscheidungen|state:notifv2|state:eventlog|state:eventlog_stand|rpc\/dokument_setzen\[state:dokumente\])$/,
+    jeSchluessel: 12, nurVorlauf: true }),
 ]);
 
 /** Die Ausnahme, unter die dieser Versuch fällt — oder `null`. `zaehler` = Map je Seitenladung. */
-export function benannteAusnahme(schluessel, { boot = false, zaehler = new Map() } = {}) {
+export function benannteAusnahme(schluessel, { boot = false, vorlauf = false, zaehler = new Map() } = {}) {
   const k = String(schluessel || "");
   for (const a of BENANNTE_AUSNAHMEN) {
-    if (!a.schluessel.test(k) || (a.nurBoot && !boot)) continue;
+    if (!a.schluessel.test(k) || (a.nurBoot && !boot) || (a.nurVorlauf && !vorlauf)) continue;
     const n = (zaehler.get(a.name + "|" + k) || 0) + 1;
     if (n > a.jeSchluessel) return null;
     zaehler.set(a.name + "|" + k, n);

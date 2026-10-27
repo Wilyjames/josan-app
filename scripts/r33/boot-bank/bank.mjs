@@ -91,7 +91,7 @@ class Netz {
   los() { const n = this.warte.shift(); if (n) n(); else this.frei++; }
 }
 
-async function messen(drole, { blockieren = BLOCK } = {}) {
+async function messen(drole, { blockieren = BLOCK, vorlauf = false } = {}) {
   const konto = KONTEN.find((k) => k.drole === drole);
   if (!konto) throw new Error("Rolle unbekannt: " + drole);
   const rest = new PgRest(db, nutzer);
@@ -148,7 +148,7 @@ async function messen(drole, { blockieren = BLOCK } = {}) {
     const e = { k: (bodyKey && m !== "GET" ? k + "[" + bodyKey + "]" : k).slice(0, 90), m, s: Math.round(s), q: Math.round(q), e: t0 ? Math.round(performance.now() - t0) : -1, b: bytes, up: upBytes, db: Math.round(dbMs), st: antwort.status, schreibt, aktion, n: nKeys };
     reqs.push(e);
     const ausnahme = WAECHTER && schreibt ? benannteAusnahme(u.pathname.startsWith("/rest/v1/rpc/") ? "rpc/" + u.pathname.slice(13) + (bodyKey ? "[" + bodyKey + "]" : "") : (bodyKey || k),
-      { boot: aktion === "boot" || aktion === "neustart", zaehler: ladungsZaehler }) : null;
+      { boot: aktion === "boot" || aktion === "neustart", vorlauf, zaehler: ladungsZaehler }) : null;
     if (ausnahme) ausnahmen.push({ ...e, ausnahme });
     else if (schreibt && (antwort.status < 300 || WAECHTER)) schreib.push(e);
     if (schreibt && blockiert) geblockt.push(e);
@@ -266,11 +266,15 @@ async function rundgang(page, zaehler, setzeAktion, schreib, ruhig, reqs) {
 // VORLAUF: ein ungemessener master-Boot bis zur Ruhe. Die frische Welt trägt
 // Einmal-Nachzüge (Brett→Anschläge, Verzeichnis-Eintrag, Register …), die auf
 // Staging längst gelaufen sind; gemessen wird der Dauerzustand.
+let VORLAUF = null;   // R3.4 : le Vorlauf est jugé (erststart seul), voir plus bas
 if (arg("vorlauf", "master") !== "nein") {
-  const v = await messen(arg("vorlauf", "master"), { blockieren: false });   // der Vorlauf trägt die Einmal-Nachzüge: nie gesperrt
+  const v = await messen(arg("vorlauf", "master"), { blockieren: false, vorlauf: true });   // der Vorlauf trägt die Einmal-Nachzüge: nie gesperrt
   console.error(`[vorlauf] ${v.rolle}: Menü ${v.menue_ms} ms, ${v.schreib_ohne_aktion} Schreibvorgänge (Einmal-Nachzüge): ${v.schreib.join(", ")}`);
+  VORLAUF = v;
 }
 const ergebnisse = [];
+// R3.4 · Koordinator : im Wächter zählt der Vorlauf mit — nur die benannte Ausnahme
+// « erststart » (leseAufrufe.js) darf dort schreiben, alles andere ist ein Versuch.
 // R3.4 : --parallel N rôles à la fois (Wächter : 3) ; la base sérialise (pgrest.mjs), l'ordre de sortie reste celui de ROLLEN.
 const PARALLEL = Math.max(1, Number(arg("parallel", WAECHTER ? 3 : 1)));
 const fertig = new Array(ROLLEN.length);
@@ -299,7 +303,13 @@ if (WAECHTER) {
     for (const v of e.versuche || []) je[v] = (je[v] || 0) + 1;
     for (const [v, n] of Object.entries(je)) zeilen.push(`${e.rolle} | ${v} | ${n}`);
   }
-  const summe = ergebnisse.reduce((a, e) => a + (e.versuche || []).length, 0);
+  const vorlaufRest = VORLAUF ? (VORLAUF.versuche || []).length : 0;
+  if (VORLAUF) {
+    console.log(`\nVORLAUF (${VORLAUF.rolle}, frische Welt): Erststart ${(VORLAUF.ausnahmen || []).length}, sonstige Schreibungen ${vorlaufRest}`);
+    for (const a of VORLAUF.ausnahmen || []) console.log("  " + a);
+    for (const x of VORLAUF.versuche || []) console.log("  NICHT ERSTSTART | " + x);
+  }
+  const summe = ergebnisse.reduce((a, e) => a + (e.versuche || []).length, 0) + vorlaufRest;
   console.log(`\nWÄCHTER — Schreibversuche ohne Geste (Boot + 2 Rundgänge, ${ergebnisse.length} Rollen): ${summe}`);
   for (const z of zeilen) console.log("  " + z);
   const ausn = ergebnisse.reduce((a, e) => a + (e.ausnahmen || []).length, 0);
