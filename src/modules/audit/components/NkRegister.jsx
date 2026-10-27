@@ -393,7 +393,10 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
               {!geschlossen
                 ? <Geste anker="nk.geste.zuruecknehmen" wort="Zurückziehen"
                   titel={tt("Diese Maßnahme zurückziehen — mit Grund.")}
-                  bereich={NK_BEREICH.bearbeiten} drole={drole} schreibRechte={schreibRechte} busy={busy}
+                  // R3.3 : la porte `massnahmeZurueckziehen` garde
+                  //  `nichtkonformitaet_massnahme` ; le bouton demandait
+                  //  `nichtkonformitaet` et restait ferme a l Einsatzleitung.
+                  bereich={NK_BEREICH.massnahme} drole={drole} schreibRechte={schreibRechte} busy={busy}
                   onClick={() => onPanel({ geste: "zuruecknehmen", massnahmeId: m.id })} />
                 : null}
             </li>
