@@ -7,6 +7,7 @@ import { readFileSync } from "node:fs";
 import { anzahlText } from "../format.js";
 import { naechteRechnen } from "../../modules/unterkunft/entscheidung.js";
 import { plausibilitaet } from "../../modules/kraftstoff/plausibilitaet.js";
+import { meldungPrioritaet } from "../aktionen.js";
 
 describe("R34 · Einzahl bei 1", () => {
   it("anzahlText", () => {
@@ -30,5 +31,16 @@ describe("R34 · Einzahl bei 1", () => {
     expect(readFileSync("src/modules/koordination/logic.js", "utf8")).toContain('haupt: anzahlText(num(ez.schichten), "Schicht", "Schichten")');
     expect(readFileSync("src/modules/fuhrpark/effizienz.js", "utf8")).toContain('anzahlText(stillstand, "Tag", "Tage")');
     expect(readFileSync("src/modules/unterkunft/tankgeld.js", "utf8")).toContain('Tank für ${anzahlText(t, "Tag", "Tage")}');
+  });
+  it("Meldung einen Tag überfällig → „1 Tag überfällig“", () => {
+    const r = meldungPrioritaet({ faelligAm: "2026-10-26" }, { heute: "2026-10-27" });
+    expect(JSON.stringify(r)).toContain("1 Tag überfällig");
+    expect(JSON.stringify(r)).not.toContain("1 Tage");
+  });
+  it("LN-, Lohn- und Einsatzleitungs-Buch, Dokument-Ablauf nutzen die Einzahl", () => {
+    expect(readFileSync("src/modules/dokumentation/buecher/ln.js", "utf8")).toContain('${anzahlText(alter, "Tag", "Tage")} nach dem Einsatz');
+    expect(readFileSync("src/modules/dokumentation/buecher/lohn.js", "utf8")).toContain('${anzahlText(A.vmaTage, "Tag", "Tage")}');
+    expect(readFileSync("src/modules/dokumentation/buecher/einsatzleitung.js", "utf8")).toContain('Kein Leistungsnachweis, ${anzahlText(tage, "Tag", "Tage")}');
+    expect(readFileSync("src/legacy/App.jsx", "utf8")).toContain('`noch ${dl} ${dl===1?"Tag":"Tage"}`');
   });
 });

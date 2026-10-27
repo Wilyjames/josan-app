@@ -21756,7 +21756,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
       {meineQ===null?<Empty>{tt(QUALIS_UNGELESEN_TEXT)}</Empty>:meineQ.length?meineQ.map(q=>{const dl=q.ablauf?berlinTageDiff(today0(),q.ablauf):null;
         return(<div key={q.id} className="drow"><span className="b w150">{q.name}</span>
           <span className="mono">{q.ablauf||tt("ohne Ablauf")}</span>
-          {dl!=null&&dl<30&&<span className={"wchip "+(dl<0?"red":"amber")}>{dl<0?tt("abgelaufen"):`noch ${dl} Tage`}</span>}
+          {dl!=null&&dl<30&&<span className={"wchip "+(dl<0?"red":"amber")}>{dl<0?tt("abgelaufen"):`noch ${dl} ${dl===1?"Tag":"Tage"}`}</span>}
           {q.fileId&&<button className="linkbtn" onClick={()=>maAnsehen(q.fileId,q.name)}>👁 {tt("ansehen")}</button>}
             {/* 23.10 · Wortlaut : « ansehen » montre la piece ; il la telechargeait */}
           {!q.ausDokument&&<button className="edp-del" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();setQualis(qualisOhne(qualis,q.id));}}>{tt("×")}</button>}</div>);})

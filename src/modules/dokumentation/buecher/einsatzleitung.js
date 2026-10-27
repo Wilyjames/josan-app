@@ -280,7 +280,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
       zaehler.lnFehlt += 1;
       const tage = tageZwischen(e.datum, stichtag);
       if (tage != null && tage > lnTage)
-        auff.push(auffaelligkeit({ regel: "Leistungsnachweis fehlt", objekt: objektText, tag: e.datum, seit: e.datum, text: `Kein Leistungsnachweis, ${tage} Tage nach dem Einsatz (Schwelle ${lnTage}).` }));
+        auff.push(auffaelligkeit({ regel: "Leistungsnachweis fehlt", objekt: objektText, tag: e.datum, seit: e.datum, text: `Kein Leistungsnachweis, ${anzahlText(tage, "Tag", "Tage")} nach dem Einsatz (Schwelle ${lnTage}).` }));
       offen.push({ was: "Leistungsnachweis fehlt", objekt: objektText, seit: e.datum, wer: "LN-Management" });
     }
     if (e.lnRec && e.lnRec.fileId)

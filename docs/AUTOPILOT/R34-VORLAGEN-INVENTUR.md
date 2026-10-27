@@ -52,12 +52,15 @@ Fix) · **offen** = gemeldet, nicht behoben (Frage an Inhaber/Koordinator).
 | 13 | Premium-/Vorlagen-PDF, Stundenzettel | alle | „Kılıç Şahin“ → „K1l1ç ^ahin“, „Łukasz Żółć“ → „Aukasz {óB“ | Helvetica/WinAnsi kennt die Zeichen nicht, jsPDF druckt Müll | `winAnsiSchuetzen` je jsPDF-Instanz (Regel wie `sicherText`) | `lib/export/__tests__/r34-pdf-fremde-namen.test.js` |
 | 14 | Lohn-CSVs (Monat, Verlauf, Grundlage, Kosten) | lohn, chefin | Excel zeigt „MÃ¼ller“ | kein UTF-8-BOM | BOM nur im Download, DATEV ausgenommen (Entscheid a) | `lib/export/__tests__/r34-lohn-csv-bom.test.js` |
 | 15 | Checkliste abzeichnen (Recht) | einsatzleiter, materialwirtschaft | Note 29 nennt sie, Recht fehlte | — | Migration 20261029170000 (vom Koordinator eingespielt); Bänke ⑨d und sim5 ⑪ nachgezogen | `w4-rechte-alle-rollen-pglite` ⑨d, `r34-checkliste-abzeichnen-vor-ort-pglite` |
+| 16 | Checkliste-Original-PDF | alle Drucker | Abgezeichnete Punkte erscheinen nicht auf dem Ausdruck (OK-Spalte leer) | Prüfungen nicht an den Füller übergeben | OK-Kästchen: Name, Rolle, Zeit („27.10.26 14:05“), Rücknahme „zurückgen.“ | `lib/__tests__/r34-checkliste-abzeichnung-im-pdf.test.js` |
+| 17 | Baustellen-Checkliste | alle | Spalte IST bleibt leer | Verbrauch aus dem Material-Modul nicht übergeben | `verbrauchIndexFuer` (bestätigte Bewegungen je Schicht) in Schirm und Entwurf | `lib/__tests__/r34-checkliste-ist-aus-verbrauch.test.js` |
+| 18 | Bücher, Kacheln, Meldungen | alle | „1 Schichten“, „1 Tage“, „1 Nächte“ | feste Mehrzahl | Helfer `anzahlText` (lib/format.js) überall, wo 1 vorkommen kann | `lib/__tests__/r34-einzahl-mehrzahl.test.js` |
 
 ## Offene Punkte (Fragen an Inhaber/Koordinator)
 
-- **O1** Checkliste: Spalte IST wird nie befüllt (Verbrauch aus dem Material-Modul wird nicht übergeben). Fremdes Modul.
+- **O1** erledigt (Fehler 17). Hinweis: Nachführen des IST legt eine neue Version an.
 - **O2** erledigt (Fehler 15, Inhaber-Entscheid 27.10).
-- **O3** Checkliste-PDF zeigt abgezeichnete Punkte nicht (OK-Kästchen absichtlich leer). Soll der Ausdruck Name/Zeit zeigen?
+- **O3** erledigt (Fehler 16).
 - **O4** Was nicht aufs Original passt (`ausserhalb`), wird nirgends angezeigt.
 - **O5** erledigt (Fehler 14, Entscheid a).
 - **O6** erledigt: das LN-Original druckt keine Seitenzahl.
@@ -65,4 +68,4 @@ Fix) · **offen** = gemeldet, nicht behoben (Frage an Inhaber/Koordinator).
 - **O8** Kontrolle Abschnitt 7: das Original hat zwei Antwortbereiche (SA belehrt / Sicherungsposten belehrt), die App nur einen (`bemerkung_7`). Erst relevant, wenn Bemerkungen in der App erfasst werden.
 - **O9** Rechte QM: QM schreibt laut roles.js/Migrationen noch `qm_freigabe` (und laut Kommentar nichtkonformitaet*, akte, audit_mappe, nachfassen) — Inhaber-Vorgabe nennt nur dokumentation, koordination, checkliste_abzeichnen. Nicht geändert.
 - **O10** Lohn-Exporte ohne Spalte für die 8-h-Aufstockung → an B übergeben (Koordinator 27.10).
-- **O11** Texte „1 Tage“, „1 Schichten“ (feste Mehrzahl) in rund 40 Meldungs-/Buchtexten verschiedener Module; nur die Wochenplan-Nachricht ist korrigiert.
+- **O11** erledigt (Fehler 9 und 18). Übrige feste Mehrzahlen stehen hinter Schwellen ≥ 2 (z. B. „> 30 Tage alt“, „Tage in Folge“) und bleiben.
