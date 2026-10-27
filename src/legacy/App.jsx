@@ -21172,7 +21172,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
     </div>
     <div className="notfall no-print" data-anker="mitarbeiter-notfall">
       <b>🚨 {tt("Notfall")}</b>
-      <a href="tel:112" className="btn-wa" style={{background:C.red}}>112</a>
+      <a href="tel:112" className="btn-wa" style={{background:C.red,color:"#fff"}}>112</a>
       {data.stammdaten.chefTel&&<a href={"tel:+"+normTel(data.stammdaten.chefTel)} className="btn-ghost sm">{tt("Geschäftsführung anrufen")}</a>}
       {/* n°303 : c'est la position du navigateur du VISITEUR qui partait à
           l'Einsatzleitung sous le nom du salarié — « 🚨 NOTFALL-STANDORT von
@@ -21369,10 +21369,10 @@ function MaStunden({data,name,befund}){ // 22.10, ordre de Wilfrid (volet 3) : l
               été corrigée, l'affichage du Mitarbeiter ne l'a pas suivi.
               ============================================================ */}
           {uebertrag>0&&<div className="drow"><span className="grow b">{tt("Übertrag aus")} {yr-1} <span className="fns">({tt("verfällt")} 30.03.{yr})</span></span><span className="mono" style={{color:C.amber}}>+{uebertrag} {tt("Tage")}</span></div>}
-          <div className="drow"><span className="grow b">{tt("Resturlaub verfügbar")}</span><span className="b" title={restA.unbekannt?tt("Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen"):""} style={{color:restA.unbekannt?C.muted:rest<5?C.amber:C.green}}>{restA.unbekannt?"—":rest+" "+tt("Tage")}</span></div>
+          <div className="drow"><span className="grow b">{tt("Resturlaub verfügbar")}</span><span className="b" title={restA.unbekannt?tt("Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen"):""} style={{color:restA.unbekannt?C.muted:rest<5?C.amber:"var(--green)"}}>{restA.unbekannt?"—":rest+" "+tt("Tage")}</span></div>
           <div className="drow" style={{marginTop:6,borderTop:"1px solid "+C.lineSoft,paddingTop:8}}>
             <span className="grow b">{tt("Stundenkonto —")} {data.weeks.length} {tt("Wochen ×")} {ziel} {tt("h Ziel")}</span>
-            <span className="b" style={{color:saldo>=0?C.green:C.red}}>{saldo>=0?"+":"−"}{fmtH(Math.abs(saldo))} h</span></div>
+            <span className="b" style={{color:saldo>=0?"var(--green)":C.red}}>{saldo>=0?"+":"−"}{fmtH(Math.abs(saldo))} h</span></div>
           <div className="hint">{tt("Resturlaub aus dem Vorjahr verfällt am 30.03. — Stand aus der Urlaubs-Verwaltung, nicht neu berechnet.")}</div>
         </>);})()}</Sec>
   </div>);
@@ -21712,33 +21712,33 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
           qualis,antraege,verfuegbarkeit:verf,
           stunden:Math.round(stdNet/60*10)/10}),me,{heute:new Date()});
         return(<div style={{margin:"6px 0 10px"}}>
-          <div className="fns" style={{fontWeight:700,color:a.unvollstaendig?C.amber:C.slate}}>
+          <div className="fns" style={{fontWeight:700,color:a.unvollstaendig?C.amber:"var(--tx-muted)"}}>
             {tt("Meine Angaben")}{a.unvollstaendig?` — ${a.unvollstaendig} ${tt("unvollständig")}`:""}
           </div>
           {a.luecken.map((l,i)=>(
             <div key={i} className="fns" style={{marginTop:2}}>
               <span className="wchip amber">{tt(l.text)}</span>
-              <em className="fns" style={{fontStyle:"normal",color:C.slate,marginLeft:4}}>→ {tt(l.fix)}</em>
+              <em className="fns" style={{fontStyle:"normal",color:"var(--tx-muted)",marginLeft:4}}>→ {tt(l.fix)}</em>
             </div>))}
           {a.scheine.map((sc,i)=>(
-            <div key={"s"+i} className="fns" style={{marginTop:2,color:sc.abgelaufen?C.red:C.slate}}>
+            <div key={"s"+i} className="fns" style={{marginTop:2,color:sc.abgelaufen?C.red:"var(--tx-muted)"}}>
               🎓 {sc.name}{sc.ablauf?` · ${tt("gültig bis")} ${sc.ablauf}`:""}
             </div>))}
           {/* U1.5 · ses absences validees — les SIENNES, jamais celles d un autre. */}
           {a.abwesenheiten.map((ab,i)=>(
-            <div key={"a"+i} className="fns" style={{marginTop:2,color:C.slate}}>
+            <div key={"a"+i} className="fns" style={{marginTop:2,color:"var(--tx-muted)"}}>
               🏖 {tt(ab.art)} · {ab.von}{ab.bis&&ab.bis!==ab.von?` – ${ab.bis}`:""}
             </div>))}
           {/* U1.5 · ses jours declares — le seul fait de cette liste qu il
               pilote lui-meme. On n en montre que les prochains. */}
           {a.verfuegbarTage.length>0&&(
-            <div className="fns" style={{marginTop:2,color:C.slate}}>
+            <div className="fns" style={{marginTop:2,color:"var(--tx-muted)"}}>
               📅 {a.verfuegbarTage.filter(v=>v.wunsch).length} {tt("Tage möchte arbeiten")}
               {" · "}{a.verfuegbarTage.filter(v=>!v.wunsch).length} {tt("Tage nicht verfügbar")}
             </div>)}
           {/* U1.5 · ses heures. `unbekannt` si non cablees — JAMAIS 0, qui
               dirait « il n a pas travaille ». */}
-          <div className="fns" style={{marginTop:2,color:C.slate}}>
+          <div className="fns" style={{marginTop:2,color:"var(--tx-muted)"}}>
             ⏱ {a.stunden.wert==null
               ? tt("Stunden unbekannt")
               : `${a.stunden.wert} ${tt("Stunden gesamt")}`}

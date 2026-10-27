@@ -42,7 +42,7 @@ export const NACHTRAG_TYP = {
   frei: "Frei erfasst",
 };
 
-const R2 = (x) => Math.round((+x || 0) * 100) / 100;
+const R2 = (x) => Math.round((+x || 0) * 100) / 100; export const zahlDe = (x) => String(R2(x)).replace(".", ","); // W3 · 27.10 : « 335,6 h » — la donnée reste un nombre, seul le texte parle allemand
 
 /* ------------------------------------------------------------
  *  BUGS-947 · n°319 — UN NOMBRE ALLEMAND SE LIT AVEC UN ANALYSEUR,
@@ -339,7 +339,7 @@ export function nachtragKandidaten({ projekt, ist, katalogKunde = {}, vorhandene
     const sn = zahlAusDe(s);
     const preis = preisVon(projekt, katalogKunde, code);
     if (sn != null && h > sn) {
-      mach("st:" + code, "stunden", `Funktion ${code}: ${R2(h)} h geleistet, ${sn} h vereinbart`,
+      mach("st:" + code, "stunden", `Funktion ${code}: ${zahlDe(h)} h geleistet, ${zahlDe(sn)} h vereinbart`,
         h - sn, "h", (h - sn) * preis);
     } else if (sollDa && (s == null || s === "")) {
       mach("ff:" + code, "funktion_fremd", `Funktion ${code} ist nicht im Soll vereinbart`,

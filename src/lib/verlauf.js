@@ -757,11 +757,11 @@ export async function zugriffVerweigert(
   try {
     schluessel = zugriffSchluessel({ domaene, porte, rolle }, jetzt);
     if (ZUGRIFF_GESEHEN.has(schluessel)) return null;
+    if (ZUGRIFF_GESEHEN.size >= ZUGRIFF_GESEHEN_MAX) ZUGRIFF_GESEHEN.clear(); ZUGRIFF_GESEHEN.add(schluessel);   // W3 · 27.10 : la marque se pose AVANT l'attente — trente refus simultanés (planFolger d'un profil sans droit « dateien ») passaient tous le `has` pendant la lecture, et la file du Verlauf s'engorgeait plusieurs minutes
     const log = await verlaufBereit(() => sGet(EVENTLOG_KEY, []));   // SIM5 : le doublon se juge sur ce qui est en route aussi
     const schon = (Array.isArray(log) ? log : []).some((e) =>
       e && e.aktion === ZUGRIFF_VERWEIGERT && e.details && e.details.schluessel === schluessel);
-    if (ZUGRIFF_GESEHEN.size >= ZUGRIFF_GESEHEN_MAX) ZUGRIFF_GESEHEN.clear();
-    ZUGRIFF_GESEHEN.add(schluessel);
+    /* (la marque est posée plus haut ; l'échec la retire toujours, S087-5) */
     if (schon) return null;
     return await logEreignis({
       domaene: domaene || "app", aktion: "zugriff_verweigert",
