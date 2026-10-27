@@ -47,6 +47,8 @@ export const REST_LESBAR = [
   "state:hinweise", "state:kaskade_journal", "state:sentinelle",
   "state:wa",
 ];
+/** Lacunes passées dans la matrice, avec leurs domaines (R33 : 20261029120200). */
+const IN_DER_MATRIX = ["state:material"];
 /** Clés écartées mais jugées par une branche NOMMÉE de app_state_schreibbar. */
 const EIGENE_ZWEIGE = ["state:verwaltung", "state:woerterbuch", "state:nachweis"];
 
@@ -153,7 +155,12 @@ describe("R3.1 · Schreibmatrix-Lücken", () => {
       ...aus.exaktAlle.map((e) => e.schluessel)].filter((k) => !gardee.has(k)));
     const bekannt = new Set([...Object.keys(LUECKEN), ...REST_LESBAR, ...EIGENE_ZWEIGE]);
     expect([...ecartees].filter((k) => !bekannt.has(k)).sort(), "clé écartée sans verdict").toEqual([]);
-    expect(Object.keys(LUECKEN).filter((k) => gardee.has(k)), "une lacune entrée dans la matrice").toEqual([]);
+    // R33 · 27.10.2026 (coordination, variante A) : state:material est passee
+    // dans la matrice (20261029120200) avec EXACTEMENT les domaines de sa lacune.
+    expect(Object.keys(LUECKEN).filter((k) => gardee.has(k) && !IN_DER_MATRIX.includes(k)),
+      "une lacune entrée dans la matrice").toEqual([]);
+    for (const k of IN_DER_MATRIX)
+      expect(aus.paare.filter(([x]) => x === k).map(([, b]) => b).sort(), k).toEqual([...LUECKEN[k]].sort());
   });
 
   it("la migration pose exactement la table des lacunes de ce banc", async () => {

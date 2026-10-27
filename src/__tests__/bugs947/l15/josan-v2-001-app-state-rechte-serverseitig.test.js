@@ -29,7 +29,7 @@ import process from "node:process";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { SCHREIB_BEREICHE, ALLE_PROFILE } from "../../../lib/roles.js";
-import { matrixAusDemCode } from "./_matrix-aus-dem-code.js";
+import { matrixAusDemCode, KASKADE_GEDECKT } from "./_matrix-aus-dem-code.js";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "./_pglite-dekor.js";
 
 const ROOT = process.cwd();
@@ -267,16 +267,18 @@ describe("JOSAN-V2-001 — la matrice des droits d'ecriture, cote serveur", () =
     const verletzt = [...aus.ausnahmen.keys()].filter((k) => gardee.has(k));
     expect(verletzt, `cles gardees malgre une methode hors porte : ${verletzt.join(", ")}`).toEqual([]);
 
-    // Le temoin, nomme et mesure : `state:material` est hors matrice, et un
-    // profil sans le domaine `material` l'ecrit donc encore.
     // R33 · 27.10.2026 : `uebersicht` n'ecrit plus (catalogue derive dans
-    // `norm`) et sort de la liste ; reste la cascade de l'Austritt
-    // (`mitarbeiterEntfernt`, ohneWache), conduite par la Verwaltung.
-    const horsPorte = [...aus.ausnahmen.get("state:material") || []].join(" ");
-    expect(horsPorte).not.toMatch(/uebersicht/);
-    expect(horsPorte).toMatch(/mitarbeiterEntfernt/);
-    const dans = await q("select 1 from public.app_state_schreibmatrix where grundschluessel = 'state:material'");
-    expect(dans.length, "state:material reste hors matrice tant que la cascade mitarbeiterEntfernt ecrit hors porte").toBe(0);
+    // `norm`). La cascade de l'Austritt (`mitarbeiterEntfernt`, ohneWache) est
+    // COUVERTE par la porte de son seul appelant, `torWache("verwaltung")` :
+    // declaree (KASKADE_GEDECKT, coordination variante A, 27.10.2026) et
+    // verifiee a la source. state:material entre donc dans la matrice
+    // (20261029120200) avec material ∪ verwaltung ∪ plan.
+    expect(aus.ausnahmen.has("state:material"), "plus aucune methode hors porte non couverte").toBe(false);
+    const g = KASKADE_GEDECKT.find((x) => x.schluessel === "state:material");
+    expect(g && g.seit, "la couverture est datee").toMatch(/27\.10\.2026/);
+    const dans = (await q("select bereich from public.app_state_schreibmatrix where grundschluessel = 'state:material' order by 1"))
+      .map((r) => r.bereich);
+    expect(dans).toEqual(["material", "plan", "verwaltung"]);
     // 27.10.2026 (Release 3.1, Befund A1) — le trou est FERME hors matrice :
     // uebersicht ne persiste plus que sous darfSchreiben("material"), et
     // app_state_luecken_urteil (20261027110000) couvre la porte ET les
