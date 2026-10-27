@@ -49,7 +49,7 @@ import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark
 // neuf : ce module importe déjà `fuhrpark/repository.js`, qui importe déjà
 // `fuhrpark/logic.js`.
 import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../fuhrpark/logic.js";
-import { rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, verbuchteBelegDifferenz } from "./logic.js"; import { zuordnungAendern } from "./tankbelegZuordnungSchreiben.js"; // 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file
+import { rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, verbuchteBelegDifferenz } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; // 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
 import { belegverlustPruefung } from "./plausibilitaet.js";
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
@@ -3160,4 +3160,37 @@ function vorschussAlsSchuld(S, anfrageId) {
 async function glockeZurueckziehen(id) {
   try { await notificationsRepository.zurueckziehen(id); }
   catch (e) { console.warn("[kraftstoff] Meldung zurückziehen", e); }
+}
+
+// ============================================================
+//  27.10.2026 · AUDIT KRAFTSTOFF (défaut 8) — UNE SEULE FILE POUR LA CARTE
+//  DES ATTRIBUTIONS `state:tankbelegzuordnung`.
+//
+//  Deux repositories l'écrivent : le Kraftstoff (dans la file
+//  `state:fuelreq`) et le LN-Management (dans la file `state:ln`). Deux files
+//  pour une clé : chacun lisait toute la carte, rendait la main au réseau et
+//  la réécrivait ENTIÈRE — l'autre écriture disparaissait. `zuordnungAendern`
+//  fait la lecture-modification-écriture DANS la file de la clé, et RELIT la
+//  carte à l'intérieur : `fn` reçoit l'attribution ACTUELLE du Beleg (ou
+//  `null`) et rend la nouvelle, `null` pour la retirer, `undefined` pour ne
+//  rien écrire. Pas d'interblocage : cette file n'attend aucune autre file.
+//
+//  ICI, et pas dans un module à part : l'écriture de cette clé reste DANS le
+//  dépôt gardé du Kraftstoff (la matrice serveur des droits, JOSAN-V2-001,
+//  la range sous ses cinq domaines ; écrite depuis un fichier sans porte,
+//  la clé sortait de la matrice). Le LN en garde la même copie, même raison.
+// ============================================================
+function zuordnungAendern(belegId, fn) {
+  return sSeriell(TANKBELEG_ZUORDNUNG_KEY, async () => {
+    const roh = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
+    const z = roh && typeof roh === "object" && !Array.isArray(roh) ? roh : {};
+    const alt = z[belegId] === undefined ? null : z[belegId];
+    const neu = fn(alt);
+    if (neu === undefined) return { geschrieben: false, zuordnung: z, rec: alt };
+    const naechste = { ...z };
+    if (neu === null) delete naechste[belegId];
+    else naechste[belegId] = neu;
+    await sSet(TANKBELEG_ZUORDNUNG_KEY, naechste);
+    return { geschrieben: true, zuordnung: naechste, rec: neu };
+  });
 }

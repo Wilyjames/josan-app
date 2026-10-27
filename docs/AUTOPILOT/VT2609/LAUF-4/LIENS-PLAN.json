@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-26T23:34:31.121Z",
+ "erzeugtAm": "2026-10-27T00:47:42.596Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -24,19 +24,19 @@
   ]
  },
  "summe": {
-  "liens": 2630,
+  "liens": 2634,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 7356,
   "gestesPorteurs": 5453,
-  "liensOuverts": 2630,
+  "liensOuverts": 2634,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
   "portesEcriture": 524,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13426,
+  "lectures": 13425,
   "ancresIntrouvables": 573
  },
  "parJour": {
@@ -20054,8 +20054,10 @@
      "deckt": [
       "lien:kraftstoffRepository.vorschussFehlend>kv:state:eventlog",
       "lien:kraftstoffRepository.vorschussFehlend>kv:state:fuelreq",
+      "lien:kraftstoffRepository.vorschussFehlend>kv:state:notifv2",
       "lien:kraftstoffRepository.vorschussFehlend>lokal:verlauf:offen",
-      "lien:kraftstoffRepository.vorschussFehlend>tabelle:event_log"
+      "lien:kraftstoffRepository.vorschussFehlend>tabelle:event_log",
+      "lien:kraftstoffRepository.vorschussFehlend>tabelle:notifications"
      ]
     },
     {
@@ -20566,8 +20568,10 @@
      "deckt": [
       "lien:kraftstoffRepository.vorschussFehlend>kv:state:eventlog",
       "lien:kraftstoffRepository.vorschussFehlend>kv:state:fuelreq",
+      "lien:kraftstoffRepository.vorschussFehlend>kv:state:notifv2",
       "lien:kraftstoffRepository.vorschussFehlend>lokal:verlauf:offen",
-      "lien:kraftstoffRepository.vorschussFehlend>tabelle:event_log"
+      "lien:kraftstoffRepository.vorschussFehlend>tabelle:event_log",
+      "lien:kraftstoffRepository.vorschussFehlend>tabelle:notifications"
      ]
     },
     {
@@ -20822,8 +20826,10 @@
      "deckt": [
       "lien:kraftstoffRepository.vorschussFehlend>kv:state:eventlog",
       "lien:kraftstoffRepository.vorschussFehlend>kv:state:fuelreq",
+      "lien:kraftstoffRepository.vorschussFehlend>kv:state:notifv2",
       "lien:kraftstoffRepository.vorschussFehlend>lokal:verlauf:offen",
-      "lien:kraftstoffRepository.vorschussFehlend>tabelle:event_log"
+      "lien:kraftstoffRepository.vorschussFehlend>tabelle:event_log",
+      "lien:kraftstoffRepository.vorschussFehlend>tabelle:notifications"
      ]
     },
     {
@@ -22818,8 +22824,10 @@
      "deckt": [
       "lien:kraftstoffRepository.vorschussFehlend>kv:state:eventlog",
       "lien:kraftstoffRepository.vorschussFehlend>kv:state:fuelreq",
+      "lien:kraftstoffRepository.vorschussFehlend>kv:state:notifv2",
       "lien:kraftstoffRepository.vorschussFehlend>lokal:verlauf:offen",
-      "lien:kraftstoffRepository.vorschussFehlend>tabelle:event_log"
+      "lien:kraftstoffRepository.vorschussFehlend>tabelle:event_log",
+      "lien:kraftstoffRepository.vorschussFehlend>tabelle:notifications"
      ]
     },
     {
@@ -25179,8 +25187,10 @@
      "deckt": [
       "lien:kraftstoffRepository.vorschussFehlend>kv:state:eventlog",
       "lien:kraftstoffRepository.vorschussFehlend>kv:state:fuelreq",
+      "lien:kraftstoffRepository.vorschussFehlend>kv:state:notifv2",
       "lien:kraftstoffRepository.vorschussFehlend>lokal:verlauf:offen",
-      "lien:kraftstoffRepository.vorschussFehlend>tabelle:event_log"
+      "lien:kraftstoffRepository.vorschussFehlend>tabelle:event_log",
+      "lien:kraftstoffRepository.vorschussFehlend>tabelle:notifications"
      ]
     },
     {
@@ -26724,8 +26734,10 @@
     "kraftstoffRepository.tankbelegWiederherstellen>tabelle:notifications",
     "kraftstoffRepository.vorschussFehlend>kv:state:eventlog",
     "kraftstoffRepository.vorschussFehlend>kv:state:fuelreq",
+    "kraftstoffRepository.vorschussFehlend>kv:state:notifv2",
     "kraftstoffRepository.vorschussFehlend>lokal:verlauf:offen",
     "kraftstoffRepository.vorschussFehlend>tabelle:event_log",
+    "kraftstoffRepository.vorschussFehlend>tabelle:notifications",
     "lehrenRepository.lehreSchliessen>kv:state:eventlog",
     "lehrenRepository.lehreSchliessen>kv:state:lehren",
     "lehrenRepository.lehreSchliessen>kv:state:notifv2",
@@ -35812,8 +35824,10 @@
      "deckt": [
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:eventlog",
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaften",
+      "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.statusSetzen>lokal:verlauf:offen",
-      "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:event_log"
+      "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:event_log",
+      "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:notifications"
      ]
     },
     {
@@ -35876,8 +35890,10 @@
      "deckt": [
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:eventlog",
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaften",
+      "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.statusSetzen>lokal:verlauf:offen",
-      "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:event_log"
+      "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:event_log",
+      "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:notifications"
      ]
     },
     {
@@ -35900,8 +35916,10 @@
      "deckt": [
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:eventlog",
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaften",
+      "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.statusSetzen>lokal:verlauf:offen",
-      "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:event_log"
+      "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:event_log",
+      "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:notifications"
      ]
     },
     {
@@ -36164,8 +36182,10 @@
      "deckt": [
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:eventlog",
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaften",
+      "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.statusSetzen>lokal:verlauf:offen",
-      "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:event_log"
+      "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:event_log",
+      "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:notifications"
      ]
     },
     {
@@ -36711,8 +36731,10 @@
      "deckt": [
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:eventlog",
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaften",
+      "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.statusSetzen>lokal:verlauf:offen",
-      "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:event_log"
+      "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:event_log",
+      "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:notifications"
      ]
     },
     {
@@ -38579,8 +38601,10 @@
      "deckt": [
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:eventlog",
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaften",
+      "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.statusSetzen>lokal:verlauf:offen",
-      "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:event_log"
+      "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:event_log",
+      "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:notifications"
      ]
     },
     {
@@ -42625,8 +42649,10 @@
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>tabelle:notifications",
     "fahrgemeinschaftenRepository.statusSetzen>kv:state:eventlog",
     "fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaften",
+    "fahrgemeinschaftenRepository.statusSetzen>kv:state:notifv2",
     "fahrgemeinschaftenRepository.statusSetzen>lokal:verlauf:offen",
     "fahrgemeinschaftenRepository.statusSetzen>tabelle:event_log",
+    "fahrgemeinschaftenRepository.statusSetzen>tabelle:notifications",
     "fgProblemRepository.geklaert>kv:state:eventlog",
     "fgProblemRepository.geklaert>kv:state:fahrgemeinschaft_probleme",
     "fgProblemRepository.geklaert>kv:state:notifv2",
@@ -48512,8 +48538,10 @@
      "deckt": [
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:eventlog",
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaften",
+      "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.statusSetzen>lokal:verlauf:offen",
-      "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:event_log"
+      "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:event_log",
+      "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:notifications"
      ]
     },
     {
@@ -48587,6 +48615,17 @@
      "akteur": "fuhrpark",
      "deckt": [
       "lien:fuhrparkRepository.versicherungSpeichern>kv:state:fuhrpark"
+     ]
+    },
+    {
+     "id": "2026-12-03|gf|monat-zu|materialRepository.bewegungenLeeren#kontrolle",
+     "tor": "materialRepository.bewegungenLeeren",
+     "akteur": "gf",
+     "deckt": [
+      "lien:materialRepository.bewegungenLeeren>kv:state:eventlog",
+      "lien:materialRepository.bewegungenLeeren>kv:state:material",
+      "lien:materialRepository.bewegungenLeeren>lokal:verlauf:offen",
+      "lien:materialRepository.bewegungenLeeren>tabelle:event_log"
      ]
     },
     {
@@ -48938,8 +48977,10 @@
      "deckt": [
       "lien:kraftstoffRepository.vorschussFehlend>kv:state:eventlog",
       "lien:kraftstoffRepository.vorschussFehlend>kv:state:fuelreq",
+      "lien:kraftstoffRepository.vorschussFehlend>kv:state:notifv2",
       "lien:kraftstoffRepository.vorschussFehlend>lokal:verlauf:offen",
-      "lien:kraftstoffRepository.vorschussFehlend>tabelle:event_log"
+      "lien:kraftstoffRepository.vorschussFehlend>tabelle:event_log",
+      "lien:kraftstoffRepository.vorschussFehlend>tabelle:notifications"
      ]
     },
     {
@@ -49249,8 +49290,10 @@
      "deckt": [
       "lien:kraftstoffRepository.vorschussFehlend>kv:state:eventlog",
       "lien:kraftstoffRepository.vorschussFehlend>kv:state:fuelreq",
+      "lien:kraftstoffRepository.vorschussFehlend>kv:state:notifv2",
       "lien:kraftstoffRepository.vorschussFehlend>lokal:verlauf:offen",
-      "lien:kraftstoffRepository.vorschussFehlend>tabelle:event_log"
+      "lien:kraftstoffRepository.vorschussFehlend>tabelle:event_log",
+      "lien:kraftstoffRepository.vorschussFehlend>tabelle:notifications"
      ]
     },
     {
@@ -50308,6 +50351,17 @@
       "lien:materialRepository.ausgabeStornieren>lokal:verlauf:offen",
       "lien:materialRepository.ausgabeStornieren>tabelle:event_log",
       "lien:materialRepository.ausgabeStornieren>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-12-03|material|monat-zu|materialRepository.bewegungLoeschen#kontrolle",
+     "tor": "materialRepository.bewegungLoeschen",
+     "akteur": "material",
+     "deckt": [
+      "lien:materialRepository.bewegungLoeschen>kv:state:eventlog",
+      "lien:materialRepository.bewegungLoeschen>kv:state:material",
+      "lien:materialRepository.bewegungLoeschen>lokal:verlauf:offen",
+      "lien:materialRepository.bewegungLoeschen>tabelle:event_log"
      ]
     },
     {
@@ -53571,8 +53625,10 @@
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>tabelle:notifications",
     "fahrgemeinschaftenRepository.statusSetzen>kv:state:eventlog",
     "fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaften",
+    "fahrgemeinschaftenRepository.statusSetzen>kv:state:notifv2",
     "fahrgemeinschaftenRepository.statusSetzen>lokal:verlauf:offen",
     "fahrgemeinschaftenRepository.statusSetzen>tabelle:event_log",
+    "fahrgemeinschaftenRepository.statusSetzen>tabelle:notifications",
     "fahrgemeinschaftenRepository.stornoKaskade>kv:state:eventlog",
     "fahrgemeinschaftenRepository.stornoKaskade>kv:state:fahrgemeinschaft_probleme",
     "fahrgemeinschaftenRepository.stornoKaskade>kv:state:fahrgemeinschaften",
@@ -53795,8 +53851,10 @@
     "kraftstoffRepository.verbrauchRegelnSpeichern>tabelle:event_log",
     "kraftstoffRepository.vorschussFehlend>kv:state:eventlog",
     "kraftstoffRepository.vorschussFehlend>kv:state:fuelreq",
+    "kraftstoffRepository.vorschussFehlend>kv:state:notifv2",
     "kraftstoffRepository.vorschussFehlend>lokal:verlauf:offen",
     "kraftstoffRepository.vorschussFehlend>tabelle:event_log",
+    "kraftstoffRepository.vorschussFehlend>tabelle:notifications",
     "kraftstoffRepository.wegToleranzSpeichern>kv:state:eventlog",
     "kraftstoffRepository.wegToleranzSpeichern>kv:state:fuelreq",
     "kraftstoffRepository.wegToleranzSpeichern>lokal:verlauf:offen",
@@ -53990,12 +54048,20 @@
     "materialRepository.bewegungBuchen>lokal:verlauf:offen",
     "materialRepository.bewegungBuchen>tabelle:event_log",
     "materialRepository.bewegungBuchen>tabelle:notifications",
+    "materialRepository.bewegungLoeschen>kv:state:eventlog",
+    "materialRepository.bewegungLoeschen>kv:state:material",
+    "materialRepository.bewegungLoeschen>lokal:verlauf:offen",
+    "materialRepository.bewegungLoeschen>tabelle:event_log",
     "materialRepository.bewegungMengeKorrigieren>kv:state:eventlog",
     "materialRepository.bewegungMengeKorrigieren>kv:state:material",
     "materialRepository.bewegungMengeKorrigieren>kv:state:notifv2",
     "materialRepository.bewegungMengeKorrigieren>lokal:verlauf:offen",
     "materialRepository.bewegungMengeKorrigieren>tabelle:event_log",
     "materialRepository.bewegungMengeKorrigieren>tabelle:notifications",
+    "materialRepository.bewegungenLeeren>kv:state:eventlog",
+    "materialRepository.bewegungenLeeren>kv:state:material",
+    "materialRepository.bewegungenLeeren>lokal:verlauf:offen",
+    "materialRepository.bewegungenLeeren>tabelle:event_log",
     "materialRepository.fehlschlagAufheben>kv:state:eventlog",
     "materialRepository.fehlschlagAufheben>kv:state:material",
     "materialRepository.fehlschlagAufheben>kv:state:notifv2",
@@ -55998,17 +56064,6 @@
      ]
     },
     {
-     "id": "2026-12-04|gf|ohne-m2|materialRepository.bewegungenLeeren#kontrolle",
-     "tor": "materialRepository.bewegungenLeeren",
-     "akteur": "gf",
-     "deckt": [
-      "lien:materialRepository.bewegungenLeeren>kv:state:eventlog",
-      "lien:materialRepository.bewegungenLeeren>kv:state:material",
-      "lien:materialRepository.bewegungenLeeren>lokal:verlauf:offen",
-      "lien:materialRepository.bewegungenLeeren>tabelle:event_log"
-     ]
-    },
-    {
      "id": "2026-12-04|gf|ohne-m2|materialRepository.qrEinzelKategorieSetzen#kontrolle",
      "tor": "materialRepository.qrEinzelKategorieSetzen",
      "akteur": "gf",
@@ -57973,17 +58028,6 @@
       "lien:materialRepository.bewegungBuchen>lokal:verlauf:offen",
       "lien:materialRepository.bewegungBuchen>tabelle:event_log",
       "lien:materialRepository.bewegungBuchen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-04|material|ohne-m2|materialRepository.bewegungLoeschen#kontrolle",
-     "tor": "materialRepository.bewegungLoeschen",
-     "akteur": "material",
-     "deckt": [
-      "lien:materialRepository.bewegungLoeschen>kv:state:eventlog",
-      "lien:materialRepository.bewegungLoeschen>kv:state:material",
-      "lien:materialRepository.bewegungLoeschen>lokal:verlauf:offen",
-      "lien:materialRepository.bewegungLoeschen>tabelle:event_log"
      ]
     },
     {
@@ -61398,14 +61442,6 @@
     "materialRepository.bewegungBuchen>lokal:verlauf:offen",
     "materialRepository.bewegungBuchen>tabelle:event_log",
     "materialRepository.bewegungBuchen>tabelle:notifications",
-    "materialRepository.bewegungLoeschen>kv:state:eventlog",
-    "materialRepository.bewegungLoeschen>kv:state:material",
-    "materialRepository.bewegungLoeschen>lokal:verlauf:offen",
-    "materialRepository.bewegungLoeschen>tabelle:event_log",
-    "materialRepository.bewegungenLeeren>kv:state:eventlog",
-    "materialRepository.bewegungenLeeren>kv:state:material",
-    "materialRepository.bewegungenLeeren>lokal:verlauf:offen",
-    "materialRepository.bewegungenLeeren>tabelle:event_log",
     "materialRepository.fehlschlagVerbuchen>kv:state:eventlog",
     "materialRepository.fehlschlagVerbuchen>kv:state:material",
     "materialRepository.fehlschlagVerbuchen>kv:state:notifv2",
@@ -65362,8 +65398,10 @@
      "deckt": [
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:eventlog",
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaften",
+      "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.statusSetzen>lokal:verlauf:offen",
-      "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:event_log"
+      "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:event_log",
+      "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:notifications"
      ]
     },
     {
@@ -67088,8 +67126,10 @@
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>tabelle:notifications",
     "fahrgemeinschaftenRepository.statusSetzen>kv:state:eventlog",
     "fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaften",
+    "fahrgemeinschaftenRepository.statusSetzen>kv:state:notifv2",
     "fahrgemeinschaftenRepository.statusSetzen>lokal:verlauf:offen",
     "fahrgemeinschaftenRepository.statusSetzen>tabelle:event_log",
+    "fahrgemeinschaftenRepository.statusSetzen>tabelle:notifications",
     "fuhrparkRepository.kfzKostenSpeichern>kv:state:fuhrpark",
     "klaerungRepository.abschliessen>kv:state:eventlog",
     "klaerungRepository.abschliessen>kv:state:lnklaerung",
@@ -75102,8 +75142,10 @@
      "deckt": [
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:eventlog",
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaften",
+      "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.statusSetzen>lokal:verlauf:offen",
-      "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:event_log"
+      "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:event_log",
+      "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:notifications"
      ]
     },
     {
@@ -75652,8 +75694,10 @@
     "dokumentAblage.papierLnAnlegen>tabelle:event_log",
     "fahrgemeinschaftenRepository.statusSetzen>kv:state:eventlog",
     "fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaften",
+    "fahrgemeinschaftenRepository.statusSetzen>kv:state:notifv2",
     "fahrgemeinschaftenRepository.statusSetzen>lokal:verlauf:offen",
     "fahrgemeinschaftenRepository.statusSetzen>tabelle:event_log",
+    "fahrgemeinschaftenRepository.statusSetzen>tabelle:notifications",
     "fuhrparkRepository.kfzKostenSpeichern>kv:state:fuhrpark",
     "fuhrparkRepository.loeschen>kv:state:fuhrpark",
     "fuhrparkRepository.loeschen>kv:state:notifv2",
@@ -81225,8 +81269,10 @@
     "dokumentAblage.unterschreiben>tabelle:notifications",
     "fahrgemeinschaftenRepository.statusSetzen>kv:state:eventlog",
     "fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaften",
+    "fahrgemeinschaftenRepository.statusSetzen>kv:state:notifv2",
     "fahrgemeinschaftenRepository.statusSetzen>lokal:verlauf:offen",
     "fahrgemeinschaftenRepository.statusSetzen>tabelle:event_log",
+    "fahrgemeinschaftenRepository.statusSetzen>tabelle:notifications",
     "fuhrparkRepository.zuordnen>kv:state:fuhrpark",
     "fuhrparkRepository.zuordnen>kv:state:notifv2",
     "fuhrparkRepository.zuordnen>tabelle:notifications",

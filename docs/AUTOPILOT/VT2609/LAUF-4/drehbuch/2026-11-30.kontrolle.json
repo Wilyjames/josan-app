@@ -34811,7 +34811,16 @@
     "grund": "LAUF 4, essai : le ticket n'était pas un doublon",
     "bearbeiter": "Qualitätsmanagement",
     "rolle": "qm",
-    "schreibRechte": null
+    "schreibRechte": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuelreq"
+     },
+     "quelle": "src/modules/kraftstoff/repository.js:1035"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -34904,9 +34913,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
+      "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:360",
-      "lacune": "la porte écrit 2 magasins (state:fuelreq, state:tankbelegzuordnung) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1035"
      },
      {
       "was": "état final",
@@ -34944,8 +34953,8 @@
      "kollision": {
       "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
-      "motif": "Kollision: {key}",
-      "lacune": "la porte écrit 2 magasins (state:fuelreq, state:tankbelegzuordnung) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
+      "motif": "Kollision: state:fuelreq",
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1035"
      },
      "endzustand": "la pièce est revenue une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision, voit geloescht à false"
     }

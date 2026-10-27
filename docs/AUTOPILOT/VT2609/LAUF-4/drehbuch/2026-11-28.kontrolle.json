@@ -8627,7 +8627,7 @@
      "porte": "kraftstoffRepository.rueckzahlungErledigen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2719",
+     "zeile": "src/modules/kraftstoff/repository.js:2718",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -8982,12 +8982,6 @@
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
      "wert": "vorschuss_fehlend"
-    },
-    {
-     "profil": "kraftstoff",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -9039,11 +9033,10 @@
     {
      "porte": "kraftstoffRepository.vorschussFehlend",
      "kontrolle": "NOTIFICATION",
-     "stand": "ohne",
-     "grund": "N0",
-     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
-     "ergebnis": "ok",
-     "erwartung": "N0 : la porte pose la dette sans avis ; les cloches de m09 (Mitarbeiter), kraftstoff, gf et lohn restent sans avis de ce geste, la dette se lit au konto et à la ligne vorschuss_fehlend du Verlauf (l'avis du Mitarbeiter vient plus tard, de lohnabzugVorschlagen)"
+     "stand": "gruen",
+     "zeile": "src/modules/kraftstoff/repository.js:1513",
+     "erwartung": "le Gate Sweep dit NOTIFICATION gruen, mais FAKTEN n'a pas de `glocke` pour cette porte : à compléter (voir bericht.glockeManquante)",
+     "ergebnis": "ok"
     }
    ],
    "deckt": [
@@ -35063,7 +35056,16 @@
     "grund": "LAUF 4, essai : montant mal lu sur le ticket",
     "bearbeiter": "Qualitätsmanagement",
     "rolle": "qm",
-    "schreibRechte": null
+    "schreibRechte": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuelreq"
+     },
+     "quelle": "src/modules/kraftstoff/repository.js:2065"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -35156,9 +35158,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
+      "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:360",
-      "lacune": "la porte écrit 2 magasins (state:fuelreq, state:tankbelegzuordnung) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:2065"
      },
      {
       "was": "état final",
@@ -35196,8 +35198,8 @@
      "kollision": {
       "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
-      "motif": "Kollision: {key}",
-      "lacune": "la porte écrit 2 magasins (state:fuelreq, state:tankbelegzuordnung) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
+      "motif": "Kollision: state:fuelreq",
+      "clefQuelle": "src/modules/kraftstoff/repository.js:2065"
      },
      "endzustand": "la Prüfung est rouverte une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision, voit le statut eingereicht"
     }
@@ -36809,6 +36811,10 @@
      {
       "was": "écritures après deux appels en vol",
       "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
      }
     ]
    },
@@ -36835,8 +36841,8 @@
    "kontrollen": [
     "GOOD ACTOR",
     "DOUBLE CLICK",
-    "AUDIT",
     "IDEMPOTENCE",
+    "AUDIT",
     "NOTIFICATION"
    ],
    "pruefungen": [
@@ -36860,6 +36866,16 @@
     },
     {
      "porte": "lnManagementRepository.tankbelegZuordnungVerwerfen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/modules/ln/managementRepository.js:1522",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "écarter deux fois la même proposition : la seconde fois il n'y a plus d'entrée, la porte rend null sans écrire ni tracer",
+     "quelle": "src/modules/ln/managementRepository.js:1151"
+    },
+    {
+     "porte": "lnManagementRepository.tankbelegZuordnungVerwerfen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
      "zeile": "src/modules/ln/managementRepository.js:1155",
@@ -36867,15 +36883,6 @@
      "ergebnis": "ok",
      "aktion": "tankbeleg_zuordnung_verworfen",
      "quelle": "src/modules/ln/managementRepository.js:1155"
-    },
-    {
-     "porte": "lnManagementRepository.tankbelegZuordnungVerwerfen",
-     "kontrolle": "IDEMPOTENCE",
-     "stand": "ohne",
-     "grund": "I0",
-     "bedeutung": "Das Tor schreibt den Schlüssel als Ganzes (Regel, Satz, Woche, ganze Karte): eine Wiederholung ersetzt, sie häuft nichts an",
-     "ergebnis": "ok",
-     "erwartung": "ohne I0 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
     },
     {
      "porte": "lnManagementRepository.tankbelegZuordnungVerwerfen",
@@ -36890,8 +36897,8 @@
    "deckt": [
     "kontrolle:lnManagementRepository.tankbelegZuordnungVerwerfen|GOOD ACTOR",
     "kontrolle:lnManagementRepository.tankbelegZuordnungVerwerfen|DOUBLE CLICK",
-    "kontrolle:lnManagementRepository.tankbelegZuordnungVerwerfen|AUDIT",
     "kontrolle:lnManagementRepository.tankbelegZuordnungVerwerfen|IDEMPOTENCE",
+    "kontrolle:lnManagementRepository.tankbelegZuordnungVerwerfen|AUDIT",
     "kontrolle:lnManagementRepository.tankbelegZuordnungVerwerfen|NOTIFICATION",
     "tor:lnManagementRepository.tankbelegZuordnungVerwerfen"
    ],

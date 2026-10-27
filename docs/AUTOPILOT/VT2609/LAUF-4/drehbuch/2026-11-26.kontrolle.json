@@ -43044,7 +43044,7 @@
      "porte": "fahrgemeinschaftenRepository.stornoKaskade",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1390",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1383",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la pièce n'est plus Bestätigt ni Änderung erforderlich : aucun trajet touché, liste vide ; les avis ont l'id fg-storno:{drole}:{fgId} et se remplacent",

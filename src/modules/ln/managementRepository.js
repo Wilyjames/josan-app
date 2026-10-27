@@ -1506,7 +1506,7 @@ async function seedVerlaufEinmal() {
 //  `sSeriell(TANKBELEG_ZUORDNUNG_KEY)` et RELIT à l'intérieur ; `fn` reçoit
 //  l'attribution actuelle du Beleg (ou `null`) et rend la nouvelle, `null`
 //  pour la retirer, `undefined` pour ne rien écrire.
-//  MÊME CONTRAT, MOT POUR MOT, que `kraftstoff/tankbelegZuordnungSchreiben.js`
+//  MÊME CONTRAT, MOT POUR MOT, que `kraftstoff/repository.js#zuordnungAendern`
 //  (le Kraftstoff ne peut pas importer ce fichier : cycle). La copie vit ici
 //  pour que l'écriture se LISE dans ce fichier, comme les autres écritures
 //  de ses portes. Pas d'interblocage : cette file n'attend personne.
