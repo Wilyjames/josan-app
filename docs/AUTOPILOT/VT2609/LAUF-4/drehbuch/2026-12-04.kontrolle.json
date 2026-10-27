@@ -157,7 +157,7 @@
     "anker": [
      "datencenter.vorschlag.bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:124 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagBestaetigen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✓ Bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:127 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagBestaetigen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✓ Bestätigen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r1"
@@ -234,7 +234,7 @@
     "anker": [
      "datencenter.vorschlag.bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:124 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagBestaetigen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✓ Bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:127 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagBestaetigen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✓ Bestätigen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r1"
@@ -335,7 +335,7 @@
     "anker": [
      "datencenter.vorschlag.bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:124 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagBestaetigen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✓ Bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:127 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagBestaetigen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✓ Bestätigen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r1"
@@ -864,7 +864,7 @@
     "anker": [
      "datencenter.vorschlaege.suchen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:102 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerSetzen : ansicht « datencenter », chemin « Datencenter › Zu klären › ✦ Vorschläge suchen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:104 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerSetzen : ansicht « datencenter », chemin « Datencenter › Zu klären › ✦ Vorschläge suchen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r1"
@@ -950,7 +950,7 @@
     "anker": [
      "datencenter.vorschlaege.suchen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:102 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerSetzen : ansicht « datencenter », chemin « Datencenter › Zu klären › ✦ Vorschläge suchen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:104 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerSetzen : ansicht « datencenter », chemin « Datencenter › Zu klären › ✦ Vorschläge suchen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r1"
@@ -1060,7 +1060,7 @@
     "anker": [
      "datencenter.vorschlaege.suchen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:102 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerSetzen : ansicht « datencenter », chemin « Datencenter › Zu klären › ✦ Vorschläge suchen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:104 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerSetzen : ansicht « datencenter », chemin « Datencenter › Zu klären › ✦ Vorschläge suchen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r1"
@@ -3797,7 +3797,7 @@
     "anker": [
      "datencenter.vorschlag.bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:124 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagBestaetigen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✓ Bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:127 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagBestaetigen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✓ Bestätigen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r1"
@@ -3883,7 +3883,7 @@
     "anker": [
      "datencenter.vorschlag.verwerfen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:126 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagVerwerfen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✕ Verwerfen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:129 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagVerwerfen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✕ Verwerfen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r2"
@@ -4050,7 +4050,7 @@
     "anker": [
      "datencenter.vorschlaege.suchen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:102 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerSetzen : ansicht « datencenter », chemin « Datencenter › Zu klären › ✦ Vorschläge suchen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:104 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerSetzen : ansicht « datencenter », chemin « Datencenter › Zu klären › ✦ Vorschläge suchen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r1"
@@ -5542,9 +5542,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.boxManuellZuordnen (src/modules/ln/managementRepository.js:687)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.boxManuellZuordnen (src/modules/ln/managementRepository.js:688)",
    "tor": "lnManagementRepository.boxManuellZuordnen",
-   "torOrt": "src/modules/ln/managementRepository.js:687",
+   "torOrt": "src/modules/ln/managementRepository.js:688",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "bi": 1,
@@ -5586,7 +5586,7 @@
      "porte": "lnManagementRepository.boxManuellZuordnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1279",
+     "zeile": "src/modules/ln/managementRepository.js:1280",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -5611,7 +5611,7 @@
     "anker": [
      "lnb-box-manuell"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:951 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:955 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-manuell",
@@ -5635,9 +5635,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.dateiLoeschen (src/modules/ln/managementRepository.js:952)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.dateiLoeschen (src/modules/ln/managementRepository.js:953)",
    "tor": "lnManagementRepository.dateiLoeschen",
-   "torOrt": "src/modules/ln/managementRepository.js:952",
+   "torOrt": "src/modules/ln/managementRepository.js:953",
    "eingabe": {
     "key": "23.11-29.11.26|4|3",
     "rec": {
@@ -5681,7 +5681,7 @@
      "porte": "lnManagementRepository.dateiLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1279",
+     "zeile": "src/modules/ln/managementRepository.js:1280",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -5729,9 +5729,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.lnHochladen (src/modules/ln/managementRepository.js:841)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.lnHochladen (src/modules/ln/managementRepository.js:842)",
    "tor": "lnManagementRepository.lnHochladen",
-   "torOrt": "src/modules/ln/managementRepository.js:841",
+   "torOrt": "src/modules/ln/managementRepository.js:842",
    "eingabe": {
     "key": "23.11-29.11.26|4|3",
     "fileId": "ln-vt2609-b05-ln-manager",
@@ -5776,7 +5776,7 @@
      "porte": "lnManagementRepository.lnHochladen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1279",
+     "zeile": "src/modules/ln/managementRepository.js:1280",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -5801,7 +5801,7 @@
     "anker": [
      "lnb-ln-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:937 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:941 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-hochladen",
@@ -5825,9 +5825,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegAufheben (src/modules/ln/managementRepository.js:1238)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegAufheben (src/modules/ln/managementRepository.js:1239)",
    "tor": "lnManagementRepository.tankbelegAufheben",
-   "torOrt": "src/modules/ln/managementRepository.js:1238",
+   "torOrt": "src/modules/ln/managementRepository.js:1239",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-1",
     "akteur": "Carla Ihde",
@@ -5863,7 +5863,7 @@
      "porte": "lnManagementRepository.tankbelegAufheben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1279",
+     "zeile": "src/modules/ln/managementRepository.js:1280",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -5912,9 +5912,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegDateiLoeschen (src/modules/ln/managementRepository.js:1052)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegDateiLoeschen (src/modules/ln/managementRepository.js:1053)",
    "tor": "lnManagementRepository.tankbelegDateiLoeschen",
-   "torOrt": "src/modules/ln/managementRepository.js:1052",
+   "torOrt": "src/modules/ln/managementRepository.js:1053",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-6",
     "dateiId": "datei-tankbeleg-anfrage-nr-6",
@@ -5950,7 +5950,7 @@
      "porte": "lnManagementRepository.tankbelegDateiLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1279",
+     "zeile": "src/modules/ln/managementRepository.js:1280",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -5998,9 +5998,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegMehrfachZuordnen (src/modules/ln/managementRepository.js:1211)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegMehrfachZuordnen (src/modules/ln/managementRepository.js:1212)",
    "tor": "lnManagementRepository.tankbelegMehrfachZuordnen",
-   "torOrt": "src/modules/ln/managementRepository.js:1211",
+   "torOrt": "src/modules/ln/managementRepository.js:1212",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-4",
     "ziele": [
@@ -6049,7 +6049,7 @@
      "porte": "lnManagementRepository.tankbelegMehrfachZuordnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1279",
+     "zeile": "src/modules/ln/managementRepository.js:1280",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -11559,7 +11559,7 @@
     "anker": [
      "datencenter.vorschlag.bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:124 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagBestaetigen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✓ Bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:127 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagBestaetigen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✓ Bestätigen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r1"
@@ -11706,7 +11706,7 @@
     "anker": [
      "datencenter.vorschlaege.suchen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:102 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerSetzen : ansicht « datencenter », chemin « Datencenter › Zu klären › ✦ Vorschläge suchen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:104 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerSetzen : ansicht « datencenter », chemin « Datencenter › Zu klären › ✦ Vorschläge suchen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r1"
@@ -17301,7 +17301,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1396 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1400 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal"
@@ -17372,7 +17372,7 @@
     "anker": [
      "lnb-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1396 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1400 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-kanal",
@@ -17445,7 +17445,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1396 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1400 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal",
@@ -17518,7 +17518,7 @@
     "anker": [
      "lnb-klaerung-reponse-cloture"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:770 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.abschliessen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Entscheidung »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:774 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.abschliessen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Entscheidung »"
    },
    "funktion": [
     "BE|lnb|lnb-klaerung-reponse-cloture"
@@ -17666,7 +17666,7 @@
     "anker": [
      "lnb-klaerung-fragen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:666 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.fragen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Frage an die Einsatzleitung »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:670 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.fragen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Frage an die Einsatzleitung »"
    },
    "funktion": [
     "BE|lnb|lnb-klaerung-fragen"
@@ -17681,9 +17681,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:834)",
+   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:844)",
    "tor": "ln.sakraAnschreiben",
-   "torOrt": "src/modules/ln/hooks.js:834",
+   "torOrt": "src/modules/ln/hooks.js:844",
    "eingabe": {
     "key": "23.11-29.11.26|5",
     "baustelle": "VT2609-B06 Nürnberg",
@@ -17734,7 +17734,7 @@
     "anker": [
      "lnb-sakra-anschreiben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:627 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:630 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-anschreiben"
@@ -17810,7 +17810,7 @@
     "anker": [
      "lnb-ln-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:935 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:939 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-anfordern",
@@ -17886,9 +17886,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegMehrfachZuordnen (src/modules/ln/managementRepository.js:1211)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegMehrfachZuordnen (src/modules/ln/managementRepository.js:1212)",
    "tor": "lnManagementRepository.tankbelegMehrfachZuordnen",
-   "torOrt": "src/modules/ln/managementRepository.js:1211",
+   "torOrt": "src/modules/ln/managementRepository.js:1212",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-23",
     "ziele": [
@@ -17964,9 +17964,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegZuordnen (src/modules/ln/managementRepository.js:1161)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegZuordnen (src/modules/ln/managementRepository.js:1162)",
    "tor": "lnManagementRepository.tankbelegZuordnen",
-   "torOrt": "src/modules/ln/managementRepository.js:1161",
+   "torOrt": "src/modules/ln/managementRepository.js:1162",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-22",
     "baustelleKey": "30.11-06.12.26|5",
@@ -18032,9 +18032,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegZuordnungFreigeben (src/modules/ln/managementRepository.js:1106)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegZuordnungFreigeben (src/modules/ln/managementRepository.js:1107)",
    "tor": "lnManagementRepository.tankbelegZuordnungFreigeben",
-   "torOrt": "src/modules/ln/managementRepository.js:1106",
+   "torOrt": "src/modules/ln/managementRepository.js:1107",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-22",
     "akteur": "Carla Ihde"
@@ -25216,7 +25216,7 @@
     "anker": [
      "datencenter.vorschlag.verwerfen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:126 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagVerwerfen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✕ Verwerfen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:129 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagVerwerfen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✕ Verwerfen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r2"
@@ -27053,9 +27053,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.dateiLoeschen (src/modules/ln/managementRepository.js:952)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.dateiLoeschen (src/modules/ln/managementRepository.js:953)",
    "tor": "lnManagementRepository.dateiLoeschen",
-   "torOrt": "src/modules/ln/managementRepository.js:952",
+   "torOrt": "src/modules/ln/managementRepository.js:953",
    "eingabe": {
     "key": "30.11-06.12.26|4|3",
     "rec": {
@@ -27126,9 +27126,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegAufheben (src/modules/ln/managementRepository.js:1238)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegAufheben (src/modules/ln/managementRepository.js:1239)",
    "tor": "lnManagementRepository.tankbelegAufheben",
-   "torOrt": "src/modules/ln/managementRepository.js:1238",
+   "torOrt": "src/modules/ln/managementRepository.js:1239",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-22",
     "akteur": "Carla Ihde",
@@ -27192,9 +27192,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegDateiLoeschen (src/modules/ln/managementRepository.js:1052)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegDateiLoeschen (src/modules/ln/managementRepository.js:1053)",
    "tor": "lnManagementRepository.tankbelegDateiLoeschen",
-   "torOrt": "src/modules/ln/managementRepository.js:1052",
+   "torOrt": "src/modules/ln/managementRepository.js:1053",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-22",
     "dateiId": "datei-tankbeleg-anfrage-nr-22",
@@ -27257,9 +27257,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegZuordnungVerwerfen (src/modules/ln/managementRepository.js:1144)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegZuordnungVerwerfen (src/modules/ln/managementRepository.js:1145)",
    "tor": "lnManagementRepository.tankbelegZuordnungVerwerfen",
-   "torOrt": "src/modules/ln/managementRepository.js:1144",
+   "torOrt": "src/modules/ln/managementRepository.js:1145",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-22",
     "akteur": "Carla Ihde",
@@ -28950,9 +28950,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.dateiWiederherstellen (src/modules/ln/managementRepository.js:990)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.dateiWiederherstellen (src/modules/ln/managementRepository.js:991)",
    "tor": "lnManagementRepository.dateiWiederherstellen",
-   "torOrt": "src/modules/ln/managementRepository.js:990",
+   "torOrt": "src/modules/ln/managementRepository.js:991",
    "eingabe": {
     "key": "30.11-06.12.26|4|3",
     "rec": {
@@ -29312,7 +29312,7 @@
     "anker": [
      "datencenter.vorschlag.verwerfen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:126 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagVerwerfen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✕ Verwerfen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:129 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagVerwerfen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✕ Verwerfen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r2"
@@ -29479,7 +29479,7 @@
     "anker": [
      "datencenter.vorschlag.verwerfen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:126 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagVerwerfen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✕ Verwerfen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:129 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagVerwerfen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✕ Verwerfen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r2"
@@ -29566,7 +29566,7 @@
     "anker": [
      "datencenter.vorschlag.verwerfen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:126 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagVerwerfen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✕ Verwerfen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:129 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagVerwerfen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✕ Verwerfen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r2"
@@ -29672,7 +29672,7 @@
     "anker": [
      "datencenter.vorschlag.verwerfen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:126 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagVerwerfen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✕ Verwerfen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:129 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.vorschlagVerwerfen : ansicht « datencenter », chemin « Datencenter › Zu klären › Zuordnungen zu bestätigen › ✕ Verwerfen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r2"
@@ -31006,7 +31006,7 @@
     "anker": [
      "datencenter.vorschlaege.suchen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:102 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerSetzen : ansicht « datencenter », chemin « Datencenter › Zu klären › ✦ Vorschläge suchen »"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DatencenterSituationen.jsx:104 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentregisterZeigerRepository.zeigerSetzen : ansicht « datencenter », chemin « Datencenter › Zu klären › ✦ Vorschläge suchen »"
    },
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r1"
