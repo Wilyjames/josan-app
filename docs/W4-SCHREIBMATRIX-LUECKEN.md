@@ -8,7 +8,7 @@ absichtlich jeden Schlüssel weg, den eine Methode ohne Tür schreibt
 Dadurch fielen auch Domänenschlüssel wie `state:material` auf `lesbar`
 zurück: `kraftstoff` konnte `state:material` schreiben.
 
-**Lösung:** Migration `20261027110000_w4_schreibmatrix_luecken.sql`.
+**Lösung:** Migration `20261027110000_w4_schreibmatrix_luecken.sql`, ergänzt durch `20261027110200_w4_schreibmatrix_luecken_2.sql` (fünf weitere Schlüssel).
 - `app_state_luecken_rechte(key)` hält die feste Tabelle Schlüssel →
   benannte Rechte.
 - `app_state_luecken_urteil(key)` urteilt über die Mehrrollen-Union
@@ -34,6 +34,11 @@ zurück: `kraftstoff` konnte `state:material` schreiben.
 | `state:anschlaege` | anschlaege | Boot-Migration `migriereVomLegacy` (jede Sitzung; eine Ablehnung wird in App.jsx:1517 geschluckt, die nächste berechtigte Sitzung migriert) |
 | `state:anschlag_lesungen` | lesequittung, anschlaege | `alsGelesen` / `lesungZuruecknehmen` (alle 15 + MA), Retention in `erstellen` |
 | `state:koordination` | koordination | alle 15 Profile; ziele / berichte_lesen sind Teilmengen |
+| `state:unterkunft` | unterkunft, verwaltung, plan | Verwaltung `mitarbeiterEntfernt`; Kaskade `entkoppeln` |
+| `state:fahrgemeinschaft` | fahrgemeinschaft, verwaltung, plan | Verwaltung `mitarbeiterEntfernt`; Durchführung `fahrerAusgefallen` (auch fahrgemeinschaft-Tür); Kaskade |
+| `state:personalakte` | verwaltung | `personalakteTrennen` beim Laden schreibt nur, wenn etwas umzuziehen ist, und schreibt dann auch `state:verwaltung` (verwaltung.write) |
+| `state:dateien_status` | dateien, plan, anschlaege | `statusSetzen` (intern `darfDateien`); Aushang-Löschen archiviert den Anhang; Kaskade `baustelleArchivieren` |
+| `state:dateien_archiv` | dateien, plan | nur `baustelleArchivieren` (Kaskade) |
 
 ## Default für unbekannte Schlüssel: bleibt `lesbar`
 
@@ -50,6 +55,13 @@ Rückfall `lesbar`, bleiben:
   `app:demoglobal`).
 
 Diese Schlüssel schreiben viele Rollen ohne Tür.
+
+Ebenfalls auf `lesbar` bleiben Domänenschlüssel mit einem Schreiber ohne Tür
+in jeder Sitzung oder einem MA-Schreiber: `state:durchfuehrung` und
+`state:conf2` (Boot-Normalisierung jeder Sitzung, MA bestätigt), `state:dokumente`
+(geöffnet/heruntergeladen/unterschrieben, auch MA), `state:chatindex`
+(MA-Nachrichten, Posteingang-Reparatur) und `state:fahrgemeinschaften`
+(MA bestätigt Mitfahrt).
 
 Die Liste der Schlüssel, die weiter auf `lesbar` zurückfallen, steht in der
 Bank (`REST_LESBAR`, `r31-schreibmatrix-luecken-pglite.test.js` ⑤). Jeder
