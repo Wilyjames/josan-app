@@ -522,7 +522,7 @@ import GeoLauf from "../modules/einsatzsteuerung/components/GeoLauf.jsx";
 // de la Dispo apres elle, replies en une rangee de depliants.
 import { DispoFalte, DispoFalten } from "../modules/einsatzsteuerung/components/DispoFalten.jsx";
 import { useTelefonHoch } from "../modules/einsatzsteuerung/useTelefonHoch.js";
-import { blockReihenfolge, bandInDerReihe } from "../lib/planung/dispoReihenfolge.js"; import { wochenIndex } from "../modules/schale/wochenziel.js"; import { startadressenMutation, startadressenAnzahl } from "../modules/schale/startadressen.js"; import ZeitumstellungHinweis from "../modules/schale/components/ZeitumstellungHinweis.jsx"; import { themenSatz, INVITE_AN_MITARBEITER, INVITE_AN_DISPOSITION, GESENDET_AN_STELLE } from "../modules/schale/mitteilung-themen.js"; // SIM5 X18 puis X16 : les pieces de la coque, posees sur la meme ligne — ce fichier est cite par ligne par le LAUF 4, il ne gagne aucune ligne.
+import { blockReihenfolge, bandInDerReihe, bandGefaltet } from "../lib/planung/dispoReihenfolge.js"; import { wochenIndex } from "../modules/schale/wochenziel.js"; import { startadressenMutation, startadressenAnzahl } from "../modules/schale/startadressen.js"; import ZeitumstellungHinweis from "../modules/schale/components/ZeitumstellungHinweis.jsx"; import { themenSatz, INVITE_AN_MITARBEITER, INVITE_AN_DISPOSITION, GESENDET_AN_STELLE } from "../modules/schale/mitteilung-themen.js"; // SIM5 X18 puis X16 : les pieces de la coque, posees sur la meme ligne — ce fichier est cite par ligne par le LAUF 4, il ne gagne aucune ligne.
 import BaremEditor from "../modules/einsatzsteuerung/components/BaremEditor.jsx";
 import AdressenErfassen from "../modules/einsatzsteuerung/components/AdressenErfassen.jsx";
 import { saatSichtbar } from "../modules/einsatzsteuerung/saat.js";
@@ -5630,12 +5630,12 @@ function Dispo(props){
           réponse 5 : tous les écrans dès le lot A). Elle dit ce que CET écran a
           à décider, trois phrases au plus ; elle se tait sur l'écran du
           Kompass ; « Später » écrit un report sur l'appareil, que le Kompass
-          relit (la liste `aufschuebe` que cette coque passait à null). */}
+          relit (la liste `aufschuebe` que cette coque passait à null). */}<DispoFalte k="josan-kopf" telefon={bandGefaltet(telefonHoch,view)&&!!(josanBeifahrer&&josanBeifahrer.gelesen&&josanBeifahrer.saetze&&josanBeifahrer.saetze.length?(josanBeifahrer.saetze.length+(josanBeifahrer.weitere||0)):null)} titel={tt("Josan denkt mit")} zahl={josanBeifahrer&&josanBeifahrer.gelesen&&josanBeifahrer.saetze&&josanBeifahrer.saetze.length?(josanBeifahrer.saetze.length+(josanBeifahrer.weitere||0)):null}>
       {!bandUnten&&<JosanBand beifahrer={josanBeifahrer}
         onGehZu={(a)=>go(a.view,a.anker?{anker:a.anker}:undefined)}
         onSpaeter={(satz)=>{smartSpaeter(smartSpeicher(),{aufgabe:satz,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});setSmartAufschubTick(t=>t+1);}}
         onLage={()=>go("lage")}
-        onDossier={(s)=>setSmartDossier(s&&s.id?s.id:null)}/>}
+        onDossier={(s)=>setSmartDossier(s&&s.id?s.id:null)}/>}</DispoFalte>
       {/* 07.10.2026 · SMART v2, lot F — LA PAGE DU DOSSIER, en tiroir sur l'écran
           courant : l'événement d'origine, les conséquences module par module,
           la chaîne, les participants, la condition de clôture, le Verlauf. Les
