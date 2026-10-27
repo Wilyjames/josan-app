@@ -173,14 +173,14 @@ function StatusChip({ status, tage }) {
 // ============================================================
 function AnfordernKnopf({ vw, toast, maId, typId, typName, dokumentId = null, akteur = null,
   klein = false, gesperrt = null }) {
-  const [laeuft, setLaeuft] = useState(false);
+  const [laeuft, setLaeuft] = useState(false); const wache = useSchreibWache("verwaltung", "dokumentAnfordern");   // r33 E3 : QM etc. — la garde AVANT le dialogue
   if (!maId || !typId) return null;
-  const zu = !!(gesperrt && gesperrt.disabled);
+  const zu = !!(gesperrt && gesperrt.disabled) || !!wache;
   return (
     <button className={"linkbtn no-print" + (klein ? " sm" : "")}
       data-anker="verwaltung.dokument-anfordern"
       disabled={laeuft || zu}
-      title={laeuft ? tt("Anforderung senden") : (zu ? (gesperrt && gesperrt.title) || "" : tt("Dokument beim Mitarbeiter anfordern?"))}
+      title={laeuft ? tt("Anforderung senden") : (zu ? (gesperrt && gesperrt.title) || wache || "" : tt("Dokument beim Mitarbeiter anfordern?"))}
       onClick={async (e) => {
         // Les deux radars sont des conteneurs cliquables (ils ouvrent
         // l'Unterlagenkasten) : le clic du bouton ne doit pas les ouvrir.
@@ -1372,8 +1372,8 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
                   ? " · " + d.fuerFunktionen.map(funktionsKuerzel).join(", ") : ""}</span>}
               <span data-anker="verwaltung.dokument.status"><StatusChip status={d.status} tage={d.tage} /></span>
               <span className="grow" />
-              {!istMedizinisch(d.kategorie) && <button className="linkbtn no-print" onClick={() => formSetzen({ ...d })}>✎</button>}
-              <button className="linkbtn no-print" onClick={() => loeschen(d.id)} data-anker="verwaltung.verwaltung.dokument-loeschen" data-verwaltung-key={d.id}>🗑</button>
+              {!wacheFehler && !istMedizinisch(d.kategorie) && <button className="linkbtn no-print" onClick={() => formSetzen({ ...d })}>✎</button>}
+              {!wacheFehler && <button className="linkbtn no-print" onClick={() => loeschen(d.id)} data-anker="verwaltung.verwaltung.dokument-loeschen" data-verwaltung-key={d.id}>🗑</button>}
             </div>
             <div className="kf-item-z">
               <span>📅 {tt("ausgestellt")}: {tag(d.ausgestelltAm)}</span>
@@ -1394,9 +1394,9 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
                     ? ` · ${d.pruefung.wer || tt("ohne Namen")} · ${berlinZeit(d.pruefung.am)}` : ""}</span>
                 <span className="grow" />
                 <span className="no-print">
-                  {pr !== "geprueft" && <button className="linkbtn" data-anker="verwaltung.dokument-geprueft" onClick={() => pruefen(d, "geprueft")}>✓ {tt("geprüft")}</button>}
-                  {pr !== "unklar" && <button className="linkbtn" data-anker="verwaltung.dokument-unklar" onClick={() => pruefen(d, "unklar")}>? {tt("unklar")}</button>}
-                  {pr !== "ungueltig" && <button className="linkbtn warn" onClick={() => pruefen(d, "ungueltig")}>✕ {tt("ungültig")}</button>}
+                  {!wacheFehler && pr !== "geprueft" && <button className="linkbtn" data-anker="verwaltung.dokument-geprueft" onClick={() => pruefen(d, "geprueft")}>✓ {tt("geprüft")}</button>}
+                  {!wacheFehler && pr !== "unklar" && <button className="linkbtn" data-anker="verwaltung.dokument-unklar" onClick={() => pruefen(d, "unklar")}>? {tt("unklar")}</button>}
+                  {!wacheFehler && pr !== "ungueltig" && <button className="linkbtn warn" onClick={() => pruefen(d, "ungueltig")}>✕ {tt("ungültig")}</button>}
                   {/* n°483 : et la pièce se réclame là où on la contrôle. Le
                       geste n'écrit NI le document ni le type : il sonne chez
                       son porteur et il trace. */}
@@ -1678,11 +1678,11 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
                     <span className="kf-item-g"> · {s.baustelle
                       ? "🏗 " + s.baustelle : tt("allgemein")}</span></td>
                   <td data-lbl={tt("Bezahlt")}>{s.bezahlt === "bezahlt"
-                    ? <span className="kf-chip gruen">✓ {tt("bezahlt")}</span>
+                    ? <span className="kf-chip gruen">✓ {tt("bezahlt")}</span> : wacheFehler ? <span className="kf-chip" title={wacheFehler}>⏳ {tt("offen")}</span>
                     : <button className="btn-ghost sm no-print" title={tt("Als bezahlt markieren")}
                         onClick={async () => { try { const r = await vw.schulungSpeichern({ ...s, bezahlt: "bezahlt" }); toast && toast(tt("Schulung als bezahlt markiert ✓")); if (avisWeg(r)) toast && toast("⚠ " + tt(AVIS_WEG_TEXT), "warn"); } catch (e) { toast && toast(tt(e.message), "err"); } }}>
                         ⏳ {tt("offen — bezahlt?")}</button>}</td>
-                  <td className="no-print"><button className="linkbtn" data-anker="verwaltung.schulung-bearbeiten" data-id={s.id} onClick={() => formSetzen({ ...s, kosten: s.kosten })}>✎</button> <button className="linkbtn" data-anker="verwaltung.schulung-loeschen" data-id={s.id} onClick={() => loeschen(s.id)}>🗑</button></td>
+                  <td className="no-print">{!wacheFehler && <><button className="linkbtn" data-anker="verwaltung.schulung-bearbeiten" data-id={s.id} onClick={() => formSetzen({ ...s, kosten: s.kosten })}>✎</button> <button className="linkbtn" data-anker="verwaltung.schulung-loeschen" data-id={s.id} onClick={() => loeschen(s.id)}>🗑</button></>}</td>
                 </tr>);
               })}
             </tbody>
@@ -2830,7 +2830,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
                       <td className="fns" data-lbl={tt("Größe")}>{a.groesse || "—"}</td>
                       <td data-lbl={tt("Bestand")} className={"r mono b " + (unter ? "rot" : "")}>{a.bestand} {a.einheit}</td>
                       <td className="r mono" data-lbl={tt("Mindest")}>{a.mindest ?? "—"}</td>
-                      <td className="no-print"><button className="linkbtn" onClick={() => setArtForm({ ...a, bestand: a.bestand, mindest: a.mindest ?? "" })}>✎</button> <button className="linkbtn" onClick={() => artLoeschen(a.id)} data-anker="verwaltung.verwaltung.psa-artikel-loeschen">🗑</button></td>
+                      <td className="no-print">{!wacheFehler && <><button className="linkbtn" onClick={() => setArtForm({ ...a, bestand: a.bestand, mindest: a.mindest ?? "" })}>✎</button> <button className="linkbtn" onClick={() => artLoeschen(a.id)} data-anker="verwaltung.verwaltung.psa-artikel-loeschen">🗑</button></>}</td>
                     </tr>
                   );
                 })}
@@ -2914,7 +2914,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
                       <td data-lbl={tt("Status")}><span className={"kf-chip " + st.farbe}>{tt(st.label)}</span></td>
                       <td className="no-print">
                         {b.status !== "geliefert" && !wacheBestellung && <button className="btn-ghost sm" onClick={() => bestLiefern(b)} data-anker="verwaltung.verwaltung.psa-bestellung-liefern">📦 {tt("geliefert")}</button>}
-                        {b.status !== "geliefert" && <button className="linkbtn" onClick={() => setBestForm({ ...b, betrag: b.betrag })}>✎</button>}
+                        {b.status !== "geliefert" && !wacheBestellung && <button className="linkbtn" onClick={() => setBestForm({ ...b, betrag: b.betrag })}>✎</button>}
                         {/* 04.09.2026, ronde 7 — « geliefert » n'était plus qu'un
                             texte : le seul recours contre une case cochée par
                             erreur était d'EFFACER la commande (fournisseur,
@@ -2932,7 +2932,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
                             toast={toast}
                             onGrund={(g) => vw.psaLieferungStornieren({ id: b.id, grund: g, akteur, drole: rolle })} />
                         )}{" "}
-                        <button className="linkbtn" onClick={() => bestLoeschen(b.id)} data-anker="verwaltung.verwaltung.psa-bestellung-loeschen">🗑</button>
+                        {!wacheBestellung && <button className="linkbtn" onClick={() => bestLoeschen(b.id)} data-anker="verwaltung.verwaltung.psa-bestellung-loeschen">🗑</button>}
                       </td>
                     </tr>
                   );
