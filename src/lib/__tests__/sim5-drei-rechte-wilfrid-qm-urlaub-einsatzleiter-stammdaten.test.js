@@ -170,7 +170,7 @@ describe("SIM5 · les trois droits de Wilfrid (§0 bis, 23 h 20 / 23 h 25 / 23 h
       Object.keys(SCHREIB_BEREICHE).filter((b) => darfSchreiben(b, profil, null)).sort();
 
     expect(ecrit("einsatzleiter"), "les 24 domaines que l'Einsatzleiter ECRIVAIT deja").toEqual([
-      "abwesenheit", "akte", "anschlaege", "antraege", "bestaetigung", "dateien",
+      "abwesenheit", "akte", "anschlaege", "antraege", "bestaetigung", "checkliste_abzeichnen", "dateien", // + R34 (27.10.2026, Note 29, Inhaber) : Einsatzleitung zeichnet ab
       "dokument-senden", "dokumentation", "durchfuehrung", "einsatz_freigabe",
       "fahrgemeinschaft", "kette", "koordination", "lesequittung", "material",
       "meldungen", "nachrichten", "nichtkonformitaet_massnahme", "nichtkonformitaet_melden",
