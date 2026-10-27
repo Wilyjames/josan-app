@@ -313,27 +313,6 @@ export function historieVon(zuordnungen, fahrzeugId) {
 //  QUEL véhicule à QUELLE date — utilisé par « Fahrten je Fahrzeug » et la conso.
 const dtag = (x) => (x ? String(x).slice(0, 10) : null);
 
-/** R33 — le véhicule COURANT d'un autre que `fahrzeugId` déjà tenu par
- *  `mitarbeiterId` (miroir `fahrzeug.mitarbeiterId`, ou période ouverte), ou
- *  null. `S` = { fahrzeuge, zuordnungen }. Un homme n'a qu'une voiture
- *  courante : la période le refuse sans motif, le « sofort » aussi. */
-export function fahrzeugAndersBesetzt(S, fahrzeugId, mitarbeiterId) {
-  if (!mitarbeiterId) return null;
-  const fz = (S && S.fahrzeuge) || [];
-  const direkt = fz.find((x) => x && x.id !== fahrzeugId && x.mitarbeiterId === mitarbeiterId
-    && x.status !== "stillgelegt");
-  if (direkt) return direkt;
-  const offen = ((S && S.zuordnungen) || []).find((z) => z && z.fahrzeugId !== fahrzeugId
-    && z.mitarbeiterId === mitarbeiterId && !z.bis);
-  return offen ? (fz.find((x) => x && x.id === offen.fahrzeugId) || { id: offen.fahrzeugId, kennzeichen: offen.fahrzeugId }) : null;
-}
-
-/** Le refus dit QUI et QUELLE plaque, et ce qu'il faut faire. */
-export function zweitesFahrzeugText(wer, fahrzeug) {
-  const k = (fahrzeug && (fahrzeug.kennzeichen || fahrzeug.id)) || "?";
-  return `${wer || "Mitarbeiter"} fährt bereits ${k} — dort zuerst freigeben oder eine Periode mit Grund anlegen`;
-}
-
 /** Affectation (période) couvrant `dateIso` pour un véhicule (la plus récemment
  *  ouverte en cas de chevauchement au jour de bascule). von ≤ jour ≤ bis (bis
  *  null = ouverte). @returns la zuordnung ou null. */

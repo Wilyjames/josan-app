@@ -5,8 +5,6 @@
 //     « Grund angeben », das Formular hatte kein Grund-Feld — die Periode war
 //     nie speicherbar. Der Grund wird jetzt erfragt (`periodeGrundKlaeren`)
 //     und reicht bis zur Porte.
-//  ② « Aktueller Fahrer (sofort) » setzte denselben Mitarbeiter ohne ein Wort
-//     auf ein ZWEITES Fahrzeug (die Periode verweigert das ohne Grund).
 //  ③ ✎ einer geschlossenen Periode, « Bis » geleert : zwei offene Perioden auf
 //     demselben Fahrzeug, zwei « aktuelle » Fahrer.
 //  ④ Effizienz : `von` ist ein ISO-Zeitstempel ; der Stringvergleich gegen den
@@ -86,30 +84,6 @@ describe("① der verlangte Grund wird erfragt und gespeichert", () => {
   });
 });
 
-describe("② ein Mann, ein aktuelles Fahrzeug — auch « sofort »", () => {
-  it("die zweite Sofort-Zuordnung wird verweigert und nennt das Fahrzeug", async () => {
-    const a = await fuhrparkRepository.speichern({ kennzeichen: "GG-A 1", typ: "auto" });
-    const b = await fuhrparkRepository.speichern({ kennzeichen: "GG-B 2", typ: "bus" });
-    await schein("dorian");
-    await fuhrparkRepository.zuordnen({ fahrzeugId: a.id, mitarbeiterId: "dorian", mitarbeiterName: "Dorian" });
-    await expect(fuhrparkRepository.zuordnen({ fahrzeugId: b.id, mitarbeiterId: "dorian", mitarbeiterName: "Dorian" }))
-      .rejects.toThrow(/Dorian fährt bereits GG-A 1/);
-    const u = await fuhrparkRepository.uebersicht();
-    expect(u.fahrzeuge.filter((x) => x.mitarbeiterId === "dorian")).toHaveLength(1);
-  });
-
-  it("nach dem Freigeben geht es", async () => {
-    const a = await fuhrparkRepository.speichern({ kennzeichen: "GG-A 1", typ: "auto" });
-    const b = await fuhrparkRepository.speichern({ kennzeichen: "GG-B 2", typ: "bus" });
-    await schein("dorian");
-    await fuhrparkRepository.zuordnen({ fahrzeugId: a.id, mitarbeiterId: "dorian", mitarbeiterName: "Dorian" });
-    await fuhrparkRepository.zuordnen({ fahrzeugId: a.id, mitarbeiterId: null });
-    await fuhrparkRepository.zuordnen({ fahrzeugId: b.id, mitarbeiterId: "dorian", mitarbeiterName: "Dorian" });
-    const u = await fuhrparkRepository.uebersicht();
-    expect(u.fahrzeuge.find((x) => x.id === b.id).mitarbeiterId).toBe("dorian");
-  });
-});
-
 describe("③ « Bis » leeren hinter einer offenen Periode", () => {
   const zu = [
     { id: "A", fahrzeugId: "fz1", mitarbeiterId: "anna", mitarbeiterName: "Anna", von: "2026-09-01T00:00:00.000Z", bis: null },
@@ -160,21 +134,5 @@ describe("⑤ ein Fahrzeug in der Werkstatt ist nicht « unnötig »", async () 
   it("dasselbe Fahrzeug verfügbar und ungenutzt wird weiter gemeldet", () => {
     const out = unnoetigeFahrzeuge([{ id: "fz1", kennzeichen: "GG-JS 152", status: "verfuegbar" }], daten);
     expect(out.map((x) => x.typ)).toContain("kaum_genutzt");
-  });
-});
-
-describe("⑥ auch die Schlüsselübergabe (Protokoll, QR) gibt keinen Zweitwagen", () => {
-  const pv = (fahrzeugId, maId, maName) => ({ fahrzeugId, maId, maName, art: "uebernahme", km: 1000,
-    tank: "voll", zustand: "gut", bedingungenOk: true, schaedenUebernahme: true,
-    unterschriftId: "sig-" + fahrzeugId, wer: maName, selbstAbholung: true });
-  it("wer GG-1 fährt, übernimmt GG-2 nicht per Protokoll", async () => {
-    const a = await fuhrparkRepository.speichern({ kennzeichen: "GG-1", typ: "auto" });
-    const b = await fuhrparkRepository.speichern({ kennzeichen: "GG-2", typ: "auto" });
-    await schein("ma-a");
-    await fuhrparkRepository.protokollAnlegen(pv(a.id, "ma-a", "A"));
-    await expect(fuhrparkRepository.protokollAnlegen(pv(b.id, "ma-a", "A")))
-      .rejects.toThrow(/A fährt bereits GG-1/);
-    const u = await fuhrparkRepository.uebersicht();
-    expect(u.fahrzeuge.filter((x) => x.mitarbeiterId === "ma-a").map((x) => x.kennzeichen)).toEqual(["GG-1"]);
   });
 });

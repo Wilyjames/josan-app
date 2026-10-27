@@ -39,7 +39,7 @@ import {
   ereignisFehler, kfzKostenFehler,
   zuordnungMitPeriode, zuordnungPeriodeFehler, periodeBearbeiten, periodeLoeschen,
   protokollFehler, fuehrerscheinSperrText, fuehrerscheinSperrTextFuerZeitraum, fahrzeugWarnung, fahrzeugNutzungssperre, PANNE_STATUS,
-  fahrzeugKaskadeUmfang, offeneFahrzeugAnfragen, fahrzeugAndersBesetzt, zweitesFahrzeugText,
+  fahrzeugKaskadeUmfang, offeneFahrzeugAnfragen,
 } from "./logic.js";
 
 /** S46 (05.09.2026) — le motif de fermeture d'une demande dont la voiture
@@ -317,12 +317,6 @@ const kv = {
       // sujet et distingue la lacune de dossier du document périmé.
       const txt = fuehrerscheinSperrText((await fuehrerscheineLesen(S))[neuId], mitarbeiterName);
       if (txt) throw new Error(txt);
-      // R33 — UN HOMME, UNE VOITURE COURANTE. La période le refuse déjà
-      // (`zuordnungPeriodeFehler`, « Grund angeben ») ; le select « sofort »
-      // posait sans un mot le même homme sur une seconde plaque, et ses
-      // Fahrten ne s'imputaient plus qu'à l'une des deux.
-      const zweites = fahrzeugAndersBesetzt(S, fahrzeugId, neuId);
-      if (zweites) throw new Error(zweitesFahrzeugText(mitarbeiterName || neuId, zweites));
     }
     // n°418 : un véhicule à l'atelier s'assigne, mais ça se dit et ça se note.
     const hinweis = neuId ? fahrzeugWarnung(f) : null;
@@ -1233,7 +1227,7 @@ const kv = {
       const sperre = fahrzeugNutzungssperre(fz);
       if (sperre) throw new Error(sperre);
       const txt = fuehrerscheinSperrText((await fuehrerscheineLesen(S))[p.maId], p.maName);
-      if (txt) throw new Error(txt); const zweites = fahrzeugAndersBesetzt(S, p.fahrzeugId, p.maId); if (zweites) throw new Error(zweitesFahrzeugText(clean(p.maName) || p.maId, zweites)); // R33 : la remise des clés (QR compris) posait le même homme sur une seconde plaque — même garde que `zuordnen`
+      if (txt) throw new Error(txt);
     }
     // Q58 — 02.09.2026, agents : « N'importe qui peut signer la Ruckgabe de la
     // voiture d'un autre ». TOUTES les gardes etaient sous le `if` de
