@@ -194,14 +194,16 @@ describe("W4 · lecture des clés personnelles", () => {
     const neu = { ...p.value,
       anfragen: [...p.value.anfragen.map((a) => (a.id === "a1" ? { ...a, status: "beleg_erhalten", betragFreigegeben: 999 } : a)),
         { id: "a9", maId: "ma-1", name: "Anna Muster", status: "eingereicht" }],
-      belege: [...p.value.belege.filter((b) => b.transaktionId !== "t1"), { id: "b9", transaktionId: "t1", status: "eingereicht" }],
-      bewegungen: [...p.value.bewegungen, { id: "m9", maId: "ma-1", betrag: -1 }],
+      // 27.10.2026 — un Beleg ne se retire pas (W4 RLS-Schreiben, kein_weg) : le statut change sur place.
+      belege: [...p.value.belege.map((b) => (b.transaktionId === "t1" ? { ...b, status: "eingereicht" } : b)), { id: "b9", transaktionId: "t1", status: "eingereicht" }],
+      bewegungen: [...p.value.bewegungen, { id: "m9", maId: "ma-1", grund: "korrektur", betrag: -1 }],
       chats: [...p.value.chats, { id: "c9", transaktionId: "t1", von: "ma", text: "anbei" }] };
     await schreibt(MA1, "state:fuelreq", neu, p.version);
     const s = await voll("state:fuelreq");
     expect(s.anfragen.map((a) => a.id)).toEqual(["a1", "a2", "a3", "a9"]);
     expect(s.anfragen[0]).toMatchObject({ status: "beleg_erhalten", betragFreigegeben: 40 });
-    expect(s.belege.map((b) => b.id)).toEqual(["b2", "b9"]);
+    expect(s.belege.map((b) => b.id).sort()).toEqual(["b1", "b2", "b9"]);
+    expect(s.belege.find((b) => b.id === "b1").status).toBe("eingereicht");
     expect(s.chats.map((c) => c.id)).toEqual(["c1", "c2", "c9"]);
     expect(s.lohnabzuege).toEqual(WERTE["state:fuelreq"].lohnabzuege);
     expect(s.belegverluste).toEqual(WERTE["state:fuelreq"].belegverluste);

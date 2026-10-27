@@ -25,10 +25,16 @@ export const STAMMDATEN = {
   ],
 };
 
+// 27.10.2026 — W4 RLS-Lesen arme la LECTURE de clés que ce banc écrit par REST
+// (fuelreq, fuhrpark, zeitbefunde…) : le MA n'y voit plus la ligne et écrit
+// par app_state_eigen_schreiben, que ce déclencheur juge aussi (bancs
+// w4/rls-lesen-*). Ce banc-ci juge le déclencheur seul : sans ces armements.
+const LESEN_SCHARF = ["20261027040300_app_state_lesen_mitarbeiter_scharf.sql", "20261027040500_app_state_lohn_betraege_scharf.sql"];
+
 export async function baseAufbauen({ ohne = [] } = {}) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
-  for (const f of migrationsListe()) if (!ohne.includes(f)) await spielen(db, f);
+  for (const f of migrationsListe()) if (!ohne.includes(f) && !LESEN_SCHARF.includes(f)) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   const q = (sql, p) => db.query(sql, p);
