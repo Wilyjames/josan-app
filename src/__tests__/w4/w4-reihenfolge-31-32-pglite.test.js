@@ -1,0 +1,71 @@
+// ============================================================
+//  W4 (27.10.2026) — L'ORDRE DE POSE : 3.1 PUIS 3.2.
+//
+//  Les migrations W4 de la Release 3.2 (20261027070000, 080000, 080100)
+//  portent des numéros PLUS PETITS que des migrations de la 3.1 (100000,
+//  104400, et celles qui suivront), qui arrivent en Production AVANT elles.
+//  Le Deploy-Agent les pose donc hors ordre numérique (`include-all` ou une
+//  à une). Ce banc prouve que l'ordre ne change rien :
+//   A = toutes les migrations dans l'ordre numérique ;
+//   B = tout sauf les W4-3.2, puis les W4-3.2, puis ENCORE les W4-3.2
+//       (idempotence sur l'état d'après la 3.1) ;
+//   A et B : même catalogue (empreinte de scripts/db-manifest.mjs : tables,
+//   colonnes, fonctions et leurs corps, policies, droits, déclencheurs…) et
+//   mêmes registres (kv_spiegel_quellen, kv_lese_quellen, tabellen_klassen).
+// ============================================================
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { PGlite } from "@electric-sql/pglite";
+import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
+import { DECOR, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
+import { MANIFEST_SQL } from "../../../scripts/db-manifest.mjs";
+
+const W4_32 = ["20261027070000", "20261027080000", "20261027080100"];
+const istW4 = (f) => W4_32.includes(f.split("_")[0]);
+
+async function bauen(reihe) {
+  const db = new PGlite({ extensions: { pgcrypto } });
+  await db.exec(DECOR);
+  for (const f of reihe) await spielen(db, f);
+  await supabaseTischrechte(db);
+  return db;
+}
+async function abdruck(db) {
+  const schema = {};
+  for (const { s, k, v } of (await db.query(MANIFEST_SQL)).rows) schema[`${s}:${k}`] = v;
+  const register = {
+    spiegel: (await db.query("select domaene, schluessel, praefix, funktion, paritaet, weitere_schluessel from public.kv_spiegel_quellen order by 1")).rows,
+    lesen: (await db.query("select domaene, spiegel, schluessel, praefix, spec, zeilen, tabelle from public.kv_lese_quellen order by 1")).rows,
+    klassen: (await db.query("select tabelle, klasse, quelle_key from public.tabellen_klassen order by 1")).rows,
+    ausloeser: (await db.query("select tgname, pg_get_triggerdef(oid) d from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal order by 1")).rows,
+  };
+  return { schema, register };
+}
+
+let A, B;
+beforeAll(async () => {
+  const alle = migrationsListe();
+  expect(alle.filter(istW4).map((f) => f.split("_")[0])).toEqual(W4_32);   // les trois sont là
+  const dbA = await bauen(alle);
+  A = await abdruck(dbA);
+  await dbA.close();
+  const dbB = await bauen([...alle.filter((f) => !istW4(f)), ...alle.filter(istW4), ...alle.filter(istW4)]);
+  B = await abdruck(dbB);
+  await dbB.close();
+}, 600000);
+afterAll(() => {});
+
+describe("W4 · 3.1 puis 3.2 = l'ordre numérique", () => {
+  it("des migrations 3.1 portent un numéro plus grand que les W4-3.2 (sinon ce banc ne prouverait rien)", () => {
+    const spaeter = migrationsListe().filter((f) => !istW4(f) && f.split("_")[0] > W4_32[0]);
+    expect(spaeter.length).toBeGreaterThan(0);
+  });
+  it("même catalogue", () => {
+    const diff = [...new Set([...Object.keys(A.schema), ...Object.keys(B.schema)])]
+      .filter((k) => A.schema[k] !== B.schema[k])
+      .map((k) => ({ k, numerisch: A.schema[k] ?? null, r31_dann_r32: B.schema[k] ?? null }));
+    expect(diff).toEqual([]);
+  });
+  it("mêmes registres et déclencheurs de l'app_state", () => {
+    expect(B.register).toEqual(A.register);
+  });
+});

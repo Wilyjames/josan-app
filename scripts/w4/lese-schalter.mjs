@@ -2,8 +2,8 @@
 // scripts/w4/lese-schalter.mjs — W4 Lese-Umstellung (27.10.2026) : d'où un
 // domaine miroité se LIT (app_config.read_from["kvs:<d>"]).
 // =============================================================================
-// LIRE (par défaut, transaction read only, Production sauf --staging) :
-//   node scripts/w4/lese-schalter.mjs status [--dom <d>] [--staging]
+// LIRE (transaction read only ; cible toujours explicite) :
+//   node scripts/w4/lese-schalter.mjs status [--dom <d>] --staging | --ref <ref>
 //
 // ÉCRIRE — Deploy-Agent seulement, référence EN TOUTES LETTRES et --ja :
 //   … form       --dom <d> --ref <ref> --ja   pose la forme de chaque clé (backfill, idempotent)
@@ -49,7 +49,12 @@ export function sqlFuer(geste, dom, modus) {
   const d = domPruefen(dom);
   if (geste === "paritaet") return `select public.kv_lese_paritaet('${d}', false) as r`;
   if (geste === "form") return `select public.kv_lese_paritaet('${d}', true) as r`;
-  if (geste === "spiegelparitaet") return `select public.kv_spiegel_angleichen((select spiegel from public.kv_lese_quellen where domaene = '${d}'), false) as r`;
+  // 27.10.2026 : forme commune (kv4) → la parité EXACTE de la clé, depuis le registre de lecture ; celle du
+  // registre des miroirs peut compter un historique voulu (kaskaden, sentinelle, conf2) et bloquerait à jamais
+  if (geste === "spiegelparitaet") return `select case when q.zeilen = 'kv4'
+      then jsonb_build_object('paritaet', public.kv4_paritaet(q.spiegel, q.tabelle, q.spec, q.schluessel, q.praefix))
+      else public.kv_spiegel_angleichen(q.spiegel, false) end as r
+    from public.kv_lese_quellen q where q.domaene = '${d}'`;
   if (geste === "quittieren") return `update public.kv_lese_quellen set quittiert_am = now() where domaene = '${d}' returning quittiert_am as r`;
   if (geste === "abweichungen_seit") return `select count(*)::int as n from public.kv_lese_abweichungen a
       where a.domaene = '${d}' and a.am > coalesce((select (c.value ->> '${LESE_PRAEFIX}${d}:seit')::timestamptz
@@ -105,7 +110,13 @@ async function main() {
   const geste = argv[0] || "status";
   const dom = opt("--dom");
   if (geste === "status") {
-    const ref = argv.includes("--staging") ? STAGING : PRODUKTION;
+    // 27.10.2026 : plus de cible implicite — sans --staging ni --ref, la lecture visait la Production (remarque du Deploy-Agent)
+    const ref = argv.includes("--staging") ? STAGING : opt("--ref");
+    if (![PRODUKTION, STAGING].includes(ref)) {
+      console.error("status exige une cible : --staging, ou --ref <référence du projet>.");
+      process.exitCode = 2;
+      return;
+    }
     console.log("Umgebung:", ref === STAGING ? "Staging" : "Produktion");
     for (const z of await sql(ref, sqlFuer("status", dom), { lesen: true })) {
       let par = "";
@@ -151,7 +162,7 @@ async function main() {
     console.log("read_from", LESE_PRAEFIX + dom, "=", z.r == null ? "kv (entfernt)" : z.r);
     return;
   }
-  console.error("usage : status [--dom d] [--staging] | form|quittieren --dom d --ref r --ja | schalten --dom d --modus kv|dual|tables --ref r --ja");
+  console.error("usage : status [--dom d] --staging|--ref r | form|quittieren --dom d --ref r --ja | schalten --dom d --modus kv|dual|tables --ref r --ja");
   process.exit(2);
 }
 

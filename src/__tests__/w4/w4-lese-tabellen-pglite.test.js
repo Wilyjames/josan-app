@@ -71,7 +71,7 @@ function erschweren(dom, wert) {
 }
 
 const DOMAENEN = Object.keys(FAELLE).filter((d) => KV_LESE_QUELLEN[d] && KV_LESE_QUELLEN[d].zeilen);
-const spiegelVon = (d) => (d === "unterkunft_entscheidungen" ? "unterkunft_entscheidungen" : d);
+const spiegelVon = (d) => KV_LESE_QUELLEN[d].spiegel || d;
 
 beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
@@ -99,7 +99,7 @@ async function lesenKv(rolle, key) {
 
 describe("W4 · le registre client et le registre serveur disent la même chose", () => {
   it("chaque domaine avec lignes est semé, même clé, même spécification", async () => {
-    const zeilen = await q("select domaene, schluessel, praefix, spec, zeilen from public.kv_lese_quellen order by 1");
+    const zeilen = await q("select domaene, spiegel, schluessel, praefix, spec, zeilen, tabelle from public.kv_lese_quellen order by 1");
     const serveur = Object.fromEntries(zeilen.map((z) => [z.domaene, z]));
     const client = Object.entries(KV_LESE_QUELLEN).filter(([, x]) => x.zeilen);
     expect(Object.keys(serveur).sort()).toEqual(client.map(([d]) => d).sort());
@@ -108,6 +108,8 @@ describe("W4 · le registre client et le registre serveur disent la même chose"
       expect(serveur[d].praefix, d).toBe(!!x.praefix);
       expect(serveur[d].zeilen, d).toBe(x.zeilen);
       expect(serveur[d].spec, d).toEqual(x.spec);
+      expect(serveur[d].spiegel, d).toBe(x.spiegel || d);
+      if (x.zeilen === "kv4") expect(serveur[d].tabelle, d).toBe(x.tabelle);
     }
   });
   it("les déclencheurs de forme ne portent que des constantes", async () => {
@@ -283,8 +285,8 @@ describe("W4 · scripts/w4/lese-schalter.mjs — son SQL sur la base reconstruit
   });
   it("les domaines gelés sont refusés ; un domaine hors liste ne passe pas dans le SQL", async () => {
     const { sqlFuer, bedingungen } = await import("../../../scripts/w4/lese-schalter.mjs");
-    expect(bedingungen("kaskaden", "dual", { stand: { spiegel_an: true }, paritaet: { schluessel: 1, gleich: 1 } })[0]).toMatch(/^gesperrt/);
-    expect(bedingungen("kaskaden", "kv", {})).toEqual([]);
+    expect(bedingungen("verwaltung", "dual", { stand: { spiegel_an: true }, paritaet: { schluessel: 1, gleich: 1 } })[0]).toMatch(/^gesperrt/);
+    expect(bedingungen("verwaltung", "kv", {})).toEqual([]);
     expect(() => sqlFuer("schalten", "wa'; drop table x; --", "dual")).toThrow(/domaine inconnu/);
     expect(() => sqlFuer("schalten", "wa", "alles")).toThrow(/--modus/);
   });
