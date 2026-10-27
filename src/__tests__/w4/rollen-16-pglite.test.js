@@ -311,7 +311,8 @@ describe("W4 · les 16 rôles contre Release 3.1", () => {
       if (OHNE_DATEN.includes(v)) continue;
       const a = ANSICHT_DATEN[v];
       if (!a) { fehlt.push(`${d}:${v} ohne Abbildung`); continue; }
-      for (const k of a.kv) if (!M.lesbar[d][k] && !(a.eigen && M.eigen.has(k))) fehlt.push(`${d}:${v} ${k}`);
+      // 27.10.2026 — une clé à projection serveur se lit « en part » par tout compte (kvEigen.js, supabase.js) : pas un refus.
+      for (const k of a.kv) if (!M.lesbar[d][k] && !M.eigen.has(k)) fehlt.push(`${d}:${v} ${k}`);
     }
     expect(fehlt).toEqual([]);
   });
@@ -392,6 +393,17 @@ describe("W4 · les 16 rôles contre Release 3.1", () => {
     for (const d of ALLE_PROFILE.filter((x) => ![...LOHN_JE_PERSON, "kraftstoff"].includes(x))) {
       const v = await liestZeile(d, "state:fuelreq");
       if (v && Array.isArray(v.lohnabzuege) && v.lohnabzuege.some((l) => l.betrag != null)) sehen.push(d);
+    }
+    expect(sehen).toEqual([]);
+  });
+
+  // 27.10.2026 — reste de A2 mesuré sur fix/r31-stammdaten-pin (63f96c63b) : le solde par personne.
+  it.fails("A2b · hoch : Kraftstoff-Konten (Saldo € je Person) nur master/chefin/lohn/kraftstoff", async () => {
+    const sehen = [];
+    for (const d of ALLE_PROFILE.filter((x) => ![...LOHN_JE_PERSON, "kraftstoff"].includes(x))) {
+      let v = await liestZeile(d, "state:fuelreq");
+      if (!v) { const r = await als(KONTO[d], () => q("select public.app_state_eigen_lesen($1) r", ["state:fuelreq"])); v = r[0].r && JSON.parse(r[0].r.value); }
+      if (v && v.konten && Object.values(v.konten).some((k) => k && k.saldo != null)) sehen.push(d);
     }
     expect(sehen).toEqual([]);
   });
