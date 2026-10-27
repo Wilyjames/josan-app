@@ -107,6 +107,9 @@ eigene Prod-Messung war in dieser Sitzung nicht freigegeben). Struktur: Staging-
 | ist | state:ist | ist_zeiten | aus | 1/1/1 | ja | bereit für dual |
 | fuelwk | state:fuelwk | kraftstoff_wochen | aus | 1/1/1 | ja | bereit für dual |
 | unterkunft_entscheidungen | state:unterkunft_entscheidungen | unterkunft_entscheidungen + unterkunft_kandidaten | aus | 0/1/1 | ja | bereit für dual |
+| fuelreq | state:fuelreq | kraftstoff_kv_eintraege | aus | Gateway-Timeout | ja (MA: Part über die Tür, R3.2) | bereit für dual (Freigabe 27.10.; Messung per `kv_lese_paritaet`) |
+| fuhrpark | state:fuhrpark | fuhrpark_kv_eintraege + fahrzeuge | aus | nicht gemessen | ja (MA: Part über die Tür, R3.2) | bereit für dual (Freigabe 27.10.; `fahrzeuge_select: true` bleibt, RLS-Lesen) |
+| notation | state:notation | notation_kv_eintraege | aus | nicht gemessen | ja (MA: Part über die Tür, R3.2) | bereit für dual (Freigabe 27.10.; Messung per `kv_lese_paritaet`) |
 
 ### Gruppe C – Lohn, Personal, Bestätigung, Planung (zuletzt)
 
@@ -127,9 +130,6 @@ eigene Prod-Messung war in dieser Sitzung nicht freigegeben). Struktur: Staging-
 
 | Domäne | Grund | Weg |
 |---|---|---|
-| fuelreq | R3.2: die Tür liefert dem MA seine Part selbst (eine Anfrage, `20261027070000`) | Freigabe, sobald die RLS-Integration (RLS-Lesen/RLS-Schreiben) grün ist |
-| fuhrpark | dito; `fahrzeuge_select: true` (direkter REST-Zugriff) | dito |
-| notation | dito | dito |
 | tankbelegzuordnung | „RLS-Schreiben“ überarbeitet die Zuordnung | nach dessen Abschluss |
 | zeitbefunde | „RLS-Lesen“: Projektion ohne € (`app_state_eigen_lesen`), Tabelle `zeitbefunde` verlangt `lohn.betraege_lesen` | Tabellenweg erst mit einer Sicht ohne € |
 | kaskaden, sentinelle | Historien-Spiegel: Tabelle behält, was der KV vergisst | Inhaber-Entscheid, ob die Tabelle (mit Historie) die neue Wahrheit wird |
