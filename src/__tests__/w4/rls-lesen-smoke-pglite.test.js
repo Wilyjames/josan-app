@@ -305,7 +305,7 @@ describe("W4 · smoke par profil (vrais repositories, RLS de PGlite)", () => {
         expect((await ZB.list())["s:1|p:anna"].korrekturen[0].satzCentProStunde).toBe(1800);
       });
     }
-    for (const sub of [MA1, DU.teamleiter]) {
+    for (const sub of [DU.teamleiter, DU.einsatzleiter]) {
       await als(sub, async () => {
         const z = await S.sGet("state:zeitbefunde", {});
         await S.sSet("state:zeitbefunde", { ...z, "s:1|p:anna": { ...z["s:1|p:anna"], quellen: { praesenz: { wer: sub } } } });

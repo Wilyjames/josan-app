@@ -142,23 +142,26 @@ describe("W4 · montants par personne", () => {
   });
 
   it("③ zeitbefunde s'écrit entier sans perdre ni poser de montant ; monatsabschluss pas par la part", async () => {
-    for (const sub of [DU.teamleiter, MA1]) {
+    // 27.10.2026 — l'écriture entière d'un écran non-paie (Dispo) ; celle du MA
+    // passe aussi par le déclencheur W4 RLS-Schreiben (ses entrées de Block-Tag).
+    for (const sub of [DU.teamleiter, DU.einsatzleiter]) {
       const { value, version } = await eigen(sub, "state:zeitbefunde");
       const neu = structuredClone(value);
       neu["s:1|p:anna"].quellen.praesenz = { wer: sub };
       neu["s:1|p:anna"].korrekturen[0].gesehenVon = [sub];
-      neu["s:2|p:bert"].korrekturen.push({ id: "k9", kategorie: "notiz", text: "neu", satzCentProStunde: 1, abweichungCent: 99999 });
+      const zu = "s:2|p:bert";
+      neu[zu].korrekturen.push({ id: "k9", kategorie: "notiz", text: "neu", satzCentProStunde: 1, abweichungCent: 99999 });
       neu["s:3|p:anna"] = { sid: "3", person: { maId: "ma-1" }, korrekturen: [{ id: "k10", abweichungCent: 5 }] };
       await schreibt(sub, "state:zeitbefunde", neu, version);
       const v = await voll("state:zeitbefunde");
       expect(v["s:1|p:anna"].quellen.praesenz).toEqual({ wer: sub });
       expect(v["s:1|p:anna"].korrekturen[0]).toMatchObject({ satzCentProStunde: 1800, abweichungCent: 900, gesehenVon: [sub] });
       expect(v["s:2|p:bert"].korrekturen[0]).toMatchObject({ satzCentProStunde: 2000, abweichungCent: -500 });
-      expect(v["s:2|p:bert"].korrekturen.find((k) => k.id === "k9")).toEqual({ id: "k9", kategorie: "notiz", text: "neu" });
+      expect(v[zu].korrekturen.find((k) => k.id === "k9")).toEqual({ id: "k9", kategorie: "notiz", text: "neu" });
       expect(v["s:3|p:anna"].korrekturen).toEqual([{ id: "k10" }]);
       const zurueck = await voll("state:zeitbefunde");
       delete zurueck["s:3|p:anna"];
-      zurueck["s:2|p:bert"].korrekturen = zurueck["s:2|p:bert"].korrekturen.filter((k) => k.id !== "k9");
+      zurueck[zu].korrekturen = zurueck[zu].korrekturen.filter((k) => k.id !== "k9");
       await q("update public.app_state set value = $1 where key = 'state:zeitbefunde'", [JSON.stringify(zurueck)]);
     }
     const alt = await eigen(DU.teamleiter, "state:zeitbefunde");
