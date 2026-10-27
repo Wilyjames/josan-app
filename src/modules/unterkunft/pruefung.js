@@ -73,9 +73,16 @@ function tageAusPlan(weeks) {
           const pd = p.perDay && p.perDay[d];
           const name = pd && (pd.abgerechnet || pd.gemeldet);
           if (!name) continue;
-          const schluessel = `${titel}\u0000${name}`;
+          // R33 — UN HOMME, UN CHANTIER, UN DOSSIER. La clé était le texte BRUT :
+          // « Alzey » / « Anton Muster » et « Alzey  » / « anton  muster » (deux
+          // saisies de la même semaine à l'autre) faisaient deux dossiers, deux
+          // séjours coupés en deux, deux candidats. La clé suit l'autorité des
+          // noms (`namensSchluessel`) et le titre nettoyé, sans casse — comme
+          // `planTageAufBaustelle` (tankgeld.js) ; l'affichage garde la première
+          // écriture vue.
+          const schluessel = `${clean(titel).toLowerCase()}\u0000${namensSchluessel(name)}`;
           const eintrag = je.get(schluessel)
-            || { baustelle: titel, name, tage: new Set(), nacht: null,
+            || { baustelle: clean(titel), name: clean(name), tage: new Set(), nacht: null,
               kastenAdr: "", kastenAdrTag: "" };
           eintrag.tage.add(iso);
           // L'ADRESSE DU KASTEN VOYAGE AVEC L'ENTRÉE (App.jsx l. 10282, et le
