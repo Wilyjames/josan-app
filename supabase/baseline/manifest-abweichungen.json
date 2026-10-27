@@ -1491,6 +1491,9 @@
       "koerper:baustelle_lohnmonate_gesperrt(p_baustelle text)",
       "koerper:baustelle_tabellen_loeschen(p_baustelle text, p_lauf_id uuid, p_trocken boolean)"
     ],
+    "20261029165300": [
+      "koerper:baustelle_tabellen_loeschen(p_baustelle text, p_lauf_id uuid, p_trocken boolean)"
+    ],
     "20261029160100": [
       "funktion:chatindex_folgen()",
       "koerper:chatindex_folgen()",
