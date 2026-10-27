@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-27T15:14:51.346Z",
+ "erzeugtAm": "2026-10-27T15:52:50.226Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7381
+   "gestes": 7398
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -27,16 +27,16 @@
   "liens": 2669,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7381,
-  "gestesPorteurs": 5476,
-  "liensOuverts": 2663,
+  "gestes": 7398,
+  "gestesPorteurs": 5484,
+  "liensOuverts": 2669,
   "liensFermes": 0,
-  "liensSansGeste": 6,
-  "portesSansGeste": 1,
+  "liensSansGeste": 0,
+  "portesSansGeste": 0,
   "portesEcriture": 529,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13449,
+  "lectures": 13470,
   "ancresIntrouvables": 573
  },
  "parJour": {
@@ -1148,6 +1148,16 @@
       "lien:fgVorschlagRepository.speichern>lokal:verlauf:offen",
       "lien:fgVorschlagRepository.speichern>tabelle:event_log",
       "lien:fgVorschlagRepository.speichern>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-26|fuhrpark|ohne-grund|fuhrparkRepository.zuordnen#kontrolle",
+     "tor": "fuhrparkRepository.zuordnen",
+     "akteur": "fuhrpark",
+     "deckt": [
+      "lien:fuhrparkRepository.zuordnen>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.zuordnen>kv:state:notifv2",
+      "lien:fuhrparkRepository.zuordnen>tabelle:notifications"
      ]
     },
     {
@@ -37446,6 +37456,19 @@
      ]
     },
     {
+     "id": "2026-11-30|gf|veraltet|unterkunftVertragRepository.stornieren#kontrolle",
+     "tor": "unterkunftVertragRepository.stornieren",
+     "akteur": "gf",
+     "deckt": [
+      "lien:unterkunftVertragRepository.stornieren>kv:state:eventlog",
+      "lien:unterkunftVertragRepository.stornieren>kv:state:notifv2",
+      "lien:unterkunftVertragRepository.stornieren>kv:state:unterkunft_vertraege",
+      "lien:unterkunftVertragRepository.stornieren>lokal:verlauf:offen",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:event_log",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-11-30|gf|veraltet|unterkunftVertragRepository.wiederOeffnen#kontrolle",
      "tor": "unterkunftVertragRepository.wiederOeffnen",
      "akteur": "gf",
@@ -39193,6 +39216,19 @@
      ]
     },
     {
+     "id": "2026-11-30|qm|falscher-akteur|unterkunftVertragRepository.stornieren#kontrolle",
+     "tor": "unterkunftVertragRepository.stornieren",
+     "akteur": "qm",
+     "deckt": [
+      "lien:unterkunftVertragRepository.stornieren>kv:state:eventlog",
+      "lien:unterkunftVertragRepository.stornieren>kv:state:notifv2",
+      "lien:unterkunftVertragRepository.stornieren>kv:state:unterkunft_vertraege",
+      "lien:unterkunftVertragRepository.stornieren>lokal:verlauf:offen",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:event_log",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-11-30|qm|falscher-akteur|unterkunftVertragRepository.wiederOeffnen#kontrolle",
      "tor": "unterkunftVertragRepository.wiederOeffnen",
      "akteur": "qm",
@@ -39915,6 +39951,19 @@
      ]
     },
     {
+     "id": "2026-11-30|unterkunft|ohne-grund|unterkunftVertragRepository.stornieren#kontrolle",
+     "tor": "unterkunftVertragRepository.stornieren",
+     "akteur": "unterkunft",
+     "deckt": [
+      "lien:unterkunftVertragRepository.stornieren>kv:state:eventlog",
+      "lien:unterkunftVertragRepository.stornieren>kv:state:notifv2",
+      "lien:unterkunftVertragRepository.stornieren>kv:state:unterkunft_vertraege",
+      "lien:unterkunftVertragRepository.stornieren>lokal:verlauf:offen",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:event_log",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-11-30|unterkunft|ohne-grund|unterkunftVertragRepository.wiederOeffnen#kontrolle",
      "tor": "unterkunftVertragRepository.wiederOeffnen",
      "akteur": "unterkunft",
@@ -39947,6 +39996,19 @@
       "lien:unterkunftZahlungRepository.loeschen>kv:state:unterkunft_zahlungen",
       "lien:unterkunftZahlungRepository.loeschen>lokal:verlauf:offen",
       "lien:unterkunftZahlungRepository.loeschen>tabelle:event_log"
+     ]
+    },
+    {
+     "id": "2026-11-30|unterkunft|ohne-r0|unterkunftVertragRepository.stornieren#kontrolle",
+     "tor": "unterkunftVertragRepository.stornieren",
+     "akteur": "unterkunft",
+     "deckt": [
+      "lien:unterkunftVertragRepository.stornieren>kv:state:eventlog",
+      "lien:unterkunftVertragRepository.stornieren>kv:state:notifv2",
+      "lien:unterkunftVertragRepository.stornieren>kv:state:unterkunft_vertraege",
+      "lien:unterkunftVertragRepository.stornieren>lokal:verlauf:offen",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:event_log",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:notifications"
      ]
     },
     {
@@ -40085,6 +40147,19 @@
       "lien:unterkunftVertragRepository.beenden>lokal:verlauf:offen",
       "lien:unterkunftVertragRepository.beenden>tabelle:event_log",
       "lien:unterkunftVertragRepository.beenden>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-30|unterkunft|passage|unterkunftVertragRepository.stornieren#kontrolle",
+     "tor": "unterkunftVertragRepository.stornieren",
+     "akteur": "unterkunft",
+     "deckt": [
+      "lien:unterkunftVertragRepository.stornieren>kv:state:eventlog",
+      "lien:unterkunftVertragRepository.stornieren>kv:state:notifv2",
+      "lien:unterkunftVertragRepository.stornieren>kv:state:unterkunft_vertraege",
+      "lien:unterkunftVertragRepository.stornieren>lokal:verlauf:offen",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:event_log",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:notifications"
      ]
     },
     {
@@ -43640,6 +43715,12 @@
     "unterkunftVertragRepository.beenden>lokal:verlauf:offen",
     "unterkunftVertragRepository.beenden>tabelle:event_log",
     "unterkunftVertragRepository.beenden>tabelle:notifications",
+    "unterkunftVertragRepository.stornieren>kv:state:eventlog",
+    "unterkunftVertragRepository.stornieren>kv:state:notifv2",
+    "unterkunftVertragRepository.stornieren>kv:state:unterkunft_vertraege",
+    "unterkunftVertragRepository.stornieren>lokal:verlauf:offen",
+    "unterkunftVertragRepository.stornieren>tabelle:event_log",
+    "unterkunftVertragRepository.stornieren>tabelle:notifications",
     "unterkunftVertragRepository.wiederOeffnen>kv:state:eventlog",
     "unterkunftVertragRepository.wiederOeffnen>kv:state:notifv2",
     "unterkunftVertragRepository.wiederOeffnen>kv:state:unterkunft_vertraege",
@@ -59606,6 +59687,19 @@
      ]
     },
     {
+     "id": "2026-12-04|unterkunft|ohne-m2|unterkunftVertragRepository.stornieren#kontrolle",
+     "tor": "unterkunftVertragRepository.stornieren",
+     "akteur": "unterkunft",
+     "deckt": [
+      "lien:unterkunftVertragRepository.stornieren>kv:state:eventlog",
+      "lien:unterkunftVertragRepository.stornieren>kv:state:notifv2",
+      "lien:unterkunftVertragRepository.stornieren>kv:state:unterkunft_vertraege",
+      "lien:unterkunftVertragRepository.stornieren>lokal:verlauf:offen",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:event_log",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-12-04|unterkunft|ohne-m2|unterkunftZahlungRepository.klaerung#kontrolle",
      "tor": "unterkunftZahlungRepository.klaerung",
      "akteur": "unterkunft",
@@ -62253,6 +62347,12 @@
     "unterkunftRepository.nachfassBestaetigen>lokal:verlauf:offen",
     "unterkunftRepository.nachfassBestaetigen>tabelle:event_log",
     "unterkunftRepository.nachfassBestaetigen>tabelle:notifications",
+    "unterkunftVertragRepository.stornieren>kv:state:eventlog",
+    "unterkunftVertragRepository.stornieren>kv:state:notifv2",
+    "unterkunftVertragRepository.stornieren>kv:state:unterkunft_vertraege",
+    "unterkunftVertragRepository.stornieren>lokal:verlauf:offen",
+    "unterkunftVertragRepository.stornieren>tabelle:event_log",
+    "unterkunftVertragRepository.stornieren>tabelle:notifications",
     "unterkunftZahlungRepository.klaerung>kv:state:eventlog",
     "unterkunftZahlungRepository.klaerung>kv:state:unterkunft_zahlungen",
     "unterkunftZahlungRepository.klaerung>lokal:verlauf:offen",
@@ -68597,6 +68697,19 @@
      ]
     },
     {
+     "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.stornieren#kontrolle",
+     "tor": "unterkunftVertragRepository.stornieren",
+     "akteur": "unterkunft",
+     "deckt": [
+      "lien:unterkunftVertragRepository.stornieren>kv:state:eventlog",
+      "lien:unterkunftVertragRepository.stornieren>kv:state:notifv2",
+      "lien:unterkunftVertragRepository.stornieren>kv:state:unterkunft_vertraege",
+      "lien:unterkunftVertragRepository.stornieren>lokal:verlauf:offen",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:event_log",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.wiederOeffnen#kontrolle",
      "tor": "unterkunftVertragRepository.wiederOeffnen",
      "akteur": "unterkunft",
@@ -70525,6 +70638,12 @@
     "unterkunftVertragRepository.beenden>lokal:verlauf:offen",
     "unterkunftVertragRepository.beenden>tabelle:event_log",
     "unterkunftVertragRepository.beenden>tabelle:notifications",
+    "unterkunftVertragRepository.stornieren>kv:state:eventlog",
+    "unterkunftVertragRepository.stornieren>kv:state:notifv2",
+    "unterkunftVertragRepository.stornieren>kv:state:unterkunft_vertraege",
+    "unterkunftVertragRepository.stornieren>lokal:verlauf:offen",
+    "unterkunftVertragRepository.stornieren>tabelle:event_log",
+    "unterkunftVertragRepository.stornieren>tabelle:notifications",
     "unterkunftVertragRepository.wiederOeffnen>kv:state:eventlog",
     "unterkunftVertragRepository.wiederOeffnen>kv:state:notifv2",
     "unterkunftVertragRepository.wiederOeffnen>kv:state:unterkunft_vertraege",
@@ -82273,43 +82392,7 @@
    ]
   }
  },
- "sansGeste": [
-  {
-   "porte": "unterkunftVertragRepository.stornieren",
-   "modul": "unterkunft",
-   "datei": "src/modules/unterkunft/repository.js",
-   "zeile": 1575,
-   "profile": [
-    "master",
-    "gf",
-    "einsatzleiter",
-    "verwaltung",
-    "unterkunft"
-   ],
-   "ecrans": [
-    {
-     "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
-     "zeile": 100,
-     "ecran": "UnterkunftVertraege",
-     "ansichten": [
-      "unterkunft"
-     ],
-     "ancres": [
-      "unterkunft.vertrag.stornieren",
-      "verwaltung-unterkunft-vertrag"
-     ]
-    }
-   ],
-   "liens": [
-    "unterkunftVertragRepository.stornieren>kv:state:eventlog",
-    "unterkunftVertragRepository.stornieren>kv:state:notifv2",
-    "unterkunftVertragRepository.stornieren>kv:state:unterkunft_vertraege",
-    "unterkunftVertragRepository.stornieren>lokal:verlauf:offen",
-    "unterkunftVertragRepository.stornieren>tabelle:event_log",
-    "unterkunftVertragRepository.stornieren>tabelle:notifications"
-   ]
-  }
- ],
+ "sansGeste": [],
  "portesCiteesInconnues": {
   "admin-accounts.invite": {
    "gestes": [
