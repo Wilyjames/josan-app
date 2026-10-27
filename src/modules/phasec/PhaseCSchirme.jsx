@@ -66,7 +66,7 @@ import { akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
 // fichier qui exporte à la fois un composant et une fonction perd le
 // rechargement à chaud, et le lint de la maison le refuse.
 import { gruppeAusBaustelleKey } from "./gruppe.js"; import { useMaterial } from "../material/hooks.js"; // R34 : l'IST de la Checkliste
-import { projekteRepository, aktenRepository } from "../projekte/repository.js";
+import { projekteRepository, aktenRepository } from "../projekte/repository.js"; import { punktFolge, OK_OHNE_AKTE } from "../projekte/punktFolge.js";
 import DokumentAnsicht from "../dateien/components/DokumentAnsicht.jsx";
 // 08.10.2026 · Wortlaut 452 : la préparation suit le plan, en temps réel.
 import {
@@ -477,24 +477,24 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     return a && a.pruefungen && typeof a.pruefungen === "object"
       ? pruefungenDerAnr(a.pruefungen, pruefAnr(gewaehlteAnr, checklistenGruppe.zeitraum), { einzigeAnr: !!anrAuswahl && anrAuswahl.anrs.length === 1 && !gewaehlterZeitraum(checklistenGruppe.zeitraum) }) : null;
   }, [aktenRegister, checklistenGruppe, projekte, gewaehlteAnr, anrAuswahl]);
-  const punktLaeuft = useRef(false);
+  const punktKette = useRef(null); if (!punktKette.current) punktKette.current = punktFolge();   // R35 C2 : une file, plus un verrou qui avale
   //  Le geste est SYNCHRONE et avale sa promesse lui-même, comme ses frères :
   //  le `geste()` de l'écran est synchrone, un rejet d'`async` lui échapperait
   //  et le refus de la porte n'arriverait jamais à celui qui a cliqué.
   const punktPruefen = (schluessel, geprueft) => {
-    if (punktLaeuft.current) return;
+    // R35 C2 : aucun clic n'est avalé — chaque coche attend son tour (punktFolge).
     const a = aktenRegister && checklistenGruppe
       ? (checklisteAbgleich(aktenRegister, checklistenGruppe, projekte).akte || null) : null;
     const sag = (text, art) => { if (toast) toast(text, art); };
     if (!a || !a.nummer) {
-      sag(tt("Für diese Baustelle gibt es keine Akte: ein Punkt wird erst nach dem Anlegen der Akte abgezeichnet."), "warn");
+      sag(tt(OK_OHNE_AKTE), "warn");
       return;
     }
-    punktLaeuft.current = true;
-    aktenRepository.punktGeprueft(a.nummer, pruefSchluessel(pruefAnr(gewaehlteAnr, checklistenGruppe.zeitraum), schluessel), geprueft, { drole, schreibRechte, akteur })
+    // L'Akte et la clé sont celles DU CLIC (fermeture de ce rendu) : une coche en file les garde.
+    punktKette.current.anstellen(() => aktenRepository.punktGeprueft(a.nummer, pruefSchluessel(pruefAnr(gewaehlteAnr, checklistenGruppe.zeitraum), schluessel), geprueft, { drole, schreibRechte, akteur }))
       .then(() => { sag(geprueft ? tt("Punkt abgezeichnet") : tt("Prüfung zurückgenommen")); })
-      .catch((e) => sag(tt(schreibFehlerText(e)), "err"))
-      .finally(() => { punktLaeuft.current = false; });
+      .catch((e) => sag(tt(schreibFehlerText(e)), "err"));
+    //  Chaque geste rend SON refus : l'échec d'une coche n'arrête pas les suivantes.
   };
 
   const kontrollAkte = useMemo(

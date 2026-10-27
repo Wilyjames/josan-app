@@ -266,6 +266,7 @@ export const PHASEC_SCHIRME_ANKER = [
       geste("checkliste.zeitraum-uebernehmen", "prendre ce Zeitraum pour la Checkliste"),
       geste("checkliste.zeitraum-standard", "revenir aux jours travaillés"),
       zone("checkliste.zeitraum-ueberlappung", "l'avertissement : ce Zeitraum recouvre une autre Checkliste"),
+      zone("checkliste.ok-ohne-akte", "R35 C2 : sans Akte, les cases OK sont désactivées et cette phrase dit pourquoi"),
       // Wortlaut 246 : la section qui s'applique, et pourquoi — l'Auftrag de
       // JOSAN (A), d'une Fremdfirma (B), ou l'endroit où trancher.
       zone("checkliste.auftrag", "la section qui s'applique : A pour JOSAN, B pour une Fremdfirma, ou à trancher au Schicht-Detail"),

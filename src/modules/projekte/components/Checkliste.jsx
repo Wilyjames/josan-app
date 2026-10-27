@@ -81,6 +81,7 @@ import {
 } from "../../../lib/checkliste.js";
 import { zeitraumWaehlen, zeitraumTage, zeitraumKennung } from "../../../lib/dokument/zeitraumKette.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
+import { OK_OHNE_AKTE } from "../punktFolge.js";
 // La borne du téléphone est celle de la maison (430 px, charte 4B point 3) et
 // elle n'a qu'un seul fabricant — celui que `SchichtDetail` emploie déjà. Une
 // seconde définition divergerait au premier réglage.
@@ -264,6 +265,15 @@ function OkKasten({ nr, schluessel, ok = null }) {
       </>
     );
   }
+  // R35 C2 : SANS AKTE, rien ne s'enregistre — la case ne promet pas un
+  // geste qui partirait au néant : ce n'est plus un bouton, c'est la case
+  // vide, désactivée, qui dit pourquoi (et la phrase se lit au-dessus).
+  if (!ok.akteDa) {
+    return (
+      <span className="ckl-box" role="img" aria-disabled="true"
+        aria-label={tt("Nicht geprüft") + " · " + nr + " — " + tt(OK_OHNE_AKTE)} title={tt(OK_OHNE_AKTE)} />
+    );
+  }
   return (
     <>
       <button type="button" className="ckl-box-btn" data-anker={"checkliste.ok." + nr}
@@ -383,7 +393,8 @@ export default function Checkliste({
   // LA COLONNE OK, D'UN SEUL TENANT. Les huit tables la reçoivent identique :
   // une seconde définition divergerait au premier réglage, et c'est une seule
   // autorité qui décide ici qui peut cocher.
-  const okSpalte = { pruefungen, darfSchreiben, onPunktGeprueft, geste };
+  const akteDa = !!(abgleich.akte && abgleich.akte.nummer);   // R35 C2 : sans Akte, aucune coche ne s'enregistre
+  const okSpalte = { pruefungen, darfSchreiben, onPunktGeprueft, geste, akteDa };
 
   return (
     <section className="ckl" aria-label={tt("Baustellen-Checkliste")} data-anker="checkliste.schirm">
@@ -444,6 +455,11 @@ export default function Checkliste({
             onClick={() => geste(() => onAkteAnlegen(gruppe))}>
             {tt("Akte anlegen und Entwurf erzeugen")}
           </button>
+        )}
+        {!akteDa && darfSchreiben && onPunktGeprueft && (
+          <div className="ckl-hinweis ckl-warn" role="note" data-anker="checkliste.ok-ohne-akte">
+            {tt(OK_OHNE_AKTE)}
+          </div>
         )}
 
         {/* Les graphies du nom restent visibles, jamais fondues en silence. */}

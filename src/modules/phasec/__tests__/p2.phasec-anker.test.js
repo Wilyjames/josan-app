@@ -238,6 +238,7 @@ const PASSES = [
     ketten: [{ kennung: "", gewaehlt: false, tage: { von: "2026-09-01", bis: "2026-12-31" }, dokumente: [DOKUMENT] },
       { kennung: "2026-10-01|2026-10-31", gewaehlt: true, tage: { von: "2026-10-01", bis: "2026-10-31" }, dokumente: [] }],
     onAkteAnlegen: RIEN, onEntwurfSpeichern: RIEN, onDokumentOeffnen: RIEN, onSchliessen: RIEN,
+    onPunktGeprueft: RIEN,   // R35 C2 : sans Akte, les cases OK disent « Erst Akte anlegen » (checkliste.ok-ohne-akte)
   })],
   ["Kontrolle · déjà préparée", () => createElement(KontrolleVorbereiten, {
     week: SEMAINE, bi: 0, startTag: 0, sd: { kunden: [] }, akte: "2099/0001",
