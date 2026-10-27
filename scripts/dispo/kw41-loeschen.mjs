@@ -49,7 +49,7 @@ import { dirname, resolve } from "node:path";
 import { refs, sql } from "../v10/balayage/sql-mondes.mjs";
 import { unpackWeek } from "../../src/lib/woche.js";
 import { EVENTLOG_KEY, eventlogAnhaengen, verlaufEintrag } from "../v10/balayage/excel-import-zuruecknehmen.mjs";
-import { kw41Loeschplan, zuLesende, zuSchreibende } from "../../src/lib/dispo/kw41Loeschplan.js";
+import { kw41Loeschplan, zuLesende, zuSchreibende, glockenZurueckziehenSql } from "../../src/lib/dispo/kw41Loeschplan.js";
 
 const APP_STATE = "public.app_state";
 const PHOTO_PREFIX = "backup:kw41-loeschen:";
@@ -236,6 +236,19 @@ async function main() {
       console.error(`  ${fait.length} clé(s) déjà écrite(s) : ${fait.join(", ") || "aucune"}.`);
       console.error(`  Retour : node scripts/dispo/kw41-loeschen.mjs --welt=${welt} --wiederherstellen=${ts} --anwenden`);
       process.exit(1);
+    }
+  }
+
+  //  ⑤ bis (27.10.2026, W2 Glocke) — LES CLOCHES RETIRÉES DU KV LE SONT AUSSI
+  //     DE LA TABLE, sinon elles restent ouvertes chez leurs destinataires.
+  //     Après les clés : un échec ici ne défait rien et se DIT.
+  const glockenSql = glockenZurueckziehenSql(plan.glockenWeg);
+  if (glockenSql) {
+    try {
+      await sql(weltName, glockenSql);
+      console.log(`  · ${plan.glockenWeg.length} cloche(s) retirée(s) aussi de la table notifications`);
+    } catch (e) {
+      console.log(`ATTENTION : les cloches n'ont pas été retirées de la table (${e && e.message ? e.message : e}). Les clés SONT écrites.`);
     }
   }
 

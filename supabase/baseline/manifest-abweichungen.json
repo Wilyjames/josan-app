@@ -600,6 +600,9 @@
       "spalte:psa_quittungen.kv_version",
       "spalte:wochenplan_versand.daten",
       "spalte:wochenplan_versand.kv_version"
+    ],
+    "20261027000100": [
+      "koerper:glocke_kv_paritaet()"
     ]
   }
 }
