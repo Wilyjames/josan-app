@@ -581,11 +581,11 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   // disant « dieses Dokument gibt es nicht » alors qu'il existe. Le gabarit
   // se relit donc par le modèle du document qu'on lui passe — pour la branche
   // DOKUMENT c'est exactement `dokGabarit`, rien ne change pour elle.
-  const gabaritVon = (dok) => (dok ? gabaritFuerDokument(dok) : null);
+  const gabaritVon = (dok) => (dok ? gabaritFuerDokument(dok) : null); const pruefungenFuer = (dok) => { if (!dok || dok.vorlage !== CHECKLISTE_VORLAGE) return null; const a = aktenRegister && checklistenGruppe ? (checklisteAbgleich(aktenRegister, checklistenGruppe, projekte).akte || null) : null; return a && a.pruefungen && typeof a.pruefungen === "object" ? pruefungenDerAnr(a.pruefungen, dok.anr || gewaehlteAnr, { einzigeAnr: !!anrAuswahl && anrAuswahl.anrs.length === 1 }) : null; }; // R34 : Note 29 — les coches de SA Checkliste vont sur le PDF
   const pdfErzeugen = async (dok, gab = null) => {
     const g = gab || gabaritVon(dok);
     const plan = await messeDokumentPdf(g, dok);
-    const datei = await dokumentPdfDatenUrl(g, dok, { plan });
+    const datei = await dokumentPdfDatenUrl(g, dok, { plan, pruefungen: pruefungenFuer(dok) });
     return { plan, datei };
   };
   const herunterladenGeste = async (id) => {
@@ -621,7 +621,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     const dok = dokVon(id);
     const gab = gabaritVon(dok);
     if (!dok || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };
-    await dokumentPdfDrucken(gab, dok);
+    await dokumentPdfDrucken(gab, dok, { pruefungen: pruefungenFuer(dok) });
     return null;
   };
   const teilenGeste = async (id, { tel = "" } = {}) => {

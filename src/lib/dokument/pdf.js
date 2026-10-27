@@ -838,7 +838,7 @@ export async function dokumentPdfAusgabe(gabarit, dokument, opt = {}) {
   }
   const { vorlageLaden } = await import("./original/laden.js");
   const vorlage = opt.vorlage || await vorlageLaden(schluessel);
-  const r = await fuelleOriginal({ gabarit, dokument, vorlage });
+  const r = await fuelleOriginal({ gabarit, dokument, vorlage, pruefungen: opt.pruefungen || null }); // R34 : les coches (Note 29) vont sur la Checkliste
 
   const G = normGabarit(gabarit);
   const D = normDokument(dokument);
