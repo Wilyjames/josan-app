@@ -566,7 +566,7 @@ import { notificationsRepository } from "../notifications/repository.js";
 // module PUR ; l emetteur et le retrait composent leurs ids avec les memes
 // fonctions (n°266).
 import { slugig, fgAbgelehntGlockenId, fgAbgelehntGlockenIds, fgProblemGlockenId,
-  fgFahrzeugGlockenId, fgMeldungGlockenId, fgProblemGlockenIds, fgFahrerFehltGlockenId } from "./glocken.js";
+  fgFahrzeugGlockenId, fgMeldungGlockenId, fgProblemGlockenIds, fgFahrerFehltGlockenId, fgStornoGlockenId } from "./glocken.js";
 import { fgFehler, fgRegelnMitStandard, fgAktualitaet, fgWirksam, stornoBetroffeneFgs, gleichePerson } from "./logic.js";
 
 // ------------------------------------------------------------
@@ -1380,7 +1380,7 @@ const _fahrgemeinschaften = {
         await fgProblemRepository.melden({ fgId: fg.id, typ: "sonstiges", text: grund },
           akteur || "System", { still: true }).catch(() => {});
         for (const drole of FG_STORNO_EMPFAENGER)
-          await melde({ id: `fg-storno:${drole}:${fg.id}`, an: "dispo:" + drole,
+          await melde({ id: fgStornoGlockenId(fg.id, drole), an: "dispo:" + drole,
             typ: "fahrgemeinschaft_storno", prioritaet: "wichtig",
             titel: `Fahrgemeinschaft neu ordnen: ${fg.baustelle} am ${fg.datum}`,
             text: grund, ziel: { view: "fahrgemeinschaft" } });
