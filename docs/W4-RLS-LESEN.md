@@ -231,6 +231,7 @@ Heute (vor W4) liest jede angemeldete Rolle alles, außer:
 5. `040600`, `040700`, `040750`: ändern heute nichts für niemanden (Saat = heutiger Stand bzw. unscharf).
 5b. Client-Release mit `app:stammdaten` in `src/lib/kvEigen.js`, danach `040760` (scharf).
 5c. `040770` (unscharf); Client-Release mit `state:antraege`, `state:sonstige_antraege`, `state:dispoprofiles` in `src/lib/kvEigen.js`, danach `040780` (scharf). Rückweg: Kopf von `040780`.
+5c''. **Client-Fix Abwesenheiten (Rundgang H, Staging):** ohne `personal.gesundheit_lesen` und ohne `lohn.betraege_lesen` kommt fremde Krankheit als `typ: "abwesend"` (040770); die Ansicht „Abwesenheiten“ kannte nur urlaub/krank und ließ sie fallen (fahrgemeinschaft, unterkunft u. a.). Jetzt Familie „ABWESEND (OHNE GRUND)“ und im Kopf „Heute abwesend“ (`abwesenheit/logic.js`). Keine Migration: der Server lieferte bereits die Minimal-Form. Bank: Smoke ⑤b (16 Rollen, echte Repositories). Gehört in denselben Client-Release wie `040780`.
 5c'. `040785` mit demselben Client-Release (Knöpfe für Teamleiter ausgeblendet; sonst sähe er Knöpfe, die der Server verweigert).
 5d. `040790` jederzeit nach `040500` (keine Client-Änderung; der Client liest `dateien` wie bisher, verweigerte Zeilen erscheinen wie fehlende Dateien).
 6. `040800` (scharf, Gesundheit): erst mit Release 3.2 (`fix/r32-gesundheit-scharf`).
