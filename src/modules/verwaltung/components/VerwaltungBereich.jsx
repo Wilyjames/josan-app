@@ -50,7 +50,7 @@ import AufgabenKetteBlock from "../../ketten/components/AufgabenKetteBlock.jsx";
 import { KETTE_AUFNAHME, aufnahmeLage } from "../../../lib/ketten/aufnahme.js";
 import { funktionsKuerzel, funktionsCode, FUNKTIONS_KATALOG, normFunktion } from "../../../lib/funktionen.js";
 // clause 519 : la MEME garde du catalogue que la porte de la Zuordnung.
-import { normCodes } from "../../../lib/funktionsliste.js"; import { medizinSicht } from "../medizinSicht.js";
+import { normCodes } from "../../../lib/funktionsliste.js"; import { medizinSicht } from "../medizinSicht.js"; import { antragGehoertZu } from "../antragZuordnung.js";
 import {
   DOKUMENT_KATEGORIEN, KOSTEN_KATEGORIEN, KOSTEN_VERTEILUNG,
   kategorieLabel, kostenKategorieLabel, verteilungLabel, statusInfo,
@@ -1956,7 +1956,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
             const belegt = belegtParMa[m.id] || {};          // n°235
             const gen = urlaubGenommenEffektiv(k, belegt);
             const meine = antraege
-              .filter((a) => a.typ === "urlaub" && clean(a.name) === clean(m.name))
+              .filter((a) => a.typ === "urlaub" && antragGehoertZu(a, m))
               .sort((a, b) => String(b.erstellt || "").localeCompare(String(a.erstellt || "")));
             const chip = (st) => st === "genehmigt" ? "gruen" : st === "abgelehnt" ? "rot"
               : st === "storniert" ? "grau" : "orange";
