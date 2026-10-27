@@ -46,7 +46,7 @@
 --   update public.app_state_lesematrix set scharf = false
 --    where grundschluessel in ('state:monatsabschluss', 'state:zeitbefunde', '#lohndateien');
 --   (puis, au besoin, rejouer app_state_eigen_lesen/_schreiben et
---    app_state_lese_urteil de 20261027040100 / 20261027040000, la policy
+--    app_state_lese_urteil de 20261027040100 / 20261027040010, la policy
 --    zeitbefunde_select de 20260929011000 et app_state_signal_lesen de
 --    20261021234500.)
 -- =============================================================================

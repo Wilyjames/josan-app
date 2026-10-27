@@ -2,7 +2,7 @@
 
 Auftrag des Inhabers: Personenbezogene Daten, die heute **jeder** angemeldete Account lesen kann, sollen eingeschränkt werden: eventlog, Verwaltung, Notation, Fuhrpark, Kraftstoff-Anfragen. Dazu kommt der Zusatzfund des Deploy-Agenten: die zeitgestempelten `backup:*`.
 
-Branch `fix/w4-rls-lesen` auf Basis `release/3`. Migrationen `20261027040000` bis `040300`.
+Branch `fix/w4-rls-lesen` auf Basis `release/3`. Migrationen `20261027040010` bis `040300`.
 
 Bänke:
 - `src/__tests__/w4/rls-lesen-pglite.test.js` (Schlüssel × Rolle, mit Rot-Messung vor den Migrationen)

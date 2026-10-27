@@ -9,7 +9,7 @@
 //   ② tous les autres profils : zéro ligne — même la paie, même la Dispo ;
 //   ③ l'écriture : administrator écrit ; disposition plus ;
 //   ④ les voisines : sauvegardes horodatées et bandeau d'interruption suivent
-//     config.write depuis W4 (20261027040000) ; state:azkkorrektur ne bouge pas.
+//     config.write depuis W4 (20261027040010) ; state:azkkorrektur ne bouge pas.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
@@ -72,7 +72,7 @@ describe("backup:* complets · lecture réservée à config.write", () => {
     }
   });
 
-  // 27.10.2026 — W4 (20261027040000, décision confirmée par la coordination) :
+  // 27.10.2026 — W4 (20261027040010, décision confirmée par la coordination) :
   // la famille backup:* entière passe à config.write ; les voisines suivent.
   it("④ les voisines : depuis W4, la famille backup:* suit config.write ; le reste ne bouge pas", async () => {
     for (const k of OFFEN) {

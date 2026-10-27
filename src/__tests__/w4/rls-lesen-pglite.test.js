@@ -1,7 +1,7 @@
 // ============================================================
 //  W4 « RLS-Lesen » (27.10.2026) — ce que chaque profil LIT des clés
 //  personnelles, par la porte REST (rôle authenticated, RLS active).
-//  Migrations 20261027040000 … 040300. Le banc mesure D'ABORD l'état d'avant
+//  Migrations 20261027040010 … 040300. Le banc mesure D'ABORD l'état d'avant
 //  (le Mitarbeiter lit tout : le rouge), puis pose les quatre fichiers :
 //   ① les quinze profils Dispo lisent toujours les quatre clés ENTIÈRES ;
 //   ② le Mitarbeiter ne lit plus la ligne, et sa part par
@@ -21,7 +21,7 @@ import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../b
 import fs from "node:fs";
 const MIG = new URL("../../../supabase/migrations/", import.meta.url); // 27.10.2026 — lire le corps des migrations W4
 
-const ERSTE = "20261027040000";
+const ERSTE = "20261027040010";
 const U = (n) => `00000000-0000-4000-8000-0000000w4${String(n).padStart(3, "0")}`.replace("w", "a");
 const MA1 = U(1), MA2 = U(2);
 const DISPO = ["master", "chefin", "teamleiter", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "statistiker",
@@ -333,7 +333,7 @@ describe("W4 · lecture des clés personnelles", () => {
   // 27.10.2026 — règle du Inhaber : tout droit se règle dans l'app. Retirer
   // une ligne de role_permissions suffit ; aucune liste de rôles côté serveur.
   it("⑨ les droits sont nommés : retirer notation.daten_lesen au teamleiter → sa part seule", async () => {
-    const korpus = ["20261027040000", "20261027040200", "20261027040300"]
+    const korpus = ["20261027040010", "20261027040200", "20261027040300"]
       .map((v) => fs.readFileSync(new URL(migrationsListe().find((f) => f.startsWith(v)), MIG), "utf8")).join("\n");
     expect(korpus).not.toMatch(/@dispo|<> 'mitarbeiter'/);
     expect(await liest(DU.teamleiter, "state:notation")).toBe(true);

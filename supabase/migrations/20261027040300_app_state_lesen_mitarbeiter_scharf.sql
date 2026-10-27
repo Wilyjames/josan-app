@@ -7,7 +7,7 @@
 -- (src/lib/kvEigen.js, branché dans supabase.js) doit être en ligne AVANT ce
 -- fichier. Un client d'avant, après ce fichier, montre au Mitarbeiter des
 -- écrans vides (zéro ligne) et ses écritures se refusent (collision) — rien
--- ne s'écrase, mais rien ne passe. 20261027040000 à 040200 peuvent précéder
+-- ne s'écrase, mais rien ne passe. 20261027040010 à 040200 peuvent précéder
 -- le client : ils ne retirent rien à personne.
 --
 -- QUI LIT, QUI ÉCRIT (mesuré dans le code, docs/W4-RLS-LESEN.md) : les quinze

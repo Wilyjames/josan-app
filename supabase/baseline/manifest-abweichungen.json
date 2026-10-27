@@ -912,7 +912,7 @@
     "20261027030200": [
       "koerper:app_state_lese_urteil(p_key text)"
     ],
-    "20261027040000": [
+    "20261027040010": [
       "funktion:app_state_lese_recht(p_permission text)",
       "koerper:app_state_lese_recht(p_permission text)"
     ],
