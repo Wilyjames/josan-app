@@ -411,7 +411,7 @@ import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste
 // `index.js` n'en réexporte pas encore la variante « ausSnap » (renvoi « offen ») :
 // on lit la logique à sa source, sans en écrire une seconde.
 import { selbstAntwortErlaubtAusSnap } from "../modules/bestaetigung/logic.js"; import { SPERRE as BST_SPERRE } from "../modules/bestaetigung/components/SchichtBestaetigung.jsx";
-import { rueckRepository } from "../modules/bestaetigung/repository.js";
+import { rueckRepository } from "../modules/bestaetigung/repository.js"; import { bestaetigungNamenRepository } from "../modules/bestaetigung/namenUmhaengen.js";
 // 04.09.2026 — S03/S99 : « le mois est-il verrouillé ? » se pose AUSSI dans
 // App.jsx. Jusqu'ici la seule occurrence du fichier était un commentaire.
 import { abschlussRepository } from "../modules/abschluss/repository.js";
@@ -3047,7 +3047,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // écrans de repli compris (ils sortent avant le reste de l app).
     :(tutAuftrag&&demoOn&&!session?<TutorialLeiste onUebersicht={tutorialBeenden}/>:null);
 
-  const mitarbeiterUmbenennen=(mid,alt,neu)=>{const p=umbenennenPlan({mitarbeiter:data&&data.stammdaten&&data.stammdaten.mitarbeiter,weeks:data&&data.weeks,conf,wa:waState,durchfuehrung,antraege,id:mid,alt,neu});if(p.nichts)return p;p.wochen.forEach(x=>updateWeek(x.tag,w=>{wocheUmbenennen(w,alt,neu,mid);}));if(p.zahlen.conf)setConf(p.conf);if(p.zahlen.wa)setWaState(p.wa);if(p.zahlen.durchfuehrung){setDurchfuehrung(p.durchfuehrung);setDurchfuehrungState(p.durchfuehrung);sSet("state:durchfuehrung",p.durchfuehrung).catch(e=>console.warn("[stammdaten] Zeitbefund-Umbenennung",e));}if(p.zahlen.antraege)setAntraege(p.antraege);return p;};const shared={mitarbeiterUmbenennen,onTutorial:tutOeffnen,data,wi,setWi,antraege,setAntraege,hinweise,setHinweise,conf,setConf,waState,setWaState,
+  const mitarbeiterUmbenennen=(mid,alt,neu)=>{const p=umbenennenPlan({mitarbeiter:data&&data.stammdaten&&data.stammdaten.mitarbeiter,weeks:data&&data.weeks,conf,wa:waState,durchfuehrung,antraege,id:mid,alt,neu});if(p.nichts)return p;p.wochen.forEach(x=>updateWeek(x.tag,w=>{wocheUmbenennen(w,alt,neu,mid);}));if(p.zahlen.conf)setConf(p.conf);if(p.zahlen.wa)setWaState(p.wa);if(p.zahlen.durchfuehrung){setDurchfuehrung(p.durchfuehrung);setDurchfuehrungState(p.durchfuehrung);sSet("state:durchfuehrung",p.durchfuehrung).catch(e=>console.warn("[stammdaten] Zeitbefund-Umbenennung",e));}if(p.zahlen.antraege)setAntraege(p.antraege);if(!p.geteilt)bestaetigungNamenRepository.umhaengen(alt,neu).catch(e=>console.warn("[stammdaten] Bestätigungs-Umbenennung",e));return p;};const shared={mitarbeiterUmbenennen,onTutorial:tutOeffnen,data,wi,setWi,antraege,setAntraege,hinweise,setHinweise,conf,setConf,waState,setWaState,
     msgs,setMsgs,lohn,setLohn,fin,setFin,fuelwk,setFuelwk,lohnAb,setLohnAb,abschluss,setAbschluss,
     qualis,setQualis,rechnreg,setRechnreg,lnState,setLnState,ist,setIst,verf,setVerf,
     brett,setBrett,brettAck,setBrettAck,psaq,setPsaq,anwesen,setAnwesen,mutiereAnwesen,ui,setUi,setUiWieImHaus,setUiStandard,toast,setStammdaten,mutiereStammdaten,clearWeeks,importSharePoint,demoOn,setDemoMode,updateWeek,

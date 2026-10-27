@@ -122,7 +122,7 @@ describe("LAUF 4 · GS-0 · D2 ④ une annotation écrite une fois et lue par pe
 
   it("④ L'ÉCHAPPATOIRE EXISTE ET SERT 266 FOIS — mais pas ici", () => {
     const k = readFileSync(KONTROLLEN, "utf8");
-    expect(k.match(/"NOTIFICATION":\{/g).length).toBe(266);
+    expect(k.match(/"NOTIFICATION":\{/g).length).toBe(267);   // 27.10.2026 : +1, la fiche de bestaetigungNamenRepository.umhaengen (N0)
     // la fiche de cette porte ne porte qu'un `ohne.RÜCKWEG`
     const i = k.indexOf('"lnDossierRepository.phaseZuruecknehmen":');
     const fiche = k.slice(i, k.indexOf("\n", i));

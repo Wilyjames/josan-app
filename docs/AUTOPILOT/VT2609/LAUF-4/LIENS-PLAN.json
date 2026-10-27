@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-27T03:19:06.981Z",
+ "erzeugtAm": "2026-10-27T04:02:37.910Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7356
+   "gestes": 7362
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -24,19 +24,19 @@
   ]
  },
  "summe": {
-  "liens": 2634,
+  "liens": 2638,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7356,
-  "gestesPorteurs": 5453,
-  "liensOuverts": 2634,
+  "gestes": 7362,
+  "gestesPorteurs": 5459,
+  "liensOuverts": 2638,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
-  "portesEcriture": 524,
+  "portesEcriture": 525,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13425,
+  "lectures": 13427,
   "ancresIntrouvables": 573
  },
  "parJour": {
@@ -7410,6 +7410,17 @@
      ]
     },
     {
+     "id": "2026-11-26|verwaltung|ohne-r2|bestaetigungNamenRepository.umhaengen#kontrolle",
+     "tor": "bestaetigungNamenRepository.umhaengen",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:bestaetigungNamenRepository.umhaengen>kv:state:conf2",
+      "lien:bestaetigungNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:bestaetigungNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:bestaetigungNamenRepository.umhaengen>tabelle:event_log"
+     ]
+    },
+    {
      "id": "2026-11-26|verwaltung|ohne-r2|verwaltungRepository.dokumentPruefen#kontrolle",
      "tor": "verwaltungRepository.dokumentPruefen",
      "akteur": "verwaltung",
@@ -10664,6 +10675,10 @@
     "befundRepository.aufgabeTrennen>lokal:verlauf:offen",
     "befundRepository.aufgabeTrennen>tabelle:event_log",
     "befundRepository.aufgabeTrennen>tabelle:notifications",
+    "bestaetigungNamenRepository.umhaengen>kv:state:conf2",
+    "bestaetigungNamenRepository.umhaengen>kv:state:eventlog",
+    "bestaetigungNamenRepository.umhaengen>lokal:verlauf:offen",
+    "bestaetigungNamenRepository.umhaengen>tabelle:event_log",
     "bestaetigungRepository.antwort>kv:state:conf2",
     "bestaetigungRepository.antwort>kv:state:eventlog",
     "bestaetigungRepository.antwort>kv:state:notifv2",
@@ -19547,6 +19562,17 @@
      ]
     },
     {
+     "id": "2026-11-28|gf|veraltet|bestaetigungNamenRepository.umhaengen#kontrolle",
+     "tor": "bestaetigungNamenRepository.umhaengen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:bestaetigungNamenRepository.umhaengen>kv:state:conf2",
+      "lien:bestaetigungNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:bestaetigungNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:bestaetigungNamenRepository.umhaengen>tabelle:event_log"
+     ]
+    },
+    {
      "id": "2026-11-28|gf|veraltet|bestaetigungRepository.bloeckeVerschieben#kontrolle",
      "tor": "bestaetigungRepository.bloeckeVerschieben",
      "akteur": "gf",
@@ -23172,6 +23198,17 @@
      ]
     },
     {
+     "id": "2026-11-28|statistiker|falscher-akteur|bestaetigungNamenRepository.umhaengen#kontrolle",
+     "tor": "bestaetigungNamenRepository.umhaengen",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:bestaetigungNamenRepository.umhaengen>kv:state:conf2",
+      "lien:bestaetigungNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:bestaetigungNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:bestaetigungNamenRepository.umhaengen>tabelle:event_log"
+     ]
+    },
+    {
      "id": "2026-11-28|statistiker|falscher-akteur|bestaetigungRepository.bloeckeVerschieben#kontrolle",
      "tor": "bestaetigungRepository.bloeckeVerschieben",
      "akteur": "statistiker",
@@ -23763,6 +23800,17 @@
       "lien:verwaltungRepository.personalakteTrennen>kv:state:verwaltung",
       "lien:verwaltungRepository.personalakteTrennen>lokal:verlauf:offen",
       "lien:verwaltungRepository.personalakteTrennen>tabelle:event_log"
+     ]
+    },
+    {
+     "id": "2026-11-28|verwaltung|passage|bestaetigungNamenRepository.umhaengen#kontrolle",
+     "tor": "bestaetigungNamenRepository.umhaengen",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:bestaetigungNamenRepository.umhaengen>kv:state:conf2",
+      "lien:bestaetigungNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:bestaetigungNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:bestaetigungNamenRepository.umhaengen>tabelle:event_log"
      ]
     },
     {
@@ -26324,6 +26372,10 @@
     "baremRepository.wechseln>kv:state:eventlog",
     "baremRepository.wechseln>lokal:verlauf:offen",
     "baremRepository.wechseln>tabelle:event_log",
+    "bestaetigungNamenRepository.umhaengen>kv:state:conf2",
+    "bestaetigungNamenRepository.umhaengen>kv:state:eventlog",
+    "bestaetigungNamenRepository.umhaengen>lokal:verlauf:offen",
+    "bestaetigungNamenRepository.umhaengen>tabelle:event_log",
     "bestaetigungRepository.antwort>kv:state:conf2",
     "bestaetigungRepository.antwort>kv:state:eventlog",
     "bestaetigungRepository.antwort>kv:state:notifv2",
@@ -59247,6 +59299,17 @@
      ]
     },
     {
+     "id": "2026-12-04|verwaltung|ohne-m2|bestaetigungNamenRepository.umhaengen#kontrolle",
+     "tor": "bestaetigungNamenRepository.umhaengen",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:bestaetigungNamenRepository.umhaengen>kv:state:conf2",
+      "lien:bestaetigungNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:bestaetigungNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:bestaetigungNamenRepository.umhaengen>tabelle:event_log"
+     ]
+    },
+    {
      "id": "2026-12-04|verwaltung|ohne-m2|dateienRepository.statusEntfernen#kontrolle",
      "tor": "dateienRepository.statusEntfernen",
      "akteur": "verwaltung",
@@ -60586,6 +60649,10 @@
     "befundRepository.aufgabeTrennen>lokal:verlauf:offen",
     "befundRepository.aufgabeTrennen>tabelle:event_log",
     "befundRepository.aufgabeTrennen>tabelle:notifications",
+    "bestaetigungNamenRepository.umhaengen>kv:state:conf2",
+    "bestaetigungNamenRepository.umhaengen>kv:state:eventlog",
+    "bestaetigungNamenRepository.umhaengen>lokal:verlauf:offen",
+    "bestaetigungNamenRepository.umhaengen>tabelle:event_log",
     "bestaetigungRepository.antwort>kv:state:conf2",
     "bestaetigungRepository.antwort>kv:state:eventlog",
     "bestaetigungRepository.antwort>kv:state:notifv2",
@@ -68494,6 +68561,17 @@
      ]
     },
     {
+     "id": "2026-12-07|verwaltung|recht-entzogen|bestaetigungNamenRepository.umhaengen#kontrolle",
+     "tor": "bestaetigungNamenRepository.umhaengen",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:bestaetigungNamenRepository.umhaengen>kv:state:conf2",
+      "lien:bestaetigungNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:bestaetigungNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:bestaetigungNamenRepository.umhaengen>tabelle:event_log"
+     ]
+    },
+    {
      "id": "2026-12-07|verwaltung|recht-entzogen|funktionenRepository.funktionenBestaetigen#kontrolle",
      "tor": "funktionenRepository.funktionenBestaetigen",
      "akteur": "verwaltung",
@@ -69746,6 +69824,10 @@
     "auditMappeRepository.anlegen>lokal:verlauf:offen",
     "auditMappeRepository.anlegen>tabelle:event_log",
     "backup.dashboardsZuruecksetzen>kv:state:antraege",
+    "bestaetigungNamenRepository.umhaengen>kv:state:conf2",
+    "bestaetigungNamenRepository.umhaengen>kv:state:eventlog",
+    "bestaetigungNamenRepository.umhaengen>lokal:verlauf:offen",
+    "bestaetigungNamenRepository.umhaengen>tabelle:event_log",
     "bestaetigungRepository.antwort>kv:state:conf2",
     "bestaetigungRepository.antwort>kv:state:eventlog",
     "bestaetigungRepository.antwort>kv:state:notifv2",
@@ -82012,6 +82094,7 @@
     "baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:fileindex",
     "befundRepository.aufgabeVerknuepfen>kv:state:koordination",
     "befundRepository.befundAnlegen>kv:state:koordination",
+    "bestaetigungNamenRepository.umhaengen>kv:state:conf2",
     "bestaetigungRepository.antwort>kv:state:conf2",
     "bestaetigungRepository.bloeckeVerschieben>kv:state:conf2",
     "bestaetigungRepository.wocheBestaetigen>kv:state:conf2",
@@ -82963,6 +83046,7 @@
     "befundRepository.befundAnlegen>tabelle:event_log",
     "befundRepository.befundWiedereroeffnen>tabelle:event_log",
     "befundRepository.befundZuruecknehmen>tabelle:event_log",
+    "bestaetigungNamenRepository.umhaengen>tabelle:event_log",
     "bestaetigungRepository.antwort>tabelle:event_log",
     "bestaetigungRepository.bloeckeVerschieben>tabelle:event_log",
     "bestaetigungRepository.wocheBestaetigen>tabelle:event_log",

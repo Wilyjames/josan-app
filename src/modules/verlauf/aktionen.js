@@ -299,7 +299,7 @@ export const AKTION_LABEL = {
   bestaetigt: "Bestätigt",
   bestaetigung_erinnert: "An die Bestätigung erinnert",
   bestaetigung_zurueckgenommen: "Bestätigung zurückgenommen",
-  bestaetigungen_verschoben: "Bestätigungen verschoben", // 03.09 (R08, Kasten dupliziert)
+  bestaetigungen_verschoben: "Bestätigungen verschoben", bestaetigungen_umbenannt: "Bestätigungen auf den neuen Namen umgehängt", // 03.09 (R08, Kasten dupliziert) ; bestaetigungen_umbenannt : 27.10.2026 (Smoke R3, Umbenennung in den Stammdaten)
   bewegung_geloescht: "Bewegung gelöscht",
   bewertung_hinzugefuegt: "Bewertung hinzugefügt",
   bewertung_zurueckgenommen: "Bewertung zurückgenommen",
