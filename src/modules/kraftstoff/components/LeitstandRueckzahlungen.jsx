@@ -132,11 +132,11 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
     } catch (e) { toast && toast(tt(e.message), "err"); }
     finally { gib(f.anfrage.id); }
   };
-  const erledigen = async (r, art) => {
+  const erledigen = async (r, art, mitLohn = false) => {
     if (busy) return;
     nimm(r.id);
-    try { await lt.rueckzahlungErledigen({ id: r.id, art });
-      toast && toast("✓ " + tt("Rückzahlung verbucht"));
+    try { await lt.rueckzahlungErledigen({ id: r.id, art, mitLohn });
+      toast && toast("✓ " + tt(mitLohn ? "Im Lohn dieses Monats abgezogen" : "Rückzahlung verbucht"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
     finally { gib(r.id); }
   };
@@ -242,7 +242,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
                   <button className="btn-ghost sm" disabled={!!busy}
                     onClick={() => erledigen(r, tt("zurückgezahlt"))}>✓ {tt("Zurückgezahlt")}</button>
                   <button className="btn-ghost sm" disabled={!!busy}
-                    onClick={() => erledigen(r, tt("mit Lohn aufgerechnet"))}>⚖ {tt("Mit Lohn aufgerechnet")}</button>
+                    onClick={() => erledigen(r, tt("mit Lohn aufgerechnet"), true)}>⚖ {tt("Mit Lohn aufgerechnet")}</button>
                   {/* BUGS-947 S147-5 : le MEME predicat que la porte du depot —
                       l ecran ne montre pas un bouton qui refusera, et ne cache
                       pas une porte que la maison a ouverte par surcharge. */}
