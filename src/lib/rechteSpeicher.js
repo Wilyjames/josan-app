@@ -1,7 +1,7 @@
 // ============================================================
 //  W4 · RECHTE-EINHEIT (27.10.2026) — LA TABLE DES DROITS VIVANTE, côté
-//  navigateur. Module-feuille SANS AUCUN IMPORT (roles.js l'importe : un
-//  import dans l'autre sens bouclerait, leçon n°98).
+//  navigateur. Module-feuille : il n'importe qu'une AUTRE feuille sans import
+//  (rechteModulKarte.js) — roles.js l'importe, rien ne boucle (leçon n°98).
 //
 //  Une seule source : `public.role_permissions` (rolle v2 → permission), lue
 //  par `lib/rechte.js` au démarrage et à chaque changement (Realtime). Tant
@@ -9,6 +9,7 @@
 //  et chaque porte retombe sur sa règle STANDARD du code — jamais sur
 //  « personne » ni sur « tout le monde ».
 // ============================================================
+import { MODUL_KARTE, KOPPLUNG_NIE_LISTE } from "./rechteModulKarte.js";
 
 /** rolle serveur (enum public.rolle) → drole de l'écran. `einsatzplaner`
  *  (rôle v1 fusionné dans l'Einsatzleitung) n'a pas de profil à l'écran. */
@@ -27,17 +28,16 @@ export const DROLE_ZU_ROLLE = Object.freeze(Object.fromEntries(
  *  Recht ». Les droits serveur qu'une vue LIT à l'ouverture — mesurés (porte
  *  serveur nommée), pas devinés. `ansicht.<vue>` sans eux = un menu qui
  *  s'ouvre sur un refus : `rechte_setzen` les couple, l'écran cache la vue. */
-export const ANSICHT_BRAUCHT = Object.freeze({
-  fuel: ["kraftstoff.select"],              // Leitstand : tables kraftstoff_* (RLS)
-  verlauf: ["verlauf.select"],              // journal entier (app_state_lesbar state:eventlog)
-});
+// Rollen-Prüfung A7 (coordination 27.10.2026) : « Menü = Recht bitte VOLLSTÄNDIG
+// für alle 16 Rollen » — la carte des modules (rechteModulKarte.js) dit ce que
+// chaque vue lit ; KOPPLUNG_NIE n'y est jamais couplé (la vue s'ouvre masquée).
+export const ANSICHT_BRAUCHT = Object.freeze(Object.fromEntries(Object.entries(MODUL_KARTE)
+  .map(([v, m]) => [v, m.liest.filter((p) => !KOPPLUNG_NIE_LISTE.includes(p))]).filter(([, l]) => l.length)));
 /** Koordination 27.10.2026 (Fachentscheid « GEBEN », avec exception fixe) : le
  *  couplage menu → droit ne donne JAMAIS ces droits. Un menu de paie ou médical
  *  s'ouvre sans montants / données de santé (projections RLS-Lesen) au lieu
  *  d'élargir le droit. lohn.select / lohnsatz.select : mêmes montants et taux. */
-export const KOPPLUNG_NIE = Object.freeze(["lohn.betraege_lesen", "sonder.verdienst_je_person",
-  "lohn.saetze_lesen", "personal.gesundheit_lesen", "rechte.write", "config.write",
-  "lohn.select", "lohnsatz.select"]);
+export const KOPPLUNG_NIE = Object.freeze(KOPPLUNG_NIE_LISTE);
 
 let TABELLE = null;            // Map<permission, Set<drole>> | null
 const HOERER = new Set();

@@ -12,7 +12,7 @@
 //  seul appelant) et KOPPLUNG_NIE tient ; ⑥ la table de la doc = la base.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { w4Datenbank, tabelleAusDb, tabelleAusDoc, ROLLEN_16 } from "../../../scripts/w4/rollen-tabelle.mjs";
+import { w4Datenbank, tabelleAusDb, tabelleAusDoc, modulTabelle, modulTabelleAusDoc, ROLLEN_16 } from "../../../scripts/w4/rollen-tabelle.mjs";
 import { supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 import { setRechteZeilen, ROLLE_ZU_DROLE, DROLE_ZU_ROLLE, ANSICHT_BRAUCHT, KOPPLUNG_NIE } from "../../lib/rechteSpeicher.js";
 import { hatRecht } from "../../lib/rechte.js";
@@ -140,6 +140,7 @@ describe("W4 — alle 16 Rollen vollständig eingerichtet", () => {
 
   it("⑥ die Tabelle Rolle × Recht in der Doku ist die Datenbank", async () => {
     expect(tabelleAusDoc()).toBe(await tabelleAusDb(db));
+    expect(modulTabelleAusDoc(), "die Modul-Karte in der Doku").toBe(modulTabelle());
   });
 
   // Inhaber 27.10.2026 : « Administrator: es darf ihm NICHTS verweigert werden –
@@ -192,7 +193,7 @@ describe("W4 — alle 16 Rollen vollständig eingerichtet", () => {
     // A5 (coordination 27.10.2026) : « QM nur lesend ohne € » — ni taux ni montants.
     const MASKE = ["lohn.betraege_lesen", "personalkosten.select", "personal.gesundheit_lesen",
       "dokumente.medizinisch.select", "lesen.thema.lohn", "sonder.verdienst_je_person",
-      "lohnsatz.select", "lohn.saetze_lesen"];
+      "lohnsatz.select", "lohn.saetze_lesen", "dateien.select"];   // dateien : lignes `au` (RLS-Lesen)
     // « QM: auch System-Health/Diagnose lesend geben » — chaque menu, sans exception.
     expect(kat.filter((e) => e.art === "ansicht" && !qm.has(e.recht)).map((e) => e.recht)).toEqual([]);
     expect(kat.filter((e) => e.art === "lesen" && !qm.has(e.recht)).map((e) => e.recht).sort())

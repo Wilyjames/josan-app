@@ -2718,10 +2718,12 @@ await db.query(`insert into public.app_state (key, value) values
  on conflict (key) do update set value = excluded.value`);
 
 // 01.10 (20261001120200, ordre de Wilfrid) : le Qualitaetsmanagement s'y ajoute.
-await erwarte("Q15 — lohnsatz.select : les trois rôles d'hier, et le QM du 01.10",
+// 27.10.2026 (W4 030300, Rollen-Prüfung A5, coordination citant l'Inhaber :
+// « QM nur lesend ohne € ») : il en ressort — les taux restent aux trois rôles.
+await erwarte("Q15 — lohnsatz.select : les trois rôles (QM retiré le 27.10, A5)",
   `select coalesce(string_agg(rolle::text, ',' order by rolle::text), '')
      from public.role_permissions where permission = 'lohnsatz.select'`, [],
-  "administrator,geschaeftsfuehrung,lohn,qualitaetsmanagement");
+  "administrator,geschaeftsfuehrung,lohn");
 
 await als("einsatzleiter", U.probe);
 await erwarte("Q15 — l'Einsatzleitung GARDE le suivi (state:lohn lisible, Q23 intacte)",

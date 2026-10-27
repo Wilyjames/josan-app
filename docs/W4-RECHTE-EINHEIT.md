@@ -27,13 +27,30 @@ Rückfall: Solange die Tabelle nicht geladen ist (Demo, offline, Bank) oder ein 
 * `20261028030200_w4_menue_gleich_recht.sql` (Menü = Recht, Inhaber 27.10.2026; Fachentscheid Koordination „GEBEN“, eigene, einzeln rückrollbare Daten-Migration): Administrator/master hat jedes Recht; jede Rolle mit einem Menü bekommt die Leserechte, die dieses Menü braucht (Tabelle `ansicht_rechte`, im Code `ANSICHT_BRAUCHT`). Kein Menü ohne Recht: `ansichtOffen` zeigt ein Menü nur mit diesen Leserechten; `rechte_setzen` gibt beim Freischalten eines Menüs die Leserechte mit und nimmt beim Entzug eines Leserechts das Menü weg. Bank ⑦.
 * **Feste Ausnahme** (Koordination 27.10.2026): Die Kopplung gibt NIE `lohn.betraege_lesen`, `sonder.verdienst_je_person`, `lohn.saetze_lesen`, `personal.gesundheit_lesen`, `rechte.write`, `config.write` — und ebenso `lohn.select`/`lohnsatz.select` (dieselben Beträge und Sätze unter den alten Namen). Gesichert durch die Prüfregel `ansicht_rechte_kopplung_nie` (Code: `KOPPLUNG_NIE`). Lohn-, Löhne- und Medizinisch-Menüs öffnen sich ohne diese Rechte mit den Projektionen von RLS-Lesen (ohne Beträge/Gesundheitsdaten), statt das Recht zu geben.
 
-| Menü | gekoppeltes Leserecht | durch 030200 gegeben an |
-|---|---|---|
-| Kraftstoff (`fuel`) | `kraftstoff.select` | Lohn, Qualitätsmanagement |
-| Verlauf (`verlauf`) | `verlauf.select` | Qualitätsmanagement |
-| — (Administrator hat alles) | `kraftstoff.doppelbeleg_freigeben`, `lohn.saetze_lesen`, `lohn.vertragsstunden_pflegen`, `lohnklaerung.antworten`, `material.status`, `personalkosten.select`, `sonder.plan_mit_auto`, `sonder.uk_suche_sehen`, `sonder.zeit_nachtrag` | Administrator |
+Rollen-Prüfung A7 (Koordination 27.10.2026: „Menü = Recht bitte VOLLSTÄNDIG für alle 16 Rollen“): Die Kopplung kommt aus der vollständigen Modul-Karte (§11, Spalte „Lesen gibt“). 030200 gibt gemessen:
 
-Rückroll der Kopplung: `delete from public.role_permissions where (rolle, permission) in (('lohn','kraftstoff.select'), ('qualitaetsmanagement','kraftstoff.select'), ('qualitaetsmanagement','verlauf.select'));` (oder in der Matrix die drei Haken entfernen — das Menü geht dann mit).
+| Leserecht | durch 030200 gegeben an |
+|---|---|
+| `berichte.select` | qualitaetsmanagement |
+| `dokumentation.select` | qualitaetsmanagement |
+| `dokumente.select` | qualitaetsmanagement |
+| `durchfuehrung.select` | qualitaetsmanagement |
+| `fahrgemeinschaft.select` | qualitaetsmanagement |
+| `fuhrpark.select` | einsatzleiter, qualitaetsmanagement |
+| `kraftstoff.select` | lohn, qualitaetsmanagement |
+| `ln.select` | qualitaetsmanagement |
+| `material.select` | qualitaetsmanagement |
+| `mitteilungen.select` | fahrgemeinschaft, projektmanager, qualitaetsmanagement, unterkunft |
+| `plan.select` | qualitaetsmanagement |
+| `projekte.select` | qualitaetsmanagement |
+| `psa.select` | qualitaetsmanagement |
+| `schulungen.select` | qualitaetsmanagement |
+| `statistik.select` | projektmanager |
+| `unterkunft.select` | qualitaetsmanagement |
+| `verlauf.select` | qualitaetsmanagement |
+| — (Administrator hat alles) | jedes Recht, das ihm fehlte |
+
+Rückroll der Kopplung: das `delete … where (rolle, permission) in (…)` im Kopf von `20261028030200_w4_menue_gleich_recht.sql` (oder die Haken in der Matrix entfernen; das Menü geht dann mit).
 * Alte Browser, die noch `app:stammdaten.schreibrechte` schreiben: der Trigger übersetzt eine **Änderung** dieser Surcharge in `role_permissions` (gleiche Regel); eine Stammdaten-Schreibung ohne Änderung der Surcharge ändert kein Recht.
 
 ## 3. Server-Inventar (gemessen: alle Migrationen in PGlite, `pg_proc` + `pg_policies`)
@@ -319,7 +336,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `berichte.select` berichte.select | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | ✓ | · |
 | `bewertung.select` bewertung.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · |
 | `chat.archiv.select` chat.archiv.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | · | · | · | · | · | ✓ | ✓ | · |
-| `dateien.select` dateien.select | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | ✓ | ✓ | ✓ | · | ✓ | ✓ | · |
+| `dateien.select` dateien.select | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | ✓ | ✓ | ✓ | · | ✓ | · | · |
 | `dokumentation.select` dokumentation.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `dokumente.medizinisch.select` dokumente.medizinisch.select | lesen | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
 | `dokumente.meta.select` dokumente.meta.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | ✓ | · |
@@ -328,7 +345,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `einsatzsteuerung.select` einsatzsteuerung.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | ✓ | · |
 | `erinnerungen.select` erinnerungen.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · |
 | `fahrgemeinschaft.select` fahrgemeinschaft.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · | · | ✓ | · | · | · | ✓ | · |
-| `fuhrpark.select` fuhrpark.select | lesen | ✓ | ✓ | ✓ | · | · | ✓ | ✓ | · | · | ✓ | ✓ | ✓ | · | · | ✓ | · |
+| `fuhrpark.select` fuhrpark.select | lesen | ✓ | ✓ | ✓ | ✓ | · | ✓ | ✓ | · | · | ✓ | ✓ | ✓ | · | · | ✓ | · |
 | `kosten.select` kosten.select | lesen | ✓ | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | ✓ | · | · | ✓ | · |
 | `kraftstoff.select` kraftstoff.select | lesen | ✓ | ✓ | ✓ | · | · | · | ✓ | · | ✓ | ✓ | · | · | · | ✓ | ✓ | · |
 | `ln.kanal.select` ln.kanal.select | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | ✓ | · |
@@ -337,7 +354,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `lohnsatz.select` lohnsatz.select | lesen | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
 | `material.select` material.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `mitarbeiter.select` mitarbeiter.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
-| `mitteilungen.select` mitteilungen.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `mitteilungen.select` mitteilungen.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `nachweise.select` nachweise.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | ✓ | · |
 | `personal.select` personal.select | lesen | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | ✓ | · |
 | `personalkosten.select` personalkosten.select | lesen | ✓ | · | · | · | · | · | ✓ | ✓ | · | · | · | · | · | · | · | · |
@@ -348,7 +365,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `psa.select` psa.select | lesen | ✓ | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | ✓ | ✓ | · | ✓ | · |
 | `rentabilitaet.select` rentabilitaet.select | lesen | ✓ | ✓ | ✓ | · | · | · | ✓ | ✓ | ✓ | · | · | · | · | · | ✓ | · |
 | `schulungen.select` schulungen.select | lesen | ✓ | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | ✓ | · | · | ✓ | · |
-| `statistik.select` statistik.select | lesen | ✓ | ✓ | ✓ | · | · | · | ✓ | · | ✓ | · | · | · | · | · | ✓ | · |
+| `statistik.select` statistik.select | lesen | ✓ | ✓ | ✓ | · | · | · | ✓ | ✓ | ✓ | · | · | · | · | · | ✓ | · |
 | `stellungnahmen.select` stellungnahmen.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · |
 | `unterkunft.select` unterkunft.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | · | · | ✓ | · |
 | `urlaub.freigabe.select` urlaub.freigabe.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | ✓ | · |
@@ -357,12 +374,12 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `whatsapp.select` whatsapp.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · |
 | `zeitbefund.select` zeitbefund.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | ✓ | · | · | ✓ | · | ✓ | ✓ | · |
 | `fuhrpark.daten_lesen` Fuhrpark-Daten vollständig lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
-| `lesen.thema.allgemein` Mitteilungen: Thema „Allgemein“ | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | ✓ | · | · | ✓ | · |
+| `lesen.thema.allgemein` Mitteilungen: Thema „Allgemein“ | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | ✓ | · | · | ✓ | ✓ | · | · | ✓ | · |
 | `lesen.thema.kraftstoff` Mitteilungen: Thema „Kraftstoff“ | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | ✓ | · |
 | `lesen.thema.ln` Mitteilungen: Thema „LN“ | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | ✓ | · |
 | `lesen.thema.lohn` Mitteilungen: Thema „Lohn“ | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
 | `lesen.thema.material` Mitteilungen: Thema „Material“ | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | ✓ | · |
-| `lesen.thema.problem` Mitteilungen: Thema „Problem“ | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | ✓ | · | · | ✓ | · |
+| `lesen.thema.problem` Mitteilungen: Thema „Problem“ | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | ✓ | · | · | ✓ | ✓ | · | · | ✓ | · |
 | `kraftstoff.daten_lesen` Kraftstoff-Anfragen aller lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `abschluss.summen_lesen` Monatssummen und Rentabilität lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `lohn.betraege_lesen` Lohnbeträge je Person (Server) | lesen | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
@@ -381,7 +398,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `notation.daten_lesen` Notation vollständig lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `verlauf.alle_lesen` Verlauf aller lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 
-Summe je Rolle: Admin 293 · GF 266 · TL 163 · EL 137 · UK 52 · FG 53 · Stat 74 · PM 50 · Lohn 86 · KS 67 · FP 68 · Verw 103 · Mat 52 · LN 70 · QM 144 · MA 0 (von 293).
+Summe je Rolle: Admin 293 · GF 266 · TL 163 · EL 138 · UK 53 · FG 54 · Stat 72 · PM 52 · Lohn 86 · KS 67 · FP 68 · Verw 103 · Mat 52 · LN 70 · QM 143 · MA 0 (von 293).
 <!-- <<< W4-ROLLEN-TABELLE -->
 
 ## 9. Smoke Staging 16 Rollen (27.10.2026): Menü sichtbar, Ansicht „Keine Berechtigung“
@@ -417,10 +434,97 @@ Der Hinweis „Keine Berechtigung: Rolle … darf im Bereich … nicht schreiben
 |---|---|---|---|---|
 | Administrator: nichts verweigert | alle Katalog-Rechte schon da (030200). Zwei RLS-Sperren, auch auf Staging: `profiles` nur „self read“; `interne_post` ↔ `interne_post_empfaenger` endlos rekursiv | `profiles`: Lesen mit `sonder.vollzugriff`; Rekursion über SECURITY-DEFINER-Funktionen aufgelöst (gleiche Regel); der Administrator liest alle interne Post | `20261028030400_w4_administrator_sieht_alles.sql` | alle-rollen ⑦ (jede Tabelle, jede Zeile), einheit ⑨ |
 | Verwaltung: anlegen + einladen | Rechte waren schon da: `mitarbeiter.write`, `schreiben.verwaltung` (öffnet `app:stammdaten`), `sonder.mitarbeiter_einladen` (Edge admin-accounts: EINLADE_ROLLEN + Recht). Der „Keine Berechtigung“ war die Präsenz | Präsenz still (siehe §9) | torwache/planung | alle-rollen ⑧, hintergrund ② |
-| QM: alle Menüs, nur lesend | 14 Menüs | jedes Menü, System-Health eingeschlossen (Koordination 27.10.: „auch System-Health/Diagnose lesend“; die Ansicht öffnet mit `nurLesen`, jede Geste ist gesperrt), und jedes Leserecht. Ausgenommen: `lohn.betraege_lesen`, `personalkosten.select`, `personal.gesundheit_lesen`, `dokumente.medizinisch.select`, `lesen.thema.lohn` (Ansicht offen, Werte maskiert). A5: `lohnsatz.select` und `lohn.saetze_lesen` werden QM entzogen, `lohn.saetze_lesen` dem Einsatzleiter (keine Sätze je Person). **Kein** neues Schreibrecht | `20261028030300_w4_qm_alles_lesend.sql` | einheit ⑧ (nur Menü/Lesen), alle-rollen ⑨ |
+| QM: alle Menüs, nur lesend | 14 Menüs | jedes Menü, System-Health eingeschlossen (Koordination 27.10.: „auch System-Health/Diagnose lesend“; die Ansicht öffnet mit `nurLesen`, jede Geste ist gesperrt), und jedes Leserecht. Ausgenommen: `lohn.betraege_lesen`, `personalkosten.select`, `personal.gesundheit_lesen`, `dokumente.medizinisch.select`, `lesen.thema.lohn` (Ansicht offen, Werte maskiert), dazu `dateien.select` (das Datei-Register führt auch `au`-Zeilen; Frage an RLS-Lesen offen). A5: `lohnsatz.select` und `lohn.saetze_lesen` werden QM entzogen, `lohn.saetze_lesen` dem Einsatzleiter (keine Sätze je Person). **Kein** neues Schreibrecht | `20261028030300_w4_qm_alles_lesend.sql` | einheit ⑧ (nur Menü/Lesen), alle-rollen ⑨ |
 
 Bestehende QM-Schreibrechte (unverändert, aus dem Code-Standard): Audit-Mappe, Nachfassen, Nichtkonformitäten (bewerten, Maßnahmen, melden), QM-Freigabe, LN anfordern, Berichte, Koordination, Dokumentation, Nachrichten, Meldungen, Lesequittung, Akte, Dokument senden. Ob „nur lesend“ auch diese eigenen QM-Werkzeuge schließen soll, ist ein Fachentscheid.
 
 Weitere Punkte der Rollen-Prüfung (Koordination 27.10.2026, „A5, A9, A10: JA, sofort“):
 * **A9:** `rolle_v2(text)` ist tot (von niemandem gerufen; kannte nur 11 Rollen). Sie leitet jetzt auf `rolle_aus_drole` weiter und ist für `authenticated` nicht mehr ausführbar. Migration `20261028030500_w4_rolle_v2_tot.sql`. `einsatzplaner` bleibt als Enum-Rest ohne Profil.
-* **A10:** `ROLLEN_DEF` enthält `qm`; der Statistiker bekommt die Themen `allgemein` und `problem` (Menü `msgs`, Sockel §14). `roles.js` bleibt zeilenneutral. Die Saat (`lesen.thema.*`) ist neu erzeugt.
+* **A10: nicht umgesetzt, Konflikt gemeldet.** (a) Der Statistiker ohne Themen ist ein früherer Entscheid (n°51, `audit.themen-leer`: „le Statistiker n'a AUCUN sujet — c'est le catalogue qui le dit“; ebenso `agenten-rollen-mitteilungs-themen`). (b) `qm` in `ROLLEN_DEF` lässt die Bank n°53 (`interaktion.cloche-tous-profils` ⑦) rot werden: QM ist nirgends Empfänger eines Ereignisses, seine Glocke läutet nie. Beides braucht einen Fachentscheid; eine Glocke für QM wäre ein eigenes Los.
+
+## 11. Module je Profil — die Karte
+
+Inhaber (über die Koordination, 27.10.2026): Der Administrator stellt je Profil jedes Modul auf **Kein Zugriff / Lesen / Schreiben / Lesen + Schreiben**. Ort: Stammdaten → „MODULE JE PROFIL“ (`src/modules/rechte/ModuleJeProfil.jsx`). Es ist keine zweite Quelle: Der Modus wird aus `role_permissions` gelesen und über `rechte_setzen` gespeichert (nur Administrator, mit Journal).
+* **Lesen:** gibt `ansicht.<modul>` und die Leserechte der Spalte „Lesen gibt“.
+* **Schreiben:** gibt die Schreib-Bereiche der letzten Spalte.
+* **Kein Zugriff:** Das Menü geht weg. Ein Leserecht geht nur weg, wenn kein anderes sichtbares Modul des Profils es braucht. Ein Schreib-Bereich geht nur weg, wenn kein anderes Modul im Schreib-Modus ihn teilt; sonst zeigt die Vorschau „bleibt — auch Schreiben in …“.
+* **Gemeinsame Schreib-Bereiche:** Die acht Verwaltungs-Module teilen `schreiben.verwaltung`, die elf Fuhrpark-Module `schreiben.fuhrpark`. „Schreiben“ gilt dort für die ganze Gruppe; die Vorschau sagt es.
+* **„nie über Lesen“** (KOPPLUNG_NIE: Beträge, Sätze, Gesundheit, Rechte, Config): Diese Rechte bleiben ein eigener Haken in „ALLE RECHTE“. Die Ansicht öffnet maskiert.
+* **Administrator:** jedes Modul, gesperrt.
+* **Geschäftsführung:** Schreiben ist fest (alle Schreib-Bereiche sind für die GF nicht entziehbar). Angeboten werden nur „Schreiben“ und „Lesen + Schreiben“.
+* **„Nur Schreiben“ ohne Menü:** Keine der 68 Ansichten ist ein reines Eingabe-Modul (Muster MA-Tankbeleg). Alle zeigen Liste und Eingabe im selben Schirm. „Schreiben“ ohne „Lesen“ heißt daher: Das Menü ist weg, die Schreib-Bereiche wirken dort, wo das Profil sie aus anderen Schirmen erreicht (z. B. Knöpfe in geteilten Ansichten). Ein eigener Eingabe-Schirm je Modul wäre ein Umbau. **Liste „geht nicht ohne Umbau“: alle Module mit Schreib-Bereich.**
+* Grundlage der Spalte „Lesen gibt“ ist die Domänen-Tabelle der Rollen-Prüfung (`fix/r31-rollen-16`, docs/W4-ROLLEN-16.md §2). `monat` liest keine Tabelle (nur `istGeschlossen`, KV).
+* Bank: `src/__tests__/w4/w4-module-je-profil-pglite.test.js` (15 Rollen × 68 Module × jeder mögliche Modus; Server `hat_recht` = Tabelle = Bildschirm `ansichtenVon`; danach Rückstellung) und Render-Test (alle 16 Rollen, ein Feld je Modul, Administrator gesperrt).
+
+<!-- >>> W4-MODUL-TABELLE (generiert: node scripts/w4/rollen-tabelle.mjs --schreiben) -->
+| Gruppe | Modul | Lesen gibt | nie über Lesen | Schreiben gibt |
+|---|---|---|---|---|
+| Planung | Wochenplan (`plan`) | `plan.select` | — | `schreiben.plan`, `schreiben.einsatz_freigabe` |
+| Planung | Wochen-Übersicht (`quartal`) | `plan.select` | — | — (nur Lesen) |
+| Planung | Wochenbilanz (`bilanz`) | `plan.select` | — | — (nur Lesen) |
+| Planung | Datencenter (`datencenter`) | — | — | `schreiben.dateien` |
+| Planung | Baustellen-Postfach (`postfach`) | — | — | `schreiben.dateien`, `schreiben.tankbeleg_zuordnung` |
+| Planung | Notation & Stellungnahme (`notation`) | `stellungnahmen.select` | — | `schreiben.notation` |
+| Steuerung | Cockpit (`cockpit`) | `plan.select` | — | — (nur Lesen) |
+| Geschäftsführung | Zahlen-Cockpit (`gfcockpit`) | `plan.select` | — | — (nur Lesen) |
+| Geschäftsführung | Berichte (`berichte`) | `berichte.select` | — | `schreiben.berichte_lesen` |
+| Smart | Entscheidungen (`entscheidungen`) | — | — | `schreiben.entscheidung`, `schreiben.entscheidung_vorschlag` |
+| Steuerung | Monat & Statistik (`monat`) | — | — | `schreiben.bestaetigung` |
+| Steuerung | Kosten & Erlöse (`finanzen`) | `rentabilitaet.select` | — | — (nur Lesen) |
+| Statistik | Rentabilität je Baustelle (`rentab`) | `statistik.select`, `rentabilitaet.select` | — | — (nur Lesen) |
+| Statistik | Kosten-Zuordnung (`statzuord`) | `statistik.select` | — | `schreiben.kosten` |
+| Statistik | Kostenmodell (`statkosten`) | — | — | — (nur Lesen) |
+| Statistik | Wirtschaft (`defizit`) | `statistik.select` | — | — (nur Lesen) |
+| Koordination | Koordination (`koord`) | — | — | `schreiben.koordination` |
+| Koordination | Alle Aufgaben (`todosall`) | — | — | `schreiben.koordination` |
+| Koordination | Ziele (`ziele`) | — | — | `schreiben.ziele` |
+| Koordination | Überwachung (`ueberwachung`) | — | — | `schreiben.koordination` |
+| Koordination | Meine Aufgaben (`todos`) | — | — | `schreiben.koordination` |
+| Kraftstoff | Kraftstoff (`fuel`) | `kraftstoff.select` | — | `schreiben.kraftstoff` |
+| Fuhrpark | Fahrzeugliste (`fzliste`) | `fuhrpark.select` | — | `schreiben.fuhrpark` |
+| Fuhrpark | Auto ↔ Mitarbeiter (`fzzuord`) | `fuhrpark.select` | — | `schreiben.fuhrpark` |
+| Fuhrpark | Übergabe-Protokolle (`fzprotokoll`) | `fuhrpark.select` | — | `schreiben.fuhrpark` |
+| Fuhrpark | Fahrzeugpostfach (`fzpostfach`) | `fuhrpark.select` | — | `schreiben.fuhrpark` |
+| Fuhrpark | Führerscheine (`fzfuehrerschein`) | `fuhrpark.select` | — | `schreiben.fuhrpark` |
+| Fuhrpark | ADAC (`fzadac`) | `fuhrpark.select` | — | `schreiben.fuhrpark` |
+| Fuhrpark | TÜV & Wartung (`fzwartung`) | `fuhrpark.select` | — | `schreiben.fuhrpark` |
+| Fuhrpark | Ereignisse (`fzereignis`) | `fuhrpark.select` | — | `schreiben.fuhrpark` |
+| Fuhrpark | Fahrten je Fahrzeug (`fzfahrten`) | `fuhrpark.select` | — | `schreiben.fuhrpark` |
+| Fuhrpark | Versicherung (`fzversicherung`) | `fuhrpark.select` | — | `schreiben.fuhrpark` |
+| Fuhrpark | Kfz-Kosten (`fzkosten`) | `fuhrpark.select` | — | `schreiben.fuhrpark` |
+| Material | Material (`material`) | `material.select` | — | `schreiben.material` |
+| Material | Material-QR (`matverfolgung`) | `material.select` | — | `schreiben.material` |
+| Leistungsnachweise | Leistungsnachweise (`ln`) | `ln.select` | — | `schreiben.ln`, `schreiben.ln_anforderung`, `schreiben.dokument_archivieren` |
+| System | Speicher (`speicher`) | `ln.select` | — | — (nur Lesen) |
+| Kommunikation | WhatsApp (`wa`) | `whatsapp.select` | — | — (nur Lesen) |
+| Kommunikation | Bestätigungen (`unbest`) | `durchfuehrung.select` | — | `schreiben.bestaetigung` |
+| Kommunikation | Durchführung (`durchfuehrung`) | `durchfuehrung.select` | — | `schreiben.durchfuehrung` |
+| Kommunikation | Mitteilungen (`msgs`) | `mitteilungen.select` | — | `schreiben.nachrichten` |
+| Kommunikation | Anträge (`antr`) | — | — | `schreiben.antraege` |
+| Kommunikation | Abwesenheiten (`abwesenheiten`) | — | — | `schreiben.abwesenheit` |
+| Lohn | Lohn (automatisch) (`lohnauto`) | — | `lohn.select` | `schreiben.lohn` |
+| Lohn | Lohnabrechnungen (`lohn`) | — | `lohn.select` | `schreiben.lohn`, `schreiben.lohn_abzuege`, `schreiben.lohn_export` |
+| Lohn | Lohn-Monat (`lohnmonat`) | — | `lohn.select` | `schreiben.lohn`, `schreiben.buero`, `schreiben.zeitbefund` |
+| Lohn | Stundenlöhne (`loehne`) | — | `lohnsatz.select` | `schreiben.lohn` |
+| Protokoll | Dokumentation (`dokumentation`) | `dokumentation.select` | — | `schreiben.dokumentation` |
+| Protokoll | Verlauf (wer hat was getan) (`verlauf`) | `verlauf.select` | — | `schreiben.verlauf` |
+| Projekte | Projekte & Nachträge (`projekte`) | `projekte.select` | — | `schreiben.projekte`, `schreiben.nachtrag`, `schreiben.nachtrag_entscheiden` |
+| System | System-Health (`diagnose`) | — | — | — (nur Lesen) |
+| Verwaltung | Stammdaten (`stamm`) | `mitarbeiter.select` | — | `schreiben.verwaltung` |
+| Personal & Kosten | Dokumente & Scheine (`dokumente`) | `dokumente.select` | — | `schreiben.verwaltung` |
+| Personal & Kosten | Schulungen (`schulungen`) | `schulungen.select` | — | `schreiben.verwaltung` |
+| Personal & Kosten | Urlaub (`urlaubverw`) | `urlaub.select` | — | `schreiben.verwaltung`, `schreiben.abwesenheit` |
+| Personal & Kosten | Bestätigungen (Personal) (`bestaetigungen`) | `plan.select` | — | `schreiben.verwaltung` |
+| Personal & Kosten | Kosten (`kosten`) | `kosten.select` | — | `schreiben.verwaltung` |
+| Personal & Kosten | PSA & Kleidung (`psakleidung`) | `psa.select` | — | `schreiben.verwaltung` |
+| Personal & Kosten | Medizin. Unterlagen (`medizinisch`) | — | `personal.gesundheit_lesen` | `schreiben.verwaltung` |
+| Unterkunft & Fahrten | Unterkunft (`unterkunft`) | `unterkunft.select` | — | `schreiben.unterkunft` |
+| Unterkunft & Fahrten | Fahrgemeinschaft (`fahrgemeinschaft`) | `fahrgemeinschaft.select` | — | `schreiben.fahrgemeinschaft` |
+| Qualität | QM-Übersicht (`qmcockpit`) | — | — | `schreiben.qm_freigabe`, `schreiben.nachfassen` |
+| Qualität | Abweichungen & Maßnahmen (`abweichungen`) | — | — | `schreiben.nichtkonformitaet`, `schreiben.nichtkonformitaet_massnahme`, `schreiben.nichtkonformitaet_abschluss`, `schreiben.nichtkonformitaet_melden` |
+| Qualität | Audit-Mappe (`auditmappe`) | — | — | `schreiben.audit_mappe` |
+| Team | Mein Konto (`konto`) | — | — | — (nur Lesen) |
+| Team | Showroom (`showroom`) | — | — | — (nur Lesen) |
+| Smart | Josan-Assistent (`assistent`) | — | — | — (nur Lesen) |
+| Smart | Lage (`lage`) | — | — | — (nur Lesen) |
+<!-- <<< W4-MODUL-TABELLE -->

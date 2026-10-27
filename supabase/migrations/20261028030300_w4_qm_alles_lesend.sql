@@ -15,6 +15,8 @@
 --     les projections de RLS-Lesen masquent ces valeurs ; et lesen.thema.lohn
 --     (les Mitteilungen de paie se lisent en clair, aucune projection ne les
 --     masque) ;
+--  ②a ni `dateien.select` : le registre des fichiers porte aussi les lignes
+--     `au` (Krankmeldungen) — question posée à RLS-Lesen ; le Postfach lit le KV ;
 --  ②b les TAUX par personne non plus (Rollen-Prüfung A5, coordination
 --     27.10.2026 : « Einsatzleitung sieht keine €; QM nur lesend ohne € ») :
 --     lohnsatz.select et lohn.saetze_lesen sont RETIRÉS à qm, lohn.saetze_lesen
@@ -33,7 +35,8 @@ select 'qualitaetsmanagement', k.recht
  where k.art in ('ansicht', 'lesen')
    and k.recht not in ('lohn.betraege_lesen', 'personalkosten.select',
                        'personal.gesundheit_lesen', 'dokumente.medizinisch.select',
-                       'lesen.thema.lohn', 'lohnsatz.select', 'lohn.saetze_lesen')
+                       'lesen.thema.lohn', 'lohnsatz.select', 'lohn.saetze_lesen',
+                       'dateien.select')
 on conflict do nothing;
 
 -- ②b ---------------------------------------------------------------------------

@@ -13,6 +13,7 @@ import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../../src/__tests__/bugs947/l15/_pglite-dekor.js";
+import { modulListe } from "../../src/lib/rechteModule.js";
 
 export const DOC = path.join(process.cwd(), "docs", "W4-RECHTE-EINHEIT.md");
 export const ANFANG = "<!-- >>> W4-ROLLEN-TABELLE (generiert: node scripts/w4/rollen-tabelle.mjs --schreiben) -->";
@@ -64,6 +65,19 @@ export async function tabelleAusDb(db) {
   return tabelleAus(rows, katalog);
 }
 
+export const M_ANFANG = "<!-- >>> W4-MODUL-TABELLE (generiert: node scripts/w4/rollen-tabelle.mjs --schreiben) -->";
+export const M_ENDE = "<!-- <<< W4-MODUL-TABELLE -->";
+/** La carte des modules, telle que « Module je Profil » l'applique. */
+export function modulTabelle() {
+  const z = ["| Gruppe | Modul | Lesen gibt | nie über Lesen | Schreiben gibt |", "|---|---|---|---|---|",
+    ...modulListe().map((m) => `| ${m.gruppe} | ${m.label} (\`${m.ansicht}\`) | ${m.liest.map((x) => "`" + x + "`").join(", ") || "—"} | ${m.maskiert.map((x) => "`" + x + "`").join(", ") || "—"} | ${m.schreibt.map((x) => "`" + x + "`").join(", ") || "— (nur Lesen)"} |`)];
+  return [M_ANFANG, ...z, M_ENDE].join("\n");
+}
+export function modulTabelleAusDoc(md = fs.readFileSync(DOC, "utf8")) {
+  const a = md.indexOf(M_ANFANG), e = md.indexOf(M_ENDE);
+  return a < 0 || e < 0 ? null : md.slice(a, e + M_ENDE.length);
+}
+
 export function tabelleAusDoc(md = fs.readFileSync(DOC, "utf8")) {
   const a = md.indexOf(ANFANG), e = md.indexOf(ENDE);
   return a < 0 || e < 0 ? null : md.slice(a, e + ENDE.length);
@@ -75,7 +89,10 @@ if (process.argv[1] && import.meta.url.endsWith(path.basename(process.argv[1])))
   if (process.argv.includes("--schreiben")) {
     const md = fs.readFileSync(DOC, "utf8");
     const alt = tabelleAusDoc(md);
-    fs.writeFileSync(DOC, alt ? md.replace(alt, t) : md.trimEnd() + "\n\n## 8. Rolle × Recht (alle 16 Rollen, nach 030000–030400)\n\n" + t + "\n");
+    let neu = alt ? md.replace(alt, t) : md.trimEnd() + "\n\n## 8. Rolle × Recht (alle 16 Rollen, nach 030000–030400)\n\n" + t + "\n";
+    const mAlt = modulTabelleAusDoc(neu), mt = modulTabelle();
+    neu = mAlt ? neu.replace(mAlt, mt) : neu.trimEnd() + "\n\n## 11. Module je Profil — die Karte\n\n" + mt + "\n";
+    fs.writeFileSync(DOC, neu);
     console.log("geschrieben");
-  } else console.log(tabelleAusDoc() === t ? "Tabelle = Datenbank" : "Tabelle WEICHT AB");
+  } else console.log(tabelleAusDoc() === t && modulTabelleAusDoc() === modulTabelle() ? "Tabellen = Datenbank/Karte" : "Tabelle WEICHT AB");
 }
