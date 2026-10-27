@@ -7151,9 +7151,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#global.globalDemoAktivieren (src/modules/demo/global.js:79)",
+   "herkunft": "src/diagnose/gate-sweep.json#global.globalDemoAktivieren (src/modules/demo/global.js:80)",
    "tor": "global.globalDemoAktivieren",
-   "torOrt": "src/modules/demo/global.js:79",
+   "torOrt": "src/modules/demo/global.js:80",
    "eingabe": {
     "akteur": "Wilfrid Nya",
     "rolle": "master"
@@ -7200,7 +7200,7 @@
      "porte": "global.globalDemoAktivieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/demo/global.js:79",
+     "zeile": "src/modules/demo/global.js:80",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -7208,7 +7208,7 @@
      "porte": "global.globalDemoAktivieren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/demo/global.js:107",
+     "zeile": "src/modules/demo/global.js:108",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -7218,7 +7218,7 @@
      "porte": "global.globalDemoAktivieren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/demo/global.js:263",
+     "zeile": "src/modules/demo/global.js:264",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "demo_global_an",
@@ -7288,9 +7288,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#global.globalDemoAktivieren (src/modules/demo/global.js:79)",
+   "herkunft": "src/diagnose/gate-sweep.json#global.globalDemoAktivieren (src/modules/demo/global.js:80)",
    "tor": "global.globalDemoAktivieren",
-   "torOrt": "src/modules/demo/global.js:79",
+   "torOrt": "src/modules/demo/global.js:80",
    "eingabe": {
     "akteur": "Bettina Rau",
     "rolle": "chefin"
@@ -7316,7 +7316,7 @@
      "porte": "global.globalDemoAktivieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/demo/global.js:80",
+     "zeile": "src/modules/demo/global.js:81",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur der Administrator (Master) darf das.",
@@ -7366,9 +7366,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#global.globalDemoAktivieren (src/modules/demo/global.js:79)",
+   "herkunft": "src/diagnose/gate-sweep.json#global.globalDemoAktivieren (src/modules/demo/global.js:80)",
    "tor": "global.globalDemoAktivieren",
-   "torOrt": "src/modules/demo/global.js:79",
+   "torOrt": "src/modules/demo/global.js:80",
    "eingabe": {
     "akteur": "Wilfrid Nya",
     "rolle": "master",
@@ -7413,7 +7413,7 @@
      "porte": "global.globalDemoAktivieren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/demo/global.js:171",
+     "zeile": "src/modules/demo/global.js:172",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -7459,9 +7459,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#global.globalDemoDeaktivieren (src/modules/demo/global.js:272)",
+   "herkunft": "src/diagnose/gate-sweep.json#global.globalDemoDeaktivieren (src/modules/demo/global.js:273)",
    "tor": "global.globalDemoDeaktivieren",
-   "torOrt": "src/modules/demo/global.js:272",
+   "torOrt": "src/modules/demo/global.js:273",
    "eingabe": {
     "akteur": "Wilfrid Nya",
     "rolle": "master",
@@ -7516,7 +7516,7 @@
      "porte": "global.globalDemoDeaktivieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/demo/global.js:272",
+     "zeile": "src/modules/demo/global.js:273",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -7524,7 +7524,7 @@
      "porte": "global.globalDemoDeaktivieren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/demo/global.js:292",
+     "zeile": "src/modules/demo/global.js:293",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -7534,7 +7534,7 @@
      "porte": "global.globalDemoDeaktivieren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/demo/global.js:312",
+     "zeile": "src/modules/demo/global.js:313",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "demo_global_aus",
@@ -7604,9 +7604,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#global.globalDemoDeaktivieren (src/modules/demo/global.js:272)",
+   "herkunft": "src/diagnose/gate-sweep.json#global.globalDemoDeaktivieren (src/modules/demo/global.js:273)",
    "tor": "global.globalDemoDeaktivieren",
-   "torOrt": "src/modules/demo/global.js:272",
+   "torOrt": "src/modules/demo/global.js:273",
    "eingabe": {
     "akteur": "Bettina Rau",
     "rolle": "chefin",
@@ -7640,7 +7640,7 @@
      "porte": "global.globalDemoDeaktivieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/demo/global.js:273",
+     "zeile": "src/modules/demo/global.js:274",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur der Administrator (Master) darf das.",
@@ -7690,9 +7690,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#global.globalDemoDeaktivieren (src/modules/demo/global.js:272)",
+   "herkunft": "src/diagnose/gate-sweep.json#global.globalDemoDeaktivieren (src/modules/demo/global.js:273)",
    "tor": "global.globalDemoDeaktivieren",
-   "torOrt": "src/modules/demo/global.js:272",
+   "torOrt": "src/modules/demo/global.js:273",
    "eingabe": {
     "akteur": "Wilfrid Nya",
     "rolle": "master",
@@ -7737,7 +7737,7 @@
      "porte": "global.globalDemoDeaktivieren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/demo/global.js:310",
+     "zeile": "src/modules/demo/global.js:311",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -27783,9 +27783,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bilanzRepository.wochenbildVormerken (src/modules/smart/bilanzRepository.js:50)",
+   "herkunft": "src/diagnose/gate-sweep.json#bilanzRepository.wochenbildVormerken (src/modules/smart/bilanzRepository.js:51)",
    "tor": "bilanzRepository.wochenbildVormerken",
-   "torOrt": "src/modules/smart/bilanzRepository.js:50",
+   "torOrt": "src/modules/smart/bilanzRepository.js:51",
    "eingabe": {
     "file": [
      {
@@ -27849,7 +27849,7 @@
      "porte": "bilanzRepository.wochenbildVormerken",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/smart/bilanzRepository.js:50",
+     "zeile": "src/modules/smart/bilanzRepository.js:51",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -27857,7 +27857,7 @@
      "porte": "bilanzRepository.wochenbildVormerken",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/smart/bilanzRepository.js:55",
+     "zeile": "src/modules/smart/bilanzRepository.js:56",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -27872,7 +27872,7 @@
      "porte": "bilanzRepository.wochenbildVormerken",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/smart/bilanzRepository.js:57",
+     "zeile": "src/modules/smart/bilanzRepository.js:58",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "bilanz_momentaufnahme_angelegt",
@@ -27932,9 +27932,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bilanzRepository.wochenbildVormerken (src/modules/smart/bilanzRepository.js:50)",
+   "herkunft": "src/diagnose/gate-sweep.json#bilanzRepository.wochenbildVormerken (src/modules/smart/bilanzRepository.js:51)",
    "tor": "bilanzRepository.wochenbildVormerken",
-   "torOrt": "src/modules/smart/bilanzRepository.js:50",
+   "torOrt": "src/modules/smart/bilanzRepository.js:51",
    "eingabe": {
     "file": [
      {
@@ -27978,7 +27978,7 @@
      "porte": "bilanzRepository.wochenbildVormerken",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/smart/bilanzRepository.js:51",
+     "zeile": "src/modules/smart/bilanzRepository.js:52",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur Geschäftsführung, Teamleitung, Qualitätsmanagement und Administration legen die Momentaufnahme an.",
@@ -28028,9 +28028,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bilanzRepository.wochenbildVormerken (src/modules/smart/bilanzRepository.js:50)",
+   "herkunft": "src/diagnose/gate-sweep.json#bilanzRepository.wochenbildVormerken (src/modules/smart/bilanzRepository.js:51)",
    "tor": "bilanzRepository.wochenbildVormerken",
-   "torOrt": "src/modules/smart/bilanzRepository.js:50",
+   "torOrt": "src/modules/smart/bilanzRepository.js:51",
    "eingabe": {
     "file": [
      {
@@ -28087,7 +28087,7 @@
      "porte": "bilanzRepository.wochenbildVormerken",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/smart/bilanzRepository.js:56",
+     "zeile": "src/modules/smart/bilanzRepository.js:57",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Für diese Woche gibt es schon eine Momentaufnahme; sie bleibt, wie sie ist.",
@@ -28135,9 +28135,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bilanzRepository.wochenbildVormerken (src/modules/smart/bilanzRepository.js:50)",
+   "herkunft": "src/diagnose/gate-sweep.json#bilanzRepository.wochenbildVormerken (src/modules/smart/bilanzRepository.js:51)",
    "tor": "bilanzRepository.wochenbildVormerken",
-   "torOrt": "src/modules/smart/bilanzRepository.js:50",
+   "torOrt": "src/modules/smart/bilanzRepository.js:51",
    "eingabe": {
     "file": [
      {
@@ -37552,9 +37552,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bilanzRepository.wochenbildVormerken (src/modules/smart/bilanzRepository.js:50)",
+   "herkunft": "src/diagnose/gate-sweep.json#bilanzRepository.wochenbildVormerken (src/modules/smart/bilanzRepository.js:51)",
    "tor": "bilanzRepository.wochenbildVormerken",
-   "torOrt": "src/modules/smart/bilanzRepository.js:50",
+   "torOrt": "src/modules/smart/bilanzRepository.js:51",
    "eingabe": {
     "file": [
      {
@@ -37598,7 +37598,7 @@
      "porte": "bilanzRepository.wochenbildVormerken",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/smart/bilanzRepository.js:51",
+     "zeile": "src/modules/smart/bilanzRepository.js:52",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Nur Geschäftsführung, Teamleitung, Qualitätsmanagement und Administration legen die Momentaufnahme an.",
@@ -37643,9 +37643,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#global.globalDemoAktivieren (src/modules/demo/global.js:79)",
+   "herkunft": "src/diagnose/gate-sweep.json#global.globalDemoAktivieren (src/modules/demo/global.js:80)",
    "tor": "global.globalDemoAktivieren",
-   "torOrt": "src/modules/demo/global.js:79",
+   "torOrt": "src/modules/demo/global.js:80",
    "eingabe": {
     "akteur": "Wilfrid Nya",
     "rolle": "master"
@@ -37671,7 +37671,7 @@
      "porte": "global.globalDemoAktivieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/demo/global.js:80",
+     "zeile": "src/modules/demo/global.js:81",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Nur der Administrator (Master) darf das.",
@@ -37716,9 +37716,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#global.globalDemoDeaktivieren (src/modules/demo/global.js:272)",
+   "herkunft": "src/diagnose/gate-sweep.json#global.globalDemoDeaktivieren (src/modules/demo/global.js:273)",
    "tor": "global.globalDemoDeaktivieren",
-   "torOrt": "src/modules/demo/global.js:272",
+   "torOrt": "src/modules/demo/global.js:273",
    "eingabe": {
     "akteur": "Wilfrid Nya",
     "rolle": "master",
@@ -37752,7 +37752,7 @@
      "porte": "global.globalDemoDeaktivieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/demo/global.js:273",
+     "zeile": "src/modules/demo/global.js:274",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Nur der Administrator (Master) darf das.",
@@ -63743,9 +63743,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#global.globalDemoDeaktivieren (src/modules/demo/global.js:272)",
+   "herkunft": "src/diagnose/gate-sweep.json#global.globalDemoDeaktivieren (src/modules/demo/global.js:273)",
    "tor": "global.globalDemoDeaktivieren",
-   "torOrt": "src/modules/demo/global.js:272",
+   "torOrt": "src/modules/demo/global.js:273",
    "eingabe": {
     "akteur": "Wilfrid Nya",
     "rolle": "master",
@@ -65333,9 +65333,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bilanzRepository.wochenbildVormerken (src/modules/smart/bilanzRepository.js:50)",
+   "herkunft": "src/diagnose/gate-sweep.json#bilanzRepository.wochenbildVormerken (src/modules/smart/bilanzRepository.js:51)",
    "tor": "bilanzRepository.wochenbildVormerken",
-   "torOrt": "src/modules/smart/bilanzRepository.js:50",
+   "torOrt": "src/modules/smart/bilanzRepository.js:51",
    "eingabe": {
     "file": [
      {
@@ -67295,9 +67295,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#global.globalDemoAktivieren (src/modules/demo/global.js:79)",
+   "herkunft": "src/diagnose/gate-sweep.json#global.globalDemoAktivieren (src/modules/demo/global.js:80)",
    "tor": "global.globalDemoDeaktivieren",
-   "torOrt": "src/modules/demo/global.js:79",
+   "torOrt": "src/modules/demo/global.js:80",
    "eingabe": {
     "akteur": "Wilfrid Nya",
     "rolle": "master"
