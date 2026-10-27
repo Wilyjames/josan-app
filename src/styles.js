@@ -3083,7 +3083,7 @@ td.red,td.red b{color:${C.red}}
    Et sous 820 px, ou l'en-tete disparait, chaque cellule dit son nom par data-l ; sous 640 px la
    ligne s'empile en une seule colonne. */
 .ki-tabelle{background:${C.card};border:1px solid ${C.line};border-radius:12px;box-shadow:var(--sh);overflow:hidden}
-.ki-kopf,.ki-zeile{display:grid;grid-template-columns:minmax(160px,1.3fr) minmax(176px,1.2fr) 150px minmax(128px,.9fr) 128px;gap:12px;align-items:center;padding:10px 14px}   /* 27.10.2026 : Status 150px et Betrag 128px FIXES — chaque .ki-zeile est sa propre grille, `auto` faisait sauter les colonnes d'une ligne a l'autre */
+.ki-kopf,.ki-zeile{display:grid;grid-template-columns:minmax(160px,1.3fr) minmax(176px,1.2fr) 150px minmax(128px,.9fr) 128px;gap:12px;align-items:center;padding:10px 14px}   /* 27.10.2026 : Status 150px et Betrag 128px FIXES — chaque .ki-zeile est sa propre grille, auto faisait sauter les colonnes d'une ligne a l'autre */
 .ki-kopf{font-size:var(--fs-xxs);font-weight:600;text-transform:uppercase;color:var(--tx-muted);background:${C.lineSoft};border-bottom:1px solid ${C.line}}
 .ki-kopf>span:nth-child(4),.ki-kopf>span:nth-child(5){text-align:right}
 .ki-zeile{border-top:1px solid ${C.line}}
