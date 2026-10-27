@@ -419,3 +419,21 @@ Gesundheit (Projektion). Gemessen in 3.2: qm liest die Zeile `state:personalakte
 - **projektmanager:** Statistik `LsMᵗ` ⇒ `LsM` (A7).
 
 Die vollständige 3.2-Tabelle steht in `ERWARTET` der Bank (`src/__tests__/w4/rollen-16-pglite.test.js`).
+
+### Nachtrag: zusammen mit `fix/r32-rechte-integration` `117734d79` und `fix/r32-personalakte-qm` `70d52e3e6`
+
+Branch `fix/r32-rollen-16-auf-rechte`. Grün nur zusammen mit diesen beiden Branches; allein auf `integration/r32` ist er rot.
+- **A7 behoben:** `todosall` liest über das reine Leserecht `todos.alle_lesen` (030700, mit A03-Form
+  `= any(aktuelle_rollen())`). `todos.uebersicht` öffnet auch Schreibzugriffe und bleibt qm verwehrt.
+  Gewollt bleiben qm `medizinisch` und `diagnose`.
+- **A11 behoben:** Der Server verbirgt `backup:*` vor qm weiterhin (gewollt). Die Diagnose sagt in nurLesen
+  „Inhalt nur für den Administrator“ (Test `w4-diagnose-sicherung-nur-admin.test.jsx`).
+- **④b behoben:** qm liest `state:personalakte` über die Projektion (`personal.akte_lesen` 030800, 040820).
+  - Entfernt werden: Dokumente vom Typ „au“, mit medizinisch:true oder mit unbekanntem Typ, alle `betrag` und
+    `medizinischZugriffe`.
+  - Die ganze Zeile lesen weiter nur master, chefin, verwaltung (④). Alle anderen Profile bekommen auch über die
+    Projektion nichts.
+- **Messweise `e`:** `e` steht nur noch, wenn die Projektion für die Rolle wirklich einen Teil liefert. Die Bank legt
+  dafür eine leere Zeile je projiziertem Schlüssel an. Das ändert nur die Personalakte-Zeile (qm `e––`, sonst `–––`).
+- **Koordination qm:** `L–Mᵗ` ⇒ `L–M`.
+- **Ergebnis Bank:** 24 grün, 3 `it.fails` (A4, A8, A10).

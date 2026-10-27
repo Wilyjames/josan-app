@@ -69,7 +69,8 @@ const ANSICHT_DATEN = {
   unbest: { kv: ["state:durchfuehrung"], tab: ["durchfuehrung.select"] },
   wa: { kv: ["state:wa"], tab: ["whatsapp.select"] },
   msgs: { kv: ["state:msgs", "state:dispomsgs"], tab: [] },
-  todosall: { kv: ["state:koordination", "state:todos"], tab: ["todos.uebersicht"] },
+  // 27.10.2026 (R3.2, 030700) : lecture pure `todos.alle_lesen` — `todos.uebersicht` ouvre aussi l'écriture.
+  todosall: { kv: ["state:koordination", "state:todos"], tab: ["todos.alle_lesen"] },
   koord: { kv: ["state:koordination"], tab: [] }, ziele: { kv: ["state:koordination"], tab: [] },
   ueberwachung: { kv: ["state:koordination"], tab: [] }, todos: { kv: ["state:todos"], tab: [] },
   qmcockpit: { kv: ["state:nichtkonformitaeten", "state:qm_freigaben"], tab: [] },
@@ -115,7 +116,7 @@ const DOMAENEN = [
   ["WhatsApp-Rückmeldungen", ["state:wa"], ["whatsapp.select"], ["wa"]],
   ["Nachrichten", ["state:msgs"], [], ["msgs"]],
   ["Benachrichtigungen (Glocke)", ["state:notifv2"], [], []],
-  ["Koordination & Aufgaben", ["state:koordination"], ["todos.uebersicht"], ["koord", "todosall", "ziele", "ueberwachung", "todos"]],
+  ["Koordination & Aufgaben", ["state:koordination"], ["todos.alle_lesen"], ["koord", "todosall", "ziele", "ueberwachung", "todos"]],
   ["QM (Nichtkonformitäten, Freigaben)", ["state:nichtkonformitaeten"], [], ["qmcockpit", "abweichungen", "auditmappe"]],
   ["Berichte", [], ["berichte.select"], ["berichte"]],
   ["Entscheidungen", ["state:statistik_entscheidungen"], [], ["entscheidungen"]],
@@ -131,7 +132,8 @@ const ERWARTET = {
   // 27.10.2026 (R3.2, RLS-Schreiben) : kraftstoff et lohn écrivent LEURS champs de la fiche
   // (groupes `kraftstoff` et `lohn` de 20261028020400, `oeffnet`), le reste reste projeté (`e`, 3.1 040770/040790).
   "Stammdaten (Personal-Fiche)": "LSM LSM e–M eSM e–– e–– e–– eS– e–– eSM eS– e–– e–– e–– e–M es·",
-  "Personalakte": "LS– LS– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– L–– ––·",
+  // 27.10.2026 (R3.2) : qm par projection sans €/santé (personal.akte_lesen 030800, 040820), la ligne entière à personal.select.
+  "Personalakte": "LS– LS– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– e–– ––·",
   "Verwaltung (Dossiers, Urlaub, Schulung, PSA)": "LSM LSM LS– LS– L–– L–– L–– L–– L–– LSM LS– L–– L–– L–– L–M e–·",
   "Gesundheit (AU/medizinisch)": "L–M L–M L–– L–– ––– ––– ––– ––– ––– L–M ––– ––– ––– ––– ––Mᵗ ––·",
   "Lohn (Freigabe, Nachweis, Konfig)": "LSM LSM ––– L–M ––– ––– ––– ––– ––– ––– LSM ––– ––– ––– L–M ––·",
@@ -155,7 +157,7 @@ const ERWARTET = {
   "WhatsApp-Rückmeldungen": "LSM LSM LSM LSM LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LSM Ls·",
   "Nachrichten": "LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM Ls·",
   "Benachrichtigungen (Glocke)": "LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– Ls·",
-  "Koordination & Aufgaben": "LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM L–Mᵗ L–·",
+  "Koordination & Aufgaben": "LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM L–M L–·",
   "QM (Nichtkonformitäten, Freigaben)": "LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM Ls·",
   "Berichte": "L–M L–M L–– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– L–M ––·",
   "Entscheidungen": "LSM LSM LS– L–– L–– L–– LS– L–– L–– L–– L–– L–– L–– L–– L–M L–·",
@@ -207,7 +209,7 @@ async function schreibtZeile(d, key) {
   } catch { return false; }
 }
 
-const M = { lesbar: {}, schreibbar: {}, rollen: {}, rechte: {}, eigen: new Set(), teil: new Set(), maRegel: [] };
+const M = { lesbar: {}, schreibbar: {}, eigenTeil: {}, rollen: {}, rechte: {}, eigen: new Set(), teil: new Set(), maRegel: [] };
 const hat = (d, recht) => (M.rechte[srv(d)] || new Set()).has(recht);
 const maRegel = (k) => M.maRegel.some((p) => p === k || (p.endsWith("*") && k.startsWith(p.slice(0, -1))));
 // 27.10.2026 (R3.2) : le menu suit `ansicht.<vue>` de role_permissions (roles.js#ansichtenVon), table posée en beforeAll.
@@ -219,7 +221,7 @@ function zelle(d, [, keys, tabs, views]) {
   let L;
   if (keys.length) {
     const ja = keys.filter((k) => M.lesbar[d][k]);
-    L = ja.length === keys.length ? "L" : ja.length ? "l" : keys.some((k) => M.eigen.has(k)) ? "e" : "–";
+    L = ja.length === keys.length ? "L" : ja.length ? "l" : keys.some((k) => M.eigenTeil[d][k]) ? "e" : "–";   // 27.10.2026 (R3.2) : « e » = la projection RENVOIE une part (040820 : lesen_mit)
   } else L = tabs.every((p) => hat(d, p)) ? "L" : "–";
   let S = "–";
   const k0 = keys[0];
@@ -257,6 +259,8 @@ beforeAll(async () => {
   for (const r of rp) (M.rechte[r.rolle] ??= new Set()).add(r.permission);
   setRechteZeilen(rp);
   for (const r of await q("select grundschluessel g from public.app_state_eigen_spec")) M.eigen.add(r.g);
+  // 27.10.2026 (R3.2) — une clé projetée sans ligne rend null à tous : on pose une ligne vide pour mesurer la part.
+  for (const k of M.eigen) await q("insert into public.app_state (key, value, version) values ($1, '{}', 1) on conflict (key) do nothing", [k]);
   for (const r of await q("select grundschluessel g from public.app_state_teilrecht where scharf")) M.teil.add(r.g);
   M.maRegel = (await q("select muster from public.app_state_ma_schreibregel")).map((r) => r.muster);
   const keys = new Set(["state:lohnsaetze", "state:lohnkonditionen", "state:sonstige_antraege", ...SCHREIB_PROBE,
@@ -264,12 +268,13 @@ beforeAll(async () => {
   for (const [, ks] of DOMAENEN) ks.forEach((k) => keys.add(k));
   for (const a of Object.values(ANSICHT_DATEN)) a.kv.forEach((k) => keys.add(k));
   for (const d of ROLLEN) {
-    M.lesbar[d] = {}; M.schreibbar[d] = {};
+    M.lesbar[d] = {}; M.schreibbar[d] = {}; M.eigenTeil[d] = {};
     await als(KONTO[d], async () => {
       M.rollen[d] = (await q("select public.aktuelle_rollen() r"))[0].r;
       for (const k of keys) {
         const r = (await q("select public.app_state_lesbar($1) l, public.app_state_schreibbar($1) s", [k]))[0];
         M.lesbar[d][k] = r.l; M.schreibbar[d][k] = r.s;
+        if (M.eigen.has(k) && !r.l) M.eigenTeil[d][k] = (await q("select public.app_state_eigen_lesen($1) e", [k]))[0].e != null;
       }
     });
   }
@@ -278,14 +283,15 @@ afterAll(async () => { setRechteZeilen([]); if (db) await db.close(); });
 
 const LOHN_JE_PERSON = ["master", "chefin", "lohn"];
 const dispoMit = (key) => ALLE_PROFILE.filter((d) => M.lesbar[d][key]);
-// 27.10.2026 (R3.2) — A7 mesuré sur 286cf0d7e : il ne reste que qm. medizinisch (santé masquée,
-// Inhaber) et diagnose (config.write = écriture, la vue s'ouvre nurLesen) sont VOULUS ; todosall non.
-const BEKANNT_A7 = { qm: ["todosall", "diagnose", "medizinisch"] };
+// 27.10.2026 (R3.2) — A7 mesuré sur 117734d79 : todosall réparé (030700). Restent, VOULUS : medizinisch
+// (santé masquée, Inhaber) et diagnose (config.write = écriture, la vue s'ouvre nurLesen).
+const BEKANNT_A7 = { qm: ["diagnose", "medizinisch"] };
 const A7_GEWOLLT = { qm: ["diagnose", "medizinisch"] };
 // 27.10.2026 (R3.2) — qm ne lit plus rien de moins que les autres ; il lui manque des ÉCRITURES (Wortlaut 287, 030300 ③).
 const A6_QM_FEHLT = ["dokumentation.write", "schreiben.dokument-senden", "schreiben.dokumentation", "schreiben.koordination"];
 const A6_QM_LESEN = ["dokumentation.select", "mitarbeiter.select", "plan.select"];
-// 27.10.2026 (R3.2) — A11 : la Diagnose de qm (nurLesen) charge la sauvegarde, que le serveur lui cache (€ je Person dedans).
+// 27.10.2026 (R3.2) — A11 : la Diagnose de qm (nurLesen) charge la sauvegarde ; le serveur la lui cache, VOULU
+// (€ je Person dedans). La vue le dit au lieu de « aucune sauvegarde » (30d8b12cb).
 const BEKANNT_A11 = ["qm:diagnose backup:admin_reset:latest"];
 const menueOhneTabelle = () => Object.fromEntries(ALLE_PROFILE
   .map((d) => [d, menueVon(d).filter((v) => tabFehlt(d, v).length)]).filter(([, l]) => l.length));
@@ -330,14 +336,17 @@ describe("W4 · les 16 rôles contre Release 3.2", () => {
   it("③ aucun menu dont le serveur refuse la donnée (KV) — les 15 profils, hors A11", () => {
     expect(kvFehlt()).toEqual(BEKANNT_A11);
   });
-  it.fails("A11 · niedrig : qm-Diagnose (nurLesen) liest keine Sicherung — zeigt « keine Sicherung »", () => {
-    expect(kvFehlt()).toEqual([]);
+  // 27.10.2026 — le rendu est prouvé par w4-diagnose-sicherung-nur-admin.test.jsx ; ici, l'ancre dans la vue.
+  it("A11 · niedrig : qm-Diagnose (nurLesen) sagt « nur für den Administrator » statt « keine Sicherung »", () => {
+    const quelle = fs.readFileSync(new URL("../../modules/diagnose/components/DiagnoseView.jsx", import.meta.url), "utf8");
+    expect(quelle).toMatch(/!resetBackup && props\.nurLesen && <span data-testid="dg-sicherung-nur-admin">/);
+    expect(quelle).toContain("Inhalt nur für den Administrator");
   });
 
   it("③ A7 est exactement la liste du document (rien de neu)", () => {
     expect(menueOhneTabelle()).toEqual(BEKANNT_A7);
   });
-  it.fails("A7 · Menü ⇒ Tabellen-Leserecht (3.2 : qm todosall ohne todos.uebersicht)", () => {
+  it("A7 · Menü ⇒ Tabellen-Leserecht (3.2 : qm todosall über todos.alle_lesen, 030700)", () => {
     const rest = Object.fromEntries(Object.entries(menueOhneTabelle())
       .map(([d, l]) => [d, l.filter((v) => !(A7_GEWOLLT[d] || []).includes(v))]).filter(([, l]) => l.length));
     expect(rest).toEqual({});
@@ -346,16 +355,15 @@ describe("W4 · les 16 rôles contre Release 3.2", () => {
   it("④ € je Person, Personalakte, Sicherungen : la ligne entière aux seuls ayants droit", () => {
     expect(dispoMit("state:monatsabschluss")).toEqual(LOHN_JE_PERSON);
     expect(dispoMit("state:zeitbefunde")).toEqual(LOHN_JE_PERSON);
-    // 27.10.2026 (R3.2) : qm lit, n'écrit pas (Inhaber « QM sieht alles, nur lesend », 030300 ②) —
-    // sans € ni santé : voir ④b (fix/r32-rechte-integration).
-    expect(dispoMit("state:personalakte")).toEqual(["master", "chefin", "verwaltung", "qm"]);
+    // 27.10.2026 (R3.2) : la ligne ENTIÈRE reste à personal.select ; qm lit par projection (personal.akte_lesen, 040820) : ④b.
+    expect(dispoMit("state:personalakte")).toEqual(["master", "chefin", "verwaltung"]);
     expect(dispoMit("backup:admin_reset:latest")).toEqual(["master", "chefin"]);
     for (const k of ["state:monatsabschluss", "state:zeitbefunde"]) expect(M.eigen.has(k), k).toBe(true);
   });
 
   // 27.10.2026 — INHABER-ENTSCHEID (coordination) : « QM liest die Personalakte, aber OHNE € und OHNE
   // Gesundheit (Projektion) ». Construit par la Rechte-Einheit sur fix/r32-rechte-integration : rouge voulu d'ici là.
-  it.fails("④b · qm liest die Personalakte ohne € und ohne Gesundheit (Projektion, fix/r32-rechte-integration)", async () => {
+  it("④b · qm liest die Personalakte ohne € und ohne Gesundheit (Projektion 040820, personal.akte_lesen 030800)", async () => {
     const ganz = await liestZeile("qm", "state:personalakte");
     const v = ganz ?? (await als(KONTO.qm, () => q("select public.app_state_eigen_lesen('state:personalakte') r")))[0].r;
     expect(v, "qm sieht die Akte").toBeTruthy();
