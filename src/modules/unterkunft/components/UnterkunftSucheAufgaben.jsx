@@ -36,6 +36,27 @@
 // ============================================================
 import { tt } from "../../../i18n.js";
 
+/** Le corps déplié d'une tâche : les liens, la fiche — ou ce qui manque. */
+function SucheKoerper({ suche }) {
+  if (!suche) return null;
+  return (
+    <div className="uke-suche" data-anker="unterkunft.uebersicht.suche.start">
+      <span className="uke-wert">{suche.ziel || tt("unbekannt")}
+        {suche.anreise ? ` · ${suche.anreise} → ${suche.abreise}` : ""}</span>
+      {suche.fehlt
+        ? <span className="hint" data-anker={"unterkunft.uebersicht.suche.fehlt-" + suche.fehlt}>{tt(suche.fehltText)}</span>
+        : suche.links.map((l) => (
+          <a key={l.key} className="btn-ghost" href={l.url} target="_blank" rel="noreferrer noopener"
+            data-anker={"unterkunft.uebersicht.suche." + l.key}>{`${tt("Suchen bei")} ${l.name}`}</a>))}
+      <span className="hint">{tt("Die Privatadresse des Mitarbeiters wird nie mitgegeben.")}</span>
+      <details data-anker="unterkunft.uebersicht.suche.fiche">
+        <summary className="uke-fiche-auf">{tt("Suchfiche")}</summary>
+        <pre className="uke-fiche">{suche.fiche}</pre>
+      </details>
+    </div>
+  );
+}
+
 /** LE PANNEAU, PUR : les tâches en props, du balisage en retour. Rien à lire,
  *  rien à calculer — et donc mesurable sans navigateur. */
 export function SucheAufgabenTafel({ aufgaben = [] }) {
@@ -50,7 +71,13 @@ export function SucheAufgabenTafel({ aufgaben = [] }) {
       <div className="sec-b">
         <div className="hint">{tt("Die Einsatzplanung hat eine Unterkunft freigegeben. Gesucht ist sie noch nicht — wer, welche Nächte, welche Baustelle.")}</div>
         {liste.map((a) => (
-          <div key={a.id} className="drow" data-anker="unterkunft.uebersicht.suche.zeile">
+          // R34 · UNTERKUNFT — LA LIGNE OUVRE SA RECHERCHE. Le propriétaire :
+          // « on remplissait les infos et on était redirigé vers Airbnb ou
+          // Booking ». La ligne se déplie (un <details> : aucun état, l'écran
+          // reste pur) sur les liens et la fiche que `sucheStart` a préparés
+          // avec les fonctions de l'onglet Entscheidung.
+          <details key={a.id} className="uk-suche-zeile" data-anker="unterkunft.uebersicht.suche.eintrag">
+          <summary className="drow" data-anker="unterkunft.uebersicht.suche.zeile">
             <span className="w150"><span className="wchip amber">{tt("suchen")}</span></span>
             {/* LE NOM EN TETE, LE LIEU EN DETAIL, LES NUITS DANS LEUR
                 COLONNE — et chacun UNE SEULE FOIS. `text` les porte tous les
@@ -61,7 +88,9 @@ export function SucheAufgabenTafel({ aufgaben = [] }) {
             <span className="mono b">{a.naechte == null
               ? tt("offen")
               : `${a.naechte} ${tt("Nächte")}`}</span>
-          </div>))}
+          </summary>
+          <SucheKoerper suche={a.suche} />
+          </details>))}
       </div>
     </section>
   );
