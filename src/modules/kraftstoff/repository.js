@@ -1982,7 +1982,7 @@ const kv = {
     if (!clean(grund)) throw new Error("Grund ist Pflicht");
     const S = norm(await sGet(FUELREQ_KEY, null));
     const alt = (S.lohnabzuege || []).find((l) => l.id === id);
-    if (!alt) throw new Error("Lohnabzug nicht gefunden");
+    if (!alt) throw new Error("Lohnabzug nicht gefunden"); if (alt.rueckzahlungId) throw new Error("Dieser Lohnabzug ist eine mit dem Lohn aufgerechnete Rückzahlung — er wird über die Rückzahlung wieder geöffnet (Kraftstoff › Rückzahlungen)");   // 27.10.2026 (Inhaber 1) : un seul chemin de retour
     if (alt.status !== "bestaetigt")
       throw new Error("Nur ein bestätigter Lohnabzug wird storniert (Status " + alt.status + ")");
     await monatsTor(String(alt.monat || "").slice(0, 7));
@@ -2213,20 +2213,20 @@ const kv = {
       && r.status === "offen"))
       throw new Error("Rückzahlung bereits angefordert");
     const a = S.anfragen.find((x) => x.id === alt.anfrageId) || null;
-    await monatsTor(a ? monatDerAnfrage(a) : monatAus(alt.createdAt));
+    await monatsTor(a ? monatDerAnfrage(a) : monatAus(alt.createdAt)); const lzAlt = alt.lohnabzugId ? (S.lohnabzuege || []).find((l) => l.id === alt.lohnabzugId && l.status === "bestaetigt") || null : null; if (lzAlt) await monatsTor(String(lzAlt.monat || "").slice(0, 7));   // 27.10.2026 (Inhaber 1) : la ligne de paie se reprend avec la quittance
     const jetzt = new Date().toISOString();
     const revision = { id: uid(), aktion: "rueckzahlung_wieder_geoeffnet", vorher: "erledigt",
       nachher: "offen", grund: clean(grund), akteur: bearbeiter || null,
-      artAlt: alt.erledigtArt || null, erledigtAmAlt: alt.erledigtAm || null, ts: jetzt };
-    const neu = { ...alt, status: "offen", erledigtArt: null, erledigtAm: null,
+      artAlt: alt.erledigtArt || null, erledigtAmAlt: alt.erledigtAm || null, lohnabzugIdAlt: lzAlt ? lzAlt.id : null, ts: jetzt };
+    const neu = { ...alt, status: "offen", erledigtArt: null, erledigtAm: null, lohnabzugId: null,
       revisionen: [...(alt.revisionen || []), revision] };
-    await sSet(FUELREQ_KEY, { ...S,
+    await sSet(FUELREQ_KEY, { ...S, ...(lzAlt ? { lohnabzuege: S.lohnabzuege.map((l) => (l.id === lzAlt.id ? { ...l, status: "storniert", storniertVon: bearbeiter || null, storniertAm: jetzt, stornoGrund: clean(grund) } : l)) } : {}),
       rueckzahlungen: S.rueckzahlungen.map((r) => (r.id === id ? neu : r)) });
     await logEreignis({ domaene: "kraftstoff", aktion: "rueckzahlung_wieder_geoeffnet",
       akteur: bearbeiter || "Kraftstoff", rolle: rolle || null, ref: id,
       vorher: "erledigt", nachher: "offen", grund: clean(grund),
       details: { mitarbeiter: alt.maName || alt.maId, betrag: euro(alt.betrag),
-        artAlt: revision.artAlt, anfrage: alt.anfrageId || null } });
+        artAlt: revision.artAlt, anfrage: alt.anfrageId || null, lohnabzugStorniert: revision.lohnabzugIdAlt } });
     // Même id de cloche que la demande et la quittance : l'annonce est
     // REMPLACÉE par son issue, jamais doublée (n°237). Elle repart en
     // « kritisch » — on redemande de l'argent à un salarié.
@@ -2693,7 +2693,7 @@ const _kraftstoffRepositoryRoh = {
         anfrage: neu.anfrageId || null, grund: neu.grund, wer: neu.wer } });
     return neu;
   },
-  async rueckzahlungErledigen({ id, art, rolle = null, schreibRechte = null }) {
+  async rueckzahlungErledigen({ id, art, mitLohn = false, bearbeiter = null, rolle = null, schreibRechte = null }) {
     // BUGS-947 S152-5 — solder une reclamation est une quittance : elle dit
     // qu on ne redemandera plus rien, et « mit Lohn aufgerechnet » prend
     // l argent sur la paie. Meme serrure que sa soeur `rueckzahlungAnfordern`
@@ -2702,7 +2702,7 @@ const _kraftstoffRepositoryRoh = {
     if (rfRE) throw new Error(rfRE);
     const S = norm(await sGet(FUELREQ_KEY, null));
     const alt = (S.rueckzahlungen || []).find((r) => r.id === id);
-    if (!alt) throw new Error("Rückzahlung nicht gefunden");
+    if (!alt) throw new Error("Rückzahlung nicht gefunden"); if (alt.status !== "offen") throw new Error("Rückzahlung bereits erledigt");   // 27.10.2026 (Inhaber 1) : une quittance, une fois
     // ------------------------------------------------------------
     //  05.09.2026 — S99 · « Rückforderung 5,57 € FIGÉE » sur un mois clos.
     //  L'asymétrie que la mesure a rendue visible : ROUVRIR une Rückzahlung
@@ -2714,8 +2714,8 @@ const _kraftstoffRepositoryRoh = {
     // ------------------------------------------------------------
     const aRz = (S.anfragen || []).find((x) => x.id === alt.anfrageId) || null;
     await monatsTor(aRz ? monatDerAnfrage(aRz) : monatAus(alt.createdAt));
-    const neu = { ...alt, status: "erledigt", erledigtArt: art || "zurückgezahlt", erledigtAm: new Date().toISOString() };
-    await sSet(FUELREQ_KEY, { ...S, rueckzahlungen: S.rueckzahlungen.map((r) => (r.id === id ? neu : r)) }); const alsSchuld = vorschussAlsSchuld(S, neu.anfrageId); if (alsSchuld) await glockeZurueckziehen("ks-rueckzahlung:" + neu.anfrageId); // 27.10.2026 (défaut 5) : rien n'a été rendu — la dette a déjà sonné (`vorschussFehlend`), la demande se retire, aucun « Danke »
+    const lz = mitLohn ? await rueckzahlungsLohnzeile(alt, bearbeiter) : null; const neu = { ...alt, status: "erledigt", erledigtArt: art || "zurückgezahlt", erledigtAm: new Date().toISOString(), ...(lz ? { lohnabzugId: lz.id } : {}) };   // 27.10.2026 (Inhaber 1) : « mit Lohn aufgerechnet » est une ligne de paie
+    await sSet(FUELREQ_KEY, { ...S, rueckzahlungen: S.rueckzahlungen.map((r) => (r.id === id ? neu : r)), ...(lz ? { lohnabzuege: [...(S.lohnabzuege || []), lz] } : {}) }); const alsSchuld = vorschussAlsSchuld(S, neu.anfrageId); if (alsSchuld) await glockeZurueckziehen("ks-rueckzahlung:" + neu.anfrageId); // 27.10.2026 (défaut 5) : rien n'a été rendu — la dette a déjà sonné (`vorschussFehlend`), la demande se retire, aucun « Danke »
     if (!alsSchuld && neu.maId) await melde({ an: "ma:" + neu.maId, typ: "kraftstoff_rueckzahlung",
       prioritaet: "normal", id: "ks-rueckzahlung:" + neu.anfrageId,
       titel: "Rückzahlung verbucht", text: `${euro((+neu.betrag).toFixed(2))} — ${neu.erledigtArt}. Danke!`,
@@ -2728,7 +2728,7 @@ const _kraftstoffRepositoryRoh = {
     await logEreignis({ domaene: "kraftstoff", aktion: "rueckzahlung_erledigt",
       ref: neu.id, vorher: alt.status, nachher: neu.status,
       details: { mitarbeiter: neu.maName || neu.maId, betrag: euro(neu.betrag),
-        art: neu.erledigtArt, anfrage: neu.anfrageId || null, grund: neu.grund } });
+        art: neu.erledigtArt, anfrage: neu.anfrageId || null, grund: neu.grund, lohnabzug: lz ? lz.id : null, lohnMonat: lz ? lz.monat : null } });
     return neu;
   },
 
@@ -3193,4 +3193,25 @@ function zuordnungAendern(belegId, fn) {
     await sSet(TANKBELEG_ZUORDNUNG_KEY, naechste);
     return { geschrieben: true, zuordnung: naechste, rec: neu };
   });
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 — ENTSCHEID DES INHABERS (1) : « mit Lohn aufgerechnet » passe
+//  par la PAIE. La quittance pose une ligne `lohnabzuege[]` CONFIRMÉE, dans le
+//  mois où elle est donnée — le chemin que `abzuegeJeMitarbeiter` lit déjà et
+//  que le DATEV écrit en Lohnart 2000. Elle ne porte AUCUNE `bewegung` : la
+//  Rückzahlung est une créance à part, pas une dette du compte carburant (la
+//  dette, elle, se coupe par `lohnabzugVorschlagen`). Le mois de paie doit être
+//  ouvert ; sans salarié identifié, pas de ligne de paie.
+// ------------------------------------------------------------
+async function rueckzahlungsLohnzeile(rz, bearbeiter) {
+  if (!rz.maId) throw new Error("Mitarbeiter fehlt — ohne ihn gibt es keine Lohnzeile");
+  const jetzt = new Date().toISOString();
+  const monat = jetzt.slice(0, 7);
+  await monatsTor(monat);
+  return { id: uid(), maId: rz.maId, maName: rz.maName || null, betrag: rund2(rz.betrag), monat,
+    grund: "Rückzahlung Kraftstoff" + (clean(rz.grund) ? " · " + clean(rz.grund) : ""),
+    status: "bestaetigt", rueckzahlungId: rz.id, anfrageId: rz.anfrageId || null,
+    vorgeschlagenVon: bearbeiter || null, vorgeschlagenAm: jetzt,
+    bestaetigtVon: bearbeiter || null, bestaetigtAm: jetzt, createdAt: jetzt };
 }

@@ -161,7 +161,7 @@ function AbzugZeile({ l, bestaetigen, ablehnen, stornieren, darfZurueck, darfAbz
         {l.gekuerzt ? ` · ${tt("gekürzt von")} ${euro(l.gekuerzt)}` : ""}
       </span>}
       {l.status === "bestaetigt" && darfZurueck && !stoOffen &&
-        <button className="btn-ghost sm no-print" disabled={busy}
+        <button className="btn-ghost sm no-print" disabled={busy || !!l.rueckzahlungId} title={l.rueckzahlungId ? tt("Mit dem Lohn aufgerechnete Rückzahlung — sie wird unter Kraftstoff › Rückzahlungen wieder geöffnet") : undefined}
           data-anker="lohn-abzuege-kraftstoff-storno" data-id={l.id}
           onClick={() => { setStoOffen(true); setStoGrund(""); }}>
           ↩ {tt("Entscheidung zurücknehmen")}</button>}

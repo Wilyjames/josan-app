@@ -1713,7 +1713,7 @@ export function belegdifferenzFaelle({ anfragen = [], bewegungen = [], lohnabzue
     if (!(verbucht < 0)) continue;
     const schuld = kontoSchuld(bewegungen, a.maId);
     const abzug = (lohnabzuege || [])
-      .filter((l) => l && l.maId === a.maId && l.status !== "abgelehnt" && l.status !== "storniert")
+      .filter((l) => l && l.maId === a.maId && !l.rueckzahlungId && l.status !== "abgelehnt" && l.status !== "storniert")
       .sort((x, y) => String(y.createdAt || "").localeCompare(String(x.createdAt || "")))[0] || null;
     out.push({
       anfrage: a, beleg: b,
