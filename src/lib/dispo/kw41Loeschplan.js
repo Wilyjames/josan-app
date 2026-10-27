@@ -465,7 +465,24 @@ export function kw41Loeschplan({ tag = "05.10-11.10.26", werte = {}, unpack = nu
     familien.push(familie(key, "behalten", { vorhanden: hat(key) || !!gezaehlt, vorher: n, bleibt: n, laenge: gezaehlt ? gezaehlt.laenge : undefined, motiv }));
   }
 
-  return { merkmale: M, woche: { kaesten: woche.kaesten, zeilen: woche.zeilen, personen: woche.personen, material: woche.material, sids: woche.sids.size, titel: woche.titel.size }, familien };
+  // 27.10.2026 · W2 (Glocke) — les ids des cloches retirées du KV : l'outil les
+  // retire AUSSI de la table `notifications` (glockenZurueckziehenSql), sinon
+  // elles y restent ouvertes chez tous leurs destinataires.
+  return { merkmale: M, woche: { kaesten: woche.kaesten, zeilen: woche.zeilen, personen: woche.personen, material: woche.material, sids: woche.sids.size, titel: woche.titel.size }, familien,
+    glockenWeg: [...notifWeg].filter(Boolean).sort() };
+}
+
+/** 27.10.2026 · W2 (Glocke) — la purge réécrit `state:notifv2` ; la table
+ *  `notifications` (lue en Production : read_from.notifications = tables)
+ *  gardait les mêmes cloches ouvertes. Même geste que `glocke_zurueckziehen` :
+ *  marquer retirées, jamais effacer. Rend null s'il n'y a rien à retirer. */
+export function glockenZurueckziehenSql(ids) {
+  const liste = [...new Set((ids || []).filter(Boolean).map(String))];
+  if (!liste.length) return null;
+  const lit = (x) => `'${x.replace(/'/g, "''")}'`;
+  return `select set_config('josan.intern', 'on', true);
+update public.notifications set zurueckgezogen_am = now()
+ where quelle_id = any (array[${liste.map(lit).join(", ")}]::text[]) and zurueckgezogen_am is null;`;
 }
 
 /** Les clés que le plan ÉCRIT (geste `vider` ou `entfernen` avec une valeur). */

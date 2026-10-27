@@ -602,3 +602,11 @@ export function tieflinkLesen(href) {
   url.searchParams.delete(TIEFLINK_PARAM);
   return { id, adresse: url.pathname + url.search + url.hash };
 }
+
+/** 27.10.2026 · W2 (Glocke) — les ids présents AVANT une réécriture d'un bloc
+ *  de `state:notifv2` et absents APRÈS (backup.js, glockenNachziehen). */
+export function kvVerschwundeneIds(vorher, nachher) {
+  const ids = (l) => (Array.isArray(l) ? l : []).map((n) => n && n.id).filter(Boolean).map(String);
+  const bleibt = new Set(ids(nachher));
+  return [...new Set(ids(vorher))].filter((id) => !bleibt.has(id));
+}

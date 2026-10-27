@@ -19,7 +19,7 @@
 //      planungs_fall décisionnel.
 // ============================================================
 import { weekEinsaetze } from "../../lib/woche.js";
-import { gleicherName, namensSchluessel } from "../../lib/format.js";
+import { gleicherName, namensSchluessel } from "../../lib/format.js"; import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
 import { sKey, wKey, fingerprint, schichtEnde } from "./logic.js";
 import { BESTAETIGUNG_QUELLEN } from "./versionierung.js";
 
@@ -44,7 +44,7 @@ export function unbestaetigteZeilen(week, statusMap, { waState = {}, erinnerunge
     // a zaehlt:false. Filtrer sur zaehlt SEUL videait donc ce board exactement
     // quand il devait etre plein — le mecanisme rendait invisible la population
     // pour laquelle il existe.
-    if (!e.wirk.zaehlt && !e.unbestaetigt) continue;
+    if ((!e.wirk.zaehlt && !e.unbestaetigt) || istKeinName(e.name)) continue; // W3 : « Kein Bestellung » est une remarque, pas un salarié à relancer
     const eintrag = statusMap.get(e.id) || { st: "offen" };
     const st = eintrag.st;
     // « Le board des non confirmés indexe par nom BRUT : un homme fait deux

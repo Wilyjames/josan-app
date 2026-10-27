@@ -963,7 +963,7 @@ export const MATERIAL_SCHREIBT=["master","chefin","einsatzleiter","material"];  
 /** Le plus petit découpage déjà écrit par la matrice (celui de la
  *  Lohnbuchhaltung) : la semaine, les heures, les gens, les Einsätze, les
  *  doubles — pas un euro (04), pas les listes de manque (06/07/08). */
-export const BILANZ_SOCKEL=["01","02","03","05","09"];
+export const BILANZ_SOCKEL=["01","02","03","05","09"]; export const LOHN_JE_PERSON=["master","chefin","lohn"]; export const siehtLohnJePerson=(drole)=>LOHN_JE_PERSON.includes(String(drole||""));   // W3 · 27.10.2026, décision du coordinateur (Datenschutz) : « Lohn ist Lohn-Rolle » — un montant de paie PAR PERSONNE ne se lit que par Admin, GF et Lohn. LISTE BLANCHE : un profil absent n'en voit aucun (même doctrine que BILANZ_SECS). Les heures par personne et les coûts AGRÉGÉS par chantier restent lisibles.
 export const BILANZ_SECS={
  master:["01","02","03","04","05","06","07","08","09"],
  chefin:["01","02","03","04","05","06","07","08","09"],

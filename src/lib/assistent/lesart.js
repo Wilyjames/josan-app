@@ -201,10 +201,10 @@ export const BERUF = Object.freeze({
 export const berufFuer = (drole) => BERUF[txt(drole)] || BERUF[""];
 
 /** La salutation selon l'heure de l'appareil. */
-export const GRUSS = Object.freeze({ morgen: "Guten Morgen", tag: "Guten Tag", abend: "Guten Abend" });
+export const GRUSS = Object.freeze({ nacht: "Schöne Nacht", morgen: "Guten Morgen", tag: "Guten Tag", abend: "Guten Abend" }); // W3 : la barre du haut dit « Schöne Nacht » avant 5 h (App.jsx:964) ; la Lage disait « Guten Morgen » à 00:36
 export function grussFuer(jetzt = new Date()) {
   const h = jetzt instanceof Date && !Number.isNaN(jetzt.getTime()) ? jetzt.getHours() : 12;
-  return h < 11 ? GRUSS.morgen : h < 18 ? GRUSS.tag : GRUSS.abend;
+  return h < 5 ? GRUSS.nacht : h < 11 ? GRUSS.morgen : h < 18 ? GRUSS.tag : GRUSS.abend;
 }
 
 /** Le prénom, pour saluer : le premier mot du nom, ou rien. */

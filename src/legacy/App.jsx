@@ -286,7 +286,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 // et la PORTE y est un argument obligatoire — deux ecrans ne peuvent plus
 // ecrire le meme fichier pour le meme mois.
 import { lohnDateiname } from "../lib/export/brand.js";
-import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, darfMitarbeiterEinladen, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js";
+import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, darfMitarbeiterEinladen, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js"; import { siehtLohnJePerson } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, gueltigAbVon, regelGiltAm, MINDEST_PFLICHT_AB } from "../lib/lohn.js";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
@@ -410,7 +410,7 @@ import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste
 // 03.09.2026 (14 h) — le §3.4 relu du SNAPSHOT, pour la garde de `tauschAnwenden`.
 // `index.js` n'en réexporte pas encore la variante « ausSnap » (renvoi « offen ») :
 // on lit la logique à sa source, sans en écrire une seconde.
-import { selbstAntwortErlaubtAusSnap } from "../modules/bestaetigung/logic.js";
+import { selbstAntwortErlaubtAusSnap } from "../modules/bestaetigung/logic.js"; import { SPERRE as BST_SPERRE } from "../modules/bestaetigung/components/SchichtBestaetigung.jsx";
 import { rueckRepository } from "../modules/bestaetigung/repository.js";
 // 04.09.2026 — S03/S99 : « le mois est-il verrouillé ? » se pose AUSSI dans
 // App.jsx. Jusqu'ici la seule occurrence du fichier était un commentaire.
@@ -12571,13 +12571,13 @@ function MonatView({data,ist,drole,toast,goto,
       const nK=namensSchluessel(e.name);
       const A=perMA[nK]=perMA[nK]||{count:0,net:0,eur:0,name:""};if(!A.name&&clean(e.name))A.name=e.name;A.count++;A.net+=e.net;A.eur+=v;
       if(e.funktion){const F=perFn[e.funktion]=perFn[e.funktion]||{count:0,net:0,eur:0};F.count++;F.net+=e.net;F.eur+=v;}
-      const B=perB[e.baustelle]=perB[e.baustelle]||{count:0,net:0};B.count++;B.net+=e.net;
+      const B=perB[e.baustelle]=perB[e.baustelle]||{count:0,net:0,eur:0};B.count++;B.net+=e.net;B.eur+=v;
       if(e.status)status[e.status]=(status[e.status]||0)+1;
       if(e.gm){const k=e.gm+"|"+isoDay(e.date);(dk[k]=dk[k]||0),dk[k]++;}});
     const doppel=Object.values(dk).filter(n=>n>1).length;
     return{perMA,perFn,perB,status,net,eur,kritisch,autoN,doppel,count:list.length,
       maN:Object.keys(perMA).length};},[list,sd]);
-  const mi=months.indexOf(mk);
+  const mi=months.indexOf(mk); const geld=siehtLohnJePerson(drole);   // W3 : montants PAR PERSONNE (et par Funktion, qu'un seul homme peut porter) réservés à LOHN_JE_PERSON
   const maxFn=Math.max(1,...Object.values(agg.perFn).map(x=>x.net));
   return(<div>
     <div className="plan-toolbar">
@@ -12623,23 +12623,23 @@ function MonatView({data,ist,drole,toast,goto,
       <Kpi l="Doppel (Gemeldet)" v={agg.doppel} c={agg.doppel?C.amber:C.slate}/>
     </div>
     <div className="cock-cols">
-      <Sec n="MA" t={`MITARBEITER (${agg.maN}) — STUNDEN & VERDIENST`}>
+      <Sec n="MA" t={geld?`MITARBEITER (${agg.maN}) — STUNDEN & VERDIENST`:`MITARBEITER (${agg.maN}) — STUNDEN`}>
         <div className="table-scroll"><table className="tbl">
-          <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Einsätze")}</th><th className="r">{tt("Netto h")}</th><th className="r">{tt("Verdienst €")}</th></tr></thead>
+          <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Einsätze")}</th><th className="r">{tt("Netto h")}</th>{geld&&<th className="r">{tt("Verdienst €")}</th>}</tr></thead>
           <tbody>{Object.entries(agg.perMA).sort((a,b)=>b[1].net-a[1].net).map(([n,v])=>(
             <tr key={n}><td className="b">{v.name||n}</td><td className="r">{v.count}</td>
-              <td className="r pet">{fmtH(v.net)}</td><td className="r b">{euro(v.eur)}</td></tr>))}</tbody></table></div>
-        <div className="hint" style={{marginTop:8}}>{tt("Verdienst = Netto-Stunden × Stundenlohn je Funktion (Stammdaten) + Zuschläge. Brutto-Schätzung ohne Abzüge.")}</div>
+              <td className="r pet">{fmtH(v.net)}</td>{geld&&<td className="r b">{euro(v.eur)}</td>}</tr>))}</tbody></table></div>
+        {geld&&<div className="hint" style={{marginTop:8}}>{tt("Verdienst = Netto-Stunden × Stundenlohn je Funktion (Stammdaten) + Zuschläge. Brutto-Schätzung ohne Abzüge.")}</div>}
       </Sec>
       <div>
         <Sec n="FN" t="FUNKTIONEN">{Object.entries(agg.perFn).sort((a,b)=>b[1].net-a[1].net).map(([fn,v])=>(
           <div key={fn} className="bar"><span className="bl">{fn}{isSakraFn(fn)&&" ⭐"}</span>
             <div className="bt"><div className="bf" style={{width:`${v.net/maxFn*100}%`,background:C.prim}}/></div>
-            <span className="bv">{fmtH(v.net)} · {euro(v.eur)}</span></div>))}
+            <span className="bv">{fmtH(v.net)}{geld&&<> · {euro(v.eur)}</>}</span></div>))}
           {!Object.keys(agg.perFn).length&&<Empty>{tt("Keine Daten.")}</Empty>}</Sec>
         <Sec n="BST" t="TOP BAUSTELLEN">{Object.entries(agg.perB).sort((a,b)=>b[1].net-a[1].net).slice(0,8).map(([b,v])=>(
           <div key={b} className="drow"><span className="grow b">{b}</span>
-            <span className="mono">{v.count} {tt("Einsätze")}</span><span className="pet mono">{fmtH(v.net)}</span></div>))}
+            <span className="mono">{v.count} {tt("Einsätze")}</span><span className="pet mono">{fmtH(v.net)}</span><span className="mono" data-testid="monat-bst-kosten">{euro(v.eur)}</span></div>))}
           {!Object.keys(agg.perB).length&&<Empty>{tt("Keine Daten.")}</Empty>}</Sec>
         <Sec n="ST" t="STATUS">{Object.entries(agg.status).map(([s,n])=>(
           <span key={s} className={"st-big "+(s==="Erfolgreich"?"g":s==="Problem"?"a":s==="Ausfallschicht"?"r":"n")}>{tt(s)}: <b>{n}</b></span>))}
@@ -20703,7 +20703,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
   //  gestionnaire, avant le moindre `await`.
   // ============================================================
   const antworte=async(e2,status,grund)=>{
-    if(nurLesen)return sperrHinweis();
+    if(nurLesen)return sperrHinweis(); if(!wocheFreigegeben)return toast(tt(BST_SPERRE.plan),"err"); /* W3 : la porte « Plan senden » vit aussi dans le geste, pas seulement dans l'écran */
     const schluessel=`${e2&&e2.tag}|${e2&&e2.block}|${e2&&e2.baustelle}|${status}`;
     if(bstLaufend.current.has(schluessel))return;   // même geste, déjà parti
     bstLaufend.current.add(schluessel);
@@ -20725,7 +20725,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
   // toutes les Schichten ouvertes d'un coup, donc trois clics feraient trois
   // fois le tour de la semaine.
   const wocheOk=async()=>{
-    if(nurLesen)return sperrHinweis();
+    if(nurLesen)return sperrHinweis(); if(!wocheFreigegeben)return toast(tt(BST_SPERRE.plan),"err"); /* W3 : la barre du bas confirmait une semaine que la carte refusait */
     if(bstLaufend.current.has("woche"))return;
     bstLaufend.current.add("woche");
     setBstBusy(true);
@@ -20762,7 +20762,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
   // Il ne sert aujourd'hui qu'à préfixer un identifiant local (l. 9186), mais
   // une clé de personne ne se fabrique plus qu'à un seul endroit.
   const key=week?wKey(week.tag,name):"";
-  const total=eins.filter(e=>e.wirk.zaehlt).reduce((s,e)=>s+e.net,0);
+  const total=eins.filter(geplanteSchicht).reduce((s,e)=>s+e.net,0); /* W3 : « 1 Einsätze · 0:00 h » — une Schicht encore à confirmer reste PLANIFIÉE (woche.js:1066) ; la paie, elle, ne lit pas ce compteur */
   const upcoming=useMemo(()=>nextShifts(data,name),[data,name]);
   const next=upcoming[0];const now=new Date();
   // n°303 : même famille que les DEUX gardes existantes (`🔔 BENACHRICHTIGUNGEN`
@@ -20896,7 +20896,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
             // voiture et matériel viennent de `schichtModell`, par `gleicherName`.
             const sm=schichtModell(e,{week,eins:all,name,sd:data.stammdaten,wi,hinweise,wochen:data.weeks});
             const sak=sakraOf(week,e.block,d,data.stammdaten,all);
-            const bst=best.statusVon(e);
+            const bst={...best.statusVon(e),sperre:!wocheFreigegeben?"plan":!selbstAntwortErlaubt(e,week.monday)?"vorbei":null}; /* W3 : la RAISON du verrou voyage avec le statut (la ligne de la carte et son `busy` sont épinglés) */
             return(<div key={e.id} id={`mcard-${e.block}-${e.tag}`} className={"mcard"+(!e.wirk.zaehlt&&!e.unbestaetigt?" storno":"")+ /* 14.10.2026, Wilfrid : « nicht bestätigt » ist nicht « storniert » — kein durchgestrichener Titel */(e.wirk.zaehlt&&bst.st==="geaendert"?" bst-geaendert":e.wirk.zaehlt&&bst.st==="abgelehnt"?" bst-abgelehnt":"")}>
               <div className="mc-t"><b>{e.baustelle}</b><span className="mc-time">{e.uhrzeit}</span>
                 {e.wirk.label&&<span className={"wchip "+(e.status==="Ausfallschicht bezahlt"?"amber":"red")}>{tt(e.wirk.label)}</span>}</div>
@@ -21164,7 +21164,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
         return nb.length?genannt:<button className="cbtn" disabled title={tt("Diese Woche keine Einsätze")}>{tt("Diese Woche keine Einsätze")}</button>;
       if(best.alleGruen)return<>{nb.length>0&&genannt}<div className="cok">{tt("✓ Plan bestätigt · danke")}</div></>;
       if(best.faellige.length)return<>
-        <button className="cbtn" disabled={bstBusy} onClick={wocheOk}>{tt("Wochenplan bestätigen")} ({best.faellige.length})</button>
+        <button className="cbtn" disabled={bstBusy||!wocheFreigegeben} title={!wocheFreigegeben?tt(BST_SPERRE.plan):undefined} onClick={wocheOk}>{tt("Wochenplan bestätigen")} ({best.faellige.length})</button>{!wocheFreigegeben&&<div className="cbar-hint" data-testid="cbar-plan-sperre">📤 {tt(BST_SPERRE.plan)}</div>}
         {nb.length>0&&genannt}</>;
       if(nb.length)return genannt;
       if(best.geaenderte.length)return<div className="cbar-hint">⚠ {tt("Geänderte Schichten bitte neu bestätigen")}</div>;
@@ -21172,7 +21172,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
     </div>
     <div className="notfall no-print" data-anker="mitarbeiter-notfall">
       <b>🚨 {tt("Notfall")}</b>
-      <a href="tel:112" className="btn-wa" style={{background:C.red}}>112</a>
+      <a href="tel:112" className="btn-wa" style={{background:C.red,color:"#fff"}}>112</a>
       {data.stammdaten.chefTel&&<a href={"tel:+"+normTel(data.stammdaten.chefTel)} className="btn-ghost sm">{tt("Geschäftsführung anrufen")}</a>}
       {/* n°303 : c'est la position du navigateur du VISITEUR qui partait à
           l'Einsatzleitung sous le nom du salarié — « 🚨 NOTFALL-STANDORT von
@@ -21369,10 +21369,10 @@ function MaStunden({data,name,befund}){ // 22.10, ordre de Wilfrid (volet 3) : l
               été corrigée, l'affichage du Mitarbeiter ne l'a pas suivi.
               ============================================================ */}
           {uebertrag>0&&<div className="drow"><span className="grow b">{tt("Übertrag aus")} {yr-1} <span className="fns">({tt("verfällt")} 30.03.{yr})</span></span><span className="mono" style={{color:C.amber}}>+{uebertrag} {tt("Tage")}</span></div>}
-          <div className="drow"><span className="grow b">{tt("Resturlaub verfügbar")}</span><span className="b" title={restA.unbekannt?tt("Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen"):""} style={{color:restA.unbekannt?C.muted:rest<5?C.amber:C.green}}>{restA.unbekannt?"—":rest+" "+tt("Tage")}</span></div>
+          <div className="drow"><span className="grow b">{tt("Resturlaub verfügbar")}</span><span className="b" title={restA.unbekannt?tt("Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen"):""} style={{color:restA.unbekannt?C.muted:rest<5?C.amber:"var(--green)"}}>{restA.unbekannt?"—":rest+" "+tt("Tage")}</span></div>
           <div className="drow" style={{marginTop:6,borderTop:"1px solid "+C.lineSoft,paddingTop:8}}>
             <span className="grow b">{tt("Stundenkonto —")} {data.weeks.length} {tt("Wochen ×")} {ziel} {tt("h Ziel")}</span>
-            <span className="b" style={{color:saldo>=0?C.green:C.red}}>{saldo>=0?"+":"−"}{fmtH(Math.abs(saldo))} h</span></div>
+            <span className="b" style={{color:saldo>=0?"var(--green)":C.red}}>{saldo>=0?"+":"−"}{fmtH(Math.abs(saldo))} h</span></div>
           <div className="hint">{tt("Resturlaub aus dem Vorjahr verfällt am 30.03. — Stand aus der Urlaubs-Verwaltung, nicht neu berechnet.")}</div>
         </>);})()}</Sec>
   </div>);
@@ -21712,33 +21712,33 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
           qualis,antraege,verfuegbarkeit:verf,
           stunden:Math.round(stdNet/60*10)/10}),me,{heute:new Date()});
         return(<div style={{margin:"6px 0 10px"}}>
-          <div className="fns" style={{fontWeight:700,color:a.unvollstaendig?C.amber:C.slate}}>
+          <div className="fns" style={{fontWeight:700,color:a.unvollstaendig?C.amber:"var(--tx-muted)"}}>
             {tt("Meine Angaben")}{a.unvollstaendig?` — ${a.unvollstaendig} ${tt("unvollständig")}`:""}
           </div>
           {a.luecken.map((l,i)=>(
             <div key={i} className="fns" style={{marginTop:2}}>
               <span className="wchip amber">{tt(l.text)}</span>
-              <em className="fns" style={{fontStyle:"normal",color:C.slate,marginLeft:4}}>→ {tt(l.fix)}</em>
+              <em className="fns" style={{fontStyle:"normal",color:"var(--tx-muted)",marginLeft:4}}>→ {tt(l.fix)}</em>
             </div>))}
           {a.scheine.map((sc,i)=>(
-            <div key={"s"+i} className="fns" style={{marginTop:2,color:sc.abgelaufen?C.red:C.slate}}>
+            <div key={"s"+i} className="fns" style={{marginTop:2,color:sc.abgelaufen?C.red:"var(--tx-muted)"}}>
               🎓 {sc.name}{sc.ablauf?` · ${tt("gültig bis")} ${sc.ablauf}`:""}
             </div>))}
           {/* U1.5 · ses absences validees — les SIENNES, jamais celles d un autre. */}
           {a.abwesenheiten.map((ab,i)=>(
-            <div key={"a"+i} className="fns" style={{marginTop:2,color:C.slate}}>
+            <div key={"a"+i} className="fns" style={{marginTop:2,color:"var(--tx-muted)"}}>
               🏖 {tt(ab.art)} · {ab.von}{ab.bis&&ab.bis!==ab.von?` – ${ab.bis}`:""}
             </div>))}
           {/* U1.5 · ses jours declares — le seul fait de cette liste qu il
               pilote lui-meme. On n en montre que les prochains. */}
           {a.verfuegbarTage.length>0&&(
-            <div className="fns" style={{marginTop:2,color:C.slate}}>
+            <div className="fns" style={{marginTop:2,color:"var(--tx-muted)"}}>
               📅 {a.verfuegbarTage.filter(v=>v.wunsch).length} {tt("Tage möchte arbeiten")}
               {" · "}{a.verfuegbarTage.filter(v=>!v.wunsch).length} {tt("Tage nicht verfügbar")}
             </div>)}
           {/* U1.5 · ses heures. `unbekannt` si non cablees — JAMAIS 0, qui
               dirait « il n a pas travaille ». */}
-          <div className="fns" style={{marginTop:2,color:C.slate}}>
+          <div className="fns" style={{marginTop:2,color:"var(--tx-muted)"}}>
             ⏱ {a.stunden.wert==null
               ? tt("Stunden unbekannt")
               : `${a.stunden.wert} ${tt("Stunden gesamt")}`}

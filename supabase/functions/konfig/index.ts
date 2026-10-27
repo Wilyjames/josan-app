@@ -19,7 +19,9 @@ const json = (obj: unknown, status = 200) =>
 
 // Domaines basculables — liste blanche : une clé inconnue ne doit pas polluer
 // la config runtime (elle serait invisible et impossible à annuler depuis l'UI).
-const DOMAENEN = ["planung", "notifications", "chat", "kraftstoff", "ln", "lohn", "material", "verwaltung"];
+const DOMAENEN = ["planung", "notifications", "chat", "kraftstoff", "ln", "lohn", "material", "verwaltung",
+  // W2 Stufe D (27.10.2026) : où vivent les binaires file:/foto: (lib/dateienSpeicher.js).
+  "dateien"];
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
@@ -147,7 +149,8 @@ Deno.serve(async (req) => {
       // P15 (26.10.2026) : le journal passe par un état intermédiaire « dual »
       // (KV + table, lecture unie) avant « tables ». Les autres domaines n'en
       // ont pas de branche : pour eux, « dual » reste refusé.
-      const erlaubt = domain === "verlauf" ? ["kv", "dual", "tables"] : ["kv", "tables"];
+      const erlaubt = domain === "verlauf" ? ["kv", "dual", "tables"]
+        : domain === "dateien" ? ["kv", "dual", "storage"] : ["kv", "tables"];
       if (!erlaubt.includes(wert)) return json({ error: `wert muss ${erlaubt.join("|")} sein` }, 400);
       const neu = { ...karte, [domain]: wert };
       const { error } = await admin.from("app_config")

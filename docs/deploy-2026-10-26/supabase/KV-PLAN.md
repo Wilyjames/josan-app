@@ -74,9 +74,9 @@ Production : ces chiffres se comparent entre scénarios, pas aux temps de la Pro
 | 5 | `state:dispoprofiles` | 2,4 Ko · v7 198 | `dispo_profile` (nouvelle) | **Construit** : 20261026230300, miroir coupé |
 | 6 | (fusionné dans 1) | — | — | les `archiv_tag_*` sont des tranches du journal |
 | 7 | `state:dossiers` | 14 Ko · v3 759 · 3 dossiers | `dossiers` (nouvelle, classe `referenz`) | **Construit** : 20261026230500, miroir coupé |
-| 8 | `app:stammdaten`, `state:lohnsaetze`, `plan:week:*` | v3 144 ; v2 676 ; v2 791 | `mitarbeiter`, `lohn_stundensaetze`, `plan_*` | **attend la décision S0x du Inhaber** (S01-S02-S04) |
+| 8 | `app:stammdaten`, `state:lohnsaetze`, `plan:week:*` | v3 144 ; v2 676 ; v2 791 | `mitarbeiter`, `lohn_stundensaetze`, `plan_*` | **Construit** (`fix/w2-kv2`) : 20261026231100 fiches, 231200 taux, miroirs coupés ; plan : **parité seule**, 231300 (voir ci-dessous) |
 | 9 | `state:kaskade_journal` | 15 Ko · v1 918 · 18 intentions | `kaskaden` (existante, 0 ligne) | **Construit** : 20261026230600, journal sans suppression ; `kaskade_zweige` non rempli (branches dans `daten`) |
-| 10 | `state:verwaltung` | 188 Ko · v1 055 | `psa_artikel`, `urlaub_konto` (déjà `tables`) | après 8 |
+| 10 | `state:verwaltung` | 188 Ko · v1 055 | `urlaub_konto` (0 ligne) ; `ma_dokumente`, `dokument_typen`, `ma_funktionen` (0 ligne) | **Construit en partie** : 20261026231400, `urlaubKonto` seul ; pièces et fonctions **à décider** (voir ci-dessous) |
 | 11a | `state:sentinelle` | 38 Ko · v861 · 200 constats | `sentinelle_konstate` (existante, 0 ligne) | **Construit** : 20261026230700, append-only (la rotation à 200 n'efface rien) |
 | 11b | `state:zeitbefunde` | 76 Ko · v443 · 171 Befunds | `zeitbefunde` (existante, 0 ligne) | **Construit** : 20261026230800 ; colonnes de présence/Ist/Durchführung non déduites (source dans `quellen` non mesurée) |
 | 11c | `state:personalakte`, `state:fuhrpark`, `state:material` | v777 ; v551 ; v401 | `personalakte_dokumente`, `fahrzeuge` (**42 lignes déjà**), `material_*` | **non construit** : objets de réglages imbriqués ; `uebernahme_personalakte` touche aussi `presence` et `sonstige_antraege` (pas un miroir) ; `fahrzeuge` est déjà alimentée par un autre chemin, à mesurer avant tout miroir |
@@ -122,6 +122,332 @@ Bancs : `src/__tests__/w2/kv-spiegel-pglite.test.js` (PGlite, 24 tests, étapes 
   copie figée. Il faut les passer à la table avant l'étape 6.
 - **Étapes 2, 4, 5** : l'écriture applicative passe encore par le KV. L'étape 6 demande des
   portes d'écriture par ligne (RPC). Ce travail est prévu après observation du miroir.
+
+## Étapes 8 et 10 — ce qui est livré (branche `fix/w2-kv2`, base `fix/w2-kv`)
+
+Mesuré en Production (lecture seule, 26.10.2026), puis construit sur le même gabarit,
+miroirs coupés (aucune ligne `app_config.kv_spiegel` posée) :
+
+| Domaine | Mesure Production | Ce que fait le miroir | Migration |
+|---|---|---|---|
+| `stammdaten` (`app:stammdaten` → `mitarbeiter`) | 87 fiches, toutes avec leur ligne ; 5 s'écartent sur les champs montrés (nom ×4 dont 3 par des espaces — S04 —, courriel ×1, départ ×1 — S0x) ; 14 lignes actives sans fiche (S0x) | fiche neuve/changée par **cette** écriture → `sd_fiche_ablegen` ; départ → `sd_austritt_ablegen` ; **n'écrit que si la ligne change** (sous-bloc annulé sinon), car `trg_05_fiche_version` monte la version à chaque mise à jour et l'écran écrit sur la version lue ; une fiche retirée n'éteint rien | 231100 |
+| `lohnsaetze` (`state:lohnsaetze` → `lohn_stundensaetze`, `lohn_funktionszusaetze`) | 1 549 taux, 1 548 égaux, 1 écart (S0x) ; 0 Zusatz | taux neuf/changé posé si la ligne diffère (arrondi 4 décimales) ; taux retiré enlevé, comme `lohnsatz_schreiben` avec `satz` null ; **garde** : plus de 20 retraits d'un coup → aucun, noté `PKV02` ; sans ancienne valeur (backfill) → aucun retrait | 231200 |
+| `plan` (`plan:week:*`) | 19 clés, 11 semaines en tables, 57 Kästen, **0 écart** | **aucun miroir** — parité `kvs_plan_paritaet()` seule | 231300 |
+| `verwaltung` (`state:verwaltung.urlaubKonto` → `urlaub_konto`) | 14 comptes, tous 2026, 14 hommes retrouvés ; table vide, lue par personne | un compte par (homme, année), `genommen` → `verbraucht`, l'entrée dans `daten` ; une copie plus vieille n'écrase pas | 231400 |
+
+- **Le rapprochement à la lecture reste allumé** (`quellenRegister.*.abgleichBeimLesen`),
+  tant qu'un écrivain du KV existe. Le miroir applique la même règle (« le KV gagne »)
+  au moment de l'écriture, sans attendre un lecteur qui a le droit. Le registre le nomme
+  (`serverSpiegel`) et `KV_SPIEGEL` liste ces 3 domaines (test ⑦ de S01).
+- **Pourquoi pas de miroir pour le plan.**
+  - L'écran écrit déjà les tables d'abord (`plan_woche_schreiben`), puis la copie.
+  - La lecture rapproche avec la garde KASTEN-01 : une copie plus pauvre ne retourne
+    jamais aux tables. Cette garde se juge sur la forme dépaquetée du client
+    (`packWeek`/`emptyBlock`, `sid` dans chaque jour) ; la recopier en SQL ferait une
+    seconde règle.
+  - `plan_woche_schreiben` a été mesuré au staging le 22.10 à 691 ms en moyenne et
+    7,46 s au plus : il tiendrait chaque écriture du KV aussi longtemps.
+  - Ce choix se réexamine si la parité montre un jour un écart.
+- **Pourquoi pas les pièces du personnel (`maDokumente` → `ma_dokumente`).**
+  - Chaque écriture de `ma_dokumente` déclenche `trg_60_planbar`. Une pièce
+    Voraussetzung expirée met `mitarbeiter.planbar = false`, alerte Einsatzleiter et
+    Verwaltung (« kritisch ») et pose un todo.
+  - Les tables sont vides : cette règle ne joue aujourd'hui **nulle part**. Les remplir,
+    c'est l'allumer. Mesuré : 0 homme concerné aujourd'hui, mais la règle jouerait à la
+    première échéance (553 pièces, 118 à la corbeille, 3 d'un type inconnu).
+  - **Décision du Inhaber requise.**
+- **Pourquoi pas `maFunktionen` → `ma_funktionen`.**
+  - La table a un autre écrivain prévu : `stammdatenTabellen.js` y pose les
+    `funktionen` de la fiche.
+  - Mesuré : sur 103 entrées, 62 égales à la fiche, 21 différentes, 20 sans fiche.
+  - Deux sources pour une table : la correspondance est à décider.
+- **Bancs.**
+  - `src/__tests__/w2/kv-spiegel-schritt8-10-pglite.test.js` (6 tests). Ils couvrent :
+    coupé par défaut ; la copie qui suit l'écran ne monte pas `fiche_version` ; la garde
+    des 20 ; aucun déclencheur sur `plan:week:*` ; pièces non miroitées ; backfill puis
+    0 écart.
+  - Surcoût remesuré le 27.10 (`trigger-messung.mjs`, 11 clés exactes + 1 préfixe
+    dans WHEN) : B − A = +19/+41/+51 µs. Sur `fix/w2-kv`, à la même heure et sur la même
+    machine : +31/+65 µs. Ce sont des écarts de bruit, il n'y a pas de surcoût propre
+    aux 3 clés ajoutées.
+  - Mise en route : `node scripts/w2-kv/kv-spiegel.mjs schalter|anwenden stammdaten|lohnsaetze|verwaltung --ref … --ja`,
+    puis `paritaet alle` (le plan y figure en parité seule).
+- **Ordre conseillé.** D'abord le script S0x : sans lui, l'écart 661bv01 et le taux
+  4pu4jhf/100 reviendraient à la première parité. Ensuite `stammdaten`, `lohnsaetze`,
+  `verwaltung`.
+
+## Concept de correspondance — personalakte, fuhrpark, material, unterkunft_entscheidungen
+
+Mesuré en Production le 27.10, en lecture seule, avec des noms de champs et des comptes
+seulement. **Aucune de ces quatre clés n'a été écrite depuis le 22.10** (`updated_at`) :
+le bénéfice sur le chemin chaud est nul aujourd'hui. Les versions v777/v551/v401/v324
+sont des totaux, pas un rythme.
+
+| Clé | Ce qu'elle porte | Tables | Correspondance proposée | Ce qui bloque |
+|---|---|---|---|---|
+| `state:personalakte` (45 Ko) | `dokumente` : 461 entrées `{dateiId, fname, notiz, pruefungNotiz}` indexées par l'id de la pièce ; 454 de ces ids sont dans `state:verwaltung.maDokumente` ; `medizinischZugriffe` vide | `personalakte_dokumente` (0 ; clé primaire = `ma_dokumente.id`), `medizinisch_zugriffe` (0) | une ligne par pièce, **après** `ma_dokumente` ; `uebernahme_personalakte` n'est pas un miroir (elle n'écrit que pour une pièce qui existe, ne retire rien) | dépend de la décision `trg_60_planbar` (pièces) ; 7 entrées sans pièce restent sans ligne |
+| `state:fuhrpark` (32 Ko) | `fahrzeuge` 48, `versicherungen` 34, `fuehrerscheine` 12, `zuordnungen` 3, `protokolle` 1, `einstellungen` 2 | `fahrzeuge` **42 déjà**, écrites par `fuhrpark/repository.js` en mode `tables` (miroir best-effort, `source_key` = id KV) ; les 42 lignes ont leur véhicule au KV, 6 véhicules du KV n'ont pas de ligne, 1 Kennzeichen diffère ; `fahrzeug_versicherungen`, `fuehrerscheine`, `fahrzeug_zuordnungen`, `fahrzeug_protokolle` : 0 | `fahrzeuge` : une ligne par véhicule, `source_key` = id, le reste dans `daten` ; `versicherungen` par id ; `fuehrerscheine` par homme (clé primaire `mitarbeiter_id`) ; `zuordnungen` **non** : le déclencheur `fahrzeug_zuordnung_sync` attend la correspondance mitarbeiter v1 ↔ uuid | deux écrivains de `fahrzeuge` : il faut d'abord couper le miroir client (ou le garder seul) ; à mesurer : les 6 manquants, le Kennzeichen |
+| `state:material` (5,7 Ko) | `inventar` 23 `{name, kategorie, gruppe, bestand, mindest, einheit, lager, standort, preis, qrAnzahl, …}`, tout le reste vide | `material_katalog` 1 (écrit par la reprise du plan, par `name`), `material_bestand` 0 | `inventar` → `material_katalog` (par `name` normalisé) + `material_bestand` (par article × lager) | le catalogue est déjà alimenté par le plan (`uebernahme_plan_woche`, `on conflict (name)`) : un article du plan et un article de l'inventaire au même nom se fondent, il faut décider si c'est voulu |
+| `state:unterkunft_entscheidungen` (66 Ko, la seule écrite le 26.10) | `kandidaten` 113, `entscheidungen` 8 (37 champs, dont coût, formule, prognose, auteur, motif, retrait) | **aucune table** pour les décisions ; `unterkunft_zuordnungen`, `unterkunft_belegungen` existent pour l'effet, pas pour la décision | une table `unterkunft_entscheidungen` (une ligne par décision, `daten` complet, retrait = colonnes, jamais supprimée ; classe `betrieb`) et `unterkunft_kandidaten` (une ligne par candidat, `entfernt*` en colonnes) | la décision « ne s'efface jamais » (BUGS-947 R1-17 : on marque) doit devenir une règle de table ; à valider avec l'Unterkunft |
+
+Proposition d'ordre (rien n'est construit sans accord) :
+1. `unterkunft_entscheidungen` : seule clé vivante, sans second écrivain, sans déclencheur métier.
+2. `material` : petite, une décision de fusion de noms.
+3. `fuhrpark`, après avoir choisi l'écrivain unique de `fahrzeuge`.
+4. `personalakte`, après la décision sur les pièces et `trg_60_planbar`.
+
+## Lot 4 — une ligne par entité, outil commun (branche `fix/w2-kv4`, base `fix/w2-kv2`)
+
+Même gabarit, miroirs coupés (aucune ligne `app_config.kv_spiegel` posée), migrations
+`2026102701xxxx`. Formes mesurées en Production (lecture seule, 27.10.2026), contenu jamais copié.
+
+- `20261027010000_kv4_teile_werkzeug.sql` : l'outil commun. `kv4_teile(valeur, spec)` lit les
+  entités d'une clé selon une spécification de parties `{ teil, pfad, form, id }` : `liste`
+  (identité = un champ ou plusieurs joints par `|`), `objekt`, `objekt2` (objet d'objets),
+  `objektliste` (objet de listes d'horodatages), `wert` (la valeur entière). `kv4_spiegeln` applique
+  le diff à une table de forme commune `(quelle, teil, eintrag_id, daten, kv_version)` ;
+  `kv4_paritaet` compte (`fehlt`, `ueberzaehlig`, `abweichend`, `unlesbar`, `ohne_id`). Aucun rôle
+  d'API n'y a accès.
+- Deux familles de cibles :
+  - **table existante** quand elle est dessinée pour la forme, sans autre écrivain ni règle
+    métier : elle reçoit `daten` et `kv_version` ; le miroir n'efface que **ses** lignes
+    (`daten` non NULL) ; la parité compte à part `andere_quelle` ;
+  - **table neuve `<domaine>_kv_*`** quand la table de processus est celle d'un backend
+    `tables` de l'application (second écrivain → doublons) ou que ses déclencheurs font une
+    règle métier (cloche, note, chiffre d'affaires). Lecture : la règle de la clé
+    (`app_state_lesbar(quelle)`), écriture : le miroir seul.
+
+| Domaine (interrupteur) | Clé KV | Table | Pourquoi cette table |
+|---|---|---|---|
+| `chat` (préfixe), `msgs`, `dispomsgs` | `chat:konv:*`, `state:msgs`, `state:dispomsgs` | `chat_kv_nachrichten` (neuve) | `nachrichten` = backend tables du chat (il écrit la ligne ET le KV) ; `trg_04_nachricht_basis` force l'auteur |
+| `ln` | `state:ln` | `ln_kv_nachweise` (neuve) | `leistungsnachweise` = backend tables du LN |
+| `lnanfragen` | `state:lnanfragen` | `ln_kv_anfragen` (neuve) | la reprise `uebernahme_lnanfragen_kv` ne met rien à jour |
+| `akten` | `state:akten` | `akten` | dessinée pour (nummer) |
+| `qualis` | `state:qualis` | `ma_kv_qualis` (neuve) | `ma_nachweise` a deux sources (qualis + personalakte, lot 1) |
+| `psaq` | `state:psaq` | `psa_quittungen` | `einsatz_ref` = la clé |
+| `wa` | `state:wa` | `wochenplan_versand` | (semaine, nom) = la clé ; `whatsapp_rueckmeldungen` = les réponses, avec cloche |
+| `notifstatus` | `state:notifstatus` | `notification_quittungen` | (notif, lecteur) ; `notifications` jamais touchée |
+| `geo`, `geoadr`, `route` (préfixes) | `geo:*`, `geoadr:*`, `route:*` | `geo_cache` | copie 1:1 clé/valeur |
+| `dokumentationen` | `state:dokumentationen` | `dokumentationen` | `kv_id` ; les compteurs (`zaehler`) ne sont PAS miroités (`dokumentation_nummernkreise` a sa numérotation) |
+| `dokumentregister`, `dokumentregister_zeiger` | idem | idem | dessinées pour ; backfill du registre AVANT les liens (clé étrangère) |
+| `lohnkonfig`, `lohnabschluss`, `lohnklaerung` | idem | `lohn_konfig`, `lohn_abrechnungsstand`, `lohn_klaerungsfaelle` | identité = `source_key` de la reprise du 12.09 : une ligne reprise est reconnue |
+| `lohnkosten` | `state:lohnkosten` | `lohnkosten_kv_perioden` (neuve) | une ligne par période |
+| `erinner` | `state:erinner` | `bestaetigung_erinnerungen` (+`source_key`) | `erinnerungen` porte `trg_50_tankbeleg_stufe` |
+| `koordination` | `state:koordination` | `koordination_kv_eintraege` (neuve) | `todos` : `trg_60_zuweisung` prévient le propriétaire |
+| `notation` | `state:notation` | `notation_kv_eintraege` (neuve) | `stellungnahmen` : `trg_60_stell_aktiv` abaisse la note |
+| `rechnreg`, `rechnungzuordnung` | idem | `rechnung_kv_eintraege` (neuve) | `rechnung_zuordnungen` : `trg_45_erloes` recalcule le CA |
+| `bareme` | `state:bareme` | `bareme` (+`source_key`) | identité (abIso, baremId) = `barem_version_je_tag` |
+
+Non miroité : `state:chatindex` (un index d'identifiants de fils, pas des entités).
+
+Banc : `src/__tests__/w2/kv4-spiegel-pglite.test.js` (PGlite, un même banc par domaine : éteint
+= rien ; allumé = une ligne par entité ; changée/retirée suivie ; illisible = KV écrit, erreur
+notée ; backfill puis parité 0 ; lignes d'une autre source jamais effacées). Les objets neufs
+sont « ausstehend » dans `supabase/baseline/manifest-abweichungen.json`, par migration.
+
+Mise en route d'un domaine : la même que plus haut (`kv-spiegel.mjs schalter <dom> an`, puis
+`anwenden`, puis `paritaet`), un domaine à la fois ; pour le registre des documents,
+`dokumentregister` avant `dokumentregister_zeiger`.
+
+### Lot 4 — chemin de réunion : UNE table par entité, pas de double tenue
+
+Une table `*_kv_*` est un **échafaudage**, pas une seconde maison. Elle sert à observer
+(miroir allumé, parité 0) jusqu'à la bascule de lecture du module, puis elle disparaît ou
+devient elle-même LA table. À aucun moment deux tables ne portent la même entité comme
+vérité : avant la bascule, la vérité est le KV ; après, c'est la table finale.
+
+Chemin commun, un domaine à la fois :
+
+1. **Observer** : `schalter <dom> an`, `anwenden`, `paritaet` → 0 écart pendant la période
+   d'observation. La table `*_kv_*` est complète et suit chaque écriture.
+2. **Reprendre dans la table finale** (une fois, idempotent, SQL de déploiement) : chaque ligne
+   `*_kv_*` devient une ligne de la table de processus, identifiée par
+   `source_key = '<quelle>|<eintrag_id>'` (le pont que les tables du 12.09 portent déjà). On lit
+   `daten`, pas le KV : la correspondance est celle des reprises du 12.09, mais en **upsert**
+   (elles faisaient `do nothing`). Les déclencheurs métier de la table finale se tranchent ICI,
+   domaine par domaine, une fois, devant le Inhaber : les laisser jouer (p. ex. le chiffre
+   d'affaires de `trg_45_erloes`, voulu quand la table devient la vérité) ou les tenir pendant la
+   reprise seulement (`josan.intern = 'on'` là où la fonction l'écoute ; sinon, désactivation
+   du déclencheur dans la transaction de reprise). Jamais une cloche pour un fait déjà connu.
+3. **Basculer la lecture** : `read_from.<module> = tables` ; l'écran lit la table finale.
+   Parité `*_kv_*` ↔ table finale = 0 exigée avant.
+4. **Couper l'écrivain KV** : le repository écrit la table finale (porte RPC par ligne) et plus
+   la clé ; le miroir n'a plus rien à suivre.
+5. **Démonter** : `delete from kv_spiegel_quellen where domaene = '<dom>'`,
+   `kv_spiegel_ausloeser_bauen()`, `drop table <dom>_kv_*`. Il reste une table par entité.
+
+Table finale de chaque échafaudage :
+
+| Table `*_kv_*` | Table finale (étape 2) | Ce qui se tranche à l'étape 2 |
+|---|---|---|
+| `chat_kv_nachrichten` | `konversationen` (par `source_key` = konvId) + `nachrichten` (`source_id`) + `nachricht_lesungen` (`gelesenVon`) | `trg_04_nachricht_basis` force l'auteur : la reprise pose `autor_id` / `von_ma_id` depuis `vonId` sous `josan.intern` ; `state:msgs` devient le fil `abteilung` de chaque homme |
+| `ln_kv_nachweise` | `leistungsnachweise` + `ln_baustellen` / `ln_dateien` / `ln_entscheidungen` (`uebernahme_ln_kv` en upsert) | aucun déclencheur métier ; la bascule = `read_from.ln = tables` |
+| `ln_kv_anfragen` | `ln_anfragen` + `ln_anfrage_empfaenger` (+ `ln_anfrage_mahnungen` : le compte, pas des relances inventées) | aucun |
+| `ma_kv_qualis` | `ma_nachweise` (`source_key = 'qualis:<id>'`) | à faire APRÈS la décision Personalakte (deux sources pour `ma_nachweise`) |
+| `lohnkosten_kv_perioden` | **elle-même** : aucune table de processus n'existe ; renommée `lohnkosten_perioden`, `quelle`/`teil` retirées, `periode` en clé primaire, écrite par une RPC | aucun |
+| `koordination_kv_eintraege` | `todos` (+ `todo_*`), `ziele`, `berichte` ; `entscheidungen` / `entscheidungAufschuebe` : **elle-même**, renommée `koordination_entscheidungen` (pas de table de processus) | `trg_60_zuweisung` sur `todos` : TENU pendant la reprise (les tâches existent déjà, aucune cloche) ; `trg_20_todo_rolle` joue (il contrôle) |
+| `notation_kv_eintraege` | `stellungnahmen`, `ma_bewertung_ereignis`, `notation_regeln` (`uebernahme_notation` en upsert) ; `notenVorschlaege` : elle-même, renommée, s'il n'y a pas de table | `trg_60_stell_aktiv` : TENU pendant la reprise (la note ne baisse pas deux fois pour le même fait), puis joue |
+| `rechnung_kv_eintraege` | `rechnung_register_importe` / `rechnung_register_zeilen` (`rows`, `stand`) et `rechnung_zuordnungen` | `trg_45_erloes` : décision du Inhaber — le chiffre d'affaires se recalcule quand la table devient la vérité |
+
+Les tables EXISTANTES déjà miroitées (`akten`, `psa_quittungen`, `wochenplan_versand`,
+`notification_quittungen`, `geo_cache`, `dokumentationen`, `dokumentregister*`, `lohn_*`,
+`bestaetigung_erinnerungen`, `bareme`) sont déjà la table finale : pour elles, les étapes 2 et 5
+se réduisent à retirer le miroir après la bascule ; `daten` et `kv_version` peuvent rester
+(ou partir avec le miroir).
+
+## Lot 5 — même outil (branche `fix/w2-kv5`, base `fix/w2-kv4`)
+
+Repris du premier agent KV. Miroirs coupés, migrations `2026102702xxxx`. **Les formes sont lues
+dans le code des écrivains et des reprises** : la mesure lue en Production n'a pas pu être
+refaite dans cette session (accès refusé). Personalakte et Fuhrpark s'appuient sur la mesure du
+27.10 ci-dessus. La parité du déploiement donne les écarts réels.
+
+| Domaine (interrupteur) | Clé KV | Table | Pourquoi cette table |
+|---|---|---|---|
+| `ist` | `state:ist` | `ist_zeiten` (+`source_key`) | la reprise w477 y écrit en upsert ; conflit sur la clé naturelle : une ligne reprise est reprise par le miroir, pas doublée |
+| `elkontrolle` | `state:elkontrolle` | `einsatz_kontrollen` (+`source_key`) | idem |
+| `warueck` | `state:warueck` | `bestaetigung_kv_rueckmeldungen` (neuve) | `whatsapp_rueckmeldungen` : `trg_70_eingang` sonne à chaque insertion |
+| `hinweise` | `state:hinweise` | `baustellen_kv_hinweise` (neuve) | la clé KV désigne la semaine par son INDEX ; `baustellen_hinweise` exige le tag stable |
+| `verf` | `state:verf` | `ma_verfuegbarkeit` (+`source_key`) | (homme, jour) ; homme via `ma_von_source` |
+| `fuelwk` | `state:fuelwk` | `kraftstoff_wochen` | une semaine calculée ; le détail par jour reste dans `daten` |
+| `fuelreq`, `tankbelegzuordnung` | idem | `kraftstoff_kv_eintraege` (neuve) | `kraftstoff_anfragen` : backend `tables` + `trg_20_verbuchung` / `trg_25_kosten_baustelle` ; `tankbeleg_zuordnungen` éclate un rattachement |
+| `antraege`, `sonstige_antraege` | idem | `antraege_kv_eintraege` (neuve) | `presence` : `trg_60_presence_konflikt` ; reprise partielle (gespraech/sonstige) |
+| `personalakte` | `state:personalakte` | `personalakte_kv_dokumente` (neuve) + `medizinisch_zugriffe` | `personalakte_dokumente` dépend de `ma_dokumente` (décision `trg_60_planbar`) |
+| `fuhrpark` | `state:fuhrpark` | `fahrzeuge` (`source_key` = id KV) + `fuhrpark_kv_eintraege` (neuve) | voir ci-dessous |
+
+**Qui écrit `fahrzeuge` (lu dans le code, 27.10).** Un seul écrivain de l'application :
+`fuhrpark/repository.js` `speichern` → `tSpeichern`, **seulement** dans un navigateur qui porte
+le drapeau local de recette `v2:write_to = "tables"` (`lib/storage.js` `dualSchreiben`).
+`fuhrparkBackend()` rend toujours `kv`. Il pose `source_key` = l'id du KV et quelques
+champs, jamais `aktueller_mitarbeiter_id`. Les 42 lignes viennent de ces sessions (copie
+best-effort sans retrait, d'où 6 manquants et 1 Kennzeichen). Le miroir garde la même
+identité : il reprend ces lignes et pose les manquantes. `trg_50_zuordnung` ne joue pas, car
+`aktueller_mitarbeiter_id` ne bouge jamais. **Le drapeau de recette doit être coupé quand
+le miroir s'allume** : une seule main par ligne.
+
+Banc : `src/__tests__/w2/kv5-spiegel-pglite.test.js`. Mise en route : comme plus haut, un domaine
+à la fois. Pour `verf`, après `stammdaten` (les fiches).
+
+Chemin de réunion des nouvelles tables `*_kv_*` (même chemin que le lot 4) :
+
+| Table `*_kv_*` | Table finale | Ce qui se tranche à la reprise |
+|---|---|---|
+| `bestaetigung_kv_rueckmeldungen` | `whatsapp_rueckmeldungen` (`uebernahme_rueckmeldungen` en upsert, `kv_id`) | `trg_70_eingang` TENU pendant la reprise (`josan.intern`) |
+| `baustellen_kv_hinweise` | `baustellen_hinweise` (`source_key = hinweis:<tag>:b<bloc>`) | l'index `wi` se traduit en tag avec `plan:index` lu à l'instant de la reprise |
+| `kraftstoff_kv_eintraege` | `kraftstoff_anfragen`, `tankbelege`, `kraftstoff_*`, `tankbeleg_zuordnungen` | `trg_20_verbuchung` / `trg_25_kosten_baustelle` : TENUS (les soldes et coûts sont déjà comptés au KV), puis jouent |
+| `antraege_kv_eintraege` | `presence` (urlaub, krank), `sonstige_antraege`, `checkins` ; gespraech/sonstige : enum à compléter | `trg_60_presence_konflikt` : à jouer une fois, en lecture des conflits, sans cloche |
+| `personalakte_kv_dokumente` | `personalakte_dokumente` (par l'id de la pièce) | après `ma_dokumente`, donc après la décision `trg_60_planbar` |
+| `fuhrpark_kv_eintraege` | `fahrzeug_versicherungen`, `fahrzeug_protokolle`, `fahrzeug_ereignisse`… (par `fahrzeuge.source_key`), `fuehrerscheine` (un seul écrivain à choisir), `fahrzeug_zuordnungen` | le mapping Mitarbeiter v1 ↔ uuid, puis `trg_50_zuordnung` |
+
+## Stufe C du DB-Agent — hébergement et matériel (branche `fix/w2-kv3b`, base `release/3`, 27.10)
+
+Les lots de l'autre DB-Agent (`2026102702xxxx` : ist, elkontrolle, warueck, hinweise, verf,
+fuelwk, kraftstoff, antraege, personalakte, fuhrpark) font foi ; ici seulement ce qu'ils ne
+couvrent pas. Interrupteur **AUS**, aucune donnée changée, registre `src/data/kvSpiegelKv3.js`.
+
+| Migration | Clé → table(s) | Ce qui est copié |
+|---|---|---|
+| `20261027000200_kvs_unterkunft_entscheidungen` | `state:unterkunft_entscheidungen` → `unterkunft_entscheidungen` + `unterkunft_kandidaten` (neuves) | une ligne par entrée (`id` du KV) ; homme : référence KV + uuid si elle se résout ; Baustelle, von/bis, `wahl`, `zurueckgenommen` / `entfernt` en colonnes ; `daten` = l'entrée ; erreurs : empreinte + message fixe |
+| `20261027000300_kvs_material_inventar` | `state:material.inventar` → `material_inventar` (neuve, `referenz`) | une ligne par article ; **pas** `material_katalog` (autre écrivain : la reprise du plan, `on conflict (name)`) — le rapprochement par nom est une décision |
+
+**Werksreset (décision de la coordination, 27.10)** : mesuré, les décisions d'hébergement
+survivaient à la sortie d'usine. `state:unterkunft_entscheidungen` entre dans `KOMPLETT_LEEREN`
+(modules/demo/global.js) et les deux tables sont `betrieb` dans la même livraison ; ses règles
+(`state:unterkunft_entscheidung_regeln`) restent.
+
+**Correctif `20261027001200`** : la reprise `uebernahme_tankbelegzuordnung_kv` (20260912160000)
+écrivait cinq colonnes absentes de `tankbeleg_zuordnungen` (mesuré en Production) et tombait au
+premier Beleg ; elle écrit maintenant `baustelle`, `zeitraum_von/bis`, `freigegeben_von`.
+
+**P1 `20261027001100`** (Konto ↔ Mitarbeiter) : voir l'en-tête de la migration et
+`supabase/nur-produktion/20261027_profile_mitarbeiter_verknuepfen.mjs`.
+
+## Proposition (non construite) — une cloche `ma:<ref>` sans compte
+
+`glocke_empfaenger('ma:<ref>')` ne rend personne quand l'homme n'a pas de compte
+(Staging : 51 cloches du KV sans destinataire). Proposition : à l'émission, une cloche
+`ma:<ref>` dont l'homme n'a aucun profil est redirigée vers la Disposition
+(`dispo:verwaltung`), avec un `ziel` vers sa Personalakte — au lieu d'une ligne que personne
+ne lit. Décision de la coordination : documenter seulement (kvAus reste AUS). Le client reste
+le seul producteur des cloches d'échéance de document ; la passation au serveur n'arrive
+qu'avec un miroir de `ma_dokumente` (même identifiant déterministe).
+
+## Stufe D — `file:*` / `foto:*` vers Supabase Storage (branche `fix/w2-dateien`, base `fix/w2-kv5`)
+
+Coupé par défaut : sans `app_config.read_from.dateien`, rien ne change.
+
+**Où l'on branche, et pourquoi.** Les binaires ne passent pas tous par
+`lib/files.js` (`saveFile`/`getFile`) ni par `fotoLader.js` : `ln/`,
+`dateien/`, `demo/global.js`, `backup.js` et l'avatar de `legacy/App.jsx`
+appellent `sGet`/`sSet`/`sGetViele` directement sur `file:<id>`/`foto:<id>`.
+Le seul passage commun est l'adaptateur du magasin d'équipe
+(`supabaseSpeicher`). `lib/dateienSpeicher.js` (module feuille) enveloppe ses
+`get`/`getViele`/`set` pour ces deux familles seulement ;
+`lib/dateienAnbindung.js` le câble, chargé par `main.jsx` sur la ligne de
+`supabase.js` (aucune citation de ligne décalée ; `supabase.js` et
+`storage.js` ne sont pas touchés). `files.js`, `fotoLader.js`, l'index
+`state:fileindex`, les versions, la file hors ligne et le CAS restent tels quels.
+
+| `read_from.dateien` | écriture | lecture |
+|---|---|---|
+| `kv` (défaut, toute valeur inconnue) | KV | KV |
+| `dual` | KV (source, version) puis l'objet | KV |
+| `storage` | KV puis l'objet | l'objet **s'il porte la version que le KV annonce** (`select key,version`, sans la valeur) ; sinon KV |
+
+- **L'objet** : nom = la clé KV (`file:<id>`, `foto:<id>`, `demo:…`), contenu
+  `{"v": <version KV>, "wert": <valeur KV>}` (JSON, sans perte). Un objet en
+  retard (écrit avant un retour à `kv`, dépôt tombé) ne se lit jamais.
+- **Effacer** (`sSet(key, null)`, Art. 17) dépose `wert: null` : le contenu
+  quitte le bucket comme le KV, sans policy DELETE.
+- **Un dépôt tombé** ne fait pas tomber l'écriture : le KV reste la source.
+- **Le KV n'est ni vidé ni remplacé par un pointeur** : retour à `kv`
+  immédiat et sans perte. Sortir les octets du KV (pointeur + arrêt de
+  l'écriture KV, puis nettoyage) est l'étape suivante, à décider à part.
+
+**Bucket et policies** (`20261027030000_dateien_storage_bucket.sql`) : bucket
+privé `kv-dateien`, `application/json`, 8 Mo par objet. Les policies sur
+`storage.objects` jugent le nom par les fonctions de app_state :
+`kv_dateien_lesbar(name)` = `app_state_lesbar`, `kv_dateien_schreibbar(name)`
+= `app_state_schreibbar`, plus la garde `^(demo:)?(file|foto):`. select /
+insert / update pour `authenticated`, pas de delete, rien pour anon. Sans
+schéma `storage` (PGlite, base nue) seules les deux fonctions naissent.
+
+**Le schalter** : la fonction Edge `konfig` accepte `dateien` = `kv|dual|storage`
+(à redéployer). Valeur par monde : chaque projet a son `app_config`.
+
+**Übernahme** (`scripts/w2-kv/dateien-uebernahme.mjs`, service_role seulement) :
+trockenlauf par défaut ; `--ref <ref> --ja` dépose ; idempotent par clé +
+sha256 de l'objet attendu (même fonction `objektInhalt` que l'application) ;
+chaque dépôt relu ; app_state jamais écrit. Sortie : comptes, octets,
+empreintes courtes.
+
+**Ordre de mise en service (par monde, staging d'abord)** :
+1. migration 20261027030000 + redéploiement de `konfig` ;
+2. `read_from.dateien = dual` (les nouveaux dépôts vont aussi au bucket) ;
+3. übernahme trockenlauf, puis `--ja`, puis second passage : `neu = veraltet = 0` ;
+4. `read_from.dateien = storage` ; retour : `kv` (rien à rattraper).
+
+**Bancs** : `src/__tests__/w2/dateien-storage.test.js` (enveloppe sur
+doublure de Storage, übernahme) et
+`src/__tests__/w2/dateien-storage-policies-pglite.test.js` (policies sur une
+doublure du schéma `storage` : lecture = app_state rôle par rôle, matrice de
+lecture armée comprise ; écriture, delete, anon).
+
+### Correction 20261027021000 (branche `fix/w2-kv5b`, base `release/3`)
+
+Mesuré en production : `state:verf` ne porte que `plus` et `nein` ; le miroir
+attendait `ja|nein`, tous les jours positifs tombaient dans `kv_spiegel_fehler`.
+Revue de tous les miroirs des lots 4 et 5 sur les valeurs hors liste :
+
+| domaine | avant | après |
+|---|---|---|
+| verf | `plus` → erreur | `plus`/`ja` → ja, `nein` → nein, autre → erreur nommée |
+| bareme | 4 des 7 stratégies de `STRATEGIE` | enum complété (freiwillige, erfahrung, last_teilen) |
+| dokumentationen | tout sauf `endgueltig` → vorlaeufig, sans un mot | vorlaeufig/absent, endgueltig ; autre → erreur nommée |
+| ist, elkontrolle, lohnklaerung, fuhrpark | — | inchangés : listes = code, inconnu → erreur (cast) |
+
+Après déploiement, si le miroir est allumé : `kv-spiegel.mjs anwenden verf`
+(puis bareme, dokumentationen), parité 0. Banc : `src/__tests__/w2/kv5b-werte-pglite.test.js`.
 
 ## Rollback
 

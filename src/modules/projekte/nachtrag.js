@@ -21,7 +21,7 @@ import { clean, euro } from "../../lib/format.js";
 // 00:00 et 02:00 à Berlin.
 import { berlinTag } from "../../lib/dates.js";
 
-const R2 = (x) => Math.round((+x || 0) * 100) / 100;
+const R2 = (x) => Math.round((+x || 0) * 100) / 100; const de = (x) => String(R2(x)).replace(".", ","); // W3 · 27.10 : l'app parle allemand — « 335,6 h », pas « 335.6 h »
 const norm = (s) => clean(s).toLowerCase();
 
 export const NACHTRAG_ARTEN = ["mehrstunden", "mehr_personal", "verlaengerung",
@@ -64,7 +64,7 @@ export function nachtragErkennen({ plan = {}, ist = {}, saetze = {} } = {}, rege
   const pS = +plan.stunden || 0, iS = +ist.stunden || 0;
   if (pS > 0 && iS > pS * (1 + R.stundenToleranz)) {
     const mehr = R2(iS - pS);
-    F("mehrstunden", `${iS} h geleistet, ${pS} h vereinbart`, `${mehr} h`,
+    F("mehrstunden", `${de(iS)} h geleistet, ${de(pS)} h vereinbart`, `${de(mehr)} h`,
       saetze.stundeCt ? mehr * saetze.stundeCt : null, true);
   }
 

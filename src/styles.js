@@ -855,7 +855,7 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .acc-list.safe li:before{content:"›";color:${C.prim}}
 .cbar{position:fixed;bottom:calc(58px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:100%;max-width:520px;padding:12px 14px;background:linear-gradient(transparent,${C.paper} 30%);z-index:25}
 .cbtn{width:100%;background:linear-gradient(180deg,#3a7d3f,${C.green});color:#fff;border:none;padding:14px;border-radius:14px;font-size:var(--fs-lg);font-weight:900;box-shadow:0 8px 22px rgba(47,107,51,.35)}
-.cbtn:disabled{background:${C.slate2};box-shadow:none}
+.cbtn:disabled{background:${C.slate2};box-shadow:none;color:${C.ink}} /* W3 · 27.10 : blanc sur gris = 2,6:1 (« Diese Woche keine Einsätze ») ; l'encre passe 6:1 dans les deux thèmes */
 .cok{width:100%;background:#fff;color:${C.green};border:2px solid ${C.green};padding:12px;border-radius:14px;font-size:var(--fs-lg);font-weight:900;text-align:center}
 .konto .kpis{grid-template-columns:repeat(2,1fr);margin-bottom:14px}
 .spark{width:100%;display:block}
@@ -1463,7 +1463,7 @@ html{scroll-behavior:smooth}
 .stpill{box-shadow:inset 0 0 0 1px rgba(0,0,0,.04)}
 /* MA: freie Tage + Geburtstag */
 .frei-strip{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#F1F6F1;border:1px dashed #CFE4D0;border-radius:12px;padding:8px 12px;margin-bottom:12px}
-.fs-l{font-size:var(--fs-sm);font-weight:900;color:${C.green}}
+.fs-l{font-size:var(--fs-sm);font-weight:900;color:var(--green)} /* W3 · 27.10 : C.green sur fond sombre = 2,9:1 — le jeton du thème suit le mode */
 .fs-day{background:#fff;border:1px solid #DCE9DD;border-radius:999px;padding:3px 10px;font-size:var(--fs-xs);font-weight:800;color:var(--tx-body)}
 .bday-banner{background:linear-gradient(90deg,#C29A4B,#E3C57F,#C29A4B);color:#221A08;text-align:center;font-weight:900;font-size:var(--fs-lg);padding:calc(10px + env(safe-area-inset-top)) 12px 10px;letter-spacing:.3px;animation:bdayShine 3s linear infinite;background-size:200% 100%}
 @keyframes bdayShine{0%{background-position:0% 0}100%{background-position:200% 0}}
@@ -1690,7 +1690,7 @@ html{scroll-behavior:smooth}
 [data-theme=dark] .verf-day.vx{background:#2A1B19;border-color:#4A2B27}
 [data-theme=dark] .verf-day.vp{background:#28220F;border-color:#4A3F1E}
 [data-theme=dark] .verf-day .vd-d{color:#C4CEDA}
-[data-theme=dark] .notfall{background:#241719;border-color:#41262A}
+[data-theme=dark] .notfall{background:#241719;border-color:#41262A} [data-theme=dark] .notfall b{color:var(--tx-body)} /* W3 · 27.10 : C.red sur #241719 = 2,5:1 — le titre se lit, le bouton 112 garde le rouge */
 [data-theme=dark] .geld-hero{background:linear-gradient(135deg,#233732,#1B2A26);border-color:#2E4038}
 [data-theme=dark] .sb-bar{background:#232D3A}
 [data-theme=dark] .cok{background:#16281C;color:#7FC08B}
@@ -9146,7 +9146,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
  border-color:${C.shell3};color:${C.primSoft}}
 [data-theme=dark] .kst-zeile.kst-aktiv{border-color:${C.prim};background:${C.shell}}
 [data-theme=dark] .lnwv-empf{background:${C.shell3}}
-[data-theme=dark] .lnwv-offen li{border-left-color:${C.red}}
+[data-theme=dark] .lnwv-offen li{border-left-color:${C.red}} /* W2 · 27.10 — quittance : un point quitte la liste rouge (liseré vert, clair et sombre) et ses lignes grises se lisent en sombre (C.slate tombait sous AA) */ .lnwv-offen.pflicht-ok li{border-left-color:var(--green)} [data-theme=dark] .lnwv-offen li span{color:var(--tx-muted)}
 
 /* ============================================================
    C5 · 29.09.2026 — L'AKTE (.akt-*) et LE PANNEAU DE LA PHASE C (.phc-*).
