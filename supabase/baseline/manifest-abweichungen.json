@@ -1492,6 +1492,10 @@
       "funktion:kv_tabellen_lesen_versioniert(p_keys text[], p_versionen bigint[])",
       "koerper:kv_tabellen_lesen_versioniert(p_keys text[], p_versionen bigint[])"
     ],
+    "20261029160400": [
+      "funktion:glocke_unveraendert_lesen(p_liste jsonb)",
+      "koerper:glocke_unveraendert_lesen(p_liste jsonb)"
+    ],
     "20261029160200": [
       "funktion:dokument_setzen(p_key text, p_dok text, p_version bigint)",
       "koerper:dokument_setzen(p_key text, p_dok text, p_version bigint)",

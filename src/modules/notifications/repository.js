@@ -1462,6 +1462,18 @@ const tables = {
     if (error) throw new Error("glocke_senden: " + error.message);
     return data || { geschrieben: 0, empfaenger: 0 };
   },
+  /** R3.4 P2 — glocke_senden À BLANC (20261029160400, une lecture) : les clefs
+   *  qu'un envoi n'écrirait chez AUCUN destinataire. `null` = la porte manque
+   *  (base d'avant). Un autre échec JETTE ; l'appelant envoie alors comme avant. */
+  async tabelleUnveraendert(liste) {
+    const supabase = await sb();
+    const { data, error } = await supabase.rpc("glocke_unveraendert_lesen", { p_liste: liste });
+    if (error) {
+      if (error.code === "PGRST202" || error.code === "42883" || error.status === 404) return null;
+      throw new Error("glocke_unveraendert_lesen: " + error.message);
+    }
+    return data && typeof data === "object" ? data : {};
+  },
   /** Plan KV, étape 3 — la relecture de l'ÉMETTEUR sans `state:notifv2` :
    *  un avis par quelle_id, non retiré, sous la règle de lecture de la clé
    *  (migration 20261026230400). Un échec JETTE. */
@@ -1615,7 +1627,37 @@ function merkeGesendet(n, r) {
 }
 function vergiss(ids) { for (const id of Array.isArray(ids) ? ids : []) zuletztGesendet.delete(String(id)); }
 /** Pour les bancs. */
-export function _gesendetVergessen() { zuletztGesendet.clear(); }
+export function _gesendetVergessen() { zuletztGesendet.clear(); unveraendertTuerFehlt = false; }
+// ============================================================
+//  R3.4 · PERF P2 (27.10.2026) — L'OUVERTURE NE SONNE PAS.
+//  MESURÉ (Production 3.3, Rundgang 16 rôles, lecture seule) : 422
+//  `glocke_senden` au seul ouverture des vues. La mémoire ci-dessus naît vide
+//  à chaque démarrage : chaque sentinelle réémettait donc une fois par
+//  session ce que le serveur avait déjà, à l'identique — un appel d'écriture
+//  (et, refusé, un rejeu). Avant d'envoyer, on DEMANDE au serveur
+//  (`glocke_unveraendert_lesen`, glocke_senden à blanc, même règle par
+//  destinataire) : ce qu'il absorberait est retenu comme envoyé et ne part
+//  pas. Un avis sans destinataire ne part pas non plus quand la table est
+//  seule (kvAus) — glocke_senden n'écrirait rien ; avec la copie au magasin,
+//  il part comme avant. Lecture refusée ou porte absente : on envoie comme
+//  avant — le serveur reste le garant.
+// ============================================================
+let unveraendertTuerFehlt = false;
+const quelleVon = (n) => String((n && n.id) || "").trim().slice(0, 160);
+async function serverHatSchon(offen) {
+  if (unveraendertTuerFehlt) return 0;
+  const mitId = offen.filter((n) => quelleVon(n));
+  if (!mitId.length) return 0;
+  let r;
+  try { r = await tables.tabelleUnveraendert(mitId); }
+  catch (e) { console.warn("[notifications] glocke_unveraendert_lesen", e); return 0; }
+  if (!r) { unveraendertTuerFehlt = true; return 0; }
+  const da = new Set((Array.isArray(r.unveraendert) ? r.unveraendert : []).map(String));
+  if (kvAus("notifications")) for (const id of Array.isArray(r.ohne_empfaenger) ? r.ohne_empfaenger : []) da.add(String(id));
+  let n = 0;
+  for (const m of mitId) if (da.has(quelleVon(m))) { merkeGesendet(m, m); n++; }
+  return n;
+}
 /** 26.10.2026 (perf WP1c) — LE SERVEUR A-T-IL TOUT ABSORBÉ ? `glocke_senden`
  *  ne répond pas avis par avis, seulement pour le LOT :
  *   · version 20261022223000+ : `geschrieben` (avis écrits ou changés),
@@ -1831,6 +1873,7 @@ const _notificationsRepositoryRoh = {
       // cette session ne repart pas (ni RPC, ni copie, ni invalidation).
       const schon = schonGesendet(n);
       if (schon) return schon;
+      if (await serverHatSchon([n])) return n;   // R3.4 P2 : le serveur l'a déjà, à l'identique
       // Plan KV, étape 3 : sans copie au magasin, l'id (que la copie inventait)
       // naît ici, pour que l'avis reste retirable par son émetteur.
       if (kvAus("notifications")) {
@@ -1871,8 +1914,9 @@ const _notificationsRepositoryRoh = {
       // 26.10.2026 (perf WP1b) : seuls les avis NEUFS ou CHANGÉS (par rapport
       // au dernier envoi réussi de cette session) partent ; l'ordre du retour
       // reste celui du lot.
-      const schon = lot.map(schonGesendet);
-      const offen = lot.filter((_, i) => !schon[i]);
+      let schon = lot.map(schonGesendet);
+      let offen = lot.filter((_, i) => !schon[i]);
+      if (offen.length && await serverHatSchon(offen)) { schon = lot.map(schonGesendet); offen = lot.filter((_, i) => !schon[i]); }   // R3.4 P2
       if (!offen.length) return schon;
       if (kvAus("notifications")) {   // Plan KV, étape 3 : la table seule
         const ms = offen.map(ohneKvMeldung);
