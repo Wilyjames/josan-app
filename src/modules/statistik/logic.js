@@ -1342,6 +1342,9 @@ export function rentabilitaetJeBaustelle({
       basen: { tage: sTage.basis, umsatz: sUmsatz.basis, schichten: sSchichten.basis },
     },
     periode, ankerKey: periodenKey(ankerIso, periode),
+    // R3.3 : le tri voyage avec le résultat — `mitLohnkosten` change les
+    // Gewinne après coup et doit pouvoir retrier.
+    sortBy,
     // n°85 : la base des taux (€/Einsatztag, €/Einsatz) sort du moteur, pour
     // que l'inventaire vaille ses positions comme lui — et pas à zéro.
     basis: { einsatztag: basisTage, einsatz: basisEinsatz },
