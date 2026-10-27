@@ -213,6 +213,20 @@ describe("Plan KV · étape 3 — la cloche lisible sans state:notifv2", () => {
       expect(await fehler(q("select public.glocke_kv_paritaet()"))).toMatch(/permission/);
     });
   });
+
+  it("la parité dit ses causes (20261027000100) : sans destinataire, jumeau, serveur, client", async () => {
+    await db.exec(`insert into public.notifications (empfaenger_id, typ, prioritaet, titel, quelle_id, an, absender_id) values
+      ('${CHEF}', 'sentinelle_a', 'info', 'C', 'q-client', 'drole:verwaltung', '${CHEF}')`);
+    await kvSchreiben("state:notifv2", [
+      { id: "q-1" },
+      { id: "q-ohne", an: "ma:niemand-ohne-konto", typ: "x", titel: "Ohne" },
+      { id: "q-zwilling", an: `konto:${CHEF}`, typ: "sentinelle_b", titel: "B" },
+      { id: "q-echt", an: `konto:${CHEF}`, typ: "y", titel: "Echt" },
+    ]);
+    const p = (await eins("select public.glocke_kv_paritaet() r")).r;
+    expect(p).toMatchObject({ kv: 4, nur_kv: 3, nur_kv_ohne_empfaenger: 1, nur_kv_zwilling: 1, nur_kv_echt: 1,
+      nur_tabelle: 2, nur_tabelle_server: 1, nur_tabelle_client: 1 });
+  });
 });
 
 describe("Plan KV · le script du Deploy-Agent (scripts/w2-kv/kv-spiegel.mjs)", () => {

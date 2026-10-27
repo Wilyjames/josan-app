@@ -278,6 +278,9 @@
       "koerper:kvs_verwaltung_paritaet()",
       "spalte:urlaub_konto.daten",
       "spalte:urlaub_konto.kv_version"
+    ],
+    "20261027000100": [
+      "koerper:glocke_kv_paritaet()"
     ]
   }
 }
