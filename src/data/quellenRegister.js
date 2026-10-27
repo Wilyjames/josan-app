@@ -367,6 +367,9 @@ export const KV_SPIEGEL = Object.freeze({
   chat: { quelle: "kv:chat:konv:<fil>", tabelle: "chat_kv_nachrichten", migration: "20261027010100_kvs_chat.sql" },
   msgs: { quelle: "kv:state:msgs", tabelle: "chat_kv_nachrichten", migration: "20261027010100_kvs_chat.sql" },
   dispomsgs: { quelle: "kv:state:dispomsgs", tabelle: "chat_kv_nachrichten", migration: "20261027010100_kvs_chat.sql" },
+  lnanfragen: { quelle: "kv:state:lnanfragen", tabelle: "ln_kv_anfragen", migration: "20261027010300_kvs_lnanfragen.sql" },
+  akten: { quelle: "kv:state:akten", tabelle: "akten", migration: "20261027010400_kvs_akten.sql" },
+  ln: { quelle: "kv:state:ln", tabelle: "ln_kv_nachweise", migration: "20261027010200_kvs_ln.sql" },
   // ↑ Lot 4 — fin
 });
 

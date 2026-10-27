@@ -66,9 +66,37 @@ const FAELLE = [
     b: [{ id: "d2", text: "post!" }],
     n: [2, 1],
   },
+  {
+    dom: "ln", key: "state:ln", tabelle: "ln_kv_nachweise",
+    a: { "19.10-25.10.26|8|1": { st: "neu", anr: "A1", baustelle: "X", fileId: "f1", tage: [1] },
+      "19.10-25.10.26|8|2": { st: "geprueft", anr: "A1" } },
+    b: { "19.10-25.10.26|8|1": { st: "geprueft", anr: "A1", baustelle: "X", fileId: "f1", tage: [1] } },
+    n: [2, 1], spalte: ["file_id", "f1"],
+  },
+  {
+    dom: "lnanfragen", key: "state:lnanfragen", tabelle: "ln_kv_anfragen",
+    a: [{ id: "q1", key: "19.10-25.10.26|8", status: "offen", mahnungen: 1, empfaenger: [{ id: "ma1" }] },
+      { id: "q2", key: "19.10-25.10.26|9", status: "offen", mahnungen: 0 }],
+    b: [{ id: "q1", key: "19.10-25.10.26|8", status: "erledigt", mahnungen: 1, empfaenger: [{ id: "ma1" }] }],
+    n: [2, 1], spalte: ["mahnungen", 1],
+  },
+  {
+    dom: "akten", key: "state:akten", tabelle: "akten", zaehle: "select count(*)::int n from public.akten where daten is not null",
+    a: { eintraege: [
+      { nummer: "AKTE-2026-0001", schluessel: ["n:x"], baustelle: "X", kunde: "K", angelegtAm: "2026-10-01T00:00:00Z", ausgegangen: false },
+      { nummer: "AKTE-2026-0002", schluessel: [], baustelle: "Y", ausgegangen: true },
+    ] },
+    b: { eintraege: [
+      { nummer: "AKTE-2026-0001", schluessel: ["n:x", "a:1"], baustelle: "X", kunde: "K", angelegtAm: "2026-10-01T00:00:00Z", ausgegangen: true },
+    ] },
+    n: [2, 1], illisible: "{\"eintraege\": {}}",
+    pruefe: async () => expect(await eins("select baustelle, ausgegangen, schluessel from public.akten where nummer = 'AKTE-2026-0002'"))
+      .toMatchObject({ baustelle: "Y", ausgegangen: true, schluessel: [] }),
+  },
 ];
 
-const zeilen = async (f) => (await eins(`select count(*)::int n from public.${f.tabelle} where quelle = $1`, [f.key])).n;
+const zeilen = async (f) => (await eins(f.zaehle || `select count(*)::int n from public.${f.tabelle} where quelle = $1`,
+  f.zaehle ? [] : [f.key])).n;
 
 beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
@@ -122,6 +150,7 @@ describe.each(FAELLE)("Plan KV · lot 4 · $dom ($key → $tabelle)", (f) => {
       const [s, w] = f.spalte;
       expect((await eins(`select count(*)::int n from public.${f.tabelle} where quelle = $1 and ${s} = $2`, [f.key, w])).n).toBeGreaterThan(0);
     }
+    if (f.pruefe) await f.pruefe();
     expect(await paritaet(f.dom)).toMatchObject({ fehlt: 0, ueberzaehlig: 0, abweichend: 0, unlesbar: 0 });
   });
 
@@ -142,7 +171,8 @@ describe.each(FAELLE)("Plan KV · lot 4 · $dom ($key → $tabelle)", (f) => {
   it("⑤ backfill puis parité : 0 écart", async () => {
     await schalter(f.dom, "aus");
     await kv(f.key, f.a);                                  // éteint : la table a du retard
-    await db.query(`update public.${f.tabelle} set daten = '{"faux":1}' where quelle = $1`, [f.key]);
+    if (f.zaehle) await db.query(`update public.${f.tabelle} set daten = '{"faux":1}' where daten is not null`);
+    else await db.query(`update public.${f.tabelle} set daten = '{"faux":1}' where quelle = $1`, [f.key]);
     const r = (await eins("select public.kv_spiegel_angleichen($1, true) r", [f.dom])).r;
     expect(r.paritaet).toMatchObject({ fehlt: 0, ueberzaehlig: 0, abweichend: 0, unlesbar: 0, kv: f.n[0] });
     await schalter(f.dom);
