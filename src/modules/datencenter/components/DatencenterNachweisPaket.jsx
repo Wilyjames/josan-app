@@ -93,7 +93,7 @@ export default function DatencenterNachweisPaket({ weeks = null, drole = null, a
         <div className="akt-klein akt-quelle" data-anker="datencenter.nachweis-paket.stand">
           {tt("Nachweis-Paket vorbereitet")}: {m.anzahl} {tt("Dokument(e)")}
           {" · "}{tt("Lücken")}: {m.luecken.length}
-          {" · "}<span className={`wchip ${m.vollstaendig ? "gruen" : "amber"}`}>
+          {" · "}<span className={`wchip ${m.vollstaendig ? "green" : "amber"}`}>
             {m.vollstaendig ? tt("vollständig") : tt("nicht vollständig")}</span>
           <div data-anker="datencenter.nachweis-paket.deckung">
             {tt(DECKUNG_SATZ[d.ergebnis] || d.erklaerung)}
