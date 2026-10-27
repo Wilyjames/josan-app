@@ -387,6 +387,21 @@
       "spalte:abwesenheit_antraege.updated_at",
       "spalte:abwesenheit_antraege.von",
       "tabelle:abwesenheit_antraege"
+    ],
+    "20261027000700": [
+      "funktion:kvs_warueck(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_warueck_paritaet()",
+      "koerper:kvs_warueck(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_warueck_paritaet()",
+      "spalte:whatsapp_rueckmeldungen.daten",
+      "spalte:whatsapp_rueckmeldungen.kv_version"
+    ],
+    "20261027000800": [
+      "funktion:kvs_elkontrolle(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_elkontrolle_paritaet()",
+      "koerper:kvs_elkontrolle(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_elkontrolle_paritaet()",
+      "spalte:einsatz_kontrollen.kv_version"
     ]
   }
 }

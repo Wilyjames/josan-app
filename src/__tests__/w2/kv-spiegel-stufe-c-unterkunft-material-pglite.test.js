@@ -20,7 +20,13 @@
 //     « nein » → nein, case vide sans ligne ; un jour retiré part ; un homme
 //     sans fiche est compté ; une valeur inconnue laisse ses lignes intactes ;
 //   ⑨ antraege (20261027000600, state:antraege → abwesenheit_antraege, classe
-//     betrieb) : posé, statut changé, retiré ; backfill puis parité : 0 écart.
+//     betrieb) : posé, statut changé, retiré ; backfill puis parité : 0 écart ;
+//   ⑩ warueck (20261027000700, state:warueck → whatsapp_rueckmeldungen) : la
+//     correspondance de la reprise, « telefon » gardé dans `daten`, la
+//     décision copiée, josan.intern RENDU à sa valeur dans la transaction ;
+//     un homonyme n'est pas résolu ; aucune cloche n'est émise ;
+//   ⑪ elkontrolle (20261027000800, state:elkontrolle → einsatz_kontrollen) :
+//     les deux décisions font une ligne, un état dérivé la retire ; parité 0.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
@@ -219,5 +225,57 @@ describe("Plan KV · Stufe C, antraege → abwesenheit_antraege", () => {
     await db.exec("update public.abwesenheit_antraege set daten = '{}'::jsonb");
     const r = (await eins("select public.kv_spiegel_angleichen('antraege', true) r")).r;
     expect(r.paritaet).toMatchObject({ kv: 1, tabelle: 1, fehlt: 0, abweichend: 0, ueberzaehlig: 0 });
+  });
+});
+
+describe("Plan KV · Stufe C, warueck → whatsapp_rueckmeldungen", () => {
+  const W1 = { id: "wr-1", tag: "02.11-08.11.26", name: "Probe Person", umfang: "woche", antwort: "bestaetigt",
+    quelle: "telefon", st: "offen", erfasst_am: "2026-11-01T10:00:00Z", empfangen_am: "2026-11-01T09:00:00Z" };
+  const zeile = (id) => eins("select status::text, quelle::text, mitarbeiter_id, daten ->> 'quelle' q from public.whatsapp_rueckmeldungen where kv_id = $1", [id]);
+  it("⑩ posé, décision copiée, intern rendu, homonyme non résolu, sans cloche", async () => {
+    const glocken = (await eins("select count(*)::int n from public.notifications")).n;
+    await kv("state:warueck", [{ ...W1, st: "x" }]);
+    expect(await zeile("wr-1")).toBeUndefined();
+    await schalter({ warueck: "an" });
+    await kv("state:warueck", [W1]);
+    const ma = await eins("select id from public.mitarbeiter where source_key = 'sp-uk'");
+    expect(await zeile("wr-1")).toMatchObject({ status: "offen", quelle: "whatsapp", q: "telefon", mitarbeiter_id: ma.id });
+
+    await db.exec("begin");
+    await db.query("select set_config('josan.intern', 'vorher', true)");
+    await kv("state:warueck", [{ ...W1, st: "validiert", entschieden_von: "EL", entschieden_am: "2026-11-01T11:00:00Z" }]);
+    const intern = (await eins("select current_setting('josan.intern', true) v")).v;
+    await db.exec("commit");
+    expect(intern).toBe("vorher");
+    expect((await zeile("wr-1")).status).toBe("validiert");
+
+    await q(`insert into public.mitarbeiter (name, source_key) values ('Probe Person', 'sp-uk-2')`);
+    await kv("state:warueck", [{ ...W1, st: "validiert", entschieden_von: "EL", entschieden_am: "2026-11-01T11:00:00Z", grund: "neu" }]);
+    expect((await zeile("wr-1")).mitarbeiter_id).toBeNull();
+    expect((await eins("select count(*)::int n from public.notifications")).n).toBe(glocken);
+
+    await db.exec("update public.whatsapp_rueckmeldungen set daten = '{}'::jsonb");
+    const r = (await eins("select public.kv_spiegel_angleichen('warueck', true) r")).r;
+    expect(r.paritaet).toMatchObject({ kv: 1, tabelle: 1, fehlt: 0, abweichend: 0, ueberzaehlig: 0 });
+  });
+});
+
+describe("Plan KV · Stufe C, elkontrolle → einsatz_kontrollen", () => {
+  const st = async (k) => (await eins(`select status::text from public.einsatz_kontrollen
+                                         where woche_tag || '|' || block_idx || '|' || tag_idx = $1`, [k]))?.status;
+  it("⑪ décision posée, changée, état dérivé retiré, parité 0", async () => {
+    const E = (status) => ({ status, wer: "EL", bemerkung: null, ts: "2026-11-02T18:00:00Z" });
+    await kv("state:elkontrolle", { "02.11-08.11.26|1|0": E("x") });
+    expect(await st("02.11-08.11.26|1|0")).toBeUndefined();
+    await schalter({ elkontrolle: "an" });
+    await kv("state:elkontrolle", { "02.11-08.11.26|1|0": E("bestaetigt"), "02.11-08.11.26|1|1": E("bestaetigt"), "falsch": E("bestaetigt") });
+    expect(await st("02.11-08.11.26|1|0")).toBe("bestaetigt");
+    await kv("state:elkontrolle", { "02.11-08.11.26|1|0": E("abgeschlossen"), "02.11-08.11.26|1|1": E("offen") });
+    expect(await st("02.11-08.11.26|1|0")).toBe("abgeschlossen");
+    expect(await st("02.11-08.11.26|1|1")).toBeUndefined();
+    expect(await paritaet("elkontrolle")).toMatchObject({ kv: 1, tabelle: 1, fehlt: 0, abweichend: 0, ueberzaehlig: 0 });
+    await db.exec("delete from public.einsatz_kontrollen");
+    const r = (await eins("select public.kv_spiegel_angleichen('elkontrolle', true) r")).r;
+    expect(r.paritaet).toMatchObject({ kv: 1, tabelle: 1, fehlt: 0 });
   });
 });

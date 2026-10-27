@@ -196,9 +196,9 @@ Proposition d'ordre (rien n'est construit sans accord) :
 3. `fuhrpark`, après avoir choisi l'écrivain unique de `fahrzeuge`.
 4. `personalakte`, après la décision sur les pièces et `trg_60_planbar`.
 
-## Stufe C — hébergement, matériel, heures réelles, disponibilités, demandes d'absence (branche `fix/w2-kv3`, livré le 27.10)
+## Stufe C — hébergement, matériel, heures réelles, disponibilités, demandes d'absence, retours WhatsApp, contrôles EL (branche `fix/w2-kv3`, livré le 27.10)
 
-Cinq miroirs, interrupteur **AUS**, aucune donnée changée, aucune lecture déplacée :
+Sept miroirs, interrupteur **AUS**, aucune donnée changée, aucune lecture déplacée :
 
 | Migration | Clé → table(s) | Ce qui est copié |
 |---|---|---|
@@ -207,6 +207,8 @@ Cinq miroirs, interrupteur **AUS**, aucune donnée changée, aucune lecture dép
 | `20261027000400_kvs_ist` | `state:ist` → `ist_zeiten` (existante, 0 ligne, `betrieb` comme la clé) | la correspondance de la reprise `reprise_durchfuehrung_aus_kv` ; clé `<semaine>_<bloc>_<jour>_<poste>` → l'unique de la table ; une heure hors HH:MM ou un refus sans motif reste au KV et va au journal (mesuré : 0) |
 | `20261027000500_kvs_verf` | `state:verf` → `ma_verfuegbarkeit` (existante, 0 ligne, `betrieb`) | homme × jour ; « plus » → `ja` (seule valeur positive écrite), « nein » → `nein`, case vide sans ligne ; un homme changé est réécrit en entier ; sans fiche → compté, jamais inventé |
 | `20261027000600_kvs_antraege` | `state:antraege` → `abwesenheit_antraege` (neuve, `betrieb` comme la clé) | une ligne par demande ; typ/art/status/von/bis en colonnes ; l'homme n'est nommé que par son nom → NON résolu (le nom n'est pas une clé), reste dans `daten` |
+| `20261027000700_kvs_warueck` | `state:warueck` → `whatsapp_rueckmeldungen` (existante, 0 ligne, `betrieb`) | la correspondance de la reprise `uebernahme_rueckmeldungen`, plus une colonne `daten` (l'enum de `quelle` n'a pas « telefon ») ; homme résolu par le nom SEULEMENT s'il est unique ; la décision déjà prise côté client est copiée sous `josan.intern`, valeur rendue ensuite |
+| `20261027000800_kvs_elkontrolle` | `state:elkontrolle` → `einsatz_kontrollen` (existante, 0 ligne, `betrieb`) | la correspondance de la reprise ; seules les deux décisions (`bestaetigt`, `abgeschlossen`) font une ligne, un état dérivé la retire |
 
 Écarts au concept ci-dessus, et pourquoi :
 - **classe `referenz`, pas `betrieb`** : la sortie d'usine ne vide pas ces clés
