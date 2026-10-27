@@ -7707,7 +7707,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: app:demoglobal",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/demo/global.js:310"
+      "clefQuelle": "src/modules/demo/global.js:311"
      },
      {
       "was": "état final",
@@ -7744,7 +7744,7 @@
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: app:demoglobal",
-      "clefQuelle": "src/modules/demo/global.js:310"
+      "clefQuelle": "src/modules/demo/global.js:311"
      },
      "endzustand": "deux onglets du même master : le premier abaisse le drapeau durable et pose la seule ligne demo_global_aus ; le second, parti d une lecture périmée (aktiv encore true), relit le drapeau DURABLE en tête (l.232) et rend { schonAus:true } sans écrire (R25 A6/A13) : une seule extinction réelle, une seule ligne de Verlauf ; une collision d écriture sur app:demoglobal suit la reprise générique de storage.js"
     }
@@ -28057,7 +28057,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:smart-bilanz",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/smart/bilanzRepository.js:56"
+      "clefQuelle": "src/modules/smart/bilanzRepository.js:57"
      },
      {
       "was": "état final",
@@ -28096,7 +28096,7 @@
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:smart-bilanz",
-      "clefQuelle": "src/modules/smart/bilanzRepository.js:56"
+      "clefQuelle": "src/modules/smart/bilanzRepository.js:57"
      },
      "endzustand": "la première photo de la semaine gagne : le magasin garde celle du premier onglet (anzahl 1) ; le second, rejoué sur la liste fraîche relue après la collision, est refusé"
     }
