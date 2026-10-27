@@ -265,6 +265,17 @@ describe("③ src/styles.js porte l'échelle du Kosten-Inventar", () => {
     expect(r[0], "ordre du 06.09 : plus un seul letter-spacing").not.toContain("letter-spacing");
   });
 
+  // 27.10.2026 · capture de Wilfrid — chaque ligne est sa propre grille : une
+  // piste `auto` y prend la largeur de SON contenu, et la ligne qui porte la
+  // pastille « 2× eigene Regel » décalait son sélecteur hors de l'alignement.
+  it("les pistes de la grille ne dépendent pas du contenu de la ligne (aucune piste auto)", () => {
+    const r = css.match(/\.ki-kopf,\.ki-zeile\{[^}]*\}/);
+    expect(r, "règle .ki-kopf,.ki-zeile{…} absente de src/styles.js").toBeTruthy();
+    const pistes = (r[0].match(/grid-template-columns:([^;]*)/) || [])[1] || "";
+    expect(pistes, "grid-template-columns absent").not.toBe("");
+    expect(pistes, "une piste auto suit le contenu de chaque ligne").not.toMatch(/\bauto\b/);
+  });
+
   it("pas un letter-spacing dans tout le bloc .ki-* — l'ordre du 06.09 vaut pour chaque règle", () => {
     expect(bloc, "un interlettre est revenu dans le Kosten-Inventar").not.toContain("letter-spacing");
   });

@@ -210,3 +210,27 @@ W4-3.2, dann W4-3.2 **ein zweites Mal** (Idempotenz auf dem Stand nach 3.1). A u
 `scripts/db-manifest.mjs`: Tabellen, Spalten, Funktionen samt Körper, Policies, Rechte, Auslöser …) und gleiche
 Register (`kv_spiegel_quellen`, `kv_lese_quellen`, `tabellen_klassen`, Auslöser auf `app_state`). Gegenprobe: ohne
 `080100` in B → rot. Kommt eine weitere 3.1-Migration hinzu, prüft die Bank sie automatisch mit.
+
+## 8. Kosten (`20261027110500`, 27.10.2026)
+
+Befund Staging (Rundgang H): 6× 57014; `kv_tabellen_lesen` Ø 603 ms (σ 1035, max 7,96 s, 11 182 Aufrufe à 1 Schlüssel),
+`UPDATE app_state` Ø 285 ms (max 7,7 s). Gemessen (lesend, echte Rollen): die Tür allein — 187 Schlüssel einzeln,
+einsatzleiter Σ 988 ms / Ø 5 ms / max 18 ms, MA Σ 713 ms. Ursache: der Form-Auslöser `trg_96` rechnete bei **jedem**
+Schreiben die ganze Form, sobald der **Spiegel** an war — auch wenn die Domäne noch aus dem KV liest.
+`state:dokumente` (8,7 MB, 982 Dokumente): `kvl_entitaeten` 1,8 s + `kvl_form` 6,4 s ≈ 8,2 s je Schreiben.
+
+Behoben, ohne Rechte- oder Ergebnisänderung:
+1. Die Form wird nur gehalten, wenn `read_from["kvs:<d>"]` = dual|tables **und** der Wert ≤ 1 MB (`kvl_max_bytes()`).
+   `lese-schalter schalten --modus dual` legt die Formen in derselben Anweisung an.
+2. Die Tür liest `read_from` einmal je Aufruf, detoastet den Wert nicht, wenn der Tabellenweg ihn nicht braucht,
+   und liefert Werte > 1 MB aus dem KV (`abweichung = 'gross'`; in dual als Art `form` notiert).
+3. `dokumente` im Register gesperrt (Größe).
+
+PGlite vorher/nachher (`node scripts/w4/lese-perf-bank.mjs`, ein Kern — Verhältnisse zählen):
+Schreiben `state:dokumente` (7,2 MB, Domäne liest KV) 1139 → 457 ms (Rest = Spiegel `kvs_dokumente`, vor W4 schon da);
+Schreiben `state:msgs` (65 KB) 33,7 → 9,4 ms; Tür `state:qualis` 6,1 → 3,9 ms; 40 geo-Schlüssel in einem Aufruf 74 → 71 ms.
+Bank: `w4-lese-perf-pglite` (Gegenprobe ohne die Migration: ① und ③ rot).
+
+**Reihenfolge (§7):** `20261027070000` (3.2) definiert `kv_tabellen_lesen` neu und läuft in Produktion **nach** `110500`.
+Darum `20261027110600`: Tür = 3.2-Fassung (eigen/verweigert) **mit** den Wächtern 2. aus `110500`; der Auslöser (1.)
+bleibt unberührt. In beiden Reihenfolgen gewinnt `110600`; die Bank `w4-reihenfolge-31-32-pglite` zählt sie zu 3.2.
