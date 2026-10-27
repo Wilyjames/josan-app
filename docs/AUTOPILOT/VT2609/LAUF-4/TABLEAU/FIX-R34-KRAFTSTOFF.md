@@ -35,3 +35,4 @@ la cloche et le Verlauf.
   mois de paie, carte de Zuordnung), K3 (« automatisch zugeordnet » ; la
   proposition machine = Vorschlag), Beleg-Upload ✓ à l'écriture (735 ms à
   120 ms/aller-retour). Banc `r34-k2-k3-der-tag-der-schicht-und-wer-zuordnete`.
+- 2026-10-28 : tankbelegzuordnung basculable (sperre levée ; miroir et registre serveur existaient), banc `r34-tankbelegzuordnung-lesen-pglite` ; aucune migration.
