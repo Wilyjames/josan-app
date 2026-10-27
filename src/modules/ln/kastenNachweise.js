@@ -12,7 +12,7 @@
 //  du LN-Management, le pied de chaque Kasten) lisent CETTE règle, aucun ne
 //  la recopie.
 // ============================================================
-import { ueberlappt, KONTROLLE_ANGENOMMEN, KONTROLLE_ABGELEHNT } from "./postfach.js";
+import { ueberlappt, KONTROLLE_ANGENOMMEN, KONTROLLE_ABGELEHNT, KONTROLLE_KLASSISCH, HERKUNFT_KLASSISCH } from "./postfach.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
@@ -67,6 +67,11 @@ export function istVollstaendig(d) {
   //  zugeordnet hat : er stand mit rotem « abgelehnt » am Fuß seines Kastens,
   //  weil der Rec seine Datei behält (`papier`).
   if (d.kontrolle && d.kontrolle.stand === KONTROLLE_ABGELEHNT) return false;
+  //  27.10.2026 (R3.3, Koordinator-Entscheid) — DIE REGEL VOM 17.10 GILT, sie
+  //  ist jünger als Wortlaut 526 : ein Papier-LN des klassischen Ablaufs steht
+  //  erst am Fuß, wenn der LN-Manager ihn GEPRÜFT hat (`klassisch_geprueft`).
+  //  Hochgeladen-ungeprüft, WhatsApp- oder Excel-Vermerk : noch nicht.
+  if (d.herkunft === HERKUNFT_KLASSISCH) return !!(d.kontrolle && d.kontrolle.stand === KONTROLLE_KLASSISCH);
   if (d.rueckmeldung) return true;
   if (d.nachweise && d.nachweise.papier) return true;
   const v = d.nachweise && d.nachweise.vollstaendigkeit;
