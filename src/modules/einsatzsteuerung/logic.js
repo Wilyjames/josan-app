@@ -379,8 +379,9 @@ export function abwesenheitAm(quelle, ma, iso) {
   }
   const antraege = Array.isArray(quelle) ? quelle : (quelle && quelle.antraege);
   const n = norm(ma.name);
+  // 27.10.2026 — « abwesend » : un Krank lu sans personal.gesundheit_lesen (W4 RLS-Lesen 040770) reste une absence.
   return ((antraege || []).find((a) => {
-    if (!a || !(a.typ === "urlaub" || a.typ === "krank") || a.status !== "genehmigt") return false;
+    if (!a || !(a.typ === "urlaub" || a.typ === "krank" || a.typ === "abwesend") || a.status !== "genehmigt") return false;
     if (!imZeitraum(iso, a.von, a.bis)) return false;
     const aid = clean(a.mitarbeiterId);
     // un enregistrement qui SAIT de qui il parle ne se laisse pas
@@ -1052,7 +1053,7 @@ export function planungsKontext(roh) {
   const abw = new Map(), abwName = new Map(), sch = new Map();
 
   for (const a of (r.antraege || [])) {
-    if (!a || !(a.typ === "urlaub" || a.typ === "krank") || a.status !== "genehmigt") continue;
+    if (!a || !(a.typ === "urlaub" || a.typ === "krank" || a.typ === "abwesend") || a.status !== "genehmigt") continue;
     // Doctrine U0.1 : l'identifiant d'abord, le nom pour les enregistrements
     // qui n'en portent pas (les anciens, et ceux saisis par téléphone).
     const id = clean(a.mitarbeiterId);
@@ -1318,7 +1319,7 @@ export function meineAngaben(kontext, ma, { heute = new Date() } = {}) {
   // Même doctrine que les Scheine : un identifiant répond, un nom partagé se
   // tait, et la lacune PERSON_UNKLAR plus bas dit déjà pourquoi.
   const abwesenheiten = (k.antraege || [])
-    .filter((a) => a && (a.typ === "urlaub" || a.typ === "krank") && a.status === "genehmigt"
+    .filter((a) => a && (a.typ === "urlaub" || a.typ === "krank" || a.typ === "abwesend") && a.status === "genehmigt"
       && (clean(a.mitarbeiterId)
         ? clean(a.mitarbeiterId) === ma.id
         : (!nameGeteilt && norm(a.name) === norm(ma.name))))

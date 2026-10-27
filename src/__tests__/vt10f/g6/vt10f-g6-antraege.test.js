@@ -93,14 +93,19 @@ describe("① Anträge · Vorschuss — beantragt → genehmigt → abgezogen", 
     expect(spur.some((e) => e.aktion === "antrag_genehmigt" && e.vorher === "beantragt" && e.nachher === "genehmigt")).toBe(true);
   });
 
-  it("le Teamleiter décide AUSSI (kannBearbeiten : chefin/teamleiter/master décident toujours)", async () => {
+  // 27.10.2026 — Inhaber (§6.17 ①) : le Vorschuss se décide chez la GF et le Lohn ;
+  // le Teamleiter ne décide plus (serveur : antraege.vorschuss_entscheiden, 040785).
+  it("le Teamleiter ne décide PAS le Vorschuss ; le Lohn le refuse avec motif", async () => {
     const second = await sonstigeAntraegeRepository.antragStellen({
       mitarbeiterId: VORSCHUSS_MA.id, name: VORSCHUSS_MA.name, typ: "vorschuss",
       betrag: 80, grund: "VT10F-G6 Vorschuss Teamleiter",
     });
-    const neu = await alsAkteur(AKT_TL, () => sonstigeAntraegeRepository.antragBearbeiten({
+    await expect(alsAkteur(AKT_TL, () => sonstigeAntraegeRepository.antragBearbeiten({
       id: second.id, status: "abgelehnt", notiz: "VT10F-G6 refus test", bearbeitetVon: "teamleiter",
-    }));
+    }))).rejects.toThrow(/zuständige Stelle/);
+    const neu = await sonstigeAntraegeRepository.antragBearbeiten({
+      id: second.id, status: "abgelehnt", notiz: "VT10F-G6 refus test", bearbeitetVon: "lohn",
+    });
     expect(neu.status).toBe("abgelehnt");
     expect(neu.bearbeitungNotiz).toBe("VT10F-G6 refus test");
   });
