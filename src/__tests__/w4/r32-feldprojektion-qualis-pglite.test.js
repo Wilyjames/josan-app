@@ -9,7 +9,7 @@
 //  Puis le banc ROUGE sans la migration.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { setzen, lesen, upsert, aendern } from "./_ma-schreiben.js";
+import { setzen, lesen, upsert, aendern, R32_MIGRATIONEN } from "./_ma-schreiben.js";
 import { r32Base, PROFILE, ok, nein } from "./_r32.js";
 
 const MIGRATION = "20261028020000_r32_feldprojektion_qualis.sql";
@@ -108,7 +108,8 @@ describe("la projection : la part tenue passe, le reste garde la base", () => {
 
 describe("ROUGE sans la migration", () => {
   it("sans 20261028020000, le Statistiker remplace les titres", async () => {
-    const roh = await r32Base({ ohne: [MIGRATION] });
+    // le moteur parti, les clés qui s'y appuient partent avec lui
+    const roh = await r32Base({ ohne: [MIGRATION, ...R32_MIGRATIONEN] });
     try {
       await setzen(roh, "state:qualis", Q());
       ok(await aendern(roh, "statistiker", "state:qualis", G.zertDel), "statistiker");

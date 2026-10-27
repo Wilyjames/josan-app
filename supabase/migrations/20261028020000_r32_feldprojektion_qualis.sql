@@ -33,8 +33,9 @@
 --  · version, CAS, file hors-ligne : inchangés (la version suit l'écriture).
 --
 -- LA LANGUE DES FORMES (jsonb, « p ») :
---   {"g": "<groupe>" | [..], "wenn": <prédicat>}  feuille : la valeur écrite si
---        un groupe est tenu (et le prédicat vrai sur elle), sinon celle de la base
+--   {"g": "<groupe>" | [..], "wenn": <prédicat>, "nicht_leer": true}  feuille :
+--        la valeur écrite si un groupe est tenu (et le prédicat vrai sur elle ;
+--        et, avec nicht_leer, si elle n'efface pas le champ), sinon celle de la base
 --   {"p":"objekt","teile":{champ: forme},"rest": forme,"sonst": forme}
 --   {"p":"liste","id":"id","neu":[cond],"weg":[cond],"element": forme,
 --        "neu_streng":{champ: groupe}}  éléments appariés par id (sinon par
@@ -221,7 +222,9 @@ begin
 
   if v_p = 'gruppe' then
     if public.app_state_feld_gehalten(p_spec -> 'g', p_halt)
-       and (p_spec -> 'wenn' is null or (p_neu is not null and public.app_state_feld_wenn(p_spec -> 'wenn', p_neu))) then
+       and (p_spec -> 'wenn' is null or (p_neu is not null and public.app_state_feld_wenn(p_spec -> 'wenn', p_neu)))
+       and (not coalesce((p_spec ->> 'nicht_leer')::boolean, false)
+            or coalesce(p_neu #>> '{}', '') <> '') then
       return p_neu;
     end if;
     return p_alt;
