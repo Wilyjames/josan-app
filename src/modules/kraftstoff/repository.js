@@ -49,7 +49,7 @@ import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark
 // neuf : ce module importe déjà `fuhrpark/repository.js`, qui importe déjà
 // `fuhrpark/logic.js`.
 import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../fuhrpark/logic.js";
-import { rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand } from "./logic.js";
+import { rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, verbuchteBelegDifferenz } from "./logic.js"; import { zuordnungAendern } from "./tankbelegZuordnungSchreiben.js"; // 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file
 import { belegverlustPruefung } from "./plausibilitaet.js";
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
@@ -192,7 +192,7 @@ async function belegAutoZuordnen(beleg, anfrage, akteur) {
       // dans aucun calcul — elle attend une décision.
       automatisch: true, status: "vorschlag",
     };
-    await sSet(TANKBELEG_ZUORDNUNG_KEY, { ...(z || {}), [beleg.id]: rec });
+    const w = await zuordnungAendern(beleg.id, (alt) => (alt ? undefined : rec)); if (!w.geschrieben) return null; // 27.10.2026 (audit, défaut 8) : « déjà rangé » se juge sur la carte RELUE dans la file de la clé — le geste humain simultané gagne
     return rec;
   } catch (e) { console.warn("[kraftstoff] Auto-Zuordnung", e); return null; }
 }
@@ -523,7 +523,7 @@ const kv = {
       .filter((a) => a.maId === maId)
       .map((a) => {
         const transaktion = txVon.get(a.id) || null;
-        return { ...a, transaktion, beleg: transaktion ? belegVon.get(transaktion.id) || null : null };
+        return { ...a, transaktion, beleg: transaktion ? belegVon.get(transaktion.id) || null : null, rueckzahlungStatus: rueckzahlungStatusVon(S, a.id) }; // 27.10.2026 (défaut 4) : la réclamation voyage avec la carte — `belegFehlt` la lit
       })
       .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
     const bewegungen = S.bewegungen
@@ -769,7 +769,7 @@ const kv = {
       return parts.length >= 2 ? { baustelleKey: `${parts[0]}|${parts[1]}`, baustelle: b.baustelle || "" } : null;
     }).filter(Boolean);
     if (ziele.length) {
-      const Z = await sGet(TB_ZUORDNUNG_KEY, {});
+      // 27.10.2026 (audit, défaut 8) : plus de lecture de toute la carte ici — `zuordnungAendern` la relit dans sa file.
       const note = [clean(trajektReal), ziele.length > 1 ? `${ziele.length} Baustellen` : ""].filter(Boolean).join(" · ");
       // ------------------------------------------------------------
       //  06.09.2026 — S51, CONFIRMATION KONF2 : LA SEULE ZUORDNUNG SANS NOM.
@@ -790,7 +790,7 @@ const kv = {
       //  `maName` du volet) ; à défaut, la qualité de l'auteur.
       // ------------------------------------------------------------
       const antragsteller = clean((S.anfragen.find((x) => x.id === tx.anfrageId) || {}).name) || "Mitarbeiter";
-      await sSet(TB_ZUORDNUNG_KEY, { ...Z, [beleg.id]: { ziele, note, modus: "manuell", von: antragsteller, ts: jetzt } });
+      await zuordnungAendern(beleg.id, () => ({ ziele, note, modus: "manuell", von: antragsteller, ts: jetzt })); // 27.10.2026 (audit, défaut 8)
     }
     // §11.1 — LE BELEG EST LÀ : la relance « Tankbeleg fehlt » n'a plus
     // d'objet. Elle se retire au lieu d'attendre que le Mitarbeiter la
@@ -1041,9 +1041,9 @@ const kv = {
     try {
       const korbZ = alt.zuordnungPapierkorb;
       if (korbZ && typeof korbZ === "object") {
-        const z = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
-        if (!(z && z[belegId])) {
-          await sSet(TANKBELEG_ZUORDNUNG_KEY, { ...(z || {}), [belegId]: korbZ });
+        const w = await zuordnungAendern(belegId, (alt) => (alt ? undefined : korbZ)); // 27.10.2026 (audit, défaut 8) : « sauf si un humain en a écrit un autre » se juge dans la file de la clé
+        if (w.geschrieben) {
+          // (l'attribution photographiée est rendue, sur la carte relue)
           zuordnungZurueck = true;
           // Le sidecar a son propre lecteur : sans ce réveil, les Kosten du
           // Baustellenkasten restent à leur ancien total jusqu'au rechargement.
@@ -1178,7 +1178,7 @@ const kv = {
     const belegVon = new Map(S.belege.filter((b) => !b.geloescht).map((b) => [b.transaktionId, b]));
     const anfragen = S.anfragen.map((a) => {
       const transaktion = txVon.get(a.id) || null;
-      return { ...a, transaktion, beleg: transaktion ? belegVon.get(transaktion.id) || null : null };
+      return { ...a, transaktion, beleg: transaktion ? belegVon.get(transaktion.id) || null : null, rueckzahlungStatus: rueckzahlungStatusVon(S, a.id) }; // 27.10.2026 (défaut 4) : la réclamation voyage avec la carte — `belegFehlt` la lit
     });
     // DEFAUT n248 — §4.3 exige un VERLAUF de la perte (« qui, quand, pourquoi »).
     // Le Belegverlust s'ecrivait dans `belegverluste`, mais le modele de lecture
@@ -1347,12 +1347,12 @@ const kv = {
    *     décision sans décideur. On refuse AVEC LE MOTIF (n°xxx : un refus
    *     exige son motif), le fil de discussion reste ouvert pour la suite. */
   async belegErgaenzen({ transaktionId, dateiId, dateiIds = [], belegBetrag = null,
-    ocrBetrag = null, ocrTickets = [], ocrNichtGelesen = [] }, akteur) {
+    ocrBetrag = null, ocrTickets = [], ocrNichtGelesen = [], clientRequestId = null }, akteur) {
     const neueDateien = [dateiId, ...(Array.isArray(dateiIds) ? dateiIds : [])].filter(Boolean);
     if (!neueDateien.length) throw new Error("Datei fehlt");
     const S = norm(await sGet(FUELREQ_KEY, null));
     const alt = S.belege.find((b) => b.transaktionId === transaktionId);
-    if (!alt) throw new Error("Kein Beleg zu dieser Transaktion");
+    if (!alt) throw new Error("Kein Beleg zu dieser Transaktion"); if ((clientRequestId && (alt.ergaenzungIds || []).includes(clientRequestId)) || neueDateien.every((d) => (alt.dateien || [alt.dateiId]).includes(d))) return { beleg: alt, korrektur: 0 }; // 27.10.2026 (défaut 2) : le rejeu (même clef d'envoi, ou fichiers déjà portés) rend le Beleg tel quel — avant les gardes de phase, une réponse perdue n'est pas un refus
     // ③ — chaque refus dit POURQUOI, et ce qu'il faut faire à la place.
     if (alt.status === "fehlt")
       throw new Error("Noch kein Tankbeleg eingereicht — bitte zuerst den Beleg senden");
@@ -1382,7 +1382,7 @@ const kv = {
 
     const jetzt = new Date().toISOString();
     const beleg = { ...alt, dateien, belegBetrag: summe,
-      ocrBetrag: ocrSumme,
+      ocrBetrag: ocrSumme, ...(clientRequestId ? { ergaenzungIds: [...(alt.ergaenzungIds || []), clientRequestId] } : {}),
       ocrStatus: ocrSumme == null ? alt.ocrStatus : (alt.ocrStatus || "vorschlag"),
       ocrTickets: [...(alt.ocrTickets || []), ...(Array.isArray(ocrTickets) ? ocrTickets : [])],
       // MESURÉ À L'ÉCRAN, sur le chunk du correctif — un garde-fou qui cachait
@@ -1502,15 +1502,15 @@ const kv = {
     // (`bewegungStornieren`) demande déjà ce verrou ; l'aller le devait aussi.
     // Après le droit et après l'idempotence (K035) : une porte qui juge le
     // magasin avant le droit a déjà ouvert.
-    await monatsTor(a ? monatDerAnfrage(a) : monatAus(tx.createdAt));
-    const bewegung = { id: uid(), maId, betrag: -rund2(tx.betrag), grund: "storno_vorschuss",
+    await monatsTor(a ? monatDerAnfrage(a) : monatAus(tx.createdAt)); const rest = rund2(-rund2(tx.betrag) - verbuchteBelegDifferenz(S.belege.find((b) => b.transaktionId === transaktionId && !b.geloescht))); if (!(rest < 0)) throw new Error("Der Betrag steht bereits vollständig als Beleg-Differenz auf dem Kraftstoff-Konto"); // 27.10.2026 (défaut 1) : la différence déjà portée par le Beleg ne se compte pas deux fois — seul le RESTE devient fehlendes Geld
+    const bewegung = { id: uid(), maId, betrag: rest, grund: "storno_vorschuss",
       refId: transaktionId, notiz: clean(grund), createdAt: jetzt };
     await sSet(FUELREQ_KEY, { ...S,
       bewegungen: [...S.bewegungen, bewegung],
       anfragen: S.anfragen.map((x) => (x.id === tx.anfrageId ? { ...x, fehlendesGeld: true } : x)) });
     await logEreignis({ domaene: "kraftstoff", aktion: "vorschuss_fehlend", akteur: akteur || "Kraftstoff",
       grund: clean(grund), ref: transaktionId,
-      details: { maId, betrag: rund2(tx.betrag) } });
+      details: { maId, betrag: rund2(tx.betrag), gebucht: rest } }); await belegGlockenZurueckziehen(S, tx.anfrageId); if (maId) await melde({ an: "ma:" + maId, typ: "kraftstoff_fehlendes_geld", prioritaet: "wichtig", id: `ks-fehlendes-geld:${transaktionId}:${maId}`, titel: "Fehlendes Geld auf deinem Kraftstoff-Konto", text: `${euro(-rest)} — ${clean(grund)}. Der Betrag steht als offene Schuld auf deinem Kraftstoff-Konto (Saldo ${euro(saldoAus([...S.bewegungen, bewegung].filter((b) => b.maId === maId)))}).`, ziel: { tab: "antr", bereich: "kraftstoff" } }); // 27.10.2026 (défauts 4 et 5) : la chasse au Beleg s'arrête, et la dette SONNE chez l'homme — la boîte de dialogue le promet
     return bewegung;
   },
 
@@ -1677,7 +1677,7 @@ const kv = {
     const jetzt = new Date().toISOString();
     const revision = { id: uid(), aktion: "freigabe_korrigiert", vorher: "angenommen",
       nachher: "angenommen", grund: clean(grund), akteur: bearbeiter || null,
-      betragAlt: alt, betragNeu: betrag, ts: jetzt };
+      betragAlt: alt, betragNeu: betrag, ts: jetzt }; const kontoBw = freigabeKorrekturBewegung(S, tx, auszahlungNeu, a.maId, `Freigabe korrigiert: ${alt == null ? "—" : euro(alt)} → ${euro(betrag)}`, jetzt); // 27.10.2026 (défaut 3) : l'argent est déjà parti — la baisse devient une dette au compte, la hausse reprend d'abord cette dette
     await sSet(FUELREQ_KEY, { ...S,
       anfragen: S.anfragen.map((x) => (x.id === anfrageId
         ? { ...x, betragFreigegeben: betrag,
@@ -1691,7 +1691,7 @@ const kv = {
       // réclamer au Mitarbeiter un ticket qui ne correspond plus à rien.
       belege: beleg
         ? S.belege.map((b) => (b.id === beleg.id ? { ...b, betragGesendet: auszahlungNeu } : b))
-        : S.belege,
+        : S.belege, ...(kontoBw ? { bewegungen: [...S.bewegungen, kontoBw] } : {}),
     });
     await logEreignis({ domaene: "kraftstoff", aktion: "freigabe_korrigiert",
       akteur: bearbeiter || "Kraftstoff", rolle: rolle || null, ref: anfrageId,
@@ -1702,7 +1702,7 @@ const kv = {
     await melde({ an: "ma:" + a.maId, typ: "kraftstoff_freigabe_korrigiert", prioritaet: "wichtig",
       id: "ks-freigabe-korrektur:" + anfrageId,
       titel: "Freigegebener Betrag korrigiert",
-      text: `${alt == null ? "—" : euro(alt)} → ${euro(betrag)} — ${clean(grund)}`,
+      text: `${alt == null ? "—" : euro(alt)} → ${euro(betrag)} — ${clean(grund)}` + (kontoBw ? ` · Kraftstoff-Konto ${kontoBw.betrag > 0 ? "+" : ""}${euro(kontoBw.betrag)}` : ""),
       ziel: { tab: "antr", bereich: "kraftstoff" } });
     return { anfrageId, betragAlt: alt, betragNeu: betrag, auszahlung: auszahlungNeu };
   },
@@ -2079,12 +2079,12 @@ const kv = {
     });
     let zuordnungAufgehoben = false;
     try {
-      const z = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
-      const rec = z && z[belegId];
-      if (rec && rec.automatisch && rec.status === "vorschlag") {
-        const rest = { ...z };
-        delete rest[belegId];
-        await sSet(TANKBELEG_ZUORDNUNG_KEY, rest);
+      const w = await zuordnungAendern(belegId, (rec) => (rec && rec.automatisch && rec.status === "vorschlag" ? null : undefined)); // 27.10.2026 (audit, défaut 8) : la proposition sort dans la file de la clé, jugée sur la carte relue
+      // — et elle seule : les attributions posées entre-temps par le LN restent.
+      if (w.geschrieben) {
+        // (l'écriture vit dans `zuordnungAendern`,
+        //  trois lignes plus haut :
+        //  plus de réécriture de toute la carte)
         zuordnungAufgehoben = true;
       }
     } catch (e) { console.warn("[kraftstoff] Zuordnung aufheben", e); }
@@ -2682,7 +2682,7 @@ const _kraftstoffRepositoryRoh = {
       prioritaet: "kritisch", id: "ks-rueckzahlung:" + anfrageId,
       titel: "Kraftstoff zurückzahlen",
       text: `${euro(neu.betrag.toFixed(2))} — ${neu.grund || "Schicht entfallen"}. Bitte zurückzahlen oder mit dem Kraftstoff-Manager klären.`,
-      ziel: { tab: "antr", bereich: "kraftstoff" } });
+      ziel: { tab: "antr", bereich: "kraftstoff" } }); await belegGlockenZurueckziehen(S, anfrageId); // 27.10.2026 (défaut 4) : l'argent est réclamé, le Beleg n'est plus chassé
     // 03.09.2026 — n°158 (banc SPUR). Réclamer de l'argent à un salarié est la
     // demande la plus lourde du module — la cloche part en « kritisch » — et
     // elle n'existait que là : une notification se marque lue, puis disparaît.
@@ -2715,8 +2715,8 @@ const _kraftstoffRepositoryRoh = {
     const aRz = (S.anfragen || []).find((x) => x.id === alt.anfrageId) || null;
     await monatsTor(aRz ? monatDerAnfrage(aRz) : monatAus(alt.createdAt));
     const neu = { ...alt, status: "erledigt", erledigtArt: art || "zurückgezahlt", erledigtAm: new Date().toISOString() };
-    await sSet(FUELREQ_KEY, { ...S, rueckzahlungen: S.rueckzahlungen.map((r) => (r.id === id ? neu : r)) });
-    if (neu.maId) await melde({ an: "ma:" + neu.maId, typ: "kraftstoff_rueckzahlung",
+    await sSet(FUELREQ_KEY, { ...S, rueckzahlungen: S.rueckzahlungen.map((r) => (r.id === id ? neu : r)) }); const alsSchuld = vorschussAlsSchuld(S, neu.anfrageId); if (alsSchuld) await glockeZurueckziehen("ks-rueckzahlung:" + neu.anfrageId); // 27.10.2026 (défaut 5) : rien n'a été rendu — la dette a déjà sonné (`vorschussFehlend`), la demande se retire, aucun « Danke »
+    if (!alsSchuld && neu.maId) await melde({ an: "ma:" + neu.maId, typ: "kraftstoff_rueckzahlung",
       prioritaet: "normal", id: "ks-rueckzahlung:" + neu.anfrageId,
       titel: "Rückzahlung verbucht", text: `${euro((+neu.betrag).toFixed(2))} — ${neu.erledigtArt}. Danke!`,
       ziel: { tab: "antr", bereich: "kraftstoff" } });
@@ -3088,4 +3088,76 @@ export function seedeDemoKraftstoff(weeks, jetzt = new Date()) {
     queryClient.invalidateQueries({ queryKey: ["kraftstoff"] });
     queryClient.invalidateQueries({ queryKey: ["ln", "tankbelegzuordnung"] });
   } catch { /* hors React */ }
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 · AUDIT KRAFTSTOFF (défaut 3) — LA FREIGABE CORRIGÉE APRÈS LE
+//  VERSEMENT. `annehmen` pose la transaction comme GESENDET : l'argent est
+//  chez le Mitarbeiter. `freigabeKorrigieren` réécrit le montant attendu
+//  (transaction + Beleg) ; sans mouvement de compte, une baisse 50 → 30
+//  effaçait 20 € reçus. La baisse s'écrit donc au Kraftstoff-Konto
+//  (`korrektur`, négative : il les doit). Une hausse reprend d'abord ce que
+//  les baisses précédentes de la MÊME transaction ont porté au compte ; le
+//  reste est un versement complémentaire, comme hier (S71 : 30 → 33,50 €).
+//  Rend la bewegung à écrire, ou `null`.
+// ------------------------------------------------------------
+function freigabeKorrekturBewegung(S, tx, auszahlungNeu, maId, notiz, jetzt) {
+  if (!tx || !maId) return null;
+  const delta = rund2(auszahlungNeu - rund2(tx.betrag));
+  if (delta === 0) return null;
+  const offen = rund2((S.bewegungen || []).filter((b) => b && b.art === "freigabe_korrektur" && b.refId === tx.id)
+    .reduce((s, b) => s + (+b.betrag || 0), 0));
+  const betrag = delta < 0 ? delta : rund2(Math.min(delta, Math.max(0, -offen)));
+  if (!betrag) return null;
+  return { id: uid(), maId, betrag, grund: "korrektur", art: "freigabe_korrektur", refId: tx.id,
+    notiz, createdAt: jetzt };
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 · AUDIT KRAFTSTOFF (défaut 4) — QUAND L'ARGENT EST RÉCLAMÉ,
+//  LE BELEG N'EST PLUS CHASSÉ. Une Rückzahlung ouverte ou soldée (l'avance
+//  revient ou est revenue) et l'argent manquant posé (`fehlendesGeld`)
+//  ferment la chasse au justificatif comme le Belegverlust : plus de badge,
+//  plus de Mahnungen. `rueckzahlungStatusVon` est la lecture DÉRIVÉE que les
+//  deux modèles de lecture (`uebersicht`, `leitstand`) joignent à la carte —
+//  aucun drapeau stocké qui mentirait après une réouverture.
+//  `belegGlockenZurueckziehen` retire, au moment même, la cloche
+//  `beleg-fehlt:` de la relance et les étages des Mahnungen (le Wächter les
+//  balaierait aussi, mais seulement au prochain passage d'un écran ouvert).
+// ------------------------------------------------------------
+function rueckzahlungStatusVon(S, anfrageId) {
+  const rz = ((S && S.rueckzahlungen) || []).filter((r) => r && r.anfrageId === anfrageId);
+  if (rz.some((r) => r.status === "offen")) return "offen";
+  if (rz.some((r) => r.status === "erledigt")) return "erledigt";
+  return null;
+}
+
+async function belegGlockenZurueckziehen(S, anfrageId) {
+  try {
+    const tx = ((S && S.transaktionen) || []).find((t) => t && t.anfrageId === anfrageId);
+    const b = tx && ((S && S.belege) || []).find((x) => x && x.transaktionId === tx.id);
+    if (!b) return;
+    await notificationsRepository.zurueckziehen("beleg-fehlt:" + b.id);
+    await notificationsRepository.zurueckziehenAlle([3, 7, 14].flatMap((t) =>
+      [`ks-beleg-mahnung:${b.id}:${t}`, `ks-beleg-mahnung:${b.id}:${t}:kf`]));
+  } catch (e) { console.warn("[kraftstoff] Beleg-Glocken zurückziehen", e); }
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 · AUDIT KRAFTSTOFF (défaut 5) — UNE RÜCKZAHLUNG « SOLDÉE »
+//  PAR L'ARGENT MANQUANT N'EST PAS UNE RÜCKZAHLUNG REÇUE. Vrai quand la
+//  transaction de la demande porte une écriture `storno_vorschuss` que
+//  rien n'a contre-passée : l'homme n'a rien rendu, il doit. Lu sur le
+//  compte, jamais sur le libellé `art` (traduit par l'écran).
+// ------------------------------------------------------------
+function vorschussAlsSchuld(S, anfrageId) {
+  const tx = ((S && S.transaktionen) || []).find((t) => t && t.anfrageId === anfrageId);
+  if (!tx) return false;
+  const bw = (S.bewegungen || []).filter((b) => b && b.grund === "storno_vorschuss" && b.refId === tx.id);
+  return bw.some((b) => !(S.bewegungen || []).some((x) => x && x.grund === "storno_vorschuss_storno" && x.refId === b.id));
+}
+
+async function glockeZurueckziehen(id) {
+  try { await notificationsRepository.zurueckziehen(id); }
+  catch (e) { console.warn("[kraftstoff] Meldung zurückziehen", e); }
 }

@@ -260,7 +260,7 @@ export function belegFehlt(anfrage) {
   if (!anfrage || !anfrage.transaktion) return false;
   // Cahier §7 (Bloc 4.2) : un Belegverlust ENREGISTRÉ par le Tank-Manager
   // clôt la chasse au Beleg — plus de badge, plus de Mahnungen.
-  if (anfrage.belegVerlust) return false;
+  if (anfrage.belegVerlust || anfrage.fehlendesGeld || anfrage.rueckzahlungStatus === "offen" || anfrage.rueckzahlungStatus === "erledigt") return false; // 27.10.2026 (audit, défaut 4) : l'argent réclamé (Rückzahlung ouverte ou soldée) ou posé en fehlendes Geld clôt la chasse de la même façon
   const b = anfrage.beleg;
   return !b || b.status === "fehlt";
 }
@@ -1643,7 +1643,7 @@ export function rueckzahlungsFaelle({ anfragen = [], weeks = [], rueckzahlungen 
         grund = "nicht_durchgefuehrt"; // Bloc 17 : « non exécutée »
     }
     if (!grund) continue;
-    const betrag = a.betragFreigegeben != null ? +a.betragFreigegeben : betragDerAnfrage(a);
+    const betrag = (a.betragFreigegeben != null ? +a.betragFreigegeben : betragDerAnfrage(a)) + verbuchteBelegDifferenz(a.beleg); // 27.10.2026 (défaut 1) : l'écart du Beleg est déjà au compte — on ne réclame que le reste
     if (!(betrag > 0)) continue;
     out.push({ anfrage: a, grund, grundLabel: RUECKZAHLUNG_GRUND[grund], betrag: Math.round(betrag * 100) / 100 });
   }
@@ -1784,4 +1784,23 @@ export function korrekturBrauchtHand({ betragVorschlag, betragNeu, schwelleProze
   const abweichungCent = Math.abs(neuCent - vorschlagCent);
   const schwelleX10 = Math.round(schwelleGedeckelt * 10); // deja au dixieme (point ④)
   return abweichungCent * 1000 > schwelleX10 * vorschlagCent;
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 · AUDIT KRAFTSTOFF (défaut 1) — CE QUE LE BELEG A DÉJÀ PORTÉ
+//  AU COMPTE. Un Beleg plus petit que le versement pose sa différence au
+//  Kraftstoff-Konto dès le dépôt (`tankbeleg_differenz`, puis les
+//  `korrektur` de la Prüfung et du nachreichen) ; `verbuchtDifferenz` en est
+//  la somme, toujours ≤ 0. Quand la Schicht tombe ensuite, l'argent à
+//  réclamer n'est plus le versement entier mais le RESTE : versement +
+//  verbuchtDifferenz. Une seule lecture pour la réclamation
+//  (`rueckzahlungsFaelle`) et pour la dette (`vorschussFehlend`) — sinon
+//  50 € reçus finissaient en −70 € au compte.
+//  Un Beleg encore « fehlt » (ou absent) n'a rien porté : 0.
+// ------------------------------------------------------------
+export function verbuchteBelegDifferenz(beleg) {
+  if (!beleg || beleg.status === "fehlt") return 0;
+  const v = beleg.verbuchtDifferenz != null ? +beleg.verbuchtDifferenz
+    : Math.min(belegDifferenz(beleg.belegBetrag, beleg.betragGesendet), 0);
+  return Number.isFinite(v) && v < 0 ? rund2(v) : 0;
 }

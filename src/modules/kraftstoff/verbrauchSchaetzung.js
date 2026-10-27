@@ -389,7 +389,7 @@ export const KS_SCHAETZ_EMPFAENGER = Object.freeze(["kraftstoff"]);
 /** Le prefixe d UNE semaine : le balayage ne touche qu a elle. */
 export const ksSchaetzPraefixDerWoche = (weekTag) => `${KS_SCHAETZ_PRAEFIX}${weekTag}:`;
 
-export const ksSchaetzGlockenId = (weekTag, maId) => `${ksSchaetzPraefixDerWoche(weekTag)}${maId}`;
+export const ksSchaetzGlockenId = (weekTag, maId, drole = KS_SCHAETZ_HISTORISCH) => (drole === KS_SCHAETZ_HISTORISCH ? `${ksSchaetzPraefixDerWoche(weekTag)}${maId}` : `${ksSchaetzPraefixDerRolle(weekTag, drole)}${maId}`); // 27.10.2026 (audit, défaut 7) : le rôle entre dans l'id — voir `ksSchaetzPraefixDerRolle` en fin de fichier
 
 const zahlDe = (x) => String(Math.round(x * 10) / 10).replace(".", ",");
 // 08.10.2026 · n°91 : aucun euro ne se compose a la main ; la porte de format.js.
@@ -401,7 +401,7 @@ const euroDe = (x) => euro(Math.round(x * 100) / 100);
  *  `jeWoche` porte UNE entree par semaine LUE (meme sans alerte) : la sortie
  *  ne balaie que les semaines qu elle a effectivement regardees.
  */
-export function verbrauchAlarmGlocken(wochen = [], { tt = (x) => x } = {}) {
+export function verbrauchAlarmGlocken(wochen = [], { tt = (x) => x, empfaenger = KS_SCHAETZ_EMPFAENGER } = {}) {
   const lot = [], jeWoche = [];
   let ohneId = 0;
   for (const w of wochen || []) {
@@ -410,8 +410,8 @@ export function verbrauchAlarmGlocken(wochen = [], { tt = (x) => x } = {}) {
     for (const z of w.zeilen || []) {
       if (!z.ueberSchwelle) continue;
       if (!z.maId) { ohneId += 1; continue; }
-      for (const drole of KS_SCHAETZ_EMPFAENGER) {
-        const id = ksSchaetzGlockenId(w.weekTag, z.maId);
+      for (const drole of empfaenger) {
+        const id = ksSchaetzGlockenId(w.weekTag, z.maId, drole);
         sollIds.push(id);
         lot.push({
           id, an: "dispo:" + drole, typ: VERBRAUCH_PRUEF_TYP, prioritaet: "warnung",
@@ -439,4 +439,22 @@ export function aktuelleWoche(weeks = [], heuteIsoTag = "") {
 export function zeileDesMitarbeiters(woche, { maId = "", name = "" } = {}) {
   return ((woche && woche.zeilen) || []).find((z) =>
     (maId && z.maId === maId) || (name && gleicherName(z.name, name))) || null;
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 · AUDIT KRAFTSTOFF (défaut 7, F1 latent) — UN ID PAR
+//  DESTINATAIRE. La boucle sur `KS_SCHAETZ_EMPFAENGER` fabriquait le MÊME
+//  id pour chaque profil : au premier rôle ajouté, `sendeAlle` (qui remplace
+//  par id) n'aurait gardé que la cloche du dernier. Le rôle entre donc dans
+//  l'id, sous son propre préfixe `ks-schaetzung:<semaine>:<rôle>:` (un
+//  balayage par rôle reste possible).
+//  COMPATIBILITÉ : le profil historique « kraftstoff » garde l'id d'hier
+//  (`ks-schaetzung:<semaine>:<maId>`) — aucune cloche vivante ne change
+//  d'identifiant, donc aucune ne repart « neuve » au déploiement. Le
+//  balayage de la semaine (`jeWoche[].praefix`, le préfixe de la SEMAINE)
+//  couvre les deux formes : un ancien id hors soll s'en va comme avant.
+// ------------------------------------------------------------
+const KS_SCHAETZ_HISTORISCH = "kraftstoff";
+export function ksSchaetzPraefixDerRolle(weekTag, drole) {
+  return `${ksSchaetzPraefixDerWoche(weekTag)}${drole}:`;
 }
