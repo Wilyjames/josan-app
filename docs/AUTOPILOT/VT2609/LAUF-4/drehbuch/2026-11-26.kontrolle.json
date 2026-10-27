@@ -636,7 +636,7 @@
     "anker": [
      "pm-aushang-veroeffentlichen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:294 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:301 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-veroeffentlichen",
@@ -714,7 +714,7 @@
     "anker": [
      "pm-aushang-veroeffentlichen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:294 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:301 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-veroeffentlichen",
@@ -824,7 +824,7 @@
     "anker": [
      "pm-aushang-veroeffentlichen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:294 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:301 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-veroeffentlichen",
@@ -36284,7 +36284,7 @@
     "anker": [
      "pm-aushang-veroeffentlichen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:294 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:301 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-veroeffentlichen",
@@ -62669,7 +62669,7 @@
     "anker": [
      "pm-aushang-veroeffentlichen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:294 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/SchwarzesBrett.jsx:301 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.erstellen : ansicht « msgs », chemin « Mitteilungen › Schwarzes Brett › Veröffentlichen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-veroeffentlichen",
