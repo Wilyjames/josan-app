@@ -31,6 +31,7 @@ import {
   tageImZeitraum, hakenTageZurueck,
 } from "./management.js";
 import { lnManagementRepository, logEreignis, TANKBELEG_ZUORDNUNG_QK } from "./managementRepository.js";
+import { lnMonatVerriegeltFuer } from "./managementRepository.js"; // R3.3 (c) : die Monatssperre von « RE setzen ✓ »
 import { lnAnfrageRepository, LNANFRAGE_QK } from "./anfrageRepository.js";
 import { rechnungAbgleich, vorschlaegeAndereWochen, baustellenImZeitraum, baustellenNachAnr } from "./rechnung.js";
 import { rechnungRepository, RECHNUNG_QK } from "./rechnungRepository.js";
@@ -824,7 +825,17 @@ export function useLnManagement(data, week, wi, opts = {}) {
       toast && toast(tt("LN als erhalten markiert — Haken gesetzt ✓"));
     };
 
-    const reSetzen = async (e, on = true) => {
+    // R3.3 (Koordinator-Entscheid c) — « RE setzen ✓ » schrieb direkt in den
+    // Plan, ohne Recht und ohne Monatssperre : auch der Teamleiter ohne
+    // `schreiben.ln` setzte RE, und ein abgeschlossener Monat bekam eine
+    // Rechnungsmarke. Beides gilt jetzt, wie für jede andere LN-Entscheidung.
+    const reSetzen = async (e, on = true, rolle = null, schreibRechte = null) => {
+      if (!darfSchreiben("ln", rolle, schreibRechte)) {
+        toast && toast(tt("Keine Berechtigung"), "err");
+        return null;
+      }
+      const zu = await lnMonatVerriegeltFuer(e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null, e.key);
+      if (zu) { toast && toast(zu, "err"); return null; }
       setHaken(e, "re", on);
       await logEreignis({ aktion: "re_gesetzt", akteur: ref.current.akteur, ref: e.key, details: { baustelle: e.title, on } });
       verlaufQ.refetch();
