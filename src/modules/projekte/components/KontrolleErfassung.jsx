@@ -17,6 +17,8 @@
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx";
 import { prepFile, getFile } from "../../../lib/files.js";
 import {
   erfassungLesen, kraefteVorschlag, fristText, ERFASSUNG, BEWERTUNG_SKALA, PRUEFPUNKTE, BEMERKUNGEN,
@@ -134,11 +136,11 @@ export default function KontrolleErfassung({ dokument, darfSchreiben = false, on
           {e.kraefte.map((r, i) => (
             <li key={"k" + i}>
               {KRAEFTE_SPALTEN.map((sp) => (sp.werte
-                ? <select key={sp.feld} className="inp" aria-label={tt(sp.label)} disabled={!kannAendern}
+                ? <JosanWahl key={sp.feld} className="inp" aria-label={tt(sp.label)} disabled={!kannAendern}
                   value={r[sp.feld]} onChange={(ev) => kraftSetzen(i, sp.feld, ev.target.value)}>
                   <option value="">{tt(sp.label)}</option>
                   {sp.werte.map((w) => <option key={w} value={w}>{tt(w)}</option>)}
-                </select>
+                </JosanWahl>
                 : <input key={sp.feld} className="inp" aria-label={tt(sp.label)} placeholder={tt(sp.label)}
                   disabled={!kannAendern} value={r[sp.feld]} onChange={(ev) => kraftSetzen(i, sp.feld, ev.target.value)} />))}
               {kannAendern && <button type="button" className="btn-ghost" aria-label={tt("Zeile entfernen")}
@@ -168,13 +170,13 @@ export default function KontrolleErfassung({ dokument, darfSchreiben = false, on
           {e.maengel.map((m, i) => (
             <li key={m.id}>
               <b>{tt("Mangel")} {i + 1}</b>
-              <select className="inp" aria-label={tt("Abschnitt")} disabled={!kannAendern} value={m.abschnitt}
+              <JosanWahl className="inp" aria-label={tt("Abschnitt")} disabled={!kannAendern} value={m.abschnitt}
                 onChange={(ev) => mangelSetzen(i, { abschnitt: Number(ev.target.value) })}>
                 {MANGEL_ABSCHNITTE.map((a) => <option key={a} value={a}>{tt("Abschnitt")} {a}</option>)}
-              </select>
+              </JosanWahl>
               <textarea className="inp" rows={2} aria-label={tt("Beschreibung")} placeholder={tt("Beschreibung")}
                 disabled={!kannAendern} value={m.beschreibung} onChange={(ev) => mangelSetzen(i, { beschreibung: ev.target.value })} />
-              <input className="inp" type="date" aria-label={tt("Frist")} disabled={!kannAendern}
+              <DatumFeld className="inp" aria-label={tt("Frist")} disabled={!kannAendern}
                 value={m.frist} onChange={(ev) => mangelSetzen(i, { frist: ev.target.value })} />
               <input className="inp" aria-label={tt("Verantwortlich")} placeholder={tt("Verantwortlich")}
                 disabled={!kannAendern} value={m.verantwortlich} onChange={(ev) => mangelSetzen(i, { verantwortlich: ev.target.value })} />
