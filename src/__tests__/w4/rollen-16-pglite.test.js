@@ -137,11 +137,11 @@ const ERWARTET = {
   "Lohnkosten (aggregiert)": "LSM LSM ––– L–– ––– ––– L–M ––– ––– ––– LS– ––– ––– L–– L–– ––·",
   "Büro-Stunden": "LS– LS– ––– L–– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– L–– ––·",
   "Kraftstoff": "LsM LsM LsM Ls– L–– L–– L–– LsM Ls– Ls– LsMᵗ L–– Ls– L–– L–Mᵗ es·",
-  "Fuhrpark (Führerscheine, Protokolle)": "LSM LSM LS– LSMᵗ LS– LSM LS– LSM LSM LSM LS– LS– LS– LS– LSMᵗ es·",
-  "Notation (Bewertungen, Stellungnahmen)": "LSM LSM LSM LSM LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– es·",
+"Fuhrpark (Führerscheine, Protokolle)": "LSM LSM L–– LSMᵗ L–– L–M L–– L–M LSM LSM L–– L–– L–– L–– L–Mᵗ es·",
+  "Notation (Bewertungen, Stellungnahmen)": "LSM LSM LSM LSM L–– L–– L–– L–– L–– L–– LS– L–– L–– L–– L–– es·",
   "Verlauf (Journal)": "LSM LSM LSM LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LSMᵗ Ls·",
   "Leistungsnachweise": "LSM LSM LSM LS– L–– L–– L–– LS– LS– LS– LS– L–– LSM L–– L–Mᵗ Ls·",
-  "Material": "LSM LSM LSM LSM LS– LS– LS– LS– LS– LS– LS– LSM LS– LS– LSMᵗ Ls·",
+  "Material": "LSM LSM L–M LSM L–– L–– L–– L–– L–– LS– L–– LSM L–– L–– L–Mᵗ Ls·",
   "Unterkunft": "LSM LSM L–M LSM LSM L–M L–– L–– L–– LSM L–– L–– L–– L–– L–Mᵗ L–·",
   "Fahrgemeinschaft": "LSM LSM L–M LSM L–M LSM L–– L–– LSM L–– L–– L–– L–– L–– L–Mᵗ L–·",
   "Projekte & Nachträge": "LSM LSM L–M L–– L–– L–– LSM L–– L–– L–– L–– L–– L–– LSM L–Mᵗ L–·",
@@ -368,13 +368,13 @@ describe("W4 · les 16 rôles contre Release 3.1", () => {
   });
 
   // ---------- les écarts du document, prouvés (passent tant qu'ils existent) ----------
-  it("A1 · mesuré : un profil hors Bereich écrit des clés sans ligne de schreibmatrix", async () => {
-    expect(await schreibtZeile("material", "demo:state:notation")).toBe(true);
+  it("A1 · mesuré : hors Bereich, plus d'écriture sur une clé de la schreibmatrix (7d1bf477a)", async () => {
+    expect(await schreibtZeile("material", "demo:state:notation")).toBe(false);
   });
   // 27.10.2026 — les Bereiche dont le client écrit vraiment la clé (RLS-Schreiben, 12436c2d7) :
   // notation aussi par la Durchführung (bewertungEinmalig) et le plan ; fuhrpark/material aussi par
   // la Verwaltung (mitarbeiterEntfernt) et la cascade Baustelle (plan).
-  it.fails("A1 · hoch : state:notation/fuhrpark/material/anschlaege nur für die schreibenden Bereiche", async () => {
+  it("A1 · hoch : state:notation/fuhrpark/material/anschlaege nur für die schreibenden Bereiche", async () => {
     const BEREICHE = { "state:notation": ["notation", "durchfuehrung", "plan"], "state:fuhrpark": ["fuhrpark", "verwaltung", "plan"],
       "state:material": ["material", "verwaltung", "plan"], "state:anschlaege": ["anschlaege"] };
     const darf = (d, k) => BEREICHE[k].some((b) => SCHREIB_BEREICHE[b].standard.includes(d));
