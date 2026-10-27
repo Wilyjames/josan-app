@@ -3,7 +3,7 @@
 //  JOSAN v15_1 — App principale (Vite)
 //  Couleurs+CSS -> ./styles.js   ·   Traductions -> ./i18n.js
 // ============================================================
-import { tagGeplant, markeSetzen, markenVon } from "../lib/tagMarken.js"; import { zeileUnvollstaendig, UNVOLLSTAENDIG_TEXT } from "../lib/woche.js";   // r35 B3 : la ligne sans nom
+import { tagGeplant, markeSetzen, markenVon } from "../lib/tagMarken.js";
 import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js";
 import { tagDuplizieren, tagUebertragen, zeileInWoche, kastenFortsetzen, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from "../lib/tagDuplizieren.js";
 import { aenderungUebertragen, uebertragbares, zielStand, uebZielTage, UEB_MODUS } from "../lib/aenderungUebertragen.js";
@@ -329,7 +329,7 @@ import { FUNKTIONEN, FUNKTIONS_KATALOG, EINGEBAUTE_CODES, funktionAnzeige, funkt
   // Une SEULE écriture de la règle « abgerechnet prime sur gemeldet », et
   // c'est celle-là : les lectures de ce monolithe qui portaient l'ordre
   // inverse (`gemeldet||abgerechnet`) l'appellent désormais.
-  effektiveZelle } from "../lib/woche.js";
+  effektiveZelle } from "../lib/woche.js"; import { zeileUnvollstaendig, UNVOLLSTAENDIG_TEXT } from "../lib/woche.js";   // r35 B3 : la ligne sans nom
 // ============================================================
 //  UPDATE 1 · 29.09.2026 (clauses 219 et 223) — LE CODE COMBINÉ « 302 SAS/BE ».
 //
@@ -7622,7 +7622,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   //  retirer affaiblirait une porte.
   // ============================================================
   const monatUrteil=(d)=>tagGesperrt(d)
-    ?`${monthLabel(monatVonTag(d))} — ${tt("Monat abgeschlossen: keine Änderung mehr möglich.")}`:"";
+    ?`${monthLabel(monatVonTag(d))} — ${tt("Monat abgeschlossen: keine Änderung mehr möglich.")}`:"";   /* r35 W1 : la Baustelle entière (nom, adresse) et la semaine (+ Baustelle) passent par la MÊME porte — fin de la ligne */ const kastenTage=(bi)=>{const b=week&&week.blocks[bi];const t=[0,1,2,3,4,5,6].filter(d=>b&&((b.titles&&b.titles[d])||tagGeplant(b.days&&b.days[d])));return t.length?t:[0,1,2,3,4,5,6];};const kastenUrteil=(bi)=>{const d=kastenTage(bi).find(tagGesperrt);return d==null?"":monatUrteil(d);};const kastenSperrt=(bi)=>{const d=kastenTage(bi).find(tagGesperrt);return d!=null&&monatSperrt(d);};const wocheSperrt=()=>{const d=[0,1,2,3,4,5,6].find(tagGesperrt);return d!=null&&monatSperrt(d);};
   // A2 : à la LECTURE du planning, réconcilie les absences avec les Zuweisungen
   // vertes — une Zuweisung bestätigt dont le MA est absent (Urlaub/Krank genehmigt
   // ou state:verf 'nein') repasse en « pendeln », planungs_fall documenté et
@@ -8136,7 +8136,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const kastenAngelegt=(idx,d)=>{logEreignis({domaene:"plan",aktion:"kasten_angelegt",ref:week.tag,
     vorher:null,nachher:`Kasten ${idx+1}`,
     details:{woche:week.tag,block:idx,...(d===undefined?{}:{tag:d})}}).catch(()=>{});};
-  const addB=()=>{if(nurLesen)return;
+  const addB=()=>{if(nurLesen)return;if(wocheSperrt())return;   // r35 W1
     // Verrou synchrone (cf. `addLaeuft`, l. ~3263) : le second tap du
     // double-clic voit `true` et repart, il ne crée pas de Kasten jumeau.
     if(addLaeuft.current)return;addLaeuft.current=true;
@@ -8724,7 +8724,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // Kasten qu'il faut pouvoir reprendre.
     finally{loeschLaeuft.current.delete(loeschSchluessel);setLoeschtBi(null);}
   };
-  const setTitle=(bi,val)=>{
+  const setTitle=(bi,val)=>{if(kastenSperrt(bi))return;   // r35 W1
     // L'Ort fait partie du fingerprint de Bestätigung : le renommer fait passer
     // les confirmés en « neu bestätigen » — il faut le leur DIRE (dédup session).
     if(!nurLesen){const b0=week.blocks[bi];
@@ -8770,7 +8770,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const eintrag=namensWache.current.blur(bi,e.target.value,{woche:week&&week.tag,block:bi});
     if(!eintrag||nurLesen)return;
     logEreignis(eintrag).catch(()=>{});};
-  const setAddr=(bi,v)=>{
+  const setAddr=(bi,v)=>{if(kastenSperrt(bi))return;   // r35 W1
     const alt=week&&week.blocks[bi]&&week.blocks[bi].addr;
     mut(w=>{w.blocks[bi].addr=v;});
     // MEME REGLE DE L'AUTRE COTE. Une Baustelle qui demenage perime TOUS les
@@ -8781,7 +8781,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         .catch(e=>console.warn("[distanz] invalidierung",e));
     }};
   const toggleDay=async(bi,d)=>{
-    const b0=week.blocks[bi];const D0=b0&&b0.days[d];if(!b0)return;
+    const b0=week.blocks[bi];const D0=b0&&b0.days[d];if(!b0)return;if(monatSperrt(d))return;   // r35 W1
     const aktiv=!!(tagGeplant(D0));
     if(aktiv&&!nurLesen){
       // Désactiver un jour où des personnes sont posées = les retirer :
@@ -9890,7 +9890,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         <label className="k2-name-edit" title={tt("Baustellen-Name bearbeiten")}>
           <span className="k2-name-label">✎ {tt("Baustellen-Name")}</span>
           <StabilesFeld className="k2-name" placeholder={tt("Baustellen-Name …")} value={title}
-            readOnly={nurLesen} onFocus={e=>titelFokus(bi,e)} onBlur={e=>titelSitzt(bi,e)}
+            readOnly={nurLesen||!!kastenUrteil(bi)} title={kastenUrteil(bi)||undefined} onFocus={e=>titelFokus(bi,e)} onBlur={e=>titelSitzt(bi,e)}
             onChange={e=>setTitle(bi,e.target.value)}/>
         </label>
         {act.length>=2&&<span className="k2-span">{tt(DAYS_S[act[0]])} → {tt(DAYS_S[act[act.length-1]])}</span>}
@@ -9995,7 +9995,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           value={hinweise[hk]||""} readOnly={nurLesen} onChange={e=>{if(!nurLesen)setHinweise({...hinweise,[hk]:e.target.value});}}/></div>
       <div className="k2-strip"><span className="k2-paar"><span className="k2-ic">📍</span>
         <GeduldigesFeld className="k2-in flat" placeholder={tt("Baustellen-Adresse / Ort (für km- & Kraftstoffberechnung) …")}
-          ankerName="kasten-adresse" value={b.addr||""} pruefen={()=>""} onCommit={(v)=>setAddr(bi,v)}/></span>
+          ankerName="kasten-adresse" value={b.addr||""} pruefen={()=>kastenUrteil(bi)} onCommit={(v)=>setAddr(bi,v)}/></span>
         <span className="k2-paar"><span className="k2-ic" title="Rechnungs-Nr. — verteilt die Rechnung des Registers auf diesen Kasten (und alle Kästen mit gleicher Baustelle + A-Nummer)">🧾</span>
         <GeduldigesFeld className="k2-in flat k2-rechnr" placeholder={tt("Rechnungs-Nr. (optional)")}
           ankerName="kasten-rechnr" value={b.rechnr||""} pruefen={()=>{for(let dd0=0;dd0<7;dd0++)if(tagGeplant(b.days[dd0])&&tagGesperrt(dd0))return monatUrteil(dd0);return"";}} onCommit={(v)=>mut(w=>{w.blocks[bi].rechnr=v;})}/></span>
