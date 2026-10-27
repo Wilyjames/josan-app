@@ -22,6 +22,7 @@ export const LESE_RPCS = Object.freeze([
   "glocke_meldungen",
   "eigene_mitarbeiter_id",
   "push_kette_bereit",
+  "baustelle_lohnmonate_gesperrt",   // Baustelle löschen: abgeschlossene Lohnmonate (R3.4 P2)
 ]);
 
 /** Lese-Türen, die im Schema VOLATILE sind, weil der Server beim Lesen ein

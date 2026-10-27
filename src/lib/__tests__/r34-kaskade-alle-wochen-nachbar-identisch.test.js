@@ -12,12 +12,15 @@
 //     der Entwurf des gelöschten Kastens geht mit ;
 //   ④ die Tabellen-Branche läuft VOR dem Lot (die Schlüssel des Nachbarn tragen
 //     dann noch nicht die Nummer des gelöschten Kastens) ;
-//   ⑤ eine unlesbare Woche hält alles an, bevor irgendetwas geschrieben wird.
+//   ⑤ eine unlesbare Woche hält alles an, bevor irgendetwas geschrieben wird ;
+//   ⑦ P2: ein abgeschlossener Lohnmonat (Server-Lese-RPC) wird vor der Frage
+//     genannt, und die Kaskade (auch ohne Schirm, z. B. SaatPanel) bricht vor
+//     ihrer ersten Schreibung ab.
 //  DATEN ERFUNDEN.
 // ============================================================
 import { describe, it, expect, beforeEach, vi } from "vitest";
 
-const reihe = vi.hoisted(() => ({ log: [], wochen: {}, unlesbar: new Set(), geschrieben: [] }));
+const reihe = vi.hoisted(() => ({ log: [], wochen: {}, unlesbar: new Set(), geschrieben: [], zuMonate: [] }));
 
 vi.mock("../storage.js", async (orig) => {
   const echt = await orig();
@@ -37,6 +40,7 @@ vi.mock("../../supabase.js", () => ({
       reihe.log.push("rpc:" + nom);
       if (nom === "baustellen_loeschlauf_oeffnen") return { data: "11111111-2222-3333-4444-555555555555", error: null };
       if (nom === "baustelle_tabellen_loeschen") return { data: { zeilen: 3 }, error: null };
+      if (nom === "baustelle_lohnmonate_gesperrt") return { data: reihe.zuMonate, error: null };
       return { data: null, error: null };
     },
     from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null }) }) }) }),
@@ -44,7 +48,7 @@ vi.mock("../../supabase.js", () => ({
 }));
 
 const { MEM, sGet, sSet, setDemo, setGlobalDemo } = await import("../storage.js");
-const { baustellenLoeschplanAlle, baustelleSidecarsLoeschen, KASKADE_WOCHEN_UNLESBAR } = await import("../baustelleCascade.js");
+const { baustellenLoeschplanAlle, baustellenLoeschplan, baustelleSidecarsLoeschen, KASKADE_WOCHEN_UNLESBAR, KASKADE_LOHNMONAT_ZU } = await import("../baustelleCascade.js");
 
 const W1 = "05.10-11.10.26";   // am Schirm
 const W2 = "12.10-18.10.26";   // außerhalb des Fensters
@@ -68,7 +72,7 @@ const DOKS = [
 beforeEach(async () => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(false); setGlobalDemo(false);
-  reihe.log = []; reihe.geschrieben = []; reihe.unlesbar = new Set();
+  reihe.log = []; reihe.geschrieben = []; reihe.unlesbar = new Set(); reihe.zuMonate = [];
   reihe.wochen = { [W1]: fenster()[0], [W2]: woche(W2, "2026-10-12T00:00:00.000Z", [block(ZIEL, "Kunde Z"), C]) };
   await sSet("state:ln", LN);
   await sSet("state:dokumente", DOKS);
@@ -127,5 +131,19 @@ describe("R3.4 P1 · Kaskade über alle Wochen", () => {
     const plan = await baustellenLoeschplanAlle(fenster(), { weekTag: W1, bi: 1, bis: [1] });
     expect(plan.ausserhalb).toEqual([]);
     expect(plan.refs.map((r) => r.key)).toEqual([`${W1}|1`]);
+  });
+
+  it("⑦ P2 Lohnmonat zu: Stopp vor der Frage, Kaskade bricht vor jeder Schreibung ab", async () => {
+    reihe.zuMonate = ["2026-09"];
+    const plan = await baustellenLoeschplanAlle(fenster(), { weekTag: W1, bi: 1, baustelle: ZIEL });
+    expect(plan.stopp).toContain(KASKADE_LOHNMONAT_ZU);
+    expect(plan.stopp).toContain("2026-09");
+    reihe.log = [];
+    // der SaatPanel-Weg: Plan ohne Schirm-Prüfung, direkt in die Kaskade
+    const e = await baustelleSidecarsLoeschen(baustellenLoeschplan(fenster(), { baustellen: [ZIEL] }), { wer: "saat-panel" })
+      .then(() => null, (x) => x);
+    expect(e && e.verweigert).toBe(true);
+    expect(e.lohnmonate).toEqual(["2026-09"]);
+    expect(reihe.log.filter((x) => x.startsWith("sSet:") || x === "rpc:baustelle_tabellen_loeschen")).toEqual([]);
   });
 });

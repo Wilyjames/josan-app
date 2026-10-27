@@ -196,6 +196,11 @@ export async function baustellenLoeschplanAlle(weeks = [], optionen = {}) {
   const plan = baustellenLoeschplan(quellWochen, optionen);
   plan.quellWochen = quellWochen;
   plan.ausserhalb = ausserhalbWochen.map((w) => w.tag);
+  // P2 : le mois clos se dit AVANT la question (le geste le refuserait aussi).
+  if (nachName) {
+    const zu = await kaskadeLohnmonateGesperrt(plan);
+    if (zu.length) { plan.lohnmonate = zu; plan.stopp = lohnmonatSatz(zu); }
+  }
   return plan;
 }
 
@@ -721,6 +726,35 @@ export async function kaskadeVorpruefung(plan) {
   return fremd;
 }
 
+// ============================================================
+//  R3.4 · 27.10.2026 · P2 — LE MOIS DE PAIE CLOS, LU AU SERVEUR, POUR TOUS
+//  LES APPELANTS. `baustelle_lohnmonate_gesperrt` (20261029165200) rend les
+//  mois clos que la Baustelle touche, sur toutes ses semaines ; la fonction
+//  de suppression refuse de toute façon. Lue ici AVANT l'intention, elle
+//  arrête la cascade avant sa première écriture, et l'écran la nomme avant
+//  la question (`baustellenLoeschplanAlle` → `plan.stopp`). Pas de serveur,
+//  porte absente ou refus de lecture : rien ne se lit ici, la garde de la
+//  fonction serveur reste entière.
+// ============================================================
+export const KASKADE_LOHNMONAT_ZU = "Löschen abgebrochen: abgeschlossener Lohnmonat";
+export async function kaskadeLohnmonateGesperrt(plan) {
+  if (DEMO || istGlobalDemo()) return [];
+  const namen = [...new Set([...((plan && plan.baustellen) || []), plan && plan.baustelle].map(clean).filter(Boolean))];
+  if (!namen.length) return [];
+  const { supabase } = await import("../supabase.js").catch(() => ({}));
+  if (!supabase || typeof supabase.rpc !== "function") return [];
+  const monate = new Set();
+  for (const nom of namen) {
+    try {
+      const { data, error } = await supabase.rpc("baustelle_lohnmonate_gesperrt", { p_baustelle: nom });
+      if (!error && Array.isArray(data)) data.forEach((m) => clean(m) && monate.add(clean(m)));
+    } catch { /* la garde du serveur reste */ }
+  }
+  return [...monate].sort();
+}
+export const lohnmonatSatz = (monate) =>
+  `${KASKADE_LOHNMONAT_ZU} (${monate.join(", ")}). Diese Baustelle hat Einsätze in einem abgeschlossenen Monat; es wurde nichts gelöscht.`;
+
 // R3.4 — LE GESTE EN COURS SE DÉCLARE À LA REPRISE DE CETTE PAGE, ET SE
 //  RETIRE QUOI QU'IL ARRIVE : une cascade qui jette au milieu (coupure) n'est
 //  plus « en cours », sa reprise doit pouvoir la finir (S33 bord 2).
@@ -752,6 +786,12 @@ async function sidecarsLoeschenIntern(plan, { wer = "Disposition", grund = "Baus
     } catch { /* la cloche ne rend pas le refus moins vrai */ }
     const e = new Error(`${KASKADE_FREMDE_DATEN}: ${was}. Bitte erst von ihnen umhängen lassen oder mit deren Recht löschen — es wurde nichts gelöscht.`);
     e.verweigert = true; e.fremd = fremd;
+    throw e;
+  }
+  const zuMonate = await kaskadeLohnmonateGesperrt(plan);   // R3.4 P2 : avant l'intention, pour tout appelant
+  if (zuMonate.length) {
+    const e = new Error(lohnmonatSatz(zuMonate));
+    e.verweigert = true; e.lohnmonate = zuMonate;
     throw e;
   }
   // R3.3 · Inhaber-Entscheid — KASTEN LÖSCHEN DARF LN NICHT UMNUMMERIEREN.
