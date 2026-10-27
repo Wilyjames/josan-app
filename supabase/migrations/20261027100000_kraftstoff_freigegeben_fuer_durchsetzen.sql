@@ -91,6 +91,9 @@ begin
 end
 $$;
 
+-- 27.10.2026 A01 : fonction trigger fermée à authenticated (invariant db-test A01, comme les autres triggers W4).
+revoke all on function public.tankbeleg_freigabe_ziele_pruefen() from public, anon, authenticated;
+
 comment on function public.tankbeleg_freigabe_ziele_pruefen() is
   'Entscheid des Inhabers 27.10.2026 (Kraftstoff 3) : un Tankbeleg dont la demande porte freigegebenFuer ne se rattache qu''aux chantiers de ces Schichten. Juge seulement les rattachements qui changent. Le client tient la même règle (kraftstoff/logic.js freigabeZielFehler).';
 
