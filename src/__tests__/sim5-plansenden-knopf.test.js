@@ -131,8 +131,13 @@ describe("Plan senden ④ — le comportement : un seul fabricant, et pas de ren
   });
 
   it("elle se tait sans droit, sans semaine, ou quand personne n'est planifié", () => {
+    //  27.10.2026 R3.3 (Koordinator-Entscheid, kein neues Recht) : le droit
+    //  d'envoyer est nommé PAR role_permissions — `schreiben.plan`, dont les
+    //  porteurs mesurés sont exactement master/chefin/einsatzleiter
+    //  (r33-schreiben-plan-halter-pglite). La liste figée est partie.
     expect(ZEILE, "le droit d'envoyer est nommé")
-      .toMatch(/\["master", "chefin", "einsatzleiter"\]\.includes/);
+      .toMatch(/hatRecht\("schreiben\.plan", drole\)/);
+    expect(ZEILE).not.toMatch(/\["master", "chefin", "einsatzleiter"\]\.includes/);
     //  24.10.2026 — CETTE LIGNE ÉPINGLAIT `lage.mitFiche.length`, ET LE CODE DIT
     //  MAINTENANT `lage.alle.length`. Ce n'est pas un relâchement : c'est
     //  l'URGENCE KW44 (`bee692b87`, en ligne) — la ligne doit PARAÎntRE quand des

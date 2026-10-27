@@ -22,10 +22,14 @@ import { useMemo } from "react";
 import { tt } from "../../../i18n.js";
 import { DispoFalte } from "./DispoFalten.jsx";
 import { planAnAlleSenden, planSendenLage } from "../planSenden.js";
+import { hatRecht } from "../../../lib/rechte.js";
 
 export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast,
   setMsgs, setWaState, waState, telefon = false }) {
-  const darf = ["master", "chefin", "einsatzleiter"].includes(drole || "");
+  // 27.10.2026 R3.3 (Koordinator-Entscheid, kein neues Recht) : role_permissions
+  // entscheidet — `schreiben.plan`, dessen Halter gemessen genau master, chefin
+  // und einsatzleiter sind (r33-schreiben-plan-halter-pglite). Vorher eine feste Liste.
+  const darf = !!drole && hatRecht("schreiben.plan", drole);
   const lage = useMemo(() => planSendenLage({ week, waState, stammdaten: data && data.stammdaten }),
     [week, waState, data]);
   //  URGENCE KW44, second temps (ordre de Wilfrid, 24.10 au soir) : la garde
