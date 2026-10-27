@@ -21,14 +21,14 @@ import { tt, ttFor } from "../../i18n.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { FUELREQ_KEY } from "../kraftstoff/repository.js";
 import { lnRepository } from "./repository.js";
-import { lnEintraege, lnBilanz, istLnPflichtig, lnKey } from "./logic.js";
+import { lnEintraege, lnBilanz, istLnPflichtig, lnKey, sakraZielKey } from "./logic.js";
 import {
   lnManagementListe, arbeitsliste, pruefliste, mgmtBilanz, sakraQualitaet,
   tankbelegDateien, sakraZiele,
   lnBaustellenboxen, boxenArbeitsliste, boxenBilanz, boxenImZeitraum, boxenNachAnr,
   boxenGleicherBaustelle, boxenNachWoche, verantwortlicheDerBox,
   kaestenImZeitraum, kaestenNachAnr,
-  tageImZeitraum,
+  tageImZeitraum, hakenTageZurueck,
 } from "./management.js";
 import { lnManagementRepository, logEreignis, TANKBELEG_ZUORDNUNG_QK } from "./managementRepository.js";
 import { lnAnfrageRepository, LNANFRAGE_QK } from "./anfrageRepository.js";
@@ -73,7 +73,7 @@ export function useSakraLn(data, name, { onSync } = {}) {
         dateien.push({ fileId, fname: pf.name });
       }
       await lnRepository.einreichen({
-        key: eintrag.key, fileId: dateien[0] && dateien[0].fileId,
+        key: sakraZielKey(eintrag), fileId: dateien[0] && dateien[0].fileId,
         fname: dateien[0] && dateien[0].fname, dateien,
         wer: name, lnId: eintrag.lnId || null,
         zeitraum: zeitraum || eintrag.zeitraum || null,
@@ -89,7 +89,7 @@ export function useSakraLn(data, name, { onSync } = {}) {
     const entfernen = async (eintrag, grund = "") => {
       // 17.09.2026 (Gate Sweep ⑤) — le motif saisi à l'écran voyage jusqu'à la
       // porte : c'est LUI qui refuse un retrait sans raison, pas le bouton.
-      const r = await lnRepository.entfernen({ key: eintrag.key, grund });
+      const r = await lnRepository.entfernen({ key: sakraZielKey(eintrag), grund });
       if (onSyncRef.current) await onSyncRef.current();
       refresh();
       return r;
@@ -201,6 +201,14 @@ export function useLnManagement(data, week, wi, opts = {}) {
     const setHaken = (e, feld, on) => {
       const { updateWeek: uw, wi: w } = ref.current;
       if (uw) uw(w, (ww) => { ww.blocks[e.bi].days[e.d][feld] = on ? "X" : ""; });
+    };
+    // R3.3 — eine zurückgenommene/abgelehnte Entscheidung nimmt den Haken auf
+    // ALLEN Tagen zurück, die `akzeptieren` über den Zeitraum gesetzt hat.
+    const hakenZurueck = (e, rec) => {
+      const { lnState: ls } = ref.current;
+      const tage = hakenTageZurueck(week, e.bi, e.key, rec && rec.zeitraum, ls);
+      if (tage.length) setHakenTage(e.bi, [], tage);
+      else setHaken(e, "ln", false);
     };
     // Attribution Rechnung au Kasten + haken RE sur les jours zählenden du bloc
     // (« le RE se coche sur le chantier ») — même écriture que FinanzenView/LNView v1.
@@ -331,7 +339,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
         monat: e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null,
         baustelle: e.title, wer: ziel, maId: sakraId(ziel), sprache: sakraSprache(ziel),
       });
-      setHaken(e, "ln", false);
+      hakenZurueck(e, e.rec);
       sync(r.ln);
       verlaufQ.refetch();
       toast && toast(tt("Entscheidung zurückgenommen"));
@@ -352,7 +360,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
         monat: e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null,
         baustelle: e.title, wer: ziel, maId: sakraId(ziel), sprache: sakraSprache(ziel),
       });
-      setHaken(e, "ln", false);
+      hakenZurueck(e, e.rec);
       sync(r.ln);
       verlaufQ.refetch();
       toast && toast(tt("Baustelle entfallen — Nachweis wird neu zugeordnet"));
@@ -368,12 +376,15 @@ export function useLnManagement(data, week, wi, opts = {}) {
       try {
         r = await lnManagementRepository.ablehnen({ key: e.key, rec: e.rec, grundId, note,
           akteur: ref.current.akteur, baustelle: e.title, wer: ziel,
-          maId: sakraId(ziel), sprache: sakraSprache(ziel) });
+          maId: sakraId(ziel), sprache: sakraSprache(ziel),
+          // R3.3 — der Tag reist zur Monatssperre (vorher nie : ein Ablehnen
+          // im abgeschlossenen Monat ging durch).
+          datum: e.dd instanceof Date ? isoDay(e.dd) : null });
       } catch (err) {
         toast && toast(String((err && err.message) || err), "err");
         return null;
       }
-      setHaken(e, "ln", false);
+      hakenZurueck(e, e.rec);
       sync(r.ln);
       // L'escalade Teamleiter au 2ᵉ rejet (Wortlaut §14) part aussi du
       // repository — voir ablehnen(). Rien à émettre ici.

@@ -416,6 +416,30 @@ export function deckenderLn(lnState, { tag, bi, dd, key } = {}) {
   return null;
 }
 
+/**
+ *  R3.3 — DER ZEITRAUM, DEN DER SAKRA HOCHLÄDT. Vorher war der Vorschlag
+ *  immer der Tag der Schicht : ein « Korrigieren & neu hochladen » auf einem
+ *  abgelehnten Mo–Fr-Nachweis schrumpfte ihn still auf Mo–Mo, Di–Fr fielen
+ *  zurück auf « angefordert ». Jetzt : die Eingabe, sonst der Zeitraum des
+ *  vorhandenen Nachweises, sonst der Tag ; « von » nach « bis » wird gedreht.
+ */
+export function sakraZeitraum(eintrag, eingabe = {}) {
+  const v = eingabe || {};
+  const z = eintrag && eintrag.rec && eintrag.rec.zeitraum;
+  const std = eintrag && eintrag.dd ? isoDay(eintrag.dd) : null;
+  let von = v.von || (z && z.von) || std;
+  let bis = v.bis || (z && z.bis) || std;
+  if (!von || !bis) return null;
+  if (String(von) > String(bis)) [von, bis] = [bis, von];
+  return { von, bis };
+}
+
+/** R3.3 — die Clé, auf der ein Sakra-Geste wirkt : die des DECKENDEN
+ *  Nachweises, wenn der Tag nur mitgedeckt ist. Sonst lief « entfernen » ins
+ *  Leere (« Upload entfernt », nichts geändert) und « neu hochladen » legte
+ *  einen zweiten Nachweis neben den ersten. */
+export const sakraZielKey = (eintrag) => (eintrag && (eintrag.gedecktVon || eintrag.key)) || null;
+
 export function lnEintraege(data, name, lnState = {}) {
   const eintraege = sakraSchichten(data, name).map((s) => {
     const eigen = lnState[s.key] || null;

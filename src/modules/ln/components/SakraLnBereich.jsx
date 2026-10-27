@@ -8,7 +8,6 @@
 // ============================================================
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { isoDay } from "../../../lib/dates.js";
 import { dateLabel, DAYS_S } from "../../../lib/dates.js";
 // 23.10.2026 · Wortlaut de Wilfrid — « tout ce qui est upload dans l app doit
 // pouvoir etre visible etreouvrable..lorsquon clik dessus ». Le clic sur un
@@ -26,7 +25,7 @@ import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { frage } from "../../../lib/frage.js";
 // S88 — un dépôt de Leistungsnachweis en cours interdit la bascule de build.
 import { eingabeBeginnt } from "../../pwa/neue-version.js";
-import { LN_STATUS_META } from "../logic.js";
+import { LN_STATUS_META, sakraZeitraum } from "../logic.js";
 import { useSakraLn } from "../hooks.js";
 import SakraKanal from "./SakraKanal.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
@@ -67,12 +66,7 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
   // couverte par le Nachweis, par défaut le jour de la Schicht. À
   // l'acceptation, le LN-Management pose le haken sur TOUT ce Zeitraum.
   const [zr, setZr] = useState({}); // { key: { von, bis } }
-  const zeitraumVon = (e) => {
-    const v = zr[e.key] || {};
-    const std = e.dd ? isoDay(e.dd) : null;
-    const von = v.von || std, bis = v.bis || std;
-    return von && bis ? { von, bis } : null;
-  };
+  const zeitraumVon = (e) => sakraZeitraum(e, zr[e.key]);
 
   const dateiWaehlen = async (ev) => {
     const fs = Array.from(ev.target.files || []);
@@ -209,11 +203,11 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
                 <div className="kf-item-z no-print">
                   <span className="fns">{tt("Zeitraum des Nachweises")}:</span>
                   <DatumFeld className="inp mini" readOnly={nurLesen} disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
-                    value={(zr[e.key] && zr[e.key].von) || (e.dd ? isoDay(e.dd) : "")}
+                    value={(zr[e.key] && zr[e.key].von) || (zeitraumVon(e) || {}).von || ""}
                     onChange={(ev) => setZr((s2) => ({ ...s2, [e.key]: { ...(s2[e.key] || {}), von: ev.target.value } }))}/>
                   <span className="fns">→</span>
                   <DatumFeld className="inp mini" readOnly={nurLesen} disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
-                    value={(zr[e.key] && zr[e.key].bis) || (e.dd ? isoDay(e.dd) : "")}
+                    value={(zr[e.key] && zr[e.key].bis) || (zeitraumVon(e) || {}).bis || ""}
                     onChange={(ev) => setZr((s2) => ({ ...s2, [e.key]: { ...(s2[e.key] || {}), bis: ev.target.value } }))}/>
                   {e.rec && e.rec.zeitraum && <span className="fns">({tt("eingereicht")}: {e.rec.zeitraum.von} → {e.rec.zeitraum.bis})</span>}
                 </div>}
