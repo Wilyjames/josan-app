@@ -377,6 +377,11 @@ export const KV_SPIEGEL = Object.freeze({
   geo: { quelle: "kv:geo:<empreinte>", tabelle: "geo_cache", migration: "20261027010900_kvs_geo.sql" },
   geoadr: { quelle: "kv:geoadr:<empreinte>", tabelle: "geo_cache", migration: "20261027010900_kvs_geo.sql" },
   route: { quelle: "kv:route:<empreinte>", tabelle: "geo_cache", migration: "20261027010900_kvs_geo.sql" },
+  dokumentationen: { quelle: "kv:state:dokumentationen", tabelle: "dokumentationen", migration: "20261027011000_kvs_dokumentationen.sql" },
+  lohnkonfig: { quelle: "kv:state:lohnkonfig", tabelle: "lohn_konfig", migration: "20261027011100_kvs_lohn.sql" },
+  lohnabschluss: { quelle: "kv:state:lohnabschluss", tabelle: "lohn_abrechnungsstand", migration: "20261027011100_kvs_lohn.sql" },
+  lohnklaerung: { quelle: "kv:state:lohnklaerung", tabelle: "lohn_klaerungsfaelle", migration: "20261027011100_kvs_lohn.sql" },
+  lohnkosten: { quelle: "kv:state:lohnkosten", tabelle: "lohnkosten_kv_perioden", migration: "20261027011200_kvs_lohnkosten.sql" },
   // ↑ Lot 4 — fin
 });
 

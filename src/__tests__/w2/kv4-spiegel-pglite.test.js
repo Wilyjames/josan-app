@@ -134,6 +134,61 @@ const FAELLE = [
       expect((await eins("select count(*)::int n from public.notifications")).n).toBe(0);
     },
   },
+  {
+    dom: "dokumentationen", key: "state:dokumentationen", tabelle: "dokumentationen",
+    zaehle: "select count(*)::int n from public.dokumentationen where daten is not null",
+    a: { zaehler: { "2026|EL": 2 }, eintraege: [
+      { id: "DOK-2026-EL-0001-v1", nummer: "DOK-2026-EL-0001", version: 1, schluesselLinie: "einsatzleitung|monat|2026-10||",
+        abteilungId: "einsatzleitung", art: "monat", schluessel: "2026-10", fingerprint: "f1", unterschied: ["Version 1"],
+        gliederung: { Kopf: 2 }, erstelltAm: "2026-10-27T08:00:00Z", stand: "vorlaeufig", titel: "T" },
+      { id: "DOK-2026-EL-0002-v1", nummer: "DOK-2026-EL-0002", version: 1, schluesselLinie: "einsatzleitung|woche|KW43||",
+        abteilungId: "einsatzleitung", art: "woche", schluessel: "KW43", fingerprint: "f2" },
+    ] },
+    b: { zaehler: { "2026|EL": 2 }, eintraege: [
+      { id: "DOK-2026-EL-0001-v1", nummer: "DOK-2026-EL-0001", version: 1, schluesselLinie: "einsatzleitung|monat|2026-10||",
+        abteilungId: "einsatzleitung", art: "monat", schluessel: "2026-10", fingerprint: "f1", unterschied: ["Version 1"],
+        gliederung: { Kopf: 2 }, erstelltAm: "2026-10-27T08:00:00Z", stand: "endgueltig", titel: "T", dateiId: "doku-1" },
+    ] },
+    n: [2, 1], illisible: "{\"eintraege\": 5}",
+    pruefe: async () => {
+      expect(await eins("select stand, unterschied, abteilung_id from public.dokumentationen where kv_id = 'DOK-2026-EL-0001-v1'"))
+        .toMatchObject({ stand: "vorlaeufig", unterschied: ["Version 1"], abteilung_id: "einsatzleitung" });
+      expect((await eins("select count(*)::int n from public.dokumentation_nummernkreise where kuerzel = 'EL'")).n).toBe(0);
+    },
+  },
+  {
+    dom: "lohnkonfig", key: "state:lohnkonfig", tabelle: "lohn_konfig",
+    zaehle: "select count(*)::int n from public.lohn_konfig where daten is not null",
+    a: { rundung: "viertel", nurBestaetigt: true, zielStundenWoche: 40, ausfallBezahltZuschlaege: false },
+    b: { rundung: "halb", nurBestaetigt: true, zielStundenWoche: 40, ausfallBezahltZuschlaege: false },
+    n: [4, 4], illisible: "[1]",
+    pruefe: async () => expect((await eins("select wert from public.lohn_konfig where schluessel = 'zielStundenWoche'")).wert).toBe(40),
+  },
+  {
+    dom: "lohnabschluss", key: "state:lohnabschluss", tabelle: "lohn_abrechnungsstand",
+    zaehle: "select count(*)::int n from public.lohn_abrechnungsstand where daten is not null",
+    a: { "2026-10": { ma1: "2026-10-30T10:00:00Z", ma2: "2026-10-30T10:05:00Z" } },
+    b: { "2026-10": { ma1: null } },
+    n: [2, 1], illisible: "[1]",
+    pruefe: async () => expect(await eins("select monat, abgerechnet from public.lohn_abrechnungsstand where mitarbeiter_ref = 'ma2'"))
+      .toMatchObject({ monat: "2026-10", abgerechnet: true }),
+  },
+  {
+    dom: "lohnklaerung", key: "state:lohnklaerung", tabelle: "lohn_klaerungsfaelle",
+    zaehle: "select count(*)::int n from public.lohn_klaerungsfaelle where daten is not null",
+    a: [{ id: "k1", nummer: "1", monat: "2026-10", name: "Anna Probe", grund: "Stunden fehlen", status: "Klärung erforderlich", frist: "2026-11-05" },
+      { id: "k2", nummer: "2", monat: "2026-10", name: "Bert Probe", grund: "Zuschlag" }],
+    b: [{ id: "k1", nummer: "1", monat: "2026-10", name: "Anna Probe", grund: "Stunden fehlen", status: "Frage gesendet", frage: "?" }],
+    n: [2, 1],
+    pruefe: async () => expect(await eins("select nummer, frist, status from public.lohn_klaerungsfaelle where source_key = 'state:lohnklaerung|k1'"))
+      .toMatchObject({ nummer: 1, status: "Klärung erforderlich" }),
+  },
+  {
+    dom: "lohnkosten", key: "state:lohnkosten", tabelle: "lohnkosten_kv_perioden",
+    a: { "2026-09": { "Baustelle A": 120000, _ts: "2026-10-01T00:00:00Z" }, "2026-10": { "Baustelle A": 5000 } },
+    b: { "2026-10": { "Baustelle A": 7000 } },
+    n: [2, 1], spalte: ["stand", "2026-10-01T00:00:00Z"], illisible: "[1]",
+  },
   ...[["geo", "geo:0766eb320b6a12e6", { lat: 49.0, lon: 8.4 }, { lat: 49.1, lon: 8.4 }],
     ["geoadr", "geoadr:bda36b0d", { strasse: "Weg", hausnummer: "1", plz: "76131", ort: "K", punkt: { lat: 49, lon: 8 } }, { strasse: "Weg", plz: "76131" }],
     ["route", "route:44b874df", 12.5, 13]].map(([dom, key, a, b]) => ({
@@ -260,6 +315,14 @@ describe("Plan KV · lot 4 · le déclencheur", () => {
     await kv("state:akten", { eintraege: [] });
     expect((await eins("select count(*)::int n from public.psa_quittungen where einsatz_ref = 'hand-1'")).n).toBe(1);
     expect((await eins("select count(*)::int n from public.akten where nummer = 'AKTE-2026-0999'")).n).toBe(1);
+  });
+
+  it("une entrée que la table refuse est notée, les autres passent, la parité le dit", async () => {
+    const vorher = await fehler("lohnkonfig");
+    await kv("state:lohnkonfig", { rundung: "viertel", nurBestaetigt: false, zielStundenWoche: 38, ausfallBezahltZuschlaege: true, neuerSchalter: 1 });
+    expect(await fehler("lohnkonfig")).toBe(vorher + 1);
+    expect((await eins("select wert from public.lohn_konfig where schluessel = 'zielStundenWoche'")).wert).toBe(38);
+    expect(await paritaet("lohnkonfig")).toMatchObject({ fehlt: 1, abweichend: 0 });
   });
 
   it("une clé effacée du KV emporte ses lignes", async () => {

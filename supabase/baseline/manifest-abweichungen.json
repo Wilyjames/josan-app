@@ -420,11 +420,7 @@
       "koerper:kvs_notifstatus(p_alt text, p_neu text, p_version bigint, p_key text)",
       "koerper:kvs_notifstatus_eintraege(p_text text)",
       "koerper:kvs_notifstatus_lesbar(p_text text)",
-      "koerper:kvs_notifstatus_paritaet()",
-      "spalte:akten.daten",
-      "spalte:notification_quittungen.daten",
-      "spalte:psa_quittungen.daten",
-      "spalte:wochenplan_versand.daten"
+      "koerper:kvs_notifstatus_paritaet()"
     ],
     "20261027010900": [
       "funktion:kv_lesbar_json(p_text text)",
@@ -438,12 +434,65 @@
       "koerper:kvs_geo_cache_paritaet(p_domaene text, p_praefix text)",
       "koerper:kvs_geo_paritaet()",
       "koerper:kvs_geoadr_paritaet()",
-      "koerper:kvs_route_paritaet()",
+      "koerper:kvs_route_paritaet()"
+    ],
+    "20261027011000": [
+      "funktion:kvs_dokumentationen(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_dokumentationen_paritaet()",
+      "koerper:kvs_dokumentationen(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_dokumentationen_paritaet()"
+    ],
+    "20261027011100": [
+      "funktion:kvs_lohnabschluss(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_lohnabschluss_paritaet()",
+      "funktion:kvs_lohnklaerung(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_lohnklaerung_paritaet()",
+      "funktion:kvs_lohnkonfig(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_lohnkonfig_paritaet()",
+      "koerper:kvs_lohnabschluss(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_lohnabschluss_paritaet()",
+      "koerper:kvs_lohnklaerung(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_lohnklaerung_paritaet()",
+      "koerper:kvs_lohnkonfig(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_lohnkonfig_paritaet()"
+    ],
+    "20261027011200": [
+      "constraint:lohnkosten_kv_perioden.lohnkosten_kv_perioden_pkey",
+      "funktion:kvs_lohnkosten(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_lohnkosten_paritaet()",
+      "index:lohnkosten_kv_perioden_pkey",
+      "koerper:kvs_lohnkosten(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_lohnkosten_paritaet()",
+      "policy:lohnkosten_kv_perioden.lohnkosten_kv_perioden_lesen",
+      "recht:lohnkosten_kv_perioden anon",
+      "recht:lohnkosten_kv_perioden authenticated",
+      "recht:lohnkosten_kv_perioden service_role",
+      "spalte:akten.daten",
       "spalte:akten.kv_version",
+      "spalte:dokumentationen.daten",
+      "spalte:dokumentationen.kv_version",
       "spalte:geo_cache.kv_version",
+      "spalte:lohn_abrechnungsstand.daten",
+      "spalte:lohn_abrechnungsstand.kv_version",
+      "spalte:lohn_klaerungsfaelle.daten",
+      "spalte:lohn_klaerungsfaelle.kv_version",
+      "spalte:lohn_konfig.daten",
+      "spalte:lohn_konfig.kv_version",
+      "spalte:lohnkosten_kv_perioden.daten",
+      "spalte:lohnkosten_kv_perioden.eintrag_id",
+      "spalte:lohnkosten_kv_perioden.kv_version",
+      "spalte:lohnkosten_kv_perioden.periode",
+      "spalte:lohnkosten_kv_perioden.quelle",
+      "spalte:lohnkosten_kv_perioden.stand",
+      "spalte:lohnkosten_kv_perioden.teil",
+      "spalte:lohnkosten_kv_perioden.updated_at",
+      "spalte:notification_quittungen.daten",
       "spalte:notification_quittungen.kv_version",
+      "spalte:psa_quittungen.daten",
       "spalte:psa_quittungen.kv_version",
-      "spalte:wochenplan_versand.kv_version"
+      "spalte:wochenplan_versand.daten",
+      "spalte:wochenplan_versand.kv_version",
+      "tabelle:lohnkosten_kv_perioden"
     ]
   }
 }
