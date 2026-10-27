@@ -15,7 +15,7 @@ import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { uid } from "../../../lib/format.js";
 import { useAnschlaege } from "../hooks.js";
-import { ZIELGRUPPEN, anschlagEmpfaenger, leserTokens, sichtbarFuer, istGueltig } from "../logic.js";
+import { ZIELGRUPPEN, anschlagEmpfaenger, leserTokens, sichtbarFuer, istGueltig, gueltigBisVorbei } from "../logic.js";
 
 function zielgruppeLabel(z) {
   if (!z || z === "alle") return tt("Alle");
@@ -97,6 +97,13 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
   //  04.09.2026 — R7 · une signature posée par erreur se retire (même geste,
   //  même mot et même motif obligatoire que côté Mitarbeiter,
   //  MaAnschlaege.jsx l.39). Elle n'existait que sur le téléphone.
+  // R3.3 — die Bestätigung, die die Porte ablehnt (Recht aus der Matrix
+  // genommen, Kollision erschöpft), sagt es : vorher lief der Fehler
+  // ungefangen ins Leere und der Knopf tat schlicht nichts.
+  const lesen = async (a) => {
+    try { await an.alsGelesen(a.id); }
+    catch (e) { toast && toast(tt((e && e.message) || "Speichern fehlgeschlagen"), "err"); }
+  };
   const zurueckziehen = async (a) => {
     const r = await frage({
       titel: tt("Lesebestätigung zurücknehmen?"), text: a && a.titel,
@@ -136,6 +143,13 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
   //  réseau obligerait à tout retaper, alors que le geste est à reprendre.
   const erstellen = async () => {
     if (!titel.trim() && !text.trim()) { toast && toast(tt("Bitte Titel oder Text eingeben"), "warn"); return; }
+    // R3.3 (Koordinator-Entscheid) — ein « Gültig bis » in der Vergangenheit
+    // beim ANLEGEN : der Aushang ginge an alle hinaus und wäre sofort für alle
+    // Leser unsichtbar. Warnen und bestätigen lassen (Bearbeiten : wie bisher).
+    if (gueltigBisVorbei(gueltigBis) && !await frage({ gefahr: true,
+      titel: tt("„Gültig bis“ liegt in der Vergangenheit"), text: gueltigBis,
+      details: tt("Der Aushang wäre sofort für alle Leser unsichtbar. Trotzdem veröffentlichen?"),
+      okLabel: tt("Trotzdem veröffentlichen") })) return;
     setBusy(true);
     try {
       await an.erstellen({
@@ -428,7 +442,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                                 que s'il est visé. Un avis sans destinataire du
                                 tout le dit en clair, au lieu d'un « 0 » muet. */}
                             {gesamt ? `${b.gelesen}/${gesamt} ${tt("gelesen")}` : ""}
-                            {gesamtDispo ? `${gesamt ? " · " : ""}${b.dispo}/${gesamtDispo} ${tt("Disposition")}` : ""}
+                            {gesamtDispo ? `${gesamt ? " · " : ""}${an.dispoGelesen ? an.dispoGelesen(a.id) : b.dispo}/${gesamtDispo} ${tt("Disposition")}` : ""}
                             {!gesamt && !gesamtDispo ? tt("Niemand angesprochen") : ""}</span>
                       )}
                       {/* S62 — ET SA PROPRE SIGNATURE, s'il est visé. Le bilan
@@ -444,7 +458,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                                 <button className="linkbtn" title={tt("Lesebestätigung zurücknehmen")}
                                   onClick={() => zurueckziehen(a)}>↩</button>
                               </>
-                            : <button className="linkbtn" onClick={() => an.alsGelesen(a.id)}>{tt("gelesen & verstanden ✓")}</button>)}
+                            : <button className="linkbtn" onClick={() => lesen(a)}>{tt("gelesen & verstanden ✓")}</button>)}
                     </div>
                     {/* ============================================================
                         04.09.2026 — R7 · ON NOMME CEUX QUI N'ONT PAS SIGNÉ.

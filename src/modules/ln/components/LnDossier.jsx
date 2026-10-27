@@ -48,7 +48,7 @@
 import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
-import { clean } from "../../../lib/format.js";
+import { clean, euroOderStrich } from "../../../lib/format.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import { pdfAnsehen } from "../../../lib/dokument/geraet.js";
 import { datumDeutsch } from "../../../lib/lnw.js";
@@ -362,6 +362,14 @@ export default function LnDossier({
                     {dossier.rechnung.nummern.length
                       ? dossier.rechnung.nummern.join(", ")
                       : <span className="lnd-offen">{tt(dossier.rechnung.hinweis)}</span>}
+                    {(dossier.rechnung.gutschriften || []).map((g) => (
+                      <div key={g.nummer} data-anker="lnd-gutschrift">
+                        {tt("Gutschrift")} {g.nummer}
+                        {g.betrag != null ? ` · ${euroOderStrich(g.betrag)}` : ""}
+                        {" · "}{g.bezug.length
+                          ? `${tt("zu Rechnung")} ${g.bezug.join(", ")}`
+                          : tt("Ursprungsrechnung unbekannt")}
+                      </div>))}
                   </dd></div>
                 <div className="lnd-paar"><dt>{tt("Monate")}</dt>
                   <dd className="lnd-mono">{dossier.zeitraum && dossier.zeitraum.monate.length

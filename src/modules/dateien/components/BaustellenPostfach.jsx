@@ -601,7 +601,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
                 onClick={addRechnung}>{busy ? tt("…") : "🧾 " + tt("Rechnung zuordnen")}</button>
               {!nr && <span className="fns">🚫 {tt("Zuerst eine Rechnungs-Nr. wählen")}</span>}
             </>
-          ) : <span className="fns">{tt("Kein Rechnungsausgang geladen — Registre importieren (Finanzen).")}</span>}
+          ) : <span className="fns">{tt("Kein Rechnungsausgang geladen — Register importieren (Finanzen).")}</span>}
         </div>
       )}
 

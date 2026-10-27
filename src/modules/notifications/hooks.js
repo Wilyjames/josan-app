@@ -9,6 +9,7 @@ import { queryClient } from "../../data/queryClient.js";
 import { subscribeBroadcast } from "../../data/broadcast.js";
 import { kanalZustand } from "../../lib/kanalstatus.js";
 import { notificationsRepository, notifKey } from "./repository.js";
+import { lesemarkierungAbfrage } from "./lesemarkierungOffen.js";
 
 // ------------------------------------------------------------
 //  09.10.2026 · Wortlaut 526 ② — « la cloche n est pas echtzeit ».
@@ -46,8 +47,10 @@ export async function glockeVorab(qc, key, patch, nur = null) {
  * {art:'ma', id}) + actions. `userId` (uuid profil) branche le topic
  * Broadcast privé `user:{id}` → invalidation debouncée 500 ms.
  */
-export function useNotifications(who, { userId } = {}) {
+export function useNotifications(who, { userId, lesemarkierung = false } = {}) {
   const key = notifKey(who);
+  // r33 · Etappe 3 — gibt es einen „Alle gelesen“-Lot zum Zurücknehmen? (lesemarkierungOffen.js)
+  const lm = useQuery(lesemarkierungAbfrage(who, lesemarkierung));
   const q = useQuery({
     queryKey: ["notifications", key],
     queryFn: () => notificationsRepository.list(who),
@@ -64,7 +67,8 @@ export function useNotifications(who, { userId } = {}) {
   }, [userId, key]);
 
   return useMemo(() => {
-    const refresh = () => queryClient.invalidateQueries({ queryKey: ["notifications", key] }).then(() => {}, (e) => console.warn("[glocke] Auffrischung", e));
+    const refresh = () => Promise.all([queryClient.invalidateQueries({ queryKey: ["notifications", key] }),
+      queryClient.invalidateQueries({ queryKey: ["notifications", "lesemarkierung-offen"] })]).then(() => {}, (e) => console.warn("[glocke] Auffrischung", e));
     // Wortlaut 532 : en mode table, la relecture de la liste part au serveur
     // (3 162 avis pour l'Administrator du staging, quatre pages) ; le magasin
     // la rendait de sa mémoire. Sans ceci, « Zur Kenntnis genommen » restait
@@ -82,6 +86,7 @@ export function useNotifications(who, { userId } = {}) {
       // Wortlaut 531 : une liste vraiment LUE (pas le vide du chargement ni
       // celui d'une erreur) — la cloche ne juge une arrivée que sur elle.
       bereit: q.data !== undefined,
+      lesemarkierungOffen: lm.data === true,
       fehler: q.error || null,
       refresh,
       markGelesen: (id) => geste((n) => ({ gelesen_am: n.gelesen_am || jetzt() }), id,
@@ -120,7 +125,7 @@ export function useNotifications(who, { userId } = {}) {
     };
     // key résume `who` (art+id) — l'objet inline peut changer d'identité à chaque rendu.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q.data, q.isLoading, q.error, key]);
+  }, [q.data, q.isLoading, q.error, key, lm.data]);
 }
 
 // `useUnreadCount` a été RETIRÉ le 08.08 (inventaire des fonctions jamais

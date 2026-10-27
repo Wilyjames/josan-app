@@ -12,7 +12,7 @@
 //  Rien n'est décidé ici : chaque constat porte une EMPFEHLUNG, et
 //  l'attribution reste validée par le Fuhrpark (§4.1 in fine).
 // ============================================================
-import { clean, euro } from "../../lib/format.js";
+import { clean, euro, anzahlText } from "../../lib/format.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -94,7 +94,7 @@ export function fahrzeugEffizienz(fahrzeug, daten = {}, regeln = null, { sitzeFn
 
   const stillstand = +d.stillstandTage || 0;
   if (stillstand > 0 && periodeTage > 0 && stillstand / periodeTage > 0.2)
-    add(-15, `${stillstand} Tage stillgelegt oder in der Werkstatt`);
+    add(-15, `${anzahlText(stillstand, "Tag", "Tage")} stillgelegt oder in der Werkstatt`);
 
   const summe = punkte.reduce((s, x) => s + x.p, 0);
   const stufe = summe >= 40 ? "wirtschaftlich" : summe >= 10 ? "in_ordnung"

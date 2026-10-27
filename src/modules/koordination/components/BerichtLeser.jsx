@@ -327,7 +327,11 @@ export default function BerichtLeser({
 
   const aufgabeNeu = async () => {
     if (!onAufgabeNeu || !vorlage) return;
-    try { await onAufgabeNeu(vorlage); melde(""); }
+    // R3.3 — le lecteur qui pose la tâche en est le demandeur : sans lui,
+    // la Rückmeldung « erledigt » ne remonterait à personne.
+    const auftrag = clean(drole) && !vorlage.zugewiesenVon
+      ? { ...vorlage, zugewiesenVon: clean(drole) } : vorlage;
+    try { await onAufgabeNeu(auftrag); melde(""); }
     catch (e) { melde(tt(e && e.message ? e.message : "Keine Berechtigung")); }
   };
   const aufgabeHaengen = async () => {

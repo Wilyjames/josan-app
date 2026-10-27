@@ -13296,7 +13296,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    ============================================================ */
 .lnd{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
 .lnd-kopf-t{min-width:0}
-.lnd-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.lnd-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2)} .lnd-gutschrift{margin-top:var(--sp-1);font-size:var(--fs-sm);color:var(--tx-muted)}
 
 /* LA BALANCE DE LA FILE. Chaque marque montre ce qu elle retiendrait
    SEULE ; un etat inconnu se compte a part, jamais range dans un voisin. */

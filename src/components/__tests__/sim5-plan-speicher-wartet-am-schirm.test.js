@@ -103,8 +103,9 @@ describe("SIM5 T5 · l'écran de boot porte l'attente (App.jsx, 1:1)", () => {
   it("④ la ligne du sous-titre de boot (l.3039) porte <PlanSpeicherWartet/>, à la même place", () => {
     expect(APP[3038]).toMatch(/^\s*<div className="boot-sub">\{tt\("wird geladen"\)\}<\/div><PlanSpeicherWartet\/>/);
   });
+  // 27.10.2026 R3.3 (Perf, planFolger nach Plan-Schreiben) : la même ligne importe en plus planGeschriebenAbonnieren — le fait gardé (l.377, PlanSpeicherWartet à la même place) ne bouge pas.
   it("④ l'import vit sur la ligne de l'import du repository du plan (l.377), à la même place", () => {
-    expect(APP[376]).toMatch(/^import \{ planungRepository, planBasisUebernehmen, istRechtRefus \} from "\.\.\/data\/repositories\/planung\.js"; import PlanSpeicherWartet from "\.\.\/components\/PlanSpeicherWartet\.jsx";/);
+    expect(APP[376]).toMatch(/^import \{ planungRepository, planBasisUebernehmen, istRechtRefus, planungBackendBereit, wochenLesen(?:, \w+)* \} from "\.\.\/data\/repositories\/planung\.js"; import PlanSpeicherWartet from "\.\.\/components\/PlanSpeicherWartet\.jsx";/);
   });
 });
 

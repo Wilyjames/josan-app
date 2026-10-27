@@ -15,7 +15,7 @@ import { clean, euroOderStrich } from "../../../lib/format.js";
 import { DAYS_S, dateLabel } from "../../../lib/dates.js";
 import { manuellGrundLabel, vorschlagListe, manuellListe, zugeordnetListe, abgelehntListe, offenListe,
   ausgangNummern, baustellenImZeitraum, rechnungZeitraum, zeitraumAlsTage,
-  anrDerWoche, baustellenNachAnr } from "../rechnung.js";
+  anrDerWoche, baustellenNachAnr, rechnungAuswahl } from "../rechnung.js";
 import { wochenTage } from "../management.js";
 
 function Sec({ n, t, sub, children }) {
@@ -90,8 +90,10 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
     }
     setZrVon(wTage[0] ? wTage[0].d : null);
     setZrBis(wTage.length ? wTage[wTage.length - 1].d : null);
+    // R3.3 : la semaine par sa clé, pas par l'objet — chaque relecture du plan
+    // rend un objet neuf et effaçait le Von/Bis que le Manager venait de choisir.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [zrNr, week]);
+  }, [zrNr, week ? week.tag : ""]);
 
   const covered = (zrVon != null && zrBis != null) ? baustellenImZeitraum(week, zrVon, zrBis) : [];
   // Betroffene Baustellen im Modus 'anr' (A-Nummer, éventuellement ∩ Zeitraum).
@@ -132,8 +134,8 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
 
   const startPick = (e) => {
     setPickFor(e.key);
-    const first = (e.kandidaten && e.kandidaten[0]) || null;
-    setPickNr(first ? clean(first.nr) : "");
+    // R3.3 : la présélection n'est jamais une facture stornée.
+    setPickNr(rechnungAuswahl(e, alleRows).vorwahl);
   };
   const sendPick = async (e) => {
     if (!pickNr) return toast && toast(tt("Bitte eine Rechnung wählen"), "warn");
@@ -172,12 +174,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
   };
 
   // Sélecteur : d'abord les candidats de la Baustelle, puis tout le registre.
-  const optionsFor = (e) => {
-    const kandNr = new Set((e.kandidaten || []).map((r) => clean(r.nr)));
-    const kand = (e.kandidaten || []);
-    const rest = alleRows.filter((r) => !kandNr.has(clean(r.nr)));
-    return { kand, rest };
-  };
+  const optionsFor = (e) => rechnungAuswahl(e, alleRows);
 
   if (!rechnreg || !rechnreg.stand)
     return <div className="hint">{tt("Noch kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen. Ohne Register kann keine Rechnung automatisch erkannt werden.")}</div>;

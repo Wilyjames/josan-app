@@ -20,4 +20,6 @@ export {
   offeneLesebestaetigungen,
   ZIELGRUPPEN, ZIELGRUPPE_ALLE,
   brettMigrationErlaubt,
+  // R3.3 — Signatur je Person : la clé de lecture du bureau.
+  dispoLeser,
 } from "./logic.js";

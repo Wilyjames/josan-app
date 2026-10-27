@@ -57,6 +57,17 @@ async function alleAuthKonten(admin: { auth: { admin: { listUsers: (o: { page: n
 const normalizeEmail = (value: unknown) => String(value || "").trim().normalize("NFKC").toLowerCase();
 const isValidEmail = (value: string) => value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
+// ---- kontoTor (r33 · Etappe 3) — reine Entscheidung, ohne Typen: der Test
+//      src/modules/verwaltung/__tests__/r33-e3-admin-accounts-qm-liest.test.js liest sie aus dieser Datei.
+export const LESE_AKTIONEN: string[] = ["list"];
+export function kontoTor({ action, isAdmin, darfEinladen, darfLesen }:
+  { action: string; isAdmin: boolean; darfEinladen: boolean; darfLesen: boolean }): "ok" | "403" {
+  if (isAdmin || darfEinladen) return "ok";
+  if (darfLesen && LESE_AKTIONEN.includes(action)) return "ok";
+  return "403";
+}
+// ---- /kontoTor
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ error: "POST attendu" }, 405);
@@ -139,7 +150,15 @@ Deno.serve(async (req) => {
     // n°2 : la porte etroite de la Verwaltung juge la meme chose — un compte
     // desactive n'invite pas davantage qu'il n'administre.
     if (!ichBinAktiv) return json({ error: "Dieses Konto ist deaktiviert." }, 403);
-    if (!isAdmin && !darfEinladen)
+    // r33 · Etappe 3 (Koordination, Entscheid a) — QM LIEST, SCHREIBT NICHT.
+    // System-Health (DiagnoseView) liest die Zugangsliste; QM hat die Ansicht
+    // seit 20261028030300 („alles lesend“) und bekam hier 403. Die LESENDE
+    // Aktion öffnet sich über das bestehende Recht `ansicht.diagnose`
+    // (Administrator, QM) — NICHT über `ansicht.konto`, das jedes Dispo-Profil
+    // trägt. Jede schreibende Aktion bleibt bei isAdmin / der Verwaltungs-Tür.
+    const darfLesen = LESE_AKTIONEN.includes(action) && prof?.role === "disposition"
+      && await rechtFuer("ansicht.diagnose", meineRollen.some((r) => r === "master"));
+    if (kontoTor({ action, isAdmin, darfEinladen, darfLesen }) !== "ok")
       return json({ error: `Keine Berechtigung (role=${prof?.role ?? "null"}, drole=${prof?.drole ?? "null"}, uid=${u.user.id})` }, 403);
     // Ce profil-là n'invite QUE des Mitarbeiter. Le refus NOMME la limite —
     // un 403 nu se lit comme une panne de session.
@@ -331,8 +350,35 @@ Deno.serve(async (req) => {
             userId: inv!.user.id, aufraeumen: wegFehler.message }, 500);
         return json({ error: pErr.message, grund: "profil_abgelehnt", zurueckgenommen: true }, 400);
       }
+      // ============================================================
+      //  27.10.2026 · r33 — L'ADRESSE CORRIGÉE NE LAISSE PLUS UN SECOND
+      //  COMPTE SUR LA MÊME FICHE.
+      //
+      //  Une invitation partie à une adresse mal tapée reste un compte
+      //  NON confirmé, lié à la fiche. Quand la Verwaltung corrige l'e-mail
+      //  et invite à nouveau, la fiche portait DEUX comptes — et l'ancien,
+      //  jamais réclamé, restait une porte ouverte sur la fiche pour qui
+      //  lirait un jour ce courriel égaré. On retire donc ici les comptes de
+      //  la MÊME fiche, d'une AUTRE adresse, JAMAIS confirmés. Un compte
+      //  confirmé n'est jamais touché : il appartient à quelqu'un qui s'est
+      //  déjà connecté, et le retirer est le geste `delete` (Master/Chefin).
+      // ============================================================
+      let ersetzt = 0;
+      if (role === "mitarbeiter" && mitarbeiter_id) {
+        const { data: alte } = await admin.from("profiles").select("id,email")
+          .eq("mitarbeiter_id", mitarbeiter_id).neq("id", inv!.user.id);
+        for (const alt of alte || []) {
+          if (normalizeEmail(alt.email) === email) continue;
+          const { data: au } = await admin.auth.admin.getUserById(alt.id);
+          if (!au?.user || au.user.email_confirmed_at || au.user.last_sign_in_at) continue;
+          const { error: pWeg } = await admin.from("profiles").delete().eq("id", alt.id);
+          if (pWeg) continue;
+          await admin.auth.admin.deleteUser(alt.id);
+          ersetzt++;
+        }
+      }
       const recipientDomain = email.split("@")[1];
-      console.info("Invitation handed to Supabase Auth", { recipientDomain, userId: inv!.user.id });
+      console.info("Invitation handed to Supabase Auth", { recipientDomain, userId: inv!.user.id, ersetzt });
       return json({
         ok: true,
         userId: inv!.user.id,
@@ -340,6 +386,7 @@ Deno.serve(async (req) => {
         recipientDomain,
         invitedAt: new Date().toISOString(),
         delivery: ohneMail ? "nicht_gesendet_testadresse" : "smtp_accepted",
+        ersetzt,
       });
     }
 

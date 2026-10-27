@@ -494,7 +494,8 @@ export function darfEingeplantWerden(ma, schicht, kontext) {
   if (abw) {
     gruende.push({
       code: SPERRE.ABWESEND,
-      text: abw.typ === "krank" ? "Krank" : "Urlaub genehmigt",
+      // R3.3 : « abwesend » (Krank fremder ohne Gesundheitsrecht) ist kein Urlaub.
+      text: abw.typ === "krank" ? "Krank" : abw.typ === "abwesend" ? "Abwesend" : "Urlaub genehmigt",
       von: abw.von, bis: abw.bis || abw.von,
     });
   }
@@ -795,6 +796,10 @@ export const HINWEIS = {
   // B3 : `state:qualis` n'a pas encore répondu. Ni « Schein fehlt » ni
   // « aucun certificat périmé » : on ne sait pas.
   QUALIS_UNGELESEN: "qualis_ungelesen",
+  // 27.10.2026 · R3.3 Inhaber-Entscheid : die Doppelbuchung wird nicht
+  // blockiert, aber sie steht im Befund (Banner und Schicht-Schublade),
+  // nicht nur als Chip in der Zelle.
+  DOPPELT: "doppelt_eingeplant",
 };
 
 /** La réparation de chaque constat. Une par code, en un seul endroit —
@@ -818,7 +823,39 @@ export const REPARATUR = {
   // B3 : la réparation honnête d'un registre qui n'a pas répondu est d'attendre
   // sa réponse — et de ne PAS conclure d'ici là. Pas d'alarme : rien n'est faux.
   [HINWEIS.QUALIS_UNGELESEN]: "Antwort des Nachweis-Registers abwarten — bis dahin nichts bewertet",
+  [HINWEIS.DOPPELT]: "Prüfen, ob beide Einsätze gewollt sind",
 };
+
+/** Der Schluessel der Person einer Zelle fuer die Doppelbuchung: die
+ *  eindeutig aufgeloeste Person, sonst ihr Name (wie der Chip der Zelle). */
+const doppelSchluessel = (pers) => (pers && pers.ma && pers.eindeutig !== false && clean(pers.ma.id)
+  ? `id:${clean(pers.ma.id)}` : `n:${namensSchluessel((pers && (pers.name || (pers.ma && pers.ma.name))) || "")}`);
+
+/** Wie oft jede Person am Tag `tag` der Woche eingeplant ist, und wo.
+ *  Dieselbe Auswahl der Zellen wie `wochenBefund`. Rend Map Schluessel ->
+ *  { anzahl, baustellen }. */
+export function doppelteAmTag(sd, woche, tag) {
+  const out = new Map();
+  const d = Number(tag);
+  if (!woche || !Number.isInteger(d) || d < 0 || d > 6) return out;
+  for (const b of (woche.blocks || [])) {
+    if (!b) continue;
+    const D = (b.days && b.days[d]) || {};
+    const titel = (b.titles && (b.titles[d] || b.titles.find(Boolean))) || "";
+    if (!(tagGeplant(D) || titel)) continue;
+    for (const p of (b.pers || [])) {
+      const z = p && p.perDay && p.perDay[d];
+      if (!z || !(clean(z.gemeldet) || clean(z.abgerechnet))) continue;
+      const k = doppelSchluessel(personDerZelle(sd, z));
+      if (k === "n:") continue;
+      const e = out.get(k) || { anzahl: 0, baustellen: [] };
+      e.anzahl++;
+      if (clean(titel) && !e.baustellen.includes(clean(titel))) e.baustellen.push(clean(titel));
+      out.set(k, e);
+    }
+  }
+  return out;
+}
 
 const item = (ebene, code, wer, text, zusatz = {}) => ({
   ebene, code, wer, text, fix: REPARATUR[code] || "", ...zusatz,
@@ -835,6 +872,7 @@ export function befund(kontext, entwurf) {
   const a = [], b = [], d = [];
   const iso = isoVon(e.datum);
   let ohneStrecke = 0;
+  const doppelt = e.woche ? doppelteAmTag(k.stammdaten, e.woche, e.tag) : null;
 
   for (const p of posten) {
     // La personne est celle que U0.1 sait résoudre — jamais une chaîne.
@@ -854,6 +892,11 @@ export function befund(kontext, entwurf) {
     const tuer = darfEingeplantWerden(ma, { datum: e.datum, funktion: p.funktion }, k);
     for (const g of tuer.gruende) {
       a.push(item(EBENE.A, g.code, wer, g.text, { von: g.von, bis: g.bis, thema: g.thema }));
+    }
+    const dop = doppelt && doppelt.get(doppelSchluessel(pers));
+    if (dop && dop.anzahl > 1) {
+      b.push(item(EBENE.B, HINWEIS.DOPPELT, wer, "Am selben Tag mehrfach eingeplant",
+        { zahl: dop.anzahl, baustellen: dop.baustellen }));
     }
 
     // ---- B : les avertissements. Ils ne bloquent jamais. -------------
@@ -1114,7 +1157,7 @@ export function wochenBefund(kontext, week) {
       // S129-2 : l'adresse du Kasten part avec le brouillon — c'est elle qui
       // rend le besoin de lit mesurable, et sans elle la garde reste muette.
       const r = befund(kontext, { datum: dayDateVon(w.monday, d), tag: d, baustelle: titel,
-        baustellenAdr: clean(b.addr), posten });
+        baustellenAdr: clean(b.addr), posten, woche: w });
       schichten.push({ bi, tag: d, baustelle: titel, ...r });
       zahlen.a += r.zahlen.a; zahlen.b += r.zahlen.b; zahlen.d += r.zahlen.d;
     }
@@ -1133,7 +1176,11 @@ function dayDateVon(monday, tag) {
   // cran. Meme porte que `isoVon` l.318-325, qui refuse deja de passer une
   // chaine ISO a `new Date`. Une date deja ecrite en ISO se construit depuis
   // ses morceaux, donc sans fuseau du tout.
-  const iso = typeof monday === "string" ? /^(\d{4})-(\d{2})-(\d{2})/.exec(monday) : null;
+  // 27.10.2026 · R3.3 — NUR der nackte Tag « AAAA-MM-JJ » (ohne Uhrzeit).
+  // Der Plan speichert `monday` als Zeitstempel (`m.toISOString()`, Berlin:
+  // « 2026-08-16T22:00:00.000Z » = Mo 17.08) : dessen erste zehn Zeichen
+  // nennen den Sonntag. Ein Zeitstempel geht wie in `dayDate` ueber `new Date`.
+  const iso = typeof monday === "string" ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(monday.trim()) : null;
   const m = iso
     ? new Date(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3]))
     : (monday instanceof Date ? new Date(monday) : new Date(monday));
@@ -1323,7 +1370,7 @@ export function meineAngaben(kontext, ma, { heute = new Date() } = {}) {
       && (clean(a.mitarbeiterId)
         ? clean(a.mitarbeiterId) === ma.id
         : (!nameGeteilt && norm(a.name) === norm(ma.name))))
-    .map((a) => ({ art: a.typ === "krank" ? "Krank" : "Urlaub genehmigt", von: a.von, bis: a.bis || a.von }));
+    .map((a) => ({ art: a.typ === "krank" ? "Krank" : a.typ === "abwesend" ? "Abwesend" : "Urlaub genehmigt", von: a.von, bis: a.bis || a.von }));
 
   const adresse = clean(ma.start);
 

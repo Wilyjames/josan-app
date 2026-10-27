@@ -106,7 +106,7 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
       // journées décalées. Trouvé parce que la règle ⓪ ne signalait que la
       // Schicht du mardi et pas celles du lundi.
       datum: e.date ? isoDay(new Date(e.date)) : "",
-      baustelle: e.baustelle || "", stunden: h2(e.L && e.L.netMin),
+      baustelle: e.baustelle || "", stunden: h2(e.L && e.L.netMin), von: (e.L && e.L.von) || e.von || "", bis: (e.L && e.L.bis) || e.bis || "",   // R3.3 : la plage, pour distinguer une Schicht coupée d une double saisie (③)
       // ce qui n'est pas SU reste undefined : une absence de constat ne
       // vaut pas un constat négatif (sinon tout le monde serait suspect).
       bestaetigt: statusMap ? (statusMap.get(e.id) || {}).st === "bestaetigt" : undefined,
@@ -279,7 +279,7 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
       if (!t) continue;
       if (!tagSchicht.has(t)) tagSchicht.set(t, s);
       jeTag.set(t, R2((jeTag.get(t) || 0) + (+s.stunden || 0)));
-      const sig = `${t}|${norm(s.baustelle)}|${R2(s.stunden)}`;
+      const sig = `${t}|${norm(s.baustelle)}|${R2(s.stunden)}|${(s && s.von) || ""}|${(s && s.bis) || ""}`;   // R3.3 : une Schicht COUPÉE (06-10, 14-18, même chantier) a deux plages — seule la même plage répétée est une double saisie
       gesehen.set(sig, (gesehen.get(sig) || 0) + 1);
       if (gesehen.get(sig) === 2) {
         doppelteSaetze.push(`${t} (${R2(s.stunden)} h)`);

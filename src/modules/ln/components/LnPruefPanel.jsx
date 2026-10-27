@@ -14,7 +14,7 @@ import { euro, clean } from "../../../lib/format.js";
 // `toISOString()` la bascule en UTC et retombe sur la VEILLE : le score et le
 // Mehrerlöspotenzial comparaient donc des jours décalés d'un cran.
 import { isoDay } from "../../../lib/dates.js";
-import { lnPriorisieren, mehrerloesPotenzial, lnPruefscore, LN_STUFE_WORT } from "../pruefscore.js";
+import { lnPriorisieren, mehrerloesPotenzial, lnPruefscore, LN_STUFE_WORT, potenzialEingaben } from "../pruefscore.js";
 // 04.09.2026 — RÈGLE (2) DE WILFRID : la forme UNIQUE d'une tuile ouvrable de
 // la maison (role="button" + tabIndex + Enter/Espace). Une seule définition,
 // pour que le clavier ne soit jamais oublié dans un coin de l'app.
@@ -52,15 +52,9 @@ export default function LnPruefPanel({ liste = [], alleWochen = [], stundensatz 
 
   // ---- le Mehrerlöspotenzial : fait, non couvert ----
   const potenzial = useMemo(() => {
-    const schichten = (alleWochen || [])
-      .filter((e) => e.statusLabel === "Erfolgreich" || e.zaehlt)
-      .map((e) => ({ baustelle: e.title, status: "Erfolgreich",
-        datum: e.dd ? isoDay(new Date(e.dd)) : "",
-        stunden: e.stunden || 0 }));
-    const lns = (alleWochen || []).filter((e) => e.lnStatus === "akzeptiert")
-      .map((e) => ({ baustelle: e.title,
-        zeitraumVon: e.dd ? isoDay(new Date(e.dd)) : "",
-        zeitraumBis: e.dd ? isoDay(new Date(e.dd)) : "" }));
+    // R3.3 — Stunden aus der Planzeit, nur « Erfolgreich », und ein LN in
+    // Prüfung deckt mit seinem Zeitraum (pruefscore.js, potenzialEingaben).
+    const { schichten, lns } = potenzialEingaben(alleWochen, isoDay);
     return mehrerloesPotenzial(schichten, lns, { stundensatz }).slice(0, 6);
   }, [alleWochen, stundensatz]);
 

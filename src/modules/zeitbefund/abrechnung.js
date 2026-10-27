@@ -366,6 +366,29 @@ export const IST_MARKE_OK = "ok";
  *  pas se confondre avec le `status` du plan (lib/lohn.js l. 586). */
 const istMarke = (r) => clean(r && r.abgleich != null ? r.abgleich : (r ? r.st : ""));
 
+/** R3.3 — LA MARQUE QU'UN ENREGISTREMENT D'IST GARDE. Des heures CHANGÉES ne
+ *  sont plus celles qu'on a libérées : la marque « ok » tombe, et l'écran le
+ *  disait déjà (« Erst die geänderte Ist-Zeit speichern, dann freigeben »).
+ *  Sans cela, un profil qui n'a pas le droit de libérer changeait 07–15 en
+ *  07–19 et la paie (`istEinsatz`) payait les quatre heures de plus. */
+export function abgleichBeimSpeichern(ist, von, bis) {
+  if (!ist) return null;
+  const gleich = clean(von) === clean(ist.von) && clean(bis) === clean(ist.bis);
+  return gleich ? (ist.abgleich ?? null) : null;
+}
+
+/** R3.3 · F5 — LA MARQUE APRÈS UNE CORRECTION D'HEURE SUR LA PRÄSENZ-KONTROLLE
+ *  (Durchführung). L'écran posait `st: "ok"` à toute heure corrigée, donc la
+ *  libérait pour la paie sans le droit `sonder.ist_freigabe`. Désormais : un
+ *  profil qui libère pose « ok » ; les autres gardent la marque d'avant tant
+ *  que les heures n'ont pas bougé, et la perdent dès qu'elles bougent. */
+export function istMarkeNachKorrektur({ rolle, vorher = null, von, bis } = {}) {
+  if (istFreigabeRolleFehler(rolle) === "") return IST_MARKE_OK;
+  const alt = vorher || {};
+  const gleich = clean(von) === clean(alt.von) && clean(bis) === clean(alt.bis);
+  return gleich && clean(alt.st) ? clean(alt.st) : null;
+}
+
 export function vorschlagVon(zb) {
   const leer = { minuten: null, herkunft: null, von: null, bis: null };
   if (!zb) return leer;

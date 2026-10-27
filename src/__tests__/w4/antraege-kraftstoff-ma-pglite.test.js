@@ -52,6 +52,11 @@ const ANTRAEGE = [
     art: "Urlaub", detail: "Reise" },
   { id: "a5", typ: "vorschuss", name: "Bert Beispiel", maId: "ma-2", status: "eingereicht", betrag: 300, erstellt: "2026-10-01" },
 ];
+// 27.10.2026 · R3.3 F2 (20261029110000) : un Krank déposé avec son AU porte
+// désormais le fait `auVorhanden` (posé par la migration sur les données
+// existantes) — c'est la seule différence avec la ligne semée.
+const NACH_R33 = (a) => (a.typ === "krank" && a.fileId ? { ...a, auVorhanden: true } : a);
+const ANTRAEGE_JETZT = ANTRAEGE.map(NACH_R33);
 const SONST = {
   antraege: [
     { id: "s1", typ: "vorschuss", mitarbeiterId: "ma-1", name: "Anna Muster", betrag: 100, status: "beantragt" },
@@ -172,7 +177,7 @@ describe("W4 · Anträge, Kraftstoff-€, clés hors du monde MA", () => {
     // le MA : les siens entiers (a1 par nom, a2 par nom aux espaces doublés), des autres l'absence
     const ma = nachId((await eigen(MA1, "state:antraege")).value);
     expect(ma.a1).toEqual(ANTRAEGE[0]);
-    expect(ma.a2).toEqual(ANTRAEGE[1]);
+    expect(ma.a2).toEqual(ANTRAEGE_JETZT[1]);
     // Inhaber 27.10 : chez un collègue, « Krank » se lit « abwesend »
     expect(ma.a3).toEqual({ id: "a3", typ: "abwesend", name: "Bert Beispiel", maId: "ma-2", von: "2026-10-22", bis: "2026-10-23", status: "genehmigt" });
     expect(ma.a4).toEqual({ id: "a4", typ: "urlaub", name: "Bert Beispiel", maId: "ma-2", von: "2026-12-01", bis: "2026-12-03", status: "genehmigt", art: "Urlaub" });
@@ -197,7 +202,7 @@ describe("W4 · Anträge, Kraftstoff-€, clés hors du monde MA", () => {
     await schreibt(MA1, "state:antraege", p.value, p.version);
     let s = await voll("state:antraege");
     expect(s.map((a) => a.id)).toEqual(["a1", "a2", "a3", "a4", "a5", "a6"]);
-    expect(s.slice(0, 5)).toEqual(ANTRAEGE);
+    expect(s.slice(0, 5)).toEqual(ANTRAEGE_JETZT);
     p = await eigen(MA1, "state:antraege");
     p.value[2].von = "2026-01-01";
     expect((await fehler(schreibt(MA1, "state:antraege", p.value, p.version)))?.code).toBe("42501");
@@ -207,8 +212,8 @@ describe("W4 · Anträge, Kraftstoff-€, clés hors du monde MA", () => {
     await schreibt(DU.lohn, "state:antraege", p.value, p.version);
     s = nachId(await voll("state:antraege"));
     expect(s.a4.status).toBe("abgelehnt");
-    expect(s.a3).toEqual(ANTRAEGE[2]);
-    expect(s.a2).toEqual(ANTRAEGE[1]);
+    expect(s.a3).toEqual(ANTRAEGE_JETZT[2]);
+    expect(s.a2).toEqual(ANTRAEGE_JETZT[1]);
     await setze("state:antraege", ANTRAEGE);
   });
 

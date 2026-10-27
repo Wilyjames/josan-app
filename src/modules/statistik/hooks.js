@@ -127,7 +127,11 @@ export function kostenAusFuhrpark(fp = {}) {
         bezeichnung: `${grund.bezeichnung} · ${monat}`,
         betrag: (i === monate.length - 1 ? cent - teil * (monate.length - 1) : teil) / 100,
         datum: monat + "-01",
-        anteilVon: monate.length,
+        // R3.3 : le Leistungszeitraum d'une part est SON mois (borné par von/bis) —
+        // sinon `verteileKostenPositionen` la répartit sur les chantiers actifs de l'année entière.
+        von: monat + "-01" > String(v.von).slice(0, 10) ? monat + "-01" : String(v.von).slice(0, 10),
+        bis: monatsEnde(monat) < String(v.bis).slice(0, 10) ? monatsEnde(monat) : String(v.bis).slice(0, 10),
+        anteilVon: monate.length, monatsposten: true,   // 27.10.2026 R3.3 E2 (3) : tageweise anteilig
       })).filter((k) => k.betrag > 0);
     });
 
@@ -141,6 +145,12 @@ export function kostenAusFuhrpark(fp = {}) {
  *  deux `Date` et rend « MM/AAAA » ; celle-ci prend deux jours ISO et rend
  *  « AAAA-MM ». Meme nom, autre type d'entree ET autre format de sortie :
  *  un piege muet si l'un des deux devient exporte. D'ou `monatsSpanne`. */
+/** Le dernier jour ISO d'un mois « AAAA-MM ». */
+function monatsEnde(monat) {
+  const [j, m] = monat.split("-").map(Number);
+  return `${monat}-${String(new Date(j, m, 0).getDate()).padStart(2, "0")}`;
+}
+
 export function monatsSpanne(von, bis) {
   const a = String(von || "").slice(0, 7);
   const b = String(bis || "").slice(0, 7);

@@ -1,16 +1,16 @@
 {
- "erzeugtAm": "2026-10-27T17:45:07.563Z",
+ "erzeugtAm": "2026-10-27T17:34:07.496Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
    "fichier": "scripts/v10/lauf4/liens.mjs",
-   "empreinte": "a0e248c7ae75"
+   "empreinte": "d983804a6e3e"
   },
   "drehbuch": {
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7393
+   "gestes": 7410
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -24,19 +24,19 @@
   ]
  },
  "summe": {
-  "liens": 2668,
+  "liens": 2680,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7393,
-  "gestesPorteurs": 5479,
-  "liensOuverts": 2668,
+  "gestes": 7410,
+  "gestesPorteurs": 5496,
+  "liensOuverts": 2680,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
-  "portesEcriture": 528,
+  "portesEcriture": 531,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13462,
+  "lectures": 13474,
   "ancresIntrouvables": 573
  },
  "parJour": {
@@ -1169,6 +1169,7 @@
       "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:app_state",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:eventlog_archiv_marken",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions"
      ]
@@ -1202,6 +1203,7 @@
       "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:app_state",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:eventlog_archiv_marken",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions"
      ]
@@ -1768,6 +1770,7 @@
       "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:app_state",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:eventlog_archiv_marken",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions"
      ]
@@ -2142,6 +2145,14 @@
       "lien:materialRepository.nichtErhaltenZuruecknehmen>lokal:verlauf:offen",
       "lien:materialRepository.nichtErhaltenZuruecknehmen>tabelle:event_log",
       "lien:materialRepository.nichtErhaltenZuruecknehmen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-26|gf|veraltet|materialRepository.uebersicht#kontrolle",
+     "tor": "materialRepository.uebersicht",
+     "akteur": "gf",
+     "deckt": [
+      "lien:materialRepository.uebersicht>kv:state:material"
      ]
     },
     {
@@ -2821,6 +2832,7 @@
       "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:app_state",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:eventlog_archiv_marken",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions"
      ]
@@ -3933,6 +3945,29 @@
      ]
     },
     {
+     "id": "2026-11-26|master|ohne-r2|sonderfallNamenRepository.umhaengen#kontrolle",
+     "tor": "sonderfallNamenRepository.umhaengen",
+     "akteur": "master",
+     "deckt": [
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnfreigabe",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
+      "lien:sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:sonderfallNamenRepository.umhaengen>tabelle:event_log"
+     ]
+    },
+    {
+     "id": "2026-11-26|master|ohne-r2|zeitbefundNamenRepository.umhaengen#kontrolle",
+     "tor": "zeitbefundNamenRepository.umhaengen",
+     "akteur": "master",
+     "deckt": [
+      "lien:zeitbefundNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:zeitbefundNamenRepository.umhaengen>kv:state:zeitbefunde",
+      "lien:zeitbefundNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:zeitbefundNamenRepository.umhaengen>tabelle:event_log"
+     ]
+    },
+    {
      "id": "2026-11-26|master|passage|anschlaegeRepository.migriereVomLegacy#kontrolle",
      "tor": "anschlaegeRepository.migriereVomLegacy",
      "akteur": "master",
@@ -4270,6 +4305,14 @@
       "lien:materialRepository.stornoAufheben>lokal:verlauf:offen",
       "lien:materialRepository.stornoAufheben>tabelle:event_log",
       "lien:materialRepository.stornoAufheben>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-26|material|passage|materialRepository.uebersicht#kontrolle",
+     "tor": "materialRepository.uebersicht",
+     "akteur": "material",
+     "deckt": [
+      "lien:materialRepository.uebersicht>kv:state:material"
      ]
     },
     {
@@ -5621,6 +5664,14 @@
       "lien:lohnRepository.freigeben>lokal:verlauf:offen",
       "lien:lohnRepository.freigeben>tabelle:event_log",
       "lien:lohnRepository.freigeben>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-26|qm|falscher-akteur|materialRepository.uebersicht#kontrolle",
+     "tor": "materialRepository.uebersicht",
+     "akteur": "qm",
+     "deckt": [
+      "lien:materialRepository.uebersicht>kv:state:material"
      ]
     },
     {
@@ -10896,6 +10947,7 @@
     "fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:app_state",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
+    "fuhrparkRepository.fuehrerscheinSetzen>tabelle:eventlog_archiv_marken",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions",
     "fuhrparkRepository.mitarbeiterEntfernt>kv:state:fuhrpark",
@@ -11193,6 +11245,7 @@
     "materialRepository.stornoAufheben>lokal:verlauf:offen",
     "materialRepository.stornoAufheben>tabelle:event_log",
     "materialRepository.stornoAufheben>tabelle:notifications",
+    "materialRepository.uebersicht>kv:state:material",
     "materialRepository.verbrauchsartSetzen>kv:state:eventlog",
     "materialRepository.verbrauchsartSetzen>kv:state:material",
     "materialRepository.verbrauchsartSetzen>lokal:verlauf:offen",
@@ -11342,6 +11395,11 @@
     "rueckRepository.erinnern>kv:state:eventlog",
     "rueckRepository.erinnern>lokal:verlauf:offen",
     "rueckRepository.erinnern>tabelle:event_log",
+    "sonderfallNamenRepository.umhaengen>kv:state:eventlog",
+    "sonderfallNamenRepository.umhaengen>kv:state:lohnfreigabe",
+    "sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
+    "sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
+    "sonderfallNamenRepository.umhaengen>tabelle:event_log",
     "sonderfallRepository.aufheben>kv:state:eventlog",
     "sonderfallRepository.aufheben>kv:state:lohnsonderfall",
     "sonderfallRepository.aufheben>lokal:verlauf:offen",
@@ -11599,6 +11657,10 @@
     "wirtschaftRegelnRepository.zuruecksetzen>lokal:verlauf:offen",
     "wirtschaftRegelnRepository.zuruecksetzen>tabelle:event_log",
     "wirtschaftRegelnRepository.zuruecksetzen>tabelle:notifications",
+    "zeitbefundNamenRepository.umhaengen>kv:state:eventlog",
+    "zeitbefundNamenRepository.umhaengen>kv:state:zeitbefunde",
+    "zeitbefundNamenRepository.umhaengen>lokal:verlauf:offen",
+    "zeitbefundNamenRepository.umhaengen>tabelle:event_log",
     "zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
     "zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege",
     "zeitbefundRepository.durchfuehrungSetzen>kv:state:durchfuehrung",
@@ -11873,6 +11935,7 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:app_state",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log",
+      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:eventlog_archiv_marken",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke",
@@ -12917,6 +12980,7 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:app_state",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log",
+      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:eventlog_archiv_marken",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke",
@@ -13096,6 +13160,7 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:app_state",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log",
+      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:eventlog_archiv_marken",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke",
@@ -13252,6 +13317,7 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:app_state",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log",
+      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:eventlog_archiv_marken",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke",
@@ -16308,6 +16374,7 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:app_state",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log",
+      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:eventlog_archiv_marken",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke",
@@ -17659,6 +17726,7 @@
     "baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:app_state",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log",
+    "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:eventlog_archiv_marken",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke",
@@ -20388,6 +20456,18 @@
      ]
     },
     {
+     "id": "2026-11-28|gf|veraltet|sonderfallNamenRepository.umhaengen#kontrolle",
+     "tor": "sonderfallNamenRepository.umhaengen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnfreigabe",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
+      "lien:sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:sonderfallNamenRepository.umhaengen>tabelle:event_log"
+     ]
+    },
+    {
      "id": "2026-11-28|gf|veraltet|unterkunftElMarkeRepository.setzen#kontrolle",
      "tor": "unterkunftElMarkeRepository.setzen",
      "akteur": "gf",
@@ -20561,6 +20641,17 @@
       "lien:verwaltungRepository.personalakteTrennen>kv:state:verwaltung",
       "lien:verwaltungRepository.personalakteTrennen>lokal:verlauf:offen",
       "lien:verwaltungRepository.personalakteTrennen>tabelle:event_log"
+     ]
+    },
+    {
+     "id": "2026-11-28|gf|veraltet|zeitbefundNamenRepository.umhaengen#kontrolle",
+     "tor": "zeitbefundNamenRepository.umhaengen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:zeitbefundNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:zeitbefundNamenRepository.umhaengen>kv:state:zeitbefunde",
+      "lien:zeitbefundNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:zeitbefundNamenRepository.umhaengen>tabelle:event_log"
      ]
     },
     {
@@ -21985,6 +22076,29 @@
      ]
     },
     {
+     "id": "2026-11-28|master|passage|sonderfallNamenRepository.umhaengen#kontrolle",
+     "tor": "sonderfallNamenRepository.umhaengen",
+     "akteur": "master",
+     "deckt": [
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnfreigabe",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
+      "lien:sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:sonderfallNamenRepository.umhaengen>tabelle:event_log"
+     ]
+    },
+    {
+     "id": "2026-11-28|master|passage|zeitbefundNamenRepository.umhaengen#kontrolle",
+     "tor": "zeitbefundNamenRepository.umhaengen",
+     "akteur": "master",
+     "deckt": [
+      "lien:zeitbefundNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:zeitbefundNamenRepository.umhaengen>kv:state:zeitbefunde",
+      "lien:zeitbefundNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:zeitbefundNamenRepository.umhaengen>tabelle:event_log"
+     ]
+    },
+    {
      "id": "2026-11-28|master|recht-entzogen|dossierRepository.abgleichen#kontrolle",
      "tor": "dossierRepository.abgleichen",
      "akteur": "master",
@@ -22233,18 +22347,6 @@
       "lien:koordinationRepository.entscheidungAblehnen>lokal:verlauf:offen",
       "lien:koordinationRepository.entscheidungAblehnen>tabelle:event_log",
       "lien:koordinationRepository.entscheidungAblehnen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-28|mitarbeiter|falscher-akteur|aktenRepository.konsolidieren#kontrolle",
-     "tor": "aktenRepository.konsolidieren",
-     "akteur": "mitarbeiter",
-     "deckt": [
-      "lien:aktenRepository.konsolidieren>kv:state:akten",
-      "lien:aktenRepository.konsolidieren>kv:state:dokumentationen",
-      "lien:aktenRepository.konsolidieren>kv:state:eventlog",
-      "lien:aktenRepository.konsolidieren>lokal:verlauf:offen",
-      "lien:aktenRepository.konsolidieren>tabelle:event_log"
      ]
     },
     {
@@ -22755,6 +22857,18 @@
       "lien:projekteRepository.varianteVerwerfen>lokal:verlauf:offen",
       "lien:projekteRepository.varianteVerwerfen>tabelle:event_log",
       "lien:projekteRepository.varianteVerwerfen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-28|qm|falscher-akteur|aktenRepository.konsolidieren#kontrolle",
+     "tor": "aktenRepository.konsolidieren",
+     "akteur": "qm",
+     "deckt": [
+      "lien:aktenRepository.konsolidieren>kv:state:akten",
+      "lien:aktenRepository.konsolidieren>kv:state:dokumentationen",
+      "lien:aktenRepository.konsolidieren>kv:state:eventlog",
+      "lien:aktenRepository.konsolidieren>lokal:verlauf:offen",
+      "lien:aktenRepository.konsolidieren>tabelle:event_log"
      ]
     },
     {
@@ -23499,6 +23613,18 @@
      ]
     },
     {
+     "id": "2026-11-28|statistiker|falscher-akteur|sonderfallNamenRepository.umhaengen#kontrolle",
+     "tor": "sonderfallNamenRepository.umhaengen",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnfreigabe",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
+      "lien:sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:sonderfallNamenRepository.umhaengen>tabelle:event_log"
+     ]
+    },
+    {
      "id": "2026-11-28|statistiker|falscher-akteur|unterkunftElMarkeRepository.setzen#kontrolle",
      "tor": "unterkunftElMarkeRepository.setzen",
      "akteur": "statistiker",
@@ -23506,6 +23632,17 @@
       "lien:unterkunftElMarkeRepository.setzen>kv:state:eventlog",
       "lien:unterkunftElMarkeRepository.setzen>lokal:verlauf:offen",
       "lien:unterkunftElMarkeRepository.setzen>tabelle:event_log"
+     ]
+    },
+    {
+     "id": "2026-11-28|statistiker|falscher-akteur|zeitbefundNamenRepository.umhaengen#kontrolle",
+     "tor": "zeitbefundNamenRepository.umhaengen",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:zeitbefundNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:zeitbefundNamenRepository.umhaengen>kv:state:zeitbefunde",
+      "lien:zeitbefundNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:zeitbefundNamenRepository.umhaengen>tabelle:event_log"
      ]
     },
     {
@@ -27256,6 +27393,11 @@
     "rueckRepository.erinnern>kv:state:eventlog",
     "rueckRepository.erinnern>lokal:verlauf:offen",
     "rueckRepository.erinnern>tabelle:event_log",
+    "sonderfallNamenRepository.umhaengen>kv:state:eventlog",
+    "sonderfallNamenRepository.umhaengen>kv:state:lohnfreigabe",
+    "sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
+    "sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
+    "sonderfallNamenRepository.umhaengen>tabelle:event_log",
     "sonstigeAntraegeRepository.antragStellen>kv:state:eventlog",
     "sonstigeAntraegeRepository.antragStellen>kv:state:notifv2",
     "sonstigeAntraegeRepository.antragStellen>kv:state:sonstige_antraege",
@@ -27381,6 +27523,10 @@
     "verwaltungRepository.personalakteTrennen>kv:state:verwaltung",
     "verwaltungRepository.personalakteTrennen>lokal:verlauf:offen",
     "verwaltungRepository.personalakteTrennen>tabelle:event_log",
+    "zeitbefundNamenRepository.umhaengen>kv:state:eventlog",
+    "zeitbefundNamenRepository.umhaengen>kv:state:zeitbefunde",
+    "zeitbefundNamenRepository.umhaengen>lokal:verlauf:offen",
+    "zeitbefundNamenRepository.umhaengen>tabelle:event_log",
     "zeitbefundRepository.istSetzen>kv:state:anwesen",
     "zeitbefundRepository.istSetzen>kv:state:eventlog",
     "zeitbefundRepository.istSetzen>kv:state:ist",
@@ -36647,6 +36793,7 @@
       "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:app_state",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:eventlog_archiv_marken",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions"
      ]
@@ -38605,6 +38752,14 @@
      ]
     },
     {
+     "id": "2026-11-30|material|recht-entzogen|materialRepository.uebersicht#kontrolle",
+     "tor": "materialRepository.uebersicht",
+     "akteur": "material",
+     "deckt": [
+      "lien:materialRepository.uebersicht>kv:state:material"
+     ]
+    },
+    {
      "id": "2026-11-30|material|recht-entzogen|materialRepository.verbrauchBuchen#kontrolle",
      "tor": "materialRepository.verbrauchBuchen",
      "akteur": "material",
@@ -40274,6 +40429,7 @@
       "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:app_state",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:eventlog_archiv_marken",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions"
      ]
@@ -40287,6 +40443,7 @@
       "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:app_state",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:eventlog_archiv_marken",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions"
      ]
@@ -41035,6 +41192,7 @@
       "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:app_state",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:eventlog_archiv_marken",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions"
      ]
@@ -43025,6 +43183,7 @@
     "fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:app_state",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
+    "fuhrparkRepository.fuehrerscheinSetzen>tabelle:eventlog_archiv_marken",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions",
     "fuhrparkRepository.kfzKostenLoeschen>kv:state:fuhrpark",
@@ -43419,6 +43578,7 @@
     "materialRepository.uebergabeBestaetigen>lokal:verlauf:offen",
     "materialRepository.uebergabeBestaetigen>tabelle:event_log",
     "materialRepository.uebergabeBestaetigen>tabelle:notifications",
+    "materialRepository.uebersicht>kv:state:material",
     "materialRepository.verbrauchBuchen>kv:state:eventlog",
     "materialRepository.verbrauchBuchen>kv:state:material",
     "materialRepository.verbrauchBuchen>kv:state:notifv2",
@@ -50640,6 +50800,18 @@
      ]
     },
     {
+     "id": "2026-12-03|lohn|recht-entzogen|sonderfallNamenRepository.umhaengen#kontrolle",
+     "tor": "sonderfallNamenRepository.umhaengen",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnfreigabe",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
+      "lien:sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:sonderfallNamenRepository.umhaengen>tabelle:event_log"
+     ]
+    },
+    {
      "id": "2026-12-03|lohn|recht-entzogen|sonderfallRepository.aufheben#kontrolle",
      "tor": "sonderfallRepository.aufheben",
      "akteur": "lohn",
@@ -54571,6 +54743,11 @@
     "rechnungRepository.zeitraumZuordnen>lokal:verlauf:offen",
     "rechnungRepository.zeitraumZuordnen>tabelle:event_log",
     "rechnungRepository.zeitraumZuordnen>tabelle:notifications",
+    "sonderfallNamenRepository.umhaengen>kv:state:eventlog",
+    "sonderfallNamenRepository.umhaengen>kv:state:lohnfreigabe",
+    "sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
+    "sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
+    "sonderfallNamenRepository.umhaengen>tabelle:event_log",
     "sonderfallRepository.aufheben>kv:state:eventlog",
     "sonderfallRepository.aufheben>kv:state:lohnsonderfall",
     "sonderfallRepository.aufheben>lokal:verlauf:offen",
@@ -55982,6 +56159,17 @@
      ]
     },
     {
+     "id": "2026-12-04|einsatzleiter|recht-entzogen|zeitbefundNamenRepository.umhaengen#kontrolle",
+     "tor": "zeitbefundNamenRepository.umhaengen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:zeitbefundNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:zeitbefundNamenRepository.umhaengen>kv:state:zeitbefunde",
+      "lien:zeitbefundNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:zeitbefundNamenRepository.umhaengen>tabelle:event_log"
+     ]
+    },
+    {
      "id": "2026-12-04|einsatzleiter|recht-entzogen|zeitbefundRepository.abrechnungNachtragen#kontrolle",
      "tor": "zeitbefundRepository.abrechnungNachtragen",
      "akteur": "einsatzleiter",
@@ -56263,6 +56451,7 @@
       "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:app_state",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:eventlog_archiv_marken",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions"
      ]
@@ -57942,6 +58131,7 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:app_state",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log",
+      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:eventlog_archiv_marken",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke",
@@ -58301,6 +58491,18 @@
      ]
     },
     {
+     "id": "2026-12-04|master|ohne-m2|sonderfallNamenRepository.umhaengen#kontrolle",
+     "tor": "sonderfallNamenRepository.umhaengen",
+     "akteur": "master",
+     "deckt": [
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnfreigabe",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
+      "lien:sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:sonderfallNamenRepository.umhaengen>tabelle:event_log"
+     ]
+    },
+    {
      "id": "2026-12-04|master|ohne-m2|verwaltung.dokumentRegelSetzen#kontrolle",
      "tor": "verwaltung.dokumentRegelSetzen",
      "akteur": "master",
@@ -58347,6 +58549,17 @@
       "lien:woerterbuchRepository.vorschlagen>kv:state:woerterbuch",
       "lien:woerterbuchRepository.vorschlagen>lokal:verlauf:offen",
       "lien:woerterbuchRepository.vorschlagen>tabelle:event_log"
+     ]
+    },
+    {
+     "id": "2026-12-04|master|ohne-m2|zeitbefundNamenRepository.umhaengen#kontrolle",
+     "tor": "zeitbefundNamenRepository.umhaengen",
+     "akteur": "master",
+     "deckt": [
+      "lien:zeitbefundNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:zeitbefundNamenRepository.umhaengen>kv:state:zeitbefunde",
+      "lien:zeitbefundNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:zeitbefundNamenRepository.umhaengen>tabelle:event_log"
      ]
     },
     {
@@ -58510,6 +58723,14 @@
       "lien:materialRepository.transferBuchen>lokal:verlauf:offen",
       "lien:materialRepository.transferBuchen>tabelle:event_log",
       "lien:materialRepository.transferBuchen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-12-04|material|ohne-m2|materialRepository.uebersicht#kontrolle",
+     "tor": "materialRepository.uebersicht",
+     "akteur": "material",
+     "deckt": [
+      "lien:materialRepository.uebersicht>kv:state:material"
      ]
     },
     {
@@ -61028,6 +61249,7 @@
     "baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:app_state",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log",
+    "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:eventlog_archiv_marken",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke",
@@ -61426,6 +61648,7 @@
     "fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:app_state",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
+    "fuhrparkRepository.fuehrerscheinSetzen>tabelle:eventlog_archiv_marken",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions",
     "fuhrparkRepository.kfzKostenSpeichern>kv:state:fuhrpark",
@@ -61973,6 +62196,7 @@
     "materialRepository.uebergabeBestaetigen>lokal:verlauf:offen",
     "materialRepository.uebergabeBestaetigen>tabelle:event_log",
     "materialRepository.uebergabeBestaetigen>tabelle:notifications",
+    "materialRepository.uebersicht>kv:state:material",
     "materialRepository.verbrauchsartSetzen>kv:state:eventlog",
     "materialRepository.verbrauchsartSetzen>kv:state:material",
     "materialRepository.verbrauchsartSetzen>lokal:verlauf:offen",
@@ -62205,6 +62429,11 @@
     "rueckRepository.zuruecknehmen>kv:state:warueck",
     "rueckRepository.zuruecknehmen>lokal:verlauf:offen",
     "rueckRepository.zuruecknehmen>tabelle:event_log",
+    "sonderfallNamenRepository.umhaengen>kv:state:eventlog",
+    "sonderfallNamenRepository.umhaengen>kv:state:lohnfreigabe",
+    "sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
+    "sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
+    "sonderfallNamenRepository.umhaengen>tabelle:event_log",
     "sonstigeAntraegeRepository.antragBearbeiten>kv:state:eventlog",
     "sonstigeAntraegeRepository.antragBearbeiten>kv:state:notifv2",
     "sonstigeAntraegeRepository.antragBearbeiten>kv:state:sonstige_antraege",
@@ -62469,6 +62698,10 @@
     "woerterbuchRepository.vorschlagen>kv:state:woerterbuch",
     "woerterbuchRepository.vorschlagen>lokal:verlauf:offen",
     "woerterbuchRepository.vorschlagen>tabelle:event_log",
+    "zeitbefundNamenRepository.umhaengen>kv:state:eventlog",
+    "zeitbefundNamenRepository.umhaengen>kv:state:zeitbefunde",
+    "zeitbefundNamenRepository.umhaengen>lokal:verlauf:offen",
+    "zeitbefundNamenRepository.umhaengen>tabelle:event_log",
     "zeitbefundRepository.abrechnungNachtragen>kv:state:eventlog",
     "zeitbefundRepository.abrechnungNachtragen>kv:state:notifv2",
     "zeitbefundRepository.abrechnungNachtragen>kv:state:zeitbefunde",
@@ -80327,6 +80560,7 @@
       "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:app_state",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:eventlog_archiv_marken",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions"
      ]
@@ -80978,6 +81212,7 @@
     "fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:app_state",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
+    "fuhrparkRepository.fuehrerscheinSetzen>tabelle:eventlog_archiv_marken",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions",
     "funktionenRepository.funktionenBestaetigen>kv:app:stammdaten",
@@ -81346,6 +81581,7 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:app_state",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log",
+      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:eventlog_archiv_marken",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke",
@@ -81542,6 +81778,7 @@
     "baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:app_state",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log",
+    "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:eventlog_archiv_marken",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke",
@@ -82456,7 +82693,7 @@
     "schreiber": null
    },
    "definiEn": [
-    "src/data/backendFlag.js:215"
+    "src/data/backendFlag.js:222"
    ],
    "parCeQuElleAppelle": [
     "edgeFehler",
@@ -82474,7 +82711,7 @@
     "schreiber": null
    },
    "definiEn": [
-    "src/data/backendFlag.js:202"
+    "src/data/backendFlag.js:209"
    ],
    "parCeQuElleAppelle": [
     "edgeFehler",
@@ -83863,6 +84100,7 @@
     "rueckRepository.validieren>tabelle:event_log",
     "rueckRepository.verwerfen>tabelle:event_log",
     "rueckRepository.zuruecknehmen>tabelle:event_log",
+    "sonderfallNamenRepository.umhaengen>tabelle:event_log",
     "sonderfallRepository.aufheben>tabelle:event_log",
     "sonderfallRepository.setzen>tabelle:event_log",
     "sonstigeAntraegeRepository.abzugStornieren>tabelle:event_log",
@@ -83976,6 +84214,7 @@
     "woerterbuchRepository.ablehnen>tabelle:event_log",
     "woerterbuchRepository.annehmen>tabelle:event_log",
     "woerterbuchRepository.vorschlagen>tabelle:event_log",
+    "zeitbefundNamenRepository.umhaengen>tabelle:event_log",
     "zeitbefundRepository.abrechnungNachtragen>tabelle:event_log",
     "zeitbefundRepository.abrechnungSetzen>tabelle:event_log",
     "zeitbefundRepository.abrechnungZuruecknehmen>tabelle:event_log",
@@ -84412,6 +84651,7 @@
     "rueckRepository.validieren>tabelle:event_log",
     "rueckRepository.verwerfen>tabelle:event_log",
     "rueckRepository.zuruecknehmen>tabelle:event_log",
+    "sonderfallNamenRepository.umhaengen>tabelle:event_log",
     "sonderfallRepository.aufheben>tabelle:event_log",
     "sonderfallRepository.setzen>tabelle:event_log",
     "sonstigeAntraegeRepository.abzugStornieren>tabelle:event_log",
@@ -84525,6 +84765,7 @@
     "woerterbuchRepository.ablehnen>tabelle:event_log",
     "woerterbuchRepository.annehmen>tabelle:event_log",
     "woerterbuchRepository.vorschlagen>tabelle:event_log",
+    "zeitbefundNamenRepository.umhaengen>tabelle:event_log",
     "zeitbefundRepository.abrechnungNachtragen>tabelle:event_log",
     "zeitbefundRepository.abrechnungSetzen>tabelle:event_log",
     "zeitbefundRepository.abrechnungZuruecknehmen>tabelle:event_log",
@@ -84551,43 +84792,20 @@
     "schreiber": "storage.sSet (mitarbeiter-hors-ligne)"
    },
    "resoluParSonEcrivainSigne": "storage.sSet",
-   "ecritHorsPorte": [
-    "kv:file:demo-mat-rueckgabe-foto",
-    "kv:state:material"
+   "definiEn": [
+    "src/lib/storage.js:720"
    ],
-   "orte": [
-    "src/lib/storage.js:720",
-    "src/modules/material/repository.js:3051"
-   ],
-   "liensDuMemeFait": [
-    "backup.adminProtokolleLoeschen>kv:state:material",
-    "backup.dashboardsZuruecksetzen>kv:state:material",
-    "materialRepository.ausgabeStornieren>kv:state:material",
-    "materialRepository.bewegungBuchen>kv:state:material",
-    "materialRepository.bewegungLoeschen>kv:state:material",
-    "materialRepository.bewegungMengeKorrigieren>kv:state:material",
-    "materialRepository.bewegungenLeeren>kv:state:material",
-    "materialRepository.fehlschlagAufheben>kv:state:material",
-    "materialRepository.fehlschlagVerbuchen>kv:state:material",
-    "materialRepository.inventarFeld>kv:state:material",
-    "materialRepository.inventarLoeschen>kv:state:material",
-    "materialRepository.inventarSpeichern>kv:state:material",
-    "materialRepository.mitarbeiterEntfernt>kv:state:material",
-    "materialRepository.nichtErhaltenMelden>kv:state:material",
-    "materialRepository.nichtErhaltenZuruecknehmen>kv:state:material",
-    "materialRepository.qrEinzelKategorieSetzen>kv:state:material",
-    "materialRepository.rueckgabeEinreichen>kv:state:material",
-    "materialRepository.rueckgabeEntscheiden>kv:state:material",
-    "materialRepository.rueckgabeNeuEntscheiden>kv:state:material",
-    "materialRepository.stornoAufheben>kv:state:material",
-    "materialRepository.transferBuchen>kv:state:material",
-    "materialRepository.uebergabeBestaetigen>kv:state:material",
-    "materialRepository.verbrauchBuchen>kv:state:material",
-    "materialRepository.verbrauchZuruecknehmen>kv:state:material",
-    "materialRepository.verbrauchsartSetzen>kv:state:material",
-    "materialRepository.verlustBuchen>kv:state:material",
-    "materialRepository.vorschlagEntscheiden>kv:state:material",
-    "verwaltungRepository.mitarbeiterEntfernt>kv:state:material"
+   "parCeQuElleAppelle": [
+    "DEMO_GESCHRIEBEN.add",
+    "ausstandBasisMerken",
+    "ausstandHat",
+    "ausstandMerken",
+    "echteKey",
+    "istTeamModus",
+    "meldeSchreiben",
+    "nachKollision.has",
+    "schreibBeobachter",
+    "seriellSchreiben"
    ],
    "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (storage.sSet), et les liens nommés sont ceux de ce que cet écrivain touche"
   },

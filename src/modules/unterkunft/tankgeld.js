@@ -41,7 +41,7 @@
 //   · aucune adresse ne sort d'ici : on lit des montants, des jours et des
 //     noms de Baustelle, jamais un domicile.
 // ============================================================
-import { clean, euro, gleicherName } from "../../lib/format.js";
+import { clean, euro, gleicherName, anzahlText } from "../../lib/format.js";
 import { dayDate, isoDay, berlinTag } from "../../lib/dates.js";
 import { niemandVorOrt } from "../../lib/woche.js";
 import { periodenKey, betragDerAnfrage, schichtKoordinaten, kmDerAnfrage, rund2,
@@ -320,7 +320,7 @@ export function planSignal({ proTag = null, planTage = 0, nachtSchicht = false,
   const kosten = vergleich.bekannt && t >= P.tankAufmerksamkeitAbTagen
     && vergleich.pendelnEuro >= P.tankAufmerksamkeitAbEuro;
   if (kosten)
-    gruende.push(`täglich pendeln ≈ ${euro(vergleich.pendelnEuro)} für ${t} Tage`
+    gruende.push(`täglich pendeln ≈ ${euro(vergleich.pendelnEuro)} für ${anzahlText(t, "Tag", "Tage")}`
       + (vergleich.lohntBisEuro > 0 ? ` ; Unterkunft lohnt sich bis ${euro(vergleich.lohntBisEuro)}` : ""));
   // 01.10.2026 — UN LIT AILLEURS N'EST PAS UN LIT ICI (logic.js,
   // `bettFuerBaustelle`). Il ne tait donc NI le signal de coût NI celui de
@@ -396,7 +396,7 @@ export function planSignal({ proTag = null, planTage = 0, nachtSchicht = false,
   //  dit « rien à signaler » finit par être affiché ailleurs sans sa garde.
   //  Une seule vérité par objet : pas de signal, pas de raison.
   const kurz = !aktiv ? "" : [
-    kosten ? `${euro(vergleich.pendelnEuro)} Tank für ${t} Tage` : null,
+    kosten ? `${euro(vergleich.pendelnEuro)} Tank für ${anzahlText(t, "Tag", "Tage")}` : null,
     ruhe ? (alsMitfahrer ? `${t} Tage in Folge unterwegs` : `${t} Tage in Folge am Steuer`) : null,
     alsMitfahrer && !kosten ? "Mitfahrer: kein eigener Fahrtpreis" : null,
     unterkunftAndereBaustelle && (kosten || ruhe) ? "Bett auf einer anderen Baustelle" : null,

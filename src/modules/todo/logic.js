@@ -84,6 +84,15 @@ export function deadlineTag(t) {
   return Number.isNaN(d.getTime()) ? null : isoDay(d);
 }
 
+/** R3.3 — Les tâches d'UNE case du calendrier, rangées comme la grille les
+ *  range (`deadlineTag`, la Frist opposable). La liste du jour cliqué lisait
+ *  ailleurs `t.deadline` : une tâche engagée au 21 (organisation acceptée)
+ *  comptait « 1 » dans la case du 21, et la liste du 21 restait vide. */
+export function todosAmTag(todos, iso) {
+  if (!iso) return [];
+  return todosSortiert((todos || []).filter((t) => t && deadlineTag(t) === iso));
+}
+
 /** Tâches sans deadline (affichées hors grille). */
 export function todosOhneTermin(todos) {
   return todosSortiert((todos || []).filter((t) => !deadlineTag(t)));

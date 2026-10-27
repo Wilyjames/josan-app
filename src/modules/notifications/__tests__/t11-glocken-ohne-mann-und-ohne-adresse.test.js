@@ -45,7 +45,8 @@
 //
 //  Données inventées : « T11-… ». Aucune écriture en base.
 // ============================================================
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { setVerlaufAkteur } from "../../../lib/verlauf.js";   // R33 Etappe 2 : 🧹 verlangt ein Dispo-Profil mit Schreibrecht „meldungen“
 import { MEM, setDemo, sSet } from "../../../lib/storage.js";
 import { STAMMDATEN_KEY } from "../../../lib/lohnsaetze.js";
 import { notificationsRepository, _resetDemo } from "../repository.js";
@@ -69,7 +70,9 @@ const aufgabe = (x = {}) => ({
   besitzerRolle: "material", deadline: "2026-10-20", ...x,
 });
 
+afterEach(() => setVerlaufAkteur(null));
 beforeEach(() => {
+  setVerlaufAkteur({ name: "Test", drole: "master" });   // R33 Etappe 2 : Aufräumen nur mit Dispo-Sitzung
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
   _resetDemo && _resetDemo();

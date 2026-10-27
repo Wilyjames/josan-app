@@ -63,7 +63,7 @@ const BEREICH_GRUPPE = {
   zeitbefund: "Lohn", nachtrag: "Projekte", nachtrag_entscheiden: "Projekte", abschluss: "Lohn", ln: "Leistungsnachweise",
   ln_anforderung: "Leistungsnachweise", einsatz_freigabe: "Planung", buero: "Lohn", kraftstoff: "Kraftstoff",
   tankbeleg_zuordnung: "Kraftstoff", unterkunft: "Unterkunft & Fahrten", fahrgemeinschaft: "Unterkunft & Fahrten",
-  dateien: "Kommunikation", anschlaege: "Kommunikation", kosten: "Statistik", entscheidung: "Smart",
+  dateien: "Kommunikation", anschlaege: "Kommunikation", kosten: "Statistik", lohnkosten_ablage: "Statistik", entscheidung: "Smart",
   entscheidung_vorschlag: "Smart", lohn: "Lohn", lohn_abzuege: "Lohn", lohn_export: "Lohn", berichte_lesen: "Geschäftsführung",
   dokumentation: "Protokoll", antraege: "Kommunikation", abwesenheit: "Kommunikation", nachrichten: "Kommunikation",
   sakra: "Kommunikation", koordination: "Koordination", ziele: "Koordination", notation: "Planung", projekte: "Projekte",
@@ -141,6 +141,9 @@ export const SONDERRECHTE = Object.freeze([
     // 27.10.2026 : Stundenkonto nach Vertrag (20261028040000) — Inhaber « ce réglage est à laisser au
     // Lohnmanager » ; saat 1:1 de qui écrit aujourd'hui (schreiben.lohn : administrator, GF, lohn).
     ["lohn.vertragsstunden_pflegen", "Lohn", "Vertragliche Wochenstunden pflegen", "Stellt je Mitarbeiter die vertraglichen Wochenstunden (Stundenkonto) mit „gültig ab“ ein.", ["master", "chefin", "lohn"]],
+    // 27.10.2026 · r33 (décision d de la coordination) : les seuils de la Dokumentation, une liste écrite
+    // dans le module (["master","chefin"]) devient un droit nommé (20261029130000) ; saat 1:1.
+    ["sonder.doku_schwellen", "Protokoll", "Dokumentation: Schwellen regeln", "Stellt die Schwellen der Dokumentation ein (ab wann eine Abweichung im Buch erscheint).", ["master", "chefin"]],
   ].map(([recht, gruppe, label, erklaerung, standard]) => ({ recht, gruppe, label, erklaerung, standard })),
 ]);
 

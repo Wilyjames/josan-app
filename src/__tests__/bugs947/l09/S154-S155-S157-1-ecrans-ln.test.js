@@ -229,7 +229,9 @@ describe("S155-5 / S155-6 — la clôture d'une semaine se mesure sur la SEMAINE
     expect(POSTFACH_VUE).toMatch(/const abschlussErwartungen = useMemo\(/);
     expect(POSTFACH_VUE).toMatch(/const sp = kwSpanneVonTag\(clean\(von\)\);/);
     expect(POSTFACH_VUE).toMatch(/return e\.filter\(\(x\) => x\.datum >= sp\.von && x\.datum <= sp\.bis\);/);
-    expect(POSTFACH_VUE).toMatch(/const abschlussDeck = useMemo\(\(\) => deckung\(abschlussErwartungen, lesung\.dossiers/);
+    // R3.3 : « sans filtre de chantier » vaut aussi pour les DOSSIERS — la
+    // lecture filtrée par Kasten (`lesung`) bloquait la clôture encastrée.
+    expect(POSTFACH_VUE).toMatch(/const abschlussDeck = useMemo\(\(\) => deckung\(abschlussErwartungen, \(lesungAlle \|\| lesung\)\.dossiers/);
     expect(POSTFACH_VUE).toMatch(/const schliessbar = useMemo\(\(\) => kwSchliessbar\(abschlussDeck\), \[abschlussDeck\]\);/);
   });
 

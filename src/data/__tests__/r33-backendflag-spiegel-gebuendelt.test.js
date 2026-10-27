@@ -1,0 +1,68 @@
+// ============================================================
+//  R3.3 · PERF P2 (27.10.2026) — `app_config.kv_spiegel` arrive dans la
+//  MÊME lecture que `read_from` : une requête, pas deux, et le registre
+//  (abgleichBeimLesen) suit ce qu'elle rend.
+//   ① une seule requête app_config, les deux clés ; read_from inchangé ;
+//   ② la production (lohnsaetze/stammdaten = an) coupe le rapprochement
+//     lohn/verwaltung ; Staging (absent ou « aus ») le laisse comme avant ;
+//   ③ une erreur de lecture : 'kv' et rapprochement d'aujourd'hui.
+//  DONNÉES INVENTÉES.
+// ============================================================
+import { describe, it, expect, afterEach, vi } from "vitest";
+
+const faux = vi.hoisted(() => ({ zeilen: [], fehler: null, anfragen: [] }));
+vi.mock("../../supabase.js", () => ({
+  supabase: {
+    from: (t) => ({
+      select: (cols) => ({
+        in: async (spalte, werte) => {
+          faux.anfragen.push({ t, cols, spalte, werte });
+          return faux.fehler ? { data: null, error: faux.fehler, status: 500 }
+            : { data: faux.zeilen.filter((z) => werte.includes(z.key)), error: null, status: 200 };
+        },
+      }),
+    }),
+  },
+}));
+
+async function frisch() {
+  vi.resetModules();
+  globalThis.window = { storage: {} };
+  const flag = await import("../backendFlag.js");
+  const reg = await import("../quellenRegister.js");
+  flag.backendFuer("planung");                       // déclenche la lecture
+  for (let i = 0; i < 5; i++) await new Promise((r) => setTimeout(r, 0));
+  return { flag, reg };
+}
+
+afterEach(() => { delete globalThis.window; faux.zeilen = []; faux.fehler = null; faux.anfragen = []; });
+
+describe("R3.3 P2 · read_from et kv_spiegel en une lecture", () => {
+  it("① une requête, deux clés ; read_from se lit comme avant", async () => {
+    faux.zeilen = [{ key: "read_from", value: { lohn: "tables", verwaltung: "tables", planung: "kv" } },
+      { key: "kv_spiegel", value: { lohnsaetze: "an", stammdaten: "an" } }];
+    const { flag } = await frisch();
+    expect(faux.anfragen).toEqual([{ t: "app_config", cols: "key,value", spalte: "key", werte: ["read_from", "kv_spiegel"] }]);
+    expect([flag.backendFuer("lohn"), flag.backendFuer("verwaltung"), flag.backendFuer("planung")]).toEqual(["tables", "tables", "kv"]);
+    expect(faux.anfragen, "le cache sert la suite").toHaveLength(1);
+  });
+
+  it("② production : lohn/verwaltung se taisent ; Staging : comme avant", async () => {
+    faux.zeilen = [{ key: "read_from", value: { lohn: "tables" } }, { key: "kv_spiegel", value: { lohnsaetze: "an", stammdaten: "an" } }];
+    let { reg } = await frisch();
+    expect(["lohn", "verwaltung", "planung"].map(reg.abgleichBeimLesen)).toEqual([false, false, true]);
+    faux.zeilen = [{ key: "read_from", value: { lohn: "tables" } }, { key: "kv_spiegel", value: { lohnsaetze: "aus" } }];
+    ({ reg } = await frisch());
+    expect(["lohn", "verwaltung", "planung"].map(reg.abgleichBeimLesen)).toEqual([true, true, true]);
+    faux.zeilen = [{ key: "read_from", value: { lohn: "tables" } }];
+    ({ reg } = await frisch());
+    expect(["lohn", "verwaltung", "planung"].map(reg.abgleichBeimLesen)).toEqual([true, true, true]);
+  });
+
+  it("③ lecture en erreur : 'kv', rapprochement d'aujourd'hui", async () => {
+    faux.fehler = { code: "XX000", message: "kaputt" };
+    const { flag, reg } = await frisch();
+    expect(flag.backendFuer("lohn")).toBe("kv");
+    expect(reg.abgleichBeimLesen("lohn")).toBe(true);
+  });
+});

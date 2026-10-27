@@ -8,7 +8,7 @@
 //  Backend : 'kv' (sert aussi la démo, en mémoire). Realtime : topic Broadcast
 //  « anschlaege » → invalidation debouncée (§1.3).
 // ============================================================
-import { sGet, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sGetViele, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { isoDay } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
@@ -16,7 +16,7 @@ import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
 import { darfSchreiben, istProfil, schreibRechteAktuell } from "../../lib/roles.js";
 import { torWache } from "../../lib/torwache.js";
 import { dateienRepository } from "../dateien/repository.js";
-import { baueAnschlag, migriereBrett } from "./logic.js";
+import { baueAnschlag, migriereBrett, lesungGueltig } from "./logic.js";
 
 export const ANSCHLAEGE_KEY = "state:anschlaege";
 export const LESUNGEN_KEY = "state:anschlag_lesungen";
@@ -226,8 +226,10 @@ const _anschlaegeRepositoryRoh = {
     const beruehrt = titel !== undefined || text !== undefined;
     if (beruehrt && !clean(titel) && !clean(text)) throw new Error("Bitte Titel oder Text eingeben");
     const jetzt = new Date().toISOString();
-    const titelNeu = titel === undefined ? alt.titel : clean(titel) || alt.titel;
     const textNeu = text === undefined ? alt.text : text;
+    // R3.3 — ein geleerter Titel wird wie beim Anlegen aus dem Text gebildet ;
+    // vorher kam der alte still zurück, während die Meldung « geändert » sagte.
+    const titelNeu = titel === undefined ? alt.titel : clean(titel) || clean(textNeu).slice(0, 60) || alt.titel;
     // ------------------------------------------------------------
     //  05.09.2026, S72 — LE FOND A-T-IL BOUGE ?
     //  « la modification remet-elle a zero les accuses de lecture ? Oui, quand
@@ -417,7 +419,15 @@ const _anschlaegeRepositoryRoh = {
     if (!id || !leserId) return;
     const les = await sGet(LESUNGEN_KEY, {});
     const fuer = (les && les[id]) || {};
-    if (fuer[leserId]) return { store: les };
+    // R3.3 — eine Signatur auf einem INZWISCHEN GEÄNDERTEN Text gilt nicht
+    // mehr (« Bitte erneut lesen ») : die neue Bestätigung ersetzt sie. Vorher
+    // kehrte die Porte bei jeder vorhandenen Signatur zurück, und der Knopf
+    // « gelesen & verstanden » blieb für immer wirkungslos.
+    if (fuer[leserId]) {
+      const st = await sGet(ANSCHLAEGE_KEY, { items: [] });
+      const anschlag = ((st && st.items) || []).find((a) => a && a.id === id);
+      if (!anschlag || lesungGueltig(anschlag, fuer[leserId])) return { store: les };
+    }
     const neu = { ...(les || {}), [id]: { ...fuer, [leserId]: wann || new Date().toISOString() } };
     await sSet(LESUNGEN_KEY, neu);
     invalidate();
@@ -441,11 +451,15 @@ const _anschlaegeRepositoryRoh = {
       throw new Error("Keine Berechtigung — das Mitarbeiterkonto verwaltet keine Aushänge");
     if (istProfil(drole) && !darfSchreiben("anschlaege", drole, schreibRechteAktuell()))
       throw new Error(torWache("anschlaege")("migriereVomLegacy") || "Diese Rolle darf keine Aushänge verwalten");
-    const brett = await sGet("state:brett", []);
-    const brettAck = await sGet("state:brettack", {});
+    // R3.3 · Perf P1 (27.10.2026) : UNE lecture groupée, plus quatre en série —
+    // cette porte est sur le chemin critique du démarrage (bootVorab.mig) :
+    // banc scripts/r33/boot-bank, quatre allers-retours avant le menu.
+    const v = await sGetViele(["state:brett", "state:brettack", ANSCHLAEGE_KEY, LESUNGEN_KEY]);
+    const brett = v["state:brett"] ?? [];
+    const brettAck = v["state:brettack"] ?? {};
     if (!brett || !brett.length) return { migriert: 0 };
-    const store = await sGet(ANSCHLAEGE_KEY, { items: [] });
-    const les = await sGet(LESUNGEN_KEY, {});
+    const store = v[ANSCHLAEGE_KEY] ?? { items: [] };
+    const les = v[LESUNGEN_KEY] ?? {};
     const r = migriereBrett(brett, brettAck, store, les);
     if (r.migriert > 0) {
       const vorherAnzahl = ((store && store.items) || []).length;

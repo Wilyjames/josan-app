@@ -11,7 +11,7 @@ import {
 import {
   anschlaegeFuer, alleAnschlaege, leserTokens, leserId as leserIdOf,
   hatGueltigGelesen, lesungenBilanz, ungeleseneAnzahl, anschlagEmpfaenger, anschlagZiel,
-  offeneLeser,
+  offeneLeser, dispoGelesenAnzahl,
 } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { anschlagNotif } from "../notifications/ereignisse.js";
@@ -66,6 +66,10 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
     [leser.istDispo, leser.drole, leser.istSakra]
   );
   const mId = leserIdOf(leser);
+  // R3.3 · Signatur je Person : on SIGNE sous `mId`, on reconnaît aussi les
+  // anciennes clés de la même personne (`leser.frueher`, voir `dispoLeser`).
+  const frueherKey = Array.isArray(leser.frueher) ? leser.frueher.join("|") : "";
+  const mKeys = useMemo(() => [mId, ...(frueherKey ? frueherKey.split("|") : [])].filter(Boolean), [mId, frueherKey]);
 
   // Vue gestion = toutes les annonces ; vue lecteur = filtrées par Zielgruppe/validité.
   const liste = useMemo(
@@ -73,7 +77,7 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
     [storeQ.data, tokens, verwalten]
   );
   const lesungen = useMemo(() => lesQ.data || {}, [lesQ.data]);
-  const ungelesen = useMemo(() => ungeleseneAnzahl(liste, lesungen, mId), [liste, lesungen, mId]);
+  const ungelesen = useMemo(() => ungeleseneAnzahl(liste, lesungen, mKeys), [liste, lesungen, mKeys]);
 
   const ref = useRef({});
   // 12.08 — LA LISTE DE DESTINATAIRES POUVAIT VIEILLIR DANS LE `ref`.
@@ -109,7 +113,7 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
       // elle date un fait — voir logic.js `lesungGueltig`). D'où l'annonce
       // passée à la place de son seul id : le verdict a besoin d'elle.
       anschlagVon: (id) => (liste || []).find((x) => x && x.id === id) || null,
-      hatGelesen: (id) => hatGueltigGelesen((liste || []).find((x) => x && x.id === id), lesungen, mId),
+      hatGelesen: (id) => hatGueltigGelesen((liste || []).find((x) => x && x.id === id), lesungen, mKeys),
       bilanz: (id, gesamt) => lesungenBilanz(lesungen, id, gesamt,
         (liste || []).find((x) => x && x.id === id) || null),
       erstellen: async (payload) => {
@@ -221,6 +225,11 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
         await notificationsRepository.sendeAlle(notifs);
         return { erinnert: notifs.length };
       },
+      dispoGelesen: (id) => {
+        const { empfaengerQuellen: Q } = ref.current;
+        const a = (liste || []).find((x) => x && x.id === id);
+        return a ? dispoGelesenAnzahl(a, lesungen, Q || {}) : 0;
+      },
       offeneLeser: (id) => {
         const { empfaengerQuellen: Q } = ref.current;
         const a = (liste || []).find((x) => x && x.id === id);
@@ -228,5 +237,5 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
       },
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [liste, lesungen, ungelesen, mId, storeQ.isLoading]);
+  }, [liste, lesungen, ungelesen, mId, mKeys, storeQ.isLoading]);
 }

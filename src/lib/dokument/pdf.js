@@ -54,7 +54,7 @@ import { FARBEN, FIRMA, LOGO_GOLD, rgb, exJetzt } from "../export/brand.js";
 import { ZU_ERGAENZEN_TEXT, feldText, offeneErgaenzungen, normDokument } from "./objekt.js";
 // 08.10.2026 · Wortlaut 451 : la Checkliste et la Baustellenkontrolle sortent sur
 // l'original seul, sans feuille annexe, et jamais sur la feuille de la maison.
-import { nurOriginalGabarit, KEIN_ORIGINAL_TEXT } from "./nurOriginal.js";
+import { nurOriginalGabarit, KEIN_ORIGINAL_TEXT } from "./nurOriginal.js"; import { winAnsiSchuetzen } from "../export/winansi.js";
 
 // Toutes les mesures en points (unité jsPDF « pt »), A4 = 595 × 842.
 export const RAND = 38;
@@ -221,7 +221,7 @@ export async function messeDokumentPdf(gabarit, dokument, opt = {}) {
   const querformat = opt.querformat == null ? !!G.querformat : !!opt.querformat;
 
   const { jsPDF } = await import("jspdf");
-  const doc = new jsPDF({ orientation: querformat ? "landscape" : "portrait", unit: "pt", format: "a4" });
+  const doc = winAnsiSchuetzen(new jsPDF({ orientation: querformat ? "landscape" : "portrait", unit: "pt", format: "a4" })); // R34 : WinAnsi
   const W = doc.internal.pageSize.getWidth();
   const H = doc.internal.pageSize.getHeight();
   const inhaltW = W - 2 * RAND;
@@ -635,7 +635,7 @@ export async function baueDokumentPdf(gabarit, dokument, opt = {}) {
   plan.erstelltAm = txt(opt.erstelltAm) || exJetzt();
 
   const { jsPDF } = await import("jspdf");
-  const doc = new jsPDF({ orientation: plan.querformat ? "landscape" : "portrait", unit: "pt", format: "a4" });
+  const doc = winAnsiSchuetzen(new jsPDF({ orientation: plan.querformat ? "landscape" : "portrait", unit: "pt", format: "a4" })); // R34 : WinAnsi
   for (let s = 2; s <= plan.seiten; s++) doc.addPage();
 
   let logoBild = null;
@@ -838,14 +838,14 @@ export async function dokumentPdfAusgabe(gabarit, dokument, opt = {}) {
   }
   const { vorlageLaden } = await import("./original/laden.js");
   const vorlage = opt.vorlage || await vorlageLaden(schluessel);
-  const r = await fuelleOriginal({ gabarit, dokument, vorlage });
+  const r = await fuelleOriginal({ gabarit, dokument, vorlage, pruefungen: opt.pruefungen || null }); // R34 : les coches (Note 29) vont sur la Checkliste
 
   const G = normGabarit(gabarit);
   const D = normDokument(dokument);
   const abschnitte = r.beiblatt.abschnitte.slice();
   const tabellen = { ...D.tabellen, ...r.beiblatt.tabellen };
   if (r.protokoll.gekuerzt.length) {
-    tabellen.im_formular_gekuerzt = r.protokoll.gekuerzt.map((g) => ({ seite: String(g.seite), text: g.text }));
+    tabellen.im_formular_gekuerzt = r.protokoll.gekuerzt.map((g) => ({ seite: String(g.seite), text: (g.marke ? g.marke + " " : "") + g.text }));
     abschnitte.push({ art: "tabelle", titel: GEKUERZT_TITEL, tabelle: "im_formular_gekuerzt",
       spalten: [{ feld: "seite", label: "Seite", gewicht: 1 }, { feld: "text", label: "Wortlaut", gewicht: 9 }] });
   }
@@ -895,6 +895,7 @@ export async function dokumentPdfDatei(gabarit, dokument, opt = {}) {
       data: "data:application/pdf;base64," + base64(a.bytes),
     },
     seiten: a.seiten, original: a.original, formularSeiten: a.formularSeiten, beiblattSeiten: a.beiblattSeiten,
+    gekuerzt: (a.protokoll && a.protokoll.gekuerzt) || [], // R34 : ce qui est coupé sur le formulaire, pour l'écran
   };
 }
 

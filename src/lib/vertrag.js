@@ -37,8 +37,22 @@ export const vertragsart = (id) => VERTRAGSARTEN.find((v) => v.id === id) || nul
 export const istVollzeit = (ma) => String((ma && ma.vertrag) || "").startsWith("vollzeit");
 export const istTeilzeit = (ma) => String((ma && ma.vertrag) || "").startsWith("teilzeit");
 export const krankBezahlt = (ma) => istVollzeit(ma);
+// r33 · 27.10.2026 — LA COLONNE « Urlaub/J. » DES STAMMDATEN N'AVAIT AUCUN
+// EFFET. Elle écrit `ma.urlaubTage` (le droit annuel saisi pour CETTE
+// personne), et plus aucun écran ne le lisait depuis l'audit du 06.08 : la
+// Verwaltung tapait 30, l'Urlaubskonto et le salarié lisaient 24. Une valeur
+// saisie à la main pour la personne est la décision humaine que ce défaut
+// attend : elle passe avant le défaut du contrat. Vide = le contrat.
+const eigenerAnspruch = (ma) => {
+  const v = ma && ma.urlaubTage;
+  if (v == null || v === "") return null;
+  const n = Number(v);
+  return Number.isFinite(n) && n >= 0 ? n : null;
+};
 export const urlaubsAnspruchStandard = (ma) =>
-  istVollzeit(ma) ? 24 : istTeilzeit(ma) ? 12 : null;
+  eigenerAnspruch(ma) ?? (istVollzeit(ma) ? 24 : istTeilzeit(ma) ? 12 : null);
+/** Le défaut du CONTRAT seul (sans la saisie de la personne) — le gris du champ. */
+export const vertragsAnspruch = (ma) => urlaubsAnspruchStandard({ ...(ma || {}), urlaubTage: null });
 
 /** Le contrat d'un Mitarbeiter — `null` si rien n'est réglé : l'AZK et la
  *  suppression de Zuschläge ne s'inventent pas sans décision humaine. */

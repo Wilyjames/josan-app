@@ -395,7 +395,7 @@
     "anker": [
      "auditmappe.glied.setzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:462 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:467 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
    }
   },
   {
@@ -532,7 +532,7 @@
     "anker": [
      "auditmappe.glied.setzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:462 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:467 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
    },
    "nach": [
     "2026-12-09|qm|ohne-g0|auditMappeRepository.befundSetzen#kontrolle"
@@ -604,7 +604,7 @@
     "anker": [
      "auditmappe.glied.setzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:462 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:467 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle"
@@ -709,7 +709,7 @@
     "anker": [
      "auditmappe.glied.setzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:462 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:467 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle"
@@ -1673,7 +1673,7 @@
     "anker": [
      "auditmappe.glied.setzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:462 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:467 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
    },
    "nach": [
     "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle"
@@ -2210,7 +2210,7 @@
     "anker": [
      "auditmappe.glied.setzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:462 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:467 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle"
@@ -3301,7 +3301,7 @@
     "anker": [
      "auditmappe.glied.setzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:462 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:467 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle"

@@ -171,7 +171,8 @@ export const IDIOM = {
   // rien relire du tout. On accepte donc aussi `await <objet>.<lecture>(` —
   // et seulement une LECTURE : `await autreRepository.schreiben()` n'est pas
   // une relecture, c'est une écriture de plus.
-  liestZustand: /\b(await\s+verlaufListe\s*\(|await\s+Promise\s*\.\s*all\s*\(\s*\[\s*(?:sGet\s*\(|$)|await\s+sGet\s*\(|await\s+(?:kv|_roh|this|_[A-Za-z]*Roh)\s*\.|await\s+[a-zA-Z]+(?:Repository|Tor)\s*\.|await\s+[A-Za-z_$][\w$]*\s*\.\s*(?:list|liste|listen|lesen|uebersicht|einstellungen|holen|laden|read|find|zaehle)[A-Za-z]*\s*\()/,
+  // R3.3 perf P1 (27.10.2026) : `sGetViele` est la relecture groupée de `sGet` — même lecture d'état.
+  liestZustand: /\b(await\s+verlaufListe\s*\(|await\s+Promise\s*\.\s*all\s*\(\s*\[\s*(?:sGet\s*\(|$)|await\s+sGet\s*\(|await\s+sGetViele\s*\(|await\s+(?:kv|_roh|this|_[A-Za-z]*Roh)\s*\.|await\s+[a-zA-Z]+(?:Repository|Tor)\s*\.|await\s+[A-Za-z_$][\w$]*\s*\.\s*(?:list|liste|listen|lesen|uebersicht|einstellungen|holen|laden|read|find|zaehle)[A-Za-z]*\s*\()/,
   refus: /(throw\s+new\s+Error\s*\(|return\s+\{\s*ok\s*:\s*false)/,
   // ET LE REFUS QUI NE LÈVE PAS. Le second clic le plus souvent ne lève
   // rien : il REPART. `if (!(k in conf2)) return;`,

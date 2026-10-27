@@ -216,7 +216,7 @@ describe("HÔTES · Wortlaut 258 — le geste est CÂBLÉ, et il fabrique la mê
   it("PhaseCSchirme porte `ansehenGeste`, et il passe par `pdfErzeugen` comme le téléchargement", async () => {
     const src = await lire("modules/phasec/PhaseCSchirme.jsx");
     expect(src).toMatch(/const ansehenGeste = async \(id\) => \{/);
-    expect(src).toMatch(/const \{ plan, datei \} = await pdfErzeugen\(dok, gab\);\s*\n\s*return \{ \.\.\.\(await pdfAnsehen\(datei\)\), plan \};/);
+    expect(src).toMatch(/const \{ plan, datei, gekuerzt \} = await pdfErzeugen\(dok, gab\);\s*\n\s*return \{ \.\.\.\(await pdfAnsehen\(datei\)\), plan, gekuerzt \};/); // R34 : + `gekuerzt`
     // Le refus nommé du contrat, mot pour mot celui du téléchargement.
     expect(src).toContain('if (!dok || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };');
   });
