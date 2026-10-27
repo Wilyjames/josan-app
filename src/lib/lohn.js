@@ -634,7 +634,8 @@ export function zuschlaegeFuer(sd,e,date,rate){
   const base=revDate(date);
   // S073-3 : les jours feries de l ANNEE DE LA SCHICHT, pas d un tableau
   // arrete a 2026.
-  const fey=new Set(feiertageFuerJahr(Z.feiertage,base?base.getFullYear():null));
+  // R3.3 : une Schicht du 31.12 vit aussi le 01.01 — l annee SUIVANTE compte.
+  const fey=new Set([...feiertageFuerJahr(Z.feiertage,base?base.getFullYear():null),...(base?feiertageFuerJahr(Z.feiertage,base.getFullYear()+1):[])]);
   const res=[];const gel=gelebteMinuten(base,a,b0,brut);const ratio=Math.min(1,e.net/(gel.length||brut));
   const REGELN=Z.regeln||[];
   // Décision 3 (05.09) : la règle est jugée à la DATE DE LA SCHICHT, jamais à
@@ -1107,7 +1108,7 @@ export function kategorienLohn(sd,ma,kategorien=[]){
     const z=zeitKategorie(k&&k.kuerzel);if(!z)continue;
     const std=+(k.stunden)||0;if(!std)continue;
     const bez=!!(z.bezahlt&&absenzBezahlt(sd,ma,z.id));
-    const satzK=z.id==="urlaub"&&k&&Number.isFinite(+k.satz)&&+k.satz>0?+k.satz:(k&&k.datum?grundlohnAm(sd,ma&&ma.id,k.datum):grundlohnAm(sd,ma&&ma.id));   // 27.10.2026 (R3.2, F1) : le taux des 13 semaines, quand l'option l'a posé sur la ligne
+    const grundK=k&&k.datum?grundlohnAm(sd,ma&&ma.id,k.datum):grundlohnAm(sd,ma&&ma.id);const satzK=z.id==="urlaub"&&k&&Number.isFinite(+k.satz)&&+k.satz>0?Math.max(+k.satz,grundK):grundK;   // 27.10.2026 (R3.2, F1) : le taux des 13 semaines, quand l'option l'a posé sur la ligne · R3.3 : jamais sous le Grundlohn DU JOUR (hausse pendant le congé)
     const rec=je[z.id]||(je[z.id]={kuerzel:z.kuerzel,stunden:0,bezahlt:bez,satz:bez?satzK:0,summe:0});
     rec.stunden=R2(rec.stunden+std);
     if(bez){rec.satz=satzK;satz=satzK;rec.summe=R2(rec.summe+std*satzK);stunden=R2(stunden+std);betrag=R2(betrag+std*satzK);}
