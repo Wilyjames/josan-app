@@ -46,7 +46,7 @@
 import { sGet, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { ABWESENHEIT_TYPEN, abwesenheitUeberschneidung, abwesenheitDatumFehler, ueberschneidungZeitraum, ueberschneidungWort, DATUM_UNGUELTIG_TEXT } from "../abwesenheit/logic.js";
 import { logEreignis, akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import { korrekturPruefen } from "../durchfuehrung/abschluss.js";
@@ -528,8 +528,8 @@ const _roh = {
     const b = String(bis || von || "").slice(0, 10);
     if (!v || !b) throw new Error(ABWESENHEIT_OHNE_ZEITRAUM);
     if (b < v) throw new Error(ABWESENHEIT_VERDREHT);
-    const a = clean(art);
-    if (!a) throw new Error(ABWESENHEIT_OHNE_ART);
+    const a = clean(art).toLowerCase();   // 27.10.2026 : le vocabulaire des Anträge — tous les lecteurs comparent « urlaub » / « krank »
+    if (!a || !ABWESENHEIT_TYPEN.includes(a)) throw new Error(ABWESENHEIT_OHNE_ART); const dFehler = abwesenheitDatumFehler({ typ: a, von: v, bis: b }); if (dFehler) throw new Error(`${tt(DATUM_UNGUELTIG_TEXT)}: ${dFehler.wert}`);   // 27.10.2026 : la règle de la porte des Anträge
     // S206-8 : chaque mois que la période traverse, pas seulement le premier.
     await abschlussWacheZeitraum({ von: v, bis: b, rolle, grund });
 
@@ -556,11 +556,11 @@ const _roh = {
       const frisch = await sGet("state:antraege", []);
       const liste = Array.isArray(frisch) ? frisch : [];
       const schon = ruf && liste.find((x) => x && x.clientRequestId === ruf);
-      if (schon) return { schon };
+      if (schon) return { schon }; const konflikt = abwesenheitUeberschneidung(liste, { typ: a, name, von: v, bis: b }); if (konflikt) return { konflikt };   // 27.10.2026 : un jour ne compte jamais deux fois (S36), ici aussi
       await sSet("state:antraege", [...liste, eintrag]);
       return { eintrag };
     });
-    if (gelegt && gelegt.schon) return gelegt.schon;
+    if (gelegt && gelegt.schon) return gelegt.schon; if (gelegt && gelegt.konflikt) throw new Error(`${ueberschneidungZeitraum(gelegt.konflikt)} — ${tt(ueberschneidungWort(gelegt.konflikt))}`);
     // Un Zeitbefund de JOUR par jour couvert : c'est là que la provenance se
     // range, et c'est la seule clé qui sache nommer une journée sans Schicht.
     for (const t of tageZwischen(v, b)) {
@@ -1340,3 +1340,9 @@ export const zeitbefundRepository = seriellesRepository(ZEITBEFUND_KEY, _roh, {
   // la constante, huit portes se lisaient « sans contrôle de droit » (29.09).
   wache: torWache("zeitbefund"),
 });
+
+// 27.10.2026 · ORDRE DE WILFRID — « rien ne doit être redondant ». La saisie
+// téléphonique des Anträge (App.jsx, `telErfassen`) pose une absence DÉJÀ
+// accordée sans regarder le verrou du mois, que cette porte-ci applique. Le
+// même verrou, exposé tel quel : une règle, deux portes qui la demandent.
+export const abwesenheitMonatsWache = (args) => abschlussWacheZeitraum(args);

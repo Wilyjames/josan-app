@@ -486,7 +486,7 @@ import { durchfuehrungRepository } from "../modules/durchfuehrung/repository.js"
 //  vit dans un module PUR (`einbindung.js`) et y est mesurée : une règle
 //  écrite dans ce fichier-ci n'aurait pas de banc, donc pas de preuve.
 // ============================================================
-import { zeitbefundRepository } from "../modules/zeitbefund/repository.js";
+import { zeitbefundRepository, abwesenheitMonatsWache } from "../modules/zeitbefund/repository.js";
 import { anwesenAuftrag, istAuftrag, einzelneAenderung } from "../modules/zeitbefund/einbindung.js";import { zeitKanal } from "../lib/bugs947/zeitKanal.js";
 // ============================================================
 //  30.09.2026 · I1 (update 16, Wortlaut 222 / 222 bis) — LE POINT DE LECTURE
@@ -13297,7 +13297,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
       toast(ueberschneidungZeitraum(konflikt)+" — "+tt(ueberschneidungWort(konflikt)),"err");
       return;
     }
-    const sofort=darfEntscheiden(teTyp);
+    const sofort=darfEntscheiden(teTyp);if(sofort){try{await abwesenheitMonatsWache({von:teVon,bis:teBis||teVon,rolle:drole,grund:teNotiz});}catch(e){toast(tt(e.message),"err");return;}}   // 27.10.2026 : une absence accordée sur-le-champ passe le verrou du mois, comme celle de la Zeiterfassung
     const jetzt=new Date().toISOString();
     const basis=tt("telefonisch gemeldet")+" — "+tt("erfasst von")+" "+(DROLE_LABEL[drole]||drole);
     const neu={id:uid(),typ:teTyp,name:teName,status:sofort?"genehmigt":"eingereicht",
