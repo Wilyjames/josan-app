@@ -1968,6 +1968,26 @@ export function darfOrganisationZuruecknehmen(todo, wer) {
   return !!(todo && todo.zugewiesenVon && todo.zugewiesenVon === r);
 }
 
+// ------------------------------------------------------------
+//  27.10.2026 · R3.3 — INHABER-ENTSCHEID : `geprueft`, `storniert` et
+//  `verworfen` sont des ÉTATS FINAUX. La porte `todoStatus` refuse d'en
+//  sortir ; le seul chemin est le WIEDERÖFFNEN, avec motif obligatoire, par
+//  la Geschäftsführung ou l'Administrator — le droit nommé
+//  `sonder.koordination_ueber` (role_permissions : geschaeftsfuehrung,
+//  administrator ; repli KOORD_UEBER), le même que le retrait d'une
+//  organisation acceptée.
+// ------------------------------------------------------------
+export const AUFGABE_ENDZUSTAENDE = Object.freeze(["geprueft", "storniert", "verworfen"]);
+/** Les états vers lesquels une tâche close se rouvre. */
+export const AUFGABE_WIEDEROEFFNEN_ZIELE = Object.freeze(["offen", "zugewiesen", "in_arbeit"]);
+export const istEndzustand = (t) => !!t && AUFGABE_ENDZUSTAENDE.includes(t.status);
+/** Qui rouvre une tâche close : GF ou Administrator (droit nommé). */
+export function darfAufgabeWiederoeffnen(wer) {
+  const r = String(wer || "");
+  if (!r) return false;
+  return rechtOderStandard("sonder.koordination_ueber", r, KOORD_UEBER);
+}
+
 /** L'Endabnahme se défait par CELUI QUI L'A POSÉE (`geprueftVon`), ou plus
  *  haut, ou par le Teamleiter — le profil dont c'est l'écran (Überwachung).
  *  Le PORTEUR, lui, ne défait pas la validation d'un autre : c'est
