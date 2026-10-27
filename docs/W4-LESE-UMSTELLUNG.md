@@ -36,7 +36,7 @@ seinen gewöhnlichen Weg (`lib/kvEigen.js`).
 Bank: `w4-lese-tabellen-pglite` — alle 16 Server-Rollen als echte Konten in `profiles`
 (15 Dispo-Profile über `drole` → `rolle_aus_drole` → `aktuelle_rollen`: master, chefin, teamleiter,
 einsatzleiter, unterkunft, fahrgemeinschaft, statistiker, projektmanager, lohn, kraftstoff, fuhrpark,
-verwaltung, material, lnb, qm; dazu der Mitarbeiter). 44 Domänen × 16 Rollen über 82 Werte = 1312 Fälle:
+verwaltung, material, lnb, qm; dazu der Mitarbeiter). 47 Domänen × 16 Rollen über 88 Werte = 1408 Fälle:
 Tabelle == KV (Wert, Version); verweigert → Part == `app_state_eigen_lesen` (Wert, Version) oder
 `verweigert` auf beiden Wegen; keine Rolle weicht ab. `state:personalakte` und `state:lohnkosten` für den
 Mitarbeiter: keine Werte auf beiden Wegen. Lesen über die Tür → Schreiben über die Part:
@@ -45,7 +45,8 @@ Mitarbeiter: keine Werte auf beiden Wegen. Lesen über die Tür → Schreiben ü
 Eigene RLS der Spiegeltabellen (Staging, Katalog gelesen) — betrifft den **direkten** REST-Zugriff, nicht die Tür:
 
 * gleich der KV-Matrix (`app_state_lesbar(quelle)` bzw. des Schlüssels): alle `*_kv_*`-Tabellen, `dispo_profile`,
-  `dossiers`, `plan_praesenz`, `unterkunft_*`, `material_inventar`;
+  `dossiers`, `plan_praesenz`, `unterkunft_*`, `material_inventar`; seit `20261027080000` auch
+  `bestaetigung_kv_eintraege` und `material_kv_eintraege` (`app_state_lesbar(quelle)`);
 * strenger (`authorize(…)`): `akten`, `ausgangsdokumente`, `dokumentregister*`, `dokumentationen`, `bareme`,
   `einsatz_kontrollen`, `ist_zeiten`, `kraftstoff_wochen`, `lohn_*`, `medizinisch_zugriffe`, `psa_quittungen`,
   `wochenplan_versand`, `zeitbefunde`, `ma_verfuegbarkeit`, `notification_quittungen`;
@@ -122,6 +123,9 @@ eigene Prod-Messung war in dieser Sitzung nicht freigegeben). Struktur: Staging-
 | Domäne | KV-Schlüssel | Tabelle(n) | Spiegel Stg | Struktur Stg | Lesepfad | Status |
 |---|---|---|---|---|---|---|
 | erinner | state:erinner | bestaetigung_erinnerungen | aus | 1/1/1 | ja | bereit für dual |
+| bestaetigungen | state:conf2 | bestaetigung_kv_eintraege (neu, `20261027080000`) | **an** | nicht gemessen | ja | bereit für dual, sobald `kv_spiegel_angleichen('bestaetigungen', true)` gelaufen ist |
+| bestaetigungen_v1 | state:conf (v1, nur noch gelesen) | bestaetigung_kv_eintraege | **an** (Spiegel `bestaetigungen`) | nicht gemessen | ja | dito (das Angleichen von conf2 gleicht conf mit an) |
+| material | state:material | material_kv_eintraege (neu, `20261027080000`) | aus | nicht gemessen | ja | bereit für dual nach Spiegel an + Angleichen |
 | lohnkonfig | state:lohnkonfig | lohn_konfig | aus | 1/1/1 | ja | bereit für dual (RLS-Lesen: frei) |
 | lohnabschluss | state:lohnabschluss | lohn_abrechnungsstand | aus | 1/1/1 | ja | bereit für dual (RLS-Lesen: frei) |
 | lohnklaerung | state:lohnklaerung | lohn_klaerungsfaelle | aus | 0/1/1 | ja | bereit für dual (RLS-Lesen: frei) |
@@ -138,10 +142,8 @@ eigene Prod-Messung war in dieser Sitzung nicht freigegeben). Struktur: Staging-
 |---|---|---|
 | tankbelegzuordnung | „RLS-Schreiben“ überarbeitet die Zuordnung | nach dessen Abschluss |
 | kaskaden, sentinelle | Historien-Spiegel: Tabelle behält, was der KV vergisst | Inhaber-Entscheid, ob die Tabelle (mit Historie) die neue Wahrheit wird |
-| bestaetigungen (conf/conf2) | Spiegel über `uebernahme_bestaetigungen()`: Spalten statt `daten`, löscht nicht | Spiegel mit `daten` nötig (DB-Agent) |
 | stammdaten, lohnsaetze | eigener Zweig, Fiche/Sätze in Spalten | bleibt bei `read_from.verwaltung/lohn` |
 | verwaltung (Dokument) | Teilspiegel (nur urlaubKonto); maDokumente → `trg_60_planbar` | Inhaber-Entscheid (planbar-Regel) |
-| material | Teilspiegel (nur inventar) | Spiegel für audit/bewegungen/rueckgaben (DB-Agent) |
 | ohne Spiegel | z. B. state:anschlaege, state:buero*, state:finanzen, state:durchfuehrung, state:datencenter … | erst Spiegel (DB-Agent), dann Registerzeile |
 
 ## 3. Schalter-Plan (nur Deploy-Agent; PGlite → Staging → Prod mit Inhaber-OK)
@@ -169,3 +171,15 @@ eigene Prod-Messung war in dieser Sitzung nicht freigegeben). Struktur: Staging-
   Relektüre geht wieder durch die Tür. `echtzeitKarte.js` muss nicht mit (Schlüssel bleiben dieselben).
 * Der Gewinn „KV-Blob nicht mehr lesen“ entsteht erst in `tables`; die Form-Zeile ist klein
   (Staging: Reihenfolge ≤ 8 KB je Domäne, Rest ≤ 43 B).
+
+## 5. Spiegel in Formgemeinschaft für bestaetigungen und material (`20261027080000`)
+
+Die beiden alten Spiegel trugen den Wert nicht (bestaetigungen: Spalten über `uebernahme_bestaetigungen()`,
+löscht nicht; material: nur `inventar`). Neu je eine Tabelle der Form (quelle, teil, eintrag_id, daten),
+gefüllt durch `kv4_spiegeln` mit der Spezifikation des **ganzen** Werts. Die alten Funktionen bleiben
+unverändert: der Spiegel-Registereintrag zeigt auf eine Hülle `kvs_<d>_voll`, die zuerst den alten Spiegel,
+dann die Formgemeinschaft ruft (jeder Teil in eigenem Block, Fehler → `kv_spiegel_fehler`).
+Parität: oberste Ebene = die exakte Parität der neuen Tabelle (liest `lese-schalter.mjs`), die alte darunter
+(`spalten`, `inventar`). Schalter unverändert (`kv_spiegel.bestaetigungen` / `.material`).
+Deploy-Agent: Migration einspielen → `kv_spiegel_angleichen('<d>', true)` → Parität 0 → `lese-schalter form`.
+Bank: `w4-spiegel-bestaetigungen-material-pglite` und die 16-Rollen-Bank.

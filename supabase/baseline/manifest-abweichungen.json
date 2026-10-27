@@ -1170,6 +1170,42 @@
     "20261027040700": [
       "funktion:app_state_datei_gesundheit(p_key text)",
       "koerper:app_state_datei_gesundheit(p_key text)"
+    ],
+    "20261027080000": [
+      "constraint:bestaetigung_kv_eintraege.bestaetigung_kv_eintraege_pkey",
+      "constraint:material_kv_eintraege.material_kv_eintraege_pkey",
+      "funktion:kvs_bestaetigungen_voll(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_bestaetigungen_voll_paritaet()",
+      "funktion:kvs_material_voll(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_material_voll_paritaet()",
+      "index:bestaetigung_kv_eintraege_pkey",
+      "index:material_kv_eintraege_pkey",
+      "koerper:kvs_bestaetigungen_voll(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_bestaetigungen_voll_paritaet()",
+      "koerper:kvs_material_voll(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_material_voll_paritaet()",
+      "policy:bestaetigung_kv_eintraege.bestaetigung_kv_eintraege_lesen",
+      "policy:material_kv_eintraege.material_kv_eintraege_lesen",
+      "recht:bestaetigung_kv_eintraege anon",
+      "recht:bestaetigung_kv_eintraege authenticated",
+      "recht:bestaetigung_kv_eintraege service_role",
+      "recht:material_kv_eintraege anon",
+      "recht:material_kv_eintraege authenticated",
+      "recht:material_kv_eintraege service_role",
+      "spalte:bestaetigung_kv_eintraege.daten",
+      "spalte:bestaetigung_kv_eintraege.eintrag_id",
+      "spalte:bestaetigung_kv_eintraege.kv_version",
+      "spalte:bestaetigung_kv_eintraege.quelle",
+      "spalte:bestaetigung_kv_eintraege.teil",
+      "spalte:bestaetigung_kv_eintraege.updated_at",
+      "spalte:material_kv_eintraege.daten",
+      "spalte:material_kv_eintraege.eintrag_id",
+      "spalte:material_kv_eintraege.kv_version",
+      "spalte:material_kv_eintraege.quelle",
+      "spalte:material_kv_eintraege.teil",
+      "spalte:material_kv_eintraege.updated_at",
+      "tabelle:bestaetigung_kv_eintraege",
+      "tabelle:material_kv_eintraege"
     ]
   }
 }

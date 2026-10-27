@@ -24,20 +24,20 @@ beforeEach(() => _fuerBankZuruecksetzen());
 
 describe("W4 · registre de lecture", () => {
   it("chaque domaine de lecture est une copie serveur connue (KV_SPIEGEL)", () => {
-    for (const d of Object.keys(KV_LESE_QUELLEN)) expect(KV_SPIEGEL[d], d).toBeTruthy();
+    for (const [d, q] of Object.entries(KV_LESE_QUELLEN)) expect(KV_SPIEGEL[q.spiegel || d], d).toBeTruthy();
   });
   it("clé exacte, clé de préfixe, clé étrangère", () => {
     expect(leseDomaeneVon("state:qualis")).toBe("qualis");
     expect(leseDomaeneVon("chat:konv:b_x")).toBe("chat");
     expect(leseDomaeneVon("chat:konv:")).toBe(null);
     expect(leseDomaeneVon("plan:praesenz:26.10-01.11.2026")).toBe("praesenz");
-    expect(leseDomaeneVon("state:conf")).toBe("bestaetigungen");
+    expect(leseDomaeneVon("state:conf2")).toBe("bestaetigungen");
+    expect(leseDomaeneVon("state:conf")).toBe("bestaetigungen_v1");   // même miroir (spiegel), son propre domaine de lecture
     expect(leseDomaeneVon("state:qualis2")).toBe(null);
     expect(leseDomaeneVon("plan:week:x")).toBe(null);
   });
   it("les domaines gelés ne s'ouvrent jamais, quel que soit le drapeau", () => {
-    for (const d of ["kaskaden", "sentinelle", "bestaetigungen", "stammdaten", "lohnsaetze", "verwaltung", "material",
-      "tankbelegzuordnung"]) {
+    for (const d of ["kaskaden", "sentinelle", "stammdaten", "lohnsaetze", "verwaltung", "tankbelegzuordnung"]) {
       expect(leseOffen(d), d).toBe(false);
       expect(leseModusFuer(KV_LESE_QUELLEN[d].schluessel, () => "tables"), d).toBe("kv");
     }

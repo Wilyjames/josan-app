@@ -28,6 +28,7 @@ const O = (pfad) => ({ teil: "", pfad, form: "objekt" });
 // zeilen : « kv4 » = table de forme commune (quelle, teil, eintrag_id, daten) ;
 // « eigen » = table à elle, relue par sa propre requête (migration).
 // sperre : pourquoi la lecture tables n'est pas offerte (null = offerte).
+// spiegel : le domaine de copie (KV_SPIEGEL) quand il n'a pas le nom du domaine de lecture.
 export const KV_LESE_QUELLEN = Object.freeze({
   // --- Stammdaten, listes, caches (risque faible) ---------------------------
   geo: { schluessel: "geo:", praefix: true, spec: [{ teil: "", pfad: [], form: "wert" }], zeilen: "eigen", tabelle: "geo_cache", sperre: null },
@@ -91,6 +92,9 @@ export const KV_LESE_QUELLEN = Object.freeze({
     spec: [{ teil: "bewertungEreignisse", pfad: ["bewertungEreignisse"], form: "liste" }, { teil: "stellungnahmen", pfad: ["stellungnahmen"], form: "liste" },
       { teil: "notenVorschlaege", pfad: ["notenVorschlaege"], form: "liste" }, { teil: "regeln", pfad: ["regeln"], form: "wert" }] },
   // --- Lohn, Bestätigung, Personal (zuletzt) --------------------------------
+  // 27.10.2026 : conf2 et conf (v1) en forme commune (20261027080000), un seul miroir « bestaetigungen »
+  bestaetigungen: { schluessel: "state:conf2", spec: [O([])], zeilen: "kv4", tabelle: "bestaetigung_kv_eintraege", sperre: null },
+  bestaetigungen_v1: { schluessel: "state:conf", spiegel: "bestaetigungen", spec: [O([])], zeilen: "kv4", tabelle: "bestaetigung_kv_eintraege", sperre: null },
   erinner: { schluessel: "state:erinner", spec: [{ teil: "", pfad: [], form: "objektliste" }], zeilen: "eigen", tabelle: "bestaetigung_erinnerungen", sperre: null },
   lohnkonfig: { schluessel: "state:lohnkonfig", spec: [O([])], zeilen: "eigen", tabelle: "lohn_konfig", sperre: null },
   lohnabschluss: { schluessel: "state:lohnabschluss", spec: [{ teil: "", pfad: [], form: "objekt2" }], zeilen: "eigen", tabelle: "lohn_abrechnungsstand", sperre: null },
@@ -103,16 +107,20 @@ export const KV_LESE_QUELLEN = Object.freeze({
     sperre: "Historien-Spiegel: die Tabelle behält, was der KV vergisst (ueberzaehlig_historie) — der KV-Wert ist aus ihr nicht eindeutig." },
   sentinelle: { schluessel: "state:sentinelle", spec: [L(["konstate"])], zeilen: null, tabelle: "sentinelle_konstate",
     sperre: "Historien-Spiegel ohne `daten` (append-only, KV rotiert bei 200)." },
-  bestaetigungen: { schluessel: "state:conf2", weitere: ["state:conf"], spec: [O([])], zeilen: null, tabelle: "wochen_bestaetigungen + schicht_bestaetigungen",
-    sperre: "Spiegel über uebernahme_bestaetigungen(): Spalten statt `daten`, löscht nicht — nicht umkehrbar." },
   stammdaten: { schluessel: "app:stammdaten", spec: [O([])], zeilen: null, tabelle: "mitarbeiter",
     sperre: "Eigener Lesezweig read_from.verwaltung (stammdatenTabellen.js); Fiche in Spalten, Blockfelder (funktionen, kunden …) ohne Tabelle." },
   lohnsaetze: { schluessel: "state:lohnsaetze", spec: [O([])], zeilen: null, tabelle: "lohn_stundensaetze + lohn_funktionszusaetze",
     sperre: "Eigener Lesezweig read_from.lohn (lohnsaetze.js); Sätze als Zahlen (4 Dezimalen), nicht umkehrbar." },
   verwaltung: { schluessel: "state:verwaltung", spec: [O([])], zeilen: null, tabelle: "urlaub_konto",
     sperre: "Teilspiegel: nur urlaubKonto; maDokumente/maFunktionen/dokumentTypen ohne Spiegel (Inhaber-Entscheid trg_60_planbar)." },
-  material: { schluessel: "state:material", spec: [O([])], zeilen: null, tabelle: "material_inventar",
-    sperre: "Teilspiegel: nur inventar; audit/bewegungen/rueckgaben ohne Spiegel (nicht_gespiegelt)." },
+  // 27.10.2026 : la valeur entière en forme commune (20261027080000) — l'ancien miroir (inventar) reste à côté
+  material: { schluessel: "state:material", zeilen: "kv4", tabelle: "material_kv_eintraege", sperre: null,
+    spec: [{ teil: "inventar", pfad: ["inventar"], form: "liste" }, { teil: "bewegungen", pfad: ["bewegungen"], form: "liste" },
+      { teil: "rueckgaben", pfad: ["rueckgaben"], form: "liste" }, { teil: "verbrauch", pfad: ["verbrauch"], form: "liste" },
+      { teil: "nichtErhalten", pfad: ["nichtErhalten"], form: "liste" }, { teil: "audit", pfad: ["audit"], form: "liste" },
+      { teil: "vorschlagEntscheidungen", pfad: ["vorschlagEntscheidungen"], form: "wert" },
+      { teil: "qrEinzelKategorien", pfad: ["qrEinzelKategorien"], form: "wert" },
+      { teil: "geloeschteStammdaten", pfad: ["geloeschteStammdaten"], form: "wert" }] },
   unterkunft_entscheidungen: { schluessel: "state:unterkunft_entscheidungen", zeilen: "eigen", tabelle: "unterkunft_entscheidungen + unterkunft_kandidaten", sperre: null,
     spec: [{ teil: "entscheidungen", pfad: ["entscheidungen"], form: "liste" }, { teil: "kandidaten", pfad: ["kandidaten"], form: "liste" }] },
 });
