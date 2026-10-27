@@ -1,0 +1,63 @@
+// ============================================================
+//  W4 · 27.10.2026 — LA PART DU MITARBEITER DES CLÉS PARTAGÉES.
+//
+//  Depuis 20261027040300, quatre clés ne se lisent plus en entier que par les
+//  profils Dispo (@dispo). Le Mitarbeiter, lui, reçoit SA part par la RPC
+//  `app_state_eigen_lesen` et écrit sur elle par `app_state_eigen_schreiben`,
+//  que le serveur fond dans la valeur complète (supabase/migrations/
+//  20261027040100_app_state_eigen.sql, docs/W4-RLS-LESEN.md).
+//
+//  OÙ ÇA SE BRANCHE : dans la porte du magasin (supabase.js) et NULLE PART
+//  AILLEURS. Une ligne que la RLS cache revient « absente » ; pour ces clés-là
+//  seulement, la porte demande alors la part. Un profil Dispo lit la ligne et
+//  ne passe jamais ici — son chemin ne change pas d'un octet. Les écrans du
+//  Mitarbeiter lisent et écrivent comme avant : `sGet`, `sSet`, la version et
+//  le compare-and-swap restent ceux de la ligne.
+//
+//  LA MÉMOIRE est PAR COMPTE : une clé lue « en part » s'écrit « en part » —
+//  pour ce compte-là seulement (un téléphone de chantier change de main).
+// ============================================================
+
+/** Les clés dont le Mitarbeiter ne lit que sa part — MIROIR de
+ *  public.app_state_eigen_spec (20261027040100) ; le banc kv-eigen.test.js
+ *  exige l'égalité. */
+export const EIGEN_SCHLUESSEL = Object.freeze(["state:fuelreq", "state:notation", "state:fuhrpark", "state:verwaltung"]);
+
+const grund = (key) => String(key || "").replace(/^demo:/, "");
+export const eigenSchluessel = (key) => EIGEN_SCHLUESSEL.includes(grund(key));
+
+const OHNE_RPC = (error, status) => !!error && (error.code === "PGRST202" || error.code === "42883" || status === 404);
+
+/** La mémoire « lu en part » d'un magasin : `merken`, `hat`, `vergessen`. */
+export function eigenGedaechtnis() {
+  const gelesen = new Set();
+  const k = (konto, key) => String(konto || "") + "|" + key;
+  return {
+    merken: (konto, key) => { gelesen.add(k(konto, key)); },
+    hat: (konto, key) => gelesen.has(k(konto, key)),
+    vergessen: (konto, key) => { gelesen.delete(k(konto, key)); },
+  };
+}
+
+/** Lit la part. Rend `{ value, version, da: true }` ou `null` (clé sans part,
+ *  absente, RPC pas encore posée). Une erreur réelle remonte telle quelle. */
+export async function eigenLesen(client, key, { abbruch = (q) => q, mitStatus = (e) => e } = {}) {
+  if (!eigenSchluessel(key) || !client || typeof client.rpc !== "function") return null;
+  const { data, error, status } = await abbruch(client.rpc("app_state_eigen_lesen", { p_key: key }));
+  if (error) { if (OHNE_RPC(error, status)) return null; throw mitStatus(error, status); }
+  if (!data || data.value == null) return null;
+  return { value: data.value, version: data.version == null ? null : Number(data.version), da: true };
+}
+
+/** Écrit sur la part. `json` = la valeur sérialisée que l'écran a construite.
+ *  Version périmée (PT409) → l'erreur porte `kollision` (la file relit et rejoue) ;
+ *  toucher ce qui n'est pas à soi → 42501, avec son statut. */
+export async function eigenSchreiben(client, key, json, erwartung, { mitStatus = (e) => e } = {}) {
+  const v = erwartung && erwartung.v != null ? erwartung.v : null;
+  const { data, error, status } = await client.rpc("app_state_eigen_schreiben", { p_key: key, p_wert: json, p_version: v });
+  if (error) {
+    if (error.code === "PT409" || error.status === 409 || status === 409) { const f = new Error("Kollision: " + key); f.kollision = true; throw f; }
+    throw mitStatus(error, status);
+  }
+  return { version: data && data.version != null ? Number(data.version) : null };
+}
