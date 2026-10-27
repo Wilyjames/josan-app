@@ -70,7 +70,7 @@ import { wochenFenster, inBloecken, ordneNachIndex, laufendeWocheFehlt, indexMit
 import { laufendeWocheAnlegen } from "../lib/laufendeWoche.js";
 import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import { ersterGesperrterMonat, gesperrterWochenMonat, wochenMonate } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";import { deMenge } from "../lib/bugs947/deZahl.js";import { frischerWert } from "../lib/bugs947/frischerWert.js";import { wocheDesTages } from "../lib/bugs947/wochenFinden.js";import { monatlicheAusgabeZaehlt, vorMonatSchluessel } from "../lib/bugs947/periode.js";import { seedStammdaten } from "../lib/bugs947/seedAusgabe.js";import { esc, sichereUrl } from "../lib/bugs947/htmlText.js";import { tempPasswort } from "../lib/bugs947/zufall.js";import { istHM } from "../lib/bugs947/zeit.js";import { geburtstagHeute } from "../lib/bugs947/geburtstag.js";import { wochenEinnahmen } from "../lib/bugs947/wochenGeld.js";import { umbenennenPlan, wocheUmbenennen } from "../lib/bugs947/umbenennen.js";
 import { kopieDurchDieTuer } from "../lib/kopieTuer.js";
-import { gemerkt } from "../lib/planSelektoren.js"; import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, fmtH, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
+import { gemerkt, wochenFuerMonate, wochenUm } from "../lib/planSelektoren.js"; import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, fmtH, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext, schichtModell } from "../lib/planNachricht.js"; import MaSchichtInfo from "../components/MaSchichtInfo.jsx"; import { planAnAlleSenden, weltFuerMa, schichtFreigegeben } from "../modules/einsatzsteuerung/planSenden.js"; import PlanSendenZeile from "../modules/einsatzsteuerung/components/PlanSendenKnopf.jsx"; // 24.10 : l'envoi du plan a UN fabricant, et sa ligne vit au Planungsassistent apres Zwilling (imports poses sur une ligne existante — App.jsx est cite par numero de ligne)
 import { planBildBlob } from "../lib/planBild.js";
 // SMART · lot E (§2.4) — « Verbunden » : tout ce qui est relié à une personne,
@@ -124,7 +124,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx";
 // qui redeclare un nom NE SE PARSE PAS. App.jsx etait casse sur v2-socle, le
 // lint le disait en un mot et aucun banc ne le lisait.
 import SitzungsWache from "../components/SitzungsWache.jsx";
-import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
+import { expiredCerts, arbzgMap, kandidatenBefund, qualisMitDokumenten } from "../lib/planungsAssistent.js";
 import { qualisVon, qualisMit, qualisOhne, qualisMitDatei, qualisAusLesung, QUALIS_UNGELESEN_TEXT } from "../lib/qualisStand.js";
 import { frischGelesen, kontoAktuell } from "../lib/storage.js";
 import { anzeigeDokumente } from "../lib/unterwegs-mappe.js"; import { nachweisSicht, qualisZumSchreiben } from "../lib/befaehigungen.js";   // Dokumente & Befähigungen (27.10.2026)
@@ -3344,7 +3344,7 @@ function Login({data,onFile,onDemo,onDispo,onMA,onSharePoint}){
   const[dpin,setDpin]=useState("");const[dsel,setDsel]=useState("master");const[err,setErr]=useState("");
   const names=data?data.stammdaten.mitarbeiter.map(m=>m.name):[];
   const G=data?{w:data.weeks.length,ma:data.stammdaten.mitarbeiter.length,
-    s:allEinsaetze(data).length,h:fmtH(allEinsaetze(data).reduce((s,e)=>s+e.net,0))}:null;
+    ...gemerkt(data,"login",()=>{const a=allEinsaetze(data);return{s:a.length,h:fmtH(a.reduce((s,e)=>s+e.net,0))};})}:null;   // 27.10.2026 : une lecture par version de `data`, plus deux par frappe du PIN
     return(<div className="login">
     <div className="lg-brand"><div className="lg-deco"/>
       <div className="lg-brand-in">
@@ -7740,7 +7740,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // reste exact au caractere pres — c'est la ligne qu'on corrige.
   const[bannerZeilen,setBannerZeilen]=useState([]);
   const[bannerVeraltet,setBannerVeraltet]=useState(false);
-  const planKontext=useMemo(()=>planungsKontext({
+  const qualisPlan=useMemo(()=>qualisMitDokumenten(qualis,vw.maDokumente,vw.dokumentTypen),[qualis,vw.maDokumente,vw.dokumentTypen]); const planKontext=useMemo(()=>planungsKontext({   // 27.10.2026 : qualisPlan = les titres de l'assistant, qualis + documents contrôlés (la même source que la porte) ; AVANT le return anticipé (règle des hooks)
     stammdaten:data.stammdaten,
     maDokumente:vw.maDokumente,dokumentTypen:vw.dokumentTypen,maFunktionen:vw.maFunktionen,
     antraege,schulungen:vw.schulungen,verfuegbarkeit:verf,
@@ -7777,7 +7777,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const E=weekEinsaetze(week);
   const withE=[...new Set(E.map(e=>e.name))];
   const dayCount={};const dayWo={};E.forEach(e=>{if(!e.gm)return;const k=namensSchluessel(e.gm)+"|"+e.tag;dayCount[k]=(dayCount[k]||0)+1;(dayWo[k]||(dayWo[k]=new Set())).add(e.baustelle||"?");});
-  const monthH=gemerkt(data,"monthH|"+week.monday,()=>{const monthH={};allEinsaetze(data).forEach(x=>{if(!x.wirk.zaehlt)return;const dd=dayDate(x.monday,x.tag);   // W2 P21 : une fois par version de `data`, plus à chaque rendu local
+  const monthH=gemerkt(data,"monthH|"+week.monday,()=>{const monthH={};allEinsaetze({...data,weeks:wochenFuerMonate(data.weeks,wochenMonate(week.monday))}).forEach(x=>{if(!x.wirk.zaehlt)return;const dd=dayDate(x.monday,x.tag);   // W2 P21 : une fois par version de `data`, plus à chaque rendu local
     // n°321 : carte indexée par nom, remplie depuis le plan et lue (l. 3347)
     // avec un nom de Stammdaten — même autorité des deux côtés.
     if(dd&&week.monday&&wochenMonate(week.monday).includes(monthKey(dd))){const k=namensSchluessel(x.name);monthH[k]=(monthH[k]||0)+x.net;}});return monthH;});
@@ -7824,7 +7824,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   //  tauschen » vaut pour les deux. Mais seulement celles-là.
   // ============================================================
   const ruheJeTag={};
-  for(const v of gemerkt(data,"ruhe",()=>ruheVerstoesse(data))){   // W2 P21 : tout l'historique, une fois par version de `data`
+  for(const v of gemerkt(data,"ruhe|"+week.monday,()=>ruheVerstoesse({...data,weeks:wochenUm(data.weeks,week.monday)}))){   // W2 P21 : une fois par version de `data` ; 27.10.2026 : la semaine affichée ±1 suffit (planSelektoren.js#wochenUm), plus tout l'historique
     for(const e of [v.vonE,v.zuE]){
       if(!e)continue;
       const k=`${namensSchluessel(v.name)}|${e.weekTag}|${e.tag}`;
@@ -7870,7 +7870,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const tuer=(ma,dd,funktion,name,zweitfunktion="")=>darfEingeplantWerden(ma,{datum:dd,funktion,name,zweitfunktion},tuerKontext);
   const tuerFuerName=(name,dd,funktion,zweitfunktion="")=>tuer(personDerZelle(data.stammdaten,{gemeldet:name}).ma,dd,funktion,name,zweitfunktion);
   const assistCtx=(dd)=>({stammdaten:data.stammdaten,sd:data.stammdaten,noten,
-    monatsMinuten:monthH,wochenMinuten:weekH,qualis,arbzg,namen:maNames,abwesenheiten:abs,
+    monatsMinuten:monthH,wochenMinuten:weekH,qualis:qualisPlan,arbzg,namen:maNames,abwesenheiten:abs,vorwoche:vorwocheVon(data.weeks,week),   // 27.10.2026 : la semaine précédente — le brouillon mesure le repos du dimanche soir au lundi matin
     verfuegbar:(n)=>verfAmTag(n,dd),
     // AUDIT 06.08 (JOSAN-P1-032) — `schulungen` n'était JAMAIS transmis :
     // `freieKandidaten` teste `schulungen && inSchulung(...)`, donc le verrou
@@ -7895,8 +7895,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // W5 (clause 241 ④) : `funktion` vient du FILTRE du panneau quand il est
   // posé, de la première fonction ouverte sinon. Sans cela le filtre ne
   // toucherait que les cartes et pas le classement (⑦ du rapport W4).
-  const befundFor=(bi,d,bAddr)=>kandidatenBefund(week,d,
-    assistCtx(dayDate(week.monday,d)),{funktion:clean(assistFn[`${bi}_${d}`])||offeneFunktion(bi,d),adresse:bAddr,gewichte});
+  const befundJeRender=new Map();const befundFor=(bi,d,bAddr)=>{const fn=clean(assistFn[`${bi}_${d}`])||offeneFunktion(bi,d);const k=`${d}|${fn}|${clean(bAddr)}`;if(!befundJeRender.has(k))befundJeRender.set(k,kandidatenBefund(week,d,   // 27.10.2026 : un calcul par (jour, fonction, adresse) et par rendu — l'en-tête du jour et le Kasten ouvert le demandaient chacun
+    assistCtx(dayDate(week.monday,d)),{funktion:fn,adresse:bAddr,gewichte}));return befundJeRender.get(k);};
   // ============================================================
   //  W5 · 30.09.2026, clause 241 ④ — LE STYLE DE LA MAISON, MÉMOÏSÉ.
   //

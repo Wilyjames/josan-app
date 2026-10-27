@@ -456,9 +456,9 @@ function wocheMitAnfrage(week, tag, { name, von, bis, funktion, ort }) {
 /** Les lacunes de repos que la Schicht demandée CRÉE pour cette personne :
  *  la différence entre les deux mesures, avant et après. `null` quand la
  *  semaine ne se mesure pas — jamais « repos suffisant » sur rien. */
-export function ruheFuerAnfrage(week, tag, anfrage) {
-  const vorher = arbzgMessung(week, anfrage.name);
-  const nachher = arbzgMessung(wocheMitAnfrage(week, tag, anfrage), anfrage.name);
+export function ruheFuerAnfrage(week, tag, anfrage, { einsaetze = null, vorher: schonGemessen = null, vorwoche = null } = {}) {   // 27.10.2026 : options du brouillon — Einsätze lus une fois, mesure d'avant gardée, semaine précédente (repos du dimanche soir)
+  const vorher = schonGemessen || arbzgMessung(week, anfrage.name, vorwoche, { einsaetze });
+  const mitAnfrage = wocheMitAnfrage(week, tag, anfrage); const nachher = arbzgMessung(mitAnfrage, anfrage.name, vorwoche, { einsaetze: Array.isArray(einsaetze) ? einsaetze.concat(anfrageEinsaetze(mitAnfrage)) : null });
   if (!vorher.gemessen || !nachher.gemessen) return null;
   const rest = vorher.ruheLuecken.map((l) => `${l.tag}|${l.minuten}`);
   const neu = [];
@@ -1262,3 +1262,15 @@ export const frageSchluessel = (ergebnis) => (ergebnis && ergebnis.frage
   ? [ergebnis.frage, ...(ergebnis.parameter ? Object.values(ergebnis.parameter) : [])
     .map((v) => slug(txt(v)) || "-")].join(":")
   : null);
+
+/** 27.10.2026 — Les Einsätze du SEUL Kasten que `wocheMitAnfrage` ajoute en
+ *  fin de semaine : `weekEinsaetze` lit un tableau creux sans ses trous, et
+ *  l'indice du Kasten (`block`) reste celui de la semaine entière. Ajoutés aux
+ *  Einsätze déjà lus de la semaine, ils donnent exactement ceux de la semaine
+ *  avec la demande — sans relire tout le plan pour chaque candidat. */
+function anfrageEinsaetze(mitAnfrage) {
+  const n = mitAnfrage.blocks.length - 1;
+  const nur = new Array(n);
+  nur.push(mitAnfrage.blocks[n]);
+  return weekEinsaetze({ ...mitAnfrage, blocks: nur });
+}
