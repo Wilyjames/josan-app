@@ -98,7 +98,11 @@ describe("T2 — la lecture des cles sensibles de app_state", () => {
     // Une lecture refusee ne leve pas : elle rend zero ligne. Armer sans avoir
     // mesure quels profils ouvrent les ecrans qui lisent la cle viderait donc
     // un ecran en silence. Les deux cles arrivent desarmees.
-    const etat = await q("select grundschluessel, permission, scharf from public.app_state_lesematrix order by 1");
+    // 27.10.2026 (W2) — une cle ARMEE plus tard, apres mesure de ses lecteurs
+    // (20261027001300, state:azkkorrektur), n'est pas de ce lot : ce banc juge
+    // les DEUX cles que T2 a posees.
+    const etat = await q(`select grundschluessel, permission, scharf from public.app_state_lesematrix
+                           where grundschluessel in ('app:stammdaten', 'state:finanzen') order by 1`);
     expect(etat.map((r) => r.grundschluessel)).toEqual(["app:stammdaten", "state:finanzen"]);
     expect(etat.every((r) => r.scharf === false), "aucune cle n'est armee").toBe(true);
 
