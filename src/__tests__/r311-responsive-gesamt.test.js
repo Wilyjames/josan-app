@@ -98,4 +98,9 @@ describe("(b)-(e) die gemessenen Befunde", () => {
   it("(e) die drei Horizonte der MA-Lage ziehen sich über die volle Breite", () => {
     expect(R).toContain(".maapp .lma-horizonte{align-items:stretch}");
   });
+
+  it("(e) keine Waise in der MA-Welt : drei Umschalter-Felder in einer Reihe, vier Zähler als 2 × 2", () => {
+    expect(R).toContain(".maapp .seg2.wide:has(>button:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}");
+    expect(R).toMatch(/max-width:519px\)\{\s*\.maapp \.ma-mat-stats:has\(>:nth-child\(4\):last-child\)\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}/);
+  });
 });

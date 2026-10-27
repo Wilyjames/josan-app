@@ -252,9 +252,22 @@ export const CSS_RESPONSIVE_GESAMT = `
    schrumpfte jede Zeile auf ihren Inhalt, gemessen 263, 275 und 357 px bei
    390 px Fenster. Die Filets endeten an drei verschiedenen Stellen, und
    « Nichts offen » stand nicht rechts. stretch stellt die Flucht her.
+   Zwei Reihen mit einer Waise, gemessen bei 390 px :
+   « Stunden » : der Umschalter Tag / Woche / Monat stand als 2 + 1 (die
+   Hausregel der Menüs, minmax(117px,1fr), braucht 363 px für drei Felder,
+   der Rahmen hat 356). Die 117 px schützen « Rückzahlungen » im Kraftstoff ;
+   in der MA-Welt tragen die Umschalter mit drei Feldern kurze Wörter. Nur
+   dort und nur bei genau drei Knöpfen : drei gleiche Spalten.
+   « Material » : die vier Zähler (offen, bei dir, Baustellen, in Prüfung)
+   standen als 3 + 1. Unter 520 px 2 × 2, darüber vier in einer Reihe.
    ============================================================ */
 @media (max-width:620px){
  .maapp .lma-horizonte{align-items:stretch}
+ .maapp .seg2.wide:has(>button:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+ .maapp .ma-mat-stats:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:519px){
+ .maapp .ma-mat-stats:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 /* ---- fin (e) ---- */
 `;
