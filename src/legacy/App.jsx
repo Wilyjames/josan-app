@@ -12524,11 +12524,11 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
 // plus le plan complet ici. L'ancien WeekMini (plan entier) est supprimé.
 
 // ---------- MONAT & STATISTIK (mit Quartal-Modus) ----------
-function MonatView({data,ist,drole,toast,goto,
-  // I1 (update 16) — voir PlanEdit : la carte, ou le comportement d'hier nommé.
-  befund=null}){
+function MonatView({data,drole,toast,goto,
+  // n°5 (27.10.2026) : ni `ist` ni `befund` — aucun montant ne se calcule ici.
+  }){
   const sd=data.stammdaten;
-  const befundKarteHier=useMemo(()=>karteOder(befund,{ist}),[befund,ist]);
+  // n°5 (27.10.2026) : plus de `befundKarteHier` ici — aucun montant ne se calcule dans Monat & Statistik.
   const all=useMemo(()=>allEinsaetze(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date&&e.wirk.zaehlt),[data]);
   // n°188 — meme motif qu au Lohn-Monat : la barre des mois se construit sur
   // ce qui est PLANIFIE, le calcul reste sur ce qui COMPTE.
@@ -12560,24 +12560,24 @@ function MonatView({data,ist,drole,toast,goto,
   useEffect(()=>{if(months.length&&!months.includes(mk))setMk(months[0]);},[months.join("|")]);
   const list=mode==="quartal"?all:all.filter(e=>monthKey(e.date)===mk);
   const agg=useMemo(()=>{
-    const perMA={},perFn={},perB={},status={};let net=0,eur=0,kritisch=0,autoN=0;
+    const perMA={},perFn={},perB={},status={};let net=0,kritisch=0,autoN=0;
     const dk={};
     list.forEach(e=>{net+=e.net;if(e.kritisch)kritisch++;if(e.auto)autoN++;
-      // I1 · update 16 : la Statistik compte l'argent RÉELLEMENT dû — donc le
-      // décompte quand il existe, la proposition sinon (`istFuer`).
-      const v=lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e)).total;eur+=v;
+      // 27.10.2026 — liste des modules n°5. Wilfrid : « pk devrais il recalculer
+      // la paie alors que le lohn le fait deja? ». Ici se comptent Einsätze et
+      // heures ; l'argent du mois (un seul agrégateur, `berechneLohnMonat`) se lit au Lohn (automatisch).
       // n°321 : « Aktive Mitarbeiter » se compte par PERSONNE. Un homme écrit
       // de deux façons faisait deux lignes et deux têtes dans le KPI.
       const nK=namensSchluessel(e.name);
-      const A=perMA[nK]=perMA[nK]||{count:0,net:0,eur:0,name:""};if(!A.name&&clean(e.name))A.name=e.name;A.count++;A.net+=e.net;A.eur+=v;
-      if(e.funktion){const F=perFn[e.funktion]=perFn[e.funktion]||{count:0,net:0,eur:0};F.count++;F.net+=e.net;F.eur+=v;}
-      const B=perB[e.baustelle]=perB[e.baustelle]||{count:0,net:0,eur:0};B.count++;B.net+=e.net;B.eur+=v;
+      const A=perMA[nK]=perMA[nK]||{count:0,net:0,name:""};if(!A.name&&clean(e.name))A.name=e.name;A.count++;A.net+=e.net;
+      if(e.funktion){const F=perFn[e.funktion]=perFn[e.funktion]||{count:0,net:0};F.count++;F.net+=e.net;}
+      const B=perB[e.baustelle]=perB[e.baustelle]||{count:0,net:0};B.count++;B.net+=e.net;
       if(e.status)status[e.status]=(status[e.status]||0)+1;
       if(e.gm){const k=e.gm+"|"+isoDay(e.date);(dk[k]=dk[k]||0),dk[k]++;}});
     const doppel=Object.values(dk).filter(n=>n>1).length;
-    return{perMA,perFn,perB,status,net,eur,kritisch,autoN,doppel,count:list.length,
+    return{perMA,perFn,perB,status,net,kritisch,autoN,doppel,count:list.length,
       maN:Object.keys(perMA).length};},[list,sd]);
-  const mi=months.indexOf(mk); const geld=siehtLohnJePerson(drole);   // W4 → hatRecht('sonder.verdienst_je_person') · W3 : montants PAR PERSONNE (et par Funktion, qu'un seul homme peut porter) réservés à LOHN_JE_PERSON
+  const mi=months.indexOf(mk); const kannLohn=!!goto&&ansichtenVon(drole).includes("lohnauto");   // n°5 : aucun montant ici, donc plus de garde LOHN_JE_PERSON à tenir ; la tuile « Lohnsumme » mène au Lohn à qui l'a
   const maxFn=Math.max(1,...Object.values(agg.perFn).map(x=>x.net));
   return(<div>
     <div className="plan-toolbar">
@@ -12615,7 +12615,7 @@ function MonatView({data,ist,drole,toast,goto,
     <div className="kpis big">
       <Kpi l="Einsätze" v={agg.count} c={C.prim}/>
       <Kpi l="Netto-Stunden" v={fmtH(agg.net)} c={C.prim}/>
-      <Kpi l="Lohnsumme (brutto, geschätzt)" v={euro(agg.eur)} c={C.primDeep} ic={I.wallet}/>
+      <span data-testid="monat-lohn-im-lohn" style={{display:"contents"}}><Kpi l="Lohnsumme" v={kannLohn?tt("im Lohn →"):tt("im Lohn")} c={C.primDeep} ic={I.wallet} onOpen={kannLohn?()=>goto("lohnauto",{tab:"monat",monat:mk}):undefined}/></span>
       <Kpi l="Aktive Mitarbeiter" v={agg.maN}/>
       <Kpi l="Erfolgreich" v={agg.status["Erfolgreich"]||0} c={C.green}/>
       <Kpi l="Kritisch" v={agg.kritisch} c={agg.kritisch?C.red:C.slate}/>
@@ -12623,23 +12623,23 @@ function MonatView({data,ist,drole,toast,goto,
       <Kpi l="Doppel (Gemeldet)" v={agg.doppel} c={agg.doppel?C.amber:C.slate}/>
     </div>
     <div className="cock-cols">
-      <Sec n="MA" t={geld?`MITARBEITER (${agg.maN}) — STUNDEN & VERDIENST`:`MITARBEITER (${agg.maN}) — STUNDEN`}>
+      <Sec n="MA" t={`MITARBEITER (${agg.maN}) — STUNDEN`}>
         <div className="table-scroll"><table className="tbl">
-          <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Einsätze")}</th><th className="r">{tt("Netto h")}</th>{geld&&<th className="r">{tt("Verdienst €")}</th>}</tr></thead>
+          <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Einsätze")}</th><th className="r">{tt("Netto h")}</th></tr></thead>
           <tbody>{Object.entries(agg.perMA).sort((a,b)=>b[1].net-a[1].net).map(([n,v])=>(
             <tr key={n}><td className="b">{v.name||n}</td><td className="r">{v.count}</td>
-              <td className="r pet">{fmtH(v.net)}</td>{geld&&<td className="r b">{euro(v.eur)}</td>}</tr>))}</tbody></table></div>
-        {geld&&<div className="hint" style={{marginTop:8}}>{tt("Verdienst = Netto-Stunden × Stundenlohn je Funktion (Stammdaten) + Zuschläge. Brutto-Schätzung ohne Abzüge.")}</div>}
+              <td className="r pet">{fmtH(v.net)}</td></tr>))}</tbody></table></div>
+        <div className="hint" style={{marginTop:8}}>{tt("Stunden aus dem Plan. Verdienst und Lohnsumme berechnet nur der Lohn (automatisch).")}</div>
       </Sec>
       <div>
         <Sec n="FN" t="FUNKTIONEN">{Object.entries(agg.perFn).sort((a,b)=>b[1].net-a[1].net).map(([fn,v])=>(
           <div key={fn} className="bar"><span className="bl">{fn}{isSakraFn(fn)&&" ⭐"}</span>
             <div className="bt"><div className="bf" style={{width:`${v.net/maxFn*100}%`,background:C.prim}}/></div>
-            <span className="bv">{fmtH(v.net)}{geld&&<> · {euro(v.eur)}</>}</span></div>))}
+            <span className="bv">{fmtH(v.net)}</span></div>))}
           {!Object.keys(agg.perFn).length&&<Empty>{tt("Keine Daten.")}</Empty>}</Sec>
         <Sec n="BST" t="TOP BAUSTELLEN">{Object.entries(agg.perB).sort((a,b)=>b[1].net-a[1].net).slice(0,8).map(([b,v])=>(
           <div key={b} className="drow"><span className="grow b">{b}</span>
-            <span className="mono">{v.count} {tt("Einsätze")}</span><span className="pet mono">{fmtH(v.net)}</span><span className="mono" data-testid="monat-bst-kosten">{euro(v.eur)}</span></div>))}
+            <span className="mono">{v.count} {tt("Einsätze")}</span><span className="pet mono">{fmtH(v.net)}</span></div>))}
           {!Object.keys(agg.perB).length&&<Empty>{tt("Keine Daten.")}</Empty>}</Sec>
         <Sec n="ST" t="STATUS">{Object.entries(agg.status).map(([s,n])=>(
           <span key={s} className={"st-big "+(s==="Erfolgreich"?"g":s==="Problem"?"a":s==="Ausfallschicht"?"r":"n")}>{tt(s)}: <b>{n}</b></span>))}
@@ -16919,10 +16919,10 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
         ============================================================ */}
     {/* 01.10.2026 · constat ③ des sondes U (Zeiterfassung, fenêtre 6) : la
         clôture du mois n avait aucun hôte. Elle se fait dans « Monat &
-        Statistik » (MonatsAbschluss, mode « monat ») : cette porte y MÈNE,
-        elle ne ferme rien elle-même, un mois se ferme avec sa photo. */}
+        Statistik » — corrigé le 27.10.2026 (liste n°5) : là, elle ne fermait
+        rien (`nurZustand`). Elle mène au Lohn (automatisch), onglet Lohn-Monat, au mois affiché, où il se ferme avec sa photo. */}
     {seg==="zeit"&&<Zeiterfassung wochen={zeitWochen} monat={mk} sicht="lohn" heute={isoDay(new Date())}
-      onMonatAbschliessen={oeffneZiel?(m)=>{oeffneZiel({view:"monat",monat:m});}:null}
+      onMonatAbschliessen={oeffneZiel&&ansichtenVon(drole).includes("lohnauto")?(m)=>{oeffneZiel({view:"lohnauto",tab:"monat",monat:m});}:null}
       drole={drole} schreibRechte={(sd&&sd.schreibrechte)||null}
       anwesen={anwesen!=null?anwesen:null} ist={ist!=null?ist:null}
       durchfuehrung={durchfuehrung!=null?durchfuehrung:null}
