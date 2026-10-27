@@ -21,7 +21,9 @@
 const PRODUKTION = "uvtruhrykxkvjutbzkup";
 const STAGING = "sbiwnyrmfroabvnbjslj";
 export const DOMAENEN = ["dokumente", "praesenz", "dispoprofile", "dossiers", "kaskaden", "sentinelle", "zeitbefunde", "bestaetigungen",
-  "stammdaten", "lohnsaetze", "verwaltung"];
+  "stammdaten", "lohnsaetze", "verwaltung",
+  // Lot 4 (2026102701xxxx)
+  "chat", "msgs", "dispomsgs"];
 // Parité seule, sans miroir (20261026231300) : le plan.
 const NUR_PARITAET = { glocke: "glocke_kv_paritaet", plan: "kvs_plan_paritaet" };
 

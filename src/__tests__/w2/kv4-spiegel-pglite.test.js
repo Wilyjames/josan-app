@@ -1,0 +1,170 @@
+// ============================================================
+//  PLAN KV (audit Welle 2) — LOT 4 : chat, LN, Akten, Qualis, WA, Notation,
+//  Koordination, Geo, Lohn-Konfig… (migrations 2026102701xxxx).
+//
+//  L'outil commun (20261027010000_kv4_teile_werkzeug) et chaque domaine du
+//  lot. Pour CHAQUE domaine, le même banc :
+//   ① ÉTEINT par défaut : le KV s'écrit, aucune ligne ne naît ;
+//   ② allumé : une ligne par entité, l'entrée entière dans `daten` ;
+//   ③ une entité changée, une retirée : la table suit, les autres ne bougent pas ;
+//   ④ une valeur illisible : l'écriture du KV PASSE, l'erreur va dans
+//     kv_spiegel_fehler ;
+//   ⑤ backfill (kv_spiegel_angleichen) puis parité : 0 écart.
+//  Et la clause WHEN reste faite de constantes.
+// ============================================================
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { PGlite } from "@electric-sql/pglite";
+import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
+import { DECOR, SEED, migrationsListe, spielen } from "../bugs947/l15/_pglite-dekor.js";
+import fs from "node:fs";
+
+let db;
+const q = async (sql, p) => (await db.query(sql, p)).rows;
+const eins = async (sql, p) => (await q(sql, p))[0];
+let v = 900;
+async function kv(key, wert) {
+  v += 1;
+  await db.query(
+    `insert into public.app_state (key, value, version) values ($1, $2, $3)
+     on conflict (key) do update set value = excluded.value, version = excluded.version`,
+    [key, typeof wert === "string" ? wert : JSON.stringify(wert), v]);
+}
+let an = {};
+const schalter = (dom, wert = "an") => {
+  an = { ...an, [dom]: wert };
+  return db.query(
+    `insert into public.app_config (key, value) values ('kv_spiegel', $1::jsonb)
+     on conflict (key) do update set value = excluded.value`, [JSON.stringify(an)]);
+};
+const paritaet = async (dom) => (await eins("select public.kv_spiegel_angleichen($1, false) r", [dom])).r.paritaet;
+const fehler = async (dom) => (await eins("select count(*)::int n from public.kv_spiegel_fehler where domaene = $1", [dom])).n;
+
+// Un cas par domaine : la clé, une valeur de départ (forme mesurée en
+// production, contenu inventé), une valeur suivante (une entité changée, une
+// retirée), et ce que la table doit porter.
+const FAELLE = [
+  {
+    dom: "chat", key: "chat:konv:b_test_b1", tabelle: "chat_kv_nachrichten",
+    a: { messages: [
+      { id: "c-1", ts: "2026-10-27T08:00:00Z", text: "Hallo", vonId: "ma1", vonName: "A", gelesenVon: [] },
+      { id: "c-2", ts: "2026-10-27T08:01:00Z", text: "Ja", vonId: "ma2", vonName: "B", gelesenVon: ["ma1"] },
+    ] },
+    b: { messages: [
+      { id: "c-1", ts: "2026-10-27T08:00:00Z", text: "Hallo", vonId: "ma1", vonName: "A", gelesenVon: ["ma2"] },
+    ] },
+    n: [2, 1], spalte: ["konv_id", "b_test_b1"],
+  },
+  {
+    dom: "msgs", key: "state:msgs", tabelle: "chat_kv_nachrichten",
+    a: [{ id: "m1", maId: "ma1", name: "A", from: "dispo", text: "x", ts: "1" }, { id: "m2", maId: "ma2", text: "y" }],
+    b: [{ id: "m1", maId: "ma1", name: "A", from: "dispo", text: "x2", ts: "1" }],
+    n: [2, 1], spalte: ["von_id", "ma1"],
+  },
+  {
+    dom: "dispomsgs", key: "state:dispomsgs", tabelle: "chat_kv_nachrichten",
+    a: [{ id: "d1", text: "intern" }, { id: "d2", text: "post" }],
+    b: [{ id: "d2", text: "post!" }],
+    n: [2, 1],
+  },
+];
+
+const zeilen = async (f) => (await eins(`select count(*)::int n from public.${f.tabelle} where quelle = $1`, [f.key])).n;
+
+beforeAll(async () => {
+  db = new PGlite({ extensions: { pgcrypto } });
+  await db.exec(DECOR);
+  for (const f of migrationsListe()) await spielen(db, f);
+  await db.exec(fs.readFileSync(SEED, "utf8"));
+}, 300000);
+afterAll(async () => { if (db) await db.close(); });
+
+describe("Plan KV · lot 4 · l'outil commun kv4_teile", () => {
+  it("lit liste, objet, valeur, sous un chemin ; absent ou null = rien ; autre forme = erreur", async () => {
+    const spec = JSON.stringify([
+      { teil: "t", pfad: ["todos"], form: "liste" },
+      { teil: "z", pfad: ["zaehler"], form: "objekt" },
+      { teil: "k", pfad: ["konfig"], form: "wert" },
+      { teil: "a", pfad: ["akten"], form: "liste", id: "nummer" },
+    ]);
+    const r = await q("select teil, eintrag_id from public.kv4_teile($1, $2::jsonb) order by 1, 2", [JSON.stringify({
+      todos: [{ id: "1" }, { id: "1", x: 2 }, { ohne: true }, "frei"], zaehler: { a: 1, b: 2 }, konfig: { r: 1 },
+      akten: [{ nummer: "AKTE-2026-0001" }] }), spec]);
+    expect(r.map((z) => z.teil + ":" + z.eintrag_id)).toEqual(["a:AKTE-2026-0001", "k:", "t:1", "z:a", "z:b"]);
+    expect((await eins("select public.kv4_ohne_id($1, $2::jsonb) n", [JSON.stringify({ todos: [{ id: "1" }, { ohne: 1 }, "frei"] }), spec])).n).toBe(2);
+    expect((await q("select * from public.kv4_teile('{}', $1::jsonb)", [spec])).length).toBe(0);
+    expect((await q("select * from public.kv4_teile('null', $1::jsonb)", [spec])).length).toBe(0);
+    expect((await eins("select public.kv4_lesbar($1, $2::jsonb) b", [JSON.stringify({ todos: {} }), spec])).b).toBe(false);
+    expect((await eins("select public.kv4_lesbar('[1]', $1::jsonb) b", [spec])).b).toBe(false);
+  });
+
+  it("l'outil n'est ouvert à aucun rôle d'API", async () => {
+    const r = await q(`select p.proname, has_function_privilege('authenticated', p.oid, 'execute') a,
+                              has_function_privilege('anon', p.oid, 'execute') b
+                         from pg_proc p where p.proname like 'kv4\\_%' or p.proname = any($1)`,
+    [FAELLE.flatMap((f) => [`kvs_${f.dom}`, `kvs_${f.dom}_paritaet`])]);
+    expect(r.length).toBeGreaterThan(5);
+    for (const z of r) expect(z.a || z.b, z.proname).toBe(false);
+  });
+});
+
+describe.each(FAELLE)("Plan KV · lot 4 · $dom ($key → $tabelle)", (f) => {
+  it("① éteint : le KV s'écrit, aucune ligne", async () => {
+    await kv(f.key, f.a);
+    expect(await zeilen(f)).toBe(0);
+  });
+
+  it("② allumé : une ligne par entité, l'entrée entière dans daten", async () => {
+    await schalter(f.dom);
+    await db.query("delete from public.app_state where key = $1", [f.key]);   // allumer ne rattrape rien : la clé renaît
+    await kv(f.key, f.a);
+    expect(await zeilen(f)).toBe(f.n[0]);
+    if (f.spalte) {
+      const [s, w] = f.spalte;
+      expect((await eins(`select count(*)::int n from public.${f.tabelle} where quelle = $1 and ${s} = $2`, [f.key, w])).n).toBeGreaterThan(0);
+    }
+    expect(await paritaet(f.dom)).toMatchObject({ fehlt: 0, ueberzaehlig: 0, abweichend: 0, unlesbar: 0 });
+  });
+
+  it("③ changée et retirée : la table suit", async () => {
+    await kv(f.key, f.b);
+    expect(await zeilen(f)).toBe(f.n[1]);
+    expect(await paritaet(f.dom)).toMatchObject({ fehlt: 0, ueberzaehlig: 0, abweichend: 0 });
+  });
+
+  it("④ illisible : le KV s'écrit quand même, l'erreur est notée", async () => {
+    const vorher = await fehler(f.dom);
+    await kv(f.key, f.illisible || "\"kaputt\"");
+    expect((await eins("select value from public.app_state where key = $1", [f.key])).value).toBe(f.illisible || "\"kaputt\"");
+    expect(await fehler(f.dom)).toBe(vorher + 1);
+    expect((await paritaet(f.dom)).unlesbar).toBe(1);
+  });
+
+  it("⑤ backfill puis parité : 0 écart", async () => {
+    await schalter(f.dom, "aus");
+    await kv(f.key, f.a);                                  // éteint : la table a du retard
+    await db.query(`update public.${f.tabelle} set daten = '{"faux":1}' where quelle = $1`, [f.key]);
+    const r = (await eins("select public.kv_spiegel_angleichen($1, true) r", [f.dom])).r;
+    expect(r.paritaet).toMatchObject({ fehlt: 0, ueberzaehlig: 0, abweichend: 0, unlesbar: 0, kv: f.n[0] });
+    await schalter(f.dom);
+  });
+});
+
+describe("Plan KV · lot 4 · le déclencheur", () => {
+  it("la clause WHEN nomme les clés du lot, sans appel de fonction", async () => {
+    const d = (await eins("select pg_get_triggerdef(oid) d from pg_trigger where tgname = 'trg_95_kv_spiegel'")).d;
+    const when = d.slice(d.indexOf("WHEN"), d.indexOf("EXECUTE"));
+    for (const f of FAELLE) {
+      const p = f.praefix || (f.dom === "chat" ? "chat:konv:" : f.key);
+      expect(when, f.dom).toContain(`'${p}'`);
+    }
+    expect(when).not.toMatch(/kv_spiegel_an|\(\s*new\.key\s*\)/);
+  });
+
+  it("une clé effacée du KV emporte ses lignes", async () => {
+    const f = FAELLE[0];
+    await kv(f.key, f.a);
+    expect(await zeilen(f)).toBe(f.n[0]);
+    await db.query("delete from public.app_state where key = $1", [f.key]);
+    expect(await zeilen(f)).toBe(0);
+  });
+});

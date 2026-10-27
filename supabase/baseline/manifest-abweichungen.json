@@ -82,45 +82,10 @@
       "spalte:verlauf_domaenen.domaene",
       "tabelle:verlauf_domaenen"
     ],
-    "20261026230300": [
-      "constraint:dispo_profile.dispo_profile_pkey",
-      "funktion:kvs_dispoprofile(p_alt text, p_neu text, p_version bigint, p_key text)",
-      "funktion:kvs_dispoprofile_paritaet()",
-      "index:dispo_profile_pkey",
-      "koerper:kvs_dispoprofile(p_alt text, p_neu text, p_version bigint, p_key text)",
-      "koerper:kvs_dispoprofile_paritaet()",
-      "policy:dispo_profile.dispo_profile_lesen",
-      "recht:dispo_profile anon",
-      "recht:dispo_profile authenticated",
-      "recht:dispo_profile service_role",
-      "spalte:dispo_profile.daten",
-      "spalte:dispo_profile.drole",
-      "spalte:dispo_profile.email",
-      "spalte:dispo_profile.kv_version",
-      "spalte:dispo_profile.name",
-      "spalte:dispo_profile.updated_at",
-      "tabelle:dispo_profile"
-    ],
-    "20261026230500": [
-      "constraint:dossiers.dossiers_pkey",
-      "funktion:kvs_dossiers(p_alt text, p_neu text, p_version bigint, p_key text)",
-      "funktion:kvs_dossiers_paritaet()",
-      "index:dossiers_pkey",
-      "koerper:kvs_dossiers(p_alt text, p_neu text, p_version bigint, p_key text)",
-      "koerper:kvs_dossiers_paritaet()",
-      "policy:dossiers.dossiers_lesen",
-      "recht:dossiers anon",
-      "recht:dossiers authenticated",
-      "recht:dossiers service_role",
-      "spalte:dossiers.daten",
-      "spalte:dossiers.id",
-      "spalte:dossiers.kv_version",
-      "spalte:dossiers.nr",
-      "spalte:dossiers.stand",
-      "spalte:dossiers.updated_at",
-      "spalte:dossiers.version",
-      "spalte:dossiers.woche",
-      "tabelle:dossiers"
+    "20261026210500": [
+      "index:notifications_empfaenger_updated_idx",
+      "spalte:notifications.updated_at",
+      "trigger:notifications.trg_90_updated_at"
     ],
     "20261026230000": [
       "constraint:kv_spiegel_fehler.kv_spiegel_fehler_pkey",
@@ -173,6 +138,14 @@
       "trigger:app_state.trg_95_kv_spiegel",
       "trigger:app_state.trg_95_kv_spiegel_weg"
     ],
+    "20261026230100": [
+      "funktion:kvs_dokumente(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_dokumente_paritaet()",
+      "koerper:kvs_dokumente(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_dokumente_paritaet()",
+      "spalte:ausgangsdokumente.daten",
+      "spalte:ausgangsdokumente.kv_version"
+    ],
     "20261026230200": [
       "constraint:plan_praesenz.plan_praesenz_pkey",
       "funktion:kvs_praesenz(p_alt text, p_neu text, p_version bigint, p_key text)",
@@ -196,11 +169,65 @@
       "spalte:plan_praesenz.updated_at",
       "tabelle:plan_praesenz"
     ],
+    "20261026230300": [
+      "constraint:dispo_profile.dispo_profile_pkey",
+      "funktion:kvs_dispoprofile(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_dispoprofile_paritaet()",
+      "index:dispo_profile_pkey",
+      "koerper:kvs_dispoprofile(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_dispoprofile_paritaet()",
+      "policy:dispo_profile.dispo_profile_lesen",
+      "recht:dispo_profile anon",
+      "recht:dispo_profile authenticated",
+      "recht:dispo_profile service_role",
+      "spalte:dispo_profile.daten",
+      "spalte:dispo_profile.drole",
+      "spalte:dispo_profile.email",
+      "spalte:dispo_profile.kv_version",
+      "spalte:dispo_profile.name",
+      "spalte:dispo_profile.updated_at",
+      "tabelle:dispo_profile"
+    ],
     "20261026230400": [
       "funktion:glocke_kv_paritaet()",
       "funktion:glocke_meldungen(p_typen text[])",
       "koerper:glocke_kv_paritaet()",
       "koerper:glocke_meldungen(p_typen text[])"
+    ],
+    "20261026230500": [
+      "constraint:dossiers.dossiers_pkey",
+      "funktion:kvs_dossiers(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_dossiers_paritaet()",
+      "index:dossiers_pkey",
+      "koerper:kvs_dossiers(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_dossiers_paritaet()",
+      "policy:dossiers.dossiers_lesen",
+      "recht:dossiers anon",
+      "recht:dossiers authenticated",
+      "recht:dossiers service_role",
+      "spalte:dossiers.daten",
+      "spalte:dossiers.id",
+      "spalte:dossiers.kv_version",
+      "spalte:dossiers.nr",
+      "spalte:dossiers.stand",
+      "spalte:dossiers.updated_at",
+      "spalte:dossiers.version",
+      "spalte:dossiers.woche",
+      "tabelle:dossiers"
+    ],
+    "20261026230600": [
+      "funktion:kvs_kaskaden(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_kaskaden_paritaet()",
+      "koerper:kvs_kaskaden(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_kaskaden_paritaet()",
+      "spalte:kaskaden.daten",
+      "spalte:kaskaden.kv_version"
+    ],
+    "20261026230700": [
+      "funktion:kvs_sentinelle(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_sentinelle_paritaet()",
+      "koerper:kvs_sentinelle(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_sentinelle_paritaet()"
     ],
     "20261026230800": [
       "funktion:kv_datum(p text)",
@@ -218,28 +245,6 @@
       "koerper:kvs_bestaetigungen(p_alt text, p_neu text, p_version bigint, p_key text)",
       "koerper:kvs_bestaetigungen_paritaet()"
     ],
-    "20261026230100": [
-      "funktion:kvs_dokumente(p_alt text, p_neu text, p_version bigint, p_key text)",
-      "funktion:kvs_dokumente_paritaet()",
-      "koerper:kvs_dokumente(p_alt text, p_neu text, p_version bigint, p_key text)",
-      "koerper:kvs_dokumente_paritaet()",
-      "spalte:ausgangsdokumente.daten",
-      "spalte:ausgangsdokumente.kv_version"
-    ],
-    "20261026230600": [
-      "funktion:kvs_kaskaden(p_alt text, p_neu text, p_version bigint, p_key text)",
-      "funktion:kvs_kaskaden_paritaet()",
-      "koerper:kvs_kaskaden(p_alt text, p_neu text, p_version bigint, p_key text)",
-      "koerper:kvs_kaskaden_paritaet()",
-      "spalte:kaskaden.daten",
-      "spalte:kaskaden.kv_version"
-    ],
-    "20261026230700": [
-      "funktion:kvs_sentinelle(p_alt text, p_neu text, p_version bigint, p_key text)",
-      "funktion:kvs_sentinelle_paritaet()",
-      "koerper:kvs_sentinelle(p_alt text, p_neu text, p_version bigint, p_key text)",
-      "koerper:kvs_sentinelle_paritaet()"
-    ],
     "20261026231000": [
       "funktion:sd_id(f jsonb)",
       "koerper:sd_austritt_ablegen(p_ref text, f jsonb)",
@@ -247,11 +252,6 @@
       "koerper:sd_id(f jsonb)",
       "koerper:stammdaten_fiche_schreiben(p_liste jsonb)",
       "koerper:uebernahme_stammdaten()"
-    ],
-    "20261026210500": [
-      "index:notifications_empfaenger_updated_idx",
-      "spalte:notifications.updated_at",
-      "trigger:notifications.trg_90_updated_at"
     ],
     "20261026231100": [
       "funktion:kvs_sd_ablegen(p_art text, p_ref text, f jsonb)",
@@ -278,6 +278,50 @@
       "koerper:kvs_verwaltung_paritaet()",
       "spalte:urlaub_konto.daten",
       "spalte:urlaub_konto.kv_version"
+    ],
+    "20261027010000": [
+      "funktion:kv4_lesbar(p_text text, p_spec jsonb)",
+      "funktion:kv4_ohne_id(p_text text, p_spec jsonb)",
+      "funktion:kv4_paritaet(p_domaene text, p_tabelle text, p_spec jsonb, p_schluessel text, p_praefix boolean)",
+      "funktion:kv4_spiegeln(p_domaene text, p_tabelle text, p_spec jsonb, p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kv4_teile(p_text text, p_spec jsonb)",
+      "koerper:kv4_lesbar(p_text text, p_spec jsonb)",
+      "koerper:kv4_ohne_id(p_text text, p_spec jsonb)",
+      "koerper:kv4_paritaet(p_domaene text, p_tabelle text, p_spec jsonb, p_schluessel text, p_praefix boolean)",
+      "koerper:kv4_spiegeln(p_domaene text, p_tabelle text, p_spec jsonb, p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kv4_teile(p_text text, p_spec jsonb)"
+    ],
+    "20261027010100": [
+      "constraint:chat_kv_nachrichten.chat_kv_nachrichten_pkey",
+      "funktion:kvs_chat(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_chat_paritaet()",
+      "funktion:kvs_dispomsgs(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_dispomsgs_paritaet()",
+      "funktion:kvs_msgs(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_msgs_paritaet()",
+      "index:chat_kv_nachrichten_konv_idx",
+      "index:chat_kv_nachrichten_pkey",
+      "koerper:kvs_chat(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_chat_paritaet()",
+      "koerper:kvs_dispomsgs(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_dispomsgs_paritaet()",
+      "koerper:kvs_msgs(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_msgs_paritaet()",
+      "policy:chat_kv_nachrichten.chat_kv_nachrichten_lesen",
+      "recht:chat_kv_nachrichten anon",
+      "recht:chat_kv_nachrichten authenticated",
+      "recht:chat_kv_nachrichten service_role",
+      "spalte:chat_kv_nachrichten.daten",
+      "spalte:chat_kv_nachrichten.eintrag_id",
+      "spalte:chat_kv_nachrichten.konv_id",
+      "spalte:chat_kv_nachrichten.kv_version",
+      "spalte:chat_kv_nachrichten.quelle",
+      "spalte:chat_kv_nachrichten.teil",
+      "spalte:chat_kv_nachrichten.text",
+      "spalte:chat_kv_nachrichten.ts",
+      "spalte:chat_kv_nachrichten.updated_at",
+      "spalte:chat_kv_nachrichten.von_id",
+      "tabelle:chat_kv_nachrichten"
     ]
   }
 }

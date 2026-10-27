@@ -362,6 +362,12 @@ export const KV_SPIEGEL = Object.freeze({
     migration: "20261026231200_kvs_lohnsaetze.sql", readFrom: "lohn" },
   verwaltung: { quelle: "kv:state:verwaltung (urlaubKonto)", tabelle: "urlaub_konto",
     migration: "20261026231400_kvs_verwaltung_urlaubkonto.sql" },
+  // Lot 4 (27.10.2026) : une ligne par entité, outil commun kv4_teile
+  // (20261027010000). Mêmes règles : coupé par défaut, le KV reste la source.
+  chat: { quelle: "kv:chat:konv:<fil>", tabelle: "chat_kv_nachrichten", migration: "20261027010100_kvs_chat.sql" },
+  msgs: { quelle: "kv:state:msgs", tabelle: "chat_kv_nachrichten", migration: "20261027010100_kvs_chat.sql" },
+  dispomsgs: { quelle: "kv:state:dispomsgs", tabelle: "chat_kv_nachrichten", migration: "20261027010100_kvs_chat.sql" },
+  // ↑ Lot 4 — fin
 });
 
 // Interrupteur de banc : il ne se pose QUE dans un test (jamais persisté,
