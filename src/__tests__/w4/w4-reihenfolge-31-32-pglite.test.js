@@ -12,6 +12,8 @@
 //   A et B : même catalogue (empreinte de scripts/db-manifest.mjs : tables,
 //   colonnes, fonctions et leurs corps, policies, droits, déclencheurs…) et
 //   mêmes registres (kv_spiegel_quellen, kv_lese_quellen, tabellen_klassen).
+//  27.10.2026 : + 110600 (porte 3.2 avec les gardes de 110500) — sans elle,
+//  070000 posé après 110500 rendait une autre porte (le banc le voit).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
@@ -19,7 +21,7 @@ import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 import { MANIFEST_SQL } from "../../../scripts/db-manifest.mjs";
 
-const W4_32 = ["20261027070000", "20261027080000", "20261027080100"];
+const W4_32 = ["20261027070000", "20261027080000", "20261027080100", "20261027110600"];
 const istW4 = (f) => W4_32.includes(f.split("_")[0]);
 
 async function bauen(reihe) {
@@ -44,7 +46,7 @@ async function abdruck(db) {
 let A, B;
 beforeAll(async () => {
   const alle = migrationsListe();
-  expect(alle.filter(istW4).map((f) => f.split("_")[0])).toEqual(W4_32);   // les trois sont là
+  expect(alle.filter(istW4).map((f) => f.split("_")[0])).toEqual(W4_32);   // toutes sont là
   const dbA = await bauen(alle);
   A = await abdruck(dbA);
   await dbA.close();

@@ -1280,6 +1280,9 @@
       "funktion:kvl_max_bytes()",
       "koerper:kvl_max_bytes()"
     ],
+    "20261027110600": [
+      "koerper:kv_tabellen_lesen(p_keys text[])"
+    ],
     "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit."
   }
 }
