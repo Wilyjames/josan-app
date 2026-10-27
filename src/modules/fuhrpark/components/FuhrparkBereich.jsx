@@ -77,6 +77,7 @@ import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import FahrzeugProtokollSheet from "./FahrzeugProtokollSheet.jsx";
+import { periodeGrundKlaeren } from "../periodeGrund.js";
 // 11.09.2026 · ORDRE DE WILFRID — « le Fahrzeug-Postfach doit pouvoir être
 // téléchargeable ». Le bouton vit dans le module Dokumentation, avec celui du
 // Baustellen-Postfach : un seul comportement, un seul journal.
@@ -693,19 +694,6 @@ export function FahrzeugVorschlag({ fahrzeuge = [] }) {
       </div>
     </section>
   );
-}
-
-/** R33 — LE MOTIF QUE LA PORTE RÉCLAME, DEMANDÉ. `zuordnungPeriodeFehler`
- *  ne cède qu'à un `grund` (« … — Grund angeben ») ; le formulaire « Neue
- *  Periode » n'avait pas ce champ, et la toast réclamait une saisie
- *  impossible. Rend { ok, grund } ou { ok:false, meldung? } (abandon muet). */
-export async function periodeGrundKlaeren({ fehler, frage: fragen }) {
-  if (!fehler) return { ok: true, grund: null };
-  if (!/Grund angeben$/.test(String(fehler))) return { ok: false, meldung: fehler };
-  const a = await fragen({ titel: tt("Zeitraum überschneidet sich"), text: tt(fehler),
-    eingabe: { label: tt("Grund (Pflicht)"), pflicht: true }, okLabel: tt("Mit Grund speichern") });
-  const grund = a && a.ok ? String(a.text || "").trim() : "";
-  return grund ? { ok: true, grund } : { ok: false };
 }
 
 function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen, zuordnenPeriode, periodeBearbeiten, periodeLoeschen, toast, akteur }) {

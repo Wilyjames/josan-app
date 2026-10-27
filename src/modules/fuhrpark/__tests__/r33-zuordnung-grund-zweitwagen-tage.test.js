@@ -15,7 +15,7 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import { fuhrparkRepository } from "../repository.js";
 import { zuordnungPeriodeFehler, mitarbeiterFuerFahrzeugAm } from "../logic.js";
 import { einsatzTageImMonat } from "../effizienz.js";
-import { periodeGrundKlaeren } from "../components/FuhrparkBereich.jsx";
+import { periodeGrundKlaeren } from "../periodeGrund.js";
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
