@@ -25,7 +25,7 @@ describe("R34 · U2 — « Haus zuordnen » depuis la ligne SUCHEN", () => {
   it("le bouton et le choix de la maison, pour qui a le droit d'écrire", () => {
     const html = renderToStaticMarkup(<SucheAufgabenTafel aufgaben={[aufgabe()]} haeuser={[HAUS]} drole="unterkunft" />);
     expect(html).toContain('data-anker="unterkunft.uebersicht.suche.haus-zuordnen"');
-    expect(html).toContain("Pension Rhein");
+    expect(html).toContain("unterkunft.uebersicht.suche.haus-wahl"); // JosanWahl : la liste ne s'ouvre qu'au clic
   });
 
   it("sans droit d'écrire, pas de bouton ; sans maison, la phrase", () => {

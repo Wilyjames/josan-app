@@ -37,7 +37,7 @@
 import { useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { darfSchreiben } from "../../../lib/roles.js";
-import { unterkunftZuordnen } from "../../../lib/befehle.metier.js";
+import { unterkunftZuordnen } from "../../../lib/befehle.metier.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
 /** Le corps déplié d'une tâche : les liens, la fiche — ou ce qui manque. */
 // R34 · U2 — « Haus zuordnen » DEPUIS la ligne : le même Befehl que
@@ -65,12 +65,12 @@ function HausZuordnen({ suche, haeuser, akteur, drole, toast }) {
   };
   return (
     <span data-anker="unterkunft.uebersicht.suche.haus">
-      <select className="inp sm" aria-label={tt("Haus")} value={haus}
+      <JosanWahl className="inp sm" aria-label={tt("Haus")} value={haus}
         data-anker="unterkunft.uebersicht.suche.haus-wahl" onChange={(ev) => { ruf.current = ""; setHaus(ev.target.value); }}>
         <option value="">{tt("Haus wählen …")}</option>
         {aktive.map((u) => <option key={u.id} value={u.id}>{u.name || u.adresse || u.id}</option>)}
-      </select>
-      <button type="button" className="btn-prim sm" disabled={!haus}
+      </JosanWahl>
+      <button type="button" className="btn-prim sm" disabled={!haus} title={!haus ? tt("Erst ein Haus wählen.") : ""}
         data-anker="unterkunft.uebersicht.suche.haus-zuordnen" onClick={zuordnen}>
         🏠 {tt("Haus zuordnen")}</button>
     </span>
