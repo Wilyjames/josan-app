@@ -214,6 +214,6 @@ const _roh = {
 };
 
 export const kontrolleRepository = seriellesRepository(KONTROLLE_KEY, _roh, { nurLesen: ["liste"],
-  // 17.09.2026 — domaine `durchfuehrung` : le constat d'apres la Schicht.
-  wache: torWache("durchfuehrung"),
+  // 17.09.2026 — le constat d'apres la Schicht. 27.10.2026 (W4, Inhaber) : domaine propre `baustellenkontrolle` = durchfuehrung + QM.
+  wache: torWache("baustellenkontrolle"),
 });

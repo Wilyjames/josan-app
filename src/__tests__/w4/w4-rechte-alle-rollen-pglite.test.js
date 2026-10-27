@@ -16,7 +16,8 @@ import { w4Datenbank, tabelleAusDb, tabelleAusDoc, modulTabelle, modulTabelleAus
 import { supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 import { setRechteZeilen, ROLLE_ZU_DROLE, DROLE_ZU_ROLLE, ANSICHT_BRAUCHT, KOPPLUNG_NIE } from "../../lib/rechteSpeicher.js";
 import { hatRecht } from "../../lib/rechte.js";
-import { ansichtenVon } from "../../lib/roles.js";
+import { ansichtenVon, darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
+import fs from "node:fs";
 
 const ROLLEN = ROLLEN_16.map(([r]) => r);
 const uid = (i) => `00000000-0000-4000-8000-0000000051${String(i).padStart(2, "0")}`;
@@ -206,7 +207,7 @@ describe("W4 — alle 16 Rollen vollständig eingerichtet", () => {
     expect(rows.some((x) => x.rolle === "einsatzleiter" && x.permission === "lohn.saetze_lesen"), "A5 : EL sans taux").toBe(false);
     // Inhaber 27.10.2026 : « QM behält seine eigenen QM-Schreibgesten laut Wortlaut 287 … Schreiben NUR diese QM-Bereiche ».
     expect([...qm].filter((p) => p.startsWith("schreiben.")).sort()).toEqual([
-      "schreiben.akte", "schreiben.audit_mappe", "schreiben.berichte_lesen", "schreiben.lesequittung",
+      "schreiben.akte", "schreiben.audit_mappe", "schreiben.baustellenkontrolle", "schreiben.berichte_lesen", "schreiben.lesequittung",
       "schreiben.meldungen", "schreiben.nachfassen", "schreiben.nachrichten", "schreiben.nichtkonformitaet",
       "schreiben.nichtkonformitaet_massnahme", "schreiben.nichtkonformitaet_melden", "schreiben.qm_freigabe"]);
     const QM = uid(ROLLEN.indexOf("qualitaetsmanagement"));
@@ -214,6 +215,25 @@ describe("W4 — alle 16 Rollen vollständig eingerichtet", () => {
       public.hat_recht('schreiben.nichtkonformitaet') as nk, public.hat_recht('schreiben.plan') as plan,
       public.hat_recht('schreiben.verwaltung') as verwaltung, public.hat_recht('schreiben.koordination') as koord`)))[0];
     expect(s).toEqual({ freigabe: true, nk: true, plan: false, verwaltung: false, koord: false });
+  });
+
+  // Inhaber 27.10.2026 (coordination) : « QM behält Baustellenkontrollen, QM bekommt NICHT durchfuehrung ».
+  // Domaine propre (030600) : schreiben.akte (15 profils) l'aurait ouverte à tous.
+  it("⑨b Baustellenkontrolle: QM erlaubt, ohne durchfuehrung; Kraftstoff verweigert; Teamleiter weiter erlaubt", async () => {
+    const urteil = async (r) => (await als(r, uid(ROLLEN.indexOf(r)), () => q(`select public.hat_recht('schreiben.baustellenkontrolle') as k,
+      public.hat_recht('schreiben.durchfuehrung') as d`)))[0];
+    expect(await urteil("qualitaetsmanagement")).toEqual({ k: true, d: false });
+    expect(await urteil("kraftstoff")).toEqual({ k: false, d: false });
+    expect(await urteil("teamleiter")).toEqual({ k: true, d: true });
+    expect((await q("select bereich from public.app_state_schreibmatrix where grundschluessel = 'state:elkontrolle'")).map((x) => x.bereich))
+      .toEqual(["baustellenkontrolle"]);
+    // le client : la porte de kontrolleRepository juge ce domaine, sur la même table
+    expect(fs.readFileSync("src/modules/durchfuehrung/kontrolle.js", "utf8")).toMatch(/wache: torWache\("baustellenkontrolle"\)/);
+    setRechteZeilen(await zeilen());
+    expect(["qm", "teamleiter", "kraftstoff"].map((d) => darfSchreiben("baustellenkontrolle", d, schreibRechteAktuell())))
+      .toEqual([true, true, false]);
+    expect(darfSchreiben("durchfuehrung", "qm", schreibRechteAktuell())).toBe(false);
+    setRechteZeilen([]);
   });
 
   // Smoke Staging 16 Rollen (Deploy-Agent, 106cb2bac) : « Menüpunkt sichtbar,
