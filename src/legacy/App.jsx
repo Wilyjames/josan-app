@@ -1348,7 +1348,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // (planung.writeWeek, bestaetigung.antwort) ; `rolle` reste l'étiquette du journal.
     if(session.role==="ma")setVerlaufAkteur({name:session.name||"",rolle:"mitarbeiter",drole:"mitarbeiter"});
     else setVerlaufAkteur({name:dispoVorname(account?.email,dispoProfiles)||account?.email||"",
-      rolle:session.drole||"dispo",drole:session.drole||""});
+      rolle:session.drole||"dispo",drole:session.drole||"",droles:droleList});
   },[session,account,dispoProfiles]);
   // ============================================================
   //  08.10.2026 · WORTLAUT 507 ② et 452 — LES DOCUMENTS NAISSENT DU PLAN,
