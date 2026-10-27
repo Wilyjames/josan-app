@@ -289,4 +289,4 @@ Inhaber-Entscheid 27.10. (Rollen-Prüfung ④b): QM liest die Personalakte, aber
 - **Client:** `state:personalakte` in `src/lib/kvEigen.js`. Bank: `personalakte-qm-pglite.test.js`.
 - **Deploy:** `040820` mit dem Client-Release (vorher fällt der Client ohne Teil auf „nicht lesbar“ zurück = heutiger Stand); erst wirksam, wenn die Rechte-Einheit `personal.akte_lesen` sät. Rückweg: Kopf von `040820`.
 - **Voraussetzung (an die Rechte-Einheit, 27.10.):** `20261028030300_w4_qm_alles_lesend` gibt QM jedes `lesen`-Recht des Katalogs, also auch `personal.select` — damit liest QM die ganze Personalakte (Tabelle und Teil), Gesundheit inklusive. QM braucht `personal.akte_lesen` **statt** `personal.select`. Die Bank setzt diese Saat selbst.
-- **Offen (an den Koordinator):** Freitext `notiz`/`pruefungNotiz` und `fname` nicht-medizinischer Dokumente bleiben für QM sichtbar.
+- **Entschieden (Koordinator 27.10.):** Freitext `notiz`/`pruefungNotiz` und `fname` nicht-medizinischer Dokumente bleiben für QM sichtbar (Inhaber: „lesen ohne € und ohne Gesundheit“).
