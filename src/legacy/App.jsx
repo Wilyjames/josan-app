@@ -528,7 +528,7 @@ import AdressenErfassen from "../modules/einsatzsteuerung/components/AdressenErf
 import { saatSichtbar } from "../modules/einsatzsteuerung/saat.js";
 import { seedeDemoFahrgemeinschaft } from "../modules/fahrgemeinschaft/repository.js";
 import { seedeDemoBuero } from "../modules/lohn/buero.js";
-import { vmaRegel, kategorienAusDaten, kategorienVerlauf } from "../modules/lohn/nachweis.js";
+import { vmaRegel, kategorienAusDaten, kategorienVerlauf } from "../modules/lohn/nachweis.js"; import VertragsWochenstunden from "../modules/lohn/components/VertragsWochenstunden.jsx"; import { stundenkontoSoll } from "../modules/lohn/vertragsWochen.js";   // 27.10.2026 · Stundenkonto nach Vertrag (Inhaber)
 import { KATEGORIE_LOHNART, normLohnKonfig, NACHTRAG_SPALTE, mindestJeTag } from "../modules/lohn/logic.js";
 // ------------------------------------------------------------
 //  01.10.2026 · I1 (update 10, Wortlaut 219) — L'AGRÉGATEUR UNIQUE DU MOIS.
@@ -14096,7 +14096,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
           value={(sd.vertragStunden||{})[v.id]??""} placeholder={String(v.stunden)}
           {...spur(`vol|${v.id}`,"vertragsvolumen_geaendert",{vertragsart:v.label,einheit:"h/Monat"})}
           onChange={e=>setVolumen(v.id,e.target.value)}/></td>))}</tr></tbody>
-      </table></div></Sec>
+      </table></div></Sec><Sec n="h/W" t="VERTRAGLICHE WOCHENSTUNDEN — JE MITARBEITER (STUNDENKONTO)" sub="Inhaber 27.10.2026: das Stundenkonto folgt dem Vertrag JE Mitarbeiter. Eingetragen mit „gültig ab“ — sonst aus der Vertragsart (Monatsstunden × 12 ÷ 52); ohne Vertrag gilt der Standard und der Mitarbeiter liest „Vertragsstunden fehlen“."><VertragsWochenstunden sd={sd} setStammdaten={setStammdaten} gesperrt={!!lohnSperre} journal={journal} standard={+sd.zielStunden||40}/></Sec>{/* W4 → hatRecht('lohn.vertragsstunden_pflegen') — heute die lohnSperre dieses Schirms */}
     <Sec n="€/h" t="STUNDENLÖHNE (BRUTTO €/H) — JE MITARBEITER & FUNKTION"
       sub="Std. = individueller GRUNDLOHN. Leere Funktions-Felder: Grundlohn + Zusatz DIESES Mitarbeiters (± je Zeile) — nur wenn dort nichts steht, greift der Ausgangswert oben. Ein ausgefülltes Feld übersteuert alles — es IST der Endsatz.">
       <div className="kf-lt-akt no-print" style={{marginBottom:8}}>
@@ -21344,8 +21344,8 @@ function MaStunden({data,name,befund}){ // 22.10, ordre de Wilfrid (volet 3) : l
         // SON propre écran quand aucun droit ne se dérive de son contrat. Un
         // solde négatif inventé se croit — surtout quand il vous concerne.
         const restA=urlaubRestAnzeige(konto,now,std,belegtU);const rest=restA.wert;
-        const ziel=+sd.zielStunden||40;
-        const soll=new Set(all.map(e=>e.weekTag).filter(Boolean)).size*ziel*60;const saldo=qNet-soll;
+        const ziel=+sd.zielStunden||40;const sk=stundenkontoSoll(sd,ma,all,ziel);   // 27.10.2026 (Inhaber) : le Soll suit le CONTRAT de ce Mitarbeiter, semaine servie par semaine servie (S025-7)
+        const soll=sk.sollMin;const saldo=qNet-soll;
         return(<>
           <div className="drow"><span className="grow b">{tt("Urlaubsanspruch")} {yr}</span><span className="mono">{anz.wert==null?"—":total+" "+tt("Tage")}</span></div>
           <div className="drow"><span className="grow b">{tt("Genommen")} {yr}</span><span className="mono">{usedThis} {tt("Tage")}
@@ -21371,8 +21371,8 @@ function MaStunden({data,name,befund}){ // 22.10, ordre de Wilfrid (volet 3) : l
           {uebertrag>0&&<div className="drow"><span className="grow b">{tt("Übertrag aus")} {yr-1} <span className="fns">({tt("verfällt")} 30.03.{yr})</span></span><span className="mono" style={{color:C.amber}}>+{uebertrag} {tt("Tage")}</span></div>}
           <div className="drow"><span className="grow b">{tt("Resturlaub verfügbar")}</span><span className="b" title={restA.unbekannt?tt("Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen"):""} style={{color:restA.unbekannt?C.muted:rest<5?C.amber:"var(--green)"}}>{restA.unbekannt?"—":rest+" "+tt("Tage")}</span></div>
           <div className="drow" style={{marginTop:6,borderTop:"1px solid "+C.lineSoft,paddingTop:8}}>
-            <span className="grow b">{tt("Stundenkonto —")} {data.weeks.length} {tt("Wochen ×")} {ziel} {tt("h Ziel")}</span>
-            <span className="b" style={{color:saldo>=0?"var(--green)":C.red}}>{saldo>=0?"+":"−"}{fmtH(Math.abs(saldo))} h</span></div>
+            <span className="grow b" data-testid="stundenkonto-label">{tt("Stundenkonto —")} {sk.fehlt?<>{sk.wochen} {tt("Wochen ×")} {ziel} {tt("h Ziel")}</>:<>{tt("Vertrag")} {String(sk.von).replace(".",",")}{sk.bis!==sk.von?"–"+String(sk.bis).replace(".",","):""} {tt("h/Woche ×")} {sk.wochen} {tt("Wochen")}</>}</span>
+            <span className="b" style={{color:saldo>=0?"var(--green)":C.red}}>{saldo>=0?"+":"−"}{fmtH(Math.abs(saldo))} h</span></div>{sk.fehlt&&<div className="hint" data-testid="stundenkonto-vertrag-fehlt">{tt("Vertragsstunden fehlen — gerechnet mit dem Standard. Die Lohnbuchhaltung trägt sie ein.")}</div>}
           <div className="hint">{tt("Resturlaub aus dem Vorjahr verfällt am 30.03. — Stand aus der Urlaubs-Verwaltung, nicht neu berechnet.")}</div>
         </>);})()}</Sec>
   </div>);
