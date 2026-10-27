@@ -9146,7 +9146,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
  border-color:${C.shell3};color:${C.primSoft}}
 [data-theme=dark] .kst-zeile.kst-aktiv{border-color:${C.prim};background:${C.shell}}
 [data-theme=dark] .lnwv-empf{background:${C.shell3}}
-[data-theme=dark] .lnwv-offen li{border-left-color:${C.red}}
+[data-theme=dark] .lnwv-offen li{border-left-color:${C.red}} /* W2 · 27.10 — quittance : un point quitte la liste rouge (liseré vert, clair et sombre) et ses lignes grises se lisent en sombre (C.slate tombait sous AA) */ .lnwv-offen.pflicht-ok li{border-left-color:var(--green)} [data-theme=dark] .lnwv-offen li span{color:var(--tx-muted)}
 
 /* ============================================================
    C5 · 29.09.2026 — L'AKTE (.akt-*) et LE PANNEAU DE LA PHASE C (.phc-*).
