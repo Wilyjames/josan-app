@@ -29,7 +29,7 @@
 //      porte une ligne PAR version (taux · heures · €). Le damier, lui,
 //      ne gagne aucune case.
 // ============================================================
-import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN } from "../../lib/funktionen.js";
+import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN } from "../../lib/funktionen.js"; import { MINDEST_BEZEICHNUNG } from "../../lib/lohnarten.js";
 import { tt } from "../../i18n.js"; import { tageOhneIstzeit } from "./components/IstzeitFehltHinweis.jsx"; // T5 #13 : la MEME question que l'ecran (456df84a0), posee une fois — pose EN FIN DE LIGNE, ce fichier est cite par numero de ligne
 
 /** 05.09.2026 · BEFUND LNS-005 — L'ÉTIQUETTE DE LA LIGNE VMA DU PANNEAU.
@@ -38,7 +38,7 @@ import { tt } from "../../i18n.js"; import { tageOhneIstzeit } from "./component
  *  ne la compte pas. UNE fonction pour le PDF et pour l'écran : deux
  *  formulations divergeraient au premier correctif. */
 export const vmaLabel = (lk) => (lk && lk.vmaHinweis
-  ? tt("VMA (Hinweis — nicht ausgezahlt)") : tt("Lohnkosten-VMA"));
+  ? tt("VMA (Hinweis — nicht ausgezahlt)") : tt("Lohnkosten-VMA")); export const mindestLabel = (lk) => `${MINDEST_BEZEICHNUNG} · ${(lk && lk.mindestTage) || 0} ${tt("Tage")}`; // R34 : la ligne du plancher de 8 h, que « Lohnkosten-Gesamt » compte depuis le 22.10
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -252,7 +252,7 @@ export function nachweisVorlageDaten(n) {
     vmaSatz: n.lohnkosten.vmaSatz || 0,
     vmaAusgezahlt: n.lohnkosten.vmaAusgezahlt || 0,
     vmaLohnart: n.lohnkosten.vmaLohnart || null,
-    gesamt: n.lohnkosten.gesamt,
+    gesamt: n.lohnkosten.gesamt, mindest: n.lohnkosten.mindest || 0, mindestTage: n.lohnkosten.mindestTage || 0, // R34 : le plancher de 8 h est DANS le Gesamt — il doit être sur le papier
   };
 
   // ---------- L'AZK complet (Bloc 12 : Soll/Ist/Überschreitung inclus) ----------

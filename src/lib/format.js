@@ -380,3 +380,8 @@ export function zahlAusDe(roh) {
   const n = Number(t);
   return Number.isFinite(n) ? n : null;
 }
+
+/** R34 (27.10.2026) — « 1 Schicht », « 2 Schichten » : une quantité et son
+ *  nom, au singulier pour UN. Les messages et les livres écrivaient
+ *  « 1 Schichten », « 1 Tage ». */
+export const anzahlText = (n, einzahl, mehrzahl) => `${n} ${Number(n) === 1 ? einzahl : mehrzahl}`;

@@ -130,7 +130,7 @@ import { lohnZeilenAus, lohnAnomalien, lohnBlocker as lohnBlockerVon } from "../
 import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/export/dokument.js";
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
 import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
-import { exEuro, exStundenDez, dateiName, lohnDateiname } from "../../../lib/export/brand.js";
+import { exEuro, exStundenDez, dateiName, lohnDateiname, csvMitBom } from "../../../lib/export/brand.js";
 import { mitarbeiterVerlaufDokument } from "../export.js";
 
 // Bloc 11 (mission 48) : le filtre de la recherche globale par Mitarbeiter.
@@ -179,7 +179,7 @@ export const vorMonat = (mk) => {
  *  document allemand. */
 const minus = (s) => String(s).replace("-", "−");
 function ladeCsv(name, text) {
-  const blob = new Blob([text], { type: "text/csv;charset=utf-8" });
+  const blob = new Blob([csvMitBom(name, text)], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url; a.download = name; a.click();

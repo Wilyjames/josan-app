@@ -18,7 +18,7 @@
 //  ils partent sur la feuille annexe, nommée comme telle.
 // ============================================================
 import { dokumentFeld } from "../objekt.js";
-import { stift, zeitBerlin, unterschriftenNachZone } from "./werkzeug.js";
+import { stift, zeitBerlin, unterschriftenNachZone, sicherText } from "./werkzeug.js";
 // 06.10.2026 — où se pose chaque trait : la MÊME table que l'écran lit.
 import { UNTERSCHRIFT_FELDER } from "./unterschriftFelder.js";
 
@@ -54,7 +54,7 @@ const SIGNATUR = Object.freeze({ kontrolleur: 151, sa: 125 });
  *  reste passe sur la suivante. Ce qui ne tient pas se dit (`gekuerzt`). */
 function freitext(s, fonts, ort, text, linien) {
   if (!text) return;
-  let rest = String(text);
+  let rest = sicherText(fonts.normal, text); // mesurer un signe hors WinAnsi (« ı », « → ») levait
   linien.forEach((l, i) => {
     if (!rest) return;
     const letzte = i === linien.length - 1;

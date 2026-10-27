@@ -117,7 +117,7 @@ import {
 // CONFIRMÉ et rien d'autre — jamais une sortie de stock, jamais une arrivée.
 // `modules/material/bewegung.js` n'importe que `lib/format.js` et
 // `lib/atws.js` : aucune boucle ESM n'est créée par cette ligne.
-import { istFuer } from "../modules/material/bewegung.js";
+import { istFuer, planBedarf, schichtBilanz, bewegungenLesen, istJeArtikel, gehoertZu } from "../modules/material/bewegung.js";
 
 const txt = (v) => clean(v);
 const norm = (v) => txt(v).toLowerCase();
@@ -1407,3 +1407,92 @@ export function checklisteGabarit(jahr = null) {
 }
 
 export const CHECKLISTE_GABARIT = checklisteGabarit();
+
+// ------------------------------------------------------------
+//  27.10.2026 · CHECKLISTEN-PRÜFUNG — UNE COCHE APPARTIENT À SA CHECKLISTE.
+//
+//  Les contrôles (`pruefungen`, A14) vivent sur l'entrée de l'AKTE. Or une
+//  AKTE couvre UNE grappe, et une grappe peut porter PLUSIEURS A-Nummern —
+//  une Checkliste chacune (clause 246). Rangés sous la seule clé de ligne
+//  (« A.1.1 », « n:fa … »), les points abgezeichnet sur la Checkliste de
+//  l'A-Nummer X apparaissaient cochés, avec le nom et l'heure du contrôleur,
+//  sur celle de l'A-Nummer Y : une attestation sur un chantier que personne
+//  n'a contrôlé. La clé porte donc l'A-Nummer devant la clé de ligne.
+//  Une coche ancienne, sans A-Nummer, ne vaut que pour une grappe qui n'en a
+//  qu'une — c'est la seule où elle n'est pas ambiguë.
+// ------------------------------------------------------------
+const PRUEF_TRENNER = "::";
+
+/** La clé sous laquelle la porte range le contrôle d'une ligne. */
+export function pruefSchluessel(anr, schluessel) {
+  const a = norm(anr), s = txt(schluessel);
+  return a && s ? `${a}${PRUEF_TRENNER}${s}` : s;
+}
+
+/** Les contrôles d'UNE Checkliste (son A-Nummer), sous la clé de ligne que
+ *  l'écran lit. `einzigeAnr` : la grappe ne porte que cette A-Nummer, les
+ *  coches anciennes sans A-Nummer valent alors pour elle. */
+export function pruefungenDerAnr(pruefungen, anr, { einzigeAnr = false } = {}) {
+  if (!pruefungen || typeof pruefungen !== "object") return null;
+  const a = norm(anr);
+  const vorne = a ? a + PRUEF_TRENNER : null;
+  const alt = {}, neu = {};
+  for (const [k, v] of Object.entries(pruefungen)) {
+    if (vorne && k.startsWith(vorne)) neu[k.slice(vorne.length)] = v;
+    else if (!k.includes(PRUEF_TRENNER) && (einzigeAnr || !a)) alt[k] = v;
+  }
+  return { ...alt, ...neu };
+}
+
+// ============================================================
+//  R34 · 27.10.2026 — L'IST DE LA CHECKLISTE, LU DU VERBRAUCH CONFIRMÉ.
+//
+//  `checklisteEntwurf(bund, { verbrauchIndex })` savait porter le fait
+//  confirmé dans la colonne IST, mais aucun écran ne lui donnait l'index :
+//  la colonne restait vide sur l'écran ET sur le PDF, même quand le
+//  Verbrauch était confirmé au module Material. Ce helper bâtit l'index
+//  avec les fonctions du module (planBedarf → schichtBilanz → istJeArtikel),
+//  sans rien recalculer à côté.
+//
+//  UNE GRAPPE, PLUSIEURS SCHICHTEN. Un Verbrauch est rangé sous SA Schicht
+//  (`sid`, ou Baustelle + jour, `gehoertZu`). La grappe d'une Checkliste
+//  couvre plusieurs jours, parfois plusieurs titres de Kasten : on garde les
+//  mouvements qui appartiennent à l'UNE de ses Schichten, puis on les range
+//  sous une Schicht commune de la grappe, et `schichtBilanz` additionne —
+//  une seule somme, la sienne.
+// ============================================================
+const GRAPPE_ORT = "checkliste-grappe";
+
+/** `weeks` : les semaines du plan ; `material` : `{ bewegungen, verbrauch,
+ *  inventar }` tels que `useMaterial()` les rend. `null` sans plan de matériel. */
+export function verbrauchIndexFuer(bund, weeks, { bewegungen = [], verbrauch = [], inventar = [] } = {}) {
+  const plan = geplantesMaterial(bund);
+  if (!plan.length) return null;
+  const wochen = new Map((Array.isArray(weeks) ? weeks : []).filter(Boolean).map((w) => [w.tag, w]));
+  const schichten = [], tage = new Set();
+  for (const m of plan) {
+    const w = wochen.get(m.weekTag);
+    const b = w && w.blocks && w.blocks[m.bi];
+    const dd = w ? dayDate(w.monday, m.d) : null;
+    if (!b || !dd || isNaN(dd)) continue;
+    const titel = txt((b.titles && (b.titles[m.d] || b.titles.find(Boolean))) || "");
+    const tag = `${dd.getFullYear()}-${String(dd.getMonth() + 1).padStart(2, "0")}-${String(dd.getDate()).padStart(2, "0")}`;
+    const sid = txt(b.days && b.days[m.d] && b.days[m.d].sid) || null;
+    schichten.push({ sid, baustelle: titel, tag });
+    tage.add(tag);
+  }
+  if (!schichten.length) return null;
+  const roh = [...(Array.isArray(bewegungen) ? bewegungen : []),
+    ...(Array.isArray(verbrauch) ? verbrauch : []).map((v) => ({ ...v, typ: "verbrauch" }))];
+  const eigene = [];
+  for (const v of roh) {
+    const s = v && schichten.find((x) => gehoertZu(v, x));
+    if (!s) continue;
+    const tag = txt(v.schicht && v.schicht.tag).slice(0, 10) || s.tag;
+    eigene.push({ ...v, schicht: { baustelle: GRAPPE_ORT, tag } });
+  }
+  const bilanz = schichtBilanz({ bedarf: planBedarf(plan), bewegungen: bewegungenLesen(eigene).bewegungen,
+    schicht: { baustelle: GRAPPE_ORT, tag: [...tage].sort()[0], tage: [...tage] }, inventar });
+  return istJeArtikel(bilanz);
+}
+

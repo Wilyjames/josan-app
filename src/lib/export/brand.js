@@ -138,7 +138,7 @@ export function dateiName(bereich, ext, suffix) {
  *                et DATÉ (le jour où il a été tiré) : deux tirages du même
  *                mois ne s'écrasent pas, et celui qui l'ouvre sait de quand
  *                date la case qui libère le salaire. */
-export const LOHN_PORTEN = ["monat", "grundlage", "buero", "gesamt"];
+export const LOHN_PORTEN = ["monat", "grundlage", "buero", "gesamt"]; export const csvMitBom = (name, text) => (/DATEV/i.test(String(name || "")) ? String(text) : "\uFEFF" + String(text)); // R34 (Koordinator 27.10) : Excel lit l'UTF-8 seulement avec BOM — jamais pour un fichier DATEV ; seul le TÉLÉCHARGEMENT le porte, la pièce archivée et son empreinte restent le texte
 
 /** Nom de fichier d'un export de paie. `porte` est obligatoire : c'est elle
  *  qui empêche deux écrans d'écrire le même fichier pour le même mois.

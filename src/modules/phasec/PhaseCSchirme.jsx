@@ -39,7 +39,7 @@ import { AKTEN_KEY, aktenRegisterAus } from "../../lib/akte.js";
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
 import { dokumentAblage, DOKUMENTE_QK } from "../../lib/dokument/ablage.js";
 import { baustelleAusKey } from "../dateien/logic.js";
-import { checklisteAbgleich, checklisteAnrWahl, checklisteEntwurf, gruppenKaesten, postfachDerGruppe, CHECKLISTE_VORLAGE } from "../../lib/checkliste.js";
+import { checklisteAbgleich, checklisteAnrWahl, checklisteEntwurf, gruppenKaesten, postfachDerGruppe, CHECKLISTE_VORLAGE, pruefSchluessel, pruefungenDerAnr, verbrauchIndexFuer } from "../../lib/checkliste.js";
 // Clause 236 — la Baustellenkontrolle : son modèle, et la période du chantier
 // par la porte de L1. `lnwPerioden` est la SEULE règle de l'Einsatzzeitraum :
 // la recalculer ici ferait dater deux documents différemment le même chantier.
@@ -65,7 +65,7 @@ import { akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
 // La grappe derrière une clé de Kasten vit dans son propre fichier : un
 // fichier qui exporte à la fois un composant et une fonction perd le
 // rechargement à chaud, et le lint de la maison le refuse.
-import { gruppeAusBaustelleKey } from "./gruppe.js";
+import { gruppeAusBaustelleKey } from "./gruppe.js"; import { useMaterial } from "../material/hooks.js"; // R34 : l'IST de la Checkliste
 import { projekteRepository, aktenRepository } from "../projekte/repository.js";
 import DokumentAnsicht from "../dateien/components/DokumentAnsicht.jsx";
 // 08.10.2026 · Wortlaut 452 : la préparation suit le plan, en temps réel.
@@ -90,7 +90,7 @@ import AkteAnsicht from "../projekte/components/AkteAnsicht.jsx";
 export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = "", schreibRechte = null, toast, unterzeichner: unterzeichnerVonOben = null }) {
   const qc = useQueryClient();
 
-  const weeks = useMemo(() => (data && data.weeks) || [], [data]);
+  const weeks = useMemo(() => (data && data.weeks) || [], [data]); const mat = useMaterial(); const matQuelle = useMemo(() => (mat.laedt ? null : { bewegungen: mat.bewegungen, verbrauch: mat.verbrauch, inventar: mat.inventar }), [mat.laedt, mat.bewegungen, mat.verbrauch, mat.inventar]); // R34 : le Verbrauch confirmé, pour l'IST de la Checkliste (null tant qu'il charge)
   const schirm = ziel && ziel.schirm;
 
   // LE DROIT VIENT DE LA MATRICE, jamais d'un `false` gravé ni d'un `true`
@@ -329,7 +329,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
       && clean(d.anr).toLowerCase() === nr);
     if (schon) return;
     const bund = postfachDerGruppe(weeks, { ...g, nurAnr: gewaehlteAnr });
-    const entwurf = bund ? checklisteEntwurf(bund, { akte: nummer || null }) : null;
+    const entwurf = bund ? checklisteEntwurf(bund, { akte: nummer || null, verbrauchIndex: matQuelle ? verbrauchIndexFuer(bund, weeks, matQuelle) : null }) : null;
     if (!entwurf) return;
     const r = await dokumentAblage.nachfuehren({
       ...entwurf, akte: entwurf.akte || nummer || null,
@@ -405,8 +405,8 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     if (schirm !== PHASEC_SCHIRME.CHECKLISTE || !checklistenGruppe) return null;
     const a = aktenRegister ? checklisteAbgleich(aktenRegister, checklistenGruppe, projekte).akte : null;
     const bund = postfachDerGruppe(weeks, checklistenGruppe);
-    return bund ? checklisteEntwurf(bund, { akte: a ? a.nummer : null }) : null;
-  }, [schirm, checklistenGruppe, weeks, aktenRegister, projekte]);
+    return bund ? checklisteEntwurf(bund, { akte: a ? a.nummer : null, verbrauchIndex: matQuelle ? verbrauchIndexFuer(bund, weeks, matQuelle) : null }) : null;
+  }, [schirm, checklistenGruppe, weeks, aktenRegister, projekte, matQuelle]);
   const checklisteNachgefuehrt = useRef("");
   useEffect(() => {
     if (!kannEntwurfLegen || !checklisteLive || !checklistenKette || !checklistenKette.length) return;
@@ -473,8 +473,10 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   const checklistenPruefungen = useMemo(() => {
     const a = aktenRegister && checklistenGruppe
       ? (checklisteAbgleich(aktenRegister, checklistenGruppe, projekte).akte || null) : null;
-    return a && a.pruefungen && typeof a.pruefungen === "object" ? a.pruefungen : null;
-  }, [aktenRegister, checklistenGruppe, projekte]);
+    // 27.10.2026 — les coches de CETTE A-Nummer seulement (pruefungenDerAnr).
+    return a && a.pruefungen && typeof a.pruefungen === "object"
+      ? pruefungenDerAnr(a.pruefungen, gewaehlteAnr, { einzigeAnr: !!anrAuswahl && anrAuswahl.anrs.length === 1 }) : null;
+  }, [aktenRegister, checklistenGruppe, projekte, gewaehlteAnr, anrAuswahl]);
   const punktLaeuft = useRef(false);
   //  Le geste est SYNCHRONE et avale sa promesse lui-même, comme ses frères :
   //  le `geste()` de l'écran est synchrone, un rejet d'`async` lui échapperait
@@ -489,7 +491,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
       return;
     }
     punktLaeuft.current = true;
-    aktenRepository.punktGeprueft(a.nummer, schluessel, geprueft, { drole, schreibRechte, akteur })
+    aktenRepository.punktGeprueft(a.nummer, pruefSchluessel(gewaehlteAnr, schluessel), geprueft, { drole, schreibRechte, akteur })
       .then(() => { sag(geprueft ? tt("Punkt abgezeichnet") : tt("Prüfung zurückgenommen")); })
       .catch((e) => sag(tt(schreibFehlerText(e)), "err"))
       .finally(() => { punktLaeuft.current = false; });
@@ -584,11 +586,11 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   // disant « dieses Dokument gibt es nicht » alors qu'il existe. Le gabarit
   // se relit donc par le modèle du document qu'on lui passe — pour la branche
   // DOKUMENT c'est exactement `dokGabarit`, rien ne change pour elle.
-  const gabaritVon = (dok) => (dok ? gabaritFuerDokument(dok) : null);
+  const gabaritVon = (dok) => (dok ? gabaritFuerDokument(dok) : null); const pruefungenFuer = (dok) => { if (!dok || dok.vorlage !== CHECKLISTE_VORLAGE) return null; const a = aktenRegister && checklistenGruppe ? (checklisteAbgleich(aktenRegister, checklistenGruppe, projekte).akte || null) : null; return a && a.pruefungen && typeof a.pruefungen === "object" ? pruefungenDerAnr(a.pruefungen, dok.anr || gewaehlteAnr, { einzigeAnr: !!anrAuswahl && anrAuswahl.anrs.length === 1 }) : null; }; // R34 : Note 29 — les coches de SA Checkliste vont sur le PDF
   const pdfErzeugen = async (dok, gab = null) => {
     const g = gab || gabaritVon(dok);
     const plan = await messeDokumentPdf(g, dok);
-    const datei = await dokumentPdfDatenUrl(g, dok, { plan });
+    const datei = await dokumentPdfDatenUrl(g, dok, { plan, pruefungen: pruefungenFuer(dok) });
     return { plan, datei };
   };
   const herunterladenGeste = async (id) => {
@@ -624,7 +626,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     const dok = dokVon(id);
     const gab = gabaritVon(dok);
     if (!dok || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };
-    await dokumentPdfDrucken(gab, dok);
+    await dokumentPdfDrucken(gab, dok, { pruefungen: pruefungenFuer(dok) });
     return null;
   };
   const teilenGeste = async (id, { tel = "" } = {}) => {
@@ -939,7 +941,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
                « Akte anlegen » s'affiche pour les quatorze, et le dépôt au
                Postfach pour qui écrit les documents. */
             dokumente={checklistenKette} darfSchreiben={kannSchreiben || kannAkteAnlegen || kannPunktPruefen}
-            pruefungen={checklistenPruefungen}
+            pruefungen={checklistenPruefungen} material={matQuelle}
             onPunktGeprueft={kannPunktPruefen ? punktPruefen : undefined}
             onAkteAnlegen={kannAkteAnlegen ? akteAnlegen : undefined}
             onEntwurfSpeichern={kannEntwurfLegen ? entwurfLegen : undefined}

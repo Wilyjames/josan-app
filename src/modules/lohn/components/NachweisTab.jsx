@@ -23,7 +23,7 @@ import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, azkJournalFuer, azk
 import { azkKorrekturRepository, azkKorrekturenFuer, AZK_KORREKTUR_KEY } from "../azk.js";
 // BEFUND LNS-005 : l'étiquette de la ligne VMA vit à UN endroit — le PDF et cet
 // écran la demandent, ils ne la recopient pas (gabarit pur, pas nachweisPdf.js).
-import { vmaLabel } from "../nachweisVorlage.js";
+import { vmaLabel, mindestLabel } from "../nachweisVorlage.js";
 
 const NACHWEIS_KEY = "state:nachweis"; // { `${maId}|${monat}`: { azkVormonat, autor?, datum?, grund? } }
 const fh = (h) => (h ? (Math.round(h * 100) / 100).toLocaleString("de-DE") : "—");
@@ -436,7 +436,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                       <td className="r tnum" data-lbl={tt("Summe")}>{x.summe ? euro(x.summe) : "—"}</td></tr>);
                   })}
                   <tr><td className="b" data-lbl={tt("Funktion")}>{tt("Lohnkosten-Std. + Zulagen")}</td><td /><td />
-                    <td className="r tnum b" data-lbl={tt("Summe")}>{euro(n.lohnkosten.stdUndZulagen)}</td></tr>
+                    <td className="r tnum b" data-lbl={tt("Summe")}>{euro(n.lohnkosten.stdUndZulagen)}</td></tr>{n.lohnkosten.mindest ? (<tr><td data-lbl={tt("Funktion")}>{mindestLabel(n.lohnkosten)}</td><td /><td /><td className="r tnum" data-lbl={tt("Summe")}>{euro(n.lohnkosten.mindest)}</td></tr>) : null}
                   {/* BEFUND LNS-005 : la MÊME étiquette qu'au PDF (`vmaLabel`),
                       donc la même vérité sur les deux surfaces — en régime
                       « hinweis » la ligne s'annonce comme information et le
