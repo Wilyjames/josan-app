@@ -27,7 +27,7 @@ import { useLeitstand } from "../../kraftstoff/hooks.js";
 // 26.10.2026 : `istGenehmigt`/`betragDerAnfrage` ne servaient qu'au second comptage des Besondere Fahrten (retiré, voir useRentabilitaet).
 import { kostenKategorieLabel } from "../../verwaltung/logic.js";
 import { useStatistik } from "../hooks.js";
-import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon } from "../lohnkosten.js"; import { rentabilitaetGesamt, lohnDatenFehlenIn, mitFirmenSeaue, mitLohnAgregat } from "../firmenkosten.js"; import { useFirmenQuellen } from "../firmenQuellen.js";
+import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon } from "../lohnkosten.js"; import { rentabilitaetGesamt, lohnDatenFehlenIn, mitFirmenSeaue, mitLohnAgregat } from "../firmenkosten.js"; import { useFirmenQuellen } from "../firmenQuellen.js"; import { DEFIZIT_SEL } from "../wirtschaft.js";
 // La garde du mois clos — la MÊME fonction que la porte, jamais une copie.
 // `statistikRepository` (04.09, ronde 7) : la reprise EN MASSE et le journal
 // du Leistungszeitraum passent par la porte, pas par un geste d'écran.
@@ -67,7 +67,7 @@ import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/e
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
 import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
 import { exEuro, dateiName, FARBEN } from "../../../lib/export/brand.js";
-import { DROLE_LABEL, darfSchreiben } from "../../../lib/roles.js";
+import { DROLE_LABEL, darfSchreiben, siehtLohnJePerson } from "../../../lib/roles.js";
 import { herkunftText } from "../../../lib/herkunft.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { normFin, isRegStorno, registerNummern } from "../../../lib/geld.js";
@@ -86,7 +86,7 @@ function erstelltVonZeile(drole) {
 const zahl = (s) => (clean(String(s)) === "" ? null : parseFloat(String(s).replace(",", ".")));
 const eur = (x) => euro(Math.round((+x || 0) * 100) / 100);
 const tag = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
-const DEFIZIT_SEL = "statistik:defizit:baustelle";
+// 27.10.2026 : DEFIZIT_SEL — une seule clé, celle que l'écran Wirtschaft lit, importée telle quelle de ../wirtschaft.js (l. 30)
 
 // 04.09.2026 · S76, bord (3) — la periode choisie SURVIT au rechargement.
 // La regle (que garder, sur quoi retomber) vit dans le moteur ; l'ecran ne
@@ -1152,7 +1152,12 @@ export function RentabilitaetTab({ ctx, goto }) {
     if (periode === "monat") return { von: iso(new Date(d.getFullYear(), d.getMonth(), 1)), bis: iso(new Date(d.getFullYear(), d.getMonth() + 1, 0)) };
     return { von: `${d.getFullYear()}-01-01`, bis: `${d.getFullYear()}-12-31` };
   };
+  // 27.10.2026 — Inhaber-QCM « Verdienst € je Person nur master / chefin /
+  // lohn » : ce fichier porte le Bruttolohn de CHAQUE Mitarbeiter nommé. Le
+  // bouton ne paraît que pour ces trois profils, et la porte refuse aussi.
+  const lohnJePerson = siehtLohnJePerson(ctx.drole);   // W4 → hatRecht('sonder.verdienst_je_person')
   const datevLohn = () => {
+    if (!lohnJePerson) return;
     try {
       const G = buildGeld(ctx.data, normFin(ctx.fin), { fuelwk: ctx.fuelwk || {}, rechnreg: ctx.rechnreg, ist: ctx.ist });
       const perName = {};
@@ -1225,7 +1230,7 @@ export function RentabilitaetTab({ ctx, goto }) {
                 le texte allemand : c'est donc « Récap » que lisait le Statistiker.
                 Le mot de la maison pour la même chose est « Übersicht », employé
                 partout ailleurs. */}
-            <button className="btn" onClick={datevLohn} title={tt("DATEV Lohn-Übersicht je Mitarbeiter (Stunden & Bruttolohn)")}>{tt("DATEV Lohn")}</button>
+            {lohnJePerson && <button className="btn" onClick={datevLohn} title={tt("DATEV Lohn-Übersicht je Mitarbeiter (Stunden & Bruttolohn)")}>{tt("DATEV Lohn")}</button>}
           </div>
         </div>
         <div className="sec-b">
@@ -1812,7 +1817,7 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
 
 // ============================================================
 //  4) DEFIZIT-ANALYSE — mesures + chiffres (Wortlaut §20)
-// ============================================================
+// eslint-disable-next-line no-unused-vars -- 27.10.2026 : plus monté (voir `view === "defizit"`) ; le corps reste pour que les lignes citées par les registres ne bougent pas
 function DefizitTab({ ctx }) {
   const { res } = ctx.rentab;
   const zeilen = res.zeilen;
@@ -2069,7 +2074,7 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
   // fait disparaître le précédent oblige à rechercher ce qu'on lisait hier.
   if (view === "defizit")   return (<div data-anker="statistik.wirtschaft">
     <Wirtschaft ctx={ctx} />
-    <DefizitTab ctx={ctx} />
+    {/* 27.10.2026 · ORDRE DE WILFRID (« rien ne doit être redondant », choix « retirer l'ancien ») : `DefizitTab` n'est plus monté sous Wirtschaft — le détail par poste vit en ④, la liste des déficits au Wirtschafts-Cockpit, et la Baustelle de « Analysieren » est lue par Wirtschaft. */}
   </div>);
   return <RentabilitaetTab ctx={ctx} goto={goto} />;
 }

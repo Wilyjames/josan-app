@@ -7,7 +7,9 @@ import { umgebungVonHost } from "./lib/umgebung.js"; import { nullZeilenIstRefus
 import { kanalStatusLeser, kanalAbsichtlichSchliessen } from "./lib/kanalstatus.js";
 // S70 (05.09) — le geste que `signOut()` refuse de faire précisément quand on
 // en a besoin. Module-feuille sans aucun import, lui aussi (n°98).
-import { sitzungsSchluessel, sitzungMagazinLeeren } from "./lib/sitzungsmagazin.js";
+import { sitzungsSchluessel, sitzungMagazinLeeren } from "./lib/sitzungsmagazin.js"; import { tabellenSchluessel, ueberTabellenLesen } from "./data/kvTabellenLesen.js"; let leseModus = null; import("./data/backendFlag.js").then((m) => { leseModus = m.modusFuer; }).catch((e) => console.warn("[w4-lesen] backendFlag nicht ladbar — alles bleibt beim KV", e));   // 27.10.2026 W4 Lese-Umstellung : les clés miroitées se relisent par leurs tables (read_from["kvs:<d>"]) ; backendFlag par import dynamique (n°98) ; ligne neutre : supabase.js est cité par numéro de ligne (LAUF 4)
+// W4 (27.10.2026) — la part du Mitarbeiter des clés partagées (lib/kvEigen.js). Module-feuille sans import (n°98).
+import { eigenSchluessel, eigenGedaechtnis, eigenLesen, eigenSchreiben } from "./lib/kvEigen.js";
 
 // ------------------------------------------------------------
 //  UN SEUL BUILD, DEUX MONDES (10.09.2026).
@@ -196,19 +198,28 @@ export function sitzungOertlichSchliessen() {
 //  passent par le nom, et non plus par `window.storage`, pour qu'il reste
 //  cohérent avec lui-même même quand il n'est pas celui qui est exposé.
 // ------------------------------------------------------------
+// W4 (27.10.2026) — la part d'une clé partagée que la RLS cache (lib/kvEigen.js).
+const eigenGelesen = eigenGedaechtnis();
+async function eigenTeil(key, sig) {
+  if (!eigenSchluessel(key)) return null;
+  const t = await eigenLesen(supabase, key, { abbruch: (q) => mitAbbruch(q, sig), mitStatus });
+  if (t) eigenGelesen.merken(aktuellesKonto, key); else eigenGelesen.vergessen(aktuellesKonto, key);
+  return t;
+}
 const SUPABASE_SPEICHER = {
   /** Le compte connecté MAINTENANT (id de session), ou null. Lu par la file
    *  hors ligne de `storage.js` pour signer chaque saisie. Synchrone : une
    *  écriture ne peut pas attendre un aller-retour d'authentification. */
   kontoId() { return aktuellesKonto; },
   // Lire une clé -> { value, version, da } ou null
-  async get(key, _frisch, opts) { const sig = opts && opts.signal;   // 26.10.2026 W2 S03 — la borne de lecture coupe aussi le fetch
+  async get(key, _frisch, opts) { const sig = opts && opts.signal; if (tabellenSchluessel([key], leseModus).length) { const ueber = await ueberTabellenLesen(supabase, [key], sig); if (ueber && ueber[key]) { if (ueber[key].version != null) versionSpalteDa = true; return ueber[key].da ? ueber[key] : null; } }   // 26.10.2026 W2 S03 — la borne de lecture coupe aussi le fetch ; 27.10.2026 W4 : la porte remplace app_state (même requête, même forme, version du KV → le CAS de set() s'arme) ; refusée ou sans réponse : app_state
     if (versionSpalteDa !== false) {
       const { data, error, status } = await mitAbbruch(supabase
         .from("app_state").select("value,version").eq("key", key), sig).maybeSingle();
       if (!error) {
         versionSpalteDa = true;
-        return data ? { value: data.value, version: data.version, da: true } : null;
+        if (data) { eigenGelesen.vergessen(aktuellesKonto, key); return { value: data.value, version: data.version, da: true }; }
+        return eigenTeil(key, sig);   // W4 : ligne cachée → la part, pour les clés partagées seulement
       }
       if (!OHNE_SPALTE(error)) throw mitStatus(error, status);
       versionSpalteDa = false;      // base pas encore migrée : on continue sans
@@ -216,7 +227,7 @@ const SUPABASE_SPEICHER = {
     const { data, error, status } = await mitAbbruch(supabase
       .from("app_state").select("value").eq("key", key), sig).maybeSingle();
     if (error) throw mitStatus(error, status);
-    return data ? { value: data.value, version: null, da: true } : null;
+    return data ? { value: data.value, version: null, da: true } : eigenTeil(key, sig);
   },
 
   // ----------------------------------------------------------
@@ -251,10 +262,10 @@ const SUPABASE_SPEICHER = {
   // sans colonne `version`. Le plafond (`VIELE_MAX`) tient l'URL courte.
   VIELE_MAX: 60,
   async getViele(keys, opts) { const sig = opts && opts.signal;   // W2 S03
-    const liste = [...new Set((Array.isArray(keys) ? keys : []).filter((k) => typeof k === "string" && k))];
+    let liste = [...new Set((Array.isArray(keys) ? keys : []).filter((k) => typeof k === "string" && k))];
     if (!liste.length) return {};
     if (liste.length > SUPABASE_SPEICHER.VIELE_MAX) throw new Error("getViele : trop de clefs (" + liste.length + ")");
-    const aus = {};
+    const aus = {}; const tk = tabellenSchluessel(liste, leseModus); const ueber = tk.length ? await ueberTabellenLesen(supabase, tk, sig) : null; if (ueber) { if (Object.values(ueber).some((z) => z.version != null)) versionSpalteDa = true; for (const [k, z] of Object.entries(ueber)) if (z.da) aus[k] = z; liste = liste.filter((k) => !(k in ueber)); if (!liste.length) return aus; }   // 27.10.2026 W4 : les clés miroitées par la porte, en une requête ; refusées et le reste : app_state
     if (versionSpalteDa !== false) {
       const { data, error, status } = await mitAbbruch(supabase
         .from("app_state").select("key,value,version").in("key", liste), sig);
@@ -263,6 +274,7 @@ const SUPABASE_SPEICHER = {
         for (const z of Array.isArray(data) ? data : []) {
           if (z && typeof z.key === "string") aus[z.key] = { value: z.value, version: z.version, da: true };
         }
+        for (const k of liste) if (!aus[k] && eigenSchluessel(k)) { const t = await eigenTeil(k, sig); if (t) aus[k] = t; }   // W4
         return aus;
       }
       if (!OHNE_SPALTE(error)) throw mitStatus(error, status);
@@ -325,6 +337,9 @@ const SUPABASE_SPEICHER = {
    *  inconnue → écriture inconditionnelle (comportement d'avant).
    *  Lève { kollision: true } quand quelqu'un a écrit entre-temps ; un refus de droit (42501) quand la RLS a filtré la ligne (T6-S, lib/nullZeilenRefus.js). */
   async set(key, value, erwartung) {
+    // W4 (27.10.2026) — une clé lue « en part » par CE compte s'écrit en part :
+    // le serveur fond ce que l'écran a construit dans la valeur complète.
+    if (eigenGelesen.hat(aktuellesKonto, key)) return eigenSchreiben(supabase, key, value, erwartung, { mitStatus });
     // ----------------------------------------------------------
     //  05.09.2026 · S97 — LA COLLISION SAVAIT DIRE « NON », PAS DIRE
     //  CONTRE QUOI.

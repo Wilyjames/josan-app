@@ -18,7 +18,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
-import { verlaufListe, verlaufArchiv, gedeckteTage } from "../../../lib/verlauf.js"; import { archivStandNur } from "../../../lib/verlauf.js";   // OPT-02 : le COMPTE de l'archive sans lire l'archive — en SECOND import, pour laisser mot pour mot la citation de n192-die-woche-nannte-ihre-tage-nicht.test.js
+import { verlaufListe, verlaufArchiv, gedeckteTage } from "../../../lib/verlauf.js"; import { gehaltMaskieren } from "../lohnMaske.js"; import { archivStandNur, verlaufAkteur } from "../../../lib/verlauf.js";   // OPT-02 : le COMPTE de l'archive sans lire l'archive — en SECOND import, pour laisser mot pour mot la citation de n192-die-woche-nannte-ihre-tage-nicht.test.js
 import { berlinZeit, berlinDatum, DAYS, isoDay, heuteIso, monthKey } from "../../../lib/dates.js";
 // 05.09.2026 · S69 — les bornes de calendrier d'une période nommée.
 import { verlaufSpanne, isoWochenWert } from "../zeitraum.js";
@@ -289,8 +289,10 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
 
   // §12.3 — une entrée corrigée reste lisible telle qu'elle a été écrite,
   // mais elle porte le renvoi vers sa correction. On ne réécrit rien.
-  const quelle = useMemo(() => mitKorrekturen(mitArchiv ? [...alle, ...archiv] : alle),
-    [alle, archiv, mitArchiv]);
+  // 27.10.2026 — Inhaber-QCM : le Fixgehalt d'une personne se tait hors master / chefin / lohn (lohnMaske.js).
+  const drole = (verlaufAkteur() || {}).drole || "";
+  const quelle = useMemo(() => mitKorrekturen(mitArchiv ? [...alle, ...archiv] : alle).map((e) => gehaltMaskieren(e, drole)),
+    [alle, archiv, mitArchiv, drole]);
 
   // §12.3 — la correction. Elle n'efface RIEN : elle ajoute une entrée qui
   // pointe l'ancienne et fige ce qu'elle disait. Réservée à ceux qui

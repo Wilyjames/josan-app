@@ -1,6 +1,9 @@
 // ============================================================
 //  27.10.2026 · W2 STUFE D — LES BINAIRES `file:*` ET `foto:*` VERS SUPABASE
 //  STORAGE, COUPÉ PAR DÉFAUT.
+//  27.10.2026 · W4 STORAGE — l'objet EST la valeur KV, sa fraîcheur se juge
+//  par l'EMPREINTE serveur (et non plus par la version), la lecture passe par
+//  des URL signées EN LOT, avec cache.
 //
 //  POURQUOI ICI, ET PAS DANS `files.js`/`fotoLader.js`. Les binaires ne
 //  passent pas tous par `saveFile`/`getFile` : `ln/repository.js`,
@@ -12,36 +15,56 @@
 //  On l'enveloppe là, pour ces deux familles seulement : `files.js`,
 //  `fotoLader.js`, l'index (`state:fileindex`), les versions, la file hors
 //  ligne et le compare-and-swap de `storage.js` restent MOT POUR MOT ceux
-//  d'aujourd'hui.
+//  d'aujourd'hui. Inventaire des points de dépôt : docs/W4-STORAGE.md.
 //
-//  LE SCHALTER (`app_config.read_from.dateien`, une valeur par monde — chaque
-//  projet Supabase a son app_config) :
+//  LE SCHALTER (`app_config.read_from.dateien`, une valeur par monde) :
 //    · `kv` (défaut, et toute valeur inconnue) : rien ne change, l'enveloppe
 //      appelle l'adaptateur tel quel.
-//    · `dual` : l'écriture va au KV (la source, avec sa version) PUIS l'objet
-//      est déposé dans le bucket. La lecture reste au KV.
+//    · `dual` : l'écriture va au KV (la source) PUIS la valeur est déposée
+//      dans le bucket. La lecture reste au KV.
 //    · `storage` : même écriture ; la lecture prend l'objet du bucket QUAND
-//      il porte la version que le KV annonce (`kopf`, quelques octets), sinon
-//      elle retombe sur le KV. Un objet en retard (écrit avant un retour à
-//      `kv`, dépôt tombé) ne se lit donc jamais.
-//  Le KV n'est NI vidé NI remplacé par un pointeur : le retour à `kv` est
-//  immédiat et sans perte. Sortir les octets du KV est l'étape suivante, et
-//  elle se décide à part (KV-PLAN, « Stufe D »).
+//      son sha256 est celui que le serveur tient pour la clé
+//      (`kv_dateien_stand`, migration 20261027104400, tenue par déclencheur
+//      dans la transaction de l'écriture KV), sinon elle retombe sur le KV.
+//
+//  W4 (27.10.2026) · POURQUOI L'EMPREINTE ET PLUS LA VERSION. L'écriture
+//  inconditionnelle de l'adaptateur (`upsert` : tout `file:<id>` neuf, toute
+//  clé pas encore lue dans l'onglet) change la valeur SANS changer `version`.
+//  Un dépôt au bucket tombé — ou un poste resté en `kv` — laissait l'ancien
+//  contenu au bucket sous la même version : Stufe D l'aurait servi. Un
+//  contenu dont l'empreinte n'est pas celle du serveur ne se sert JAMAIS.
 //
 //  L'OBJET. Nom = la clé KV elle-même (`file:<id>`, `foto:<id>`,
 //  `demo:file:<id>`…) : la policy du bucket juge le nom par les mêmes
-//  fonctions que la RLS de app_state (migration 20261027030000). Contenu =
-//  `{"v": <version KV>, "wert": <la valeur KV>}` en JSON : sans perte, et la
-//  version dit si l'objet est à jour. Une clé dont le nom sortirait des
-//  caractères admis par Storage reste au KV seul (`dateiSchluessel`).
-//  Effacer (`sSet(key, null)`, Art. 17) dépose `wert: null` : le contenu
-//  quitte le bucket comme il quitte le KV, sans policy DELETE.
+//  fonctions que la RLS de app_state (migration 20261027030000). Contenu = la
+//  valeur KV TELLE QUELLE (le texte JSON, octet pour octet) : l'empreinte se
+//  compare sans rien reconstruire. Un objet Stufe D (`{v, wert}`) n'a pas la
+//  bonne empreinte : il se lit au KV et l'übernahme le redépose.
+//  Effacer (`sSet(key, null)`, Art. 17) dépose `null` : le contenu quitte le
+//  bucket comme il quitte le KV, sans policy DELETE.
 //
-//  Module FEUILLE : aucun import. Le client Storage et le mode sont injectés.
+//  LA LECTURE (`storage`), pour N clés : UNE requête d'empreintes, UNE
+//  signature en lot pour les URL qui manquent au cache (`createSignedUrls`,
+//  10 min), puis les octets par groupes de six ; un contenu déjà vu sous la
+//  même empreinte sort du cache sans réseau. Tout écart — empreinte autre,
+//  objet absent, réseau tombé, signature refusée — retombe sur le KV pour CES
+//  clés-là : jamais un écran vide, jamais un contenu en retard.
+//
+//  UN DÉPÔT TOMBÉ (hors ligne, 5xx) ne fait pas tomber l'écriture : le KV
+//  reste la source. La clé est notée (`NACHHOLEN`, aussi dans localStorage) et
+//  redéposée au retour du réseau ou à l'écriture suivante.
+//
+//  Module FEUILLE : aucun import. Client Storage, empreintes et mode injectés.
 // ============================================================
 
 export const DATEIEN_BUCKET = "kv-dateien";
 export const DATEIEN_MODI = Object.freeze(["kv", "dual", "storage"]);
+export const URL_GUELTIG_S = 600;          // durée d'une URL signée
+const URL_RESERVE_MS = 60_000;             // une URL qui expire dans moins d'une minute est re-signée
+const CACHE_MAX_BYTES = 16 * 1024 * 1024;  // contenus gardés en mémoire (caractères), par empreinte
+const STAND_MAX = 60;                      // clés par requête d'empreintes (URL courte, comme VIELE_MAX)
+const NACHHOLEN_KEY = "josan:dateien:nachholen";
+const NACHHOLEN_MAX = 200;
 const SCHLUESSEL = /^(demo:)?(file|foto):[A-Za-z0-9_!.*'() &$@=;:+,?-]{1,900}$/;
 
 /** Cette clé a-t-elle sa copie dans le bucket ? */
@@ -55,19 +78,17 @@ export function dateienModusAus(konfig) {
   return DATEIEN_MODI.includes(w) ? w : "kv";
 }
 
-/** Le contenu de l'objet pour une valeur KV (texte JSON) et sa version. */
-export function objektInhalt(valueText, version) {
-  const wert = valueText == null ? null : JSON.parse(valueText);
-  return JSON.stringify({ v: version == null ? null : Number(version), wert });
+/** Le texte déposé pour une valeur KV : la valeur elle-même (`null` pour une ligne vide). */
+export function objektText(valueText) {
+  return valueText == null ? "null" : String(valueText);
 }
 
-/** Relit un objet : `{ v, value }` (value = texte KV) ou null si illisible. */
-export function objektLesen(text) {
-  try {
-    const o = JSON.parse(text);
-    if (!o || typeof o !== "object" || !("wert" in o)) return null;
-    return { v: o.v == null ? null : Number(o.v), value: o.wert == null ? null : JSON.stringify(o.wert) };
-  } catch { return null; }
+/** sha256 hexadécimal des octets UTF-8 d'un texte (WebCrypto ; null sans lui). */
+export async function sha256Hex(text) {
+  const c = globalThis.crypto && globalThis.crypto.subtle;
+  if (!c) return null;
+  const d = await c.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(d), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
 const GLEICHZEITIG = 6;
@@ -75,46 +96,158 @@ async function inGruppen(liste, fn) {
   for (let i = 0; i < liste.length; i += GLEICHZEITIG) await Promise.all(liste.slice(i, i + GLEICHZEITIG).map(fn));
 }
 
+function lokalLesen(ls) {
+  try { const a = JSON.parse((ls && ls.getItem(NACHHOLEN_KEY)) || "[]"); return Array.isArray(a) ? a.filter(dateiSchluessel) : []; }
+  catch { return []; }
+}
+function lokalSchreiben(ls, set) {
+  try { if (ls) { if (set.size) ls.setItem(NACHHOLEN_KEY, JSON.stringify([...set])); else ls.removeItem(NACHHOLEN_KEY); } }
+  catch { /* stockage local plein ou interdit : la mémoire suffit pour cet onglet */ }
+}
+
 /**
  *  Enveloppe `get`, `getViele` et `set` de l'adaptateur pour les clés
- *  `file:`/`foto:`. `bucket()` rend le client Storage du bucket
- *  (`supabase.storage.from(DATEIEN_BUCKET)`), `modus()` le mode courant,
- *  `versionen(keys)` la version KV des lignes qui EXISTENT (`{ key: version }`,
- *  sans leur valeur ; une clé sans ligne n'y est pas). Idempotent : un second appel ne double pas.
+ *  `file:`/`foto:`.
+ *   · `bucket()` : le client Storage du bucket (`supabase.storage.from(…)`),
+ *     dont `upload` et `createSignedUrls` ;
+ *   · `modus()` : le mode courant ;
+ *   · `stand(keys)` : `{ key: { version, sha256 } }` pour les clés qui
+ *     EXISTENT au KV et que ce compte peut lire (`kv_dateien_stand`) ; lève
+ *     si la table manque — l'enveloppe lit alors le KV ;
+ *   · `holen(url, {signal})` : le texte derrière une URL signée (fetch) ;
+ *   · `hash(text)` : sha256 hexadécimal (WebCrypto par défaut).
+ *  Idempotent : un second appel ne double pas.
  */
-export function dateienAnbinden(speicher, { bucket, modus, versionen, warn = console.warn } = {}) {
+export function dateienAnbinden(speicher, {
+  bucket, modus, stand, holen = standardHolen, hash = sha256Hex, warn = console.warn,
+  localStorage: ls = (typeof window !== "undefined" ? safeLs() : null), jetzt = () => Date.now(),
+  onlineQuelle = (typeof window !== "undefined" ? window : null),
+} = {}) {
   if (!speicher || speicher.__dateien) return speicher;
   const orig = { get: speicher.get, getViele: speicher.getViele, set: speicher.set };
-  const m = () => { try { return DATEIEN_MODI.includes(modus()) ? modus() : "kv"; } catch { return "kv"; } };
+  const m = () => { try { const w = modus(); return DATEIEN_MODI.includes(w) ? w : "kv"; } catch { return "kv"; } };
+  const zaehler = { ausBucket: 0, ausKv: 0, cacheTreffer: 0, signiert: 0, signierRunden: 0, abgelegt: 0, ablageFehler: 0, nachgeholt: 0 };
+  const urlCache = new Map();          // key → { url, bis }
+  const inhaltCache = new Map();       // sha256 → texte (ordre d'insertion = LRU)
+  let cacheBytes = 0;
+  const nachholen = new Set(lokalLesen(ls));
 
-  const ablegen = async (key, valueText, version) => {
+  const merken = (sha, text) => {
+    if (!sha || text.length > CACHE_MAX_BYTES / 4) return;
+    if (inhaltCache.has(sha)) { inhaltCache.delete(sha); inhaltCache.set(sha, text); return; }
+    inhaltCache.set(sha, text); cacheBytes += text.length;
+    for (const [k, t] of inhaltCache) { if (cacheBytes <= CACHE_MAX_BYTES) break; inhaltCache.delete(k); cacheBytes -= t.length; }
+  };
+  const ausCache = (sha) => {
+    if (!sha || !inhaltCache.has(sha)) return null;
+    const t = inhaltCache.get(sha); inhaltCache.delete(sha); inhaltCache.set(sha, t); return t;
+  };
+
+  const ablegen = async (key, valueText) => {
     try {
-      const inhalt = objektInhalt(valueText, version);
-      const { error } = await bucket().upload(key, new Blob([inhalt], { type: "application/json" }),
+      const text = objektText(valueText);
+      const { error } = await bucket().upload(key, new Blob([text], { type: "application/json" }),
         { upsert: true, contentType: "application/json" });
       if (error) throw error;
-    } catch (e) { warn("[dateien] Ablage im Bucket fehlgeschlagen — der KV bleibt die Quelle:", key, e && e.message); }
+      zaehler.abgelegt += 1;
+      urlCache.delete(key);
+      if (nachholen.delete(key)) lokalSchreiben(ls, nachholen);
+      return true;
+    } catch (e) {
+      zaehler.ablageFehler += 1;
+      if (nachholen.size < NACHHOLEN_MAX || nachholen.has(key)) { nachholen.add(key); lokalSchreiben(ls, nachholen); }
+      warn("[dateien] Ablage im Bucket fehlgeschlagen — der KV bleibt die Quelle, wird nachgeholt:", key, e && e.message);
+      return false;
+    }
   };
-  const holen = async (key) => {
-    try {
-      const { data, error } = await bucket().download(key);
-      if (error || !data) return null;
-      return objektLesen(await data.text());
-    } catch { return null; }
+
+  // Les dépôts en attente : relus au KV (la source), redéposés. Un seul passage à la fois.
+  let nachholLauf = null;
+  const nachholenLaufen = () => {
+    if (nachholLauf || !nachholen.size || m() === "kv") return nachholLauf;
+    nachholLauf = (async () => {
+      for (const key of [...nachholen]) {
+        let z;
+        try { z = await orig.get.call(speicher, key, true); } catch { break; }   // toujours hors ligne : on réessaiera
+        if (!z) { nachholen.delete(key); continue; }                           // la clé n'existe plus : rien à déposer
+        if (await ablegen(key, z.value)) zaehler.nachgeholt += 1; else break;
+      }
+      lokalSchreiben(ls, nachholen);
+    })().finally(() => { nachholLauf = null; });
+    return nachholLauf;
+  };
+  try { if (onlineQuelle && onlineQuelle.addEventListener) onlineQuelle.addEventListener("online", () => { nachholenLaufen(); }); }
+  catch { /* pas de DOM */ }
+
+  // Les URL signées qui manquent, EN UNE requête pour toutes les clés.
+  const urlsFuer = async (keys) => {
+    const t = jetzt();
+    const fehlt = keys.filter((k) => { const u = urlCache.get(k); return !u || u.bis - URL_RESERVE_MS <= t; });
+    if (fehlt.length) {
+      zaehler.signierRunden += 1;
+      const { data, error } = await bucket().createSignedUrls(fehlt, URL_GUELTIG_S);
+      if (error) throw error;
+      for (const z of Array.isArray(data) ? data : []) {
+        if (z && z.path && z.signedUrl && !z.error) { urlCache.set(z.path, { url: z.signedUrl, bis: t + URL_GUELTIG_S * 1000 }); zaehler.signiert += 1; }
+      }
+    }
+    const aus = {};
+    for (const k of keys) { const u = urlCache.get(k); if (u) aus[k] = u.url; }
+    return aus;
+  };
+
+  // Le cœur de la lecture `storage` : { treffer: { key: zeile }, nachKv: [keys] }.
+  const ausBucket = async (keys, opts) => {
+    const st = {};                                // lève → l'appelant lit le KV
+    for (let i = 0; i < keys.length; i += STAND_MAX) Object.assign(st, await stand(keys.slice(i, i + STAND_MAX)));
+    const treffer = {}, nachKv = [], zuHolen = [];
+    for (const k of keys) {
+      const s = st[k];
+      if (!s) continue;                           // absente au KV (ou illisible pour ce compte) : absente
+      if (!s.sha256) { nachKv.push(k); continue; }
+      const c = ausCache(s.sha256);
+      if (c != null) { zaehler.cacheTreffer += 1; treffer[k] = { value: c, version: s.version, da: true }; continue; }
+      zuHolen.push(k);
+    }
+    if (zuHolen.length) {
+      let urls = {};
+      try { urls = await urlsFuer(zuHolen); } catch { urls = {}; }
+      await inGruppen(zuHolen, async (k) => {
+        const s = st[k];
+        try {
+          if (!urls[k]) throw new Error("ohne URL");
+          const text = await holen(urls[k], opts);
+          if (text == null || (await hash(text)) !== s.sha256) throw new Error("Empreinte");
+          merken(s.sha256, text);
+          treffer[k] = { value: text, version: s.version, da: true };
+        } catch { urlCache.delete(k); nachKv.push(k); }
+      });
+    }
+    zaehler.ausBucket += Object.keys(treffer).length;
+    return { treffer, nachKv };
+  };
+
+  // Les lectures isolées d'un même instant (une vignette par ligne : Material,
+  // Postfach, Chat) partent EN UN lot : une requête d'empreintes, une signature.
+  let fenster = null;
+  const imLos = (key) => {
+    if (!fenster) {
+      const f = { keys: new Set() };
+      fenster = f;
+      f.lauf = new Promise((r) => setTimeout(r, 16)).then(() => { if (fenster === f) fenster = null; return ausBucket([...f.keys]); });
+    }
+    fenster.keys.add(key);
+    return fenster.lauf;
   };
 
   speicher.get = async function get(key, frisch, opts) {
     if (m() !== "storage" || !dateiSchluessel(key)) return orig.get.call(speicher, key, frisch, opts);
-    let stand = null;
-    try { stand = await versionen([key]); } catch { stand = null; }
-    if (!stand) return orig.get.call(speicher, key, frisch, opts);
-    if (!(key in stand)) return null;                       // absente au KV : absente tout court
-    if (stand[key] == null) return orig.get.call(speicher, key, frisch, opts);   // version inconnue : le KV
-    const o = await holen(key);
-    if (!o || o.v == null || o.v !== Number(stand[key])) return orig.get.call(speicher, key, frisch, opts);
-    // Même forme que l'adaptateur : une ligne effacée (JSON `null`) EXISTE et
-    // porte sa version — la rendre absente fausserait le compare-and-swap.
-    return { value: o.value == null ? "null" : o.value, version: stand[key], da: true };
+    let r;
+    try { r = await imLos(key); } catch { zaehler.ausKv += 1; return orig.get.call(speicher, key, frisch, opts); }
+    if (r.treffer[key]) return r.treffer[key];   // une ligne effacée (`null`) EXISTE et garde sa version : le CAS en dépend
+    if (!r.nachKv.includes(key)) return null;    // absente au KV : absente tout court
+    zaehler.ausKv += 1;
+    return orig.get.call(speicher, key, frisch, opts);
   };
 
   speicher.getViele = async function getViele(keys, opts) {
@@ -123,26 +256,33 @@ export function dateienAnbinden(speicher, { bucket, modus, versionen, warn = con
     if (!datei.length) return orig.getViele.call(speicher, keys, opts);
     const rest = liste.filter((k) => !dateiSchluessel(k));
     const aus = rest.length ? await orig.getViele.call(speicher, rest, opts) : {};
-    let stand;
-    try { stand = await versionen(datei); } catch { stand = null; }
-    if (!stand) return { ...aus, ...(await orig.getViele.call(speicher, datei, opts)) };
-    const nachKv = [];
-    await inGruppen(datei.filter((k) => k in stand), async (k) => {
-      if (stand[k] == null) { nachKv.push(k); return; }
-      const o = await holen(k);
-      if (!o || o.v == null || o.v !== Number(stand[k])) { nachKv.push(k); return; }
-      aus[k] = { value: o.value == null ? "null" : o.value, version: stand[k], da: true };
-    });
-    if (nachKv.length) Object.assign(aus, await orig.getViele.call(speicher, nachKv, opts));
+    let r;
+    try { r = await ausBucket(datei, opts); } catch { r = null; }
+    if (!r) { zaehler.ausKv += datei.length; return { ...aus, ...(await orig.getViele.call(speicher, datei, opts)) }; }
+    Object.assign(aus, r.treffer);
+    if (r.nachKv.length) { zaehler.ausKv += r.nachKv.length; Object.assign(aus, await orig.getViele.call(speicher, r.nachKv, opts)); }
     return aus;
   };
 
   speicher.set = async function set(key, value, erwartung) {
     const r = await orig.set.call(speicher, key, value, erwartung);
-    if (m() !== "kv" && dateiSchluessel(key)) await ablegen(key, value, r && r.version != null ? r.version : null);
+    if (m() !== "kv" && dateiSchluessel(key)) {
+      if (await ablegen(key, value)) nachholenLaufen();
+    }
     return r;
   };
 
   Object.defineProperty(speicher, "__dateien", { value: true });
+  Object.defineProperty(speicher, "dateienStatus", {
+    value: () => ({ modus: m(), ...zaehler, nachholen: nachholen.size, urlCache: urlCache.size, cacheBytes }),
+  });
+  Object.defineProperty(speicher, "dateienNachholen", { value: () => nachholenLaufen() });
   return speicher;
 }
+
+async function standardHolen(url, opts) {
+  const r = await fetch(url, { signal: opts && opts.signal, cache: "default" });
+  if (!r.ok) return null;
+  return await r.text();
+}
+function safeLs() { try { return window.localStorage; } catch { return null; } }

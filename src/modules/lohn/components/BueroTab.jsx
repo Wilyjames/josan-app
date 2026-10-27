@@ -25,7 +25,7 @@ import { darfLohnsaetze } from "../../../lib/lohnsaetze.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 // Q25 (03.09.2026) : qui SAISIT les heures de bureau se lit dans la même
 // matrice — domaine « buero », posé dans roles.js le même matin.
-import { darfSchreiben } from "../../../lib/roles.js";
+import { darfSchreiben, siehtLohnJePerson } from "../../../lib/roles.js";
 // 17.09.2026 (bloc BE) : qui fait SORTIR un fichier de paie de la maison se lit
 // au même domaine que les quatre exports du Lohn-Monat — `lohn_export`, via la
 // lecture qui tient quand la matrice ignore encore le domaine (rechte.js).
@@ -189,7 +189,19 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   //  ------------------------------------------------------------
   const saetzeLesbar = !drole || darfLohnsaetze(drole);
   // Le bandeau ne cite plus `lohn.select` : ce n'est plus lui qui coupe.
-  const N392_HINWEIS = tt("Stundensätze bleiben der Lohnbuchhaltung vorbehalten — die Euro-Spalten der Verfolgung bleiben lesbar.");
+  const N392_HINWEIS = tt("Stundensätze bleiben der Lohnbuchhaltung vorbehalten — Euro je Mitarbeiter sehen nur Geschäftsführung, Administration und Lohnbuchhaltung.");
+  // ------------------------------------------------------------
+  //  27.10.2026 — INHABER-QCM ERSETZT Q16. « Verdienst € » je Person sehen
+  //  NUR master / chefin / lohn (`LOHN_JE_PERSON`, roles.js) ; l'option
+  //  « Einsatzleiter » n'a PAS été choisie. Les deux colonnes € de la
+  //  ventilation se ferment donc à tout autre profil — Einsatzleitung et QM
+  //  compris, photo du mois clos (📷) comprise. Les HEURES restent : on masque
+  //  le prix, pas le travail. `!drole` (banc, montage sans profil) reste le
+  //  repli de ce fichier.
+  // ------------------------------------------------------------
+  const euroJePerson = !drole || siehtLohnJePerson(drole);   // W4 → hatRecht('sonder.verdienst_je_person')
+  const NUR_LOHN_JE_PERSON = tt("Euro je Mitarbeiter: nur Geschäftsführung, Administration und Lohnbuchhaltung.");
+  const STRICH = <span className="fns" data-testid="buero-euro-gesperrt" title={NUR_LOHN_JE_PERSON}>—</span>;
   // CHOIX SECONDAIRE, LECTURE LA PLUS PRUDENTE (non tranché par Q16) : tant
   // que la migration n'a pas ouvert la lecture des montants à ce profil,
   // `rateFor` ne trouve aucun Grundlohn et rend 0. Écrire « 0,00 € » sur des
@@ -977,11 +989,11 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                           ⚠ {tt("Unbekannt")} · {z.maId}</span>
                       : z.name}{z.fix && <span className="wchip blue" style={{ marginLeft: 4 }} title={tt("Fixgehalt / Monat")}>{tt("fix")}</span>}</td>
                     <td className="r tnum" data-lbl={tt("Baustelle (h)")}>{fh(z.v.baustelle.stunden)}</td>
-                    {/* Q16 : plus de garde de RÔLE sur cette colonne. Q15 : la
+                    {/* 27.10.2026 : l'Inhaber-QCM remplace Q16 — garde de RÔLE `euroJePerson` en tête de cellule. Q15 : la
                         photo du mois clos (📷) prend le relais — jamais
                         confondue avec un euro d'aujourd'hui — quand
                         `bstOk` (= betragZeigen) dit non. */}
-                    <td className="r">{bstOk ? euro(z.v.baustelle.betrag)
+                    <td className="r">{!euroJePerson ? STRICH : bstOk ? euro(z.v.baustelle.betrag)
                       : bstFoto != null
                         ? <span title={AUS_DER_FOTO}>{euro(bstFoto)} <span className="fns">📷</span></span>
                         : <span className="fns" title={`${BETRAG_UNBEKANNT} — ${NUR_NACH_ABSCHLUSS}`}>—</span>}</td>
@@ -994,9 +1006,9 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                         d'abord, la valeur figée ensuite, le tiret qui DIT
                         pourquoi en dernier. Photo du bureau ≠ photo du
                         chantier : deux verrous, deux clés, jamais mélangés.
-                        Le garde de cette cellule est `bueroOk` (= betragZeigen)
-                        — le même qu'à la colonne d'à côté, n°392. */}
-                    <td className="r">{bueroOk
+                        Même garde qu'à la colonne d'à côté (n°392), après
+                        celle du rôle : `bueroOk` (= betragZeigen). */}
+                    <td className="r">{!euroJePerson ? STRICH : bueroOk
                       ? (z.v.buero.betrag ? euro(z.v.buero.betrag) : "—")
                       : bueroFoto != null
                         ? <span title={AUS_DER_FOTO}>{euro(bueroFoto)} <span className="fns">📷</span></span>

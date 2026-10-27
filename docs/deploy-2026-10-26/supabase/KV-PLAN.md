@@ -362,19 +362,61 @@ premier Beleg ; elle écrit maintenant `baustelle`, `zeitraum_von/bis`, `freigeg
 **P1 `20261027001100`** (Konto ↔ Mitarbeiter) : voir l'en-tête de la migration et
 `supabase/nur-produktion/20261027_profile_mitarbeiter_verknuepfen.mjs`.
 
-## Proposition (non construite) — une cloche `ma:<ref>` sans compte
+## Décisions du propriétaire du 27.10 — branches `fix/w2-p1-doppel` (base `release/3`) et `fix/w2-madok` (base `fix/w2-p1-doppel`)
 
-`glocke_empfaenger('ma:<ref>')` ne rend personne quand l'homme n'a pas de compte
-(Staging : 51 cloches du KV sans destinataire). Proposition : à l'émission, une cloche
-`ma:<ref>` dont l'homme n'a aucun profil est redirigée vers la Disposition
-(`dispo:verwaltung`), avec un `ziel` vers sa Personalakte — au lieu d'une ligne que personne
-ne lit. Décision de la coordination : documenter seulement (kvAus reste AUS). Le client reste
-le seul producteur des cloches d'échéance de document ; la passation au serveur n'arrive
-qu'avec un miroir de `ma_dokumente` (même identifiant déterministe).
+**Cloche `ma:<ref>` sans compte → Disposition (`20261027030300`).** Ce n'est plus
+une proposition : c'est construit. `glocke_empfaenger('ma:<ref>')` ne rend personne
+quand l'homme n'a pas de compte (Production : 20 avis du KV sans destinataire). Un tel
+avis repart une fois vers `dispo:verwaltung`. Le texte commence par le nom de l'homme
+et « ohne App-Konto ». Le lien mène à la vue `dokumente`, et `daten` porte
+`umgeleitet_von` et `ohne_konto`. `quelle_id` ne change pas : le retrait et la parité
+retrouvent l'avis. Sont exclues les cloches `dokument_ablauf`, car le bureau reçoit déjà
+sa propre cloche du même document dans le même lot. Si la Disposition n'a personne non
+plus, l'avis reste dans `ohne_empfaenger` sous son adresse d'origine.
+
+**Pièces du personnel (`20261027030400`).** `maDokumente` / `dokumentTypen` →
+`ma_dokumente` / `dokument_typen`, repris par le DB-Agent.
+- Branchement : par `kvs_verwaltung` (une seule fonction par clé), derrière un
+  **second interrupteur** `app_config.kv_spiegel.verwaltung_dokumente`, éteint.
+  Armer `verwaltung` (urlaubKonto) n'arme pas les pièces.
+- Correspondance : `source_key` = l'id du KV, la clé du double-écrivain du client et de
+  la reprise personalakte. L'id de table est l'id du KV s'il est un uuid, sinon
+  `kv_madok_id()` / `kv_doktyp_id()`. Ces deux fonctions servent aussi à
+  `personalakte_kv_dokumente` le jour de la bascule.
+- Garde : une écriture qui fait disparaître plus de 20 pièces n'en retire aucune
+  (`PKV02` dans `kv_spiegel_fehler`).
+- **`trg_60_planbar` joue comme il est écrit**, simulé sur le KV de Production le 27.10 :
+  - en armant, **4 hommes actifs** deviendraient non planifiables (pièce Voraussetzung
+    expirée), avec une cloche « kritisch » pour l'Einsatzleiter, une cloche
+    « wichtig » pour la Verwaltung et un todo chacun ;
+  - **25 hommes sortis** auraient été rendus planifiables. C'est corrigé :
+    `mitarbeiter_planbar_setzen` laisse le planbar d'un homme inactif tel quel.
+- **Avant d'armer** : `select public.kv_spiegel_angleichen('verwaltung', false)`, la
+  partie `dokumente`. Regarder les 4 cas avec la Verwaltung, puis allumer
+  `verwaltung_dokumente`, puis `kv_spiegel_angleichen('verwaltung', true)`.
+- **Sperrregel des Stammdaten (`20261027030500`)** : la règle serveur lit
+  `app:stammdaten.dokumentRegel`, comme le client. Avec `nur_abgelaufen` (le défaut, en
+  Production), seul un justificatif expiré ferme ; avec `auch_fehlend`, un type exigé
+  sans exemplaire ferme aussi. Le client, joué sur le KV de Production, bloque déjà
+  5 personnes actives : les 4 ci-dessus et 1 pour une pièce « unklar », que le serveur
+  ne juge pas. Le backfill pose planbar sans cloche ni todo, avec le journal seul.
+- La passation des cloches d'échéance au serveur reste à faire. Elle peut maintenant
+  s'appuyer sur ces tables, avec le même identifiant déterministe.
+
+**P1, compte en double (`20261027030100` + `--nachtrag`).** Quand deux comptes visent
+la même fiche, celui qui s'est déjà connecté la garde, et l'autre reste sans lien. En
+Production, le premier passage est fait : il reste `--nachtrag --ja --erwartet 1`, avec
+sa propre sauvegarde. `trg_06` garde le lien quand l'id KV ne change pas.
+
+**Verrou de lecture `backup:*` complets (`20261027030200`).** Concerne admin_reset,
+werksreset, vor_wiederherstellung et ses parties : la lecture demande `config.write`.
+Le seul lecteur est Diagnose (vue master = administrator).
 
 ## Stufe D — `file:*` / `foto:*` vers Supabase Storage (branche `fix/w2-dateien`, base `fix/w2-kv5`)
 
 Coupé par défaut : sans `app_config.read_from.dateien`, rien ne change.
+
+> **W4 (27.10.2026, `fix/w4-storage`)** : la fraîcheur se juge désormais par l'empreinte serveur (`kv_dateien_stand`, migration 20261027104400) et non plus par la version — un `upsert` change la valeur sans changer la version ; l'objet est la valeur KV telle quelle ; lecture par URL signées en lot. Voir `docs/W4-STORAGE.md`, qui remplace le tableau ci-dessous.
 
 **Où l'on branche, et pourquoi.** Les binaires ne passent pas tous par
 `lib/files.js` (`saveFile`/`getFile`) ni par `fotoLader.js` : `ln/`,

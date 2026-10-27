@@ -1163,6 +1163,12 @@ const _dokumentationRepositoryRoh = {
       try {
         const r = await this.zusammenstellen({ abteilungId: a.id, art: "monat", datum, drole: "master", akteur, jetzt });
         const e = await this.archivieren({ abteilungId: a.id, spanne: r.spanne, dok: r.dok, akteur, drole, stand: "endgueltig", jetzt });
+        // 27.10.2026 — Inhaber-QCM « € je Person nur master / chefin / lohn » :
+        // le livre du mois avec montants va, au Datencenter, sous « Lohn-
+        // abrechnungen » (confidentiel) ; sa fassung SANS montants est archivée
+        // à côté, et c'est elle que les autres services y retrouvent. (Le livre
+        // fait à la main l'archive déjà à l'envoi au Teamleiter, `senden`.)
+        if (r.varianten && r.varianten.ohneBetraege) await this.archivieren({ abteilungId: a.id, spanne: r.spanne, dok: r.varianten.ohneBetraege, variante: "ohneBetraege", akteur, drole, stand: "endgueltig", jetzt });
         archiviert.push({ abteilung: a.label, nummer: e.eintrag.nummer, version: e.eintrag.version, neu: e.neu });
       } catch (e) { fehler.push({ abteilung: a.label, fehler: String((e && e.message) || e).slice(0, 160) }); }
     }

@@ -344,7 +344,7 @@ export function kostenAusKraftstoff(fuelreq = {}, { tankbelegZuordnung = {} } = 
       erstelltRolle: "kraftstoff", eigen: false, abgeleitet: true,
     });
   }
-  return [...out, ...rueckzahlungsPositionen(fuelreq, out)];   // 27.10.2026 : l'avance remboursée quitte le chantier (décision 34, le net)
+  return [...out, ...postfachPositionen(fuelreq, tankbelegZuordnung), ...rueckzahlungsPositionen(fuelreq, out)];   // 27.10.2026 : l'avance remboursée quitte le chantier (décision 34, le net) ; les Postfach-Belege libérés comptent (Inhaber 27.10, 2)
 }
 
 /** Les chantiers pour lesquels on connaît le carburant RÉEL. Pour eux,
@@ -352,7 +352,7 @@ export function kostenAusKraftstoff(fuelreq = {}, { tankbelegZuordnung = {} } = 
  *  comptée deux fois, une fois vraie et une fois devinée. */
 export function baustellenMitEchtemKraftstoff(positionen = []) {
   return new Set(positionen
-    .filter((p) => p && p.quelle === "kraftstoff_anfrage" && clean(p.baustelle))
+    .filter((p) => p && (p.quelle === "kraftstoff_anfrage" || p.quelle === "kraftstoff_postfach") && clean(p.baustelle))
     .map((p) => clean(p.baustelle)));
 }
 
@@ -664,6 +664,38 @@ function rueckzahlungsPositionen(fuelreq = {}, positionen = []) {
       betrag: -betrag, vorlaeufig: false,
       datum: e.tag, baustelle: a.baustelle || null, anr: a.anr || null,
       quelle: "kraftstoff_rueckzahlung", quelleId: anfrageId, rueckzahlungIds: e.ids,
+      erstelltRolle: "kraftstoff", eigen: false, abgeleitet: true,
+    });
+  }
+  return out;
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 — ENTSCHEID DES INHABERS (2) : les Tankbelege du Baustellen-
+//  Postfach COMPTENT dans la Bilanz dès qu'ils sont libérés, comme ceux de
+//  l'app. Un tel Beleg n'a ni transaction ni Anfrage (`tankbelegDirektAnlegen`)
+//  — `belegPruefen` ne le connaît pas — : sa libération est son ATTRIBUTION au
+//  chantier, à la main ou proposée puis libérée (`zuordnungZieleFreigegeben`,
+//  Wortlaut 34). Le chantier est le premier visé, comme pour l'Anfrage plus
+//  haut ; le jour est celui du plein (`von`), à défaut celui du dépôt.
+// ------------------------------------------------------------
+function postfachPositionen(fuelreq = {}, tankbelegZuordnung = {}) {
+  const out = [];
+  for (const b of fuelreq.belege || []) {
+    if (!b || b.geloescht || !b.direkt || b.transaktionId || b.belegBetrag == null) continue;
+    const ziele = zuordnungZieleFreigegeben((tankbelegZuordnung || {})[b.id]);
+    const baustelle = ziele.length ? clean(ziele[0].baustelle) : "";
+    if (!baustelle || !(zahl(b.belegBetrag) > 0)) continue;
+    out.push({
+      id: "kraftstoff:postfach:" + b.id,
+      kategorie: "kraftstoff",
+      bezeichnung: `Kraftstoff Postfach-Tankbeleg — ${baustelle}`,
+      betrag: r2(b.belegBetrag),
+      vorlaeufig: false,
+      vorschuss: null, belegBetrag: r2(b.belegBetrag), belegDifferenz: null,
+      datum: tag(b.von) || tag(b.createdAt),
+      baustelle, anr: null,
+      quelle: "kraftstoff_postfach", quelleId: b.id,
       erstelltRolle: "kraftstoff", eigen: false, abgeleitet: true,
     });
   }

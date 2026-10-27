@@ -1,0 +1,318 @@
+// ============================================================
+//  W4 « RLS-Schreiben » (27.10.2026) — migration 20261027035900.
+//  Le Mitarbeiter (rôle sans aucune permission) n'écrit par la porte REST
+//  que SES entrées des clés partagées. Pour chaque clé que l'écran MA écrit :
+//   · son geste réel (lecture-modification-écriture, CAS) passe ;
+//   · le même geste sur l'entrée d'un autre est refusé (42501) ;
+//   · le « Ganz-Ersetzen » (upsert aveugle de la valeur entière) est refusé.
+//  Puis : la Dispo n'est pas jugée ici ; une clé sans règle est refusée au MA ;
+//  la version ne saute pas ; les leviers ; et le banc ROUGE sans la migration.
+// ============================================================
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { MIGRATION, baseAufbauen, setzen, lesen, schreiben, upsert, aendern, U } from "./_ma-schreiben.js";
+
+let db;
+const q = async (sql, p) => (await db.query(sql, p)).rows;
+
+// La semaine KW43 (forme packWeek) : bloc 0 = Anna + Bert le mardi (d=1),
+// bloc 1 = Bert seul le mardi. Un matériel par bloc.
+const zelle = (name, id) => ["Monteur", name, "", "", id, ""];
+const leer = () => ["", "", "", ""];
+const WOCHE = {
+  tag: "KW43", monday: "2026-10-19T00:00:00.000Z",
+  blocks: [
+    { a: "Baustelle A", rn: "", t: ["", "A", "", "", "", "", ""], d: [], m: [[1, "Kabel", 5, "", ""]],
+      p: [[leer(), zelle("Anna Arndt", "anna-a"), leer(), leer(), leer(), leer(), leer()],
+          [leer(), zelle("Bert Brandt", "bert-b"), leer(), leer(), leer(), leer(), leer()]] },
+    { a: "Baustelle B", rn: "", t: ["", "B", "", "", "", "", ""], d: [], m: [[1, "Rohr", 2, "", ""]],
+      p: [[leer(), zelle("Bert Brandt", "bert-b"), leer(), leer(), leer(), leer(), leer()]] },
+  ],
+};
+const FUEL = {
+  anfragen: [{ id: "an-a", maId: "anna-a", name: "Anna Arndt", status: "angenommen" },
+             { id: "an-b", maId: "bert-b", name: "Bert Brandt", status: "angenommen" }],
+  transaktionen: [{ id: "tx-a", anfrageId: "an-a", betrag: 50 }, { id: "tx-b", anfrageId: "an-b", betrag: 40 }],
+  belege: [{ id: "bl-a", transaktionId: "tx-a", status: "fehlt" }, { id: "bl-b", transaktionId: "tx-b", status: "fehlt" }],
+  bewegungen: [], konten: {}, chats: [],
+};
+
+const ok = (r) => expect(r, r.message).toMatchObject({ ok: true });
+const nein = (r) => { expect(r.ok, "hätte abgelehnt werden müssen").toBe(false); expect(r.code).toBe("42501"); };
+
+beforeAll(async () => {
+  db = await baseAufbauen();
+  await setzen(db, "plan:week:KW43", WOCHE);
+  await setzen(db, "state:fuelreq", FUEL);
+  await setzen(db, "state:tankbelegzuordnung", { "bl-b": { baustelleKey: "KW43|1", von: "LN-Management" } });
+}, 300000);
+afterAll(async () => { if (db) await db.close(); });
+
+describe("identité et session", () => {
+  it("le MA est jugé, la Dispo non ; l'identité vient de la fiche", async () => {
+    const sitzung = async (wer) => {
+      await db.query("select set_config('request.jwt.claims', $1, false)",
+        [JSON.stringify({ sub: U[wer], role: "authenticated" })]);
+      try { return (await q("select public.app_state_ma_sitzung() s, (public.app_state_ma_akte()).*"))[0]; }
+      finally { await db.query("select set_config('request.jwt.claims', '', false)"); }
+    };
+    expect(await sitzung("anna")).toEqual({ s: true, ma_id: "anna-a", ma_name: "anna arndt" });
+    expect((await sitzung("dispo")).s).toBe(false);
+  });
+});
+
+describe("state:tankbelegzuordnung (le cas du Befund)", () => {
+  const K = "state:tankbelegzuordnung";
+  it("son Beleg : passe (belegEinreichen → zuordnungAendern)", async () => {
+    ok(await aendern(db, "anna", K, (z) => ({ ...z, "bl-a": { ziele: [{ baustelleKey: "KW43|0" }], modus: "manuell", von: "Anna Arndt" } })));
+  });
+  it("le Beleg d'un autre : refusé, en ajout comme en retrait", async () => {
+    nein(await aendern(db, "anna", K, (z) => ({ ...z, "bl-b": { baustelleKey: "KW43|0" } })));
+    nein(await aendern(db, "anna", K, (z) => { delete z["bl-b"]; return z; }));
+  });
+  it("Ganz-Ersetzen : refusé ; la carte est intacte", async () => {
+    nein(await upsert(db, "anna", K, {}));
+    expect(Object.keys((await lesen(db, K)).value).sort()).toEqual(["bl-a", "bl-b"]);
+  });
+  it("la Dispo (Kraftstoff, LN) n'est pas jugée ici", async () => {
+    ok(await aendern(db, "dispo", K, (z) => ({ ...z, "bl-b": { baustelleKey: "KW43|1", von: "Dispo" } })));
+  });
+});
+
+describe("state:fuelreq", () => {
+  const K = "state:fuelreq";
+  it("einreichen : sa demande passe ; au nom d'un autre, refusée", async () => {
+    ok(await aendern(db, "anna", K, (s) => ({ ...s, anfragen: [...s.anfragen, { id: "an-a2", maId: "anna-a", status: "eingereicht" }] })));
+    nein(await aendern(db, "anna", K, (s) => ({ ...s, anfragen: [...s.anfragen, { id: "an-x", maId: "bert-b", status: "eingereicht" }] })));
+    nein(await aendern(db, "anna", K, (s) => ({ ...s, anfragen: [...s.anfragen, { id: "an-y", maId: "anna-a", status: "freigegeben" }] })));
+  });
+  it("belegEinreichen : son Beleg + statut + mouvement passent", async () => {
+    ok(await aendern(db, "anna", K, (s) => ({
+      ...s,
+      belege: s.belege.map((b) => (b.id === "bl-a" ? { ...b, status: "eingereicht", belegBetrag: 45 } : b)),
+      anfragen: s.anfragen.map((a) => (a.id === "an-a" ? { ...a, status: "beleg_erhalten" } : a)),
+      bewegungen: [...s.bewegungen, { id: "bw-1", maId: "anna-a", betrag: -5, grund: "tankbeleg_differenz", refId: "bl-a" }],
+    })));
+  });
+  it("le Beleg d'un autre, son statut, l'argent : refusés", async () => {
+    nein(await aendern(db, "anna", K, (s) => ({ ...s, belege: s.belege.map((b) => (b.id === "bl-b" ? { ...b, status: "eingereicht" } : b)) })));
+    nein(await aendern(db, "anna", K, (s) => ({ ...s, anfragen: s.anfragen.map((a) => (a.id === "an-b" ? { ...a, status: "beleg_erhalten" } : a)) })));
+    nein(await aendern(db, "anna", K, (s) => ({ ...s, transaktionen: s.transaktionen.map((t) => ({ ...t, betrag: 999 })) })));
+    nein(await aendern(db, "anna", K, (s) => ({ ...s, bewegungen: [...s.bewegungen, { id: "bw-x", maId: "anna-a", betrag: 500, grund: "auszahlung" }] })));
+  });
+  it("le fil : son message (von ma) sur sa transaction ; pas sur celle d'un autre, pas au nom du gestionnaire", async () => {
+    ok(await aendern(db, "anna", K, (s) => ({ ...s, chats: [...s.chats, { id: "c1", transaktionId: "tx-a", von: "ma", text: "hi" }] })));
+    nein(await aendern(db, "anna", K, (s) => ({ ...s, chats: [...s.chats, { id: "c2", transaktionId: "tx-b", von: "ma", text: "x" }] })));
+    nein(await aendern(db, "anna", K, (s) => ({ ...s, chats: [...s.chats, { id: "c3", transaktionId: "tx-a", von: "kraftstoff", text: "ok" }] })));
+  });
+  it("Ganz-Ersetzen : refusé", async () => {
+    nein(await upsert(db, "anna", K, { anfragen: [] }));
+  });
+});
+
+describe("écran MA historique", () => {
+  it("state:antraege : sa demande ; pas celle d'un autre", async () => {
+    await setzen(db, "state:antraege", [{ id: "a1", name: "Bert Brandt", typ: "Urlaub" }]);
+    ok(await aendern(db, "anna", "state:antraege", (l) => [...l, { id: "a2", name: "Anna Arndt", typ: "Urlaub" }]));
+    nein(await aendern(db, "anna", "state:antraege", (l) => l.map((a) => (a.id === "a1" ? { ...a, status: "genehmigt" } : a))));
+    nein(await aendern(db, "anna", "state:antraege", (l) => l.filter((a) => a.id !== "a1")));
+    nein(await upsert(db, "anna", "state:antraege", []));
+  });
+  it("state:conf / conf2 : sa clé de semaine ; le rattrapage des clés au démarrage passe", async () => {
+    await setzen(db, "state:conf", { "KW43_bert brandt": "2026-10-20", "KW42_Anna  Arndt": "2026-10-13" });
+    ok(await aendern(db, "anna", "state:conf", (c) => ({ "KW43_bert brandt": c["KW43_bert brandt"], "KW42_anna arndt": "2026-10-13" })));
+    ok(await aendern(db, "anna", "state:conf", (c) => ({ ...c, "KW43_anna arndt": "2026-10-21" })));
+    nein(await aendern(db, "anna", "state:conf", (c) => { delete c["KW43_bert brandt"]; return c; }));
+    nein(await aendern(db, "anna", "state:conf2", (c) => ({ ...c, "KW43_bert brandt": { schichten: {} } }), {}));
+    ok(await aendern(db, "anna", "state:conf2", (c) => ({ ...c, "KW43_anna arndt": { schichten: { "b0:t1:p0": { st: "ok" } } } }), {}));
+  });
+  it("state:msgs : son message ; la Dispo de son fil seulement rm ; rien chez un autre", async () => {
+    await setzen(db, "state:msgs", [{ id: "m1", maId: "anna-a", from: "dispo", text: "Hallo", rm: false },
+                                    { id: "m2", maId: "bert-b", from: "ma", text: "Bert" }]);
+    ok(await aendern(db, "anna", "state:msgs", (l) => [...l.map((m) => (m.id === "m1" ? { ...m, rm: true } : m)),
+      { id: "m3", maId: "anna-a", from: "ma", text: "Danke" }, { id: "bday-anna-a-2026", maId: "anna-a", from: "dispo", text: "🎂" }]));
+    nein(await aendern(db, "anna", "state:msgs", (l) => l.map((m) => (m.id === "m1" ? { ...m, text: "gefälscht" } : m))));
+    nein(await aendern(db, "anna", "state:msgs", (l) => [...l, { id: "m4", maId: "anna-a", from: "dispo", text: "Du bist befördert" }]));
+    nein(await aendern(db, "anna", "state:msgs", (l) => l.filter((m) => m.id !== "m2")));
+  });
+  it("state:qualis, state:verf : les siennes", async () => {
+    await setzen(db, "state:qualis", [{ id: "q1", maId: "bert-b", name: "Schweißer" }]);
+    ok(await aendern(db, "anna", "state:qualis", (l) => [...l, { id: "q2", maId: "anna-a", name: "Kran" }]));
+    nein(await aendern(db, "anna", "state:qualis", (l) => l.filter((x) => x.id !== "q1")));
+    ok(await aendern(db, "anna", "state:verf", (v) => ({ ...v, "anna-a": { "2026-10-22": "nein" } }), {}));
+    nein(await aendern(db, "anna", "state:verf", (v) => ({ ...v, "bert-b": { "2026-10-22": "nein" } }), {}));
+  });
+  it("state:ist, state:psaq : sa cellule ; celle d'un collègue du même bloc, non", async () => {
+    ok(await aendern(db, "anna", "state:ist", (m) => ({ ...m, "KW43_0_1_0": { von: "07:00", bis: "15:00" } }), {}));
+    nein(await aendern(db, "anna", "state:ist", (m) => ({ ...m, "KW43_0_1_1": { von: "07:00", bis: "23:00" } }), {}));
+    ok(await aendern(db, "anna", "state:psaq", (m) => ({ ...m, "KW43_0_1_0": { ts: "x", name: "Anna Arndt" } }), {}));
+    nein(await aendern(db, "anna", "state:psaq", (m) => ({ ...m, "KW43_1_1_0": { ts: "x" } }), {}));
+  });
+  it("state:anwesen, state:ln : son Block-Tag (l'équipe, Sakra) ; pas un autre bloc", async () => {
+    ok(await aendern(db, "anna", "state:anwesen", (m) => ({ ...m, "KW43_0_1_1": { st: "anwesend", name: "Anna Arndt", von: "sakra" } }), {}));
+    nein(await aendern(db, "anna", "state:anwesen", (m) => ({ ...m, "KW43_1_1_0": { st: "abwesend" } }), {}));
+    ok(await aendern(db, "anna", "state:ln", (m) => ({ ...m, "KW43|0|1": { st: "hochgeladen", wer: "Anna Arndt", fileId: "f-ln" } }), {}));
+    nein(await aendern(db, "anna", "state:ln", (m) => ({ ...m, "KW43|1|1": { st: "hochgeladen", wer: "Anna Arndt" } }), {}));
+  });
+  it("plan:week : la quantité de son bloc est prise, le reste de la semaine reste celui de la base", async () => {
+    ok(await aendern(db, "anna", "plan:week:KW43", (w) => {
+      w.blocks[0].m[0][2] = 7;           // son bloc
+      w.blocks[0].a = "Umbenannt";       // bruit/forgerie : ignoré
+      return w;
+    }));
+    const w = (await lesen(db, "plan:week:KW43")).value;
+    expect(w.blocks[0].m[0][2]).toBe(7);
+    expect(w.blocks[0].a).toBe("Baustelle A");
+    nein(await aendern(db, "anna", "plan:week:KW43", (x) => { x.blocks[1].m[0][2] = 99; return x; }));
+    nein(await upsert(db, "anna", "plan:week:KW43", { tag: "KW43", blocks: [] }));
+    nein(await aendern(db, "anna", "plan:week:KW44", () => WOCHE));
+  });
+  it("app:stammdaten : ses six champs passent, le reste du blob reste celui de la base", async () => {
+    ok(await aendern(db, "anna", "app:stammdaten", (sd) => ({
+      ...sd, firma: "Gefälscht", verbrauch: 8,
+      mitarbeiter: [...sd.mitarbeiter].reverse().map((m) => (m.id === "anna-a" ? { ...m, tel: "0170", notfallName: "Mama" } : m)),
+    })));
+    const sd = (await lesen(db, "app:stammdaten")).value;
+    expect(sd.firma).toBe("Josan");
+    expect(sd.mitarbeiter.map((m) => m.id)).toEqual(["anna-a", "bert-b"]);
+    expect(sd.mitarbeiter[0]).toMatchObject({ tel: "0170", notfallName: "Mama" });
+    nein(await aendern(db, "anna", "app:stammdaten", (x) => ({ ...x, mitarbeiter: x.mitarbeiter.map((m) => (m.id === "bert-b" ? { ...m, tel: "666" } : m)) })));
+    nein(await aendern(db, "anna", "app:stammdaten", (x) => ({ ...x, mitarbeiter: x.mitarbeiter.map((m) => (m.id === "anna-a" ? { ...m, name: "Chefin" } : m)) })));
+    nein(await upsert(db, "anna", "app:stammdaten", { mitarbeiter: [] }));
+  });
+  it("foto: et file: : les siens", async () => {
+    ok(await schreiben(db, "anna", "foto:anna-a", "data:image/png;base64,AA"));
+    nein(await schreiben(db, "anna", "foto:bert-b", "data:image/png;base64,AA"));
+    await setzen(db, "file:fremd", { name: "Vertrag.pdf", data: "x" });
+    ok(await schreiben(db, "anna", "file:neu-a", { name: "ln.pdf", data: "y" }));
+    ok(await schreiben(db, "anna", "file:neu-a", null));
+    nein(await schreiben(db, "anna", "file:fremd", null));
+    // un fichier déposé avant la migration, désigné par SON LN : il peut le vider (App.jsx:21078)
+    await setzen(db, "file:f-ln", { name: "alt.pdf", data: "z" });
+    ok(await schreiben(db, "anna", "file:f-ln", null));
+  });
+});
+
+describe("cloche, journal, chat", () => {
+  it("state:notifstatus : son espace ; chez un autre seulement l'oubli", async () => {
+    await setzen(db, "state:notifstatus", { "ma:bert-b": { n1: { g: "t" } }, "dispo:chefin": { n2: { g: "t" } } });
+    ok(await aendern(db, "anna", "state:notifstatus", (s) => ({ ...s, "ma:anna-a": { n3: { g: "t" } } })));
+    ok(await aendern(db, "anna", "state:notifstatus", (s) => { delete s["dispo:chefin"].n2; return s; }));
+    nein(await aendern(db, "anna", "state:notifstatus", (s) => ({ ...s, "ma:bert-b": { n1: { g: "t", b: "t" } } })));
+  });
+  it("state:notifv2 : émettre ; retirer ceux de ses gestes ; pas les autres", async () => {
+    await setzen(db, "state:notifv2", [{ id: "beleg-fehlt:bl-a", an: "ma:anna-a" }, { id: "antrag:a2", an: "dispo:chefin" },
+                                       { id: "lohn-x", an: "dispo:lohn", titel: "Lohn" }]);
+    ok(await aendern(db, "anna", "state:notifv2", (l) => [...l.filter((n) => n.id !== "antrag:a2"), { id: "nx-1", an: "dispo", titel: "Neu" }]));
+    nein(await aendern(db, "anna", "state:notifv2", (l) => l.filter((n) => n.id !== "lohn-x")));
+    nein(await aendern(db, "anna", "state:notifv2", (l) => l.map((n) => (n.id === "lohn-x" ? { ...n, titel: "gefälscht" } : n))));
+  });
+  it("state:eventlog : ajouter ; pas réécrire ni retirer au milieu", async () => {
+    await setzen(db, "state:eventlog", [{ id: "e1", ts: "2026-10-26" }, { id: "e2", ts: "2026-10-27" }]);
+    ok(await aendern(db, "anna", "state:eventlog", (l) => [...l, { id: "e3", ts: "2026-10-27", akteur: "Anna Arndt" }]));
+    ok(await aendern(db, "anna", "state:eventlog", (l) => l.slice(1)));   // rotation : la plus ancienne part
+    nein(await aendern(db, "anna", "state:eventlog", (l) => l.filter((e) => e.id !== "e3")));
+    nein(await aendern(db, "anna", "state:eventlog", (l) => l.map((e) => (e.id === "e2" ? { ...e, akteur: "x" } : e))));
+  });
+  it("chat:konv : son message ; sur ceux d'autrui seulement sa lecture", async () => {
+    const K = "chat:konv:s_kw43_b0_t1";
+    await setzen(db, K, { messages: [{ id: "c-1", vonId: "bert-b", text: "Hallo", gelesenVon: [] }], archiviertAm: "2026-10-01" });
+    ok(await aendern(db, "anna", K, (k) => ({
+      messages: [...k.messages.map((m) => ({ ...m, gelesenVon: [...m.gelesenVon, "anna-a"] })), { id: "c-2", vonId: "anna-a", text: "Hi", gelesenVon: [] }],
+    })));
+    nein(await aendern(db, "anna", K, (k) => ({ ...k, messages: k.messages.map((m) => (m.id === "c-1" ? { ...m, text: "" } : m)) })));
+    nein(await aendern(db, "anna", K, (k) => ({ ...k, messages: k.messages.map((m) => (m.id === "c-1" ? { ...m, gelesenVon: ["bert-b"] } : m)) })));
+  });
+});
+
+describe("modules MA", () => {
+  it("state:sonstige_antraege : déposer, retirer le sien, répondre au Tausch qui le vise", async () => {
+    await setzen(db, "state:sonstige_antraege", { antraege: [
+      { id: "s1", mitarbeiterId: "bert-b", zielMitarbeiterId: "anna-a", typ: "tausch", status: "kollege" },
+      { id: "s2", mitarbeiterId: "bert-b", typ: "vorschuss", status: "beantragt" }], checkins: [] });
+    const K = "state:sonstige_antraege";
+    ok(await aendern(db, "anna", K, (s) => ({ ...s, antraege: [...s.antraege, { id: "s3", mitarbeiterId: "anna-a", typ: "vorschuss", status: "beantragt" }] })));
+    ok(await aendern(db, "anna", K, (s) => ({ ...s, antraege: s.antraege.map((a) => (a.id === "s1" ? { ...a, status: "beantragt", kollegeAntwort: "ja" } : a)) })));
+    ok(await aendern(db, "anna", K, (s) => ({ ...s, antraege: s.antraege.map((a) => (a.id === "s3" ? { ...a, status: "entfallen" } : a)) })));
+    nein(await aendern(db, "anna", K, (s) => ({ ...s, antraege: s.antraege.map((a) => (a.id === "s2" ? { ...a, status: "genehmigt" } : a)) })));
+    nein(await aendern(db, "anna", K, (s) => ({ ...s, antraege: s.antraege.map((a) => (a.id === "s3" ? { ...a, status: "genehmigt" } : a)) })));
+  });
+  it("state:fuhrpark : prendre un véhicule à son nom ; pas pour un autre", async () => {
+    const K = "state:fuhrpark";
+    await setzen(db, K, { fahrzeuge: [{ id: "fz1", mitarbeiterId: null }], zuordnungen: [], protokolle: [] });
+    ok(await aendern(db, "anna", K, (f) => ({ ...f, fahrzeuge: [{ id: "fz1", mitarbeiterId: "anna-a" }],
+      zuordnungen: [{ id: "z1", fahrzeugId: "fz1", mitarbeiterId: "anna-a" }], protokolle: [{ id: "p1", maId: "anna-a", art: "uebernahme" }] })));
+    nein(await aendern(db, "anna", K, (f) => ({ ...f, fahrzeuge: [{ id: "fz1", mitarbeiterId: "bert-b" }] })));
+  });
+  it("state:material : sa sortie ; l'inventaire non", async () => {
+    const K = "state:material";
+    await setzen(db, K, { inventar: [{ id: "i1", bestand: 10 }], bewegungen: [], audit: [] });
+    ok(await aendern(db, "anna", K, (m) => ({ ...m, bewegungen: [{ id: "b1", typ: "ausgabe", empfaengerId: "anna-a", wer: "Anna Arndt" }], audit: [{ x: 1 }] })));
+    nein(await aendern(db, "anna", K, (m) => ({ ...m, inventar: [{ id: "i1", bestand: 999 }] })));
+    nein(await aendern(db, "anna", K, (m) => ({ ...m, bewegungen: [...m.bewegungen, { id: "b2", typ: "ausgabe", empfaengerId: "bert-b", wer: "Bert Brandt" }] })));
+  });
+  it("state:dokumente : sa signature est reportée ; le reste reste celui de la base", async () => {
+    const K = "state:dokumente";
+    await setzen(db, K, [{ id: "d1", titel: "LN", zustand: "offen", unterschriften: [], umlauf: [] },
+                         { id: "d2", titel: "Vertrag Bert", zustand: "offen", unterschriften: [] }]);
+    ok(await aendern(db, "anna", K, (l) => l.map((d) => (d.id === "d1"
+      ? { ...d, titel: "gefälscht", unterschriften: [{ zone: "z1", maId: "anna-a", name: "Anna Arndt" }], zustand: "unterschrieben", geaendertAm: "t" }
+      : { ...d, zustand: "storniert" }))));
+    const docs = (await lesen(db, K)).value;
+    expect(docs[0]).toMatchObject({ titel: "LN", zustand: "unterschrieben", unterschriften: [{ maId: "anna-a" }] });
+    expect(docs[1].zustand).toBe("offen");
+    nein(await upsert(db, "anna", K, []));
+  });
+});
+
+describe("state:nichtkonformitaeten (correction phase 2)", () => {
+  it("signaler ; répondre à SA question ; pas à celle d'un autre ; pas bewerten", async () => {
+    const K = "state:nichtkonformitaeten";
+    await setzen(db, K, [{ id: "NK-1", erklaerungen: [
+      { id: "NK-1-E01", name: "Anna Arndt", maId: "anna-a", antwort: null },
+      { id: "NK-1-E02", name: "Bert Brandt", maId: "bert-b", antwort: null }] }]);
+    ok(await aendern(db, "anna", K, (l) => [...l, { id: "NK-2", erfasstVon: "Anna Arndt", erfasstRolle: "mitarbeiter" }]));
+    ok(await aendern(db, "anna", K, (l) => l.map((n) => (n.id !== "NK-1" ? n : { ...n,
+      erklaerungen: n.erklaerungen.map((e) => (e.maId === "anna-a" ? { ...e, antwort: "Stau", antwortAm: "t" } : e)) }))));
+    nein(await aendern(db, "anna", K, (l) => l.map((n) => (n.id !== "NK-1" ? n : { ...n,
+      erklaerungen: n.erklaerungen.map((e) => (e.maId === "bert-b" ? { ...e, antwort: "x" } : e)) }))));
+    nein(await aendern(db, "anna", K, (l) => l.map((n) => ({ ...n, bewertung: "gering" }))));
+  });
+});
+
+describe("garde-fous généraux", () => {
+  it("une clé sans règle est refusée au MA, pas à la Dispo", async () => {
+    nein(await schreiben(db, "anna", "state:projekte", [{ id: "p" }]));
+    ok(await schreiben(db, "dispo", "state:hinweise", { x: 1 }));
+  });
+  it("la version ne saute pas (CAS de tous les postes)", async () => {
+    const vor = await lesen(db, "state:verf");
+    let fehler = null;
+    await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: U.anna, role: "authenticated" })]);
+    await db.exec("set role authenticated");
+    try { await db.query("update public.app_state set version = 999999 where key = 'state:verf'"); } catch (e) { fehler = e; }
+    finally { await db.exec("reset role"); await db.query("select set_config('request.jwt.claims', '', false)"); }
+    expect(fehler && fehler.code).toBe("42501");
+    expect((await lesen(db, "state:verf")).version).toBe(vor.version);
+  });
+  it("leviers : la règle éteinte, puis la garde entière", async () => {
+    await q("update public.app_state_ma_schreibregel set scharf = false where muster = 'state:qualis'");
+    ok(await upsert(db, "anna", "state:qualis", []));
+    await q("update public.app_state_ma_schreibregel set scharf = true where muster = 'state:qualis'");
+    await q("update public.app_state_ma_schalter set unbekannt_sperren = false");
+    ok(await schreiben(db, "anna", "state:projekte", [{ id: "p" }]));
+    await q("update public.app_state_ma_schalter set unbekannt_sperren = true, scharf = false");
+    ok(await upsert(db, "anna", "state:tankbelegzuordnung", {}));
+    await q("update public.app_state_ma_schalter set scharf = true");
+  });
+});
+
+describe("ROUGE sans la migration", () => {
+  it("le MA remplace la carte entière de state:tankbelegzuordnung", async () => {
+    const roh = await baseAufbauen({ ohne: [MIGRATION, "20261027050000_w4_rls_schreiben_teilrechte.sql"] });
+    try {
+      await setzen(roh, "state:tankbelegzuordnung", { "bl-b": { baustelleKey: "KW43|1" } });
+      expect((await upsert(roh, "anna", "state:tankbelegzuordnung", {})).ok).toBe(true);
+      expect((await lesen(roh, "state:tankbelegzuordnung")).value).toEqual({});
+    } finally { await roh.close(); }
+  }, 300000);
+});

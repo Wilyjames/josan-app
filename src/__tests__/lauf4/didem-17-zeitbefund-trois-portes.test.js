@@ -93,11 +93,11 @@ describe("LAUF 4 · D-IDEM ⑰ · zeitbefund — correction, absence, Nachtrag",
   const ABSENCE = { person: PERSON, von: TAG, bis: TAG, art: "urlaub",
     grund: "Familienfeier", akteur: "Büro", rolle: "lohn", kanal: "lohn", maId: "ma-1" };
 
-  it("⑤ `abwesenheitEintragen` SANS CLEF : deux congés accordés pour un demandé", async () => {
-    await deuxFois(zeitbefundRepository.abwesenheitEintragen, { ...ABSENCE });
+  it("⑤ `abwesenheitEintragen` SANS CLEF : 27.10.2026, la règle de chevauchement de l'Antrag refuse le second envoi", async () => {
+    await expect(deuxFois(zeitbefundRepository.abwesenheitEintragen, { ...ABSENCE })).rejects.toThrow(/bereits erfasst/);
     const a = await antraege();
-    expect(a.length, `abwesenheitEintragen : sans clef, ${a.length} absence(s)`).toBe(2);
-    expect(a.every((x) => x.status === "genehmigt"), "et les deux sont ACCORDÉES").toBe(true);
+    expect(a.length, `abwesenheitEintragen : sans clef, ${a.length} absence(s)`).toBe(1);
+    expect(a.every((x) => x.status === "genehmigt"), "et la seule est ACCORDÉE").toBe(true);
   });
 
   it("⑥ `abwesenheitEintragen` AVEC SA CLEF : une seule absence", async () => {
