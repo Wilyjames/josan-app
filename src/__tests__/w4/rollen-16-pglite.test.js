@@ -129,8 +129,8 @@ const DOMAENEN = [
 const ERWARTET = {
   "Planung (Wochenplan)": "LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM Ls·",
   // 27.10.2026 (R3.2, RLS-Schreiben) : kraftstoff et lohn écrivent LEURS champs de la fiche
-  // (groupes `kraftstoff` et `lohn` de 20261028020400, `oeffnet`), le reste reste projeté.
-  "Stammdaten (Personal-Fiche)": "LSM LSM L–M LSM L–– L–– L–– LS– L–– LSM LS– L–– L–– L–– L–M Ls·",
+  // (groupes `kraftstoff` et `lohn` de 20261028020400, `oeffnet`), le reste reste projeté (`e`, 3.1 040770/040790).
+  "Stammdaten (Personal-Fiche)": "LSM LSM e–M eSM e–– e–– e–– eS– e–– eSM eS– e–– e–– e–– e–M es·",
   "Personalakte": "LS– LS– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– L–– ––·",
   "Verwaltung (Dossiers, Urlaub, Schulung, PSA)": "LSM LSM LS– LS– L–– L–– L–– L–– L–– LSM LS– L–– L–– L–– L–M e–·",
   "Gesundheit (AU/medizinisch)": "L–M L–M L–– L–– ––– ––– ––– ––– ––– L–M ––– ––– ––– ––– ––Mᵗ ––·",
@@ -139,7 +139,7 @@ const ERWARTET = {
   "€ je Person (Monatsabschluss, Zeitbefunde)": "LS– LS– e–– e–– e–– e–– e–– e–– e–– e–– LS– e–– e–– e–– e–– e–·",
   "Lohnkosten (aggregiert)": "LSM LSM ––– L–– ––– ––– L–M ––– ––– ––– LS– ––– ––– L–– L–M ––·",
   "Büro-Stunden": "LS– LS– ––– L–– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– L–– ––·",
-  "Kraftstoff": "LsM LsM LsM Ls– L–– L–– L–– LsM Ls– Ls– LsM L–– Ls– L–– L–M es·",
+  "Kraftstoff": "LsM LsM esM es– e–– e–– e–– LsM es– es– LsM e–– es– e–– e–M es·",
   "Fuhrpark (Führerscheine, Protokolle)": "LSM LSM L–– LSM L–– L–M L–– L–M LSM LSM L–– L–– L–– L–– L–M es·",
   "Notation (Bewertungen, Stellungnahmen)": "LSM LSM LSM LSM L–– L–– L–– L–– L–– L–– LS– L–– L–– L–– L–M es·",
   "Verlauf (Journal)": "LSM LSM LSM LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LSM Ls·",
@@ -147,10 +147,10 @@ const ERWARTET = {
   "Material": "LSM LSM L–M LSM L–– L–– L–– L–– L–– LS– L–– LSM L–– L–– L–M Ls·",
   "Unterkunft": "LSM LSM L–M LSM LSM L–M L–– L–– L–– LSM L–– L–– L–– L–– L–M L–·",
   "Fahrgemeinschaft": "LSM LSM L–M LSM L–M LSM L–– L–– LSM L–– L–– L–– L–– L–– L–M L–·",
-  "Projekte & Nachträge": "LSM LSM L–M L–– L–– L–– LSM L–– L–– L–– L–– L–– L–– LSM L–M L–·",
+  "Projekte & Nachträge": "LSM LSM L–M L–– L–– L–– LSM L–– L–– L–– L–– L–– L–– LSM L–M ––·",
   "Statistik & Kosten": "LsM LsM LsM Ls– Ls– Ls– LsM Ls– Ls– Ls– Ls– Ls– Ls– LsM LsM L–·",
-  "Finanzen (Erlöse)": "LSM LSM L–M LS– L–– L–– L–M L–– L–– L–– L–– L–– L–– L–– L–M L–·",
-  "Anträge & Abwesenheiten": "LSM LSM LSM LSM LSM LSM LS– LS– LS– LSM LSM LS– LS– LS– LSM Ls·",
+  "Finanzen (Erlöse)": "LSM LSM L–M LS– L–– L–– L–M L–– L–– L–– L–– L–– L–– L–– L–M ––·",
+  "Anträge & Abwesenheiten": "LSM LSM eSM eSM eSM eSM eS– eS– eS– eSM eSM eS– eS– eS– eSM es·",
   "Durchführung": "LSM LSM LSM LSM LS– LS– LS– LS– LS– LS– LSM LS– LS– LS– LSM Ls·",
   "WhatsApp-Rückmeldungen": "LSM LSM LSM LSM LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LSM Ls·",
   "Nachrichten": "LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM Ls·",
@@ -320,7 +320,8 @@ describe("W4 · les 16 rôles contre Release 3.2", () => {
       if (OHNE_DATEN.includes(v)) continue;
       const a = ANSICHT_DATEN[v];
       if (!a) { fehlt.push(`${d}:${v} ohne Abbildung`); continue; }
-      for (const k of a.kv) if (!M.lesbar[d][k] && !(a.eigen && M.eigen.has(k))) fehlt.push(`${d}:${v} ${k}`);
+      // 27.10.2026 — une clé à projection serveur se lit « en part » par tout compte (kvEigen.js, supabase.js) : pas un refus.
+      for (const k of a.kv) if (!M.lesbar[d][k] && !M.eigen.has(k)) fehlt.push(`${d}:${v} ${k}`);
     }
     return fehlt;
   };
@@ -414,10 +415,10 @@ describe("W4 · les 16 rôles contre Release 3.2", () => {
     expect(durch).toEqual([]);
   });
 
-  it("A2 · mesuré : les 15 profils lisent state:fuelreq entier", () => {
-    expect(dispoMit("state:fuelreq")).toEqual(ALLE_PROFILE);
+  it("A2 · mesuré : state:fuelreq entier pour master/chefin/kraftstoff/lohn seuls, les autres par projection (040770)", () => {
+    expect(dispoMit("state:fuelreq")).toEqual(["master", "chefin", "kraftstoff", "lohn"]);
   });
-  it.fails("A2 · hoch : Lohnabzüge € je Person (state:fuelreq) nur master/chefin/lohn/kraftstoff", async () => {
+  it("A2 · hoch : Lohnabzüge € je Person (state:fuelreq) nur master/chefin/lohn/kraftstoff", async () => {
     const sehen = [];
     for (const d of ALLE_PROFILE.filter((x) => ![...LOHN_JE_PERSON, "kraftstoff"].includes(x))) {
       const v = await liestZeile(d, "state:fuelreq");
@@ -426,7 +427,18 @@ describe("W4 · les 16 rôles contre Release 3.2", () => {
     expect(sehen).toEqual([]);
   });
 
-  it.fails("A3 · hoch : der Mitarbeiter liest keine Anträge (Krank, Vorschuss) der Kollegen", async () => {
+  // 27.10.2026 — reste de A2 mesuré sur fix/r31-stammdaten-pin (63f96c63b) : le solde par personne.
+  it("A2b · hoch : Kraftstoff-Konten (Saldo € je Person) nur master/chefin/lohn/kraftstoff", async () => {
+    const sehen = [];
+    for (const d of ALLE_PROFILE.filter((x) => ![...LOHN_JE_PERSON, "kraftstoff"].includes(x))) {
+      let v = await liestZeile(d, "state:fuelreq");
+      if (!v) { const r = await als(KONTO[d], () => q("select public.app_state_eigen_lesen($1) r", ["state:fuelreq"])); v = r[0].r && JSON.parse(r[0].r.value); }
+      if (v && v.konten && Object.values(v.konten).some((k) => k && k.saldo != null)) sehen.push(d);
+    }
+    expect(sehen).toEqual([]);
+  });
+
+  it("A3 · hoch : der Mitarbeiter liest keine Anträge (Krank, Vorschuss) der Kollegen", async () => {
     const a = await liestZeile("mitarbeiter", "state:antraege");
     const s = await liestZeile("mitarbeiter", "state:sonstige_antraege");
     expect(JSON.stringify([a, s])).not.toMatch(/ma-2|Bert/);

@@ -14,7 +14,10 @@
 //     Stellungnahme, Check-in, protocole/Übernahme, panne, Fahrzeug-Anfrage), et ce
 //     qu'il ne voit pas reste intact au serveur ;
 //   ④ montants par personne (040400/040500) : statut et heures pour tous,
-//     € pour lohn.betraege_lesen ; l'écriture entière ne les perd pas.
+//     € pour lohn.betraege_lesen ; l'écriture entière ne les perd pas ;
+//   ⑤ app:stammdaten (040750/040760) : sans PIN ni part personnelle des autres ;
+//   ⑥ Anträge, finanzen (040770/040780) : le MA ses demandes et l'absence des
+//     autres, pas les finances ; sa demande passe sans rien perdre.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
@@ -315,11 +318,58 @@ describe("W4 · smoke par profil (vrais repositories, RLS de PGlite)", () => {
       expect(v["s:1|p:anna"].korrekturen[0]).toMatchObject({ satzCentProStunde: 1800, abweichungCent: 900 });
     }
   });
+  // 27.10.2026 — app:stammdaten (040750/040760) : le Mitarbeiter lit sa fiche
+  // sans PIN, les collègues sans part personnelle ; son updMe (sSet du blob
+  // entier) passe par la RPC et ne perd rien au serveur ; la Verwaltung lit sans PIN.
+  it("⑤ stammdaten : lecture projetée, écriture entière sans perte", async () => {
+    const sd = { dispoPin: "DP", rollen: { teamleiter: "RP" }, chefTel: "C",
+      mitarbeiter: [{ id: "ma-1", name: "Anna Muster", email: "ma1@w4.test", tel: "1", pin: "P1", geburtstag: "1990-01-01" },
+        { id: "ma-2", name: "Bert Beispiel", tel: "2", pin: "P2", geburtstag: "1991-01-01", notfallTel: "N2", start: "Weg 2" }] };
+    await roh("insert into public.app_state (key, value, version) values ('app:stammdaten', $1, 1) on conflict (key) do update set value = excluded.value, version = 1", [JSON.stringify(sd)]);
+    await als(MA1, async () => {
+      const v = await S.sGet("app:stammdaten", null);
+      expect(v.dispoPin).toBeUndefined();
+      expect(v.mitarbeiter[0]).toEqual({ id: "ma-1", name: "Anna Muster", email: "ma1@w4.test", tel: "1", geburtstag: "1990-01-01" });
+      expect(v.mitarbeiter[1]).toEqual({ id: "ma-2", name: "Bert Beispiel", tel: "2" });
+      await S.sSet("app:stammdaten", { ...v, mitarbeiter: v.mitarbeiter.map((m) => (m.id === "ma-1" ? { ...m, tel: "11" } : m)) });
+    });
+    const s = await voll("app:stammdaten");
+    expect(s.mitarbeiter[0]).toMatchObject({ tel: "11", pin: "P1" });
+    expect(s.mitarbeiter[1]).toEqual(sd.mitarbeiter[1]);
+    expect(s.dispoPin).toBe("DP");
+    await als(DU.verwaltung, async () => {
+      const v = await S.sGet("app:stammdaten", null);
+      expect(v.dispoPin).toBeUndefined();
+      expect(v.mitarbeiter[1]).toMatchObject({ geburtstag: "1991-01-01", notfallTel: "N2", start: "Weg 2" });
+      expect(v.mitarbeiter[1].pin).toBeUndefined();
+    });
+  });
+
+  it("⑥ Anträge et finanzen : le MA ses demandes, l'absence des autres ; sa demande passe sans perte", async () => {
+    const an = [{ id: "a1", typ: "urlaub", name: "Anna Muster", von: "2026-11-02", status: "eingereicht", detail: "D1" },
+      { id: "a2", typ: "krank", name: "Bert Beispiel", maId: "ma-2", von: "2026-10-22", status: "genehmigt", detail: "Rücken", fileId: "au-b" }];
+    await roh("insert into public.app_state (key, value, version) values ('state:antraege', $1, 1) on conflict (key) do update set value = excluded.value, version = 1", [JSON.stringify(an)]);
+    await roh("insert into public.app_state (key, value, version) values ('state:finanzen', '{\"einnahmen\":[1]}', 1) on conflict (key) do update set value = excluded.value, version = 1");
+    await als(MA1, async () => {
+      expect(await S.sGet("state:finanzen", null)).toBeNull();
+      const v = await S.sGet("state:antraege", []);
+      expect(v).toEqual([an[0], { id: "a2", typ: "abwesend", name: "Bert Beispiel", maId: "ma-2", von: "2026-10-22", status: "genehmigt" }]);
+      await S.sSet("state:antraege", [...v, { id: "a3", typ: "urlaub", name: "Anna Muster", von: "2027-01-04", status: "eingereicht" }]);
+    });
+    const s = await voll("state:antraege");
+    expect(s).toEqual([...an, { id: "a3", typ: "urlaub", name: "Anna Muster", von: "2027-01-04", status: "eingereicht" }]);
+    await als(DU.qm, async () => {
+      const v = await S.sGet("state:antraege", []);
+      expect(v[1].detail).toBeUndefined();
+      expect(v[0].detail).toBe("D1");
+      expect(await S.sGet("state:finanzen", null)).toEqual({ einnahmen: [1] });
+    });
+  });
 
   // 27.10.2026 (Release 3.1, Befund A1) — les clés des lacunes
   // (20261027110000) : les chemins Dispo réels passent, un profil sans aucun
   // des domaines est refusé par la base, et le magasin reste intact.
-  it("⑤ lacunes de la matrice : les chemins réels passent, kraftstoff est refusé", async () => {
+  it("⑦ lacunes de la matrice : les chemins réels passent, kraftstoff est refusé", async () => {
     const { anschlaegeRepository: AN } = await import("../../modules/anschlaege/repository.js");
     const { materialRepository: MR } = await import("../../modules/material/repository.js");
     for (const k of ["state:material", "state:anschlaege", "state:anschlag_lesungen", "state:koordination"])

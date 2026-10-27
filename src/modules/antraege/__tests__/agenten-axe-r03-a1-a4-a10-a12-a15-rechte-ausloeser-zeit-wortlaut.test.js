@@ -79,15 +79,17 @@ async function beantragt(who = BERTIL, betrag = 300, id = "va-1") {
 //  A1 — LES DROITS DU LIEU
 // ------------------------------------------------------------
 describe("R03 · A1 — qui accorde une avance, qui reconnait une perte", () => {
-  it("l'avance se decide chez la Chefin ou le Teamleiter — le Lohn la VOIT sans la decider",
+  // 27.10.2026 — Inhaber (§6.17 ①) : l'avance se décide chez la GF et le Lohn ;
+  // le Teamleiter la VOIT sans la décider (remplace n°96 pour le Vorschuss).
+  it("l'avance se decide chez la Chefin ou le Lohn — le Teamleiter la VOIT sans la decider",
     () => {
-      expect(zustaendigFuer("vorschuss")).toEqual(["chefin", "teamleiter"]);
-      for (const r of ["chefin", "teamleiter", "master"])
+      expect(zustaendigFuer("vorschuss")).toEqual(["chefin", "lohn"]);
+      for (const r of ["chefin", "lohn", "master"])
         expect(kannBearbeiten(r, "vorschuss"), `${r} doit pouvoir decider`).toBe(true);
-      for (const r of ["lohn", "verwaltung", "einsatzleiter", "mitarbeiter"])
+      for (const r of ["teamleiter", "verwaltung", "einsatzleiter", "mitarbeiter"])
         expect(kannBearbeiten(r, "vorschuss"), `${r} ne decide PAS une avance`).toBe(false);
       // …mais la voit (n°96) : la visibilite est plus large que la decision.
-      for (const r of ["lohn", "verwaltung", "einsatzleiter"])
+      for (const r of ["teamleiter", "lohn", "verwaltung", "einsatzleiter"])
         expect(sichtbarTyp(r, "vorschuss"), `${r} doit VOIR l'avance`).toBe(true);
       expect(sichtbarTyp("mitarbeiter", "vorschuss")).toBe(false);
     });
