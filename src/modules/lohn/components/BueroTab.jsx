@@ -199,7 +199,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   //  le prix, pas le travail. `!drole` (banc, montage sans profil) reste le
   //  repli de ce fichier.
   // ------------------------------------------------------------
-  const euroJePerson = !drole || siehtLohnJePerson(drole);
+  const euroJePerson = !drole || siehtLohnJePerson(drole);   // W4 → hatRecht('sonder.verdienst_je_person')
   const NUR_LOHN_JE_PERSON = tt("Euro je Mitarbeiter: nur Geschäftsführung, Administration und Lohnbuchhaltung.");
   const STRICH = <span className="fns" data-testid="buero-euro-gesperrt" title={NUR_LOHN_JE_PERSON}>—</span>;
   // CHOIX SECONDAIRE, LECTURE LA PLUS PRUDENTE (non tranché par Q16) : tant

@@ -1311,7 +1311,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
   // minutes × Grundlohn) ne se lit que par master / chefin / lohn. Les autres
   // profils de la Durchführung (QM, Einsatzleitung, Teamleiter) gardent les
   // MINUTES de l'écart, pas son prix. `eigeneRolle` vide (banc) : le repli.
-  const euroJePerson = !eigeneRolle || siehtLohnJePerson(eigeneRolle);
+  const euroJePerson = !eigeneRolle || siehtLohnJePerson(eigeneRolle);   // W4 → hatRecht('sonder.verdienst_je_person')
   // `offen` : "" (fermé) | "abrechnung" | "nachtrag" — un seul formulaire,
   // deux portes ; le Nachtrag n'y ajoute que son motif.
   const [offen, setOffen] = useState("");

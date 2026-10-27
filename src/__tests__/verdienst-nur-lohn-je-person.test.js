@@ -106,3 +106,57 @@ describe("V1 · V2 · U1/U2 · U3 — la garde est posée sur la même liste", (
     expect(lies("../legacy/App.jsx")).toContain("const geld=siehtLohnJePerson(drole);");
   });
 });
+
+// ------------------------------------------------------------
+//  27.10.2026 — Inhaber, direkt : le MITARBEITER ne lit pas SON « Verdienst € »
+//  dans l'app (ni Brutto, ni Stundensatz-€, ni Monatssumme) ; ses HEURES
+//  restent. Ses Lohnabrechnungs-PDF (MaProfil « MEINE LOHNABRECHNUNGEN »)
+//  restent pour l'instant. Restent aussi, parce que ce ne sont pas des gains :
+//  le montant de SA demande de Vorschuss, et ses remboursements Kraftstoff.
+// ------------------------------------------------------------
+describe("MA-Welt · rôle mitarbeiter : aucun € de gain, les heures restent", () => {
+  const APP = lies("../legacy/App.jsx");
+  const MA_WELT = APP.slice(APP.indexOf("function MaGrosseWarnung("), APP.indexOf("function MaBestZaehler("));
+  const zwischen = (a, b) => APP.slice(APP.indexOf(a), APP.indexOf(b, APP.indexOf(a) + 1));
+  it("mitarbeiter n'est pas dans LOHN_JE_PERSON (W4 : sonder.verdienst_eigen = nein)", () => {
+    expect(siehtLohnJePerson("mitarbeiter")).toBe(false);
+    expect(LOHN_JE_PERSON).not.toContain("mitarbeiter");
+  });
+  it("le monde MA n'appelle `euro(` que pour le montant de SA demande de Vorschuss", () => {
+    expect(MA_WELT.length).toBeGreaterThan(50000);
+    expect(MA_WELT.match(/euro\([^)]*\)/g)).toEqual(["euro(a.betrag)"]);
+    expect(MA_WELT).not.toMatch(/tt\("[^"]*(Verdienst|Brutto|Stundensatz|Stundenlohn|Monatssumme)[^"]*"\)/);
+    expect(MA_WELT).not.toMatch(/saetzeCentAm|lohnSatz\(|stundenlohn/i);
+  });
+  it("« Meine Stunden » montre des heures, pas d'euros", () => {
+    const st = zwischen("function MaStunden(", "\nfunction ");
+    expect(st.length).toBeGreaterThan(2000);
+    expect(st).not.toMatch(/euro\(|€/);
+    expect(lies("../modules/zeitbefund/spiegel.js")).not.toMatch(/euro\(|€/);
+  });
+  it("Zeiterfassung : l'écart en € se tait pour mitarbeiter", () => {
+    expect(lies("../modules/zeitbefund/components/Zeiterfassung.jsx")).toContain("const euroJePerson = !eigeneRolle || siehtLohnJePerson(eigeneRolle);");
+  });
+  it("les PDF du profil restent (MaProfil « MEINE LOHNABRECHNUNGEN »)", () => {
+    const pr = zwischen("function MaProfil(", "\nfunction ");
+    expect(pr).toContain("abrechnungenAnzeigen(");
+    expect(pr).toContain("MEINE LOHNABRECHNUNGEN");
+  });
+});
+
+describe("W4 · une seule garde nommée, marquée pour hatRecht", () => {
+  const M = "W4 → hatRecht('sonder.verdienst_je_person')";
+  const STELLEN = [
+    "../lib/roles.js", "../legacy/App.jsx", "../modules/lohn/components/BueroTab.jsx",
+    "../modules/zeitbefund/components/Zeiterfassung.jsx", "../modules/datencenter/logic.js",
+    "../modules/verlauf/lohnMaske.js", "../modules/statistik/components/StatistikBereich.jsx",
+  ];
+  for (const p of STELLEN) it(`${p} : chaque appel de siehtLohnJePerson porte le marqueur`, () => {
+    const lignes = lies(p).split("\n").filter((l) => /siehtLohnJePerson\s*[(=]/.test(l) && !/^\s*(import|\/\/|\*)/.test(l));
+    expect(lignes.length).toBeGreaterThan(0);
+    for (const l of lignes) expect(l).toContain(M);
+    // la liste ne vit QUE dans roles.js : aucune copie de rôles dans le code (les commentaires d'histoire comptent pas)
+    const code = lies(p).split("\n").filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).join("\n");
+    if (p !== "../lib/roles.js") expect(code).not.toMatch(/\[\s*"master"\s*,\s*"chefin"\s*,\s*"lohn"\s*\]/);
+  });
+});

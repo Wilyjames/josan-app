@@ -1155,7 +1155,7 @@ export function RentabilitaetTab({ ctx, goto }) {
   // 27.10.2026 — Inhaber-QCM « Verdienst € je Person nur master / chefin /
   // lohn » : ce fichier porte le Bruttolohn de CHAQUE Mitarbeiter nommé. Le
   // bouton ne paraît que pour ces trois profils, et la porte refuse aussi.
-  const lohnJePerson = siehtLohnJePerson(ctx.drole);
+  const lohnJePerson = siehtLohnJePerson(ctx.drole);   // W4 → hatRecht('sonder.verdienst_je_person')
   const datevLohn = () => {
     if (!lohnJePerson) return;
     try {

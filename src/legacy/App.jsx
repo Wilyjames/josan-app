@@ -12577,7 +12577,7 @@ function MonatView({data,ist,drole,toast,goto,
     const doppel=Object.values(dk).filter(n=>n>1).length;
     return{perMA,perFn,perB,status,net,eur,kritisch,autoN,doppel,count:list.length,
       maN:Object.keys(perMA).length};},[list,sd]);
-  const mi=months.indexOf(mk); const geld=siehtLohnJePerson(drole);   // W3 : montants PAR PERSONNE (et par Funktion, qu'un seul homme peut porter) réservés à LOHN_JE_PERSON
+  const mi=months.indexOf(mk); const geld=siehtLohnJePerson(drole);   // W4 → hatRecht('sonder.verdienst_je_person') · W3 : montants PAR PERSONNE (et par Funktion, qu'un seul homme peut porter) réservés à LOHN_JE_PERSON
   const maxFn=Math.max(1,...Object.values(agg.perFn).map(x=>x.net));
   return(<div>
     <div className="plan-toolbar">
@@ -17005,7 +17005,7 @@ function BstManuell({r,anrArr,F,setFin,toast,propagateNr,stornoNr,reSync,reQuell
       <button className="linkbtn" onClick={add}>{tt("speichern ✓")}</button>
       <button className="linkbtn" style={{color:C.slate}} onClick={()=>setOpenM(false)}>{tt("abbrechen")}</button></span>}
   </div>);}
-function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist,toast,updateWeek,abschluss,drole}){const geldJePerson=siehtLohnJePerson(drole);   /* 27.10.2026 · Inhaber-QCM : Lohn € je Mitarbeiter nur master/chefin/lohn — Tabelle « PRO MITARBEITER » und CSV-Ebene « Mitarbeiter » (nur Sichtbarkeit, Rechnung unverändert) */
+function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist,toast,updateWeek,abschluss,drole}){const geldJePerson=siehtLohnJePerson(drole);   /* 27.10.2026 · Inhaber-QCM : Lohn € je Mitarbeiter nur master/chefin/lohn — Tabelle « PRO MITARBEITER » und CSV-Ebene « Mitarbeiter » (nur Sichtbarkeit, Rechnung unverändert) · W4 → hatRecht('sonder.verdienst_je_person') */
   const sd=data.stammdaten;
   const F=normFin(fin);
   const[tab,setTab]=useState("baustellen");

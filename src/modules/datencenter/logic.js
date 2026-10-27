@@ -112,7 +112,7 @@ export const ALLES_ROLLEN = ["master", "chefin", "teamleiter"];
  *  lohn (`LOHN_JE_PERSON`). Le regard global du Teamleiter ne couvre donc PAS
  *  les Lohnabrechnungen ; chacun des autres profils les reçoit seulement s'il
  *  est de la liste. */
-const ohneLohn = (drole, ids) => (siehtLohnJePerson(drole) ? ids : ids.filter((id) => id !== "lohn"));
+const ohneLohn = (drole, ids) => (siehtLohnJePerson(drole) ? ids : ids.filter((id) => id !== "lohn"));   // W4 → hatRecht('sonder.verdienst_je_person')
 
 /** Une pièce de la Dokumentation qui porte la paie d'une personne : le
  *  Lohnbuch et la Mitarbeiter-Chronik, hors leur fassung sans montants. */
