@@ -363,7 +363,7 @@ export default function LnDossier({
                       ? dossier.rechnung.nummern.join(", ")
                       : <span className="lnd-offen">{tt(dossier.rechnung.hinweis)}</span>}
                     {(dossier.rechnung.gutschriften || []).map((g) => (
-                      <div key={g.nummer} className="lnd-gutschrift" data-anker="lnd-gutschrift">
+                      <div key={g.nummer} data-anker="lnd-gutschrift">
                         {tt("Gutschrift")} {g.nummer}
                         {g.betrag != null ? ` · ${euroOderStrich(g.betrag)}` : ""}
                         {" · "}{g.bezug.length

@@ -200,7 +200,7 @@ export function setVerlaufAkteur(a) {
   AKTEUR = a && (a.name || a.rolle || a.drole)
     ? { name: a.name || "", rolle: a.rolle || "", drole: a.drole || "",
       // W3f : tous les rôles du compte — le serveur juge sur leur UNION (A03).
-      droles: Array.isArray(a.droles) ? a.droles.filter(Boolean).map(String) : [], ...(a.maId ? { maId: String(a.maId) } : {}) } : null;   // R3.3 (27.10.2026, Inhaber) : la session Mitarbeiter porte sa maId
+      droles: Array.isArray(a.droles) ? a.droles.filter(Boolean).map(String) : [], ...(a.maId ? { maId: String(a.maId) } : {}), ...(a.email ? { email: String(a.email) } : {}) } : null;   // R3.3 (27.10.2026, Inhaber) : la session Mitarbeiter porte sa maId ; le bureau son e-mail (Signatur je Person, Anschläge)
   if (AKTEUR && AKTEUR.drole)
     for (const f of [...AKTEUR_HOERER]) {
       try { f(AKTEUR); } catch { /* un auditeur ne bloque jamais la session */ }
