@@ -64,7 +64,7 @@
 //     quel que soit l'appelant.
 // ============================================================
 import { sGet, schreibAbsichtMerken, DEMO, dualSchreiben, zeilenZuerst, KOLLISION_MELDUNG } from "./storage.js";
-import { logEreignis, verlaufAkteur } from "./verlauf.js";
+import { logEreignis, verlaufAkteur, akteurWirdErwartet, aufAkteur } from "./verlauf.js";
 import { ansichtenVon, darfDokumentRegel, darfSchreiben, schreibRechteAktuell, fichenServerLesbar } from "./roles.js";   // J-LOHN-BLOCK : le droit d'ÉCRIRE la paie (voir en fin de fichier)
 // 28.09.2026 (F3) — LE CABLAGE VERS LES TABLES, DERRIERE LE DRAPEAU.
 // Ce fichier est le point de passage UNIQUE des deux clés (son en-tête le dit
@@ -371,9 +371,9 @@ export function fichenRechtVergessen() { rechtWiederFragen(RECHT_FICHEN); }
 /** LE RATTRAPAGE DE LECTURE. Chaque fiche du bloc qui n'a pas sa ligne, ou
  *  dont la ligne dit autre chose, repart à sa ligne sur la version qu'on vient
  *  de lire. Un échec ne prive personne de ses Stammdaten : le bloc est lu de
- *  toute façon, et le manque se dit au journal de la console. */
+ *  toute façon, et le manque se dit au journal de la console. */ /* W3f · 27.10 : la session est annoncée mais son profil n'est pas encore là (lecture du démarrage) — on n'interroge pas le serveur sous « aucun rôle » ; le rapprochement attend le profil, sur le dernier bloc lu, puis passe par la même porte. */ let fichenWartend = null; function fichenNachDemProfil(sd, schreiben) { const erst = !fichenWartend; fichenWartend = { sd, schreiben }; if (!erst) return; const ab = aufAkteur(() => { const w = fichenWartend; fichenWartend = null; ab(); if (w) fichenAbgleichen(letzterBlob || w.sd, w.schreiben).catch((e) => console.warn("[stammdaten] Fichen-Abgleich nach Login", e && e.message)); }); }
 async function fichenAbgleichen(sd, schreiben = true) {   // 26.10.2026 · S02 : même régime que `lohnAbgleichen`
-  if (nichtJetzt(RECHT_FICHEN) || !sd || !Array.isArray(sd.mitarbeiter)) return; if (!fichenServerLesbar((verlaufAkteur() || {}).drole)) { abgleichZaehlen("verwaltung", "kein_recht"); return; }   // W3 · 27.10 : un profil que `mitarbeiter.write` ne nomme pas ne DEMANDE plus — le 403 par session (lohn, einsatzleiter, fuhrpark, salarié) n'était que du bruit
+  if (nichtJetzt(RECHT_FICHEN) || !sd || !Array.isArray(sd.mitarbeiter)) return; if (!(verlaufAkteur() || {}).drole && akteurWirdErwartet()) { fichenNachDemProfil(sd, schreiben); return; } if (!fichenServerLesbar((verlaufAkteur() || {}).drole)) { abgleichZaehlen("verwaltung", "kein_recht"); return; }   // W3 · 27.10 : un profil que `mitarbeiter.write` ne nomme pas ne DEMANDE plus — le 403 par session (lohn, einsatzleiter, fuhrpark, salarié) n'était que du bruit
   let fichen;
   try { fichen = await fichenZeilenLesen(null); }
   catch (e) { rueckschlagMerken(RECHT_FICHEN); abgleichZaehlen("verwaltung", e && e.code === "kein_recht" ? "kein_recht" : "lesen_fehlgeschlagen");

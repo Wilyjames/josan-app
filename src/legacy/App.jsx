@@ -40,7 +40,7 @@ import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag,
 // un auteur » (n°159) vit dans lib/verlauf.js, pas chez ses appelants. La
 // procuration du Schichttausch doit NOMMER qui inscrit ; elle lit ce nom à la
 // même source que le board des Bestätigungen (UnbestaetigtBoard l.130).
-import { setVerlaufAkteur, logEreignis, verlaufAkteur, akteurPerson, verlaufListe, verlaufScheibenCache, verlaufScheibenVergessen, EVENTLOG_TAG_PRAEFIX } from "../lib/verlauf.js"; import { fotoLader } from "../lib/fotoLader.js"; // 26.10.2026 PERF WP3 : même ligne (App.jsx est cité par numéro de ligne)
+import { setVerlaufAkteur, akteurErwarten, logEreignis, verlaufAkteur, akteurPerson, verlaufListe, verlaufScheibenCache, verlaufScheibenVergessen, EVENTLOG_TAG_PRAEFIX } from "../lib/verlauf.js"; import { fotoLader } from "../lib/fotoLader.js"; // 26.10.2026 PERF WP3 : même ligne (App.jsx est cité par numéro de ligne)
 import { schichtStatusSpur } from "../lib/planspur.js";
 // 05.09.2026 (nuit) · S18 KONF2 — NOMMER une Baustelle est un acte, et il
 // n'en restait aucune trace (sa suppression en laissait une, son baptême
@@ -1495,7 +1495,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   },[account,data]);
 
   const[demoGlobal,setDemoGlobalS]=useState(false);
-  useEffect(()=>{if(DEMO){setLoaded(true);return;}(async()=>{
+  useEffect(()=>{if(DEMO){setLoaded(true);return;}akteurErwarten();(async()=>{   // W3f : une session vient — les portes de droit attendent son profil (verlauf.js#akteurErwarten)
     // Wortlaut 42 : le drapeau de la démo globale se lit AVANT tout —
     // s'il est levé, chaque clé lue ensuite vient du monde parallèle.
     try{const gf=await globalDemoStatus();setGlobalDemo(!!gf.aktiv);setDemoGlobalS(!!gf.aktiv);}catch{/* boot */}
