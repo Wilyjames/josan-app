@@ -1062,6 +1062,13 @@ function ZeiterfassungZeile({ z, darf, refus, laeuft, sicht, zelle, setZelle,
   const zIst = plage(z.ist);
   const sperrGrund = !darf ? refus
     : ohneSchicht ? tt("Diese Zeile hat keine Schicht — hier gibt es keine Zelle zu füllen.") : "";
+  // R3.3 · F4 (Inhaber via Koordinator) : le Sakra MELDE la présence de son équipe
+  // (clause 226, `melden` — la porte juge l'équipe et le jour, le serveur
+  // `schicht_team`) sans le droit général d'écrire la Zeiterfassung. Ist,
+  // Durchführung et les gestes de masse restent fermés pour lui.
+  const sperrPraesenz = sicht === "sakra" && !darf
+    ? (ohneSchicht ? tt("Diese Zeile hat keine Schicht — hier gibt es keine Zelle zu füllen.") : "")
+    : sperrGrund;
 
   const zid = (sp) => zellId(z.id, sp);
   const aktiv = (sp) => (zelle === zid(sp) ? " ze-zelle-an" : "");
@@ -1156,7 +1163,7 @@ function ZeiterfassungZeile({ z, darf, refus, laeuft, sicht, zelle, setZelle,
         <div className="ze-zeit" data-zelle={zid("praesenz")} tabIndex={0}
           onFocus={() => setZelle(zid("praesenz"))}>
           <JosanWahl className="inp ze-inp" value={abwesendOffen ? "abwesend" : z.praesenz.status} aria-label={tt("Präsenz")}
-            data-anker="ze-praesenz-wahl" disabled={!!sperrGrund || laeuft} title={sperrGrund}
+            data-anker="ze-praesenz-wahl" disabled={!!sperrPraesenz || laeuft} title={sperrPraesenz}
             onChange={(e) => {
               const wert = e.target.value;
               // « abwesend » sans motif n'écrit rien : il ouvre le champ du motif.
