@@ -314,7 +314,10 @@ describe("KETTE · les boutons du LN-Management jusqu a la porte", () => {
     // la liste de ceux qui voient l ecran et celle de ceux qui reclament a la
     // porte sont la MEME, et le quinzieme profil est entre dans les deux.
     expect(mitVue).toEqual(["chefin", "lnb", "master", "qm", "teamleiter"]);
-    expect(schreibRollen("ln_anforderung", null).sort()).toEqual(mitVue);
+    // 27.10.2026 (Inhaber via coordination) : « QM schreibt NUR QM-Bereiche » — QM VOIT l'écran « ln »
+    // (lecture seule, comme chaque menu) mais ne réclame plus : « Menü lesend ≠ Anfordern ». L'invariant
+    // tient pour chaque profil qui ÉCRIT ; le QM lecteur en est la seule exception, nommée.
+    expect(schreibRollen("ln_anforderung", null).sort()).toEqual(mitVue.filter((p) => p !== "qm"));
   });
 
   it("⑱ la garde du magasin range LES DEUX PORTES DE LA RECLAMATION sous `ln_anforderung` — et il n y en a pas d autres a ranger", () => {

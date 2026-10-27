@@ -15,8 +15,9 @@
 --     les projections de RLS-Lesen masquent ces valeurs ; et lesen.thema.lohn
 --     (les Mitteilungen de paie se lisent en clair, aucune projection ne les
 --     masque) ;
---  ②a ni `dateien.select` : le registre des fichiers porte aussi les lignes
---     `au` (Krankmeldungen) — question posée à RLS-Lesen ; le Postfach lit le KV ;
+--  ②a `dateien.select` : RENDU (27.10.2026) — le registre suit les règles des
+--     fichiers (040790) et la santé est armée (040800) : une ligne `au` ne se
+--     lit plus par ce droit seul ;
 --  ②b les TAUX par personne non plus (Rollen-Prüfung A5, coordination
 --     27.10.2026 : « Einsatzleitung sieht keine €; QM nur lesend ohne € ») :
 --     lohnsatz.select et lohn.saetze_lesen sont RETIRÉS à qm, lohn.saetze_lesen
@@ -30,7 +31,9 @@
 --     l'AKTE) ; et audit_mappe, nachfassen (« Erinnerung ohne Entscheidung »).
 --     Restent les accusés de communication (nachrichten, meldungen,
 --     lesequittung, berichte_lesen) : les siens, pas le domaine d'un autre.
---     RETIRÉS : ln_anforderung, dokumentation, koordination, dokument-senden ;
+--     RETIRÉS : ln_anforderung, dokument-senden. GARDÉS (coordination 27.10.2026, mesuré) :
+--     dokumentation (sa propre documentation / rapport qualité à la GF, Aufgabe 8)
+--     et koordination (Audit-Probe et Nachfassen y posent des tâches — ses gestes QM) ;
 --  ③b AUCUN autre droit d'écriture nouveau (`schreiben.*`, `*.write`, `sonder.*`) : les
 --     écritures de fond d'un lecteur sont sautées sans trace (torwache.still),
 --     un geste de la main reçoit le refus nommé.
@@ -46,7 +49,7 @@ select 'qualitaetsmanagement', k.recht
    and k.recht not in ('lohn.betraege_lesen', 'personalkosten.select',
                        'personal.gesundheit_lesen', 'dokumente.medizinisch.select',
                        'lesen.thema.lohn', 'lohnsatz.select', 'lohn.saetze_lesen',
-                       'dateien.select',
+                       -- dateien.select : plus exclu (27.10.2026) — 040790/040800 filtrent les lignes `au`
                        -- 27.10.2026 (r32, Inhaber) : Personalakte pour QM « LESEN, aber OHNE € und OHNE
                        -- Gesundheit » — projection à venir (RLS-Lesen) ; d'ici là rien plutôt que la ligne entière
                        'personal.select')
@@ -61,9 +64,8 @@ delete from public.role_permissions
 -- ③ ---------------------------------------------------------------------------
 delete from public.role_permissions
  where rolle = 'qualitaetsmanagement'
-   and permission in ('schreiben.ln_anforderung', 'schreiben.dokumentation',
-                      'schreiben.koordination', 'schreiben.dokument-senden');
+   and permission in ('schreiben.ln_anforderung', 'schreiben.dokument-senden');
 -- 27.10.2026 (intégration r32) : le standard de roles.js suit (sans qm) — la
 -- copie serveur du standard aussi (banc bugs947/l15 ⑥ : elle = roles.js).
 delete from public.app_state_bereich_standard
- where drole = 'qm' and bereich in ('ln_anforderung', 'dokumentation', 'koordination', 'dokument-senden');
+ where drole = 'qm' and bereich in ('ln_anforderung', 'dokument-senden');

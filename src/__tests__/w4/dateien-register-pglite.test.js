@@ -91,7 +91,15 @@ describe("W4 · registre dateien", () => {
 
   it("③ le reste ne bouge pas ; sans dateien.select rien de plus ; désarmer rend l'état d'avant", async () => {
     for (const d of DATEIEN_SELECT) expect(await sieht(DU[d], "mail/foto.jpg"), d).toBe(true);
-    expect(await sieht(DU.qm, "mail/foto.jpg")).toBe(false);
+    // 27.10.2026 (Rechte-Einheit, coordination ②) : Postfach/Datencenter couplent dateien.select — chaque
+    // profil qui a le menu l'a, QM compris. « Sans dateien.select » se joue donc en le RETIRANT à QM.
+    const hatte = (await q("select 1 from public.role_permissions where rolle = 'qualitaetsmanagement' and permission = 'dateien.select'")).length > 0;
+    await q("delete from public.role_permissions where rolle = 'qualitaetsmanagement' and permission = 'dateien.select'");
+    try {
+      expect(await sieht(DU.qm, "mail/foto.jpg")).toBe(false);
+    } finally {
+      if (hatte) await q("insert into public.role_permissions (rolle, permission) values ('qualitaetsmanagement', 'dateien.select') on conflict do nothing");
+    }
     expect(await sieht(MA1, "kv/file:frei")).toBe(false);
     await q("update public.app_state_lesematrix set scharf = false where grundschluessel = '#gesundheitsdateien'");
     try {

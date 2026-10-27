@@ -194,7 +194,7 @@ describe("W4 — alle 16 Rollen vollständig eingerichtet", () => {
     // A5 (coordination 27.10.2026) : « QM nur lesend ohne € » — ni taux ni montants.
     const MASKE = ["lohn.betraege_lesen", "personalkosten.select", "personal.gesundheit_lesen",
       "dokumente.medizinisch.select", "lesen.thema.lohn", "sonder.verdienst_je_person",
-      "lohnsatz.select", "lohn.saetze_lesen", "dateien.select",   // dateien : lignes `au` (RLS-Lesen)
+      "lohnsatz.select", "lohn.saetze_lesen",   // dateien.select : rendu le 27.10.2026 (040790 + 040800)
       // 27.10.2026 (r32) Inhaber : Personalakte « LESEN, aber OHNE € und OHNE Gesundheit » — la ligne entière, non.
       "personal.select"];
     // « QM: auch System-Health/Diagnose lesend geben » — chaque menu, sans exception.
@@ -211,14 +211,15 @@ describe("W4 — alle 16 Rollen vollständig eingerichtet", () => {
     expect(rows.some((x) => x.rolle === "einsatzleiter" && x.permission === "lohn.saetze_lesen"), "A5 : EL sans taux").toBe(false);
     // Inhaber 27.10.2026 : « QM behält seine eigenen QM-Schreibgesten laut Wortlaut 287 … Schreiben NUR diese QM-Bereiche ».
     expect([...qm].filter((p) => p.startsWith("schreiben.")).sort()).toEqual([
-      "schreiben.akte", "schreiben.audit_mappe", "schreiben.berichte_lesen", "schreiben.lesequittung",
+      "schreiben.akte", "schreiben.audit_mappe", "schreiben.berichte_lesen", "schreiben.dokumentation",
+      "schreiben.koordination", "schreiben.lesequittung",   // 27.10.2026 : gardés (Audit-Probe, Nachfassen, rapport qualité)
       "schreiben.meldungen", "schreiben.nachfassen", "schreiben.nachrichten", "schreiben.nichtkonformitaet",
       "schreiben.nichtkonformitaet_massnahme", "schreiben.nichtkonformitaet_melden", "schreiben.qm_freigabe"]);
     const QM = uid(ROLLEN.indexOf("qualitaetsmanagement"));
     const s = (await als("qualitaetsmanagement", QM, () => q(`select public.hat_recht('schreiben.qm_freigabe') as freigabe,
       public.hat_recht('schreiben.nichtkonformitaet') as nk, public.hat_recht('schreiben.plan') as plan,
       public.hat_recht('schreiben.verwaltung') as verwaltung, public.hat_recht('schreiben.koordination') as koord`)))[0];
-    expect(s).toEqual({ freigabe: true, nk: true, plan: false, verwaltung: false, koord: false });
+    expect(s).toEqual({ freigabe: true, nk: true, plan: false, verwaltung: false, koord: true });   // koordination gardé (27.10.2026)
   });
 
   // Inhaber 27.10.2026 (coordination) : « QM behält Baustellenkontrollen, QM bekommt NICHT durchfuehrung ».

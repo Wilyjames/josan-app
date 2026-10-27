@@ -392,14 +392,10 @@ describe("W4 · smoke par profil (vrais repositories, RLS de PGlite)", () => {
     const id = an.items.find((x) => x.titel === "R3.1").id;
     await als(DU.lnb, () => AN.alsGelesen({ id, leserId: "lnb", wann: "2026-10-27T10:00:00Z" }));
     expect(JSON.stringify(await voll("state:anschlag_lesungen"))).toMatch(/lnb/);
-    // koordination : tous les profils SAUF qm — 27.10.2026, Inhaber (coordination) : « QM behält seine
-    // eigenen QM-Schreibgesten laut Wortlaut 287 … Schreiben NUR diese QM-Bereiche » (030300 ③).
-    await als(DU.lnb, async () => { await S.sSet("state:koordination", { todos: [{ id: "r31", titel: "R3.1" }] }); });
+    // koordination : tous les profils — QM compris (coordination 27.10.2026 : Audit-Probe et Nachfassen
+    // y posent des tâches, « QM behält seine QM-Aufgaben »)
+    await als(DU.qm, async () => { await S.sSet("state:koordination", { todos: [{ id: "r31", titel: "R3.1" }] }); });
     expect((await voll("state:koordination")).todos[0].id).toBe("r31");
-    await als(DU.qm, async () => {
-      try { await S.sSet("state:koordination", { todos: [{ id: "qm", titel: "QM" }] }); } catch { /* refus : attendu */ }
-    });
-    expect((await voll("state:koordination")).todos[0].id, "QM n'écrit pas koordination").toBe("r31");
     // kraftstoff : aucun des domaines — la base refuse, rien ne bouge
     for (const k of ["state:material", "state:fuhrpark", "state:anschlaege", "state:notation"]) {
       const vorher = JSON.stringify(await voll(k));

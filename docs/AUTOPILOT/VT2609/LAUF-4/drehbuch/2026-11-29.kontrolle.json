@@ -8065,12 +8065,12 @@
    ]
   },
   {
-   "id": "2026-11-29|qm|falscher-akteur|koordinationRepository.todoNachricht#kontrolle",
+   "id": "2026-11-29|mitarbeiter|falscher-akteur|koordinationRepository.todoNachricht#kontrolle",
    "tag": "2026-11-29",
    "uhr": "2026-11-29T18:36",
    "akteur": {
-    "profil": "qm",
-    "konto": "p-rolle-qm"
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoNachricht (src/modules/koordination/repository.js:1923)",
@@ -8091,12 +8091,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
+    "quelle": null
    },
    "lesen": [
     {
-     "profil": "qm",
+     "profil": "mitarbeiter",
      "schirm": "todosall",
      "anker": "teamleiter-aufgabe-kommentare",
      "ort": "Alle Aufgaben › 💬 Kommentare"
@@ -8113,8 +8113,8 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
-     "quelle": "src/lib/torwache.js:80",
+     "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
+     "quelle": null,
      "sieht": false,
      "bereich": "koordination"
     }
@@ -8124,12 +8124,13 @@
     "tor:koordinationRepository.todoNachricht"
    ],
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "aucun profil de la matrice n'est sans le droit koordination (src/lib/roles.js, SCHREIB_BEREICHE) ; la garde se tait devant une session Mitarbeiter (src/lib/torwache.js:77) : la porte appelée au banc accepterait. le corps ne juge que le texte non vide et l'existence de la tâche ; ni l'auteur du message ni le porteur ne sont comparés à un profil : tout profil de bureau écrit dans le fil"
    },
    "ecran": {
     "spielbar": true
    },
-   "text": "Qualitätsmanagement (sans le droit) tente koordinationRepository.todoNachricht : refus, l'action est absente de son écran",
+   "text": "mitarbeiter (sans le droit) tente koordinationRepository.todoNachricht : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "todosall",
     "ankerVorschlag": [
@@ -8146,7 +8147,8 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "qm"
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m01"
      }
     }
    }
@@ -29373,12 +29375,12 @@
    ]
   },
   {
-   "id": "2026-11-29|qm|falscher-akteur|koordinationRepository.todoLoeschen#kontrolle",
+   "id": "2026-11-29|mitarbeiter|falscher-akteur|koordinationRepository.todoLoeschen#kontrolle",
    "tag": "2026-11-29",
    "uhr": "2026-11-29T20:22",
    "akteur": {
-    "profil": "qm",
-    "konto": "p-rolle-qm"
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoLoeschen (src/modules/koordination/repository.js:1925)",
@@ -29398,12 +29400,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
+    "quelle": null
    },
    "lesen": [
     {
-     "profil": "qm",
+     "profil": "mitarbeiter",
      "schirm": "todosall",
      "anker": "teamleiter-aufgabe-loeschen",
      "ort": "Alle Aufgaben › 🗑 (corbeille d'une tâche)"
@@ -29420,8 +29422,8 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
-     "quelle": "src/lib/torwache.js:80",
+     "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
+     "quelle": null,
      "sieht": false,
      "bereich": "koordination"
     }
@@ -29431,12 +29433,13 @@
     "tor:koordinationRepository.todoLoeschen"
    ],
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "aucun profil de la matrice n'est sans le droit koordination (src/lib/roles.js, SCHREIB_BEREICHE) ; la garde se tait devant une session Mitarbeiter (src/lib/torwache.js:77) : la porte appelée au banc accepterait. le corps ne compare l'auteur de la suppression ni au porteur ni au poseur (il nomme seulement la personne de la session dans le Verlauf) ; tout profil de bureau qui appelle la porte supprime"
    },
    "ecran": {
     "spielbar": true
    },
-   "text": "Qualitätsmanagement (sans le droit) tente koordinationRepository.todoLoeschen : refus, l'action est absente de son écran",
+   "text": "mitarbeiter (sans le droit) tente koordinationRepository.todoLoeschen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "todosall",
     "ankerVorschlag": [
@@ -29453,7 +29456,8 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "qm"
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m01"
      }
     }
    }

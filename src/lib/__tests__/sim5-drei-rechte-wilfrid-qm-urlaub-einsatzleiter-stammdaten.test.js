@@ -179,9 +179,11 @@ describe("SIM5 · les trois droits de Wilfrid (§0 bis, 23 h 20 / 23 h 25 / 23 h
     // 22.10.2026 : QUINZE depuis « nachfassen ». Les quatorze d'avant sont
     // tous la — le droit de POINTER (§0 bis l.280, 21 h 05) s'ajoute, il ne
     // remplace rien. C'est la seule ecriture que l'ordre donne au QM.
-    expect(ecrit("qm"), "les 14 domaines d avant, plus « nachfassen »").toEqual([
-      "akte", "audit_mappe", "berichte_lesen", "dokument-senden", "dokumentation",
-      "koordination", "lesequittung", "ln_anforderung", "meldungen", "nachfassen",
+    // 27.10.2026 (Inhaber via coordination) : « QM schreibt NUR QM-Bereiche » — `dokument-senden` et
+    // `ln_anforderung` partent ; dokumentation et koordination restent (Audit-Probe, Nachfassen, rapport).
+    expect(ecrit("qm"), "les 14 domaines d avant, plus « nachfassen », moins les deux du 27.10").toEqual([
+      "akte", "audit_mappe", "berichte_lesen", "dokumentation",
+      "koordination", "lesequittung", "meldungen", "nachfassen",
       "nachrichten", "nichtkonformitaet", "nichtkonformitaet_massnahme",
       "nichtkonformitaet_melden", "qm_freigabe",
     ]);

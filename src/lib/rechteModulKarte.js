@@ -34,11 +34,11 @@ export const MODUL_KARTE = Object.freeze({
   plan:            { liest: ["plan.select"], schreibt: ["plan", "einsatz_freigabe"] },
   quartal:         { liest: ["plan.select"], schreibt: [] },
   bilanz:          { liest: ["plan.select"], schreibt: [] },
-  // `dateien.select` n'est PAS couplé : le registre `dateien` porte aussi les
-  // lignes `au` (Krankmeldungen) — question posée à RLS-Lesen (27.10.2026) ;
-  // le Postfach lit le KV, il s'ouvre sans ce droit.
-  datencenter:     { liest: [], schreibt: ["dateien"] },
-  postfach:        { liest: [], schreibt: ["dateien", "tankbeleg_zuordnung"] },
+  // `dateien.select` couplé (27.10.2026, coordination ②) : le registre `dateien`
+  // suit les règles des fichiers (040790) et la santé est armée (040800) —
+  // une ligne `au` ne se lit plus par ce droit seul.
+  datencenter:     { liest: ["dateien.select"], schreibt: ["dateien"] },
+  postfach:        { liest: ["dateien.select"], schreibt: ["dateien", "tankbeleg_zuordnung"] },
   notation:        { liest: ["stellungnahmen.select"], schreibt: ["notation"] },
   // Steuerung · Geschäftsführung · Statistik
   cockpit:         { liest: ["plan.select"], schreibt: [] },

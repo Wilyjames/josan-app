@@ -148,13 +148,16 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `sonder.uk_suche_sehen` Unterkunft: Suchaufgaben sehen | sonder | ✓ | · | · | · | ✓ | · | · | · | · | · | · | · | · | · | · | · |
 | `abschluss.write` abschluss.write | schreiben | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
 | `anschlaege.write` anschlaege.write | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `antraege.daten_lesen` antraege.daten_lesen | schreiben | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `antraege.sonstige.write` antraege.sonstige.write | schreiben | ✓ | · | · | ✓ | · | · | · | · | ✓ | · | · | ✓ | · | · | · | · |
+| `antraege.vorschuss_entscheiden` antraege.vorschuss_entscheiden | schreiben | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
 | `anzeige.write` anzeige.write | schreiben | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `barem.write` barem.write | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `baustellen.write` baustellen.write | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
 | `bewertung.write` bewertung.write | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
 | `config.write` config.write | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `dateien.write` dateien.write | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
+| `dispo.kollegen_lesen` dispo.kollegen_lesen | schreiben | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `distanz.write` distanz.write | schreiben | ✓ | ✓ | · | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
 | `dokumentation.regeln.write` dokumentation.regeln.write | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `dokumentation.write` dokumentation.write | schreiben | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
@@ -164,6 +167,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `durchfuehrung.write` durchfuehrung.write | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
 | `fahrgemeinschaft.regeln.write` fahrgemeinschaft.regeln.write | schreiben | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | · | · | · | · | · |
 | `fahrgemeinschaft.write` fahrgemeinschaft.write | schreiben | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | · | ✓ | · | · | · | · | · |
+| `finanzen.daten_lesen` finanzen.daten_lesen | schreiben | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `fuhrpark.kosten.write` fuhrpark.kosten.write | schreiben | ✓ | · | · | · | · | · | · | · | · | · | ✓ | ✓ | · | · | · | · |
 | `fuhrpark.write` fuhrpark.write | schreiben | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · | · |
 | `funktionen.write` funktionen.write | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
@@ -189,17 +193,20 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `plan.write` plan.write | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | ✓ | ✓ | · | ✓ | ✓ | · | · |
 | `planungsfaelle.schreiben` planungsfaelle.schreiben | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
 | `presence.write` presence.write | schreiben | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `projekte.daten_lesen` projekte.daten_lesen | schreiben | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `projekte.write` projekte.write | schreiben | ✓ | ✓ | · | · | · | · | · | ✓ | · | · | · | · | · | · | · | · |
 | `psa.write` psa.write | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
 | `rechnung.register.import` rechnung.register.import | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | ✓ | · | · |
 | `rueckmeldung.entscheiden` rueckmeldung.entscheiden | schreiben | ✓ | ✓ | · | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
 | `schulungen.write` schulungen.write | schreiben | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
 | `showroom.moderieren` showroom.moderieren | schreiben | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `stammdaten.adressen_lesen` stammdaten.adressen_lesen | schreiben | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `statistik.regeln.write` statistik.regeln.write | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `statistik.write` statistik.write | schreiben | ✓ | ✓ | · | · | · | · | ✓ | · | · | · | · | · | · | · | · | · |
 | `stellungnahmen.write` stellungnahmen.write | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
 | `todos.uebersicht` todos.uebersicht | schreiben | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `todos.zuweisen` todos.zuweisen | schreiben | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `unterkunft.daten_lesen` unterkunft.daten_lesen | schreiben | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `unterkunft.regeln.write` unterkunft.regeln.write | schreiben | ✓ | ✓ | · | · | ✓ | · | · | · | · | · | · | · | · | · | · | · |
 | `unterkunft.write` unterkunft.write | schreiben | ✓ | ✓ | · | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · |
 | `urlaub.freigabe.write` urlaub.freigabe.write | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
@@ -225,7 +232,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `schreiben.sakra` Sakra-Kanal | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · |
 | `schreiben.erfahrung` Erfahrungsgedächtnis (Lehren) | schreiben | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `schreiben.kette` Handlungsketten | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
-| `schreiben.koordination` Aufgaben & Berichte | schreiben | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
+| `schreiben.koordination` Aufgaben & Berichte | schreiben | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `schreiben.ziele` Tages- & Wochenziele | schreiben | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `schreiben.kraftstoff` Kraftstoff | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | · | · | · | · |
 | `schreiben.tankbeleg_zuordnung` Tankbeleg zuordnen | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | · | ✓ | · | · |
@@ -248,7 +255,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `schreiben.nachtrag` Nachträge einreichen | schreiben | ✓ | ✓ | · | · | · | · | · | ✓ | · | · | · | · | · | · | · | · |
 | `schreiben.nachtrag_entscheiden` Nachträge entscheiden | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `schreiben.projekte` Projekte & Kataloge | schreiben | ✓ | ✓ | · | · | · | · | ✓ | ✓ | · | · | · | · | · | · | · | · |
-| `schreiben.dokumentation` Dokumentation (erstellen & senden) | schreiben | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
+| `schreiben.dokumentation` Dokumentation (erstellen & senden) | schreiben | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `schreiben.verlauf` Verlauf richtigstellen | schreiben | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `schreiben.audit_mappe` Audit-Mappe vorbereiten | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | ✓ | · |
 | `schreiben.nachfassen` Nachfassen (Erinnerung ohne Entscheidung) | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | ✓ | · |
@@ -336,7 +343,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `berichte.select` berichte.select | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | ✓ | · |
 | `bewertung.select` bewertung.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · |
 | `chat.archiv.select` chat.archiv.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | · | · | · | · | · | ✓ | ✓ | · |
-| `dateien.select` dateien.select | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | ✓ | ✓ | ✓ | · | ✓ | · | · |
+| `dateien.select` dateien.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `dokumentation.select` dokumentation.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `dokumente.medizinisch.select` dokumente.medizinisch.select | lesen | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
 | `dokumente.meta.select` dokumente.meta.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | ✓ | · |
@@ -400,7 +407,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `notation.daten_lesen` Notation vollständig lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `verlauf.alle_lesen` Verlauf aller lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 
-Summe je Rolle: Admin 295 · GF 269 · TL 164 · EL 138 · UK 53 · FG 54 · Stat 72 · PM 52 · Lohn 87 · KS 68 · FP 68 · Verw 104 · Mat 52 · LN 70 · QM 140 · MA 0 (von 295).
+Summe je Rolle: Admin 302 · GF 276 · TL 170 · EL 145 · UK 60 · FG 61 · Stat 79 · PM 59 · Lohn 95 · KS 74 · FP 74 · Verw 110 · Mat 59 · LN 76 · QM 149 · MA 0 (von 302).
 <!-- <<< W4-ROLLEN-TABELLE -->
 
 ## 9. Smoke Staging 16 Rollen (27.10.2026): Menü sichtbar, Ansicht „Keine Berechtigung“
@@ -475,8 +482,8 @@ Inhaber (über die Koordination, 27.10.2026): Der Administrator stellt je Profil
 | Planung | Wochenplan (`plan`) | `plan.select` | — | `schreiben.plan`, `schreiben.einsatz_freigabe` |
 | Planung | Wochen-Übersicht (`quartal`) | `plan.select` | — | — (nur Lesen) |
 | Planung | Wochenbilanz (`bilanz`) | `plan.select` | — | — (nur Lesen) |
-| Planung | Datencenter (`datencenter`) | — | — | `schreiben.dateien` |
-| Planung | Baustellen-Postfach (`postfach`) | — | — | `schreiben.dateien`, `schreiben.tankbeleg_zuordnung` |
+| Planung | Datencenter (`datencenter`) | `dateien.select` | — | `schreiben.dateien` |
+| Planung | Baustellen-Postfach (`postfach`) | `dateien.select` | — | `schreiben.dateien`, `schreiben.tankbeleg_zuordnung` |
 | Planung | Notation & Stellungnahme (`notation`) | `stellungnahmen.select` | — | `schreiben.notation` |
 | Steuerung | Cockpit (`cockpit`) | `plan.select` | — | — (nur Lesen) |
 | Geschäftsführung | Zahlen-Cockpit (`gfcockpit`) | `plan.select` | — | — (nur Lesen) |

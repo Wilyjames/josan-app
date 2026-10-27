@@ -116,7 +116,7 @@ const BASELINE_AUTRES = {
   "nachtrag_entscheiden": ["chefin","master"],
   "abschluss": ["chefin","lohn","master"],
   "ln": ["chefin","lnb","master"],
-  "ln_anforderung": ["chefin","lnb","master","qm"],
+  "ln_anforderung": ["chefin","lnb","master"],   // 27.10.2026 Inhaber : QM ne réclame plus de LN (« QM schreibt NUR QM-Bereiche »)
   "einsatz_freigabe": ["chefin","einsatzleiter","master"],
   "buero": ["chefin","lohn","master"],
   "kraftstoff": ["chefin","kraftstoff","master"],
@@ -142,7 +142,7 @@ const BASELINE_AUTRES = {
   "notation": ["chefin","einsatzleiter","master"],
   "projekte": ["chefin","master","projektmanager","statistiker"],
   "akte": ["chefin","einsatzleiter","fahrgemeinschaft","fuhrpark","kraftstoff","lnb","lohn","master","material","projektmanager","qm","statistiker","unterkunft","verwaltung"],
-  "dokument-senden": ["chefin","einsatzleiter","fahrgemeinschaft","fuhrpark","kraftstoff","lnb","lohn","master","material","projektmanager","qm","statistiker","unterkunft","verwaltung"],
+  "dokument-senden": ["chefin","einsatzleiter","fahrgemeinschaft","fuhrpark","kraftstoff","lnb","lohn","master","material","projektmanager","statistiker","unterkunft","verwaltung"],   // 27.10.2026 Inhaber : sans qm
   "qm_freigabe": ["chefin","master","qm"],
   "nachfassen": ["chefin","master","qm"],
   "dokument_archivieren": ["chefin","master"],

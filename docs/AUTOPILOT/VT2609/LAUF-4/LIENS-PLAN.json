@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-27T11:11:00.984Z",
+ "erzeugtAm": "2026-10-27T11:21:11.348Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -4348,6 +4348,58 @@
      ]
     },
     {
+     "id": "2026-11-26|mitarbeiter|falscher-akteur|koordinationRepository.berichtSpeichern#kontrolle",
+     "tor": "koordinationRepository.berichtSpeichern",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:koordinationRepository.berichtSpeichern>kv:state:eventlog",
+      "lien:koordinationRepository.berichtSpeichern>kv:state:koordination",
+      "lien:koordinationRepository.berichtSpeichern>kv:state:notifv2",
+      "lien:koordinationRepository.berichtSpeichern>lokal:verlauf:offen",
+      "lien:koordinationRepository.berichtSpeichern>tabelle:event_log",
+      "lien:koordinationRepository.berichtSpeichern>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-26|mitarbeiter|falscher-akteur|koordinationRepository.todoOrganisation#kontrolle",
+     "tor": "koordinationRepository.todoOrganisation",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:koordinationRepository.todoOrganisation>kv:state:eventlog",
+      "lien:koordinationRepository.todoOrganisation>kv:state:koordination",
+      "lien:koordinationRepository.todoOrganisation>kv:state:notifv2",
+      "lien:koordinationRepository.todoOrganisation>lokal:verlauf:offen",
+      "lien:koordinationRepository.todoOrganisation>tabelle:event_log",
+      "lien:koordinationRepository.todoOrganisation>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-26|mitarbeiter|falscher-akteur|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
+     "tor": "koordinationRepository.todoOrganisationAkzeptieren",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:koordinationRepository.todoOrganisationAkzeptieren>kv:state:eventlog",
+      "lien:koordinationRepository.todoOrganisationAkzeptieren>kv:state:koordination",
+      "lien:koordinationRepository.todoOrganisationAkzeptieren>kv:state:notifv2",
+      "lien:koordinationRepository.todoOrganisationAkzeptieren>lokal:verlauf:offen",
+      "lien:koordinationRepository.todoOrganisationAkzeptieren>tabelle:event_log",
+      "lien:koordinationRepository.todoOrganisationAkzeptieren>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-26|mitarbeiter|falscher-akteur|koordinationRepository.todoSpeichern#kontrolle",
+     "tor": "koordinationRepository.todoSpeichern",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:koordinationRepository.todoSpeichern>kv:state:eventlog",
+      "lien:koordinationRepository.todoSpeichern>kv:state:koordination",
+      "lien:koordinationRepository.todoSpeichern>kv:state:notifv2",
+      "lien:koordinationRepository.todoSpeichern>lokal:verlauf:offen",
+      "lien:koordinationRepository.todoSpeichern>tabelle:event_log",
+      "lien:koordinationRepository.todoSpeichern>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-11-26|mitarbeiter|falscher-akteur|notificationsRepository.erinnern#kontrolle",
      "tor": "notificationsRepository.erinnern",
      "akteur": "mitarbeiter",
@@ -5441,58 +5493,6 @@
       "lien:kontrolleRepository.setzen>kv:state:eventlog",
       "lien:kontrolleRepository.setzen>lokal:verlauf:offen",
       "lien:kontrolleRepository.setzen>tabelle:event_log"
-     ]
-    },
-    {
-     "id": "2026-11-26|qm|falscher-akteur|koordinationRepository.berichtSpeichern#kontrolle",
-     "tor": "koordinationRepository.berichtSpeichern",
-     "akteur": "qm",
-     "deckt": [
-      "lien:koordinationRepository.berichtSpeichern>kv:state:eventlog",
-      "lien:koordinationRepository.berichtSpeichern>kv:state:koordination",
-      "lien:koordinationRepository.berichtSpeichern>kv:state:notifv2",
-      "lien:koordinationRepository.berichtSpeichern>lokal:verlauf:offen",
-      "lien:koordinationRepository.berichtSpeichern>tabelle:event_log",
-      "lien:koordinationRepository.berichtSpeichern>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-26|qm|falscher-akteur|koordinationRepository.todoOrganisation#kontrolle",
-     "tor": "koordinationRepository.todoOrganisation",
-     "akteur": "qm",
-     "deckt": [
-      "lien:koordinationRepository.todoOrganisation>kv:state:eventlog",
-      "lien:koordinationRepository.todoOrganisation>kv:state:koordination",
-      "lien:koordinationRepository.todoOrganisation>kv:state:notifv2",
-      "lien:koordinationRepository.todoOrganisation>lokal:verlauf:offen",
-      "lien:koordinationRepository.todoOrganisation>tabelle:event_log",
-      "lien:koordinationRepository.todoOrganisation>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-26|qm|falscher-akteur|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
-     "tor": "koordinationRepository.todoOrganisationAkzeptieren",
-     "akteur": "qm",
-     "deckt": [
-      "lien:koordinationRepository.todoOrganisationAkzeptieren>kv:state:eventlog",
-      "lien:koordinationRepository.todoOrganisationAkzeptieren>kv:state:koordination",
-      "lien:koordinationRepository.todoOrganisationAkzeptieren>kv:state:notifv2",
-      "lien:koordinationRepository.todoOrganisationAkzeptieren>lokal:verlauf:offen",
-      "lien:koordinationRepository.todoOrganisationAkzeptieren>tabelle:event_log",
-      "lien:koordinationRepository.todoOrganisationAkzeptieren>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-26|qm|falscher-akteur|koordinationRepository.todoSpeichern#kontrolle",
-     "tor": "koordinationRepository.todoSpeichern",
-     "akteur": "qm",
-     "deckt": [
-      "lien:koordinationRepository.todoSpeichern>kv:state:eventlog",
-      "lien:koordinationRepository.todoSpeichern>kv:state:koordination",
-      "lien:koordinationRepository.todoSpeichern>kv:state:notifv2",
-      "lien:koordinationRepository.todoSpeichern>lokal:verlauf:offen",
-      "lien:koordinationRepository.todoSpeichern>tabelle:event_log",
-      "lien:koordinationRepository.todoSpeichern>tabelle:notifications"
      ]
     },
     {
@@ -22389,6 +22389,82 @@
      ]
     },
     {
+     "id": "2026-11-28|mitarbeiter|falscher-akteur|koordinationRepository.berichtLoeschen#kontrolle",
+     "tor": "koordinationRepository.berichtLoeschen",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:koordinationRepository.berichtLoeschen>kv:state:eventlog",
+      "lien:koordinationRepository.berichtLoeschen>kv:state:koordination",
+      "lien:koordinationRepository.berichtLoeschen>lokal:verlauf:offen",
+      "lien:koordinationRepository.berichtLoeschen>tabelle:event_log"
+     ]
+    },
+    {
+     "id": "2026-11-28|mitarbeiter|falscher-akteur|koordinationRepository.entscheidungAblehnen#kontrolle",
+     "tor": "koordinationRepository.entscheidungAblehnen",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:koordinationRepository.entscheidungAblehnen>kv:state:eventlog",
+      "lien:koordinationRepository.entscheidungAblehnen>kv:state:koordination",
+      "lien:koordinationRepository.entscheidungAblehnen>kv:state:notifv2",
+      "lien:koordinationRepository.entscheidungAblehnen>lokal:verlauf:offen",
+      "lien:koordinationRepository.entscheidungAblehnen>tabelle:event_log",
+      "lien:koordinationRepository.entscheidungAblehnen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-28|mitarbeiter|falscher-akteur|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle",
+     "tor": "koordinationRepository.entscheidungAufschubZuruecknehmen",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:koordinationRepository.entscheidungAufschubZuruecknehmen>kv:state:eventlog",
+      "lien:koordinationRepository.entscheidungAufschubZuruecknehmen>kv:state:koordination",
+      "lien:koordinationRepository.entscheidungAufschubZuruecknehmen>kv:state:notifv2",
+      "lien:koordinationRepository.entscheidungAufschubZuruecknehmen>lokal:verlauf:offen",
+      "lien:koordinationRepository.entscheidungAufschubZuruecknehmen>tabelle:event_log",
+      "lien:koordinationRepository.entscheidungAufschubZuruecknehmen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-28|mitarbeiter|falscher-akteur|koordinationRepository.entscheidungSchliessen#kontrolle",
+     "tor": "koordinationRepository.entscheidungSchliessen",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:koordinationRepository.entscheidungSchliessen>kv:state:eventlog",
+      "lien:koordinationRepository.entscheidungSchliessen>kv:state:koordination",
+      "lien:koordinationRepository.entscheidungSchliessen>kv:state:notifv2",
+      "lien:koordinationRepository.entscheidungSchliessen>lokal:verlauf:offen",
+      "lien:koordinationRepository.entscheidungSchliessen>tabelle:event_log",
+      "lien:koordinationRepository.entscheidungSchliessen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-28|mitarbeiter|falscher-akteur|koordinationRepository.entscheidungVertagen#kontrolle",
+     "tor": "koordinationRepository.entscheidungVertagen",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:koordinationRepository.entscheidungVertagen>kv:state:eventlog",
+      "lien:koordinationRepository.entscheidungVertagen>kv:state:koordination",
+      "lien:koordinationRepository.entscheidungVertagen>kv:state:notifv2",
+      "lien:koordinationRepository.entscheidungVertagen>lokal:verlauf:offen",
+      "lien:koordinationRepository.entscheidungVertagen>tabelle:event_log",
+      "lien:koordinationRepository.entscheidungVertagen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-28|mitarbeiter|falscher-akteur|koordinationRepository.entscheidungZuruecknehmen#kontrolle",
+     "tor": "koordinationRepository.entscheidungZuruecknehmen",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:koordinationRepository.entscheidungZuruecknehmen>kv:state:eventlog",
+      "lien:koordinationRepository.entscheidungZuruecknehmen>kv:state:koordination",
+      "lien:koordinationRepository.entscheidungZuruecknehmen>kv:state:notifv2",
+      "lien:koordinationRepository.entscheidungZuruecknehmen>lokal:verlauf:offen",
+      "lien:koordinationRepository.entscheidungZuruecknehmen>tabelle:event_log",
+      "lien:koordinationRepository.entscheidungZuruecknehmen>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-11-28|mitarbeiter|ohne-grund|materialRepository.uebergabeBestaetigen#kontrolle",
      "tor": "materialRepository.uebergabeBestaetigen",
      "akteur": "mitarbeiter",
@@ -22789,17 +22865,6 @@
      ]
     },
     {
-     "id": "2026-11-28|qm|falscher-akteur|koordinationRepository.berichtLoeschen#kontrolle",
-     "tor": "koordinationRepository.berichtLoeschen",
-     "akteur": "qm",
-     "deckt": [
-      "lien:koordinationRepository.berichtLoeschen>kv:state:eventlog",
-      "lien:koordinationRepository.berichtLoeschen>kv:state:koordination",
-      "lien:koordinationRepository.berichtLoeschen>lokal:verlauf:offen",
-      "lien:koordinationRepository.berichtLoeschen>tabelle:event_log"
-     ]
-    },
-    {
      "id": "2026-11-28|qm|falscher-akteur|koordinationRepository.berichtWiederherstellen#kontrolle",
      "tor": "koordinationRepository.berichtWiederherstellen",
      "akteur": "qm",
@@ -22808,71 +22873,6 @@
       "lien:koordinationRepository.berichtWiederherstellen>kv:state:koordination",
       "lien:koordinationRepository.berichtWiederherstellen>lokal:verlauf:offen",
       "lien:koordinationRepository.berichtWiederherstellen>tabelle:event_log"
-     ]
-    },
-    {
-     "id": "2026-11-28|qm|falscher-akteur|koordinationRepository.entscheidungAblehnen#kontrolle",
-     "tor": "koordinationRepository.entscheidungAblehnen",
-     "akteur": "qm",
-     "deckt": [
-      "lien:koordinationRepository.entscheidungAblehnen>kv:state:eventlog",
-      "lien:koordinationRepository.entscheidungAblehnen>kv:state:koordination",
-      "lien:koordinationRepository.entscheidungAblehnen>kv:state:notifv2",
-      "lien:koordinationRepository.entscheidungAblehnen>lokal:verlauf:offen",
-      "lien:koordinationRepository.entscheidungAblehnen>tabelle:event_log",
-      "lien:koordinationRepository.entscheidungAblehnen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-28|qm|falscher-akteur|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle",
-     "tor": "koordinationRepository.entscheidungAufschubZuruecknehmen",
-     "akteur": "qm",
-     "deckt": [
-      "lien:koordinationRepository.entscheidungAufschubZuruecknehmen>kv:state:eventlog",
-      "lien:koordinationRepository.entscheidungAufschubZuruecknehmen>kv:state:koordination",
-      "lien:koordinationRepository.entscheidungAufschubZuruecknehmen>kv:state:notifv2",
-      "lien:koordinationRepository.entscheidungAufschubZuruecknehmen>lokal:verlauf:offen",
-      "lien:koordinationRepository.entscheidungAufschubZuruecknehmen>tabelle:event_log",
-      "lien:koordinationRepository.entscheidungAufschubZuruecknehmen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-28|qm|falscher-akteur|koordinationRepository.entscheidungSchliessen#kontrolle",
-     "tor": "koordinationRepository.entscheidungSchliessen",
-     "akteur": "qm",
-     "deckt": [
-      "lien:koordinationRepository.entscheidungSchliessen>kv:state:eventlog",
-      "lien:koordinationRepository.entscheidungSchliessen>kv:state:koordination",
-      "lien:koordinationRepository.entscheidungSchliessen>kv:state:notifv2",
-      "lien:koordinationRepository.entscheidungSchliessen>lokal:verlauf:offen",
-      "lien:koordinationRepository.entscheidungSchliessen>tabelle:event_log",
-      "lien:koordinationRepository.entscheidungSchliessen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-28|qm|falscher-akteur|koordinationRepository.entscheidungVertagen#kontrolle",
-     "tor": "koordinationRepository.entscheidungVertagen",
-     "akteur": "qm",
-     "deckt": [
-      "lien:koordinationRepository.entscheidungVertagen>kv:state:eventlog",
-      "lien:koordinationRepository.entscheidungVertagen>kv:state:koordination",
-      "lien:koordinationRepository.entscheidungVertagen>kv:state:notifv2",
-      "lien:koordinationRepository.entscheidungVertagen>lokal:verlauf:offen",
-      "lien:koordinationRepository.entscheidungVertagen>tabelle:event_log",
-      "lien:koordinationRepository.entscheidungVertagen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-28|qm|falscher-akteur|koordinationRepository.entscheidungZuruecknehmen#kontrolle",
-     "tor": "koordinationRepository.entscheidungZuruecknehmen",
-     "akteur": "qm",
-     "deckt": [
-      "lien:koordinationRepository.entscheidungZuruecknehmen>kv:state:eventlog",
-      "lien:koordinationRepository.entscheidungZuruecknehmen>kv:state:koordination",
-      "lien:koordinationRepository.entscheidungZuruecknehmen>kv:state:notifv2",
-      "lien:koordinationRepository.entscheidungZuruecknehmen>lokal:verlauf:offen",
-      "lien:koordinationRepository.entscheidungZuruecknehmen>tabelle:event_log",
-      "lien:koordinationRepository.entscheidungZuruecknehmen>tabelle:notifications"
      ]
     },
     {
@@ -30626,6 +30626,30 @@
      ]
     },
     {
+     "id": "2026-11-29|mitarbeiter|falscher-akteur|koordinationRepository.todoLoeschen#kontrolle",
+     "tor": "koordinationRepository.todoLoeschen",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:koordinationRepository.todoLoeschen>kv:state:eventlog",
+      "lien:koordinationRepository.todoLoeschen>kv:state:koordination",
+      "lien:koordinationRepository.todoLoeschen>kv:state:notifv2",
+      "lien:koordinationRepository.todoLoeschen>lokal:verlauf:offen",
+      "lien:koordinationRepository.todoLoeschen>tabelle:event_log",
+      "lien:koordinationRepository.todoLoeschen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-29|mitarbeiter|falscher-akteur|koordinationRepository.todoNachricht#kontrolle",
+     "tor": "koordinationRepository.todoNachricht",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:koordinationRepository.todoNachricht>kv:state:eventlog",
+      "lien:koordinationRepository.todoNachricht>kv:state:koordination",
+      "lien:koordinationRepository.todoNachricht>lokal:verlauf:offen",
+      "lien:koordinationRepository.todoNachricht>tabelle:event_log"
+     ]
+    },
+    {
      "id": "2026-11-29|mitarbeiter|ohne-grund|anschlaegeRepository.lesungZuruecknehmen#kontrolle",
      "tor": "anschlaegeRepository.lesungZuruecknehmen",
      "akteur": "mitarbeiter",
@@ -31070,30 +31094,6 @@
       "lien:klaerungRepository.antworten>lokal:verlauf:offen",
       "lien:klaerungRepository.antworten>tabelle:event_log",
       "lien:klaerungRepository.antworten>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-29|qm|falscher-akteur|koordinationRepository.todoLoeschen#kontrolle",
-     "tor": "koordinationRepository.todoLoeschen",
-     "akteur": "qm",
-     "deckt": [
-      "lien:koordinationRepository.todoLoeschen>kv:state:eventlog",
-      "lien:koordinationRepository.todoLoeschen>kv:state:koordination",
-      "lien:koordinationRepository.todoLoeschen>kv:state:notifv2",
-      "lien:koordinationRepository.todoLoeschen>lokal:verlauf:offen",
-      "lien:koordinationRepository.todoLoeschen>tabelle:event_log",
-      "lien:koordinationRepository.todoLoeschen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-29|qm|falscher-akteur|koordinationRepository.todoNachricht#kontrolle",
-     "tor": "koordinationRepository.todoNachricht",
-     "akteur": "qm",
-     "deckt": [
-      "lien:koordinationRepository.todoNachricht>kv:state:eventlog",
-      "lien:koordinationRepository.todoNachricht>kv:state:koordination",
-      "lien:koordinationRepository.todoNachricht>lokal:verlauf:offen",
-      "lien:koordinationRepository.todoNachricht>tabelle:event_log"
      ]
     },
     {
@@ -65393,9 +65393,9 @@
      ]
     },
     {
-     "id": "2026-12-06|qm|falscher-akteur|dokumentationRepository.archivMitBelegen#kontrolle",
+     "id": "2026-12-06|mitarbeiter|falscher-akteur|dokumentationRepository.archivMitBelegen#kontrolle",
      "tor": "dokumentationRepository.archivMitBelegen",
-     "akteur": "qm",
+     "akteur": "mitarbeiter",
      "deckt": [
       "lien:dokumentationRepository.archivMitBelegen>kv:state:eventlog",
       "lien:dokumentationRepository.archivMitBelegen>lokal:verlauf:offen",
@@ -65403,9 +65403,9 @@
      ]
     },
     {
-     "id": "2026-12-06|qm|falscher-akteur|dokumentationRepository.archivieren#kontrolle",
+     "id": "2026-12-06|mitarbeiter|falscher-akteur|dokumentationRepository.archivieren#kontrolle",
      "tor": "dokumentationRepository.archivieren",
-     "akteur": "qm",
+     "akteur": "mitarbeiter",
      "deckt": [
       "lien:dokumentationRepository.archivieren>kv:state:dokumentationen",
       "lien:dokumentationRepository.archivieren>kv:state:eventlog",
@@ -65414,9 +65414,9 @@
      ]
     },
     {
-     "id": "2026-12-06|qm|falscher-akteur|dokumentationRepository.monatArchivieren#kontrolle",
+     "id": "2026-12-06|mitarbeiter|falscher-akteur|dokumentationRepository.monatArchivieren#kontrolle",
      "tor": "dokumentationRepository.monatArchivieren",
-     "akteur": "qm",
+     "akteur": "mitarbeiter",
      "deckt": [
       "lien:dokumentationRepository.monatArchivieren>kv:state:eventlog",
       "lien:dokumentationRepository.monatArchivieren>lokal:verlauf:offen",
@@ -65424,9 +65424,9 @@
      ]
     },
     {
-     "id": "2026-12-06|qm|falscher-akteur|dokumentationRepository.postfachArchiv#kontrolle",
+     "id": "2026-12-06|mitarbeiter|falscher-akteur|dokumentationRepository.postfachArchiv#kontrolle",
      "tor": "dokumentationRepository.postfachArchiv",
-     "akteur": "qm",
+     "akteur": "mitarbeiter",
      "deckt": [
       "lien:dokumentationRepository.postfachArchiv>kv:state:eventlog",
       "lien:dokumentationRepository.postfachArchiv>lokal:verlauf:offen",
@@ -71071,6 +71071,30 @@
      ]
     },
     {
+     "id": "2026-12-08|mitarbeiter|falscher-akteur|todoRepository.aufgabeErinnerungenSenden#kontrolle",
+     "tor": "todoRepository.aufgabeErinnerungenSenden",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:todoRepository.aufgabeErinnerungenSenden>kv:state:eventlog",
+      "lien:todoRepository.aufgabeErinnerungenSenden>kv:state:notifv2",
+      "lien:todoRepository.aufgabeErinnerungenSenden>lokal:verlauf:offen",
+      "lien:todoRepository.aufgabeErinnerungenSenden>tabelle:event_log",
+      "lien:todoRepository.aufgabeErinnerungenSenden>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-12-08|mitarbeiter|falscher-akteur|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
+     "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:todoRepository.aufgabeErinnerungenZuruecknehmen>kv:state:eventlog",
+      "lien:todoRepository.aufgabeErinnerungenZuruecknehmen>kv:state:notifv2",
+      "lien:todoRepository.aufgabeErinnerungenZuruecknehmen>lokal:verlauf:offen",
+      "lien:todoRepository.aufgabeErinnerungenZuruecknehmen>tabelle:event_log",
+      "lien:todoRepository.aufgabeErinnerungenZuruecknehmen>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-12-08|qm|falscher-akteur|lehrenRepository.lehreSchliessen#kontrolle",
      "tor": "lehrenRepository.lehreSchliessen",
      "akteur": "qm",
@@ -71104,30 +71128,6 @@
       "lien:lehrenRepository.lehreWiederoeffnen>kv:state:notifv2",
       "lien:lehrenRepository.lehreWiederoeffnen>tabelle:event_log",
       "lien:lehrenRepository.lehreWiederoeffnen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-08|qm|falscher-akteur|todoRepository.aufgabeErinnerungenSenden#kontrolle",
-     "tor": "todoRepository.aufgabeErinnerungenSenden",
-     "akteur": "qm",
-     "deckt": [
-      "lien:todoRepository.aufgabeErinnerungenSenden>kv:state:eventlog",
-      "lien:todoRepository.aufgabeErinnerungenSenden>kv:state:notifv2",
-      "lien:todoRepository.aufgabeErinnerungenSenden>lokal:verlauf:offen",
-      "lien:todoRepository.aufgabeErinnerungenSenden>tabelle:event_log",
-      "lien:todoRepository.aufgabeErinnerungenSenden>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-08|qm|falscher-akteur|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
-     "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
-     "akteur": "qm",
-     "deckt": [
-      "lien:todoRepository.aufgabeErinnerungenZuruecknehmen>kv:state:eventlog",
-      "lien:todoRepository.aufgabeErinnerungenZuruecknehmen>kv:state:notifv2",
-      "lien:todoRepository.aufgabeErinnerungenZuruecknehmen>lokal:verlauf:offen",
-      "lien:todoRepository.aufgabeErinnerungenZuruecknehmen>tabelle:event_log",
-      "lien:todoRepository.aufgabeErinnerungenZuruecknehmen>tabelle:notifications"
      ]
     },
     {
@@ -82802,7 +82802,7 @@
    ],
    "gestesCompte": 1,
    "definiEn": [
-    "src/modules/einsatzsteuerung/logic.js:433"
+    "src/modules/einsatzsteuerung/logic.js:434"
    ],
    "parCeQuElleAppelle": [
     "abwesenheitAm",
@@ -84687,7 +84687,7 @@
   "chefin-bericht-loeschen": [
    "2026-11-26|gf|passage|koordinationRepository.berichtLoeschen#kontrolle",
    "2026-11-28|gf|ohne-grund|koordinationRepository.berichtLoeschen#kontrolle",
-   "2026-11-28|qm|falscher-akteur|koordinationRepository.berichtLoeschen#kontrolle",
+   "2026-11-28|mitarbeiter|falscher-akteur|koordinationRepository.berichtLoeschen#kontrolle",
    "2026-11-28|teamleiter|veraltet|koordinationRepository.berichtLoeschen#kontrolle",
    "2026-11-28|teamleiter|veraltet|koordinationRepository.berichtLoeschen#kontrolle",
    "2026-12-04|gf|ohne-m2|koordinationRepository.berichtLoeschen#kontrolle"
@@ -85085,7 +85085,7 @@
    "2026-11-26|einsatzleiter|passage|koordinationRepository.todoOrganisation#kontrolle",
    "2026-11-26|gf|veraltet|koordinationRepository.todoOrganisation#kontrolle",
    "2026-11-26|gf|veraltet|koordinationRepository.todoOrganisation#kontrolle",
-   "2026-11-26|qm|falscher-akteur|koordinationRepository.todoOrganisation#kontrolle",
+   "2026-11-26|mitarbeiter|falscher-akteur|koordinationRepository.todoOrganisation#kontrolle",
    "2026-11-26|teamleiter|aufgaben-zuweisen|15-konten#v3"
   ],
   "einsatzleiter-uk-bett-zuweisen": [
@@ -87114,7 +87114,7 @@
   "teamleiter-aufgabe-kommentare": [
    "2026-11-29|gf|veraltet|koordinationRepository.todoNachricht#kontrolle",
    "2026-11-29|gf|veraltet|koordinationRepository.todoNachricht#kontrolle",
-   "2026-11-29|qm|falscher-akteur|koordinationRepository.todoNachricht#kontrolle",
+   "2026-11-29|mitarbeiter|falscher-akteur|koordinationRepository.todoNachricht#kontrolle",
    "2026-11-29|teamleiter|funktion|teamleiter-aufgabe-kommentare#v3",
    "2026-11-29|teamleiter|ohne-r2|koordinationRepository.todoNachricht#kontrolle",
    "2026-11-29|teamleiter|passage|koordinationRepository.todoNachricht#kontrolle"
@@ -87123,14 +87123,14 @@
    "2026-11-26|teamleiter|passage|koordinationRepository.todoLoeschen#kontrolle",
    "2026-11-29|gf|veraltet|koordinationRepository.todoLoeschen#kontrolle",
    "2026-11-29|gf|veraltet|koordinationRepository.todoLoeschen#kontrolle",
-   "2026-11-29|qm|falscher-akteur|koordinationRepository.todoLoeschen#kontrolle",
+   "2026-11-29|mitarbeiter|falscher-akteur|koordinationRepository.todoLoeschen#kontrolle",
    "2026-11-29|teamleiter|ohne-grund|koordinationRepository.todoLoeschen#kontrolle",
    "2026-12-04|teamleiter|ohne-m2|koordinationRepository.todoLoeschen#kontrolle"
   ],
   "teamleiter-aufgabe-organisation": [
    "2026-11-26|gf|veraltet|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
    "2026-11-26|gf|veraltet|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
-   "2026-11-26|qm|falscher-akteur|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
+   "2026-11-26|mitarbeiter|falscher-akteur|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
    "2026-11-26|teamleiter|ohne-r2|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
    "2026-11-26|teamleiter|passage|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
    "2026-11-29|einsatzleiter|funktion|einsatzleiter-todos-meine-aufgaben#v3"
@@ -87153,7 +87153,7 @@
   "teamleiter-aufgabe-zuweisen": [
    "2026-11-26|gf|veraltet|koordinationRepository.todoSpeichern#kontrolle",
    "2026-11-26|gf|veraltet|koordinationRepository.todoSpeichern#kontrolle",
-   "2026-11-26|qm|falscher-akteur|koordinationRepository.todoSpeichern#kontrolle",
+   "2026-11-26|mitarbeiter|falscher-akteur|koordinationRepository.todoSpeichern#kontrolle",
    "2026-11-26|teamleiter|passage|koordinationRepository.todoSpeichern#kontrolle",
    "2026-12-04|teamleiter|ohne-m2|koordinationRepository.todoSpeichern#kontrolle",
    "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoSpeichern#kontrolle"

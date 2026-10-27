@@ -1504,7 +1504,7 @@ export const SCHREIB_BEREICHE = {
   dokumentation: { label: "Dokumentation (erstellen & senden)",
     standard: ["master", "chefin", "teamleiter", "einsatzleiter", "unterkunft",
       "fahrgemeinschaft", "statistiker", "projektmanager", "lohn", "kraftstoff",
-      "fuhrpark", "verwaltung", "material", "lnb"] },  // 27.10.2026 W4 : sans qm — Inhaber « QM schreibt NUR QM-Bereiche » (030300 ③)
+      "fuhrpark", "verwaltung", "material", "lnb", "qm"] },
   // ============================================================
   //  17.09.2026 · LES DOUZE DOMAINES QUI MANQUAIENT — ordre de Wilfrid,
   //  « GATE SWEEP · REPOSITORY-TORE doit être corrigé et tout vert ».
@@ -1564,7 +1564,7 @@ export const SCHREIB_BEREICHE = {
   sakra: { label: "Sakra-Kanal", standard: ["master", "chefin", "teamleiter", "einsatzleiter", "lnb"] },
   //  vue « todos » — une tâche se pose et se reprend dans toute la maison ;
   //  les OBJECTIFS, eux, ont leur propre domaine juste en dessous.
-  koordination: { label: "Aufgaben & Berichte", standard: ALLE_PROFILE.filter((p) => p !== "qm") },  // 27.10.2026 W4 : sans qm (030300 ③)
+  koordination: { label: "Aufgaben & Berichte", standard: ALLE_PROFILE },
   //  vue « ziele » — les objectifs du jour et de la semaine.
   ziele: { label: "Tages- & Wochenziele", standard: ["master", "chefin", "teamleiter"] },
   //  vue « notation » — noter un homme, et trancher une faute.
