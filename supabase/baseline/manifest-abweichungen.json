@@ -1216,6 +1216,11 @@
       "tabelle:app_state_feldgruppe",
       "tabelle:app_state_feldprojektion",
       "trigger:app_state.trg_17_app_state_feldprojektion"
+    ],
+    "20261028020400": [
+      "funktion:app_state_feld_oeffnet(p_key text)",
+      "koerper:app_state_feld_oeffnet(p_key text)",
+      "koerper:app_state_schreibbar(p_key text)"
     ]
   }
 }
