@@ -1774,7 +1774,7 @@ export function seedeDemoFuhrpark(jetzt = new Date()) {
     // Verbrauch propre) le reflète partout (Stepper ④, Leitstand, Recap).
     einstellungen: { verbrauchAuto: null, verbrauchBus: 12.5 },
     ereignisse,
-    kfzKosten,
+    kfzKosten, fuehrerscheine: demoFuehrerscheine(jetzt),   // R33 : die Demo-Fahrer haben Führerscheine (Funktion am Dateiende)
   });
 
   try {
@@ -1818,4 +1818,25 @@ async function fuehrerscheinInsZiel(maId, neu) {
     if (W) await sSet("state:verwaltung", W);
   }
   try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+}
+
+// ============================================================
+//  R33 · 27.10.2026 — DIE DEMO-FAHRER HATTEN KEINEN FÜHRERSCHEIN.
+//  Browser-Probe : « FÜHRERSCHEIN-DATENBANK (0/5) », drei fuhren trotzdem, und
+//  jede Protokoll-Übernahme war in der Demo gesperrt. Koordinator : gültige
+//  Führerscheine, realistische Klassen und Ablaufdaten, einer bald ablaufend
+//  (Fabian Nack, 40 Tage : « läuft … ab », orange, fahrbereit). Nur Demo-Daten,
+//  erfundene Nummern. Am Dateiende : die Datei wird nach Zeilen zitiert.
+// ============================================================
+function demoFuehrerscheine(jetzt = new Date()) {
+  const inTagen = (t) => isoDay(new Date(jetzt.getTime() + t * 86400000));
+  const fs = (nummer, klasse, gueltigTage, geprueftVorTagen) => ({ nummer, klasse, gueltigBis: inTagen(gueltigTage),
+    geprueftAm: inTagen(-geprueftVorTagen), geprueftVon: "Fuhrpark (Demo)", privatAuto: false });
+  return {
+    "dorian-hellmann": fs("DEMO-B0714-DH", "B", 1580, 120),
+    "fabian-nack": fs("DEMO-B0922-FN", "B", 40, 30),
+    "timon-neuber": fs("DEMO-C1E0311-TN", "C1E", 910, 60),    // fährt den Crafter
+    "milan-alder": fs("DEMO-BE0517-MA", "BE", 1490, 180),
+    "bertil-bornemann": { ...fs("DEMO-B1103-BB", "B", 2400, 200), privatAuto: true },
+  };
 }
