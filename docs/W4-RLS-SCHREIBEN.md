@@ -283,3 +283,21 @@ ohne die Migration.
   Bestätigung, Chat, Dokument unterschreiben, Material) und die Postgres-Logs
   auf `42501 … Mitarbeiterkonto` prüfen; bei unerwarteter Ablehnung den
   Schlüssel per Hebel freigeben und melden.
+
+## R3.2 · Ein offener Tausch je Schicht (27.10.2026)
+
+Seit 040770 liest der MA in `state:sonstige_antraege` nur noch eigene Anträge,
+Tausch-Anfragen an ihn und eigene Check-ins. Die Client-Regel
+`SCHICHT_HAT_SCHON_ANTRAG` (antraege/repository.js) sieht den Tausch eines
+Kollegen also nicht mehr. Deshalb prüft jetzt der Server:
+
+- **Wo:** `trg_15_app_state_ma_tausch` (Migration `20261028020600`), nur in
+  einer Mitarbeiter-Sitzung.
+- **Was abgelehnt wird (42501):** ein neuer Antrag mit `typ` `tausch`, wenn auf
+  derselben Schicht schon ein offener Tausch liegt.
+  - Schicht-Schlüssel: wie `schichtOrt`, also `weekTag|block|tag`.
+  - Offen heißt: nicht `geloescht` und Status nicht in `ANTRAG_ERLEDIGT`.
+    `genehmigt` gilt noch als offen.
+- **Was durchgeht:** eine unlesbare Schicht-Referenz wird nicht abgelehnt
+  (n°245).
+- **Test:** `src/__tests__/w4/r32-ma-tausch-je-schicht-pglite.test.js`.

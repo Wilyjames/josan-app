@@ -1240,6 +1240,13 @@
     "20261028020500": [
       "funktion:app_state_probe(p_key text, p_wert text)",
       "koerper:app_state_probe(p_key text, p_wert text)"
+    ],
+    "20261028020600": [
+      "funktion:app_state_ma_tausch_garde()",
+      "funktion:app_state_schicht_schluessel(p_ref jsonb)",
+      "koerper:app_state_ma_tausch_garde()",
+      "koerper:app_state_schicht_schluessel(p_ref jsonb)",
+      "trigger:app_state.trg_15_app_state_ma_tausch"
     ]
   }
 }
