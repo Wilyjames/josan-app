@@ -1709,7 +1709,7 @@ export function belegdifferenzFaelle({ anfragen = [], bewegungen = [], lohnabzue
     // l'avance n'est pas une dette de l'homme.
     const verbucht = b.verbuchtDifferenz != null
       ? +b.verbuchtDifferenz
-      : Math.min(belegDifferenz(b.belegBetrag, b.betragGesendet), 0);
+      : Math.min(belegDifferenz(b.belegBetrag, belegBasis(b)), 0);
     if (!(verbucht < 0)) continue;
     const schuld = kontoSchuld(bewegungen, a.maId);
     const abzug = (lohnabzuege || [])
@@ -1801,7 +1801,7 @@ export function korrekturBrauchtHand({ betragVorschlag, betragNeu, schwelleProze
 export function verbuchteBelegDifferenz(beleg) {
   if (!beleg || beleg.status === "fehlt") return 0;
   const v = beleg.verbuchtDifferenz != null ? +beleg.verbuchtDifferenz
-    : Math.min(belegDifferenz(beleg.belegBetrag, beleg.betragGesendet), 0);
+    : Math.min(belegDifferenz(beleg.belegBetrag, belegBasis(beleg)), 0);
   return Number.isFinite(v) && v < 0 ? rund2(v) : 0;
 }
 
@@ -1859,4 +1859,20 @@ export function rueckforderungBetrag(anfrage, beleg) {
   const a = anfrage || {};
   const basis = a.betragFreigegeben != null ? +a.betragFreigegeben : betragDerAnfrage(a);
   return rund2((Number.isFinite(basis) ? basis : 0) + verbuchteBelegDifferenz(beleg));
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 — FACHFRAGE ENTSCHIEDEN (coordinateur, « rechnerisch
+//  eindeutig ») : la dette ancienne compensée à la libération (`aufrechnung`)
+//  compte comme VERSÉE. Un Tankbeleg se compare donc au montant LIBÉRÉ
+//  (`betragAusgezahlt`, posé à la libération et à sa correction), comme le
+//  fait la Statistik — plus à l'argent liquide seul (`betragGesendet`, qui
+//  reste ce qui a été envoyé, et ce que les textes disent « gesendet »).
+//  Un Beleg d'avant n'a pas le champ : il retombe sur l'envoyé.
+//  50 € libérés, 10 € compensés, 40 € envoyés, Beleg 40 € → 10 € dus.
+// ------------------------------------------------------------
+export function belegBasis(beleg) {
+  const b = beleg || {};
+  const v = b.betragAusgezahlt != null ? +b.betragAusgezahlt : +b.betragGesendet;
+  return Number.isFinite(v) ? v : 0;
 }

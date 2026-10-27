@@ -16,7 +16,7 @@ import { prepFile, saveFile } from "../../../lib/files.js";
 // est celui de la maison, une fois : `DateiVorschau` montre, le hook lit et dit.
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
-import { statusInfo, belegFehlt, belegDifferenz, routenPunkte } from "../logic.js";
+import { statusInfo, belegFehlt, belegDifferenz, routenPunkte, belegBasis } from "../logic.js";
 // Bloc 16 : l'analyse complète — plusieurs PDF, plusieurs pages, Multitank.
 import { erkenneDateien } from "../ocr.js";
 import { useKraftstoff } from "../hooks.js";
@@ -139,7 +139,7 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
         trajektReal: trajekt, kmStand,
       });
       dateiIdsRef.current = null;
-      const diff = r && r.differenz != null ? r.differenz : belegDifferenz(b, anfrage.transaktion.betrag);
+      const diff = r && r.differenz != null ? r.differenz : belegDifferenz(b, anfrage.betragFreigegeben != null ? +anfrage.betragFreigegeben : anfrage.transaktion.betrag);
       toast && toast(diff < 0
         ? `${tt("Beleg gesendet")} — ${tt("Differenz")} ${euro(diff)} ${tt("wird deinem Konto belastet")}`
         : tt("Beleg gesendet — danke!"));
@@ -520,8 +520,8 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
                          DIT, il ne part pas dans le vide. */
                       onClick={() => ansicht.oeffnen(id, tt("Beleg") + " " + (i + 1))}>📎 {i + 1}</button>))}
                 {a.beleg.ocrBetrag != null && <span className="kf-ocr"> · 🔍 {tt("Erkannt:")} {euro(a.beleg.ocrBetrag)}</span>}
-                {belegDifferenz(a.beleg.belegBetrag, a.beleg.betragGesendet) < 0 &&
-                  <span className="kf-bew-b neg"> · {tt("Differenz")} {euro(belegDifferenz(a.beleg.belegBetrag, a.beleg.betragGesendet))}</span>}
+                {belegDifferenz(a.beleg.belegBetrag, belegBasis(a.beleg)) < 0 &&
+                  <span className="kf-bew-b neg"> · {tt("Differenz")} {euro(belegDifferenz(a.beleg.belegBetrag, belegBasis(a.beleg)))}</span>}
                 {/* 17.09.2026 — LA RÉOUVERTURE DU CONTRÔLE, CÔTÉ HOMME. La
                      fiche d'Abbildung de `pruefung-wieder-oeffnen` promet qu'il
                      revoit sa carte « avec sous elle l'historique ↩ Prüfung

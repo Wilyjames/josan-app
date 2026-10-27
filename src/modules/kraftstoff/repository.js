@@ -49,7 +49,7 @@ import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark
 // neuf : ce module importe déjà `fuhrpark/repository.js`, qui importe déjà
 // `fuhrpark/logic.js`.
 import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../fuhrpark/logic.js";
-import { rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; // 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
+import { rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag, belegBasis } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; // 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
 import { belegverlustPruefung } from "./plausibilitaet.js";
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
@@ -710,14 +710,14 @@ const kv = {
     const aBeleg = S.anfragen.find((x) => x.id === tx.anfrageId) || null;
     await monatsTor(aBeleg ? monatDerAnfrage(aBeleg) : monatAus(tx.createdAt));
     const jetzt = new Date().toISOString();
-    const diff = belegDifferenz(belegBetrag, tx.betrag);
+    const basis = aBeleg && aBeleg.betragFreigegeben != null ? rund2(aBeleg.betragFreigegeben) : tx.betrag; const diff = belegDifferenz(belegBetrag, basis);   // 27.10.2026 : l'Aufrechnung compte comme versée — le Beleg se compare au montant LIBÉRÉ
     const beleg = {
       id: alt ? alt.id : uid(), transaktionId,
       dateiId: dateiId || null,
       // Cahier §7 (Bloc 4.2) : PLUSIEURS PDF par demande (Multitank) —
       // dateiId reste le premier (compat), dateien porte la liste complète.
       dateien: [...new Set([dateiId, ...(Array.isArray(dateiIds) ? dateiIds : [])].filter(Boolean))],
-      belegBetrag: rund2(belegBetrag), betragGesendet: tx.betrag,
+      belegBetrag: rund2(belegBetrag), betragGesendet: tx.betrag, betragAusgezahlt: basis,
       ocrBetrag: ocrBetrag == null ? null : rund2(ocrBetrag),
       ocrStatus: ocrBetrag == null ? null : "vorschlag",
       // Bloc 16 : TOUS les champs lus par l'OCR, ticket par ticket (datum,
@@ -1250,7 +1250,7 @@ const kv = {
     const jetzt = new Date().toISOString();
     const tx = { id: uid(), anfrageId, betrag: auszahlung, gesendetAm: jetzt, gesendetVon: bearbeiter || null };
     const beleg = { id: uid(), transaktionId: tx.id, dateiId: null,
-      belegBetrag: null, betragGesendet: auszahlung, ocrBetrag: null, ocrStatus: null,
+      belegBetrag: null, betragGesendet: auszahlung, betragAusgezahlt: betrag, ocrBetrag: null, ocrStatus: null,
       status: "fehlt", erinnerungsStufe: 1, createdAt: jetzt, verbuchtDifferenz: 0 };
     await sSet(FUELREQ_KEY, {
       ...S,
@@ -1376,8 +1376,8 @@ const kv = {
       : rund2((+alt.ocrBetrag || 0) + (+ocrBetrag || 0));
     // ② rebooking : seul le DELTA par rapport à ce qui est déjà au compte.
     const verbucht = alt.verbuchtDifferenz != null ? alt.verbuchtDifferenz
-      : Math.min(belegDifferenz(alt.belegBetrag, alt.betragGesendet), 0);
-    const neuDiff = Math.min(belegDifferenz(summe, alt.betragGesendet), 0);
+      : Math.min(belegDifferenz(alt.belegBetrag, belegBasis(alt)), 0);
+    const neuDiff = Math.min(belegDifferenz(summe, belegBasis(alt)), 0);
     const delta = rund2(neuDiff - verbucht);
 
     const jetzt = new Date().toISOString();
@@ -1690,7 +1690,7 @@ const kv = {
       // se calculent sur `betragGesendet`. Le laisser à l'ancien chiffre ferait
       // réclamer au Mitarbeiter un ticket qui ne correspond plus à rien.
       belege: beleg
-        ? S.belege.map((b) => (b.id === beleg.id ? { ...b, betragGesendet: auszahlungNeu } : b))
+        ? S.belege.map((b) => (b.id === beleg.id ? { ...b, betragGesendet: auszahlungNeu, betragAusgezahlt: betrag } : b))
         : S.belege, ...(kontoBw ? { bewegungen: [...S.bewegungen, kontoBw] } : {}),
     });
     await logEreignis({ domaene: "kraftstoff", aktion: "freigabe_korrigiert",
@@ -1748,8 +1748,8 @@ const kv = {
       : betragFinal != null ? rund2(betragFinal)
       : b.belegBetrag;
     const verbucht = b.verbuchtDifferenz != null ? b.verbuchtDifferenz
-      : Math.min(belegDifferenz(b.belegBetrag, b.betragGesendet), 0);
-    const neu = Math.min(rund2(final - b.betragGesendet), 0);
+      : Math.min(belegDifferenz(b.belegBetrag, belegBasis(b)), 0);
+    const neu = Math.min(rund2(final - belegBasis(b)), 0);
     const delta = rund2(neu - verbucht);
 
     const jetzt = new Date().toISOString();
@@ -1787,7 +1787,7 @@ const kv = {
         korrektur: delta !== 0 ? euro(delta) : null, ocrUebernommen: !!ocrUebernommen,
         wer: bearbeiter || null } });
     const zugeordnet = await belegAutoZuordnen(b, a, bearbeiter);
-    return { belegId, betragFinal: final, differenz: rund2(final - b.betragGesendet),
+    return { belegId, betragFinal: final, differenz: rund2(final - belegBasis(b)),
       korrektur: delta, zugeordnet };
   },
 
