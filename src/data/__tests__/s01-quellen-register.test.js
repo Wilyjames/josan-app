@@ -109,6 +109,12 @@ describe("S01 · le registre des sources par domaine et opération", () => {
   });
 
   it("⑥ le registre ne lit ni n'écrit rien : module feuille, aucun import", () => {
-    expect(lies("src/data/quellenRegister.js")).not.toMatch(/^\s*import\s/m);
+    // Seule exception : les listes de copies serveur par agent (kvSpiegelKv*.js),
+    // elles-mêmes sans aucun import.
+    const src = lies("src/data/quellenRegister.js");
+    const imports = [...src.matchAll(/^\s*import\s.*$/gm)].map((m) => m[0].trim());
+    for (const i of imports) expect(i).toMatch(/^import \{ KV_SPIEGEL_KV\d+ \} from "\.\/kvSpiegelKv\d+\.js";$/);
+    for (const f of fs.readdirSync(path.join(ROOT, "src/data")).filter((f) => /^kvSpiegelKv\d+\.js$/.test(f)))
+      expect(lies("src/data/" + f), f).not.toMatch(/^\s*import\s/m);
   });
 });

@@ -36,9 +36,13 @@
 //    kopie        la copie de compatibilité tenue dans le même geste, ou null
 //    topic        les canaux qui préviennent les autres navigateurs
 // ============================================================
-// Module FEUILLE : aucun import. Planung et Lohnsätze le lisent à chaque
-// lecture ; la liste câblée (`VERDRAHTETE_DOMAENEN`, backendFlag.js) se passe
-// à `registerPruefen` par qui la vérifie.
+// Module FEUILLE : aucun import, hormis les listes de copies serveur
+// (kvSpiegelKv*.js, une par agent, elles-mêmes sans import). Planung et
+// Lohnsätze le lisent à chaque lecture ; la liste câblée
+// (`VERDRAHTETE_DOMAENEN`, backendFlag.js) se passe à `registerPruefen` par
+// qui la vérifie.
+
+import { KV_SPIEGEL_KV4 } from "./kvSpiegelKv4.js";
 
 /** Les dix-neuf domaines que les migrations posent dans `app_config.read_from`
  *  (20260718990000, 20260912170000, 20260912190000, 20260912210000,
@@ -362,47 +366,8 @@ export const KV_SPIEGEL = Object.freeze({
     migration: "20261026231200_kvs_lohnsaetze.sql", readFrom: "lohn" },
   verwaltung: { quelle: "kv:state:verwaltung (urlaubKonto)", tabelle: "urlaub_konto",
     migration: "20261026231400_kvs_verwaltung_urlaubkonto.sql" },
-  // Lots 4 et 5 (27.10.2026) : une ligne par entité, outil commun kv4_teile
-  // (20261027010000). Mêmes règles : coupé par défaut, le KV reste la source.
-  chat: { quelle: "kv:chat:konv:<fil>", tabelle: "chat_kv_nachrichten", migration: "20261027010100_kvs_chat.sql" },
-  msgs: { quelle: "kv:state:msgs", tabelle: "chat_kv_nachrichten", migration: "20261027010100_kvs_chat.sql" },
-  dispomsgs: { quelle: "kv:state:dispomsgs", tabelle: "chat_kv_nachrichten", migration: "20261027010100_kvs_chat.sql" },
-  lnanfragen: { quelle: "kv:state:lnanfragen", tabelle: "ln_kv_anfragen", migration: "20261027010300_kvs_lnanfragen.sql" },
-  akten: { quelle: "kv:state:akten", tabelle: "akten", migration: "20261027010400_kvs_akten.sql" },
-  ln: { quelle: "kv:state:ln", tabelle: "ln_kv_nachweise", migration: "20261027010200_kvs_ln.sql" },
-  qualis: { quelle: "kv:state:qualis", tabelle: "ma_kv_qualis", migration: "20261027010500_kvs_qualis.sql" },
-  psaq: { quelle: "kv:state:psaq", tabelle: "psa_quittungen", migration: "20261027010600_kvs_psaq.sql" },
-  wa: { quelle: "kv:state:wa", tabelle: "wochenplan_versand", migration: "20261027010700_kvs_wa.sql" },
-  notifstatus: { quelle: "kv:state:notifstatus", tabelle: "notification_quittungen", migration: "20261027010800_kvs_notifstatus.sql" },
-  geo: { quelle: "kv:geo:<empreinte>", tabelle: "geo_cache", migration: "20261027010900_kvs_geo.sql" },
-  geoadr: { quelle: "kv:geoadr:<empreinte>", tabelle: "geo_cache", migration: "20261027010900_kvs_geo.sql" },
-  route: { quelle: "kv:route:<empreinte>", tabelle: "geo_cache", migration: "20261027010900_kvs_geo.sql" },
-  dokumentationen: { quelle: "kv:state:dokumentationen", tabelle: "dokumentationen", migration: "20261027011000_kvs_dokumentationen.sql" },
-  lohnkonfig: { quelle: "kv:state:lohnkonfig", tabelle: "lohn_konfig", migration: "20261027011100_kvs_lohn.sql" },
-  lohnabschluss: { quelle: "kv:state:lohnabschluss", tabelle: "lohn_abrechnungsstand", migration: "20261027011100_kvs_lohn.sql" },
-  lohnklaerung: { quelle: "kv:state:lohnklaerung", tabelle: "lohn_klaerungsfaelle", migration: "20261027011100_kvs_lohn.sql" },
-  lohnkosten: { quelle: "kv:state:lohnkosten", tabelle: "lohnkosten_kv_perioden", migration: "20261027011200_kvs_lohnkosten.sql" },
-  erinner: { quelle: "kv:state:erinner", tabelle: "bestaetigung_erinnerungen", migration: "20261027011300_kvs_erinner.sql" },
-  koordination: { quelle: "kv:state:koordination", tabelle: "koordination_kv_eintraege", migration: "20261027011400_kvs_koordination.sql" },
-  notation: { quelle: "kv:state:notation", tabelle: "notation_kv_eintraege", migration: "20261027011500_kvs_notation.sql" },
-  rechnreg: { quelle: "kv:state:rechnreg", tabelle: "rechnung_kv_eintraege", migration: "20261027011600_kvs_rechnung.sql" },
-  rechnungzuordnung: { quelle: "kv:state:rechnungzuordnung", tabelle: "rechnung_kv_eintraege", migration: "20261027011600_kvs_rechnung.sql" },
-  bareme: { quelle: "kv:state:bareme", tabelle: "bareme", migration: "20261027011700_kvs_bareme.sql" },
-  dokumentregister: { quelle: "kv:state:dokumentregister", tabelle: "dokumentregister", migration: "20261027011800_kvs_dokumentregister.sql" },
-  dokumentregister_zeiger: { quelle: "kv:state:dokumentregister_zeiger", tabelle: "dokumentregister_zeiger", migration: "20261027011800_kvs_dokumentregister.sql" },
-  ist: { quelle: "kv:state:ist", tabelle: "ist_zeiten", migration: "20261027020000_kvs_ist.sql" },
-  elkontrolle: { quelle: "kv:state:elkontrolle", tabelle: "einsatz_kontrollen", migration: "20261027020100_kvs_elkontrolle.sql" },
-  warueck: { quelle: "kv:state:warueck", tabelle: "bestaetigung_kv_rueckmeldungen", migration: "20261027020200_kvs_warueck.sql" },
-  hinweise: { quelle: "kv:state:hinweise", tabelle: "baustellen_kv_hinweise", migration: "20261027020300_kvs_hinweise.sql" },
-  verf: { quelle: "kv:state:verf", tabelle: "ma_verfuegbarkeit", migration: "20261027020400_kvs_verf.sql" },
-  fuelwk: { quelle: "kv:state:fuelwk", tabelle: "kraftstoff_wochen", migration: "20261027020500_kvs_fuelwk.sql" },
-  fuelreq: { quelle: "kv:state:fuelreq", tabelle: "kraftstoff_kv_eintraege", migration: "20261027020600_kvs_kraftstoff.sql" },
-  tankbelegzuordnung: { quelle: "kv:state:tankbelegzuordnung", tabelle: "kraftstoff_kv_eintraege", migration: "20261027020600_kvs_kraftstoff.sql" },
-  antraege: { quelle: "kv:state:antraege", tabelle: "antraege_kv_eintraege", migration: "20261027020700_kvs_antraege.sql" },
-  sonstige_antraege: { quelle: "kv:state:sonstige_antraege", tabelle: "antraege_kv_eintraege", migration: "20261027020700_kvs_antraege.sql" },
-  personalakte: { quelle: "kv:state:personalakte", tabelle: "personalakte_kv_dokumente + medizinisch_zugriffe", migration: "20261027020800_kvs_personalakte.sql" },
-  fuhrpark: { quelle: "kv:state:fuhrpark", tabelle: "fahrzeuge + fuhrpark_kv_eintraege", migration: "20261027020900_kvs_fuhrpark.sql" },
-  // ↑ Lot 4 — fin
+  // Lots 4 et 5 (27.10.2026) : src/data/kvSpiegelKv4.js.
+  ...KV_SPIEGEL_KV4,
 });
 
 // Interrupteur de banc : il ne se pose QUE dans un test (jamais persisté,
