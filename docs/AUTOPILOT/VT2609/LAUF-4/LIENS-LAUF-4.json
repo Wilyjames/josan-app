@@ -1,5 +1,5 @@
 {
-  "erzeugtAm": "2026-10-27T11:34:37.878Z",
+  "erzeugtAm": "2026-10-27T11:51:38.974Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -131,6 +131,8 @@
      "liest": [
       "app_state",
       "app_state_eigen_spec",
+      "app_state_feldprojektion",
+      "app_state_ma_schalter",
       "mitarbeiter",
       "profiles",
       "role_permissions"
@@ -419,7 +421,9 @@
       "app_config",
       "app_state",
       "app_state_eigen_spec",
+      "app_state_feldprojektion",
       "app_state_lesematrix",
+      "app_state_ma_schalter",
       "ausgangsdokumente",
       "bareme",
       "bestaetigung_erinnerungen",
@@ -845,7 +849,7 @@
    },
    "serveur": {
     "migrations": "supabase/migrations/*.sql",
-    "fonctions": 524,
+    "fonctions": 525,
     "triggers": 369,
     "note": "les tables écrites par un rpc sont une borne haute statique : les branches et les clauses when des triggers ne sont pas évaluées ; ueberTrigger marque la table atteinte seulement par un trigger"
    },
