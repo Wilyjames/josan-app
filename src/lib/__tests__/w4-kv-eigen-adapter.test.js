@@ -172,13 +172,13 @@ describe("W4 — la part du Mitarbeiter par la porte du magasin", () => {
   });
 
   it("⑥ la liste du client = les clés de app_state_eigen_spec ; demo: suit son nom réel", () => {
-    // 27.10.2026 — deux migrations sèment la liste (040100 : les parts, 040400 : sans montants).
+    // 27.10.2026 — trois migrations sèment la liste (040100 : les parts, 040400 : sans montants, 040750 : stammdaten).
     const keys = readdirSync(new URL("../../../supabase/migrations/", import.meta.url))
-      .filter((f) => f.startsWith("20261027040100") || f.startsWith("20261027040400"))
+      .filter((f) => ["20261027040100", "20261027040400", "20261027040750"].some((v) => f.startsWith(v)))
       .flatMap((mig) => {
         const sql = readFileSync(new URL("../../../supabase/migrations/" + mig, import.meta.url), "utf8");
         const teil = sql.slice(sql.indexOf("insert into public.app_state_eigen_spec"));
-        return [...teil.matchAll(/^\s*\('(state:[a-z_]+)', '\{/gm)].map((m) => m[1]);
+        return [...teil.matchAll(/^\s*\('((?:state|app):[a-z_]+)', '\{/gm)].map((m) => m[1]);
       });
     expect([...keys].sort()).toEqual([...EIGEN_SCHLUESSEL].sort());
     expect(eigenSchluessel("demo:state:notation")).toBe(true);

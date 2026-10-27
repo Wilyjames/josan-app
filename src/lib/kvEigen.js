@@ -23,7 +23,9 @@
  *  exige l'égalité. */
 export const EIGEN_SCHLUESSEL = Object.freeze(["state:fuelreq", "state:notation", "state:fuhrpark", "state:verwaltung",
   // 27.10.2026 — sans montants par personne pour qui n'a pas lohn.betraege_lesen (20261027040400)
-  "state:monatsabschluss", "state:zeitbefunde"]);
+  "state:monatsabschluss", "state:zeitbefunde",
+  // 27.10.2026 — sans PIN ni part personnelle des autres fiches (20261027040750)
+  "app:stammdaten"]);
 
 const grund = (key) => String(key || "").replace(/^demo:/, "");
 export const eigenSchluessel = (key) => EIGEN_SCHLUESSEL.includes(grund(key));

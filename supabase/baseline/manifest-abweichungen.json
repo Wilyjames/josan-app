@@ -1170,6 +1170,11 @@
     "20261027040700": [
       "funktion:app_state_datei_gesundheit(p_key text)",
       "koerper:app_state_datei_gesundheit(p_key text)"
+    ],
+    "20261027040750": [
+      "funktion:app_state_pfad_ohne(p_neu jsonb, p_alt jsonb, p_pfad text[], p_ids text[])",
+      "koerper:app_state_pfad_ohne(p_neu jsonb, p_alt jsonb, p_pfad text[], p_ids text[])",
+      "koerper:stammdaten_fichen_lesen(p_refs text[])"
     ]
   }
 }

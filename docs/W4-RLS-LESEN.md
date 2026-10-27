@@ -47,6 +47,8 @@ Bänke:
 | `040500` | **Scharf:** `state:monatsabschluss`, `state:zeitbefunde`, `#lohndateien` → `lohn.betraege_lesen`. |
 | `040600` | `verlauf_seite` entfernt `details.abweichungCent`/`satzCentProStunde` ohne `lohn.betraege_lesen`. Neue Permission `lohn.saetze_lesen` (Saat = heutige Leser: administrator, GF, lohn, einsatzleiter, qm). `state:lohnsaetze`, `state:lohnkonditionen` und die Tabelle `lohn_stundensaetze` verlangen sie zusätzlich. `app_state_lesbar` lässt die Lesematrix Lohnschlüssel **verengen** (nie erweitern). Scharf; ändert nichts, bis der Admin die Permission entzieht. |
 | `040700` | **Gesundheitsdateien:** `app_state_datei_gesundheit`, Permission `personal.gesundheit_lesen` (administrator, GF, verwaltung, teamleiter, einsatzleiter; nicht qm, Entscheidung 27.10.), Schalter `#gesundheitsdateien` (unscharf). Medizinische Dokumente verlangen zusätzlich `personal.select` (Personalakte). Betroffen sind die AU eines Antrags `typ=krank` (`state:antraege[].fileId`; Eigentümer `maId`, sonst Name) und medizinische Dokumente (`state:personalakte.dokumente[doc].dateiId` → `state:verwaltung.maDokumente[doc]` → Typ `kategorie=medizinisch` oder unbekannt; Eigentümer `mitarbeiterId`). Lesen dürfen nur der eigene MA und Inhaber der Permission. Bucket und `kv_dateien_stand` ziehen mit. |
+| `040750` | **app:stammdaten ohne PIN und ohne Personalteil fremder Fichen** (unscharf). `app_state_pfad_ohne` lernt `*fremd`: jede Fiche außer der eigenen (ID oder E-Mail). Regeln: `config.write` → `dispoPin`, `rollen`, `mitarbeiter[*].pin`; `personal.select|mitarbeiter.write` → `geburtstag`, `notfallName`, `notfallTel`, `ausweisNr` fremder Fichen; `lohn.select|personal.select|mitarbeiter.write` → `steuerklasse`, `vertrag`, `urlaubTage`; neue Permission `stammdaten.adressen_lesen` (alle Serverrollen außer MA) → `start`, `geo`. `tel`, `email`, `name`, `funktionen`, `personalnr`, `chefTel` bleiben für alle (MA braucht Tel/E-Mail der Kollegen: Sakra-Zeile, Chat, Sakra-Kanal). Die ganze Zeile liest nur `config.write`. Schreiben setzt Verborgenes vom Server wieder ein; ein PIN entsteht nicht ohne `config.write`. `stammdaten_fichen_lesen` (Tabellenmodus) liefert `pin` nur an `config.write`. |
+| `040760` | **Scharf:** `app:stammdaten` (nach dem Client-Release). |
 | `040800` | **Scharf:** `#gesundheitsdateien`. **Release 3.2**, Branch `fix/r32-gesundheit-scharf` (nicht in 3.1). |
 
 **Zu `040100`, Eigen-Mechanismus:**
@@ -202,13 +204,18 @@ Heute (vor W4) liest jede angemeldete Rolle alles, außer:
 14. **`lohn.select`-Schlüssel**: Neben den Sätzen tragen auch weitere Schlüssel Beträge (z. B. `state:lohnabschluss`, `state:bueroabschluss`). Das ist noch nicht je Schlüssel geprüft. Mit `040600` kann jeder Lohnschlüssel per Lesematrix-Zeile verengt werden.
 15. **Verlauf im KV**: Die Maske gilt für `verlauf_seite` (Tabellen). `state:eventlog` im KV trägt `abweichungCent` weiter, bis die Zeile `state:eventlog*` scharf ist (nach `read_from.verlauf=tables`).
 
+16. **Stammdaten**:
+   - Einsatzleiter verliert im Cockpit die Geburtstage fremder Mitarbeiter (kein `personal.select`/`mitarbeiter.write`). Abhilfe wäre, eine Rolle in `role_permissions` zu ergänzen.
+   - Im Tabellenmodus (`read_from.verwaltung=tables`, heute aus) schreibt `stammdaten_fiche_schreiben` die Fiche des Clients; ohne `config.write` fehlt dort `pin`. Die PINs werden ohnehin gelöscht (Release 3.2, `fix/r32-pin-entfernen`).
+
 ## 7. Reihenfolge für den Deploy-Agenten
 
 1. `040000`, `040100`, `040150`, `040200`, `040400`: entziehen niemandem etwas, außer `backup:*` (nur Skripte und master lesen dort) und der (ungelesenen) Tabelle `zeitbefunde`.
 2. **Client-Release mit `src/lib/kvEigen.js` + `src/supabase.js`.** Ohne `040100` fällt der Client lautlos zurück (RPC fehlt → altes Verhalten).
 3. `040300` (scharf). Davor Punkt 4 aus §6 auf Prod lesend messen. Rückweg: `update app_state_lesematrix set scharf=false where grundschluessel in (…)`.
 4. `040500` (scharf, € je Person). Rückweg ebenso (`state:monatsabschluss`, `state:zeitbefunde`, `#lohndateien`).
-5. `040600`, `040700`: ändern heute nichts für niemanden (Saat = heutiger Stand bzw. unscharf).
+5. `040600`, `040700`, `040750`: ändern heute nichts für niemanden (Saat = heutiger Stand bzw. unscharf).
+5b. Client-Release mit `app:stammdaten` in `src/lib/kvEigen.js`, danach `040760` (scharf).
 6. `040800` (scharf, Gesundheit): erst mit Release 3.2 (`fix/r32-gesundheit-scharf`).
 
 ## 8. Smoke je Rolle (PGlite, echte Repositories)
