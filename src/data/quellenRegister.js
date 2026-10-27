@@ -116,7 +116,11 @@ export const QUELLEN_REGISTER = Object.freeze({
     abgleichBeimLesen: { aktiv: true, funktion: "tabellenAbgleichen",
       kvSchreiber: ["kvKopie (planung.js, Kopie nach jedem Tabellen-Geste)",
         "scripts/dispo/woche-ersetzen.mjs", "Tabs, die read_from vor der Bascule gelesen haben"],
-      gemessen: "Produktion 26.10.2026: 0 Abweichungen auf 11 gefüllten Wochen" },
+      gemessen: "Produktion 26.10.2026: 0 Abweichungen auf 11 gefüllten Wochen",
+      // Kein Server-Spiegel : KASTEN-01 urteilt über die entpackte Form, und
+      // plan_woche_schreiben gehört nicht in den Trigger von app_state
+      // (20261026231300_kvs_plan_paritaet.sql — nur die Parität).
+      serverSpiegel: null },
   },
 
   // -------------------------------------------------------------- verwaltung
@@ -154,7 +158,8 @@ export const QUELLEN_REGISTER = Object.freeze({
     },
     abgleichBeimLesen: { aktiv: true, funktion: "fichenAbgleichen",
       kvSchreiber: ["stammdatenSchreiben (Block-Kopie nach den Zeilen)", "Tabs vor der Bascule", "Wiederherstellung/Werksreset (Block)"],
-      gemessen: "Produktion 26.10.2026: 1 Fiche mit abweichendem Feld, 14 aktive Zeilen ohne Fiche" },
+      gemessen: "Produktion 26.10.2026: 1 Fiche mit abweichendem Feld, 14 aktive Zeilen ohne Fiche",
+      serverSpiegel: "stammdaten" },
   },
 
   // -------------------------------------------------------------------- lohn
@@ -190,7 +195,8 @@ export const QUELLEN_REGISTER = Object.freeze({
     },
     abgleichBeimLesen: { aktiv: true, funktion: "lohnAbgleichen",
       kvSchreiber: ["stammdatenSchreiben (Block-Kopie nach den Zeilen)", "Tabs vor der Bascule"],
-      gemessen: "Produktion 26.10.2026: 1 abweichender Satz von 1549" },
+      gemessen: "Produktion 26.10.2026: 1 abweichender Satz von 1549",
+      serverSpiegel: "lohnsaetze" },
   },
 
   // ----------------------------------------------------------- notifications
@@ -349,6 +355,13 @@ export const KV_SPIEGEL = Object.freeze({
   zeitbefunde: { quelle: "kv:state:zeitbefunde", tabelle: "zeitbefunde", migration: "20261026230800_kvs_zeitbefunde.sql" },
   bestaetigungen: { quelle: "kv:state:conf2 + kv:state:conf", tabelle: "wochen_bestaetigungen + schicht_bestaetigungen",
     migration: "20261026230900_kvs_bestaetigungen.sql" },
+  // Étapes 8 et 10 : le rapprochement à la lecture RESTE (abgleichBeimLesen) ;
+  // le miroir fait la même chose côté serveur, au moment où le KV s'écrit.
+  stammdaten: { quelle: "kv:app:stammdaten", tabelle: "mitarbeiter", migration: "20261026231100_kvs_stammdaten.sql", readFrom: "verwaltung" },
+  lohnsaetze: { quelle: "kv:state:lohnsaetze", tabelle: "lohn_stundensaetze + lohn_funktionszusaetze",
+    migration: "20261026231200_kvs_lohnsaetze.sql", readFrom: "lohn" },
+  verwaltung: { quelle: "kv:state:verwaltung (urlaubKonto)", tabelle: "urlaub_konto",
+    migration: "20261026231400_kvs_verwaltung_urlaubkonto.sql" },
 });
 
 // Interrupteur de banc : il ne se pose QUE dans un test (jamais persisté,

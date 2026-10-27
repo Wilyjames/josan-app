@@ -74,9 +74,9 @@ Production : ces chiffres se comparent entre scénarios, pas aux temps de la Pro
 | 5 | `state:dispoprofiles` | 2,4 Ko · v7 198 | `dispo_profile` (nouvelle) | **Construit** : 20261026230300, miroir coupé |
 | 6 | (fusionné dans 1) | — | — | les `archiv_tag_*` sont des tranches du journal |
 | 7 | `state:dossiers` | 14 Ko · v3 759 · 3 dossiers | `dossiers` (nouvelle, classe `referenz`) | **Construit** : 20261026230500, miroir coupé |
-| 8 | `app:stammdaten`, `state:lohnsaetze`, `plan:week:*` | v3 144 ; v2 676 ; v2 791 | `mitarbeiter`, `lohn_stundensaetze`, `plan_*` | **attend la décision S0x du Inhaber** (S01-S02-S04) |
+| 8 | `app:stammdaten`, `state:lohnsaetze`, `plan:week:*` | v3 144 ; v2 676 ; v2 791 | `mitarbeiter`, `lohn_stundensaetze`, `plan_*` | **Construit** (`fix/w2-kv2`) : 20261026231100 fiches, 231200 taux, miroirs coupés ; plan : **parité seule**, 231300 (voir ci-dessous) |
 | 9 | `state:kaskade_journal` | 15 Ko · v1 918 · 18 intentions | `kaskaden` (existante, 0 ligne) | **Construit** : 20261026230600, journal sans suppression ; `kaskade_zweige` non rempli (branches dans `daten`) |
-| 10 | `state:verwaltung` | 188 Ko · v1 055 | `psa_artikel`, `urlaub_konto` (déjà `tables`) | après 8 |
+| 10 | `state:verwaltung` | 188 Ko · v1 055 | `urlaub_konto` (0 ligne) ; `ma_dokumente`, `dokument_typen`, `ma_funktionen` (0 ligne) | **Construit en partie** : 20261026231400, `urlaubKonto` seul ; pièces et fonctions **à décider** (voir ci-dessous) |
 | 11a | `state:sentinelle` | 38 Ko · v861 · 200 constats | `sentinelle_konstate` (existante, 0 ligne) | **Construit** : 20261026230700, append-only (la rotation à 200 n'efface rien) |
 | 11b | `state:zeitbefunde` | 76 Ko · v443 · 171 Befunds | `zeitbefunde` (existante, 0 ligne) | **Construit** : 20261026230800 ; colonnes de présence/Ist/Durchführung non déduites (source dans `quellen` non mesurée) |
 | 11c | `state:personalakte`, `state:fuhrpark`, `state:material` | v777 ; v551 ; v401 | `personalakte_dokumente`, `fahrzeuge` (**42 lignes déjà**), `material_*` | **non construit** : objets de réglages imbriqués ; `uebernahme_personalakte` touche aussi `presence` et `sonstige_antraege` (pas un miroir) ; `fahrzeuge` est déjà alimentée par un autre chemin, à mesurer avant tout miroir |
@@ -122,6 +122,79 @@ Bancs : `src/__tests__/w2/kv-spiegel-pglite.test.js` (PGlite, 24 tests, étapes 
   copie figée. Il faut les passer à la table avant l'étape 6.
 - **Étapes 2, 4, 5** : l'écriture applicative passe encore par le KV. L'étape 6 demande des
   portes d'écriture par ligne (RPC). Ce travail est prévu après observation du miroir.
+
+## Étapes 8 et 10 — ce qui est livré (branche `fix/w2-kv2`, base `fix/w2-kv`)
+
+Mesuré en Production (lecture seule, 26.10.2026), puis construit sur le même gabarit,
+miroirs coupés (aucune ligne `app_config.kv_spiegel` posée) :
+
+| Domaine | Mesure Production | Ce que fait le miroir | Migration |
+|---|---|---|---|
+| `stammdaten` (`app:stammdaten` → `mitarbeiter`) | 87 fiches, toutes avec leur ligne ; 5 s'écartent sur les champs montrés (nom ×4 dont 3 par des espaces — S04 —, courriel ×1, départ ×1 — S0x) ; 14 lignes actives sans fiche (S0x) | fiche neuve/changée par **cette** écriture → `sd_fiche_ablegen` ; départ → `sd_austritt_ablegen` ; **n'écrit que si la ligne change** (sous-bloc annulé sinon), car `trg_05_fiche_version` monte la version à chaque mise à jour et l'écran écrit sur la version lue ; une fiche retirée n'éteint rien | 231100 |
+| `lohnsaetze` (`state:lohnsaetze` → `lohn_stundensaetze`, `lohn_funktionszusaetze`) | 1 549 taux, 1 548 égaux, 1 écart (S0x) ; 0 Zusatz | taux neuf/changé posé si la ligne diffère (arrondi 4 décimales) ; taux retiré enlevé, comme `lohnsatz_schreiben` avec `satz` null ; **garde** : plus de 20 retraits d'un coup → aucun, noté `PKV02` ; sans ancienne valeur (backfill) → aucun retrait | 231200 |
+| `plan` (`plan:week:*`) | 19 clés, 11 semaines en tables, 57 Kästen, **0 écart** | **aucun miroir** — parité `kvs_plan_paritaet()` seule | 231300 |
+| `verwaltung` (`state:verwaltung.urlaubKonto` → `urlaub_konto`) | 14 comptes, tous 2026, 14 hommes retrouvés ; table vide, lue par personne | un compte par (homme, année), `genommen` → `verbraucht`, l'entrée dans `daten` ; une copie plus vieille n'écrase pas | 231400 |
+
+- **Le rapprochement à la lecture reste allumé** (`quellenRegister.*.abgleichBeimLesen`),
+  tant qu'un écrivain du KV existe. Le miroir applique la même règle (« le KV gagne »)
+  au moment de l'écriture, sans attendre un lecteur qui a le droit. Le registre le nomme
+  (`serverSpiegel`) et `KV_SPIEGEL` liste ces 3 domaines (test ⑦ de S01).
+- **Pourquoi pas de miroir pour le plan.**
+  - L'écran écrit déjà les tables d'abord (`plan_woche_schreiben`), puis la copie.
+  - La lecture rapproche avec la garde KASTEN-01 : une copie plus pauvre ne retourne
+    jamais aux tables. Cette garde se juge sur la forme dépaquetée du client
+    (`packWeek`/`emptyBlock`, `sid` dans chaque jour) ; la recopier en SQL ferait une
+    seconde règle.
+  - `plan_woche_schreiben` a été mesuré au staging le 22.10 à 691 ms en moyenne et
+    7,46 s au plus : il tiendrait chaque écriture du KV aussi longtemps.
+  - Ce choix se réexamine si la parité montre un jour un écart.
+- **Pourquoi pas les pièces du personnel (`maDokumente` → `ma_dokumente`).**
+  - Chaque écriture de `ma_dokumente` déclenche `trg_60_planbar`. Une pièce
+    Voraussetzung expirée met `mitarbeiter.planbar = false`, alerte Einsatzleiter et
+    Verwaltung (« kritisch ») et pose un todo.
+  - Les tables sont vides : cette règle ne joue aujourd'hui **nulle part**. Les remplir,
+    c'est l'allumer. Mesuré : 0 homme concerné aujourd'hui, mais la règle jouerait à la
+    première échéance (553 pièces, 118 à la corbeille, 3 d'un type inconnu).
+  - **Décision du Inhaber requise.**
+- **Pourquoi pas `maFunktionen` → `ma_funktionen`.**
+  - La table a un autre écrivain prévu : `stammdatenTabellen.js` y pose les
+    `funktionen` de la fiche.
+  - Mesuré : sur 103 entrées, 62 égales à la fiche, 21 différentes, 20 sans fiche.
+  - Deux sources pour une table : la correspondance est à décider.
+- **Bancs.**
+  - `src/__tests__/w2/kv-spiegel-schritt8-10-pglite.test.js` (6 tests). Ils couvrent :
+    coupé par défaut ; la copie qui suit l'écran ne monte pas `fiche_version` ; la garde
+    des 20 ; aucun déclencheur sur `plan:week:*` ; pièces non miroitées ; backfill puis
+    0 écart.
+  - Surcoût remesuré le 27.10 (`trigger-messung.mjs`, 11 clés exactes + 1 préfixe
+    dans WHEN) : B − A = +19/+41/+51 µs. Sur `fix/w2-kv`, à la même heure et sur la même
+    machine : +31/+65 µs. Ce sont des écarts de bruit, il n'y a pas de surcoût propre
+    aux 3 clés ajoutées.
+  - Mise en route : `node scripts/w2-kv/kv-spiegel.mjs schalter|anwenden stammdaten|lohnsaetze|verwaltung --ref … --ja`,
+    puis `paritaet alle` (le plan y figure en parité seule).
+- **Ordre conseillé.** D'abord le script S0x : sans lui, l'écart 661bv01 et le taux
+  4pu4jhf/100 reviendraient à la première parité. Ensuite `stammdaten`, `lohnsaetze`,
+  `verwaltung`.
+
+## Concept de correspondance — personalakte, fuhrpark, material, unterkunft_entscheidungen
+
+Mesuré en Production le 27.10, en lecture seule, avec des noms de champs et des comptes
+seulement. **Aucune de ces quatre clés n'a été écrite depuis le 22.10** (`updated_at`) :
+le bénéfice sur le chemin chaud est nul aujourd'hui. Les versions v777/v551/v401/v324
+sont des totaux, pas un rythme.
+
+| Clé | Ce qu'elle porte | Tables | Correspondance proposée | Ce qui bloque |
+|---|---|---|---|---|
+| `state:personalakte` (45 Ko) | `dokumente` : 461 entrées `{dateiId, fname, notiz, pruefungNotiz}` indexées par l'id de la pièce ; 454 de ces ids sont dans `state:verwaltung.maDokumente` ; `medizinischZugriffe` vide | `personalakte_dokumente` (0 ; clé primaire = `ma_dokumente.id`), `medizinisch_zugriffe` (0) | une ligne par pièce, **après** `ma_dokumente` ; `uebernahme_personalakte` n'est pas un miroir (elle n'écrit que pour une pièce qui existe, ne retire rien) | dépend de la décision `trg_60_planbar` (pièces) ; 7 entrées sans pièce restent sans ligne |
+| `state:fuhrpark` (32 Ko) | `fahrzeuge` 48, `versicherungen` 34, `fuehrerscheine` 12, `zuordnungen` 3, `protokolle` 1, `einstellungen` 2 | `fahrzeuge` **42 déjà**, écrites par `fuhrpark/repository.js` en mode `tables` (miroir best-effort, `source_key` = id KV) ; les 42 lignes ont leur véhicule au KV, 6 véhicules du KV n'ont pas de ligne, 1 Kennzeichen diffère ; `fahrzeug_versicherungen`, `fuehrerscheine`, `fahrzeug_zuordnungen`, `fahrzeug_protokolle` : 0 | `fahrzeuge` : une ligne par véhicule, `source_key` = id, le reste dans `daten` ; `versicherungen` par id ; `fuehrerscheine` par homme (clé primaire `mitarbeiter_id`) ; `zuordnungen` **non** : le déclencheur `fahrzeug_zuordnung_sync` attend la correspondance mitarbeiter v1 ↔ uuid | deux écrivains de `fahrzeuge` : il faut d'abord couper le miroir client (ou le garder seul) ; à mesurer : les 6 manquants, le Kennzeichen |
+| `state:material` (5,7 Ko) | `inventar` 23 `{name, kategorie, gruppe, bestand, mindest, einheit, lager, standort, preis, qrAnzahl, …}`, tout le reste vide | `material_katalog` 1 (écrit par la reprise du plan, par `name`), `material_bestand` 0 | `inventar` → `material_katalog` (par `name` normalisé) + `material_bestand` (par article × lager) | le catalogue est déjà alimenté par le plan (`uebernahme_plan_woche`, `on conflict (name)`) : un article du plan et un article de l'inventaire au même nom se fondent, il faut décider si c'est voulu |
+| `state:unterkunft_entscheidungen` (66 Ko, la seule écrite le 26.10) | `kandidaten` 113, `entscheidungen` 8 (37 champs, dont coût, formule, prognose, auteur, motif, retrait) | **aucune table** pour les décisions ; `unterkunft_zuordnungen`, `unterkunft_belegungen` existent pour l'effet, pas pour la décision | une table `unterkunft_entscheidungen` (une ligne par décision, `daten` complet, retrait = colonnes, jamais supprimée ; classe `betrieb`) et `unterkunft_kandidaten` (une ligne par candidat, `entfernt*` en colonnes) | la décision « ne s'efface jamais » (BUGS-947 R1-17 : on marque) doit devenir une règle de table ; à valider avec l'Unterkunft |
+
+Proposition d'ordre (rien n'est construit sans accord) :
+1. `unterkunft_entscheidungen` : seule clé vivante, sans second écrivain, sans déclencheur métier.
+2. `material` : petite, une décision de fusion de noms.
+3. `fuhrpark`, après avoir choisi l'écrivain unique de `fahrzeuge`.
+4. `personalakte`, après la décision sur les pièces et `trg_60_planbar`.
 
 ## Rollback
 

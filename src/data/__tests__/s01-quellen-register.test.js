@@ -100,6 +100,12 @@ describe("S01 · le registre des sources par domaine et opération", () => {
     const alle = fs.readdirSync("supabase/migrations").filter((f) => f.endsWith(".sql"))
       .flatMap((f) => [...mig(f).matchAll(/insert into public\.kv_spiegel_quellen[^;]*?values \('([a-z0-9_]+)'/g)].map((m) => m[1]));
     expect([...new Set(alle)].sort()).toEqual(Object.keys(KV_SPIEGEL).sort());
+    // Étapes 8/10 : un rapprochement à la lecture qui a son miroir serveur le nomme,
+    // et ce miroir est au registre ; le rapprochement, lui, reste allumé (⑤).
+    for (const d of ["planung", "verwaltung", "lohn"]) {
+      const s = QUELLEN_REGISTER[d].abgleichBeimLesen.serverSpiegel;
+      expect(s === null || !!KV_SPIEGEL[s], d).toBe(true);
+    }
   });
 
   it("⑥ le registre ne lit ni n'écrit rien : module feuille, aucun import", () => {
