@@ -2322,7 +2322,8 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
               return (<tr key={m.id}><td className="b" data-lbl={tt("Mitarbeiter")}>{m.name}
                 <div className="hint fn-liste">{fn.length ? fn.join(", ") : tt("keine Funktion hinterlegt")}</div></td>
                 <td className="r mono" data-lbl={tt("Std.")}>{satzText(L.std, "—")}</td>
-                {FUNKTIONEN.map((f) => <td key={f} className="r mono" data-lbl={f}>{satzText(L[f], "·")}</td>)}
+                {/* Sur téléphone (cartes), une fonction sans taux propre ne prend pas de ligne : `satz-leer` (styles.js, ≤ 620 px). */}
+                {FUNKTIONEN.map((f) => <td key={f} className={L[f] === "" || L[f] == null ? "r mono satz-leer" : "r mono"} data-lbl={f}>{satzText(L[f], "·")}</td>)}
               </tr>);
             })}</tbody></table></div>
         </div>
