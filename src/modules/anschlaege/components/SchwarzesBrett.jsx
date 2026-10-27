@@ -435,7 +435,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                                 que s'il est visé. Un avis sans destinataire du
                                 tout le dit en clair, au lieu d'un « 0 » muet. */}
                             {gesamt ? `${b.gelesen}/${gesamt} ${tt("gelesen")}` : ""}
-                            {gesamtDispo ? `${gesamt ? " · " : ""}${b.dispo}/${gesamtDispo} ${tt("Disposition")}` : ""}
+                            {gesamtDispo ? `${gesamt ? " · " : ""}${an.dispoGelesen ? an.dispoGelesen(a.id) : b.dispo}/${gesamtDispo} ${tt("Disposition")}` : ""}
                             {!gesamt && !gesamtDispo ? tt("Niemand angesprochen") : ""}</span>
                       )}
                       {/* S62 — ET SA PROPRE SIGNATURE, s'il est visé. Le bilan
