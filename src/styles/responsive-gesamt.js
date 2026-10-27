@@ -72,4 +72,35 @@ export const CSS_RESPONSIVE_GESAMT = `
  }
 }
 /* ---- fin (a) ---- */
+/* ============================================================
+   (b) COCKPIT — « HEUTE IM EINSATZ » IN DER FLUCHT, NICHT GESTRECKT.
+
+   Screenshot des Inhabers bei 2 000 px : Name, Funktions-Chip und Ort
+   links, die Badges (Sakra, vor Ort, kritisch) ganz rechts, dazwischen eine
+   Lücke von mehreren hundert Pixeln. Ursache : .drow ist eine Flex-Zeile,
+   in der der Ort (.grow, flex:1) die ganze Restbreite schluckt ; und weil
+   jede Zeile ihre eigene Flex-Zeile ist, steht der Chip in jeder Zeile an
+   einer anderen Stelle (Name 1 oder 2 Zeilen, Pille 9 oder 13 Zeichen).
+
+   Ab 520 px Breite der SPALTE (Container-Query, nicht Fenster : die Spalte
+   ist unter 1 020 px die ganze Breite, darüber 55 %) wird die Zeile eine
+   Grid mit FESTEN Spuren in em : Zeit, Name, Funktion, Ort. Fest, weil jede
+   Zeile ihre eigene Grid ist (dieselbe Falle wie .ki-zeile im
+   Kosten-Inventar) : auto-Spuren würden wieder je Zeile springen. Die
+   Badges folgen direkt hinter dem Ort, in einer eigenen Flucht ; der Rest
+   der Zeile bleibt leer statt sie auseinanderzuziehen. Darunter bleibt die
+   Flex-Zeile, die am Telefon umbricht, wie bisher.
+   ============================================================ */
+[data-anker="einsatzleiter-cockpit-accueil"]>.sec>.sec-b{container-type:inline-size;container-name:cockheute}
+@container cockheute (min-width:520px){
+ .drow{display:grid;grid-template-columns:8.6em minmax(0,14em) 6.4em minmax(0,15em);
+  grid-auto-flow:column;grid-auto-columns:max-content;justify-content:start;column-gap:var(--sp-3);align-items:center}
+ .drow>.w150{width:auto;min-width:0}
+ .drow>.time-pill,.drow>.tagfn{justify-self:start}
+ .drow>.grow{min-width:0}
+}
+/* Die Etiketten der acht Kacheln : 10 px Versalien waren auf 2 000 px
+   Fläche unlesbar. Eine Stufe höher (--fs-xs), nur im Cockpit-Kachelband. */
+.kpis.big .kl{font-size:var(--fs-xs)}
+/* ---- fin (b) ---- */
 `;
