@@ -7,7 +7,7 @@ import { umgebungVonHost } from "./lib/umgebung.js"; import { nullZeilenIstRefus
 import { kanalStatusLeser, kanalAbsichtlichSchliessen } from "./lib/kanalstatus.js";
 // S70 (05.09) — le geste que `signOut()` refuse de faire précisément quand on
 // en a besoin. Module-feuille sans aucun import, lui aussi (n°98).
-import { sitzungsSchluessel, sitzungMagazinLeeren } from "./lib/sitzungsmagazin.js"; import { tabellenSchluessel, ueberTabellenLesen } from "./data/kvTabellenLesen.js"; let leseModus = null; import("./data/backendFlag.js").then((m) => { leseModus = m.modusFuer; }).catch((e) => console.warn("[w4-lesen] backendFlag nicht ladbar — alles bleibt beim KV", e));   // 27.10.2026 W4 Lese-Umstellung : les clés miroitées se relisent par leurs tables (read_from["kvs:<d>"]) ; backendFlag par import dynamique (n°98) ; ligne neutre : supabase.js est cité par numéro de ligne (LAUF 4)
+import { sitzungsSchluessel, sitzungMagazinLeeren } from "./lib/sitzungsmagazin.js"; import { tabellenSchluessel, ueberTabellenLesen } from "./data/kvTabellenLesen.js"; let leseModus = null; const parTuer = (k) => tabellenSchluessel([k], leseModus).length > 0; import("./data/backendFlag.js").then((m) => { leseModus = m.modusFuer; }).catch((e) => console.warn("[w4-lesen] backendFlag nicht ladbar — alles bleibt beim KV", e));   // 27.10.2026 W4 Lese-Umstellung : les clés miroitées se relisent par leurs tables (read_from["kvs:<d>"]) ; backendFlag par import dynamique (n°98) ; ligne neutre : supabase.js est cité par numéro de ligne (LAUF 4)
 // W4 (27.10.2026) — la part du Mitarbeiter des clés partagées (lib/kvEigen.js). Module-feuille sans import (n°98).
 import { eigenSchluessel, eigenGedaechtnis, eigenLesen, eigenSchreiben } from "./lib/kvEigen.js";
 
@@ -809,4 +809,62 @@ SUPABASE_SPEICHER.setTeil = async function setTeil(key, value, erwartung, teil) 
   return SUPABASE_SPEICHER.set(key, value, erwartung);
 };
 /** Banc : la porte comme au premier appel. */
-export function _dokTeilFuerBank() { dokTeilTuerFehlt = false; }
+SUPABASE_SPEICHER._dokTeilFuerBank = () => { dokTeilTuerFehlt = false; };   // propriété, pas `export` (fin du fichier jouée par des bancs)
+
+// ============================================================
+//  R3.3 · PERF P5a (27.10.2026) — UN CHANGEMENT DE VUE NE RETÉLÉCHARGE PAS
+//  CE QUI N'A PAS BOUGÉ.
+//  Mesuré en production 3.2.1 (master, PC normal) : chaque changement de vue
+//  relisait 0,8 à 2,9 Mo, même sans donnée propre à la vue — `sGet` relit la
+//  clé entière à chaque montage (state:dokumente ≈ 2 Mo, plan:week, …).
+//  Ici, l'hôte garde la DERNIÈRE valeur lue de chaque clé avec sa version, et
+//  la relecture demande la ligne « seulement si sa version a changé »
+//  (`version=neq.<lue>`) : même aller-retour, mêmes droits (RLS de
+//  l'appelant), et 0 octet de valeur quand rien n'a bougé. La forme rendue à
+//  `sGet` ne change pas ({ value, version, da }) : CAS, miroir, file d'attente
+//  restent ceux d'avant.
+//  HORS DU TAMPON : les clés lues par la porte des tables (P4), les clés lues
+//  « en part » (eigenGelesen), une base sans colonne version, les petites
+//  valeurs (< PUFFER_MIN : rien à gagner). Changement de compte : vidé.
+//  LIMITE CONNUE : une ligne SUPPRIMÉE au serveur (ou que la RLS cesse de
+//  montrer) pendant la session reste lue depuis le tampon jusqu'au
+//  rechargement — le client ne supprime jamais de ligne app_state.
+// ============================================================
+const PUFFER_MIN = 2048;
+const lesePuffer = new Map();
+let lesePufferKonto;
+const puffer = () => { if (lesePufferKonto !== aktuellesKonto) { lesePuffer.clear(); lesePufferKonto = aktuellesKonto; } return lesePuffer; };
+const pufferbar = (key) => versionSpalteDa === true && !parTuer(key) && !eigenGelesen.hat(aktuellesKonto, key);   // parTuer (l.10) : la porte des tables (P4)
+const vollGet = SUPABASE_SPEICHER.get;
+SUPABASE_SPEICHER.get = async function get(key, frisch, opts) {
+  const p = puffer();
+  const alt = p.get(key);
+  if (alt && pufferbar(key)) {
+    const { data, error, status } = await mitAbbruch(supabase
+      .from("app_state").select("value,version").eq("key", key).neq("version", alt.version), opts && opts.signal).maybeSingle();
+    if (error) throw mitStatus(error, status);
+    if (!data) return { value: alt.value, version: alt.version, da: true };
+    if (typeof data.value === "string" && data.value.length >= PUFFER_MIN && data.version != null) p.set(key, { value: data.value, version: data.version });
+    else p.delete(key);
+    return { value: data.value, version: data.version, da: true };
+  }
+  const r = await vollGet.call(this, key, frisch, opts);
+  if (r && r.da && r.version != null && typeof r.value === "string" && r.value.length >= PUFFER_MIN && pufferbar(key)) p.set(key, { value: r.value, version: r.version });
+  else p.delete(key);
+  return r;
+};
+// Notre propre écriture devient la valeur connue à sa nouvelle version : la vue
+// suivante ne retélécharge pas ce que cet onglet vient d'envoyer. (setTeil : la
+// liste de l'onglet, dont la relecture normalisée est celle du serveur.)
+for (const name of ["set", "setTeil"]) {
+  const echt = SUPABASE_SPEICHER[name];
+  SUPABASE_SPEICHER[name] = async function (key, value, ...rest) {
+    const p = puffer();
+    p.delete(key);
+    const r = await echt.call(this, key, value, ...rest);
+    if (r && r.version != null && typeof value === "string" && value.length >= PUFFER_MIN && pufferbar(key)) p.set(key, { value, version: r.version });
+    return r;
+  };
+}
+// Banc : vider le tampon. Propriété et non `export` : la fin de ce fichier est jouée telle quelle par des bancs (new Function).
+SUPABASE_SPEICHER._lesePufferFuerBank = () => { lesePuffer.clear(); return lesePuffer; };

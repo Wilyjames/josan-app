@@ -359,7 +359,9 @@ describe("n°339 — KETTE (sens 2) : les vrais consommateurs sont câblés à l
       // max_rows, et la lecture ciblée `getPraefixMit`) jette avec son statut : 11 → 12.
       // 27.10.2026, R3.2 : `getPraefixMit` par les marques (RPC app_state_praefix_marken,
       // fin du fichier) jette avec son statut : 12 → 13.
-      "chaque jet de window.storage doit porter son statut").toBe(13);
+      // 27.10.2026, R3.3 P3/P5a : `setTeil` (dokument_setzen) et la relecture
+      // « seulement si la version a changé » (fin du fichier) jettent avec leur statut : 13 → 15.
+      "chaque jet de window.storage doit porter son statut").toBe(15);
   });
 
   it("⑯ `AuthGate.jsx` lit le 401 AVANT d'accuser le câble", () => {

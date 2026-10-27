@@ -48,7 +48,7 @@ function von(tabelle) {
       const konflikt = st.op === "upsert" ? ` on conflict (key) do update set ${ks.map((k) => `${ident(k)} = excluded.${ident(k)}`).join(",")}` : "";
       r = await sql(`insert into public.${ident(tabelle)} (${ks.map(ident).join(",")}) values (${vs.join(",")})${konflikt} returning *`, params);
     }
-    G.protokoll.push({ tabelle, op: st.op, key: st.p && st.p.key, status: r.error ? status(r.error) : 200, fehler: r.error && r.error.message });
+    G.protokoll.push({ tabelle, op: st.op, key: st.p && st.p.key, status: r.error ? status(r.error) : 200, fehler: r.error && r.error.message, zeilen: r.rows ? r.rows.length : 0 });
     if (r.error) return { data: null, error: r.error, status: status(r.error) };
     const zeilen = st.op === "select" || st.ret ? r.rows : null;
     return { data: einzeln ? (zeilen && zeilen[0]) || null : zeilen, error: null, status: 200 };
@@ -60,10 +60,11 @@ function von(tabelle) {
     upsert(p) { st.op = "upsert"; st.p = Array.isArray(p) ? p[0] : p; return b; },
     eq(c, v) { st.f.push([c, "=", v]); return b; },
     gt(c, v) { st.f.push([c, ">", v]); return b; },
+    neq(c, v) { st.f.push([c, "<>", v]); return b; },   // R3.3 P5a : la relecture « seulement si la version a changé »
     in(c, v) { st.in = [c, v]; return b; },
     limit(n) { st.lim = n; return b; },
     not() { return b; }, like() { return b; }, order() { return b; }, gte() { return b; }, lte() { return b; },
-    is() { return b; }, neq() { return b; }, or() { return b; }, range() { return b; },
+    is() { return b; }, or() { return b; }, range() { return b; },
     abortSignal() { return b; },
     maybeSingle() { return lauf(true); }, single() { return lauf(true); },
     then(ok, nein) { return lauf(false).then(ok, nein); },
