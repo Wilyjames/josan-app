@@ -17,7 +17,7 @@ import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { useSonstigeAntraege } from "../hooks.js";
 import {
   ANTRAG_TYP, typInfo, statusInfo, antragFehler, antraegeVon,
-  schichtStartIso, puenktlichkeitInfo, schonEingecheckt, schichtFindetStatt,
+  schichtStartIso, puenktlichkeitInfo, schonEingecheckt, schichtFindetStatt, checkinTagFehler,
 } from "../logic.js";
 
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
@@ -52,15 +52,16 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
       {schichten.map((s) => {
         const ci = (sa.checkins || []).find((c) => c.zuweisungRef === s.ref);
         const done = schonEingecheckt(sa.checkins, s.ref);
+        const tagFehler = checkinTagFehler(s.dd);   // R3.3 : seulement le jour de la Schicht
         return (
           <div key={s.ref} className="kf-item" data-anker="mitarbeiter-checkin" data-id={s.ref}>
             <div className="kf-item-h"><b className="kf-item-t">{tt(DAYS[s.tag])} · {s.baustelle || "—"}</b>
               <span className="grow" /><span className="kf-chip grau">{s.uhrzeit || "—"}</span></div>
             {done
               ? <div className="checkin-ok">{puenktlichkeitInfo(ci.stufe).ic} {tt("Vor Ort gemeldet")} · {tagLbl(ci.am)}{ci.minuten > 0 ? ` (+${ci.minuten}′)` : ""}</div>
-              : <button className="checkin-btn no-print" disabled={nurLesen}
-                  title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
-                  onClick={() => { if (nurLesen) return; check(s); }}>📍 {tt("Ich bin vor Ort")}</button>}
+              : <button className="checkin-btn no-print" disabled={nurLesen || !!tagFehler}
+                  title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : (tagFehler ? tt(tagFehler) : undefined)}
+                  onClick={() => { if (nurLesen || tagFehler) return; check(s); }}>📍 {tt("Ich bin vor Ort")}</button>}
           </div>
         );
       })}

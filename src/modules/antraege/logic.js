@@ -824,3 +824,18 @@ export function ueberschneidungVerdikt(zielStatus, konflikt) {
   if (!konflikt || !konflikt.inKraft) return null;
   return { status: "rueckfrage" };
 }
+
+// ------------------------------------------------------------
+//  R3.3 — LE « VOR ORT » SE DIT LE JOUR MÊME. Le bouton s'offrait pour toutes
+//  les Schichten de la semaine : un clic du lundi sur la Schicht du vendredi
+//  rendait « pünktlich » (−5 700 minutes) et faisait disparaître le bouton du
+//  vendredi ; un clic sur un jour passé fabriquait un retard de plusieurs
+//  jours dans la note. Le jour se lit à Berlin.
+// ------------------------------------------------------------
+export const CHECKIN_NUR_HEUTE = "Check-in nur am Tag der Schicht";
+export function checkinTagFehler(schichtTag, heute = new Date()) {
+  const t = schichtTag instanceof Date ? isoDay(schichtTag) : String(schichtTag || "").slice(0, 10);
+  const h = berlinTag(heute);
+  if (!t || !h) return "";
+  return t === h ? "" : CHECKIN_NUR_HEUTE;
+}
