@@ -385,9 +385,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.erklaerungAnfordern (src/lib/audit/nichtkonformitaeten.js:838)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.erklaerungAnfordern (src/lib/audit/nichtkonformitaeten.js:860)",
    "tor": "nichtkonformitaetenRepository.erklaerungAnfordern",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:838",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:860",
    "eingabe": {
     "id": "NK-20261202-0001",
     "maId": "p-vt2609-m03",
@@ -453,7 +453,7 @@
      "porte": "nichtkonformitaetenRepository.erklaerungAnfordern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1054",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1076",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -461,7 +461,7 @@
      "porte": "nichtkonformitaetenRepository.erklaerungAnfordern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1002",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1024",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -471,7 +471,7 @@
      "porte": "nichtkonformitaetenRepository.erklaerungAnfordern",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:997",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1019",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer erklaerungAnfordern avec la même question N'EST PAS reconnu comme la même demande : chaque appel calcule un nouvel id (E01, E02, ...), la porte ACCUMULE",
@@ -481,7 +481,7 @@
      "porte": "nichtkonformitaetenRepository.erklaerungAnfordern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1019",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1041",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nichtkonformitaet_erklaerung_angefordert",
@@ -491,7 +491,7 @@
      "porte": "nichtkonformitaetenRepository.erklaerungAnfordern",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:874",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:896",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -529,7 +529,7 @@
     "anker": [
      "nk.geste.erklaerung"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:452 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAnfordern : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:454 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAnfordern : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
@@ -541,9 +541,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.erklaerungAnfordern (src/lib/audit/nichtkonformitaeten.js:838)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.erklaerungAnfordern (src/lib/audit/nichtkonformitaeten.js:860)",
    "tor": "nichtkonformitaetenRepository.erklaerungAnfordern",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:838",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:860",
    "eingabe": {
     "id": "NK-20261202-0001",
     "maId": "p-vt2609-m03",
@@ -583,7 +583,7 @@
      "porte": "nichtkonformitaetenRepository.erklaerungAnfordern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1054",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1076",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
@@ -608,7 +608,7 @@
     "anker": [
      "nk.geste.erklaerung"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:452 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAnfordern : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:454 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAnfordern : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-03|qm|passage|nichtkonformitaetenRepository.erklaerungAnfordern#kontrolle"
@@ -630,9 +630,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.erklaerungAnfordern (src/lib/audit/nichtkonformitaeten.js:838)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.erklaerungAnfordern (src/lib/audit/nichtkonformitaeten.js:860)",
    "tor": "nichtkonformitaetenRepository.erklaerungAnfordern",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:838",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:860",
    "eingabe": {
     "id": "NK-20261202-0001",
     "maId": "p-vt2609-m04",
@@ -682,7 +682,7 @@
      "porte": "nichtkonformitaetenRepository.erklaerungAnfordern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1018",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1040",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -710,7 +710,7 @@
     "anker": [
      "nk.geste.erklaerung"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:452 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAnfordern : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:454 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAnfordern : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-03|qm|passage|nichtkonformitaetenRepository.erklaerungAnfordern#kontrolle"
@@ -725,9 +725,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.ursacheFesthalten (src/lib/audit/nichtkonformitaeten.js:601)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.ursacheFesthalten (src/lib/audit/nichtkonformitaeten.js:620)",
    "tor": "nichtkonformitaetenRepository.ursacheFesthalten",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:601",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:620",
    "eingabe": {
     "id": "NK-20261202-0001",
     "warum": [
@@ -791,7 +791,7 @@
      "porte": "nichtkonformitaetenRepository.ursacheFesthalten",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1054",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1076",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -799,7 +799,7 @@
      "porte": "nichtkonformitaetenRepository.ursacheFesthalten",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1002",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1024",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -809,7 +809,7 @@
      "porte": "nichtkonformitaetenRepository.ursacheFesthalten",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:997",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1019",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer ursacheFesthalten avec la même liste de warum écrase ursache par un objet équivalent (nouveau timestamp) ; aucune accumulation",
@@ -819,7 +819,7 @@
      "porte": "nichtkonformitaetenRepository.ursacheFesthalten",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1019",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1041",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nichtkonformitaet_ursache",
@@ -829,7 +829,7 @@
      "porte": "nichtkonformitaetenRepository.ursacheFesthalten",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1020",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1042",
      "erwartung": "la ligne citée par le Gate Sweep n'envoie aucun avis : aucune cloche ne sonne pour ce geste (vert du Gate Sweep contredit par la source)",
      "ergebnis": "ok"
     },
@@ -864,7 +864,7 @@
     "anker": [
      "nk.geste.ursache"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:446 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.ursacheFesthalten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:448 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.ursacheFesthalten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
@@ -876,9 +876,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.ursacheFesthalten (src/lib/audit/nichtkonformitaeten.js:601)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.ursacheFesthalten (src/lib/audit/nichtkonformitaeten.js:620)",
    "tor": "nichtkonformitaetenRepository.ursacheFesthalten",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:601",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:620",
    "eingabe": {
     "id": "NK-20261202-0001",
     "warum": [
@@ -923,7 +923,7 @@
      "porte": "nichtkonformitaetenRepository.ursacheFesthalten",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1054",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1076",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
@@ -948,7 +948,7 @@
     "anker": [
      "nk.geste.ursache"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:446 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.ursacheFesthalten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:448 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.ursacheFesthalten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-03|qm|passage|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle"
@@ -970,9 +970,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.ursacheFesthalten (src/lib/audit/nichtkonformitaeten.js:601)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.ursacheFesthalten (src/lib/audit/nichtkonformitaeten.js:620)",
    "tor": "nichtkonformitaetenRepository.ursacheFesthalten",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:601",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:620",
    "eingabe": {
     "id": "NK-20261202-0001",
     "warum": [
@@ -1022,7 +1022,7 @@
      "porte": "nichtkonformitaetenRepository.ursacheFesthalten",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1018",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1040",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -1050,7 +1050,7 @@
     "anker": [
      "nk.geste.ursache"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:446 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.ursacheFesthalten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:448 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.ursacheFesthalten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-03|qm|passage|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle"
@@ -10735,7 +10735,7 @@
     "anker": [
      "wirtschaft.befund.aufgabe"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:681 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.aufgabeVerknuepfen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Aufgabe anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:683 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.aufgabeVerknuepfen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Aufgabe anlegen »"
    },
    "nach": [
     "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
@@ -10803,7 +10803,7 @@
     "anker": [
      "wirtschaft.befund.abschliessen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:710 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAbschliessen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Abschließen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:712 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAbschliessen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Abschließen »"
    },
    "nach": [
     "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
@@ -20255,9 +20255,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.erklaerungZurueckziehen (src/lib/audit/nichtkonformitaeten.js:891)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.erklaerungZurueckziehen (src/lib/audit/nichtkonformitaeten.js:913)",
    "tor": "nichtkonformitaetenRepository.erklaerungZurueckziehen",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:891",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:913",
    "eingabe": {
     "id": "NK-20261202-0001",
     "erklaerungId": "NK-20261202-0001-E02",
@@ -20315,7 +20315,7 @@
      "porte": "nichtkonformitaetenRepository.erklaerungZurueckziehen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1054",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1076",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -20323,7 +20323,7 @@
      "porte": "nichtkonformitaetenRepository.erklaerungZurueckziehen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1002",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1024",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -20338,7 +20338,7 @@
      "porte": "nichtkonformitaetenRepository.erklaerungZurueckziehen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:894",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:916",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer erklaerungZurueckziehen sur une question déjà retirée est refusé (erklaerung_zurueckgezogen) avant toute écriture",
@@ -20348,7 +20348,7 @@
      "porte": "nichtkonformitaetenRepository.erklaerungZurueckziehen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1019",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1041",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nichtkonformitaet_erklaerung_zurueckgezogen",
@@ -20358,7 +20358,7 @@
      "porte": "nichtkonformitaetenRepository.erklaerungZurueckziehen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1020",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1042",
      "erwartung": "la ligne citée par le Gate Sweep n'envoie aucun avis : aucune cloche ne sonne pour ce geste (vert du Gate Sweep contredit par la source)",
      "ergebnis": "ok"
     },
@@ -20403,7 +20403,7 @@
     "anker": [
      "nk.geste.erklaerung-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:422 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:424 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-03|qm|passage|nichtkonformitaetenRepository.erklaerungAnfordern#kontrolle"
@@ -20844,9 +20844,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.ursacheFesthalten (src/lib/audit/nichtkonformitaeten.js:601)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.ursacheFesthalten (src/lib/audit/nichtkonformitaeten.js:620)",
    "tor": "nichtkonformitaetenRepository.ursacheFesthalten",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:601",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:620",
    "eingabe": {
     "id": "NK-20261202-0001",
     "warum": [
@@ -20911,7 +20911,7 @@
     "anker": [
      "nk.geste.ursache"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:446 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.ursacheFesthalten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:448 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.ursacheFesthalten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-03|qm|passage|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle"

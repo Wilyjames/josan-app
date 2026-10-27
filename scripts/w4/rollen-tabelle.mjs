@@ -18,7 +18,7 @@ import { modulListe } from "../../src/lib/rechteModule.js";
 export const DOC = path.join(process.cwd(), "docs", "W4-RECHTE-EINHEIT.md");
 export const ANFANG = "<!-- >>> W4-ROLLEN-TABELLE (generiert: node scripts/w4/rollen-tabelle.mjs --schreiben) -->";
 export const ENDE = "<!-- <<< W4-ROLLEN-TABELLE -->";
-export const LETZTE = "20261029130000_r33_doku_schwellen_recht.sql";   // 27.10.2026 : r33 (sonder.doku_schwellen) — la table suit la base entière
+export const LETZTE = "20261029160100_r33_chatindex_serverseitig.sql";   // 27.10.2026 R3.3 (Koordinator, Merge) : la table suit la base entière — dernière migration de la branche
 const ERSTE = "20261028030000_w4_rechte_einheit.sql";
 
 // Les 16 valeurs de l'enum `rolle`, dans l'ordre de la matrice.

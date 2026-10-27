@@ -139,7 +139,8 @@ describe("LAUF 4 · GS-0 · D3 ⑤ un droit retiré après la construction ne re
     // cas ici, et il fallait le mesurer avant d'accuser l'ordre des étapes.
     expect(SANS_LNB.akte.length).toBeGreaterThan(0);
     expect(SANS_LNB.akte).not.toContain(ROLE);
-    expect(schreibRollen("akte", null)).toEqual([...ALLE_PROFILE]);
+    // 27.10.2026 R3.3 Inhaber-Entscheid : QM verliert `akte` (Migration 20261029144000).
+    expect(schreibRollen("akte", null)).toEqual(ALLE_PROFILE.filter((p) => p !== "qm"));
     expect(schreibRollen("akte", SANS_LNB)).not.toContain(ROLE);
   });
 });

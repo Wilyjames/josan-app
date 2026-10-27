@@ -214,7 +214,8 @@ describe("W4 — alle 16 Rollen vollständig eingerichtet", () => {
     expect(rows.some((x) => x.rolle === "einsatzleiter" && x.permission === "lohn.saetze_lesen"), "A5 : EL sans taux").toBe(false);
     // Inhaber 27.10.2026 : « QM behält seine eigenen QM-Schreibgesten laut Wortlaut 287 … Schreiben NUR diese QM-Bereiche ».
     expect([...qm].filter((p) => p.startsWith("schreiben.")).sort()).toEqual([
-      "schreiben.akte", "schreiben.audit_mappe", "schreiben.berichte_lesen", "schreiben.checkliste_abzeichnen", "schreiben.dokumentation",
+      // 27.10.2026 R3.3 Inhaber-Entscheid : QM verliert schreiben.akte (Migration 20261029144000).
+      "schreiben.audit_mappe", "schreiben.berichte_lesen", "schreiben.checkliste_abzeichnen", "schreiben.dokumentation",
       "schreiben.koordination", "schreiben.lesequittung",   // 27.10.2026 : gardés (Audit-Probe, Nachfassen, rapport qualité)
       "schreiben.meldungen", "schreiben.nachfassen", "schreiben.nachrichten", "schreiben.nichtkonformitaet",
       "schreiben.nichtkonformitaet_massnahme", "schreiben.nichtkonformitaet_melden", "schreiben.qm_freigabe"]);
@@ -231,7 +232,10 @@ describe("W4 — alle 16 Rollen vollständig eingerichtet", () => {
   it("⑨b Baustellenkontrolle: QM schreibt über die Akte, ohne durchfuehrung", async () => {
     const urteil = async (r) => (await als(r, uid(ROLLEN.indexOf(r)), () => q(`select public.hat_recht('schreiben.akte') as a,
       public.hat_recht('schreiben.durchfuehrung') as d`)))[0];
-    expect(await urteil("qualitaetsmanagement")).toEqual({ a: true, d: false });
+    // 27.10.2026 R3.3 Inhaber-Entscheid (Etappe 2, Punkt 1) : QM verliert schreiben.akte. Ce qu il garde
+    // de « ses Kontrollen » : abzeichnen (checkliste_abzeichnen, ⑨d) et la Freigabe ;
+    // le Kontrollbogen lui-meme se prepare sous `dateien` (PhaseCSchirme), que QM n a pas.
+    expect(await urteil("qualitaetsmanagement")).toEqual({ a: false, d: false });
     expect(await urteil("teamleiter")).toEqual({ a: true, d: true });
     expect(fs.readFileSync("src/modules/durchfuehrung/kontrolle.js", "utf8")).toMatch(/wache: torWache\("durchfuehrung"\)/);
   });

@@ -197,8 +197,15 @@ describe("S040-1 — un dossier CLOS ne se laisse plus modifier", () => {
     const m2 = await REG.massnahmeHinzufuegen({ id: n.id, text: "Zwei",
       verantwortlich: "Theo Muster", frist: "2026-10-11", jetzt: T(2) });
     await REG.korrekturMelden({ id: n.id, massnahmeId: m1.massnahme.id, jetzt: T(3) });
+    // 27.10.2026 R3.3 Inhaber-Entscheid (Etappe 2, Punkt 3) : la verification
+    // attend que TOUTES les mesures soient declarees faites. Le dossier ne se
+    // fermait plus ici avec m2 ouverte ; on retire m2 avant de verifier — elle
+    // reste au dossier, et le refus mesure est toujours celui de la CLOTURE
+    // (la porte juge `abschluss` avant `schon_zurueckgezogen`).
+    await REG.massnahmeZurueckziehen({ id: n.id, massnahmeId: m2.massnahme.id, grund: "Doppelt", jetzt: T(3) });
     await REG.wirksamkeitPruefen({ id: n.id, wirksam: true, nachweis: "Foto", jetzt: T(4) });
     await REG.schliessen({ id: n.id, jetzt: T(5) });
+    expect(nkStatus(await dossier(n.id)), "premisse : le dossier est clos").toBe("geschlossen");
     const r = await REG.korrekturMelden({ id: n.id, massnahmeId: m2.massnahme.id, jetzt: T(6) });
     expect(r.refus.code).toBe("schon_geschlossen");
   });

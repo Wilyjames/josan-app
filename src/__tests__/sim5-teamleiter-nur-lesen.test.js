@@ -126,6 +126,8 @@ const BASELINE_AUTRES = {
   "dateien": ["chefin","einsatzleiter","fuhrpark","kraftstoff","lnb","lohn","master","verwaltung"],
   "anschlaege": ["chefin","einsatzleiter","master","material","projektmanager","unterkunft","verwaltung"],
   "kosten": ["chefin","master","statistiker"],
+  // 27.10.2026 R3.3 Inhaber-Entscheid : domaine NEUF (le dépôt de l agregat state:lohnkosten), pas un domaine qui bouge.
+  "lohnkosten_ablage": ["chefin","lohn","master"],
   "entscheidung": ["chefin","master"],
   "entscheidung_vorschlag": ["chefin","master","statistiker"],
   "lohn": ["chefin","lohn","master"],
@@ -143,7 +145,8 @@ const BASELINE_AUTRES = {
   "projekte": ["chefin","master","projektmanager","statistiker"],
   // 27.10.2026 (W4, A14, coordination) : nouveau domaine, porteurs de projekte + qm (Note 29).
   "checkliste_abzeichnen": ["chefin","master","projektmanager","qm","statistiker"],
-  "akte": ["chefin","einsatzleiter","fahrgemeinschaft","fuhrpark","kraftstoff","lnb","lohn","master","material","projektmanager","qm","statistiker","unterkunft","verwaltung"],
+  // 27.10.2026 R3.3 Inhaber-Entscheid : QM verliert `akte` (Migration 20261029144000) — seul changement voulu.
+  "akte": ["chefin","einsatzleiter","fahrgemeinschaft","fuhrpark","kraftstoff","lnb","lohn","master","material","projektmanager","statistiker","unterkunft","verwaltung"],
   "dokument-senden": ["chefin","einsatzleiter","fahrgemeinschaft","fuhrpark","kraftstoff","lnb","lohn","master","material","projektmanager","statistiker","unterkunft","verwaltung"],   // 27.10.2026 Inhaber : sans qm
   "qm_freigabe": ["chefin","master","qm"],
   "nachfassen": ["chefin","master","qm"],
@@ -359,8 +362,8 @@ describe("⑷ SIM5 — l'Administrator peut cocher/decocher le Teamleiter, Berei
 //  ⑸ GARDE-FOU — LES DROITS DE TOUS LES AUTRES PROFILS SONT INCHANGES.
 // ============================================================
 describe("⑸ SIM5 — garde-fou : personne d'autre ne gagne ni ne perd un droit", () => {
-  it("les 52 domaines existent toujours, et les deux familles les couvrent sans trou", () => {
-    expect(Object.keys(SCHREIB_BEREICHE)).toHaveLength(52);   // 27.10.2026 : + checkliste_abzeichnen (A14)
+  it("les 53 domaines existent toujours, et les deux familles les couvrent sans trou", () => {
+    expect(Object.keys(SCHREIB_BEREICHE)).toHaveLength(53);   // 27.10.2026 : + checkliste_abzeichnen (A14) ; 27.10.2026 R3.3 Inhaber-Entscheid : + lohnkosten_ablage
     // 6 + 26 = les 32 domaines ou le Teamleiter figurait au standard le 24.10
     expect(NUR_LESEN.length + EIGEN.length).toBe(32);
     expect(new Set([...NUR_LESEN, ...EIGEN]).size).toBe(32);

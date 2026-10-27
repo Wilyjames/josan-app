@@ -150,7 +150,9 @@ describe("S444 · qualité des données à 60 % — les valeurs PROVISOIRES", ()
     const p = prognoseRechnen({ erloesIst: 50000, erloesOffen: 10000, kostenIst: 40000,
       restKosten: 5000, tageGelaufen: 20, tageRest: 10 });
     expect(p.kostenEnde).toBe(65000);
-    expect(p.erloesEnde, "l'Erlös offen n'est pas encaissé, il est projeté").toBe(60000);
+    // 27.10.2026 R3.3 Inhaber-Entscheid (Etappe 2, 2): Prognose symmetrisch — der Erlös läuft im selben Tagesrhythmus weiter wie die Kosten.
+    // vorher 60000 ; jetzt 50000 + 10000 offen + (50000/20)×10 = 85000.
+    expect(p.erloesEnde, "l'Erlös offen n'est pas encaissé, il est projeté").toBe(85000);
   });
 });
 
