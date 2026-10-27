@@ -621,6 +621,9 @@ export const TAUSCH_REFUS = {
   // 05.09.2026 · S03 — le repreneur travaille DÉJÀ ce jour-là (voir
   // `schonEingeplantAmTag` plus bas).
   doppelt: "doppelt",
+  // R3.3 — la case ne porte plus le demandeur (ligne supprimée, réordonnée,
+  // ou redonnée à la main entre la demande et l'écriture).
+  anderer: "anderer",
 };
 
 /** n°71 — UN REFUS EXIGE SON MOTIF (décision du 09.08), et trois causes
@@ -636,6 +639,7 @@ export const TAUSCH_REFUS_TEXT = {
   // 05.09.2026 · S03 — le motif générique ; l'hôte NOMME l'homme et le
   // chantier quand il les tient (`wer` / `wo` du verdict).
   doppelt: "Dieser Kollege ist an diesem Tag bereits eingeplant",
+  anderer: "Auf dieser Schicht steht nicht mehr der Antragsteller — bitte den Plan prüfen",
 };
 
 // ============================================================
@@ -709,9 +713,11 @@ export function schonEingeplantAmTag(week, ref, name) {
  *
  *  `ref`  : { block, pi, tag } — la place exacte dans le plan
  *  `name` : le collègue qui reprend la Schicht
+ *  `wer`  : R3.3 — { maId } du repreneur, et { vonName, vonMaId } du demandeur
+ *           (facultatif ; quand il est là, la case doit encore le porter)
  *  → { ok: true } | { ok: false, grund, wer? }
  */
-export function tauschImPlan(week, ref, name) {
+export function tauschImPlan(week, ref, name, wer = null) {
   const r = ref || {};
   const b = ((week && week.blocks) || [])[r.block];
   if (!b) return { ok: false, grund: TAUSCH_REFUS.kein_block };
@@ -741,7 +747,20 @@ export function tauschImPlan(week, ref, name) {
   // Seul le NOM change de main. La fonction reste celle du poste, pas celle
   // de la personne.
   const vorher = String(zelle.gemeldet || "").trim();
+  const W = wer || {};
+  if (W.vonName || W.vonMaId) {
+    const zellId = clean(zelle.maId);
+    const traegt = zellId && W.vonMaId ? zellId === clean(W.vonMaId)
+      : !!vorher && gleicherName(vorher, W.vonName || "");
+    if (!traegt) return { ok: false, grund: TAUSCH_REFUS.anderer, wer: vorher };
+  }
   zelle.gemeldet = name;
+  // R3.3 : le nom ET l'identifiant changent de main ensemble (comme
+  // `namensPatch`) — sinon la case montrait le repreneur et chaque lecteur
+  // par identifiant (cloches, certificats, Unterkunft) voyait encore le demandeur.
+  // Sans identifiant fourni, l'ancien tombe : la case se lit alors par le nom.
+  if (wer) zelle.maId = clean(W.maId) || "";
+  else if (zelle.maId && !gleicherName(vorher, name)) zelle.maId = "";
   // n°70 : l'appelant doit pouvoir reporter la Zusage du nouveau porteur en
   // confirmation — il lui faut donc l'EMPREINTE de la Schicht, telle que le
   // plan la voit. La construire ailleurs, à partir du `schichtRef` figé au

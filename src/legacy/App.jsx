@@ -5100,7 +5100,7 @@ function Dispo(props){
     //  quand il n'y a plus rien à décider. Un jugement qui dépend du moment
     //  où React se réveille n'est pas un jugement.
     // ------------------------------------------------------------
-    verdikt=tauschImPlan(JSON.parse(JSON.stringify(data.weeks[i])),r,ma.name);
+    verdikt=tauschImPlan(JSON.parse(JSON.stringify(data.weeks[i])),r,ma.name,{maId:ma.id,vonName:a.name,vonMaId:a.mitarbeiterId});
     if(!verdikt)throw new Error("Diese Schicht steht nicht mehr an ihrer Stelle im Plan");
     if(verdikt.grund===TAUSCH_REFUS.abgerechnet)
       throw new Error(`Diese Schicht ist bereits auf ${verdikt.wer} abgerechnet — ein Tausch würde nichts mehr ändern`);
