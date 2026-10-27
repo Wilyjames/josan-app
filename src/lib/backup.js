@@ -1094,11 +1094,7 @@ export async function dashboardsZuruecksetzen({ wer, grund, rolle = null, client
   // dispoprofiles, qualis, lohnkonfig) ; même règle que le droit à congé et
   // les papiers (Q46, Q47). Le Werksreset gardait déjà qualis ; l'autre
   // bouton du même écran l'emportait.
-  const behaltenKeys = new Set(["state:dispoprofiles", "state:lohnkonfig", "state:personalakte", "state:qualis"]);
-  // 27.10.2026 · W2 (Glocke) — les cloches d'AVANT la purge, pour retirer de la
-  // table celles que la purge fait disparaître (voir kvRueckzugNachziehen).
-  let glockenVorher = [];
-  try { glockenVorher = await sGet("state:notifv2", []); } catch { /* best effort */ }
+  const behaltenKeys = new Set(["state:dispoprofiles", "state:lohnkonfig", "state:personalakte", "state:qualis"]); const notifVorher = await notifVorherLesen();   // W2 27.10 : voir notifRueckzugNachziehen
   let anzahl = 0;
   for (const k of STATE_KEYS) {
     if (behaltenKeys.has(k)) {
@@ -1205,11 +1201,7 @@ export async function dashboardsZuruecksetzen({ wer, grund, rolle = null, client
   //  du Postfach : « une cloche par pièce, jamais deux ») : une réémission à
   //  l'identique rend l'entrée d'origine avec sa date de naissance.
   //  Best effort — une cloche cassée ne défait pas un reset déjà fait.
-  try {
-    const { notificationsRepository } = await import("../modules/notifications/repository.js");
-    await notificationsRepository.kvRueckzugNachziehen(glockenVorher, await sGet("state:notifv2", []));
-  } catch (e) { console.warn("[reset] Glocken in der Tabelle nicht zurückgezogen", e); }
-  try {
+  await notifRueckzugNachziehen(notifVorher, "reset"); try {
     const { notificationsRepository } = await import("../modules/notifications/repository.js");
     await notificationsRepository.sende({
       id: "reset:" + eintrag.id,
@@ -1715,11 +1707,7 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
       // hors de la photo et n'a pas ce souci.
     }
   }
-  const keys = obj.keys || {};
-  // 27.10.2026 · W2 (Glocke) — les cloches d'avant la restauration : celles que
-  // la photo ne porte pas quittent aussi la table (après l'écriture, plus bas).
-  let glockenVorher = [];
-  try { glockenVorher = await sGet("state:notifv2", []); } catch { /* best effort */ }
+  const keys = obj.keys || {}; const notifVorher = await notifVorherLesen();   // W2 27.10 : voir notifRueckzugNachziehen
   // Décision n°24 (S39) — CE QUE CETTE RESTAURATION VA DÉFAIRE, retenu AVANT
   // que le journal de la photo n'écrase celui d'aujourd'hui. La liste voyage
   // ensuite dans la ligne du geste, écrite après le plan (voir plus bas).
@@ -1925,11 +1913,7 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
     }
     geschriebeneKeys.push(k); n++;
   }
-  try {
-    const { notificationsRepository } = await import("../modules/notifications/repository.js");
-    await notificationsRepository.kvRueckzugNachziehen(glockenVorher, await sGet("state:notifv2", []));
-  } catch (e) { console.warn("[backup] Glocken in der Tabelle nicht zurückgezogen", e); }
-  try { await logEreignis({ domaene: "system", aktion: "backup_wiederhergestellt",
+  await notifRueckzugNachziehen(notifVorher, "backup"); try { await logEreignis({ domaene: "system", aktion: "backup_wiederhergestellt",
     akteur: String(wer || "").trim() || null,
     details: { geschrieben: n, wochen: neuerIndex.length, entfernteWochen: wegfallende.length, erstelltAm: obj.erstelltAm || null, welt: obj.welt || null,
       // Décision n°24 : la restauration a REMIS ces pièces effacées sur
@@ -2099,3 +2083,28 @@ export async function quittierterAbbruch() {
   return (a && typeof a === "object" && a.quittiert) ? a : null;
 }
 
+
+// ------------------------------------------------------------
+//  27.10.2026 · W2 (Glocke) — UNE RÉÉCRITURE D'UN BLOC DE `state:notifv2`
+//  RETIRE AUSSI SES CLOCHES DE LA TABLE.
+//  MESURÉ (Staging, lecture seule) : 132 cloches émises par le client, non
+//  lues, ouvertes dans `notifications` mais absentes du KV. La remise à zéro
+//  des tableaux de bord et la restauration réécrivent `state:notifv2` d'un
+//  bloc : ce qui disparaît du KV quitte aussi la table, par la porte gardée
+//  `zurueckziehenAlle` (en mode tables : la table, puis un KV où ces ids ne
+//  sont déjà plus — rien n'y est écrit). Ajouté en fin de fichier : les
+//  lignes citées par le registre LAUF 4 ne bougent pas.
+//  Best effort — une cloche restée ouverte ne défait pas un reset déjà fait.
+// ------------------------------------------------------------
+async function notifVorherLesen() {
+  try { return await sGet("state:notifv2", []); } catch { return []; }
+}
+async function notifRueckzugNachziehen(vorher, was) {
+  try {
+    const { kvVerschwundeneIds } = await import("../modules/notifications/logic.js");
+    const weg = kvVerschwundeneIds(vorher, await sGet("state:notifv2", []));
+    if (!weg.length) return;
+    const { notificationsRepository } = await import("../modules/notifications/repository.js");
+    for (let i = 0; i < weg.length; i += 50) await notificationsRepository.zurueckziehenAlle(weg.slice(i, i + 50));
+  } catch (e) { console.warn(`[${was}] Glocken in der Tabelle nicht zurückgezogen`, e); }
+}

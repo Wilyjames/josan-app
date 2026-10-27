@@ -6,8 +6,9 @@
 //  lues, ouvertes dans `notifications` mais absentes du KV — retirées du KV
 //  seulement (journal `notifications_zurueckgezogen`). La cascade d'un
 //  chantier était déjà corrigée (91f5e215) ; ici les trois autres :
-//   ① la façade : `kvRueckzugNachziehen(vorher, nachher)` retire de la table
-//     les ids disparus — en mode `tables` seulement, rien d'autre ;
+//   ① `kvVerschwundeneIds(vorher, nachher)` nomme les ids disparus, et la porte
+//     gardée existante `zurueckziehenAlle` les retire de la table (pas de porte
+//     neuve : le registre LAUF 4 refuse une écriture sans garde) ;
 //   ② la remise à zéro des tableaux de bord (`dashboardsZuruecksetzen`) ;
 //   ③ la restauration (`backupWiederherstellen`) — la photo ne porte pas la
 //     cloche d'aujourd'hui : elle quitte la table, celle que la photo porte reste ;
@@ -16,13 +17,13 @@
 //  Le Werksreset n'en a pas besoin : `notifications` est de classe `betrieb`,
 //  `werksreset_tabellen` la vide (⑤).
 // ============================================================
-import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import fs from "node:fs";
 
-const faux = vi.hoisted(() => ({ aufrufe: [], backend: "tables" }));
+const faux = vi.hoisted(() => ({ aufrufe: [], backend: "tables", kvAus: true }));
 vi.mock("../../../data/backendFlag.js", async (orig) => {
   const echt = await orig();
-  return { ...echt, backendFuer: (d) => (d === "notifications" ? faux.backend : "kv"), kvAus: () => false };
+  return { ...echt, backendFuer: (d) => (d === "notifications" ? faux.backend : "kv"), kvAus: () => faux.kvAus };
 });
 vi.mock("../../../supabase.js", () => ({
   supabase: {
@@ -33,27 +34,25 @@ vi.mock("../../../supabase.js", () => ({
 
 const { notificationsRepository } = await import("../repository.js");
 
-beforeEach(() => { faux.aufrufe = []; faux.backend = "tables"; });
+beforeEach(() => { faux.aufrufe = []; faux.backend = "tables"; faux.kvAus = true; });
 
-describe("① la façade retire de la table ce que la réécriture a fait disparaître", () => {
-  it("les ids partis, et eux seuls", async () => {
-    const r = await notificationsRepository.kvRueckzugNachziehen(
-      [{ id: "a" }, { id: "b" }, { id: "c" }, null, { titel: "ohne id" }], [{ id: "b" }]);
-    expect(r).toEqual({ entfernt: 2, ids: ["a", "c"] });
+describe("① les ids disparus, puis la porte gardée qui les retire de la table", () => {
+  it("kvVerschwundeneIds : les ids partis, et eux seuls", async () => {
+    const { kvVerschwundeneIds } = await import("../logic.js");
+    expect(kvVerschwundeneIds([{ id: "a" }, { id: "b" }, { id: "c" }, null, { titel: "ohne id" }, { id: "a" }], [{ id: "b" }])).toEqual(["a", "c"]);
+    expect(kvVerschwundeneIds([{ id: "a" }], [{ id: "a" }])).toEqual([]);
+    expect(kvVerschwundeneIds(null, undefined)).toEqual([]);
+  });
+  it("zurueckziehenAlle en mode tables passe par glocke_zurueckziehen", async () => {
+    await notificationsRepository.zurueckziehenAlle(["a", "c"]);
     expect(faux.aufrufe).toEqual([{ nom: "glocke_zurueckziehen", args: { p_ids: ["a", "c"] } }]);
   });
-  it("rien de parti : aucun appel", async () => {
-    expect(await notificationsRepository.kvRueckzugNachziehen([{ id: "a" }], [{ id: "a" }])).toEqual({ entfernt: 0, ids: [] });
-    expect(faux.aufrufe).toEqual([]);
-  });
-  it("hors mode tables : la copie KV EST la cloche, la table n'est pas touchée", async () => {
-    faux.backend = "kv";
-    expect(await notificationsRepository.kvRueckzugNachziehen([{ id: "a" }], [])).toEqual({ entfernt: 0, ids: ["a"] });
-    expect(faux.aufrufe).toEqual([]);
+  it("aucune porte neuve sur la façade", () => {
+    expect(notificationsRepository.kvRueckzugNachziehen).toBeUndefined();
   });
 });
 
-describe("②③ remise à zéro et restauration appellent la façade avec l'avant et l'après", () => {
+describe("②③ remise à zéro et restauration lisent l'avant et retirent la différence", () => {
   const quelle = fs.readFileSync("src/lib/backup.js", "utf8");
   const koerper = (name) => {
     const i = quelle.indexOf(`export async function ${name}(`);
@@ -63,14 +62,21 @@ describe("②③ remise à zéro et restauration appellent la façade avec l'ava
   for (const name of ["dashboardsZuruecksetzen", "backupWiederherstellen"]) {
     it(`${name} : lit les cloches AVANT d'écrire, puis retire la différence`, () => {
       const k = koerper(name);
-      const vor = k.indexOf('glockenVorher = await sGet("state:notifv2", [])');
-      const zug = k.indexOf('kvRueckzugNachziehen(glockenVorher, await sGet("state:notifv2", []))');
+      const vor = k.indexOf("const notifVorher = await notifVorherLesen();");
+      const zug = k.indexOf("await notifRueckzugNachziehen(notifVorher, ");
       const schreiben = name === "dashboardsZuruecksetzen" ? k.indexOf("for (const k of STATE_KEYS)") : k.indexOf("geschriebeneKeys.push(k)");
       expect(vor, "lecture d'avant").toBeGreaterThan(0);
       expect(zug, "retrait").toBeGreaterThan(schreiben);
       expect(schreiben).toBeGreaterThan(vor);
     });
   }
+  it("le retrait passe par zurueckziehenAlle, par paquets de 50, en best effort", () => {
+    const i = quelle.indexOf("async function notifRueckzugNachziehen(");
+    const k = quelle.slice(i, quelle.indexOf("\n}\n", i));
+    expect(k).toContain("kvVerschwundeneIds(vorher, await sGet(\"state:notifv2\", []))");
+    expect(k).toContain("notificationsRepository.zurueckziehenAlle(weg.slice(i, i + 50))");
+    expect(k).toContain("catch (e)");
+  });
 });
 
 describe("④ la purge d'une semaine nomme ses cloches et l'outil les retire de la table", () => {

@@ -1685,20 +1685,6 @@ const _notificationsRepositoryRoh = {
    *  divergence-là qui laisse une cloche affirmer un fait périmé.
    *  ⚠ L'appelant garantit que sa source est CHARGÉE — un soll vide sur une
    *  donnée absente ne se distingue pas d'un problème résolu. */
-  /** 27.10.2026 · W2 (Glocke, parité Staging : 132 cloches ouvertes dans la
-   *  table, retirées du KV seulement) — un chemin qui RÉÉCRIT `state:notifv2`
-   *  d'un bloc (restauration, remise à zéro des tableaux de bord) retire ici,
-   *  dans la table, les cloches que sa réécriture a fait disparaître. Mode
-   *  `tables` seulement ; ailleurs la copie KV EST la cloche. Rend les ids. */
-  async kvRueckzugNachziehen(vorher, nachher) {
-    const ids = (l) => (Array.isArray(l) ? l : []).map((n) => n && n.id).filter(Boolean).map(String);
-    const bleibt = new Set(ids(nachher));
-    const weg = [...new Set(ids(vorher))].filter((id) => !bleibt.has(id));
-    if (!weg.length || notificationsBackend() !== "tables") return { entfernt: 0, ids: weg };
-    const n = await tables.tabelleZurueckziehen(weg);
-    queryClient.invalidateQueries({ queryKey: ["notifications"] });
-    return { entfernt: Number(n) || 0, ids: weg };
-  },
   async raeumeAuf({ praefix, typen, sollIds } = {}) {
     if (!praefix) return { entfernt: 0, ids: [] };
     const posee = await this.meldungenVomTyp(typen);
