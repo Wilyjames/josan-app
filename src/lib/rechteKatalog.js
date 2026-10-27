@@ -138,6 +138,9 @@ export const SONDERRECHTE = Object.freeze([
     ["sonder.fehlendes_geld_buchen", "Kraftstoff", "Fehlendes Geld / Belegverlust buchen", "Bucht fehlendes Geld oder einen verlorenen Tankbeleg.", ["kraftstoff", "master"]],
     ["sonder.alle_postfaecher", "Kommunikation", "Alle Benachrichtigungs-Postfächer sehen", "Sieht die Benachrichtigungen aller Profile.", ["master"]],
     ["sonder.werksreset", "System", "Werksreset, Demo-Welt und Sicherung zurückspielen", "Setzt Daten zurück, schaltet die Demo-Welt und spielt Sicherungen zurück.", ["master"]],
+    // 27.10.2026 : Stundenkonto nach Vertrag (20261028040000) — Inhaber « ce réglage est à laisser au
+    // Lohnmanager » ; saat 1:1 de qui écrit aujourd'hui (schreiben.lohn : administrator, GF, lohn).
+    ["lohn.vertragsstunden_pflegen", "Lohn", "Vertragliche Wochenstunden pflegen", "Stellt je Mitarbeiter die vertraglichen Wochenstunden (Stundenkonto) mit „gültig ab“ ein.", ["master", "chefin", "lohn"]],
   ].map(([recht, gruppe, label, erklaerung, standard]) => ({ recht, gruppe, label, erklaerung, standard })),
 ]);
 

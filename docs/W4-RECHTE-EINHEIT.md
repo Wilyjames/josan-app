@@ -233,7 +233,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `schreiben.dokument_archivieren` Leistungsnachweis archivieren | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `schreiben.ln` Leistungsnachweise | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | ✓ | · | · |
 | `schreiben.ln_anforderung` LN anfordern | schreiben | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · | · |
-| `lohn.vertragsstunden_pflegen` Vertragsstunden pflegen | schreiben | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `lohn.vertragsstunden_pflegen` Vertragsstunden pflegen | schreiben | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
 | `schreiben.abschluss` Monatsabschluss | schreiben | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
 | `schreiben.buero` Büro-Stunden | schreiben | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
 | `schreiben.lohn` Lohn-Freigabe | schreiben | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
@@ -399,7 +399,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `notation.daten_lesen` Notation vollständig lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `verlauf.alle_lesen` Verlauf aller lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 
-Summe je Rolle: Admin 294 · GF 267 · TL 164 · EL 139 · UK 53 · FG 54 · Stat 72 · PM 52 · Lohn 87 · KS 68 · FP 68 · Verw 103 · Mat 52 · LN 70 · QM 140 · MA 0 (von 294).
+Summe je Rolle: Admin 294 · GF 268 · TL 164 · EL 139 · UK 53 · FG 54 · Stat 72 · PM 52 · Lohn 88 · KS 68 · FP 68 · Verw 103 · Mat 52 · LN 70 · QM 140 · MA 0 (von 294).
 <!-- <<< W4-ROLLEN-TABELLE -->
 
 ## 9. Smoke Staging 16 Rollen (27.10.2026): Menü sichtbar, Ansicht „Keine Berechtigung“

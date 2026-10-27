@@ -14,7 +14,8 @@ export const MIGRATION = path.join(process.cwd(), "supabase", "migrations", "202
 export const ANFANG = "-- >>> W4-SAAT (generiert: node scripts/w4/rechte-saat.mjs — nicht von Hand ändern)";
 export const ENDE = "-- <<< W4-SAAT";
 /** Droits serveur déjà semés par leurs migrations : on ne les ressème pas. */
-export const SERVER_VORHANDEN = new Set(["rechte.write", "mitarbeiter.write"]);
+export const SERVER_VORHANDEN = new Set(["rechte.write", "mitarbeiter.write",
+  "lohn.vertragsstunden_pflegen"]);   // 27.10.2026 : semé par 20261028040000 (Stundenkonto)
 
 const lit = (s) => "'" + String(s).replace(/'/g, "''") + "'";
 const arr = (l) => "array[" + l.map(lit).join(", ") + "]::text[]";
