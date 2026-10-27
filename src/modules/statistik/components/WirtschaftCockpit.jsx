@@ -25,6 +25,8 @@ import { pilotUebersicht, wirtschaftsAlarme, ursachenAusVergleich, simulation,
   // 30.09.2026 · E1 (update 9) : les trois niveaux d'Erlös d'une ligne — le
   // payé, le facturé, l'ouvert — calculés au même endroit que l'écran neuf.
   erloesStufenJeBaustelle,
+  // R3.3 : heures et Schichten non confirmées, lues sur la période affichée.
+  einsatzKennzahlenJeBaustelle,
 } from "../wirtschaft.js";
 // 03.09.2026 · K-1677 — le mot du régime vient du DOMICILE UNIQUE (logic.js),
 // pas d'une troisième copie recopiée d'un écran voisin.
@@ -140,31 +142,14 @@ export default function WirtschaftCockpit({ ctx }) {
 
   // §B.1 — la part des Schichten NON CONFIRMÉES, par Baustelle (comptée
   // depuis les Einsätze de la période — geld.all porte le flag).
-  const unbestBy = useMemo(() => {
-    const by = Object.create(null);
-    for (const e of geld.all || []) {
-      if (!e || !e.unbestaetigt) continue;
-      const k = schluessel(e.baustelle);
-      if (!k) continue;
-      by[k] = (by[k] || 0) + 1;
-    }
-    return by;
-     
-  }, [geld.all]);
-
   // §G — les heures NETTES par Baustelle (zählende Schichten) : la base
   // des indicateurs « pro Mitarbeiterstunde ».
-  const stundenBy = useMemo(() => {
-    const by = Object.create(null);
-    for (const e of geld.all || []) {
-      if (!e || !(e.wirk && e.wirk.zaehlt) || !(+e.net > 0)) continue;
-      const k = schluessel(e.baustelle);
-      if (!k) continue;
-      by[k] = (by[k] || 0) + e.net / 60;
-    }
-    return by;
-     
-  }, [geld.all]);
+  // R3.3 : les deux se comptent sur la PÉRIODE affichée — avant, `geld.all`
+  // entier (1.000 € d'octobre / 100 h de toujours = 10 €/h au lieu de 100 €/h).
+  const kennzahlen = useMemo(() => einsatzKennzahlenJeBaustelle({ einsaetze: geld.all, periode: ctx.periode, anker: ctx.anker }),
+    [geld.all, ctx.periode, ctx.anker]);
+  const unbestBy = kennzahlen.unbestaetigt;
+  const stundenBy = kennzahlen.stunden;
 
   // §B.2 · K-1677 — sous quelle règle le carburant estimé a-t-il été DATÉ.
   // Ce cockpit ne filtre aucune période : toutes les semaines qui versent le
