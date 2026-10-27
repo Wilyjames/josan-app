@@ -433,6 +433,22 @@ doublure de Storage, übernahme) et
 doublure du schéma `storage` : lecture = app_state rôle par rôle, matrice de
 lecture armée comprise ; écriture, delete, anon).
 
+### Correction 20261027021000 (branche `fix/w2-kv5b`, base `release/3`)
+
+Mesuré en production : `state:verf` ne porte que `plus` et `nein` ; le miroir
+attendait `ja|nein`, tous les jours positifs tombaient dans `kv_spiegel_fehler`.
+Revue de tous les miroirs des lots 4 et 5 sur les valeurs hors liste :
+
+| domaine | avant | après |
+|---|---|---|
+| verf | `plus` → erreur | `plus`/`ja` → ja, `nein` → nein, autre → erreur nommée |
+| bareme | 4 des 7 stratégies de `STRATEGIE` | enum complété (freiwillige, erfahrung, last_teilen) |
+| dokumentationen | tout sauf `endgueltig` → vorlaeufig, sans un mot | vorlaeufig/absent, endgueltig ; autre → erreur nommée |
+| ist, elkontrolle, lohnklaerung, fuhrpark | — | inchangés : listes = code, inconnu → erreur (cast) |
+
+Après déploiement, si le miroir est allumé : `kv-spiegel.mjs anwenden verf`
+(puis bareme, dokumentationen), parité 0. Banc : `src/__tests__/w2/kv5b-werte-pglite.test.js`.
+
 ## Rollback
 
 En tête de chaque migration. Couper un miroir :

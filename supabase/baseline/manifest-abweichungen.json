@@ -905,6 +905,13 @@
       "funktion:kv_dateien_schreibbar(p_name text)",
       "koerper:kv_dateien_lesbar(p_name text)",
       "koerper:kv_dateien_schreibbar(p_name text)"
+    ],
+    "20261027021000": [
+      "enum:barem_strategie",
+      "funktion:kvs_dokumentationen_stand(p_e jsonb)",
+      "funktion:kvs_verf_wert(p_e jsonb)",
+      "koerper:kvs_dokumentationen_stand(p_e jsonb)",
+      "koerper:kvs_verf_wert(p_e jsonb)"
     ]
   }
 }
