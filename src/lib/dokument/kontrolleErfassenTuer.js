@@ -43,8 +43,8 @@ export function kontrolleErfassenWache() {
   return text;
 }
 
-/** Die Tür selbst. `intern` : die Werkzeuge des Magasins (lies, setze, schreibe, invalidate). */
-export async function kontrolleErfassenTuer(dokument, { von = null } = {}, { lies, setze, schreibe, invalidate }) {
+/** Die Tür selbst. `intern` : die Werkzeuge des Magasins (lies ; schreibe(liste, neu) = sSet mit nurDok, R3.3 P3 ; invalidate). */
+export async function kontrolleErfassenTuer(dokument, { von = null } = {}, { lies, schreibe, invalidate }) {
   const nein = kontrolleErfassenWache();
   if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
   const d = normDokument(dokument);
@@ -69,7 +69,7 @@ export async function kontrolleErfassenTuer(dokument, { von = null } = {}, { lie
     grund: "Freigabe zurückgenommen: der Entwurf wurde nach der Freigabe geändert",
   });
   const neu = { ...(zurueck ? zurueck.dokument : kandidat), geaendertAm: jetzt };
-  await schreibe(setze(liste, neu));
+  await schreibe(liste, neu);
   invalidate();
   return { dokument: neu, freigabeZurueckgenommen: zurueck ? zurueck.freigabe : null };
 }

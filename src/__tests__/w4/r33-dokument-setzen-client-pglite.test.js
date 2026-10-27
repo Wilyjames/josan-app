@@ -13,7 +13,7 @@
 //   ④ démo : rien ne part au réseau ; une autre clé : jamais la porte ;
 //   ⑤ hors ligne : la saisie entre dans la file avec la valeur ENTIÈRE et
 //     repart par l'écriture entière (la file ne connaît pas `teil`) ;
-//   ⑥ ablage.js : les 22 écritures de `state:dokumente` passent toutes par
+//   ⑥ ablage.js : les 23 écritures de `state:dokumente` passent toutes par
 //     `nurDok` — le seul point qui nomme le document à la porte.
 //  DONNÉES INVENTÉES.
 // ============================================================
@@ -165,7 +165,7 @@ describe("R3.3 P3 · sSet(state:dokumente, …, { dok }) → dokument_setzen", (
   it("⑥ ablage.js : chaque écriture de state:dokumente nomme son document par nurDok", () => {
     const src = fs.readFileSync(path.resolve(__dirname, "../../lib/dokument/ablage.js"), "utf8");
     const sites = src.split("\n").filter((l) => /sSet\(DOKUMENTE_KEY/.test(l));
-    expect(sites.length).toBe(22);
+    expect(sites.length).toBe(23);   // R34 · 27.10.2026 : + kontrolleErfassen (la saisie de la Kontrolle), même forme
     for (const l of sites) expect(l, l.trim()).toMatch(/sSet\(DOKUMENTE_KEY, setze\(liste, ([\w.]+)\), nurDok\(\1\)\);/);
     expect(src).toMatch(/const nurDok = \(dok\) => \(\{ dok \}\);/);
   });
