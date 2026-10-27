@@ -1604,6 +1604,12 @@ export const zahlungBetragFehler = (text) => {
   return n != null && n > 0 ? "" : ZAHLUNG_BETRAG_NICHT_POSITIV;
 };
 
+/** R33 — LE MONTANT ENREGISTRÉ EST CELUI QUE LA GARDE A LU. La garde lisait
+ *  « 1.200 » avec `zahlAusDe` (1 200 €) et l'écran enregistrait
+ *  `replace(",", ".")` (1,20 €) ; « 1.234,56 » passait la garde puis partait
+ *  en NaN. Une seule lecture : celle-ci. `null` = illisible. */
+export const zahlungBetragZahl = (text) => zahlAusDe(text);
+
 /** La date limite pour résilier : Vertragsende − Kündigungsfrist. */
 export function kuendigungsDeadline(v) {
   const ende = tag(v && v.bis);

@@ -14,7 +14,7 @@ import { euro } from "../../../lib/format.js";
 import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
 import { unterkunftVertragRepository, unterkunftZahlungRepository,
   unterkunftRegelnRepository } from "../repository.js";
-import { zahlungStatus, zahlungDifferenz, zahlungVorgabe, zahlungBetragFehler, kuendigungsDeadline,
+import { zahlungStatus, zahlungDifferenz, zahlungVorgabe, zahlungBetragFehler, zahlungBetragZahl, kuendigungsDeadline,
   vertragBezeichnung, VERTRAG_ZYKLEN } from "../logic.js";
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
@@ -122,7 +122,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
         okLabel: tt("Erfassen") });
       if (!a || !a.ok) return;
       const grund = zahlungBetragFehler(a.text);
-      if (!grund) { betrag = String(a.text).trim().replace(",", "."); break; }
+      if (!grund) { betrag = zahlungBetragZahl(a.text); break; }
       fehler = tt(grund);
       letzte = String(a.text);
       toast && toast(fehler, "err");
@@ -170,12 +170,13 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
       eingabe: { label: tt("Gezahlt € (Ist)"), pflicht: true, vorgabe: String(+z.betragIst || 0) },
       okLabel: tt("Weiter") });
     if (!a || !a.ok) return;
-    const betrag = String(a.text).replace(",", ".");
+    const betrag = zahlungBetragZahl(a.text);
+    if (betrag == null || betrag < 0) { toast && toast(tt("Bitte einen gültigen Betrag eintragen."), "err"); return; }
     // Le MOTIF est une question à part entière — la boîte de la maison n'a
     // qu'un champ (frage.js l.44), et un motif glissé dans le même champ que
     // le montant serait perdu ou pris pour un chiffre.
     const g = await frage({ titel: tt("Warum wird der Betrag korrigiert? (Pflicht)"),
-      text: `${euro(+z.betragIst || 0)} → ${euro(+String(betrag).replace(",", ".") || 0)}`,
+      text: `${euro(+z.betragIst || 0)} → ${euro(betrag)}`,
       eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Korrigieren") });
     if (!g || !g.ok) return;
     const grund = String(g.text || "").trim();
