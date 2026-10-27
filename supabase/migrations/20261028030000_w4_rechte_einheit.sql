@@ -173,7 +173,12 @@ on conflict (tabelle) do update
 create table if not exists public.ansicht_rechte (
   ansicht    text not null,
   permission text not null,
-  primary key (ansicht, permission)
+  primary key (ansicht, permission),
+  -- Koordination 27.10.2026 : le couplage ne donne JAMAIS paie, taux, santé,
+  -- droits ni config (KOPPLUNG_NIE du code ; le menu s'ouvre sans ces données).
+  constraint ansicht_rechte_kopplung_nie check (permission not in ('lohn.betraege_lesen',
+    'sonder.verdienst_je_person', 'lohn.saetze_lesen', 'personal.gesundheit_lesen',
+    'rechte.write', 'config.write', 'lohn.select', 'lohnsatz.select'))
 );
 comment on table public.ansicht_rechte is
   'W4 : vue de menu -> droits serveur qu''elle lit à l''ouverture. rechte_setzen couple : donner le menu donne ces droits, retirer un de ces droits retire le menu.';
@@ -1066,12 +1071,7 @@ insert into public.role_permissions (rolle, permission) values
 on conflict do nothing;
 insert into public.ansicht_rechte (ansicht, permission) values
   ('fuel', 'kraftstoff.select'),
-  ('lohn', 'lohn.select'),
-  ('lohnmonat', 'lohn.select'),
-  ('lohnauto', 'lohn.select'),
-  ('loehne', 'lohnsatz.select'),
-  ('verlauf', 'verlauf.select'),
-  ('medizinisch', 'personal.gesundheit_lesen')
+  ('verlauf', 'verlauf.select')
 on conflict do nothing;
 -- <<< W4-SAAT
 

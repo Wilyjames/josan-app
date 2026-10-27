@@ -1162,6 +1162,7 @@
       "trigger:app_state.trg_16_app_state_teilrecht"
     ],
     "20261028030000": [
+      "constraint:ansicht_rechte.ansicht_rechte_kopplung_nie",
       "constraint:ansicht_rechte.ansicht_rechte_pkey",
       "constraint:rechte_katalog.rechte_katalog_art_check",
       "constraint:rechte_katalog.rechte_katalog_pkey",

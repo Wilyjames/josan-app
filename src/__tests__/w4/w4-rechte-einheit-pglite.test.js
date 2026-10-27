@@ -24,7 +24,7 @@ import {
   fichenServerLesbar, darfDokumentRegel, darfMitarbeiterEinladen, darfRechteAendern, darfBetriebsregeln, SCHREIB_BEREICHE,
 } from "../../lib/roles.js";
 import { rechteKatalog, ANSICHT_BRAUCHT } from "../../lib/rechteKatalog.js";
-import { setRechteZeilen, DROLE_ZU_ROLLE } from "../../lib/rechteSpeicher.js";
+import { setRechteZeilen, DROLE_ZU_ROLLE, KOPPLUNG_NIE } from "../../lib/rechteSpeicher.js";
 import { saatBlock, saatAusMigration, SERVER_VORHANDEN } from "../../../scripts/w4/rechte-saat.mjs";
 
 const NEU = "20261028030000_w4_rechte_einheit.sql";
@@ -223,5 +223,16 @@ describe("W4 — eine Quelle für alle Rechte", () => {
     await db.exec("insert into public.role_permissions (rolle, permission) values ('lohn', 'w4.spaeter_gesaet')");
     expect(await r("w4.spaeter_gesaet")).toEqual(expect.arrayContaining(["lohn", "administrator"]));
     expect((await q("select 1 from public.rechte_katalog where recht = 'w4.spaeter_gesaet'")).length).toBe(1);
+  });
+
+  // Koordination 27.10.2026 : « die Kopplung darf NIE diese Rechte mitvergeben/erweitern ».
+  it("⑦ die Kopplung gibt nie Lohn, Sätze, Gesundheit, Rechte oder Config", async () => {
+    expect(Object.values(ANSICHT_BRAUCHT).flat().filter((p) => KOPPLUNG_NIE.includes(p))).toEqual([]);
+    for (const p of KOPPLUNG_NIE)
+      expect(await fehler(db.query("insert into public.ansicht_rechte (ansicht, permission) values ('lohn', $1)", [p])), p)
+        .toMatch(/kopplung_nie/);
+    const vorher = await q("select rolle::text as r from public.role_permissions where permission = 'personal.gesundheit_lesen' order by 1");
+    await setzen(ADMIN, "administrator", [{ rolle: "qualitaetsmanagement", recht: "ansicht.medizinisch", an: true }]);
+    expect(await q("select rolle::text as r from public.role_permissions where permission = 'personal.gesundheit_lesen' order by 1")).toEqual(vorher);
   });
 });

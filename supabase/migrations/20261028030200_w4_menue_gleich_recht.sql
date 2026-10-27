@@ -14,14 +14,26 @@
 --  ① l'Administrator porte TOUS les droits connus (catalogue + table) ; le
 --     déclencheur trg_rechte_katalog_nachziehen le tient pour les suivants ;
 --  ② chaque rôle qui voit un menu reçoit les droits que ce menu lit
---     (`ansicht_rechte`). Direction proposée à la coordination : les menus
---     sont des décisions du Wortlaut, on donne donc la lecture plutôt que de
---     retirer le menu. Une ligne retirée dans l'app (rechte_setzen) retire le
---     menu avec — le couplage tient dans les deux sens.
+--     (`ansicht_rechte`). Fachentscheid de la coordination (27.10.2026) :
+--     « GEBEN » — les menus sont des décisions de l'Inhaber — avec une
+--     exception fixe : jamais paie, taux, santé, droits ni config
+--     (contrainte ansicht_rechte_kopplung_nie). Une ligne retirée dans l'app
+--     (rechte_setzen) retire le menu avec — le couplage tient dans les deux sens.
 --
--- ROLLBACK : les lignes ajoutées ici sont journalisées par trg_99_audit
--- (event_log, tabelle role_permissions, cette transaction) ; les retirer une à
--- une, ou `delete from public.role_permissions where (rolle, permission) in (…)`.
+-- MESURÉ (PGlite, toutes migrations jusqu'à 030100) — ce que ce fichier ajoute :
+--   ② lohn → kraftstoff.select (Menü Kraftstoff) ;
+--     qualitaetsmanagement → kraftstoff.select (Kraftstoff), verlauf.select (Verlauf) ;
+--   ① administrator → kraftstoff.doppelbeleg_freigeben, lohn.saetze_lesen,
+--     lohn.vertragsstunden_pflegen, lohnklaerung.antworten, material.status,
+--     personalkosten.select, sonder.plan_mit_auto, sonder.uk_suche_sehen,
+--     sonder.zeit_nachtrag.
+--
+-- ROLLBACK (einzeln rückrollbar, ② seul) :
+--   delete from public.role_permissions where (rolle, permission) in
+--     (('lohn','kraftstoff.select'), ('qualitaetsmanagement','kraftstoff.select'),
+--      ('qualitaetsmanagement','verlauf.select'));
+--   ① ne se retire pas : « master/administrator hat immer alles » (Inhaber).
+--   Chaque ligne est aussi journalisée par trg_99_audit (event_log).
 -- =============================================================================
 
 -- ① ---------------------------------------------------------------------------

@@ -29,11 +29,15 @@ export const DROLE_ZU_ROLLE = Object.freeze(Object.fromEntries(
  *  s'ouvre sur un refus : `rechte_setzen` les couple, l'écran cache la vue. */
 export const ANSICHT_BRAUCHT = Object.freeze({
   fuel: ["kraftstoff.select"],              // Leitstand : tables kraftstoff_* (RLS)
-  lohn: ["lohn.select"], lohnmonat: ["lohn.select"], lohnauto: ["lohn.select"],   // app_state_ist_lohn → lohn.select
-  loehne: ["lohnsatz.select"],              // state:lohnsaetze → lohnsatz.select
   verlauf: ["verlauf.select"],              // journal entier (app_state_lesbar state:eventlog)
-  medizinisch: ["personal.gesundheit_lesen"], // AU / documents médicaux (RLS-Lesen)
 });
+/** Koordination 27.10.2026 (Fachentscheid « GEBEN », avec exception fixe) : le
+ *  couplage menu → droit ne donne JAMAIS ces droits. Un menu de paie ou médical
+ *  s'ouvre sans montants / données de santé (projections RLS-Lesen) au lieu
+ *  d'élargir le droit. lohn.select / lohnsatz.select : mêmes montants et taux. */
+export const KOPPLUNG_NIE = Object.freeze(["lohn.betraege_lesen", "sonder.verdienst_je_person",
+  "lohn.saetze_lesen", "personal.gesundheit_lesen", "rechte.write", "config.write",
+  "lohn.select", "lohnsatz.select"]);
 
 let TABELLE = null;            // Map<permission, Set<drole>> | null
 const HOERER = new Set();
