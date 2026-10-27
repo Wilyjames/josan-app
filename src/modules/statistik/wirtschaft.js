@@ -267,9 +267,16 @@ export function projektZeitraeume({ projekte = [], zeilen = [], heute = new Date
 
 export function prognoseRechnen({ erloesIst = 0, erloesOffen = 0, kostenIst = 0,
   restKosten = 0, tageGelaufen = 0, tageRest = 0 } = {}) {
-  const lauf = tageGelaufen > 0 && tageRest > 0 ? (kostenIst / tageGelaufen) * tageRest : 0;
+  // 27.10.2026 R3.3 Inhaber-Entscheid (Etappe 2, 2) : la Prognose est SYMÉTRIQUE.
+  // Le rythme couru se projette sur ce qui reste — pour les coûts ET pour les
+  // Erlöse (§G). Projeter les seuls coûts rougissait toute Baustelle à mi-course
+  // (100k Erlös / 80k Kosten à 50 % : −60 % au lieu de 20 %). Les montants connus
+  // une fois (Forderungen offen, Restkosten) restent chacun de leur côté.
+  const laeuft = tageGelaufen > 0 && tageRest > 0;
+  const lauf = laeuft ? (kostenIst / tageGelaufen) * tageRest : 0;
+  const laufErloes = laeuft ? (erloesIst / tageGelaufen) * tageRest : 0;
   const kostenEnde = R2(kostenIst + restKosten + lauf);
-  const erloesEnde = R2(erloesIst + erloesOffen);
+  const erloesEnde = R2(erloesIst + erloesOffen + laufErloes);
   const ergebnis = R2(erloesEnde - kostenEnde);
   return { erloesEnde, kostenEnde, ergebnis,
     marge: erloesEnde > 0 ? R2(ergebnis / erloesEnde * 100) : null,
