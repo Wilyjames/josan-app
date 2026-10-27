@@ -271,7 +271,7 @@ import { planZuruecknehmenTuer } from "../lib/assistent/planZurueck.js";
 // états, gestes), la liste et ses trois piles, la chaîne d'un fait, le relais.
 import DossierListe from "../modules/smart/components/DossierListe.jsx";
 import { dossierFinden, dossierListe as dossierListeLesen, istDossierId, dossierVerlaufFuerSchirm,
-  dossiersAbgleichen, dossierAnzeige, ketteFuerFakt, DOSSIER_STAND } from "../lib/smart/dossierBestand.js"; import { planGeschriebenAbonnieren } from "../data/repositories/planung.js";   // R3.3 P2 : ligne neutre, l.377 reste celle de SIM5 T5
+  dossiersAbgleichen, dossierAnzeige, ketteFuerFakt, DOSSIER_STAND } from "../lib/smart/dossierBestand.js"; import { planGeschriebenAbonnieren } from "../data/repositories/planung.js"; import SichtbarZeilen from "../components/SichtbarZeilen.jsx";   // R3.3 P2 : ligne neutre, l.377 reste celle de SIM5 T5
 import { traegerFuer, profilWort } from "../lib/assistent/staffelstab.js";
 import { kettenRepository } from "../lib/ketten/repository.js";
 import { useKoordination } from "../modules/koordination/hooks.js";
@@ -14115,7 +14115,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
           {FUNKTIONEN.map(f=><th key={f} className="r" title={f}>{f.split(" ")[0]}<small>{f.split(" ").slice(1).join(" ")}</small></th>)}
         </tr></thead>
         <tbody>{sd.mitarbeiter.filter(m=>!q||m.name.toLowerCase().includes(q.toLowerCase())).map(m=>{const L=(sd.loehne||{})[m.id]||{};
-          return(<React.Fragment key={m.id}><tr><td className="b">{m.name}
+          return(<SichtbarZeilen key={m.id} spalten={4+FUNKTIONEN.length}><tr><td className="b">{m.name}
             {/* Le barème de CE Mitarbeiter — nommé, plus caché derrière un signe. */}
             <button className="linkbtn no-print" title={tt("Funktions-Zusätze dieses Mitarbeiters einstellen")}
               onClick={()=>setZOffen(zOffen===m.id?null:m.id)}>± {tt("Zusätze")}</button>
@@ -14197,7 +14197,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
                 {...spur(`zu|${m.id}|${code}`,"funktions_zusatz_geaendert",{mitarbeiter:m.name,funktion:f,einheit:"EUR/h"})}
                 onChange={e=>setMaZusatz(m.id,code,e.target.value)}/></td>);})}
           </tr>}
-          </React.Fragment>);})}</tbody></table></div></Sec>
+          </SichtbarZeilen>);})}</tbody></table></div></Sec>
     {/* R22 · A10 (03.09.2026) — la table du dessus se dessine en parcourant
         `sd.mitarbeiter` : ce qui n'a plus de porteur n'y a JAMAIS de ligne.
         Voici les lignes qu'elle ne peut pas montrer, et le bouton qui manquait. */}
