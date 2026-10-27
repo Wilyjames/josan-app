@@ -2,10 +2,11 @@
 //  R34 · 27.10.2026 — DIE ERFASSUNG EINER KONTROLLE SPEICHERN.
 //
 //  Ein Weg für das Formular „In der App ausfüllen“ (KontrolleErfassung.jsx) :
-//    ① der Bogen geht durch die bestehende Tür `dokumentAblage.speichern`
-//       (Domäne „dateien“ — wer heute die Kontrolle anlegt, schreibt ; QM
-//       hat sie nicht und liest nur). Ein unterschriebener Bogen wird nicht
-//       überschrieben : die Tür lehnt ab (`inhalt_unterschrieben`).
+//    ① der Bogen geht durch die Tür `dokumentAblage.kontrolleErfassen`
+//       (Koordinator 27.10, Variante a : „dateien“ ODER „qm_freigabe“ — der
+//       Bogen ist ein QM-Formular ; nur die Erfassungsfelder ändern sich).
+//       Ein unterschriebener Bogen wird nicht überschrieben : die Tür lehnt
+//       ab (`inhalt_unterschrieben`).
 //    ② die Mängel mit Frist und Verantwortlichem laufen in das bestehende
 //       Nichtkonformitäten-Register (`herkunft: "kontrolle"`) : erfassen
 //       (Domäne „nichtkonformitaet_melden“), dann die Korrekturmaßnahme mit
@@ -19,7 +20,7 @@ import { erfassungAnwenden, erfassungPruefen, maengelFuerNk } from "../../lib/ko
 /**
  *  @param dokument  der gespeicherte Bogen
  *  @param erfassung `erfassungLesen`-Form, wie das Formular sie hält
- *  @param ablage    `dokumentAblage` (oder eine Doublure) : `speichern`
+ *  @param ablage    `dokumentAblage` (oder eine Doublure) : `kontrolleErfassen`
  *  @param nk        `nichtkonformitaetenRepository` oder `null`
  *  @param darf      `(bereich) => boolean` — die Matrix der Person
  *  @param von, drole, jetzt
@@ -31,7 +32,7 @@ export async function kontrolleErfassungSpeichern({ dokument, erfassung, ablage,
   if (fehler) return { refus: fehler };
   const am = jetzt || new Date().toISOString();
   const neu = erfassungAnwenden(dokument, erfassung, { am, von });
-  const r = await ablage.speichern(neu, { von });
+  const r = await ablage.kontrolleErfassen(neu, { von });
   if (!r || r.refus) return r || { refus: { code: "keine_antwort", text: "Speichern ohne Antwort." } };
   const gespeichert = r.dokument || neu;
 

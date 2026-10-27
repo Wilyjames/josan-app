@@ -6,15 +6,19 @@
 //  Verantwortlichem und Fotos. Das Modell ist `lib/kontrolleErfassung.js`,
 //  das Speichern `kontrolleErfassungSpeichern.js` (über das Hôte).
 //
-//  RECHTE : schreiben darf, wer den Bogen anlegt (`darfSchreiben`, Domäne
-//  „dateien“) ; alle anderen sehen die Erfassung, ohne sie zu ändern (QM
-//  liest). Ein unterschriebener Bogen ändert sich nur in einer neuen Version.
+//  RECHTE : schreiben darf, wer „dateien“ ODER „qm_freigabe“ hat (Koordinator
+//  27.10, Variante a ; das Hôte rechnet `darfSchreiben`, die Tür
+//  `dokumentAblage.kontrolleErfassen` prüft es noch einmal) ; alle anderen
+//  sehen die Erfassung, ohne sie zu ändern. Ein unterschriebener Bogen
+//  ändert sich nur in einer neuen Version.
 //
 //  CHARTE 4B : nur bestehende Klassen (`kvb-`, `chip-pick`, `inp`, Knöpfe),
 //  jedes Wort durch `tt()`.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx";
 import { prepFile, getFile } from "../../../lib/files.js";
 import {
   erfassungLesen, kraefteVorschlag, fristText, ERFASSUNG, BEWERTUNG_SKALA, PRUEFPUNKTE, BEMERKUNGEN,
@@ -92,7 +96,7 @@ export default function KontrolleErfassung({ dokument, darfSchreiben = false, on
         {[[ERFASSUNG.PAPIER, "Auf Papier ausfüllen"], [ERFASSUNG.APP, "In der App ausfüllen"]].map(([m, label]) => (
           <button key={m} type="button" className={"chip-pick" + (e.modus === m ? " on" : "")}
             aria-pressed={e.modus === m} disabled={!kannAendern || laeuft}
-            title={!darfSchreiben ? tt("Nur lesen: das Recht für Dateien und Postfach fehlt.") : gesperrt ? tt("Unterschrieben — Änderungen nur in einer neuen Version.") : ""}
+            title={!darfSchreiben ? tt("Nur lesen: es fehlt das Recht für Dateien und Postfach oder für die QM-Freigabe.") : gesperrt ? tt("Unterschrieben — Änderungen nur in einer neuen Version.") : ""}
             data-testid={"kvb-erfassung-" + m} data-anker="kontrolle.erfassung-modus" onClick={() => modusWaehlen(m)}>
             {tt(label)}
           </button>
@@ -112,7 +116,7 @@ export default function KontrolleErfassung({ dokument, darfSchreiben = false, on
               <span className="kvb-wahl">
                 {BEWERTUNG_SKALA.map((s) => (
                   <button key={s.wert} type="button" disabled={!kannAendern}
-                    title={!darfSchreiben ? tt("Nur lesen: das Recht für Dateien und Postfach fehlt.") : gesperrt ? tt("Unterschrieben — Änderungen nur in einer neuen Version.") : ""}
+                    title={!darfSchreiben ? tt("Nur lesen: es fehlt das Recht für Dateien und Postfach oder für die QM-Freigabe.") : gesperrt ? tt("Unterschrieben — Änderungen nur in einer neuen Version.") : ""}
                     className={"chip-pick" + (e.bewertungen[p.feld] === s.wert ? " on" : "")}
                     aria-pressed={e.bewertungen[p.feld] === s.wert} data-testid={`kvb-${p.feld}-${s.wert}`}
                     onClick={() => setze({ bewertungen: { ...e.bewertungen,
@@ -132,11 +136,11 @@ export default function KontrolleErfassung({ dokument, darfSchreiben = false, on
           {e.kraefte.map((r, i) => (
             <li key={"k" + i}>
               {KRAEFTE_SPALTEN.map((sp) => (sp.werte
-                ? <select key={sp.feld} className="inp" aria-label={tt(sp.label)} disabled={!kannAendern}
+                ? <JosanWahl key={sp.feld} className="inp" aria-label={tt(sp.label)} disabled={!kannAendern}
                   value={r[sp.feld]} onChange={(ev) => kraftSetzen(i, sp.feld, ev.target.value)}>
                   <option value="">{tt(sp.label)}</option>
                   {sp.werte.map((w) => <option key={w} value={w}>{tt(w)}</option>)}
-                </select>
+                </JosanWahl>
                 : <input key={sp.feld} className="inp" aria-label={tt(sp.label)} placeholder={tt(sp.label)}
                   disabled={!kannAendern} value={r[sp.feld]} onChange={(ev) => kraftSetzen(i, sp.feld, ev.target.value)} />))}
               {kannAendern && <button type="button" className="btn-ghost" aria-label={tt("Zeile entfernen")}
@@ -166,13 +170,13 @@ export default function KontrolleErfassung({ dokument, darfSchreiben = false, on
           {e.maengel.map((m, i) => (
             <li key={m.id}>
               <b>{tt("Mangel")} {i + 1}</b>
-              <select className="inp" aria-label={tt("Abschnitt")} disabled={!kannAendern} value={m.abschnitt}
+              <JosanWahl className="inp" aria-label={tt("Abschnitt")} disabled={!kannAendern} value={m.abschnitt}
                 onChange={(ev) => mangelSetzen(i, { abschnitt: Number(ev.target.value) })}>
                 {MANGEL_ABSCHNITTE.map((a) => <option key={a} value={a}>{tt("Abschnitt")} {a}</option>)}
-              </select>
+              </JosanWahl>
               <textarea className="inp" rows={2} aria-label={tt("Beschreibung")} placeholder={tt("Beschreibung")}
                 disabled={!kannAendern} value={m.beschreibung} onChange={(ev) => mangelSetzen(i, { beschreibung: ev.target.value })} />
-              <input className="inp" type="date" aria-label={tt("Frist")} disabled={!kannAendern}
+              <DatumFeld className="inp" aria-label={tt("Frist")} disabled={!kannAendern}
                 value={m.frist} onChange={(ev) => mangelSetzen(i, { frist: ev.target.value })} />
               <input className="inp" aria-label={tt("Verantwortlich")} placeholder={tt("Verantwortlich")}
                 disabled={!kannAendern} value={m.verantwortlich} onChange={(ev) => mangelSetzen(i, { verantwortlich: ev.target.value })} />
