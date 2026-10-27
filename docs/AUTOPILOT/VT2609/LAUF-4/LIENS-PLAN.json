@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-27T06:47:27.016Z",
+ "erzeugtAm": "2026-10-27T07:26:38.965Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -24,12 +24,12 @@
   ]
  },
  "summe": {
-  "liens": 2638,
+  "liens": 2642,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 7362,
   "gestesPorteurs": 5459,
-  "liensOuverts": 2638,
+  "liensOuverts": 2642,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
@@ -1155,7 +1155,11 @@
      "tor": "fuhrparkRepository.fuehrerscheinSetzen",
      "akteur": "fuhrpark",
      "deckt": [
-      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:fuhrpark"
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:app_state",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand"
      ]
     },
     {
@@ -1183,7 +1187,11 @@
      "tor": "fuhrparkRepository.fuehrerscheinSetzen",
      "akteur": "fuhrpark",
      "deckt": [
-      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:fuhrpark"
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:app_state",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand"
      ]
     },
     {
@@ -1744,7 +1752,11 @@
      "tor": "fuhrparkRepository.fuehrerscheinSetzen",
      "akteur": "gf",
      "deckt": [
-      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:fuhrpark"
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:app_state",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand"
      ]
     },
     {
@@ -2800,7 +2812,11 @@
      "tor": "fuhrparkRepository.fuehrerscheinSetzen",
      "akteur": "kraftstoff",
      "deckt": [
-      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:fuhrpark"
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:app_state",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand"
      ]
     },
     {
@@ -10887,6 +10903,10 @@
     "fgVorschlagRepository.speichern>tabelle:event_log",
     "fgVorschlagRepository.speichern>tabelle:notifications",
     "fuhrparkRepository.fuehrerscheinSetzen>kv:state:fuhrpark",
+    "fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung",
+    "fuhrparkRepository.fuehrerscheinSetzen>tabelle:app_state",
+    "fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
+    "fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
     "fuhrparkRepository.mitarbeiterEntfernt>kv:state:fuhrpark",
     "fuhrparkRepository.protokollAnlegen>kv:state:fuhrpark",
     "fuhrparkRepository.protokollAnlegen>kv:state:notifv2",
@@ -36459,7 +36479,11 @@
      "tor": "fuhrparkRepository.fuehrerscheinSetzen",
      "akteur": "fuhrpark",
      "deckt": [
-      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:fuhrpark"
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:app_state",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand"
      ]
     },
     {
@@ -40018,7 +40042,11 @@
      "tor": "fuhrparkRepository.fuehrerscheinSetzen",
      "akteur": "fuhrpark",
      "deckt": [
-      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:fuhrpark"
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:app_state",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand"
      ]
     },
     {
@@ -40026,7 +40054,11 @@
      "tor": "fuhrparkRepository.fuehrerscheinSetzen",
      "akteur": "fuhrpark",
      "deckt": [
-      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:fuhrpark"
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:app_state",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand"
      ]
     },
     {
@@ -40769,7 +40801,11 @@
      "tor": "fuhrparkRepository.fuehrerscheinSetzen",
      "akteur": "fuhrpark",
      "deckt": [
-      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:fuhrpark"
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:app_state",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand"
      ]
     },
     {
@@ -42749,6 +42785,10 @@
     "fuhrparkRepository.fahrzeugDokumentAnlegen>kv:state:fuhrpark",
     "fuhrparkRepository.fahrzeugDokumentLoeschen>kv:state:fuhrpark",
     "fuhrparkRepository.fuehrerscheinSetzen>kv:state:fuhrpark",
+    "fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung",
+    "fuhrparkRepository.fuehrerscheinSetzen>tabelle:app_state",
+    "fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
+    "fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
     "fuhrparkRepository.kfzKostenLoeschen>kv:state:fuhrpark",
     "fuhrparkRepository.kfzKostenSpeichern>kv:state:fuhrpark",
     "fuhrparkRepository.loeschen>kv:state:fuhrpark",
@@ -55941,7 +55981,11 @@
      "tor": "fuhrparkRepository.fuehrerscheinSetzen",
      "akteur": "fuhrpark",
      "deckt": [
-      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:fuhrpark"
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:app_state",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand"
      ]
     },
     {
@@ -61030,6 +61074,10 @@
     "fuhrparkRepository.fahrzeugDokumentAnlegen>kv:state:fuhrpark",
     "fuhrparkRepository.fahrzeugDokumentLoeschen>kv:state:fuhrpark",
     "fuhrparkRepository.fuehrerscheinSetzen>kv:state:fuhrpark",
+    "fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung",
+    "fuhrparkRepository.fuehrerscheinSetzen>tabelle:app_state",
+    "fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
+    "fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
     "fuhrparkRepository.kfzKostenSpeichern>kv:state:fuhrpark",
     "fuhrparkRepository.loeschen>kv:state:fuhrpark",
     "fuhrparkRepository.loeschen>kv:state:notifv2",
@@ -79866,7 +79914,11 @@
      "tor": "fuhrparkRepository.fuehrerscheinSetzen",
      "akteur": "kraftstoff",
      "deckt": [
-      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:fuhrpark"
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:app_state",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand"
      ]
     },
     {
@@ -80508,6 +80560,10 @@
     "fgVorschlagRepository.speichern>tabelle:notifications",
     "fuhrparkRepository.fahrzeugDokumentAnlegen>kv:state:fuhrpark",
     "fuhrparkRepository.fuehrerscheinSetzen>kv:state:fuhrpark",
+    "fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung",
+    "fuhrparkRepository.fuehrerscheinSetzen>tabelle:app_state",
+    "fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
+    "fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
     "funktionenRepository.funktionenBestaetigen>kv:app:stammdaten",
     "funktionenRepository.funktionenBestaetigen>kv:state:eventlog",
     "funktionenRepository.funktionenBestaetigen>kv:state:notifv2",
@@ -82138,6 +82194,7 @@
     "fuhrparkRepository.fahrzeugDokumentAnlegen>kv:state:fuhrpark",
     "fuhrparkRepository.fahrzeugDokumentLoeschen>kv:state:fuhrpark",
     "fuhrparkRepository.fuehrerscheinSetzen>kv:state:fuhrpark",
+    "fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung",
     "fuhrparkRepository.kfzKostenLoeschen>kv:state:fuhrpark",
     "fuhrparkRepository.kfzKostenSpeichern>kv:state:fuhrpark",
     "fuhrparkRepository.loeschen>kv:state:fuhrpark",
@@ -83176,6 +83233,7 @@
     "fgRegelnRepository.setzen>tabelle:event_log",
     "fgVorschlagRepository.entfernen>tabelle:event_log",
     "fgVorschlagRepository.speichern>tabelle:event_log",
+    "fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
     "funktionenRepository.funktionenBestaetigen>tabelle:event_log",
     "funktionenRepository.funktionenZuruecknehmen>tabelle:event_log",
     "global.globalDemoAktivieren>tabelle:event_log",
