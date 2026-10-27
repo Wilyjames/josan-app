@@ -5355,7 +5355,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .sec-h>.lbl{display:flex;flex-direction:column;gap:3px;align-items:flex-start;margin:0 0 6px 14px;min-width:min(100%,18ch)}
 @media(max-width:760px){.sec-h>.lbl{flex:1 1 100%;margin:0 14px 6px}}
 /* KOMMUNIKATION (bestaetigung, durchfuehrung, abwesenheit, antraege, anschlaege, einsatzsteuerung) — la carte suit la grammaire commune ; ici ses complements */
-@media(max-width:620px){.tbl.tbl-karten td.abw-md{display:none}.tbl.tbl-karten td.b:first-child{position:static;background:transparent}.table-scroll.ts-karten{background-image:none}}
+@media(max-width:620px){.tbl.tbl-karten td.abw-md{display:none}.tbl.tbl-karten.lohn-tbl tbody td.satz-leer[data-lbl]{display:none}.tbl.tbl-karten td.b:first-child{position:static;background:transparent}.table-scroll.ts-karten{background-image:none}}
 .fgrid>.lbl:has(textarea.inp.ta){grid-column:1/-1}
 .ub-meta>.fns{flex:1 1 100%;min-width:0;overflow-wrap:break-word}
 @media(max-width:820px){.ub-btns .btn-wa{min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box}}

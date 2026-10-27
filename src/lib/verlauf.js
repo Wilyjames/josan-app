@@ -198,7 +198,9 @@ let AKTEUR = null; // { name, rolle, drole } | null (hors session)
 // garde de repository ne pouvait lire QUI pousse la porte.
 export function setVerlaufAkteur(a) {
   AKTEUR = a && (a.name || a.rolle || a.drole)
-    ? { name: a.name || "", rolle: a.rolle || "", drole: a.drole || "" } : null;
+    ? { name: a.name || "", rolle: a.rolle || "", drole: a.drole || "",
+      // W3f : tous les rôles du compte — le serveur juge sur leur UNION (A03).
+      droles: Array.isArray(a.droles) ? a.droles.filter(Boolean).map(String) : [] } : null;
   if (AKTEUR && AKTEUR.drole)
     for (const f of [...AKTEUR_HOERER]) {
       try { f(AKTEUR); } catch { /* un auditeur ne bloque jamais la session */ }

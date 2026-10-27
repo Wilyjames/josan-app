@@ -44,9 +44,12 @@ const personalakte = (extra = {}) => ({
 // ------------------------------------------------------------
 describe("R22 · A1 — LES DROITS DU LIEU", () => {
   it("un profil au droit de regard global voit les onze catégories", () => {
+    // 27.10.2026 — Inhaber-QCM « € je Person nur master / chefin / lohn » :
+    // le regard global du Teamleiter ne couvre plus les Lohnabrechnungen.
     for (const r of ALLES_ROLLEN) {
-      expect(kategorienFuer(r)).toHaveLength(KATEGORIEN.length);
+      expect(kategorienFuer(r)).toHaveLength(r === "teamleiter" ? KATEGORIEN.length - 1 : KATEGORIEN.length);
     }
+    expect(kategorienFuer("teamleiter")).not.toContain("lohn");
   });
 
   it("la santé et la paie ne s'ouvrent JAMAIS à qui n'a pas de domaine — profil vide, absent, inventé", () => {

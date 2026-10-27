@@ -106,6 +106,34 @@ describe("W3f · la lecture du démarrage précède le profil (ordre réel de l'
       expect(lesen(), r).toBe(1);
     });
   }
+  // W3f · Union (coordinateur, 27.10) : le serveur juge sur TOUS les rôles du
+  // compte (authorize(), A03). Production : un compte drole=lohn,
+  // droles={lohn,verwaltung,teamleiter} peut lire — et ne demandait jamais.
+  it("l'union drole + droles : lohn porté avec verwaltung/teamleiter demande, une fois", async () => {
+    akteurErwarten(); setVerlaufAkteur(null);
+    await stammdatenLesen();
+    setVerlaufAkteur({ name: "Test", rolle: "lohn", drole: "lohn", droles: ["lohn", "verwaltung", "teamleiter"] });
+    await warte(); await warte();
+    expect(lesen()).toBe(1);
+  });
+  it("lohn seul, même avec sa liste (droles={lohn}) : aucune demande", async () => {
+    akteurErwarten(); setVerlaufAkteur(null);
+    await stammdatenLesen();
+    setVerlaufAkteur({ name: "Test", rolle: "lohn", drole: "lohn", droles: ["lohn"] });
+    await warte(); await warte();
+    expect(lesen()).toBe(0);
+  });
+  it("le miroir lit l'union", () => {
+    expect(fichenServerLesbar("lohn", ["lohn", "verwaltung"])).toBe(true);
+    expect(fichenServerLesbar("lohn", ["lohn", "fuhrpark"])).toBe(false);
+    expect(fichenServerLesbar("lohn", null)).toBe(false);
+    expect(fichenServerLesbar("", ["teamleiter"])).toBe(true);
+    expect(fichenServerLesbar("", [])).toBe(true);   // aucun rôle connu : le serveur reste juge (hors app)
+  });
+  it("l'app donne à l'acteur TOUS les rôles du compte", () => {
+    const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+    expect(APP).toContain('rolle:session.drole||"dispo",drole:session.drole||"",droles:droleList});');
+  });
   it("hors app (rien d'annoncé) : sans profil, le serveur reste juge, comme avant", async () => {
     setVerlaufAkteur(null);
     await stammdatenLesen();
