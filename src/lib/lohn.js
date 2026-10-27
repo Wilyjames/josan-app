@@ -751,13 +751,13 @@ const istMarke=(r)=>clean(r&&r.st!=null?r.st:(r?r.abgleich:""));
 //    variante de graphie ferait SILENCIEUSEMENT tomber une Abrechnung reelle
 //    au profit du plan. Une perte d argent sans erreur, exactement la famille
 //    que ce lot repare.
-export function istEinsatz(e,istRec){
+export function istEinsatz(e,istRec,datum){
   const abr=istRec&&istRec.abrechnung?istRec.abrechnung:null;
   if(e&&abr&&Number.isInteger(abr.minuten)&&abr.minuten>=0){
     return{e:{...e,von:clean(istRec.von)||e.von,bis:clean(istRec.bis)||e.bis,
       net:abr.minuten},ist:true,abrechnung:true};}
   if(e&&istRec&&istMarke(istRec)==="ok"&&istRec.von&&istRec.bis){
-    const n=netMinutes(istRec.von,istRec.bis);
+    const n=netMinutes(istRec.von,istRec.bis,datum||(e&&(e.date||e.datum))||null);   // R3.3 : la nuit du changement d heure se compte en minutes VECUES, comme le plan (woche.js) et le Vorschlag
     if(n>0)return{e:{...e,von:istRec.von,bis:istRec.bis,net:n},ist:true};}
   return{e,ist:false};}
 export const KONSTAT_PFLICHT_AB="2026-10-01"; export const KONSTAT_OFFEN={zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:true,label:"Durchführung nicht konstatiert · Entscheidung offen"}; export function konstatOffen(e,istRec,date){const w=e&&(e.wirk||statusWirkung(e.status));if(!e||e.konstatOffen!==true||!w||!w.zuschl)return false;const d=regelStichtag(date);const t=d?isoDay(d):"";if(!t||t<KONSTAT_PFLICHT_AB||t>=berlinTag(new Date()))return false;return !istEinsatz(e,istRec).ist;}   // D2, 26.10.2026 — décision de Wilfrid : une Schicht PASSÉE (à partir du 01.10, dernier mois payé septembre), confirmée, sans constat de Durchführung NI pointage, n'est pas payée tant que ce n'est pas tranché ; un pointage suffit. Seules les Schichten marquées `konstatOffen` par `weekEinsaetze` (état de Durchführung chargé) sont jugées.
@@ -774,7 +774,7 @@ export function lohnVoll(sd,e,date,istRec){ const w=konstatOffen(e,istRec,date)?
   // versions datées par-dessus la ligne que le registre des départs a gardée.
   const rate=id?rateFor(sdZumTag(st.sd,date),id,e.funktion):0;
   if(!w.lohn)return{rate,grund:0,zu:{list:[],sum:0},total:0,wirk:w,net:0,ist:false,von:e.von,bis:e.bis};
-  const {e:eff,ist:useIst}=istEinsatz(e,istRec);
+  const {e:eff,ist:useIst}=istEinsatz(e,istRec,date);
   const grund=eff.net/60*rate;
   // Cahier §6 : un contrat « ohne Zuschläge » (Teilzeit-Variante) ne calcule
   // JAMAIS de majoration — quelle que soit l'heure ou le jour travaillé.

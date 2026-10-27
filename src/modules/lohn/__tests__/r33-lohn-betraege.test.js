@@ -85,3 +85,26 @@ describe("R3.3 ②/④ Urlaubsentgelt nach 13 Wochen", () => {
     expect(kategorienLohn(sd, MA, kats).betrag).toBeCloseTo(400, 6);
   });
 });
+
+import { istEinsatz, netMinutes, lohnVoll } from "../../../lib/lohn.js";
+
+describe("R3.3 ⑥ freigegebene Ist-Zeit in der Nacht der Zeitumstellung (25.10.2026)", () => {
+  const ist = { von: "22:00", bis: "06:00", st: "ok" };
+  const tag = new Date(2026, 9, 24);
+  it("die Ist-Zeit zählt die gelebten Minuten wie der Plan (495, nicht 450)", () => {
+    const plan = netMinutes("22:00", "06:00", tag);
+    expect(plan).toBe(495);
+    expect(istEinsatz({ von: "22:00", bis: "06:00", net: plan }, ist, tag).e.net).toBe(495);
+    expect(istEinsatz({ von: "22:00", bis: "06:00", net: plan, date: tag }, ist).e.net).toBe(495);
+  });
+  it("lohnVoll zahlt nach der Freigabe nicht weniger als den Plan", () => {
+    const MA = { id: "M1", name: "Nina Nacht" };
+    const sd = { mitarbeiter: [MA], loehne: { M1: { std: 20 } }, zuschlaege: ZUSCHLAG_DEF };
+    const e = { name: MA.name, funktion: "", von: "22:00", bis: "06:00", net: 495, status: "" };
+    const ohne = lohnVoll(sd, e, tag, null);
+    const mit = lohnVoll(sd, e, tag, ist);
+    expect(mit.ist).toBe(true);
+    expect(mit.grund).toBeCloseTo(ohne.grund, 6);           // 8,25 h × 20 € = 165 €
+    expect(mit.grund).toBeCloseTo(165, 6);
+  });
+});
