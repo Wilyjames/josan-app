@@ -2721,7 +2721,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
           appelle la MÊME fonction — deux calculs pour un même chiffre
           finissent toujours par ne plus dire pareil. */}
       {seg === "abzuege" && <LohnabzuegeTab bearbeiter={tt("Lohnbuchhaltung")} toast={toast} suche={suche}
-        einsaetze={einsaetze} sd={sd} konfig={kfg} ist={ist} statusMap={statusMap} drole={drole} befund={befund} />}
+        einsaetze={einsaetze} sd={sd} konfig={kfg} ist={ist} statusMap={statusMap} drole={drole} befund={befund} kategorienJeMaFuer={kategorienJeMaFuer} />}
       {seg === "klaerung" && <KlaerungTab einsaetze={einsaetze} sd={sd} toast={toast} suche={suche} drole={drole} />}
       {/* BEFUND LNS-005 : le régime VMA passe par une PORTE gardée — l'onglet
           lui donne donc le profil de la session, comme les boutons d'export. */}

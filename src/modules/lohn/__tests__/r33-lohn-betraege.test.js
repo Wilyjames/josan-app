@@ -108,3 +108,27 @@ describe("R3.3 ⑥ freigegebene Ist-Zeit in der Nacht der Zeitumstellung (25.10.
     expect(mit.grund).toBeCloseTo(165, 6);
   });
 });
+
+import { readFileSync } from "node:fs";
+import { abzugKappung } from "../../antraege/timeline.js";
+
+describe("R3.3 ③ Lohn › Abzüge: der Abzugsdeckel kennt die bezahlten Abwesenheiten", () => {
+  const MA = { id: "M1", name: "Max Muster", vertrag: "vollzeit" };
+  const sd = { mitarbeiter: [MA], loehne: { M1: { std: 18 } }, zuschlaege: ZUSCHLAG_DEF };
+  const einsaetze = [{ id: "e1", name: MA.name, funktion: "", von: "07:00", bis: "15:30", net: 480, status: "", date: new Date(2026, 8, 1, 12) }];
+  const urlaub = { id: "U", typ: "urlaub", status: "genehmigt", name: MA.name, von: "2026-09-02", bis: "2026-09-15" };
+
+  it("1 Schicht + 10 Urlaubstage: 500 € Vorschuss werden ganz abgezogen (Brutto 1 584 €, nicht 144 €)", () => {
+    const kats = kategorienAusDaten({ monat: "2026-09", ma: MA, antraege: [urlaub], einsaetze, sd });
+    const mit = berechneLohnMonat({ einsaetze, sd, konfig: {}, monat: "2026-09", kategorienJeMa: new Map([["max muster", kats]]) });
+    expect(mit.rows[0].brutto).toBeCloseTo(1584, 6);       // 8 h × 18 + 10 × 8 h × 18
+    expect(abzugKappung({ rest: 500, verfuegbar: mit.rows[0].brutto })).toMatchObject({ betrag: 500, uebertrag: 0, gekappt: false });
+  });
+
+  it("der Reiter rechnet mit derselben Kategorien-Karte wie Lohn-Monat", () => {
+    const tab = readFileSync(new URL("../components/LohnabzuegeTab.jsx", import.meta.url), "utf8");
+    const bereich = readFileSync(new URL("../components/LohnBereich.jsx", import.meta.url), "utf8");
+    expect(tab).toContain("kategorienJeMa: kategorienJeMaFuer ? kategorienJeMaFuer(m) : undefined");
+    expect(bereich).toMatch(/<LohnabzuegeTab[^>]*kategorienJeMaFuer=\{kategorienJeMaFuer\}/);
+  });
+});
