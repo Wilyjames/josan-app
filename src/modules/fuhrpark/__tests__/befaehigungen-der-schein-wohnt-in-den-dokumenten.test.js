@@ -9,8 +9,10 @@
 //   ④ la Verwaltung enregistre le permis avec ses champs propres ;
 //   ⑤ un Nachweis déposé par l'homme se reprend d'un geste, sans doublon, et
 //     la liste des alertes le lit désormais au lieu ;
-//   ⑥ l'écran ne propose plus la saisie du permis au Fuhrpark ni celle des
-//     Nachweise aux Stammdaten ; le menu porte le nom du lieu.
+//   ⑥ le Fuhrpark garde sa saisie du permis (correction du Inhaber, 27.10) ;
+//     les Stammdaten ne saisissent plus de Nachweise ; le menu porte le nom du lieu ;
+//   ⑦ la saisie du Fuhrpark écrit AU LIEU (même pièce, sans doublon), l'ancienne
+//     fiche suit ; ce que la Verwaltung change au lieu, le Fuhrpark le lit.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
@@ -18,7 +20,7 @@ import { MEM, setDemo, sSet, sGet } from "../../../lib/storage.js";
 import { fuhrparkRepository } from "../repository.js";
 import { verwaltungRepository } from "../../verwaltung/repository.js";
 import { nachweisUebernehmen } from "../../verwaltung/nachweisUebernahme.js";
-import { FS_TYP, FS_TYP_ID, nachweisSicht } from "../../../lib/befaehigungen.js";
+import { FS_TYP, FS_TYP_ID, nachweisSicht, fuehrerscheinEinsetzen } from "../../../lib/befaehigungen.js";
 
 const iso = (d) => { const x = new Date(); x.setDate(x.getDate() + d); return x.toISOString().slice(0, 10); };
 const VERWALTUNG = (doks = []) => ({ dokumentTypen: [{ ...FS_TYP }], maDokumente: doks });
@@ -88,13 +90,42 @@ describe("Dokumente & Befähigungen · l'écran", () => {
   const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
   const FP = readFileSync(new URL("../components/FuhrparkBereich.jsx", import.meta.url), "utf8");
   const VB = readFileSync(new URL("../../verwaltung/components/VerwaltungBereich.jsx", import.meta.url), "utf8");
-  it("⑥ le menu porte le nom du lieu ; Fuhrpark et Stammdaten renvoient au lieu", () => {
+  it("⑥ le menu porte le nom du lieu ; le Fuhrpark saisit, les Stammdaten renvoient au lieu", () => {
     expect(APP).toContain('["dokumente","Dokumente & Befähigungen",I.doc]');
     expect(APP).not.toContain('"Dokumente & Scheine",I.doc');
-    expect(FP).toContain("Führerscheine werden unter Personal → Dokumente & Befähigungen gepflegt");
-    expect(FP).not.toMatch(/onClick=\{\(\) => setEdit\(\{ maId: m\.id/);
+    expect(FP).toMatch(/onClick=\{\(\) => setEdit\(\{ maId: m\.id/);
     expect(APP).toContain("werden jetzt unter Personal → Dokumente & Befähigungen erfasst");
     expect(VB).toContain("<FuehrerscheinFelder form={form} setForm={setForm} />");
     expect(VB).toContain("<EingereichteNachweise qualis={qualis} maId={maId}");
+  });
+});
+
+describe("Dokumente & Befähigungen · le Fuhrpark pflegt le permis au lieu", () => {
+  const ROLLE = { rolle: "fuhrpark" };
+  it("⑦ la saisie du Fuhrpark entre au lieu, sans doublon ; l'ancienne fiche suit", async () => {
+    await sSet("state:verwaltung", { dokumentTypen: [], maDokumente: [{ id: "d-x", mitarbeiterId: "ma-bf7", typId: "t-x", ablaufAm: "2027-01-01" }], schulungen: [1] });
+    await fuhrparkRepository.fuehrerscheinSetzen("ma-bf7", { ...ROLLE, nummer: "B-7", klasse: "BE", gueltigBis: "2030-01-01", geprueftVon: "FP" });
+    await fuhrparkRepository.fuehrerscheinSetzen("ma-bf7", { ...ROLLE, nummer: "B-8", klasse: "BE", gueltigBis: "2031-01-01", geprueftVon: "FP" });
+    const V = await sGet("state:verwaltung", null);
+    expect(V.schulungen).toEqual([1]);
+    expect(V.maDokumente[0]).toEqual({ id: "d-x", mitarbeiterId: "ma-bf7", typId: "t-x", ablaufAm: "2027-01-01" });
+    expect(V.maDokumente.filter((d) => d.typId === FS_TYP_ID)).toEqual([expect.objectContaining({ id: "dok-fs-ma-bf7", ablaufAm: "2031-01-01",
+      fuehrerschein: { nummer: "B-8", klasse: "BE", privatAuto: false }, pruefung: expect.objectContaining({ status: "geprueft", wer: "FP" }) })]);
+    expect(V.dokumentTypen.map((t) => t.id)).toEqual([FS_TYP_ID]);
+    expect((await sGet("state:fuhrpark", null)).fuehrerscheine["ma-bf7"]).toMatchObject({ nummer: "B-8", gueltigBis: "2031-01-01" });
+    // la Verwaltung raccourcit l'échéance au lieu : le Fuhrpark le lit, et la sperre suit
+    const W = await sGet("state:verwaltung", null);
+    await sSet("state:verwaltung", { ...W, maDokumente: W.maDokumente.map((d) => (d.typId === FS_TYP_ID ? { ...d, ablaufAm: iso(-1) } : d)) });
+    expect((await fuhrparkRepository.uebersicht()).fuehrerscheine["ma-bf7"].gueltigBis).toBe(iso(-1));
+    const f = await fuhrparkRepository.speichern({ kennzeichen: "DA-BF7", typ: "auto" });
+    await expect(fuhrparkRepository.zuordnen({ fahrzeugId: f.id, mitarbeiterId: "ma-bf7", mitarbeiterName: "Probe", akteur: "Banc" }))
+      .rejects.toThrow(/abgelaufen/i);
+  });
+
+  it("⑧ la règle du lieu : le même permis reposé n'écrit rien ; une date illisible est refusée", () => {
+    const V = fuehrerscheinEinsetzen({}, "m1", { nummer: "A", klasse: "B", gueltigBis: "2030-01-01" }, { heute: "2026-10-27", jetzt: "t" });
+    expect(fuehrerscheinEinsetzen(V, "m1", { nummer: " A ", klasse: "B", gueltigBis: "2030-01-01" })).toBeNull();
+    expect(() => fuehrerscheinEinsetzen(V, "m1", { gueltigBis: "1.1.2030" })).toThrow(/JJJJ-MM-TT/);
+    expect(() => fuehrerscheinEinsetzen(V, " ", {})).toThrow(/Mitarbeiter wählen/);
   });
 });

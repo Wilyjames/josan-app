@@ -20,7 +20,7 @@
 //  exerce EXACTEMENT le code de prod, seedé par seedeDemoFuhrpark()
 //  (4 véhicules : 2 Autos, 2 Busse, 1 TÜV proche, 1 Werkstatt).
 // ============================================================
-import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js"; import { fuehrerscheineSicht } from "../../lib/befaehigungen.js";
+import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, istTeamModus } from "../../lib/storage.js"; import { fuehrerscheineSicht, fuehrerscheinEinsetzen } from "../../lib/befaehigungen.js";
 import { torWache } from "../../lib/torwache.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -1026,22 +1026,22 @@ const kv = {
     // portes à qui n'a plus le droit d'en ouvrir aucune. `neu` (juste dessous)
     // recopie champ par champ — le droit n'entre pas dans le dossier.
     const rf = fuhrparkRechtFehler(daten && daten.rolle, daten && daten.schreibRechte);
-    if (rf) throw new Error(rf);
+    if (rf) throw new Error(rf);   // W4 → hatRecht('sonder.fuehrerschein_pflegen') (le serveur le juge déjà, migration 20261027040100)
     if (!maId) throw new Error("Mitarbeiter wählen");
     const S = norm(await sGet(FUHRPARK_KEY, null));
-    const alt = (S.fuehrerscheine || {})[maId] || {};
+    const alt = (S.fuehrerscheine || {})[maId] || {}; const altSicht = (await fuehrerscheineLesen(S))[maId] || alt;   // 27.10 : le permis vit AU LIEU (Dokumente & Befähigungen) — la garde juge ce qui y est
     // 17.09.2026 (Gate Sweep (7)) — LE MEME PERMIS, REPOSE A L'IDENTIQUE, n'est
     // pas une seconde verification : ni ecriture, ni ligne de Verlauf. La garde
     // vient APRES la serrure — une porte qui lit avant de juger a deja ouvert
     // (S45/K035).
-    if (daten && Object.keys(alt).length
-      && JSON.stringify({ ...alt, ...daten, geprueftAm: alt.geprueftAm })
-        === JSON.stringify(alt)) return alt;
+    if (daten && Object.keys(altSicht).length
+      && JSON.stringify({ ...altSicht, ...daten, geprueftAm: altSicht.geprueftAm })
+        === JSON.stringify(altSicht)) return altSicht;
     const neu = { ...alt, nummer: clean(daten?.nummer) || null, klasse: clean(daten?.klasse) || "B",
       gueltigBis: daten?.gueltigBis || null, geprueftAm: heuteIso(),
       geprueftVon: clean(daten?.geprueftVon) || null,
       privatAuto: !!daten?.privatAuto }; // Wortlaut 23.07 (11) : voiture privée ?
-    await sSet(FUHRPARK_KEY, { ...S, fuehrerscheine: { ...(S.fuehrerscheine || {}), [maId]: neu } });
+    await fuehrerscheinInsZiel(maId, neu); await sSet(FUHRPARK_KEY, { ...S, fuehrerscheine: { ...(S.fuehrerscheine || {}), [maId]: neu } });   // 27.10 : d'abord AU LIEU (sonder.fuehrerschein_pflegen) ; l'ancienne fiche suit, lisible
     // 03.09.2026 — dette des écritures muettes (n°158). CE champ est le verrou
     // de tout le module : `zuordnen`, la Zuordnung par période et la remise des
     // clés refusent sur lui (décision Wilfrid 07.08, JOSAN-P1-033). Repousser
@@ -1776,4 +1776,25 @@ async function fuehrerscheineLesen(S) {
   let V;
   try { V = await sGet("state:verwaltung", null); } catch { V = null; }
   return fuehrerscheineSicht((S && S.fuehrerscheine) || {}, V);
+}
+
+/** 27.10.2026 · Dokumente & Befähigungen — le Fuhrpark pose le permis AU LIEU.
+ *  En équipe : par la fonction serveur `befaehigung_fuehrerschein_setzen`
+ *  (droit `sonder.fuehrerschein_pflegen` ; elle ne touche QUE la pièce du
+ *  permis de cet homme). En démo et au poste seul : la même règle, écrite ici
+ *  (`fuehrerscheinEinsetzen`). Un refus arrête tout : l'ancienne fiche n'est
+ *  pas écrite seule, sinon les deux lieux diraient deux choses. */
+async function fuehrerscheinInsZiel(maId, neu) {
+  if (!DEMO && istTeamModus()) {
+    const { supabase } = await import("../../supabase.js");
+    const { error } = await supabase.rpc("befaehigung_fuehrerschein_setzen", {
+      p_mitarbeiter_id: maId, p_nummer: neu.nummer, p_klasse: neu.klasse, p_gueltig_bis: neu.gueltigBis,
+      p_privat_auto: !!neu.privatAuto, p_geprueft_von: neu.geprueftVon || null });
+    if (error) throw new Error("Führerschein nicht gespeichert (Dokumente & Befähigungen): " + (error.message || error));
+  } else {
+    const V = await sGet("state:verwaltung", null);
+    const W = fuehrerscheinEinsetzen(V, maId, neu, { heute: neu.geprueftAm, wer: neu.geprueftVon });
+    if (W) await sSet("state:verwaltung", W);
+  }
+  try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
 }

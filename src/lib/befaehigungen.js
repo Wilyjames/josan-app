@@ -251,3 +251,34 @@ export function befaehigungsFelder(dok) {
   }
   return aus;
 }
+
+/** Le permis d'un homme posé AU LIEU — la même règle que la fonction serveur
+ *  `befaehigung_fuehrerschein_setzen` (migration 20261027040100), pour la démo
+ *  et le poste seul : la pièce vivante du type Führerschein de cet homme
+ *  (`dok-fs-<maId>` d'abord, sinon créée), le type ajouté s'il manque, rien
+ *  d'autre ne bouge. Rend `null` si le même permis est déjà posé. */
+export function fuehrerscheinEinsetzen(verwaltung, maId, fs, { heute, jetzt, wer } = {}) {
+  const V = verwaltung && typeof verwaltung === "object" ? verwaltung : {};
+  const ma = txt(maId);
+  if (!ma) throw new Error("Mitarbeiter wählen");
+  const bis = txt(fs && fs.gueltigBis) || null;
+  if (bis && !/^\d{4}-\d{2}-\d{2}$/.test(bis)) throw new Error("Gültig bis: Datum JJJJ-MM-TT");
+  const sauber = (v) => txt(v).replace(/\s+/g, " ");
+  const schein = { nummer: sauber(fs && fs.nummer) || null, klasse: sauber(fs && fs.klasse) || "B", privatAuto: !!(fs && fs.privatAuto) };
+  const typen = Array.isArray(V.dokumentTypen) ? V.dokumentTypen : [];
+  const doks = Array.isArray(V.maDokumente) ? V.maDokumente : [];
+  let idx = -1;
+  doks.forEach((d, i) => {
+    if (d && typeof d === "object" && d.mitarbeiterId === ma && d.typId === FS_TYP_ID && !d.deletedAt
+      && (idx < 0 || d.id === FS_DOK_PRAEFIX + ma)) idx = i;
+  });
+  const alt = idx < 0 ? null : doks[idx];
+  if (alt && JSON.stringify(alt.fuehrerschein) === JSON.stringify(schein) && (alt.ablaufAm || null) === bis) return null;
+  const neu = { ...(alt || { id: FS_DOK_PRAEFIX + ma, mitarbeiterId: ma, typId: FS_TYP_ID, ausgestelltAm: null,
+    createdAt: jetzt || new Date().toISOString(), quelle: { art: "fuhrpark", id: ma } }),
+  ablaufAm: bis, fuehrerschein: schein,
+  pruefung: { status: "geprueft", wer: txt(wer) || "Fuhrpark", am: heute || new Date().toISOString().slice(0, 10) } };
+  return { ...V,
+    dokumentTypen: typen.some((t) => t && t.id === FS_TYP_ID) ? typen : [...typen, { ...FS_TYP, voraussetzungFuerFunktionen: [], warnungTage: [...FS_TYP.warnungTage] }],
+    maDokumente: idx < 0 ? [...doks, neu] : doks.map((d, i) => (i === idx ? neu : d)) };
+}
