@@ -389,10 +389,10 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
     // R3.3 — Speichern OHNE Änderung schreibt nichts. Vorher bekam die Zeile
     // « bearbeitet » und « Zugeordnet von <mir> », eine Verlauf-Zeile, und die
     // Kategorie war danach gegen Änderungen der Quelle eingefroren.
-    if (!bearbeitungGeaendert(bearbeiten)) { setBearbeiten(null); return; }
-    if (!await schichtSetzen(bearbeiten.id, { name: bearbeiten.name, kategorie: bearbeiten.kategorie })) return;
+    const geaendert = bearbeitungGeaendert(bearbeiten);
+    if (geaendert && !await schichtSetzen(bearbeiten.id, { name: bearbeiten.name, kategorie: bearbeiten.kategorie })) return;
     setBearbeiten(null);
-    toast && toast(tt("Gespeichert — nur im Datencenter, die App-Daten bleiben unverändert."));
+    if (geaendert) toast && toast(tt("Gespeichert — nur im Datencenter, die App-Daten bleiben unverändert."));
   };
   const fondBearbVerlassen = () => { const u = (bearbeiten && bearbeiten.urspruenglich) || {}; if (String(bearbeiten.name) !== String(u.name) || String(bearbeiten.kategorie) !== String(u.kategorie)) { setFondFehler(tt(FOND_OFFEN)); toast && toast(tt(FOND_OFFEN), "err"); return; } setBearbeiten(null); };   // n°83 : l'écrit reste, le toast alerte
   // Réordonner les catégories : monter/descendre (persisté).
