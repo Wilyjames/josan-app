@@ -245,7 +245,7 @@ import { fadenBauen, kwText } from "../lib/navigation/faden.js";
 import NavFaden from "../modules/navigation/NavFaden.jsx";
 // Clause 407, lot N4 : les récents et les favoris, sur l'appareil.
 // Clause 407, lot N5 : le jeu court de raccourcis et sa feuille.
-import { tasteDeuten } from "../lib/navigation/tasten.js";import { kurzwegAnsicht, tabZielFuer, tabFuer } from "../lib/navigation/kurzwege.js";
+import { tasteDeuten } from "../lib/navigation/tasten.js";import { tabZielFuer, tabFuer } from "../lib/navigation/kurzwege.js";
 import Tastenblatt from "../modules/navigation/Tastenblatt.jsx";
 import { merkLesen, merkSchreiben, zuletztMerken, favoritUmschalten, favoritHoch, istFavorit } from "../lib/navigation/merkliste.js";import { merkSpeicher } from "../lib/geraete-konto.js";
 import { phaseCOeffnen, phaseCSchliessen, phaseCStand } from "../lib/phasec.js";
@@ -3795,7 +3795,7 @@ export const dispoSitzung=({drole,droleList=null,ansicht=null,schreibRechte=null
     drole:wirksam,entzogen:!gueltig,menu,start,
     // L'écran RENDU, pas l'écran choisi : une vue hors du menu retombe sur
     // l'accueil du profil, dans le rendu MÊME où le droit tombe.
-    ansicht:ansicht&&menu.includes(ansicht)?kurzwegAnsicht(ansicht,menu):start, // n°60 « Raccourcis » : un doublon d'onglet rend l'écran parent (kurzwege.js)
+    ansicht:ansicht&&menu.includes(ansicht)?ansicht:start,
     schreibt:Object.keys(SCHREIB_BEREICHE).filter(b=>darfSchreiben(b,wirksam,schreibRechte)),
   };
 };
@@ -4036,7 +4036,7 @@ function Dispo(props){
   const[gewaehlteAnsicht,setView]=useState(()=>startAnsicht(drole));
   const sitzung=dispoSitzung({drole,droleList:props.droleList,ansicht:gewaehlteAnsicht});
   const allow=sitzung.menu;
-  const view=sitzung.ansicht;const[tabZiel,setTabZiel]=useState(()=>tabZielFuer(gewaehlteAnsicht,null,allow,0));
+  const view=sitzung.ansicht;const[tabZiel,setTabZiel]=useState(null);   // W3f : l'onglet qu'un lien nomme (kurzwege.js)
   const NAV=NAVG.map(([grp,items])=>[grp,items.filter(it=>allow.includes(it[0]))]).filter(g=>g[1].length);
   const[menuOpen,setMenuOpen]=useState(false);
   // ============================================================
@@ -5732,7 +5732,7 @@ function Dispo(props){
           anlegen={props.addWeek?(mon)=>{props.addWeek(mon);go("plan");}:null}/>}
         {view==="bilanz"&&(week?<Bilanz week={week} sd={data.stammdaten} drole={drole} anfragen={bilanzLt.anfragen}/>:<KeineWoche go={go}/>)}
         {view==="fuel"&&<KraftstoffFuelView {...props} week={week} drole={drole}/>}
-        {view==="material"&&<MaterialView {...props} week={week} drole={drole} tabZiel={tabFuer(tabZiel,"material")}
+        {view==="material"&&<MaterialView {...props} week={week} drole={drole}
           matDeepId={view==="material"?matDeepId:null} matDeepUnit={matDeepUnit} onMatDeepConsumed={()=>{setMatDeepId(null);setMatDeepUnit(null);}}/>}
         {view==="matverfolgung"&&<MatVerfolgungStandalone {...props} drole={drole}
           matDeepId={matDeepId} matDeepUnit={matDeepUnit} onMatDeepConsumed={()=>{setMatDeepId(null);setMatDeepUnit(null);}}/>}
@@ -15408,8 +15408,8 @@ function MatVerfolgungStandalone({data,toast,account,dispoProfiles,drole,matDeep
     drole={drole} darfStorno={darfSchreiben("material",drole,(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null)}
     onPlanMengeAendern={async(v,menge)=>{if(!updateWeek||v?.wi==null)return;const motiv=await zentralerMonatsStopp(matMonatVonRef(data.weeks,v.wi,v.bi,v.mi));if(motiv){toast(motiv,"err");return;}updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}/>;
 }
-function MaterialView({data,week,updateWeek,msgs,setMsgs,toast,account,dispoProfiles,drole,matDeepId,matDeepUnit,onMatDeepConsumed,tabZiel=null}){
-  const[seg,setSeg]=useState(matDeepId?"verfolgung":(tabZiel&&tabZiel.tab)||"woche");useEffect(()=>{if(tabZiel&&tabZiel.tab)setSeg(tabZiel.tab);},[tabZiel&&tabZiel.t]);
+function MaterialView({data,week,updateWeek,msgs,setMsgs,toast,account,dispoProfiles,drole,matDeepId,matDeepUnit,onMatDeepConsumed}){
+  const[seg,setSeg]=useState(matDeepId?"verfolgung":"woche");
   // Deep-link ?mat=<id> : bascule sur l'onglet Verfolgung dès l'arrivée.
   useEffect(()=>{if(matDeepId)setSeg("verfolgung");},[matDeepId]);
   const werName=(account&&dispoProfiles)?dispoName(account.email,dispoProfiles,null):(DROLE_LABEL[drole]||"Lager");
