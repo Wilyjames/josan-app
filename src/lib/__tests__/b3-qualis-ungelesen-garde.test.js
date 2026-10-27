@@ -205,16 +205,16 @@ export const HOTE_LIGNES = [
     nachher: `const list=qualisVon(qualis,maId);   // B3 : null = pas lu` },
   { id: "zertpflege-tor",
     vorher: `const add=async()=>{const nn=clean(n);if(!nn)return toast(tt("Bezeichnung angeben"),"warn");`,
-    nachher: `const add=async()=>{const nn=clean(n);if(!nn)return toast(tt("Bezeichnung angeben"),"warn");\n    if(!Array.isArray(qualis))return toast(tt(QUALIS_UNGELESEN_TEXT),"warn");` },
+    nachher: `const add=async()=>{const nn=clean(n);if(!nn)return toast(tt("Bezeichnung angeben"),"warn");\n    if(!Array.isArray(qualis))return toast(tt(QUALIS_UNGELESEN_TEXT),"warn");`, posee: (t) => !t.includes('von:"Disposition"}') && t.includes('data-testid="nachweise-im-dokumentenregister"') },   // 27.10.2026 (liste des modules n°9) : ZertPflege ne saisit plus — sans écriture, rien à garder ; le registre se lit toujours par qualisVon
   { id: "zertpflege-schreiben",
     vorher: `setQualis([...(qualis||[]),{id:uid(),maId,name:nn,ablauf:abl||"",fileId,fname,von:"Disposition"}]);`,
-    nachher: `setQualis(qualisMit(qualis,{id:uid(),maId,name:nn,ablauf:abl||"",fileId,fname,von:"Disposition"}));` },
+    nachher: `setQualis(qualisMit(qualis,{id:uid(),maId,name:nn,ablauf:abl||"",fileId,fname,von:"Disposition"}));`, posee: (t) => !t.includes('von:"Disposition"}') && t.includes('data-testid="nachweise-im-dokumentenregister"') },   // 27.10.2026 (liste des modules n°9) : ZertPflege ne saisit plus — sans écriture, rien à garder ; le registre se lit toujours par qualisVon
   { id: "zertpflege-anzeige",
     vorher: `{list.length?list.map(q=>{const dl=q.ablauf?berlinTageDiff(today0(),q.ablauf):null;`,
     nachher: `{list===null?<Empty>{tt(QUALIS_UNGELESEN_TEXT)}</Empty>:list.length?list.map(q=>{const dl=q.ablauf?berlinTageDiff(today0(),q.ablauf):null;` },
   { id: "zertpflege-loeschen",
     vorher: `<button className="edp-del" onClick={()=>setQualis((qualis||[]).filter(x=>x.id!==q.id))}>{tt("×")}</button></div>);})`,
-    nachher: `<button className="edp-del" onClick={()=>setQualis(qualisOhne(qualis,q.id))}>{tt("×")}</button></div>);})` },
+    nachher: `<button className="edp-del" onClick={()=>setQualis(qualisOhne(qualis,q.id))}>{tt("×")}</button></div>);})`, posee: (t) => !t.includes('<button className="edp-del" onClick={()=>setQualis(') && t.includes('data-testid="nachweise-im-dokumentenregister"') },   // 27.10.2026 (n°9) : le bureau ne retire plus un Nachweis d'ici — Dokumente & Scheine
   { id: "maprofil-liste",
     vorher: `const meineQ=(qualis||[]).filter(q=>q.maId===me.id).sort((a,b)=>String(a.ablauf||"9999").localeCompare(String(b.ablauf||"9999")));`,
     nachher: `const meineQ=qualisVon(qualis,me.id);   // B3 : null = pas lu` },

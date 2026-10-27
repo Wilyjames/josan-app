@@ -17634,26 +17634,26 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
 }
 
 // ---------- STAMMDATEN (+ Zugriff/Rollen · Stundenlöhne je MA/Funktion) ----------
-function ZertPflege({sd,qualis,setQualis,toast}){
+function ZertPflege({sd,qualis,toast,zuDokumente=null}){   // n°9 (27.10.2026) : lecture seule — le bureau saisit dans Dokumente & Scheine
   const[maId,setMaId]=useState(sd.mitarbeiter[0]?.id||"");
-  const[n,setN]=useState("");const[abl,setAbl]=useState("");const[f,setF]=useState(null);const[zVorschau,setZVorschau]=useState(null);/* 23.10 · Wortlaut : le bouton disait « ansehen » et TELECHARGEAIT */
+  const[zVorschau,setZVorschau]=useState(null);/* 23.10 · Wortlaut : le bouton disait « ansehen » et TELECHARGEAIT */
   const list=qualisVon(qualis,maId);   // B3 : null = pas lu
-  const add=async()=>{const nn=clean(n);if(!nn)return toast(tt("Bezeichnung angeben"),"warn");
-    if(!Array.isArray(qualis))return toast(tt(QUALIS_UNGELESEN_TEXT),"warn");
-    try{let fileId,fname;
-      if(f){const pf=await prepFile(f,1400);fileId=uid();await saveFile(fileId,pf);fname=pf.name;}
-      setQualis(qualisMit(qualis,{id:uid(),maId,name:nn,ablauf:abl||"",fileId,fname,von:"Disposition"}));
-      setN("");setAbl("");setF(null);toast(tt("Nachweis gespeichert"));}
-    catch(err){toast(err.message,"err");}};
+  // ------------------------------------------------------------
+  //  27.10.2026 — LISTE DES MODULES n°9 : ici vivait `add`, la saisie d'un
+  //  Nachweis (Sehtest G25, Attest…) par la Disposition dans state:qualis —
+  //  un deuxième registre à côté de Dokumente & Scheine, qui porte les types,
+  //  les alertes à 30 et 7 jours, les Voraussetzungen et l'accès médical
+  //  tracé. Le bureau saisit là-bas ; ce qui est déjà ici reste lu et compté.
+  // ------------------------------------------------------------
   return(<div>
     <div className="fin-form">
       <JosanWahl className="inp" value={maId} onChange={e=>setMaId(e.target.value)}>
-        {sd.mitarbeiter.map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</JosanWahl>
-      <input className="inp" placeholder={tt("Bezeichnung (z. B. Sehtest G25, ärztliches Attest …)")} value={n} onChange={e=>setN(e.target.value)}/>
-      <DatumFeld className="inp" title={tt("Ablaufdatum")} value={abl} onChange={e=>setAbl(e.target.value)}/>
-      <label className="btn-ghost filebtn">{I.doc}<span>{f?.name||tt("Datei (optional)")}</span>
-        <input type="file" accept="image/*,application/pdf" style={{display:"none"}} onChange={e=>setF(e.target.files?.[0]||null)}/></label>{f&&<button type="button" className="linkbtn" style={{color:C.red}} onClick={()=>setF(null)}>✕</button>}
-      <button className="btn-prim" style={{width:"auto"}} onClick={add}>{tt("Speichern")}</button></div>
+        {sd.mitarbeiter.map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</JosanWahl></div>
+    <div className="hint" data-testid="nachweise-im-dokumentenregister" style={{display:"flex",alignItems:"center",gap:10,margin:"0 0 10px"}}>
+      <span style={{flex:1}}>{tt("Nur noch lesen — neue Nachweise, Atteste und Scheine werden in Dokumente & Scheine erfasst (mit Ablauf-Warnung und Voraussetzung je Funktion). Was hier steht, gilt weiter.")}</span>
+      {zuDokumente&&<button className="btn-ghost sm" style={{flex:"0 0 auto"}} onClick={zuDokumente}>{tt("Zu Dokumente & Scheine")}</button>}</div>
+    {/* n°9 : plus de formulaire ici (Bezeichnung, Ablauf, Datei) — une seule porte d'entrée,
+        celle du registre des documents. */}
     {list===null?<Empty>{tt(QUALIS_UNGELESEN_TEXT)}</Empty>:list.length?list.map(q=>{const dl=q.ablauf?berlinTageDiff(today0(),q.ablauf):null;
       return(<div key={q.id} className="drow"><span className="b w150">{q.name}</span>
         <span className="mono">{q.ablauf||tt("ohne Ablauf")}</span>
@@ -17661,7 +17661,7 @@ function ZertPflege({sd,qualis,setQualis,toast}){
         {q.fileId&&<button className="linkbtn" onClick={async()=>{const ff=await getFile(q.fileId);
           if(!ff)return toast(tt("Datei nicht gefunden"),"err");setZVorschau({...ff,name:ff.name||q.name});}}>👁 {tt("ansehen")}</button>}
         <span className="grow"/><span className="fns">{q.von||""}</span>
-        <button className="edp-del" onClick={()=>setQualis(qualisOhne(qualis,q.id))}>{tt("×")}</button></div>);})
+        </div>);})
       :<Empty>{tt("Noch keine Nachweise für diese Person.")}</Empty>}{zVorschau&&<DateiVorschau file={zVorschau} name={zVorschau.name} onClose={()=>setZVorschau(null)}/>}
   </div>);}
 // Simulation de la gestion des comptes en mode DÉMO (aucun vrai compte / e-mail)
@@ -19437,8 +19437,8 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
       sub="Umgezogen: Team-Rollen einladen, zuweisen und verwalten jetzt gebündelt im Bereich Mein Konto.">
       <div className="hint">{tt("👉 Die Verwaltung der Dispositions-Rollen (Einladen, Rolle zuweisen, Passwort zurücksetzen, aktivieren/deaktivieren) findest du jetzt im Menüpunkt")} <b>{tt("Mein Konto")}</b>.</div></Sec>}
     <Sec n="🎓" t="NACHWEISE & ZERTIFIKATE JE MITARBEITER"
-      sub="Sehtest, Tauglichkeit, ärztliche Atteste / Krankenhaus-Zertifikate, Schulungen … Mit Ablaufdatum pflegen — 30 Tage vor Ablauf warnt das Cockpit automatisch. Der Mitarbeiter sieht seine Nachweise im Profil.">
-      <ZertPflege sd={sd} qualis={qualis} setQualis={setQualis} toast={toast}/></Sec>
+      sub="Sehtest, Tauglichkeit, ärztliche Atteste / Krankenhaus-Zertifikate, Schulungen … Erfasst wird in Dokumente & Scheine; hier stehen die bisherigen Nachweise — 30 Tage vor Ablauf warnt das Cockpit weiter. Der Mitarbeiter sieht seine Nachweise im Profil.">
+      <ZertPflege sd={sd} qualis={qualis} toast={toast} zuDokumente={onZiel&&ansichtenVon(drole).includes("dokumente")?()=>onZiel({view:"dokumente"}):null}/></Sec>
     {/* ============================================================
         05.09.2026 · S08 (KONF2) — UN CHAMP D'ARGENT OFFERT A QUI NE PEUT
         PAS LE SAUVEGARDER.
