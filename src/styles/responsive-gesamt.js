@@ -166,8 +166,9 @@ export const CSS_RESPONSIVE_GESAMT = `
    « Abw. bez. 355,20 € » und « 4× nicht bestätigt » lagen bei 768 px
    übereinander, 19 Überlappungen). NUR in Zellen und Chip-Reihen :
    .wchip und .kf-chip selbst bleiben inline, das ist die Entscheidung der
-   Bank w270 (« ce choix appartient à qui tient .wchip »). :not(:where(
-   [hidden])) hat die Spezifität null und lässt das hidden-Attribut wirken.
+   Bank w270 (« ce choix appartient à qui tient .wchip »). Spezifischere
+   Regeln (.dz-tabelle .tbl td>.wchip : inline-flex, Bank 311) bleiben ; das
+   hidden-Attribut behält seine Wirkung über eine eigene Regel.
 
    3 · LOHN (automatisch) : die letzte Spalte trug « 🔒 SIM5 — Pièce de jeu
    (exercice S010) » UND den Knopf « Lohn freigeben » in nowrap : 419 px.
@@ -197,7 +198,8 @@ export const CSS_RESPONSIVE_GESAMT = `
  .ki-zeile{grid-template-columns:1fr}
  .ki-wirkt,.ki-betrag{grid-column:1/-1;justify-content:space-between}
 }
-.kf-item-g>.kf-chip:not(:where([hidden])),.lohn-tbl .wchip:not(:where([hidden])),.tbl td>.wchip:not(:where([hidden])){display:inline-block}
+.kf-item-g>.kf-chip,.lohn-tbl .wchip,.tbl td>.wchip{display:inline-block}
+.kf-item-g>.kf-chip[hidden],.lohn-tbl .wchip[hidden],.tbl td>.wchip[hidden]{display:none}
 .kf-item-g:has(>.kf-chip){display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2)}
 @media (min-width:621px){
  .lohn-tbl>tbody>tr>td:first-child{min-width:12em}

@@ -91,7 +91,7 @@ describe("(b)-(e) die gemessenen Befunde", () => {
   });
 
   it("(c) Chips sind inline-block NUR an den zwei gemessenen Orten (w270 : .wchip selbst bleibt inline)", () => {
-    expect(R).toContain(".kf-item-g>.kf-chip:not(:where([hidden])),.lohn-tbl .wchip:not(:where([hidden])),.tbl td>.wchip:not(:where([hidden])){display:inline-block}");
+    expect(R).toContain(".kf-item-g>.kf-chip,.lohn-tbl .wchip,.tbl td>.wchip{display:inline-block}\n.kf-item-g>.kf-chip[hidden],.lohn-tbl .wchip[hidden],.tbl td>.wchip[hidden]{display:none}");
     expect(R).not.toMatch(/(^|[},])\.(wchip|kf-chip)[^\s{,]*\{display/m);
   });
 
