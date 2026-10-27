@@ -87,6 +87,13 @@ export const QM_RAEUME = Object.freeze([
 
 const text = (v) => String(v == null ? "" : v).trim();
 
+// R3.3 — DES CAS, PAS DES LIGNES (Wortlaut 294, la regle de
+//  `zaehlerFuerMenue`). Une source qui ne rend qu'un COMPTE
+//  (`bestaetigungOffen: 7`) fait UNE entree `anzahl: 7` : compter les entrees
+//  ecrivait « 1 offen » la ou le menu disait 7.
+const faelle = (fakten) => fakten.reduce(
+  (n, e) => n + (Number.isFinite(e.anzahl) && e.anzahl > 0 ? e.anzahl : 1), 0);
+
 /** L'index règle → espace, construit UNE fois à partir de la table ci-dessus.
  *  Une règle nommée dans deux espaces serait un fait compté deux fois : la
  *  construction le refuse, bruyamment, au chargement du module. */
@@ -229,7 +236,7 @@ export function qmLage(welt, { profil = "qm" } = {}) {
       nimmtStumme: !!r.nimmtStumme,
       // Le compte des faits OUVERTS. Un inconnu n'y entre pas : il a sa propre
       // ligne, parce qu'une source qui se tait n'est pas une tâche faite.
-      offen: fakten.length,
+      offen: faelle(fakten),
       ungemessen: stummeHier.length,
     };
   });
@@ -249,8 +256,9 @@ export function qmLage(welt, { profil = "qm" } = {}) {
         code: r.code, wort: r.wort, aufgaben: r.aufgaben,
         fakten: r.fakten.filter((e) => phaseVonRegel(e.regel) === p.code),
       }))
-      .filter((r) => r.fakten.length);
-    const offen = inhalt.reduce((n, r) => n + r.fakten.length, 0);
+      .filter((r) => r.fakten.length)
+      .map((r) => ({ ...r, offen: faelle(r.fakten) }));
+    const offen = inhalt.reduce((n, r) => n + r.offen, 0);
     return {
       code: p.code, wort: p.wort, satz: p.satz,
       raeume: inhalt,
