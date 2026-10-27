@@ -42,7 +42,7 @@ import { dayDate, isoDay } from "../../../lib/dates.js";
 
 /** Ce que la phrase n'a pas dit, en mots. Des clés que `tt()` traduit. */
 const SATZ_FEHLT = {
-  baustelle: "die Baustelle", tag: "der Tag", tag_ausserhalb: "ein Tag dieser Woche",
+  baustelle: "die Baustelle", tag: "der Tag", tag_ausserhalb: "ein Tag dieser Woche", tag_widerspruch: "ein Datum, das zum Wochentag passt",
   uhrzeit: "die Uhrzeit (von … bis …)", posten: "mindestens eine Funktion",
 };
 

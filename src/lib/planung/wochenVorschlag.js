@@ -28,10 +28,10 @@
 // ============================================================
 import { kandidatenBefund, qualifikationFuer } from "../planungsAssistent.js";
 import { darfEingeplantWerden, sperrText, personDerZelle } from "../../modules/einsatzsteuerung/logic.js";
-import { ruheFuerAnfrage } from "../assistent/faktenraum.js";
+import { ruheFuerAnfrage } from "../assistent/faktenraum.js"; import { arbzgMessung } from "../arbzg.js"; import { weekEinsaetze } from "../woche.js";
 import { dayDate, isoDay } from "../dates.js";
-import { clean, splitUhrzeit } from "../format.js";
-import { maByName } from "../lohn.js";
+import { clean, splitUhrzeit, namensSchluessel } from "../format.js";
+import { maByName, netMinutes } from "../lohn.js";
 
 const STORNIERT = "Storniert";
 
@@ -100,11 +100,11 @@ function kopie(week) {
 export const OFFEN_GRUND = Object.freeze({
   NIEMAND_FREI: "niemand_frei",
   KEIN_NACHWEIS: "kein_nachweis",
-  RUHE: "ruhe",
+  RUHE: "ruhe", WOCHE: "woche",   // 27.10.2026 : WOCHE — wer frei ist, käme über WOCHE_MAX_MINUTEN
 });
 
 /** Pourquoi un candidat a été passé. */
-export const UEBERGANGEN = Object.freeze({ NACHWEIS: "nachweis", RUHE: "ruhe" });
+export const UEBERGANGEN = Object.freeze({ NACHWEIS: "nachweis", RUHE: "ruhe", WOCHE: "woche" });
 
 /** Les FAITS d'une proposition : ce qui a été lu, pas ce qui a été pesé. */
 function fakten(name, posten, ctx, ruhe) {
@@ -138,12 +138,12 @@ function fakten(name, posten, ctx, ruhe) {
 export function wochenVorschlag({ week = null, ctxFuer = null, gewichte = null, tage = null, kaesten = null, ausgeschlossen = null } = {}) {
   if (!week || !Array.isArray(week.blocks)) return { gemessen: false, grund: "plan_ungelesen" };
   if (typeof ctxFuer !== "function") return { gemessen: false, grund: "kontext_ungelesen" };
-  const sim = kopie(week);
+  const sim = kopie(week); let basis = weekEinsaetze(sim); const plus = new Map(); const vorherJe = new Map();   // 27.10.2026 : les Einsätze de la copie, lus une fois (puis Kasten par Kasten) ; les minutes que le brouillon a déjà posées ; la mesure du repos d'avant, par personne
   const aus = new Set(Array.isArray(ausgeschlossen) ? ausgeschlossen.map(clean).filter(Boolean) : []);
   const zeilen = [];
   for (const posten of offenePosten(sim, { tage, kaesten })) {
     const dd = dayDate(week.monday, posten.d);
-    const ctx = ctxFuer(dd);
+    const ctx = mitEntwurf(ctxFuer(dd), plus);
     const befund = kandidatenBefund(sim, posten.d, ctx, { funktion: posten.funktion, adresse: posten.adresse, gewichte });
     const hinten = new Set((befund.nachgereiht && befund.nachgereiht.namen) || []);
     const abgelaufen = new Set(befund.abgelaufen || []);
@@ -154,9 +154,9 @@ export function wochenVorschlag({ week = null, ctxFuer = null, gewichte = null, 
       // Passé derrière faute de titre, ou titre échu : on ne PROPOSE pas
       // quelqu'un que le titre a fait reculer. Il reste dans la liste de
       // l'écran ; ici il est nommé avec sa cause.
-      if (hinten.has(name) || abgelaufen.has(name)) { uebergangen.push({ name, grund: UEBERGANGEN.NACHWEIS }); continue; }
+      if (hinten.has(name) || abgelaufen.has(name)) { uebergangen.push({ name, grund: UEBERGANGEN.NACHWEIS }); continue; } const woche = wochenLast(ctx, name, posten, dd); if (woche != null) { uebergangen.push({ name, grund: UEBERGANGEN.WOCHE, minuten: woche }); continue; }
       const ruhe = posten.von && posten.bis
-        ? ruheFuerAnfrage(sim, posten.d, { name, von: posten.von, bis: posten.bis, funktion: posten.funktion, ort: posten.baustelle })
+        ? ruheFuerAnfrage(sim, posten.d, { name, von: posten.von, bis: posten.bis, funktion: posten.funktion, ort: posten.baustelle }, { einsaetze: basis, vorher: vorherFuer(vorherJe, sim, name, ctx, basis), vorwoche: (ctx && ctx.vorwoche) || null })
         : null;
       if (ruhe && ruhe.verstoss) { uebergangen.push({ name, grund: UEBERGANGEN.RUHE, minuten: ruhe.minuten }); continue; }
       passend.push({ name, fakten: fakten(name, posten, ctx, ruhe) });
@@ -167,13 +167,13 @@ export function wochenVorschlag({ week = null, ctxFuer = null, gewichte = null, 
     if (!erste) {
       offenGrund = !kandidaten.length ? OFFEN_GRUND.NIEMAND_FREI
         : uebergangen.every((u) => u.grund === UEBERGANGEN.NACHWEIS) ? OFFEN_GRUND.KEIN_NACHWEIS
-          : OFFEN_GRUND.RUHE;
+          : uebergangen.every((u) => u.grund === UEBERGANGEN.WOCHE) ? OFFEN_GRUND.WOCHE : OFFEN_GRUND.RUHE;
     } else {
       // Le brouillon se pose sur la COPIE : le poste suivant voit cet homme pris.
       const zelle = sim.blocks[posten.bi].pers[posten.pi].perDay[posten.d];
       zelle.gemeldet = erste.name;
       const m = maByName((ctx && ctx.sd) || {}, erste.name);
-      if (m && m.id) zelle.maId = m.id;
+      if (m && m.id) zelle.maId = m.id; basis = nachSetzen(sim, basis, posten, erste.name, plus, vorherJe);
     }
     zeilen.push({
       ...posten,
@@ -239,10 +239,10 @@ export const VORSCHLAG_SATZ = Object.freeze({
   ruhe_ok: "Ruhezeit eingehalten",
   ruhe_stunden: "{stunden} h Ruhe zur nächsten Schicht",
   uebergangen_nachweis: "ohne gültigen Nachweis für diese Funktion",
-  uebergangen_ruhe: "nur {stunden} h Ruhe",
+  uebergangen_ruhe: "nur {stunden} h Ruhe", uebergangen_woche: "schon {stunden} h in dieser Woche (höchstens 60 h)",
   offen_niemand_frei: "Niemand ist an diesem Tag frei.",
   offen_kein_nachweis: "Niemand mit gültigem Nachweis für diese Funktion ist frei.",
-  offen_ruhe: "Wer frei ist, hätte zu wenig Ruhezeit.",
+  offen_ruhe: "Wer frei ist, hätte zu wenig Ruhezeit.", offen_woche: "Wer frei ist, käme über 60 h in dieser Woche.",
   gesperrt: "{zahl} Personen schließt die Planungsregel aus.",
 });
 
@@ -268,13 +268,68 @@ export function vorschlagGruende(f, t = (x) => x) {
 /** Pourquoi un candidat est passé. */
 export function uebergangenText(u, t = (x) => x) {
   if (!u) return "";
-  if (u.grund === UEBERGANGEN.RUHE) return fuellen(t(VORSCHLAG_SATZ.uebergangen_ruhe), { stunden: stunden(u.minuten || 0) });
+  if (u.grund === UEBERGANGEN.RUHE) return fuellen(t(VORSCHLAG_SATZ.uebergangen_ruhe), { stunden: stunden(u.minuten || 0) }); if (u.grund === UEBERGANGEN.WOCHE) return fuellen(t(VORSCHLAG_SATZ.uebergangen_woche), { stunden: stunden(u.minuten || 0) });
   return t(VORSCHLAG_SATZ.uebergangen_nachweis);
 }
 
 /** Pourquoi un poste reste vide. */
 export function offenText(z, t = (x) => x) {
   if (!z || !z.offenGrund) return "";
-  const k = { [OFFEN_GRUND.NIEMAND_FREI]: "offen_niemand_frei", [OFFEN_GRUND.KEIN_NACHWEIS]: "offen_kein_nachweis", [OFFEN_GRUND.RUHE]: "offen_ruhe" }[z.offenGrund];
+  const k = { [OFFEN_GRUND.NIEMAND_FREI]: "offen_niemand_frei", [OFFEN_GRUND.KEIN_NACHWEIS]: "offen_kein_nachweis", [OFFEN_GRUND.RUHE]: "offen_ruhe", [OFFEN_GRUND.WOCHE]: "offen_woche" }[z.offenGrund];
   return t(VORSCHLAG_SATZ[k]);
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 — LE BROUILLON COMPTE CE QU'IL A DÉJÀ POSÉ.
+//
+//  Mesuré (audit Wochenplan) : sept jours ouverts « 150 SA », la même
+//  personne proposée les sept jours (56 h) — les heures de la semaine et du
+//  mois venaient de la semaine AFFICHÉE, et le brouillon ne les tenait pas à
+//  jour sur sa copie. Et chaque candidat faisait relire DEUX fois tout le plan
+//  à la mesure du repos (80 personnes, 25 Kästen : 10 s ; 300 : 56 s).
+// ------------------------------------------------------------
+
+/** § 3 ArbZG : six jours ouvrés de dix heures au plus. Le brouillon ne
+ *  propose personne au-delà ; l'écran peut toujours planifier à la main. */
+export const WOCHE_MAX_MINUTEN = 60 * 60;
+
+/** Le contexte de l'hôte, avec les minutes que le brouillon a déjà posées. */
+function mitEntwurf(ctx, plus) {
+  if (!ctx || !plus.size) return ctx;
+  const addiert = (karte) => {
+    const out = { ...(karte || {}) };
+    for (const [k, min] of plus) out[k] = (out[k] || 0) + min;
+    return out;
+  };
+  return { ...ctx, wochenMinuten: addiert(ctx.wochenMinuten), monatsMinuten: addiert(ctx.monatsMinuten) };
+}
+
+/** Les minutes de la semaine si ce poste les porte au-delà de la limite,
+ *  sinon `null`. Sans horaire lisible, rien n'est compté. */
+function wochenLast(ctx, name, posten, dd) {
+  if (!ctx || !posten.von || !posten.bis) return null;
+  const schon = (ctx.wochenMinuten || {})[namensSchluessel(name)] || 0;
+  const neu = netMinutes(posten.von, posten.bis, dd) || 0;
+  return schon + neu > WOCHE_MAX_MINUTEN ? schon : null;
+}
+
+/** La mesure du repos d'AVANT pour une personne, sur la copie telle qu'elle
+ *  est : gardée tant qu'on ne lui pose rien. */
+function vorherFuer(cache, sim, name, ctx, basis) {
+  const vw = (ctx && ctx.vorwoche) || null;
+  if (!cache.has(name)) cache.set(name, arbzgMessung(sim, name, vw, { einsaetze: basis }));
+  return cache.get(name);
+}
+
+/** Après avoir posé `name` : les Einsätze du SEUL Kasten touché sont relus,
+ *  ses minutes s'ajoutent, sa mesure du repos est oubliée. */
+function nachSetzen(sim, basis, posten, name, plus, vorherJe) {
+  const nur = new Array(posten.bi);
+  nur.push(sim.blocks[posten.bi]);
+  const frisch = weekEinsaetze({ ...sim, blocks: nur });
+  const e = frisch.find((x) => x.tag === posten.d && x.pi === posten.pi);
+  const k = namensSchluessel(name);
+  if (e && e.net) plus.set(k, (plus.get(k) || 0) + e.net);
+  vorherJe.delete(name);
+  return basis.filter((x) => x.block !== posten.bi).concat(frisch);
 }

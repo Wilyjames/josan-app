@@ -7870,7 +7870,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const tuer=(ma,dd,funktion,name,zweitfunktion="")=>darfEingeplantWerden(ma,{datum:dd,funktion,name,zweitfunktion},tuerKontext);
   const tuerFuerName=(name,dd,funktion,zweitfunktion="")=>tuer(personDerZelle(data.stammdaten,{gemeldet:name}).ma,dd,funktion,name,zweitfunktion);
   const assistCtx=(dd)=>({stammdaten:data.stammdaten,sd:data.stammdaten,noten,
-    monatsMinuten:monthH,wochenMinuten:weekH,qualis,arbzg,namen:maNames,abwesenheiten:abs,
+    monatsMinuten:monthH,wochenMinuten:weekH,qualis,arbzg,namen:maNames,abwesenheiten:abs,vorwoche:vorwocheVon(data.weeks,week),   // 27.10.2026 : la semaine précédente — le brouillon mesure le repos du dimanche soir au lundi matin
     verfuegbar:(n)=>verfAmTag(n,dd),
     // AUDIT 06.08 (JOSAN-P1-032) — `schulungen` n'était JAMAIS transmis :
     // `freieKandidaten` teste `schulungen && inSchulung(...)`, donc le verrou

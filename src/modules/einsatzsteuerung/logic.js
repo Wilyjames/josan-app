@@ -777,8 +777,8 @@ export function expiredCerts(qualis, name, dd, maId = "", { nurId = false } = {}
   // `mid` VIDE ne matche rien : sinon un certificat sans identifiant serait
   // attribue a quiconque appelle sans identifiant. Trou trouve par le banc
   // F4 de n155 — la correction ne doit pas devenir une passoire.
-  return qualis.filter((q) => q && ((mid && q.maId === mid) || (id && q.maId === id))
-    && q.ablauf && String(q.ablauf) < today)
+  const meine = qualis.filter((q) => q && ((mid && q.maId === mid) || (id && q.maId === id))); const scheinName = (q) => String(q.name || "").trim().toLowerCase(); const erneuert = new Set(meine.filter((q) => !q.ablauf || String(q.ablauf) >= today).map(scheinName));   // 27.10.2026 : un Schein RENOUVELÉ s'ajoute (qualisMit) — l'ancien, échu, ne dit plus « abgelaufen » quand un titre du même nom est valide
+  return meine.filter((q) => q.ablauf && String(q.ablauf) < today && !erneuert.has(scheinName(q)))
     .map((q) => q.name || "Zertifikat");
 }
 

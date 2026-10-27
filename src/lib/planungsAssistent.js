@@ -566,8 +566,8 @@ function rangliste(frei, ctx, { datum, tag, funktion, adresse, alleZeigen, gewic
   // personne ne choisit de strategie. C'est la meme precaution qu'a
   // l'introduction du parametre : une option qui change le tri par defaut
   // change des decisions deja prises, sans que personne l'ait demande.
-  const sortiert = frei.slice().sort((a, b) => kandidatScore(b, ctx, { datum, tag, funktion, adresse, gewichte })
-    - kandidatScore(a, ctx, { datum, tag, funktion, adresse, gewichte }));
+  const punkte = new Map(frei.map((n) => [n, kandidatScore(n, ctx, { datum, tag, funktion, adresse, gewichte })]));   // 27.10.2026 : chaque score UNE fois (le tri en recalculait deux par comparaison : n·log n appels, mesuré 110–340 ms par rendu)
+  const sortiert = frei.slice().sort((a, b) => punkte.get(b) - punkte.get(a));
   if (alleZeigen || !funktion) return sortiert;
   // Deux étages, un seul parcours, ordre stable à l'intérieur de chacun. Si
   // PERSONNE n'a le titre enregistré, `mit` est vide et le résultat est
