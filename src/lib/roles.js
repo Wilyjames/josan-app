@@ -1371,7 +1371,7 @@ export const SCHREIB_BEREICHE = {
   // ------------------------------------------------------------
   anschlaege: { label: "Schwarzes Brett (Aushänge)",
     standard: ["master", "chefin", "teamleiter", "einsatzleiter", "material", "unterkunft", "verwaltung", "projektmanager"] },
-  kosten: { label: "Kosten-Zuordnung", standard: ["master", "chefin", "statistiker"] },
+  kosten: { label: "Kosten-Zuordnung", standard: ["master", "chefin", "statistiker"] }, lohnkosten_ablage: { label: "Lohnkosten-Ablage (Statistik)", standard: ["master", "chefin", "lohn"] },   // 27.10.2026 R3.3 Inhaber-Entscheid : l agregat state:lohnkosten par son droit nomme (migration 20261029140000)
   entscheidung: { label: "Entscheidungen umsetzen", standard: ["master", "chefin", "teamleiter"] },
   // ------------------------------------------------------------
   //  23.09.2026 · BLOC BE, OBJECTIF 100 % — PROPOSER N EST PAS TRANCHER. LE

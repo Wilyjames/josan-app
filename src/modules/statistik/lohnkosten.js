@@ -195,7 +195,9 @@ const _lohnkostenRepositoryRoh = {
 };
 // 17.09.2026 — domaine `kosten` (Kosten-Zuordnung), celui de l'ecran qui
 // depose cet agregat (StatistikBereich.jsx:320).
-export const lohnkostenRepository = mitWache(_lohnkostenRepositoryRoh, torWache("kosten"), { nurLesen: ["liste"] });
+// 27.10.2026 R3.3 Inhaber-Entscheid : le dépôt a son PROPRE droit (`schreiben.lohnkosten_ablage` :
+// master, chefin, lohn) — plus celui de la Kosten-Zuordnung, qui refusait la rôle lohn.
+export const lohnkostenRepository = mitWache(_lohnkostenRepositoryRoh, torWache("lohnkosten_ablage"), { nurLesen: ["liste"] });
 
 /** R3.3 Etappe 2 (1) — LE DÉPÔT NE SE TAIT PLUS. Il rend `{ geschrieben, fehler }`
  *  et ne jette jamais : un refus (garde `kosten`, réseau) devient un MOT que

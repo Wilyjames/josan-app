@@ -17,12 +17,19 @@ const ICI = dirname(fileURLToPath(import.meta.url));
 beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); });
 
 describe("R3.3 E2 (1) — die verweigerte Lohn-Ablage wird gemeldet", () => {
-  it("lohnkostenAblegen rendert den Grund statt zu werfen (Rolle lohn)", async () => {
+  // 27.10.2026 R3.3 Inhaber-Entscheid (schreiben.lohnkosten_ablage) : die Rolle lohn legt jetzt ab ;
+  // der sichtbare Fehler wird an einer Rolle OHNE das Recht geprüft (statistiker).
+  it("lohnkostenAblegen rendert den Grund statt zu werfen (Rolle ohne Recht: statistiker)", async () => {
     expect(typeof lk.lohnkostenAblegen).toBe("function");
-    setVerlaufAkteur({ name: "Lohnbüro", rolle: "Lohn", drole: "lohn" });
+    setVerlaufAkteur({ name: "Statistik", rolle: "Statistiker", drole: "statistiker" });
     const r = await lk.lohnkostenAblegen("2026-10", { A: 10000 });
     expect(r.geschrieben).toBe(false);
     expect(r.fehler).toMatch(/Berechtigung/);
+  });
+  it("Lohn legt ab (Inhaber-Entscheid 27.10.2026)", async () => {
+    setVerlaufAkteur({ name: "Lohnbüro", rolle: "Lohn", drole: "lohn" });
+    const r = await lk.lohnkostenAblegen("2026-10", { A: 10000 });
+    expect(r.geschrieben).toBe(true);
   });
   it("Geschäftsführung legt ab", async () => {
     setVerlaufAkteur({ name: "Chefin", rolle: "GF", drole: "chefin" });
