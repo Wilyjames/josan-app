@@ -400,6 +400,8 @@ export const KV_SPIEGEL = Object.freeze({
   tankbelegzuordnung: { quelle: "kv:state:tankbelegzuordnung", tabelle: "kraftstoff_kv_eintraege", migration: "20261027020600_kvs_kraftstoff.sql" },
   antraege: { quelle: "kv:state:antraege", tabelle: "antraege_kv_eintraege", migration: "20261027020700_kvs_antraege.sql" },
   sonstige_antraege: { quelle: "kv:state:sonstige_antraege", tabelle: "antraege_kv_eintraege", migration: "20261027020700_kvs_antraege.sql" },
+  personalakte: { quelle: "kv:state:personalakte", tabelle: "personalakte_kv_dokumente + medizinisch_zugriffe", migration: "20261027020800_kvs_personalakte.sql" },
+  fuhrpark: { quelle: "kv:state:fuhrpark", tabelle: "fahrzeuge + fuhrpark_kv_eintraege", migration: "20261027020900_kvs_fuhrpark.sql" },
   // ↑ Lot 4 — fin
 });
 

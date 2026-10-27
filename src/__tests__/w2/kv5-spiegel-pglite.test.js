@@ -127,6 +127,40 @@ const FAELLE = [
     b: { antraege: [{ id: "sa1", typ: "vorschuss", mitarbeiterId: "ma1", betrag: 150 }], checkins: [] },
     n: [2, 1], spalte: ["typ", "vorschuss"],
   },
+  {
+    dom: "personalakte", key: "state:personalakte", tabelle: "personalakte_kv_dokumente",
+    zaehle: `select (select count(*) from public.personalakte_kv_dokumente)
+                  + (select count(*) from public.medizinisch_zugriffe where daten is not null) as n`,
+    verfaelsche: "update public.personalakte_kv_dokumente set daten = '{\"faux\":1}' where quelle = $1",
+    a: { dokumente: { d1: { dateiId: "f1", fname: "a.pdf" }, d2: { dateiId: "f2", notiz: "x" } },
+      medizinischZugriffe: [{ id: "mz1", dokumentId: "d1", mitarbeiterId: "ma1", akteur: "Verwaltung", ts: "2026-10-27T08:00:00Z" }] },
+    b: { dokumente: { d1: { dateiId: "f1", fname: "a.pdf", pruefungNotiz: "geprüft" } }, medizinischZugriffe: [] },
+    n: [3, 1], illisible: "[1]",
+    pruefe: async () => {
+      expect(await eins("select dokument_ref, akteur_name from public.medizinisch_zugriffe where source_key = 'state:personalakte|mz1'"))
+        .toMatchObject({ dokument_ref: "d1", akteur_name: "Verwaltung" });
+      expect((await eins("select count(*)::int n from public.ma_dokumente")).n).toBe(0);
+    },
+  },
+  {
+    dom: "fuhrpark", key: "state:fuhrpark", tabelle: "fuhrpark_kv_eintraege",
+    zaehle: `select (select count(*) from public.fuhrpark_kv_eintraege)
+                  + (select count(*) from public.fahrzeuge where daten is not null) as n`,
+    verfaelsche: "update public.fuhrpark_kv_eintraege set daten = '{\"faux\":1}' where quelle = $1",
+    a: { fahrzeuge: [{ id: "fz1", kennzeichen: "KA-AB 1", typ: "bus", verbrauch: 9.5, tuevBis: "2027-03-01", status: "verfuegbar" },
+      { id: "fz2", kennzeichen: "KA-AB 2" }],
+      versicherungen: [{ id: "v1", fahrzeugId: "fz1" }], fuehrerscheine: { ma1: { klasse: "B" } }, einstellungen: { verbrauchBus: 10 },
+      zuordnungen: [], ereignisse: [], kfzKosten: [], protokolle: [], dokumente: [], fahrzeugAnfragen: [] },
+    b: { fahrzeuge: [{ id: "fz1", kennzeichen: "KA-AB 1", typ: "bus", verbrauch: 10, tuevBis: "2027-03-01", status: "werkstatt" }],
+      versicherungen: [{ id: "v1", fahrzeugId: "fz1" }], fuehrerscheine: {}, einstellungen: { verbrauchBus: 10 },
+      zuordnungen: [], ereignisse: [], kfzKosten: [], protokolle: [], dokumente: [], fahrzeugAnfragen: [] },
+    n: [5, 3], illisible: "[1]",
+    pruefe: async () => {
+      expect(await eins("select kennzeichen, typ, verbrauch_l_100km, aktueller_mitarbeiter_id from public.fahrzeuge where source_key = 'fz1'"))
+        .toMatchObject({ kennzeichen: "KA-AB 1", typ: "bus", aktueller_mitarbeiter_id: null });
+      expect((await eins("select count(*)::int n from public.fahrzeug_zuordnungen")).n).toBe(0);
+    },
+  },
 ];
 
 const zeilen = async (f) => {
@@ -211,6 +245,13 @@ describe("Plan KV · lot 5 · le déclencheur et les tables déjà là", () => {
     const z = await q("select status, wer, source_key from public.einsatz_kontrollen where woche_tag = '26.10-01.11.26'");
     expect(z).toHaveLength(1);
     expect(z[0]).toMatchObject({ status: "abgeschlossen", wer: "EL", source_key: "state:elkontrolle|26.10-01.11.26|3|0" });
+  });
+
+  it("fahrzeuge : la ligne du second écrivain (drapeau de recette, même source_key) est reprise, pas doublée", async () => {
+    await db.query(`insert into public.fahrzeuge (kennzeichen, source_key, typ) values ('KA-XY 9', 'fz9', 'auto')`);
+    await kv("state:fuhrpark", { fahrzeuge: [{ id: "fz1", kennzeichen: "KA-AB 1", typ: "bus" }, { id: "fz9", kennzeichen: "KA-XY 99", typ: "auto" }] });
+    const z = await q("select kennzeichen, daten is not null as gespiegelt from public.fahrzeuge where source_key = 'fz9'");
+    expect(z).toEqual([{ kennzeichen: "KA-XY 99", gespiegelt: true }]);
   });
 
   it("une ligne d'une autre voie n'est jamais effacée par le miroir", async () => {
