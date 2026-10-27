@@ -3082,14 +3082,8 @@ td.red,td.red b{color:${C.red}}
        700, a droite, en chiffres tabulaires ; la sous-ligne ne compte plus que les positions.
    Et sous 820 px, ou l'en-tete disparait, chaque cellule dit son nom par data-l ; sous 640 px la
    ligne s'empile en une seule colonne. */
-/* 27.10.2026 (capture de Wilfrid) — LES COLONNES NE BOUGENT PLUS D'UNE LIGNE A L'AUTRE. Chaque
-   .ki-zeile est sa PROPRE grille : la colonne « Status » en `auto` et « Betrag » en
-   `minmax(96px,auto)` prenaient la largeur de leur contenu, ligne par ligne. La ligne qui portait
-   la pastille « 2× eigene Regel » elargissait donc son Status et retrecissait son selecteur, qui
-   sortait de l'alignement des huit autres. Les deux colonnes ont maintenant une largeur fixe,
-   la meme pour l'en-tete et toutes les lignes. */
 .ki-tabelle{background:${C.card};border:1px solid ${C.line};border-radius:12px;box-shadow:var(--sh);overflow:hidden}
-.ki-kopf,.ki-zeile{display:grid;grid-template-columns:minmax(160px,1.3fr) minmax(176px,1.2fr) 150px minmax(128px,.9fr) 128px;gap:12px;align-items:center;padding:10px 14px}
+.ki-kopf,.ki-zeile{display:grid;grid-template-columns:minmax(160px,1.3fr) minmax(176px,1.2fr) 150px minmax(128px,.9fr) 128px;gap:12px;align-items:center;padding:10px 14px}   /* 27.10.2026 : Status 150px et Betrag 128px FIXES — chaque .ki-zeile est sa propre grille, `auto` faisait sauter les colonnes d'une ligne a l'autre */
 .ki-kopf{font-size:var(--fs-xxs);font-weight:600;text-transform:uppercase;color:var(--tx-muted);background:${C.lineSoft};border-bottom:1px solid ${C.line}}
 .ki-kopf>span:nth-child(4),.ki-kopf>span:nth-child(5){text-align:right}
 .ki-zeile{border-top:1px solid ${C.line}}
