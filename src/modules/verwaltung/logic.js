@@ -9,7 +9,7 @@
 //    · kosten_positionen / schulungen / urlaub_konto
 //  Aucune I/O ici — le repository (kv/tables) branche ces fonctions.
 // ============================================================
-import { clean, gleicherName } from "../../lib/format.js";
+import { clean, gleicherName } from "../../lib/format.js"; import { antragGehoertZu } from "./antragZuordnung.js";
 import { isoDay, berlinDatum } from "../../lib/dates.js";
 // 11.09.2026 — le blocage est PRO FUNKTION : la comparaison des fonctions
 // passe par le catalogue officiel, jamais par une égalité de chaînes (« 375 »,
@@ -1160,7 +1160,7 @@ export function belegteTageAusFakten({ ma, antraege = [], buero = [], schulungen
     // `Genommen 2026` remontait de 2 à 5 jours et la puce
     // « GEBUCHT 5 · −3 VERDRÄNGT » s'éteignait. C'est le n°235 ressuscité par
     // une espace — un solde de congés faux, donc de l'argent.
-    if (!a || !abwesenheitInKraft(a) || !gleicherName(a.name, ma.name)) continue;
+    if (!a || !abwesenheitInKraft(a) || !antragGehoertZu(a, ma)) continue;   // r33 (V3) : l identifiant d abord, le nom en repli
     const kuerzel = a.typ === "krank" ? "Krank" : a.typ === "urlaub" ? "Urlaub" : null;
     if (!kuerzel || (a.typ === "krank" && !krankVerdraengtUrlaub(a))) continue;   // 27.10.2026 (R3.2) : le jour revient au compte AVEC l'AU (§ 9 BUrlG)
     for (const t of urlaubstageListe(a.von, a.bis)) liste.push({ datum: t, kuerzel });
@@ -1208,7 +1208,7 @@ export function gebuchteUrlaubstage(konto) {
 export function verdraengteUrlaubstage(konto, belegtDurch) {
   const b = belegtDurch || {};
   const out = [];
-  for (const tag of gebuchteUrlaubstage(konto)) {
+  for (const tag of gebuchteUrlaubstage(konto).filter((t) => t.slice(0, 4) === String(+(konto && konto.jahr) || new Date().getFullYear()))) {   // r33 (V1) : seuls les jours de l ANNÉE DU COMPTE se rendent à ce compte — un Krank de 2026 ne rend rien au droit de 2027
     const kat = b[tag];
     if (kat && kat !== "Urlaub") out.push({ tag, statt: kat });
   }

@@ -16,7 +16,7 @@ import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository } from "../notifications/repository.js";
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { eigeneAntwortPruefen } from "./antwortIdentitaet.js";
 import { logEreignis, ohneWarten, verlaufListe, verlaufAkteur } from "../../lib/verlauf.js";
 import {
   stellungnahmeFehler, verursacherEreignis, puenktlichkeitDelta, SCHULD_STATUS,
@@ -1112,7 +1112,7 @@ const _notationRepositoryRoh = {
    *  La décision, elle, se rejuge par le même geste — comme la Schuldfrage. */
   async ereignisEntscheiden(a) { maSperre(); return kv.ereignisEntscheiden(a); },
   async stellungnahmeSpeichern(a) { maSperre(); return kv.stellungnahmeSpeichern(a); },
-  async stellungnahmeAntworten(a) { return kv.stellungnahmeAntworten(a); },
+  async stellungnahmeAntworten(a) { await eigeneAntwortPruefen(a); return kv.stellungnahmeAntworten(a); },   // R33 E3 : le compte Mitarbeiter ne répond que pour lui-même (antwortIdentitaet.js)
   // 05.09.2026 (ÉCART ABBILDUNG) — la LECTURE ÉTROITE du téléphone : ce que
   // le Mitarbeiter a le droit de voir de son affaire, et pas un champ de plus
   // (n°32). Déclarée `nurLesen` plus bas : elle n'écrit rien, elle ne doit

@@ -941,7 +941,7 @@ const _dokumentationRepositoryRoh = {
    *  trace. Un refus dit son motif. */
   async regelnSpeichern({ schwellen: werte = {}, drole = null, akteur = null } = {}) {
     // r33 : le droit nommé `sonder.doku_schwellen` (role_permissions), plus une liste écrite ici.
-    if (!hatRecht("sonder.doku_schwellen", clean(drole))) throw new Error("Die Schwellen regelt nur, wer das Recht „Dokumentation: Schwellen regeln“ trägt (Standard: Geschäftsführung und Administrator)");
+    if (!hatRecht("sonder.doku_schwellen", clean(drole))) throw new Error("Nur Geschäftsführung und Administrator dürfen die Schwellen regeln");
     const fehler = schwellenFehler(werte);
     if (fehler) throw new Error(fehler);
     // 16.10.2026 · BUGS-947 S118-4 — LIRE, FONDRE, ÉCRIRE, SANS FILE. Deux
