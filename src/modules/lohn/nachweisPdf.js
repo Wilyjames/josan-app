@@ -24,7 +24,7 @@
 //  Bloc 29 (Wortlaut 50) : le Mitarbeiter-Verlauf télécharge le MÊME
 //  gabarit — nachweisVerlaufPdfErzeugen rend UNE page de Vorlage par mois.
 // ============================================================
-import { nachweisVorlageDaten, leereVorlageDaten, vmaLabel, mindestLabel } from "./nachweisVorlage.js"; import { tt } from "../../i18n.js"; // T5 #13 : la phrase « Istzeit fehlt » du feuillet
+import { nachweisVorlageDaten, leereVorlageDaten, vmaLabel, mindestLabel } from "./nachweisVorlage.js"; import { tt } from "../../i18n.js"; import { winAnsiSchuetzen } from "../../lib/export/winansi.js"; // T5 #13 : la phrase « Istzeit fehlt » du feuillet
 
 const hex = (h) => {
   const m = String(h || "").replace("#", "");
@@ -349,7 +349,7 @@ function zeichneSeite(doc, autoTable, d) {
 async function neuesDok() {
   const { jsPDF } = await import("jspdf");
   const atm = await import("jspdf-autotable");
-  return { doc: new jsPDF({ orientation: "portrait", unit: "pt", format: "a4" }),
+  return { doc: winAnsiSchuetzen(new jsPDF({ orientation: "portrait", unit: "pt", format: "a4" })), // R34 : WinAnsi
     autoTable: atm.default || atm.autoTable };
 }
 

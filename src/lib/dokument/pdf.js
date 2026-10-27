@@ -54,7 +54,7 @@ import { FARBEN, FIRMA, LOGO_GOLD, rgb, exJetzt } from "../export/brand.js";
 import { ZU_ERGAENZEN_TEXT, feldText, offeneErgaenzungen, normDokument } from "./objekt.js";
 // 08.10.2026 · Wortlaut 451 : la Checkliste et la Baustellenkontrolle sortent sur
 // l'original seul, sans feuille annexe, et jamais sur la feuille de la maison.
-import { nurOriginalGabarit, KEIN_ORIGINAL_TEXT } from "./nurOriginal.js";
+import { nurOriginalGabarit, KEIN_ORIGINAL_TEXT } from "./nurOriginal.js"; import { winAnsiSchuetzen } from "../export/winansi.js";
 
 // Toutes les mesures en points (unité jsPDF « pt »), A4 = 595 × 842.
 export const RAND = 38;
@@ -221,7 +221,7 @@ export async function messeDokumentPdf(gabarit, dokument, opt = {}) {
   const querformat = opt.querformat == null ? !!G.querformat : !!opt.querformat;
 
   const { jsPDF } = await import("jspdf");
-  const doc = new jsPDF({ orientation: querformat ? "landscape" : "portrait", unit: "pt", format: "a4" });
+  const doc = winAnsiSchuetzen(new jsPDF({ orientation: querformat ? "landscape" : "portrait", unit: "pt", format: "a4" })); // R34 : WinAnsi
   const W = doc.internal.pageSize.getWidth();
   const H = doc.internal.pageSize.getHeight();
   const inhaltW = W - 2 * RAND;
@@ -635,7 +635,7 @@ export async function baueDokumentPdf(gabarit, dokument, opt = {}) {
   plan.erstelltAm = txt(opt.erstelltAm) || exJetzt();
 
   const { jsPDF } = await import("jspdf");
-  const doc = new jsPDF({ orientation: plan.querformat ? "landscape" : "portrait", unit: "pt", format: "a4" });
+  const doc = winAnsiSchuetzen(new jsPDF({ orientation: plan.querformat ? "landscape" : "portrait", unit: "pt", format: "a4" })); // R34 : WinAnsi
   for (let s = 2; s <= plan.seiten; s++) doc.addPage();
 
   let logoBild = null;
