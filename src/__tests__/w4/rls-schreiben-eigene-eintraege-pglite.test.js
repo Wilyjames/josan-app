@@ -293,7 +293,7 @@ describe("garde-fous généraux", () => {
 
 describe("ROUGE sans la migration", () => {
   it("le MA remplace la carte entière de state:tankbelegzuordnung", async () => {
-    const roh = await baseAufbauen({ ohne: [MIGRATION] });
+    const roh = await baseAufbauen({ ohne: [MIGRATION, "20261027050000_w4_rls_schreiben_teilrechte.sql"] });
     try {
       await setzen(roh, "state:tankbelegzuordnung", { "bl-b": { baustelleKey: "KW43|1" } });
       expect((await upsert(roh, "anna", "state:tankbelegzuordnung", {})).ok).toBe(true);
