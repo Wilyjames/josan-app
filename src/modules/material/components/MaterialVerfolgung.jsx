@@ -92,7 +92,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   // comportement d'aujourd'hui pour les appelants qui ne le passent pas
   // encore : App.jsx ouvre déjà cet écran aux seuls MATERIAL_SCHREIBT.
   drole = "material", startTab = "uebersicht" }) {
-  const darfIchSchreiben = darfSchreiben("material", drole);
+  const darfIchSchreiben = darfSchreiben("material", drole), transferAus = !darfIchSchreiben;   // R33 : transferAus graut « ⇄ Transferieren » aus (ttTransfer, Dateiende)
   const inventar = useMemo(() => mat.inventar || [], [mat.inventar]);
   const bewegungen = useMemo(() => mat.bewegungen || [], [mat.bewegungen]);
   const rueckgaben = useMemo(() => mat.rueckgaben || [], [mat.rueckgaben]);
@@ -1063,8 +1063,8 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                               option naturelle d'un matériel dehors, après « le faire
                               revenir » et « annuler la sortie ». Il n'existait que dans
                               l'écran de rapport, sous un « ⇄ » sans texte. */}
-                          <button className="btn-ghost sm" data-anker="material-transferieren"
-                            title={tt("Auf eine andere Baustelle transferieren")}
+                          <button className="btn-ghost sm" data-anker="material-transferieren" disabled={transferAus}
+                            title={ttTransfer(transferAus)}
                             onClick={() => setTransfer({ artikelId: o.artikelId, artikel: o.name,
                               von: o.baustelle, max: o.menge, menge: o.menge, nach: "", grund: "",
                               empfaenger: "", zustand: "einsatzbereit", abwGrund: "", foto: null })}>
@@ -1227,8 +1227,8 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                         {g.posten.filter((p) => p.offen > 0).map((p) => (
                           <span key={p.artikelId || p.name} className="kf-chip grau" style={{ fontSize: "var(--fs-xs)" }}>{p.name}: {p.offen}
                             {/* Cahier §8 : transfert d'une Baustelle à l'autre — deux noms + motif. */}
-                            <button className="linkbtn no-print" style={{ marginLeft: 4 }}
-                              title={tt("Auf eine andere Baustelle transferieren")}
+                            <button className="linkbtn no-print" style={{ marginLeft: 4 }} disabled={transferAus}
+                              title={ttTransfer(transferAus)}
                               onClick={() => setTransfer({ artikelId: p.artikelId, artikel: p.name,
                                 von: g.baustelle, max: p.offen, menge: p.offen, nach: "", grund: "",
                                 empfaenger: "", zustand: "einsatzbereit", abwGrund: "", foto: null })}>⇄ {tt("Transferieren")}</button></span>
@@ -1718,4 +1718,11 @@ export function qrKategorieRuf(rufe, mat, kategorie, aktiv, wer, toast = null) {
     .finally(() => { rufe.current.delete(schluessel); });
   rufe.current.set(schluessel, lauf);
   return lauf;
+}
+
+// R33 · 27.10.2026 (Koordinator, Messung Tagesbericht) — « ⇄ Transferieren » ohne
+// schreiben.material : ausgegraut mit Hinweis, wie in der Einsatztabelle, statt
+// den Klick zu schlucken und danach die Ablehnung der Tür zu zeigen.
+function ttTransfer(aus) {
+  return tt(aus ? "Nur lesen — Transferieren braucht das Schreibrecht für Material." : "Auf eine andere Baustelle transferieren");
 }
