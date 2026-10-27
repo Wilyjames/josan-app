@@ -202,6 +202,15 @@ export const CSS_RESPONSIVE_GESAMT = `
  .lohn-tbl>tbody>tr>td:last-child{white-space:normal}
  .lohn-tbl>tbody>tr>td>.hint{white-space:normal;min-width:10em;max-width:16em;margin-left:auto}
 }
+/* 4 · WOCHENPLAN AM TELEFON : die Tür « ＋ Früh ＋ Spät ＋ Nacht ◷ 24 h »
+   jeder Baustellen-Zeile (Wortlaut 400) hatte flex:1 mit Basis 0 in einer
+   umbrechenden Reihe mit sechs weiteren Knöpfen (↑ ↓ Soll Zwilling Zeile
+   Baustelle). Gemessen bei 360 und 390 px : 39 px breit, sichtbar nur
+   « + Früh », der Rest unter overflow:hidden. Sie nimmt jetzt eine eigene
+   volle Zeile ; die anderen Knöpfe brechen darunter um wie bisher. */
+@media (max-width:620px){
+ .wm-band-tun>.wm-schicht-tuer{flex:1 1 100%}
+}
 /* ---- fin (c) ---- */
 
 /* ============================================================
