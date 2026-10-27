@@ -13680,10 +13680,10 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles}){
     .sort((a,b)=>(b.u-a.u)||String(b.last?.ts||"").localeCompare(String(a.last?.ts||""))||a.m.name.localeCompare(b.m.name));
   const thread=msgs.filter(m=>m.maId===sel&&vis(m)).sort((a,b)=>a.ts.localeCompare(b.ts));
   const selMa=mas.find(m=>m.id===sel);
-  useEffect(()=>{if(!sel)return;
+  useEffect(()=>{if(!sel)return;if(mobV!=="thread"&&typeof window!=="undefined"&&typeof window.matchMedia==="function"&&window.matchMedia("(max-width:820px)").matches)return;/* R33 · Etappe 3 : am Telefon zeigt die Listen-Ansicht keinen Faden — nichts als gelesen markieren, was nicht gezeigt wurde */
     if(msgs.some(m=>m.maId===sel&&m.from==="ma"&&!m.rd&&vis(m)))
       setMsgs(p=>(p||[]).map(m=>m.maId===sel&&m.from==="ma"&&vis(m)?{...m,rd:true}:m));
-  },[sel,msgs]);
+  },[sel,msgs,mobV]);
   useEffect(()=>{endRef.current?.scrollIntoView?.({block:"end"});},[thread.length,sel]);
   // 04.09.2026 (20 h 05) — WILFRID : « les profils ne reçoivent pas de
   // notifications centrales quand ils reçoivent les messages ». Le même tort
