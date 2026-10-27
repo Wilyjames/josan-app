@@ -7895,8 +7895,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // W5 (clause 241 ④) : `funktion` vient du FILTRE du panneau quand il est
   // posé, de la première fonction ouverte sinon. Sans cela le filtre ne
   // toucherait que les cartes et pas le classement (⑦ du rapport W4).
-  const befundFor=(bi,d,bAddr)=>kandidatenBefund(week,d,
-    assistCtx(dayDate(week.monday,d)),{funktion:clean(assistFn[`${bi}_${d}`])||offeneFunktion(bi,d),adresse:bAddr,gewichte});
+  const befundJeRender=new Map();const befundFor=(bi,d,bAddr)=>{const fn=clean(assistFn[`${bi}_${d}`])||offeneFunktion(bi,d);const k=`${d}|${fn}|${clean(bAddr)}`;if(!befundJeRender.has(k))befundJeRender.set(k,kandidatenBefund(week,d,   // 27.10.2026 : un calcul par (jour, fonction, adresse) et par rendu — l'en-tête du jour et le Kasten ouvert le demandaient chacun
+    assistCtx(dayDate(week.monday,d)),{funktion:fn,adresse:bAddr,gewichte}));return befundJeRender.get(k);};
   // ============================================================
   //  W5 · 30.09.2026, clause 241 ④ — LE STYLE DE LA MAISON, MÉMOÏSÉ.
   //
