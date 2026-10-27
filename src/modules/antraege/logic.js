@@ -305,17 +305,22 @@ export function statusInfo(status) {
 }
 
 /** Abteilung(en) compétente(s) pour un type (Wortlaut : Tausch→Einsatzleiter,
- *  Vorschuss→GF/Teamleiter). master/teamleiter voient tout en plus. */
+ *  Vorschuss→GF/Lohn depuis le 27.10). master/teamleiter voient tout en plus. */
 // n°96 (06.08) : « c'est la Geschäftsführerin ou le Teamleiter qui tranche
 // pour les Urlaub ou Vorschuss » — le Lohn ne DÉCIDE plus le Vorschuss,
 // il le VOIT (comme la Verwaltung et l'Einsatzplanung).
+// 27.10.2026 — Inhaber (§6.17 ①) : le Vorschuss se décide par la GF et le Lohn
+// seuls ; le Teamleiter le voit sans montant. Côté serveur :
+// antraege.vorschuss_entscheiden (trg_17, 20261027040785).
 export function zustaendigFuer(typ) {
-  return typ === "vorschuss" ? ["chefin", "teamleiter"] : ["einsatzleiter"];
+  return typ === "vorschuss" ? ["chefin", "lohn"] : ["einsatzleiter"];
 }
 
 /** Ce profil traite-t-il ce type d'Antrag ? */
 export function kannBearbeiten(drole, typ) {
-  if (drole === "master" || drole === "teamleiter" || drole === "chefin") return true;
+  if (drole === "master") return true;
+  if (typ === "vorschuss") return zustaendigFuer(typ).includes(drole);
+  if (drole === "teamleiter" || drole === "chefin") return true;
   return zustaendigFuer(typ).includes(drole);
 }
 

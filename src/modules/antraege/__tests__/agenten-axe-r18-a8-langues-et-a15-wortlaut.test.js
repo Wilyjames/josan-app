@@ -274,15 +274,16 @@ describe("R18 · A15 — les clauses du Wortlaut que le geste traverse", () => {
   });
 
   it("CLAUSE ② — 06.08.2026, verbatim : « cest la geschafuhrerin ou le teamleiter qui tranche ou decide pour les urlaub ou vorschuss » « mais tt doit etre visible par ces abteilung (verwaltung einsatzplannung , lohn) »", () => {
-    // TRANCHE : la GF ou le TL, personne d'autre.
-    expect(zustaendigFuer("vorschuss")).toEqual(["chefin", "teamleiter"]);
+    // TRANCHE : pour le Vorschuss, l'Inhaber a remplacé la clause le 27.10.2026
+    // (§6.17 ①) — la GF ou le Lohn, personne d'autre ; le TL le VOIT.
+    expect(zustaendigFuer("vorschuss")).toEqual(["chefin", "lohn"]);
     expect(kannBearbeiten("chefin", "vorschuss")).toBe(true);
-    expect(kannBearbeiten("teamleiter", "vorschuss")).toBe(true);
+    expect(kannBearbeiten("lohn", "vorschuss")).toBe(true);
     expect(kannBearbeiten("verwaltung", "vorschuss"), "la Verwaltung VOIT, elle ne tranche pas").toBe(false);
-    expect(kannBearbeiten("lohn", "vorschuss")).toBe(false);
+    expect(kannBearbeiten("teamleiter", "vorschuss")).toBe(false);
     expect(kannBearbeiten("einsatzleiter", "vorschuss")).toBe(false);
-    // VISIBLE PAR CES ABTEILUNGEN : les trois nommées, sans exception.
-    for (const d of ["verwaltung", "einsatzleiter", "lohn"])
+    // VISIBLE PAR CES ABTEILUNGEN : les trois nommées, sans exception (et le TL).
+    for (const d of ["verwaltung", "einsatzleiter", "lohn", "teamleiter"])
       expect(sichtbarTyp(d, "vorschuss"), d).toBe(true);
   });
 
