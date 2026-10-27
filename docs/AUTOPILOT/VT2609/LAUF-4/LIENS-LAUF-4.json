@@ -1,5 +1,5 @@
 {
-  "erzeugtAm": "2026-10-27T06:07:43.829Z",
+  "erzeugtAm": "2026-10-27T06:10:43.232Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -355,6 +355,50 @@
       "profiles",
       "schichten",
       "zuweisungen"
+     ]
+    },
+    "kv_tabellen_lesen": {
+     "schreibt": [
+      "kv_lese_abweichungen"
+     ],
+     "liest": [
+      "akten",
+      "app_config",
+      "app_state",
+      "app_state_lesematrix",
+      "ausgangsdokumente",
+      "bareme",
+      "bestaetigung_erinnerungen",
+      "dispo_profile",
+      "dokumentationen",
+      "dokumentregister",
+      "dokumentregister_zeiger",
+      "dossiers",
+      "einsatz_kontrollen",
+      "fahrzeuge",
+      "fuhrpark_kv_eintraege",
+      "geo_cache",
+      "ist_zeiten",
+      "kraftstoff_wochen",
+      "kv_lese_form",
+      "kv_lese_quellen",
+      "kv_spiegel_fehler",
+      "lohn_abrechnungsstand",
+      "lohn_klaerungsfaelle",
+      "lohn_konfig",
+      "ma_verfuegbarkeit",
+      "medizinisch_zugriffe",
+      "mitarbeiter",
+      "notification_quittungen",
+      "personalakte_kv_dokumente",
+      "plan_praesenz",
+      "profiles",
+      "psa_quittungen",
+      "role_permissions",
+      "unterkunft_entscheidungen",
+      "unterkunft_kandidaten",
+      "wochenplan_versand",
+      "zeitbefunde"
      ]
     },
     "ln_einreichen": {
@@ -735,7 +779,7 @@
    },
    "serveur": {
     "migrations": "supabase/migrations/*.sql",
-    "fonctions": 462,
+    "fonctions": 475,
     "triggers": 363,
     "note": "les tables écrites par un rpc sont une borne haute statique : les branches et les clauses when des triggers ne sont pas évaluées ; ueberTrigger marque la table atteinte seulement par un trigger"
    },
@@ -781,9 +825,9 @@
     "ouvert": 0,
     "regle": "une fonction à un côté vide reçoit son lien, son geste au Drehbuch, ou une ligne motivée dans EXCLUSIONS-PHASE-B.md ; ouvert = hors classe, ou classée trou-du-releve"
    },
-   "sites": 1731,
+   "sites": 1732,
    "sitesNonResolus": 33,
-   "ecrituresHorsPortes": 82,
+   "ecrituresHorsPortes": 83,
    "rayesSignes": 1,
    "liensSansEcran": 505,
    "liensSansEcranParHypothese": {
@@ -37463,6 +37507,16 @@
       "datei": "src/lib/baustelleCascade.js",
       "zeile": 1577,
       "einheit": "baustelleSidecarsLoeschen"
+     }
+    ]
+   },
+   {
+    "fait": "rpc:kv_tabellen_lesen",
+    "orte": [
+     {
+      "datei": "src/data/kvTabellenLesen.js",
+      "zeile": 49,
+      "einheit": "ueberTabellenLesen"
      }
     ]
    },
