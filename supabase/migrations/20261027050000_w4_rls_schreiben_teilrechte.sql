@@ -21,7 +21,9 @@
 --   tankbeleg_zuordnung  tankbelegzuordnung : une entrée par geste (tankbelegZuordnen)
 --   ln                   tankbelegzuordnung : propositions automatiques (validées par
 --                        les profils du domaine tankbeleg_zuordnung, qui les couvrent)
---   plan                 la cascade de suppression d'une Baustelle
+--   plan                 (le domaine seul, réglé dans l'app : la permission
+--                        baustellen.write irait jusqu'au Teamleiter, que le
+--                        domaine plan ne nomme pas) la cascade de suppression d'une Baustelle
 --                        (lib/baustelleCascade.js) : retire les entrées qui la
 --                        nomment, réindexe baustelleKey/kastenKey/key/schichtKey
 --   Trois paires de la matrice ne servent à AUCUNE porte : (fuelreq, ln),
@@ -194,10 +196,10 @@ begin
   if v_form = 'frei' then
     return null;
   elsif v_form = 'gleich' then
-    return 'dieser Teil wird vom Mitarbeiterkonto nicht verändert';
+    return 'dieser Teil wird hier nicht verändert';
   elsif v_form = 'weg' then
     if public.app_state_ma_leer(v_neu) then return null; end if;
-    return 'dieser Teil wird vom Mitarbeiterkonto nur entfernt';
+    return 'dieser Teil wird hier nur entfernt';
   elsif v_form = 'selbst' then
     if p_id is not null and ((v_neu #>> '{}') = p_id or (v_neu is null and (v_alt #>> '{}') = p_id)) then
       return null;
@@ -208,7 +210,7 @@ begin
                 where w.x = coalesce(v_neu, 'null'::jsonb)) then
       return null;
     end if;
-    return 'dieser Wert wird vom Mitarbeiterkonto nicht gesetzt';
+    return 'dieser Wert ist hier nicht erlaubt';
 
   elsif v_form = 'oder' then
     for v_r2 in select x from jsonb_array_elements(coalesce(p_regel -> 'regeln', '[]'::jsonb)) x loop
@@ -249,13 +251,13 @@ begin
       -- une entrée AJOUTÉE
       if v_a is null then
         if coalesce((p_regel ->> 'kein_neu')::boolean, false) then
-          return 'neuer Eintrag wird vom Mitarbeiterkonto nicht angelegt';
+          return 'neuer Eintrag wird hier nicht angelegt';
         end if;
         if public.app_state_ma_eintrag_eigen(case when p_regel ? 'neu' then p_regel -> 'neu' else p_regel -> 'eigen' end,
                                              v_b, p_id, p_name, p_ctx) then
           continue;
         end if;
-        return 'neuer Eintrag gehört nicht zum eigenen Konto';
+        return 'neuer Eintrag gehört nicht zum eigenen Bereich';
       end if;
       -- une entrée RETIRÉE
       if v_b is null then
@@ -382,11 +384,59 @@ begin
          select 1 from jsonb_array_elements(coalesce(v_neu, '[]'::jsonb)) b(e)
           where not exists (select 1 from jsonb_array_elements(coalesce(v_alt, '[]'::jsonb)) a(e) where a.e = b.e)
             and not public.app_state_ma_eintrag_eigen(p_regel -> 'eigen', b.e, p_id, p_name, p_ctx)) then
-      return 'neuer Eintrag gehört nicht zum eigenen Konto';
+      return 'neuer Eintrag gehört nicht zum eigenen Bereich';
     end if;
     return null;
   end if;
   return 'unbekannte Regel';
+end $function$;
+
+-- 'ohne_praefix:<modèle>' : la clé de carte NE commence PAS par le modèle.
+create or replace function public.app_state_ma_schluessel_eigen(p_pruef text, p_k text, p_id text, p_name text, p_ctx jsonb)
+returns boolean
+language plpgsql
+stable
+security definer
+set search_path to 'public', 'pg_temp'
+as $function$
+declare
+  v_art    text := split_part(p_pruef, ':', 1);
+  v_modell text := substr(p_pruef, length(split_part(p_pruef, ':', 1)) + 2);
+  v_teile  text[];
+  v_n      int;
+begin
+  if p_k is null or p_pruef is null then return false; end if;
+  if v_art in ('gleich', 'praefix', 'ohne_praefix', 'endet') then
+    if (strpos(v_modell, '{id}') > 0 and p_id is null) or (strpos(v_modell, '{name}') > 0 and p_name is null) then
+      return false;
+    end if;
+    v_modell := replace(replace(v_modell, '{id}', coalesce(p_id, '')), '{name}', coalesce(p_name, ''));
+    if v_art = 'gleich'  then return p_k = v_modell; end if;
+    if v_art = 'praefix' then return left(p_k, length(v_modell)) = v_modell; end if;
+    if v_art = 'ohne_praefix' then return left(p_k, length(v_modell)) <> v_modell; end if;
+    -- conf/conf2 : « <tag>_<nom> », le nom comparé comme namensSchluessel
+    return length(p_k) > length(v_modell)
+       and public.app_state_ma_namensschluessel(substr(p_k, strpos(p_k, '_') + 1)) = substr(v_modell, 2)
+       and left(v_modell, 1) = '_';
+  elsif v_art in ('schicht', 'schicht_team') then
+    v_teile := string_to_array(p_k, '_');
+    v_n := coalesce(array_length(v_teile, 1), 0);
+    if v_n < 4 or v_teile[v_n] !~ '^\d+$' or v_teile[v_n - 1] !~ '^\d+$' or v_teile[v_n - 2] !~ '^\d+$' then
+      return false;
+    end if;
+    return public.app_state_ma_zelle_eigen(array_to_string(v_teile[1:v_n - 3], '_'),
+             v_teile[v_n - 2]::int, v_teile[v_n - 1]::int,
+             case when v_art = 'schicht' then v_teile[v_n]::int end, p_id, p_name);
+  elsif v_art = 'blocktag' then
+    v_teile := string_to_array(p_k, '|');
+    if coalesce(array_length(v_teile, 1), 0) <> 3 or v_teile[2] !~ '^\d+$' or v_teile[3] !~ '^\d+$' then
+      return false;
+    end if;
+    return public.app_state_ma_zelle_eigen(v_teile[1], v_teile[2]::int, v_teile[3]::int, null, p_id, p_name);
+  elsif v_art = 'tankbeleg' then
+    return public.app_state_ma_tankbeleg_eigen(p_k, p_id, null);
+  end if;
+  return false;
 end $function$;
 
 -- -----------------------------------------------------------------------------
@@ -450,6 +500,10 @@ begin
     v_gruende := v_gruende || case when v_gruende = '' then '' else ' / ' end || v_r.bereich || ': ' || v_grund;
   end loop;
   if not v_gehalten then
+    -- hors session Dispo (aucun profil de la Disposition) et sans permission
+    -- nommée qui tienne une part : la base se tait, comme la matrice
+    -- (app_state_matrix_urteil, torwache.js:71-77).
+    if v_drole is null then return new; end if;
     raise exception 'Keine Berechtigung — kein Schreibbereich für %', v_gk using errcode = '42501';
   end if;
   raise exception 'Keine Berechtigung — dieser Teil von % gehört nicht zum eigenen Schreibbereich (%)', v_gk, v_gruende
@@ -485,7 +539,7 @@ insert into public.app_state_teilrecht (grundschluessel, bereich, recht, regel, 
      {"form":"liste","kein_neu":true,"kein_weg":true,
       "fremd":{"form":"objekt","rest":{"form":"gleich"},"teile":{"dateiId":{"form":"weg"},"dateiGeloescht":{"form":"frei"},"dateiPapierkorb":{"form":"frei"}}}}]}}}',
  'Le Postfach : Beleg direct (sans transaction) depose ou mis a la corbeille ; fichier detache d un Beleg (tankbelegDirektAnlegen/Loeschen, tankbelegDateiLoeschen).'),
-('state:fuelreq', 'plan', 'baustellen.write',
+('state:fuelreq', 'plan', null,
  '{"form":"objekt","teile":{
    "anfragen":{"$ref":"kaskade"},"transaktionen":{"$ref":"kaskade"},"belege":{"$ref":"kaskade"},"bewegungen":{"$ref":"kaskade"},
    "chats":{"$ref":"kaskade"},"rueckzahlungen":{"$ref":"kaskade"},"lohnabzuege":{"$ref":"kaskade"},"belegverluste":{"$ref":"kaskade"}},
@@ -500,7 +554,7 @@ insert into public.app_state_teilrecht (grundschluessel, bereich, recht, regel, 
 ('state:tankbelegzuordnung', 'dateien', 'dateien.write',
  '{"form":"karte","max":1,"wert":{"form":"frei"}}',
  'Le Postfach : une attribution posee ou retiree par geste (tankbelegMehrfachZuordnen, tankbelegAufheben).'),
-('state:tankbelegzuordnung', 'plan', 'baustellen.write',
+('state:tankbelegzuordnung', 'plan', null,
  '{"form":"karte","wert":{"form":"oder","regeln":[
    {"form":"objekt","rest":{"form":"gleich"},"teile":{"baustelleKey":{"form":"frei"},"kastenKey":{"form":"frei"},"key":{"form":"frei"},"schichtKey":{"form":"frei"}}},
    {"form":"weg"}]}}',
@@ -513,3 +567,94 @@ update public.app_state_teilrecht
    set regel = replace(regel::text, '{"$ref": "kaskade"}',
      '{"form":"liste","kein_neu":true,"weg":"baustellenbezug","fremd":{"form":"objekt","rest":{"form":"gleich"},"teile":{"baustelleKey":{"form":"frei"},"kastenKey":{"form":"frei"},"key":{"form":"frei"},"schichtKey":{"form":"frei"}}}}')::jsonb
  where regel::text like '%"$ref": "kaskade"%';
+
+-- -----------------------------------------------------------------------------
+-- 2b — LES AUTRES CLÉS PARTAGÉES dont la part de chaque domaine se lit
+-- (inventaire : docs/W4-RLS-SCHREIBEN.md). Pour chacune, la restauration de
+-- sauvegarde et la sortie d'usine (config.write : Geschäftsführung,
+-- Administrator) gardent la clé entière.
+-- Pas ici, et dit : app:stammdaten, state:antraege, state:qualis, state:ln,
+-- state:rechnungzuordnung — des écrans historiques sans porte y réécrivent la
+-- valeur ENTIÈRE pour plusieurs profils ; une part par domaine n'y existe pas.
+-- -----------------------------------------------------------------------------
+insert into public.app_state_teilrecht (grundschluessel, bereich, recht, regel, notiz) values
+('state:dokumentationen', 'dokumentation', 'dokumentation.write',
+ '{"form":"objekt","rest":{"form":"weg"},"teile":{
+   "eintraege":{"form":"liste","nur_neu":true,"neu":"immer","kein_weg":true,"weg":"ohne:id"},
+   "zaehler":{"form":"karte","schluessel":"ohne_praefix:akte|"}}}',
+ 'Archiver un document (archivieren) : une entree ajoutee, son compteur ; normArchiv retire le reste.'),
+('state:dokumentationen', 'projekte', 'projekte.write',
+ '{"form":"objekt","rest":{"form":"weg"},"teile":{
+   "eintraege":{"form":"liste","kein_neu":true,"kein_weg":true,"weg":"ohne:id"},
+   "zaehler":{"form":"karte","schluessel":"praefix:akte|"}}}',
+ 'Les Akten (akteZaehlerSchreiben) : seulement les compteurs akte|*.'),
+('state:dokumentationen', 'sicherung', 'config.write', '{"form":"frei"}',
+ 'Restauration / sortie d usine.'),
+
+('state:lnklaerung', 'ln', 'ln.bearbeiten', '{"form":"frei"}',
+ 'LN-Management : poser une question, trancher (fragen, abschliessen).'),
+('state:lnklaerung', 'durchfuehrung', 'ln.klaerung.antworten',
+ '{"form":"liste","kein_neu":true,"kein_weg":true,"fremd":{"form":"objekt","rest":{"form":"gleich"},"teile":{
+   "antwort":{"form":"frei"},"antwortVon":{"form":"frei"},"antwortTs":{"form":"frei"},
+   "status":{"form":"wert_in","werte":["beantwortet"]}}}}',
+ 'L Einsatzleitung repond a une question (antworten), et rien d autre.'),
+('state:lnklaerung', 'plan', null,
+ '{"form":"liste","kein_neu":true,"weg":"immer","fremd":{"form":"objekt","rest":{"form":"gleich"},"teile":{
+   "ref":{"form":"objekt","rest":{"form":"gleich"},"teile":{"bi":{"form":"frei"}}}}}}',
+ 'Cascade de Baustelle : retirer une question, reindexer ref.bi.'),
+('state:lnklaerung', 'sicherung', 'config.write', '{"form":"frei"}',
+ 'Restauration / sortie d usine.'),
+
+('state:nichtkonformitaeten', 'nichtkonformitaet', null,
+ '{"form":"liste","kein_neu":true,"kein_weg":true,"weg":"ohne:id","fremd":{"form":"objekt","rest":{"form":"gleich"},"teile":{
+   "bewertung":{"form":"frei"},"ursache":{"form":"frei"},"wirksamkeit":{"form":"frei"},"erklaerungen":{"form":"frei"}}}}',
+ 'QM : bewerten, ursacheFesthalten, wirksamkeitPruefen, erklaerungAnfordern/Zurueckziehen.'),
+('state:nichtkonformitaeten', 'nichtkonformitaet_melden', null,
+ '{"form":"liste","neu":"immer","kein_weg":true,"weg":"ohne:id","fremd":{"form":"objekt","rest":{"form":"gleich"},"teile":{
+   "erklaerungen":{"form":"liste","kein_neu":true,"kein_weg":true,"fremd":{"form":"objekt","rest":{"form":"gleich"},"teile":{
+     "antwort":{"form":"frei"},"antwortAm":{"form":"frei"}}}}}}}',
+ 'Signaler (erfassen) ; repondre a une explication demandee (erklaerungAbgeben).'),
+('state:nichtkonformitaeten', 'nichtkonformitaet_massnahme', null,
+ '{"form":"liste","kein_neu":true,"kein_weg":true,"weg":"ohne:id","fremd":{"form":"objekt","rest":{"form":"gleich"},"teile":{
+   "sofortmassnahme":{"form":"frei"},"massnahmen":{"form":"frei"}}}}',
+ 'Mesures : sofortmassnahme, massnahmeHinzufuegen/Zurueckziehen, korrekturMelden.'),
+('state:nichtkonformitaeten', 'nichtkonformitaet_abschluss', null,
+ '{"form":"liste","kein_neu":true,"kein_weg":true,"weg":"ohne:id","fremd":{"form":"objekt","rest":{"form":"gleich"},"teile":{
+   "abschluss":{"form":"frei"},"wirksamkeit":{"form":"frei"}}}}',
+ 'Cloture : schliessen, wiedereroeffnen.'),
+('state:nichtkonformitaeten', 'sicherung', 'config.write', '{"form":"frei"}',
+ 'Restauration / sortie d usine.'),
+
+('state:statistik', 'kosten', 'kosten.write', '{"form":"frei"}',
+ 'Statistik : modele de couts, attributions, couts propres, corbeille.'),
+('state:statistik', 'verwaltung', 'verwaltung.write',
+ '{"form":"objekt","rest":{"form":"gleich"},"teile":{"zuordnungen":{"form":"karte","max":1,"wert":{"form":"frei"}}}}',
+ 'Verwaltung : retirer/remettre l attribution d un cout qu elle supprime (kostenLoeschen, kostenWiederherstellen).'),
+('state:statistik', 'plan', null,
+ '{"form":"objekt","rest":{"form":"gleich"},"teile":{
+   "eigeneKosten":{"form":"liste","kein_neu":true,"weg":"immer"},
+   "zuordnungen":{"form":"karte","wert":{"form":"weg"}}}}',
+ 'Cascade de Baustelle : retirer les couts et attributions du chantier.'),
+('state:statistik', 'sicherung', 'config.write', '{"form":"frei"}',
+ 'Restauration / sortie d usine.'),
+
+('state:warueck', 'bestaetigung', null, '{"form":"frei"}',
+ 'Retours WhatsApp : erfassen, zuruecknehmen, validieren, verwerfen.'),
+('state:warueck', 'plan', null,
+ '{"form":"liste","kein_neu":true,"weg":"immer"}',
+ 'Cascade de Baustelle : retirer les retours de la semaine/du chantier.'),
+('state:warueck', 'sicherung', 'config.write', '{"form":"frei"}',
+ 'Restauration / sortie d usine.')
+on conflict (grundschluessel, bereich) do update
+  set recht = excluded.recht, regel = excluded.regel, notiz = excluded.notiz;
+
+-- CORRECTION de la règle du Mitarbeiter (20261027040000) : `erklaerungen`
+-- d'une Nichtkonformität est une LISTE (src/lib/audit/nichtkonformitaeten.js
+-- :859, `erklaerungen: [...liste(n.erklaerungen), e]`), pas une carte. La
+-- règle de la phase 1 la lisait comme une carte : la réponse du MA à SA
+-- question (erklaerungAbgeben) tombait en « unerwartete Form ».
+update public.app_state_ma_schreibregel
+   set regel = '{"form":"liste","kein_weg":true,"neu":["name:erfasstVon","in:erfasstRolle=mitarbeiter"],"weg":"ohne:id","fremd_wenn":"immer",
+     "fremd":{"form":"objekt","rest":{"form":"gleich"},"teile":{"erklaerungen":{"form":"liste","kein_neu":true,"kein_weg":true,
+       "fremd_wenn":"id:maId||name:name","fremd":{"form":"objekt","rest":{"form":"gleich"},"teile":{"antwort":{"form":"frei"},"antwortAm":{"form":"frei"}}}}}}}'
+ where muster = 'state:nichtkonformitaeten';

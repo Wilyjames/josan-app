@@ -11,7 +11,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { baseAufbauen, setzen, lesen, upsert, aendern, U } from "./_ma-schreiben.js";
 
 const MIGRATION_2 = "20261027050000_w4_rls_schreiben_teilrechte.sql";
-const PROFILE = ["master", "chefin", "kraftstoff", "lohn", "lnb", "einsatzleiter", "teamleiter", "fuhrpark", "verwaltung"];
+const PROFILE = ["master", "chefin", "kraftstoff", "lohn", "lnb", "einsatzleiter", "teamleiter", "fuhrpark", "verwaltung", "qm", "statistiker", "projektmanager"];
 
 let db;
 const ok = (r, wer) => expect(r, `${wer} : ${r.message}`).toMatchObject({ ok: true });
@@ -116,6 +116,73 @@ describe("state:tankbelegzuordnung — une attribution par geste", () => {
     await frisch();
     nein(await upsert(db, "fuhrpark", "state:tankbelegzuordnung", {}), "fuhrpark");
     expect(Object.keys((await lesen(db, "state:tankbelegzuordnung")).value).sort()).toEqual(["bl-a", "bl-d"]);
+  });
+});
+
+// 2b — les autres clés partagées : [clé, valeur initiale, profil, geste, attendu]
+const NK = () => [{ id: "NK-1", titel: "Kabel", bewertung: null, ursache: null, abschluss: null, massnahmen: [],
+  erklaerungen: [{ id: "NK-1-E01", name: "Anna Arndt", maId: "anna-a", frage: "Warum?", antwort: null }] }];
+const ZWEI_B = [
+  // dokumentationen
+  ["state:dokumentationen", () => ({ eintraege: [{ id: "D-1-v1" }], zaehler: { "2026|LN": 1, "akte|P1": 1 } }), "lohn",
+    (v) => ({ eintraege: [...v.eintraege, { id: "D-2-v1" }], zaehler: { ...v.zaehler, "2026|LN": 2 } }), true],
+  ["state:dokumentationen", null, "lohn", (v) => ({ ...v, eintraege: [] }), false],
+  ["state:dokumentationen", null, "lohn", (v) => ({ ...v, zaehler: { ...v.zaehler, "akte|P1": 9 } }), false],
+  ["state:dokumentationen", null, "projektmanager", (v) => ({ ...v, zaehler: { ...v.zaehler, "akte|P1": 2 } }), true],
+  // le Projektmanager porte aussi dokumentation.write : archiver lui est ouvert, retirer non
+  ["state:dokumentationen", null, "projektmanager", (v) => ({ ...v, eintraege: [...v.eintraege, { id: "X" }] }), true],
+  ["state:dokumentationen", null, "projektmanager", (v) => ({ ...v, eintraege: [] }), false],
+  // lnklaerung
+  ["state:lnklaerung", () => [{ id: "k1", ref: { weekTag: "KW43", bi: 2, tag: 1 }, status: "offen" }], "teamleiter",
+    (l) => l.map((k) => ({ ...k, antwort: "erledigt", antwortVon: "TL", antwortTs: "t", status: "beantwortet" })), true],
+  ["state:lnklaerung", null, "teamleiter", (l) => l.map((k) => ({ ...k, status: "abgeschlossen" })), false],
+  ["state:lnklaerung", null, "teamleiter", () => [], false],
+  ["state:lnklaerung", null, "lnb", (l) => [...l, { id: "k2", status: "offen" }], true],
+  ["state:lnklaerung", null, "einsatzleiter", (l) => l.map((k) => ({ ...k, ref: { ...k.ref, bi: 1 } })), true],
+  ["state:lnklaerung", null, "einsatzleiter", () => [], true],
+  // nichtkonformitaeten
+  ["state:nichtkonformitaeten", NK, "fuhrpark", (l) => [...l, { id: "NK-2", titel: "Panne" }], true],
+  ["state:nichtkonformitaeten", null, "fuhrpark", (l) => l.map((n) => ({ ...n, bewertung: "gering" })), false],
+  ["state:nichtkonformitaeten", null, "fuhrpark", () => [], false],
+  ["state:nichtkonformitaeten", null, "qm", (l) => l.map((n) => ({ ...n, bewertung: "gering", ursache: "x" })), true],
+  ["state:nichtkonformitaeten", null, "einsatzleiter", (l) => l.map((n) => ({ ...n, sofortmassnahme: "getauscht" })), true],
+  ["state:nichtkonformitaeten", null, "einsatzleiter", (l) => l.map((n) => ({ ...n, abschluss: { am: "t" } })), false],
+  ["state:nichtkonformitaeten", null, "teamleiter", (l) => l.map((n) => ({ ...n, abschluss: { am: "t" } })), true],
+  ["state:nichtkonformitaeten", null, "chefin", () => [], true],
+  // statistik
+  ["state:statistik", () => ({ zuordnungen: { k1: { baustelle: "A" }, k2: { baustelle: "B" } }, eigeneKosten: [{ id: "e1", baustelle: "A", betrag: 10 }], einstellungen: { satz: 1 } }),
+    "verwaltung", (v) => { delete v.zuordnungen.k1; return v; }, true],
+  // la Verwaltung porte AUSSI kosten.write (role_permissions) : la clé entière, par cette permission
+  ["state:statistik", null, "verwaltung", (v) => ({ ...v, einstellungen: { satz: 9 } }), true],
+  ["state:statistik", null, "einsatzleiter", (v) => ({ ...v, einstellungen: { satz: 9 } }), false],
+  ["state:statistik", null, "statistiker", (v) => ({ ...v, einstellungen: { satz: 9 }, zuordnungen: {} }), true],
+  ["state:statistik", null, "einsatzleiter", (v) => { delete v.zuordnungen.k1; return { ...v, eigeneKosten: [] }; }, true],
+  ["state:statistik", null, "einsatzleiter", (v) => ({ ...v, eigeneKosten: [{ id: "e1", baustelle: "A", betrag: 999 }] }), false],
+  // warueck
+  ["state:warueck", () => [{ id: "w1", tag: "KW43", st: "offen" }], "einsatzleiter", (l) => l.map((w) => ({ ...w, st: "validiert" })), true],
+  ["state:warueck", null, "teamleiter", (l) => l.map((w) => ({ ...w, st: "validiert" })), "matrix"],
+  ["state:lnklaerung", null, "teamleiter", () => [], false],
+];
+
+describe("2b — dokumentationen, lnklaerung, nichtkonformitaeten, statistik, warueck", () => {
+  let start = {};
+  for (const [key, init, wer, geste, erwartet] of ZWEI_B) {
+    if (init) start[key] = init;
+    const anfang = start[key];
+    it(`${key} · ${wer} → ${erwartet ? "passe" : "refusé"}`, async () => {
+      await setzen(db, key, anfang());
+      const r = await aendern(db, wer, key, geste);
+      if (erwartet === "matrix") expect(r.ok, "la matrice refuse déjà").toBe(false);
+      else if (erwartet) ok(r, wer); else nein(r, wer);
+    });
+  }
+  it("un compte sans profil Dispo ni permission tenante : la base se tait (comme la matrice)", async () => {
+    const id = "00000000-0000-4000-8000-0000000b4b99";
+    U.ohne = id;
+    await db.query("insert into auth.users (id, email) values ($1, 'ohne@test')", [id]);
+    await db.query("insert into public.profiles (id, email, role, drole, rolle) values ($1, 'ohne@test', 'disposition', null, 'unterkunft')", [id]);
+    await setzen(db, "state:warueck", [{ id: "w1" }]);
+    ok(await aendern(db, "ohne", "state:warueck", (l) => [...l, { id: "w2" }]), "ohne");
   });
 });
 

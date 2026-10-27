@@ -134,18 +134,52 @@ ODER Permission `recht` (`authorize`, Mehrfachrollen-Union). Keine Rollennamen.
 | state:fuelreq | kraftstoff (kraftstoff.bearbeiten) | alles |
 | | lohn_abzuege (lohn.write) | `lohnabzuege` bestätigen/ablehnen/stornieren (id, maId fest), neue `bewegungen` lohnabzug/lohnabzug_storno |
 | | dateien (dateien.write) | Direkt-Beleg (ohne Transaktion) anlegen/Papierkorb; Datei eines Belegs lösen |
-| | plan (baustellen.write) | Kaskade Baustelle löschen: Einträge mit Baustellenbezug entfernen, Schlüssel umschlüsseln |
+| | plan (nur Domäne*) | Kaskade Baustelle löschen: Einträge mit Baustellenbezug entfernen, Schlüssel umschlüsseln |
 | state:tankbelegzuordnung | kraftstoff (kraftstoff.bearbeiten) | alles |
 | | tankbeleg_zuordnung (ln.bearbeiten) | eine Zuordnung je Schreibvorgang |
 | | dateien (dateien.write) | eine Zuordnung je Schreibvorgang (Postfach) |
-| | plan (baustellen.write) | Kaskade: entfernen/umschlüsseln |
+| | plan (nur Domäne*) | Kaskade: entfernen/umschlüsseln |
 
 Ungenutzte Matrix-Paare (kein Pfad): (fuelreq, ln), (fuelreq,
 tankbeleg_zuordnung), (tankbelegzuordnung, lohn_abzuege) — ohne Zeile, also
 gesperrt. Gleichheitsbank: `src/__tests__/w4/rls-schreiben-teilrechte-pglite.test.js`
 (je Profil echte Gesten ok, Fremdteil und Ganz-Ersetzen abgelehnt, rot ohne
 Migration). Hebel: `app_state_ma_schalter.teil_scharf`, `app_state_teilrecht.scharf`.
-Offen: übrige Schlüssel mit Domänen-Vereinigung (nächster Schritt).
+\* Kaskade nur über die Domäne `plan` (master, chefin, einsatzleiter; in der App
+einstellbar): die Permission `baustellen.write` hielte auch teamleiter/einsatzplaner.
+Sitzungen ohne Dispo-Profil, die keine Zeile halten: Trigger schweigt (wie die Matrix).
+
+### Phase 2b — weitere Schlüssel
+
+| Schlüssel | Domäne (Permission) | Teil |
+|---|---|---|
+| state:dokumentationen | dokumentation (dokumentation.write) | Eintrag anhängen, Zähler außer `akte\|*` |
+| | projekte (projekte.write) | nur Zähler `akte\|*` |
+| state:lnklaerung | ln (ln.bearbeiten) | alles |
+| | durchfuehrung (ln.klaerung.antworten) | Antwort (antwort, antwortVon, antwortTs, status → beantwortet) |
+| | plan (Domäne) | Kaskade: entfernen, ref.bi umschlüsseln |
+| state:nichtkonformitaeten | nichtkonformitaet | bewertung, ursache, wirksamkeit, erklaerungen |
+| | nichtkonformitaet_melden | neue Meldung; Antwort auf Erklärung |
+| | nichtkonformitaet_massnahme | sofortmassnahme, massnahmen |
+| | nichtkonformitaet_abschluss | abschluss, wirksamkeit |
+| state:statistik | kosten (kosten.write) | alles |
+| | verwaltung (verwaltung.write) | eine `zuordnungen`-Zeile je Schreibvorgang |
+| | plan (Domäne) | Kaskade: eigeneKosten/zuordnungen entfernen |
+| state:warueck | bestaetigung | alles |
+| | plan (Domäne) | Kaskade: entfernen |
+| alle sieben | sicherung (config.write) | alles (Wiederherstellung, Werksreset) |
+
+NK-Domänen haben keine Permission in role_permissions (nur Domäne). Mehrfach-Union:
+wer zusätzlich eine passende Permission hält (z. B. verwaltung → kosten.write,
+projektmanager → dokumentation.write), darf entsprechend mehr — wie in der App.
+
+**Nicht teilbar** (Legacy-Bildschirme ohne Domänenprüfung schreiben den ganzen
+Wert für mehrere Profile): `app:stammdaten`, `state:antraege`, `state:qualis`,
+`state:ln`, `state:rechnungzuordnung` → Fachentscheidung (Projektion je Feld
+nach Permission, wie Phase 1 für den MA).
+
+Korrektur Phase 1 (in 20261027050000): MA-Regel `state:nichtkonformitaeten` —
+`erklaerungen` ist eine Liste, keine Karte.
 
 ## Prüfung
 

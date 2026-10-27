@@ -264,6 +264,21 @@ describe("modules MA", () => {
   });
 });
 
+describe("state:nichtkonformitaeten (correction phase 2)", () => {
+  it("signaler ; répondre à SA question ; pas à celle d'un autre ; pas bewerten", async () => {
+    const K = "state:nichtkonformitaeten";
+    await setzen(db, K, [{ id: "NK-1", erklaerungen: [
+      { id: "NK-1-E01", name: "Anna Arndt", maId: "anna-a", antwort: null },
+      { id: "NK-1-E02", name: "Bert Brandt", maId: "bert-b", antwort: null }] }]);
+    ok(await aendern(db, "anna", K, (l) => [...l, { id: "NK-2", erfasstVon: "Anna Arndt", erfasstRolle: "mitarbeiter" }]));
+    ok(await aendern(db, "anna", K, (l) => l.map((n) => (n.id !== "NK-1" ? n : { ...n,
+      erklaerungen: n.erklaerungen.map((e) => (e.maId === "anna-a" ? { ...e, antwort: "Stau", antwortAm: "t" } : e)) }))));
+    nein(await aendern(db, "anna", K, (l) => l.map((n) => (n.id !== "NK-1" ? n : { ...n,
+      erklaerungen: n.erklaerungen.map((e) => (e.maId === "bert-b" ? { ...e, antwort: "x" } : e)) }))));
+    nein(await aendern(db, "anna", K, (l) => l.map((n) => ({ ...n, bewertung: "gering" }))));
+  });
+});
+
 describe("garde-fous généraux", () => {
   it("une clé sans règle est refusée au MA, pas à la Dispo", async () => {
     nein(await schreiben(db, "anna", "state:projekte", [{ id: "p" }]));
