@@ -1407,3 +1407,39 @@ export function checklisteGabarit(jahr = null) {
 }
 
 export const CHECKLISTE_GABARIT = checklisteGabarit();
+
+// ------------------------------------------------------------
+//  27.10.2026 · CHECKLISTEN-PRÜFUNG — UNE COCHE APPARTIENT À SA CHECKLISTE.
+//
+//  Les contrôles (`pruefungen`, A14) vivent sur l'entrée de l'AKTE. Or une
+//  AKTE couvre UNE grappe, et une grappe peut porter PLUSIEURS A-Nummern —
+//  une Checkliste chacune (clause 246). Rangés sous la seule clé de ligne
+//  (« A.1.1 », « n:fa … »), les points abgezeichnet sur la Checkliste de
+//  l'A-Nummer X apparaissaient cochés, avec le nom et l'heure du contrôleur,
+//  sur celle de l'A-Nummer Y : une attestation sur un chantier que personne
+//  n'a contrôlé. La clé porte donc l'A-Nummer devant la clé de ligne.
+//  Une coche ancienne, sans A-Nummer, ne vaut que pour une grappe qui n'en a
+//  qu'une — c'est la seule où elle n'est pas ambiguë.
+// ------------------------------------------------------------
+const PRUEF_TRENNER = "::";
+
+/** La clé sous laquelle la porte range le contrôle d'une ligne. */
+export function pruefSchluessel(anr, schluessel) {
+  const a = norm(anr), s = txt(schluessel);
+  return a && s ? `${a}${PRUEF_TRENNER}${s}` : s;
+}
+
+/** Les contrôles d'UNE Checkliste (son A-Nummer), sous la clé de ligne que
+ *  l'écran lit. `einzigeAnr` : la grappe ne porte que cette A-Nummer, les
+ *  coches anciennes sans A-Nummer valent alors pour elle. */
+export function pruefungenDerAnr(pruefungen, anr, { einzigeAnr = false } = {}) {
+  if (!pruefungen || typeof pruefungen !== "object") return null;
+  const a = norm(anr);
+  const vorne = a ? a + PRUEF_TRENNER : null;
+  const alt = {}, neu = {};
+  for (const [k, v] of Object.entries(pruefungen)) {
+    if (vorne && k.startsWith(vorne)) neu[k.slice(vorne.length)] = v;
+    else if (!k.includes(PRUEF_TRENNER) && (einzigeAnr || !a)) alt[k] = v;
+  }
+  return { ...alt, ...neu };
+}

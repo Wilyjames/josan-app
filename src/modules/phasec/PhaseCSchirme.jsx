@@ -39,7 +39,7 @@ import { AKTEN_KEY, aktenRegisterAus } from "../../lib/akte.js";
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
 import { dokumentAblage, DOKUMENTE_QK } from "../../lib/dokument/ablage.js";
 import { baustelleAusKey } from "../dateien/logic.js";
-import { checklisteAbgleich, checklisteAnrWahl, checklisteEntwurf, gruppenKaesten, postfachDerGruppe, CHECKLISTE_VORLAGE } from "../../lib/checkliste.js";
+import { checklisteAbgleich, checklisteAnrWahl, checklisteEntwurf, gruppenKaesten, postfachDerGruppe, CHECKLISTE_VORLAGE, pruefSchluessel, pruefungenDerAnr } from "../../lib/checkliste.js";
 // Clause 236 — la Baustellenkontrolle : son modèle, et la période du chantier
 // par la porte de L1. `lnwPerioden` est la SEULE règle de l'Einsatzzeitraum :
 // la recalculer ici ferait dater deux documents différemment le même chantier.
@@ -468,8 +468,10 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   const checklistenPruefungen = useMemo(() => {
     const a = aktenRegister && checklistenGruppe
       ? (checklisteAbgleich(aktenRegister, checklistenGruppe, projekte).akte || null) : null;
-    return a && a.pruefungen && typeof a.pruefungen === "object" ? a.pruefungen : null;
-  }, [aktenRegister, checklistenGruppe, projekte]);
+    // 27.10.2026 — les coches de CETTE A-Nummer seulement (pruefungenDerAnr).
+    return a && a.pruefungen && typeof a.pruefungen === "object"
+      ? pruefungenDerAnr(a.pruefungen, gewaehlteAnr, { einzigeAnr: !!anrAuswahl && anrAuswahl.anrs.length === 1 }) : null;
+  }, [aktenRegister, checklistenGruppe, projekte, gewaehlteAnr, anrAuswahl]);
   const punktLaeuft = useRef(false);
   //  Le geste est SYNCHRONE et avale sa promesse lui-même, comme ses frères :
   //  le `geste()` de l'écran est synchrone, un rejet d'`async` lui échapperait
@@ -484,7 +486,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
       return;
     }
     punktLaeuft.current = true;
-    aktenRepository.punktGeprueft(a.nummer, schluessel, geprueft, { drole, schreibRechte, akteur })
+    aktenRepository.punktGeprueft(a.nummer, pruefSchluessel(gewaehlteAnr, schluessel), geprueft, { drole, schreibRechte, akteur })
       .then(() => { sag(geprueft ? tt("Punkt abgezeichnet") : tt("Prüfung zurückgenommen")); })
       .catch((e) => sag(tt(schreibFehlerText(e)), "err"))
       .finally(() => { punktLaeuft.current = false; });
