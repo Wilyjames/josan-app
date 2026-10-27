@@ -16,6 +16,7 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
+import process from "node:process";
 import { tageBis } from "../../modules/verwaltung/logic.js";
 import { funktionsCode } from "../funktionen.js";
 import { periodenKey, inPeriode } from "../../modules/statistik/logic.js";

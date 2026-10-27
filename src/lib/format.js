@@ -304,7 +304,7 @@ export function landesVorwahl(d){
 // ============================================================
 export function waLink(tel,msg){const d=normTel(tel);const t=encodeURIComponent(msg);
   return d?`https://api.whatsapp.com/send?phone=${d}&text=${t}`:`https://api.whatsapp.com/send?text=${t}`;}
-export function slug(s){return clean(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
+export function slug(s){return gepuffert(SLUG_PUFFER,s,slugRoh);}const SLUG_PUFFER=new Map(),slugRoh=(s)=>clean(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");   // R3.4 perf : le Wochenplan (bedarfsprognose → scheineFuer) le rappelle par personne × fonction × jour ; même résultat, mis en mémoire comme `clean`
 export const uid=()=>Math.random().toString(36).slice(2,9);
 // 02.09.2026, agents — « Le décompte de la prochaine Schicht compte à rebours
 // dans le mauvais sens : "in -30 Min" ». L'entrée négative est produite par la

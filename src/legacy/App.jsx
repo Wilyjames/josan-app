@@ -6509,8 +6509,8 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
     window.addEventListener("keydown",taste);return()=>window.removeEventListener("keydown",taste);
   },[gewaehlt,onDuplizieren,week&&week.tag]);
   useEffect(()=>{if(typeof window==="undefined"||!week)return;
-    try{const mb=document.querySelector(".mainbar");if(mb){const h=mb.offsetHeight+"px",st=document.documentElement.style;if(st.getPropertyValue("--wm-kopf-oben")!==h)st.setProperty("--wm-kopf-oben",h);}}catch{/* l'en-tête manque : la barre colle en haut */}
-    if(window.innerWidth<=620){const d=tagFuer(week);if(d>0)zuTag(d);}
+    const kopf=()=>{try{const mb=document.querySelector(".mainbar");if(mb){const h=mb.offsetHeight+"px",st=document.documentElement.style;if(st.getPropertyValue("--wm-kopf-oben")!==h)st.setProperty("--wm-kopf-oben",h);}}catch{/* l'en-tête manque : la barre colle en haut */}};const raf=typeof requestAnimationFrame==="function"?requestAnimationFrame(kopf):(kopf(),0);   /* R3.4 : lu au cadre suivant — offsetHeight forçait le layout du plan entier DANS la tâche du rendu (169 ms à CPU×4) */
+    if(window.innerWidth<=620){const d=tagFuer(week);if(d>0)zuTag(d);}return()=>{if(raf&&typeof cancelAnimationFrame==="function")cancelAnimationFrame(raf);};
   },[week&&week.tag]);
   if(!week)return null;
   // n°400 : le mosaique ne decide plus tout seul ce qu'est un jour actif —
