@@ -836,7 +836,42 @@ let lesePufferKonto;
 const puffer = () => { if (lesePufferKonto !== aktuellesKonto) { lesePuffer.clear(); lesePufferKonto = aktuellesKonto; } return lesePuffer; };
 const pufferbar = (key) => versionSpalteDa === true && !parTuer(key) && !eigenGelesen.hat(aktuellesKonto, key);   // parTuer (l.10) : la porte des tables (P4)
 const vollGet = SUPABASE_SPEICHER.get;
-SUPABASE_SPEICHER.get = async function get(key, frisch, opts) {
+// Lectures SIMULTANÉES d'une même clé (staging, master : state:dokumente lu 4×
+// au démarrage, en parallèle — le tampon n'a encore rien) : une seule requête,
+// sa réponse pour tous. Une écriture de la clé coupe le partage (la lecture
+// suivante repart) : personne ne reçoit une réponse partie avant son écriture.
+const laufend = new Map();
+const abgebrochen = (sig) => { const e = new Error("abgebrochen"); e.name = "AbortError"; e.grund = sig && sig.reason; return e; };
+SUPABASE_SPEICHER.get = function get(key, frisch, opts) {
+  const sig = opts && opts.signal;
+  if (sig && sig.aborted) return Promise.reject(abgebrochen(sig));
+  let e = laufend.get(key);
+  if (!e || e.konto !== aktuellesKonto) {
+    // La requête partagée a sa propre borne : elle n'est coupée que quand
+    // TOUS ceux qui l'attendent ont abandonné (chacun garde sa borne à lui).
+    const ctrl = new AbortController();
+    e = { konto: aktuellesKonto, ctrl, warten: 0 };
+    e.p = pufferGet.call(this, key, frisch, { ...(opts || {}), signal: ctrl.signal });
+    laufend.set(key, e);
+    const weg = () => { if (laufend.get(key) === e) laufend.delete(key); };
+    e.p.then(weg, weg);
+  }
+  const eintrag = e;
+  eintrag.warten += 1;
+  if (!sig) return eintrag.p.finally(() => { eintrag.warten -= 1; });
+  return new Promise((ok, nein) => {
+    let fertig = false;
+    const los = () => {
+      if (fertig) return; fertig = true; eintrag.warten -= 1;
+      if (eintrag.warten <= 0) { eintrag.ctrl.abort(sig.reason); if (laufend.get(key) === eintrag) laufend.delete(key); }
+      nein(abgebrochen(sig));
+    };
+    sig.addEventListener("abort", los, { once: true });
+    eintrag.p.then((r) => { if (fertig) return; fertig = true; eintrag.warten -= 1; sig.removeEventListener("abort", los); ok(r); },
+      (x) => { if (fertig) return; fertig = true; eintrag.warten -= 1; sig.removeEventListener("abort", los); nein(x); });
+  });
+};
+async function pufferGet(key, frisch, opts) {
   const p = puffer();
   const alt = p.get(key);
   if (alt && pufferbar(key)) {
@@ -852,7 +887,7 @@ SUPABASE_SPEICHER.get = async function get(key, frisch, opts) {
   if (r && r.da && r.version != null && typeof r.value === "string" && r.value.length >= PUFFER_MIN && pufferbar(key)) p.set(key, { value: r.value, version: r.version });
   else p.delete(key);
   return r;
-};
+}
 // Notre propre écriture devient la valeur connue à sa nouvelle version : la vue
 // suivante ne retélécharge pas ce que cet onglet vient d'envoyer. (setTeil : la
 // liste de l'onglet, dont la relecture normalisée est celle du serveur.)
@@ -861,6 +896,7 @@ for (const name of ["set", "setTeil"]) {
   SUPABASE_SPEICHER[name] = async function (key, value, ...rest) {
     const p = puffer();
     p.delete(key);
+    laufend.delete(key);
     const r = await echt.call(this, key, value, ...rest);
     if (r && r.version != null && typeof value === "string" && value.length >= PUFFER_MIN && pufferbar(key)) p.set(key, { value, version: r.version });
     return r;
