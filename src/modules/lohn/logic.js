@@ -1758,7 +1758,7 @@ export function mindestJeTag(rows, { name = "", sonderfaelle = undefined } = {})
     // deux formes légitimes, comme `tagIsoVon` (zeitbefund/leser.js).
     const roh = r.date instanceof Date ? isoDay(r.date) : String(r.date || "").slice(0, 10);
     const tag = /^\d{4}-\d{2}-\d{2}$/.test(roh) ? roh : ""; if (!tag) continue;
-    (jeTag[tag] || (jeTag[tag] = [])).push({ netMin: +L.netMin || 0, rate: +L.rate || 0 });
+    (jeTag[tag] || (jeTag[tag] = [])).push({ netMin: +(L.netMin != null ? L.netMin : L.net) || 0, rate: +L.rate || 0 });   // R3.3 : `lohnVoll` rend `net` (les écrans du Lohn-Monat, du Verlauf et du PDF), `lohnEinsatz` `netMin`
   }
   const tage = []; let minuten = 0, eur = 0, sonder = 0;
   for (const tag of Object.keys(jeTag).sort()) {
