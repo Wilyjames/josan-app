@@ -16,6 +16,7 @@ import { demoData } from "../demoData.js";
 import { seedeDemoOktober } from "../demoWeltOktober.js";
 import { seedeDemoRest } from "../demoWeltRest.js";
 import { torWache } from "../torwache.js";
+import { alsSaatSitzung } from "../demo/saatSitzung.js";
 
 const QM = { name: "QM-Probe", rolle: "Qualitätsmanager", drole: "qm" };
 
@@ -43,4 +44,18 @@ describe("R33 — die Demo-Saat läuft ohne Profil", () => {
     expect(verlaufAkteur()).toMatchObject({ drole: "qm" });
     expect(torWache("unterkunft")("anlegen")).toMatch(/Keine Berechtigung/);
   }, 60000);
+
+  // Browser-Probe 27.10 (Etappe 3) : « Demo-Saat unvollständig: zwillingKette ». Die App setzt das Profil
+  // ERNEUT, sobald die Saat state:dispoprofiles schreibt (App.jsx, Effekt auf dispoProfiles) — mitten in
+  // der Saat. Die folgenden Schritte liefen dann wieder unter QM und wurden verweigert.
+  it("setzt die App das Profil mitten in der Saat neu, sät die Saat weiter ohne Profil", async () => {
+    const urteile = await alsSaatSitzung(async () => {
+      const vor = torWache("unterkunft")("anlegen");
+      setVerlaufAkteur(QM);                       // wie der Effekt der App
+      const nach = torWache("unterkunft")("anlegen");
+      return { vor, nach };
+    });
+    expect(urteile).toEqual({ vor: null, nach: null });
+    expect(verlaufAkteur()).toMatchObject({ drole: "qm" });   // danach gilt das zuletzt gesetzte Profil
+  });
 });
