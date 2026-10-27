@@ -4,8 +4,12 @@
 -- =============================================================================
 -- DÉCISION de la coordination (27.10.2026) : AU / Atteste et documents
 -- médicaux de la Verwaltung ne se lisent que par le Mitarbeiter concerné et
--- par la permission nommée personal.gesundheit_lesen (Saat : administrator,
--- geschaeftsfuehrung, verwaltung).
+-- par la permission nommée personal.gesundheit_lesen. Saat (décision du
+-- 27.10.2026) : administrator, geschaeftsfuehrung, verwaltung, teamleiter,
+-- einsatzleiter — la vue Anträge n'accorde la décision d'une Krankmeldung
+-- qu'après l'ouverture de l'AU ; qualitaetsmanagement ne l'a pas (il ne
+-- décide plus les Krankmeldungen). Le document MÉDICAL vit dans la
+-- Personalakte : il exige EN PLUS personal.select (qui lit la Personalakte).
 --
 -- BEFUND (code mesuré, docs/W4-RLS-LESEN.md §Gesundheit) : aujourd'hui tout
 -- file:<id> hors paie retombe sur « else true » — tout compte connecté lit
@@ -21,7 +25,7 @@
 -- Un fichier écrit AVANT le Zeiger qui le nomme (saveFile relit tout de suite)
 -- n'est pas encore classé : la relecture de l'envoyeur passe.
 --
--- LE GESTE (désarmé ; l'armement est 20261027040800) : app_state_datei_gesundheit
+-- LE GESTE (désarmé ; l'armement vient avec Release 3.2, fix/r32-gesundheit-scharf) : app_state_datei_gesundheit
 -- (même modèle que app_state_datei_urteil : interrupteur et permission dans la
 -- ligne « #gesundheitsdateien » de app_state_lesematrix ; le JSON ne se décode
 -- que si l'id y figure en texte), et app_state_lese_urteil la consulte après
@@ -33,7 +37,7 @@
 
 insert into public.role_permissions (rolle, permission)
 select r.rolle::public.rolle, 'personal.gesundheit_lesen'
-  from unnest(array['administrator', 'geschaeftsfuehrung', 'verwaltung']) as r(rolle)
+  from unnest(array['administrator', 'geschaeftsfuehrung', 'verwaltung', 'teamleiter', 'einsatzleiter']) as r(rolle)
 on conflict do nothing;
 
 create or replace function public.app_state_datei_gesundheit(p_key text)
@@ -98,7 +102,7 @@ begin
                                                                          then v_vw -> 'dokumentTypen' else '[]' end) t
          where jsonb_typeof(t) = 'object' and t ->> 'id' = v_d ->> 'typId' limit 1;
         if v_kat is null or v_kat = 'medizinisch' then
-          return coalesce(public.app_state_lese_recht(v_perm)
+          return coalesce((public.app_state_lese_recht(v_perm) and public.authorize('personal.select'))
               or (nullif(v_d ->> 'mitarbeiterId', '') is not null
                   and v_d ->> 'mitarbeiterId' = any(public.app_state_eigene_ids())), false);
         end if;
@@ -111,7 +115,7 @@ $$;
 revoke all on function public.app_state_datei_gesundheit(text) from public, anon;
 grant execute on function public.app_state_datei_gesundheit(text) to authenticated, service_role;
 comment on function public.app_state_datei_gesundheit(text) is
-  'W4 27.10.2026 : un file: de sante (AU d''un Antrag krank ; document medizinisch de la Personalakte) : le droit de la ligne #gesundheitsdateien, ou le Mitarbeiter concerne. NULL : pas un fichier de sante, ou ligne desarmee.';
+  'W4 27.10.2026 : un file: de sante (AU d''un Antrag krank ; document medizinisch de la Personalakte, en plus personal.select) : le droit de la ligne #gesundheitsdateien, ou le Mitarbeiter concerne. NULL : pas un fichier de sante, ou ligne desarmee.';
 
 create or replace function public.app_state_lese_urteil(p_key text)
 returns boolean
@@ -148,6 +152,6 @@ comment on function public.app_state_lese_urteil(text) is
 
 insert into public.app_state_lesematrix (grundschluessel, permission, scharf, notiz) values
   ('#gesundheitsdateien', 'personal.gesundheit_lesen', false,
-   'W4 27.10.2026 : pas une cle — l''interrupteur et le droit des fichiers de sante (app_state_datei_gesundheit). Armee en 20261027040800.')
+   'W4 27.10.2026 : pas une cle — l''interrupteur et le droit des fichiers de sante (app_state_datei_gesundheit). Armee avec Release 3.2 (fix/r32-gesundheit-scharf).')
 on conflict (grundschluessel) do update
   set permission = excluded.permission, scharf = excluded.scharf, notiz = excluded.notiz;

@@ -1,13 +1,14 @@
 // ============================================================
-//  W4 · 27.10.2026 — LES FICHIERS DE SANTÉ (040700 / 040800).
+//  W4 · 27.10.2026 — LES FICHIERS DE SANTÉ (040700 ; l'armement vient avec
+//  Release 3.2 — le banc arme la ligne lui-même, comme le fera la migration).
 //
 //  Joue les migrations jusqu'à 20261027040700 (exclue), MESURE le rouge
 //  d'avant (tout compte lisait l'AU d'un autre), puis joue la suite. Par la
 //  porte REST (rôle authenticated, RLS active) :
 //   ① AU d'un Antrag krank : le Mitarbeiter concerné (par maId, sinon par son
-//     nom) et personal.gesundheit_lesen ; ni un collègue ni le Teamleiter ;
-//   ② document médical de la Personalakte : idem (mitarbeiterId) ; un type
-//     non médical reste ouvert ;
+//     nom) et personal.gesundheit_lesen (dont TL, EL) ; ni un collègue ni le QM ;
+//   ② document médical de la Personalakte : le Mitarbeiter (mitarbeiterId) et
+//     personal.gesundheit_lesen + personal.select ; un type non médical reste ouvert ;
 //   ③ ce qui n'est pas de la santé ne bouge pas (Urlaub-Formular, fichier
 //     encore sans Zeiger — la relecture de l'envoyeur) ; le bucket suit ;
 //     retirer la permission = une ligne.
@@ -23,7 +24,8 @@ const U = (n) => `00000000-0000-4000-8000-0000000b7${String(n).padStart(3, "0")}
 const MA1 = U(1), MA2 = U(2);
 const DISPO = ["master", "chefin", "verwaltung", "teamleiter", "einsatzleiter", "qm", "lohn"];
 const DU = Object.fromEntries(DISPO.map((d, i) => [d, U(100 + i)]));
-const GESUND = ["master", "chefin", "verwaltung"];
+const GESUND = ["master", "chefin", "verwaltung", "teamleiter", "einsatzleiter"];
+const AKTE_LESER = ["master", "chefin", "verwaltung"];
 
 let db;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
@@ -79,6 +81,8 @@ beforeAll(async () => {
   vorher.tlMedizin = await liest(DU.teamleiter, "file:file-med-anna");
 
   for (const f of dateien.filter((x) => x >= ERSTE)) await spielen(db, f);
+  // 27.10.2026 — Release 3.1 pose la règle désarmée ; 3.2 l'arme (fix/r32-gesundheit-scharf).
+  await q("update public.app_state_lesematrix set scharf = true where grundschluessel = '#gesundheitsdateien'");
 }, 300000);
 afterAll(async () => { if (db) await db.close(); });
 
@@ -93,14 +97,15 @@ describe("W4 · fichiers de santé", () => {
     expect(await liest(MA2, "file:au-bert")).toBe(true);
     expect(await liest(MA2, "file:au-anna")).toBe(false);
     for (const d of GESUND) for (const k of ["file:au-anna", "file:au-bert"]) expect(await liest(DU[d], k), `${d} ${k}`).toBe(true);
-    for (const d of ["teamleiter", "einsatzleiter", "qm", "lohn"]) expect(await liest(DU[d], "file:au-anna"), d).toBe(false);
+    for (const d of ["qm", "lohn"]) expect(await liest(DU[d], "file:au-anna"), d).toBe(false);
   });
 
   it("② document médical : le Mitarbeiter concerné et personal.gesundheit_lesen ; un type non médical reste ouvert", async () => {
     expect(await liest(MA1, "file:file-med-anna")).toBe(true);
     expect(await liest(MA1, "file:file-med-bert")).toBe(false);
-    for (const d of GESUND) expect(await liest(DU[d], "file:file-med-bert"), d).toBe(true);
-    expect(await liest(DU.teamleiter, "file:file-med-anna")).toBe(false);
+    for (const d of AKTE_LESER) expect(await liest(DU[d], "file:file-med-bert"), d).toBe(true);
+    // la Personalakte exige personal.select : le Teamleiter ouvre l'AU, pas le dossier médical
+    for (const d of ["teamleiter", "einsatzleiter", "qm"]) expect(await liest(DU[d], "file:file-med-anna"), d).toBe(false);
     expect(await liest(DU.teamleiter, "file:file-fs-anna")).toBe(true);
   });
 
@@ -110,7 +115,7 @@ describe("W4 · fichiers de santé", () => {
       expect(await liest(MA2, k), k).toBe(true);
     }
     const bucket = (sub, k) => als(sub, async () => (await q("select public.kv_dateien_lesbar($1) b", [k]))[0].b);
-    expect(await bucket(DU.teamleiter, "file:au-anna")).toBe(false);
+    expect(await bucket(DU.qm, "file:au-anna")).toBe(false);
     expect(await bucket(DU.verwaltung, "file:au-anna")).toBe(true);
     await q("delete from public.role_permissions where rolle = 'verwaltung' and permission = 'personal.gesundheit_lesen'");
     try {
