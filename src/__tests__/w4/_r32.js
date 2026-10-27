@@ -29,3 +29,9 @@ export const nein = (r, wer) => {
 
 /** Les profils qui tiennent un ensemble — le reste est refusé. */
 export const ausser = (liste) => PROFILE.filter((p) => !liste.includes(p));
+
+/** Refusé : par la RLS de la clé (aucune ligne — la matrice) ou par le contenu (42501). */
+export const abgewiesen = (r, wer) => {
+  expect(r.ok, `${wer} hätte abgelehnt werden müssen`).toBe(false);
+  expect(["42501", "0ROWS"], `${wer} : ${r.message}`).toContain(r.code);
+};
