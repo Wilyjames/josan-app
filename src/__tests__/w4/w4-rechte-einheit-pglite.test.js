@@ -27,8 +27,8 @@ import { rechteKatalog } from "../../lib/rechteKatalog.js";
 import { setRechteZeilen, DROLE_ZU_ROLLE } from "../../lib/rechteSpeicher.js";
 import { saatBlock, saatAusMigration, SERVER_VORHANDEN } from "../../../scripts/w4/rechte-saat.mjs";
 
-const NEU = "20261027100000_w4_rechte_einheit.sql";
-const ENTSCHEID = "20261027100100_w4_rechte_inhaber_entscheide.sql";
+const NEU = "20261028030000_w4_rechte_einheit.sql";
+const ENTSCHEID = "20261028030100_w4_rechte_inhaber_entscheide.sql";
 const ADMIN = "00000000-0000-4000-8000-000000004001";
 const TL = "00000000-0000-4000-8000-000000004002";
 const KS = "00000000-0000-4000-8000-000000004003";

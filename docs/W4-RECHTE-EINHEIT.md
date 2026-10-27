@@ -22,8 +22,8 @@ Rückfall: Solange die Tabelle nicht geladen ist (Demo, offline, Bank) oder ein 
 
 ## 2. Übergang 1:1, dann Inhaber-Entscheide
 
-* `20261027100000_w4_rechte_einheit.sql`: sät alle Katalogrechte genau so, wie der Code sie heute gibt; `schreiben.*` übernimmt die **effektive** Liste inklusive der Stammdaten-Surcharge (Regel von `schreibRollen`). Bank `src/__tests__/w4/w4-rechte-einheit-pglite.test.js` ①②: Alt = Neu je Rolle (15 Profile + mitarbeiter) und Schlüssel; kein historisches Server-Recht ändert sich; der Client mit geladener Tabelle antwortet identisch.
-* `20261027100100_w4_rechte_inhaber_entscheide.sql` (danach, als Daten): Verdienst € je Person nur Administrator/GF/Lohn; `sonder.verdienst_eigen` ohne `mitarbeiter` (Mitarbeiter sieht keine eigenen €); `sonder.fuehrerschein_pflegen` mit Fuhrpark.
+* `20261028030000_w4_rechte_einheit.sql`: sät alle Katalogrechte genau so, wie der Code sie heute gibt; `schreiben.*` übernimmt die **effektive** Liste inklusive der Stammdaten-Surcharge (Regel von `schreibRollen`). Bank `src/__tests__/w4/w4-rechte-einheit-pglite.test.js` ①②: Alt = Neu je Rolle (15 Profile + mitarbeiter) und Schlüssel; kein historisches Server-Recht ändert sich; der Client mit geladener Tabelle antwortet identisch.
+* `20261028030100_w4_rechte_inhaber_entscheide.sql` (danach, als Daten): Verdienst € je Person nur Administrator/GF/Lohn; `sonder.verdienst_eigen` ohne `mitarbeiter` (Mitarbeiter sieht keine eigenen €); `sonder.fuehrerschein_pflegen` mit Fuhrpark.
 * Alte Browser, die noch `app:stammdaten.schreibrechte` schreiben: der Trigger übersetzt eine **Änderung** dieser Surcharge in `role_permissions` (gleiche Regel); eine Stammdaten-Schreibung ohne Änderung der Surcharge ändert kein Recht.
 
 ## 3. Server-Inventar (gemessen: alle Migrationen in PGlite, `pg_proc` + `pg_policies`)
@@ -64,4 +64,4 @@ Vollständige Liste (70 RECHT-, 4 SPIEGEL-Treffer, ~300 Bereichsaufrufe, ~655 Ad
 
 ## 7. Ausführung
 
-PGlite-Bänke grün. Staging und Prod setzt nur der Deploy-Agent um, in der Reihenfolge `20261027100000` → `20261027100100`, danach die Edge Functions `admin-accounts`, `konfig` und `backfill`. Der Client (Bundle) darf vorher oder nachher kommen: Ohne Server-Tabelle gilt der Code-Standard, ein noch nicht gesätes Recht fällt ebenfalls auf den Code-Standard zurück.
+PGlite-Bänke grün. Staging und Prod setzt nur der Deploy-Agent um, in der Reihenfolge `20261028030000` → `20261028030100`, danach die Edge Functions `admin-accounts`, `konfig` und `backfill`. Der Client (Bundle) darf vorher oder nachher kommen: Ohne Server-Tabelle gilt der Code-Standard, ein noch nicht gesätes Recht fällt ebenfalls auf den Code-Standard zurück.

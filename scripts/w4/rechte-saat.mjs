@@ -1,7 +1,7 @@
 // ============================================================
 //  W4 · RECHTE-EINHEIT (27.10.2026) — la SAAT SQL des droits, tirée du code.
 //  `node scripts/w4/rechte-saat.mjs` imprime le bloc que la migration
-//  20261027100000_w4_rechte_einheit.sql porte entre ses deux marqueurs ;
+//  20261028030000_w4_rechte_einheit.sql porte entre ses deux marqueurs ;
 //  `--pruefen` compare (sortie 1 si le SQL a dérivé du code). Le banc
 //  w4-rechte-einheit fait la même comparaison.
 // ============================================================
@@ -10,7 +10,7 @@ import path from "node:path";
 import { rechteKatalog } from "../../src/lib/rechteKatalog.js";
 import { DROLE_ZU_ROLLE } from "../../src/lib/rechteSpeicher.js";
 
-export const MIGRATION = path.join(process.cwd(), "supabase", "migrations", "20261027100000_w4_rechte_einheit.sql");
+export const MIGRATION = path.join(process.cwd(), "supabase", "migrations", "20261028030000_w4_rechte_einheit.sql");
 export const ANFANG = "-- >>> W4-SAAT (generiert: node scripts/w4/rechte-saat.mjs — nicht von Hand ändern)";
 export const ENDE = "-- <<< W4-SAAT";
 /** Droits serveur déjà semés par leurs migrations : on ne les ressème pas. */

@@ -1,7 +1,7 @@
 -- =============================================================================
 -- W4 « RECHTE-EINHEIT » (27.10.2026) — LES DÉCISIONS DU INHABER, COMME DONNÉES.
 -- =============================================================================
--- La migration précédente (20261027100000) a semé les droits d'AUJOURD'HUI, 1:1.
+-- La migration précédente (20261028030000) a semé les droits d'AUJOURD'HUI, 1:1.
 -- Celle-ci pose ensuite, par de simples lignes de role_permissions (réglables
 -- dans l'app, sans code), les quatre décisions transmises par la coordination :
 --

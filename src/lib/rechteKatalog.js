@@ -8,7 +8,7 @@
 //
 //  Le STANDARD de chaque droit est lu dans les listes du code (roles.js) :
 //  c'est l'« Alt » de la bascule, semé 1:1 par la migration
-//  20261027100000_w4_rechte_einheit.sql (banc w4-rechte-einheit : Alt = Neu
+//  20261028030000_w4_rechte_einheit.sql (banc w4-rechte-einheit : Alt = Neu
 //  par rôle et par clé). Les droits purement serveur (`plan.write`,
 //  `lohn.select`…) n'ont pas de standard ici : leur vérité est la table.
 // ============================================================

@@ -919,7 +919,7 @@
       "koerper:kvs_dokumentationen_stand(p_e jsonb)",
       "koerper:kvs_verf_wert(p_e jsonb)"
     ],
-    "20261027100000": [
+    "20261028030000": [
       "constraint:rechte_katalog.rechte_katalog_art_check",
       "constraint:rechte_katalog.rechte_katalog_pkey",
       "funktion:drole_aus_rolle(p_rolle rolle)",
