@@ -304,7 +304,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:monatsabschluss",
-      "quelle": "src/supabase.js:360",
+      "quelle": "src/supabase.js:375",
       "clefQuelle": "src/modules/abschluss/repository.js:237"
      },
      {
@@ -341,7 +341,7 @@
      "motif": "Monat ist bereits geschlossen",
      "quelle": "src/modules/abschluss/repository.js:204",
      "kollision": {
-      "quelle": "src/supabase.js:360",
+      "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:monatsabschluss",
       "clefQuelle": "src/modules/abschluss/repository.js:237"
@@ -651,7 +651,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:360",
+      "quelle": "src/supabase.js:375",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -686,7 +686,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:360",
+      "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
@@ -991,7 +991,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:360",
+      "quelle": "src/supabase.js:375",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -1026,7 +1026,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:360",
+      "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
@@ -1333,7 +1333,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnkonditionen",
-      "quelle": "src/supabase.js:360",
+      "quelle": "src/supabase.js:375",
       "clefQuelle": "src/modules/lohn/repository.js:848"
      },
      {
@@ -1368,7 +1368,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:360",
+      "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:lohnkonditionen",
       "clefQuelle": "src/modules/lohn/repository.js:848"
@@ -1794,7 +1794,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:360",
+      "quelle": "src/supabase.js:375",
       "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -1829,7 +1829,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:360",
+      "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
@@ -19915,7 +19915,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:monatsabschluss",
-      "quelle": "src/supabase.js:360",
+      "quelle": "src/supabase.js:375",
       "clefQuelle": "src/modules/abschluss/repository.js:361"
      },
      {
@@ -19952,7 +19952,7 @@
      "motif": "Monat ist nicht geschlossen",
      "quelle": "src/modules/abschluss/repository.js:307",
      "kollision": {
-      "quelle": "src/supabase.js:360",
+      "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:monatsabschluss",
       "clefQuelle": "src/modules/abschluss/repository.js:361"
@@ -20658,7 +20658,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnkonditionen",
-      "quelle": "src/supabase.js:360",
+      "quelle": "src/supabase.js:375",
       "clefQuelle": "src/modules/lohn/repository.js:893"
      },
      {
@@ -20695,7 +20695,7 @@
      "motif": "Diese Kondition ist bereits zurückgenommen",
      "quelle": "src/modules/lohn/repository.js:882",
      "kollision": {
-      "quelle": "src/supabase.js:360",
+      "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:lohnkonditionen",
       "clefQuelle": "src/modules/lohn/repository.js:893"
