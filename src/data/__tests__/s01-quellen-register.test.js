@@ -8,14 +8,16 @@
 //     rougit ici, une réparée aussi (on retire alors sa ligne) ;
 //   ④ le contrôleur voit les incohérences qu'on lui fabrique ;
 //   ⑤ l'interrupteur du rapprochement (S02) vaut, aujourd'hui, `true` pour
-//     planung, verwaltung et lohn, et rien d'autre — aucun drapeau basculé.
+//     planung, verwaltung et lohn, et rien d'autre — aucun drapeau basculé ;
+//     R3.3 : il reste allumé TANT QUE des écrivains KV existent ET que la
+//     copie serveur du domaine est coupée (app_config.kv_spiegel).
 // ============================================================
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { QUELLEN_REGISTER, READ_FROM_DOMAENEN, READ_FROM_PRODUKTION_2026_10_26,
-  registerPruefen, abgleichBeimLesen, KV_SPIEGEL } from "../quellenRegister.js";
+  registerPruefen, abgleichBeimLesen, KV_SPIEGEL, spiegelStandSetzen } from "../quellenRegister.js";
 import { VERDRAHTETE_DOMAENEN } from "../backendFlag.js";
 
 const ROOT = process.cwd();
@@ -87,9 +89,21 @@ describe("S01 · le registre des sources par domaine et opération", () => {
   });
 
   it("⑤ le rapprochement à la lecture reste allumé là où il existe — le comportement d'aujourd'hui", () => {
+    spiegelStandSetzen(null);
     const an = READ_FROM_DOMAENEN.filter((d) => abgleichBeimLesen(d));
     expect(an.sort()).toEqual(["lohn", "planung", "verwaltung"]);
     for (const d of an) expect(QUELLEN_REGISTER[d].abgleichBeimLesen.kvSchreiber.length, d).toBeGreaterThan(0);
+    // R3.3 : allumé ⇔ écrivains KV ET copie serveur coupée — chaque miroir, un à un.
+    const spiegel = [...new Set(an.map((d) => QUELLEN_REGISTER[d].abgleichBeimLesen.serverSpiegel).filter(Boolean))];
+    expect(spiegel.sort()).toEqual(["lohnsaetze", "stammdaten"]);
+    for (const s of spiegel) {
+      spiegelStandSetzen({ [s]: "an" });
+      for (const d of an) {
+        const a = QUELLEN_REGISTER[d].abgleichBeimLesen;
+        expect(abgleichBeimLesen(d), d + " sous " + s + "=an").toBe(a.kvSchreiber.length > 0 && a.serverSpiegel !== s);
+      }
+    }
+    spiegelStandSetzen(null);
   });
 
   it("⑦ Plan KV : chaque copie serveur est au registre, et chaque migration l'enregistre", () => {
@@ -101,7 +115,7 @@ describe("S01 · le registre des sources par domaine et opération", () => {
       .flatMap((f) => [...mig(f).matchAll(/insert into public\.kv_spiegel_quellen[^;]*?values \('([a-z0-9_]+)'/g)].map((m) => m[1]));
     expect([...new Set(alle)].sort()).toEqual(Object.keys(KV_SPIEGEL).sort());
     // Étapes 8/10 : un rapprochement à la lecture qui a son miroir serveur le nomme,
-    // et ce miroir est au registre ; le rapprochement, lui, reste allumé (⑤).
+    // et ce miroir est au registre ; le rapprochement reste allumé tant que le miroir est coupé (⑤).
     for (const d of ["planung", "verwaltung", "lohn"]) {
       const s = QUELLEN_REGISTER[d].abgleichBeimLesen.serverSpiegel;
       expect(s === null || !!KV_SPIEGEL[s], d).toBe(true);
