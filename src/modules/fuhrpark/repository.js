@@ -24,7 +24,7 @@ import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, istTeamModus } fr
 import { torWache } from "../../lib/torwache.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { queryClient } from "../../data/queryClient.js";
-import { isoDay, heuteIso } from "../../lib/dates.js";
+import { isoDay, heuteIso, berlinTag } from "../../lib/dates.js";
 import { clean, euro } from "../../lib/format.js";
 // Q58 (02.09.2026) — la Rückgabe ne se signe pas par n'importe qui : le rôle
 // qui écrit sur le Fuhrpark est nommé une seule fois, dans roles.js.
@@ -1324,7 +1324,7 @@ const kv = {
     if (!p) throw new Error("Protokoll nicht gefunden");
     if (p.widerrufen) return p; // idempotent — pas de trace pour un non-geste
     if (!clean(grund)) throw new Error("Der Grund des Widerrufs ist Pflicht");
-    const monat = String(p.ts || "").slice(0, 7);
+    const monat = (berlinTag(p.ts) || String(p.ts || "")).slice(0, 7); // R33 : le mois de BERLIN — `ts` est un horodatage UTC, signé le 1er entre 00 et 02 h il tombait sur le mois d'avant
     if (/^\d{4}-\d{2}$/.test(monat)) {
       let zu; try { zu = await abschlussRepository.istGeschlossen(monat); } catch { zu = false; }
       if (zu) throw new Error(`Monat ${monat} ist geschlossen — Protokoll-Widerruf nicht mehr möglich. Erst den Monatsabschluss öffnen.`);
