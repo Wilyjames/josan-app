@@ -62,7 +62,7 @@ describe("R33 · Mitarbeiter-Chronik : pas de montant de paie par personne chez 
     expect(chefin.some((e) => e.id === r.archiv.id), "la Geschäftsführung la retrouve").toBe(true);
     const tl = await dokumentationRepository.archivListe({ abteilungIds: ["mitarbeiter"], drole: "teamleiter" });
     expect(tl.some((e) => e.id === r.archiv.id), "le Teamleiter ne la voit pas").toBe(false);
-    // Sa propre chronique (tirée sous son profil, sans Lohnbuch), il la retrouve.
+    // Sa propre chronique (tirée sous son profil, sans montants), il la retrouve.
     const eigen = await dokumentationRepository.erstellen({ abteilungId: "mitarbeiter", art: "monat", datum, drole: "teamleiter", akteur: "Tom", fokus: name });
     const tl2 = await dokumentationRepository.archivListe({ abteilungIds: ["mitarbeiter"], drole: "teamleiter" });
     expect(tl2.some((e) => e.id === eigen.archiv.id), "sa propre pièce reste dans son archive").toBe(true);
@@ -73,20 +73,28 @@ describe("R33 · Mitarbeiter-Chronik : pas de montant de paie par personne chez 
 //  R33 · LA CHRONIQUE DU TEAMLEITER SE DISAIT COMPLÈTE.
 //
 //  Sous le profil Teamleiter, les livres des Abteilungen qu'il ne documente
-//  pas (Einsatzleitung, Lohn, Kraftstoff, Material…) tombent un à un dans
-//  `zusammenstellen`, et la chronique les taisait : elle écrivait « alles, was
-//  diese Person in diesem Zeitraum in allen Abteilungen betrifft », avec le
-//  nom de la personne MANQUANT (« Mitarbeiter-Chronik — : »), alors qu'elle
-//  n'en portait que deux.
+//  pas tombaient un à un, et la chronique les taisait. Depuis le
+//  Inhaber-Entscheid du 27.10.2026 (« oui » : le Teamleiter lit TOUS les
+//  Teilbücher, sans € et sans santé — r33-chronik-teamleiter-liest-alles), il
+//  n'en tombe plus aucun ; la règle « ce qui manque se nomme » reste celle du
+//  constructeur, mesurée ici sur lui.
 // ============================================================
 describe("R33 · Mitarbeiter-Chronik : ce qui manque se nomme, le nom se lit", () => {
   const datum = isoDay(new Date());
-  it("la chronique nomme la personne et les Abteilungen qu'elle ne contient pas", async () => {
+  it("la chronique du Teamleiter nomme la personne et se dit complète — elle l'est", async () => {
     const r = await dokumentationRepository.zusammenstellen({ abteilungId: "mitarbeiter", art: "monat", datum,
       drole: "teamleiter", akteur: "Tom", fokus: "Dorian Hellmann" });
     const h = r.buch.hinweise.join(" ");
     expect(h, "le nom de la personne").toContain("Mitarbeiter-Chronik — Dorian Hellmann:");
-    expect(h, "les Abteilungen absentes sont nommées").toMatch(/Nicht enthalten:.*Lohnbuchhaltung/);
-    expect(h, "elle ne se dit plus complète").not.toMatch(/in allen Abteilungen betrifft/);
+    expect(h, "aucune Abteilung absente").not.toMatch(/Nicht enthalten:/);
   }, 240000);
+
+  it("un livre qui tombe se nomme toujours (constructeur)", async () => {
+    const { mitarbeiterChronik } = await import("../buecher/mitarbeiter.js");
+    const { buch } = mitarbeiterChronik({ name: "Dorian Hellmann", buecher: {}, labels: {},
+      fehlend: [{ id: "lohn", label: "Lohnbuchhaltung", grund: "x" }] }, { spanne: { von: datum, bis: datum } });
+    const h = buch.hinweise.join(" ");
+    expect(h).toMatch(/Nicht enthalten:.*Lohnbuchhaltung/);
+    expect(h).not.toMatch(/in allen Abteilungen betrifft/);
+  });
 });
