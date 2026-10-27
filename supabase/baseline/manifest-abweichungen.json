@@ -909,6 +909,13 @@
     "20261027030100": [
       "koerper:profil_mitarbeiter_link_trg()"
     ],
+    "20261027040000": [
+      "funktion:tankbeleg_besitzer(p_beleg text)",
+      "funktion:tankbeleg_zuordnung_nur_eigene()",
+      "koerper:tankbeleg_besitzer(p_beleg text)",
+      "koerper:tankbeleg_zuordnung_nur_eigene()",
+      "trigger:app_state.trg_21_tankbeleg_nur_eigene"
+    ],
     "20261027030200": [
       "koerper:app_state_lese_urteil(p_key text)"
     ],
