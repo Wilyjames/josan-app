@@ -915,6 +915,21 @@
     "20261027030300": [
       "koerper:glocke_senden(p_liste jsonb)"
     ],
+    "20261027030400": [
+      "funktion:kv_doktyp_id(p text)",
+      "funktion:kv_madok_id(p text)",
+      "funktion:kvs_verwaltung_dokumente(p_alt jsonb, p_neu jsonb, p_version bigint, p_key text)",
+      "funktion:kvs_verwaltung_dokumente_paritaet()",
+      "koerper:kv_doktyp_id(p text)",
+      "koerper:kv_madok_id(p text)",
+      "koerper:kvs_verwaltung_dokumente(p_alt jsonb, p_neu jsonb, p_version bigint, p_key text)",
+      "koerper:kvs_verwaltung_dokumente_paritaet()",
+      "koerper:mitarbeiter_planbar_setzen(p_ma uuid)",
+      "spalte:dokument_typen.daten",
+      "spalte:dokument_typen.kv_version",
+      "spalte:ma_dokumente.daten",
+      "spalte:ma_dokumente.kv_version"
+    ],
     "20261027021000": [
       "enum:barem_strategie",
       "funktion:kvs_dokumentationen_stand(p_e jsonb)",
