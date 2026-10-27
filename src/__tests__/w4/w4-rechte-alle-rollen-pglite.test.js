@@ -241,10 +241,10 @@ describe("W4 — alle 16 Rollen vollständig eingerichtet", () => {
   it("⑨d Checkliste abzeichnen: QM ja, Kraftstoff nein, projekte-Halter weiter ja", async () => {
     const rows = await zeilen();
     const halter = (p) => rows.filter((x) => x.permission === p).map((x) => x.rolle).sort();
-    expect(halter("schreiben.checkliste_abzeichnen")).toEqual([...new Set([...halter("schreiben.projekte"), "qualitaetsmanagement"])].sort());
+    expect(halter("schreiben.checkliste_abzeichnen")).toEqual([...new Set([...halter("schreiben.projekte"), "qualitaetsmanagement", "einsatzleiter", "materialwirtschaft"])].sort()); // R34 : Note 29, Inhaber 27.10 — Einsatzleitung und Lagerist zeichnen ab
     const urteil = async (r) => (await als(r, uid(ROLLEN.indexOf(r)), () => q("select public.hat_recht('schreiben.checkliste_abzeichnen') as a, public.hat_recht('schreiben.projekte') as p")))[0];
     expect(await urteil("qualitaetsmanagement")).toEqual({ a: true, p: false });
-    expect(await urteil("kraftstoff")).toEqual({ a: false, p: false });
+    expect(await urteil("kraftstoff")).toEqual({ a: false, p: false }); expect(await urteil("einsatzleiter")).toEqual({ a: true, p: false }); expect(await urteil("materialwirtschaft")).toEqual({ a: true, p: false });
     expect(await urteil("projektmanager")).toEqual({ a: true, p: true });
     expect((await q("select bereich from public.app_state_schreibmatrix where grundschluessel = 'state:akten' order by 1")).map((x) => x.bereich))
       .toEqual(["checkliste_abzeichnen", "projekte"]);
