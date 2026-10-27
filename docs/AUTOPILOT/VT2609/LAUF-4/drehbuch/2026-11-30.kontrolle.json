@@ -3018,7 +3018,7 @@
     "anker": [
      "kraftstoff-postfach-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:623 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektAnlegen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:624 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektAnlegen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-hochladen"
@@ -3098,7 +3098,7 @@
     "anker": [
      "kraftstoff-postfach-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:623 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektAnlegen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:624 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektAnlegen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-hochladen"
@@ -3202,7 +3202,7 @@
     "anker": [
      "kraftstoff-postfach-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:623 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektAnlegen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:624 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektAnlegen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-hochladen"
@@ -13172,7 +13172,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:360",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2239"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2240"
      },
      {
       "was": "état final",
@@ -13209,7 +13209,7 @@
       "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2239"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2240"
      },
      "endzustand": "les deux comptes sont décomptés (m15 de 6 à 7, m01 de 6 à 7) : la reprise relit le magasin frais et ajoute son compte sans toucher à celui du premier onglet, rien n'est perdu ; deux lignes urlaub_verbucht au Verlauf"
     }
@@ -29056,7 +29056,7 @@
     "anker": [
      "kraftstoff-postfach-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1414 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1415 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-entfernen"
@@ -29207,7 +29207,7 @@
     "anker": [
      "kraftstoff-postfach-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1414 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1415 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-entfernen"
@@ -29288,7 +29288,7 @@
     "anker": [
      "kraftstoff-postfach-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1414 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1415 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-entfernen"
@@ -29389,7 +29389,7 @@
     "anker": [
      "kraftstoff-postfach-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1414 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1415 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-entfernen"
@@ -34253,7 +34253,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:360",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2840"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2841"
      },
      {
       "was": "état final",
@@ -34290,7 +34290,7 @@
       "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2840"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2841"
      },
      "endzustand": "le jour est rendu une seule fois (genommen de m15 revient à 6) ; la seconde écriture, rejouée sur l'état frais, ne trouve plus l'entrée et rend schon:true sans écrire"
     }
@@ -37145,7 +37145,7 @@
     "anker": [
      "kraftstoff-postfach-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1414 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1415 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-entfernen"

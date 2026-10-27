@@ -925,6 +925,7 @@
       "funktion:drole_aus_rolle(p_rolle rolle)",
       "funktion:hat_recht(p_recht text)",
       "funktion:hat_recht_fuer(p_uid uuid, p_recht text)",
+      "funktion:rechte_katalog_nachziehen()",
       "funktion:rechte_setzen(p_aenderungen jsonb)",
       "funktion:rollen_von(p_uid uuid)",
       "funktion:schreibrecht_angleichen(p_bereich text, p_droles text[])",
@@ -938,6 +939,7 @@
       "koerper:drole_aus_rolle(p_rolle rolle)",
       "koerper:hat_recht(p_recht text)",
       "koerper:hat_recht_fuer(p_uid uuid, p_recht text)",
+      "koerper:rechte_katalog_nachziehen()",
       "koerper:rechte_setzen(p_aenderungen jsonb)",
       "koerper:rollen_von(p_uid uuid)",
       "koerper:schreibrecht_angleichen(p_bereich text, p_droles text[])",
@@ -954,7 +956,8 @@
       "spalte:rechte_katalog.recht",
       "spalte:rechte_katalog.standard",
       "spalte:rechte_katalog.unentziehbar",
-      "tabelle:rechte_katalog"
+      "tabelle:rechte_katalog",
+      "trigger:role_permissions.trg_rechte_katalog_nachziehen"
     ]
   }
 }

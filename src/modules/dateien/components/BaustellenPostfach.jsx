@@ -78,6 +78,7 @@ import { PostfachDownload } from "../../dokumentation/components/DokumentationBe
 // dans le graphe de ce fichier (le bouton juste au-dessus en vient) ; on lui
 // emprunte sa règle plutôt que d'en écrire une seconde, qui divergerait.
 import { datumVon } from "../../dokumentation/logic.js";
+import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : `sonder.postfach_*` (role_permissions)
 
 // Profils autorisés à AJOUTER une pièce depuis le Postfach (Wortlaut 18.07).
 // master = Administrator (« Dieu de l'app »), chefin = GF, teamleiter = coordination.
@@ -263,10 +264,10 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
   const lnFile = useRef(null);
   const tbFile = useRef(null);
   const fotoFile = useRef(null);
-  const canLn = DARF_LN.includes(drole);
-  const canRech = DARF_RECH.includes(drole);
-  const canTank = DARF_TANK.includes(drole);
-  const canFoto = DARF_FOTO.includes(drole);
+  const canLn = rechtOderStandard("sonder.postfach_ln", drole, DARF_LN);
+  const canRech = rechtOderStandard("sonder.postfach_rechnung", drole, DARF_RECH);
+  const canTank = rechtOderStandard("sonder.postfach_tankbeleg", drole, DARF_TANK);
+  const canFoto = rechtOderStandard("sonder.postfach_foto", drole, DARF_FOTO);
   const tage = (kasten && kasten.tage) || [];
   const ersterTag = tage[0] != null ? tage[0] : 0;
   const letzterTag = tage.length ? tage[tage.length - 1] : 6;
@@ -897,10 +898,10 @@ export default function BaustellenPostfach(props) {
   // ---- Suppression (Wortlaut 19.07 : « ce qu'on ajoute, on doit pouvoir le
   // löschen — partout où on upload »). Réutilise les suppressions backend. ----
   const qc = useQueryClient();
-  const canLn = DARF_LN.includes(drole);
-  const canRech = DARF_RECH.includes(drole);
-  const canTank = DARF_TANK.includes(drole);
-  const canFoto = DARF_FOTO.includes(drole);
+  const canLn = rechtOderStandard("sonder.postfach_ln", drole, DARF_LN);
+  const canRech = rechtOderStandard("sonder.postfach_rechnung", drole, DARF_RECH);
+  const canTank = rechtOderStandard("sonder.postfach_tankbeleg", drole, DARF_TANK);
+  const canFoto = rechtOderStandard("sonder.postfach_foto", drole, DARF_FOTO);
   // 04.09.2026, ronde 7 — la corbeille des photos de CE Kasten.
   const [fotoKorb, setFotoKorb] = useState([]);
 

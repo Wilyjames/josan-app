@@ -7707,7 +7707,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: app:demoglobal",
       "quelle": "src/supabase.js:360",
-      "clefQuelle": "src/modules/demo/global.js:310"
+      "clefQuelle": "src/modules/demo/global.js:311"
      },
      {
       "was": "état final",
@@ -7744,7 +7744,7 @@
       "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: app:demoglobal",
-      "clefQuelle": "src/modules/demo/global.js:310"
+      "clefQuelle": "src/modules/demo/global.js:311"
      },
      "endzustand": "deux onglets du même master : le premier abaisse le drapeau durable et pose la seule ligne demo_global_aus ; le second, parti d une lecture périmée (aktiv encore true), relit le drapeau DURABLE en tête (l.232) et rend { schonAus:true } sans écrire (R25 A6/A13) : une seule extinction réelle, une seule ligne de Verlauf ; une collision d écriture sur app:demoglobal suit la reprise générique de storage.js"
     }
@@ -28057,7 +28057,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:smart-bilanz",
       "quelle": "src/supabase.js:360",
-      "clefQuelle": "src/modules/smart/bilanzRepository.js:56"
+      "clefQuelle": "src/modules/smart/bilanzRepository.js:57"
      },
      {
       "was": "état final",
@@ -28096,7 +28096,7 @@
       "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:smart-bilanz",
-      "clefQuelle": "src/modules/smart/bilanzRepository.js:56"
+      "clefQuelle": "src/modules/smart/bilanzRepository.js:57"
      },
      "endzustand": "la première photo de la semaine gagne : le magasin garde celle du premier onglet (anzahl 1) ; le second, rejoué sur la liste fraîche relue après la collision, est refusé"
     }
@@ -30856,7 +30856,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:360",
-      "clefQuelle": "src/modules/verwaltung/repository.js:1745"
+      "clefQuelle": "src/modules/verwaltung/repository.js:1746"
      },
      {
       "was": "état final",
@@ -30880,7 +30880,7 @@
       "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:1745"
+      "clefQuelle": "src/modules/verwaltung/repository.js:1746"
      },
      "endzustand": "la fusion est écrite une seule fois (version 1) ; la seconde, rejouée sur l'état frais après la collision, lit la version et ne fait rien"
     }
@@ -30924,7 +30924,7 @@
      "filter": {
       "key": "eq.state:verwaltung"
      },
-     "quelle": "src/modules/verwaltung/repository.js:1745"
+     "quelle": "src/modules/verwaltung/repository.js:1746"
     }
    },
    "erwartet": {
@@ -31571,7 +31571,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:360",
-      "clefQuelle": "src/modules/verwaltung/repository.js:622"
+      "clefQuelle": "src/modules/verwaltung/repository.js:623"
      },
      {
       "was": "état final",
@@ -31608,7 +31608,7 @@
       "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:622"
+      "clefQuelle": "src/modules/verwaltung/repository.js:623"
      },
      "endzustand": "les deux types figurent au registre, deux lignes dokumenttyp_angelegt, rien de perdu"
     }
@@ -31933,7 +31933,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:360",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2276"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2277"
      },
      {
       "was": "état final",
@@ -31970,7 +31970,7 @@
       "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2276"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2277"
      },
      "endzustand": "les deux demandes sont offen dans urlaubFreigaben, deux lignes einsatz_freigabe_angefordert, deux cloches chez dispo:einsatzleiter, rien de perdu"
     }
@@ -32283,7 +32283,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:360",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3047"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3048"
      },
      {
       "was": "état final",
@@ -32320,7 +32320,7 @@
       "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3047"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3048"
      },
      "endzustand": "les listes de m03 et de m14 sont toutes deux écrites dans maFunktionen, deux lignes funktionen_gesetzt, rien de perdu"
     }
@@ -32624,7 +32624,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:360",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3104"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3105"
      },
      {
       "was": "état final",
@@ -32661,7 +32661,7 @@
       "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3104"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3105"
      },
      "endzustand": "un seul article, qui porte les valeurs du second onglet (taille XL, seuil 8) car la porte réécrit les cinq champs ; deux lignes de Verlauf (psa_artikel_angelegt puis psa_artikel_geaendert), rien d'autre de perdu"
     }
@@ -32950,7 +32950,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:360",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3244"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3245"
      },
      {
       "was": "état final",
@@ -32987,7 +32987,7 @@
       "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3244"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3245"
      },
      "endzustand": "la Bestellung est livrée une seule fois : une Kostenposition, un relèvement du stock ; la seconde écriture, rejouée sur l'état frais, voit le statut geliefert et ne fait rien"
     }
@@ -33294,7 +33294,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:360",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3208"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3209"
      },
      {
       "was": "état final",
@@ -33331,7 +33331,7 @@
       "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3208"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3209"
      },
      "endzustand": "une seule Bestellung, qui porte les valeurs du second onglet (quantité 12, montant 240) car la porte réécrit tous les champs ; deux lignes de Verlauf (psa_bestellung_angelegt puis psa_bestellung_geaendert)"
     }
@@ -33523,7 +33523,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:360",
-      "clefQuelle": "src/modules/verwaltung/repository.js:1665"
+      "clefQuelle": "src/modules/verwaltung/repository.js:1666"
      },
      {
       "was": "état final",
@@ -33547,7 +33547,7 @@
       "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:1665"
+      "clefQuelle": "src/modules/verwaltung/repository.js:1666"
      },
      "endzustand": "le catalogue est semé une seule fois, la marque de version est posée par la première écriture ; la seconde, rejouée sur l'état frais, rend angelegt:0"
     }
@@ -33591,7 +33591,7 @@
      "filter": {
       "key": "eq.state:verwaltung"
      },
-     "quelle": "src/modules/verwaltung/repository.js:1665"
+     "quelle": "src/modules/verwaltung/repository.js:1666"
     }
    },
    "erwartet": {
@@ -33918,7 +33918,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:360",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2515"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2516"
      },
      {
       "was": "état final",
@@ -33955,7 +33955,7 @@
       "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2515"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2516"
      },
      "endzustand": "la marque de 2026 est posée une seule fois, avec l'horodatage du premier onglet ; la seconde écriture, rejouée sur l'état frais, voit la marque et rend schonGebucht:true"
     }
@@ -34232,7 +34232,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:360",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2154"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2155"
      },
      {
       "was": "état final",
@@ -34269,7 +34269,7 @@
       "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2154"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2155"
      },
      "endzustand": "le compte de m03 passe à 2027 une seule fois ; la seconde écriture, rejouée sur l'état frais, ne trouve plus de poche pour 2027 et rend uebernommen:0"
     }
@@ -36006,7 +36006,7 @@
      "filter": {
       "key": "eq.state:verwaltung"
      },
-     "quelle": "src/modules/verwaltung/repository.js:1745"
+     "quelle": "src/modules/verwaltung/repository.js:1746"
     }
    },
    "erwartet": {
@@ -36071,7 +36071,7 @@
      "filter": {
       "key": "eq.state:verwaltung"
      },
-     "quelle": "src/modules/verwaltung/repository.js:1665"
+     "quelle": "src/modules/verwaltung/repository.js:1666"
     }
    },
    "erwartet": {
@@ -55497,7 +55497,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:360",
-      "clefQuelle": "src/modules/verwaltung/repository.js:920"
+      "clefQuelle": "src/modules/verwaltung/repository.js:921"
      },
      {
       "was": "état final",
@@ -55534,7 +55534,7 @@
       "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:920"
+      "clefQuelle": "src/modules/verwaltung/repository.js:921"
      },
      "endzustand": "les deux pièces sont archivées (deletedAt), deux lignes dokument_geloescht, deux cloches (m15 et m14), rien de perdu"
     }
@@ -55932,7 +55932,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:360",
-      "clefQuelle": "src/modules/verwaltung/repository.js:698"
+      "clefQuelle": "src/modules/verwaltung/repository.js:699"
      },
      {
       "was": "état final",
@@ -55969,7 +55969,7 @@
       "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:698"
+      "clefQuelle": "src/modules/verwaltung/repository.js:699"
      },
      "endzustand": "les deux types sont au Papierkorb et absents du registre, deux lignes dokumenttyp_geloescht, rien de perdu"
     }
@@ -56478,7 +56478,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:360",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3134"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3135"
      },
      {
       "was": "état final",
@@ -56515,7 +56515,7 @@
       "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3134"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3135"
      },
      "endzustand": "l'article est au Papierkorb une seule fois ; la seconde écriture, rejouée sur l'état frais, ne le trouve plus et rend schon:true sans écrire"
     }
@@ -56888,7 +56888,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:360",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3336"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3337"
      },
      {
       "was": "état final",
@@ -56925,7 +56925,7 @@
       "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3336"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3337"
      },
      "endzustand": "la Bestellung est au Papierkorb une seule fois, le stock n'est repris qu'une fois ; la seconde écriture, rejouée sur l'état frais, ne la trouve plus et rend schon:true"
     }
@@ -57301,7 +57301,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:360",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3281"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3282"
      },
      {
       "was": "état final",
@@ -57340,7 +57340,7 @@
       "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3281"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3282"
      },
      "endzustand": "la livraison est défaite une seule fois, le stock n'est repris qu'une fois ; la seconde écriture, rejouée sur l'état frais, voit la Bestellung à bestellt et est refusée par le contrôle d'état de la porte"
     }
@@ -60728,7 +60728,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:360",
-      "clefQuelle": "src/modules/verwaltung/repository.js:763"
+      "clefQuelle": "src/modules/verwaltung/repository.js:764"
      },
      {
       "was": "état final",
@@ -60765,7 +60765,7 @@
       "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:763"
+      "clefQuelle": "src/modules/verwaltung/repository.js:764"
      },
      "endzustand": "les deux types sont purgés du Papierkorb, deux lignes dokumenttyp_endgueltig_geloescht, rien de perdu"
     }
@@ -61159,7 +61159,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:360",
-      "clefQuelle": "src/modules/verwaltung/repository.js:730"
+      "clefQuelle": "src/modules/verwaltung/repository.js:731"
      },
      {
       "was": "état final",
@@ -61196,7 +61196,7 @@
       "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:730"
+      "clefQuelle": "src/modules/verwaltung/repository.js:731"
      },
      "endzustand": "les deux types sont revenus au registre et absents du Papierkorb, deux lignes dokumenttyp_wiederhergestellt, rien de perdu"
     }
@@ -61598,7 +61598,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:360",
-      "clefQuelle": "src/modules/verwaltung/repository.js:1060"
+      "clefQuelle": "src/modules/verwaltung/repository.js:1061"
      },
      {
       "was": "état final",
@@ -61635,7 +61635,7 @@
       "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:1060"
+      "clefQuelle": "src/modules/verwaltung/repository.js:1061"
      },
      "endzustand": "les deux pièces sont revenues au dossier (deletedAt levé), deux lignes dokument_wiederhergestellt, rien de perdu"
     }
@@ -62011,7 +62011,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:360",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3161"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3162"
      },
      {
       "was": "état final",
@@ -62050,7 +62050,7 @@
       "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3161"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3162"
      },
      "endzustand": "l'article est revenu une seule fois ; la seconde écriture, rejouée sur l'état frais, ne le trouve plus au Papierkorb et est refusée par le contrôle d'état de la porte"
     }
@@ -62426,7 +62426,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:360",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3382"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3383"
      },
      {
       "was": "état final",
@@ -62465,7 +62465,7 @@
       "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:3382"
+      "clefQuelle": "src/modules/verwaltung/repository.js:3383"
      },
      "endzustand": "la Bestellung est revenue une seule fois ; la seconde écriture, rejouée sur l'état frais, ne la trouve plus au Papierkorb et est refusée par le contrôle d'état de la porte"
     }

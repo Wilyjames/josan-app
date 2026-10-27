@@ -240,6 +240,7 @@ import { darfSchreiben, schreibRechteAktuell, SCHREIB_BEREICHE, DOKUMENTREGEL_RO
 // repartait dans chaque sauvegarde. L'effaceur vit chez l'écrivain de l'index
 // (`lib/files.js`), la porte l'appelle — elle ne recopie pas sa discipline.
 import { dateiEntfernen } from "../../lib/files.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 /** 04.09.2026 — QUI REPREND UNE EINSATZ-FREIGABE DÉJÀ TRANCHÉE.
  *  La liste n'est pas un arbitrage : c'est EXACTEMENT celle que l'écran
@@ -278,7 +279,7 @@ export const VERWALTUNG_RUECKWEG_ROLLEN = ["master", "chefin", "verwaltung"];
 
 /** Le refus de rôle des portes de retour — une seule phrase, un seul endroit. */
 function rueckwegRolleWache(drole) {
-  if (!VERWALTUNG_RUECKWEG_ROLLEN.includes(clean(drole)))
+  if (!rechtOderStandard("sonder.verwaltung_rueckweg", clean(drole), VERWALTUNG_RUECKWEG_ROLLEN))   // W4 · 27.10.2026 : `sonder.verwaltung_rueckweg`
     throw new Error("Keine Berechtigung — die Verwaltung entscheidet darüber");
 }
 

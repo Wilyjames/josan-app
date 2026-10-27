@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-27T06:12:31.840Z",
+ "erzeugtAm": "2026-10-27T06:26:10.095Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -82009,7 +82009,7 @@
    ],
    "gestesCompte": 2,
    "definiEn": [
-    "src/lib/backup.js:872"
+    "src/lib/backup.js:873"
    ],
    "appellePortes": [
     "notificationsRepository.sende"
@@ -83550,16 +83550,16 @@
     "rechte_setzen"
    ],
    "parCeQuElleAppelle": [
+    "TABELLE.get",
     "bereichDef",
     "live.includes",
     "liveRollen",
     "logEreignis",
     "mitarbeiterAlphabetisch",
     "notificationsRepository.sende",
+    "rechteGeladen",
     "rechteKatalog",
-    "rechteSetzen",
-    "rechteSpur",
-    "schreibListeSetzen"
+    "rechteSetzen"
    ],
    "liensParCeQuElleAppelle": [
     "abschlussRepository.oeffnen>tabelle:event_log",

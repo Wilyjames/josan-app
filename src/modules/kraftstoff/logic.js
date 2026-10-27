@@ -54,7 +54,7 @@ import { activeLocale, tt } from "../../i18n.js";
 //  bouton que la porte refusera, et ne cache jamais une porte ouverte.
 // ------------------------------------------------------------
 export function darfFehlendesGeldBuchen(rolle, schreibRechte = null) {
-  if (rolle === "kraftstoff" || rolle === "master") return true;
+  if (rechtOderStandard("sonder.fehlendes_geld_buchen", rolle, ["kraftstoff", "master"])) return true;   // W4 · 27.10.2026
   const roh = schreibRechte && schreibRechte.kraftstoff;
   if (!Array.isArray(roh) || !roh.filter(istProfil).length) return false;
   return darfSchreiben("kraftstoff", rolle, schreibRechte);
@@ -431,6 +431,7 @@ export function stornoKandidaten(fuelreq = {}, zaehltNoch = null) {
 export const rund1 = (x) => Math.round((+x || 0) * 10) / 10;
 // n°482 : une seule écriture de l'arrondi dans la maison (`lib/format.js`).
 import { rund2 } from "../../lib/format.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 export { rund2 };
 
 /** Σ km des Umwege (km inconnus = 0 — le serveur recalculera). */

@@ -37,6 +37,7 @@ import { leereZelle } from "./logic.js";
 import { MATRIX_ART, DISTANZ_QUELLE, DISTANZ_LAGE, schluesselTeil } from "./logic.js";
 import { distanzRepository } from "./repository.js";
 import { sGet, sSet, sSeriell } from "../../lib/storage.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 /** Le préfixe. Un seul endroit — un second aurait fini par diverger, et la
  *  purge aurait laissé derrière elle ce que le semis appelait autrement. */
@@ -689,7 +690,7 @@ export async function personalaktePurgieren() {
  *  celle-ci decide qui peut ecrire dans le plan de la semaine.
  */
 export function saatSichtbar(rolle, suche) {
-  if (String(rolle || "") !== "master") return false;
+  if (!rechtOderStandard("sonder.werksreset", String(rolle || ""), ["master"])) return false;   // W4 · 27.10.2026 : `sonder.werksreset`
   const s = suche !== undefined
     ? suche
     : (typeof window !== "undefined" && window.location ? window.location.search : "");
