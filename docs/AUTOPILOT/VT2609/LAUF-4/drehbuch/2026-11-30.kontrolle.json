@@ -13788,7 +13788,7 @@
     "anker": [
      "mitarbeiter-checkin"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:56 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinBuchen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 📍 Check-in « Ich bin vor Ort » »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:57 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinBuchen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 📍 Check-in « Ich bin vor Ort » »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-checkin"
@@ -14038,7 +14038,7 @@
     "anker": [
      "mitarbeiter-tausch-antwort"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:407 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.tauschKollegeAntwort : ansicht « ma », chemin « Mitarbeiter-App › Anträge › Antwort sur une demande de Tausch (✓ Ich tausche mit dir) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:408 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.tauschKollegeAntwort : ansicht « ma », chemin « Mitarbeiter-App › Anträge › Antwort sur une demande de Tausch (✓ Ich tausche mit dir) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-tausch-antwort"
@@ -23195,7 +23195,7 @@
     "anker": [
      "lohn-abzuege-kraftstoff-decide"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:616 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugAblehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:621 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugAblehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-kraftstoff-decide · H2|lohn|lohn-abzuege-kraftstoff-decide"
@@ -23279,7 +23279,7 @@
     "anker": [
      "lohn-abzuege-kraftstoff-decide"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:616 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugBestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:621 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugBestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-kraftstoff-decide · H2|lohn|lohn-abzuege-kraftstoff-decide"
@@ -28530,7 +28530,7 @@
     "anker": [
      "lohn-abzuege-kraftstoff-decide"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:616 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugAblehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:621 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugAblehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-kraftstoff-decide · H2|lohn|lohn-abzuege-kraftstoff-decide"
@@ -28607,7 +28607,7 @@
     "anker": [
      "lohn-abzuege-kraftstoff-decide"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:616 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugAblehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:621 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugAblehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-kraftstoff-decide · H2|lohn|lohn-abzuege-kraftstoff-decide"
@@ -28712,7 +28712,7 @@
     "anker": [
      "lohn-abzuege-kraftstoff-decide"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:616 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugAblehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:621 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugAblehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-kraftstoff-decide · H2|lohn|lohn-abzuege-kraftstoff-decide"
