@@ -581,7 +581,7 @@ import { seedeDemoLnKlaerung, klaerungRepository, KLAERUNG_QK } from "../modules
 // 04.09.2026 — S20 : l'Ist-Zeit d'un mois CLOS ne s'écrit plus en silence ;
 // elle ouvre un cas de Klärung chez la paie (voir `saveIst`, MaPlan).
 import { lohnKlaerungRepository } from "../modules/lohn/klaerung.js";
-import { seedeDemoStatistik } from "../modules/statistik/index.js";
+import { seedeDemoStatistik } from "../modules/statistik/index.js"; import { useFirmenErgebnisse } from "../modules/statistik/useFirmenErgebnisse.js";
 import { seedeDemoLohn } from "../modules/lohn/index.js";
 import { seedeDemoKoordination, KoordinationWaechter } from "../modules/koordination/index.js";
 import { StellungnahmeBanner, seedeDemoNotation, useNotation, hinweiseFuerPersonen,
@@ -599,7 +599,7 @@ import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMateria
 // Material-Lage exactement comme le Baustellen-Postfach et la Checkliste le
 // lisent : une seule écriture de « ce que le plan demande », jamais deux.
 import { postfachMaterial } from "../modules/dateien/logic.js";
-import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen, doppeltMitFuer, doppelteZuordnung, kaestenFuerZeitraum } from "../lib/geld.js";
+import { FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen, doppeltMitFuer, doppelteZuordnung, kaestenFuerZeitraum } from "../lib/geld.js";
 // F1 (28.09.2026) — `nachDuplikationReindexieren` : la duplication réindexe
 // enfin, comme la suppression le fait depuis toujours. La fonction est PURE :
 // cet écran lui passe ce qu'il a lu, elle rend ce qu'il doit écrire.
@@ -5891,7 +5891,7 @@ function Dispo(props){
         {view==="lohnauto"&&<LohnBereich data={data} ist={props.ist} drole={drole} lnState={props.lnState}
           befund={props.befund} tabZiel={tabFuer(tabZiel,"lohnauto")}
           setStammdaten={props.setStammdaten} toast={props.toast} goto={go} onZiel={oeffneZiel} onVorschau={setLohnVorschau}/>}
-        {view==="finanzen"&&<FinanzenView {...props}/>}
+        {view==="finanzen"&&<FinanzenView {...props} goto={go}/>}
         {/* P7 (Wortlaut §20/§64) : profil STATISTIKER — quatre menus détaillés
             (un seul composant routé par `view`) : Rentabilität je Baustelle
             (auto + Pauschal-Umlage carburant), Kosten-Zuordnung (Vorschläge :
@@ -6235,16 +6235,16 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
   const abs=useMemo(()=>buildAbsences(antraege),[antraege]);
   // Décision 18.07 : l'alerte « Ruhezeit < 11 h » a été retirée du Cockpit
   // (Wortlaut : « les Ruhezeit ne doivent pas entrer là-dedans »).
+  const trendPerioden=useMemo(()=>data.weeks.slice(-12).map(w=>({periode:"woche",anker:isoDay(revDate(w.monday)||new Date())})),[data.weeks]);
+  const trendErg=useFirmenErgebnisse({data,fin,fuelwk,rechnreg,ist,perioden:trendPerioden});
   const trend=useMemo(()=>{const wks=data.weeks.slice(-12);
     const hs=wks.map(w=>computeWeek(w).net/60);
-    let gw=null;const Fh=normFin(fin);
-    // Même socle que le Gewinn-Cockpit (FinanzenView) : Rechnungsausgang importé
-    // + Ist-Zeiten — sinon le trend contredisait l'écran Finanzen (audit 23.07).
-    const regRows=(rechnreg&&rechnreg.rows)||[];
-    if((Fh.rechnungen||[]).length||regRows.length){const G=buildGeld(data,fin,{fuelwk,rechnreg,ist});
-      gw=wks.map(w=>{const i=data.weeks.indexOf(w);
-        return G.valid.filter(e=>e.wi===i).reduce((s,e)=>s+(G.erloes[e.id]||0)-(G.lohnBy[e.id]||0)-(G.fuelBy[e.id]||0),0);});}
-    return{wks,hs,gw};},[data,fin,fuelwk,rechnreg,ist]);
+    // 27.10.2026 (liste des modules n°6) — le Gewinn de la semaine est celui de la
+    // Statistik (Erlös − TOUS les coûts), lu semaine par semaine : plus de calcul
+    // « Rechnungen − Lohn − Kraftstoff » propre au Cockpit. Sans Erlös ni coût mesuré : rien.
+    // (une semaine sans mesure compte 0 dans le trait, comme avant).
+    const gw=trendErg&&trendErg.some(e=>e&&e.res&&e.res.summe&&(+e.res.summe.erloes||+e.res.summe.kosten))?trendErg.map(e=>(e&&e.res&&e.res.summe?+e.res.summe.gewinn||0:0)):null;
+    return{wks,hs,gw};},[data,trendErg]);
   const withE=[...new Set(E.map(e=>e.name))];
   // ============================================================
   //  SCÉNARIO S003/S011 (campagne 150, 08.08) — LE COCKPIT COMPTAIT SUR
@@ -6457,9 +6457,9 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
           est l'étiquette de la maison : 800, capitales larges, deux thèmes. */}
       <div className="fns trend-lbl">{tt("NETTO-STUNDEN / WOCHE")}</div>
       <Spark values={trend.hs} color={C.prim} h={42}/>
-      {trend.gw&&rechtOderStandard("sonder.gewinn_sehen",drole||"",["master","chefin"])&&<><div className="fns trend-lbl zweit">{tt("GEWINN / WOCHE (Rechnungen − Lohn − Kraftstoff)")}</div>
+      {trend.gw&&rechtOderStandard("sonder.gewinn_sehen",drole||"",["master","chefin"])&&<><div className="fns trend-lbl zweit">{tt("GEWINN / WOCHE (Statistik: Erlös − alle Kosten)")}</div>
         <Spark values={trend.gw.map(x=>Math.max(0,x))} color={C.green} h={42}/>
-        {trend.gw.some(x=>x<0)&&<div className="hint">{tt("Wochen mit Verlust erscheinen im Balken als 0 — Details im Gewinn-Cockpit.")}</div>}</>}
+        {trend.gw.some(x=>x<0)&&<div className="hint">{tt("Wochen mit Verlust erscheinen im Balken als 0 — Details in der Statistik (Rentabilität je Baustelle).")}</div>}</>}
       <div className="spark-legend"><span>{trend.wks[0]?.tag||""}</span><span>{trend.wks[trend.wks.length-1]?.tag||""}</span></div>
     </Sec>}
   </div>);
@@ -12524,11 +12524,11 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
 // plus le plan complet ici. L'ancien WeekMini (plan entier) est supprimé.
 
 // ---------- MONAT & STATISTIK (mit Quartal-Modus) ----------
-function MonatView({data,ist,drole,toast,goto,
-  // I1 (update 16) — voir PlanEdit : la carte, ou le comportement d'hier nommé.
-  befund=null}){
+function MonatView({data,drole,toast,goto,
+  // n°5 (27.10.2026) : ni `ist` ni `befund` — aucun montant ne se calcule ici.
+  }){
   const sd=data.stammdaten;
-  const befundKarteHier=useMemo(()=>karteOder(befund,{ist}),[befund,ist]);
+  // n°5 (27.10.2026) : plus de `befundKarteHier` ici — aucun montant ne se calcule dans Monat & Statistik.
   const all=useMemo(()=>allEinsaetze(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date&&e.wirk.zaehlt),[data]);
   // n°188 — meme motif qu au Lohn-Monat : la barre des mois se construit sur
   // ce qui est PLANIFIE, le calcul reste sur ce qui COMPTE.
@@ -12560,24 +12560,24 @@ function MonatView({data,ist,drole,toast,goto,
   useEffect(()=>{if(months.length&&!months.includes(mk))setMk(months[0]);},[months.join("|")]);
   const list=mode==="quartal"?all:all.filter(e=>monthKey(e.date)===mk);
   const agg=useMemo(()=>{
-    const perMA={},perFn={},perB={},status={};let net=0,eur=0,kritisch=0,autoN=0;
+    const perMA={},perFn={},perB={},status={};let net=0,kritisch=0,autoN=0;
     const dk={};
     list.forEach(e=>{net+=e.net;if(e.kritisch)kritisch++;if(e.auto)autoN++;
-      // I1 · update 16 : la Statistik compte l'argent RÉELLEMENT dû — donc le
-      // décompte quand il existe, la proposition sinon (`istFuer`).
-      const v=lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e)).total;eur+=v;
+      // 27.10.2026 — liste des modules n°5. Wilfrid : « pk devrais il recalculer
+      // la paie alors que le lohn le fait deja? ». Ici se comptent Einsätze et
+      // heures ; l'argent du mois (un seul agrégateur, `berechneLohnMonat`) se lit au Lohn (automatisch).
       // n°321 : « Aktive Mitarbeiter » se compte par PERSONNE. Un homme écrit
       // de deux façons faisait deux lignes et deux têtes dans le KPI.
       const nK=namensSchluessel(e.name);
-      const A=perMA[nK]=perMA[nK]||{count:0,net:0,eur:0,name:""};if(!A.name&&clean(e.name))A.name=e.name;A.count++;A.net+=e.net;A.eur+=v;
-      if(e.funktion){const F=perFn[e.funktion]=perFn[e.funktion]||{count:0,net:0,eur:0};F.count++;F.net+=e.net;F.eur+=v;}
-      const B=perB[e.baustelle]=perB[e.baustelle]||{count:0,net:0,eur:0};B.count++;B.net+=e.net;B.eur+=v;
+      const A=perMA[nK]=perMA[nK]||{count:0,net:0,name:""};if(!A.name&&clean(e.name))A.name=e.name;A.count++;A.net+=e.net;
+      if(e.funktion){const F=perFn[e.funktion]=perFn[e.funktion]||{count:0,net:0};F.count++;F.net+=e.net;}
+      const B=perB[e.baustelle]=perB[e.baustelle]||{count:0,net:0};B.count++;B.net+=e.net;
       if(e.status)status[e.status]=(status[e.status]||0)+1;
       if(e.gm){const k=e.gm+"|"+isoDay(e.date);(dk[k]=dk[k]||0),dk[k]++;}});
     const doppel=Object.values(dk).filter(n=>n>1).length;
-    return{perMA,perFn,perB,status,net,eur,kritisch,autoN,doppel,count:list.length,
+    return{perMA,perFn,perB,status,net,kritisch,autoN,doppel,count:list.length,
       maN:Object.keys(perMA).length};},[list,sd]);
-  const mi=months.indexOf(mk); const geld=siehtLohnJePerson(drole);   // W4 → hatRecht('sonder.verdienst_je_person') · W3 : montants PAR PERSONNE (et par Funktion, qu'un seul homme peut porter) réservés à LOHN_JE_PERSON
+  const mi=months.indexOf(mk); const kannLohn=!!goto&&ansichtenVon(drole).includes("lohnauto");   // n°5 : aucun montant ici, donc plus de garde LOHN_JE_PERSON à tenir ; la tuile « Lohnsumme » mène au Lohn à qui l'a
   const maxFn=Math.max(1,...Object.values(agg.perFn).map(x=>x.net));
   return(<div>
     <div className="plan-toolbar">
@@ -12615,7 +12615,7 @@ function MonatView({data,ist,drole,toast,goto,
     <div className="kpis big">
       <Kpi l="Einsätze" v={agg.count} c={C.prim}/>
       <Kpi l="Netto-Stunden" v={fmtH(agg.net)} c={C.prim}/>
-      <Kpi l="Lohnsumme (brutto, geschätzt)" v={euro(agg.eur)} c={C.primDeep} ic={I.wallet}/>
+      <span data-testid="monat-lohn-im-lohn" style={{display:"contents"}}><Kpi l="Lohnsumme" v={kannLohn?tt("im Lohn →"):tt("im Lohn")} c={C.primDeep} ic={I.wallet} onOpen={kannLohn?()=>goto("lohnauto",{tab:"monat",monat:mk}):undefined}/></span>
       <Kpi l="Aktive Mitarbeiter" v={agg.maN}/>
       <Kpi l="Erfolgreich" v={agg.status["Erfolgreich"]||0} c={C.green}/>
       <Kpi l="Kritisch" v={agg.kritisch} c={agg.kritisch?C.red:C.slate}/>
@@ -12623,23 +12623,23 @@ function MonatView({data,ist,drole,toast,goto,
       <Kpi l="Doppel (Gemeldet)" v={agg.doppel} c={agg.doppel?C.amber:C.slate}/>
     </div>
     <div className="cock-cols">
-      <Sec n="MA" t={geld?`MITARBEITER (${agg.maN}) — STUNDEN & VERDIENST`:`MITARBEITER (${agg.maN}) — STUNDEN`}>
+      <Sec n="MA" t={`MITARBEITER (${agg.maN}) — STUNDEN`}>
         <div className="table-scroll"><table className="tbl">
-          <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Einsätze")}</th><th className="r">{tt("Netto h")}</th>{geld&&<th className="r">{tt("Verdienst €")}</th>}</tr></thead>
+          <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Einsätze")}</th><th className="r">{tt("Netto h")}</th></tr></thead>
           <tbody>{Object.entries(agg.perMA).sort((a,b)=>b[1].net-a[1].net).map(([n,v])=>(
             <tr key={n}><td className="b">{v.name||n}</td><td className="r">{v.count}</td>
-              <td className="r pet">{fmtH(v.net)}</td>{geld&&<td className="r b">{euro(v.eur)}</td>}</tr>))}</tbody></table></div>
-        {geld&&<div className="hint" style={{marginTop:8}}>{tt("Verdienst = Netto-Stunden × Stundenlohn je Funktion (Stammdaten) + Zuschläge. Brutto-Schätzung ohne Abzüge.")}</div>}
+              <td className="r pet">{fmtH(v.net)}</td></tr>))}</tbody></table></div>
+        <div className="hint" style={{marginTop:8}}>{tt("Stunden aus dem Plan. Verdienst und Lohnsumme berechnet nur der Lohn (automatisch).")}</div>
       </Sec>
       <div>
         <Sec n="FN" t="FUNKTIONEN">{Object.entries(agg.perFn).sort((a,b)=>b[1].net-a[1].net).map(([fn,v])=>(
           <div key={fn} className="bar"><span className="bl">{fn}{isSakraFn(fn)&&" ⭐"}</span>
             <div className="bt"><div className="bf" style={{width:`${v.net/maxFn*100}%`,background:C.prim}}/></div>
-            <span className="bv">{fmtH(v.net)}{geld&&<> · {euro(v.eur)}</>}</span></div>))}
+            <span className="bv">{fmtH(v.net)}</span></div>))}
           {!Object.keys(agg.perFn).length&&<Empty>{tt("Keine Daten.")}</Empty>}</Sec>
         <Sec n="BST" t="TOP BAUSTELLEN">{Object.entries(agg.perB).sort((a,b)=>b[1].net-a[1].net).slice(0,8).map(([b,v])=>(
           <div key={b} className="drow"><span className="grow b">{b}</span>
-            <span className="mono">{v.count} {tt("Einsätze")}</span><span className="pet mono">{fmtH(v.net)}</span><span className="mono" data-testid="monat-bst-kosten">{euro(v.eur)}</span></div>))}
+            <span className="mono">{v.count} {tt("Einsätze")}</span><span className="pet mono">{fmtH(v.net)}</span></div>))}
           {!Object.keys(agg.perB).length&&<Empty>{tt("Keine Daten.")}</Empty>}</Sec>
         <Sec n="ST" t="STATUS">{Object.entries(agg.status).map(([s,n])=>(
           <span key={s} className={"st-big "+(s==="Erfolgreich"?"g":s==="Problem"?"a":s==="Ausfallschicht"?"r":"n")}>{tt(s)}: <b>{n}</b></span>))}
@@ -16919,10 +16919,10 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
         ============================================================ */}
     {/* 01.10.2026 · constat ③ des sondes U (Zeiterfassung, fenêtre 6) : la
         clôture du mois n avait aucun hôte. Elle se fait dans « Monat &
-        Statistik » (MonatsAbschluss, mode « monat ») : cette porte y MÈNE,
-        elle ne ferme rien elle-même, un mois se ferme avec sa photo. */}
+        Statistik » — corrigé le 27.10.2026 (liste n°5) : là, elle ne fermait
+        rien (`nurZustand`). Elle mène au Lohn (automatisch), onglet Lohn-Monat, au mois affiché, où il se ferme avec sa photo. */}
     {seg==="zeit"&&<Zeiterfassung wochen={zeitWochen} monat={mk} sicht="lohn" heute={isoDay(new Date())} data={data}
-      onMonatAbschliessen={oeffneZiel?(m)=>{oeffneZiel({view:"monat",monat:m});}:null}
+      onMonatAbschliessen={oeffneZiel&&ansichtenVon(drole).includes("lohnauto")?(m)=>{oeffneZiel({view:"lohnauto",tab:"monat",monat:m});}:null}
       drole={drole} schreibRechte={(sd&&sd.schreibrechte)||null}
       anwesen={anwesen!=null?anwesen:null} ist={ist!=null?ist:null}
       durchfuehrung={durchfuehrung!=null?durchfuehrung:null}
@@ -17005,7 +17005,7 @@ function BstManuell({r,anrArr,F,setFin,toast,propagateNr,stornoNr,reSync,reQuell
       <button className="linkbtn" onClick={add}>{tt("speichern ✓")}</button>
       <button className="linkbtn" style={{color:C.slate}} onClick={()=>setOpenM(false)}>{tt("abbrechen")}</button></span>}
   </div>);}
-function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist,toast,updateWeek,abschluss,drole}){const geldJePerson=siehtLohnJePerson(drole);   /* 27.10.2026 · Inhaber-QCM : Lohn € je Mitarbeiter nur master/chefin/lohn — Tabelle « PRO MITARBEITER » und CSV-Ebene « Mitarbeiter » (nur Sichtbarkeit, Rechnung unverändert) · W4 → hatRecht('sonder.verdienst_je_person') */
+function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist,toast,updateWeek,abschluss,drole,goto}){const kannStatistik=!!goto&&ansichtenVon(drole).includes("rentab");   /* 27.10.2026 · liste des modules n°6 (« Statistik seule ») : Gewinn, Marge et coûts complets se lisent dans la Statistik (useFirmenErgebnisse) ; l’argent par personne vit au Lohn — la table par personne et sa ligne CSV sont parties avec le dernier Gewinn propre à cet écran */
   const sd=data.stammdaten;
   const F=normFin(fin);
   const[tab,setTab]=useState("baustellen");
@@ -17178,11 +17178,11 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     const o=m[k]=m[k]||{h:0,ein:0,lohn:0,zu:0,fuel:0,aus:0,n:0};
     o.h+=(G.netBy[e.id]||e.net)/60;o.n++;o.ein+=G.erloes[e.id]||0;o.lohn+=G.lohnBy[e.id]||0;
     o.zu+=G.zuBy[e.id]||0;o.fuel+=G.fuelBy[e.id]||0;o.aus+=kostZ(e);});
-    Object.values(m).forEach(o=>{o.gewinn=o.ein-o.lohn-o.fuel-o.aus;});return m;};
+    return m;};
   const byTag=agg(e=>isoDay(e.date)),byBst=agg(e=>e.baustelle),byFn=agg(e=>e.funktion),
-    byKunde=agg(e=>e.kunde||"— ohne Kunde —"),byMA=agg(e=>e.name);
+    byKunde=agg(e=>e.kunde||"— ohne Kunde —");
   const sum=Object.values(byTag).reduce((s,o)=>({ein:s.ein+o.ein,lohn:s.lohn+o.lohn,fuel:s.fuel+o.fuel,aus:s.aus+o.aus,h:s.h+o.h}),{ein:0,lohn:0,fuel:0,aus:0,h:0});
-  const gewinn=sum.ein-sum.lohn-sum.fuel-sum.aus-orphan;
+  const finPerioden=useMemo(()=>{const wk=data.weeks.find(w=>w.tag===selW);return mode==="monat"?(selM?[{periode:"monat",anker:selM+"-15"},{periode:"monat",anker:vorMonatSchluessel(selM)+"-15"}]:[]):[{periode:"woche",anker:isoDay((wk&&revDate(wk.monday))||new Date())}];},[mode,selM,selW,data.weeks]);const erg=useFirmenErgebnisse({data,fin,fuelwk,rechnreg,ist,perioden:finPerioden});const R0=erg&&erg[0]&&erg[0].res,R1=erg&&erg[1]&&erg[1].res;const SE=(R0&&R0.summe)||null,SV=(R1&&R1.summe)||null,SZ=(R0&&R0.zeilen)||[];   // n°6 : le Gewinn de la période et du mois précédent, tels que la Statistik les calcule
   const label=mode==="monat"?monthLabel(selM):("Woche "+selW);
   // Monats-Serie (für Trend & Vorjahr)
   const proMonat=useMemo(()=>{const m={};
@@ -17202,18 +17202,18 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   // Radar
   const radar=useMemo(()=>{const out=[];
     const mks=Object.keys(proMonat).sort();const i=mks.indexOf(selM);
-    if(i>0&&mode!=="woche"){const cur=proMonat[selM],prev=proMonat[vorMonatSchluessel(selM)]||null;
-      const m1=cur.ein>0?(cur.ein-cur.lohn-cur.fuel)/cur.ein:null;
-      const m0=prev&&prev.ein>0?(prev.ein-prev.lohn-prev.fuel)/prev.ein:null;
+    if(i>0&&mode!=="woche"){   // n°6 : la marge du mois et celle du précédent, lues dans la Statistik
+      const m1=SE&&SE.marge!=null?SE.marge/100:null;
+      const m0=SV&&SV.marge!=null?SV.marge/100:null;
       if(m1!=null&&m0!=null&&(m0-m1)>0.05)out.push({c:C.red,t:`Marge ${Math.round(m1*100)} % — ${Math.round((m0-m1)*100)} Pkt. unter Vormonat.`});}
     KM.zeilen.forEach(z=>{const istA=ausGedeckt.filter(a=>a.typ===z.kat&&(!z.funktion||a.funktion===z.funktion)).reduce((s,a)=>s+a.eff,0);
       if(z.soll>0&&istA>z.soll*1.2)out.push({c:C.amber,t:`Pauschale „${z.kat}${z.funktion?" · "+z.funktion:""}“ zu niedrig: Ist ${euro(istA)} vs. eingerechnet ${euro(z.soll)} (${label}).`});});
-    return out;},[proMonat,selM,G,KM,ausGedeckt,mode]);
+    return out;},[proMonat,selM,G,KM,ausGedeckt,mode,SE,SV]);
   // CRUD & Daten
-  const[na,setNa]=useState({typ:AUSGABE_TYPEN[0],betrag:"",datum:isoDay(new Date()),monatlich:false,funktion:"",baustelle:"",notiz:""});
+  // n°7 (27.10.2026, « Saisie aux Abteilungen ») : plus de saisie de dépense ici — Personal › Kosten, PSA & Kleidung, Fuhrpark › Kosten et « Eigene Kosten » de la Statistik la prennent.
   const[nk,setNk]=useState({kat:KM_KAT[0],funktion:"",betrag:"",einheit:"monat_ma"});
-  const addA=()=>{if(!na.betrag)return toast(tt("Betrag angeben"),"warn");
-    setFin({...F,ausgaben:[...F.ausgaben,{...na,id:uid(),betrag:+na.betrag}]});setNa({...na,betrag:"",notiz:""});toast(tt("Ausgabe erfasst"));};
+  // Les « Ausgaben (real) » déjà saisies restent lisibles plus bas et comptent toujours (normFin) ; aucune n'est effacée.
+  const zuAbteilung=(v)=>(goto&&ansichtenVon(drole).includes(v)?()=>goto(v):null);
   const addK=()=>{if(!nk.betrag)return toast(tt("Betrag angeben"),"warn");
     setFin({...F,kostenmodell:[...F.kostenmodell,{...nk,id:uid(),betrag:+nk.betrag}]});setNk({...nk,betrag:""});toast(tt("Pauschale angelegt"));};
   const upReg=(e)=>{const f=e.target.files&&e.target.files[0];if(!f)return;
@@ -17228,42 +17228,42 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
       toast(`Register geladen: ${rows.length} Rechnungen (vorher ${alt}) · Eingegangen netto gesamt ${euro(rows.reduce((s,r)=>s+r.eingNetto,0))}`);const gm=geldMeldung(rows);if(gm)toast(gm,"warn");const zm=zeitraumMeldung(rows);if(zm)toast(zm,"warn");}
       catch(err){toast("Register-Fehler: "+err.message,"err");}};
     rd.readAsArrayBuffer(f);e.target.value="";};
-  const baustellen=[...new Set(G.valid.map(e=>e.baustelle))];
-  const Neg=({v})=><span className="b" style={{color:v>=0?C.green:C.red}}>{euro(v)}</span>;
+  // n°7 : la liste des chantiers servait seulement au formulaire de dépense parti à l’Abteilung.
+  // n°6 : <Neg> (le Gewinn coloré de cet écran) est parti — le Gewinn se lit dans la Statistik.
   const csv=()=>{const esc=(x)=>'"'+String(x??"").replace(/"/g,'""')+'"';
-    let out="Ebene;Schluessel;Stunden;Einnahmen;Lohn;Kraftstoff;Ausgaben;Gewinn\n";
-    const dump=(lvl,m)=>Object.entries(m).forEach(([k,o])=>{out+=[lvl,esc(k),o.h.toFixed(2),o.ein.toFixed(2),o.lohn.toFixed(2),o.fuel.toFixed(2),o.aus.toFixed(2),o.gewinn.toFixed(2)].join(";")+"\n";});
-    dump("Tag",byTag);dump("Baustelle",byBst);dump("Funktion",byFn);dump("Kunde",byKunde);if(geldJePerson)dump("Mitarbeiter",byMA);
-    downloadText(`Josan_Gewinn_${mode==="monat"?selM:selW}.csv`,out,"text/csv");toast(tt("CSV exportiert"));};
+    let out="Ebene;Schluessel;Stunden;Einnahmen;Lohn;Kraftstoff;Ausgaben\n";
+    const dump=(lvl,m)=>Object.entries(m).forEach(([k,o])=>{out+=[lvl,esc(k),o.h.toFixed(2),o.ein.toFixed(2),o.lohn.toFixed(2),o.fuel.toFixed(2),o.aus.toFixed(2)].join(";")+"\n";});
+    dump("Tag",byTag);dump("Baustelle",byBst);dump("Funktion",byFn);dump("Kunde",byKunde);
+    downloadText(`Josan_Kosten_Erloese_${mode==="monat"?selM:selW}.csv`,out,"text/csv");toast(tt("CSV exportiert"));};
   const bericht=useMemo(()=>{
     const cur=proMonat[selM]||{ein:0,lohn:0,fuel:0,h:0};
     const prev=proMonat[vorMonatSchluessel(selM)]||null;
-    const gw=gewinn;const marge=sum.ein>0?Math.round(gw/sum.ein*100):null;
-    const topB=Object.entries(byBst).sort((a,b)=>b[1].gewinn-a[1].gewinn);
+    const gw=SE?SE.gewinn:null;const marge=SE&&SE.marge!=null?Math.round(SE.marge):null;
+    const topB=[...SZ].sort((a,b)=>(+b.gewinn||0)-(+a.gewinn||0));
     const flopB=topB.slice(-1)[0];const best=topB[0];
 
     let t=mode==="woche"?`JOSAN-BAHNBETRIEB · WOCHENBERICHT ${String(label).toUpperCase()}\n\n`:`JOSAN-BAHNBETRIEB · MONATSBERICHT ${monthLabel(selM).toUpperCase()}\n\n`;
-    t+=`ERGEBNIS\n${label}: Einnahmen (eingegangen, netto) ${euro(sum.ein)} · Kosten ${euro(sum.lohn+sum.fuel+sum.aus+orphan)} → GEWINN ${euro(gw)}${marge!=null?` (Marge ${marge} %)`:""}.\n`;
+    t+=SE?`ERGEBNIS (Statistik)\n${label}: Erlös ${euro(SE.erloes)} · alle Kosten ${euro(SE.kosten)} → GEWINN ${euro(gw)}${marge!=null?` (Marge ${marge} %)`:""}.\n`:`ERGEBNIS\n${label}: Gewinn nicht gemessen — die Statistik hat für diesen Zeitraum nichts berechnet.\n`;
     if(prev&&mode!=="woche"){const d=cur.ein-prev.ein;t+=`Einnahmen ${d>=0?"+":""}${euro(d)} gegenüber Vormonat.\n`;}
     if(vorjahr&&mode!=="woche")t+=`Vorjahresmonat: ${euro(vorjahr.ein)} eingegangen (${vorjahr.n} Rechnungen) → ${sum.ein>=vorjahr.ein?"+":""}${euro(sum.ein-vorjahr.ein)}.\n`;
-    t+=`Geleistet: ${sum.h.toFixed(1)} Netto-Stunden · Lohn inkl. Zuschläge ${euro(sum.lohn)} · Kraftstoff ${euro(sum.fuel)} · Ausgaben/Pauschalen ${euro(sum.aus+orphan)}.\n\n`;
-    if(best)t+=`STÄRKSTE BAUSTELLE: ${best[0]} (${euro(best[1].gewinn)}).\n`;
-    if(flopB&&flopB[1].gewinn<0)t+=`VERLUSTBAUSTELLE: ${flopB[0]} (${euro(flopB[1].gewinn)}) — prüfen.\n`;
+    t+=`Geleistet: ${sum.h.toFixed(1)} Netto-Stunden${SE?` · Lohn ${euro(SE.lohn)} · Kraftstoff ${euro(SE.kraftstoff)} · übrige Kosten ${euro(Math.round((SE.kosten-SE.lohn-SE.kraftstoff)*100)/100)}`:""}.\n\n`;
+    if(best)t+=`STÄRKSTE BAUSTELLE: ${best.baustelle} (${euro(best.gewinn)}).\n`;
+    if(flopB&&flopB.gewinn<0)t+=`VERLUSTBAUSTELLE: ${flopB.baustelle} (${euro(flopB.gewinn)}) — prüfen.\n`;
     if(radar.length)t+=`\nHINWEISE\n${radar.map(r=>"• "+r.t).join("\n")}\n`;
     t+=`\nStand: ${new Date().toLocaleDateString(activeLocale())} · Quelle: Einsatzplanung + Rechnungsausgang${rechnreg&&rechnreg.stand?` (Register vom ${new Date(rechnreg.stand).toLocaleDateString(activeLocale())})`:""}`;
-    return t;},[proMonat,selM,sum,gewinn,byBst,G,radar,vorjahr,orphan]);
+    return t;},[proMonat,selM,sum,SE,SZ,G,radar,vorjahr]);
   const copyB=async()=>{try{await navigator.clipboard.writeText(bericht);}catch{
     const ta=document.createElement("textarea");ta.value=bericht;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();}
     toast(tt("Bericht kopiert"));};
   const TABS=[["baustellen","Baustellen"],["blick","Überblick"],["zeit","Zeit & Trend"],["renta","Rentabilität"],["bericht","Bericht"],["daten","Stammdaten"]];
-  const TblGeld=({m,keyLbl,extra})=>(<div className="table-scroll"><table className="tbl">
-    <thead><tr><th>{keyLbl}</th><th className="r">h</th><th className="r">{tt("Einnahmen")}</th><th className="r">{tt("Lohn")}</th><th className="r">{tt("Kraftstoff")}</th><th className="r">{tt("Ausg./Pausch.")}</th><th className="r">{tt("Gewinn")}</th>{extra&&<th className="r">{extra.h}</th>}</tr></thead>
-    <tbody>{Object.entries(m).sort((a,b)=>b[1].gewinn-a[1].gewinn).map(([k,o])=>(
-      <tr key={k}><td className="b">{k}</td><td className="r">{o.h.toFixed(1)}</td>
-        <td className="r">{euro(o.ein)}</td><td className="r">{euro(o.lohn)}</td>
-        <td className="r">{o.fuel?euro(o.fuel):"–"}</td><td className="r">{o.aus?euro(o.aus):"–"}</td>
-        <td className="r"><Neg v={o.gewinn}/></td>{extra&&<td className="r">{extra.f(k,o)}</td>}</tr>))}
-    </tbody></table></div>);
+  // ------------------------------------------------------------
+  //  27.10.2026 — LISTE DES MODULES n°6 : ici vivait `TblGeld`, le tableau
+  //  Einnahmen − Lohn − Kraftstoff − Ausgaben = Gewinn par Funktion, Kunde,
+  //  Baustelle et Mitarbeiter — un deuxième Gewinn à côté de la Statistik,
+  //  sans Material, Unterkunft, Kfz ni seaux « ohne Baustelle ». Wilfrid :
+  //  « Statistik seule ». L'onglet Rentabilität mène désormais à la
+  //  Statistik ; Selbstkosten et Kundenanteil restent, sans Gewinn.
+  // ------------------------------------------------------------
   return(<div>
     <div className="plan-toolbar no-print">
       <div className="seg2">{TABS.map(([k,l])=><button key={k} className={tab===k?"on":""} onClick={()=>setTab(k)}>{tt(l)}</button>)}</div>
@@ -17355,7 +17355,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
       const offenB=rowsB.filter(r=>r.ein<=0.005);
       return(<>
       <Sec n="🏗" t={`ERLÖS JE BAUSTELLE · ${label.toUpperCase()}`}
-        sub="Alles beginnt bei der Baustelle — je Baustelle laufen ⬇ Einnahmen und ⬆ Ausgaben (Stundenlohn der Beteiligten inkl. Zuschläge · Kraftstoff der Baustelle · Pauschalen · reale Ausgaben) parallel; Tag für Tag entsteht daraus Gewinn oder Verlust. Erlös zuordnen: AUTOMATISCH — Rechnungs-Nr. am Kasten (aus der Excel gelesen oder hier eingetragen) holt die Beträge aus der stillen Rechnungsausgang-Datenbank. Oder MANUELL — Nr. + Betrag für den Einsatzzeitraum. Verteilung pro-rata der Netto-Stunden je Tag; was eine Baustelle verbraucht, wird für die anderen abgezogen.">
+        sub="Alles beginnt bei der Baustelle — je Baustelle der ⬇ Erlös, Tag für Tag. Kosten und Gewinn je Baustelle rechnet die Statistik (Rentabilität je Baustelle), mit allen Kosten. Erlös zuordnen: AUTOMATISCH — Rechnungs-Nr. am Kasten (aus der Excel gelesen oder hier eingetragen) holt die Beträge aus der stillen Rechnungsausgang-Datenbank. Oder MANUELL — Nr. + Betrag für den Einsatzzeitraum. Verteilung pro-rata der Netto-Stunden je Tag; was eine Baustelle verbraucht, wird für die anderen abgezogen.">
         <div className="kpis">
           <Kpi l="Baustellen in der Periode" v={rowsB.length} c={C.prim}/>
           <Kpi l="mit Erlös" v={rowsB.length-offenB.length} c={C.green}/>
@@ -17412,13 +17412,13 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
           const doppeltMit=doppeltMitFuer(G.doppelt,kastenNr,r.title);
           const manuStorno=manuelle.filter(m=>stornoNr(m.nr));
           const es=pe.filter(e=>e.wi===r.wi&&e.block===r.bi);
-          const kost={lohn:0,fuel:0,aus:0};const tage={};
+          const tage={};
           es.forEach(e=>{const k=isoDay(e.date);
-            const T=tage[k]=tage[k]||{ein:0,lohn:0,fuel:0,aus:0};
-            T.ein+=G.erloes[e.id]||0;T.lohn+=G.lohnBy[e.id]||0;T.fuel+=G.fuelBy[e.id]||0;T.aus+=kostZ(e);
-            kost.lohn+=G.lohnBy[e.id]||0;kost.fuel+=G.fuelBy[e.id]||0;kost.aus+=kostZ(e);});
-          const ausT=kost.lohn+kost.fuel+kost.aus;
-          const gwB=r.ein-ausT;
+            const T=tage[k]=tage[k]||{ein:0};
+            T.ein+=G.erloes[e.id]||0;});
+          // n°6 : plus de ⬆ Kosten ni de Gewinn ici — la Statistik les rend, avec tous les coûts.
+          const zurStatistik=kannStatistik?()=>goto("rentab"):null;
+          // (Kosten und Gewinn dieser Baustelle : Statistik › Rentabilität je Baustelle)
           return(<div key={r.wi+"_"+r.bi} className="bst-card">
             <div className="bst-h">
               <span className="b" style={{fontSize:"var(--fs-lg)"}}>{r.title}</span>
@@ -17426,21 +17426,21 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
               <span className="grow"/>
               <span className={"wchip "+(r.ein>0?"green":"amber")}>
                 {r.ein>0?`⬇ ${euro(r.ein)}`:tt("noch ohne Erlös")}</span>
-              <span className="wchip" style={{background:"#EEF1F5",color:C.ink2}}>⬆ {euro(ausT)}</span>
-              <span className={"wchip "+(gwB>=0?"green":"red")}>
-                {gwB>=0?tt("Gewinn"):tt("Verlust")} {euro(gwB)}</span>
+              {zurStatistik&&<button className="linkbtn" data-testid="bst-renta-statistik"
+                onClick={zurStatistik}>{tt("Kosten & Gewinn")}
+                {" → "}{tt("Statistik")}</button>}
             </div>
             {(kastenStorno||manuStorno.length>0)&&<div className="bst-storno">
               ⚠ {kastenStorno
                 ?`Rechnung ${kastenNr} ist im Rechnungsausgang STORNIERT (${kastenStorno.status}) — sie darf dieser Baustelle nicht mehr zugeordnet sein. Bitte Rechnungs-Nr. ändern oder entfernen.`
                 :`${manuStorno.length} manuell erfasste Rechnung(en) sind inzwischen storniert (${manuStorno.map(m=>m.nr).join(", ")}) — bitte prüfen und ändern.`}</div>}
             <div className="table-scroll" style={{margin:"4px 0 2px"}}><table className="tbl bst-days">
-              <thead><tr><th>{tt("Tag")}</th><th className="r">⬇ {tt("Einnahmen")}</th><th className="r">{tt("Lohn")}</th><th className="r">{tt("Kraftstoff")}</th><th className="r">{tt("Ausg./Pausch.")}</th><th className="r">+/−</th></tr></thead>
-              <tbody>{Object.entries(tage).sort((x,y)=>x[0].localeCompare(y[0])).map(([k,T])=>{const dd=revDate(k);const g=T.ein-T.lohn-T.fuel-T.aus;
+              <thead><tr><th>{tt("Tag")}</th><th className="r">⬇ {tt("Einnahmen")}</th></tr></thead>
+              <tbody>{Object.entries(tage).sort((x,y)=>x[0].localeCompare(y[0])).map(([k,T])=>{const dd=revDate(k);
                 return(<tr key={k}><td className="b">{dd?dd.toLocaleDateString(activeLocale(),{weekday:"short",day:"2-digit",month:"2-digit"}):k}</td>
-                  <td className="r">{T.ein?euro(T.ein):"–"}</td><td className="r">{euro(T.lohn)}</td>
-                  <td className="r">{T.fuel?euro(T.fuel):"–"}</td><td className="r">{T.aus?euro(T.aus):"–"}</td>
-                  <td className="r"><Neg v={g}/></td></tr>);})}
+                  <td className="r">{T.ein?euro(T.ein):"–"}</td>
+                  {/* n°6 : Lohn, Kraftstoff, Pauschalen et +/− se lisent dans la Statistik */}
+                  </tr>);})}
               </tbody></table></div>
             <div className="bst-r">
               <span className="fns b">{tt("1 · Automatisch:")}</span>
@@ -17497,18 +17497,18 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     {tab==="blick"&&<>
     <div className="kpis big">
       <Kpi l={"Eingegangen (netto) "+label} v={euro(sum.ein)} c={C.green}/>
-      <Kpi l={"GEWINN "+label} v={euro(gewinn)} c={gewinn>=0?C.green:C.red}/>
-      <Kpi l="Marge" v={sum.ein>0?Math.round(gewinn/sum.ein*100)+" %":"–"} c={gewinn>=0?C.green:C.red}/>
-      <Kpi l="Lohn inkl. Zuschläge" v={euro(sum.lohn)}/>
-      <Kpi l="Kraftstoff" v={sum.fuel?euro(sum.fuel):"–"} c={C.amber}/>
-      <Kpi l="Ausgaben + Pauschalen" v={euro(sum.aus+orphan)} c={C.lilac}/>
+      <Kpi l={"GEWINN "+label} v={SE?euro(SE.gewinn):tt("nicht gemessen")} c={SE&&SE.gewinn<0?C.red:C.green} onOpen={kannStatistik?()=>goto("rentab"):undefined}/>
+      <Kpi l="Marge" v={SE&&SE.marge!=null?Math.round(SE.marge)+" %":"–"} c={SE&&SE.gewinn<0?C.red:C.green}/>
+      <Kpi l="Lohn" v={SE?euro(SE.lohn):"–"}/>
+      <Kpi l="Kraftstoff" v={SE&&SE.kraftstoff?euro(SE.kraftstoff):"–"} c={C.amber}/>
+      <Kpi l="Übrige Kosten (Statistik)" v={SE?euro(Math.round((SE.kosten-SE.lohn-SE.kraftstoff)*100)/100):"–"} c={C.lilac}/>
       <Kpi l="Netto-Stunden" v={sum.h.toFixed(1)+" h"}/>
     </div>
     {radar.length>0&&<Sec n="!" t="ABWEICHUNGS-RADAR">
       {radar.map((r,i)=><div key={i} className="warnrow" style={{borderLeftColor:r.c}}>{r.t}</div>)}</Sec>}
-    <Sec n="↗" t="GEWINN JE WOCHE (Einnahmen − Lohn − Kraftstoff)" sub="Jede Markierung = eine geladene Woche. Grün = eingegangene Einnahmen (bezahlt), Gold = Gewinn der Woche. Werte an der Achse in €; Punkt antippen zeigt den genauen Betrag.">
+    <Sec n="↗" t="EINNAHMEN JE WOCHE" sub="Jede Markierung = eine geladene Woche, eingegangene Einnahmen (bezahlt). Der Gewinn je Woche steht im Cockpit und in der Statistik.">
       <LineChart labels={proWoche.map(w=>w.tag)} fmt={euro}
-        series={[{name:"Gewinn",color:C.prim,values:proWoche.map(w=>w.ein-w.lohn-w.fuel)},
+        series={[
                  {name:"Einnahmen",color:C.green,values:proWoche.map(w=>w.ein)}]}/></Sec>
     <Sec n="⬛" t="KOSTEN-STRUKTUR JE WOCHE">
       <StackBars items={proWoche.map(w=>({label:w.tag.slice(0,5),parts:[
@@ -17516,25 +17516,25 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
       <div className="hint">{tt("Ausgaben/Pauschalen sind zeitraumbezogen und erscheinen in den Perioden-Summen (oben) — nicht in der Wochenstruktur.")}</div></Sec>
     <Sec n="T" t={`PRO TAG · ${label.toUpperCase()}`}>
       <div className="table-scroll"><table className="tbl">
-        <thead><tr><th>{tt("Tag")}</th><th className="r">h</th><th className="r">{tt("Einnahmen")}</th><th className="r">{tt("Lohn")}</th><th className="r">{tt("Kraftstoff")}</th><th className="r">{tt("Ausg./Pausch.")}</th><th className="r">{tt("Gewinn")}</th></tr></thead>
+        <thead><tr><th>{tt("Tag")}</th><th className="r">h</th><th className="r">{tt("Einnahmen")}</th><th className="r">{tt("Lohn")}</th><th className="r">{tt("Kraftstoff")}</th><th className="r">{tt("Ausg./Pausch.")}</th></tr></thead>
         <tbody>{Object.entries(byTag).sort((a,b)=>a[0].localeCompare(b[0])).map(([d,o])=>{const dd=revDate(d);
           return(<tr key={d}><td className="b">{dd?dd.toLocaleDateString(activeLocale(),{weekday:"short",day:"2-digit",month:"2-digit"}):d}</td>
             <td className="r">{o.h.toFixed(1)}</td><td className="r">{euro(o.ein)}</td><td className="r">{euro(o.lohn)}</td>
             <td className="r">{o.fuel?euro(o.fuel):"–"}</td><td className="r">{o.aus?euro(o.aus):"–"}</td>
-            <td className="r"><Neg v={o.gewinn}/></td></tr>);})}
-        {orphan>0&&<tr><td colSpan="5" className="fns">{tt("nicht zuordenbare Ausgaben")}</td><td className="r">{euro(orphan)}</td><td className="r"><Neg v={-orphan}/></td></tr>}
+            </tr>);})}
+        {orphan>0&&<tr><td colSpan="5" className="fns">{tt("nicht zuordenbare Ausgaben")}</td><td className="r">{euro(orphan)}</td></tr>}
         </tbody></table></div>
       {!pe.length&&<Empty>{tt("Keine Einsätze im Zeitraum.")}</Empty>}</Sec>
     </>}
     {tab==="zeit"&&<>
     <Sec n="M" t="MONAT FÜR MONAT" sub={vorjahr?`Vorjahresvergleich aus dem Register (Blatt 2025).`:"Vorjahresdaten erscheinen automatisch, wenn das Register 2025-Rechnungen enthält."}>
       <div className="table-scroll"><table className="tbl">
-        <thead><tr><th>{tt("Monat")}</th><th className="r">{tt("Netto-h")}</th><th className="r">{tt("Eingegangen")}</th><th className="r">{tt("Lohn")}</th><th className="r">{tt("Kraftstoff")}</th><th className="r">{tt("Gewinn (operativ)")}</th></tr></thead>
+        <thead><tr><th>{tt("Monat")}</th><th className="r">{tt("Netto-h")}</th><th className="r">{tt("Eingegangen")}</th><th className="r">{tt("Lohn")}</th><th className="r">{tt("Kraftstoff")}</th></tr></thead>
         <tbody>{Object.entries(proMonat).sort((a,b)=>a[0].localeCompare(b[0])).map(([mk,o])=>(
           <tr key={mk} className={mk===selM?"lm-row":""}><td className="b">{monthLabel(mk)}</td>
             <td className="r">{o.h.toFixed(1)}</td><td className="r">{euro(o.ein)}</td>
             <td className="r">{euro(o.lohn)}</td><td className="r">{o.fuel?euro(o.fuel):"–"}</td>
-            <td className="r"><Neg v={o.ein-o.lohn-o.fuel}/></td></tr>))}
+            </tr>))}
         </tbody></table></div>
       {vorjahr&&<div className="hint">{tt("Vorjahresmonat (")}{monthLabel(selM).split(" ")[0]} {+selM.slice(0,4)-1}): {euro(vorjahr.ein)} {tt("eingegangen ·")} {vorjahr.n} {tt("Rechnungen →")} {sum.ein>=vorjahr.ein?"▲":"▼"} {euro(Math.abs(sum.ein-vorjahr.ein))}.</div>}
     </Sec>
@@ -17542,16 +17542,16 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
       series={[{name:"Stunden",color:C.prim,values:proWoche.map(w=>w.h)}]}/></Sec>
     </>}
     {tab==="renta"&&<>
-    <Sec n="FN" t={`PRO FUNKTION · ${label.toUpperCase()}`}
+    <div className="hint" data-testid="finanzen-rentabilitaet-in-der-statistik" style={{display:"flex",alignItems:"center",gap:10,margin:"0 0 12px"}}><span style={{flex:1}}>{tt("Gewinn und Marge je Baustelle, Kunde und Zeitraum rechnet nur die Statistik (Rentabilität je Baustelle) — mit allen Kosten: Lohn, Kraftstoff, Material, Unterkunft, Kfz, Pauschalen.")}</span>
+      {kannStatistik&&<button className="btn-ghost sm" style={{flex:"0 0 auto"}} onClick={()=>goto("rentab")}>{tt("Zur Statistik")}</button>}</div>
+    <Sec n="FN" t={`SELBSTKOSTEN JE FUNKTION · ${label.toUpperCase()}`}
       sub={`Selbstkosten €/h = (Lohn + Kraftstoff + Pauschalen + Ausgaben) ÷ Stunden — automatisch. Ziel = Selbstkosten + ${+F.margeZiel||0} % (Marge-Ziel im Tab Daten).`}>
-      <TblGeld m={byFn} keyLbl="Funktion" extra={{h:"Selbst €/h → Ziel",f:(k,o)=>{const s=o.h>0?(o.lohn+o.fuel+o.aus)/o.h:0;
-        return `${euro(s)} → ${euro(s*(1+(+F.margeZiel||0)/100))}`;}}}/></Sec>
+      <div className="table-scroll"><table className="tbl"><thead><tr><th>{tt("Funktion")}</th><th className="r">h</th><th className="r">{tt("Selbst €/h → Ziel")}</th></tr></thead>
+        <tbody>{Object.entries(byFn).sort((a,b)=>b[1].h-a[1].h).map(([k,o])=>{const s=o.h>0?(o.lohn+o.fuel+o.aus)/o.h:0;return(<tr key={k}><td className="b">{k}</td><td className="r">{o.h.toFixed(1)}</td><td className="r">{euro(s)} → {euro(s*(1+(+F.margeZiel||0)/100))}</td></tr>);})}</tbody></table></div></Sec>
     <Sec n="KD" t={`PRO KUNDE · ${label.toUpperCase()}`} sub="Kunde je Einsatztag aus dem Wochenplan. Anteil = Abhängigkeit vom Kunden.">
-      <TblGeld m={byKunde} keyLbl="Kunde" extra={{h:"Anteil",f:(k,o)=>sum.ein>0?Math.round(o.ein/sum.ein*100)+" %":"–"}}/></Sec>
-    <Sec n="BST" t={`PRO BAUSTELLE · ${label.toUpperCase()}`}>
-      <TblGeld m={byBst} keyLbl="Baustelle"/></Sec>
-    {geldJePerson&&<Sec n="MA" t={`PRO MITARBEITER · ${label.toUpperCase()}`}>
-      <TblGeld m={byMA} keyLbl="Mitarbeiter"/></Sec>}
+      <div className="table-scroll"><table className="tbl"><thead><tr><th>{tt("Kunde")}</th><th className="r">{tt("Einnahmen")}</th><th className="r">{tt("Anteil")}</th></tr></thead>
+        <tbody>{Object.entries(byKunde).sort((a,b)=>b[1].ein-a[1].ein).map(([k,o])=>(<tr key={k}><td className="b">{k}</td><td className="r">{euro(o.ein)}</td><td className="r">{sum.ein>0?Math.round(o.ein/sum.ein*100)+" %":"–"}</td></tr>))}</tbody></table></div></Sec>
+    {/* n°6 : les tables Gewinn par Baustelle et par Mitarbeiter sont parties — la Statistik et le Lohn les rendent. */}
     <Sec n="✕" t={`WAS KOSTEN DIE STATUS? · ${label.toUpperCase()}`}>
       {(()=>{const bez=G.all.filter(e=>e.date&&e.status==="Ausfallschicht bezahlt"&&(mode==="monat"?monthKey(e.date)===selM:data.weeks[e.wi]?.tag===selW));
         const storno=G.all.filter(e=>e.date&&(e.status==="Storniert"||e.status==="Ausfallschicht unbezahlt")&&(mode==="monat"?monthKey(e.date)===selM:data.weeks[e.wi]?.tag===selW));
@@ -17602,25 +17602,25 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         :<Empty>{tt("Noch keine Pauschalen — z. B. „PSA/Kleidung · 100 SI · 35 € · €/Monat je MA“.")}</Empty>}
     </Sec>
     <Sec n="−€" t="AUSGABEN (real)" sub="Kategorien mit Pauschale zählen nicht doppelt — sie speisen den Deckungs-Vergleich. Monatlich oder einmalig (auch zukünftig = geplant).">
-      <div className="fin-form">
-        <JosanWahl className="inp" value={na.typ} onChange={e=>setNa({...na,typ:e.target.value})}>
-          {[...new Set([...KM_KAT,...AUSGABE_TYPEN])].map(t=><option key={t}>{t}</option>)}</JosanWahl>
-        <input className="inp" type="number" placeholder={tt("Betrag €")} value={na.betrag} onChange={e=>setNa({...na,betrag:e.target.value})}/>
-        <DatumFeld className="inp" value={na.datum} onChange={e=>setNa({...na,datum:e.target.value})}/>
-        <label className="chk"><input type="checkbox" checked={na.monatlich} onChange={e=>setNa({...na,monatlich:e.target.checked})}/>{tt("monatlich")}</label>
-        <JosanWahl className="inp" value={na.funktion} onChange={e=>setNa({...na,funktion:e.target.value})}>
-          <option value="">{tt("— Funktion —")}</option>{FUNKTIONEN.map(f=><option key={f}>{f}</option>)}</JosanWahl>
-        <input className="inp" list="fin-bst3" placeholder={tt("Baustelle (optional)")} value={na.baustelle} onChange={e=>setNa({...na,baustelle:e.target.value})}/>
-        <datalist id="fin-bst3">{baustellen.map(b=><option key={b} value={b}/>)}</datalist>
-        <input className="inp" placeholder={tt("Notiz")} value={na.notiz} onChange={e=>setNa({...na,notiz:e.target.value})}/>
-        <button className="btn-prim" style={{width:"auto"}} onClick={addA}>{tt("+ Ausgabe")}</button></div>
+      <div className="hint" data-testid="finanzen-ausgaben-nur-lesen" style={{margin:"0 0 10px"}}>
+        {tt("Nur noch lesen — neue Ausgaben werden dort erfasst, wo sie entstehen; die Statistik rechnet sie mit allen Kosten.")}
+        <div style={{display:"flex",flexWrap:"wrap",gap:8,marginTop:6}}>
+          {zuAbteilung("kosten")&&<button className="btn-ghost sm" onClick={zuAbteilung("kosten")}>{tt("Personal › Kosten")}</button>}
+          {zuAbteilung("psakleidung")&&<button className="btn-ghost sm" onClick={zuAbteilung("psakleidung")}>{tt("PSA & Kleidung")}</button>}
+          {zuAbteilung("fzkosten")&&<button className="btn-ghost sm" onClick={zuAbteilung("fzkosten")}>{tt("Fuhrpark › Kosten")}</button>}
+          {zuAbteilung("statkosten")&&<button className="btn-ghost sm" onClick={zuAbteilung("statkosten")}>{tt("Statistik › Eigene Kosten")}</button>}
+        </div></div>
+      {/* 27.10.2026 — liste des modules n°7 : ce formulaire était une deuxième
+          porte d'entrée pour la même dépense (PSA, Kfz, Personal…), comptée deux
+          fois si elle était aussi saisie à l'Abteilung. Les anciennes lignes
+          restent lisibles et comptées ; on ne les supprime plus d'ici. */}
       {F.ausgaben.length?F.ausgaben.slice().sort((a,b)=>String(b.datum).localeCompare(String(a.datum))).map(a=>(
         <div key={a.id} className="drow"><span className="mono">{a.monatlich?tt("monatlich"):a.datum}</span>
           <span className="b w150">{a.typ}</span>
           <span className="fns">{a.funktion||""}{a.funktion&&a.baustelle?" · ":""}{a.baustelle||""}</span>
           {gedeckt(a)&&<span className="wchip green">{tt("→ Deckungs-Vergleich")}</span>}
           <span className="grow fns">{a.notiz}</span><span className="b">{euro(a.betrag)}</span>
-          <button className="edp-del" onClick={()=>setFin({...F,ausgaben:F.ausgaben.filter(x=>x.id!==a.id)})}>{tt("×")}</button></div>))
+          </div>))
         :<Empty>{tt("Noch keine Ausgaben erfasst.")}</Empty>}
       <div className="fin-form" style={{marginTop:10}}>
         <label className="lbl" style={{margin:0}}>{tt("Marge-Ziel %")}<input className="inp" type="number" style={{width:90}} value={F.margeZiel??20}
