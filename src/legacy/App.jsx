@@ -20896,7 +20896,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
             // voiture et matériel viennent de `schichtModell`, par `gleicherName`.
             const sm=schichtModell(e,{week,eins:all,name,sd:data.stammdaten,wi,hinweise,wochen:data.weeks});
             const sak=sakraOf(week,e.block,d,data.stammdaten,all);
-            const bst=best.statusVon(e);
+            const bst={...best.statusVon(e),sperre:!wocheFreigegeben?"plan":!selbstAntwortErlaubt(e,week.monday)?"vorbei":null}; /* W3 : la RAISON du verrou voyage avec le statut (la ligne de la carte et son `busy` sont épinglés) */
             return(<div key={e.id} id={`mcard-${e.block}-${e.tag}`} className={"mcard"+(!e.wirk.zaehlt&&!e.unbestaetigt?" storno":"")+ /* 14.10.2026, Wilfrid : « nicht bestätigt » ist nicht « storniert » — kein durchgestrichener Titel */(e.wirk.zaehlt&&bst.st==="geaendert"?" bst-geaendert":e.wirk.zaehlt&&bst.st==="abgelehnt"?" bst-abgelehnt":"")}>
               <div className="mc-t"><b>{e.baustelle}</b><span className="mc-time">{e.uhrzeit}</span>
                 {e.wirk.label&&<span className={"wchip "+(e.status==="Ausfallschicht bezahlt"?"amber":"red")}>{tt(e.wirk.label)}</span>}</div>
@@ -20917,7 +20917,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
               {/* n°303 : le tri-état (✓ Bestätigen · ? unsicher · ✕ Ablehnen)
                   écrit `akteur:<le salarié>, quelle:"app"`. Inerte sous des
                   yeux étrangers — le STATUT, lui, reste affiché. */}
-              <SchichtBestaetigung e={e} status={bst} busy={bstBusy||nurLesen||(!wocheFreigegeben&&"plan")||(!selbstAntwortErlaubt(e,week.monday)&&"vorbei")} onAntwort={antworte}/>
+              <SchichtBestaetigung e={e} status={bst} busy={bstBusy||nurLesen||!wocheFreigegeben} onAntwort={antworte}/>
               {/* 04.09.2026 — n°160, LE CÔTÉ QUI MANQUAIT. La marque de
                   rectification n'était montée QUE dans la Dispo (mosaïque du
                   Wochenplan et Kasten). L'homme dont la valeur est démentie —

@@ -52,8 +52,8 @@ const woche = () => ({
   }],
 });
 const EINSATZ = { id: "x", tag: 0, block: 0, baustelle: "Baustelle Muster", name: "Anna Muster", wirk: { zaehlt: true } };
-const karte = (busy, st = "offen") => renderToStaticMarkup(
-  createElement(SchichtBestaetigung, { e: EINSATZ, status: { st }, busy, onAntwort: () => {} }));
+const karte = (sperre, st = "offen", busy = !!sperre) => renderToStaticMarkup(
+  createElement(SchichtBestaetigung, { e: EINSATZ, status: { st, sperre }, busy, onAntwort: () => {} }));
 
 describe("W3 · Mitarbeiter — la carte dit pourquoi elle ne répond pas", () => {
   it("② semaine non envoyée : pas de bouton mort, la raison est écrite", () => {
@@ -63,18 +63,19 @@ describe("W3 · Mitarbeiter — la carte dit pourquoi elle ne répond pas", () =
     expect(html).not.toContain("bestaetigung.nein");
   });
   it("③ Schicht passée : pas de bouton que la porte refuse, la raison est écrite", () => {
-    const html = karte("vorbei", "offen");
+    const html = karte("vorbei", "offen", false);   // passée : `busy` est faux, la raison suffit
     expect(html).toContain(SPERRE.vorbei);
     expect(html).not.toContain("✓ Bestätigen");
   });
   it("le simple « busy » (geste en cours, vue empruntée) garde les boutons, inertes", () => {
-    const html = karte(true);
+    const html = karte(null, "offen", true);
     expect(html).toContain("bestaetigung.ja");
     expect(html).toMatch(/disabled=""/);
     expect(html).not.toContain("bst-sperre");
   });
-  it("App : la carte reçoit la raison (plan / vorbei) par sa ligne épinglée", () => {
-    expect(APP).toMatch(/busy=\{bstBusy\|\|nurLesen\|\|\(!wocheFreigegeben&&"plan"\)\|\|\(!selbstAntwortErlaubt\(e,week\.monday\)&&"vorbei"\)\} onAntwort=\{antworte\}\/>/);
+  it("App : la carte reçoit la raison (plan / vorbei) avec son statut, sa ligne épinglée ne bouge pas", () => {
+    expect(APP).toContain('const bst={...best.statusVon(e),sperre:!wocheFreigegeben?"plan":!selbstAntwortErlaubt(e,week.monday)?"vorbei":null};');
+    expect(APP).toContain("<SchichtBestaetigung e={e} status={bst} busy={bstBusy||nurLesen||!wocheFreigegeben} onAntwort={antworte}/>");
   });
   it("① la barre du bas obéit à la même porte « Plan senden », et le geste aussi", () => {
     expect(APP).toMatch(/<button className="cbtn" disabled=\{bstBusy\|\|!wocheFreigegeben\}[^>]*onClick=\{wocheOk\}>/);
