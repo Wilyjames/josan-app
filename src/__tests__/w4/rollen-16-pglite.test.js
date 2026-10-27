@@ -431,4 +431,13 @@ describe("W4 · les 16 rôles contre Release 3.1", () => {
   it.fails("A10 · niedrig : ROLLEN_DEF (Demo-PIN) kennt qm", () => {
     expect(Object.keys(ROLLEN_DEF)).toContain("qm");
   });
+
+  // 27.10.2026 — SOLL du Inhaber (document, section 7).
+  it.fails("S1 · Administrator hat alle Rechte (3.1 : lohnklaerung.antworten, material.status, personalkosten.select fehlen)", () => {
+    const alle = new Set(Object.values(M.rechte).flatMap((s) => [...s]));
+    expect([...alle].filter((p) => !hat("master", p)).sort()).toEqual([]);
+  });
+  it.fails("S2 · QM sieht alle Menüs (3.1 : 35 von 68)", () => {
+    expect(DISPO_ALLOW.master.filter((v) => !DISPO_ALLOW.qm.includes(v))).toEqual([]);
+  });
 });

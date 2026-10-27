@@ -10,7 +10,7 @@ Prüfauftrag des Inhabers: berücksichtigt alles, was in Release 3 / 3.1 gebaut 
   `role_permissions`), keine Nachbildung.
 - Bank: `src/__tests__/w4/rollen-16-pglite.test.js` hält diese Tabelle fest (Drift → rot),
   die Abweichungen unten stehen dort als `it.fails` mit ihrer Nummer. Stand `17e3996d7`:
-  12 grün, 10 `it.fails` (A1–A10), jedes scheitert aus dem hier beschriebenen Grund.
+  12 grün, 12 `it.fails` (A1–A10, S1, S2), jedes scheitert aus dem hier beschriebenen Grund.
 
 ## 1. Die 16 Rollen — Client → Server
 
@@ -144,13 +144,13 @@ les- oder überschreibbar ohne Bedarf; **mittel** = Rolle vergessen / Menü ohne
 
 | Nr | Schwere | Datei:Zeile | Rolle(n) | Befund | Vorschlag | an |
 |---|---|---|---|---|---|---|
-| A1 | hoch | `supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:665` (`app_state_schreibbar`, Zweig `else public.app_state_lesbar(p_key)`); Client `src/lib/roles.js:1571` (notation), `:1098` (fuhrpark), `:1097` (material), `:1569` (ziele), `:1372` (anschlaege) | alle Dispo-Rollen außerhalb des Client-Bereichs: für `state:notation` 12 Rollen (alle außer master/chefin/einsatzleiter), `state:fuhrpark` 12, `state:material` 11, `state:ziele` 12, `state:anschlaege` 7 | Schlüssel ohne Zeile in `app_state_schreibmatrix` fallen auf „wer lesen darf, darf schreiben“. **Gemessen:** 54 Paare Rolle × Schlüssel schreiben durch; z. B. ein `material`-Konto überschreibt per REST `state:notation` (alle Bewertungen), `state:fuhrpark` (Führerscheine, Zuordnungen) und `state:ziele` mit beliebigem Inhalt. Der Client sperrt nur die Oberfläche (`darfSchreiben`). | Zeilen in `app_state_schreibmatrix` + `app_state_bereich_standard` mit dem Client-Standard (`notation`, `fuhrpark`, `material`, `ziele`, `anschlaege`); vorher die Schreiber messen, die heute fremd schreiben (PlanEdit → Stellungnahme, Kraftstoff → Fahrzeug-km) und als trg_16-Teilrecht führen. | RLS-Schreiben |
+| A1 | hoch | `supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:665` (`app_state_schreibbar`, Zweig `else public.app_state_lesbar(p_key)`); Client `src/lib/roles.js:1571` (notation), `:1098` (fuhrpark), `:1097` (material), `:1569` (ziele), `:1372` (anschlaege) | alle Dispo-Rollen außerhalb des Client-Bereichs: für `state:notation` 12 Rollen (alle außer master/chefin/einsatzleiter), `state:fuhrpark` 12, `state:material` 11, `state:ziele` 12, `state:anschlaege` 7 | Schlüssel ohne Zeile in `app_state_schreibmatrix` fallen auf „wer lesen darf, darf schreiben“. **Gemessen:** 54 Paare Rolle × Schlüssel schreiben durch; z. B. ein `material`-Konto überschreibt per REST `state:notation` (alle Bewertungen), `state:fuhrpark` (Führerscheine, Zuordnungen) und `state:ziele` mit beliebigem Inhalt. Ebenso für **alle 15** schreibbar ohne Schreibmatrix-Zeile: `plan:week:*` (gemessen: material überschreibt den Wochenplan-KV), `state:conf`/`state:conf2`, `state:durchfuehrung` (gemessen), `state:koordination`, `state:todos`, `state:unterkunft`, `state:psaq`, `state:wa`, `state:ist` u. a. (Liste an RLS-Schreiben). Der Client sperrt nur die Oberfläche (`darfSchreiben`). | Zeilen in `app_state_schreibmatrix` + `app_state_bereich_standard` mit dem Client-Standard (`notation`, `fuhrpark`, `material`, `ziele`, `anschlaege`); vorher die Schreiber messen, die heute fremd schreiben (PlanEdit → Stellungnahme, Kraftstoff → Fahrzeug-km) und als trg_16-Teilrecht führen. | RLS-Schreiben |
 | A2 | hoch | `supabase/migrations/20261027040150_app_state_lese_rechte_benannt.sql:21-27` (Saat `kraftstoff.daten_lesen` an alle 16 Serverrollen); Regel `src/lib/roles.js:966` (`LOHN_JE_PERSON`) | unterkunft, fahrgemeinschaft, statistiker, projektmanager, material, qm (ohne Menü); auch fuhrpark, verwaltung, lnb, teamleiter, einsatzleiter | `state:fuelreq` trägt **€ je Person** (`lohnabzuege[].betrag`, `konten[maId].saldo`, `bewegungen`); jede Dispo-Rolle liest die ganze Zeile. Gemessen: 11 Rollen außerhalb master/chefin/lohn/kraftstoff lesen `lohnabzuege` mit Betrag. Widerspricht „€ je Person nur master/chefin/lohn“. | `lohnabzuege`/`konten`/`bewegungen` ohne `lohn.betraege_lesen` ausblenden (Dispo-Projektion wie `state:monatsabschluss`), oder `kraftstoff.daten_lesen` auf master, chefin, kraftstoff, lohn, lnb (Tankbeleg) begrenzen. Fachentscheid. | RLS-Lesen |
 | A3 | hoch | `state:antraege`, `state:sonstige_antraege`: keine Zeile in `app_state_lesematrix` (→ `app_state_lesbar` = wahr) und keine `app_state_eigen_spec` | **mitarbeiter**; daneben alle 15 Dispo | Der Mitarbeiter liest die Anträge **aller** Kollegen: Urlaub, Krank/AU-Bezug (`src/modules/datencenter/quellenTeil.js:117` `au → state:antraege`), Tausch, Vorschuss mit Betrag. Gesundheitsnahe und €-Daten je Person. | Lesematrix-Zeilen `state:antraege` / `state:sonstige_antraege` (Recht z. B. `urlaub.select` ∪ `antraege.sonstige.select`) + Eigen-Projektion (eigene Anträge, wie `state:verwaltung`) für den Mitarbeiter. | RLS-Lesen |
 | A4 | mittel | `supabase/migrations/20261027040150_app_state_lese_rechte_benannt.sql:21-27` (`notation.daten_lesen`, `verwaltung.daten_lesen`, `fuhrpark.daten_lesen`, `verlauf.alle_lesen` an alle 16 Serverrollen) | Leserecht ohne Menü: notation → 11 Rollen (alle außer master/chefin/teamleiter/einsatzleiter), verwaltung → 12, fuhrpark → 8, verlauf → 11 | Bewertungen/Noten, Urlaubskonten, Dokument-Metadaten, Führerscheine sind für material, statistiker, projektmanager, kraftstoff … lesbar. Begründet in der Lesematrix-Notiz (Schale: PlanEdit, Lage, Postfach, StellungnahmeBanner lesen für alle). „Leserecht ohne Bedarf“. | Die Schalen-Leser auf eine Dispo-Projektion umstellen (nur Ampel/Status, keine Noten/Beträge), dann die Rechte in der Rechte-Matrix den Rollen ohne Menü entziehen. Fachentscheid. | RLS-Lesen, Rechte-Einheit |
 | A5 | mittel | `supabase/migrations/20261001120200_qm1_lohn_lesen_qualitaetsmanagement.sql:48-51`, `supabase/migrations/20261027040600_verlauf_betraege_lohn_saetze.sql:24-27`, `supabase/migrations/20260902190000_q23_lohn_lesen_einsatzleitung.sql` | qm, einsatzleiter | qm liest Stundensätze **je Person** (`state:lohnsaetze`, `state:lohnkonditionen`) und Lohn-Prozessschlüssel; einsatzleiter liest `state:lohnkonditionen`, `state:lohnfreigabe`, `state:lohnkosten`. Kollidiert mit W3 „€ je Person nur master/chefin/lohn“. qm ist Inhaber-Entscheid vom 01.10 („nn il doit lire ca“); 040600 sagt selbst „l'Administrator la retire … (qm, einsatzleiter…)“. | Fachentscheid: schmale Variante aus 120200 (qm nur `lohn.select`, „OHNE SATZ“ sichtbar; `lohnsatz.select` + `lohn.saetze_lesen` weg); einsatzleiter `lohn.saetze_lesen` weg. | Rechte-Einheit |
 | A6 | mittel | Saat ohne qm: `supabase/migrations/20260903090000_q13_drei_profile_rechte.sql:94-112` (`plan.select`, `mitarbeiter.select`), `supabase/migrations/20260912220000_projekte_statistik_doku_tabellen.sql:1132-1145` (`dokumentation.select/.write`); qm angelegt erst `20261001120000` ohne Nachzug | **qm** | qm fehlen 4 Rechte, die **alle anderen 14** Dispo-Rollen haben: `plan.select`, `mitarbeiter.select`, `dokumentation.select`, `dokumentation.write` (qm hat insgesamt 9 Rechte). Wochenplan steht im Menü (`STATS_BASE`), `plan_woche_lesen` antwortet `kein_recht` (Prod: `read_from.planung = tables`), der Client fällt auf den KV zurück. | Saat-Nachzug der vier Zeilen für `qualitaetsmanagement`. | Rechte-Einheit |
-| A7 | mittel | Menü-Kopplung `fix/w4-rechte:src/lib/rechteSpeicher.js:30` (`ANSICHT_BRAUCHT` kennt nur `fuel`, `verlauf`) | einsatzleiter (fz* ohne `fuhrpark.select`), projektmanager (`rentab` ohne `statistik.select`), qm (plan, projekte, ln, unterkunft, fahrgemeinschaft, material, fzliste, dokumente, schulungen, psakleidung, durchfuehrung, berichte, bestaetigungen ohne das Tabellenrecht), lohn/qm `fuel`, qm `verlauf` (in 3.2 behoben) | Menü sichtbar, Tabellen-Leserecht fehlt (`ᵗ` in der Tabelle). Heute liest die Ansicht den KV → folgenlos; mit `read_from.<domäne> = tables` wird sie leer / „Keine Berechtigung“ — genau der Fall lohn/Kraftstoff. | `ANSICHT_BRAUCHT` um die Tabellenrechte je Domäne erweitern (Abbildung Abschnitt 6), dann gilt Kopplung „Menü ⇒ Recht“ für alle. | Rechte-Einheit, Lese-Umstellung |
+| A7 | mittel | Menü-Kopplung `fix/w4-rechte:src/lib/rechteSpeicher.js:30` (`ANSICHT_BRAUCHT` kennt nur `fuel`, `verlauf`) | einsatzleiter (fz* ohne `fuhrpark.select`), projektmanager (`rentab` ohne `statistik.select`), qm (plan, projekte, ln, unterkunft, fahrgemeinschaft, material, fzliste, dokumente, schulungen, psakleidung, durchfuehrung, berichte, bestaetigungen ohne das Tabellenrecht), lohn/qm `fuel`, qm `verlauf` (in 3.2 behoben) | Menü sichtbar, Tabellen-Leserecht fehlt (`ᵗ` in der Tabelle). Heute liest die Ansicht den KV → folgenlos; mit `read_from.<domäne> = tables` wird sie leer / „Keine Berechtigung“ — genau der Fall lohn/Kraftstoff. | `ANSICHT_BRAUCHT` um die Tabellenrechte je Domäne erweitern (Abbildung Abschnitt 8), dann gilt Kopplung „Menü ⇒ Recht“ für alle. | Rechte-Einheit, Lese-Umstellung |
 | A8 | niedrig | `app_state_lesematrix`: `state:eventlog*` (verlauf.alle_lesen), `app:stammdaten` (personal.select), `state:finanzen` (rentabilitaet.select) — alle `scharf = false` | mitarbeiter (und alle Dispo) | Mitarbeiter liest das ganze Journal, die Stammdaten aller (PIN, Telefon, Notfall) und die Erlöse. Bekannt und bewusst désarmé (Notizen in der Lesematrix). Ebenfalls ohne Lesematrix-Zeile und für den Mitarbeiter ganz lesbar: `state:projekte`, `state:nachtraege`, `state:kundenkataloge` (Preise), `state:unterkunft_vertraege/_zahlungen`, `state:statistik*`. | Nach der Bascule armieren (Reihenfolge laut Notizen); Preis-/Vertragsschlüssel in die Lesematrix (`projekte.select`, `unterkunft.select`). | RLS-Lesen, Lese-Umstellung |
 | A9 | niedrig | `supabase/migrations/20260724160000_p9g_jwt_multi_rollen.sql:32` (`rolle_v2`, ausführbar für `authenticated`) | unterkunft, fahrgemeinschaft, projektmanager, qm | Tote Zuordnungsfunktion mit **11** Rollen (`else null` für die vier jüngeren). Von keiner Funktion/keinem Client mehr gerufen; der Token-Hook nutzt `rolle_aus_drole`. Dazu Enum-Rest `einsatzplaner` (31 Rechte, kein drole). | `rolle_v2` auf `rolle_aus_drole('dispo', p_v1)` umleiten oder löschen; `einsatzplaner`-Zeilen stehen lassen (Enum-Werte sind nicht löschbar), im Rechte-Katalog als „ohne Profil“ ausweisen. | Rechte-Einheit |
 | A10 | niedrig | `src/lib/roles.js:7` (`ROLLEN_DEF` ohne `qm`), `src/lib/roles.js:1030` (`ROLE_TOPICS.statistiker = []`) | qm, statistiker | `ROLLEN_DEF` (Demo-PIN je Profil, Saat der `stammdaten.rollen`) kennt 13 Profile — `qm` fehlt (master gewollt). Statistiker hat das Menü `msgs`, aber keine Nachrichtenthemen. | `qm:""` in `ROLLEN_DEF`; Themen für statistiker festlegen (Fachentscheid, z. B. `allgemein`). roles.js nicht von mir geändert. | Rechte-Einheit |
@@ -193,7 +193,64 @@ nicht für einsatzleiter/fz*, projektmanager/rentab und die übrigen qm-Menüs. 
 `plan.select`, `mitarbeiter.select`, `dokumentation.*`) bleibt — die 3.2-Kopplung gibt nur, was
 `ANSICHT_BRAUCHT` nennt.
 
-## 6. Abbildung Menü → Daten (für Bank und Kopplung)
+## 6. Abgleich mit dem Browser-Smoke des Deploy-Agenten (Staging = Prod-Frontend `106cb2bac`)
+
+`src/lib/roles.js` ist in `106cb2bac` und `17e3996d7` bis auf eine Zeile gleich; `DISPO_ALLOW` identisch.
+
+**Menügrößen.** Das Menü ist `NAVG` (`src/legacy/App.jsx:3426`) gefiltert nach `DISPO_ALLOW`
+(`App.jsx:4040`). Jede Ansicht aus `DISPO_ALLOW` steht in `NAVG`, keine doppelt — die Zahl der
+Menüpunkte ist also genau `DISPO_ALLOW[drole].length`:
+
+| Rolle | DISPO_ALLOW = NAVG-Treffer | Smoke | Δ |
+|---|---|---|---|
+| master | 68 | 69 | +1 |
+| chefin | 67 | 68 | +1 |
+| teamleiter | 36 | 37 | +1 |
+| qm | 35 | 37 | +2 |
+| einsatzleiter | 36 | 36 | 0 |
+| verwaltung | 27 | 28 | +1 |
+| kraftstoff | 26 | 26 | 0 |
+| fuhrpark | 26 | 26 | 0 |
+| lohn | 23 | 24 | +1 |
+| statistiker | 20 | 21 | +1 |
+| fahrgemeinschaft | 19 | 20 | +1 |
+| material | 16 | 18 | +2 |
+| unterkunft | 17 | 18 | +1 |
+| projektmanager | 16 | 17 | +1 |
+| lnb | 16 | 17 | +1 |
+
+Die Differenz kommt nicht aus der Rollenmatrix (keine Ansicht außerhalb von `DISPO_ALLOW` erreicht
+das Menü). Vermutlich zählt der Smoke Schalen-Einträge außerhalb `NAVG` mit (Δ 0 genau bei den drei
+Profilen mit Fuhrpark-Gruppe, Δ 2 bei material/qm). **Offen:** die Liste der gezählten Einträge für
+material, qm und einsatzleiter vom Deploy-Agenten.
+
+**„Menü sichtbar, Ansicht verweigert“ — Ursache je Paar** (Menü-Regel ist immer `DISPO_ALLOW`, Zeilen siehe `src/lib/roles.js:198ff`):
+
+| Rolle · Ansicht | Server (PGlite, 3.1) | Ursache im Client | Einordnung |
+|---|---|---|---|
+| master, chefin · Verlauf | liest: `verlauf.select`, `verlauf.alle_lesen`, `state:eventlog` lesbar | Der Verlauf zeigt **Einträge** der Aktion `zugriff_verweigert` mit Text „Zugriff verweigert“ (`src/modules/verlauf/aktionen.js:926`), geschrieben bei jedem abgelehnten Geste/`go()` (`src/lib/torwache.js:82`, `src/lib/verlauf.js:775`) — u. a. von den Smoke-Läufen selbst. | sehr wahrscheinlich Text-Fehlalarm des Smokes; Staging-Profil trotzdem prüfen (vergeben) |
+| teamleiter · Verlauf | wie master | wie master | Fehlalarm (wahrscheinlich) |
+| qm · Verlauf | `verlauf.select` fehlt (A7), Journal lesbar | wie master + Tabellenrecht | 3.2 behoben |
+| teamleiter · Kraftstoff | `kraftstoff.select` ✔, `state:fuelreq` ✔ | Hinweis „Keine Berechtigung: eine Erinnerung schickt nur, wer das Nachfassen schreiben darf.“ (`src/modules/kraftstoff/components/LeitstandAnfragen.jsx:478`); Bereich `nachfassen` = master, chefin, qm | Schreibhinweis, keine Leseverweigerung |
+| lohn · Kraftstoff | `kraftstoff.select` fehlt (A7) | Leitstand ohne Tabellenrecht + derselbe Nachfassen-Hinweis | 3.2 behoben |
+| projektmanager, material, fahrgemeinschaft, unterkunft, statistiker, qm · Baustellen-Postfach | `state:datencenter`/Dokumentationen lesbar | Genau die 6 Profile **außerhalb** Bereich `dateien` (Client `SCHREIB_BEREICHE.dateien` = Server `app_state_bereich_standard`). `BaustellenPostfach.jsx:690` `useSchreibWache("dateien")` zeigt den Motivtext; die Ansicht bleibt lesend (§3.3) | Lesemodus richtig, Text liest sich wie Verweigerung |
+| verwaltung · Stammdaten | `app:stammdaten` lesbar/schreibbar, `mitarbeiter.write` ✔ (→ `stammdaten_fichen_lesen` erlaubt), `personal.select` ✔ | aus Saat/RLS nicht erklärbar. Kandidaten: `app_state_schreibrechte_garde` (Feld `schreibrechte` nur master/chefin) beim Speichern, oder Hinweis einer Teil-Sektion | **offen** — Netz-/Konsolen-Log des Smokes nötig |
+| qm · Dokumente & Scheine, Schulungen, PSA & Kleidung | `state:verwaltung` lesbar; Tabellenrechte fehlen (A7) | qm ist nicht im Bereich `verwaltung`; Schreibwache/`verwaltung/repository.js:3766` („Rolle „qm“ darf im Bereich „Verwaltung“ nicht schreiben“) | Lesemodus = SOLL (qm nur lesend); Tabellenrechte A7 |
+| qm · Stundenlöhne | liest sogar Sätze je Person (A5) | € je Person ist im Client nur für `LOHN_JE_PERSON` (`roles.js:966`) → maskiert | Maske = SOLL; Server-Leserecht zu weit (A5) |
+
+## 7. SOLL (Inhaber-Entscheide 27.10.2026) gegen Ist 3.1
+
+| Entscheid | Ist 3.1 (gemessen) | Befund |
+|---|---|---|
+| Administrator: nichts verweigert, alle Rechte, sieht alles | Menü: alle 68 Ansichten. KV: jeder der 129 Schlüssel lesbar und schreibbar. `role_permissions`: es fehlen `lohnklaerung.antworten`, `material.status`, `personalkosten.select` | **S1** — 3 Rechte fehlen (3.2: keines fehlt, „Admin hat alles“ per Trigger). Verlauf-Verweigerung siehe §6 |
+| Verwaltung legt Mitarbeiter an und verschickt Einladungen | Client `einladeRollen()` ⊇ verwaltung (`roles.js:873`), Edge-Funktion `EINLADE_ROLLEN` = master, chefin, verwaltung (`supabase/functions/admin-accounts/index.ts:128`), Server `mitarbeiter.write`, `personal.write` ✔ | konform; „Stammdaten verweigert“ offen (§6) |
+| QM: alle Menüs sichtbar | 35 von 68. Es fehlen: cockpit, gfcockpit, koord, todosall, ziele, ueberwachung, finanzen, rentab, statzuord, statkosten, defizit, fzzuord, fzprotokoll, fzpostfach, fzfuehrerschein, fzadac, fzwartung, fzereignis, fzfahrten, fzversicherung, fzkosten, matverfolgung, wa, unbest, lohn, lohnmonat, speicher, diagnose, stamm, urlaubverw, kosten, medizinisch, notation (33) | **S2** — `DISPO_ALLOW.qm` (`roles.js`) um 33 Ansichten; Frage: auch `diagnose` (laut CORRECTION 3 „exklusiv Administrator“)? |
+| QM: nur lesend | Server: qm hat keine `*.write`-Rechte, aber 54 KV-Schlüssel schreibbar (A1-Fallthrough, plus Bereiche `nichtkonformitaet*`, `qm_freigabe`, `nachfassen`, `ln_anforderung`, `dokumentation`). Client: qm in 15 `SCHREIB_BEREICHE` (u. a. `qm_freigabe`, `nichtkonformitaet`, `audit_mappe`, `nachfassen`, `nachrichten`, `koordination`, `meldungen`) | **S3** — kollidiert mit dem QM-Konzept (Wortlaut 287: drei Schreibgesten — Vorlage freigeben, Abweichung eröffnen, Nachweis vorbereiten). Fachentscheid: „nur lesend“ = ohne diese drei? Server-Teil löst A1 |
+| QM: € je Person maskiert | qm liest `state:lohnsaetze`, `state:lohnkonditionen` ganz (A5); `state:monatsabschluss`/`state:zeitbefunde` nur Projektion ✔ | **S4** = A5 für qm |
+| QM: Gesundheit maskiert | kein `personal.gesundheit_lesen` ✔; aber `state:antraege` (Krank/AU-Bezug) ganz lesbar wie alle (A3) | konform bis auf A3 |
+| QM: alle Menüs ⇒ Leserechte | qm hat 9 Rechte; mit allen Menüs fehlen Tabellenrechte für ~20 Domänen (A6, A7) | **S5** — Kopplung „Menü ⇒ Recht“ (3.2) mit `KOPPLUNG_NIE` erzeugt das, sobald `ANSICHT_BRAUCHT` vollständig ist |
+
+## 8. Abbildung Menü → Daten (für Bank und Kopplung)
 
 Die Bank prüft für jede Rolle jede Ansicht ihres Menüs gegen diese Abbildung (KV-Schlüssel
 müssen lesbar sein oder eine Eigen-Projektion haben; das Tabellenrecht wird als `ᵗ` gemeldet):
