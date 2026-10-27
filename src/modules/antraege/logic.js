@@ -44,7 +44,7 @@ export function betragZahl(x) {
   if (typeof x === "number") return x;
   const t = clean(String(x == null ? "" : x));
   if (t === "") return NaN;
-  return +(t.includes(",") ? t.replace(/\./g, "").replace(",", ".") : t);
+  return +(t.includes(",") ? t.replace(/\./g, "").replace(",", ".") : (/^\d{1,3}(\.\d{3})+$/.test(t) ? t.replace(/\./g, "") : t));   // R3.3 : « 1.500 » (milliers allemands) valait 1,50 € ; un point suivi de TROIS chiffres groupés est un séparateur de milliers
 }
 
 export const ANTRAG_TYP = ["tausch", "vorschuss"];
