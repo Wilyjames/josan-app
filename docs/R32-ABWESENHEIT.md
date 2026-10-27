@@ -1,6 +1,6 @@
 # R3.2 — Abwesenheit & Urlaub: Inventar, Matrix, Korrekturen, Fachfragen
 
-Stand 27.10.2026, Branch `fix/r32-abwesenheit` (Basis `origin/release/3` + 2f403b955 aus `fix/module-redundanz`).
+Stand 27.10.2026, Branch `fix/r32-abwesenheit`, Basis `origin/integration/r31` (Release 3.1, f85d4f9d9). `fix/abwesenheit-wirkung` wird laut Koordinator nicht gemergt; dieser Branch ist maßgeblich.
 Auftrag des Inhabers: „prüfen et corrige également les absences, les Urlaub et leur impact sur le Wochenplan et le Lohn, et partout ailleurs dans l'app“.
 
 ## 1. Datenmodell
@@ -61,6 +61,23 @@ Regeln, die für alle Wege gelten:
 | Unbezahlt frei | im Lohn als bezahlter Urlaub (8 h) | nicht bezahlt (`urlaubUnbezahlt`); der Plan zeigt die Abwesenheit weiter |
 | Wochenende | Konto und Lohn Mo–Fr | unverändert |
 
+### Entscheide des Koordinators (27.10.) — umgesetzt
+
+- **F8:** Archivierte Einträge (`deletedAt`) zählen nirgends mehr.
+  - Neu ist `abwesenheitInKraft` (regeln.js).
+  - Es gilt in Plan (`buildAbsences`), Zeitbefund (`antragInKraft`), Einsatzsteuerung, Konto-Anzeige, Nachweis, Büro-Kalender und Überschneidungsprüfung.
+  - Risiko: Eine Archivierung vor der Abrechnung des Austrittsmonats nimmt dessen bezahlte Abwesenheiten aus dem Lohn.
+- **F9:** Durchführung „Krank gemeldet“ legt eine Krankmeldung `eingereicht` an (Quelle `durchfuehrung`, „zu klären“).
+  - Bis zur Bestätigung gibt es keine Lohnwirkung.
+  - Die Verwaltung bekommt die Glocke `krank_aus_durchfuehrung`.
+  - Doppelte Einträge verhindert dieselbe Tür (`abwesenheitTor.erfassen`).
+- **F11:** Cockpit-Zähler und Badge zählen alle unentschiedenen Status (`abwesenheitUnentschieden`, also auch `rueckfrage`), ohne archivierte.
+- **F12:** Die Speicher-Freigabe löscht die Datei, behält aber `fileId` (die AU lag vor) und setzt `freigegeben`.
+  - Damit bleiben Mahnung und „Krank im Urlaub mit AU“ stabil.
+  - Öffnen sagt dann „AU lag vor — die Datei wurde im Speicher freigegeben“.
+- **F1–F7, F10:** Der Koordinator fragt den Inhaber. Bis dahin bleibt das heutige Verhalten.
+- **F1/F2:** Abstimmung mit dem Feature-Agenten Stundenkonto (session_01HeR8qWXwKL3N1sp5PwhoLX).
+
 ## 5. Code
 
 - `src/modules/abwesenheit/wirkung.js` — die eine Wirkung:
@@ -90,13 +107,13 @@ Regeln, die für alle Wege gelten:
 | F5 | Fortbildung / Sonstiges (Urlaubs-Art) | Konto: nicht angerechnet. Lohn: bezahlt wie Urlaub | Fortbildung bezahlt (wie UP), Sonstiges: Entscheid |
 | F6 | Feiertag im Urlaub, Baustelle | Lohn zahlt den Tag als Urlaub (8 h), das Konto zählt ihn nicht mehr | Feiertagsvergütung (EFZG § 2) als „Feiertag“ zahlen, oder nach Inhaber-Regel (nur gearbeitet) gar nicht — Entscheid |
 | F7 | Krank im Urlaub bei Teilzeit | mit AU wird der Tag Krank, also unbezahlt (Raster) statt bezahlter Urlaub | hängt an F2 |
-| F8 | Archivierte Einträge (`deletedAt`, Austritt) | zählen überall weiter | so lassen (Abrechnung des letzten Monats); Wochenplan nach Austritt ausblenden |
-| F9 | Durchführung „krank“ | keine Abwesenheit, kein Lohn | Hinweis an das Büro „Krankmeldung erfassen?“ (Glocke), keine automatische Abwesenheit |
+| ~~F8~~ (umgesetzt) | Archivierte Einträge (`deletedAt`, Austritt) | zählen überall weiter | so lassen (Abrechnung des letzten Monats); Wochenplan nach Austritt ausblenden |
+| ~~F9~~ (umgesetzt) | Durchführung „krank“ | keine Abwesenheit, kein Lohn | Hinweis an das Büro „Krankmeldung erfassen?“ (Glocke), keine automatische Abwesenheit |
 | F10 | Wochenende im Plan / Zeitbefund (7 Tage) gegenüber Konto / Lohn (Mo–Fr) | so | so lassen (Plan sperrt den Menschen, gezählt werden Arbeitstage); „Werktage“ nach BUrlG schließt den Samstag ein — bei 6-Tage-Verträgen klären |
-| F11 | Cockpit-Zähler offener Anträge ohne `rueckfrage` | so | `rueckfrage` mitzählen |
-| F12 | AU-Freigabe (Speicher) setzt `fileId:null` | die Mahnung kann wieder anlaufen und das Konto verliert den AU-Rückgabetag | eine freigegebene AU als „AU lag vor“ (`auGeprueft`) erhalten |
+| ~~F11~~ (umgesetzt) | Cockpit-Zähler offener Anträge ohne `rueckfrage` | so | `rueckfrage` mitzählen |
+| ~~F12~~ (umgesetzt) | AU-Freigabe (Speicher) setzt `fileId:null` | die Mahnung kann wieder anlaufen und das Konto verliert den AU-Rückgabetag | eine freigegebene AU als „AU lag vor“ (`auGeprueft`) erhalten |
 
 ## 7. Nicht in diesem Branch
 
 - Staging-Durchklicken mit Kampagnenkonten: nur lesend und erst nach Deploy durch den Deploy-Agenten (Reihenfolge PGlite → Staging → Prod).
-- Keine Migration und keine neue Schreibtür, denn die Wirkung ruft nur bestehende Türen (urlaubVerbuchen/-Stornieren, einsatzFreigabeAnfordern, notifications.sende, state:msgs über `setMsgs`).
+- Keine Migration. Neue Schreibtüren gibt es nicht: F9 schreibt über die bestehende `abwesenheitTor.erfassen`. Die Register (kontrollen, liens, liens --plan, echtzeit-karte) sind neu erzeugt.

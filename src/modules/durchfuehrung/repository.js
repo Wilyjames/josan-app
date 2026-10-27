@@ -349,7 +349,7 @@ const _durchfuehrungRepositoryRoh = {
         });
       } catch (e) { console.warn("[durchfuehrung] Verlauf", e); }
     }
-
+    if (status === "nicht_durchgefuehrt" && grund === "krank") { try { const { krankAusDurchfuehrung } = await import("../abwesenheit/ausDurchfuehrung.js"); await krankAusDurchfuehrung({ name, maId: maIdEintrag, tag: schichtDatum, akteur, baustelle }); } catch (e) { console.warn("[durchfuehrung] Krankmeldung", e); } }   // 27.10.2026 (R3.2, F9) : le constat « Krank gemeldet » ouvre une Krankmeldung « zu klären »
     if (status === "nicht_durchgefuehrt") {
       const wo = baustelle ? ` · ${baustelle}` : "";
       const wann = datumLabel ? ` (${datumLabel})` : "";

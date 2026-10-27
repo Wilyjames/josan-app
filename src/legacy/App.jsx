@@ -390,7 +390,7 @@ import { notificationsRepository, seedeDemoNotifications, schichtGlockenErledige
 // les trois noms du chevauchement : le banc S36 ⑧ lit la FIN de cette ligne mot
 // pour mot (« … ueberschneidungZeitraum } from … »), et un garde voisin ne se
 // désarme pas pour une virgule.
-import { abwesenheitDatumFehler, DATUM_UNGUELTIG_TEXT, abwesenheitUeberschneidung, ueberschneidungWort, ueberschneidungZeitraum } from "../modules/abwesenheit/logic.js";
+import { abwesenheitUnentschieden, abwesenheitDatumFehler, DATUM_UNGUELTIG_TEXT, abwesenheitUeberschneidung, ueberschneidungWort, ueberschneidungZeitraum } from "../modules/abwesenheit/logic.js";
 // 05.09.2026 · S23 (confirmation KONF2) — le refus d'une date que la maison ne
 // sait pas lire se DIT, avec le champ et la valeur telle qu'elle a été reçue.
 // Le mot vient du module, la valeur se pose à côté : un gabarit ne se traduit pas.
@@ -4331,7 +4331,7 @@ function Dispo(props){
   //  pire que le trou. La ligne à poser et les deux ancres à déplacer sont
   //  nommées dans « offen » de cette ronde.
   const topics=ROLE_TOPICS[drole]||Object.keys(TOPICS);
-  const openA=antraege.filter(a=>(a.status==="eingereicht"||a.status==="in_pruefung")&&seesAntrag(a)).length;
+  const openA=antraege.filter(a=>abwesenheitUnentschieden(a.status)&&!a.deletedAt&&seesAntrag(a)).length;   // 27.10.2026 (R3.2, F11) : une Rückfrage attend encore une décision — même liste que la garde du chevauchement
   const unread=msgs.filter(m=>m.from==="ma"&&!m.rd&&topics.includes(msgTopic(m))).length;
   // Audit 23.07 : le badge doit décompter (a) le haken LN du plan, (b) une
   // acceptation par BOX (Leistungszeitraum, clé `${tag}|${bi}|box`), (c) les
@@ -4551,7 +4551,7 @@ function Dispo(props){
       // son jour se DÉRIVE du lundi et de son index. `e.datum` valait toujours
       // "" et ce compteur toujours 0, en silence.
       const tagVon=(e)=>{const d=dayDate(week.monday,e.tag);return d?isoDay(d):"";};
-      return (antraege||[]).filter(a=>a&&(a.typ==="urlaub"||a.typ==="krank")&&(a.status==="eingereicht"||a.status==="in_pruefung")&&a.von)
+      return (antraege||[]).filter(a=>a&&(a.typ==="urlaub"||a.typ==="krank")&&abwesenheitUnentschieden(a.status)&&!a.deletedAt&&a.von)
         .filter(a=>{const von=String(a.von).slice(0,10),bis=String(a.bis||a.von).slice(0,10);
           return E.some(e=>e&&nm(e.name)===nm(a.name)&&tagVon(e)>=von&&tagVon(e)<=bis&&clean(e.status)!=="Storniert");}).length;})():undefined,
     ...lnMenue,
@@ -13482,7 +13482,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
     // suite depuis le 27.10 : avant, elle posait l'absence sans compte, sans
     // libération et sans message — et sa reprise ne rendait pas les jours.
   };
-  const openAU=async(a)=>{const f=await getFile(a.fileId);
+  const openAU=async(a)=>{if(a&&a.freigegeben)return toast(tt("AU lag vor — die Datei wurde im Speicher freigegeben"),"warn");const f=await getFile(a.fileId);
     if(!f)return toast(tt("Datei nicht gefunden"),"err");
     setAuVorschau({...f,name:f.name||("AU_"+a.name)});setSeenAU(v=>new Set(v).add(a.id));};/* 23.10 : le scan de l arret maladie tombait dans le dossier des telechargements */
   // Cahier §12 (Bloc 4.5) : le suivi complet — eingereicht → in Prüfung →
@@ -14896,7 +14896,7 @@ function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLohn,qual
       details:tt("Anträge & Entscheidungen bleiben.")+"\n"+tt("Dieser Schritt ist unwiderruflich."),wort:tt("LÖSCHEN")}))return;
     const weg=new Set();let fehlerAU=null;
     try{for(const a of auAlt){await sSet("file:"+a.fileId,null);weg.add(a.id);}}catch(e){fehlerAU=e;}
-    setAntraege(p=>(p||[]).map(a=>weg.has(a.id)?{...a,fileId:null,freigegeben:true}:a));if(fehlerAU)toast(tt("Nicht gespeichert")+": "+((fehlerAU&&fehlerAU.message)||String(fehlerAU)),"err");else toast(tt("AU-Dateien freigegeben"));};
+    setAntraege(p=>(p||[]).map(a=>weg.has(a.id)?{...a,freigegeben:true,freiTs:new Date().toISOString()}:a));/* 27.10.2026 (R3.2, F12) : la PIÈCE part, le FAIT reste — `fileId` dit « une AU a été déposée » (rappels, Krank im Urlaub) */if(fehlerAU)toast(tt("Nicht gespeichert")+": "+((fehlerAU&&fehlerAU.message)||String(fehlerAU)),"err");else toast(tt("AU-Dateien freigegeben"));};
   const freigebenLohn=async()=>{if(!lohnD.length)return;
     if(!await frage({titel:tt("Lohnabrechnungs-Dateien endgültig löschen?"),text:`${lohnD.length} ${tt("Datei(en)")}`,
       details:tt("Einträge bleiben sichtbar.")+"\n"+tt("Dieser Schritt ist unwiderruflich."),wort:tt("LÖSCHEN")}))return;
@@ -14912,7 +14912,7 @@ function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLohn,qual
       // le geste de MASSE ne le disait pas. L'incohérence est levée.
       details:tt("Status, Namen & Nachweise bleiben erhalten.")+"\n"+tt("Dieser Schritt ist unwiderruflich."),wort:tt("LÖSCHEN")}))return;
     const ns={...lnState};for(const x of lnAll){await sSet("file:"+x.rec.fileId,null);ns[x.k]={...x.rec,fileId:null,freigegeben:true,freiTs:new Date().toISOString()};}setLnState(ns);
-    if(vollzugriff){for(const a of auAlt)await sSet("file:"+a.fileId,null);setAntraege(antraege.map(a=>a.fileId?{...a,fileId:null,freigegeben:true}:a));
+    if(vollzugriff){for(const a of auAlt)await sSet("file:"+a.fileId,null);setAntraege(antraege.map(a=>a.fileId&&!a.freigegeben?{...a,freigegeben:true,freiTs:new Date().toISOString()}:a));
       for(const l of lohnD)await sSet("file:"+l.fileId,null);setLohn(lohn.map(l=>l.fileId?{...l,fileId:null,freigegeben:true}:l));}
     setSizes(null);toast(tt("Alle Upload-Dateien gelöscht"));};
   // Vider le cache local + recharger (les données de la base restent intactes)

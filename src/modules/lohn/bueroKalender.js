@@ -55,7 +55,7 @@
 // ============================================================
 import { tt } from "../../i18n.js";
 import { isoDay } from "../../lib/dates.js";
-import { gleicherName } from "../../lib/format.js";
+import { gleicherName } from "../../lib/format.js"; import { abwesenheitInKraft } from "../abwesenheit/regeln.js";
 // L'autorité des heures prévues du bureau est `bueroSoll`, et elle est
 // UNIQUE : ce fichier la lit, il ne la recopie pas (Bloc 15).
 import { bueroSoll, BUERO_QUELLEN } from "./buero.js";
@@ -143,7 +143,7 @@ export function sollProTag(konfigMa) {
 export function antragTage(antraege, ma, monat) {
   const je = new Map();
   for (const a of antraege || []) {
-    if (!a || a.status !== "genehmigt") continue;
+    if (!a || !abwesenheitInKraft(a)) continue;   // 27.10.2026 (F8) : archivée = hors vigueur
     if (!gleicherName(a.name, ma && ma.name)) continue;
     const art = a.typ === "krank" ? "krank" : a.typ === "urlaub" ? "urlaub" : null;
     if (!art) continue;

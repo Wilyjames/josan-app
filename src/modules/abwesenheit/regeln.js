@@ -23,3 +23,8 @@ export const krankVerdraengtUrlaub = (krank) => krankMitAU(krank);
  *  pas — ni au compte d'Urlaub payé, ni au Nachweis. Le plan, lui, la voit. */
 const UNBEZAHLT = new Set(["unbezahlt frei", "unbezahlt", "unbezahlter urlaub"]);
 export const urlaubUnbezahlt = (a) => !!(a && a.typ === "urlaub" && UNBEZAHLT.has(txt(a.art).toLowerCase()));
+
+/** Une absence EN VIGUEUR : accordée, et pas archivée. 27.10.2026 (décision du
+ *  coordinateur, F8) — l'archivage au départ (`antraegeArchivieren`, deletedAt)
+ *  la retire de tous les lecteurs : plan, compte, Nachweis, planification. */
+export const abwesenheitInKraft = (a) => !!(a && a.status === "genehmigt" && !a.deletedAt);

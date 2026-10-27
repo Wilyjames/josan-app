@@ -196,3 +196,32 @@ describe("R3.2 ⑥ Feiertag und Wochenende zählen nicht als Urlaubstag; Unbezah
     expect(kategorienAusDaten({ monat: "2026-11", ma: MA, antraege: [a] })).toEqual([]);
   });
 });
+
+describe("R3.2 ⑦ Entscheide des Koordinators (F8, F9, F11, F12)", () => {
+  it("F8 · archivierte Abwesenheit (Austritt, deletedAt) zählt nirgends mehr", () => {
+    const a = urlaub({ deletedAt: "2026-11-10T08:00:00Z" });
+    expect(isAbsent(buildAbsences([a]), MA.name, new Date("2026-11-02T12:00:00"))).toBeFalsy();
+    expect(kategorienAusDaten({ monat: "2026-11", ma: MA, antraege: [a] })).toEqual([]);
+    expect(belegteTageAusFakten({ ma: MA, antraege: [a] })).toEqual({});
+  });
+
+  it("F9 · Durchführung „Krank gemeldet“ legt eine Krankmeldung „zu klären“ an — einmal, ohne Lohnwirkung", async () => {
+    const { durchfuehrungRepository } = await import("../../durchfuehrung/repository.js");
+    const args = { tag: "2026-11-02", name: MA.name, maId: MA.id, schichtKey: "0-0-0", status: "nicht_durchgefuehrt",
+      grundId: "krank", notiz: "", akteur: "Einsatzleitung", rolle: "einsatzleiter", schichtDatum: "2026-11-03" };
+    await durchfuehrungRepository.setzen(args);
+    await durchfuehrungRepository.setzen({ ...args, schichtKey: "0-0-1" });
+    const liste = (await sGet("state:antraege", [])).filter((x) => x.quelle === "durchfuehrung");
+    expect(liste).toHaveLength(1);
+    expect(liste[0]).toMatchObject({ typ: "krank", status: "eingereicht", von: "2026-11-03", bis: "2026-11-03" });
+    expect(kategorienAusDaten({ monat: "2026-11", ma: MA, antraege: liste })).toEqual([]);
+  });
+
+  it("F11 · F12 · Cockpit zählt die Rückfrage, die AU-Freigabe behält fileId", async () => {
+    const fs = await import("node:fs");
+    const app = fs.readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+    expect(app).toContain("const openA=antraege.filter(a=>abwesenheitUnentschieden(a.status)");
+    expect(app).not.toContain("weg.has(a.id)?{...a,fileId:null,freigegeben:true}");
+    expect(app).not.toContain("setAntraege(antraege.map(a=>a.fileId?{...a,fileId:null,freigegeben:true}:a))");
+  });
+});
