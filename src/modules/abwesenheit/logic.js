@@ -92,6 +92,9 @@ export function abwesenheitsListe({ antraege = [], verf = {}, mitarbeiter = [], 
   const genehmigt = antraege.filter((a) => antragInKraft(a) && a.von);
   const urlaub = genehmigt.filter((a) => a.typ === "urlaub").map((a) => mach(a, "Urlaub"));
   const krank = genehmigt.filter((a) => a.typ === "krank").map((a) => mach(a, "Krank"));
+  // 27.10.2026 (W4, 040770) : sans personal.gesundheit_lesen ni lohn.betraege_lesen, le serveur
+  // rend la maladie d'un autre comme « abwesend », sans motif — elle reste une absence à montrer.
+  const abwesend = genehmigt.filter((a) => a.typ === "abwesend").map((a) => mach(a, "Abwesend"));
   const nameVon = new Map((mitarbeiter || []).map((m) => [m.id, m.name]));
   const nichtVerfuegbar = [];
   for (const [maId, tage] of Object.entries(verf || {})) {
@@ -101,7 +104,7 @@ export function abwesenheitsListe({ antraege = [], verf = {}, mitarbeiter = [], 
     }
   }
   const chrono = (a, b) => a.von.localeCompare(b.von) || a.name.localeCompare(b.name);
-  return { urlaub: urlaub.sort(chrono), krank: krank.sort(chrono),
+  return { urlaub: urlaub.sort(chrono), krank: krank.sort(chrono), abwesend: abwesend.sort(chrono),
     nichtVerfuegbar: nichtVerfuegbar.sort(chrono) };
 }
 
@@ -121,7 +124,7 @@ const artRang = (art) => {
 };
 
 export function heuteAbwesend(liste) {
-  const alle = [...(liste.urlaub || []), ...(liste.krank || []), ...(liste.nichtVerfuegbar || [])];
+  const alle = [...(liste.urlaub || []), ...(liste.krank || []), ...(liste.abwesend || []), ...(liste.nichtVerfuegbar || [])];
   const heute = alle.filter((a) => a.status === "aktiv");
   const proName = new Map();
   for (const a of heute) {

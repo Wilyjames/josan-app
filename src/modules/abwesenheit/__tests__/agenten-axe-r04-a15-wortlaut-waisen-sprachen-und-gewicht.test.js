@@ -95,7 +95,10 @@ describe("R04 · A15 — les sept entrées du Wortlaut revendiquées, une par un
     const alles = abwesenheitsListe({
       antraege: [vomBuero], verf: { "P-X": { "2026-06-02": "nein" } },
       mitarbeiter: [{ id: "P-X", name: "R04 Nichtda" }], heute: "2026-06-02" });
-    expect(Object.keys(alles)).toEqual(["urlaub", "krank", "nichtVerfuegbar"]);
+    // 27.10.2026 (Inhaber, W4 040770) : « abwesend » = la maladie d'un autre sans motif, pour
+    // qui ne lit pas la santé — une famille de plus, vide ici (le Krank reste Krank).
+    expect(Object.keys(alles)).toEqual(["urlaub", "krank", "abwesend", "nichtVerfuegbar"]);
+    expect(alles.abwesend).toEqual([]);
     expect(alles.nichtVerfuegbar[0].art).toBe("Nicht verfügbar");
     expect(heuteAbwesend(alles).map((h) => h.name).sort()).toEqual(["R04 Mann", "R04 Nichtda"]);
   });
