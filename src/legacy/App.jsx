@@ -599,7 +599,7 @@ import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMateria
 // Material-Lage exactement comme le Baustellen-Postfach et la Checkliste le
 // lisent : une seule écriture de « ce que le plan demande », jamais deux.
 import { postfachMaterial } from "../modules/dateien/logic.js";
-import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen, doppeltMitFuer, doppelteZuordnung, kaestenFuerZeitraum } from "../lib/geld.js";
+import { FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen, doppeltMitFuer, doppelteZuordnung, kaestenFuerZeitraum } from "../lib/geld.js";
 // F1 (28.09.2026) — `nachDuplikationReindexieren` : la duplication réindexe
 // enfin, comme la suppression le fait depuis toujours. La fonction est PURE :
 // cet écran lui passe ce qu'il a lu, elle rend ce qu'il doit écrire.
@@ -17210,10 +17210,10 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
       if(z.soll>0&&istA>z.soll*1.2)out.push({c:C.amber,t:`Pauschale „${z.kat}${z.funktion?" · "+z.funktion:""}“ zu niedrig: Ist ${euro(istA)} vs. eingerechnet ${euro(z.soll)} (${label}).`});});
     return out;},[proMonat,selM,G,KM,ausGedeckt,mode,SE,SV]);
   // CRUD & Daten
-  const[na,setNa]=useState({typ:AUSGABE_TYPEN[0],betrag:"",datum:isoDay(new Date()),monatlich:false,funktion:"",baustelle:"",notiz:""});
+  // n°7 (27.10.2026, « Saisie aux Abteilungen ») : plus de saisie de dépense ici — Personal › Kosten, PSA & Kleidung, Fuhrpark › Kosten et « Eigene Kosten » de la Statistik la prennent.
   const[nk,setNk]=useState({kat:KM_KAT[0],funktion:"",betrag:"",einheit:"monat_ma"});
-  const addA=()=>{if(!na.betrag)return toast(tt("Betrag angeben"),"warn");
-    setFin({...F,ausgaben:[...F.ausgaben,{...na,id:uid(),betrag:+na.betrag}]});setNa({...na,betrag:"",notiz:""});toast(tt("Ausgabe erfasst"));};
+  // Les « Ausgaben (real) » déjà saisies restent lisibles plus bas et comptent toujours (normFin) ; aucune n'est effacée.
+  const zuAbteilung=(v)=>(goto&&ansichtenVon(drole).includes(v)?()=>goto(v):null);
   const addK=()=>{if(!nk.betrag)return toast(tt("Betrag angeben"),"warn");
     setFin({...F,kostenmodell:[...F.kostenmodell,{...nk,id:uid(),betrag:+nk.betrag}]});setNk({...nk,betrag:""});toast(tt("Pauschale angelegt"));};
   const upReg=(e)=>{const f=e.target.files&&e.target.files[0];if(!f)return;
@@ -17228,7 +17228,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
       toast(`Register geladen: ${rows.length} Rechnungen (vorher ${alt}) · Eingegangen netto gesamt ${euro(rows.reduce((s,r)=>s+r.eingNetto,0))}`);const gm=geldMeldung(rows);if(gm)toast(gm,"warn");const zm=zeitraumMeldung(rows);if(zm)toast(zm,"warn");}
       catch(err){toast("Register-Fehler: "+err.message,"err");}};
     rd.readAsArrayBuffer(f);e.target.value="";};
-  const baustellen=[...new Set(G.valid.map(e=>e.baustelle))];
+  // n°7 : la liste des chantiers servait seulement au formulaire de dépense parti à l’Abteilung.
   // n°6 : <Neg> (le Gewinn coloré de cet écran) est parti — le Gewinn se lit dans la Statistik.
   const csv=()=>{const esc=(x)=>'"'+String(x??"").replace(/"/g,'""')+'"';
     let out="Ebene;Schluessel;Stunden;Einnahmen;Lohn;Kraftstoff;Ausgaben\n";
@@ -17602,25 +17602,25 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         :<Empty>{tt("Noch keine Pauschalen — z. B. „PSA/Kleidung · 100 SI · 35 € · €/Monat je MA“.")}</Empty>}
     </Sec>
     <Sec n="−€" t="AUSGABEN (real)" sub="Kategorien mit Pauschale zählen nicht doppelt — sie speisen den Deckungs-Vergleich. Monatlich oder einmalig (auch zukünftig = geplant).">
-      <div className="fin-form">
-        <JosanWahl className="inp" value={na.typ} onChange={e=>setNa({...na,typ:e.target.value})}>
-          {[...new Set([...KM_KAT,...AUSGABE_TYPEN])].map(t=><option key={t}>{t}</option>)}</JosanWahl>
-        <input className="inp" type="number" placeholder={tt("Betrag €")} value={na.betrag} onChange={e=>setNa({...na,betrag:e.target.value})}/>
-        <DatumFeld className="inp" value={na.datum} onChange={e=>setNa({...na,datum:e.target.value})}/>
-        <label className="chk"><input type="checkbox" checked={na.monatlich} onChange={e=>setNa({...na,monatlich:e.target.checked})}/>{tt("monatlich")}</label>
-        <JosanWahl className="inp" value={na.funktion} onChange={e=>setNa({...na,funktion:e.target.value})}>
-          <option value="">{tt("— Funktion —")}</option>{FUNKTIONEN.map(f=><option key={f}>{f}</option>)}</JosanWahl>
-        <input className="inp" list="fin-bst3" placeholder={tt("Baustelle (optional)")} value={na.baustelle} onChange={e=>setNa({...na,baustelle:e.target.value})}/>
-        <datalist id="fin-bst3">{baustellen.map(b=><option key={b} value={b}/>)}</datalist>
-        <input className="inp" placeholder={tt("Notiz")} value={na.notiz} onChange={e=>setNa({...na,notiz:e.target.value})}/>
-        <button className="btn-prim" style={{width:"auto"}} onClick={addA}>{tt("+ Ausgabe")}</button></div>
+      <div className="hint" data-testid="finanzen-ausgaben-nur-lesen" style={{margin:"0 0 10px"}}>
+        {tt("Nur noch lesen — neue Ausgaben werden dort erfasst, wo sie entstehen; die Statistik rechnet sie mit allen Kosten.")}
+        <div style={{display:"flex",flexWrap:"wrap",gap:8,marginTop:6}}>
+          {zuAbteilung("kosten")&&<button className="btn-ghost sm" onClick={zuAbteilung("kosten")}>{tt("Personal › Kosten")}</button>}
+          {zuAbteilung("psakleidung")&&<button className="btn-ghost sm" onClick={zuAbteilung("psakleidung")}>{tt("PSA & Kleidung")}</button>}
+          {zuAbteilung("fzkosten")&&<button className="btn-ghost sm" onClick={zuAbteilung("fzkosten")}>{tt("Fuhrpark › Kosten")}</button>}
+          {zuAbteilung("statkosten")&&<button className="btn-ghost sm" onClick={zuAbteilung("statkosten")}>{tt("Statistik › Eigene Kosten")}</button>}
+        </div></div>
+      {/* 27.10.2026 — liste des modules n°7 : ce formulaire était une deuxième
+          porte d'entrée pour la même dépense (PSA, Kfz, Personal…), comptée deux
+          fois si elle était aussi saisie à l'Abteilung. Les anciennes lignes
+          restent lisibles et comptées ; on ne les supprime plus d'ici. */}
       {F.ausgaben.length?F.ausgaben.slice().sort((a,b)=>String(b.datum).localeCompare(String(a.datum))).map(a=>(
         <div key={a.id} className="drow"><span className="mono">{a.monatlich?tt("monatlich"):a.datum}</span>
           <span className="b w150">{a.typ}</span>
           <span className="fns">{a.funktion||""}{a.funktion&&a.baustelle?" · ":""}{a.baustelle||""}</span>
           {gedeckt(a)&&<span className="wchip green">{tt("→ Deckungs-Vergleich")}</span>}
           <span className="grow fns">{a.notiz}</span><span className="b">{euro(a.betrag)}</span>
-          <button className="edp-del" onClick={()=>setFin({...F,ausgaben:F.ausgaben.filter(x=>x.id!==a.id)})}>{tt("×")}</button></div>))
+          </div>))
         :<Empty>{tt("Noch keine Ausgaben erfasst.")}</Empty>}
       <div className="fin-form" style={{marginTop:10}}>
         <label className="lbl" style={{margin:0}}>{tt("Marge-Ziel %")}<input className="inp" type="number" style={{width:90}} value={F.margeZiel??20}
