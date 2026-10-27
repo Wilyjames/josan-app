@@ -1781,13 +1781,13 @@ async function fuehrerscheineLesen(S) {
 /** 27.10.2026 · Dokumente & Befähigungen — le Fuhrpark pose le permis AU LIEU.
  *  En équipe : par la fonction serveur `befaehigung_fuehrerschein_setzen`
  *  (droit `sonder.fuehrerschein_pflegen` ; elle ne touche QUE la pièce du
- *  permis de cet homme). En démo et au poste seul : la même règle, écrite ici
+ *  permis de cet homme). En démo, au poste seul ou sur un autre magasin : la même règle, écrite ici
  *  (`fuehrerscheinEinsetzen`). Un refus arrête tout : l'ancienne fiche n'est
  *  pas écrite seule, sinon les deux lieux diraient deux choses. */
 async function fuehrerscheinInsZiel(maId, neu) {
-  if (!DEMO && istTeamModus()) {
-    const { supabase } = await import("../../supabase.js");
-    const { error } = await supabase.rpc("befaehigung_fuehrerschein_setzen", {
+  const sb = !DEMO && istTeamModus() ? await import("../../supabase.js") : null;
+  if (sb && window.storage === sb.supabaseSpeicher) {   // le vrai serveur ; un autre magasin d'équipe (banc, hôte) suit la règle du lieu ci-dessous
+    const { error } = await sb.supabase.rpc("befaehigung_fuehrerschein_setzen", {
       p_mitarbeiter_id: maId, p_nummer: neu.nummer, p_klasse: neu.klasse, p_gueltig_bis: neu.gueltigBis,
       p_privat_auto: !!neu.privatAuto, p_geprueft_von: neu.geprueftVon || null });
     if (error) throw new Error("Führerschein nicht gespeichert (Dokumente & Befähigungen): " + (error.message || error));
