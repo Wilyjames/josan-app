@@ -319,6 +319,9 @@ export function kostenAusKraftstoff(fuelreq = {}, { tankbelegZuordnung = {} } = 
       datum: tag(anfrageZeitpunkt(a)),   // R3.4 K2 : le jour de la SCHICHT (sinon du dépôt), jamais celui de l'envoi
       // Sans chantier identifié, la dépense est pauschale (Wortlaut §64).
       baustelle,
+      // R3.4 S3 : le chantier est décidé À LA SOURCE (Zuordnung du Tankbeleg libérée, sinon la Schicht de la
+      // demande) — la Kosten-Zuordnung le dit « automatisch zugeordnet » au lieu d'un « Vorschlag offen ».
+      zuordnung: baustelle ? "automatisch" : null,
       anr: clean(a.anr) || null,
       quelle: "kraftstoff_anfrage", quelleId: a.id,
       erstelltRolle: "kraftstoff", eigen: false, abgeleitet: true,
@@ -339,6 +342,7 @@ export function kostenAusKraftstoff(fuelreq = {}, { tankbelegZuordnung = {} } = 
       // décision 33.
       datum: pruefTag(a.id) || tag(anfrageZeitpunkt(a)),
       baustelle,
+      zuordnung: baustelle ? "automatisch" : null,   // R3.4 S3
       anr: clean(a.anr) || null,
       quelle: "kraftstoff_belegdifferenz", quelleId: a.id,
       erstelltRolle: "kraftstoff", eigen: false, abgeleitet: true,

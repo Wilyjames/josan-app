@@ -90,3 +90,11 @@ describe("K3 — « manuell zugeordnet » seulement après un geste humain", () 
     expect(src).toMatch(/zuordnungAendern\(beleg\.id, \(\) => \(\{ ziele, note, modus, von: antragsteller, ts: jetzt \}\)\)/);
   });
 });
+
+describe("S3 — la position carburant porte d'où vient son chantier (une seule source)", () => {
+  it("Schicht ou Zuordnung libérée → `zuordnung: automatisch` ; Besondere Fahrt → null (pauschal)", () => {
+    const pos = kostenAusKraftstoff({ anfragen: [A, BES], transaktionen: [], belege: [] });
+    expect(pos.find((p) => p.quelleId === "a1")).toMatchObject({ baustelle: "ECRAN-TEST", zuordnung: "automatisch" });
+    expect(pos.find((p) => p.quelleId === "a2")).toMatchObject({ baustelle: null, zuordnung: null });
+  });
+});
