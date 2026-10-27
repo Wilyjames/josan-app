@@ -793,14 +793,15 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
 //  module nomme lui-même : « zu welcher Baustelle, Person oder Sache ».
 // ------------------------------------------------------------
 const ZIEL_ART = Object.freeze([
-  { art: "akte", wort: "Baustelle" },
+  // R3.3 : « baustelle » comme la Meldung du Mitarbeiter, la Demo-Welt et la vue du chantier (smart/verbunden.js) ; l id est le TITRE du Kasten, pas un numero d Akte.
+  { art: "baustelle", wort: "Baustelle" },
   { art: "person", wort: "Person" },
   { art: "sache", wort: "Sache" },
 ]);
 
 function ErfassenPanel({ baustellen, mitarbeiter, busy, onAbbrechen, onErfassen }) {
   const [herkunft, setHerkunft] = useState("");
-  const [zielArt, setZielArt] = useState("akte");
+  const [zielArt, setZielArt] = useState("baustelle");
   const [zielId, setZielId] = useState("");
   const [titel, setTitel] = useState("");
   const [beschreibung, setBeschreibung] = useState("");
@@ -812,7 +813,7 @@ function ErfassenPanel({ baustellen, mitarbeiter, busy, onAbbrechen, onErfassen 
   //  hasard, et le dossier visait un objet que personne ne pouvait retrouver.
   //  On ne montre que ce qu on peut DESIGNER : les entrees sans identifiant
   //  sont ecartees, plutot que de fabriquer un identifiant qui n en est pas un.
-  const kandidaten = zielArt === "akte"
+  const kandidaten = zielArt === "baustelle"
     ? (baustellen || []).filter((b) => b && b.id).map((b) => ({ id: b.id, name: b.name || b.id }))
     : zielArt === "person"
       ? (mitarbeiter || []).filter((m) => m && m.id).map((m) => ({ id: m.id, name: m.name || m.id }))
