@@ -514,7 +514,8 @@ describe("W4 · les 16 rôles contre Release 3.2", () => {
     for (const d of ALLE_PROFILE) expect((await q("select public.rolle_v2($1) r", [d]))[0].r, d).toBe(srv(d));
   });
 
-  it.fails("A10 · niedrig : ROLLEN_DEF (Demo-PIN) kennt qm", () => {
+  // r34 (27.10.2026) : geschlossen — qm steht in ROLLEN_DEF (roles.js, zeilenneutral).
+  it("A10 · niedrig : ROLLEN_DEF (Demo-PIN) kennt qm", () => {
     expect(Object.keys(ROLLEN_DEF)).toContain("qm");
   });
 
