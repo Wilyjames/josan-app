@@ -1,0 +1,112 @@
+// Edge Function "assistent-ki" — 27.10.2026, choix de Wilfrid : « Mistral via
+// serveur », « Répondre + proposer ».
+//
+// UN métier : reformuler une phrase que le moteur local du Josan-Assistent n'a
+// pas comprise en une phrase de la maison (celles qu'il sait lire). Le modèle
+// ne répond pas, ne calcule pas, n'écrit rien : la phrase repart vers
+// l'appareil, qui la relit avec les droits de l'utilisateur ; un ordre y
+// attend toujours son « oui ».
+//
+// Ce qui arrive ici est DÉJÀ pseudonymisé par l'appareil (src/lib/ki/
+// pseudonym.js) : les noms de la maison sont des jetons « ⟦P1⟧ ». Cette
+// fonction ne journalise JAMAIS la phrase, ni ce que le modèle rend.
+//
+// Clé : MISTRAL_API_KEY (secret Supabase, posé par le propriétaire). Sans
+// elle : 503 « nicht eingerichtet », et l'appareil éteint l'appel pour la
+// session. Modèle : MISTRAL_MODEL (défaut mistral-small-latest).
+// Confiance : tout profil AUTHENTIFIÉ et non désactivé. Plafond : 40 appels
+// par utilisateur et par dix minutes (par instance).
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+const json = (obj: unknown, status = 200) =>
+  new Response(JSON.stringify(obj), { status, headers: { ...CORS, "Content-Type": "application/json" } });
+
+const MAX_FRAGE = 400, MAX_SATZ = 240, MAX_BEISPIELE = 40;
+const FENSTER_MS = 10 * 60 * 1000, PLAFOND = 40;
+const zaehler = new Map<string, number[]>();
+const JETON = /⟦[A-Z]\d{1,3}⟧/g;
+
+const SYSTEM = [
+  "Du bist der Übersetzer des Josan-Assistenten (Disposition einer Bahn-Sicherungsfirma).",
+  "Deine EINZIGE Aufgabe: die Frage oder Bitte des Nutzers in GENAU EINEN deutschen Satz umformulieren,",
+  "der so gebaut ist wie einer der Beispielsätze. Du beantwortest die Frage NICHT und erfindest keine Fakten.",
+  "Platzhalter wie ⟦P1⟧ (Person), ⟦B1⟧ (Baustelle), ⟦K1⟧ (Kunde) übernimmst du unverändert; erfinde keine neuen.",
+  "Relative Tage (heute, morgen) darfst du stehen lassen oder mit dem gegebenen Datum auflösen.",
+  "Funktionskürzel (SA, SiPO, BÜP, SAS …) und Uhrzeiten übernimmst du.",
+  "Passt kein Beispielsatz, antworte {\"art\":\"unklar\"}.",
+  "Antworte NUR mit JSON: {\"art\":\"umschreibung\",\"satz\":\"…\"} oder {\"art\":\"unklar\"}.",
+].join(" ");
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  if (req.method !== "POST") return json({ error: "POST attendu" }, 405);
+  const KEY = Deno.env.get("MISTRAL_API_KEY");
+  if (!KEY) return json({ error: "KI nicht eingerichtet" }, 503);
+  try {
+    const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+      { auth: { persistSession: false } });
+    const jwt = (req.headers.get("Authorization") || "").replace("Bearer ", "");
+    if (!jwt) return json({ error: "Nicht angemeldet" }, 401);
+    const { data: u, error: uErr } = await admin.auth.getUser(jwt);
+    if (uErr || !u?.user) return json({ error: "Nicht angemeldet" }, 401);
+    const { data: prof } = await admin.from("profiles").select("aktiv").eq("id", u.user.id).maybeSingle();
+    if (!prof || prof.aktiv === false) return json({ error: "Keine Berechtigung" }, 403);
+
+    const jetzt = Date.now();
+    const spur = (zaehler.get(u.user.id) || []).filter((t) => jetzt - t < FENSTER_MS);
+    if (spur.length >= PLAFOND) return json({ error: "Zu viele Fragen — bitte kurz warten" }, 429);
+    spur.push(jetzt); zaehler.set(u.user.id, spur);
+
+    const body = await req.json().catch(() => ({}));
+    const frage = String(body?.frage ?? "").trim().slice(0, MAX_FRAGE);
+    if (!frage) return json({ error: "Frage fehlt" }, 400);
+    const beispiele = (Array.isArray(body?.beispiele) ? body.beispiele : [])
+      .slice(0, MAX_BEISPIELE).map((s: unknown) => String(s ?? "").slice(0, MAX_SATZ)).filter(Boolean);
+    const heute = /^\d{4}-\d{2}-\d{2}$/.test(String(body?.heute ?? "")) ? String(body.heute) : null;
+    const sprache = String(body?.sprache ?? "de").slice(0, 5);
+
+    const nutzer = [
+      heute ? `Heute ist ${heute}.` : "",
+      `Sprache des Nutzers: ${sprache}.`,
+      "Beispielsätze:", ...beispiele.map((s: string) => "- " + s),
+      "Frage des Nutzers:", frage,
+    ].filter(Boolean).join("\n");
+
+    const ctl = new AbortController();
+    const zeit = setTimeout(() => ctl.abort(), 10000);
+    let r: Response;
+    try {
+      r = await fetch("https://api.mistral.ai/v1/chat/completions", {
+        method: "POST", signal: ctl.signal,
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${KEY}` },
+        body: JSON.stringify({
+          model: Deno.env.get("MISTRAL_MODEL") || "mistral-small-latest",
+          temperature: 0.1, max_tokens: 200,
+          response_format: { type: "json_object" },
+          messages: [{ role: "system", content: SYSTEM }, { role: "user", content: nutzer }],
+        }),
+      });
+    } finally { clearTimeout(zeit); }
+    if (r.status === 429) return json({ error: "KI ausgelastet" }, 429);
+    if (!r.ok) return json({ error: "KI nicht erreichbar" }, 502);
+    const daten = await r.json().catch(() => null);
+    const inhalt = daten?.choices?.[0]?.message?.content;
+    let a: { art?: string; satz?: string } | null = null;
+    try { a = typeof inhalt === "string" ? JSON.parse(inhalt) : null; } catch { a = null; }
+    if (!a || a.art !== "umschreibung") return json({ art: "unklar" });
+    const satz = String(a.satz ?? "").trim();
+    // Le modèle n'invente pas de personne : un jeton que la question ne
+    // portait pas rend la réponse nulle.
+    const erlaubt = new Set(frage.match(JETON) || []);
+    if (!satz || satz.length > MAX_SATZ || (satz.match(JETON) || []).some((j) => !erlaubt.has(j)))
+      return json({ art: "unklar" });
+    return json({ art: "umschreibung", satz });
+  } catch (_e) {
+    return json({ error: "KI-Fehler" }, 500);
+  }
+});
