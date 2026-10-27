@@ -1086,7 +1086,7 @@ export function azkJournalFuer({ name, sd, einsaetze = [], kategorienVon = () =>
 // ============================================================
 /*  n°277 : la série émet, pour chaque mois, LES MÊMES documents que l'écran — Baustelle puis Büro, jamais fusionnés ; chaque page porte sa marque (`bereich`) et sa PROPRE chaîne AZK (le bureau ne connaît aucun Einsatz et ne se juge que contre `bueroSoll`, le chantier ignore les jours Büro — sans cela le document officiel soldait le compte du chantier avec des heures de bureau). */
 export function nachweisReihe({ name, sd, einsaetze = [], kategorienVon = () => [],
-  merk = {}, maId = null, monate = [], ist = {}, bueroSoll = null, azkKorrekturen = null } = {}) {
+  merk = {}, maId = null, monate = [], ist = {}, bueroSoll = null, azkKorrekturen = null, befund = null } = {}) {   // R3.3 : `befund` — le décompte du Lohn-Manager, comme NachweisTab
   const out = [];
   // Chaque chaîne remonte le temps avec SES seules sources — même règle que l'écran (`NachweisTab`).
   const katsFuer = (bereich, nurBuero) => (m) => {
@@ -1109,7 +1109,7 @@ export function nachweisReihe({ name, sd, einsaetze = [], kategorienVon = () => 
       const azkVormonat = azkVormonatAuto({ monat, name, sd, einsaetze: t.einsaetze,
         kategorienVon: kats, merk, maId, ist, bereich: t.bereich, sollStunden: t.soll, azkKorrekturen: kor });
       const n = nachweisMonat({ monat, name, sd, einsaetze: t.einsaetze,
-        kategorien: t.kategorien, azkVormonat, ist, sollStunden: t.soll, azkKorrekturen: kor,
+        kategorien: t.kategorien, azkVormonat, ist, befund, sollStunden: t.soll, azkKorrekturen: kor,
         ohneEigenenSoll: ohneEigenenSollFuer(t.bereich, t.soll) });
       if (n.zeilen.length) out.push({ ...n, bereich: t.bereich });
     }
