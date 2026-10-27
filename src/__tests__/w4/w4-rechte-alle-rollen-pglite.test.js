@@ -194,7 +194,9 @@ describe("W4 — alle 16 Rollen vollständig eingerichtet", () => {
     // A5 (coordination 27.10.2026) : « QM nur lesend ohne € » — ni taux ni montants.
     const MASKE = ["lohn.betraege_lesen", "personalkosten.select", "personal.gesundheit_lesen",
       "dokumente.medizinisch.select", "lesen.thema.lohn", "sonder.verdienst_je_person",
-      "lohnsatz.select", "lohn.saetze_lesen", "dateien.select"];   // dateien : lignes `au` (RLS-Lesen)
+      "lohnsatz.select", "lohn.saetze_lesen", "dateien.select",   // dateien : lignes `au` (RLS-Lesen)
+      // 27.10.2026 (r32) Inhaber : Personalakte « LESEN, aber OHNE € und OHNE Gesundheit » — la ligne entière, non.
+      "personal.select"];
     // « QM: auch System-Health/Diagnose lesend geben » — chaque menu, sans exception.
     expect(kat.filter((e) => e.art === "ansicht" && !qm.has(e.recht)).map((e) => e.recht)).toEqual([]);
     expect(kat.filter((e) => e.art === "lesen" && !qm.has(e.recht)).map((e) => e.recht).sort())
@@ -234,6 +236,23 @@ describe("W4 — alle 16 Rollen vollständig eingerichtet", () => {
       .toEqual([true, true, false]);
     expect(darfSchreiben("durchfuehrung", "qm", schreibRechteAktuell())).toBe(false);
     setRechteZeilen([]);
+  });
+
+  // A7 (Rollen-Prüfung, 27.10.2026) : « qm sieht Menü todosall ohne Leserecht ». todos.uebersicht écrit
+  // aussi (UPDATE) : le droit de LECTURE pur todos.alle_lesen (030700) suit le menu, QM n'écrit rien de plus.
+  it("⑨c Alle Aufgaben: wer das Menü hat, liest alle Aufgaben; QM ändert keine fremde", async () => {
+    const rows = await zeilen();
+    const menue = rows.filter((x) => x.permission === "ansicht.todosall").map((x) => x.rolle).sort();
+    const lesen = rows.filter((x) => x.permission === "todos.alle_lesen").map((x) => x.rolle).sort();
+    expect(lesen).toEqual(menue);
+    expect(menue).toContain("qualitaetsmanagement");
+    const TL = uid(ROLLEN.indexOf("teamleiter")), QM = uid(ROLLEN.indexOf("qualitaetsmanagement"));
+    await q("insert into public.todos (id, besitzer_id, titel) values ('00000000-0000-4000-8000-00000000a700', $1, 'A7 fremd') on conflict do nothing", [TL]);
+    const gelesen = await als("qualitaetsmanagement", QM, () => q("select titel from public.todos where id = '00000000-0000-4000-8000-00000000a700'"));
+    expect(gelesen.map((x) => x.titel)).toEqual(["A7 fremd"]);
+    await als("qualitaetsmanagement", QM, () => q("update public.todos set titel = 'QM' where id = '00000000-0000-4000-8000-00000000a700'"));
+    expect((await q("select titel from public.todos where id = '00000000-0000-4000-8000-00000000a700'"))[0].titel).toBe("A7 fremd");
+    expect((await als("qualitaetsmanagement", QM, () => q("select public.hat_recht('todos.uebersicht') as u")))[0].u).toBe(false);
   });
 
   // Smoke Staging 16 Rollen (Deploy-Agent, 106cb2bac) : « Menüpunkt sichtbar,

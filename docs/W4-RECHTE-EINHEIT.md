@@ -357,7 +357,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `mitarbeiter.select` mitarbeiter.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `mitteilungen.select` mitteilungen.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `nachweise.select` nachweise.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | ✓ | · |
-| `personal.select` personal.select | lesen | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | ✓ | · |
+| `personal.select` personal.select | lesen | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
 | `personalkosten.select` personalkosten.select | lesen | ✓ | · | · | · | · | · | ✓ | ✓ | · | · | · | · | · | · | · | · |
 | `plan.select` plan.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `planungsfaelle.select` planungsfaelle.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · |
@@ -368,6 +368,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `schulungen.select` schulungen.select | lesen | ✓ | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | ✓ | · | · | ✓ | · |
 | `statistik.select` statistik.select | lesen | ✓ | ✓ | ✓ | · | · | · | ✓ | ✓ | ✓ | · | · | · | · | · | ✓ | · |
 | `stellungnahmen.select` stellungnahmen.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · |
+| `todos.alle_lesen` todos.alle_lesen | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | ✓ | · |
 | `unterkunft.select` unterkunft.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | · | · | ✓ | · |
 | `urlaub.freigabe.select` urlaub.freigabe.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | ✓ | · |
 | `urlaub.select` urlaub.select | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | ✓ | · | · | ✓ | · | · | ✓ | · |
@@ -399,7 +400,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `notation.daten_lesen` Notation vollständig lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `verlauf.alle_lesen` Verlauf aller lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 
-Summe je Rolle: Admin 294 · GF 268 · TL 164 · EL 139 · UK 53 · FG 54 · Stat 72 · PM 52 · Lohn 88 · KS 68 · FP 68 · Verw 103 · Mat 52 · LN 70 · QM 140 · MA 0 (von 294).
+Summe je Rolle: Admin 295 · GF 269 · TL 165 · EL 139 · UK 53 · FG 54 · Stat 72 · PM 52 · Lohn 88 · KS 68 · FP 68 · Verw 103 · Mat 52 · LN 70 · QM 140 · MA 0 (von 295).
 <!-- <<< W4-ROLLEN-TABELLE -->
 
 ## 9. Smoke Staging 16 Rollen (27.10.2026): Menü sichtbar, Ansicht „Keine Berechtigung“
@@ -448,6 +449,10 @@ Weitere Punkte der Rollen-Prüfung (Koordination 27.10.2026, „A5, A9, A10: JA,
   * Es bleiben die eigenen Kommunikations-Quittungen: `nachrichten`, `meldungen`, `lesequittung`, `berichte_lesen`.
   * Entzogen werden `ln_anforderung`, `dokumentation`, `koordination` und `dokument-senden` (030300 ③).
   * **Entschieden 27.10.2026 (Koordinator/Inhaber):** QM behält die Baustellenkontrollen, bekommt aber NICHT `durchfuehrung`. Gemessen: `schreiben.akte` haben alle 15 Profile — „je → akte“ hätte die Kontrolle für alle geöffnet. Umsetzung: eigener Bereich `schreiben.baustellenkontrolle` = heutige `durchfuehrung`-Halter (Administrator, GF, Einsatzleiter, Teamleiter, Lohn) + QM; `kontrolleRepository` wacht mit `torWache("baustellenkontrolle")`, Server-Matrix `state:elkontrolle → baustellenkontrolle` (Migration 20261028030600). Bank ⑨b: QM erlaubt (ohne durchfuehrung), Kraftstoff verweigert, Teamleiter erlaubt.
+  * **Personalakte für QM (Inhaber, 27.10.2026, r32):** „LESEN, aber OHNE € und OHNE Gesundheit“. `personal.select` gibt heute die ganze Zeile `state:personalakte` — QM bekommt es daher NICHT (030300 ② Ausnahme + Löschen). Die Projektion (Akte ohne €/Gesundheit, eigenes Recht) baut RLS-Lesen in ihrer Lesematrix; danach wird QM mit diesem Recht gesät.
+  * **A7-Rest „Alle Aufgaben“ (todosall):** `todos.uebersicht` ist KEIN Leserecht (gibt auch UPDATE auf alle Aufgaben und Schreiben in den fünf Tochtertabellen). Daher eigenes Leserecht `todos.alle_lesen` (Migration 20261028030700): nur die SELECT-Policies von `todos` und Töchtern nehmen es an; gekoppelt an das Menü `todosall`. Bank ⑨c: Menü-Halter = Leserecht-Halter, QM liest fremde Aufgabe, ändert sie nicht.
+  * **A11 Diagnose (QM, nurLesen):** der Server verbirgt `backup:*` (config.write); die Ansicht sagt jetzt „Inhalt nur für den Administrator“ statt „—“. Bank: w4-diagnose-sicherung-nur-admin.
+  * **Stundenkonto:** `lohn.vertragsstunden_pflegen` im Katalog (Gruppe Lohn); Saat 1:1 aus 20261028040000 (Administrator, GF, Lohn — wer heute `schreiben.lohn` hat; GF ist dort unentziehbar).
 * **A10: nicht umgesetzt, Konflikt gemeldet.** (a) Der Statistiker ohne Themen ist ein früherer Entscheid (n°51, `audit.themen-leer`: „le Statistiker n'a AUCUN sujet — c'est le catalogue qui le dit“; ebenso `agenten-rollen-mitteilungs-themen`). (b) `qm` in `ROLLEN_DEF` lässt die Bank n°53 (`interaktion.cloche-tous-profils` ⑦) rot werden: QM ist nirgends Empfänger eines Ereignisses, seine Glocke läutet nie. Beides braucht einen Fachentscheid; eine Glocke für QM wäre ein eigenes Los.
 
 ## 11. Module je Profil — die Karte
@@ -484,7 +489,7 @@ Inhaber (über die Koordination, 27.10.2026): Der Administrator stellt je Profil
 | Statistik | Kostenmodell (`statkosten`) | — | — | — (nur Lesen) |
 | Statistik | Wirtschaft (`defizit`) | `statistik.select` | — | — (nur Lesen) |
 | Koordination | Koordination (`koord`) | — | — | `schreiben.koordination` |
-| Koordination | Alle Aufgaben (`todosall`) | — | — | `schreiben.koordination` |
+| Koordination | Alle Aufgaben (`todosall`) | `todos.alle_lesen` | — | `schreiben.koordination` |
 | Koordination | Ziele (`ziele`) | — | — | `schreiben.ziele` |
 | Koordination | Überwachung (`ueberwachung`) | — | — | `schreiben.koordination` |
 | Koordination | Meine Aufgaben (`todos`) | — | — | `schreiben.koordination` |

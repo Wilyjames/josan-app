@@ -1087,7 +1087,7 @@ export default function DiagnoseView(props) {
                 un banc voisin (`lib/__tests__/agenten-zeit-anzeige-der-zeit`)
                 compte ses appels un par un pour surveiller les surfaces qu'il
                 sert. Le tiret est écrit ici, la mesure du voisin reste juste. */}
-            <span className="grow fns">{tt("Werksreset: Test-Eingaben weg, Referenz-Daten (Mitarbeiter, Funktionen, Fuhrpark, Lager, Unterkünfte, Konten, Einstellungen) bleiben. Vollbackup vorher:")} {(resetBackup && tsLabel(resetBackup.erstelltAm)) || "—"}</span>
+            <span className="grow fns">{tt("Werksreset: Test-Eingaben weg, Referenz-Daten (Mitarbeiter, Funktionen, Fuhrpark, Lager, Unterkünfte, Konten, Einstellungen) bleiben. Vollbackup vorher:")} {(resetBackup && tsLabel(resetBackup.erstelltAm)) || (props.nurLesen ? tt("Inhalt nur für den Administrator") : "—")}</span>
             <button className="btn-mini red" disabled={busy6 || demoAn} title={demoAn ? tt("Erst die Demo ausschalten") : ""}
               onClick={resetStarten}>{tt("Werksreset ausführen")}</button>
           </div>
@@ -1371,6 +1371,8 @@ export default function DiagnoseView(props) {
             ? `${tsOderStrich(letztesBk.ts)}${letztesBk.wer ? ` · ${letztesBk.wer}` : ""} · ${letztesBk.schluessel} ${tt("Einträge")} · ${letztesBk.wochen} ${tt("Wochen")}`
             : tt("Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt.")}</span>
           {resetBackup && <span>↶ {tt("Stand vor letztem Reset")}: {tsOderStrich(resetBackup.erstelltAm)}</span>}
+          {/* 27.10.2026 A11 (Rollen-Prüfung) : en lecture seule (QM), le serveur cache backup:* (config.write) — dire pourquoi, pas « aucune sauvegarde ». */}
+          {!resetBackup && props.nurLesen && <span data-testid="dg-sicherung-nur-admin">↶ {tt("Stand vor letztem Reset")}: {tt("Inhalt nur für den Administrator")}</span>}
           {vorWh && <span>↩ {tt("Stand vor letzter Wiederherstellung")}: {tsOderStrich(vorWh.erstelltAm)}</span>}
           {/* 25.09.2026 — À LA PLACE QU'AURAIT PRISE LA LIGNE ↩. Là où
               quelqu'un cherche son chemin de retour, il lit pourquoi il n'y en

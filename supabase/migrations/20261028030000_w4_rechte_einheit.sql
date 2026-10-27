@@ -1088,6 +1088,7 @@ insert into public.ansicht_rechte (ansicht, permission) values
   ('rentab', 'rentabilitaet.select'),
   ('statzuord', 'statistik.select'),
   ('defizit', 'statistik.select'),
+  ('todosall', 'todos.alle_lesen'),
   ('fuel', 'kraftstoff.select'),
   ('fzliste', 'fuhrpark.select'),
   ('fzzuord', 'fuhrpark.select'),

@@ -53,7 +53,7 @@ export const MODUL_KARTE = Object.freeze({
   defizit:         { liest: ["statistik.select"], schreibt: [] },
   // Koordination
   koord:           { liest: [], schreibt: ["koordination"] },
-  todosall:        { liest: [], schreibt: ["koordination"] },
+  todosall:        { liest: ["todos.alle_lesen"], schreibt: ["koordination"] },   // 27.10.2026 A7 : lecture pure (030700)
   ziele:           { liest: [], schreibt: ["ziele"] },
   ueberwachung:    { liest: [], schreibt: ["koordination"] },
   todos:           { liest: [], schreibt: ["koordination"] },

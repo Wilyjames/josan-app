@@ -46,8 +46,12 @@ select 'qualitaetsmanagement', k.recht
    and k.recht not in ('lohn.betraege_lesen', 'personalkosten.select',
                        'personal.gesundheit_lesen', 'dokumente.medizinisch.select',
                        'lesen.thema.lohn', 'lohnsatz.select', 'lohn.saetze_lesen',
-                       'dateien.select')
+                       'dateien.select',
+                       -- 27.10.2026 (r32, Inhaber) : Personalakte pour QM « LESEN, aber OHNE € und OHNE
+                       -- Gesundheit » — projection à venir (RLS-Lesen) ; d'ici là rien plutôt que la ligne entière
+                       'personal.select')
 on conflict do nothing;
+delete from public.role_permissions where rolle = 'qualitaetsmanagement' and permission = 'personal.select';
 
 -- ②b ---------------------------------------------------------------------------
 delete from public.role_permissions
