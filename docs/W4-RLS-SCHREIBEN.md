@@ -247,6 +247,19 @@ Eine Baustellen-Kaskade, die LN entfernt, wird für plan abgelehnt. Zeitraum-
 und Baustellen-Ziele übernimmt die besitzende Domäne (ln, dateien) als ganzen
 Eintrag.
 
+**Kein halber Zustand bei der Baustellen-Kaskade** (20261028020500, `app_state_probe`):
+Vor dem Journal und vor dem ersten Schreiben berechnet `baustelleSidecarsLoeschen`
+die neuen Werte für state:ln, state:rechnungzuordnung, state:tankbelegzuordnung
+und state:fuelreq. Diese Werte gehen an `app_state_probe`: Der Server spielt das
+Schreiben mit den Rechten der Sitzung durch und rollt es zurück. Liefert ein
+Schlüssel nicht „ok“, bricht die Kaskade ab, bevor etwas gelöscht ist. Die
+Meldung nennt dann, wie viele Einträge welchem Bereich gehören („… erst umhängen
+lassen oder mit deren Recht löschen“). Ohne Server (Demo, lokal) oder ohne
+lesbare Antwort wird nicht blockiert.
+Folge der strengen Lesart: Löscht die Einsatzleitung einen Kasten, rücken die
+LN der folgenden Kästen derselben Woche nach unten (bi−1). Auch das gilt als
+Verschieben ohne Duplizieren und wird abgelehnt.
+
 Restrisiko: Ein veralteter Schnappschuss kann *innerhalb* einer gehaltenen
 Gruppe zurücksetzen, wie heute. dateien darf jeden Eintrag von
 state:rechnungzuordnung aufheben; aus einem Umschlüsseln ohne plan bleibt daher
