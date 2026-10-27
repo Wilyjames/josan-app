@@ -77,6 +77,11 @@ describe("W3f (B) · un seul éditeur des Stundensätze", () => {
     expect(tabelle).toContain('data-testid="kond-saetze-nur-lesen"');
     expect(tabelle).toContain('onClick={() => goto("loehne")}');
   });
+  it("sur téléphone, une fonction sans taux propre ne prend pas de ligne", () => {
+    const tabelle = KOND.slice(KOND.indexOf("{/* Stundensätze je Funktion */}"), KOND.indexOf("{/* Zuschlag-Sätze */}"));
+    expect(tabelle).toContain('className={L[f] === "" || L[f] == null ? "r mono satz-leer" : "r mono"}');
+    expect(lies("../styles.js")).toMatch(/@media\(max-width:620px\)\{[^\n]*\.tbl\.tbl-karten\.lohn-tbl tbody td\.satz-leer\[data-lbl\]\{display:none\}/);   // plus fort que `.tbl.tbl-karten.lohn-tbl tbody td[data-lbl]{display:flex}`
+  });
   it("les Stammdaten montrent les taux sous un fieldset désactivé, avec le lien", () => {
     const i = APP.indexOf('data-testid="stamm-saetze-nur-lesen"');
     expect(i).toBeGreaterThan(0);
