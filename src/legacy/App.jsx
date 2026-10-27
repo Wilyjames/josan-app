@@ -544,7 +544,7 @@ import { KATEGORIE_LOHNART, normLohnKonfig, NACHTRAG_SPALTE, mindestJeTag } from
 import { LOHN_EINGAENGE, lohnMonatEinheitlich } from "../modules/lohn/einheit.js";
 import { useLohnKonfig, useLohnSonderfaelle } from "../modules/lohn/hooks.js";
 import { LOHN_KONFIG_KEY, LOHN_KONDITIONEN_KEY } from "../modules/lohn/repository.js";
-import { konditionenAnwenden } from "../modules/lohn/konditionen.js";
+import { konditionenAnwenden, lohnMotorNachziehen } from "../modules/lohn/konditionen.js";
 import { saetzeCentAm } from "../modules/zeitbefund/zeiterfassung.js";
 // 24.09.2026 — la porte ETROITE des bulletins du salarie (voir le fichier).
 import { meineLohnabrechnungen, abrechnungenAnzeigen } from "../modules/lohn/meineAbrechnungen.js";
@@ -1758,7 +1758,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
         lade("app:stammdaten",sd=>setData(d=>d?{...d,stammdaten:normSd(verschmelzen(sd,gemerkteLohnsaetze()))}:d),null),
         lade(LOHNSAETZE_KEY,ls=>{lohnsaetzeMerken(ls);
           setData(d=>d?{...d,stammdaten:normSd(verschmelzen(d.stammdaten,ls))}:d);},null),
-        lade("state:antraege",setAntraegeS,[]),lade("state:hinweise",setHinweiseS,{}),
+        lade("state:antraege",setAntraegeS,[]),lade("state:hinweise",setHinweiseS,{}),lade(LOHN_KONFIG_KEY,v=>{if(lohnMotorNachziehen({konfig:v}))setData(d=>d?{...d,stammdaten:{...d.stammdaten}}:d);},null),lade(LOHN_KONDITIONEN_KEY,v=>{if(lohnMotorNachziehen({konditionen:v}))setData(d=>d?{...d,stammdaten:{...d.stammdaten}}:d);},null),   // R3.3 : Konditionen datées et case Ausfall changées sur un AUTRE poste — le moteur les reprend ici (comme au démarrage), et la copie de stammdaten relance les calculs
         (async()=>{if(tout||keys.has("app:demoglobal")){
           try{const gf=await globalDemoStatus();
             setGlobalDemo(!!gf.aktiv);setDemoGlobalS(!!gf.aktiv);}catch{/* réseau */}}})(),

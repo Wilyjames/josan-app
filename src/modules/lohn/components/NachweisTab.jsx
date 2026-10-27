@@ -436,7 +436,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                       <td className="r tnum" data-lbl={tt("Summe")}>{x.summe ? euro(x.summe) : "—"}</td></tr>);
                   })}
                   <tr><td className="b" data-lbl={tt("Funktion")}>{tt("Lohnkosten-Std. + Zulagen")}</td><td /><td />
-                    <td className="r tnum b" data-lbl={tt("Summe")}>{euro(n.lohnkosten.stdUndZulagen)}</td></tr>{n.lohnkosten.mindest ? (<tr><td data-lbl={tt("Funktion")}>{mindestLabel(n.lohnkosten)}</td><td /><td /><td className="r tnum" data-lbl={tt("Summe")}>{euro(n.lohnkosten.mindest)}</td></tr>) : null}
+                    <td className="r tnum b" data-lbl={tt("Summe")}>{euro(n.lohnkosten.stdUndZulagen)}</td></tr>{n.lohnkosten.mindest ? <tr><td data-lbl={tt("Funktion")}>{mindestLabel(n.lohnkosten)}</td><td className="r tnum" data-lbl={tt("Total (h)")}>{n.lohnkosten.mindestMin ? fh(n.lohnkosten.mindestMin / 60) : "—"}</td><td className="r tnum" data-lbl={tt("Menge (€)")}>—</td><td className="r tnum" data-lbl={tt("Summe")}>{euro(n.lohnkosten.mindest)}</td></tr> : null}
                   {/* BEFUND LNS-005 : la MÊME étiquette qu'au PDF (`vmaLabel`),
                       donc la même vérité sur les deux surfaces — en régime
                       « hinweis » la ligne s'annonce comme information et le
