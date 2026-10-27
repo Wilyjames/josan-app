@@ -1446,6 +1446,30 @@
       "funktion:mitarbeiter_planbar_bei_wiedereintritt()",
       "koerper:mitarbeiter_planbar_bei_wiedereintritt()",
       "trigger:mitarbeiter.trg_61_planbar_wiedereintritt"
+    ],
+    "20261029130200": [
+      "constraint:notification_gelesen.notification_gelesen_notification_id_fkey",
+      "constraint:notification_gelesen.notification_gelesen_pkey",
+      "constraint:notification_gelesen.notification_gelesen_profil_check",
+      "funktion:glocke_lesestand(p_profil text, p_quelle_ids text[], p_gelesen boolean, p_an text[])",
+      "funktion:glocke_profile_des_kontos(p_uid uuid)",
+      "funktion:notification_gelesen_nachfuehren()",
+      "funktion:notification_lesestand_folgt()",
+      "index:notification_gelesen_pkey",
+      "koerper:glocke_lesestand(p_profil text, p_quelle_ids text[], p_gelesen boolean, p_an text[])",
+      "koerper:glocke_profile_des_kontos(p_uid uuid)",
+      "koerper:notification_gelesen_nachfuehren()",
+      "koerper:notification_lesestand_folgt()",
+      "policy:notification_gelesen.notification_gelesen_select",
+      "recht:notification_gelesen anon",
+      "recht:notification_gelesen authenticated",
+      "recht:notification_gelesen service_role",
+      "spalte:notification_gelesen.gelesen_am",
+      "spalte:notification_gelesen.notification_id",
+      "spalte:notification_gelesen.profil",
+      "tabelle:notification_gelesen",
+      "trigger:notification_gelesen.trg_10_nachfuehren",
+      "trigger:notifications.trg_80_lesestand_folgt"
     ]
   }
 }

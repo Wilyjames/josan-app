@@ -24,7 +24,7 @@ import { torWache, mitWache } from "../../lib/torwache.js";
 import { backendFuer, edgeFehler, kvAus } from "../../data/backendFlag.js";
 import { notifyKoerper, notifyKoerperFehler, notifyAbweisungMelden } from "./notifyForm.js";
 import { DISPO_ALLOW, ansichtenVon } from "../../lib/roles.js";
-import { queryClient } from "../../data/queryClient.js"; import { glockeZeilen, zeilenSeit } from "./glockeZeilen.js";   // W2 P14 — lecture incrémentale de la table
+import { queryClient } from "../../data/queryClient.js"; import { glockeZeilen, zeilenSeit, LESESTAND_EINBETTUNG } from "./glockeZeilen.js";   // W2 P14 — lecture incrémentale de la table
 // 04.09.2026 - R6 : le motif obligatoire d une correction se nettoie comme partout.
 import { clean } from "../../lib/format.js";
 // 04.09.2026 - K-0318 : la garde de pose lit la cellule, donc elle doit savoir
@@ -1076,6 +1076,18 @@ async function eigeneId() {
 let tabellenStand = 0;
 const laufendeLesungen = new Map();
 const tabelleGeaendert = () => { tabellenStand += 1; };
+// r33 · Inhaber-Entscheid — DER LESESTAND GILT JE PROFIL (Migration
+// 20261029130200). Fehlt sie auf dem Server (RPC/Beziehung unbekannt), fällt
+// der Client EINMAL auf das alte gelesen_am der Zeile zurück — nie stumm auf
+// « nichts geschrieben ».
+let lesestandJeProfil = true;
+// Nur « gibt es nicht » (Funktion/Beziehung/Tabelle unbekannt) — ein
+// verweigertes Recht (42501) ist KEIN Rückfall-Grund und JETTET.
+const fehltLesestand = (error) => !!error && String(error.code || "") !== "42501"
+  && (/^(PGRST200|PGRST202|42883|42P01)$/.test(String(error.code || ""))
+    || /could not find (the function|a relationship)|schema cache/i.test(String(error.message || "")));
+/** Nur für Tests : den Rückfall wieder zurücksetzen. */
+export function _lesestandZuruecksetzen() { lesestandJeProfil = true; }
 function zeilenGeteilt(uid, lesen) {
   const k = uid + "|" + tabellenStand;
   const laufend = laufendeLesungen.get(k);
@@ -1104,14 +1116,23 @@ const istHinweis = (id) => String(id || "").startsWith("hinweis:");
  *  reviennent à plat depuis `daten`, et les colonnes nommées gagnent. */
 // Une page de lecture de la table : sous le plafond de PostgREST (1 000).
 const LISTE_SEITE = 1000;
-export function zeileAlsMeldung(z) {
+/** Der Lesestand der Zeile für EIN Profil (ns), wenn der Server ihn je Profil
+ *  liefert ; sonst das gelesen_am der Zeile (alter Server, Teilnachlesung). */
+function gelesenFuer(z, profil) {
+  if (typeof profil === "string" && Array.isArray(z.notification_gelesen)) {
+    const g = z.notification_gelesen.find((x) => x && x.profil === profil);
+    return (g && g.gelesen_am) || null;
+  }
+  return z.gelesen_am || null;
+}
+export function zeileAlsMeldung(z, profil = null) {
   if (!z) return null;
   const daten = z.daten && typeof z.daten === "object" ? z.daten : {};
   return {
     ...daten,
     id: z.quelle_id || z.id, an: z.an || null, typ: z.typ, prioritaet: z.prioritaet,
     titel: z.titel, text: z.text || "", ziel: z.ziel || null, deadline: z.deadline || null,
-    created_at: z.created_at, gelesen_am: z.gelesen_am || null, bestaetigt_am: z.bestaetigt_am || null,
+    created_at: z.created_at, gelesen_am: gelesenFuer(z, profil), bestaetigt_am: z.bestaetigt_am || null,
     ...(z.abgelehnt_am ? { abgelehnt_am: z.abgelehnt_am } : {}),
     ...(z.ablehnung_grund ? { ablehnung_grund: z.ablehnung_grund } : {}),
   };
@@ -1136,8 +1157,9 @@ const tables = {
     const uid = await eigeneId();
     // Sans compte, il n'y a pas de cloche à lire : une liste LUE et vide.
     if (!uid) return [];
-    const zeilen = await zeilenGeteilt(uid, () => glockeZeilen.lesen(uid, { voll: () => tables._zeilenLesen(uid), seit: async (ab, mitUpd) => zeilenSeit(await sb(), uid, ab, mitUpd), stand: tabellenStand }));   // W2 P14 : complète la 1re fois / toutes les 10 min / à l'ouverture, sinon seulement le neuf
-    const eigene = zeilen.map(zeileAlsMeldung).filter((n) => wirdGeliefert(n, who));
+    const zeilen = await zeilenGeteilt(uid, () => glockeZeilen.lesen(uid, { voll: () => tables._zeilenLesen(uid), seit: async (ab, mitUpd) => zeilenSeit(await sb(), uid, ab, mitUpd, lesestandJeProfil), stand: tabellenStand }));   // W2 P14 : complète la 1re fois / toutes les 10 min / à l'ouverture, sinon seulement le neuf
+    const profil = who ? nsVon(who) : null;
+    const eigene = zeilen.map((z) => zeileAlsMeldung(z, profil)).filter((n) => wirdGeliefert(n, who));
     if (!who || who.art !== "dispo") return eigene;
     // Les cloches dérivées du Planning : même règle que le magasin (kv.list).
     if (!ansichtenVon(who.drole || "master").includes("plan")) return eigene;   // W4 · 27.10.2026 : `ansicht.plan`
@@ -1156,12 +1178,16 @@ const tables = {
     // On avance de ce qui est revenu et on s'arrête sur une page VIDE : un
     // plafond serveur plus bas que la page ne tronque pas la liste en silence.
     for (let von = 0; ;) {
+      const mitStand = lesestandJeProfil;
       const { data, error } = await supabase.from("notifications")
-        .select("id,quelle_id,an,typ,prioritaet,titel,text,ziel,deadline,daten,created_at,gelesen_am,bestaetigt_am,abgelehnt_am,ablehnung_grund")
+        .select("id,quelle_id,an,typ,prioritaet,titel,text,ziel,deadline,daten,created_at,gelesen_am,bestaetigt_am,abgelehnt_am,ablehnung_grund" + (mitStand ? LESESTAND_EINBETTUNG : ""))
         .eq("empfaenger_id", uid).is("zurueckgezogen_am", null)
         .neq("typ", "push_probe") // la sonde d'un appareil n'est pas un avis
         .order("created_at", { ascending: false }).order("id", { ascending: true })
         .range(von, von + LISTE_SEITE - 1);
+      // r33 : ohne Migration 130200 kennt der Server die Einbettung nicht —
+      // einmal ohne sie von vorn, mit dem gelesen_am der Zeile.
+      if (error && mitStand && fehltLesestand(error)) { lesestandJeProfil = false; zeilen.length = 0; von = 0; continue; }
       // 531 : une erreur JETTE. Rendue vide, elle passerait pour « rien à lire »,
       // et la lecture suivante ferait sonner d'un coup toutes les cloches non lues.
       if (error) throw new Error("notifications: " + error.message);
@@ -1196,27 +1222,58 @@ const tables = {
     if (error) throw new Error("notifications (Status): " + error.message);
     return (data && data[0]) || null;
   },
+  /** r33 — der Lesestand für das AKTIVE Profil (nsVon(who)), nur auf eigenen
+   *  Zeilen (glocke_lesestand). `ids` (quelle_ids) oder `an` (Adressen).
+   *  Rückgabe : die getroffenen Zeilen [{ quelle_id, geaendert }]. Ohne die
+   *  Migration auf dem Server : das alte gelesen_am der Zeile (ganzes Konto). */
+  async _lesestand(who, { ids = null, an = null, gelesen }) {
+    const supabase = await sb();
+    if (lesestandJeProfil && typeof supabase.rpc === "function") {
+      const { data, error } = await supabase.rpc("glocke_lesestand",
+        { p_profil: nsVon(who), p_quelle_ids: ids, p_gelesen: !!gelesen, p_an: an });
+      if (!error) {
+        tabelleGeaendert();
+        queryClient.invalidateQueries({ queryKey: ["notifications"] });
+        return Array.isArray(data) ? data : [];
+      }
+      if (!fehltLesestand(error)) { tabelleGeaendert(); throw new Error("notifications (Lesestand): " + error.message); }
+      lesestandJeProfil = false;
+    }
+    const wert = gelesen ? new Date().toISOString() : null;
+    if (ids) {
+      const aus = [];
+      for (const id of ids) {
+        const z = await tables._setzen(id, { gelesen_am: wert }, gelesen ? { nurWenn: "gelesen_am" } : {});
+        aus.push(...z.map((x) => ({ quelle_id: x.quelle_id, geaendert: true })));
+      }
+      return aus;
+    }
+    const uid = await eigeneId();
+    let anfrage = supabase.from("notifications").update({ gelesen_am: wert }).eq("empfaenger_id", uid)
+      .in("an", an).is("zurueckgezogen_am", null);
+    if (gelesen) anfrage = anfrage.is("gelesen_am", null);
+    const { error, data } = await anfrage.select("quelle_id");
+    tabelleGeaendert();
+    if (error) throw new Error("notifications (alle gelesen): " + error.message);
+    return (data || []).map((z) => ({ quelle_id: z.quelle_id, geaendert: true }));
+  },
   async markGelesen(who, id) {
     if (istHinweis(id)) return kv.markGelesen(who, id);
-    await tables._setzen(id, { gelesen_am: new Date().toISOString() }, { nurWenn: "gelesen_am" });
+    await tables._lesestand(who, { ids: [String(id)], gelesen: true });
   },
   async markAlleGelesen(who) {
     const uid = await eigeneId();
     if (!uid) return;
-    const supabase = await sb();
     // R33 · Etappe 3 — NUR DIE ADRESSEN DES AKTIVEN PROFILS. Ein Konto mit
     // mehreren Profilen (profiles.droles) bekommt eine Zeile je Profil-Adresse
     // (glocke_empfaenger: `dispo:<d>` für jedes d aus drole+droles);
     // `list(who)` zeigt nur die des aktiven Profils. Ohne diesen Filter
     // markierte „Alle als gelesen“ im Profil Lohn auch die Glocke des Profils
     // Verwaltung — dort nie gezeigt, und ihr Zähler stand danach auf 0.
-    const { error, data } = await supabase.from("notifications")
-      .update({ gelesen_am: new Date().toISOString() }).eq("empfaenger_id", uid)
-      .in("an", adressenVon(who))
-      .is("gelesen_am", null).is("zurueckgezogen_am", null).select("quelle_id");
-    tabelleGeaendert();
-    if (error) throw new Error("notifications (alle gelesen): " + error.message);
-    const ids = (data || []).map((z) => z.quelle_id).filter(Boolean);
+    // Inhaber-Entscheid (r33) : und der Stand gilt nur für DIESES Profil
+    // (glocke_lesestand) — die Zeile an « dispo » bleibt im anderen Profil offen.
+    const ids = (await tables._lesestand(who, { an: adressenVon(who), gelesen: true }))
+      .filter((z) => z && z.geaendert).map((z) => z.quelle_id).filter(Boolean);
     // ------------------------------------------------------------
     //  BUGS-947 S181-5 — DEUX LOTS POUR UN GESTE, ET UN RETOUR QUI N'EN
     //  RENDAIT QU'UN.
@@ -1260,7 +1317,7 @@ const tables = {
     if (istHinweis(id)) return kv.bestaetigen(who, id);
     const jetzt = new Date().toISOString();
     const neu = await tables._setzen(id, { bestaetigt_am: jetzt }, { nurWenn: "bestaetigt_am" });
-    await tables._setzen(id, { gelesen_am: jetzt }, { nurWenn: "gelesen_am" });
+    await tables._lesestand(who, { ids: [String(id)], gelesen: true });
     if (neu.length) await spure({ aktion: "notification_bestaetigt", ref: id,
       vorher: null, nachher: jetzt, details: { empfaenger: nsVon(who) } });
   },
@@ -1279,7 +1336,7 @@ const tables = {
     // reprend. La regle de la maison tient dans les deux sens — un geste qui
     // ne s'ecrit pas le DIT.
     if (!neu.length) throw new Error("Bereits bestätigt");
-    await tables._setzen(id, { gelesen_am: jetzt }, { nurWenn: "gelesen_am" });
+    await tables._lesestand(who, { ids: [String(id)], gelesen: true });
     if (neu.length) await spure({ aktion: "notification_abgelehnt", ref: id,
       vorher: null, nachher: jetzt, grund: grund || null, details: { empfaenger: nsVon(who) } });
   },
@@ -1298,8 +1355,9 @@ const tables = {
     // « notification_erinnerung » avec la nouvelle echeance, puis rendait
     // `{ ok: true }`. L'ecran annonce un report, le journal l'inscrit, et la
     // Frist n'a pas bouge.
-    const geschrieben = await tables._setzen(id, { deadline: bis, gelesen_am: null });
+    const geschrieben = await tables._setzen(id, { deadline: bis });
     if (!geschrieben.length) throw new Error("Meldung nicht gefunden");
+    await tables._lesestand(who, { ids: [String(id)], gelesen: false });
     await spure({ aktion: "notification_erinnerung", ref: id,
       vorher: (vorher && vorher.deadline) || null, nachher: bis,
       details: { stunden, empfaenger: nsVon(who), titel: (vorher && vorher.titel) || null } });
@@ -1315,7 +1373,10 @@ const tables = {
     // Ce sont les deux retours de la cloche (markUngelesen, quittungZurueck) :
     // annoncer un retour qui n'a pas eu lieu est precisement ce que la regle
     // du 04.09 interdit.
-    const geschrieben = await tables._setzen(id, patch);
+    // r33 : « wieder ungelesen » ist ein Lesestand — der des aktiven Profils.
+    const nurLesestand = Object.keys(patch).length === 1 && patch.gelesen_am === null;
+    const geschrieben = nurLesestand ? await tables._lesestand(who, { ids: [String(id)], gelesen: false })
+      : await tables._setzen(id, patch);
     if (!geschrieben.length) throw new Error("Meldung nicht gefunden");
     await spure({ aktion, ref: id,
       vorher: JSON.stringify({ g: (vorher && vorher.gelesen_am) || null, b: (vorher && vorher.bestaetigt_am) || null }),
@@ -1353,12 +1414,8 @@ const tables = {
     const tabellenIds = ids.filter((x) => !istHinweis(x));
     const hinweisIds = ids.filter((x) => istHinweis(x));
     if (tabellenIds.length) {
-      const uid = await eigeneId();
-      const supabase = await sb();
-      const { error } = await supabase.from("notifications").update({ gelesen_am: null })
-        .eq("empfaenger_id", uid).in("quelle_id", tabellenIds);
-      tabelleGeaendert();
-      if (error) throw new Error("notifications (Lesestand zurück): " + error.message);
+      try { await tables._lesestand(who, { ids: tabellenIds, gelesen: false }); }
+      catch (e) { throw new Error("notifications (Lesestand zurück): " + String((e && e.message) || e).replace(/^notifications \(Lesestand\): /, "")); }
     }
     if (hinweisIds.length) {
       const nsk = nsVon(who);

@@ -91,11 +91,13 @@ export function glockeZeilenSpeicher({ jetzt = () => Date.now(), vollAlleMs = VO
 
 /** La lecture partielle sur la table (client Supabase `supabase`). Pages
  *  jusqu'à une page VIDE, comme la lecture complète. */
-export async function zeilenSeit(supabase, uid, isoAb, mitUpdatedAt = true) {
+// r33 : der Lesestand je Profil (notification_gelesen, Migration 20261029130200).
+export const LESESTAND_EINBETTUNG = ",notification_gelesen(profil,gelesen_am)";
+export async function zeilenSeit(supabase, uid, isoAb, mitUpdatedAt = true, mitLesestand = false) {
   const aus = [];
   for (let von = 0; ;) {
     let q = supabase.from("notifications")
-      .select(SPALTEN + (mitUpdatedAt ? ",updated_at,zurueckgezogen_am" : ",zurueckgezogen_am"))
+      .select(SPALTEN + (mitUpdatedAt ? ",updated_at,zurueckgezogen_am" : ",zurueckgezogen_am") + (mitLesestand ? LESESTAND_EINBETTUNG : ""))
       .eq("empfaenger_id", uid);
     q = mitUpdatedAt
       ? q.or(`created_at.gt.${isoAb},updated_at.gt.${isoAb}`)
