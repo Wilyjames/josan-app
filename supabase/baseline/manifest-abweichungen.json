@@ -411,6 +411,14 @@
       "koerper:kvs_fuelwk_paritaet()",
       "koerper:kvs_zahl(p jsonb)",
       "spalte:kraftstoff_wochen.kv_version"
+    ],
+    "20261027001000": [
+      "funktion:kvs_tankbelegzuordnung(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_tankbelegzuordnung_paritaet()",
+      "funktion:kvs_tbz_zeilen(p_beleg text, p_rec jsonb)",
+      "koerper:kvs_tankbelegzuordnung(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_tankbelegzuordnung_paritaet()",
+      "koerper:kvs_tbz_zeilen(p_beleg text, p_rec jsonb)"
     ]
   }
 }

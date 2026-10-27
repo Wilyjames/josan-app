@@ -29,7 +29,9 @@
 //     les deux décisions font une ligne, un état dérivé la retire ; parité 0 ;
 //   ⑫ fuelwk (20261027000900, state:fuelwk → kraftstoff_wochen + tageskosten) :
 //     la semaine et ses jours, un jour retiré part, la semaine retirée emporte
-//     ses jours ; parité 0.
+//     ses jours ; parité 0 ;
+//   ⑬ tankbelegzuordnung (20261027001000) : la forme simple et la forme
+//     multi-cibles de la reprise, une cible retirée part ; parité 0.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
@@ -307,5 +309,30 @@ describe("Plan KV · Stufe C, fuelwk → kraftstoff_wochen + kraftstoff_tageskos
     expect((await paritaet("fuelwk")).abweichend).toBe(1);
     const r = (await eins("select public.kv_spiegel_angleichen('fuelwk', true) r")).r;
     expect(r.paritaet).toMatchObject({ kv: 1, tabelle: 1, fehlt: 0, abweichend: 0, ueberzaehlig: 0 });
+  });
+});
+
+describe("Plan KV · Stufe C, tankbelegzuordnung → tankbeleg_zuordnungen", () => {
+  const zeilen = async () => (await q(`select kasten_key, status::text, modus::text from public.tankbeleg_zuordnungen
+                                         where source_key like 'kv:tankbelegzuordnung:%' order by 1`));
+  it("⑬ simple, multi-cibles, cible retirée, parité 0", async () => {
+    const EIN = { baustelle: "B-1", baustelleKey: "02.11-08.11.26|1", note: "n", ts: "2026-11-02T10:00:00Z", von: "Büro" };
+    await kv("state:tankbelegzuordnung", { "tb-1": { ...EIN, note: "x" } });
+    expect(await zeilen()).toEqual([]);
+    await schalter({ tankbelegzuordnung: "an" });
+    await kv("state:tankbelegzuordnung", { "tb-1": EIN });
+    expect(await zeilen()).toEqual([{ kasten_key: "02.11-08.11.26|1", status: "freigegeben", modus: "manuell" }]);
+    await kv("state:tankbelegzuordnung", { "tb-1": { modus: "anr", anr: "A-1", von: "Büro", ts: "2026-11-02T10:00:00Z",
+      ziele: [{ baustelleKey: "02.11-08.11.26|1", baustelle: "B-1" }, { baustelleKey: "02.11-08.11.26|2", baustelle: "B-2" }] } });
+    expect(await zeilen()).toEqual([
+      { kasten_key: "02.11-08.11.26|1", status: "freigegeben", modus: "anr" },
+      { kasten_key: "02.11-08.11.26|2", status: "freigegeben", modus: "anr" }]);
+    await kv("state:tankbelegzuordnung", { "tb-1": { modus: "anr", anr: "A-1", von: "Büro", ts: "2026-11-02T10:00:00Z",
+      ziele: [{ baustelleKey: "02.11-08.11.26|2", baustelle: "B-2" }] } });
+    expect((await zeilen()).map((z) => z.kasten_key)).toEqual(["02.11-08.11.26|2"]);
+    expect(await paritaet("tankbelegzuordnung")).toMatchObject({ kv: 1, tabelle: 1, fehlt: 0, abweichend: 0, ueberzaehlig: 0 });
+    await db.exec("delete from public.tankbeleg_zuordnungen");
+    const r = (await eins("select public.kv_spiegel_angleichen('tankbelegzuordnung', true) r")).r;
+    expect(r.paritaet).toMatchObject({ kv: 1, tabelle: 1, fehlt: 0 });
   });
 });

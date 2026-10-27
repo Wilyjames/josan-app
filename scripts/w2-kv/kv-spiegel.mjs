@@ -21,7 +21,7 @@
 const PRODUKTION = "uvtruhrykxkvjutbzkup";
 const STAGING = "sbiwnyrmfroabvnbjslj";
 export const DOMAENEN = ["dokumente", "praesenz", "dispoprofile", "dossiers", "kaskaden", "sentinelle", "zeitbefunde", "bestaetigungen",
-  "stammdaten", "lohnsaetze", "verwaltung", "unterkunft_entscheidungen", "material", "ist", "verf", "antraege", "warueck", "elkontrolle", "fuelwk"];
+  "stammdaten", "lohnsaetze", "verwaltung", "unterkunft_entscheidungen", "material", "ist", "verf", "antraege", "warueck", "elkontrolle", "fuelwk", "tankbelegzuordnung"];
 // Parité seule, sans miroir (20261026231300) : le plan.
 const NUR_PARITAET = { glocke: "glocke_kv_paritaet", plan: "kvs_plan_paritaet" };
 

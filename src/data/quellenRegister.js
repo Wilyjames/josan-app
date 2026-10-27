@@ -373,6 +373,8 @@ export const KV_SPIEGEL = Object.freeze({
   warueck: { quelle: "kv:state:warueck", tabelle: "whatsapp_rueckmeldungen", migration: "20261027000700_kvs_warueck.sql" },
   elkontrolle: { quelle: "kv:state:elkontrolle", tabelle: "einsatz_kontrollen", migration: "20261027000800_kvs_elkontrolle.sql" },
   fuelwk: { quelle: "kv:state:fuelwk", tabelle: "kraftstoff_wochen + kraftstoff_tageskosten", migration: "20261027000900_kvs_fuelwk.sql" },
+  tankbelegzuordnung: { quelle: "kv:state:tankbelegzuordnung", tabelle: "tankbeleg_zuordnungen",
+    migration: "20261027001000_kvs_tankbelegzuordnung.sql" },
 });
 
 // Interrupteur de banc : il ne se pose QUE dans un test (jamais persisté,
