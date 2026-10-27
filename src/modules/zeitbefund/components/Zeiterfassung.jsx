@@ -46,6 +46,7 @@ import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import { berlinDatum } from "../../../lib/dates.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { verlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
+import { siehtLohnJePerson } from "../../../lib/roles.js";
 import { AUSFALL_GRUENDE, DURCH_STATUS, durchMeta } from "../../durchfuehrung/logic.js";
 import { aktionLabel } from "../../verlauf/aktionen.js";
 import { zeitbefundAus } from "../adapter.js";
@@ -1306,6 +1307,11 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
   darfSehen, refusSehen, eigeneRolle, onAbrechnen, onAbrechnungZurueck, onGesehen,
   nachtrag = null }) {
   const d = z.doppel || null;
+  // 27.10.2026 — Inhaber-QCM : l'euro d'une personne (ici l'écart du jour,
+  // minutes × Grundlohn) ne se lit que par master / chefin / lohn. Les autres
+  // profils de la Durchführung (QM, Einsatzleitung, Teamleiter) gardent les
+  // MINUTES de l'écart, pas son prix. `eigeneRolle` vide (banc) : le repli.
+  const euroJePerson = !eigeneRolle || siehtLohnJePerson(eigeneRolle);
   // `offen` : "" (fermé) | "abrechnung" | "nachtrag" — un seul formulaire,
   // deux portes ; le Nachtrag n'y ajoute que son motif.
   const [offen, setOffen] = useState("");
@@ -1422,13 +1428,13 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
               JOURNÉE. Le montant est donc calculé sur le Grundlohn. Le taire
               ferait lire ce chiffre comme un total — faux pour tout homme qui
               porte un Zusatz. Le title le nomme ; le chiffre reste. */}
-          <span data-anker="ze-abr-euro"
+          {euroJePerson ? <span data-anker="ze-abr-euro"
             title={abw.euroCent == null ? undefined
               : tt("Berechnet auf dem Grundlohn aus den Stammdaten — Funktionszuschläge sind nicht enthalten.")}>
             {abw.euroCent == null
               ? <span className="ze-unbekannt">{tt("unbekannt")}</span>
               : `${abw.euroCent > 0 ? "+" : abw.euroCent < 0 ? "−" : ""} ${euro(Math.abs(abw.euroCent) / 100)}`}
-          </span>
+          </span> : null}
           {abw.vorschlagFehlt ? (
             <span className="ze-abr-q" data-anker="ze-abr-ohne-basis">
               {tt("Das System kannte diesen Tag nicht.")}

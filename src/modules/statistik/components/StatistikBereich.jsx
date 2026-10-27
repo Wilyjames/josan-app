@@ -67,7 +67,7 @@ import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/e
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
 import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
 import { exEuro, dateiName, FARBEN } from "../../../lib/export/brand.js";
-import { DROLE_LABEL, darfSchreiben } from "../../../lib/roles.js";
+import { DROLE_LABEL, darfSchreiben, siehtLohnJePerson } from "../../../lib/roles.js";
 import { herkunftText } from "../../../lib/herkunft.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { normFin, isRegStorno, registerNummern } from "../../../lib/geld.js";
@@ -1152,7 +1152,12 @@ export function RentabilitaetTab({ ctx, goto }) {
     if (periode === "monat") return { von: iso(new Date(d.getFullYear(), d.getMonth(), 1)), bis: iso(new Date(d.getFullYear(), d.getMonth() + 1, 0)) };
     return { von: `${d.getFullYear()}-01-01`, bis: `${d.getFullYear()}-12-31` };
   };
+  // 27.10.2026 — Inhaber-QCM « Verdienst € je Person nur master / chefin /
+  // lohn » : ce fichier porte le Bruttolohn de CHAQUE Mitarbeiter nommé. Le
+  // bouton ne paraît que pour ces trois profils, et la porte refuse aussi.
+  const lohnJePerson = siehtLohnJePerson(ctx.drole);
   const datevLohn = () => {
+    if (!lohnJePerson) return;
     try {
       const G = buildGeld(ctx.data, normFin(ctx.fin), { fuelwk: ctx.fuelwk || {}, rechnreg: ctx.rechnreg, ist: ctx.ist });
       const perName = {};
@@ -1225,7 +1230,7 @@ export function RentabilitaetTab({ ctx, goto }) {
                 le texte allemand : c'est donc « Récap » que lisait le Statistiker.
                 Le mot de la maison pour la même chose est « Übersicht », employé
                 partout ailleurs. */}
-            <button className="btn" onClick={datevLohn} title={tt("DATEV Lohn-Übersicht je Mitarbeiter (Stunden & Bruttolohn)")}>{tt("DATEV Lohn")}</button>
+            {lohnJePerson && <button className="btn" onClick={datevLohn} title={tt("DATEV Lohn-Übersicht je Mitarbeiter (Stunden & Bruttolohn)")}>{tt("DATEV Lohn")}</button>}
           </div>
         </div>
         <div className="sec-b">

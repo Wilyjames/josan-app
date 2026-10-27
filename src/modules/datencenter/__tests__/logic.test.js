@@ -146,7 +146,8 @@ describe("routage par profil — chacun trouve d'abord son domaine", () => {
   });
 
   it("les profils au droit de regard global voient TOUT", () => {
-    for (const r of ALLES_ROLLEN) expect(kategorienFuer(r).length).toBe(KATEGORIEN.length);
+    // 27.10.2026 — Inhaber-QCM : tout, sauf les Lohnabrechnungen pour le Teamleiter.
+    for (const r of ALLES_ROLLEN) expect(kategorienFuer(r).length).toBe(r === "teamleiter" ? KATEGORIEN.length - 1 : KATEGORIEN.length);
   });
 
   it("un profil sans domaine propre voit le reste — mais JAMAIS santé ni paie", () => {
