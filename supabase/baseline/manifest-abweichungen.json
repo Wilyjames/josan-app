@@ -1,15 +1,14 @@
 {
   "_zweck": "Écarts ACCEPTÉS entre la base reconstruite (PGlite, supabase/migrations) et supabase/baseline/manifest-produktion.json. Chaque clé est 'section:objet' ; chaque valeur DIT pourquoi. Un écart absent d'ici rend scripts/db-manifest.mjs vergleich rouge. Ajouter une ligne exige une raison mesurée, jamais « pour que ça passe ».",
   "akzeptiert": {
+    "constraint:profiles.profiles_role_check": "CHECK role in (disposition, mitarbeiter) non rattrapé : db-test et ~30 bancs src/__tests__ posent role='dispo'. Suivi : corriger les jeux d'essai, puis rattraper.",
+    "policy:profiles.auth_admin_liest_profile": "Le rôle supabase_auth_admin n'existe pas sous PGlite ; 20261026200100 pose la policy là où le rôle existe.",
     "spalte:app_state.updated_at": "La baseline dev (20260717000000) pose NOT NULL sur une table que la plateforme avait créée nullable. Plus strict en reconstruction, sans effet sur les écritures de l'app (défaut now()).",
     "spalte:profiles.created_at": "Idem : baseline dev plus stricte (NOT NULL default now()).",
     "spalte:profiles.email": "NOT NULL de la plateforme non rattrapé (20261026200100) : des bancs PGlite posent des profils sans email. À rattraper quand les jeux d'essai suivront le contrat.",
-    "spalte:profiles.role": "Idem : NOT NULL non rattrapé, bancs PGlite.",
-    "constraint:profiles.profiles_role_check": "CHECK role in (disposition, mitarbeiter) non rattrapé : db-test et ~30 bancs src/__tests__ posent role='dispo'. Suivi : corriger les jeux d'essai, puis rattraper.",
-    "policy:profiles.auth_admin_liest_profile": "Le rôle supabase_auth_admin n'existe pas sous PGlite ; 20261026200100 pose la policy là où le rôle existe."
+    "spalte:profiles.role": "Idem : NOT NULL non rattrapé, bancs PGlite."
   },
   "ausstehend": {
-    "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit.",
     "20261026200000": [
       "recht:ma_dokumente_meta authenticated",
       "recht:mitarbeiter_bewertung authenticated",
@@ -278,6 +277,91 @@
       "koerper:kvs_verwaltung_paritaet()",
       "spalte:urlaub_konto.daten",
       "spalte:urlaub_konto.kv_version"
+    ],
+    "20261027000100": [
+      "koerper:glocke_kv_paritaet()"
+    ],
+    "20261027000200": [
+      "constraint:unterkunft_entscheidungen.unterkunft_entscheidungen_pkey",
+      "constraint:unterkunft_kandidaten.unterkunft_kandidaten_pkey",
+      "funktion:kvs_uk_liste(p_tabelle text, p_feld text, p_alt jsonb, p_neu jsonb, p_version bigint, p_key text, p_voll boolean)",
+      "funktion:kvs_unterkunft_entscheidungen(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_unterkunft_entscheidungen_paritaet()",
+      "index:unterkunft_entscheidungen_pkey",
+      "index:unterkunft_kandidaten_pkey",
+      "koerper:kvs_uk_liste(p_tabelle text, p_feld text, p_alt jsonb, p_neu jsonb, p_version bigint, p_key text, p_voll boolean)",
+      "koerper:kvs_unterkunft_entscheidungen(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_unterkunft_entscheidungen_paritaet()",
+      "policy:unterkunft_entscheidungen.unterkunft_entscheidungen_lesen",
+      "policy:unterkunft_kandidaten.unterkunft_kandidaten_lesen",
+      "recht:unterkunft_entscheidungen anon",
+      "recht:unterkunft_entscheidungen authenticated",
+      "recht:unterkunft_entscheidungen service_role",
+      "recht:unterkunft_kandidaten anon",
+      "recht:unterkunft_kandidaten authenticated",
+      "recht:unterkunft_kandidaten service_role",
+      "spalte:unterkunft_entscheidungen.baustelle",
+      "spalte:unterkunft_entscheidungen.bis",
+      "spalte:unterkunft_entscheidungen.daten",
+      "spalte:unterkunft_entscheidungen.id",
+      "spalte:unterkunft_entscheidungen.kv_version",
+      "spalte:unterkunft_entscheidungen.mitarbeiter_id",
+      "spalte:unterkunft_entscheidungen.mitarbeiter_ref",
+      "spalte:unterkunft_entscheidungen.updated_at",
+      "spalte:unterkunft_entscheidungen.von",
+      "spalte:unterkunft_entscheidungen.wahl",
+      "spalte:unterkunft_entscheidungen.zurueckgenommen",
+      "spalte:unterkunft_kandidaten.baustelle",
+      "spalte:unterkunft_kandidaten.bis",
+      "spalte:unterkunft_kandidaten.daten",
+      "spalte:unterkunft_kandidaten.entfernt",
+      "spalte:unterkunft_kandidaten.id",
+      "spalte:unterkunft_kandidaten.kv_version",
+      "spalte:unterkunft_kandidaten.mitarbeiter_id",
+      "spalte:unterkunft_kandidaten.mitarbeiter_ref",
+      "spalte:unterkunft_kandidaten.updated_at",
+      "spalte:unterkunft_kandidaten.von",
+      "tabelle:unterkunft_entscheidungen",
+      "tabelle:unterkunft_kandidaten"
+    ],
+    "20261027000300": [
+      "constraint:material_inventar.material_inventar_pkey",
+      "funktion:kvs_material(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_material_paritaet()",
+      "index:material_inventar_pkey",
+      "koerper:kvs_material(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_material_paritaet()",
+      "policy:material_inventar.material_inventar_lesen",
+      "recht:material_inventar anon",
+      "recht:material_inventar authenticated",
+      "recht:material_inventar service_role",
+      "spalte:material_inventar.bestand",
+      "spalte:material_inventar.daten",
+      "spalte:material_inventar.einheit",
+      "spalte:material_inventar.gruppe",
+      "spalte:material_inventar.id",
+      "spalte:material_inventar.kategorie",
+      "spalte:material_inventar.kv_version",
+      "spalte:material_inventar.mindest",
+      "spalte:material_inventar.name",
+      "spalte:material_inventar.preis",
+      "spalte:material_inventar.stammdatum",
+      "spalte:material_inventar.standort",
+      "spalte:material_inventar.updated_at",
+      "tabelle:material_inventar"
+    ],
+    "20261027001100": [
+      "funktion:mitarbeiter_profil_link_trg()",
+      "funktion:profil_mitarbeiter_link_trg()",
+      "funktion:profil_mitarbeiter_ziel(p_profil uuid, p_ref text)",
+      "koerper:mitarbeiter_profil_link_trg()",
+      "koerper:profil_mitarbeiter_link_trg()",
+      "koerper:profil_mitarbeiter_ziel(p_profil uuid, p_ref text)",
+      "trigger:mitarbeiter.trg_96_profil_link",
+      "trigger:profiles.trg_06_mitarbeiter_link"
+    ],
+    "20261027001200": [
+      "koerper:uebernahme_tankbelegzuordnung_kv()"
     ],
     "20261027010000": [
       "funktion:kv4_id(p_e jsonb, p_idspec jsonb)",
@@ -601,9 +685,6 @@
       "spalte:wochenplan_versand.daten",
       "spalte:wochenplan_versand.kv_version"
     ],
-    "20261027000100": [
-      "koerper:glocke_kv_paritaet()"
-    ],
     "20261027020000": [
       "funktion:kvs_ist(p_alt text, p_neu text, p_version bigint, p_key text)",
       "funktion:kvs_ist_paritaet()",
@@ -818,87 +899,12 @@
       "spalte:wochenplan_versand.kv_version",
       "tabelle:fuhrpark_kv_eintraege"
     ],
-    "20261027000300": [
-      "constraint:material_inventar.material_inventar_pkey",
-      "funktion:kvs_material(p_alt text, p_neu text, p_version bigint, p_key text)",
-      "funktion:kvs_material_paritaet()",
-      "index:material_inventar_pkey",
-      "koerper:kvs_material(p_alt text, p_neu text, p_version bigint, p_key text)",
-      "koerper:kvs_material_paritaet()",
-      "policy:material_inventar.material_inventar_lesen",
-      "recht:material_inventar anon",
-      "recht:material_inventar authenticated",
-      "recht:material_inventar service_role",
-      "spalte:material_inventar.bestand",
-      "spalte:material_inventar.daten",
-      "spalte:material_inventar.einheit",
-      "spalte:material_inventar.gruppe",
-      "spalte:material_inventar.id",
-      "spalte:material_inventar.kategorie",
-      "spalte:material_inventar.kv_version",
-      "spalte:material_inventar.mindest",
-      "spalte:material_inventar.name",
-      "spalte:material_inventar.preis",
-      "spalte:material_inventar.stammdatum",
-      "spalte:material_inventar.standort",
-      "spalte:material_inventar.updated_at",
-      "tabelle:material_inventar"
-    ],
-    "20261027000200": [
-      "constraint:unterkunft_entscheidungen.unterkunft_entscheidungen_pkey",
-      "constraint:unterkunft_kandidaten.unterkunft_kandidaten_pkey",
-      "funktion:kvs_uk_liste(p_tabelle text, p_feld text, p_alt jsonb, p_neu jsonb, p_version bigint, p_key text, p_voll boolean)",
-      "funktion:kvs_unterkunft_entscheidungen(p_alt text, p_neu text, p_version bigint, p_key text)",
-      "funktion:kvs_unterkunft_entscheidungen_paritaet()",
-      "index:unterkunft_entscheidungen_pkey",
-      "index:unterkunft_kandidaten_pkey",
-      "koerper:kvs_uk_liste(p_tabelle text, p_feld text, p_alt jsonb, p_neu jsonb, p_version bigint, p_key text, p_voll boolean)",
-      "koerper:kvs_unterkunft_entscheidungen(p_alt text, p_neu text, p_version bigint, p_key text)",
-      "koerper:kvs_unterkunft_entscheidungen_paritaet()",
-      "policy:unterkunft_entscheidungen.unterkunft_entscheidungen_lesen",
-      "policy:unterkunft_kandidaten.unterkunft_kandidaten_lesen",
-      "recht:unterkunft_entscheidungen anon",
-      "recht:unterkunft_entscheidungen authenticated",
-      "recht:unterkunft_entscheidungen service_role",
-      "recht:unterkunft_kandidaten anon",
-      "recht:unterkunft_kandidaten authenticated",
-      "recht:unterkunft_kandidaten service_role",
-      "spalte:unterkunft_entscheidungen.baustelle",
-      "spalte:unterkunft_entscheidungen.bis",
-      "spalte:unterkunft_entscheidungen.daten",
-      "spalte:unterkunft_entscheidungen.id",
-      "spalte:unterkunft_entscheidungen.kv_version",
-      "spalte:unterkunft_entscheidungen.mitarbeiter_id",
-      "spalte:unterkunft_entscheidungen.mitarbeiter_ref",
-      "spalte:unterkunft_entscheidungen.updated_at",
-      "spalte:unterkunft_entscheidungen.von",
-      "spalte:unterkunft_entscheidungen.wahl",
-      "spalte:unterkunft_entscheidungen.zurueckgenommen",
-      "spalte:unterkunft_kandidaten.baustelle",
-      "spalte:unterkunft_kandidaten.bis",
-      "spalte:unterkunft_kandidaten.daten",
-      "spalte:unterkunft_kandidaten.entfernt",
-      "spalte:unterkunft_kandidaten.id",
-      "spalte:unterkunft_kandidaten.kv_version",
-      "spalte:unterkunft_kandidaten.mitarbeiter_id",
-      "spalte:unterkunft_kandidaten.mitarbeiter_ref",
-      "spalte:unterkunft_kandidaten.updated_at",
-      "spalte:unterkunft_kandidaten.von",
-      "tabelle:unterkunft_entscheidungen",
-      "tabelle:unterkunft_kandidaten"
-    ],
-    "20261027001100": [
-      "funktion:mitarbeiter_profil_link_trg()",
-      "funktion:profil_mitarbeiter_link_trg()",
-      "funktion:profil_mitarbeiter_ziel(p_profil uuid, p_ref text)",
-      "koerper:mitarbeiter_profil_link_trg()",
-      "koerper:profil_mitarbeiter_link_trg()",
-      "koerper:profil_mitarbeiter_ziel(p_profil uuid, p_ref text)",
-      "trigger:mitarbeiter.trg_96_profil_link",
-      "trigger:profiles.trg_06_mitarbeiter_link"
-    ],
-    "20261027001200": [
-      "koerper:uebernahme_tankbelegzuordnung_kv()"
+    "20261027021000": [
+      "enum:barem_strategie",
+      "funktion:kvs_dokumentationen_stand(p_e jsonb)",
+      "funktion:kvs_verf_wert(p_e jsonb)",
+      "koerper:kvs_dokumentationen_stand(p_e jsonb)",
+      "koerper:kvs_verf_wert(p_e jsonb)"
     ],
     "20261027030000": [
       "funktion:kv_dateien_lesbar(p_name text)",
@@ -915,12 +921,6 @@
     "20261027030300": [
       "koerper:glocke_senden(p_liste jsonb)"
     ],
-    "20261027030500": [
-      "funktion:dokument_sperrregel()",
-      "koerper:dokument_sperrregel()",
-      "koerper:ma_gesperrte_funktionen(p_ma uuid)",
-      "koerper:ma_voraussetzung_offen(p_ma uuid)"
-    ],
     "20261027030400": [
       "funktion:kv_doktyp_id(p text)",
       "funktion:kv_madok_id(p text)",
@@ -936,30 +936,11 @@
       "spalte:ma_dokumente.daten",
       "spalte:ma_dokumente.kv_version"
     ],
-    "20261027021000": [
-      "enum:barem_strategie",
-      "funktion:kvs_dokumentationen_stand(p_e jsonb)",
-      "funktion:kvs_verf_wert(p_e jsonb)",
-      "koerper:kvs_dokumentationen_stand(p_e jsonb)",
-      "koerper:kvs_verf_wert(p_e jsonb)"
-    ],
-    "20261027104400": [
-      "constraint:kv_dateien_stand.kv_dateien_stand_pkey",
-      "funktion:kv_dateien_stand_folgen()",
-      "index:kv_dateien_stand_pkey",
-      "koerper:kv_dateien_stand_folgen()",
-      "policy:kv_dateien_stand.kv_dateien_stand_lesen",
-      "recht:kv_dateien_stand anon",
-      "recht:kv_dateien_stand authenticated",
-      "recht:kv_dateien_stand service_role",
-      "spalte:kv_dateien_stand.bytes",
-      "spalte:kv_dateien_stand.key",
-      "spalte:kv_dateien_stand.sha256",
-      "spalte:kv_dateien_stand.updated_at",
-      "spalte:kv_dateien_stand.version",
-      "tabelle:kv_dateien_stand",
-      "trigger:app_state.trg_96_kv_dateien_stand",
-      "trigger:app_state.trg_96_kv_dateien_stand_weg"
+    "20261027030500": [
+      "funktion:dokument_sperrregel()",
+      "koerper:dokument_sperrregel()",
+      "koerper:ma_gesperrte_funktionen(p_ma uuid)",
+      "koerper:ma_voraussetzung_offen(p_ma uuid)"
     ],
     "20261027035900": [
       "constraint:app_state_ma_dateiautor.app_state_ma_dateiautor_pkey",
@@ -1068,10 +1049,60 @@
       "policy:app_state_signal.app_state_signal_lesen",
       "policy:zeitbefunde.zeitbefunde_select"
     ],
-    "20261027100000": [
-      "funktion:tankbeleg_freigabe_ziele_pruefen()",
-      "koerper:tankbeleg_freigabe_ziele_pruefen()",
-      "trigger:app_state.trg_10_tankbeleg_freigabe"
+    "20261027040600": [
+      "funktion:app_state_lohn_enger(p_key text)",
+      "koerper:app_state_lesbar(p_key text)",
+      "koerper:app_state_lohn_enger(p_key text)",
+      "policy:lohn_stundensaetze.lohn_stundensaetze_select"
+    ],
+    "20261027040700": [
+      "funktion:app_state_datei_gesundheit(p_key text)",
+      "koerper:app_state_datei_gesundheit(p_key text)"
+    ],
+    "20261027040750": [
+      "funktion:app_state_pfad_ohne(p_neu jsonb, p_alt jsonb, p_pfad text[], p_ids text[])",
+      "koerper:app_state_pfad_ohne(p_neu jsonb, p_alt jsonb, p_pfad text[], p_ids text[])",
+      "koerper:stammdaten_fichen_lesen(p_refs text[])"
+    ],
+    "20261027040770": [
+      "funktion:app_state_eigen_ohne(p_spec jsonb, p_wert jsonb, p_alt jsonb, p_lesen boolean)",
+      "funktion:app_state_ohne_mein(p_e jsonb, p_eigen jsonb, p_ids text[], p_name text)",
+      "funktion:app_state_pfad_ohne(p_neu jsonb, p_alt jsonb, p_pfad text[], p_ids text[], p_regel jsonb)",
+      "koerper:app_state_eigen_lesen(p_key text)",
+      "koerper:app_state_eigen_ohne(p_spec jsonb, p_wert jsonb, p_alt jsonb)",
+      "koerper:app_state_eigen_ohne(p_spec jsonb, p_wert jsonb, p_alt jsonb, p_lesen boolean)",
+      "koerper:app_state_eigen_schreiben(p_key text, p_wert text, p_version bigint)",
+      "koerper:app_state_ohne_mein(p_e jsonb, p_eigen jsonb, p_ids text[], p_name text)",
+      "koerper:app_state_pfad_ohne(p_neu jsonb, p_alt jsonb, p_pfad text[], p_ids text[])",
+      "koerper:app_state_pfad_ohne(p_neu jsonb, p_alt jsonb, p_pfad text[], p_ids text[], p_regel jsonb)"
+    ],
+    "20261027040785": [
+      "funktion:app_state_vorschuss_garde()",
+      "koerper:app_state_vorschuss_garde()",
+      "trigger:app_state.trg_17_app_state_vorschuss"
+    ],
+    "20261027040790": [
+      "funktion:dateien_register_lesbar(p_source text, p_klassifikation text, p_autor uuid)",
+      "koerper:dateien_register_lesbar(p_source text, p_klassifikation text, p_autor uuid)",
+      "policy:dateien.dateien_select"
+    ],
+    "20261027050000": [
+      "constraint:app_state_teilrecht.app_state_teilrecht_pkey",
+      "funktion:app_state_teilrecht_garde()",
+      "index:app_state_teilrecht_pkey",
+      "koerper:app_state_teilrecht_garde()",
+      "recht:app_state_teilrecht anon",
+      "recht:app_state_teilrecht authenticated",
+      "recht:app_state_teilrecht service_role",
+      "spalte:app_state_ma_schalter.teil_scharf",
+      "spalte:app_state_teilrecht.bereich",
+      "spalte:app_state_teilrecht.grundschluessel",
+      "spalte:app_state_teilrecht.notiz",
+      "spalte:app_state_teilrecht.recht",
+      "spalte:app_state_teilrecht.regel",
+      "spalte:app_state_teilrecht.scharf",
+      "tabelle:app_state_teilrecht",
+      "trigger:app_state.trg_16_app_state_teilrecht"
     ],
     "20261027060000": [
       "constraint:kv_lese_abweichungen.kv_lese_abweichungen_art_check",
@@ -1143,34 +1174,6 @@
       "trigger:app_state.trg_96_kv_lese_form",
       "trigger:app_state.trg_96_kv_lese_form_weg"
     ],
-    "20261027050000": [
-      "constraint:app_state_teilrecht.app_state_teilrecht_pkey",
-      "funktion:app_state_teilrecht_garde()",
-      "index:app_state_teilrecht_pkey",
-      "koerper:app_state_teilrecht_garde()",
-      "recht:app_state_teilrecht anon",
-      "recht:app_state_teilrecht authenticated",
-      "recht:app_state_teilrecht service_role",
-      "spalte:app_state_ma_schalter.teil_scharf",
-      "spalte:app_state_teilrecht.bereich",
-      "spalte:app_state_teilrecht.grundschluessel",
-      "spalte:app_state_teilrecht.notiz",
-      "spalte:app_state_teilrecht.recht",
-      "spalte:app_state_teilrecht.regel",
-      "spalte:app_state_teilrecht.scharf",
-      "tabelle:app_state_teilrecht",
-      "trigger:app_state.trg_16_app_state_teilrecht"
-    ],
-    "20261027040600": [
-      "funktion:app_state_lohn_enger(p_key text)",
-      "koerper:app_state_lesbar(p_key text)",
-      "koerper:app_state_lohn_enger(p_key text)",
-      "policy:lohn_stundensaetze.lohn_stundensaetze_select"
-    ],
-    "20261027040700": [
-      "funktion:app_state_datei_gesundheit(p_key text)",
-      "koerper:app_state_datei_gesundheit(p_key text)"
-    ],
     "20261027080000": [
       "constraint:bestaetigung_kv_eintraege.bestaetigung_kv_eintraege_pkey",
       "constraint:material_kv_eintraege.material_kv_eintraege_pkey",
@@ -1234,6 +1237,49 @@
       "spalte:sentinelle_kv_eintraege.updated_at",
       "tabelle:kaskade_kv_eintraege",
       "tabelle:sentinelle_kv_eintraege"
-    ]
+    ],
+    "20261027100000": [
+      "funktion:tankbeleg_freigabe_ziele_pruefen()",
+      "koerper:tankbeleg_freigabe_ziele_pruefen()",
+      "trigger:app_state.trg_10_tankbeleg_freigabe"
+    ],
+    "20261027104400": [
+      "constraint:kv_dateien_stand.kv_dateien_stand_pkey",
+      "funktion:kv_dateien_stand_folgen()",
+      "index:kv_dateien_stand_pkey",
+      "koerper:kv_dateien_stand_folgen()",
+      "policy:kv_dateien_stand.kv_dateien_stand_lesen",
+      "recht:kv_dateien_stand anon",
+      "recht:kv_dateien_stand authenticated",
+      "recht:kv_dateien_stand service_role",
+      "spalte:kv_dateien_stand.bytes",
+      "spalte:kv_dateien_stand.key",
+      "spalte:kv_dateien_stand.sha256",
+      "spalte:kv_dateien_stand.updated_at",
+      "spalte:kv_dateien_stand.version",
+      "tabelle:kv_dateien_stand",
+      "trigger:app_state.trg_96_kv_dateien_stand",
+      "trigger:app_state.trg_96_kv_dateien_stand_weg"
+    ],
+    "20261027110000": [
+      "funktion:app_state_luecken_rechte(p_key text)",
+      "funktion:app_state_luecken_urteil(p_key text)",
+      "koerper:app_state_luecken_rechte(p_key text)",
+      "koerper:app_state_luecken_urteil(p_key text)",
+      "koerper:app_state_schreibbar(p_key text)"
+    ],
+    "20261027110100": [
+      "funktion:app_state_ma_fiche_eigen(p_fiche jsonb)",
+      "funktion:app_state_ma_register(p_alt jsonb, p_neu jsonb)",
+      "funktion:app_state_ma_register_zeiger(p_alt jsonb, p_neu jsonb, p_key text)",
+      "koerper:app_state_ma_fiche_eigen(p_fiche jsonb)",
+      "koerper:app_state_ma_register(p_alt jsonb, p_neu jsonb)",
+      "koerper:app_state_ma_register_zeiger(p_alt jsonb, p_neu jsonb, p_key text)"
+    ],
+    "20261027110500": [
+      "funktion:kvl_max_bytes()",
+      "koerper:kvl_max_bytes()"
+    ],
+    "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit."
   }
 }

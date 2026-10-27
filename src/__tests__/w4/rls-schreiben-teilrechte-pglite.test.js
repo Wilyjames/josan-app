@@ -8,7 +8,15 @@
 //  Puis : le levier, et le banc ROUGE sans la migration.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { baseAufbauen, setzen, lesen, upsert, aendern, U } from "./_ma-schreiben.js";
+import { baseAufbauen, setzen, lesen, upsert, aendern as restAendern, eigenAendern, U } from "./_ma-schreiben.js";
+
+// 27.10.2026 (W4 RLS-Lesen 040780) — state:fuelreq n'est plus lisible en entier
+// que par le Leitstand et la paie : le client des autres profils lit et écrit
+// par la RPC de part (la ligne cachée, l'update REST touche 0 ligne).
+const aendern = async (db, wer, key, fn) => {
+  const r = await restAendern(db, wer, key, fn);
+  return r.code === "0ROWS" ? eigenAendern(db, wer, key, fn) : r;
+};
 
 const MIGRATION_2 = "20261027050000_w4_rls_schreiben_teilrechte.sql";
 const PROFILE = ["master", "chefin", "kraftstoff", "lohn", "lnb", "einsatzleiter", "teamleiter", "fuhrpark", "verwaltung", "qm", "statistiker", "projektmanager"];
@@ -227,7 +235,7 @@ describe("ROUGE sans la migration", () => {
       await roh.query("insert into auth.users (id, email) values ($1, 'fr@test')", [id]);
       await roh.query("insert into public.profiles (id, email, role, drole) values ($1, 'fr@test', 'disposition', 'fuhrpark')", [id]);
       await setzen(roh, "state:fuelreq", FUEL());
-      expect((await upsert(roh, "fuhrpark_roh", "state:fuelreq", { anfragen: [] })).ok).toBe(true);
+      expect((await aendern(roh, "fuhrpark_roh", "state:fuelreq", () => ({ anfragen: [] }))).ok).toBe(true);
     } finally { await roh.close(); }
   }, 300000);
 });

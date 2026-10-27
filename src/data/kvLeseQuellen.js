@@ -41,7 +41,9 @@ export const KV_LESE_QUELLEN = Object.freeze({
   dispoprofile: { schluessel: "state:dispoprofiles", spec: [O([])], zeilen: "eigen", tabelle: "dispo_profile", sperre: null },
   akten: { schluessel: "state:akten", spec: [L(["eintraege"], { id: "nummer" })], zeilen: "eigen", tabelle: "akten", sperre: null },
   dokumentationen: { schluessel: "state:dokumentationen", spec: [L(["eintraege"], { id: "id" })], zeilen: "eigen", tabelle: "dokumentationen", sperre: null },
-  dokumente: { schluessel: "state:dokumente", spec: [L([])], zeilen: "eigen", tabelle: "ausgangsdokumente", sperre: null },
+  // 27.10.2026 perf : 8,7 Mo sur Staging — recomposer coûte des secondes par lecture et par écriture
+  dokumente: { schluessel: "state:dokumente", spec: [L([])], zeilen: "eigen", tabelle: "ausgangsdokumente",
+    sperre: "Wert zu groß (Staging 8,7 MB, 982 Dokumente): Form und Rekomposition kosten Sekunden je Schreiben/Lesen; die Tür liest > 1 MB ohnehin aus dem KV." },
   dossiers: { schluessel: "state:dossiers", spec: [L([])], zeilen: "eigen", tabelle: "dossiers", sperre: null },
   hinweise: { schluessel: "state:hinweise", spec: [O([])], zeilen: "kv4", tabelle: "baustellen_kv_hinweise", sperre: null },
   koordination: { schluessel: "state:koordination", zeilen: "kv4", tabelle: "koordination_kv_eintraege", sperre: null,

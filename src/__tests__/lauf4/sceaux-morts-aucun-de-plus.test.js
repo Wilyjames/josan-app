@@ -67,6 +67,14 @@ const CONNUS = new Map(Object.entries({
   // le geste « ohne-m2 » sort du générateur — même cause que unterkunft (train 5), déclarés ici.
   "2026-12-04|gf|ohne-m2|materialRepository.bewegungenLeeren#kontrolle": "material (audit 27.10)",
   "2026-12-04|material|ohne-m2|materialRepository.bewegungLoeschen#kontrolle": "material (audit 27.10)",
+  // 27.10.2026, Release 3.1 (RLS-Schreiben) : migriereVomLegacy juge désormais le rôle
+  // (WRONG ACTOR / LIVE RIGHT REMOVED verts, CLOSED MONTH passe de M3 à M2) ; ses gestes
+  // « ohne-* » sortent du générateur. La cellule est RECOUPÉE : les gestes qui les
+  // remplacent ont été rejoués par le joueur du banc (BEWEIS-BANC-2026-11-26.jsonl:922-923,
+  // BEWEIS-BANC-2026-12-04.jsonl:550) ; les trois anciennes lignes restent nommées ici.
+  "2026-11-26|lohn|ohne-w2|anschlaegeRepository.migriereVomLegacy#kontrolle": "anschlaege (R3.1, rejoué : falscher-akteur)",
+  "2026-11-26|material|ohne-v1|anschlaegeRepository.migriereVomLegacy#kontrolle": "anschlaege (R3.1, rejoué : recht-entzogen)",
+  "2026-12-03|master|ohne-m3|anschlaegeRepository.migriereVomLegacy#kontrolle": "anschlaege (R3.1, rejoué : 2026-12-04 ohne-m2)",
   // Jours 2026-11-26/27/30 : hors unterkunft, hors train 6.
   "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.antragBearbeiten#kontrolle": "sonstigeAntraege",
   "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle": "sonstigeAntraege",

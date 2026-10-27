@@ -67,6 +67,7 @@
 //  qui refuse DEJA ne retire rien a personne — cela cesse seulement de le lui
 //  promettre.
 // ============================================================
+import { readFileSync } from "node:fs";
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -133,6 +134,11 @@ const LES_TROIS = [
     nom: "Baustellen-Postfach — la surcharge que l'ecran ne lit pas",
     bereich: "dateien", porte: "fotoHinzufuegen",
     refus: "dateien-postfach-schreibwache-refus",
+    // 27.10.2026 · Release 3.1 (coordination, smoke 16 profils) : REGARDER N'EST
+    // PAS ESSAYER. Le Postfach ne montre plus le refus a demeure a qui ne fait
+    // que lire ; le mot paraît au premier geste d'ecriture tente. Les gestes,
+    // eux, restent non offerts — c'est ce que ③ garde pour cet ecran.
+    refusErstBeimVersuch: true,
     // PAS de sonde de geste ici, et c'est dit : le panneau d'ecriture
     // (`AktionenPanel`, deja correctement garde par `kannSchreiben`) ne se rend
     // qu'une fois un Kasten ouvert, ce qui demanderait une fixture de semaine
@@ -255,6 +261,14 @@ describe("SIM5 · X05 lohn/dateien (B) — les trois ecrans", () => {
       expect(refus, "la garde refuse bien dans cet etat").toBeTruthy();
 
       const m = c.rendre(c.droleRefuse);
+      if (c.refusErstBeimVersuch) {
+        expect(m, "lire n'est pas essayer : pas de refus a l'ouverture").not.toContain(`data-testid="${c.refus}"`);
+        const src = readFileSync(new URL("../../dateien/components/BaustellenPostfach.jsx", import.meta.url), "utf8");
+        expect(src).toContain("const refusZeile = wacheFehler && schreibVersuch");
+        expect(src).toContain("if (!kannSchreiben && wacheFehler) setSchreibVersuch(true); return !kannSchreiben;");
+        expect(src).not.toContain("    if (!kannSchreiben || ");
+        return;
+      }
       // A DEMEURE : une ancre de sonde dans le corps de l'ecran, et la
       // graphie d'avertissement que la maison PEINT deja (styles.js:5240).
       expect(m, "le refus porte son ancre de sonde").toContain(`data-testid="${c.refus}"`);

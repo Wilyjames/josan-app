@@ -19,4 +19,5 @@ export {
   // 05.09.2026 — S62 : qui, parmi les gens planifiés, doit encore signer.
   offeneLesebestaetigungen,
   ZIELGRUPPEN, ZIELGRUPPE_ALLE,
+  brettMigrationErlaubt,
 } from "./logic.js";

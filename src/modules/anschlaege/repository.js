@@ -13,7 +13,7 @@ import { queryClient } from "../../data/queryClient.js";
 import { isoDay } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
 import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
-import { darfSchreiben, istProfil } from "../../lib/roles.js";
+import { darfSchreiben, istProfil, schreibRechteAktuell } from "../../lib/roles.js";
 import { torWache } from "../../lib/torwache.js";
 import { dateienRepository } from "../dateien/repository.js";
 import { baueAnschlag, migriereBrett } from "./logic.js";
@@ -427,6 +427,20 @@ const _anschlaegeRepositoryRoh = {
   /** Migration unique du legacy Schwarzes Brett vers les Anschläge (idempotent).
    *  Ne touche PAS state:brett/state:brettack (rétrocompat legacy). */
   async migriereVomLegacy() {
+    // 27.10.2026 (Release 3.1) — LA BASCULE N'EST FAITE QUE PAR QUI PEUT ÉCRIRE
+    // les Aushänge : le Mitarbeiter n'a pas de règle pour state:anschlaege
+    // (trg_15) et un profil sans `anschlaege` est refusé par la base
+    // (20261027110000). La porte REFUSE donc (WRONG ACTOR, comme rollenSperre) ;
+    // le démarrage (App.jsx, bootVorab) pose la question AVANT, en silence
+    // (logic.js brettMigrationErlaubt) : la session suivante d'un ayant droit migre.
+    // Le refus a le texte de torWache (mêmes surcharges vivantes) ; le
+    // Mitarbeiter, que torWache laisse passer, est refusé ici.
+    const akteur = verlaufAkteur();
+    const drole = clean(akteur && akteur.drole);
+    if (drole === "mitarbeiter")
+      throw new Error("Keine Berechtigung — das Mitarbeiterkonto verwaltet keine Aushänge");
+    if (istProfil(drole) && !darfSchreiben("anschlaege", drole, schreibRechteAktuell()))
+      throw new Error(torWache("anschlaege")("migriereVomLegacy") || "Diese Rolle darf keine Aushänge verwalten");
     const brett = await sGet("state:brett", []);
     const brettAck = await sGet("state:brettack", {});
     if (!brett || !brett.length) return { migriert: 0 };

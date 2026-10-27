@@ -67,8 +67,16 @@ export function sqlFuer(geste, dom, modus) {
     if (modus !== "dual" && modus !== "tables") throw new Error("--modus : kv, dual ou tables");
     // dual pose aussi « :seit » — l'heure à partir de laquelle tables exige 0 abweichung
     const seit = modus === "dual" ? `, '${LESE_PRAEFIX}${d}:seit', to_jsonb(now()::text)` : "";
-    return `insert into public.app_config (key, value) values ('read_from', jsonb_build_object('${LESE_PRAEFIX}${d}', '${modus}'${seit}))
-      on conflict (key) do update set value = coalesce(public.app_config.value, '{}'::jsonb) || excluded.value
+    const setzen = `insert into public.app_config (key, value) values ('read_from', jsonb_build_object('${LESE_PRAEFIX}${d}', '${modus}'${seit}))
+      on conflict (key) do update set value = coalesce(public.app_config.value, '{}'::jsonb) || excluded.value`;
+    // 27.10.2026 perf : le déclencheur ne tient la forme qu'en dual/tables — la bascule en dual la pose
+    // dans la même requête (aucune écriture ne passe entre les deux)
+    if (modus === "dual") {
+      return `with u as (${setzen}
+        returning value ->> '${LESE_PRAEFIX}${d}' as r)
+      select u.r, public.kv_lese_paritaet('${d}', true) as form from u`;
+    }
+    return `${setzen}
       returning value ->> '${LESE_PRAEFIX}${d}' as r`;
   }
   throw new Error(`geste inconnu : ${geste}`);

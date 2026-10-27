@@ -9,7 +9,7 @@
 //  la version ne saute pas ; les leviers ; et le banc ROUGE sans la migration.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { MIGRATION, baseAufbauen, setzen, lesen, schreiben, upsert, aendern, eigenAendern, U } from "./_ma-schreiben.js";
+import { MIGRATION, baseAufbauen, setzen, lesen, schreiben, upsert, aendern, eigenAendern, eigenLesen, U } from "./_ma-schreiben.js";
 
 let db;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
@@ -132,10 +132,11 @@ describe("state:fuelreq", () => {
 
 describe("écran MA historique", () => {
   it("state:antraege : sa demande ; pas celle d'un autre", async () => {
+    // 27.10.2026 — state:antraege est projetée (W4 RLS-Lesen 040770) : le MA écrit par la RPC, trg_15 juge.
     await setzen(db, "state:antraege", [{ id: "a1", name: "Bert Brandt", typ: "Urlaub" }]);
-    ok(await aendern(db, "anna", "state:antraege", (l) => [...l, { id: "a2", name: "Anna Arndt", typ: "Urlaub" }]));
-    nein(await aendern(db, "anna", "state:antraege", (l) => l.map((a) => (a.id === "a1" ? { ...a, status: "genehmigt" } : a))));
-    nein(await aendern(db, "anna", "state:antraege", (l) => l.filter((a) => a.id !== "a1")));
+    ok(await eigenAendern(db, "anna", "state:antraege", (l) => [...l, { id: "a2", name: "Anna Arndt", typ: "Urlaub" }]));
+    nein(await eigenAendern(db, "anna", "state:antraege", (l) => l.map((a) => (a.id === "a1" ? { ...a, status: "genehmigt" } : a))));
+    nein(await eigenAendern(db, "anna", "state:antraege", (l) => l.filter((a) => a.id !== "a1")));
     nein(await upsert(db, "anna", "state:antraege", []));
   });
   it("state:conf / conf2 : sa clé de semaine ; le rattrapage des clés au démarrage passe", async () => {
@@ -188,7 +189,8 @@ describe("écran MA historique", () => {
     nein(await aendern(db, "anna", "plan:week:KW44", () => WOCHE));
   });
   it("app:stammdaten : ses six champs passent, le reste du blob reste celui de la base", async () => {
-    ok(await aendern(db, "anna", "app:stammdaten", (sd) => ({
+    // 27.10.2026 — app:stammdaten est projetée (W4 RLS-Lesen 040750) : le MA écrit par la RPC, trg_15 juge.
+    ok(await eigenAendern(db, "anna", "app:stammdaten", (sd) => ({
       ...sd, firma: "Gefälscht", verbrauch: 8,
       mitarbeiter: [...sd.mitarbeiter].reverse().map((m) => (m.id === "anna-a" ? { ...m, tel: "0170", notfallName: "Mama" } : m)),
     })));
@@ -196,8 +198,8 @@ describe("écran MA historique", () => {
     expect(sd.firma).toBe("Josan");
     expect(sd.mitarbeiter.map((m) => m.id)).toEqual(["anna-a", "bert-b"]);
     expect(sd.mitarbeiter[0]).toMatchObject({ tel: "0170", notfallName: "Mama" });
-    nein(await aendern(db, "anna", "app:stammdaten", (x) => ({ ...x, mitarbeiter: x.mitarbeiter.map((m) => (m.id === "bert-b" ? { ...m, tel: "666" } : m)) })));
-    nein(await aendern(db, "anna", "app:stammdaten", (x) => ({ ...x, mitarbeiter: x.mitarbeiter.map((m) => (m.id === "anna-a" ? { ...m, name: "Chefin" } : m)) })));
+    nein(await eigenAendern(db, "anna", "app:stammdaten", (x) => ({ ...x, mitarbeiter: x.mitarbeiter.map((m) => (m.id === "bert-b" ? { ...m, tel: "666" } : m)) })));
+    nein(await eigenAendern(db, "anna", "app:stammdaten", (x) => ({ ...x, mitarbeiter: x.mitarbeiter.map((m) => (m.id === "anna-a" ? { ...m, name: "Chefin" } : m)) })));
     nein(await upsert(db, "anna", "app:stammdaten", { mitarbeiter: [] }));
   });
   it("foto: et file: : les siens", async () => {
@@ -251,11 +253,15 @@ describe("modules MA", () => {
       { id: "s1", mitarbeiterId: "bert-b", zielMitarbeiterId: "anna-a", typ: "tausch", status: "kollege" },
       { id: "s2", mitarbeiterId: "bert-b", typ: "vorschuss", status: "beantragt" }], checkins: [] });
     const K = "state:sonstige_antraege";
-    ok(await aendern(db, "anna", K, (s) => ({ ...s, antraege: [...s.antraege, { id: "s3", mitarbeiterId: "anna-a", typ: "vorschuss", status: "beantragt" }] })));
-    ok(await aendern(db, "anna", K, (s) => ({ ...s, antraege: s.antraege.map((a) => (a.id === "s1" ? { ...a, status: "beantragt", kollegeAntwort: "ja" } : a)) })));
-    ok(await aendern(db, "anna", K, (s) => ({ ...s, antraege: s.antraege.map((a) => (a.id === "s3" ? { ...a, status: "entfallen" } : a)) })));
-    nein(await aendern(db, "anna", K, (s) => ({ ...s, antraege: s.antraege.map((a) => (a.id === "s2" ? { ...a, status: "genehmigt" } : a)) })));
-    nein(await aendern(db, "anna", K, (s) => ({ ...s, antraege: s.antraege.map((a) => (a.id === "s3" ? { ...a, status: "genehmigt" } : a)) })));
+    // 27.10.2026 — projetée (W4 RLS-Lesen 040770) : le MA écrit par la RPC ; le Vorschuss de Bert ne lui arrive plus.
+    ok(await eigenAendern(db, "anna", K, (s) => ({ ...s, antraege: [...s.antraege, { id: "s3", mitarbeiterId: "anna-a", typ: "vorschuss", status: "beantragt" }] })));
+    ok(await eigenAendern(db, "anna", K, (s) => ({ ...s, antraege: s.antraege.map((a) => (a.id === "s1" ? { ...a, status: "beantragt", kollegeAntwort: "ja" } : a)) })));
+    ok(await eigenAendern(db, "anna", K, (s) => ({ ...s, antraege: s.antraege.map((a) => (a.id === "s3" ? { ...a, status: "entfallen" } : a)) })));
+    expect((await eigenLesen(db, "anna", K)).value.antraege.map((a) => a.id)).not.toContain("s2");
+    // une entrée qu'il ne voit pas garde la valeur du serveur (app_state_eigen_mischen ①)
+    await eigenAendern(db, "anna", K, (s) => ({ ...s, antraege: [...s.antraege, { id: "s2", mitarbeiterId: "bert-b", typ: "vorschuss", status: "genehmigt" }] }));
+    expect((await lesen(db, K)).value.antraege.find((a) => a.id === "s2").status).toBe("beantragt");
+    nein(await eigenAendern(db, "anna", K, (s) => ({ ...s, antraege: s.antraege.map((a) => (a.id === "s3" ? { ...a, status: "genehmigt" } : a)) })));
   });
   it("state:fuhrpark : prendre un véhicule à son nom ; pas pour un autre", async () => {
     const K = "state:fuhrpark";
@@ -321,7 +327,8 @@ describe("garde-fous généraux", () => {
     ok(await upsert(db, "anna", "state:qualis", []));
     await q("update public.app_state_ma_schreibregel set scharf = true where muster = 'state:qualis'");
     await q("update public.app_state_ma_schalter set unbekannt_sperren = false");
-    ok(await schreiben(db, "anna", "state:projekte", [{ id: "p" }]));
+    // 27.10.2026 — state:projekte n'est plus lisible au MA (W4 RLS-Lesen 040780) : une autre clé sans règle.
+    ok(await schreiben(db, "anna", "state:hinweise", [{ id: "p" }]));
     await q("update public.app_state_ma_schalter set unbekannt_sperren = true, scharf = false");
     ok(await upsert(db, "anna", "state:tankbelegzuordnung", {}));
     await q("update public.app_state_ma_schalter set scharf = true");
@@ -330,7 +337,7 @@ describe("garde-fous généraux", () => {
 
 describe("ROUGE sans la migration", () => {
   it("le MA remplace la carte entière de state:tankbelegzuordnung", async () => {
-    const roh = await baseAufbauen({ ohne: [MIGRATION, "20261027050000_w4_rls_schreiben_teilrechte.sql"] });
+    const roh = await baseAufbauen({ ohne: [MIGRATION, "20261027050000_w4_rls_schreiben_teilrechte.sql", "20261027110100_w4_ma_dokumentregister.sql"] });
     try {
       await setzen(roh, "state:tankbelegzuordnung", { "bl-b": { baustelleKey: "KW43|1" } });
       expect((await upsert(roh, "anna", "state:tankbelegzuordnung", {})).ok).toBe(true);

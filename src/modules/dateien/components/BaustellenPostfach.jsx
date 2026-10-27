@@ -689,6 +689,13 @@ export default function BaustellenPostfach(props) {
   // porte pousse — une seule source, et c'est elle qui redige le motif.
   const wacheFehler = useSchreibWache("dateien", "fotoHinzufuegen");
   const kannSchreiben = typeof updateWeek === "function" && !wacheFehler;
+  // 27.10.2026 · Release 3.1 (coordination) — REGARDER N'EST PAS ESSAYER. Le
+  // refus s'affichait en orange dès l'ouverture, pour qui ne faisait que lire
+  // (smoke 16 profils : six profils « avertis » sans avoir rien tenté). Les
+  // gestes d'écriture ne sont de toute façon pas offerts sans droit ; le mot
+  // du refus ne paraît plus qu'au moment où un geste d'écriture est TENTÉ.
+  const [schreibVersuch, setSchreibVersuch] = useState(false);
+  const nichtSchreiben = () => { if (!kannSchreiben && wacheFehler) setSchreibVersuch(true); return !kannSchreiben; };
 
   const baustellen = useMemo(() => postfachBaustellen(weeks), [weeks]);
   const [suche, setSuche] = useState("");
@@ -907,7 +914,7 @@ export default function BaustellenPostfach(props) {
   // n°250 — « ce qu'on ajoute, on doit pouvoir le löschen — partout où on
   // upload » (Wortlaut 19.07, la même clause que les trois autres pièces).
   const delFoto = async (f) => {
-    if (!kannSchreiben || !kasten || !f) return;
+    if (nichtSchreiben() || !kasten || !f) return;
     // 04.09.2026, ronde 7 — LA PHOTO EST UNE PREUVE : elle va au Papierkorb, et
     // la question le DIT au lieu de laisser croire à une destruction. Le motif
     // est obligatoire — c'est lui qu'on relira dans six mois, quand le litige
@@ -958,7 +965,7 @@ export default function BaustellenPostfach(props) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { ladeFotoKorb(); }, [kastenKey]);
   const restoreFoto = async (f) => {
-    if (!kannSchreiben || !kasten || !f) return;
+    if (nichtSchreiben() || !kasten || !f) return;
     const a = await frage({ titel: tt("Foto wieder ins Dossier holen — Grund ist Pflicht"), text: f.name || "",
       details: tt("Das Foto steht wieder im Kasten dieser Baustelle. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf, und die Einsatzleitung wird benachrichtigt."),
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
@@ -993,7 +1000,7 @@ export default function BaustellenPostfach(props) {
     () => baustellen.filter((b) => b.key !== (kasten && kasten.key)),
     [baustellen, kasten]);
   const moveFoto = async (f, zielKey) => {
-    if (!kannSchreiben || !kasten || !f) return;
+    if (nichtSchreiben() || !kasten || !f) return;
     const ziel = baustellen.find((b) => b.key === zielKey) || null;
     if (!ziel) { toast && toast(tt("Bitte Ziel-Baustelle wählen"), "warn"); return; }
     const a = await frage({
@@ -1022,7 +1029,7 @@ export default function BaustellenPostfach(props) {
   // nomme en revanche ce qui, lui, ne revient pas tout seul : les haken LN de
   // chaque jour, à reposer à la main.
   const delLn = async () => {
-    if (!kannSchreiben || !kasten) return;
+    if (nichtSchreiben() || !kasten) return;
     const cur = await sGet("state:ln", {});
     const prefix = `${kasten.weekTag}|${kasten.bi}|`;
     const zuLoeschen = Object.keys(cur).filter((k) => k.indexOf(prefix) === 0 && cur[k] && cur[k].fileId);
@@ -1052,7 +1059,7 @@ export default function BaustellenPostfach(props) {
   // « Bist du sicher ? » ET la phrase qui dit que c'est irréversible — avec le
   // montant NOMMÉ, parce que c'est lui que la Statistik cessera de compter.
   const delRechnung = async () => {
-    if (!kannSchreiben || !kasten) return;
+    if (nichtSchreiben() || !kasten) return;
     const summe = rechnungen.reduce((s, r) => s + (Number(r.brutto != null ? r.brutto : r.betrag) || 0), 0);
     const nrn = rechnungen.map((r) => r.nr).filter(Boolean).join(", ") || clean(kasten.rechnr) || "—";
     // 16.10.2026 · BUGS-947 S100-8 — LA BOITE NE COMPTAIT QUE LE REGISTRE.
@@ -1118,7 +1125,7 @@ export default function BaustellenPostfach(props) {
   //  et se restaure avec un motif (n°430). La boîte le dit désormais.
   // ------------------------------------------------------------
   const delTankbeleg = async (b) => {
-    if (!kannSchreiben || !b) return;
+    if (nichtSchreiben() || !b) return;
     const belegVor = ((fuelreq && fuelreq.belege) || []).find((x) => x.id === b.belegId);
     const direkt = !!(belegVor && belegVor.direkt);
     const antwortBeleg = await frage({
@@ -1164,10 +1171,11 @@ export default function BaustellenPostfach(props) {
     }
   };
 
-  // 22.10.2026 · SIM5 X05 — le refus A DEMEURE, et AVANT le clic. Il ne depend
-  // PAS de `updateWeek` : un mode de lecture n'est pas un refus de droit, et
-  // dire « pas le droit » a qui n'a demande qu'a regarder serait un mensonge.
-  const refusZeile = wacheFehler
+  // 22.10.2026 · SIM5 X05 — le refus ne depend PAS de `updateWeek` : un mode de
+  // lecture n'est pas un refus de droit. 27.10.2026 (Release 3.1) : il ne
+  // s'affiche plus « a demeure, avant le clic », seulement apres un geste
+  // d'ecriture tente (`nichtSchreiben`, plus haut).
+  const refusZeile = wacheFehler && schreibVersuch
     ? <p className="hint orange" role="status" data-testid="dateien-postfach-schreibwache-refus">🔒 {wacheFehler}</p>
     : null;
 

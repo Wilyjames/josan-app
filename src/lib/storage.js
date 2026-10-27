@@ -1616,7 +1616,7 @@ export function sSeriell(key,fn){
  *  le refus lève comme hier : `new Error(fehler)`, même message, même chemin
  *  (banc `storage.serielles-verweigert`). Une valeur qui n'est pas une fonction
  *  est refusée à la construction : une option mal tapée ne doit pas se taire. */
-export function seriellesRepository(key,repo,{nurLesen=[],wache=null,verweigert=null}={}){
+export function seriellesRepository(key,repo,{nurLesen=[],wache=null,verweigert=null,still=[]}={}){   // W4 · 27.10.2026 : `still` = gestes de fond, sautés sans trace sans le droit (torwache.js, fin)
   if(verweigert!=null&&typeof verweigert!=="function")
     throw new TypeError("seriellesRepository: verweigert doit être une fonction ("+key+")");
   const raus={};
@@ -1625,7 +1625,7 @@ export function seriellesRepository(key,repo,{nurLesen=[],wache=null,verweigert=
     if(typeof wert!=="function"){raus[name]=wert;continue;}
     if(nurLesen.includes(name)){raus[name]=(...a)=>wert.apply(repo,a);continue;}
     raus[name]=(...a)=>sSeriell(key,()=>{
-      if(wache){const fehler=wache(name);if(fehler){if(verweigert)return verweigert(fehler);throw new Error(fehler);}}
+      if(wache){if(still.includes(name)&&wache.still&&wache.still(name))return {gesetzt:false,still:true};const fehler=wache(name);if(fehler){if(verweigert)return verweigert(fehler);throw new Error(fehler);}}
       return wert.apply(repo,a);
     });
   }
