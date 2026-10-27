@@ -14,12 +14,13 @@ import JosanWahl from "../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de l
 import { rechteTabelle, rechteAbonnieren } from "../../lib/rechteSpeicher.js";
 import { rechteSetzen, rollenMitRecht, katalogZusammen } from "../../lib/rechte.js";
 
-const ROLLEN = ["master", ...DROLE_ORDER, "mitarbeiter"];
+// Les 16 rôles du serveur (enum `rolle`) : master = administrator, + mitarbeiter.
+export const ROLLEN = ["master", ...DROLE_ORDER, "mitarbeiter"];
 const ART_LABEL = { sonder: "Sonderrechte", schreiben: "Schreiben", lesen: "Lesen", ansicht: "Menüs" };
 const rolleLabel = (r) => (r === "mitarbeiter" ? "Mitarbeiter" : DROLE_LABEL[r] || r);
 
-export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s, darf = true }) {
-  const [rolle, setRolle] = useState("teamleiter");
+export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s, darf = true, rolleStart = "teamleiter" }) {
+  const [rolle, setRolle] = useState(rolleStart);
   const [art, setArt] = useState("alle");
   const [suche, setSuche] = useState("");
   const [nurVorschau, setNurVorschau] = useState(false);

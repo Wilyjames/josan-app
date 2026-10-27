@@ -161,6 +161,8 @@ alter table public.rechte_katalog enable row level security;
 drop policy if exists rechte_katalog_select on public.rechte_katalog;
 create policy rechte_katalog_select on public.rechte_katalog
   for select to authenticated using (true);
+-- 27.10.2026 : explicite, sans compter sur les privilèges par défaut (la matrice lit).
+grant select on public.rechte_katalog to authenticated;
 
 insert into public.tabellen_klassen (tabelle, klasse, begruendung)
 values ('rechte_katalog', 'referenz',
@@ -185,6 +187,7 @@ comment on table public.ansicht_rechte is
 alter table public.ansicht_rechte enable row level security;
 drop policy if exists ansicht_rechte_select on public.ansicht_rechte;
 create policy ansicht_rechte_select on public.ansicht_rechte for select to authenticated using (true);
+grant select on public.ansicht_rechte to authenticated;
 insert into public.tabellen_klassen (tabelle, klasse, begruendung)
 values ('ansicht_rechte', 'referenz', 'W4 : couplage menu -> droits de lecture, semé depuis le code. Se garde.')
 on conflict (tabelle) do update set klasse = excluded.klasse, begruendung = excluded.begruendung, geaendert_am = now();

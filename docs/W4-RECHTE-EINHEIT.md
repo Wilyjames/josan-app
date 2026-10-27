@@ -75,3 +75,311 @@ Vollständige Liste (70 RECHT-, 4 SPIEGEL-Treffer, ~300 Bereichsaufrufe, ~655 Ad
 ## 7. Ausführung
 
 PGlite-Bänke grün. Staging und Prod setzt nur der Deploy-Agent um, in der Reihenfolge `20261028030000` → `20261028030100` → `20261028030200` (Basis `integration/r31`, Release 3.2), danach die Edge Functions `admin-accounts`, `konfig` und `backfill`. Der Client (Bundle) darf vorher oder nachher kommen: Ohne Server-Tabelle gilt der Code-Standard, ein noch nicht gesätes Recht fällt ebenfalls auf den Code-Standard zurück.
+
+## 8. Rolle × Recht (alle 16 Rollen, nach 030000–030200)
+
+Nachweis (Inhaber, 27.10.2026): Bank `src/__tests__/w4/w4-rechte-alle-rollen-pglite.test.js` (alle 16 Rollen × alle Katalog-Rechte: eine Entscheidung je Zelle, nie null; `hat_recht` = `hatRecht`; Menü = Recht je Rolle; `rechte_setzen` trifft jede Rolle, nur der Administrator ruft; KOPPLUNG_NIE hält) und `src/__tests__/w4/w4-rechte-matrix-16-rollen.test.jsx` (die Matrix zeigt alle 16 Rollen mit einem Haken je Recht). Die Tabelle unten ist aus der Datenbank erzeugt; die Bank vergleicht sie.
+
+Gemessene Abweichungen (gemeldet, nicht geglättet):
+* **Mitarbeiter hat 0 benannte Rechte.** Das letzte war `sonder.verdienst_eigen`, das nach Inhaber-Entscheid ② entfernt wurde. Seine eigenen Zeilen laufen über `auth.uid()` (RLS), nicht über `role_permissions`.
+* **Das Enum `rolle` hat 17 Werte:** dazu kommt `einsatzplaner` (Rolle v1, 20260717000001) mit alten Zeilen (`plan.*`, `baustellen.write` …), aber ohne Bildschirm-Profil (`drole_aus_rolle` → null). Diese Rolle steht nicht in der Matrix.
+
+<!-- >>> W4-ROLLEN-TABELLE (generiert: node scripts/w4/rollen-tabelle.mjs --schreiben) -->
+| Recht | Art | Admin | GF | TL | EL | UK | FG | Stat | PM | Lohn | KS | FP | Verw | Mat | LN | QM | MA |
+|---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| `sonder.fuehrerschein_pflegen` Führerscheine pflegen | sonder | ✓ | ✓ | · | · | · | · | · | · | · | · | ✓ | · | · | · | · | · |
+| `sonder.alle_postfaecher` Alle Benachrichtigungs-Postfächer sehen | sonder | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `sonder.antraege_alle_sehen` Alle Anträge sehen | sonder | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | · | · | ✓ | · | · | · | · |
+| `sonder.antrag_krank` Krankmeldung entscheiden | sonder | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `sonder.antrag_sonstige` Sonstige Anträge entscheiden | sonder | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `sonder.antrag_urlaub` Urlaubsantrag entscheiden | sonder | ✓ | ✓ | ✓ | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
+| `sonder.chat_alle_abteilungen` Post aller Abteilungen lesen | sonder | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `sonder.schicht_nachbearbeiten` Abgeschlossene Schicht ändern | sonder | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `sonder.wa_bestaetigen` WhatsApp-Rückmeldungen als Bestätigung setzen | sonder | ✓ | ✓ | · | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `sonder.koordination_ueber` Aufgaben und Ziele aller prüfen | sonder | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `sonder.vorschlaege_alle` Vorschläge aller Abteilungen sehen | sonder | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `kraftstoff.doppelbeleg_freigeben` Doppelten Tankbeleg freigeben | sonder | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `sonder.fehlendes_geld_buchen` Fehlendes Geld / Belegverlust buchen | sonder | ✓ | · | · | · | · | · | · | · | · | ✓ | · | · | · | · | · | · |
+| `sonder.postfach_tankbeleg` Baustellen-Postfach: Tankbeleg ablegen | sonder | ✓ | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | ✓ | · | · |
+| `sonder.postfach_ln` Baustellen-Postfach: LN ablegen | sonder | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · | · |
+| `sonder.postfach_rechnung` Baustellen-Postfach: Rechnung ablegen | sonder | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · | · |
+| `sonder.ist_freigabe` Ist-Zeiten freigeben (Zeiterfassung) | sonder | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | ✓ | · | · |
+| `sonder.korrektur_gesehen` Zeitkorrektur als gesehen markieren | sonder | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `sonder.verdienst_eigen` Eigenen Verdienst in € sehen (Mitarbeiter-App) | sonder | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `sonder.verdienst_je_person` Verdienst € je Person sehen | sonder | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
+| `sonder.zeit_abrechnen` Zeiten abrechnen | sonder | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
+| `sonder.zeit_nachtrag` Zeit-Nachtrag setzen | sonder | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `mitarbeiter.write` Mitarbeiter-Stammdaten pflegen | sonder | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `sonder.dokumentregel` Sperrregel für Nachweise ändern | sonder | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `sonder.mitarbeiter_einladen` Mitarbeiter-Zugang einladen | sonder | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `sonder.verwaltung_rueckweg` Verwaltung: Rückweg in die Akte | sonder | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `sonder.datencenter_alles` Datencenter: alle Kategorien | sonder | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `sonder.ist_bestaetigen` Ist-Zeiten bestätigen (Monat) | sonder | ✓ | ✓ | · | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `sonder.note_korrigieren` Notenpunkt korrigieren | sonder | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `sonder.plan_lohnschaetzung` Plan: Stunden und Lohnschätzung sehen | sonder | ✓ | ✓ | · | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `sonder.plan_mit_auto` Plan: Spalte „mit Auto“ bearbeiten | sonder | ✓ | · | · | · | · | · | · | · | · | ✓ | · | · | · | · | · | · |
+| `sonder.postfach_foto` Baustellen-Postfach: Foto hochladen | sonder | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `sonder.woche_abrechnen` Woche als abgerechnet markieren | sonder | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `sonder.wochenabschluss_sehen` Wochen-Abschluss sehen | sonder | ✓ | ✓ | · | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `sonder.doku_alle_abteilungen` Dokumentation aller Abteilungen | sonder | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `rechte.write` Rechte ändern | sonder | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `sonder.betriebsregeln` Betriebsregeln einstellen | sonder | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `sonder.vollzugriff` Voller Zugriff (Administrator-Ebene) | sonder | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `sonder.josan_bilanz` Josan-Bilanz sehen und anlegen | sonder | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | ✓ | · |
+| `sonder.gewinn_sehen` Gewinn je Woche sehen | sonder | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `sonder.werksreset` Werksreset, Demo-Welt und Sicherung zurückspielen | sonder | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `sonder.uk_suche_sehen` Unterkunft: Suchaufgaben sehen | sonder | ✓ | · | · | · | ✓ | · | · | · | · | · | · | · | · | · | · | · |
+| `abschluss.write` abschluss.write | schreiben | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
+| `anschlaege.write` anschlaege.write | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `antraege.sonstige.write` antraege.sonstige.write | schreiben | ✓ | · | · | ✓ | · | · | · | · | ✓ | · | · | ✓ | · | · | · | · |
+| `anzeige.write` anzeige.write | schreiben | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `barem.write` barem.write | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `baustellen.write` baustellen.write | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `bewertung.write` bewertung.write | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `config.write` config.write | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `dateien.write` dateien.write | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
+| `distanz.write` distanz.write | schreiben | ✓ | ✓ | · | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `dokumentation.regeln.write` dokumentation.regeln.write | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `dokumentation.write` dokumentation.write | schreiben | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
+| `dokumente.write` dokumente.write | schreiben | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `dokumentregel.write` dokumentregel.write | schreiben | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `dsgvo.export` dsgvo.export | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `durchfuehrung.write` durchfuehrung.write | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `fahrgemeinschaft.regeln.write` fahrgemeinschaft.regeln.write | schreiben | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | · | · | · | · | · |
+| `fahrgemeinschaft.write` fahrgemeinschaft.write | schreiben | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | · | ✓ | · | · | · | · | · |
+| `fuhrpark.kosten.write` fuhrpark.kosten.write | schreiben | ✓ | · | · | · | · | · | · | · | · | · | ✓ | ✓ | · | · | · | · |
+| `fuhrpark.write` fuhrpark.write | schreiben | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · | · |
+| `funktionen.write` funktionen.write | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `interne_post.write` interne_post.write | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
+| `katalog.write` katalog.write | schreiben | ✓ | ✓ | · | · | · | · | · | ✓ | · | · | · | · | · | · | · | · |
+| `kosten.write` kosten.write | schreiben | ✓ | · | · | · | · | · | ✓ | · | · | · | · | ✓ | · | · | · | · |
+| `kosten.zuordnen` kosten.zuordnen | schreiben | ✓ | · | · | · | · | · | ✓ | · | · | · | · | · | · | · | · | · |
+| `kraftstoff.bearbeiten` kraftstoff.bearbeiten | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | · | · | · | · |
+| `ln.bearbeiten` ln.bearbeiten | schreiben | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | ✓ | · | · |
+| `ln.klaerung.antworten` ln.klaerung.antworten | schreiben | ✓ | ✓ | · | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `lohn.write` lohn.write | schreiben | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
+| `lohnklaerung.antworten` lohnklaerung.antworten | schreiben | ✓ | · | · | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `material.katalog.write` material.katalog.write | schreiben | ✓ | · | · | · | · | · | · | · | · | · | · | · | ✓ | · | · | · |
+| `material.planen` material.planen | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `material.status` material.status | schreiben | ✓ | · | · | · | · | · | · | · | · | · | · | · | ✓ | · | · | · |
+| `mitteilungen.write` mitteilungen.write | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
+| `nachtrag.entscheiden` nachtrag.entscheiden | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `nachtrag.write` nachtrag.write | schreiben | ✓ | ✓ | ✓ | · | · | · | · | ✓ | · | · | · | · | · | · | · | · |
+| `nachweise.write` nachweise.write | schreiben | ✓ | · | · | ✓ | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `notation.regeln.write` notation.regeln.write | schreiben | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `personal.write` personal.write | schreiben | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `plan.anlegen` plan.anlegen | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `plan.write` plan.write | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | ✓ | ✓ | · | ✓ | ✓ | · | · |
+| `planungsfaelle.schreiben` planungsfaelle.schreiben | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `presence.write` presence.write | schreiben | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `projekte.write` projekte.write | schreiben | ✓ | ✓ | · | · | · | · | · | ✓ | · | · | · | · | · | · | · | · |
+| `psa.write` psa.write | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `rechnung.register.import` rechnung.register.import | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | ✓ | · | · |
+| `rueckmeldung.entscheiden` rueckmeldung.entscheiden | schreiben | ✓ | ✓ | · | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `schulungen.write` schulungen.write | schreiben | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `showroom.moderieren` showroom.moderieren | schreiben | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `statistik.regeln.write` statistik.regeln.write | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `statistik.write` statistik.write | schreiben | ✓ | ✓ | · | · | · | · | ✓ | · | · | · | · | · | · | · | · | · |
+| `stellungnahmen.write` stellungnahmen.write | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `todos.uebersicht` todos.uebersicht | schreiben | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `todos.zuweisen` todos.zuweisen | schreiben | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `unterkunft.regeln.write` unterkunft.regeln.write | schreiben | ✓ | ✓ | · | · | ✓ | · | · | · | · | · | · | · | · | · | · | · |
+| `unterkunft.write` unterkunft.write | schreiben | ✓ | ✓ | · | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `urlaub.freigabe.write` urlaub.freigabe.write | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `urlaub.write` urlaub.write | schreiben | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `verwaltung.write` verwaltung.write | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | · | · | ✓ | · | · | · | · |
+| `whatsapp.erfassen` whatsapp.erfassen | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `whatsapp.validieren` whatsapp.validieren | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `woerterbuch.write` woerterbuch.write | schreiben | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `zeitbefund.write` zeitbefund.write | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | · | · | · | · | ✓ | · | · |
+| `ziele.write` ziele.write | schreiben | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `schreiben.fuhrpark` Fuhrpark | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | ✓ | · | · | · | · | · |
+| `schreiben.berichte_lesen` Berichte lesen | schreiben | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | ✓ | · |
+| `schreiben.abwesenheit` Abwesenheiten | schreiben | ✓ | ✓ | · | ✓ | ✓ | ✓ | · | · | ✓ | · | · | ✓ | · | · | · | · |
+| `schreiben.anschlaege` Schwarzes Brett (Aushänge) | schreiben | ✓ | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | · | · | ✓ | ✓ | · | · | · |
+| `schreiben.antraege` Anträge (Urlaub, Tausch, Vorschuss) | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | · | · | ✓ | · | · | · | · |
+| `schreiben.bestaetigung` Bestätigungen (stellvertretend) | schreiben | ✓ | ✓ | · | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `schreiben.dateien` Dateien & Postfach | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | ✓ | ✓ | ✓ | · | ✓ | · | · |
+| `schreiben.dokument-senden` Dokumente in der App senden | schreiben | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `schreiben.durchfuehrung` Durchführung | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | · | · | · | · | · | · | · |
+| `schreiben.lesequittung` Lesebestätigungen | schreiben | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `schreiben.meldungen` Benachrichtigungen | schreiben | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `schreiben.nachrichten` Nachrichten & Abteilungs-Postfach | schreiben | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `schreiben.sakra` Sakra-Kanal | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · |
+| `schreiben.erfahrung` Erfahrungsgedächtnis (Lehren) | schreiben | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `schreiben.kette` Handlungsketten | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `schreiben.koordination` Aufgaben & Berichte | schreiben | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `schreiben.ziele` Tages- & Wochenziele | schreiben | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `schreiben.kraftstoff` Kraftstoff | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | · | · | · | · |
+| `schreiben.tankbeleg_zuordnung` Tankbeleg zuordnen | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | · | ✓ | · | · |
+| `schreiben.dokument_archivieren` Leistungsnachweis archivieren | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `schreiben.ln` Leistungsnachweise | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | ✓ | · | · |
+| `schreiben.ln_anforderung` LN anfordern | schreiben | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | ✓ | · |
+| `lohn.vertragsstunden_pflegen` Vertragsstunden pflegen | schreiben | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `schreiben.abschluss` Monatsabschluss | schreiben | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
+| `schreiben.buero` Büro-Stunden | schreiben | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
+| `schreiben.lohn` Lohn-Freigabe | schreiben | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
+| `schreiben.lohn_abzuege` Lohnabzüge | schreiben | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
+| `schreiben.lohn_export` Lohn-Export | schreiben | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
+| `schreiben.zeitbefund` Zeiterfassung | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | · | · | · | · | ✓ | · | · |
+| `schreiben.material` Material | schreiben | ✓ | ✓ | · | ✓ | · | · | · | · | · | · | · | · | ✓ | · | · | · |
+| `schreiben.akte` Akte anlegen | schreiben | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `schreiben.verwaltung` Personalakte & Verwaltung | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `schreiben.einsatz_freigabe` Einsatz-Freigabe zurücknehmen | schreiben | ✓ | ✓ | · | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `schreiben.notation` Bewertungen & Schuldfrage | schreiben | ✓ | ✓ | · | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `schreiben.plan` Einsatztabelle | schreiben | ✓ | ✓ | · | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `schreiben.nachtrag` Nachträge einreichen | schreiben | ✓ | ✓ | · | · | · | · | · | ✓ | · | · | · | · | · | · | · | · |
+| `schreiben.nachtrag_entscheiden` Nachträge entscheiden | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `schreiben.projekte` Projekte & Kataloge | schreiben | ✓ | ✓ | · | · | · | · | ✓ | ✓ | · | · | · | · | · | · | · | · |
+| `schreiben.dokumentation` Dokumentation (erstellen & senden) | schreiben | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `schreiben.verlauf` Verlauf richtigstellen | schreiben | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `schreiben.audit_mappe` Audit-Mappe vorbereiten | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | ✓ | · |
+| `schreiben.nachfassen` Nachfassen (Erinnerung ohne Entscheidung) | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | ✓ | · |
+| `schreiben.nichtkonformitaet` Nichtkonformitäten bewerten & Maßnahmen (QM-Register) | schreiben | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | ✓ | · |
+| `schreiben.nichtkonformitaet_abschluss` Nichtkonformität abschließen | schreiben | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `schreiben.nichtkonformitaet_massnahme` Maßnahmen zu Nichtkonformitäten erfassen & melden | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · |
+| `schreiben.nichtkonformitaet_melden` Nichtkonformität melden | schreiben | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `schreiben.qm_freigabe` QM-Freigabe der Vorlagen | schreiben | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | ✓ | · |
+| `schreiben.entscheidung` Entscheidungen umsetzen | schreiben | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `schreiben.entscheidung_vorschlag` Entscheidungen vorschlagen & berichtigen | schreiben | ✓ | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | · | · | · | · |
+| `schreiben.kosten` Kosten-Zuordnung | schreiben | ✓ | ✓ | · | · | · | · | ✓ | · | · | · | · | · | · | · | · | · |
+| `schreiben.fahrgemeinschaft` Fahrgemeinschaften | schreiben | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | · | ✓ | · | · | · | · | · |
+| `schreiben.unterkunft` Unterkunft | schreiben | ✓ | ✓ | · | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `ansicht.fzadac` Menü: ADAC | ansicht | ✓ | ✓ | · | ✓ | · | · | · | · | · | ✓ | ✓ | · | · | · | · | · |
+| `ansicht.fzereignis` Menü: Ereignisse | ansicht | ✓ | ✓ | · | ✓ | · | · | · | · | · | ✓ | ✓ | · | · | · | · | · |
+| `ansicht.fzfahrten` Menü: Fahrten je Fahrzeug | ansicht | ✓ | ✓ | · | ✓ | · | · | · | · | · | ✓ | ✓ | · | · | · | · | · |
+| `ansicht.fzfuehrerschein` Menü: Führerscheine | ansicht | ✓ | ✓ | · | ✓ | · | · | · | · | · | ✓ | ✓ | · | · | · | · | · |
+| `ansicht.fzkosten` Menü: Kfz-Kosten | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | ✓ | ✓ | · | · | · | · |
+| `ansicht.fzliste` Menü: Fahrzeugliste | ansicht | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | ✓ | · | · | · | ✓ | · |
+| `ansicht.fzpostfach` Menü: Fahrzeugpostfach | ansicht | ✓ | ✓ | · | ✓ | · | · | · | · | · | ✓ | ✓ | · | · | · | · | · |
+| `ansicht.fzprotokoll` Menü: Übergabe-Protokolle | ansicht | ✓ | ✓ | · | ✓ | · | · | · | · | · | ✓ | ✓ | · | · | · | · | · |
+| `ansicht.fzversicherung` Menü: Versicherung | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | ✓ | ✓ | · | · | · | · |
+| `ansicht.fzwartung` Menü: TÜV & Wartung | ansicht | ✓ | ✓ | · | ✓ | · | · | · | · | · | ✓ | ✓ | · | · | · | · | · |
+| `ansicht.fzzuord` Menü: Auto ↔ Mitarbeiter | ansicht | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | ✓ | · | · | · | · | · |
+| `ansicht.berichte` Menü: Berichte | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | ✓ | · |
+| `ansicht.gfcockpit` Menü: Zahlen-Cockpit | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `ansicht.abwesenheiten` Menü: Abwesenheiten | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | · | ✓ | · | · | ✓ | · |
+| `ansicht.antr` Menü: Anträge | ansicht | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | · | · | ✓ | · | · | ✓ | · |
+| `ansicht.durchfuehrung` Menü: Durchführung | ansicht | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | · | · | · | · | · | ✓ | · |
+| `ansicht.msgs` Menü: Mitteilungen | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `ansicht.unbest` Menü: Bestätigungen | ansicht | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | · | · | · | · | · | · | · |
+| `ansicht.wa` Menü: WhatsApp | ansicht | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `ansicht.koord` Menü: Koordination | ansicht | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `ansicht.todos` Menü: Meine Aufgaben | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `ansicht.todosall` Menü: Alle Aufgaben | ansicht | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `ansicht.ueberwachung` Menü: Überwachung | ansicht | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `ansicht.ziele` Menü: Ziele | ansicht | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `ansicht.fuel` Menü: Kraftstoff | ansicht | ✓ | ✓ | ✓ | · | · | · | · | · | ✓ | ✓ | · | · | · | · | ✓ | · |
+| `ansicht.ln` Menü: Leistungsnachweise | ansicht | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | ✓ | · |
+| `ansicht.loehne` Menü: Stundenlöhne | ansicht | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | ✓ | · |
+| `ansicht.lohn` Menü: Lohnabrechnungen | ansicht | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
+| `ansicht.lohnauto` Menü: Lohn (automatisch) | ansicht | ✓ | ✓ | · | ✓ | · | · | · | · | ✓ | · | · | · | · | · | ✓ | · |
+| `ansicht.lohnmonat` Menü: Lohn-Monat | ansicht | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
+| `ansicht.material` Menü: Material | ansicht | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | ✓ | · | ✓ | · |
+| `ansicht.matverfolgung` Menü: Material-QR | ansicht | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | ✓ | · | · | · |
+| `ansicht.bestaetigungen` Menü: Bestätigungen (Personal) | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | ✓ | · |
+| `ansicht.dokumente` Menü: Dokumente & Scheine | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | ✓ | · |
+| `ansicht.kosten` Menü: Kosten | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `ansicht.medizinisch` Menü: Medizin. Unterlagen | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `ansicht.psakleidung` Menü: PSA & Kleidung | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | ✓ | · |
+| `ansicht.schulungen` Menü: Schulungen | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | ✓ | · |
+| `ansicht.urlaubverw` Menü: Urlaub | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `ansicht.bilanz` Menü: Wochenbilanz | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `ansicht.datencenter` Menü: Datencenter | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `ansicht.notation` Menü: Notation & Stellungnahme | ansicht | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `ansicht.plan` Menü: Wochenplan | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `ansicht.postfach` Menü: Baustellen-Postfach | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `ansicht.quartal` Menü: Wochen-Übersicht | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `ansicht.projekte` Menü: Projekte & Nachträge | ansicht | ✓ | ✓ | ✓ | · | · | · | ✓ | ✓ | · | · | · | · | · | · | ✓ | · |
+| `ansicht.dokumentation` Menü: Dokumentation | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `ansicht.verlauf` Menü: Verlauf (wer hat was getan) | ansicht | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | ✓ | · |
+| `ansicht.abweichungen` Menü: Abweichungen & Maßnahmen | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `ansicht.auditmappe` Menü: Audit-Mappe | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | ✓ | · |
+| `ansicht.qmcockpit` Menü: QM-Übersicht | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | ✓ | · |
+| `ansicht.assistent` Menü: Josan-Assistent | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `ansicht.entscheidungen` Menü: Entscheidungen | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | ✓ | · |
+| `ansicht.lage` Menü: Lage | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `ansicht.defizit` Menü: Wirtschaft | ansicht | ✓ | ✓ | · | · | · | · | ✓ | · | · | · | · | · | · | · | · | · |
+| `ansicht.rentab` Menü: Rentabilität je Baustelle | ansicht | ✓ | ✓ | ✓ | · | · | · | ✓ | ✓ | · | · | · | · | · | · | · | · |
+| `ansicht.statkosten` Menü: Kostenmodell | ansicht | ✓ | ✓ | · | · | · | · | ✓ | · | · | · | · | · | · | · | · | · |
+| `ansicht.statzuord` Menü: Kosten-Zuordnung | ansicht | ✓ | ✓ | · | · | · | · | ✓ | · | · | · | · | · | · | · | · | · |
+| `ansicht.cockpit` Menü: Cockpit | ansicht | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `ansicht.finanzen` Menü: Kosten & Erlöse | ansicht | ✓ | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | · | · | · | · |
+| `ansicht.monat` Menü: Monat & Statistik | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `ansicht.diagnose` Menü: System-Health | ansicht | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `ansicht.speicher` Menü: Speicher | ansicht | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | ✓ | · | · |
+| `ansicht.konto` Menü: Mein Konto | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `ansicht.showroom` Menü: Showroom | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `ansicht.fahrgemeinschaft` Menü: Fahrgemeinschaft | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | · | · | · | ✓ | · |
+| `ansicht.unterkunft` Menü: Unterkunft | ansicht | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | ✓ | · | · | ✓ | · |
+| `ansicht.stamm` Menü: Stammdaten | ansicht | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `abschluss.select` abschluss.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | ✓ | · | · | · | · | ✓ | · | · |
+| `anschlaege.select` anschlaege.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `antraege.sonstige.select` antraege.sonstige.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | · | · | ✓ | · | · | · | · |
+| `berichte.select` berichte.select | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| `bewertung.select` bewertung.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `chat.archiv.select` chat.archiv.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | · | · | · | · | · | ✓ | · | · |
+| `dateien.select` dateien.select | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | ✓ | ✓ | ✓ | · | ✓ | · | · |
+| `dokumentation.select` dokumentation.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
+| `dokumente.medizinisch.select` dokumente.medizinisch.select | lesen | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `dokumente.meta.select` dokumente.meta.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `dokumente.select` dokumente.select | lesen | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `durchfuehrung.select` durchfuehrung.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | ✓ | · | · | ✓ | · | ✓ | · | · |
+| `einsatzsteuerung.select` einsatzsteuerung.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · |
+| `erinnerungen.select` erinnerungen.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `fahrgemeinschaft.select` fahrgemeinschaft.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · |
+| `fuhrpark.select` fuhrpark.select | lesen | ✓ | ✓ | ✓ | · | · | ✓ | ✓ | · | · | ✓ | ✓ | ✓ | · | · | · | · |
+| `kosten.select` kosten.select | lesen | ✓ | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | ✓ | · | · | · | · |
+| `kraftstoff.select` kraftstoff.select | lesen | ✓ | ✓ | ✓ | · | · | · | ✓ | · | ✓ | ✓ | · | · | · | ✓ | ✓ | · |
+| `ln.kanal.select` ln.kanal.select | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · | · |
+| `ln.select` ln.select | lesen | ✓ | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | · | · | ✓ | · | · |
+| `lohn.select` lohn.select | lesen | ✓ | ✓ | · | ✓ | · | · | · | · | ✓ | · | · | · | · | · | ✓ | · |
+| `lohnsatz.select` lohnsatz.select | lesen | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | ✓ | · |
+| `material.select` material.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
+| `mitarbeiter.select` mitarbeiter.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
+| `mitteilungen.select` mitteilungen.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
+| `nachweise.select` nachweise.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `personal.select` personal.select | lesen | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `personalkosten.select` personalkosten.select | lesen | ✓ | · | · | · | · | · | ✓ | ✓ | · | · | · | · | · | · | · | · |
+| `plan.select` plan.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
+| `planungsfaelle.select` planungsfaelle.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `presence.select` presence.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | · | ✓ | · | · | · | · |
+| `projekte.select` projekte.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | ✓ | ✓ | · | · | · | · | ✓ | · | · |
+| `psa.select` psa.select | lesen | ✓ | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | ✓ | ✓ | · | · | · |
+| `rentabilitaet.select` rentabilitaet.select | lesen | ✓ | ✓ | ✓ | · | · | · | ✓ | ✓ | ✓ | · | · | · | · | · | · | · |
+| `schulungen.select` schulungen.select | lesen | ✓ | ✓ | ✓ | · | · | · | ✓ | · | · | · | · | ✓ | · | · | · | · |
+| `statistik.select` statistik.select | lesen | ✓ | ✓ | ✓ | · | · | · | ✓ | · | ✓ | · | · | · | · | · | · | · |
+| `stellungnahmen.select` stellungnahmen.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `unterkunft.select` unterkunft.select | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | · | · | · | · |
+| `urlaub.freigabe.select` urlaub.freigabe.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `urlaub.select` urlaub.select | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | ✓ | · | · | ✓ | · | · | · | · |
+| `verlauf.select` verlauf.select | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | ✓ | · |
+| `whatsapp.select` whatsapp.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
+| `zeitbefund.select` zeitbefund.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | ✓ | · | · | ✓ | · | ✓ | · | · |
+| `fuhrpark.daten_lesen` Fuhrpark-Daten vollständig lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `lesen.thema.allgemein` Mitteilungen: Thema „Allgemein“ | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | ✓ | · | · | ✓ | ✓ | · | · | ✓ | · |
+| `lesen.thema.kraftstoff` Mitteilungen: Thema „Kraftstoff“ | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · |
+| `lesen.thema.ln` Mitteilungen: Thema „LN“ | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · | · |
+| `lesen.thema.lohn` Mitteilungen: Thema „Lohn“ | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
+| `lesen.thema.material` Mitteilungen: Thema „Material“ | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | · |
+| `lesen.thema.problem` Mitteilungen: Thema „Problem“ | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | ✓ | · | · | ✓ | ✓ | · | · | ✓ | · |
+| `kraftstoff.daten_lesen` Kraftstoff-Anfragen aller lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `abschluss.summen_lesen` Monatssummen und Rentabilität lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `lohn.betraege_lesen` Lohnbeträge je Person (Server) | lesen | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
+| `lohn.saetze_lesen` Stundensätze und Lohnkonditionen lesen | lesen | ✓ | ✓ | · | ✓ | · | · | · | · | ✓ | · | · | · | · | · | ✓ | · |
+| `personal.gesundheit_lesen` Gesundheitsunterlagen lesen | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `verwaltung.daten_lesen` Verwaltungs-Daten vollständig lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `lesen.bilanz.01` Wochenbilanz 01: Wochenübersicht | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `lesen.bilanz.02` Wochenbilanz 02: Stunden pro Funktion | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `lesen.bilanz.03` Wochenbilanz 03: Mitarbeiter der Woche | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `lesen.bilanz.04` Wochenbilanz 04: Kraftstoff (Euro-Beträge) | lesen | ✓ | ✓ | · | · | · | · | ✓ | · | · | ✓ | ✓ | · | · | · | · | · |
+| `lesen.bilanz.05` Wochenbilanz 05: Alle Einsätze pro Tag | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `lesen.bilanz.06` Wochenbilanz 06: Material im Einsatz | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | · | · | · | · | ✓ | · | ✓ | · |
+| `lesen.bilanz.07` Wochenbilanz 07: Ohne Leistungsnachweis | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | · | · | · | · | · | ✓ | ✓ | · |
+| `lesen.bilanz.08` Wochenbilanz 08: Ohne Rechnungsfreigabe | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | · | · | · | · | · | ✓ | ✓ | · |
+| `lesen.bilanz.09` Wochenbilanz 09: Doppelschichten | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `notation.daten_lesen` Notation vollständig lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `verlauf.alle_lesen` Verlauf aller lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+
+Summe je Rolle: Admin 293 · GF 266 · TL 163 · EL 138 · UK 52 · FG 53 · Stat 72 · PM 50 · Lohn 86 · KS 67 · FP 68 · Verw 103 · Mat 52 · LN 70 · QM 72 · MA 0 (von 293).
+<!-- <<< W4-ROLLEN-TABELLE -->
