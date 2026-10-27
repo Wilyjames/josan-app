@@ -1092,7 +1092,9 @@ export function kapazitaetsBilanz(u, zuordnungen = [], datum = new Date()) {
     geplant += +z.geplant || 0;
     tatsaechlich += +z.tatsaechlich || 0;
   }
-  if (!aktive.length) tatsaechlich = belegungAm(u, heute).length;
+  // R33 · 27.10.2026 : wer heute im Haus schläft, zählt — auch neben einer Zuordnung, die ihn (noch) nicht zählt
+  // (Hauskarte « 1/3 belegt », Übersicht « 0/5 » und « KRITISCH LEER … noch niemand eingezogen » für dasselbe Haus).
+  tatsaechlich = Math.max(tatsaechlich, belegungAm(u, heute).length);
   const frei = Math.max(0, kapazitaet - Math.max(geplant, tatsaechlich));
   return { kapazitaet, geplant, tatsaechlich, frei,
     ueberplant: kapazitaet > 0 && geplant > kapazitaet,
@@ -1128,6 +1130,32 @@ export function belegungSagen(bilanz, belegtMindestens = 0) {
   return { belegt, kapazitaet, geplant, frei: +b.frei || 0,
     // On ne dit `geplant` que s'il ajoute un fait : sinon c'est du bruit.
     zeigeGeplant: geplant > belegt };
+}
+
+// ============================================================
+//  R33 · 27.10.2026 — DER KPI ZÄHLTE NUR DIE ZUORDNUNGEN.
+//  Rolle Unterkunft, Übersicht « Kapazität gesamt » : « 0/5 », während die
+//  Hauskarte « 1/3 belegt » sagte. Die Karte nimmt für « belegt » das Maximum
+//  aus Zuordnung (tatsächlich) und den Belegungen des Tages
+//  (`belegungsAnzeige(…, belegt.length)`) ; der KPI addierte nur
+//  `tatsaechlich` der Zuordnungen. Wer im Haus schläft, ohne dass die
+//  Zuordnung ihn zählt, fehlte im KPI. Jetzt dieselbe Regel je Haus, dann die
+//  Summe. Die Wurzel lag in `kapazitaetsBilanz` (Belegungen nur ohne aktive
+//  Zuordnung) ; sie zählt sie jetzt immer, und diese Summe liest nur sie.
+// ============================================================
+/** Die Kapazität aller Häuser, die zählen (nicht Beendet / Nicht verfügbar). */
+export function kapazitaetGesamt(unterkuenfte = [], zuordnungen = [], datum = new Date()) {
+  let kapazitaet = 0, geplant = 0, tatsaechlich = 0, frei = 0, ueber = 0;
+  for (const u of unterkuenfte || []) {
+    const s = unterkunftStatus(u, zuordnungen, datum);
+    if (s === "Beendet" || s === "Nicht verfügbar") continue;
+    const b = kapazitaetsBilanz(u, zuordnungen, datum);
+    kapazitaet += b.kapazitaet; geplant += b.geplant;
+    tatsaechlich += b.tatsaechlich; frei += b.frei;
+    // n°106 : l'excédent d'une maison sur-réservée se compte à part.
+    ueber += Math.max(0, b.geplant - b.kapazitaet);
+  }
+  return { kapazitaet, geplant, tatsaechlich, frei, ueber };
 }
 
 /** La même chose pour UNE maison, bilan compris. */
