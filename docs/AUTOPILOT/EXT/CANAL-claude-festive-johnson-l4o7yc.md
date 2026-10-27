@@ -1,0 +1,10 @@
+# Canal EXT — branche `claude/festive-johnson-l4o7yc`
+
+Agent de correction lancé depuis le second compte de Wilfrid, base `integration/r34` (`0440fc7d9`).
+Ce fichier n'existe que parce que GitHub refuse un draft PR sans commit : il ne contient aucun code.
+
+## Ligne d'état
+
+- 2026-10-28 · branche posée sur `integration/r34`, `npm ci` vert · BLOQUÉ : le brief ne nomme pas le lot
+  (gabarit « [EXT-xx] <Los-Name> » non rempli). FRAGE posée au coordinateur dans le draft PR ; aucune
+  correction, aucune migration avant sa réponse.
