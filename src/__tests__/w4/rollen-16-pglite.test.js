@@ -1,11 +1,11 @@
 // ============================================================
-//  W4 « Rollen-16 » (27.10.2026) — les SEIZE rôles contre Release 3.1.
+//  W4 « Rollen-16 » (27.10.2026) — les SEIZE rôles contre Release 3.2 (Rechte-Einheit comprise).
 //
 //  Toutes les migrations dans PGlite, un compte par rôle (15 profils Dispo
 //  + le Mitarbeiter), session `authenticated`, RLS active. On mesure les
 //  fonctions du serveur elles-mêmes (aktuelle_rollen, app_state_lesbar,
 //  app_state_schreibbar, app_state_eigen_lesen, role_permissions) et on les
-//  croise avec le menu du client (DISPO_ALLOW, src/lib/roles.js).
+//  croise avec le menu du client (ansichtenVon, src/lib/roles.js).
 //   ① aucun rôle ne tombe sur `else null` ;
 //   ② la table Rôle × Domaine = docs/W4-ROLLEN-16.md (dérive → rouge) ;
 //   ③ aucun menu dont le serveur refuse la donnée (KV) ;
@@ -19,7 +19,8 @@ import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 import fs from "node:fs";
-import { DISPO_ALLOW, ALLE_PROFILE, SCHREIB_BEREICHE, ROLLEN_DEF } from "../../lib/roles.js";
+import { ALLE_PROFILE, SCHREIB_BEREICHE, ROLLEN_DEF, ansichtenVon } from "../../lib/roles.js";
+import { setRechteZeilen } from "../../lib/rechteSpeicher.js";
 
 const ROLLEN = ["master", "chefin", "teamleiter", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "statistiker",
   "kraftstoff", "fuhrpark", "verwaltung", "lohn", "material", "lnb", "projektmanager", "qm", "mitarbeiter"];
@@ -126,41 +127,41 @@ const DOMAENEN = [
 // 27.10.2026 — la table du document (Lesen·Schreiben·Menü, ᵗ = menu sans droit de table),
 // colonnes dans l'ordre de ROLLEN.
 const ERWARTET = {
-  "Planung (Wochenplan)": "LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSMᵗ Ls·",
+  "Planung (Wochenplan)": "LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM Ls·",
   // 27.10.2026 (R3.2, RLS-Schreiben) : kraftstoff et lohn écrivent LEURS champs de la fiche
-  // (groupes `kraftstoff` et `lohn` de 20261028020400, `oeffnet`), le reste reste projeté.
-  "Stammdaten (Personal-Fiche)": "LSM LSM L–M LSM L–– L–– L–– LS– L–– LSM LS– L–– L–– L–– L–– Ls·",
-  "Personalakte": "LS– LS– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– ––– ––·",
-  "Verwaltung (Dossiers, Urlaub, Schulung, PSA)": "LSM LSM LS– LS– L–– L–– L–– L–– L–– LSM LS– L–– L–– L–– L–Mᵗ e–·",
-  "Gesundheit (AU/medizinisch)": "L–M L–M L–– L–– ––– ––– ––– ––– ––– L–M ––– ––– ––– ––– ––– ––·",
+  // (groupes `kraftstoff` et `lohn` de 20261028020400, `oeffnet`), le reste reste projeté (`e`, 3.1 040770/040790).
+  "Stammdaten (Personal-Fiche)": "LSM LSM e–M eSM e–– e–– e–– eS– e–– eSM eS– e–– e–– e–– e–M es·",
+  "Personalakte": "LS– LS– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– L–– ––·",
+  "Verwaltung (Dossiers, Urlaub, Schulung, PSA)": "LSM LSM LS– LS– L–– L–– L–– L–– L–– LSM LS– L–– L–– L–– L–M e–·",
+  "Gesundheit (AU/medizinisch)": "L–M L–M L–– L–– ––– ––– ––– ––– ––– L–M ––– ––– ––– ––– ––Mᵗ ––·",
   "Lohn (Freigabe, Nachweis, Konfig)": "LSM LSM ––– L–M ––– ––– ––– ––– ––– ––– LSM ––– ––– ––– L–M ––·",
-  "Lohnsätze (Stundensätze je Person)": "LS– LS– ––– l–– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– L–– ––·",
+  "Lohnsätze (Stundensätze je Person)": "LS– LS– ––– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– ––·",
   "€ je Person (Monatsabschluss, Zeitbefunde)": "LS– LS– e–– e–– e–– e–– e–– e–– e–– e–– LS– e–– e–– e–– e–– e–·",
-  "Lohnkosten (aggregiert)": "LSM LSM ––– L–– ––– ––– L–M ––– ––– ––– LS– ––– ––– L–– L–– ––·",
+  "Lohnkosten (aggregiert)": "LSM LSM ––– L–– ––– ––– L–M ––– ––– ––– LS– ––– ––– L–– L–M ––·",
   "Büro-Stunden": "LS– LS– ––– L–– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– L–– ––·",
-  "Kraftstoff": "LsM LsM LsM Ls– L–– L–– L–– LsM Ls– Ls– LsMᵗ L–– Ls– L–– L–Mᵗ es·",
-  "Fuhrpark (Führerscheine, Protokolle)": "LSM LSM L–– LSMᵗ L–– L–M L–– L–M LSM LSM L–– L–– L–– L–– L–Mᵗ es·",
-  "Notation (Bewertungen, Stellungnahmen)": "LSM LSM LSM LSM L–– L–– L–– L–– L–– L–– LS– L–– L–– L–– L–– es·",
-  "Verlauf (Journal)": "LSM LSM LSM LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LSMᵗ Ls·",
-  "Leistungsnachweise": "LSM LSM LSM LS– L–– L–– L–– LS– LS– LS– LS– L–– LSM L–– L–Mᵗ Ls·",
-  "Material": "LSM LSM L–M LSM L–– L–– L–– L–– L–– LS– L–– LSM L–– L–– L–Mᵗ Ls·",
-  "Unterkunft": "LSM LSM L–M LSM LSM L–M L–– L–– L–– LSM L–– L–– L–– L–– L–Mᵗ L–·",
-  "Fahrgemeinschaft": "LSM LSM L–M LSM L–M LSM L–– L–– LSM L–– L–– L–– L–– L–– L–Mᵗ L–·",
-  "Projekte & Nachträge": "LSM LSM L–M L–– L–– L–– LSM L–– L–– L–– L–– L–– L–– LSM L–Mᵗ L–·",
-  "Statistik & Kosten": "LsM LsM LsM Ls– Ls– Ls– LsM Ls– Ls– Ls– Ls– Ls– Ls– LsMᵗ Ls– L–·",
-  "Finanzen (Erlöse)": "LSM LSM L–M LS– L–– L–– L–M L–– L–– L–– L–– L–– L–– L–– L–– L–·",
-  "Anträge & Abwesenheiten": "LSM LSM LSM LSM LSM LSM LS– LS– LS– LSM LSM LS– LS– LS– LSM Ls·",
-  "Durchführung": "LSM LSM LSM LSM LS– LS– LS– LS– LS– LS– LSM LS– LS– LS– LSMᵗ Ls·",
-  "WhatsApp-Rückmeldungen": "LSM LSM LSM LSM LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– Ls·",
+  "Kraftstoff": "LsM LsM esM es– e–– e–– e–– LsM es– es– LsM e–– es– e–– e–M es·",
+  "Fuhrpark (Führerscheine, Protokolle)": "LSM LSM L–– LSM L–– L–M L–– L–M LSM LSM L–– L–– L–– L–– L–M es·",
+  "Notation (Bewertungen, Stellungnahmen)": "LSM LSM LSM LSM L–– L–– L–– L–– L–– L–– LS– L–– L–– L–– L–M es·",
+  "Verlauf (Journal)": "LSM LSM LSM LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LSM Ls·",
+  "Leistungsnachweise": "LSM LSM LSM LS– L–– L–– L–– LS– LS– LS– LS– L–– LSM L–– L–M Ls·",
+  "Material": "LSM LSM L–M LSM L–– L–– L–– L–– L–– LS– L–– LSM L–– L–– L–M Ls·",
+  "Unterkunft": "LSM LSM L–M LSM LSM L–M L–– L–– L–– LSM L–– L–– L–– L–– L–M L–·",
+  "Fahrgemeinschaft": "LSM LSM L–M LSM L–M LSM L–– L–– LSM L–– L–– L–– L–– L–– L–M L–·",
+  "Projekte & Nachträge": "LSM LSM L–M L–– L–– L–– LSM L–– L–– L–– L–– L–– L–– LSM L–M ––·",
+  "Statistik & Kosten": "LsM LsM LsM Ls– Ls– Ls– LsM Ls– Ls– Ls– Ls– Ls– Ls– LsM LsM L–·",
+  "Finanzen (Erlöse)": "LSM LSM L–M LS– L–– L–– L–M L–– L–– L–– L–– L–– L–– L–– L–M ––·",
+  "Anträge & Abwesenheiten": "LSM LSM eSM eSM eSM eSM eS– eS– eS– eSM eSM eS– eS– eS– eSM es·",
+  "Durchführung": "LSM LSM LSM LSM LS– LS– LS– LS– LS– LS– LSM LS– LS– LS– LSM Ls·",
+  "WhatsApp-Rückmeldungen": "LSM LSM LSM LSM LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LSM Ls·",
   "Nachrichten": "LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM Ls·",
   "Benachrichtigungen (Glocke)": "LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– Ls·",
-  "Koordination & Aufgaben": "LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM L–·",
+  "Koordination & Aufgaben": "LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM L–Mᵗ L–·",
   "QM (Nichtkonformitäten, Freigaben)": "LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM LsM Ls·",
-  "Berichte": "L–M L–M L–– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––Mᵗ ––·",
+  "Berichte": "L–M L–M L–– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– L–M ––·",
   "Entscheidungen": "LSM LSM LS– L–– L–– L–– LS– L–– L–– L–– L–– L–– L–– L–– L–M L–·",
   "Dateien & Datencenter": "LSM LSM LSM LSM L–M L–M L–M LSM LSM LSM LSM L–M LSM L–M L–M L–·",
-  "Bestätigungen": "LSM LSM LS– LS– LS– LS– LS– LS– LS– LSM LS– LS– LS– LS– LSMᵗ Ls·",
-  "Diagnose / Sicherungen": "LSM LS– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––·",
+  "Bestätigungen": "LSM LSM LS– LS– LS– LS– LS– LS– LS– LSM LS– LS– LS– LS– LSM Ls·",
+  "Diagnose / Sicherungen": "LSM LS– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––Mᵗ ––·",
 };
 
 const WERTE = {
@@ -168,13 +169,18 @@ const WERTE = {
     lohnabzuege: [{ id: "l2", maId: "ma-2", maName: "Bert Beispiel", betrag: 55 }], konten: { "ma-2": { saldo: -55 } } },
   "state:notation": { bewertungEreignisse: [{ id: "e2", mitarbeiterId: "ma-2", delta: -3 }], stellungnahmen: [], notenVorschlaege: [] },
   "state:fuhrpark": { fahrzeuge: [{ id: "f1", mitarbeiterId: "ma-2" }], fuehrerscheine: { "ma-2": { klasse: "C" } } },
-  "state:verwaltung": { maDokumente: [{ id: "d2", mitarbeiterId: "ma-2" }], urlaubKonto: { "ma-2": { anspruch: 24 } } },
+  // 27.10.2026 (R3.2) — gehalt2 a un type NON médical (040820 : un type introuvable compte comme médical).
+  "state:verwaltung": { maDokumente: [{ id: "d2", mitarbeiterId: "ma-2" }, { id: "gehalt2", mitarbeiterId: "ma-2", typId: "t-gehalt" }],
+    dokumentTypen: [{ id: "t-gehalt", kategorie: "lohn" }], urlaubKonto: { "ma-2": { anspruch: 24 } } },
   "state:antraege": [{ id: "an2", maId: "ma-2", name: "Bert Beispiel", typ: "krank", von: "2026-10-20" }],
   "state:sonstige_antraege": [{ id: "so2", maId: "ma-2", typ: "vorschuss", betrag: 300 }],
   "state:eventlog": [{ id: "ev2", aktion: "x", details: { maId: "ma-2" } }],
   "app:stammdaten": { mitarbeiter: [{ id: "ma-2", name: "Bert Beispiel", pin: "1234", tel: "0170" }] },
   "state:finanzen": { erloese: [{ id: "r1", betrag: 1000 }] },
   "state:lohnsaetze": { "ma-2": { satz: 19 } },
+  // 27.10.2026 (R3.2) — une akte avec un AU, un accès médical et un montant (Inhaber : qm lit sans €/santé).
+  "state:personalakte": { dokumente: { au2: { typ: "au", medizinisch: true, dateiId: "f-au-bert", fname: "AU_Bert.pdf", notiz: "krank" },
+    gehalt2: { typ: "gehalt", betrag: 2345, notiz: "Gehaltsnachweis" } }, medizinischZugriffe: [{ id: "z2", maId: "ma-2" }] },
 };
 // 27.10.2026 — clés « demo: » : mêmes règles (app_state_grundschluessel), aucune donnée réelle touchée.
 // 27.10.2026 — « ziele » vit dans state:koordination (pas de clé state:ziele) : hors sonde, voir A1 du document.
@@ -204,7 +210,8 @@ async function schreibtZeile(d, key) {
 const M = { lesbar: {}, schreibbar: {}, rollen: {}, rechte: {}, eigen: new Set(), teil: new Set(), maRegel: [] };
 const hat = (d, recht) => (M.rechte[srv(d)] || new Set()).has(recht);
 const maRegel = (k) => M.maRegel.some((p) => p === k || (p.endsWith("*") && k.startsWith(p.slice(0, -1))));
-const menueVon = (d) => (d === "mitarbeiter" ? [] : DISPO_ALLOW[d]);
+// 27.10.2026 (R3.2) : le menu suit `ansicht.<vue>` de role_permissions (roles.js#ansichtenVon), table posée en beforeAll.
+const menueVon = (d) => (d === "mitarbeiter" ? [] : ansichtenVon(d));
 const tabFehlt = (d, v) => (ANSICHT_DATEN[v]?.tab || []).filter((p) => !hat(d, p));
 
 function zelle(d, [, keys, tabs, views]) {
@@ -246,7 +253,9 @@ beforeAll(async () => {
   for (const k of SCHREIB_PROBE)
     await q("insert into public.app_state (key, value, version) values ($1, '{}', 1) on conflict (key) do nothing", ["demo:" + k]);
 
-  for (const r of await q("select rolle::text r, permission p from public.role_permissions")) (M.rechte[r.r] ??= new Set()).add(r.p);
+  const rp = await q("select rolle::text rolle, permission from public.role_permissions");
+  for (const r of rp) (M.rechte[r.rolle] ??= new Set()).add(r.permission);
+  setRechteZeilen(rp);
   for (const r of await q("select grundschluessel g from public.app_state_eigen_spec")) M.eigen.add(r.g);
   for (const r of await q("select grundschluessel g from public.app_state_teilrecht where scharf")) M.teil.add(r.g);
   M.maRegel = (await q("select muster from public.app_state_ma_schreibregel")).map((r) => r.muster);
@@ -265,23 +274,23 @@ beforeAll(async () => {
     });
   }
 }, 300000);
-afterAll(async () => { if (db) await db.close(); });
+afterAll(async () => { setRechteZeilen([]); if (db) await db.close(); });
 
 const LOHN_JE_PERSON = ["master", "chefin", "lohn"];
 const dispoMit = (key) => ALLE_PROFILE.filter((d) => M.lesbar[d][key]);
-// 27.10.2026 — A7 tel que mesuré sur 17e3996d7 : menu → droit de table manquant.
-const BEKANNT_A7 = {
-  einsatzleiter: FZ.filter((v) => !["fzversicherung", "fzkosten"].includes(v)),
-  lohn: ["fuel"],
-  projektmanager: ["rentab"],
-  qm: ["plan", "quartal", "bilanz", "projekte", "ln", "bestaetigungen", "durchfuehrung", "dokumente", "schulungen",
-    "psakleidung", "material", "fzliste", "unterkunft", "fahrgemeinschaft", "fuel", "berichte", "verlauf"],
-};
-const A6_QM_FEHLT = ["dokumentation.select", "dokumentation.write", "mitarbeiter.select", "plan.select"];
+// 27.10.2026 (R3.2) — A7 mesuré sur 286cf0d7e : il ne reste que qm. medizinisch (santé masquée,
+// Inhaber) et diagnose (config.write = écriture, la vue s'ouvre nurLesen) sont VOULUS ; todosall non.
+const BEKANNT_A7 = { qm: ["todosall", "diagnose", "medizinisch"] };
+const A7_GEWOLLT = { qm: ["diagnose", "medizinisch"] };
+// 27.10.2026 (R3.2) — qm ne lit plus rien de moins que les autres ; il lui manque des ÉCRITURES (Wortlaut 287, 030300 ③).
+const A6_QM_FEHLT = ["dokumentation.write", "schreiben.dokument-senden", "schreiben.dokumentation", "schreiben.koordination"];
+const A6_QM_LESEN = ["dokumentation.select", "mitarbeiter.select", "plan.select"];
+// 27.10.2026 (R3.2) — A11 : la Diagnose de qm (nurLesen) charge la sauvegarde, que le serveur lui cache (€ je Person dedans).
+const BEKANNT_A11 = ["qm:diagnose backup:admin_reset:latest"];
 const menueOhneTabelle = () => Object.fromEntries(ALLE_PROFILE
-  .map((d) => [d, DISPO_ALLOW[d].filter((v) => tabFehlt(d, v).length)]).filter(([, l]) => l.length));
+  .map((d) => [d, menueVon(d).filter((v) => tabFehlt(d, v).length)]).filter(([, l]) => l.length));
 
-describe("W4 · les 16 rôles contre Release 3.1", () => {
+describe("W4 · les 16 rôles contre Release 3.2", () => {
   it("① aucun rôle ne tombe sur « else null » : rôle serveur, droits, profil Dispo", async () => {
     expect(new Set(ROLLEN).size).toBe(16);
     expect([...ALLE_PROFILE].sort()).toEqual(ROLLEN.filter((d) => d !== "mitarbeiter").sort());
@@ -307,37 +316,59 @@ describe("W4 · les 16 rôles contre Release 3.1", () => {
     }
   });
 
-  it("③ aucun menu dont le serveur refuse la donnée (KV) — les 15 profils", () => {
+  const kvFehlt = () => {
     const fehlt = [];
-    for (const d of ALLE_PROFILE) for (const v of DISPO_ALLOW[d]) {
+    for (const d of ALLE_PROFILE) for (const v of menueVon(d)) {
       if (OHNE_DATEN.includes(v)) continue;
       const a = ANSICHT_DATEN[v];
       if (!a) { fehlt.push(`${d}:${v} ohne Abbildung`); continue; }
-      for (const k of a.kv) if (!M.lesbar[d][k] && !(a.eigen && M.eigen.has(k))) fehlt.push(`${d}:${v} ${k}`);
+      // 27.10.2026 — une clé à projection serveur se lit « en part » par tout compte (kvEigen.js, supabase.js) : pas un refus.
+      for (const k of a.kv) if (!M.lesbar[d][k] && !M.eigen.has(k)) fehlt.push(`${d}:${v} ${k}`);
     }
-    expect(fehlt).toEqual([]);
+    return fehlt;
+  };
+  it("③ aucun menu dont le serveur refuse la donnée (KV) — les 15 profils, hors A11", () => {
+    expect(kvFehlt()).toEqual(BEKANNT_A11);
+  });
+  it.fails("A11 · niedrig : qm-Diagnose (nurLesen) liest keine Sicherung — zeigt « keine Sicherung »", () => {
+    expect(kvFehlt()).toEqual([]);
   });
 
   it("③ A7 est exactement la liste du document (rien de neu)", () => {
     expect(menueOhneTabelle()).toEqual(BEKANNT_A7);
   });
-  it.fails("A7 · Menü ⇒ Tabellen-Leserecht (einsatzleiter fz*, projektmanager rentab, qm, lohn fuel)", () => {
-    expect(menueOhneTabelle()).toEqual({});
+  it.fails("A7 · Menü ⇒ Tabellen-Leserecht (3.2 : qm todosall ohne todos.uebersicht)", () => {
+    const rest = Object.fromEntries(Object.entries(menueOhneTabelle())
+      .map(([d, l]) => [d, l.filter((v) => !(A7_GEWOLLT[d] || []).includes(v))]).filter(([, l]) => l.length));
+    expect(rest).toEqual({});
   });
 
   it("④ € je Person, Personalakte, Sicherungen : la ligne entière aux seuls ayants droit", () => {
     expect(dispoMit("state:monatsabschluss")).toEqual(LOHN_JE_PERSON);
     expect(dispoMit("state:zeitbefunde")).toEqual(LOHN_JE_PERSON);
-    expect(dispoMit("state:personalakte")).toEqual(["master", "chefin", "verwaltung"]);
+    // 27.10.2026 (R3.2) : qm lit, n'écrit pas (Inhaber « QM sieht alles, nur lesend », 030300 ②) —
+    // sans € ni santé : voir ④b (fix/r32-rechte-integration).
+    expect(dispoMit("state:personalakte")).toEqual(["master", "chefin", "verwaltung", "qm"]);
     expect(dispoMit("backup:admin_reset:latest")).toEqual(["master", "chefin"]);
     for (const k of ["state:monatsabschluss", "state:zeitbefunde"]) expect(M.eigen.has(k), k).toBe(true);
   });
 
-  it("④ santé : personal.gesundheit_lesen nommé, fichiers désarmés en 3.1", async () => {
+  // 27.10.2026 — INHABER-ENTSCHEID (coordination) : « QM liest die Personalakte, aber OHNE € und OHNE
+  // Gesundheit (Projektion) ». Construit par la Rechte-Einheit sur fix/r32-rechte-integration : rouge voulu d'ici là.
+  it.fails("④b · qm liest die Personalakte ohne € und ohne Gesundheit (Projektion, fix/r32-rechte-integration)", async () => {
+    const ganz = await liestZeile("qm", "state:personalakte");
+    const v = ganz ?? (await als(KONTO.qm, () => q("select public.app_state_eigen_lesen('state:personalakte') r")))[0].r;
+    expect(v, "qm sieht die Akte").toBeTruthy();
+    expect(JSON.stringify(v)).toMatch(/gehalt2|Gehaltsnachweis/);
+    expect(JSON.stringify(v)).not.toMatch(/2345|AU_Bert|f-au-bert|krank|"z2"/);
+  });
+
+  // 27.10.2026 — Release 3.2 : 20261027040800 arme l'interrupteur des fichiers de santé.
+  it("④ santé : personal.gesundheit_lesen nommé, fichiers armés en 3.2 (040800)", async () => {
     const wer = Object.keys(M.rechte).filter((r) => M.rechte[r].has("personal.gesundheit_lesen")).sort();
     expect(wer).toEqual(["administrator", "einsatzleiter", "geschaeftsfuehrung", "teamleiter", "verwaltung"]);
     const z = (await q("select scharf from public.app_state_lesematrix where grundschluessel = '#gesundheitsdateien'"))[0];
-    expect(z.scharf).toBe(false);
+    expect(z.scharf).toBe(true);
   });
 
   it("④ le Mitarbeiter ne lit aucune ligne personnelle entière ; sa part sans collègue", async () => {
@@ -386,10 +417,10 @@ describe("W4 · les 16 rôles contre Release 3.1", () => {
     expect(durch).toEqual([]);
   });
 
-  it("A2 · mesuré : les 15 profils lisent state:fuelreq entier", () => {
-    expect(dispoMit("state:fuelreq")).toEqual(ALLE_PROFILE);
+  it("A2 · mesuré : state:fuelreq entier pour master/chefin/kraftstoff/lohn seuls, les autres par projection (040770)", () => {
+    expect(dispoMit("state:fuelreq")).toEqual(["master", "chefin", "kraftstoff", "lohn"]);
   });
-  it.fails("A2 · hoch : Lohnabzüge € je Person (state:fuelreq) nur master/chefin/lohn/kraftstoff", async () => {
+  it("A2 · hoch : Lohnabzüge € je Person (state:fuelreq) nur master/chefin/lohn/kraftstoff", async () => {
     const sehen = [];
     for (const d of ALLE_PROFILE.filter((x) => ![...LOHN_JE_PERSON, "kraftstoff"].includes(x))) {
       const v = await liestZeile(d, "state:fuelreq");
@@ -398,7 +429,18 @@ describe("W4 · les 16 rôles contre Release 3.1", () => {
     expect(sehen).toEqual([]);
   });
 
-  it.fails("A3 · hoch : der Mitarbeiter liest keine Anträge (Krank, Vorschuss) der Kollegen", async () => {
+  // 27.10.2026 — reste de A2 mesuré sur fix/r31-stammdaten-pin (63f96c63b) : le solde par personne.
+  it("A2b · hoch : Kraftstoff-Konten (Saldo € je Person) nur master/chefin/lohn/kraftstoff", async () => {
+    const sehen = [];
+    for (const d of ALLE_PROFILE.filter((x) => ![...LOHN_JE_PERSON, "kraftstoff"].includes(x))) {
+      let v = await liestZeile(d, "state:fuelreq");
+      if (!v) { const r = await als(KONTO[d], () => q("select public.app_state_eigen_lesen($1) r", ["state:fuelreq"])); v = r[0].r && JSON.parse(r[0].r.value); }
+      if (v && v.konten && Object.values(v.konten).some((k) => k && k.saldo != null)) sehen.push(d);
+    }
+    expect(sehen).toEqual([]);
+  });
+
+  it("A3 · hoch : der Mitarbeiter liest keine Anträge (Krank, Vorschuss) der Kollegen", async () => {
     const a = await liestZeile("mitarbeiter", "state:antraege");
     const s = await liestZeile("mitarbeiter", "state:sonstige_antraege");
     expect(JSON.stringify([a, s])).not.toMatch(/ma-2|Bert/);
@@ -409,29 +451,29 @@ describe("W4 · les 16 rôles contre Release 3.1", () => {
       "state:verwaltung": ["dokumente", "schulungen", "urlaubverw", "psakleidung", "kosten", "medizinisch", "stamm"] };
     const ohne = [];
     for (const [k, views] of Object.entries(BEDARF))
-      for (const d of dispoMit(k)) if (!views.some((v) => DISPO_ALLOW[d].includes(v))) ohne.push(`${d}:${k}`);
+      for (const d of dispoMit(k)) if (!views.some((v) => menueVon(d).includes(v))) ohne.push(`${d}:${k}`);
     expect(ohne).toEqual([]);
   });
 
-  it.fails("A5 · mittel : Stundensätze je Person nur master/chefin/lohn (qm, einsatzleiter)", () => {
+  it("A5 · mittel : Stundensätze je Person nur master/chefin/lohn (qm, einsatzleiter)", () => {
     expect(dispoMit("state:lohnsaetze")).toEqual(LOHN_JE_PERSON);
     expect(dispoMit("state:lohnkonditionen")).toEqual(LOHN_JE_PERSON);
   });
 
-  it("A6 · mesuré : qm manque exactement quatre droits que les 14 autres ont", () => {
+  it("A6 · mesuré : qm manque exactement quatre ÉCRITURES que les 14 autres ont (voulu, Wortlaut 287)", () => {
     const andere = ALLE_PROFILE.filter((d) => d !== "qm").map((d) => M.rechte[srv(d)]);
     const gemein = [...andere[0]].filter((p) => andere.every((s) => s.has(p)));
     expect(gemein.filter((p) => !hat("qm", p)).sort()).toEqual(A6_QM_FEHLT);
   });
-  it.fails("A6 · mittel : qm hat plan.select, mitarbeiter.select, dokumentation.select/.write", () => {
-    for (const p of A6_QM_FEHLT) expect(hat("qm", p), p).toBe(true);
+  it("A6 · mittel : qm hat plan.select, mitarbeiter.select, dokumentation.select (.write : QM liest nur)", () => {
+    for (const p of A6_QM_LESEN) expect(hat("qm", p), p).toBe(true);
   });
 
   it.fails("A8 · niedrig : der Mitarbeiter liest Journal, Stammdaten, Erlöse nicht ganz (désarmé)", () => {
     for (const k of ["state:eventlog", "app:stammdaten", "state:finanzen"]) expect(M.lesbar.mitarbeiter[k], k).toBe(false);
   });
 
-  it.fails("A9 · niedrig : rolle_v2 kennt die 15 Profile", async () => {
+  it("A9 · niedrig : rolle_v2 kennt die 15 Profile", async () => {
     for (const d of ALLE_PROFILE) expect((await q("select public.rolle_v2($1) r", [d]))[0].r, d).toBe(srv(d));
   });
 
@@ -440,11 +482,11 @@ describe("W4 · les 16 rôles contre Release 3.1", () => {
   });
 
   // 27.10.2026 — SOLL du Inhaber (document, section 7).
-  it.fails("S1 · Administrator hat alle Rechte (3.1 : lohnklaerung.antworten, material.status, personalkosten.select fehlen)", () => {
+  it("S1 · Administrator hat alle Rechte (3.1 : lohnklaerung.antworten, material.status, personalkosten.select fehlten)", () => {
     const alle = new Set(Object.values(M.rechte).flatMap((s) => [...s]));
     expect([...alle].filter((p) => !hat("master", p)).sort()).toEqual([]);
   });
-  it.fails("S2 · QM sieht alle Menüs (3.1 : 35 von 68)", () => {
-    expect(DISPO_ALLOW.master.filter((v) => !DISPO_ALLOW.qm.includes(v))).toEqual([]);
+  it("S2 · QM sieht alle Menüs (3.1 : 35 von 68 ; 3.2 : 68, nur lesend)", () => {
+    expect(menueVon("master").filter((v) => !menueVon("qm").includes(v))).toEqual([]);
   });
 });

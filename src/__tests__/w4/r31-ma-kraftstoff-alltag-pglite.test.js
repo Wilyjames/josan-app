@@ -133,8 +133,12 @@ describe("R3.1 · MA Kraftstoff-Alltag : Anfrage → Beleg mit Foto → Zuordnun
     await roh("insert into public.app_state (key, value, version) values ('state:brett', $1, 1) on conflict (key) do update set value = excluded.value",
       [JSON.stringify([{ id: "alt-1", titel: "Altes Brett", text: "x", datum: "2026-01-01" }])]);
     const { anschlaegeRepository: AN } = await import("../../modules/anschlaege/repository.js");
+    const { brettMigrationErlaubt } = await import("../../modules/anschlaege/logic.js");
+    // le geste de bootVorab (legacy/App.jsx), mot pour mot : la question est posée CHEZ L'APPELANT
+    const src = fs.readFileSync("src/legacy/App.jsx", "utf8");
+    expect(src).toContain("mig:()=>(brettMigrationErlaubt(verlaufAkteur())?anschlaegeRepository.migriereVomLegacy():Promise.resolve({migriert:0}))");
     G.protokoll.length = 0;
-    const r = await AN.migriereVomLegacy();
+    const r = await (brettMigrationErlaubt(V.verlaufAkteur()) ? AN.migriereVomLegacy() : Promise.resolve({ migriert: 0 }));
     expect(r.migriert).toBe(0);
     expect(G.protokoll.filter((p) => p.status >= 400)).toEqual([]);
     expect(await voll("state:anschlaege")).toBeNull();

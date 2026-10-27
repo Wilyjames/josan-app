@@ -1174,7 +1174,8 @@ const absKey=(name,d)=>`${clean(name)}|${isoDay(d)}`;
 // presente. Les deux bornes se lisent donc en jour LOCAL (`tagStart`), comme
 // partout ailleurs dans la maison, et la boucle marche de minuit a minuit.
 export function buildAbsences(antraege){const map=new Map();
-  antraege.filter(a=>(a.typ==="urlaub"||a.typ==="krank")&&abwesenheitInKraft(a)&&a.von).forEach(a=>{
+  // 27.10.2026 — « abwesend » : le Krank d'un collègue tel que le serveur le montre sans personal.gesundheit_lesen (W4 RLS-Lesen 040770).
+  antraege.filter(a=>(a.typ==="urlaub"||a.typ==="krank"||a.typ==="abwesend")&&abwesenheitInKraft(a)&&a.von).forEach(a=>{
     const s=tagStart(a.von),e=tagStart(a.bis||a.von);
     if(!s||!e)return;
     for(let d=new Date(s);d<=e;d.setDate(d.getDate()+1))map.set(absKey(a.name,d),a.typ==="krank"?"Krank":(a.art||"Abwesend"));});

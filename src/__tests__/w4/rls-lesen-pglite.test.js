@@ -3,7 +3,8 @@
 //  personnelles, par la porte REST (rôle authenticated, RLS active).
 //  Migrations 20261027040010 … 040300. Le banc mesure D'ABORD l'état d'avant
 //  (le Mitarbeiter lit tout : le rouge), puis pose les quatre fichiers :
-//   ① les quinze profils Dispo lisent toujours les quatre clés ENTIÈRES ;
+//   ① les quinze profils Dispo lisent toujours les quatre clés ENTIÈRES
+//     (fuelreq : par leur part depuis 040780, sans les € des autres) ;
 //   ② le Mitarbeiter ne lit plus la ligne, et sa part par
 //     app_state_eigen_lesen — rien d'un collègue (ni id, ni nom) ;
 //   ③ il écrit sa part par app_state_eigen_schreiben : ce qu'il ne voit pas
@@ -144,7 +145,17 @@ describe("W4 · lecture des clés personnelles", () => {
   });
 
   it("① les quinze profils Dispo lisent toujours les quatre clés entières", async () => {
-    for (const d of DISPO) for (const k of SCHLUESSEL) expect(await liest(DU[d], k), `${d} ${k}`).toBe(true);
+    // 27.10.2026 (040780) — state:fuelreq : la ligne au Leitstand et à la paie ;
+    // les autres profils la lisent entière par leur part (ganz_mit), sans les € des autres.
+    const LEITSTAND = ["master", "chefin", "kraftstoff", "lohn"];
+    for (const d of DISPO) for (const k of SCHLUESSEL) {
+      expect(await liest(DU[d], k), `${d} ${k}`).toBe(k !== "state:fuelreq" || LEITSTAND.includes(d));
+    }
+    const voll = WERTE["state:fuelreq"];
+    for (const d of DISPO.filter((x) => !LEITSTAND.includes(x))) {
+      const v = (await eigen(DU[d], "state:fuelreq")).value;
+      for (const t of ["anfragen", "transaktionen", "belege", "chats"]) expect(v[t], `${d} ${t}`).toEqual(voll[t]);
+    }
   });
 
   it("② le Mitarbeiter ne lit plus la ligne ; sa part ne porte rien d'un collègue", async () => {
