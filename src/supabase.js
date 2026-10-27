@@ -778,3 +778,35 @@ SUPABASE_SPEICHER.getPraefixMit = async function getPraefixMitMarken(praefix, je
     nach = roh[roh.length - 1].key;
   }
 };
+
+// ============================================================
+//  R3.3 · PERF P3 (27.10.2026) — UNE FICHE S'ÉCRIT SEULE.
+//  `storage.sSet(clé, liste, { dok })` passe ici quand UNE fiche de la liste
+//  change (lib/dokument/ablage.js). Le serveur la pose à sa place par
+//  `dokument_setzen` (migration 20261029160200 : SECURITY INVOKER, même RLS,
+//  même compare-and-swap sur la version lue) : 8,7 Ko montent au lieu de la
+//  liste entière, et le miroir range ce seul document.
+//  La clé entière (`set`, ci-dessus) reste le chemin dès que la porte ne
+//  s'applique pas : clé lue en part, version inconnue, clé jamais lue, autre
+//  clé, porte absente (PGRST202/404) — et sur un refus « kollision » de la
+//  porte, que `set` rejoue et NOMME comme aujourd'hui (collision ou refus
+//  de la RLS, lib/nullZeilenRefus.js). Démo et hors ligne n'arrivent jamais
+//  ici : storage.js écrit la mémoire, la file rejoue la clé entière.
+// ============================================================
+const DOK_TEIL_SCHLUESSEL = /^(demo:)?state:dokumente$/;
+let dokTeilTuerFehlt = false;
+SUPABASE_SPEICHER.setTeil = async function setTeil(key, value, erwartung, teil) {
+  const passt = !dokTeilTuerFehlt && DOK_TEIL_SCHLUESSEL.test(key) && teil && teil.dok && typeof teil.dok === "object"
+    && typeof teil.dok.id === "string" && teil.dok.id && versionSpalteDa === true
+    && erwartung && erwartung.da && erwartung.v != null && !eigenGelesen.hat(aktuellesKonto, key);
+  if (passt) {
+    const { data, error, status } = await supabase.rpc("dokument_setzen", { p_key: key, p_dok: teil.dok, p_version: erwartung.v });
+    if (!error && data && data.ok) return { version: data.version };
+    if (error && (error.code === "PGRST202" || error.code === "42883" || status === 404)) dokTeilTuerFehlt = true;
+    else if (error) throw mitStatus(error, status);
+    // « kollision » (ou ligne cachée par la RLS) : la clé entière rejoue et nomme le cas.
+  }
+  return SUPABASE_SPEICHER.set(key, value, erwartung);
+};
+/** Banc : la porte comme au premier appel. */
+export function _dokTeilFuerBank() { dokTeilTuerFehlt = false; }

@@ -29,7 +29,7 @@
 //  vrac) et `rueckgabeEntscheiden` (la seule porte qui décharge un homme du
 //  matériel qu'il porte).
 // ============================================================
-import { sGet, sSet, sSeriell, DEMO, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet as sSetRoh, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis, verlaufAkteur, akteurPerson } from "../../lib/verlauf.js";
@@ -44,7 +44,7 @@ import { berlinTag } from "../../lib/dates.js";
 // surcharge de la direction comprise), le MOIS CLOS (abschlussRepository), le
 // MOTIF (Pflicht). Elles arrivent ensemble parce qu'elles protègent la même
 // chose : une pièce qui porte de l'argent ne se corrige pas en silence.
-import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
+import { darfSchreiben } from "../../lib/roles.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle, einheitSaldo, stornoStand, entlasteteTraeger } from "./logic.js";
 // 30.09.2026 · F1 (update 12) — LE JUGE DE LA CONSOMMATION EST PUR, ET IL
@@ -122,7 +122,7 @@ const uid = () =>
 // SORTIE. Or rien n'est sorti — c'est précisément le fait signalé. L'y poser
 // gonflerait « draußen » d'un matériel que personne n'a reçu.
 const LEER = { inventar: [], bewegungen: [], rueckgaben: [], verbrauch: [], nichtErhalten: [], vorschlagEntscheidungen: {}, qrEinzelKategorien: {}, audit: [], geloeschteStammdaten: [] };
-const norm = (s) => ({ ...LEER, ...(s || {}),
+const norm = (s) => mitStammdaten({ ...LEER, ...(s || {}),   // R33 : der Stammdaten-Katalog wird abgeleitet, nie beim Lesen geschrieben (uebersicht)
   // 01.10.2026 · décision 38 — `verbrauchSaldo` est une LECTURE attachée par
   // `uebersicht`, jamais une donnée : retiré ici s'il a été écrit par mégarde.
   inventar: ((s && s.inventar) || []).map(ohneVerbrauchSaldo), bewegungen: (s && s.bewegungen) || [],
@@ -280,7 +280,7 @@ const mitStammdaten = (S) => {
   const nachName = new Set((S.inventar || []).map((a) => normName(a.name)));
   const fehlend = MATERIAL_STAMMDATEN
     .filter((d) => !geloescht.has(d.id) && !nachId.has(d.id) && !nachName.has(normName(d.name)))
-    .map((d) => ({ ...d, createdAt: new Date().toISOString() }));
+    .map((d) => abgeleitet({ ...d, createdAt: new Date().toISOString() }));   // R33 : gemerkt, damit eine Schreibung ihn nur mitnimmt, wenn die Geste ihn berührt
   return fehlend.length ? { ...S, inventar: [...(S.inventar || []), ...fehlend] } : S;
 };
 
@@ -300,31 +300,31 @@ const kv = {
     // semis écrit hors file, puis écrasé par la porte qui avait lu avant lui.
     // Le semis entre donc dans la file, et il RELIT DEDANS : la file ne sert à
     // rien si l'on y porte l'instantané d'avant (storage.js:1506).
-    let S = norm(await sGet(MATERIAL_KEY, null));
-    if (mitStammdaten(S) !== S) {
-      // TRAIN 2 (17.10.2026, Wilfrid : « une porte qui écrit demande un
-      // droit ») — LE SEMIS EST UNE ÉCRITURE, ET ELLE DEMANDE LE DROIT DU
-      // DOMAINE. L'acteur vient de la session (`verlaufAkteur`, le seul
-      // endroit qu'une porte de lecture peut lire sans changer tous ses
-      // appelants), et le droit se lit À CHAQUE APPEL sur la matrice du
-      // jour (`schreibRechteAktuell`, surcharges comprises) — jamais une
-      // liste recopiée. La mesure du 15.10 reste la loi : `qm` VOIT
-      // `material` sans l'écrire, donc un lecteur SANS droit
-      // reçoit la MÊME vue, DÉRIVÉE en mémoire, sans persister — son écran
-      // reste plein, et le magasin n'est écrit que par un ayant droit. Le
-      // semis persisté garde la file (`sSeriell`) et relit dedans.
-      const akteur = verlaufAkteur();
-      if (darfSchreiben("material", clean(akteur && akteur.drole), schreibRechteAktuell())) {
-        S = await sSeriell(MATERIAL_KEY, async () => {
-          const frisch = norm(await sGet(MATERIAL_KEY, null));
-          const gesaet = mitStammdaten(frisch);
-          if (gesaet !== frisch) await sSet(MATERIAL_KEY, gesaet);
-          return gesaet;
-        });
-      } else {
-        S = mitStammdaten(S);
-      }
-    }
+    // R33 · 27.10.2026 (Koordinator, Sicherheitslücke state:material) — DIE
+    // LESUNG SCHREIBT NICHT MEHR. Der Semis der Stammdaten war die einzige
+    // Schreibung einer als `nurLesen` erklärten Tür ; deshalb blieb
+    // state:material außerhalb der Schreibmatrix (BUGS-947 L15). Er wird jetzt
+    // in `norm` ABGELEITET — für diese Lesung UND für jede Schreib-Tür, die
+    // das Magasin über `norm` liest. Persistiert wird der Katalog nur noch mit
+    // einer ECHTEN Geste, die ihn mitschreibt (Recht, Datei, Verlauf der
+    // Tür). Wer liest — qm, Teamleiter, ein Schreiber — sieht dieselbe volle
+    // Liste, und das Magasin bleibt unberührt. Der alte Weg (TRAIN 2,
+    // 17.10.2026 : Semis in der Datei, nur unter darfSchreiben) entfällt mit
+    // ihm : es gibt nichts mehr zu schreiben. Die Messung von BUGS-947 L06
+    // (« 23 vs 1 ») kann nicht mehr entstehen, weil diese Tür nicht schreibt.
+    //
+    //
+    //
+    //
+    //
+    //
+    //
+    //
+    //
+    //
+    //
+    //
+    const S = norm(await sGet(MATERIAL_KEY, null));
     const neu = S;
     // 01.10.2026 · DÉCISION 38 — APRÈS l'écriture, jamais avant : chaque fiche
     // consommable reçoit le solde de ses Verbrauch confirmés, pour que les
@@ -3028,4 +3028,26 @@ async function defektErledigenRoh({ artikelId, menge, art, grund, wer = null, no
       wert: art === "verschrottet" ? Math.round((zahl(artikel.preis) || 0) * m * 100) / 100 : 0 } });
   try { queryClient.invalidateQueries({ queryKey: ["material"] }); } catch { /* hors React */ }
   return neu;
+}
+
+// ============================================================
+//  R33 · 27.10.2026 — DER ABGELEITETE KATALOG GEHT NUR MIT EINER GESTE IN DAS
+//  MAGASIN. `norm` leitet die fehlenden Stammdaten-Artikel ab (siehe
+//  `uebersicht`) ; ohne diese Schranke würde JEDE Schreibung den ganzen Katalog
+//  mitschreiben. Ein abgeleiteter Artikel wird nur persistiert, wenn die Geste
+//  ihn VERÄNDERT hat (neues Objekt — die Türen kopieren, was sie ändern) oder
+//  ein Datensatz der Geste auf ihn zeigt (Bewegung, Rückgabe, Verbrauch,
+//  Nicht-erhalten). Am Dateiende : die Datei wird nach Zeilen zitiert.
+// ============================================================
+const ABGELEITET = new WeakSet();
+function abgeleitet(a) { ABGELEITET.add(a); return a; }
+function ohneUnberuehrtenKatalog(v) {
+  if (!v || !Array.isArray(v.inventar) || !v.inventar.some((a) => ABGELEITET.has(a))) return v;
+  const benutzt = new Set();
+  for (const feld of ["bewegungen", "rueckgaben", "verbrauch", "nichtErhalten"])
+    for (const x of (Array.isArray(v[feld]) ? v[feld] : [])) if (x && x.artikelId) benutzt.add(x.artikelId);
+  return { ...v, inventar: v.inventar.filter((a) => !ABGELEITET.has(a) || benutzt.has(a.id)) };
+}
+function sSet(key, wert, ...rest) {
+  return sSetRoh(key, key === MATERIAL_KEY ? ohneUnberuehrtenKatalog(wert) : wert, ...rest);
 }

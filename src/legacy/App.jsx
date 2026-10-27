@@ -139,7 +139,7 @@ import { anzeigeDokumente } from "../lib/unterwegs-mappe.js"; import { nachweisS
 //  qui perd la Schicht entre deux états d'une cellule ; `empfaengerSpur` écrit
 //  la ligne de Verlauf ; `entzugGrund` donne au retiré son motif.
 // ============================================================
-import { effektivePerson, empfaengerWechsel, empfaengerSpur, entzugGrund }
+import { effektivePerson, empfaengerWechsel, empfaengerSpur, entzugGrund, bestaetigteDerSchicht, zwillingNeuBestaetigen }
   from "../modules/einsatzsteuerung/personen.js";
 //  W3 (clause 241 ③) : le champ des noms PROPOSE au lieu de refuser. Il tient
 //  la frappe lui-même (la loi d'écho de StabilesFeld), ne pose que des valeurs
@@ -8901,11 +8901,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const jetzt=zwillingFoto(bl.kaesten,bl.d);
     const alle=new Set([...Object.keys(bl.seit||{}),...Object.keys(jetzt)]);
     const betroffen=new Map();
-    alle.forEach(k=>{const av=(bl.seit||{})[k]||null,ap=jetzt[k]||null;
-      if(JSON.stringify(av)===JSON.stringify(ap))return;
-      const teile=k.split("|");const bi=Number(teile[0]);const t2=Number(teile[2]);
+    // 27.10.2026 R3.3 : nur wer die Zelle JETZT traegt, muss neu bestaetigen — der Entfernte nicht (personen.js).
+    void alle;zwillingNeuBestaetigen(bl.seit,jetzt).forEach((o,id)=>{const bi=o.block,t2=o.tag;
+      // (Die Entfernten bekommen ihren Rueckzug ueber setP -> meldeEntfernt.)
       const bst=clean(((week.blocks[bi]||{}).titles||[]).find(Boolean))||"—";
-      [av,ap].forEach(x=>{if(x&&x.maId&&!betroffen.has(x.maId))betroffen.set(x.maId,{baustelle:bst,block:bi,tag:t2});});});
+      betroffen.set(id,{baustelle:bst,block:bi,tag:t2});});
     betroffen.forEach((ctx,id)=>{notificationsRepository.sende(
       schichtAenderungNotif(id,ctx.baustelle,{wi,weekTag:week.tag,block:ctx.block,tag:ctx.tag}))
       .catch(e=>console.warn("[plan] zwilling fertig",e));});
@@ -9079,10 +9079,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // changement du même jour n'en laissait pas davantage. n°158 et la décision
   // 38 du 06.09 ne connaissent pas cette exception. La décision est dans
   // `schichtAenderungsPlan` (modules/verlauf/schichtZeit.js), avec son banc.
-  const meldeAenderung=(bi,d,aenderung=null)=>{
+  const meldeAenderung=(bi,d,aenderung=null,ohnePi=null)=>{
     const key=`${week.tag}:${bi}:${d}`;
-    const eins=weekEinsaetze(week).filter(e=>e.block===bi&&e.tag===d);
-    const betroffen=eins.filter(e=>{const s=best.statusMap.get(e.id);return s&&(s.st==="bestaetigt"||s.st==="geaendert");});
+    const eins=weekEinsaetze(week);   // 27.10.2026 R3.3 : ohnePi = die Zeile, die gerade geloescht wird (personen.js)
+    const betroffen=bestaetigteDerSchicht(eins,best.statusMap,{block:bi,tag:d,ohnePi});
     const {glocke,verlauf}=schichtAenderungsPlan({fakt:aenderung,bestaetigte:betroffen.length,
       schonGeglockt:aendNotifiziert.current.has(key)});
     if(!glocke&&!verlauf)return;
@@ -9467,7 +9467,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       zeileGrund=String(a.text||"").trim();
       if(!zeileGrund)return;
     }
-    tageMitName.forEach(d=>{try{meldeAenderung(bi,d);}catch(err){console.warn("[plan] Änderungs-Notif",err);}});
+    tageMitName.forEach(d=>{try{const eff=effektivePerson(row.perDay[d],data.stammdaten);meldeEntfernt(bi,pi,d,eff.name,eff.maId);meldeAenderung(bi,d,null,pi);}catch(err){console.warn("[plan] Änderungs-Notif",err);}});   // 27.10.2026 R3.3 : die geloeschte Zeile verliert ihre Glocken und bekommt kein « neu bestätigen »
     mut(w=>{w.blocks[bi].pers.splice(pi,1);});
     logEreignis({domaene:"plan",aktion:"personenzeile_geloescht",ref:week.tag,vorher:namen.join(", ")||null,nachher:null,
       details:{bi,pi,grund:zeileGrund}}).catch(()=>{});
