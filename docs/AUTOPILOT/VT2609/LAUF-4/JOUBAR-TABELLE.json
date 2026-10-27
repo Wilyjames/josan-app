@@ -7,24 +7,24 @@
   "wintertage": 7
  },
  "hinweis": "sans --banc-anker, les ancres ne sont pas confrontées : elles se mesurent à l'écran",
- "gemessenAm": "2026-10-27T15:20:44.962Z",
- "kopf": "da14cb8569aa22516f4f65ccaf2a74fbb506e4a7",
+ "gemessenAm": "2026-10-27T15:56:35.715Z",
+ "kopf": "72af7cc6ea183498df775dadc70b08165a08f6b8",
  "sockel": null,
- "ligneEtat": "4418 des 7381 gestes jouables, 59,9 %, socle da14cb8569aa22516f4f65ccaf2a74fbb506e4a7",
+ "ligneEtat": "4418 des 7393 gestes jouables, 59,8 %, socle 72af7cc6ea183498df775dadc70b08165a08f6b8",
  "synthese": {
-  "text": "jouables 4418/7381 (59,9 %), à blanc 447 de plus (recette à écrire), écartés 1385, fautifs 1578, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
-  "gesamt": 7381,
+  "text": "jouables 4418/7393 (59,8 %), à blanc 447 de plus (recette à écrire), écartés 1397, fautifs 1578, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
+  "gesamt": 7393,
   "spielbar": 4418,
-  "prozent": 59.9,
+  "prozent": 59.8,
   "nurTrocken": 447,
-  "ausgeschlossen": 1385,
+  "ausgeschlossen": 1397,
   "fehlerhaft": 1578,
   "schema": 0,
   "ordnung": 0,
   "tageGesamt": 28,
   "tageFertig": 13,
   "tageLeer": 0,
-  "gestenGelesen": 7381,
+  "gestenGelesen": 7393,
   "ursachen": {
    "aucune recette": 972,
    "essai interdit sans ancre": 545,
@@ -860,9 +860,9 @@
     "ursachen": {}
    },
    "kontrolle": {
-    "gesamt": 3270,
+    "gesamt": 3282,
     "spielbar": 1484,
-    "ausgeschlossen": 208,
+    "ausgeschlossen": 220,
     "fehlerhaft": 1578,
     "nurTrocken": 447,
     "schema": 0,
@@ -1078,9 +1078,9 @@
  "tage": [
   {
    "tag": "2026-11-26",
-   "gesamt": 1005,
+   "gesamt": 1007,
    "spielbar": 444,
-   "ausgeschlossen": 260,
+   "ausgeschlossen": 262,
    "fehlerhaft": 301,
    "nurTrocken": 85,
    "schema": 0,
@@ -1112,9 +1112,9 @@
      "ursachen": {}
     },
     "kontrolle": {
-     "gesamt": 641,
+     "gesamt": 643,
      "spielbar": 288,
-     "ausgeschlossen": 52,
+     "ausgeschlossen": 54,
      "fehlerhaft": 301,
      "nurTrocken": 85,
      "schema": 0,
@@ -1202,9 +1202,9 @@
   },
   {
    "tag": "2026-11-28",
-   "gesamt": 836,
+   "gesamt": 842,
    "spielbar": 342,
-   "ausgeschlossen": 219,
+   "ausgeschlossen": 225,
    "fehlerhaft": 275,
    "nurTrocken": 75,
    "schema": 0,
@@ -1235,9 +1235,9 @@
      "ursachen": {}
     },
     "kontrolle": {
-     "gesamt": 479,
+     "gesamt": 485,
      "spielbar": 169,
-     "ausgeschlossen": 35,
+     "ausgeschlossen": 41,
      "fehlerhaft": 275,
      "nurTrocken": 75,
      "schema": 0,
@@ -1552,9 +1552,9 @@
   },
   {
    "tag": "2026-12-04",
-   "gesamt": 553,
+   "gesamt": 555,
    "spielbar": 309,
-   "ausgeschlossen": 26,
+   "ausgeschlossen": 28,
    "fehlerhaft": 218,
    "nurTrocken": 98,
    "schema": 0,
@@ -1583,9 +1583,9 @@
      "ursachen": {}
     },
     "kontrolle": {
-     "gesamt": 413,
+     "gesamt": 415,
      "spielbar": 171,
-     "ausgeschlossen": 24,
+     "ausgeschlossen": 26,
      "fehlerhaft": 218,
      "nurTrocken": 98,
      "schema": 0,
@@ -1721,9 +1721,9 @@
   },
   {
    "tag": "2026-12-07",
-   "gesamt": 238,
+   "gesamt": 240,
    "spielbar": 187,
-   "ausgeschlossen": 9,
+   "ausgeschlossen": 11,
    "fehlerhaft": 42,
    "nurTrocken": 3,
    "schema": 0,
@@ -1752,9 +1752,9 @@
      "ursachen": {}
     },
     "kontrolle": {
-     "gesamt": 111,
+     "gesamt": 113,
      "spielbar": 62,
-     "ausgeschlossen": 7,
+     "ausgeschlossen": 9,
      "fehlerhaft": 42,
      "nurTrocken": 3,
      "schema": 0,
