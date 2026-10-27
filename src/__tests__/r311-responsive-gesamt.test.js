@@ -95,6 +95,10 @@ describe("(b)-(e) die gemessenen Befunde", () => {
     expect(R).toMatch(/max-width:620px\)\{\s*\.wm-band-tun>\.wm-schicht-tuer\{flex:1 1 100%\}/);
   });
 
+  it("(d2) die Kontakt-Knöpfe sind am Telefon 44 px breit, nicht nur hoch", () => {
+    expect(R).toMatch(/max-width:820px\)\{\s*\.ca-btn\{min-width:44px/);
+  });
+
   it("(d2) 44 px am Touch-Gerät auch über 620 px", () => {
     expect(R).toMatch(/@media \(pointer:coarse\) and \(min-width:621px\)\{[^}]*min-height:44px/);
   });

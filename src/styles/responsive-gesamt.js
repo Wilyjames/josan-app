@@ -249,6 +249,12 @@ export const CSS_RESPONSIVE_GESAMT = `
  :is(.content,.macontent,.modal) .linkbtn{display:inline-flex;align-items:center;justify-content:center}
  :is(.content,.macontent,.modal) :is(.jd-g,.ja-chip){display:inline-flex;align-items:center}
 }
+/* Die Kontakt-Knöpfe (✉ Mail, Telefon) der Material-QR-Verfolgung :
+   .ca-btn.ca-sm bekam unter 820 px die Höhe (--tap), nicht die Breite —
+   gemessen 27 × 44 px bei 360 px (Rollen material, teamleiter). */
+@media (max-width:820px){
+ .ca-btn{min-width:44px;justify-content:center}
+}
 /* ---- fin (d2) ---- */
 
 /* ============================================================
