@@ -93,6 +93,47 @@ const FAELLE = [
     pruefe: async () => expect(await eins("select baustelle, ausgegangen, schluessel from public.akten where nummer = 'AKTE-2026-0002'"))
       .toMatchObject({ baustelle: "Y", ausgegangen: true, schluessel: [] }),
   },
+  {
+    dom: "qualis", key: "state:qualis", tabelle: "ma_kv_qualis",
+    a: [{ id: "q1", maId: "ma1", name: "SAKRA", ablauf: "2027-01-01", fileId: "f" }, { id: "q2", maId: "ma2", name: "Sipo" }],
+    b: [{ id: "q1", maId: "ma1", name: "SAKRA", ablauf: "2028-01-01", fileId: "f" }],
+    n: [2, 1], spalte: ["ablauf", "2027-01-01"],
+  },
+  {
+    dom: "psaq", key: "state:psaq", tabelle: "psa_quittungen",
+    zaehle: "select count(*)::int n from public.psa_quittungen where daten is not null",
+    a: { "19.10-25.10.26_8_1_1": { ts: "2026-10-20T07:00:00Z", name: "A" }, "19.10-25.10.26_8_1_2": { ts: "kein Datum", name: "B" } },
+    b: { "19.10-25.10.26_8_1_1": { ts: "2026-10-20T07:05:00Z", name: "A" } },
+    n: [2, 1],
+    pruefe: async () => {
+      const z = await eins("select bestaetigt_name, bestaetigt_am from public.psa_quittungen where einsatz_ref = '19.10-25.10.26_8_1_1'");
+      expect(z.bestaetigt_name).toBe("A");
+      expect(new Date(z.bestaetigt_am).toISOString()).toBe("2026-10-20T07:00:00.000Z");
+    },
+  },
+  {
+    dom: "wa", key: "state:wa", tabelle: "wochenplan_versand",
+    zaehle: "select count(*)::int n from public.wochenplan_versand where daten is not null",
+    a: { "19.10-25.10.26_anna probe": "2026-10-18T10:00:00Z", "19.10-25.10.26_bert probe": "2026-10-18T10:01:00Z" },
+    b: { "19.10-25.10.26_anna probe": "2026-10-19T10:00:00Z" },
+    n: [2, 1],
+    pruefe: async () => expect(await eins("select kanal, name_schluessel from public.wochenplan_versand where woche_tag = '19.10-25.10.26' order by 2 limit 1"))
+      .toMatchObject({ kanal: "whatsapp", name_schluessel: "anna probe" }),
+  },
+  {
+    dom: "notifstatus", key: "state:notifstatus", tabelle: "notification_quittungen",
+    zaehle: "select count(*)::int n from public.notification_quittungen where daten is not null",
+    a: { "ma:1": { n1: { g: "2026-10-27T08:00:00Z" } }, "dispo:master": { n1: { g: "2026-10-27T08:00:00Z", b: "2026-10-27T08:10:00Z" } },
+      altes: { g: "2026-10-01T00:00:00Z" } },
+    b: { "ma:1": { n1: { g: "2026-10-27T08:00:00Z", b: "2026-10-27T09:00:00Z" } } },
+    n: [3, 1],
+    pruefe: async () => {
+      const z = await eins("select bestaetigt_am from public.notification_quittungen where leser = 'dispo:master' and notif_source_id = 'n1'");
+      expect(new Date(z.bestaetigt_am).toISOString()).toBe("2026-10-27T08:10:00.000Z");
+      expect((await eins("select count(*)::int n from public.notification_quittungen where leser = 'global' and notif_source_id = 'altes'")).n).toBe(1);
+      expect((await eins("select count(*)::int n from public.notifications")).n).toBe(0);
+    },
+  },
 ];
 
 const zeilen = async (f) => (await eins(f.zaehle || `select count(*)::int n from public.${f.tabelle} where quelle = $1`,
@@ -188,6 +229,19 @@ describe("Plan KV · lot 4 · le déclencheur", () => {
       expect(when, f.dom).toContain(`'${p}'`);
     }
     expect(when).not.toMatch(/kv_spiegel_an|\(\s*new\.key\s*\)/);
+  });
+
+  it("une table déjà là : le miroir n'efface jamais une ligne posée par une autre voie", async () => {
+    await db.query("insert into public.psa_quittungen (einsatz_ref, bestaetigt_name) values ('hand-1', 'Hand')");
+    await db.query("insert into public.akten (nummer, baustelle) values ('AKTE-2026-0999', 'Hand')");
+    for (const d of ["psaq", "akten"]) {
+      const p = (await eins("select public.kv_spiegel_angleichen($1, true) r", [d])).r.paritaet;
+      expect(p).toMatchObject({ andere_quelle: 1, ueberzaehlig: 0, fehlt: 0 });
+    }
+    await kv("state:psaq", {});
+    await kv("state:akten", { eintraege: [] });
+    expect((await eins("select count(*)::int n from public.psa_quittungen where einsatz_ref = 'hand-1'")).n).toBe(1);
+    expect((await eins("select count(*)::int n from public.akten where nummer = 'AKTE-2026-0999'")).n).toBe(1);
   });
 
   it("une clé effacée du KV emporte ses lignes", async () => {

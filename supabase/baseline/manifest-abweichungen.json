@@ -374,9 +374,61 @@
       "funktion:kvs_akten(p_alt text, p_neu text, p_version bigint, p_key text)",
       "funktion:kvs_akten_paritaet()",
       "koerper:kvs_akten(p_alt text, p_neu text, p_version bigint, p_key text)",
-      "koerper:kvs_akten_paritaet()",
+      "koerper:kvs_akten_paritaet()"
+    ],
+    "20261027010500": [
+      "constraint:ma_kv_qualis.ma_kv_qualis_pkey",
+      "funktion:kvs_qualis(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_qualis_paritaet()",
+      "index:ma_kv_qualis_ma_idx",
+      "index:ma_kv_qualis_pkey",
+      "koerper:kvs_qualis(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_qualis_paritaet()",
+      "policy:ma_kv_qualis.ma_kv_qualis_lesen",
+      "recht:ma_kv_qualis anon",
+      "recht:ma_kv_qualis authenticated",
+      "recht:ma_kv_qualis service_role",
+      "spalte:ma_kv_qualis.ablauf",
+      "spalte:ma_kv_qualis.daten",
+      "spalte:ma_kv_qualis.eintrag_id",
+      "spalte:ma_kv_qualis.file_id",
+      "spalte:ma_kv_qualis.kv_version",
+      "spalte:ma_kv_qualis.ma_id",
+      "spalte:ma_kv_qualis.name",
+      "spalte:ma_kv_qualis.quelle",
+      "spalte:ma_kv_qualis.teil",
+      "spalte:ma_kv_qualis.updated_at",
+      "tabelle:ma_kv_qualis"
+    ],
+    "20261027010600": [
+      "funktion:kvs_psaq(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_psaq_paritaet()",
+      "koerper:kvs_psaq(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_psaq_paritaet()"
+    ],
+    "20261027010700": [
+      "funktion:kvs_wa(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_wa_paritaet()",
+      "koerper:kvs_wa(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_wa_paritaet()"
+    ],
+    "20261027010800": [
+      "funktion:kvs_notifstatus(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_notifstatus_eintraege(p_text text)",
+      "funktion:kvs_notifstatus_lesbar(p_text text)",
+      "funktion:kvs_notifstatus_paritaet()",
+      "koerper:kvs_notifstatus(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_notifstatus_eintraege(p_text text)",
+      "koerper:kvs_notifstatus_lesbar(p_text text)",
+      "koerper:kvs_notifstatus_paritaet()",
       "spalte:akten.daten",
-      "spalte:akten.kv_version"
+      "spalte:akten.kv_version",
+      "spalte:notification_quittungen.daten",
+      "spalte:notification_quittungen.kv_version",
+      "spalte:psa_quittungen.daten",
+      "spalte:psa_quittungen.kv_version",
+      "spalte:wochenplan_versand.daten",
+      "spalte:wochenplan_versand.kv_version"
     ]
   }
 }

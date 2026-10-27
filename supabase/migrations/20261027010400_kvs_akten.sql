@@ -18,6 +18,9 @@
 --    la contrainte de la table, noté dans kv_spiegel_fehler, et n'arrête pas
 --    les autres.
 --  · ausgegangen_am : le KV ne le date pas ; la colonne reste vide.
+--  · le miroir n'efface QUE les lignes qu'il a posées (daten non NULL) : un
+--    dossier écrit par une autre voie (policy akten_schreiben) reste, la
+--    parité le compte à part (andere_quelle).
 --  · un éventuel `zaehler` resté dans la clé (forme d'avant le 29.09) n'est
 --    pas une entité : le compteur vit dans dokumentation_nummernkreise.
 -- Éteint par défaut (app_config.kv_spiegel.akten). Application : INCHANGÉE.
@@ -59,7 +62,8 @@ begin
       from a where not exists (select 1 from n where n.eintrag_id = a.eintrag_id)
   loop
     if r.weg then
-      delete from public.akten where nummer = r.eintrag_id and coalesce(kv_version, 0) <= coalesce(p_version, 0);
+      delete from public.akten
+       where nummer = r.eintrag_id and daten is not null and coalesce(kv_version, 0) <= coalesce(p_version, 0);
       v_weg := v_weg + 1;
       continue;
     end if;
@@ -88,12 +92,10 @@ begin
       values ('akten', p_key, p_version, left(md5(r.eintrag_id), 12), sqlstate, left(sqlerrm, 500));
     end;
   end loop;
-  if p_neu is null then
-    delete from public.akten t where coalesce(t.kv_version, 0) <= coalesce(p_version, 0) and t.daten is not null;
-    get diagnostics v_weg = row_count;
-  elsif p_alt is null then
+  if p_neu is null or p_alt is null then
+    -- aligner toute la clé ; seules les lignes posées par le miroir (daten) partent
     delete from public.akten t
-     where coalesce(t.kv_version, 0) <= coalesce(p_version, 0)
+     where t.daten is not null and coalesce(t.kv_version, 0) <= coalesce(p_version, 0)
        and not exists (select 1 from public.kv4_teile(p_neu, c_spec) n where n.eintrag_id = t.nummer);
     get diagnostics v_weg = row_count;
   end if;
@@ -115,12 +117,13 @@ as $$
     select e.eintrag_id, e.daten
       from q, s, public.kv4_teile(q.value, s.spec) e
      where public.kv4_lesbar(q.value, s.spec)
-  ), t as (select nummer, daten from public.akten)
+  ), t as (select nummer, daten from public.akten where daten is not null)
   select jsonb_build_object(
     'unlesbar', (select count(*) from q, s where not public.kv4_lesbar(q.value, s.spec)),
     'ohne_id', (select coalesce(sum(public.kv4_ohne_id(q.value, s.spec)), 0) from q, s),
     'kv', (select count(*) from kv),
     'tabelle', (select count(*) from t),
+    'andere_quelle', (select count(*) from public.akten where daten is null),
     'fehlt', (select count(*) from kv where not exists (select 1 from t where t.nummer = kv.eintrag_id)),
     'ueberzaehlig', (select count(*) from t where not exists (select 1 from kv where kv.eintrag_id = t.nummer)),
     'abweichend', (select count(*) from kv join t on t.nummer = kv.eintrag_id where t.daten is distinct from kv.daten),

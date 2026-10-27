@@ -370,6 +370,10 @@ export const KV_SPIEGEL = Object.freeze({
   lnanfragen: { quelle: "kv:state:lnanfragen", tabelle: "ln_kv_anfragen", migration: "20261027010300_kvs_lnanfragen.sql" },
   akten: { quelle: "kv:state:akten", tabelle: "akten", migration: "20261027010400_kvs_akten.sql" },
   ln: { quelle: "kv:state:ln", tabelle: "ln_kv_nachweise", migration: "20261027010200_kvs_ln.sql" },
+  qualis: { quelle: "kv:state:qualis", tabelle: "ma_kv_qualis", migration: "20261027010500_kvs_qualis.sql" },
+  psaq: { quelle: "kv:state:psaq", tabelle: "psa_quittungen", migration: "20261027010600_kvs_psaq.sql" },
+  wa: { quelle: "kv:state:wa", tabelle: "wochenplan_versand", migration: "20261027010700_kvs_wa.sql" },
+  notifstatus: { quelle: "kv:state:notifstatus", tabelle: "notification_quittungen", migration: "20261027010800_kvs_notifstatus.sql" },
   // ↑ Lot 4 — fin
 });
 
