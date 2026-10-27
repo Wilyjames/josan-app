@@ -761,7 +761,7 @@ export const FS_KLASSEN = ["B", "BE", "C1", "C1E", "C", "CE"];
 
 /** Statut du Führerschein d'un MA : fehlt | abgelaufen | laeuft_ab | gueltig. */
 export function fuehrerscheinStatus(fs, now = new Date()) {
-  if (!fs || !clean(fs.nummer)) return { status: "fehlt", label: "Führerschein fehlt", farbe: "rot", fahrbereit: false };
+  if (!fs || (!clean(fs.nummer) && !fs.dokumentId)) return { status: "fehlt", label: "Führerschein fehlt", farbe: "rot", fahrbereit: false };
   if (fs.gueltigBis) {
     // BUGS-947 (16.10.2026) : meme regle que la TUV-Ampel juste au-dessus —
     // le jour est celui de BERLIN, nomme. Un permis perime est un fait du
@@ -1313,5 +1313,42 @@ export function meineFahrzeugProtokolle(bestand, wer) {
     const grund = istDieserMa(d.maId, d.maName, wer) ? "papier" : (seine ? "periode" : null);
     if (grund) aus.push({ fahrzeug: f, dokument: d, grund });
   }
+  return aus;
+}
+
+// ============================================================
+//  27.10.2026 — LISTE DES MODULES DE WILFRID, n°8 : le Führerschein dans
+//  UN magasin. Dokumente & Scheine (state:verwaltung, type « Führerschein »)
+//  porte le papier, son Ablauf et ses alertes ; la fiche du Fuhrpark garde
+//  numéro, classe, contrôle du Halter et voiture privée. Le permis WIRKSAM
+//  est la fiche avec la date du document le plus récent (ausgestelltAm, puis
+//  ablaufAm). Sans document, la fiche reste telle quelle. Pur : ni la fiche
+//  ni le registre ne sont modifiés.
+// ============================================================
+export const FS_VERWALTUNG_KEY = "state:verwaltung";
+const FS_TYP_NAME = /^\s*f(ü|ue)hrerschein/i;
+
+export function fuehrerscheinDokumente(verwaltung) {
+  const V = verwaltung || {};
+  const typen = new Set((Array.isArray(V.dokumentTypen) ? V.dokumentTypen : [])
+    .filter((t) => t && !t.deletedAt && FS_TYP_NAME.test(String(t.name || ""))).map((t) => t.id));
+  const beste = {};
+  if (!typen.size) return beste;
+  for (const d of Array.isArray(V.maDokumente) ? V.maDokumente : []) {
+    if (!d || d.deletedAt || !d.mitarbeiterId || !typen.has(d.typId)) continue;
+    const b = beste[d.mitarbeiterId];
+    const k = (x) => [String(x.ausgestelltAm || ""), String(x.ablaufAm || "9999-12-31")].join("|");
+    if (!b || k(d) > k(b)) beste[d.mitarbeiterId] = d;
+  }
+  return beste;
+}
+
+export function fuehrerscheineMitDokumenten(fuehrerscheine, verwaltung) {
+  const fs = fuehrerscheine || {};
+  const docs = fuehrerscheinDokumente(verwaltung);
+  if (!Object.keys(docs).length) return fs;
+  const aus = { ...fs };
+  for (const [maId, d] of Object.entries(docs))
+    aus[maId] = { ...(fs[maId] || {}), gueltigBis: d.ablaufAm || null, dokumentId: d.id, gueltigAus: "dokumente" };
   return aus;
 }

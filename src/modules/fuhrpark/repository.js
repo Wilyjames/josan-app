@@ -33,7 +33,7 @@ import { FUHRPARK_SCHREIBT, darfSchreiben } from "../../lib/roles.js";
 // révoquer un procès-verbal déplace la responsabilité d'un véhicule et les
 // kilomètres d'un mois qui a pu être payé.
 import { abschlussRepository } from "../abschluss/repository.js";
-import {
+import { fuehrerscheineMitDokumenten, FS_VERWALTUNG_KEY,
   kennzeichenNorm, fahrzeugFehler, einstellungenFehler,
   zuordnungenAktualisiert, fahrzeugeSortiert, listeFuerAnfrage,
   ereignisFehler, kfzKostenFehler,
@@ -215,7 +215,7 @@ const kv = {
       ereignisse: S.ereignisse,
       kfzKosten: S.kfzKosten,
       versicherungen: S.versicherungen || [],
-      fuehrerscheine: S.fuehrerscheine || {},
+      fuehrerscheine: await fuehrerscheineWirksam(S),   // n°8 : la date vient de Dokumente & Scheine
       protokolle: S.protokolle || [],
       dokumente: S.dokumente || [],
       fahrzeugAnfragen: S.fahrzeugAnfragen || [],
@@ -315,7 +315,7 @@ const kv = {
     if (neuId) {
       // n°332 : le refus reste le refus (décision 07.08), mais il NOMME son
       // sujet et distingue la lacune de dossier du document périmé.
-      const txt = fuehrerscheinSperrText((S.fuehrerscheine || {})[neuId], mitarbeiterName);
+      const txt = fuehrerscheinSperrText((await fuehrerscheineWirksam(S))[neuId], mitarbeiterName);
       if (txt) throw new Error(txt);
     }
     // n°418 : un véhicule à l'atelier s'assigne, mais ça se dit et ça se note.
@@ -396,7 +396,7 @@ const kv = {
     // Retirer une affectation (mitarbeiterId vide) reste toujours permis.
     if (mitarbeiterId) {
       // n°408 : le permis est jugé sur TOUTE la période, pas aujourd'hui.
-      const txt = fuehrerscheinSperrTextFuerZeitraum((S.fuehrerscheine || {})[mitarbeiterId], mitarbeiterName, von, bis);
+      const txt = fuehrerscheinSperrTextFuerZeitraum((await fuehrerscheineWirksam(S))[mitarbeiterId], mitarbeiterName, von, bis);
       if (txt) throw new Error(txt);
     }
     const vonIso = new Date(von).toISOString();
@@ -476,7 +476,7 @@ const kv = {
     if (fehler) throw new Error(fehler);
     // n°408 : déplacer ou prolonger une période ne contourne pas le permis.
     if (alt.mitarbeiterId) {
-      const txt = fuehrerscheinSperrTextFuerZeitraum((S.fuehrerscheine || {})[alt.mitarbeiterId], alt.mitarbeiterName, vonIso, bisIso);
+      const txt = fuehrerscheinSperrTextFuerZeitraum((await fuehrerscheineWirksam(S))[alt.mitarbeiterId], alt.mitarbeiterName, vonIso, bisIso);
       if (txt) throw new Error(txt);
     }
     const zuordnungen = periodeBearbeiten(S.zuordnungen, id, { von: vonIso, bis: bisIso });
@@ -1038,7 +1038,7 @@ const kv = {
       && JSON.stringify({ ...alt, ...daten, geprueftAm: alt.geprueftAm })
         === JSON.stringify(alt)) return alt;
     const neu = { ...alt, nummer: clean(daten?.nummer) || null, klasse: clean(daten?.klasse) || "B",
-      gueltigBis: daten?.gueltigBis || null, geprueftAm: heuteIso(),
+      gueltigBis: daten && "gueltigBis" in daten ? (daten.gueltigBis || null) : (alt.gueltigBis || null), geprueftAm: heuteIso(),
       geprueftVon: clean(daten?.geprueftVon) || null,
       privatAuto: !!daten?.privatAuto }; // Wortlaut 23.07 (11) : voiture privée ?
     await sSet(FUHRPARK_KEY, { ...S, fuehrerscheine: { ...(S.fuehrerscheine || {}), [maId]: neu } });
@@ -1226,7 +1226,7 @@ const kv = {
     if (p.art === "uebernahme") {
       const sperre = fahrzeugNutzungssperre(fz);
       if (sperre) throw new Error(sperre);
-      const txt = fuehrerscheinSperrText((S.fuehrerscheine || {})[p.maId], p.maName);
+      const txt = fuehrerscheinSperrText((await fuehrerscheineWirksam(S))[p.maId], p.maName);
       if (txt) throw new Error(txt);
     }
     // Q58 — 02.09.2026, agents : « N'importe qui peut signer la Ruckgabe de la
@@ -1760,4 +1760,17 @@ export function seedeDemoFuhrpark(jetzt = new Date()) {
     queryClient.invalidateQueries({ queryKey: ["fuhrpark"] });
     queryClient.invalidateQueries({ queryKey: ["kraftstoff", "fahrzeuge"] });
   } catch { /* hors React */ }
+}
+
+// ============================================================
+//  27.10.2026 — LISTE DES MODULES DE WILFRID, n°8 : un Führerschein, un
+//  magasin. L'Ablauf se saisit dans Dokumente & Scheine ; les portes du
+//  Fuhrpark (Zuordnung, période, remise des clés, Ausgabe-Protokoll) et
+//  l'écran jugent sur le permis WIRKSAM : la fiche du Fuhrpark (numéro,
+//  classe, contrôle du Halter, voiture privée) avec la date du document.
+//  Sans lecture possible du registre (droit, hors ligne), la fiche seule.
+// ============================================================
+async function fuehrerscheineWirksam(S) {
+  const V = await sGet(FS_VERWALTUNG_KEY, null).catch(() => null);
+  return fuehrerscheineMitDokumenten((S && S.fuehrerscheine) || {}, V);
 }
