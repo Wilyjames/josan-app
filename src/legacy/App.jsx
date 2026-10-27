@@ -3,7 +3,7 @@
 //  JOSAN v15_1 — App principale (Vite)
 //  Couleurs+CSS -> ./styles.js   ·   Traductions -> ./i18n.js
 // ============================================================
-import { tagGeplant, markeSetzen, markenVon } from "../lib/tagMarken.js";
+import { tagGeplant, markeSetzen, markenVon } from "../lib/tagMarken.js"; import { zeileUnvollstaendig, UNVOLLSTAENDIG_TEXT } from "../lib/woche.js";   // r35 B3 : la ligne sans nom
 import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js";
 import { tagDuplizieren, tagUebertragen, zeileInWoche, kastenFortsetzen, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from "../lib/tagDuplizieren.js";
 import { aenderungUebertragen, uebertragbares, zielStand, uebZielTage, UEB_MODUS } from "../lib/aenderungUebertragen.js";
@@ -10372,7 +10372,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             // n°341 : un Sakra malade ne tient plus le poste — `teamHatSakra`
             // consulte les absences, que cette fonction connaît déjà (`abs`).
             const hatSakra=teamHatSakra(team,d,{abs,datum:dd});
-            const autos=team.filter(p=>isX(p.perDay[d].auto)).length;
+            const autos=team.filter(p=>isX(p.perDay[d].auto)).length;const besetzt=team.filter(p=>!zeileUnvollstaendig(p.perDay[d])).length;   // r35 B3 : une ligne sans nom ne compte pas
             // U0.1 : le coût de l'équipe se calcule par IDENTIFIANT quand la cellule
             // en porte un. Au passage, la personne retenue devient celle de la
             // convention maison — « abgerechnet ∥ gemeldet », comme weekEinsaetze —
@@ -10571,9 +10571,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                     <span className="v">{`${wegSumme.betrag.toFixed(1)} km`}</span></span>}
                   </>;
                 })()}
-                <span className="wchip slate" data-anker="einsatzleiter-plan-material-auto" data-tag={d}>🚗 {autos}/{team.length} {tt("mit Auto")}</span>
+                <span className="wchip slate" data-anker="einsatzleiter-plan-material-auto" data-tag={d}>🚗 {autos}/{besetzt} {tt("mit Auto")}</span>
                 <FgSchichtIndikator datumIso={dd?isoDay(dd):""} baustelle={b.titles[d]||b.titles.find(Boolean)||""}
-                  mitarbeiterZahl={team.length} autoNamen={team.filter(p=>isX(p.perDay[d].auto)).map(p=>p.perDay[d].abgerechnet||p.perDay[d].gemeldet).filter(Boolean)}
+                  mitarbeiterZahl={besetzt} autoNamen={team.filter(p=>isX(p.perDay[d].auto)).map(p=>p.perDay[d].abgerechnet||p.perDay[d].gemeldet).filter(Boolean)}
                   fahrgemeinschaften={fgQ.isSuccess?fgListe:null} vorschlaege={fgVorQ.isSuccess?fgVorschlaegeListe:null}/>
                 <span className={"wchip "+(freieAutos.length?"blue":"slate")} title={freieAutos.map(f=>f.kennzeichen+(f.name?" ("+f.name+")":"")).join(", ")||tt("kein Fahrzeug frei")}>🚘 {freieAutos.length} {tt("Fahrzeug(e) frei")}</span>
               </div>
@@ -10784,7 +10784,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                       le chantier restent, par commodité de lecture, jamais comme identité. */}
                   <select className="k2-in cell" data-anker="k2-funktion" data-tag={dd}
                   data-kasten={bi} data-zeile={pi}
-                  data-ma={effektiveZelle(pd).maId||""} data-baustelle={clean(b.titles&&b.titles[d])||""}
+                  data-ma={effektiveZelle(pd).maId||""} data-baustelle={clean(b.titles&&b.titles[d])||""} data-unvollstaendig={zeileUnvollstaendig(pd)?"1":undefined} title={zeileUnvollstaendig(pd)?tt(UNVOLLSTAENDIG_TEXT):undefined} style={zeileUnvollstaendig(pd)?{outline:`2px dashed ${C.amber}`}:undefined}
                   value={funktionAnzeige(pd.funktion,pd.zweitfunktion)} onChange={e=>setP(bi,pi,d,"funktion",e.target.value)}>
                   <option value="">{tt("— Funktion —")}</option>{[...new Set([pd.funktion,...FUNKTIONEN])].filter(Boolean).map(f=><option key={f}>{f}</option>)}
                   {/* 17.09.2026 — DOPPELFUNKTIONEN (Wilfrid : « choisir la seconde en bas
