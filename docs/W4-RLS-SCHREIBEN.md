@@ -301,3 +301,30 @@ Kollegen also nicht mehr. Deshalb prüft jetzt der Server:
 - **Was durchgeht:** eine unlesbare Schicht-Referenz wird nicht abgelehnt
   (n°245).
 - **Test:** `src/__tests__/w4/r32-ma-tausch-je-schicht-pglite.test.js`.
+
+## R3.2 · Lese- und Feldprojektion ergänzen sich (Migration 20261028020700)
+
+Seit 3.1 (040750–040790) sind `state:antraege`, `state:sonstige_antraege` und
+`app:stammdaten` für die meisten Profile als Zeile verborgen. Der Client liest
+und schreibt dann über `app_state_eigen_lesen` / `app_state_eigen_schreiben`.
+
+- **Verborgenes Feld beim Schreiben:** bleibt vom Server, wie bisher. Zwei
+  Ausnahmen gelten nur bei scharfer Feldprojektion:
+  - „durch“: Krank-Details eines anderen in `state:antraege`. Schickt der
+    Client sie mit, urteilt `trg_17`. So kommen Ablehnungsgrund und AU der
+    Abwesenheits-Rollen an.
+  - „streng“: `dispoPin` und `rollen` in `app:stammdaten`. Ein abweichender
+    Wert ergibt 42501.
+- **PIN einer Fiche:** fällt weiterhin still weg.
+- **Tor der RPC:** Matrix oder `app_state_feld_oeffnet`. Damit schreiben
+  Kraftstoff und Lohn ihren Teil der Stammdaten, gleich wie
+  `app_state_schreibbar`.
+- **Projektion vor dem UPDATE:** Die RPC projiziert den Wert vorher, wie der
+  REST-Upsert. So urteilt die Schreibrechte-Garde nur über den eigenen Teil.
+- **Ohne Sitzung:** Ohne claims, mit service_role oder ohne `sub` schweigt
+  `trg_17`. Ein Skript schreibt die ganze Zeile.
+- **Reihenfolge beim Einspielen:** 20261027040820 vor 20261028020700.
+- **Bänke:**
+  - `r32-feldprojektion-*`, `r32-ma-tausch-je-schicht`: schreiben auf dem echten
+    Weg (`_ma-schreiben.js`: verborgene Zeile → eigen-RPC).
+  - `stammdaten-projektion` ④, `rls-lesen-smoke` ⑤–⑦.

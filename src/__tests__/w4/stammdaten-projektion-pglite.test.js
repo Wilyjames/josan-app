@@ -163,8 +163,12 @@ describe("W4 · app:stammdaten projetée", () => {
     expect(s.dispoPin).toBe("DP");
     // version périmée → collision ; un profil sans porte d'écriture → refus
     expect((await fehler(schreibt(DU.verwaltung, p.value, p.version)))?.code).toBe("PT409");
+    // 27.10.2026 (R3.2, 020700) : kraftstoff tient le groupe `oeffnet` kraftstoff (E1) —
+    // sa porte s'ouvre comme app_state_schreibbar ; le Statistiker n'en a aucune.
     const k = await eigen(DU.kraftstoff);
-    expect((await fehler(schreibt(DU.kraftstoff, k.value, k.version)))?.code).toBe("42501");
+    expect(await fehler(schreibt(DU.kraftstoff, k.value, k.version))).toBeNull();
+    const st = await eigen(DU.statistiker);
+    expect((await fehler(schreibt(DU.statistiker, st.value, st.version)))?.code).toBe("42501");
     await setze(WERT);
   });
 
