@@ -14800,7 +14800,7 @@ function LnDossierMontage({data,lnState,rechnreg,toast,drole,onKlassischOeffnen}
       const v=clean(z.zr_von),b=clean(z.zr_bis);
       if(v&&(!zrVonNr[n]||v<zrVonNr[n]))zrVonNr[n]=v;
       if(b&&(!zrBisNr[n]||b>zrBisNr[n]))zrBisNr[n]=b;});
-    return rows.filter(r=>r&&clean(r.nr)).map(r=>{const n=clean(r.nr);
+    return rows.filter(r=>r&&clean(r.nr)&&!isRegStorno(r.status)).map(r=>{const n=clean(r.nr);/* R3.3 : une facture stornée n'est la facture de personne */
       // Le montant NET de l'encaissement quand il existe ; `null` sinon —
       // `rechnungAbgleich` compte les inconnus à part et n'additionne pas
       // un total qu'une seule ligne rendrait faux.
