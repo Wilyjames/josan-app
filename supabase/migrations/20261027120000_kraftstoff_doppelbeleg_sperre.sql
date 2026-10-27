@@ -265,6 +265,9 @@ begin
 end
 $$;
 
+-- 27.10.2026 A01 : fonction trigger fermée à authenticated (invariant db-test A01).
+revoke all on function public.tankbeleg_doppel_pruefen() from public, anon, authenticated;
+
 comment on function public.tankbeleg_doppel_pruefen() is
   'Ordre du Inhaber 27.10.2026 (R3.2) : un Tankbeleg certainement déjà envoyé (même fichier ou empreinte, même ticket, même achat, même compteur) est refusé, sauf libération consommée (doppelFreigaben, droit kraftstoff.doppelbeleg_freigeben). Juge seulement les Belege nouveaux et les parties nouvelles. Le client tient la même règle (kraftstoff/doppelbeleg.js einreichDoppel).';
 
