@@ -37,7 +37,8 @@ const LEITSTAND = ["master", "chefin", "kraftstoff", "lohn"];                   
 const FUEL = {
   anfragen: [{ id: "f1", maId: "ma-1", name: "Anna Muster", betragFreigegeben: 40 },
              { id: "f2", maId: "ma-2", name: "Bert Beispiel", betragFreigegeben: 50, status: "offen" }],
-  transaktionen: [], belege: [], chats: [], konten: {}, verbrauchRegeln: {},
+  transaktionen: [], belege: [], chats: [], verbrauchRegeln: {},
+  konten: { "ma-1": { saldo: 7, aufrechnungFreigeschaltet: true }, "ma-2": { saldo: 9, aufrechnungFreigeschaltet: false } },
   bewegungen: [{ id: "b1", maId: "ma-1", betrag: 7, grund: "x" }, { id: "b2", maId: "ma-2", betrag: 9, grund: "y" }],
   lohnabzuege: [{ id: "l1", maId: "ma-1", maName: "Anna Muster", betrag: 11 }, { id: "l2", maId: "ma-2", maName: "Bert Beispiel", betrag: 13 }],
   rueckzahlungen: [{ id: "r2", maId: "ma-2", maName: "Bert Beispiel", betrag: 5 }],
@@ -142,12 +143,15 @@ describe("W4 · Anträge, Kraftstoff-€, clés hors du monde MA", () => {
       expect(v.anfragen.map((a) => a.betragFreigegeben), d).toEqual([40, 50]);   // coûts par Baustelle
       for (const t of ["bewegungen", "lohnabzuege", "rueckzahlungen"]) for (const e of v[t]) expect(e.betrag, `${d} ${t}`).toBeUndefined();
       expect(v.bewegungen.map((b) => b.id), d).toEqual(["b1", "b2"]);
+      expect(v.konten, d).toEqual({ "ma-1": {}, "ma-2": {} });            // le compte (saldo) des autres
     }
+    for (const d of LEITSTAND) expect((await eigen(DU[d], "state:fuelreq")).value.konten, d).toEqual(FUEL.konten);
     const ma = (await eigen(MA1, "state:fuelreq")).value;
     expect(ma.anfragen.map((a) => a.id)).toEqual(["f1"]);
     expect(ma.bewegungen).toEqual([FUEL.bewegungen[0]]);
     expect(ma.lohnabzuege).toEqual([FUEL.lohnabzuege[0]]);
     expect(ma.rueckzahlungen).toEqual([]);
+    expect(ma.konten).toEqual({ "ma-1": FUEL.konten["ma-1"] });
     // la Dispo sans le droit réécrit ce qu'elle a lu : les € reviennent du serveur,
     // rien ne change (sa part d'écriture, 050000, ne touche pas anfragen : refus juste)
     const p = await eigen(DU.teamleiter, "state:fuelreq");
@@ -158,6 +162,7 @@ describe("W4 · Anträge, Kraftstoff-€, clés hors du monde MA", () => {
     expect(s.bewegungen).toEqual(FUEL.bewegungen);
     expect(s.lohnabzuege).toEqual(FUEL.lohnabzuege);
     expect(s.rueckzahlungen).toEqual(FUEL.rueckzahlungen);
+    expect(s.konten).toEqual(FUEL.konten);
     await setze("state:fuelreq", FUEL);
   });
 

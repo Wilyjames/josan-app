@@ -41,7 +41,9 @@
 -- LES RÈGLES (droits nommés seulement ; Saat = l'état d'avant pour la Dispo) :
 --  state:fuelreq       ligne : kraftstoff.bearbeiten|lohn.betraege_lesen ;
 --                      ganz_mit kraftstoff.daten_lesen ; betrag des AUTRES dans
---                      bewegungen, lohnabzuege, rueckzahlungen sans ce droit.
+--                      bewegungen, lohnabzuege, rueckzahlungen, et le compte
+--                      des AUTRES (konten[maId] : saldo, …) sans ce droit ;
+--                      anfragen[].betragFreigegeben reste (coût par plein).
 --  state:antraege      ligne : config.write ; sans antraege.daten_lesen (NEUE,
 --                      tous les rôles serveur sauf mitarbeiter) une demande d'un
 --                      AUTRE se réduit à id, name, maId, typ, art, von, bis,
@@ -347,7 +349,7 @@ update public.app_state_eigen_spec
    set spec = spec || '{"ganz_mit": "kraftstoff.daten_lesen", "ohne": [
          {"recht": "kraftstoff.bearbeiten|lohn.betraege_lesen", "eigen": {"felder": ["maId"], "namen": ["maName"]},
           "pfade": [["bewegungen", "*fremd", "betrag"], ["lohnabzuege", "*fremd", "betrag"],
-                    ["rueckzahlungen", "*fremd", "betrag"]]}]}'::jsonb,
+                    ["rueckzahlungen", "*fremd", "betrag"], ["konten", "*fremd", "!"]]}]}'::jsonb,
        notiz = notiz || ' W4 27.10.2026 (040770) : la Dispo (kraftstoff.daten_lesen) lit la cle entiere sauf les € par personne des autres (Leitstand : kraftstoff.bearbeiten ; paie : lohn.betraege_lesen).'
  where grundschluessel = 'state:fuelreq';
 
