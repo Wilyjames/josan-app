@@ -67,6 +67,7 @@
 --   drop function if exists public.app_state_ma_leer(jsonb);
 --   drop function if exists public.app_state_ma_namensschluessel(text);
 --   drop function if exists public.app_state_ma_sitzung();
+--   delete from public.tabellen_klassen where tabelle like 'app_state_ma_%';
 --   drop table if exists public.app_state_ma_dateiautor, public.app_state_ma_schreibregel, public.app_state_ma_schalter;
 -- =============================================================================
 
@@ -90,6 +91,16 @@ create table if not exists public.app_state_ma_dateiautor (
   profil      uuid not null,
   angelegt_am timestamptz not null default now()
 );
+
+insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key) values
+  ('app_state_ma_schalter', 'referenz',
+   'W4 RLS-Schreiben (27.10.2026) : le levier de la garde du Mitarbeiter. Reglage, survit a la sortie d usine.', null),
+  ('app_state_ma_schreibregel', 'referenz',
+   'W4 RLS-Schreiben (27.10.2026) : une regle par cle que le Mitarbeiter ecrit. Reglage, survit a la sortie d usine.', null),
+  ('app_state_ma_dateiautor', 'betrieb',
+   'W4 RLS-Schreiben (27.10.2026) : qui a depose un file:<id>. Suit les fichiers : la sortie d usine les vide ensemble.', null)
+on conflict (tabelle) do update
+  set klasse = excluded.klasse, begruendung = excluded.begruendung, quelle_key = excluded.quelle_key;
 
 alter table public.app_state_ma_schalter     enable row level security;
 alter table public.app_state_ma_schreibregel enable row level security;
