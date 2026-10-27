@@ -7107,7 +7107,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:284 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
    }
   },
   {
@@ -7247,7 +7247,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:284 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
    },
    "nach": [
     "2026-11-30|mitarbeiter|ohne-grund|notificationsRepository.ablehnungGrundKorrigieren#kontrolle"
@@ -7325,7 +7325,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:284 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
    },
    "nach": [
     "2026-11-30|mitarbeiter|passage|notificationsRepository.ablehnungGrundKorrigieren#kontrolle"
@@ -7427,7 +7427,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:284 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
    },
    "nach": [
     "2026-11-30|mitarbeiter|passage|notificationsRepository.ablehnungGrundKorrigieren#kontrolle"
@@ -25844,7 +25844,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:284 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
    },
    "nach": [
     "2026-11-30|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
@@ -25929,7 +25929,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.erinnern : ansicht « aucune », chemin « Glocke (en-tête) › ⏰ Erinnerung »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:284 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.erinnern : ansicht « aucune », chemin « Glocke (en-tête) › ⏰ Erinnerung »"
    },
    "nach": [
     "2026-11-30|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
@@ -26013,7 +26013,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.letzteLesemarkierungZuruecknehmen : ansicht « aucune », chemin « Glocke (en-tête) › Alle-gelesen zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:284 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.letzteLesemarkierungZuruecknehmen : ansicht « aucune », chemin « Glocke (en-tête) › Alle-gelesen zurücknehmen »"
    },
    "nach": [
     "2026-11-30|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
@@ -26096,7 +26096,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markAlleGelesen : ansicht « aucune », chemin « Glocke (en-tête) › Alle als gelesen markieren »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:284 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markAlleGelesen : ansicht « aucune », chemin « Glocke (en-tête) › Alle als gelesen markieren »"
    },
    "nach": [
     "2026-11-30|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"

@@ -14607,9 +14607,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungHinzufuegen (src/modules/notation/repository.js:1083)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungHinzufuegen (src/modules/notation/repository.js:1095)",
    "tor": "notationRepository.bewertungHinzufuegen",
-   "torOrt": "src/modules/notation/repository.js:1083",
+   "torOrt": "src/modules/notation/repository.js:1095",
    "eingabe": {
     "id": "bw-vt2609-m05-sans-notiz-2026-11-28",
     "mitarbeiterId": "m05",
@@ -14667,9 +14667,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungHinzufuegen (src/modules/notation/repository.js:1083)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungHinzufuegen (src/modules/notation/repository.js:1095)",
    "tor": "notationRepository.bewertungHinzufuegen",
-   "torOrt": "src/modules/notation/repository.js:1083",
+   "torOrt": "src/modules/notation/repository.js:1095",
    "eingabe": {
     "id": "bw-vt2609-m05-ln-verspaetung-2026-11-28",
     "mitarbeiterId": "m05",
@@ -14733,7 +14733,7 @@
      "porte": "notationRepository.bewertungHinzufuegen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1127",
+     "zeile": "src/modules/notation/repository.js:1139",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -14809,9 +14809,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungHinzufuegen (src/modules/notation/repository.js:1083)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungHinzufuegen (src/modules/notation/repository.js:1095)",
    "tor": "notationRepository.bewertungHinzufuegen",
-   "torOrt": "src/modules/notation/repository.js:1083",
+   "torOrt": "src/modules/notation/repository.js:1095",
    "eingabe": {
     "id": "bw-vt2609-m05-ln-verspaetung-2026-11-28",
     "mitarbeiterId": "m05",
@@ -14851,7 +14851,7 @@
      "porte": "notationRepository.bewertungHinzufuegen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1127",
+     "zeile": "src/modules/notation/repository.js:1139",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben",
@@ -14895,9 +14895,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungHinzufuegen (src/modules/notation/repository.js:1083)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungHinzufuegen (src/modules/notation/repository.js:1095)",
    "tor": "notationRepository.bewertungHinzufuegen",
-   "torOrt": "src/modules/notation/repository.js:1083",
+   "torOrt": "src/modules/notation/repository.js:1095",
    "eingabe": {
     "id": "bw-vt2609-m05-tankbeleg-2026-11-28",
     "mitarbeiterId": "m05",
@@ -14986,9 +14986,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.ereignisEntscheiden (src/modules/notation/repository.js:1101)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.ereignisEntscheiden (src/modules/notation/repository.js:1113)",
    "tor": "notationRepository.ereignisEntscheiden",
-   "torOrt": "src/modules/notation/repository.js:1101",
+   "torOrt": "src/modules/notation/repository.js:1113",
    "eingabe": {
     "id": "{id de la proposition rendue par puenktlichkeitBuchen}",
     "entscheidung": "angenommen",
@@ -15052,9 +15052,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.ereignisEntscheiden (src/modules/notation/repository.js:1101)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.ereignisEntscheiden (src/modules/notation/repository.js:1113)",
    "tor": "notationRepository.ereignisEntscheiden",
-   "torOrt": "src/modules/notation/repository.js:1101",
+   "torOrt": "src/modules/notation/repository.js:1113",
    "eingabe": {
     "id": "{id de la proposition rendue par puenktlichkeitBuchen}",
     "entscheidung": "angenommen",
@@ -15114,7 +15114,7 @@
      "porte": "notationRepository.ereignisEntscheiden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1127",
+     "zeile": "src/modules/notation/repository.js:1139",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -15191,9 +15191,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.ereignisEntscheiden (src/modules/notation/repository.js:1101)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.ereignisEntscheiden (src/modules/notation/repository.js:1113)",
    "tor": "notationRepository.ereignisEntscheiden",
-   "torOrt": "src/modules/notation/repository.js:1101",
+   "torOrt": "src/modules/notation/repository.js:1113",
    "eingabe": {
     "id": "{id de la proposition rendue par puenktlichkeitBuchen}",
     "entscheidung": "angenommen",
@@ -15229,7 +15229,7 @@
      "porte": "notationRepository.ereignisEntscheiden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1127",
+     "zeile": "src/modules/notation/repository.js:1139",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben",
@@ -15274,9 +15274,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.ereignisEntscheiden (src/modules/notation/repository.js:1101)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.ereignisEntscheiden (src/modules/notation/repository.js:1113)",
    "tor": "notationRepository.ereignisEntscheiden",
-   "torOrt": "src/modules/notation/repository.js:1101",
+   "torOrt": "src/modules/notation/repository.js:1113",
    "eingabe": {
     "id": "{id de la proposition rendue par puenktlichkeitBuchen}",
     "entscheidung": "abgelehnt",
@@ -15364,9 +15364,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.regelnSpeichern (src/modules/notation/repository.js:1080)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.regelnSpeichern (src/modules/notation/repository.js:1092)",
    "tor": "notationRepository.regelnSpeichern",
-   "torOrt": "src/modules/notation/repository.js:1080",
+   "torOrt": "src/modules/notation/repository.js:1092",
    "eingabe": {
     "deltas": {
      "ln_verspaetung": -4
@@ -15422,7 +15422,7 @@
      "porte": "notationRepository.regelnSpeichern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1127",
+     "zeile": "src/modules/notation/repository.js:1139",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -15504,9 +15504,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.regelnSpeichern (src/modules/notation/repository.js:1080)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.regelnSpeichern (src/modules/notation/repository.js:1092)",
    "tor": "notationRepository.regelnSpeichern",
-   "torOrt": "src/modules/notation/repository.js:1080",
+   "torOrt": "src/modules/notation/repository.js:1092",
    "eingabe": {
     "deltas": {
      "ln_verspaetung": -4
@@ -15541,7 +15541,7 @@
      "porte": "notationRepository.regelnSpeichern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1127",
+     "zeile": "src/modules/notation/repository.js:1139",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben",
@@ -15585,9 +15585,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.regelnSpeichern (src/modules/notation/repository.js:1080)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.regelnSpeichern (src/modules/notation/repository.js:1092)",
    "tor": "notationRepository.regelnSpeichern",
-   "torOrt": "src/modules/notation/repository.js:1080",
+   "torOrt": "src/modules/notation/repository.js:1092",
    "eingabe": {
     "deltas": {
      "tankbeleg_fehlt": -3
@@ -15673,9 +15673,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.schuldEntscheiden (src/modules/notation/repository.js:1114)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.schuldEntscheiden (src/modules/notation/repository.js:1126)",
    "tor": "notationRepository.schuldEntscheiden",
-   "torOrt": "src/modules/notation/repository.js:1114",
+   "torOrt": "src/modules/notation/repository.js:1126",
    "eingabe": {
     "id": "st-vt2609-b05-2026-11-28",
     "mitarbeiterId": "m01",
@@ -15743,9 +15743,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.schuldEntscheiden (src/modules/notation/repository.js:1114)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.schuldEntscheiden (src/modules/notation/repository.js:1126)",
    "tor": "notationRepository.schuldEntscheiden",
-   "torOrt": "src/modules/notation/repository.js:1114",
+   "torOrt": "src/modules/notation/repository.js:1126",
    "eingabe": {
     "id": "st-vt2609-b05-2026-11-28",
     "mitarbeiterId": "m01",
@@ -15807,7 +15807,7 @@
      "porte": "notationRepository.schuldEntscheiden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1127",
+     "zeile": "src/modules/notation/repository.js:1139",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -15891,9 +15891,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.schuldEntscheiden (src/modules/notation/repository.js:1114)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.schuldEntscheiden (src/modules/notation/repository.js:1126)",
    "tor": "notationRepository.schuldEntscheiden",
-   "torOrt": "src/modules/notation/repository.js:1114",
+   "torOrt": "src/modules/notation/repository.js:1126",
    "eingabe": {
     "id": "st-vt2609-b05-2026-11-28",
     "mitarbeiterId": "m01",
@@ -15930,7 +15930,7 @@
      "porte": "notationRepository.schuldEntscheiden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1127",
+     "zeile": "src/modules/notation/repository.js:1139",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben",
@@ -15980,9 +15980,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.schuldEntscheiden (src/modules/notation/repository.js:1114)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.schuldEntscheiden (src/modules/notation/repository.js:1126)",
    "tor": "notationRepository.schuldEntscheiden",
-   "torOrt": "src/modules/notation/repository.js:1114",
+   "torOrt": "src/modules/notation/repository.js:1126",
    "eingabe": {
     "id": "st-vt2609-b05-2026-11-28",
     "mitarbeiterId": "m01",
@@ -16076,9 +16076,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeAntworten (src/modules/notation/repository.js:1103)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeAntworten (src/modules/notation/repository.js:1115)",
    "tor": "notationRepository.stellungnahmeAntworten",
-   "torOrt": "src/modules/notation/repository.js:1103",
+   "torOrt": "src/modules/notation/repository.js:1115",
    "eingabe": {
     "id": "st-vt2609-b05-2026-11-28",
     "mitarbeiterId": "m01",
@@ -16142,7 +16142,7 @@
      "porte": "notationRepository.stellungnahmeAntworten",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1127",
+     "zeile": "src/modules/notation/repository.js:1139",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -16227,9 +16227,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeAntworten (src/modules/notation/repository.js:1103)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeAntworten (src/modules/notation/repository.js:1115)",
    "tor": "notationRepository.stellungnahmeAntworten",
-   "torOrt": "src/modules/notation/repository.js:1103",
+   "torOrt": "src/modules/notation/repository.js:1115",
    "eingabe": {
     "id": "st-vt2609-b05-2026-11-28",
     "mitarbeiterId": "m01",
@@ -16268,7 +16268,7 @@
      "porte": "notationRepository.stellungnahmeAntworten",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1127",
+     "zeile": "src/modules/notation/repository.js:1139",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben",
@@ -16312,9 +16312,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeAntworten (src/modules/notation/repository.js:1103)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeAntworten (src/modules/notation/repository.js:1115)",
    "tor": "notationRepository.stellungnahmeAntworten",
-   "torOrt": "src/modules/notation/repository.js:1103",
+   "torOrt": "src/modules/notation/repository.js:1115",
    "eingabe": {
     "id": "st-vt2609-b05-2026-11-28",
     "mitarbeiterId": "m02",
@@ -16402,9 +16402,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeSpeichern (src/modules/notation/repository.js:1102)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeSpeichern (src/modules/notation/repository.js:1114)",
    "tor": "notationRepository.stellungnahmeSpeichern",
-   "torOrt": "src/modules/notation/repository.js:1102",
+   "torOrt": "src/modules/notation/repository.js:1114",
    "eingabe": {
     "id": "st-vt2609-b05-2026-11-28",
     "baustelle": "VT2609-B05 Darmstadt",
@@ -16479,7 +16479,7 @@
      "porte": "notationRepository.stellungnahmeSpeichern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1127",
+     "zeile": "src/modules/notation/repository.js:1139",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -16565,9 +16565,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeSpeichern (src/modules/notation/repository.js:1102)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeSpeichern (src/modules/notation/repository.js:1114)",
    "tor": "notationRepository.stellungnahmeSpeichern",
-   "torOrt": "src/modules/notation/repository.js:1102",
+   "torOrt": "src/modules/notation/repository.js:1114",
    "eingabe": {
     "id": "st-vt2609-b05-2026-11-28",
     "baustelle": "VT2609-B05 Darmstadt",
@@ -16609,7 +16609,7 @@
      "porte": "notationRepository.stellungnahmeSpeichern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1127",
+     "zeile": "src/modules/notation/repository.js:1139",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben",
@@ -16653,9 +16653,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeSpeichern (src/modules/notation/repository.js:1102)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeSpeichern (src/modules/notation/repository.js:1114)",
    "tor": "notationRepository.stellungnahmeSpeichern",
-   "torOrt": "src/modules/notation/repository.js:1102",
+   "torOrt": "src/modules/notation/repository.js:1114",
    "eingabe": {
     "baustelle": "VT2609-B02 Mannheim",
     "betreff": "Sicherheitsverstoß beim Absperren, Kontrollgang B02",
@@ -16746,9 +16746,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeStatus (src/modules/notation/repository.js:1109)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeStatus (src/modules/notation/repository.js:1121)",
    "tor": "notationRepository.stellungnahmeStatus",
-   "torOrt": "src/modules/notation/repository.js:1109",
+   "torOrt": "src/modules/notation/repository.js:1121",
    "eingabe": {
     "id": "st-vt2609-b05-2026-11-28",
     "status": "erledigt",
@@ -16808,7 +16808,7 @@
      "porte": "notationRepository.stellungnahmeStatus",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1127",
+     "zeile": "src/modules/notation/repository.js:1139",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -16910,9 +16910,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeStatus (src/modules/notation/repository.js:1109)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeStatus (src/modules/notation/repository.js:1121)",
    "tor": "notationRepository.stellungnahmeStatus",
-   "torOrt": "src/modules/notation/repository.js:1109",
+   "torOrt": "src/modules/notation/repository.js:1121",
    "eingabe": {
     "id": "st-vt2609-b05-2026-11-28",
     "status": "erledigt",
@@ -16946,7 +16946,7 @@
      "porte": "notationRepository.stellungnahmeStatus",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1127",
+     "zeile": "src/modules/notation/repository.js:1139",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben",
@@ -16990,9 +16990,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeStatus (src/modules/notation/repository.js:1109)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeStatus (src/modules/notation/repository.js:1121)",
    "tor": "notationRepository.stellungnahmeStatus",
-   "torOrt": "src/modules/notation/repository.js:1109",
+   "torOrt": "src/modules/notation/repository.js:1121",
    "eingabe": {
     "id": "st-vt2609-b05-2026-11-28",
     "status": "offen",
@@ -26162,9 +26162,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungHinzufuegen (src/modules/notation/repository.js:1083)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungHinzufuegen (src/modules/notation/repository.js:1095)",
    "tor": "notationRepository.bewertungHinzufuegen",
-   "torOrt": "src/modules/notation/repository.js:1083",
+   "torOrt": "src/modules/notation/repository.js:1095",
    "eingabe": {
     "id": "bw-vt2609-m05-ln-verspaetung-2026-11-28",
     "mitarbeiterId": "m05",
@@ -26204,7 +26204,7 @@
      "porte": "notationRepository.bewertungHinzufuegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1127",
+     "zeile": "src/modules/notation/repository.js:1139",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben",
@@ -26246,9 +26246,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungLoeschen (src/modules/notation/repository.js:1115)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungLoeschen (src/modules/notation/repository.js:1127)",
    "tor": "notationRepository.bewertungLoeschen",
-   "torOrt": "src/modules/notation/repository.js:1115",
+   "torOrt": "src/modules/notation/repository.js:1127",
    "eingabe": {
     "bewertungId": "bw-vt2609-m05-ln-verspaetung-2026-11-28",
     "grund": "Verspätung nachträglich entschuldigt, Punkt zurückgenommen",
@@ -26284,7 +26284,7 @@
      "porte": "notationRepository.bewertungLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1127",
+     "zeile": "src/modules/notation/repository.js:1139",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben",
@@ -26332,9 +26332,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.ereignisEntscheiden (src/modules/notation/repository.js:1101)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.ereignisEntscheiden (src/modules/notation/repository.js:1113)",
    "tor": "notationRepository.ereignisEntscheiden",
-   "torOrt": "src/modules/notation/repository.js:1101",
+   "torOrt": "src/modules/notation/repository.js:1113",
    "eingabe": {
     "id": "{id de la proposition rendue par puenktlichkeitBuchen}",
     "entscheidung": "angenommen",
@@ -26370,7 +26370,7 @@
      "porte": "notationRepository.ereignisEntscheiden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1127",
+     "zeile": "src/modules/notation/repository.js:1139",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben",
@@ -26413,9 +26413,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.regelnSpeichern (src/modules/notation/repository.js:1080)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.regelnSpeichern (src/modules/notation/repository.js:1092)",
    "tor": "notationRepository.regelnSpeichern",
-   "torOrt": "src/modules/notation/repository.js:1080",
+   "torOrt": "src/modules/notation/repository.js:1092",
    "eingabe": {
     "deltas": {
      "ln_verspaetung": -4
@@ -26450,7 +26450,7 @@
      "porte": "notationRepository.regelnSpeichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1127",
+     "zeile": "src/modules/notation/repository.js:1139",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben",
@@ -26492,9 +26492,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.regelnZuruecksetzen (src/modules/notation/repository.js:1081)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.regelnZuruecksetzen (src/modules/notation/repository.js:1093)",
    "tor": "notationRepository.regelnZuruecksetzen",
-   "torOrt": "src/modules/notation/repository.js:1081",
+   "torOrt": "src/modules/notation/repository.js:1093",
    "eingabe": {
     "grund": "LAUF 4, essai : retour au barème standard après l'essai du 28.11",
     "basis": {
@@ -26527,7 +26527,7 @@
      "porte": "notationRepository.regelnZuruecksetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1127",
+     "zeile": "src/modules/notation/repository.js:1139",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben",
@@ -26569,9 +26569,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.schuldEntscheiden (src/modules/notation/repository.js:1114)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.schuldEntscheiden (src/modules/notation/repository.js:1126)",
    "tor": "notationRepository.schuldEntscheiden",
-   "torOrt": "src/modules/notation/repository.js:1114",
+   "torOrt": "src/modules/notation/repository.js:1126",
    "eingabe": {
     "id": "st-vt2609-b05-2026-11-28",
     "mitarbeiterId": "m01",
@@ -26608,7 +26608,7 @@
      "porte": "notationRepository.schuldEntscheiden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1127",
+     "zeile": "src/modules/notation/repository.js:1139",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben",
@@ -26656,9 +26656,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeAntworten (src/modules/notation/repository.js:1103)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeAntworten (src/modules/notation/repository.js:1115)",
    "tor": "notationRepository.stellungnahmeAntworten",
-   "torOrt": "src/modules/notation/repository.js:1103",
+   "torOrt": "src/modules/notation/repository.js:1115",
    "eingabe": {
     "id": "st-vt2609-b05-2026-11-28",
     "mitarbeiterId": "m01",
@@ -26697,7 +26697,7 @@
      "porte": "notationRepository.stellungnahmeAntworten",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1127",
+     "zeile": "src/modules/notation/repository.js:1139",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben",
@@ -26739,9 +26739,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeLoeschen (src/modules/notation/repository.js:1116)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeLoeschen (src/modules/notation/repository.js:1128)",
    "tor": "notationRepository.stellungnahmeLoeschen",
-   "torOrt": "src/modules/notation/repository.js:1116",
+   "torOrt": "src/modules/notation/repository.js:1128",
    "eingabe": {
     "id": "st-vt2609-b05-2026-11-28",
     "grund": "Affäre doppelt erfasst, irrtümlich angelegt",
@@ -26775,7 +26775,7 @@
      "porte": "notationRepository.stellungnahmeLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1127",
+     "zeile": "src/modules/notation/repository.js:1139",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben",
@@ -26817,9 +26817,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeSpeichern (src/modules/notation/repository.js:1102)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeSpeichern (src/modules/notation/repository.js:1114)",
    "tor": "notationRepository.stellungnahmeSpeichern",
-   "torOrt": "src/modules/notation/repository.js:1102",
+   "torOrt": "src/modules/notation/repository.js:1114",
    "eingabe": {
     "id": "st-vt2609-b05-2026-11-28",
     "baustelle": "VT2609-B05 Darmstadt",
@@ -26861,7 +26861,7 @@
      "porte": "notationRepository.stellungnahmeSpeichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1127",
+     "zeile": "src/modules/notation/repository.js:1139",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben",
@@ -26903,9 +26903,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeStatus (src/modules/notation/repository.js:1109)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeStatus (src/modules/notation/repository.js:1121)",
    "tor": "notationRepository.stellungnahmeStatus",
-   "torOrt": "src/modules/notation/repository.js:1109",
+   "torOrt": "src/modules/notation/repository.js:1121",
    "eingabe": {
     "id": "st-vt2609-b05-2026-11-28",
     "status": "erledigt",
@@ -26939,7 +26939,7 @@
      "porte": "notationRepository.stellungnahmeStatus",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1127",
+     "zeile": "src/modules/notation/repository.js:1139",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben",
@@ -39347,9 +39347,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungLoeschen (src/modules/notation/repository.js:1115)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungLoeschen (src/modules/notation/repository.js:1127)",
    "tor": "notationRepository.bewertungLoeschen",
-   "torOrt": "src/modules/notation/repository.js:1115",
+   "torOrt": "src/modules/notation/repository.js:1127",
    "eingabe": {
     "bewertungId": "bw-vt2609-m05-ln-verspaetung-2026-11-28",
     "grund": "",
@@ -39423,9 +39423,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungLoeschen (src/modules/notation/repository.js:1115)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungLoeschen (src/modules/notation/repository.js:1127)",
    "tor": "notationRepository.bewertungLoeschen",
-   "torOrt": "src/modules/notation/repository.js:1115",
+   "torOrt": "src/modules/notation/repository.js:1127",
    "eingabe": {
     "bewertungId": "bw-vt2609-m05-ln-verspaetung-2026-11-28",
     "grund": "Verspätung nachträglich entschuldigt, Punkt zurückgenommen",
@@ -39486,7 +39486,7 @@
      "porte": "notationRepository.bewertungLoeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1127",
+     "zeile": "src/modules/notation/repository.js:1139",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -39589,9 +39589,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungLoeschen (src/modules/notation/repository.js:1115)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungLoeschen (src/modules/notation/repository.js:1127)",
    "tor": "notationRepository.bewertungLoeschen",
-   "torOrt": "src/modules/notation/repository.js:1115",
+   "torOrt": "src/modules/notation/repository.js:1127",
    "eingabe": {
     "bewertungId": "bw-vt2609-m05-ln-verspaetung-2026-11-28",
     "grund": "Verspätung nachträglich entschuldigt, Punkt zurückgenommen",
@@ -39627,7 +39627,7 @@
      "porte": "notationRepository.bewertungLoeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1127",
+     "zeile": "src/modules/notation/repository.js:1139",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben",
@@ -39677,9 +39677,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungLoeschen (src/modules/notation/repository.js:1115)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungLoeschen (src/modules/notation/repository.js:1127)",
    "tor": "notationRepository.bewertungLoeschen",
-   "torOrt": "src/modules/notation/repository.js:1115",
+   "torOrt": "src/modules/notation/repository.js:1127",
    "eingabe": {
     "bewertungId": "bw-vt2609-m05-ln-verspaetung-2026-11-28",
     "grund": "second onglet, même retrait",
@@ -39776,9 +39776,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.regelnZuruecksetzen (src/modules/notation/repository.js:1081)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.regelnZuruecksetzen (src/modules/notation/repository.js:1093)",
    "tor": "notationRepository.regelnZuruecksetzen",
-   "torOrt": "src/modules/notation/repository.js:1081",
+   "torOrt": "src/modules/notation/repository.js:1093",
    "eingabe": {
     "grund": "",
     "basis": {
@@ -39843,9 +39843,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.regelnZuruecksetzen (src/modules/notation/repository.js:1081)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.regelnZuruecksetzen (src/modules/notation/repository.js:1093)",
    "tor": "notationRepository.regelnZuruecksetzen",
-   "torOrt": "src/modules/notation/repository.js:1081",
+   "torOrt": "src/modules/notation/repository.js:1093",
    "eingabe": {
     "grund": "LAUF 4, essai : retour au barème standard après l'essai du 28.11",
     "basis": {
@@ -39899,7 +39899,7 @@
      "porte": "notationRepository.regelnZuruecksetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1127",
+     "zeile": "src/modules/notation/repository.js:1139",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -39991,9 +39991,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.regelnZuruecksetzen (src/modules/notation/repository.js:1081)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.regelnZuruecksetzen (src/modules/notation/repository.js:1093)",
    "tor": "notationRepository.regelnZuruecksetzen",
-   "torOrt": "src/modules/notation/repository.js:1081",
+   "torOrt": "src/modules/notation/repository.js:1093",
    "eingabe": {
     "grund": "LAUF 4, essai : retour au barème standard après l'essai du 28.11",
     "basis": {
@@ -40026,7 +40026,7 @@
      "porte": "notationRepository.regelnZuruecksetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1127",
+     "zeile": "src/modules/notation/repository.js:1139",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben",
@@ -40070,9 +40070,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.regelnZuruecksetzen (src/modules/notation/repository.js:1081)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.regelnZuruecksetzen (src/modules/notation/repository.js:1093)",
    "tor": "notationRepository.regelnZuruecksetzen",
-   "torOrt": "src/modules/notation/repository.js:1081",
+   "torOrt": "src/modules/notation/repository.js:1093",
    "eingabe": {
     "grund": "second onglet, même retour au standard",
     "_zweitesOnglet": {
@@ -40156,9 +40156,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeLoeschen (src/modules/notation/repository.js:1116)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeLoeschen (src/modules/notation/repository.js:1128)",
    "tor": "notationRepository.stellungnahmeLoeschen",
-   "torOrt": "src/modules/notation/repository.js:1116",
+   "torOrt": "src/modules/notation/repository.js:1128",
    "eingabe": {
     "id": "st-vt2609-b05-2026-11-28",
     "grund": "",
@@ -40224,9 +40224,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeLoeschen (src/modules/notation/repository.js:1116)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeLoeschen (src/modules/notation/repository.js:1128)",
    "tor": "notationRepository.stellungnahmeLoeschen",
-   "torOrt": "src/modules/notation/repository.js:1116",
+   "torOrt": "src/modules/notation/repository.js:1128",
    "eingabe": {
     "id": "st-vt2609-b05-2026-11-28",
     "grund": "Affäre doppelt erfasst, irrtümlich angelegt",
@@ -40285,7 +40285,7 @@
      "porte": "notationRepository.stellungnahmeLoeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1127",
+     "zeile": "src/modules/notation/repository.js:1139",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -40386,9 +40386,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeLoeschen (src/modules/notation/repository.js:1116)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeLoeschen (src/modules/notation/repository.js:1128)",
    "tor": "notationRepository.stellungnahmeLoeschen",
-   "torOrt": "src/modules/notation/repository.js:1116",
+   "torOrt": "src/modules/notation/repository.js:1128",
    "eingabe": {
     "id": "st-vt2609-b05-2026-11-28",
     "grund": "Affäre doppelt erfasst, irrtümlich angelegt",
@@ -40422,7 +40422,7 @@
      "porte": "notationRepository.stellungnahmeLoeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notation/repository.js:1127",
+     "zeile": "src/modules/notation/repository.js:1139",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben",
@@ -40466,9 +40466,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeLoeschen (src/modules/notation/repository.js:1116)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeLoeschen (src/modules/notation/repository.js:1128)",
    "tor": "notationRepository.stellungnahmeLoeschen",
-   "torOrt": "src/modules/notation/repository.js:1116",
+   "torOrt": "src/modules/notation/repository.js:1128",
    "eingabe": {
     "id": "st-vt2609-b05-2026-11-28",
     "grund": "second onglet, même suppression",
@@ -44940,9 +44940,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.regelnSpeichern (src/modules/notation/repository.js:1080)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.regelnSpeichern (src/modules/notation/repository.js:1092)",
    "tor": "notationRepository.regelnSpeichern",
-   "torOrt": "src/modules/notation/repository.js:1080",
+   "torOrt": "src/modules/notation/repository.js:1092",
    "eingabe": {
     "deltas": {
      "ln_verspaetung": -4
@@ -45019,9 +45019,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeAntworten (src/modules/notation/repository.js:1103)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeAntworten (src/modules/notation/repository.js:1115)",
    "tor": "notationRepository.stellungnahmeAntworten",
-   "torOrt": "src/modules/notation/repository.js:1103",
+   "torOrt": "src/modules/notation/repository.js:1115",
    "eingabe": {
     "id": "st-vt2609-b05-2026-11-28",
     "mitarbeiterId": "m01",
@@ -47970,9 +47970,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungHinzufuegen (src/modules/notation/repository.js:1083)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungHinzufuegen (src/modules/notation/repository.js:1095)",
    "tor": "notationRepository.bewertungZuruecknehmen",
-   "torOrt": "src/modules/notation/repository.js:1083",
+   "torOrt": "src/modules/notation/repository.js:1095",
    "eingabe": {
     "mitarbeiterId": "m05",
     "quelle": "ln_verspaetung",
@@ -48033,9 +48033,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.ereignisEntscheiden (src/modules/notation/repository.js:1101)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.ereignisEntscheiden (src/modules/notation/repository.js:1113)",
    "tor": "notationRepository.bewertungZuruecknehmen",
-   "torOrt": "src/modules/notation/repository.js:1101",
+   "torOrt": "src/modules/notation/repository.js:1113",
    "eingabe": {
     "mitarbeiterId": "m09",
     "quelle": "puenktlichkeit",
@@ -48095,9 +48095,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.schuldEntscheiden (src/modules/notation/repository.js:1114)",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.schuldEntscheiden (src/modules/notation/repository.js:1126)",
    "tor": "notationRepository.bewertungZuruecknehmen",
-   "torOrt": "src/modules/notation/repository.js:1114",
+   "torOrt": "src/modules/notation/repository.js:1126",
    "eingabe": {
     "mitarbeiterId": "m01",
     "quelle": "stellungnahme",
