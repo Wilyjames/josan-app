@@ -287,11 +287,15 @@ export function einsatzTageImMonat(zuordnungen, fahrzeugId, monat, tageImMonat) 
   const belegt = new Set();
   for (const z of zuordnungen || []) {
     if (!z || z.fahrzeugId !== fahrzeugId) continue;
-    const von = String(z.von || "");
+    // R33 — le JOUR, pas l'horodatage : `von`/`bis` sont stockes en ISO
+    // complet (`toISOString`), et "2026-10-15T00:00:00.000Z" > "2026-10-15"
+    // ecartait le premier jour de chaque Zuordnung (meme lecture que `dtag`,
+    // logic.js).
+    const von = String(z.von || "").slice(0, 10);
     // Une Zuordnung sans debut ne dit pas quand elle commence : on n invente
     // pas une couverture qu elle n affirme pas.
     if (!von) continue;
-    const bis = String(z.bis || "");
+    const bis = String(z.bis || "").slice(0, 10);
     for (let d = 1; d <= tageImMonat; d++) {
       const iso = `${monat}-${String(d).padStart(2, "0")}`;
       if (von > iso) continue;

@@ -695,6 +695,19 @@ export function FahrzeugVorschlag({ fahrzeuge = [] }) {
   );
 }
 
+/** R33 — LE MOTIF QUE LA PORTE RÉCLAME, DEMANDÉ. `zuordnungPeriodeFehler`
+ *  ne cède qu'à un `grund` (« … — Grund angeben ») ; le formulaire « Neue
+ *  Periode » n'avait pas ce champ, et la toast réclamait une saisie
+ *  impossible. Rend { ok, grund } ou { ok:false, meldung? } (abandon muet). */
+export async function periodeGrundKlaeren({ fehler, frage: fragen }) {
+  if (!fehler) return { ok: true, grund: null };
+  if (!/Grund angeben$/.test(String(fehler))) return { ok: false, meldung: fehler };
+  const a = await fragen({ titel: tt("Zeitraum überschneidet sich"), text: tt(fehler),
+    eingabe: { label: tt("Grund (Pflicht)"), pflicht: true }, okLabel: tt("Mit Grund speichern") });
+  const grund = a && a.ok ? String(a.text || "").trim() : "";
+  return grund ? { ok: true, grund } : { ok: false };
+}
+
 function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen, zuordnenPeriode, periodeBearbeiten, periodeLoeschen, toast, akteur }) {
   const [busy, setBusy] = useState(false);
   const [historie, setHistorie] = useState(false);
@@ -797,11 +810,14 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
     // le dépôt, et refuse AVANT l'aller-retour (DOSSIER R12 §IV).
     const fehler = zuordnungPeriodeFehler({ mitarbeiterId: pMa, von: pVon, bis: pBis || null,
       fahrzeugId: f.id, zuordnungen });
-    if (fehler) return toast && toast(tt(fehler), "warn");
+    // R33 : « Grund angeben » verlangte einen Grund, den dieses Formular nicht
+    // erfassen konnte — die Periode war nie speicherbar. Er wird jetzt erfragt.
+    const k = await periodeGrundKlaeren({ fehler, frage });
+    if (!k.ok) return k.meldung && toast && toast(tt(k.meldung), "warn");
     setBusy(true);
     try {
       const m = (mitarbeiter || []).find((x) => x.id === pMa) || null;
-      await zuordnenPeriode({ fahrzeugId: f.id, mitarbeiterId: pMa, mitarbeiterName: m ? m.name : null, von: pVon, bis: pBis || null, akteur });
+      await zuordnenPeriode({ fahrzeugId: f.id, mitarbeiterId: pMa, mitarbeiterName: m ? m.name : null, von: pVon, bis: pBis || null, akteur, ...(k.grund ? { grund: k.grund } : {}) });
       toast && toast("✓ " + tt("Periode gespeichert"));
       setPeriodeOffen(false); setPMa(""); setPBis("");
     } catch (e) { toast && toast(tt(e.message), "err"); }
