@@ -46,7 +46,7 @@ import { LN_ESKALATION_SCHWELLE } from "../../ln/managementRepository.js";
 import {
   KOORD_ROLLEN, TODO_PRIO, TODO_STATUS, TODO_QUELLE, abteilungIc,
   statusInfo, quelleInfo, prioInfo, istUeberfaellig,
-  todosNachRolle, todosSortiert, todosFiltern, todoZusammenfassung, ueberwachung,
+  todosNachRolle, todosFiltern, todoZusammenfassung, ueberwachung,
   zielStatusInfo, zieleDerPeriode, zielFortschritt, zieleAusserhalbDerPeriode,
   // 05.09.2026 — décision 22 : la Frist ACCEPTÉE est l'opposable. D4 la donne
   // à la file : la file et le calendrier ne peuvent pas porter deux dates
@@ -74,7 +74,7 @@ import {
   // seul tri — c est la raison d etre de `klickbar` juste au-dessus.
   berichteEingang, berichteZaehler, berichtStatus,
 } from "../logic.js";
-import { todosKalender, monatVerschieben } from "../../todo/logic.js";
+import { todosKalender, monatVerschieben, todosAmTag } from "../../todo/logic.js";
 import DateiLink from "../../kraftstoff/components/DateiLink.jsx";
 import Kalender from "../../todo/components/Kalender.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
@@ -983,7 +983,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
   // Calendrier des Frist de TOUS les profils (filtrés) — Wortlaut 18.07.
   const kal = useMemo(() => todosKalender(gefiltert, monat), [gefiltert, monat]);
   const tagListe = useMemo(() => (selIso
-    ? todosSortiert(gefiltert.filter((t) => t.deadline && isoDay(new Date(t.deadline)) === selIso))
+    ? todosAmTag(gefiltert, selIso)
     : []), [gefiltert, selIso]);
   const tz = todoZusammenfassung(ko.todos);
   // 23.09.2026 (Gate Sweep ⑦) — LA CLEF DE CET ENVOI. Frappée au premier
