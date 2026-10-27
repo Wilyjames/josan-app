@@ -764,9 +764,17 @@ function monatsFenster(datum) {
 export function anteilsFenster(kp) {
   if (!kp || kp.satzModus === "satz") return null;
   const monatlich = kp.monatsposten === true || kp.rhythmus === "monatlich";
-  if (!monatlich) return null;
   const von = clean(kp.von), bis = clean(kp.bis);
-  if (ISO_RE.test(von) && ISO_RE.test(bis) && von <= bis) return { von, bis };
+  const zeitraum = ISO_RE.test(von) && ISO_RE.test(bis) && von <= bis;
+  // 27.10.2026 R3.3 INHABER-ENTSCHEID (Etappe 2, Punkt 4) — LEISTUNGSZEITRAUM
+  // ANTEILIG : un poste unique (einmalig) avec von/bis sur plusieurs mois
+  // tombait ENTIER dans la période de son datum, et se répartissait sur les
+  // chantiers actifs de TOUT le Leistungszeitraum. Désormais chaque période
+  // reçoit la part de ses jours, et la répartition se fait sur les chantiers
+  // actifs de CETTE part (von/bis ramenés à l'intersection).
+  const einmalig = !kp.rhythmus || kp.rhythmus === "einmalig";
+  if (zeitraum && (monatlich || einmalig)) return { von, bis };
+  if (!monatlich) return null;
   return kp.datum ? monatsFenster(kp.datum) : null;
 }
 /** Les positions de la période, chacune avec SA part (même règle partout :
