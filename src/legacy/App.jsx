@@ -417,7 +417,7 @@ import { rueckRepository } from "../modules/bestaetigung/repository.js"; import 
 import { abschlussRepository } from "../modules/abschluss/repository.js";
 import { MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag, FUELREQ_KEY, kraftstoffProBaustelle, baustellenkaesten, pauschalKraftstoff, fuelPrognose, KraftstoffWaechter, belegFehlt, schichtKoordinaten } from "../modules/kraftstoff/index.js";
 // n°110 : le gros Warnung du Mitarbeiters — SES LN manquants (Sakra/BÜP).
-import { lnFehltFuerMa } from "../modules/ln/logic.js"; import { kastenDuplikatZiel, DUPLIKAT_ANS_ENDE_HINWEIS } from "../modules/ln/kastenNummern.js"; /* R3.3 a : dupB, Kopie ans Ende statt Umnummerierung */
+import { lnFehltFuerMa } from "../modules/ln/logic.js"; import { lnTagGedeckt } from "../modules/ln/dossier.js"; /* R3.4 S5 : LN akzeptiert = LN */ import { kastenDuplikatZiel, DUPLIKAT_ANS_ENDE_HINWEIS } from "../modules/ln/kastenNummern.js"; /* R3.3 a : dupB, Kopie ans Ende statt Umnummerierung */
 import { lnAnfrageRepository } from "../modules/ln/anfrageRepository.js";
 // 30.09.2026 · E3 (update 11) — `lnKey` arrive d'ICI et n'est plus réécrit en
 // bas du fichier : « lnKey écrit une seule fois » est la phrase du concept, et
@@ -5730,7 +5730,7 @@ function Dispo(props){
           josanBandZahl={bandUnten&&josanBeifahrer&&josanBeifahrer.gelesen&&josanBeifahrer.saetze?(josanBeifahrer.saetze.length+(josanBeifahrer.weitere||0))||null:null}/>}
         {view==="quartal"&&<QuartalView data={data} openWeek={(i)=>{setWi(i);go("plan");}}
           anlegen={props.addWeek?(mon)=>{props.addWeek(mon);go("plan");}:null}/>}
-        {view==="bilanz"&&(week?<Bilanz week={week} sd={data.stammdaten} drole={drole} anfragen={bilanzLt.anfragen}/>:<KeineWoche go={go}/>)}
+        {view==="bilanz"&&(week?<Bilanz week={week} sd={data.stammdaten} drole={drole} anfragen={bilanzLt.anfragen} lnState={props.lnState}/>:<KeineWoche go={go}/>)}
         {view==="fuel"&&<KraftstoffFuelView {...props} week={week} drole={drole}/>}
         {view==="material"&&<MaterialView {...props} week={week} drole={drole}
           matDeepId={view==="material"?matDeepId:null} matDeepUnit={matDeepUnit} onMatDeepConsumed={()=>{setMatDeepId(null);setMatDeepUnit(null);}}/>}
@@ -12331,7 +12331,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
 }
 
 // ---------- BILANZ (9 Blöcke) ----------
-function Bilanz({week,sd,drole,anfragen}){
+function Bilanz({week,sd,drole,anfragen,lnState}){
   // 03.09 : le repli d'un profil absent de la table était `BILANZ_SECS.master`
   // — les neuf blocs, dont l'argent du 04. Le découpage se demande maintenant
   // à roles.js, qui ne donne RIEN à un nom que la matrice ignore (Q06/Q41).
@@ -12394,7 +12394,7 @@ function Bilanz({week,sd,drole,anfragen}){
       <div key={i} className="drow"><span className="b w150">{m.name}</span><span className="mono">{matAnzeige(m,{boxWort:tt("Box")})||"–"}</span>
         <span className="grow fns">{m.standort}</span><span>{m.status}</span></div>)}/>
       :<Empty>{tt("Kein Material erfasst.")}</Empty>}</Sec>;})()}
-    {showSec("07")&&<Sec n="07" t="OHNE LEISTUNGSNACHWEIS (LN)"><Missing items={BD.filter(x=>!x.ln)}/></Sec>}
+    {showSec("07")&&<Sec n="07" t="OHNE LEISTUNGSNACHWEIS (LN)"><Missing items={BD.filter(x=>!lnTagGedeckt(lnState,week.tag,x.block,x.tag,{planX:x.ln}))}/></Sec>}
     {showSec("08")&&<Sec n="08" t="OHNE RECHNUNGSFREIGABE (RE)"><Missing items={BD.filter(x=>!x.re)}/></Sec>}
     {showSec("09")&&<Sec n="09" t="DOPPELSCHICHTEN (GEMELDET ALS)">{S.doppel.length?S.doppel.map((d,i)=>(
       <div key={i} className="drow warn"><span className="b w150">{d.name}</span><span>{tt(DAYS[d.tag])}</span>

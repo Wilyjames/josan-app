@@ -444,6 +444,27 @@ function monateImBereich(von, bis, bisMonat) {
   return out;
 }
 
+// ------------------------------------------------------------
+//  28.10.2026 · R3.4 S2 — LE LOYER DE NOVEMBRE N'EXISTAIT PAS.
+//  Test d'écran (Staging) : maison 600 €/Monat, versement de novembre saisi,
+//  Andrei deux nuits sur ECRAN-TEST le 03.11 — et AUCUN euro d'Unterkunft
+//  dans la Rentabilität 2026. `bisMonat` valait le mois COURANT (2026-10) :
+//  un mois futur ne naissait jamais, même documenté. L'horizon s'étend
+//  désormais au dernier mois qu'une Zuordnung (von/bis) ou un versement
+//  touche — un mois futur entre seulement quand une donnée le nomme.
+// ------------------------------------------------------------
+export function unterkunftHorizont({ heute = new Date(), zuordnungen = [], zahlungen = [] } = {}) {
+  const d = heute instanceof Date ? heute : new Date(heute);
+  let max = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+  const nimm = (x) => {
+    const m = clean(x).slice(0, 7);
+    if (/^\d{4}-\d{2}$/.test(m) && m > max) max = m;
+  };
+  for (const z of zuordnungen || []) if (z) { nimm(z.von); nimm(z.bis); }
+  for (const z of zahlungen || []) if (z && zahl(z.betragIst) > 0) nimm(z.monat);
+  return max;
+}
+
 export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
   unterkunftZuordnungen = [], unterkunftVertraege = [], unterkunftZahlungen = [] } = {}) {
   if (!bisMonat) return [];
@@ -486,7 +507,11 @@ export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
     // Konzept 07.08 §14 : des Zuordnungen actives ce mois-ci ? Le coût
     // s'éclate PAR BAUSTELLE (part stable par zuordnungId), et le
     // Leerstand reste une position VISIBLE, jamais répartie en douce.
-    const teilung = aufteilungJeBaustelle({ unterkunft: u,
+    // R3.4 S2 (28.10.2026) : la part de chaque Baustelle suit ses NUITS-
+    // PLACES du mois (têtes × nuits), plus le seul nombre de têtes — deux
+    // nuits sur ECRAN-TEST ne pèsent pas autant qu'un mois plein ailleurs.
+    // La part utilisée (nuits-places ÷ capacité × nuits du mois) ne change pas.
+    const teilung = aufteilungJeBaustelle({ unterkunft: u, methode: "naechte",
       zuordnungen: unterkunftZuordnungen, monat, vertraege, kosten: betrag });
     if (teilung.teile.length) {
       for (const t of teilung.teile) {
