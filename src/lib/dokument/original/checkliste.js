@@ -263,6 +263,15 @@ export async function checklisteFuellen({ pdf, leer, fonts, G, D, protokoll }) {
       pdf.addPage(kopie);
     }
     const s = stift(pdf, pdf.getPage(1 + n), fonts, protokoll, 2 + n);
+    //  27.10.2026 · R34 — LA PAGE REPRISE DISAIT « Seite 2 ». L'original
+    //  imprime son numéro au pied (x 547,3 · y 15,9) ; chaque reprise de la
+    //  page 2 le recopiait, et une Personal-Anlage de trois feuilles sortait
+    //  « Seite 2, Seite 2, Seite 2 ». Le chiffre imprimé est couvert et la
+    //  page porte le sien.
+    if (n > 0) {
+      s.decke({ x: 546, y: 13.5, w: 14, h: 10 });
+      s.zelle("seite", String(2 + n), { x: 547.3, y: 15.9, max: 12, size: 7.5, min: 7.5, fett: true });
+    }
     const teil = personal.slice(n * PERSONAL_ZEILEN_JE_SEITE, (n + 1) * PERSONAL_ZEILEN_JE_SEITE);
     const r = personalSeite(s, D, teil, n === 0, details);
     if (n === 0) restDetails = r;
