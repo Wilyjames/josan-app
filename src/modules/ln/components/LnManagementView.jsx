@@ -198,6 +198,9 @@ export default function LnManagementView(props) {
   // Qui a le droit de revenir sur une décision LN. Le domaine « ln » n'existe
   // pas encore dans SCHREIB_BEREICHE : l'écran lit la MÊME liste que la porte
   // (`lnEntscheider`, managementRepository.js) — jamais une copie.
+  // R3.3 (c) — « RE setzen ✓ » nur, wer `ln` schreibt (role_permissions).
+  const darfLnSchreiben = darfSchreiben("ln", drole || null,
+    (data.stammdaten && data.stammdaten.schreibrechte) || null);
   const darfEntscheidungZurueck = lnEntscheider(
     (data.stammdaten && data.stammdaten.schreibrechte) || null).includes(drole || "");
   // ============================================================
@@ -660,8 +663,9 @@ export default function LnManagementView(props) {
           {e.lnStatus === "akzeptiert" && darfEntscheidungZurueck && entkZiel !== e.key && !!e.rec && e.rec.st === "geprueft" &&
             <button className="linkbtn" onClick={() => { setEntkZiel(e.key); setEntkGrund(""); }}>
               ⛓ {tt("Baustelle entfallen — entkoppeln")}</button>}
-          {e.needsRe &&
-            <button className="linkbtn" style={{ color: C.green }} onClick={() => mgmt.reSetzen(e, true)}>€ {tt("RE setzen ✓")}</button>}
+          {e.needsRe && darfLnSchreiben &&
+            <button className="linkbtn" style={{ color: C.green }} onClick={() => mgmt.reSetzen(e, true, drole || null,
+              (data && data.stammdaten && data.stammdaten.schreibrechte) || null)}>€ {tt("RE setzen ✓")}</button>}
           <button className="linkbtn" title={tt("Frage an die Einsatzleitung — Antwort und Entscheidung bleiben an dieser Schicht")}
             data-anker="lnb-klaerung-fragen" data-id={e.key}
             onClick={() => {
