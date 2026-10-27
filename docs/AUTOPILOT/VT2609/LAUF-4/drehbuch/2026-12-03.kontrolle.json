@@ -8564,7 +8564,7 @@
     "anker": [
      "lnd-phase-setzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:525 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseSetzen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase setzen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:533 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseSetzen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase setzen »"
    }
   },
   {
@@ -9353,7 +9353,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:191 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:188 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich",
@@ -15012,7 +15012,7 @@
     "anker": [
      "lnd-phase-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:528 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:536 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase zurücknehmen »"
    }
   },
   {
@@ -15397,7 +15397,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:191 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:188 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -19033,7 +19033,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:191 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:188 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"

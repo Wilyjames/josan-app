@@ -12626,9 +12626,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:845)",
+   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:846)",
    "tor": "ln.sakraAnschreiben",
-   "torOrt": "src/modules/ln/hooks.js:845",
+   "torOrt": "src/modules/ln/hooks.js:846",
    "eingabe": {
     "key": "23.11-29.11.26|5",
     "baustelle": "VT2609-B06 Nürnberg",
@@ -12674,7 +12674,7 @@
      "porte": "ln.sakraAnschreiben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/hooks.js:845",
+     "zeile": "src/modules/ln/hooks.js:846",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -12682,7 +12682,7 @@
      "porte": "ln.sakraAnschreiben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/ln/hooks.js:855",
+     "zeile": "src/modules/ln/hooks.js:856",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "sakra_angeschrieben",
@@ -12761,9 +12761,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:845)",
+   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:846)",
    "tor": "ln.sakraAnschreiben",
-   "torOrt": "src/modules/ln/hooks.js:845",
+   "torOrt": "src/modules/ln/hooks.js:846",
    "eingabe": {
     "key": "23.11-29.11.26|5",
     "baustelle": "VT2609-B06 Nürnberg",
@@ -12794,7 +12794,7 @@
      "porte": "ln.sakraAnschreiben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/hooks.js:850",
+     "zeile": "src/modules/ln/hooks.js:851",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Leistungsnachweise“ nicht schreiben",
@@ -12844,9 +12844,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:845)",
+   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:846)",
    "tor": "ln.sakraAnschreiben",
-   "torOrt": "src/modules/ln/hooks.js:845",
+   "torOrt": "src/modules/ln/hooks.js:846",
    "eingabe": {
     "key": "23.11-29.11.26|5",
     "baustelle": "VT2609-B06 Nürnberg",
@@ -12990,7 +12990,7 @@
      "porte": "lnAnfrageRepository.anfordern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/anfrageRepository.js:181",
+     "zeile": "src/modules/ln/anfrageRepository.js:183",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -13028,7 +13028,7 @@
      "porte": "lnAnfrageRepository.anfordern",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/ln/anfrageRepository.js:108",
+     "zeile": "src/modules/ln/anfrageRepository.js:110",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -13131,7 +13131,7 @@
      "porte": "lnAnfrageRepository.anfordern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/anfrageRepository.js:181",
+     "zeile": "src/modules/ln/anfrageRepository.js:183",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „LN anfordern“ nicht schreiben",
@@ -13297,9 +13297,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnAnfrageRepository.erledigen (src/modules/ln/anfrageRepository.js:123)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnAnfrageRepository.erledigen (src/modules/ln/anfrageRepository.js:125)",
    "tor": "lnAnfrageRepository.erledigen",
-   "torOrt": "src/modules/ln/anfrageRepository.js:123",
+   "torOrt": "src/modules/ln/anfrageRepository.js:125",
    "eingabe": {
     "key": "23.11-29.11.26|6|box"
    },
@@ -13356,9 +13356,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnAnfrageRepository.erledigen (src/modules/ln/anfrageRepository.js:123)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnAnfrageRepository.erledigen (src/modules/ln/anfrageRepository.js:125)",
    "tor": "lnAnfrageRepository.erledigen",
-   "torOrt": "src/modules/ln/anfrageRepository.js:123",
+   "torOrt": "src/modules/ln/anfrageRepository.js:125",
    "eingabe": {
     "key": "23.11-29.11.26|6|box",
     "grund": "hochgeladen",
@@ -13412,7 +13412,7 @@
      "porte": "lnAnfrageRepository.erledigen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/anfrageRepository.js:181",
+     "zeile": "src/modules/ln/anfrageRepository.js:183",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -13420,7 +13420,7 @@
      "porte": "lnAnfrageRepository.erledigen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/ln/anfrageRepository.js:128",
+     "zeile": "src/modules/ln/anfrageRepository.js:130",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -13430,7 +13430,7 @@
      "porte": "lnAnfrageRepository.erledigen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/ln/anfrageRepository.js:135",
+     "zeile": "src/modules/ln/anfrageRepository.js:137",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ln_anfrage_erledigt",
@@ -13490,9 +13490,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnAnfrageRepository.erledigen (src/modules/ln/anfrageRepository.js:123)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnAnfrageRepository.erledigen (src/modules/ln/anfrageRepository.js:125)",
    "tor": "lnAnfrageRepository.erledigen",
-   "torOrt": "src/modules/ln/anfrageRepository.js:123",
+   "torOrt": "src/modules/ln/anfrageRepository.js:125",
    "eingabe": {
     "key": "23.11-29.11.26|6|box",
     "grund": "hochgeladen",
@@ -13526,7 +13526,7 @@
      "porte": "lnAnfrageRepository.erledigen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/anfrageRepository.js:181",
+     "zeile": "src/modules/ln/anfrageRepository.js:183",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „LN anfordern“ nicht schreiben",
@@ -13573,9 +13573,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnAnfrageRepository.erledigen (src/modules/ln/anfrageRepository.js:123)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnAnfrageRepository.erledigen (src/modules/ln/anfrageRepository.js:125)",
    "tor": "lnAnfrageRepository.erledigen",
-   "torOrt": "src/modules/ln/anfrageRepository.js:123",
+   "torOrt": "src/modules/ln/anfrageRepository.js:125",
    "eingabe": {
     "key": "23.11-29.11.26|0|box",
     "grund": "eingereicht",
@@ -13590,7 +13590,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lnanfragen",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/ln/anfrageRepository.js:133"
+      "clefQuelle": "src/modules/ln/anfrageRepository.js:135"
      },
      {
       "was": "état final",
@@ -13620,14 +13620,14 @@
      "porte": "lnAnfrageRepository.erledigen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/ln/anfrageRepository.js:133",
+     "zeile": "src/modules/ln/anfrageRepository.js:135",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:lnanfragen",
-      "clefQuelle": "src/modules/ln/anfrageRepository.js:133"
+      "clefQuelle": "src/modules/ln/anfrageRepository.js:135"
      },
      "endzustand": "les deux réclamations (B07 et B01) sont erledigt dans state:lnanfragen : la seconde écriture, refusée par le serveur, est rejouée sur la liste fraîche, rien n'est perdu"
     }
@@ -23590,7 +23590,7 @@
      "porte": "lnAnfrageRepository.anfordern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/anfrageRepository.js:181",
+     "zeile": "src/modules/ln/anfrageRepository.js:183",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „LN anfordern“ nicht schreiben",
@@ -23639,9 +23639,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnAnfrageRepository.erledigen (src/modules/ln/anfrageRepository.js:123)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnAnfrageRepository.erledigen (src/modules/ln/anfrageRepository.js:125)",
    "tor": "lnAnfrageRepository.erledigen",
-   "torOrt": "src/modules/ln/anfrageRepository.js:123",
+   "torOrt": "src/modules/ln/anfrageRepository.js:125",
    "eingabe": {
     "key": "23.11-29.11.26|6|box",
     "grund": "hochgeladen",
@@ -23675,7 +23675,7 @@
      "porte": "lnAnfrageRepository.erledigen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/anfrageRepository.js:181",
+     "zeile": "src/modules/ln/anfrageRepository.js:183",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „LN anfordern“ nicht schreiben",
@@ -38260,9 +38260,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:845)",
+   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:846)",
    "tor": "ln.sakraAnschreiben",
-   "torOrt": "src/modules/ln/hooks.js:845",
+   "torOrt": "src/modules/ln/hooks.js:846",
    "eingabe": {
     "key": "23.11-29.11.26|5",
     "baustelle": "VT2609-B06 Nürnberg",
@@ -38336,9 +38336,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnAnfrageRepository.erledigen (src/modules/ln/anfrageRepository.js:123)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnAnfrageRepository.erledigen (src/modules/ln/anfrageRepository.js:125)",
    "tor": "lnAnfrageRepository.erledigen",
-   "torOrt": "src/modules/ln/anfrageRepository.js:123",
+   "torOrt": "src/modules/ln/anfrageRepository.js:125",
    "eingabe": {
     "key": "23.11-29.11.26|6|box",
     "grund": "hochgeladen",
