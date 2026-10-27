@@ -1142,6 +1142,24 @@
       "tabelle:kv_lese_quellen",
       "trigger:app_state.trg_96_kv_lese_form",
       "trigger:app_state.trg_96_kv_lese_form_weg"
+    ],
+    "20261027050000": [
+      "constraint:app_state_teilrecht.app_state_teilrecht_pkey",
+      "funktion:app_state_teilrecht_garde()",
+      "index:app_state_teilrecht_pkey",
+      "koerper:app_state_teilrecht_garde()",
+      "recht:app_state_teilrecht anon",
+      "recht:app_state_teilrecht authenticated",
+      "recht:app_state_teilrecht service_role",
+      "spalte:app_state_ma_schalter.teil_scharf",
+      "spalte:app_state_teilrecht.bereich",
+      "spalte:app_state_teilrecht.grundschluessel",
+      "spalte:app_state_teilrecht.notiz",
+      "spalte:app_state_teilrecht.recht",
+      "spalte:app_state_teilrecht.regel",
+      "spalte:app_state_teilrecht.scharf",
+      "tabelle:app_state_teilrecht",
+      "trigger:app_state.trg_16_app_state_teilrecht"
     ]
   }
 }
