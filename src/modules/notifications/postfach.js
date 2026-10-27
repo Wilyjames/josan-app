@@ -204,31 +204,45 @@ export function nsFuerAdresse(an) {
 }
 
 /** Applique à chaque avis l'état lu de SON propriétaire (jamais celui du
- *  lecteur). Fonction pure : elle rend une liste neuve, elle n'écrit rien. */
-export function statusJeBesitzer(liste, statusRaw) {
+ *  lecteur). Fonction pure : elle rend une liste neuve, elle n'écrit rien.
+ *  R33 · Etappe 2 — `box` : in einer FREMDEN Box gehören der Tronc commun
+ *  (`dispo`) und die Rundmeldung (`ma:*`) dem Box-Besitzer; sie zeigen
+ *  seinen Lesestatus (wie seine eigene Glocke: flach + sein Carnet). */
+export function statusJeBesitzer(liste, statusRaw, { box = null } = {}) {
   const raw = statusRaw && typeof statusRaw === "object" ? statusRaw : {};
   const flach = {}; // ancien format (id → {g,b}) : base migrée pour tous
   for (const [k, v] of Object.entries(raw)) if (!istNsKey(k)) flach[k] = v;
+  const b = String(box || "");
+  const nsVon = (an) => nsFuerAdresse(an)
+    || (an === "dispo" && b.startsWith("dispo:") ? b : null)
+    || (an === "ma:*" && b.startsWith("ma:") && b !== "ma:*" ? b : null);
   const nachNs = new Map();
   for (const n of Array.isArray(liste) ? liste : []) {
-    const ns = nsFuerAdresse(n && n.an);
+    const ns = nsVon(n && n.an);
     const schluessel = ns || "";
     if (!nachNs.has(schluessel)) nachNs.set(schluessel, { ...flach, ...((ns && raw[ns]) || {}) });
   }
   // un seul passage, et le statut de chaque avis vient de son propre carnet
   return (Array.isArray(liste) ? liste : []).flatMap((n) =>
-    wendeStatusAn([n], nachNs.get(nsFuerAdresse(n && n.an) || "") || flach));
+    wendeStatusAn([n], nachNs.get(nsVon(n && n.an) || "") || flach));
 }
 
 /** LE POSTFACH GÉNÉRAL — tout le courrier du sidecar, chacun avec l'état lu
  *  de son destinataire. Deux lectures, aucune écriture. */
 export async function postfachUnion() {
+  const { v2, statusRaw } = await postfachUnionRoh();
+  return statusJeBesitzer(v2, statusRaw);
+}
+
+/** Die zwei Lesungen der Union, roh — damit die Box ihren Besitzer-Status
+ *  anwenden kann (R33 · Etappe 2). Aucune écriture. */
+export async function postfachUnionRoh() {
   const [v2, statusRaw] = await Promise.all([
     // Plan KV, étape 3 : la copie du magasin n'est plus tenue → la table.
     kvAus("notifications") ? notificationsRepository.meldungenVomTyp() : sGet(KV_NOTIF_V2_KEY, []),
     sGet(KV_STATUS_KEY, {}),
   ]);
-  return statusJeBesitzer(Array.isArray(v2) ? v2 : [], statusRaw);
+  return { v2: Array.isArray(v2) ? v2 : [], statusRaw };
 }
 
 // ------------------------------------------------------------
@@ -289,11 +303,12 @@ export function usePostfach(who) {
   if (alles && !unionHorcher) unionHorcherSetzen();
   const q = useQuery({
     queryKey: POSTFACH_UNION_QK,
-    queryFn: postfachUnion,
+    queryFn: postfachUnionRoh,
     enabled: alles,
     staleTime: UNION_FRISCH_MS,
   });
-  const union = alles && Array.isArray(q.data) ? q.data : [];
+  const roh = alles && q.data && Array.isArray(q.data.v2) ? q.data : null;
+  const union = roh ? statusJeBesitzer(roh.v2, roh.statusRaw) : [];
   const boxen = postfaecherFuer(who, { adressen: union.map((n) => n && n.an) });
   const eigen = postfachId(who);
   // Une boîte qui disparaît de la liste (le courrier qui la faisait connaître
@@ -303,7 +318,8 @@ export function usePostfach(who) {
   const fremd = istFremdesPostfach(who, gewaehlt);
   return {
     box: gewaehlt, setBox, boxen, eigen, fremd,
-    liste: fremd ? postfachFilter(union, gewaehlt, { fremd: true }) : null,
+    liste: fremd ? postfachFilter(statusJeBesitzer(roh ? roh.v2 : [], roh && roh.statusRaw, { box: gewaehlt }),
+      gewaehlt, { fremd: true }) : null,
     laedt: fremd && q.isLoading,
   };
 }

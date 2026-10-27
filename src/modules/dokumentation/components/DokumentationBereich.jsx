@@ -44,6 +44,7 @@ import {
 import { dokumentationRepository, hatBuch } from "../repository.js";
 import { ausgabeFreigegeben, vorschauSchluessel, AUSGABE_SPERRE_TEXT } from "../logic.js";
 import { SCHWELLEN } from "../regeln.js";
+import { hatRecht } from "../../../lib/rechte.js";
 
 function Sec({ ic, t, sub, chip, children }) {
   return (
@@ -55,8 +56,9 @@ function Sec({ ic, t, sub, chip, children }) {
     </section>);
 }
 
-/** Les profils qui règlent les seuils (décision ⑥) — la même porte que le dépôt. */
-const REGELT_SCHWELLEN = ["master", "chefin"];
+/** Qui règle les seuils (décision ⑥) : le droit nommé `sonder.doku_schwellen`
+ *  (role_permissions, migration r33 20261029130000) — la même porte que le dépôt. */
+const DOKU_SCHWELLEN_RECHT = "sonder.doku_schwellen";
 
 /** 23.09.2026 (Gate Sweep ⑦) — la clef d'UN envoi (`clientRequestId`). */
 const neuerSendeRuf = () => "dok-" + Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
@@ -87,7 +89,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
   const gewaehlt = meine.find((a) => a.id === abteilungId) || null;
   const dateiname = gewaehlt ? dokuDateiname({ abteilungId, spanne, fokus }) : "";
   const sagen = (txt, stil) => { if (toast) toast(stil ? tt(txt) : "✓ " + tt(txt), stil); };
-  const darfRegeln = REGELT_SCHWELLEN.includes(drole);
+  const darfRegeln = hatRecht(DOKU_SCHWELLEN_RECHT, drole);
   const kundenVariante = abteilungId === "einsatzleitung";
 
   useEffect(() => {

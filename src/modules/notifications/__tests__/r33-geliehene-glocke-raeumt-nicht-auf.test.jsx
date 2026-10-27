@@ -35,10 +35,16 @@ beforeEach(() => {
 afterEach(() => { vi.unstubAllGlobals(); queryClient.clear(); });
 
 describe("R33 · 🧹 in der geliehenen Mitarbeiter-Ansicht", () => {
-  it("die eigene Glocke des Mitarbeiters bietet 🧹 an (Kontrolle)", () => {
+  // R33 · Etappe 2 — die Kontrolle „die eigene Glocke des Mitarbeiters
+  //  bietet 🧹“ schrieb das alte Verhalten fest: 🧹 zieht HAUSWEIT zurück
+  //  (Meldungen an unerreichbare `dispo:<…>`-Adressen), ein Mitarbeiter darf
+  //  das nie. Der Besen gehört seitdem nur Dispo-Profilen mit Schreibrecht
+  //  „meldungen“ (r33-besen-nur-fuer-die-dispo.test.jsx). Die Kontrolle prüft
+  //  nun: die eigene Glocke ist offen, zeigt ihre Meldung — und keinen Besen.
+  it("die eigene Glocke des Mitarbeiters zeigt die Meldung, aber kein 🧹 (Kontrolle)", () => {
     const html = rendere(true);
     expect(html).toContain("Antrag genehmigt");
-    expect(html).toContain("Erledigte aufräumen");
+    expect(html).not.toContain("Erledigte aufräumen");
   });
 
   it("die geliehene Ansicht (quittiert=false) bietet KEIN 🧹 — sie schreibt nichts", () => {

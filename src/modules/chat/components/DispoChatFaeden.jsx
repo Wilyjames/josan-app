@@ -68,6 +68,8 @@ import { wochenFaeden, darfDispoChatSchreiben, partnerAus,
   // 05.09.2026 — S61 : le canal de cloche de CE profil Dispo.
   dispoKanal } from "../logic.js";
 import { activeLocale } from "../../../i18n.js";
+import DateiVorschau from "../../../components/DateiVorschau.jsx";
+import ChatAnhang from "./ChatAnhang.jsx";
 
 export default function DispoChatFaeden({ data, week, drole = null, schreibRechte = null,
   me = null, tt = (s) => s, toast, nurLesen = false,
@@ -257,6 +259,7 @@ export function DispoFaden({ faden, data, me, tt, toast, drole, schreibRechte, n
   const [txt, setTxt] = useState("");
   const [busy, setBusy] = useState(false);
   const [hinweis, setHinweis] = useState(null);
+  const [vorschau, setVorschau] = useState(null); // pièce jointe ouverte (DateiVorschau)
   // R16 ① : une clé d'envoi par RÉDACTION — un rejeu après coupure retombe
   // sur le message déjà posé au lieu d'en écrire un second.
   const schluesselRef = useRef(null);
@@ -394,7 +397,10 @@ export function DispoFaden({ faden, data, me, tt, toast, drole, schreibRechte, n
                   <div key={m.id} className={"bub" + (mine ? " me" : "")}>
                     {!mine && <div className="bub-n">{m.vonName}</div>}
                     <div className="bub-t">
-                      {m.dateiName && <span className="chat-datei">📎 {m.dateiName} </span>}
+                      {/* R33 : la pièce s'OUVRE, comme côté Mitarbeiter (ChatAnhang). */}
+                      {m.dateiId
+                        ? <ChatAnhang dateiId={m.dateiId} name={m.dateiName} tt={tt} onOpen={setVorschau} />
+                        : (m.dateiName && <span className="chat-datei">📎 {m.dateiName} </span>)}
                       {m.zurueckgezogen ? <em className="fns">{tt("Gelöscht")}</em> : m.text}
                     </div>
                     <div className="bub-m">
@@ -434,6 +440,7 @@ export function DispoFaden({ faden, data, me, tt, toast, drole, schreibRechte, n
             ? tt("Nur dieser Mitarbeiter, deine Abteilung und die Geschäftsführung lesen mit — dein Name steht an der Nachricht.")
             : tt("Sichtbar für alle, die auf dieser Baustelle geplant sind — dein Name steht an der Nachricht.")}
         </div>
+        {vorschau && <DateiVorschau file={vorschau} name={vorschau.name} onClose={() => setVorschau(null)} />}
       </div>
     </section>
   );

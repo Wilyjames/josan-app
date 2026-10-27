@@ -1075,12 +1075,24 @@ const kv = {
   },
 };
 
+// R33 (Etappe 2) — DAS MITARBEITERKONTO SCHREIBT HIER NUR SEINE ANTWORT.
+// `torWache` schweigt vor "mitarbeiter" (kein Profil der Matrix) : die Porte
+// nahm vom Mitarbeiterkonto jede Bewertung, Schuldfrage und Regel an. Wie
+// `anschlaege#migriereVomLegacy` lehnt die Porte das Konto selbst ab. Offen
+// bleiben seine Antwort (`stellungnahmeAntworten` prüft, dass er genannt ist)
+// und die Kaskaden (Check-in, Durchführung), die `ohneWache` tragen.
+function maSperre() {
+  const a = verlaufAkteur();
+  if (a && String(a.drole || "").trim() === "mitarbeiter")
+    throw new Error("Keine Berechtigung — das Mitarbeiterkonto schreibt keine Bewertungen");
+}
+
 const _notationRepositoryRoh = {
   async uebersicht() { return kv.uebersicht(); },
-  async regelnSpeichern(a) { return kv.regelnSpeichern(a); },
-  async regelnZuruecksetzen(grund) { return kv.regelnZuruecksetzen(grund); },
+  async regelnSpeichern(a) { maSperre(); return kv.regelnSpeichern(a); },
+  async regelnZuruecksetzen(grund) { maSperre(); return kv.regelnZuruecksetzen(grund); },
   async regelnVerlauf(n) { return kv.regelnVerlauf(n); },
-  async bewertungHinzufuegen(a) { return kv.bewertungHinzufuegen(a); },
+  async bewertungHinzufuegen(a) { maSperre(); return kv.bewertungHinzufuegen(a); },
   async bewertungEinmalig(a) { return kv.bewertungEinmalig(a); },
   async bewertungZuruecknehmen(a) { return kv.bewertungZuruecknehmen(a); },
   // 17.09.2026 — les deux cascades ci-dessus reçoivent maintenant l'`akteur`
@@ -1098,22 +1110,22 @@ const _notationRepositoryRoh = {
    *  malus ; c'est lui qui se reprend, et la porte le fait elle-même quand on
    *  rejuge (l.441 : un « angenommen » repris avant de trancher autrement).
    *  La décision, elle, se rejuge par le même geste — comme la Schuldfrage. */
-  async ereignisEntscheiden(a) { return kv.ereignisEntscheiden(a); },
-  async stellungnahmeSpeichern(a) { return kv.stellungnahmeSpeichern(a); },
+  async ereignisEntscheiden(a) { maSperre(); return kv.ereignisEntscheiden(a); },
+  async stellungnahmeSpeichern(a) { maSperre(); return kv.stellungnahmeSpeichern(a); },
   async stellungnahmeAntworten(a) { return kv.stellungnahmeAntworten(a); },
   // 05.09.2026 (ÉCART ABBILDUNG) — la LECTURE ÉTROITE du téléphone : ce que
   // le Mitarbeiter a le droit de voir de son affaire, et pas un champ de plus
   // (n°32). Déclarée `nurLesen` plus bas : elle n'écrit rien, elle ne doit
   // donc pas attendre derrière la file d'écriture du magasin.
   async meineStellungnahmen(maId) { return kv.meineStellungnahmen(maId); },
-  async stellungnahmeStatus(a) { return kv.stellungnahmeStatus(a); },
+  async stellungnahmeStatus(a) { maSperre(); return kv.stellungnahmeStatus(a); },
   /** @rueckweg bewertungZuruecknehmen — trancher une faute POSE un malus ;
    *  c'est lui qui se reprend, et la décision elle-même se rejuge (la
    *  Schuldfrage est révisable par construction : le même geste repose
    *  l'autre statut pour la même personne). */
-  async schuldEntscheiden(a) { return kv.schuldEntscheiden(a); },
-  async bewertungLoeschen(a) { return kv.bewertungLoeschen(a); },
-  async stellungnahmeLoeschen(id, grund) { return kv.stellungnahmeLoeschen(id, grund); },
+  async schuldEntscheiden(a) { maSperre(); return kv.schuldEntscheiden(a); },
+  async bewertungLoeschen(a) { maSperre(); return kv.bewertungLoeschen(a); },
+  async stellungnahmeLoeschen(id, grund) { maSperre(); return kv.stellungnahmeLoeschen(id, grund); },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
