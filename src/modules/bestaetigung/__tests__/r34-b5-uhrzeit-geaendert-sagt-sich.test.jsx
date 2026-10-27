@@ -18,7 +18,8 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import { emptyBlock, weekEinsaetze, setBestaetigungsTor } from "../../../lib/woche.js";
 import { bestaetigungRepository } from "../repository.js";
 import { sKey, schnappschuss, wochenStatus, alleSchichtenVon, uhrzeitMarke } from "../logic.js";
-import { uhrzeitAenderungNotif, schichtAenderungNotif } from "../../notifications/ereignisse.js";
+import { schichtAenderungNotif } from "../../notifications/ereignisse.js";
+import { uhrzeitAenderungNotif } from "../../notifications/uhrzeitGlocke.js";
 import { schichtAenderungsPlan } from "../../verlauf/schichtZeit.js";
 import SchichtBestaetigung from "../components/SchichtBestaetigung.jsx";
 

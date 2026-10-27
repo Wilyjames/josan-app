@@ -306,5 +306,9 @@ export function sucheStart(eintrag, { ort = "", personen = 1 } = {}) {
     ziel, anreise, abreise, naechte, personen, links,
     fiche: suchFiche({ ort: ziel, anreise, abreise, naechte: naechte || 0, personen }),
     fehlt, fehltText: fehlt === "ort" ? ORT_FEHLT_TEXT : (fehlt ? NACHT_FEHLT_TEXT : ""),
+    // R34 · U2 — le séjour que « Haus zuordnen » pose : l'homme du dossier, de
+    // l'arrivée au départ (la couverture d'une Belegung est inclusive).
+    belegung: anreise ? { maId: clean(e.mitarbeiterId) || null, name: clean(e.mitarbeiterName),
+      von: anreise, bis: abreise } : null,
   };
 }

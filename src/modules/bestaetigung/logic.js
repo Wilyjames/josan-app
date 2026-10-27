@@ -488,5 +488,5 @@ export function uhrzeitMarke(status, e) {
   if (!status || status.st !== "bestaetigt" || !status.uhrzeitAlt) return null;
   const alt = String(status.uhrzeitAlt), neu = String(status.uhrzeitNeu || "");
   return { alt, neu, text: `Uhrzeit geändert: ${alt} → ${neu || "—"}`,
-    schluessel: `uz-gesehen:${(e && e.id) || ""}:${normZeit(neu)}` };
+    schluessel: `josan:bestaetigung:uz-gesehen:${(e && e.id) || ""}:${normZeit(neu)}` };
 }
