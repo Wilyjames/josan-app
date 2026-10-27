@@ -363,14 +363,37 @@ export function ausgangNummern(rechnreg) {
  *  `ausgangNummern`. Les candidats (`e.kandidaten`) portent TOUTES les lignes
  *  du registre pour cette Baustelle, Storno compris : le premier, présélectionné,
  *  pouvait être une facture stornée, et la Zuordnung retombait aussitôt en
- *  « Zugeordnete Rechnung ist storniert ». Rend `{ kand, rest, vorwahl }`. */
+ *  « Zugeordnete Rechnung ist storniert ». Gutschriften ebenso (Koordinator).
+ *  Rend `{ kand, rest, vorwahl }`. */
 export function rechnungAuswahl(e, rows) {
-  const gueltig = (r) => r && r.nr != null && String(r.nr).trim() !== "" && !istStorno(r);
+  // Koordinator-Entscheid : eine Gutschrift ist keine Rechnung, auf die man
+  // ein RE setzt — sie bleibt aus dem Wähler wie Storno.
+  const gueltig = (r) => r && r.nr != null && String(r.nr).trim() !== "" && !istStorno(r) && !istGutschrift(r);
   const kand = ((e && e.kandidaten) || []).filter(gueltig);
   const kandNr = new Set(kand.map((r) => clean(r.nr)));
-  const stornoNr = new Set(((e && e.kandidaten) || []).filter((r) => r && istStorno(r)).map((r) => clean(r.nr)));
+  const stornoNr = new Set(((e && e.kandidaten) || []).filter((r) => r && !gueltig(r)).map((r) => clean(r.nr)));
   const rest = (rows || []).filter((r) => gueltig(r) && !kandNr.has(clean(r.nr)) && !stornoNr.has(clean(r.nr)));
   return { kand, rest, vorwahl: kand[0] ? clean(kand[0].nr) : "" };
+}
+
+/** R3.3 · Koordinator-Entscheid — DER BEZUG EINER GUTSCHRIFT. Das Register
+ *  hat keine eigene Spalte dafür. Gelesen wird : (1) eine Rechnungsnummer des
+ *  Registers, die im Status oder im Baustellen-Text der Gutschrift steht
+ *  (« Gutschrift zu 26001 ») ; sonst (2) die Rechnungen derselben A-Nummer
+ *  (weder Storno noch Gutschrift). Rend die Nummern, `[]` wenn unbekannt —
+ *  nie eine erfundene. */
+export function gutschriftBezug(row, rows) {
+  if (!row) return [];
+  const eigene = clean(row.nr);
+  const andere = (rows || []).filter((r) => r && clean(r.nr) && clean(r.nr) !== eigene && !istStorno(r) && !istGutschrift(r));
+  const text = `${row.status || ""} ${row.baustelle || ""}`;
+  // Die Nummer als ganzes Wort : « 2600 » steckt nicht in « 26001 ».
+  const nennt = (nr) => text.split(/[^\w-]+/).some((w) => w === nr);
+  const genannt = andere.filter((r) => nennt(clean(r.nr)));
+  if (genannt.length) return [...new Set(genannt.map((r) => clean(r.nr)))];
+  const a = new Set(rowAnrs(row).map((x) => x.toLowerCase()));
+  if (!a.size) return [];
+  return [...new Set(andere.filter((r) => rowAnrs(r).some((x) => a.has(x.toLowerCase()))).map((r) => clean(r.nr)))];
 }
 
 // ------------------------------------------------------------

@@ -425,7 +425,7 @@ import { lnAnfrageRepository } from "../modules/ln/anfrageRepository.js";
 // `klassischNurLesen` (le motif de la lecture seule de Klassisch, décision 15)
 // et les deux portes du dossier.
 import { seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, istLnPflichtig, tankbelegDateien, lnManagementRepository, rechnungRepository, TANKBELEG_ZUORDNUNG_QK, LN_ESKALATION_SCHWELLE, lnAblehnungEskalieren, lnKey, klassischNurLesen, lnDossierRepository } from "../modules/ln/index.js";
-import { reTageDesBlocks, boxKey } from "../modules/ln/management.js";
+import { reTageDesBlocks, boxKey } from "../modules/ln/management.js"; import { istGutschrift, gutschriftBezug } from "../modules/ln/rechnung.js"; /* R3.3 : Gutschrift im LN-Dossier */
 // 01.10.2026 · Wortlaut 305 (mission MENU-305) — les producteurs des sources du
 // Leistungsnachweis, des Nichtkonformitäten et du Material, lus par `menueWelt`.
 import { useLnMenueQuellen } from "../modules/ln/postfachLage.js";
@@ -14805,7 +14805,7 @@ function LnDossierMontage({data,lnState,rechnreg,toast,drole,onKlassischOeffnen}
       // `rechnungAbgleich` compte les inconnus à part et n'additionne pas
       // un total qu'une seule ligne rendrait faux.
       const betrag=[r.eingNetto,r.netto,r.brutto].find(x=>Number.isFinite(Number(x))&&clean(x)!=="");
-      return{nummer:n,anr:clean(r.anr),
+      return{nummer:n,anr:clean(r.anr),...(istGutschrift(r)?{gutschrift:true,bezug:gutschriftBezug(r,rows)}:{}),
         von:zrVonNr[n]||null,bis:zrBisNr[n]||null,
         betrag:betrag==null?null:Number(betrag)};});
   },[rechnreg,zuordQ.isLoading,zuordQ.isError,zuordQ.data]);
