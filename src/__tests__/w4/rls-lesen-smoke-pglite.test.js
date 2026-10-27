@@ -315,4 +315,43 @@ describe("W4 · smoke par profil (vrais repositories, RLS de PGlite)", () => {
       expect(v["s:1|p:anna"].korrekturen[0]).toMatchObject({ satzCentProStunde: 1800, abweichungCent: 900 });
     }
   });
+
+  // 27.10.2026 (Release 3.1, Befund A1) — les clés des lacunes
+  // (20261027110000) : les chemins Dispo réels passent, un profil sans aucun
+  // des domaines est refusé par la base, et le magasin reste intact.
+  it("⑤ lacunes de la matrice : les chemins réels passent, kraftstoff est refusé", async () => {
+    const { anschlaegeRepository: AN } = await import("../../modules/anschlaege/repository.js");
+    const { materialRepository: MR } = await import("../../modules/material/repository.js");
+    for (const k of ["state:material", "state:anschlaege", "state:anschlag_lesungen", "state:koordination"])
+      await roh("insert into public.app_state (key, value, version) values ($1, '{}', 1) on conflict (key) do nothing", [k]);
+    // Verwaltung, mitarbeiterEntfernt : fuhrpark et material (hors porte de ces domaines)
+    const fVorher = JSON.stringify(await voll("state:fuhrpark"));
+    await als(DU.verwaltung, async () => {
+      await FP.mitarbeiterEntfernt("ma-1", "Verwaltung");
+      await MR.mitarbeiterEntfernt("ma-1", "Verwaltung", "Anna Muster");
+    });
+    expect(JSON.stringify(await voll("state:fuhrpark"))).not.toBe(fVorher);
+    // Durchführung → notation (teamleiter n'a pas « notation »)
+    await als(DU.teamleiter, () => NO.bewertungEinmalig({ mitarbeiterId: "ma-2", quelle: "durchfuehrung", delta: -1,
+      refTabelle: "r31", refId: "r31-1", notiz: "R3.1", erstelltVon: "Teamleiter" }));
+    expect((await voll("state:notation")).bewertungEreignisse.map((e) => e.refId)).toContain("r31-1");
+    // Schwarzes Brett : teamleiter publie, lnb accuse lecture
+    await als(DU.teamleiter, () => AN.erstellen({ titel: "R3.1", text: "Lücken", zielgruppe: "alle", von: "Teamleiter",
+      vonRolle: "teamleiter", clientRequestId: "r31-an" }));
+    const an = await voll("state:anschlaege");
+    const id = an.items.find((x) => x.titel === "R3.1").id;
+    await als(DU.lnb, () => AN.alsGelesen({ id, leserId: "lnb", wann: "2026-10-27T10:00:00Z" }));
+    expect(JSON.stringify(await voll("state:anschlag_lesungen"))).toMatch(/lnb/);
+    // koordination : tous les profils
+    await als(DU.qm, async () => { await S.sSet("state:koordination", { todos: [{ id: "r31", titel: "R3.1" }] }); });
+    expect((await voll("state:koordination")).todos[0].id).toBe("r31");
+    // kraftstoff : aucun des domaines — la base refuse, rien ne bouge
+    for (const k of ["state:material", "state:fuhrpark", "state:anschlaege", "state:notation"]) {
+      const vorher = JSON.stringify(await voll(k));
+      await als(DU.kraftstoff, async () => {
+        try { await S.sSet(k, { boese: true }); } catch { /* refus : attendu */ }
+      });
+      expect(JSON.stringify(await voll(k)), k).toBe(vorher);
+    }
+  });
 });

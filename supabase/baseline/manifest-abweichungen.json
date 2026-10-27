@@ -1170,6 +1170,21 @@
     "20261027040700": [
       "funktion:app_state_datei_gesundheit(p_key text)",
       "koerper:app_state_datei_gesundheit(p_key text)"
+    ],
+    "20261027110000": [
+      "funktion:app_state_luecken_rechte(p_key text)",
+      "funktion:app_state_luecken_urteil(p_key text)",
+      "koerper:app_state_luecken_rechte(p_key text)",
+      "koerper:app_state_luecken_urteil(p_key text)",
+      "koerper:app_state_schreibbar(p_key text)"
+    ],
+    "20261027110100": [
+      "funktion:app_state_ma_fiche_eigen(p_fiche jsonb)",
+      "funktion:app_state_ma_register(p_alt jsonb, p_neu jsonb)",
+      "funktion:app_state_ma_register_zeiger(p_alt jsonb, p_neu jsonb, p_key text)",
+      "koerper:app_state_ma_fiche_eigen(p_fiche jsonb)",
+      "koerper:app_state_ma_register(p_alt jsonb, p_neu jsonb)",
+      "koerper:app_state_ma_register_zeiger(p_alt jsonb, p_neu jsonb, p_key text)"
     ]
   }
 }
