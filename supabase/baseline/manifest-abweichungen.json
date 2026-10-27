@@ -1027,7 +1027,7 @@
       "funktion:app_state_lese_recht(p_permission text)",
       "koerper:app_state_lese_recht(p_permission text)"
     ],
-    "20261027040100": [
+    "20261028010000": [
       "funktion:befaehigung_fuehrerschein_setzen(p_mitarbeiter_id text, p_nummer text, p_klasse text, p_gueltig_bis text, p_privat_auto boolean, p_geprueft_von text, p_erwartet_version bigint)",
       "koerper:befaehigung_fuehrerschein_setzen(p_mitarbeiter_id text, p_nummer text, p_klasse text, p_gueltig_bis text, p_privat_auto boolean, p_geprueft_von text, p_erwartet_version bigint)"
     ],

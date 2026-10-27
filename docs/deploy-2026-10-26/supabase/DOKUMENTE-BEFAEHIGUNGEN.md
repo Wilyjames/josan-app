@@ -14,7 +14,7 @@ Branch `fix/dokumente-zusammen` (Basis `release/3`).
 
 - **Leser**: Fuhrpark-Sperre (Zuordnung, Periode, QR-Übernahme), Fahrgemeinschaft, Fuhrpark-Übersicht lesen den Führerschein aus dem Ziel (`fuehrerscheineSicht`), altes Feld als Rückfall. Planungswarnungen (Cockpit 30 Tage, `expiredCerts`, Assistent) lesen die Nachweise aus dem Ziel (`nachweisSicht`), noch nicht übernommene Einreichungen wie bisher.
 - **Nichts wird gelöscht**: `state:fuhrpark` und `state:qualis` werden vom Skript nicht geschrieben und bleiben lesbar.
-- **Rechte**: `state:verwaltung` schreibt weiter nur `verwaltung.write` (RLS `app_state_schreibbar`). Für den Führerschein gibt es das Sonderrecht **`sonder.fuehrerschein_pflegen`** (Name nach W4 „Rechte-Einheit“), gesät auf die Rollen mit `fuhrpark.write`. Migration **`20261027040100_befaehigung_fuehrerschein_setzen.sql`**: SECURITY DEFINER, `search_path` fest, prüft `authorize('sonder.fuehrerschein_pflegen')`, nimmt NUR die Felder des Scheins, ändert genau EIN Dokument (Typ Führerschein dieser Person; Typ wird angelegt, falls er fehlt), Zeilensperre + Versions-CAS (PT409), Journal `event_log` (`quelle_key = 'befaehigung_fuehrerschein'`). Mitarbeiter: nichts.
+- **Rechte**: `state:verwaltung` schreibt weiter nur `verwaltung.write` (RLS `app_state_schreibbar`). Für den Führerschein gibt es das Sonderrecht **`sonder.fuehrerschein_pflegen`** (Name nach W4 „Rechte-Einheit“), gesät auf die Rollen mit `fuhrpark.write`. Migration **`20261028010000_befaehigung_fuehrerschein_setzen.sql`**: SECURITY DEFINER, `search_path` fest, prüft `authorize('sonder.fuehrerschein_pflegen')`, nimmt NUR die Felder des Scheins, ändert genau EIN Dokument (Typ Führerschein dieser Person; Typ wird angelegt, falls er fehlt), Zeilensperre + Versions-CAS (PT409), Journal `event_log` (`quelle_key = 'befaehigung_fuehrerschein'`). Mitarbeiter: nichts.
 - **Konflikt** (gleiche Person, gleicher Typ, zwei Ablaufdaten): neueres Datum gewinnt; Prüfung des Dokuments fällt dann auf „noch nicht kontrolliert“; beide Fälle im Journal.
 - **Ohne Fiche** (Person nicht in `app:stammdaten`): nicht übernommen, bleibt im alten Feld, Journal „verwaist“.
 - **Spiegel** (DB-1, `20261027030400`, Schalter `kv_spiegel.verwaltung_dokumente` AUS): Zusatzfelder landen in `daten`, ids mit Präfix → `kv_madok_id`/`kv_doktyp_id`; abgestimmt.
@@ -37,7 +37,7 @@ node supabase/nur-produktion/20261027_dokumente_zusammen.mjs --ref <ref> --ja --
 node supabase/nur-produktion/20261027_dokumente_zusammen.mjs --ref <ref>                         # zweiter Trockenlauf: N = 0
 ```
 
-Reihenfolge: **1.** Migration `20261027040100` (`supabase db push`), **2.** App-Stand dieses Branches
+Reihenfolge: **1.** Migration `20261028010000` (`supabase db push`), **2.** App-Stand dieses Branches
 (ohne die Funktion lehnt das Fuhrpark-Menü das Speichern eines Führerscheins ab — nichts wird halb geschrieben),
 **3.** das Skript. Ohne Skript zeigt die App alles wie bisher (Rückfall auf die alten Felder).
 Rückweg der Migration: siehe ihr Kopf (`drop function …; delete from role_permissions where permission = 'sonder.fuehrerschein_pflegen'`).

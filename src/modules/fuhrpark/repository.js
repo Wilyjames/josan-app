@@ -1026,7 +1026,7 @@ const kv = {
     // portes à qui n'a plus le droit d'en ouvrir aucune. `neu` (juste dessous)
     // recopie champ par champ — le droit n'entre pas dans le dossier.
     const rf = fuhrparkRechtFehler(daten && daten.rolle, daten && daten.schreibRechte);
-    if (rf) throw new Error(rf);   // W4 → hatRecht('sonder.fuehrerschein_pflegen') (le serveur le juge déjà, migration 20261027040100)
+    if (rf) throw new Error(rf);   // W4 → hatRecht('sonder.fuehrerschein_pflegen') (le serveur le juge déjà, migration 20261028010000)
     if (!maId) throw new Error("Mitarbeiter wählen");
     const S = norm(await sGet(FUHRPARK_KEY, null));
     const alt = (S.fuehrerscheine || {})[maId] || {}; const altSicht = (await fuehrerscheineLesen(S))[maId] || alt;   // 27.10 : le permis vit AU LIEU (Dokumente & Befähigungen) — la garde juge ce qui y est

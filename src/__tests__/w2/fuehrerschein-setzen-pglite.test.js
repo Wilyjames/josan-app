@@ -1,6 +1,6 @@
 // ============================================================
 //  DOKUMENTE & BEFÄHIGUNGEN (27.10.2026) — le Fuhrpark pose le permis au lieu
-//  (migration 20261027040100, `befaehigung_fuehrerschein_setzen`).
+//  (migration 20261028010000, `befaehigung_fuehrerschein_setzen`).
 //   ① fuhrpark : pose le permis d'un homme, la pièce entre (type ajouté s'il
 //     manque), les autres pièces et le reste du bloc ne bougent pas, journal ;
 //   ② fuhrpark : met à jour la MÊME pièce (pas de doublon) ; le même permis

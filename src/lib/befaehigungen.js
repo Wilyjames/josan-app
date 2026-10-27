@@ -253,7 +253,7 @@ export function befaehigungsFelder(dok) {
 }
 
 /** Le permis d'un homme posé AU LIEU — la même règle que la fonction serveur
- *  `befaehigung_fuehrerschein_setzen` (migration 20261027040100), pour la démo
+ *  `befaehigung_fuehrerschein_setzen` (migration 20261028010000), pour la démo
  *  et le poste seul : la pièce vivante du type Führerschein de cet homme
  *  (`dok-fs-<maId>` d'abord, sinon créée), le type ajouté s'il manque, rien
  *  d'autre ne bouge. Rend `null` si le même permis est déjà posé. */
