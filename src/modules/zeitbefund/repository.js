@@ -49,7 +49,7 @@ import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js"; import { ABWESENHEIT_TYPEN, abwesenheitUeberschneidung, abwesenheitDatumFehler, ueberschneidungZeitraum, ueberschneidungWort, DATUM_UNGUELTIG_TEXT } from "../abwesenheit/logic.js";
 import { logEreignis, akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
 import { abschlussRepository } from "../abschluss/repository.js";
-import { korrekturPruefen } from "../durchfuehrung/abschluss.js";
+import { korrekturPruefen } from "../durchfuehrung/abschluss.js"; import { normierteIstZeit } from "../durchfuehrung/logic.js";
 import { durchfuehrungRepository } from "../durchfuehrung/repository.js";
 // 29.09 (Gate Sweep) : une Meldung d'absence est une décision qui attend sa
 // qualification — la cloche part vers l'Einsatzleitung, best-effort.
@@ -457,20 +457,20 @@ const _roh = {
   //  l'Einsatzleitung.
   // ============================================================
   async istSetzen({ sid, tag, person, ort, von, bis, pause = null, abgleich = null,
-    planNetto = null, akteur, rolle, kanal = "einsatzleiter" } = {}) {
+    planNetto = null, akteur, rolle, kanal = "einsatzleiter", grund = "" } = {}) {
     const kFehler = quelleFehler(kanal);
     if (kFehler) throw new Error(kFehler);
     const id = zeitbefundId({ sid, tag, person });
     if (!id) throw new Error(ZEITBEFUND_OHNE_IDENTITAET);
     const k = ortSchluessel(ort);
     if (!k) throw new Error(IST_OHNE_SCHICHT);
-    await abschlussWachePruefen(await abschlussKontext({ tag, rolle, grund: "" }));
+    await abschlussWachePruefen(await abschlussKontext({ tag, rolle, grund: clean(grund) }));   // 27.10.2026 : le motif que l'écran a exigé sur un mois clos arrive enfin ici
 
     const ts = jetztIso();
     const quelle = quelleVon({ wer: akteur, wann: ts, kanal });
     const I = (await sGet("state:ist", {})) || {};
     const vorher = I[k] || null;
-    const v = clean(von), b = clean(bis);
+    const v = istUhrzeit(von), b = istUhrzeit(bis);   // 27.10.2026 : l'heure se juge à la porte, pour les trois écrans
     const wert = (!v && !b) ? null : {
       ...(v ? { von: v } : {}), ...(b ? { bis: b } : {}),
       ...(abgleich ? { st: clean(abgleich) } : {}),
@@ -499,7 +499,7 @@ const _roh = {
       nachher: wert ? `${v}–${b}` : "—",
       ref: { id, sid: clean(sid) || null, tag: String(tag || "").slice(0, 10) || null,
         name: clean(person && person.name) || null },
-      details: { kanal, pause } });
+      details: { kanal, pause, grund: clean(grund) || null } });
     invalidiere();
     return { id, ist: wert, quelle };
   },
@@ -1346,3 +1346,14 @@ export const zeitbefundRepository = seriellesRepository(ZEITBEFUND_KEY, _roh, {
 // accordée sans regarder le verrou du mois, que cette porte-ci applique. Le
 // même verrou, exposé tel quel : une règle, deux portes qui la demandent.
 export const abwesenheitMonatsWache = (args) => abschlussWacheZeitraum(args);
+
+// 27.10.2026 — Wilfrid : « rien ne doit être redondant ». La règle de l'heure
+// réelle (S119-4) ne vivait que dans la Präsenz-Kontrolle : la porte écrivait
+// « abc » pour tout autre appelant. Une heure vide reste « effacer ».
+function istUhrzeit(x) {
+  const roh = clean(x);
+  if (!roh) return "";
+  const n = normierteIstZeit(roh);
+  if (n === null) throw new Error("Zeiten im Format HH:MM");
+  return n;
+}

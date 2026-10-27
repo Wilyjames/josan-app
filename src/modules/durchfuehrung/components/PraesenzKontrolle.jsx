@@ -462,11 +462,11 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
               return;
             }
             // Une case videe ne se confirme pas : elle rend la valeur d'avant.
-            if (roh === "") { if (el) el.value = alt; return; }
+            if (roh === "") { if (el) el.value = alt; return; } let frei = true;
             if (wert !== String(alt || "")
-              && !await korrekturFreigabe(g, { feld: "ist_" + feld, person: p.name,
+              && !(frei = await korrekturFreigabe(g, { feld: "ist_" + feld, person: p.name,
                 text: tt(feld === "von" ? "Ist von" : "Ist bis"),
-                vorher: alt || "—", nachher: wert || "—" })) {
+                vorher: alt || "—", nachher: wert || "—" }))) {
               if (el) el.value = alt;
               return;
             }
@@ -480,7 +480,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
                 bis: feld === "bis" ? wert : (jetzt[pk] && jetzt[pk].bis) || (p.real && p.real.bis) || "" } };
             istRef.current = neu;
             if (el) el.value = wert;
-            setIst && setIst(neu);
+            setIst && setIst(neu, typeof frei === "string" ? { grund: frei } : undefined);   // 27.10.2026 : la phrase du mois clos part avec l'heure
           };
           // ============================================================
           //  05.09.2026 · S05 — L'APPEL DU MATIN : 🔴 SANS UN MOT.
