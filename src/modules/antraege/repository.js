@@ -1502,7 +1502,10 @@ const kv = {
     if (!id) return [];
     // Le parti ne reçoit pas de cloche : l'application vient de le retirer.
     const seine = await antraegeEntfallenLassen({
-      trifft: (x) => x.mitarbeiterId === id, grund: ENTFALLEN_MITARBEITER_WEG,
+      // R3.3 : un Vorschuss GENEHMIGT est une dette, pas une demande — il reste
+      // ouvert pour que la dernière paie le retienne (Lohn › Abzüge).
+      trifft: (x) => x.mitarbeiterId === id && !(x.typ === "vorschuss" && x.status === "genehmigt"),
+      grund: ENTFALLEN_MITARBEITER_WEG,
       akteur: wer, demandeurMelden: false });
     const alsKollege = await antraegeEntfallenLassen({
       trifft: (x) => x.zielMitarbeiterId === id, grund: ENTFALLEN_KOLLEGE_WEG, akteur: wer });
