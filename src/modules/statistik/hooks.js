@@ -131,7 +131,7 @@ export function kostenAusFuhrpark(fp = {}) {
         // sinon `verteileKostenPositionen` la répartit sur les chantiers actifs de l'année entière.
         von: monat + "-01" > String(v.von).slice(0, 10) ? monat + "-01" : String(v.von).slice(0, 10),
         bis: monatsEnde(monat) < String(v.bis).slice(0, 10) ? monatsEnde(monat) : String(v.bis).slice(0, 10),
-        anteilVon: monate.length,
+        anteilVon: monate.length, monatsposten: true,   // 27.10.2026 R3.3 E2 (3) : tageweise anteilig
       })).filter((k) => k.betrag > 0);
     });
 

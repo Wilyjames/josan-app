@@ -10,7 +10,7 @@
 //  groupé, le Belegverlust (jamais une dette automatique) et la
 //  prévision du mois.
 // ============================================================
-import { clean, euro } from "../../lib/format.js";
+import { clean, euro, anzahlText } from "../../lib/format.js";
 // Q26 (02.09.2026, agents) — l'autorité du montant engagé vit dans `logic.js`
 // et elle tient le ZÉRO accordé ; ce fichier la LIT, il n'en écrit pas une
 // deuxième (doctrine : jamais deux autorités pour un même centime).
@@ -76,7 +76,7 @@ export function plausibilitaet(anfrage, umfeld = {}, regeln = null) {
     const d1 = tagIso(u.belegDatum), d2 = tagIso(u.schichtDatum); // 27.10.2026 (audit, défaut 6) : « 07.10.26 » (le libellé du Leitstand) se lit, il ne rend plus Invalid Date
     const tage = Math.abs(Math.round((new Date(d1 + "T12:00:00") - new Date(d2 + "T12:00:00")) / 86400000));
     if (isFinite(tage) && tage > R.belegTageMax)
-      add("mittel", `Beleg vom ${d1}, Schicht am ${d2} — ${tage} Tage auseinander`);
+      add("mittel", `Beleg vom ${d1}, Schicht am ${d2} — ${anzahlText(tage, "Tag", "Tage")} auseinander`);
   }
 
   // ④ le carburant du ticket contre celui du véhicule

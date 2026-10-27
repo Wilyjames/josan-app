@@ -847,7 +847,7 @@ export function dokumentBauen({ abteilung, spanne, verlauf = [], abschnitte = []
 export function archivName(roh, rang, gesehen = null) {
   const s = clean(roh) || `Datei-${rang}`;
   const punkt = s.lastIndexOf(".");
-  const basis = (punkt > 0 ? s.slice(0, punkt) : s).replace(/[^\w .-]+/g, "-").slice(0, 80).trim() || `Datei-${rang}`;
+  const basis = (punkt > 0 ? s.slice(0, punkt) : s).replace(/[^\p{L}\p{N}_ .-]+/gu, "-").slice(0, 80).trim() || `Datei-${rang}`;
   const ext = punkt > 0 ? s.slice(punkt).replace(/[^\w.]+/g, "").slice(0, 10) : "";
   let name = `${String(rang).padStart(3, "0")}_${basis}${ext}`;
   if (gesehen) {

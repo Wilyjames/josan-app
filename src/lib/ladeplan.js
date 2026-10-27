@@ -228,3 +228,39 @@ export function bootVorab(lesungen) {
   }
   return aus;
 }
+
+// ============================================================
+//  27.10.2026 · R3.3 PERF P1 — LA VAGUE DES ÉTATS PART AVEC LES SEMAINES,
+//  EN UNE LECTURE GROUPÉE.
+//
+//  MESURÉ (banc scripts/r33/boot-bank, réseau Staging modélisé : http/1.1,
+//  six connexions) : le démarrage lisait vingt-cinq clefs `state:` UNE PAR
+//  UNE, et seulement APRÈS la fenêtre des semaines — vingt-cinq requêtes
+//  derrière cinquante autres, ≈ 1,3 s de file sur six connexions. La relecture
+//  du temps réel les groupait déjà (`leseBuendel(sGetViele)`, W2 P03) ; le
+//  démarrage, non.
+//
+//  CE QUI NE CHANGE PAS : chaque clef rend exactement ce que `sGet(clef, repli)`
+//  rendait — `sGetViele` pose, clef par clef, la même version (CAS), le même
+//  miroir daté, la saisie en file qui passe devant le serveur ; absente ou
+//  nulle → une COPIE neuve du repli. Les setters gardent leur ordre et
+//  `setLoaded` son moment. La liste est l'ordre de déstructuration de l'hôte.
+// ============================================================
+export const BOOT_ZUSTAND = Object.freeze([
+  ["state:antraege", []], ["state:hinweise", {}], ["state:conf", {}], ["state:conf2", {}],
+  ["state:wa", {}], ["state:msgs", []], ["state:lohn", []], ["state:finanzen", null],
+  ["state:fuelwk", {}], ["state:lohnabschluss", {}], ["state:abschluss", {}], ["state:qualis", null],
+  ["state:rechnreg", { stand: "", rows: [] }], ["state:ln", {}], ["state:ist", {}], ["state:verf", {}],
+  ["state:brett", []], ["state:brettack", {}], ["state:psaq", {}], ["state:anwesen", {}],
+  ["state:dispoprofiles", {}], ["state:dispomsgs", []], ["state:showroom", []], ["state:durchfuehrung", {}],
+  ["state:zeitbefunde", {}],   // ZEITBEFUND_KEY (modules/zeitbefund/logic.js) — le banc vérifie l'égalité
+]);
+
+const repli = (fb) => (fb == null || typeof fb !== "object" ? fb : JSON.parse(JSON.stringify(fb)));
+
+/** Lit `liste` ([clef, repli]…) par `leseViele` (= storage.sGetViele) et rend
+ *  les valeurs DANS L'ORDRE de la liste, chacune avec son repli. */
+export async function bootZustandLesen(leseViele, liste = BOOT_ZUSTAND) {
+  const werte = await leseViele(liste.map(([k]) => k));
+  return liste.map(([k, fb]) => { const v = werte ? werte[k] : undefined; return v == null ? repli(fb) : v; });
+}

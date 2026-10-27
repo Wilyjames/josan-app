@@ -229,7 +229,7 @@
      "porte": "anschlaegeRepository.aendern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:514",
+     "zeile": "src/modules/anschlaege/repository.js:518",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -353,7 +353,7 @@
      "porte": "anschlaegeRepository.aendern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:514",
+     "zeile": "src/modules/anschlaege/repository.js:518",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
@@ -562,7 +562,7 @@
      "porte": "anschlaegeRepository.erstellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:514",
+     "zeile": "src/modules/anschlaege/repository.js:518",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -689,7 +689,7 @@
      "porte": "anschlaegeRepository.erstellen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:514",
+     "zeile": "src/modules/anschlaege/repository.js:518",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
@@ -894,7 +894,7 @@
      "porte": "anschlaegeRepository.migriereVomLegacy",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:456",
+     "zeile": "src/modules/anschlaege/repository.js:460",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -904,7 +904,7 @@
      "porte": "anschlaegeRepository.migriereVomLegacy",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:474",
+     "zeile": "src/modules/anschlaege/repository.js:478",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "legacy_migriert",
@@ -1056,7 +1056,7 @@
      "porte": "anschlaegeRepository.migriereVomLegacy",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:462",
+     "zeile": "src/modules/anschlaege/repository.js:466",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -28453,7 +28453,7 @@
     "anker": [
      "statistiker-entscheidung-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:755 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:756 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-vorschlagen"
@@ -28540,7 +28540,7 @@
     "anker": [
      "statistiker-entscheidung-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:755 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:756 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-vorschlagen"
@@ -28651,7 +28651,7 @@
     "anker": [
      "statistiker-entscheidung-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:755 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:756 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-vorschlagen"
@@ -36245,7 +36245,7 @@
      "porte": "anschlaegeRepository.aendern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:514",
+     "zeile": "src/modules/anschlaege/repository.js:518",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
@@ -36329,7 +36329,7 @@
      "porte": "anschlaegeRepository.erstellen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:514",
+     "zeile": "src/modules/anschlaege/repository.js:518",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
@@ -36412,7 +36412,7 @@
      "porte": "anschlaegeRepository.loeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:514",
+     "zeile": "src/modules/anschlaege/repository.js:518",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
@@ -38096,7 +38096,7 @@
     "anker": [
      "statistiker-entscheidung-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:755 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:756 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-vorschlagen"
@@ -38933,7 +38933,7 @@
      "porte": "anschlaegeRepository.loeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:514",
+     "zeile": "src/modules/anschlaege/repository.js:518",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -39063,7 +39063,7 @@
      "porte": "anschlaegeRepository.loeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:514",
+     "zeile": "src/modules/anschlaege/repository.js:518",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
@@ -65315,17 +65315,17 @@
    }
   },
   {
-   "id": "2026-11-26|verwaltung|ohne-r2|sonderfallNamenRepository.umhaengen#kontrolle",
+   "id": "2026-11-26|master|ohne-r2|sonderfallNamenRepository.umhaengen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T23:02",
    "akteur": {
-    "profil": "verwaltung",
-    "konto": "p-rolle-verwaltung"
+    "profil": "master",
+    "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonderfallNamenRepository.umhaengen (src/modules/lohn/sonderfallNamen.js:43)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonderfallNamenRepository.umhaengen (src/modules/lohn/sonderfallNamen.js:70)",
    "tor": "sonderfallNamenRepository.umhaengen",
-   "torOrt": "src/modules/lohn/sonderfallNamen.js:43",
+   "torOrt": "src/modules/lohn/sonderfallNamen.js:70",
    "eingabe": {
     "alt": "Camille Perrin",
     "neu": "Camille Perrin-Roth",
@@ -66156,12 +66156,12 @@
    }
   },
   {
-   "id": "2026-11-26|verwaltung|ohne-r2|zeitbefundNamenRepository.umhaengen#kontrolle",
+   "id": "2026-11-26|master|ohne-r2|zeitbefundNamenRepository.umhaengen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T23:07",
    "akteur": {
-    "profil": "verwaltung",
-    "konto": "p-rolle-verwaltung"
+    "profil": "master",
+    "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundNamenRepository.umhaengen (src/modules/zeitbefund/namenUmhaengen.js:52)",

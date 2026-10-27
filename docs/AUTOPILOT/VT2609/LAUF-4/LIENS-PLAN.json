@@ -1,10 +1,10 @@
 {
- "erzeugtAm": "2026-10-27T17:55:35.730Z",
+ "erzeugtAm": "2026-10-27T18:10:44.551Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
    "fichier": "scripts/v10/lauf4/liens.mjs",
-   "empreinte": "a0e248c7ae75"
+   "empreinte": "d983804a6e3e"
   },
   "drehbuch": {
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
@@ -24,12 +24,12 @@
   ]
  },
  "summe": {
-  "liens": 2679,
+  "liens": 2680,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 7410,
   "gestesPorteurs": 5496,
-  "liensOuverts": 2679,
+  "liensOuverts": 2680,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
@@ -3945,6 +3945,29 @@
      ]
     },
     {
+     "id": "2026-11-26|master|ohne-r2|sonderfallNamenRepository.umhaengen#kontrolle",
+     "tor": "sonderfallNamenRepository.umhaengen",
+     "akteur": "master",
+     "deckt": [
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnfreigabe",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
+      "lien:sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:sonderfallNamenRepository.umhaengen>tabelle:event_log"
+     ]
+    },
+    {
+     "id": "2026-11-26|master|ohne-r2|zeitbefundNamenRepository.umhaengen#kontrolle",
+     "tor": "zeitbefundNamenRepository.umhaengen",
+     "akteur": "master",
+     "deckt": [
+      "lien:zeitbefundNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:zeitbefundNamenRepository.umhaengen>kv:state:zeitbefunde",
+      "lien:zeitbefundNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:zeitbefundNamenRepository.umhaengen>tabelle:event_log"
+     ]
+    },
+    {
      "id": "2026-11-26|master|passage|anschlaegeRepository.migriereVomLegacy#kontrolle",
      "tor": "anschlaegeRepository.migriereVomLegacy",
      "akteur": "master",
@@ -7455,17 +7478,6 @@
      ]
     },
     {
-     "id": "2026-11-26|verwaltung|ohne-r2|sonderfallNamenRepository.umhaengen#kontrolle",
-     "tor": "sonderfallNamenRepository.umhaengen",
-     "akteur": "verwaltung",
-     "deckt": [
-      "lien:sonderfallNamenRepository.umhaengen>kv:state:eventlog",
-      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
-      "lien:sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
-      "lien:sonderfallNamenRepository.umhaengen>tabelle:event_log"
-     ]
-    },
-    {
      "id": "2026-11-26|verwaltung|ohne-r2|verwaltungRepository.dokumentPruefen#kontrolle",
      "tor": "verwaltungRepository.dokumentPruefen",
      "akteur": "verwaltung",
@@ -7510,17 +7522,6 @@
       "lien:verwaltungRepository.urlaubJahrUebernehmen>kv:state:verwaltung",
       "lien:verwaltungRepository.urlaubJahrUebernehmen>lokal:verlauf:offen",
       "lien:verwaltungRepository.urlaubJahrUebernehmen>tabelle:event_log"
-     ]
-    },
-    {
-     "id": "2026-11-26|verwaltung|ohne-r2|zeitbefundNamenRepository.umhaengen#kontrolle",
-     "tor": "zeitbefundNamenRepository.umhaengen",
-     "akteur": "verwaltung",
-     "deckt": [
-      "lien:zeitbefundNamenRepository.umhaengen>kv:state:eventlog",
-      "lien:zeitbefundNamenRepository.umhaengen>kv:state:zeitbefunde",
-      "lien:zeitbefundNamenRepository.umhaengen>lokal:verlauf:offen",
-      "lien:zeitbefundNamenRepository.umhaengen>tabelle:event_log"
      ]
     },
     {
@@ -11395,6 +11396,7 @@
     "rueckRepository.erinnern>lokal:verlauf:offen",
     "rueckRepository.erinnern>tabelle:event_log",
     "sonderfallNamenRepository.umhaengen>kv:state:eventlog",
+    "sonderfallNamenRepository.umhaengen>kv:state:lohnfreigabe",
     "sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
     "sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
     "sonderfallNamenRepository.umhaengen>tabelle:event_log",
@@ -20459,6 +20461,7 @@
      "akteur": "gf",
      "deckt": [
       "lien:sonderfallNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnfreigabe",
       "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
       "lien:sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
       "lien:sonderfallNamenRepository.umhaengen>tabelle:event_log"
@@ -22073,6 +22076,29 @@
      ]
     },
     {
+     "id": "2026-11-28|master|passage|sonderfallNamenRepository.umhaengen#kontrolle",
+     "tor": "sonderfallNamenRepository.umhaengen",
+     "akteur": "master",
+     "deckt": [
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnfreigabe",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
+      "lien:sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:sonderfallNamenRepository.umhaengen>tabelle:event_log"
+     ]
+    },
+    {
+     "id": "2026-11-28|master|passage|zeitbefundNamenRepository.umhaengen#kontrolle",
+     "tor": "zeitbefundNamenRepository.umhaengen",
+     "akteur": "master",
+     "deckt": [
+      "lien:zeitbefundNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:zeitbefundNamenRepository.umhaengen>kv:state:zeitbefunde",
+      "lien:zeitbefundNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:zeitbefundNamenRepository.umhaengen>tabelle:event_log"
+     ]
+    },
+    {
      "id": "2026-11-28|master|recht-entzogen|dossierRepository.abgleichen#kontrolle",
      "tor": "dossierRepository.abgleichen",
      "akteur": "master",
@@ -22321,18 +22347,6 @@
       "lien:koordinationRepository.entscheidungAblehnen>lokal:verlauf:offen",
       "lien:koordinationRepository.entscheidungAblehnen>tabelle:event_log",
       "lien:koordinationRepository.entscheidungAblehnen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-28|mitarbeiter|falscher-akteur|aktenRepository.konsolidieren#kontrolle",
-     "tor": "aktenRepository.konsolidieren",
-     "akteur": "mitarbeiter",
-     "deckt": [
-      "lien:aktenRepository.konsolidieren>kv:state:akten",
-      "lien:aktenRepository.konsolidieren>kv:state:dokumentationen",
-      "lien:aktenRepository.konsolidieren>kv:state:eventlog",
-      "lien:aktenRepository.konsolidieren>lokal:verlauf:offen",
-      "lien:aktenRepository.konsolidieren>tabelle:event_log"
      ]
     },
     {
@@ -22843,6 +22857,18 @@
       "lien:projekteRepository.varianteVerwerfen>lokal:verlauf:offen",
       "lien:projekteRepository.varianteVerwerfen>tabelle:event_log",
       "lien:projekteRepository.varianteVerwerfen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-28|qm|falscher-akteur|aktenRepository.konsolidieren#kontrolle",
+     "tor": "aktenRepository.konsolidieren",
+     "akteur": "qm",
+     "deckt": [
+      "lien:aktenRepository.konsolidieren>kv:state:akten",
+      "lien:aktenRepository.konsolidieren>kv:state:dokumentationen",
+      "lien:aktenRepository.konsolidieren>kv:state:eventlog",
+      "lien:aktenRepository.konsolidieren>lokal:verlauf:offen",
+      "lien:aktenRepository.konsolidieren>tabelle:event_log"
      ]
     },
     {
@@ -23592,6 +23618,7 @@
      "akteur": "statistiker",
      "deckt": [
       "lien:sonderfallNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnfreigabe",
       "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
       "lien:sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
       "lien:sonderfallNamenRepository.umhaengen>tabelle:event_log"
@@ -24092,17 +24119,6 @@
      ]
     },
     {
-     "id": "2026-11-28|verwaltung|passage|sonderfallNamenRepository.umhaengen#kontrolle",
-     "tor": "sonderfallNamenRepository.umhaengen",
-     "akteur": "verwaltung",
-     "deckt": [
-      "lien:sonderfallNamenRepository.umhaengen>kv:state:eventlog",
-      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
-      "lien:sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
-      "lien:sonderfallNamenRepository.umhaengen>tabelle:event_log"
-     ]
-    },
-    {
      "id": "2026-11-28|verwaltung|passage|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
      "tor": "unterkunftRepository.mitarbeiterEntfernt",
      "akteur": "verwaltung",
@@ -24113,17 +24129,6 @@
       "lien:unterkunftRepository.mitarbeiterEntfernt>lokal:verlauf:offen",
       "lien:unterkunftRepository.mitarbeiterEntfernt>tabelle:event_log",
       "lien:unterkunftRepository.mitarbeiterEntfernt>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-28|verwaltung|passage|zeitbefundNamenRepository.umhaengen#kontrolle",
-     "tor": "zeitbefundNamenRepository.umhaengen",
-     "akteur": "verwaltung",
-     "deckt": [
-      "lien:zeitbefundNamenRepository.umhaengen>kv:state:eventlog",
-      "lien:zeitbefundNamenRepository.umhaengen>kv:state:zeitbefunde",
-      "lien:zeitbefundNamenRepository.umhaengen>lokal:verlauf:offen",
-      "lien:zeitbefundNamenRepository.umhaengen>tabelle:event_log"
      ]
     },
     {
@@ -27389,6 +27394,7 @@
     "rueckRepository.erinnern>lokal:verlauf:offen",
     "rueckRepository.erinnern>tabelle:event_log",
     "sonderfallNamenRepository.umhaengen>kv:state:eventlog",
+    "sonderfallNamenRepository.umhaengen>kv:state:lohnfreigabe",
     "sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
     "sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
     "sonderfallNamenRepository.umhaengen>tabelle:event_log",
@@ -50794,6 +50800,18 @@
      ]
     },
     {
+     "id": "2026-12-03|lohn|recht-entzogen|sonderfallNamenRepository.umhaengen#kontrolle",
+     "tor": "sonderfallNamenRepository.umhaengen",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnfreigabe",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
+      "lien:sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:sonderfallNamenRepository.umhaengen>tabelle:event_log"
+     ]
+    },
+    {
      "id": "2026-12-03|lohn|recht-entzogen|sonderfallRepository.aufheben#kontrolle",
      "tor": "sonderfallRepository.aufheben",
      "akteur": "lohn",
@@ -54725,6 +54743,11 @@
     "rechnungRepository.zeitraumZuordnen>lokal:verlauf:offen",
     "rechnungRepository.zeitraumZuordnen>tabelle:event_log",
     "rechnungRepository.zeitraumZuordnen>tabelle:notifications",
+    "sonderfallNamenRepository.umhaengen>kv:state:eventlog",
+    "sonderfallNamenRepository.umhaengen>kv:state:lohnfreigabe",
+    "sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
+    "sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
+    "sonderfallNamenRepository.umhaengen>tabelle:event_log",
     "sonderfallRepository.aufheben>kv:state:eventlog",
     "sonderfallRepository.aufheben>kv:state:lohnsonderfall",
     "sonderfallRepository.aufheben>lokal:verlauf:offen",
@@ -56133,6 +56156,17 @@
       "lien:nichtkonformitaetenRepository.erklaerungAbgeben>kv:state:notifv2",
       "lien:nichtkonformitaetenRepository.erklaerungAbgeben>tabelle:event_log",
       "lien:nichtkonformitaetenRepository.erklaerungAbgeben>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-12-04|einsatzleiter|recht-entzogen|zeitbefundNamenRepository.umhaengen#kontrolle",
+     "tor": "zeitbefundNamenRepository.umhaengen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:zeitbefundNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:zeitbefundNamenRepository.umhaengen>kv:state:zeitbefunde",
+      "lien:zeitbefundNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:zeitbefundNamenRepository.umhaengen>tabelle:event_log"
      ]
     },
     {
@@ -58457,6 +58491,18 @@
      ]
     },
     {
+     "id": "2026-12-04|master|ohne-m2|sonderfallNamenRepository.umhaengen#kontrolle",
+     "tor": "sonderfallNamenRepository.umhaengen",
+     "akteur": "master",
+     "deckt": [
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnfreigabe",
+      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
+      "lien:sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:sonderfallNamenRepository.umhaengen>tabelle:event_log"
+     ]
+    },
+    {
      "id": "2026-12-04|master|ohne-m2|verwaltung.dokumentRegelSetzen#kontrolle",
      "tor": "verwaltung.dokumentRegelSetzen",
      "akteur": "master",
@@ -58503,6 +58549,17 @@
       "lien:woerterbuchRepository.vorschlagen>kv:state:woerterbuch",
       "lien:woerterbuchRepository.vorschlagen>lokal:verlauf:offen",
       "lien:woerterbuchRepository.vorschlagen>tabelle:event_log"
+     ]
+    },
+    {
+     "id": "2026-12-04|master|ohne-m2|zeitbefundNamenRepository.umhaengen#kontrolle",
+     "tor": "zeitbefundNamenRepository.umhaengen",
+     "akteur": "master",
+     "deckt": [
+      "lien:zeitbefundNamenRepository.umhaengen>kv:state:eventlog",
+      "lien:zeitbefundNamenRepository.umhaengen>kv:state:zeitbefunde",
+      "lien:zeitbefundNamenRepository.umhaengen>lokal:verlauf:offen",
+      "lien:zeitbefundNamenRepository.umhaengen>tabelle:event_log"
      ]
     },
     {
@@ -59917,17 +59974,6 @@
      ]
     },
     {
-     "id": "2026-12-04|verwaltung|ohne-m2|sonderfallNamenRepository.umhaengen#kontrolle",
-     "tor": "sonderfallNamenRepository.umhaengen",
-     "akteur": "verwaltung",
-     "deckt": [
-      "lien:sonderfallNamenRepository.umhaengen>kv:state:eventlog",
-      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
-      "lien:sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
-      "lien:sonderfallNamenRepository.umhaengen>tabelle:event_log"
-     ]
-    },
-    {
      "id": "2026-12-04|verwaltung|ohne-m2|sonstigeAntraegeRepository.antragLoeschen#kontrolle",
      "tor": "sonstigeAntraegeRepository.antragLoeschen",
      "akteur": "verwaltung",
@@ -60169,17 +60215,6 @@
       "lien:verwaltungRepository.urlaubVorlageSetzen>kv:state:verwaltung",
       "lien:verwaltungRepository.urlaubVorlageSetzen>lokal:verlauf:offen",
       "lien:verwaltungRepository.urlaubVorlageSetzen>tabelle:event_log"
-     ]
-    },
-    {
-     "id": "2026-12-04|verwaltung|ohne-m2|zeitbefundNamenRepository.umhaengen#kontrolle",
-     "tor": "zeitbefundNamenRepository.umhaengen",
-     "akteur": "verwaltung",
-     "deckt": [
-      "lien:zeitbefundNamenRepository.umhaengen>kv:state:eventlog",
-      "lien:zeitbefundNamenRepository.umhaengen>kv:state:zeitbefunde",
-      "lien:zeitbefundNamenRepository.umhaengen>lokal:verlauf:offen",
-      "lien:zeitbefundNamenRepository.umhaengen>tabelle:event_log"
      ]
     },
     {
@@ -62395,6 +62430,7 @@
     "rueckRepository.zuruecknehmen>lokal:verlauf:offen",
     "rueckRepository.zuruecknehmen>tabelle:event_log",
     "sonderfallNamenRepository.umhaengen>kv:state:eventlog",
+    "sonderfallNamenRepository.umhaengen>kv:state:lohnfreigabe",
     "sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
     "sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
     "sonderfallNamenRepository.umhaengen>tabelle:event_log",
@@ -69227,17 +69263,6 @@
      ]
     },
     {
-     "id": "2026-12-07|verwaltung|recht-entzogen|sonderfallNamenRepository.umhaengen#kontrolle",
-     "tor": "sonderfallNamenRepository.umhaengen",
-     "akteur": "verwaltung",
-     "deckt": [
-      "lien:sonderfallNamenRepository.umhaengen>kv:state:eventlog",
-      "lien:sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
-      "lien:sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
-      "lien:sonderfallNamenRepository.umhaengen>tabelle:event_log"
-     ]
-    },
-    {
      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltung.dokumentRegelSetzen#kontrolle",
      "tor": "verwaltung.dokumentRegelSetzen",
      "akteur": "verwaltung",
@@ -69690,17 +69715,6 @@
       "lien:verwaltungRepository.urlaubVorlageSetzen>kv:state:verwaltung",
       "lien:verwaltungRepository.urlaubVorlageSetzen>lokal:verlauf:offen",
       "lien:verwaltungRepository.urlaubVorlageSetzen>tabelle:event_log"
-     ]
-    },
-    {
-     "id": "2026-12-07|verwaltung|recht-entzogen|zeitbefundNamenRepository.umhaengen#kontrolle",
-     "tor": "zeitbefundNamenRepository.umhaengen",
-     "akteur": "verwaltung",
-     "deckt": [
-      "lien:zeitbefundNamenRepository.umhaengen>kv:state:eventlog",
-      "lien:zeitbefundNamenRepository.umhaengen>kv:state:zeitbefunde",
-      "lien:zeitbefundNamenRepository.umhaengen>lokal:verlauf:offen",
-      "lien:zeitbefundNamenRepository.umhaengen>tabelle:event_log"
      ]
     },
     {
@@ -70674,10 +70688,6 @@
     "rechnungRepository.bestaetigen>lokal:verlauf:offen",
     "rechnungRepository.bestaetigen>tabelle:event_log",
     "rechnungRepository.bestaetigen>tabelle:notifications",
-    "sonderfallNamenRepository.umhaengen>kv:state:eventlog",
-    "sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
-    "sonderfallNamenRepository.umhaengen>lokal:verlauf:offen",
-    "sonderfallNamenRepository.umhaengen>tabelle:event_log",
     "sonstigeAntraegeRepository.checkinBuchen>kv:state:eventlog",
     "sonstigeAntraegeRepository.checkinBuchen>kv:state:notation",
     "sonstigeAntraegeRepository.checkinBuchen>kv:state:notifv2",
@@ -71090,10 +71100,6 @@
     "wirtschaftRegelnRepository.zuruecksetzen>lokal:verlauf:offen",
     "wirtschaftRegelnRepository.zuruecksetzen>tabelle:event_log",
     "wirtschaftRegelnRepository.zuruecksetzen>tabelle:notifications",
-    "zeitbefundNamenRepository.umhaengen>kv:state:eventlog",
-    "zeitbefundNamenRepository.umhaengen>kv:state:zeitbefunde",
-    "zeitbefundNamenRepository.umhaengen>lokal:verlauf:offen",
-    "zeitbefundNamenRepository.umhaengen>tabelle:event_log",
     "zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
     "zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
    ],
@@ -82687,7 +82693,7 @@
     "schreiber": null
    },
    "definiEn": [
-    "src/data/backendFlag.js:215"
+    "src/data/backendFlag.js:222"
    ],
    "parCeQuElleAppelle": [
     "edgeFehler",
@@ -82705,7 +82711,7 @@
     "schreiber": null
    },
    "definiEn": [
-    "src/data/backendFlag.js:202"
+    "src/data/backendFlag.js:209"
    ],
    "parCeQuElleAppelle": [
     "edgeFehler",

@@ -17,6 +17,7 @@
 // ============================================================
 import { DEMO } from "../lib/storage.js";
 import { istSitzungTot, sitzungTotMelden } from "../lib/sitzung-tot.js";
+import { spiegelStandSetzen } from "./quellenRegister.js";
 
 let konfig = null;
 let geladen = false;
@@ -55,14 +56,20 @@ function ladeKonfig() {
   const lesen = async () => {
     try {
       const supabase = await sb();
+      // R3.3 · Perf P2 : `kv_spiegel` vient dans la MÊME lecture — le
+      // rapprochement à la lecture suit l'état des copies serveur
+      // (quellenRegister.abgleichBeimLesen), sans aller-retour de plus.
       const { data, error, status } = await supabase.from("app_config")
-        .select("value").eq("key", "read_from").maybeSingle();
+        .select("key,value").in("key", ["read_from", "kv_spiegel"]);
       // n°339 — BALAYAGE DE FAMILLE : `error` n'était même pas destructuré.
       // Cette lecture repart toutes les 5 minutes ; sur une session morte
       // elle échouait en silence et l'app se rabattait sur 'kv' — la bonne
       // valeur aujourd'hui, mais pour la mauvaise raison, et sans témoin.
       if (istSitzungTot(error, status)) sitzungTotMelden();
-      konfig = (data && data.value) || null;
+      if (error || !Array.isArray(data)) { konfig = null; return; }
+      const zeile = (k) => data.find((z) => z && z.key === k);
+      konfig = (zeile("read_from") && zeile("read_from").value) || null;
+      spiegelStandSetzen(zeile("kv_spiegel") ? zeile("kv_spiegel").value : null);
     } catch { /* app_config indisponible : on reste sur 'kv' */ }
   };
   lesen();

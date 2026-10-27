@@ -13828,17 +13828,17 @@
    ]
   },
   {
-   "id": "2026-11-28|verwaltung|passage|sonderfallNamenRepository.umhaengen#kontrolle",
+   "id": "2026-11-28|master|passage|sonderfallNamenRepository.umhaengen#kontrolle",
    "tag": "2026-11-28",
    "uhr": "2026-11-28T19:03",
    "akteur": {
-    "profil": "verwaltung",
-    "konto": "p-rolle-verwaltung"
+    "profil": "master",
+    "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonderfallNamenRepository.umhaengen (src/modules/lohn/sonderfallNamen.js:43)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonderfallNamenRepository.umhaengen (src/modules/lohn/sonderfallNamen.js:70)",
    "tor": "sonderfallNamenRepository.umhaengen",
-   "torOrt": "src/modules/lohn/sonderfallNamen.js:43",
+   "torOrt": "src/modules/lohn/sonderfallNamen.js:70",
    "eingabe": {
     "alt": "Camille Perrin",
     "neu": "Camille Perrin-Roth",
@@ -13872,7 +13872,7 @@
      "wert": "lohn_sonderfaelle_umbenannt"
     },
     {
-     "profil": "verwaltung",
+     "profil": "master",
      "schirm": "glocke",
      "anker": "glocke",
      "zustand": "absent"
@@ -13891,7 +13891,7 @@
      "porte": "sonderfallNamenRepository.umhaengen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sonderfallNamen.js:57",
+     "zeile": "src/modules/lohn/sonderfallNamen.js:95",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -13899,7 +13899,7 @@
      "porte": "sonderfallNamenRepository.umhaengen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sonderfallNamen.js:48",
+     "zeile": "src/modules/lohn/sonderfallNamen.js:75",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -13909,21 +13909,21 @@
      "porte": "sonderfallNamenRepository.umhaengen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sonderfallNamen.js:31",
+     "zeile": "src/modules/lohn/sonderfallNamen.js:33",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même couple (alt, neu), double renommage, rejeu hors ligne, , la porte trouve la clé neuve déjà posée, rend { zahl: 0 } et n’écrit ni ne trace : une seule ligne lohn_sonderfaelle_umbenannt",
-     "quelle": "src/modules/lohn/sonderfallNamen.js:48"
+     "quelle": "src/modules/lohn/sonderfallNamen.js:75"
     },
     {
      "porte": "sonderfallNamenRepository.umhaengen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sonderfallNamen.js:51",
+     "zeile": "src/modules/lohn/sonderfallNamen.js:78",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohn_sonderfaelle_umbenannt",
-     "quelle": "src/modules/lohn/sonderfallNamen.js:51"
+     "quelle": "src/modules/lohn/sonderfallNamen.js:78"
     },
     {
      "porte": "sonderfallNamenRepository.umhaengen",
@@ -13960,7 +13960,7 @@
     "spielbar": false,
     "motif": "aucun écran propre : cascade de Stammdaten › Mitarbeiter › Name ändern (Verwaltung)"
    },
-   "text": "Petra Sommer : la cascade d'un renommage sur state:lohnsonderfall : les Sonderfälle de l'ancien nom (clé <nom>|<tag>) sont recopiés sous le nom neuf, l'ancienne clé reste, rien n'est écrasé (sonderfallNamenRepository.umhaengen), passage du geste"
+   "text": "Wilfrid Nya : la cascade d'un renommage sur state:lohnsonderfall : les Sonderfälle de l'ancien nom (clé <nom>|<tag>) sont recopiés sous le nom neuf, l'ancienne clé reste, rien n'est écrasé (sonderfallNamenRepository.umhaengen), passage du geste"
   },
   {
    "id": "2026-11-28|statistiker|falscher-akteur|sonderfallNamenRepository.umhaengen#kontrolle",
@@ -13971,9 +13971,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonderfallNamenRepository.umhaengen (src/modules/lohn/sonderfallNamen.js:43)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonderfallNamenRepository.umhaengen (src/modules/lohn/sonderfallNamen.js:70)",
    "tor": "sonderfallNamenRepository.umhaengen",
-   "torOrt": "src/modules/lohn/sonderfallNamen.js:43",
+   "torOrt": "src/modules/lohn/sonderfallNamen.js:70",
    "eingabe": {
     "alt": "Camille Perrin",
     "neu": "Camille Perrin-Roth",
@@ -13988,7 +13988,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [],
@@ -14000,13 +14000,13 @@
      "porte": "sonderfallNamenRepository.umhaengen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sonderfallNamen.js:57",
+     "zeile": "src/modules/lohn/sonderfallNamen.js:95",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
      "sieht": false,
-     "bereich": "verwaltung"
+     "bereich": "lohn"
     }
    ],
    "deckt": [
@@ -14022,7 +14022,7 @@
    },
    "text": "Jonas Reuter (sans le droit) tente sonderfallNamenRepository.umhaengen : refus, l'action est absente de son écran",
    "nach": [
-    "2026-11-28|verwaltung|passage|sonderfallNamenRepository.umhaengen#kontrolle"
+    "2026-11-28|master|passage|sonderfallNamenRepository.umhaengen#kontrolle"
    ],
    "kontrollParameter": {
     "WRONG ACTOR": {
@@ -14041,14 +14041,14 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonderfallNamenRepository.umhaengen (src/modules/lohn/sonderfallNamen.js:43)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonderfallNamenRepository.umhaengen (src/modules/lohn/sonderfallNamen.js:70)",
    "tor": "sonderfallNamenRepository.umhaengen",
-   "torOrt": "src/modules/lohn/sonderfallNamen.js:43",
+   "torOrt": "src/modules/lohn/sonderfallNamen.js:70",
    "eingabe": {
     "alt": "Camille Perrin",
     "neu": "Camille Perrin-Roth",
     "_zweitesOnglet": {
-     "gelesenVor": "2026-11-28|verwaltung|passage|sonderfallNamenRepository.umhaengen#kontrolle"
+     "gelesenVor": "2026-11-28|master|passage|sonderfallNamenRepository.umhaengen#kontrolle"
     }
    },
    "erwartet": {
@@ -14056,9 +14056,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: state:lohnsonderfall",
+      "wert": "Kollision: {key}",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/lohn/sonderfallNamen.js:49"
+      "lacune": "la porte écrit 2 magasins (state:lohnsonderfall, state:lohnfreigabe) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
       "was": "état final",
@@ -14075,14 +14075,14 @@
      "porte": "sonderfallNamenRepository.umhaengen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sonderfallNamen.js:49",
+     "zeile": "src/modules/lohn/sonderfallNamen.js:76",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
-      "motif": "Kollision: state:lohnsonderfall",
-      "clefQuelle": "src/modules/lohn/sonderfallNamen.js:49"
+      "motif": "Kollision: {key}",
+      "lacune": "la porte écrit 2 magasins (state:lohnsonderfall, state:lohnfreigabe) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      "endzustand": "state:lohnsonderfall porte les entrées sous les deux noms ; la seconde mutation, rejouée dans la file sur l'état frais, ne trouve plus rien à recopier"
     }
@@ -14100,7 +14100,7 @@
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit sonderfallNamenRepository.umhaengen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "nach": [
-    "2026-11-28|verwaltung|passage|sonderfallNamenRepository.umhaengen#kontrolle"
+    "2026-11-28|master|passage|sonderfallNamenRepository.umhaengen#kontrolle"
    ]
   },
   {
@@ -17498,12 +17498,12 @@
    ]
   },
   {
-   "id": "2026-11-28|mitarbeiter|falscher-akteur|aktenRepository.konsolidieren#kontrolle",
+   "id": "2026-11-28|qm|falscher-akteur|aktenRepository.konsolidieren#kontrolle",
    "tag": "2026-11-28",
    "uhr": "2026-11-28T19:21",
    "akteur": {
-    "profil": "mitarbeiter",
-    "konto": "p-vt2609-m01"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#aktenRepository.konsolidieren (src/modules/projekte/repository.js:253)",
@@ -17530,12 +17530,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
-    "quelle": null
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Akte anlegen“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "mitarbeiter",
+     "profil": "qm",
      "schirm": "ln",
      "anker": "lnw-vorbereitung-r3",
      "ort": "Leistungsnachweise › LNW-Vorbereitung › Akte anlegen"
@@ -17552,9 +17552,9 @@
      "zeile": "src/modules/projekte/repository.js:255",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
-     "quelle": null,
-     "sieht": false,
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Akte anlegen“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": true,
      "bereich": "akte"
     }
    ],
@@ -17563,13 +17563,12 @@
     "tor:aktenRepository.konsolidieren"
    ],
    "banc": {
-    "spielbar": false,
-    "motif": "aucun profil de la matrice n'est sans le droit akte (src/lib/roles.js, SCHREIB_BEREICHE) ; la garde se tait devant une session Mitarbeiter (src/lib/torwache.js:77) : la porte appelée au banc accepterait. le domaine akte est ouvert aux quinze profils de bureau (roles.js:1580, ALLE_PROFILE) et la porte n'a pas d'autre garde : aucun profil réel n'est refusé, seul un appel sans profil (drole vide) l'est"
+    "spielbar": true
    },
    "ecran": {
     "spielbar": true
    },
-   "text": "mitarbeiter (sans le droit) tente aktenRepository.konsolidieren : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente aktenRepository.konsolidieren : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "ln",
     "ankerVorschlag": [
@@ -17587,8 +17586,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "mitarbeiter",
-      "konto": "p-vt2609-m01"
+      "profil": "qm"
      }
     }
    }
@@ -21687,7 +21685,7 @@
      "porte": "lohnkostenRepository.hinterlegen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/lohnkosten.js:198",
+     "zeile": "src/modules/statistik/lohnkosten.js:200",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -21809,7 +21807,7 @@
      "porte": "lohnkostenRepository.hinterlegen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/lohnkosten.js:198",
+     "zeile": "src/modules/statistik/lohnkosten.js:200",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -25521,12 +25519,12 @@
    ]
   },
   {
-   "id": "2026-11-28|verwaltung|passage|zeitbefundNamenRepository.umhaengen#kontrolle",
+   "id": "2026-11-28|master|passage|zeitbefundNamenRepository.umhaengen#kontrolle",
    "tag": "2026-11-28",
    "uhr": "2026-11-28T19:57",
    "akteur": {
-    "profil": "verwaltung",
-    "konto": "p-rolle-verwaltung"
+    "profil": "master",
+    "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundNamenRepository.umhaengen (src/modules/zeitbefund/namenUmhaengen.js:52)",
@@ -25565,7 +25563,7 @@
      "wert": "zeitbefunde_umbenannt"
     },
     {
-     "profil": "verwaltung",
+     "profil": "master",
      "schirm": "glocke",
      "anker": "glocke",
      "zustand": "absent"
@@ -25584,7 +25582,7 @@
      "porte": "zeitbefundNamenRepository.umhaengen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/namenUmhaengen.js:65",
+     "zeile": "src/modules/zeitbefund/namenUmhaengen.js:69",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -25653,7 +25651,7 @@
     "spielbar": false,
     "motif": "aucun écran propre : cascade de Stammdaten › Mitarbeiter › Name ändern (Verwaltung)"
    },
-   "text": "Petra Sommer : la cascade d'un renommage sur state:zeitbefunde : les Zeitbefunde de l'ancien nom (clé s:<sid>|p:<nom> ou t:<tag>|p:<nom>) sont recopiés sous le nom neuf, l'ancienne clé reste, rien n'est écrasé (zeitbefundNamenRepository.umhaengen), passage du geste"
+   "text": "Wilfrid Nya : la cascade d'un renommage sur state:zeitbefunde : les Zeitbefunde de l'ancien nom (clé s:<sid>|p:<nom> ou t:<tag>|p:<nom>) sont recopiés sous le nom neuf, l'ancienne clé reste, rien n'est écrasé (zeitbefundNamenRepository.umhaengen), passage du geste"
   },
   {
    "id": "2026-11-28|statistiker|falscher-akteur|zeitbefundNamenRepository.umhaengen#kontrolle",
@@ -25681,7 +25679,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Zeiterfassung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [],
@@ -25693,13 +25691,13 @@
      "porte": "zeitbefundNamenRepository.umhaengen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/namenUmhaengen.js:65",
+     "zeile": "src/modules/zeitbefund/namenUmhaengen.js:69",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Zeiterfassung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
      "sieht": false,
-     "bereich": "verwaltung"
+     "bereich": "zeitbefund"
     }
    ],
    "deckt": [
@@ -25715,7 +25713,7 @@
    },
    "text": "Jonas Reuter (sans le droit) tente zeitbefundNamenRepository.umhaengen : refus, l'action est absente de son écran",
    "nach": [
-    "2026-11-28|verwaltung|passage|zeitbefundNamenRepository.umhaengen#kontrolle"
+    "2026-11-28|master|passage|zeitbefundNamenRepository.umhaengen#kontrolle"
    ],
    "kontrollParameter": {
     "WRONG ACTOR": {
@@ -25741,7 +25739,7 @@
     "alt": "Camille Perrin",
     "neu": "Camille Perrin-Roth",
     "_zweitesOnglet": {
-     "gelesenVor": "2026-11-28|verwaltung|passage|zeitbefundNamenRepository.umhaengen#kontrolle"
+     "gelesenVor": "2026-11-28|master|passage|zeitbefundNamenRepository.umhaengen#kontrolle"
     }
    },
    "erwartet": {
@@ -25793,7 +25791,7 @@
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit zeitbefundNamenRepository.umhaengen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "nach": [
-    "2026-11-28|verwaltung|passage|zeitbefundNamenRepository.umhaengen#kontrolle"
+    "2026-11-28|master|passage|zeitbefundNamenRepository.umhaengen#kontrolle"
    ]
   },
   {

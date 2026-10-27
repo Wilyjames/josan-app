@@ -122,6 +122,26 @@ function erstesArgument(roh, ab) {
   return s.trim();
 }
 
+/** `[a, "b", c]` → ["a", "\"b\"", "c"] : les éléments de premier niveau. */
+function listenElemente(roh) {
+  const t = String(roh || "").trim();
+  if (!t.startsWith("[") || !t.endsWith("]")) return [];
+  const innen = t.slice(1, -1);
+  const raus = [];
+  let tiefe = 0, q = null, s = "";
+  for (let i = 0; i < innen.length; i++) {
+    const c = innen[i];
+    if (q) { s += c; if (c === "\\") { s += innen[++i] || ""; continue; } if (c === q) q = null; continue; }
+    if (c === '"' || c === "'" || c === "`") { q = c; s += c; continue; }
+    if ("([{".includes(c)) tiefe++;
+    if (")]}".includes(c)) tiefe--;
+    if (c === "," && tiefe === 0) { if (s.trim()) raus.push(s.trim()); s = ""; continue; }
+    s += c;
+  }
+  if (s.trim()) raus.push(s.trim());
+  return raus;
+}
+
 // ------------------------------------------------------------
 //  2. LES CLEFS : une expression de clef du code devient une clef écrite
 //     en clair, ou un gabarit dont « * » marque la partie variable
@@ -588,6 +608,22 @@ export function sitesVon(q, sch) {
           raus.push({ art: mo.art, modus: mo.modus, werte, datei: rel, zeile: i + 1, ausdruck: ausdruck.slice(0, 80) });
         }
       }
+      // R3.3 perf P1 : `sGetViele([a, b, …])` sur une LISTE LITTÉRALE — une
+      // lecture groupée ; chaque élément reste un site de lecture (une liste
+      // calculée, `x.map(…)`, n'est pas résolue : elle n'est pas comptée ici).
+      {
+        const gv = /\bsGetViele\s*\(\s*(?=\[)/g;
+        let mv, kv = 0;
+        while ((mv = gv.exec(n))) {
+          const ab = nteStelle(d.zeilen[i], /\bsGetViele\s*\(\s*(?=\[)/, kv);
+          kv++;
+          if (ab < 0) continue;
+          const liste = erstesArgument(d.zeilen[i] + "\n" + (d.zeilen[i + 1] || ""), ab);
+          for (const el of listenElemente(liste)) {
+            raus.push({ art: "kv", modus: "liest", werte: sch.werte(rel, el, i + 1), datei: rel, zeile: i + 1, ausdruck: ("sGetViele · " + el).slice(0, 80) });
+          }
+        }
+      }
       // .from("table") … .select|insert|update|upsert|delete(
       const g = /\.\s*from\s*\(/g;
       let m, k = 0;
@@ -609,7 +645,32 @@ export function sitesVon(q, sch) {
       }
     }
   }
+  raus.push(...bootWelleSites(q));
   return raus;
+}
+
+// R3.3 perf P1 (27.10.2026) — LA VAGUE DU DÉMARRAGE EST GROUPÉE. App.jsx ne lit
+// plus ses vingt-cinq clefs par `sGet(clef, repli)` mais par
+// `const [vA, …]=await vorab.zust();` sur la liste BOOT_ZUSTAND de
+// src/lib/ladeplan.js (même liste, même ordre). Chaque clef de la liste reste
+// une lecture d'App, à la ligne qui LANCE la lecture groupée
+// (`zust:()=>bootZustandLesen(sGetViele)` dans bootVorab) : un site par clef.
+export const BOOT_LISTE_DATEI = "src/lib/ladeplan.js";
+export function bootWelleListe(q) {
+  const d = q.get(BOOT_LISTE_DATEI);
+  if (!d) return [];
+  const text = d.zeilen.join("\n");
+  const a = text.indexOf("export const BOOT_ZUSTAND");
+  if (a < 0) return [];
+  const block = text.slice(a, text.indexOf("]);", a));
+  return [...block.matchAll(/\[\s*"([^"]+)"\s*,/g)].map((m) => m[1]);
+}
+function bootWelleSites(q) {
+  const d = q.get("src/legacy/App.jsx");
+  if (!d) return [];
+  const i = d.zeilen.findIndex((z) => /zust:\s*\(\)\s*=>\s*bootZustandLesen\(\s*sGetViele\s*\)/.test(z));
+  if (i < 0) return [];
+  return bootWelleListe(q).map((k) => ({ art: "kv", modus: "liest", werte: [k], datei: "src/legacy/App.jsx", zeile: i + 1, ausdruck: "bootZustandLesen(sGetViele) · " + k, welle: true }));
 }
 
 /** `supabase.rpc(fn, args)` : le nom vient d'une variable. On prend les noms
@@ -6677,6 +6738,20 @@ Relevé.prototype.ladeKarte = function () {
       const k = s.werte[0];
       if (nach.includes(k) || vor.lastIndexOf(k) > vor.lastIndexOf(")")) fuege(k, m[1]);
     }
+  }
+  // (b') R3.3 : la vague groupée `const [vA, …]=await vorab.zust();` — l'ordre des noms = BOOT_ZUSTAND
+  for (let i = von - 1; i < bis; i++) {
+    const m = /const\s*\[([^\]]+)\]\s*=\s*await\s+vorab\.zust\(\)/.exec(d.zeilen[i] || "");
+    if (!m) continue;
+    const namen = m[1].split(",").map((x) => x.trim());
+    bootWelleListe(this.q).forEach((k, idx) => {
+      const v = namen[idx];
+      if (!v) return;
+      for (let j = i; j < Math.min(bis, i + 120); j++) {
+        const mm = new RegExp("\\b(set[A-Za-z_$][\\w$]*)\\s*\\([^;]*\\b" + v.replace(/\$/g, "\\$") + "\\b").exec(d.nz[j] || "");
+        if (mm && zustand.has(mm[1])) fuege(k, mm[1]);
+      }
+    });
   }
   // (b) la vague : `const [vA, vB, …] = await Promise.all([sGet(a), sGet(b), …])`, puis `setXS(vB)`
   for (let i = von - 1; i < bis; i++) {

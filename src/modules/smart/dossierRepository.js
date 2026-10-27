@@ -127,7 +127,7 @@ const roh = {
     const fehler = await rolleFehler(profil, "dossierRepository.abgleichen");
     if (fehler) return rechtRefus(fehler);
     const alt = await roh.liste();
-    const r = dossiersAbgleichen(alt, { welt, profil, woche, jetzt: jetzt || new Date().toISOString() });
+    const r = dossiersAbgleichen(alt, { welt, profil, woche, jetzt: jetzt || new Date().toISOString(), nurProfil: profil });   // R3.3 P2 : seul le propriétaire du dossier persiste son constat
     if (!r.geaendert) return r;
     await sSet(DOSSIER_KEY, r.liste);
     for (const ev of r.ereignisse) {

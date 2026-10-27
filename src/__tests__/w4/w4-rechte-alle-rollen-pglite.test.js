@@ -214,7 +214,8 @@ describe("W4 — alle 16 Rollen vollständig eingerichtet", () => {
     expect(rows.some((x) => x.rolle === "einsatzleiter" && x.permission === "lohn.saetze_lesen"), "A5 : EL sans taux").toBe(false);
     // Inhaber 27.10.2026 : « QM behält seine eigenen QM-Schreibgesten laut Wortlaut 287 … Schreiben NUR diese QM-Bereiche ».
     expect([...qm].filter((p) => p.startsWith("schreiben.")).sort()).toEqual([
-      "schreiben.akte", "schreiben.audit_mappe", "schreiben.berichte_lesen", "schreiben.checkliste_abzeichnen", "schreiben.dokumentation",
+      // 27.10.2026 R3.3 Inhaber-Entscheid : QM verliert schreiben.akte (Migration 20261029144000).
+      "schreiben.audit_mappe", "schreiben.berichte_lesen", "schreiben.checkliste_abzeichnen", "schreiben.dokumentation",
       "schreiben.koordination", "schreiben.lesequittung",   // 27.10.2026 : gardés (Audit-Probe, Nachfassen, rapport qualité)
       "schreiben.meldungen", "schreiben.nachfassen", "schreiben.nachrichten", "schreiben.nichtkonformitaet",
       "schreiben.nichtkonformitaet_massnahme", "schreiben.nichtkonformitaet_melden", "schreiben.qm_freigabe"]);
@@ -231,7 +232,10 @@ describe("W4 — alle 16 Rollen vollständig eingerichtet", () => {
   it("⑨b Baustellenkontrolle: QM schreibt über die Akte, ohne durchfuehrung", async () => {
     const urteil = async (r) => (await als(r, uid(ROLLEN.indexOf(r)), () => q(`select public.hat_recht('schreiben.akte') as a,
       public.hat_recht('schreiben.durchfuehrung') as d`)))[0];
-    expect(await urteil("qualitaetsmanagement")).toEqual({ a: true, d: false });
+    // 27.10.2026 R3.3 Inhaber-Entscheid (Etappe 2, Punkt 1) : QM verliert schreiben.akte. Ce qu il garde
+    // de « ses Kontrollen » : abzeichnen (checkliste_abzeichnen, ⑨d) et la Freigabe ;
+    // le Kontrollbogen lui-meme se prepare sous `dateien` (PhaseCSchirme), que QM n a pas.
+    expect(await urteil("qualitaetsmanagement")).toEqual({ a: false, d: false });
     expect(await urteil("teamleiter")).toEqual({ a: true, d: true });
     expect(fs.readFileSync("src/modules/durchfuehrung/kontrolle.js", "utf8")).toMatch(/wache: torWache\("durchfuehrung"\)/);
   });
@@ -241,10 +245,10 @@ describe("W4 — alle 16 Rollen vollständig eingerichtet", () => {
   it("⑨d Checkliste abzeichnen: QM ja, Kraftstoff nein, projekte-Halter weiter ja", async () => {
     const rows = await zeilen();
     const halter = (p) => rows.filter((x) => x.permission === p).map((x) => x.rolle).sort();
-    expect(halter("schreiben.checkliste_abzeichnen")).toEqual([...new Set([...halter("schreiben.projekte"), "qualitaetsmanagement"])].sort());
+    expect(halter("schreiben.checkliste_abzeichnen")).toEqual([...new Set([...halter("schreiben.projekte"), "qualitaetsmanagement", "einsatzleiter", "materialwirtschaft"])].sort()); // R34 : Note 29, Inhaber 27.10 — Einsatzleitung und Lagerist zeichnen ab
     const urteil = async (r) => (await als(r, uid(ROLLEN.indexOf(r)), () => q("select public.hat_recht('schreiben.checkliste_abzeichnen') as a, public.hat_recht('schreiben.projekte') as p")))[0];
     expect(await urteil("qualitaetsmanagement")).toEqual({ a: true, p: false });
-    expect(await urteil("kraftstoff")).toEqual({ a: false, p: false });
+    expect(await urteil("kraftstoff")).toEqual({ a: false, p: false }); expect(await urteil("einsatzleiter")).toEqual({ a: true, p: false }); expect(await urteil("materialwirtschaft")).toEqual({ a: true, p: false });
     expect(await urteil("projektmanager")).toEqual({ a: true, p: true });
     expect((await q("select bereich from public.app_state_schreibmatrix where grundschluessel = 'state:akten' order by 1")).map((x) => x.bereich))
       .toEqual(["checkliste_abzeichnen", "projekte"]);

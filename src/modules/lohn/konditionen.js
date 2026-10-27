@@ -60,7 +60,7 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
-import { gueltigAbVon, regelStichtag, satzHerkunft, setLohnSdAm } from "../../lib/lohn.js";
+import { gueltigAbVon, regelStichtag, satzHerkunft, setLohnSdAm, setAusfallBezahltZuschlaege, AUSFALL_BEZAHLT_ZUSCHLAEGE } from "../../lib/lohn.js";
 import { normFunktion, funktionsCode } from "../../lib/funktionen.js";
 
 /** LES QUATRE NOMBRES DU BARÈME, ET IL N'Y EN A PAS D'AUTRES. Ce sont
@@ -561,4 +561,30 @@ export function konditionText(k) {
   const art = KONDITION_ART_LABEL[k.art] || k.art;
   const wo = k.schluessel ? ` ${k.schluessel}` : "";
   return `${art}${wo} · ab ${k.gueltigAb}`;
+}
+
+// ============================================================
+//  R3.3 · Etappe 2 (27.10.2026) — LE TEMPS RÉEL REPREND LE MOTEUR.
+//
+//  Les Konditionen datées et la case « Ausfall (bezahlt): Zuschläge » ne
+//  passaient au moteur de la paie qu'au DÉMARRAGE (App.jsx, `vorab.lohn`) et
+//  sur le poste qui les écrivait. Un autre poste ouvert gardait l'ancien
+//  barème jusqu'au rechargement : deux Lohn-Monat, deux Brutto pour le même
+//  homme. Le rafraîchissement temps réel (App.jsx, `refresh`) appelle ceci
+//  pour les deux clés ; la fonction ne pose QUE ce qui a changé et le dit
+//  (`true`), pour que l'écran ne relance ses calculs qu'alors — le filet des
+//  deux minutes relit tout, et une relance à chaque passe coûterait cher.
+// ============================================================
+export function lohnMotorNachziehen({ konfig, konditionen } = {}) {
+  let geaendert = false;
+  if (konfig && typeof konfig === "object") {
+    const an = !!konfig.ausfallBezahltZuschlaege;
+    if (an !== AUSFALL_BEZAHLT_ZUSCHLAEGE) { setAusfallBezahltZuschlaege(an); geaendert = true; }
+  }
+  if (Array.isArray(konditionen)) {
+    const b = konditionenBefund(konditionen);
+    const lebend = b.liste == null ? null : b.liste.filter((k) => !k.zurueckgenommen);
+    if (JSON.stringify(lebend || []) !== JSON.stringify(ANGEWANDT || [])) { konditionenAnwenden(konditionen); geaendert = true; }
+  }
+  return geaendert;
 }

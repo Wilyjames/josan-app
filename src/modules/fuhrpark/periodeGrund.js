@@ -8,7 +8,10 @@ import { tt } from "../../i18n.js";
 export async function periodeGrundKlaeren({ fehler, frage: fragen }) {
   if (!fehler) return { ok: true, grund: null };
   if (!/Grund angeben$/.test(String(fehler))) return { ok: false, meldung: fehler };
-  const a = await fragen({ titel: tt("Zeitraum überschneidet sich"), text: tt(fehler),
+  // Etappe 3 (Browser) : die Sofort-Zuordnung eines Zweitwagens fragte unter « 🗑 Zeitraum überschneidet
+  // sich » — weder ein Löschen noch ein Zeitraum. Der Titel nennt jetzt den Fall, ohne Gefahr-Farbe.
+  const titel = /fährt bereits/.test(String(fehler)) ? tt("Zweites Fahrzeug") : tt("Zeitraum überschneidet sich");
+  const a = await fragen({ titel, gefahr: false, text: tt(fehler),
     eingabe: { label: tt("Grund (Pflicht)"), pflicht: true }, okLabel: tt("Mit Grund speichern") });
   const grund = a && a.ok ? String(a.text || "").trim() : "";
   return grund ? { ok: true, grund } : { ok: false };

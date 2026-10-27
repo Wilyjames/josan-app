@@ -18,7 +18,7 @@
 //  ils partent sur la feuille annexe, nommée comme telle.
 // ============================================================
 import { dokumentFeld } from "../objekt.js";
-import { stift, zeitBerlin, unterschriftenNachZone } from "./werkzeug.js";
+import { stift, zeitBerlin, unterschriftenNachZone, sicherText } from "./werkzeug.js";
 // 06.10.2026 — où se pose chaque trait : la MÊME table que l'écran lit.
 import { UNTERSCHRIFT_FELDER } from "./unterschriftFelder.js";
 
@@ -39,7 +39,7 @@ const ZEILEN_S1 = Object.freeze({
   art_der_arbeiten: [{ x: 118, y: 606, max: 426 }],
   besonderheiten: [{ x: 175, y: 584, max: 369 }, { x: 46, y: 565, max: 403 }],
   bemerkung_2: [{ x: 100, y: 497, max: 440 }, { x: 46, y: 475, max: 494 }],
-  bemerkung_3: [{ x: 100, y: 379, max: 440 }, { x: 46, y: 357, max: 494 }],
+  bemerkung_3: [{ x: 100, y: 379, max: 440 }, { x: 46, y: 357, max: 494 }, { x: 46, y: 338, max: 403 }],
   bemerkung_4: [{ x: 100, y: 150, max: 440 }, { x: 46, y: 128, max: 494 }],
 });
 const ZEILEN_S2 = Object.freeze({
@@ -54,11 +54,15 @@ const SIGNATUR = Object.freeze({ kontrolleur: 151, sa: 125 });
  *  reste passe sur la suivante. Ce qui ne tient pas se dit (`gekuerzt`). */
 function freitext(s, fonts, ort, text, linien) {
   if (!text) return;
-  let rest = String(text);
+  let rest = sicherText(fonts.normal, text); // mesurer un signe hors WinAnsi (« ı », « → ») levait
+  // R34 : la dernière ligne d'écriture porte deux lignes en petit corps quand
+  // le texte ne tient pas sur une seule (le blanc au-dessus du trait suffit) ;
+  // ce qui ne tient toujours pas est coupé, marqué, et dit en entier.
+  const voll = text;
   linien.forEach((l, i) => {
     if (!rest) return;
     const letzte = i === linien.length - 1;
-    if (letzte) { s.zelle(ort, rest, { ...l, size: 8, min: 5.5 }); rest = ""; return; }
+    if (letzte) { s.zelle(ort, rest, { ...l, size: 8, min: 5, zeilenMax: 2, umbruchAb: 6.5, aufwaerts: true, volltext: voll }); rest = ""; return; }
     // Combien de mots tiennent sur cette ligne, à la taille du corps.
     const worte = rest.split(/\s+/);
     let n = worte.length;

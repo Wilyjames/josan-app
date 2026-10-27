@@ -83,7 +83,7 @@ export function umbrechen(font, s, max, size) {
  *  retenue, les lignes telles qu'elles seront écrites, et `gekuerzt` vrai
  *  quand le texte entier ne tient pas, même réduit et replié.
  */
-export function passend(font, s, { max, size = 8, min = 5.5, zeilenMax = 1, umbruchAb = Infinity } = {}) {
+export function passend(font, s, { max, size = 8, min = 5.5, zeilenMax = 1, umbruchAb = Infinity, marke = "" } = {}) {
   const text = txt(s);
   for (let g = size; g >= min - 0.001; g -= 0.5) {
     const zeilen = umbrechen(font, text, max, g);
@@ -93,8 +93,11 @@ export function passend(font, s, { max, size = 8, min = 5.5, zeilenMax = 1, umbr
   }
   const zeilen = umbrechen(font, text, max, min).slice(0, zeilenMax);
   let letzte = zeilen[zeilen.length - 1] || "";
-  while (letzte && breite(font, letzte + "…", min) > max) letzte = letzte.slice(0, -1);
-  zeilen[zeilen.length - 1] = letzte + "…";
+  // R34 · Koordinator 27.10 : la coupe porte sa marque (« …*1 ») ; le texte
+  // entier se lit à l'écran sous la même marque (« Im Formular gekürzt »).
+  const ende = "…" + (marke || "");
+  while (letzte && breite(font, letzte + ende, min) > max) letzte = letzte.slice(0, -1);
+  zeilen[zeilen.length - 1] = letzte + ende;
   return { size: min, zeilen, gekuerzt: true };
 }
 
@@ -134,20 +137,26 @@ export function stift(pdf, page, fonts, protokoll, seite) {
    *  base. `y` est la ligne de base de la PREMIÈRE ligne quand `oben` est
    *  vrai, sinon celle d'une ligne unique autour de laquelle on centre. */
   function zelle(ort, wert, { x, y, max, size = 8, min = 5.5, zeilenMax = 1, fett = false, ton = null,
-    ausrichtung = "left", oben = false, umbruchAb = Infinity } = {}) {
+    ausrichtung = "left", oben = false, aufwaerts = false, umbruchAb = Infinity, volltext = null } = {}) {
     if (wert == null || txt(wert).trim() === "") return null;
     const font = fett ? fonts.fett : fonts.normal;
     const roh = sicherText(font, wert);
     if (!roh) return null;
-    const m = passend(font, roh, { max, size, min, zeilenMax, umbruchAb });
+    const marke = `*${(protokoll.marken || 0) + 1}`;
+    const m = passend(font, roh, { max, size, min, zeilenMax, umbruchAb, marke });
     const abstand = m.size + 0.8;
-    const start = oben ? y : y + ((m.zeilen.length - 1) * abstand) / 2;
+    // `aufwaerts` : la DERNIÈRE ligne reste sur le trait, les autres montent
+    // dans le blanc au-dessus (R34 : replier là où la feuille a la place).
+    const start = oben ? y : aufwaerts ? y + (m.zeilen.length - 1) * abstand : y + ((m.zeilen.length - 1) * abstand) / 2;
     m.zeilen.forEach((z, i) => {
       const w = breite(font, z, m.size);
       const xx = ausrichtung === "center" ? x + (max - w) / 2 : ausrichtung === "right" ? x + max - w : x;
       page.drawText(z, { x: xx, y: start - i * abstand, size: m.size, font, color: farbe(ton) });
     });
-    if (m.gekuerzt) protokoll.gekuerzt.push({ seite, ort, text: roh });
+    if (m.gekuerzt) {
+      protokoll.marken = (protokoll.marken || 0) + 1;
+      protokoll.gekuerzt.push({ seite, ort, text: volltext != null ? sicherText(font, volltext) : roh, marke });
+    }
     merke(ort, roh, { size: m.size, zeilen: m.zeilen.length, gekuerzt: m.gekuerzt });
     return m;
   }

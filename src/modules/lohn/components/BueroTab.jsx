@@ -57,7 +57,7 @@ import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.j
 
 const fh = (h) => (Math.round((+h || 0) * 100) / 100).toLocaleString("de-DE");
 
-export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, drole, befund = null }) {
+export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, drole, befund = null, sonderfaelle = undefined }) {
   const [monat, setMonat] = useState(monthKey(new Date()));
   const [form, setForm] = useState({ maId: "", datum: "", von: "", bis: "", stunden: "", notiz: "" });
   // Wortlaut 227 : les DEUX options de saisie, dans le même onglet. « tag »
@@ -351,8 +351,8 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
 
   // Baustelle : le calcul EXISTANT du Lohn-Monat — pas un deuxième moteur.
   const baustelle = useMemo(
-    () => berechneLohnMonat({ einsaetze, sd, konfig, ist, monat, statusMap, befund }),
-    [einsaetze, sd, konfig, ist, monat, statusMap, befund]
+    () => berechneLohnMonat({ einsaetze, sd, konfig, ist, monat, statusMap, befund, sonderfaelle }),
+    [einsaetze, sd, konfig, ist, monat, statusMap, befund, sonderfaelle]
   );
   // Bloc 15 : le Büro FOI — heures VALIDÉES (et salaire fixe si réglé).
   const buero = useMemo(() => bueroLohnMonat(liste, sd, monat, bkonfig), [liste, sd, monat, bkonfig]);

@@ -9,6 +9,12 @@
     "policy:profiles.auth_admin_liest_profile": "Le rôle supabase_auth_admin n'existe pas sous PGlite ; 20261026200100 pose la policy là où le rôle existe."
   },
   "ausstehend": {
+    "20261029110100": [
+      "funktion:mitarbeiter_umbenennen(p_mitarbeiter_id text, p_alt text, p_neu text)",
+      "funktion:r33_umbenennen_karte(p_karte jsonb, p_form text, p_a text, p_neu text)",
+      "koerper:mitarbeiter_umbenennen(p_mitarbeiter_id text, p_alt text, p_neu text)",
+      "koerper:r33_umbenennen_karte(p_karte jsonb, p_form text, p_a text, p_neu text)"
+    ],
     "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit.",
     "20261026200000": [
       "recht:ma_dokumente_meta authenticated",
@@ -1311,6 +1317,9 @@
       "tabelle:app_state_feldprojektion",
       "trigger:app_state.trg_17_app_state_feldprojektion"
     ],
+    "20261029140000": [
+      "koerper:app_state_schreibbar(p_key text)"
+    ],
     "20261028020400": [
       "funktion:app_state_feld_oeffnet(p_key text)",
       "koerper:app_state_feld_oeffnet(p_key text)",
@@ -1442,6 +1451,38 @@
     "20261027110600": [
       "koerper:kv_tabellen_lesen(p_keys text[])"
     ],
+    "20261029150000": [
+      "constraint:eventlog_archiv_marken.eventlog_archiv_marken_pkey",
+      "funktion:app_state_praefix_marken(p_praefix text, p_jetons text[], p_nach text, p_limit integer)",
+      "funktion:archiv_marken_aus(p_value text)",
+      "funktion:archiv_marken_kandidaten(p_praefix text, p_jetons text[], p_nach text)",
+      "funktion:archiv_marken_trg()",
+      "index:eventlog_archiv_marken_marke_idx",
+      "index:eventlog_archiv_marken_pkey",
+      "koerper:app_state_praefix_marken(p_praefix text, p_jetons text[], p_nach text, p_limit integer)",
+      "koerper:archiv_marken_aus(p_value text)",
+      "koerper:archiv_marken_kandidaten(p_praefix text, p_jetons text[], p_nach text)",
+      "koerper:archiv_marken_trg()",
+      "policy:eventlog_archiv_marken.eventlog_archiv_marken_lesen",
+      "recht:eventlog_archiv_marken anon",
+      "recht:eventlog_archiv_marken authenticated",
+      "recht:eventlog_archiv_marken service_role",
+      "spalte:eventlog_archiv_marken.marke",
+      "spalte:eventlog_archiv_marken.quelle",
+      "tabelle:eventlog_archiv_marken",
+      "trigger:app_state.trg_97_archiv_marken",
+      "trigger:app_state.trg_97_archiv_marken_weg"
+    ],
+    "20261029120100": [],
+    "20261029160000": [
+      "funktion:plan_wochen_lesen(p_tags text[])",
+      "koerper:plan_wochen_lesen(p_tags text[])"
+    ],
+    "20261029160100": [
+      "funktion:chatindex_folgen()",
+      "koerper:chatindex_folgen()",
+      "trigger:app_state.trg_97_chatindex_folgen"
+    ],
     "20261029130100": [
       "funktion:mitarbeiter_planbar_bei_wiedereintritt()",
       "koerper:mitarbeiter_planbar_bei_wiedereintritt()",
@@ -1470,29 +1511,6 @@
       "tabelle:notification_gelesen",
       "trigger:notification_gelesen.trg_10_nachfuehren",
       "trigger:notifications.trg_80_lesestand_folgt"
-    ],
-    "20261029150000": [
-      "constraint:eventlog_archiv_marken.eventlog_archiv_marken_pkey",
-      "funktion:app_state_praefix_marken(p_praefix text, p_jetons text[], p_nach text, p_limit integer)",
-      "funktion:archiv_marken_aus(p_value text)",
-      "funktion:archiv_marken_kandidaten(p_praefix text, p_jetons text[], p_nach text)",
-      "funktion:archiv_marken_trg()",
-      "index:eventlog_archiv_marken_marke_idx",
-      "index:eventlog_archiv_marken_pkey",
-      "koerper:app_state_praefix_marken(p_praefix text, p_jetons text[], p_nach text, p_limit integer)",
-      "koerper:archiv_marken_aus(p_value text)",
-      "koerper:archiv_marken_kandidaten(p_praefix text, p_jetons text[], p_nach text)",
-      "koerper:archiv_marken_trg()",
-      "policy:eventlog_archiv_marken.eventlog_archiv_marken_lesen",
-      "recht:eventlog_archiv_marken anon",
-      "recht:eventlog_archiv_marken authenticated",
-      "recht:eventlog_archiv_marken service_role",
-      "spalte:eventlog_archiv_marken.marke",
-      "spalte:eventlog_archiv_marken.quelle",
-      "tabelle:eventlog_archiv_marken",
-      "trigger:app_state.trg_97_archiv_marken",
-      "trigger:app_state.trg_97_archiv_marken_weg"
-    ],
-    "20261029120100": []
+    ]
   }
 }

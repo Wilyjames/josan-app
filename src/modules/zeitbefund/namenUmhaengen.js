@@ -1,8 +1,8 @@
 // ============================================================
 //  Repository « Zeitbefunde umhängen » — la cascade d'un renommage sur
-//  `state:zeitbefunde`. Dans un fichier à part : son droit est celui de la
-//  Personalakte (`verwaltung`), les portes de repository.js gardent le leur
-//  (`zeitbefund`). Même forme que bestaetigung/namenUmhaengen.js (conf2).
+//  `state:zeitbefunde`, repli de la démo : en équipe, le renommage passe par
+//  la fonction serveur `mitarbeiter_umbenennen`. Même forme que
+//  bestaetigung/namenUmhaengen.js (conf2), droit du magasin (`zeitbefund`).
 //
 //  27.10.2026 · R3.3 — BEFUND DE PRODUCTION : après une correction de nom
 //  (´ → ’), les Zeitbefunde ne pendaient plus à la personne. La clef porte le
@@ -62,4 +62,8 @@ const _roh = {
   },
 };
 
-export const zeitbefundNamenRepository = seriellesRepository(ZEITBEFUND_KEY, _roh, { wache: torWache("verwaltung") });
+// Le droit est celui du magasin (`zeitbefund`), comme ses portes ordinaires :
+// au serveur, la Verwaltung n'écrit pas state:zeitbefunde (décision de la
+// coordination, 27.10) — elle renomme par `mitarbeiter_umbenennen`
+// (lib/bugs947/umbenennenServer.js). Cette porte est le repli de la démo.
+export const zeitbefundNamenRepository = seriellesRepository(ZEITBEFUND_KEY, _roh, { wache: torWache("zeitbefund") });
