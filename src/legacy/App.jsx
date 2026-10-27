@@ -66,7 +66,7 @@ import { zeitWaechter, schichtAenderungsPlan } from "../modules/verlauf/schichtZ
 // par son TAG chaque fois que `data.weeks` change de longueur (voir le bloc
 // de commentaire de ladeplan.js). Sans elle, l'écran dérivait en silence.
 import { wochenFenster, inBloecken, ordneNachIndex, laufendeWocheFehlt, indexMitWoche,
-  wocheNeuVerankern, bootVorab } from "../lib/ladeplan.js";
+  wocheNeuVerankern, bootVorab, bootZustandLesen } from "../lib/ladeplan.js";
 import { laufendeWocheAnlegen } from "../lib/laufendeWoche.js";
 import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import { ersterGesperrterMonat, gesperrterWochenMonat, wochenMonate } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";import { deMenge } from "../lib/bugs947/deZahl.js";import { frischerWert } from "../lib/bugs947/frischerWert.js";import { wocheDesTages } from "../lib/bugs947/wochenFinden.js";import { monatlicheAusgabeZaehlt, vorMonatSchluessel } from "../lib/bugs947/periode.js";import { seedStammdaten } from "../lib/bugs947/seedAusgabe.js";import { esc, sichereUrl } from "../lib/bugs947/htmlText.js";import { tempPasswort } from "../lib/bugs947/zufall.js";import { istHM } from "../lib/bugs947/zeit.js";import { geburtstagHeute } from "../lib/bugs947/geburtstag.js";import { wochenEinnahmen } from "../lib/bugs947/wochenGeld.js";import { umbenennenPlan, wocheUmbenennen } from "../lib/bugs947/umbenennen.js";
 import { kopieDurchDieTuer } from "../lib/kopieTuer.js";
@@ -374,7 +374,7 @@ import { hinweisSetzen as zusatzHinweisSetzen,
 // lien de carte très long. Une seule règle décide ce qui s'affiche et où mène
 // le bouton Route, pour les six écrans qui le montrent.
 import { treffpunktTeile, treffpunktRoute, treffpunktLinkLabel } from "../lib/treffpunkt.js";
-import { planungRepository, planBasisUebernehmen, istRechtRefus } from "../data/repositories/planung.js"; import PlanSpeicherWartet from "../components/PlanSpeicherWartet.jsx";
+import { planungRepository, planBasisUebernehmen, istRechtRefus, planungBackendBereit, wochenLesen } from "../data/repositories/planung.js"; import PlanSpeicherWartet from "../components/PlanSpeicherWartet.jsx";
 import { maPasst } from "../lib/maSuche.js"; import { maKennungen } from "../lib/maKennungen.js"; // 25.10 (Wilfrid) : SAP-Nr. et Share-ID se LISENT du Wochenplan — plus de champ de fiche, donc plus de `kennungWert` ici (import en fin de ligne existante, 1:1)
 import { queryClient } from "../data/queryClient.js";
 import { useQuery } from "@tanstack/react-query";
@@ -1498,7 +1498,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   useEffect(()=>{if(DEMO){setLoaded(true);return;}akteurErwarten();(async()=>{   // W3f : une session vient — les portes de droit attendent son profil (verlauf.js#akteurErwarten)
     // Wortlaut 42 : le drapeau de la démo globale se lit AVANT tout —
     // s'il est levé, chaque clé lue ensuite vient du monde parallèle.
-    try{const gf=await globalDemoStatus();setGlobalDemo(!!gf.aktiv);setDemoGlobalS(!!gf.aktiv);}catch{/* boot */}
+    planungBackendBereit().catch(()=>null);try{const gf=await globalDemoStatus();setGlobalDemo(!!gf.aktiv);setDemoGlobalS(!!gf.aktiv);}catch{/* boot */}   // R3.3 P1 : read_from part AVEC le drapeau (indépendant du monde) ; listWeeks l'attend déjà, il ne le relit pas
     let idx=[];try{idx=await planungRepository.listWeeks();}catch(e){console.error("[boot] listWeeks",e);toast(tt("Keine Verbindung zum Server"),"err");}
     if((!idx||!idx.length)&&typeof window!=="undefined"&&window.__SEED__){
       try{const S=window.__SEED__;
@@ -1514,7 +1514,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // Bloc 4 (mission 48) : « Ne charge pas toutes les années en une seule
     // fois » — la FENÊTRE récente d'abord (peinture rapide), le reste du
     // plan s'hydrate en arrière-plan par vagues, dans l'ordre de l'index.
-    const fenster=wochenFenster(idx||[]);const vorab=bootVorab({sd:()=>stammdatenLesen(),mig:()=>(brettMigrationErlaubt(verlaufAkteur())?anschlaegeRepository.migriereVomLegacy():Promise.resolve({migriert:0})).catch(e=>{console.warn("[anschlaege] Migration",e);}),lohn:()=>Promise.all([sGet(LOHN_KONFIG_KEY,{}),sGet(LOHN_KONDITIONEN_KEY,[])])});   // W2 P17 (26.10.2026) : trois barrières en série de moins — elles partent AVEC les semaines, et sont attendues à leur place d'avant
+    const fenster=wochenFenster(idx||[]);const vorab=bootVorab({sd:()=>stammdatenLesen(),mig:()=>(brettMigrationErlaubt(verlaufAkteur())?anschlaegeRepository.migriereVomLegacy():Promise.resolve({migriert:0})).catch(e=>{console.warn("[anschlaege] Migration",e);}),lohn:()=>Promise.all([sGet(LOHN_KONFIG_KEY,{}),sGet(LOHN_KONDITIONEN_KEY,[])]),zust:()=>bootZustandLesen(sGetViele)});   // R3.3 P1 : zust = la vague des états, groupée · W2 P17 (26.10.2026) : trois barrières en série de moins — elles partent AVEC les semaines, et sont attendues à leur place d'avant
     const weeks=[];
     // 03.09.2026 — LE DEMARRAGE LISAIT EN SERIE. Mesure en production : chaque
     // aller-retour Supabase coute 150 a 400 ms depuis ici ; la fenetre de
@@ -1522,7 +1522,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // seules 8 a 12 s — et sous le filet des 15 s (voir plus bas) la barre
     // laterale n arrivait plus en 60 s. Les lectures independantes partent
     // ensemble ; l ordre des setters ne change pas.
-    weeks.push(...(await Promise.all(fenster.sofort.map((tag)=>planungRepository.readWeek(tag).catch(()=>null)))).filter(Boolean));
+    weeks.push(...(await wochenLesen(fenster.sofort)).filter(Boolean));   // R3.3 P1 : la fenêtre en deux lectures (plan_wochen_lesen + copies KV groupées) au lieu de deux par semaine ; même rendu que readWeek(tag).catch(()=>null), semaine par semaine
     const sd=await vorab.sd();          // n°370 : blob + `state:lohnsaetze` (W2 P17 : partie avec les semaines)
     setData({weeks,stammdaten:normSd(sd)});
     const t=weekIndexForDate({weeks},today0());
@@ -1572,17 +1572,17 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // (mesure : voir la fenetre des semaines juste au-dessus). Les setters
     // gardent leur ordre d origine ; la porte de confirmation se branche AVANT
     // le premier rendu des totaux, comme avant.
-    const [vAntraege,vHinweise,vConf,vConf2,vWa,vMsgs,vLohn,vFin,vFuelwk,vLohnAb,vAbschluss,vQualis,vRechnreg,vLn,vIst,vVerf,vBrett,vBrettAck,vPsaq,vAnwesen,vDispoProfiles,vDispoMsgs,vShowroom,vDf,vZeitbefunde]=await Promise.all([
-      sGet("state:antraege",[]),sGet("state:hinweise",{}),sGet("state:conf",{}),sGet("state:conf2",{}),
-      sGet("state:wa",{}),sGet("state:msgs",[]),sGet("state:lohn",[]),sGet("state:finanzen",null),
-      sGet("state:fuelwk",{}),sGet("state:lohnabschluss",{}),sGet("state:abschluss",{}),sGet("state:qualis",null),
-      sGet("state:rechnreg",{stand:"",rows:[]}),sGet("state:ln",{}),sGet("state:ist",{}),sGet("state:verf",{}),
-      sGet("state:brett",[]),sGet("state:brettack",{}),sGet("state:psaq",{}),sGet("state:anwesen",{}),
-      sGet("state:dispoprofiles",{}),sGet("state:dispomsgs",[]),sGet("state:showroom",[]),sGet("state:durchfuehrung",{}),
-      // I1 · update 16 : le sidecar part dans la MÊME vague. Il commande la
-      // paie (`istMitAbrechnung`), il ne peut donc pas arriver après elle.
-      sGet(ZEITBEFUND_KEY,{}),
-    ]);
+    const [vAntraege,vHinweise,vConf,vConf2,vWa,vMsgs,vLohn,vFin,vFuelwk,vLohnAb,vAbschluss,vQualis,vRechnreg,vLn,vIst,vVerf,vBrett,vBrettAck,vPsaq,vAnwesen,vDispoProfiles,vDispoMsgs,vShowroom,vDf,vZeitbefunde]=await vorab.zust();   // R3.3 perf P1 (27.10.2026) : la vague part AVEC les semaines, en UNE lecture groupée (lib/ladeplan.js#BOOT_ZUSTAND, même liste, même ordre, mêmes replis)
+    // Avant : vingt-cinq `sGet` ici, partis seulement APRÈS la fenêtre des
+    // semaines — vingt-cinq requêtes derrière cinquante autres, ≈ 1,3 s de
+    // file sur six connexions (banc scripts/r33/boot-bank). La liste et ses
+    // replis vivent dans BOOT_ZUSTAND, avec le sidecar ZEITBEFUND_KEY
+    // (I1 · update 16 : il commande la paie, `istMitAbrechnung`, il part donc
+    // dans la MÊME vague). Chaque clef rend ce que `sGet(clef, repli)`
+    // rendait (version, miroir, saisie en file) ; les setters ci-dessous
+    // gardent leur ordre et leur moment. L'ordre de la déstructuration
+    // ci-dessus EST l'ordre de BOOT_ZUSTAND.
+    // (banc : src/lib/__tests__/r33-perf-boot-zustand.test.js)
     setAntraegeS(vAntraege);
     setHinweiseS(vHinweise);
     {const c1=confGeladen(vConf),c2=conf2Geladen(vConf2);

@@ -1441,6 +1441,10 @@
     ],
     "20261027110600": [
       "koerper:kv_tabellen_lesen(p_keys text[])"
+    ],
+    "20261029160000": [
+      "funktion:plan_wochen_lesen(p_tags text[])",
+      "koerper:plan_wochen_lesen(p_tags text[])"
     ]
   }
 }

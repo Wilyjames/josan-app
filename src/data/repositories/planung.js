@@ -1232,3 +1232,64 @@ function planLeseFrist(lauf, tag, ms = PLAN_LESE_FRIST_MS) {
     }),
   ]);
 }
+
+// ============================================================
+//  27.10.2026 · R3.3 PERF P1 — LA FENÊTRE DU DÉMARRAGE EN DEUX LECTURES.
+//
+//  MESURÉ (banc scripts/r33/boot-bank) : `readWeek` une par une, c'est, en
+//  'tables', DEUX allers-retours par semaine (`plan_woche_lesen` + la copie
+//  KV) — trente-quatre pour les dix-sept semaines du Staging, la plus longue
+//  file avant le menu. `wochenLesen` rend EXACTEMENT ce que
+//  `tags.map(t => readWeek(t).catch(() => null))` rendait — semaine par
+//  semaine, mêmes rapprochements (`tabellenAbgleichen`, S02), même base de
+//  fusion (`basisMerken`), même empreinte `_gelesen` — mais en UNE lecture
+//  `plan_wochen_lesen` (20261029160000 : la même porte, par semaine) et UNE
+//  lecture groupée des copies KV (`sGetViele`). Une semaine qui échoue rend
+//  `null`, comme le `.catch(() => null)` de l'appelant. Porte groupée absente
+//  (base pas encore migrée) : retour au chemin d'avant, semaine par semaine.
+//  Défini ici, en bas : les lignes de ce fichier sont citées par numéro.
+// ============================================================
+let _wochenTuerFehlt = false;
+async function tabellenLesenViele(tags) {
+  if (_wochenTuerFehlt) return null;
+  const supabase = await sb();
+  const { data, error, status } = await planLeseFrist((sig) => planAbbruch(supabase.rpc("plan_wochen_lesen", { p_tags: tags }), sig), tags[0] + "…");
+  if (error && (error.code === "PGRST202" || error.code === "42883" || status === 404)) { _wochenTuerFehlt = true; return null; }
+  if (error) return null;   // toute autre erreur : chemin d'avant, qui lève semaine par semaine comme avant
+  const aus = new Map();
+  for (const tag of tags) {
+    const d = data && data[tag];
+    if (!d || !d.woche) { _gelesen.delete(tag); aus.set(tag, null); continue; }
+    _gelesen.set(tag, d.gelesen || null);
+    aus.set(tag, unpackWeek(d.woche));
+  }
+  return aus;
+}
+
+/** Les semaines `tags`, dans l'ordre, `null` pour celle qui n'a pas pu se lire. */
+export async function wochenLesen(tags, { basis = true } = {}) {
+  const liste = [...new Set((Array.isArray(tags) ? tags : []).filter(Boolean))];
+  const einzeln = () => Promise.all((Array.isArray(tags) ? tags : []).map((t) => planungRepository.readWeek(t, { basis }).catch(() => null)));
+  if (!liste.length || liste.length > 60 || DEMO || !istTeamModus()) return einzeln();
+  const tables = (await planungBackendBereit()) === "tables";
+  const kvRoh = sGetViele(liste.map((t) => "plan:week:" + t), null).catch(() => null);
+  const ausTab = tables ? await tabellenLesenViele(liste).catch(() => null) : null;
+  const kvWerte = await kvRoh;
+  if (!kvWerte || (tables && !ausTab)) return einzeln();
+  const je = new Map();
+  await Promise.all(liste.map(async (tag) => {
+    try {
+      const p = kvWerte["plan:week:" + tag];
+      const ausKv = p ? unpackWeek(p) : null;
+      if (!tables) { if (basis) basisMerken(tag, ausKv); je.set(tag, ausKv); return; }
+      const w = ausTab.get(tag);
+      const raus = w ? await tabellenAbgleichen(tag, w, ausKv, abgleichBeimLesen("planung")) : ausKv;
+      if (basis) basisMerken(tag, raus, { vomServer: !!w && !_kvOffen.has(tag) });
+      je.set(tag, raus);
+    } catch { je.set(tag, null); }
+  }));
+  return tags.map((t) => (je.has(t) ? je.get(t) : null));
+}
+import { sGetViele } from "../../lib/storage.js";   // R3.3 P1 — import en bas (hissé par le langage) : les lignes du haut sont citées par numéro
+/** Banc : la porte groupée est-elle à nouveau à essayer. */
+export function _wochenTuerFuerBank() { _wochenTuerFehlt = false; }

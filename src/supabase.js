@@ -274,7 +274,7 @@ const SUPABASE_SPEICHER = {
         for (const z of Array.isArray(data) ? data : []) {
           if (z && typeof z.key === "string") aus[z.key] = { value: z.value, version: z.version, da: true };
         }
-        for (const k of liste) if (!aus[k] && eigenSchluessel(k)) { const t = await eigenTeil(k, sig); if (t) aus[k] = t; }   // W4
+        await Promise.all(liste.filter((k) => !aus[k] && eigenSchluessel(k)).map(async (k) => { const t = await eigenTeil(k, sig); if (t) aus[k] = t; }));   // W4 ; R3.3 P1 : les parts partent ensemble (avant : une après l'autre, dans la vague groupée du démarrage)
         return aus;
       }
       if (!OHNE_SPALTE(error)) throw mitStatus(error, status);
