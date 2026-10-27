@@ -1195,7 +1195,7 @@ const _fahrgemeinschaften = {
     // pouvait donc encore ecrire — ou reprendre — l economie d un mois deja
     // arrete, et le mois arrete ne disait plus la meme chose qu avant.
     await monatSperrePruefen(fg.datum, ja ? "Als durchgeführt markieren" : "Durchführung zurücknehmen");
-    const neu = { ...fg, durchgefuehrt: !!ja };
+    if (!!fg.durchgefuehrt === !!ja) return fg; const neu = { ...fg, durchgefuehrt: !!ja }; // 27.10.2026 · audit FG n°14 : le rejeu rend la pièce, sans écrire ni tracer
     await sSet(FAHRGN_KEY, { fahrgemeinschaften: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "fahrgemeinschaft",
       aktion: ja ? "durchgefuehrt" : "durchfuehrung_zurueckgenommen", akteur, ref: id });
