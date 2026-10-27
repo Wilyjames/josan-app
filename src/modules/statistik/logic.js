@@ -109,7 +109,7 @@ function kwJahr(d) {
 }
 
 /** Clé de regroupement triable pour une période (accepte Date ou ISO). */
-export function periodenKey(iso, periode) {
+const PK_PUFFER = new Map(); export function periodenKey(iso, periode) { if (typeof iso !== "string") return periodenKeyRoh(iso, periode); const k = periode + "\u0001" + iso; let r = PK_PUFFER.get(k); if (r === undefined) { r = periodenKeyRoh(iso, periode); if (PK_PUFFER.size >= 20000) PK_PUFFER.clear(); PK_PUFFER.set(k, r); } return r; } function periodenKeyRoh(iso, periode) {   // R3.3 P5b : profil Staging (cockpit) — statistik/logic.js:112 232 ms ; la même date ISO et la même période rendent la même clé
   const d = iso instanceof Date ? iso : new Date(iso);
   if (iso == null || isNaN(d)) return null;
   if (periode === "tag") return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;

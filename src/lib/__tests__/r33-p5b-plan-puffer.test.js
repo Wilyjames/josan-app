@@ -9,13 +9,16 @@
 //     CORRECTIF : deux setHours par appel au lieu d'un) ;
 //   ② gross / funktionsCode : même code qu'avant ; la chaîne déjà vue ne repasse
 //     pas par toUpperCase (ROUGE SANS LE CORRECTIF) ;
-//   ③ la variable --wm-kopf-oben ne se pose que si la hauteur a changé.
+//   ③ la variable --wm-kopf-oben ne se pose que si la hauteur a changé ;
+//   ④ statistik periodenKey (cockpit, 232 ms) : même clé, la date ISO vue une
+//     fois n'est plus re-analysée (ROUGE SANS LE CORRECTIF).
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { tageBis } from "../../modules/verwaltung/logic.js";
 import { funktionsCode } from "../funktionen.js";
+import { periodenKey, inPeriode } from "../../modules/statistik/logic.js";
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -57,5 +60,19 @@ describe("R3.3 P5b · plan : tageBis, gross, --wm-kopf-oben", () => {
     const APP = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
     expect(APP).toContain('if(st.getPropertyValue("--wm-kopf-oben")!==h)st.setProperty("--wm-kopf-oben",h);');
     expect(APP).not.toContain('document.documentElement.style.setProperty("--wm-kopf-oben",mb.offsetHeight+"px")');
+  });
+
+  it("④ periodenKey : même clé ; la date vue ne repasse pas par le calcul de semaine", () => {
+    const isos = ["2026-01-01", "2026-12-31T23:30:00Z", "2026-03-29T01:30:00", "2027-01-03", "kaputt", ""];
+    for (const p of ["tag", "woche", "monat", "jahr"]) for (const iso of isos) {
+      const a = periodenKey(iso, p);
+      expect(periodenKey(iso, p)).toBe(a);
+      if (iso && !isNaN(new Date(iso))) expect(periodenKey(new Date(iso), p)).toBe(a);
+    }
+    expect(inPeriode("2026-10-27", "woche", "2026-10-26")).toBe(true);
+    periodenKey("2026-06-15T10:00:00Z", "woche");
+    const spion = vi.spyOn(Date.prototype, "setDate");
+    for (let i = 0; i < 20; i++) periodenKey("2026-06-15T10:00:00Z", "woche");
+    expect(spion).not.toHaveBeenCalled();
   });
 });
