@@ -445,7 +445,7 @@ import { FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark, fuehrerscheinSta
 // entrerait dans le morceau de démarrage.
 import { seedeDemoVerwaltung, useVerwaltung, maPlanbarFuerEinsaetze, funktionenRepository } from "../modules/verwaltung/index.js";
 // Cahier §9 (Bloc 3) : les deux modules qui n'existaient pas.
-import { unterkunftRepository, UNTERKUNFT_QK, maUnterkunftAm, maHausStatus,
+import { SchichtUnterkunft, MaUnterkunftKommend } from "../modules/unterkunft/components/MaUnterkunftKommend.jsx"; import { unterkunftRepository, UNTERKUNFT_QK, maUnterkunftAm, maHausStatus,
   // 01.10.2026 : le lit se lit AVEC sa Baustelle (voir tankSignalVon).
   bettFuerBaustelle,
   unterkunftFuerBaustelle, unterkunftPasstZuBaustelle,
@@ -20174,7 +20174,7 @@ function MaUnterkunftPanel({me,name,toast,nurLesen=false}){
         <div className="hint">{tt("Aktuell ist dir keine Unterkunft zugeordnet.")}</div>
         <div className="kf-lt-akt" style={{marginTop:8}}>{problemKnopf()}</div>
       </div>}
-  </Sec>);
+  <MaUnterkunftKommend maId={me?.id||""} name={name}/>{/* R34 · U5 : la suite, pas seulement aujourd'hui */}</Sec>);
 }
 
 // Konzept FG 07.08 §12 — MEINE FAHRGEMEINSCHAFT : avec qui, dans quel
@@ -20911,7 +20911,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
               {sak&&(gleicherName(sak.name,name)
                 ?<div className="mc-sakra self">{tt("⭐ Du bist Sakra dieser Schicht (")}{sak.funktion})</div>
                 :<div className="mc-sakra">{tt("⭐ Sakra:")} <b>{sak.name}</b>{sm.sakra&&sm.sakra.tel?` · +${sm.sakra.tel}`:""}</div>)}
-              <MaSchichtInfo m={sm} tt={tt}/>
+              <MaSchichtInfo m={sm} tt={tt}/><SchichtUnterkunft maId={me?.id||""} name={name} datum={(()=>{const dU=dayDate(week.monday,e.tag);return dU?isoDay(dU):"";})()}/>{/* R34 · U5 : la maison de cette nuit */}
               {sm.voll&&hw&&<div className="mc-hinweis">⚑ {hw}</div>}
               {e.kritisch&&<div className="ma-warn">{tt("Einsatz als KRITISCH markiert — besondere Vorsicht.")}</div>}
               {/* n°303 : le tri-état (✓ Bestätigen · ? unsicher · ✕ Ablehnen)

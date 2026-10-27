@@ -2001,3 +2001,26 @@ export function mieteAnzeige(u, vertraege = null, datum = new Date()) {
   const ab = tag(u && u.vertragsBeginn) || (aktivAb(u) ? `${aktivAb(u)}-01` : "");
   return { betrag: legacy, ab: ab && ab > heute ? ab : null };
 }
+
+// ============================================================
+//  R34 · U5 (Écran-Test, 27.10) — « le Mitarbeiter ne voit NULLE PART son
+//  logement à venir ». Le profil ne lisait qu'aujourd'hui (`maUnterkunftAm`
+//  au jour J), et la carte de la Schicht en KW45 ne disait ni maison, ni
+//  adresse, ni contact. La même comparaison que `maUnterkunftAm` (id OU nom)
+//  sert les deux lectures ; aucun chiffre d'argent (Konzept 07.08 §10).
+// ============================================================
+/** Les séjours de la personne qui ne sont PAS ceux d'aujourd'hui et ne sont
+ *  pas finis : ceux qui commencent après `heute`, triés par début. */
+export function kommendeAufenthalte(unterkuenfte, { maId = "", name = "" } = {}, heute = new Date()) {
+  const t = tag(heute);
+  const id = clean(maId), nm = clean(name);
+  const aus = [];
+  for (const u of unterkuenfte || []) {
+    for (const b of (u && u.belegungen) || []) {
+      if (!b || !b.von) continue;
+      const meins = (id && b.maId === id) || (nm && gleicherName(b.name, nm));
+      if (meins && tag(b.von) > t) aus.push({ unterkunft: u, belegung: b });
+    }
+  }
+  return aus.sort((a, b) => tag(a.belegung.von).localeCompare(tag(b.belegung.von)));
+}
