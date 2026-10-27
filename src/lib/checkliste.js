@@ -117,7 +117,7 @@ import {
 // CONFIRMÉ et rien d'autre — jamais une sortie de stock, jamais une arrivée.
 // `modules/material/bewegung.js` n'importe que `lib/format.js` et
 // `lib/atws.js` : aucune boucle ESM n'est créée par cette ligne.
-import { istFuer } from "../modules/material/bewegung.js";
+import { istFuer, planBedarf, schichtBilanz, bewegungenLesen, istJeArtikel, gehoertZu } from "../modules/material/bewegung.js";
 
 const txt = (v) => clean(v);
 const norm = (v) => txt(v).toLowerCase();
@@ -1443,3 +1443,56 @@ export function pruefungenDerAnr(pruefungen, anr, { einzigeAnr = false } = {}) {
   }
   return { ...alt, ...neu };
 }
+
+// ============================================================
+//  R34 · 27.10.2026 — L'IST DE LA CHECKLISTE, LU DU VERBRAUCH CONFIRMÉ.
+//
+//  `checklisteEntwurf(bund, { verbrauchIndex })` savait porter le fait
+//  confirmé dans la colonne IST, mais aucun écran ne lui donnait l'index :
+//  la colonne restait vide sur l'écran ET sur le PDF, même quand le
+//  Verbrauch était confirmé au module Material. Ce helper bâtit l'index
+//  avec les fonctions du module (planBedarf → schichtBilanz → istJeArtikel),
+//  sans rien recalculer à côté.
+//
+//  UNE GRAPPE, PLUSIEURS SCHICHTEN. Un Verbrauch est rangé sous SA Schicht
+//  (`sid`, ou Baustelle + jour, `gehoertZu`). La grappe d'une Checkliste
+//  couvre plusieurs jours, parfois plusieurs titres de Kasten : on garde les
+//  mouvements qui appartiennent à l'UNE de ses Schichten, puis on les range
+//  sous une Schicht commune de la grappe, et `schichtBilanz` additionne —
+//  une seule somme, la sienne.
+// ============================================================
+const GRAPPE_ORT = "checkliste-grappe";
+
+/** `weeks` : les semaines du plan ; `material` : `{ bewegungen, verbrauch,
+ *  inventar }` tels que `useMaterial()` les rend. `null` sans plan de matériel. */
+export function verbrauchIndexFuer(bund, weeks, { bewegungen = [], verbrauch = [], inventar = [] } = {}) {
+  const plan = geplantesMaterial(bund);
+  if (!plan.length) return null;
+  const wochen = new Map((Array.isArray(weeks) ? weeks : []).filter(Boolean).map((w) => [w.tag, w]));
+  const schichten = [], tage = new Set();
+  for (const m of plan) {
+    const w = wochen.get(m.weekTag);
+    const b = w && w.blocks && w.blocks[m.bi];
+    const dd = w ? dayDate(w.monday, m.d) : null;
+    if (!b || !dd || isNaN(dd)) continue;
+    const titel = txt((b.titles && (b.titles[m.d] || b.titles.find(Boolean))) || "");
+    const tag = `${dd.getFullYear()}-${String(dd.getMonth() + 1).padStart(2, "0")}-${String(dd.getDate()).padStart(2, "0")}`;
+    const sid = txt(b.days && b.days[m.d] && b.days[m.d].sid) || null;
+    schichten.push({ sid, baustelle: titel, tag });
+    tage.add(tag);
+  }
+  if (!schichten.length) return null;
+  const roh = [...(Array.isArray(bewegungen) ? bewegungen : []),
+    ...(Array.isArray(verbrauch) ? verbrauch : []).map((v) => ({ ...v, typ: "verbrauch" }))];
+  const eigene = [];
+  for (const v of roh) {
+    const s = v && schichten.find((x) => gehoertZu(v, x));
+    if (!s) continue;
+    const tag = txt(v.schicht && v.schicht.tag).slice(0, 10) || s.tag;
+    eigene.push({ ...v, schicht: { baustelle: GRAPPE_ORT, tag } });
+  }
+  const bilanz = schichtBilanz({ bedarf: planBedarf(plan), bewegungen: bewegungenLesen(eigene).bewegungen,
+    schicht: { baustelle: GRAPPE_ORT, tag: [...tage].sort()[0], tage: [...tage] }, inventar });
+  return istJeArtikel(bilanz);
+}
+
