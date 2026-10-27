@@ -949,7 +949,7 @@ export function artikelStand(artikel, bewegungen = [], { verbrauch = null } = {}
     // 01.10.2026 · DÉCISION 38 — un `verbrauch` égaré dans `bewegungen` n'est
     // JAMAIS une sortie de plus. Il passe par la règle de l'article, plus bas,
     // comme ceux du tiroir `verbrauch`.
-    if (b.typ === "verbrauch") continue;
+    if (b.typ === "verbrauch" || b.typ === "defekt_erledigt") continue; // 27.10.2026 · audit n°12 — réparer ou jeter une pièce defekt n'est ni une sortie ni un retour
     const k = clean(b.baustelle) || "—";
     // 04.09.2026, constructeur B — VERLUST et SCHADEN sont deux types de
     // mouvement NOMMÉS. Comme une Rückgabe ils SOLDENT ce qui est dehors
@@ -1047,7 +1047,7 @@ export function artikelStand(artikel, bewegungen = [], { verbrauch = null } = {}
   for (const b of bewegungen || []) {
     if (!b || b.artikelId !== id) continue;
     if ((b.typ === "rueckgabe" || b.typ === "schaden") && b.zustand === "defekt")
-      defekt += mengeZahl(b.menge) || 0;
+      defekt += mengeZahl(b.menge) || 0; else if (b.typ === "defekt_erledigt") defekt -= mengeZahl(b.menge) || 0; // 27.10.2026 · audit n°12 — réparée ou mise au rebut (`defektErledigen`), elle quitte defekt
   }
   defekt = Math.round(Math.min(Math.max(0, defekt), bestand) * 100) / 100;
   return { bestand, draussen, defekt,
@@ -3009,4 +3009,31 @@ function gegenbuchungRaus(b, bewegungen = []) {
   if (!ref) return false;
   const quelle = (bewegungen || []).find((x) => x && x.id === ref);
   return !quelle || !!(quelle.storniert || quelle.fehlgeschlagen);
+}
+
+// ============================================================
+//  27.10.2026 · AUDIT MATERIAL n°14 — QUI CE RETOUR-CI A-T-IL DÉCHARGÉ ?
+//
+//  La cloche « Material-Rückgabe akzeptiert » du retour au comptoir
+//  (`bewegungBuchen`) partait chez le destinataire de la DERNIÈRE sortie du
+//  couple article × chantier. Le rejeu de la maison (`verteilungRejeu`,
+//  n°295/296) sait mieux : il dit, retour par retour, QUI il a déchargé et de
+//  combien — le porteur nommé d'abord, sinon du dernier servi au premier. On
+//  lit cette moitié-là pour UN mouvement (`bewegung`, qui doit être l'objet
+//  même présent dans `bewegungen`), avec l'id de chaque porteur tel que sa
+//  dernière sortie le porte.
+// ============================================================
+export function entlasteteTraeger(bewegungen, bewegung) {
+  if (!bewegung) return [];
+  const aufBs = [...(bewegungen || [])]
+    .filter((x) => x && x.artikelId === bewegung.artikelId && normName(x.baustelle) === normName(bewegung.baustelle))
+    .sort((x, y) => String(x.ts || "").localeCompare(String(y.ts || "")));
+  const jeId = new Map((bewegungen || []).map((b) => [b && b.id, b]));
+  const { letzteJe, entlastetJe } = verteilungRejeu(aufBs, { bewegungen, jeId });
+  const je = entlastetJe.get(bewegung);
+  if (!je) return [];
+  return [...je.entries()].filter(([, m]) => m > 0).map(([k, m]) => {
+    const b = letzteJe.get(k);
+    return { name: clean(b && b.empfaenger) || k, menge: m, empfaengerId: clean(b && b.empfaengerId) || null };
+  });
 }

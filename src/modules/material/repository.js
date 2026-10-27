@@ -46,7 +46,7 @@ import { berlinTag } from "../../lib/dates.js";
 // chose : une pièce qui porte de l'argent ne se corrige pas en silence.
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
 import { abschlussRepository } from "../abschluss/repository.js";
-import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle, einheitSaldo, stornoStand } from "./logic.js";
+import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle, einheitSaldo, stornoStand, entlasteteTraeger } from "./logic.js";
 // 30.09.2026 · F1 (update 12) — LE JUGE DE LA CONSOMMATION EST PUR, ET IL
 // EST LE MÊME POUR L'ÉCRAN ET POUR LA PORTE. Deux juges divergent au premier
 // correctif : c'est la loi de la maison (`einheitFehler`, `rueckgabeFehler`,
@@ -1038,9 +1038,9 @@ const kv = {
       materialMelden(materialMitgenommenNotif({ artikel: artikel.name, menge: `${m} ${artikel.einheit || "Stück"}`,
         baustelle: neu.baustelle, maName: neu.wer, zustand: neu.zustand }));
     if (typ === "rueckgabe") {
-      const letzte = [...S.bewegungen].filter((b) => b.artikelId === artikelId && b.typ === "ausgabe"
-        && normName(b.baustelle) === normName(neu.baustelle)).sort((a,b)=>String(b.ts||"").localeCompare(String(a.ts||"")))[0];
-      if (letzte && letzte.empfaengerId) materialMelden(materialRueckgabeEntschiedenNotif(letzte.empfaengerId, {
+      // 27.10.2026 · audit n°14 — la cloche va aux porteurs que CE retour décharge (rejeu n°295/296), plus au dernier servi.
+      for (const t of entlasteteTraeger([...S.bewegungen, neu], neu)) if (t.empfaengerId)
+        materialMelden(materialRueckgabeEntschiedenNotif(t.empfaengerId, {
         artikel: artikel.name, status: "akzeptiert",
         notiz: `Zustand: ${neu.zustand}${neu.notiz ? " · " + neu.notiz : ""}`,
       }));
@@ -1744,7 +1744,7 @@ const kv = {
     // d'empfaengerId) n'a personne a prevenir au-dela des acteurs du geste.
     if (clean(storniert.empfaengerId))
       await materialMelden({ id: `mat-storno:${id}`, an: "ma:" + clean(storniert.empfaengerId),
-        typ: "material_storno", prioritaet: "normal",
+        typ: "material_storno", prioritaet: "info", // 27.10.2026 · audit n°14 — « normal » n'est pas du vocabulaire (info / wichtig / kritisch)
         titel: "Ausgabe storniert",
         text: `${(artikel && artikel.name) || ""} · ${alt.baustelle || ""} — ${clean(grund)}`,
         ziel: { tab: "material" } });
@@ -2904,7 +2904,20 @@ export async function seedeDemoMaterial() {
 // ============================================================
 function loeschBestand(S, alt) {
   const inventar = (S && S.inventar) || [];
-  const zurueck = alt && alt.typ === "verlust" ? (zahl(alt.menge) || 0) : 0;
+  // 27.10.2026 · audit n°12 — une RÉPARATION retirée renvoie la pièce au
+  // defekt : elle doit donc être encore au Lager, sinon on la compterait deux
+  // fois (dehors chez celui qui l'a reprise ET defekt sur l'étagère). Même
+  // refus, même mot que `stornoAufheben`.
+  if (alt && alt.typ === "defekt_erledigt" && alt.art === "repariert") {
+    const artikel = inventar.find((a) => a && a.id === alt.artikelId);
+    if (artikel && (zahl(alt.menge) || 0) > artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch }).imLager)
+      throw new Error("Diese Menge ist nicht im Lager verfügbar");
+    return inventar;
+  }
+  // Une MISE AU REBUT retirée rend au patrimoine ce qu'elle lui avait pris,
+  // exactement comme un Verlust retiré.
+  const nimmtBestand = alt && (alt.typ === "verlust" || (alt.typ === "defekt_erledigt" && alt.art === "verschrottet"));
+  const zurueck = nimmtBestand ? (zahl(alt.menge) || 0) : 0;
   if (!(zurueck > 0)) return inventar;
   return inventar.map((a) => (a && a.id === alt.artikelId
     ? { ...a, bestand: Math.round(((zahl(a.bestand) || 0) + zurueck) * 100) / 100 } : a));
@@ -2923,3 +2936,92 @@ function journalMonate(S) {
     ...((S && S.rueckgaben) || []).filter(Boolean).map((r) => monatVonBerlin(r.createdAt || r.ts)),
   ].filter((m) => /^\d{4}-\d{2}$/.test(m)))].sort();
 }
+
+// ============================================================
+//  27.10.2026 · AUDIT MATERIAL n°12 — LA PIÈCE DEFEKT A ENFIN UNE SORTIE.
+//
+//  Le 09.08, la maison a tranché que ce qui est cassé « EXISTE encore … il
+//  est physiquement au dépôt et quelqu'un doit décider de le réparer ou de le
+//  jeter. Il sort du DISPONIBLE, c'est tout » (`artikelStand`). La décision
+//  n'avait aucune porte : une perceuse réparée restait `defekt` pour
+//  toujours (jamais ressortable, le radar du Mindestbestand sonnait pour une
+//  pièce sur l'étagère), une perceuse jetée restait comptée au patrimoine, à
+//  son prix (banc `audit-mat-12-…`).
+//
+//  CE QUE LA PORTE ÉCRIT : un mouvement compensatoire `typ: "defekt_erledigt"`
+//  — sans Baustelle, sans porteur : il ne touche ni ce qui est dehors, ni la
+//  répartition des hommes — que `artikelStand` lit au compteur `defekt` :
+//   · « repariert »    → la pièce quitte `defekt` : elle redevient disponible ;
+//   · « verschrottet » → elle quitte `defekt` ET le patrimoine (`bestand −
+//     menge` sur la fiche, comme un Verlust) : le disponible ne perd AUCUNE
+//     pièce bonne.
+//
+//  LES CONTRÔLES, NOMMÉS (ceux des portes d'argent du 04.09) :
+//   · LE DROIT — `materialRechtFehler`, surcharge de la direction comprise ;
+//   · LE MOTIF — Pflicht : une pièce qui change de valeur dit pourquoi ;
+//   · LE PLAFOND — jamais plus que ce qui est `defekt` aujourd'hui ;
+//   · LE MOIS CLOS — l'écriture porte la date du jour, lue à Berlin ;
+//   · LE DOUBLE CLIC — `clientRequestId` (l'idiome de la maison) : un envoi
+//     déjà vu rend l'écriture déjà faite ;
+//   · LA TRACE — `audit` ET `logEreignis` ;
+//   · LE CHEMIN DE RETOUR — `bewegungLoeschen` retire le mouvement : la mise
+//     au rebut rend son Bestand (`loeschBestand`), la réparation n'est retirée
+//     que si la pièce est encore au Lager.
+//
+//  Elle est AJOUTÉE ici, après la façade, et enveloppée par la MÊME file et
+//  la MÊME garde que ses sœurs (`seriellesRepository`, `torWache`) : le corps
+//  du fichier ne change pas d'une ligne.
+// ============================================================
+export const DEFEKT_ERLEDIGT_ARTEN = ["repariert", "verschrottet"];
+async function defektErledigenRoh({ artikelId, menge, art, grund, wer = null, notiz = null,
+  clientRequestId = null, rolle, schreibRechte } = {}) {
+  const rechtFehler = materialRechtFehler(rolle, schreibRechte);
+  if (rechtFehler) throw new Error(rechtFehler);
+  if (!DEFEKT_ERLEDIGT_ARTEN.includes(art)) throw new Error("Unbekannte Bewegung");
+  const S = norm(await sGet(MATERIAL_KEY, null));
+  const ruf = clean(clientRequestId) || null;
+  const schon = ruf ? S.bewegungen.find((b) => b && b.typ === "defekt_erledigt" && b.clientRequestId === ruf) : null;
+  if (schon) return schon;
+  const artikel = S.inventar.find((a) => a && a.id === artikelId);
+  if (!artikel) throw new Error("Artikel nicht gefunden");
+  const m = zahl(menge);
+  if (!(m > 0)) throw new Error("Menge muss größer 0 sein");
+  if (!clean(grund)) throw new Error(art === "verschrottet"
+    ? "Der Grund der Verschrottung ist Pflicht" : "Die Beschreibung der Reparatur ist Pflicht");
+  const ts = new Date().toISOString();
+  await monatSperrePruefen(ts, art === "verschrottet" ? "Verschrotten" : "Reparatur buchen");
+  const stand = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
+  if (m > stand.defekt) throw new Error("So viele defekte Teile liegen nicht im Lager");
+  const neu = { id: uid(), artikelId, typ: "defekt_erledigt", art, menge: m,
+    baustelle: null, wer: clean(wer) || null, empfaenger: null, empfaengerId: null, einheitNr: null,
+    zustand: art === "repariert" ? "einsatzbereit" : "verschrottet",
+    grund: clean(grund), notiz: (art === "repariert" ? "Repariert — " : "Verschrottet — ") + clean(grund)
+      + (clean(notiz) ? " · " + clean(notiz) : ""),
+    clientRequestId: ruf, ts };
+  const bestandVorher = zahl(artikel.bestand) || 0;
+  const bestandNachher = art === "verschrottet"
+    ? Math.round(Math.max(0, bestandVorher - m) * 100) / 100 : bestandVorher;
+  const artikelNeu = { ...artikel, bestand: bestandNachher };
+  const nachher = artikelStand(artikelNeu, [...S.bewegungen, neu], { verbrauch: S.verbrauch });
+  const audit = [...S.audit, { id: uid(), aktion: "material_defekt_erledigt", zielId: neu.id,
+    artikelId, artikel: artikel.name, baustelle: null, menge: m, wer: neu.wer, grund: neu.grund, ts,
+    vorher: { bestand: bestandVorher, defekt: stand.defekt, imLager: stand.imLager },
+    nachher: { bestand: bestandNachher, defekt: nachher.defekt, imLager: nachher.imLager, art },
+    daten: { ...neu } }];
+  await sSet(MATERIAL_KEY, { ...S,
+    inventar: S.inventar.map((a) => (a && a.id === artikelId ? artikelNeu : a)),
+    bewegungen: [...S.bewegungen, neu], audit });
+  await logEreignis({ domaene: "material", aktion: "material_defekt_erledigt",
+    akteur: neu.wer || "Material", rolle: rolle || null, grund: neu.grund, ref: neu.id,
+    vorher: `${bestandVorher} · defekt ${stand.defekt}`,
+    nachher: `${bestandNachher} · defekt ${nachher.defekt}`,
+    details: { artikelId, artikel: artikel.name, menge: m, art, einheit: artikel.einheit || "Stück",
+      wert: art === "verschrottet" ? Math.round((zahl(artikel.preis) || 0) * m * 100) / 100 : 0 } });
+  try { queryClient.invalidateQueries({ queryKey: ["material"] }); } catch { /* hors React */ }
+  return neu;
+}
+const _defektTor = seriellesRepository(MATERIAL_KEY,
+  { async defektErledigen(a) { return defektErledigenRoh(a); } },
+  { wache: torWache("material") });
+/** @rueckweg bewegungLoeschen — une réparation ou une mise au rebut se retire, le Bestand rendu. */
+materialRepository.defektErledigen = _defektTor.defektErledigen;

@@ -87,7 +87,7 @@ export function useMaterial() {
       // 04.09.2026, R6 — un Fehlschlag posé par l'automate se lève par un homme.
       fehlschlagAufheben: aktion((id, wer, grund, opt) =>
         materialRepository.fehlschlagAufheben(id, wer, grund, opt)),
-      qrEinzelKategorieSetzen: aktion((kategorie, aktiv, wer) => materialRepository.qrEinzelKategorieSetzen(kategorie, aktiv, wer)),
+      qrEinzelKategorieSetzen: aktion((kategorie, aktiv, wer, clientRequestId) => materialRepository.qrEinzelKategorieSetzen(kategorie, aktiv, wer, clientRequestId)), // 27.10.2026 · audit n°7 — la clef de l'émetteur traverse
       vorschlagEntscheiden: aktion((a) => materialRepository.vorschlagEntscheiden(a)),
       rueckgabeEinreichen: aktion((a) => materialRepository.rueckgabeEinreichen(a)),
       rueckgabeEntscheiden: aktion((a) => materialRepository.rueckgabeEntscheiden(a)),
@@ -102,7 +102,7 @@ export function useMaterial() {
         materialRepository.annahmeKorrigieren(bewegungId, daten, wer, opt)),
       stornoAufheben: aktion((id, grund, wer, opt) =>
         materialRepository.stornoAufheben(id, grund, wer, opt)),
-      verlustBuchen: aktion((a) => materialRepository.verlustBuchen(a)),
+      verlustBuchen: aktion((a) => materialRepository.verlustBuchen(a)), defektErledigen: aktion((a) => materialRepository.defektErledigen(a)), // 27.10.2026 · audit n°12 — réparer ou mettre au rebut une pièce defekt
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.data, q.isLoading]);
