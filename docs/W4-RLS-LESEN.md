@@ -249,3 +249,15 @@ Für den Mitarbeiter:
 - MA, teamleiter, einsatzleiter und qm: Monatsstatus und Stunden sind da, Beträge fehlen.
 - lohn, chefin und master sehen die Beträge.
 - Eine Schreibung des ganzen `state:zeitbefunde` durch MA oder Teamleiter erhält die Beträge am Server.
+
+## 10. Release 3.2 — PINs entfernen (`fix/r32-pin-entfernen`)
+
+Inhaber-Entscheid 27.10.: Der PIN-Login ist tot (Befund 1), PINs werden nicht mehr erzeugt und vom Server entfernt.
+
+- **Client (ohne Migration):**
+  - `src/lib/excel.js`: Import setzt keinen `dispoPin` („2026“) und keine Fichen-PIN mehr; der Import-Merge übernimmt keine PIN aus der Datei (bestehende bleiben bis zum Skript).
+  - `src/lib/bugs947/seedAusgabe.js` und `App.jsx` (`exportSeedApp`): kein zufälliger `dispoPin` im Seed.
+  - `App.jsx` (zeilenneutral): `onDispo`/`onMA` der Login-Seite melden „PIN-Anmeldung ist abgeschaltet“ bzw. öffnen nichts. Die Login-Seite erscheint nur ohne Konto.
+  - `demoData.js` behält seine PINs (nur Demo).
+- **Daten (nur Deploy-Agent, nach 3.2):** `supabase/nur-produktion/20261027_pins_entfernen.mjs` — Trockenlauf (Anzahl je Art, nie Werte), `--ja --erwartet N`, Sicherung `s0x_sicherung._backup_pins_20261027`, ein atomarer Block (Tabelle `mitarbeiter.pin` → null, dann `app:stammdaten`: `dispoPin` weg, `rollen` → "", `mitarbeiter[].pin` weg, Version +1), Journal `sicherung.pins_entfernt` (nur Zahlen), zweiter Lauf verweigert, `--rollback --ja` (nur wo noch leer; später gesetzte PINs bleiben). `demo:*` wird nicht berührt. Bank: `pins-entfernen-pglite.test.js`.
+- **Offen:** Die Hinweistexte der Login-Seite nennen noch „Master-Standard: 2026“ (übersetzte Texte; die Seite ist ohne Konto unerreichbar und ohne Wirkung). Entfernen in einem Text-Durchgang mit den Übersetzungen.

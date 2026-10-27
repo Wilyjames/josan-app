@@ -97,8 +97,8 @@ describe("defaut 47 · ce qui NE PART PLUS", () => {
 
   it("les deux portes de la Disposition restent fermees", () => {
     const s = seed();
-    expect(s.dispoPin).toBe("xabc123");            // jamais le vrai
-    expect(s.dispoPin).not.toBe("2026");
+    // 27.10.2026 (R3.2) : le seed ne porte plus AUCUN dispoPin (connexion PIN éteinte).
+    expect(s.dispoPin).toBeUndefined();
     // ROLLEN_DEF ne porte que des PIN VIDES : aucune role ne s'ouvre.
     expect(Object.values(s.rollen).every((v) => v === "")).toBe(true);
     expect(JSON.stringify(s.rollen)).not.toContain("9999");
@@ -151,7 +151,8 @@ describe("defaut 47 · ce qui part encore, pour que le plan se lise", () => {
 describe("defaut 47 · l'ecran passe bien par la liste blanche", () => {
   it("l'ancien etalement de stammdaten a disparu d'exportSeedApp", () => {
     expect(APP).not.toContain('stammdaten:{...data.stammdaten,dispoPin:"x"+Math.random().toString(36).slice(2,10),rollen:{...ROLLEN_DEF}},');
-    expect(APP).toContain('stammdaten:seedStammdaten(data.stammdaten,{dispoPin:"x"+Math.random().toString(36).slice(2,10),rollen:ROLLEN_DEF}),');
+    expect(APP).toContain('stammdaten:seedStammdaten(data.stammdaten,{rollen:ROLLEN_DEF}),');
+    expect(APP).not.toContain('dispoPin:"x"+Math.random()');
   });
 
   it("le fichier reste bien celui qu'on remet aux employes", () => {
@@ -162,15 +163,17 @@ describe("defaut 47 · l'ecran passe bien par la liste blanche", () => {
 });
 
 describe("defaut 47 · un code absent n'est jamais un code universel", () => {
-  it("la connexion d'un salarie refuse une fiche sans PIN", () => {
+  // 27.10.2026 (R3.2) : la porte PIN est éteinte — plus strict que « refuser une fiche sans PIN ».
+  it("la connexion d'un salarie par PIN est eteinte", () => {
     expect(APP).not.toContain('if(!m||pin!==(m.pin||"0000"))return false;');
-    expect(APP).toContain('onMA={(name,pin)=>{const m=data?.stammdaten?.mitarbeiter.find(x=>x.name===name);if(!m||!m.pin)return false;');
-    expect(APP).toContain('if(String(pin||"")!==String(m.pin))return false;setSession({role:"ma",name});');
+    expect(APP).not.toContain('setSession({role:"ma",name})');
+    expect(APP).toContain("      onMA={()=>{");
   });
 
-  it("la porte master refuse quand aucun dispoPin n'est pose", () => {
+  it("la porte master par PIN est eteinte", () => {
     expect(APP).not.toContain('if(p===String(sd?.dispoPin||"2026")){');
-    expect(APP).toContain('if(sd?.dispoPin&&p===String(sd.dispoPin)){');
+    expect(APP).not.toContain("sd.dispoPin");
+    expect(APP).toContain('return "PIN-Anmeldung ist abgeschaltet');
   });
 
   it("CONSEQUENCE ASSUMEE : le fichier remis n'a plus de connexion", () => {
@@ -178,7 +181,7 @@ describe("defaut 47 · un code absent n'est jamais un code universel", () => {
     // les deux faits ensemble ferment l'acces au fichier distribue. C'est
     // une DECISION, ecrite dans RAPPORT-L01.md, pas un oubli.
     for (const m of seed().mitarbeiter) expect(m.pin).toBe(undefined);
-    expect(APP).toContain("if(!m||!m.pin)return false;");
+    expect(APP).toContain("        return false;\n      }}\n      />}");
   });
 });
 

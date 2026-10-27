@@ -809,7 +809,7 @@ const MaterialMaBereich=faul(()=>import("../modules/material/components/Material
 function exportSeedApp(data,hinweise,toast){
   try{
     const seed={weeks:data.weeks.map(packWeek),
-      stammdaten:seedStammdaten(data.stammdaten,{dispoPin:"x"+Math.random().toString(36).slice(2,10),rollen:ROLLEN_DEF}),
+      stammdaten:seedStammdaten(data.stammdaten,{rollen:ROLLEN_DEF}),   // 27.10.2026 (R3.2) : plus de dispoPin dans le seed — la connexion PIN est éteinte.
       hinweise:hinweise||{}};
     const doc=document.documentElement.cloneNode(true);
     const root=doc.querySelector("#root");
@@ -3261,17 +3261,17 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     </div>}
     {welcome&&<WelcomeSplash {...welcome} onDone={()=>setWelcome(null)}/>}
     {screen==="landing"&&<Login data={data} onFile={()=>fileRef.current.click()} onDemo={useDemo} onSharePoint={importSharePoint}
-      onDispo={(pin,role)=>{const p=String(pin||"");if(!p)return "Bitte PIN eingeben.";
-        const sd=data?.stammdaten;
-        if(role==="master"){
-          if(sd?.dispoPin&&p===String(sd.dispoPin)){setSession({role:"dispo",drole:"master"});setScreen("dispo");return true;}
-          return "PIN falsch.";}
-        const rl=(sd?.rollen)||{};
-        if(!rl[role])return "Rolle deaktiviert — PIN unter Stammdaten → ZUGRIFF hinterlegen.";
-        if(p===String(rl[role])){setSession({role:"dispo",drole:role});setScreen("dispo");return true;}
-        return "PIN falsch.";}}
-      onMA={(name,pin)=>{const m=data?.stammdaten?.mitarbeiter.find(x=>x.name===name);if(!m||!m.pin)return false;
-        if(String(pin||"")!==String(m.pin))return false;setSession({role:"ma",name});setScreen("ma");return true;}}/>}
+      onDispo={()=>{
+        // 27.10.2026 (R3.2) — la porte PIN est éteinte (Befund 1 : injoignable en
+        // Prod, l'app ne rend Login que sans compte). Les PIN quittent le serveur
+        // (supabase/nur-produktion/20261027_pins_entfernen.mjs, Deploy-Agent). Le
+        // compte e-mail est la seule entrée ; le Demo garde son sélecteur de rôle.
+        return "PIN-Anmeldung ist abgeschaltet — bitte mit dem eigenen Konto (E-Mail) anmelden.";}}
+      onMA={()=>{
+        // Même porte côté Mitarbeiter : aucune fiche ne s'ouvre par PIN.
+        return false;
+      }}
+      />}
     {screen==="dispo"&&viewAsMa&&data&&<MA {...shared} name={viewAsMa} viewAs
       onHome={()=>setViewAsMa(null)}/>}
     {screen==="profilwahl"&&<ProfilWahl account={account} droleList={droleList.filter(d=>d!==KEIN_PROFIL)} onPick={chooseDrole}

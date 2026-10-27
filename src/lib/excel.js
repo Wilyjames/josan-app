@@ -66,6 +66,7 @@ const geldAusZelle=(v)=>{const x=zahlAusZelle(v);return Number.isFinite(x)?x:0;}
 //  changement a la premiere ouverture. Sans cela, une fiche posee par un autre
 //  chemin garde l'ancien trou. C'est signale a la coordination.
 // ------------------------------------------------------------
+// 27.10.2026 (R3.2) : l'import ne l'appelle plus (plus aucun PIN posé) ; gardé pour son banc.
 export function neuePin(){
   const c=globalThis.crypto;
   if(c&&typeof c.getRandomValues==="function"){
@@ -82,7 +83,8 @@ export function pickVal(ws,b,r,label){
   for(let o=0;o<=8;o++){const x=vv(ws,b+o,r);if(x&&x!==label)return x;}
   return "";}
 export function parseWorkbook(wb){
-  const weeks=[];let stammdaten={mitarbeiter:[],verbrauch:8,preis:2,dispoPin:"2026",loehne:{},psa:{},rollen:{...ROLLEN_DEF}};
+  // 27.10.2026 (R3.2) : l'import ne pose plus de PIN (ni dispoPin « 2026 », ni PIN de fiche) — la connexion PIN est éteinte.
+  const weeks=[];let stammdaten={mitarbeiter:[],verbrauch:8,preis:2,loehne:{},psa:{},rollen:{...ROLLEN_DEF}};
   // 16.09.2026 : ce que le classeur a VRAIMENT fourni, distinct des défauts
   // ci-dessus — la fusion (stammdatenZusammenfuehren) ne remplace un réglage
   // de la maison que par une valeur lue dans une cellule.
@@ -96,7 +98,7 @@ export function parseWorkbook(wb){
     if(name){const tel=normTel(cellV(sd,`J${r}`));
       const gebRaw=cellV(sd,`T${r}`);
       const geb=gebRaw instanceof Date?isoDay(gebRaw):(typeof gebRaw==="number"?isoDay(excelDate(gebRaw)):clean(gebRaw));
-      stammdaten.mitarbeiter.push({id:slug(name),name,start:clean(cellV(sd,`I${r}`)),tel,pin:tel.slice(-4)||neuePin(),
+      stammdaten.mitarbeiter.push({id:slug(name),name,start:clean(cellV(sd,`I${r}`)),tel,
         // 16.09.2026 : la langue reste VIDE quand la cellule l'est. Le « de » par
         // défaut se pose à la fusion, et seulement pour une fiche NOUVELLE —
         // sinon un classeur sans colonne U remettait chaque Mitarbeiter en allemand.
@@ -224,18 +226,19 @@ const ohneLeere=(o)=>Object.fromEntries(Object.entries(o||{}).filter(([,v])=>v!=
 export function stammdatenZusammenfuehren(alt,neu,{blatt={},dateiName="Import",wochen=0,jetzt=new Date()}={}){
   const n=neu&&typeof neu==="object"?neu:{mitarbeiter:[]};
   const eintrag={name:dateiName,ts:jetzt.toISOString(),n:wochen};
-  const neueFiche=(m)=>({...m,sprache:clean(m&&m.sprache)||"de"});
-  if(!alt||typeof alt!=="object")return{...n,mitarbeiter:(n.mitarbeiter||[]).map(neueFiche),imports:[eintrag]};
+  // 27.10.2026 (R3.2) : un PIN venu du fichier n'entre pas (connexion PIN éteinte) ; celui d'une fiche connue reste jusqu'au script de retrait.
+  const ohnePin=(m)=>{const{pin,...r}=m||{};return r;};
+  const neueFiche=(m)=>({...ohnePin(m),sprache:clean(m&&m.sprache)||"de"});
+  if(!alt||typeof alt!=="object"){const{dispoPin,...nOhne}=n;return{...nOhne,mitarbeiter:(n.mitarbeiter||[]).map(neueFiche),imports:[eintrag]};}
   const byId=new Map((alt.mitarbeiter||[]).map(m=>[m.id,m]));
   (n.mitarbeiter||[]).forEach(m=>{const o=byId.get(m.id);
-    byId.set(m.id,o?{...o,...ohneLeere(m),pin:o.pin||m.pin}:neueFiche(m));});
+    byId.set(m.id,o?{...o,...ohneLeere(ohnePin(m))}:neueFiche(m));});
   const prevImp=Array.isArray(alt.imports)?alt.imports:[];
   const b=blatt||{};
   return{...alt,
     mitarbeiter:[...byId.values()],
     verbrauch:b.verbrauch!=null?b.verbrauch:(alt.verbrauch!=null?alt.verbrauch:n.verbrauch),
     preis:b.preis!=null?b.preis:(alt.preis!=null?alt.preis:n.preis),
-    dispoPin:alt.dispoPin||n.dispoPin||"2026",
     rollen:{...ROLLEN_DEF,...(alt.rollen||{})},
     imports:[...prevImp.filter(x=>!x||x.name!==dateiName),eintrag]};}
 /** Les SEMAINES : on accumule (continuité annuelle). Une semaine ré-importée
