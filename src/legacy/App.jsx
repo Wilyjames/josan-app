@@ -594,7 +594,7 @@ import { seedeDemoSonstigeAntraege, sonstigeAntraegeRepository, tauschImPlan, TA
 // 05.09.2026 — S62 : `AushangWarnung` est le jeton du Kasten (« il n a pas
 // signe l avis »). Il AVERTIT, il ne bloque pas.
 import { seedeDemoAnschlaege, anschlaegeRepository, AushangWarnung, brettMigrationErlaubt, dispoLeser } from "../modules/anschlaege/index.js";
-import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, artikelLoeschreichweite, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, MaterialWaechter, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben, ueberfaelligGrundLabel, DRAUSSEN_STATUS, normName, mengeZahl, planBedarf, bewegungenLesen, bewegungLesen, gehoertZu } from "../modules/material/index.js"; import LagerAbgleich from "../modules/material/components/LagerAbgleich.jsx"; import { artikelZuName, einheitlicherName } from "../modules/material/materialName.js"; import { engpassKurz, engpassDetail } from "../modules/material/lagerBedarf.js";
+import LagerWarnung from "../modules/material/components/LagerWarnung.jsx"; import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, artikelLoeschreichweite, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, MaterialWaechter, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben, ueberfaelligGrundLabel, DRAUSSEN_STATUS, normName, mengeZahl, planBedarf, bewegungenLesen, bewegungLesen, gehoertZu } from "../modules/material/index.js"; import LagerAbgleich from "../modules/material/components/LagerAbgleich.jsx"; import { artikelZuName, einheitlicherName } from "../modules/material/materialName.js"; import { engpassKurz, engpassDetail } from "../modules/material/lagerBedarf.js";
 // 30.09.2026 · F1 (update 12) — le volet Material d'un Kasten, lu par la
 // Material-Lage exactement comme le Baustellen-Postfach et la Checkliste le
 // lisent : une seule écriture de « ce que le plan demande », jamais deux.
@@ -11055,7 +11055,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   pruefen={()=>matUrteil(matTagVon(bi,mi))} onCommit={(v)=>setMat(bi,mi,"standort",v)}/></td>
                 <td className="c">{kannMaterial&&<button className="edp-del" data-anker="wochenplan.material.loeschen" title={tt("Position löschen")} onClick={()=>delMat(bi,mi)}>{tt("×")}</button>}
                   {clean(m.name)&&!art&&<span className="wchip red">{tt("nicht im Bestand")}</span>}
-                  {art&&mg>0&&st&&mg>st.imLager&&<span className="wchip red">{tt("fehlt")} {Math.round((mg-st.imLager)*100)/100}</span>}</td></tr>);})}
+                  {art&&st&&<LagerWarnung lager={st.imLager} menge={mg}/>}</td></tr>);})}
               </tbody></table></div>):null;})()}
           {kannMaterial&&<button className="btn-addp" data-anker="wochenplan.material.hinzufuegen" onClick={()=>addMat(bi,d)}>+ {tt("Material")}</button>}
           <div className="k2-foot">
@@ -15719,7 +15719,7 @@ function MaterialView({data,week,updateWeek,msgs,setMsgs,toast,account,dispoProf
             {vs.length>0&&!neu.length&&<div className="hint">{tt("Alles Vorgeschlagene steht schon in der Liste.")}</div>}
             {neu.map((v,i)=>(
               <div key={i} className="kf-item-z">
-                <span><b>{`${v.menge}×`}</b> {v.name}</span>
+                <span><b>{`${v.menge}×`}</b> {v.name}</span>{(()=>{const a=(mat.inventar||[]).find(x=>x.id===v.artikelId)||(mat.inventar||[]).find(x=>normName(x.name)===normName(v.name));return a?<LagerWarnung lager={artikelStand(a,mat.bewegungen).imLager} menge={v.menge} anker="mat.vorschlag.lager"/>:null;})()}
                 <span className="fns">{tt(v.quelle)}</span>
                 <span className="grow" />
                 {kannMaterial&&<button className="linkbtn no-print" onClick={()=>mut(w=>{

@@ -8,8 +8,11 @@
 --  Artikel für das andere.
 --
 --  Die Tür : eine Schreibung von state:material (und demo:state:material),
---  die einen Code MEHRFACH macht, der es vorher nicht (so oft) war, wird
---  verweigert, mit Motiv. Bestehende Dubletten blockieren keine andere
+--  in der ein mehrfach vergebener Code MEHR eigene (nicht mitgelieferte)
+--  Artikel trägt als vorher, wird verweigert, mit Motiv. Das automatische
+--  Nachsäen der Stammdaten (std-…) zählt nicht als « eigen » : es darf nie
+--  jede Material-Schreibung sperren, nur weil ein eigener Artikel zufällig
+--  denselben Code trägt wie ein Stammdatum. Bestehende Dubletten blockieren keine andere
 --  Schreibung (sonst stünde das Lager still) ; sie werden gelistet
 --  (scripts/material-code-dubletten.mjs, nur lesen) und von Hand korrigiert.
 --  Nichts wird automatisch umbenannt.
@@ -65,7 +68,7 @@ begin
   select z.code into v_code
     from public.material_code_zaehlung(v_neu -> 'inventar') z
     left join public.material_code_zaehlung(v_alt -> 'inventar') o on o.code = z.code
-   where z.n > 1 and z.n > coalesce(o.n, 0) and z.frei > 0
+   where z.n > 1 and z.frei > coalesce(o.frei, 0)
    limit 1;
   if v_code is not null then
     raise exception 'Artikel-Code % ist schon vergeben — ein Artikel-Code muss eindeutig sein.', v_code

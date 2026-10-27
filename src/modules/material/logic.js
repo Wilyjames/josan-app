@@ -950,6 +950,28 @@ export const MAT_ABGANG = new Set(["rueckgabe", "verlust", "schaden"]);
 /** Les deux types NOMMÉS de la perte — libellés à l'écran, pas des chaînes
  *  libres : `verlust` (disparu) et `schaden` (détruit sur place). */
 export const MAT_VERLUST_ARTEN = ["verlust", "schaden"];
+/** r35 M2 (27.10.2026, Écran-Tester) — LE LAGER SE DIT DÈS LE PLAN.
+ *  Le Kasten proposait « FA Normal × 2 » sur un Lager à 0 et ne disait que
+ *  « FEHLT 2 » : seul le gestionnaire du matériel le voyait. Un avertissement,
+ *  jamais un blocage : `null` quand le Lager suffit (ou qu'on ne sait rien),
+ *  sinon { text, n } — `text` en morceaux de `tt()` déjà assemblés par l'appelant. */
+export function lagerHinweis(imLager, menge) {
+  const lager = Number(imLager);
+  const bedarf = Number(menge);
+  if (!Number.isFinite(lager) || !Number.isFinite(bedarf) || bedarf <= 0 || lager >= bedarf) return null;
+  const rund = (x) => Math.round(x * 100) / 100;
+  return lager <= 0
+    ? { lager: rund(Math.max(0, lager)), fehlt: rund(bedarf), art: "leer" }
+    : { lager: rund(lager), fehlt: rund(bedarf - lager), art: "knapp" };
+}
+/** Le texte allemand (clé de `tt()` par morceaux) du même fait. */
+export function lagerHinweisText(h, tt = (x) => x) {
+  if (!h) return "";
+  return h.art === "leer"
+    ? `${tt("Lager")}: 0 — ${tt("nicht verfügbar")}`
+    : `${tt("Lager")}: ${h.lager} — ${tt("fehlt")} ${h.fehlt}`;
+}
+
 export function artikelStand(artikel, bewegungen = [], { verbrauch = null } = {}) {
   const id = artikel && artikel.id;
   const bestandRoh = mengeZahl(artikel && artikel.bestand) || 0;

@@ -48,6 +48,13 @@ describe("r35 M1 ① · Client", () => {
     expect(g.bestand).toBe(7);
   });
 
+  it("Altbestand (Wiederaufnahme mit fester id) nur ausdrücklich : { altbestand: true }", async () => {
+    await sSet("state:material", { inventar: [art("std-el6-signal", "EL6 Signal")] });
+    await expect(materialRepository.inventarSpeichern({ ...RECHT, id: "vt-art-signal", name: "Signal" })).rejects.toThrow(/M-SIGNAL/);
+    const a = await materialRepository.inventarSpeichern({ ...RECHT, id: "vt-art-signal", name: "Signal" }, { altbestand: true });
+    expect(a.id).toBe("vt-art-signal");
+  });
+
   it("das Motiv nennt Code und Träger ; ein eindeutiger Artikel hat keins", () => {
     const inv = [art("std-fa-magnet", "FA Magnet"), art("std-box", "Box")];
     expect(matArtikelCode({ id: "std-gleismagnet" })).toBe("M-MAGNET");
@@ -94,6 +101,15 @@ describe("r35 M1 ② · Server (trg_18)", () => {
     await A.exec("alter table public.app_state enable trigger trg_18_app_state_material_code");
     expect(await fehler(schreiben(A, [art("std-el6-signal", "EL6 Signal", { stammdatum: true, bestand: 5 }),
       art("u-xsignal", "Signal alt"), art("neu-bake01", "Bake")]))).toBeNull();
+  });
+
+  it("das Nachsäen eines Stammdatums neben einem EIGENEN Artikel mit gleichem Code sperrt nichts", async () => {
+    // Sonst sperrte trg_18 jede Material-Schreibung, sobald ein eigener « …signal »
+    // existiert und das Stammdatum std-el6-signal (wieder) nachgesät wird.
+    await A.exec("alter table public.app_state disable trigger trg_18_app_state_material_code");
+    await schreiben(A, [art("u-xsignal", "Signal alt")]);
+    await A.exec("alter table public.app_state enable trigger trg_18_app_state_material_code");
+    expect(await fehler(schreiben(A, [art("u-xsignal", "Signal alt"), art("std-el6-signal", "EL6 Signal", { stammdatum: true })]))).toBeNull();
   });
 
   it("ROT OHNE DIE MIGRATION : die neue Dublette geht durch", async () => {

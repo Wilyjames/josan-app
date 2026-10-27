@@ -810,7 +810,11 @@ const kv = {
     // modifiables (rapport : scripts/material-code-dubletten.mjs).
     let neueId = artikel.id || uid();
     for (let i = 0; !alt && !artikel.id && i < 5 && matCodeVergebenFehler({ id: neueId }, S.inventar); i++) neueId = uid();
-    const codeFehler = !alt ? matCodeVergebenFehler({ id: neueId }, S.inventar) : "";
+    // `altbestand` : la reprise d'un inventaire EXISTANT (le monde VT2609 des
+    // bancs, une restauration) porte ses ids telles qu'elles sont — une
+    // collision qui existe déjà n'est pas créée par la reprise. L'écran ne
+    // pose jamais ce drapeau ; le serveur juge de son côté (trg_18).
+    const codeFehler = !alt && !(_o.altbestand || _a.altbestand) ? matCodeVergebenFehler({ id: neueId }, S.inventar) : "";
     if (codeFehler) throw new Error(codeFehler);
     const neu = alt ? { ...alt, ...felder } : { id: neueId, ...felder, clientRequestId, createdAt: new Date().toISOString() };
     await sSet(MATERIAL_KEY, {
