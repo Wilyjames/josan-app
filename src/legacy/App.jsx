@@ -16519,7 +16519,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     // n°241 : cet ecran est LOHN-GRUNDLAGE — le brut seul. Son fichier le dit
     // maintenant dans son NOM (`Josan_Lohn-Grundlage_<mois>.csv`) : il ecrivait
     // le meme nom que le CSV du module, qui porte les Abzuege et l AUSZAHLUNG.
-    downloadText(lohnDateiname("Lohn","grundlage",mk),out,"text/csv");toast(tt("Lohn-CSV exportiert"));};
+    downloadText(lohnDateiname("Lohn","grundlage",mk),"\uFEFF"+out,"text/csv");toast(tt("Lohn-CSV exportiert"));};
   const datev=async()=>{
     if(!darfExport)return toast(tt("Export nur für die Lohnbuchhaltung"),"warn");
     const vm=await vermerkFuerExport();
@@ -17234,7 +17234,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     let out="Ebene;Schluessel;Stunden;Einnahmen;Lohn;Kraftstoff;Ausgaben\n";
     const dump=(lvl,m)=>Object.entries(m).forEach(([k,o])=>{out+=[lvl,esc(k),o.h.toFixed(2),o.ein.toFixed(2),o.lohn.toFixed(2),o.fuel.toFixed(2),o.aus.toFixed(2)].join(";")+"\n";});
     dump("Tag",byTag);dump("Baustelle",byBst);dump("Funktion",byFn);dump("Kunde",byKunde);
-    downloadText(`Josan_Kosten_Erloese_${mode==="monat"?selM:selW}.csv`,out,"text/csv");toast(tt("CSV exportiert"));};
+    downloadText(`Josan_Kosten_Erloese_${mode==="monat"?selM:selW}.csv`,"\uFEFF"+out,"text/csv");toast(tt("CSV exportiert"));};
   const bericht=useMemo(()=>{
     const cur=proMonat[selM]||{ein:0,lohn:0,fuel:0,h:0};
     const prev=proMonat[vorMonatSchluessel(selM)]||null;
