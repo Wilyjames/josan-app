@@ -48,7 +48,7 @@ describe("A — l'Aufstockung 8 h arrive dans les euros de buildGeld", () => {
 
   it("le GF-Cockpit et l'export DATEV-Lohn de la Statistik le lisent", () => {
     const cockpit = readFileSync(new URL("../../modules/koordination/components/GfCockpit.jsx", import.meta.url), "utf8");
-    expect(cockpit).toMatch(/lohn \+= mindestAusGeld\(G\)\.summe/);
+    expect(cockpit).toMatch(/firmenErgebnis\(\{[^}]*periode: "jahr"/); expect(readFileSync(new URL("../../modules/statistik/firmenkosten.js", import.meta.url), "utf8")).toMatch(/mindestAusGeld\(geld, \{ imZeitraum: \(d\) => inPeriode\(d, periode, anker\) \}\)/);   // 26.10.2026 : le Cockpit lit l'année de la Statistik, dont le seau « mindest » EST mindestAusGeld (firmenkosten.js)
     const stat = readFileSync(new URL("../../modules/statistik/components/StatistikBereich.jsx", import.meta.url), "utf8");
     expect(stat).toMatch(/mindestAusGeld\(G, \{ imZeitraum: inP \}\)/);
   });

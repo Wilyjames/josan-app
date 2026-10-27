@@ -6101,7 +6101,7 @@ function Dispo(props){
         {["gfcockpit","berichte","entscheidungen"].includes(view)&&
           <GfCockpit view={view} toast={props.toast} akteur={drole} person={akteurPerson(verlaufAkteur())||""}
             benutzerVorname={dispoVorname(props.account?.email,props.dispoProfiles)}
-            mitarbeiter={data.stammdaten.mitarbeiter} data={data} fin={props.fin} fuelwk={props.fuelwk}
+            mitarbeiter={data.stammdaten.mitarbeiter} data={data} fin={props.fin} fuelwk={props.fuelwk} rechnreg={props.rechnreg} ist={props.ist}
             week={week} lnState={props.lnState} waState={props.waState} goto={go}
             istErreichbar={(v)=>allow.includes(v)}
             /* 08.10.2026 · 444 ② — LA MÊME PORTE QUE LA BANDE ET LA LAGE.
@@ -18438,7 +18438,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
     const feld=tt((SCHREIB_BEREICHE[bereich]||{}).label||bereich);
     ["master","chefin"].forEach(ziel=>{
       notificationsRepository.sende({an:"dispo:"+ziel,typ:"recht_geaendert",prioritaet:"wichtig",
-        id:`recht-geaendert:${bereich}`,titel:tt("Schreibrecht geändert"),
+        id:`recht-geaendert:${bereich}:${ziel}`,titel:tt("Schreibrecht geändert"),
         text:`${feld} — ${vorher||tt("(keine)")} → ${nachher||tt("(keine)")} · ${wer}`,
         ziel:{view:"stamm"}}).catch(e=>console.warn("[stamm] Recht-Notif",e));});
     // ============================================================

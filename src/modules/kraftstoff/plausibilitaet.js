@@ -73,7 +73,7 @@ export function plausibilitaet(anfrage, umfeld = {}, regeln = null) {
 
   // ③ la date du ticket contre celle de la Schicht
   if (u.belegDatum && u.schichtDatum) {
-    const d1 = tag(u.belegDatum), d2 = tag(u.schichtDatum);
+    const d1 = tagIso(u.belegDatum), d2 = tagIso(u.schichtDatum); // 27.10.2026 (audit, défaut 6) : « 07.10.26 » (le libellé du Leitstand) se lit, il ne rend plus Invalid Date
     const tage = Math.abs(Math.round((new Date(d1 + "T12:00:00") - new Date(d2 + "T12:00:00")) / 86400000));
     if (isFinite(tage) && tage > R.belegTageMax)
       add("mittel", `Beleg vom ${d1}, Schicht am ${d2} — ${tage} Tage auseinander`);
@@ -282,4 +282,23 @@ export function kraftstoffPrognose(anfragen = [], { budget = 0, tagImMonat = 0,
     fgPotenzial, fgGruppen: gruppen.length,
     art: "geschaetzt",
   };
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 · AUDIT KRAFTSTOFF (défaut 6) — LE JOUR, QUELLE QUE SOIT SA
+//  FORME. `schichtInfo.datum` est écrit au dépôt par `dateLabel`
+//  (« 07.10.26 ») ; la règle ③ le collait à « T12:00:00 » et obtenait une
+//  date invalide, donc jamais de point. Même lecture que `monatAus`
+//  (repository.js) : ISO d'abord, sinon jour-mois-année (les six locales de
+//  la maison écrivent le jour en premier), année sur 2 ou 4 chiffres. Ce qui
+//  ne se lit pas rend "" — le doute ne fabrique pas de soupçon.
+//  Déclaration de fonction (hissée) : aucune ligne plus haut ne bouge.
+// ------------------------------------------------------------
+function tagIso(d) {
+  const s = String(d || "").trim();
+  if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+  const m = s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4}|\d{2})(?!\d)/);
+  if (!m || !(+m[2] >= 1 && +m[2] <= 12) || !(+m[1] >= 1 && +m[1] <= 31)) return "";
+  const jahr = m[3].length === 2 ? 2000 + +m[3] : +m[3];
+  return `${jahr}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
 }

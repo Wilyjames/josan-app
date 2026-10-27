@@ -285,9 +285,9 @@ describe("R03 · TRANSVERSAL/repetition — le solde double", () => {
       { transaktionId: tx.id, grund: "Schicht storniert" }, "Wilfrid", "kraftstoff");
     const b = await kraftstoffRepository.vorschussFehlend(
       { transaktionId: tx.id, grund: "Schicht storniert" }, "Wilfrid", "kraftstoff");
-    expect(a.betrag).toBe(-50);
+    expect(a.betrag).toBe(-40); // 27.10.2026 (audit défaut 1) : −10 € déjà portés par le Beleg de 40 €, seul le reste s'écrit
     expect(b, "le second clic a fabrique une seconde dette").toBeNull();
-    expect(await konto(), "la dette ne doit etre comptee qu'une fois").toBe(-60);
+    expect(await konto(), "la dette ne doit etre comptee qu'une fois").toBe(-50); // 27.10.2026 (audit défaut 1) : −60 comptait l'écart du Beleg deux fois — 50 € reçus, 50 € dus
   });
 
   it("F5 en pleine RECONNAISSANCE DE PERTE : la limite du mois tient (TEST 58)", async () => {

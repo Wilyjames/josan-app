@@ -24,10 +24,10 @@ import { kostenZuordnen } from "../../../lib/befehle.metier.js";
 import { isoDay, dateLabel, berlinZeit } from "../../../lib/dates.js";
 import { allEinsaetze } from "../../../lib/woche.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
-import { istGenehmigt, betragDerAnfrage } from "../../kraftstoff/logic.js";
+// 26.10.2026 : `istGenehmigt`/`betragDerAnfrage` ne servaient qu'au second comptage des Besondere Fahrten (retiré, voir useRentabilitaet).
 import { kostenKategorieLabel } from "../../verwaltung/logic.js";
 import { useStatistik } from "../hooks.js";
-import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon, mitLohnkosten } from "../lohnkosten.js";
+import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon, mitLohnkosten } from "../lohnkosten.js"; import { rentabilitaetGesamt, lohnDatenFehlenIn, mitFirmenSeaue } from "../firmenkosten.js"; import { useFirmenQuellen } from "../firmenQuellen.js";
 // La garde du mois clos — la MÊME fonction que la porte, jamais une copie.
 // `statistikRepository` (04.09, ronde 7) : la reprise EN MASSE et le journal
 // du Leistungszeitraum passent par la porte, pas par un geste d'écran.
@@ -254,32 +254,32 @@ function PeriodSwitch({ periode, setPeriode, anker, setAnker }) {
 // ============================================================
 const SEAU_WORT = {
   kategorien: "Bezahlte Abwesenheiten (ohne Baustelle)",
-  mindest: "Mindestlohn-Aufstockung (ohne Baustelle)",
+  mindest: "Mindestlohn-Aufstockung (ohne Baustelle)", buero: "Büro-Lohn (ohne Baustelle)", gemeinkosten: "Gemeinkosten / Leerstand (ohne Baustelle)", offen: "Nicht zugeordnet / ohne aktive Baustelle",   // 26.10.2026 : firmenkosten.js
 };
 
 // Assemble toutes les données de rentabilité (buildGeld + Kosten + carburant).
 function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, periode, anker, sortBy }) {
   const roh = useMemo(() => {
     const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist });
-    // Kraftstoff Besondere Fahrten genehmigt de la période → pauschalisés.
-    const besondereKosten = (ksAnfragen || [])
-      .filter((a) => a && a.besonderheit && istGenehmigt(a.status) && inPeriode(a.createdAt, periode, anker))
-      .reduce((s, a) => s + betragDerAnfrage(a), 0);
-    const res = rentabilitaetJeBaustelle({
-      einsaetze: geld.all, lohnBy: geld.lohnBy, fuelBy: geld.fuelBy, erloes: geld.erloes,
-      // 05.09.2026 · DÉCISION 4 — le coût Lohn d'un chantier s'agrège COMME LA
-      // PAIE : par ligne de Lohnart, par mois (n°230). `lohnTeileBy` porte la
-      // matière ; sans lui, la Statistik n'aurait plus les lignes sur
-      // lesquelles s'aligner et retomberait sur un seul arrondi par mois.
-      lohnTeile: geld.lohnTeileBy,
-      kostenPositionen: expandRecurring(st.alleKosten), decisions: st.zuordnungen,
-      // Le modèle réglé décide de la répartition (Wortlaut 25.07, 26-27).
-      einstellungen: st.einstellungen,
-      // Là où le carburant RÉEL est connu, l'estimation hebdomadaire se tait —
-      // sinon la même essence serait comptée deux fois (25.07).
-      echterKraftstoff: st.echterKraftstoff,
-      besondereKosten, periode, ankerIso: anker, sortBy,
-    });
+    // 26.10.2026 — LES BESONDERE FAHRTEN NE SE COMPTENT PLUS DEUX FOIS. `kostenAusKraftstoff` (sammler.js) range déjà toute
+    // Anfrage genehmigt, Besondere Fahrt comprise, en position pauschale — avec son Vorschuss et sa correction par Beleg.
+    // Les rajouter ici depuis `ksAnfragen` doublait le même euro (mesuré sur la démo : 108 €). Le paramètre de la logique reste.
+    const besondereKosten = 0;
+    const res = rentabilitaetGesamt({ geld, st, besondereKosten, periode, anker, sortBy });   // 26.10.2026 : le MÊME calcul que le GF-Cockpit (statistik/firmenkosten.js) — ses entrées, inchangées :
+    // einsaetze: geld.all, lohnBy: geld.lohnBy, fuelBy: geld.fuelBy, erloes: geld.erloes,
+    // // 05.09.2026 · DÉCISION 4 — le coût Lohn d'un chantier s'agrège COMME LA
+    // // PAIE : par ligne de Lohnart, par mois (n°230). `lohnTeileBy` porte la
+    // // matière ; sans lui, la Statistik n'aurait plus les lignes sur
+    // // lesquelles s'aligner et retomberait sur un seul arrondi par mois.
+    // lohnTeile: geld.lohnTeileBy,
+    // kostenPositionen: expandRecurring(st.alleKosten), decisions: st.zuordnungen,
+    // // Le modèle réglé décide de la répartition (Wortlaut 25.07, 26-27).
+    // einstellungen: st.einstellungen,
+    // // Là où le carburant RÉEL est connu, l'estimation hebdomadaire se tait —
+    // // sinon la même essence serait comptée deux fois (25.07).
+    // echterKraftstoff: st.echterKraftstoff,
+    // besondereKosten, periode, ankerIso: anker, sortBy,
+    // });
     // ============================================================
     //  13.09.2026 · CLASSE A — UNE MARGE CALCULEE SANS LA MAIN D'OEUVRE
     //  S'AFFICHAIT COMME UN FAIT.
@@ -325,10 +325,10 @@ function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, pe
     //  Le fait qui compte est simple et se lit sans rien supposer : des
     //  Einsätze sont comptes, et pourtant la paie totale est nulle. Aucun
     //  monde ou des gens travaillent ne produit cela ; c'est le signe sur.
-    const lohnWerte = Object.values(geld && geld.lohnBy ? geld.lohnBy : {});
-    const lohnDatenFehlen = lohnWerte.length > 0
-      && lohnWerte.every((v) => !(+v > 0))
-      && (res && res.zeilen ? res.zeilen.length : 0) > 0;
+    const lohnDatenFehlen = lohnDatenFehlenIn(geld, res);   // la même règle que le Cockpit (firmenkosten.js) :
+    // const lohnDatenFehlen = lohnWerte.length > 0
+    // && lohnWerte.every((v) => !(+v > 0))
+    // && (res && res.zeilen ? res.zeilen.length : 0) > 0;
     return { geld, res, lohnDatenFehlen };
   }, [data, fin, fuelwk, rechnreg, ist, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, ksAnfragen, periode, anker, sortBy]);
 
@@ -339,28 +339,28 @@ function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, pe
   //  Un chantier absent de l'agregat reste compte comme manquant : un agregat
   //  partiel ne se fait pas passer pour un agregat complet.
   // ============================================================
-  const lkQ = useQuery({ queryKey: LOHNKOSTEN_QK, queryFn: () => lohnkostenRepository.liste() });
+  const lkQ = useQuery({ queryKey: LOHNKOSTEN_QK, queryFn: () => lohnkostenRepository.liste() }); const fkQ = useFirmenQuellen();
 
-  const fertig = useMemo(() => {
+  const fertigOhne = useMemo(() => {
     if (!roh.lohnDatenFehlen) return { ...roh, ausAgregat: false, fehlend: 0, agregatTs: null };
     const ag = (lkQ.data || {})[roh.res && roh.res.ankerKey];
     if (!ag) return { ...roh, ausAgregat: false, fehlend: (roh.res && roh.res.zeilen ? roh.res.zeilen.length : 0), agregatTs: null };
     const { res: ergaenzt, fehlend } = mitLohnkosten(roh.res, ag);
     return { ...roh, res: ergaenzt, ausAgregat: true, fehlend, agregatTs: ag._ts || null };
-  }, [roh, lkQ.data]);
+  }, [roh, lkQ.data]); const fertig = useFirmenKosten(fertigOhne, roh, fkQ, data, periode, anker);   // 26.10.2026 : TOUS les Kosten au total de l'entreprise (firmenkosten.js)
 
   //  LE DEPOT. Il n'a lieu que chez qui CALCULE vraiment (taux en main), et
   //  `hinterlegen` ne reecrit rien si le contenu n'a pas bouge : un ecran
   //  qu'on ouvre dix fois n'ecrit pas dix fois.
   const ankerKey = roh.res && roh.res.ankerKey;
   useEffect(() => {
-    if (roh.lohnDatenFehlen || !ankerKey || !roh.res || !(roh.res.zeilen || []).length) return;
+    if (roh.lohnDatenFehlen || !ankerKey || !roh.res || !(roh.res.zeilen || []).length || !fertig.lohnSeaue) return;
     let vivant = true;
-    lohnkostenRepository.hinterlegen(ankerKey, agregatVon(roh.res.zeilen))
+    lohnkostenRepository.hinterlegen(ankerKey, agregatVon(roh.res.zeilen, fertig.lohnSeaue))   // les seaux de paie voyagent avec : le Statistiker les lit sans les taux
       .then((r) => { if (vivant && r && r.geschrieben) queryClient.invalidateQueries({ queryKey: LOHNKOSTEN_QK }); })
       .catch(() => {});   // un depot qui echoue ne casse pas une lecture
     return () => { vivant = false; };
-  }, [ankerKey, roh.lohnDatenFehlen, roh.res]);
+  }, [ankerKey, roh.lohnDatenFehlen, roh.res, fertig.lohnSeaue]);
 
   return fertig;
 }
@@ -2072,4 +2072,20 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
     <DefizitTab ctx={ctx} />
   </div>);
   return <RentabilitaetTab ctx={ctx} goto={goto} />;
+}
+
+// ============================================================
+//  26.10.2026 · ORDRE DE WILFRID — « surtout si tous les Kosten remontent ».
+//  Le résultat de la période, complété des seaux de l'entreprise
+//  (firmenkosten.js#mitFirmenSeaue, la porte du GF-Cockpit aussi).
+//  `lohnSeaue` (null tant que les sources ne sont pas lues, ou sans les taux)
+//  est ce que le dépôt transporte au Statistiker.
+// ============================================================
+function useFirmenKosten(basis, roh, fkQ, data, periode, anker) {
+  return useMemo(() => {
+    if (!basis || !basis.res) return { ...basis, lohnSeaue: null };
+    const { res, lohnSeaue } = mitFirmenSeaue(basis.res, { geld: roh.geld, sd: (data && data.stammdaten) || {},
+      quellen: fkQ.data, lohnDatenFehlen: roh.lohnDatenFehlen, periode, anker });
+    return { ...basis, res, lohnSeaue };
+  }, [basis, roh.lohnDatenFehlen, roh.geld, fkQ.data, data, periode, anker]);
 }

@@ -249,7 +249,7 @@ export const IDIOM = {
   // La trace au journal universel.
   spur: /\b(logEreignis\s*\(|spure\s*\(|[A-Za-z]+Spur\s*\()/,
   // La cloche.
-  meldung: /\b(?:melde|sende|sendeAlle|benachrichtige|zuweisungStatusNotif)\s*\(|\bnotificationsRepository\s*\.\s*sende|\bglocke/i,
+  meldung: /\b(?:melde|meldeAlle|sende|sendeAlle|benachrichtige|zuweisungStatusNotif)\s*\(|\bnotificationsRepository\s*\.\s*sende|\bglocke/i,   // 26.10 : `meldeAlle(` — le lot best-effort des repositories (kraftstoff, unterkunft), même geste que `sendeAlle(`
   // Les portes qui DÉCIDENT : ce sont elles qu'un silence prive d'un lecteur.
   // LA REPONSE A UNE CLOCHE : on la RETIRE. §11.1 de la maison — « l'emetteur
   // retire, avec l'id qu'il avait utilise ».

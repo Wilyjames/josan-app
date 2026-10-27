@@ -3296,9 +3296,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
+      "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:360",
-      "lacune": "la porte écrit 2 magasins (state:fuelreq, state:tankbelegzuordnung) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:878"
      },
      {
       "was": "état final",
@@ -3336,8 +3336,8 @@
      "kollision": {
       "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
-      "motif": "Kollision: {key}",
-      "lacune": "la porte écrit 2 magasins (state:fuelreq, state:tankbelegzuordnung) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
+      "motif": "Kollision: state:fuelreq",
+      "clefQuelle": "src/modules/kraftstoff/repository.js:878"
      },
      "endzustand": "le Beleg du premier onglet (250 €) tient seul, la différence de 50 € est portée une fois au konto ; la seconde écriture, rejouée sur l'état frais, voit le statut eingereicht"
     }
@@ -3457,7 +3457,7 @@
      "porte": "kraftstoffRepository.belegErgaenzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1358",
+     "zeile": "src/modules/kraftstoff/repository.js:1355",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -3467,7 +3467,7 @@
      "porte": "kraftstoffRepository.belegErgaenzen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1362",
+     "zeile": "src/modules/kraftstoff/repository.js:1355",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le même fichier renvoyé ne duplique pas dateien (Set) ; sans montant, summe et konto restent ; avec un montant, chaque appel l'ajoute de nouveau (l.1206), aucune garde ne retient le doublon",

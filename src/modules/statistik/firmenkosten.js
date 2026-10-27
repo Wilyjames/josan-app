@@ -1,0 +1,207 @@
+// ============================================================
+//  26.10.2026 · ORDRE DE WILFRID — « corrige tout le module Statistik …
+//  surtout si tous les Kosten remontent ».
+//
+//  LE FAIT MESURÉ (démo, inventaire du jour) : quatre sommes que la maison
+//  paie bel et bien n'arrivaient à AUCUN total de la Statistik —
+//    · le plancher 8 h (Mindestlohn-Aufstockung),
+//    · les absences payées (Urlaub / Krank / UP),
+//    · le Büro-Lohn,
+//    · les positions « nicht umlegen » (Leerstand, Gemeinkosten) : calculées
+//      dans `summe.nichtUmgelegt`, montrées à part, jamais retranchées.
+//  Et ce qui attend sa Zuordnung (`nichtZugeordnet`) ou n'a trouvé aucun
+//  chantier actif (pool pauschal non réparti) : visible, jamais au total.
+//  Les seaux A17 (`lohnkosten.js#seaueVon`) existaient, mais le dépôt de
+//  l'agrégat ne les portait pas (`agregatVon(zeilen)` sans seaux).
+//
+//  DÉCISIONS DU JOUR : lignes « ohne Baustelle », au TOTAL DE L'ENTREPRISE,
+//  dans AUCUNE marge de chantier. Chaque somme se calcule par la MÊME porte que
+//  la paie — `mindestAusGeld`, `kategorienAusDaten` + `lohnStamm` +
+//  `kategorienLohn`, `bueroLohnMonat` — aucun second moteur.
+//
+//  Le Büro reste HORS de `kategorienAusDaten` (on ne lui passe pas `buero`) :
+//  ses heures sont l'affaire de `bueroLohnMonat`, et les passer deux fois
+//  paierait deux fois le même jour.
+// ============================================================
+import { mindestAusGeld } from "../lohn/logic.js";
+import { kategorienAusDaten } from "../lohn/nachweis.js";
+import { bueroLohnMonat } from "../lohn/buero.js";
+import { kategorienLohn, lohnStamm, geldLinie } from "../../lib/lohn.js";
+import { inPeriode, rentabilitaetJeBaustelle, expandRecurring } from "./logic.js";
+import { buildGeld } from "../../lib/geld.js";
+
+export const FIRMEN_SEAUE = ["mindest", "kategorien", "buero", "gemeinkosten", "offen"];
+const LOHN_SEAUE = new Set(["mindest", "kategorien", "buero"]);
+
+const p2 = (x) => String(x).padStart(2, "0");
+const isoTag = (d) => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+const ct = (eur) => Math.round((+eur || 0) * 100);
+
+/** Les jours (ISO) de la période ancrée sur `anker`, du premier au dernier. */
+export function tageDerPeriode(periode, anker) {
+  const a = new Date(String(anker).slice(0, 10) + "T12:00:00");
+  if (isNaN(a)) return [];
+  const tage = [isoTag(a)];
+  for (let d = new Date(a); ; ) { d.setDate(d.getDate() - 1); const i = isoTag(d); if (!inPeriode(i, periode, anker)) break; tage.unshift(i); }
+  for (let d = new Date(a); ; ) { d.setDate(d.getDate() + 1); const i = isoTag(d); if (!inPeriode(i, periode, anker)) break; tage.push(i); }
+  return tage;
+}
+
+/** Ce que la rentabilité a tenu hors chantier : écarté (Gemeinkosten,
+ *  Leerstand) et en attente (sans Zuordnung, ou pool sans chantier actif). */
+export function ohneBaustelleVon(res) {
+  const p = (res && res.pauschal) || {};
+  return { gemeinkosten: geldLinie(+p.nichtUmgelegt || 0),
+    offen: geldLinie((+p.nichtZugeordnet || 0) + Math.max(0, (+p.gesamt || 0) - (+p.verteilt || 0))) };
+}
+
+/** Les seaux de la période, en euros. `geld` absent : pas de plancher. */
+export function firmenSeaue({ geld = null, sd = {}, einsaetze = [], antraege = [], schulungen = [], buero = [],
+  bueroKonfig = {}, periode, anker, gemeinkosten = 0, offen = 0 } = {}) {
+  const tage = new Set(tageDerPeriode(periode, anker));
+  const drin = (iso) => tage.has(String(iso || "").slice(0, 10));
+  const monate = [...new Set([...tage].map((t) => t.slice(0, 7)))];
+  const ganzeMonate = periode === "monat" || periode === "jahr";
+
+  const mindest = geld ? geldLinie(mindestAusGeld(geld, { imZeitraum: (d) => inPeriode(d, periode, anker) }).summe) : 0;
+
+  // les absences payées — par homme et par mois, la porte de la paie
+  const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
+  const namen = new Set([...(sd.mitarbeiter || []).map((m) => m && m.name),
+    ...(antraege || []).filter((a) => a && a.status === "genehmigt").map((a) => a.name)].filter(Boolean));
+  let kategorien = 0;
+  const gesehen = new Set();   // deux graphies d'un même homme ne paient pas deux fois
+  for (const name of namen) {
+    const st = lohnStamm(sd || {}, name);
+    if (!st || !st.ma || gesehen.has(st.ma.id || st.ma.name)) continue;
+    gesehen.add(st.ma.id || st.ma.name);
+    for (const monat of monate) {
+      const kats = kategorienAusDaten({ monat, ma: st.ma, antraege, schulungen, feiertage, einsaetze }).filter((k) => drin(k.datum));
+      if (!kats.length) continue;
+      kategorien += geldLinie(kategorienLohn(st.sd || sd, st.ma, kats).betrag);
+    }
+  }
+
+  // le Büro — heures validées du jour ; le salaire fixe ne se lit qu'au mois
+  // entier, et seulement pour un mois COMMENCÉ où cet homme est déjà au bureau
+  // (première écriture Büro, ou la pose de sa condition). La condition ne porte
+  // pas de date d'effet : sans cette borne, un fixe posé en octobre compterait
+  // de janvier à décembre — 30 000 € pour 2 500 € réellement dus.
+  let bueroEur = 0;
+  const imTag = (buero || []).filter((b) => b && drin(b.datum));
+  const jetzt = isoTag(new Date()).slice(0, 7);
+  const abMonat = {};
+  for (const b of buero || []) {
+    const m = String((b && b.datum) || "").slice(0, 7);
+    if (b && b.maId && m && (!abMonat[b.maId] || m < abMonat[b.maId])) abMonat[b.maId] = m;
+  }
+  for (const [maId, k] of Object.entries(bueroKonfig || {})) {
+    const m = String((k && k.ts) || "").slice(0, 7);
+    if (m && (!abMonat[maId] || m < abMonat[maId])) abMonat[maId] = m;
+  }
+  for (const monat of monate) {
+    const fixe = {};
+    if (ganzeMonate && monat <= jetzt) {
+      for (const [maId, k] of Object.entries(bueroKonfig || {})) if (abMonat[maId] && abMonat[maId] <= monat) fixe[maId] = k;
+    }
+    const je = bueroLohnMonat(imTag, sd, monat, fixe);
+    for (const v of Object.values(je)) bueroEur += geldLinie(v.betrag);
+  }
+
+  return { mindest: geldLinie(mindest), kategorien: geldLinie(kategorien), buero: geldLinie(bueroEur),
+    gemeinkosten: geldLinie(+gemeinkosten || 0), offen: geldLinie(+offen || 0) };
+}
+
+/** Ajoute les seaux au TOTAL de l'entreprise ; aucune ligne de chantier ne bouge. */
+export function mitFirmenKosten(res, seaue = {}) {
+  if (!res || !res.summe) return res;
+  const neu = FIRMEN_SEAUE.filter((art) => ct(seaue[art]) !== 0)
+    .map((art) => ({ schluessel: "#ohneBaustelle:" + art, art, betrag: geldLinie(+seaue[art]) }));
+  if (!neu.length) return res;
+  const s = res.summe;
+  const plusCt = neu.reduce((a, x) => a + ct(x.betrag), 0);
+  const lohnCt = neu.filter((x) => LOHN_SEAUE.has(x.art)).reduce((a, x) => a + ct(x.betrag), 0);
+  const gewinnCt = ct(s.gewinn) - plusCt;
+  const alt = s.seaue || [];
+  return { ...res, summe: { ...s,
+    lohn: (ct(s.lohn) + lohnCt) / 100, kosten: (ct(s.kosten) + plusCt) / 100, gewinn: gewinnCt / 100,
+    marge: ct(s.erloes) > 0 ? Math.round((gewinnCt / ct(s.erloes)) * 1000) / 10 : null,
+    seaue: [...alt, ...neu], seaueSumme: (ct(s.seaueSumme) + plusCt) / 100,
+    kostenJeBaustelle: s.kostenJeBaustelle != null ? s.kostenJeBaustelle : s.kosten } };
+}
+
+// ============================================================
+//  26.10.2026 · DÉCISION DE WILFRID — « le GF-Cockpit lit l'année en cours,
+//  par la même fonction que la Statistik "Jahr" ». Avant : le Cockpit
+//  additionnait SES propres sources, sans période (`lohnBy + fuelBy + Kfz +
+//  Verwaltung`, depuis toujours) — ni Unterkunft, ni Material, ni carburant
+//  payé, ni Ereignisse, ni Versicherungen, ni Schulungen, ni eigene Kosten.
+//  Mesuré sur la démo : 15 240 € au Cockpit contre 17 030 € à la Statistik
+//  pour les mêmes chantiers. Désormais UN calcul, deux lecteurs.
+// ============================================================
+
+/** La rentabilité de la période, avec exactement les entrées de l'écran. */
+export function rentabilitaetGesamt({ geld, st, besondereKosten = 0, periode, anker, sortBy = "gewinn" }) {
+  return rentabilitaetJeBaustelle({
+    einsaetze: geld.all, lohnBy: geld.lohnBy, fuelBy: geld.fuelBy, erloes: geld.erloes,
+    // 05.09.2026 · DÉCISION 4 — le coût Lohn d'un chantier s'agrège COMME LA
+    // PAIE : par ligne de Lohnart, par mois (n°230).
+    lohnTeile: geld.lohnTeileBy,
+    kostenPositionen: expandRecurring((st && st.alleKosten) || []), decisions: (st && st.zuordnungen) || {},
+    // Le modèle réglé décide de la répartition (Wortlaut 25.07, 26-27).
+    einstellungen: st && st.einstellungen,
+    // Là où le carburant RÉEL est connu, l'estimation se tait (25.07) :
+    // « payé, sinon estimation » (décision du 26.10.2026).
+    echterKraftstoff: (st && st.echterKraftstoff) || new Set(),
+    besondereKosten, periode, ankerIso: anker, sortBy,
+  });
+}
+
+/** 13.09.2026 · CLASSE A — des Einsätze comptés et une paie totale nulle :
+ *  le barème n'a pas été lu (profil sans taux), ce n'est pas un zéro. */
+export function lohnDatenFehlenIn(geld, res) {
+  const lohnWerte = Object.values(geld && geld.lohnBy ? geld.lohnBy : {});
+  return lohnWerte.length > 0 && lohnWerte.every((v) => !(+v > 0)) && (res && res.zeilen ? res.zeilen.length : 0) > 0;
+}
+
+/** Les seaux de l'entreprise posés sur un résultat. `quellen` absent (pas
+ *  encore lu) ou taux absents : aucun seau de paie calculé ici, et
+ *  `lohnSeaue` reste null — le dépôt n'emporte jamais un seau incomplet. */
+export function mitFirmenSeaue(res, { geld, sd, quellen, lohnDatenFehlen = false, periode, anker }) {
+  if (!res) return { res, lohnSeaue: null };
+  const ankerIso = anker instanceof Date ? isoTag(anker) : String(anker || "").slice(0, 10);
+  const mitLohn = !!quellen && !lohnDatenFehlen;
+  const lohn = mitLohn
+    ? firmenSeaue({ geld, sd: sd || {}, einsaetze: (geld && geld.all) || [], antraege: quellen.antraege || [],
+      schulungen: quellen.schulungen || [], buero: quellen.buero || [], bueroKonfig: quellen.bueroKonfig || {}, periode, anker: ankerIso })
+    : { mindest: 0, kategorien: 0, buero: 0 };
+  const lohnSeaue = mitLohn ? { mindest: lohn.mindest, kategorien: lohn.kategorien, buero: lohn.buero } : null;
+  return { res: mitFirmenKosten(res, { mindest: lohn.mindest, kategorien: lohn.kategorien, buero: lohn.buero, ...ohneBaustelleVon(res) }), lohnSeaue };
+}
+
+/** Le résultat complet d'une période — ce que lisent la Statistik et le Cockpit. */
+export function firmenErgebnis({ data, fin, fuelwk, rechnreg, ist, st, quellen, periode = "jahr", anker = new Date(), sortBy = "gewinn" }) {
+  const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist });
+  const roh = rentabilitaetGesamt({ geld, st, periode, anker, sortBy });
+  const lohnDatenFehlen = lohnDatenFehlenIn(geld, roh);
+  const { res, lohnSeaue } = mitFirmenSeaue(roh, { geld, sd: (data && data.stammdaten) || {}, quellen, lohnDatenFehlen, periode, anker });
+  return { geld, res, lohnDatenFehlen, lohnSeaue };
+}
+
+/** Les postes du Cockpit, lus sur le résultat de l'année : leur somme fait
+ *  `summe.kosten` au centime (le reste se range sous « Sonstige »). */
+export function kostenPostenAus(summe = {}) {
+  const seau = (art) => ((summe.seaue || []).find((x) => x.art === art) || {}).betrag || 0;
+  const p = [
+    { key: "lohn", label: "Lohn", betrag: +summe.lohn || 0 },
+    { key: "kraftstoff", label: "Kraftstoff", betrag: +summe.kraftstoff || 0 },
+    { key: "kfz", label: "Kfz-Kosten", betrag: +summe.kfz || 0 },
+    { key: "pauschal", label: "Pauschal-Umlage", betrag: +summe.pauschalUmlage || 0 },   // 27.10.2026 : « sépare le Kfz »
+    { key: "material", label: "Material", betrag: +summe.material || 0 },
+    { key: "unterkunft", label: "Unterkunft", betrag: +summe.unterkunft || 0 },
+    { key: "ohneBaustelle", label: "Gemeinkosten / ohne Baustelle", betrag: geldLinie(seau("gemeinkosten") + seau("offen")) },
+  ];
+  const rest = (ct(summe.kosten) - p.reduce((a, x) => a + ct(x.betrag), 0)) / 100;
+  p.push({ key: "verwaltung", label: "Verwaltung & Sonstige", betrag: rest });
+  return p.filter((x) => ct(x.betrag) !== 0);
+}

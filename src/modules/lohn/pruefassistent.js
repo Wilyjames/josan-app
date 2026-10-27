@@ -155,7 +155,7 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
       .map((t) => String(t.datum)))].sort();
     return {
       maId: r.maId, name: r.name,
-      stunden: h2(r.netMin), brutto: r.brutto, zuschlaege: r.zuschlagSum,
+      stunden: h2(r.netMin), brutto: r.brutto, zuschlaege: r.zuschlagSum, katStunden: Math.round((+r.katStunden || 0) * 100) / 100,   // 27.10.2026 : les heures d'absence PAYÉES voyagent avec le brut qu'elles font
       vertragStunden: ma.vertragStunden || 0,
       // « L'avance à moitié coupée revient ENTIÈRE à l'écran d'avant-clôture »
       // (02.09.2026, agents). Le reduce lisait `v.betrag` — le montant ACCORDÉ,
@@ -422,7 +422,7 @@ export function lohnSimulation({ zeilen = [], anomalien = [], vormonatBrutto = n
     + ((z && z.schichten) || []).filter((x) => x && x.ausfall).reduce((t, x) => t + (+x.stunden || 0), 0), 0));
   const offen = (anomalien || []).filter((a) => a.schwere === "hoch").length;
   return { brutto, stunden, vorschuesse, kraftstoff, abzuege,
-    ausfallStunden: ausfall,
+    ausfallStunden: ausfall, abwesenheitStunden: summe("katStunden"),   // 27.10.2026 : « 0 h » à côté d'un brut d'absences disait faux
     auszahlung: R2(brutto - abzuege),
     offeneKorrekturen: offen,
     vormonatBrutto: vormonatBrutto != null ? R2(vormonatBrutto) : null,

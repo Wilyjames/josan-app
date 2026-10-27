@@ -15217,7 +15217,7 @@
      "porte": "lnManagementRepository.tankbelegMehrfachZuordnen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1228",
+     "zeile": "src/modules/ln/managementRepository.js:1522",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le même bloc de cibles avec la même note redit est reconnu (gleicheZiele) : l'entrée stockée est rendue telle quelle, sans seconde ligne de Verlauf",
@@ -15419,9 +15419,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: state:tankbelegzuordnung",
+      "wert": "Kollision: {key}",
       "quelle": "src/supabase.js:360",
-      "clefQuelle": "src/modules/ln/managementRepository.js:1229"
+      "lacune": "aucune écriture de magasin lue dans src/modules/ln/managementRepository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
@@ -15451,14 +15451,14 @@
      "porte": "lnManagementRepository.tankbelegMehrfachZuordnen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1229",
+     "zeile": "src/modules/ln/managementRepository.js:1523",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
-      "motif": "Kollision: state:tankbelegzuordnung",
-      "clefQuelle": "src/modules/ln/managementRepository.js:1229"
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/modules/ln/managementRepository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      "endzustand": "state:tankbelegzuordnung porte les deux entrées multi-cibles (Anfrage 4 puis Anfrage 25) : la seconde écriture, refusée par le serveur, est rejouée sur la map fraîche, rien n'est perdu"
     }
@@ -15579,7 +15579,7 @@
      "porte": "lnManagementRepository.tankbelegZuordnen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1172",
+     "zeile": "src/modules/ln/managementRepository.js:1522",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la même attribution redite (même chantier, même note) est reconnue : l'entrée stockée est rendue telle quelle, sans seconde ligne de Verlauf ; avec un autre chantier ou une autre note, la porte remplace l'entrée et le journal dit d'où part le Beleg (vorher, details.ersetzt)",
@@ -15761,9 +15761,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: state:tankbelegzuordnung",
+      "wert": "Kollision: {key}",
       "quelle": "src/supabase.js:360",
-      "clefQuelle": "src/modules/ln/managementRepository.js:1173"
+      "lacune": "aucune écriture de magasin lue dans src/modules/ln/managementRepository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
@@ -15793,14 +15793,14 @@
      "porte": "lnManagementRepository.tankbelegZuordnen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1173",
+     "zeile": "src/modules/ln/managementRepository.js:1523",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
-      "motif": "Kollision: state:tankbelegzuordnung",
-      "clefQuelle": "src/modules/ln/managementRepository.js:1173"
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/modules/ln/managementRepository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      "endzustand": "state:tankbelegzuordnung porte les deux attributions (Anfrage 2 sur B01, Anfrage 8 sur B02) : la seconde écriture, refusée par le serveur, est rejouée sur la map fraîche, rien n'est perdu"
     }
@@ -15910,7 +15910,7 @@
      "porte": "lnManagementRepository.tankbelegZuordnungFreigeben",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1110",
+     "zeile": "src/modules/ln/managementRepository.js:1109",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -15920,7 +15920,7 @@
      "porte": "lnManagementRepository.tankbelegZuordnungFreigeben",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1120",
+     "zeile": "src/modules/ln/managementRepository.js:1522",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "libérer une attribution déjà libérée (ou une attribution humaine) rend l'entrée telle quelle : ni nouvel horodatage, ni seconde ligne de Verlauf, ni seconde cloche",
@@ -16094,9 +16094,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: state:tankbelegzuordnung",
+      "wert": "Kollision: {key}",
       "quelle": "src/supabase.js:360",
-      "clefQuelle": "src/modules/ln/managementRepository.js:1120"
+      "lacune": "aucune écriture de magasin lue dans src/modules/ln/managementRepository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
@@ -16126,14 +16126,14 @@
      "porte": "lnManagementRepository.tankbelegZuordnungFreigeben",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1120",
+     "zeile": "src/modules/ln/managementRepository.js:1523",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
-      "motif": "Kollision: state:tankbelegzuordnung",
-      "clefQuelle": "src/modules/ln/managementRepository.js:1120"
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/modules/ln/managementRepository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      "endzustand": "state:tankbelegzuordnung porte les deux propositions libérées (Anfrage 5 puis Anfrage 8) : la seconde écriture, refusée par le serveur, est rejouée sur la map fraîche, rien n'est perdu"
     }
@@ -31510,6 +31510,10 @@
      {
       "was": "écritures après deux appels en vol",
       "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
      }
     ]
    },
@@ -31536,8 +31540,8 @@
    "kontrollen": [
     "GOOD ACTOR",
     "DOUBLE CLICK",
-    "AUDIT",
     "IDEMPOTENCE",
+    "AUDIT",
     "NOTIFICATION"
    ],
    "pruefungen": [
@@ -31561,6 +31565,16 @@
     },
     {
      "porte": "lnManagementRepository.tankbelegAufheben",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/modules/ln/managementRepository.js:1522",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "défaire deux fois la même attribution : la seconde fois il n'y a plus d'entrée, la porte rend la map sans écrire ni tracer",
+     "quelle": "src/modules/ln/managementRepository.js:1246"
+    },
+    {
+     "porte": "lnManagementRepository.tankbelegAufheben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
      "zeile": "src/modules/ln/managementRepository.js:1250",
@@ -31568,15 +31582,6 @@
      "ergebnis": "ok",
      "aktion": "tankbeleg_aufgehoben",
      "quelle": "src/modules/ln/managementRepository.js:1250"
-    },
-    {
-     "porte": "lnManagementRepository.tankbelegAufheben",
-     "kontrolle": "IDEMPOTENCE",
-     "stand": "ohne",
-     "grund": "I0",
-     "bedeutung": "Das Tor schreibt den Schlüssel als Ganzes (Regel, Satz, Woche, ganze Karte): eine Wiederholung ersetzt, sie häuft nichts an",
-     "ergebnis": "ok",
-     "erwartung": "ohne I0 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
     },
     {
      "porte": "lnManagementRepository.tankbelegAufheben",
@@ -31591,8 +31596,8 @@
    "deckt": [
     "kontrolle:lnManagementRepository.tankbelegAufheben|GOOD ACTOR",
     "kontrolle:lnManagementRepository.tankbelegAufheben|DOUBLE CLICK",
-    "kontrolle:lnManagementRepository.tankbelegAufheben|AUDIT",
     "kontrolle:lnManagementRepository.tankbelegAufheben|IDEMPOTENCE",
+    "kontrolle:lnManagementRepository.tankbelegAufheben|AUDIT",
     "kontrolle:lnManagementRepository.tankbelegAufheben|NOTIFICATION",
     "tor:lnManagementRepository.tankbelegAufheben"
    ],
@@ -31733,9 +31738,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: state:tankbelegzuordnung",
+      "wert": "Kollision: {key}",
       "quelle": "src/supabase.js:360",
-      "clefQuelle": "src/modules/ln/managementRepository.js:1249"
+      "lacune": "aucune écriture de magasin lue dans src/modules/ln/managementRepository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
@@ -31765,14 +31770,14 @@
      "porte": "lnManagementRepository.tankbelegAufheben",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1249",
+     "zeile": "src/modules/ln/managementRepository.js:1523",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
-      "motif": "Kollision: state:tankbelegzuordnung",
-      "clefQuelle": "src/modules/ln/managementRepository.js:1249"
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/modules/ln/managementRepository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      "endzustand": "state:tankbelegzuordnung ne porte plus aucune des deux attributions (Anfrage 1 puis Anfrage 5) : la seconde écriture, refusée par le serveur, est rejouée sur la map fraîche, rien n'est perdu"
     }
@@ -32249,9 +32254,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: state:tankbelegzuordnung",
+      "wert": "Kollision: {key}",
       "quelle": "src/supabase.js:360",
-      "clefQuelle": "src/modules/ln/managementRepository.js:1154"
+      "lacune": "aucune écriture de magasin lue dans src/modules/ln/managementRepository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
@@ -32281,14 +32286,14 @@
      "porte": "lnManagementRepository.tankbelegZuordnungVerwerfen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1154",
+     "zeile": "src/modules/ln/managementRepository.js:1523",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:360",
       "reprise": "src/lib/storage.js:1575",
-      "motif": "Kollision: state:tankbelegzuordnung",
-      "clefQuelle": "src/modules/ln/managementRepository.js:1154"
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/modules/ln/managementRepository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      "endzustand": "state:tankbelegzuordnung ne porte plus aucune des deux propositions (Anfrage 9 puis Anfrage 13) : la seconde écriture, refusée par le serveur, est rejouée sur la map fraîche, rien n'est perdu"
     }

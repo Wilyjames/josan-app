@@ -125,7 +125,7 @@ describe("lnAnfrageRepository.anfordern · qui reclame, qui est refuse", () => {
     expect(spur.details.empfaenger).toBe("M02 Emre Kaya");
     const n = await glocke("ma:m02");
     expect(n, "la cloche du Mitarbeiter").toBeTruthy();
-    expect(n.id).toBe("ln-anfrage:" + a.id);
+    expect(n.id).toBe("ln-anfrage:" + a.id + ":m02");   // 26.10 : un id par destinataire (ln-anfordern-erreicht-jeden-sakra)
   });
 
   it("⑤ …et RELANCE : la meme reclamation passe a « Mahnung 1 », sans doublon, et la trace le dit", async () => {

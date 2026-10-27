@@ -23,7 +23,7 @@ import { tt, activeLocale } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
-import { buildGeld, normFin } from "../../../lib/geld.js"; import { mindestAusGeld } from "../../lohn/logic.js";
+import { buildGeld, normFin } from "../../../lib/geld.js"; import { firmenErgebnis, kostenPostenAus } from "../../statistik/firmenkosten.js"; import { useFirmenQuellen } from "../../statistik/firmenQuellen.js"; import { useStatistik } from "../../statistik/hooks.js";
 // 29.09.2026 · D4 — LES DEUX COCKPITS LISENT LA MÊME SOURCE. `problemSchichten`
 // alimentait le seul radar du Teamleiter : la Geschäftsführung ne voyait pas
 // une Schicht en défaut. Le fait est le même, il porte le même identifiant.
@@ -171,13 +171,13 @@ export function KraftstoffModusPastille({ fuelModus, wochen = null }) {
 }
 
 // ---------- Agrégation entreprise (source unique : buildGeld) ----------
-function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, qualis = null }) {
+function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, qualis = null, rechnreg = undefined, ist = undefined }) {
   const fp = useFuhrpark();
   const vw = useVerwaltung();
   const mat = useMaterial();
   const lt = useLeitstand({ enabled: true });
   const ub = useUnbestaetigt(week, { waState });
-  const dokVeille = useDokumentAuffaelligkeiten((data && data.weeks) || []);
+  const dokVeille = useDokumentAuffaelligkeiten((data && data.weeks) || []); const st = useStatistik(); const fkQ = useFirmenQuellen();   // 26.10.2026 : les entrées de la Statistik « Jahr »
 
   return useMemo(() => {
     let erloese = 0, lohn = 0, kraftstoff = 0, stundenJeName = new Map(), baustellen = new Map();
@@ -200,22 +200,22 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
     //  cesse d'etre muet : `geldFehler` voyage avec les chiffres, et l'ecran
     //  dit que l'argent n'a pas pu etre mesure au lieu de le chiffrer a zero.
     // ------------------------------------------------------------
-    let geldFehler = false;
+    let geldFehler = false, jahr = null;
     try {
       if (data && data.weeks && data.weeks.length) {
-        const G = buildGeld(data, fin, { fuelwk });
-        for (const id in G.erloes) erloese += +G.erloes[id] || 0;
-        for (const id in G.lohnBy) lohn += +G.lohnBy[id] || 0; lohn += mindestAusGeld(G).summe;   // A (26.10) : le plancher 8 h de la paie, que les `lohnBy` d'Einsatz ne portent pas — au total, pas au chantier (volet 4 ouvert)
-        for (const id in G.fuelBy) kraftstoff += +G.fuelBy[id] || 0;
-        // Ce cockpit ne filtre AUCUNE période : toutes les semaines qui ont
-        // versé du carburant entrent dans le total, donc toutes le qualifient.
+        jahr = firmenErgebnis({ data, fin, fuelwk, rechnreg, ist, st, quellen: fkQ.data, periode: "jahr", anker: new Date() }); const G = jahr.geld; const S = jahr.res.summe;   // 26.10.2026 · DÉCISION DE WILFRID : l'ANNÉE EN COURS, par la fonction de la Statistik « Jahr » (firmenkosten.js)
+        erloese = +S.erloes || 0;
+        lohn = +S.lohn || 0;   // les chantiers + les seaux de paie « ohne Baustelle » (plancher 8 h, absences payées, Büro)
+        kraftstoff = +S.kraftstoff || 0;   // payé, sinon estimation (echterKraftstoff)
+        // La qualification du carburant reste celle de toutes les semaines qui
+        // ont versé du carburant (le mot, pas la somme, qui est celle de l'année).
         fuelModus = G.fuelModus || {};
         for (const e of G.valid || []) {
           stundenJeName.set(e.name, (stundenJeName.get(e.name) || 0) + (+e.net || 0));
-          const b = baustellen.get(e.baustelle) || { erloes: 0, kosten: 0 };
-          b.erloes += +G.erloes[e.id] || 0;
-          b.kosten += (+G.lohnBy[e.id] || 0) + (+G.fuelBy[e.id] || 0);
-          baustellen.set(e.baustelle, b);
+          // 26.10.2026 : le verdict « + / − » par chantier se lit désormais sur
+          // les lignes de l'année (`jahr.res.zeilen`), plus bas — la règle de la
+          // Statistik, Kosten complets compris, et plus une seconde règle ici.
+          void baustellen;
         }
       }
     } catch (e) {
@@ -224,9 +224,9 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
       console.warn("[koordination] buildGeld", e);
     }
 
-    const kfz = kfzKostenSumme(fp.kfzKosten);
-    const verwaltungKosten = kostenSumme(vw.kostenPositionen);
-    const kennzahlen = gfKennzahlen({ erloese, lohn, kraftstoff, kfzKosten: kfz, verwaltungKosten });
+    const kfz = jahr ? +jahr.res.summe.kfz || 0 : kfzKostenSumme(fp.kfzKosten);   // 26.10.2026 : le poste Kfz de l'année (LNS-007), sinon le parc seul
+    const verwaltungKosten = jahr ? (Math.round((+jahr.res.summe.kosten || 0) * 100) - Math.round(lohn * 100) - Math.round(kraftstoff * 100) - Math.round(kfz * 100)) / 100 : kostenSumme(vw.kostenPositionen);   // tout le reste de l'année : Material, Unterkunft, Verwaltung, Gemeinkosten
+    const kennzahlen = gfKennzahlen({ erloese, lohn, kraftstoff, kfzKosten: kfz, verwaltungKosten }); if (jahr) kennzahlen.posten = kostenPostenAus(jahr.res.summe);   // chaque poste sous son nom, Σ = Kosten de l'année
 
     // Statistiker : chantiers dans le plus / dans le moins.
     //
@@ -243,9 +243,9 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
     // Un chantier sans AUCUNE recette saisie n'est ni « + » ni « − » : il
     // attend sa facture, et il se compte à part.
     let plus = 0, minus = 0, ohneErloes = 0;
-    for (const b of baustellen.values()) {
-      if (!(b.erloes > 0) && b.kosten > 0) { ohneErloes++; continue; }
-      if (b.erloes - b.kosten >= 0) plus++; else minus++;
+    for (const z of (jahr ? jahr.res.zeilen : [])) {   // 26.10.2026 : le verdict de la Statistik « Jahr », ligne pour ligne
+      if (z.erloesFehlt) { ohneErloes++; continue; }
+      if (z.defizit) minus++; else plus++;
     }
 
     const anfragen = lt.anfragen || [];
@@ -354,7 +354,7 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
       },
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, fin, fuelwk, week, lnState, waState, mitarbeiter, dokVeille, fp.kfzKosten, fp.fahrzeuge,
+  }, [data, fin, fuelwk, rechnreg, ist, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, fkQ.data, week, lnState, waState, mitarbeiter, dokVeille, fp.kfzKosten, fp.fahrzeuge,
       vw.kostenPositionen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, lt.anfragen, ub.badge, ub.laedt, mat.inventar, mat.bewegungen, mat.rueckgaben,
       qualis]);
 }
@@ -514,7 +514,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
           {geldStumm && <span className="kf-chip" data-anker="koordination.gf.geld-nicht-gemessen">{tt("nicht gemessen")}</span>}
         </div>
         <div className="sec-b">
-          <div className="hint">{tt("Alle Abteilungen auf einen Blick. Gewinn = Erlöse − Lohn − Kraftstoff − Kfz − Verwaltung.")}</div>
+          <div className="hint">{tt("Alle Abteilungen auf einen Blick. Geld: laufendes Jahr, dieselbe Rechnung wie die Statistik (Jahr) — Gewinn = Erlöse − alle Kosten.")}</div>
           {/* 05.09.2026 — LES MONTANTS S'ALIGNENT (tabular-nums, langue de
               design §5.3) : deux euros l'un sous l'autre se comparent à l'œil.
               `var(--gruen,#2F6B33)` / `var(--rot,#b3261e)` : deux variables
@@ -1106,7 +1106,7 @@ export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorn
   // alors la clé ABSENTE et la file écrit « nicht gemessen ». Un `null` par
   // défaut dirait la même chose, mais un `[]` ferait annoncer « aucun écart »
   // à qui n'a rien lu — le n°450 sur une règle qui parle d'argent.
-  lohnAbrechnungUngesehen = undefined,
+  lohnAbrechnungUngesehen = undefined, rechnreg = undefined, ist = undefined,   // 26.10.2026 : les factures et l'Ist, comme la Statistik « Jahr »
   // 01.10.2026 · S2 (Wortlaut 274) — LES TITRES, POUR LA VORSCHAU D'UNE
   // ÉCHÉANCE. `state:qualis` est la seule source que ce cockpit n'a pas et dont
   // la Vorschau a besoin : il tient déjà le plan, l'effectif, le réglage et le
@@ -1123,7 +1123,7 @@ export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorn
   // boîte à la porte, pas seulement au menu (App.jsx passe le profil sous le
   // nom `akteur`). Un profil sans le droit n'y reçoit que ses propres rapports.
   const ko = useKoordination({ drole: akteur, akteur });
-  const zahlen = useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter: mitarbeiter || [], qualis });
+  const zahlen = useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter: mitarbeiter || [], qualis, rechnreg, ist });
   // ============================================================
   //  29.09.2026 · D4 — LES TÂCHES ENTRENT DANS LE MONDE ICI, ET PAS AVANT.
   //

@@ -38,7 +38,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
   kraftstoff = [], vormonatBrutto = null, statusMap = null, sd, onZiel = null, vormonate = null,
   // Clause 419 ④ : les semaines payees au-dela du seuil sur leur estimation
   // (`verbrauchPruefPunkte`), deja sous la forme d une anomalie « mittel ».
-  kraftstoffVerbrauch = [] }) {
+  kraftstoffVerbrauch = [], konstatOffen = 0 }) {
   const [erklaertFuer, setErklaertFuer] = useState(null);
   // §7.5.3 — « au choix d'un onglet » : par cause, ou par personne.
   const [nach, setNach] = useState("ursache");
@@ -148,7 +148,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
         <div className="kf-zahlen" style={{ marginTop: 10 }}>
           <div className="kf-zahl"><b className="tnum">{euro(sim.brutto)}</b>
             <span>{tt("Brutto gesamt")}</span></div>
-          <div className="kf-zahl"><b className="tnum">{sim.stunden} h</b>
+          <div className="kf-zahl" data-anker="lohn-pa-stunden"><b className="tnum">{sim.stunden} h</b>{sim.abwesenheitStunden > 0 && <small className="tnum"> + {sim.abwesenheitStunden} h {tt("bezahlte Abwesenheit")}</small>}{konstatOffen > 0 && <small className="kf-chip amber" data-anker="lohn-pa-konstat-offen">⏳ {konstatOffen} {tt("Schichten ohne Durchführungs-Konstat — nicht bezahlt bis geklärt")}</small>}
             <span>{tt("Stunden")}</span></div>
           {/* S08 — la tuile reste a l'ecran meme a 0 : c'est le passage de 1 a
               0 qui se mesure, et un chiffre qui s'efface ne se lit pas. */}
