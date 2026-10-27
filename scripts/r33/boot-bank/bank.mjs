@@ -17,7 +17,7 @@
 //  Schreibvorgänge OHNE Nutzeraktion (P2: Boot + Ruhe, optional Rundgang).
 //
 //    node scripts/r33/boot-bank/bank.mjs [--rollen kraftstoff,lnb,master] [--rtt 250] [--bw 2e6]
-//        [--dist <dir>] [--neu-bauen] [--json <datei>] [--rundgang] [--lesetuer staging]
+//        [--dist <dir>] [--neu-bauen] [--json <datei>] [--rundgang] [--lesetuer staging] [--blockieren]
 // ============================================================
 import fs from "node:fs";
 import http from "node:http";
@@ -30,6 +30,7 @@ import { PgRest } from "./pgrest.mjs";
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
 const flag = (n) => process.argv.includes("--" + n);
 const RTT = Number(arg("rtt", 250));
+const BLOCK = process.argv.includes("--blockieren");
 const BW = Number(arg("bw", 2e6));          // Bytes/s
 const VERB = Number(arg("verbindungen", 6));
 const ROLLEN = String(arg("rollen", "kraftstoff,lnb,material,statistiker,master")).split(",");
@@ -80,7 +81,7 @@ async function messen(drole) {
   const ctx = await browser.newContext({ viewport: istMa ? { width: 400, height: 850 } : { width: 1600, height: 1000 }, serviceWorkers: "block" });
   const page = await ctx.newPage();
   const netz = new Netz();
-  const reqs = []; const fremd = []; const schreib = [];
+  const reqs = []; const fremd = []; const schreib = []; const geblockt = [];
   let t0 = 0; let aktion = "boot";
   // Echtzeit: Phoenix-Beitritt bestätigen (vsn 2.0.0: JSON-Array), sonst schweigen — kein Netz.
   await ctx.routeWebSocket(/.*/, (ws) => {
@@ -102,7 +103,11 @@ async function messen(drole) {
     const q = t0 ? performance.now() - t0 : -1;
     let antwort;
     const tDb = rest.dbMs;
-    try {
+    // --blockieren : wie der lesende Prod-Rundgang — jede Schreibung wird abgewiesen (403), nicht ausgeführt.
+    const pfadVorab = new URL(url).pathname;
+    const blockiert = BLOCK && (pfadVorab.startsWith("/rest/v1/rpc/") ? istSchreibRpc(pfadVorab.slice(13)) : pfadVorab.startsWith("/rest/v1/") && r.method() !== "GET" && r.method() !== "HEAD");
+    if (blockiert) antwort = { status: 403, body: JSON.stringify({ code: "42501", message: "bank: blockiert" }) };
+    else try {
       antwort = await rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() });
     } catch (e) { antwort = { status: 500, body: JSON.stringify({ message: String(e) }) }; }
     const dbMs = rest.dbMs - tDb;
@@ -121,6 +126,7 @@ async function messen(drole) {
     const e = { k: (bodyKey && m !== "GET" ? k + "[" + bodyKey + "]" : k).slice(0, 90), m, s: Math.round(s), q: Math.round(q), e: t0 ? Math.round(performance.now() - t0) : -1, b: bytes, up: upBytes, db: Math.round(dbMs), st: antwort.status, schreibt, aktion, n: nKeys };
     reqs.push(e);
     if (schreibt && antwort.status < 300) schreib.push(e);
+    if (schreibt && blockiert) geblockt.push(e);
     return route.fulfill({ status: antwort.status, headers: { "content-type": "application/json", "access-control-allow-origin": "*", ...(antwort.headers || {}) }, body: antwort.body });
   });
   const konsole = [];
@@ -181,6 +187,7 @@ async function messen(drole) {
     const r2 = await rundgang(page, () => schreib.length, (a) => { aktion = a; }, schreib, ruhig);
     aus.rundgang = [r1, { ...r2, neustart }];
   }
+  if (BLOCK) { const je = {}; for (const x of geblockt) { const t = x.k.replace(/\[.*$/, "").replace(/^(geo|route|plan:praesenz):.*/, "$1:*"); je[t] = (je[t] || 0) + 1; } aus.geblockt = { gesamt: geblockt.length, je }; }
   // P4 : la porte kv_tabellen_lesen — combien d'appels, combien de clés par appel.
   const tuer = reqs.filter((x) => /kv_tabellen_lesen/.test(x.k));
   aus.tuer = { bis_menue: tuer.filter((x) => x.s >= 0 && x.s <= (ev.menue ?? 1e9)).length, bis_ruhe: tuer.filter((x) => x.s >= 0 && x.s <= (ev.ruhe ?? 1e9)).length,
