@@ -568,6 +568,72 @@ export function baustelleMaterialDraussenNotif({ baustelle, positionen }) {
   };
 }
 
+// ============================================================
+//  28.10.2026 · R3.2 « RLS-Felder » — LA CASCADE DEMANDE AVANT DE TOUCHER.
+//
+//  Le serveur juge désormais le CONTENU de quatre clés que la cascade
+//  réécrit (state:ln, state:rechnungzuordnung, state:tankbelegzuordnung,
+//  state:fuelreq) : chaque domaine ne change que ses propres données, et le
+//  plan ne déplace des LN qu'en dupliquant (précision du Inhaber, 27.10.2026).
+//  Une Einsatzleitung qui supprime un chantier portant des LN verrait donc
+//  CES clés refusées pendant que les autres partent : un état à moitié.
+//
+//  LE GESTE : avant l'intention, avant la première écriture, la cascade
+//  calcule ce qu'elle écrira dans ces quatre clés (les mêmes transformations
+//  que plus bas) et le soumet à `app_state_probe` (le serveur joue l'écriture
+//  avec les droits de la session, puis l'annule). Une seule clé qui ne
+//  passerait pas telle quelle, et RIEN ne part : l'erreur dit combien
+//  d'entrées appartiennent à un autre domaine et à qui s'adresser.
+//  Sans serveur (démo, local) ou sans réponse lisible : on ne sait pas, on ne
+//  bloque pas — l'écriture elle-même reste jugée.
+// ============================================================
+export const KASKADE_FREMDE_DATEN = "Diese Baustelle hat noch Einträge, die nur die zuständigen Bereiche ändern dürfen";
+const KASKADE_GEPRUEFT = {
+  "state:ln": "Leistungsnachweis(e) — LN-Verantwortliche",
+  "state:rechnungzuordnung": "Rechnungszuordnung(en) — LN-Verantwortliche",
+  "state:tankbelegzuordnung": "Tankbeleg-Zuordnung(en) — Kraftstoff-Verantwortliche",
+  "state:fuelreq": "Kraftstoff-Vorgang/-Beleg(e) — Kraftstoff-Verantwortliche",
+};
+const geaenderteEintraege = (alt, neu) => {
+  if (Array.isArray(alt)) return alt.filter((x) => !(neu || []).some((y) => JSON.stringify(y) === JSON.stringify(x))).length;
+  if (!alt || typeof alt !== "object") return 0;
+  return Object.keys(alt).reduce((n, k) => n + (k === "belege" || k === "anfragen" || k === "transaktionen"
+    ? geaenderteEintraege(alt[k], (neu || {})[k])
+    : (Array.isArray(alt[k]) ? 0 : (JSON.stringify(alt[k]) === JSON.stringify((neu || {})[k]) ? 0 : 1))), 0);
+};
+export async function kaskadeVorpruefung(plan) {
+  if (DEMO || istGlobalDemo()) return [];
+  const { supabase } = await import("../supabase.js").catch(() => ({}));
+  if (!supabase || typeof supabase.rpc !== "function") return [];
+  const alt = Object.fromEntries(await Promise.all(Object.keys(KASKADE_GEPRUEFT).map(async (k) => [k, await sGet(k, null)])));
+  const neu = {};
+  for (const k of ["state:ln", "state:rechnungzuordnung"]) if (alt[k]) neu[k] = remapMap(alt[k], plan);
+  if (alt["state:tankbelegzuordnung"]) {
+    neu["state:tankbelegzuordnung"] = {};
+    for (const [id, value] of Object.entries(alt["state:tankbelegzuordnung"])) {
+      const nv = remapRefRecord(value, plan);
+      if (nv && !hatBaustellenFeld(nv, plan)) neu["state:tankbelegzuordnung"][id] = nv;
+    }
+  }
+  if (alt["state:fuelreq"]) {
+    neu["state:fuelreq"] = { ...alt["state:fuelreq"] };
+    for (const [feld, value] of Object.entries(neu["state:fuelreq"]))
+      if (Array.isArray(value)) neu["state:fuelreq"][feld] = filterListe(value, plan, []);
+  }
+  const fremd = [];
+  for (const [k, wert] of Object.entries(neu)) {
+    if (JSON.stringify(wert) === JSON.stringify(alt[k])) continue;
+    let urteil = null;
+    try {
+      const { data, error } = await supabase.rpc("app_state_probe", { p_key: k, p_wert: JSON.stringify(wert) });
+      urteil = error ? null : data;
+    } catch { urteil = null; }
+    if (typeof urteil === "string" && urteil !== "ok")
+      fremd.push({ key: k, anzahl: geaenderteEintraege(alt[k], wert), urteil, wer: KASKADE_GEPRUEFT[k] });
+  }
+  return fremd;
+}
+
 export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", grund = "Baustelle geloescht", drole = null, wiederaufnahme = false } = {}) {
   // Ronde ABC — LE DROIT AVANT LE GESTE. Le refus part AVANT la moindre
   // lecture : on ne commence pas une suppression qu'on n'a pas le droit de
@@ -577,6 +643,21 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
     await kaskadeVerweigern("baustelle_loeschen_verweigert",
       { wer, drole, ziel: (plan && (plan.baustelle || (plan.baustellen || []).join(" · "))) || null });
   if (!plan || (!((plan.refs || []).length) && !planNamen(plan).length)) return { bereiche: 0, dateien: 0, indexzeilen: 0 };
+  // R3.2 (28.10.2026) — tout ou rien : ce que le serveur refuserait arrête la
+  // cascade ICI, avant l'intention et la première écriture (en-tête plus haut).
+  const fremd = await kaskadeVorpruefung(plan);
+  if (fremd.length) {
+    const was = fremd.map((f) => `${f.anzahl || "einige"} ${f.wer}`).join("; ");
+    try {
+      await logEreignis({ domaene: "planung", aktion: "baustelle_loeschen_verweigert", akteur: wer, rolle: drole || null,
+        grund: KASKADE_FREMDE_DATEN, vorher: "steht", nachher: "steht",
+        details: { ziel: (plan.baustelle || (plan.baustellen || []).join(" · ")) || null, verweigert: true,
+          fremd: fremd.map(({ key, anzahl, urteil }) => ({ key, anzahl, urteil })) } });
+    } catch { /* la cloche ne rend pas le refus moins vrai */ }
+    const e = new Error(`${KASKADE_FREMDE_DATEN}: ${was}. Bitte erst von ihnen umhängen lassen oder mit deren Recht löschen — es wurde nichts gelöscht.`);
+    e.verweigert = true; e.fremd = fremd;
+    throw e;
+  }
   // ------------------------------------------------------------
   //  S33 bord (2) — L'INTENTION S'ECRIT AVANT LA PREMIERE BRANCHE.
   //  Elle porte QUOI, QUI, avec QUEL droit, et QUELLES BRANCHES. A partir

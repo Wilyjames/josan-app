@@ -1236,6 +1236,10 @@
       "funktion:app_state_feld_oeffnet(p_key text)",
       "koerper:app_state_feld_oeffnet(p_key text)",
       "koerper:app_state_schreibbar(p_key text)"
+    ],
+    "20261028020500": [
+      "funktion:app_state_probe(p_key text, p_wert text)",
+      "koerper:app_state_probe(p_key text, p_wert text)"
     ]
   }
 }
