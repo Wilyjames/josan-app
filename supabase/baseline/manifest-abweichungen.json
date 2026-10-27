@@ -912,6 +912,11 @@
       "funktion:kvs_verf_wert(p_e jsonb)",
       "koerper:kvs_dokumentationen_stand(p_e jsonb)",
       "koerper:kvs_verf_wert(p_e jsonb)"
+    ],
+    "20261027100000": [
+      "funktion:tankbeleg_freigabe_ziele_pruefen()",
+      "koerper:tankbeleg_freigabe_ziele_pruefen()",
+      "trigger:app_state.trg_10_tankbeleg_freigabe"
     ]
   }
 }
