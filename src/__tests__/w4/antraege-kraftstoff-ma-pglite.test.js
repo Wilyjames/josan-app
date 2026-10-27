@@ -15,7 +15,8 @@
 //   ④ A3 : sonstige_antraege — le MA les siens et le Tausch qui le vise ;
 //     le Vorschuss € des autres pour lohn.betraege_lesen seul ;
 //   ⑤ dispoprofiles : pas de part pour le MA ; tel et geburtstag le sien ;
-//   ⑥ kv_tabellen_lesen suit app_state_lesbar.
+//   ⑥ kv_tabellen_lesen suit app_state_lesbar ;
+//   ⑦ Vorschuss : seuls GF et Lohn décident (040785).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
@@ -167,7 +168,8 @@ describe("W4 · Anträge, Kraftstoff-€, clés hors du monde MA", () => {
     const ma = nachId((await eigen(MA1, "state:antraege")).value);
     expect(ma.a1).toEqual(ANTRAEGE[0]);
     expect(ma.a2).toEqual(ANTRAEGE[1]);
-    expect(ma.a3).toEqual({ id: "a3", typ: "krank", name: "Bert Beispiel", maId: "ma-2", von: "2026-10-22", bis: "2026-10-23", status: "genehmigt" });
+    // Inhaber 27.10 : chez un collègue, « Krank » se lit « abwesend »
+    expect(ma.a3).toEqual({ id: "a3", typ: "abwesend", name: "Bert Beispiel", maId: "ma-2", von: "2026-10-22", bis: "2026-10-23", status: "genehmigt" });
     expect(ma.a4).toEqual({ id: "a4", typ: "urlaub", name: "Bert Beispiel", maId: "ma-2", von: "2026-12-01", bis: "2026-12-03", status: "genehmigt", art: "Urlaub" });
     expect(ma.a5.betrag).toBeUndefined();
     for (const d of DISPO.filter((x) => !["master", "chefin"].includes(x))) {
@@ -176,6 +178,8 @@ describe("W4 · Anträge, Kraftstoff-€, clés hors du monde MA", () => {
       for (const k of ["a2", "a3"]) {
         expect(v[k].detail !== undefined, `${d} ${k} detail`).toBe(GESUND.includes(d));
         expect(v[k].fileId !== undefined, `${d} ${k} fileId`).toBe(GESUND.includes(d));
+        // « krank » pour la santé et la paie (Lohnfortzahlung), « abwesend » pour les autres
+        expect(v[k].typ, `${d} ${k} typ`).toBe(GESUND.includes(d) || BETRAG.includes(d) ? "krank" : "abwesend");
       }
       expect(v.a5.betrag !== undefined, `${d} betrag`).toBe(BETRAG.includes(d));
       expect(v.a5.erstellt, d).toBe("2026-10-01");
@@ -222,11 +226,32 @@ describe("W4 · Anträge, Kraftstoff-€, clés hors du monde MA", () => {
     const s = await voll("state:sonstige_antraege");
     expect(s.checkins.map((c) => c.id)).toEqual(["c1", "c2", "c3"]);
     expect(s.antraege).toEqual(SONST.antraege);
-    // la Verwaltung (sans le droit) traite le Tausch : le Vorschuss € de Bert reste
-    const v = await eigen(DU.verwaltung, "state:sonstige_antraege");
-    v.value.antraege.find((a) => a.id === "s2").status = "abgelehnt";
-    await schreibt(DU.verwaltung, "state:sonstige_antraege", v.value, v.version);
-    expect((await voll("state:sonstige_antraege")).antraege[1]).toEqual({ ...SONST.antraege[1], status: "abgelehnt" });
+    // l'Einsatzleitung (sans le droit) traite le Tausch : le Vorschuss € de Bert reste
+    const v = await eigen(DU.einsatzleiter, "state:sonstige_antraege");
+    v.value.antraege.find((a) => a.id === "s3").status = "abgelehnt";
+    await schreibt(DU.einsatzleiter, "state:sonstige_antraege", v.value, v.version);
+    const nach = (await voll("state:sonstige_antraege")).antraege;
+    expect(nach[2].status).toBe("abgelehnt");
+    expect(nach[1]).toEqual(SONST.antraege[1]);
+    await setze("state:sonstige_antraege", SONST);
+  });
+
+  it("⑦ Vorschuss : seuls GF et Lohn décident (antraege.vorschuss_entscheiden, trg_17)", async () => {
+    const entscheide = async (sub, id, status) => {
+      const p = await eigen(sub, "state:sonstige_antraege");
+      p.value.antraege.find((a) => a.id === id).status = status;
+      return fehler(schreibt(sub, "state:sonstige_antraege", p.value, p.version));
+    };
+    expect((await entscheide(DU.teamleiter, "s2", "genehmigt"))?.code).toBe("42501");
+    expect((await entscheide(DU.verwaltung, "s2", "abgelehnt"))?.code).toBe("42501");
+    expect(await entscheide(DU.lohn, "s2", "genehmigt")).toBeNull();
+    expect((await voll("state:sonstige_antraege")).antraege[1].status).toBe("genehmigt");
+    // reprendre la décision : refusé au Teamleiter, permis à la GF ; la coupe (abgezogen) n'est pas une décision
+    expect((await entscheide(DU.teamleiter, "s2", "pruefung"))?.code).toBe("42501");
+    expect(await entscheide(DU.chefin, "s2", "pruefung")).toBeNull();
+    await setze("state:sonstige_antraege", { ...SONST, antraege: SONST.antraege.map((a) => (a.id === "s2" ? { ...a, status: "genehmigt" } : a)) });
+    const r = await q("select count(*)::int n from public.role_permissions where permission = 'antraege.vorschuss_entscheiden'");
+    expect(r[0].n).toBe(3);
     await setze("state:sonstige_antraege", SONST);
   });
 

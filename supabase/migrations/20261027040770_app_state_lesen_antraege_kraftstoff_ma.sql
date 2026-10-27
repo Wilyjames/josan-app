@@ -34,6 +34,8 @@
 --    la règle aux entrées qui le portent (typ = krank) ;
 --  · un dernier segment « !a,b,c » GARDE ces champs et retire le reste (liste
 --    blanche) ; à l'écriture, le reste revient du serveur ;
+--  · un dernier segment « champ=valeur » montre la valeur à la lecture ; à
+--    l'écriture le champ reprend la valeur du serveur ;
 --  · « *fremd » sur un objet reconnaît aussi la clé = mon e-mail.
 --
 -- LES RÈGLES (droits nommés seulement ; Saat = l'état d'avant pour la Dispo) :
@@ -117,6 +119,19 @@ begin
   rest := p_pfad[2:];
   if array_length(p_pfad, 1) = 1 then
     if jsonb_typeof(p_neu) <> 'object' then return p_neu; end if;
+    if position('=' in h) > 1 then
+      -- 27.10.2026 : « champ=valeur » — à la LECTURE le champ montre la valeur
+      -- (Krank → abwesend) ; à l'écriture il reprend la valeur du serveur.
+      k := split_part(h, '=', 1);
+      if not (p_neu ? k) then return p_neu; end if;
+      if coalesce((p_regel ->> 'lesen')::boolean, false) then
+        return p_neu || jsonb_build_object(k, substr(h, length(k) + 2));
+      end if;
+      if jsonb_typeof(p_alt) = 'object' and p_alt ? k then
+        return p_neu || jsonb_build_object(k, p_alt -> k);
+      end if;
+      return p_neu;
+    end if;
     if left(h, 1) = '!' then
       -- 27.10.2026 : liste blanche — ces champs restent, le reste revient du serveur.
       nur := string_to_array(substr(h, 2), ',');
@@ -192,7 +207,7 @@ as $$
   select public.app_state_pfad_ohne(p_neu, p_alt, p_pfad, p_ids, '{}'::jsonb);
 $$;
 
-create or replace function public.app_state_eigen_ohne(p_spec jsonb, p_wert jsonb, p_alt jsonb)
+create or replace function public.app_state_eigen_ohne(p_spec jsonb, p_wert jsonb, p_alt jsonb, p_lesen boolean)
 returns jsonb
 language plpgsql
 stable
@@ -213,11 +228,25 @@ begin
     if public.app_state_lese_recht(r ->> 'recht') then continue; end if;
     for pf in select x from jsonb_array_elements(coalesce(r -> 'pfade', '[]')) x loop
       v := public.app_state_pfad_ohne(v, p_alt, array(select jsonb_array_elements_text(pf)), v_ids,
-             (r - 'pfade' - 'recht') || case when v_name is null then '{}'::jsonb else jsonb_build_object('name', v_name) end);
+             (r - 'pfade' - 'recht') || jsonb_build_object('lesen', p_lesen)
+               || case when v_name is null then '{}'::jsonb else jsonb_build_object('name', v_name) end);
     end loop;
   end loop;
   return v;
 end;
+$$;
+revoke all on function public.app_state_eigen_ohne(jsonb, jsonb, jsonb, boolean) from public, anon;
+grant execute on function public.app_state_eigen_ohne(jsonb, jsonb, jsonb, boolean) to authenticated, service_role;
+
+-- La signature de 040400 : lecture quand rien n'est au serveur.
+create or replace function public.app_state_eigen_ohne(p_spec jsonb, p_wert jsonb, p_alt jsonb)
+returns jsonb
+language sql
+stable
+security definer
+set search_path to 'public', 'pg_temp'
+as $$
+  select public.app_state_eigen_ohne(p_spec, p_wert, p_alt, p_alt is null);
 $$;
 
 -- 4) LES DEUX PORTES apprennent « ganz_mit » et « lesen_mit » ------------------
@@ -247,7 +276,7 @@ begin
                  then public.app_state_eigen_projektion(v_spec, v_wert, public.app_state_eigene_ids(), public.app_state_eigener_name())
                  else v_wert end;
   return jsonb_build_object(
-    'value', public.app_state_eigen_ohne(v_spec, v_teil, null)::text,
+    'value', public.app_state_eigen_ohne(v_spec, v_teil, null, true)::text,
     'version', v_row.version);
 end;
 $$;
@@ -290,7 +319,7 @@ begin
   end;
   select a.value, a.version into v_row from public.app_state a where a.key = p_key for update;
   if not found then
-    v_neu := public.app_state_eigen_ohne(v_spec, v_neu, null);
+    v_neu := public.app_state_eigen_ohne(v_spec, v_neu, null, false);
     v_aus := case when v_teile then public.app_state_eigen_mischen(v_spec, '{}', v_neu, v_ids, v_name) else v_neu end;
     insert into public.app_state (key, value, version, updated_at) values (p_key, v_aus::text, 1, now());
     return jsonb_build_object('version', 1);
@@ -301,7 +330,7 @@ begin
   begin v_voll := v_row.value::jsonb; exception when others then
     raise exception 'app_state_eigen_schreiben : % illisible au serveur', p_key using errcode = '22023';
   end;
-  v_neu := public.app_state_eigen_ohne(v_spec, v_neu, v_voll);
+  v_neu := public.app_state_eigen_ohne(v_spec, v_neu, v_voll, false);
   v_aus := case when v_teile then public.app_state_eigen_mischen(v_spec, v_voll, v_neu, v_ids, v_name) else v_neu end;
   if v_aus is not distinct from v_voll then
     return jsonb_build_object('version', v_row.version, 'unveraendert', true);
@@ -329,6 +358,8 @@ insert into public.app_state_eigen_spec (grundschluessel, spec, notiz) values
      {"recht": "personal.gesundheit_lesen", "eigen": {"felder": ["maId"], "namen": ["name"]}, "wenn": {"typ": "krank"},
       "pfade": [["*fremd", "detail"], ["*fremd", "grund"], ["*fremd", "fileId"], ["*fremd", "fname"],
                 ["*fremd", "auNachgereicht"]]},
+     {"recht": "personal.gesundheit_lesen|lohn.betraege_lesen", "eigen": {"felder": ["maId"], "namen": ["name"]}, "wenn": {"typ": "krank"},
+      "pfade": [["*fremd", "art"], ["*fremd", "typ=abwesend"]]},
      {"recht": "lohn.betraege_lesen", "eigen": {"felder": ["maId"], "namen": ["name"]},
       "pfade": [["*fremd", "betrag"]]}]}',
    'W4 27.10.2026 (040770) : le MA ses demandes entieres, des autres l''absence seule (MaPlan) ; Krank-details pour personal.gesundheit_lesen ; € pour lohn.betraege_lesen. trg_15 juge l''ecriture du MA.'),

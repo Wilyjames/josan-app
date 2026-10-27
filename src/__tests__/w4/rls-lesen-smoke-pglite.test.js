@@ -353,7 +353,7 @@ describe("W4 · smoke par profil (vrais repositories, RLS de PGlite)", () => {
     await als(MA1, async () => {
       expect(await S.sGet("state:finanzen", null)).toBeNull();
       const v = await S.sGet("state:antraege", []);
-      expect(v).toEqual([an[0], { id: "a2", typ: "krank", name: "Bert Beispiel", maId: "ma-2", von: "2026-10-22", status: "genehmigt" }]);
+      expect(v).toEqual([an[0], { id: "a2", typ: "abwesend", name: "Bert Beispiel", maId: "ma-2", von: "2026-10-22", status: "genehmigt" }]);
       await S.sSet("state:antraege", [...v, { id: "a3", typ: "urlaub", name: "Anna Muster", von: "2027-01-04", status: "eingereicht" }]);
     });
     const s = await voll("state:antraege");
