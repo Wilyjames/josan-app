@@ -63,6 +63,10 @@ const CONNUS = new Map(Object.entries({
   "2026-12-04|unterkunft|ohne-m2|unterkunftZuordnungRepository.anlegen#kontrolle": "unterkunft (train 5)",
   "2026-12-04|unterkunft|ohne-m2|unterkunftZuordnungRepository.beenden#kontrolle": "unterkunft (train 5)",
   "2026-12-04|einsatzleiter|ohne-m2|unterkunftRepository.tagSetzen#kontrolle": "unterkunft (train 5)",
+  // 27.10.2026, lot Material (audit-mat) : les deux portes ont reçu leur contrôle CLOSED MONTH,
+  // le geste « ohne-m2 » sort du générateur — même cause que unterkunft (train 5), déclarés ici.
+  "2026-12-04|gf|ohne-m2|materialRepository.bewegungenLeeren#kontrolle": "material (audit 27.10)",
+  "2026-12-04|material|ohne-m2|materialRepository.bewegungLoeschen#kontrolle": "material (audit 27.10)",
   // Jours 2026-11-26/27/30 : hors unterkunft, hors train 6.
   "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.antragBearbeiten#kontrolle": "sonstigeAntraege",
   "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle": "sonstigeAntraege",
