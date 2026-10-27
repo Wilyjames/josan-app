@@ -162,3 +162,19 @@ describe("⑤ ein Fahrzeug in der Werkstatt ist nicht « unnötig »", async () 
     expect(out.map((x) => x.typ)).toContain("kaum_genutzt");
   });
 });
+
+describe("⑥ auch die Schlüsselübergabe (Protokoll, QR) gibt keinen Zweitwagen", () => {
+  const pv = (fahrzeugId, maId, maName) => ({ fahrzeugId, maId, maName, art: "uebernahme", km: 1000,
+    tank: "voll", zustand: "gut", bedingungenOk: true, schaedenUebernahme: true,
+    unterschriftId: "sig-" + fahrzeugId, wer: maName, selbstAbholung: true });
+  it("wer GG-1 fährt, übernimmt GG-2 nicht per Protokoll", async () => {
+    const a = await fuhrparkRepository.speichern({ kennzeichen: "GG-1", typ: "auto" });
+    const b = await fuhrparkRepository.speichern({ kennzeichen: "GG-2", typ: "auto" });
+    await schein("ma-a");
+    await fuhrparkRepository.protokollAnlegen(pv(a.id, "ma-a", "A"));
+    await expect(fuhrparkRepository.protokollAnlegen(pv(b.id, "ma-a", "A")))
+      .rejects.toThrow(/A fährt bereits GG-1/);
+    const u = await fuhrparkRepository.uebersicht();
+    expect(u.fahrzeuge.filter((x) => x.mitarbeiterId === "ma-a").map((x) => x.kennzeichen)).toEqual(["GG-1"]);
+  });
+});

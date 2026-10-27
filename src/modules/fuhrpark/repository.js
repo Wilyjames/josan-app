@@ -1233,7 +1233,7 @@ const kv = {
       const sperre = fahrzeugNutzungssperre(fz);
       if (sperre) throw new Error(sperre);
       const txt = fuehrerscheinSperrText((await fuehrerscheineLesen(S))[p.maId], p.maName);
-      if (txt) throw new Error(txt);
+      if (txt) throw new Error(txt); const zweites = fahrzeugAndersBesetzt(S, p.fahrzeugId, p.maId); if (zweites) throw new Error(zweitesFahrzeugText(clean(p.maName) || p.maId, zweites)); // R33 : la remise des clés (QR compris) posait le même homme sur une seconde plaque — même garde que `zuordnen`
     }
     // Q58 — 02.09.2026, agents : « N'importe qui peut signer la Ruckgabe de la
     // voiture d'un autre ». TOUTES les gardes etaient sous le `if` de
