@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-27T17:34:07.496Z",
+ "erzeugtAm": "2026-10-27T18:10:29.880Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7410
+   "gestes": 7405
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -24,19 +24,19 @@
   ]
  },
  "summe": {
-  "liens": 2680,
+  "liens": 2679,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7410,
-  "gestesPorteurs": 5496,
-  "liensOuverts": 2680,
+  "gestes": 7405,
+  "gestesPorteurs": 5491,
+  "liensOuverts": 2679,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
-  "portesEcriture": 531,
+  "portesEcriture": 530,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13474,
+  "lectures": 13466,
   "ancresIntrouvables": 573
  },
  "parJour": {
@@ -2145,14 +2145,6 @@
       "lien:materialRepository.nichtErhaltenZuruecknehmen>lokal:verlauf:offen",
       "lien:materialRepository.nichtErhaltenZuruecknehmen>tabelle:event_log",
       "lien:materialRepository.nichtErhaltenZuruecknehmen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-26|gf|veraltet|materialRepository.uebersicht#kontrolle",
-     "tor": "materialRepository.uebersicht",
-     "akteur": "gf",
-     "deckt": [
-      "lien:materialRepository.uebersicht>kv:state:material"
      ]
     },
     {
@@ -4308,14 +4300,6 @@
      ]
     },
     {
-     "id": "2026-11-26|material|passage|materialRepository.uebersicht#kontrolle",
-     "tor": "materialRepository.uebersicht",
-     "akteur": "material",
-     "deckt": [
-      "lien:materialRepository.uebersicht>kv:state:material"
-     ]
-    },
-    {
      "id": "2026-11-26|material|passage|materialRepository.verbrauchsartSetzen#kontrolle",
      "tor": "materialRepository.verbrauchsartSetzen",
      "akteur": "material",
@@ -5664,14 +5648,6 @@
       "lien:lohnRepository.freigeben>lokal:verlauf:offen",
       "lien:lohnRepository.freigeben>tabelle:event_log",
       "lien:lohnRepository.freigeben>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-26|qm|falscher-akteur|materialRepository.uebersicht#kontrolle",
-     "tor": "materialRepository.uebersicht",
-     "akteur": "qm",
-     "deckt": [
-      "lien:materialRepository.uebersicht>kv:state:material"
      ]
     },
     {
@@ -11245,7 +11221,6 @@
     "materialRepository.stornoAufheben>lokal:verlauf:offen",
     "materialRepository.stornoAufheben>tabelle:event_log",
     "materialRepository.stornoAufheben>tabelle:notifications",
-    "materialRepository.uebersicht>kv:state:material",
     "materialRepository.verbrauchsartSetzen>kv:state:eventlog",
     "materialRepository.verbrauchsartSetzen>kv:state:material",
     "materialRepository.verbrauchsartSetzen>lokal:verlauf:offen",
@@ -38752,14 +38727,6 @@
      ]
     },
     {
-     "id": "2026-11-30|material|recht-entzogen|materialRepository.uebersicht#kontrolle",
-     "tor": "materialRepository.uebersicht",
-     "akteur": "material",
-     "deckt": [
-      "lien:materialRepository.uebersicht>kv:state:material"
-     ]
-    },
-    {
      "id": "2026-11-30|material|recht-entzogen|materialRepository.verbrauchBuchen#kontrolle",
      "tor": "materialRepository.verbrauchBuchen",
      "akteur": "material",
@@ -43578,7 +43545,6 @@
     "materialRepository.uebergabeBestaetigen>lokal:verlauf:offen",
     "materialRepository.uebergabeBestaetigen>tabelle:event_log",
     "materialRepository.uebergabeBestaetigen>tabelle:notifications",
-    "materialRepository.uebersicht>kv:state:material",
     "materialRepository.verbrauchBuchen>kv:state:eventlog",
     "materialRepository.verbrauchBuchen>kv:state:material",
     "materialRepository.verbrauchBuchen>kv:state:notifv2",
@@ -58726,14 +58692,6 @@
      ]
     },
     {
-     "id": "2026-12-04|material|ohne-m2|materialRepository.uebersicht#kontrolle",
-     "tor": "materialRepository.uebersicht",
-     "akteur": "material",
-     "deckt": [
-      "lien:materialRepository.uebersicht>kv:state:material"
-     ]
-    },
-    {
      "id": "2026-12-04|material|ohne-m2|materialRepository.verbrauchsartSetzen#kontrolle",
      "tor": "materialRepository.verbrauchsartSetzen",
      "akteur": "material",
@@ -62196,7 +62154,6 @@
     "materialRepository.uebergabeBestaetigen>lokal:verlauf:offen",
     "materialRepository.uebergabeBestaetigen>tabelle:event_log",
     "materialRepository.uebergabeBestaetigen>tabelle:notifications",
-    "materialRepository.uebersicht>kv:state:material",
     "materialRepository.verbrauchsartSetzen>kv:state:eventlog",
     "materialRepository.verbrauchsartSetzen>kv:state:material",
     "materialRepository.verbrauchsartSetzen>lokal:verlauf:offen",
@@ -84792,20 +84749,43 @@
     "schreiber": "storage.sSet (mitarbeiter-hors-ligne)"
    },
    "resoluParSonEcrivainSigne": "storage.sSet",
-   "definiEn": [
-    "src/lib/storage.js:720"
+   "ecritHorsPorte": [
+    "kv:file:demo-mat-rueckgabe-foto",
+    "kv:state:material"
    ],
-   "parCeQuElleAppelle": [
-    "DEMO_GESCHRIEBEN.add",
-    "ausstandBasisMerken",
-    "ausstandHat",
-    "ausstandMerken",
-    "echteKey",
-    "istTeamModus",
-    "meldeSchreiben",
-    "nachKollision.has",
-    "schreibBeobachter",
-    "seriellSchreiben"
+   "orte": [
+    "src/lib/storage.js:720",
+    "src/modules/material/repository.js:3051"
+   ],
+   "liensDuMemeFait": [
+    "backup.adminProtokolleLoeschen>kv:state:material",
+    "backup.dashboardsZuruecksetzen>kv:state:material",
+    "materialRepository.ausgabeStornieren>kv:state:material",
+    "materialRepository.bewegungBuchen>kv:state:material",
+    "materialRepository.bewegungLoeschen>kv:state:material",
+    "materialRepository.bewegungMengeKorrigieren>kv:state:material",
+    "materialRepository.bewegungenLeeren>kv:state:material",
+    "materialRepository.fehlschlagAufheben>kv:state:material",
+    "materialRepository.fehlschlagVerbuchen>kv:state:material",
+    "materialRepository.inventarFeld>kv:state:material",
+    "materialRepository.inventarLoeschen>kv:state:material",
+    "materialRepository.inventarSpeichern>kv:state:material",
+    "materialRepository.mitarbeiterEntfernt>kv:state:material",
+    "materialRepository.nichtErhaltenMelden>kv:state:material",
+    "materialRepository.nichtErhaltenZuruecknehmen>kv:state:material",
+    "materialRepository.qrEinzelKategorieSetzen>kv:state:material",
+    "materialRepository.rueckgabeEinreichen>kv:state:material",
+    "materialRepository.rueckgabeEntscheiden>kv:state:material",
+    "materialRepository.rueckgabeNeuEntscheiden>kv:state:material",
+    "materialRepository.stornoAufheben>kv:state:material",
+    "materialRepository.transferBuchen>kv:state:material",
+    "materialRepository.uebergabeBestaetigen>kv:state:material",
+    "materialRepository.verbrauchBuchen>kv:state:material",
+    "materialRepository.verbrauchZuruecknehmen>kv:state:material",
+    "materialRepository.verbrauchsartSetzen>kv:state:material",
+    "materialRepository.verlustBuchen>kv:state:material",
+    "materialRepository.vorschlagEntscheiden>kv:state:material",
+    "verwaltungRepository.mitarbeiterEntfernt>kv:state:material"
    ],
    "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (storage.sSet), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
