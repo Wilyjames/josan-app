@@ -241,6 +241,26 @@ const FAELLE = [
     pruefe: async () => expect(await eins("select strategie, wer, ohne_wirkung from public.bareme where barem_id = 'b2'"))
       .toMatchObject({ strategie: "guenstig", wer: "B", ohne_wirkung: false }),
   },
+  {
+    dom: "dokumentregister", key: "state:dokumentregister", tabelle: "dokumentregister",
+    zaehle: "select count(*)::int n from public.dokumentregister where daten is not null",
+    a: [{ wurzel: "dr:datei:1", name: "A", richtung: "eingang", versionen: [{ versionId: "v1" }], zustand: { bearbeitung: "neu" }, herkunft: { modul: "x" }, modellVersion: 1 },
+      { wurzel: "dr:datei:2", name: "B", richtung: "ausgang", versionen: [] }],
+    b: [{ wurzel: "dr:datei:1", name: "A", richtung: "eingang", versionen: [{ versionId: "v1" }], zustand: { bearbeitung: "bearbeitet" }, herkunft: { modul: "x" }, modellVersion: 1 }],
+    n: [2, 1], illisible: "{\"a\": 1}",
+    pruefe: async () => expect(await eins("select richtung, zustand from public.dokumentregister where wurzel = 'dr:datei:2'"))
+      .toMatchObject({ richtung: "ausgang", zustand: {} }),
+  },
+  {
+    dom: "dokumentregister_zeiger", key: "state:dokumentregister_zeiger", tabelle: "dokumentregister_zeiger",
+    zaehle: "select count(*)::int n from public.dokumentregister_zeiger where daten is not null",
+    a: [{ id: "dr:datei:1>person:7>betrifft", wurzel: "dr:datei:1", ziel: { art: "person", id: "7" }, rolle: "betrifft", bestaetigt: true },
+      { id: "dr:datei:1>akte:A>anlageZu", wurzel: "dr:datei:1", ziel: { art: "akte", id: "A" }, rolle: "anlageZu", sids: ["s1"] }],
+    b: [{ id: "dr:datei:1>person:7>betrifft", wurzel: "dr:datei:1", ziel: { art: "person", id: "7" }, rolle: "betrifft", bestaetigt: false }],
+    n: [2, 1], illisible: "{\"a\": 1}",
+    pruefe: async () => expect(await eins("select ziel_art, ziel_id, sids from public.dokumentregister_zeiger where rolle = 'anlageZu'"))
+      .toMatchObject({ ziel_art: "akte", ziel_id: "A", sids: ["s1"] }),
+  },
   ...[["geo", "geo:0766eb320b6a12e6", { lat: 49.0, lon: 8.4 }, { lat: 49.1, lon: 8.4 }],
     ["geoadr", "geoadr:bda36b0d", { strasse: "Weg", hausnummer: "1", plz: "76131", ort: "K", punkt: { lat: 49, lon: 8 } }, { strasse: "Weg", plz: "76131" }],
     ["route", "route:44b874df", 12.5, 13]].map(([dom, key, a, b]) => ({

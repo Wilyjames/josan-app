@@ -388,6 +388,8 @@ export const KV_SPIEGEL = Object.freeze({
   rechnreg: { quelle: "kv:state:rechnreg", tabelle: "rechnung_kv_eintraege", migration: "20261027011600_kvs_rechnung.sql" },
   rechnungzuordnung: { quelle: "kv:state:rechnungzuordnung", tabelle: "rechnung_kv_eintraege", migration: "20261027011600_kvs_rechnung.sql" },
   bareme: { quelle: "kv:state:bareme", tabelle: "bareme", migration: "20261027011700_kvs_bareme.sql" },
+  dokumentregister: { quelle: "kv:state:dokumentregister", tabelle: "dokumentregister", migration: "20261027011800_kvs_dokumentregister.sql" },
+  dokumentregister_zeiger: { quelle: "kv:state:dokumentregister_zeiger", tabelle: "dokumentregister_zeiger", migration: "20261027011800_kvs_dokumentregister.sql" },
   // ↑ Lot 4 — fin
 });
 
