@@ -55,16 +55,18 @@ Fix) · **offen** = gemeldet, nicht behoben (Frage an Inhaber/Koordinator).
 | 16 | Checkliste-Original-PDF | alle Drucker | Abgezeichnete Punkte erscheinen nicht auf dem Ausdruck (OK-Spalte leer) | Prüfungen nicht an den Füller übergeben | OK-Kästchen: Name, Rolle, Zeit („27.10.26 14:05“), Rücknahme „zurückgen.“ | `lib/__tests__/r34-checkliste-abzeichnung-im-pdf.test.js` |
 | 17 | Baustellen-Checkliste | alle | Spalte IST bleibt leer | Verbrauch aus dem Material-Modul nicht übergeben | `verbrauchIndexFuer` (bestätigte Bewegungen je Schicht) in Schirm und Entwurf | `lib/__tests__/r34-checkliste-ist-aus-verbrauch.test.js` |
 | 18 | Bücher, Kacheln, Meldungen | alle | „1 Schichten“, „1 Tage“, „1 Nächte“ | feste Mehrzahl | Helfer `anzahlText` (lib/format.js) überall, wo 1 vorkommen kann | `lib/__tests__/r34-einzahl-mehrzahl.test.js` |
+| 19 | Checkliste (IST, Echtzeit) | alle mit Schreibrecht | Beim Öffnen, solange Material lädt oder nicht gelesen ist, hätte das Nachführen eine Version ohne IST und danach eine mit IST angelegt | Entwurf ohne Verbrauch gegen Version mit IST | `istQuelle`: Nachführen wartet, bis der Verbrauch gelesen ist; neue Version nur bei echter Änderung | `lib/__tests__/r34-checkliste-ist-aus-verbrauch.test.js` |
+| 20 | Kontrolle-/Checkliste-Original | alle | Texte schon gekürzt, wo die Feuille Platz hat; Schnitt ohne Marke; voller Text nirgends sichtbar | letzte Schreiblinie einzeilig, 3. Linie der Bemerkung 3 ungenutzt, Baustellenname einzeilig | Umbruch nach oben / dritte Linie; Marke „…*n“; Liste „Im Formular gekürzt“ in der PDF-Ansicht (Entscheid Koordinator, kein Anhang) | `lib/__tests__/r34-gekuerzt-umbruch-und-marke.test.js` |
 
 ## Offene Punkte (Fragen an Inhaber/Koordinator)
 
 - **O1** erledigt (Fehler 17). Hinweis: Nachführen des IST legt eine neue Version an.
 - **O2** erledigt (Fehler 15, Inhaber-Entscheid 27.10).
 - **O3** erledigt (Fehler 16).
-- **O4** Was nicht aufs Original passt (`ausserhalb`), wird nirgends angezeigt.
+- **O4** erledigt (Fehler 20).
 - **O5** erledigt (Fehler 14, Entscheid a).
 - **O6** erledigt: das LN-Original druckt keine Seitenzahl.
-- **O7** Kontrolle: zu lange Texte werden mit „…“ gekürzt, `ausserhalb.gekuerzt` liest kein Schirm (gilt auch für die Checkliste, O4). Wo soll der Hinweis erscheinen?
+- **O7** erledigt (Fehler 20, Entscheid Koordinator 27.10: Marke *n + Schirm, kein Anhang).
 - **O8** Kontrolle Abschnitt 7: das Original hat zwei Antwortbereiche (SA belehrt / Sicherungsposten belehrt), die App nur einen (`bemerkung_7`). Erst relevant, wenn Bemerkungen in der App erfasst werden.
 - **O9** Rechte QM: QM schreibt laut roles.js/Migrationen noch `qm_freigabe` (und laut Kommentar nichtkonformitaet*, akte, audit_mappe, nachfassen) — Inhaber-Vorgabe nennt nur dokumentation, koordination, checkliste_abzeichnen. Nicht geändert.
 - **O10** Lohn-Exporte ohne Spalte für die 8-h-Aufstockung → an B übergeben (Koordinator 27.10).
