@@ -912,6 +912,9 @@
     "20261027030200": [
       "koerper:app_state_lese_urteil(p_key text)"
     ],
+    "20261027030300": [
+      "koerper:glocke_senden(p_liste jsonb)"
+    ],
     "20261027021000": [
       "enum:barem_strategie",
       "funktion:kvs_dokumentationen_stand(p_e jsonb)",
