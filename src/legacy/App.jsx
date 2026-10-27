@@ -80,7 +80,7 @@ import { verbundenFuer } from "../lib/smart/verbunden.js";
 import VerbundenPanel from "../modules/smart/components/VerbundenPanel.jsx";
 import { urlaubsAnspruchStandard } from "../lib/vertrag.js";
 // S24 (KONF2) : `sperrGruendeText` — la phrase du motif vient de la règle.
-import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, urlaubKontoAnzeige, uebertragGueltig, belegteTageAusFakten, urlaubGenommenEffektiv, sperrGruendeText } from "../modules/verwaltung/logic.js";
+import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, urlaubKontoAnzeige, uebertragGueltig, belegteTageAusFakten, urlaubGenommenEffektiv, sperrGruendeText } from "../modules/verwaltung/logic.js"; import { mailAndererTraeger, kontoDerAdresse, einladungAnAlteAdresse } from "../modules/verwaltung/einladung.js";
 // 04.09.2026 — S86/S97 : `ausstehendeSchreibungen` / `ausstehendeFremdeKonten`
 // existaient depuis R24 et n'étaient importées par AUCUN écran de la Dispo :
 // la file hors ligne se DIT maintenant ici (compteur, déconnexion, comptes garés).
@@ -17693,7 +17693,7 @@ async function demoAdmin(body,sd){
       const e=new Error("Das Versand-Limit für Einladungs-E-Mails ist erreicht. Die bereits verschickten Einladungen sind unterwegs; die übrigen bitte später erneut senden.");
       e.status=429;e.grund="versand_limit";throw e;}
     DEMO_GESENDET++;
-    DEMO_KONTEN=[...DEMO_KONTEN,{id:"dk-"+uid(),email:body.email,role:body.role,drole:body.drole||null,mitarbeiter_id:body.mitarbeiter_id||null,aktiv:true,confirmed:false,created_at:""}];
+    DEMO_KONTEN=[...DEMO_KONTEN.filter(p=>!(body.mitarbeiter_id&&p.mitarbeiter_id===body.mitarbeiter_id&&!p.confirmed&&String(p.email||"").toLowerCase()!==String(body.email||"").trim().toLowerCase())),{id:"dk-"+uid(),email:body.email,role:body.role,drole:body.drole||null,mitarbeiter_id:body.mitarbeiter_id||null,aktiv:true,confirmed:false,created_at:""}];
     return{ok:true,delivery:"smtp_accepted"};}
   if(a==="reinvite"){
     const ziel=String(body.email||"").trim().toLowerCase();
@@ -18749,7 +18749,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
   const loadKonten=async()=>{try{const d=await callAdmin({action:"list"});setKonten(d.profiles||[]);setKontenFehler("");}
     catch(e){setKonten([]);setKontenFehler((e&&e.message)||tt("Dieser Bereich konnte nicht geladen werden."));toast&&toast(e.message,"warn");}};
   useEffect(()=>{if(isAdmin||darfEinladen)loadKonten(); },[]);
-  const accOf=(m)=>(konten||[]).find(p=>p.mitarbeiter_id===m.id||(p.role==="mitarbeiter"&&!p.mitarbeiter_id&&p.email&&m.email&&p.email.toLowerCase()===(m.email||"").toLowerCase()));
+  const accOf=(m)=>kontoDerAdresse((konten||[]).filter(p=>p.mitarbeiter_id===m.id||(p.role==="mitarbeiter"&&!p.mitarbeiter_id&&p.email&&m.email&&p.email.toLowerCase()===(m.email||"").toLowerCase())),m);   // r33 : apres une adresse corrigee, deux comptes portent la fiche — celui de l adresse ACTUELLE d abord (verwaltung/logic.js)
   const inviteMA=async(m)=>{if(!m.email)return toast&&toast("Zuerst E-Mail eintragen","warn");
     setBusyK(m.id);try{const result=await callAdmin({action:"invite",email:m.email.trim(),role:"mitarbeiter",mitarbeiter_id:m.id,redirectTo:location.origin});
       // n°169 — même acte, même trace : l'écran des Stammdaten invite aussi.
@@ -18789,10 +18789,10 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
     if(!m.email||!clean(m.email))return{st:"ohne_mail",wort:"keine E-Mail"};
     if(kontenFehler||konten===null)return{st:"unbekannt",wort:kontenFehler||tt("Wird geladen …")};
     const a=accOf(m);
-    if(!a)return{st:"einladbar",wort:tt("Einladen")};
+    if(!a){const dop=mailAndererTraeger(m,sd.mitarbeiter);return dop?{st:"doppelt",wort:tt("Einladen"),titel:`${tt("Diese E-Mail steht auch bei")} ${dop.name||"—"} — ${tt("ein Konto gehört zu genau einem Mitarbeiter. Bitte die doppelte E-Mail korrigieren.")}`}:{st:"einladbar",wort:tt("Einladen")};}
     if(a.aktiv===false)return{st:"gesperrt",wort:"⛔",acc:a};
     if(a.confirmed)return{st:"aktiv",wort:tt("✓ Aktiv"),acc:a};
-    return{st:"erneut",wort:tt("⏳ Eingel."),acc:a};};
+    return einladungAnAlteAdresse(a,m)?{st:"einladbar",wort:tt("Einladen"),acc:a,titel:`${tt("Die Einladung ging an")} ${a.email} ${tt("und blieb unbeantwortet — Einladen sendet an die neue Adresse.")}`}:{st:"erneut",wort:tt("⏳ Eingel."),acc:a};};
   const reinviteMA=async(m)=>{
     setBusyK(m.id);
     try{
@@ -19306,7 +19306,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
           {maSuche.trim()&&!n?<span className="muted" style={{fontSize:13}}>{tt("Kein Mitarbeiter gefunden")}</span>:null}
         </div>;})()}
       <div className="table-scroll ts-karten"><table className="tbl tbl-karten stamm-mitarbeiter">
-        <thead><tr><th>{tt("Name")}</th><th>{tt("Startpunkt")}</th><th>{tt("Telefon")}</th><th>{tt("Geburtstag")}</th><th>E-Mail</th><th>{tt("Urlaub/J.")}</th>{isAdmin&&<th>{tt("Konto")}</th>}<th/></tr></thead>{/* 25.10 (Wilfrid) : les colonnes SAP-Nr. et Share-ID sont RETIREES — ces deux numeros appartiennent a la Baustelle du jour, pas a l homme : ils se lisent au Wochenplan (lib/maKennungen.js) */}
+        <thead><tr><th>{tt("Name")}</th><th>{tt("Startpunkt")}</th><th>{tt("Telefon")}</th><th>{tt("Geburtstag")}</th><th>E-Mail</th><th>{tt("Urlaub/J.")}</th>{(isAdmin||darfEinladen)&&<th>{tt("Konto")}</th>}<th/></tr></thead>{/* 25.10 (Wilfrid) : les colonnes SAP-Nr. et Share-ID sont RETIREES — ces deux numeros appartiennent a la Baustelle du jour, pas a l homme : ils se lisent au Wochenplan (lib/maKennungen.js) */}
         {/* ============================================================
             06.09.2026 · S75/KONF2 — LA LIGNE QU'AUCUN INSTRUMENT NE SAVAIT
             DÉSIGNER. Le nom d'un Mitarbeiter vit dans un `<input>` (ligne
@@ -19335,18 +19335,18 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
               retombe a 100 % sous 390 px par la regle de la maison (l.89). */}
           <td data-lbl={tt("Urlaub/J.")}><GeduldigesFeld className="inp cell w-menge" ankerName="ma-urlaubtage" type="number" min="0" value={m.urlaubTage??""} placeholder={String(sd.urlaubTage||25)} title={tt("Urlaubsanspruch pro Jahr (leer = Standard)")}
             pruefen={(v)=>zahlUrteil(v,{min:0,max:365,ganz:true})} onCommit={(v)=>upd(m.id,"urlaubTage",zahlWert(v))}/></td>{/* 25.10 (Wilfrid) : les deux champs SAP-Nr. et Share-ID du train 5 sont RETIRES d ici — un numero de mesure n appartient pas a une personne, il appartient a la Schicht : il se saisit au Wochenplan (colonnes du n°107) et se lit sur la carte de Schicht et dans « MEINE DATEN » */}
-          {(isAdmin||darfEinladen)&&<td data-lbl={tt("Konto")}>{(()=>{const stand=einladeStand(m);const a=stand.acc;
+          {(isAdmin||darfEinladen)&&<td data-lbl={tt("Konto")}>{(()=>{const stand=einladeStand(m);const a=stand.acc;if(stand.st==="doppelt")return(<button className="btn-ghost sm" title={stand.titel} disabled>{tt("Einladen")}</button>);
             // S32 — LE MENSONGE MENAIT A UN ACTE. Liste des comptes non lue
             // (401 mesuré le 04.09) → `accOf` ne trouve personne → l'écran
             // proposait « Einladen » sur CHAQUE ligne, y compris pour des gens
             // qui ont déjà un accès. Tant qu'on ne sait pas, on ne propose
             // pas : le bouton reste en place, il est seulement inerte.
             if(stand.st==="unbekannt"||stand.st==="ohne_mail")
-              return(<button className="btn-ghost sm" title={kontenFehler||(stand.st==="ohne_mail"?tt("Zuerst E-Mail eintragen"):undefined)}
+              return(<button className="btn-ghost sm" title={stand.titel||kontenFehler||(stand.st==="ohne_mail"?tt("Zuerst E-Mail eintragen"):undefined)}
                 disabled>{tt("Einladen")}</button>);
             if(stand.st==="einladbar")
               return(<button className="btn-ghost sm" disabled={busyK===m.id||!!sammelLauf}
-                title={busyK===m.id?tt("Die Einladung läuft gerade."):sammelLauf?tt("Ein Sammelversand läuft gerade — bitte abwarten."):undefined}
+                title={busyK===m.id?tt("Die Einladung läuft gerade."):sammelLauf?tt("Ein Sammelversand läuft gerade — bitte abwarten."):stand.titel}
                 onClick={()=>inviteMA(m)}>{busyK===m.id?"…":tt("Einladen")}</button>);
             // 07.10.2026 — LE CHEMIN DE RETOUR. Un compte invité et jamais
             // confirmé n'avait que « Reset » et « Löschen » : pour renvoyer un
