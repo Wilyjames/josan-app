@@ -32,6 +32,7 @@
 --   drop trigger if exists trg_96_kv_dateien_stand_weg on public.app_state;
 --   drop function if exists public.kv_dateien_stand_folgen();
 --   drop table if exists public.kv_dateien_stand;
+--   delete from public.tabellen_klassen where tabelle = 'kv_dateien_stand';
 --   (avant : read_from.dateien = 'kv' ; sans la table, l'application lit le KV)
 -- =============================================================================
 
@@ -90,6 +91,16 @@ create trigger trg_96_kv_dateien_stand_weg
   after delete on public.app_state
   for each row when (old.key ~ '^(demo:)?(file|foto):')
   execute function public.kv_dateien_stand_folgen();
+
+-- La classe (garde ① : une table neuve dit sa classe dans sa migration). Saisie
+-- dérivée : la sortie d'usine qui vide les file:/foto: la vide avec elles.
+insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key)
+values ('kv_dateien_stand', 'betrieb',
+  'W4 Storage (27.10.2026) : empreinte de chaque clé app_state file:/foto:, tenue par déclencheur. Saisie dérivée : '
+  'elle suit les binaires du KV, se vide avec eux et se recalcule à la prochaine écriture.', null)
+on conflict (tabelle) do update
+  set klasse = excluded.klasse, begruendung = excluded.begruendung,
+      quelle_key = excluded.quelle_key, geaendert_am = now();
 
 -- Le remplissage : idempotent, rejouable.
 insert into public.kv_dateien_stand (key, version, sha256, bytes, updated_at)
