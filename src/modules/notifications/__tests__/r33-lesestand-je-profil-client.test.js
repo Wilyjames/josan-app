@@ -25,7 +25,7 @@ function anfrage(tabelle) {
         const bereich = kette.schritte.find((s) => s[0] === "range");
         const istUpdate = kette.schritte.some((s) => s[0] === "update");
         const zeilen = (bereich ? faux.tabelle.slice(bereich[1], bereich[2] + 1) : faux.tabelle)
-          .map((z) => (sel.includes("notification_gelesen") ? z : (({ notification_gelesen, ...rest }) => rest)(z)));
+          .map((z) => (sel.includes("notification_gelesen") ? z : Object.fromEntries(Object.entries(z).filter(([k]) => k !== "notification_gelesen"))));
         return (ok) => Promise.resolve({ data: istUpdate ? faux.tabelle.map((z) => ({ quelle_id: z.quelle_id })) : zeilen, error: null }).then(ok);
       }
       return (...args) => { kette.schritte.push([p, ...args]); return b; };
@@ -82,7 +82,7 @@ describe("die Liste liest den Stand des aktiven Profils", () => {
   });
 
   it("ohne Einbettung (älterer Stand, andere Leser) gilt das gelesen_am der Zeile", () => {
-    const { notification_gelesen, ...ohne } = ZEILE;
+    const ohne = Object.fromEntries(Object.entries(ZEILE).filter(([k]) => k !== "notification_gelesen"));
     expect(zeileAlsMeldung(ohne, "dispo:verwaltung").gelesen_am).toBe(ZEILE.gelesen_am);
     expect(zeileAlsMeldung(ZEILE).gelesen_am, "ohne Profil : die Zeile").toBe(ZEILE.gelesen_am);
   });

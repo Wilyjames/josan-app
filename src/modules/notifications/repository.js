@@ -1415,7 +1415,7 @@ const tables = {
     const hinweisIds = ids.filter((x) => istHinweis(x));
     if (tabellenIds.length) {
       try { await tables._lesestand(who, { ids: tabellenIds, gelesen: false }); }
-      catch (e) { throw new Error("notifications (Lesestand zurück): " + String((e && e.message) || e).replace(/^notifications \(Lesestand\): /, "")); }
+      catch (e) { throw new Error("notifications (Lesestand zurück): " + String((e && e.message) || e).replace(/^notifications \(Lesestand\): /, ""), { cause: e }); }
     }
     if (hinweisIds.length) {
       const nsk = nsVon(who);
