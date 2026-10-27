@@ -30,7 +30,8 @@ import {
   kaestenImZeitraum, kaestenNachAnr,
   tageImZeitraum, hakenTageZurueck,
 } from "./management.js";
-import { lnManagementRepository, logEreignis, TANKBELEG_ZUORDNUNG_QK, lnMonatVerriegeltFuer } from "./managementRepository.js";
+import { lnManagementRepository, logEreignis, TANKBELEG_ZUORDNUNG_QK } from "./managementRepository.js";
+import { lnMonatVerriegeltFuer } from "./managementRepository.js"; // R3.3 (c) : die Monatssperre von « RE setzen ✓ »
 import { lnAnfrageRepository, LNANFRAGE_QK } from "./anfrageRepository.js";
 import { rechnungAbgleich, vorschlaegeAndereWochen, baustellenImZeitraum, baustellenNachAnr } from "./rechnung.js";
 import { rechnungRepository, RECHNUNG_QK } from "./rechnungRepository.js";
