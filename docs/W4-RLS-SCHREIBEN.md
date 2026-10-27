@@ -183,6 +183,75 @@ nach Permission, wie Phase 1 für den MA).
 Korrektur Phase 1 (in 20261027050000): MA-Regel `state:nichtkonformitaeten` —
 `erklaerungen` ist eine Liste, keine Karte.
 
+## R3.2 — Projektion je Feld (Migrationen 20261028020000–020400)
+
+Für die fünf nicht teilbaren Schlüssel lehnt der Server nicht ab, sondern
+**projiziert**: Der Wert kommt aus der DB, übernommen werden nur die Feldgruppen,
+die die Sitzung hält. Grund: Diese Bildschirme schreiben den ganzen Wert aus
+einem React-Schnappschuss oder normalisiert (normSd). Eine Ablehnung träfe
+Felder, die der Nutzer gar nicht angefasst hat.
+
+* Tabellen `app_state_feldgruppe` (Gruppe → Domänen ∪ benannte Rechte, `oeffnet`)
+  und `app_state_feldprojektion` (Form des Werts). Trigger
+  `trg_17_app_state_feldprojektion` läuft nach trg_15/trg_16. MA-Sitzungen
+  bleiben bei trg_15; service_role und Nicht-Dispo-Sitzungen ohne Recht bleiben
+  unberührt.
+* Ergebnis = Schreiben → durch. Ergebnis = DB, obwohl sich etwas ändert → 42501.
+  Ausnahme app:stammdaten: Fügt das Schreiben nur fehlende Schlüssel hinzu
+  (normSd), passiert es still. Sonst wird der projizierte Wert geschrieben.
+  Version, CAS und Offline-Queue bleiben unverändert.
+* Listen werden je `id` gepaart, Karten je Schlüssel. `verschieben`: Ein
+  Umschlüsseln `tag|bi|…` mit gleichem Wert ist plan-Anteil.
+
+| Schlüssel | Gruppe | Recht | Felder / Gesten |
+|---|---|---|---|
+| state:qualis | nachweise | nachweise.write ∪ plan/verwaltung | Titel anlegen/entfernen, Felder |
+| | archiv | verwaltung | deletedAt, archiviertGrund |
+| | saat, ganz | config.write | saat-*, ganzer Wert |
+| state:antraege | abwesenheit | abwesenheit | Büro-Antrag anlegen, status/grund/entschieden, AU-Datei (fileId nur setzen) |
+| | zeitbefund | zeitbefund | Büro-Abwesenheit anlegen/entfernen |
+| | archiv | verwaltung | deletedAt, archiviertGrund |
+| | umbenennen | mitarbeiter.write ∪ plan/verwaltung | name |
+| | plan | plan | Kaskade: entfernen (Baustellenbezug), Schlüssel umschreiben |
+| | speicher, ganz | config.write | fileId→leer, freigegeben; ganzer Wert |
+| state:rechnungzuordnung | ln | ln | ganzer Eintrag |
+| | dateien | dateien | Eintrag nur als bestätigte manuelle Zeitraum-/ANR-Zuordnung; aufheben |
+| | plan | plan | umschlüsseln, entfernen |
+| state:ln | ln | ln | ganzer Eintrag |
+| | dateien | dateien | Hochladen (ln_manager, auch über geprüften LN), Box manuell, Datei lösen |
+| | plan | plan | umschlüsseln, entfernen |
+| app:stammdaten | mitarbeiter | mitarbeiter.write ∪ plan/verwaltung | MA anlegen/entfernen/Felder, austritte |
+| | stamm | plan/verwaltung | alles Übrige (PSA, Social, kunden, baustellenAdr …) |
+| | lohn (öffnet) | lohn.write | vertrag, steuerklasse, vertragStunden, pausenregel, absenzRegeln, nachweisSaetze |
+| | kraftstoff (öffnet) | kraftstoff.bearbeiten | verbrauch, verbrauchBus, preis, fuelBudget |
+| | funktionen | funktionen.write | funktionen, doppelfunktionen, kombinationen, mitarbeiter[].funktionen |
+| | email | mitarbeiter.write | mitarbeiter[].email (E2) |
+| | dokumentregel | dokumentregel.write | dokumentRegel |
+| | config, ganz | config.write | schreibrechte, dispoPin (E2), saat-*, ganzer Wert |
+| | — | niemand | loehne, zuschlaege, funktionsZusaetze, vma |
+
+„öffnet“: Die Rechte der Gruppe öffnen auch den Schlüssel
+(`app_state_schreibbar` → `app_state_feld_oeffnet`). Lohn und Kraftstoff
+schreiben app:stammdaten jetzt also, aber nur ihre Felder (E1).
+
+Bewusste Verhaltensänderungen gegenüber heute, laut Entscheid:
+* Einsatzleiter: E-Mail, Fuel-Parameter (PARAMETER-Maske) und Funktionskatalog
+  werden verworfen.
+* Die Domäne meldungen schreibt state:qualis/state:antraege nicht mehr.
+* Teamleiter: ZertPflege und Antrag-Entscheid bleiben abgelehnt.
+
+Restrisiko: Ein veralteter Schnappschuss kann *innerhalb* einer gehaltenen
+Gruppe zurücksetzen, wie heute. dateien darf jeden Eintrag von
+state:rechnungzuordnung aufheben; aus einem Umschlüsseln ohne plan bleibt daher
+nur das Entfernen übrig.
+
+Hebel: `app_state_ma_schalter.feld_scharf` (alle Schlüssel),
+`app_state_feldprojektion.scharf` (je Schlüssel),
+`app_state_feldgruppe.oeffnet` (Öffnung des Schlüssels).
+Bänke: `src/__tests__/w4/r32-feldprojektion-*-pglite.test.js`. Je Profil und
+Geste gibt es eine Erwartung, außerdem Projektionsfälle und einen roten Lauf
+ohne die Migration.
+
 ## Prüfung
 
 * `npx vitest run src/__tests__/w4/` — je Schlüssel: eigener Eintrag ok,
