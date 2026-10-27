@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-27T06:42:26.811Z",
+ "erzeugtAm": "2026-10-27T06:47:48.173Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -82615,7 +82615,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.setAbsenzRegel",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:1995"
+    "src/modules/lohn/components/LohnBereich.jsx:2003"
    ],
    "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (LohnBereich.setAbsenzRegel), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
@@ -82648,7 +82648,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.pauseSchreiben",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:1925"
+    "src/modules/lohn/components/LohnBereich.jsx:1933"
    ],
    "parCeQuElleAppelle": [
     "normPausen",
@@ -82685,7 +82685,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.setRegel",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:1910"
+    "src/modules/lohn/components/LohnBereich.jsx:1918"
    ],
    "parCeQuElleAppelle": [
     "lohnartFuerRegel",
