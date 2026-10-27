@@ -49,7 +49,7 @@ import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark
 // neuf : ce module importe déjà `fuhrpark/repository.js`, qui importe déjà
 // `fuhrpark/logic.js`.
 import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../fuhrpark/logic.js";
-import { rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag, belegBasis } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; // 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
+import { anfrageZeitpunkt, rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag, belegBasis } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; // 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
 import { belegverlustPruefung } from "./plausibilitaet.js";
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
@@ -326,7 +326,7 @@ function monatAus(roh) {
 
 /** Le mois de paie d'une Anfrage : celui de sa Schicht, sinon celui du dépôt. */
 function monatDerAnfrage(a) {
-  return monatAus(a && a.schichtInfo && a.schichtInfo.datum) || monatAus(a && a.createdAt);
+  return monatAus(a && a.schichtInfo && a.schichtInfo.datum) || monatAus(anfrageZeitpunkt(a)) || monatAus(a && a.createdAt);   // R3.4 K2 : aussi l'id de la Schicht (un `datum` d'écran en « 11/03/26 » ne se lisait pas)
 }
 
 
@@ -697,12 +697,12 @@ const kv = {
   /** Upload du Tankbeleg par le MA (cahier §15) : la SAISIE du MA fait foi,
    *  l'OCR n'est stocké que comme Vorschlag ; Beleg < gesendet → bewegung
    *  négative (dette) sur le konto — miroir exact de la RPC serveur. */
-  async belegEinreichen({ maId, transaktionId, dateiId, dateiIds = [], belegBetrag, ocrBetrag, ocrTickets = [], ocrNichtGelesen = [], baustellen = [], trajektReal = "", kmStand = null, tankstelle = "", clientRequestId = null }) {
+  async belegEinreichen({ maId, transaktionId, dateiId, dateiIds = [], belegBetrag, ocrBetrag, ocrTickets = [], ocrNichtGelesen = [], baustellen = [], trajektReal = "", kmStand = null, tankstelle = "", clientRequestId = null, geschrieben: geschriebenArg = null }, { geschrieben = geschriebenArg } = {}) {   // R3.4 : `geschrieben` voyage aussi DANS les arguments (la façade les passe tels quels)
     const S = norm(await sGet(FUELREQ_KEY, null));
     const tx = S.transaktionen.find((t) => t.id === transaktionId);
     if (!tx) throw new Error("Transaktion nicht gefunden");
     const alt = S.belege.find((b) => b.transaktionId === transaktionId);
-    if (alt && alt.status !== "fehlt") { if (clean(clientRequestId) && alt.clientRequestId === clean(clientRequestId)) return { beleg: alt, differenz: 0, schon: true }; throw new Error("Tankbeleg bereits eingereicht"); }   // 27.10.2026 (R3.2) : le même envoi rejoué (double clic, file hors ligne) rend le Beleg déjà posé
+    if (alt && alt.status !== "fehlt") { if (clean(clientRequestId) && alt.clientRequestId === clean(clientRequestId)) return quittiert(geschrieben, { beleg: alt, differenz: 0, schon: true }); throw new Error("Tankbeleg bereits eingereicht"); }   // 27.10.2026 (R3.2) : le même envoi rejoué (double clic, file hors ligne) rend le Beleg déjà posé
     // 17.09.2026 (Gate Sweep ④) — le dépôt du justificatif est le moment où
     // l'argent versé devient une DETTE : une différence négative part au konto
     // dans la même passe (`bewegungen`, plus bas). Elle tombe dans le mois de
@@ -760,7 +760,7 @@ const kv = {
       belege: [...S.belege.filter((b) => b.transaktionId !== transaktionId), beleg],
       anfragen: S.anfragen.map((a) => a.id === tx.anfrageId ? { ...a, status: "beleg_erhalten" } : a),
       bewegungen, ...(doppel.freigabe ? { doppelFreigaben: freigabeVerbrauchen(S, doppel, beleg.id, jetzt) } : {}),
-    });
+    }); quittiert(geschrieben, { beleg, differenz: diff });   // R3.4 : l'écran confirme ici ; Zuordnung, cloches et Verlauf suivent
     // Attribution par chantier : les Baustellen servies (schichtId → `${weekTag}|${bi}`)
     // deviennent la Zuordnung multi-cible du Tankbeleg (lue par kraftstoffProBaustelle
     // & le dossier). Le trajet réel est stocké en note.
@@ -790,7 +790,8 @@ const kv = {
       //  `maName` du volet) ; à défaut, la qualité de l'auteur.
       // ------------------------------------------------------------
       const antragsteller = clean((S.anfragen.find((x) => x.id === tx.anfrageId) || {}).name) || "Mitarbeiter";
-      await zuordnungAendern(beleg.id, () => ({ ziele, note, modus: "manuell", von: antragsteller, ts: jetzt })); // 27.10.2026 (audit, défaut 8)
+      const vorgeschlagen = new Set(((aBeleg && aBeleg.baustellen) || []).map((b) => b && b.schichtId).filter(Boolean).concat(aBeleg && aBeleg.schichtId ? [aBeleg.schichtId] : [])); const gewaehlt = new Set((Array.isArray(baustellen) ? baustellen : []).map((b) => b && b.schichtId).filter(Boolean)); const modus = gewaehlt.size === vorgeschlagen.size && [...gewaehlt].every((x) => vorgeschlagen.has(x)) ? "automatisch" : "manuell";   // R3.4 K3 : les Baustellen de la demande reprises telles quelles = « automatisch zugeordnet » (compte comme avant) ; « manuell » seulement quand le Mitarbeiter a changé le choix
+      await zuordnungAendern(beleg.id, () => ({ ziele, note, modus, von: antragsteller, ts: jetzt })); // 27.10.2026 (audit, défaut 8)
     }
     // §11.1 — LE BELEG EST LÀ : la relance « Tankbeleg fehlt » n'a plus
     // d'objet. Elle se retire au lieu d'attendre que le Mitarbeiter la

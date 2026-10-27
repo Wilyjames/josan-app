@@ -63,8 +63,8 @@ export function useKraftstoff(me) {
         refresh();
         return r;
       },
-      belegEinreichen: async (args) => {
-        const r = await kraftstoffRepository.belegEinreichen({ ...args, maId });
+      belegEinreichen: async (args, opt) => {   // R3.4 : même contrat que `einreichen`
+        const r = await kraftstoffRepository.belegEinreichen({ ...args, maId, geschrieben: mitRelesen(opt, refresh).geschrieben });
         refresh();
         return r;
       },

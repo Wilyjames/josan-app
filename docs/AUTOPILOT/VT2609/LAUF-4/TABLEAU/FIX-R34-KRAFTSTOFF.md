@@ -31,3 +31,7 @@ la cloche et le Verlauf.
 
 ## État
 - 2026-10-27 : correctifs + bancs verts, poussé sur `fix/r34-kraftstoff`.
+- 2026-10-27 (2) : K2 (jour de la Schicht pour Bericht, prévision, statistique,
+  mois de paie, carte de Zuordnung), K3 (« automatisch zugeordnet » ; la
+  proposition machine = Vorschlag), Beleg-Upload ✓ à l'écriture (735 ms à
+  120 ms/aller-retour). Banc `r34-k2-k3-der-tag-der-schicht-und-wer-zuordnete`.

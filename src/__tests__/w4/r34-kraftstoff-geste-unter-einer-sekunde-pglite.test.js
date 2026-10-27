@@ -137,6 +137,27 @@ describe("R3.4 · Kraftstoff — du clic à la confirmation, au magasin réel (1
     expect(z.wert.transaktionen).toHaveLength(1);
   });
 
+  it("②b MA « Beleg senden » : 1 écriture de state:fuelreq avant le ✓, ✓ avant la cloche, < 1 s", async () => {
+    G.sub = MA;
+    S._resetFuerTests && S._resetFuerTests();
+    await K.uebersicht("ma-1");
+    const tx = (await zeile()).wert.transaktionen[0];
+    G.latenz = LATENZ;
+    G.protokoll.length = 0;
+    const r = await geste((opt) => K.belegEinreichen({ maId: "ma-1", transaktionId: tx.id, dateiId: null, belegBetrag: 29.9,
+      clientRequestId: "beleg-r34", geschrieben: opt.geschrieben }));   // comme le hook : la façade passe ses arguments tels quels
+    G.latenz = 0;
+    expect(r.fehler, r.fehler && r.fehler.message).toBe(null);
+    const q = G.protokoll.findIndex((p) => p.marke === "quittiert");
+    const vorQ = G.protokoll.slice(0, q).filter((p) => p.key === KEY && p.rpc === "app_state_eigen_schreiben");
+    expect(vorQ.map((p) => p.status), JSON.stringify(G.protokoll)).toEqual([200]);
+    const nachQ = G.protokoll.slice(q + 1);
+    expect(nachQ.some((p) => p.rpc === "glocke_senden" || (p.key && /notif/.test(p.key) && p.op !== "select")), "la cloche suit le ✓").toBe(true);
+    expect(G.protokoll.slice(0, q).some((p) => p.rpc === "glocke_senden" || p.rpc === "glocke_zurueckziehen"), "aucune cloche avant le ✓").toBe(false);
+    expect(r.quittiertNach, `quittiert nach ${r.quittiertNach} ms (gesamt ${r.gesamt} ms)`).toBeLessThan(ZIEL_MS);
+    expect((await zeile()).wert.belege[0].belegBetrag).toBe(29.9);
+  });
+
   it("③ 409 : relire une fois, rejouer une fois — l'entrée de l'autre et celle du geste restent", async () => {
     G.sub = MA;
     S._resetFuerTests && S._resetFuerTests();
