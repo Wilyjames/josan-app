@@ -79,6 +79,13 @@ describe("la projection : par entrée", () => {
     abgewiesen(await aendern(db, "einsatzleiter", "state:rechnungzuordnung",
       (z) => ({ ...z, "KW47|3": z["KW43|2"] })), "einsatzleiter");
   });
+  it("le plan ne déplace que vers le haut, ne retire rien (Inhaber 27.10.)", async () => {
+    await setzen(db, "state:rechnungzuordnung", R());
+    // descente (cascade) : refusée au Planer qui n'a que plan… l'Einsatzleiter tient aussi dateien (aufheben) :
+    // seul le retrait passe, la valeur descendue garde la base
+    ok(await aendern(db, "einsatzleiter", "state:rechnungzuordnung", (z) => ({ "KW43|0": z["KW43|1"], "KW43|1": z["KW43|2"], "KW44|0": z["KW44|0"] })), "einsatzleiter");
+    expect((await lesen(db, "state:rechnungzuordnung")).value).toEqual({ "KW43|1": R()["KW43|1"], "KW44|0": R()["KW44|0"] });
+  });
   it("Ganz-Ersetzen : le Postfach vide la carte (aufheben de tout), ne repose que ses entrées ; la Geschäftsführung restaure", async () => {
     await setzen(db, "state:rechnungzuordnung", R());
     ok(await upsert(db, "fuhrpark", "state:rechnungzuordnung", {}), "fuhrpark");

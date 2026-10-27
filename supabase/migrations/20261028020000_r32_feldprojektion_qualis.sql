@@ -42,9 +42,10 @@
 --        "neu_streng":{champ: groupe}}  éléments appariés par id (sinon par
 --        contenu) ; ajout / retrait si une condition tenue le permet
 --   {"p":"karte","neu":[cond],"weg":[cond],"wert": forme,
---        "verschieben":{"g":..,"felder":[..]}}  par clé ; « verschieben » : une
---        entrée réindexée (même semaine, même suite, autre bi : tag|bi|…) dont
---        la valeur ne diffère que par ces champs
+--        "verschieben":{"g":..,"felder":[..],"richtung":"auf"}}  par clé ;
+--        « verschieben » : une entrée réindexée (même semaine, même suite, autre
+--        bi : tag|bi|… ; avec richtung auf, seulement vers un bi plus grand)
+--        dont la valeur ne diffère que par ces champs
 --   {"p":"wahl","zweige":[forme], ...}  la première branche qui rend
 --        l'écriture la prend ; sinon la branche "standard"
 --   cond = {"g": groupe(s), "wenn": prédicat, "ausser": prédicat} ; les
@@ -180,6 +181,13 @@ begin
     continue when (regexp_match(v_k, '^(.+?)\|(\d+)(\|.*)?$')) is null;
     continue when (regexp_match(v_k, '^(.+?)\|(\d+)(\|.*)?$'))[1] <> v_m[1]
                or coalesce((regexp_match(v_k, '^(.+?)\|(\d+)(\|.*)?$'))[3], '') <> coalesce(v_m[3], '');
+    -- « auf » : la duplication insère un Kasten — une entrée ne monte que vers un
+    -- bi plus grand ; « ab » (la clé que l'entrée QUITTE, cherchée dans l'écriture) :
+    -- son nouveau bi est plus grand
+    continue when p_spec ->> 'richtung' = 'auf'
+              and ((regexp_match(v_k, '^(.+?)\|(\d+)(\|.*)?$'))[2])::int >= (v_m[2])::int;
+    continue when p_spec ->> 'richtung' = 'ab'
+              and ((regexp_match(v_k, '^(.+?)\|(\d+)(\|.*)?$'))[2])::int <= (v_m[2])::int;
     if (case when jsonb_typeof(p_alt -> v_k) = 'object' then (p_alt -> v_k) - v_felder else p_alt -> v_k end)
        = (case when jsonb_typeof(p_n) = 'object' then p_n - v_felder else p_n end) then
       return true;
@@ -336,7 +344,12 @@ begin
           v_out := v_out || jsonb_build_object(v_k, p_neu -> v_k);
         end if;
       elsif p_neu -> v_k is null then
-        if not public.app_state_feld_bedingung(p_spec -> 'weg', p_halt, p_alt -> v_k) then
+        -- une entrée qui QUITTE sa clé pour une autre (réindexation) : son retrait
+        -- est la moitié du déplacement
+        if not public.app_state_feld_bedingung(p_spec -> 'weg', p_halt, p_alt -> v_k)
+           and not (p_spec -> 'verschieben' ->> 'richtung' = 'auf'
+                    and public.app_state_feld_verschoben(jsonb_set(p_spec -> 'verschieben', '{richtung}', '"ab"'),
+                                                         p_halt, p_neu, v_k, p_alt -> v_k)) then
           v_out := v_out || jsonb_build_object(v_k, p_alt -> v_k);
         end if;
       else

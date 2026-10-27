@@ -216,10 +216,10 @@ Felder, die der Nutzer gar nicht angefasst hat.
 | | speicher, ganz | config.write | fileId→leer, freigegeben; ganzer Wert |
 | state:rechnungzuordnung | ln | ln | ganzer Eintrag |
 | | dateien | dateien | Eintrag nur als bestätigte manuelle Zeitraum-/ANR-Zuordnung; aufheben |
-| | plan | plan | umschlüsseln, entfernen |
+| | plan | plan | nur Duplizieren: umschlüsseln zu höherem bi |
 | state:ln | ln | ln | ganzer Eintrag |
 | | dateien | dateien | Hochladen (ln_manager, auch über geprüften LN), Box manuell, Datei lösen |
-| | plan | plan | umschlüsseln, entfernen |
+| | plan | plan | nur Duplizieren: umschlüsseln zu höherem bi |
 | app:stammdaten | mitarbeiter | mitarbeiter.write ∪ plan/verwaltung | MA anlegen/entfernen/Felder, austritte |
 | | stamm | plan/verwaltung | alles Übrige (PSA, Social, kunden, baustellenAdr …) |
 | | lohn (öffnet) | lohn.write | vertrag, steuerklasse, vertragStunden, pausenregel, absenzRegeln, nachweisSaetze |
@@ -239,6 +239,13 @@ Bewusste Verhaltensänderungen gegenüber heute, laut Entscheid:
   werden verworfen.
 * Die Domäne meldungen schreibt state:qualis/state:antraege nicht mehr.
 * Teamleiter: ZertPflege und Antrag-Entscheid bleiben abgelehnt.
+
+Inhaber-Präzisierung (27.10.2026) zu E3: Bei state:ln und state:rechnungzuordnung
+verschiebt der Plan Einträge nur beim Duplizieren (Umschlüsseln zu einem
+höheren bi in derselben Woche, Wert gleich). Er entfernt und setzt nichts.
+Eine Baustellen-Kaskade, die LN entfernt, wird für plan abgelehnt. Zeitraum-
+und Baustellen-Ziele übernimmt die besitzende Domäne (ln, dateien) als ganzen
+Eintrag.
 
 Restrisiko: Ein veralteter Schnappschuss kann *innerhalb* einer gehaltenen
 Gruppe zurücksetzen, wie heute. dateien darf jeden Eintrag von
