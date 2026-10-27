@@ -24,7 +24,7 @@
 // ============================================================
 import { dayDate } from "../../lib/dates.js";
 import { parseHM, splitUhrzeit, gleicherName, namensSchluessel } from "../../lib/format.js";
-import { weekEinsaetze, schnappschuss, fingerprint, gleicherFingerprint } from "../../lib/woche.js"; import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
+import { weekEinsaetze, schnappschuss, fingerprint, gleicherFingerprint, normZeit } from "../../lib/woche.js"; import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
 import { bestaetigungErneutNoetig, bestaetigungDeckt } from "./versionierung.js";
 
 // ============================================================
@@ -217,6 +217,13 @@ export function statusFuer(e, monday, legacyVal, eintrag, hatConf2Woche = false)
       if (!gleicherFingerprint(fingerprint(neu), E.v))
         return { ...E, st: "geaendert", aenderungen: vergleicheSchnappschuss(E.snap, neu) };
     }
+    // R34 · B5 (réponse du propriétaire, 27.10) — l'ordre du 22.10 tient : une
+    // heure changée ne périme pas la confirmation. Mais elle se VOIT : le
+    // statut reste « bestätigt » et porte l'heure confirmée, que l'écran du
+    // Mitarbeiter et le Wochenboard marquent « Uhrzeit geändert ».
+    const uAlt = E.snap && E.snap.u;
+    if (uAlt && normZeit(uAlt) !== normZeit(e && e.uhrzeit))
+      return { ...E, st: "bestaetigt", uhrzeitAlt: uAlt, uhrzeitNeu: (e && e.uhrzeit) || "" };
     return { ...E, st: "bestaetigt" };
   }
   return E; // pendeln / abgelehnt (avec grund éventuel)
@@ -444,3 +451,42 @@ export const STAND_WORT = {
   abgelehnt: "abgelehnt",
   offen: "offen",
 };
+
+// ------------------------------------------------------------
+//  R34 · B4 (test d'écran 03.11) — LE CLIC SE VOIT TOUT DE SUITE.
+//  Après « ✓ Bestätigen », la vue MA restait sur « 0/1 · nicht bestätigt »
+//  jusqu'au rechargement : l'écran attendait le magasin. Cette projection
+//  PURE écrit dans les données en cache ce que `kv.antwort` va écrire —
+//  même entrée, même dépliage de la confirmation v1 à la première écriture.
+//  Le hook la pose avant l'appel et remet l'ancien cache si la porte refuse.
+// ------------------------------------------------------------
+export function optimistischeAntwort(daten, week, e, status, grund = null, jetzt = new Date()) {
+  if (!daten || !week || !e) return daten;
+  const conf = daten.conf || {}, conf2 = daten.conf2 || {};
+  const k = wKey(week.tag, e.name);
+  const alt = conf2[k] || { schichten: {} };
+  const schichten = { ...(alt.schichten || {}) };
+  const legacy = leseLegacyConf(conf[k]);
+  if (legacy && !(k in conf2))
+    for (const s of alleSchichtenVon(week, e.name))
+      if (!schichten[s.schichtKey])
+        schichten[s.schichtKey] = { st: "bestaetigt", ts: legacy.ts, quelle: legacy.quelle,
+          v: fingerprint(s.snap), snap: s.snap };
+  const ts = jetzt.toISOString();
+  const eintrag = { st: status, ts, quelle: "app", optimistisch: true };
+  if (status === "bestaetigt") { const snap = schnappschuss(e, week.monday); eintrag.v = fingerprint(snap); eintrag.snap = snap; }
+  if (status === "abgelehnt" && grund) eintrag.grund = grund;
+  schichten[sKey(e)] = eintrag;
+  return { ...daten, conf2: { ...conf2, [k]: { ...alt, ts, schichten } } };
+}
+
+/** R34 · B5 — la marque « Uhrzeit geändert » d'une Schicht confirmée dont
+ *  seule l'heure a bougé depuis : `{ alt, neu, text, schluessel }` ou `null`.
+ *  `schluessel` nomme CE changement (Schicht + nouvelle heure) : la mémoire
+ *  « déjà vu » du Mitarbeiter s'y accroche, un changement suivant se remontre. */
+export function uhrzeitMarke(status, e) {
+  if (!status || status.st !== "bestaetigt" || !status.uhrzeitAlt) return null;
+  const alt = String(status.uhrzeitAlt), neu = String(status.uhrzeitNeu || "");
+  return { alt, neu, text: `Uhrzeit geändert: ${alt} → ${neu || "—"}`,
+    schluessel: `josan:bestaetigung:uz-gesehen:${(e && e.id) || ""}:${normZeit(neu)}` };
+}

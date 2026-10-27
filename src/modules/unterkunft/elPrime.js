@@ -126,6 +126,18 @@ export function elBerechtigt({ marken = [], dossiers = [], maRef = null, baustel
   return elMarkeGesetzt(marken, maRef, baustelle) || bedarfFreigegeben(dossiers, maRef, baustelle);
 }
 
+/** R34 · U1 — chaque cas de la Prüfung porte le verdict `elBerechtigt` de son
+ *  couple (homme, chantier) : l'onglet Entscheidung le lit comme Prüfbedarf.
+ *  Une lecture non aboutie (`null`) ne marque rien : on ne dit pas « nötig »
+ *  sur ce qu'on n'a pas lu. */
+export function mitElBerechtigung(faelle, { marken = null, dossiers = null } = {}) {
+  const liste = Array.isArray(faelle) ? faelle : [];
+  if (!Array.isArray(marken) && !Array.isArray(dossiers)) return liste;
+  return liste.map((f) => (f && elBerechtigt({ marken: marken || [], dossiers: dossiers || [],
+    maRef: { maId: f.mitarbeiterId || "", name: f.mitarbeiterName || "" }, baustelle: f.baustelle })
+    ? { ...f, elBerechtigt: true } : f));
+}
+
 /** LES DOSSIERS QUE LE MANAGER CHERCHE ENCORE pour ce couple — ceux qu'un
  *  retrait doit clore, et eux seuls. « Vivant » est le verdict de
  *  `sucheOffen` : un sejour reserve ou termine ne se reprend pas d'une case. */
