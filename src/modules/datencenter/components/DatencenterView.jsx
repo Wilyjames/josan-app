@@ -21,7 +21,7 @@ import { useDatencenter } from "../hooks.js"; import { werWort } from "../hausWo
 // PHASE C · 29.09.2026 (clause 219) — la porte des quatre écrans, sans JSX.
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 import { dateienRepository } from "../../dateien/repository.js";
-import { KATEGORIEN, SORT_FELDER, katMeta, kategorieReihenfolge, BEARB_STATUS, bearbMeta, istAutoName } from "../logic.js";
+import { KATEGORIEN, SORT_FELDER, katMeta, kategorieReihenfolge, BEARB_STATUS, bearbMeta, istAutoName, nurSichtbareKategorien, hatManuellenStand } from "../logic.js";
 // §12.1/§12.2 — doublons et complétude par Baustelle.
 import DokumentPruefung from "./DokumentPruefung.jsx";
 // 04.09.2026, S68 — la PRÜFUNG d'UNE pièce : stand + note + demande au porteur.
@@ -110,7 +110,11 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   const [textLaeuft, setTextLaeuft] = useState(false);
   const [textStandNr, setTextStandNr] = useState(0); // l'index de l'appareil a changé : relire
   const lz = useDatencenterLesung({ weeks, quellen: dz.quellen, einst: dz.einst, statusOverlay: dz.statusOverlay, stammdaten });
-  const eintraege = useMemo(() => (lz.lesung ? lz.lesung.eintraege : []), [lz.lesung]);
+  // R3.3 — DER SCHLEIER GILT AUCH FÜR DIE REGARDS. Die Lesung liest alle
+  // Quellen ohne Rolle ; « Dossiers », « Zu klären » und die Fiche zeigten so
+  // Lohnabrechnungen, AU und MA-Dokumente jeder Rolle (QM, Material, Statistik).
+  // Dieselbe Regel wie die Liste (`alleSichtbar`), kein zweiter Filter.
+  const eintraege = useMemo(() => nurSichtbareKategorien(lz.lesung ? lz.lesung.eintraege : [], drole), [lz.lesung, drole]);
   const zielName = useMemo(() => zielNamen({
     personen: (stammdaten && Array.isArray(stammdaten.mitarbeiter)) ? stammdaten.mitarbeiter : ((dz.quellen && dz.quellen.mitarbeiter) || []),
     weeks, fahrzeuge: dz.quellen && dz.quellen.fuhrpark && Array.isArray(dz.quellen.fuhrpark.fahrzeuge) ? dz.quellen.fuhrpark.fahrzeuge : [],
@@ -712,7 +716,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                           </>}
                           {/* 04.09.2026, ronde 7 — retirer le SUIVI lui-même
                               (G8 : `statusEntfernen` n'avait aucun écran). */}
-                          {d.bearbStatus && d.bearbStatus !== "neu" && <>
+                          {hatManuellenStand(d, dz.statusOverlay) && <>
                             {" "}
                             <button className="linkbtn del" data-testid={"stand-weg-" + d.id}
                               onClick={() => suiviEntfernen(d)}>

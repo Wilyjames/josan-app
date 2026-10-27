@@ -958,3 +958,16 @@ const AUTO_NAMEN = new Set(Object.values(AUTO_NAME));
 
 /** Ce nom est-il un mot de la maison, et non celui d'un fichier depose ? */
 export const istAutoName = (n) => AUTO_NAMEN.has(String(n == null ? "" : n).trim());
+
+/**
+ *  R3.3 — HAT DIESE ZEILE EINEN VON HAND GESETZTEN STAND ? « ✕ Stand
+ *  entfernen » erschien auch auf einem Stand, den die QUELLE ableitet (ein
+ *  akzeptiertes LN, eine genehmigte AU, ein ersetzter Lohnexport) : die Porte
+ *  fand nichts zu entfernen, die Ansicht meldete trotzdem « entfernt », und
+ *  Stand und Knopf blieben. Dieselben drei Adressen wie `statusEntfernen`.
+ */
+export function hatManuellenStand(d, overlay) {
+  if (!d || !overlay || typeof overlay !== "object") return false;
+  return [d.id, d.dateiId].filter(Boolean)
+    .some((id) => [id, "foto:" + id, "tankbeleg:" + id].some((k) => overlay[k]));
+}
