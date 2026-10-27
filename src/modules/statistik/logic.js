@@ -1342,6 +1342,9 @@ export function rentabilitaetJeBaustelle({
       basen: { tage: sTage.basis, umsatz: sUmsatz.basis, schichten: sSchichten.basis },
     },
     periode, ankerKey: periodenKey(ankerIso, periode),
+    // R3.3 : le tri voyage avec le résultat — `mitLohnkosten` change les
+    // Gewinne après coup et doit pouvoir retrier.
+    sortBy,
     // n°85 : la base des taux (€/Einsatztag, €/Einsatz) sort du moteur, pour
     // que l'inventaire vaille ses positions comme lui — et pas à zéro.
     basis: { einsatztag: basisTage, einsatz: basisEinsatz },
@@ -1451,6 +1454,17 @@ const CSV_SEAU_WORT = {
   buero: "Büro-Lohn (ohne Baustelle)", gemeinkosten: "Gemeinkosten / Leerstand (ohne Baustelle)",
   offen: "Nicht zugeordnet / ohne aktive Baustelle",
 };
+/** R3.3 — les seaux « ohne Baustelle » comme LIGNES d'export, aux colonnes de
+ *  la Rentabilität : la Summe les contient, les lignes doivent les porter
+ *  (CSV, PDF et Excel lisent ce même helper). */
+export function seauExportZeilen(res) {
+  return ((res && res.summe && res.summe.seaue) || []).map((x) => {
+    const b = +x.betrag || 0;
+    return { baustelle: CSV_SEAU_WORT[x.art] || x.art, art: x.art, erloes: 0,
+      lohn: CSV_LOHN_SEAUE.has(x.art) ? b : 0, kraftstoff: 0, material: 0, sonstige: 0,
+      pauschalUmlage: 0, kosten: b, gewinn: -b, marge: null };
+  });
+}
 /** Le CSV de la Rentabilität — mêmes colonnes que l'écran, total compris. */
 export function rentabilitaetCsv(res) {
   const kopf = ["Baustelle", "Kunde", "Erloes", "Lohn", "Kraftstoff", "Material",
@@ -1461,11 +1475,9 @@ export function rentabilitaetCsv(res) {
   const zeilen = (res && res.zeilen ? res.zeilen : []).map((r) => zeile(r, r.baustelle));
   // R3.3 : les seaux « ohne Baustelle » sont DANS la Summe (Kosten, et Lohn pour
   // ceux de la paie) — sans leur ligne, la colonne Kosten ne refaisait pas le total.
-  const seauZeilen = ((res && res.summe && res.summe.seaue) || []).map((x) => {
-    const b = +x.betrag || 0;
-    const lohn = CSV_LOHN_SEAUE.has(x.art) ? b : 0;
-    return [CSV_SEAU_WORT[x.art] || x.art, "", 0, lohn, 0, 0, 0, 0, b, -b, ""].map(csvFeld).join(";");
-  });
+  const seauZeilen = seauExportZeilen(res).map((z) =>
+    [z.baustelle, "", z.erloes, z.lohn, z.kraftstoff, z.material, z.sonstige, z.pauschalUmlage,
+      z.kosten, z.gewinn, ""].map(csvFeld).join(";"));
   // La somme du fichier est celle de l'écran — sinon l'export ne se vérifie pas.
   const summe = res && res.summe ? [zeile({ ...res.summe, kunde: "" }, "Summe")] : [];
   return [kopf.join(";"), ...zeilen, ...seauZeilen, ...summe].join("\r\n") + "\r\n";
