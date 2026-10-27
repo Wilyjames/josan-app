@@ -80,7 +80,7 @@ import { verbundenFuer } from "../lib/smart/verbunden.js";
 import VerbundenPanel from "../modules/smart/components/VerbundenPanel.jsx";
 import { urlaubsAnspruchStandard, vertragsAnspruch } from "../lib/vertrag.js";
 // S24 (KONF2) : `sperrGruendeText` — la phrase du motif vient de la règle.
-import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, urlaubKontoAnzeige, uebertragGueltig, belegteTageAusFakten, urlaubGenommenEffektiv, sperrGruendeText } from "../modules/verwaltung/logic.js"; import { mailAndererTraeger, kontoDerAdresse, einladungAnAlteAdresse } from "../modules/verwaltung/einladung.js";
+import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, urlaubKontoAnzeige, uebertragGueltig, belegteTageAusFakten, urlaubGenommenEffektiv, sperrGruendeText } from "../modules/verwaltung/logic.js"; import { mailGleich, mailAndererTraeger, kontoDerAdresse, einladungAnAlteAdresse } from "../modules/verwaltung/einladung.js";
 // 04.09.2026 — S86/S97 : `ausstehendeSchreibungen` / `ausstehendeFremdeKonten`
 // existaient depuis R24 et n'étaient importées par AUCUN écran de la Dispo :
 // la file hors ligne se DIT maintenant ici (compteur, déconnexion, comptes garés).
@@ -17692,7 +17692,7 @@ async function demoAdmin(body,sd){
     if(DEMO_GESENDET>=DEMO_VERSAND_LIMIT){
       const e=new Error("Das Versand-Limit für Einladungs-E-Mails ist erreicht. Die bereits verschickten Einladungen sind unterwegs; die übrigen bitte später erneut senden.");
       e.status=429;e.grund="versand_limit";throw e;}
-    DEMO_GESENDET++;
+    if(DEMO_KONTEN.some(p=>mailGleich(p.email,body.email))){const e=new Error("Für diese E-Mail besteht schon ein Konto — die Einladung lässt sich erneut senden statt ein zweites Konto anzulegen.");e.status=409;e.grund="konto_besteht";throw e;}DEMO_GESENDET++;
     DEMO_KONTEN=[...DEMO_KONTEN.filter(p=>!(body.mitarbeiter_id&&p.mitarbeiter_id===body.mitarbeiter_id&&!p.confirmed&&String(p.email||"").toLowerCase()!==String(body.email||"").trim().toLowerCase())),{id:"dk-"+uid(),email:body.email,role:body.role,drole:body.drole||null,mitarbeiter_id:body.mitarbeiter_id||null,aktiv:true,confirmed:false,created_at:""}];
     return{ok:true,delivery:"smtp_accepted"};}
   if(a==="reinvite"){
