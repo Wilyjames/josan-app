@@ -91,10 +91,7 @@ describe("V1 · V2 · U1/U2 · U3 — la garde est posée sur la même liste", (
     expect(S).toContain('{euroJePerson ? <span data-anker="ze-abr-euro"');
   });
   it("U1/U2 Finanzen : « PRO MITARBEITER » et la ligne CSV « Mitarbeiter »", () => {
-    // 27.10.2026 (liste des modules n°6, « Statistik seule ») — mis à jour 1:1 :
-    // les deux sont PARTIS de Kosten & Erlöse ; l'argent par personne vit au
-    // Lohn, le Gewinn dans la Statistik. Rien à masquer, donc plus de garde.
-    const S = lies("../legacy/App.jsx");
+    const S = lies("../legacy/App.jsx");   // 27.10.2026 (liste des modules n°6, « Statistik seule ») — mis à jour 1:1 : les deux sont PARTIS de Kosten & Erlöse ; l'argent par personne vit au Lohn, le Gewinn dans la Statistik
     expect(S).toContain("abschluss,drole,goto}){const kannStatistik=");
     expect(S).not.toContain('dump("Mitarbeiter",byMA)');
     expect(S).not.toContain("t={`PRO MITARBEITER");

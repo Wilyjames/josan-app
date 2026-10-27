@@ -10969,7 +10969,7 @@
      "porte": "fuhrparkRepository.fuehrerscheinSetzen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1044",
+     "zeile": "src/modules/fuhrpark/repository.js:1041",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "reposer la même fiche à l'identique rend la fiche existante : ni écriture, ni ligne de Verlauf",

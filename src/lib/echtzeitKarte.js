@@ -125,7 +125,7 @@ export const ECHTZEIT_KARTE = {
   "state:unterkunft_zahlungen": [["abschluss"],["durchfuehrung"],["fuhrpark"],["sonstige_antraege"],["statistik"],["unterkunft"],["verwaltung"]],
   "state:unterkunft_zuordnungen": [["abschluss"],["durchfuehrung"],["fuhrpark"],["kraftstoff"],["sonstige_antraege"],["statistik"],["unterkunft"],["verwaltung"]],
   "state:verf": [["abschluss"],["durchfuehrung"]],
-  "state:verwaltung": [["antraege"],["dateien"],["datencenter"],["dokumente"],["lohn"],["lohnkosten"],["nachweis"],["qualis"],["sonstige_antraege"],["statistik"],["verwaltung"]],
+  "state:verwaltung": [["antraege"],["dateien"],["datencenter"],["dokumente"],["fahrgemeinschaft"],["fuhrpark"],["kraftstoff"],["lohn"],["lohnkosten"],["nachweis"],["qualis"],["sonstige_antraege"],["statistik"],["verwaltung"]],
   "state:warueck": [["bestaetigung"],["ketten"],["kraftstoff"],["lohn"],["sonstige_antraege"],["unbestaetigt"]],
   "state:woerterbuch": [["smart"]],
   "state:zeitbefunde": [["dokumente"],["zeitbefund"]],
