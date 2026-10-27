@@ -154,38 +154,3 @@ export function mitWache(repo, wache, { nurLesen = [] } = {}) {
 //  ne décaler AUCUNE ligne citée (68, 77-81, 93).
 //  Banc : src/lib/__tests__/sim5-torwache-motif-uebersetzt.test.js.
 // ============================================================
-
-// ============================================================
-//  27.10.2026 · Release 3.1 — DEMANDER AVANT D'ESSAYER, SANS TRACE.
-//
-//  Mesuré sur staging (smoke 16 profils) : ouvrir un écran ÉCRIVAIT. Les
-//  automatismes (planFolger, présence du plan) et l'écran qui demande s'il
-//  doit montrer un bouton passaient par `torWache`, qui consigne CHAQUE refus
-//  (`zugriff_verweigert`) — 93 lignes en quelques minutes pour un
-//  Projektmanager, une boucle, et le Verlauf noyé. Un refus mérite sa trace
-//  quand quelqu'un TENTE d'écrire ; savoir d'avance qu'on ne le peut pas
-//  n'est pas une tentative. `torDarf` pose LA MÊME question (mêmes `ohneWache`,
-//  même `je`, même matrice et même surcharge, même silence hors session et
-//  devant « mitarbeiter ») et ne laisse aucune trace. `torWache` reste la
-//  porte : qui écrit sans avoir demandé est refusé et consigné comme avant.
-// ============================================================
-export function torDarf(bereich, porte = null, { ohneWache = [], je = null } = {}) {
-  if (porte != null && ohneWache.includes(porte)) return true;
-  const b = (je && porte != null && je[porte]) || bereich;
-  const a = verlaufAkteur();
-  const drole = a && a.drole ? String(a.drole).trim() : "";
-  if (!drole || !istProfil(drole)) return true;
-  return !!darfSchreiben(b, drole, schreibRechteAktuell());
-}
-
-/** Le mot du refus (comme `torWache`), SANS trace — pour un écran qui le
- *  montre en lecture seule. `null` quand la porte laisse passer. */
-export function torGrundStill(bereich, porte = null, opt = {}) {
-  if (torDarf(bereich, porte, opt)) return null;
-  const b = (opt.je && porte != null && opt.je[porte]) || bereich;
-  const a = verlaufAkteur();
-  const drole = String((a && a.drole) || "").trim();
-  const label = (SCHREIB_BEREICHE[b] && SCHREIB_BEREICHE[b].label) || b;
-  return tt("Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben")
-    .replace("{rolle}", DROLE_LABEL[drole] || drole).replace("{bereich}", label);
-}

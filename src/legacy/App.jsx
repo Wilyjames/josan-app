@@ -357,7 +357,7 @@ import PhaseCTor from "../modules/phasec/PhaseCTor.jsx";
 // SECTION 4A · 29.09.2026 (clause 219) — les deux compteurs de la phase C :
 // les documents dont une mention obligatoire reste à compléter, et les
 // clients dont le LNW-Typ n'est pas réglé.
-import { dokumentAblage, DOKUMENTE_QK, DOKUMENTE_KEY, DOKUMENTE_ZAEHLEN } from "../lib/dokument/ablage.js"; import { torDarf } from "../lib/torwache.js";   // 27.10.2026 · Release 3.1 : demander sans trace (présence du plan)
+import { dokumentAblage, DOKUMENTE_QK, DOKUMENTE_KEY, DOKUMENTE_ZAEHLEN } from "../lib/dokument/ablage.js";
 import { offenePflicht } from "../lib/dokument/objekt.js";
 import { kundenStammVon, normKunde } from "../lib/kunden.js";
 // PHASE S · 30.09.2026 (clause 231) — la MÊME règle que celle que `packWeek`
@@ -7054,13 +7054,13 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const[planPraesenz,setPlanPraesenz]=useState(null);
   const offenerKasten=openBi!=null&&week&&week.blocks[openBi]
     ?((week.blocks[openBi].titles||[]).find(Boolean)||""):"";
-  const weekTag=week&&week.tag;const praesenzDarf=torDarf("plan","praesenzSetzen");
+  const weekTag=week&&week.tag;
   useEffect(()=>{
     if(!weekTag)return undefined;
     let lebt=true;
     const schlag=async()=>{
       try{
-        if(praesenzDarf)await planungRepository.praesenzSetzen(weekTag,offenerKasten);   // 27.10.2026 · Release 3.1 : sans droit « plan », la présence se LIT, elle ne s'écrit pas (sinon un refus consigné toutes les 30 s)
+        await planungRepository.praesenzSetzen(weekTag,offenerKasten);
         const liste=await planungRepository.praesenzLesen(weekTag);
         if(lebt)setPlanPraesenz(Array.isArray(liste)?liste:[]);
       }catch(e){/* best-effort : la présence ne fait jamais échouer le plan */
@@ -7070,12 +7070,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // Le départ, deux fois : au démontage (changement de semaine, sortie de
     // l'écran) et à `pagehide` (fermeture, rechargement, retour arrière).
     // Sans lui, la pastille du collègue survit jusqu'au TTL.
-    const weg=()=>{if(praesenzDarf)planungRepository.praesenzVerlassen(weekTag).catch(()=>{});};
+    const weg=()=>{planungRepository.praesenzVerlassen(weekTag).catch(()=>{});};
     if(typeof window!=="undefined")window.addEventListener("pagehide",weg);
     return()=>{lebt=false;clearInterval(t);
       if(typeof window!=="undefined")window.removeEventListener("pagehide",weg);
       weg();};
-  },[weekTag,offenerKasten,praesenzDarf]);
+  },[weekTag,offenerKasten]);
   // La question posée par la miniature avant de supprimer une Schicht
   // (Wortlaut 25.07, 28) — null tant que personne ne demande rien.
   const[loeschFrage,setLoeschFrage]=useState(null);

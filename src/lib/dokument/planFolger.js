@@ -151,15 +151,6 @@ export async function planFolgen(data, { ablage, von = "Disposition" } = {}) {
     // 516 : ce qui est né avec une Pflichtangabe ouverte, et sur quel gabarit.
     offen: [], vorgabe: { standard: [], name: [] } };
   if (!ablage || typeof ablage.nachfuehren !== "function") return { ...bilanz, nichtGemessen: true };
-  // 27.10.2026 · Release 3.1 — SANS DROIT, ON NE FRAPPE PAS À LA PORTE. La
-  // porte le dit sans trace (NACHFUEHREN_DARF) ; un profil en lecture seule
-  // lit, il ne déclenche ni refus, ni trace, ni nouveau passage.
-  const darf = ablage[PLANFOLGER_DARF];
-  if (typeof darf === "function") {
-    let ja = true;
-    try { ja = darf.call(ablage) !== false; } catch { ja = true; }
-    if (!ja) return { ...bilanz, ohneRecht: true };
-  }
   const weeks = data && Array.isArray(data.weeks) ? data.weeks : null;
   if (!weeks || !weeks.length) return { ...bilanz, nichtGemessen: true };
   const zaehle = (ziel, r, was) => {
@@ -227,7 +218,6 @@ export async function planFolgen(data, { ablage, von = "Disposition" } = {}) {
 /** 26.10.2026 · perf WP2 — les clés que `dokumentAblage` porte hors de ses
  *  portes énumérées (ablage.js, `Symbol.for` : aucun import ici). */
 const PLANFOLGER_ABGLEICH = Symbol.for("josan.dokumentAblage.nachfuehrenAbgleich");
-const PLANFOLGER_DARF = Symbol.for("josan.dokumentAblage.nachfuehrenDarf");
 const PLANFOLGER_KATALOG_STAND = Symbol.for("josan.dokumentAblage.katalogStand");
 
 /** Empreinte 53 bits (cyrb53) d'une chaîne : comparer deux passages sans
