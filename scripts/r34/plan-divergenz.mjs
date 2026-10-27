@@ -22,6 +22,7 @@ import { planTabellenSaetze } from "../dispo/plan-tabellen.mjs";
 
 const argOf = (n) => { const a = process.argv.slice(2).find((x) => x.startsWith(`--${n}=`)); return a ? a.slice(n.length + 3) : (process.argv.includes("--" + n) ? process.argv[process.argv.indexOf("--" + n) + 1] : ""); };
 const welt = argOf("welt");
+const TUER = { prod: "production", production: "production", staging: "staging" }[welt];   // sql-mondes.mjs kennt production|staging
 const NAMEN = process.argv.includes("--namen");
 const titel = (w) => new Set((w && w.blocks || []).map((b) => String((b.titles || []).find(Boolean) || "").trim()).filter(Boolean));
 
@@ -41,21 +42,22 @@ export function wochenUrteil(kvRoh, tabRoh) {
 }
 
 async function main() {
-  if (!["prod", "staging"].includes(welt)) { console.error("--welt=prod|staging"); process.exit(2); }
-  const akteur = ((await sql(welt, planTabellenSaetze("", {}, "-").akteur)) || [])[0];
+  if (!TUER) { console.error("--welt=prod|production|staging"); process.exit(2); }
+  const akteur = ((await sql(TUER, planTabellenSaetze("", {}, "-").akteur)) || [])[0];
   if (!akteur) { console.error("kein Profil mit drole master — plan_woche_lesen braucht plan.select"); process.exit(2); }
-  const kv = await sql(welt, "select key, value from public.app_state where key like 'plan:week:%' order by key");
-  const tabTags = await sql(welt, "select tag from public.plan_wochen where deleted_at is null and kopf is not null");
+  const kv = await sql(TUER, "select key, value from public.app_state where key like 'plan:week:%' order by key");
+  const tabTags = await sql(TUER, "select tag from public.plan_wochen where deleted_at is null and kopf is not null");
   const tags = [...new Set([...kv.map((z) => z.key.slice(10)), ...tabTags.map((z) => z.tag)])].sort();
   const kvJe = new Map(kv.map((z) => [z.key.slice(10), typeof z.value === "string" ? JSON.parse(z.value) : z.value]));
-  const aus = [];
+  const aus = []; const leer = [];
   for (const tag of tags) {
-    const r = ((await sql(welt, planTabellenSaetze(tag, {}, akteur.id).lesen)) || [])[0];
+    const r = ((await sql(TUER, planTabellenSaetze(tag, {}, akteur.id).lesen)) || [])[0];
     const j = r && (typeof r.r === "string" ? JSON.parse(r.r) : r.r);
     const u = wochenUrteil(kvJe.get(tag) || null, j && j.woche);
-    if (u) aus.push({ tag, ...u });
+    if (u && u.grund === "leer_nur_kv") leer.push(tag);   // leere Woche nur im KV: die Tabellen kennen nur Wochen mit Schichten — kein Abdriften
+    else if (u) aus.push({ tag, ...u });
   }
-  console.log(`Wochen geprüft: ${tags.length} · abweichend: ${aus.length}`);
+  console.log(`Wochen geprüft: ${tags.length} · abweichend: ${aus.length} · leer nur im KV (kein Abdriften): ${leer.length}${leer.length ? " (" + leer.join(", ") + ")" : ""}`);
   for (const x of aus) console.log(`  ${x.tag} | ${x.grund} | Kästen KV ${x.kv} / Tabellen ${x.tab} | nur KV ${x.nurKv.length}${NAMEN && x.nurKv.length ? " (" + x.nurKv.join(", ") + ")" : ""} | nur Tabellen ${x.nurTab.length}${NAMEN && x.nurTab.length ? " (" + x.nurTab.join(", ") + ")" : ""}`);
   if (argOf("json")) writeFileSync(argOf("json"), JSON.stringify({ welt, am: new Date().toISOString(), geprueft: tags.length,
     abweichend: aus.map((x) => (NAMEN ? x : { ...x, nurKv: x.nurKv.length, nurTab: x.nurTab.length })) }, null, 1));
