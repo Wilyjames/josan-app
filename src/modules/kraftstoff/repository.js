@@ -49,7 +49,7 @@ import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark
 // neuf : ce module importe déjà `fuhrpark/repository.js`, qui importe déjà
 // `fuhrpark/logic.js`.
 import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../fuhrpark/logic.js";
-import { rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, verbuchteBelegDifferenz } from "./logic.js";
+import { rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, verbuchteBelegDifferenz } from "./logic.js"; import { zuordnungAendern } from "./tankbelegZuordnungSchreiben.js"; // 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file
 import { belegverlustPruefung } from "./plausibilitaet.js";
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
@@ -192,7 +192,7 @@ async function belegAutoZuordnen(beleg, anfrage, akteur) {
       // dans aucun calcul — elle attend une décision.
       automatisch: true, status: "vorschlag",
     };
-    await sSet(TANKBELEG_ZUORDNUNG_KEY, { ...(z || {}), [beleg.id]: rec });
+    const w = await zuordnungAendern(beleg.id, (alt) => (alt ? undefined : rec)); if (!w.geschrieben) return null; // 27.10.2026 (audit, défaut 8) : « déjà rangé » se juge sur la carte RELUE dans la file de la clé — le geste humain simultané gagne
     return rec;
   } catch (e) { console.warn("[kraftstoff] Auto-Zuordnung", e); return null; }
 }
@@ -769,7 +769,7 @@ const kv = {
       return parts.length >= 2 ? { baustelleKey: `${parts[0]}|${parts[1]}`, baustelle: b.baustelle || "" } : null;
     }).filter(Boolean);
     if (ziele.length) {
-      const Z = await sGet(TB_ZUORDNUNG_KEY, {});
+      // 27.10.2026 (audit, défaut 8) : plus de lecture de toute la carte ici — `zuordnungAendern` la relit dans sa file.
       const note = [clean(trajektReal), ziele.length > 1 ? `${ziele.length} Baustellen` : ""].filter(Boolean).join(" · ");
       // ------------------------------------------------------------
       //  06.09.2026 — S51, CONFIRMATION KONF2 : LA SEULE ZUORDNUNG SANS NOM.
@@ -790,7 +790,7 @@ const kv = {
       //  `maName` du volet) ; à défaut, la qualité de l'auteur.
       // ------------------------------------------------------------
       const antragsteller = clean((S.anfragen.find((x) => x.id === tx.anfrageId) || {}).name) || "Mitarbeiter";
-      await sSet(TB_ZUORDNUNG_KEY, { ...Z, [beleg.id]: { ziele, note, modus: "manuell", von: antragsteller, ts: jetzt } });
+      await zuordnungAendern(beleg.id, () => ({ ziele, note, modus: "manuell", von: antragsteller, ts: jetzt })); // 27.10.2026 (audit, défaut 8)
     }
     // §11.1 — LE BELEG EST LÀ : la relance « Tankbeleg fehlt » n'a plus
     // d'objet. Elle se retire au lieu d'attendre que le Mitarbeiter la
@@ -1041,9 +1041,9 @@ const kv = {
     try {
       const korbZ = alt.zuordnungPapierkorb;
       if (korbZ && typeof korbZ === "object") {
-        const z = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
-        if (!(z && z[belegId])) {
-          await sSet(TANKBELEG_ZUORDNUNG_KEY, { ...(z || {}), [belegId]: korbZ });
+        const w = await zuordnungAendern(belegId, (alt) => (alt ? undefined : korbZ)); // 27.10.2026 (audit, défaut 8) : « sauf si un humain en a écrit un autre » se juge dans la file de la clé
+        if (w.geschrieben) {
+          // (l'attribution photographiée est rendue, sur la carte relue)
           zuordnungZurueck = true;
           // Le sidecar a son propre lecteur : sans ce réveil, les Kosten du
           // Baustellenkasten restent à leur ancien total jusqu'au rechargement.
@@ -2079,12 +2079,12 @@ const kv = {
     });
     let zuordnungAufgehoben = false;
     try {
-      const z = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
-      const rec = z && z[belegId];
-      if (rec && rec.automatisch && rec.status === "vorschlag") {
-        const rest = { ...z };
-        delete rest[belegId];
-        await sSet(TANKBELEG_ZUORDNUNG_KEY, rest);
+      const w = await zuordnungAendern(belegId, (rec) => (rec && rec.automatisch && rec.status === "vorschlag" ? null : undefined)); // 27.10.2026 (audit, défaut 8) : la proposition sort dans la file de la clé, jugée sur la carte relue
+      // — et elle seule : les attributions posées entre-temps par le LN restent.
+      if (w.geschrieben) {
+        // (l'écriture vit dans `zuordnungAendern`,
+        //  trois lignes plus haut :
+        //  plus de réécriture de toute la carte)
         zuordnungAufgehoben = true;
       }
     } catch (e) { console.warn("[kraftstoff] Zuordnung aufheben", e); }

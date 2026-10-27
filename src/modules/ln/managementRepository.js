@@ -1117,7 +1117,7 @@ const _lnManagementRepositoryRoh = {
     const rec = { ...alt, status: "freigegeben",
       ...(sauber(alt.note) ? { noteVorher: alt.note } : {}),
       freigegebenVon: akteur || null, freigegebenAm: new Date().toISOString() };
-    await sSet(TANKBELEG_ZUORDNUNG_KEY, { ...(z || {}), [belegId]: rec });
+    const w = await zuordnungAendern(belegId, (frisch) => (frisch && frisch.automatisch && frisch.status !== "freigegeben" ? { ...frisch, status: "freigegeben", ...(sauber(frisch.note) ? { noteVorher: frisch.note } : {}), freigegebenVon: rec.freigegebenVon, freigegebenAm: rec.freigegebenAm } : undefined)); if (!w.geschrieben) { if (!w.rec) throw new Error("Zuordnung nicht gefunden"); return w.rec; } // 27.10.2026 (audit, défaut 8) : relu dans la file de la clé — une proposition libérée ou retirée entre-temps ne se relibère pas
     await logEreignis({ aktion: "tankbeleg_zuordnung_freigegeben", akteur, ref: belegId,
       details: { baustelle: alt.baustelle, art: "tankbeleg" } });
     // 17.09.2026 (Gate Sweep ⑩) — LA LIBÉRATION A UN LECTEUR. Tant qu'une
@@ -1149,9 +1149,9 @@ const _lnManagementRepositoryRoh = {
     const z = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
     const alt = (z || {})[belegId];
     if (!alt || !alt.automatisch || alt.status === "freigegeben") return null;
-    const neu = { ...(z || {}) };
-    delete neu[belegId];
-    await sSet(TANKBELEG_ZUORDNUNG_KEY, neu);
+    const w = await zuordnungAendern(belegId, (frisch) => (frisch && frisch.automatisch && frisch.status !== "freigegeben" ? null : undefined)); // 27.10.2026 (audit, défaut 8) : retirée dans la file de la clé, sur l'état relu
+    if (!w.geschrieben) return null;
+    // (les autres attributions sont celles qu'on vient de relire : aucune n'est effacée)
     await logEreignis({ aktion: "tankbeleg_zuordnung_verworfen", akteur, ref: belegId,
       grund: sauber(grund), details: { baustelle: alt.baustelle, art: "tankbeleg" } });
     try { queryClient.invalidateQueries({ queryKey: ["ln"] }); } catch { /* hors React */ }
@@ -1169,8 +1169,8 @@ const _lnManagementRepositoryRoh = {
     // Un geste humain EST la décision : il vaut tout de suite, sans libération.
     const rec = { baustelleKey, baustelle: baustelle || "", note: note || "",
       von: akteur || "LN-Management", ts: new Date().toISOString() };
-    const neu = { ...(z || {}), [belegId]: rec };
-    await sSet(TANKBELEG_ZUORDNUNG_KEY, neu);
+    const { zuordnung: neu } = await zuordnungAendern(belegId, () => rec); // 27.10.2026 (audit, défaut 8) : seule l'entrée de CE Beleg s'écrit, sur la carte relue dans sa file
+    // (l'écriture vit dans `zuordnungAendern`, une ligne plus haut)
     // 24.09.2026 (bloc BE, relecture des droits) — POSER, C EST AUSSI
     // REMPLACER, ET SANS GRUND. La porte ecrase ce que le Beleg portait :
     //  · une proposition de la machine (`belegAutoZuordnen`, automatisch +
@@ -1225,8 +1225,8 @@ const _lnManagementRepositoryRoh = {
       zr_von: zrVon || null, zr_bis: zrBis || null,
       von: akteur || "LN-Management", ts: new Date().toISOString(),
     };
-    const neu = { ...(z || {}), [belegId]: rec };
-    await sSet(TANKBELEG_ZUORDNUNG_KEY, neu);
+    const { zuordnung: neu } = await zuordnungAendern(belegId, () => rec); // 27.10.2026 (audit, défaut 8) : même file, même relecture que `tankbelegZuordnen`
+    // (l'écriture vit dans `zuordnungAendern`, une ligne plus haut)
     await logEreignis({ aktion: modus === "anr" ? "tankbeleg_anr_zugeordnet" : "tankbeleg_zeitraum_zugeordnet",
       akteur, ref: belegId, details: { anzahl: ziele.length, baustellen: ziele.map((x) => x.baustelle),
         anr: anr || null, von: zrVon || null, bis: zrBis || null, art: "tankbeleg" } });
@@ -1244,9 +1244,9 @@ const _lnManagementRepositoryRoh = {
     // 17.09.2026 (Gate Sweep ⑦) — rien à défaire deux fois : si l'attribution
     // n'existe plus, le second clic repart sans écrire ni tracer.
     if (!(z || {})[belegId]) return { zuordnung: z || {} };
-    const neu = { ...(z || {}) };
-    delete neu[belegId];
-    await sSet(TANKBELEG_ZUORDNUNG_KEY, neu);
+    const { zuordnung: neu } = await zuordnungAendern(belegId, (frisch) => (frisch ? null : undefined)); // 27.10.2026 (audit, défaut 8) : retirée dans la file de la clé, sur l'état relu
+    // (les autres attributions sont celles qu'on vient de relire :
+    //  une pose simultanée du Kraftstoff n'est plus effacée)
     await logEreignis({ aktion: "tankbeleg_aufgehoben", akteur, ref: belegId,
       grund: sauber(grund), details: { baustelle, art: "tankbeleg" } });
     try { queryClient.invalidateQueries({ queryKey: TANKBELEG_ZUORDNUNG_QK }); } catch { /* hors React */ }
@@ -1494,4 +1494,33 @@ async function seedVerlaufEinmal() {
     await sSet(EVENTLOG_KEY, neu);
     try { queryClient.invalidateQueries({ queryKey: ["eventlog"] }); } catch { /* hors React */ }
   } catch (e) { console.warn("[ln-mgmt] seed verlauf", e); }
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 · AUDIT KRAFTSTOFF (défaut 8) — LA CARTE DES ATTRIBUTIONS
+//  S'ÉCRIT DANS SA PROPRE FILE. Les portes Tankbeleg de ce repository
+//  tournent dans la file `state:ln` ; le Kraftstoff écrit la même clé
+//  `state:tankbelegzuordnung` depuis la file `state:fuelreq`. Chacun
+//  réécrivait la carte ENTIÈRE lue avant l'attente réseau : l'écriture de
+//  l'autre disparaissait. Ici, la lecture-modification-écriture passe par
+//  `sSeriell(TANKBELEG_ZUORDNUNG_KEY)` et RELIT à l'intérieur ; `fn` reçoit
+//  l'attribution actuelle du Beleg (ou `null`) et rend la nouvelle, `null`
+//  pour la retirer, `undefined` pour ne rien écrire.
+//  MÊME CONTRAT, MOT POUR MOT, que `kraftstoff/tankbelegZuordnungSchreiben.js`
+//  (le Kraftstoff ne peut pas importer ce fichier : cycle). La copie vit ici
+//  pour que l'écriture se LISE dans ce fichier, comme les autres écritures
+//  de ses portes. Pas d'interblocage : cette file n'attend personne.
+// ------------------------------------------------------------
+async function zuordnungAendern(belegId, fn) {
+  return sSeriell(TANKBELEG_ZUORDNUNG_KEY, async () => {
+    const roh = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
+    const z = { ...(roh && typeof roh === "object" && !Array.isArray(roh) ? roh : {}) };
+    const alt = z[belegId] === undefined ? null : z[belegId];
+    const neu = fn(alt);
+    if (neu === undefined) return { geschrieben: false, zuordnung: z, rec: alt };
+    if (neu === null) delete z[belegId];
+    else z[belegId] = neu;
+    await sSet(TANKBELEG_ZUORDNUNG_KEY, z);
+    return { geschrieben: true, zuordnung: z, rec: neu };
+  });
 }
