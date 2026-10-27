@@ -13,6 +13,7 @@ import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
 // 05.09.2026 · S54 — la carte encaisse par la porte qui COMPTE : quand une
 // échéance (§5D) tient le mois, le versement entre par elle.
 import { unterkunftRepository, unterkunftZahlungRepository } from "../repository.js";
+import { unterkunftMitVertragAnlegen } from "../anlegenMitVertrag.js";
 import { unterkunftZuordnen } from "../../../lib/befehle.metier.js";
 // 03.09.2026, agents (R13 · batterie V10, axe A1) — LA MATRICE D'ECRITURE,
 // lue par l'ECRAN et non plus seulement par UNE commande sur six.
@@ -62,7 +63,7 @@ const neuerZahlungsRuf = () => "r-uk-zahlung-" + Math.random().toString(36).slic
 
 import { belegungAm, auslastungAm, kostenJeKopf, koepfeAm, zahlungsStand,
   unterkunftStatus, UNTERKUNFT_STATUS, UNTERKUNFT_TYPEN, kapazitaetsBilanz,
-  belegungsAnzeige, monatsKostenAm, vertragsZeitraum,
+  belegungsAnzeige, monatsKostenAm, mieteAnzeige, vertragsZeitraum,
   // 04.09.2026, ronde ABC — décision C1 : les lits nommés (B1…Bn par défaut).
   bettenNamen,
   // 05.09.2026 · S98 — la colonne 🛏 lit le conflit de la MÊME autorité que
@@ -245,9 +246,10 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
 
   const anlegen = async () => {
     try {
-      await unterkunftRepository.anlegen(form, akteur);
+      // R34 · U4 : la maison ET son bail, quand la fiche en décrit un.
+      const { vertrag } = await unterkunftMitVertragAnlegen(form, akteur);
       setForm(FORM_LEER);
-      toast && toast(tt("Unterkunft angelegt ✓"));
+      toast && toast(tt("Unterkunft angelegt ✓") + (vertrag ? " · " + tt("Vertrag angelegt ✓") : ""));
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const belegen = async () => {
@@ -412,7 +414,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
           const bilanz = kapazitaetsBilanz(u, zuordnungen, heute());
           // n°99 : la SEULE source de la façon de dire une occupation.
           const anzeige = belegungsAnzeige(u, zuordnungen, heute(), belegt.length);
-          const miete = monatsKostenAm(u, vertraege, heute());
+          const miete = monatsKostenAm(u, vertraege, heute()); const mieteKuenftig = mieteAnzeige(u, vertraege, heute());
           // n°253 : la puce « 📄 Vertrag » recopiait les champs de la FICHE
           // pendant que le loyer juste au-dessus venait du CONTRAT. Mesuré à
           // l'écran : « 1,00 €/MONAT » sur la même carte que « 📄 Vertrag
@@ -452,10 +454,13 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                     Zéro tête ⇒ un tiret — la même honnêteté que
                     `unterkunftImpakt`, qui rend déjà `jeKopf: null`, et que le
                     repérage, qui dit « 800,00 €/Monat für niemanden ». */}
-                {miete > 0 && <span className="wchip blue">
+                {miete > 0 && <span className="wchip blue" data-anker="unterkunft.haeuser.karte.miete">
                   {euro(miete)}/{tt("Monat")} · {koepfeAm(u, heute(), zuordnungen) > 0
                     ? <>{euro(kostenJeKopf(u, heute(), zuordnungen, vertraege))} {tt("je Kopf")}</>
                     : "—"}</span>}
+                {/* R34 · U3 — le loyer convenu qui ne court pas encore se DIT. */}
+                {!(miete > 0) && mieteKuenftig && <span className="wchip slate" data-anker="unterkunft.haeuser.karte.miete">
+                  {euro(mieteKuenftig.betrag)}/{tt("Monat")}{mieteKuenftig.ab ? ` · ${tt("ab")} ${mieteKuenftig.ab}` : ""}</span>}
                 {stand.summeOffen > 0 && <span className="wchip red">
                   {euro(stand.summeOffen)} {tt("Miete offen")}</span>}
               </div>

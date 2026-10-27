@@ -1974,3 +1974,30 @@ export function kuendigungsEmpfehlung(u, zuordnungen = [], vertraege = [],
       + (unnoetigKosten > 0 ? ` · sonst ${euro(unnoetigKosten)} unnötig` : "")
       + (verpasst ? " — Frist bereits verstrichen" : "") };
 }
+
+// ============================================================
+//  R34 · U3 (Écran-Test, 27.10) — « 600 €/Monat gespeichert (sichtbar unter
+//  „Ändern“), aber NICHT auf der Hauskarte ». La carte lisait le loyer
+//  d'AUJOURD'HUI (`monatsKostenAm`, n°150 : hors de sa vie une maison ne
+//  coûte rien) : un bail qui commence en novembre valait 0 le 27.10, et la
+//  pastille se taisait. Le coût du jour reste 0 — c'est juste pour les
+//  alertes — mais la carte DIT le loyer convenu, et depuis quand il court.
+// ============================================================
+/** `{ betrag, ab }` : le loyer à afficher sur la carte. `ab` = null quand il
+ *  court déjà, sinon le premier jour où il courra. `null` sans loyer connu. */
+export function mieteAnzeige(u, vertraege = null, datum = new Date()) {
+  const heute = tag(datum);
+  const jetzt = monatsKostenAm(u, vertraege, heute);
+  if (jetzt > 0) return { betrag: jetzt, ab: null };
+  const kuenftig = (vertraege || []).filter((v) => v && v.unterkunftId === (u && u.id)
+    && !vertragStorniert(v) && tag(v.von) && tag(v.von) > heute)
+    .sort((a, b) => tag(a.von).localeCompare(tag(b.von)))[0];
+  if (kuenftig) {
+    const b = R2((+kuenftig.betrag || 0) + (+kuenftig.nebenkosten || 0));
+    if (b > 0) return { betrag: b, ab: tag(kuenftig.von) };
+  }
+  const legacy = R2(+(u && u.kostenMonat) || 0);
+  if (legacy <= 0) return null;
+  const ab = tag(u && u.vertragsBeginn) || (aktivAb(u) ? `${aktivAb(u)}-01` : "");
+  return { betrag: legacy, ab: ab && ab > heute ? ab : null };
+}

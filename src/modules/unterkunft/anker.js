@@ -161,6 +161,7 @@ export const UNTERKUNFT_HAEUSER_ANKER = Object.freeze([
   // d'écrire (A1, 03.09) : leur absence est un FAIT à mesurer, pas un manque.
   "unterkunft.haeuser.karte.aendern", // ✏️ corriger ce qui a été saisi (n°176)
   "unterkunft.haeuser.karte.einquartieren", // + loger quelqu'un
+  "unterkunft.haeuser.karte.miete", // R34 · U3 : le loyer convenu, et depuis quand
   "unterkunft.haeuser.karte.zahlung", // 💶 saisir un paiement (propose le RESTE, S54)
   "unterkunft.haeuser.karte.km", // 🌍 calculer la distance au chantier
   "unterkunft.haeuser.karte.status", // le statut se DÉCIDE (concept §5A)
