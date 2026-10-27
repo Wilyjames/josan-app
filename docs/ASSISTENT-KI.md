@@ -2,7 +2,7 @@
 
 Stand 27.10.2026. Entscheidung des Inhabers: **Cloudflare Workers AI** (kostenlos, auf dem vorhandenen Cloudflare-Konto). Die KI **antwortet und schlägt vor**, der Nutzer bestätigt.
 
-Mistral war zuerst gewählt, hatte für den Inhaber aber keinen kostenlosen Plan.
+Mistral war zuerst gewählt, hatte für den Inhaber aber keinen kostenlosen Plan. Gemessen am 27.10.2026 in der Mistral-Konsole: „Deine Organisation nutzt den Free-Plan. Upgrade, um deine API Keys zu aktivieren“, und der Plan „Experiment“ stand nicht mehr zur Wahl.
 
 ## Was die KI tut und was nicht
 
@@ -47,7 +47,7 @@ Die Entscheidung 56 („keine Daten verlassen das Haus“) gilt weiter für alle
    Optional: `KI_MODELL` (Standard `@cf/meta/llama-3.3-70b-instruct-fp8-fast`).
 4. Die Edge Function `assistent-ki` ausrollen. Das übernimmt der Deploy-Agent nach grüner Suite.
 
-Ohne die beiden Secrets antwortet die Funktion mit `503 KI nicht eingerichtet`. Die App schaltet die KI dann für die Sitzung ab, und der Assistent arbeitet wie bisher.
+Fehlt eines der beiden Secrets, oder hat die Account-ID nicht die Form von 32 Hex-Zeichen, antwortet die Funktion mit `503 KI nicht eingerichtet`. Die App schaltet die KI dann für die Sitzung ab, und der Assistent arbeitet wie bisher.
 
 ## Kosten und Grenzen
 

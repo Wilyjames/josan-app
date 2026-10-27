@@ -120,4 +120,11 @@ describe("⑥ le Faktenraum reste sans réseau", () => {
     expect(fn, "le jeton de déploiement n'est jamais celui de l'IA").not.toContain('Deno.env.get("CLOUDFLARE_API_TOKEN")');
     expect(fn).not.toMatch(/console\.(log|info)\([^)]*frage/);
   });
+  it("le compte passe par sa forme AVANT l'appel, et la phrase rendue ne se journalise pas non plus", () => {
+    const fn = fs.readFileSync(path.resolve(process.cwd(), "supabase/functions/assistent-ki/index.ts"), "utf8");
+    // Le compte entre dans le CHEMIN de l'appel : sa forme se juge avant, pas après.
+    expect(fn, "la forme du compte est jugée avant que le compte entre dans l'URL")
+      .toMatch(/\/\^\[0-9a-f\]\{32\}\$\/i\.test\(KONTO\)[\s\S]*api\.cloudflare\.com/);
+    expect(fn, "la réponse du modèle ne se journalise pas non plus").not.toMatch(/console\.(log|info|warn|error)\([^)]*satz/);
+  });
 });
