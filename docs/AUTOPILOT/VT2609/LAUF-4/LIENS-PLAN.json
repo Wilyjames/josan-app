@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-27T08:09:34.357Z",
+ "erzeugtAm": "2026-10-27T08:32:54.249Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -24,16 +24,16 @@
   ]
  },
  "summe": {
-  "liens": 2656,
+  "liens": 2660,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 7374,
   "gestesPorteurs": 5471,
-  "liensOuverts": 2656,
+  "liensOuverts": 2660,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
-  "portesEcriture": 527,
+  "portesEcriture": 528,
   "chaines": 17,
   "portesCiteesInconnues": 38,
   "lectures": 13445,
@@ -9604,36 +9604,33 @@
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-11-26|mitarbeiter|antrag-gespraech|M02#v3",
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-11-26|mitarbeiter|antrag-urlaub|M02#v3",
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-11-26|mitarbeiter|chat-antwort|M07-B06#v3",
@@ -9838,12 +9835,11 @@
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-11-26|mitarbeiter|schicht-bestaetigen|M01-B05-1300#v3",
@@ -10334,6 +10330,7 @@
      "tor": "abwesenheitTor.entscheiden",
      "akteur": "teamleiter",
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -10506,12 +10503,11 @@
      "tor": "abwesenheitTor.erfassen",
      "akteur": "verwaltung",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-11-26|verwaltung|funktion|verwaltung-dokument-entfernen-retour#v3",
@@ -10648,6 +10644,10 @@
     "abschlussRepository.oeffnen>lokal:verlauf:offen",
     "abschlussRepository.oeffnen>tabelle:event_log",
     "abschlussRepository.oeffnen>tabelle:notifications",
+    "abwesenheitTor.erfassen>kv:state:antraege",
+    "abwesenheitTor.erfassen>kv:state:eventlog",
+    "abwesenheitTor.erfassen>lokal:verlauf:offen",
+    "abwesenheitTor.erfassen>tabelle:event_log",
     "anschlaegeRepository.aendern>kv:state:anschlaege",
     "anschlaegeRepository.aendern>kv:state:eventlog",
     "anschlaegeRepository.aendern>lokal:verlauf:offen",
@@ -15775,6 +15775,7 @@
      "kette": "T5",
      "glied": 5,
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -16473,12 +16474,11 @@
      "kette": "T5",
      "glied": 1,
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-11-27|mitarbeiter|anfrage-wiederholt|nr20#v3",
@@ -16499,12 +16499,11 @@
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-11-27|mitarbeiter|chat-antwort|M07-B06#v3",
@@ -16606,12 +16605,11 @@
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-11-27|mitarbeiter|funktion|mitarbeiter-kraftstoff-anfrage#v3",
@@ -16648,24 +16646,22 @@
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-11-27|mitarbeiter|funktion|mitarbeiter-sonstige#v3",
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-11-27|mitarbeiter|funktion|mitarbeiter-tausch#v3",
@@ -16710,12 +16706,11 @@
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-11-27|mitarbeiter|kraftstoff-anfrage|nr14#v3",
@@ -16786,12 +16781,11 @@
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-11-27|mitarbeiter|ln-bauueberwacher-unterschrift|B01-M04#v3",
@@ -17526,6 +17520,10 @@
     "abschlussRepository.oeffnen>lokal:verlauf:offen",
     "abschlussRepository.oeffnen>tabelle:event_log",
     "abschlussRepository.oeffnen>tabelle:notifications",
+    "abwesenheitTor.erfassen>kv:state:antraege",
+    "abwesenheitTor.erfassen>kv:state:eventlog",
+    "abwesenheitTor.erfassen>lokal:verlauf:offen",
+    "abwesenheitTor.erfassen>tabelle:event_log",
     "aktenRepository.punktGeprueft>kv:state:akten",
     "aktenRepository.punktGeprueft>kv:state:eventlog",
     "aktenRepository.punktGeprueft>lokal:verlauf:offen",
@@ -25899,12 +25897,11 @@
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-11-28|mitarbeiter|rueckgabe-kette|a03#v3",
@@ -26472,6 +26469,10 @@
     "abschlussRepository.oeffnen>lokal:verlauf:offen",
     "abschlussRepository.oeffnen>tabelle:event_log",
     "abschlussRepository.oeffnen>tabelle:notifications",
+    "abwesenheitTor.erfassen>kv:state:antraege",
+    "abwesenheitTor.erfassen>kv:state:eventlog",
+    "abwesenheitTor.erfassen>lokal:verlauf:offen",
+    "abwesenheitTor.erfassen>tabelle:event_log",
     "aktenRepository.konsolidieren>kv:state:akten",
     "aktenRepository.konsolidieren>kv:state:dokumentationen",
     "aktenRepository.konsolidieren>kv:state:eventlog",
@@ -26491,7 +26492,6 @@
     "anschlaegeRepository.erstellen>kv:state:eventlog",
     "anschlaegeRepository.erstellen>lokal:verlauf:offen",
     "anschlaegeRepository.erstellen>tabelle:event_log",
-    "backup.dashboardsZuruecksetzen>kv:state:antraege",
     "baremRepository.wechseln>kv:state:bareme",
     "baremRepository.wechseln>kv:state:eventlog",
     "baremRepository.wechseln>lokal:verlauf:offen",
@@ -27335,8 +27335,6 @@
     "verwaltungRepository.personalakteTrennen>kv:state:verwaltung",
     "verwaltungRepository.personalakteTrennen>lokal:verlauf:offen",
     "verwaltungRepository.personalakteTrennen>tabelle:event_log",
-    "zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-    "zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege",
     "zeitbefundRepository.istSetzen>kv:state:anwesen",
     "zeitbefundRepository.istSetzen>kv:state:eventlog",
     "zeitbefundRepository.istSetzen>kv:state:ist",
@@ -32492,6 +32490,7 @@
      "tor": "abwesenheitTor.entscheiden",
      "akteur": "einsatzleiter",
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -32504,12 +32503,11 @@
      "tor": "abwesenheitTor.erfassen",
      "akteur": "einsatzleiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-11-29|einsatzleiter|funktion|einsatzleiter-cockpit-ist-zeiten#v3",
@@ -34632,6 +34630,10 @@
     "abschlussRepository.schliessen>lokal:verlauf:offen",
     "abschlussRepository.schliessen>tabelle:event_log",
     "abschlussRepository.schliessen>tabelle:notifications",
+    "abwesenheitTor.erfassen>kv:state:antraege",
+    "abwesenheitTor.erfassen>kv:state:eventlog",
+    "abwesenheitTor.erfassen>lokal:verlauf:offen",
+    "abwesenheitTor.erfassen>tabelle:event_log",
     "aktenRepository.konsolidieren>kv:state:akten",
     "aktenRepository.konsolidieren>kv:state:dokumentationen",
     "aktenRepository.konsolidieren>kv:state:eventlog",
@@ -41071,6 +41073,7 @@
      "kette": "T5",
      "glied": 5,
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -41085,6 +41088,7 @@
      "kette": "T5",
      "glied": 7,
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -41838,12 +41842,11 @@
      "kette": "T5",
      "glied": 1,
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-11-30|mitarbeiter|abwesenheit-urlaub|M15#v3",
@@ -41852,12 +41855,11 @@
      "kette": "T5",
      "glied": 7,
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-11-30|mitarbeiter|chat-antwort|M01-B01#v3",
@@ -42654,6 +42656,10 @@
     "abschlussRepository.schliessen>lokal:verlauf:offen",
     "abschlussRepository.schliessen>tabelle:event_log",
     "abschlussRepository.schliessen>tabelle:notifications",
+    "abwesenheitTor.erfassen>kv:state:antraege",
+    "abwesenheitTor.erfassen>kv:state:eventlog",
+    "abwesenheitTor.erfassen>lokal:verlauf:offen",
+    "abwesenheitTor.erfassen>tabelle:event_log",
     "anschlaegeRepository.erstellen>kv:state:anschlaege",
     "anschlaegeRepository.erstellen>kv:state:anschlag_lesungen",
     "anschlaegeRepository.erstellen>kv:state:eventlog",
@@ -44381,6 +44387,7 @@
      "kette": "T5",
      "glied": 5,
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -44723,6 +44730,7 @@
      "kette": "T5",
      "glied": 5,
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -44737,6 +44745,7 @@
      "kette": "T5",
      "glied": 5,
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -44751,6 +44760,7 @@
      "kette": "T5",
      "glied": 5,
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -44765,6 +44775,7 @@
      "kette": "T5",
      "glied": 5,
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -44944,12 +44955,11 @@
      "kette": "T5",
      "glied": 1,
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-01|mitarbeiter|abwesenheit-krank|M07#v3",
@@ -44958,12 +44968,11 @@
      "kette": "T5",
      "glied": 1,
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-01|mitarbeiter|abwesenheit-krank|M11#v3",
@@ -44972,12 +44981,11 @@
      "kette": "T5",
      "glied": 1,
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-01|mitarbeiter|abwesenheit-krank|M14#v3",
@@ -44986,12 +44994,11 @@
      "kette": "T5",
      "glied": 1,
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-01|mitarbeiter|abwesenheit-krank|M15#v3",
@@ -45000,12 +45007,11 @@
      "kette": "T5",
      "glied": 1,
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-01|mitarbeiter|funktion|ma-abw-r2#v3",
@@ -45552,6 +45558,10 @@
     }
    ],
    "liens": [
+    "abwesenheitTor.erfassen>kv:state:antraege",
+    "abwesenheitTor.erfassen>kv:state:eventlog",
+    "abwesenheitTor.erfassen>lokal:verlauf:offen",
+    "abwesenheitTor.erfassen>tabelle:event_log",
     "aktenRepository.setzen>kv:state:akten",
     "aktenRepository.setzen>kv:state:dokumentationen",
     "aktenRepository.setzen>kv:state:eventlog",
@@ -46989,6 +46999,7 @@
      "kette": "T5",
      "glied": 5,
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -47003,6 +47014,7 @@
      "kette": "T5",
      "glied": 5,
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -47017,6 +47029,7 @@
      "kette": "T5",
      "glied": 5,
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -47031,6 +47044,7 @@
      "kette": "T5",
      "glied": 5,
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -47312,12 +47326,11 @@
      "kette": "T5",
      "glied": 1,
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-02|mitarbeiter|abwesenheit-krank|M08#v3",
@@ -47326,12 +47339,11 @@
      "kette": "T5",
      "glied": 1,
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-02|mitarbeiter|abwesenheit-krank|M09#v3",
@@ -47340,12 +47352,11 @@
      "kette": "T5",
      "glied": 1,
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-02|mitarbeiter|abwesenheit-krank|M12#v3",
@@ -47354,12 +47365,11 @@
      "kette": "T5",
      "glied": 1,
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-02|mitarbeiter|chat-antwort|M03-B01#v3",
@@ -47791,6 +47801,10 @@
     }
    ],
    "liens": [
+    "abwesenheitTor.erfassen>kv:state:antraege",
+    "abwesenheitTor.erfassen>kv:state:eventlog",
+    "abwesenheitTor.erfassen>lokal:verlauf:offen",
+    "abwesenheitTor.erfassen>tabelle:event_log",
     "auditMappeRepository.anlegen>kv:state:auditmappen",
     "auditMappeRepository.anlegen>kv:state:eventlog",
     "auditMappeRepository.anlegen>lokal:verlauf:offen",
@@ -60143,6 +60157,7 @@
      "tor": "abwesenheitTor.entscheiden",
      "akteur": "gf",
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -60155,6 +60170,7 @@
      "tor": "abwesenheitTor.entscheiden",
      "akteur": "gf",
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -60167,6 +60183,7 @@
      "tor": "abwesenheitTor.entscheiden",
      "akteur": "gf",
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -60344,48 +60361,44 @@
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-04|mitarbeiter|antrag-krank|M03#v3",
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-04|mitarbeiter|antrag-krank|M05#v3",
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-04|mitarbeiter|antrag-krank|M13#v3",
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-04|mitarbeiter|beleg-nachreichen|nr19#v3",
@@ -60760,6 +60773,10 @@
     "abschlussRepository.schliessen>lokal:verlauf:offen",
     "abschlussRepository.schliessen>tabelle:event_log",
     "abschlussRepository.schliessen>tabelle:notifications",
+    "abwesenheitTor.erfassen>kv:state:antraege",
+    "abwesenheitTor.erfassen>kv:state:eventlog",
+    "abwesenheitTor.erfassen>lokal:verlauf:offen",
+    "abwesenheitTor.erfassen>tabelle:event_log",
     "aktenRepository.konsolidieren>kv:state:akten",
     "aktenRepository.konsolidieren>kv:state:dokumentationen",
     "aktenRepository.konsolidieren>kv:state:eventlog",
@@ -69476,6 +69493,7 @@
      "tor": "abwesenheitTor.entscheiden",
      "akteur": "gf",
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -69488,6 +69506,7 @@
      "tor": "abwesenheitTor.entscheiden",
      "akteur": "gf",
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -69500,6 +69519,7 @@
      "tor": "abwesenheitTor.entscheiden",
      "akteur": "gf",
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -69512,6 +69532,7 @@
      "tor": "abwesenheitTor.entscheiden",
      "akteur": "gf",
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -69524,6 +69545,7 @@
      "tor": "abwesenheitTor.entscheiden",
      "akteur": "gf",
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -69536,6 +69558,7 @@
      "tor": "abwesenheitTor.entscheiden",
      "akteur": "gf",
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -69548,6 +69571,7 @@
      "tor": "abwesenheitTor.entscheiden",
      "akteur": "gf",
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -69560,6 +69584,7 @@
      "tor": "abwesenheitTor.entscheiden",
      "akteur": "gf",
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -69572,6 +69597,7 @@
      "tor": "abwesenheitTor.entscheiden",
      "akteur": "gf",
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -69584,6 +69610,7 @@
      "tor": "abwesenheitTor.entscheiden",
      "akteur": "gf",
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -69596,6 +69623,7 @@
      "tor": "abwesenheitTor.entscheiden",
      "akteur": "gf",
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -69608,6 +69636,7 @@
      "tor": "abwesenheitTor.entscheiden",
      "akteur": "gf",
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -69711,144 +69740,132 @@
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-07|mitarbeiter|antrag-urlaub|M01#v3",
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-07|mitarbeiter|antrag-urlaub|M02#v3",
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-07|mitarbeiter|antrag-urlaub|M06#v3",
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-07|mitarbeiter|antrag-urlaub|M07#v3",
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-07|mitarbeiter|antrag-urlaub|M08#v3",
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-07|mitarbeiter|antrag-urlaub|M09#v3",
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-07|mitarbeiter|antrag-urlaub|M10#v3",
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-07|mitarbeiter|antrag-urlaub|M11#v3",
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-07|mitarbeiter|antrag-urlaub|M12#v3",
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-07|mitarbeiter|antrag-urlaub|M13#v3",
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-07|mitarbeiter|antrag-urlaub|M14#v3",
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-07|mitarbeiter|check-in|M03#v3",
@@ -70079,6 +70096,10 @@
     }
    ],
    "liens": [
+    "abwesenheitTor.erfassen>kv:state:antraege",
+    "abwesenheitTor.erfassen>kv:state:eventlog",
+    "abwesenheitTor.erfassen>lokal:verlauf:offen",
+    "abwesenheitTor.erfassen>tabelle:event_log",
     "auditMappeRepository.anlegen>kv:state:auditmappen",
     "auditMappeRepository.anlegen>kv:state:eventlog",
     "auditMappeRepository.anlegen>lokal:verlauf:offen",
@@ -71979,6 +72000,7 @@
      "tor": "abwesenheitTor.entscheiden",
      "akteur": "gf",
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -71991,6 +72013,7 @@
      "tor": "abwesenheitTor.entscheiden",
      "akteur": "gf",
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -72003,6 +72026,7 @@
      "tor": "abwesenheitTor.entscheiden",
      "akteur": "gf",
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -72121,36 +72145,33 @@
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-08|mitarbeiter|antrag-urlaub|M04#v3",
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-08|mitarbeiter|antrag-urlaub|M05#v3",
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-08|mitarbeiter|chat-antworten|M13#v3",
@@ -72770,6 +72791,10 @@
     }
    ],
    "liens": [
+    "abwesenheitTor.erfassen>kv:state:antraege",
+    "abwesenheitTor.erfassen>kv:state:eventlog",
+    "abwesenheitTor.erfassen>lokal:verlauf:offen",
+    "abwesenheitTor.erfassen>tabelle:event_log",
     "auditMappeRepository.anlegen>kv:state:auditmappen",
     "auditMappeRepository.anlegen>kv:state:eventlog",
     "auditMappeRepository.anlegen>lokal:verlauf:offen",
@@ -75520,6 +75545,7 @@
      "tor": "abwesenheitTor.entscheiden",
      "akteur": "gf",
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -75703,12 +75729,11 @@
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-10|mitarbeiter|vorschuss-antrag|M09#woche3",
@@ -76003,6 +76028,10 @@
     }
    ],
    "liens": [
+    "abwesenheitTor.erfassen>kv:state:antraege",
+    "abwesenheitTor.erfassen>kv:state:eventlog",
+    "abwesenheitTor.erfassen>lokal:verlauf:offen",
+    "abwesenheitTor.erfassen>tabelle:event_log",
     "backup.dashboardsZuruecksetzen>kv:state:antraege",
     "bestaetigungRepository.antwort>kv:state:conf2",
     "bestaetigungRepository.antwort>kv:state:eventlog",
@@ -76668,6 +76697,7 @@
      "tor": "abwesenheitTor.entscheiden",
      "akteur": "gf",
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -76680,6 +76710,7 @@
      "tor": "abwesenheitTor.entscheiden",
      "akteur": "gf",
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -76837,24 +76868,22 @@
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-11|mitarbeiter|urlaub-antrag|M13-2026-12-21#woche3",
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-11|projektmanager|baustelle-uebernehmen|B08#woche3",
@@ -77079,6 +77108,10 @@
     }
    ],
    "liens": [
+    "abwesenheitTor.erfassen>kv:state:antraege",
+    "abwesenheitTor.erfassen>kv:state:eventlog",
+    "abwesenheitTor.erfassen>lokal:verlauf:offen",
+    "abwesenheitTor.erfassen>tabelle:event_log",
     "aktenRepository.setzen>kv:state:akten",
     "aktenRepository.setzen>kv:state:dokumentationen",
     "aktenRepository.setzen>kv:state:eventlog",
@@ -77722,12 +77755,11 @@
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-12|unterkunft|vertrag-beenden|U03#woche3",
@@ -77779,11 +77811,14 @@
     }
    ],
    "liens": [
+    "abwesenheitTor.erfassen>kv:state:antraege",
+    "abwesenheitTor.erfassen>kv:state:eventlog",
+    "abwesenheitTor.erfassen>lokal:verlauf:offen",
+    "abwesenheitTor.erfassen>tabelle:event_log",
     "auditMappeRepository.anlegen>kv:state:auditmappen",
     "auditMappeRepository.anlegen>kv:state:eventlog",
     "auditMappeRepository.anlegen>lokal:verlauf:offen",
     "auditMappeRepository.anlegen>tabelle:event_log",
-    "backup.dashboardsZuruecksetzen>kv:state:antraege",
     "befundRepository.aufgabeTrennen>kv:state:eventlog",
     "befundRepository.aufgabeTrennen>kv:state:notifv2",
     "befundRepository.aufgabeTrennen>lokal:verlauf:offen",
@@ -77889,15 +77924,12 @@
     "unterkunftZahlungRepository.erfassen>kv:state:unterkunft_zahlungen",
     "unterkunftZahlungRepository.erfassen>lokal:verlauf:offen",
     "unterkunftZahlungRepository.erfassen>tabelle:event_log",
-    "verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
     "zeitbefundRepository.abrechnungNachtragen>kv:state:eventlog",
     "zeitbefundRepository.abrechnungNachtragen>kv:state:notifv2",
     "zeitbefundRepository.abrechnungNachtragen>kv:state:zeitbefunde",
     "zeitbefundRepository.abrechnungNachtragen>lokal:verlauf:offen",
     "zeitbefundRepository.abrechnungNachtragen>tabelle:event_log",
-    "zeitbefundRepository.abrechnungNachtragen>tabelle:notifications",
-    "zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-    "zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
+    "zeitbefundRepository.abrechnungNachtragen>tabelle:notifications"
    ],
    "relit": []
   },
@@ -78778,6 +78810,7 @@
      "tor": "abwesenheitTor.entscheiden",
      "akteur": "gf",
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -78838,12 +78871,11 @@
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-14|projektmanager|rechnung-zuordnen-refus|B03#woche3",
@@ -78945,6 +78977,10 @@
     }
    ],
    "liens": [
+    "abwesenheitTor.erfassen>kv:state:antraege",
+    "abwesenheitTor.erfassen>kv:state:eventlog",
+    "abwesenheitTor.erfassen>lokal:verlauf:offen",
+    "abwesenheitTor.erfassen>tabelle:event_log",
     "anschlaegeRepository.aendern>kv:state:anschlaege",
     "anschlaegeRepository.aendern>kv:state:eventlog",
     "anschlaegeRepository.aendern>lokal:verlauf:offen",
@@ -79214,12 +79250,11 @@
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-15|k10-mitarbeiter-refus-plan-bestaetigungrepository-antwort#deckung",
@@ -79468,6 +79503,7 @@
      "tor": "abwesenheitTor.entscheiden",
      "akteur": "einsatzleiter",
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -79480,12 +79516,11 @@
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-15|einsatzleiter|aufgabe-erledigt|M16-onboarding#woche3",
@@ -79559,6 +79594,7 @@
      "tor": "abwesenheitTor.entscheiden",
      "akteur": "gf",
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -79571,6 +79607,7 @@
      "tor": "abwesenheitTor.entscheiden",
      "akteur": "gf",
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -79734,24 +79771,22 @@
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-15|mitarbeiter|urlaub-antrag|M12#woche3",
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-15|projektmanager|aushang|B08#woche3",
@@ -79858,12 +79893,11 @@
      "tor": "abwesenheitTor.erfassen",
      "akteur": "verwaltung",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     }
    ],
    "liens": [
@@ -79873,6 +79907,10 @@
     "abschlussRepository.oeffnen>lokal:verlauf:offen",
     "abschlussRepository.oeffnen>tabelle:event_log",
     "abschlussRepository.oeffnen>tabelle:notifications",
+    "abwesenheitTor.erfassen>kv:state:antraege",
+    "abwesenheitTor.erfassen>kv:state:eventlog",
+    "abwesenheitTor.erfassen>lokal:verlauf:offen",
+    "abwesenheitTor.erfassen>tabelle:event_log",
     "aktenRepository.setzen>kv:state:akten",
     "aktenRepository.setzen>kv:state:dokumentationen",
     "aktenRepository.setzen>kv:state:eventlog",
@@ -80357,6 +80395,7 @@
      "tor": "abwesenheitTor.entscheiden",
      "akteur": "gf",
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -80369,6 +80408,7 @@
      "tor": "abwesenheitTor.entscheiden",
      "akteur": "gf",
      "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
       "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -80569,12 +80609,11 @@
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
-     ],
-     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log"
+     ]
     },
     {
      "id": "2026-12-16|projektmanager|projekt-personal|B08#woche3",
@@ -80705,6 +80744,10 @@
     "abschlussRepository.schliessen>lokal:verlauf:offen",
     "abschlussRepository.schliessen>tabelle:event_log",
     "abschlussRepository.schliessen>tabelle:notifications",
+    "abwesenheitTor.erfassen>kv:state:antraege",
+    "abwesenheitTor.erfassen>kv:state:eventlog",
+    "abwesenheitTor.erfassen>lokal:verlauf:offen",
+    "abwesenheitTor.erfassen>tabelle:event_log",
     "aktenRepository.setzen>kv:state:akten",
     "aktenRepository.setzen>kv:state:dokumentationen",
     "aktenRepository.setzen>kv:state:eventlog",
@@ -81913,6 +81956,10 @@
   },
   "T5": {
    "liens": [
+    "abwesenheitTor.erfassen>kv:state:antraege",
+    "abwesenheitTor.erfassen>kv:state:eventlog",
+    "abwesenheitTor.erfassen>lokal:verlauf:offen",
+    "abwesenheitTor.erfassen>tabelle:event_log",
     "backup.dashboardsZuruecksetzen>kv:state:antraege",
     "sonstigeAntraegeRepository.antragBearbeiten>kv:state:eventlog",
     "sonstigeAntraegeRepository.antragBearbeiten>kv:state:notifv2",
@@ -82164,6 +82211,7 @@
     "src/legacy/App.jsx:1949"
    ],
    "liensDuMemeFait": [
+    "abwesenheitTor.erfassen>kv:state:antraege",
     "backup.dashboardsZuruecksetzen>kv:state:antraege",
     "verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
     "zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
@@ -82293,6 +82341,7 @@
     "sammleBackup"
    ],
    "liensParCeQuElleAppelle": [
+    "abwesenheitTor.erfassen>kv:state:antraege",
     "anschlaegeRepository.aendern>kv:state:anschlaege",
     "anschlaegeRepository.alsGelesen>kv:state:anschlag_lesungen",
     "anschlaegeRepository.erstellen>kv:state:anschlaege",
@@ -82668,6 +82717,7 @@
    ],
    "parCeQuElleAppelle": [
     "abwesenheitAm",
+    "abwesenheitInKraft",
     "betroffeneFunktionen",
     "dokumentPruefung",
     "dokumentRegel",
@@ -82675,8 +82725,7 @@
     "imZeitraum",
     "isoVon",
     "istVoraussetzung",
-    "maPlanbar",
-    "maSuchen"
+    "maPlanbar"
    ],
    "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
@@ -83295,6 +83344,7 @@
    "liensParCeQuElleAppelle": [
     "abschlussRepository.oeffnen>tabelle:event_log",
     "abschlussRepository.schliessen>tabelle:event_log",
+    "abwesenheitTor.erfassen>tabelle:event_log",
     "aktenRepository.konsolidieren>tabelle:event_log",
     "aktenRepository.punktGeprueft>tabelle:event_log",
     "aktenRepository.setzen>tabelle:event_log",
