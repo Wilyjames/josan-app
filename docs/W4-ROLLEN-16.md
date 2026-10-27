@@ -65,7 +65,7 @@ Zelle = **Lesen · Schreiben · Menü**:
 | Lohn (Freigabe, Nachweis, Konfig) <sub>state:lohnfreigabe, state:nachweis, state:lohnkonfig</sub> | LSM | LSM | ––– | L–M | ––– | ––– | ––– | ––– | ––– | ––– | LSM | ––– | ––– | ––– | L–M | ––· |
 | Lohnsätze (Stundensätze je Person) <sub>state:lohnsaetze, state:lohnkonditionen</sub> | LS– | LS– | ––– | l–– | ––– | ––– | ––– | ––– | ––– | ––– | LS– | ––– | ––– | ––– | L–– | ––· |
 | € je Person (Monatsabschluss, Zeitbefunde) <sub>state:monatsabschluss, state:zeitbefunde</sub> | LS– | LS– | e–– | e–– | e–– | e–– | e–– | e–– | e–– | e–– | LS– | e–– | e–– | e–– | e–– | e–· |
-| Lohnkosten (aggregiert) <sub>state:lohnkosten</sub> | LSM | LSM | ––– | L–– | ––– | ––– | L–M | ––– | ––– | ––– | LS– | ––– | ––– | L–– | L–– | ––· |
+| Lohnkosten (aggregiert) <sub>state:lohnkosten</sub> | LSM | LSM | ––– | L–– | ––– | ––– | L–M | ––– | ––– | ––– | LS– | ––– | ––– | L–– | L–M | ––· |
 | Büro-Stunden <sub>state:buero</sub> | LS– | LS– | ––– | L–– | ––– | ––– | ––– | ––– | ––– | ––– | LS– | ––– | ––– | ––– | L–– | ––· |
 | Kraftstoff <sub>state:fuelreq</sub> | LsM | LsM | esM | es– | e–– | e–– | e–– | LsM | es– | es– | LsMᵗ | e–– | es– | e–– | e–Mᵗ | es· |
 | Fuhrpark (Führerscheine, Protokolle) <sub>state:fuhrpark</sub> | LSM | LSM | L–– | LSMᵗ | L–– | L–M | L–– | L–M | LSM | LSM | L–– | L–– | L–– | L–– | L–Mᵗ | es· |

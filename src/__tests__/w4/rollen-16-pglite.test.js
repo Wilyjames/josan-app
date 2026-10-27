@@ -139,7 +139,8 @@ const ERWARTET = {
   "Lohn (Freigabe, Nachweis, Konfig)": "LSM LSM ––– L–M ––– ––– ––– ––– ––– ––– LSM ––– ––– ––– ––Mᵗ ––·",
   "Lohnsätze (Stundensätze je Person)": "LS– LS– ––– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– ––·",
   "€ je Person (Monatsabschluss, Zeitbefunde)": "LS– LS– e–– e–– e–– e–– e–– e–– e–– e–– LS– e–– e–– e–– e–– e–·",
-  "Lohnkosten (aggregiert)": "LSM LSM ––– L–– ––– ––– L–M ––– ––– ––– LS– ––– ––– L–– ––M ––·",
+  // 27.10.2026 A12 (coordination) : qm lit l'agrégat state:lohnkosten (personalkosten.select rendu).
+  "Lohnkosten (aggregiert)": "LSM LSM ––– L–– ––– ––– L–M ––– ––– ––– LS– ––– ––– L–– L–M ––·",
   "Büro-Stunden": "LS– LS– ––– L–– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– ––·",
   "Kraftstoff": "LsM LsM esM es– e–– e–– e–– LsM es– es– LsM e–– es– e–– e–M es·",
   "Fuhrpark (Führerscheine, Protokolle)": "LSM LSM L–– LSM L–– L–M L–– L–M LSM LSM L–– L–– L–– L–– L–M es·",
@@ -290,7 +291,8 @@ const A7_GEWOLLT = { qm: ["diagnose", "medizinisch"] };
 // « personenbezogene Ganz-Zeilen-Rechte für QM ausnehmen ») — menu sans donnée, l'agrégat state:lohnkosten compris.
 const A12_QM_LOHN = ["lohnauto", "loehne", "lohn", "lohnmonat"];
 const A12_KV = ["qm:lohnauto state:buero", "qm:lohnauto state:nachweis", "qm:loehne state:lohnkonfig", "qm:loehne state:nachweis",
-  "qm:statkosten state:lohnkosten", "qm:lohn state:lohnfreigabe", "qm:lohn state:lohnkonfig", "qm:lohn state:nachweis",
+  // 27.10.2026 A12 (coordination) : « state:lohnkosten (Aggregat) für qm lesbar » — personalkosten.select rendu.
+  "qm:lohn state:lohnfreigabe", "qm:lohn state:lohnkonfig", "qm:lohn state:nachweis",
   "qm:lohnmonat state:lohnfreigabe", "qm:lohnmonat state:nachweis"];
 const BEKANNT_A7 = { qm: [...A12_QM_LOHN, "diagnose", "medizinisch"] };
 // 27.10.2026 (R3.2, 3b7963886) — coordination : qm garde dokumentation/koordination (Audit-Probe, Nachfassen), pas
@@ -343,9 +345,19 @@ describe("W4 · les 16 rôles contre Release 3.2", () => {
   it("③ aucun menu dont le serveur refuse la donnée (KV) — les 15 profils, hors A11 et A12", () => {
     expect(kvFehlt()).toEqual([...A12_KV, ...BEKANNT_A11]);
   });
-  it.fails("A12 · mittel : qm-Menüs Lohn/Lohnmonat/Löhne/Lohnauto/Statkosten nur mit Daten (oder ohne Menü)", () => {
-    expect(kvFehlt().filter((x) => !BEKANNT_A11.includes(x))).toEqual([]);
-    expect(menueOhneTabelle().qm.filter((v) => !A7_GEWOLLT.qm.includes(v))).toEqual([]);
+  // 27.10.2026 — Koordinator-Entscheid A12 : « QM behält die Menüs … aber ohne personenbezogene Beträge … Keine
+  // maskierte Lohn-Projektion in 3.2 » ; (1) state:lohnkosten lesbar, (2) wo die Lesung verweigert wird, ein klarer
+  // Hinweis. Le cas mesure donc : statkosten a ses données ; chaque refus restant est sur un menu Lohn, et ce
+  // menu porte le bandeau « Beträge je Person nur für Lohn, Geschäftsführung und Administrator ».
+  it("A12 · mittel : qm-Menüs Lohn — Statkosten mit Daten, Lohn/Lohnmonat/Löhne/Lohnauto mit Hinweis statt leer", () => {
+    const qmFehlt = kvFehlt().filter((x) => x.startsWith("qm:") && !BEKANNT_A11.includes(x));
+    expect(qmFehlt.filter((x) => x.startsWith("qm:statkosten "))).toEqual([]);
+    expect([...new Set(qmFehlt.map((x) => x.slice(3).split(" ")[0]))].filter((v) => !A12_QM_LOHN.includes(v))).toEqual([]);
+    const app = fs.readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+    for (const v of A12_QM_LOHN)
+      expect(app, v).toMatch(new RegExp(`view==="${v}"&&<><LohnBetragHinweis drole=\\{drole\\}/>`));
+    const hinweis = fs.readFileSync(new URL("../../modules/lohn/components/LohnBetragHinweis.jsx", import.meta.url), "utf8");
+    expect(hinweis).toContain("Beträge je Person nur für Lohn, Geschäftsführung und Administrator");
   });
   // 27.10.2026 — le rendu est prouvé par w4-diagnose-sicherung-nur-admin.test.jsx ; ici, l'ancre dans la vue.
   it("A11 · niedrig : qm-Diagnose (nurLesen) sagt « nur für den Administrator » statt « keine Sicherung »", () => {
