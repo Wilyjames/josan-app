@@ -606,7 +606,7 @@ const _ablageRoh = {
       });
     }
     return { dokument: neu, freigabeZurueckgenommen: zurueck ? zurueck.freigabe : null };
-  }, /** R34 · 27.10.2026 (Koordinator, Variante a) — la saisie « In der App ausfüllen » de la Kontrolle : SEULS ses champs, droit dateien || qm_freigabe jugé dans la porte (kontrolleErfassenTuer.js). */ async kontrolleErfassen(dokument, opt = {}) { return kontrolleErfassenTuer(dokument, opt, { lies, setze, schreibe: (l) => sSet(DOKUMENTE_KEY, l), invalidate: invalidateDokumente }); },
+  }, /** R34 · 27.10.2026 (Koordinator, Variante a) — la saisie « In der App ausfüllen » de la Kontrolle : SEULS ses champs, droit dateien || qm_freigabe jugé dans la porte (kontrolleErfassenTuer.js). */ async kontrolleErfassen(dokument, opt = {}) { return kontrolleErfassenTuer(dokument, opt, { lies, schreibe: async (liste, neu) => { await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu)); }, invalidate: invalidateDokumente }); },
 
   /**
    *  30.09.2026 · Wortlaut 263 ② — LA CORRECTION À LA MAIN DU
