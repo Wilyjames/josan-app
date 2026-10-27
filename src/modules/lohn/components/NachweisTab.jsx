@@ -47,14 +47,14 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
 
   const q = useQuery({
     queryKey: ["nachweis", "quellen"],
-    queryFn: async () => ({
-      antraege: await sGet("state:antraege", []),
-      verwaltung: await sGet("state:verwaltung", {}),
-      merk: await sGet(NACHWEIS_KEY, {}), azkKorrekturen: await sGet(AZK_KORREKTUR_KEY, []),
-      buero: await bueroRepository.liste(),   // n°71 : jour après jour
+    // R3.4 Lohn-Perf : les six lectures partent ENSEMBLE (en file : 6 allers-retours, 1,9 s à RTT 250).
+    queryFn: async () => { const [antraege, verwaltung, merk, azkKorrekturen, buero, bkonfig] = await Promise.all([
+      sGet("state:antraege", []),
+      sGet("state:verwaltung", {}),
+      sGet(NACHWEIS_KEY, {}), sGet(AZK_KORREKTUR_KEY, []),
+      bueroRepository.liste(),   // n°71 : jour après jour
       // n°143 : le Soll du bureau vient de SES Konditionen, pas du contrat.
-      bkonfig: await bueroRepository.konfigListe(),
-    }),
+      bueroRepository.konfigListe()]); return { antraege, verwaltung, merk, azkKorrekturen, buero, bkonfig }; },
   });
   const quellen = useMemo(() => q.data || { antraege: [], verwaltung: {}, merk: {}, buero: [], bkonfig: {}, azkKorrekturen: [] }, [q.data]);
 

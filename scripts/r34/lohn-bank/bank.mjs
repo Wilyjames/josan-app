@@ -116,6 +116,7 @@ async function messen(drole, texte, nurBoot = false) {
     if (url.startsWith(`http://bank.staging.localhost:${PORT}`)) return route.continue();
     if (!url.startsWith(FAKE)) return route.abort();
     offen++;
+    const tStart = performance.now();
     await netz.slot();
     let antwort;
     try { antwort = await rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() }); }
@@ -127,7 +128,7 @@ async function messen(drole, texte, nurBoot = false) {
     const k = decodeURIComponent((/key=(?:eq|in)\.([^&]+)/.exec(u.search) || [])[1] || u.pathname.replace(/^\/(rest|auth)\/v1\//, ""));
     const schreibt = u.pathname.startsWith("/rest/v1/rpc/") ? istSchreibRpc(u.pathname.slice(13)) : u.pathname.startsWith("/rest/v1/") && m !== "GET" && m !== "HEAD";
     if (process.env.BANK_SCHREIB && schreibt) console.error("[schreib]", aktion, m, k, String(r.postData() || "").slice(-400));
-    reqs.push({ k: k.slice(0, 90), m, b: bytes, st: antwort.status, schreibt: schreibt && antwort.status < 300, aktion });
+    reqs.push({ t0: tStart, t1: performance.now(), k: k.slice(0, 90), m, b: bytes, st: antwort.status, schreibt: schreibt && antwort.status < 300, aktion });
     offen--; letzteAntwort = performance.now();
     return route.fulfill({ status: antwort.status, headers: { "content-type": "application/json", "access-control-allow-origin": "*", ...(antwort.headers || {}) }, body: antwort.body });
   });
@@ -187,6 +188,7 @@ async function messen(drole, texte, nurBoot = false) {
       }
       return Math.round(max);
     }).catch(() => null);
+    if (flag("reqs")) for (const x of neu) console.error(`      ${Math.round(x.t0 - t0)}–${Math.round(x.t1 - t0)} ${x.m} ${x.k} ${Math.round(x.b / 1024)}KB`);
     zeilen.push(z);
     // --texte : SichtbarZeilen pose toutes ses lignes à l'impression ; le texte
     // compare donc la vue ENTIÈRE. Ce passage-là ne sert qu'au texte (les lignes

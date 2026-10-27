@@ -20,7 +20,7 @@ import { meldeLohnDivergenz } from "../../../lib/sentinelle.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { NUR_SUIVI_ROLLEN } from "../rechte.js";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { clean, euro, fmtH, gleicherName, namensSchluessel } from "../../../lib/format.js";
 import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S, heuteIso, berlinDatum } from "../../../lib/dates.js";
@@ -300,6 +300,45 @@ function PeriodSwitch({ periode, setPeriode, anker, setAnker }) {
 // ============================================================
 //  1) LOHN-MONAT AUTOMATISCH
 // ============================================================
+// 27.10.2026 · R3.4 Lohn-Perf — LES LECTURES DU LOHN-MONAT, NOMMÉES UNE FOIS.
+// MonatTab ne se monte qu'une fois la Lohn-Konfig lue (squelette avant) : ses
+// lectures partaient donc APRÈS elle — une cascade de deux allers-retours. Le
+// module les PRÉCHARGE dès l'ouverture, avec les MÊMES clés et les MÊMES
+// lecteurs que MonatTab (cache partagé, staleTime 30 s : rien n'est lu deux fois).
+const Q_VERWALTUNG = { queryKey: ["verwaltung", "uebersicht"], queryFn: () => verwaltungRepository.uebersicht() }; // W2 P12 : la clé canonique de useVerwaltung
+const Q_ANTRAEGE = { queryKey: ["antraege", "lohn"], queryFn: () => sGet("state:antraege", []) };
+const Q_SONSTIGE = { queryKey: ["sonstige_antraege", "pruef"], queryFn: () => sonstigeAntraegeRepository.uebersicht() };
+const Q_KLAERUNG = { queryKey: LOHN_KLAERUNG_QK, queryFn: () => lohnKlaerungRepository.liste() };
+const Q_FREIGABEN = { queryKey: LOHN_FREIGABE_QK, queryFn: () => lohnRepository.freigaben() };
+const MONAT_VORLADEN = [Q_VERWALTUNG, Q_ANTRAEGE, Q_SONSTIGE, Q_KLAERUNG, Q_FREIGABEN];
+
+// 27.10.2026 · R3.4 Lohn-Perf — LA CARTE DES CATÉGORIES, UNE FOIS PAR MOIS.
+// Lohn-Monat la demande pour le mois, le mois d'avant et celui d'avant encore
+// (Prüfassistent), et chaque lecture qui arrive (Anträge, Verwaltung,
+// confirmations) relançait les trois : 120 MA × 3 mois × chaque rendu. Les
+// sources fixées, un mois se calcule une fois ; les sources changent, tout se
+// recalcule. Partagée par Lohn-Monat et par les Abzüge.
+//
+// n°321 : la carte est posée sous le nom des STAMMDATEN et demandée sous le
+// nom de la ligne de paie, qui vient de la cellule du plan. Une espace de
+// différence éteignait les puces `🤒 KRANK` et `🏖 URLAUB` — c'est-à-dire le
+// signal visible d'absences PAYÉES.
+export function kategorienJeMaBauer({ antraege = null, verwaltung = null, sd, einsaetze }) {
+  const jeMonat = new Map();
+  return (monat) => {
+    if (jeMonat.has(monat)) return jeMonat.get(monat);
+    const map = new Map();
+    const schulungen = (verwaltung && verwaltung.schulungen) || [];
+    const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
+    for (const ma of ((sd && sd.mitarbeiter) || [])) {
+      const kats = kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen, feiertage, einsaetze, sd });
+      if (kats.length) map.set(namensSchluessel(ma.name), kats);
+    }
+    jeMonat.set(monat, map);
+    return map;
+  };
+}
+
 function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, goto, onZiel, lnState = {}, fremdJeWoche = [], monatZiel = null, sonderfaelle = undefined,
   // S06 (KONF2) : les jours de chantier actifs avec leur clé de LN et leur
   // date. Ils arrivent tout faits de `LohnBereich` — le banc voisin
@@ -408,8 +447,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // Les puces comptent les jours, le moteur paie les heures : un seul pont.
   // n°223 : la liste 🎌 (sd.zuschlaege.feiertage) et les Einsätze du mois
   // voyagent avec — un férié chômé devient une journée, un férié travaillé non.
-  const vwQ = useQuery({ queryKey: ["verwaltung", "uebersicht"], queryFn: () => verwaltungRepository.uebersicht() }); // W2 P12 : la clé canonique de useVerwaltung
-  const antraegeQ = useQuery({ queryKey: ["antraege", "lohn"], queryFn: () => sGet("state:antraege", []) });
+  const vwQ = useQuery(Q_VERWALTUNG); // W2 P12 : la clé canonique de useVerwaltung
+  const antraegeQ = useQuery(Q_ANTRAEGE);
   // BUGS-947 · S165-3 — LA CARTE DES CATEGORIES SE CONSTRUIT POUR UN MOIS
   // QUELCONQUE, plus seulement pour celui qu'on regarde. Le brut du mois
   // PRECEDENT se calculait sans elle : `berechneLohnMonat` ne voyait alors
@@ -418,21 +457,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // affiché au Prüfassistent annonçait un saut de masse salariale qui
   // n'existait pas. Un faux chiffre plausible, dans la seule colonne qui
   // prétend dire ce qui a été versé.
-  const kategorienJeMaFuer = useCallback((monat) => {
-    const map = new Map();
-    const antraege = antraegeQ.data || [];
-    const schulungen = (vwQ.data && vwQ.data.schulungen) || [];
-    const feiertage = (sd.zuschlaege && sd.zuschlaege.feiertage) || [];
-    for (const ma of (sd.mitarbeiter || [])) {
-      const kats = kategorienAusDaten({ monat, ma, antraege, schulungen, feiertage, einsaetze, sd });
-      // n°321 : cette carte est posée sous le nom des STAMMDATEN et demandée
-      // (l. 396) sous le nom de la ligne de paie, qui vient de la cellule du
-      // plan. Une espace de différence éteignait les puces `🤒 KRANK` et
-      // `🏖 URLAUB` — c'est-à-dire le signal visible d'absences PAYÉES.
-      if (kats.length) map.set(namensSchluessel(ma.name), kats);
-    }
-    return map;
-  }, [antraegeQ.data, vwQ.data, sd, einsaetze]);
+  const kategorienJeMaFuer = useMemo(() => kategorienJeMaBauer({ antraege: antraegeQ.data, verwaltung: vwQ.data, sd, einsaetze }),
+    [antraegeQ.data, vwQ.data, sd, einsaetze]);
   const kategorienJeMa = useMemo(() => kategorienJeMaFuer(mk), [kategorienJeMaFuer, mk]);
 
   const res = useMemo(
@@ -465,8 +491,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // §8.2 — ce que le Prüfassistent doit savoir en plus du calcul : les
   // Vorschüsse approuvés et pas encore coupés, les retenues carburant
   // encore ouvertes, et le brut du mois PRÉCÉDENT pour l'écart.
-  const vorQ = useQuery({ queryKey: ["sonstige_antraege", "pruef"],
-    queryFn: () => sonstigeAntraegeRepository.uebersicht() });
+  const vorQ = useQuery(Q_SONSTIGE);
   const vorschuesseOffen = useMemo(() => (((vorQ.data || {}).antraege) || [])
     .filter((a) => a.typ === "vorschuss" && a.status === "genehmigt"), [vorQ.data]);
   // Les retenues carburant passent par leur propre hook — même source que
@@ -520,7 +545,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // n°236 : les cas de Klärung encore ouverts sur CE mois. MÊME queryKey que
   // l'onglet Klärung — un seul enregistrement lu, une seule vérité ; le
   // filtrage vient de `offeneFaelleImMonat`, jamais d'un second tri ici.
-  const klaerQ = useQuery({ queryKey: LOHN_KLAERUNG_QK, queryFn: () => lohnKlaerungRepository.liste() });
+  const klaerQ = useQuery(Q_KLAERUNG);
   const offeneKlaerungen = useMemo(
     () => offeneFaelleImMonat(klaerQ.data || [], mk), [klaerQ.data, mk]);
 
@@ -719,8 +744,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   const schreibRechte = (sd && sd.schreibrechte) || null;
   const darfFreigeben = darfLohn("lohn", drole || "", schreibRechte);
   const darfExport = darfLohn("lohn_export", drole || "", schreibRechte);
-  const freigabenQ = useQuery({ queryKey: LOHN_FREIGABE_QK,
-    queryFn: () => lohnRepository.freigaben() });
+  const freigabenQ = useQuery(Q_FREIGABEN);
   const freigaben = freigabenQ.data || {};
   // L'IDENTITÉ de l'homme, pas son nom affiché : deux « Müller » ne partagent
   // pas une Freigabe. La règle vit au module (`lohnMaId`) depuis que le
@@ -2633,9 +2657,19 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
   const verbrauch = useVerbrauchsWochen({ weeks: data.weeks || [], mitarbeiter: (sd && sd.mitarbeiter) || [],
     preisEurL: +((sd && sd.preis) || 0) || null, enabled: seg === "monat" });
   const kfg = useMemo(() => normLohnKonfig(kf.konfig), [kf.konfig]);
+  // R3.4 : les Abzüge recevaient `kategorienJeMaFuer`, qui n'existait qu'à
+  // l'intérieur de MonatTab (ReferenceError, onglet planté : « Dieser Bereich
+  // konnte nicht geladen werden »). Même bâtisseur, mêmes lectures (clés
+  // partagées avec Lohn-Monat : une seule requête en cache).
+  const abzVwQ = useQuery({ ...Q_VERWALTUNG, enabled: seg === "abzuege" });
+  const abzAntraegeQ = useQuery({ ...Q_ANTRAEGE, enabled: seg === "abzuege" });
+  const qc = useQueryClient();
+  useEffect(() => { if (seg === "monat") for (const q of MONAT_VORLADEN) qc.prefetchQuery(q); }, [qc, seg]);
+  const kategorienJeMaFuer = useMemo(() => kategorienJeMaBauer({ antraege: abzAntraegeQ.data, verwaltung: abzVwQ.data, sd, einsaetze }),
+    [abzAntraegeQ.data, abzVwQ.data, sd, einsaetze]);
   const confQ = useQuery({
     queryKey: ["lohn", "confmap"],
-    queryFn: async () => ({ conf: await sGet(CONF_KEY, {}), conf2: await sGet(CONF2_KEY, {}) }),
+    queryFn: async () => { const [conf, conf2] = await Promise.all([sGet(CONF_KEY, {}), sGet(CONF2_KEY, {})]); return { conf, conf2 }; },   // R3.4 : ensemble, plus l'une après l'autre
     enabled: !!kfg.nurBestaetigt,
   });
   const statusMap = useMemo(
