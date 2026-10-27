@@ -10,7 +10,7 @@ import { clean, gleicherName } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { berlinTag } from "../../lib/dates.js";
-import { fahrtFehler, freiePlaetze, fahrzeugEinsatzFehler, fuehrerscheinPruefen, maFahrtAm } from "./logic.js";
+import { fahrtFehler, freiePlaetze, fahrzeugEinsatzFehler, fuehrerscheinPruefen, maFahrtAm, sitzplaetze, ueberbelegt } from "./logic.js";
 // La règle du TÜV vit chez le Fuhrpark : on l'importe, on ne la recopie pas.
 import { fahrzeugNutzungssperre } from "../fuhrpark/logic.js";
 // VT10F-G4-001 (10.09.2026) — le droit AVANT le magasin, comme chez Fuhrpark
@@ -190,7 +190,7 @@ const _roh = {
     // Changer le véhicule d'une Fahrt existante passe par le même contrôle :
     // sinon la règle ne tiendrait qu'à la création, et une modification
     // suffirait à y mettre la voiture qui est au garage.
-    if (patch && "fahrzeugId" in patch) fahrzeugPruefen(neu.fahrzeugId, patch.fahrzeuge);
+    if (patch && "fahrzeugId" in patch) fahrzeugPruefen(neu.fahrzeugId, patch.fahrzeuge); if (patch && "fahrzeugId" in patch) plaetzeNachFahrzeug(f, neu, patch); // n°11
     // « Le changement de conducteur (TEST 78) contourne la porte du permis »
     // — 02.09.2026, agents. La phrase juste au-dessus vaut MOT POUR MOT pour
     // le CONDUCTEUR : Wortlaut 170 / décision Q16 du 26.08 — personne ne
@@ -1775,4 +1775,21 @@ function einsteigenPruefen(alle, f, { maId = null, name = "" } = {}) {
   if (andere)
     throw new Error(`Fährt am ${f.datum} schon mit: ${andere.fahrt.baustelle || "—"}`
       + ` (${andere.rolle === "fahrer" ? "als Fahrer" : "als Mitfahrer"}) — erst dort aussteigen.`);
+}
+
+/** n°11 — LES PLACES SONT CELLES DU VÉHICULE QUI ROULE. Changer de
+ *  véhicule gardait `plaetze` de l'ancien : cinq hommes promis dans une
+ *  voiture de quatre, sans un mot. Au changement de `fahrzeugId`, les places
+ *  suivent le véhicule du parc (`sitzplaetze`) — sauf si le patch les donne
+ *  lui-même — et une Fahrt surchargée est refusée (Regel 8). Un véhicule
+ *  hors parc (privé, inconnu) garde les places saisies. Mute `neu`, lève. */
+function plaetzeNachFahrzeug(f, neu, patch) {
+  if ((neu.fahrzeugId || null) === (f.fahrzeugId || null)) return;
+  if (!("plaetze" in patch)) {
+    const fz = (Array.isArray(patch.fahrzeuge) ? patch.fahrzeuge : [])
+      .find((x) => x && x.id === neu.fahrzeugId);
+    if (fz) neu.plaetze = sitzplaetze(fz);
+  }
+  if (ueberbelegt(neu))
+    throw new Error(`Zu wenig Plätze im neuen Fahrzeug (${+neu.plaetze || 0}) für ${(neu.mitfahrer || []).length} Mitfahrer — erst aussteigen lassen (Regel 8).`);
 }
