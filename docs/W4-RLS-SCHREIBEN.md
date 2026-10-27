@@ -1,0 +1,132 @@
+# W4 „RLS-Schreiben“ — Inhalt geteilter KV-Schlüssel (27.10.2026)
+
+Migration `supabase/migrations/20261027040000_w4_rls_schreiben_eigene_eintraege.sql`,
+Bank `src/__tests__/w4/rls-schreiben-eigene-eintraege-pglite.test.js`.
+
+## Befund
+
+`app_state` speichert den ganzen Wert eines Schlüssels; `app_state_schreibbar`
+prüft nur den Schlüssel. Für ein Konto mit `profiles.role = 'mitarbeiter'`
+liefert `aktuelle_rollen()` `['mitarbeiter']` — eine Rolle **ohne jede
+Permission**. Sein drole („mitarbeiter“ oder leer) ist kein Dispo-Profil, die
+Schreibmatrix schweigt, `app_state_lesbar` endet mit `else true`. Gemessen am
+Bank (ohne Migration): ein MA ersetzt per REST die ganze Karte
+`state:tankbelegzuordnung` durch `{}`. Dasselbe galt für fast jeden Schlüssel —
+Geld (`state:fuelreq`), Plan, Stammdaten aller Kollegen.
+
+## Entscheidung: Variante (c) — Inhalts-Trigger, eine Regel je Schlüssel
+
+| Variante | Urteil |
+|---|---|
+| (a) Tabelle je Entität + RLS „eigene Zeile“ | ~30 Schlüssel, je Schreibpfad + Offline-Warteschlange umbauen; KV bleibt Lesequelle. Zu breit für einen Auftrag, Risiko für die Warteschlange. |
+| (b) SECURITY-DEFINER-RPC + KV sperren | Offline-Schreiben (Warteschlange spielt JSON nach) ginge verloren; jeder Pfad im Client zu ändern. |
+| **(c) BEFORE-Trigger, Diff alt/neu je Eintrag** | **Gewählt.** Der Client schreibt weiter den ganzen Wert per CAS; der Trigger lässt genau die Änderungen durch, die die App macht. Kein Client-Pfad, keine Warteschlange ändert sich. |
+
+`trg_15_app_state_ma_eigene` (BEFORE INSERT OR UPDATE auf `app_state`):
+
+* greift nur, wenn `app_state_ma_sitzung()`: JWT-Client (kein service_role,
+  keine SQL-Sitzung), dessen Rollen **keine** Permission tragen — Mitarbeiter
+  (auch Sakra), deaktivierte Konten, Konten ohne Profil. Jede Dispo-Rolle hat
+  Permissions und wird weiter von der Schreibmatrix beurteilt.
+* Identität (`app_state_ma_akte()`): wie `eigeneAkte` (src/lib/profil-laden.js):
+  `profiles.mitarbeiter_id`, sonst E-Mail, in `app:stammdaten.mitarbeiter`;
+  Rückfall Tabelle `mitarbeiter`. Name normalisiert wie `namensSchluessel`.
+* Schlüssel **ohne Regel** → für den MA abgelehnt (42501).
+* Schlüssel umbenennen → abgelehnt; Version nur gleich oder +1 (CAS aller Geräte).
+* Regel je Schlüssel in `app_state_ma_schreibregel` (JSON: `liste`, `karte`,
+  `objekt`, `menge`, `anhaengen` …; „eigen“ = Feld = eigene ID / eigener Name /
+  eigene Planzelle / eigener Beleg).
+* Drei Schlüssel normalisiert der Client bei **jedem** Schreiben komplett
+  (Sortierung, Defaults, Repack): `app:stammdaten`, `plan:week:*`,
+  `state:dokumente`. Ein Eintrags-Diff würde legitime Gesten ablehnen. Dort
+  **projiziert** der Server: Grundlage ist der Wert in der DB, übernommen wird
+  nur, was dem MA gehört; echte Fremdänderungen (fremde Fiche, fremder Block,
+  Mitarbeiter/Dokumente anlegen oder entfernen) werden abgelehnt.
+
+Hebel ohne Migration:
+
+```sql
+update public.app_state_ma_schalter set scharf = false;             -- alles aus
+update public.app_state_ma_schalter set unbekannt_sperren = false;  -- Schlüssel ohne Regel: durchlassen
+update public.app_state_ma_schreibregel set scharf = false where muster = '<schlüssel>';
+```
+
+## Inventar (Mitarbeiter-Konto)
+
+Schreibpfade aus `src/legacy/App.jsx` (MA, MaPlan, MaProfil, MaChat, FirstLogin)
+und den Modulen, die die MA-Welt einbindet.
+
+| Schlüssel | App-Pfad(e) | Was gehört dem MA | Regel | Risiko vorher |
+|---|---|---|---|---|
+| `state:tankbelegzuordnung` | kraftstoff/repository.js `zuordnungAendern` ← `belegEinreichen` (MeineAnfragen.jsx:498) | `z[belegId]` für Belege seiner Anfragen (fuelreq belege→transaktionen→anfragen.maId) | karte, Schlüssel `tankbeleg` | **hoch**: ganze Karte ersetzbar |
+| `state:fuelreq` | `einreichen`, `belegEinreichen`, `belegErgaenzen`, `chatSenden` | eigene `anfragen` (maId; neu nur `eingereicht`, Änderung nur → `beleg_erhalten`), eigene `belege` (Status nur → `eingereicht`), neue `bewegungen` (maId, grund `tankbeleg_differenz`/`korrektur`), neue `chats` (eigene Transaktion, `von: ma`); Rest unverändert | objekt | **hoch**: Geld, Saldo, Transaktionen |
+| `app:stammdaten` | MaProfil `updMe`, FirstLogin | eigene Fiche: `start, tel, geburtstag, notfallName, notfallTel, setupOk` | Projektion | **hoch**: alle Fichen, Firmendaten |
+| `plan:week:<tag>` | MaterialMaBereich → `writeWeekZusammengefuehrt` | Materialmenge (`blocks[bi].m[mi][2]`) in eigenem Block | Projektion | **hoch**: ganzer Plan |
+| `state:dokumente` | ablage.js `geoeffnet`, `unterschreiben`, `korrekturAnfordern`, `anManagerZurueck` | eigene umlauf/unterschriften (maId), entscheidungen/verlauf (Name), Abschluss seiner Unterschrift | Projektion | hoch |
+| `state:antraege` | `abwesenheitTor.erfassen` | eigene Anträge (`name`) | liste | mittel |
+| `state:conf`, `state:conf2` | Bestätigung v1/v2 | Schlüssel `<tag>_<eigener Name>`; Normalisierung der Schlüssel beim Start | karte (norm) | mittel |
+| `state:wa`, `state:durchfuehrung` | nur Schlüssel-Normalisierung beim Start | nichts | karte (norm) | hoch (Konstat) |
+| `state:msgs` | MA-Chat, Absage, Problem, Geburtstag | eigene Nachrichten (`maId`, `from: ma`); Dispo-Nachrichten seines Fadens nur `rm/rd`; `bday-<id>` | liste | mittel |
+| `state:qualis` | MaProfil | eigene (`maId`) | liste | mittel |
+| `state:verf` | MaProfil | Unterkarte `<eigene id>` | karte | niedrig |
+| `state:ist`, `state:psaq` | MaPlan | eigene Schicht (`<tag>_<bi>_<d>_<pi>`, Planzelle) | karte `schicht` | mittel (Lohn) |
+| `state:anwesen` | MaPlan, Sakra (zeitbefund `melden`) | Schichten seines Block-Tags (Team) | karte `schicht_team` | mittel |
+| `state:zeitbefunde` | Sakra `melden` | Einträge mit `ort` in seinem Block-Tag | karte `ort_team` | mittel |
+| `state:ln` | MaPlan, SakraLnBereich | `<tag>\|<bi>\|<d>` seines Block-Tags (Team) | karte `blocktag` | mittel |
+| `foto:<id>` | MaProfil | `foto:<eigene id>` | ganz | niedrig |
+| `file:<id>` | `saveFile` (Anhänge, LN, Quali) | neue Datei; ändern/leeren nur selbst angelegte (`app_state_ma_dateiautor`) oder von eigenem LN/Quali/Antrag referenzierte | datei | hoch (fremde Dokumente leeren) |
+| `state:fileindex`, `state:chatindex` | Index | nur anhängen | anhaengen | niedrig |
+| `state:notifstatus` | Glocke | Namensraum `ma:<id>`; anderswo nur Löschen (statusVergessen) | karte | niedrig |
+| `state:notifv2` | `sende`, `zurueckziehen`, `erinnern`, `kuerzen` | anlegen; eigene (`an: ma:<id>`); Entfernen/Neusenden nur Präfixe seiner Gesten (`beleg-fehlt:`, `antrag:`, `tausch-`, `chat:` …); Kürzen ab 2000 | liste | mittel |
+| `state:eventlog`, `…_tag_*`, `…_archiv_tag_*`, Zähler | `logEreignis` (KV-Modus) | anhängen; Rotation/Deckel entfernen nur die ältesten | anhaengen | mittel (Audit) |
+| `chat:konv:*` | MaChatSchichten | eigene Nachrichten (`vonId`); fremde nur `gelesenVon` ± eigene id; Deckel 300; Archiv-Flags entfernen | objekt | mittel |
+| `state:anschlag_lesungen` | MaAnschlaege | eigene Lesemarke je Aushang | karte | niedrig |
+| `state:material` | MaterialMaBereich | eigene Bewegungen (empfaengerId/empfaenger/wer), Rückgaben, Audit anhängen; Inventar unverändert | objekt | mittel |
+| `state:notation` | MaStellungnahme, Check-in | eigene Antwort `antworten[<id>]`; eigener Pünktlichkeitsvorschlag (status vorgeschlagen) | objekt | mittel |
+| `state:sonstige_antraege` | MaSonstigeAntraege | eigene Anträge (neu: kollege/beantragt; Rückzug → entfallen), Tausch-Antwort wenn `zielMitarbeiterId` = er, eigene Check-ins | objekt | mittel (Vorschuss) |
+| `state:nichtkonformitaeten` | MaAbweichungMelden, MaNkErklaerungen | neue Meldung (`erfasstVon` er, Rolle mitarbeiter); eigene Erklärung `antwort` | liste | mittel |
+| `state:fahrgemeinschaften`, `…_probleme` | MA-Panel | `empfangen/empfangZurueckgezogen/absagen[<id>]`, Status → Problem; Problem melden | objekt | niedrig |
+| `state:fuhrpark` | FahrzeugProtokollSheet | eigene Anfragen/Protokolle/Pannen; Fahrzeug auf sich nehmen/zurückgeben; vorige Zuordnung schließen | objekt | mittel |
+| **alle anderen** | — | — | abgelehnt | vorher: frei schreibbar |
+
+Nicht für den MA geregelt (bewusst abgelehnt): `state:lohnklaerung` (war schon
+gesperrt: lohn.write / Trigger trg_20), `state:anschlaege` (Altmigration
+`migriereVomLegacy` beim Start — Fehler wird gefangen, Dispo migriert).
+
+## Restrisiken (bewusst, mit Grund)
+
+* **Team-Ebene statt Sakra-Funktion** (`anwesen`, `zeitbefunde`, `ln`): der
+  Server prüft „gleicher Block-Tag“, nicht „ist Sakra“ — Sakra ist keine
+  Rolle, sondern eine Planfunktion; ein Teamkollege kann also die Anwesenheit
+  seines eigenen Teams melden (vorher: jede Schicht im ganzen Plan).
+* **Eventlog im KV-Modus**: ältestes Element darf entfernt werden (Rotation).
+  Volle Unveränderlichkeit bietet der Tabellenmodus des Verlaufs.
+* **notifv2**: MA darf Benachrichtigungen anlegen (die App sendet an Dispo);
+  Inhalte fremder Benachrichtigungen kann er nicht ändern.
+* **Projektion** (stammdaten/plan/dokumente): Fremdanteile einer MA-Schreibung
+  werden verworfen statt abgelehnt, wo der Client sie selbst durch
+  Normalisierung erzeugt.
+* Die Normalisierungen beim Start (`confGeladen` …) bleiben erlaubt, aber nur
+  als reine Umbenennung.
+
+## Dispo-Rollen (einsatzleiter, fuhrpark, lohn, projektmanager …)
+
+Nicht Teil dieses Triggers. Sie werden von der Schreibmatrix je Domäne
+beurteilt (20261016090000). Bekannte Unschärfe dort: die Matrix gibt je
+Schlüssel die **Vereinigung** der Domänen, z. B. `state:fuelreq` und
+`state:tankbelegzuordnung` auch für die Domäne `dateien` (teamleiter,
+einsatzleiter, fuhrpark, verwaltung, lohn). → Fachentscheidung an den
+Koordinator gemeldet (Vorschlag: dieselbe Regeltabelle mit einer Spalte
+„drole“ für Teil-Schreibrechte je Domäne).
+
+## Prüfung
+
+* `npx vitest run src/__tests__/w4/` — je Schlüssel: eigener Eintrag ok,
+  fremder abgelehnt, Ganz-Ersetzen abgelehnt; Dispo unberührt; Version;
+  Hebel; **rot ohne Migration** (MA leert `state:tankbelegzuordnung`).
+* `npm run test:db`, volle Suite `npx vitest run`.
+* Ausführung auf Staging/Prod nur durch den Deploy-Agenten; auf Staging zuerst
+  mit einem MA-Testkonto die MA-Welt durchklicken (Profil, Kraftstoff-Beleg,
+  Bestätigung, Chat, Dokument unterschreiben, Material) und die Postgres-Logs
+  auf `42501 … Mitarbeiterkonto` prüfen; bei unerwarteter Ablehnung den
+  Schlüssel per Hebel freigeben und melden.
