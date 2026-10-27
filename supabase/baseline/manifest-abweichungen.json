@@ -419,6 +419,16 @@
       "koerper:kvs_tankbelegzuordnung(p_alt text, p_neu text, p_version bigint, p_key text)",
       "koerper:kvs_tankbelegzuordnung_paritaet()",
       "koerper:kvs_tbz_zeilen(p_beleg text, p_rec jsonb)"
+    ],
+    "20261027001100": [
+      "funktion:mitarbeiter_profil_link_trg()",
+      "funktion:profil_mitarbeiter_link_trg()",
+      "funktion:profil_mitarbeiter_ziel(p_profil uuid, p_ref text)",
+      "koerper:mitarbeiter_profil_link_trg()",
+      "koerper:profil_mitarbeiter_link_trg()",
+      "koerper:profil_mitarbeiter_ziel(p_profil uuid, p_ref text)",
+      "trigger:mitarbeiter.trg_96_profil_link",
+      "trigger:profiles.trg_06_mitarbeiter_link"
     ]
   }
 }
