@@ -127,7 +127,7 @@ export default function Zeiterfassung({
   // par défaut ferait lire « ça ne coûte rien » là où la vérité est
   // « on ne sait pas encore ».
   saetzeCent = null,
-  onExport = null, onMonatAbschliessen = null, onKlaerung = null, toast = null,
+  onExport = null, onMonatAbschliessen = null, onKlaerung = null, toast = null, nachAbwesenheit = null,
   // Les sorties que l'hôte sait recevoir (`["lnw"]` au LN-Management) ;
   // `null` = toutes celles qu'`onExport` reçoit.
   exportZiele = null,
@@ -590,7 +590,7 @@ export default function Zeiterfassung({
       von, bis, akteur, rolle: drole, kanal: regel.kanal, clientRequestId: neuerRuf() });
     if (e && e.id) merkeRuecknahme({ art: "abwesenheit", antragId: e.id,
       label: `${tt("Abwesenheit")} · ${name}` });
-    sage(tt("Abwesenheit eingetragen."));
+    if (e && e.id && nachAbwesenheit) nachAbwesenheit(e); sage(tt("Abwesenheit eingetragen."));   // 27.10.2026 : les effets d'une absence accordée (compte, Einsatzleitung, krank im Urlaub, message) — ceux de la saisie téléphonique, par la même fonction
   });
 
   // ------------------------------------------------------------

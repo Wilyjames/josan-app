@@ -318,8 +318,8 @@ describe("R04 · A7 — le refus d'écriture doit se dire", () => {
     // MAINTENANT — l.5372 et l.5526 : le `console.warn` est doublé d'un
     // `toast(…, "err")` qui NOMME ce qui n'a pas eu lieu. A7 tenu.
     for (const m of ["[urlaub] Verbuchung", "[urlaub] Storno"]) {
-      const i = APP.indexOf(m);
-      const zeile = APP.slice(APP.lastIndexOf("\n", i) + 1, APP.indexOf("\n", i));
+      const Q = m === "[urlaub] Verbuchung" ? readFileSync(new URL("../../abwesenheit/wirkung.js", import.meta.url), "utf8") : APP; const i = Q.indexOf(m);   // 27.10.2026 : la réservation vit dans wirkung.js
+      const zeile = Q.slice(Q.lastIndexOf("\n", i) + 1, Q.indexOf("\n", i));
       expect(zeile, `${m} : l'échec doit atteindre l'humain, pas la console`).toMatch(/toast/);
     }
   });

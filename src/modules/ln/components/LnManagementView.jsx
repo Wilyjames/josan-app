@@ -73,7 +73,7 @@ import { darfSchreiben } from "../../../lib/roles.js";
 import { sGet } from "../../../lib/storage.js";
 import { AKTEN_KEY, aktenRegisterAus } from "../../../lib/akte.js";
 import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js";
-import { projekteRepository } from "../../projekte/repository.js";
+import { projekteRepository } from "../../projekte/repository.js"; import { abwesenheitGenehmigtWirkungen } from "../../abwesenheit/wirkung.js";
 // 516 : la carte du Kasten ouvre le Leistungsnachweis dérivé par la porte
 // Phase C, comme le dossier de la Baustelle.
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
@@ -1339,7 +1339,7 @@ export default function LnManagementView(props) {
               ist={props.ist != null ? props.ist : null}
               durchfuehrung={props.durchfuehrung != null ? props.durchfuehrung : null}
               antraege={props.antraege != null ? props.antraege : null}
-              conf={props.conf2 != null ? props.conf2 : null}
+              conf={props.conf2 != null ? props.conf2 : null} nachAbwesenheit={(e) => abwesenheitGenehmigtWirkungen(e, { data, antraege: props.antraege || [], drole, toast, msgs, setMsgs })}
               // 12.10.2026 · M6 (U-ZE-10) — les Klärungen de la case. Cet
               // onglet lit DÉJÀ la file (`klaerQ`, l. 225) ; il la passait à
               // tout le monde sauf à la Zeiterfassung, dont la section

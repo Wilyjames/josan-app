@@ -315,7 +315,7 @@ import { adminAntwortFehler } from "../lib/kontenFehler.js";
 // S26 (04.09.2026) : « Lädt … » n'est plus le repli d'une fiche introuvable.
 import { maStartZiel, eigeneAkte, profilEinstieg, EIGENE_AKTE, sitzungsWelt, maWeltEinstieg, WELT_MA } from "../lib/profil-laden.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFuer, safeFuer } from "../lib/psa.js";
-import { FUNKTIONEN, FUNKTIONS_KATALOG, EINGEBAUTE_CODES, funktionAnzeige, funktionKurz, funktionsLabel, funktionsCode, funktionsKuerzel, DOPPELFUNKTIONEN_STANDARD, eigeneFunktionPruefen, setEigeneFunktionen, STATUS, statusLabel, einsaetzeImZeitraum, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, geplanteSchicht, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, istLetzteSchicht, tagHatDaten, tagAmBoard, setDurchfuehrung, setBestaetigungsTor,
+import { FUNKTIONEN, FUNKTIONS_KATALOG, EINGEBAUTE_CODES, funktionAnzeige, funktionKurz, funktionsLabel, funktionsCode, funktionsKuerzel, DOPPELFUNKTIONEN_STANDARD, eigeneFunktionPruefen, setEigeneFunktionen, STATUS, statusLabel, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, geplanteSchicht, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, istLetzteSchicht, tagHatDaten, tagAmBoard, setDurchfuehrung, setBestaetigungsTor,
   // F1 et update 15 (28.09.2026, clauses 219/220) — l'identité d'une Schicht et
   // les Box d'un ATWS. `lib/woche.js` ré-exporte `schichtId.js` et `atws.js` en
   // entier : l'écran n'a qu'UNE porte à connaître, et le jour où la règle bouge
@@ -390,7 +390,7 @@ import { notificationsRepository, seedeDemoNotifications, schichtGlockenErledige
 // les trois noms du chevauchement : le banc S36 ⑧ lit la FIN de cette ligne mot
 // pour mot (« … ueberschneidungZeitraum } from … »), et un garde voisin ne se
 // désarme pas pour une virgule.
-import { KRANK_IM_URLAUB_EMPFAENGER, urlaubstageImKrank, antragStatusMeldung, abwesenheitDatumFehler, DATUM_UNGUELTIG_TEXT, abwesenheitUeberschneidung, ueberschneidungWort, ueberschneidungZeitraum } from "../modules/abwesenheit/logic.js";
+import { antragStatusMeldung, abwesenheitDatumFehler, DATUM_UNGUELTIG_TEXT, abwesenheitUeberschneidung, ueberschneidungWort, ueberschneidungZeitraum } from "../modules/abwesenheit/logic.js"; import { urlaubGenehmigtWirkung as urlaubWirkungGeteilt, krankImUrlaubWirkung as krankWirkungGeteilt, abwesenheitGenehmigtWirkungen, erfassungsNachricht } from "../modules/abwesenheit/wirkung.js";
 // 05.09.2026 · S23 (confirmation KONF2) — le refus d'une date que la maison ne
 // sait pas lire se DIT, avec le champ et la valeur telle qu'elle a été reçue.
 // Le mot vient du module, la valeur se pose à côté : un gabarit ne se traduit pas.
@@ -5771,7 +5771,7 @@ function Dispo(props){
           {dfVolet==="zeit"&&<Zeiterfassung week={week} sicht="durchfuehrung" heute={isoDay(new Date())}
             drole={drole} schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
             anwesen={props.anwesen} ist={props.ist} durchfuehrung={props.durchfuehrung}
-            antraege={props.antraege} conf={props.conf2} toast={props.toast}
+            antraege={props.antraege} conf={props.conf2} toast={props.toast} nachAbwesenheit={(e)=>abwesenheitGenehmigtWirkungen(e,{data,antraege:props.antraege,drole,toast:props.toast,msgs:props.msgs,setMsgs:props.setMsgs,label:(ANTRAG_META[e.typ]&&ANTRAG_META[e.typ].label)||"Antrag"})}
             saetzeCent={props.saetzeCent} klaerungen={zbKlaerungen}
             onKlaerung={zbKlaerungOeffnen}/>}
         </>:<KeineWoche go={go}/>)}
@@ -5863,7 +5863,7 @@ function Dispo(props){
           {abwVolet==="zeit"&&(week?<Zeiterfassung week={week} sicht="lohn" heute={isoDay(new Date())} drole={drole}
             schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
             anwesen={props.anwesen} ist={props.ist} durchfuehrung={props.durchfuehrung}
-            antraege={props.antraege} conf={props.conf2} toast={props.toast}
+            antraege={props.antraege} conf={props.conf2} toast={props.toast} nachAbwesenheit={(e)=>abwesenheitGenehmigtWirkungen(e,{data,antraege:props.antraege,drole,toast:props.toast,msgs:props.msgs,setMsgs:props.setMsgs,label:(ANTRAG_META[e.typ]&&ANTRAG_META[e.typ].label)||"Antrag"})}
             saetzeCent={props.saetzeCent} klaerungen={zbKlaerungen}
             onKlaerung={zbKlaerungOeffnen}/>:<KeineWoche go={go}/>)}
         </>}
@@ -13173,56 +13173,56 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
   // Effets d'un Urlaub GENEHMIGT — décompte du solde (CORRECTION 25.07) +
   // libération Einsatzleitung si des Schichten sont touchées (Wortlaut 33).
   // Partagés entre la décision normale et la saisie téléphonique (n°103).
-  const urlaubGenehmigtWirkung=(a)=>{
-    const m=(a.maId&&(((data&&data.stammdaten&&data.stammdaten.mitarbeiter)||[]).find(x=>x&&x.id===a.maId)))||maByName(data&&data.stammdaten,a.name);
-    if(!m){toast(tt("Mitarbeiter nicht in Stammdaten — Urlaub nicht verbucht"),"err");return;}
-    // ============================================================
-    //  03.09.2026 (14 h) — LA LIBÉRATION NE PART PLUS AVANT SA CAUSE.
-    //
-    //  CONSTAT. Les deux effets étaient posés CÔTE À CÔTE, jamais l'un après
-    //  l'autre : `urlaubVerbuchen(...)` lançait sa promesse, et la suite —
-    //  `einsatzFreigabeAnfordern`, la Meldung à l'Einsatzleitung, le toast
-    //  « Einsatzleitung muss freigeben » — s'exécutait SYNCHRONEMENT, sans
-    //  jamais regarder si la réservation avait abouti. Magasin froid, session
-    //  morte, refus d'écriture : le compte d'Urlaub ne bougeait pas (l'écran
-    //  le disait, depuis A7), et l'Einsatzleitung recevait quand même l'ordre
-    //  de libérer des Schichten pour un congé qui n'était décompté nulle
-    //  part. Le second effet affirmait un fait que le premier venait de rater.
-    //
-    //  RÈGLE. Un effet qui NOMME un autre fait attend ce fait. La libération
-    //  est donc CHAÎNÉE au succès de la réservation ; sur échec, on ne
-    //  réclame rien à personne, et le message d'erreur reste le seul mot dit.
-    // ============================================================
-    // Wortlaut (33) : le congé ne retire personne du plan tout seul. Si des
-    // Schichten sont touchées, l'EINSATZLEITUNG doit libérer d'abord —
-    // c'est elle qui sait si le chantier tient sans lui. Déclaré ici, JOUÉ
-    // seulement après une réservation réussie (voir ci-dessous).
-    const freigabeAnfordern=()=>{
-    const betroffen=einsaetzeImZeitraum(data,a.name,a.von,a.bis);
-    if(!betroffen.length)return;
-    verwaltungRepository.einsatzFreigabeAnfordern({antragId:a.id,maId:m.id,maName:a.name,
-      von:a.von,bis:a.bis,schichten:betroffen}).catch(e=>console.warn("[urlaub] Freigabe",e));
-    notificationsRepository.sende({an:"dispo:einsatzleiter",typ:"urlaub_freigabe",
-      prioritaet:"wichtig",id:"urlaub-frei:"+a.id,
-      titel:tt("Urlaub genehmigt — Einsatz freigeben?"),
-      text:`${a.name}: ${betroffen.length} ${tt("geplante Schicht(en) betroffen")} (${a.von} – ${a.bis||a.von}).`,
-      // La cible menait au Wochenplan, ou RIEN ne montrait la demande : on
-      // reclamait une decision a quelqu'un qui n'avait nulle part ou la
-      // prendre. Elle mene desormais a l'ecran qui porte l'arbitrage (n°33).
-      ziel:{view:"abwesenheiten"}}).catch(()=>{});
-    toast(`⚠ ${betroffen.length} ${tt("geplante Schicht(en) — Einsatzleitung muss freigeben")}`,"warn");};
-    verwaltungRepository.urlaubVerbuchen({maId:m.id,antragId:a.id,von:a.von,bis:a.bis,
-      akteur:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Verwaltung"})
-      .then(r=>{if(r.tage>0)toast(`🏖 ${r.tage} ${tt("Urlaubstag(e) vom Konto abgezogen")}`);
-        // n°217 : deux Anträge chevauchants — les jours déjà comptés ne se
-        // recomptent pas, et l'écran le DIT au lieu de se taire.
-        else if(r.schonGedeckt)toast(`🏖 ${tt("Tage schon durch anderen Urlaub gezählt — 0 abgezogen")}`,"warn");
-        freigabeAnfordern();})
-      // 02.09.2026, agents — A7 « le refus d'écriture se dit » : hors ligne
-      // ou sur un 401, le congé était approuvé à l'écran et le compte n'avait
-      // pas bougé, sans un mot — l'échec n'allait qu'à la CONSOLE.
-      .catch(e=>{console.warn("[urlaub] Verbuchung",e);toast("Urlaubstage konnten NICHT vom Konto abgezogen werden","err");});
-  };
+  const urlaubGenehmigtWirkung=(a)=>urlaubWirkungGeteilt(a,{data,drole,toast});   // 27.10.2026 : le corps vit dans modules/abwesenheit/wirkung.js — la Zeiterfassung l'appelle aussi
+  // (corps déplacé, au mot près, dans modules/abwesenheit/wirkung.js#urlaubGenehmigtWirkung : décompte, puis libération chaînée au succès — 03.09.2026)
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
   // ============================================================
   //  12.08 · DÉFAUT n°111, SECONDE MOITIÉ — LE COMPTE ET LE NACHWEIS NE
   //  DISAIENT PLUS LA MÊME CHOSE.
@@ -13247,26 +13247,26 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
   // lire est une règle que personne ne relit : c'est le n°53, puis le n°109
   // où un banc avait gelé une liste incomplète. Ce composant ne fait plus que
   // l'APPELER au bon moment ; le déclencheur était justement ce qui manquait.
-  const krankImUrlaubWirkung=(a)=>{
-    const jours=urlaubstageImKrank(antraege||[],a);
-    const tage=jours.length;
-    if(!tage)return;
-    const von=String(a.von||"").slice(0,10);
-    const bis=String(a.bis||a.von||"").slice(0,10);
-    const txt=`${a.name}: ${tage} ${tt("Urlaubstag(e) fallen in eine Krankmeldung")} `
-      +`(${von} – ${bis}). ${tt("Der Nachweis zählt den Tag als Krank — das Urlaubskonto noch nicht.")}`;
-    // L'ID PORTE LE DESTINATAIRE. Sans lui, le second avis écrase le premier
-    // et un seul profil reçoit quoi que ce soit — le n°60 l'avait écrit noir
-    // sur blanc dans ce dépôt, et j'ai refait la faute : mesuré à l'écran,
-    // 223 → 224 notifications, seul le Lohn servi, la Verwaltung muette.
-    // Une leçon déjà écrite ne protège personne tant qu'on ne la relit pas.
-    for(const rolle of KRANK_IM_URLAUB_EMPFAENGER)
-      notificationsRepository.sende({an:"dispo:"+rolle,typ:"krank_im_urlaub",
-        prioritaet:"wichtig",id:`krank-im-urlaub:${rolle}:${a.id}`,
-        titel:tt("Krank im genehmigten Urlaub — Urlaubskonto prüfen"),
-        text:txt,ziel:{view:"urlaubverw"}}).catch(()=>{});
-    toast(`⚠ ${tage} ${tt("Urlaubstag(e) fallen in eine Krankmeldung — Urlaubskonto prüfen")}`,"warn");
-  };
+  const krankImUrlaubWirkung=(a)=>krankWirkungGeteilt(a,{antraege,toast});   // 27.10.2026 : le corps vit dans modules/abwesenheit/wirkung.js
+  // (corps déplacé dans modules/abwesenheit/wirkung.js#krankImUrlaubWirkung — l'id porte le destinataire, n°60)
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
+  //
   // n°103 : « où est-ce qu'on écrit que X est malade de telle date à telle
   // date ? » — la saisie BUREAU d'une absence signalée par téléphone. Si le
   // rôle a le droit de décider ce type (Krank : aussi l'Einsatzleitung),
@@ -13321,18 +13321,18 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
     logEreignis({domaene:"antraege",aktion:"antrag_telefonisch",nachher:neu.status,
       ref:{antragId:neu.id,typ:neu.typ,name:neu.name,von:neu.von,bis:neu.bis},
       grund:basis}).catch(e=>console.warn("[antraege] Verlauf",e));
-    if(sofort&&teTyp==="urlaub")urlaubGenehmigtWirkung(neu);
+    if(sofort)abwesenheitGenehmigtWirkungen(neu,{data,antraege,drole,toast,msgs,setMsgs,label:(ANTRAG_META[teTyp]&&ANTRAG_META[teTyp].label)||"Antrag"});else erfassungsNachricht(neu,{data,msgs,setMsgs,drole,sofort:false,label:(ANTRAG_META[teTyp]&&ANTRAG_META[teTyp].label)||"Antrag",ts:jetzt});   // 27.10.2026 : les effets ET le message, une fois, par la fonction que la Zeiterfassung appelle aussi
     // n°111 : la saisie téléphonique vaut TOUT DE SUITE quand le rôle a le
     // droit de décider — c'est donc une seconde porte vers le même fait, et
     // une règle ne vaut que le nombre de portes qu'elle garde.
-    if(sofort&&teTyp==="krank")krankImUrlaubWirkung(neu);
+    // (l'avis « krank im Urlaub » part avec les effets ci-dessus)
     // le Mitarbeiter retrouve la saisie dans SES messages, dans SA langue
-    if(setMsgs&&data){const m=maByName(data.stammdaten,teName);const L=(m&&m.sprache)||"de";
-      const lbl=(ANTRAG_META[teTyp]&&ANTRAG_META[teTyp].label)||"Antrag";
-      setMsgs([...(msgs||[]),{id:uid(),maId:m?m.id:teName,name:teName,from:"dispo",
-        von:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Disposition",topic:"allgemein",
-        text:(sofort?"✅ ":"⏳ ")+ttFor(L,lbl)+" — "+ttFor(L,sofort?"telefonisch erfasst":"erfasst, wartet auf Entscheidung"),
-        ts:jetzt,rd:false,rm:false}]);}
+    // (le message au salarié — dans SA langue, UN par Antrag — vit dans wirkung.js#erfassungsNachricht)
+      //
+      //
+        //
+        //
+        //
     setTeName("");setTeVon("");setTeBis("");setTeNotiz("");setTeOffen(false);
     toast(sofort?tt("Erfasst — gilt sofort und fließt in die Planung ein"):tt("Erfasst — wartet auf Entscheidung (GF / Teamleiter)"));
   };
@@ -16210,7 +16210,7 @@ function printLohnabrechnung(data,sd,name,mk,ist,sagen,kategorien,befund=null){
 // entrent dans la signature : la Zeiterfassung recompose son Zeitbefund
 // depuis QUATRE magasins, et cet écran n'en passait que deux. Ils arrivent
 // par `{...props}`, ils ne sont donc demandés à personne de plus.
-function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist,antraege,drole,
+function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist,antraege,drole,msgs=null,setMsgs=null,
   anwesen=null,durchfuehrung=null,conf2=null,oeffneZiel=null,
   // I1 (update 16, Wortlaut 222) — LA CARTE DES BEFUNDS. Elle porte le
   // décompte du Lohn-Manager, à l'euro. `null` = pas encore lu, jamais `{}`.
@@ -16929,7 +16929,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       antraege={antraege!=null?antraege:null} conf={conf2!=null?conf2:null}
       saetzeCent={saetzeCent!=null?saetzeCent:null}
       klaerungen={zbKlaerungen} onKlaerung={onKlaerung}
-      toast={toast}/>}
+      toast={toast} nachAbwesenheit={(e)=>abwesenheitGenehmigtWirkungen(e,{data,antraege,drole,toast,msgs,setMsgs,label:(ANTRAG_META[e.typ]&&ANTRAG_META[e.typ].label)||"Antrag"})}/>}
   </div>);
 }
 

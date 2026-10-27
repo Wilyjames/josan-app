@@ -67,9 +67,9 @@ describe("(C) le repli d'un profil absent est KEIN_PROFIL, plus jamais « master
 //  part et l'Einsatzleitung recevait quand même l'ordre de libérer.
 // ------------------------------------------------------------
 const WIRKUNG = (() => {
-  const i = APP.indexOf("const urlaubGenehmigtWirkung=(a)=>{");
-  const j = APP.indexOf("12.08 · DÉFAUT n°111, SECONDE MOITIÉ", i);
-  return APP.slice(i, j);
+  const W = readFileSync(path.join(SRC, "modules", "abwesenheit", "wirkung.js"), "utf8");   // 27.10.2026 : le corps a quitté App.jsx, au mot près (la Zeiterfassung l'appelle aussi)
+  const i = W.indexOf("export function urlaubGenehmigtWirkung(");
+  return W.slice(i, W.indexOf("export function krankImUrlaubWirkung(", i));
 })();
 
 describe("(D) la demande de libération attend la réservation du congé", () => {
@@ -81,13 +81,13 @@ describe("(D) la demande de libération attend la réservation du congé", () =>
 
   it("② LE DÉFAUT : la libération ne s'exécute plus à côté de la réservation", () => {
     // Elle vit maintenant dans une fonction NOMMÉE, appelée du `.then`.
-    expect(WIRKUNG).toContain("const freigabeAnfordern=()=>{");
+    expect(WIRKUNG).toContain("const freigabeAnfordern = () => {");
     expect(WIRKUNG).toContain("freigabeAnfordern();");
     // …et son seul appel est DANS le `.then` de la réservation.
     const appels = WIRKUNG.split("freigabeAnfordern();").length - 1;
     expect(appels, "la libération est appelée ailleurs qu'après la réservation").toBe(1);
-    const then = WIRKUNG.indexOf(".then(r=>{");
-    const catchIdx = WIRKUNG.indexOf(".catch(e=>{console.warn(\"[urlaub] Verbuchung\"");
+    const then = WIRKUNG.indexOf(".then((r) => {");
+    const catchIdx = WIRKUNG.indexOf(".catch((e) => { console.warn(\"[urlaub] Verbuchung\"");
     const appel = WIRKUNG.indexOf("freigabeAnfordern();");
     expect(then).toBeGreaterThan(0);
     expect(appel, "l'appel n'est pas dans le .then de la réservation").toBeGreaterThan(then);
@@ -96,7 +96,7 @@ describe("(D) la demande de libération attend la réservation du congé", () =>
   });
 
   it("③ sur échec, RIEN n'est réclamé à personne — seul le message d'erreur parle", () => {
-    const cat = WIRKUNG.slice(WIRKUNG.indexOf(".catch(e=>{console.warn(\"[urlaub] Verbuchung\""));
+    const cat = WIRKUNG.slice(WIRKUNG.indexOf(".catch((e) => { console.warn(\"[urlaub] Verbuchung\""));
     expect(cat).toContain("Urlaubstage konnten NICHT vom Konto abgezogen werden");
     expect(cat, "la libération repart quand même depuis le chemin d'échec")
       .not.toContain("freigabeAnfordern();");

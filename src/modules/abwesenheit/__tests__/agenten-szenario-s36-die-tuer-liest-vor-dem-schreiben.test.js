@@ -333,7 +333,7 @@ describe("S36 ③ · l'écran prévient tôt, la porte tranche", () => {
     // n°119 : rien de conséquent ne part avant le verdict de l'écriture.
     expect(nach.indexOf("if(tor.konflikt)"),
       "la porte tranche avant la trace").toBeLessThan(nach.indexOf("logEreignis("));
-    expect(nach.indexOf("if(!tor.ok)return;")).toBeLessThan(nach.indexOf("urlaubGenehmigtWirkung"));
+    expect(nach.indexOf("if(!tor.ok)return;")).toBeLessThan(nach.indexOf("abwesenheitGenehmigtWirkungen"));   // 27.10.2026 : les effets partent par la fonction partagée (wirkung.js)
   });
 
   it("l'accord applique le verdict de la porte, et la Rückfrage part avec sa question", () => {
