@@ -7,10 +7,10 @@
   "wintertage": 7
  },
  "hinweis": "sans --banc-anker, les ancres ne sont pas confrontées : elles se mesurent à l'écran",
- "gemessenAm": "2026-10-27T16:25:46.614Z",
- "kopf": "d475fa7a2ddcda38474a5ed93b2a362dca0eb48b",
+ "gemessenAm": "2026-10-27T17:00:53.863Z",
+ "kopf": "6bcdd76886e1ca37003ae7d494a2c65bebbc6614",
  "sockel": null,
- "ligneEtat": "4432 des 7410 gestes jouables, 59,8 %, socle d475fa7a2ddcda38474a5ed93b2a362dca0eb48b",
+ "ligneEtat": "4432 des 7410 gestes jouables, 59,8 %, socle 6bcdd76886e1ca37003ae7d494a2c65bebbc6614",
  "synthese": {
   "text": "jouables 4432/7410 (59,8 %), à blanc 450 de plus (recette à écrire), écartés 1397, fautifs 1581, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
   "gesamt": 7410,
@@ -1500,9 +1500,9 @@
   },
   {
    "tag": "2026-12-03",
-   "gesamt": 488,
+   "gesamt": 489,
    "spielbar": 385,
-   "ausgeschlossen": 8,
+   "ausgeschlossen": 9,
    "fehlerhaft": 95,
    "nurTrocken": 1,
    "schema": 0,
@@ -1533,9 +1533,9 @@
      "ursachen": {}
     },
     "kontrolle": {
-     "gesamt": 274,
+     "gesamt": 275,
      "spielbar": 171,
-     "ausgeschlossen": 8,
+     "ausgeschlossen": 9,
      "fehlerhaft": 95,
      "nurTrocken": 1,
      "schema": 0,
@@ -1559,9 +1559,9 @@
   },
   {
    "tag": "2026-12-04",
-   "gesamt": 556,
+   "gesamt": 557,
    "spielbar": 309,
-   "ausgeschlossen": 28,
+   "ausgeschlossen": 29,
    "fehlerhaft": 219,
    "nurTrocken": 99,
    "schema": 0,
@@ -1590,9 +1590,9 @@
      "ursachen": {}
     },
     "kontrolle": {
-     "gesamt": 416,
+     "gesamt": 417,
      "spielbar": 171,
-     "ausgeschlossen": 26,
+     "ausgeschlossen": 27,
      "fehlerhaft": 219,
      "nurTrocken": 99,
      "schema": 0,
@@ -1728,9 +1728,9 @@
   },
   {
    "tag": "2026-12-07",
-   "gesamt": 241,
+   "gesamt": 239,
    "spielbar": 188,
-   "ausgeschlossen": 11,
+   "ausgeschlossen": 9,
    "fehlerhaft": 42,
    "nurTrocken": 3,
    "schema": 0,
@@ -1759,9 +1759,9 @@
      "ursachen": {}
     },
     "kontrolle": {
-     "gesamt": 114,
+     "gesamt": 112,
      "spielbar": 63,
-     "ausgeschlossen": 9,
+     "ausgeschlossen": 7,
      "fehlerhaft": 42,
      "nurTrocken": 3,
      "schema": 0,
