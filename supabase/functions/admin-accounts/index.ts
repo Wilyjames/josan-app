@@ -90,8 +90,15 @@ Deno.serve(async (req) => {
     const { data: prof } = await admin.from("profiles").select("role,drole,droles,aktiv").eq("id", u.user.id).maybeSingle();
     const meineRollen = [prof?.drole, ...(Array.isArray(prof?.droles) ? prof.droles : [])];
     const ichBinAktiv = prof?.aktiv !== false;
+    // W4 · 27.10.2026 : le serveur juge par DROIT NOMMÉ (role_permissions,
+    // réglable dans l'app). La liste écrite ne sert plus que de repli tant que
+    // la migration W4 n'est pas posée (RPC absente).
+    const rechtFuer = async (recht: string, repli: boolean) => {
+      const { data, error } = await admin.rpc("hat_recht_fuer", { p_uid: u.user.id, p_recht: recht });
+      return error ? repli : data === true;
+    };
     const isAdmin = ichBinAktiv && prof?.role === "disposition"
-      && meineRollen.some((r) => r === "master" || r === "chefin");
+      && await rechtFuer("sonder.vollzugriff", meineRollen.some((r) => r === "master" || r === "chefin"));
 
     // ============================================================
     //  07.10.2026 · Wortlaut 390 — « IL DOIT AVOIR LA POSSIBILITÉ D'INVITER
@@ -128,7 +135,7 @@ Deno.serve(async (req) => {
     const EINLADE_ROLLEN = ["master", "chefin", "verwaltung"];
     const darfEinladen = prof?.role === "disposition"
       && EINLADE_AKTIONEN.includes(action)
-      && meineRollen.some((r) => r && EINLADE_ROLLEN.includes(r));
+      && await rechtFuer("sonder.mitarbeiter_einladen", meineRollen.some((r) => r && EINLADE_ROLLEN.includes(r)));
     // n°2 : la porte etroite de la Verwaltung juge la meme chose — un compte
     // desactive n'invite pas davantage qu'il n'administre.
     if (!ichBinAktiv) return json({ error: "Dieses Konto ist deaktiviert." }, 403);

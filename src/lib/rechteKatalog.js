@@ -1,0 +1,148 @@
+// ============================================================
+//  W4 · RECHTE-EINHEIT (27.10.2026) — LE CATALOGUE DE TOUS LES DROITS.
+//
+//  Ordre du Inhaber : « on doit pouvoir vraiment einstellen et régler tous les
+//  droits sans problèmes ». Chaque droit a un NOM (la clé de
+//  `public.role_permissions`), un groupe, une sorte (lesen / schreiben /
+//  ansicht / sonder) et une phrase allemande qui dit ce qu'il ouvre.
+//
+//  Le STANDARD de chaque droit est lu dans les listes du code (roles.js) :
+//  c'est l'« Alt » de la bascule, semé 1:1 par la migration
+//  20261027100000_w4_rechte_einheit.sql (banc w4-rechte-einheit : Alt = Neu
+//  par rôle et par clé). Les droits purement serveur (`plan.write`,
+//  `lohn.select`…) n'ont pas de standard ici : leur vérité est la table.
+// ============================================================
+import {
+  SCHREIB_BEREICHE, ALLE_PROFILE, DISPO_ALLOW, unentziehbar, BILANZ_SECS, ROLE_TOPICS, TOPICS,
+  DARF_RECHTE_AENDERN, LOHN_JE_PERSON, MITARBEITER_WRITE_SERVER, DOKUMENTREGEL_ROLLEN,
+} from "./roles.js";
+
+/** Les menus de la Disposition (NAVG, legacy/App.jsx) : vue → [libellé, groupe]. */
+export const ANSICHT_LABEL = Object.freeze({
+  lage: ["Lage", "Smart"], assistent: ["Josan-Assistent", "Smart"], entscheidungen: ["Entscheidungen", "Smart"],
+  gfcockpit: ["Zahlen-Cockpit", "Geschäftsführung"], berichte: ["Berichte", "Geschäftsführung"],
+  koord: ["Koordination", "Koordination"], todosall: ["Alle Aufgaben", "Koordination"], ziele: ["Ziele", "Koordination"],
+  ueberwachung: ["Überwachung", "Koordination"], cockpit: ["Cockpit", "Steuerung"], monat: ["Monat & Statistik", "Steuerung"],
+  finanzen: ["Kosten & Erlöse", "Steuerung"], rentab: ["Rentabilität je Baustelle", "Statistik"],
+  statzuord: ["Kosten-Zuordnung", "Statistik"], statkosten: ["Kostenmodell", "Statistik"], defizit: ["Wirtschaft", "Statistik"],
+  plan: ["Wochenplan", "Planung"], quartal: ["Wochen-Übersicht", "Planung"], bilanz: ["Wochenbilanz", "Planung"],
+  postfach: ["Baustellen-Postfach", "Planung"], datencenter: ["Datencenter", "Planung"], fuel: ["Kraftstoff", "Kraftstoff"],
+  material: ["Material", "Material"], matverfolgung: ["Material-QR", "Material"], ln: ["Leistungsnachweise", "Leistungsnachweise"],
+  notation: ["Notation & Stellungnahme", "Planung"], wa: ["WhatsApp", "Kommunikation"], unbest: ["Bestätigungen", "Kommunikation"],
+  durchfuehrung: ["Durchführung", "Kommunikation"], msgs: ["Mitteilungen", "Kommunikation"], antr: ["Anträge", "Kommunikation"],
+  abwesenheiten: ["Abwesenheiten", "Kommunikation"], todos: ["Meine Aufgaben", "Koordination"],
+  unterkunft: ["Unterkunft", "Unterkunft & Fahrten"], fahrgemeinschaft: ["Fahrgemeinschaft", "Unterkunft & Fahrten"],
+  fzliste: ["Fahrzeugliste", "Fuhrpark"], fzzuord: ["Auto ↔ Mitarbeiter", "Fuhrpark"], fzprotokoll: ["Übergabe-Protokolle", "Fuhrpark"],
+  fzpostfach: ["Fahrzeugpostfach", "Fuhrpark"], fzfuehrerschein: ["Führerscheine", "Fuhrpark"], fzadac: ["ADAC", "Fuhrpark"],
+  fzwartung: ["TÜV & Wartung", "Fuhrpark"], fzereignis: ["Ereignisse", "Fuhrpark"], fzfahrten: ["Fahrten je Fahrzeug", "Fuhrpark"],
+  fzversicherung: ["Versicherung", "Fuhrpark"], fzkosten: ["Kfz-Kosten", "Fuhrpark"],
+  dokumente: ["Dokumente & Scheine", "Personal & Kosten"], schulungen: ["Schulungen", "Personal & Kosten"],
+  urlaubverw: ["Urlaub", "Personal & Kosten"], bestaetigungen: ["Bestätigungen (Personal)", "Personal & Kosten"],
+  kosten: ["Kosten", "Personal & Kosten"], psakleidung: ["PSA & Kleidung", "Personal & Kosten"],
+  medizinisch: ["Medizin. Unterlagen", "Personal & Kosten"], lohnauto: ["Lohn (automatisch)", "Lohn"],
+  lohn: ["Lohnabrechnungen", "Lohn"], lohnmonat: ["Lohn-Monat", "Lohn"], loehne: ["Stundenlöhne", "Lohn"],
+  speicher: ["Speicher", "System"], stamm: ["Stammdaten", "Verwaltung"], projekte: ["Projekte & Nachträge", "Projekte"],
+  qmcockpit: ["QM-Übersicht", "Qualität"], abweichungen: ["Abweichungen & Maßnahmen", "Qualität"],
+  auditmappe: ["Audit-Mappe", "Qualität"], dokumentation: ["Dokumentation", "Protokoll"],
+  verlauf: ["Verlauf (wer hat was getan)", "Protokoll"], diagnose: ["System-Health", "System"],
+  konto: ["Mein Konto", "Team"], showroom: ["Showroom", "Team"],
+});
+
+/** Les neuf blocs de la Wochenbilanz (legacy/App.jsx, `showSec`). */
+export const BILANZ_BLOCK_LABEL = Object.freeze({
+  "01": "Wochenübersicht", "02": "Stunden pro Funktion", "03": "Mitarbeiter der Woche",
+  "04": "Kraftstoff (Euro-Beträge)", "05": "Alle Einsätze pro Tag", "06": "Material im Einsatz",
+  "07": "Ohne Leistungsnachweis", "08": "Ohne Rechnungsfreigabe", "09": "Doppelschichten",
+});
+
+/** Groupe d'un domaine d'écriture (pour l'écran : un domaine = une ligne). */
+const BEREICH_GRUPPE = {
+  plan: "Planung", material: "Material", fuhrpark: "Fuhrpark", bestaetigung: "Kommunikation", durchfuehrung: "Kommunikation",
+  zeitbefund: "Lohn", nachtrag: "Projekte", nachtrag_entscheiden: "Projekte", abschluss: "Lohn", ln: "Leistungsnachweise",
+  ln_anforderung: "Leistungsnachweise", einsatz_freigabe: "Planung", buero: "Lohn", kraftstoff: "Kraftstoff",
+  tankbeleg_zuordnung: "Kraftstoff", unterkunft: "Unterkunft & Fahrten", fahrgemeinschaft: "Unterkunft & Fahrten",
+  dateien: "Kommunikation", anschlaege: "Kommunikation", kosten: "Statistik", entscheidung: "Smart",
+  entscheidung_vorschlag: "Smart", lohn: "Lohn", lohn_abzuege: "Lohn", lohn_export: "Lohn", berichte_lesen: "Geschäftsführung",
+  dokumentation: "Protokoll", antraege: "Kommunikation", abwesenheit: "Kommunikation", nachrichten: "Kommunikation",
+  sakra: "Kommunikation", koordination: "Koordination", ziele: "Koordination", notation: "Planung", projekte: "Projekte",
+  akte: "Personal & Kosten", "dokument-senden": "Kommunikation", qm_freigabe: "Qualität", nachfassen: "Qualität",
+  dokument_archivieren: "Leistungsnachweise", nichtkonformitaet_melden: "Qualität", nichtkonformitaet: "Qualität",
+  nichtkonformitaet_massnahme: "Qualität", nichtkonformitaet_abschluss: "Qualität", audit_mappe: "Qualität",
+  kette: "Koordination", erfahrung: "Koordination", verlauf: "Protokoll", verwaltung: "Personal & Kosten",
+  meldungen: "Kommunikation", lesequittung: "Kommunikation",
+};
+
+/** Les droits SPÉCIAUX : une décision qui n'est ni un menu ni un domaine. */
+export const SONDERRECHTE = Object.freeze([
+  { recht: "rechte.write", gruppe: "Rechte", label: "Rechte ändern",
+    erklaerung: "Darf diese Rechte-Tabelle ändern (Haken setzen und entfernen). Der Administrator behält dieses Recht immer.",
+    standard: DARF_RECHTE_AENDERN },
+  { recht: "sonder.vollzugriff", gruppe: "Rechte", label: "Voller Zugriff (Administrator-Ebene)",
+    erklaerung: "Sieht und bedient die Administrator-Funktionen der Oberfläche (Zugänge, Hausstandard, Sicherungen).",
+    standard: ["master", "chefin"] },
+  { recht: "sonder.verdienst_je_person", gruppe: "Lohn", label: "Verdienst € je Person sehen",
+    erklaerung: "Sieht Lohn- und Verdienstbeträge in Euro für einzelne Personen. Stunden je Person und Kosten je Baustelle bleiben für die anderen sichtbar.",
+    standard: LOHN_JE_PERSON },
+  { recht: "sonder.verdienst_eigen", gruppe: "Lohn", label: "Eigenen Verdienst in € sehen (Mitarbeiter-App)",
+    erklaerung: "Der Mitarbeiter sieht in seiner App die Euro-Beträge seines eigenen Verdienstes.",
+    standard: ["mitarbeiter"] },
+  { recht: "mitarbeiter.write", gruppe: "Personal & Kosten", label: "Mitarbeiter-Stammdaten pflegen",
+    erklaerung: "Legt Mitarbeiter-Fichen an und ändert sie (Name, Telefon, Adresse, Funktionen). Prüft der Server.",
+    standard: MITARBEITER_WRITE_SERVER },
+  { recht: "sonder.mitarbeiter_einladen", gruppe: "Personal & Kosten", label: "Mitarbeiter-Zugang einladen",
+    erklaerung: "Darf einem Mitarbeiter einen App-Zugang schicken (nie einen Dispositions-Zugang).",
+    standard: ["master", "chefin", "verwaltung"] },
+  { recht: "sonder.dokumentregel", gruppe: "Personal & Kosten", label: "Sperrregel für Nachweise ändern",
+    erklaerung: "Entscheidet, ob ein fehlender Nachweis einen Mitarbeiter für die Planung sperrt.",
+    standard: DOKUMENTREGEL_ROLLEN },
+  { recht: "sonder.fuehrerschein_pflegen", gruppe: "Fuhrpark", label: "Führerscheine pflegen",
+    erklaerung: "Trägt Führerscheine ein, ändert Klassen und Ablaufdaten.",
+    standard: ["master", "chefin", "fuhrpark"] },
+]);
+
+const DROLES_MIT_MA = [...ALLE_PROFILE, "mitarbeiter"];
+// La liste de menus ÉCRITE dans le code — jamais `ansichtenVon`, qui lit la table vivante.
+const ansichtenStandard = (p) => DISPO_ALLOW[p] || [];
+
+/** Le catalogue complet, dans l'ordre de l'écran : sonder, schreiben, ansicht, lesen. */
+export function rechteKatalog() {
+  const k = [];
+  for (const s of SONDERRECHTE) k.push({ ...s, art: "sonder", standard: [...s.standard], unentziehbar: ["master"] });
+  for (const [b, def] of Object.entries(SCHREIB_BEREICHE)) {
+    k.push({ recht: "schreiben." + b, art: "schreiben", gruppe: BEREICH_GRUPPE[b] || "Allgemein", label: def.label,
+      erklaerung: `Darf im Bereich „${def.label}“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.`,
+      standard: [...def.standard], unentziehbar: [...new Set(["master", ...unentziehbar(b)])] });
+  }
+  const ansichten = new Set();
+  for (const p of ALLE_PROFILE) for (const v of ansichtenStandard(p)) ansichten.add(v);
+  for (const v of ansichten) {
+    const [label, gruppe] = ANSICHT_LABEL[v] || [v, "Allgemein"];
+    k.push({ recht: "ansicht." + v, art: "ansicht", gruppe, label: "Menü: " + label,
+      erklaerung: `Sieht den Menüpunkt „${label}“ und kann die Seite öffnen.`,
+      standard: ALLE_PROFILE.filter((p) => ansichtenStandard(p).includes(v)), unentziehbar: v === "stamm" ? ["master"] : [] });
+  }
+  for (const [nr, label] of Object.entries(BILANZ_BLOCK_LABEL)) {
+    k.push({ recht: "lesen.bilanz." + nr, art: "lesen", gruppe: "Planung", label: `Wochenbilanz ${nr}: ${label}`,
+      erklaerung: `Sieht in der Wochenbilanz den Block ${nr} („${label}“).`,
+      standard: ALLE_PROFILE.filter((p) => (BILANZ_SECS[p] || []).includes(nr)), unentziehbar: [] });
+  }
+  for (const [t, label] of Object.entries(TOPICS)) {
+    k.push({ recht: "lesen.thema." + t, art: "lesen", gruppe: "Kommunikation", label: `Mitteilungen: Thema „${label}“`,
+      erklaerung: `Liest und schreibt Mitteilungen zum Thema „${label}“.`,
+      standard: ALLE_PROFILE.filter((p) => (ROLE_TOPICS[p] || []).includes(t)), unentziehbar: [] });
+  }
+  return k;
+}
+
+/** Le standard (règle du code) d'un droit, ou null si le code ne le connaît pas. */
+export function standardRollen(recht) {
+  const e = rechteKatalog().find((x) => x.recht === recht);
+  return e ? [...e.standard] : null;
+}
+
+/** L'« Alt » complet : profil → Set des droits que le code lui donne. */
+export function standardMatrix() {
+  const m = Object.fromEntries(DROLES_MIT_MA.map((d) => [d, new Set()]));
+  for (const e of rechteKatalog()) for (const d of e.standard) if (m[d]) m[d].add(e.recht);
+  return m;
+}

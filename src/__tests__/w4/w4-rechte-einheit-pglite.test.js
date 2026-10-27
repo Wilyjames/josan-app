@@ -1,0 +1,179 @@
+// ============================================================
+//  W4 · RECHTE-EINHEIT (27.10.2026) — LE BANC DE LA BASCULE.
+//
+//  Joue toutes les migrations dans PGlite (en processus, aucune base touchée)
+//  jusqu'à la veille de W4, pose une surcharge de Schreibrechte « comme en
+//  production », puis pose W4 et mesure :
+//   ① Alt = Neu, par rôle et par clé : chaque droit du catalogue tient pour
+//     exactement les mêmes profils qu'avant (surcharge comprise) ; aucun droit
+//     serveur historique ne bouge.
+//   ② l'écran, une fois la table lue, répond EXACTEMENT comme le code d'avant.
+//   ③ un Haken (rechte_setzen) vaut tout de suite sur le serveur.
+//   ④ l'Administrator ne perd rien, la dernière rôle reste, personne ne
+//     s'aussperrt, la porte REST de role_permissions est fermée.
+//   ⑤ l'union des rôles (A03) : un compte lohn+verwaltung+teamleiter.
+//   ⑥ les décisions du Inhaber, posées ENSUITE comme données.
+// ============================================================
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import fs from "node:fs";
+import { PGlite } from "@electric-sql/pglite";
+import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
+import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
+import {
+  ALLE_PROFILE, schreibRollen, ansichtenVon, bilanzAbschnitte, themenVon, istAdmin, siehtLohnJePerson,
+  fichenServerLesbar, darfDokumentRegel, darfMitarbeiterEinladen, darfRechteAendern, SCHREIB_BEREICHE,
+} from "../../lib/roles.js";
+import { rechteKatalog } from "../../lib/rechteKatalog.js";
+import { setRechteZeilen, DROLE_ZU_ROLLE } from "../../lib/rechteSpeicher.js";
+import { saatBlock, saatAusMigration } from "../../../scripts/w4/rechte-saat.mjs";
+
+const NEU = "20261027100000_w4_rechte_einheit.sql";
+const ENTSCHEID = "20261027100100_w4_rechte_inhaber_entscheide.sql";
+const ADMIN = "00000000-0000-4000-8000-000000004001";
+const TL = "00000000-0000-4000-8000-000000004002";
+const KS = "00000000-0000-4000-8000-000000004003";
+const MULTI = "00000000-0000-4000-8000-000000004004";
+const ROLLEN = [...ALLE_PROFILE, "mitarbeiter"];
+// La surcharge « comme en production » : le plan élargi au Teamleiter.
+const OVERRIDE = { plan: ["einsatzleiter", "teamleiter"], material: [] };
+
+let db;
+const q = async (sql, p) => (await db.query(sql, p)).rows;
+async function als(rolle, sub, fn) {
+  await db.query("select set_config('request.jwt.claims', $1, false)",
+    [JSON.stringify({ sub, user_role: rolle, role: "authenticated" })]);
+  await db.exec("set role authenticated");
+  try { return await fn(); } finally {
+    await db.exec("reset role");
+    await db.query("select set_config('request.jwt.claims', '', false)");
+  }
+}
+const fehler = async (p) => { try { await p; return null; } catch (e) { return String(e.message || e); } };
+const setzen = (sub, rolle, liste) => als(rolle, sub, () =>
+  q("select public.rechte_setzen($1::jsonb) as r", [JSON.stringify(liste)]));
+const schreibtProjekte = async (wert) => (await als("kraftstoff", KS, () =>
+  q("update public.app_state set value = $1 where key = 'state:projekte' returning key", [wert]))).length > 0;
+
+const vorher = {};
+
+beforeAll(async () => {
+  db = new PGlite({ extensions: { pgcrypto } });
+  await db.exec(DECOR);
+  const dateien = migrationsListe();
+  for (const f of dateien.filter((x) => x < NEU)) await spielen(db, f);
+  await db.exec(fs.readFileSync(SEED, "utf8"));
+  await supabaseTischrechte(db);
+  await db.exec(`
+    insert into auth.users (id, email) values
+      ('${ADMIN}', 'admin.w4@test'), ('${TL}', 'tl.w4@test'), ('${KS}', 'ks.w4@test'), ('${MULTI}', 'multi.w4@test');
+    insert into public.profiles (id, email, role, drole) values
+      ('${ADMIN}', 'admin.w4@test', 'disposition', 'master'),
+      ('${TL}', 'tl.w4@test', 'disposition', 'teamleiter'),
+      ('${KS}', 'ks.w4@test', 'disposition', 'kraftstoff'),
+      ('${MULTI}', 'multi.w4@test', 'disposition', 'lohn');
+    update public.profiles set droles = array['lohn','verwaltung','teamleiter'] where id = '${MULTI}';
+    insert into public.app_state (key, value) values ('state:projekte', '{"artikel":[]}') on conflict (key) do nothing;
+  `);
+  await db.query(`insert into public.app_state (key, value) values ('app:stammdaten', $1)
+    on conflict (key) do update set value = excluded.value`, [JSON.stringify({ funktionen: [], schreibrechte: OVERRIDE })]);
+  vorher.rows = await q("select rolle::text as rolle, permission from public.role_permissions");
+  vorher.multiVerwaltung = (await als("lohn", MULTI, () =>
+    q("select 'lohn' = any(public.app_state_bereich_droles('verwaltung')) as d")))[0].d;
+  await spielen(db, NEU);
+  vorher.nachW4 = await q("select rolle::text as rolle, permission from public.role_permissions");
+});
+afterAll(() => setRechteZeilen([]));
+
+const hatZeile = (rows, d, recht) => rows.some((r) => r.rolle === DROLE_ZU_ROLLE[d] && r.permission === recht);
+
+describe("W4 — eine Quelle für alle Rechte", () => {
+  it("die Saat der Migration ist genau der Katalog des Codes", () => {
+    expect(saatAusMigration()).toBe(saatBlock());
+  });
+
+  it("① Alt = Neu, je Rolle und je Schlüssel (Surcharge der Stammdaten inklusive)", () => {
+    const abw = [];
+    for (const e of rechteKatalog()) {
+      for (const d of ROLLEN) {
+        const alt = e.art === "schreiben"
+          ? schreibRollen(e.recht.slice(10), OVERRIDE).includes(d)
+          : e.standard.includes(d);
+        if (alt !== hatZeile(vorher.nachW4, d, e.recht)) abw.push(`${e.recht} × ${d}: alt=${alt}`);
+      }
+    }
+    expect(abw).toEqual([]);
+  });
+
+  it("① kein historisches Server-Recht ändert sich", () => {
+    const k = (r) => r.rolle + "|" + r.permission;
+    const neuePraefixe = /^(schreiben|ansicht|lesen|sonder)\./;
+    const alt = new Set(vorher.rows.map(k));
+    const neu = new Set(vorher.nachW4.filter((r) => !neuePraefixe.test(r.permission)).map(k));
+    expect([...neu].filter((x) => !alt.has(x))).toEqual([]);
+    expect([...alt].filter((x) => !neu.has(x))).toEqual([]);
+  });
+
+  it("② der Bildschirm antwortet mit geladener Tabelle wie der Code vorher", () => {
+    const urteile = () => Object.fromEntries(ALLE_PROFILE.map((d) => [d, JSON.stringify({
+      a: ansichtenVon(d), b: bilanzAbschnitte(d), t: themenVon(d), i: istAdmin(d), l: siehtLohnJePerson(d),
+      f: fichenServerLesbar(d), r: darfDokumentRegel(d), e: darfMitarbeiterEinladen(d), x: darfRechteAendern(d),
+      s: Object.keys(SCHREIB_BEREICHE).map((b) => [...schreibRollen(b, OVERRIDE)].sort().join()),
+    })]));
+    setRechteZeilen([]);
+    const alt = urteile();
+    expect(setRechteZeilen(vorher.nachW4)).toBe(true);
+    const neu = urteile();
+    setRechteZeilen([]);
+    expect(neu).toEqual(alt);
+  });
+
+  it("③ ein Haken wirkt sofort auf dem Server", async () => {
+    expect(await schreibtProjekte('{"artikel":["vorher"]}')).toBe(false);
+    await setzen(ADMIN, "administrator", [{ rolle: "kraftstoff", recht: "schreiben.projekte", an: true }]);
+    expect(await schreibtProjekte('{"artikel":["erlaubt"]}')).toBe(true);
+    await setzen(ADMIN, "administrator", [{ rolle: "kraftstoff", recht: "schreiben.projekte", an: false }]);
+    expect(await schreibtProjekte('{"artikel":["wieder-nein"]}')).toBe(false);
+    const j = await q("select count(*)::int as n from public.event_log where typ = 'rechte.geaendert'");
+    expect(j[0].n, "jede Änderung steht im Journal").toBeGreaterThanOrEqual(2);
+  });
+
+  it("④ Selbstaussperrung, Administrator und letzte Rolle sind unmöglich", async () => {
+    expect(await fehler(setzen(TL, "teamleiter", [{ rolle: "teamleiter", recht: "rechte.write", an: false }])))
+      .toMatch(/aussperren/);
+    expect(await fehler(setzen(TL, "teamleiter", [{ rolle: "teamleiter", recht: "ansicht.stamm", an: false }])))
+      .toMatch(/aussperren/);
+    expect(await fehler(setzen(TL, "teamleiter", [{ rolle: "administrator", recht: "schreiben.plan", an: false }])))
+      .toMatch(/Administrator/);
+    expect(await fehler(setzen(TL, "teamleiter", [{ rolle: "geschaeftsfuehrung", recht: "schreiben.plan", an: false }])))
+      .toMatch(/nicht entzogen/);
+    expect(await fehler(setzen(KS, "kraftstoff", [{ rolle: "kraftstoff", recht: "schreiben.projekte", an: true }])))
+      .toMatch(/Rechte ändern/);
+    // un droit sans Administrator et à une seule rôle : il ne se vide pas
+    const [einzel] = await q(`select permission, min(rolle::text) as rolle from public.role_permissions
+      group by permission having count(*) = 1 and bool_and(rolle <> 'administrator') limit 1`);
+    expect(einzel, "un tel droit existe dans la saat").toBeTruthy();
+    expect(await fehler(setzen(ADMIN, "administrator", [{ rolle: einzel.rolle, recht: einzel.permission, an: false }])))
+      .toMatch(/letzte Rolle/);
+    // et la porte REST ne contourne pas la RPC
+    const vor = await q("select count(*)::int as n from public.role_permissions where rolle = 'kraftstoff'");
+    await als("administrator", ADMIN, () => fehler(q("delete from public.role_permissions where rolle = 'kraftstoff'")));
+    const nach = await q("select count(*)::int as n from public.role_permissions where rolle = 'kraftstoff'");
+    expect(nach[0].n, "kein Schreiben an der RPC vorbei").toBe(vor[0].n);
+  });
+
+  it("⑤ Mehrfachrollen: die Matrix rechnet die Union wie authorize() (A03)", async () => {
+    expect(vorher.multiVerwaltung, "vorher: nur drole=lohn zählte").toBe(false);
+    const r = await als("lohn", MULTI, () => q("select public.hat_recht('schreiben.verwaltung') as v"));
+    expect(r[0].v).toBe(true);
+    const f = await q(`select public.hat_recht_fuer('${ADMIN}', 'sonder.vollzugriff') as v`);
+    expect(f[0].v).toBe(true);
+  });
+
+  it("⑥ die Inhaber-Entscheide kommen danach als Daten", async () => {
+    await spielen(db, ENTSCHEID);
+    const rollen = async (p) => (await q("select rolle::text as r from public.role_permissions where permission = $1 order by 1", [p])).map((x) => x.r);
+    expect(await rollen("sonder.verdienst_je_person")).toEqual(["administrator", "geschaeftsfuehrung", "lohn"]);
+    expect(await rollen("sonder.verdienst_eigen")).not.toContain("mitarbeiter");
+    expect(await rollen("sonder.fuehrerschein_pflegen")).toContain("fuhrpark");
+  });
+});

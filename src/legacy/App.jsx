@@ -286,7 +286,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 // et la PORTE y est un argument obligatoire — deux ecrans ne peuvent plus
 // ecrire le meme fichier pour le meme mois.
 import { lohnDateiname } from "../lib/export/brand.js";
-import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, darfMitarbeiterEinladen, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js"; import { siehtLohnJePerson } from "../lib/roles.js";
+import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, darfMitarbeiterEinladen, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js"; import { siehtLohnJePerson, themenVon, darfRechteAendern } from "../lib/roles.js"; import { rechteGeladen, schreibListeSetzen } from "../lib/rechte.js"; import { standardRollen } from "../lib/rechteKatalog.js"; import RechteMatrix from "../modules/rechte/RechteMatrix.jsx";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, gueltigAbVon, regelGiltAm, MINDEST_PFLICHT_AB } from "../lib/lohn.js";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
@@ -4330,7 +4330,7 @@ function Dispo(props){
   //  sans changer son ancre ferait rougir un banc voisin, et le désarmer serait
   //  pire que le trou. La ligne à poser et les deux ancres à déplacer sont
   //  nommées dans « offen » de cette ronde.
-  const topics=ROLE_TOPICS[drole]||Object.keys(TOPICS);
+  const topics=ROLE_TOPICS[drole]?themenVon(drole):Object.keys(TOPICS);   // W4 · 27.10.2026 : `lesen.thema.<t>` (role_permissions)
   const openA=antraege.filter(a=>(a.status==="eingereicht"||a.status==="in_pruefung")&&seesAntrag(a)).length;
   const unread=msgs.filter(m=>m.from==="ma"&&!m.rd&&topics.includes(msgTopic(m))).length;
   // Audit 23.07 : le badge doit décompter (a) le haken LN du plan, (b) une
@@ -18320,7 +18320,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
   const werKlassiert=()=>akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole||"Verwaltung";
   // Seuls Administrator, GF et Teamleiter changent les règles d'exploitation
   // (Wortlaut) : une bascule ici bloque ou débloque toute la planification.
-  const darfRegelnAendern=DARF_RECHTE_AENDERN.includes(drole);
+  const darfRegelnAendern=darfRechteAendern(drole);   // W4 · 27.10.2026 : droit nommé `rechte.write`
   // S35 (04.09.2026) — LA SPERRREGEL A SON PROPRE DROIT, LU À LA PORTE.
   // Il ajoute la Verwaltung au cercle (c'est son métier, et le scénario
   // l'envoie basculer le régime) sans toucher au droit de régler la matrice.
@@ -18480,15 +18480,15 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
     // déjà la tête de phrase. Le manque était le branchement, pas le mot.
     if(fehler){toast(tt(fehler),"warn");return;}      // dit AVANT d'enregistrer
     const vorher=schreibRollen(bereich,schreibRechte).join(", ");
-    setStammdaten({...sd,schreibrechte:{...(sd.schreibrechte||{}),[bereich]:liste}});
-    rechteSpur(bereich,vorher,schreibRollen(bereich,{[bereich]:liste}).join(", "));};
+    if(rechteGeladen()){const neu=liste.includes("master")?liste:["master",...liste];schreibListeSetzen(supabase,bereich,schreibRollen(bereich,null),neu).then(()=>rechteSpur(bereich,vorher,neu.join(", "))).catch(e=>toast(tt(e&&e.message)||tt("Nicht möglich"),"err"));return;}   // W4 · 27.10.2026 : la table role_permissions est la vérité — `rechte_setzen` (RPC), plus les Stammdaten
+    setStammdaten({...sd,schreibrechte:{...(sd.schreibrechte||{}),[bereich]:liste}});rechteSpur(bereich,vorher,schreibRollen(bereich,{[bereich]:liste}).join(", "));};
   const rechtUmschalten=(bereich,rolle,an)=>{
     const jetzt=schreibRollen(bereich,schreibRechte);
     rechteSetzen(bereich,an?[...jetzt,rolle]:jetzt.filter(r=>r!==rolle));};
   const rechteStandard=(bereich)=>{
     const rest={...(sd.schreibrechte||{})};
     const vorher=schreibRollen(bereich,schreibRechte).join(", ");
-    delete rest[bereich];
+    delete rest[bereich];if(rechteGeladen()){const std=standardRollen("schreiben."+bereich)||[];schreibListeSetzen(supabase,bereich,schreibRollen(bereich,null),std).then(()=>rechteSpur(bereich,vorher,std.join(", "))).catch(e=>toast(tt(e&&e.message)||tt("Nicht möglich"),"err"));return;}   // W4 · 27.10.2026 : « Standard » = la règle du code, posée par `rechte_setzen`
     setStammdaten({...sd,schreibrechte:rest});
     rechteSpur(bereich,vorher,schreibRollen(bereich,null).join(", "));};
   // n°226 : la Pausenregel décide des NETTO-Stunden de toute la paie — même
@@ -19259,7 +19259,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
       <div className="table-scroll"><table className="tbl">
         <thead><tr><th>{tt("Bereich")}</th><th>{tt("Rollen")}</th><th/></tr></thead>
         <tbody>{Object.keys(SCHREIB_BEREICHE).map(b=>{
-          const eigen=Array.isArray((sd.schreibrechte||{})[b])&&(sd.schreibrechte||{})[b].length>0;
+          const eigen=rechteGeladen()?[...schreibRollen(b,null)].sort().join()!==[...(standardRollen("schreiben."+b)||[])].sort().join():Array.isArray((sd.schreibrechte||{})[b])&&(sd.schreibrechte||{})[b].length>0;   // W4 : « eigen » = la table diffère du standard du code
           const aktiv=schreibRollen(b,schreibRechte);
           return(<tr key={b}>
             {/* 04.09.2026, ronde ABC — les dix-sept domaines sortaient EN
@@ -19276,7 +19276,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
                   onChange={e=>rechtUmschalten(b,r,e.target.checked)}/>
                 <span>{DROLE_LABEL[r]||r}</span></label>))}</div></td>
             <td>{eigen&&<button className="linkbtn" onClick={()=>rechteStandard(b)}>{tt("Standard")}</button>}</td></tr>);})}
-        </tbody></table></div></Sec>}
+        </tbody></table></div></Sec>}{darfRegelnAendern&&<Sec anker="stammdaten.alle_rechte" n="🛡" t="ALLE RECHTE — LESEN, SCHREIBEN, MENÜS, SONDERRECHTE" sub="Eine Quelle für Bildschirm und Server: ein Haken wirkt sofort. Der Administrator behält jedes Recht; die letzte Rolle eines Rechts und das eigene Recht „Rechte ändern“ lassen sich nicht entfernen."><RechteMatrix supabase={supabase} toast={toast} tt={tt}/></Sec>}
     <Sec anker="stammdaten.mitarbeiter" n="MA" t={`MITARBEITER (${sd.mitarbeiter.length})`}>
       {/* ============================================================
           04.09.2026 — RONDE RESPONSIVE · LE GRAND TABLEAU MITARBEITER.

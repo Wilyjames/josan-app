@@ -1,0 +1,42 @@
+-- =============================================================================
+-- W4 « RECHTE-EINHEIT » (27.10.2026) — LES DÉCISIONS DU INHABER, COMME DONNÉES.
+-- =============================================================================
+-- La migration précédente (20261027100000) a semé les droits d'AUJOURD'HUI, 1:1.
+-- Celle-ci pose ensuite, par de simples lignes de role_permissions (réglables
+-- dans l'app, sans code), les trois décisions transmises par la coordination :
+--
+--  ① « Verdienst € je Person » : nur Administrator, Geschäftsführung, Lohn.
+--  ② « Mitarbeiter sieht keine eigenen €-Beträge » : la rôle `mitarbeiter`
+--     perd `sonder.verdienst_eigen`. L'Administrator garde la ligne : un droit
+--     n'est jamais VIDE (rechte_setzen le refuse) — une ligne absente ferait
+--     retomber l'écran sur le standard du code, c'est-à-dire sur l'ancien droit.
+--  ③ « Fuhrpark pflegt Führerscheine » : `sonder.fuehrerschein_pflegen` porte
+--     la rôle fuhrpark (déjà vrai au 27.10 par `schreiben.fuhrpark` ; posé ici
+--     en droit nommé pour la fonction serveur de DB-2).
+--
+-- ROLLBACK : insert into public.role_permissions (rolle, permission) values
+--   ('mitarbeiter', 'sonder.verdienst_eigen') on conflict do nothing;
+--   (① et ③ ne retirent rien d'existant au 27.10.)
+-- =============================================================================
+
+-- ① ---------------------------------------------------------------------------
+delete from public.role_permissions
+ where permission = 'sonder.verdienst_je_person'
+   and rolle not in ('administrator', 'geschaeftsfuehrung', 'lohn');
+insert into public.role_permissions (rolle, permission) values
+  ('administrator', 'sonder.verdienst_je_person'),
+  ('geschaeftsfuehrung', 'sonder.verdienst_je_person'),
+  ('lohn', 'sonder.verdienst_je_person')
+on conflict do nothing;
+
+-- ② ---------------------------------------------------------------------------
+insert into public.role_permissions (rolle, permission) values
+  ('administrator', 'sonder.verdienst_eigen')
+on conflict do nothing;
+delete from public.role_permissions
+ where permission = 'sonder.verdienst_eigen' and rolle = 'mitarbeiter';
+
+-- ③ ---------------------------------------------------------------------------
+insert into public.role_permissions (rolle, permission) values
+  ('fuhrpark', 'sonder.fuehrerschein_pflegen')
+on conflict do nothing;

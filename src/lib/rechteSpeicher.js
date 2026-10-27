@@ -1,0 +1,68 @@
+// ============================================================
+//  W4 · RECHTE-EINHEIT (27.10.2026) — LA TABLE DES DROITS VIVANTE, côté
+//  navigateur. Module-feuille SANS AUCUN IMPORT (roles.js l'importe : un
+//  import dans l'autre sens bouclerait, leçon n°98).
+//
+//  Une seule source : `public.role_permissions` (rolle v2 → permission), lue
+//  par `lib/rechte.js` au démarrage et à chaque changement (Realtime). Tant
+//  qu'elle n'est pas lue (démo, hors ligne, banc), `liveRollen` rend `null`
+//  et chaque porte retombe sur sa règle STANDARD du code — jamais sur
+//  « personne » ni sur « tout le monde ».
+// ============================================================
+
+/** rolle serveur (enum public.rolle) → drole de l'écran. `einsatzplaner`
+ *  (rôle v1 fusionné dans l'Einsatzleitung) n'a pas de profil à l'écran. */
+export const ROLLE_ZU_DROLE = Object.freeze({
+  administrator: "master", geschaeftsfuehrung: "chefin", teamleiter: "teamleiter",
+  einsatzleiter: "einsatzleiter", statistiker: "statistiker", kraftstoff: "kraftstoff",
+  fuhrpark: "fuhrpark", verwaltung: "verwaltung", lohn: "lohn", materialwirtschaft: "material",
+  ln_manager: "lnb", projektmanager: "projektmanager", unterkunft: "unterkunft",
+  fahrgemeinschaft: "fahrgemeinschaft", qualitaetsmanagement: "qm", mitarbeiter: "mitarbeiter",
+});
+/** drole → rolle serveur (même table que `rolle_aus_drole`, SQL). */
+export const DROLE_ZU_ROLLE = Object.freeze(Object.fromEntries(
+  Object.entries(ROLLE_ZU_DROLE).map(([r, d]) => [d, r])));
+
+let TABELLE = null;            // Map<permission, Set<drole>> | null
+const HOERER = new Set();
+
+/** Pose la table lue au serveur (lignes { rolle, permission }). Une liste vide
+ *  ou illisible n'est PAS une table : on garde le standard du code. */
+export function setRechteZeilen(zeilen) {
+  if (!Array.isArray(zeilen) || !zeilen.length) { TABELLE = null; melden(); return false; }
+  const m = new Map();
+  for (const z of zeilen) {
+    const d = z && ROLLE_ZU_DROLE[z.rolle];
+    if (!d || typeof z.permission !== "string") continue;
+    if (!m.has(z.permission)) m.set(z.permission, new Set());
+    m.get(z.permission).add(d);
+  }
+  TABELLE = m.size ? m : null;
+  melden();
+  return !!TABELLE;
+}
+export const rechteGeladen = () => TABELLE !== null;
+
+/** Les profils qui portent ce droit d'après le serveur — ou `null` tant que la
+ *  table n'est pas lue, OU que le serveur ne connaît pas encore ce droit
+ *  (navigateur déployé avant sa migration) : l'appelant applique alors son
+ *  standard. Un droit semé ne disparaît jamais de la table — `rechte_setzen`
+ *  refuse de retirer sa dernière rôle —, donc « absent » veut dire « pas semé ». */
+export function liveRollen(recht) {
+  if (!TABELLE) return null;
+  const s = TABELLE.get(recht);
+  return s ? [...s] : null;
+}
+
+/** Variante à repli : la table si elle est lue, sinon la liste du code. */
+export function rechtOderStandard(recht, drole, standardListe) {
+  const live = liveRollen(recht);
+  const d = String(drole == null ? "" : drole);
+  return live ? live.includes(d) : (standardListe || []).includes(d);
+}
+
+export function rechteAbonnieren(fn) { HOERER.add(fn); return () => HOERER.delete(fn); }
+function melden() { for (const fn of HOERER) { try { fn(); } catch { /* un abonné ne casse pas les autres */ } } }
+
+/** La table entière (lecture seule) : Map<permission, Set<drole>> ou null. */
+export const rechteTabelle = () => TABELLE;

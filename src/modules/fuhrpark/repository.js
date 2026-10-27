@@ -28,7 +28,7 @@ import { isoDay, heuteIso } from "../../lib/dates.js";
 import { clean, euro } from "../../lib/format.js";
 // Q58 (02.09.2026) — la Rückgabe ne se signe pas par n'importe qui : le rôle
 // qui écrit sur le Fuhrpark est nommé une seule fois, dans roles.js.
-import { FUHRPARK_SCHREIBT, darfSchreiben } from "../../lib/roles.js";
+import { darfSchreiben, schreibRollen } from "../../lib/roles.js";
 // 04.09.2026, constructeur B — le verrou du mois clos sur la porte NEUVE :
 // révoquer un procès-verbal déplace la responsabilité d'un véhicule et les
 // kilomètres d'un mois qui a pu être payé.
@@ -1237,7 +1237,7 @@ const kv = {
     // main au dossier. DECISION WILFRID : « seul le conducteur courant ou le
     // role Fuhrpark peut signer la Rueckgabe » — appliquee mot pour mot.
     if (p.art === "rueckgabe" && fz.mitarbeiterId
-      && !FUHRPARK_SCHREIBT.includes(clean(p.rolle))
+      && !schreibRollen("fuhrpark", null).includes(clean(p.rolle))   // W4 · 27.10.2026 : `schreiben.fuhrpark` vivant
       && clean(p.maId) !== clean(fz.mitarbeiterId))
       throw new Error("Nur der aktuelle Fahrer oder der Fuhrpark darf die Rückgabe unterschreiben");
     const neu = { id: uid(), fahrzeugId: p.fahrzeugId, kennzeichen: fz.kennzeichen,

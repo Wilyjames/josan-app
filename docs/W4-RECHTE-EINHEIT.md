@@ -1,0 +1,54 @@
+# W4 · Rechte-Einheit — eine Quelle für alle Rechte (27.10.2026)
+
+Inhaber: „on doit pouvoir vraiment einstellen et régler tous les droits sans problèmes“.
+
+## 1. Modell (Stand nach W4)
+
+| Was | Wo | Wer entscheidet |
+|---|---|---|
+| Jedes Recht = eine Zeile `public.role_permissions (rolle, permission)` | Server | Daten, einstellbar |
+| Prüfung Server | `public.hat_recht('<recht>')` (= `authorize`, Union aller Rollen des Kontos, live aus `profiles`, A03) | Policies, RPCs, `app_state`-Matrix |
+| Prüfung Edge Functions | `public.hat_recht_fuer(uid, '<recht>')` (nur service_role) | admin-accounts, konfig, backfill |
+| Prüfung Client | `hatRecht('<recht>', drole)` (`src/lib/rechte.js`); in `roles.js` lesen die bestehenden Helfer (`ansichtenVon`, `schreibRollen`, `istAdmin`, `siehtLohnJePerson`, `bilanzAbschnitte`, `themenVon`, `darfDokumentRegel`, `darfMitarbeiterEinladen`, `fichenServerLesbar`, `darfRechteAendern`) dieselbe Tabelle | `src/lib/rechteSpeicher.js`: eine Abfrage beim Login, Cache, Realtime-Neuladen |
+| Katalog (Name, Gruppe, Art, deutscher Erklärtext, Standard, unentziehbar) | `public.rechte_katalog` ← `src/lib/rechteKatalog.js` (Saat: `node scripts/w4/rechte-saat.mjs`) | Code, Bank prüft Gleichheit |
+| Ändern | **nur** `public.rechte_setzen([{rolle, recht, an}])` — REST-Schreibpolicy auf `role_permissions` entfernt | wer `rechte.write` hat |
+| Oberfläche | Stammdaten → „ALLE RECHTE“ (`src/modules/rechte/RechteMatrix.jsx`): Rolle wählen, alle Rechte gruppiert (Sonder / Schreiben / Lesen / Menüs), ein Haken je Recht, Erklärtext, „Auch: …“, Vorschau „was hat Rolle X“; die alte Schreibrechte-Tabelle schreibt ebenfalls über die RPC | mobil: eine Spalte |
+
+Namen: historische Server-Rechte `<bereich>.select|write` (unverändert), `schreiben.<bereich>` (die 49 Bereiche von `SCHREIB_BEREICHE`), `ansicht.<vue>` (68 Menüs), `lesen.bilanz.<nr>`, `lesen.thema.<thema>`, `sonder.<name>`; `rechte.write` = „Rechte ändern“.
+
+Schutz in `rechte_setzen` (Bank ④): ohne `rechte.write` → 42501; Administrator verliert nie ein Recht; `unentziehbar` (Q9: Geschäftsführung bei ihren Standard-Bereichen); letzte Rolle eines Rechts bleibt; Selbstaussperrung (`rechte.write` oder `ansicht.stamm` des Aufrufers) unmöglich; jede Änderung → `event_log` `rechte.geaendert` (+ `trg_99_audit`).
+
+Rückfall: Solange die Tabelle nicht geladen ist (Demo, offline, Bank) oder ein Recht serverseitig noch nicht gesät ist, gilt der Standard des Codes — nie „niemand“, nie „alle“.
+
+## 2. Übergang 1:1, dann Inhaber-Entscheide
+
+* `20261027100000_w4_rechte_einheit.sql`: sät alle Katalogrechte genau so, wie der Code sie heute gibt; `schreiben.*` übernimmt die **effektive** Liste inklusive der Stammdaten-Surcharge (Regel von `schreibRollen`). Bank `src/__tests__/w4/w4-rechte-einheit-pglite.test.js` ①②: Alt = Neu je Rolle (15 Profile + mitarbeiter) und Schlüssel; kein historisches Server-Recht ändert sich; der Client mit geladener Tabelle antwortet identisch.
+* `20261027100100_w4_rechte_inhaber_entscheide.sql` (danach, als Daten): Verdienst € je Person nur Administrator/GF/Lohn; `sonder.verdienst_eigen` ohne `mitarbeiter` (Mitarbeiter sieht keine eigenen €); `sonder.fuehrerschein_pflegen` mit Fuhrpark.
+* Alte Browser, die noch `app:stammdaten.schreibrechte` schreiben: der Trigger übersetzt eine **Änderung** dieser Surcharge in `role_permissions` (gleiche Regel); eine Stammdaten-Schreibung ohne Änderung der Surcharge ändert kein Recht.
+
+## 3. Server-Inventar (gemessen: alle Migrationen in PGlite, `pg_proc` + `pg_policies`)
+
+| Stelle | Recht | Entschied vorher | Einstellbar vorher | Client = Server vorher | Nach W4 |
+|---|---|---|---|---|---|
+| 439 von 523 Policies | `authorize('<x>.select/write')` | role_permissions | nur per SQL/REST ohne Schutz | teils (Client hatte Kopien) | unverändert, jetzt über RPC mit Schutz einstellbar |
+| `app_state_matrix_urteil` / `app_state_bereich_droles` | Schreiben je Bereich in `app_state` | `app_state_bereich_standard` + Surcharge, **nur `profiles.drole`** | ja (Stammdaten) | nein bei Mehrfachrollen | `hat_recht('schreiben.<b>')`, Union |
+| `app_state_schreibrechte_garde` | Schreibrechte ändern | `'master','chefin'` fest | nein | **nein**: Client `DARF_RECHTE_AENDERN` = master/chefin/teamleiter | `hat_recht('rechte.write')` |
+| `app_speicher_statistik` | System-Health | `'administrator'` fest | nein | ja | `hat_recht('ansicht.diagnose')` |
+| Policy `role_permissions_schreiben` | Rechte schreiben | `rechte.write`, ohne Schutz | – | – | entfernt → `rechte_setzen` |
+| `app_state_lese_urteil`, `app_state_lesbar`, `app_state_schreibbar` (Namenszweige) | Lesen/Schreiben sensibler Schlüssel | Permission-Namen | per SQL | ja | unverändert (bereits Namen) |
+| Edge `admin-accounts` (isAdmin, EINLADE_ROLLEN), `konfig`, `backfill` | Vollzugriff / MA einladen | Rollenlisten fest | nein | ja | `hat_recht_fuer('sonder.vollzugriff' / 'sonder.mitarbeiter_einladen')`, Liste nur Rückfall ohne Migration |
+| `plan_spalten_rechte` / `spalte_erlaubt` | Spaltenrechte Plan | Tabelle je rolle | per SQL (`rechte.write`) | – | unverändert (eigene Daten-Matrix; nächster Schritt: in die Oberfläche) |
+| Policies todos/ziele/berichte (`= ANY(aktuelle_rollen())`) | Eigentum „Aufgabe meiner Abteilung“ | Datenspalte | – | – | Adressierung, kein Recht — bleibt |
+| `benachrichtige_rolle(...)`, `glocke_*`, `anfrage_annehmen`, `ln_einreichen`, `mitarbeiter_planbar_setzen` … | Empfänger von Glocken/Aufgaben | Rollenliterale | – | – | Adressierung, kein Recht — bleibt |
+
+## 4. Konkrete Widersprüche (vorher)
+
+1. **Mehrfachrollen**: Prod-Konto `drole=lohn`, `droles={lohn,verwaltung,teamleiter}`: `authorize()` gab die Union (A03), die `app_state`-Matrix nur `lohn` → die Oberfläche zeigte Verwaltung/Teamleiter-Schreiben, der Server lehnte `state:*` ab. Nach W4: Union überall (Bank ⑤).
+2. **Rechte ändern**: Client `DARF_RECHTE_AENDERN` = master, chefin, teamleiter (Ordre 24.10); Server-Garde nur master/chefin → der Teamleiter änderte die Matrix, der Server verwarf die **ganze** Stammdaten-Schreibung. Server `rechte.write` hatte zugleich teamleiter (direkt per REST, ohne Schutz). Nach W4: ein Recht `rechte.write`.
+3. Die Surcharge der Stammdaten galt im Browser für 49 Bereiche, der Server kannte Standardlisten nur für 33 Bereiche.
+4. `role_permissions` per REST schreibbar: wer `rechte.write` hatte, konnte den Administrator oder sich selbst entfernen.
+5. Client-Widersprüche (aus dem Inventar, **Fachentscheid offen**, 1:1 übernommen): Ist-Zeiten freigeben `App.jsx` [master,chefin,einsatzleiter] ↔ `zeitbefund/abrechnung.js` [lohn,chefin,master,lnb]; Anträge entscheiden `App.jsx:13168-13171` ↔ `antraege/logic.js:312`; `NACHTRAG_ROLLEN` [chefin] und LNW-Unterschrift [einsatzleiter,teamleiter,chefin] ohne master; unbekanntes Profil bekam in den Mitteilungen alle Themen.
+
+## 5. Client-Inventar
+
+Vollständige Liste (70 RECHT-, 4 SPIEGEL-Treffer, ~300 Bereichsaufrufe, ~655 Adress-Zeilen) im Anhang `docs/W4-RECHTE-INVENTAR-CLIENT.md`; Spalte „Nach W4“ unten.
