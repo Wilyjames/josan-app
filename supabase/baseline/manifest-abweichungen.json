@@ -899,6 +899,13 @@
     ],
     "20261027001200": [
       "koerper:uebernahme_tankbelegzuordnung_kv()"
+    ],
+    "20261027021000": [
+      "enum:barem_strategie",
+      "funktion:kvs_dokumentationen_stand(p_e jsonb)",
+      "funktion:kvs_verf_wert(p_e jsonb)",
+      "koerper:kvs_dokumentationen_stand(p_e jsonb)",
+      "koerper:kvs_verf_wert(p_e jsonb)"
     ]
   }
 }
