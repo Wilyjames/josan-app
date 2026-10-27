@@ -19,7 +19,6 @@ function demoTor() {
   expect(von).toBeGreaterThan(0);
   const quelle = APP.slice(von, bis);
   let n = 0;
-  // eslint-disable-next-line no-new-func
   return new Function("mailGleich", "uid", "slug", quelle + "\nreturn demoAdmin;")(mailGleich, () => "x" + (++n), (s) => s);
 }
 

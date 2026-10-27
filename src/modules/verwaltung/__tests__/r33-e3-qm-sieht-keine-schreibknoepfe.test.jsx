@@ -71,3 +71,33 @@ describe("Verwaltung (Kontrolle): alle Knöpfe bleiben", () => {
     expect(d.match(/<button[^>]*data-anker="verwaltung\.dokument-anfordern"[^>]*>/)[0]).not.toMatch(/disabled=""/);
   });
 });
+
+// ------------------------------------------------------------
+//  Befund 1 (Koordinator, Etappe 3) — Schulungskosten sind Beträge je Person.
+//  Inhaber-Entscheid: QM ohne € je Person. Anzeige, keine Rechte-Änderung.
+// ------------------------------------------------------------
+import { zeigtSchulungsEuro } from "../schulungBetraege.js";
+
+describe("Schulungen: Beträge je Person nur für Schreibende oder sonder.verdienst_je_person", () => {
+  it("QM liest Thema, Person und Zahlungsstand — aber keinen Euro", () => {
+    setVerlaufAkteur({ name: "QM", rolle: "qm", drole: "qm" });
+    const m = html(SchulungenTab, "qm");
+    expect(m).toContain("SiPO-Auffrischung");
+    expect(m).toContain("Dorian Hellmann");
+    expect(m).not.toContain("€");
+    expect(m).not.toContain("320,00");
+  });
+  it("die Verwaltung (trägt die Kosten ein) sieht Betrag und Summen", () => {
+    setVerlaufAkteur({ name: "V", rolle: "verwaltung", drole: "verwaltung" });
+    const m = html(SchulungenTab, "verwaltung");
+    expect(m).toContain("320,00");
+    expect(m).toContain("Kosten gesamt");
+  });
+  it("die Regel: schreiben ODER Verdienst-Recht; ohne beides kein Euro", () => {
+    expect(zeigtSchulungsEuro("verwaltung", null)).toBe(true);
+    expect(zeigtSchulungsEuro("qm", "🔒 nein")).toBe(false);
+    expect(zeigtSchulungsEuro("lohn", "🔒 nein")).toBe(true);
+    expect(zeigtSchulungsEuro("chefin", "🔒 nein")).toBe(true);
+    expect(zeigtSchulungsEuro("", "🔒 nein")).toBe(false);
+  });
+});
