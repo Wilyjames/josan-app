@@ -67,7 +67,7 @@
     "anker": [
      "unterkunft-entscheidung.fall.rueckblick.speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1373 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.rueckblickSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Rückblick speichern »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1382 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.rueckblickSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Rückblick speichern »"
    },
    "nach": [
     "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle"
@@ -209,7 +209,7 @@
     "anker": [
      "unterkunft-entscheidung.fall.rueckblick.speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1373 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.rueckblickSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Rückblick speichern »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1382 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.rueckblickSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Rückblick speichern »"
    },
    "nach": [
     "2026-12-07|unterkunft|ohne-g0|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
@@ -289,7 +289,7 @@
     "anker": [
      "unterkunft-entscheidung.fall.rueckblick.speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1373 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.rueckblickSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Rückblick speichern »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1382 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.rueckblickSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Rückblick speichern »"
    },
    "nach": [
     "2026-12-07|unterkunft|passage|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
@@ -390,7 +390,7 @@
     "anker": [
      "unterkunft-entscheidung.fall.rueckblick.speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1373 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.rueckblickSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Rückblick speichern »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1382 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.rueckblickSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Rückblick speichern »"
    },
    "nach": [
     "2026-12-07|unterkunft|passage|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
@@ -1272,7 +1272,7 @@
     "anker": [
      "unterkunft-entscheidung.parameter.bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:606 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRegelnRepository.parameterSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Parameter bearbeiten et bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:615 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRegelnRepository.parameterSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Parameter bearbeiten et bestätigen »"
    },
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
@@ -1368,7 +1368,7 @@
     "anker": [
      "unterkunft-entscheidung.fall.festhalten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1411 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.entscheidungFesthalten : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Entscheidung festhalten »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1424 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.entscheidungFesthalten : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Entscheidung festhalten »"
    },
    "funktion": [
     "U|unterkunft-entscheidung|ue-r2",
@@ -1454,7 +1454,7 @@
     "anker": [
      "unterkunft-entscheidung.fall.zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1438 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.entscheidungZuruecknehmen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Entscheidung zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1451 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.entscheidungZuruecknehmen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Entscheidung zurücknehmen »"
    },
    "funktion": [
     "U|unterkunft-entscheidung|ue-r2"
@@ -1627,7 +1627,7 @@
     "anker": [
      "unterkunft-entscheidung.kandidat-neu.anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:710 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.kandidatHinzufuegen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Kandidat hinzufügen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:719 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.kandidatHinzufuegen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Kandidat hinzufügen »"
    },
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
@@ -1711,7 +1711,7 @@
     "anker": [
      "unterkunft-entscheidung.fall.rueckblick.speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1373 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.rueckblickSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Rückblick speichern »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1382 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.rueckblickSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Rückblick speichern »"
    },
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle",
@@ -1795,7 +1795,7 @@
     "anker": [
      "unterkunft-entscheidung.fall.schritt.weiter"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1416 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.schrittSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › étape suivante / étape précédente »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1429 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.schrittSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › étape suivante / étape précédente »"
    },
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle",
@@ -7711,9 +7711,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1600)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1606)",
    "tor": "fuhrparkRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/fuhrpark/repository.js:1600",
+   "torOrt": "src/modules/fuhrpark/repository.js:1606",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Dennis Baum",
@@ -7724,7 +7724,7 @@
      "filter": {
       "key": "eq.state:fuhrpark"
      },
-     "quelle": "src/modules/fuhrpark/repository.js:974"
+     "quelle": "src/modules/fuhrpark/repository.js:980"
     }
    },
    "erwartet": {
@@ -8004,7 +8004,7 @@
     "anker": [
      "unterkunft-entscheidung.fall.rueckblick.speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1373 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.rueckblickSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Rückblick speichern »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1382 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.rueckblickSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Rückblick speichern »"
    },
    "nach": [
     "2026-12-07|unterkunft|passage|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
@@ -8088,9 +8088,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1600)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1606)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/fuhrpark/repository.js:1600",
+   "torOrt": "src/modules/fuhrpark/repository.js:1606",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -8353,9 +8353,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1600)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1606)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/fuhrpark/repository.js:1600",
+   "torOrt": "src/modules/fuhrpark/repository.js:1606",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -8419,9 +8419,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1600)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1606)",
    "tor": "fuhrparkRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/fuhrpark/repository.js:1600",
+   "torOrt": "src/modules/fuhrpark/repository.js:1606",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Bettina Rau",
@@ -8436,7 +8436,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:974"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:980"
      },
      {
       "was": "état final",
@@ -8466,14 +8466,14 @@
      "porte": "fuhrparkRepository.mitarbeiterEntfernt",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:974",
+     "zeile": "src/modules/fuhrpark/repository.js:980",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:974"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:980"
      },
      "endzustand": "les périodes de m15 sont closes une seule fois, ses véhicules sont libres ; la seconde écriture, rejouée sur l'état frais, ne trouve plus rien et rend { perioden: 0, fahrzeuge: 0 }"
     }
@@ -8512,9 +8512,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1600)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1606)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/fuhrpark/repository.js:1600",
+   "torOrt": "src/modules/fuhrpark/repository.js:1606",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Dennis Baum",
@@ -8527,7 +8527,7 @@
      "filter": {
       "key": "eq.state:fuhrpark"
      },
-     "quelle": "src/modules/fuhrpark/repository.js:974"
+     "quelle": "src/modules/fuhrpark/repository.js:980"
     }
    },
    "erwartet": {
@@ -9305,7 +9305,7 @@
     "anker": [
      "unterkunft-entscheidung.fall.rueckblick.speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1373 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.rueckblickSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Rückblick speichern »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1382 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.rueckblickSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Rückblick speichern »"
    },
    "nach": [
     "2026-12-07|unterkunft|passage|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
