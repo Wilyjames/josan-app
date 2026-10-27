@@ -24,7 +24,7 @@
 //  Bloc 29 (Wortlaut 50) : le Mitarbeiter-Verlauf télécharge le MÊME
 //  gabarit — nachweisVerlaufPdfErzeugen rend UNE page de Vorlage par mois.
 // ============================================================
-import { nachweisVorlageDaten, leereVorlageDaten, vmaLabel } from "./nachweisVorlage.js"; import { tt } from "../../i18n.js"; // T5 #13 : la phrase « Istzeit fehlt » du feuillet
+import { nachweisVorlageDaten, leereVorlageDaten, vmaLabel, mindestLabel } from "./nachweisVorlage.js"; import { tt } from "../../i18n.js"; // T5 #13 : la phrase « Istzeit fehlt » du feuillet
 
 const hex = (h) => {
   const m = String(h || "").replace("#", "");
@@ -312,7 +312,7 @@ function zeichneSeite(doc, autoTable, d) {
     // Gesamt » (calculé par `nachweis.js`) ne la compte plus. Le document
     // remis au Mitarbeiter cesse ainsi d'annoncer un montant que sa fiche de
     // paie ne verse pas — 910,00 € sur six documents du monde VT-LNS.
-    [vmaLabel(d.lohnkosten), "", "", eu(d.lohnkosten.vma)],
+    ...(d.lohnkosten.mindest ? [[mindestLabel(d.lohnkosten), "", "", eu(d.lohnkosten.mindest)]] : []), [vmaLabel(d.lohnkosten), "", "", eu(d.lohnkosten.vma)], // R34 : sans cette ligne, Gesamt ≠ somme des lignes imprimées
     ["Lohnkosten-Gesamt", "", "", eu(d.lohnkosten.gesamt)],
   ];
   const farbeVon = (label) => {
