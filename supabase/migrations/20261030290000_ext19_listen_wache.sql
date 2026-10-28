@@ -123,12 +123,13 @@ declare
   v_flag   jsonb;
   v_erlaubt text[];
 begin
-  if tg_op = 'UPDATE' and new.value is not distinct from old.value then
-    return new;
-  end if;
+  -- la clé d'abord (state:dokumente et les autres non gardées sortent ici, sans comparer la valeur)
   v_gk := public.app_state_grundschluessel(old.key);
   if not exists (select 1 from public.app_state_listen_wache w where w.grundschluessel = v_gk and w.scharf) then
     return case when tg_op = 'DELETE' then old else new end;
+  end if;
+  if tg_op = 'UPDATE' and new.value is not distinct from old.value then
+    return new;
   end if;
   v_rolle := coalesce(nullif(current_setting('request.jwt.claims', true), '')::json ->> 'role', '');
   if v_rolle not in ('authenticated', 'anon') then

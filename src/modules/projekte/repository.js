@@ -23,6 +23,7 @@ import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP, naechsteNachtragNr } from "./logic.js";
 import { AKTEN_KEY, aktenRegisterAus, aktenRegisterZurueck, akteKonsolidieren, normAktenRegister } from "../../lib/akte.js";
+import { entfernenAnkuendigen, fehlendeEintraege } from "../../lib/schrumpfRefus.js";
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
 import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../lib/roles.js";
 import { nachtragUebergangFehler } from "./nachtrag.js";
@@ -157,6 +158,9 @@ export const aktenRepository = {
     if (!darfSchreiben("projekte", wer, schreibRechte === undefined ? schreibRechteAktuell() : schreibRechte)) throw aktenRechtFehlt(wer);
     const { alt, neu } = await sSeriell(AKTEN_KEY, async () => {
       const vorher = await sGet(AKTEN_KEY, null);
+      // EXT-19 · 3.5.4 (Listen-Wache) : le registre ENTIER que la porte reçoit retire peut-être des dossiers —
+      // ils s'annoncent (app_state_setzen_mit_entfernen) ; aucune autre perte ne passe.
+      entfernenAnkuendigen(AKTEN_KEY, fehlendeEintraege(AKTEN_KEY, vorher, { eintraege: normAktenRegister(register).eintraege }), clean(grund) || null);
       return { alt: vorher, neu: await aktenRegisterSchreiben(register) };
     });
     await logEreignis({ domaene: "projekte", aktion: "akten_register_gesetzt", akteur,

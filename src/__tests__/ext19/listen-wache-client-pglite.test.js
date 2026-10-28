@@ -214,6 +214,16 @@ describe("EXT-19 · 3.5.4 · le client face à la Listen-Wache", () => {
     expect(Object.keys((await zeile(key)).wert).sort()).toEqual(["2026-10-26|0|1", "2026-10-26|0|3"]);
   });
 
+  it("⑤ aktenRepository.setzen (le registre ENTIER, domaine projekte) : le dossier retiré s'annonce et passe ; le reste intact", async () => {
+    const { aktenRepository } = await import("../../modules/projekte/repository.js");
+    const key = "state:akten";
+    const A = (nrn) => ({ eintraege: nrn.map((n) => ({ nummer: n, schluessel: ["k-" + n], erstelltAm: "2026-10-01T00:00:00.000Z" })) });
+    await serverSetzen(key, A(["AKTE-2026-0001", "AKTE-2026-0002", "AKTE-2026-0003"]));
+    await S.sGet(key, null);
+    await aktenRepository.setzen(A(["AKTE-2026-0001", "AKTE-2026-0003"]), { drole: "master", schreibRechte: {}, akteur: "Bank", grund: "Bank ⑤ Akte" });
+    expect(idsVon(key, (await zeile(key)).wert)).toEqual(["AKTE-2026-0001", "AKTE-2026-0003"]);
+  });
+
   it("⑤ Wiederherstellung (ersetzenMitLoeschGeste) : la valeur plus courte passe par la geste ; le serveur porte exactement la valeur", async () => {
     const key = "state:antraege";
     await serverSetzen(key, BAU[key](["e1", "e2", "e3", "e4"]));
