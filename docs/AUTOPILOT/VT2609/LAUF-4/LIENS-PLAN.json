@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-27T19:11:38.709Z",
+ "erzeugtAm": "2026-10-28T01:43:44.674Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -24,12 +24,12 @@
   ]
  },
  "summe": {
-  "liens": 2679,
+  "liens": 2681,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 7405,
   "gestesPorteurs": 5491,
-  "liensOuverts": 2679,
+  "liensOuverts": 2681,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
@@ -443,6 +443,7 @@
      "akteur": "einsatzleiter",
      "deckt": [
       "lien:planungRepository.writeWeek>kv:plan:week:*",
+      "lien:planungRepository.writeWeek>tabelle:baustellen",
       "lien:planungRepository.writeWeek>tabelle:event_log",
       "lien:planungRepository.writeWeek>tabelle:konversationen",
       "lien:planungRepository.writeWeek>tabelle:notifications",
@@ -461,6 +462,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -522,6 +524,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -539,6 +542,7 @@
      "akteur": "einsatzleiter",
      "deckt": [
       "lien:planungRepository.writeWeek>kv:plan:week:*",
+      "lien:planungRepository.writeWeek>tabelle:baustellen",
       "lien:planungRepository.writeWeek>tabelle:event_log",
       "lien:planungRepository.writeWeek>tabelle:konversationen",
       "lien:planungRepository.writeWeek>tabelle:notifications",
@@ -556,6 +560,7 @@
      "akteur": "einsatzleiter",
      "deckt": [
       "lien:planungRepository.writeWeek>kv:plan:week:*",
+      "lien:planungRepository.writeWeek>tabelle:baustellen",
       "lien:planungRepository.writeWeek>tabelle:event_log",
       "lien:planungRepository.writeWeek>tabelle:konversationen",
       "lien:planungRepository.writeWeek>tabelle:notifications",
@@ -850,6 +855,7 @@
      "akteur": "einsatzleiter",
      "deckt": [
       "lien:planungRepository.writeWeek>kv:plan:week:*",
+      "lien:planungRepository.writeWeek>tabelle:baustellen",
       "lien:planungRepository.writeWeek>tabelle:event_log",
       "lien:planungRepository.writeWeek>tabelle:konversationen",
       "lien:planungRepository.writeWeek>tabelle:notifications",
@@ -868,6 +874,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -1026,6 +1033,7 @@
      "akteur": "einsatzleiter",
      "deckt": [
       "lien:planungRepository.writeWeek>kv:plan:week:*",
+      "lien:planungRepository.writeWeek>tabelle:baustellen",
       "lien:planungRepository.writeWeek>tabelle:event_log",
       "lien:planungRepository.writeWeek>tabelle:konversationen",
       "lien:planungRepository.writeWeek>tabelle:notifications",
@@ -6379,6 +6387,7 @@
      "akteur": "statistiker",
      "deckt": [
       "lien:planungRepository.writeWeek>kv:plan:week:*",
+      "lien:planungRepository.writeWeek>tabelle:baustellen",
       "lien:planungRepository.writeWeek>tabelle:event_log",
       "lien:planungRepository.writeWeek>tabelle:konversationen",
       "lien:planungRepository.writeWeek>tabelle:notifications",
@@ -6397,6 +6406,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -8310,6 +8320,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -8330,6 +8341,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -8350,6 +8362,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -8370,6 +8383,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -8390,6 +8404,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -8410,6 +8425,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -8430,6 +8446,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -8450,6 +8467,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -8470,6 +8488,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -8490,6 +8509,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -8510,6 +8530,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -8530,6 +8551,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -8550,6 +8572,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -8570,6 +8593,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -8590,6 +8614,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -8610,6 +8635,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -8630,6 +8656,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -10392,6 +10419,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -11283,6 +11311,7 @@
     "planungRepository.vormerkenWeek>kv:plan:week:*",
     "planungRepository.writeIndex>kv:plan:index",
     "planungRepository.writeWeek>kv:plan:week:*",
+    "planungRepository.writeWeek>tabelle:baustellen",
     "planungRepository.writeWeek>tabelle:event_log",
     "planungRepository.writeWeek>tabelle:konversationen",
     "planungRepository.writeWeek>tabelle:notifications",
@@ -11294,6 +11323,7 @@
     "planungRepository.writeWeek>tabelle:zuweisungen",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+    "planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -15456,6 +15486,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -15476,6 +15507,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -15496,6 +15528,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -15516,6 +15549,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -15536,6 +15570,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -15556,6 +15591,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -15576,6 +15612,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -15596,6 +15633,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -15616,6 +15654,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -15636,6 +15675,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -15656,6 +15696,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -15676,6 +15717,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -15696,6 +15738,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -15716,6 +15759,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -15736,6 +15780,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -15756,6 +15801,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -15776,6 +15822,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -17983,6 +18030,7 @@
     "planungRepository.planKonfliktWahlSetzen>tabelle:event_log",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+    "planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -18221,6 +18269,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -18959,6 +19008,7 @@
      "akteur": "einsatzleiter",
      "deckt": [
       "lien:planungRepository.writeWeek>kv:plan:week:*",
+      "lien:planungRepository.writeWeek>tabelle:baustellen",
       "lien:planungRepository.writeWeek>tabelle:event_log",
       "lien:planungRepository.writeWeek>tabelle:konversationen",
       "lien:planungRepository.writeWeek>tabelle:notifications",
@@ -18977,6 +19027,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -24163,6 +24214,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -24458,6 +24510,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -24476,6 +24529,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -24494,6 +24548,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -24512,6 +24567,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -24530,6 +24586,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -24548,6 +24605,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -24566,6 +24624,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -24584,6 +24643,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -24614,6 +24674,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -24634,6 +24695,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -24654,6 +24716,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -24674,6 +24737,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -24694,6 +24758,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -24714,6 +24779,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -24734,6 +24800,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -24754,6 +24821,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -24774,6 +24842,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -24794,6 +24863,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -24814,6 +24884,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -24834,6 +24905,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -24854,6 +24926,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -24874,6 +24947,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -25753,6 +25827,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -27289,6 +27364,7 @@
     "planungRepository.vormerkenWeek>kv:plan:week:*",
     "planungRepository.writeIndex>kv:plan:index",
     "planungRepository.writeWeek>kv:plan:week:*",
+    "planungRepository.writeWeek>tabelle:baustellen",
     "planungRepository.writeWeek>tabelle:event_log",
     "planungRepository.writeWeek>tabelle:konversationen",
     "planungRepository.writeWeek>tabelle:notifications",
@@ -27300,6 +27376,7 @@
     "planungRepository.writeWeek>tabelle:zuweisungen",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+    "planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -28057,6 +28134,7 @@
      "akteur": "einsatzleiter",
      "deckt": [
       "lien:planungRepository.writeWeek>kv:plan:week:*",
+      "lien:planungRepository.writeWeek>tabelle:baustellen",
       "lien:planungRepository.writeWeek>tabelle:event_log",
       "lien:planungRepository.writeWeek>tabelle:konversationen",
       "lien:planungRepository.writeWeek>tabelle:notifications",
@@ -28844,6 +28922,7 @@
      "akteur": "fahrgemeinschaft",
      "deckt": [
       "lien:planungRepository.writeWeek>kv:plan:week:*",
+      "lien:planungRepository.writeWeek>tabelle:baustellen",
       "lien:planungRepository.writeWeek>tabelle:event_log",
       "lien:planungRepository.writeWeek>tabelle:konversationen",
       "lien:planungRepository.writeWeek>tabelle:notifications",
@@ -32824,6 +32903,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -32973,6 +33053,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -32993,6 +33074,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -33013,6 +33095,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -33033,6 +33116,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -33053,6 +33137,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -33073,6 +33158,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -33093,6 +33179,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -33113,6 +33200,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -33133,6 +33221,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -33153,6 +33242,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -33173,6 +33263,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -33193,6 +33284,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -33213,6 +33305,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -33233,6 +33326,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -33253,6 +33347,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -35426,6 +35521,7 @@
     "notificationsRepository.sende>tabelle:notifications",
     "planungRepository.writeIndex>kv:plan:index",
     "planungRepository.writeWeek>kv:plan:week:*",
+    "planungRepository.writeWeek>tabelle:baustellen",
     "planungRepository.writeWeek>tabelle:event_log",
     "planungRepository.writeWeek>tabelle:konversationen",
     "planungRepository.writeWeek>tabelle:notifications",
@@ -35437,6 +35533,7 @@
     "planungRepository.writeWeek>tabelle:zuweisungen",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+    "planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -35649,6 +35746,7 @@
      "akteur": "fuhrpark",
      "deckt": [
       "lien:planungRepository.writeWeek>kv:plan:week:*",
+      "lien:planungRepository.writeWeek>tabelle:baustellen",
       "lien:planungRepository.writeWeek>tabelle:event_log",
       "lien:planungRepository.writeWeek>tabelle:konversationen",
       "lien:planungRepository.writeWeek>tabelle:notifications",
@@ -40730,6 +40828,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -40750,6 +40849,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -40770,6 +40870,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -40790,6 +40891,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -40810,6 +40912,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -40830,6 +40933,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -40850,6 +40954,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -40870,6 +40975,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -40890,6 +40996,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -40910,6 +41017,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -40930,6 +41038,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -40950,6 +41059,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -40970,6 +41080,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -42056,6 +42167,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -43605,6 +43717,7 @@
     "planungRepository.planKonfliktWahlSetzen>lokal:verlauf:offen",
     "planungRepository.planKonfliktWahlSetzen>tabelle:event_log",
     "planungRepository.writeWeek>kv:plan:week:*",
+    "planungRepository.writeWeek>tabelle:baustellen",
     "planungRepository.writeWeek>tabelle:event_log",
     "planungRepository.writeWeek>tabelle:konversationen",
     "planungRepository.writeWeek>tabelle:notifications",
@@ -43616,6 +43729,7 @@
     "planungRepository.writeWeek>tabelle:zuweisungen",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+    "planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -44641,6 +44755,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -44661,6 +44776,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -44681,6 +44797,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -44701,6 +44818,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -44721,6 +44839,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -44741,6 +44860,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -44761,6 +44881,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -44781,6 +44902,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -44801,6 +44923,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -45961,6 +46084,7 @@
     "nichtkonformitaetenRepository.wirksamkeitPruefen>tabelle:notifications",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+    "planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -46135,6 +46259,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -46925,6 +47050,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -47066,6 +47192,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -47086,6 +47213,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -47106,6 +47234,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -47126,6 +47255,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -47146,6 +47276,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -47166,6 +47297,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -47184,6 +47316,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -47204,6 +47337,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -47423,6 +47557,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -47491,6 +47626,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -48294,6 +48430,7 @@
     "notationRepository.bewertungHinzufuegen>tabelle:event_log",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+    "planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -52184,6 +52321,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -52202,6 +52340,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -52220,6 +52359,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -52238,6 +52378,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -52256,6 +52397,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -52274,6 +52416,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -52292,6 +52435,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -52310,6 +52454,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -52328,6 +52473,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -52346,6 +52492,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -52364,6 +52511,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -52382,6 +52530,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -52400,6 +52549,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -52418,6 +52568,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -54676,6 +54827,7 @@
     "planungRepository.writeIndex>kv:plan:index",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+    "planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -55198,6 +55350,7 @@
      "akteur": "material",
      "deckt": [
       "lien:planungRepository.writeWeek>kv:plan:week:*",
+      "lien:planungRepository.writeWeek>tabelle:baustellen",
       "lien:planungRepository.writeWeek>tabelle:event_log",
       "lien:planungRepository.writeWeek>tabelle:konversationen",
       "lien:planungRepository.writeWeek>tabelle:notifications",
@@ -55216,6 +55369,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -55923,6 +56077,7 @@
      "akteur": "einsatzleiter",
      "deckt": [
       "lien:planungRepository.writeWeek>kv:plan:week:*",
+      "lien:planungRepository.writeWeek>tabelle:baustellen",
       "lien:planungRepository.writeWeek>tabelle:event_log",
       "lien:planungRepository.writeWeek>tabelle:konversationen",
       "lien:planungRepository.writeWeek>tabelle:notifications",
@@ -55941,6 +56096,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -60349,6 +60505,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -60367,6 +60524,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -60385,6 +60543,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -60403,6 +60562,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -60421,6 +60581,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -60439,6 +60600,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -62274,6 +62436,7 @@
     "planungRepository.vormerkenWeek>kv:plan:week:*",
     "planungRepository.writeIndex>kv:plan:index",
     "planungRepository.writeWeek>kv:plan:week:*",
+    "planungRepository.writeWeek>tabelle:baustellen",
     "planungRepository.writeWeek>tabelle:event_log",
     "planungRepository.writeWeek>tabelle:konversationen",
     "planungRepository.writeWeek>tabelle:notifications",
@@ -62285,6 +62448,7 @@
     "planungRepository.writeWeek>tabelle:zuweisungen",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+    "planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -62791,6 +62955,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -62837,6 +63002,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:planungRepository.writeWeek>kv:plan:week:*",
+      "lien:planungRepository.writeWeek>tabelle:baustellen",
       "lien:planungRepository.writeWeek>tabelle:event_log",
       "lien:planungRepository.writeWeek>tabelle:konversationen",
       "lien:planungRepository.writeWeek>tabelle:notifications",
@@ -63632,6 +63798,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -63650,6 +63817,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -63668,6 +63836,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -63686,6 +63855,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -63704,6 +63874,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -63722,6 +63893,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -63740,6 +63912,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -63758,6 +63931,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -63776,6 +63950,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -63794,6 +63969,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -63812,6 +63988,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -63830,6 +64007,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -63848,6 +64026,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -63866,6 +64045,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -63884,6 +64064,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -65020,6 +65201,7 @@
     "notificationsRepository.sende>kv:state:notifv2",
     "notificationsRepository.sende>tabelle:notifications",
     "planungRepository.writeWeek>kv:plan:week:*",
+    "planungRepository.writeWeek>tabelle:baustellen",
     "planungRepository.writeWeek>tabelle:event_log",
     "planungRepository.writeWeek>tabelle:konversationen",
     "planungRepository.writeWeek>tabelle:notifications",
@@ -65031,6 +65213,7 @@
     "planungRepository.writeWeek>tabelle:zuweisungen",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+    "planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -66364,6 +66547,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -66382,6 +66566,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -66400,6 +66585,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -66418,6 +66604,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -66436,6 +66623,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -66454,6 +66642,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -66472,6 +66661,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -66490,6 +66680,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -66508,6 +66699,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -66526,6 +66718,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -66544,6 +66737,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -66562,6 +66756,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -66580,6 +66775,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -66598,6 +66794,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -66616,6 +66813,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -67988,6 +68186,7 @@
     "planungRepository.writeIndex>kv:plan:index",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+    "planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -68114,6 +68313,7 @@
      "akteur": "kraftstoff",
      "deckt": [
       "lien:planungRepository.writeWeek>kv:plan:week:*",
+      "lien:planungRepository.writeWeek>tabelle:baustellen",
       "lien:planungRepository.writeWeek>tabelle:event_log",
       "lien:planungRepository.writeWeek>tabelle:konversationen",
       "lien:planungRepository.writeWeek>tabelle:notifications",
@@ -69745,6 +69945,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -69763,6 +69964,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -70615,6 +70817,7 @@
     "nichtkonformitaetenRepository.wiedereroeffnen>tabelle:event_log",
     "nichtkonformitaetenRepository.wiedereroeffnen>tabelle:notifications",
     "planungRepository.writeWeek>kv:plan:week:*",
+    "planungRepository.writeWeek>tabelle:baustellen",
     "planungRepository.writeWeek>tabelle:event_log",
     "planungRepository.writeWeek>tabelle:konversationen",
     "planungRepository.writeWeek>tabelle:notifications",
@@ -70626,6 +70829,7 @@
     "planungRepository.writeWeek>tabelle:zuweisungen",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+    "planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -72145,6 +72349,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -72163,6 +72368,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -72181,6 +72387,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -72199,6 +72406,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -72217,6 +72425,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -72235,6 +72444,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -72253,6 +72463,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -72271,6 +72482,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -72289,6 +72501,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -72307,6 +72520,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -72325,6 +72539,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -73406,6 +73621,7 @@
     "planungRepository.planKonfliktWahlSetzen>tabelle:event_log",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+    "planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -74349,6 +74565,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -74367,6 +74584,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -74385,6 +74603,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -74403,6 +74622,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -74421,6 +74641,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -74439,6 +74660,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -74457,6 +74679,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -74475,6 +74698,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -74493,6 +74717,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -74511,6 +74736,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -74529,6 +74755,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -74547,6 +74774,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -74565,6 +74793,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -74583,6 +74812,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -75547,6 +75777,7 @@
     "planungRepository.planKonfliktWahlSetzen>tabelle:event_log",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+    "planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -75824,6 +76055,7 @@
      "akteur": "einsatzleiter",
      "deckt": [
       "lien:planungRepository.writeWeek>kv:plan:week:*",
+      "lien:planungRepository.writeWeek>tabelle:baustellen",
       "lien:planungRepository.writeWeek>tabelle:event_log",
       "lien:planungRepository.writeWeek>tabelle:konversationen",
       "lien:planungRepository.writeWeek>tabelle:notifications",
@@ -76505,6 +76737,7 @@
     "notationRepository.bewertungHinzufuegen>lokal:verlauf:offen",
     "notationRepository.bewertungHinzufuegen>tabelle:event_log",
     "planungRepository.writeWeek>kv:plan:week:*",
+    "planungRepository.writeWeek>tabelle:baustellen",
     "planungRepository.writeWeek>tabelle:event_log",
     "planungRepository.writeWeek>tabelle:konversationen",
     "planungRepository.writeWeek>tabelle:notifications",
@@ -76862,6 +77095,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -76932,6 +77166,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -76975,6 +77210,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -77252,6 +77488,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+      "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -77616,6 +77853,7 @@
     "notificationsRepository.sendeAlle>tabelle:notifications",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+    "planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -78495,6 +78733,7 @@
      "akteur": "einsatzleiter",
      "deckt": [
       "lien:planungRepository.writeWeek>kv:plan:week:*",
+      "lien:planungRepository.writeWeek>tabelle:baustellen",
       "lien:planungRepository.writeWeek>tabelle:event_log",
       "lien:planungRepository.writeWeek>tabelle:konversationen",
       "lien:planungRepository.writeWeek>tabelle:notifications",
@@ -78512,6 +78751,7 @@
      "akteur": "einsatzleiter",
      "deckt": [
       "lien:planungRepository.writeWeek>kv:plan:week:*",
+      "lien:planungRepository.writeWeek>tabelle:baustellen",
       "lien:planungRepository.writeWeek>tabelle:event_log",
       "lien:planungRepository.writeWeek>tabelle:konversationen",
       "lien:planungRepository.writeWeek>tabelle:notifications",
@@ -78821,6 +79061,7 @@
     "planungRepository.planKonfliktWahlSetzen>lokal:verlauf:offen",
     "planungRepository.planKonfliktWahlSetzen>tabelle:event_log",
     "planungRepository.writeWeek>kv:plan:week:*",
+    "planungRepository.writeWeek>tabelle:baustellen",
     "planungRepository.writeWeek>tabelle:event_log",
     "planungRepository.writeWeek>tabelle:konversationen",
     "planungRepository.writeWeek>tabelle:notifications",
@@ -78916,6 +79157,7 @@
      "akteur": "lohn",
      "deckt": [
       "lien:planungRepository.writeWeek>kv:plan:week:*",
+      "lien:planungRepository.writeWeek>tabelle:baustellen",
       "lien:planungRepository.writeWeek>tabelle:event_log",
       "lien:planungRepository.writeWeek>tabelle:konversationen",
       "lien:planungRepository.writeWeek>tabelle:notifications",
@@ -79104,6 +79346,7 @@
      "glied": 11,
      "deckt": [
       "lien:planungRepository.writeWeek>kv:plan:week:*",
+      "lien:planungRepository.writeWeek>tabelle:baustellen",
       "lien:planungRepository.writeWeek>tabelle:event_log",
       "lien:planungRepository.writeWeek>tabelle:konversationen",
       "lien:planungRepository.writeWeek>tabelle:notifications",
@@ -79430,6 +79673,7 @@
     "notationRepository.bewertungHinzufuegen>lokal:verlauf:offen",
     "notationRepository.bewertungHinzufuegen>tabelle:event_log",
     "planungRepository.writeWeek>kv:plan:week:*",
+    "planungRepository.writeWeek>tabelle:baustellen",
     "planungRepository.writeWeek>tabelle:event_log",
     "planungRepository.writeWeek>tabelle:konversationen",
     "planungRepository.writeWeek>tabelle:notifications",
@@ -80061,6 +80305,7 @@
      "akteur": "material",
      "deckt": [
       "lien:planungRepository.writeWeek>kv:plan:week:*",
+      "lien:planungRepository.writeWeek>tabelle:baustellen",
       "lien:planungRepository.writeWeek>tabelle:event_log",
       "lien:planungRepository.writeWeek>tabelle:konversationen",
       "lien:planungRepository.writeWeek>tabelle:notifications",
@@ -80403,6 +80648,7 @@
     "planungRepository.praesenzSetzen>lokal:verlauf:offen",
     "planungRepository.praesenzSetzen>tabelle:event_log",
     "planungRepository.writeWeek>kv:plan:week:*",
+    "planungRepository.writeWeek>tabelle:baustellen",
     "planungRepository.writeWeek>tabelle:event_log",
     "planungRepository.writeWeek>tabelle:konversationen",
     "planungRepository.writeWeek>tabelle:notifications",
@@ -81841,6 +82087,7 @@
     "durchfuehrungRepository.setzen>tabelle:notifications",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+    "planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -81933,6 +82180,7 @@
    "liens": [
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+    "planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -82107,6 +82355,7 @@
     "fuhrparkRepository.zuordnungPeriodeSpeichern>kv:state:notifv2",
     "fuhrparkRepository.zuordnungPeriodeSpeichern>tabelle:notifications",
     "planungRepository.writeWeek>kv:plan:week:*",
+    "planungRepository.writeWeek>tabelle:baustellen",
     "planungRepository.writeWeek>tabelle:event_log",
     "planungRepository.writeWeek>tabelle:konversationen",
     "planungRepository.writeWeek>tabelle:notifications",
@@ -82118,6 +82367,7 @@
     "planungRepository.writeWeek>tabelle:zuweisungen",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+    "planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -82189,6 +82439,7 @@
     "planungRepository.writeIndex>kv:plan:index",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+    "planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",
@@ -82363,6 +82614,7 @@
    "liens": [
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
+    "planungRepository.writeWeekZusammengefuehrt>tabelle:baustellen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:event_log",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:konversationen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:notifications",

@@ -29,7 +29,7 @@ import { lnUmnummerierung, lnUmnummerierungText, hatStand as dokumentHatStand } 
 import { zustandSetzen, Z_ARCHIVIERT } from "./dokument/objekt.js";
 // 05.09.2026 · S33 bord (2) / S77 bord (3) — L'ATOMICITE DE LA CASCADE.
 import { kaskadeId, absichtSchreiben, zweigErledigt, zweigGescheitert,
-  absichtSchliessen, kaskadenWiederaufnahme, kaskadeLaeuftHier } from "./kaskade-journal.js";
+  absichtSchliessen, kaskadeLaeuftHier, kaskadenWiederaufnahme } from "./kaskade-journal.js";
 
 export const BAUSTELLE_DELETE_AUDIT_KEY = "state:baustelle_delete_audit";
 
