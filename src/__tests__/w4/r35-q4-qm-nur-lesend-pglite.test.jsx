@@ -11,12 +11,14 @@
 //     brauchen (rechteModulKarte « schreibt »), ist QM offen — mit der
 //     geladenen Matrix wie mit dem Code-Standard ;
 //   ② der SERVER verweigert jede Direktschreibung auf die Schlüssel dieser
-//     Ansichten (update, upsert) — der Wert bleibt ; master schreibt (Gegenprobe) ;
+//     Ansichten (update, upsert ; urlaubverw : state:antraege) — der Wert
+//     bleibt ; master schreibt (Gegenprobe) ;
 //   ③ die Direktaufrufe der Stammdaten (rechte_setzen, mitarbeiter_umbenennen)
 //     und des Plans (plan_woche_schreiben) verweigern QM ;
 //   ④ der Schirm : in den Stammdaten fehlen Excel- und SharePoint-Import für
-//     QM (mit Satz), master hat sie (ROT OHNE DEN FIX) ; die Diagnose rendert
-//     für QM jeden Knopf in einem gesperrten fieldset.
+//     QM (mit Satz), master hat sie (ROT OHNE DEN FIX) ; die Rechte-Matrix
+//     erscheint QM nicht (nur « Rechte ändern ») ; die Diagnose rendert für
+//     QM jeden Knopf in einem gesperrten fieldset (Reparatur inklusive).
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
@@ -32,7 +34,8 @@ const ANSICHTEN = ["stamm", "diagnose", "lohn", "lohnmonat", "speicher", "kosten
 // Die Schlüssel, die diese Ansichten über ihre Türen schreiben (Repositories der Module).
 const SCHLUESSEL = ["app:stammdaten", "state:verwaltung", "state:personalakte", "state:buero", "state:bueroabschluss",
   "state:lohnfreigabe", "state:lohnklaerung", "state:lohnkonditionen", "state:lohnkonfig", "state:lohnsonderfall",
-  "state:lohnexporte", "state:azkkorrektur", "state:zeitbefunde", "state:monatsabschluss"];
+  "state:lohnexporte", "state:azkkorrektur", "state:zeitbefunde", "state:monatsabschluss",
+  "state:antraege"];   // urlaubverw / abwesenheiten : la porte abwesenheit écrit state:antraege
 
 let db, R, K, zeilen;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
@@ -158,6 +161,10 @@ describe("r35 Q4 · ④ der Schirm bietet QM keine Geste an, die nur scheitern k
     expect(t).not.toContain("Excel importieren");
     expect(t).not.toContain("SharePoint importieren");
     expect(t).toContain("Import: nur mit Schreibrecht für die Einsatztabelle oder die Stammdaten.");
+    // die Rechte-Matrix (beide Abschnitte) erscheint nur, wer « Rechte ändern » hat — Administrator allein
+    expect(t).not.toContain("SCHREIBRECHTE — WER DARF IN WELCHEM BEREICH SCHREIBEN");
+    expect(t).not.toContain("ALLE RECHTE — LESEN, SCHREIBEN, MENÜS, SONDERRECHTE");
+    expect(R.darfRechteAendern("qm")).toBe(false);
   }, 300000);
 
   it("Gegenprobe : master hat beide Importe", async () => {
@@ -165,6 +172,7 @@ describe("r35 Q4 · ④ der Schirm bietet QM keine Geste an, die nur scheitern k
     expect(t).toContain("Excel importieren");
     expect(t).toContain("SharePoint importieren");
     expect(t).not.toContain("stamm-import-nur-schreiber");
+    expect(t).toContain("SCHREIBRECHTE — WER DARF IN WELCHEM BEREICH SCHREIBEN");
   }, 300000);
 
   it("Diagnose : App.jsx gibt QM die Ansicht nur mit nurLesen, und DiagnoseView sperrt alles in einem fieldset", () => {
