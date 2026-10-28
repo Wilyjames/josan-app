@@ -105,22 +105,30 @@ function container() {
   return aus;
 }
 
+// Die Maus nie über eine fest stehende Leiste am unteren Rand (Telefon : .mobbar, die Reiterleiste) —
+// dort dreht kein Mensch am Rad über dem Inhalt ; der untere freie Rand der Seite :
+const UNTEN = `(() => { let u = innerHeight - 40; for (const e of document.querySelectorAll("body *")) { const q = getComputedStyle(e);
+  if (q.position !== "fixed" || q.display === "none") continue; const r = e.getBoundingClientRect();
+  if (r.height > 0 && r.width > innerWidth / 2 && r.bottom >= innerHeight - 2 && r.top > innerHeight / 2) u = Math.min(u, r.top - 20); } return u; })()`;
+
 async function zumAnfang(page) {
   await page.evaluate(() => { window.scrollTo(0, 0); for (const el of document.querySelectorAll("[data-r354]")) el.scrollTop = 0; });
   await page.waitForTimeout(60);
 }
-async function rad(page, x, y, n = 70) {
+async function rad(page, x, y, n = 60) {
+  // Ein Mensch dreht in Rucken : zwischen zwei Rucken 220 ms Ruhe, damit Chromium die Geste nicht an der
+  // inneren Liste festhält (wheel latching) — an ihrem Ende muss das Rad die Seite weiterdrehen
+  // (overscroll-behavior:auto) ; contain hält auch dann fest. « Steht » = drei Prüfungen ohne Bewegung.
   await page.mouse.move(x, y);
-  let vorher = -1;
-  for (let k = 0; k < n; k++) {
-    await page.mouse.wheel(0, 300);
-    await page.waitForTimeout(25);
-    if (k % 10 === 9) {
-      const jetzt = await page.evaluate(() => window.scrollY + [...document.querySelectorAll("[data-r354]")].reduce((s, e) => s + e.scrollTop, 0));
-      if (jetzt === vorher) break; vorher = jetzt;
-    }
+  const stand = () => page.evaluate(() => window.scrollY + [...document.querySelectorAll("[data-r354]")].reduce((s, e) => s + e.scrollTop, 0));
+  let vorher = -1; let still = 0;
+  for (let k = 0; k < n && still < 3; k++) {
+    await page.mouse.wheel(0, 500);
+    await page.waitForTimeout(220);
+    const jetzt = await stand();
+    still = Math.abs(jetzt - vorher) < 1 ? still + 1 : 0; vorher = jetzt;
   }
-  await page.waitForTimeout(80);
+  await page.waitForTimeout(300);
 }
 const amEnde = (page) => page.evaluate(() => Math.ceil(window.scrollY + innerHeight) >= document.scrollingElement.scrollHeight - 4);
 
@@ -144,9 +152,9 @@ async function zielMessen(page, ruhig, z) {
     await zumAnfang(page);
     // die Liste gerade eben in den Blick holen (ihr oberer Rand 160 px über dem unteren Bildrand),
     // damit unter ihr noch Seite liegt ; dann die Maus über ihren sichtbaren Teil
-    const p = await page.evaluate((i) => { const el = document.querySelector(`[data-r354="${i}"]`); const r0 = el.getBoundingClientRect();
+    const p = await page.evaluate(({ i, u }) => { const el = document.querySelector(`[data-r354="${i}"]`); const r0 = el.getBoundingClientRect();
       if (r0.top > innerHeight - 160) window.scrollBy(0, r0.top - (innerHeight - 160));
-      const r = el.getBoundingClientRect(); return { x: r.left + Math.min(r.width / 2, 200), y: Math.max(r.top + 20, Math.min(r.top + r.height / 2, innerHeight - 40)), sichtbar: r.bottom > 0 && r.top < innerHeight && r.width > 0 }; }, c.i);
+      const r = el.getBoundingClientRect(); return { x: r.left + Math.min(r.width / 2, 200), y: (Math.max(r.top, 0) + Math.min(r.bottom, eval(u))) / 2, sichtbar: Math.min(r.bottom, eval(u)) - Math.max(r.top, 0) > 30 && r.width > 0 }; }, { i: c.i, u: UNTEN });
     if (!p.sichtbar) continue;
     if (await amEnde(page)) continue;   // unter dieser Liste liegt keine Seite mehr : nichts zu prüfen
     await rad(page, Math.min(Math.max(p.x, 5), vp.width - 5), p.y);
@@ -173,11 +181,11 @@ async function zielMessen(page, ruhig, z) {
         return ok; }, z.letzter);
       let sicht = await sichtbar();
       for (let k = 0; k < 150 && !sicht; k++) {
-        const m = await page.evaluate((s) => { const c = document.querySelector(s).closest("[data-r354]"); if (!c) return null; const r = c.getBoundingClientRect();
-          if (r.bottom < 0 || r.top > innerHeight) return null; return { x: r.left + Math.min(r.width / 2, 200), y: Math.max(r.top + 10, Math.min(r.top + r.height / 2, innerHeight - 40)) }; }, z.letzter);
-        await page.mouse.move(m ? m.x : Math.round(vp.width * 0.6), m ? m.y : Math.round(vp.height / 2));
+        const m = await page.evaluate(({ s, u }) => { const c = document.querySelector(s).closest("[data-r354]"); if (!c) return null; const r = c.getBoundingClientRect();
+          if (Math.min(r.bottom, eval(u)) - Math.max(r.top, 0) < 30) return null; return { x: r.left + Math.min(r.width / 2, 200), y: (Math.max(r.top, 0) + Math.min(r.bottom, eval(u))) / 2 }; }, { s: z.letzter, u: UNTEN });
+        await page.mouse.move(m ? m.x : Math.round(vp.width * 0.6), m ? m.y : Math.round(vp.height / 3));
         await page.mouse.wheel(0, 200);
-        await page.waitForTimeout(30);
+        await page.waitForTimeout(120);
         sicht = await sichtbar();
       }
       letzter = sicht ? "erreichbar" : "NICHT erreichbar";
