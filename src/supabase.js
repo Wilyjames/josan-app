@@ -572,13 +572,6 @@ const SUPABASE_SPEICHER = {
     if (error) throw mitStatus(error, status);
     return data ? { version: data.version, am: data.updated_at || null, da: true } : { version: null, am: null, da: false };
   },
-  // EXT-32 (28.10.2026, audit P08) : les métadonnées des pièces file:% sans leurs octets (RPC app_state_datei_meta,
-  // SECURITY INVOKER). Lève si la RPC manque (PGRST202) : sDateiMeta retombe alors sur la lecture groupée.
-  async dateiMeta(keys) {
-    const { data, error, status } = await supabase.rpc("app_state_datei_meta", { p_keys: keys });
-    if (error) throw mitStatus(error, status);
-    return Array.isArray(data) ? data : [];
-  },
 };
 
 /** L'adaptateur de CE module, pour qui le veut nommément (un banc qui mesure
@@ -922,3 +915,19 @@ for (const name of ["set", "setTeil", "setMitEntfernen"]) {   // 3.5.4 : la gest
 }
 // Banc : vider le tampon. Propriété et non `export` : la fin de ce fichier est jouée telle quelle par des bancs (new Function).
 SUPABASE_SPEICHER._lesePufferFuerBank = () => { lesePuffer.clear(); return lesePuffer; };
+// EXT-32 (28.10.2026, audit P08) : les métadonnées des pièces file:% sans leurs octets (RPC app_state_datei_meta,
+// SECURITY INVOKER). Lève si la RPC manque (PGRST202) : sDateiMeta retombe alors sur la lecture groupée.
+SUPABASE_SPEICHER.dateiMeta = async function dateiMeta(keys) {
+  const { data, error, status } = await supabase.rpc("app_state_datei_meta", { p_keys: keys });
+  if (error) throw mitStatus(error, status);
+  return Array.isArray(data) ? data : [];
+};
+// EXT-32 (28.10.2026, audit P10/P11) : le bilan de fils chat:konv:% au serveur (rpc chat_faden_bilanz, SECURITY
+// INVOKER). Un groupe qui contient une part propre (kvEigen) ou une clé lue par une table est dit `unsicher` : la
+// RPC ne voit que app_state, le client le relit comme avant. Lève si la RPC manque (PGRST202).
+SUPABASE_SPEICHER.chatBilanz = async function chatBilanz(gruppen, mich, dedup) {
+  const unsicher = gruppen.map((g, i) => (g.some((k) => eigenSchluessel(k) || tabellenSchluessel([k], leseModus).length) ? i : null)).filter((i) => i != null);
+  const { data, error, status } = await supabase.rpc("chat_faden_bilanz", { p_gruppen: gruppen, p_mich: mich ?? null, p_dedup: dedup !== false });
+  if (error) throw mitStatus(error, status);
+  return { zeilen: Array.isArray(data) ? data : [], unsicher };
+};

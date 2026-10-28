@@ -1,47 +1,45 @@
 # EXT-32 · Audit 26.10 · Dateien / Chat / Notifications / Journal (P08 P09 P10 P11 P14 P15)
 
 Basis `8b5fefa15` (train-r354). Zweig `fix/r355-audit-dateien`. Stand 28.10.2026.
+Auftrag: Koordinator #38 6478985769 und #20 6479167889 (Punkt 5), P15 (a) nach #20 6479000394.
 
-Die Datei `BEFUNDE-39.txt` nennt die IDs nicht je Eintrag. Die Zuordnung folgt der Reihenfolge
-(P01 = planFolger, Eintrag 5) und passt zu den Domänen dieses Loses:
-P08 `dateiNamenFuer`, P09 `saveFile`, P10 `abteilungPosteingang`, P11 `useSchichtUnread`,
-P14 Notifications-Sammlung, P15 Journal `eventlog`.
+Die IDs folgen der Reihenfolge der Befunde (P01 = 5. Befund), so wie bei EXT-29 und EXT-30.
 
-## Ergebnis
+## Ergebnis je Befund
 
-Alle sechs Befunde wurden schon in Welle 2 (W2, 26.10.2026) behoben. Auf `8b5fefa15` sind sie
-**erledigt mit Beleg**. Für dieses Los gibt es keine App-Änderung, nur den Nachweis.
+| Befund | Status | Was gebaut ist | Bank (ohne Fix → mit Fix) | vorher → nachher |
+|---|---|---|---|---|
+| P08 Namen ohne Blob | **gebaut** | RPC `app_state_datei_meta` (Migration `20261030390000`, SECURITY INVOKER). `dateiNamen` liest zuerst nur Metadaten. Was der Server nicht liefert, läuft über den W2-Weg. | `src/lib/__tests__/ext32-p08-namen-ohne-blob.test.js` 1 → 0; `src/__tests__/ext32/datei-meta-pglite.test.js` (16 Rollen) 1 → 0 | 10 Dateien: 2 Bündel-Lesungen mit 10 Data-URLs → 1 Metadaten-Aufruf, 0 Bytes Inhalt |
+| P09 saveFile | **erledigt mit Beleg** (W2) | Kein Rücklesen mehr (Kopf statt Binary), Index gebündelt. Storage-Umzug → EXT-28. | W2-Bank, Mutationsprobe 1 → 0 | Binary-Rücklesen 1× → 0× |
+| P10 Chat-Inbox | **gebaut, Schalter aus** | RPC `chat_faden_bilanz` (Migration `20261030390200`, SECURITY INVOKER). Der Server liefert Anzahl, Ungelesen, letzte Zeile und Archiv, keinen Fadeninhalt. | `src/modules/chat/__tests__/ext32-p10-p11-bilanz-am-server.test.js` 1 → 0; `src/__tests__/ext32/chat-faden-bilanz-pglite.test.js` (16 Rollen, Vergleich gegen `chatBilanz`) 1 → 0 | 400 Kandidaten: 7 Bündel-Lesungen ganzer Fäden → 2 Bilanz-Aufrufe, 0 Fäden; Posteingang identisch |
+| P11 Unread-Zähler | **gebaut, Schalter aus** | Dieselbe RPC mit Dedup wie `zusammenLegen`. Das Badge liest den Faden nicht mehr. | wie P10 | Badge: Faden + Fragmente lesen → 1 Bilanz-Aufruf für alle Badges |
+| P14 Notifications-Liste | **gebaut** (nicht sichtbar) | Erste Seite mit `count: "exact"`, die übrigen Seiten parallel, Ende beim Zähler. Ohne Zähler bleibt der alte Weg. | `src/modules/notifications/__tests__/ext32-p14-liste-seitenzaehlung.test.js` 1 → 0 | 1 772 Zeilen: 3 Requests nacheinander → 2 (1 + 1); Plafond 400: 6 nacheinander → 1 + 4 parallel |
+| P15 (a) Journal | **gebaut** | Trigger `trg_39_eventlog_stand` (Migration `20261030390100`) führt `state:eventlog_stand` exakt und mit `server: true`. Sieht der Client das, lässt er sein PATCH weg. | `src/lib/__tests__/ext32-p15a-eventlog-stand-server.test.js` 1 → 0; `src/__tests__/ext32/eventlog-stand-pglite.test.js` (16 Rollen) 1 → 0 | `dual`: 3 Schreib-Requests je Ereignis → 2 |
 
-Beleg: `bash scripts/r355/ext32-mutationsprobe.sh`. Das Skript nimmt je Befund den W2-Fix heraus
-(eine Zeile), lässt die Bank laufen, stellt die Datei wieder her und lässt die Bank erneut laufen.
+Alles zusammen prüft `bash scripts/r355/ext32-mutationsprobe.sh`: W2-Fixes, EXT-32-Fixes und die Migrationen über `*_OHNE=1`.
 
-| Befund | Fix (Commit) | Bank | ohne Fix | mit Fix | vorher → nachher (laut Bank) |
-|---|---|---|---|---|---|
-| P08 | `93c58d5fe` `lib/files.js` `dateiNamen` | `src/lib/__tests__/w2-dokumente-p05-p09.test.js` | EXIT=1 | EXIT=0 | 10 Stücke: 10 Einzel-GET in Serie → 2 Gruppen-GET, 0 Einzel-GET |
-| P09 | `93c58d5fe` `saveFile` + `sKopf` + Index-Stapel | dito | EXIT=1 | EXIT=0 | Kontrolle nach dem Speichern: Binary (bis 3,4 MB) 1× neu gelesen → 0× (Kopf, wenige Bytes); 10 gleichzeitige Ablagen → ≤ 2 Index-Schreibvorgänge |
-| P10 | `540415b60` `chat/repository.js` `sGetViele` | `src/modules/chat/__tests__/w2-p10-p11-…test.js` | EXIT=1 | EXIT=0 | 40 MA × 10 Abteilungen: 400 serielle `sGet` → ≤ 7 Gruppen-GET (60 Schlüssel je Aufruf) |
-| P11 | `540415b60` `chat/hooks.js` (gemeinsamer Cache `chatQK`) | dito | EXIT=1 | EXIT=0 | KV: Badge + Verlauf 2 Lesungen → 1 |
-| P14 | `fdd819f51` `notifications/glockeZeilen.js` | `src/__tests__/w2-datenschicht.test.js` | EXIT=1 | EXIT=0 | 2. Lesung innerhalb von 10 min: voll → nur neue Zeilen (`updated_at`-Cursor) |
-| P15 | `facbf3e46` `verlaufTabelle.js`, `event_log` append-only | `src/lib/__tests__/p15-verlauf-tabelle.test.js` | EXIT=1 | EXIT=0 | dual/tables: Lesen + Neuschreiben zweier Blobs → ein idempotentes Insert je Eintrag |
+## Schalter P10/P11
 
-Die Bänke messen Aufrufzahlen in der Testwelt, keine ms gegen ein echtes Backend.
-Staging und Produktion wurden nicht angefasst.
+Der Schalter heißt `app_config.read_from["chat:bilanz"] = "server"` und ist standardmäßig **aus** (Regel 0 des Koordinators). Grund: Die heutige Bündel-Lesung frischt nebenbei den Offline-Spiegel jedes gelesenen Fadens auf, die Bilanz tut das nicht. Auf Staging wird er zum Retest eingeschaltet. Ist er aus, bleibt das Verhalten unverändert (Bank ④, W2-Bank grün).
 
-## Restkonzepte (Architektur, nicht 3.5.5)
+Benannte Abweichung bei eingeschaltetem Schalter: Ein korruptes `messages` (kein Array) zählt beim Badge 0. Bisher wurden die Zeichen eines Strings gezählt. Bank ⑤ hält das fest.
 
-- P08/P09: Die Bytes laufen weiter über den KV (Daten-URL). Für einen Metadaten-Katalog ohne
-  Bytes braucht es den Storage-Umzug, und der gehört **EXT-28** (nach 3.5.5).
-- P10: Ein Server-Index oder eine paginierte Inbox-RPC wäre eine neue Server-Schnittstelle.
-- P11 (tables): Pro Konversation laufen 2 Abfragen (`konvUuid` liegt im Cache, `getSession`
-  ist lokal). Ein gebündelter Zähler wäre eine neue RPC.
-- P14: Die volle Lesung (alle 10 min, beim Öffnen) sammelt weiter alle Seiten. Das ist laut
-  Audit gewollt (kein Abbruch bei `<1000`).
-- P15: Welcher Modus `read_from.verlauf` aktiv ist, ist eine Betriebsentscheidung, keine Sache
-  des Codes.
+## Rechte
 
-Jedes dieser Konzepte ändert Server-Schnittstellen oder Betrieb. Bauen nur nach FRAGE.
+Alle drei Migrationen sind rein additiv. Es gibt kein REVOKE auf Bestehendes und keine Policy-Änderung; das Manifest ergänzt nur Funktionen und Trigger.
+- `app_state_datei_meta` und `chat_faden_bilanz` sind SECURITY INVOKER: Es gilt die RLS von `app_state`, genau wie bei einem GET. Bank: 16 Rollen, RPC-Ergebnis gleich direktem SELECT. anon ist ausgeschlossen.
+- `eventlog_stand_nachfuehren` ist nur als Trigger erreichbar (kein EXECUTE für anon und authenticated). Der Zähler wird aus Scheiben abgeleitet, die eine erlaubte Schreibung gerade gesetzt hat.
 
-## Zeilencheck
+## Prüfungen
 
-`src/legacy/App.jsx` 22520 · `src/styles.js` 21440 · `src/lib/roles.js` 1901 (unverändert).
-Keine Migration. Keine Artefakte committet.
+- `npm run test:db`: 791/791. `node scripts/db-manifest.mjs vergleich`: 0 Abweichungen.
+- `src/__tests__/lauf4` + `design.*`: siehe RENDU-Kommentar.
+- Gezielt: 92 Dateien Verlauf/Dateien/Storage (1029 Tests); 576 Dateien rund um Notifications (8511 Tests).
+- Zeilen: `src/legacy/App.jsx` 22520, `src/styles.js` 21440, `src/lib/roles.js` 1901, alle unverändert. In Dateien mit LAUF-4-Registerzeilen (`verlauf.js`, `notifications/repository.js`, `chat/*`) sind die Änderungen zeilenneutral oder stehen am Dateiende.
+
+## OFFEN
+
+- P15: „Mehrfach-PATCH in Folgeansichten (statzuord 2×)“ ist noch nicht untersucht.
+- P15 (b) (KV-Scheibe und Tabelle in einer RPC) ist nicht gebaut. Das berührt die Semantik von `dual` und wäre eine FRAGE.
+- P11 im tables-Backend: weiterhin 2 Abfragen je Konversation. In Prod ist Chat KV.
+- EXT-25 (#34): Die Ausnahmen `lohnkosten_ablage` und `planfolger_geburt` zählen eventlog + eventlog_stand. Liegt der Server-Marker vor, entfällt das PATCH auf eventlog_stand. Abstimmung auf #34.

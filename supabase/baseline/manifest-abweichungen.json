@@ -1897,6 +1897,16 @@
     "20261030390000": [
       "funktion:app_state_datei_meta(p_keys text[])",
       "koerper:app_state_datei_meta(p_keys text[])"
+    ],
+    "20261030390100": [
+      "funktion:eventlog_stand_nachfuehren()",
+      "koerper:eventlog_stand_nachfuehren()",
+      "trigger:app_state.trg_39_eventlog_stand",
+      "trigger:app_state.trg_39_eventlog_stand_weg"
+    ],
+    "20261030390200": [
+      "funktion:chat_faden_bilanz(p_gruppen jsonb, p_mich text, p_dedup boolean)",
+      "koerper:chat_faden_bilanz(p_gruppen jsonb, p_mich text, p_dedup boolean)"
     ]
   }
 }

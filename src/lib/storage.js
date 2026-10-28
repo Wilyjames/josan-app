@@ -478,11 +478,6 @@ export async function sGetViele(rohKeys,fb){
       aus[k]=repliKopie(fb);});
   }
   return aus;}export async function sKopf(rohKey){const key=echteKey(rohKey);if(DEMO||!istTeamModus()||typeof window.storage.kopf!=="function"||ausstandWert(key)!=null)return null;try{const r=await mitLeseFrist(window.storage.kopf(key),key);if(!r||typeof r!=="object")return null;return{key,da:!!r.da,v:r.version!=null?r.version:null,am:r.am||null};}catch{return null;}}   // W2 P05/P09 (26.10.2026) : la VERSION d'une clef, sans sa valeur ({key,da,v,am}, `da` = une valeur non nulle, `am` = updated_at). `null` = « je ne sais pas » (démo, poste seul, hôte sans `kopf`, saisie en file, lecture tombée) : l'appelant relit alors par `sGet`. Ne touche NI `versionen` NI le miroir — rien n'a été lu.
-// EXT-32 (28.10.2026, audit P08) : les MÉTADONNÉES de pièces `file:<id>` (name, typ, groesse, sha256) sans leurs octets,
-// par `window.storage.dateiMeta` (RPC app_state_datei_meta, SECURITY INVOKER : la RLS d'un GET). Rend `{ [rohKey]: meta }`
-// pour les clés que le serveur a rendues, ou `null` = « je ne sais pas » (démo, poste seul, hôte sans meta, appel tombé) ;
-// une clé absente de la réponse (refusée, inexistante, saisie en file) se lit par le chemin d'avant. Ne touche ni versions ni miroir.
-export async function sDateiMeta(rohKeys){if(DEMO||!istTeamModus()||typeof window.storage.dateiMeta!=="function")return null;const zu=new Map();for(const k of rohKeys||[]){const key=echteKey(k);if(ausstandWert(key)==null)zu.set(key,k);}if(!zu.size)return {};try{const r=await mitLeseFrist(window.storage.dateiMeta([...zu.keys()]),"file:meta");if(!Array.isArray(r))return null;const aus={};for(const z of r){if(z&&zu.has(z.key))aus[zu.get(z.key)]={name:z.name??null,typ:z.typ??null,groesse:z.groesse!=null?Number(z.groesse):null,sha256:z.sha256??null};}return aus;}catch{return null;}}
 // ============================================================
 //  08.10.2026 · clause 480 — LIRE TOUTE UNE FAMILLE DE CLEFS.
 //
@@ -2505,3 +2500,16 @@ export async function teilErneutSenden(){
   if(n)ausstandSchreiben({...o});
   return ausstandSenden();
 }
+// EXT-32 (28.10.2026, audit P08) : les MÉTADONNÉES de pièces `file:<id>` (name, typ, groesse, sha256) sans leurs octets,
+// par `window.storage.dateiMeta` (RPC app_state_datei_meta, SECURITY INVOKER : la RLS d'un GET). Rend `{ [rohKey]: meta }`
+// pour les clés que le serveur a rendues, ou `null` = « je ne sais pas » (démo, poste seul, hôte sans meta, appel tombé) ;
+// une clé absente de la réponse (refusée, inexistante, saisie en file) se lit par le chemin d'avant. Ne touche ni versions ni miroir.
+export async function sDateiMeta(rohKeys){if(DEMO||!istTeamModus()||typeof window.storage.dateiMeta!=="function")return null;const zu=new Map();for(const k of rohKeys||[]){const key=echteKey(k);if(ausstandWert(key)==null)zu.set(key,k);}if(!zu.size)return {};try{const r=await mitLeseFrist(window.storage.dateiMeta([...zu.keys()]),"file:meta");if(!Array.isArray(r))return null;const aus={};for(const z of r){if(z&&zu.has(z.key))aus[zu.get(z.key)]={name:z.name??null,typ:z.typ??null,groesse:z.groesse!=null?Number(z.groesse):null,sha256:z.sha256??null};}return aus;}catch{return null;}}
+// EXT-32 (28.10.2026, audit P10/P11) : le BILAN de fils de chat, calculé au serveur (`window.storage.chatBilanz`, rpc
+// chat_faden_bilanz, SECURITY INVOKER : la RLS d'un GET), sans leur contenu. `rohGruppen` = liste de groupes de clés
+// (un fil et ses fragments). Rend un tableau aligné sur les groupes : `{ da, anzahl, ungelesen, letzte, vonMa,
+// archiviertAm, archiviertVon }` (`da:false` = aucune clé du groupe n'existe pour ce lecteur), ou `null` pour un groupe
+// que le serveur ne peut pas juger (une clé en file d'écriture, une part propre au salarié, une clé lue par une table) ;
+// `null` en entier = « je ne sais pas » (démo, poste seul, hôte sans bilan, appel tombé). Ne touche ni versions ni
+// miroir : rien n'a été lu. 200 groupes par appel.
+export async function sChatBilanz(rohGruppen,mich=null,dedup=true){if(DEMO||!istTeamModus()||typeof window.storage.chatBilanz!=="function")return null;const gruppen=(Array.isArray(rohGruppen)?rohGruppen:[]).map((g)=>(Array.isArray(g)?g:[]).map(echteKey));const aus=gruppen.map(()=>null);try{for(let i=0;i<gruppen.length;i+=200){const teil=gruppen.slice(i,i+200).map((g)=>(g.some((k)=>ausstandWert(k)!=null)?[]:g));const r=await mitLeseFrist(window.storage.chatBilanz(teil,mich,dedup),"chat:bilanz");if(!r||!Array.isArray(r.zeilen))return null;const unsicher=new Set(Array.isArray(r.unsicher)?r.unsicher:[]);const zeilen=new Map(r.zeilen.map((z)=>[Number(z.gruppe),z]));teil.forEach((g,j)=>{if(!g.length||unsicher.has(j))return;const z=zeilen.get(j);aus[i+j]=z?{da:true,anzahl:Number(z.anzahl)||0,ungelesen:Number(z.ungelesen)||0,letzte:z.letzte||null,vonMa:Array.isArray(z.von_ma)?z.von_ma:[],archiviertAm:z.archiviert_am??null,archiviertVon:z.archiviert_von??null}:{da:false,anzahl:0,ungelesen:0,letzte:null,vonMa:[],archiviertAm:null,archiviertVon:null};});}return aus;}catch{return null;}}
