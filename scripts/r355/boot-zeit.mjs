@@ -25,7 +25,7 @@
 //
 //    node scripts/r355/boot-zeit.mjs [--rollen master,lohn,chefin,mitarbeiter] [--geraete desktop,390]
 //        [--laeufe 3] [--rtt 150] [--bw 1.5e6] [--cpu 4] [--schwelle 5000] [--dist <dir>] [--neu-bauen]
-//        [--json <datei>] [--verbose] [--nachlauf 3000] [--gz-max 5] [--vorlauf master|nein] [--ansichten lohnmonat,kraftstoff] [--kraftstoff-saat 12] [--unterschriften 60] [--kopf-alt] [--archivwochen 40] [--archiv-schalter an] [--ma-schlank an]
+//        [--json <datei>] [--verbose] [--nachlauf 3000] [--gz-max 5] [--vorlauf master|nein] [--ansichten lohnmonat,kraftstoff] [--kraftstoff-saat 12] [--unterschriften 60] [--kopf-alt] [--archivwochen 40] [--archiv-schalter an] [--ma-schlank an] [--kodierung br]
 //  Ausgang 0 = alle Mediane ≤ Schwelle ; 1 = über der Schwelle (rot) ; 2 = Bank kaputt.
 //  DONNÉES INVENTÉES. Kein echtes Konto, kein Netz : alles außer localhost wird abgebrochen.
 // ============================================================
@@ -54,6 +54,10 @@ const ANSICHTEN = String(arg("ansichten", "")).split(",").filter(Boolean);   // 
 const ROOT = process.cwd();
 // --ma-schlank an|aus (R3.5.5, Schalter ma_schlank) : Standard AUS — der Bank-Host ist ein Staging-Host, ohne den Build-Wert wäre der Schalter AN.
 const MA_SCHLANK = arg("ma-schlank", "aus") === "an" ? "an" : "aus";
+// --kodierung br (R3.5.5 EXT-52, 28.10., Folge 1 #20 6481288946) : Staging/Prod liefern die Chunks per Brotli (Cloudflare).
+// Die Leitung rechnet dann mit der Brotli-Größe (Qualität 11, statische Assets) ; der Körper bleibt gzip, weil Chromium
+// über http://localhost kein br anbietet — gemessen wird die Übertragungszeit, nicht der Decoder. Standard gz : wie bisher.
+const KODIERUNG = arg("kodierung", "gz") === "br" ? "br" : "gz";
 const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", "josan-bootzeit-dist" + (MA_SCHLANK === "an" ? "-ma-schlank" : ""))));
 const FAKE = "https://bank.supabase.co";
 const HOST = "bank.staging.localhost";
@@ -100,13 +104,15 @@ const server = http.createServer(async (req, res) => {
   const p = decodeURIComponent(new URL(req.url, "http://x").pathname);
   let f = path.join(DIST, p);
   if (!f.startsWith(DIST) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(DIST, "index.html");
-  if (!GZ.has(f)) { const roh = fs.readFileSync(f); GZ.set(f, { roh: roh.length, gz: zlib.gzipSync(roh, { level: 6 }) }); }
-  const { roh, gz } = GZ.get(f);
+  if (!GZ.has(f)) { const roh = fs.readFileSync(f); GZ.set(f, { roh: roh.length, gz: zlib.gzipSync(roh, { level: 6 }),
+    br: KODIERUNG === "br" ? zlib.brotliCompressSync(roh, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: roh.length } }).length : 0 }); }
+  const { roh, gz, br } = GZ.get(f);
+  const leitung = KODIERUNG === "br" ? Math.min(br, gz.length) : gz.length;
   const s = performance.now() - t0;
   let weg = false;
-  await uebertragen(gz.length, (stop) => res.on("close", () => { if (!res.writableEnded) { weg = true; stop(); } }));
+  await uebertragen(leitung, (stop) => res.on("close", () => { if (!res.writableEnded) { weg = true; stop(); } }));
   if (weg) return;
-  statisch.push({ k: path.relative(DIST, f), s: Math.round(s), e: Math.round(performance.now() - t0), b: gz.length, roh });
+  statisch.push({ k: path.relative(DIST, f), s: Math.round(s), e: Math.round(performance.now() - t0), b: leitung, roh });
   res.writeHead(200, { "content-type": MIME[path.extname(f)] || "application/octet-stream", "content-encoding": "gzip", "cache-control": "no-store" });
   res.end(gz);
 });
