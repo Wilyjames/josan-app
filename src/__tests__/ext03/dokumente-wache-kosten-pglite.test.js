@@ -16,8 +16,8 @@
 //  Le PATCH entier NE le tient PAS (≈ 170–200 ms Ø à 1 200, ≈ 300 à 2 000) :
 //  lire deux tableaux de 10–16 Mo coûte à lui seul plus de 50 ms. Ce chemin
 //  n'est pris par le client qu'en repli (collision de version, RPC absente,
-//  file hors ligne). Le budget du PATCH reste écrit, en it.fails, et une FRAGE
-//  est posée au Koordinator (PR #18) — il ne passera pas vert sans le dire.
+//  file hors ligne). Rückfall, akzeptiert Koordinator 28.10 (PR #18, 05:30Z) ;
+//  le budget du PATCH reste écrit en it.fails, comme rappel.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { setzen, lesen, U } from "../w4/_ma-schreiben.js";
@@ -126,8 +126,9 @@ describe("② le surcoût par écriture, garde allumée contre garde éteinte", 
       expect(bericht.setzen.avg, "setzen Ø").toBeLessThan(50);
       expect(bericht.setzen.max, "setzen max").toBeLessThan(150);
     }, 600000);
-    // FRAGE PR #18 : le repli PATCH entier dépasse le budget — écrit, connu, rouge attendu.
-    it.fails(`${n} fiches : PATCH entier — moyenne < 50 ms, maximum < 150 ms (FRAGE ouverte)`, () => {
+    // Rückfall, akzeptiert Koordinator 28.10 (PR #18, 05:30Z, réponse (a)) : le PATCH entier
+    // (collision, file hors ligne) dépasse le budget ; la marque reste en rappel.
+    it.fails(`${n} fiches : PATCH entier — moyenne < 50 ms, maximum < 150 ms (Rückfall, akzeptiert Koordinator 28.10)`, () => {
       expect(BERICHT[n], "mesure absente").toBeTruthy();
       expect(BERICHT[n].patch.avg, "patch Ø").toBeLessThan(50);
       expect(BERICHT[n].patch.max, "patch max").toBeLessThan(150);
