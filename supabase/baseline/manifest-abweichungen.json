@@ -1551,6 +1551,14 @@
       "trigger:notification_gelesen.trg_10_nachfuehren",
       "trigger:notifications.trg_80_lesestand_folgt"
     ],
-    "20261029120200": []
+    "20261029120200": [],
+    "20261030130000": [
+      "funktion:kvl_quelle_sql(p_domaene text)",
+      "funktion:kvl_wert_sql(p_quelle text)",
+      "funktion:kvl_wert_text(p_domaene text, p_key text, p_spec jsonb, p_form jsonb)",
+      "koerper:kvl_quelle_sql(p_domaene text)",
+      "koerper:kvl_wert_sql(p_quelle text)",
+      "koerper:kvl_wert_text(p_domaene text, p_key text, p_spec jsonb, p_form jsonb)"
+    ]
   }
 }
