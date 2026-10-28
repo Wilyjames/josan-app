@@ -930,7 +930,7 @@ export function bueroMonat(eintraege, sd, monat) {
  *  FIXE tombe tel quel (les heures restent affichées à titre de suivi) ;
  *  sinon : heures validées × Grundlohn individuel. */
 export function bueroLohnMonat(eintraege, sd, monat, konfig = {}) {
-  const je = {}; const aus = new Set(((sd && sd.mitarbeiter) || []).filter((m) => m && m.nichtAbrechnen).map((m) => m.id));   // EXT-15 (9′, Inhaber 09:33Z) : « nicht über die App abrechnen » — keine Büro-Lohnzeile, keine DATEV-Zeile ; ohne Schalter wie bisher
+  const je = {}; const aus = new Set(((sd && sd.mitarbeiter) || []).filter((m) => m && (m.nichtAbrechnen || (m.geloescht && typeof m.geloescht === "object" && String(m.geloescht.am || "").slice(0, 7) <= monat))).map((m) => m.id));   // EXT-15 (9′, Inhaber 09:33Z) : « nicht über die App abrechnen » — keine Büro-Lohnzeile, keine DATEV-Zeile ; ohne Schalter wie bisher. R353 (b) : gelöscht → ab dem Löschmonat nichts mehr, die Monate davor unverändert
   for (const e of eintraege || []) {
     if (String(e.datum || "").slice(0, 7) !== monat || aus.has(e.maId)) continue;
     if (!je[e.maId]) je[e.maId] = { stunden: 0, erfasst: 0, betrag: 0, eintraege: 0, fix: false };

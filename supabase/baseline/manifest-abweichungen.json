@@ -1881,6 +1881,10 @@
       "spalte:app_state_listen_wache.teil",
       "tabelle:app_state_listen_wache",
       "trigger:app_state.trg_19_app_state_listen_wache"
+    ],
+    "20261030310000": [
+      "funktion:stammdaten_buero_zeilen_nachziehen(p_refs text[])",
+      "koerper:stammdaten_buero_zeilen_nachziehen(p_refs text[])"
     ]
   }
 }

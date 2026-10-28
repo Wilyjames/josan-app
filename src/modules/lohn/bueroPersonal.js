@@ -9,7 +9,7 @@
 //  Getrennt von `lib/einsatzbereich.js`, damit der Filter der Baustellen-
 //  Abläufe keine Lohn-Module nachzieht (keine Import-Kreise).
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean, uid } from "../../lib/format.js";
 import { heuteIso } from "../../lib/dates.js";
 import { istTag } from "../../lib/einsatzbereich.js";
 import { datevPnrSpeichern, DATEV_PNR_RECHT, LOHN_WRITE_SERVER } from "../../lib/datevPersonalnr.js";
@@ -95,7 +95,7 @@ export function dispoProfile(verzeichnis) {
 
 /** Die Büro-Personal-Liste (8′) = alle Dispo-Profile ∪ Büro-Fiches ohne Konto.
  *  Eine Fiche mit `kontoId`, deren Profil fehlt, bleibt sichtbar (`kontoWeg`). */
-export function bueroPersonalListe(sd, verzeichnis) {
+export function bueroPersonalListe(sd, verzeichnis, { mitGeloeschten = false } = {}) {
   const fichen = ((sd && sd.mitarbeiter) || []).filter((m) => m && istBueroFiche(m));
   const zuKonto = new Map(fichen.filter((m) => m.kontoId).map((m) => [String(m.kontoId).toLowerCase(), m]));
   const zeilen = [];
@@ -103,16 +103,16 @@ export function bueroPersonalListe(sd, verzeichnis) {
   for (const p of dispoProfile(verzeichnis)) {
     const fiche = zuKonto.get(p.kontoId) || null;
     if (fiche) gesehen.add(fiche.id);
-    zeilen.push({ key: "konto:" + p.kontoId, kontoId: p.kontoId, profil: p, fiche,
-      name: p.name || (fiche && fiche.name) || p.email, email: p.email,
+    zeilen.push({ key: "konto:" + p.kontoId, kontoId: p.kontoId, profil: p, fiche, geloescht: istGeloescht(fiche),
+      name: (fiche && fiche.name) || p.name || p.email, email: p.email,   // R354 : die korrigierte Fiche zuerst
       funktion: (fiche && fiche.bueroFunktion) || DROLE_LABEL[p.drole] || p.drole });
   }
   for (const m of fichen) {
     if (gesehen.has(m.id)) continue;
-    zeilen.push({ key: "fiche:" + m.id, kontoId: m.kontoId || null, profil: null, fiche: m, kontoWeg: !!m.kontoId,
+    zeilen.push({ key: "fiche:" + m.id, kontoId: m.kontoId || null, profil: null, fiche: m, kontoWeg: !!m.kontoId, geloescht: istGeloescht(m),
       name: m.name || "", email: m.email || "", funktion: m.bueroFunktion || "" });
   }
-  return zeilen.sort((a, b) => String(a.name).localeCompare(String(b.name), "de"));
+  return zeilen.filter((z) => mitGeloeschten || !z.geloescht).sort((a, b) => String(a.name).localeCompare(String(b.name), "de"));   // R353 (b) : eine gelöschte Fiche (und damit ihr Profil) erscheint nicht mehr — außer in « Gelöschte anzeigen »
 }
 
 /** Die Mutation, die eine neue Fiche anhängt (rejouierbar : dieselbe id kommt nie zweimal). */
@@ -230,8 +230,8 @@ export async function bueroKonditionenSetzen({ maId, k = {}, ab = heuteIso(), ak
 export async function bueroPersonAnlegen({ sd, id, felder = {}, k = null, profil = null, mutiere, drole, akteur, schreibRechte = null }) {
   if (!darfBueroAnlegen(drole)) return { ok: false, fehler: tt(FICHE_RECHT_FEHLT) };
   const f = { ...felder };
-  if (profil) {   // Name, E-Mail und Rolle kommen aus dem Profil — nur lesen
-    f.name = profil.name || f.name || profil.email;
+  if (profil) {   // E-Mail und Rolle kommen aus dem Profil — nur lesen ; der Name ist Vorgabe
+    if (!Object.prototype.hasOwnProperty.call(f, "name")) f.name = profil.name || profil.email;   // R354 (Inhaber 28.10) : eine Korrektur gilt, leer = Pflichtfeld
     delete f.email;
     if (!clean(f.bueroFunktion)) f.bueroFunktion = DROLE_LABEL[profil.drole] || profil.drole || "";
     const schon = ((sd && sd.mitarbeiter) || []).find((m) => m && m.kontoId && String(m.kontoId).toLowerCase() === profil.kontoId);
@@ -262,13 +262,13 @@ export const ABRECHNUNG_EIN = "abrechnung_eingeschlossen";
  *  (`mitarbeiter_geaendert`, wie die Stammdaten-Maske ; der Schalter 9′ als
  *  `abrechnung_ausgeschlossen` / `abrechnung_eingeschlossen`). Austreten =
  *  Austritt-Datum setzen : die Fiche bleibt, ihr letzter Monat wird abgerechnet.
- *  Eine Profil-Fiche (`kontoId`) behält Name und E-Mail aus dem Profil. */
+ *  Eine Profil-Fiche (`kontoId`) behält die E-Mail des Profils ; ihr Name ist korrigierbar (R354). */
 export async function bueroFicheAendern({ sd, maId, felder = {}, mutiere, drole, schreibRechte = null }) {
   const ma = ((sd && sd.mitarbeiter) || []).find((m) => m && m.id === maId);
   if (!ma) return { ok: false, fehler: tt("Mitarbeiter nicht gefunden") };
   if (!darfFicheAendern(drole, ma)) return { ok: false, fehler: tt(FICHE_RECHT_FEHLT) };
   const eingabe = { ...felder };
-  if (ma.kontoId) { delete eingabe.name; delete eingabe.email; }
+  if (ma.kontoId) delete eingabe.email;   // R354 : der Name der Fiche ist korrigierbar, das Konto/Profil nie
   const voll = { name: ma.name, eintritt: ma.eintritt || "", austritt: ma.austritt || "", geburtstag: ma.geburtstag || "",
     datevPersonalnr: ma.datevPersonalnr || "", urlaubTage: ma.urlaubTage ?? "", email: ma.email || "", ...eingabe };
   const fehler = bueroFicheFehler(sd, maId, voll);
@@ -299,3 +299,77 @@ export async function bueroFicheAendern({ sd, maId, felder = {}, mutiere, drole,
 
 /** Ist die Person zum Tag `heute` ausgetreten ? (Austritt liegt davor) */
 export const istAusgetreten = (ma, heute = heuteIso()) => !!(ma && ma.austritt && ma.austritt < heute);
+
+// ============================================================
+//  R353 · 28.10.2026 — (b) BÜRO-PERSONAL LÖSCHEN, WEICH UND WIEDERHERSTELLBAR
+//  (Inhaber ~15:05Z « le Büro-Personal, on doit pouvoir löschen également un
+//  Mitarbeiter » ; Koordinator #25 6472578437).
+//
+//  Löschen = eine MARKE `geloescht {von, rolle, am, grund}` an der Fiche — die
+//  Fiche bleibt in `app:stammdaten` (die Schrumpf-Wache sieht keine kürzere
+//  Liste). Sie verschwindet aus der Büro-Liste und aus `bueroLohnMonat` AB dem
+//  Löschmonat ; die Monate davor rechnen bytegleich. Ein Dispo-Profil OHNE
+//  Fiche bekommt eine Fiche, die nur die Marke trägt : Konto und Profil
+//  bleiben unberührt, die Person erscheint nicht mehr automatisch.
+//  Rechte : wer die Fiche heute ändern darf (darfFicheAendern / darfBueroAnlegen,
+//  auf dem Schirm also master, chefin, verwaltung, lohn) ; Wiederherstellen :
+//  master, chefin. Grund Pflicht. Endgültig entfernen : später (EXT-21 Stufe 2).
+// ============================================================
+export const BUERO_GELOESCHT = "buero_fiche_geloescht";
+export const BUERO_WIEDERHERGESTELLT = "buero_fiche_wiederhergestellt";
+export const BUERO_WIEDERHERSTELLEN_ROLLEN = Object.freeze(["master", "chefin"]);
+export const LOESCH_GRUND_FEHLT = "Grund ist Pflicht.";
+export const WIEDERHERSTELLEN_RECHT_FEHLT = "Wiederherstellen nur durch Administrator oder Geschäftsführung.";
+
+/** Trägt diese Fiche die Lösch-Marke ? */
+export const istGeloescht = (m) => !!(m && m.geloescht && typeof m.geloescht === "object");
+
+/** Darf dieser Profil die Zeile löschen ? (mit Fiche : sie ändern dürfen ; ohne : eine anlegen dürfen) */
+export const darfBueroLoeschen = (drole, fiche = null) => siehtBueroPersonal(drole)
+  && (fiche ? darfFicheAendern(drole, fiche) : darfBueroAnlegen(drole));
+/** Darf dieser Profil eine gelöschte Fiche wiederherstellen ? */
+export const darfBueroWiederherstellen = (drole, fiche = null) => BUERO_WIEDERHERSTELLEN_ROLLEN.includes(String(drole || ""))
+  && (!fiche || darfFicheAendern(drole, fiche));
+
+/** Löscht eine Zeile der Büro-Liste (`zeile` aus `bueroPersonalListe`). Rend `{ok, fehler?, fiche?}`. */
+export async function bueroPersonLoeschen({ sd, zeile, grund, mutiere, drole, akteur, am = heuteIso(), id = null }) {
+  const fiche = zeile && zeile.fiche;
+  if (!zeile || (!fiche && !zeile.profil)) return { ok: false, fehler: tt("Mitarbeiter nicht gefunden") };
+  if (!darfBueroLoeschen(drole, fiche)) return { ok: false, fehler: tt(FICHE_RECHT_FEHLT) };
+  if (!clean(grund)) return { ok: false, fehler: tt(LOESCH_GRUND_FEHLT) };
+  if (istGeloescht(fiche)) return { ok: false, fehler: tt("Schon gelöscht.") };
+  const marke = { von: clean(akteur) || "Lohnbüro", rolle: String(drole || ""), am: istTag(am) ? am : heuteIso(), grund: clean(grund) };
+  let neu;
+  if (fiche) {
+    neu = { ...fiche, geloescht: marke };
+    await mutiere(ficheAendern(fiche.id, { geloescht: marke }));
+  } else {
+    const p = zeile.profil;
+    neu = { ...bueroFicheNeu(id || uid(), { name: p.name || p.email }, marke.am, p.kontoId), geloescht: marke };
+    const schon = ((sd && sd.mitarbeiter) || []).find((m) => m && m.kontoId && String(m.kontoId).toLowerCase() === p.kontoId);
+    if (schon) return { ok: false, fehler: tt("Für dieses Konto gibt es schon eine Fiche."), fiche: schon };
+    await mutiere(ficheAnhaengen(neu));
+  }
+  try { await logEreignis({ domaene: "stammdaten", aktion: BUERO_GELOESCHT, ref: neu.id, vorher: neu.name || "", nachher: "gelöscht",
+    details: { name: neu.name || "", grund: marke.grund, rolle: marke.rolle, am: marke.am, kontoId: neu.kontoId || null } }); } catch { /* journal */ }
+  return { ok: true, fiche: neu };
+}
+
+/** Nimmt die Lösch-Marke wieder ab — die Fiche ist wie vor dem Löschen. */
+export const markeAbnehmen = (id) => (fr) => ({ ...fr,
+  mitarbeiter: ((fr && fr.mitarbeiter) || []).map((x) => {
+    if (!x || x.id !== id) return x;
+    const rest = { ...x };
+    delete rest.geloescht;
+    return rest;
+  }) });
+
+export async function bueroPersonWiederherstellen({ sd, maId, mutiere, drole }) {
+  const ma = ((sd && sd.mitarbeiter) || []).find((m) => m && m.id === maId);
+  if (!ma || !istGeloescht(ma)) return { ok: false, fehler: tt("Mitarbeiter nicht gefunden") };
+  if (!darfBueroWiederherstellen(drole, ma)) return { ok: false, fehler: tt(WIEDERHERSTELLEN_RECHT_FEHLT) };
+  await mutiere(markeAbnehmen(maId));
+  try { await logEreignis({ domaene: "stammdaten", aktion: BUERO_WIEDERHERGESTELLT, ref: maId, vorher: "gelöscht", nachher: ma.name || "",
+    details: { name: ma.name || "", geloescht: ma.geloescht } }); } catch { /* journal */ }
+  return { ok: true };
+}

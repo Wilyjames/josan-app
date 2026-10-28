@@ -8983,9 +8983,9 @@
     "zielMonat": "2026-11"
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
-    "quelle": "src/modules/ln/managementRepository.js:206"
+    "ergebnis": "ok",
+    "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-rück, 14:5xZ, #20 6472256730 point 3 : les reprises sont permises, sans effet sur le Lohn) : après la clôture de novembre du 03.12, réattribuer la box d'une période de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_neu_zugeordnet (art box) porte details.nachAbschluss et details.vermerk « nach Abschluss — Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.832) ; rôle (lnEntscheider) et motif toujours exigés ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-rueck)",
+    "quelle": "src/modules/ln/managementRepository.js:832"
    },
    "lesen": [
     {
@@ -9005,9 +9005,7 @@
      "stand": "gruen",
      "zeile": "src/modules/ln/managementRepository.js:205",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
-     "ergebnis": "refus",
-     "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
-     "quelle": "src/modules/ln/managementRepository.js:206"
+     "ergebnis": "ok"
     }
    ],
    "deckt": [
@@ -9020,7 +9018,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Carla Ihde écrit lnManagementRepository.boxNeuZuordnen daté de novembre après la clôture : refus",
+   "text": "Carla Ihde écrit lnManagementRepository.boxNeuZuordnen daté de novembre après la clôture : le mois clos est écarté, pas refusé",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -9140,9 +9138,9 @@
     "zielMonat": "2026-11"
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
-    "quelle": "src/modules/ln/managementRepository.js:206"
+    "ergebnis": "ok",
+    "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-rück, 14:5xZ, #20 6472256730 point 3 : les reprises sont permises, sans effet sur le Lohn) : après la clôture de novembre du 03.12, réattribuer le LN d'un Kasten de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_neu_zugeordnet porte details.nachAbschluss et details.vermerk « nach Abschluss — Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.652) ; rôle (lnEntscheider) et motif toujours exigés ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-rueck)",
+    "quelle": "src/modules/ln/managementRepository.js:652"
    },
    "lesen": [
     {
@@ -9162,9 +9160,7 @@
      "stand": "gruen",
      "zeile": "src/modules/ln/managementRepository.js:205",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
-     "ergebnis": "refus",
-     "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
-     "quelle": "src/modules/ln/managementRepository.js:206"
+     "ergebnis": "ok"
     }
    ],
    "deckt": [
@@ -9177,7 +9173,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Carla Ihde écrit lnManagementRepository.neuZuordnen daté de novembre après la clôture : refus",
+   "text": "Carla Ihde écrit lnManagementRepository.neuZuordnen daté de novembre après la clôture : le mois clos est écarté, pas refusé",
    "rezept": {
     "schirm": "ln",
     "ankerVorschlag": [
@@ -15178,9 +15174,9 @@
     "sprache": "pl"
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
-    "quelle": "src/modules/ln/managementRepository.js:206"
+    "ergebnis": "ok",
+    "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-rück, 14:5xZ, #20 6472256730 point 3 : les reprises sont permises, sans effet sur le Lohn) : après la clôture de novembre du 03.12, reprendre l'acceptation d'un LN d'un Kasten de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_akzeptanz_zurueckgenommen porte details.nachAbschluss et details.vermerk « nach Abschluss — Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.399) ; rôle (lnEntscheider) et motif toujours exigés ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-rueck)",
+    "quelle": "src/modules/ln/managementRepository.js:399"
    },
    "lesen": [
     {
@@ -15200,9 +15196,7 @@
      "stand": "gruen",
      "zeile": "src/modules/ln/managementRepository.js:205",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
-     "ergebnis": "refus",
-     "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
-     "quelle": "src/modules/ln/managementRepository.js:206"
+     "ergebnis": "ok"
     }
    ],
    "deckt": [
@@ -15215,7 +15209,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Carla Ihde écrit lnManagementRepository.akzeptanzZuruecknehmen daté de novembre après la clôture : refus",
+   "text": "Carla Ihde écrit lnManagementRepository.akzeptanzZuruecknehmen daté de novembre après la clôture : le mois clos est écarté, pas refusé",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -15250,9 +15244,9 @@
     "baustelle": "VT2609-B01 Frankfurt"
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
-    "quelle": "src/modules/ln/managementRepository.js:206"
+    "ergebnis": "ok",
+    "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-rück, 14:5xZ, #20 6472256730 point 3 : les reprises sont permises, sans effet sur le Lohn) : après la clôture de novembre du 03.12, lever l'attribution de la box d'une période de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_zeitraum_aufgehoben porte details.nachAbschluss et details.vermerk « nach Abschluss — Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.783) ; rôle (lnEntscheider) et motif toujours exigés ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-rueck)",
+    "quelle": "src/modules/ln/managementRepository.js:783"
    },
    "lesen": [
     {
@@ -15272,9 +15266,7 @@
      "stand": "gruen",
      "zeile": "src/modules/ln/managementRepository.js:205",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
-     "ergebnis": "refus",
-     "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
-     "quelle": "src/modules/ln/managementRepository.js:206"
+     "ergebnis": "ok"
     }
    ],
    "deckt": [
@@ -15287,7 +15279,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Carla Ihde écrit lnManagementRepository.boxZuordnungAufheben daté de novembre après la clôture : refus",
+   "text": "Carla Ihde écrit lnManagementRepository.boxZuordnungAufheben daté de novembre après la clôture : le mois clos est écarté, pas refusé",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -15333,9 +15325,9 @@
     "sprache": "tr"
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
-    "quelle": "src/modules/ln/managementRepository.js:206"
+    "ergebnis": "ok",
+    "zaehlt": "28.10.2026 · Inhaber-Entscheid (Retest LN L-B1-rück, 14:5xZ, #20 6472256730 point 3 : les reprises sont permises, sans effet sur le Lohn) : après la clôture de novembre du 03.12, détacher le LN d'un Kasten de novembre PASSE, sans refus. Le FAIT à mesurer : la ligne de Verlauf ln_entkoppelt porte details.nachAbschluss et details.vermerk « nach Abschluss — Lohnmonat 11/2026 geschlossen — keine Lohnwirkung » (lohnVermerk, l.464) ; rôle (lnEntscheider) et motif toujours exigés ; aucune ligne de Lohn, monatsabschluss inchangé (banc r351-lb1-rueck)",
+    "quelle": "src/modules/ln/managementRepository.js:464"
    },
    "lesen": [
     {
@@ -15355,9 +15347,7 @@
      "stand": "gruen",
      "zeile": "src/modules/ln/managementRepository.js:205",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
-     "ergebnis": "refus",
-     "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
-     "quelle": "src/modules/ln/managementRepository.js:206"
+     "ergebnis": "ok"
     }
    ],
    "deckt": [
@@ -15370,7 +15360,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Carla Ihde écrit lnManagementRepository.entkoppeln daté de novembre après la clôture : refus",
+   "text": "Carla Ihde écrit lnManagementRepository.entkoppeln daté de novembre après la clôture : le mois clos est écarté, pas refusé",
    "rezept": {
     "schirm": "ln",
     "ankerVorschlag": [

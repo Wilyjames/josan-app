@@ -316,6 +316,10 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       // le sien (vue « auditmappe »), que les trois profils du standard ont
       // dans leur liste ; la clause ci-dessous le verifie d elle-meme.
       audit_mappe: ["auditmappe"],
+      // 28.10.2026 · Koordinator 28.10, 13:3x (PR #18) : neue Domäne `dossier`, qm verpasst vier statt drei
+      // Schreibrechte — Lücke state:dossiers ohne Matrixzeile geschlossen. Les dossiers vivent dans la Lage
+      // (vue « lage »), que les quatorze profils du standard ont tous ; la clause le vérifie d elle-même.
+      dossier: ["lage"],
     };
     expect(Object.keys(TUER).sort()).toEqual(BEREICHE.slice().sort());
     for (const b of BEREICHE) {
@@ -601,7 +605,7 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // DB ». Le domaine garde la Mappe seule (perimetre, constats a la main,
     // Gleissicherung saisie) et aucun effet ; master, chefin, qm.
     // 27.10.2026 (W4, A14) : cinquante-deux, + `checkliste_abzeichnen` (Note 29, « QM behält seine Kontrollen »).
-    expect(BEREICHE.length).toBe(54);  // 54 le 28.10.2026 (r35, Inhaber : + stammdaten_import) ; 51 depuis « nachfassen » (22.10, §0 bis l.280), 52 le 27.10 ; 53 le 27.10.2026 (R3.3 Inhaber-Entscheid : + lohnkosten_ablage)
+    expect(BEREICHE.length).toBe(55);  // 54 le 28.10.2026 (r35, Inhaber : + stammdaten_import) ; 55 le 28.10.2026 (Koordinator 13:3x : + dossier, Lücke state:dossiers ohne Matrixzeile geschlossen, qm verpasst vier statt drei) ; 51 depuis « nachfassen » (22.10, §0 bis l.280), 52 le 27.10 ; 53 le 27.10.2026 (R3.3 Inhaber-Entscheid : + lohnkosten_ablage)
     expect(BEREICHE).toContain("checkliste_abzeichnen");
     expect(BEREICHE).toContain("audit_mappe");
     expect(BEREICHE).toContain("nichtkonformitaet_massnahme");
@@ -696,9 +700,9 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // du jour : « il les recoit et les bearbeiten sous le controle du
     // Qualitätsmanager. »
     // 08.10.2026, clause 396 : cinquante depuis `audit_mappe` (l Audit-Mappe).
-    expect(audit.find((a) => a.profil === "master").schreibt).toBe(54);  // + stammdaten_import (28.10.2026 r35, Inhaber) ; +« nachfassen », + checkliste_abzeichnen (27.10.2026), + lohnkosten_ablage (27.10.2026 R3.3 Inhaber-Entscheid)
+    expect(audit.find((a) => a.profil === "master").schreibt).toBe(55);  // + dossier (28.10.2026, Koordinator 13:3x) ; + stammdaten_import (28.10.2026 r35, Inhaber) ; +« nachfassen », + checkliste_abzeichnen (27.10.2026), + lohnkosten_ablage (27.10.2026 R3.3 Inhaber-Entscheid)
     // Les deux qui ecrivent PARTOUT sont donc a 50, et ce sont toujours les memes deux.
-    expect(audit.filter((a) => a.schreibt === 54).map((a) => a.profil)).toEqual(["master", "chefin"]);   // r35 : 54
+    expect(audit.filter((a) => a.schreibt === 55).map((a) => a.profil)).toEqual(["master", "chefin"]);   // r35 : 54 ; 28.10.2026 (Koordinator 13:3x, + dossier) : 55
     // …et personne d autre ne s en approche : le troisieme au classement reste
     // loin derriere,  ne lui ayant valu qu UN domaine de plus.
     // 29.09.2026, update 17 : le Teamleiter passe de vingt-deux a vingt-trois

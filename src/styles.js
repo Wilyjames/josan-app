@@ -21199,7 +21199,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 .sec-b:has(>.drow),.sec-b:has(>.ln-card),.sec-b:has(>.antrag-row),.sec-b:has(>.kf-item),
 .sec-b:has(>.psa-row),
 .dz-tabelle>.table-scroll{
- max-height:var(--h-lange-liste);overflow-y:auto;overscroll-behavior:contain}
+ max-height:var(--h-lange-liste);overflow-y:auto;overscroll-behavior:auto} /* EXT-22, 28.10.2026 (Scrollen ueberall) : DIE GEMEINSAME REGEL. contain hielt das Mausrad fest - eine begrenzte Liste am Ende (Funktionen in den Stammdaten) oder eine Liste, die gar nicht ueberlaeuft (Anträge, Speicher), gab nichts an die Seite weiter : die Seite stand still, ihr Ende war nicht erreichbar. auto gibt am Ende der Liste an die Seite weiter (wie Wortlaut 507). Bank design.scroll-ueberall. */
 /* A L IMPRESSION, RIEN N EST COUPE : le jeton passe a none et la hauteur
    redevient automatique, donc overflow:auto ne rogne plus rien. Un seul
    endroit a changer, pour les quinze selecteurs ci-dessus — la maison le dit
