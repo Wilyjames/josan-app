@@ -86,6 +86,7 @@ import { planStaendeDerGruppe } from "./nachfuehrung.js";
 import { letzterStand } from "../lnwStand.js";
 import { einmalJeTab } from "./einmalJeTab.js";
 import { isoDay } from "../dates.js";
+import { sKopf } from "../storage.js";
 
 
 
@@ -315,4 +316,54 @@ export function planFolgerSatz(bilanz) {
   if (ln) teile.push(`${ln} Leistungsnachweis(e)`);
   if (ckl) teile.push(`${ckl} Checkliste(n)`);
   return teile.join(" · ");
+}
+
+// ============================================================
+//  R3.4 · 28.10.2026 (perf boot) — LE PASSAGE DU CHARGEMENT EST RETENU PAR
+//  L'APPAREIL.
+//  Boot-bank (RTT 250 ms, fenêtre de repos 15 s) : chaque session de la
+//  Disposition qui écrit les documents (master, lnb, kraftstoff…) relisait
+//  `state:dokumente` en entier (8 245 Ko, ≈ 4,4 → 9 s) pour le comparatif du
+//  planFolger, à CHAQUE ouverture — la mémoire de la page (`planFolgerSigRef`)
+//  naît vide à chaque chargement.
+//  LA RÈGLE. Mêmes entrées, même sortie : quand ni le plan ni les Stammdaten
+//  (contenu), ni le profil, ni la VERSION du catalogue au serveur (`sKopf`,
+//  quelques octets) n'ont bougé depuis le dernier passage PROPRE de cet
+//  appareil, le passage n'a rien à faire — il est sauté, sans lire le
+//  catalogue. Un passage n'est retenu que s'il était propre (mesuré, sans
+//  refus), n'a RIEN écrit, et que la version du catalogue n'a pas bougé
+//  pendant lui : sinon le chargement suivant repasse (une fois). Version
+//  inconnue (démo, poste seul, porte absente) : on passe, comme avant.
+// ============================================================
+const PLANFOLGER_GERAET_KEY = "planfolger:geraet:";
+/** Change quand la règle de dérivation change : un code neuf repasse une fois. */
+export const PLANFOLGER_REGEL = "r34-2026-10-28";
+
+const geraetLager = () => { try { return typeof localStorage !== "undefined" ? localStorage : null; } catch { return null; } };
+const kopfMarke = (k) => (k && typeof k === "object" && (k.v != null || k.am) ? `${k.v}|${k.am || ""}|${k.da ? 1 : 0}` : null);
+
+/** `planFolgen`, sauté quand cet appareil a déjà passé les mêmes entrées. */
+export async function planFolgenAufGeraet(data, { ablage, von = "Disposition", wer = "", kopf = () => sKopf("state:dokumente"), lager = geraetLager() } = {}) {
+  const weeks = data && Array.isArray(data.weeks) ? data.weeks : null;
+  const inhalt = weeks ? ruhig(() => empreinte(JSON.stringify([weeks, (data && data.stammdaten) || null]))) : null;
+  const schluessel = PLANFOLGER_GERAET_KEY + String(wer || "");
+  const vorher = kopfMarke(await ruhigAsync(kopf));
+  const sig = inhalt && vorher ? [PLANFOLGER_REGEL, inhalt, vorher].join("|") : null;
+  if (sig && lager && ruhig(() => lager.getItem(schluessel)) === sig) return { ...leereBilanz(), geraetUebersprungen: true };
+  const bilanz = await planFolgen(data, { ablage, von });
+  const sauber = !bilanz.nichtGemessen && !bilanz.ln.refus.length && !bilanz.checkliste.refus.length;
+  const geschrieben = bilanz.ln.angelegt.length + bilanz.ln.neue_version.length + bilanz.checkliste.angelegt.length + bilanz.checkliste.neue_version.length;
+  // Retenu seulement si propre, sans écriture, et le catalogue n'a pas bougé pendant le passage.
+  const behalten = sig && lager && sauber && !geschrieben && kopfMarke(await ruhigAsync(kopf)) === vorher;
+  if (lager) ruhig(() => (behalten ? lager.setItem(schluessel, sig) : lager.removeItem(schluessel)));   // stockage plein ou refusé : on repassera
+  return bilanz;
+}
+
+function ruhig(f) { try { return f(); } catch { return null; } }
+async function ruhigAsync(f) { try { return await f(); } catch { return null; } }
+
+function leereBilanz() {
+  return { grappen: 0, ln: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] },
+    checkliste: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] }, uebersprungen: [],
+    offen: [], vorgabe: { standard: [], name: [] }, gehalten: 0 };
 }
