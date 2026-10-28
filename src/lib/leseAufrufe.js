@@ -80,8 +80,11 @@ export const BENANNTE_AUSNAHMEN = Object.freeze([
   // documents du plan) et leurs traces. Ils ne tournent que si leur marque manque : le banc les
   // lit au SEUL Vorlauf (session master, monde neuf) ; après lui — le monde de Prod, marques
   // posées — chaque rôle doit rester à 0. Hors Vorlauf, cette exception ne couvre rien.
+  // R3.4 (28.10.2026) : + `state:verwaltung` (standardTypenSicherstellen, Dubletten, personalakteTrennen —
+  // marques de version) et `rpc/glocke_senden` (la PREMIÈRE émission d'un monde neuf : la table n'a pas
+  // encore la cloche ; après elle, `sendeAlle({ nurNeue })` ne renvoie rien — bank : 8 rôles à 0).
   Object.freeze({ name: "erststart",
-    schluessel: /^(state:anschlaege|state:anschlag_lesungen|state:unterkunft_entscheidungen|state:notifv2|state:eventlog|state:eventlog_stand|rpc\/dokument_setzen\[state:dokumente\])$/,
+    schluessel: /^(state:anschlaege|state:anschlag_lesungen|state:unterkunft_entscheidungen|state:notifv2|state:eventlog|state:eventlog_stand|state:verwaltung|rpc\/dokument_setzen\[state:dokumente\]|rpc\/glocke_senden)$/,
     jeSchluessel: 12, nurVorlauf: true }),
   // R3.4 — Koordinator 28.10.2026 BESTÄTIGT : la photo de la semaine (Wortlaut, App.jsx
   // `bilanzGefragt`) naît à la première ouverture de la Lage dans la SEMAINE CIVILE, seulement
