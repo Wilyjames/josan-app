@@ -56,6 +56,92 @@ const splitAnrs=(s)=>new Set(String(s||"").split(/[,;/]/).map(x=>clean(x)).filte
  *  AUTORITE UNIQUE : `modules/ln/rechnung.js` la re-exporte sous son nom
  *  historique plutot que d'en ecrire une seconde (lecon du n°267). */
 export const istSammelZeile=(row)=>splitAnrs(row&&row.anr).size>1||!!(row&&row.sammel);
+// ------------------------------------------------------------
+//  28.10.2026 · EXT-05b — DIE GUTSCHRIFT MINDERT DEN ERLÖS, NIE ZWEIMAL.
+//
+//  Inhaber-Entscheid du 28.10.2026 (Koordinator PR #6) : « Eine Gutschrift
+//  (negativer Betrag), die einer Ursprungsrechnung oder einer Baustelle
+//  zugeordnet ist, mindert deren Erlös. Ausnahme : Sie ist schon im
+//  eingegangenen Betrag abgezogen. Es darf keine doppelte Minderung geben,
+//  die Erkennung muss belegt sein. »
+//
+//  Jusqu'ici `buildGeld` sautait toute ligne a `eingNetto <= 0` : un avoir ne
+//  minderait rien — et un avoir que le registre porte en MONTANT POSITIF avec
+//  le statut « Gutschrift » entrait meme comme Erlös.
+//
+//  LA DETECTION. Le Erlös de la maison est l'argent ENCAISSE (`eingNetto`).
+//  Quand la facture d'origine a deja un manque (netto − encaisse), ce manque
+//  explique l'avoir d'abord : jusqu'a sa hauteur, l'avoir est « schon
+//  abgezogen ». Seul le reste mindert, et jamais en dessous de zero. Pour
+//  chaque facture d'origine : Erlös = min(encaisse, netto − avoirs). Sans
+//  `netto` lisible, aucun manque n'est prouve : l'avoir mindert en entier.
+//
+//  LES DEUX PREDICATS vivent ici depuis le 28.10 : `buildGeld` les lit, et
+//  `modules/ln/rechnung.js` les re-exporte sous leur nom (lecon du n°267 —
+//  une regle, une maison ; meme geste que `istSammelZeile`).
+// ------------------------------------------------------------
+/** Avoir / Gutschrift : statut explicite ou montant negatif. */
+export function istGutschrift(row){
+  if(!row)return false;
+  const s=String(row.status||"").toLowerCase();
+  if(/gutschr|avoir|gut\.?\s|storno-?gut/.test(s))return true;
+  return Number(row.netto)<0||Number(row.eingNetto)<0||Number(row.brutto)<0;}
+/** R3.3 · Koordinator-Entscheid — DER BEZUG EINER GUTSCHRIFT. Das Register
+ *  hat keine eigene Spalte dafür. Gelesen wird : (1) eine Rechnungsnummer des
+ *  Registers, die im Status oder im Baustellen-Text der Gutschrift steht
+ *  (« Gutschrift zu 26001 ») ; sonst (2) die Rechnungen derselben A-Nummer
+ *  (weder Storno noch Gutschrift). Rend die Nummern, `[]` wenn unbekannt —
+ *  nie eine erfundene. */
+export function gutschriftBezug(row,rows){
+  if(!row)return [];
+  const eigene=clean(row.nr);
+  const andere=(rows||[]).filter(r=>r&&clean(r.nr)&&clean(r.nr)!==eigene&&!isRegStorno(r.status)&&!istGutschrift(r));
+  const text=`${row.status||""} ${row.baustelle||""}`;
+  // Die Nummer als ganzes Wort : « 2600 » steckt nicht in « 26001 ».
+  const nennt=(nr)=>text.split(/[^\w-]+/).some(w=>w===nr);
+  const genannt=andere.filter(r=>nennt(clean(r.nr)));
+  if(genannt.length)return [...new Set(genannt.map(r=>clean(r.nr)))];
+  const a=new Set([...splitAnrs(row.anr)].map(x=>x.toLowerCase()));
+  if(!a.size)return [];
+  return [...new Set(andere.filter(r=>[...splitAnrs(r.anr)].some(x=>a.has(x.toLowerCase()))).map(r=>clean(r.nr)))];}
+const zahlOderNull=(v)=>(v==null||String(v).trim()===""||!Number.isFinite(Number(v)))?null:Number(v);
+const inCt=(v)=>Math.round((Number(v)||0)*100);
+/** `total` cents repartis selon les poids, plus grands restes d'abord (somme exacte). */
+function verteileCt(total,gewichte){
+  const sum=gewichte.reduce((s,g)=>s+g,0);if(!sum||!total)return gewichte.map(()=>0);
+  const roh=gewichte.map(g=>total*g/sum),teile=roh.map(Math.floor);
+  let rest=total-teile.reduce((s,x)=>s+x,0);
+  roh.map((x,i)=>[x-teile[i],i]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).forEach(([,i])=>{if(rest>0){teile[i]++;rest--;}});
+  return teile;}
+/** Ce que les Gutschriften du registre retirent a chaque facture d'origine.
+ *  Rend `{ jeZeile: Map(ligne → cents), ohneBezug: [{row, ct, eintrag}], liste }` ;
+ *  `liste` est la preuve : par avoir, son Bezug, ce qui etait deja abgezogen,
+ *  ce qui mindert, et ce qui reste sans effet. Le Bezug : `gutschriftBezug`,
+ *  sinon les factures de la meme Baustelle (nom normalise). */
+export function gutschriftenMindern(reg){
+  const rows=(reg||[]).filter(Boolean);
+  const rechnungen=rows.filter(r=>clean(r.nr)&&!isRegStorno(r.status)&&!istGutschrift(r));
+  const restFehl=new Map(),restEing=new Map(),jeZeile=new Map();
+  rechnungen.forEach(r=>{const eing=Math.max(0,inCt(r.eingNetto));const n=zahlOderNull(r.netto);
+    restEing.set(r,eing);restFehl.set(r,n==null?0:Math.max(0,inCt(n)-eing));});
+  const liste=[],ohneBezug=[];
+  rows.filter(r=>istGutschrift(r)&&!isRegStorno(r.status)).forEach(g=>{
+    const n=zahlOderNull(g.netto);const betrag=Math.abs(inCt(n!=null&&n!==0?n:g.eingNetto));
+    const bezugNr=gutschriftBezug(g,rows);
+    let B=rechnungen.filter(r=>bezugNr.includes(clean(r.nr)));
+    if(!B.length&&nrmBst(g.baustelle)){const bn=nrmBst(g.baustelle);B=rechnungen.filter(r=>nrmBst(r.baustelle)===bn);}
+    const eintrag={nr:clean(g.nr),betrag:betrag/100,bezug:[...new Set(B.map(r=>clean(r.nr)))],schonAbgezogen:0,minderung:0,ohneWirkung:0};
+    liste.push(eintrag);
+    if(!B.length){eintrag.minderung=betrag/100;ohneBezug.push({row:g,ct:betrag,eintrag});return;}
+    // (1) le manque de la facture d'origine explique l'avoir d'abord : « schon abgezogen »
+    let ab=0;
+    for(const r of B){const t=Math.min(restFehl.get(r),betrag-ab);if(t>0){restFehl.set(r,restFehl.get(r)-t);ab+=t;}}
+    // (2) le reste mindert l'argent encaisse, au prorata, jamais sous zero
+    const offen=betrag-ab;const m=Math.min(offen,B.reduce((s,r)=>s+restEing.get(r),0));
+    const teile=verteileCt(m,B.map(r=>restEing.get(r)));
+    B.forEach((r,i)=>{if(!teile[i])return;restEing.set(r,restEing.get(r)-teile[i]);jeZeile.set(r,(jeZeile.get(r)||0)+teile[i]);});
+    Object.assign(eintrag,{schonAbgezogen:ab/100,minderung:m/100,ohneWirkung:(offen-m)/100});});
+  return {jeZeile,ohneBezug,liste};}
 /** Kaesten portant EXPLICITEMENT une Rechnungs-Nr. : nr → [{wi,bi,key,titel,tag}]. */
 export function kaestenJeRechnungsNr(data){
   const m={};
@@ -208,11 +294,19 @@ export function buildGeld(data,fin,opts){
     if(!v&&!b)return false;              // sans periode ni chantier connu : hors de portee
     return (b||v)>=spanVon && (v||b)<=spanBis;};
   const erloes={};const unmatched=[];const forderungen=[];
+  // 28.10.2026 · EXT-05b — D'OU VIENT L'ARGENT D'UN EINSATZ : par facture
+  // (`erloesQuellen[id][nr]`). La ligne du Rechnungsabgleich lit cette
+  // autorite au lieu de recompter : Teilrechnungen de la meme A-Nummer,
+  // Gutschrift deja deduite, part d'une Sammelrechnung — le meme euro que
+  // la Statistik (Wortlaut 155 : une seule autorite pour les trois ecrans).
+  const erloesQuellen={};
   const usedNr=registerNummern(reg);   // n°280 : la meme regle que l'export DATEV
-  const alloc=(betrag,base)=>{const tot=base.reduce((s,e)=>s+e.net,0);if(!tot)return false;
-    base.forEach(e=>{erloes[e.id]=(erloes[e.id]||0)+betrag*e.net/tot;});return true;};
-  reg.forEach(r=>{
-    if(isRegStorno(r.status))return;
+  const alloc=(betrag,base,nr="")=>{const tot=base.reduce((s,e)=>s+e.net,0);if(!tot)return false;
+    base.forEach(e=>{const t=betrag*e.net/tot;erloes[e.id]=(erloes[e.id]||0)+t;
+      const q=erloesQuellen[e.id]||(erloesQuellen[e.id]={});const k=clean(nr)||"manuell";q[k]=(q[k]||0)+t;});return true;};
+  // 28.10.2026 · EXT-05b — la base d'une ligne du registre, sortie de la
+  // boucle telle quelle : la Gutschrift sans facture d'origine la demande aussi.
+  const basisVon=(r)=>{
     const ov=F.regZeit[r.nr]||null;const hasOv=!!(ov&&(ov.von||ov.bis));
     // JOSAN-V2-L02 — LA TOLERANCE D'UN JOUR DONNAIT DU CA AU LENDEMAIN.
     // `revDate` rend minuit UTC, soit 02:00 locale en ete ; la tolerance de
@@ -232,8 +326,21 @@ export function buildGeld(data,fin,opts){
     const manB=F.reglinks[r.nr];
     if(!base.length&&manB)base=valid.filter(e=>e.baustelle===manB&&inZ(e));
     if(!base.length&&r.baustelle){const bn=nrmBst(r.baustelle);if(bn)base=valid.filter(e=>nrmBst(e.baustelle)===bn&&inZ(e));}
+    return base;};
+  // 28.10.2026 · EXT-05b — Inhaber-Entscheid : la Gutschrift MINDERT le Erlös
+  // de sa facture d'origine, jamais deux fois (voir `gutschriftenMindern`).
+  // Elle n'est ni un Erlös ni une Forderung : la boucle la saute.
+  const gut=gutschriftenMindern(reg);
+  reg.forEach(r=>{
+    if(isRegStorno(r.status))return;
+    if(istGutschrift(r))return;
+    const base=basisVon(r);
     if(r.offen>0.005)forderungen.push({...r,quelle:"register"});
-    if(r.eingNetto>0&&!alloc(r.eingNetto,base))unmatched.push({...r,quelle:"register",imBereich:imBereich(r.von,r.bis,r.baustelle)});});
+    const eff=r.eingNetto-(gut.jeZeile.get(r)||0)/100;
+    if(r.eingNetto>0&&!alloc(eff,base,r.nr))unmatched.push({...r,quelle:"register",imBereich:imBereich(r.von,r.bis,r.baustelle)});});
+  // Sans facture d'origine dans le registre, la Gutschrift mindert la Baustelle
+  // à laquelle elle est rattachée ; sans Baustelle, elle reste nommée, sans effet.
+  gut.ohneBezug.forEach(o=>{if(!alloc(-o.ct/100,basisVon(o.row),o.row.nr)){o.eintrag.minderung=0;o.eintrag.ohneWirkung=o.ct/100;}});
   F.rechnungen.forEach(r=>{
     const nrm=clean(String(r.nr||r.anr||""));
     if(nrm&&usedNr.has(nrm))return;
@@ -252,7 +359,7 @@ export function buildGeld(data,fin,opts){
     const anrSet2=splitAnrs(r.anr);
     if(!base.length&&anrSet2.size)base=valid.filter(e=>e.anr&&anrSet2.has(clean(e.anr))&&inZ(e));
     if(!base.length&&r.baustelle)base=valid.filter(e=>e.baustelle===r.baustelle&&inZ(e));
-    if(r.bezahlt){if((+r.betrag||0)>0&&!alloc(+r.betrag,base)){
+    if(r.bezahlt){if((+r.betrag||0)>0&&!alloc(+r.betrag,base,nrm)){
       // 12.08 — POURQUOI elle n'a rien trouve. Sans ce motif, la facture non
       // rattachee ne dit que son absence ; avec lui, elle dit quoi corriger.
       // On distingue les deux causes qui ne se soignent pas pareil : la
@@ -368,7 +475,7 @@ export function buildGeld(data,fin,opts){
   const doppelt=doppelteZuordnung(data,O.rechnreg);
   // 03.09.2026 (Q23 bis) — `fuelModus` voyage avec les euros : sans lui, un
   // écran ne peut pas savoir si « pro Tag » est une mesure ou une moyenne.
-  return{all,valid,erloes,lohnBy,zuBy,netBy,rateBy,lohnTeileBy,fuelBy,fuelModus,unmatched,forderungen,anrOffen,F,rnOf,doppelt};}
+  return{all,valid,erloes,lohnBy,zuBy,netBy,rateBy,lohnTeileBy,fuelBy,fuelModus,unmatched,forderungen,anrOffen,F,rnOf,doppelt,gutschriften:gut.liste,erloesQuellen};}
 
 // ------------------------------------------------------------
 //  03.09.2026 — WILFRID TRANCHE (Q23) : LE CARBURANT DE LA SEMAINE

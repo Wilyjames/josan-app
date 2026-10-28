@@ -20,7 +20,7 @@
 import { tagNachweisbar } from "../../lib/tagMarken.js";
 import { statusWirkung } from "../../lib/lohn.js";
 import { isRegStorno, istSammelZeile, doppelteZuordnung, doppeltMitFuer,
-  manuelleRechnungenFuer, nrmBst } from "../../lib/geld.js";
+  manuelleRechnungenFuer, nrmBst, istGutschrift, gutschriftBezug } from "../../lib/geld.js";
 import { clean } from "../../lib/format.js";
 import { revDate, dayDate, isoDay } from "../../lib/dates.js";
 
@@ -30,13 +30,10 @@ import { revDate, dayDate, isoDay } from "../../lib/dates.js";
 /** Facture stornée (garde-fou legacy : ne jamais rapprocher automatiquement). */
 export const istStorno = (row) => isRegStorno(row && row.status);
 
-/** Avoir / Gutschrift : montant négatif ou statut explicite. Va en file manuelle. */
-export function istGutschrift(row) {
-  if (!row) return false;
-  const s = String(row.status || "").toLowerCase();
-  if (/gutschr|avoir|gut\.?\s|storno-?gut/.test(s)) return true;
-  return Number(row.netto) < 0 || Number(row.eingNetto) < 0 || Number(row.brutto) < 0;
-}
+/** Avoir / Gutschrift : montant négatif ou statut explicite. Va en file manuelle.
+ *  28.10.2026 · EXT-05b : la règle vit dans `lib/geld.js` (le Erlös la lit
+ *  aussi) — ré-exportée ici sous son nom, comme `istSammelZeile`. */
+export { istGutschrift, gutschriftBezug };
 
 /** A-Nummern d'une ligne (une facture Sammel peut en porter plusieurs). */
 export function rowAnrs(row) {
@@ -382,25 +379,8 @@ export function rechnungAuswahl(e, rows) {
   return { kand, rest, vorwahl: kand[0] ? clean(kand[0].nr) : "" };
 }
 
-/** R3.3 · Koordinator-Entscheid — DER BEZUG EINER GUTSCHRIFT. Das Register
- *  hat keine eigene Spalte dafür. Gelesen wird : (1) eine Rechnungsnummer des
- *  Registers, die im Status oder im Baustellen-Text der Gutschrift steht
- *  (« Gutschrift zu 26001 ») ; sonst (2) die Rechnungen derselben A-Nummer
- *  (weder Storno noch Gutschrift). Rend die Nummern, `[]` wenn unbekannt —
- *  nie eine erfundene. */
-export function gutschriftBezug(row, rows) {
-  if (!row) return [];
-  const eigene = clean(row.nr);
-  const andere = (rows || []).filter((r) => r && clean(r.nr) && clean(r.nr) !== eigene && !istStorno(r) && !istGutschrift(r));
-  const text = `${row.status || ""} ${row.baustelle || ""}`;
-  // Die Nummer als ganzes Wort : « 2600 » steckt nicht in « 26001 ».
-  const nennt = (nr) => text.split(/[^\w-]+/).some((w) => w === nr);
-  const genannt = andere.filter((r) => nennt(clean(r.nr)));
-  if (genannt.length) return [...new Set(genannt.map((r) => clean(r.nr)))];
-  const a = new Set(rowAnrs(row).map((x) => x.toLowerCase()));
-  if (!a.size) return [];
-  return [...new Set(andere.filter((r) => rowAnrs(r).some((x) => a.has(x.toLowerCase()))).map((r) => clean(r.nr)))];
-}
+/** R3.3 · Koordinator-Entscheid — DER BEZUG EINER GUTSCHRIFT : `gutschriftBezug`,
+ *  depuis le 28.10.2026 dans `lib/geld.js` (ré-exportée plus haut). */
 
 // ------------------------------------------------------------
 //  Einsatzzeitraum PORTÉ PAR LA RECHNUNG (Wortlaut §88 : « si le Rechnung a un
