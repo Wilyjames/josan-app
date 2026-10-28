@@ -96,7 +96,7 @@ import { istProjektion, projektionAufFrisch } from "../lib/projektionen.js";
 import { schreibFile } from "../lib/schreibfile.js";
 import { letzteSchreibfolge } from "../lib/letzteSchreibfolge.js";
 import { distanceKm, naehe } from "../lib/geo.js";
-import { demoData } from "../lib/demoData.js";
+import { demoData } from "../lib/demoData.js"; import { fehlerInSicht } from "../lib/fehlerInSicht.js"; // EXT-11 (28.10) : le refus d une modale sort de sous la rangee collante
 // S35 : `darfDokumentRegel` / `dokumentRegelSetzen` — le droit et la porte du
 // régime documentaire, lus là où ils vivent (jamais recopiés dans l'écran).
 import { verwaltungRepository, darfDokumentRegel, dokumentRegelSetzen } from "../modules/verwaltung/repository.js"; import { ablaufBootErlaubt } from "../modules/verwaltung/ablaufBestand.js";
@@ -21932,7 +21932,7 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
   // native. Un Mitarbeiter sur son téléphone appuyait sur « Senden », rien ne
   // partait, et RIEN ne le lui disait. Le message vit maintenant DANS le
   // formulaire, à côté du bouton qui vient d'être refusé.
-  const[fehler,setFehler]=useState("");
+  const[fehler,setFehler]=useState("");const fehlerRef=useRef(null);useEffect(()=>{if(fehler)fehlerInSicht(fehlerRef.current);},[fehler]); // EXT-11 : au telephone le message naissait sous « Abbrechen » (lib/fehlerInSicht.js)
   const ok=async()=>{
     setFehler("");
     if((typ==="urlaub"||typ==="krank")&&!von)return setFehler(tt("Bitte Datum wählen."));
@@ -22075,7 +22075,7 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
           d'être appuyé. L'`alert()` d'avant ne s'ouvrait pas en WebView
           native : le Mitarbeiter appuyait, rien ne partait, rien ne le
           disait. Un refus muet vaut une panne. */}
-      {fehler&&<div className="hint" role="alert"
+      {fehler&&<div className="hint" role="alert" ref={fehlerRef}
         style={{marginTop:10,color:C.red,fontWeight:800}}>⚠ {fehler}</div>}
       <div className="m-actions">
         <button className="btn-ghost" onClick={onClose} disabled={busy}>{tt("Abbrechen")}</button>
