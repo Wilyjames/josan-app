@@ -6,9 +6,13 @@
 // ============================================================
 import { describe, it, expect, afterEach, vi } from "vitest";
 
-const rpcLog = vi.hoisted(() => ({ aufrufe: [], antwort: null }));
+// EXT-17 · 28.10.2026 · ZUSICHERUNG ANGEPASST (Koordinator → EXT-17, PR #20, 10:20Z) : le client
+// demande d'abord la porte unique `dokumente_koepfe_stand_lesen`. Ce banc tient désormais la porte
+// R3.4 contre un serveur d'AVANT (porte unique absente : 404, notée à part dans `rpcLog.einTuer`) ;
+// ses assertions sont inchangées. La porte unique : src/lib/__tests__/ext17-kopfstand-client.test.js.
+const rpcLog = vi.hoisted(() => ({ aufrufe: [], antwort: null, einTuer: 0 }));
 vi.mock("../../supabase.js", () => ({
-  supabase: { rpc: async (fn) => { rpcLog.aufrufe.push(fn); return rpcLog.antwort; } },
+  supabase: { rpc: async (fn) => { if (fn === "dokumente_koepfe_stand_lesen") { rpcLog.einTuer++; return { data: null, error: { code: "PGRST202" }, status: 404 }; } rpcLog.aufrufe.push(fn); return rpcLog.antwort; } },
 }));
 vi.mock("../../modules/notifications/repository.js", () => ({
   notificationsRepository: { async sendeAlle(l) { return l; }, async sende(n) { return n; } },
