@@ -180,10 +180,12 @@ function telefonEnde() {
   if (!zeile) return { fehlt: "kein Inhalt über der Leiste" };
   // der äußerste Kasten des Inhalts um den Treffer (Karte, Abschnitt) : gemessen wird der Abstand, den die
   // HÜLLE (.content/.macontent, Platzhalter) unter ihm lässt — Innen- und Außenabstand der Karte sind Layout.
+  // (display:contents — .jt-tor — hat keine eigene Box und zählt nicht)
   let kasten = zeile;
-  while (kasten.parentElement && kasten.parentElement !== wurzel) kasten = kasten.parentElement;
+  for (let a = zeile.parentElement; a && a !== wurzel; a = a.parentElement) if (getComputedStyle(a).display !== "contents") kasten = a;
   const r = kasten.getBoundingClientRect();
-  let rand = 0; for (let a = kasten; a && a !== wurzel; a = a.parentElement) rand = Math.max(rand, parseFloat(getComputedStyle(a).marginBottom) || 0);
+  // Außenabstand der Karte : auch der des letzten Kindes, der durch eine Hülle ohne Polster durchschlägt (collapse)
+  let rand = 0; for (let d = kasten; d; d = d.lastElementChild) rand = Math.max(rand, parseFloat(getComputedStyle(d).marginBottom) || 0);
   // verdeckt : an Mitte und unteren Ecken der sichtbaren Unterkante trifft der Finger ein FEST stehendes Element
   const yu = Math.min(r.bottom, oben) - 3;
   const punkte = [[r.left + r.width / 2, yu], [r.left + 6, yu], [r.right - 6, yu]];
