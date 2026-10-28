@@ -188,3 +188,52 @@ describe("EXT-11 ④ — der Refus einer Modale kommt unter der klebenden Knopfr
     expect(modal).toMatch(/role="alert" ref=\{fehlerRef\}/);
   });
 });
+
+// 28.10.2026 · Koordinator, FRAGE 1 — « Untergrenze 12 px für Fließtext und Labels zwischen
+// 621 und 1024 px, die Telefon-Typografie bis 1024 ausdehnen ; Dispo NICHT anfassen ».
+// Sonde avant : à 768 et à 1024 px, 56 textes sous 12 px sur Heute, 77 sur le Profil
+// (9 à 10 px : .sec-t, .lbl, .vd-w, small, .wchip …). Après : 2 à 7, ceux du téléphone
+// (11,5 px, la pastille de la cloche, .csk-ini).
+const SCHRIFT = `<div class="app-bg"><div class="maapp"><div class="macontent">
+  <label class="lbl" id="s-lbl">Neues Passwort</label><small id="s-small">vor 2 Std.</small><span class="fns" id="s-fns">Hinweis</span>
+  <span class="wchip" id="s-wchip">offen</span><span class="vd-w" id="s-vdw">Mi</span><em id="s-em">neu</em>
+  <span id="s-xxs" style="font-size:var(--fs-xs)">Token</span><span id="s-mikro" style="font-size:var(--t-mikro)">Mikro</span>
+</div></div><div class="dispo"><label class="lbl" id="d-lbl">Dispo</label><small id="d-small">Dispo</small></div></div>`;
+const groessen = () => page.evaluate(() => Object.fromEntries([...document.querySelectorAll("[id]")].map((e) => [e.id, parseFloat(getComputedStyle(e).fontSize)])));
+
+for (const [W, H] of FENSTER) describe(`EXT-11 ⑥ — Schrift des Mitarbeiters nicht unter 12 px (${W} px)`, () => {
+  beforeEach(() => { fenster = { width: W, height: H }; });
+  it("Labels, Kleingedrucktes, Chips und Tokens unter .maapp ≥ 12 px", async () => {
+    if (ohne()) return;
+    await boites(SCHRIFT, {});
+    const g = await groessen();
+    for (const id of ["s-lbl", "s-small", "s-fns", "s-wchip", "s-vdw", "s-em", "s-xxs", "s-mikro"])
+      expect(g[id], `${id} ${g[id]} px`).toBeGreaterThanOrEqual(12);
+  });
+});
+
+describe("EXT-11 ⑥ Gegenprobe — die Dispo-Schirme behalten ihre Schrift (768 px)", () => {
+  it("außerhalb von .maapp ändert die Ausdehnung nichts", async () => {
+    if (ohne()) return;
+    fenster = { width: 768, height: 1024 };
+    await boites(SCHRIFT, {});
+    const mit = await groessen();
+    const von = css.indexOf("@media (min-width:621px) and (max-width:1024px){.maapp{--fs-3xs");
+    const ohneRegel = von < 0 ? css : css.slice(0, von) + css.slice(css.indexOf("}}", von) + 2);
+    expect(ohneRegel.length, "die Regel wurde gefunden").toBeLessThan(css.length);
+    await page.setContent(`<!doctype html><html data-theme="light"><head><style>${ohneRegel}</style></head><body><div>${SCHRIFT}</div></body></html>`);
+    const vor = await groessen();
+    expect(mit["d-lbl"]).toBe(vor["d-lbl"]);
+    expect(mit["d-small"]).toBe(vor["d-small"]);
+    expect(mit["s-lbl"], "Zeuge : unter .maapp hat sie gewirkt").toBeGreaterThan(vor["s-lbl"]);
+  });
+});
+
+describe("EXT-11 ⑦ — die Social-Links im Profil sind 44 px hoch (Tablet, 768 px)", () => {
+  it("a.soc ≥ 44 px", async () => {
+    if (ohne()) return;
+    fenster = { width: 768, height: 1024 };
+    const b = await boites(`<div class="app-bg"><div class="maapp"><div class="macontent"><div class="soc-row"><a class="soc soc-fb" href="#f">Facebook</a></div></div></div></div>`, { a: "a.soc" });
+    expect(b.a.bottom - b.a.top).toBeGreaterThanOrEqual(43.5);
+  });
+});

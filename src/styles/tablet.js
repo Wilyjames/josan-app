@@ -33,7 +33,10 @@ export const TABLET_SCHIRME = Object.freeze({
 
 const ZIELE = "button,select,textarea,"
   + "input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=range]),"
-  + "[role=button],[role=tab],[role=option],[role=radio],[role=checkbox],[role=switch],a.linkbtn,a.btn-wa";
+  + "[role=button],[role=tab],[role=option],[role=radio],[role=checkbox],[role=switch],a.linkbtn,a.btn-wa,"
+  // EXT-11 · 28.10.2026 (Koordinator, FRAGE 2) : les trois liens du Profil (Facebook,
+  // Instagram, TikTok) mesuraient 39 px — un `a` sans .linkbtn ni .btn-wa passait à côté.
+  + "a.soc";
 
 const schirme = Object.values(TABLET_SCHIRME).flat().join(",");
 
