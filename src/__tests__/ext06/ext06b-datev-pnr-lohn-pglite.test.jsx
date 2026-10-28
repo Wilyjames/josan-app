@@ -70,7 +70,10 @@ describe("① app:stammdaten · datevPersonalnr → feldgruppe lohn", () => {
   it("la règle est posée là où la steuerklasse l'est, et le serveur la nomme lohn.write", async () => {
     const f = (await neu.query("select form from public.app_state_feldprojektion where grundschluessel = $1", [KEY])).rows[0].form;
     const form = typeof f === "string" ? JSON.parse(f) : f;
-    expect(form.teile.mitarbeiter.element.teile.datevPersonalnr).toEqual({ g: "lohn" });
+    // 28.10.2026 (angepasst, EXT-15 / Koordinator #25 11:12Z) : nach 20261030150000 ist das Element eine
+    // « falls »-Form (Büro / Baustelle) — die Regel muss in BEIDEN Zweigen stehen, sonst in `element.teile`.
+    const el = form.teile.mitarbeiter.element;
+    for (const z of el.p === "falls" ? [el.dann, el.andernfalls] : [el]) expect(z.teile.datevPersonalnr).toEqual({ g: "lohn" });
     expect(form.teile.mitarbeiter.neu_streng.datevPersonalnr).toBe("lohn");
     expect((await neu.query("select rechte from public.app_state_feldgruppe where grundschluessel = $1 and gruppe = 'lohn'", [KEY])).rows[0].rechte)
       .toEqual([DATEV_PNR_RECHT]);
