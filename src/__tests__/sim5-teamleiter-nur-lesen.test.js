@@ -128,6 +128,8 @@ const BASELINE_AUTRES = {
   "kosten": ["chefin","master","statistiker"],
   // 27.10.2026 R3.3 Inhaber-Entscheid : domaine NEUF (le dépôt de l agregat state:lohnkosten), pas un domaine qui bouge.
   "lohnkosten_ablage": ["chefin","lohn","master"],
+  // 28.10.2026 · Koordinator 28.10, 13:3x (PR #18) : neue Domäne `dossier`, qm verpasst vier statt drei Schreibrechte — Lücke state:dossiers ohne Matrixzeile geschlossen ; les quatorze profils sans qm (les autres que le Teamleiter : les treize ci-dessous)
+  "dossier": ["chefin","einsatzleiter","fahrgemeinschaft","fuhrpark","kraftstoff","lnb","lohn","master","material","projektmanager","statistiker","unterkunft","verwaltung"],
   "entscheidung": ["chefin","master"],
   "entscheidung_vorschlag": ["chefin","master","statistiker"],
   "lohn": ["chefin","lohn","master"],
@@ -363,7 +365,7 @@ describe("⑷ SIM5 — l'Administrator peut cocher/decocher le Teamleiter, Berei
 // ============================================================
 describe("⑸ SIM5 — garde-fou : personne d'autre ne gagne ni ne perd un droit", () => {
   it("les 53 domaines existent toujours, et les deux familles les couvrent sans trou", () => {
-    expect(Object.keys(SCHREIB_BEREICHE)).toHaveLength(54);   // 27.10.2026 : + checkliste_abzeichnen (A14) ; 27.10.2026 R3.3 Inhaber-Entscheid : + lohnkosten_ablage ; 28.10.2026 r35 Inhaber : + stammdaten_import
+    expect(Object.keys(SCHREIB_BEREICHE)).toHaveLength(55);   // 27.10.2026 : + checkliste_abzeichnen (A14) ; 27.10.2026 R3.3 Inhaber-Entscheid : + lohnkosten_ablage ; 28.10.2026 r35 Inhaber : + stammdaten_import ; 28.10.2026 Koordinator 13:3x : + dossier (Lücke state:dossiers)
     // 6 + 26 = les 32 domaines ou le Teamleiter figurait au standard le 24.10
     expect(NUR_LESEN.length + EIGEN.length).toBe(32);
     expect(new Set([...NUR_LESEN, ...EIGEN]).size).toBe(32);
