@@ -4735,7 +4735,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "unbekannter Pfad",
-      "quelle": "src/data/repositories/planung.js:979"
+      "quelle": "src/data/repositories/planung.js:1004"
      },
      "gelesen": "un seul conflit tranché, une seule ligne plan_konflikt_geloest au Verlauf ; le second clic ne retrouve plus le chemin dans les conflits ouverts et rend { gesetzt: false }"
     },
@@ -4747,7 +4747,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un conflit déjà tranché, la porte ne le trouve plus et rend { gesetzt: false, grund: « unbekannter Pfad » } : aucune seconde ligne de Verlauf, aucune seconde écriture de la semaine",
-     "quelle": "src/data/repositories/planung.js:979"
+     "quelle": "src/data/repositories/planung.js:1004"
     },
     {
      "porte": "planungRepository.planKonfliktWahlSetzen",
@@ -4757,7 +4757,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "plan_konflikt_geloest",
-     "quelle": "src/data/repositories/planung.js:1002"
+     "quelle": "src/data/repositories/planung.js:1027"
     },
     {
      "porte": "planungRepository.planKonfliktWahlSetzen",
@@ -5038,7 +5038,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le battement répété sur le même Kasten n'écrit pas tant que la pastille vit encore plus de 30 s : une seule entrée pour la session, une seule ligne de Verlauf",
-     "quelle": "src/data/repositories/planung.js:1038"
+     "quelle": "src/data/repositories/planung.js:1063"
     },
     {
      "porte": "planungRepository.praesenzSetzen",
@@ -5048,7 +5048,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "plan_kasten_uebernommen",
-     "quelle": "src/data/repositories/planung.js:1054"
+     "quelle": "src/data/repositories/planung.js:1079"
     },
     {
      "porte": "planungRepository.praesenzSetzen",
@@ -5352,7 +5352,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejoué après le départ, la porte ne trouve plus la pastille et rend { gesetzt: false, unveraendert: true } : aucune écriture, aucune seconde ligne de Verlauf",
-     "quelle": "src/data/repositories/planung.js:1067"
+     "quelle": "src/data/repositories/planung.js:1092"
     },
     {
      "porte": "planungRepository.praesenzVerlassen",
@@ -5362,7 +5362,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "plan_kasten_freigegeben",
-     "quelle": "src/data/repositories/planung.js:1073"
+     "quelle": "src/data/repositories/planung.js:1098"
     },
     {
      "porte": "planungRepository.praesenzVerlassen",
@@ -6319,7 +6319,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „{drole}“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung",
-    "quelle": "src/data/repositories/planung.js:697"
+    "quelle": "src/data/repositories/planung.js:722"
    },
    "lesen": [
     {
@@ -6341,7 +6341,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „{drole}“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung",
-     "quelle": "src/data/repositories/planung.js:697",
+     "quelle": "src/data/repositories/planung.js:722",
      "sieht": true,
      "garde": "eigen"
     }
@@ -6547,7 +6547,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "plan_zusammengefuehrt",
-     "quelle": "src/data/repositories/planung.js:947"
+     "quelle": "src/data/repositories/planung.js:972"
     },
     {
      "porte": "planungRepository.writeWeekZusammengefuehrt",
@@ -6636,7 +6636,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „{drole}“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung",
-    "quelle": "src/data/repositories/planung.js:697"
+    "quelle": "src/data/repositories/planung.js:722"
    },
    "lesen": [
     {
@@ -6658,7 +6658,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „{drole}“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung",
-     "quelle": "src/data/repositories/planung.js:697",
+     "quelle": "src/data/repositories/planung.js:722",
      "sieht": true,
      "garde": "eigen"
     }
@@ -62875,7 +62875,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "unbekannter Pfad",
-    "quelle": "src/data/repositories/planung.js:979"
+    "quelle": "src/data/repositories/planung.js:1004"
    },
    "lesen": [
     {
@@ -62897,7 +62897,7 @@
      "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
      "ergebnis": "refus",
      "motif": "unbekannter Pfad",
-     "quelle": "src/data/repositories/planung.js:979",
+     "quelle": "src/data/repositories/planung.js:1004",
      "erwartung": "R2 : après avoir tranché « meins », tenter de reposer l'autre valeur par la même porte : le conflit n'existe plus, refus ; la valeur du serveur ne se repose qu'en écrivant le plan (writeWeekZusammengefuehrt)"
     }
    ],

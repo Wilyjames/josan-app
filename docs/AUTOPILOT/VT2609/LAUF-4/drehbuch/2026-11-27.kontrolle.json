@@ -5594,7 +5594,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "avec la même kennung la fiche posée est retrouvée et rendue (wiederholung true) : rien n'est écrit, rien n'entre au journal ; sans kennung un second brouillon d'id neuf est posé et le résultat porte ohneKennung",
-     "quelle": "src/lib/dokument/ablage.js:485"
+     "quelle": "src/lib/dokument/ablage.js:502"
     },
     {
      "porte": "dokumentAblage.entwurfAnlegen",
@@ -5604,7 +5604,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_erzeugt",
-     "quelle": "src/lib/dokument/ablage.js:493"
+     "quelle": "src/lib/dokument/ablage.js:510"
     },
     {
      "porte": "dokumentAblage.entwurfAnlegen",
@@ -5907,7 +5907,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_geoeffnet",
-     "quelle": "src/lib/dokument/ablage.js:1045"
+     "quelle": "src/lib/dokument/ablage.js:1062"
     },
     {
      "porte": "dokumentAblage.geoeffnet",
@@ -6307,7 +6307,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même contenu, la porte retrouve la chaîne du dossier, compare le contenu sous sa forme normale et rend art unveraendert sans rien écrire",
-     "quelle": "src/lib/dokument/ablage.js:548"
+     "quelle": "src/lib/dokument/ablage.js:565"
     },
     {
      "porte": "dokumentAblage.nachfuehren",
@@ -6317,7 +6317,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_erzeugt",
-     "quelle": "src/lib/dokument/ablage.js:541"
+     "quelle": "src/lib/dokument/ablage.js:558"
     },
     {
      "porte": "dokumentAblage.nachfuehren",
@@ -6665,7 +6665,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec la même fiche, la porte remplace la fiche par id sans jamais en poser deux ; la libération déjà reprise ne l'est pas une seconde fois, donc aucune seconde ligne au Verlauf",
-     "quelle": "src/lib/dokument/ablage.js:595"
+     "quelle": "src/lib/dokument/ablage.js:612"
     },
     {
      "porte": "dokumentAblage.speichern",
@@ -6675,7 +6675,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_freigabe_zurueck",
-     "quelle": "src/lib/dokument/ablage.js:598"
+     "quelle": "src/lib/dokument/ablage.js:615"
     },
     {
      "porte": "dokumentAblage.speichern",
@@ -6984,7 +6984,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_unterschrieben",
-     "quelle": "src/lib/dokument/ablage.js:1987"
+     "quelle": "src/lib/dokument/ablage.js:2004"
     },
     {
      "porte": "dokumentAblage.unterschreiben",
