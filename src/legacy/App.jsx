@@ -1946,8 +1946,8 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   // n°119 : rend le VERDICT de l'écriture. L'affichage reste optimiste (c'est
   // ce qui donne une app vive), mais tout ce qui a des conséquences —
   // décompte de congés, notification, message de succès — attend de savoir.
-  const setAntraege=(v)=>{const n=frischerWert(frisch,"antraege",v);setAntraegeS(n);
-    const ok=spiegelSchreiben("state:antraege",n);
+  const setAntraege=(v)=>{const vorGeste=frisch.current?frisch.current.antraege:undefined;const n=frischerWert(frisch,"antraege",v);setAntraegeS(n);
+    const ok=spiegelSchreiben("state:antraege",n).then(r=>{if(r===false&&vorGeste!==undefined&&frisch.current&&frisch.current.antraege===n){frisch.current.antraege=vorGeste;setAntraegeS(vorGeste);}return r;});/* EXT-09 : optimiste, mais une ecriture refusee se reprend a l ecran (sauf si un geste suivant a deja pose sa liste) */
     queryClient.invalidateQueries({queryKey:["antraege"]});return ok;};
   const setHinweise=(v)=>{setHinweiseS(v);spiegelSchreiben("state:hinweise",v);};
   // n°461 (a) — PROJECTION. `confAnwenden` est le geste d'affichage, séparé de
@@ -13434,7 +13434,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
     // part une fois par décision. Toutes les natures de congé y passent : la
     // porte du compte sait qu'« Unbezahlt frei » ne se prend pas sur le solde.
     const neuA=(tor.antraege||[]).find(x=>x&&x.id===id)||(a?{...a,status}:null);
-    const w=await abwesenheitWirkung({vorher:tor.antrag||a,nachher:neuA,antraege:tor.antraege||antraege,...wirkungKontext(),grund:grund||"",korrektur:clean(grund)?{rolle:drole,grund}:null,label:(a&&ANTRAG_META[a.typ]&&ANTRAG_META[a.typ].label)||"Antrag",schluessel:status+":"+((neuA&&neuA.entschieden)||"")});
+    const w=await abwesenheitWirkung({vorher:tor.antrag||a,nachher:neuA,antraege:tor.antraege||antraege,...wirkungKontext(),grund:grund||"",nachricht:status!=="abgelehnt",/* EXT-09 : la Ablehnung a SON message (n°214, avec le motif) — un seul */korrektur:clean(grund)?{rolle:drole,grund}:null,label:(a&&ANTRAG_META[a.typ]&&ANTRAG_META[a.typ].label)||"Antrag",schluessel:status+":"+((neuA&&neuA.entschieden)||"")});
     if(w.storno)stornoSatz=w.storno.satz;
     // Mois clos : le verrou a été passé AVANT la porte (motif obligatoire, sinon
     // `frage` le demande) ; le storno du compte reçoit ce même motif comme
@@ -13453,7 +13453,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
     // meme doctrine que lnNotify pour le LN refuse.
     if(status==="abgelehnt"&&a){const m=maByName(data&&data.stammdaten,a.name);
       if(m){const L=m.sprache||"de";
-        setMsgs([...(msgs||[]),{id:uid(),maId:m.id,name:a.name,from:"dispo",topic:"antrag",
+        setMsgs(alt=>[...(alt||msgs||[]),{id:uid(),maId:m.id,name:a.name,from:"dispo",topic:"antrag",
           text:`❌ ${ttFor(L,"Dein Antrag wurde abgelehnt")} · ${a.von||""}${a.bis&&a.bis!==a.von?" → "+a.bis:""}${grund?`: ${grund}`:""}`,
           ts:new Date().toISOString(),rd:true,rm:false}]);}}
     // CORRECTION 25.07 : approuver un congé ne décomptait RIEN. Le compteur de
