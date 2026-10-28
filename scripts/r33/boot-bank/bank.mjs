@@ -182,6 +182,9 @@ async function messen(drole, { blockieren = BLOCK, vorlauf = false } = {}) {
     }
     await new Promise((r) => setTimeout(r, 40));
   }
+  // R3.5 : `--nachlauf <ms>` — après le calme, on reste sur l'écran de départ et on compte encore
+  // (Perf : le MA écrivait state:msgs après ~3 s et l'eventlog après ~14 s, hors de la fenêtre).
+  if (arg("nachlauf")) await page.waitForTimeout(Number(arg("nachlauf")));
   const bisMenue = reqs.filter((x) => x.s >= 0 && x.s <= (ev.menue ?? 1e9));
   const sum = (l, f) => l.reduce((a, x) => a + f(x), 0);
   const aus = {
