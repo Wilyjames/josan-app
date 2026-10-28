@@ -762,7 +762,7 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
     }
     if (!(echt && echt.has(row.baustelle))) {
       row.kraftstoffCt += ct(fuelBy[e.id]);
-      tagBuchen(row, eTag, ct(fuelBy[e.id]));
+      tagBuchen(row, eTag, ct(fuelBy[e.id])); if (ct(fuelBy[e.id])) (row._herkunft = row._herkunft || []).push({ id: "schaetzung:" + e.id, spalte: "kraftstoff", kategorie: "kraftstoff", label: "Kraftstoff-Schätzung (km × Verbrauch × Preis)", quelle: "schaetzung", datum: eTag || null, betrag: eur2(ct(fuelBy[e.id])) });   // EXT-01 : la cellule Kraftstoff nomme aussi son estimation (Herkunft = cellule)
     }
     // BEFUND LNS-001 : la part EXACTE de l'Einsatz s'accumule, elle ne
     // s'arrondit pas ici. L'arrondi tombe une seule fois, plus bas.

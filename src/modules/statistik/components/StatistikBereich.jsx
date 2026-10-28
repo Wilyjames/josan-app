@@ -1366,7 +1366,7 @@ export function RentabilitaetTab({ ctx, goto }) {
                       <td className="muted" data-lbl={tt("Kunde")}>{r.kunde || "—"}</td>
                       <td className="r tnum" data-lbl={tt("Erlös")}>{eur(r.erloes)}</td>
                       <td className="r tnum" data-lbl={tt("Lohn")} title={lohnUnbekannt ? tt("Die Lohndaten stehen diesem Profil nicht zur Verfügung — der Wert ist unbekannt, nicht null.") : undefined}>{lohnUnbekannt ? "?" : eur(r.lohn)}</td>
-                      <td className="r tnum" data-lbl={tt("Kraftstoff")}>{eur(r.kraftstoff)}</td>
+                      <td className="r tnum" data-lbl={tt("Kraftstoff")}>{herkunftKnopf(r, "kraftstoff")}</td>
                       <td className="r tnum" data-lbl={tt("Material")}>{eur(r.material)}</td>
                       <td className="r tnum" data-lbl={tt("Unterkunft")}>{herkunftKnopf(r, "unterkunft")}</td>
                       <td className="r tnum" data-lbl={tt("Sonstige")}>{herkunftKnopf(r, "sonstige")}</td>
@@ -1409,7 +1409,7 @@ export function RentabilitaetTab({ ctx, goto }) {
               position, son jour, sa source et son montant. */}
           {herkunftZeile &&
             <div className="hint" data-anker="statistik.rentabilitaet.herkunft">
-              <b>{herkunftZeile.baustelle} · {tt(herkunftAuf.endsWith("|unterkunft") ? "Unterkunft" : "Sonstige")} — {tt("Herkunft")}</b>
+              <b>{herkunftZeile.baustelle} · {tt(herkunftAuf.endsWith("|unterkunft") ? "Unterkunft" : herkunftAuf.endsWith("|kraftstoff") ? "Kraftstoff" : "Sonstige")} — {tt("Herkunft")}</b>
               <ul className="wis-belege">
                 {(herkunftZeile.herkunft || []).filter((h) => herkunftZeile.baustelle + "|" + h.spalte === herkunftAuf).map((h, i) => (
                   <li key={(h.id || "?") + ":" + i} data-beleg-id={h.id || ""}>

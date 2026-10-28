@@ -45,7 +45,9 @@ import { fahrzeugFuerMitarbeiterAm } from "./logic.js";
  *  PR #7) : « Eine Kraftstoff-Position mit `fahrzeugId` ohne Baustelle wird
  *  ebenfalls nach Fahrzeugtagen verteilt » — le carburant SANS véhicule reste
  *  pauschal (Wortlaut §64). */
-export const FAHRZEUG_KOSTEN_QUELLEN = ["fuhrpark_kosten", "fuhrpark_versicherung", "fuhrpark_ereignis", "kraftstoff_anfrage"];
+export const FAHRZEUG_KOSTEN_QUELLEN = ["fuhrpark_kosten", "fuhrpark_versicherung", "fuhrpark_ereignis", "kraftstoff_anfrage",
+  // Koordinator, 28.10 02:42Z : la Belegdifferenz et la Rückzahlung de la MÊME Anfrage suivent la même règle.
+  "kraftstoff_belegdifferenz", "kraftstoff_rueckzahlung"];
 
 const OHNE = "";   // clé du jour planifié sans chantier connu
 
