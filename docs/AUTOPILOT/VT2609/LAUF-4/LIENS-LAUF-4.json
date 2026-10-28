@@ -1,5 +1,5 @@
 {
-  "erzeugtAm": "2026-10-28T06:32:33.470Z",
+  "erzeugtAm": "2026-10-28T07:03:29.998Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -37415,7 +37415,7 @@
     "orte": [
      {
       "datei": "src/data/kvTabellenLesen.js",
-      "zeile": 133,
+      "zeile": 158,
       "einheit": "einmalLesen"
      }
     ]
@@ -37425,7 +37425,7 @@
     "orte": [
      {
       "datei": "src/data/kvTabellenLesen.js",
-      "zeile": 132,
+      "zeile": 157,
       "einheit": "einmalLesen"
      }
     ]
