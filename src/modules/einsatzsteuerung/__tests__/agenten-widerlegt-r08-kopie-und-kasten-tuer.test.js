@@ -61,6 +61,11 @@ import { nachDuplikationReindexieren, DUPLIKATION_PIPE_SPEICHER,
 // et le LN du voisin ne suivait plus (SAIN l.509 rouge). Aucune assertion
 // n'est affaiblie ; la vraie porte est injectee telle quelle.
 import { duplikationSchreiben } from "../../../lib/duplikationSchreiben.js";
+// 28.10.2026 · EXT-26 (Hotfix 3.5.4.1) — `dupB` verifie avant et apres la
+// question que la semaine de l'ecran est encore celle du magasin
+// (`wocheNochFrisch`) ; la vraie porte est injectee (le banc ne range pas sa
+// semaine au magasin : rien a contredire, le geste continue comme mesure).
+import { wocheNochFrisch, DUPLIZIEREN_VERALTET } from "../../../lib/duplikationFrisch.js";
 import { darfEingeplantWerden, sperrText } from "../logic.js";
 import { chatRepository } from "../../chat/repository.js";
 // 03.09.2026 (rejeu des « refutes ») — le magasin des Bestaetigungen est
@@ -346,6 +351,7 @@ describe("R08 rejoue · dupB, EXECUTE avec la vraie porte", () => {
       DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER,
       sGet, sSet, sSeriell, setDurchfuehrung,
       duplikationSchreiben,   // 28.10.2026 · EXT-26 (voir l'import)
+      wocheNochFrisch, DUPLIZIEREN_VERALTET,   // 28.10.2026 · EXT-26 3.5.4.1 (voir l'import)
       setLnState: () => {},
       // 16.10.2026 · BUGS-947 (train 2) — ET LE SECOND SYNC DE L'ECRAN.
       // `setHinweise` est un prop de PlanEdit (App.jsx:6937) que le reindex
