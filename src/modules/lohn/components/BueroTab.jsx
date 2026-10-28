@@ -53,11 +53,7 @@ import { abschlussRepository, abschlussVermerk } from "../../abschluss/index.js"
 // `export_<art>` (souligné — R01/A13), `ref` qui NOMME le fichier. Le journal
 // n'est pas une porte : le `catch` est vide, un témoin qui échoue ne retient
 // jamais un fichier déjà parti.
-import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js"; import { werWort } from "../../datencenter/hausWorte.js";
-// 28.10.2026 · EXT-15 : das Büro-Personal — eigener Schirm, Hinweis, Büro zuerst in der Auswahl.
-import BueroPersonal from "./BueroPersonal.jsx";
-import { BueroHinweis } from "./EinsatzbereichFeld.jsx";
-import { bueroZuerst, istBuero } from "../../../lib/einsatzbereich.js";
+import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js"; import { werWort } from "../../datencenter/hausWorte.js"; import BueroPersonal from "./BueroPersonal.jsx"; import { BueroHinweis } from "./EinsatzbereichFeld.jsx"; import { bueroZuerst, istBuero } from "../../../lib/einsatzbereich.js";
 
 const fh = (h) => (Math.round((+h || 0) * 100) / 100).toLocaleString("de-DE");
 
@@ -508,8 +504,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   };
 
   return (
-    <div className="kf-lt">
-      <BueroPersonal sd={sd} drole={drole} toast={toast} mutiere={mutiereStammdaten} schreibRechte={schreibRechte} />
+    <div className="kf-lt"><BueroPersonal sd={sd} drole={drole} toast={toast} mutiere={mutiereStammdaten} schreibRechte={schreibRechte} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">🏢</span>
           <span className="sec-t">{tt("BÜRO-STUNDEN")} · {monthLabel(monat)}</span>
@@ -558,8 +553,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
           <input className="inp no-print" type="month" value={monat} onChange={(e) => setMonat(e.target.value)} />
         </div>
         <div className="sec-b">
-          <div className="hint">{tt("Cahier §6 + Bloc 15: Baustelle und Büro werden GETRENNT gerechnet. Büro folgt dem, was der Lohnmanager erfasst und VALIDIERT — nur validierte Stunden zählen. Grundlohn oder Fixgehalt, kein Funktionszusatz, keine Zuschläge.")}</div>
-          <BueroHinweis sd={sd} eintraege={liste} drole={drole} mutiere={mutiereStammdaten} toast={toast} />
+          <div className="hint">{tt("Cahier §6 + Bloc 15: Baustelle und Büro werden GETRENNT gerechnet. Büro folgt dem, was der Lohnmanager erfasst und VALIDIERT — nur validierte Stunden zählen. Grundlohn oder Fixgehalt, kein Funktionszusatz, keine Zuschläge.")}</div><BueroHinweis sd={sd} eintraege={liste} drole={drole} mutiere={mutiereStammdaten} toast={toast} />
 
           {/* ---------- Bloc 15 : Konditionen je Büro-Mitarbeiter ---------- */}
           {darfBuchen &&

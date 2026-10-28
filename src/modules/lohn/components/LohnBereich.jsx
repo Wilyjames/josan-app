@@ -131,8 +131,7 @@ import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/e
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
 import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
 import { exEuro, exStundenDez, dateiName, lohnDateiname, csvMitBom } from "../../../lib/export/brand.js";
-import { mitarbeiterVerlaufDokument } from "../export.js";
-import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // EXT-15
+import { mitarbeiterVerlaufDokument } from "../export.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // EXT-15
 
 // Bloc 11 (mission 48) : le filtre de la recherche globale par Mitarbeiter.
 const sucheTrifft = (suche, name) =>
@@ -2734,7 +2733,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
   };
 
   const gemein = { einsaetze, sd, konfig: kfg, ist, statusMap, toast, drole, suche,
-    goto, onZiel: zielOeffnen, lnState, nachweisTage, befund, sonderfaelle, alleWochen: data.weeks, onVorschau, mutiereStammdaten };
+    goto, onZiel: zielOeffnen, lnState, nachweisTage, befund, sonderfaelle, alleWochen: data.weeks, onVorschau };
   /* 14.10.2026, ANC3 — la racine de l'écran porte le nom de la vue : `lohnauto`
      (7 cit., KONTROLLE) et `hoch474-lohnauto` (4 cit., V3) demandent la MÊME
      valeur, comme `BilanzSchirm.jsx:39`. Une seule pose. */
@@ -2768,7 +2767,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
           porte de paie. Sans lui il imprimait le PLAN à côté d'un euro calculé
           sur le RÉEL — 7,5 h · 165,00 € contre 4 h · 88,00 € le 19.08. */}
       {seg === "nachweis" && <NachweisTab einsaetze={einsaetze} sd={sd} ist={ist} toast={toast} suche={suche} befund={befund} sonderfaelle={sonderfaelle} />}
-      {seg === "buero" && <BueroTab {...gemein} />}
+      {seg === "buero" && <BueroTab {...gemein} mutiereStammdaten={mutiereStammdaten} />}
       {/* 11.08 — « refuse la coupe qui dépasse, reporte le reste au mois
           suivant ». Pour connaître le plafond, celui qui coupe doit connaître
           la paie du mois : il reçoit les mêmes entrées que Lohn-Monat et

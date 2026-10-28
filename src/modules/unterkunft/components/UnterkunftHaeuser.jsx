@@ -8,7 +8,7 @@
 import { useState, useRef } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
-import { euro, gleicherName } from "../../../lib/format.js";
+import { euro, gleicherName } from "../../../lib/format.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // EXT-15 : Büro-Personal steht nicht zur Belegung
 import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
 // 05.09.2026 · S54 — la carte encaisse par la porte qui COMPTE : quand une
 // échéance (§5D) tient le mois, le versement entre par elle.
@@ -62,7 +62,6 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 // ============================================================
 const neuerZahlungsRuf = () => "r-uk-zahlung-" + Math.random().toString(36).slice(2, 12); const neuerBelegRuf = () => "r-uk-beleg-" + Math.random().toString(36).slice(2, 12);   // 26.10 : la même garde pour « Einquartieren »
 
-import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // EXT-15 : Büro-Personal steht nicht zur Belegung
 import { belegungAm, auslastungAm, kostenJeKopf, koepfeAm, zahlungsStand,
   unterkunftStatus, UNTERKUNFT_STATUS, UNTERKUNFT_TYPEN, kapazitaetsBilanz,
   belegungsAnzeige, monatsKostenAm, mieteAnzeige, mitVorlaeufigenBelegungen, offeneVorlaeufige, vertragsZeitraum,

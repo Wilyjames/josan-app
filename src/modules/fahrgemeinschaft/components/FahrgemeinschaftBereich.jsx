@@ -34,8 +34,7 @@ import FgStatistik from "./FgStatistik.jsx";
 import { frage } from "../../../lib/frage.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 // 04.09.2026, R7 — la matrice d'écriture (roles.js:784), lue par l'écran.
-import { darfSchreiben } from "../../../lib/roles.js";
-import { baustellenPersonal, baustellenAuswahl } from "../../../lib/einsatzbereich.js";   // EXT-15 : Büro-Personal fährt nicht zur Baustelle
+import { darfSchreiben } from "../../../lib/roles.js"; import { baustellenPersonal, baustellenAuswahl } from "../../../lib/einsatzbereich.js";   // EXT-15 : Büro-Personal fährt nicht zur Baustelle
 
 // ------------------------------------------------------------
 //  BUGS-947 · 16.10.2026 — LE JOUR D UN EINSATZ EST CELUI DE BERLIN.
@@ -55,7 +54,7 @@ import { baustellenPersonal, baustellenAuswahl } from "../../../lib/einsatzberei
 // ------------------------------------------------------------
 
 
-export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen = [], weeks = [], baustellenAdr = {}, toast, akteur = "Einsatzplanung", drole = "einsatzleiter", startSeg = "vorschlaege", schreibRechte = null }) {
+export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter = [], baustellen = [], weeks = [], baustellenAdr = {}, toast, akteur = "Einsatzplanung", drole = "einsatzleiter", startSeg = "vorschlaege", schreibRechte = null }) { const mitarbeiter = baustellenPersonal(alleMitarbeiter);   // EXT-15 : Auswahlen nur Baustellen-Personal ; Namen bestehender Einträge über die volle Liste
   const fpk = useFuhrpark();
   // Stabilisé : sans cela le `|| []` fabrique un tableau neuf à chaque rendu et
   // relance les useMemo qui en dépendent.
@@ -170,7 +169,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
   const zusammen = useMemo(() => zusammenlegungsVorschlaege(alle, datum), [alle, datum]);
   const leer = useMemo(() => leerfahrten(alle, datum), [alle, datum]);
   const doppel = useMemo(() => doppelFahrer(alle, datum), [alle, datum]);
-  const erkannt = useMemo(() => planVorschlaege({ weeks, datumIso: datum, mitarbeiter: baustellenPersonal(mitarbeiter),
+  const erkannt = useMemo(() => planVorschlaege({ weeks, datumIso: datum, mitarbeiter,
     fuehrerscheine: fpk.fuehrerscheine || {}, zuordnungen: fpk.zuordnungen || [],
     baustellenAdr, fahrten: alle, unterkuenfte,
     zeitfenster: +regeln.zeitToleranzMin || 60 }),
@@ -233,7 +232,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
     } catch (e) { toast && toast(e.message, "err"); }
   };
 
-  const maName = (id) => ((mitarbeiter.find((m) => m.id === id) || {}).name) || id || "";
+  const maName = (id) => ((alleMitarbeiter.find((m) => m.id === id) || {}).name) || id || "";
 
   const anlegen = async () => {
     try {
@@ -307,7 +306,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
       </div>
 
       {seg === "vorschlaege" &&
-        <FgVorschlaege datum={datum} weeks={weeks} mitarbeiter={baustellenPersonal(mitarbeiter)}
+        <FgVorschlaege datum={datum} weeks={weeks} mitarbeiter={mitarbeiter}
           unterkuenfte={unterkuenfte} fuehrerscheine={fpk.fuehrerscheine || {}}
           zuordnungen={fpk.zuordnungen || []} fahrzeuge={fahrzeuge}
           fahrten={unterwegsFahrten} vorschlaege={vorschlaege}
@@ -396,7 +395,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                     <label className="lbl">{tt("Mitarbeiter")}
                     <JosanWahl className="inp" value={zustieg.maId} onChange={(e) => setZustieg({ ...zustieg, maId: e.target.value })}>
                       <option value="">{tt("— Mitarbeiter —")}</option>
-                      {baustellenPersonal(mitarbeiter).filter((m) => m.id !== f.fahrerId).map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+                      {mitarbeiter.filter((m) => m.id !== f.fahrerId).map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
                     </JosanWahl></label>
                     <button className="btn-prim fp-einst-btn" onClick={async () => {
                       try {
@@ -479,7 +478,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                     <JosanWahl className="inp" value={bearbeiten.fahrerId}
                       onChange={(e) => setBearbeiten({ ...bearbeiten, fahrerId: e.target.value })}>
                       <option value="">{tt("— Fahrer —")}</option>
-                      {baustellenAuswahl(mitarbeiter, bearbeiten.fahrerId).map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+                      {baustellenAuswahl(alleMitarbeiter, bearbeiten.fahrerId).map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
                     </JosanWahl></label>
                   <label>{tt("Fahrzeug")}
                     <JosanWahl className="inp" value={bearbeiten.fahrzeugId}
@@ -547,7 +546,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
               <label>{tt("Fahrer")}
                 <JosanWahl className="inp" value={form.fahrerId} onChange={(e) => setForm({ ...form, fahrerId: e.target.value })}>
                   <option value="">{tt("— Fahrer —")}</option>
-                  {baustellenPersonal(mitarbeiter).map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+                  {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
                 </JosanWahl></label>
               <label>{tt("Fahrzeug")}
                 <JosanWahl className="inp" value={form.fahrzeugId} onChange={(e) => setForm({ ...form, fahrzeugId: e.target.value })}>

@@ -22,8 +22,7 @@ import { istAbgeleiteteSid } from "./schichtId.js";
 import { naehe, NAEHE_BONUS } from "./geo.js";
 import { funktionsCode } from "./funktionen.js"; import { voraussetzungsFunktionen, dokumentPruefung } from "../modules/verwaltung/logic.js";
 // U0.2 : LA porte de la couche A. L'assistant ne rejuge rien — il demande.
-import { darfEingeplantWerden, expiredCerts, notenBeitrag, planungsDistanz, MATRIX_ART } from "../modules/einsatzsteuerung/logic.js";
-import { baustellenPersonal } from "./einsatzbereich.js";   // EXT-15
+import { darfEingeplantWerden, expiredCerts, notenBeitrag, planungsDistanz, MATRIX_ART } from "../modules/einsatzsteuerung/logic.js"; import { baustellenPersonal } from "./einsatzbereich.js";   // EXT-15
 
 // ------------------------------------------------------------
 //  Avertissements (JAMAIS bloquants) : certificats expirés + ArbZG

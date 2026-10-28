@@ -60,8 +60,7 @@ import { mitarbeiterChronik, CHRONIK_REIHENFOLGE } from "./buecher/mitarbeiter.j
 import { ABTEILUNGEN } from "./logic.js";
 import { montagVonWeekTag } from "../../lib/dates.js";
 import { DROLE_LABEL as ROLLEN_LABEL, LOHN_JE_PERSON, siehtLohnJePerson } from "../../lib/roles.js"; import { hatRecht } from "../../lib/rechte.js";
-import { liestGesundheit } from "../verwaltung/medizinSicht.js";
-import { baustellenPersonal } from "../../lib/einsatzbereich.js";   // EXT-15
+import { liestGesundheit } from "../verwaltung/medizinSicht.js"; import { baustellenPersonal } from "../../lib/einsatzbereich.js";   // EXT-15
 
 export const DOKU_DOMAENE = "dokumentation";
 

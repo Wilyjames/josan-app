@@ -15,7 +15,7 @@ import { istTag } from "../../lib/einsatzbereich.js";
 import { datevPnrSpeichern } from "../../lib/datevPersonalnr.js";
 import { tt } from "../../i18n.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
-import { MITARBEITER_WRITE_SERVER, darfSchreiben, DROLE_LABEL } from "../../lib/roles.js";
+import { MITARBEITER_WRITE_SERVER, darfSchreiben, schreibRechteAktuell, DROLE_LABEL } from "../../lib/roles.js";
 import { darfLohnsaetze } from "../../lib/lohnsaetze.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { einsatzbereichUmstellen, einsatzbereichEreignis, ficheAendern, istBuero as istBueroFiche } from "../../lib/einsatzbereich.js";
@@ -139,9 +139,11 @@ export const siehtBueroPersonal = (drole) => BUERO_PERSONAL_ROLLEN.includes(Stri
 //     den Einsatzbereich JEDER Fiche umstellen — sonst nichts an Baustellen-Fiches.
 export const ficheRechtVoll = (drole) => !!drole && drole !== "mitarbeiter"
   && rechtOderStandard("mitarbeiter.write", drole, MITARBEITER_WRITE_SERVER);
-export const LOHN_WRITE_STANDARD = Object.freeze(["master", "chefin", "lohn"]);   // seed 20260718990000 : lohn.write
+// `lohn.write` ist ein Tabellenrecht ohne Katalog-Standard ; der Client spiegelt
+// es wie `lohnsaetze.js` (Hotfix sim5-j) : die lebende Matrix des Bereichs
+// « lohn » (Standard master/chefin/lohn = Seed 20260718990000, Überschreibung inbegriffen).
 export const ficheRechtLohn = (drole) => !!drole && drole !== "mitarbeiter"
-  && rechtOderStandard("lohn.write", drole, LOHN_WRITE_STANDARD);
+  && darfSchreiben("lohn", drole, schreibRechteAktuell());
 
 /** Darf dieser Profil eine Büro-Fiche anlegen ? */
 export const darfBueroAnlegen = (drole) => ficheRechtVoll(drole) || ficheRechtLohn(drole);
