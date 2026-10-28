@@ -74,4 +74,13 @@ describe("R3.4 · Wächter-Ausnahmen", () => {
     expect(benannteAusnahme("state:smart-bilanz", { zaehler: z })).toBe("wochenbild");
     expect(benannteAusnahme("state:smart-bilanz", { zaehler: z })).toBe(null);
   });
+  it("④ fg_aktualitaet: benannt, nur mit Schreibrecht, Porte schreibt nur bei Änderung", () => {
+    const z = new Map();
+    expect(benannteAusnahme("state:fahrgemeinschaften", { zaehler: z })).toBe("fg_aktualitaet");
+    expect(benannteAusnahme("state:fahrgemeinschaften", { zaehler: z })).toBe(null);
+    const fg = readFileSync("src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx", "utf8");
+    const i = fg.indexOf("fahrgemeinschaftenRepository.aktualitaetPruefen(");
+    expect(fg.slice(i - 400, i)).toMatch(/if \(!darfSchreiben\("fahrgemeinschaft", drole, schreibRechte\)\) return;/);
+    expect(readFileSync("src/modules/fahrgemeinschaft/repository.js", "utf8")).toMatch(/if \(geaendert\) await sSet\(FAHRGN_KEY/);
+  });
 });

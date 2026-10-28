@@ -96,6 +96,11 @@ export const BENANNTE_AUSNAHMEN = Object.freeze([
   // `schreiben.lohnkosten_ablage` (torWache, sinon pas de requête), seulement s'il a CHANGÉ
   // (`gleich`, et le hash `ABLAGE_VERSUCHT` : un essai par période, contenu et page).
   Object.freeze({ name: "lohnkosten_ablage", schluessel: /^state:lohnkosten$/, jeSchluessel: 1, nurBoot: false }),
+  // R3.4 — Koordinator 28.10.2026 : la vérification d'actualité des FG confirmées à l'ouverture
+  // du reiter FG de la Dispo (FgVorschlaege.jsx, concept §14, Inhaber-Entscheid). Seulement avec
+  // `fahrgemeinschaft` en écriture, seulement si un problème est RÉELLEMENT constaté (`geaendert`),
+  // idempotente : une seconde ouverture n'écrit rien.
+  Object.freeze({ name: "fg_aktualitaet", schluessel: /^(state:fahrgemeinschaften|state:fahrgemeinschaft_probleme)$/, jeSchluessel: 1, nurBoot: false }),
 ]);
 
 /** Die Ausnahme, unter die dieser Versuch fällt — oder `null`. `zaehler` = Map je Seitenladung. */
