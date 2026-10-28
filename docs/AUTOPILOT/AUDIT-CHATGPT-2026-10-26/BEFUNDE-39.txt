@@ -1,0 +1,179 @@
+ Filtrer Priorité Toutes P0 P1 P2 Tout développer Tout replier 39 constats P0 A01 — Des helpers SQL internes sont exécutables par tout compte connecté 
+Preuve : Catalogue live + comparaison des 282 fonctions + reproduction en mémoire 
+62 fonctions ont EXECUTE authenticated en plus du schéma reconstruit : 43 triggers inappelables directement et 19 fonctions ordinaires. Cinq chemins ont été reproduits avec les droits mesurés : réponse à une affectation d’un autre salarié, ajout de 600 minutes, ajout de 12 345 € à un agrégat de test, création de partitions et insertion d’un type d’événement arbitraire. L’UPDATE direct de l’affectation reste filtré à zéro ligne par la RLS, et la RPC normale refuse l’autre salarié. Le helper SECURITY DEFINER contourne cette frontière. 
+ Conséquence et limites. Risque d’intégrité métier et de maintenance, distinct de la lenteur. Les identifiants utilisés sont synthétiques. Aucun de ces appels n’a été exécuté sur Supabase. 
+ Concept de correction. Inventorier les RPC publiques autorisées et les helpers réservés au serveur. Retirer les grants supplémentaires explicitement, sans changer la logique métier des wrappers. Ajouter des tests négatifs de chaque helper interne sous authenticated. La migration corrective doit être testée sur le staging avant toute pose. 
+ supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:120 supabase/migrations/20260717000004_triggers_planung.sql:148 supabase/migrations/20260718700000_p7_statistik_rentabilitaet.sql:68 supabase/migrations/20260717000003_event_log.sql:86 
+Preuve : Sources déployées identiques au dépôt + évaluation locale des gardes 
+admin-accounts vérifie aktiv, mais konfig et backfill ne sélectionnent que role/drole/droles. Avec un utilisateur Auth valide et un profil master inactif, leurs gardes passent. setActive ne modifie que profiles.aktiv ; il ne révoque pas ici les jetons Auth. 
+ Conséquence et limites. La désactivation est incohérente entre les portes. Aucun profil désactivé n’était présent dans l’instantané ; le risque apparaît lors d’une désactivation avec jeton encore valide. Pas de test HTTP de ce scénario en production. 
+ Concept de correction. Centraliser l’autorisation des fonctions d’administration : identité Auth valide, profil existant et actif, rôles actuels, portée de l’action. Aligner konfig et backfill sur admin-accounts et tester un jeton déjà émis. 
+ supabase/functions/konfig/index.ts:35 supabase/functions/backfill/index.ts:98 supabase/functions/admin-accounts/index.ts:90 supabase/functions/admin-accounts/index.ts:453 
+Preuve : Historique des migrations + reproduction SQL locale + 9 profils multiples live 
+P9g introduit user_roles puis P9p rétablit authorize sur user_role seul ; cette définition correspond à la production fraîche. En fixture, rôle principal einsatzleiter et rôle secondaire lohn refusent lohnsatz.select, alors que lohn principal l’autorise. konfig consulte plusieurs rôles, mais sa vérification planning porte sur plan.select, pas sur lohnsatz.select. 
+ Conséquence et limites. Le contrat multirôle diffère selon la porte. Le test prouve le refus SQL du droit de paie secondaire ; il ne démontre pas un compte déclaré prêt à tort par konfig. Certains wrappers consultent directement les profils. Les permissions réellement attendues doivent être arbitrées. 
+ Concept de correction. Écrire un seul contrat de rôles actuels, principal et secondaires, puis aligner émission des claims, contrôle de préparation et autorisation SQL. Garder les restrictions de paie et valider rôle retiré, rôle secondaire et jeton ancien. 
+ supabase/migrations/20260724160000_p9g_jwt_multi_rollen.sql:136 supabase/migrations/20260724250000_p9p_rollback_funktionen.sql:67 supabase/functions/konfig/index.ts:64 
+Preuve : Code ; rendu intercomptes non reproduit 
+QueryClient est un singleton au-dessus d’AuthGate. Les queryKeys courantes comme dokumente ou verwaltung/uebersicht ne contiennent pas l’identité. Les transitions de session effacent le profil et le miroir, mais aucun clear/removeQueries/resetQueries runtime n’a été trouvé. staleTime=30 s et gcTime=5 min. 
+ Conséquence et limites. Risque de résultat transitoirement ancien, voire d’affichage du compte précédent si la vue ne refiltre pas immédiatement. Ce n’est pas une fuite visible établie par cet audit. 
+ Concept de correction. Partitionner les caches et requêtes en vol par monde, compte, portée et backend. Annuler/retirer les requêtes de l’identité sortante, sans remonter l’app lors d’un simple renouvellement du même jeton. 
+ src/data/queryClient.js:8 src/main.jsx:136 src/AuthGate.jsx:449 
+Preuve : Chaîne de code complète + poids et trafic live 
+Dans la coque Disposition, le nouvel objet weeks ou stammdaten déclenche après 2 s une passe planFolger protégée contre le chevauchement de ses propres passes. Le refresh reconstruit weeks même si son contenu est inchangé. Pour chaque préparation LN/checklist autorisée et valide, nachfuehren lit puis normalise tout state:dokumente avant la comparaison inchangée. Le refus de droit ou l’absence de modèle intervient AVANT cette lecture ; les appels acceptés sont sérialisés sur la clé globale. 
+ Conséquence et limites. Pour P appels acceptés atteignant la lecture et B octets logiques du catalogue, une passe peut traiter environ P×B octets logiques séquentiels à snapshot comparable. Au nouveau relevé : 604 fiches et 5 981 700 octets. Ce calcul ne mesure pas les octets réseau compressés ; les GET agrégés ne sont pas attribués à cette seule chaîne. 
+ Concept de correction. Dériver par versions des entrées et groupes modifiés. Lire une fois le snapshot utile par passe, comparer les empreintes puis appliquer un lot par document/version. Préserver chaque version signée ; une modification peut créer une nouvelle version liée. Garder liens, droits et bilan partiel. Promise.all seul ne supprime pas la file globale. 
+ src/legacy/App.jsx:1385 src/lib/dokument/planFolger.js:219 src/lib/dokument/planFolger.js:241 src/lib/dokument/ablage.js:521 src/lib/dokument/ablage.js:2036 
+Preuve : Chaîne de code ; travail par déclenchement non chronométré 
+main installe registerNachfuehrung au bootstrap. Le bus de notification des écritures locales de CE tab écoute state:fuelreq pour le domaine tankbelege actif. Un debounce de 1,5 s regroupe les événements et une garde empêche deux passes simultanées de ce domaine. Quand une passe démarre, quellen collecte seize sources dont state:dokumente, construit vue et corbeille, puis applique le filtre tb/anf. 
+ Conséquence et limites. Collecte transversale possible avec le Datencenter fermé, mais une écriture distante ou chaque événement local ne provoque pas automatiquement une passe supplémentaire. Le travail réellement amorti par les gardes n’a pas été chronométré. 
+ Concept de correction. Définir les sources nécessaires par domaine et filtrer avant toute collecte. Installer un écouteur léger après session ; charger les producteurs au besoin et conserver une réparation globale explicite, idempotente et observable. 
+ src/main.jsx:197 src/modules/datencenter/registerNachfuehrung.js:54 src/modules/datencenter/registerSaat.js:130 src/modules/datencenter/repository.js:155 
+Preuve : Code + mode planning tables live + 11 semaines exactes 
+Le filet visible de 120 s et le retour dans l’onglet relisent l’index et chaque semaine avec await dans la boucle. readWeek tables attend la RPC puis sa copie KV. Les états globaux arrivent ensuite. refresh n’a pas de verrou d’exécution partagée ; le verrou du relevé de métadonnées ne le protège pas. 
+ Conséquence et limites. Dans la branche tables, avec onze semaines retournées par l’index, la boucle demande au moins 22 opérations de lecture de semaines, plus index, états et queries invalidées. Dix-neuf clés plan:week: existent au total, certaines anciennes/petites : ce n’est pas le nombre de semaines actives. Le chevauchement dépend des déclenchements et de la configuration effective. 
+ Concept de correction. Rattrapage par curseur/version, fenêtre affichée et lots. Une lecture en cours par ressource, demandes regroupées et application conditionnelle des réponses. Garder la protection des saisies locales et la récupération d’un canal muet. 
+ src/legacy/App.jsx:1676 src/legacy/App.jsx:1734 src/legacy/App.jsx:1836 src/data/repositories/planung.js:865 
+Preuve : Code 
+La carte ciblée contient surtout journal et notifications. Une clé métier inconnue suit la voie globale ; un frein de 15 s reporte cette invalidation. Le canal historique des tables invalide aussi sans regroupement, MAIS son installation exige localStorage v2:write_to=tables, hors mode dev. Les flags serveur read_from=tables ne suffisent pas à activer ce canal. 
+ Conséquence et limites. Un changement local à un domaine peut relancer des agrégats et de gros magasins sans rapport. La déduplication en vol ne couvre pas deux rafales successives déjà terminées. 
+ Concept de correction. Carte source→queries exhaustive et testée, révisions par entité, regroupement des signaux et abonnements canoniques. Une clé inconnue doit produire un diagnostic et un rattrapage borné, pas une collecte permanente de toute l’entreprise. 
+ src/lib/echtzeitAbgleich.js:140 src/lib/echtzeitAbgleich.js:155 src/data/realtimeTabellen.js:37 src/supabase.js:504 
+Preuve : Code + nouveau snapshot KV + agrégat HTTP avec requête jointe 
+Dispo demande dokumentAblage.liste pour compter les obligations ouvertes. lies lit toutes les versions, normalise les fiches ; sGet tente localStorage.setItem de la chaîne entière puis JSON.parse, même à version identique. Le badge recalcule ses obligations à chaque rendu. 
+ Conséquence et limites. Au relevé 15:17 UTC : 604 fiches et 5 981 700 octets logiques. La fenêtre 25/10 15:00 UTC →26/10 15:00 UTC compte 24 391 GET documentaires réussis, tous appelants confondus. Le quota local effectivement disponible et les refus ne sont pas mesurés ; la taille brute seule ne prouve pas un dépassement. 
+ Concept de correction. Projection légère des compteurs, résumés paginés, détail par id/version. Éviter une réécriture locale inchangée. Garder l’historique documentaire accessible à la demande. 
+ src/legacy/App.jsx:4404 src/lib/dokument/ablage.js:153 src/lib/storage.js:160 src/lib/storage.js:426 
+Preuve : Code 
+Pour une valeur admissible à l’outbox, sSet sérialise la valeur, dépose ausstand:schreiben puis peut réécrire la file avec la version attendue si elle est connue. Les intentions attendent dans un JSON localStorage global synchrone ; miroir, version et nettoyage interviennent après réponse. La seconde écriture est conditionnelle. file:, foto: et backup: sont exclus du mécanisme hors ligne normal en production. 
+ Conséquence et limites. Amplification CPU, mémoire et quota sur les grosses valeurs ou plusieurs saisies en attente. Aucun temps navigateur ni taux de quota refusé n’est établi ici. 
+ Concept de correction. Outbox transactionnelle dans IndexedDB, une entrée par intention/clé, dépôt durable avant départ et comparaison de révision du miroir. Ne pas transformer les écritures en fire-and-forget ni retirer la liaison au compte. 
+ src/lib/storage.js:710 src/lib/storage.js:838 src/lib/storage.js:982 
+Preuve : Code ; doublons production non comptés 
+sSeriell autorise dix tentatives AU TOTAL, soit neuf reprises après la première. papierLnAnlegen/rueckgabe peuvent générer un uid et déposer un fichier avant le CAS du catalogue. Une collision pertinente sur ce catalogue peut rejouer ces effets avant validation. 
+ Conséquence et limites. Risque de coût répété et de dépôt sans fiche après échec final, non quantifié en production. La sérialisation empêche les concurrences du même tab ; le risque concerne notamment d’autres onglets/appareils. Le CAS reste une protection à conserver. 
+ Concept de correction. Intention stable créée une fois, dépôt idempotent, reçu serveur puis mutation à version attendue sur le document concerné. Conserver fusion, conflits et protection des versions signées. 
+ src/lib/storage.js:1537 src/lib/dokument/ablage.js:1343 src/lib/dokument/ablage.js:1352 src/lib/dokument/ablage.js:1541 
+Preuve : Code 
+dateiNamenFuer appelle getFile pour chaque pièce, en série, uniquement pour f.name. getFile lit le blob file:id intégral. 
+ Conséquence et limites. PDF ou photo transporté pour une simple métadonnée ; le coût dépend du nombre et de la taille des pièces. 
+ Concept de correction. Catalogue de métadonnées (nom/type/taille/hash/référence) consultable en lot. Les octets sont réservés à l’aperçu, au téléchargement ou à l’archive. Garder l’indication des pièces manquantes. 
+ src/modules/dokumentation/repository.js:577 src/modules/dokumentation/repository.js:986 src/lib/files.js:130 
+Preuve : Code + 8,87 Mo logiques de fichiers KV ; Storage objet vide 
+saveFile écrit file:id, le relit pour vérifier le dépôt, puis lit et réécrit state:fileindex. Les octets passent par le magasin texte historique et le format data URL. Les binaires sont volontairement exclus de l’outbox locale. 
+ Conséquence et limites. 22 clés file totalisent 8 865 789 octets logiques au nouveau relevé. Le contrôle implique un aller-retour du binaire et l’index ajoute une contention. La vérification apporte une garantie à conserver. 
+ Concept de correction. Stockage objet avec métadonnées séparées et reçu contenant taille/hash, upload idempotent et lecture de compatibilité des anciens fichiers. Migrer avec parité, sauvegarde et retour arrière ; aucun effacement automatique. 
+ src/lib/files.js:14 src/lib/files.js:24 src/lib/files.js:70 
+Preuve : Code + 87 salariés KV et 7 conversations existantes 
+abteilungPosteingang fabrique départements autorisés × salariés, ajoute l’index puis sGet chaque candidat en série. La direction a dix départements. Une lecture peut également réparer l’index et journaliser. 
+ Conséquence et limites. Dix départements ×87 salariés donnent 870 couples bruts avant déduplication ; des conversations historiques de l’index peuvent s’ajouter. Ce n’est ni une borne absolue des requêtes ni un nombre de GET mesuré. Sept blobs chat existent au snapshot ; le coût suit une population de boîtes possibles. 
+ Concept de correction. Index serveur fiable et requête d’inbox paginée renvoyant fils existants, dernier message et compteurs. Réparation de l’index séparée du parcours normal. 
+ src/modules/chat/repository.js:1250 src/modules/chat/repository.js:1295 src/modules/chat/logic.js:543 
+Preuve : Code, branche dépendante du backend 
+useSchichtUnread demande une bilanz par conversation. En KV, chaque segment de fil est relu avant comptage ; l’ouverture emploie une autre queryKey et relit le contenu. En tables, la bilanz peut enchaîner résolution UUID, getUser, curseur et comptage. 
+ Conséquence et limites. Rafales et duplication de contenu pour un simple nombre. Les chemins KV et tables doivent être testés séparément. 
+ Concept de correction. Projection de compteur et curseur par lecteur ; identité lue une fois et cache canonique partagé entre badge et fil. 
+ src/modules/chat/hooks.js:78 src/modules/chat/repository.js:535 src/modules/chat/repository.js:803 
+Preuve : Code ; duplication réelle par clés différentes 
+La query statistique appelle directement Verwaltung/Fuhrpark/Material et plusieurs sGet. La coque utilise déjà ces domaines. Des contrôles paie lisent également Verwaltung sous une clé lohnsperre distincte de uebersicht. 
+ Conséquence et limites. Les appels avec une même queryKey sont correctement partagés ; ceux-ci ne réutilisent pas cette clé, donc une invalidation peut relire plusieurs fois la même source. 
+ Concept de correction. Queries de sources canoniques, projections pures versionnées, ou agrégats serveur dimensionnés pour l’écran. Conserver le blocage sûr des contrôles de paie en cas de source inconnue. 
+ src/modules/statistik/hooks.js:159 src/modules/verwaltung/hooks.js:22 src/modules/lohn/components/LohnBereich.jsx:410 
+Preuve : Code 
+useQuellenSynchron invalide immédiatement depuis écritures locales et événements distants ; quellen recharge seize sources et l’aperçu Verwaltung. Le filtre de domaine et de visibilité de la projection intervient ensuite. 
+ Conséquence et limites. Réexécution de l’agrégat complet pour une seule source ; chevauchement possible avec les invalidations de la coque. 
+ Concept de correction. Index/projections par source et catégorie, collecte préalable limitée au domaine, abonnement et cache de source uniques. Garder les droits du lecteur et distinguer non lu, vide et erreur. 
+ src/modules/datencenter/hooks.js:53 src/modules/datencenter/hooks.js:145 src/modules/datencenter/repository.js:155 
+Preuve : Code + volumes et SQL live 
+La branche tables collecte des pages de 1 000 jusqu’à une page vide, puis des compléments KV. L’arrêt sur page vide est volontaire : un plafond serveur inférieur à la taille demandée peut produire une page partielle sans fin de collection. La branche KV lit la collection puis filtre localement. 
+ Conséquence et limites. 1 772 lignes de notifications au nouveau COUNT. Le SQL de listing est peu coûteux en moyenne ; la collecte de toute la collection visible coûte réseau et parsing selon le rôle. Une page vide supplémentaire n’est pas à elle seule un bug. 
+ Concept de correction. Séparer compteur et listes paginées utiles à l’écran, avec curseur stable et contrat de continuation explicite. Ne pas arrêter sur data.length<1000 sans connaître le plafond effectif : cela pourrait tronquer les résultats. Garder tous les historiques à la demande. 
+ src/modules/notifications/repository.js:1099 src/modules/notifications/repository.js:403 src/modules/notifications/hooks.js:49 
+Preuve : Code + versions, volumes et statistiques live 
+Un log normal lit eventlog et eventlog_stand puis réécrit les deux ; les rotations ajoutent des archives. La file globale du journal sérialise les passages. Beaucoup de producteurs passent déjà par une outbox sans attente ; tous les métiers n’attendent donc pas directement le log. 
+ Conséquence et limites. Concurrence et amplification de petites écritures, fanout de signaux et relectures. Les protections de fenêtre, marge et tranches existent déjà. 
+ Concept de correction. Journal append-only par événement, insert idempotent, index date/domaine/référence et pagination. Conserver accusé des actes qui l’exigent, outbox des traces différées et sauvegardes. 
+ src/lib/verlauf.js:394 src/lib/verlauf.js:429 src/lib/verlauf.js:652 src/lib/verlauf.js:1097 
+Preuve : Code revérifié, lecture par période existante et nouveaux métadonnées d’archives 
+Verlauf possède déjà une lecture bornée par spanne : getPraefix utilise sGetBereich lorsqu’un intervalle valide est fourni. VerlaufView et la composition de dossier transmettent cet intervalle. Des appelants comme RichtigstellungMarke, erfahrung/lesen et richtigstellungenMitArchiv demandent encore la famille complète ; le vieux blob state:eventlog_archiv peut être lu entièrement à part. La collecte préfixe est plafonnée à 20 000 lignes et signale une troncature. 
+ Conséquence et limites. L’ensemble du journal archivé représente environ 32.86 Mo logiques dans le nouveau snapshot. Ce total n’est pas téléchargé à chaque consultation de Verlauf. Le coût vise les appelants sans intervalle et les exports globaux volontaires. L’index préfixe existe déjà. 
+ Concept de correction. Conserver les lectures par période existantes. Borner les appelants résiduels aux périodes/entités nécessaires et charger les corrections liées à la demande. Les exports complets restent explicites avec progression ; traiter la troncature signalée. 
+ src/lib/verlauf.js:1226 src/modules/verlauf/components/VerlaufView.jsx:266 src/components/RichtigstellungMarke.jsx:78 src/lib/erfahrung/lesen.js:69 src/lib/verlauf.js:809 src/lib/verlauf.js:901 
+Preuve : Code 
+Le boot attend mode global, index, fenêtre de semaines, référentiel, 25 états parallèles, migration d’annonces, configuration paie puis UI. La fenêtre est de −240/+420 jours ; les autres archives sont ensuite toutes hydratées par vagues de vingt. 
+ Conséquence et limites. Barrières successives et attente du plus lent des états ; même un profil dont la première vue utilise peu de domaines paie le boot global. Le potentiel de 95 semaines n’est pas l’effectif actuel de onze. 
+ Concept de correction. Noyau par profil et écran, semaine utile d’abord, périodes demandées explicitement par paie/rapports et archives à la demande. Ne pas afficher des totaux incomplets comme définitifs. 
+ src/legacy/App.jsx:1510 src/legacy/App.jsx:1537 src/legacy/App.jsx:1587 src/lib/ladeplan.js:29 
+Preuve : Code + analyse en mémoire + fichiers servis 
+La chaîne CSS évaluée fait 1 452 747 octets, dont 578 147 de commentaires ; environ 10 215 blocs. Le module des tokens C est également importé à l’entrée. La chaîne est rendue dès l’écran d’attente. 
+ Conséquence et limites. Poids décompressé et traitement JS/CSS initiaux. React ne réinjecte pas nécessairement toute la chaîne inchangée à chaque rendu. Le gain gzip théorique du retrait commentaires/espaces est environ 246 ko sur la chaîne, pas une mesure du futur paquet. 
+ Concept de correction. Séparer palette/tokens de la feuille, extraire/minifier le CSS, puis charger les styles de domaine avec leurs écrans. Préserver cascade, contrastes et adaptations mobiles par validation visuelle. 
+ src/styles.js:80 src/main.jsx:13 src/legacy/App.jsx:3046 
+Preuve : Module i18n réel exécuté en VM isolée + tailles publiques + vérification des appelants 
+uebersetzungenLaden(de) retourne AVANT l’import dynamique ; la VM observe zéro tentative pour de et une pour chacune des cinq langues étrangères. Le noyau i18n reste importé statiquement avec des dictionnaires curés. Un effet App peut aussi demander la langue d’un destinataire non allemand, même avec UI allemande. 
+ Conséquence et limites. Cible finale : DE SEUL. Pour un parcours déjà intégralement DE, retirer le dictionnaire automatique économise zéro octet de CE module. Pour un parcours jusque-là non DE, le module évitable servi fait 5 628 471 octets décodés et environ 1,70 Mo Brotli. Le noyau livré fait 343 441 octets décodés et environ102 ko Brotli ; seule une partie est supprimable, gain exact à mesurer après build. Aucun pourcentage global de rapidité n’est établi. 
+ Concept de correction. Fixer de comme langue UI et des sorties générées ; retirer sélecteurs et imports étrangers devenus inutiles, normaliser les préférences anciennes et les chemins destinataire, vocal/assistant/PDF/download. Adapter les générateurs qui pourraient réintroduire les traductions, tests et manifestes. Conserver les textes saisis et documents historiques ; aucune purge linguistique de données. Valider un build et les mêmes parcours en DE. 
+ src/i18n.js:3555 src/i18n.js:3557 src/main.jsx:136 src/legacy/App.jsx:12868 src/lib/planNachricht.js:520 
+Preuve : Code + mesures publiques ; graphe source distingué du paquet 
+App est bien lazy après auth et les écrans sont déjà différés, mais App importe de nombreuses couches métier. registerNachfuehrung est un import dynamique appelé immédiatement au bootstrap : dynamique ne veut pas dire différé à l’usage. 
+ Conséquence et limites. Les GET publics inventorient huit JS référencés par le HTML : 2,46 Mo décodés et environ711 ko transmis. Ce n’est pas la totalité des requêtes après exécution. App fait 2,41 Mo décodés et128imports directs ; le dictionnaire auto ne coûte5,63Mo décodés que lorsqu’il est demandé. Aucun de ces chiffres ne mesure le rendu. 
+ Concept de correction. Déplacer les dépendances de données et producteurs vers leurs points d’usage, garder un bootstrap léger et mesurer le graphe réellement livré. Ne pas proposer seulement React.lazy, déjà présent. 
+ src/main.jsx:197 src/legacy/App.jsx:15 src/router.jsx:1 
+Preuve : Code + calibration synthétique, pas de trace UI 
+PlanEdit recalcule weekEinsaetze et allEinsaetze, puis filtre le mois après avoir parcouru l’histoire. La recherche recalcule le stock et trie les mouvements pour chaque article avant de limiter les résultats. Certains champs publient à chaque frappe, d’autres finalisent plus tard. 
+ Conséquence et limites. Coût CPU/DOM qui augmente avec les volumes. Le benchmark synthétique du badge documentaire seul est petit (~1,6 ms sur cette machine) et ne justifie pas, à lui seul, des secondes de lenteur. 
+ Concept de correction. Selectors mémoïsés par entité/version, calculs bornés au mois utile et index de recherche article/mouvements. Profiler avant de virtualiser ou déporter. Garder les protections de saisie et les règles métier. 
+ src/legacy/App.jsx:7799 src/components/GlobalSearch.jsx:64 src/lib/globalSuche.js:135 
+Preuve : Matrice de 45 repositories + config live + comptage exact des 232 tables 
+lohnBackend du repository principal reste KV ; read_from.lohn concerne surtout les taux. Verwaltung.uebersicht reste KV malgré le flag. Kraftstoff ne bascule ici que la lecture des véhicules. Plusieurs miroirs d’écriture dépendent du drapeau local write_to. Aucun trigger générique KV→tables métier n’existe sur app_state. 
+ Conséquence et limites. 199 tables sont vides, 33 ont des lignes. Cela n’est pas, seul, un défaut : l’autorité de beaucoup d’opérations reste KV. Basculer tous les flags sur tables peut produire des vues vides ou partielles. 
+ Concept de correction. Registre de capacités par domaine ET opération : source autoritaire, version, écrivain, copie de compatibilité et topic. Prouver chaque opération avant la bascule et borner la coexistence. 
+ src/data/backendFlag.js:127 src/modules/kraftstoff/repository.js:2642 src/modules/lohn/repository.js:1 src/supabase.js:505 
+Preuve : Code + branches tables actives 
+readWeek compare tables et KV, puis peut appeler plan_woche_schreiben et journaliser. stammdatenLesen lit le KV puis fichenAbgleichen/lohnAbgleichen peuvent écrire les RPC de rattrapage. 
+ Conséquence et limites. Une ouverture ou un rafraîchissement peut déclencher du travail d’écriture, des signaux et des relectures. C’est pourquoi l’audit n’a pas ouvert ces parcours authentifiés sur production. 
+ Concept de correction. Compléter le modèle canonique, puis séparer lecture d’affichage et réconciliation explicite/outbox. Garder les champs de compatibilité, la garde contre une copie plus pauvre et la preuve de rattrapage. 
+ src/data/repositories/planung.js:583 src/data/repositories/planung.js:874 src/lib/lohnsaetze.js:220 src/lib/lohnsaetze.js:375 
+Preuve : Code 
+KV utilise Promise.race à 30 s sans AbortSignal ; la requête peut continuer après reprise de l’appelant. Les RPC planning sont attendues directement avant la lecture KV, sans même borne locale. 
+ Conséquence et limites. Attente prolongée possible côté lecture et résultat indéterminé côté écriture. Un retry aveugle peut rejouer une transaction déjà commise ; l’abandon client ne prouve pas son annulation serveur. 
+ Concept de correction. Deadline de lecture bout en bout et propagation AbortSignal. Pour les écritures : intention stable et reçu/état à vérifier après délai, puis reprise idempotente. Conserver les gardes de réponse tardive et le CAS. 
+ src/lib/storage.js:1705 src/lib/storage.js:2363 src/data/repositories/planung.js:515 
+Preuve : Agrégats SQL exacts ; contenus personnels non exportés 
+KV : 87 fiches. Tables : 137 lignes, dont 97 actives non supprimées. Toutes les fiches KV ont une ligne de table, mais 14 lignes actives de table sont absentes du KV et quatre fiches KV correspondent à des lignes inactives/supprimées. Une des quatorze apparaît dans le registre KV des départs. 
+ Conséquence et limites. Un compte brut différent ne suffit pas à prouver une perte : il existe historique, départs et copies. Les statuts ne sont toutefois pas identiques entre autorités et doivent être qualifiés avant migration ou suppression. 
+ Concept de correction. Rapprochement par source_key, statut et champs portés, bilan par cas avec validation métier. Aucun effacement, import ou réactivation automatique de ces écarts. 
+ src/lib/lohnsaetze.js:220 src/data/repositories/stammdatenTabellen.js:1 supabase/migrations/20260929004000_mitarbeiter_traegt_die_ganze_fiche.sql:1 
+Preuve : Rejeu isolé des 156 migrations dans deux ordres 
+Le banc maison force 20260912180000 avant 20260912160000. Sans cette exception, la migration LN rencontre tankbeleg_zuordnungen absente ; une migration ultérieure échoue ensuite sur ln_anfrage_mahnungen absente. Le rejeu chronologique laisse 231 tables physiques contre 245 dans l’ordre maison. 
+ Conséquence et limites. Risque de reconstruction et de restauration reproductible. Le runner diagnostique lexical poursuit après ses deux erreurs et capture un schéma partiel ; un vrai outil transactionnel ou fail-stop ne laisserait pas nécessairement cet état. Aucune table manquante en production n’est déduite de ce scénario. 
+ Concept de correction. Conserver l’historique appliqué. Définir une procédure officielle de bootstrap/baseline et un test de reconstruction avec l’outil réel ; ne pas renuméroter aveuglément des migrations déjà enregistrées. 
+ scripts/db-test.mjs:185 supabase/migrations/20260912160000_ln_und_rechnungen_prozesstabellen.sql:1 supabase/migrations/20261016150000_bugs947_konto_loeschen_setzt_autor_frei.sql:1 
+Preuve : Catalogue et registre exacts 
+Les 156 versions locales sont toutes enregistrées, sans version inconnue ni doublon de préfixe. Les 282 corps de fonction et les six vues correspondent aux sources après normalisation de présentation. Pourtant 62 grants de fonction et 349 grants de table supplémentaires sont mesurés. 
+ Conséquence et limites. Comparer uniquement production et staging ou compter les migrations passe à côté d’un état de privilèges commun aux deux mondes. Les droits de table supplémentaires ne sont pas tous exploitables via REST ; TRUNCATE n’est pas une opération REST exposée par défaut. 
+ Concept de correction. Manifeste de droits effectifs, signatures et empreintes approuvé, associé au déploiement et testé sous rôles négatifs. Distinguer configuration modifiable et contrat de sécurité. Traiter les helpers A01 en premier. 
+ scripts/v10/balayage/migrations-wache.mjs:1 supabase/migrations/20260912260000_die_uebernahme_gehoert_nicht_den_benutzern.sql:1 
+Preuve : 686 assertions exécutées hors production 
+682 assertions passent et quatre échouent. Les montants attendus sont tous calculés sans la nouvelle tolérance par défaut de 5 % : 8,96→9,41 ; 2,40→2,52 ; 13→13,65 ; puis l’assertion de conservation du premier montant. La migration du 24 octobre applique précisément ce facteur. 
+ Conséquence et limites. Le rouge est réel au niveau du banc, mais n’établit pas une erreur du calcul métier actuel. Une suite laissée rouge rend les futures régressions moins lisibles. 
+ Concept de correction. Mettre le jeu de données du banc en accord avec le contrat : défaut 5 %, zéro explicite et valeur réglée. Garder des assertions métier indépendantes du texte d’implémentation. 
+ scripts/db-test.mjs:1331 supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql:143 
+Preuve : Comparaison des schémas et droits ; différence de moteur documentée 
+Le rejeu local a profiles sans RLS, sans les deux policies historiques et sans l’unicité email présentes en production. Quatre attributs de colonnes diffèrent. 162 CHECK communs deviennent identiques après reparsing dans un même moteur ; le CHECK de rôle profiles est supplémentaire. Le moteur isolé est PostgreSQL 18.3, production 17.6. 
+ Conséquence et limites. La baseline est volontairement idempotente sur l’existant ; son état neuf n’est donc pas automatiquement celui d’un projet Supabase historique. Les 43K lignes de migrations qui passent ne suffisent pas à certifier l’auth et les privilèges réels. 
+ Concept de correction. Fixture conforme au socle accepté de production, y compris droits initiaux Supabase/profiles. Compléter le test WASM par une reconstruction Supabase/PostgreSQL 17 avec extensions réelles et des tests de RPC internes refusées. 
+ supabase/migrations/20260717000000_baseline_dev.sql:1 scripts/db-test.mjs:87 
+Preuve : Advisors Supabase et profil SQL 
+297 FK sans index couvrant, 140 cas de policies permissives multiples, un InitPlan profiles, un doublon d’index material_bewegungen et des index déclarés inutilisés. L’index préfixe app_state existe et la policy notifications est déjà optimisée. 
+ Conséquence et limites. Un index non utilisé sur une table vide n’est pas une preuve de coût ; créer 297 index ou supprimer tous les index inutilisés serait une correction non fondée. 
+ Concept de correction. Croiser plans avec rôle réel, volume, sélectivité et requêtes coûteuses. Corriger seulement les candidats démontrés, mesurer aussi le coût d’écriture des nouveaux index. 
+ supabase/migrations/20261023030000_sim5_app_state_key_pattern_idx.sql:1 supabase/migrations/20261021235000_cpu_2110_notifications_eine_policy.sql:1 
+Preuve : Nouveau SELECT de reltuples, n_live_tup et COUNT exact dans la même requête 
+n_live_tup vaut2 pour profiles et mitarbeiter, contre98 et137 lignes exactes. Toutefois pg_class.reltuples, estimation utilisée par le planificateur, vaut97 et135 : elle est proche du réel. 
+ Conséquence et limites. Le décalage de n_live_tup ne démontre donc pas des plans mal calibrés sur ces deux tables. L’affirmation précédente est retirée. Ce constat est un avertissement de méthode, pas une cause de lenteur établie. 
+ Concept de correction. Utiliser COUNT pour l’inventaire et plans/estimations propres à la requête pour diagnostiquer le SQL. Aucun ANALYZE ou VACUUM n’est justifié par ces seuls compteurs ; aucune maintenance exécutée. 
+Preuve : Catalogues frais et nouvelle reproduction locale de RLS via vue 
+Les six vues utilisent les privilèges du propriétaire. Quatre comportent un filtre explicite ; urlaub_stand et notation_regeln_stand en sont dépourvues. En fixture isolée neuve, un salarié voit sa seule ligne par SELECT direct sur urlaub_konto mais deux lignes, dont celle d’autrui, via urlaub_stand. 
+ Conséquence et limites. Risque de lecture transversale reproduit pour urlaub_stand dès que ses sources seront alimentées. Les sources de cette vue sont vides en production au snapshot, donc aucune fuite de contenu passée n’est démontrée. Le contrat de partage de notation_regeln_stand reste à décider ; les six warnings ne sont pas six fuites établies. 
+ Concept de correction. Valider l’accès attendu de chaque vue et son rôle lecteur. Utiliser security_invoker ou des filtres explicites adaptés, avec tests de résultats autorisés et interdits avant changement. 
