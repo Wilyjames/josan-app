@@ -4,7 +4,7 @@
 //
 //  `nichtPlanbar` pose à `maPlanbar` les fonctions INSCRITES d'un homme. Le
 //  Wochenplan, lui, pose la fonction DEMANDÉE par la cellule
-//  (`darfEingeplantWerden` → `maPlanbar(docs, typen, [funktion], …)`). Sous
+//  (`darfEingeplantWerden` → `maPlanbar` sur la seule `[funktion]` de la cellule). Sous
 //  `auch_fehlend`, un type exigé pour 100 SI que l'homme n'a jamais déposé ne
 //  le ferme donc QUE dans le plan : la matrice « Dokumente & Befähigungen »
 //  le disait planbar, la cellule refusait « SIM5 … (fehlt) — nicht planbar
