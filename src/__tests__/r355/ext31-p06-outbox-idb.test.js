@@ -150,7 +150,7 @@ describe("P06 — migration, sauvegarde, repli, arrêt au milieu, retour", () =>
     expect([...idb.lager.keys()].sort()).toEqual(Object.keys(eintraege(5)).sort());
     expect(ls.getItem("ausstand:schreiben")).toBeNull();
     expect(ls.getItem("ausstand:schreiben:migriert")).toBe(alt);
-    expect(ls.getItem("outbox:idb")).toBe("1");
+    expect(ls.getItem("ausstand:outbox-idb")).toBe("1");
     expect(S.ausstehendeSchreibungen().length).toBe(5);
   });
 
@@ -197,13 +197,13 @@ describe("P06 — migration, sauvegarde, repli, arrêt au milieu, retour", () =>
 
   it("Schalter éteint ensuite : la file revient en localStorage, puis la base est vidée", async () => {
     const lager = new Map(Object.entries(eintraege(3)));
-    await aufbauen({ schalter: false, lsStart: { "outbox:idb": "1" }, idbLager: lager });
+    await aufbauen({ schalter: false, lsStart: { "ausstand:outbox-idb": "1" }, idbLager: lager });
     S.ausstehendeSchreibungen();
     await O.outboxBereit();
     await new Promise((r) => setTimeout(r, 0));
     expect(Object.keys(JSON.parse(ls.getItem("ausstand:schreiben"))).length).toBe(3);
     expect(S.ausstehendeSchreibungen().length).toBe(3);
     expect(lager.size).toBe(0);
-    expect(ls.getItem("outbox:idb")).toBeNull();
+    expect(ls.getItem("ausstand:outbox-idb")).toBeNull();
   });
 });

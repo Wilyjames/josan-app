@@ -28,7 +28,7 @@
 // ============================================================
 
 export const OUTBOX_SCHALTER = "v2:outbox_idb";   // "1" = allumé
-export const OUTBOX_MARKE = "outbox:idb";         // posé tant que la file vit en IndexedDB
+export const OUTBOX_MARKE = "ausstand:outbox-idb";         // posé tant que la file vit en IndexedDB
 export const SICHERUNG_SUFFIX = ":migriert";
 const DB_NAME = "josan-outbox";
 const STORE = "ausstand";

@@ -25,13 +25,13 @@ srv.listen(0, async () => {
     localStorage.setItem("ausstand:schreiben", JSON.stringify({ "state:a": { json: "1" }, "state:b": { json: "2" }, "state:c": { json: "3" } })); });
   aus.migration = await p.evaluate(`(async () => { const h = ${hooks}; window.H = h; await OB.outboxStarten(h);
     const ok = h.neu("state:d", { json: "4" }); await OB.outboxDepot();
-    return { schreibenIdb: ok, zustand: OB.outboxZustand(), ls: localStorage.getItem("ausstand:schreiben"), migriert: !!localStorage.getItem("ausstand:schreiben:migriert"), marke: localStorage.getItem("outbox:idb"), idb: await ${idbAlle} }; })()`);
+    return { schreibenIdb: ok, zustand: OB.outboxZustand(), ls: localStorage.getItem("ausstand:schreiben"), migriert: !!localStorage.getItem("ausstand:schreiben:migriert"), marke: localStorage.getItem("ausstand:outbox-idb"), idb: await ${idbAlle} }; })()`);
   await p.reload();
   aus.nachReload = await p.evaluate(`(async () => { const h = ${hooks}; await OB.outboxStarten(h); return { schluessel: Object.keys(h.lesen()).sort(), zustand: OB.outboxZustand() }; })()`);
   await p.reload();
   await lauf(() => localStorage.setItem("v2:outbox_idb", "0"));
   aus.schalterAus = await p.evaluate(`(async () => { const h = ${hooks}; await OB.outboxStarten(h); await OB.outboxBereit();
-    return { ls: Object.keys(JSON.parse(localStorage.getItem("ausstand:schreiben"))).sort(), marke: localStorage.getItem("outbox:idb"), idb: await ${idbAlle}, migriertNochDa: !!localStorage.getItem("ausstand:schreiben:migriert") }; })()`);
+    return { ls: Object.keys(JSON.parse(localStorage.getItem("ausstand:schreiben"))).sort(), marke: localStorage.getItem("ausstand:outbox-idb"), idb: await ${idbAlle}, migriertNochDa: !!localStorage.getItem("ausstand:schreiben:migriert") }; })()`);
   console.log(JSON.stringify(aus, null, 1));
   await b.close(); srv.close();
 });
