@@ -172,7 +172,9 @@ describe("R3.3 P3 · sSet(state:dokumente, …, { dok }) → dokument_setzen", (
     const src = fs.readFileSync(path.resolve(__dirname, "../../lib/dokument/ablage.js"), "utf8");
     const sites = src.split("\n").filter((l) => /sSet\(DOKUMENTE_KEY/.test(l));
     expect(sites.length).toBe(23);   // R34 · 27.10.2026 : + kontrolleErfassen (la saisie de la Kontrolle), même forme
-    for (const l of sites) expect(l, l.trim()).toMatch(/sSet\(DOKUMENTE_KEY, setze\(liste, ([\w.]+)\), nurDok\(\1\)\);/);
-    expect(src).toMatch(/const nurDok = \(dok\) => \(\{ dok \}\);/);
+    // 28.10.2026 · R3.5.5 (EXT-25 Nachtrag2, Koordinator #34 18:50Z) : `nurDok` porte en plus la marque `ohneGeste`
+    // (naissance du planFolger, refusée → pas de file) ; le document reste nommé par nurDok, partout.
+    for (const l of sites) expect(l, l.trim()).toMatch(/sSet\(DOKUMENTE_KEY, setze\(liste, ([\w.]+)\), nurDok\(\1(, ohneGeste)?\)\);/);
+    expect(src).toMatch(/const nurDok = \(dok, ohneGeste = false\) => \(ohneGeste \? \{ dok, ohneGeste: true \} : \{ dok \}\);/);
   });
 });

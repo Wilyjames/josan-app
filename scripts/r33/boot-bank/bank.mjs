@@ -104,7 +104,9 @@ async function messen(drole, { blockieren = BLOCK, vorlauf = false } = {}) {
   const rest = new PgRest(db, nutzer);
   const browser = await chromium.launch({ args: ["--no-sandbox", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
   const istMa = drole === "mitarbeiter";
-  const ctx = await browser.newContext({ viewport: istMa ? { width: 400, height: 850 } : { width: 1600, height: 1000 }, serviceWorkers: "block" });
+  // R3.5.5 (EXT-25 Nachtrag, Staging-Boot-Messung « chefin, Handy, kalt ») : `--viewport 390x844` — Handy-Format für jede Rolle.
+  const vp = /^(\d+)x(\d+)$/.exec(String(arg("viewport", "")));
+  const ctx = await browser.newContext({ viewport: vp ? { width: Number(vp[1]), height: Number(vp[2]) } : istMa ? { width: 400, height: 850 } : { width: 1600, height: 1000 }, serviceWorkers: "block" });
   const page = await ctx.newPage();
   // P5 : longues tâches (> 50 ms) par vue — mesurées seulement avec --cpu N (ralenti comme Staging ×4).
   await page.addInitScript(() => { window.__lt = []; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__lt.push(Math.round(e.duration)); }).observe({ type: "longtask", buffered: true }); } catch { /* pas de longtask */ } });
