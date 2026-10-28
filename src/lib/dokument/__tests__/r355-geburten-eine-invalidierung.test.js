@@ -9,8 +9,8 @@
 //   ① planFolgen mit n ≥ 2 Geburten : genau EINE Invalidierung, NACH dem
 //     Durchgang (der Stand danach ist derselbe : alles ist geschrieben) ;
 //   ② ohne Durchgang : jede Schreibung invalidiert sofort, wie bisher ;
-//   ③ ein langer Durchgang hält eine Invalidierung höchstens
-//     BUENDEL_HOECHSTENS_MS zurück ; ein Fehler im Durchgang verliert sie nicht.
+//   ③ nur die Schreibungen DES Durchgangs warten (keine Uhr : eine Geburt
+//     dauert auf langsamem Netz > 2 s) ; andere sofort ; ein Fehler verliert nichts.
 //  DONNÉES INVENTÉES (Demo-Plan).
 // ============================================================
 import { describe, it, expect, beforeAll, afterEach, vi } from "vitest";
@@ -52,25 +52,25 @@ describe("R3.5.5 · Geburten : eine Invalidierung je Durchgang", () => {
     expect(dokAufrufe(spy) - vorher).toBe(1);
   });
 
-  it("③ langer Durchgang : höchstens BUENDEL_HOECHSTENS_MS zurückgehalten ; Fehler verliert nichts", async () => {
-    vi.useFakeTimers();
+  it("③ im Durchgang : fremde Schreibungen sofort ; die eigenen einmal am Ende, auch bei Fehler", async () => {
     const spy = vi.spyOn(queryClient, "invalidateQueries");
     let los; const warten = new Promise((r) => { los = r; });
     const p = ablageMod.dokumenteInvalidierungBuendeln(async () => {
-      await dokumentAblage.nachfuehren({ vorlage: "CHK-r355b", akte: "A-r355b", baustelle: "BS r355b", von: "Test" });
+      await dokumentAblage.nachfuehren({ vorlage: "CHK-r355b", akte: "A-r355b", baustelle: "BS r355b", von: "Test" }, { gebuendelt: true });
       await warten;
     });
-    await vi.advanceTimersByTimeAsync(0);
-    expect(dokAufrufe(spy)).toBe(0);
-    await vi.advanceTimersByTimeAsync(ablageMod.BUENDEL_HOECHSTENS_MS);
-    expect(dokAufrufe(spy)).toBe(1);
+    await new Promise((r) => setTimeout(r, 20));
+    expect(dokAufrufe(spy), "eigene Geburt : gemerkt").toBe(0);
+    await dokumentAblage.nachfuehren({ vorlage: "CHK-r355x", akte: "A-r355x", baustelle: "BS r355x", von: "Test" });
+    expect(dokAufrufe(spy), "fremde Schreibung : sofort").toBe(1);
     los(); await p;
-    expect(dokAufrufe(spy)).toBe(1);   // nichts mehr offen
+    expect(dokAufrufe(spy), "am Ende : die gemerkte").toBe(2);
     await expect(ablageMod.dokumenteInvalidierungBuendeln(async () => {
-      await dokumentAblage.nachfuehren({ vorlage: "CHK-r355c", akte: "A-r355c", baustelle: "BS r355c", von: "Test" });
+      await dokumentAblage.nachfuehren({ vorlage: "CHK-r355c", akte: "A-r355c", baustelle: "BS r355c", von: "Test" }, { gebuendelt: true });
       throw new Error("x");
     })).rejects.toThrow("x");
-    expect(dokAufrufe(spy)).toBe(2);
-    expect(ablageMod.BUENDEL_HOECHSTENS_MS).toBeLessThanOrEqual(1000);
+    expect(dokAufrufe(spy)).toBe(3);
+    const src = (await import("node:fs")).readFileSync(new URL("../planFolger.js", import.meta.url), "utf8");
+    expect(src).toMatch(/ablage\.nachfuehren\(auftrag, \{ gebuendelt: true \}\)/);
   });
 });

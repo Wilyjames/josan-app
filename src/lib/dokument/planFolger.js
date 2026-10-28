@@ -237,7 +237,7 @@ async function planFolgenDurchgang(data, { ablage, von = "Disposition" } = {}) {
         auftrag = { ...auftrag, von: stand.von || PLANFOLGER_VON_PLAN, am: stand.am || null, id };
       }
     }
-    const r = await ablage.nachfuehren(auftrag);
+    const r = await ablage.nachfuehren(auftrag, { gebuendelt: true });   // R3.5.5 : une invalidation par passage (planFolgen)
     if (p && r && !r.refus) {
       if (r.art === "unveraendert" || !r.dokument) pruefer = undefined;
       else p.gesehen(r.dokument);
