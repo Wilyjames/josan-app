@@ -15,7 +15,7 @@
 import { describe, it, expect } from "vitest";
 import { fahrzeugTageImMonat, fahrzeugKostenAnteilig, fahrzeugAnteilText } from "../kostenAnteil.js";
 import { kostenAusFuhrpark } from "../../statistik/hooks.js";
-import { kostenAusEreignissen } from "../../statistik/sammler.js";
+import { kostenAusEreignissen, kostenAusKraftstoff } from "../../statistik/sammler.js";
 import { rentabilitaetGesamt } from "../../statistik/firmenkosten.js";
 
 const fahrzeuge = [{ id: "fz2", kennzeichen: "MA-VT 2602", mitarbeiterId: "m09" },
@@ -99,5 +99,25 @@ describe("EXT-01 — die Rentabilität je Baustelle und Monat", () => {
   it("Σ Monate = Gesamt", () => {
     expect(Math.round((okt.summe.kosten + sep.summe.kosten) * 100) / 100).toBe(jahr.summe.kosten);
     expect(jahr.summe.kosten).toBe(719.99);
+  });
+});
+
+// Koordinator, 28.10 (PR #7, FRAGE 1) : « Eine Kraftstoff-Position mit `fahrzeugId`
+// ohne Baustelle wird ebenfalls nach Fahrzeugtagen verteilt … Eine Position ohne
+// `fahrzeugId` bleibt pauschal in der Umlage. »
+describe("EXT-01 — Flottenkraftstoff (FRAGE 1)", () => {
+  const fuelreq = { anfragen: [
+    { id: "bf1", fahrzeugId: "fz2", status: "angenommen", besonderheit: true, createdAt: "2026-10-21T09:00:00.000Z", betragFreigegeben: 31 },
+    { id: "bf2", status: "angenommen", besonderheit: true, createdAt: "2026-10-21T09:00:00.000Z", betragFreigegeben: 40 },
+  ] };
+  const pos = kostenAusKraftstoff(fuelreq);
+  it("die Kraftstoff-Position trägt das Fahrzeug der Anfrage", () => {
+    expect(pos.find((p) => p.quelleId === "bf1").fahrzeugId).toBe("fz2");
+  });
+  it("mit Fahrzeug : nach Fahrzeugtagen verteilt (A 5, B 1 von 31) ; ohne : pauschal", () => {
+    const g = fahrzeugKostenAnteilig(pos, { ...plan, einsaetze });
+    expect(g.filter((p) => p.quelleId === "bf1").map((p) => [p.baustelle, p.betrag])).toEqual([["A", 5], ["B", 1], [null, 25]]);
+    expect(g.filter((p) => p.quelleId === "bf2").map((p) => [p.baustelle, p.betrag])).toEqual([[null, 40]]);
+    expect(sum(g)).toBe(71);
   });
 });

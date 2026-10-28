@@ -38,12 +38,14 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { berlinTag } from "../../lib/dates.js";
-import { istGenehmigt } from "../kraftstoff/logic.js";
+import { istGenehmigt, anfrageZeitpunkt } from "../kraftstoff/logic.js";
 import { fahrzeugFuerMitarbeiterAm } from "./logic.js";
 
-/** Les sources de coût qui SONT un véhicule. Le carburant reste à sa règle
- *  (Wortlaut §64) tant que le Koordinator n'a pas dit autrement. */
-export const FAHRZEUG_KOSTEN_QUELLEN = ["fuhrpark_kosten", "fuhrpark_versicherung", "fuhrpark_ereignis"];
+/** Les sources de coût qui SONT un véhicule. Koordinator, 28.10 (FRAGE 1 du
+ *  PR #7) : « Eine Kraftstoff-Position mit `fahrzeugId` ohne Baustelle wird
+ *  ebenfalls nach Fahrzeugtagen verteilt » — le carburant SANS véhicule reste
+ *  pauschal (Wortlaut §64). */
+export const FAHRZEUG_KOSTEN_QUELLEN = ["fuhrpark_kosten", "fuhrpark_versicherung", "fuhrpark_ereignis", "kraftstoff_anfrage"];
 
 const OHNE = "";   // clé du jour planifié sans chantier connu
 
@@ -111,7 +113,7 @@ export function fahrzeugTageImMonat({ fahrzeugId, monat, einsaetze = [], fahrzeu
   // (3) Kraftstoff-Anfrage genehmigt qui nomme le véhicule et son chantier.
   for (const a of anfragen || []) {
     if (!a || a.fahrzeugId !== fahrzeugId || !istGenehmigt(a.status)) continue;
-    const t = isoTag(a.createdAt);
+    const t = isoTag(anfrageZeitpunkt(a));   // le jour de la Schicht, comme la position carburant (R3.4 K2)
     if (!imMonat(t)) continue;
     merke(t, bsName(a.schichtInfo && a.schichtInfo.baustelle));
   }
