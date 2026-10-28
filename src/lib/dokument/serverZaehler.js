@@ -5,7 +5,7 @@
 //  à CHAQUE démarrage `state:dokumente` en entier (8 245 Ko, 2,7 s → 8,0 s)
 //  pour un seul nombre ; le repos de chaque profil Disposition, c'était lui.
 //  Ici, le nombre vient de `dokumente_offene_pflicht_zaehlen()`
-//  (20261029160500 : la règle `offenePflicht`, sous la RLS de l'appelant).
+//  (20261029160600 : la règle `offenePflicht`, sous la RLS de l'appelant).
 //  `null` = « je ne sais pas » (porte absente, ligne illisible, refus,
 //  réseau) : l'appelant compte comme avant, sur le catalogue.
 // ============================================================

@@ -31,13 +31,13 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { weekEinsaetze } from "../../lib/woche.js";
-import { dokumentAblage, DOKUMENTE_QK } from "../../lib/dokument/ablage.js";
 import { postfachLesen, attentenAusPlan, deckung, postfachQuellen } from "./postfach.js";
 import { kaestenAusWochen } from "./postfachAdapter.js";
 import { schichtenAusWochen, erwartungenBilden } from "./postfachRadar.js";
 import { lnPostfachRepository, LN_POSTFACH_STAND_QK } from "./postfachRepository.js";
 import { registerRepository, REGISTER_QK } from "../datencenter/registerRepository.js";
 import { lnMenueQuellen } from "./menueQuellen.js";
+import { dokumenteKoepfe, DOKUMENTE_KOEPFE_QK } from "../../lib/dokument/koepfe.js";
 import { LN_ESKALATION_SCHWELLE } from "./managementRepository.js";
 
 /** Les Zeiger du registre documentaire (K1), sous le préfixe du registre :
@@ -91,7 +91,9 @@ export function postfachRechnen({
 // R3.4 · 28.10.2026 (perf boot) : `aktiv` false → rien n'est lu (le catalogue
 // entier, 8 Mo au boot-bank), chaque source reste `undefined` (non mesurée).
 export function useLnPostfachQuellen({ weeks = null, lnState = null, aktiv = true } = {}) {
-  const dokQ = useQuery({ queryKey: DOKUMENTE_QK, queryFn: () => dokumentAblage.liste(), enabled: aktiv });
+  // R3.4 · 28.10.2026 (perf boot) : les TÊTES des fiches (koepfe.js) — ce que
+  // ces sources lisent, sans le contenu (r34-ln-menue-koepfe).
+  const dokQ = useQuery({ queryKey: DOKUMENTE_KOEPFE_QK, queryFn: () => dokumenteKoepfe(), enabled: aktiv });
   const standQ = useQuery({ queryKey: LN_POSTFACH_STAND_QK, queryFn: () => lnPostfachRepository.stand(), enabled: aktiv });
   const zeigerQ = useQuery({ queryKey: LN_ZEIGER_QK, queryFn: () => registerRepository.zeiger(), enabled: aktiv });
   return useMemo(() => {
@@ -129,7 +131,7 @@ export function useLnPostfachQuellen({ weeks = null, lnState = null, aktiv = tru
 export function useLnMenueQuellen({ week = null, lnState = null, aktiv = true } = {}) {
   const wochen = useMemo(() => (week ? [week] : null), [week]);
   const postfach = useLnPostfachQuellen({ weeks: wochen, lnState, aktiv });
-  const dokQ = useQuery({ queryKey: DOKUMENTE_QK, queryFn: () => dokumentAblage.liste(), enabled: aktiv });
+  const dokQ = useQuery({ queryKey: DOKUMENTE_KOEPFE_QK, queryFn: () => dokumenteKoepfe(), enabled: aktiv });
   return useMemo(() => (aktiv ? lnMenueQuellen({
     postfach, dokumente: dokQ.data, lnState, schwelle: LN_ESKALATION_SCHWELLE,
   }) : {}), [aktiv, postfach, dokQ.data, lnState]);

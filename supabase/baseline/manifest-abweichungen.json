@@ -1503,9 +1503,13 @@
     "20261029160420": [
       "koerper:app_state_ma_dokumente(p_alt jsonb, p_neu jsonb, p_id text, p_name text)"
     ],
-    "20261029160500": [
+    "20261029160600": [
       "funktion:dokumente_offene_pflicht_zaehlen()",
       "koerper:dokumente_offene_pflicht_zaehlen()"
+    ],
+    "20261029160610": [
+      "funktion:dokumente_koepfe_lesen()",
+      "koerper:dokumente_koepfe_lesen()"
     ],
     "20261029160200": [
       "funktion:dokument_setzen(p_key text, p_dok text, p_version bigint)",

@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261029160500 · R3.4 PERF BOOT — LE BADGE DU MENU NE TIRE PLUS LE CATALOGUE.
+-- 20261029160600 · R3.4 PERF BOOT — LE BADGE DU MENU NE TIRE PLUS LE CATALOGUE.
 --
 -- MESURÉ (boot-bank, RTT 250 ms, 2 Mo/s, 28.10.2026) : pour CHAQUE profil de
 -- la Disposition, le repos arrive avec une seule requête — `state:dokumente`

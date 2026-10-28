@@ -1,5 +1,5 @@
 // ============================================================
-//  R3.4 · 28.10.2026 (perf boot) — 20261029160500 : le nombre du badge
+//  R3.4 · 28.10.2026 (perf boot) — 20261029160600 : le nombre du badge
 //  « Postfach », compté au serveur, est CELUI du client.
 //   ① sur un catalogue varié (pflicht vrai/faux/texte/nombre/objet,
 //     quittances avec et sans motif, feld ou label seuls, entrées nulles ou
@@ -66,7 +66,7 @@ beforeAll(async () => {
 }, 300000);
 afterAll(async () => { if (db) await db.close(); });
 
-describe("20261029160500 · dokumente_offene_pflicht_zaehlen", () => {
+describe("20261029160600 · dokumente_offene_pflicht_zaehlen", () => {
   it("③ ligne absente → NULL", async () => {
     await admin("delete from public.app_state where key = 'state:dokumente'");
     expect(await zaehlen(U.master)).toBeNull();
