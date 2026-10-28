@@ -12,12 +12,15 @@
 --   · ne retire QUE les ids nommés : la liste est recousue ici, en TEXTE (les
 --     fiches restantes gardent leur texte à l'octet), au compare-and-swap de la
 --     version lue ;
---   · pose `josan.dokumente_schrumpfen_erlaubt = 'ja'` (local) autour de SON
---     update, l'efface après ;
---   · PAPIERKORB (EXT-21) : si `public.papierkorb_ablegen(text, text, jsonb,
---     text)` existe, les fiches retirées y sont déposées AVANT l'update, dans
---     la même transaction (un échec du dépôt annule la suppression). Le
---     drapeau est déjà posé pendant l'appel : la corbeille peut le vérifier.
+--   · pose, autour de SON update seulement (local, effacés après) :
+--       `josan.dokumente_schrumpfen_erlaubt = 'ja'`  → la Notbremse (trg_19) laisse passer ;
+--       `josan.dokumente_entfernen = ["id", …]`      → les ids retirés ;
+--       `josan.papierkorb_grund = p_grund`            → le motif ;
+--   · PAPIERKORB (EXT-21, #30, 12:23Z) : `trg_93_dokumente_papierkorb` (AFTER,
+--     SECURITY DEFINER, avant trg_95) lit `josan.dokumente_entfernen` et
+--     `josan.papierkorb_grund` et dépose ces fiches (texte à l'octet, ligne du
+--     miroir) dans la même transaction. Cette RPC n'appelle PAS
+--     `papierkorb_ablegen` (service_role seul : l'appel lèverait 42501).
 --   Rend { ok, version, entfernt } ou { ok: false, grund: 'kollision' }.
 -- Rejouable : create or replace. ROLLBACK :
 --   drop function if exists public.dokumente_entfernen(text, text[], bigint, text);
@@ -35,7 +38,6 @@ declare
   v_alt  text;
   v_neu  text;
   v_weg  text[];
-  v_daten jsonb;
   v_ver  bigint;
 begin
   if p_key is null or p_key not in ('state:dokumente', 'demo:state:dokumente') then
@@ -55,22 +57,22 @@ begin
     raise exception 'dokumente_entfernen : la clé ne porte pas une liste' using errcode = '22023';
   end if;
   select '[' || coalesce(string_agg(e::text, ',' order by o) filter (where not coalesce(json_typeof(e) = 'object' and (e ->> 'id') = any (v_ids), false)), '') || ']',
-         coalesce(array_agg(distinct e ->> 'id') filter (where coalesce(json_typeof(e) = 'object' and (e ->> 'id') = any (v_ids), false)), '{}'),
-         coalesce(jsonb_agg(e::jsonb order by o) filter (where coalesce(json_typeof(e) = 'object' and (e ->> 'id') = any (v_ids), false)), '[]'::jsonb)
-    into v_neu, v_weg, v_daten
+         coalesce(array_agg(distinct e ->> 'id') filter (where coalesce(json_typeof(e) = 'object' and (e ->> 'id') = any (v_ids), false)), '{}')
+    into v_neu, v_weg
     from json_array_elements(v_alt::json) with ordinality t(e, o);
   if coalesce(array_length(v_weg, 1), 0) = 0 then
     return jsonb_build_object('ok', true, 'version', p_version, 'entfernt', '[]'::jsonb);
   end if;
   perform set_config('josan.dokumente_schrumpfen_erlaubt', 'ja', true);
-  if to_regprocedure('public.papierkorb_ablegen(text,text,jsonb,text)') is not null then
-    execute 'select public.papierkorb_ablegen($1, $2, $3, $4)' using 'dokumente', p_key, v_daten, p_grund;
-  end if;
+  perform set_config('josan.dokumente_entfernen', to_json(v_weg)::text, true);
+  perform set_config('josan.papierkorb_grund', coalesce(p_grund, ''), true);
   update public.app_state a
      set value = v_neu, version = p_version + 1, updated_at = now()
    where a.key = p_key and a.version = p_version
   returning a.version into v_ver;
   perform set_config('josan.dokumente_schrumpfen_erlaubt', '', true);
+  perform set_config('josan.dokumente_entfernen', '', true);
+  perform set_config('josan.papierkorb_grund', '', true);
   if v_ver is null then
     raise exception 'dokumente_entfernen : la ligne a bougé pendant la suppression' using errcode = '40001';
   end if;
