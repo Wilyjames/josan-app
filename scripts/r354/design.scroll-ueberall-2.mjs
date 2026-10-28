@@ -189,9 +189,15 @@ function telefonEnde() {
   for (const e of wurzel.querySelectorAll("*")) { if (e.closest("[aria-hidden=true],.mobbar-platz") || fest(e)) continue; const q = e.getBoundingClientRect(); if (q.height > 0 && q.width > 0 && q.bottom > unten && q.top < r.bottom + 400 && frei(e, q)) unten = q.bottom; }
   const punkte = [[r.left + r.width / 2, (r.top + r.bottom) / 2], [r.left + 6, r.bottom - 3], [r.right - 6, r.bottom - 3]];
   const treffer = punkte.map(([x, y]) => { const h = document.elementFromPoint(Math.max(1, Math.min(innerWidth - 1, x)), Math.max(1, Math.min(innerHeight - 1, y)));
-    return !h ? "nichts" : zeile.contains(h) ? "" : (h.tagName.toLowerCase() + "." + String(h.className).trim().split(/\s+/).slice(0, 2).join(".") + (h.dataset.anker ? `[${h.dataset.anker}]` : "")); });
+    // verdeckt heißt : ein FEST stehendes Element (Fußleiste, J-Knopf, Leisten, Toasts) liegt darüber
+    return !h ? "nichts" : (zeile.contains(h) || !fest(h)) ? "" : (h.tagName.toLowerCase() + "." + String(h.className).trim().split(/\s+/).slice(0, 2).join(".") + (h.dataset.anker ? `[${h.dataset.anker}]` : "")); });
   const name = zeile.tagName.toLowerCase() + "." + String(zeile.className).trim().split(/\s+/).slice(0, 2).join(".");
-  return { name, abstand: Math.round(oben - unten), verdeckt: treffer.filter(Boolean), amEnde: Math.ceil(scrollY + innerHeight) >= document.scrollingElement.scrollHeight - 4 };
+  // der Außenabstand des tiefsten Kastens (die Karte) ist Layout, kein Puffer : er zählt nicht mit
+  let rand = 0; let tief = null;
+  for (const e of wurzel.querySelectorAll("*")) { if (e.closest("[aria-hidden=true],.mobbar-platz") || fest(e)) continue; const q = e.getBoundingClientRect(); if (q.height > 0 && Math.abs(q.bottom - unten) < 1) { tief = e; break; } }
+  for (let a = tief; a && a !== wurzel; a = a.parentElement) rand = Math.max(rand, parseFloat(getComputedStyle(a).marginBottom) || 0);
+  const scrollt = document.scrollingElement.scrollHeight > innerHeight + 2;
+  return { name, abstand: Math.round(oben - unten - rand), scrollt, verdeckt: treffer.filter(Boolean), amEnde: Math.ceil(scrollY + innerHeight) >= document.scrollingElement.scrollHeight - 4 };
 }
 
 async function telefonPruefen(page, vp) {
@@ -203,7 +209,8 @@ async function telefonPruefen(page, vp) {
   if (t.fehlt) return [];
   const aus = [];
   if (t.verdeckt.length) aus.push(`letzte Zeile ${t.name} am Ende verdeckt von ${[...new Set(t.verdeckt)].join(", ")}`);
-  if (t.abstand > 8) aus.push(`unter der letzten Zeile ${t.name} ${t.abstand} px bis zur Fußleiste (höchstens 8)`);
+  if (!t.amEnde) aus.push(`Seitenende am Telefon nicht erreicht (letzte Zeile ${t.name})`);
+  if (t.scrollt && t.abstand > 8) aus.push(`unter der letzten Zeile ${t.name} ${t.abstand} px bis zur Fußleiste (höchstens 8)`);
   if (t.abstand < -1) aus.push(`letzte Zeile ${t.name} reicht ${-t.abstand} px unter die Fußleiste`);
   return aus;
 }
