@@ -1,0 +1,986 @@
+{
+ "basis": "2168e92e2",
+ "kopf": "a61ed2ae9",
+ "datum": "2026-10-28T09:44:25.704Z",
+ "wochen": 8,
+ "basisMigrationen": 301,
+ "welt": {
+  "ma": 120,
+  "ma0": "Jonas Weber",
+  "schluessel": 169,
+  "wochen": 3,
+  "wochenTabellen": 3
+ },
+ "spiegelSchalterNachSeed": null,
+ "paritaetVor": {
+  "n": 0,
+  "wo": []
+ },
+ "migrationen": [
+  {
+   "f": "20261029170100_r35_akte_server_bindung.sql",
+   "ok": true,
+   "ms": 1,
+   "schema": 0,
+   "zweitOk": true,
+   "zweitMs": 1,
+   "noopSchema": [],
+   "noopDaten": [],
+   "nurZeitstempel": [],
+   "noop": true
+  },
+  {
+   "f": "20261029170200_r35_akte_gruppe_waechst.sql",
+   "ok": true,
+   "ms": 1,
+   "schema": 0,
+   "zweitOk": true,
+   "zweitMs": 1,
+   "noopSchema": [],
+   "noopDaten": [],
+   "nurZeitstempel": [],
+   "noop": true
+  },
+  {
+   "f": "20261029180200_r35_material_code_eindeutig.sql",
+   "ok": true,
+   "ms": 3,
+   "schema": 7,
+   "zweitOk": true,
+   "zweitMs": 3,
+   "noopSchema": [],
+   "noopDaten": [],
+   "nurZeitstempel": [],
+   "noop": true
+  },
+  {
+   "f": "20261029180300_r35_qm_standard_alle_ansichten.sql",
+   "ok": true,
+   "ms": 1,
+   "schema": 0,
+   "zweitOk": true,
+   "zweitMs": 1,
+   "noopSchema": [],
+   "noopDaten": [],
+   "nurZeitstempel": [],
+   "noop": true
+  },
+  {
+   "f": "20261029180400_r35_verlauf_je_domaene.sql",
+   "ok": true,
+   "ms": 7,
+   "schema": 14,
+   "zweitOk": true,
+   "zweitMs": 5,
+   "noopSchema": [],
+   "noopDaten": [],
+   "nurZeitstempel": [
+    "tabellen_klassen"
+   ],
+   "noop": true
+  },
+  {
+   "f": "20261029180500_r35_dispo_projektion.sql",
+   "ok": true,
+   "ms": 16,
+   "schema": 14,
+   "zweitOk": true,
+   "zweitMs": 8,
+   "noopSchema": [],
+   "noopDaten": [],
+   "nurZeitstempel": [],
+   "noop": true
+  },
+  {
+   "f": "20261029180600_r35_ma_nur_eigene_zeilen.sql",
+   "ok": true,
+   "ms": 14,
+   "schema": 49,
+   "zweitOk": true,
+   "zweitMs": 14,
+   "noopSchema": [],
+   "noopDaten": [],
+   "nurZeitstempel": [],
+   "noop": true
+  },
+  {
+   "f": "20261029180700_r35_ma_fahrgemeinschaft_nachzug.sql",
+   "ok": true,
+   "ms": 4,
+   "schema": 9,
+   "zweitOk": true,
+   "zweitMs": 4,
+   "noopSchema": [],
+   "noopDaten": [],
+   "nurZeitstempel": [],
+   "noop": true
+  },
+  {
+   "f": "20261029180800_r35_ma_konto_ohne_dispo_marke.sql",
+   "ok": true,
+   "ms": 2,
+   "schema": 4,
+   "zweitOk": true,
+   "zweitMs": 3,
+   "noopSchema": [],
+   "noopDaten": [],
+   "nurZeitstempel": [],
+   "noop": true
+  },
+  {
+   "f": "20261029180900_r35_stammdaten_import_recht.sql",
+   "ok": true,
+   "ms": 2,
+   "schema": 0,
+   "zweitOk": true,
+   "zweitMs": 2,
+   "noopSchema": [],
+   "noopDaten": [],
+   "nurZeitstempel": [],
+   "noop": true
+  },
+  {
+   "f": "20261029181000_r35_email_nur_verwaltung.sql",
+   "ok": true,
+   "ms": 2,
+   "schema": 1,
+   "zweitOk": true,
+   "zweitMs": 2,
+   "noopSchema": [],
+   "noopDaten": [],
+   "nurZeitstempel": [],
+   "noop": true
+  },
+  {
+   "f": "20261029190000_r35_kvs_monatsabschluss.sql",
+   "ok": true,
+   "ms": 6,
+   "schema": 8,
+   "zweitOk": true,
+   "zweitMs": 5,
+   "noopSchema": [],
+   "noopDaten": [],
+   "nurZeitstempel": [],
+   "noop": true
+  },
+  {
+   "f": "20261030030100_ext03_auditmappen_in_der_schreibmatrix.sql",
+   "ok": true,
+   "ms": 1,
+   "schema": 0,
+   "zweitOk": true,
+   "zweitMs": 1,
+   "noopSchema": [],
+   "noopDaten": [],
+   "nurZeitstempel": [],
+   "noop": true
+  },
+  {
+   "f": "20261030030200_ext03_dokumente_teilrecht_je_tuer.sql",
+   "ok": true,
+   "ms": 1,
+   "schema": 0,
+   "zweitOk": true,
+   "zweitMs": 1,
+   "noopSchema": [],
+   "noopDaten": [],
+   "nurZeitstempel": [],
+   "noop": true
+  },
+  {
+   "f": "20261030030300_ext03_dokumente_wache_nur_geaenderte.sql",
+   "ok": true,
+   "ms": 4,
+   "schema": 4,
+   "zweitOk": true,
+   "zweitMs": 4,
+   "noopSchema": [],
+   "noopDaten": [],
+   "nurZeitstempel": [],
+   "noop": true
+  },
+  {
+   "f": "20261030040000_ext04_realtime_kanaele.sql",
+   "ok": true,
+   "ms": 3,
+   "schema": 5,
+   "zweitOk": true,
+   "zweitMs": 4,
+   "noopSchema": [],
+   "noopDaten": [],
+   "nurZeitstempel": [],
+   "noop": true
+  },
+  {
+   "f": "20261030050000_ext05_rechnung_rpcs_nur_server.sql",
+   "ok": true,
+   "ms": 3,
+   "schema": 4,
+   "zweitOk": true,
+   "zweitMs": 3,
+   "noopSchema": [],
+   "noopDaten": [],
+   "nurZeitstempel": [],
+   "noop": true
+  },
+  {
+   "f": "20261030130000_ext13_kv_lesen_einmal_zusammensetzen.sql",
+   "ok": true,
+   "ms": 4,
+   "schema": 7,
+   "zweitOk": true,
+   "zweitMs": 4,
+   "noopSchema": [],
+   "noopDaten": [],
+   "nurZeitstempel": [],
+   "noop": true
+  },
+  {
+   "f": "20261030130100_ext13_kv_lesen_merken.sql",
+   "ok": true,
+   "ms": 8,
+   "schema": 19,
+   "zweitOk": true,
+   "zweitMs": 4,
+   "noopSchema": [],
+   "noopDaten": [],
+   "nurZeitstempel": [
+    "tabellen_klassen"
+   ],
+   "noop": true
+  },
+  {
+   "f": "20261030130200_ext13_kv_lese_messen.sql",
+   "ok": true,
+   "ms": 3,
+   "schema": 4,
+   "zweitOk": true,
+   "zweitMs": 3,
+   "noopSchema": [],
+   "noopDaten": [],
+   "nurZeitstempel": [],
+   "noop": true
+  },
+  {
+   "f": "20261030130300_ext13_ma_sitzung_rollen_einmal.sql",
+   "ok": true,
+   "ms": 2,
+   "schema": 1,
+   "zweitOk": true,
+   "zweitMs": 2,
+   "noopSchema": [],
+   "noopDaten": [],
+   "nurZeitstempel": [],
+   "noop": true
+  },
+  {
+   "f": "20261030130400_ext13_ma_teil_merken.sql",
+   "ok": true,
+   "ms": 9,
+   "schema": 23,
+   "zweitOk": true,
+   "zweitMs": 5,
+   "noopSchema": [],
+   "noopDaten": [],
+   "nurZeitstempel": [
+    "tabellen_klassen"
+   ],
+   "noop": true
+  }
+ ],
+ "pruefungen": {
+  "neueTabellen": [
+   {
+    "tabelle": "kv_lese_teil",
+    "rls": true,
+    "force": false,
+    "policies": 0,
+    "auth_select": false,
+    "anon_select": false
+   },
+   {
+    "tabelle": "kv_lese_wert",
+    "rls": true,
+    "force": false,
+    "policies": 0,
+    "auth_select": false,
+    "anon_select": false
+   },
+   {
+    "tabelle": "verlauf_domaene_recht",
+    "rls": true,
+    "force": false,
+    "policies": 1,
+    "auth_select": true,
+    "anon_select": false
+   }
+  ],
+  "rlsAusAufNeuen": [],
+  "kvLeseTeil": {
+   "tabelle": "kv_lese_teil",
+   "rls": true,
+   "force": false,
+   "policies": 0,
+   "auth_select": false,
+   "anon_select": false
+  },
+  "kvLeseTeilZugriff": [
+   {
+    "proname": "kvl_eigen_teil",
+    "prosecdef": true
+   }
+  ],
+  "trigger": [
+   {
+    "tgname": "trg_90_app_state_signal",
+    "before": false,
+    "je_zeile": true
+   },
+   {
+    "tgname": "trg_95_kv_spiegel",
+    "before": false,
+    "je_zeile": true
+   },
+   {
+    "tgname": "trg_95_kv_spiegel_weg",
+    "before": false,
+    "je_zeile": true
+   },
+   {
+    "tgname": "trg_96_kv_dateien_stand",
+    "before": false,
+    "je_zeile": true
+   },
+   {
+    "tgname": "trg_96_kv_dateien_stand_weg",
+    "before": false,
+    "je_zeile": true
+   },
+   {
+    "tgname": "trg_96_kv_lese_form",
+    "before": false,
+    "je_zeile": true
+   },
+   {
+    "tgname": "trg_96_kv_lese_form_weg",
+    "before": false,
+    "je_zeile": true
+   },
+   {
+    "tgname": "trg_97_archiv_marken",
+    "before": false,
+    "je_zeile": true
+   },
+   {
+    "tgname": "trg_97_archiv_marken_weg",
+    "before": false,
+    "je_zeile": true
+   },
+   {
+    "tgname": "trg_97_chatindex_folgen",
+    "before": false,
+    "je_zeile": true
+   },
+   {
+    "tgname": "trg_98_realtime_kanal_melden",
+    "before": false,
+    "je_zeile": true
+   }
+  ],
+  "trg98NachTrg95": true,
+  "realtimeOhneSchema": {
+   "schemaDa": false,
+   "policy": 0,
+   "funktion": true,
+   "trigger": true,
+   "schreibenChat": true
+  },
+  "rechnungRpc": [
+   {
+    "sig": "rechnung_nr_zuordnen(uuid,uuid,text)",
+    "auth": false,
+    "anon": false,
+    "service": true
+   },
+   {
+    "sig": "rechnung_vorschlag_generieren(uuid,text)",
+    "auth": false,
+    "anon": false,
+    "service": true
+   },
+   {
+    "sig": "rechnung_zeitraum_zuordnen(uuid,date,date,text)",
+    "auth": false,
+    "anon": false,
+    "service": true
+   },
+   {
+    "sig": "rechnung_zuordnen(uuid,uuid,numeric,text)",
+    "auth": false,
+    "anon": false,
+    "service": true
+   },
+   {
+    "sig": "rechnung_zuordnung_bestaetigen(uuid,text)",
+    "auth": false,
+    "anon": false,
+    "service": true
+   }
+  ],
+  "monatsabschluss": {
+   "schalter": "(nicht gesetzt = AUS)",
+   "registriert": 1,
+   "zeilen": 0,
+   "zeilenVor": 0,
+   "zeilenMitDaten": 0
+  },
+  "medizinischHelfer": [
+   {
+    "fn": "app_state_verwaltung_medizinisch",
+    "key": "state:verwaltung",
+    "rolle": "statistiker",
+    "ids": 34
+   },
+   {
+    "fn": "app_state_verwaltung_medizinisch",
+    "key": "state:verwaltung",
+    "rolle": "kraftstoff",
+    "ids": 34
+   },
+   {
+    "fn": "app_state_verwaltung_medizinisch",
+    "key": "state:verwaltung",
+    "rolle": "fuhrpark",
+    "ids": 34
+   },
+   {
+    "fn": "app_state_verwaltung_medizinisch",
+    "key": "state:verwaltung",
+    "rolle": "material",
+    "ids": 34
+   },
+   {
+    "fn": "app_state_verwaltung_medizinisch",
+    "key": "state:verwaltung",
+    "rolle": "lnb",
+    "ids": 34
+   },
+   {
+    "fn": "app_state_verwaltung_medizinisch",
+    "key": "state:verwaltung",
+    "rolle": "projektmanager",
+    "ids": 34
+   },
+   {
+    "fn": "app_state_verwaltung_medizinisch",
+    "key": "state:verwaltung",
+    "rolle": "unterkunft",
+    "ids": 34
+   },
+   {
+    "fn": "app_state_verwaltung_medizinisch",
+    "key": "state:verwaltung",
+    "rolle": "fahrgemeinschaft",
+    "ids": 34
+   },
+   {
+    "fn": "app_state_verwaltung_medizinisch",
+    "key": "state:verwaltung",
+    "rolle": "mitarbeiter",
+    "ids": 34
+   },
+   {
+    "fn": "app_state_akte_medizinisch",
+    "key": "state:personalakte",
+    "rolle": "teamleiter",
+    "ids": 34
+   },
+   {
+    "fn": "app_state_akte_medizinisch",
+    "key": "state:personalakte",
+    "rolle": "einsatzleiter",
+    "ids": 34
+   },
+   {
+    "fn": "app_state_akte_medizinisch",
+    "key": "state:personalakte",
+    "rolle": "statistiker",
+    "ids": 34
+   },
+   {
+    "fn": "app_state_akte_medizinisch",
+    "key": "state:personalakte",
+    "rolle": "kraftstoff",
+    "ids": 34
+   },
+   {
+    "fn": "app_state_akte_medizinisch",
+    "key": "state:personalakte",
+    "rolle": "fuhrpark",
+    "ids": 34
+   },
+   {
+    "fn": "app_state_akte_medizinisch",
+    "key": "state:personalakte",
+    "rolle": "lohn",
+    "ids": 34
+   },
+   {
+    "fn": "app_state_akte_medizinisch",
+    "key": "state:personalakte",
+    "rolle": "material",
+    "ids": 34
+   },
+   {
+    "fn": "app_state_akte_medizinisch",
+    "key": "state:personalakte",
+    "rolle": "lnb",
+    "ids": 34
+   },
+   {
+    "fn": "app_state_akte_medizinisch",
+    "key": "state:personalakte",
+    "rolle": "projektmanager",
+    "ids": 34
+   },
+   {
+    "fn": "app_state_akte_medizinisch",
+    "key": "state:personalakte",
+    "rolle": "unterkunft",
+    "ids": 34
+   },
+   {
+    "fn": "app_state_akte_medizinisch",
+    "key": "state:personalakte",
+    "rolle": "fahrgemeinschaft",
+    "ids": 34
+   },
+   {
+    "fn": "app_state_akte_medizinisch",
+    "key": "state:personalakte",
+    "rolle": "qm",
+    "ids": 34
+   },
+   {
+    "fn": "app_state_akte_medizinisch",
+    "key": "state:personalakte",
+    "rolle": "mitarbeiter",
+    "ids": 34
+   }
+  ],
+  "medizinischRufer": [
+   {
+    "proname": "app_state_eigen_ohne",
+    "prosecdef": true
+   }
+  ]
+ },
+ "paritaetNach": {
+  "n": 0,
+  "wo": []
+ },
+ "paritaetDomaenen": 54,
+ "paritaetMonatsabschluss": {
+  "an": false,
+  "r": {
+   "domaene": "monatsabschluss",
+   "paritaet": {
+    "kv": 2,
+    "fehlt": 2,
+    "tabelle": 0,
+    "unlesbar": 0,
+    "abweichend": 0,
+    "fehler_24h": 0,
+    "ueberzaehlig": 0
+   },
+   "angewendet": false,
+   "schluessel_gelesen": 0,
+   "schluessel_unlesbar": 0
+  }
+ },
+ "neuOffen": [
+  {
+   "rolle": "master",
+   "art": "tab-neu",
+   "key": "verlauf_domaene_recht",
+   "feld": "zeilen"
+  },
+  {
+   "rolle": "chefin",
+   "art": "tab-neu",
+   "key": "verlauf_domaene_recht",
+   "feld": "zeilen"
+  },
+  {
+   "rolle": "teamleiter",
+   "art": "kv",
+   "key": "app:stammdaten",
+   "feld": "S"
+  },
+  {
+   "rolle": "teamleiter",
+   "art": "kv",
+   "key": "state:akten",
+   "feld": "S"
+  },
+  {
+   "rolle": "teamleiter",
+   "art": "kv",
+   "key": "state:akten",
+   "feld": "schreibt"
+  },
+  {
+   "rolle": "teamleiter",
+   "art": "tab-neu",
+   "key": "verlauf_domaene_recht",
+   "feld": "zeilen"
+  },
+  {
+   "rolle": "einsatzleiter",
+   "art": "tab-neu",
+   "key": "verlauf_domaene_recht",
+   "feld": "zeilen"
+  },
+  {
+   "rolle": "statistiker",
+   "art": "tab-neu",
+   "key": "verlauf_domaene_recht",
+   "feld": "zeilen"
+  },
+  {
+   "rolle": "kraftstoff",
+   "art": "kv",
+   "key": "state:akten",
+   "feld": "S"
+  },
+  {
+   "rolle": "kraftstoff",
+   "art": "kv",
+   "key": "state:akten",
+   "feld": "schreibt"
+  },
+  {
+   "rolle": "kraftstoff",
+   "art": "tab-neu",
+   "key": "verlauf_domaene_recht",
+   "feld": "zeilen"
+  },
+  {
+   "rolle": "fuhrpark",
+   "art": "kv",
+   "key": "state:akten",
+   "feld": "S"
+  },
+  {
+   "rolle": "fuhrpark",
+   "art": "kv",
+   "key": "state:akten",
+   "feld": "schreibt"
+  },
+  {
+   "rolle": "fuhrpark",
+   "art": "tab-neu",
+   "key": "verlauf_domaene_recht",
+   "feld": "zeilen"
+  },
+  {
+   "rolle": "verwaltung",
+   "art": "kv",
+   "key": "state:akten",
+   "feld": "S"
+  },
+  {
+   "rolle": "verwaltung",
+   "art": "kv",
+   "key": "state:akten",
+   "feld": "schreibt"
+  },
+  {
+   "rolle": "verwaltung",
+   "art": "tab-neu",
+   "key": "verlauf_domaene_recht",
+   "feld": "zeilen"
+  },
+  {
+   "rolle": "lohn",
+   "art": "kv",
+   "key": "state:akten",
+   "feld": "S"
+  },
+  {
+   "rolle": "lohn",
+   "art": "kv",
+   "key": "state:akten",
+   "feld": "schreibt"
+  },
+  {
+   "rolle": "lohn",
+   "art": "tab-neu",
+   "key": "verlauf_domaene_recht",
+   "feld": "zeilen"
+  },
+  {
+   "rolle": "material",
+   "art": "tab-neu",
+   "key": "verlauf_domaene_recht",
+   "feld": "zeilen"
+  },
+  {
+   "rolle": "lnb",
+   "art": "kv",
+   "key": "state:akten",
+   "feld": "S"
+  },
+  {
+   "rolle": "lnb",
+   "art": "kv",
+   "key": "state:akten",
+   "feld": "schreibt"
+  },
+  {
+   "rolle": "lnb",
+   "art": "tab-neu",
+   "key": "verlauf_domaene_recht",
+   "feld": "zeilen"
+  },
+  {
+   "rolle": "projektmanager",
+   "art": "tab-neu",
+   "key": "verlauf_domaene_recht",
+   "feld": "zeilen"
+  },
+  {
+   "rolle": "unterkunft",
+   "art": "kv",
+   "key": "state:akten",
+   "feld": "S"
+  },
+  {
+   "rolle": "unterkunft",
+   "art": "kv",
+   "key": "state:akten",
+   "feld": "schreibt"
+  },
+  {
+   "rolle": "unterkunft",
+   "art": "tab-neu",
+   "key": "verlauf_domaene_recht",
+   "feld": "zeilen"
+  },
+  {
+   "rolle": "fahrgemeinschaft",
+   "art": "kv",
+   "key": "state:akten",
+   "feld": "S"
+  },
+  {
+   "rolle": "fahrgemeinschaft",
+   "art": "kv",
+   "key": "state:akten",
+   "feld": "schreibt"
+  },
+  {
+   "rolle": "fahrgemeinschaft",
+   "art": "tab-neu",
+   "key": "verlauf_domaene_recht",
+   "feld": "zeilen"
+  },
+  {
+   "rolle": "qm",
+   "art": "tab-neu",
+   "key": "verlauf_domaene_recht",
+   "feld": "zeilen"
+  },
+  {
+   "rolle": "mitarbeiter",
+   "art": "tab-neu",
+   "key": "verlauf_domaene_recht",
+   "feld": "zeilen"
+  }
+ ],
+ "neuZu": [
+  "teamleiter state:auditmappen S",
+  "teamleiter state:auditmappen schreibt",
+  "teamleiter state:fuhrpark L",
+  "einsatzleiter state:auditmappen S",
+  "einsatzleiter state:auditmappen schreibt",
+  "statistiker state:auditmappen S",
+  "statistiker state:auditmappen schreibt",
+  "statistiker state:fuhrpark L",
+  "statistiker state:notation L",
+  "statistiker state:verwaltung L",
+  "kraftstoff state:auditmappen S",
+  "kraftstoff state:auditmappen schreibt",
+  "kraftstoff state:notation L",
+  "kraftstoff state:verwaltung L",
+  "fuhrpark state:auditmappen S",
+  "fuhrpark state:auditmappen schreibt",
+  "fuhrpark state:notation L",
+  "fuhrpark state:verwaltung L",
+  "verwaltung state:auditmappen S",
+  "verwaltung state:auditmappen schreibt",
+  "verwaltung state:notation L",
+  "lohn state:auditmappen S",
+  "lohn state:auditmappen schreibt",
+  "material state:auditmappen S",
+  "material state:auditmappen schreibt",
+  "material state:fuhrpark L",
+  "material state:notation L",
+  "material state:verwaltung L",
+  "lnb state:auditmappen S",
+  "lnb state:auditmappen schreibt",
+  "lnb state:fuhrpark L",
+  "lnb state:notation L",
+  "lnb state:verwaltung L",
+  "projektmanager state:auditmappen S",
+  "projektmanager state:auditmappen schreibt",
+  "projektmanager state:fuhrpark L",
+  "projektmanager state:notation L",
+  "projektmanager state:verwaltung L",
+  "unterkunft state:auditmappen S",
+  "unterkunft state:auditmappen schreibt",
+  "unterkunft state:fuhrpark L",
+  "unterkunft state:notation L",
+  "unterkunft state:verwaltung L",
+  "fahrgemeinschaft state:auditmappen S",
+  "fahrgemeinschaft state:auditmappen schreibt",
+  "fahrgemeinschaft state:notation L",
+  "fahrgemeinschaft state:verwaltung L",
+  "mitarbeiter chat:konv:a_einsatzleitung_tobias-reim L",
+  "mitarbeiter chat:konv:a_einsatzleitung_tobias-reim S",
+  "mitarbeiter chat:konv:a_einsatzleitung_tobias-reim schreibt",
+  "mitarbeiter chat:konv:d_s_23-11-29-11-26_b2_t5_camille-perrin__oliver-grant L",
+  "mitarbeiter chat:konv:d_s_23-11-29-11-26_b2_t5_camille-perrin__oliver-grant S",
+  "mitarbeiter chat:konv:d_s_23-11-29-11-26_b2_t5_camille-perrin__oliver-grant schreibt",
+  "mitarbeiter chat:konv:d_s_23-11-29-11-26_b7_t3_kamil-nowak__stefan-huber L",
+  "mitarbeiter chat:konv:d_s_23-11-29-11-26_b7_t3_kamil-nowak__stefan-huber S",
+  "mitarbeiter chat:konv:d_s_23-11-29-11-26_b7_t3_kamil-nowak__stefan-huber schreibt",
+  "mitarbeiter chat:konv:d_s_23-11-29-11-26_b7_t4_kamil-nowak__stefan-huber L",
+  "mitarbeiter chat:konv:d_s_23-11-29-11-26_b7_t4_kamil-nowak__stefan-huber S",
+  "mitarbeiter chat:konv:d_s_23-11-29-11-26_b7_t4_kamil-nowak__stefan-huber schreibt",
+  "mitarbeiter chat:konv:d_s__b2_t2_camille-perrin__lukas-brandt L",
+  "mitarbeiter chat:konv:d_s__b2_t2_camille-perrin__lukas-brandt S",
+  "mitarbeiter chat:konv:d_s__b2_t2_camille-perrin__lukas-brandt schreibt",
+  "mitarbeiter chat:konv:s_23-11-29-11-26_b14_t3 L",
+  "mitarbeiter chat:konv:s_23-11-29-11-26_b14_t3 S",
+  "mitarbeiter chat:konv:s_23-11-29-11-26_b14_t3 schreibt",
+  "mitarbeiter chat:konv:s_23-11-29-11-26_b14_t4 L",
+  "mitarbeiter chat:konv:s_23-11-29-11-26_b14_t4 S",
+  "mitarbeiter chat:konv:s_23-11-29-11-26_b14_t4 schreibt",
+  "mitarbeiter chat:konv:s_23-11-29-11-26_b2_t5 L",
+  "mitarbeiter chat:konv:s_23-11-29-11-26_b2_t5 S",
+  "mitarbeiter chat:konv:s_23-11-29-11-26_b2_t5 schreibt",
+  "mitarbeiter chat:konv:s_23-11-29-11-26_b7_t3 L",
+  "mitarbeiter chat:konv:s_23-11-29-11-26_b7_t3 S",
+  "mitarbeiter chat:konv:s_23-11-29-11-26_b7_t3 schreibt",
+  "mitarbeiter chat:konv:s_23-11-29-11-26_b7_t4 L",
+  "mitarbeiter chat:konv:s_23-11-29-11-26_b7_t4 S",
+  "mitarbeiter chat:konv:s_23-11-29-11-26_b7_t4 schreibt",
+  "mitarbeiter chat:konv:s__b2_t0 L",
+  "mitarbeiter chat:konv:s__b2_t0 S",
+  "mitarbeiter chat:konv:s__b2_t0 schreibt",
+  "mitarbeiter chat:konv:s__b2_t2 L",
+  "mitarbeiter chat:konv:s__b2_t2 S",
+  "mitarbeiter chat:konv:s__b2_t2 schreibt",
+  "mitarbeiter chat:konv:s__b4_t2 L",
+  "mitarbeiter chat:konv:s__b4_t2 S",
+  "mitarbeiter chat:konv:s__b4_t2 schreibt",
+  "mitarbeiter plan:week:07.12-13.12.26 L",
+  "mitarbeiter plan:week:07.12-13.12.26 S",
+  "mitarbeiter plan:week:07.12-13.12.26 schreibt",
+  "mitarbeiter state:anwesen L",
+  "mitarbeiter state:anwesen S",
+  "mitarbeiter state:anwesen schreibt",
+  "mitarbeiter state:fahrgemeinschaft L",
+  "mitarbeiter state:fahrgemeinschaft S",
+  "mitarbeiter state:fahrgemeinschaft_probleme L",
+  "mitarbeiter state:fahrgemeinschaft_probleme S",
+  "mitarbeiter state:fahrgemeinschaft_probleme schreibt",
+  "mitarbeiter state:fahrgemeinschaft_vorschlaege L",
+  "mitarbeiter state:fahrgemeinschaft_vorschlaege S",
+  "mitarbeiter state:fahrgemeinschaften L",
+  "mitarbeiter state:fahrgemeinschaften S",
+  "mitarbeiter state:fahrgemeinschaften schreibt",
+  "mitarbeiter state:ln L",
+  "mitarbeiter state:ln S",
+  "mitarbeiter state:ln schreibt",
+  "mitarbeiter state:material L",
+  "mitarbeiter state:material S",
+  "mitarbeiter state:material schreibt",
+  "mitarbeiter state:msgs L",
+  "mitarbeiter state:msgs S",
+  "mitarbeiter state:msgs schreibt",
+  "mitarbeiter state:psaq L",
+  "mitarbeiter state:psaq S",
+  "mitarbeiter state:psaq schreibt"
+ ],
+ "maEigeneChats": [
+  {
+   "k": "chat:konv:a_lohn_jonas-weber",
+   "vorL": true,
+   "nachL": true,
+   "nachS": true
+  },
+  {
+   "k": "chat:konv:d_s__b0_t0_camille-perrin__jonas-weber",
+   "vorL": true,
+   "nachL": true,
+   "nachS": true
+  }
+ ],
+ "matrixZellen": 17792,
+ "schluessel": 167,
+ "tabellen": 277,
+ "manifestDiff": 166,
+ "funktionenClientAusfuehrbar": [
+  {
+   "k": "funktion|realtime_thema_lesbar(p_topic text)",
+   "neu": "authenticated",
+   "vorher": "neu"
+  },
+  {
+   "k": "funktion|verlauf_lesbare_domaenen()",
+   "neu": "authenticated",
+   "vorher": "neu"
+  },
+  {
+   "k": "funktion|app_state_eigen_spec_fuer(p_spec jsonb)",
+   "neu": "authenticated",
+   "vorher": "neu"
+  },
+  {
+   "k": "funktion|app_state_wert_leer(p_wert jsonb)",
+   "neu": "authenticated",
+   "vorher": "neu"
+  },
+  {
+   "k": "funktion|app_state_verwaltung_medizinisch(p_key text)",
+   "neu": "authenticated",
+   "vorher": "neu"
+  },
+  {
+   "k": "funktion|app_state_felder_ohne(p_wert jsonb, p_regel jsonb, p_ids text[])",
+   "neu": "authenticated",
+   "vorher": "neu"
+  }
+ ],
+ "pfadAvsB": {
+  "schemaDiff": [],
+  "katalogNurB": [],
+  "katalogNurA": [],
+  "rpNurB": [],
+  "rpNurA": []
+ },
+ "w4": {
+  "rpNeuDurchDie22": 3,
+  "katalogNeuDurchDie22": 28
+ },
+ "realtimeMitSchema": {
+  "ms": 2,
+  "policies": 1,
+  "policiesNachZweitem": 1,
+  "noopSchema": true,
+  "signalNachChatSchreiben": 1
+ },
+ "gesamtMs": 103944
+}
