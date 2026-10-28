@@ -10238,7 +10238,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 title={ok?undefined:tt("Format 07:00-15:00 — sonst zählt die Schicht 0 Stunden (Lohn/Statistik)!")}
                 onFocus={e=>zeitFokus(bi,d,"uhrzeit",e)}
                 onBlur={()=>zeitSitzt(bi,d,"uhrzeit")}
-                pruefen={()=>monatUrteil(d)} onCommit={(v)=>setDay(bi,d,"uhrzeit",v)}/></span>;})()}
+                pruefen={()=>monatUrteil(d)} onCommit={(v)=>setDay(bi,d,"uhrzeit",v)}/>{/* EXT-12 : der Formatfehler als TEXT am Feld, nicht nur im title (Touch, 390 px) */}{!ok&&<span className="hint rot k2-feld-fehler" role="status" style={{marginTop:0,padding:"4px 8px",fontSize:"var(--fs-xs)"}}>⚠ {tt("Format 07:00-15:00 — sonst zählt die Schicht 0 Stunden")}</span>}</span>;})()}
             <span className="k2-feld k2-feld-gross" data-l={tt("Kunde")}><NamensWahl anker="k2-kunde" className="k2-in grow" wert={D.kunde||""} eintraege={kundenEintraege} tt={tt}
               platzhalter={tt("Kunde")} disabled={nurLesen} allesZeigen freieEingabe
               pruefe={()=>{const g=monatUrteil(d);return g?{erlaubt:false,grund:g}:{erlaubt:true};}}
