@@ -28,12 +28,12 @@ Migration `20261029160500`) sind eigene Branches und hier nur der Vollständigke
 Boot-Bank (lokale Kopie von `scripts/r33/boot-bank/bank.mjs` mit **15-s-Ruhefenster** und zweitem Start
 auf demselben Gerät; nicht eingecheckt). Gebaute App, PGlite mit allen Migrationen, RTT 250 ms, 2 MB/s,
 6 Verbindungen, Welt 8,3 MB `app_state` (`state:dokumente` 8,2 MB). **vorher** = `e170fc895`,
-**nachher** = `af9fd08f6`; ¹ = mit `e64f79af9` (MA-Ketten) nachgemessen.
+**nachher** = `af9fd08f6`; ¹ = mit `e64f79af9` (MA-Ketten) nachgemessen; ² = mit der Köpfe/planFolger-Korrektur (Abschnitt 5) nachgemessen.
 Je Zelle: **Menü s / Ruhe s / MB bis Ruhe**. 0 Schreibungen ohne Geste bei allen Dispo-Profilen (vorher wie nachher).
 
 | Profil | vorher 1. Start | nachher 1. Start | vorher 2. Start | nachher 2. Start |
 |---|---|---|---|---|
-| master ¹ | 2.6 / 8.0 / 8.4 | 2.6 / 10.3 / 16.2 | 2.4 / 7.8 / 8.5 | 2.4 / 8.2 / 8.2 |
+| master ² | 2.6 / 8.0 / 8.4 | 2.6 / 10.0 / 8.4 | 2.4 / 7.8 / 8.5 | 2.4 / 9.2 / 8.2 |
 | chefin | 2.6 / 8.0 / 8.4 | 2.7 / 11.3 / 16.2 | 2.3 / 7.7 / 8.5 | 2.5 / 8.5 / 8.2 |
 | teamleiter | 2.5 / 7.9 / 8.4 | 3.0 / 11.1 / 16.2 | 2.2 / 7.6 / 8.5 | 2.4 / 8.6 / 8.2 |
 | einsatzleiter | 2.6 / 8.0 / 8.4 | 2.8 / 10.3 / 8.4 | 2.3 / 7.7 / 8.5 | 2.4 / 4.7 / 0.4 |
@@ -43,11 +43,11 @@ Je Zelle: **Menü s / Ruhe s / MB bis Ruhe**. 0 Schreibungen ohne Geste bei alle
 | verwaltung | 2.6 / 8.0 / 8.4 | 2.7 / 10.0 / 8.4 | 2.2 / 7.6 / 8.5 | 2.4 / 4.5 / 0.4 |
 | lohn | 2.4 / 7.8 / 8.4 | 2.7 / 10.0 / 8.4 | 2.3 / 7.7 / 8.5 | 2.4 / 4.6 / 0.4 |
 | material | 2.6 / 8.0 / 8.4 | 2.9 / 5.3 / 0.4 | 2.6 / 8.0 / 8.5 | 2.3 / 4.4 / 0.4 |
-| lnb | 2.9 / 8.6 / 8.4 | 3.0 / 10.6 / 16.2 | 2.4 / 7.8 / 8.5 | 2.4 / 8.3 / 8.2 |
+| lnb ² | 2.9 / 8.6 / 8.4 | 2.8 / 10.1 / 8.4 | 2.4 / 7.8 / 8.5 | 2.4 / 9.0 / 8.2 |
 | projektmanager | 2.6 / 8.0 / 8.4 | 3.0 / 5.1 / 0.4 | 2.3 / 7.6 / 8.5 | 2.4 / 4.5 / 0.4 |
 | unterkunft | 2.6 / 8.0 / 8.4 | 2.6 / 4.9 / 0.4 | 2.5 / 7.9 / 8.5 | 2.2 / 4.4 / 0.4 |
 | fahrgemeinschaft | 2.8 / 8.2 / 8.4 | 2.6 / 4.7 / 0.4 | 2.6 / 7.9 / 8.5 | 2.4 / 4.5 / 0.4 |
-| qm | 2.7 / 8.1 / 8.4 | 2.6 / 8.5 / 8.2 | 2.5 / 7.9 / 8.5 | 2.4 / 8.2 / 8.2 |
+| qm ² | 2.7 / 8.1 / 8.4 | 2.8 / 9.6 / 8.4 | 2.5 / 7.9 / 8.5 | 2.4 / 9.1 / 8.4 |
 | mitarbeiter ¹ | 2.6 / 14.2 / 8.3 | 2.4 / 14.1 / 0.4 | 2.5 / 7.1 / 8.4 | 2.4 / 3.8 / 0.4 |
 
 **Lesart**
@@ -63,14 +63,16 @@ Je Zelle: **Menü s / Ruhe s / MB bis Ruhe**. 0 Schreibungen ohne Geste bei alle
   - mitarbeiter: 8,3 MB → 0,4 MB; der zweite Start kommt in 3,8 s zur Ruhe (vorher 7,1 s). Beim ersten Start
     hält die Ruhe noch bis 14 s an, wegen der späten Schreibungen ohne Geste (sentinelle, eventlog), die
     ohne-Geste auf seiner Branche behebt.
-- **LN-Profile (master, chefin, teamleiter, lnb, qm): Ziel NICHT erreicht.**
-  - Die Köpfe sparen in der Bank-Welt nichts: Die synthetischen Dokumente haben keine `tabellen`, also 8,0 MB
-    statt 8,2 MB.
-  - Beim ersten Start kommen Köpfe und planFolger-Katalog zusammen auf **16,2 MB, schlechter als vorher**
-    (vorher teilten sich Menü und planFolger eine Lesung). Ab dem zweiten Start sind es nur noch die Köpfe (8,2 MB).
-  - Auf Staging sind die Köpfe 4,52 statt 10,70 M Zeichen (−58 %, Messung des Deploy-Agenten). Für Prod (4,4 MB)
-    erwartet: erster Start ≈ 1,9 + 4,4 MB, ab dem zweiten Start ≈ 1,9 MB statt 4,4 MB.
-  - Der erste Start ist der offene 3.5-Punkt „planFolger auf Köpfe“ (siehe unten).
+- **LN-Profile (master, chefin, teamleiter, lnb, qm): Boot-Ziel 5 s NICHT erreicht; der 1. Start lädt nicht mehr als vorher.**
+  - Nach der Korrektur (Abschnitt 5) leiten sich die Menü-Köpfe beim 1. Start aus dem Katalog ab, den der planFolger
+    ohnehin liest: **8,4 MB wie vorher** (zuvor 16,2 MB, gemessen: master, lnb, qm). chefin und teamleiter sind nicht
+    nachgemessen; sie laufen über denselben Weg.
+  - Ab dem 2. Start kommen die Köpfe per RPC. In der Bank sparen sie nichts (8,2 MB), weil die synthetischen
+    Dokumente keine `tabellen` haben; die Ruhe kommt ≈ 0,7 s später (die Köpfe warten auf die planFolger-Entscheidung).
+  - Auf Staging sind die Köpfe 4,52 statt 10,70 M Zeichen (−58 %, Messung des Deploy-Agenten). Für Prod erwartet:
+    1. Start 4,4 MB wie vorher, ab dem 2. Start ≈ 1,9 MB statt 4,4 MB.
+  - qm: Sein planFolger-Lauf wird nie gemerkt (vermutlich Refus ohne Schreibrecht) und läuft bei jedem Start; damit
+    bleibt qm bei Katalog-Größe, so viel wie vorher.
 
 ## 3. Was in 3.5 geht (nicht fertig)
 
@@ -91,3 +93,12 @@ Je Zelle: **Menü s / Ruhe s / MB bis Ruhe**. 0 Schreibungen ohne Geste bei alle
 Die Grenze bleibt **< 20 ms**. Ergebnis: allein 4–5 ms; mit 3 parallelen Läufen plus laufender Bank 0–8 ms.
 Offen gemeldet: Bei dieser künstlichen Dreifachlast lag in einem Lauf „1 geändert“ bei 109 ms (Grenze 100 ms).
 Das war in der Suite nicht rot, und ich habe die Grenze nicht verändert.
+
+## 5. Korrektur Köpfe/planFolger (Auftrag Koordination 01:29Z)
+
+`planFolgerEntscheid.js`: `planFolgenAufGeraet` meldet einmal je Sitzung, ob er läuft (er liest dann den Katalog)
+oder springt. Die **erste** Köpfe-Lesung der Sitzung wartet auf diese Meldung (höchstens 6 s). Läuft der planFolger,
+werden die Köpfe aus dem Katalog abgeleitet; dieselbe Lesung teilt sich der planFolger über den Lesepuffer. Sonst
+(Sprung, keine Meldung, spätere Lesungen) kommen sie per RPC.
+Test r34-koepfe-teilen-mit-planfolger (5 Fälle; ①③④ rot ohne die Korrektur).
+

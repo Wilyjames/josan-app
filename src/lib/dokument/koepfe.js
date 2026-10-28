@@ -14,6 +14,7 @@
 import { dokumentAblage, DOKUMENTE_KEY } from "./ablage.js";
 import { normDokument } from "./objekt.js";
 import { DEMO, istTeamModus, ausstehendeSchreibungen } from "../storage.js";
+import { katalogFuerKoepfeTeilen } from "./planFolgerEntscheid.js";
 
 export const DOKUMENTE_KOEPFE_QK = ["dokumente", "koepfe"];
 export const KOPF_FELDER = Object.freeze(["anr", "lnNr", "baustelle"]);
@@ -35,10 +36,12 @@ let tuerFehlt = false;
 const standardRpc = async (name) => (await import("../../supabase.js")).supabase.rpc(name);
 
 /** Les têtes, sous la forme de `dokumentAblage.liste()` (normalisées). */
-export async function dokumenteKoepfe({ rpc = standardRpc } = {}) {
+export async function dokumenteKoepfe({ rpc = standardRpc, warteMs } = {}) {
   const ausServer = !DEMO && istTeamModus() && !tuerFehlt
     && !ausstehendeSchreibungen().some((x) => x && x.key === DOKUMENTE_KEY);
-  if (ausServer) {
+  // R3.4 · 28.10.2026 : le planFolger de cette session lit le catalogue → la
+  // première lecture des têtes en dérive (même lecture, tampon partagé).
+  if (ausServer && !(await katalogFuerKoepfeTeilen(warteMs))) {
     try {
       const { data, error, status } = await rpc("dokumente_koepfe_lesen");
       if (error) { if (status === 404 || /PGRST202|42883/.test(String(error.code || ""))) tuerFehlt = true; }
