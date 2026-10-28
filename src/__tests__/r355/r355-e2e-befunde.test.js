@@ -28,8 +28,8 @@ describe("④ Krank im Büro-Lohn ohne Vertragsfeld", () => {
   it("Fiche ohne vertrag (wie das Büro-Personal sie anlegt) : Krank 8 h × 20 € bezahlt", () => {
     expect(lohn(SD()).o1).toMatchObject({ betrag: 160, abwesenheit: { stunden: 8 } });
   });
-  it("ausdrücklich Teilzeit : die Regel des Vertrags bleibt (unbezahlt)", () => {
-    expect(lohn(SD({ ...OLGA, vertrag: "teilzeit" })).o1).toBeUndefined();
+  it("ausdrücklich Teilzeit : Krank bezahlt (8 h ohne Vertragsstunden)", () => {   /* angepasst 28.10.2026 : war « unbezahlt » — Nachtrag Koordinator-1 #25 6480248442 : im Büro-Lohn Krank immer bezahlt, auch Teilzeit ; Bank r355-krank-teilzeit */
+    expect(lohn(SD({ ...OLGA, vertrag: "teilzeit" })).o1).toMatchObject({ betrag: 160, abwesenheit: { stunden: 8 } });
   });
   it("ausdrücklich Vollzeit : bezahlt wie bisher", () => {
     expect(lohn(SD({ ...OLGA, vertrag: "vollzeit" })).o1.betrag).toBe(160);
