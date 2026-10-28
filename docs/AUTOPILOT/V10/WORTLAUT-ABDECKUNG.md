@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-10-28 22:45.
+Compile le 2026-10-29 00:28.
 
 ## Le compte
 
@@ -37,7 +37,7 @@ Leur preuve se lie par le TITRE dans les dossiers, jamais par le numero.
 ## Le code sans loi
 
 Modules de src/modules sans UNE citation du Wortlaut :
-tutorial-integriert
+(aucun)
 
 ## Les regles prouvees SEULEMENT par une revendication de Revier
 
@@ -508,8 +508,8 @@ aller lire, et le compte ne doit pas monter en silence.
 | 343 | LE LOT I DU PLANUNGSASSISTENT SE FAIT : LE TÉLÉPHONE, AVEC SON TIROIR, | code | — | 3 | — |
 | 344 | AU TÉLÉPHONE, TOUT L'ENSEMBLE EST AU-DESSUS DU PLAN. Reçu le | code | — | 1 | — |
 | 345 | LES DONNÉES DE DÉMONSTRATION SE METTENT À JOUR, POUR TOUS LES UPDATES | code | — | 10 | — |
-| 346 | CHAQUE PROFIL A SON TUTORIAL, EN HAUT, AVEC DES ANIMATIONS, SUR LES | code | — | 16 | — |
-| 347 | LE CONCEPT DU TUTORIAL, VERSION 1, EST ACCEPTÉ ET SE PROGRAMME. Reçu | code | — | 2 | — |
+| 346 | CHAQUE PROFIL A SON TUTORIAL, EN HAUT, AVEC DES ANIMATIONS, SUR LES | code | — | 17 | — |
+| 347 | LE CONCEPT DU TUTORIAL, VERSION 1, EST ACCEPTÉ ET SE PROGRAMME. Reçu | code | — | 3 | — |
 | 348 | LE PLAN SE LIT À L'HORIZONTALE, COMME AVANT. Reçu le 02.10.2026 vers | code | — | 3 | — |
 | 349 | LA VERSION DE BUREAU AUSSI. Reçu le 02.10.2026 vers 02h55, juste | code | — | 1 | — |
 | 350 | LES NOMS DE LA DÉMONSTRATION SONT REMPLACÉS PAR DES NOMS INVENTÉS. | code | — | 2 | — |
@@ -525,7 +525,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 360 | LA PAGE D'ACCUEIL DU TUTORIAL AU TÉLÉPHONE EST TROP LAIDE ET FIGÉE. | code | — | 5 | — |
 | 361 | L'AFFICHAGE DU TUTORIAL DOIT ÊTRE PREMIUM, LUXUEUX. Reçu le 02.10.2026 | code | — | 2 | — |
 | 362 | LA FEUILLE EST BELLE ; ON CONTINUE, ON COMMITE, ON DÉPLOIE SUR LES DEUX | Revier seul | FENSTER-1 (Umschaltung auf Anweisung, Prüfung danach) | 0 | — |
-| 363 | LE POINT « TUTORIAL » DU MENU DOIT ÊTRE MIEUX PRÉSENTÉ, ET LE NOUVEAU | code | — | 1 | — |
+| 363 | LE POINT « TUTORIAL » DU MENU DOIT ÊTRE MIEUX PRÉSENTÉ, ET LE NOUVEAU | code | — | 2 | — |
 | 364 | L'AJOUT DU TUTORIAL EN HAUT A DÉTRUIT L'HARMONIE DES MENUS, AU TÉLÉPHONE | code | — | 2 | — |
 | 365 | LA CLÉ PUSH DE PRODUCTION D'ABORD, PUIS SELON LA PROPOSITION. Reçu le | code | — | 1 | — |
 | 366 | LES ROUGES DE LA SUITE SE CORRIGENT EN PARALLÈLE. Reçu le 02.10.2026 | code | — | 1 | — |
