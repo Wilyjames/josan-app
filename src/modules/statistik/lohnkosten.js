@@ -226,6 +226,34 @@ export async function lohnkostenAblegen(periodeKey, agregat) {
 }
 
 
+// R3.5.4 (EXT-25, « Lesen schreibt nie », Prod-Sweep 3.5.3) — LE DÉPÔT ATTEND UN GESTE.
+// master ouvrait la Statistik : `state:lohnkosten` (dépôt d'ouverture), puis son Verlauf
+// (`state:eventlog`, `state:eventlog_stand`) ; refusé, le dépôt partait à la file et
+// `OfflineLeiste.automatischSenden` le rejouait dans les vues suivantes. Même mécanisme que
+// `alarmGlockenVormerken`/`alarmGlockenGeste` (R3.5) : ouvrir ne fait que METTRE DE CÔTÉ le
+// dépôt calculé ; le premier geste réel (pointerdown / keydown, `isTrusted`) dans le contenu
+// le lance, par `lohnkostenAblegen` (droit, `gleich`, `ABLAGE_VERSUCHT` inchangés).
+// Quitter l'écran sans geste : rien ne part.
+let ablageWartend = null;
+
+/** Met le dépôt de côté pour le premier geste ; ne parle pas au serveur.
+ *  `lauf` = la fonction qui dépose (null : plus rien n'attend). */
+export function lohnkostenVormerken(lauf) {
+  ablageWartend = typeof lauf === "function" ? lauf : null;
+  return !!ablageWartend;
+}
+
+/** Le geste : lance le dépôt retenu, une fois. Un événement synthétique
+ *  (`isTrusted === false`) n'est pas un geste. */
+export function lohnkostenGeste(ev) {
+  if (ev && ev.isTrusted === false) return null;
+  if (!ablageWartend) return null;
+  const lauf = ablageWartend;
+  ablageWartend = null;
+  return Promise.resolve().then(lauf);
+}
+
+
 // ------------------------------------------------------------
 //  COMPLÉTER UN RÉSULTAT DE RENTABILITÉ AVEC L'AGRÉGAT DÉPOSÉ.
 //
