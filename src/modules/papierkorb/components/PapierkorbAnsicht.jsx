@@ -11,17 +11,17 @@ import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { berlinZeit } from "../../../lib/dates.js";
-import { darfPapierkorbLesen, darfPapierkorbWiederherstellen, papierkorbZeile } from "../logic.js";
+import { darfPapierkorbLesen, darfPapierkorbWiederherstellen, papierkorbZeile, PAPIERKORB_GRUND as GRUND } from "../logic.js";
 import { DOKUMENTE_QK } from "../../../lib/dokument/ablage.js";
 import { papierkorbLesen, papierkorbWiederherstellen, PAPIERKORB_QK } from "../repository.js";
 
-const GRUND = {
-  schon_wiederhergestellt: "Bereits wiederhergestellt.",
-  id_vorhanden: "Ein Dokument mit dieser ID ist bereits in der Liste — nichts überschrieben.",
-  kollision: "Die Liste wurde gerade geändert — bitte erneut versuchen.",
-  ohne_id: "Eintrag ohne ID — nicht wiederherstellbar.",
-  unbekannt: "Eintrag nicht gefunden.",
-};
+// 3.5.5 (EXT-21) : les phrases des refus du serveur (GRUND) vivent dans
+// logic.js (PAPIERKORB_GRUND) — un composant n'exporte que des composants
+// (react-refresh), et le banc ext21/papierkorb-ansicht-plan les lit là.
+// Domaine « plan » (Wochenplan) : kasten / tag / person, avec les refus
+// woche_fehlt, monat_geschlossen, sid_vorhanden, schicht_fehlt, tag_belegt,
+// kasten_zuerst. La signature du composant garde sa ligne : le registre
+// LAUF 4 (LIENS-LAUF-4.json) ancre la lecture du Papierkorb à cette ligne.
 
 const wannText = (iso) => (iso ? berlinZeit(iso) : "—");
 

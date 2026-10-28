@@ -28,7 +28,11 @@ const QUELLE = {
   zeile_geloescht: "Liste gelöscht",
   schreiben: "überschrieben",
   papierkorb_ablegen: "abgelegt",
+  plan_schreiben: "gelöscht",
 };
+// 3.5.5 : le Wochenplan — une ligne de table supprimée = la Baustelle ou la semaine
+const QUELLE_PLAN = { zeile_geloescht: "Baustelle/Woche gelöscht" };
+const TEIL_PLAN = { kasten: "Kasten", tag: "Schicht", person: "Personenzeile" };
 
 // 3.5.4 · Stufe 2 (Inhaber 14:5xZ : « Ansicht zeigt Domäne ») : les clés de la
 // Listen-Wache d'EXT-19 (20261030290000), même nom de domaine que le serveur.
@@ -42,6 +46,7 @@ export const DOMAENE_LABEL = {
   lnanfragen: "LN-Anfragen",
   antraege: "Anträge",
   sonstige_antraege: "Sonstige Anträge",
+  plan: "Wochenplan",
 };
 
 /** « wer » : les rôles du serveur (`administrator,…`) en libellés de la maison. */
@@ -53,19 +58,38 @@ export function werText(rolle) {
 
 /** Une ligne lue → ce que la liste affiche. */
 export function papierkorbZeile(z) {
-  const was = (z.domaene && z.domaene !== "dokumente"
+  const plan = z.domaene === "plan";
+  const was = z.bezeichnung || (z.domaene && z.domaene !== "dokumente"
     ? [z.titel || z.name, z.nummer || z.eintrag_id].filter(Boolean).join(" · ")
     : [z.vorlage, z.akte].filter(Boolean).join(" · ")) || z.eintrag_id || "—";
   return {
     id: z.id,
     was,
     domaene: DOMAENE_LABEL[z.domaene] || z.domaene || "",
-    teil: z.teil || "",
+    teil: (plan && TEIL_PLAN[z.teil]) || z.teil || "",
     eintragId: z.eintrag_id || "",
     wer: werText(z.rolle),
     wann: z.entfernt_am || null,
     grund: z.grund || "",
-    art: QUELLE[z.quelle] || z.quelle || "",
+    art: (plan && QUELLE_PLAN[z.quelle]) || QUELLE[z.quelle] || z.quelle || "",
     zurueck: z.wiederhergestellt_am || null,
   };
 }
+
+/** Les refus du serveur (papierkorb_wiederherstellen) en phrases. */
+export const PAPIERKORB_GRUND = {
+  schon_wiederhergestellt: "Bereits wiederhergestellt.",
+  id_vorhanden: "Ein Dokument mit dieser ID ist bereits in der Liste — nichts überschrieben.",
+  kollision: "Die Liste wurde gerade geändert — bitte erneut versuchen.",
+  ohne_id: "Eintrag ohne ID — nicht wiederherstellbar.",
+  unbekannt: "Eintrag nicht gefunden.",
+  // 3.5.5 · Wochenplan (20261030340000)
+  woche_fehlt: "Die Woche gibt es nicht mehr — nichts wiederhergestellt.",
+  monat_geschlossen: "Der Lohnmonat dieser Woche ist abgeschlossen — nichts wiederhergestellt.",
+  sid_vorhanden: "Eine Schicht dieses Kastens ist wieder im Plan — nichts überschrieben.",
+  schicht_fehlt: "Der Kasten dieser Schicht ist nicht mehr im Plan.",
+  tag_belegt: "Der Tag ist inzwischen wieder geplant — nichts überschrieben.",
+  kasten_geaendert: "Die Woche wurde gerade geändert — bitte erneut versuchen.",
+  struktur_geaendert: "Die Woche wurde gerade geändert — bitte erneut versuchen.",
+  kasten_zuerst: "Zuerst den Kasten dieses Eintrags im Wochenplan wiederherstellen.",
+};

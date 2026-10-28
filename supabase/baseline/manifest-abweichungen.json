@@ -1897,6 +1897,31 @@
       "koerper:papierkorb_listen_zurueck(p_wert text, p_pfad text, p_form text, p_id_feld text, p_id text, p_roh text)",
       "spalte:papierkorb.teil",
       "trigger:app_state.trg_93_app_state_listen_papierkorb"
+    ],
+    "20261030340000": [
+      "funktion:papierkorb_plan_block_ablegen(p_block uuid, p_quelle text)",
+      "funktion:papierkorb_plan_einlegen(p_tag text, p_teil text, p_eintrag text, p_daten jsonb, p_bezeichnung text, p_quelle text, p_version bigint, p_bi integer)",
+      "funktion:papierkorb_plan_erste_sid(p_blk jsonb)",
+      "funktion:papierkorb_plan_monat_zu(p_tag text)",
+      "funktion:papierkorb_plan_name(p_blk jsonb)",
+      "funktion:papierkorb_plan_tag_geplant(p_tag jsonb)",
+      "funktion:papierkorb_plan_zeile_weg()",
+      "funktion:papierkorb_wiederherstellen_listen(p_id uuid)",
+      "funktion:plan_woche_schreiben_kern(p_tag text, p_woche jsonb, p_gelesen jsonb)",
+      "koerper:papierkorb_plan_block_ablegen(p_block uuid, p_quelle text)",
+      "koerper:papierkorb_plan_einlegen(p_tag text, p_teil text, p_eintrag text, p_daten jsonb, p_bezeichnung text, p_quelle text, p_version bigint, p_bi integer)",
+      "koerper:papierkorb_plan_erste_sid(p_blk jsonb)",
+      "koerper:papierkorb_plan_monat_zu(p_tag text)",
+      "koerper:papierkorb_plan_name(p_blk jsonb)",
+      "koerper:papierkorb_plan_tag_geplant(p_tag jsonb)",
+      "koerper:papierkorb_plan_zeile_weg()",
+      "koerper:papierkorb_wiederherstellen_listen(p_id uuid)",
+      "koerper:plan_woche_schreiben(p_tag text, p_woche jsonb, p_gelesen jsonb)",
+      "koerper:plan_woche_schreiben_kern(p_tag text, p_woche jsonb, p_gelesen jsonb)",
+      "spalte:papierkorb.bezeichnung",
+      "spalte:papierkorb.herkunft",
+      "trigger:plan_bloecke.trg_93_plan_bloecke_papierkorb",
+      "trigger:schichten.trg_93_schichten_papierkorb"
     ]
   }
 }
