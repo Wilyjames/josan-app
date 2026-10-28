@@ -104,7 +104,7 @@ export function bueroPersonalListe(sd, verzeichnis) {
     const fiche = zuKonto.get(p.kontoId) || null;
     if (fiche) gesehen.add(fiche.id);
     zeilen.push({ key: "konto:" + p.kontoId, kontoId: p.kontoId, profil: p, fiche,
-      name: p.name || (fiche && fiche.name) || p.email, email: p.email,
+      name: (fiche && fiche.name) || p.name || p.email, email: p.email,   // R354 : die korrigierte Fiche zuerst
       funktion: (fiche && fiche.bueroFunktion) || DROLE_LABEL[p.drole] || p.drole });
   }
   for (const m of fichen) {
@@ -230,8 +230,8 @@ export async function bueroKonditionenSetzen({ maId, k = {}, ab = heuteIso(), ak
 export async function bueroPersonAnlegen({ sd, id, felder = {}, k = null, profil = null, mutiere, drole, akteur, schreibRechte = null }) {
   if (!darfBueroAnlegen(drole)) return { ok: false, fehler: tt(FICHE_RECHT_FEHLT) };
   const f = { ...felder };
-  if (profil) {   // Name, E-Mail und Rolle kommen aus dem Profil — nur lesen
-    f.name = profil.name || f.name || profil.email;
+  if (profil) {   // E-Mail und Rolle kommen aus dem Profil — nur lesen ; der Name ist Vorgabe
+    if (!Object.prototype.hasOwnProperty.call(f, "name")) f.name = profil.name || profil.email;   // R354 (Inhaber 28.10) : eine Korrektur gilt, leer = Pflichtfeld
     delete f.email;
     if (!clean(f.bueroFunktion)) f.bueroFunktion = DROLE_LABEL[profil.drole] || profil.drole || "";
     const schon = ((sd && sd.mitarbeiter) || []).find((m) => m && m.kontoId && String(m.kontoId).toLowerCase() === profil.kontoId);
@@ -262,13 +262,13 @@ export const ABRECHNUNG_EIN = "abrechnung_eingeschlossen";
  *  (`mitarbeiter_geaendert`, wie die Stammdaten-Maske ; der Schalter 9′ als
  *  `abrechnung_ausgeschlossen` / `abrechnung_eingeschlossen`). Austreten =
  *  Austritt-Datum setzen : die Fiche bleibt, ihr letzter Monat wird abgerechnet.
- *  Eine Profil-Fiche (`kontoId`) behält Name und E-Mail aus dem Profil. */
+ *  Eine Profil-Fiche (`kontoId`) behält die E-Mail des Profils ; ihr Name ist korrigierbar (R354). */
 export async function bueroFicheAendern({ sd, maId, felder = {}, mutiere, drole, schreibRechte = null }) {
   const ma = ((sd && sd.mitarbeiter) || []).find((m) => m && m.id === maId);
   if (!ma) return { ok: false, fehler: tt("Mitarbeiter nicht gefunden") };
   if (!darfFicheAendern(drole, ma)) return { ok: false, fehler: tt(FICHE_RECHT_FEHLT) };
   const eingabe = { ...felder };
-  if (ma.kontoId) { delete eingabe.name; delete eingabe.email; }
+  if (ma.kontoId) delete eingabe.email;   // R354 : der Name der Fiche ist korrigierbar, das Konto/Profil nie
   const voll = { name: ma.name, eintritt: ma.eintritt || "", austritt: ma.austritt || "", geburtstag: ma.geburtstag || "",
     datevPersonalnr: ma.datevPersonalnr || "", urlaubTage: ma.urlaubTage ?? "", email: ma.email || "", ...eingabe };
   const fehler = bueroFicheFehler(sd, maId, voll);
