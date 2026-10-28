@@ -47,3 +47,18 @@ Alle drei Migrationen sind rein additiv. Es gibt kein REVOKE auf Bestehendes und
 ## Korrektur nach Gegenprobe EXT-45
 
 - eslint `no-useless-assignment` in `src/modules/notifications/repository.js:1195` (`let d = null;`, neu durch `1cbf25377`) → `let d;`. Keine Verhaltensänderung. eslint auf allen geänderten Dateien: vorher 1 Fehler, nachher 0. P14-Bank und lauf4 liens grün. Zeilen unverändert.
+
+## Korrektur nach Gegenprobe EXT-50 (Kopf `278803332`)
+
+Vier Bänke waren auf der Basis `8b5fefa15` grün und auf meinem Kopf rot. Alle vier sind auf `935872b4c` grün:
+
+| Bank | Basis | vorher | nachher | Ursache und Fix |
+|---|---|---|---|---|
+| `src/__tests__/w4/w4-lese-tabellen-client.test.js` | 0 | 1 | 0 | Der Adapter `chatBilanz` nannte `tabellenSchluessel`/`leseModus` in einer vierten Zeile. Er nutzt jetzt `parTuer(k)`. |
+| `src/lib/__tests__/n339-die-tote-sitzung-log-weiter.test.js` | 0 | 1 | 0 | Zwei neue `throw mitStatus` (`dateiMeta`, `chatBilanz`). Der Zähler steht jetzt auf 20 statt 18, datiert und begründet wie die früheren Schritte. |
+| `src/__tests__/w4/r31-ma-kraftstoff-alltag-pglite.test.js` | 0 | 1 | 0 | Echter Fehler aus P15 (a): Fehlte der Zähler noch, schrieb der Client ihn als INSERT über die Zeile, die der Trigger gerade angelegt hatte (409). Jetzt legt die Migration den Zähler schon beim Einspielen mit `server: true` an (`eventlog_stand_setzen()`). |
+| `src/__tests__/sim5-korrektur-perf/app-state-key-pattern-idx-pglite.test.js` | 0 | 1 | 0 | Echter Fehler aus P15 (a): Bei einem Nicht-JSON-Wert unter `state:eventlog_tag_*` warf der Trigger, und die Schreibung scheiterte. Außerdem zählte er bei Masseneinfügungen je Zeile neu (quadratisch). Jetzt Statement-Trigger mit Transition-Tabellen; eine unlesbare Scheibe zählt 0; scheitert die Zählung trotzdem, wird nur der Marker entfernt. |
+
+- Neue Zusicherungen in `src/__tests__/ext32/eventlog-stand-pglite.test.js`: Der Zähler besteht schon beim Einspielen; ④ eine unlesbare Scheibe. Beide sind mit der alten Migration rot. Die Triggerzahl steigt von 2 auf 3 (datiert).
+- Breiter Lauf: 168 PGlite-Dateien, lauf4, w4 und n339, zusammen 352 Dateien, 4624 Tests grün. Einzige Ausnahme ist `ext19/dokumente-schrumpf-wache ④` (eine Zeitmessung) nur im parallelen Gesamtlauf. Einzeln ist sie auf dem Kopf 3/3 und auf der Basis grün.
+- eslint der geänderten Dateien 0, `test:db` 791, Manifest-Vergleich 0, Zeilen 22520/21440/1901.
