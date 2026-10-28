@@ -169,7 +169,25 @@ const wache = torWache(DOKUMENTE_BEREICH, {
  *  aucun document, pas « on ne sait pas ». */
 const lies = async () => {
   const roh = await sGet(DOKUMENTE_KEY, []);
-  return Array.isArray(roh) ? roh.map(normDokument).filter(Boolean) : [];
+  const liste = Array.isArray(roh) ? roh.map(normDokument).filter(Boolean) : [];
+  schnappMerken(liste);
+  return liste;
+};
+// R3.5.5 · EXT-27 (28.10.2026, Koordinator #20 6480827831) — LE CLICHÉ DU TAB, POUR LE PASSAGE DU planFolger.
+// `nachfuehren(…, { gebuendelt: true })` reprend la liste que CE tab vient de lire ou d'écrire, tant que la
+// version connue de la clé est EXACTEMENT celle du cliché (toute autre lecture ou écriture la déplace) ; sinon
+// `lies()`. L'écriture reste CAS (dokument_setzen, p_version) : si quelqu'un est passé entre-temps, elle
+// collisionne, `mitWiederholung` oublie la version et rejoue — le cliché ne vaut plus, `lies()` relit, une fois.
+// Bank : src/__tests__/w4/r355-nachfuehren-schnappschuss-pglite.test.js
+let schnapp = null;   // { liste, v }
+function schnappMerken(liste) {
+  const gv = gelesenVersion(DOKUMENTE_KEY);
+  schnapp = gv && gv.da && gv.v != null ? { liste, v: gv.v } : null;
+}
+const liesSchnappschuss = () => {
+  if (!schnapp || ausstehendeSchreibungen().some((x) => x && x.key === DOKUMENTE_KEY)) return null;
+  const gv = gelesenVersion(DOKUMENTE_KEY);
+  return gv && gv.da && gv.v === schnapp.v ? schnapp.liste.slice() : null;
 };
 
 /** 30.09.2026 · Wortlaut 266 — LA PÉRIODE, SOUS SA SEULE FORME ADMISE.
@@ -539,7 +557,7 @@ const _ablageRoh = {
     const nein = wache("nachfuehren");
     if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     if (!vorlage) return { refus: refus("kein_feldname") };
-    const liste = await lies();
+    const liste = (gebuendelt && liesSchnappschuss()) || await lies();   // R3.5.5 : im Durchgang der Schnappschuss (CAS schützt)
     const nummer = String(akte || "").trim();
     // Wortlaut 246 : une Checkliste PAR A-NUMMER. Quand l'appelant nomme son
     // A-Nummer, seule la chaîne de CETTE A-Nummer est la sienne — l'AKTE et les
@@ -559,6 +577,7 @@ const _ablageRoh = {
         zeitraum, felder, tabellen, zuErgaenzen, jetzt, erstelltVon: von,
       });
       await sSet(DOKUMENTE_KEY, setze(liste, dok), nurDok(dok));
+      schnappMerken(setze(liste, dok));   // R3.5.5 : le cliché suit l'écriture de ce tab (version neuve)
       invalidierenOderMerken(gebuendelt);
       dokumentSpur("ausgangsdokument_erzeugt", dok, { vorlage: dok.vorlage, akte: dok.akte, zustand: dok.zustand, ...zeitraumSpur(zeitraum) });
       return { art: "angelegt", dokument: dok };
@@ -574,6 +593,7 @@ const _ablageRoh = {
     // neuve le porte, et la période suit le plan.
     const neu = { ...r.dokument, akte: nummer || r.dokument.akte || null, zeitraum: zeitraum || r.dokument.zeitraum || null };
     await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu));
+    schnappMerken(setze(liste, neu));
     invalidierenOderMerken(gebuendelt);
     dokumentSpur("ausgangsdokument_version", neu, { vorgaenger: letzte.id, vorgaengerVersion: letzte.version, grund: grund || null, ...zeitraumSpur(zeitraum) });
     return { art: "neue_version", dokument: neu };

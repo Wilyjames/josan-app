@@ -98,52 +98,12 @@ async function kernVorladen() {
 // Le marqueur distingue une vraie mise à jour de la toute première
 // installation, afin de ne recharger automatiquement que les fenêtres qui
 // tournaient déjà sur une ancienne version.
-// R3.5.5 · EXT-52 (28.10.2026) — LE VRAI DÉMARRAGE À CHAUD. La liste est
-// écrite au build (scripts/lib/sw-vorladen.mjs) : le chunk d'entrée, App, le
-// point d'entrée MA et les chunks de démarrage MA, noms hachés. Au premier
-// lancement ils arrivent AVANT que ce worker contrôle la page, donc jamais
-// dans son cache : le second démarrage rechargeait 2 Mo gz. Ici on les pose
-// à la mise à jour (install) ; déjà présents → rien. Basse priorité, et
-// un échec n'empêche jamais l'installation. index.html reste « réseau
-// d'abord » (contrôle de version inchangé).
-// PREMIÈRE installation : la page charge encore ces mêmes chunks, sans nous ;
-// les reprendre en même temps coûtait +7 s au tout premier démarrage (banc,
-// 200 Ko/s). On attend donc que la page se taise : au moins RUHE_AB_MS après
-// la première requête de ce réveil du worker et RUHE_STILL_MS sans requête.
-// Lancé depuis un événement fetch (waitUntil), JAMAIS dans activate : les
-// requêtes de la page y attendraient la fin de l'activation.
-const VORLADEN = ["__VORLADEN__"].filter((u) => u.startsWith("/assets/"));
-const RUHE_AB_MS = 15000, RUHE_STILL_MS = 5000, RUHE_MAX_MS = 120000;
-let letzterAbruf = 0;
-let vorladenGeprueft = false;   // une fois par réveil du worker ; déjà en cache → rien
-async function ruhig() {
-  const start = Date.now();
-  while (Date.now() - start < RUHE_MAX_MS) {
-    if (Date.now() - start >= RUHE_AB_MS && Date.now() - letzterAbruf >= RUHE_STILL_MS) return;
-    await new Promise((r) => setTimeout(r, 500));
-  }
-}
-async function chunksVorladen() {
-  try {
-    const c = await caches.open(CACHE);
-    await Promise.all(VORLADEN.map(async (u) => {
-      try {
-        if (await c.match(u)) return;
-        const res = await fetch(u, { priority: "low" });
-        const typ = (res && res.headers.get("content-type")) || "";
-        if (res && res.ok && res.status !== 206 && !/text\/html/i.test(typ)) await c.put(u, res);
-      } catch { /* hors ligne : le prochain démarrage le prendra au réseau */ }
-    }));
-  } catch { /* cache indisponible : rien de pire qu'avant */ }
-}
-
 const UPDATE_CACHE = "josan-sw-update-state";
 const UPDATE_MARKER = "/__josan-sw-update__";
 self.addEventListener("install", (e) => {
   const istUpdate = !!self.registration.active;
   e.waitUntil((async () => {
     await kernVorladen();
-    if (istUpdate) await chunksVorladen();
     try {
       const c = await caches.open(UPDATE_CACHE);
       await c.put(UPDATE_MARKER, new Response(istUpdate ? "1" : "0"));
@@ -289,8 +249,6 @@ self.addEventListener("pushsubscriptionchange", (e) => {
 });
 
 self.addEventListener("fetch", (e) => {
-  letzterAbruf = Date.now();
-  if (!vorladenGeprueft && VORLADEN.length) { vorladenGeprueft = true; e.waitUntil(ruhig().then(chunksVorladen)); }
   const req = e.request;
   if (req.method !== "GET") return;
   let url;
