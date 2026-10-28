@@ -498,8 +498,11 @@ export function adresseGenau(s) {
 export function adresseHinweis(s) {
   const t = clean(s);
   if (!t || adresseGenau(t)) return "";
-  const hatZahl = /\d/.test(t.split(/\b\d{5}\b/)[0] || "") || /\d/.test(t.split(",")[0] || "");
-  return hatZahl ? "Adresse unvollständig (Ort fehlt)" : "Adresse unvollständig (Straße fehlt)";
+  // EXT-12 (28.10) : une PLZ n'est pas un numéro de maison. « 67346 Speyer »
+  // (Ort seul) recevait « Ort fehlt » ; seul un chiffre HORS PLZ, dans la
+  // première partie, dit qu'une rue est là.
+  const hatHausnummer = /\d/.test(t.replace(/\b\d{5}\b/g, " ").split(",")[0] || "");
+  return hatHausnummer ? "Adresse unvollständig (Ort fehlt)" : "Adresse unvollständig (Straße fehlt)";
 }
 
 // n°76 — l'adresse d'EXEMPLE du refus. C'est une DONNÉE, pas une phrase : une
