@@ -40,7 +40,7 @@ const eur = euroOderStrich;
 // semaines, il n'y mène simplement pas.
 export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche = null }) {
   const { rechnung, rechnungFremdeWochen, rechnungBestaetigen, rechnungManuellZuordnen, rechnungAufheben,
-    rechnungZeitraumZuordnen, rechnungAnrZuordnen, rechnungVorschlagAblehnen, rechnungVorschlagWiederherstellen } = mgmt;
+    rechnungZeitraumZuordnen, rechnungAnrZuordnen, rechnungVorschlagAblehnen, rechnungVorschlagWiederherstellen, rechnungSchonAuf } = mgmt;
   const { eintraege, bilanz } = rechnung || { eintraege: [], bilanz: {} };
   const [pickFor, setPickFor] = useState(null); // key ciblée pour la sélection manuelle
   const [pickNr, setPickNr] = useState("");
@@ -104,6 +104,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
   // Baustellen der Woche für den Baustellen-Selektor (Modus 'manuell').
   const alleBaustellen = eintraege.slice().sort((a, b) => a.bi - b.bi);
   const zrBstEintrag = alleBaustellen.find((e) => e.bi === zrBst) || null;
+  const schonAuf = rechnungSchonAuf ? rechnungSchonAuf(zrNr, zrModus === "manuell" && zrBstEintrag ? zrBstEintrag.title : "") : [];
 
   // ------------------------------------------------------------
   //  Vorgaben : erste Baustelle / erste A-Nummer, sobald vorhanden.
@@ -209,6 +210,10 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
                 })}
               </JosanWahl>
             : <div className="hint">{tt("Kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen.")}</div>}
+          {/* R34 · R2 — que la facture est déjà ailleurs se dit AVANT le geste. */}
+          {schonAuf.length > 0 &&
+            <div className="wchip amber" data-anker="lnb-rechnung-schon-auf" style={{ marginTop: 6 }}>
+              ⚠ {tt("Liegt schon auf")} {schonAuf.join(", ")} — {tt("Erlös wird geteilt")}</div>}
 
           {/* (2) Modus wählen */}
           <div className="ln-panel-t" style={{ marginTop: 8 }}>② {tt("Zuordnungs-Modus")}</div>

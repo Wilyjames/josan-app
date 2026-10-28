@@ -91,7 +91,7 @@ export default function FuhrparkWaechter() {
     // et l'étage franchi ne concerne plus personne. La source est chargée (le
     // garde ci-dessus), donc une famille absente du soll est vraiment réglée.
     tor.lauf(sollSignatur(sig, soll), async () => {
-      if (lot.length) await notificationsRepository.sendeAlle(lot, { nurNeue: true });
+      if (lot.length) await notificationsRepository.sendeAlle(lot);
       // BUGS-947 S137-3 — LE CACHE NE RETIENT QUE CE QUI EST PARTI. Les cles
       // etaient posees dans `gesendet` AVANT l envoi, et le `catch` ne faisait
       // qu avertir la console : un envoi echoue n etait donc plus jamais

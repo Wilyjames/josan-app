@@ -66,7 +66,7 @@ export default function AbwesenheitWaechter({ antraege = [], mitarbeiter = [], a
     // existe : sur une liste vide on ne balaie pas, on ne sait rien.
     tor.lauf(sollSignatur(meldungen.map((m) => m.id), soll), async () => {
       if (lot.length) {
-        await notificationsRepository.sendeAlle(lot, { nurNeue: true });
+        await notificationsRepository.sendeAlle(lot);
         // S089-5 : parti, donc retenu. Avant cette ligne, rien n'est retenu.
         for (const m of lot) gesendet.current.add(m.id);
       }

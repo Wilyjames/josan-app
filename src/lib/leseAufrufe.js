@@ -82,7 +82,7 @@ export const BENANNTE_AUSNAHMEN = Object.freeze([
   // posées — chaque rôle doit rester à 0. Hors Vorlauf, cette exception ne couvre rien.
   // R3.4 (28.10.2026) : + `state:verwaltung` (standardTypenSicherstellen, Dubletten, personalakteTrennen —
   // marques de version) et `rpc/glocke_senden` (la PREMIÈRE émission d'un monde neuf : la table n'a pas
-  // encore la cloche ; après elle, `sendeAlle({ nurNeue })` ne renvoie rien — bank : 8 rôles à 0).
+  // encore la cloche ; après elle, `serverHatSchon` (glocke_unveraendert_lesen) ne renvoie rien — bank : 8 rôles à 0).
   Object.freeze({ name: "erststart",
     schluessel: /^(state:anschlaege|state:anschlag_lesungen|state:unterkunft_entscheidungen|state:notifv2|state:eventlog|state:eventlog_stand|state:verwaltung|rpc\/dokument_setzen\[state:dokumente\]|rpc\/glocke_senden)$/,
     jeSchluessel: 12, nurVorlauf: true }),

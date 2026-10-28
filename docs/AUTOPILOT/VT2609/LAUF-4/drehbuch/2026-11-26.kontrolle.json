@@ -6929,7 +6929,7 @@
     "anker": [
      "lohn-export-datev"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1089 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1124 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
    },
    "funktion": [
     "BE|lohn|lohn-export-datev",
@@ -7023,7 +7023,7 @@
     "anker": [
      "lohn-export-datev"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1089 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1124 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
    },
    "funktion": [
     "BE|lohn|lohn-export-datev",
@@ -7141,7 +7141,7 @@
     "anker": [
      "lohn-export-datev"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1089 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1124 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
    },
    "funktion": [
     "BE|lohn|lohn-export-datev",
@@ -14450,9 +14450,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.annehmen (src/modules/kraftstoff/repository.js:2741)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.annehmen (src/modules/kraftstoff/repository.js:2742)",
    "tor": "kraftstoffRepository.annehmen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2741",
+   "torOrt": "src/modules/kraftstoff/repository.js:2742",
    "eingabe": {
     "anfrageId": "{anfrageId}",
     "betragFreigegeben": 300,
@@ -14523,9 +14523,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.annehmen (src/modules/kraftstoff/repository.js:2741)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.annehmen (src/modules/kraftstoff/repository.js:2742)",
    "tor": "kraftstoffRepository.annehmen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2741",
+   "torOrt": "src/modules/kraftstoff/repository.js:2742",
    "eingabe": {
     "anfrageId": "{anfrageId}",
     "betragFreigegeben": 300,
@@ -14599,7 +14599,7 @@
      "porte": "kraftstoffRepository.annehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2867",
+     "zeile": "src/modules/kraftstoff/repository.js:2868",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -14607,7 +14607,7 @@
      "porte": "kraftstoffRepository.annehmen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1211",
+     "zeile": "src/modules/kraftstoff/repository.js:1212",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -14622,7 +14622,7 @@
      "porte": "kraftstoffRepository.annehmen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1209",
+     "zeile": "src/modules/kraftstoff/repository.js:1210",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur l'Anfrage déjà angenommen, la porte relit l'état et refuse (le statut n'est plus eingereicht) : aucune seconde transaction, aucun second Tankbeleg, aucune seconde Aufrechnung, aucun second avis",
@@ -14632,7 +14632,7 @@
      "porte": "kraftstoffRepository.annehmen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1305",
+     "zeile": "src/modules/kraftstoff/repository.js:1306",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "anfrage_angenommen",
@@ -14642,7 +14642,7 @@
      "porte": "kraftstoffRepository.annehmen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1300",
+     "zeile": "src/modules/kraftstoff/repository.js:1301",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -14692,9 +14692,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.annehmen (src/modules/kraftstoff/repository.js:2741)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.annehmen (src/modules/kraftstoff/repository.js:2742)",
    "tor": "kraftstoffRepository.annehmen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2741",
+   "torOrt": "src/modules/kraftstoff/repository.js:2742",
    "eingabe": {
     "anfrageId": "{anfrageId}",
     "betragFreigegeben": 300,
@@ -14710,7 +14710,7 @@
      "filter": {
       "key": "eq.state:fuelreq"
      },
-     "quelle": "src/modules/kraftstoff/repository.js:1255"
+     "quelle": "src/modules/kraftstoff/repository.js:1256"
     }
    },
    "erwartet": {
@@ -14734,7 +14734,7 @@
      "porte": "kraftstoffRepository.annehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2867",
+     "zeile": "src/modules/kraftstoff/repository.js:2868",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -14785,9 +14785,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.annehmen (src/modules/kraftstoff/repository.js:2741)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.annehmen (src/modules/kraftstoff/repository.js:2742)",
    "tor": "kraftstoffRepository.annehmen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2741",
+   "torOrt": "src/modules/kraftstoff/repository.js:2742",
    "eingabe": {
     "anfrageId": "{anfrageId}",
     "betragFreigegeben": 280,
@@ -14809,7 +14809,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1255"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1256"
      },
      {
       "was": "état final",
@@ -14839,7 +14839,7 @@
      "porte": "kraftstoffRepository.annehmen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1255",
+     "zeile": "src/modules/kraftstoff/repository.js:1256",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Anfrage bereits bearbeitet (Status {status})",
@@ -14848,7 +14848,7 @@
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1255"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1256"
      },
      "endzustand": "la Freigabe du premier onglet (300 €) tient seule ; la seconde écriture, rejouée sur l'état frais après la collision, voit le statut angenommen et ne crée rien"
     }
@@ -14888,9 +14888,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegverlustErfassen (src/modules/kraftstoff/repository.js:2627)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegverlustErfassen (src/modules/kraftstoff/repository.js:2628)",
    "tor": "kraftstoffRepository.belegverlustErfassen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2627",
+   "torOrt": "src/modules/kraftstoff/repository.js:2628",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "grund": "",
@@ -14926,7 +14926,7 @@
      "porte": "kraftstoffRepository.belegverlustErfassen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1450",
+     "zeile": "src/modules/kraftstoff/repository.js:1451",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -14964,9 +14964,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegverlustErfassen (src/modules/kraftstoff/repository.js:2627)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegverlustErfassen (src/modules/kraftstoff/repository.js:2628)",
    "tor": "kraftstoffRepository.belegverlustErfassen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2627",
+   "torOrt": "src/modules/kraftstoff/repository.js:2628",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "grund": "LAUF 4, essai : le ticket est resté dans la poche du Mitarbeiter",
@@ -15026,7 +15026,7 @@
      "porte": "kraftstoffRepository.belegverlustErfassen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2867",
+     "zeile": "src/modules/kraftstoff/repository.js:2868",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -15034,7 +15034,7 @@
      "porte": "kraftstoffRepository.belegverlustErfassen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1463",
+     "zeile": "src/modules/kraftstoff/repository.js:1464",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -15049,7 +15049,7 @@
      "porte": "kraftstoffRepository.belegverlustErfassen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1452",
+     "zeile": "src/modules/kraftstoff/repository.js:1453",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répétée le même mois pour le même Mitarbeiter, la porte refuse (limite d'un Belegverlust par mois, belegverlustPruefung) : une seule entrée dans belegverluste",
@@ -15059,7 +15059,7 @@
      "porte": "kraftstoffRepository.belegverlustErfassen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1473",
+     "zeile": "src/modules/kraftstoff/repository.js:1474",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "belegverlust",
@@ -15113,9 +15113,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegverlustErfassen (src/modules/kraftstoff/repository.js:2627)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegverlustErfassen (src/modules/kraftstoff/repository.js:2628)",
    "tor": "kraftstoffRepository.belegverlustErfassen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2627",
+   "torOrt": "src/modules/kraftstoff/repository.js:2628",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "grund": "LAUF 4, essai : le ticket est resté dans la poche du Mitarbeiter",
@@ -15151,7 +15151,7 @@
      "porte": "kraftstoffRepository.belegverlustErfassen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2867",
+     "zeile": "src/modules/kraftstoff/repository.js:2868",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -15201,9 +15201,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegverlustErfassen (src/modules/kraftstoff/repository.js:2627)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegverlustErfassen (src/modules/kraftstoff/repository.js:2628)",
    "tor": "kraftstoffRepository.belegverlustErfassen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2627",
+   "torOrt": "src/modules/kraftstoff/repository.js:2628",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "grund": "second onglet, même perte",
@@ -15222,7 +15222,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1470"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1471"
      },
      {
       "was": "état final",
@@ -15252,7 +15252,7 @@
      "porte": "kraftstoffRepository.belegverlustErfassen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1470",
+     "zeile": "src/modules/kraftstoff/repository.js:1471",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "bereits {schonImMonat}× in {monat} — Grenze {grenze}/Monat",
@@ -15261,7 +15261,7 @@
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1470"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1471"
      },
      "endzustand": "un seul Belegverlust est acté, avec le grund du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, rencontre la limite d'un par mois"
     }
@@ -15300,9 +15300,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.einreichen (src/modules/kraftstoff/repository.js:2567)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.einreichen (src/modules/kraftstoff/repository.js:2568)",
    "tor": "kraftstoffRepository.einreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2567",
+   "torOrt": "src/modules/kraftstoff/repository.js:2568",
    "eingabe": {
     "name": "Camille Perrin",
     "clientRequestId": "{clientRequestId}",
@@ -15396,9 +15396,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.einreichen (src/modules/kraftstoff/repository.js:2567)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.einreichen (src/modules/kraftstoff/repository.js:2568)",
    "tor": "kraftstoffRepository.einreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2567",
+   "torOrt": "src/modules/kraftstoff/repository.js:2568",
    "eingabe": {
     "name": "Camille Perrin",
     "clientRequestId": "{clientRequestId}",
@@ -15477,7 +15477,7 @@
      "porte": "kraftstoffRepository.einreichen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2867",
+     "zeile": "src/modules/kraftstoff/repository.js:2868",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -15495,7 +15495,7 @@
      "porte": "kraftstoffRepository.einreichen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2419",
+     "zeile": "src/modules/kraftstoff/repository.js:2420",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "même clientRequestId : la porte rend l'Anfrage existante avant tout jugement (Schicht, véhicule, mois) ; rien n'est réappliqué, ni cloche ni ligne de Verlauf ; sans clef d'appelant la façade en frappe une",
@@ -15561,9 +15561,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.einreichen (src/modules/kraftstoff/repository.js:2567)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.einreichen (src/modules/kraftstoff/repository.js:2568)",
    "tor": "kraftstoffRepository.einreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2567",
+   "torOrt": "src/modules/kraftstoff/repository.js:2568",
    "eingabe": {
     "name": "Camille Perrin",
     "clientRequestId": "{clientRequestId}",
@@ -15618,7 +15618,7 @@
      "porte": "kraftstoffRepository.einreichen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2867",
+     "zeile": "src/modules/kraftstoff/repository.js:2868",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -15668,9 +15668,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.einreichen (src/modules/kraftstoff/repository.js:2567)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.einreichen (src/modules/kraftstoff/repository.js:2568)",
    "tor": "kraftstoffRepository.einreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2567",
+   "torOrt": "src/modules/kraftstoff/repository.js:2568",
    "eingabe": {
     "name": "Camille Perrin",
     "clientRequestId": "{clientRequestId3}",
@@ -15786,9 +15786,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.erinnern (src/modules/kraftstoff/repository.js:2812)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.erinnern (src/modules/kraftstoff/repository.js:2813)",
    "tor": "kraftstoffRepository.erinnern",
-   "torOrt": "src/modules/kraftstoff/repository.js:2812",
+   "torOrt": "src/modules/kraftstoff/repository.js:2813",
    "eingabe": {
     "belegId": "{Tankbeleg fehlt de l'Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
     "bearbeiter": "Hakan Öz",
@@ -15848,7 +15848,7 @@
      "porte": "kraftstoffRepository.erinnern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2867",
+     "zeile": "src/modules/kraftstoff/repository.js:2868",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -15856,7 +15856,7 @@
      "porte": "kraftstoffRepository.erinnern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2291",
+     "zeile": "src/modules/kraftstoff/repository.js:2292",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -15866,7 +15866,7 @@
      "porte": "kraftstoffRepository.erinnern",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2289",
+     "zeile": "src/modules/kraftstoff/repository.js:2290",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "pas idempotente : chaque appel monte erinnerungsStufe d'un cran ; la cloche a un id déterministe (beleg-fehlt:{belegId}), remplacée et non doublée ; dès que le Beleg est déposé, la porte refuse « Beleg liegt bereits vor »",
@@ -15876,7 +15876,7 @@
      "porte": "kraftstoffRepository.erinnern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2314",
+     "zeile": "src/modules/kraftstoff/repository.js:2315",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "tankbeleg_erinnert",
@@ -15886,7 +15886,7 @@
      "porte": "kraftstoffRepository.erinnern",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2304",
+     "zeile": "src/modules/kraftstoff/repository.js:2305",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -15939,9 +15939,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.erinnern (src/modules/kraftstoff/repository.js:2812)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.erinnern (src/modules/kraftstoff/repository.js:2813)",
    "tor": "kraftstoffRepository.erinnern",
-   "torOrt": "src/modules/kraftstoff/repository.js:2812",
+   "torOrt": "src/modules/kraftstoff/repository.js:2813",
    "eingabe": {
     "belegId": "{Tankbeleg fehlt de l'Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
     "bearbeiter": "Qualitätsmanagement",
@@ -15975,7 +15975,7 @@
      "porte": "kraftstoffRepository.erinnern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2867",
+     "zeile": "src/modules/kraftstoff/repository.js:2868",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -16025,9 +16025,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.erinnern (src/modules/kraftstoff/repository.js:2812)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.erinnern (src/modules/kraftstoff/repository.js:2813)",
    "tor": "kraftstoffRepository.erinnern",
-   "torOrt": "src/modules/kraftstoff/repository.js:2812",
+   "torOrt": "src/modules/kraftstoff/repository.js:2813",
    "eingabe": {
     "belegId": "{Tankbeleg fehlt de l'Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
     "bearbeiter": "Bettina Rau",
@@ -16042,7 +16042,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:2297"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:2298"
      },
      {
       "was": "état final",
@@ -16072,14 +16072,14 @@
      "porte": "kraftstoffRepository.erinnern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2297",
+     "zeile": "src/modules/kraftstoff/repository.js:2298",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:2297"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:2298"
      },
      "endzustand": "les deux relances comptent : la seconde écriture, rejouée sur l'état frais après la collision, relit erinnerungsStufe et la monte encore (stufe 3), rien n'est perdu"
     }
@@ -18372,7 +18372,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:188 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:189 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich",
@@ -18455,7 +18455,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:188 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:189 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich",
@@ -18562,7 +18562,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:188 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:189 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich",
@@ -21660,7 +21660,7 @@
     "anker": [
      "lohn-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1359 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1394 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigeben",
@@ -21740,7 +21740,7 @@
     "anker": [
      "lohn-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1359 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1394 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigeben",
@@ -21848,7 +21848,7 @@
     "anker": [
      "lohn-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1359 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1394 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigeben",
@@ -25290,9 +25290,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.erinnern (src/modules/notifications/repository.js:1713)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.erinnern (src/modules/notifications/repository.js:1758)",
    "tor": "notificationsRepository.erinnern",
-   "torOrt": "src/modules/notifications/repository.js:1713",
+   "torOrt": "src/modules/notifications/repository.js:1758",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -25356,7 +25356,7 @@
      "porte": "notificationsRepository.erinnern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1945",
+     "zeile": "src/modules/notifications/repository.js:1987",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -25452,9 +25452,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.erinnern (src/modules/notifications/repository.js:1713)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.erinnern (src/modules/notifications/repository.js:1758)",
    "tor": "notificationsRepository.erinnern",
-   "torOrt": "src/modules/notifications/repository.js:1713",
+   "torOrt": "src/modules/notifications/repository.js:1758",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -25492,7 +25492,7 @@
      "porte": "notificationsRepository.erinnern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1945",
+     "zeile": "src/modules/notifications/repository.js:1987",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -25541,9 +25541,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.erinnern (src/modules/notifications/repository.js:1713)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.erinnern (src/modules/notifications/repository.js:1758)",
    "tor": "notificationsRepository.erinnern",
-   "torOrt": "src/modules/notifications/repository.js:1713",
+   "torOrt": "src/modules/notifications/repository.js:1758",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -25639,9 +25639,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markAlleGelesen (src/modules/notifications/repository.js:1710)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markAlleGelesen (src/modules/notifications/repository.js:1755)",
    "tor": "notificationsRepository.markAlleGelesen",
-   "torOrt": "src/modules/notifications/repository.js:1710",
+   "torOrt": "src/modules/notifications/repository.js:1755",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -25702,7 +25702,7 @@
      "porte": "notificationsRepository.markAlleGelesen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1945",
+     "zeile": "src/modules/notifications/repository.js:1987",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -25788,9 +25788,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markAlleGelesen (src/modules/notifications/repository.js:1710)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markAlleGelesen (src/modules/notifications/repository.js:1755)",
    "tor": "notificationsRepository.markAlleGelesen",
-   "torOrt": "src/modules/notifications/repository.js:1710",
+   "torOrt": "src/modules/notifications/repository.js:1755",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -25826,7 +25826,7 @@
      "porte": "notificationsRepository.markAlleGelesen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1945",
+     "zeile": "src/modules/notifications/repository.js:1987",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -25875,9 +25875,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markAlleGelesen (src/modules/notifications/repository.js:1710)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markAlleGelesen (src/modules/notifications/repository.js:1755)",
    "tor": "notificationsRepository.markAlleGelesen",
-   "torOrt": "src/modules/notifications/repository.js:1710",
+   "torOrt": "src/modules/notifications/repository.js:1755",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -25967,9 +25967,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sende (src/modules/notifications/repository.js:1851)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sende (src/modules/notifications/repository.js:1896)",
    "tor": "notificationsRepository.sende",
-   "torOrt": "src/modules/notifications/repository.js:1851",
+   "torOrt": "src/modules/notifications/repository.js:1896",
    "eingabe": {
     "n": {
      "id": "schicht-zuweisung:m03:23.11-29.11.26:2:3",
@@ -26027,7 +26027,7 @@
      "porte": "notificationsRepository.sende",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1945",
+     "zeile": "src/modules/notifications/repository.js:1987",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -26035,7 +26035,7 @@
      "porte": "notificationsRepository.sende",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1880",
+     "zeile": "src/modules/notifications/repository.js:1926",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -26065,7 +26065,7 @@
      "porte": "notificationsRepository.sende",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1851",
+     "zeile": "src/modules/notifications/repository.js:1896",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -26109,9 +26109,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sende (src/modules/notifications/repository.js:1851)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sende (src/modules/notifications/repository.js:1896)",
    "tor": "notificationsRepository.sende",
-   "torOrt": "src/modules/notifications/repository.js:1851",
+   "torOrt": "src/modules/notifications/repository.js:1896",
    "eingabe": {
     "n": {
      "id": "schicht-zuweisung:m03:23.11-29.11.26:2:3",
@@ -26151,7 +26151,7 @@
      "porte": "notificationsRepository.sende",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1945",
+     "zeile": "src/modules/notifications/repository.js:1987",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -26194,9 +26194,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sende (src/modules/notifications/repository.js:1851)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sende (src/modules/notifications/repository.js:1896)",
    "tor": "notificationsRepository.sende",
-   "torOrt": "src/modules/notifications/repository.js:1851",
+   "torOrt": "src/modules/notifications/repository.js:1896",
    "eingabe": {
     "n": {
      "id": "schicht-zuweisung:m04:23.11-29.11.26:3:3",
@@ -26281,9 +26281,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sendeAlle (src/modules/notifications/repository.js:1898)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sendeAlle (src/modules/notifications/repository.js:1944)",
    "tor": "notificationsRepository.sendeAlle",
-   "torOrt": "src/modules/notifications/repository.js:1898",
+   "torOrt": "src/modules/notifications/repository.js:1944",
    "eingabe": {
     "liste": [
      {
@@ -26385,7 +26385,7 @@
      "porte": "notificationsRepository.sendeAlle",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1945",
+     "zeile": "src/modules/notifications/repository.js:1987",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -26393,7 +26393,7 @@
      "porte": "notificationsRepository.sendeAlle",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1929",
+     "zeile": "src/modules/notifications/repository.js:1971",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -26423,7 +26423,7 @@
      "porte": "notificationsRepository.sendeAlle",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1898",
+     "zeile": "src/modules/notifications/repository.js:1944",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -26469,9 +26469,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sendeAlle (src/modules/notifications/repository.js:1898)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sendeAlle (src/modules/notifications/repository.js:1944)",
    "tor": "notificationsRepository.sendeAlle",
-   "torOrt": "src/modules/notifications/repository.js:1898",
+   "torOrt": "src/modules/notifications/repository.js:1944",
    "eingabe": {
     "liste": [
      {
@@ -26541,7 +26541,7 @@
      "porte": "notificationsRepository.sendeAlle",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1945",
+     "zeile": "src/modules/notifications/repository.js:1987",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -26584,9 +26584,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sendeAlle (src/modules/notifications/repository.js:1898)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sendeAlle (src/modules/notifications/repository.js:1944)",
    "tor": "notificationsRepository.sendeAlle",
-   "torOrt": "src/modules/notifications/repository.js:1898",
+   "torOrt": "src/modules/notifications/repository.js:1944",
    "eingabe": {
     "liste": [
      {
@@ -28137,7 +28137,7 @@
     "anker": [
      "statistiker-entscheidung-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:765 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:756 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-vorschlagen"
@@ -28224,7 +28224,7 @@
     "anker": [
      "statistiker-entscheidung-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:765 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:756 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-vorschlagen"
@@ -28335,7 +28335,7 @@
     "anker": [
      "statistiker-entscheidung-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:765 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:756 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-vorschlagen"
@@ -28907,7 +28907,7 @@
     "anker": [
      "statistiker-wirtschaftsregeln-aendern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:471 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche wirtschaftRegelnRepository.setzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Wirtschafts-Regeln ändern »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:462 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche wirtschaftRegelnRepository.setzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Wirtschafts-Regeln ändern »"
    },
    "funktion": [
     "BE|statistiker|statistiker-wirtschaftsregeln-aendern"
@@ -28986,7 +28986,7 @@
     "anker": [
      "statistiker-wirtschaftsregeln-aendern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:471 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche wirtschaftRegelnRepository.setzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Wirtschafts-Regeln ändern »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:462 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche wirtschaftRegelnRepository.setzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Wirtschafts-Regeln ändern »"
    },
    "funktion": [
     "BE|statistiker|statistiker-wirtschaftsregeln-aendern"
@@ -29090,7 +29090,7 @@
     "anker": [
      "statistiker-wirtschaftsregeln-aendern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:471 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche wirtschaftRegelnRepository.setzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Wirtschafts-Regeln ändern »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:462 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche wirtschaftRegelnRepository.setzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Wirtschafts-Regeln ändern »"
    },
    "funktion": [
     "BE|statistiker|statistiker-wirtschaftsregeln-aendern"
@@ -34215,7 +34215,7 @@
     "anker": [
      "ze-durch-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1210 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1257 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    }
   },
   {
@@ -34300,7 +34300,7 @@
     "anker": [
      "ze-durch-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1210 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1257 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.durchfuehrungSetzen#kontrolle"
@@ -34417,7 +34417,7 @@
     "anker": [
      "ze-durch-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1210 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1257 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.durchfuehrungSetzen#kontrolle"
@@ -34577,7 +34577,7 @@
     "anker": [
      "ze-ist-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1109 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1156 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    }
   },
   {
@@ -34660,7 +34660,7 @@
     "anker": [
      "ze-ist-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1109 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1156 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.istSetzen#kontrolle"
@@ -34775,7 +34775,7 @@
     "anker": [
      "ze-ist-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1109 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1156 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.istSetzen#kontrolle"
@@ -34936,7 +34936,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1166 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.melden : ansicht « ma », chemin « Mappe (App Mitarbeiter) › Zeiterfassung, mein Team »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1213 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.melden : ansicht « ma », chemin « Mappe (App Mitarbeiter) › Zeiterfassung, mein Team »"
    }
   },
   {
@@ -35018,7 +35018,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1166 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.melden : ansicht « ma », chemin « Mappe (App Mitarbeiter) › Zeiterfassung, mein Team »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1213 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.melden : ansicht « ma », chemin « Mappe (App Mitarbeiter) › Zeiterfassung, mein Team »"
    },
    "nach": [
     "2026-11-26|mitarbeiter|passage|zeitbefundRepository.melden#kontrolle"
@@ -35132,7 +35132,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1166 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.melden : ansicht « ma », chemin « Mappe (App Mitarbeiter) › Zeiterfassung, mein Team »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1213 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.melden : ansicht « ma », chemin « Mappe (App Mitarbeiter) › Zeiterfassung, mein Team »"
    },
    "nach": [
     "2026-11-26|mitarbeiter|passage|zeitbefundRepository.melden#kontrolle"
@@ -35213,7 +35213,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1166 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1213 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    }
   },
   {
@@ -35356,7 +35356,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1166 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1213 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|ohne-grund|zeitbefundRepository.qualifizieren#kontrolle"
@@ -35439,7 +35439,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1166 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1213 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.qualifizieren#kontrolle"
@@ -35551,7 +35551,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1166 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1213 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.qualifizieren#kontrolle"
@@ -37780,7 +37780,7 @@
     "anker": [
      "statistiker-entscheidung-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:765 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:756 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-vorschlagen"
@@ -37982,7 +37982,7 @@
     "anker": [
      "lohn-export-datev"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1089 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1124 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
    },
    "funktion": [
     "BE|lohn|lohn-export-datev",
@@ -44253,9 +44253,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.ablehnen (src/modules/kraftstoff/repository.js:2758)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.ablehnen (src/modules/kraftstoff/repository.js:2759)",
    "tor": "kraftstoffRepository.ablehnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2758",
+   "torOrt": "src/modules/kraftstoff/repository.js:2759",
    "eingabe": {
     "anfrageId": "{anfrageId}",
     "grund": "",
@@ -44284,7 +44284,7 @@
      "porte": "kraftstoffRepository.ablehnen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1526",
+     "zeile": "src/modules/kraftstoff/repository.js:1527",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ablehnungsgrund ist Pflicht",
@@ -44323,9 +44323,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.ablehnen (src/modules/kraftstoff/repository.js:2758)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.ablehnen (src/modules/kraftstoff/repository.js:2759)",
    "tor": "kraftstoffRepository.ablehnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2758",
+   "torOrt": "src/modules/kraftstoff/repository.js:2759",
    "eingabe": {
     "anfrageId": "{anfrageId}",
     "grund": "LAUF 4, essai : la demande n'est pas fondée sur une Schicht",
@@ -44379,7 +44379,7 @@
      "porte": "kraftstoffRepository.ablehnen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2867",
+     "zeile": "src/modules/kraftstoff/repository.js:2868",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -44387,7 +44387,7 @@
      "porte": "kraftstoffRepository.ablehnen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1525",
+     "zeile": "src/modules/kraftstoff/repository.js:1526",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -44402,7 +44402,7 @@
      "porte": "kraftstoffRepository.ablehnen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1523",
+     "zeile": "src/modules/kraftstoff/repository.js:1524",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur l'Anfrage déjà abgelehnt, la porte relit l'état et refuse (le statut n'est plus eingereicht) : aucune seconde cloche, aucune seconde ligne de Verlauf",
@@ -44412,7 +44412,7 @@
      "porte": "kraftstoffRepository.ablehnen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1548",
+     "zeile": "src/modules/kraftstoff/repository.js:1549",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "anfrage_abgelehnt",
@@ -44422,7 +44422,7 @@
      "porte": "kraftstoffRepository.ablehnen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1539",
+     "zeile": "src/modules/kraftstoff/repository.js:1540",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -44469,9 +44469,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.ablehnen (src/modules/kraftstoff/repository.js:2758)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.ablehnen (src/modules/kraftstoff/repository.js:2759)",
    "tor": "kraftstoffRepository.ablehnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2758",
+   "torOrt": "src/modules/kraftstoff/repository.js:2759",
    "eingabe": {
     "anfrageId": "{anfrageId}",
     "grund": "LAUF 4, essai : la demande n'est pas fondée sur une Schicht",
@@ -44485,7 +44485,7 @@
      "filter": {
       "key": "eq.state:fuelreq"
      },
-     "quelle": "src/modules/kraftstoff/repository.js:1533"
+     "quelle": "src/modules/kraftstoff/repository.js:1534"
     }
    },
    "erwartet": {
@@ -44509,7 +44509,7 @@
      "porte": "kraftstoffRepository.ablehnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2867",
+     "zeile": "src/modules/kraftstoff/repository.js:2868",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -44560,9 +44560,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.ablehnen (src/modules/kraftstoff/repository.js:2758)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.ablehnen (src/modules/kraftstoff/repository.js:2759)",
    "tor": "kraftstoffRepository.ablehnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2758",
+   "torOrt": "src/modules/kraftstoff/repository.js:2759",
    "eingabe": {
     "anfrageId": "{anfrageId}",
     "grund": "second onglet, même refus",
@@ -44582,7 +44582,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1533"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1534"
      },
      {
       "was": "état final",
@@ -44612,7 +44612,7 @@
      "porte": "kraftstoffRepository.ablehnen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1533",
+     "zeile": "src/modules/kraftstoff/repository.js:1534",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Anfrage bereits bearbeitet (Status {status})",
@@ -44621,7 +44621,7 @@
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1533"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1534"
      },
      "endzustand": "l'Anfrage est abgelehnt une seule fois, avec le grund et le bearbeiter du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit le statut abgelehnt"
     }
@@ -44661,9 +44661,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegverlustZuruecknehmen (src/modules/kraftstoff/repository.js:2833)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegverlustZuruecknehmen (src/modules/kraftstoff/repository.js:2834)",
    "tor": "kraftstoffRepository.belegverlustZuruecknehmen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2833",
+   "torOrt": "src/modules/kraftstoff/repository.js:2834",
    "eingabe": {
     "verlustId": "{Belegverlust de Piotr Zieliński (m13), Anfrage nr 13 — VT2609-B04 Saarbrücken, 300 €, reconnu le 26.11}",
     "grund": "LAUF 4, essai : perte reconnue sur la mauvaise transaction",
@@ -44726,7 +44726,7 @@
      "porte": "kraftstoffRepository.belegverlustZuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2867",
+     "zeile": "src/modules/kraftstoff/repository.js:2868",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -44734,7 +44734,7 @@
      "porte": "kraftstoffRepository.belegverlustZuruecknehmen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2171",
+     "zeile": "src/modules/kraftstoff/repository.js:2172",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -44749,7 +44749,7 @@
      "porte": "kraftstoffRepository.belegverlustZuruecknehmen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2169",
+     "zeile": "src/modules/kraftstoff/repository.js:2170",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur la perte déjà reprise, la porte relit l'entrée et refuse : aucune seconde marque, aucun second avis",
@@ -44759,7 +44759,7 @@
      "porte": "kraftstoffRepository.belegverlustZuruecknehmen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2183",
+     "zeile": "src/modules/kraftstoff/repository.js:2184",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "belegverlust_zurueckgenommen",
@@ -44769,7 +44769,7 @@
      "porte": "kraftstoffRepository.belegverlustZuruecknehmen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2189",
+     "zeile": "src/modules/kraftstoff/repository.js:2190",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -44825,9 +44825,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.freigabeKorrigieren (src/modules/kraftstoff/repository.js:2827)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.freigabeKorrigieren (src/modules/kraftstoff/repository.js:2828)",
    "tor": "kraftstoffRepository.freigabeKorrigieren",
-   "torOrt": "src/modules/kraftstoff/repository.js:2827",
+   "torOrt": "src/modules/kraftstoff/repository.js:2828",
    "eingabe": {
     "anfrageId": "{Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
     "betragNeu": 250,
@@ -44865,7 +44865,7 @@
      "porte": "kraftstoffRepository.freigabeKorrigieren",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1628",
+     "zeile": "src/modules/kraftstoff/repository.js:1629",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
@@ -44903,9 +44903,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.freigabeKorrigieren (src/modules/kraftstoff/repository.js:2827)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.freigabeKorrigieren (src/modules/kraftstoff/repository.js:2828)",
    "tor": "kraftstoffRepository.freigabeKorrigieren",
-   "torOrt": "src/modules/kraftstoff/repository.js:2827",
+   "torOrt": "src/modules/kraftstoff/repository.js:2828",
    "eingabe": {
     "anfrageId": "{Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
     "betragNeu": 250,
@@ -44969,7 +44969,7 @@
      "porte": "kraftstoffRepository.freigabeKorrigieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2867",
+     "zeile": "src/modules/kraftstoff/repository.js:2868",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -44977,7 +44977,7 @@
      "porte": "kraftstoffRepository.freigabeKorrigieren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1659",
+     "zeile": "src/modules/kraftstoff/repository.js:1660",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -44987,7 +44987,7 @@
      "porte": "kraftstoffRepository.freigabeKorrigieren",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1634",
+     "zeile": "src/modules/kraftstoff/repository.js:1635",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le même montant re-signé n'est pas une décision : la porte rend l'Anfrage telle quelle, rien n'est écrit, rien ne sonne",
@@ -44997,7 +44997,7 @@
      "porte": "kraftstoffRepository.freigabeKorrigieren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1696",
+     "zeile": "src/modules/kraftstoff/repository.js:1697",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "freigabe_korrigiert",
@@ -45007,7 +45007,7 @@
      "porte": "kraftstoffRepository.freigabeKorrigieren",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1702",
+     "zeile": "src/modules/kraftstoff/repository.js:1703",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -45064,9 +45064,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.freigabeKorrigieren (src/modules/kraftstoff/repository.js:2827)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.freigabeKorrigieren (src/modules/kraftstoff/repository.js:2828)",
    "tor": "kraftstoffRepository.freigabeKorrigieren",
-   "torOrt": "src/modules/kraftstoff/repository.js:2827",
+   "torOrt": "src/modules/kraftstoff/repository.js:2828",
    "eingabe": {
     "anfrageId": "{Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
     "betragNeu": 250,
@@ -45104,7 +45104,7 @@
      "porte": "kraftstoffRepository.freigabeKorrigieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2867",
+     "zeile": "src/modules/kraftstoff/repository.js:2868",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -45154,9 +45154,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.freigabeKorrigieren (src/modules/kraftstoff/repository.js:2827)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.freigabeKorrigieren (src/modules/kraftstoff/repository.js:2828)",
    "tor": "kraftstoffRepository.freigabeKorrigieren",
-   "torOrt": "src/modules/kraftstoff/repository.js:2827",
+   "torOrt": "src/modules/kraftstoff/repository.js:2828",
    "eingabe": {
     "anfrageId": "{Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
     "betragNeu": 270,
@@ -45175,7 +45175,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1681"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1682"
      },
      {
       "was": "état final",
@@ -45205,14 +45205,14 @@
      "porte": "kraftstoffRepository.freigabeKorrigieren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1681",
+     "zeile": "src/modules/kraftstoff/repository.js:1682",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1681"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1682"
      },
      "endzustand": "les deux corrections sont tracées l'une sous l'autre dans revisionen (300 vers 250, puis 250 vers 270) et le dernier montant l'emporte : la seconde écriture, rejouée sur l'état frais après la collision, part du montant du premier onglet"
     }
@@ -45251,9 +45251,9 @@
     "konto": "p-vt2609-m13"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tuevAbweisen (src/modules/kraftstoff/repository.js:2607)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tuevAbweisen (src/modules/kraftstoff/repository.js:2608)",
    "tor": "kraftstoffRepository.tuevAbweisen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2607",
+   "torOrt": "src/modules/kraftstoff/repository.js:2608",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-04",
     "name": "Piotr Zieliński",
@@ -45303,7 +45303,7 @@
      "porte": "kraftstoffRepository.tuevAbweisen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2867",
+     "zeile": "src/modules/kraftstoff/repository.js:2868",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -45872,7 +45872,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:188 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:189 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -46036,7 +46036,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:188 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:189 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -46124,7 +46124,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:188 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:189 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -46228,7 +46228,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:188 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:189 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -48889,7 +48889,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1371 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1406 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigabe-zurueck",
@@ -49061,7 +49061,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1371 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1406 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigabe-zurueck",
@@ -49149,7 +49149,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1371 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1406 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigabe-zurueck",
@@ -49257,7 +49257,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1371 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1406 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigabe-zurueck",
@@ -52511,9 +52511,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:1739)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:1784)",
    "tor": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
-   "torOrt": "src/modules/notifications/repository.js:1739",
+   "torOrt": "src/modules/notifications/repository.js:1784",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -52585,9 +52585,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:1739)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:1784)",
    "tor": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
-   "torOrt": "src/modules/notifications/repository.js:1739",
+   "torOrt": "src/modules/notifications/repository.js:1784",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -52649,7 +52649,7 @@
      "porte": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1945",
+     "zeile": "src/modules/notifications/repository.js:1987",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -52758,9 +52758,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:1739)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:1784)",
    "tor": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
-   "torOrt": "src/modules/notifications/repository.js:1739",
+   "torOrt": "src/modules/notifications/repository.js:1784",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -52797,7 +52797,7 @@
      "porte": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1945",
+     "zeile": "src/modules/notifications/repository.js:1987",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Lesemarkierung zum Zurücknehmen",
@@ -52844,9 +52844,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:1739)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:1784)",
    "tor": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
-   "torOrt": "src/modules/notifications/repository.js:1739",
+   "torOrt": "src/modules/notifications/repository.js:1784",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -52941,9 +52941,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehen (src/modules/notifications/repository.js:1758)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehen (src/modules/notifications/repository.js:1803)",
    "tor": "notificationsRepository.zurueckziehen",
-   "torOrt": "src/modules/notifications/repository.js:1758",
+   "torOrt": "src/modules/notifications/repository.js:1803",
    "eingabe": {
     "id": "schicht-zuweisung:m03:23.11-29.11.26:2:3"
    },
@@ -52988,7 +52988,7 @@
      "porte": "notificationsRepository.zurueckziehen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1945",
+     "zeile": "src/modules/notifications/repository.js:1987",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -53096,9 +53096,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehen (src/modules/notifications/repository.js:1758)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehen (src/modules/notifications/repository.js:1803)",
    "tor": "notificationsRepository.zurueckziehen",
-   "torOrt": "src/modules/notifications/repository.js:1758",
+   "torOrt": "src/modules/notifications/repository.js:1803",
    "eingabe": {
     "id": "schicht-zuweisung:m03:23.11-29.11.26:2:3",
     "basis": {
@@ -53125,7 +53125,7 @@
      "porte": "notificationsRepository.zurueckziehen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1945",
+     "zeile": "src/modules/notifications/repository.js:1987",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -53168,9 +53168,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehen (src/modules/notifications/repository.js:1758)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehen (src/modules/notifications/repository.js:1803)",
    "tor": "notificationsRepository.zurueckziehen",
-   "torOrt": "src/modules/notifications/repository.js:1758",
+   "torOrt": "src/modules/notifications/repository.js:1803",
    "eingabe": {
     "id": "schicht-zuweisung:m04:23.11-29.11.26:3:3",
     "_zweitesOnglet": {
@@ -53242,9 +53242,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehenAlle (src/modules/notifications/repository.js:1780)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehenAlle (src/modules/notifications/repository.js:1825)",
    "tor": "notificationsRepository.zurueckziehenAlle",
-   "torOrt": "src/modules/notifications/repository.js:1780",
+   "torOrt": "src/modules/notifications/repository.js:1825",
    "eingabe": {
     "ids": [
      "schicht-zuweisung:m03:23.11-29.11.26:2:3",
@@ -53289,7 +53289,7 @@
      "porte": "notificationsRepository.zurueckziehenAlle",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1945",
+     "zeile": "src/modules/notifications/repository.js:1987",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -53297,7 +53297,7 @@
      "porte": "notificationsRepository.zurueckziehenAlle",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1791",
+     "zeile": "src/modules/notifications/repository.js:1836",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -53396,9 +53396,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehenAlle (src/modules/notifications/repository.js:1780)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehenAlle (src/modules/notifications/repository.js:1825)",
    "tor": "notificationsRepository.zurueckziehenAlle",
-   "torOrt": "src/modules/notifications/repository.js:1780",
+   "torOrt": "src/modules/notifications/repository.js:1825",
    "eingabe": {
     "ids": [
      "schicht-zuweisung:m03:23.11-29.11.26:2:3",
@@ -53429,7 +53429,7 @@
      "porte": "notificationsRepository.zurueckziehenAlle",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1945",
+     "zeile": "src/modules/notifications/repository.js:1987",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -53472,9 +53472,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehenAlle (src/modules/notifications/repository.js:1780)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehenAlle (src/modules/notifications/repository.js:1825)",
    "tor": "notificationsRepository.zurueckziehenAlle",
-   "torOrt": "src/modules/notifications/repository.js:1780",
+   "torOrt": "src/modules/notifications/repository.js:1825",
    "eingabe": {
     "ids": [
      "schicht-zuweisung:m01:23.11-29.11.26:0:3"
@@ -54481,7 +54481,7 @@
     "anker": [
      "statistiker-wirtschaftsregeln-reset"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:472 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche wirtschaftRegelnRepository.zuruecksetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › ↺ Auf Standard zurücksetzen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:463 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche wirtschaftRegelnRepository.zuruecksetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › ↺ Auf Standard zurücksetzen »"
    },
    "funktion": [
     "BE|statistiker|statistiker-wirtschaftsregeln-reset"
@@ -54629,7 +54629,7 @@
     "anker": [
      "statistiker-wirtschaftsregeln-reset"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:472 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche wirtschaftRegelnRepository.zuruecksetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › ↺ Auf Standard zurücksetzen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:463 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche wirtschaftRegelnRepository.zuruecksetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › ↺ Auf Standard zurücksetzen »"
    },
    "funktion": [
     "BE|statistiker|statistiker-wirtschaftsregeln-reset"
@@ -54714,7 +54714,7 @@
     "anker": [
      "statistiker-wirtschaftsregeln-reset"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:472 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche wirtschaftRegelnRepository.zuruecksetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › ↺ Auf Standard zurücksetzen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:463 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche wirtschaftRegelnRepository.zuruecksetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › ↺ Auf Standard zurücksetzen »"
    },
    "funktion": [
     "BE|statistiker|statistiker-wirtschaftsregeln-reset"
@@ -54818,7 +54818,7 @@
     "anker": [
      "statistiker-wirtschaftsregeln-reset"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:472 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche wirtschaftRegelnRepository.zuruecksetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › ↺ Auf Standard zurücksetzen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:463 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche wirtschaftRegelnRepository.zuruecksetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › ↺ Auf Standard zurücksetzen »"
    },
    "funktion": [
     "BE|statistiker|statistiker-wirtschaftsregeln-reset"
@@ -54896,7 +54896,7 @@
     "anker": [
      "statistiker-wirtschaftsregeln-reset"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:472 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche wirtschaftRegelnRepository.zuruecksetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › ↺ Auf Standard zurücksetzen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:463 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche wirtschaftRegelnRepository.zuruecksetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › ↺ Auf Standard zurücksetzen »"
    },
    "funktion": [
     "BE|statistiker|statistiker-wirtschaftsregeln-reset"
@@ -57464,7 +57464,7 @@
     "anker": [
      "ze-korrektur"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1230 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrigieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1277 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrigieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "kontrollParameter": {
     "RÜCKWEG": {
@@ -57631,7 +57631,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1008 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizierungZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1055 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizierungZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.qualifizieren#kontrolle"
@@ -58255,9 +58255,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.anfrageWiederOeffnen (src/modules/kraftstoff/repository.js:2826)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.anfrageWiederOeffnen (src/modules/kraftstoff/repository.js:2827)",
    "tor": "kraftstoffRepository.anfrageWiederOeffnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2826",
+   "torOrt": "src/modules/kraftstoff/repository.js:2827",
    "eingabe": {
     "anfrageId": "{anfrageId}",
     "grund": "",
@@ -58294,7 +58294,7 @@
      "porte": "kraftstoffRepository.anfrageWiederOeffnen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1588",
+     "zeile": "src/modules/kraftstoff/repository.js:1589",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
@@ -58332,9 +58332,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.anfrageWiederOeffnen (src/modules/kraftstoff/repository.js:2826)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.anfrageWiederOeffnen (src/modules/kraftstoff/repository.js:2827)",
    "tor": "kraftstoffRepository.anfrageWiederOeffnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2826",
+   "torOrt": "src/modules/kraftstoff/repository.js:2827",
    "eingabe": {
     "anfrageId": "{anfrageId}",
     "grund": "LAUF 4, essai : la demande est fondée après relecture",
@@ -58396,7 +58396,7 @@
      "porte": "kraftstoffRepository.anfrageWiederOeffnen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2867",
+     "zeile": "src/modules/kraftstoff/repository.js:2868",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -58404,7 +58404,7 @@
      "porte": "kraftstoffRepository.anfrageWiederOeffnen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1593",
+     "zeile": "src/modules/kraftstoff/repository.js:1594",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -58419,7 +58419,7 @@
      "porte": "kraftstoffRepository.anfrageWiederOeffnen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1590",
+     "zeile": "src/modules/kraftstoff/repository.js:1591",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur l'Anfrage déjà rouverte, la porte relit l'état et refuse (le statut n'est plus abgelehnt) : aucune seconde ligne de revisionen, aucun second avis",
@@ -58429,7 +58429,7 @@
      "porte": "kraftstoffRepository.anfrageWiederOeffnen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1607",
+     "zeile": "src/modules/kraftstoff/repository.js:1608",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "anfrage_wieder_geoeffnet",
@@ -58439,7 +58439,7 @@
      "porte": "kraftstoffRepository.anfrageWiederOeffnen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1614",
+     "zeile": "src/modules/kraftstoff/repository.js:1615",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -58486,9 +58486,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.anfrageWiederOeffnen (src/modules/kraftstoff/repository.js:2826)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.anfrageWiederOeffnen (src/modules/kraftstoff/repository.js:2827)",
    "tor": "kraftstoffRepository.anfrageWiederOeffnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2826",
+   "torOrt": "src/modules/kraftstoff/repository.js:2827",
    "eingabe": {
     "anfrageId": "{anfrageId}",
     "grund": "LAUF 4, essai : la demande est fondée après relecture",
@@ -58525,7 +58525,7 @@
      "porte": "kraftstoffRepository.anfrageWiederOeffnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2867",
+     "zeile": "src/modules/kraftstoff/repository.js:2868",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -58575,9 +58575,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.anfrageWiederOeffnen (src/modules/kraftstoff/repository.js:2826)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.anfrageWiederOeffnen (src/modules/kraftstoff/repository.js:2827)",
    "tor": "kraftstoffRepository.anfrageWiederOeffnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2826",
+   "torOrt": "src/modules/kraftstoff/repository.js:2827",
    "eingabe": {
     "anfrageId": "{anfrageId}",
     "grund": "second onglet, même réouverture",
@@ -58597,7 +58597,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1604"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1605"
      },
      {
       "was": "état final",
@@ -58627,7 +58627,7 @@
      "porte": "kraftstoffRepository.anfrageWiederOeffnen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1604",
+     "zeile": "src/modules/kraftstoff/repository.js:1605",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Nur eine abgelehnte Anfrage wird wieder geöffnet (Status {status})",
@@ -58636,7 +58636,7 @@
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1604"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1605"
      },
      "endzustand": "l'Anfrage est rouverte une seule fois (eingereicht, une ligne de revisionen) ; la seconde écriture, rejouée sur l'état frais, voit le statut eingereicht"
     }
@@ -58822,7 +58822,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:188 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:189 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -58907,7 +58907,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:188 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:189 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -59008,7 +59008,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:188 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:189 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -63470,7 +63470,7 @@
     "anker": [
      "lohn-export-datev"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1089 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1124 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
    },
    "funktion": [
     "BE|lohn|lohn-export-datev",
@@ -64322,9 +64322,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.erinnern (src/modules/kraftstoff/repository.js:2812)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.erinnern (src/modules/kraftstoff/repository.js:2813)",
    "tor": "kraftstoffRepository.erinnern",
-   "torOrt": "src/modules/kraftstoff/repository.js:2812",
+   "torOrt": "src/modules/kraftstoff/repository.js:2813",
    "eingabe": {
     "belegId": "{Tankbeleg fehlt de l'Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
     "bearbeiter": "Hakan Öz",
@@ -65321,7 +65321,7 @@
     "anker": [
      "statistiker-wirtschaftsregeln-aendern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:471 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche wirtschaftRegelnRepository.setzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Wirtschafts-Regeln ändern »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:462 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche wirtschaftRegelnRepository.setzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Wirtschafts-Regeln ändern »"
    },
    "funktion": [
     "BE|statistiker|statistiker-wirtschaftsregeln-aendern"
@@ -65980,7 +65980,7 @@
     "anker": [
      "ze-durch-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1210 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1257 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.durchfuehrungSetzen#kontrolle"
@@ -66067,7 +66067,7 @@
     "anker": [
      "ze-ist-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1109 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1156 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.istSetzen#kontrolle"
@@ -66106,9 +66106,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.ablehnen (src/modules/kraftstoff/repository.js:2758)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.ablehnen (src/modules/kraftstoff/repository.js:2759)",
    "tor": "kraftstoffRepository.ablehnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2758",
+   "torOrt": "src/modules/kraftstoff/repository.js:2759",
    "eingabe": {
     "anfrageId": "{anfrageId}",
     "grund": "LAUF 4, essai : la demande n'est pas fondée sur une Schicht",
@@ -66182,9 +66182,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegverlustZuruecknehmen (src/modules/kraftstoff/repository.js:2833)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegverlustZuruecknehmen (src/modules/kraftstoff/repository.js:2834)",
    "tor": "kraftstoffRepository.belegverlustZuruecknehmen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2833",
+   "torOrt": "src/modules/kraftstoff/repository.js:2834",
    "eingabe": {
     "verlustId": "{Belegverlust de Piotr Zieliński (m13), Anfrage nr 13 — VT2609-B04 Saarbrücken, 300 €, reconnu le 26.11}",
     "grund": "LAUF 4, essai : perte reconnue sur la mauvaise transaction",
@@ -66262,9 +66262,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.freigabeKorrigieren (src/modules/kraftstoff/repository.js:2827)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.freigabeKorrigieren (src/modules/kraftstoff/repository.js:2828)",
    "tor": "kraftstoffRepository.freigabeKorrigieren",
-   "torOrt": "src/modules/kraftstoff/repository.js:2827",
+   "torOrt": "src/modules/kraftstoff/repository.js:2828",
    "eingabe": {
     "anfrageId": "{Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
     "betragNeu": 250,
@@ -66346,9 +66346,9 @@
     "konto": "p-vt2609-m13"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tuevAbweisen (src/modules/kraftstoff/repository.js:2607)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tuevAbweisen (src/modules/kraftstoff/repository.js:2608)",
    "tor": "kraftstoffRepository.tuevAbweisen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2607",
+   "torOrt": "src/modules/kraftstoff/repository.js:2608",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-04",
     "name": "Piotr Zieliński",
@@ -66878,9 +66878,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.anfrageWiederOeffnen (src/modules/kraftstoff/repository.js:2826)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.anfrageWiederOeffnen (src/modules/kraftstoff/repository.js:2827)",
    "tor": "kraftstoffRepository.anfrageWiederOeffnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2826",
+   "torOrt": "src/modules/kraftstoff/repository.js:2827",
    "eingabe": {
     "anfrageId": "{anfrageId}",
     "grund": "LAUF 4, essai : la demande est fondée après relecture",

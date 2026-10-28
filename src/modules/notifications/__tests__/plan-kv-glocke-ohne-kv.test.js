@@ -48,7 +48,7 @@ describe("Plan KV étape 3 · interrupteur absent = aujourd'hui", () => {
   it("sende : la table, puis la copie au magasin", async () => {
     faux.rpc.glocke_senden = { geschrieben: 1, empfaenger: 1, unveraendert: 0 };
     await notificationsRepository.sende({ id: "a1", an: "dispo:lnb", typ: "test", titel: "T" });
-    expect(faux.aufrufe.map((x) => x.nom)).toEqual(["glocke_senden"]);
+    expect(faux.aufrufe.map((x) => x.nom)).toEqual(["glocke_unveraendert_lesen", "glocke_senden"]);   // R3.4 P2 : la lecture à blanc d'abord
     expect(kvGlocken().map((n) => n.id)).toEqual(["a1"]);
   });
 });
@@ -69,7 +69,7 @@ describe("Plan KV étape 3 · interrupteur posé = la table seule", () => {
     const r = await notificationsRepository.sendeAlle([
       { id: "b1", an: "dispo:lnb", typ: "test", titel: "1" }, { id: "b2", an: "dispo:lnb", typ: "test", titel: "2" }]);
     expect(r.map((n) => n.id)).toEqual(["b1", "b2"]);
-    expect(faux.aufrufe.map((x) => x.nom)).toEqual(["glocke_senden"]);
+    expect(faux.aufrufe.map((x) => x.nom)).toEqual(["glocke_unveraendert_lesen", "glocke_senden"]);   // R3.4 P2 : la lecture à blanc d'abord
     expect(kvGlocken()).toEqual([]);
   });
 

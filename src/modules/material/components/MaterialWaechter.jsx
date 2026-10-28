@@ -139,7 +139,7 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
       // au plus). Le garde du haut (`inventar` vide ⇒ on sort) vaut aussi pour
       // celle-ci : on ne pose jamais un radar sur un magasin pas encore lu.
       const lot = [...notifs, ...bestandNotifs];
-      if (lot.length) await notificationsRepository.sendeAlle(lot, { nurNeue: true });
+      if (lot.length) await notificationsRepository.sendeAlle(lot);
       // §11.1 — l'émetteur retire, avec les ids qu'il avait utilisés. Ce que la
       // règle émettrait MAINTENANT est la seule liste légitime : le reste de sa
       // famille (une position rentrée, un porteur qui a rendu sa part, un

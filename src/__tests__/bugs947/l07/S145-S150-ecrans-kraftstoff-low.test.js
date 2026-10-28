@@ -420,7 +420,7 @@ describe("S146-3 / S146-8 — la cloche et la carte", () => {
       .not.toMatch(/if \(gesendet\.current\.has\(m\.id\)\) return false;\s*\n\s*gesendet\.current\.add\(m\.id\);/);
     expect(SRC).toMatch(/const lot = meldungen\.filter\(\(m\) => !gesendet\.current\.has\(m\.id\)\);/);
     expect(SRC, "le cache se remplit APRES que la file a accepte")
-      .toMatch(/await notificationsRepository\.sendeAlle\(lot(, \{ nurNeue: true \})?\);\s*\n\s*for \(const m of lot\) gesendet\.current\.add\(m\.id\);/);
+      .toMatch(/await notificationsRepository\.sendeAlle\(lot\);\s*\n\s*for \(const m of lot\) gesendet\.current\.add\(m\.id\);/);
   });
 
   it("S146-8 : la carte decidee se remonte avec les valeurs de la decision", () => {

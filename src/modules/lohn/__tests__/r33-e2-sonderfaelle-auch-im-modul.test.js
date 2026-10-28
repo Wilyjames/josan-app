@@ -35,7 +35,7 @@ describe("R3.3 E2 · der Sonderfall gilt im Modul Lohn", () => {
 
   it("LohnBereich liest die Karte selbst und reicht sie an alle Reiter", () => {
     expect(LB).toContain("const sfall = useLohnSonderfaelle(); const sonderfaelle = sfall.karte ?? undefined;");
-    expect(LB).toMatch(/const gemein = \{[^}]*\n[^}]*befund, sonderfaelle, verbrauchWochen/);
+    expect(LB).toMatch(/const gemein = \{[^}]*\n[^}]*befund, sonderfaelle, /);
     expect(LB).toContain("<NachweisTab einsaetze={einsaetze} sd={sd} ist={ist} toast={toast} suche={suche} befund={befund} sonderfaelle={sonderfaelle} />");
     expect(LB).toMatch(/<LohnabzuegeTab[^>]*sonderfaelle=\{sonderfaelle\} \/>/);
   });

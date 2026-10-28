@@ -7,7 +7,7 @@
 //  cloches à id déterministe (elles se remplacent). Les seuils §H et la
 //  Verwaltungsregel §B.9 se règlent ici, jamais dans le code.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -31,7 +31,7 @@ import { pilotUebersicht, wirtschaftsAlarme, ursachenAusVergleich, simulation,
 // 03.09.2026 · K-1677 — le mot du régime vient du DOMICILE UNIQUE (logic.js),
 // pas d'une troisième copie recopiée d'un écran voisin.
 import { defizitAnalyse, kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT } from "../logic.js";
-import { notificationsRepository } from "../../notifications/repository.js";
+import { notificationsRepository } from "../../notifications/repository.js"; import { alarmGlockenSenden } from "../alarmGlocken.js";
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
@@ -233,16 +233,11 @@ export default function WirtschaftCockpit({ ctx }) {
 
   // §P — chaque alerte part en cloche à id DÉTERMINISTE : elle se
   // remplace au fil des recalculs, elle ne s'empile jamais.
-  // R3.4 (28.10.2026, Wächter-Glocken-Bank : 68 glocke_senden à l'ouverture) : UN lot, une
-  // fois par contenu et par page (`alarmGesendet`), et seulement ce que le serveur n'a pas
-  // encore (`nurNeue`) — l'ouverture d'un écran déjà sonné n'écrit plus rien.
-  const alarmGesendet = useRef("");
   useEffect(() => {
     // n°60 : ces alarmes ouvrent `view: "rentab"` — « Rentabilität je
     // Baustelle », le premier écran du Statistiker — et ne partaient qu'à la
     // Geschäftsführung. Celui dont c'est le métier ne les recevait pas.
-    // La GF tranche, le Statistiker instruit : les deux comptent.
-    const lot = [];
+    const lot = [];   // La GF tranche, le Statistiker instruit : les deux comptent. — R3.3.1 : les MÊMES avis, rassemblés…
     for (const a of alarme.slice(0, 12))
       for (const drole of STATISTIK_ALARM_EMPFAENGER)
         lot.push({
@@ -251,11 +246,7 @@ export default function WirtschaftCockpit({ ctx }) {
           prioritaet: a.prio === "wichtig" ? "wichtig" : "info",
           titel: tt("Wirtschaftlichkeit") + (a.baustelle ? `: ${a.baustelle}` : ""),
           text: `[${res.ankerKey}] ` + a.text, ziel: { view: "rentab" },
-        });
-    const sig = JSON.stringify(lot);
-    if (!lot.length || sig === alarmGesendet.current) return;
-    alarmGesendet.current = sig;
-    notificationsRepository.sendeAlle(lot, { nurNeue: true }).catch(() => {});
+        }); alarmGlockenSenden(lot, notificationsRepository);   // …partent en UN lot, seulement s'ils ont changé (alarmGlocken.js)
     // eslint-disable-next-line react-hooks/exhaustive-deps -- res.ankerKey suit alarme
   }, [alarme]);
 

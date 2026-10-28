@@ -13,11 +13,11 @@ import { LOHN_KONFIG_DEF } from "./logic.js";
 // 07.10.2026 · SMART v2 §7.5.5 : la Vorschau du mois, rendue à la file.
 import { monatAbschlussQuelle } from "../../lib/vorschau/lohn.js";
 
+// R3.4 Lohn-Perf : la lecture de la Lohn-Konfig, nommée une fois — l'écran du
+// Lohn la lance EN PREMIER (elle garde le squelette), avant ses autres lectures.
+export const LOHN_KONFIG_Q = { queryKey: ["lohn", "konfig"], queryFn: () => lohnRepository.konfig() };
 export function useLohnKonfig() {
-  const q = useQuery({
-    queryKey: ["lohn", "konfig"],
-    queryFn: () => lohnRepository.konfig(),
-  });
+  const q = useQuery(LOHN_KONFIG_Q);
   const konfig = q.data || LOHN_KONFIG_DEF;
 
   return useMemo(() => {

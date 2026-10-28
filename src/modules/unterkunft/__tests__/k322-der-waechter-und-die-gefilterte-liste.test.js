@@ -110,7 +110,7 @@ describe("Le veilleur tient son contrat", () => {
   });
 
   it("il ne touche qu'à SES cloches, et il les retire dans le même tour", () => {
-    expect(SRC).toMatch(/sendeAlle\(lot, \{ nurNeue: true \}\)/);   // R3.4 : seul le neuf part
+    expect(SRC).toMatch(/sendeAlle\(lot\)/);
     expect(SRC).toMatch(/raeumeAuf\(\{ praefix: UK_PRUEFUNG_PRAEFIX/);
     expect(SRC).toMatch(/sollIds: lot\.map/);
     // Une cloche s'adresse au MÉTIER qui examine, jamais à une personne.

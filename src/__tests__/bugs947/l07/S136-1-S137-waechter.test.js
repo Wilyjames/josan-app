@@ -97,7 +97,7 @@ describe("S137-2 / S137-1 — la cle dit ce que la cloche dit", () => {
 
 describe("S137-3 — le cache ne retient que ce qui est parti", () => {
   it("les cles neuves sont posees APRES `sendeAlle`", () => {
-    const iEnvoi = WAECHTER.indexOf("await notificationsRepository.sendeAlle(lot, { nurNeue: true })")   /* R3.4 : nurNeue */;
+    const iEnvoi = WAECHTER.indexOf("await notificationsRepository.sendeAlle(lot)");
     const iCache = WAECHTER.indexOf("gesendet.current.add(k)");
     expect(iEnvoi).toBeGreaterThan(0);
     expect(iCache, "l ajout au cache suit l envoi").toBeGreaterThan(iEnvoi);

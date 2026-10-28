@@ -89,7 +89,7 @@ export default function KoordinationWaechter({ stunden = AUFGABE_ESKALATION_STUN
     if (signatur === zuletzt.current) return;
     zuletzt.current = signatur;
     (async () => {
-      if (notifs.length) await notificationsRepository.sendeAlle(notifs, { nurNeue: true });
+      if (notifs.length) await notificationsRepository.sendeAlle(notifs);
       // §11.1 — l'émetteur retire, avec les ids qu'il avait utilisés. Une
       // seule autorité décide de l'émission ET de la survie ; deux règles
       // séparées finissent par diverger.

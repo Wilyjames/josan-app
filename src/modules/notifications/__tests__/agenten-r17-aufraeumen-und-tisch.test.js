@@ -88,7 +88,7 @@ describe("R17 · KETTE — le retrait d'une cloche et le backend équipe", () =>
     expect(TABLES, "le retrait passe par la fonction serveur").toContain('rpc("glocke_zurueckziehen"');
     expect(methodeKoerper("meldungenVomTyp(typen)")).toContain('be === "tables" ? "kv" : be');
     for (const [nom, tab, kopie] of [["zurueckziehenAlle(ids)", "tables.tabelleZurueckziehen(", "kv.zurueckziehenAlle("],
-      ["async sende(n)", "tables.tabelleSenden(", "kv.sende("], ["sendeAlle(liste, { nurNeue = false } = {})", "tables.tabelleSenden(", "kv.sendeAlle("]   /* R3.4 : nurNeue des Wächter */]) {
+      ["async sende(n)", "tables.tabelleSenden(", "kv.sende("], ["sendeAlle(liste)", "tables.tabelleSenden(", "kv.sendeAlle("]]) {
       const corps = methodeKoerper(nom);
       expect(corps, `${nom} écrit la table`).toContain(tab);
       expect(corps.indexOf(kopie), `${nom} écrit la copie APRÈS la table`).toBeGreaterThan(corps.indexOf(tab));

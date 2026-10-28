@@ -40,7 +40,7 @@ import {
 import {
   auditMappeRepository as MAGASIN, AUDIT_MAPPE_QK, AUDIT_MAPPE_BEREICH,
 } from "../../../data/repositories/auditMappe.js";
-import { projekteRepository } from "../../projekte/repository.js";
+import { projekteRepository } from "../../projekte/repository.js"; import { baustellenAusWochen, mappeBaustellen, wochenBefunde, mitMessHinweisen, mappeQuellenLaden } from "../mappeQuellen.js";   // R3.4 Q2/Q3
 
 const STAND_WORT = {
   [MAILLON_STAND.DA]: "vorhanden",
@@ -233,7 +233,7 @@ function GleisFormular({ eintrag, detail, darf, busy, onSpeichern }) {
 export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu = null }) {
   const qc = useQueryClient();
   const mappenQ = useQuery({ queryKey: AUDIT_MAPPE_QK, queryFn: () => MAGASIN.liste() });
-  const projekteQ = useQuery({ queryKey: ["projekte"], queryFn: () => projekteRepository.liste() });
+  const projekteQ = useQuery({ queryKey: ["projekte"], queryFn: () => projekteRepository.liste() }); const quellenQ = useQuery({ queryKey: ["audit", "mappe-quellen"], queryFn: mappeQuellenLaden }); const quellen = quellenQ.data || null;   // R3.4 Q2/Q3 : le plan et ses magasins (LN, Durchführung, Kontrolle, NK), lecture seule
   const [gewaehlt, setGewaehlt] = useState("");
   const [titel, setTitel] = useState("");
   const [form, setForm] = useState({ von: "", bis: "", kunde: "", stichprobe: "", graine: "" });
@@ -252,7 +252,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
   // Une Mappe RETIRÉE se lit et ne s'écrit plus, jusqu'à son rétablissement.
   const darfHier = darf && !!mappe && !mappe.zurueckgezogen;
   const projekte = projekteQ.isError ? null : (Array.isArray(projekteQ.data) ? projekteQ.data : undefined);
-  const baustellen = useMemo(() => (projekte === undefined ? undefined : baustellenAusProjekten(projekte)), [projekte]);
+  const baustellen = useMemo(() => (projekte === undefined ? undefined : mappeBaustellen(baustellenAusProjekten(projekte), quellen ? baustellenAusWochen(quellen.weeks) : null)), [projekte, quellen]);   // R3.4 Q2 : projets ET Wochenplan, sans doublon
   const kunden = useMemo(() => [...new Set((baustellen || []).map((b) => b.kunde).filter(Boolean))].sort(), [baustellen]);
 
   // LE JOUR DU CONTRÔLE : la fin de la période de la Mappe, sinon aujourd'hui.
@@ -260,16 +260,16 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
 
   const ketten = useMemo(() => {
     if (!mappe) return [];
-    const bekannte = new Set((baustellen || []).map((b) => b.aNummer));
+    const bekannte = new Set((baustellen || []).filter((b) => b.quelle !== "wochenplan").map((b) => b.aNummer));
     return mappe.baustellen.map((b) => {
       const gleis = gleisBefunde(mappe.gleis[b.aNummer], stichtag);
-      const gemessen = { ...gleis.befunde };
+      const woche = quellen ? wochenBefunde({ aNummer: b.aNummer, stichtag, ...quellen }) : {}; const gemessen = { ...woche, ...gleis.befunde };   // R3.4 Q3 : LN, Besetzung, Kontrolle, Abweichungen mesurés
       // L'Auftrag est mesuré quand les projets sont lus et portent l'A-Nummer.
       if (Array.isArray(baustellen) && bekannte.has(b.aNummer)) gemessen.auftrag = MAILLON_STAND.DA;
-      const kette = ketteFuer(b, befundeZusammenfuehren(gemessen, mappe.hand[b.aNummer]));
+      const kette = ketteFuer(b, mitMessHinweisen(befundeZusammenfuehren(gemessen, mappe.hand[b.aNummer]), woche));
       return { ...kette, gleis: gleis.detail };
     });
-  }, [mappe, baustellen, stichtag]);
+  }, [mappe, baustellen, stichtag, quellen]);
   const lueckenListe = useMemo(() => luecken(ketten), [ketten]);
   const pakete = useMemo(() => (mappe ? mappeFuerPaket({ umfang: mappe.umfang, ketten }) : null), [mappe, ketten]);
 
@@ -279,7 +279,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
     try {
       const r = await fn();
       if (r && r.refus) setMeldung(tt(r.refus.text));
-      await qc.invalidateQueries({ queryKey: AUDIT_MAPPE_QK });
+      await Promise.all([qc.invalidateQueries({ queryKey: AUDIT_MAPPE_QK }), qc.invalidateQueries({ queryKey: ["audit", "mappe-quellen"] })]);   // R3.4 Q3 : les maillons relus
       return r;
     } catch (e) {
       setMeldung(tt("Nicht gespeichert") + ": " + String((e && e.message) || e));

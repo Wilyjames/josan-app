@@ -34,7 +34,7 @@
 //  journalières `week.tag|bi|d` restent LUES, sans être écrasées : elles sont
 //  les PIÈCES du dossier, plus son identité.
 // ============================================================
-import { tagGeplant } from "../../lib/tagMarken.js";
+import { tagNachweisbar } from "../../lib/tagMarken.js";
 import { clean, isX, slug } from "../../lib/format.js";
 import { dayDate, isoDay, revDate } from "../../lib/dates.js";
 import { weekEinsaetze } from "../../lib/woche.js";
@@ -271,7 +271,7 @@ function tageDesBlocks(week, bi) {
   if (!b) return out;
   for (let d = 0; d < 7; d += 1) {
     const D = (b.days && b.days[d]) || {};
-    if (!(tagGeplant(D))) continue;
+    if (!(tagNachweisbar(b, d))) continue;
     out.push({ d, D, datum: isoDay(dayDate(week.monday, d)) });
   }
   return out;
@@ -296,6 +296,20 @@ function tageDesBlocks(week, bi) {
  *  @param opt.rechnungen  lignes de facture déjà rapprochées (facultatif)
  *  @param opt.fristTage   délai contractuel en jours, si la maison le tient
  */
+/** 28.10.2026 · R3.4 S5 — la Wochenbilanz listait ECRAN-TEST (KW 45) « ohne
+ *  LN » alors que le LN-Büro avait ACCEPTÉ le LN papier : la liste ne lisait
+ *  que la croix du plan. Un jour a son LN quand la croix est posée, OU quand
+ *  son rec est accepté (`akzeptiert`/`archiviert`), OU quand une acceptation
+ *  de Leistungszeitraum (box) couvre ce jour. Lecture pure, aucune écriture. */
+export function lnTagGedeckt(lnState, weekTag, bi, d, { planX = false } = {}) {
+  if (planX) return true;
+  const st = lnState || {};
+  const box = st[boxKey(weekTag, bi)];
+  if (box && box.bestaetigt && (!Array.isArray(box.tage) || box.tage.includes(d))) return true;
+  const rec = st[lnKey(weekTag, bi, d)] || null;
+  return !!rec && ["akzeptiert", "archiviert"].includes(dossierStatusVonRec(rec));
+}
+
 export function lnDossier(week, bi, lnState = {}, opt = {}) {
   if (!week || !week.blocks || !week.blocks[bi]) return null;
   const b = week.blocks[bi];

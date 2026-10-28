@@ -233,7 +233,13 @@ export function pflichtVorEinsatzAusLage(lage) {
     titel: f.bezeichnung,
     baustelle: f.ersteSchicht.baustelle,
     tag: f.ersteSchicht.tag,
-    frist: f.frist || "",
+    // 28.10.2026 · R3.4 S6 — le Zahlen-Cockpit lisait « FRIST 2026-09-30 »
+    // pour un Einsatz du 03.11 : `f.frist` est la date où la pièce a EXPIRÉ
+    // (`gueltig.bis`), pas l'échéance de l'action. L'action doit être faite
+    // AVANT le premier Einsatz touché : c'est lui, la Frist. L'expiration
+    // voyage à part, sous son nom.
+    frist: f.ersteSchicht.tag || "",
+    abgelaufenAm: f.ergebnis === DECKUNG.ABGELAUFEN ? (f.frist || "") : "",
     // LE MOTIF EST UNE CLÉ ALLEMANDE (la file s'affiche en six langues) : la
     // phrase du résultat, jamais un nombre ni un nom glissé dedans.
     grund: DECKUNG_SATZ[f.ergebnis],

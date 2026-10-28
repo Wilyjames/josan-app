@@ -148,7 +148,7 @@ describe("WP1c · les cloches d'une passe partent en UN lot", () => {
   it("le lot part par la cloche du fichier (`melde`), que le Gate Sweep lit dans la porte", () => {
     const REPO = readFileSync(new URL("../repository.js", import.meta.url), "utf8");
     const koerper = REPO.slice(REPO.indexOf("async dokumentAblaufMelden({"), REPO.indexOf("async einsatzFreigaben()"));
-    expect(koerper).toMatch(/await melde\(lot\.slice\(i, i \+ ABLAUF_LOT_MAX\)(, \{ nurNeue: true \})?\)/);   // R3.4 : nurNeue
+    expect(koerper).toMatch(/await melde\(lot\.slice\(i, i \+ ABLAUF_LOT_MAX\)\)/);
     expect(koerper).not.toMatch(/ablaufLotSenden/);
   });
 });

@@ -52,9 +52,9 @@ async function spure(e) {
 
 /** Notification best-effort — une cloche muette ne fait JAMAIS échouer
  *  l'action métier (miroir de `melde` chez antraege). */ /** 23.10 — ET ELLE REND LE SORT DE L AVIS. Le try/catch etait JUSTE (un avis muet ne doit jamais faire echouer l inscription) ; ce qui manquait, c est le RETOUR : l emetteur ne pouvait pas savoir si l avis etait parti. Rend `{ ok, grund }`, ou `null` quand il n y avait rien a envoyer. */
-async function melde(n, { nurNeue = false } = {}) {   // R3.4 (28.10.2026) : nurNeue = la passe du boot n'envoie que ce que le serveur n'a pas
+async function melde(n) {
   if (!n || (Array.isArray(n) && !n.length)) return null; // T6-G : un LOT (la Gruppenschulung eclatee) est accepte ; un lot vide, c est rien a envoyer
-  try { if (nurNeue) await notificationsRepository.sendeAlle(Array.isArray(n) ? n : [n], { nurNeue: true }); else if (!Array.isArray(n)) await notificationsRepository.sende(n); else if (n.length === 1) await notificationsRepository.sende(n[0]); else await notificationsRepository.sendeAlle(n); return { ok: true, grund: null }; }
+  try { if (!Array.isArray(n)) await notificationsRepository.sende(n); else if (n.length === 1) await notificationsRepository.sende(n[0]); else await notificationsRepository.sendeAlle(n); return { ok: true, grund: null }; }
   catch (e) { console.warn("[verwaltung] notification", e); return { ok: false, grund: (e && e.message) || "unbekannt" }; }
 }
 
@@ -528,7 +528,7 @@ const PSA_STATUS_SET = new Set(["offen", "bestellt"]);
 const kv = {
   async uebersicht() {
     // n°403 : la Personalakte complète la lecture quand elle est lisible.
-    return zusammenfuehren(norm(await sGet(VERWALTUNG_KEY, null)), await akteLesen());
+    const [roh, akte] = await Promise.all([sGet(VERWALTUNG_KEY, null), akteLesen()]); return zusammenfuehren(norm(roh), akte);   // R3.4 Lohn-Perf : les deux lectures ensemble
   },
 
   /** n°403 — LE DÉMÉNAGEMENT, idempotent : ce que state:verwaltung porte
@@ -2705,7 +2705,7 @@ const kv = {
     }
     // Cette porte ne touche PAS `state:verwaltung` : elle lit, elle sonne.
     // C'est ce qui la rend appelable au chargement d'un écran sans qu'un simple regard devienne une écriture.
-    for (let i = 0; i < lot.length; i += ABLAUF_LOT_MAX) { const r = await melde(lot.slice(i, i + ABLAUF_LOT_MAX), { nurNeue: true }); if (r && !r.ok) gestolpert = true; }   // 26.10.2026 WP1c : mesuré 61 `sende` en série (~10 requêtes chacun, 3 min) → un lot ; par `melde` de CE fichier (fix 26.10 : l'envoi hors fichier rendait la porte « Nur Lesen » au Gate Sweep, 7 contrôles verts perdus)
+    for (let i = 0; i < lot.length; i += ABLAUF_LOT_MAX) { const r = await melde(lot.slice(i, i + ABLAUF_LOT_MAX)); if (r && !r.ok) gestolpert = true; }   // 26.10.2026 WP1c : mesuré 61 `sende` en série (~10 requêtes chacun, 3 min) → un lot ; par `melde` de CE fichier (fix 26.10 : l'envoi hors fichier rendait la porte « Nur Lesen » au Gate Sweep, 7 contrôles verts perdus)
     if (!gestolpert) ablaufDrosselMerken(drossel); return { geprueft: liste.length, gesendet: gesendet.length, meldungen: gesendet,
       anMitarbeiter: anMitarbeiter.length, maMeldungen: anMitarbeiter, zurueckgezogen: veraltet.length };
   },

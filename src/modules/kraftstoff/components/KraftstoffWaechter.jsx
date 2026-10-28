@@ -63,7 +63,7 @@ export default function KraftstoffWaechter({ aktiv = true }) {
     // §39 : pas de doublons). Le garde plus haut assure que la source existe.
     tor.lauf(sollSignatur(meldungen.map((m) => m.id), soll), async () => {
       if (lot.length) {
-        await notificationsRepository.sendeAlle(lot, { nurNeue: true });
+        await notificationsRepository.sendeAlle(lot);
         for (const m of lot) gesendet.current.add(m.id);
       }
       await notificationsRepository.raeumeAuf({ praefix: "ks-beleg-mahnung:",
