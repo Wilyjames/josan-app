@@ -107,3 +107,13 @@ export function zeitraumGemerkt(key, ketten, speicher = undefined) {
     return (Array.isArray(ketten) ? ketten : []).some((x) => x && x.gewaehlt && x.kennung === k) ? z : null;
   } catch { return null; }
 }
+
+/** Les chaînes rangées d'un modèle et d'une A-Nummer, sous la forme que
+ *  `zeitraumGemerkt` juge (`gewaehlt`, `kennung`) — lues des documents, sans
+ *  effet ni état : l'hôte s'en sert au rendu. */
+export function gemerkteKettenAus(dokumente, { vorlage = "", anr = "" } = {}) {
+  const a = String(anr || "").trim().toLowerCase();
+  return (Array.isArray(dokumente) ? dokumente : [])
+    .filter((d) => d && d.vorlage === vorlage && (!a || String(d.anr || "").trim().toLowerCase() === a))
+    .map((d) => ({ gewaehlt: !!gewaehlterZeitraum(d.zeitraum), kennung: zeitraumKennung(d.zeitraum) }));
+}

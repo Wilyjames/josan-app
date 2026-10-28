@@ -199,9 +199,17 @@ describe("R35 MA-LN — Freigabe statt Quittung : übernommen, wenn keine Pflich
 
 describe("R35 MA-LN — l'écran du MA est câblé", () => {
   const src = fs.readFileSync("src/components/MaDokument.jsx", "utf8");
-  it("lnMaWeiter décide, la cloche part par notificationsRepository, la phrase suit l'envoi", () => {
+  it("lnMaWeiter décide ; la cloche part AU GESTE par notificationsRepository, la phrase suit l'envoi", () => {
     expect(src).toMatch(/lnMaWeiter\(\{ dokument, kette, ueberholt: ueberholtRoh,/);
-    expect(src).toMatch(/if \(w\.art === "wechseln"\) \{ if \(typeof onOeffnen === "function"\) onOeffnen\(w\.id\);/);
+    expect(src).toMatch(/if \(w && w\.art === "wechseln" && typeof onOeffnen === "function"\) onOeffnen\(w\.id\);/);
+    // 28.10.2026 (Zug 3.5, R3.4 « keine Glocke ohne Geste ») : l'effet NAVIGUE seulement ;
+    // la cloche part du GESTE refusé (« In der App unterschreiben »), jamais du rendu.
+    const effekt = src.slice(src.indexOf("useEffect(() => { /* R35 · 28.10.2026 (c)"), src.indexOf("}, [ueberholtRoh, kette, nurLesen]);"));
+    expect(effekt.length).toBeGreaterThan(20);
+    expect(effekt).not.toMatch(/sende|lnAktualisierungFordern/);
+    expect(src).toMatch(/onGesteVerweigert: \(\) => lnMelden\(\), unterschriftPruefen:/);
+    const ansicht = fs.readFileSync("src/modules/dateien/components/DokumentAnsicht.jsx", "utf8");
+    expect(ansicht).toMatch(/if \(!m\.zone\) \{ setMeinRefus\(m\.text\); if \(toast\) toast\(m\.text, "warn"\); if \(typeof onGesteVerweigert === "function"\) onGesteVerweigert\(\); return; \}/);
     expect(src).toMatch(/lnAktualisierungFordern\(w\.dokument, ueberholtRoh, \{ person, sende: \(m\) => notificationsRepository\.sende\(m\) \}\)/);
     expect(src).toMatch(/const ueberholt = ueberholtRoh && lnInformiert \? lnAktualisierungRefus\(ueberholtRoh\) : ueberholtRoh;/);
   });

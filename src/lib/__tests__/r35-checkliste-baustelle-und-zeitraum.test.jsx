@@ -296,7 +296,9 @@ describe("R35 — le Zeitraum choisi survit au rechargement", () => {
 
   it("l'hôte rouvre la chaîne retenue et retient chaque choix", () => {
     const src = fs.readFileSync("src/modules/phasec/PhaseCSchirme.jsx", "utf8");
-    expect(src).toMatch(/const z = zeitraumGemerkt\(zrMerkKey, checklistenKetten\); if \(z\) setZrWahl\(/);
+    // 28.10.2026 (Zug 3.5, Lint set-state-in-effect) : lu au rendu, dans checklistenGruppe — plus d'effet qui pose l'état
+    expect(src).toMatch(/: zeitraumGemerkt\(zrMerkKey, gemerkteKettenAus\(alleDok, \{ vorlage: CHECKLISTE_VORLAGE, anr: gewaehlteAnr \}\)\)/);
+    expect(src).not.toMatch(/setZrWahl\(\{ fuer: zielKennung \+ "\|" \+ gewaehlteAnr, zeitraum: z \}\); \}, \[zrMerkKey/);
     expect(src).toMatch(/zeitraumMerken\(zrMerkKey, z\);/);
     expect(src).toMatch(/zeitraumMerkKey\(\{ nutzer: akteur, akte:/);
   });

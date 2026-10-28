@@ -39,7 +39,7 @@ import { AKTEN_KEY, aktenRegisterAus } from "../../lib/akte.js";
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
 import { dokumentAblage, DOKUMENTE_QK } from "../../lib/dokument/ablage.js";
 import { baustelleAusKey } from "../dateien/logic.js";
-import { checklisteAbgleich, checklisteAnrWahl, checklisteEntwurf, gruppenKaesten, postfachDerGruppe, CHECKLISTE_VORLAGE, pruefSchluessel, pruefungenDerAnr, verbrauchIndexFuer, istQuelle, checklisteNachfuehrBereit, checklistenZeitraeume, pruefAnr } from "../../lib/checkliste.js"; import { zeitraumKetteGleich, gewaehlterZeitraum, zeitraumMerkKey, zeitraumMerken, zeitraumGemerkt } from "../../lib/dokument/zeitraumKette.js";
+import { checklisteAbgleich, checklisteAnrWahl, checklisteEntwurf, gruppenKaesten, postfachDerGruppe, CHECKLISTE_VORLAGE, pruefSchluessel, pruefungenDerAnr, verbrauchIndexFuer, istQuelle, checklisteNachfuehrBereit, checklistenZeitraeume, pruefAnr } from "../../lib/checkliste.js"; import { zeitraumKetteGleich, gewaehlterZeitraum, zeitraumMerkKey, zeitraumMerken, zeitraumGemerkt, gemerkteKettenAus } from "../../lib/dokument/zeitraumKette.js";
 // Clause 236 — la Baustellenkontrolle : son modèle, et la période du chantier
 // par la porte de L1. `lnwPerioden` est la SEULE règle de l'Einsatzzeitraum :
 // la recalculer ici ferait dater deux documents différemment le même chantier.
@@ -174,9 +174,9 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     [schirm, gruppe, weeks, ziel]);
   const gewaehlteAnr = (anrWahl && anrWahl.fuer === zielKennung && anrWahl.anr)
     || (anrAuswahl && anrAuswahl.vorgabe) || null;
-  const checklistenGruppe = useMemo(
-    () => (gruppe && gewaehlteAnr ? { ...gruppe, nurAnr: gewaehlteAnr, zeitraum: (zrWahl && zrWahl.fuer === zielKennung + "|" + gewaehlteAnr && zrWahl.zeitraum) || null } : null),
-    [gruppe, gewaehlteAnr, zrWahl, zielKennung]);
+  const zrMerkKey = zeitraumMerkKey({ nutzer: akteur, akte: (aktenRegister && gruppe && (checklisteAbgleich(aktenRegister, gruppe, projekte).akte || {}).nummer) || zielKennung, anr: gewaehlteAnr }); const checklistenGruppe = useMemo(   // R35 28.10.2026 (décision 2) : sans choix dans CE panneau, la dernière chaîne de CETTE personne pour CETTE Akte (zeitraumGemerkt), si elle existe encore ; sinon la standard — lu au rendu, sans effet
+    () => (gruppe && gewaehlteAnr ? { ...gruppe, nurAnr: gewaehlteAnr, zeitraum: zrWahl && zrWahl.fuer === zielKennung + "|" + gewaehlteAnr ? (zrWahl.zeitraum || null) : zeitraumGemerkt(zrMerkKey, gemerkteKettenAus(alleDok, { vorlage: CHECKLISTE_VORLAGE, anr: gewaehlteAnr })) } : null),
+    [gruppe, gewaehlteAnr, zrWahl, zielKennung, zrMerkKey, alleDok]);
 
   const dokument = useMemo(() => {
     if (!ziel || !ziel.dokumentId || alleDok === null) return null;
@@ -367,7 +367,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
       .filter((d) => d && d.vorlage === CHECKLISTE_VORLAGE && ((nummer && d.akte === nummer) || kaesten.has(d.baustelle))
         && clean(d.anr).toLowerCase() === nr && zeitraumKetteGleich(d.zeitraum, checklistenGruppe && checklistenGruppe.zeitraum))
       .sort((x, y) => (x.version || 1) - (y.version || 1));
-  }, [gruppe, gewaehlteAnr, alleDok, aktenRegister, projekte, checklistenKaesten, checklistenGruppe]); const checklistenKetten = useMemo(() => (gruppe && gewaehlteAnr && alleDok !== null ? checklistenZeitraeume(alleDok, { nummer: (aktenRegister && checklisteAbgleich(aktenRegister, gruppe, projekte).akte || {}).nummer || "", kaesten: checklistenKaesten, anr: gewaehlteAnr }) : null), [gruppe, gewaehlteAnr, alleDok, aktenRegister, projekte, checklistenKaesten]); const zrMerkKey = zeitraumMerkKey({ nutzer: akteur, akte: (aktenRegister && gruppe && (checklisteAbgleich(aktenRegister, gruppe, projekte).akte || {}).nummer) || zielKennung, anr: gewaehlteAnr }); useEffect(() => { if (!checklistenKetten || !gewaehlteAnr || (zrWahl && zrWahl.fuer === zielKennung + "|" + gewaehlteAnr)) return; const z = zeitraumGemerkt(zrMerkKey, checklistenKetten); if (z) setZrWahl({ fuer: zielKennung + "|" + gewaehlteAnr, zeitraum: z }); }, [zrMerkKey, checklistenKetten]); // eslint-disable-line react-hooks/exhaustive-deps — R35 : toutes les Checklisten (une par Zeitraum) de cette A-Nummer — R35 28.10.2026 (Koordinator, décision 2) : la dernière chaîne de CETTE personne pour CETTE Akte se rouvre après un rechargement (zeitraumKette.js#zeitraumGemerkt) ; sinon la chaîne standard.
+  }, [gruppe, gewaehlteAnr, alleDok, aktenRegister, projekte, checklistenKaesten, checklistenGruppe]); const checklistenKetten = useMemo(() => (gruppe && gewaehlteAnr && alleDok !== null ? checklistenZeitraeume(alleDok, { nummer: (aktenRegister && checklisteAbgleich(aktenRegister, gruppe, projekte).akte || {}).nummer || "", kaesten: checklistenKaesten, anr: gewaehlteAnr }) : null), [gruppe, gewaehlteAnr, alleDok, aktenRegister, projekte, checklistenKaesten]); // R35 : toutes les Checklisten (une par Zeitraum) de cette A-Nummer ; la chaîne retenue après un rechargement se lit dans checklistenGruppe (décision 2 du 28.10.2026)
   const entwurfLaeuft = useRef(false);
   const entwurfLegen = (entwurf, akte) => {
     if (entwurfLaeuft.current || !entwurf) return;
@@ -477,7 +477,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     return a && a.pruefungen && typeof a.pruefungen === "object"
       ? pruefungenDerAnr(a.pruefungen, pruefAnr(gewaehlteAnr, checklistenGruppe.zeitraum), { einzigeAnr: !!anrAuswahl && anrAuswahl.anrs.length === 1 && !gewaehlterZeitraum(checklistenGruppe.zeitraum) }) : null;
   }, [aktenRegister, checklistenGruppe, projekte, gewaehlteAnr, anrAuswahl]);
-  const punktKette = useRef(null); if (!punktKette.current) punktKette.current = punktFolge();   // R35 C2 : une file, plus un verrou qui avale
+  const [punktKette] = useState(punktFolge);   // R35 C2 : une file (créée une fois, sans ref lue au rendu), plus un verrou qui avale
   //  Le geste est SYNCHRONE et avale sa promesse lui-même, comme ses frères :
   //  le `geste()` de l'écran est synchrone, un rejet d'`async` lui échapperait
   //  et le refus de la porte n'arriverait jamais à celui qui a cliqué.
@@ -491,7 +491,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
       return;
     }
     // L'Akte et la clé sont celles DU CLIC (fermeture de ce rendu) : une coche en file les garde.
-    punktKette.current.anstellen(() => aktenRepository.punktGeprueft(a.nummer, pruefSchluessel(pruefAnr(gewaehlteAnr, checklistenGruppe.zeitraum), schluessel), geprueft, { drole, schreibRechte, akteur }))
+    punktKette.anstellen(() => aktenRepository.punktGeprueft(a.nummer, pruefSchluessel(pruefAnr(gewaehlteAnr, checklistenGruppe.zeitraum), schluessel), geprueft, { drole, schreibRechte, akteur }))
       .then(() => { sag(geprueft ? tt("Punkt abgezeichnet") : tt("Prüfung zurückgenommen")); })
       .catch((e) => sag(tt(schreibFehlerText(e)), "err"));
     //  Chaque geste rend SON refus : l'échec d'une coche n'arrête pas les suivantes.
