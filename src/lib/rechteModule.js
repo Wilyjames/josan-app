@@ -40,7 +40,13 @@ const fest = (drole) => new Set(rechteKatalog().filter((e) => (e.unentziehbar ||
 
 /** Les modes possibles d'un module POUR CE PROFIL : sans écriture, Kein/Lesen ;
  *  écriture fixée (GF), Schreiben/Lesen + Schreiben. */
+// R34 · B1 (test d'écran 03.11 : fuhrpark se connectait sur un menu vide) —
+// « Mein Konto » ne lit aucun droit et reste au menu de tout profil qui se
+// connecte (roles.js, ansichtenLive). La matrice ne propose donc pas de le
+// retirer : l'écran et le serveur disent le même mode, « Lesen », fixe.
+export const FESTE_ANSICHTEN = Object.freeze(["konto"]);
 export function modiFuer(drole, m) {
+  if (FESTE_ANSICHTEN.includes(m.ansicht)) return ["lesen"];
   if (!m.schreibt.length) return ["kein", "lesen"];
   const f = fest(drole);
   return m.schreibt.every((r) => f.has(r)) ? ["schreiben", "beides"] : MODI;
@@ -65,6 +71,7 @@ export function modulAenderungen(drole, ansicht, ziel, hat) {
   const m = alle.find((x) => x.ansicht === ansicht);
   if (!m) throw new Error("Unbekanntes Modul: " + ansicht);
   if (!m.modi.includes(ziel)) throw new Error(`„${labelVon(ansicht)}“ hat nichts zu schreiben — nur „Kein Zugriff“ oder „Lesen“.`);
+  if (FESTE_ANSICHTEN.includes(ansicht) && ziel !== "lesen") throw new Error(`„${labelVon(ansicht)}“ bleibt für jedes Profil mit Anmeldung — fest (nicht entziehbar).`);
   if (!modiFuer(drole, m).includes(ziel)) throw new Error(`„${labelVon(ansicht)}“: Schreiben ist für dieses Profil fest (nicht entziehbar).`);
   const f = fest(drole);
   const neu = new Set(hat), aenderungen = [], hinweise = [];

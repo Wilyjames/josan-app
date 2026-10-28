@@ -64,9 +64,14 @@ export function installiereChunkNeuladung({ fenster = window, speicher = null, l
     if (!sollNeuLaden(letzte, Date.now())) return; // déjà tenté : on laisse l'erreur se voir
     let besetzt = false;
     try { besetzt = !!eingabe(); } catch { /* pas de DOM : rien à protéger */ }
-    // On empêche l'erreur de casser le rendu en cours, saisie ou pas :
-    // c'est le RECHARGEMENT qui attend, pas la protection de l'écran.
-    if (typeof e.preventDefault === "function") e.preventDefault();
+    // R3.4 · 27.10.2026 (U6, Staging après la bascule) — `preventDefault` ne
+    // PROTÈGE PAS l'écran : Vite (preload helper, 8.1.4) avale alors l'erreur
+    // et l'import se résout à `undefined` ; React.lazy lisait `.default` et
+    // l'écran tombait (« Cannot read properties of undefined (reading
+    // 'default') »), méconnu comme chunk périmé, donc sans rechargement. On
+    // n'empêche l'erreur QUE quand la page recharge tout de suite ; pendant
+    // une saisie l'erreur vraie passe (« Failed to fetch dynamically imported
+    // module »), la barrière la reconnaît et le rechargement attend la saisie.
     // La saisie passe avant le build, mais plus pour toujours : le
     // rechargement attend qu elle finisse, puis part seul (02.10.2026).
     if (besetzt) {
@@ -80,6 +85,7 @@ export function installiereChunkNeuladung({ fenster = window, speicher = null, l
     // Une attente ouverte par une saisie précédente se ferme : un seul
     // rechargement, jamais deux.
     if (wartet) { wartet(); wartet = null; }
+    if (typeof e.preventDefault === "function") e.preventDefault();
     neuLaden();
   });
 }

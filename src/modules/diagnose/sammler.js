@@ -58,8 +58,8 @@ export const ERLAUBTE_PREFIXE = [
   // meme titre que le theme : il s'ecrit en local et ne remonte nulle part.
   // Le controle le denoncait parce que la liste ne le connaissait pas ; on
   // ajoute la cle a la liste, jamais l'inverse.
-  "josan:wochenplan:",
-  "josan:dateien:", // 27.10.2026 W4 : dépôts au bucket à rattraper (lib/dateienSpeicher.js, NACHHOLEN_KEY)
+  "josan:wochenplan:", "josan:planfolger:", // R3.4 Perf : signature du dernier passage propre du planFolger sur CET appareil (lib/dokument/planFolger.js)
+  "josan:dateien:", "josan:bestaetigung:", /* R34 · B5 : « Uhrzeit geändert » déjà vu, par changement, sur CET appareil (bestaetigung/logic.js uhrzeitMarke) */ // 27.10.2026 W4 : dépôts au bucket à rattraper (lib/dateienSpeicher.js, NACHHOLEN_KEY)
   "spiegelstand:", // version du miroir, utilisée par la reprise hors ligne
   "ausstand:",   // file des écritures en attente (hors ligne)
   "diag:",       // journal d'erreurs de l'écran Diagnose

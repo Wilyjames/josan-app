@@ -31,7 +31,7 @@ import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 // n°123 : la boîte de la maison — jamais `window.confirm`, invisible en
 // WebView native et incapable de dire ce qu'on perd.
 import { frage } from "../../../lib/frage.js";
-import DatumFeld from "../../../components/DatumFeld.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx"; import TarifFeld from "../../../components/TarifFeld.jsx"; import { kommaText } from "../../../lib/tarifZahl.js"; // EXT-08 : même ligne, les citations par numéro tiennent
 import { nachtragEinreichen } from "../../../lib/befehle.metier.js";
 import MachbarkeitPanel from "./MachbarkeitPanel.jsx";
 
@@ -39,7 +39,7 @@ const CODES = FUNKTIONEN.map(fnCode);
 // 04.09.2026 — la MÊME couleur dit le même degré partout sur cet écran :
 // le liseré de la carte (.kf-item), le jeton d'état (.kf-chip) et la jauge
 // lisent tous `stand.stufe`. Une seule table, pas trois `? :` recopiés.
-const STUFE_FARBE = { ok: "gruen", warnung: "orange", ueber: "rot", offen: "grau" };
+const STUFE_FARBE = { ok: "gruen", warnung: "orange", ueber: "rot", offen: "grau", ohne_preis: "orange" };   // R3.4 P1
 const STATUS_CHIP = { erfasst: "grau", pruefung: "orange", eingereicht: "orange", genehmigt: "gruen", abgelehnt: "rot", abgerechnet: "blau" };
 const AKTION_LABEL = { eingereicht: "einreichen", genehmigt: "genehmigt (Kunde)", abgelehnt: "abgelehnt (Kunde)", abgerechnet: "abgerechnet", erfasst: "zurück zu erfasst", pruefung: "zur Prüfung geben" };
 
@@ -57,7 +57,7 @@ const AKTION_LABEL = { eingereicht: "einreichen", genehmigt: "genehmigt (Kunde)"
 //  disait la vérité, mais c'est le pourcentage qu'on lit d'abord.
 // ============================================================
 function BudgetBalken({ stand }) {
-  if (!stand.gesamt) return <span className="fns">{tt("Kein Budget gesetzt")}</span>;
+  if (!stand.gesamt) return <span className="fns">{tt("Kein Budget gesetzt")}</span>; if (stand.ohnePreis) return <span className="fns" data-anker="projekte.budget.ohne-preis">{tt("Kein Preis hinterlegt — Budgetverbrauch nicht messbar")}</span>; // R3.4 P1 : des heures, aucun prix — « 0 % » mentirait
   // La jauge, elle, arrondit à l'entier depuis toujours — « 83 % », aucun
   // séparateur décimal, donc rien à corriger ici (et le banc du 04.09 tient
   // à ce `title` mot pour mot : on ne le réécrit pas pour le plaisir).
@@ -541,7 +541,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                       ligne grise perdue sous le titre : c'est un état, il se
                       lit comme les autres. */}
                   <span className={"kf-chip " + (STUFE_FARBE[pStand.stufe] || "grau")}>
-                    {pStand.gesamt ? `${prozent((pStand.quote || 0) * 100)} ${tt("Budget")}` : tt("Kein Budget gesetzt")}</span>
+                    {!pStand.gesamt ? tt("Kein Budget gesetzt") : pStand.ohnePreis ? tt("Kein Preis hinterlegt") : `${prozent((pStand.quote || 0) * 100)} ${tt("Budget")}`}</span>
                   {pIst.korrigiert && <span className="kf-chip grau">✎ {tt("(von Hand korrigiert)")}</span>}
                   {offenN > 0 && <span className="kf-chip orange">⚖ {offenN} {tt("Nachtrag offen")}</span>}
                   {genehmigtEur > 0 && <span className="kf-chip gruen">✓ {euro(genehmigtEur)} {tt("genehmigt")}</span>}
@@ -637,7 +637,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               <input className="inp w-kurz" list="pj-kunden" placeholder={tt("Kunde wählen/tippen …")}
                 value={katalogKunde} onChange={(e) => setKatalogKunde(e.target.value)} />
             </div>
-            {katalogKunde && <div className="table-scroll pj-abstand">
+            {katalogKunde && <div className="table-scroll tarif-matrix pj-abstand">
               <table className="tbl"><thead><tr>{CODES.map((c) => <th key={c} className="r">{c}</th>)}</tr></thead>
                 {/* ============================================================
                     17.09.2026 — LE CATALOGUE S'ÉCRIVAIT À CHAQUE FRAPPE.
@@ -654,7 +654,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                     un champ non contrôlé garderait le prix du précédent.
                    ============================================================ */}
                 <tbody><tr>{CODES.map((c) => (
-                  <td key={katalogKunde.trim() + "|" + c} className="r" data-anker={"projekte.preiskatalog." + katalogKunde.trim() + "." + c}><input className="inp cell w-betrag" type="number" step="0.5"
+                  <td key={katalogKunde.trim() + "|" + c} className="r" data-anker={"projekte.preiskatalog." + katalogKunde.trim() + "." + c}><TarifFeld className="inp cell w-betrag"
                     defaultValue={(kataloge[katalogKunde.trim()] || {})[c] ?? ""} placeholder="—" disabled={!darfSchreiben}
                     onBlur={(e) => projekteRepository.katalogSetzen(katalogKunde.trim(), c, e.target.value, akteur)
                       .catch((err) => toast && toast(err.message, "err"))} /></td>))}
@@ -870,7 +870,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                 onBlur={(e) => { const v = e.target.value; sollSetzen((p) => ({ zeitraum: { ...(p.zeitraum || {}), bis: v } })); }} /></label>
           </div>
           <div className="hint">{tt("Je Funktion: Soll-Stunden und Verkaufspreis. Leerer Preis = Katalog des Kunden.")}</div>
-          <div className="table-scroll">
+          <div className="table-scroll tarif-matrix">
             <table className="tbl"><thead><tr><th /> {CODES.map((c) => <th key={c} className="r">{c}</th>)}</tr></thead>
               <tbody>
                 {/* 04.09.2026 : les largeurs NOMMÉES de la maison (R8) au lieu
@@ -878,12 +878,12 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                     `w-betrag` pour un montant, en `ch` : le champ suit la
                     taille du texte, il ne la contredit plus. */}
                 <tr><td className="b">{tt("Soll (h)")}</td>{CODES.map((c) => (
-                  <td key={c} className="r"><input className="inp cell w-menge" type="number" disabled={!darfSchreiben}
+                  <td key={c} className="r"><TarifFeld className="inp cell w-menge" disabled={!darfSchreiben}
                     defaultValue={(projekt.sollStunden || {})[c] ?? ""} placeholder="—"
                     onBlur={(e) => { const v = e.target.value === "" ? undefined : +e.target.value; sollSetzen((p) => ({ sollStunden: { ...(p.sollStunden || {}), [c]: v } })); }} /></td>))}</tr>
                 <tr><td className="b">{tt("Preis €/h")}</td>{CODES.map((c) => (
-                  <td key={c} className="r"><input className="inp cell w-betrag" type="number" step="0.5" disabled={!darfSchreiben}
-                    defaultValue={(projekt.preise || {})[c] ?? ""} placeholder={katalog[c] != null ? String(katalog[c]) : "—"}
+                  <td key={c} className="r"><TarifFeld className="inp cell w-betrag" disabled={!darfSchreiben}
+                    defaultValue={(projekt.preise || {})[c] ?? ""} placeholder={katalog[c] != null ? kommaText(katalog[c]) : "—"}
                     onBlur={(e) => { const v = e.target.value === "" ? undefined : +e.target.value; sollSetzen((p) => ({ preise: { ...(p.preise || {}), [c]: v } })); }} /></td>))}</tr>
                 {/* n°109 : le IST est ÉDITABLE — le plan propose (filigrane),
                     la réalité corrige ; champ vidé = retour à l'automatique. */}
@@ -896,7 +896,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                   // passent en classes (`.inp.ueber`, `.inp.korr`) ; le sens
                   // reste exactement le même.
                   return (
-                  <td key={c} className="r"><input type="number" step="0.5"
+                  <td key={c} className="r"><TarifFeld
                     className={"inp cell w-menge" + (ueber ? " ueber" : "")
                       + (korr != null && korr !== "" ? " korr" : "")}
                     disabled={!darfSchreiben}

@@ -22,7 +22,7 @@ vi.mock("../../lib/verlauf.js", async (orig) => {
 const { MEM, setDemo } = await import("../../lib/storage.js");
 const { setVerlaufAkteur } = await import("../../lib/verlauf.js");
 const { setSchreibRechteAktuell } = await import("../../lib/roles.js");
-const { lohnkostenRepository } = await import("../../modules/statistik/lohnkosten.js");
+const { lohnkostenRepository, lohnkostenAblegen } = await import("../../modules/statistik/lohnkosten.js");
 const { verwaltungRepository } = await import("../../modules/verwaltung/repository.js");
 
 const als = (drole) => setVerlaufAkteur({ name: "Test " + drole, drole });
@@ -40,6 +40,14 @@ describe("R3.3 P2 · Rentabilität und Urlaub öffnen ohne Refus", () => {
       als(d);
       expect(await lohnkostenRepository.hinterlegen("2026-10", { zeilen: [] }), d).toEqual({ gesetzt: false, still: true });
     }
+    expect(spur.porten).toEqual([]);
+  });
+
+  it("①bis lohnkostenAblegen (Etappe 2) : l'écran garde son mot — le motif — sans ligne au Verlauf", async () => {
+    als("qm");
+    const r = await lohnkostenAblegen("2026-10", { zeilen: [] });
+    expect(r.geschrieben).toBe(false);
+    expect(r.fehler).toMatch(/Keine Berechtigung/);
     expect(spur.porten).toEqual([]);
   });
 

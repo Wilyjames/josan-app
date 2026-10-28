@@ -212,16 +212,22 @@ describe("n°327 · KETTE — du geste qui loge un homme jusqu'à l'argent de la
     expect(r.leerstand.betrag, "750,00 €, pas 1000,00 €").toBe(750);
   });
 
-  it("⑩ AVAL · la Statistik ne perd, ne gagne et ne déplace AUCUN euro", () => {
+  // R3.4 S2 (28.10.2026, test d'écran) — CETTE BRANCHE CHANGE, et c'est voulu :
+  // une Belegung legacy prend désormais SES nuits-places (1 lit sur 4 tout le
+  // mois = 250 €), le reste est Leerstand VISIBLE, non réparti. Avant, le
+  // Soll entier allait au chantier de la fiche. Aucun euro ne se perd.
+  // ENTSCHEID DU PROPRIÉTAIRE (28.10.2026) : coûts par nuits-lits et par
+  // Baustelle ; le Leerstand reste visible et n'est imputé à personne. Le
+  // n°327 ⑩ (Soll entier au chantier de la fiche) est remplacé.
+  it("⑩ AVAL · la Statistik ne perd ni ne gagne AUCUN euro — la Belegung prend ses nuits (R3.4 S2)", () => {
     const positions = kostenAusUnterkunft({ unterkuenfte: [TEILBELEGT] },
       { bisMonat: MONAT, unterkunftZuordnungen: [], unterkunftVertraege: [] });
     const aout = positions.filter((p) => p.datum === `${MONAT}-01`);
-    expect(aout, "une seule position pour le mois, celle du regard historique")
-      .toHaveLength(1);
-    expect(aout[0].betrag, "le Soll ENTIER, imputé au chantier de la fiche").toBe(1000);
-    expect(aout[0].baustelle).toBe("T12-D-APRES");
-    expect(aout.filter((p) => p.leerstand),
-      "aucune position Leerstand ne naît de cette branche").toHaveLength(0);
+    expect(aout, "la part de la Belegung et le Leerstand").toHaveLength(2);
+    const bel = aout.find((p) => p.belegung);
+    expect(bel.betrag, "1 lit sur 4, tout le mois").toBe(250);
+    expect(bel.baustelle, "repli : le chantier de la fiche").toBe("T12-D-APRES");
+    expect(aout.find((p) => p.leerstand).betrag, "750 € payés pour des lits vides").toBe(750);
     // MONEY : ce que la maison coûte au mois est intégralement porté
     const somme = aout.reduce((s, p) => s + p.betrag, 0);
     expect(somme, "1000,00 € entrés, 1000,00 € sortis").toBe(1000);

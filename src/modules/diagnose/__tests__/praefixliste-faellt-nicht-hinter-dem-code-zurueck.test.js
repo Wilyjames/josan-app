@@ -186,6 +186,9 @@ const DYNAMISCHE_STELLEN = [
   "legacy/App.jsx  droleKey",
   "legacy/App.jsx  k",
   "lib/assistent/gedaechtnis.js  key",
+  // 28.10.2026 — R3.4 Perf (planFolgenAufGeraet) : « josan:planfolger:geraet:<wer> »,
+  //  préfixe admis, une signature par personne sur CET appareil — lu, sain.
+  "lib/dokument/planFolger.js  schluessel",
   "lib/sitzungsmagazin.js  k",
   // 08.10.2026, arrivé avec le socle du jour : `lib/storage.js` balaie les
   // tranches « spiegel:<préfixe> » qu'une version d'avant un correctif
@@ -204,6 +207,9 @@ const DYNAMISCHE_STELLEN = [
   // 01.10.2026 · L6 — regardé à la main : `platteLesen`, `platteSchreiben` et
   // `platteLoeschen` ne reçoivent que les trois clés UNTERWEGS_* de
   // lib/geraete-schluessel.js, toutes sous le préfixe admis « unterwegs: ».
+  // 27.10.2026 (R34 · B5) : « Uhrzeit geändert » déjà vu, une marque par
+  //  changement (Schicht + nouvelle heure) sous « josan:bestaetigung: » — lu, sain.
+  "modules/bestaetigung/components/SchichtBestaetigung.jsx  marke.schluessel",
   "modules/diagnose/components/DiagnoseView.jsx  k",
   // 16.10.2026 (BUGS-947, L07) : la marque « lu » du fil d une transaction,
   //  par personne et par transaction, dans le localStorage — lu, sain.

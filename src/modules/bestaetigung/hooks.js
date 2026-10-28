@@ -21,7 +21,7 @@ import { unbestaetigteZeilen } from "./rueck.js";
 import {
   wochenStatus, legacyProjektion, offeneVon, geaenderteVon, abgelehnteVon,
   wochenBilanz, farbeFuer, sKey, schnappschuss,
-  neueSeitBestaetigung, faelligeVon, nichtBestaetigbareTage,
+  neueSeitBestaetigung, faelligeVon, nichtBestaetigbareTage, optimistischeAntwort,
 } from "./logic.js";
 
 // ------------------------------------------------------------
@@ -80,8 +80,19 @@ export function useBestaetigung(week, name, { onLegacy } = {}) {
       // La règle « après la fin de la Schicht, le MA ne se confirme plus
       // lui-même » n'est plus ici : elle est dans la commande, où elle vaut
       // aussi pour tout autre appelant.
-      const { auswirkungen } = await schichtBestaetigen({
-        week, einsatz: e, name: e.name, status, grund: grund || null });
+      // R34 · B4 — le clic se voit avant la réponse du magasin ; un refus de
+      // la porte remet l'écran exactement comme il était.
+      const qk = ["bestaetigung", tag || "?"];
+      const vorher = queryClient.getQueryData(qk);
+      if (vorher) queryClient.setQueryData(qk, optimistischeAntwort(vorher, week, e, status, grund || null));
+      let auswirkungen;
+      try {
+        ({ auswirkungen } = await schichtBestaetigen({
+          week, einsatz: e, name: e.name, status, grund: grund || null }));
+      } catch (err) {
+        if (vorher) queryClient.setQueryData(qk, vorher);
+        throw err;
+      }
       // La projection v1 vient des IMPACTS de la commande — plus de seconde
       // lecture du magasin pour recalculer ce qu'elle vient de calculer.
       const gruen = projektionAus(auswirkungen);

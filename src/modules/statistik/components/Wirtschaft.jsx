@@ -47,7 +47,7 @@ import {
   erloesStufenJeBaustelle, lueckenJeBaustelle, vollstaendigkeit, defizitUrteil,
   herkunft, betragWort, beitragsRangliste, vergleichsReferenz, VERGLEICH_NENNER,
   NENNER_WORT, reihen, REIHEN_ACHSEN, budgetAbweichung, szenarioRechnen,
-  ursacheArt, befundFehler, doppelVerdacht, nennerWert, DEFIZIT_SEL, startBaustelle,
+  ursacheArt, befundFehler, doppelVerdacht, nennerWert, DEFIZIT_SEL, startBaustelle, kostenBewegungen,
 } from "../wirtschaft.js";
 
 /** Les profils qui peuvent PORTER un Befund (koordination/logic.js#KOORD_ROLLEN,
@@ -274,12 +274,12 @@ function WirtschaftInhalt({ ctx }) {
           betrag: Math.round(eingegangen * 100) / 100, id: f.nr,
           quelle: "rechnungsregister" });
     }
-    for (const k of kostenPositionen)
-      if (clean(k.baustelle) === clean(selEff) && k.datum)
-        bew.push({ datum: String(k.datum).slice(0, 10), art: "kosten",
-          betrag: k.betrag, id: k.id, quelle: "kostenposition" });
+    // R3.4 S1 : TOUTES les Kosten de la ligne, au jour où le moteur les a
+    // rangées — Σ des mois (+ « ohne Datum ») = Kosten de la ligne. Avant :
+    // les seules Kosten-Positionen directes (1,26 € sur 431,45 €, test d'écran).
+    bew.push(...kostenBewegungen(zeile));
     return reihen({ bewegungen: bew, achse });
-  }, [forderungen, kostenPositionen, selEff, achse]);
+  }, [forderungen, zeile, selEff, achse]);
 
   /* ---------- ⑦ LE SIMULATEUR ---------- */
   const [sz, setSz] = useState({ naechte: "", preisNacht: "", fahrten: "", kostenJeFahrt: "",

@@ -103,36 +103,40 @@ describe("WP1 · list() simultanés : une lecture en cours, partagée", () => {
 });
 
 // 26.10.2026 (perf WP1b) — la réémission identique ne repart pas.
+// 27.10.2026 (R3.4 P2) : avant d'envoyer, le client LIT glocke_unveraendert_lesen
+// (glocke_senden à blanc). Ces cas comptent les ENVOIS — d'où `gs()`, les seuls
+// glocke_senden ; la lecture a son propre banc (r34-glocke-ouverture-client).
+const gs = () => faux.rpc.filter((x) => x.nom === "glocke_senden");
 describe("WP1b · sende/sendeAlle en mode tables : seul le neuf ou le changé part", () => {
   const AVIS = { id: "wp1b-tuev:k1", an: "dispo:fuhrpark", typ: "tuev", prioritaet: "wichtig", titel: "TÜV", text: "fällig 01.11." };
   it("identique : ni RPC, ni invalidation la seconde fois ; changé : repart", async () => {
     const inv = vi.spyOn(queryClient, "invalidateQueries");
     faux.rpcAntwort = { geschrieben: 1, empfaenger: 2, unveraendert: 0 };
     const r1 = await notificationsRepository.sende({ ...AVIS });
-    expect(faux.rpc).toHaveLength(1);
+    expect(gs()).toHaveLength(1);
     const nachErstem = inv.mock.calls.length;
     expect(nachErstem).toBeGreaterThan(0);
     const kvVorher = store["state:notifv2"];
     const r2 = await notificationsRepository.sende({ ...AVIS });
-    expect(faux.rpc, "identique : pas de glocke_senden").toHaveLength(1);
+    expect(gs(), "identique : pas de glocke_senden").toHaveLength(1);
     expect(inv.mock.calls.length, "identique : pas d'invalidation").toBe(nachErstem);
     expect(store["state:notifv2"], "identique : la copie KV n'est pas réécrite").toBe(kvVorher);
     expect(r2.id).toBe(r1.id);
     await notificationsRepository.sende({ ...AVIS, text: "fällig 08.11." });
-    expect(faux.rpc, "changé : repart").toHaveLength(2);
+    expect(gs(), "changé : repart").toHaveLength(2);
     expect(inv.mock.calls.length, "changé : la cloche se relit").toBeGreaterThan(nachErstem);
   });
   it("le lot n'envoie que ce qui a changé, et rend le résultat dans l'ordre du lot", async () => {
     faux.rpcAntwort = { geschrieben: 2 };
     const B = { ...AVIS, id: "wp1b-tuev:k2" };
     await notificationsRepository.sendeAlle([{ ...AVIS }, { ...B }]);
-    expect(faux.rpc).toHaveLength(1);
+    expect(gs()).toHaveLength(1);
     const r = await notificationsRepository.sendeAlle([{ ...AVIS }, { ...B, text: "neu" }]);
-    expect(faux.rpc).toHaveLength(2);
-    expect(faux.rpc[1].args.p_liste.map((n) => n.id), "seul le changé part").toEqual(["wp1b-tuev:k2"]);
+    expect(gs()).toHaveLength(2);
+    expect(gs()[1].args.p_liste.map((n) => n.id), "seul le changé part").toEqual(["wp1b-tuev:k2"]);
     expect(r.map((x) => x.id)).toEqual(["wp1b-tuev:k1", "wp1b-tuev:k2"]);
     await notificationsRepository.sendeAlle([{ ...AVIS }, { ...B, text: "neu" }]);
-    expect(faux.rpc, "tout identique : rien ne part").toHaveLength(2);
+    expect(gs(), "tout identique : rien ne part").toHaveLength(2);
   });
   it("un retrait local efface la mémoire : la même cloche peut repartir", async () => {
     faux.rpcAntwort = { geschrieben: 1 };
@@ -149,7 +153,7 @@ describe("WP1b · sende/sendeAlle en mode tables : seul le neuf ou le changé pa
     supabase.rpc = echt;
     faux.rpcAntwort = { geschrieben: 1 };
     await notificationsRepository.sende({ ...AVIS });
-    expect(faux.rpc).toHaveLength(1);
+    expect(gs()).toHaveLength(1);
   });
 });
 

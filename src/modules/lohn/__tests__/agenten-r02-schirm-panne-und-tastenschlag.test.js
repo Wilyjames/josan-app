@@ -107,9 +107,11 @@ describe("R02 · l'écran du Stundenzettel et la panne de ses sources", () => {
   //  Le code de l'écran n'est pas touché ; ce sont ces gardes-là qui doivent
   //  tenir, et ce sont elles que ce banc épingle désormais.
   it("SAIN — les cinq sources passent par des lectures qui ne rejettent jamais", () => {
-    for (const appel of ["await sGet(\"state:antraege\", [])", "await sGet(\"state:verwaltung\", {})",
-      "await sGet(NACHWEIS_KEY, {})", "await bueroRepository.liste()",
-      "await bueroRepository.konfigListe()"]) {
+    // R3.4 (Lohn-Perf) : les cinq lectures partent ensemble (`Promise.all`) ;
+    // c'est parce qu'aucune ne rejette que l'attente commune ne rejette pas.
+    for (const appel of ["sGet(\"state:antraege\", [])", "sGet(\"state:verwaltung\", {})",
+      "sGet(NACHWEIS_KEY, {})", "bueroRepository.liste()",
+      "bueroRepository.konfigListe()"]) {
       expect(VUE, `la requête lit ${appel}`).toContain(appel);
     }
     // Les deux portes Büro ne sont que des `sGet` habillés.

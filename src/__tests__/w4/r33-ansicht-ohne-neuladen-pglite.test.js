@@ -11,6 +11,9 @@
 //     CAS suivant part sur la bonne version ;
 //   ④ une petite clé n'entre pas au tampon (rien à gagner) ;
 //   ⑤ le tampon vidé (changement de compte) : la lecture redevient entière.
+//   ⑥ trois lectures SIMULTANÉES de la même clé (staging : state:dokumente
+//     4× au démarrage) : UNE requête ; une écriture coupe le partage ; un
+//     appelant qui abandonne ne coupe pas les autres.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
@@ -108,5 +111,31 @@ describe("R3.3 P5a · relire sans retélécharger", () => {
     G.protokoll.length = 0;
     expect(await S.sGet(GROSS, [])).toEqual(gross(3));
     expect(letzteZeilen()).toBe(1);
+  });
+
+  it("⑥ lectures simultanées : une requête ; l'écriture coupe le partage ; l'abandon d'un seul ne coupe rien", async () => {
+    SB.supabaseSpeicher._lesePufferFuerBank();
+    await ruhe();
+    G.protokoll.length = 0;
+    const [a, b, c] = await Promise.all([S.sGet(GROSS, []), S.sGet(GROSS, []), S.sGet(GROSS, [])]);
+    expect(G.protokoll.filter((p) => p.tabelle === "app_state" && p.op === "select")).toHaveLength(1);
+    expect(a).toEqual(gross(3)); expect(b).toEqual(a); expect(c).toEqual(a);
+    expect(b).not.toBe(a);
+    // une lecture partie AVANT notre écriture ne sert pas celle d'après
+    SB.supabaseSpeicher._lesePufferFuerBank();
+    G.protokoll.length = 0;
+    const vorher = S.sGet(GROSS, []);
+    await S.sSet(GROSS, gross(4));
+    const nachher = await S.sGet(GROSS, []);
+    await vorher;
+    expect(nachher).toEqual(gross(4));
+    // un appelant abandonne : l'autre reçoit sa réponse
+    SB.supabaseSpeicher._lesePufferFuerBank();
+    const ab = new AbortController();
+    const eins = SB.supabaseSpeicher.get(GROSS, true, { signal: ab.signal });
+    const zwei = SB.supabaseSpeicher.get(GROSS, true, { signal: new AbortController().signal });
+    ab.abort();
+    await expect(eins).rejects.toThrow(/abgebrochen/);
+    expect(JSON.parse((await zwei).value)).toEqual(gross(4));
   });
 });
