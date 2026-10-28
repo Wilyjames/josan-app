@@ -98,7 +98,8 @@ export const rund2=(x)=>Math.round(Number((((+x||0)*100)).toPrecision(15)))/100;
 //  persistées state:conf / state:conf2 / state:wa) — les deux visages
 //  et les clés suivent d'un seul geste. Les clés DÉJÀ écrites en casse
 //  d'origine sont rattrapées par `schluesselKarteNormalisieren` au
-//  chargement, une fois, avec ré-écriture tracée.
+//  chargement, EN MÉMOIRE (R3.4 : plus de ré-écriture au chargement) ;
+//  la clé normalisée part au magasin avec le prochain geste.
 // ------------------------------------------------------------
 export const namensSchluessel=(x)=>clean(x).toLowerCase();
 export const gleicherName=(a,b)=>namensSchluessel(a)===namensSchluessel(b);

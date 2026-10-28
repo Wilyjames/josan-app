@@ -78,8 +78,12 @@ export const BENANNTE_AUSNAHMEN = Object.freeze([
   // lit au SEUL Vorlauf (session master, monde neuf) ; après lui — le monde de Prod, marques
   // posées — chaque rôle doit rester à 0. Hors Vorlauf, cette exception ne couvre rien.
   Object.freeze({ name: "erststart",
-    schluessel: /^(state:anschlaege|state:anschlag_lesungen|state:conf|state:smart-bilanz|state:unterkunft_entscheidungen|state:notifv2|state:eventlog|state:eventlog_stand|rpc\/dokument_setzen\[state:dokumente\])$/,
+    schluessel: /^(state:anschlaege|state:anschlag_lesungen|state:unterkunft_entscheidungen|state:notifv2|state:eventlog|state:eventlog_stand|rpc\/dokument_setzen\[state:dokumente\])$/,
     jeSchluessel: 12, nurVorlauf: true }),
+  // R3.4 (27.10.2026) — ZUR BESTÄTIGUNG BEIM KOORDINATOR : la photo de la semaine (Wortlaut,
+  // App.jsx `bilanzGefragt`) naît à la première ouverture de la Lage dans la semaine, par l'un
+  // des quatre profils du bilan. Un POST par semaine (le premier qui ouvre), un essai par page.
+  Object.freeze({ name: "wochenbild", schluessel: /^state:smart-bilanz$/, jeSchluessel: 1, nurBoot: false }),
 ]);
 
 /** Die Ausnahme, unter die dieser Versuch fällt — oder `null`. `zaehler` = Map je Seitenladung. */

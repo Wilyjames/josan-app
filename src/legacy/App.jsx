@@ -1133,10 +1133,10 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   // ============================================================
   const[durchfuehrung,setDurchfuehrungState]=useState(null);
   const[conf2,setConf2State]=useState(null);
-  const confGeladen=(v)=>{const n=schluesselKarteNormalisieren(v);if(n!==v)sSet("state:conf",n);setConfS(n);return n;};
-  const waGeladen=(v)=>{const n=schluesselKarteNormalisieren(v);if(n!==v)sSet("state:wa",n);setWaStateS(n);return n;};
-  const conf2Geladen=(v)=>{const n=schluesselKarteNormalisieren(v);if(n!==v)sSet("state:conf2",n);setConf2State(n);return n;};
-  const dfGeladen=(v)=>{const n=schluesselKarteNormalisieren(v);if(n!==v)sSet("state:durchfuehrung",n);setDurchfuehrung(n);setDurchfuehrungState(n);return n;};
+  const confGeladen=(v)=>{const n=schluesselKarteNormalisieren(v);setConfS(n);return n;};   // R3.4 (27.10.2026) : les quatre cartes se normalisent EN MÉMOIRE au chargement — plus de ré-écriture au chargement (banc Wächter : PATCH state:conf à chaque boot, MA compris) ; la clé normalisée part avec le prochain geste
+  const waGeladen=(v)=>{const n=schluesselKarteNormalisieren(v);setWaStateS(n);return n;};
+  const conf2Geladen=(v)=>{const n=schluesselKarteNormalisieren(v);setConf2State(n);return n;};
+  const dfGeladen=(v)=>{const n=schluesselKarteNormalisieren(v);setDurchfuehrung(n);setDurchfuehrungState(n);return n;};
   const[waState,setWaStateS]=useState({});
   const[msgs,setMsgsS]=useState([]);
   const[lohn,setLohnS]=useState([]);
@@ -4614,7 +4614,7 @@ function Dispo(props){
     if(bilanzGefragt.current===schluessel)return;
     bilanzGefragt.current=schluessel;
     bilanzW.vormerken({file:bilanzFile,jetzt:jetztIso,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole,rolle:drole})
-      .catch(()=>{bilanzGefragt.current="";});
+      .catch(()=>{/* R3.4 (27.10.2026) : UN essai par jour et par page, même raté — l'ancien « on réessaie » redemandait la photo à chaque rendu (banc Wächter : 3 POST state:smart-bilanz refusés au boot) */});
   },[bilanzSichtbar,bilanzW,bilanzFile,drole]);
   // LE TIROIR DE JOSAN (concept V2 §2.1) : ouvert sur l'écran courant.
   const[josanTiroir,setJosanTiroir]=useState(false);
