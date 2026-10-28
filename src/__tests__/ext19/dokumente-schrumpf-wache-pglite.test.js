@@ -1,6 +1,7 @@
 // ============================================================
 //  EXT-19 · 28.10.2026 — HOTFIX 3.5.2 · LA SCHRUMPF-WACHE DE state:dokumente
-//  (20261030250000_ext19_dokumente_schrumpf_wache.sql).
+//  (20261030250000_r352_dokumente_notbremse.sql — trg_19, UNE garde ; la geste :
+//  20261030250100_ext19_dokumente_loesch_geste.sql).
 //
 //  VORFALL PROD (Koordinator, PR #20, 11:44Z) : une session 3.4
 //  (administrator) a écrit `state:dokumente` en ENTIER avec 451 fiches au
@@ -10,13 +11,13 @@
 //
 //  ① 16 rôles : une liste PARTIELLE écrite en entier est refusée, rien n'est
 //    supprimé, ausgangsdokumente ne bouge pas. Pour chaque rôle qui peut
-//    écrire la clé (sonde : ajouter une fiche, annulée), le refus est PDS01.
+//    écrire la clé (sonde : ajouter une fiche, annulée), le refus est P0001.
 //    ROUGE SANS LE FIX : administrator (et master) retirent sans obstacle
 //    (vérifié : EXT19_OHNE=1, la base sans la migration ; et SABOTAGE plus bas).
 //  ② la geste : dokumente_entfernen retire EXACTEMENT les ids nommés (liste
 //    et miroir) ; version périmée → kollision ; rien ne reste posé après.
 //  ③ ce qui passe : dokument_setzen, ajout, réordre, fiche changée ; le
-//    service ; DELETE de la ligne refusé ; clé demo: gardée ; trg_94 AVANT,
+//    service ; DELETE de la ligne refusé ; clé demo: gardée ; trg_19 AVANT,
 //    trg_95 APRÈS.
 //  ④ coût à 1 200 fiches (garde allumée − éteinte, médiane de 5 paires) :
 //    dokument_setzen ≤ +30 ms ; PATCH entier mesuré et borné (< 150 ms).
@@ -29,7 +30,8 @@ import { r32Base } from "../w4/_r32.js";
 import { ROLLEN_16 } from "../../../scripts/w4/rollen-tabelle.mjs";
 import { ROLLE_ZU_DROLE } from "../../lib/rechteSpeicher.js";
 
-const MIGRATION = "20261030250000_ext19_dokumente_schrumpf_wache.sql";
+const MIGRATION = "20261030250000_r352_dokumente_notbremse.sql";
+const GESTE = "20261030250100_ext19_dokumente_loesch_geste.sql";
 const OHNE = process.env.EXT19_OHNE === "1";
 const KEY = "state:dokumente";
 const ROLLEN = ROLLEN_16.map(([r]) => r);
@@ -77,7 +79,7 @@ async function kannSchreiben(rolle, wert) {
 }
 
 beforeAll(async () => {
-  db = await r32Base(OHNE ? { ohne: [MIGRATION] } : undefined);
+  db = await r32Base(OHNE ? { ohne: [MIGRATION, GESTE] } : undefined);
   for (const [i, r] of ROLLEN.entries()) {
     const ma = r === "mitarbeiter";
     await db.query("insert into auth.users (id, email) values ($1, $2) on conflict do nothing", [uid(i), `${r}.ext19@test`]);
@@ -102,8 +104,8 @@ describe("① 16 rôles : une liste partielle écrite en entier est refusée, ri
       const r = await fehler(patchAls(rolle, L.slice(0, 20)));
       expect(r, `${rolle} a retiré 10 fiches sans la geste`).not.toBeNull();
       if (darf) {
-        expect(r.code, `${rolle} : ${r.message}`).toBe("PDS01");
-        expect(r.message).toMatch(/Dokumente-Schutz: dieses Speichern würde 10 Dokument\(e\) aus state:dokumente entfernen/);
+        expect(r.code, `${rolle} : ${r.message}`).toBe("P0001");
+        expect(r.message).toMatch(/dokumente_schrumpfen_verboten: 10 Fiche\(s\) fehlen/);
       }
       expect(await ids()).toEqual(L.map((d) => d.id));
       expect(await spiegel()).toEqual(vorher);
@@ -116,7 +118,7 @@ describe("① 16 rôles : une liste partielle écrite en entier est refusée, ri
     const L = liste(30);
     await setzen(db, KEY, L);
     const r = await fehler(patchAls("administrator", [...L.slice(1), fiche(901)]));
-    expect(r && r.code).toBe("PDS01");
+    expect(r && r.code).toBe("P0001");
     expect(r.message).toMatch(/d0/);
     expect(await ids()).toEqual(L.map((d) => d.id));
   });
@@ -125,7 +127,7 @@ describe("① 16 rôles : une liste partielle écrite en entier est refusée, ri
     await setzen(db, KEY, L);
     for (const wert of [[], {}, null]) {
       const r = await fehler(patchAls("administrator", wert));
-      expect(r && r.code, JSON.stringify(wert)).toBe("PDS01");
+      expect(r && r.code, JSON.stringify(wert)).toBe("P0001");
     }
     expect(await ids()).toEqual(L.map((d) => d.id));
   });
@@ -169,7 +171,7 @@ describe("② la geste : dokumente_entfernen retire exactement les ids nommés",
         [KEY, JSON.stringify(L.filter((d) => d.id !== "d1" && d.id !== "d2")), v]));
       await db.exec("rollback to savepoint vor_patch; reset role");
       await db.query("select set_config('request.jwt.claims', '', false)");
-      expect(r && r.code).toBe("PDS01");
+      expect(r && r.code).toBe("P0001");
     } finally { await db.exec("rollback"); }
   });
   it("la geste ne relâche pas les droits : un rôle sans écriture de la clé n'y gagne rien", async () => {
@@ -199,29 +201,29 @@ describe("③ ce qui passe, ce qui reste gardé", () => {
     expect(await fehler(q("update public.app_state set value = '[]' where key = $1", [KEY]))).toBeNull();
     await setzen(db, KEY, liste(5));
     const r = await fehler(als("administrator", () => q("delete from public.app_state where key = $1", [KEY])));
-    if (r) expect(["PDS01", "42501"]).toContain(r.code);
+    if (r) expect(["P0001", "42501"]).toContain(r.code);
     expect((await ids()).length).toBe(5);
   });
   it("la clé demo:state:dokumente est gardée de même", async () => {
     await setzen(db, "demo:" + KEY, liste(6));
     const r = await fehler(patchAls("administrator", liste(3), "demo:" + KEY));
-    expect(r && r.code).toBe("PDS01");
+    expect(r && r.code).toBe("P0001");
   });
-  it("trg_94 est AVANT (après trg_15/trg_16), trg_95 APRÈS", async () => {
+  it("trg_19 est AVANT (après trg_15/trg_16), trg_95 APRÈS", async () => {
     const t = await q(`select tgname, (tgtype & 2) <> 0 as vorher from pg_trigger where tgrelid = 'public.app_state'::regclass
-                        and tgname in ('trg_16_app_state_teilrecht', 'trg_94_dokumente_schrumpf_wache', 'trg_95_kv_spiegel')`);
+                        and tgname in ('trg_16_app_state_teilrecht', 'trg_19_app_state_dokumente_notbremse', 'trg_95_kv_spiegel')`);
     expect(Object.fromEntries(t.map((r) => [r.tgname, r.vorher])))
-      .toEqual({ trg_16_app_state_teilrecht: true, trg_94_dokumente_schrumpf_wache: true, trg_95_kv_spiegel: false });
+      .toEqual({ trg_16_app_state_teilrecht: true, trg_19_app_state_dokumente_notbremse: true, trg_95_kv_spiegel: false });
   });
-  it("SABOTAGE : sans trg_94, administrator retire 10 fiches et le miroir les supprime (le VORFALL)", async () => {
+  it("SABOTAGE : sans trg_19, administrator retire 10 fiches et le miroir les supprime (le VORFALL)", async () => {
     const L = liste(30);
     await setzen(db, KEY, L);
-    await db.exec("alter table public.app_state disable trigger trg_94_dokumente_schrumpf_wache");
+    await db.exec("alter table public.app_state disable trigger trg_19_app_state_dokumente_notbremse");
     try {
       expect(await fehler(patchAls("administrator", L.slice(0, 20)))).toBeNull();
       expect((await ids()).length).toBe(20);
       expect((await spiegel()).length).toBe(20);
-    } finally { await db.exec("alter table public.app_state enable trigger trg_94_dokumente_schrumpf_wache"); }
+    } finally { await db.exec("alter table public.app_state enable trigger trg_19_app_state_dokumente_notbremse"); }
   });
 });
 
@@ -232,7 +234,7 @@ describe("④ coût à 1 200 fiches (≈ 7 ko), garde allumée − éteinte", ()
     const L = liste(1200, true);
     const mehr = { setzen: [], patch: [] };
     const messen = async (an, weg, k) => {
-      await db.exec(`alter table public.app_state ${an ? "enable" : "disable"} trigger trg_94_dokumente_schrumpf_wache`);
+      await db.exec(`alter table public.app_state ${an ? "enable" : "disable"} trigger trg_19_app_state_dokumente_notbremse`);
       await setzen(db, KEY, L);
       const t0 = performance.now();
       const r = await fehler(weg(k));
@@ -252,7 +254,7 @@ describe("④ coût à 1 200 fiches (≈ 7 ko), garde allumée − éteinte", ()
         mehr[name].push(an - aus);
       }
     } finally {
-      await db.exec("alter table public.app_state enable trigger trg_94_dokumente_schrumpf_wache");
+      await db.exec("alter table public.app_state enable trigger trg_19_app_state_dokumente_notbremse");
       await db.query(`update public.app_config set value = coalesce(value, '{}'::jsonb) || '{"dokumente":"an"}' where key = 'kv_spiegel'`);
     }
     const bericht = { setzen: Math.round(median(mehr.setzen)), patch: Math.round(median(mehr.patch)) };
@@ -265,10 +267,11 @@ describe("④ coût à 1 200 fiches (≈ 7 ko), garde allumée − éteinte", ()
 describe("⑤ rejouable", () => {
   it("la migration jouée une seconde fois : une seule garde, même effet", async () => {
     await db.exec(readFileSync("supabase/migrations/" + MIGRATION, "utf8"));
-    const n = await q("select count(*)::int n from pg_trigger where tgrelid = 'public.app_state'::regclass and tgname like 'trg_94_dokumente%'");
+    await db.exec(readFileSync("supabase/migrations/" + GESTE, "utf8"));
+    const n = await q("select count(*)::int n from pg_trigger where tgrelid = 'public.app_state'::regclass and tgname like 'trg_19_app_state_dokumente%'");
     expect(n[0].n).toBe(1);
     const L = liste(10);
     await setzen(db, KEY, L);
-    expect((await fehler(patchAls("administrator", L.slice(0, 9)))).code).toBe("PDS01");
+    expect((await fehler(patchAls("administrator", L.slice(0, 9)))).code).toBe("P0001");
   });
 });
