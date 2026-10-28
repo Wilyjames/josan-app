@@ -136,8 +136,14 @@ describe("le cadre du contenu", () => {
     // aucune largeur minimale, et une réserve en bas — elle est seulement
     // mesurée par son nom, et sa valeur est prouvée dans `p3.coque.test.js`.
     expect(m560).toMatch(/\.content\{padding:10px 10px [^;]+!important;min-width:0/);
-    expect(m560, "la réserve du bas vaut la hauteur de la barre mobile")
-      .toMatch(/\.content\{padding:10px 10px calc\(var\(--mobbar-raum\) \+ var\(--sicher-unten\)\)!important/);
+    // 29.10.2026, EXT-24 (643bf9475, décision du propriétaire « pas de tampon ») :
+    // la réserve n'est plus portée deux fois. `.content` descend à 0 en bas et
+    // c'est le seul `.mobbar-platz` (hauteur de la barre + zone sûre) qui tient
+    // la dernière ligne au-dessus de la barre. L'intention reste prouvée : il y a
+    // une réserve, et elle vaut la barre — elle a seulement changé de porteur.
+    expect(m560, "le contenu ne double plus la réserve").toMatch(/\.content\{padding:10px 10px 0!important/);
+    expect(css, "la réserve du bas vaut la hauteur de la barre mobile")
+      .toMatch(/\.mobbar-platz\{display:block;height:calc\(64px \+ var\(--sicher-unten\)\)\}/);
   });
   it(".sec / .sec-h replient, .sec-act reste au pouce", () => {
     expect(m560).toMatch(/\.sec-b\{padding:11px 12px\}/);

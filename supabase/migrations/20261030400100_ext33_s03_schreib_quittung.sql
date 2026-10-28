@@ -117,3 +117,14 @@ comment on table public.schreib_quittungen is
   'EXT-33 S03 : quittances des écritures app_state portant x-schreib-intent (même transaction). Lecture : son auteur.';
 comment on function public.schreib_quittung(uuid) is
   'EXT-33 S03 : l''intention d''écriture de l''appelant est-elle arrivée, et à quelle version ?';
+
+-- 29.10.2026 (train 3.5.5, garde wache1) : la classe de la table neuve, posee
+-- dans la migration QUI LA CREE.
+insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key)
+values ('schreib_quittungen', 'system',
+  'EXT-33 S03 (3.5.5) : les quittances d ecriture (intention arrivee ou non). Mecanique de transport, purgee apres un jour : '
+  'pas une donnee d entreprise, rien a sauvegarder ni a restaurer.',
+  null)
+on conflict (tabelle) do update
+  set klasse = excluded.klasse, begruendung = excluded.begruendung,
+      quelle_key = excluded.quelle_key, geaendert_am = now();
