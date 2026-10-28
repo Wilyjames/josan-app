@@ -40,7 +40,7 @@ import {
 import {
   auditMappeRepository as MAGASIN, AUDIT_MAPPE_QK, AUDIT_MAPPE_BEREICH,
 } from "../../../data/repositories/auditMappe.js";
-import { projekteRepository } from "../../projekte/repository.js"; import { baustellenAusWochen, mappeBaustellen, wochenBefunde, mitMessHinweisen, mappeQuellenLaden } from "../mappeQuellen.js";   // R3.4 Q2/Q3
+import { projekteRepository } from "../../projekte/repository.js"; import { baustellenAusWochen, mappeBaustellen, mappeZusammenfuehren, wochenBefunde, mitMessHinweisen, mappeQuellenLaden } from "../mappeQuellen.js";   // R3.4 Q2/Q3
 
 const STAND_WORT = {
   [MAILLON_STAND.DA]: "vorhanden",
@@ -83,10 +83,10 @@ function neuerStartwert() {
 }
 
 /** Une pastille d'état. Celle d'un inconnu ne ressemble pas à celle d'un manque. */
-function Stand({ stand, anker }) {
+function Stand({ stand, anker, kurz = null }) {
   return (
     <span className={`amp-stand amp-stand-${stand}`} data-anker={anker} data-stand={stand}>
-      {tt(STAND_WORT[stand] || "nicht gemessen")}
+      {tt(kurz || STAND_WORT[stand] || "nicht gemessen")}
     </span>
   );
 }
@@ -261,13 +261,18 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
   const ketten = useMemo(() => {
     if (!mappe) return [];
     const bekannte = new Set((baustellen || []).filter((b) => b.quelle !== "wochenplan").map((b) => b.aNummer));
-    return mappe.baustellen.map((b) => {
+    // R34 · Q2′ : une Mappe déjà enregistrée qui porte le chantier deux fois
+    // (projet + plan sans ANR) le montre une fois, mesuré sur les deux clés.
+    return mappeZusammenfuehren(mappe.baustellen, baustellen).map((b) => {
       const gleis = gleisBefunde(mappe.gleis[b.aNummer], stichtag);
-      const woche = quellen ? wochenBefunde({ aNummer: b.aNummer, stichtag, ...quellen }) : {}; const gemessen = { ...woche, ...gleis.befunde };   // R3.4 Q3 : LN, Besetzung, Kontrolle, Abweichungen mesurés
+      const woche = quellen ? wochenBefunde({ aNummer: b.aNummer, planSchluessel: b.planSchluessel || [], stichtag, ...quellen }) : {}; const gemessen = { ...woche, ...gleis.befunde };   // R3.4 Q3 : LN, Besetzung, Kontrolle, Abweichungen mesurés
       // L'Auftrag est mesuré quand les projets sont lus et portent l'A-Nummer.
       if (Array.isArray(baustellen) && bekannte.has(b.aNummer)) gemessen.auftrag = MAILLON_STAND.DA;
       const kette = ketteFuer(b, mitMessHinweisen(befundeZusammenfuehren(gemessen, mappe.hand[b.aNummer]), woche));
-      return { ...kette, gleis: gleis.detail };
+      // R34 · Q3′ : le mot MESURÉ d'un maillon (« Wirksamkeit nicht geprüft »)
+      // remplace le « fehlt » nu — seulement là où la mesure a tranché.
+      const glieder = (kette.glieder || []).map((g) => (g.herkunft === "gemessen" && woche[`${g.code}_kurz`] ? { ...g, kurz: woche[`${g.code}_kurz`] } : g));
+      return { ...kette, glieder, gleis: gleis.detail };
     });
   }, [mappe, baustellen, stichtag, quellen]);
   const lueckenListe = useMemo(() => luecken(ketten), [ketten]);
@@ -458,7 +463,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
                           {k.glieder.map((g) => (
                             <li key={g.code} className="amp-glied" data-anker="auditmappe.glied" data-glied={g.code}>
                               <span className="amp-glied-t">{tt(g.wort)}</span>
-                              <Stand stand={g.stand} anker="auditmappe.glied.stand" />
+                              <Stand stand={g.stand} kurz={g.kurz} anker="auditmappe.glied.stand" />
                               {g.herkunft
                                 ? <span className="amp-herkunft">{tt(g.herkunft === "hand" ? "von Hand" : "gemessen")}</span>
                                 : null}
