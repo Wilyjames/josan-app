@@ -41,7 +41,7 @@ Alle drei Migrationen sind rein additiv. Es gibt kein REVOKE auf Bestehendes und
 ## OFFEN
 
 - P15 „statzuord 2×“ und P11 im tables-Backend: an EXT-38 abgegeben (#39).
-- P15 (b) (KV-Scheibe und Tabelle in einer RPC): FRAGE auf #39, entschieden **A, nicht bauen** (Koordinator-1).
+- P15 (b) (KV-Scheibe und Tabelle in einer RPC): entschieden A, nicht bauen (Koordinator #39 6480138692). **Durch Domänen-Umzug VERLAUF abgedeckt.** In 3.5.5 gilt P15 (a): 3 → 2.
 - EXT-25 (#34): Die Ausnahmen `lohnkosten_ablage` und `planfolger_geburt` zählen eventlog + eventlog_stand. Liegt der Server-Marker vor, entfällt das PATCH auf eventlog_stand. Abstimmung auf #34.
 
 ## Korrektur nach Gegenprobe EXT-45
