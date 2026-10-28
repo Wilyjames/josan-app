@@ -149,3 +149,48 @@ select public.kvs_plan_paritaet();   -- Soll fehlt=abweichend=ueberzaehlig=0
 - **Wer holt was nach:** `20261029180300` und `20261029180900` holen `rechte_katalog` und `role_permissions` nach, siehe ③: ohne diese zwei bleibt genau dieser Unterschied stehen. Die 19 `ansicht_rechte`-Zeilen (A4-Menüs) holt **`20261029180500_r35_dispo_projektion`** nach, die einzige der 22, die `ansicht_rechte` schreibt. Die Erwartung des Koordinators stimmt also, ergänzt um 180500.
 - Die Tabelle `permissions` gibt es in `public` nicht. Rechte stehen in `rechte_katalog`, `role_permissions` und `ansicht_rechte`. Der Seed schreibt außerdem `tabellen_klassen`, das ist ohne Unterschied.
 - Die Zeilen im Journal `event_log` sind Historie: Auf Staging/Prod tragen sie den Zeitpunkt der 22, nicht den des Seeds. Inhaltlich sind sie gleich.
+
+## Nachtrag `role_permissions`: Staging-Abgleich und Prod-Vorhersage (#20 issuecomment-6465912685 / -6465931645)
+`node scripts/retest35/rp-abgleich.mjs` → `docs/AUTOPILOT/RETEST35/rp-abgleich.json`. Nur PGlite. Die Staging- und Prod-Werte sind aus den Kommentaren abgeschrieben. Der md5-Präfix wird je Rolle über `string_agg(permission, ',')` in **Byte-Ordnung (C)** gebildet; nur damit stimmen 14/16 Rollen.
+Wo Werte abweichen, sucht das Skript die Zeilen-Differenz über alle bekannten Rechte, bis Anzahl **und** 10-stelliger md5 passen. Bei 40 Bit ist ein Zufallstreffer praktisch ausgeschlossen.
+
+**① Staging (nach 3.5, 1814) gegen Repo-Soll (1811):** 14/16 Rollen sind identisch. Abweichend sind zwei Rollen, und Staging hat genau diese 3 Zeilen mehr:
+| rolle | permission |
+|---|---|
+| ln_manager | `schreiben.kosten` |
+| teamleiter | `schreiben.material` |
+| teamleiter | `schreiben.bestaetigung` |
+
+- Der Verdacht `antraege.vorschuss_entscheiden` (admin/gf/lohn) **trifft nicht zu**: administrator, geschaeftsfuehrung und lohn sind auf Staging gleich dem Repo-Soll.
+- Keine Migration im Repo (und nicht `seed.sql`) gibt diese drei Rechte je an diese Rollen. Es sind also **keine Reihenfolge-Effekte**, sondern von Hand gesetzte Rechte (Rechte-UI/Admin) auf Staging.
+
+**② Prod vor 3.5 (1852) gegen den 3.4-Stand:** 14/16 Rollen sind identisch. Prod hat mehr:
+- einsatzleiter **+7**: `schreiben.fuhrpark`, `schreiben.kraftstoff`, `schreiben.ln`, `schreiben.nachtrag`, `schreiben.nachtrag_entscheiden`, `schreiben.projekte`, `schreiben.verwaltung`
+- teamleiter **+8**: `schreiben.abwesenheit`, `schreiben.audit_mappe`, `schreiben.bestaetigung`, `schreiben.nachfassen`, `schreiben.nachtrag`, `schreiben.notation`, `schreiben.projekte`, `schreiben.verwaltung`
+- Auch diese gibt keine Repo-Migration an diese Rollen: per Admin gepflegte Prod-Rechte. Mit diesen 15 Zeilen ist der Prod-Stand vollständig rekonstruiert, Anzahl und md5 stimmen für alle 16 Rollen.
+
+**③ Vorhersage Prod nach den 22** (rekonstruierter Prod-Stand, dann die 22 in PGlite eingespielt): **1826 Zeilen**
+| Rolle | Zahl | md5-Präfix | die 22: weg / dazu | = Staging? |
+|---|---|---|---|---|
+| administrator | 306 | 18fe702b70 | +`schreiben.stammdaten_import` | ja |
+| einsatzleiter | 153 | 889f345701 | – | nein (Prod +7, Staging 146) |
+| einsatzplaner | 34 | d2c6b72d9e | −notation/fuhrpark/verwaltung`.daten_lesen` | ja |
+| fahrgemeinschaft | 59 | 7bfbb9c761 | −notation, verwaltung `.daten_lesen` | ja |
+| fuhrpark | 72 | 481718fe64 | −notation, verwaltung `.daten_lesen` | ja |
+| geschaeftsfuehrung | 280 | 25589eecf6 | +`schreiben.stammdaten_import` | ja |
+| kraftstoff | 72 | 2149164b03 | −notation, verwaltung `.daten_lesen` | ja |
+| ln_manager | 73 | 51c932935c | −3 `.daten_lesen` | nein (Staging +`schreiben.kosten`) |
+| lohn | 93 | 9655d56c88 | −3 `.daten_lesen` | ja |
+| materialwirtschaft | 57 | 51feffe030 | −3 `.daten_lesen` | ja |
+| projektmanager | 57 | 6065fe3f41 | −3 `.daten_lesen` | ja |
+| qualitaetsmanagement | 149 | d374c2f9e3 | – | ja |
+| statistiker | 77 | 637579fb63 | −3 `.daten_lesen` | ja |
+| teamleiter | 178 | a1e2a83771 | −`fuhrpark.daten_lesen`, +`schreiben.stammdaten_import` | nein (Prod +8, Staging 172) |
+| unterkunft | 57 | 7c0795f08f | −3 `.daten_lesen` | ja |
+| verwaltung | 109 | 61e7fc2cc3 | −`notation.daten_lesen` | ja |
+
+„−3 `.daten_lesen`“ steht für notation, fuhrpark und verwaltung. Insgesamt nehmen die 22 29 Zeilen weg (alle `*.daten_lesen`, aus `20261029180500`, A4) und fügen 3 hinzu (`schreiben.stammdaten_import`, aus `20261029180900`). Rechnung: 1852 − 29 + 3 = 1826.
+
+- **Entspricht Prod danach dem Repo-Soll?** Für 14 von 16 Rollen ja, Zeile für Zeile. Die Ausnahme sind die 15 Admin-Rechte (einsatzleiter +7, teamleiter +8): 1826 = 1811 + 15. Die 22 entfernen sie nicht und fügen keine hinzu. Es gibt keine Reihenfolge-Effekte.
+- **Prod gegen Staging nach 3.5:** Unterschiede gibt es nur in den von Hand gepflegten Rechten. Prod hat einsatzleiter +7 und teamleiter +8, Staging hat ln_manager +1 und teamleiter +2. `schreiben.bestaetigung` für teamleiter steht auf beiden.
+- Keine Änderung vorgenommen. Ob die Admin-Rechte bleiben, entscheidet der Inhaber.

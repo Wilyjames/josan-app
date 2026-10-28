@@ -1,0 +1,696 @@
+{
+ "staging": {
+  "sortierung": "c",
+  "rollen": {
+   "administrator": {
+    "soll": {
+     "n": 306,
+     "h": "18fe702b70"
+    },
+    "ziel": {
+     "n": 306,
+     "h": "18fe702b70"
+    }
+   },
+   "einsatzleiter": {
+    "soll": {
+     "n": 146,
+     "h": "b5b92944de"
+    },
+    "ziel": {
+     "n": 146,
+     "h": "b5b92944de"
+    }
+   },
+   "einsatzplaner": {
+    "soll": {
+     "n": 34,
+     "h": "d2c6b72d9e"
+    },
+    "ziel": {
+     "n": 34,
+     "h": "d2c6b72d9e"
+    }
+   },
+   "fahrgemeinschaft": {
+    "soll": {
+     "n": 59,
+     "h": "7bfbb9c761"
+    },
+    "ziel": {
+     "n": 59,
+     "h": "7bfbb9c761"
+    }
+   },
+   "fuhrpark": {
+    "soll": {
+     "n": 72,
+     "h": "481718fe64"
+    },
+    "ziel": {
+     "n": 72,
+     "h": "481718fe64"
+    }
+   },
+   "geschaeftsfuehrung": {
+    "soll": {
+     "n": 280,
+     "h": "25589eecf6"
+    },
+    "ziel": {
+     "n": 280,
+     "h": "25589eecf6"
+    }
+   },
+   "kraftstoff": {
+    "soll": {
+     "n": 72,
+     "h": "2149164b03"
+    },
+    "ziel": {
+     "n": 72,
+     "h": "2149164b03"
+    }
+   },
+   "ln_manager": {
+    "soll": {
+     "n": 73,
+     "h": "51c932935c"
+    },
+    "ziel": {
+     "n": 74,
+     "h": "728f047d36"
+    },
+    "diff": {
+     "plus": [
+      "schreiben.kosten"
+     ],
+     "minus": []
+    }
+   },
+   "lohn": {
+    "soll": {
+     "n": 93,
+     "h": "9655d56c88"
+    },
+    "ziel": {
+     "n": 93,
+     "h": "9655d56c88"
+    }
+   },
+   "materialwirtschaft": {
+    "soll": {
+     "n": 57,
+     "h": "51feffe030"
+    },
+    "ziel": {
+     "n": 57,
+     "h": "51feffe030"
+    }
+   },
+   "projektmanager": {
+    "soll": {
+     "n": 57,
+     "h": "6065fe3f41"
+    },
+    "ziel": {
+     "n": 57,
+     "h": "6065fe3f41"
+    }
+   },
+   "qualitaetsmanagement": {
+    "soll": {
+     "n": 149,
+     "h": "d374c2f9e3"
+    },
+    "ziel": {
+     "n": 149,
+     "h": "d374c2f9e3"
+    }
+   },
+   "statistiker": {
+    "soll": {
+     "n": 77,
+     "h": "637579fb63"
+    },
+    "ziel": {
+     "n": 77,
+     "h": "637579fb63"
+    }
+   },
+   "teamleiter": {
+    "soll": {
+     "n": 170,
+     "h": "725e949288"
+    },
+    "ziel": {
+     "n": 172,
+     "h": "0247f06169"
+    },
+    "diff": {
+     "plus": [
+      "schreiben.material",
+      "schreiben.bestaetigung"
+     ],
+     "minus": []
+    }
+   },
+   "unterkunft": {
+    "soll": {
+     "n": 57,
+     "h": "7c0795f08f"
+    },
+    "ziel": {
+     "n": 57,
+     "h": "7c0795f08f"
+    }
+   },
+   "verwaltung": {
+    "soll": {
+     "n": 109,
+     "h": "61e7fc2cc3"
+    },
+    "ziel": {
+     "n": 109,
+     "h": "61e7fc2cc3"
+    }
+   }
+  },
+  "gleich": [
+   "administrator",
+   "einsatzleiter",
+   "einsatzplaner",
+   "fahrgemeinschaft",
+   "fuhrpark",
+   "geschaeftsfuehrung",
+   "kraftstoff",
+   "lohn",
+   "materialwirtschaft",
+   "projektmanager",
+   "qualitaetsmanagement",
+   "statistiker",
+   "unterkunft",
+   "verwaltung"
+  ]
+ },
+ "prodVor": {
+  "sortierung": "c",
+  "rollen": {
+   "administrator": {
+    "soll": {
+     "n": 305,
+     "h": "9c0915e8a0"
+    },
+    "ziel": {
+     "n": 305,
+     "h": "9c0915e8a0"
+    }
+   },
+   "einsatzleiter": {
+    "soll": {
+     "n": 146,
+     "h": "b5b92944de"
+    },
+    "ziel": {
+     "n": 153,
+     "h": "889f345701"
+    },
+    "diff": {
+     "plus": [
+      "schreiben.fuhrpark",
+      "schreiben.projekte",
+      "schreiben.kraftstoff",
+      "schreiben.nachtrag",
+      "schreiben.nachtrag_entscheiden",
+      "schreiben.ln",
+      "schreiben.verwaltung"
+     ],
+     "minus": [],
+     "quelle": {
+      "schreiben.fuhrpark": "schreiben.",
+      "schreiben.projekte": "schreiben.",
+      "schreiben.kraftstoff": "schreiben.",
+      "schreiben.nachtrag": "schreiben.",
+      "schreiben.nachtrag_entscheiden": "schreiben.",
+      "schreiben.ln": "schreiben.",
+      "schreiben.verwaltung": "schreiben."
+     }
+    }
+   },
+   "einsatzplaner": {
+    "soll": {
+     "n": 37,
+     "h": "5d88b25830"
+    },
+    "ziel": {
+     "n": 37,
+     "h": "5d88b25830"
+    }
+   },
+   "fahrgemeinschaft": {
+    "soll": {
+     "n": 61,
+     "h": "a22fbf11e8"
+    },
+    "ziel": {
+     "n": 61,
+     "h": "a22fbf11e8"
+    }
+   },
+   "fuhrpark": {
+    "soll": {
+     "n": 74,
+     "h": "ba5947cdef"
+    },
+    "ziel": {
+     "n": 74,
+     "h": "ba5947cdef"
+    }
+   },
+   "geschaeftsfuehrung": {
+    "soll": {
+     "n": 279,
+     "h": "a677efac73"
+    },
+    "ziel": {
+     "n": 279,
+     "h": "a677efac73"
+    }
+   },
+   "kraftstoff": {
+    "soll": {
+     "n": 74,
+     "h": "2fe9f69c4c"
+    },
+    "ziel": {
+     "n": 74,
+     "h": "2fe9f69c4c"
+    }
+   },
+   "ln_manager": {
+    "soll": {
+     "n": 76,
+     "h": "c3f039cd90"
+    },
+    "ziel": {
+     "n": 76,
+     "h": "c3f039cd90"
+    }
+   },
+   "lohn": {
+    "soll": {
+     "n": 96,
+     "h": "c7aad85f36"
+    },
+    "ziel": {
+     "n": 96,
+     "h": "c7aad85f36"
+    }
+   },
+   "materialwirtschaft": {
+    "soll": {
+     "n": 60,
+     "h": "bea228fcd1"
+    },
+    "ziel": {
+     "n": 60,
+     "h": "bea228fcd1"
+    }
+   },
+   "projektmanager": {
+    "soll": {
+     "n": 60,
+     "h": "9405c6e997"
+    },
+    "ziel": {
+     "n": 60,
+     "h": "9405c6e997"
+    }
+   },
+   "qualitaetsmanagement": {
+    "soll": {
+     "n": 149,
+     "h": "d374c2f9e3"
+    },
+    "ziel": {
+     "n": 149,
+     "h": "d374c2f9e3"
+    }
+   },
+   "statistiker": {
+    "soll": {
+     "n": 80,
+     "h": "4bc8b3c2c4"
+    },
+    "ziel": {
+     "n": 80,
+     "h": "4bc8b3c2c4"
+    }
+   },
+   "teamleiter": {
+    "soll": {
+     "n": 170,
+     "h": "ec3931bf0e"
+    },
+    "ziel": {
+     "n": 178,
+     "h": "bb0702dba6"
+    },
+    "diff": {
+     "plus": [
+      "schreiben.projekte",
+      "schreiben.audit_mappe",
+      "schreiben.nachtrag",
+      "schreiben.nachfassen",
+      "schreiben.verwaltung",
+      "schreiben.notation",
+      "schreiben.bestaetigung",
+      "schreiben.abwesenheit"
+     ],
+     "minus": [],
+     "quelle": {
+      "schreiben.projekte": "schreiben.",
+      "schreiben.audit_mappe": "schreiben.",
+      "schreiben.nachtrag": "schreiben.",
+      "schreiben.nachfassen": "schreiben.",
+      "schreiben.verwaltung": "schreiben.",
+      "schreiben.notation": "schreiben.",
+      "schreiben.bestaetigung": "schreiben.",
+      "schreiben.abwesenheit": "schreiben."
+     }
+    }
+   },
+   "unterkunft": {
+    "soll": {
+     "n": 60,
+     "h": "5ffc4fadf5"
+    },
+    "ziel": {
+     "n": 60,
+     "h": "5ffc4fadf5"
+    }
+   },
+   "verwaltung": {
+    "soll": {
+     "n": 110,
+     "h": "8c6be71cdf"
+    },
+    "ziel": {
+     "n": 110,
+     "h": "8c6be71cdf"
+    }
+   }
+  },
+  "gleich": [
+   "administrator",
+   "einsatzplaner",
+   "fahrgemeinschaft",
+   "fuhrpark",
+   "geschaeftsfuehrung",
+   "kraftstoff",
+   "ln_manager",
+   "lohn",
+   "materialwirtschaft",
+   "projektmanager",
+   "qualitaetsmanagement",
+   "statistiker",
+   "unterkunft",
+   "verwaltung"
+  ]
+ },
+ "prodVorVerlauf": {
+  "einsatzleiter": {
+   "k": 7,
+   "pool": {
+    "schreiben.fuhrpark": "schreiben.",
+    "schreiben.projekte": "schreiben.",
+    "schreiben.kraftstoff": "schreiben.",
+    "schreiben.nachtrag": "schreiben.",
+    "schreiben.nachtrag_entscheiden": "schreiben.",
+    "schreiben.ln": "schreiben.",
+    "schreiben.verwaltung": "schreiben."
+   },
+   "treffer": [
+    "schreiben.fuhrpark",
+    "schreiben.projekte",
+    "schreiben.kraftstoff",
+    "schreiben.nachtrag",
+    "schreiben.nachtrag_entscheiden",
+    "schreiben.ln",
+    "schreiben.verwaltung"
+   ]
+  },
+  "teamleiter": {
+   "k": 8,
+   "pool": {
+    "schreiben.projekte": "schreiben.",
+    "schreiben.audit_mappe": "schreiben.",
+    "schreiben.nachtrag": "schreiben.",
+    "schreiben.nachfassen": "schreiben.",
+    "schreiben.verwaltung": "schreiben.",
+    "schreiben.notation": "schreiben.",
+    "schreiben.bestaetigung": "schreiben.",
+    "schreiben.abwesenheit": "schreiben."
+   },
+   "treffer": [
+    "schreiben.projekte",
+    "schreiben.audit_mappe",
+    "schreiben.nachtrag",
+    "schreiben.nachfassen",
+    "schreiben.verwaltung",
+    "schreiben.notation",
+    "schreiben.bestaetigung",
+    "schreiben.abwesenheit"
+   ]
+  }
+ },
+ "prodRekonstruiert": true,
+ "prodNach": {
+  "administrator": {
+   "n": 306,
+   "h": "18fe702b70",
+   "weg": [],
+   "dazu": [
+    "schreiben.stammdaten_import"
+   ],
+   "gegenRepo": {
+    "mehr": [],
+    "weniger": []
+   }
+  },
+  "einsatzleiter": {
+   "n": 153,
+   "h": "889f345701",
+   "weg": [],
+   "dazu": [],
+   "gegenRepo": {
+    "mehr": [
+     "schreiben.fuhrpark",
+     "schreiben.projekte",
+     "schreiben.kraftstoff",
+     "schreiben.nachtrag",
+     "schreiben.nachtrag_entscheiden",
+     "schreiben.ln",
+     "schreiben.verwaltung"
+    ],
+    "weniger": []
+   }
+  },
+  "einsatzplaner": {
+   "n": 34,
+   "h": "d2c6b72d9e",
+   "weg": [
+    "notation.daten_lesen",
+    "fuhrpark.daten_lesen",
+    "verwaltung.daten_lesen"
+   ],
+   "dazu": [],
+   "gegenRepo": {
+    "mehr": [],
+    "weniger": []
+   }
+  },
+  "fahrgemeinschaft": {
+   "n": 59,
+   "h": "7bfbb9c761",
+   "weg": [
+    "notation.daten_lesen",
+    "verwaltung.daten_lesen"
+   ],
+   "dazu": [],
+   "gegenRepo": {
+    "mehr": [],
+    "weniger": []
+   }
+  },
+  "fuhrpark": {
+   "n": 72,
+   "h": "481718fe64",
+   "weg": [
+    "notation.daten_lesen",
+    "verwaltung.daten_lesen"
+   ],
+   "dazu": [],
+   "gegenRepo": {
+    "mehr": [],
+    "weniger": []
+   }
+  },
+  "geschaeftsfuehrung": {
+   "n": 280,
+   "h": "25589eecf6",
+   "weg": [],
+   "dazu": [
+    "schreiben.stammdaten_import"
+   ],
+   "gegenRepo": {
+    "mehr": [],
+    "weniger": []
+   }
+  },
+  "kraftstoff": {
+   "n": 72,
+   "h": "2149164b03",
+   "weg": [
+    "notation.daten_lesen",
+    "verwaltung.daten_lesen"
+   ],
+   "dazu": [],
+   "gegenRepo": {
+    "mehr": [],
+    "weniger": []
+   }
+  },
+  "ln_manager": {
+   "n": 73,
+   "h": "51c932935c",
+   "weg": [
+    "notation.daten_lesen",
+    "fuhrpark.daten_lesen",
+    "verwaltung.daten_lesen"
+   ],
+   "dazu": [],
+   "gegenRepo": {
+    "mehr": [],
+    "weniger": []
+   }
+  },
+  "lohn": {
+   "n": 93,
+   "h": "9655d56c88",
+   "weg": [
+    "notation.daten_lesen",
+    "fuhrpark.daten_lesen",
+    "verwaltung.daten_lesen"
+   ],
+   "dazu": [],
+   "gegenRepo": {
+    "mehr": [],
+    "weniger": []
+   }
+  },
+  "materialwirtschaft": {
+   "n": 57,
+   "h": "51feffe030",
+   "weg": [
+    "notation.daten_lesen",
+    "fuhrpark.daten_lesen",
+    "verwaltung.daten_lesen"
+   ],
+   "dazu": [],
+   "gegenRepo": {
+    "mehr": [],
+    "weniger": []
+   }
+  },
+  "projektmanager": {
+   "n": 57,
+   "h": "6065fe3f41",
+   "weg": [
+    "notation.daten_lesen",
+    "fuhrpark.daten_lesen",
+    "verwaltung.daten_lesen"
+   ],
+   "dazu": [],
+   "gegenRepo": {
+    "mehr": [],
+    "weniger": []
+   }
+  },
+  "qualitaetsmanagement": {
+   "n": 149,
+   "h": "d374c2f9e3",
+   "weg": [],
+   "dazu": [],
+   "gegenRepo": {
+    "mehr": [],
+    "weniger": []
+   }
+  },
+  "statistiker": {
+   "n": 77,
+   "h": "637579fb63",
+   "weg": [
+    "notation.daten_lesen",
+    "fuhrpark.daten_lesen",
+    "verwaltung.daten_lesen"
+   ],
+   "dazu": [],
+   "gegenRepo": {
+    "mehr": [],
+    "weniger": []
+   }
+  },
+  "teamleiter": {
+   "n": 178,
+   "h": "a1e2a83771",
+   "weg": [
+    "fuhrpark.daten_lesen"
+   ],
+   "dazu": [
+    "schreiben.stammdaten_import"
+   ],
+   "gegenRepo": {
+    "mehr": [
+     "schreiben.projekte",
+     "schreiben.audit_mappe",
+     "schreiben.nachtrag",
+     "schreiben.nachfassen",
+     "schreiben.verwaltung",
+     "schreiben.notation",
+     "schreiben.bestaetigung",
+     "schreiben.abwesenheit"
+    ],
+    "weniger": []
+   }
+  },
+  "unterkunft": {
+   "n": 57,
+   "h": "7c0795f08f",
+   "weg": [
+    "notation.daten_lesen",
+    "fuhrpark.daten_lesen",
+    "verwaltung.daten_lesen"
+   ],
+   "dazu": [],
+   "gegenRepo": {
+    "mehr": [],
+    "weniger": []
+   }
+  },
+  "verwaltung": {
+   "n": 109,
+   "h": "61e7fc2cc3",
+   "weg": [
+    "notation.daten_lesen"
+   ],
+   "dazu": [],
+   "gegenRepo": {
+    "mehr": [],
+    "weniger": []
+   }
+  }
+ },
+ "prodNachSumme": 1826,
+ "repoSumme": 1811
+}
