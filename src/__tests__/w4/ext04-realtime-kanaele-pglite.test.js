@@ -137,4 +137,43 @@ describe("EXT-04 · CH1 · Realtime-Topics lesen nach dem Leserecht der Daten", 
       expect((await roh("select 1 from public.app_state where key = 'chat:konv:s_kw44_b9_t2'")).length).toBe(1);
     } finally { await db.exec("alter function realtime.send_weg(jsonb, text, text, boolean) rename to send"); }
   });
+  // Koordinator 28.10 (PR #9, ②): trg_98 läuft NACH dem Spiegel trg_95, und
+  // ein werfendes realtime.send lässt Schreiben UND Spiegel unverändert.
+  it("⑦ trg_98 nach trg_95: realtime.send sieht die Spiegelzeile schon; wirft es, bleiben Schreiben und Spiegel", async () => {
+    const namen = (await roh(`select tgname from pg_trigger where tgrelid = 'public.app_state'::regclass
+      and tgname in ('trg_95_kv_spiegel', 'trg_98_realtime_kanal_melden') order by tgname`)).map((r) => r.tgname);
+    expect(namen, "beide Trigger auf app_state (gleiche Zeit, gleiches Ereignis → Namensordnung)")
+      .toEqual(["trg_95_kv_spiegel", "trg_98_realtime_kanal_melden"]);
+    await roh(`insert into public.app_config (key, value) values ('kv_spiegel', '{"chat":"an"}'::jsonb)
+      on conflict (key) do update set value = excluded.value`);
+    // a) Reihenfolge: realtime.send protokolliert, was der Spiegel schon geschrieben hat.
+    //    (Ein werfendes send rollt sein Protokoll mit zurück — daher getrennt.)
+    await db.exec(`create table if not exists public.ext04_sabotage (topic text, spiegel_zeilen int);
+      create or replace function realtime.send(payload jsonb, event text, topic text, private boolean default true)
+        returns void language plpgsql security definer as $f$
+      begin
+        insert into public.ext04_sabotage values (topic,
+          (select count(*)::int from public.chat_kv_nachrichten where quelle = 'chat:konv:' || substr(topic, 6)));
+      end $f$;`);
+    await alsNutzer(MA1, () => roh(`insert into public.app_state (key, value, version) values ('chat:konv:s_kw44_b9_t6', $1, 1)`,
+      [JSON.stringify({ messages: [{ id: "c6", vonId: "ma-1", vonName: "Anna Muster", text: "Reihenfolge", ts: "2026-10-28T09:09:00Z" }] })]));
+    const sab = await roh("select spiegel_zeilen from public.ext04_sabotage where topic = 'chat:s_kw44_b9_t6'");
+    expect(sab.length, "realtime.send wurde nicht aufgerufen").toBe(1);
+    expect(sab[0].spiegel_zeilen, "trg_98 lief VOR dem Spiegel").toBe(1);
+    // b) Sabotage: realtime.send WIRFT.
+    await db.exec(`create or replace function realtime.send(payload jsonb, event text, topic text, private boolean default true)
+        returns void language plpgsql security definer as $f$ begin raise exception 'Sabotage: realtime.send wirft'; end $f$;`);
+    try {
+      const faden = { messages: [{ id: "c7", vonId: "ma-1", vonName: "Anna Muster", text: "Spiegel?", ts: "2026-10-28T09:10:00Z" }] };
+      await alsNutzer(MA1, () => roh(`insert into public.app_state (key, value, version) values ('chat:konv:s_kw44_b9_t7', $1, 1)`, [JSON.stringify(faden)]));
+      expect((await roh("select value from public.app_state where key = 'chat:konv:s_kw44_b9_t7'")).length, "das Schreiben ist gescheitert").toBe(1);
+      const sp = await roh("select count(*)::int n from public.chat_kv_nachrichten where quelle = 'chat:konv:s_kw44_b9_t7'");
+      expect(sp[0].n, "die Spiegelzeile fehlt").toBe(1);
+      expect((await roh("select count(*)::int n from public.kv_spiegel_fehler where domaene = 'chat'"))[0].n, "Spiegelfehler").toBe(0);
+    } finally {
+      await db.exec(`create or replace function realtime.send(payload jsonb, event text, topic text, private boolean default true)
+        returns void language sql security definer
+        as $f$ insert into realtime.messages (topic, extension, payload, event, private) values (topic, 'broadcast', payload, event, private) $f$;`);
+    }
+  });
 });

@@ -17,7 +17,10 @@
 --       chat:<uuid>  → participant (konversation_teilnehmer) ;
 --       chat:<id>    → app_state_lesbar('chat:konv:<id>') : la règle du fil
 --                      KV elle-même — un resserrement de cette règle (lecture
---                      réservée aux participants) vaut aussitôt pour le topic ;
+--                      réservée aux participants) vaut aussitôt pour le topic.
+--                      Topic folgt dem Leserecht des Fadens, ordre Koordinator
+--                      28.10 ; Teilnehmer-Schärfe kommt über die Lesematrix
+--                      (keine eigene Teilnehmertabelle für logische IDs) ;
 --       user:<id>    → soi-même seulement ;
 --       anschlaege   → app_state_lesbar('state:anschlaege') ;
 --       sakra_kanal  → app_state_lesbar('state:sakrakanal') ;
