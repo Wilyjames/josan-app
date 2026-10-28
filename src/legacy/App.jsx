@@ -731,7 +731,7 @@ const MaterialLageVerbrauch=faul(()=>import("../modules/material/components/Mate
 const MaterialVerbrauchsart=faul(()=>import("../modules/material/components/MaterialVerbrauchsart.jsx"));
 // §6.1/§6.5 : la prévision du besoin et la cascade d'une annulation — la
 // logique est pure et testée, elle s'appelle là où le geste a lieu.
-import { bedarfPrognose, stornoKaskade, mitBestand } from "../modules/material/bestandslage.js";
+import { bedarfPrognose, stornoKaskade, mitBestand } from "../modules/material/bestandslage.js"; import MatCodeWarnung from "../modules/material/components/MatCodeWarnung.jsx"; // EXT-02b M1 : codes en double, nommés (lecture seule)
 // Clause 459 : plus de liste NATIVE. Sur Android un <select> ouvre le
 // panneau du systeme, que nulle feuille ne dessine. JosanWahl prend les
 // memes accessoires et rend le meme evenement { target: { value } }.
@@ -15827,7 +15827,7 @@ function MaterialView({data,week,updateWeek,msgs,setMsgs,toast,account,dispoProf
     </div>
     <Sec anker="mat.inventar" n="📦" t={`INVENTAR — LAGERBESTAND (${inventar.length})`}
       sub="Alle Artikel des Lagers mit Bestand. Verfügbar = Gesamtbestand − aktuell auf Baustellen/bei Mitarbeitern − als defekt zurückgegeben (aus dem Verlauf, in Echtzeit). Defektes bleibt im Lager, zählt aber nicht als einsatzbereit. Fällt „Verfügbar“ unter den Mindestbestand, schlägt der Nachbestell-Radar an.">
-      <div className="kf-lt-akt no-print" style={{marginBottom:8}}>
+      <MatCodeWarnung inventar={inventar}/><div className="kf-lt-akt no-print" style={{marginBottom:8}}>
         {!invForm&&<button className="btn-addp" onClick={()=>setInvForm({name:"",kategorie:"sonstiges",gruppe:"Sonstiges",einheit:"Stück",bestand:"",mindest:"",preis:"",standort:"",notiz:"",lager:"baustelle",qrAnzahl:""})}>+ {tt("Artikel")}</button>}
         <div className="seg2" style={{marginLeft:"auto"}}>
           <button className={invLager==="alle"?"on":""} onClick={()=>setInvLager("alle")}>{tt("Alle")}</button>
