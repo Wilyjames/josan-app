@@ -151,6 +151,52 @@ describe("R35 MA-LN — plan changé → refus + cloche → lnb met à jour → 
   });
 });
 
+// ============================================================
+//  R35 · 28.10.2026 (Koordinator, décision 1) — LA LIBÉRATION SUIT QUAND AUCUNE
+//  PFLICHTANGABE N'A BOUGÉ ; sinon une libération neuve, et le MA lit qui libère.
+// ============================================================
+describe("R35 MA-LN — Freigabe statt Quittung : übernommen, wenn keine Pflichtangabe sich ändert", () => {
+  async function kette(neuerPlan) {
+    speicher();
+    vi.resetModules();
+    const { dokumentAblage } = await import("../ablage.js");
+    const { gabaritFuerDokument } = await import("../gabarite.js");
+    const { einsaetzeDesDokuments } = await import("../../sakra-mappe.js");
+    const { letzteFreigabe } = await import("../objekt.js");
+    const { zonenVon, darfZoneUnterschreiben } = await import("../unterschrift.js");
+    const v1 = (await lnbNachziehen(dokumentAblage, plan(FRUEHER))).dokument;
+    expect(v1.zuErgaenzen.some((z) => z && z.pflicht), "(fixture) v1 a des Pflichtangaben ouvertes").toBe(true);
+    const f = await dokumentAblage.freigeben(v1.id, { von: "P-LN-Management", grund: "Kunde telefonisch bestätigt", gabarit: gabaritFuerDokument(v1) });
+    expect(f.refus, JSON.stringify(f.refus)).toBeUndefined();
+    const r2 = await lnbNachziehen(dokumentAblage, neuerPlan);
+    expect(r2.art).toBe("neue_version");
+    const v2 = (await dokumentAblage.liste()).find((d) => d.id === r2.dokument.id);
+    const einsaetze = einsaetzeDesDokuments({ weeks: neuerPlan, stammdaten: SD }, v2);
+    const zeile = zonenVon(gabaritFuerDokument(v2), v2).find((z) => z.recht && z.recht.art === "zeile" && /SAKRA/i.test(z.recht.name));
+    return { dokumentAblage, v1, v2, letzteFreigabe, zeile, nein: darfZoneUnterschreiben(zeile, SAKRA, v2, einsaetze, { kundenName: "" }), einsaetze, gab: gabaritFuerDokument(v2) };
+  }
+
+  it("Pflichtangaben gleich (nur die Uhrzeit ändert sich) → Freigabe übernommen, im Verlauf, der MA unterschreibt", async () => {
+    const { dokumentAblage, v1, v2, letzteFreigabe, zeile, nein, einsaetze, gab } = await kette(plan(SPAETER, "06:00-14:00"));
+    const fr = letzteFreigabe(v2);
+    expect(fr && fr.von).toBe("P-LN-Management");
+    expect(fr.version).toBe(v2.version);
+    expect(fr.grund).toContain(`Freigabe übernommen aus v${v1.version}`);
+    expect(v2.verlauf.map((x) => x.grund)).toContain(`Freigabe übernommen aus v${v1.version}`);
+    expect(nein, JSON.stringify(nein)).toBe(null);
+    const s = await dokumentAblage.unterschreiben(v2.id, gab, { zone: zeile.id, bild: STRICH, person: SAKRA, einsaetze, kundenName: "" });
+    expect(s.refus, JSON.stringify(s.refus)).toBeUndefined();
+  });
+
+  it("eine Pflichtangabe ändert sich (Uhrzeit fehlt) → neue Freigabe nötig ; der MA liest, WER freigibt", async () => {
+    const { v2, letzteFreigabe, nein } = await kette(plan(SPAETER, ""));
+    expect(letzteFreigabe(v2)).toBe(null);
+    expect(nein && nein.code).toBe("pflicht_vor_unterschrift");
+    const { unterschriftRefusText, FREIGABE_DURCH_LN } = await import("../unterschriftSpeichern.js");
+    expect(unterschriftRefusText(nein)).toContain(FREIGABE_DURCH_LN);
+  });
+});
+
 describe("R35 MA-LN — l'écran du MA est câblé", () => {
   const src = fs.readFileSync("src/components/MaDokument.jsx", "utf8");
   it("lnMaWeiter décide, la cloche part par notificationsRepository, la phrase suit l'envoi", () => {
