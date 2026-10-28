@@ -1,3 +1,4 @@
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  R3.3 (27.10.2026, Befund des Vorlagen-Agenten via Koordinator) — seit dem
 //  22.10 trägt das Brutto die 8-h-Aufstockung, eine eigene Zeile hatte nur
@@ -28,7 +29,7 @@ const zahl = (s) => +String(s).replace(/"/g, "");
 describe("R3.3 · Spalte « Aufstockung 8 h »", () => {
   it("CSV Lohn-Monat: die Spalte erklärt das Brutto, Summe inklusive", () => {
     const res = berechneLohnMonat({ einsaetze: MIT, sd: SD, konfig: KONFIG, monat: "2026-11", sonderfaelle: null });
-    const [kopf, zeile, summe] = csvMonat(res, SD, null).trim().split("\n").map((z) => z.split(";"));
+    const [kopf, zeile, summe] = csvMonat(res, SD, null).trim().split(/\r?\n/).map((z) => z.split(";"));
     const i = kopf.indexOf(MINDEST_SPALTE);
     expect(i).toBe(kopf.indexOf("AbwesenheitBezahlt") + 1);
     for (const z of [zeile, summe]) {
@@ -40,18 +41,18 @@ describe("R3.3 · Spalte « Aufstockung 8 h »", () => {
   });
   it("CSV Lohn-Monat ohne Aufstockung: Kopf wie vorher", () => {
     const res = berechneLohnMonat({ einsaetze: OHNE, sd: SD, konfig: KONFIG, monat: "2026-11", sonderfaelle: null });
-    const kopf = csvMonat(res, SD, null).split("\n")[0];
+    const kopf = csvMonat(res, SD, null).split(/\r?\n/)[0];
     expect(kopf.startsWith("Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;Brutto;Abzuege;Auszahlung;Rundung;")).toBe(true);
     expect(kopf).not.toContain(MINDEST_SPALTE);
   });
   it("CSV Verlauf: dieselbe Spalte, Zeile und Summe erklären das Brutto", () => {
     const v = maVerlauf({ einsaetze: MIT, sd: SD, konfig: KONFIG, name: NAME, periode: "monat", sonderfaelle: null });
-    const [kopf, zeile, summe] = csvVerlauf(v).trim().split("\n").map((z) => z.split(";"));
+    const [kopf, zeile, summe] = csvVerlauf(v).trim().split(/\r?\n/).map((z) => z.split(";"));
     const i = kopf.indexOf(MINDEST_SPALTE);
     expect(i).toBe(kopf.indexOf("AbwesenheitBezahlt") + 1);
     for (const z of [zeile, summe]) expect(geldLinie(zahl(z[4]) + zahl(z[5]) + zahl(z[6]) + zahl(z[i]))).toBe(zahl(z[kopf.indexOf("Brutto")]));
     const ohne = maVerlauf({ einsaetze: OHNE, sd: SD, konfig: KONFIG, name: NAME, periode: "monat", sonderfaelle: null });
-    expect(csvVerlauf(ohne).split("\n")[0]).toBe("Mitarbeiter;Zeitraum;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;Brutto;Abzuege;Auszahlung");
+    expect(csvVerlauf(ohne).split(/\r?\n/)[0]).toBe("Mitarbeiter;Zeitraum;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;Brutto;Abzuege;Auszahlung");
   });
   it("Verlauf-PDF: Spalte im Verlauf, und die Schichten-Summe ist die Summe ihrer Zeilen", () => {
     const v = maVerlauf({ einsaetze: MIT, sd: SD, konfig: KONFIG, name: NAME, periode: "monat", sonderfaelle: null });

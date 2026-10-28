@@ -1,3 +1,4 @@
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  S15 — CONFIRMATION KONF2 · « Export unter Beschuss: Loeschung,
 //  Konkurrenz, Sprache » (docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/
@@ -171,7 +172,7 @@ describe("S15 · KONF2 ② 09:12 — la suppression pendant l'export, et le 2e t
     const zweite = csvMonat(monat(sd2), sd2, null, { istFrei: frage(sd2) });
     expect(zweite).toBe(erste);
     // Et il porte bien l'homme, pas seulement une Summe à zéro.
-    expect(zweite).toContain('"Elena Marin";1;10;80.00;1000.00;50.00;300.00;1350.00;');
+    expect(zweite).toContain('"Elena Marin";1;10;80,00;1000,00;50,00;300,00;1350,00;');
     // La mention de la décision 27 ne paraît PAS : personne n'est resté dehors.
     expect(zweite).not.toContain("teilweise");
   });

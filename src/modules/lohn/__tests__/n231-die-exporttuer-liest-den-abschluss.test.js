@@ -1,3 +1,4 @@
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  TEST 48 · DÉFAUT n°231 — LA PORTE D'EXPORT NE LISAIT PAS LA CLÔTURE.
 //
@@ -80,7 +81,7 @@ const lohnMonat = (satz) => berechneLohnMonat({
   einsaetze: [], sd: sdMit(satz), konfig: {}, monat: MONAT, kategorienJeMa: KATS });
 
 // Le champ N de la ligne N° `zeile`, colonnes comptées à partir de 0.
-const spalten = (csv, zeile) => csv.trim().split("\n")[zeile].split(";");
+const spalten = (csv, zeile) => csv.trim().split(/\r?\n/)[zeile].split(";");
 const kopf = (csv) => spalten(csv, 0);
 
 beforeEach(() => { MEM.clear(); });
@@ -109,7 +110,7 @@ describe("n231 UNIT — abschlussVermerk : nommer l'état du mois, ou se taire",
     const v = abschlussVermerk({ status: "geschlossen", schnappschuss: snap }, res());
     expect(v).toMatchObject({ status: "geschlossen", damals: 200, jetzt: 200, differenz: 0 });
     expect(v.auffaellig).toBe(false);
-    expect(vermerkFelder(v)).toBe("geschlossen;200.00;0.00;;");
+    expect(vermerkFelder(v)).toBe("geschlossen;200,00;0,00;;");
   });
 
   it("mois CLOS puis règle changée : l'écart est nommé, signé, au centime", () => {
@@ -117,14 +118,14 @@ describe("n231 UNIT — abschlussVermerk : nommer l'état du mois, ou se taire",
     const v = abschlussVermerk({ status: "geschlossen", schnappschuss: snap }, lohnMonat(30));
     expect(v).toMatchObject({ damals: 200, jetzt: 300, differenz: 100, auffaellig: true });
     // Le signe voyage : « +100.00 » se lit comme l'écran l'écrit.
-    expect(vermerkFelder(v)).toBe("geschlossen;200.00;+100.00;;");
+    expect(vermerkFelder(v)).toBe("geschlossen;200,00;+100,00;;");
   });
 
   it("un écart NÉGATIF garde son signe — on ne montre pas que ce qui grossit", () => {
     const snap = schnappschuss({ monat: MONAT, lohnRes: lohnMonat(30) });   // photo 300,00
     const v = abschlussVermerk({ status: "geschlossen", schnappschuss: snap }, lohnMonat(20));
     expect(v.differenz).toBe(-100);
-    expect(vermerkFelder(v)).toBe("geschlossen;300.00;-100.00;;");
+    expect(vermerkFelder(v)).toBe("geschlossen;300,00;-100,00;;");
   });
 
   it("mois ROUVERT : l'état est nommé, l'écart NON — le fichier suit l'écran", () => {
@@ -172,15 +173,15 @@ describe("n231 KETTE — du dépôt de clôture jusqu'aux deux fichiers du Steue
     for (const f of [csv, datev]) {
       expect(kopf(f).slice(-5)).toEqual(["MonatStatus", "MonatAbschlussBrutto", "MonatAbweichung",
         "MonatAbschlussAuszahlung", "MonatAbweichungAuszahlung"]);
-      for (const ligne of f.trim().split("\n").slice(1)) {
+      for (const ligne of f.trim().split(/\r?\n/).slice(1)) {
         // n°240 : le versé reste vide tant que l'appelant n'a pas fait passer
         // le calcul par `mitAbzuegen` — ce cas-ci mesure le BRUT.
-        expect(ligne.split(";").slice(-5)).toEqual(["geschlossen", "200.00", "+100.00", "", ""]);
+        expect(ligne.split(";").slice(-5)).toEqual(["geschlossen", "200,00", "+100,00", "", ""]);
       }
     }
     // Le fait est dans le FICHIER, pas seulement à l'écran.
-    expect(csv).toContain("geschlossen;200.00;+100.00");
-    expect(datev).toContain("geschlossen;200.00;+100.00");
+    expect(csv).toContain("geschlossen;200,00;+100,00");
+    expect(datev).toContain("geschlossen;200,00;+100,00");
   });
 
   it("PAIE → CLÔTURE : le fichier cite le MÊME écart que l'écran, au centime", async () => {
@@ -214,12 +215,12 @@ describe("n231 KETTE — du dépôt de clôture jusqu'aux deux fichiers du Steue
 
     // Lohnart 1003 = Urlaub : 10,00 h à 30 € = 300,00 €. Nommer la clôture
     // n'a pas ramené le fichier à la photo — ce serait inventer une règle.
-    const urlaub = datev.trim().split("\n").map((l) => l.split(";"))
+    const urlaub = datev.trim().split(/\r?\n/).map((l) => l.split(";"))
       .find((c) => c[4] === "1003");
     expect(urlaub[6]).toBe("10.00");
-    expect(urlaub[7]).toBe("300.00");
+    expect(urlaub[7]).toBe("300,00");
     // Et le récapitulatif dit toujours son Brutto vivant.
-    expect(csvMonat(apres, sdMit(30), satz)).toContain(";300.00;");
+    expect(csvMonat(apres, sdMit(30), satz)).toContain(";300,00;");
   });
 
   it("mois OUVERT ou inconnu : les colonnes existent, vides — et les colonnes d'origine ne bougent pas", async () => {

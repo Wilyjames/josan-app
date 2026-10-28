@@ -1,3 +1,4 @@
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  03.09.2026 · R01 — LA BATTERIE JOUEE EN MACHINE.
 //  RUBRIQUES A2 (un chiffre suivi de bout en bout), A11 (l'argent),
@@ -59,7 +60,7 @@ const ABZUEGE = () => new Map([[namensSchluessel(NAME), 6.98]]);
 const monat = (einsaetze = [SCHICHT], konfig = {}) =>
   mitAbzuegen(berechneLohnMonat({ einsaetze, sd: SD, konfig, monat: MONAT }), ABZUEGE());
 
-const felder = (csv, i) => csv.split("\n")[i].split(";");
+const felder = (csv, i) => csv.split(/\r?\n/)[i].split(";");
 const summeDerLohnarten = (res) =>
   rund2(datevZeilen(res, SD).reduce((s, z) => s + z.betrag, 0));
 
@@ -100,10 +101,10 @@ describe("R01 · A2 — le chiffre d'aout suivi de bout en bout", () => {
     const csv = csvMonat(res, SD, null);
     const l = felder(csv, 1);
     expect(l[0]).toBe(`"${NAME}"`);
-    expect(+l[7]).toBe(88);      // Brutto
-    expect(+l[8]).toBe(6.98);    // Abzuege
-    expect(+l[9]).toBe(81.02);   // Auszahlung
-    expect(+l[10]).toBe(0);      // Rundung — mode 'none' par defaut
+    expect(+l[7].replace(",", ".")).toBe(88);      // Brutto
+    expect(+l[8].replace(",", ".")).toBe(6.98);    // Abzuege
+    expect(+l[9].replace(",", ".")).toBe(81.02);   // Auszahlung
+    expect(+l[10].replace(",", ".")).toBe(0);      // Rundung — mode 'none' par defaut
 
     // (5) CSV du Verlauf — la meme somme, l'autre porte.
     const cv = csvVerlauf(v);

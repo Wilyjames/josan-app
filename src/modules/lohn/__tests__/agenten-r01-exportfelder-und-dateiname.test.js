@@ -1,3 +1,4 @@
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  R01 · A13 (LA TRACE) + A5 (LES BORDS) — CE QUE LE FICHIER DU
 //  STEUERBERATER LAISSE PASSER, ET COMMENT IL S'APPELLE.
@@ -127,7 +128,7 @@ describe("R01 · A5 · les bords d'un champ texte dans le fichier DATEV", () => 
     const csv = csvDatev(einMann("Meier\rSchmidt"), { mitarbeiter: [] }, null);
     expect(csv).not.toContain("\r");
     // Un lecteur CSV qui coupe sur \r y voit une ligne de plus.
-    const zeilenLf = csv.split("\n").filter(Boolean).length;
+    const zeilenLf = csv.split(/\r?\n/).filter(Boolean).length;
     const zeilenCr = csv.split(/\r\n|\r|\n/).filter(Boolean).length;
     expect(zeilenCr).toBe(zeilenLf);
   });
@@ -138,16 +139,16 @@ describe("R01 · A5 · les bords d'un champ texte dans le fichier DATEV", () => 
     const nom = "=1+1";
     const datev = csvDatev(einMann(nom), { mitarbeiter: [] }, null);
     const monat = csvMonat(einMann(nom), { mitarbeiter: [] }, null);
-    expect(datev.split("\n")[1].startsWith("'=1+1;")).toBe(true);
-    expect(monat.split("\n")[1].startsWith('"\'=1+1";')).toBe(true);
-    expect(monat.split("\n")[1].startsWith('"=')).toBe(false);
+    expect(datev.split(/\r?\n/)[1].startsWith("'=1+1;")).toBe(true);
+    expect(monat.split(/\r?\n/)[1].startsWith('"\'=1+1";')).toBe(true);
+    expect(monat.split(/\r?\n/)[1].startsWith('"=')).toBe(false);
     // Un champ texte d'un fichier comptable ne doit jamais s'ouvrir en formule.
-    expect(datev.split("\n")[1].startsWith("=")).toBe(false);
+    expect(datev.split(/\r?\n/)[1].startsWith("=")).toBe(false);
   });
 
   it("SAIN · le point-virgule, le guillemet et le saut de ligne sont bien neutralises", () => {
     const csv = csvDatev(einMann('Meier;"Schmidt"\nBerlin'), { mitarbeiter: [] }, null);
-    const zeilen = csv.split("\n").filter(Boolean);
+    const zeilen = csv.split(/\r?\n/).filter(Boolean);
     expect(zeilen).toHaveLength(3);               // en-tete + Grundlohn 1000 + Abzug 2000
     expect(zeilen[1].split(";")).toHaveLength(13); // 8 colonnes + 5 du Vermerk
     expect(zeilen[1]).not.toContain('"');

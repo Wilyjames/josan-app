@@ -1,3 +1,4 @@
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  05.09.2026 (16 h) · DÉCISION 27 — LES QUATRE AUTRES PORTES D'EXPORT
 //  FILTRENT SUR LA FREIGABE, ET LEUR LIGNE « SUMME » NE COMPTE QUE CE QU'ELLES
@@ -81,8 +82,8 @@ const SD = { mitarbeiter: [
 const OHNE_KRUG = (name) => name !== "Sabine Krug";
 const ALLE_FREI = () => true;
 
-const kopf = (csv) => csv.trim().split("\n")[0].split(";");
-const zeilen = (csv) => csv.trim().split("\n").slice(1).map((l) => l.split(";"));
+const kopf = (csv) => csv.trim().split(/\r?\n/)[0].split(";");
+const zeilen = (csv) => csv.trim().split(/\r?\n/).slice(1).map((l) => l.split(";"));
 const spalte = (csv, name) => {
   const i = kopf(csv).indexOf(name);
   return zeilen(csv).map((z) => z[i]);

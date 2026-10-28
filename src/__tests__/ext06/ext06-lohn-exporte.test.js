@@ -27,7 +27,9 @@ import { datevLohnZeilenAusGeld } from "../../modules/statistik/logic.js";
 import { monthKey } from "../../lib/dates.js";
 import { readFileSync } from "node:fs";
 
-const cent = (x) => Math.round((+x || 0) * 100);
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid) : le fichier écrit Dezimalkomma + CRLF — `cent` lit
+// la virgule, la découpe accepte CRLF ; les zusicherungen ne changent pas.
+const cent = (x) => Math.round((+String(x ?? 0).replace(",", ".") || 0) * 100);
 let W;
 beforeAll(async () => { W = await mondeMitLohn(); }, 300000);
 
@@ -53,7 +55,7 @@ describe("① DATEV Lohn-Monat — Summe je MA = Lohn-Monat-Brutto (VT2609)", ()
     const pnr = new Map(DATENSATZ.mitarbeiter.map((m) => [W.sd.mitarbeiter.find((x) => x.id === m.id).name,
       W.sd.mitarbeiter.find((x) => x.id === m.id).personalnr]));
     for (const m of MONATE) {
-      const [kopf, ...zeilen] = csvDatev(W.monat[m], W.sd, null).trim().split("\n");
+      const [kopf, ...zeilen] = csvDatev(W.monat[m], W.sd, null).trim().split(/\r?\n/);
       expect(kopf.split(";").slice(0, 8)).toEqual(["Personalnummer", "Name", "Steuerklasse", "Monat", "Lohnart", "Bezeichnung", "Stunden", "Betrag"]);
       const breite = kopf.split(";").length;
       const je = {};

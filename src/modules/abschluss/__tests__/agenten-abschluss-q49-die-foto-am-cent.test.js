@@ -1,3 +1,4 @@
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  Q49 — LA PHOTO DE CLÔTURE PREND LE BRUT EXACT (renvoi n°10).
 //
@@ -49,7 +50,7 @@ const RES = () => ({
 
 const SD = { mitarbeiter: [{ name: "Anna Meier", personalnr: "P-1", steuerklasse: "1" }] };
 const spalte = (csv, kopf, zeile) => {
-  const zeilen = csv.trim().split("\n");
+  const zeilen = csv.trim().split(/\r?\n/);
   const i = zeilen[0].split(";").indexOf(kopf);
   return zeilen[zeile].split(";")[i];
 };
@@ -87,11 +88,11 @@ describe("Q49 · la photo de clôture ne prend plus l'arrondi", () => {
     const abschluss = { monat: MONAT, status: "geschlossen",
       schnappschuss: schnappschuss({ monat: MONAT, lohnRes: res }) };
     const csv = csvMonat(res, SD, abschluss);
-    const zeilen = csv.trim().split("\n");
+    const zeilen = csv.trim().split(/\r?\n/);
     const somme = zeilen.length - 1; // la dernière ligne est la Summe du mois
-    expect(spalte(csv, "Brutto", somme), "① ce que le mois a produit").toBe("202.51");
+    expect(spalte(csv, "Brutto", somme), "① ce que le mois a produit").toBe("202,51");
     expect(spalte(csv, "MonatAbschlussBrutto", somme), "② ce que la photo a figé")
-      .toBe("202.51");
+      .toBe("202,51");
     expect(spalte(csv, "MonatAbweichung", somme), "③ et aucun mouvement inventé")
       .toBe("0.00");
   });
@@ -101,16 +102,16 @@ describe("Q49 · la photo de clôture ne prend plus l'arrondi", () => {
     const abschluss = { monat: MONAT, status: "geschlossen",
       schnappschuss: schnappschuss({ monat: MONAT, lohnRes: res }) };
     const csv = csvDatev(res, SD, abschluss);
-    const zeilen = csv.trim().split("\n").slice(1);
+    const zeilen = csv.trim().split(/\r?\n/).slice(1);
     expect(zeilen.length, "au moins la ligne Grundlohn").toBeGreaterThan(0);
     for (const z of zeilen) {
-      const i = csv.trim().split("\n")[0].split(";").indexOf("MonatAbschlussBrutto");
-      expect(z.split(";")[i], "chaque ligne dit le même mois clos").toBe("202.51");
+      const i = csv.trim().split(/\r?\n/)[0].split(";").indexOf("MonatAbschlussBrutto");
+      expect(z.split(";")[i], "chaque ligne dit le même mois clos").toBe("202,51");
     }
     // Q49 tel que Wilfrid l'a tranché le 02.09 : Brutto au centime, l'arrondi
     // dans sa propre Lohnart 2001. La photo n'a pas le droit de contredire ce
     // fichier — c'est le même euro, écrit deux fois.
-    const kopf = csv.trim().split("\n")[0].split(";");
+    const kopf = csv.trim().split(/\r?\n/)[0].split(";");
     const iBetrag = kopf.indexOf("Betrag");
     const iLohnart = kopf.indexOf("Lohnart");
     const summe = zeilen

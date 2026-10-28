@@ -1,3 +1,4 @@
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  S15 — « Export unter Beschuss: Loeschung, Konkurrenz, Sprache »
 //  (docs/AUTOPILOT/SZENARIEN-100-TERRAIN.md, ligne 638)
@@ -117,7 +118,7 @@ describe("S15 ① 09:00 — le 1er tirage, avant que la cascade ne parte", () =>
     const datei = csvDatev(monat(SD()), SD(), null);
     expect(datei).toContain("P-KETTE-S15-EL");
     expect(datei).toMatch(/P-KETTE-S15-EL;Elena Marin;1;2026-09;1000;/);
-    expect(datei).toMatch(/2001;Rundung \(Auszahlung\);0\.00;0\.49;/);
+    expect(datei).toMatch(/2001;Rundung \(Auszahlung\);0,00;0,49;/);
   });
 });
 
@@ -185,8 +186,8 @@ describe("S15 ③ 09:05 — Irina compare l'ancien et le nouveau fichier", () =>
     // (qui basculait sur le nom), la Steuerklasse (qui tombait à vide) et
     // l'ordre des lignes, que S15 exige inchangé.
     expect(zweite).toContain("P-KETTE-S15-EL;Elena Marin;1;2026-09;1000;");
-    expect(zweite).toMatch(/2001;Rundung \(Auszahlung\);0\.00;0\.49;/);
-    const namen = (t) => t.trim().split("\n").slice(1).map((l) => l.split(";")[1]);
+    expect(zweite).toMatch(/2001;Rundung \(Auszahlung\);0,00;0,49;/);
+    const namen = (t) => t.trim().split(/\r?\n/).slice(1).map((l) => l.split(";")[1]);
     expect(namen(zweite)).toEqual(namen(erste));
   });
 

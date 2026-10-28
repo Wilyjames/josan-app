@@ -1,3 +1,4 @@
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  TEST 45 · DÉFAUT n°225 — LES SURFACES VERLAUF IGNORAIENT LES
 //  CATÉGORIES PAYÉES.
@@ -95,10 +96,10 @@ describe("n225 UNIT — maVerlauf groupe les catégories par la même clé de p�
     const v = maVerlauf({ einsaetze: [EINSATZ], sd: SD, konfig: {}, name: "P-T45-VERLAUF",
       periode: "monat", kategorien: kats.filter((k) => k.datum.startsWith("2026-08")) });
     const csv = csvVerlauf(v);
-    const [kopf, zeile, summe] = csv.trim().split("\n");
+    const [kopf, zeile, summe] = csv.trim().split(/\r?\n/);
     expect(kopf).toBe("Mitarbeiter;Zeitraum;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;Brutto;Abzuege;Auszahlung");
-    expect(zeile).toContain(";720.00;855.00;");
-    expect(summe).toContain(";720.00;855.00;");
+    expect(zeile).toContain(";720,00;855,00;");
+    expect(summe).toContain(";720,00;855,00;");
   });
 });
 

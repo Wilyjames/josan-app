@@ -1,3 +1,4 @@
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  TEST 53 · DÉFAUT n°240 — LA PHOTO DU MOIS NE RETENAIT QUE LE BRUT.
 //
@@ -76,7 +77,7 @@ const lohnNu = () => berechneLohnMonat({
  *  porteur de `abzuege` et `auszahlung`. `abzug` en euros. */
 const lohnMitAbzug = (abzug) => mitAbzuegen(lohnNu(), new Map([[MA, abzug]]));
 
-const spalten = (csv, zeile) => csv.trim().split("\n")[zeile].split(";");
+const spalten = (csv, zeile) => csv.trim().split(/\r?\n/)[zeile].split(";");
 const kopf = (csv) => spalten(csv, 0);
 /** La valeur d'une colonne NOMMÉE, sur la ligne demandée. */
 const feld = (csv, zeile, nom) => spalten(csv, zeile)[kopf(csv).indexOf(nom)];
@@ -158,13 +159,13 @@ describe("n240 UNIT — la photo retient les DEUX montants du mois", () => {
     expect(v).toMatchObject({ damals: 200, differenz: 0,
       auszahlungDamals: 170, auszahlungJetzt: 200, auszahlungDifferenz: 30 });
     expect(vermerkFelder(v), "cinq champs, le versé signé comme le brut")
-      .toBe("geschlossen;200.00;0.00;170.00;+30.00");
+      .toBe("geschlossen;200,00;0,00;170,00;+30,00");
 
     // Une porte qui ne connaît pas les retenues (le menu legacy, le DATEV du
     // Büro) laisse les deux derniers champs VIDES plutôt que d'affirmer.
     const aveugle = abschlussVermerk({ status: "geschlossen", schnappschuss: photo },
       { summe: { brutto: 200 } });
-    expect(vermerkFelder(aveugle)).toBe("geschlossen;200.00;0.00;170.00;");
+    expect(vermerkFelder(aveugle)).toBe("geschlossen;200,00;0,00;170,00;");
   });
 });
 
@@ -209,8 +210,8 @@ describe("n240 KETTE — du calcul de la paie jusqu'au fichier du Steuerberater"
       // Le fichier dit « rien n'a bougé au brut » ET « trente euros de plus
       // ont été versés ». Avant le n°240 il ne disait que la première moitié.
       expect(feld(f, 1, "MonatAbweichung")).toBe("0.00");
-      expect(feld(f, 1, "MonatAbschlussAuszahlung")).toBe("170.00");
-      expect(feld(f, 1, "MonatAbweichungAuszahlung")).toBe("+30.00");
+      expect(feld(f, 1, "MonatAbschlussAuszahlung")).toBe("170,00");
+      expect(feld(f, 1, "MonatAbweichungAuszahlung")).toBe("+30,00");
     }
   });
 
@@ -261,9 +262,9 @@ describe("n240 KETTE — du calcul de la paie jusqu'au fichier du Steuerberater"
 
     // La ligne du Mitarbeiter porte le versé VIVANT (200,00 €), pas celui de la
     // photo (170,00 €). Réécrire les montants inventerait une règle.
-    expect(feld(csv, 1, "Auszahlung")).toBe("200.00");
+    expect(feld(csv, 1, "Auszahlung")).toBe("200,00");
     expect(feld(csv, 1, "Abzuege")).toBe("0.00");
     // …et la photo reste citée à côté, intacte.
-    expect(feld(csv, 1, "MonatAbschlussAuszahlung")).toBe("170.00");
+    expect(feld(csv, 1, "MonatAbschlussAuszahlung")).toBe("170,00");
   });
 });
