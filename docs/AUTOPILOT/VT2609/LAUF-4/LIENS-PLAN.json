@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-28T01:01:02.307Z",
+ "erzeugtAm": "2026-10-28T01:47:25.012Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -83339,6 +83339,7 @@
     "AUSFALL_REGELN.includes",
     "LNW_TYPEN.includes",
     "PERIODIZITAETEN.includes",
+    "gross",
     "kundeSetzen",
     "melde",
     "normKundenStamm",
@@ -83395,7 +83396,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.setAbsenzRegel",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:2003"
+    "src/modules/lohn/components/LohnBereich.jsx:2038"
    ],
    "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (LohnBereich.setAbsenzRegel), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
@@ -83428,7 +83429,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.pauseSchreiben",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:1933"
+    "src/modules/lohn/components/LohnBereich.jsx:1968"
    ],
    "parCeQuElleAppelle": [
     "normPausen",
@@ -83465,7 +83466,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.setRegel",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:1918"
+    "src/modules/lohn/components/LohnBereich.jsx:1953"
    ],
    "parCeQuElleAppelle": [
     "lohnartFuerRegel",
@@ -83704,6 +83705,7 @@
     "src/lib/stammdaten.js:225"
    ],
    "parCeQuElleAppelle": [
+    "REV_PUFFER.set",
     "austritte",
     "isoDay",
     "revDate"

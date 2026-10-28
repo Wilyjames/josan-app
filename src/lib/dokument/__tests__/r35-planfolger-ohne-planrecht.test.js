@@ -1,0 +1,82 @@
+// ============================================================
+//  R3.5 · 28.10.2026 (coordination) — SANS DROIT D'ÉCRIRE LE PLAN, PAS DE
+//  planFolger : ni passage, ni lecture du catalogue.
+//  Bank (15 s, 1er et 2e démarrage) : qm relisait `state:dokumente` (8 Mo) à
+//  CHAQUE démarrage pour un passage que la porte refuse — jamais retenu par
+//  l'appareil, donc toujours repassé ; verwaltung et lohn au 1er démarrage.
+//   ① table des droits lue, profil sans `plan.write` : la porte n'est PAS
+//     touchée, rien n'est retenu, la décision « saute » part vers les têtes
+//     du menu (ROUGE SANS LE CORRECTIF : passage complet) ;
+//   ② avec `plan.write` : passage comme avant ;
+//   ③ table pas encore lue : passage comme avant (on ne devine pas un refus) ;
+//   ④ `darfPlanFolgen` suit la table de 20260912140000 : les profils sans
+//     `plan.write` sont exactement statistiker, verwaltung, lohn,
+//     projektmanager, unterkunft, fahrgemeinschaft, qm (et mitarbeiter).
+// ============================================================
+import { describe, it, expect, beforeEach } from "vitest";
+
+const { MEM, setDemo } = await import("../../storage.js");
+const { setVerlaufAkteur } = await import("../../verlauf.js");
+const { setSchreibRechteAktuell, ALLE_PROFILE } = await import("../../roles.js");
+const { setRechteProfil } = await import("../../rechte.js");
+const { setRechteZeilen, DROLE_ZU_ROLLE } = await import("../../rechteSpeicher.js");
+const { dokumentAblage } = await import("../ablage.js");
+const { planFolgenAufGeraet, darfPlanFolgen } = await import("../planFolger.js");
+const { _planFolgerEntscheidVergessen, katalogFuerKoepfeTeilen } = await import("../planFolgerEntscheid.js");
+const { _einmalJeTabVergessen } = await import("../einmalJeTab.js");
+const { demoData } = await import("../../demoData.js");
+
+const data = demoData();
+const PLAN_WRITE = ["administrator", "geschaeftsfuehrung", "teamleiter", "einsatzplaner", "einsatzleiter", "kraftstoff", "fuhrpark", "materialwirtschaft", "ln_manager"];
+const tabelle = () => setRechteZeilen([...PLAN_WRITE.map((rolle) => ({ rolle, permission: "plan.write" })), { rolle: "qualitaetsmanagement", permission: "ansicht.lage" }]);
+function gezaehlt() {
+  const z = { n: 0 }; const a = {};
+  for (const p of Reflect.ownKeys(dokumentAblage)) { const v = dokumentAblage[p]; a[p] = typeof v === "function" ? (...r) => { z.n += 1; return v.apply(dokumentAblage, r); } : v; }
+  return { a, z };
+}
+const lagerNeu = () => { const m = new Map(); return { m, getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k) }; };
+const kopf = () => ({ v: 1, am: "x", da: true });
+
+beforeEach(() => {
+  setDemo(true);
+  Object.keys(MEM).forEach((k) => delete MEM[k]);
+  setSchreibRechteAktuell(null);
+  setVerlaufAkteur({ name: "Test", drole: "master" });
+  _einmalJeTabVergessen(); _planFolgerEntscheidVergessen();
+});
+
+describe("R3.5 · planFolger seulement avec le droit d'écrire le plan", () => {
+  it("① sans plan.write : porte non touchée, rien retenu, « saute » annoncé", async () => {
+    tabelle(); setRechteProfil("qm");
+    const { a, z } = gezaehlt(); const lager = lagerNeu();
+    const b = await planFolgenAufGeraet(data, { ablage: a, von: "T", wer: "qm|q@x", kopf, lager });
+    expect(z.n).toBe(0);
+    expect(b.ohneRecht).toBe(true);
+    expect(b.ln.angelegt).toEqual([]);
+    expect(lager.m.size).toBe(0);
+    expect(await katalogFuerKoepfeTeilen(0)).toBe(false);
+  });
+
+  it("② avec plan.write : passage comme avant", async () => {
+    tabelle(); setRechteProfil("lnb");
+    const { a, z } = gezaehlt();
+    const b = await planFolgenAufGeraet(data, { ablage: a, von: "T", wer: "lnb|l@x", kopf, lager: lagerNeu() });
+    expect(z.n).toBeGreaterThan(0);
+    expect(b.ln.angelegt.length).toBeGreaterThan(0);
+  });
+
+  it("③ table pas encore lue : passage comme avant", async () => {
+    setRechteZeilen(null); setRechteProfil("qm");
+    const { a, z } = gezaehlt();
+    await planFolgenAufGeraet(data, { ablage: a, von: "T", wer: "qm|q@x", kopf, lager: lagerNeu() });
+    expect(z.n).toBeGreaterThan(0);
+  });
+
+  it("④ les profils sans plan.write", () => {
+    tabelle();
+    const ohne = ALLE_PROFILE.filter((p) => { setRechteProfil(p); return !darfPlanFolgen(); }).sort();
+    expect(ohne).toEqual(["fahrgemeinschaft", "lohn", "mitarbeiter", "projektmanager", "qm", "statistiker", "unterkunft", "verwaltung"].filter((p) => ALLE_PROFILE.includes(p)).sort());
+    expect(Object.keys(DROLE_ZU_ROLLE).length).toBeGreaterThan(10);
+    setRechteZeilen(null); setRechteProfil(null);
+  });
+});

@@ -88,6 +88,7 @@ import { einmalJeTab } from "./einmalJeTab.js";
 import { isoDay } from "../dates.js";
 import { sKopf } from "../storage.js";
 import { planFolgerEntscheidMelden } from "./planFolgerEntscheid.js";
+import { hatRecht, rechteGeladen } from "../rechte.js";
 
 
 
@@ -344,7 +345,13 @@ const geraetLager = () => { try { return typeof localStorage !== "undefined" ? l
 const kopfMarke = (k) => (k && typeof k === "object" && (k.v != null || k.am) ? `${k.v}|${k.am || ""}|${k.da ? 1 : 0}` : null);
 
 /** `planFolgen`, sauté quand cet appareil a déjà passé les mêmes entrées. */
-export async function planFolgenAufGeraet(data, { ablage, von = "Disposition", wer = "", kopf = () => sKopf("state:dokumente"), lager = geraetLager() } = {}) {
+/** R3.5 · 28.10.2026 (coordination) — qui ne peut pas écrire le plan (`plan.write`, table
+ *  role_permissions) ne dérive pas : ni passage, ni lecture du catalogue. Bank : qm, verwaltung,
+ *  lohn relisaient 8 Mo à chaque démarrage pour un passage refusé. Droits pas encore lus : comme avant. */
+export const darfPlanFolgen = () => !rechteGeladen() || hatRecht("plan.write");
+
+export async function planFolgenAufGeraet(data, { ablage, von = "Disposition", wer = "", kopf = () => sKopf("state:dokumente"), lager = geraetLager(), darf = darfPlanFolgen } = {}) {
+  if (!darf()) { planFolgerEntscheidMelden(false); return { ...leereBilanz(), ohneRecht: true }; }
   const weeks = data && Array.isArray(data.weeks) ? data.weeks : null;
   const inhalt = weeks ? ruhig(() => empreinte(JSON.stringify([weeks, (data && data.stammdaten) || null]))) : null;
   const schluessel = PLANFOLGER_GERAET_KEY + String(wer || "");
