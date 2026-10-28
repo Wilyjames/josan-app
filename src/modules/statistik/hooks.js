@@ -216,6 +216,8 @@ export function useStatistik() {
         papierkorb: st.papierkorb || [],
         verwaltungKosten,
         fuhrparkKosten,
+        // EXT-01 (28.10.2026) : ce qu'il faut pour répartir un coût de véhicule par ses jours planifiés (fuhrpark/kostenAnteil.js).
+        fahrzeugPlan: { fahrzeuge: fp.fahrzeuge || [], zuordnungen: fp.zuordnungen || [], anfragen: (fuelreq && fuelreq.anfragen) || [], mitarbeiter: (sd && sd.mitarbeiter) || [] },
         abgeleiteteKosten: abgeleitet,
         // Les chantiers dont on connaît le carburant RÉEL : pour eux,
         // l'estimation hebdomadaire doit se taire (sinon double compte).

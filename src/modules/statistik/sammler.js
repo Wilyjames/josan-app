@@ -323,7 +323,7 @@ export function kostenAusKraftstoff(fuelreq = {}, { tankbelegZuordnung = {} } = 
       // demande) — la Kosten-Zuordnung le dit « automatisch zugeordnet » au lieu d'un « Vorschlag offen ».
       zuordnung: baustelle ? "automatisch" : null,
       anr: clean(a.anr) || null,
-      quelle: "kraftstoff_anfrage", quelleId: a.id,
+      quelle: "kraftstoff_anfrage", quelleId: a.id, fahrzeugId: a.fahrzeugId || null,   // EXT-01 (28.10) : Flottenkraftstoff sans chantier → réparti par jours du véhicule (fuhrpark/kostenAnteil.js)
       erstelltRolle: "kraftstoff", eigen: false, abgeleitet: true,
     });
     // DÉCISION 33 — LA CORRECTION EST UNE POSITION À ELLE, DATÉE DU CONTRÔLE.
