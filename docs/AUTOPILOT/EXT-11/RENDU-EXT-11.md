@@ -76,3 +76,36 @@ Abgrenzung zu `fix/r34-tablet` (Touch-Ziele in `.maapp` und Satz-Matrix): Deren
 
 Captures: `tablet-avant/`, `tablet-apres/`. Bank: dieselbe Datei, jetzt 390 und 768 px
 (15 Tests; ohne die Tablet-Korrekturen 4 rot).
+
+## Nachtrag 2 · 28.10.2026 — die beiden FRAGEN, beantwortet (Koordinator 05:25Z)
+
+Basis: `origin/integration/r34` (2168e92e2) und `origin/fix/r34-tablet` (919bf35e9, schon im
+3.5-Zug) in `ext/ma-mobil` gemergt, damit `src/styles/tablet.js` hier liegt.
+
+**FRAGE 1 — Schrift, 621 bis 1024 px, nur Mitarbeiter.** `src/styles.js` l.21108 (zeilenneutral,
+hinter dem Ende des 495-Blocks): eine Media-Query `(min-width:621px) and (max-width:1024px)`
+unter `.maapp`. Sie definiert die Telefon-Tokens neu (`--fs-3xs` 11 … `--fs-md` 14, Werte aus dem
+Block unter 640 px) und, weil `--t-*` schon auf `:root` aufgelöst vererbt werden, auch die
+`--t-*`-Rollen. Dazu kommen die zwei Rollen-Regeln des 495-Blocks (Labels und `small` →
+`--t-klein`, Chips → `--t-mikro`). Keine neue Größe; die Dispo bleibt unberührt
+(Gegenprobe in der Bank).
+
+| Elemente < 12 px | Heute | Plan | Stunden | Chat | Material | Anträge | Profil |
+|---|---|---|---|---|---|---|---|
+| 768 vorher | 56 | 64 | 15 | 53 | 27 | 20 | 77 |
+| 768 nachher | 3 | 3 | 5 | 7 | 6 | 2 | 2 |
+| 1024 vorher | 56 | 63 | 15 | 53 | 27 | 20 | 77 |
+| 1024 nachher | 3 | 2 | 5 | 7 | 6 | 2 | 2 |
+
+Was übrig bleibt, gilt auch am Telefon: `--fs-xxs` 11,5 px (`.ma-sub`, Kopf von Stunden),
+die Glocken-Pastille 11 px, `.csk-ini` 8 px. Keine horizontale Rolle, CLS 0 bei 768 und
+1024 (ein einzelner Lauf zeigte 0,0219 auf Plan, die Wiederholung 0).
+
+**FRAGE 2 — `a.soc`.** `src/styles/tablet.js`: `a.soc` steht in `ZIELE`. Profil bei 768 px:
+Ziele < 44 px 3 → 0.
+
+**Bänke:** `ext11.ma-mobil-390.test.js`, neu ⑥ (390 und 768 px, Dispo-Gegenprobe) und ⑦
+(`a.soc` ≥ 44 px, echt gemessen); `r35-tablet-touch-und-satzmatrix.test.js`, neu ④b.
+Ohne die Korrekturen sind 4 rot, mit ihnen 26/26 grün.
+Vorbestehend und nicht angefasst: ESLint `'__dirname' is not defined` in
+`r35-tablet-touch-und-satzmatrix.test.js` l.90 (Test ⑥ von `fix/r34-tablet`).

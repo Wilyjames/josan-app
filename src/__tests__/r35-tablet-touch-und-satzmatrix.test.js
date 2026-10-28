@@ -70,6 +70,13 @@ describe("R35 3.5 — Tablett : Touch-Ziele und Satz-Matrix", () => {
     expect(css).toMatch(/--tap:44px/);
   });
 
+  it("④b die Social-Links im Profil (a.soc) sind Ziele (EXT-11, 28.10.2026 : 39 px gemessen)", () => {
+    const { innen } = zerlege(TABLET_CSS);
+    const ziele = innen.match(/:is\(([^)]*\))*[^)]*\) :is\(([^{]*)\)\{min-height:var\(--tap\);min-width:var\(--tap\)\}/);
+    expect(ziele, "Ziel-Regel").not.toBeNull();
+    expect(ziele[0]).toMatch(/[(,]a\.soc[),]/);
+  });
+
   it("⑤ die Satz-Matrix scrollt im Kasten, Kopf und erste Spalte fixiert", () => {
     const { innen } = zerlege(TABLET_CSS);
     expect(innen).toMatch(/:is\(\.table-scroll,\.tbl-wrap\):has\(> table\.loehne\)\{max-width:100%;overflow:auto;max-height:min\(64vh,600px\)/);
