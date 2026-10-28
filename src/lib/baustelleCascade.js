@@ -170,7 +170,7 @@ export function baustellenLoeschplan(weeks = [], { weekTag, bi, bis = [], bauste
 //  l'écran sont lues ici (sans toucher la base de fusion de l'écran) ; le plan
 //  porte alors `quellWochen` (toutes) et `ausserhalb` (les étiquettes hors
 //  écran) — la cascade écrit ces semaines-là elle-même, après son lot
-//  (`sidecarsLoeschenIntern`), l'écran écrit les siennes comme avant.
+//  (`baustelleSidecarsLoeschen`, corps unique), l'écran écrit les siennes comme avant.
 //  Une semaine illisible arrête tout AVANT la première écriture (`stopp`) :
 //  un plan partiel renumérote faux.
 //  Une ligne (`bis`) ou un index seul ne visent qu'une semaine : rien n'est lu.
@@ -945,13 +945,14 @@ export const lohnmonatSatz = (monate) =>
 // R3.4 — LE GESTE EN COURS SE DÉCLARE À LA REPRISE DE CETTE PAGE, ET SE
 //  RETIRE QUOI QU'IL ARRIVE : une cascade qui jette au milieu (coupure) n'est
 //  plus « en cours », sa reprise doit pouvoir la finir (S33 bord 2).
-export async function baustelleSidecarsLoeschen(plan, optionen = {}) {
-  const sperre = { id: null };
-  try { return await sidecarsLoeschenIntern(plan, optionen, sperre); }
-  finally { if (sperre.id) kaskadeLaeuftHier(sperre.id, false); }
-}
-
-async function sidecarsLoeschenIntern(plan, { wer = "Disposition", grund = "Baustelle geloescht", drole = null, wiederaufnahme = false } = {}, sperre = {}) {
+//  (Un seul corps, sous son nom : le Gate Sweep lit les helpers d'UN niveau.)
+export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = null) {
+  if (!sperre) {
+    const eigene = { id: null };
+    try { return await baustelleSidecarsLoeschen(plan, optionen, eigene); }
+    finally { if (eigene.id) kaskadeLaeuftHier(eigene.id, false); }
+  }
+  const { wer = "Disposition", grund = "Baustelle geloescht", drole = null, wiederaufnahme = false } = optionen || {};
   // Ronde ABC — LE DROIT AVANT LE GESTE. Le refus part AVANT la moindre
   // lecture : on ne commence pas une suppression qu'on n'a pas le droit de
   // finir. Un role non declare passe comme avant, et l'audit le dit.
