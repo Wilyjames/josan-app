@@ -17,8 +17,11 @@
 //
 //  LE CHEMIN SE CHOISIT PAR `app_config.read_from.verlauf` (backendFlag.js,
 //  `modusFuer`) : 'kv' (rien ne change), 'dual' (KV + table, lecture unie),
-//  'tables' (la table seule à l'écriture ; l'ancien format est TOUJOURS lu, et
-//  une écriture refusée par la table retombe au KV — rien ne se perd).
+//  'tables' (la table seule). r35 (27.10.2026, Entscheid a) : en 'tables' le
+//  KV du journal n'est plus LU — ni à la lecture, ni pour un doublon ; une
+//  écriture refusée reste dans la file hors ligne, et seule une porte ABSENTE
+//  (client plus neuf que la base) retombe au KV. L'ordre d'exploitation
+//  (reprise du KV, drapeau, armement de la lecture) : docs/BETRIEB-VERLAUF-TABELLE.md.
 //  Le retour en arrière = remettre le drapeau ; le KV n'est jamais vidé ici.
 // ============================================================
 import { istTeamModus, DEMO } from "./storage.js";
@@ -122,4 +125,27 @@ export function vereinigen(ausKv, ausTabelle) {
 /** La borne entre fenêtre vive et archive, côté table (ISO). */
 export function liveGrenze(jetzt = Date.now()) {
   return new Date(jetzt - LIVE_TAGE * 86400000).toISOString();
+}
+
+/** r35 : la porte du journal MANQUE (client plus neuf que la base) — le seul
+ *  cas où une écriture en 'tables' retombe encore au KV. Un refus de droit
+ *  (42501) ou de forme (22023) n'en est pas un. */
+export function tabelleFehlt(err) {
+  const c = String((err && err.cause && err.cause.code) || (err && err.code) || "");
+  return c === "PGRST202" || c === "42883";
+}
+
+/** r35 : l'id d'un refus d'accès, tirée de sa clé (zugriffSchluessel). Même
+ *  refus, même minute → même id : `verlauf_anhaengen` (idempotent par l'id) ne
+ *  l'écrit qu'une fois, sans relire le journal. Forme admise par la porte :
+ *  [A-Za-z0-9_-]{4,64}. */
+export function zugriffId(schluessel) {
+  const s = String(schluessel || "");
+  let a = 0x811c9dc5, b = 0x01000193 ^ s.length;
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    a = Math.imul(a ^ c, 0x01000193) >>> 0;
+    b = Math.imul(b ^ c, 0x5bd1e995) >>> 0;
+  }
+  return "zv-" + a.toString(36) + "-" + b.toString(36);
 }

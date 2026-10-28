@@ -1026,7 +1026,7 @@ export async function verriegelungMessen() {
   const [g1, g2, g3, g4, g5, g6] = v.schritte;
   const essai = async (fn) => { try { await fn(); return { ergebnis: "accepté", motif: null }; }
     catch (e) { return { ergebnis: "refusé", motif: String((e && e.message) || e) }; } };
-  const out = { _: "Ce que l'app FAIT aujourd'hui du verrou du mois (BEFUNDE du 12.10, classes A et C ; décision de Wilfrid : rien n'est resserré avant le test). Les six gestes du Drehbuch du 16.12, par leurs portes, sur un monde jetable, plus le témoin contraire.", datum: v.datum, quelle: v.quelle };
+  const out = { _: "Ce que l'app FAIT aujourd'hui du verrou du mois (BEFUNDE du 12.10, classes A et C ; décision de Wilfrid : rien n'est resserré avant le test). Les six gestes du Drehbuch du 16.12, par leurs portes, sur un monde jetable, plus le témoin contraire. Depuis le 28.10.2026 (Inhaber-Entscheid, EXT-05b) : une facture se rattache, se détache et se refuse AUSSI dans un mois de paie clos — la facture ne change aucun salaire — et la Zuordnung le note (`nach_abschluss`, Verlauf « nach Abschluss zugeordnet »).", datum: v.datum, quelle: v.quelle };
 
   // L'état des verrous AVANT : lu, jamais supposé. Novembre est clos depuis le 03.12.
   out.vorher = {};
@@ -1056,12 +1056,14 @@ export async function verriegelungMessen() {
 
   // ③ LE CONSTAT A : la facture de B05 dont le Leistungszeitraum COMMENCE dans octobre rouvert et
   //   FINIT dans novembre CLOS. `bestaetigen` ne donne que zrVon au verrou : la période passe.
+  //   28.10.2026 (Inhaber-Entscheid) : elle passe par la RÈGLE, et le dépôt note novembre clos.
   const kasten = await kastenSchluessel(g3);
   out.endetImGeschlossenenMonat = { kasten, zrVon: g3.zrVon, zrBis: g3.zrBis,
     ...(await essai(() => alsAkteur(AKTEURE.lnb, () => rechnungRepository.bestaetigen({
       key: kasten, nr: g3.nr, betrag: g3.betrag, akteur: AKTEURE.lnb.name, manuell: true,
       baustelle: baustelleName(g3.baustelle), zrVon: g3.zrVon, zrBis: g3.zrBis })))) };
   out.zeitraumImDepot = await zeitraumGelesen(kasten);
+  out.vermerkImDepot = await vermerkGelesen(kasten);
 
   // ④ Le constat pris, le rattachement est retiré par son Rückweg.
   out.zuordnungAufheben = { ...(await essai(() => alsAkteur(AKTEURE.lnb, () => rechnungRepository.aufheben({
@@ -1083,11 +1085,14 @@ export async function verriegelungMessen() {
     monatImText: (sql.match(/monat/gi) || []).length, zeilen: sql.split("\n").length };
 
   // ⑦ LE TÉMOIN CONTRAIRE (le mien, pas un geste du Drehbuch) : la même porte, un DÉBUT dans le
-  //   mois clos. Elle refuse et dit son motif : la règle est bien lue sur zrVon seul.
+  //   mois clos. Jusqu'au 28.10.2026 elle refusait et disait son motif (la règle lue sur zrVon
+  //   seul). Depuis l'Inhaber-Entscheid du 28.10.2026 elle accepte et NOTE le mois : le témoin
+  //   prouve désormais le Vermerk, pas un refus.
   out.beginntImGeschlossenenMonat = { zrVon: v.temoin.zrVon, zrBis: v.temoin.zrBis,
     ...(await essai(() => alsAkteur(AKTEURE.lnb, () => rechnungRepository.bestaetigen({
       key: `${kasten}|probe`, nr: g3.nr, betrag: g3.betrag, akteur: AKTEURE.lnb.name, manuell: true,
-      baustelle: baustelleName(g3.baustelle), zrVon: v.temoin.zrVon, zrBis: v.temoin.zrBis })))) };
+      baustelle: baustelleName(g3.baustelle), zrVon: v.temoin.zrVon, zrBis: v.temoin.zrBis })))),
+    vermerk: await vermerkGelesen(`${kasten}|probe`) };
   return out;
 }
 
@@ -1101,6 +1106,12 @@ async function kastenSchluessel(g) {
   const k = kaestenDerWoche(w || {}).find((x) => String(x.title || "").includes(name));
   if (!k) throw new Error(`verriegelung: aucun Kasten de ${name} dans la semaine ${g.woche}`);
   return k.key;
+}
+
+/** 28.10.2026 · EXT-05b — le mois de paie clos que la Zuordnung a NOTÉ (`nach_abschluss`), ou null. */
+async function vermerkGelesen(key) {
+  const r = ((await rechnungRepository.list()) || {})[key];
+  return r && Array.isArray(r.nach_abschluss) ? r.nach_abschluss : null;
 }
 
 /** Ce que le dépôt GARDE du Leistungszeitraum : la preuve que le geste 3 a bien écrit. */

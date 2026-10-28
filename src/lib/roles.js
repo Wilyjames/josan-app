@@ -4,7 +4,7 @@
 // P5 (décision 18.07) : ROLLEN_DEF porte le code démo (PIN) de chaque profil
 // Dispo — les 3 nouveaux profils = teamleiter / verwaltung / fuhrpark.
 // n°108 : + « projektmanager » — le profil qui porte Projekte & Nachträge.
-export const ROLLEN_DEF={chefin:"",teamleiter:"",einsatzleiter:"",statistiker:"",kraftstoff:"",fuhrpark:"",verwaltung:"",lohn:"",material:"",lnb:"",projektmanager:"",unterkunft:"",fahrgemeinschaft:""};
+export const ROLLEN_DEF={chefin:"",teamleiter:"",einsatzleiter:"",statistiker:"",kraftstoff:"",fuhrpark:"",verwaltung:"",lohn:"",material:"",lnb:"",projektmanager:"",unterkunft:"",fahrgemeinschaft:"",qm:""};
 // DÉCISION 08.08 (Wilfrid) : « le unterkunft doit etre un profil a part … le
 // fahrgemeinschaft doit egalement etre un profil a part ». Ils étaient des
 // ÉCRANS partagés entre Einsatzleitung, Verwaltung et Fuhrpark ; ils
@@ -530,12 +530,12 @@ export const DISPO_ALLOW={
  //  demande a DISPO_ALLOW, un acte se demande a `darfSchreiben`, et les deux
  //  questions ne se repondent jamais l une par l autre.
  //
- //  CE QUI RESTE FERME, et pourquoi, pour que personne ne le rouvre par
- //  symetrie : `medizinisch` (clause 286 ⑨, le masque du medical s applique a
- //  lui), `diagnose` (exclusif a l Administrator), `stamm` (il porte le
- //  reglage des droits), et la paie. `lohnauto` et `loehne` sont dans sa
- //  liste depuis QM1 parce qu ils portent la REGLE de taux et non le salaire
- //  d une personne : rien ne change la.
+ //  CE QUI ETAIT FERME (medizinisch, diagnose, stamm, la paie) EST OUVERT EN
+ //  LECTURE depuis le 27.10.2026 — Inhaber : « QM sieht ALLE Menüs, aber nur
+ //  LESEND » (20261028030300_w4_qm_alles_lesend, la seule source : la matrice
+ //  role_permissions ; cette liste n en est que la copie quand elle n est pas
+ //  lue — r35 Q4, 28.10). Montants par personne et sante restent MASQUES
+ //  (projections RLS-Lesen) ; aucun `schreiben.*` de plus. `lohnauto`/`loehne` : la regle de taux.
  // ------------------------------------------------------------
  qm:["qmcockpit","postfach",...STATS_BASE.filter((v)=>v!=="postfach"),"projekte",
      "entscheidungen",
@@ -548,7 +548,7 @@ export const DISPO_ALLOW={
      // 08.10.2026 · clause 396 (lot Q6) : l Audit-Mappe, l outil que Wilfrid
      // lui donne pour « preparer un audit de la DB ». En fin de liste : son
      // atterrissage ne bouge pas.
-     "auditmappe","antr","abwesenheiten"]};  // §0 bis 23 h 20 (Wilfrid) : « acces au anfrage de tank et aux urlaub » — « fuel » y etait deja ; LECTURE seule (kraftstoff/tankbeleg_zuordnung/antraege/abwesenheit restent fermes)
+     "auditmappe","antr","abwesenheiten","cockpit","gfcockpit","koord","todosall","ziele","ueberwachung","finanzen","rentab","statzuord","statkosten","defizit","fzpostfach","matverfolgung","wa","unbest","lohn","lohnmonat","speicher","diagnose","stamm","urlaubverw","kosten","medizinisch","notation"]};  // r35 Q4 : die 24 Ansichten von 030300 (lesend, Inhaber 27.10), in der Reihenfolge der Matrix ;  // §0 bis 23 h 20 (Wilfrid) : « acces au anfrage de tank et aux urlaub » — « fuel » y etait deja ; LECTURE seule (kraftstoff/tankbeleg_zuordnung/antraege/abwesenheit restent fermes)
 
 // ------------------------------------------------------------
 //  R06 · « Le validateur des droits accepte des profils qui n'existent que
@@ -1743,7 +1743,7 @@ export const SCHREIB_BEREICHE = {
   verlauf: { label: "Verlauf richtigstellen", standard: ["master", "chefin", "teamleiter"] },
   //  vues « dokumente / schulungen / urlaubverw / psakleidung / medizinisch /
   //  bestaetigungen » — le dossier du personnel, d'un seul tenant.
-  verwaltung: { label: "Personalakte & Verwaltung", standard: ["master", "chefin", "verwaltung"] },
+  verwaltung: { label: "Personalakte & Verwaltung", standard: ["master", "chefin", "verwaltung"] }, stammdaten_import: { label: "Stammdaten-Import (Excel, SharePoint)", standard: ["master", "chefin", "teamleiter"] },   // r35 (28.10.2026, Inhaber) : le Teamleiter garde l import des Stammdaten ; seul qm (lecteur) le perd
   //  la cloche : chaque module en envoie une, donc les quatorze.
   meldungen: { label: "Benachrichtigungen", standard: ALLE_PROFILE },
   //  « gelesen und verstanden » : l'accusé de lecture est l'acte de son

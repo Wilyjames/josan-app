@@ -31,7 +31,10 @@ export const LESE_RPCS = Object.freeze([
  *  eigenes Protokoll führt — keine Daten der App ändern sich. Der Banc
  *  verlangt, dass diese Liste genau die volatilen Leser der App nennt. */
 export const VOLATILE_LESER = Object.freeze({
-  kv_tabellen_lesen: "protokolliert Abweichungen KV↔Tabelle in kv_lese_abweichungen (W4, 20261027110600)",
+  kv_tabellen_lesen: "schreibt nur abgeleitete Lese-Tabellen (kv_lese_wert, kv_lese_teil, kv_lese_abweichungen) (W4, 20261027110600 ; 130100/130400)",
+  // R3.5 (Koordinator, EXT-13) : la variante versionnée du même lecteur (20261029160300, VOLATILE comme lui).
+  // Elle n'entre PAS dans LESE_RPCS : cette liste exige STABLE/IMMUTABLE (banc ①) ; un lecteur volatil se nomme ICI.
+  kv_tabellen_lesen_versioniert: "wie kv_tabellen_lesen, mit Versionsabgleich: schreibt nur abgeleitete Lese-Tabellen (kv_lese_wert, kv_lese_teil, kv_lese_abweichungen) (20261029160300)",
 });
 
 /** Edge-Funktionen: die Aktionen, die nur lesen. */
@@ -44,7 +47,7 @@ const HAUSREGEL = /(_lesen|_lesbar)$|^meine_/;
 /** Liest diese RPC nur? */
 export function istLeseRpc(name) {
   const n = String(name || "");
-  return HAUSREGEL.test(n) || LESE_RPCS.includes(n);
+  return HAUSREGEL.test(n) || LESE_RPCS.includes(n) || Object.prototype.hasOwnProperty.call(VOLATILE_LESER, n);
 }
 
 /** Liest dieser Aufruf einer Edge-Funktion nur? `body` = der JSON-Körper. */

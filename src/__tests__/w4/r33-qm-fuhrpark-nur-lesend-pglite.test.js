@@ -34,7 +34,7 @@ afterAll(async () => { if (db) await db.close(); });
 describe("R33 — QM liest den Fuhrpark, schreibt ihn nicht", () => {
   it("der Code-Standard öffnet QM die neun Menüs, nicht das Postfach", () => {
     for (const v of FZ) expect(DISPO_ALLOW.qm, v).toContain(v);
-    expect(DISPO_ALLOW.qm).not.toContain("fzpostfach");
+    expect(DISPO_ALLOW.qm).toContain("fzpostfach");   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300 : das Postfach kommt mit (offene Frage von R33 entschieden)
     expect(darfSchreiben("fuhrpark", "qm")).toBe(false);
     expect(DISPO_ALLOW.teamleiter.filter((v) => v.startsWith("fz"))).toEqual([]);
   });
@@ -43,7 +43,7 @@ describe("R33 — QM liest den Fuhrpark, schreibt ihn nicht", () => {
     const std = Object.fromEntries((await q("select recht, standard from public.rechte_katalog where recht like 'ansicht.fz%'"))
       .map((r) => [r.recht, r.standard]));
     for (const v of FZ) expect(std["ansicht." + v], v).toContain("qm");
-    expect(std["ansicht.fzpostfach"]).not.toContain("qm");
+    expect(std["ansicht.fzpostfach"]).toContain("qm");   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300 (20261029180300)
     const rp = new Set((await q("select permission from public.role_permissions where rolle = 'qualitaetsmanagement'")).map((r) => r.permission));
     for (const v of FZ) expect(rp.has("ansicht." + v), v).toBe(true);
     expect(rp.has("fuhrpark.select")).toBe(true);

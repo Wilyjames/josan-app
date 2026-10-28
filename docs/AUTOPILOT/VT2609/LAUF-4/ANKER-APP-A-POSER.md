@@ -7,7 +7,7 @@ vérifiées par `node scripts/v10/lauf4/leser-anker-poser.mjs`. Il remplace
 | table | tête de la mesure | noms | citations |
 |---|---|---|---|
 | `ANKER-LECTEUR-K7` (woche3 + stoerung) | `30855b13d` | 52 | 236 |
-| `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 162 | 1 402 |
+| `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 162 | 1 396 |
 | `ANKER-LECTEUR-V3` (v3) | `30855b13d` | 494 | 2 586 |
 
 Verdict : `node scripts/v10/lauf4/leser-anker.mjs --pruefen` (puis `--lots kontrolle`, `--lots v3`),
@@ -33,8 +33,8 @@ l’ancre (`[data-anker="antrag"][data-id="…"]`), ce que `selektorVon` accepte
 
 | forme | lignes |
 |---|---|
-| `data-anker="…"` littéral | 2 435 |
-| dont au schéma K16 (`data-id` à côté) | 110 |
+| `data-anker="…"` littéral | 2 457 |
+| dont au schéma K16 (`data-id` à côté) | 112 |
 | `data-anker={… + …}` **cuite** | 208 |
 | `data-testid={… + …}` **cuite** | 56 |
 
@@ -49,8 +49,8 @@ dans une pose neuve.
 | lignes dans les trois tables | 708 |
 | noms distincts | 579 |
 | dont cités dans plus d’un lot | 113 |
-| **ancres d’app à poser** | **230 noms, 1 839 citations** |
-| dont sur un écran que le Drehbuch ne déclare pas sans écran | **1 838** |
+| **ancres d’app à poser** | **230 noms, 1 833 citations** |
+| dont sur un écran que le Drehbuch ne déclare pas sans écran | **1 832** |
 | sur | 38 fichiers, **79 endroits** |
 
 Un nom cité dans deux lots est **une seule pose**. Les 230 noms à poser ne font que
@@ -176,7 +176,7 @@ Les 73 noms ne font que **37 poses** : plusieurs recettes visent le même écran
 |---|---|---|---|
 | `src/modules/statistik/components/StatistikBereich.jsx` · StatistikBereich | 5 | 36 | `rentab` (14)<br>`hoch474-rentab` (10)<br>`hoch474-defizit` (4)<br>`hoch474-statkosten` (4)<br>`hoch474-statzuord` (4) |
 | `src/modules/unterkunft/components/UnterkunftBereich.jsx` · UnterkunftBereich | 2 | 32 | `unterkunft` (28)<br>`hoch474-unterkunft` (4) |
-| `src/legacy/App.jsx` · MaterialView | 2 | 31 | `material` (27)<br>`hoch474-material` (4) |
+| `src/legacy/App.jsx` · MaterialView | 2 | 25 | `material` (21)<br>`hoch474-material` (4) |
 | `src/modules/fuhrpark/components/FuhrparkBereich.jsx` · FuhrparkBereich | 11 | 25 | `hoch474-fzkosten` (4)<br>`hoch474-fzliste` (4)<br>`hoch474-fzprotokoll` (4)<br>`hoch474-fzzuord` (4)<br>`hoch474-fzfahrten` (3)<br>`hoch474-fzadac` (1)<br>`hoch474-fzereignis` (1)<br>`hoch474-fzfuehrerschein` (1)<br>`hoch474-fzpostfach` (1)<br>`hoch474-fzversicherung` (1)<br>`hoch474-fzwartung` (1) |
 | `src/legacy/App.jsx` · MA | 7 | 21 | `hoch474-ma-stunden` (5)<br>`hoch474-ma-antr` (4)<br>`hoch474-ma-heute` (4)<br>`hoch474-ma-plan` (4)<br>`hoch474-ma-profil` (2)<br>`hoch474-ma-chat` (1)<br>`hoch474-ma-material` (1) |
 | `src/legacy/App.jsx` · KraftstoffFuelView | 2 | 18 | `fuel` (14)<br>`hoch474-fuel` (4) |
@@ -244,12 +244,12 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | `statistiker-periode` | 4 | K7, V3 | KostenTab (1281-1871) | le selecteur de periode de l'onglet Kosten |
 | `statistiker-rentab-export` | 2 | V3 | StatistikBereich (990+) | les exports de la Rentabilität (PDF/Excel Premium, CSV, DATEV) — `StatistikBereich.jsx` n'ancre que trois etats, aucun geste |
 
-### `src/legacy/App.jsx` — 77 ancre(s), 353 citation(s)
+### `src/legacy/App.jsx` — 77 ancre(s), 347 citation(s)
 
 | nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
 |---|---|---|---|---|
-| `material` ② | 27 | KONTROLLE | MaterialView (15312-15850) | l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker="material"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
 | `pm-aushang-suivi` | 23 | K7, KONTROLLE, V3 | MsgsView | la carte d'un Aushang avec son compteur « n gelesen » et ses gestes |
+| `material` ② | 21 | KONTROLLE | MaterialView (15312-15850) | l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker="material"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
 | `einsatzleiter-msgs-envoyer` | 17 | K7, KONTROLLE, V3 | MsgsView | le fil d'un destinataire et la ligne d'un message envoye |
 | `mitarbeiter-fahrzeug` | 17 | K7, V3 | MaProfil (21439+) | la carte « Mein Fahrzeug » : immatriculation, periode d'attribution, etat (uebernommen / Panne / kein Fahrzeug) |
 | `mitarbeiter-unterkunft` | 17 | K7, KONTROLLE, V3 | MaProfil / bloc Meine Unterkunft | la carte du logement : nom, adresse, periode, etat (beendet) |
@@ -652,7 +652,7 @@ glouton déterministe : le fichier le plus lourd d'abord, toujours au paquet le 
 | paquet | fichiers | endroits | noms | citations |
 |---|---|---|---|---|
 | **ANC1** | 19 | 26 | 81 | 529 |
-| **ANC2** | 1 | 28 | 77 | 353 |
+| **ANC2** | 1 | 28 | 77 | 347 |
 | **ANC3** | 18 | 25 | 72 | 957 |
 
 ### ANC1 — 19 fichier(s), 26 endroit(s), 529 citation(s)
@@ -682,14 +682,14 @@ section ③ ci-dessus.
 | `src/modules/chat/components/DispoChatFaeden.jsx` | 1 | 1 |
 | `src/modules/todo/components/AufgabeSchirm.jsx` | 1 | 1 |
 
-### ANC2 — 1 fichier(s), 28 endroit(s), 353 citation(s)
+### ANC2 — 1 fichier(s), 28 endroit(s), 347 citation(s)
 
 Le détail de chaque fichier (noms cités, composant, ce qu'il faut pouvoir lire) est à la
 section ③ ci-dessus.
 
 | fichier | endroits | citations |
 |---|---|---|
-| `src/legacy/App.jsx` | 28 | 353 |
+| `src/legacy/App.jsx` | 28 | 347 |
 
 ### ANC3 — 18 fichier(s), 25 endroit(s), 957 citation(s)
 

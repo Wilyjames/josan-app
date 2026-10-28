@@ -45,7 +45,9 @@ import { fahrzeugFuerMitarbeiterAm } from "./logic.js";
  *  PR #7) : « Eine Kraftstoff-Position mit `fahrzeugId` ohne Baustelle wird
  *  ebenfalls nach Fahrzeugtagen verteilt » — le carburant SANS véhicule reste
  *  pauschal (Wortlaut §64). */
-export const FAHRZEUG_KOSTEN_QUELLEN = ["fuhrpark_kosten", "fuhrpark_versicherung", "fuhrpark_ereignis", "kraftstoff_anfrage"];
+export const FAHRZEUG_KOSTEN_QUELLEN = ["fuhrpark_kosten", "fuhrpark_versicherung", "fuhrpark_ereignis", "kraftstoff_anfrage",
+  // Koordinator, 28.10 02:42Z : la Belegdifferenz et la Rückzahlung de la MÊME Anfrage suivent la même règle.
+  "kraftstoff_belegdifferenz", "kraftstoff_rueckzahlung"];
 
 const OHNE = "";   // clé du jour planifié sans chantier connu
 
@@ -207,4 +209,13 @@ export function fahrzeugAnteilText(kp) {
   if (!a) return "";
   if (!a.baustelle) return `${a.kennzeichen} · ${a.monat} · ${a.tageOhneBaustelle} von ${a.tageGeplant} Fahrzeugtagen ohne Baustelle (Umlage)`;
   return `${a.kennzeichen} · ${a.baustelle} · ${a.monat} · Tage: ${(a.tage || []).map((t) => t.slice(8, 10) + "." + t.slice(5, 7) + ".").join(", ")}`;
+}
+
+/** La ligne de la Herkunft (Statistik, R3.4 S4) pour une part de véhicule :
+ *  le véhicule, sa part des jours planifiés du mois, et ces jours. */
+export function fahrzeugHerkunftText(a) {
+  if (!a) return "";
+  const n = String(Math.round((+a.tageBaustelle || 0) * 10) / 10).replace(".", ",");
+  const tage = (a.tage || []).map((t) => t.slice(8, 10) + "." + t.slice(5, 7) + ".").join(", ");
+  return `🚗 ${a.kennzeichen} · ${n} von ${a.tageGeplant} Fahrzeugtagen ${a.monat}${tage ? " · Tage: " + tage : ""}`;
 }

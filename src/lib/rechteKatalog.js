@@ -70,7 +70,7 @@ const BEREICH_GRUPPE = {
   akte: "Personal & Kosten", "dokument-senden": "Kommunikation", qm_freigabe: "Qualität", nachfassen: "Qualität",
   dokument_archivieren: "Leistungsnachweise", nichtkonformitaet_melden: "Qualität", nichtkonformitaet: "Qualität",
   nichtkonformitaet_massnahme: "Qualität", nichtkonformitaet_abschluss: "Qualität", audit_mappe: "Qualität",
-  kette: "Koordination", erfahrung: "Koordination", verlauf: "Protokoll", verwaltung: "Personal & Kosten",
+  kette: "Koordination", erfahrung: "Koordination", verlauf: "Protokoll", verwaltung: "Personal & Kosten", stammdaten_import: "Personal & Kosten",
   meldungen: "Kommunikation", lesequittung: "Kommunikation",
 };
 

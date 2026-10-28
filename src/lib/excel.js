@@ -590,3 +590,27 @@ export function geldMeldung(rows,grenze=6){
   if(!zellen.length)return"";
   return tt("Geldbeträge nicht gelesen — als 0 € übernommen, bitte in der Datei korrigieren")
     +" ("+zellen.length+"): "+zellen.slice(0,grenze).join(", ");}
+
+// ============================================================
+//  r35 (28.10.2026, Koordination, Inhaber-Entscheid) — L'E-MAIL D'UNE FICHE
+//  EST L'IDENTITÉ DU COMPTE (login, réinitialisation du mot de passe). Le
+//  Teamleiter garde l'import des Stammdaten (schreiben.stammdaten_import),
+//  mais l'e-mail ne change que par la Verwaltung : sans ce droit, l'import
+//  garde l'e-mail de la base (et n'en pose aucune sur une fiche nouvelle) et
+//  COMPTE ce qu'il n'a pas repris, pour que l'écran le dise. Le serveur fait
+//  la même chose de son côté (20261029181000, groupe « email »).
+// ============================================================
+export function importEmailBehalten(alt, neu, darfEmail) {
+  if (darfEmail || !neu || !Array.isArray(neu.mitarbeiter)) return { sd: neu, behalten: 0 };
+  const altMail = new Map((alt && Array.isArray(alt.mitarbeiter) ? alt.mitarbeiter : []).filter((m) => m && m.id).map((m) => [m.id, m.email]));
+  let behalten = 0;
+  const mitarbeiter = neu.mitarbeiter.map((m) => {
+    if (!m || !m.id) return m;
+    const a = altMail.get(m.id);
+    if ((m.email || "") === (a || "")) return m;
+    behalten++;
+    const rest = { ...m }; delete rest.email;
+    return a ? { ...rest, email: a } : rest;
+  });
+  return { sd: { ...neu, mitarbeiter }, behalten };
+}

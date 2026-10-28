@@ -479,8 +479,11 @@ const WOCHE3 = {
       { was: "la MÊME période par le chemin des tables : la fonction serveur appelée avec la session du profil lnb, et non la porte du client",
         porte: "rechnung_zeitraum_zuordnen", von: "2026-11-26", bis: "2026-12-09", erwartet: "accepté (aucun verrou de mois dans la fonction)" },
     ],
+    // 28.10.2026 · EXT-05b — Inhaber-Entscheid « erlauben, aber verfolgen » (Koordinator PR #6) :
+    // le témoin et le Rückweg (geste 4) PASSENT dans novembre clos et sont NOTÉS. Avant : « refusé ».
     temoin: { was: "la même porte que le geste 3, avec un DÉBUT dans novembre clos",
-      porte: "rechnungRepository.bestaetigen", zrVon: "2026-11-02", zrBis: "2026-11-20", erwartet: "refusé" },
+      porte: "rechnungRepository.bestaetigen", zrVon: "2026-11-02", zrBis: "2026-11-20",
+      erwartet: "accepté et noté (nach_abschluss 2026-11) — Inhaber-Entscheid 28.10.2026" },
     erwartet: "accepté : le verrou ne juge que le DÉBUT de la période (rechnungRepository.js:104 et 140, rechnungMonatVerriegelt reçoit zrVon ou von, jamais bis)",
     klasseA: { datei: "src/modules/ln/rechnungRepository.js", zeilen: "104, 140" },
     klasseC: { datei: "supabase/migrations/20260717360000_ln_rechnung_zeitraum.sql", zeile: "411",

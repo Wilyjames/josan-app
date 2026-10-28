@@ -92,7 +92,8 @@ describe("Checkliste · eine Abzeichnung gilt nur für die Checkliste ihrer A-Nu
 
   it("die Hülle schreibt und liest mit der A-Nummer der gewählten Checkliste", () => {
     const src = readFileSync("src/modules/phasec/PhaseCSchirme.jsx", "utf8");
-    expect(src).toMatch(/punktGeprueft\(a\.nummer, pruefSchluessel\(gewaehlteAnr, schluessel\)/);
-    expect(src).toMatch(/pruefungenDerAnr\(a\.pruefungen, gewaehlteAnr,/);
+    // R35 · 27.10.2026 : l'A-Nummer porte en plus le Zeitraum choisi (pruefAnr) — la chaîne standard garde l'A-Nummer seule.
+    expect(src).toMatch(/punktGeprueft\(a\.nummer, pruefSchluessel\(pruefAnr\(gewaehlteAnr, checklistenGruppe\.zeitraum\), schluessel\)/);
+    expect(src).toMatch(/pruefungenDerAnr\(a\.pruefungen, pruefAnr\(gewaehlteAnr, checklistenGruppe\.zeitraum\),/);
   });
 });

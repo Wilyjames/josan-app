@@ -15,7 +15,7 @@ import { clean, euroOderStrich } from "../../../lib/format.js";
 import { DAYS_S, dateLabel } from "../../../lib/dates.js";
 import { manuellGrundLabel, vorschlagListe, manuellListe, zugeordnetListe, abgelehntListe, offenListe,
   ausgangNummern, baustellenImZeitraum, rechnungZeitraum, zeitraumAlsTage,
-  anrDerWoche, baustellenNachAnr, rechnungAuswahl } from "../rechnung.js";
+  anrDerWoche, baustellenNachAnr, rechnungAuswahl, erloesZeile } from "../rechnung.js";
 import { wochenTage } from "../management.js";
 
 function Sec({ n, t, sub, children }) {
@@ -364,6 +364,8 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
               <b>{eur(e.vorschlag.betrag)}</b>
               <span className="fns">{e.vorschlag.kunde || ""} · {e.vorschlag.status || "—"}</span>
             </div>
+            {/* EXT-05b — vor dem Bestätigen : was der Kasten neben dieser Rechnung trägt. */}
+            {erloesZeile(e.erloes, e.vorschlag.nr) && <div className="fns">{erloesZeile(e.erloes, e.vorschlag.nr)}</div>}
             <div className="rg-actions no-print">
               <button className="btn-mini green" onClick={() => rechnungBestaetigen(e)}>✓ {tt("Bestätigen & RE setzen")}</button>
               <button className="linkbtn" onClick={() => startPick(e)}>↔ {tt("Andere Rechnung wählen")}</button>
@@ -439,6 +441,9 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
             </div>
             <div className="rg-g">{e.anrs.join(", ") || tt("ohne A-Nr.")}{e.kunden.length ? " · " + e.kunden.join(", ") : ""}</div>
             <div className="rg-man">⚠ {tt(manuellGrundLabel(e.manuellGrund))}</div>
+            {/* EXT-05b — la part d'une Sammelrechnung que ce Kasten porte déjà. */}
+            {e.erloes && e.erloes.quellen.length > 0 &&
+              <div className="rg-g">{`Erlös dieses Kastens (Woche): ${eur(e.erloes.betrag)} — ${e.erloes.quellen.map((q) => `${q.nr} ${eur(q.betrag)}`).join(" · ")}`}</div>}
             <div className="rg-actions no-print">
               <button className="btn-mini" onClick={() => startPick(e)}>€ {tt("Rechnung zuordnen …")}</button>
               {e.rechnr && <button className="linkbtn del" onClick={() => rechnungAufheben(e)}>✕ {tt("Zuordnung aufheben")}</button>}
@@ -470,6 +475,9 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
                 ce chantier. Tant que deux chantiers la portent, le dire. */}
             {(e.doppeltMit || []).length > 0 &&
               <span className="wchip red">⚠ {tt("Dieselbe Rechnung liegt auch auf:")} {e.doppeltMit.join(", ")} — {tt("Betrag wird pro-rata geteilt")}</span>}
+            {/* EXT-05b (28.10.2026) — l'argent que ce Kasten porte VRAIMENT
+                (buildGeld) : la Teilrechnung voisine, la Gutschrift qui mindert. */}
+            {erloesZeile(e.erloes, e.rechnr) && <span className="fns">{erloesZeile(e.erloes, e.rechnr)}</span>}
             {e.reGesetzt ? <span className="wchip green">{tt("RE ✓")}</span>
               : <span className="wchip amber">{tt("RE fehlt")}</span>}
             <button className="linkbtn del" onClick={() => rechnungAufheben(e)}>✕ {tt("aufheben")}</button>

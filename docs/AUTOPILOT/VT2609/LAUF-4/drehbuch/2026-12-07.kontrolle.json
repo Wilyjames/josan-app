@@ -331,7 +331,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "lacune": "aucune écriture de magasin lue dans src/modules/unterkunft/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -366,7 +366,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/modules/unterkunft/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
@@ -722,7 +722,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/verwaltung/repository.js:1104"
      },
      {
@@ -757,7 +757,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
       "clefQuelle": "src/modules/verwaltung/repository.js:1104"
@@ -3272,7 +3272,7 @@
     "anker": [
      "unterkunft.vertrag.stornieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:341 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.stornieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ✕ Vertrag stornieren (vor Beginn) »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftVertraege.jsx:362 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.stornieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ✕ Vertrag stornieren (vor Beginn) »"
    },
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
@@ -8603,7 +8603,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/fuhrpark/repository.js:981"
      },
      {
@@ -8638,7 +8638,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fuhrpark",
       "clefQuelle": "src/modules/fuhrpark/repository.js:981"
@@ -8945,7 +8945,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -8982,7 +8982,7 @@
      "motif": "Diese Nichtkonformität steht nicht im Register.",
      "quelle": "src/lib/audit/nichtkonformitaeten.js:96",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
@@ -9097,7 +9097,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/material/repository.js:2678"
      },
      {
@@ -9119,7 +9119,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
       "clefQuelle": "src/modules/material/repository.js:2678"
@@ -9253,7 +9253,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/unterkunft/repository.js:844"
      },
      {
@@ -9288,7 +9288,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:unterkunft",
       "clefQuelle": "src/modules/unterkunft/repository.js:844"

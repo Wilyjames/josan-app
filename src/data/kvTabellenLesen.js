@@ -28,9 +28,34 @@ export function leseModusFuer(key, modusVon) {
   return m === "dual" || m === "tables" ? m : "kv";
 }
 
+// ------------------------------------------------------------
+//  R3.5 · 28.10.2026 (perf login, Staging) — LES LECTURES DIRECTES DU
+//  DÉMARRAGE PASSENT PAR LA PORTE, GROUPÉES. Mesuré par le Deploy (Staging,
+//  h2) : ces clés partaient chacune en GET app_state (~1,5 s l'une, six en
+//  file sur la connexion) au moment du menu. La porte lit n'importe quelle
+//  clé (domaine nul → app_state, quelle 'kv', sous app_state_lesbar et la
+//  part, comme un GET) : par elle, les clés lues dans le même tour partent
+//  en UN appel (`gebuendelt`), et une relecture inchangée revient sans
+//  valeur (porte versionnée). Porte absente ou en échec : app_state, comme
+//  avant. Ne dépend pas du drapeau read_from : le serveur garde le KV.
+// ------------------------------------------------------------
+export const IMMER_UEBER_TUER = Object.freeze(new Set([
+  "state:erinner", "state:warueck", "state:projekte", "state:ketten", "state:conf2",
+  "state:fuelreq", "state:personalakte", "state:dokumentregister_zeiger", "state:dossiers",
+]));
+
+//  JAMAIS UN ALLER-RETOUR DE PLUS : une lecture groupée (getViele) lit d'abord
+//  la porte, PUIS app_state pour le reste. Y sortir une de ces clés d'un lot
+//  qui part de toute façon sur app_state ajoutait un aller-retour EN SÉRIE
+//  (banc : state:conf2, menu 2,5 → 3,3 s). Elles ne vont donc à la porte que
+//  si rien de la liste ne reste sur app_state.
+
 /** Les clés d'une liste qui passent par la porte. */
 export function tabellenSchluessel(keys, modusVon) {
-  return (Array.isArray(keys) ? keys : []).filter((k) => leseModusFuer(k, modusVon) !== "kv");
+  const liste = Array.isArray(keys) ? keys : [];
+  const tuer = liste.filter((k) => leseModusFuer(k, modusVon) !== "kv");
+  const rest = liste.filter((k) => !tuer.includes(k));
+  return rest.length && rest.every((k) => IMMER_UEBER_TUER.has(k)) ? liste.slice() : tuer;
 }
 
 // Une abweichung ne se dit qu'une fois par clé et version (chaque relecture la redirait).

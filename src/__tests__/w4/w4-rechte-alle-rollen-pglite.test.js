@@ -251,7 +251,7 @@ describe("W4 — alle 16 Rollen vollständig eingerichtet", () => {
     expect(await urteil("kraftstoff")).toEqual({ a: false, p: false }); expect(await urteil("einsatzleiter")).toEqual({ a: true, p: false }); expect(await urteil("materialwirtschaft")).toEqual({ a: true, p: false });
     expect(await urteil("projektmanager")).toEqual({ a: true, p: true });
     expect((await q("select bereich from public.app_state_schreibmatrix where grundschluessel = 'state:akten' order by 1")).map((x) => x.bereich))
-      .toEqual(["checkliste_abzeichnen", "projekte"]);
+      .toEqual(["akte", "checkliste_abzeichnen", "projekte"]);   // 27.10.2026 R35 (Koordinator, Variante 1) : + akte, nur neue Einträge (20261029170100)
     expect(fs.readFileSync("src/modules/projekte/repository.js", "utf8")).toMatch(/darfSchreiben\("checkliste_abzeichnen"/);
     setRechteZeilen(rows);
     expect(["qm", "projektmanager", "kraftstoff", "teamleiter"].map((d) => darfSchreiben("checkliste_abzeichnen", d, schreibRechteAktuell())))

@@ -68,7 +68,7 @@ export function postfachRechnen({
   schichten = undefined, einsaetzeVon = weekEinsaetze,
 } = {}) {
   const kaesten = kaestenAusWochen(weeks);
-  const lesung = postfachLesen({ dokumente, klassisch: lnState, kaesten });
+  const lesung = postfachLesen({ dokumente, klassisch: lnState, kaesten, weeks });   // R35 PF1 : le statut de la tafel, par sa fonction
   const zeilen = schichten !== undefined ? schichten : schichtenAusWochen(weeks, { einsaetzeVon });
   const st = standAus(stand);
   // Les décisions du manager NON LUES rendent le radar non mesuré : sans

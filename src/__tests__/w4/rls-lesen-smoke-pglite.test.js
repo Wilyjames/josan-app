@@ -332,7 +332,8 @@ describe("W4 · smoke par profil (vrais repositories, RLS de PGlite)", () => {
       const v = await S.sGet("app:stammdaten", null);
       expect(v.dispoPin).toBeUndefined();
       expect(v.mitarbeiter[0]).toEqual({ id: "ma-1", name: "Anna Muster", email: "ma1@w4.test", tel: "1", geburtstag: "1990-01-01" });
-      expect(v.mitarbeiter[1]).toEqual({ id: "ma-2", name: "Bert Beispiel", tel: "2" });
+      // r35 (20261029180600, E8) : un autre, hors de ses Schichten : {id, name} seulement.
+      expect(v.mitarbeiter[1]).toEqual({ id: "ma-2", name: "Bert Beispiel" });
       await S.sSet("app:stammdaten", { ...v, mitarbeiter: v.mitarbeiter.map((m) => (m.id === "ma-1" ? { ...m, tel: "11" } : m)) });
     });
     const s = await voll("app:stammdaten");
@@ -352,7 +353,7 @@ describe("W4 · smoke par profil (vrais repositories, RLS de PGlite)", () => {
   // le motif (detail, AU) pour personal.gesundheit_lesen seul, le « Krank » nommé aussi pour
   // la paie (lohn.betraege_lesen), le € du Vorschuss pour la paie seule. Avant le correctif,
   // l'absence « abwesend » sortait de la liste et du bandeau « Heute abwesend ».
-  it("⑤b Abwesenheiten : chaque profil voit les absences des autres ; motif et € selon le droit", async () => {
+  it("⑤b Abwesenheiten : chaque profil Dispo voit les absences des autres ; motif et € selon le droit ; le MA (r35) non", async () => {
     const GESUND = ["master", "chefin", "verwaltung", "teamleiter", "einsatzleiter"];
     const BETRAG = ["master", "chefin", "lohn"];
     const an = [
@@ -363,7 +364,10 @@ describe("W4 · smoke par profil (vrais repositories, RLS de PGlite)", () => {
     await roh("insert into public.app_state (key, value, version) values ('state:antraege', $1, 1) on conflict (key) do update set value = excluded.value, version = 1", [JSON.stringify(an)]);
     const { abwesenheitsListe, heuteAbwesend } = await import("../../modules/abwesenheit/logic.js");
     const heute = new Date("2026-10-27T10:00:00Z");
-    for (const [rolle, sub] of [...DISPO.map((d) => [d, DU[d]]), ["mitarbeiter", MA1]]) {
+    // r35 (20261029180600, E2) : le Mitarbeiter ne voit plus l'absence des autres
+    // (hors Sakra de leur Block-Tag) — rien de Bert ici.
+    await als(MA1, async () => { expect(await S.sGet("state:antraege", null)).toEqual([]); });
+    for (const [rolle, sub] of DISPO.map((d) => [d, DU[d]])) {
       await als(sub, async () => {
         const v = await S.sGet("state:antraege", null);
         const l = abwesenheitsListe({ antraege: v || [], heute });
@@ -379,7 +383,7 @@ describe("W4 · smoke par profil (vrais repositories, RLS de PGlite)", () => {
     }
   });
 
-  it("⑥ Anträge et finanzen : le MA ses demandes, l'absence des autres ; sa demande passe sans perte", async () => {
+  it("⑥ Anträge et finanzen : le MA ses demandes (r35 : plus l'absence des autres) ; sa demande passe sans perte", async () => {
     const an = [{ id: "a1", typ: "urlaub", name: "Anna Muster", von: "2026-11-02", status: "eingereicht", detail: "D1" },
       { id: "a2", typ: "krank", name: "Bert Beispiel", maId: "ma-2", von: "2026-10-22", status: "genehmigt", detail: "Rücken", fileId: "au-b" }];
     await roh("insert into public.app_state (key, value, version) values ('state:antraege', $1, 1) on conflict (key) do update set value = excluded.value, version = 1", [JSON.stringify(an)]);
@@ -387,7 +391,7 @@ describe("W4 · smoke par profil (vrais repositories, RLS de PGlite)", () => {
     await als(MA1, async () => {
       expect(await S.sGet("state:finanzen", null)).toBeNull();
       const v = await S.sGet("state:antraege", []);
-      expect(v).toEqual([an[0], { id: "a2", typ: "abwesend", name: "Bert Beispiel", maId: "ma-2", von: "2026-10-22", status: "genehmigt" }]);
+      expect(v).toEqual([an[0]]);   // r35 (E2) : les siennes seulement
       await S.sSet("state:antraege", [...v, { id: "a3", typ: "urlaub", name: "Anna Muster", von: "2027-01-04", status: "eingereicht" }]);
     });
     const s = await voll("state:antraege");

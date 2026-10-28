@@ -47,7 +47,7 @@ import { karteOder } from "../zeitbefund/leser.js";
 // n°482 : une seule écriture de l'arrondi dans la maison (`lib/format.js`).
 // Pour un euro de LIGNE de paie, c'est `geldLinie` (lib/lohn.js) qui porte le
 // sens métier — elle délègue au même calcul.
-import { rund2 } from "../../lib/format.js";
+import { rund2 } from "../../lib/format.js"; import { csvDeutsch } from "../../lib/export/brand.js"; import { datevPnr } from "../../lib/datevPersonalnr.js";   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
 export { rund2 };
 
 // ============================================================
@@ -1219,7 +1219,7 @@ function csvMonatKern(res, sd, abschluss, { istFrei = null, gesamt = false, abge
   out += [esc("Summe"), "", S.count, h2(S.netMin), rund2(S.grund).toFixed(2),
     rund2(S.zuschlagSum).toFixed(2), kat(S), ...miF(miSumme), rund2(S.brutto).toFixed(2),
     abz(S), aus(S), rdg(S), ...vmaF(S), ...ntF(ntSumme), ...abSumme(), vm].join(";") + fg + "\n";
-  return out;
+  return csvDeutsch(out);   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
 }
 
 /** Lignes DATEV : Grundlohn + une ligne par Zuschlag-Art (numéros de
@@ -1500,7 +1500,7 @@ export function datevZeilen(res, sd, { istFrei = null } = {}) {
     // range l'homme, et il en aurait ouvert un second. `lohnStamm` lit la
     // fiche vivante d'abord, le registre des départs ensuite.
     const ma = (lohnStamm(sd || {}, A.name) || {}).ma || {};
-    const pnr = ma.personalnr || ma.id || A.name;
+    const pnr = datevPnr(ma);   // EXT-06b (Koordinator #23) : NUR die DATEV-Personalnummer, kein Repli
     // n°102 : la Steuerklasse accompagne chaque ligne du Mitarbeiter.
     const stkl = ma.steuerklasse || "";
     // « Un mois sans Einsatz écrit tout de même sa ligne Grundlohn à 0,00 € »
@@ -1614,7 +1614,7 @@ export function csvDatev(res, sd, abschluss, { istFrei = null } = {}) {
     out += [esc(z.personalnr), esc(z.name), z.steuerklasse || "", z.monat, z.lohnart, esc(z.bezeichnung),
       z.stunden.toFixed(2), z.betrag.toFixed(2), ...(ntAn ? [ntJe.get(z.name) || "0"] : []), vm].join(";") + fg + "\n";
   }
-  return out;
+  return csvDeutsch(out);   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
 }
 
 // ============================================================
@@ -1712,7 +1712,7 @@ export function csvVerlauf(verlauf, { istFreiMonat = null } = {}) {
     rund2(S.brutto).toFixed(2),
     rund2(S.abzuege || 0).toFixed(2),
     rund2(S.auszahlung != null ? S.auszahlung : S.brutto).toFixed(2)].join(";") + fg + "\n";
-  return out;
+  return csvDeutsch(out);   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
 }
 
 // ============================================================

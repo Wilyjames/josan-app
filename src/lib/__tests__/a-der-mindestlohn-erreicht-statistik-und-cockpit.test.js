@@ -16,7 +16,8 @@ import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { buildGeld, normFin } from "../geld.js";
 import { demoData } from "../demoData.js";
-import { berechneLohnMonat, mindestAusGeld } from "../../modules/lohn/logic.js";
+import { berechneLohnMonat, mindestAusGeld, datevZeilen, csvDatev } from "../../modules/lohn/logic.js";
+import { MINDEST_LOHNART } from "../lohnarten.js";
 import { monthKey } from "../dates.js";
 
 let D, G, ein, mois;
@@ -49,7 +50,21 @@ describe("A — l'Aufstockung 8 h arrive dans les euros de buildGeld", () => {
   it("le GF-Cockpit et l'export DATEV-Lohn de la Statistik le lisent", () => {
     const cockpit = readFileSync(new URL("../../modules/koordination/components/GfCockpit.jsx", import.meta.url), "utf8");
     expect(cockpit).toMatch(/firmenErgebnis\(\{[^}]*periode: "jahr"/); expect(readFileSync(new URL("../../modules/statistik/firmenkosten.js", import.meta.url), "utf8")).toMatch(/mindestAusGeld\(geld, \{ imZeitraum: \(d\) => inPeriode\(d, periode, anker\) \}\)/);   // 26.10.2026 : le Cockpit lit l'année de la Statistik, dont le seau « mindest » EST mindestAusGeld (firmenkosten.js)
+    // 28.10.2026 · EXT-06b · E06-3 (b) (Inhaber-Entscheid, Koordinator #23) — la Statistik ne
+    // fabrique plus son DATEV-Lohn : son bouton ouvre Lohn › Monat, où vit l'UNIQUE fichier. La
+    // promesse de ce banc — « l'Aufstockung arrive dans le DATEV-Lohn » — se juge donc sur CE
+    // fichier, en euros : la ligne 1006 de chaque mois vaut le Mindestlohn de la paie, au centime.
     const stat = readFileSync(new URL("../../modules/statistik/components/StatistikBereich.jsx", import.meta.url), "utf8");
-    expect(stat).toMatch(/mindestAusGeld\(G, \{ imZeitraum: inP \}\)/);
+    expect(stat).toMatch(/goto\(ziel\.view, \{ tab: ziel\.tab, monat: ziel\.monat \}\)/);
+    let mitMindest = 0;
+    for (const m of mois) {
+      const res = berechneLohnMonat({ einsaetze: ein, sd: D.stammdaten, konfig: {}, ist: {}, monat: m });
+      const zeilen1006 = datevZeilen(res, D.stammdaten).filter((z) => z.lohnart === MINDEST_LOHNART);
+      expect([m, zeilen1006.reduce((s, z) => s + Math.round(z.betrag * 100), 0)]).toEqual([m, Math.round((res.summe.mindest || 0) * 100)]);
+      const datei = csvDatev(res, D.stammdaten, null);
+      if (zeilen1006.length) expect(datei).toContain(`;${MINDEST_LOHNART};`);   // train-r35 28.10.2026 · Lint : la même attente, sans variable de boucle inutilisée
+      if (zeilen1006.length) mitMindest++;
+    }
+    expect(mitMindest, "au moins un mois porte une Aufstockung").toBeGreaterThan(0);
   });
 });
