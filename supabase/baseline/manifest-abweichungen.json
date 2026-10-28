@@ -1786,6 +1786,10 @@
       "tabelle:dokumente_kopf_stand",
       "trigger:app_state.trg_97_dokumente_kopf_stand",
       "trigger:app_state.trg_97_dokumente_kopf_stand_weg"
+    ],
+    "20261030240200": [
+      "koerper:app_state_ma_eigene_garde()",
+      "koerper:dokumente_kopf_stand_folgen()"
     ]
   }
 }

@@ -320,11 +320,115 @@ describe("③b le prix à l'écriture (informatif + ancre)", () => {
   }, 600000);
 });
 
+describe("⑥ le geste du Mitarbeiter (20261030240200, variante A)", () => {
+  // Catalogue du MA : que des fiches-objets à id (la garde refuse sinon toute écriture du MA).
+  const maKatalog = (n) => katalog(n + Math.ceil(n / 90)).filter((d) => d && typeof d === "object" && !Array.isArray(d)).slice(0, n);
+  const geste = (d, k) => ({ ...d, umlauf: [...(d.umlauf || []), { id: "ma-" + k, art: "geoeffnet", maId: "anna-a", von: "Anna Arndt" }] });
+  const umgeschrieben = async (L) => (await q("select md5(value) <> md5($2) u from public.app_state where key = $1", [KEY, JSON.stringify(L)]))[0].u;
+
+  it("la garde réécrit la ligne ; le stand prend le raccourci du MA ; parité à l'octet, 16 rôles", async () => {
+    const L = maKatalog(120);
+    await setzen(db, KEY, L);
+    await db.exec("begin");
+    try {
+      await q("update public.dokumente_kopf_stand set liste = jsonb_set(liste, '{0,marke}', '\"M\"') where key = $1", [KEY]);
+      const d = geste(L[5], 1);
+      expect((await setzenAls("anna", d)).ok).toBe(true);
+      expect(await umgeschrieben(L.map((x, i) => (i === 5 ? d : x))), "trg_15 réécrit").toBe(true);
+      expect((await q("select liste -> 0 ->> 'marke' m from public.dokumente_kopf_stand where key = $1", [KEY]))[0].m, "raccourci pris").toBe("M");
+    } finally { await db.exec("rollback"); }
+    // sans marque : la parité après plusieurs gestes (le drapeau aussi)
+    for (const [i, k] of [[5, 2], [10, 3], [40, 4]]) {
+      const cur = JSON.parse((await q("select value from public.app_state where key = $1", [KEY]))[0].value);
+      expect((await setzenAls("anna", geste(cur[i], k))).ok).toBe(true);
+      expect(await standAktuell()).toBe(true);
+    }
+    await alleGleich("geste MA");
+  }, 300000);
+
+  it("ids doublés : la garde touche aussi l'autre fiche du même id → calcul entier, parité tenue ; SABOTAGE sans la condition → rouge", async () => {
+    const L = maKatalog(30);
+    L[20] = { ...L[3], umlauf: [], zuErgaenzen: [{ feld: "z", pflicht: true }] };   // même id que L[3]
+    const ma = readFileSync(MIG + "20261030240200_ext17_kopf_stand_ma_geste.sql", "utf8");
+    const folgen = ma.match(/create or replace function public\.dokumente_kopf_stand_folgen\(\)[\s\S]*?\n\$\$;/)[0];
+    const lauf = async () => {
+      await setzen(db, KEY, L);
+      expect((await setzenAls("anna", geste(L[3], 9))).ok).toBe(true);
+      const v = JSON.parse((await q("select value from public.app_state where key = $1", [KEY]))[0].value);
+      return { zweiteBeruehrt: JSON.stringify(v[20]) !== JSON.stringify(L[20]),
+        gleich: (await paritaet("master")).stand && (await paritaet("master")).koepfe };
+    };
+    const echt = await lauf();
+    expect(echt.zweiteBeruehrt, "la garde touche l'autre fiche du même id").toBe(true);
+    expect(echt.gleich).toBe(true);
+    await alleGleich("ids doublés");
+    const ohne = folgen.replace("and (select count(*) = count(distinct e ->> 'id') from jsonb_array_elements(v_s.liste) e)", "");
+    expect(ohne).not.toBe(folgen);
+    await db.exec(ohne);
+    try { expect((await lauf()).gleich, "sabotage : parité rouge").toBe(false); }
+    finally { await db.exec(folgen); }
+  }, 300000);
+
+  it("un PATCH du MA (sans dokument_setzen) : calcul entier, parité tenue", async () => {
+    const L = maKatalog(40);
+    await setzen(db, KEY, L);
+    const neu = L.map((d, i) => (i === 7 ? geste(d, 5) : d));
+    await als("anna", () => q("update public.app_state set value = $2, version = version + 1 where key = $1", [KEY, JSON.stringify(neu)]));
+    expect(await standAktuell()).toBe(true);
+    await alleGleich("PATCH MA");
+  }, 120000);
+
+  it("coût, 1 160 fiches : le surcoût du stand au geste du MA < 0,5 × celui du calcul entier (garde sans la mention : 20261027110100)", async () => {
+    const L = maKatalog(1160);
+    const ganz = readFileSync(MIG + "20261027110100_w4_ma_dokumentregister.sql", "utf8")
+      .match(/create or replace function public\.app_state_ma_eigene_garde\(\)[\s\S]*?end \$function\$;/)[0];
+    const unsere = readFileSync(MIG + "20261030240200_ext17_kopf_stand_ma_geste.sql", "utf8")
+      .match(/create or replace function public\.app_state_ma_eigene_garde\(\)[\s\S]*?end \$function\$;/)[0];
+    const messen = async (an, k) => {
+      await db.exec(`alter table public.app_state ${an ? "enable" : "disable"} trigger trg_97_dokumente_kopf_stand`);
+      await setzen(db, KEY, L);
+      const t0 = performance.now();
+      expect((await setzenAls("anna", geste(L[(k * 37) % L.length], k))).ok).toBe(true);
+      return performance.now() - t0;
+    };
+    const mehr = async (paare = 5) => {
+      const l = [];
+      await messen(true, 0); await messen(false, 0);
+      for (let k = 1; k <= paare; k++) { const aus = await messen(false, k); const an = await messen(true, k); l.push(an - aus); }
+      return rund(median(l));
+    };
+    // gesamt : ce que paie le geste du MA, tout compris (la mention de la garde, ses deux empreintes,
+    // et le stand) — garde de 20261027110100 sans stand contre garde 240200 avec stand.
+    const gesamtMessen = async (paare = 5) => {
+      const l = [];
+      const arm = async (neu, k) => { await db.exec(neu ? unsere : ganz); return messen(neu, k); };
+      await arm(true, 0); await arm(false, 0);
+      for (let k = 1; k <= paare; k++) { const aus = await arm(false, k); const an = await arm(true, k); l.push(an - aus); }
+      return rund(median(l));
+    };
+    let schnell, voll, gesamt;
+    try {
+      schnell = await mehr();
+      gesamt = await gesamtMessen();
+      await db.exec(ganz);
+      voll = await mehr();
+    } finally {
+      await db.exec(unsere);
+      await db.exec("alter table public.app_state enable trigger trg_97_dokumente_kopf_stand");
+    }
+    console.log(`EXT-17 MA-Geste 1160 Dokumente (ms Mehrkosten, Median) : ${JSON.stringify({ schnell, gesamt, voll })}`);
+    expect(schnell, JSON.stringify({ schnell, gesamt, voll })).toBeLessThan(0.5 * voll);
+    expect(gesamt, JSON.stringify({ schnell, gesamt, voll })).toBeLessThan(voll);
+    await setzen(db, KEY, L);
+    expect(await standAktuell()).toBe(true);
+  }, 600000);
+});
+
 describe("⑤ rejouable", () => {
   it("les deux migrations rejouées sur une base remplie : stand recalculé, parité tenue", async () => {
     await setzen(db, KEY, katalog(40));
     await q("update public.dokumente_kopf_stand set n = 4242 where key = $1", [KEY]);   // stand faux : la reprise le refait
-    for (const f of ["20261030240000_ext17_dokumente_ein_parse.sql", "20261030240100_ext17_dokumente_kopf_stand.sql"]) {
+    for (const f of ["20261030240000_ext17_dokumente_ein_parse.sql", "20261030240100_ext17_dokumente_kopf_stand.sql", "20261030240200_ext17_kopf_stand_ma_geste.sql"]) {
       await db.exec(readFileSync(MIG + f, "utf8"));
       await db.exec(readFileSync(MIG + f, "utf8"));
     }
