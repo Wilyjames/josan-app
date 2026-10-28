@@ -31,9 +31,7 @@ import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 // n°123 : la boîte de la maison — jamais `window.confirm`, invisible en
 // WebView native et incapable de dire ce qu'on perd.
 import { frage } from "../../../lib/frage.js";
-import DatumFeld from "../../../components/DatumFeld.jsx";
-import TarifFeld from "../../../components/TarifFeld.jsx";
-import { kommaText } from "../../../lib/tarifZahl.js";
+import DatumFeld from "../../../components/DatumFeld.jsx"; import TarifFeld from "../../../components/TarifFeld.jsx"; import { kommaText } from "../../../lib/tarifZahl.js"; // EXT-08 : même ligne, les citations par numéro tiennent
 import { nachtragEinreichen } from "../../../lib/befehle.metier.js";
 import MachbarkeitPanel from "./MachbarkeitPanel.jsx";
 
