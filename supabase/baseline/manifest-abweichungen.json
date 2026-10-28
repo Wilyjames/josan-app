@@ -1855,6 +1855,10 @@
       "koerper:dokumente_kopf_stand_setzen(p_key text, p_value text, p_version bigint, p_am timestamp with time zone)",
       "spalte:dokumente_kopf_stand.eindeutig",
       "spalte:dokumente_kopf_stand.ids"
+    ],
+    "20261030310000": [
+      "funktion:stammdaten_buero_zeilen_nachziehen(p_refs text[])",
+      "koerper:stammdaten_buero_zeilen_nachziehen(p_refs text[])"
     ]
   }
 }
