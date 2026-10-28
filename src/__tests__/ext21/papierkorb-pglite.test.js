@@ -19,9 +19,9 @@
 //  ⑥ Frist 30 jours (constante) ; ⑦ rejouable.
 //  ROUGE SANS LE FIX : EXT21_OHNE=1 (la base sans la migration).
 // ============================================================
+/* global process */
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { readFileSync } from "node:fs";
-import { setzen } from "../w4/_ma-schreiben.js";
 import { r32Base } from "../w4/_r32.js";
 import { ROLLEN_16 } from "../../../scripts/w4/rollen-tabelle.mjs";
 import { ROLLE_ZU_DROLE } from "../../lib/rechteSpeicher.js";
@@ -286,4 +286,29 @@ describe("⑦ rejouable", () => {
     expect((await entfernenAls("administrator", ["e7-0"])).ok).toBe(true);
     expect((await korb(["e7-0"])).length).toBe(1);
   });
+});
+
+describe("⑧ coût à 1 200 fiches (trg_93 allumé − éteint, médiane de 5 paires)", () => {
+  it("PATCH entier sans retrait ≤ +150 ms ; dokument_setzen ≤ +30 ms", async () => {
+    const L = Array.from({ length: 1200 }, (_, i) => fiche("e8", i));
+    await listeSetzen(L);
+    const median = (a) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)];
+    const patch = async (i) => { const t = performance.now(); await listeSetzen(L.map((d, j) => (j === 7 ? { ...d, grund: "r" + i } : d))); return performance.now() - t; };
+    const setzen1 = async (i) => { const t = performance.now(); await als("administrator", async () => q("select public.dokument_setzen($1, $2, $3)", [KEY, JSON.stringify({ ...L[3], grund: "s" + i }), await version()])); return performance.now() - t; };
+    const mess = async (f) => {
+      const d = [];
+      for (let i = 0; i < 5; i++) {
+        await db.exec("alter table public.app_state disable trigger trg_93_dokumente_papierkorb");
+        const aus = await f(i * 2);
+        await db.exec("alter table public.app_state enable trigger trg_93_dokumente_papierkorb");
+        d.push((await f(i * 2 + 1)) - aus);
+      }
+      return median(d);
+    };
+    const dPatch = await mess(patch), dSetzen = await mess(setzen1);
+    console.log(`⑧ trg_93 : PATCH entier +${dPatch.toFixed(1)} ms ; dokument_setzen +${dSetzen.toFixed(1)} ms (1 200 fiches)`);
+    expect(dPatch).toBeLessThan(150);
+    expect(dSetzen).toBeLessThan(30);
+    expect((await korb(L.map((d) => d.id))).length, "rien de retiré, rien au Papierkorb").toBe(0);
+  }, 300000);
 });

@@ -84,8 +84,9 @@ grant all on table public.papierkorb to service_role;
 insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key)
 values ('papierkorb', 'betrieb',
   'EXT-21 (3.5.2, Inhaber 28.10) : les fiches effacees transitent ici d abord. C est de la SAISIE (le contenu '
-  'meme des documents retires) : elle entre dans la sauvegarde et part a la sortie d usine avec sa source.',
-  'state:dokumente')
+  'meme des documents retires) : elle entre dans la sauvegarde et part a la sortie d usine. Pas de quelle_key : '
+  'elle n est la copie d aucune cle KV (ce sont les fiches QUI EN SONT SORTIES).',
+  null)
 on conflict (tabelle) do update
   set klasse = excluded.klasse, begruendung = excluded.begruendung,
       quelle_key = excluded.quelle_key, geaendert_am = now();
