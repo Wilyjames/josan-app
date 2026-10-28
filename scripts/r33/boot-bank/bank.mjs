@@ -228,7 +228,7 @@ async function messen(drole, { blockieren = BLOCK, vorlauf = false } = {}) {
 }
 
 /** P2: alle Menüpunkte der Rolle nacheinander öffnen, ohne etwas anzufassen. */
-const NAV = "nav.side-nav button, nav.side-nav a, .ma-nav button";
+const NAV = "nav.side-nav button, nav.side-nav a, .ma-nav button, nav.tabbar button";   // R3.4 : la tabbar du Mitarbeiter (sans elle, le rundgang MA visitait 0 vue)
 const navPunkte = (page) => page.evaluate((sel) => [...document.querySelectorAll(sel)]
   .map((el, i) => ({ i, t: (el.innerText || el.getAttribute("aria-label") || "").trim().split("\n")[0] })).filter((x) => x.t && !/abmelden|logout/i.test(x.t)), NAV).catch(() => []);
 async function rundgang(page, zaehler, setzeAktion, schreib, ruhig, reqs) {
