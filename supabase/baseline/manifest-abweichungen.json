@@ -1573,6 +1573,12 @@
       "trigger:notification_gelesen.trg_10_nachfuehren",
       "trigger:notifications.trg_80_lesestand_folgt"
     ],
-    "20261029120200": []
+    "20261029120200": [],
+    "20261030050000": [
+      "funktion:rechnung_nr_zuordnen(p_rechnung_id uuid, p_baustelle_id uuid, p_request_id text)",
+      "funktion:rechnung_zeitraum_zuordnen(p_rechnung_id uuid, p_von date, p_bis date, p_request_id text)",
+      "funktion:rechnung_zuordnen(p_rechnung_id uuid, p_baustelle_id uuid, p_betrag_anteil numeric, p_request_id text)",
+      "funktion:rechnung_zuordnung_bestaetigen(p_id uuid, p_request_id text)"
+    ]
   }
 }

@@ -47,6 +47,7 @@ import { klaerungRepository, klaerungenFuer, offeneKlaerungen, KLAERUNG_QK, anha
 import { lnEntscheider } from "../managementRepository.js";
 import { useLnManagement } from "../hooks.js";
 import RechnungAbgleich from "./RechnungAbgleich.jsx";
+import { verlaufVermerk } from "../rechnung.js";
 import SakraKanal from "./SakraKanal.jsx";
 import PraesenzKontrolle from "../../durchfuehrung/components/PraesenzKontrolle.jsx";
 // 29.09.2026 · Z4 (clause 226) — l'onglet « Präsenz » ouvre le MÊME écran que
@@ -1526,6 +1527,8 @@ export default function LnManagementView(props) {
                   d.sammel && (d.baustellen || []).length && (d.baustellen || []).join(", "),
                   d.sammel && (d.empfaenger || []).length && `→ ${(d.empfaenger || []).join(", ")}`,
                   d.art === "tankbeleg" && "Tankbeleg",
+                  // 28.10.2026 · EXT-05b — « nach Abschluss zugeordnet » (Inhaber).
+                  verlaufVermerk(d),
                 ].filter(Boolean).join(" · ");
                 return (
                   <div key={v.id} className="ln-vrow">

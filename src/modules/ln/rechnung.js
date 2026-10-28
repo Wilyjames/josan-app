@@ -20,9 +20,9 @@
 import { tagNachweisbar } from "../../lib/tagMarken.js";
 import { statusWirkung } from "../../lib/lohn.js";
 import { isRegStorno, istSammelZeile, doppelteZuordnung, doppeltMitFuer,
-  manuelleRechnungenFuer, nrmBst } from "../../lib/geld.js";
-import { clean } from "../../lib/format.js";
-import { revDate, dayDate, isoDay } from "../../lib/dates.js";
+  manuelleRechnungenFuer, nrmBst, istGutschrift, gutschriftBezug, buildGeld } from "../../lib/geld.js";
+import { clean, euro } from "../../lib/format.js";
+import { revDate, dayDate, isoDay, tagStart as tagBeginn, tagEnde } from "../../lib/dates.js";
 
 // ------------------------------------------------------------
 //  Prédicats sur une ligne du Rechnungsausgang (rechnreg.rows)
@@ -30,13 +30,10 @@ import { revDate, dayDate, isoDay } from "../../lib/dates.js";
 /** Facture stornée (garde-fou legacy : ne jamais rapprocher automatiquement). */
 export const istStorno = (row) => isRegStorno(row && row.status);
 
-/** Avoir / Gutschrift : montant négatif ou statut explicite. Va en file manuelle. */
-export function istGutschrift(row) {
-  if (!row) return false;
-  const s = String(row.status || "").toLowerCase();
-  if (/gutschr|avoir|gut\.?\s|storno-?gut/.test(s)) return true;
-  return Number(row.netto) < 0 || Number(row.eingNetto) < 0 || Number(row.brutto) < 0;
-}
+/** Avoir / Gutschrift : montant négatif ou statut explicite. Va en file manuelle.
+ *  28.10.2026 · EXT-05b : la règle vit dans `lib/geld.js` (le Erlös la lit
+ *  aussi) — ré-exportée ici sous son nom, comme `istSammelZeile`. */
+export { istGutschrift, gutschriftBezug };
 
 /** A-Nummern d'une ligne (une facture Sammel peut en porter plusieurs). */
 export function rowAnrs(row) {
@@ -129,6 +126,83 @@ export function baustellenDerWoche(week) {
 //  elle est refusee parce que l'ecran qui GERE les Rechnungen serait le seul
 //  a taire l'argent que les deux autres montrent.
 // ------------------------------------------------------------
+// ------------------------------------------------------------
+//  28.10.2026 · EXT-05b — L'ARGENT QUE PORTE CHAQUE KASTEN, LU CHEZ `buildGeld`.
+//
+//  Mesuré en EXT-05 (FRAGE 3) : un Kasten porte UNE Rechnungs-Nr, mais une
+//  seconde Teilrechnung de la même A-Nummer entre au Erlös par l'A-Nummer
+//  (Rentabilität 1.500,30 €) — la ligne ne montrait que 1.000,10 €. Depuis
+//  l'Inhaber-Entscheid du 28.10, une Gutschrift mindert le Erlös : la ligne ne
+//  le disait pas non plus, ni la part d'une Sammelrechnung sur plusieurs
+//  chantiers. La ligne ne recompte rien : elle LIT `erloesQuellen`, l'autorité
+//  que la Statistik lit (Wortlaut 155), et arrondit au cent par les plus
+//  grands restes (la somme des factures = le Erlös du Kasten, au cent).
+// ------------------------------------------------------------
+function groessteResteCt(werte) {
+  const roh = werte.map((w) => w * 100), teile = roh.map((x) => Math.floor(x + 1e-9));
+  let rest = Math.round(roh.reduce((s, x) => s + x, 0)) - teile.reduce((s, x) => s + x, 0);
+  roh.map((x, i) => [x - teile[i], i]).sort((a, b) => b[0] - a[0] || a[1] - b[1])
+    .forEach(([, i]) => { if (rest > 0) { teile[i] += 1; rest -= 1; } });
+  return teile;
+}
+/** bi → { betrag, quellen:[{nr,betrag}], gutschriften:[{nr,bezug,minderung,schonAbgezogen}] }
+ *  pour la semaine affichée ; `null` si la semaine n'est pas dans `data`.
+ *  Le cent se partage PAR FACTURE sur tous les Kästen de toutes les semaines :
+ *  la somme des parts d'une facture vaut son Erlös, et le Erlös d'un Kasten
+ *  vaut la somme de ses parts. */
+function erloesJeKasten(data, fin, rechnreg, week) {
+  const wi = ((data && data.weeks) || []).findIndex((w) => w && w.tag === week.tag);
+  if (wi < 0) return null;
+  const geld = buildGeld(data, fin, { rechnreg, nurErloes: true });
+  const spalten = new Map();   // nr → Map(`wi|bi` → Erlös roh)
+  geld.valid.forEach((e) => {
+    const q = geld.erloesQuellen[e.id];
+    if (!q) return;
+    Object.entries(q).forEach(([nr, b]) => {
+      const s = spalten.get(nr) || new Map();
+      const k = `${e.wi}|${e.block}`;
+      s.set(k, (s.get(k) || 0) + b);
+      spalten.set(nr, s);
+    });
+  });
+  const roh = new Map();   // bi → { nr → ct } (semaine affichée)
+  spalten.forEach((s, nr) => {
+    const keys = [...s.keys()];
+    const ct = groessteResteCt(keys.map((k) => s.get(k)));
+    keys.forEach((k, i) => {
+      const [w, bi] = k.split("|").map(Number);
+      if (w !== wi || !ct[i]) return;
+      const m = roh.get(bi) || {};
+      m[nr] = ct[i];
+      roh.set(bi, m);
+    });
+  });
+  const out = new Map();
+  roh.forEach((m, bi) => {
+    const nrs = Object.keys(m).sort();
+    const quellen = nrs.map((nr) => ({ nr, betrag: m[nr] / 100 }));
+    const gutschriften = (geld.gutschriften || [])
+      .filter((g) => g.minderung > 0 && g.bezug.some((nr) => nrs.includes(nr)))
+      .map((g) => ({ nr: g.nr, bezug: g.bezug, minderung: g.minderung, schonAbgezogen: g.schonAbgezogen }));
+    out.set(bi, { betrag: nrs.reduce((s, nr) => s + m[nr], 0) / 100, quellen, gutschriften });
+  });
+  return out;
+}
+
+/** La phrase de la ligne : « Erlös dieses Kastens … » — "" quand il n'y a rien
+ *  d'autre à dire que la facture déjà affichée (ni Teilrechnung voisine, ni
+ *  Gutschrift, ni Sammelrechnung partagée). */
+export function erloesZeile(erloes, rechnr = "") {
+  if (!erloes) return "";
+  const weitere = erloes.weitere || [];
+  const gs = erloes.gutschriften || [];
+  if (!weitere.length && !gs.length) return "";
+  const teile = (erloes.quellen || []).map((q) =>
+    `${q.nr} ${euro(q.betrag)}${q.nr !== clean(rechnr) && weitere.includes(q.nr) ? " (weitere Rechnung)" : ""}`);
+  gs.forEach((g) => teile.push(`Gutschrift ${g.nr} mindert ${g.bezug.join(", ")} um ${euro(g.minderung)}`));
+  return `Erlös dieses Kastens (Woche): ${euro(erloes.betrag)} — ${teile.join(" · ")}`;
+}
+
 export function rechnungAbgleich(week, rechnreg, zuordnung = {}, data = null, fin = null) {
   const bst = baustellenDerWoche(week);
   // n°274 — la même facture écrite à la main sur DEUX chantiers. `nrTreffer`
@@ -137,6 +211,7 @@ export function rechnungAbgleich(week, rechnreg, zuordnung = {}, data = null, fi
   // numéro. La détection traverse TOUTES les semaines, pas seulement celle
   // affichée — deux personnes ne travaillent pas forcément la même semaine.
   const doppelt = data ? doppelteZuordnung(data, rechnreg) : {};
+  const geldJeKasten = data ? erloesJeKasten(data, fin, rechnreg, week) : null;
   const rows = (rechnreg && rechnreg.rows) || [];
   const regByNr = {};
   rows.forEach((r) => { if (r && r.nr != null) regByNr[clean(r.nr)] = r; });
@@ -162,11 +237,27 @@ export function rechnungAbgleich(week, rechnreg, zuordnung = {}, data = null, fi
   const istMultiChantier = (r) =>
     istSammelZeile(r) || (nrTreffer.get(clean(r.nr)) || new Set()).size > 1;
 
+  // 28.10.2026 · EXT-05b — TEILRECHNUNGEN : LA PÉRIODE DE LA FACTURE COMPTE.
+  // Le moteur d'argent (`buildGeld`) ne donne une facture trouvée par A-Nummer
+  // qu'aux jours de son Leistungszeitraum (surchargé par `fin.regZeit`) ; le
+  // rapprochement, lui, l'ignorait. Sur VT2609, B03 porte RE-VT2609-9003
+  // (26.11–09.12) et sa Teilrechnung RE-VT2609-9003-N1 (01.12–09.12) : les
+  // Kästen de novembre tombaient en « mehrere » pour une facture de décembre
+  // qui ne leur rapporte rien. Une ligne sans période reste candidate partout.
+  const imZeitraum = (r, o) => {
+    const ov = (fin && fin.regZeit && fin.regZeit[r.nr]) || null;
+    const v = ov && ov.von ? tagBeginn(ov.von) : (r.von ? tagBeginn(r.von) : null);
+    const b = ov && ov.bis ? tagEnde(ov.bis) : (r.bis ? tagEnde(r.bis) : null);
+    if (!v && !b) return true;
+    const tage = (o.tage || []).map((d) => dayDate(week.monday, d)).filter(Boolean);
+    if (!tage.length) return true;
+    return tage.some((t) => (!v || t >= v) && (!b || t <= b));
+  };
   const eintraege = bst.map((o) => {
     const zrec = zuordnung[o.key] || null;
     const bestaetigt = !!(zrec && zrec.bestaetigt);
     const alle = rows.filter((r) => matchtBaustelle(r, o));
-    const valide = alle.filter((r) => !istStorno(r) && !istGutschrift(r) && !istMultiChantier(r));
+    const valide = alle.filter((r) => !istStorno(r) && !istGutschrift(r) && !istMultiChantier(r) && imZeitraum(r, o));
     const base = { ...o, kandidaten: alle, bestaetigt, zrec };
 
     // 1) Déjà attribué au Kasten (rechnr posé).
@@ -243,6 +334,13 @@ export function rechnungAbgleich(week, rechnreg, zuordnung = {}, data = null, fi
 
     // 4) Aucune facture au registre.
     return { ...base, klasse: "offen" };
+  }).map((e) => {
+    // EXT-05b — l'argent du Kasten (voir `erloesJeKasten`), seulement avec `data`.
+    if (!geldJeKasten) return e;
+    // « weitere » : à côté de la facture du Kasten — posée, sinon proposée.
+    const g = geldJeKasten.get(e.bi) || { betrag: 0, quellen: [], gutschriften: [] };
+    const eigen = clean(e.rechnr) || (e.vorschlag && clean(e.vorschlag.nr)) || "";
+    return { ...e, erloes: { ...g, weitere: g.quellen.map((q) => q.nr).filter((nr) => nr !== eigen) } };
   });
 
   const bilanz = eintraege.reduce((z, e) => {
@@ -382,25 +480,8 @@ export function rechnungAuswahl(e, rows) {
   return { kand, rest, vorwahl: kand[0] ? clean(kand[0].nr) : "" };
 }
 
-/** R3.3 · Koordinator-Entscheid — DER BEZUG EINER GUTSCHRIFT. Das Register
- *  hat keine eigene Spalte dafür. Gelesen wird : (1) eine Rechnungsnummer des
- *  Registers, die im Status oder im Baustellen-Text der Gutschrift steht
- *  (« Gutschrift zu 26001 ») ; sonst (2) die Rechnungen derselben A-Nummer
- *  (weder Storno noch Gutschrift). Rend die Nummern, `[]` wenn unbekannt —
- *  nie eine erfundene. */
-export function gutschriftBezug(row, rows) {
-  if (!row) return [];
-  const eigene = clean(row.nr);
-  const andere = (rows || []).filter((r) => r && clean(r.nr) && clean(r.nr) !== eigene && !istStorno(r) && !istGutschrift(r));
-  const text = `${row.status || ""} ${row.baustelle || ""}`;
-  // Die Nummer als ganzes Wort : « 2600 » steckt nicht in « 26001 ».
-  const nennt = (nr) => text.split(/[^\w-]+/).some((w) => w === nr);
-  const genannt = andere.filter((r) => nennt(clean(r.nr)));
-  if (genannt.length) return [...new Set(genannt.map((r) => clean(r.nr)))];
-  const a = new Set(rowAnrs(row).map((x) => x.toLowerCase()));
-  if (!a.size) return [];
-  return [...new Set(andere.filter((r) => rowAnrs(r).some((x) => a.has(x.toLowerCase()))).map((r) => clean(r.nr)))];
-}
+/** R3.3 · Koordinator-Entscheid — DER BEZUG EINER GUTSCHRIFT : `gutschriftBezug`,
+ *  depuis le 28.10.2026 dans `lib/geld.js` (ré-exportée plus haut). */
 
 // ------------------------------------------------------------
 //  Einsatzzeitraum PORTÉ PAR LA RECHNUNG (Wortlaut §88 : « si le Rechnung a un
@@ -484,6 +565,19 @@ export const RECHNUNG_VERLAUF = {
   rechnung_vorschlag_abgelehnt: { label: "Rechnungs-Vorschlag abgelehnt", ic: "€", farbe: "slate" },
   rechnung_vorschlag_wiederhergestellt: { label: "Rechnungs-Vorschlag wiederhergestellt", ic: "€", farbe: "blue" },
 };
+
+/** 28.10.2026 · EXT-05b (Inhaber-Entscheid « erlauben, aber verfolgen ») — der
+ *  Vermerk einer Rechnungs-Tür, die einen schon geschlossenen Lohnmonat
+ *  berührt hat (`details.vermerk` + `details.nachAbschluss`, geschrieben von
+ *  rechnungRepository). Rend « nach Abschluss zugeordnet (Lohnmonat 2026-11
+ *  geschlossen) », oder "" ohne Vermerk. */
+export function verlaufVermerk(details) {
+  const d = details || {};
+  const monate = (Array.isArray(d.nachAbschluss) ? d.nachAbschluss : []).filter(Boolean);
+  if (!clean(d.vermerk)) return "";
+  if (!monate.length) return clean(d.vermerk);
+  return `${clean(d.vermerk)} (${monate.length > 1 ? "Lohnmonate" : "Lohnmonat"} ${monate.join(", ")} geschlossen)`;
+}
 
 // ------------------------------------------------------------
 //  R3.3 — DIE GRENZEN DER ZEILE, AUS IHRER WOCHE. Nach « Bestätigen & RE
