@@ -11,6 +11,7 @@
 //    · defizit     — Defizit-Analyse : mesures + chiffres (Wortlaut §20)
 // ============================================================
 import { useMemo, useState, useEffect, useRef } from "react";
+import { KAT_LABEL } from "../kostenKategorien.js";   // R3.4 S4 : le nom de la catégorie dans la Herkunft
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
@@ -33,7 +34,7 @@ import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon, lohnkostenAblegen } fr
 // du Leistungszeitraum passent par la porte, pas par un geste d'écran.
 import { monatsWache, statistikRepository } from "../repository.js";
 import {
-  PERIODEN, periodeLabel, periodenKey, periodenTitel, inPeriode,
+  PERIODEN, datevLohnZeilenAusGeld, periodeLabel, periodenKey, periodenTitel, inPeriode,
   // S76, bord (3) : la periode choisie se souvient (sessionStorage).
   periodeLesen, periodeSchreiben,
   zuordnungStatusInfo, kostenZuordnungListe, kostenPositionLabel,
@@ -968,6 +969,18 @@ export function RentabilitaetTab({ ctx, goto }) {
   // 03.09.2026 · K-1677 — la colonne Kraftstoff dit désormais SOUS QUELLE
   // RÈGLE ses euros ont été datés (voir l'en-tête de `kraftstoffModusInfo`).
   const fuelWochen = useMemo(() => fuelWochenImZeitraum(geld, periode, anker), [geld, periode, anker]);
+  // R3.4 S4 : « Sonstige 17,50 € » sans origine — un clic sur la cellule
+  // déplie les positions qui la remplissent (`zeile.herkunft`, moteur).
+  const [herkunftAuf, setHerkunftAuf] = useState(null);
+  const herkunftKnopf = (r, sp) => {
+    const wert = eur(r[sp] || 0);
+    if (!(r.herkunft || []).some((h) => h.spalte === sp)) return wert;
+    const auf = herkunftAuf === r.baustelle + "|" + sp;
+    return <button type="button" className="btn ghost sm" aria-expanded={auf}
+      data-anker={"statistik.rentabilitaet.herkunft-" + sp} title={tt("Herkunft dieser Kosten zeigen")}
+      onClick={() => setHerkunftAuf(auf ? null : r.baustelle + "|" + sp)}>{wert} {auf ? "▾" : "▸"}</button>;
+  };
+  const herkunftZeile = herkunftAuf && (res.zeilen || []).find((z) => herkunftAuf.startsWith(z.baustelle + "|"));
 
   // n°88 : le fichier passe par le MÊME chemin que le DATEV — BOM UTF-8
   // compris. Deux exports du même module ne peuvent pas avoir deux formats.
@@ -990,7 +1003,7 @@ export function RentabilitaetTab({ ctx, goto }) {
   // Un lecteur qui additionnait les colonnes ne retombait pas sur les Kosten.
   // La colonne porte désormais le nom du poste, celui de l'aide juste au-dessus.
   const kopf = [tt("Baustelle"), tt("Kunde"), tt("Erlös"), tt("Lohn"), tt("Kraftstoff"),
-    tt("Material"), tt("Sonstige"), tt("Pauschal-Umlage"), tt("Kosten"), tt("Gewinn"), tt("Marge %")];
+    tt("Material"), tt("Unterkunft"), tt("Sonstige"), tt("Pauschal-Umlage"), tt("Kosten"), tt("Gewinn"), tt("Marge %")];
   const summeRow = res.summe;
   // R3.3 : les seaux « ohne Baustelle » sont dans la Summe — PDF et Excel les portent en lignes, comme le CSV.
   const exportZeilen = [...res.zeilen, ...seauExportZeilen(res)];
@@ -1105,14 +1118,14 @@ export function RentabilitaetTab({ ctx, goto }) {
             // les lignes, jamais dans le total — et tout s'y décalait d'un cran
             // à partir de cette colonne, sur la seule ligne qu'on lit pour
             // VÉRIFIER le tableau.
-            ausrichtung: ["l", "l", "r", "r", "r", "r", "r", "r", "r", "r", "r"],
+            ausrichtung: ["l", "l", "r", "r", "r", "r", "r", "r", "r", "r", "r", "r"],
             zeilen: res.zeilen.map((r) => [r.baustelle, r.kunde || "—", exEuro(r.erloes),
-              exEuro(r.lohn), exEuro(r.kraftstoff), exEuro(r.material), exEuro(r.sonstige), exEuro(r.pauschalUmlage),
+              exEuro(r.lohn), exEuro(r.kraftstoff), exEuro(r.material), exEuro(r.unterkunft || 0), exEuro(r.sonstige), exEuro(r.pauschalUmlage),
               exEuro(r.kosten), `${r.gewinn >= 0 ? "▲ " : "▼ "}${exEuro(r.gewinn)}`,
               prozent(r.marge)]),
             summe: [tt("Summe"), "", exEuro(summeRow.erloes), exEuro(summeRow.lohn),
               exEuro(summeRow.kraftstoff), exEuro(summeRow.material),
-              exEuro(summeRow.sonstige), exEuro(summeRow.pauschalUmlage),
+              exEuro(summeRow.unterkunft || 0), exEuro(summeRow.sonstige), exEuro(summeRow.pauschalUmlage),
               exEuro(summeRow.kosten), exEuro(summeRow.gewinn),
               prozent(summeRow.marge)],
           }),
@@ -1136,12 +1149,12 @@ export function RentabilitaetTab({ ctx, goto }) {
           titel: tt("Rentabilität je Baustelle"), untertitel: untertitelEx,
           // BEFUND LNS-008 : le format et les largeurs comptaient dix colonnes
           // pour onze, comme le pied. Les trois se lisent ensemble.
-          kopf, format: ["text", "text", "euro", "euro", "euro", "euro", "euro", "euro", "euro", "euro", "num2"],
-          breiten: [26, 20, 14, 14, 14, 14, 14, 14, 14, 14, 10],
+          kopf, format: ["text", "text", "euro", "euro", "euro", "euro", "euro", "euro", "euro", "euro", "euro", "num2"],
+          breiten: [26, 20, 14, 14, 14, 14, 14, 14, 14, 14, 14, 10],
           zeilen: res.zeilen.map((r) => [r.baustelle, r.kunde || "", r.erloes, r.lohn, r.kraftstoff,
-            r.material, r.sonstige, r.pauschalUmlage, r.kosten, r.gewinn, r.marge ?? null]),
+            r.material, r.unterkunft || 0, r.sonstige, r.pauschalUmlage, r.kosten, r.gewinn, r.marge ?? null]),
           summe: [tt("Summe"), "", summeRow.erloes, summeRow.lohn, summeRow.kraftstoff,
-            summeRow.material, summeRow.sonstige, summeRow.pauschalUmlage,
+            summeRow.material, summeRow.unterkunft || 0, summeRow.sonstige, summeRow.pauschalUmlage,
             summeRow.kosten, summeRow.gewinn, summeRow.marge ?? null],
         }],
       });
@@ -1171,16 +1184,16 @@ export function RentabilitaetTab({ ctx, goto }) {
     if (!lohnJePerson) return;
     try {
       const G = buildGeld(ctx.data, normFin(ctx.fin), { fuelwk: ctx.fuelwk || {}, rechnreg: ctx.rechnreg, ist: ctx.ist });
-      const perName = {};
-      for (const e of G.all || []) {
-        const n = e.name; if (!n) continue;
-        if (!(e.wirk && e.wirk.zaehlt)) continue;   // Storniert / Ausfall unbezahlt : 0 h, pas des heures fantômes
-        if (!inP(e.date)) continue;                 // la période affichée, pas all-time
-        const p = perName[n] || (perName[n] = { name: n, stunden: 0, brutto: 0 });
-        p.stunden += (e.net || 0) / 60;
-        p.brutto += G.lohnBy[e.id] || 0;
-      } for (const [n, eur] of Object.entries(mindestAusGeld(G, { imZeitraum: inP }).jeName)) { const p = perName[n] || (perName[n] = { name: n, stunden: 0, brutto: 0 }); p.brutto += eur; }   // A (26.10) : la ligne Mindestlohn de la paie arrive dans le DATEV-Lohn
-      const rows = Object.values(perName).sort((a, b) => a.name.localeCompare(b.name));
+      // EXT-06 · E06-1 : les lignes portent la Personalnummer (statistik/logic.js).
+      // Avant le 28.10, la boucle vivait ici et bâtissait `{ name, stunden,
+      // brutto }` sans numéro : le fichier sortait la colonne vide pour les
+      // quinze hommes du monde VT2609. Le calcul des montants est celui
+      // d'avant, déplacé tel quel hors du JSX pour être testable
+      // (src/__tests__/ext06). Les sept lignes de ce commentaire tiennent le
+      // fichier à sa longueur : le registre des liens (lauf4/liens) cite
+      // les lignes d'en dessous par leur numéro.
+      const rows = datevLohnZeilenAusGeld(G, (ctx.data && ctx.data.stammdaten) || {},
+        { imZeitraum: inP, mindest: mindestAusGeld(G, { imZeitraum: inP }).jeName });
       if (!rows.length) { ctx.toast && ctx.toast(tt("Keine Lohn-Daten im Zeitraum.")); return; }
       const g = periodeGrenzen();
       csvDownload(datevLohnCsv(rows, { von: g.von, bis: g.bis }), `DATEV_Lohn_${res.ankerKey}.csv`);
@@ -1342,7 +1355,7 @@ export function RentabilitaetTab({ ctx, goto }) {
                   <th>{tt("Baustelle")}</th><th>{tt("Kunde")}</th>
                   <th className="r">{tt("Erlös")}</th><th className="r">{tt("Lohn")}</th>
                   <th className="r">{tt("Kraftstoff")}</th><th className="r">{tt("Material")}</th>
-                  <th className="r">{tt("Sonstige")}</th>
+                  <th className="r">{tt("Unterkunft")}</th><th className="r">{tt("Sonstige")}</th>
                   <th className="r">{tt("Pauschal-Umlage")}</th><th className="r">{tt("Kosten")}</th>
                   <th className="r">{tt("Gewinn")}</th><th className="r">{tt("Marge")}</th><th />
                 </tr></thead>
@@ -1355,7 +1368,8 @@ export function RentabilitaetTab({ ctx, goto }) {
                       <td className="r tnum" data-lbl={tt("Lohn")} title={lohnUnbekannt ? tt("Die Lohndaten stehen diesem Profil nicht zur Verfügung — der Wert ist unbekannt, nicht null.") : undefined}>{lohnUnbekannt ? "?" : eur(r.lohn)}</td>
                       <td className="r tnum" data-lbl={tt("Kraftstoff")}>{eur(r.kraftstoff)}</td>
                       <td className="r tnum" data-lbl={tt("Material")}>{eur(r.material)}</td>
-                      <td className="r tnum" data-lbl={tt("Sonstige")}>{eur(r.sonstige)}</td>
+                      <td className="r tnum" data-lbl={tt("Unterkunft")}>{herkunftKnopf(r, "unterkunft")}</td>
+                      <td className="r tnum" data-lbl={tt("Sonstige")}>{herkunftKnopf(r, "sonstige")}</td>
                       <td className="r tnum muted" data-lbl={tt("Pauschal-Umlage")}>{eur(r.pauschalUmlage)}</td>
                       <td className="r tnum" data-lbl={tt("Kosten")}>{eur(r.kosten)}{lohnUnbekannt ? " *" : ""}</td>
                       <td data-lbl={tt("Gewinn")} className={"r tnum " + (r.gewinn < 0 ? "st-rot" : "st-gruen")}>
@@ -1379,6 +1393,7 @@ export function RentabilitaetTab({ ctx, goto }) {
                       tableau, et le lecteur additionne des colonnes qui ne
                       sont plus les siennes. */}
                   <td className="r tnum" data-lbl={tt("Material")}>{eur(res.summe.material)}</td>
+                  <td className="r tnum" data-lbl={tt("Unterkunft")}>{eur(res.summe.unterkunft || 0)}</td>
                   <td className="r tnum" data-lbl={tt("Sonstige")}>{eur(res.summe.sonstige)}</td>
                   <td className="r tnum muted" data-lbl={tt("Pauschal-Umlage")}>{eur(res.summe.pauschalUmlage)}</td>
                   <td className="r tnum" data-lbl={tt("Kosten")}><b>{eur(res.summe.kosten)}{lohnUnbekannt ? " *" : ""}</b></td>
@@ -1390,6 +1405,21 @@ export function RentabilitaetTab({ ctx, goto }) {
               </table>
             </div>
           )}
+          {/* R3.4 S4 : la Herkunft d'une cellule Unterkunft / Sonstige — chaque
+              position, son jour, sa source et son montant. */}
+          {herkunftZeile &&
+            <div className="hint" data-anker="statistik.rentabilitaet.herkunft">
+              <b>{herkunftZeile.baustelle} · {tt(herkunftAuf.endsWith("|unterkunft") ? "Unterkunft" : "Sonstige")} — {tt("Herkunft")}</b>
+              <ul className="wis-belege">
+                {(herkunftZeile.herkunft || []).filter((h) => herkunftZeile.baustelle + "|" + h.spalte === herkunftAuf).map((h, i) => (
+                  <li key={(h.id || "?") + ":" + i} data-beleg-id={h.id || ""}>
+                    <span className="muted">{h.datum || "—"}</span>{" · "}<b>{h.label}</b>
+                    {" · "}{tt(KAT_LABEL[h.kategorie] || h.kategorie)}
+                    {h.quelle ? " · " + tt("Quelle") + ": " + h.quelle : ""}{h.id ? " · " + h.id : ""}
+                    {" — "}{eur(h.betrag)}
+                  </li>))}
+              </ul>
+            </div>}
           {/* ============================================================
                 22.10.2026 · A17 — CE QUI EST PAYÉ SANS CHANTIER SE MONTRE ICI,
                 UNE LIGNE PAR SEAU.

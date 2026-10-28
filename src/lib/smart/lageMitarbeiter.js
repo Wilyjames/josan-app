@@ -117,15 +117,21 @@ export function lageMitarbeiter({
     //  personne avait des pièces périmées sous les yeux ailleurs dans l'app.
     //  Les pièces ne dépendent pas du plan ; on les compte comme partout.
     if (!planGelesen) return { id: h.id, wort: h.wort, von: heute, bis, stand: LAGE_STAND.NICHT_GELESEN,
-      schichten: 0, kompass: { gelesen: false, punkte: [] }, nachweise: nachweiseBis(meine, bis) };
+      schichten: 0, unbestaetigt: 0, offen: 0, kompass: { gelesen: false, punkte: [] }, nachweise: nachweiseBis(meine, bis) };
     const drin = schichten.filter((e) => { const t = schichtTag(e); return t >= heute && t <= bis; });
     const kompass = kompassFuer(welt, drin, name);
     const nachweise = nachweiseBis(meine, bis);
     const etwas = drin.length || kompass.punkte.length || nachweise.liste.length;
+    // R34 · B4 (test d'écran 03.11) — « 1 Schicht · 0 offen » pour une
+    // Schicht que personne n'avait confirmée : le compteur « offen » ne lisait
+    // que le Kompass. Une Schicht non confirmée (la porte de `weekEinsaetze`
+    // la marque `unbestaetigt`) est ce que le Mitarbeiter a de plus ouvert.
+    const unbestaetigt = drin.filter((e) => e.unbestaetigt).length;
     return {
       id: h.id, wort: h.wort, von: heute, bis,
       stand: etwas ? LAGE_STAND.OFFEN : LAGE_STAND.LEER,
-      schichten: drin.length,
+      schichten: drin.length, unbestaetigt,
+      offen: kompass.punkte.length + unbestaetigt,
       kompass,
       nachweise,
     };

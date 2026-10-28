@@ -73,7 +73,7 @@ export const KV_LESE_QUELLEN = Object.freeze({
   ist: { schluessel: "state:ist", spec: [O([])], zeilen: "eigen", tabelle: "ist_zeiten", sperre: null },
   fuelwk: { schluessel: "state:fuelwk", spec: [O([])], zeilen: "eigen", tabelle: "kraftstoff_wochen", sperre: null },
   tankbelegzuordnung: { schluessel: "state:tankbelegzuordnung", spec: [O([])], zeilen: "kv4", tabelle: "kraftstoff_kv_eintraege",
-    sperre: "Agent RLS-Schreiben überarbeitet die Zuordnung (tankbelegzuordnung) — nach dessen Abschluss." },
+    sperre: null },   // 28.10.2026 R3.4 : freigegeben — RLS-Schreiben abgeschlossen (zuordnungAendern in eigener Schlange, audit défaut 8) ; Miroir kvs_tankbelegzuordnung (20261027020600), Forme et parité : banc r34-tankbelegzuordnung-lesen-pglite
   fuelreq: { schluessel: "state:fuelreq", zeilen: "kv4", tabelle: "kraftstoff_kv_eintraege",
     sperre: null,   // 27.10.2026 R3.2 : freigegeben (Release 3.1 grün) — der MA liest seine Part über die Tür (20261027070000)
     spec: [{ teil: "anfragen", pfad: ["anfragen"], form: "liste" }, { teil: "transaktionen", pfad: ["transaktionen"], form: "liste" },

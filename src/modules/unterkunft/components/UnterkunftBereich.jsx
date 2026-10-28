@@ -14,7 +14,7 @@ import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { unterkunftRepository, unterkunftZuordnungRepository,
   unterkunftVertragRepository, unterkunftZahlungRepository,
-  unterkunftRegelnRepository, unterkunftEntscheidungRepository, UNTERKUNFT_QK } from "../repository.js"; import { planFreigaben, sucheSichtbarFuer } from "../planFreigabe.js";
+  unterkunftRegelnRepository, unterkunftEntscheidungRepository, UNTERKUNFT_QK } from "../repository.js"; import { planFreigaben, sucheSichtbarFuer } from "../planFreigabe.js"; import { ortDesDossiers } from "../planFreigabe.js"; import { mitElBerechtigung } from "../elPrime.js"; import { unterkunftElMarkeRepository, UK_EL_MARKE_QK } from "../elMarke.js";
 // 01.10.2026 — `bettFuerBaustelle` remplace `maUnterkunftAm` NU : un lit
 // rattaché à un AUTRE chantier n'est pas un lit ici, et cet écran le prenait
 // pour tel (le dossier sortait en « Unterkunft vorhanden » sans comparaison).
@@ -83,7 +83,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   const qZ = useQuery({ queryKey: ["unterkunft", "zuordnungen"], queryFn: () => unterkunftZuordnungRepository.liste() });
   const qV = useQuery({ queryKey: ["unterkunft", "vertraege"], queryFn: () => unterkunftVertragRepository.liste() });
   const qZa = useQuery({ queryKey: ["unterkunft", "zahlungen"], queryFn: () => unterkunftZahlungRepository.liste() });
-  const qR = useQuery({ queryKey: ["unterkunft", "regeln"], queryFn: () => unterkunftRegelnRepository.lesen() }); const qEnt = useQuery({ queryKey: ["unterkunft", "entscheidungen"], queryFn: () => unterkunftEntscheidungRepository.liste() });
+  const qR = useQuery({ queryKey: ["unterkunft", "regeln"], queryFn: () => unterkunftRegelnRepository.lesen() }); const qEnt = useQuery({ queryKey: ["unterkunft", "entscheidungen"], queryFn: () => unterkunftEntscheidungRepository.liste() }); const qEl = useQuery({ queryKey: UK_EL_MARKE_QK, queryFn: () => unterkunftElMarkeRepository.liste() });
   const unterkuenfte = useMemo(() => qU.data || [], [qU.data]);
   const zuordnungen = useMemo(() => qZ.data || [], [qZ.data]);
   const vertraege = useMemo(() => qV.data || [], [qV.data]);
@@ -309,7 +309,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
         </div>}
 
       {alleGeladen && seg === "entscheidung" &&
-        <UnterkunftEntscheidung faelle={faelleMitVerbund} unterkuenfte={unterkuenfte}
+        <UnterkunftEntscheidung faelle={mitElBerechtigung(faelleMitVerbund, { marken: qEl.isSuccess ? qEl.data : null, dossiers: qEnt.isSuccess ? qEnt.data : null })} unterkuenfte={unterkuenfte}
           messen={messen} toast={toast} akteur={akteur} geladen={alleGeladen}
           mitarbeiterNamen={(mitarbeiter || []).map((m) => m && m.name).filter(Boolean)}
           baustellenNamen={(baustellen || []).map((b) => (typeof b === "string" ? b : b && (b.name || b.titel))).filter(Boolean)}
@@ -324,7 +324,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
           kraftstoffWerte={kraftstoffWerte} drole={drole} />}
       {alleGeladen && seg === "uebersicht" &&
         <UnterkunftUebersicht unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
-          vertraege={vertraege} zahlungen={zahlungen} regeln={regeln} baustellen={baustellen} sucheAufgaben={sucheSichtbarFuer(drole) && qEnt.isSuccess && Array.isArray(qEnt.data) ? planFreigaben({ entscheidungen: qEnt.data, tt }).aufgaben : []}
+          vertraege={vertraege} zahlungen={zahlungen} regeln={regeln} baustellen={baustellen} sucheAufgaben={sucheSichtbarFuer(drole) && qEnt.isSuccess && Array.isArray(qEnt.data) ? planFreigaben({ entscheidungen: qEnt.data, tt, ortVon: (e) => ortDesDossiers(e, { faelle, baustellenAdr }) }).aufgaben : []}
           // n°316 — le garde du n°266 est chez l'APPELANT : lui seul sait si
           // ses sources ont abouti. `isSuccess` et non `!isLoading` : une
           // requête en erreur ne charge plus non plus, et rendrait un balayage

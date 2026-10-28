@@ -21,14 +21,14 @@ import { funktionsCode, funktionsKuerzel, funktionsLabel } from "../../lib/funkt
 // pur (aucun magasin, aucun réseau).
 import { tt } from "../../i18n.js";
 // n°235 : UNE seule autorité sur « qu'est devenu ce jour » — celle du Nachweis.
-import { einTagEineKategorie } from "../lohn/nachweis.js";
+import { einTagEineKategorie } from "../lohn/nachweis.js"; const TAGE_PUFFER = new Map(); const mitternachtMs = (iso) => { const k = typeof iso === "string" ? iso : null; if (k !== null && TAGE_PUFFER.has(k)) return TAGE_PUFFER.get(k); const d = new Date(iso); let ms = null; if (!isNaN(d)) { d.setHours(0, 0, 0, 0); ms = d.getTime(); } if (k !== null) { if (TAGE_PUFFER.size >= 20000) TAGE_PUFFER.clear(); TAGE_PUFFER.set(k, ms); } return ms; };   // R3.3 P5b : profil Staging — tageBis 193 ms (maPlanbar ← la prévision du plan) : le minuit local d'une échéance déjà lue n'est plus recalculé
 
 // ---------- Jours restants avant une échéance (00:00 local) ----------
 export function tageBis(iso, now = new Date()) {
   if (!iso) return null;
-  const d = new Date(iso);
-  if (isNaN(d)) return null;
-  const d0 = new Date(d); d0.setHours(0, 0, 0, 0);
+  const d0ms = mitternachtMs(iso);
+  if (d0ms === null) return null;
+  const d0 = new Date(d0ms);
   const n0 = new Date(now); n0.setHours(0, 0, 0, 0);
   return Math.round((d0 - n0) / 86400000);
 }

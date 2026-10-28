@@ -14,14 +14,13 @@ import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { sGet } from "../../lib/storage.js";
 import { statistikRepository } from "./repository.js";
-import { monthKey } from "../../lib/dates.js";
 import { verwaltungRepository } from "../verwaltung/repository.js";
 import { fuhrparkRepository } from "../fuhrpark/repository.js";
 import { materialRepository } from "../material/repository.js";
 import { FUELREQ_KEY } from "../kraftstoff/repository.js";
 import { TANKBELEG_ZUORDNUNG_KEY } from "../ln/managementRepository.js";
 import {
-  abgeleiteteKosten, baustellenMitEchtemKraftstoff, lagerwert, herkunftsBilanz,
+  abgeleiteteKosten, baustellenMitEchtemKraftstoff, lagerwert, herkunftsBilanz, unterkunftHorizont,
 } from "./sammler.js";
 
 const LEER = { zuordnungen: {}, eigeneKosten: [], papierkorb: [], verwaltungKosten: [], fuhrparkKosten: [],
@@ -198,7 +197,10 @@ export function useStatistik() {
       // formations, pannes. Recalculées à chaque lecture, jamais recopiées.
       const abgeleitet = abgeleiteteKosten({
         material: mat, fuelreq, verwaltung: vw, fuhrpark: fp,
-        unterkunft: uk, bisMonat: monthKey(new Date()),
+        unterkunft: uk,
+        // R3.4 S2 : jusqu'au dernier mois qu'une Zuordnung ou un versement nomme.
+        bisMonat: unterkunftHorizont({ heute: new Date(), unterkunft: uk, zuordnungen: (ukZu && ukZu.zuordnungen) || [],
+          zahlungen: (ukZahl && ukZahl.zahlungen) || [] }),
         unterkunftZuordnungen: (ukZu && ukZu.zuordnungen) || [],
         unterkunftVertraege: (ukVer && ukVer.vertraege) || [],
         unterkunftZahlungen: (ukZahl && ukZahl.zahlungen) || [],
@@ -214,6 +216,8 @@ export function useStatistik() {
         papierkorb: st.papierkorb || [],
         verwaltungKosten,
         fuhrparkKosten,
+        // EXT-01 (28.10.2026) : ce qu'il faut pour répartir un coût de véhicule par ses jours planifiés (fuhrpark/kostenAnteil.js).
+        fahrzeugPlan: { fahrzeuge: fp.fahrzeuge || [], zuordnungen: fp.zuordnungen || [], anfragen: (fuelreq && fuelreq.anfragen) || [], mitarbeiter: (sd && sd.mitarbeiter) || [] },
         abgeleiteteKosten: abgeleitet,
         // Les chantiers dont on connaît le carburant RÉEL : pour eux,
         // l'estimation hebdomadaire doit se taire (sinon double compte).

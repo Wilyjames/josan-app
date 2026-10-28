@@ -41,7 +41,7 @@ import { sakraKanalMitglieder, istKanalRolle,
   kanalSichtFuerLeser } from "./kanal.js";
 import { kanalRepository, KANAL_QK, KANAL_TOPIC } from "./kanalRepository.js";
 import { subscribeBroadcast } from "../../data/broadcast.js";
-import { DROLE_LABEL, darfSchreiben } from "../../lib/roles.js";
+import { DROLE_LABEL, darfSchreiben } from "../../lib/roles.js"; import { rechnungZuordnenMitPlan, tagDerBox, schonZugeordnetAuf } from "./rechnungInsPlan.js";
 
 export function useSakraLn(data, name, { onSync } = {}) {
   const q = useQuery({
@@ -1061,6 +1061,13 @@ export function useLnManagement(data, week, wi, opts = {}) {
      *  sortait donc à chaque appel : aucune Rechnung n'a jamais propagé à un
      *  chantier frère. `anrs[0]` est la lecture directe de ce que le repli
      *  cassé cherchait en vain dans `tage`. */
+    // R34 · R1 — la semaine ÉCRITE redevient celle de l'écran (même règle que
+    // la file de sauvegarde d'App.jsx : `r.woche` est la base du geste suivant).
+    const wocheUebernehmen = (e, woche) => {
+      const { updateWeek: uw } = ref.current;
+      if (!uw || !woche) return;
+      uw(tagDerBox(e), (ww) => { Object.keys(ww).forEach((k) => { delete ww[k]; }); Object.assign(ww, JSON.parse(JSON.stringify(woche))); });
+    };
     const reAufGleicheBaustellen = (e) => {
       const anr = clean(e && (e.anrs || [])[0]);
       if (!anr || !e || !e.title) return { boxen: [], wochen: 0 };
@@ -1078,13 +1085,14 @@ export function useLnManagement(data, week, wi, opts = {}) {
       if (!nr) return;
       // BUGS-947 S158-4 (voir le bloc de `zeitraumAufAlleAnwenden`) : la porte
       // d'abord — `rechnungRepository.bestaetigen` refuse un mois clos.
+      // R34 · R1 — la Zuordnung ET le plan, attendus (rechnungInsPlan.js).
       try {
-        await rechnungRepository.bestaetigen({ key: e.key, nr, betrag: e.vorschlag.betrag, akteur: ref.current.akteur, baustelle: e.title, manuell: false });
+        wocheUebernehmen(e, (await rechnungZuordnenMitPlan({ e, nr, betrag: e.vorschlag.betrag, akteur: ref.current.akteur, manuell: false })).woche);
       } catch (err) {
         toast && toast(String((err && err.message) || err), "err");
+        zuordnungQ.refetch();
         return;
       }
-      setRechnung(e, nr, true);
       zuordnungQ.refetch();
       verlaufQ.refetch();
       const g = reAufGleicheBaustellen(e);
@@ -1128,13 +1136,14 @@ export function useLnManagement(data, week, wi, opts = {}) {
     const rechnungManuellZuordnen = async (e, nr, betrag = null) => {
       if (!nr) { toast && toast(tt("Bitte eine Rechnung wählen"), "warn"); return; }
       // BUGS-947 S158-4 : la porte d'abord, le plan ensuite.
+      // R34 · R1 — un clic : la Zuordnung ET le plan, attendus tous les deux.
       try {
-        await rechnungRepository.bestaetigen({ key: e.key, nr, betrag, akteur: ref.current.akteur, baustelle: e.title, manuell: true });
+        wocheUebernehmen(e, (await rechnungZuordnenMitPlan({ e, nr, betrag, akteur: ref.current.akteur, manuell: true })).woche);
       } catch (err) {
         toast && toast(String((err && err.message) || err), "err");
+        zuordnungQ.refetch();
         return;
       }
-      setRechnung(e, nr, true);
       zuordnungQ.refetch();
       verlaufQ.refetch();
       const gm = reAufGleicheBaustellen(e);
@@ -1282,6 +1291,8 @@ export function useLnManagement(data, week, wi, opts = {}) {
       rechnung: abgleich,
       // S66 : ce que la semaine affichée ne montre pas — les Vorschläge ailleurs.
       rechnungFremdeWochen,
+      // R34 · R2 : « liegt schon auf … » DÈS le choix ①, pas après le geste.
+      rechnungSchonAuf: (nr, titel) => schonZugeordnetAuf(data, rechnreg, nr, titel),
       rechnungBestaetigen, rechnungManuellZuordnen, rechnungAufheben, rechnungZeitraumZuordnen,
       rechnungAnrZuordnen,
       rechnungVorschlagAblehnen, rechnungVorschlagWiederherstellen,
@@ -1289,7 +1300,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // `alleWochenListe` (S154-4) : la liste de TOUTES les semaines, que le
     // panneau du §8.1 lit pour le Mehrerlöspotenzial.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [liste, alleWochenListe, boxen, qualitaet, tankbelege, verlaufQ.data, verlaufQ.isLoading, abgleich, rechnungFremdeWochen]);
+  }, [liste, alleWochenListe, boxen, qualitaet, tankbelege, verlaufQ.data, verlaufQ.isLoading, abgleich, rechnungFremdeWochen, rechnreg, data]);
 }
 
 // ============================================================

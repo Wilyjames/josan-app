@@ -120,6 +120,19 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
     const b = parseFloat(String(betrag).replace(",", "."));
     if (!(b >= 0)) { toast && toast(tt("Betrag angeben"), "warn"); return; }
     setBusy(true);
+    // R3.4 (Kraftstoff zu langsam) : ✓ dès que L'ÉCRITURE du Beleg a passé ;
+    // Zuordnung, cloches et Verlauf suivent sans retenir le bouton.
+    let quittiert = false;
+    const fertig = (r) => {
+      if (quittiert) return;
+      quittiert = true;
+      dateiIdsRef.current = null;
+      const diff = r && r.differenz != null ? r.differenz : belegDifferenz(b, anfrage.betragFreigegeben != null ? +anfrage.betragFreigegeben : anfrage.transaktion.betrag);
+      toast && toast(diff < 0
+        ? `${tt("Beleg gesendet")} — ${tt("Differenz")} ${euro(diff)} ${tt("wird deinem Konto belastet")}`
+        : tt("Beleg gesendet — danke!"));
+      setBusy(false);
+    };
     try {
       // Tous les tickets sont sauvés — le premier porte l'id historique,
       // les suivants voyagent dans dateiIds (multi-PDF du Bloc 4.2).
@@ -137,14 +150,10 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
         ocrNichtGelesen: ungelesen,
         baustellen: belegOpt.filter((o) => served.has(o.schichtId)),
         trajektReal: trajekt, kmStand, clientRequestId: ids[0] ? "beleg-" + ids[0] : null,   // 27.10.2026 (R3.2) : la clef de CET envoi (les ids des fichiers, gardés jusqu au succès) — un double clic ou un essai rejoué rend le Beleg déjà posé
-      });
-      dateiIdsRef.current = null;
-      const diff = r && r.differenz != null ? r.differenz : belegDifferenz(b, anfrage.betragFreigegeben != null ? +anfrage.betragFreigegeben : anfrage.transaktion.betrag);
-      toast && toast(diff < 0
-        ? `${tt("Beleg gesendet")} — ${tt("Differenz")} ${euro(diff)} ${tt("wird deinem Konto belastet")}`
-        : tt("Beleg gesendet — danke!"));
-    } catch (err) { toast && toast(err.message, "err"); }
-    setBusy(false);
+      }, { geschrieben: fertig });
+      fertig(r);
+    } catch (err) { if (quittiert) console.warn("[kraftstoff] nach dem Beleg", err); else toast && toast(err.message, "err"); }
+    if (!quittiert) setBusy(false);
   };
 
   return (

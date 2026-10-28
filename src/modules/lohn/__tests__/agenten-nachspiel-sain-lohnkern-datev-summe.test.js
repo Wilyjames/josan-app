@@ -244,7 +244,7 @@ describe("NACHSPIEL DATEV ①② · la journée de bureau, saisie et validée pa
     // (le Vormonat paraissait trop bas, et l'ecart annoncait un faux saut).
     // Ce qui est mesure ici ne change pas d'un iota : la porte du Lohn passe
     // par `kategorienAusDaten` et n'a AUCUNE source `buero`.
-    const debut = lb.indexOf("const kategorienJeMaFuer = useCallback(");
+    const debut = lb.indexOf("export function kategorienJeMaBauer(");
     const carteLohn = lb.slice(debut, lb.indexOf("berechneLohnMonat({", debut));
     expect(carteLohn).toContain("kategorienAusDaten(");
     expect(carteLohn, "la porte du Lohn n'a pas de source Büro").not.toContain("buero");

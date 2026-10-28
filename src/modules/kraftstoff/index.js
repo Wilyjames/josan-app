@@ -28,5 +28,5 @@ export { statusInfo, belegFehlt, gesamtKm, betragVorschlag, verbrauchFuer, ocrBe
   schichtKoordinaten, gegenstandsloseAnfragen, gegenstandslosIndex,
   // CLAUSE 305 — les deux sources que la file des décisions lisait et que
   // personne ne produisait : le menu portait un tiret permanent.
-  kraftstoffOffenZahl, belegeFehlenZahl } from "./logic.js";
+  kraftstoffOffenZahl, belegeFehlenZahl, adresseHinweis } from "./logic.js";
 export { erkenneBetrag } from "./ocr.js";

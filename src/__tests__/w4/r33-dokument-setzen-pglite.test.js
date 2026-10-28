@@ -127,6 +127,11 @@ describe("20261029160200 · dokument_setzen", () => {
     expect((await db.query("select public.kvs_dokumente($1, $2, 99, $3) r", [alt, neu, KEY])).rows[0].r.teil).toBe(false);
     await db.query("begin");
     await db.query("select set_config('josan.dokument_teil', 'dok-2', true), set_config('josan.dokument_teil_daten', $1, true)", [JSON.stringify(dok(2, { zustand: "gesendet" }))]);
+    // 27.10.2026 (R3.4, 20261029160410) : le signal porte aussi l'empreinte de la ligne écrite ;
+    // une ligne réécrite par un déclencheur AVANT (empreinte autre) ne prend pas le raccourci.
+    await db.query("select set_config('josan.dokument_teil_md5', md5($1), true)", [neu + " "]);
+    expect((await db.query("select public.kvs_dokumente($1, $2, 99, $3) r", [alt, neu, KEY])).rows[0].r.teil).toBe(false);
+    await db.query("select set_config('josan.dokument_teil_md5', md5($1), true)", [neu]);
     expect((await db.query("select public.kvs_dokumente($1, $2, 99, $3) r", [alt, neu, KEY])).rows[0].r).toMatchObject({ teil: true, geschrieben: 1 });
     await db.query("rollback");
   });

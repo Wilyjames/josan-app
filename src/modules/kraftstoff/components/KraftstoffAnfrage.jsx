@@ -484,8 +484,11 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
       // n°76 : départ ET arrivée — les deux se vérifient, toujours.
       const zuPruefen = [["start", entwurf.startAdresse, 2], ["ziel", entwurf.zielAdresse, 2]];
       (entwurf.umwege || []).forEach((u, i) => zuPruefen.push([`umweg${i}`, u.adresse, 3]));
-      for (const [key, adr, schrittNr] of zuPruefen) {
-        const r = await adressePruefen(adr);
+      // R3.4 (Kraftstoff zu langsam) : les adresses se vérifient ENSEMBLE ;
+      // le verdict se lit toujours dans l'ordre (départ, arrivée, Umwege).
+      const geprueft = await Promise.all(zuPruefen.map(([, adr]) => adressePruefen(adr)));
+      for (const [i, [key, adr, schrittNr]] of zuPruefen.entries()) {
+        const r = geprueft[i];
         setAdressStatus((s) => ({ ...s, [key]: r.status }));
         if (r.status !== "geprueft") {
           setFehler(`${tt("Adresse nicht gefunden oder unvollständig")}: „${clean(adr) || "—"}“ — ${tt("bitte eine exakte, echte deutsche Adresse angeben.")}`);
@@ -496,6 +499,25 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
         }
       }
     }
+    // R3.4 (Kraftstoff zu langsam) : l'écran confirme dès que L'ÉCRITURE de
+    // la demande a passé (`geschrieben`, rendu par le magasin juste après
+    // `sSet`) — la cloche à la Disposition et la ligne du Verlauf suivent
+    // sans retenir le bouton. Un refus AVANT l'écriture garde le brouillon
+    // entier et dit son motif, comme avant ; une panne APRÈS (cloche,
+    // Verlauf) ne défait pas une demande déjà enregistrée.
+    let quittiert = false;
+    const fertig = () => {
+      if (quittiert) return;
+      quittiert = true;
+      try { localStorage.removeItem(entwurfKey(maId)); } catch { /* ok */ }
+      // La clef ne se rejoue pas : la demande est partie, le brouillon suivant
+      // est une AUTRE intention et reçoit la sienne.
+      setEntwurf(mitClientRequestId({ ...LEERER_ENTWURF, startAdresse: (me && me.start) || "" }));
+      setDateien([]); setSchritt(1);
+      toast && toast(tt("Anfrage gesendet — die Disposition prüft"));
+      setBusy(false);
+      onFertig && onFertig();
+    };
     try {
       // n°139 : même contrat que `belegEinreichen` — `dateiId` reste le
       // PREMIER (tout ce qui le lit déjà continue de marcher), `dateiIds`
@@ -544,14 +566,8 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
         dateiId, dateiIds,
         dateiName: (dateien[0] && dateien[0].name) || null,
         dateiNamen: dateien.map((d) => d.name),
-      });
-      try { localStorage.removeItem(entwurfKey(maId)); } catch { /* ok */ }
-      // La clef ne se rejoue pas : la demande est partie, le brouillon suivant
-      // est une AUTRE intention et reçoit la sienne.
-      setEntwurf(mitClientRequestId({ ...LEERER_ENTWURF, startAdresse: (me && me.start) || "" }));
-      setDateien([]); setSchritt(1);
-      toast && toast(tt("Anfrage gesendet — die Disposition prüft"));
-      onFertig && onFertig();
+      }, { geschrieben: fertig });
+      fertig();
     // n°245 : le magasin refuse désormais lui aussi (Schicht annulée / non
     // confirmée) et il refuse EN ALLEMAND. Ce toast était le seul de l'écran
     // à ne pas passer par `tt` — un Mitarbeiter polonais y lisait le refus
@@ -561,8 +577,12 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     // Mitarbeiter ne savait plus pourquoi rien n etait parti. Le motif reste
     // ecrit dans la ligne d erreur (`.errbox`, traduite par tt au rendu),
     // comme les controles locaux le font deja.
-    } catch (err) { toast && toast(tt(err.message), "err"); setFehler(String(err && err.message || err || "")); }
-    setBusy(false);
+    } catch (err) {
+      // après la confirmation (cloche, Verlauf) : la demande est enregistrée, rien à défaire
+      if (!quittiert) { toast && toast(tt(err.message), "err"); setFehler(String(err && err.message || err || "")); }
+      else console.warn("[kraftstoff] nach dem Senden", err);
+    }
+    if (!quittiert) setBusy(false);
   };
 
   // ② pré-rempli depuis le profil au premier passage.

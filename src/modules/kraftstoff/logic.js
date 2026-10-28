@@ -492,6 +492,16 @@ export function adresseGenau(s) {
     && /\b\d{5}\b\s+[A-Za-zÄÖÜäöüß]/.test(t);
 }
 
+/** R34 · U1 — le MÊME juge, dit au Kasten sans bloquer. « Mannheim
+ *  Hauptbahnhof » passait au Kasten sans un mot, puis la demande de carburant
+ *  la refusait. Rend "" quand l'adresse est vide ou genau. */
+export function adresseHinweis(s) {
+  const t = clean(s);
+  if (!t || adresseGenau(t)) return "";
+  const hatZahl = /\d/.test(t.split(/\b\d{5}\b/)[0] || "") || /\d/.test(t.split(",")[0] || "");
+  return hatZahl ? "Adresse unvollständig (Ort fehlt)" : "Adresse unvollständig (Straße fehlt)";
+}
+
 // n°76 — l'adresse d'EXEMPLE du refus. C'est une DONNÉE, pas une phrase : une
 // adresse allemande reste allemande dans les six langues, donc elle vit à côté
 // de la phrase traduite et non dedans.
@@ -1003,7 +1013,7 @@ export function berichtAggregat(anfragen, periode = "woche") {
   const summe = { baustellen: leererVolet(), besonderheiten: leererVolet() };
   for (const a of anfragen || []) {
     if (!a || a.status === "abgelehnt") continue;
-    const key = periodenKey(a.createdAt, periode);
+    const key = periodenKey(anfrageZeitpunkt(a), periode);   // R3.4 K2 : le jour de la Schicht
     if (!key) continue;
     if (!map.has(key))
       map.set(key, { key, label: periodenLabel(key, periode),
@@ -1080,7 +1090,7 @@ export function genehmigteDesMonats(anfragen = [], monat = "") {
   const m = clean(monat);
   if (!m) return [];
   return (anfragen || []).filter((a) => a && istGenehmigt(a.status)
-    && periodenKey(a.createdAt, "monat") === m);
+    && periodenKey(anfrageZeitpunkt(a), "monat") === m);   // R3.4 K2 : même coupe que `berichtAggregat`, au jour de la Schicht
 }
 
 /** Anfragen genehmigt liées à une Schicht — par schichtId, optionnellement
@@ -1119,6 +1129,47 @@ export function schichtTag(schichtId) {
   return Number.isInteger(d) && d >= 0 && d <= 6 ? d : null;
 }
 
+// ------------------------------------------------------------
+//  R3.4 · K2 (Écran-tester, 27.10.2026) — LE JOUR D'UNE DEMANDE EST CELUI DE
+//  SA SCHICHT. Une demande déposée le 27.10 pour la Schicht du 03.11 se
+//  rangeait en KW44 / octobre (le jour du DÉPÔT) au lieu de KW45 / novembre.
+//  La Schicht se lit d'abord dans son id (`${week.tag}_${bi}_${d}_${pi}`, le
+//  week.tag « JJ.MM-JJ.MM.AA » nomme lundi et dimanche), puis dans
+//  `schichtInfo.datum` (ISO ou « JJ.MM.AA[AA] ») ; sans Schicht — une
+//  Besonderheit — le jour du dépôt reste le seul fait.
+//  Rendu : une date ISO à midi (aucun fuseau ne la fait changer de jour), à
+//  passer telle quelle à `periodenKey` ; `null` si rien n'est daté.
+// ------------------------------------------------------------
+const p2z = (n) => String(n).padStart(2, "0");
+function schichtTagAusId(schichtId) {
+  const teile = String(schichtId || "").split("_");
+  if (teile.length < 4) return null;
+  const d = schichtTag(schichtId);
+  const m = teile.slice(0, teile.length - 3).join("_").match(/^(\d{1,2})\.(\d{1,2})-(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})$/);
+  if (d == null || !m) return null;
+  const jahrSo = m[5].length === 2 ? 2000 + +m[5] : +m[5];
+  const jahrMo = +m[2] > +m[4] ? jahrSo - 1 : jahrSo;   // semaine à cheval sur l'an
+  const t = new Date(Date.UTC(jahrMo, +m[2] - 1, +m[1] + d, 12));
+  return isNaN(t) ? null : t.toISOString().slice(0, 10);
+}
+function tagAusText(roh) {
+  const s = String(roh || "").trim();
+  let m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+  m = s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})(?!\d)/);
+  if (!m) return null;
+  const jahr = m[3].length === 2 ? 2000 + +m[3] : +m[3];
+  return `${jahr}-${p2z(m[2])}-${p2z(m[1])}`;
+}
+export function anfrageZeitpunkt(a) {
+  if (!a) return null;
+  if (!a.besonderheit) {
+    const t = schichtTagAusId(a.schichtId) || tagAusText(a.schichtInfo && a.schichtInfo.datum);
+    if (t) return t + "T12:00:00";
+  }
+  return a.createdAt || null;
+}
+
 /** Volet BESONDERE FAHRTEN (Wortlaut a) : Anfragen genehmigt SANS Schicht
  *  de la semaine ISO de `ankerIso` — plus récentes d'abord. */
 export function besondereFahrten(anfragen, ankerIso) {
@@ -1134,7 +1185,7 @@ export function besondereFahrten(anfragen, ankerIso) {
  *  « Fahrten » avec Start-/Endpunkte & Umwege réels. */
 export function anfragenImZeitraum(anfragen, periode, key) {
   return (anfragen || [])
-    .filter((a) => a.status !== "abgelehnt" && periodenKey(a.createdAt, periode) === key)
+    .filter((a) => a.status !== "abgelehnt" && periodenKey(anfrageZeitpunkt(a), periode) === key)   // R3.4 K2
     .sort((a, b) => String(a.createdAt || "").localeCompare(String(b.createdAt || "")));
 }
 
@@ -1408,10 +1459,14 @@ export function tankbelegeLeitstand({ anfragen = [], zuordnung = {}, kaesten = [
     const z = (zuordnung || {})[b.id] || null;
     const auto = tankbelegAutoBaustelle(a, kaesten);
     let status, baustelleKey, baustelle;
-    const zz = zuordnungZiele(z);
+    // R3.4 K3 : une proposition de la MACHINE (`automatisch`, pas encore
+    // libérée) n'est pas « manuell zugeordnet » — personne n'a fait le geste.
+    const zz = z && z.automatisch && !istZuordnungFreigegeben(z) ? [] : zuordnungZiele(z);
+    const vorschlag = zz.length ? null : (zuordnungZiele(z)[0] || null);
     if (zz.length) { status = "manuell"; baustelleKey = zz[0].baustelleKey;
       baustelle = zz.length > 1 ? zz.map((t) => t.baustelle || t.baustelleKey).join(" + ") : (zz[0].baustelle || ""); }
     else if (auto) { status = "auto"; baustelleKey = auto.key; baustelle = auto.baustelle; }
+    else if (vorschlag) { status = "auto"; baustelleKey = vorschlag.baustelleKey; baustelle = vorschlag.baustelle || ""; }
     else if (a.besonderheit) { status = "pauschal"; baustelleKey = null; baustelle = ""; }
     else { status = "offen"; baustelleKey = null; baustelle = ""; }
     out.push({
@@ -1426,7 +1481,9 @@ export function tankbelegeLeitstand({ anfragen = [], zuordnung = {}, kaesten = [
       note: z ? (z.note || "") : "",
       // Wortlaut 24.07 : la Zuordnung affiche QUI l'a faite et QUAND.
       herkunft: herkunftText(z),
-      autoKey: auto ? auto.key : null, autoBaustelle: auto ? auto.baustelle : "",
+      autoKey: auto ? auto.key : (vorschlag ? vorschlag.baustelleKey : null), autoBaustelle: auto ? auto.baustelle : (vorschlag ? vorschlag.baustelle || "" : ""),
+      datum: anfrageZeitpunkt(a),   // R3.4 K2 : le jour de la Schicht, pas celui du dépôt
+      automatisch: status === "manuell" && !!z && z.modus === "automatisch",   // R3.4 K3 : rangée sans geste humain (dépôt qui reprend les Baustellen de la demande)
       status, baustelleKey, baustelle,
       createdAt: b.createdAt || a.createdAt || "",
     });

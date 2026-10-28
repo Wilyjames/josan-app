@@ -77,7 +77,10 @@ describe("R15 · le socle de la mesure (le bord existe vraiment)", () => {
     expect(src, "la coupe sur le TEXTE de l horodatage n existe plus")
       .not.toMatch(/String\(a\.createdAt \|\| ""\)\.slice\(0, 7\) === m/);
     expect(src, "genehmigteDesMonats passe par la cle de berichtAggregat")
-      .toMatch(/periodenKey\(a\.createdAt, "monat"\) === m/);
+      // R3.4 K2 (27.10.2026) : la clé commune lit désormais le jour de la
+      // SCHICHT (`anfrageZeitpunkt`, repli sur `createdAt`) — même fonction
+      // des deux côtés, la promesse tient.
+      .toMatch(/periodenKey\(anfrageZeitpunkt\(a\), "monat"\) === m/);
     // BUGS-947 · periodenKey (16.10.2026, releve du lot L06) — LA FORME A
     // CHANGE, L INTENTION EST RENFORCEE. Cette clause visait au mot la coupe
     // sur la date LOCALE, et l en-tete de ce banc explique pourquoi : la
