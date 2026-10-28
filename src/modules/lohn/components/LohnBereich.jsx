@@ -492,7 +492,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // §8.2 — ce que le Prüfassistent doit savoir en plus du calcul : les
   // Vorschüsse approuvés et pas encore coupés, les retenues carburant
   // encore ouvertes, et le brut du mois PRÉCÉDENT pour l'écart.
-  const vorQ = useQuery(Q_SONSTIGE);
+  const vorQ = useQuery({ queryKey: ["sonstige_antraege", "pruef"],
+    queryFn: () => sonstigeAntraegeRepository.uebersicht() });   // = Q_SONSTIGE (préchargé) ; écrit en clair pour la carte Echtzeit (scripts/echtzeit-karte.mjs)
   const vorschuesseOffen = useMemo(() => (((vorQ.data || {}).antraege) || [])
     .filter((a) => a.typ === "vorschuss" && a.status === "genehmigt"), [vorQ.data]);
   // Les retenues carburant passent par leur propre hook — même source que

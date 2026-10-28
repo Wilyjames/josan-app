@@ -21,6 +21,7 @@
 //  (vieux navigateur, banc), tout est posé comme avant.
 // ============================================================
 import { useEffect, useRef, useState } from "react";
+import { sichtbarWurzel } from "./sichtbarWurzel.js";
 
 let druckt = false;
 const aufrufe = new Set();
@@ -36,11 +37,7 @@ const WURZEL = new WeakMap();
 function scrollWurzel(el) {
   const tb = el && el.parentElement;
   if (tb && WURZEL.has(tb)) return WURZEL.get(tb);
-  let w = null;
-  for (let p = tb; p; p = p.parentElement) {
-    const s = typeof getComputedStyle === "function" ? getComputedStyle(p) : null;
-    if (s && /(auto|scroll)/.test(s.overflowY) && p.scrollHeight > p.clientHeight) { w = p; break; }
-  }
+  const w = sichtbarWurzel(tb);   // R3.4 : <html>/<body> qui défile = la fenêtre (sichtbarWurzel.js)
   if (tb) WURZEL.set(tb, w);
   return w;
 }

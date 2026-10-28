@@ -14,6 +14,7 @@
 //  IntersectionObserver (bancs jsdom), tout est posé d'emblée.
 // ============================================================
 import { useEffect, useRef, useState } from "react";
+import { sichtbarWurzel } from "./sichtbarWurzel.js";
 
 let druckt = false;
 const aufrufe = new Set();
@@ -21,24 +22,10 @@ if (typeof window !== "undefined" && typeof window.addEventListener === "functio
   window.addEventListener("beforeprint", () => { druckt = true; for (const f of [...aufrufe]) f(); });
 }
 
-/** Le premier ancêtre qui défile verticalement (la page), ou null (la fenêtre).
- *  Mesuré : la page défile par `<html>` ; un observateur dont la racine est
- *  `<html>` compare au DOCUMENT entier (28 000 px), pas à l'écran — tout
- *  « approchait » d'un coup. Le défileur du document vaut donc la fenêtre. */
-function seitenWurzel(el) {
-  const doc = typeof document !== "undefined" ? document : null;
-  for (let p = el && el.parentElement; p; p = p.parentElement) {
-    if (doc && (p === doc.documentElement || p === doc.body || p === doc.scrollingElement)) return null;
-    const s = typeof getComputedStyle === "function" ? getComputedStyle(p) : null;
-    if (s && /(auto|scroll)/.test(s.overflowY) && p.scrollHeight > p.clientHeight) return p;
-  }
-  return null;
-}
-
 /** Un observateur partagé par racine et marge. */
 const BEOBACHTER = new Map();
 function beobachten(el, vorlauf, auf) {
-  const wurzel = seitenWurzel(el);
+  const wurzel = sichtbarWurzel(el && el.parentElement);
   let proWurzel = BEOBACHTER.get(wurzel);
   if (!proWurzel) { proWurzel = new Map(); BEOBACHTER.set(wurzel, proWurzel); }
   let b = proWurzel.get(vorlauf);
