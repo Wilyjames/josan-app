@@ -41,7 +41,9 @@ const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ?
 const flag = (n) => process.argv.includes("--" + n);
 const WAECHTER = flag("waechter");
 const RTT = Number(arg("rtt", WAECHTER ? 20 : 250));
-const BLOCK = process.argv.includes("--blockieren") || WAECHTER;
+// R3.5.4 (EXT-25, « Lesen schreibt nie ») : `--durchlassen` — im Wächter die Schreibungen AUSFÜHREN statt sperren
+// (wie der Prod-Sweep 3.5.3 sie sah : ein gelungener Dépôt zieht seinen Verlauf nach) ; gezählt wird gleich.
+const BLOCK = (process.argv.includes("--blockieren") || WAECHTER) && !process.argv.includes("--durchlassen");
 const GEO_FALSCH = process.argv.includes("--geo");   // R3.5 : Geodienste antworten (ERFUNDEN)
 let geoFragen = 0;
 const RUNDGANG = flag("rundgang") || WAECHTER;
@@ -305,6 +307,16 @@ if (arg("vorlauf", "master") !== "nein") {
   const v = await messen(arg("vorlauf", "master"), { blockieren: false, vorlauf: true });   // der Vorlauf trägt die Einmal-Nachzüge: nie gesperrt
   console.error(`[vorlauf] ${v.rolle}: Menü ${v.menue_ms} ms, ${v.schreib_ohne_aktion} Schreibvorgänge (Einmal-Nachzüge): ${v.schreib.join(", ")}`);
   VORLAUF = v;
+}
+// R3.5.4 (EXT-25) : `--lohnkosten-veraltet` — nach dem Vorlauf trägt state:lohnkosten für jede Periode ein
+// ÄLTERES Aggregat (wie Prod : seit dem letzten Dépôt kamen Stunden dazu). Das Öffnen der Rentabilität
+// fände es « verändert » ; ohne Geste darf es trotzdem nichts schreiben.
+if (flag("lohnkosten-veraltet")) {
+  const r = (await db.query(`select value from public.app_state where key = 'state:lohnkosten'`)).rows[0];
+  const alt = r ? (typeof r.value === "string" ? JSON.parse(r.value) : r.value) : {};
+  const veraltet = Object.fromEntries(Object.entries(alt || {}).map(([p, ag]) => [p, { ...Object.fromEntries(Object.entries(ag || {}).map(([k, v]) => [k, Number.isFinite(v) ? v - 100 : v])), _ts: "2026-10-01T00:00:00.000Z" }]));
+  await db.query(`update public.app_state set value = $1, version = version + 1 where key = 'state:lohnkosten'`, [JSON.stringify(veraltet)]);
+  console.error(`[lohnkosten-veraltet] ${Object.keys(veraltet).length} Perioden zurückgesetzt`);
 }
 const ergebnisse = [];
 // R3.4 · Koordinator : im Wächter zählt der Vorlauf mit — nur die benannte Ausnahme
