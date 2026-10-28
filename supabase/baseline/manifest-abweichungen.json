@@ -1882,6 +1882,10 @@
       "tabelle:app_state_listen_wache",
       "trigger:app_state.trg_19_app_state_listen_wache"
     ],
+    "20261030311000": [
+      "funktion:sd_fiche_nur_einsatzbereich(p_ref text, f jsonb)",
+      "koerper:sd_fiche_nur_einsatzbereich(p_ref text, f jsonb)"
+    ],
     "20261030310000": [
       "funktion:stammdaten_buero_zeilen_nachziehen(p_refs text[])",
       "koerper:stammdaten_buero_zeilen_nachziehen(p_refs text[])"
