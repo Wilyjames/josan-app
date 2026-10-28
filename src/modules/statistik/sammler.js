@@ -31,7 +31,7 @@
 // ============================================================
 import { clean } from "../../lib/format.js"; import { berlinTag } from "../../lib/dates.js";
 import { artikelStand } from "../material/logic.js";
-import { istGenehmigt, betragDerAnfrage, zuordnungZieleFreigegeben } from "../kraftstoff/logic.js";
+import { istGenehmigt, betragDerAnfrage, zuordnungZieleFreigegeben, anfrageZeitpunkt } from "../kraftstoff/logic.js";
 import { monateVon as unterkunftMonate, aufteilungJeBaustelle, sollKostenMonat } from "../unterkunft/logic.js";
 
 const zahl = (x) => (x == null || x === "" || isNaN(+x) ? 0 : +x);
@@ -316,9 +316,12 @@ export function kostenAusKraftstoff(fuelreq = {}, { tankbelegZuordnung = {} } = 
       vorschuss,
       belegBetrag: kontrolliert,
       belegDifferenz: differenz,
-      datum: tag(a.createdAt),
+      datum: tag(anfrageZeitpunkt(a)),   // R3.4 K2 : le jour de la SCHICHT (sinon du dépôt), jamais celui de l'envoi
       // Sans chantier identifié, la dépense est pauschale (Wortlaut §64).
       baustelle,
+      // R3.4 S3 : le chantier est décidé À LA SOURCE (Zuordnung du Tankbeleg libérée, sinon la Schicht de la
+      // demande) — la Kosten-Zuordnung le dit « automatisch zugeordnet » au lieu d'un « Vorschlag offen ».
+      zuordnung: baustelle ? "automatisch" : null,
       anr: clean(a.anr) || null,
       quelle: "kraftstoff_anfrage", quelleId: a.id,
       erstelltRolle: "kraftstoff", eigen: false, abgeleitet: true,
@@ -337,8 +340,9 @@ export function kostenAusKraftstoff(fuelreq = {}, { tankbelegZuordnung = {} } = 
       belegDifferenz: differenz,
       // LE JOUR DU CONTRÔLE, jamais celui de l'Anfrage : c'est toute la
       // décision 33.
-      datum: pruefTag(a.id) || tag(a.createdAt),
+      datum: pruefTag(a.id) || tag(anfrageZeitpunkt(a)),
       baustelle,
+      zuordnung: baustelle ? "automatisch" : null,   // R3.4 S3
       anr: clean(a.anr) || null,
       quelle: "kraftstoff_belegdifferenz", quelleId: a.id,
       erstelltRolle: "kraftstoff", eigen: false, abgeleitet: true,

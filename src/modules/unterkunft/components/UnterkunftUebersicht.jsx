@@ -779,7 +779,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
               </div>))}
           </div>
         </section>}
-      <SucheAufgabenTafel aufgaben={sucheAufgaben} />{/* A15 ② — les taches viennent en PROPS : cet ecran est pur, le cockpit lit */}
+      <SucheAufgabenTafel aufgaben={sucheAufgaben} haeuser={unterkuenfte} akteur={akteur} drole={drole} toast={toast} />{/* A15 ② — les taches viennent en PROPS : cet ecran est pur, le cockpit lit */}
       {/* 05.09.2026, langue de design §7 — L'ETAT VIDE A UNE FORME. Un parc
           sans maison rendait une page blanche avec une phrase grise au milieu.
           `.empty` (bord tirete, icone, texte centre) dit « il n'y a rien

@@ -204,6 +204,9 @@ const DYNAMISCHE_STELLEN = [
   // 01.10.2026 · L6 — regardé à la main : `platteLesen`, `platteSchreiben` et
   // `platteLoeschen` ne reçoivent que les trois clés UNTERWEGS_* de
   // lib/geraete-schluessel.js, toutes sous le préfixe admis « unterwegs: ».
+  // 27.10.2026 (R34 · B5) : « Uhrzeit geändert » déjà vu, une marque par
+  //  changement (Schicht + nouvelle heure) sous « josan:bestaetigung: » — lu, sain.
+  "modules/bestaetigung/components/SchichtBestaetigung.jsx  marke.schluessel",
   "modules/diagnose/components/DiagnoseView.jsx  k",
   // 16.10.2026 (BUGS-947, L07) : la marque « lu » du fil d une transaction,
   //  par personne et par transaction, dans le localStorage — lu, sain.

@@ -58,13 +58,13 @@ export function useKraftstoff(me) {
         refresh();
         return r;
       },
-      einreichen: async (anfrage) => {
-        const r = await kraftstoffRepository.einreichen({ ...anfrage, maId });
+      einreichen: async (anfrage, opt) => {   // R3.4 : `opt.geschrieben` — l'écran confirme dès l'écriture
+        const r = await kraftstoffRepository.einreichen({ ...anfrage, maId }, mitRelesen(opt, refresh));
         refresh();
         return r;
       },
-      belegEinreichen: async (args) => {
-        const r = await kraftstoffRepository.belegEinreichen({ ...args, maId });
+      belegEinreichen: async (args, opt) => {   // R3.4 : même contrat que `einreichen`
+        const r = await kraftstoffRepository.belegEinreichen({ ...args, maId, geschrieben: mitRelesen(opt, refresh).geschrieben });
         refresh();
         return r;
       },
@@ -99,7 +99,7 @@ export function useKraftstoff(me) {
   }, [maId, maName, q.data, q.isLoading]);
 }
 
-export function useFahrzeuge() {
+function mitRelesen(opt, refresh) { const g = opt && opt.geschrieben; return { ...opt, geschrieben: (w) => { refresh(); if (typeof g === "function") g(w); } }; } export function useFahrzeuge() {   // R3.4 (mitRelesen) : la relecture part dès l'écriture, en fond
   const q = useQuery({
     queryKey: ["kraftstoff", "fahrzeuge"],
     queryFn: () => kraftstoffRepository.fahrzeuge(),
@@ -204,8 +204,8 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       konten: daten.konten,
       chats: daten.chats,
       refresh,
-      annehmen: entscheidung((a) => kraftstoffRepository.annehmen(a)),
-      ablehnen: entscheidung((a) => kraftstoffRepository.ablehnen(a)),
+      annehmen: entscheidung((a) => kraftstoffRepository.annehmen({ ...a, geschrieben: mitRelesen(a, refresh).geschrieben })),   // R3.4 : `geschrieben` voyage dans les arguments ; la relecture part à l'écriture
+      ablehnen: entscheidung((a) => kraftstoffRepository.ablehnen({ ...a, geschrieben: mitRelesen(a, refresh).geschrieben })),
       schreibRechte,
       // « Wieder öffnen » et « Korrigieren » sur la carte TRANCHÉE (Wilfrid,
       // 04.09) — la porte de retour que le module n'avait pas.

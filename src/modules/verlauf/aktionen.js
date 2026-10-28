@@ -938,7 +938,7 @@ export const AKTION_LABEL = {
   ablehnung_aufgehoben: "Ablehnung aufgehoben",
   anfrage_wieder_geoeffnet: "Anfrage wieder geöffnet",
   ausgabe_fehlschlag_aufgehoben: "Fehlschlag der Ausgabe aufgehoben",
-  belegung_wieder_geoeffnet: "Belegung wieder geöffnet",
+  belegung_wieder_geoeffnet: "Belegung wieder geöffnet", aufenthalt_entfernt: "Aufenthalt entfernt",
   bestaetigung_aufgehoben: "Bestätigung aufgehoben",
   bewertung_geloescht: "Bewertung gelöscht",
   buero_pruefung_aufgehoben: "Büroprüfung aufgehoben",
