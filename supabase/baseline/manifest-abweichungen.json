@@ -1495,6 +1495,11 @@
     "20261029160420": [
       "koerper:app_state_ma_dokumente(p_alt jsonb, p_neu jsonb, p_id text, p_name text)"
     ],
+    "20261029160500": [
+      "funktion:kvs_dokumente_aenderungen(p_alt text, p_neu text)",
+      "koerper:kvs_dokumente_aenderungen(p_alt text, p_neu text)",
+      "koerper:kvs_dokumente(p_alt text, p_neu text, p_version bigint, p_key text)"
+    ],
     "20261029160200": [
       "funktion:dokument_setzen(p_key text, p_dok text, p_version bigint)",
       "koerper:dokument_setzen(p_key text, p_dok text, p_version bigint)",
