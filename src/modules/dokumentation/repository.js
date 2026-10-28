@@ -791,8 +791,10 @@ LESER.statistik = async (spanne, { jetzt = new Date() } = {}) => {
       // l'autorite : un mois deja chiffre n'en recoit aucune position de plus.
       mitarbeiter: sd.mitarbeiter || [], unterkunftZuordnungen: leer(ukZu && ukZu.zuordnungen), unterkunftVertraege: leer(ukVer && ukVer.vertraege), unterkunftZahlungen: leer(ukZahl && ukZahl.zahlungen), tankbelegZuordnung: tbZu || {} }),
     ...kostenAusFuhrpark(fp || {}), ...leer(u && u.kostenPositionen), ...leer(stat && stat.eigeneKosten)];
+  const { fahrzeugKostenAnteilig } = await import("../fuhrpark/kostenAnteil.js"); const { wirkungFuer, kostenmodell } = await import("../statistik/logic.js");   // EXT-01 (28.10.2026) : la même répartition que l'écran (firmenkosten.js)
   const rent = rentabilitaetJeBaustelle({ einsaetze: geld.all, lohnBy: geld.lohnBy, fuelBy: {}, erloes: geld.erloes, lohnTeile: geld.lohnTeileBy,
-    kostenPositionen, decisions: (stat && stat.zuordnungen) || {}, periode: spanne.art === "woche" ? "woche" : spanne.art, ankerIso: spanne.von, einstellungen: stat && stat.einstellungen });
+    kostenPositionen: fahrzeugKostenAnteilig(kostenPositionen, { fahrzeuge: leer(fp && fp.fahrzeuge), zuordnungen: leer(fp && fp.zuordnungen), anfragen: leer(fuelreq && fuelreq.anfragen), mitarbeiter: sd.mitarbeiter || [], einsaetze: geld.all },
+      { decisions: (stat && stat.zuordnungen) || {}, ausnehmen: (kp) => wirkungFuer(kp, kostenmodell(stat && stat.einstellungen)) === "nicht_umlegen" }), decisions: (stat && stat.zuordnungen) || {}, periode: spanne.art === "woche" ? "woche" : spanne.art, ankerIso: spanne.von, einstellungen: stat && stat.einstellungen });
   let kostenListe;
   try { kostenListe = kostenZuordnungListe({ kostenPositionen, decisions: (stat && stat.zuordnungen) || {}, einstellungen: stat && stat.einstellungen, baustellen: (rent.zeilen || []).map((z) => z.baustelle) }); } catch { kostenListe = []; }
   let entscheidungen, regeln;

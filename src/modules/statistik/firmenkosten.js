@@ -27,7 +27,8 @@ import { mindestAusGeld } from "../lohn/logic.js";
 import { kategorienAusDaten } from "../lohn/nachweis.js";
 import { bueroLohnMonat } from "../lohn/buero.js";
 import { kategorienLohn, lohnStamm, geldLinie } from "../../lib/lohn.js";
-import { inPeriode, rentabilitaetJeBaustelle, expandRecurring, kostenHorizont } from "./logic.js";
+import { inPeriode, rentabilitaetJeBaustelle, expandRecurring, kostenHorizont, wirkungFuer, kostenmodell } from "./logic.js";
+import { fahrzeugKostenAnteilig } from "../fuhrpark/kostenAnteil.js";
 import { buildGeld } from "../../lib/geld.js"; import { mitLohnkosten } from "./lohnkosten.js";
 
 export const FIRMEN_SEAUE = ["mindest", "kategorien", "buero", "gemeinkosten", "offen"];
@@ -148,7 +149,8 @@ export function rentabilitaetGesamt({ geld, st, besondereKosten = 0, periode, an
     // PAIE : par ligne de Lohnart, par mois (n°230).
     lohnTeile: geld.lohnTeileBy,
     // 27.10.2026 R3.3 (Etappe 2, Punkt 5) : dépliées jusqu'au horizon affiché, pas 60 mois.
-    kostenPositionen: expandRecurring((st && st.alleKosten) || [], { bis: kostenHorizont(periode, anker) }), decisions: (st && st.zuordnungen) || {},
+    // EXT-01 · 28.10.2026 (Inhaber-Entscheid) : les coûts d'un véhicule vont aux chantiers de ses jours planifiés (fuhrpark/kostenAnteil.js).
+    kostenPositionen: fahrzeugKostenAnteilig(expandRecurring((st && st.alleKosten) || [], { bis: kostenHorizont(periode, anker) }), { ...((st && st.fahrzeugPlan) || {}), einsaetze: geld.all }, { decisions: (st && st.zuordnungen) || {}, ausnehmen: (kp) => wirkungFuer(kp, kostenmodell(st && st.einstellungen)) === "nicht_umlegen" }), decisions: (st && st.zuordnungen) || {},
     // Le modèle réglé décide de la répartition (Wortlaut 25.07, 26-27).
     einstellungen: st && st.einstellungen,
     // Là où le carburant RÉEL est connu, l'estimation se tait (25.07) :
