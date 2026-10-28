@@ -1514,7 +1514,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // Bloc 4 (mission 48) : « Ne charge pas toutes les années en une seule
     // fois » — la FENÊTRE récente d'abord (peinture rapide), le reste du
     // plan s'hydrate en arrière-plan par vagues, dans l'ordre de l'index.
-    const fenster=wochenFenster(idx||[]);const vorab=bootVorab({sd:()=>stammdatenLesen(),mig:()=>(brettMigrationErlaubt(verlaufAkteur())?anschlaegeRepository.migriereVomLegacy():Promise.resolve({migriert:0})).catch(e=>{console.warn("[anschlaege] Migration",e);}),lohn:()=>Promise.all([sGet(LOHN_KONFIG_KEY,{}),sGet(LOHN_KONDITIONEN_KEY,[])]),zust:()=>bootZustandLesen(sGetViele)});   // R3.3 P1 : zust = la vague des états, groupée · W2 P17 (26.10.2026) : trois barrières en série de moins — elles partent AVEC les semaines, et sont attendues à leur place d'avant
+    const fenster=wochenFenster(idx||[]);const vorab=bootVorab({sd:()=>stammdatenLesen(),mig:()=>(brettMigrationErlaubt(verlaufAkteur())?anschlaegeRepository.migriereVomLegacy():Promise.resolve({migriert:0})).catch(e=>{console.warn("[anschlaege] Migration",e);}),lohn:()=>Promise.all([sGet(LOHN_KONFIG_KEY,{}),sGet(LOHN_KONDITIONEN_KEY,[])]),ui:async()=>mitLokalerAnzeige(await sGet("app:ui",null)),zust:()=>bootZustandLesen(sGetViele)});   // R3.5 (28.10.2026, perf login) : app:ui part avec la vague, attendu à sa place (banc : un aller-retour de moins avant le menu) · R3.3 P1 : zust = la vague des états, groupée · W2 P17 (26.10.2026) : trois barrières en série de moins — elles partent AVEC les semaines, et sont attendues à leur place d'avant
     const weeks=[];
     // 03.09.2026 — LE DEMARRAGE LISAIT EN SERIE. Mesure en production : chaque
     // aller-retour Supabase coute 150 a 400 ms depuis ici ; la fenetre de
@@ -1632,7 +1632,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // suivant c'etait efface de son propre ecran, sans avoir jamais atteint
     // personne. `mitLokalerAnzeige` appelle deja `normUi` a l'interieur
     // (ui-schrift.js l.235) : le lui passer brut est la seule facon correcte.
-    const u=mitLokalerAnzeige(await sGet("app:ui",null));setUiS(u);applyUi(u);
+    const u=await vorab.ui();setUiS(u);applyUi(u);
     setLoaded(true);
     // Hydratation PROGRESSIVE des semaines hors fenêtre (archives lointaines,
     // futur lointain) : par vagues, sans bloquer l'écran. La fusion garde la

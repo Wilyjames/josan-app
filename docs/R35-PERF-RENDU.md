@@ -172,3 +172,48 @@ Tests: r35-direkte-lesungen-gebuendelt (① rot ohne). Angepasst (datiert): w4-k
 Türversuch ausgeklammert, höchstens 1), _pglite-rest (text[]-Parameter als Array wie PostgREST).
 Nebenbefund (nicht meins, schon vorher): mitarbeiter schreibt ohne Geste PATCH state:msgs beim Start und
 state:eventlog/eventlog_stand nach ~14 s.
+
+## Nachtrag (Koordination 04:34Z–05:58Z)
+
+**Merge.** origin/integration/r34 @ 2168e92e2 (3.4 eingefroren, mit ohne-Geste) in fix/r35-perf gemergt
+(630c96cfe; Konflikte nur in erzeugten Dateien, per Kette neu erzeugt). Klon nicht mehr flach.
+
+**Chunk-Gruppen — alter Tab nach dem Deploy.** Alle Chunk-Namen bleiben gehasht (`<name>-<hash>.js`, z. B.
+`geteilt-COUY2Vhn.js`, `App-CDHATOyL.js`); ein alter offener Tab fordert seine alten Namen an. Behält der Deploy
+die alten Assets (Aussage Deploy), lädt er sie ohne MIME-/404-Fehler; fehlt einer doch, greift `chunkFehler.js`
+(namensunabhängig, Test r35-chunk-gruppen ②). Größen je Gruppe (Build 28.10., roh / gzip -9):
+
+| Chunk | roh | gz | wann |
+|---|---|---|---|
+| index (Einstieg + Gruppe `start`/$initial) | 701 KB | 235 KB | Login-Seite |
+| vendor | 65 KB | 24 KB | Login-Seite |
+| rolldown-runtime | 1 KB | 1 KB | Login-Seite |
+| geteilt | 5 107 KB | 1 461 KB | im Hintergrund während des Logins (AuthGate lädt App vor) |
+| App | 1 336 KB | 396 KB | nach Login |
+| 89 Bildschirme auf Abruf | 9 289 KB | 1 944 KB | beim Öffnen |
+| alle JS | 16 498 KB | 4 061 KB | |
+
+**9 GETs über die Tür — Parität je Rolle, kein Schreiben.** Bank r35-tuer-paritaet-9-pglite (SQL echt): je Rolle
+und Schlüssel liefert kv_tabellen_lesen dieselben Bytes und dieselbe Version wie der GET (Zeile sichtbar), die
+Bytes von app_state_eigen_lesen (Part) oder da = falsch (verweigert, wie ein leerer GET); die versionierte Tür
+gibt bei bekannter Version `unveraendert` ohne Wert. app_state und kv_lese_abweichungen unverändert.
+master 9 Zeile · lohn 8 Zeile + 1 verweigert · MA 6 Zeile + 1 Part + 2 verweigert.
+
+**Volle Suite nach dem Merge: 41 434 grün, 0 rot.**
+
+**MA-Start nach dem Merge.** Bank (je 2 Läufe, mitarbeiter + master, Netzmodell): **0 Schreibungen**, keine
+Schleife (vorher auf dem Stand ohne 3.4-Fixe: PATCH state:msgs beim Start — der Geburtstagsgruß, 989055f6).
+
+**app:ui mit der Startwelle** (vorher wegen der Schleife verworfen, jetzt gebaut): `bootVorab` liest app:ui mit
+(gleicher Ausdruck `mitLokalerAnzeige(await sGet("app:ui",null))`), erwartet an seiner Stelle vor `setLoaded`.
+App.jsx zeilenneutral. Bank A/B (je 2 Läufe): Menü master 2,66–2,78 → 2,28–2,37 s, MA 2,63–2,67 → 2,42–2,50 s;
+0 Schreibungen. Test r35-app-ui-mit-vorab (①② rot ohne).
+
+**r332-spiegel-inkrementell-pglite ② fest gemacht** (Auftrag 05:10Z): die Aussage „inkrementell statt ganz“
+wird deterministisch geprüft (1 geänderte Fiche → 1 umgeschriebene Spiegelzeile per xmin, 0 → 0) und relativ
+(Auslöser < 0,6 × alte Vergleichsfunktion im selben Lauf, Median aus 5 Paaren); absolute Schranke nur < 1 s.
+Sabotage geprüft: voller Neuaufbau (delete + alles neu) → rot (550 statt 1 Zeile); alte Vergleichsfunktion →
+rot (Verhältnis). Unter Last gemessen: Verhältnis 0,43.
+
+**Köpfe aus ausgangsdokumente**: nicht gebaut (≈ 35 ms Serverzeit, gleiche Bytes); Entwurf und Zahlen in
+docs/R35-KOEPFE-AUS-TABELLE-NOTIZ.md für die Zeit nach der dokumente-Umschaltung.
