@@ -214,6 +214,18 @@ describe("⑥ Stufe 1 (state:dokumente) inchangée", () => {
   });
 });
 
+describe("⑥b app_state_probe (EXT-19 fb33744da) : une sonde ne laisse rien au Papierkorb", () => {
+  it("probe avec entfernen : « ok », la valeur ne bouge pas, aucun dépôt (la sonde s'annule, trg_93 avec elle)", async () => {
+    const F = liste("antraege", "id"), V = F.bauen("p6p", 3);
+    await setzen(db, "state:antraege", V);
+    const r = await als("administrator", async () => (await q("select public.app_state_probe($1, $2, $3) r",
+      ["state:antraege", JSON.stringify(F.ohne(V, "p6p1")), ["p6p1"]]))[0].r);
+    expect(r).toBe("ok");
+    expect((await lesen(db, "state:antraege")).value).toEqual(V);
+    expect(await korb("state:antraege", "p6p1")).toEqual([]);
+  });
+});
+
 describe("⑦ rejouable", () => {
   it("la migration jouée deux fois : un déclencheur, la contrainte, les lignes gardées", async () => {
     const n0 = (await q("select count(*)::int n from public.papierkorb"))[0].n;
