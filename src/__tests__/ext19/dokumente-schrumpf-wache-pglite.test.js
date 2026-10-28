@@ -24,7 +24,7 @@
 //  ⑤ rejouable : la migration jouée deux fois, une seule garde.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { readFileSync } from "node:fs";
+import { readFileSync } from "node:fs"; import process from "node:process";   // train-r351 28.10.2026 · Lint : process importé (no-undef, l.36–37)
 import { setzen, lesen } from "../w4/_ma-schreiben.js";
 import { r32Base } from "../w4/_r32.js";
 import { ROLLEN_16 } from "../../../scripts/w4/rollen-tabelle.mjs";
