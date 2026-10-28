@@ -14,7 +14,7 @@ import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
 // échéance (§5D) tient le mois, le versement entre par elle.
 import { unterkunftRepository, unterkunftZahlungRepository } from "../repository.js";
 import { aufenthaltRepository, aufenthaltKuenftig } from "../aufenthaltEntfernen.js";
-import { unterkunftMitVertragAnlegen, vertragZurFiche } from "../anlegenMitVertrag.js";
+import { unterkunftMitVertragAnlegen, vertragZurFiche, lebenderVertrag, hausAenderungPatch } from "../anlegenMitVertrag.js";
 import { unterkunftZuordnen } from "../../../lib/befehle.metier.js";
 // 03.09.2026, agents (R13 · batterie V10, axe A1) — LA MATRICE D'ECRITURE,
 // lue par l'ECRAN et non plus seulement par UNE commande sur six.
@@ -109,8 +109,10 @@ const FORM_LEER = { name: "", typ: "", adresse: "", baustelle: "", entfernungKm:
 //  Un seul jeu de champs sert désormais aux deux gestes : ce qu'on peut
 //  saisir, on peut le corriger.
 // ============================================================
-function UkFelder({ werte, setzen, baustellen, kmBerechnen, toast, id }) {
+export function UkFelder({ werte, setzen, baustellen, kmBerechnen, toast, id, vertragGesperrt = false, zuVertraegen = null }) {
   const f = (k) => (e) => setzen({ ...werte, [k]: e.target.value });
+  // R35 · U4″ : un bail vivant tient loyer et terme — la fiche ne les réécrit pas.
+  const gesperrt = vertragGesperrt ? { disabled: true, title: tt("Miete ändern → Verträge & Zahlungen (neuer Vertrag ab Datum)") } : {};
   return (
     <>
       <label>{tt("Name")}
@@ -130,11 +132,15 @@ function UkFelder({ werte, setzen, baustellen, kmBerechnen, toast, id }) {
       <label>{tt("Plätze")}
         <input className="inp" type="number" value={werte.plaetze} onChange={f("plaetze")} /></label>
       <label>{tt("€/Monat")}
-        <input className="inp" type="number" value={werte.kostenMonat} onChange={f("kostenMonat")} /></label>
+        <input className="inp" type="number" value={werte.kostenMonat} onChange={f("kostenMonat")} {...gesperrt} /></label>
       <label>{tt("Vertrag von")}
-        <DatumFeld className="inp" value={werte.vertragsBeginn} onChange={f("vertragsBeginn")} /></label>
+        <DatumFeld className="inp" value={werte.vertragsBeginn} onChange={f("vertragsBeginn")} {...gesperrt} /></label>
       <label>{tt("bis")}
-        <DatumFeld className="inp" value={werte.vertragsEnde} onChange={f("vertragsEnde")} /></label>
+        <DatumFeld className="inp" value={werte.vertragsEnde} onChange={f("vertragsEnde")} {...gesperrt} /></label>
+      {vertragGesperrt && <div className="hint f2" data-anker="unterkunft.haeuser.aendern.vertrag-gesperrt">
+        🔒 {tt("Miete ändern → Verträge & Zahlungen (neuer Vertrag ab Datum)")}
+        {zuVertraegen && <> · <button className="btn-ghost sm" onClick={zuVertraegen}>📄 {tt("Verträge & Zahlungen")}</button></>}
+      </div>}
       <label>{tt("Kontakt (Tel./E-Mail)")}
         <input className="inp" value={werte.kontakt} onChange={f("kontakt")} /></label>
       <label>{tt("Eigentümer")}
@@ -176,7 +182,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
   // 04.09.2026, audit C-10 — la maison qu'une alerte de l'Übersicht a
   // désignée. C'est un FOCUS, pas un filtre de recherche : il s'annonce en
   // toutes lettres et se lève d'un clic, sinon on croit la liste vidée.
-  fokusHaus = null, fokusLoeschen = null }) {
+  fokusHaus = null, fokusLoeschen = null, zuVertraegen = null }) {   // R35 U4″ : le lien vers « Verträge & Zahlungen »
   // ============================================================
   //  03.09.2026, agents (R13 · batterie V10, axe A1) — UN MENU OUVERT ET
   //  UNE MAIN LIBRE : L'INVERSE DU DEFAUT HABITUEL, AUSSI GRAVE.
@@ -344,13 +350,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
     const u = unterkuenfte.find((x) => x.id === aendern.id);
     if (!u) { setAendern(null); return; }
     const alt = felderVon(u);
-    const ZAHL = ["entfernungKm", "plaetze", "kostenMonat"];
-    const patch = {};
-    for (const k of Object.keys(alt)) {
-      const neu = ZAHL.includes(k) ? (+aendern[k] || 0) : String(aendern[k] ?? "").trim();
-      const vorher = ZAHL.includes(k) ? (+alt[k] || 0) : String(alt[k] ?? "").trim();
-      if (neu !== vorher) patch[k] = neu;
-    }
+    const patch = hausAenderungPatch(alt, aendern, { vertragGesperrt: !!lebenderVertrag(u.id, vertraege) });   // R35 U4″ : un bail vivant ne se réécrit pas d'ici
     if (!Object.keys(patch).length) { setAendern(null); toast && toast(tt("Nichts geändert")); return; }
     try {
       await unterkunftRepository.aendern(aendern.id, patch, akteur);
@@ -741,7 +741,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
               {aendern && aendern.id === u.id &&
                 <div className="fgrid no-print" style={{ marginTop: 8 }}>
                   <UkFelder werte={aendern} setzen={setAendern} baustellen={baustellen}
-                    kmBerechnen={kmBerechnen} toast={toast} id={u.id} />
+                    kmBerechnen={kmBerechnen} toast={toast} id={u.id} vertragGesperrt={!!lebenderVertrag(u.id, vertraege)} zuVertraegen={zuVertraegen} />
                   <div className="fakt">
                     {/* 04.09.2026, ronde RESPONSIVE — la largeur nommee de la
                         maison remplace `style={{width:"auto"}}` : `.btn-prim
