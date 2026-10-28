@@ -1868,6 +1868,8 @@
       "koerper:app_state_listen_ids(p_wert jsonb, p_pfad text[], p_form text, p_id text)",
       "koerper:app_state_listen_wache()",
       "koerper:app_state_setzen_mit_entfernen(p_key text, p_wert text, p_version bigint, p_entfernen text[], p_grund text)",
+      "funktion:app_state_probe(p_key text, p_wert text, p_entfernen text[])",
+      "koerper:app_state_probe(p_key text, p_wert text, p_entfernen text[])",
       "recht:app_state_listen_wache anon",
       "recht:app_state_listen_wache authenticated",
       "recht:app_state_listen_wache service_role",

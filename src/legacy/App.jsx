@@ -14433,7 +14433,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
       .catch(e=>console.warn("[ln] eskalation-koordination",e));
     return anzahl;
   };
-  const lnLog=(r,aktion,grund)=>{
+  const lnLog=(r,aktion,grund)=>{if(aktion==="ln_entfernt")entfernenAnkuendigen("state:ln",[lnKey(week.tag,r.bi,r.d)]);   // EXT-19 3.5.4 (Listen-Wache) : le retrait d'un LN s'annonce — lnLog est appelé juste avant setLnState (l.14533, épinglée par S015-3)
     try{
       // LE DOMAINE N EST PAS UN DETAIL — il DECIDE qui verra la ligne.
       // `verlaufListe(domaene)` filtre sur `e.domaene === domaene`, et la vue
@@ -14530,7 +14530,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
     //  PARLE. Une seule décision, un seul chemin.
     // ============================================================
     if(st==="abgelehnt"){ablehnen(r).catch(e=>console.warn("[ln] ablehnen",e));return;}if(lnMonatStop({bi:r.bi,d:r.d}))return;
-    if(!st){if(nurLesenStop({bi:r.bi,d:r.d}))return;lnLog(r,"ln_entfernt");entfernenAnkuendigen("state:ln",[lnKey(week.tag,r.bi,r.d)]);setLnState(p=>{const n={...(p||{})};delete n[lnKey(week.tag,r.bi,r.d)];return n;});
+    if(!st){if(nurLesenStop({bi:r.bi,d:r.d}))return;lnLog(r,"ln_entfernt");setLnState(p=>{const n={...(p||{})};delete n[lnKey(week.tag,r.bi,r.d)];return n;});
       updateWeek(weekTag,w=>{w.blocks[r.bi].days[r.d].ln="";});toast(tt("Status gesetzt: fehlt"));return;}
     const rec={...(r.rec&&r.rec.st!=="excel"?r.rec:{}),st,wer:(r.rec&&r.rec.wer)||"",
       ts:new Date().toISOString(),pruefer:DROLE_LABEL[drole]||"LN"};

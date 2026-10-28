@@ -6,7 +6,7 @@
 //  tankbeleg_zuordnung) : refusé par la RLS de la clé.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { setzen, lesen, upsert, aendern } from "./_ma-schreiben.js";
+import { setzen, lesen, upsert, aendern, schreiben } from "./_ma-schreiben.js";
 import { r32Base, PROFILE, ok, abgewiesen } from "./_r32.js";
 
 const MIGRATION = "20261028020300_r32_feldprojektion_ln.sql";
@@ -86,7 +86,11 @@ describe("la projection : par entrée et par champ", () => {
     await setzen(db, "state:ln", L());
     abgewiesen(await upsert(db, "verwaltung", "state:ln", {}), "verwaltung");
     abgewiesen(await upsert(db, "qm", "state:ln", {}), "qm");
-    ok(await upsert(db, "chefin", "state:ln", {}), "chefin");
+    // 28.10.2026 (EXT-19 · 3.5.4, Inhaber-Entscheid 14:5xZ, Listen-Wache 20261030290000) : l'upsert AVEUGLE qui
+    // perd des LN est refusé même à la Geschäftsführung (P0001) ; vider passe par la geste (`schreiben` annonce).
+    expect((await upsert(db, "chefin", "state:ln", {})).code).toBe("P0001");
+    expect((await lesen(db, "state:ln")).value).toEqual(L());
+    ok(await schreiben(db, "chefin", "state:ln", {}), "chefin");
     expect((await lesen(db, "state:ln")).value).toEqual({});
   });
 });
