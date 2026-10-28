@@ -55,7 +55,26 @@ const ZIELE = [
   { name: "Unterkunft", nav: "Unterkunft" },
   { name: "Leistungsnachweise", nav: "Leistungsnachweise" },
   { name: "Projekte & Nachträge", nav: "Projekte & Nachträge" },
-].filter((z) => !arg("nur", "") || z.name.includes(arg("nur", "")));
+];
+// Zweiter Durchgang : die Demo-Welt der App (?dev=dispo, Profil Administrator, Daten im Speicher) — dort
+// gibt es geplante Wochen : Planungsassistent (.pa2-koerper), Zeiterfassung in der Durchführung,
+// das Baustellen-Postfach (EXT-04 PF2) und volle Listen auf den übrigen Tafeln.
+const DEMO_ZIELE = [
+  { name: "Planungsassistent (Wochenplan)", menue: "plan" },
+  { name: "Zeiterfassung (Durchführung › Zeit)", menue: "durchfuehrung", reiter: "df-volet-zeit" },
+  { name: "Zeiterfassung (Lohn-Monat › Zeit)", menue: "lohnmonat", reiter: "lm-volet-zeit" },
+  { name: "Zeiterfassung (Abwesenheiten › Zeit)", menue: "abwesenheiten", reiter: "abw-volet-zeit" },
+  { name: "Büro-Personal (Lohn › Büro)", menue: "lohnauto", reiter: "Büro" },
+  { name: "Papierkorb (Dokumente & Befähigungen)", menue: "dokumente" },
+  { name: "Postfach/Chat (Mitteilungen)", menue: "msgs", letzter: ".msgs-list > :last-child" },
+  { name: "Baustellen-Postfach", menue: "postfach" },
+  { name: "Fahrzeugpostfach", menue: "fzpostfach" },
+  { name: "Kraftstoff", menue: "fuel" },
+  { name: "Unterkunft", menue: "unterkunft" },
+  { name: "Leistungsnachweise", menue: "ln" },
+  { name: "Projekte & Nachträge", menue: "projekte" },
+];
+const nurDiese = (z) => !arg("nur", "") || z.name.includes(arg("nur", ""));
 
 // Das Double kennt keine JSON-Pfade im select (« vorlage:daten->>vorlage ») : die Liste des Papierkorbs
 // liest die Bank selbst aus PGlite, in der Form, die PostgREST liefert. Es geht hier um das Layout, nicht um RLS
@@ -106,8 +125,10 @@ async function rad(page, x, y, n = 70) {
 const amEnde = (page) => page.evaluate(() => Math.ceil(window.scrollY + innerHeight) >= document.scrollingElement.scrollHeight - 4);
 
 async function zielMessen(page, ruhig, z) {
-  const ok = await page.evaluate((l) => { const b = [...document.querySelectorAll(".side button")].find((x) => x.innerText.replace(/\s+\d+$/, "").trim() === l); if (b) b.click(); return !!b; }, z.nav);
-  if (!ok) return { kaputt: `Menüeintrag « ${z.nav} » fehlt` };
+  const ok = z.menue
+    ? await page.waitForFunction((id) => { const b = document.querySelector(`[data-anker="menue-eintrag-${id}"]`); if (b) b.click(); return !!b; }, z.menue, { timeout: 15000 }).then(() => true).catch(() => false)
+    : await page.evaluate((l) => { const b = [...document.querySelectorAll(".side button")].find((x) => x.innerText.replace(/\s+\d+$/, "").trim() === l); if (b) b.click(); return !!b; }, z.nav);
+  if (!ok) return { kaputt: `Menüeintrag « ${z.menue || z.nav} » fehlt` };
   await ruhig();
   if (z.reiter) {
     const finde = (t) => { const b = document.querySelector(`[data-anker="${t}"]`) || [...document.querySelectorAll("button")].find((x) => x.innerText.trim() === t); if (b) b.click(); return !!b; };
@@ -130,8 +151,11 @@ async function zielMessen(page, ruhig, z) {
     if (await amEnde(page)) continue;   // unter dieser Liste liegt keine Seite mehr : nichts zu prüfen
     await rad(page, Math.min(Math.max(p.x, 5), vp.width - 5), p.y);
     if (!(await amEnde(page))) {
-      const st = await page.evaluate(() => `${Math.round(window.scrollY + innerHeight)}/${document.scrollingElement.scrollHeight}`);
-      befunde.push(`Rad hängt über ${c.sel} (overscroll-behavior:${c.ob}, Liste ${c.sh}/${c.ch}) — Seite bleibt bei ${st} px`);
+      // was steht JETZT unter der Maus (die Seite hat sich bewegt, eine andere Liste kann darunter gerutscht sein)
+      const st = await page.evaluate(([x, y]) => { let e = document.elementFromPoint(x, y); let fest = "";
+        for (; e && e !== document.body; e = e.parentElement) { const cs = getComputedStyle(e); if (/auto|scroll/.test(cs.overflowY) && cs.overscrollBehaviorY !== "auto") { fest = e.tagName.toLowerCase() + "." + String(e.className).trim().split(/\s+/).slice(0, 2).join(".") + " (" + cs.overscrollBehaviorY + ")"; break; } }
+        return `${Math.round(window.scrollY + innerHeight)}/${document.scrollingElement.scrollHeight}` + (fest ? `, unter der Maus hält ${fest}` : ""); }, [Math.min(Math.max(p.x, 5), vp.width - 5), p.y]);
+      befunde.push(`Rad hängt, Maus begann über ${c.sel} (overscroll-behavior:${c.ob}, Liste ${c.sh}/${c.ch}) — Seite bleibt bei ${st} px`);
     }
   }
   // der letzte Eintrag der Tafel
@@ -174,7 +198,7 @@ try {
     await s.page.waitForSelector(".side", { timeout: 120000, state: "attached" });
     await s.ruhig();
     await s.page.getByText("Später einrichten", { exact: false }).first().click({ timeout: 2000 }).catch(() => {});
-    for (const z of ZIELE) {
+    for (const z of ZIELE.filter(nurDiese)) {
       const e = await zielMessen(s.page, s.ruhig, z);
       if (e.nichtMessbar) { bericht.push(`—    ${w}x${h} ${z.name} : nicht messbar in dieser Welt (${e.nichtMessbar})`); continue; }
       if (e.kaputt) { bericht.push(`BANK ${w}x${h} ${z.name} : ${e.kaputt}`); code = Math.max(code, 2); continue; }
@@ -185,6 +209,27 @@ try {
     }
     if (s.fremd.length) { bericht.push("BANK : Aufrufe außerhalb : " + s.fremd.slice(0, 3).join(", ")); code = 2; }
     await s.ctx.close();
+  }
+  if (!process.argv.includes("--ohne-demo")) for (const [w, h] of VP) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, serviceWorkers: "block", locale: "de-DE", timezoneId: "Europe/Berlin" });
+    const fremd = [];
+    await ctx.route("**/*", (r) => { const u = r.request().url(); if (u.startsWith(`http://${HOST}:${vite.port}`)) return r.continue(); fremd.push(u.slice(0, 100)); return r.abort(); });
+    const page = await ctx.newPage();
+    await page.goto(`http://${HOST}:${vite.port}/?dev=dispo`, { waitUntil: "domcontentloaded" });
+    await page.getByText("Administrator", { exact: true }).click({ timeout: 120000 });
+    await page.waitForSelector("[data-anker^='menue-eintrag-']", { state: "attached", timeout: 120000 });
+    await page.waitForTimeout(2500);
+    await page.getByText("Später einrichten", { exact: false }).first().click({ timeout: 2000 }).catch(() => {});
+    const ruhig = async (ms = 1500) => { await page.waitForTimeout(ms); };
+    for (const z of DEMO_ZIELE.filter(nurDiese)) {
+      const e = await zielMessen(page, ruhig, z);
+      if (e.nichtMessbar) { bericht.push(`—    ${w}x${h} DEMO ${z.name} : nicht messbar (${e.nichtMessbar})`); continue; }
+      if (e.kaputt) { bericht.push(`BANK ${w}x${h} DEMO ${z.name} : ${e.kaputt}`); code = Math.max(code, 2); continue; }
+      bericht.push(`${e.befunde.length ? "ROT " : "grün"} ${w}x${h} DEMO ${z.name} : ${e.container} Container, letzter Eintrag ${e.letzter}` + e.befunde.map((b) => "\n       · " + b).join(""));
+      if (e.befunde.length) code = Math.max(code, 1);
+      if (DUMP) { fs.mkdirSync(DUMP, { recursive: true }); await page.screenshot({ path: path.join(DUMP, `demo-${z.menue}-${w}.png`) }); }
+    }
+    await ctx.close();
   }
   console.log(bericht.join("\n"));
   console.log(code === 0 ? "OK — design.scroll-ueberall-2 : jede Tafel scrollt bis zum Ende, auch mit der Maus über einer Liste."
