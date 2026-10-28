@@ -83,11 +83,22 @@ describe("EXT-32 P15 (a) — le compteur tenu au serveur", () => {
     await setze("state:eventlog_archiv", eintraege(9, "z"));
     expect((await stand()).version).toBe(v);
   });
+  // 28.10.2026 (sim5 app-state-key-pattern-idx : valeurs non JSON sous state:eventlog_tag_*) : le compteur ne
+  // doit JAMAIS faire échouer l'écriture d'une tranche. Une valeur illisible compte 0, l'écriture passe.
+  it("④ une tranche illisible (non JSON) : l'écriture passe, elle compte 0", async () => {
+    await setze("state:eventlog", eintraege(2, "w"));
+    await setze("state:eventlog_tag_2026-01-01-kaputt", "kein json");
+    expect((await q("select value from public.app_state where key = 'state:eventlog_tag_2026-01-01-kaputt'"))[0].value).toBe("kein json");
+    expect(await stand()).toMatchObject({ anzahl: 2, server: true });
+    await q("delete from public.app_state where key = 'state:eventlog_tag_2026-01-01-kaputt'");
+  });
   it("③ fonctions non exécutables ; rejouable", async () => {
     for (const r of ["anon", "authenticated"])
       for (const f of ["eventlog_stand_nachfuehren()", "eventlog_stand_setzen()"])
         expect((await q("select has_function_privilege($1, $2, 'execute') d", [r, "public." + f]))[0].d, `${r} ${f}`).toBe(false);
     await db.exec(readFileSync(`supabase/migrations/${MIGRATION}`, "utf8"));
-    expect((await q("select count(*)::int n from pg_trigger where tgname like 'trg_39_eventlog_stand%'"))[0].n).toBe(2);
+    // 28.10.2026 : triggers PAR INSTRUCTION (insert, update, delete — une insertion en masse ne recompte plus N fois) : 2 → 3.
+    expect((await q("select tgname from pg_trigger where tgname like 'trg_39_eventlog_stand%' order by 1")).map((r) => r.tgname))
+      .toEqual(["trg_39_eventlog_stand_neu", "trg_39_eventlog_stand_upd", "trg_39_eventlog_stand_weg"]);
   });
 });

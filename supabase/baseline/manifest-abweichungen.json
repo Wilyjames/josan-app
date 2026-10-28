@@ -1903,7 +1903,8 @@
       "funktion:eventlog_stand_setzen()",
       "koerper:eventlog_stand_nachfuehren()",
       "koerper:eventlog_stand_setzen()",
-      "trigger:app_state.trg_39_eventlog_stand",
+      "trigger:app_state.trg_39_eventlog_stand_neu",
+      "trigger:app_state.trg_39_eventlog_stand_upd",
       "trigger:app_state.trg_39_eventlog_stand_weg"
     ],
     "20261030390200": [
