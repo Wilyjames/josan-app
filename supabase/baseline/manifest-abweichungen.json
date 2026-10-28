@@ -1666,6 +1666,11 @@
       "koerper:material_code_zaehlung(p_inventar jsonb)",
       "trigger:app_state.trg_18_app_state_material_code"
     ],
+    "20261029180800": [
+      "koerper:app_state_drole()",
+      "koerper:eigene_meldungs_kanaele()",
+      "koerper:glocke_empfaenger(p_an text)"
+    ],
     "20261030130000": [
       "funktion:kvl_quelle_sql(p_domaene text)",
       "funktion:kvl_wert_sql(p_quelle text)",

@@ -106,11 +106,11 @@ const CONNUS = new Map(Object.entries({
   "2026-12-04|statistiker|falscher-akteur|zeitbefundRepository.abrechnungNachtragen#kontrolle": "zeitbefund (r35 Q4, rejoué : qm falscher-akteur)",
   "2026-12-04|statistiker|falscher-akteur|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle": "zeitbefund (r35 Q4, rejoué : NICHT_SPIELBAR comme avant)",
   "2026-12-04|statistiker|falscher-akteur|zeitbefundRepository.korrekturAlsGelesen#kontrolle": "zeitbefund (r35 Q4, rejoué : NICHT_SPIELBAR comme avant)",
-  // OFFEN, der Koordination gemeldet : uebertragVerfallBuchen ist eine « stille » Tür
-  // (R3.3 P2) — ohne Schreibrecht übersprungen, NICHTS geschrieben ({ gesetzt: false,
-  // still: true }). Das Orakel des Generators erwartet « refus » : die qm-Zeile sagt
-  // FAIL (Orakel, nicht App). Die Zelle WRONG ACTOR trägt weiter das alte Siegel.
-  "2026-11-26|statistiker|falscher-akteur|verwaltungRepository.uebertragVerfallBuchen#kontrolle": "verwaltung (r35 Q4, rejoué : FAIL d'oracle, porte still — à trancher)",
+  // uebertragVerfallBuchen ist eine « stille » Tür (R3.3 P2) — ohne Schreibrecht
+  // übersprungen, NICHTS geschrieben ({ gesetzt: false, still: true }). Inhaber 28.10 :
+  // das Orakel nimmt für stille Türen « still » an (kontrollen.mjs, Ende) ; die
+  // qm-Geste ist neu nachgespielt (PASS), die Zelle trägt das neue Siegel.
+  "2026-11-26|statistiker|falscher-akteur|verwaltungRepository.uebertragVerfallBuchen#kontrolle": "verwaltung (r35 Q4, rejoué : qm still, oracle Inhaber 28.10)",
   // 27.10.2026, R33 (coordination, trou state:material) : materialRepository.uebersicht
   // n'ecrit plus (catalogue derive dans norm) ; ses gestes de controle quittent le
   // Drehbuch. La mesure passe a la porte d'ecriture vivante inventarFeld, rejouee par

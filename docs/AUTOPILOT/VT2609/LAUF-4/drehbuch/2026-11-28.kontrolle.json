@@ -21787,9 +21787,13 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
+    "ergebnis": "still",
     "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "quelle": "src/lib/torwache.js:80",
+    "still": {
+     "seit": "2026-10-28",
+     "grund": "R3.3 P2 : porte silencieuse — sans le droit, sautée, rien écrit ({ gesetzt: false, still: true }) ; Inhaber 28.10.2026"
+    }
    },
    "lesen": [
     {
