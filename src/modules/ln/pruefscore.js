@@ -84,7 +84,7 @@ export function lnPruefscore(ln, ist = {}) {
   const istP = new Set((I.personen || []).map(norm).filter(Boolean));
   const fehlen = [...istP].filter((p) => !lnP.has(p));
   const zuviel = [...lnP].filter((p) => !istP.has(p));
-  pruef(istP.size > 0, !fehlen.length && !zuviel.length, "team",
+  pruef(istP.size > 0 && lnP.size > 0, !fehlen.length && !zuviel.length, "team",   // R35 L4 : un LN dont l'équipe n'est pas lue ne « manque » personne
     [fehlen.length ? `${fehlen.length} im Einsatz, nicht im LN` : "",
       zuviel.length ? `${zuviel.length} im LN, nicht im Einsatz` : ""].filter(Boolean).join(" · "),
     true);

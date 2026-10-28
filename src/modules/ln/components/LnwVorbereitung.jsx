@@ -48,7 +48,7 @@ import { zahlSchreiben } from "../../../lib/lnwMaterial.js";
 import { dokumentEmpfaenger, EMPFANG_GRUND } from "../../../lib/dokument/teilen.js"; import PflichtOffen from "./PflichtOffen.jsx"; import { PFLICHT_TEXT, pflichtVereinigt, lnwPlanErgaenztAlle } from "../pflichtHilfe.js"; import { istQuittiert } from "../../../lib/dokument/quittung.js"; // W2 (26.10.2026) — en fin de ligne : ce fichier ne bouge pas d'une ligne
 import { neuesDokument, offenePflicht, offeneErgaenzungen, Z_GESENDET } from "../../../lib/dokument/objekt.js";
 // 07.10.2026 · Wortlaut 410 ① à ③ — le dernier état modifié, tranché hors de l'écran.
-import { dokumentLetzterStand, abgelegteVorbereitung, lnwOriginal, STAND_QUELLE, STAND_TEXT, STAND_AKTION } from "../../../lib/lnwStand.js";
+import { abgelegteVorbereitung, lnwOriginal, STAND_QUELLE, STAND_TEXT } from "../../../lib/lnwStand.js"; import { fassungInhaltlichVeraltet } from "../../../lib/dokument/fassungInhalt.js"; // R35 : le MÊME comparatif que la signature
 import { berlinZeit } from "../../../lib/dates.js";
 
 /** 07.10.2026 · Wortlaut 410 ① — LA PHRASE DU DERNIER ÉTAT : quelle source,
@@ -137,12 +137,12 @@ export default function LnwVorbereitung({
       const ohneOriginal = !lnwOriginal(v.gabarit || (v.entwurf && v.entwurf.vorlage));
       const schon = Array.isArray(dokumente) ? abgelegteVorbereitung(dokumente, v.periode, Array.isArray(baustellen) && baustellen.length ? baustellen : baustelleKey) : null;
       // Wortlaut 452 : LA fonction unique des trois documents.
-      const r = dokumentLetzterStand({
+      const r = fassungInhaltlichVeraltet({ // R35 Inhaber : « veraltet » seulement si le CONTENU change (comme la signature)
         entwurf: v.entwurf, zeilen: v.zeilen, dokument: schon,
         planStaende: planStaende || [], periode: v.periode,
       });
       m[v.periode.von] = {
-        schon, stand: r.stand, inhalt: r.aktion === STAND_AKTION.NACHZIEHEN ? r.inhalt : null,
+        schon, stand: r.stand, inhalt: r.inhalt,
         neueVersion: r.neueVersion, planBekannt: Array.isArray(planStaende), ohneOriginal,
       };
     }

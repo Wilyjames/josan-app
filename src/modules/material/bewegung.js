@@ -33,7 +33,7 @@
 //  retombe sur la règle du concept (une répétition n'est pas une sortie),
 //  et la règle retenue est NOMMÉE dans le résultat.
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { einheitFamilie } from "./materialName.js";
 import { istAtws, boxenZahl } from "../../lib/atws.js";
 // BUGS-947 · S168-6 et S168-7 — l'autorite des JOURS DE BERLIN du depot
 // (`berlinTag`, etalon n°252). `lib/format.js`, deja importe ci-dessus, lit
@@ -896,7 +896,7 @@ export function verbrauchAlsGemeldet(bilanz, { zuordnung = null } = {}) {
       ? norm(zuordnung[z.schluessel] ?? zuordnung[z.artikelId] ?? zuordnung[z.name])
       : "";
     if (!artikel) { ohneZuordnung.push({ schluessel: z.schluessel, name: z.name }); continue; }
-    const feld = norm(z.einheit) === "m" ? "meter" : "menge";
+    const feld = einheitFamilie(z.einheit) === "meter" ? "meter" : "menge"; /* R35 27.10 : « Meter », « lfm »… sont des metres (einheitFamilie), pas seulement « m » */
     const alt = jeArtikel.get(artikel);
     if (!alt) { jeArtikel.set(artikel, { artikel, [feld]: z.bestaetigterVerbrauch }); continue; }
     // Les METRES et les PIECES ne s'additionnent pas entre eux : chacun garde

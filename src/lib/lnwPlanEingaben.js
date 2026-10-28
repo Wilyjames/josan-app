@@ -280,6 +280,6 @@ export function lnwPlanFassung(data, gruppe) {
   const uebersprungen = r && r.refus ? ["lnw_" + (r.refus.code || "refus")] : [];
   const vorbereitungen = (r && Array.isArray(r.vorbereitungen) ? r.vorbereitungen : [])
     .filter((v) => v && v.entwurf)
-    .map((v) => ({ periode: v.periode || null, entwurf: lnwPlanErgaenzt(v.entwurf, g.offen) }));
+    .map((v) => ({ periode: v.periode || null, entwurf: lnwPlanErgaenzt(v.entwurf, g.offen), zeilen: Array.isArray(v.zeilen) ? v.zeilen : [] })); // R35 : les zeilen, pour le comparatif de la signature (fassungStand.js)
   return { grundlage: g, vorbereitungen, uebersprungen };
 }

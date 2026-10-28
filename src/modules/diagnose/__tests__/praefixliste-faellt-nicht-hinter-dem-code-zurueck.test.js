@@ -189,6 +189,10 @@ const DYNAMISCHE_STELLEN = [
   // 28.10.2026 — R3.4 Perf (planFolgenAufGeraet) : « josan:planfolger:geraet:<wer> »,
   //  préfixe admis, une signature par personne sur CET appareil — lu, sain.
   "lib/dokument/planFolger.js  schluessel",
+  // 28.10.2026 (R35, Zeitraum de la Checkliste) : `zeitraumMerken` /
+  //  `zeitraumGemerkt` reçoivent la clé de `zeitraumMerkKey`, toujours sous
+  //  « josan:checkliste:zeitraum| » (préfixe admis « josan:checkliste: ») — lu, sain.
+  "lib/dokument/zeitraumKette.js  key",
   "lib/sitzungsmagazin.js  k",
   // 08.10.2026, arrivé avec le socle du jour : `lib/storage.js` balaie les
   // tranches « spiegel:<préfixe> » qu'une version d'avant un correctif
