@@ -1671,6 +1671,14 @@
       "koerper:eigene_meldungs_kanaele()",
       "koerper:glocke_empfaenger(p_an text)"
     ],
+    "20261029190000": [
+      "funktion:kvs_monatsabschluss(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_monatsabschluss_paritaet()",
+      "koerper:kvs_monatsabschluss(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_monatsabschluss_paritaet()",
+      "spalte:monatsabschluesse.daten",
+      "spalte:monatsabschluesse.kv_version"
+    ],
     "20261030040000": [
       "funktion:realtime_kanal_melden()",
       "funktion:realtime_thema_lesbar(p_topic text)",

@@ -7,7 +7,7 @@
 //  et de quoi la vérifier — jamais un chiffre corrigé en douce.
 // ============================================================
 import { clean, euro, gleicherName } from "../../lib/format.js";
-import { isoDay } from "../../lib/dates.js";
+import { isoDay, berlinTag } from "../../lib/dates.js";
 // BEFUND LNS-006 : « quelle catégorie de temps est une ABSENCE » se lit au
 // catalogue (lib/funktionen.js), jamais par une liste de libellés recopiée ici.
 import { zeitKategorie } from "../../lib/funktionen.js";
@@ -544,11 +544,27 @@ export function pruefGruppen(punkte = [], nach = "ursache") {
  *  tombent ; vide, « Keine Auffälligkeiten ». Les causes qui ne bloquent pas
  *  restent dans la liste, pas dans la phrase de tête.
  */
-export function beifahrerKopf(punkte = []) {
+export function beifahrerKopf(punkte = [], abschluss = null) {
   const blockierend = pruefGruppen((punkte || []).filter((p) => blockiert(p.typ, p.schwere)), "ursache");
+  const geschlossen = abschlussAngabe(abschluss);   // R35 W2′ : un mois DÉJÀ clos (même erzwungen) dit sa clôture ; ses points ne sont plus qu'une info
+  if (geschlossen) return { abschliessbar: false, geschlossen, punkte: blockierend.map((g) => ({ typ: g.key, satz: g.satz, anzahl: g.anzahl, ziel: g.ziel })) };
   if (!blockierend.length) return { abschliessbar: true, punkte: [] };
   return { abschliessbar: false,
     punkte: blockierend.map((g) => ({ typ: g.key, satz: g.satz, anzahl: g.anzahl, ziel: g.ziel })) };
+}
+
+/**
+ *  28.10.2026 · R35 W2′ — LA CLÔTURE SE DIT. Écran-Retest : octobre, clos
+ *  (erzwungen, 08.10), s'affichait « nicht abschließbar (15) » sans nommer la
+ *  clôture. `{ am, von, erzwungen, satz }` d'un mois clos, sinon `null`.
+ */
+export function abschlussAngabe(ab) {
+  if (!ab || ab.status !== "geschlossen") return null;
+  const t = berlinTag(ab.geschlossenAm);
+  const am = t ? t.split("-").reverse().join(".") : "";
+  const von = clean(ab.geschlossenVon);
+  return { am, von, erzwungen: !!ab.erzwungen,
+    satz: `Monat geschlossen${am ? ` am ${am}` : ""}${von ? ` von ${von}` : ""}${ab.erzwungen ? " (erzwungen)" : ""}` };
 }
 
 /**
