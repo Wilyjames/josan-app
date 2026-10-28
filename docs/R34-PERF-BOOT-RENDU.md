@@ -103,3 +103,15 @@ werden die Köpfe aus dem Katalog abgeleitet; dieselbe Lesung teilt sich der pla
 (Sprung, keine Meldung, spätere Lesungen) kommen sie per RPC.
 Test r34-koepfe-teilen-mit-planfolger (5 Fälle; ①③④ rot ohne die Korrektur).
 
+
+## 6. Login: role_permissions in parallelen Seiten (Auftrag Koordination, Staging-Login)
+
+„role_permissions doppelt geladen“ ist keine doppelte Lesung, sondern die Seitenteilung: die Tabelle hat > 1000 Zeilen,
+PostgREST liefert höchstens 1000 je Anfrage, also 2 Anfragen — bisher **nacheinander** (Seite 2 wartete auf Seite 1,
+auf Staging ≈ 2 × RTT vor dem Menü). Jetzt gehen die Seiten **paarweise parallel** (`rechteLaden`, src/lib/rechte.js);
+gleiches Ergebnis, gleiche Reihenfolge, Fehler einer Seite bricht ab wie vorher. Nur Client, keine Migration.
+Tests: r34-rechte-seiten-parallel (3 Fälle; ①② rot ohne die Korrektur), r34-rechte-einmal-beim-start (Zählung je Ladung
+statt je Seite, datiert). Kette, Build grün.
+
+Der Rest des Login-Auftrags (Datenlesungen vor den Chunks, Menü wartet nicht auf große app_state-Schlüssel,
+Chunk-Gruppen, direkte app_state-GETs in kv_tabellen_lesen) geht über fix/r35-perf in 3.5.
