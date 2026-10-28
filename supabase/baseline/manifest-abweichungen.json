@@ -1942,6 +1942,26 @@
       "funktion:kv_dateien_ma_urteil(p_name text)",
       "koerper:kv_dateien_ma_urteil(p_name text)",
       "koerper:kv_dateien_schreibbar(p_name text)"
+    ],
+    "20261030400100": [
+      "constraint:schreib_quittungen.schreib_quittungen_pkey",
+      "funktion:schreib_quittung(p_intent uuid)",
+      "funktion:schreib_quittung_setzen()",
+      "index:schreib_quittungen_pkey",
+      "index:schreib_quittungen_profil_am_idx",
+      "koerper:schreib_quittung(p_intent uuid)",
+      "koerper:schreib_quittung_setzen()",
+      "policy:schreib_quittungen.schreib_quittungen_eigene",
+      "recht:schreib_quittungen anon",
+      "recht:schreib_quittungen authenticated",
+      "recht:schreib_quittungen service_role",
+      "spalte:schreib_quittungen.am",
+      "spalte:schreib_quittungen.intent",
+      "spalte:schreib_quittungen.key",
+      "spalte:schreib_quittungen.profil",
+      "spalte:schreib_quittungen.version",
+      "tabelle:schreib_quittungen",
+      "trigger:app_state.trg_97_schreib_quittung"
     ]
   }
 }
