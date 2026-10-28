@@ -97,7 +97,7 @@ export function zielBefund(weeks, { name, anr, vonISO, bisISO }) {
         // devant un chantier qui est bien au plan. C'est exactement la
         // divergence qui avait fait le n°262, et le commentaire de
         // `postfachLn` la nomme dix lignes plus bas.
-        if (!D || !tagNachweisbar(b, d)) continue;
+        if (!D || !tagGeplant(D)) continue;   // R34 · W1 : une CIBLE de dépôt, pas un jour à prouver — tagGeplant reste la règle ici
         // 16.10.2026 · BUGS-947 S101-5 — UNE SEULE BORNE DESARMAIT LE FILTRE
         // ENTIER. `von && bis && monday` : avec un `von` sans `bis` (ou
         // l'inverse), la periode ne filtrait RIEN et tous les jours du
