@@ -11,7 +11,9 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { datevPnrEingabe, datevPnrSpeichern } from "../../../lib/datevPersonalnr.js";
 
-export default function DatevPnrFeld({ ma, sd, disabled = false, onSetzen, className = "inp cell stkl" }) {
+// EXT-06 Nachzug (28.10) : `sperrGrund` — le profil ne tient pas `lohn.write` (datevPnrSperre) :
+// le champ se montre en lecture, la raison dans le title et sous le champ.
+export default function DatevPnrFeld({ ma, sd, disabled = false, onSetzen, className = "inp cell stkl", sperrGrund = null }) {
   const gespeichert = String((ma && ma.datevPersonalnr) ?? "");
   const [entwurf, setEntwurf] = useState(null);   // null = pas de saisie en cours
   const [hinweis, setHinweis] = useState("");
@@ -24,12 +26,13 @@ export default function DatevPnrFeld({ ma, sd, disabled = false, onSetzen, class
   };
   return (
     <>
-      <input className={className} inputMode="numeric" maxLength={5} disabled={disabled}
-        aria-label={tt("DATEV-Personalnummer")} title={tt("DATEV-Personalnummer: 1–5 Ziffern, eindeutig")}
+      <input className={className} inputMode="numeric" maxLength={5} disabled={disabled || !!sperrGrund} readOnly={!!sperrGrund}
+        aria-label={tt("DATEV-Personalnummer")} title={sperrGrund || tt("DATEV-Personalnummer: 1–5 Ziffern, eindeutig")}
         value={entwurf ?? gespeichert} placeholder="—"
         onChange={(e) => { setEntwurf(datevPnrEingabe(e.target.value)); setHinweis(""); }}
         onBlur={speichern} onKeyDown={(e) => { if (e.key === "Enter") speichern(); }} />
       {hinweis && <div className="hint" role="alert">{hinweis}</div>}
+      {sperrGrund && !disabled && <div className="hint" role="note">{tt("Nur lesen (lohn.write)")}</div>}
     </>
   );
 }

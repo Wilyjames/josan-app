@@ -122,7 +122,10 @@ describe("state:statistik — les gestes réels, les seize profils", () => {
     expect((await neu.query(q, [KEY])).rows).toEqual([
       { bereich: "kosten", recht: null }, { bereich: "plan", recht: null },
       { bereich: "sicherung", recht: "config.write" }, { bereich: "verwaltung", recht: null }]);
-    expect(fs.readdirSync("supabase/migrations").filter((f) => f.includes("_ext06_"))).toEqual([]);
+    // 28.10.2026 (Nachzug 3.5, Koordinator #20) : EXT-06 pose désormais deux migrations (datevPersonalnr,
+    // medizinisch) — la promesse de ce banc reste entière : AUCUNE ne touche state:statistik.
+    const ext06 = fs.readdirSync("supabase/migrations").filter((f) => f.includes("_ext06_"));
+    expect(ext06.filter((f) => fs.readFileSync(`supabase/migrations/${f}`, "utf8").includes("state:statistik"))).toEqual([]);
   });
   it("① hors réglages : qui tient kosten passe tout ; la Verwaltung passe ses deux gestes", () => {
     for (const g of GESTEN.filter((x) => !x.einstellungen))

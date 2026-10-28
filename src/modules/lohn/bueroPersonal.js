@@ -12,10 +12,10 @@
 import { clean } from "../../lib/format.js";
 import { heuteIso } from "../../lib/dates.js";
 import { istTag } from "../../lib/einsatzbereich.js";
-import { datevPnrSpeichern } from "../../lib/datevPersonalnr.js";
+import { datevPnrSpeichern, DATEV_PNR_RECHT, LOHN_WRITE_SERVER } from "../../lib/datevPersonalnr.js";
 import { tt } from "../../i18n.js";
-import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
-import { MITARBEITER_WRITE_SERVER, darfSchreiben, schreibRechteAktuell, DROLE_LABEL } from "../../lib/roles.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { hatRecht } from "../../lib/rechte.js";
+import { MITARBEITER_WRITE_SERVER, darfSchreiben, DROLE_LABEL } from "../../lib/roles.js";
 import { darfLohnsaetze } from "../../lib/lohnsaetze.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { einsatzbereichUmstellen, einsatzbereichEreignis, ficheAendern, istBuero as istBueroFiche } from "../../lib/einsatzbereich.js";
@@ -139,11 +139,10 @@ export const siehtBueroPersonal = (drole) => BUERO_PERSONAL_ROLLEN.includes(Stri
 //     den Einsatzbereich JEDER Fiche umstellen — sonst nichts an Baustellen-Fiches.
 export const ficheRechtVoll = (drole) => !!drole && drole !== "mitarbeiter"
   && rechtOderStandard("mitarbeiter.write", drole, MITARBEITER_WRITE_SERVER);
-// `lohn.write` ist ein Tabellenrecht ohne Katalog-Standard ; der Client spiegelt
-// es wie `lohnsaetze.js` (Hotfix sim5-j) : die lebende Matrix des Bereichs
-// « lohn » (Standard master/chefin/lohn = Seed 20260718990000, Überschreibung inbegriffen).
+// `lohn.write` : DIESELBE Frage an DIESELBE Tabelle wie EXT-06 (`datevPnrSperre` →
+// hatRecht auf role_permissions, Rückfall = Seed des Servers LOHN_WRITE_SERVER).
 export const ficheRechtLohn = (drole) => !!drole && drole !== "mitarbeiter"
-  && darfSchreiben("lohn", drole, schreibRechteAktuell());
+  && hatRecht(DATEV_PNR_RECHT, drole, LOHN_WRITE_SERVER);
 
 /** Darf dieser Profil eine Büro-Fiche anlegen ? */
 export const darfBueroAnlegen = (drole) => ficheRechtVoll(drole) || ficheRechtLohn(drole);

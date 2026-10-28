@@ -26,12 +26,14 @@ const SD = () => ({
   ],
   austritte: {},
 });
+// 28.10.2026 (angepasst, Koordinator #25 11:12Z) : die DATEV-PNr. ist seit 20261030060000 (3.5) ein
+// Lohn-Datum (nur lohn.write) — sie fliegt aus den gemeinsamen Gesten und wird im Block « PNr » unten geprüft.
 const ma = (s, id, f) => ({ ...s, mitarbeiter: s.mitarbeiter.map((m) => (m.id === id ? f(m) : m)) });
 const G = {
   bueroAnlegen: (s) => ({ ...s, mitarbeiter: [...s.mitarbeiter,
-    { id: "erik-e", name: "Erik Empfang", start: "", tel: "", einsatzbereich: "buero", einsatzbereichAb: "2026-11-01", eintritt: "2026-11-01", datevPersonalnr: "207" }] }),
+    { id: "erik-e", name: "Erik Empfang", start: "", tel: "", einsatzbereich: "buero", einsatzbereichAb: "2026-11-01", eintritt: "2026-11-01" }] }),
   baustelleAnlegen: (s) => ({ ...s, mitarbeiter: [...s.mitarbeiter, { id: "cora-c", name: "Cora Clausen", start: "Worms", tel: "3" }] }),
-  bueroAendern: (s) => ma(s, "olga-o", (m) => ({ ...m, name: "Olga Office-Neu", austritt: "2026-12-31", datevPersonalnr: "208" })),
+  bueroAendern: (s) => ma(s, "olga-o", (m) => ({ ...m, name: "Olga Office-Neu", austritt: "2026-12-31" })),
   umstellen: (s) => ma(s, "bert-b", (m) => ({ ...m, einsatzbereich: "buero", einsatzbereichAb: "2026-11-01" })),
   zurueckstellen: (s) => ma(s, "olga-o", (m) => ({ ...m, einsatzbereich: "baustelle", einsatzbereichAb: "2026-11-01" })),
   baustelleAendern: (s) => ma(s, "bert-b", (m) => ({ ...m, name: "Bert Neu", eintritt: "2025-01-01" })),
@@ -160,5 +162,71 @@ describe("Bank 10 : das MA-Konto sieht keine fremde Büro-Fiche ; lohn legt die 
     ok(await aendern(db, "lohn", "app:stammdaten", (s) => ({ ...s, mitarbeiter: [...s.mitarbeiter,
       { id: "k1", kontoId: "lohn@josan.de", name: "Lena Lohn", start: "", tel: "0171", bueroFunktion: "Lohnbuchhaltung", einsatzbereich: "buero", einsatzbereichAb: "2026-10-28" }] })), "lohn");
     expect((await lesen(db, "app:stammdaten")).value.mitarbeiter.find((m) => m.id === "k1")).toMatchObject({ kontoId: "lohn@josan.de", tel: "0171" });
+  });
+});
+
+// ============================================================
+//  Koordinator #25 11:12Z — Reihenfolge 060000 (EXT-06, 3.5) → 150000 (EXT-15) :
+//  der Eintrag `datevPersonalnr → lohn` bleibt beim Umbau auf « falls » in BEIDEN
+//  Zweigen. Erste Eingabe einer PNr (Schlüssel fehlt noch) durch lohn/master/chefin
+//  bleibt gespeichert — an einer Baustellen-Fiche UND an einer Büro-Fiche ; die
+//  anderen 13 setzen sie nicht. Rot, wenn 150000 den Eintrag verliert (Sabotage).
+// ============================================================
+const EXT06 = "20261030060000_ext06_datev_personalnr_lohn.sql";
+const LOHN = ["master", "chefin", "lohn"];
+const PNR_SD = () => ({ ...SD(), mitarbeiter: [...SD().mitarbeiter,
+  { id: "ida-i", name: "Ida Info", einsatzbereich: "buero", einsatzbereichAb: "2026-10-01", eintritt: "2026-10-01" }] });
+const pnrVon = async (id) => (await lesen(db, "app:stammdaten")).value.mitarbeiter.find((m) => m.id === id).datevPersonalnr ?? null;
+const ersteEingabe = async (p, id, wert) => {
+  await setzen(db, "app:stammdaten", PNR_SD());
+  await aendern(db, p, "app:stammdaten", (s) => ma(s, id, (m) => ({ ...m, datevPersonalnr: wert })));
+  return pnrVon(id);
+};
+
+describe.skipIf(OHNE)("PNr · 060000 → 150000 : erste Eingabe, 16 Rollen", () => {
+  for (const [wer, id] of [["Baustellen-MA", "bert-b"], ["Büro-Fiche", "ida-i"]]) {
+    for (const p of [...PROFILE, "anna"]) {
+      const soll = LOHN.includes(p);
+      it(`${wer} · ${p} → ${soll ? "gespeichert" : "nicht gesetzt"}`, async () => {
+        expect(await ersteEingabe(p, id, "31337")).toBe(soll ? "31337" : null);
+      });
+    }
+  }
+  it("die Form : datevPersonalnr → lohn in dann UND andernfalls, neu_streng unverändert", async () => {
+    const f = (await db.query("select form from public.app_state_feldprojektion where grundschluessel = 'app:stammdaten'")).rows[0].form;
+    const el = f.teile.mitarbeiter.element;
+    expect(el.p).toBe("falls");
+    expect(el.dann.teile.datevPersonalnr).toEqual({ g: "lohn" });
+    expect(el.andernfalls.teile.datevPersonalnr).toEqual({ g: "lohn" });
+    expect(f.teile.mitarbeiter.neu_streng.datevPersonalnr).toBe("lohn");
+  });
+  it("Sabotage : verliert 150000 den Eintrag (beide Zweige), wird die erste Eingabe von lohn NICHT gespeichert", async () => {
+    const q = "select form from public.app_state_feldprojektion where grundschluessel = 'app:stammdaten'";
+    const echt = (await db.query(q)).rows[0].form;
+    const kaputt = structuredClone(echt);
+    delete kaputt.teile.mitarbeiter.element.dann.teile.datevPersonalnr;
+    delete kaputt.teile.mitarbeiter.element.andernfalls.teile.datevPersonalnr;
+    try {
+      await db.query("update public.app_state_feldprojektion set form = $1 where grundschluessel = 'app:stammdaten'", [JSON.stringify(kaputt)]);
+      expect(await ersteEingabe("lohn", "bert-b", "31337")).toBeNull();
+    } finally {
+      await db.query("update public.app_state_feldprojektion set form = $1 where grundschluessel = 'app:stammdaten'", [JSON.stringify(echt)]);
+    }
+  });
+});
+
+describe.skipIf(OHNE)("PNr · rejouierbar auch OHNE 060000 : nichts erfunden", () => {
+  let ohne06;
+  beforeAll(async () => { ohne06 = await r32Base({ ohne: [EXT06] }); }, 300000);
+  afterAll(async () => { if (ohne06) await ohne06.close(); });
+  it("falls steht, kein datevPersonalnr in den Zweigen ; zweites Spielen → dieselbe Form", async () => {
+    const q = "select form from public.app_state_feldprojektion where grundschluessel = 'app:stammdaten'";
+    const vor = (await ohne06.query(q)).rows[0].form;
+    expect(vor.teile.mitarbeiter.element.p).toBe("falls");
+    expect(vor.teile.mitarbeiter.element.dann.teile.datevPersonalnr).toBeUndefined();
+    expect(vor.teile.mitarbeiter.element.andernfalls.teile.datevPersonalnr).toBeUndefined();
+    const { spielen } = await import("../bugs947/l15/_pglite-dekor.js");
+    await spielen(ohne06, MIGRATION);
+    expect((await ohne06.query(q)).rows[0].form).toEqual(vor);
   });
 });
