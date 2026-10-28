@@ -79,6 +79,38 @@ const CONNUS = new Map(Object.entries({
   // falscher-akteur de lnAnfrageRepository.anfordern est désormais qm. Le geste qui le
   // remplace a été rejoué par le joueur du banc (BEWEIS-BANC-2026-11-29.jsonl:704, PASS).
   "2026-11-29|statistiker|falscher-akteur|lnAnfrageRepository.anfordern#kontrolle": "ln (R3.2, rejoué : qm falscher-akteur)",
+  // 28.10.2026, r35 Q4 (Koordination : qm sieht alle Menüs, nur lesend) : qm hat jetzt
+  // die Ansicht der Bereiche, die statistiker nicht sieht ; der Generator nimmt qm als
+  // falscher Akteur (kontrollen.mjs), die statistiker-Gesten verlassen das Drehbuch. Die
+  // Ersatz-Gesten qm falscher-akteur hat der Banc-Spieler nachgespielt (Ende von
+  // BEWEIS-BANC-2026-11-26/-27/-29, -12-03/-04) : 18 PASS, Urteile wie zuvor.
+  "2026-11-26|statistiker|falscher-akteur|koordinationRepository.zielSpeichern#kontrolle": "koordination (r35 Q4, rejoué : qm falscher-akteur)",
+  "2026-11-26|statistiker|falscher-akteur|lohnExportRepository.hinterlegen#kontrolle": "lohn (r35 Q4, rejoué : qm falscher-akteur)",
+  "2026-11-26|statistiker|falscher-akteur|sonderfallRepository.aufheben#kontrolle": "lohn (r35 Q4, rejoué : qm falscher-akteur)",
+  "2026-11-26|statistiker|falscher-akteur|sonderfallRepository.setzen#kontrolle": "lohn (r35 Q4, rejoué : qm falscher-akteur)",
+  "2026-11-26|statistiker|falscher-akteur|verwaltungRepository.urlaubJahrUebernehmen#kontrolle": "verwaltung (r35 Q4, rejoué : qm falscher-akteur)",
+  "2026-11-27|statistiker|falscher-akteur|koordinationRepository.zielLoeschen#kontrolle": "koordination (r35 Q4, rejoué : qm falscher-akteur)",
+  "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.kostenLoeschen#kontrolle": "verwaltung (r35 Q4, rejoué : qm falscher-akteur)",
+  "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.kostenSpeichern#kontrolle": "verwaltung (r35 Q4, rejoué : qm falscher-akteur)",
+  "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.kostenWiederherstellen#kontrolle": "verwaltung (r35 Q4, rejoué : qm falscher-akteur)",
+  "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.uebertragVerfallAufheben#kontrolle": "verwaltung (r35 Q4, rejoué : qm falscher-akteur)",
+  "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.urlaubSpeichern#kontrolle": "verwaltung (r35 Q4, rejoué : qm falscher-akteur)",
+  "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.urlaubVorlageEntfernen#kontrolle": "verwaltung (r35 Q4, rejoué : qm falscher-akteur)",
+  "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.urlaubVorlageSetzen#kontrolle": "verwaltung (r35 Q4, rejoué : qm falscher-akteur)",
+  "2026-11-29|statistiker|falscher-akteur|verwaltungRepository.medizinischOeffnen#kontrolle": "verwaltung (r35 Q4, rejoué : qm falscher-akteur)",
+  "2026-12-03|statistiker|falscher-akteur|abschlussRepository.oeffnen#kontrolle": "lohn (r35 Q4, rejoué : qm falscher-akteur)",
+  "2026-12-03|statistiker|falscher-akteur|abschlussRepository.schliessen#kontrolle": "lohn (r35 Q4, rejoué : qm falscher-akteur)",
+  "2026-12-03|statistiker|falscher-akteur|zeitbefundRepository.abrechnungSetzen#kontrolle": "zeitbefund (r35 Q4, rejoué : qm falscher-akteur)",
+  // Zwei waren schon mit statistiker NICHT_SPIELBAR (die Eingabe beschreibt die abrechnungId,
+  // statt sie zu tragen) und bleiben es mit qm : nachgespielt, gleiches Urteil.
+  "2026-12-04|statistiker|falscher-akteur|zeitbefundRepository.abrechnungNachtragen#kontrolle": "zeitbefund (r35 Q4, rejoué : qm falscher-akteur)",
+  "2026-12-04|statistiker|falscher-akteur|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle": "zeitbefund (r35 Q4, rejoué : NICHT_SPIELBAR comme avant)",
+  "2026-12-04|statistiker|falscher-akteur|zeitbefundRepository.korrekturAlsGelesen#kontrolle": "zeitbefund (r35 Q4, rejoué : NICHT_SPIELBAR comme avant)",
+  // OFFEN, der Koordination gemeldet : uebertragVerfallBuchen ist eine « stille » Tür
+  // (R3.3 P2) — ohne Schreibrecht übersprungen, NICHTS geschrieben ({ gesetzt: false,
+  // still: true }). Das Orakel des Generators erwartet « refus » : die qm-Zeile sagt
+  // FAIL (Orakel, nicht App). Die Zelle WRONG ACTOR trägt weiter das alte Siegel.
+  "2026-11-26|statistiker|falscher-akteur|verwaltungRepository.uebertragVerfallBuchen#kontrolle": "verwaltung (r35 Q4, rejoué : FAIL d'oracle, porte still — à trancher)",
   // 27.10.2026, R33 (coordination, trou state:material) : materialRepository.uebersicht
   // n'ecrit plus (catalogue derive dans norm) ; ses gestes de controle quittent le
   // Drehbuch. La mesure passe a la porte d'ecriture vivante inventarFeld, rejouee par
