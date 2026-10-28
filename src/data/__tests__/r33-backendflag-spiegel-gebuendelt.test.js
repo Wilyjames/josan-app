@@ -53,16 +53,16 @@ describe("R3.3 P2 · read_from et kv_spiegel en une lecture", () => {
     expect(["lohn", "verwaltung", "planung"].map(reg.abgleichBeimLesen)).toEqual([false, false, false]);   // R3.4 : planung coupé, aucune lecture n écrit
     faux.zeilen = [{ key: "read_from", value: { lohn: "tables" } }, { key: "kv_spiegel", value: { lohnsaetze: "aus" } }];
     ({ reg } = await frisch());
-    expect(["lohn", "verwaltung", "planung"].map(reg.abgleichBeimLesen)).toEqual([true, true, false]);
+    expect(["lohn", "verwaltung", "planung"].map(reg.abgleichBeimLesen)).toEqual([false, false, false]);   // 28.10.2026 · EXT-33 S02 (Koordinator #20/6) : lire n'écrit jamais — aktiv:false pour verwaltung et lohn, pas explicite stammdatenAbgleichen (avant : [true, true, false])
     faux.zeilen = [{ key: "read_from", value: { lohn: "tables" } }];
     ({ reg } = await frisch());
-    expect(["lohn", "verwaltung", "planung"].map(reg.abgleichBeimLesen)).toEqual([true, true, false]);
+    expect(["lohn", "verwaltung", "planung"].map(reg.abgleichBeimLesen)).toEqual([false, false, false]);   // 28.10.2026 · EXT-33 S02 (Koordinator #20/6) : lire n'écrit jamais — aktiv:false pour verwaltung et lohn, pas explicite stammdatenAbgleichen (avant : [true, true, false])
   });
 
   it("③ lecture en erreur : 'kv', rapprochement d'aujourd'hui", async () => {
     faux.fehler = { code: "XX000", message: "kaputt" };
     const { flag, reg } = await frisch();
     expect(flag.backendFuer("lohn")).toBe("kv");
-    expect(reg.abgleichBeimLesen("lohn")).toBe(true);
+    expect(reg.abgleichBeimLesen("lohn")).toBe(false);   // 28.10.2026 · EXT-33 S02 (Koordinator #20/6) : lire n'écrit jamais — aktiv:false pour verwaltung et lohn, pas explicite stammdatenAbgleichen (avant : true)
   });
 });

@@ -62,7 +62,11 @@ afterEach(() => {
 });
 
 describe("S02 · stammdatenLesen — fiches et taux rapprochés nommément", () => {
-  it("① + ② aujourd'hui : les écarts repartent aux lignes, l'écran lit le bloc, chaque cas est compté", async () => {
+  it("① + ② interrupteurs allumés : les écarts repartent aux lignes, l'écran lit le bloc, chaque cas est compté", async () => {
+    // 28.10.2026 · EXT-33 S02 : « aujourd'hui » = coupé (Koordinator #20/6) ; la
+    // mécanique reste éprouvée ici, interrupteur rallumé pour ce cas seulement.
+    // Le défaut coupé : __tests__/ext33-s02-lesen-schreibt-nie.test.js
+    _abgleichFuerBank("verwaltung", true); _abgleichFuerBank("lohn", true);
     const sd = await stammdatenLesen();
     expect(sd.mitarbeiter.find((m) => m.id === "a1").tel, "l'écran lit le bloc").toBe("0170 1");
     expect(rpcs("stammdaten_fiche_schreiben")).toHaveLength(1);

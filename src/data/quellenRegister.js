@@ -174,7 +174,7 @@ export const QUELLEN_REGISTER = Object.freeze({
         code: [{ datei: "src/modules/verwaltung/repository.js", muster: "Dokument tables übersprungen" }],
       },
     },
-    abgleichBeimLesen: { aktiv: true, funktion: "fichenAbgleichen",
+    abgleichBeimLesen: { aktiv: false, explizit: "stammdatenAbgleichen", funktion: "fichenAbgleichen",   // 28.10 EXT-33 S02 (Koordinator #20/6) : lire n'écrit jamais ; pas explicite = lohnsaetze.js stammdatenAbgleichen (Diagnose)
       kvSchreiber: ["stammdatenSchreiben (Block-Kopie nach den Zeilen)", "Tabs vor der Bascule", "Wiederherstellung/Werksreset (Block)"],
       gemessen: "Produktion 26.10.2026: 1 Fiche mit abweichendem Feld, 14 aktive Zeilen ohne Fiche",
       serverSpiegel: "stammdaten" },
@@ -211,7 +211,7 @@ export const QUELLEN_REGISTER = Object.freeze({
         code: [{ datei: "src/modules/lohn/repository.js", muster: "export function lohnBackend\\(\\) \\{[\\s\\S]{0,320}?\\n  return \"kv\";\\n\\}" }],
       },
     },
-    abgleichBeimLesen: { aktiv: true, funktion: "lohnAbgleichen",
+    abgleichBeimLesen: { aktiv: false, explizit: "stammdatenAbgleichen", funktion: "lohnAbgleichen",   // 28.10 EXT-33 S02 (Koordinator #20/6) : lire n'écrit jamais ; pas explicite = lohnsaetze.js stammdatenAbgleichen (Diagnose)
       kvSchreiber: ["stammdatenSchreiben (Block-Kopie nach den Zeilen)", "Tabs vor der Bascule"],
       gemessen: "Produktion 26.10.2026: 1 abweichender Satz von 1549",
       serverSpiegel: "lohnsaetze" },
@@ -483,7 +483,9 @@ export function registerPruefen(register = QUELLEN_REGISTER, { readFrom = READ_F
           text: `${d}.${name}: bei Abweichung gewinnt das KV (${t.abgleich}).` });
     }
     const a = e && e.abgleichBeimLesen;
-    if (a && !a.aktiv && (a.kvSchreiber || []).length && !serverSpiegelAn(a.serverSpiegel))
+    if (a && !a.aktiv && (a.kvSchreiber || []).length && !serverSpiegelAn(a.serverSpiegel) && a.explizit)   // 28.10 EXT-33 S02 : pas explicite enregistré → l'écart reste NOMMÉ (hinweis), se rapproche au geste
+      hinweise.push({ art: "abgleich_explizit", domaene: d, operation: a.explizit, text: `${d}: Abgleich beim Lesen aus; Abweichungen nur über ${a.explizit} (Diagnose).` });
+    else if (a && !a.aktiv && (a.kvSchreiber || []).length && !serverSpiegelAn(a.serverSpiegel))
       inkonsistenzen.push({ art: "abgleich_aus_trotz_kv_schreiber", domaene: d,
         text: `${d}: Abgleich beim Lesen aus, obwohl noch KV-Schreiber existieren (${a.kvSchreiber.join(", ")}).` });
   }

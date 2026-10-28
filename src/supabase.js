@@ -1,6 +1,6 @@
 // Client Supabase + "mode Team" + temps réel.
 // L'app stocke ses données dans app_state (clé -> valeur), centralisé et partagé.
-import { createClient } from "@supabase/supabase-js";
+import { createClient } from "@supabase/supabase-js"; import { intentFuer } from "./lib/schreibIntent.js";   // EXT-33 S03
 import { umgebungVonHost } from "./lib/umgebung.js"; import { nullZeilenIstRefus, nurLesenRefus } from "./lib/nullZeilenRefus.js"; // T6-S (23.10) : module-feuille, sans import
 // n°342 — le statut du canal temps réel, lu au lieu d'être jeté. Module-feuille
 // sans aucun import : rien à craindre de l'ordre d'évaluation des chunks (n°98).
@@ -347,7 +347,7 @@ const SUPABASE_SPEICHER = {
   /** Écrit la clé. `erwartung` = { da, v } tel que lu ; absent ou version
    *  inconnue → écriture inconditionnelle (comportement d'avant).
    *  Lève { kollision: true } quand quelqu'un a écrit entre-temps ; un refus de droit (42501) quand la RLS a filtré la ligne (T6-S, lib/nullZeilenRefus.js). */
-  async set(key, value, erwartung) {
+  async set(key, value, erwartung) { const supabase = intentKlient(key, value);   // EXT-33 S03 : en-tête d'intention, Schalter allumé seulement (fin du fichier)
     // W4 (27.10.2026) — une clé lue « en part » par CE compte s'écrit en part :
     // le serveur fond ce que l'écran a construit dans la valeur complète.
     if (eigenGelesen.hat(aktuellesKonto, key)) return eigenSchreiben(supabase, key, value, erwartung, { mitStatus });
@@ -915,3 +915,30 @@ for (const name of ["set", "setTeil", "setMitEntfernen"]) {   // 3.5.4 : la gest
 }
 // Banc : vider le tampon. Propriété et non `export` : la fin de ce fichier est jouée telle quelle par des bancs (new Function).
 SUPABASE_SPEICHER._lesePufferFuerBank = () => { lesePuffer.clear(); return lesePuffer; };
+
+// 28.10.2026 · EXT-33 · S03 — l'intention d'écriture voyage en EN-TÊTE
+// (`x-schreib-intent`, lu par trg_97_schreib_quittung, 20261030400100). L'intention
+// de la clé vient de la file (lib/storage.js → lib/schreibIntent.js) et n'existe
+// que Schalter `v2:schreib_quittung` allumé — sans elle, `intentKlient` rend le
+// client tel quel et la requête part comme avant. `quittung` demande au
+// serveur si l'intention est arrivée. Banc : lib/__tests__/ext33-s03-schreib-quittung.test.js
+function intentKlient(key, wert) {
+  const intent = intentFuer(key, wert);
+  if (!intent) return supabase;
+  const basis = supabase;
+  return Object.assign(Object.create(basis), {
+    from(tabelle) {
+      const b = basis.from(tabelle);
+      for (const m of ["update", "insert", "upsert"]) {
+        const f = b[m].bind(b);
+        b[m] = (...a) => { const r = f(...a); return r && typeof r.setHeader === "function" ? r.setHeader("x-schreib-intent", String(intent)) : r; };
+      }
+      return b;
+    },
+  });
+}
+SUPABASE_SPEICHER.quittung = async function quittung(intent) {
+  const { data, error, status } = await supabase.rpc("schreib_quittung", { p_intent: intent });
+  if (error) throw mitStatus(error, status);
+  return data || null;
+};
