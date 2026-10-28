@@ -45,6 +45,9 @@ beforeAll(async () => {
     await db.query("insert into public.profiles (id, email, role, drole) values ($1, $2, $3, $4) on conflict (id) do nothing",
       [uid(i), `${r}.ext32s@test`, ma ? "mitarbeiter" : "disposition", ma ? null : ROLLE_ZU_DROLE[r]]);
   }
+  // 28.10.2026 (Gegenprobe EXT-50, r31 409) : à la pose, AVANT tout acte, le compteur existe déjà avec
+  // le marqueur — sinon le premier client l'écrivait par-dessus la ligne du trigger (insert → 409).
+  if (!OHNE) expect(await stand()).toMatchObject({ anzahl: 0, server: true });
   await setze("state:eventlog", eintraege(2, "h"));
   await setze("state:eventlog_tag_2026-10-27", eintraege(3, "g"));
 }, 300000);
@@ -80,9 +83,10 @@ describe("EXT-32 P15 (a) — le compteur tenu au serveur", () => {
     await setze("state:eventlog_archiv", eintraege(9, "z"));
     expect((await stand()).version).toBe(v);
   });
-  it("③ fonction non exécutable ; rejouable", async () => {
+  it("③ fonctions non exécutables ; rejouable", async () => {
     for (const r of ["anon", "authenticated"])
-      expect((await q("select has_function_privilege($1, 'public.eventlog_stand_nachfuehren()', 'execute') d", [r]))[0].d, r).toBe(false);
+      for (const f of ["eventlog_stand_nachfuehren()", "eventlog_stand_setzen()"])
+        expect((await q("select has_function_privilege($1, $2, 'execute') d", [r, "public." + f]))[0].d, `${r} ${f}`).toBe(false);
     await db.exec(readFileSync(`supabase/migrations/${MIGRATION}`, "utf8"));
     expect((await q("select count(*)::int n from pg_trigger where tgname like 'trg_39_eventlog_stand%'"))[0].n).toBe(2);
   });

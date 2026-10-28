@@ -34,14 +34,19 @@
 --   drop trigger if exists trg_39_eventlog_stand on public.app_state;
 --   drop trigger if exists trg_39_eventlog_stand_weg on public.app_state;
 --   drop function if exists public.eventlog_stand_nachfuehren();
+--   drop function if exists public.eventlog_stand_setzen();
 --   (le compteur reste avec `server: true` jusqu'au prochain acte : le client
 --    le réécrit alors… seulement s'il ne voit plus le marqueur. Pour revenir
 --    entièrement : update public.app_state set value = (value::jsonb - 'server')::text
 --      where key = 'state:eventlog_stand';)
 -- =============================================================================
 
-create or replace function public.eventlog_stand_nachfuehren()
-returns trigger
+-- Le calcul, une seule fois : appelé par le trigger et, à la pose, par la
+-- migration elle-même (le compteur EXISTE alors avec `server: true` avant le
+-- premier acte — sinon le client, qui ne voit pas encore le marqueur, écrirait
+-- sa propre ligne par-dessus celle que le trigger vient de poser : 409).
+create or replace function public.eventlog_stand_setzen()
+returns void
 language plpgsql
 security definer
 set search_path = public, pg_temp
@@ -64,6 +69,19 @@ begin
   values ('state:eventlog_stand', v_wert, 1, now())
   on conflict (key) do update
     set value = excluded.value, version = coalesce(s.version, 0) + 1, updated_at = now();
+end;
+$$;
+
+revoke all on function public.eventlog_stand_setzen() from public, anon, authenticated;
+
+create or replace function public.eventlog_stand_nachfuehren()
+returns trigger
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+begin
+  perform public.eventlog_stand_setzen();
   return null;
 end;
 $$;
@@ -87,3 +105,6 @@ create trigger trg_39_eventlog_stand_weg
   for each row
   when (old.key = 'state:eventlog' or starts_with(old.key, 'state:eventlog_tag_'))
   execute function public.eventlog_stand_nachfuehren();
+
+-- À la pose : le compteur porte le marqueur dès maintenant (voir plus haut).
+select public.eventlog_stand_setzen();

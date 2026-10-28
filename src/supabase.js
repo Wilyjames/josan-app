@@ -926,7 +926,7 @@ SUPABASE_SPEICHER.dateiMeta = async function dateiMeta(keys) {
 // INVOKER). Un groupe qui contient une part propre (kvEigen) ou une clé lue par une table est dit `unsicher` : la
 // RPC ne voit que app_state, le client le relit comme avant. Lève si la RPC manque (PGRST202).
 SUPABASE_SPEICHER.chatBilanz = async function chatBilanz(gruppen, mich, dedup) {
-  const unsicher = gruppen.map((g, i) => (g.some((k) => eigenSchluessel(k) || tabellenSchluessel([k], leseModus).length) ? i : null)).filter((i) => i != null);
+  const unsicher = gruppen.map((g, i) => (g.some((k) => eigenSchluessel(k) || parTuer(k)) ? i : null)).filter((i) => i != null);
   const { data, error, status } = await supabase.rpc("chat_faden_bilanz", { p_gruppen: gruppen, p_mich: mich ?? null, p_dedup: dedup !== false });
   if (error) throw mitStatus(error, status);
   return { zeilen: Array.isArray(data) ? data : [], unsicher };
