@@ -47,7 +47,7 @@ import { pflichtId } from "../../lib/pflichten/registre.js";
 import { weekEinsaetze, geplanteSchicht } from "../../lib/woche.js";
 import { dayDate, isoDay, revDate } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
-import { dokumentRegel } from "../verwaltung/logic.js";
+import { dokumentRegel, funktionenVon } from "../verwaltung/logic.js";
 import { VORSCHAU_HORIZONT_STANDARD } from "../../lib/vorschauAblauf.js";
 
 /** Les résultats qui ouvrent un fait AVANT une vacation. Les mêmes que S1
@@ -86,7 +86,7 @@ export function einsaetzeImFenster(weeks, fenster) {
       const tag = d ? isoDay(d) : "";
       if (!tag || tag < fenster.vonIso || tag > fenster.bisIso) continue;
       out.push({ einsatzId: txt(e.id), name, maId: txt(e.maId), funktion: txt(e.funktion),
-        baustelle: txt(e.baustelle), tag, weekTag: txt(w.tag) });
+        zweitfunktion: txt(e.zweitfunktion), baustelle: txt(e.baustelle), tag, weekTag: txt(w.tag) });
     }
   }
   return out.sort((a, b) => a.tag.localeCompare(b.tag) || a.name.localeCompare(b.name));
@@ -107,10 +107,28 @@ function personVon(e, mitarbeiter) {
     // a personne à qui demander. La branche du NOM, juste en dessous, rendait
     // déjà `null` dans le même cas. `ohnePerson` compte ces pièces (plus bas)
     // : elles ne disparaissent pas du récit, elles cessent d'accuser.
-    return m ? { id: txt(m.id), name: txt(m.name) || e.name } : null;
+    return m ? { id: txt(m.id), name: txt(m.name) || e.name, ma: m } : null;
   }
   const gleich = liste.filter((x) => x && txt(x.name).toLowerCase() === e.name.toLowerCase());
-  return gleich.length === 1 ? { id: txt(gleich[0].id), name: txt(gleich[0].name) } : null;
+  return gleich.length === 1 ? { id: txt(gleich[0].id), name: txt(gleich[0].name), ma: gleich[0] } : null;
+}
+
+// ============================================================
+//  28.10.2026 · EXT-10b — LA COUVERTURE POSE LA QUESTION DE LA PORTE.
+//
+//  Mesuré sur le monde VT2609 (banc `ext10b-eine-aussage-ueberall`) : la
+//  porte du plan (`darfEingeplantWerden`) juge la PAIRE de fonctions d'une
+//  cellule (décision de Wilfrid du 17.09 : qui travaille aussi comme Bahnerder
+//  a besoin des pièces du Bahnerder) et, pour une cellule SANS fonction, les
+//  fonctions INSCRITES de la personne. Ce fichier ne passait que `funktion`,
+//  ou rien : le plan refusait « SIM5 … (fehlt) » pendant que le cockpit
+//  ne levait aucun cas « Pflicht vor Einsatz ». Même liste, même réponse.
+// ============================================================
+/** Les fonctions qu'une vacation exige, comme la porte du plan les lit. */
+export function einsatzFunktionen(e, ma, maFunktionen) {
+  const f = clean(e && e.funktion), z = clean(e && e.zweitfunktion);
+  if (!f) return [...funktionenVon(ma, maFunktionen)];
+  return z && z !== f ? [f, z] : [f];
 }
 
 /**
@@ -152,7 +170,7 @@ export function personenDeckungsLage({ verwaltung = null, mitarbeiter = null, we
     const d = deckungAusLesung({ eintraege: lesung.eintraege, stand: lesung.stand, typen: verwaltung.dokumentTypen,
       regime, autoritaet: katalog.anforderungen.find((a) => a.familie === "dokument")
         ? katalog.anforderungen.find((a) => a.familie === "dokument").autoritaet : null,
-      ziel: { art: "person", id: p.id }, stichtag: e.tag, funktionen: e.funktion ? [e.funktion] : [], zugriff });
+      ziel: { art: "person", id: p.id }, stichtag: e.tag, funktionen: einsatzFunktionen(e, p.ma, verwaltung.maFunktionen), zugriff });
     for (const r of d.ergebnisse) {
       if (r.nichtAnwendbar || !OEFFNET_VOR_EINSATZ.includes(r.ergebnis)) continue;
       const code = r.anforderung.code;
