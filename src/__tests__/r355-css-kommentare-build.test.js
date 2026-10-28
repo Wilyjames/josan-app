@@ -12,12 +12,20 @@
 //     GLEICH dem Original ohne seine Kommentare (CSS-bewusst gezählt, Strings
 //     in Anführungszeichen geschützt) — und um > 500 KB kürzer ;
 //   ④ vite.config.js hängt das Plugin für den Build an styles.js.
+//   ⑤ (Zusatz, Koordinator #20 6479380000, 28.10.2026) der Leerraum : der
+//     erzeugte CSS-Text nach Kommentaren UND Leerraum ist (a) Zeichen für
+//     Zeichen der ohne Kommentare, wenn man allen Leerraum außerhalb von
+//     Anführungszeichen streicht (nur Leerraum weg), (b) für lightningcss
+//     dieselben Regeln in derselben Reihenfolge (minifiziert gleich) ;
+//     geschützt : Strings, url(…), Leerraum neben , : + > ~ ( ) (nach Komma : lightningcss
+//     hält in color-mix(… var() …) den Leerraum als Token — darum bleibt er).
 // ============================================================
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { cssKommentareEntfernen } from "../../scripts/lib/css-kommentare.mjs";
+import { cssKommentareEntfernen, cssLeerraumKuerzen, cssLeerraumTeil } from "../../scripts/lib/css-kommentare.mjs";
+import { transform } from "lightningcss";
 
 /** CSS-bewusst : Kommentare außerhalb von "…"/'…' entfernen. */
 function cssOhneKommentare(s) {
@@ -81,4 +89,30 @@ describe("R3.5.5 · P18 : CSS-Kommentare beim Build entfernt", () => {
     expect(SRC).toMatch(/apply: "build"/);
     expect(SRC).toContain("\\/src\\/styles(\\.js|\\/[^/]+\\.js)$");
   });
+
+  it("⑤ Leerraum : nur Leerraum weg, dieselben Regeln (lightningcss), Strings / url / Kombinatoren geschützt", async () => {
+    expect(cssLeerraumTeil(".a {\n  color : red ;\n}\n\n.b ,\n .c{top:0}")).toBe(".a{color : red;}.b , .c{top:0}");
+    expect(cssLeerraumTeil('a :hover{content:"  x  ";width:calc(1px + 2px)} .d > .e{background:url(a b.png)}')).toBe('a :hover{content:"  x  ";width:calc(1px + 2px)}.d > .e{background:url(a b.png)}');
+    expect(cssLeerraumTeil(" .a { } ")).toBe(" .a{} ");
+    expect(cssLeerraumTeil('.a{content:"offen}')).toBe('.a{content:"offen}');
+    const ohneLeer = (s) => { let aus = ""; let q = null; for (let i = 0; i < s.length; i++) { const c = s[i]; if (q) { aus += c; if (c === "\\") { aus += s[++i] || ""; } else if (c === q) q = null; continue; } if (c === '"' || c === "'") { q = c; aus += c; continue; } if (!/\s/.test(c)) aus += c; } return aus; };
+    const pfad = path.join(process.cwd(), "src/styles.js");
+    const k = cssKommentareEntfernen(fs.readFileSync(pfad, "utf8"));
+    const l = cssLeerraumKuerzen(k.code);
+    expect(l.entfernt).toBeGreaterThan(15_000);   // gemessen 20 390 : styles.js ist schon dicht (34 KB Leerraum in allen Template-Teilen)
+    const tmp = pfad.replace(/\.js$/, ".r355l.tmp.js");
+    fs.writeFileSync(tmp, l.code);
+    let neu; try { neu = await import(tmp + "?t=" + Date.now()); } finally { fs.unlinkSync(tmp); }
+    const original = await import(pfad);
+    for (const key of Object.keys(original)) if (key !== "css") expect(JSON.stringify(neu[key]), key).toBe(JSON.stringify(original[key]));
+    // src/styles/*.js gehen per ${…} ungekürzt (dort nur Kommentare) ein : verglichen wird styles.js mit seinen Einschüben, beide ohne Kommentare
+    const ref = cssOhneKommentare(original.css); const gekuerzt = cssOhneKommentare(neu.css);
+    expect(gekuerzt.length).toBeLessThan(ref.length - 15_000);
+    expect(ohneLeer(gekuerzt)).toBe(ohneLeer(ref));
+    const min = (c) => transform({ filename: "s.css", code: Buffer.from(c), minify: true, errorRecovery: true }).code.toString();
+    const ma = min(gekuerzt), mb = min(ref);
+    if (ma !== mb) { let i = 0; while (ma[i] === mb[i]) i++; console.log("DIFF", JSON.stringify(mb.slice(i - 120, i + 80)), "\n NEU", JSON.stringify(ma.slice(i - 120, i + 80))); }
+    expect(ma === mb).toBe(true);
+    console.log(`P18 Leerraum : ${l.entfernt} Zeichen weniger in styles.js (nach ${k.entfernt} Kommentarzeichen)`);
+  }, 120000);
 });

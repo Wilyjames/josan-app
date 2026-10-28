@@ -59,6 +59,10 @@ const BACKENDS = ["kv", "dual", "tables"];
 let appConfigFlag = null;   // la décision d'ÉQUIPE (app_config read_from.planung), une fois lue
 let appConfigLaden = null;  // la lecture en cours, ou null
 let appConfigGrund = null;  // pourquoi la dernière lecture n'a rien rendu, ou null
+let archivSchalter = false; // R3.5.5 EXT-27 P17 : app_config read_from.archive_auf_abruf === true (absent, autre valeur, non lu : AUS)
+
+/** P17 (R3.5.5) : le Schalter `archive_auf_abruf` de l'équipe ; `false` tant qu'il n'est pas lu, en démo, hors équipe. */
+export function archiveAufAbruf() { return !DEMO && istTeamModus() && archivSchalter; }
 
 // ============================================================
 //  SIM5 · 23.10.2026 — ABW-PLAN-MAGAZIN-STANDARD-01 : UNE SAISIE PARTAIT AU
@@ -126,6 +130,7 @@ function ladeAppConfigFlag({ erzwingen = false, frist = 3000 } = {}) {
       const { data, error } = await supabase
         .from("app_config").select("value").eq("key", "read_from").maybeSingle();
       const v = data && data.value && data.value.planung;
+      archivSchalter = !!(data && data.value && data.value.archive_auf_abruf === true);   // R3.5.5 EXT-27 P17 : même ligne, aucune lecture de plus
       if (BACKENDS.includes(v)) { appConfigFlag = v; appConfigGrund = null; }
       else appConfigGrund = error ? String(error.message || error) : "read_from.planung nicht gesetzt";
     } catch (e) {

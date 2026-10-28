@@ -39,6 +39,56 @@ export function cssKommentareEntfernen(code) {
   return { code: aus, entfernt };
 }
 
+// R3.5.5 · EXT-27 · P18-Zusatz (Koordinator #20 6479380000) — DER LEERRAUM.
+// Je Template-Teil, NACH den Kommentaren : jede Folge von Leerraum wird EIN
+// Leerzeichen ; neben { } ; fällt es ganz weg. Nie angefasst : "…", '…',
+// url(…) ; neben , : + > ~ ( ) bleibt der Leerraum (`a :hover`, calc(1px + 2px)).
+// Ein Teil mit offenem Anführungszeichen oder url( bleibt, wie er ist. Die
+// Ränder eines Teils (vor/nach ${…}) behalten ihr eines Leerzeichen.
+const LEER = /\s/;
+const WEG_NEBEN = new Set(["{", "}", ";"]);
+export function cssLeerraumTeil(roh) {
+  let aus = ""; let i = 0;
+  while (i < roh.length) {
+    const c = roh[i];
+    if (c === '"' || c === "'") {
+      let e = i + 1;
+      while (e < roh.length && roh[e] !== c && roh[e] !== "\n") e += roh[e] === "\\" ? 2 : 1;
+      if (e >= roh.length || roh[e] !== c) return roh;
+      aus += roh.slice(i, e + 1); i = e + 1; continue;
+    }
+    if (/^url\(/i.test(roh.slice(i, i + 4))) {
+      const e = roh.indexOf(")", i);
+      if (e < 0) return roh;
+      aus += roh.slice(i, e + 1); i = e + 1; continue;
+    }
+    if (LEER.test(c)) {
+      let e = i; while (e < roh.length && LEER.test(roh[e])) e++;
+      const vor = aus[aus.length - 1]; const nach = roh[e];
+      const rand = i === 0 || e >= roh.length;
+      if (rand || !(WEG_NEBEN.has(vor) || WEG_NEBEN.has(nach))) aus += " ";
+      i = e; continue;
+    }
+    aus += c; i++;
+  }
+  return aus;
+}
+
+/** → { code, entfernt } : der Leerraum aller Template-Teile (nach `cssKommentareEntfernen`). */
+export function cssLeerraumKuerzen(code) {
+  const teile = templateTeile(parseAst(code), []).sort((a, b) => b.start - a.start);
+  let aus = code; let entfernt = 0;
+  for (const t of teile) {
+    const roh = code.slice(t.start, t.end);
+    if (roh.includes("/*") || roh.includes("\\")) continue;   // ein offener Kommentar, ein Escape : der Teil bleibt
+    const neu = cssLeerraumTeil(roh);
+    if (neu === roh) continue;
+    entfernt += roh.length - neu.length;
+    aus = aus.slice(0, t.start) + neu + aus.slice(t.end);
+  }
+  return { code: aus, entfernt };
+}
+
 /** Vite : nur im Build, nur src/styles.js und src/styles/*.js (tablet.js … per ${…} eingefügt). */
 export function cssKommentarePlugin() {
   return {
@@ -46,8 +96,9 @@ export function cssKommentarePlugin() {
     apply: "build",
     transform(code, id) {
       if (!/\/src\/styles(\.js|\/[^/]+\.js)$/.test(id.split("?")[0].split("\\").join("/"))) return null;
-      const { code: neu, entfernt } = cssKommentareEntfernen(code);
-      return entfernt ? { code: neu, map: null } : null;
+      const k = cssKommentareEntfernen(code);
+      const l = cssLeerraumKuerzen(k.code);
+      return k.entfernt + l.entfernt ? { code: l.code, map: null } : null;
     },
   };
 }
