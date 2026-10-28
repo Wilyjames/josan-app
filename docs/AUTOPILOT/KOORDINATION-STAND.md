@@ -1,6 +1,6 @@
 # Koordination Stand (geführt vom RELAIS, Konto 3)
 
-Letzter Lauf: 28.10.2026 22:52Z. Keine Secrets in dieser Datei.
+Letzter Lauf: 28.10.2026 23:09Z. Keine Secrets in dieser Datei.
 
 ## ⚠ Konto 2 nicht verfügbar (ab ~22:27Z, ca. 2 h 14 min)
 - Ersatz ist **alleiniger Leitstand**. Entscheide trifft weiter nur Koordinator-1 ([6482267301](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6482267301)).
@@ -61,14 +61,14 @@ Letzter Lauf: 28.10.2026 22:52Z. Keine Secrets in dieser Datei.
 ## RENDUs (offen, warten auf Annahme, Merge durch K3-TRAIN)
 | Los | SHA | Prüfer | Link |
 |---|---|---|---|
-| EXT-27/52 | Endkopf nach K3-BOOT (Basis `651232438`), RENDU bis 23:15Z | danach PRÜFER-4 | #35 |
-| EXT-32 | `c4dbcd7c5` | PRÜFER-3, breit | [#39 6481969428](https://github.com/Wilyjames/josan-app/pull/39#issuecomment-6481969428) |
+| EXT-27/52 | K3-BOOT RENDU `4f1e2e03f` (23:07Z) | PRÜFER-4 | [#35 6483029656](https://github.com/Wilyjames/josan-app/pull/35#issuecomment-6483029656) |
+| EXT-32 | `c4dbcd7c5` **ROT** (`echtzeitKarte.js` nicht neu erzeugt). Ein K3-Fixer ist beauftragt ([6482972060](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6482972060)) | PRÜFER-3 | [#39 6481969428](https://github.com/Wilyjames/josan-app/pull/39#issuecomment-6481969428) |
 | EXT-38 | `17a835df3` (angenommen, Merge nach EXT-32) | PRÜFER-3 | #39 |
 | EXT-34 | `1c3fd8d56` | PRÜFER-4, Last 2/3/4 | [#42 6482156546](https://github.com/Wilyjames/josan-app/pull/42#issuecomment-6482156546) |
 | K3-WARM | `abae207f3`, RENDU zu (b) fehlt noch | – | #35 |
 
 ## Train
-- `ext/train-r355` @ `4b34efa37`, Besitzer jetzt **K3-TRAIN** (`session_01CJuqpnvc95xw76GMgc2drP`, seit 22:39Z). Bis 22:52Z gibt es keinen neuen Push, und von Konto 2 kommt keiner. Danach 8 Shards auf Konto 3 („SHARD-355 i/8“ auf #19), dann „3.5.5 FERTIG <SHA>“ mit den Migrationen.
+- `ext/train-r355` @ `4b34efa37`, Besitzer jetzt **K3-TRAIN** (`session_01CJuqpnvc95xw76GMgc2drP`, seit 22:39Z). Bis 23:09Z gibt es keinen neuen Push. EXT-24 (angenommen 22:43Z) ist noch nicht gemergt. Danach 8 Shards auf Konto 3 („SHARD-355 i/8“ auf #19), dann „3.5.5 FERTIG <SHA>“ mit den Migrationen.
 
 ## Zeitplan 3.5.5
 - **Neu** (6482267301): RENDU-Schluss 23:15Z · Schluss-Kopf von K3-TRAIN und 8 Shards ~23:30Z · FERTIG → Staging ~00:00Z · Retest R1–R8 automatisch bis ~00:30Z · Inhaber-OK → Prod ~01:15Z.
