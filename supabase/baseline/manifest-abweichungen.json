@@ -1898,6 +1898,8 @@
       "funktion:papierkorb_plan_block_ablegen(p_block uuid, p_quelle text)",
       "funktion:papierkorb_plan_einlegen(p_tag text, p_teil text, p_eintrag text, p_daten jsonb, p_bezeichnung text, p_quelle text, p_version bigint, p_bi integer)",
       "funktion:papierkorb_plan_erste_sid(p_blk jsonb)",
+      "funktion:papierkorb_plan_grund_nachtragen()",
+      "funktion:papierkorb_plan_kasten_id(p_blk jsonb)",
       "funktion:papierkorb_plan_monat_zu(p_tag text)",
       "funktion:papierkorb_plan_name(p_blk jsonb)",
       "funktion:papierkorb_plan_tag_geplant(p_tag jsonb)",
@@ -1908,6 +1910,8 @@
       "koerper:papierkorb_plan_block_ablegen(p_block uuid, p_quelle text)",
       "koerper:papierkorb_plan_einlegen(p_tag text, p_teil text, p_eintrag text, p_daten jsonb, p_bezeichnung text, p_quelle text, p_version bigint, p_bi integer)",
       "koerper:papierkorb_plan_erste_sid(p_blk jsonb)",
+      "koerper:papierkorb_plan_grund_nachtragen()",
+      "koerper:papierkorb_plan_kasten_id(p_blk jsonb)",
       "koerper:papierkorb_plan_monat_zu(p_tag text)",
       "koerper:papierkorb_plan_name(p_blk jsonb)",
       "koerper:papierkorb_plan_tag_geplant(p_tag jsonb)",
@@ -1918,6 +1922,7 @@
       "koerper:plan_woche_schreiben_kern(p_tag text, p_woche jsonb, p_gelesen jsonb)",
       "spalte:papierkorb.bezeichnung",
       "spalte:papierkorb.herkunft",
+      "trigger:event_log.trg_93_event_log_papierkorb_grund",
       "trigger:plan_bloecke.trg_93_plan_bloecke_papierkorb",
       "trigger:schichten.trg_93_schichten_papierkorb"
     ]

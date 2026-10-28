@@ -16,6 +16,8 @@
 //    droits, erreurs ; le noyau n'a plus d'EXECUTE client.
 //  ⑥ rôles : restaurer master/chefin seuls ; lire « plan » Admin/GF seuls.
 //  ⑦ sid_vorhanden, woche_fehlt ; ⑧ rejouable ; ⑨ coût ≤ 10 ms (médiane).
+//  ⑪ Altbestand sans sid : reconnu à son empreinte (kasten:<hash>), restaurable ;
+//  ⑫ le Grund d'une Personenzeile vient du Verlauf, dans les deux ordres ;
 //  ⑩ F4 A : le LN « <semaine>|<bi> » du Kasten attend le Kasten (kasten_zuerst),
 //    puis revient sous le NOUVEL bi ; seule la clef change dans son texte.
 //  ROUGE SANS LE FIX : EXT21_PLAN_OHNE=1 (la base sans 340000).
@@ -40,7 +42,8 @@ const tag = (p, d, voll = true) => [voll ? "07:00-16:00" : "", voll ? `Kunde ${p
 const zeile = (fn, name) => Array.from({ length: 7 }, () => [fn, name, ""]);
 const kasten = (p) => ({ t: Array.from({ length: 7 }, () => `Baustelle ${p}`), a: `Teststraße ${p}`,
   d: Array.from({ length: 7 }, (_, d) => tag(p, d, d < 5)),
-  p: [zeile("Vorarbeiter", `Person ${p}1`), zeile("Helfer", `Person ${p}2`)], m: [] });
+  p: [zeile("Vorarbeiter", `Person ${p}1`), zeile("Helfer", `Person ${p}2`)],
+  m: [[2, `Bagger ${p}`, "1", "", ""], [3, `Kran ${p}`, "1", "", ""]] });
 const MONDAY = "2026-11-02";
 
 let db;
@@ -122,15 +125,21 @@ describe("② Tag/Schicht", () => {
     const T = "2026-W45t";
     const [A] = await neueWoche(T);
     const vorher = (await lesenAls("administrator", T)).woche.blocks[0];
-    const leer = (b) => { b[0].d[2] = ["", "", "", "", "", "", "", "", "", "", "", "", "", `sid-${A}-2`]; b[0].t[2] = ""; return b; };
+    // comme delSchichtAusfuehren : champs vidés, titre vidé, matériel du jour retiré
+    const leer = (b) => { b[0].d[2] = ["", "", "", "", "", "", "", "", "", "", "", "", "", `sid-${A}-2`]; b[0].t[2] = "";
+      b[0].m = b[0].m.filter((x) => Number(x[0]) !== 2); return b; };
     expect((await aendern(T, leer)).ok).toBe(true);
     const k = await korb(T);
     expect(k.map((z) => [z.teil, z.eintrag_id])).toEqual([["tag", `sid-${A}-2`]]);
     expect(k[0].daten.tag).toEqual(vorher.d[2]);
     expect(k[0].daten.t).toBe(vorher.t[2]);
     expect(k[0].daten.p).toEqual(vorher.p.map((z) => z[2]));
+    expect(k[0].daten.m, "le matériel du jour suit le jour").toEqual([[2, `Bagger ${A}`, "1", "", ""]]);
     expect(await zurueckAls("administrator", k[0].id)).toMatchObject({ ok: true });
-    expect((await lesenAls("administrator", T)).woche.blocks[0]).toEqual(vorher);
+    const zurueck = (await lesenAls("administrator", T)).woche.blocks[0];
+    const sortiert = (m) => [...m].sort((a, b) => Number(a[0]) - Number(b[0]));
+    expect({ ...zurueck, m: sortiert(zurueck.m) }).toEqual({ ...vorher, m: sortiert(vorher.m) });
+    expect(zurueck.m.length, "pas de doublon").toBe(vorher.m.length);
     // à nouveau vidé, puis réoccupé : la restauration n'écrase pas
     expect((await aendern(T, leer)).ok).toBe(true);
     expect((await aendern(T, (b) => { b[0].d[2][0] = "08:00-12:00"; return b; })).ok).toBe(true);
@@ -279,6 +288,52 @@ describe("⑩ F4 A : le LN du Kasten suit le Kasten", () => {
     const [ev] = await q("select * from public.event_log where ref_id = $1", [ln.id]);
     expect(ev).toMatchObject({ domaene: "ln", aktion: "papierkorb_wiederhergestellt", grund: "Baustelle gelöscht" });
     expect(ev.payload.umgeschluesselt).toEqual({ von: `${T}|1`, nach: `${T}|2` });
+  }, 120000);
+});
+
+describe("⑪ Altbestand sans sid", () => {
+  it("B (sans sid) retiré de A/B/C : déposé (kasten:<hash>), restaurable ; un Kasten changé n'est pas pris pour retiré", async () => {
+    const T = "2026-W51o";
+    const ohneSid = (p) => { const k = kasten(p); k.d = k.d.map((t) => t.slice(0, 13)); return k; };
+    const P = ["A", "B", "C"].map((x) => T + x);
+    expect((await schreibenAls("administrator", T, { monday: MONDAY, blocks: P.map(ohneSid) }, null)).ok).toBe(true);
+    const vorher = (await lesenAls("administrator", T)).woche.blocks[1];
+    // un autre Kasten change en même temps : seul B manque
+    expect((await aendern(T, (b) => { b[2].d[0][1] = "Kunde neu"; return [b[0], b[2]]; })).ok).toBe(true);
+    const k = await korb(T);
+    expect(k.length, JSON.stringify(k.map((z) => z.eintrag_id))).toBe(1);
+    expect(k[0].eintrag_id).toMatch(/^kasten:/);
+    expect(k[0].daten).toEqual(vorher);
+    expect(await zurueckAls("geschaeftsfuehrung", k[0].id)).toMatchObject({ ok: true, bi: 2 });
+    expect((await lesenAls("administrator", T)).woche.blocks[2]).toEqual(vorher);
+  }, 120000);
+});
+
+describe("⑫ le Grund d'une Personenzeile (par le Verlauf)", () => {
+  const verlauf = (T, grund) => db.query(`insert into public.event_log (am, typ, domaene, aktion, akteur, ref_text, payload)
+    values (now(), 'plan.personenzeile_geloescht', 'plan', 'personenzeile_geloescht', $1, $2, $3)`,
+    [SUB.administrator, T, JSON.stringify({ details: { bi: 0, pi: 0, grund } })]);
+  it("le Verlauf d'abord, puis l'écriture", async () => {
+    const T = "2026-W51g";
+    await neueWoche(T);
+    await verlauf(T, "krank gemeldet");
+    expect((await aendern(T, (b) => { b[0].p = [b[0].p[1]]; return b; })).ok).toBe(true);
+    expect((await korb(T)).map((z) => [z.teil, z.grund])).toEqual([["person", "krank gemeldet"]]);
+  }, 120000);
+  it("l'écriture d'abord, puis le Verlauf", async () => {
+    const T = "2026-W51h";
+    await neueWoche(T);
+    expect((await aendern(T, (b) => { b[0].p = [b[0].p[1]]; return b; })).ok).toBe(true);
+    expect((await korb(T))[0].grund).toBeNull();
+    await verlauf(T, "Doppelt eingetragen");
+    expect((await korb(T)).map((z) => [z.teil, z.grund])).toEqual([["person", "Doppelt eingetragen"]]);
+  }, 120000);
+  it("un Verlauf d'une autre semaine ne touche rien", async () => {
+    const T = "2026-W51i";
+    await neueWoche(T);
+    expect((await aendern(T, (b) => { b[0].p = [b[0].p[1]]; return b; })).ok).toBe(true);
+    await verlauf("2026-W51x", "fremd");
+    expect((await korb(T))[0].grund).toBeNull();
   }, 120000);
 });
 
