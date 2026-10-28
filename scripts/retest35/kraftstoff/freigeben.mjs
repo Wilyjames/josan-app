@@ -1,0 +1,26 @@
+// Rolle kraftstoff, Desktop 1280: die RETEST35-Anfrage (Kamil Nowak, Schicht « RETEST35 Bestätigung ») freigeben.
+import { oeffnen, text, SHOTS } from "./lib.mjs";
+const s = await oeffnen("kraftstoff", "desktop");
+const p = s.page;
+await p.click(".side >> text=Kraftstoff"); await p.waitForTimeout(6000);
+const karte = p.locator("div").filter({ hasText: "RETEST35 Bestätigung" }).filter({ has: p.locator('[data-anker="kraftstoff.anfrage.annehmen"]') }).last();
+console.log("karten", await p.locator("div").filter({ hasText: "RETEST35 Bestätigung" }).filter({ has: p.locator('[data-anker="kraftstoff.anfrage.annehmen"]') }).count());
+await karte.scrollIntoViewIfNeeded();
+await p.screenshot({ path: `${SHOTS}/k2-03-kraftstoff-desktop-anfrage.png` });
+console.log((await karte.innerText()).slice(0, 900));
+await karte.locator('[data-anker="kraftstoff.anfrage.annehmen"]').click(); await p.waitForTimeout(800);
+await karte.locator("textarea").first().fill("RETEST35 Freigabe Kreislauf 2");
+const hg = karte.locator('[data-anker="kraftstoff.anfrage.fahrer-hinweis.grund"]');
+if (await hg.count()) await hg.fill("RETEST35 Testfahrt");
+const uk = karte.locator('[data-anker="kraftstoff.anfrage.unterkunft-pruefung.wahl"] input');
+if (await uk.count()) await uk.first().check();
+await p.screenshot({ path: `${SHOTS}/k2-04-kraftstoff-desktop-vor-freigabe.png` });
+const marke = s.schreib.length;
+await karte.getByText("Annehmen & senden").click(); await p.waitForTimeout(1200);
+console.log("DIALOG", (await text(p, 99999)).match(/.{0,120}Ja, freigeben.{0,40}/s)?.[0]?.replace(/\n/g, " ") || "-");
+await p.getByRole("button", { name: "Ja, freigeben" }).click({ timeout: 8000 }).catch((e) => console.log("FEHLER dialog", e.message.split("\n")[0]));
+await p.waitForTimeout(25000);
+console.log("SCHREIB", JSON.stringify(s.schreib.slice(marke).map((x) => [x.m, x.pfad.slice(0, 90), x.status])));
+await p.screenshot({ path: `${SHOTS}/k2-05-kraftstoff-desktop-nach-freigabe.png` });
+console.log("pageerror", s.fehler.length, s.fehler.slice(0, 3));
+await s.browser.close();
