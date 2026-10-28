@@ -1725,6 +1725,30 @@
       "funktion:kv_lese_messen(p_domaenen text[], p_runden integer, p_konten uuid[])",
       "koerper:kv_lese_erklaeren(p_domaene text, p_schluessel text)",
       "koerper:kv_lese_messen(p_domaenen text[], p_runden integer, p_konten uuid[])"
+    ],
+    "20261030130400": [
+      "constraint:kv_lese_teil.kv_lese_teil_pkey",
+      "funktion:kvl_eigen_teil(p_key text, OUT o_wert text, OUT o_version bigint)",
+      "funktion:kvl_rechte_stand()",
+      "funktion:kvl_teil_eingang(p_key text)",
+      "funktion:kvl_teil_projektoren()",
+      "funktion:kvl_teil_rein(p_spec jsonb)",
+      "index:kv_lese_teil_pkey",
+      "koerper:kvl_eigen_teil(p_key text, OUT o_wert text, OUT o_version bigint)",
+      "koerper:kvl_rechte_stand()",
+      "koerper:kvl_teil_eingang(p_key text)",
+      "koerper:kvl_teil_projektoren()",
+      "koerper:kvl_teil_rein(p_spec jsonb)",
+      "recht:kv_lese_teil anon",
+      "recht:kv_lese_teil authenticated",
+      "recht:kv_lese_teil service_role",
+      "spalte:kv_lese_teil.am",
+      "spalte:kv_lese_teil.konto",
+      "spalte:kv_lese_teil.kv_version",
+      "spalte:kv_lese_teil.schluessel",
+      "spalte:kv_lese_teil.stand",
+      "spalte:kv_lese_teil.wert",
+      "tabelle:kv_lese_teil"
     ]
   }
 }

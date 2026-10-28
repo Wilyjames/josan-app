@@ -16,14 +16,16 @@
 //     indépendant de la machine et de la charge — les lectures suivantes de
 //     la même version < 3 × Ø KV + 3 ms (la lecture du mode kv, app_state
 //     sous la RLS du compte, mesurée juste après chacune) ;
-//   ② la part du Mitarbeiter (fuelreq, fuhrpark, notation) : la porte n'y
+//   ② la part du Mitarbeiter (fuelreq, fuhrpark, notation, material) : la porte n'y
 //     ajoute rien — au plus le coût de la part elle-même (app_state_eigen_lesen,
 //     son chemin en mode kv) ; ses chiffres sont rapportés, le Los les traite à part ;
+//     material/ma (part depuis r35 A4/A8) : < 20 ms Ø, < 100 ms max (130300, 130400) ;
 //   ③ la mesure du Deploy-Agent (kv_lese_messen, kv_lese_erklaeren) tourne
 //     dans une transaction en lecture seule, n'écrit rien, et dit « égal ».
 //  ROUGE SANS LE CORRECTIF : EXT13_OHNE_FIX=1 bâtit la base sans 20261030130*
 //  (material Ø ≈ 48 ms, fuelreq ≈ 33, conf2 ≈ 18, notation ≈ 18, fuhrpark ≈ 17,
-//  pour un KV à 2–7). EXT13_BERICHT=<fichier.json> écrit les
+//  pour un KV à 2–7 ; train-r35 : material/ma Ø ≈ 110 ms, sans 130400 seule ≈ 24).
+//  EXT13_BERICHT=<fichier.json> écrit les
 //  chiffres avant/après (deux bases) pour le RENDU.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -80,11 +82,14 @@ async function messen(base) {
       for (let i = 0; i < LESER; i++) {
         for (const [r, k] of Object.entries(KONTEN)) {
           const z = await tuerZeit(base, k, SCHLUESSEL[d]);
-          const e = (zeiten[`${d}/${r}`] ||= { t: [], folge: [], kv: [], quelle: z.quelle });
+          const e = (zeiten[`${d}/${r}`] ||= { t: [], folge: [], kv: [], part: [], quelle: z.quelle });
           e.t.push(z.ms);
           if (i > 0 || r !== "master") {   // pas la première lecture après l'écriture
             e.folge.push(z.ms);
             if (z.quelle !== "eigen") e.kv.push(await kvZeit(base, k, SCHLUESSEL[d]));   // la référence, juste après
+            // 28.10.2026 · EXT-13 : la part seule aussi juste après (mesurée en fin de tour, elle dérivait sous la charge
+            // de la suite : fuelreq/ma porte 58 contre part 31 mesurée plus tard) — même borne, même instant
+            else e.part.push(await eigenZeit(base, k, SCHLUESSEL[d]));
           }
         }
       }
@@ -95,12 +100,7 @@ async function messen(base) {
     const avg = (t) => +(t.reduce((a, b) => a + b, 0) / t.length).toFixed(1);
     aus[k] = { avg: avg(e.t), max: +Math.max(...e.t).toFixed(1), folge_avg: avg(e.folge), quelle: e.quelle, n: e.t.length,
       kv_avg: e.kv.length ? avg(e.kv) : null };
-  }
-  for (const d of DOMAENEN) {
-    if (aus[`${d}/ma`].quelle !== "eigen") continue;
-    const t = [];
-    for (let i = 0; i < RUNDEN * LESER; i++) t.push(await eigenZeit(base, KONTEN.ma, SCHLUESSEL[d]));
-    aus[`${d}/ma`].kv_part_avg = +(t.reduce((a, b) => a + b, 0) / t.length).toFixed(1);
+    if (e.part.length) aus[k].kv_part_avg = avg(e.part);
   }
   return aus;
 }
@@ -148,6 +148,15 @@ describe("EXT-13 · ② la part du Mitarbeiter", () => {
       expect(m.max, `${d}/ma max`).toBeLessThan(100);
       expect(m.avg, `${d}/ma Ø porte vs part seule (${m.kv_part_avg})`).toBeLessThan(m.kv_part_avg * 1.5 + 5);
     }
+  });
+
+  // 28.10.2026 · EXT-13 (coordination, PR #16, après A4/A8 : material/ma par la porte Ø 96 ms) : la part de
+  // material se lit sous le Tor des clés entières — la session MA en un appel des rôles (130300), la part gardée (130400).
+  it("material/ma : < 20 ms Ø, < 100 ms max", () => {
+    const m = NACHHER["material/ma"];
+    expect(m.quelle).toBe("eigen");
+    expect(m.avg, "material/ma Ø").toBeLessThan(20);
+    expect(m.max, "material/ma max").toBeLessThan(100);
   });
 });
 
