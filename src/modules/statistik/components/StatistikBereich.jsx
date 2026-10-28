@@ -73,8 +73,8 @@ import { herkunftText } from "../../../lib/herkunft.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { normFin, isRegStorno, registerNummern } from "../../../lib/geld.js";
 import {
-  datevLohnCsv, datevBuchungenCsv, buchungsstapelSaetze, csvDownload,
-} from "../../../lib/export/datev.js";
+  datevLohnCsv, csvDownload,
+} from "../../../lib/export/datev.js"; import { buchungsstapelExtf, extfSaetze } from "../../../lib/export/datevBuchungsstapel.js"; import DatevEinstellungen from "./DatevEinstellungen.jsx";   // EXT-06b · X1
 
 // « Erstellt von » (639) : traçabilité de l'auteur + horodatage sur les exports.
 /** Nom affichable du profil qui agit — utilisé sur toute Zuordnung. */
@@ -1215,10 +1215,10 @@ export function RentabilitaetTab({ ctx, goto }) {
       // et c'est bien la même facture. `buildGeld` interroge le même ensemble.
       const manuelle = (fin2.rechnungen || []).filter((r) => inP(r.datum));
       const lebendeNr = registerNummern((ctx.rechnreg && ctx.rechnreg.rows) || []);
-      const saetze = buchungsstapelSaetze({ regRows, manuelle, usedNr: lebendeNr, ausgaben, positionen });
-      if (!saetze.length) { ctx.toast && ctx.toast(tt("Keine Buchungen im Zeitraum.")); return; }
-      csvDownload(datevBuchungenCsv(saetze, { bezeichnung: "Josan " + res.ankerKey }), `DATEV_Buchungen_${res.ankerKey}.csv`);
-      ctx.toast && ctx.toast("✓ " + tt("DATEV-Buchungen exportiert") + " (" + saetze.length + ")");
+      const saetze = extfSaetze({ regRows, manuelle, usedNr: lebendeNr, ausgaben, positionen }); const g = periodeGrenzen();   // EXT-06b · X1 : EXTF 700 complet, en-tête et comptes depuis les réglages
+      if (!saetze.length) { ctx.toast && ctx.toast(tt("Keine Buchungen im Zeitraum.")); return; } const p = buchungsstapelExtf(saetze, ctx.st.einstellungen && ctx.st.einstellungen.datev, { von: g.von, bis: g.bis, bezeichnung: "Josan " + res.ankerKey });
+      if (!p.ok) { ctx.toast && ctx.toast(tt("DATEV-Export gesperrt") + ": " + [...p.kopfFehlt, ...p.fehler].join(" · ") + " — " + tt("bitte die DATEV-Einstellungen ergänzen."), "err"); return; } csvDownload(p.text, `DATEV_Buchungen_${res.ankerKey}.csv`);
+      const oh = p.ohneKonto.map((o) => `${o.kategorie} (${o.anzahl})`).join(", "); ctx.toast && ctx.toast("✓ " + tt("DATEV-Buchungen exportiert") + " (" + p.zeilen.length + ")" + (oh ? " — " + tt("ohne Konto, nicht im Stapel") + ": " + oh : ""), oh ? "warn" : undefined);
     } catch { ctx.toast && ctx.toast(tt("Export fehlgeschlagen"), "err"); }
   };
 
@@ -1258,7 +1258,7 @@ export function RentabilitaetTab({ ctx, goto }) {
           </div>
         </div>
         <div className="sec-b">
-          <PeriodSwitch periode={periode} setPeriode={setPeriode} anker={anker} setAnker={setAnker} />
+          <PeriodSwitch periode={periode} setPeriode={setPeriode} anker={anker} setAnker={setAnker} /><DatevEinstellungen einstellungen={ctx.st.einstellungen} akteur={akteurName(ctx.drole)} drole={ctx.drole} darf={darfSchreiben("kosten", ctx.drole, ctx.schreibRechte)} toast={ctx.toast} />
 
           {/* Bandeau Pauschal-Umlage — traçable (Wortlaut §64). */}
           {res.pauschal.gesamt > 0 && (
