@@ -34,7 +34,7 @@ import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon, lohnkostenAblegen } fr
 // du Leistungszeitraum passent par la porte, pas par un geste d'écran.
 import { monatsWache, statistikRepository } from "../repository.js";
 import {
-  PERIODEN, periodeLabel, periodenKey, periodenTitel, inPeriode,
+  PERIODEN, datevLohnZeilenAusGeld, periodeLabel, periodenKey, periodenTitel, inPeriode,
   // S76, bord (3) : la periode choisie se souvient (sessionStorage).
   periodeLesen, periodeSchreiben,
   zuordnungStatusInfo, kostenZuordnungListe, kostenPositionLabel,
@@ -1184,16 +1184,16 @@ export function RentabilitaetTab({ ctx, goto }) {
     if (!lohnJePerson) return;
     try {
       const G = buildGeld(ctx.data, normFin(ctx.fin), { fuelwk: ctx.fuelwk || {}, rechnreg: ctx.rechnreg, ist: ctx.ist });
-      const perName = {};
-      for (const e of G.all || []) {
-        const n = e.name; if (!n) continue;
-        if (!(e.wirk && e.wirk.zaehlt)) continue;   // Storniert / Ausfall unbezahlt : 0 h, pas des heures fantômes
-        if (!inP(e.date)) continue;                 // la période affichée, pas all-time
-        const p = perName[n] || (perName[n] = { name: n, stunden: 0, brutto: 0 });
-        p.stunden += (e.net || 0) / 60;
-        p.brutto += G.lohnBy[e.id] || 0;
-      } for (const [n, eur] of Object.entries(mindestAusGeld(G, { imZeitraum: inP }).jeName)) { const p = perName[n] || (perName[n] = { name: n, stunden: 0, brutto: 0 }); p.brutto += eur; }   // A (26.10) : la ligne Mindestlohn de la paie arrive dans le DATEV-Lohn
-      const rows = Object.values(perName).sort((a, b) => a.name.localeCompare(b.name));
+      // EXT-06 · E06-1 : les lignes portent la Personalnummer (statistik/logic.js).
+      // Avant le 28.10, la boucle vivait ici et bâtissait `{ name, stunden,
+      // brutto }` sans numéro : le fichier sortait la colonne vide pour les
+      // quinze hommes du monde VT2609. Le calcul des montants est celui
+      // d'avant, déplacé tel quel hors du JSX pour être testable
+      // (src/__tests__/ext06). Les sept lignes de ce commentaire tiennent le
+      // fichier à sa longueur : le registre des liens (lauf4/liens) cite
+      // les lignes d'en dessous par leur numéro.
+      const rows = datevLohnZeilenAusGeld(G, (ctx.data && ctx.data.stammdaten) || {},
+        { imZeitraum: inP, mindest: mindestAusGeld(G, { imZeitraum: inP }).jeName });
       if (!rows.length) { ctx.toast && ctx.toast(tt("Keine Lohn-Daten im Zeitraum.")); return; }
       const g = periodeGrenzen();
       csvDownload(datevLohnCsv(rows, { von: g.von, bis: g.bis }), `DATEV_Lohn_${res.ankerKey}.csv`);
