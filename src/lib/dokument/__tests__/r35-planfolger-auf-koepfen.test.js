@@ -24,14 +24,13 @@ const { setSchreibRechteAktuell } = await import("../../roles.js");
 const { dokumentAblage, DOKUMENTE_KEY } = await import("../ablage.js");
 const { planFolgenAufGeraet, planPeriode } = await import("../planFolger.js");
 const { _koepfeVergessen } = await import("../koepfe.js");
-const { _planFolgerEntscheidVergessen } = await import("../planFolgerEntscheid.js");
 const { isoDay, dayDate } = await import("../../dates.js");
 const { _einmalJeTabVergessen } = await import("../einmalJeTab.js");
 const { demoData } = await import("../../demoData.js");
 
 const data = demoData();
 const ZUSCHAUER = "Vera Viewer";
-const oeffnen = async (d = data) => { zaehler.geschrieben = 0; _koepfeVergessen(); _planFolgerEntscheidVergessen(); const b = await planFolgenAufGeraet(d, { ablage: dokumentAblage, von: ZUSCHAUER, lager: null, kopf: () => null, darf: () => true }); return { b, n: zaehler.geschrieben }; };
+const oeffnen = async (d = data) => { zaehler.geschrieben = 0; _koepfeVergessen(); const b = await planFolgenAufGeraet(d, { ablage: dokumentAblage, von: ZUSCHAUER, lager: null, kopf: () => null, darf: () => true }); return { b, n: zaehler.geschrieben }; };
 const katalog = () => { const v = MEM[DOKUMENTE_KEY]; return Array.isArray(v) ? v : (typeof v === "string" ? JSON.parse(v) : []); };
 const datiert = (d, am, von) => {
   const kopie = JSON.parse(JSON.stringify(d));

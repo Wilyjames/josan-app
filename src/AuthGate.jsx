@@ -1,5 +1,6 @@
 // Écran d'accueil premium (verrou d'app). Demande UNE fois email + mot de passe par appareil.
 // Fond : superbe dégradé animé navy/or (aucune vidéo, aucun poids).
+import ZugVideo from "./components/ZugVideo.jsx";
 import { useState, useEffect, useRef } from "react";
 import { supabase, sitzungOertlichSchliessen } from "./supabase.js";
 import { faul } from "./components/FaulerBildschirm.jsx";
@@ -1014,7 +1015,7 @@ export default function AuthGate() {
   if (recovery && session) return (
     <div className="jg-root" style={{ position: "relative", overflowX: "hidden", overflowY: "auto", background: "#0A1523", fontFamily: "var(--jf)" }}>
       <style>{CSS}</style>
-      <video className="jg-video" autoPlay muted loop playsInline preload="metadata" poster="/rail-bg.jpg" aria-hidden="true"><source src="/rail-bg.mp4" type="video/mp4" /></video>
+      <ZugVideo aus={busy} className="jg-video" />
       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(8,16,28,.8) 0%, rgba(8,16,28,.72) 50%, rgba(8,16,28,.9) 100%)" }} />
       <div className="jg-wrap" style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "clamp(16px,3vh,32px) 20px clamp(32px,6vh,56px)", textAlign: "center" }}>
         <form onSubmit={setNewPassword} className="jg-in3" style={formStyle}>
@@ -1087,9 +1088,7 @@ export default function AuthGate() {
       <NetzBand />
 
       {/* Vidéo de fond (train sur voie ferrée) — muette, en boucle, autoplay ; poster affiché le temps du chargement */}
-      <video className="jg-video" autoPlay muted loop playsInline preload="metadata" poster="/rail-bg.jpg" aria-hidden="true">
-        <source src="/rail-bg.mp4" type="video/mp4" />
-      </video>
+      <ZugVideo aus={busy} className="jg-video" />   {/* R3.5 : affiche d'abord, vidéo après 1,5 s, retirée dès la connexion (components/ZugVideo.jsx) */}
 
       {/* Fond animé navy/or (par-dessus la vidéo) */}
       <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 30% 30%, rgba(185,154,86,.20), transparent 45%), radial-gradient(circle at 75% 70%, rgba(49,89,138,.28), transparent 50%)", animation: "josanGlow 16s ease-in-out infinite" }} />

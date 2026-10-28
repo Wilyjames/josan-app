@@ -5,8 +5,8 @@
 //  CHAQUE démarrage pour un passage que la porte refuse — jamais retenu par
 //  l'appareil, donc toujours repassé ; verwaltung et lohn au 1er démarrage.
 //   ① table des droits lue, profil sans `plan.write` : la porte n'est PAS
-//     touchée, rien n'est retenu, la décision « saute » part vers les têtes
-//     du menu (ROUGE SANS LE CORRECTIF : passage complet) ;
+//     touchée (ni têtes ni catalogue), rien n'est retenu (ROUGE SANS LE
+//     CORRECTIF : passage complet) ;
 //   ② avec `plan.write` : passage comme avant ;
 //   ③ table pas encore lue : passage comme avant (on ne devine pas un refus) ;
 //   ④ `darfPlanFolgen` suit la table de 20260912140000 : les profils sans
@@ -21,7 +21,7 @@ const { setSchreibRechteAktuell, ALLE_PROFILE } = await import("../../roles.js")
 const { setRechteZeilen, DROLE_ZU_ROLLE } = await import("../../rechteSpeicher.js");
 const { dokumentAblage } = await import("../ablage.js");
 const { planFolgenAufGeraet, darfPlanFolgen } = await import("../planFolger.js");
-const { _planFolgerEntscheidVergessen, katalogFuerKoepfeTeilen } = await import("../planFolgerEntscheid.js");
+const { _koepfeVergessen } = await import("../koepfe.js");
 const { _einmalJeTabVergessen } = await import("../einmalJeTab.js");
 const { demoData } = await import("../../demoData.js");
 
@@ -41,11 +41,11 @@ beforeEach(() => {
   Object.keys(MEM).forEach((k) => delete MEM[k]);
   setSchreibRechteAktuell(null);
   setVerlaufAkteur({ name: "Test", drole: "master" });
-  _einmalJeTabVergessen(); _planFolgerEntscheidVergessen();
+  _einmalJeTabVergessen(); _koepfeVergessen();
 });
 
 describe("R3.5 · planFolger seulement avec le droit d'écrire le plan", () => {
-  it("① sans plan.write : porte non touchée, rien retenu, « saute » annoncé", async () => {
+  it("① sans plan.write : porte non touchée, rien retenu", async () => {
     tabelle();
     const { a, z } = gezaehlt(); const lager = lagerNeu();
     const b = await planFolgenAufGeraet(data, { ablage: a, von: "T", wer: "qm|q@x", kopf, lager });
@@ -53,7 +53,6 @@ describe("R3.5 · planFolger seulement avec le droit d'écrire le plan", () => {
     expect(b.ohneRecht).toBe(true);
     expect(b.ln.angelegt).toEqual([]);
     expect(lager.m.size).toBe(0);
-    expect(await katalogFuerKoepfeTeilen(0)).toBe(false);
   });
 
   it("② avec plan.write : passage comme avant", async () => {
