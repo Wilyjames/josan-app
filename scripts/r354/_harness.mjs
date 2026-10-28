@@ -88,7 +88,11 @@ export async function anmelden(browser, db, port, konto, konten, viewport, vorhe
   const ruhig = async (min = 1200) => { const bis = Date.now() + 30000; await page.waitForTimeout(300);
     while (Date.now() < bis) { if (offen === 0 && Date.now() - letzter > min) return; await page.waitForTimeout(100); } };
   await page.goto(APP, { waitUntil: "domcontentloaded" });
-  await page.waitForSelector("input[type=email]", { timeout: 120000 });
+  // vite optimiert beim ersten Aufruf Abhängigkeiten nach und lädt dann neu : einmal neu laden, wenn die Maske ausbleibt
+  if (!(await page.waitForSelector("input[type=email]", { timeout: 90000 }).catch(() => null))) {
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.waitForSelector("input[type=email]", { timeout: 120000 });
+  }
   await page.getByText("Disposition", { exact: true }).first().click().catch(() => {});
   await page.waitForTimeout(300);
   await page.fill("input[type=email]", konto.email);
