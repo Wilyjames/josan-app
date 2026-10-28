@@ -29,7 +29,7 @@
 import { clean } from "../../lib/format.js";
 // 05.09.2026 · DÉCISION 4 — le numéro de la ligne de Grundlohn vient du moteur
 // d'argent, jamais d'un littéral recopié ici (SINGLE_SOURCE).
-import { LOHNART_GRUNDLOHN } from "../../lib/lohn.js";
+import { LOHNART_GRUNDLOHN, lohnStamm } from "../../lib/lohn.js";
 // BEFUND LNS-005 : le numéro du VMA vient de la table des Lohnarten de la
 // maison — cette porte le LIT, elle ne le décide pas (n°292).
 import { VMA_LOHNART } from "../../lib/lohnarten.js";
@@ -1811,4 +1811,45 @@ export function kostenQuelleLabel(kp) {
   if (quelle.startsWith("unterkunft")) return "Unterkunft";
   if (rolle === "statistiker") return "Statistiker (selbst)";
   return "Verwaltung";
+}
+
+// ============================================================
+//  28.10.2026 · EXT-06 · BEFUND E06-1 — LE DATEV-LOHN DE LA STATISTIK SORTAIT
+//  SANS PERSONALNUMMER.
+//
+//  Mesuré sur le monde VT2609 (15 hommes, novembre et décembre) : les lignes
+//  étaient bâties dans `StatistikBereich.jsx` avec `{ name, stunden, brutto }`
+//  et rien d'autre ; `datevLohnCsv` écrivait donc une colonne
+//  « Personalnummer » vide sur les quinze lignes. Le Steuerberater range un
+//  homme sous ce numéro — un fichier qui ne le porte pas ne se rapproche de
+//  rien.
+//
+//  Le numéro est celui que le DATEV du Lohn-Monat écrit déjà
+//  (`lohn/logic.js#datevZeilen`) : `lohnStamm` (fiche vivante, puis registre
+//  des départs), puis `personalnr || id || nom`. Les deux fichiers rangent
+//  donc le même homme sous la même clé. Le calcul des montants, lui, est
+//  celui d'avant, déplacé tel quel hors du JSX pour être testable.
+//  `mindest` = `mindestAusGeld(G, { imZeitraum }).jeName`, apporté par
+//  l'appelant (la paie reste la seule autorité du plancher).
+// ============================================================
+/** Lignes du DATEV-Lohn de la Statistik : `[{ personalnummer, name, stunden, brutto }]`,
+ *  triées par nom. `imZeitraum(date)` borne la période affichée. */
+export function datevLohnZeilenAusGeld(G, sd, { imZeitraum = null, mindest = null } = {}) {
+  const perName = {};
+  const zeile = (n) => perName[n] || (perName[n] = { name: n, stunden: 0, brutto: 0 });
+  for (const e of (G && G.all) || []) {
+    const n = e && e.name; if (!n) continue;
+    if (!(e.wirk && e.wirk.zaehlt)) continue;   // Storniert / Ausfall unbezahlt : 0 h, pas des heures fantômes
+    if (imZeitraum && !imZeitraum(e.date)) continue;   // la période affichée, pas all-time
+    const p = zeile(n);
+    p.stunden += (e.net || 0) / 60;
+    p.brutto += (G.lohnBy && G.lohnBy[e.id]) || 0;
+  }
+  for (const [n, eur] of Object.entries(mindest || {})) zeile(n).brutto += eur;   // A (26.10) : la ligne Mindestlohn de la paie
+  return Object.values(perName)
+    .map((p) => {
+      const ma = (lohnStamm(sd || {}, p.name) || {}).ma || {};
+      return { personalnummer: ma.personalnr || ma.id || p.name, ...p };
+    })
+    .sort((a, b) => a.name.localeCompare(b.name));
 }
