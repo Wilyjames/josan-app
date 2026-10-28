@@ -57,7 +57,11 @@ describe("⑤ App.jsx : reine Anzeige im Kasten", () => {
   it("à la ligne de l'adresse, sans bloquer et sans geste d'écriture", () => {
     const APP = readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
     const z = APP.split("\n").find((l) => l.includes('ankerName="kasten-adresse"'));
-    expect(z).toContain('pruefen={()=>""}');
+    // 28.10.2026 · train-r35 : r35 W1 (fix/r34-lesen-a4-a8) fait passer l'adresse par la
+    // porte du mois clos (`kastenUrteil(bi)`, gewollt) — comme r34-u1 ③. Le hinweis, lui,
+    // ne bloque toujours pas : le juge de l'adresse n'entre jamais dans `pruefen`.
+    expect(z).toMatch(/pruefen=\{\(\)=>(""|kastenUrteil\(bi\))\}/);
+    expect(z).not.toMatch(/pruefen=\{[^}]*adresse/i);
     const i = z.indexOf("{adresseHinweis(b.addr)&&");
     expect(i).toBeGreaterThan(-1);
     const ausdruck = z.slice(i);
