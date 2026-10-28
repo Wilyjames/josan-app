@@ -73,3 +73,10 @@ export function useGeschlosseneMonate(monate) {
   }, [schluessel]);
   return zu;
 }
+
+/** La même phrase pour une REPRISE faite après la clôture (Inhaber-Entscheid
+ *  28.10 14:5xZ : Rücknahmen erlaubt, ohne Lohnwirkung, Vermerk « nach Abschluss »). */
+export function lnNachAbschlussText(monat) {
+  const t = lnLohnWirkungText(monat);
+  return t ? `nach Abschluss — ${t}` : "";
+}
