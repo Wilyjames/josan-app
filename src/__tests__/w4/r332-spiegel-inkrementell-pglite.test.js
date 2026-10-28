@@ -46,10 +46,14 @@ const schreiben = async (liste) => {
   await admin("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify(liste), KEY]);
   return performance.now() - t;
 };
-/** Coût du déclencheur : min(UPDATE avec trg_95) − min(UPDATE sans), même valeur produite par `naechste`. */
-const triggerKosten = async (naechste) => {
+/** Coût du déclencheur : min(UPDATE avec trg_95) − min(UPDATE sans), même valeur produite par `naechste`.
+ *  28.10.2026 (suite complète sur integration/r34 : 22,4 ms sous charge, 0 seul) : un tour d'échauffement
+ *  non compté, puis `laeufe` paires ALTERNÉES — la charge d'une suite parallèle frappe les deux côtés pareil ;
+ *  7 paires pour « 0 changé » (une différence de quelques ms, la plus sensible au bruit). */
+const triggerKosten = async (naechste, laeufe = 3) => {
   const mit = [], ohne = [];
-  for (let i = 0; i < 3; i++) {
+  await schreiben(naechste());
+  for (let i = 0; i < laeufe; i++) {
     mit.push(await schreiben(naechste()));
     await db.exec("alter table public.app_state disable trigger trg_95_kv_spiegel");
     try { ohne.push(await schreiben(naechste())); }
@@ -134,7 +138,8 @@ describe("3.3.2 · miroir des documents incrémentiel", () => {
     try { vorher = await ausloeser(); }
     finally { await admin("update public.kv_spiegel_quellen set funktion = 'kvs_dokumente' where domaene = 'dokumente'"); }
     const tNeu = neu.t, tVorher = vorher.t;
-    const tGleich = (await triggerKosten(() => aktuell)).mit - (await triggerKosten(() => aktuell)).ohne;
+    const gleich = await triggerKosten(() => aktuell, 7);   // mit ET ohne de la MÊME série (avant : deux séries distinctes)
+    const tGleich = gleich.mit - gleich.ohne;
     process.stderr.write(`R332 Produktion ${mo.toFixed(1)} Mo : Auslöser 1 geändert ${Math.round(tNeu)} ms (vorher ${Math.round(tVorher)} ms ; UPDATE ganz ${Math.round(neu.mit)} ms, ohne Spiegel ${Math.round(neu.ohne)} ms), 0 geändert ${Math.round(Math.max(0, tGleich))} ms\n`);
     expect(mo).toBeGreaterThan(4);
     if (ZEIT) {
