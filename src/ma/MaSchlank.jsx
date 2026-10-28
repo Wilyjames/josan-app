@@ -17,7 +17,7 @@
 //  Sichtbar ist damit nichts, was der Mitarbeiter nicht heute sieht : sein
 //  Name und die Namen seiner Reiter. Keine Lesung, kein Recht.
 //
-//  IMPORTE NUR AUS DEM START-CHUNK (react, i18n, FaulerBildschirm) und
+//  IMPORTE NUR AUS DEM START-CHUNK (react, i18n, FaulerBildschirm, tokens) und
 //  ./maSchale.js (nur hier importiert, bleibt im eigenen Chunk) : jedes
 //  weitere Modul aus src/ landet in `geteilt` und zöge 1,2 MB nach.
 //  Bank : src/__tests__/r355-ma-schlank-einstieg.test.js
@@ -25,6 +25,7 @@
 import { useEffect, useState } from "react";
 import { tt } from "../i18n.js";
 import { faul } from "../components/FaulerBildschirm.jsx";
+import { C } from "../styles/tokens.js";
 import { MA_REITER, schaleFuer } from "./maSchale.js";
 
 const ladeApp = () => import("../legacy/App.jsx");
@@ -32,9 +33,9 @@ const App = faul(ladeApp);
 
 const S = {
   kopf: { display: "flex", alignItems: "center", gap: 12, padding: "12px 16px", fontWeight: 600, fontFamily: "Inter, system-ui, sans-serif" },
-  nav: { display: "flex", overflowX: "auto", gap: 4, padding: "0 8px", borderBottom: "1px solid #e3e5e8", fontFamily: "Inter, system-ui, sans-serif" },
-  knopf: { flex: "0 0 auto", padding: "10px 12px", border: 0, background: "none", font: "inherit", fontSize: 14, cursor: "pointer" },
-  an: { borderBottom: "2px solid #1d4ed8", color: "#1d4ed8" },
+  nav: { display: "flex", overflowX: "auto", gap: 4, padding: "0 8px", borderBottom: `1px solid ${C.line}`, fontFamily: "Inter, system-ui, sans-serif" },
+  knopf: { flex: "0 0 auto", padding: "10px 12px", border: 0, background: "none", font: "inherit", fontSize: 14, color: C.ink, cursor: "pointer" },
+  an: { borderBottom: `2px solid ${C.prim}`, color: C.primDeep },
 };
 
 export default function MaSchlank(props) {

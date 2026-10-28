@@ -14,12 +14,13 @@ const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const quelle = fs.readFileSync(path.join(SRC, "ma/MaSchlank.jsx"), "utf8");
 
 describe("R3.5.5 · schlanker MA-Einstieg", () => {
-  it("① importiert nur react, i18n, FaulerBildschirm und maSchale (ohne Importe) ; App nur dynamisch", () => {
+  it("① importiert nur react, i18n, FaulerBildschirm, tokens und maSchale (ohne Importe) ; App nur dynamisch", () => {
     const importe = [...quelle.matchAll(/^import\s[^;]*?from\s+"([^"]+)"/gm)].map((m) => m[1]);
-    expect(importe.sort()).toEqual(["../components/FaulerBildschirm.jsx", "../i18n.js", "./maSchale.js", "react"]);
+    expect(importe.sort()).toEqual(["../components/FaulerBildschirm.jsx", "../i18n.js", "../styles/tokens.js", "./maSchale.js", "react"]);
     expect(/^import\s/m.test(fs.readFileSync(path.join(SRC, "ma/maSchale.js"), "utf8"))).toBe(false);
     expect(/^import[^;]*legacy\/App\.jsx/m.test(quelle)).toBe(false);
     expect(/import\("\.\.\/legacy\/App\.jsx"\)/.test(quelle)).toBe(true);
+    expect(/#[0-9a-fA-F]{3,6}\b/.test(quelle.replace(/^\/\/.*$/gm, ""))).toBe(false);   // Farben nur als Token (C.*)
     expect(/supabase|\.from\(|\.rpc\(/.test(quelle.replace(/^\/\/.*$/gm, ""))).toBe(false);
   });
 
