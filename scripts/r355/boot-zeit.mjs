@@ -25,7 +25,7 @@
 //
 //    node scripts/r355/boot-zeit.mjs [--rollen master,lohn,chefin,mitarbeiter] [--geraete desktop,390]
 //        [--laeufe 3] [--rtt 150] [--bw 1.5e6] [--cpu 4] [--schwelle 5000] [--dist <dir>] [--neu-bauen]
-//        [--json <datei>] [--verbose] [--nachlauf 3000] [--gz-max 5] [--vorlauf master|nein] [--ansichten lohnmonat,kraftstoff] [--kraftstoff-saat 12]
+//        [--json <datei>] [--verbose] [--nachlauf 3000] [--gz-max 5] [--vorlauf master|nein] [--ansichten lohnmonat,kraftstoff] [--kraftstoff-saat 12] [--unterschriften 60] [--kopf-alt]
 //  Ausgang 0 = alle Mediane ≤ Schwelle ; 1 = über der Schwelle (rot) ; 2 = Bank kaputt.
 //  DONNÉES INVENTÉES. Kein echtes Konto, kein Netz : alles außer localhost wird abgebrochen.
 // ============================================================
@@ -128,6 +128,21 @@ if (Number(arg("kraftstoff-saat", 0)) > 0) {
     on conflict (key) do update set value = excluded.value, version = excluded.version`, [JSON.stringify({ anfragen, konten: {} })]);
 }
 
+// --unterschriften N (H5, Koordinator #35 6479296747) : die ersten N Fiches von state:dokumente bekommen EINE
+// Unterschrift mit einem erfundenen Strich (≈ 6 KB PNG als data URL), damit die Kopf-Lesung den Strich trägt (vorher) oder nicht (nachher).
+if (Number(arg("unterschriften", 0)) > 0) {
+  const liste = JSON.parse((await db.query("select value from public.app_state where key = 'state:dokumente'")).rows[0].value);
+  const strich = (i) => "data:image/png;base64," + Buffer.from(Array.from({ length: 4500 }, (_, j) => (j * 31 + i * 7) % 256)).toString("base64");
+  for (let i = 0; i < Math.min(liste.length, Number(arg("unterschriften"))); i++) liste[i].unterschriften = [{ zone: "sakra", name: "Bank Person", maId: "ma-" + (i % 4), zeit: "2026-10-27T10:00:00Z", bild: strich(i), geraet: "tablet", von: "lnb" }];
+  await db.query("update public.app_state set value = $1, version = version + 1 where key = 'state:dokumente'", [JSON.stringify(liste)]);
+}
+// --kopf-alt : die Köpfe nach der Regel VOR 20261030350100 (ihr Rückweg, aus dem Kopf der Migration) — die Vorher-Messung.
+if (flag("kopf-alt")) {
+  const mig = fs.readFileSync(path.join(ROOT, "supabase/migrations/20261030350100_ext27_dokument_kopf_ohne_bild.sql"), "utf8");
+  await db.exec(mig.split("\n").filter((z) => /^--   /.test(z)).map((z) => z.slice(5)).join("\n").replace(/\$f\$/g, "$$$$"));
+  await db.query("select public.dokumente_kopf_stand_setzen(a.key, a.value, a.version, a.updated_at) from public.app_state a where a.key = 'state:dokumente'");
+}
+
 class Netz {
   constructor() { this.frei = VERB; this.warte = []; }
   async slot() { if (this.frei > 0) { this.frei--; return; } await new Promise((r) => this.warte.push(r)); }
@@ -220,6 +235,7 @@ async function messen(drole, geraet, browser, nachlauf = NACHLAUF) {
   return {
     rolle: drole, geraet, ...ev, login_bis_bedienbar: ev.bedienbar != null ? ev.bedienbar - klick : null,
     statisch_n: st.length, statisch_kb_gz: Math.round(sum(st) / 1024), statisch_kb_roh: Math.round(st.reduce((a, x) => a + x.roh, 0) / 1024),
+    kopf_roh: reqs.filter((x) => /koepfe/.test(x.k)).map((x) => x.roh), kopf_gz: reqs.filter((x) => /koepfe/.test(x.k)).map((x) => x.b),
     supabase_n: sb.length, supabase_kb_gz: Math.round(sum(sb) / 1024), wellen: wellen(sb.filter((x) => x.s >= klick)),
     lt_summe: lt.filter(([t]) => t <= bis).reduce((a, [, d]) => a + d, 0), lt_max: Math.max(0, ...lt.filter(([t]) => t <= bis).map(([, d]) => d)),
     fremd: fremd.length, fehler: reqs.filter((x) => x.st >= 400).map((x) => `${x.st} ${x.m} ${x.k}`).slice(0, 8),
