@@ -27,8 +27,8 @@ import {
   einsatzbereichUmstellen, bueroHinweisKandidaten, EINSATZBEREICH_AKTION,
 } from "../../lib/einsatzbereich.js";
 import {
-  bueroPersonAnlegen, einsatzbereichSetzen, siehtBueroPersonal, darfBueroFiche,
-  darfBueroKonditionen, bueroFicheFehler, BUERO_PERSONAL_ROLLEN,
+  bueroPersonAnlegen, einsatzbereichSetzen, siehtBueroPersonal, darfBueroAnlegen, darfFicheAendern,
+  darfEinsatzbereich, darfDatevPnr, darfBueroKonditionen, bueroFicheFehler, bueroFicheAendern, BUERO_PERSONAL_ROLLEN,
 } from "../../modules/lohn/bueroPersonal.js";
 import { bueroRepository, bueroLohnMonat, bueroDatevZeilen, bueroCsvDatev, BUERO_ABSCHLUSS_KEY } from "../../modules/lohn/buero.js";
 import { lohnRepository } from "../../modules/lohn/repository.js";
@@ -199,33 +199,44 @@ describe("③ Umstellung Baustelle ↔ Büro : Verlauf, Sperre im geschlossenen 
     });
   }
 
-  it("ohne Stammdaten-Recht (lohn) : abgewiesen, benannt", async () => {
-    const r = await einsatzbereichSetzen({ sd, maId: "b1", ziel: "buero", ab: "2026-11-01", mutiere, drole: "lohn" });
+  it("lohn (ordre Wilfrid 28.10) stellt um ; ein Profil ohne Stammdaten- und Lohn-Recht nicht", async () => {
+    expect((await einsatzbereichSetzen({ sd, maId: "b1", ziel: "buero", ab: "2026-11-01", mutiere, drole: "lohn" })).ok).toBe(true);
+    const r = await einsatzbereichSetzen({ sd, maId: "b1", ziel: "baustelle", ab: "2026-11-01", mutiere, drole: "statistiker" });
     expect(r.ok).toBe(false);
     expect(r.fehler).toContain("mitarbeiter.write");
-    expect(sd.mitarbeiter[0].einsatzbereich).toBeUndefined();
+    expect(sd.mitarbeiter[0].einsatzbereich).toBe("buero");
   });
 });
 
 describe("④ 16 Rollen : sehen / Fiche anlegen / Konditionen", () => {
   const ROLLEN = ["master", ...Object.keys(ROLLEN_DEF), "mitarbeiter"];
   it("die Liste hat 16 Rollen", () => { expect(ROLLEN.length).toBe(16); });
-  it("Matrix — keine neue Rechte-Zeile : Sicht nach Entscheid 2, Fiche = mitarbeiter.write, Konditionen = buero + Stundensätze", () => {
-    const tafel = Object.fromEntries(ROLLEN.map((r) => [r,
-      [siehtBueroPersonal(r), siehtBueroPersonal(r) && darfBueroFiche(r), siehtBueroPersonal(r) && darfBueroKonditionen(r)]]));
+  it("Matrix — keine neue Rechte-Zeile : Sicht nach Entscheid 2 ; Fiche = mitarbeiter.write ∪ lohn.write (nur Büro) ; Konditionen und DATEV-PNr. = Lohn", () => {
+    const BUERO = { id: "o1", einsatzbereich: "buero" }, BAU = { id: "b1" };
+    const s = (r) => siehtBueroPersonal(r);
+    const tafel = Object.fromEntries(ROLLEN.map((r) => [r, [s(r), s(r) && darfBueroAnlegen(r), s(r) && darfFicheAendern(r, BUERO),
+      s(r) && darfFicheAendern(r, BAU), s(r) && darfEinsatzbereich(r), s(r) && darfBueroKonditionen(r), s(r) && darfDatevPnr(r)]]));
+    const AUS = [false, false, false, false, false, false, false];
     expect(tafel).toEqual({
-      master: [true, true, true], chefin: [true, true, true],
-      lohn: [true, false, true], verwaltung: [true, true, false],
-      teamleiter: [false, false, false], einsatzleiter: [false, false, false], statistiker: [false, false, false],
-      kraftstoff: [false, false, false], fuhrpark: [false, false, false], material: [false, false, false],
-      lnb: [false, false, false], projektmanager: [false, false, false], unterkunft: [false, false, false],
-      fahrgemeinschaft: [false, false, false], qm: [false, false, false], mitarbeiter: [false, false, false],
+      master: [true, true, true, true, true, true, true], chefin: [true, true, true, true, true, true, true],
+      lohn: [true, true, true, false, true, true, true], verwaltung: [true, true, true, true, true, false, false],
+      teamleiter: AUS, einsatzleiter: AUS, statistiker: AUS, kraftstoff: AUS, fuhrpark: AUS, material: AUS,
+      lnb: AUS, projektmanager: AUS, unterkunft: AUS, fahrgemeinschaft: AUS, qm: AUS, mitarbeiter: AUS,
     });
     expect(BUERO_PERSONAL_ROLLEN).toEqual(["master", "chefin", "lohn", "verwaltung"]);
   });
-  it("lohn ohne Fiche-Recht : Anlegen abgewiesen, NICHTS geschrieben", async () => {
+  it("lohn legt eine Büro-Fiche an (mit PNr.) und ändert sie ; eine Baustellen-Fiche ändert lohn nicht", async () => {
+    const r = await bueroPersonAnlegen({ sd, id: "o9", drole: "lohn", mutiere, felder: { name: "Neu", datevPersonalnr: "309" } });
+    expect(r.ok).toBe(true);
+    expect((await bueroFicheAendern({ sd, maId: "o9", felder: { austritt: "2026-12-31" }, mutiere, drole: "lohn" })).ok).toBe(true);
+    expect(sd.mitarbeiter.find((m) => m.id === "o9")).toMatchObject({ einsatzbereich: "buero", austritt: "2026-12-31", datevPersonalnr: "309" });
     const vorher = JSON.stringify(sd);
-    const r = await bueroPersonAnlegen({ sd, id: "o9", drole: "lohn", mutiere, felder: { name: "Neu" } });
+    expect((await bueroFicheAendern({ sd, maId: "b1", felder: { name: "X" }, mutiere, drole: "lohn" })).ok).toBe(false);
+    expect(JSON.stringify(sd)).toBe(vorher);
+  });
+  it("verwaltung : Büro-Fiche ohne PNr. ja, mit PNr. nein (lohn.write, EXT-06-Nachzug)", async () => {
+    const vorher = JSON.stringify(sd);
+    const r = await bueroPersonAnlegen({ sd, id: "o7", drole: "verwaltung", mutiere, felder: { name: "Vera", datevPersonalnr: "310" } });
     expect(r.ok).toBe(false);
     expect(JSON.stringify(sd)).toBe(vorher);
   });
@@ -245,5 +256,60 @@ describe("⑤ Hinweis « als Büro-Personal führen? » — keine automatische U
     const e = [{ maId: "b1" }, { maId: "b2", geloescht: true }, { maId: "o1" }];
     expect(bueroHinweisKandidaten(s2, e).map((m) => m.id)).toEqual(["b1"]);
     expect(s2.mitarbeiter[0].einsatzbereich).toBeUndefined();
+  });
+});
+
+describe("⑥ Öffnen = 0 Schreibungen ; der Schirm nach Rolle", () => {
+  const SD2 = () => ({ mitarbeiter: [{ ...BAU }, { id: "o1", name: "Erika Office", einsatzbereich: "buero", eintritt: "2026-10-01", datevPersonalnr: "205" }] });
+  const rendern = async (el) => {
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const { QueryClient, QueryClientProvider } = await import("@tanstack/react-query");
+    const React = await import("react");
+    return renderToStaticMarkup(React.createElement(QueryClientProvider, { client: new QueryClient() }, el));
+  };
+  it("BüroPersonal, Einsatzbereich-Feld und Hinweis : rendern + lesen schreibt nichts (kein Speicher, kein Verlauf)", async () => {
+    const storage = await import("../../lib/storage.js");
+    const React = await import("react");
+    const { default: BueroPersonal } = await import("../../modules/lohn/components/BueroPersonal.jsx");
+    const { default: EinsatzbereichFeld, BueroHinweis } = await import("../../modules/lohn/components/EinsatzbereichFeld.jsx");
+    const vorMem = JSON.stringify(MEM);
+    const spy = vi.spyOn(storage, "sSet");
+    const s = SD2();
+    const mut = vi.fn();
+    const html = await rendern(React.createElement(React.Fragment, null,
+      React.createElement(BueroPersonal, { sd: s, drole: "lohn", mutiere: mut }),
+      React.createElement(EinsatzbereichFeld, { ma: s.mitarbeiter[0], sd: s, drole: "lohn", mutiere: mut }),
+      React.createElement(BueroHinweis, { sd: s, eintraege: [{ maId: "b1" }], drole: "lohn", mutiere: mut })));
+    await bueroRepository.konfigListe();   // die Lesung des Schirms
+    expect(html).toContain("Erika Office");
+    const liste = html.slice(0, html.indexOf("</section>"));
+    expect(liste).toContain("Erika Office");
+    expect(liste).not.toContain("Bruno Bau");   // die Liste : NUR Büro
+    expect(html).toContain("als Büro-Personal führen");
+    expect(mut).not.toHaveBeenCalled();
+    expect(spy).not.toHaveBeenCalled();
+    expect(JSON.stringify(MEM)).toBe(vorMem);
+    expect(await verlaufListe("stammdaten")).toEqual([]);
+  });
+  it("nach Rolle : lohn legt an, verwaltung legt an (Konditionen gesperrt), einsatzleiter/MA sehen den Schirm nicht", async () => {
+    const React = await import("react");
+    const { default: BueroPersonal } = await import("../../modules/lohn/components/BueroPersonal.jsx");
+    const html = async (drole) => rendern(React.createElement(BueroPersonal, { sd: SD2(), drole, mutiere: vi.fn() }));
+    expect(await html("lohn")).toContain("+ Büro-Mitarbeiter");
+    const vw = await html("verwaltung");
+    expect(vw).toContain("+ Büro-Mitarbeiter");
+    expect(vw).toContain("Konditionen nur mit dem Recht");
+    expect(await html("einsatzleiter")).toBe("");
+    expect(await html("mitarbeiter")).toBe("");
+    expect(await html("statistiker")).toBe("");
+  });
+  it("Stammdaten-Fiche und Lohn › Büro tragen die Schirme (Quelltext, App.jsx zeilenneutral)", () => {
+    const app = src("../../legacy/App.jsx");
+    expect(app).toContain("<EinsatzbereichFeld ma={m} sd={sd} drole={drole} mutiere={mitarbeiterSchreiben} toast={toast}/>");
+    expect(app).toContain("<BueroPersonal sd={sd} drole={drole} toast={toast} mutiere={mitarbeiterSchreiben}");
+    expect(app).toContain("mutiereStammdaten={props.mutiereStammdaten}");
+    const tab = src("../../modules/lohn/components/BueroTab.jsx");
+    expect(tab).toContain("<BueroPersonal sd={sd} drole={drole}");
+    expect(tab).toContain("<BueroHinweis sd={sd} eintraege={liste}");
   });
 });

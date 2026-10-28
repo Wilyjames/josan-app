@@ -18,7 +18,7 @@ import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 import { MITARBEITER_WRITE_SERVER, darfSchreiben } from "../../lib/roles.js";
 import { darfLohnsaetze } from "../../lib/lohnsaetze.js";
 import { logEreignis } from "../../lib/verlauf.js";
-import { einsatzbereichUmstellen, einsatzbereichEreignis, ficheAendern } from "../../lib/einsatzbereich.js";
+import { einsatzbereichUmstellen, einsatzbereichEreignis, ficheAendern, istBuero as istBueroFiche } from "../../lib/einsatzbereich.js";
 export { ficheAendern };
 import { geschlosseneMonate } from "../abschluss/logic.js";
 import { abschlussRepository } from "../abschluss/repository.js";
@@ -75,18 +75,39 @@ export const ficheAnhaengen = (fiche) => (fr) => {
 export const BUERO_PERSONAL_ROLLEN = Object.freeze(["master", "chefin", "lohn", "verwaltung"]);
 export const siehtBueroPersonal = (drole) => BUERO_PERSONAL_ROLLEN.includes(String(drole || ""));
 
-/** Die FICHE (anlegen, Name, Eintritt, Austritt, DATEV-PNr., Urlaub,
- *  Einsatzbereich) : die bestehende Stammdaten-Tür `mitarbeiter.write` — der
- *  Server prüft sie in der Feldgruppe « mitarbeiter » (20261028020400). */
-export const darfBueroFiche = (drole) => !!drole && drole !== "mitarbeiter"
+// Die FICHE — zwei Türen, EINE Regel, dieselbe wie am Server (Feldprojektion
+// app:stammdaten, 20261028020400 + 20261030150000) :
+//   · `mitarbeiter.write` (Stammdaten-Tür) — jede Fiche, wie bisher ;
+//   · `lohn.write` (ordre Wilfrid 28.10 « oui, même au lohn ») — eine Fiche
+//     ANLEGEN, die als Büro entsteht ; eine Fiche ÄNDERN, die schon Büro ist ;
+//     den Einsatzbereich JEDER Fiche umstellen — sonst nichts an Baustellen-Fiches.
+export const ficheRechtVoll = (drole) => !!drole && drole !== "mitarbeiter"
   && rechtOderStandard("mitarbeiter.write", drole, MITARBEITER_WRITE_SERVER);
+export const LOHN_WRITE_STANDARD = Object.freeze(["master", "chefin", "lohn"]);   // seed 20260718990000 : lohn.write
+export const ficheRechtLohn = (drole) => !!drole && drole !== "mitarbeiter"
+  && rechtOderStandard("lohn.write", drole, LOHN_WRITE_STANDARD);
+
+/** Darf dieser Profil eine Büro-Fiche anlegen ? */
+export const darfBueroAnlegen = (drole) => ficheRechtVoll(drole) || ficheRechtLohn(drole);
+/** Darf dieser Profil die Fiche-Felder von `ma` ändern ? (lohn : nur Büro-Fiches) */
+export const darfFicheAendern = (drole, ma) => ficheRechtVoll(drole) || (ficheRechtLohn(drole) && istBueroFiche(ma));
+/** Darf dieser Profil den Einsatzbereich (irgendeiner Fiche) umstellen ? */
+export const darfEinsatzbereich = (drole) => ficheRechtVoll(drole) || ficheRechtLohn(drole);
+/** Kurzform des Schirms : legt an / bearbeitet Büro-Fiches. */
+export const darfBueroFiche = darfBueroAnlegen;
+
+// DIE DATEV-PNr. — EINE Stelle (Koordinator PR #25 09:42Z) : sie wandert mit
+// dem Nachzug von EXT-06 in die Feldgruppe `lohn` (wie steuerklasse) ; also
+// schreibt sie, wer `lohn.write` hat — nicht über `mitarbeiter.write`.
+export const darfDatevPnr = (drole) => ficheRechtLohn(drole);
 
 /** Die KONDITIONEN : Fixgehalt/Soll über die Büro-Tür (`buero`), der
  *  Stundenlohn über die Konditionen-Tür (`darfLohnsaetze`). */
 export const darfBueroKonditionen = (drole, schreibRechte = null) => !!drole && drole !== "mitarbeiter"
   && darfSchreiben("buero", drole, schreibRechte) && darfLohnsaetze(drole);
 
-export const FICHE_RECHT_FEHLT = "Fiche-Felder nur mit dem Recht „Mitarbeiter-Stammdaten pflegen“ (mitarbeiter.write).";
+export const FICHE_RECHT_FEHLT = "Fiche-Felder nur mit dem Recht „Mitarbeiter-Stammdaten pflegen“ (mitarbeiter.write) — die Lohnbuchhaltung (lohn.write) nur an Büro-Fiches.";
+export const DATEV_PNR_RECHT_FEHLT = "DATEV-PNr. nur mit dem Lohn-Recht (lohn.write).";
 export const KONDITION_RECHT_FEHLT = "Konditionen nur mit dem Recht „Büro-Stunden“ und den Stundensätzen.";
 
 // ------------------------------------------------------------
@@ -104,7 +125,7 @@ export async function geschlosseneLohnmonate() {
 /** Umstellen Baustelle ↔ Büro (Entscheid 4/5) : Urteil, Schreiben, Verlauf.
  *  Rend `{ok, fehler?}` — schreibt NICHTS, wenn das Urteil Nein sagt. */
 export async function einsatzbereichSetzen({ sd, maId, ziel, ab = heuteIso(), mutiere, drole }) {
-  if (!darfBueroFiche(drole)) return { ok: false, fehler: tt(FICHE_RECHT_FEHLT) };
+  if (!darfEinsatzbereich(drole)) return { ok: false, fehler: tt(FICHE_RECHT_FEHLT) };
   const geschlossene = await geschlosseneLohnmonate();
   const u = einsatzbereichUmstellen(sd, maId, ziel, { ab, geschlossene });
   if (!u.ok) return u;
@@ -143,7 +164,8 @@ export async function bueroKonditionenSetzen({ maId, k = {}, ab = heuteIso(), ak
  *  Konditionen danach (Lohn-Türen) ; fehlt ein Recht, bleibt die Hälfte, die
  *  der Profil nicht schreiben darf, ungeschrieben und wird benannt. */
 export async function bueroPersonAnlegen({ sd, id, felder = {}, k = null, mutiere, drole, akteur, schreibRechte = null }) {
-  if (!darfBueroFiche(drole)) return { ok: false, fehler: tt(FICHE_RECHT_FEHLT) };
+  if (!darfBueroAnlegen(drole)) return { ok: false, fehler: tt(FICHE_RECHT_FEHLT) };
+  if (String(felder.datevPersonalnr ?? "").trim() && !darfDatevPnr(drole)) return { ok: false, fehler: tt(DATEV_PNR_RECHT_FEHLT) };
   const fehler = bueroFicheFehler(sd, id, felder) || (k ? bueroKonditionFehler(k) : null);
   if (fehler) return { ok: false, fehler };
   const ab = istTag(felder.eintritt) ? felder.eintritt : heuteIso();
@@ -158,3 +180,35 @@ export async function bueroPersonAnlegen({ sd, id, felder = {}, k = null, mutier
   }
   return { ok: true, fiche, konditionen, hinweis };
 }
+
+/** Felder einer bestehenden Büro-Fiche ändern (Name, Eintritt, Austritt,
+ *  DATEV-PNr., Urlaub). Nur geänderte Felder ; Verlauf `mitarbeiter_geaendert`
+ *  je Feld, wie die Stammdaten-Maske. Austreten = Austritt-Datum setzen : die
+ *  Fiche bleibt, ihr letzter Monat wird noch abgerechnet. */
+export async function bueroFicheAendern({ sd, maId, felder = {}, mutiere, drole }) {
+  const ma = ((sd && sd.mitarbeiter) || []).find((m) => m && m.id === maId);
+  if (!ma) return { ok: false, fehler: tt("Mitarbeiter nicht gefunden") };
+  if (!darfFicheAendern(drole, ma)) return { ok: false, fehler: tt(FICHE_RECHT_FEHLT) };
+  const voll = { name: ma.name, eintritt: ma.eintritt || "", austritt: ma.austritt || "",
+    datevPersonalnr: ma.datevPersonalnr || "", urlaubTage: ma.urlaubTage ?? "", ...felder };
+  const fehler = bueroFicheFehler(sd, maId, voll);
+  if (fehler) return { ok: false, fehler };
+  const neu = bueroFicheFelder(voll);
+  const patch = {};
+  for (const k of ["name", "eintritt", "austritt", "datevPersonalnr", "urlaubTage"])
+    if (Object.prototype.hasOwnProperty.call(felder, k) && (neu[k] ?? "") !== (ma[k] ?? "")) patch[k] = neu[k] ?? "";
+  if (!Object.keys(patch).length) return { ok: true, nichts: true };
+  if (Object.prototype.hasOwnProperty.call(patch, "datevPersonalnr") && !darfDatevPnr(drole))
+    return { ok: false, fehler: tt(DATEV_PNR_RECHT_FEHLT) };
+  await mutiere(ficheAendern(maId, patch));
+  for (const [feld, wert] of Object.entries(patch)) {
+    const a = ma[feld] == null || ma[feld] === "" ? "—" : String(ma[feld]);
+    const b = wert == null || wert === "" ? "—" : String(wert);
+    try { await logEreignis({ domaene: "stammdaten", aktion: "mitarbeiter_geaendert", ref: maId,
+      vorher: a, nachher: b, details: { feld, name: ma.name || "", einsatzbereich: "buero" } }); } catch { /* journal */ }
+  }
+  return { ok: true, patch };
+}
+
+/** Ist die Person zum Tag `heute` ausgetreten ? (Austritt liegt davor) */
+export const istAusgetreten = (ma, heute = heuteIso()) => !!(ma && ma.austritt && ma.austritt < heute);

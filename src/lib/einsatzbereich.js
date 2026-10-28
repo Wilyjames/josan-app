@@ -126,3 +126,8 @@ export function baustellenAuswahl(liste, ...gewaehlt) {
   if (!ids.size) return basis;
   return liste.filter((m) => m && (!istBuero(m) || ids.has(String(m.id))));
 }
+
+/** Für die Büro-Abrechnung : das Büro-Personal zuerst, danach (für bestehende
+ *  Büro-Stunden von Baustellen-Fichen, Entscheid 4) alle anderen. */
+export const bueroZuerst = (liste) => (Array.isArray(liste)
+  ? [...liste.filter(istBuero), ...liste.filter((m) => !istBuero(m))] : []);
