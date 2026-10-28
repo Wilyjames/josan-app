@@ -109,7 +109,27 @@ export const VERSAND_BEREICH = "dokument-senden";
 // n°250 — la clé d'invalidation est écrite EN TOUTES LETTRES ici, jamais par
 // variable : le garde-fou `interaktion.invalidation-clefs` lit les sources.
 function invalidateDokumente() {
+  if (buendelTiefe > 0) { buendelOffen = true; if (!buendelUhr) buendelUhr = setTimeout(buendelAbgeben, BUENDEL_HOECHSTENS_MS); return; }
   try { queryClient.invalidateQueries({ queryKey: ["dokumente"] }); } catch { /* hors React */ }
+}
+// R3.5.5 · EXT-27 (28.10.2026, Befund EXT-25 #34 6479351448) — UNE invalidation
+// par passage du planFolger, pas une par naissance (mesuré : 23 sur le plan de
+// démonstration ; chacune refaisait les têtes du menu, ≈ 8,5 Mo sur la bank).
+// Pendant `dokumenteInvalidierungBuendeln`, l'invalidation est notée ; elle part
+// à la fin (succès ou erreur) et au plus tard après BUENDEL_HOECHSTENS_MS.
+// Bank : src/lib/dokument/__tests__/r355-geburten-eine-invalidierung.test.js
+export const BUENDEL_HOECHSTENS_MS = 1000;
+let buendelTiefe = 0, buendelOffen = false, buendelUhr = null;
+function buendelAbgeben() {
+  if (buendelUhr) { clearTimeout(buendelUhr); buendelUhr = null; }
+  if (!buendelOffen) return;
+  buendelOffen = false;
+  try { queryClient.invalidateQueries({ queryKey: ["dokumente"] }); } catch { /* hors React */ }
+}
+export async function dokumenteInvalidierungBuendeln(fn) {
+  buendelTiefe += 1;
+  try { return await fn(); }
+  finally { buendelTiefe -= 1; if (buendelTiefe === 0) buendelAbgeben(); }
 }
 
 // Toutes les portes sont jugées sous « dateien », SAUF l'envoi — dans l'app
