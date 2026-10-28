@@ -46,6 +46,7 @@ export const ECHTZEIT_KARTE = {
   "state:dateien_status": [["anschlaege"],["dateien"],["datencenter"]],
   "state:datencenter": [["dateien"],["datencenter"]],
   "state:dispomsgs": [["abschluss"],["durchfuehrung"]],
+  "state:dispoprofiles": [["lohn"]],
   "state:distanzmatrix": [["einsatzsteuerung"],["sonstige_antraege"]],
   "state:dokumentation_regeln": [["abschluss"],["durchfuehrung"]],
   "state:dokumentationen": [["akten"],["dateien"],["datencenter"],["projekte"]],
@@ -150,7 +151,6 @@ export const ECHTZEIT_KARTE_PRAEFIX = {
 export const ECHTZEIT_OHNE_LESER = [
   "backup:excel-import:latest",
   "demo:push",
-  "state:dispoprofiles",
   "state:dokumentkatalog",
   "state:msgs",
   "state:nachfassen",

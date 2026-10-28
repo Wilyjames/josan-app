@@ -8,7 +8,7 @@
 import { useState, useRef } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
-import { euro, gleicherName } from "../../../lib/format.js";
+import { euro, gleicherName } from "../../../lib/format.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // EXT-15 : Büro-Personal steht nicht zur Belegung
 import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
 // 05.09.2026 · S54 — la carte encaisse par la porte qui COMPTE : quand une
 // échéance (§5D) tient le mois, le versement entre par elle.
@@ -408,7 +408,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
         <span className="sec-t">{tt("UNTERKÜNFTE")} ({unterkuenfte.length})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Adresse, Baustelle, Entfernung, Plätze, Kosten, Vertragszeitraum — wer wann dort schläft (Perioden frei einstellbar, Namen frei schreibbar), und der Miet-Zahlungsstand Monat für Monat. Die 🏠-Spalte der Einsatztabelle zeigt und setzt die Belegung je Tag; die Mieten steigen automatisch zu den Kosten des Statistikers auf.")}</div>
-        <datalist id="uk-manames">{mitarbeiter.map((m) => <option key={m.id} value={m.name} />)}</datalist>
+        <datalist id="uk-manames">{baustellenPersonal(mitarbeiter).map((m) => <option key={m.id} value={m.name} />)}</datalist>
         {/* C-10 — la ligne d'alerte a mené ICI. On le DIT, avec le nom, et
             on laisse la porte de sortie ouverte. Une maison entre-temps
             supprimée ne vide pas l'écran : la liste entière revient. */}

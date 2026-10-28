@@ -34,7 +34,7 @@ import FgStatistik from "./FgStatistik.jsx";
 import { frage } from "../../../lib/frage.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 // 04.09.2026, R7 — la matrice d'écriture (roles.js:784), lue par l'écran.
-import { darfSchreiben } from "../../../lib/roles.js";
+import { darfSchreiben } from "../../../lib/roles.js"; import { baustellenPersonal, baustellenAuswahl } from "../../../lib/einsatzbereich.js";   // EXT-15 : Büro-Personal fährt nicht zur Baustelle
 
 // ------------------------------------------------------------
 //  BUGS-947 · 16.10.2026 — LE JOUR D UN EINSATZ EST CELUI DE BERLIN.
@@ -54,7 +54,7 @@ import { darfSchreiben } from "../../../lib/roles.js";
 // ------------------------------------------------------------
 
 
-export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen = [], weeks = [], baustellenAdr = {}, toast, akteur = "Einsatzplanung", drole = "einsatzleiter", startSeg = "vorschlaege", schreibRechte = null }) {
+export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter = [], baustellen = [], weeks = [], baustellenAdr = {}, toast, akteur = "Einsatzplanung", drole = "einsatzleiter", startSeg = "vorschlaege", schreibRechte = null }) { const mitarbeiter = baustellenPersonal(alleMitarbeiter);   // EXT-15 : Auswahlen nur Baustellen-Personal ; Namen bestehender Einträge über die volle Liste
   const fpk = useFuhrpark();
   // Stabilisé : sans cela le `|| []` fabrique un tableau neuf à chaque rendu et
   // relance les useMemo qui en dépendent.
@@ -232,7 +232,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
     } catch (e) { toast && toast(e.message, "err"); }
   };
 
-  const maName = (id) => ((mitarbeiter.find((m) => m.id === id) || {}).name) || id || "";
+  const maName = (id) => ((alleMitarbeiter.find((m) => m.id === id) || {}).name) || id || "";
 
   const anlegen = async () => {
     try {
@@ -478,7 +478,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                     <JosanWahl className="inp" value={bearbeiten.fahrerId}
                       onChange={(e) => setBearbeiten({ ...bearbeiten, fahrerId: e.target.value })}>
                       <option value="">{tt("— Fahrer —")}</option>
-                      {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+                      {baustellenAuswahl(alleMitarbeiter, bearbeiten.fahrerId).map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
                     </JosanWahl></label>
                   <label>{tt("Fahrzeug")}
                     <JosanWahl className="inp" value={bearbeiten.fahrzeugId}

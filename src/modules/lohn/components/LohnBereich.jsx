@@ -131,7 +131,7 @@ import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/e
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
 import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
 import { exEuro, exStundenDez, dateiName, lohnDateiname, csvMitBom } from "../../../lib/export/brand.js";
-import { mitarbeiterVerlaufDokument } from "../export.js";
+import { mitarbeiterVerlaufDokument } from "../export.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // EXT-15
 
 // Bloc 11 (mission 48) : le filtre de la recherche globale par Mitarbeiter.
 const sucheTrifft = (suche, name) =>
@@ -331,7 +331,7 @@ export function kategorienJeMaBauer({ antraege = null, verwaltung = null, sd, ei
     const map = new Map();
     const schulungen = (verwaltung && verwaltung.schulungen) || [];
     const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
-    for (const ma of ((sd && sd.mitarbeiter) || [])) {
+    for (const ma of baustellenPersonal((sd && sd.mitarbeiter) || [])) {   // EXT-15 : Büro-Personal → Lohn › Büro
       const kats = kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen, feiertage, einsaetze, sd });
       if (kats.length) map.set(namensSchluessel(ma.name), kats);
     }
@@ -2575,7 +2575,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
 // ============================================================
 //  Écran — onglets internes
 // ============================================================
-export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drole, goto, onZiel, lnState = {},
+export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStammdaten = null, toast, drole, goto, onZiel, lnState = {},
   // 07.10.2026 · SMART v2, lot J : `onVorschau(quellen)` — voir MonatTab.
   onVorschau = null,
   // I1 · update 16 : la carte des Befunds descend de App.jsx avec le sidecar
@@ -2767,7 +2767,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
           porte de paie. Sans lui il imprimait le PLAN à côté d'un euro calculé
           sur le RÉEL — 7,5 h · 165,00 € contre 4 h · 88,00 € le 19.08. */}
       {seg === "nachweis" && <NachweisTab einsaetze={einsaetze} sd={sd} ist={ist} toast={toast} suche={suche} befund={befund} sonderfaelle={sonderfaelle} />}
-      {seg === "buero" && <BueroTab {...gemein} />}
+      {seg === "buero" && <BueroTab {...gemein} mutiereStammdaten={mutiereStammdaten} />}
       {/* 11.08 — « refuse la coupe qui dépasse, reporte le reste au mois
           suivant ». Pour connaître le plafond, celui qui coupe doit connaître
           la paie du mois : il reçoit les mêmes entrées que Lohn-Monat et
