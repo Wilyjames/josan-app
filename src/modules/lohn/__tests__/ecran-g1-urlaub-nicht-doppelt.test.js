@@ -60,3 +60,40 @@ describe("Écran G1 — Urlaub payé : une seule fois dans les euros du Nachweis
     expect(k.imGrundlohn).toBe(false);
   });
 });
+
+// Koordinator 28.10 : Krank et Feiertag passent par le MÊME moteur
+// (lib/lohn.js#kategorienLohn) — même double comptage avant, même ligne après.
+describe("Écran G1 — Krank et Feiertag payés : idem, et le Gesamt ne bouge pas", () => {
+  const n2 = nachweisMonat({
+    monat: "2026-10", name: "Andrei Muster", sd,
+    einsaetze: [einsatz()],
+    kategorien: [
+      { datum: "2026-10-05", kuerzel: "Urlaub", stunden: 8 },
+      { datum: "2026-10-07", kuerzel: "Krank", stunden: 8 },
+      { datum: "2026-10-03", kuerzel: "Feiertag", stunden: 8 },
+    ],
+    azkVormonat: 0,
+  });
+  const d2 = nachweisVorlageDaten(n2);
+  const z2 = (label) => d2.lohnkosten.zeilen.find((z) => z.label === label);
+
+  it("⑤ chaque catégorie payée : heures gardées, Summe vide, « im Grundlohn »", () => {
+    for (const [id, label] of [["urlaub", "Urlaub"], ["krank", "Krank"], ["feiertag", "Feiertag"]]) {
+      const k = n2.lohnkosten.kategorien[id];
+      expect(k && k.bezahlt && k.summe > 0, `${label} payé dans ce cas`).toBe(true);
+      expect(z2(label).total, label).toBe(k.stunden);
+      expect(z2(label).summe, label).toBeNull();
+      expect(z2(label).imGrundlohn, label).toBe(true);
+    }
+  });
+
+  it("⑥ Gesamt inchangé : c'est le moteur qui le fixe, et les lignes le refont", () => {
+    expect(d2.lohnkosten.gesamt).toBe(n2.lohnkosten.gesamt);
+    const azk = d2.lohnkosten.zeilen.findIndex((z) => z.label === "AZK Auf");
+    const vorAzk = d2.lohnkosten.zeilen.slice(0, azk).reduce((s, z) => s + (z.summe || 0), 0);
+    expect(Math.round(vorAzk * 100) / 100).toBe(d2.lohnkosten.stdUndZulagen);
+    // Grundlohn = Einsatz 7,5 h + toutes les heures de catégorie payées
+    const bezahlt = Object.values(n2.lohnkosten.kategorien).filter((k) => k.bezahlt).reduce((s, k) => s + k.stunden, 0);
+    expect(n2.lohnkosten.grundlohn.stunden).toBe(7.5 + bezahlt);
+  });
+});
