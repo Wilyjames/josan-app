@@ -604,7 +604,7 @@ export const AKTION_LABEL = {
   kosten_geloescht: "Kosten gelöscht",
   kosten_zuordnung: "Kosten zugeordnet",
   kostenmodell_gesetzt: "Kostenmodell gesetzt",
-  kostenmodell_zurueckgesetzt: "Kostenmodell zurückgesetzt",
+  kostenmodell_zurueckgesetzt: "Kostenmodell zurückgesetzt", datev_einstellungen_gesetzt: "DATEV-Einstellungen gesetzt",   // EXT-06b · X1
   legacy_migriert: "Altdaten übernommen",
   ln_abgelehnt: "Leistungsnachweis abgelehnt",
   ln_akzeptiert: "Leistungsnachweis akzeptiert",

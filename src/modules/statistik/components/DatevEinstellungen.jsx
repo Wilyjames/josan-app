@@ -9,6 +9,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { KAT_LABEL } from "../kostenKategorien.js";
 import { statistikRepository } from "../repository.js";
 import { DATEV_KATEGORIEN, datevKopfFehlt, skrVorschlag } from "../../../lib/export/datevBuchungsstapel.js";
@@ -37,21 +38,21 @@ export default function DatevEinstellungen({ einstellungen, akteur, drole, darf 
     } catch (e) { toast && toast((e && e.message) || tt("Speichern fehlgeschlagen"), "err"); }
   };
   return (
-    <details className="st-datev" data-anker="statistik-datev-einstellungen">
+    <details>
       <summary>{tt("DATEV-Einstellungen (Buchungsstapel)")}
         {fehlt.length || ohneKonto.length ? " — " + tt("unvollständig") : " ✓"}</summary>
       <div className="hint">{tt("Ohne Berater-/Mandantennummer, WJ-Beginn, Sachkontenlänge und Kontenrahmen wird der Buchungsstapel nicht erstellt. Buchungen einer Kategorie ohne Konto bleiben draußen und werden beim Export genannt. Die SKR-Konten sind ein Vorschlag — mit dem Steuerberater abstimmen.")}</div>
-      <div className="st-datev-kopf">
+      <div className="kf-lt-akt">
         <label>{tt("Beraternummer")} <input className="inp" inputMode="numeric" {...feld("berater")} /></label>
         <label>{tt("Mandantennummer")} <input className="inp" inputMode="numeric" {...feld("mandant")} /></label>
         <label>{tt("WJ-Beginn (MM-TT)")} <input className="inp" placeholder="01-01" {...feld("wjBeginn")} /></label>
         <label>{tt("Sachkontenlänge")} <input className="inp" inputMode="numeric" {...feld("sachkontenlaenge")} /></label>
         <label>{tt("Kontenrahmen")}
-          <select className="inp" {...feld("skr")}><option value="SKR03">SKR03</option><option value="SKR04">SKR04</option></select>
+          <JosanWahl className="inp" {...feld("skr")}><option value="SKR03">SKR03</option><option value="SKR04">SKR04</option></JosanWahl>
         </label>
       </div>
       {fehlt.length > 0 && <div className="hint">{tt("Fehlt")}: {fehlt.join(" · ")}</div>}
-      <table className="tbl st-datev-konten">
+      <table className="tbl">
         <thead><tr><th>{tt("Kategorie")}</th><th>{tt("Konto")}</th><th>{tt("Gegenkonto")}</th></tr></thead>
         <tbody>
           {DATEV_KATEGORIEN.map((k) => (
