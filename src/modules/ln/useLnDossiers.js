@@ -24,8 +24,8 @@ export function useLnDossiers(weeks) {
   const lnQ = useQuery({ queryKey: ["ln", "state"], queryFn: () => lnRepository.list() });
   const kaesten = useMemo(() => kaestenAusWochen(weeks), [weeks]);
   const lesung = useMemo(() => (q.data === undefined || lnQ.data === undefined ? null
-    : postfachLesen({ dokumente: q.data || [], klassisch: lnQ.data || {}, kaesten })),
-  [q.data, lnQ.data, kaesten]);
+    : postfachLesen({ dokumente: q.data || [], klassisch: lnQ.data || {}, kaesten, weeks })),
+  [q.data, lnQ.data, kaesten, weeks]);
   const fehler = q.error ? String(q.error.message || q.error)
     : lnQ.error ? String(lnQ.error.message || lnQ.error) : "";
   return { lesung, fehler, kaesten };
