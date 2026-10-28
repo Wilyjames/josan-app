@@ -1946,8 +1946,8 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   // n°119 : rend le VERDICT de l'écriture. L'affichage reste optimiste (c'est
   // ce qui donne une app vive), mais tout ce qui a des conséquences —
   // décompte de congés, notification, message de succès — attend de savoir.
-  const setAntraege=(v)=>{const n=frischerWert(frisch,"antraege",v);setAntraegeS(n);
-    const ok=spiegelSchreiben("state:antraege",n);
+  const setAntraege=(v)=>{const vorGeste=frisch.current?frisch.current.antraege:undefined;const n=frischerWert(frisch,"antraege",v);setAntraegeS(n);
+    const ok=spiegelSchreiben("state:antraege",n).then(r=>{if(r===false&&vorGeste!==undefined&&frisch.current&&frisch.current.antraege===n){frisch.current.antraege=vorGeste;setAntraegeS(vorGeste);}return r;});/* EXT-09 : optimiste, mais une ecriture refusee se reprend a l ecran (sauf si un geste suivant a deja pose sa liste) */
     queryClient.invalidateQueries({queryKey:["antraege"]});return ok;};
   const setHinweise=(v)=>{setHinweiseS(v);spiegelSchreiben("state:hinweise",v);};
   // n°461 (a) — PROJECTION. `confAnwenden` est le geste d'affichage, séparé de

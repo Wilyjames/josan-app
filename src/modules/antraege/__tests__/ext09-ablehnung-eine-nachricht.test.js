@@ -45,7 +45,7 @@ async function ablehnen({ dazwischen = null } = {}) {
     abwesenheitUeberschneidung: () => null, ueberschneidungVerdikt: () => null,
     ueberschneidungZeitraum: () => "", ueberschneidungWort: () => "", RUECKFRAGE_UEBERSCHNEIDUNG: "",
     abwesenheitMonatsWache: async () => {}, frage: async () => ({ ok: false }),
-    abwesenheitTor: { entscheiden: async ({ id, status, grund }) => {
+    abwesenheitTor: { entscheiden: async ({ status, grund }) => {
       // eine andere Nachricht trifft ein, während die Tür schreibt
       if (dazwischen) box.current.msgs = [...box.current.msgs, dazwischen];
       const neu = { ...ANTRAG, status, grund, entschieden: "2026-05-21T10:00:00.000Z" };
