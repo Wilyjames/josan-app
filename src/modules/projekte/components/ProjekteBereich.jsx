@@ -39,7 +39,7 @@ const CODES = FUNKTIONEN.map(fnCode);
 // 04.09.2026 — la MÊME couleur dit le même degré partout sur cet écran :
 // le liseré de la carte (.kf-item), le jeton d'état (.kf-chip) et la jauge
 // lisent tous `stand.stufe`. Une seule table, pas trois `? :` recopiés.
-const STUFE_FARBE = { ok: "gruen", warnung: "orange", ueber: "rot", offen: "grau" };
+const STUFE_FARBE = { ok: "gruen", warnung: "orange", ueber: "rot", offen: "grau", ohne_preis: "orange" };   // R3.4 P1
 const STATUS_CHIP = { erfasst: "grau", pruefung: "orange", eingereicht: "orange", genehmigt: "gruen", abgelehnt: "rot", abgerechnet: "blau" };
 const AKTION_LABEL = { eingereicht: "einreichen", genehmigt: "genehmigt (Kunde)", abgelehnt: "abgelehnt (Kunde)", abgerechnet: "abgerechnet", erfasst: "zurück zu erfasst", pruefung: "zur Prüfung geben" };
 
@@ -57,7 +57,7 @@ const AKTION_LABEL = { eingereicht: "einreichen", genehmigt: "genehmigt (Kunde)"
 //  disait la vérité, mais c'est le pourcentage qu'on lit d'abord.
 // ============================================================
 function BudgetBalken({ stand }) {
-  if (!stand.gesamt) return <span className="fns">{tt("Kein Budget gesetzt")}</span>;
+  if (!stand.gesamt) return <span className="fns">{tt("Kein Budget gesetzt")}</span>; if (stand.ohnePreis) return <span className="fns" data-anker="projekte.budget.ohne-preis">{tt("Kein Preis hinterlegt — Budgetverbrauch nicht messbar")}</span>; // R3.4 P1 : des heures, aucun prix — « 0 % » mentirait
   // La jauge, elle, arrondit à l'entier depuis toujours — « 83 % », aucun
   // séparateur décimal, donc rien à corriger ici (et le banc du 04.09 tient
   // à ce `title` mot pour mot : on ne le réécrit pas pour le plaisir).
@@ -541,7 +541,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                       ligne grise perdue sous le titre : c'est un état, il se
                       lit comme les autres. */}
                   <span className={"kf-chip " + (STUFE_FARBE[pStand.stufe] || "grau")}>
-                    {pStand.gesamt ? `${prozent((pStand.quote || 0) * 100)} ${tt("Budget")}` : tt("Kein Budget gesetzt")}</span>
+                    {!pStand.gesamt ? tt("Kein Budget gesetzt") : pStand.ohnePreis ? tt("Kein Preis hinterlegt") : `${prozent((pStand.quote || 0) * 100)} ${tt("Budget")}`}</span>
                   {pIst.korrigiert && <span className="kf-chip grau">✎ {tt("(von Hand korrigiert)")}</span>}
                   {offenN > 0 && <span className="kf-chip orange">⚖ {offenN} {tt("Nachtrag offen")}</span>}
                   {genehmigtEur > 0 && <span className="kf-chip gruen">✓ {euro(genehmigtEur)} {tt("genehmigt")}</span>}

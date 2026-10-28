@@ -46,9 +46,9 @@ const KOMPONENTEN = (() => {
 })();
 
 describe("n°77 · les colonnes font le total, dans toutes les sorties", () => {
-  it("① le moteur compose `kosten` de cinq parts", () => {
+  it("① le moteur compose `kosten` de six parts (R3.4 S2 : + Unterkunft)", () => {
     expect(KOMPONENTEN.sort()).toEqual(
-      ["kraftstoff", "lohn", "material", "pauschal", "sonstige"]);
+      ["kraftstoff", "lohn", "material", "pauschal", "sonstige", "unterkunft"]);
   });
 
   it("② le défaut, reproduit : sans Material, la ligne ne s'additionne pas", () => {
@@ -70,7 +70,7 @@ describe("n°77 · les colonnes font le total, dans toutes les sorties", () => {
     const entete = (SRC.match(/<thead>[\s\S]*?<\/thead>/) || [""])[0];
     const fehlt = KOMPONENTEN.filter((k) => {
       const wort = { pauschal: "Pauschal-Umlage", lohn: "Lohn", kraftstoff: "Kraftstoff",
-        material: "Material", sonstige: "Sonstige" }[k];
+        material: "Material", sonstige: "Sonstige", unterkunft: "Unterkunft" }[k];
       return !entete.includes(`tt("${wort}")`);
     });
     expect(fehlt, "composantes absentes de l'en-tête").toEqual([]);
