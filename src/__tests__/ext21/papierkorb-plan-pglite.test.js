@@ -103,6 +103,9 @@ describe("① Kasten", () => {
     expect(nach.length).toBe(3);
     expect(nach[2]).toEqual(vorher);
     expect((await zurueckAls("geschaeftsfuehrung", k[0].id)).grund).toBe("schon_wiederhergestellt");
+    // FRAGE C (#20 6478885382) : une ligne au Verlauf, une seule
+    const ev = await q("select * from public.event_log where ref_id = $1", [k[0].id]);
+    expect(ev.map((e) => [e.domaene, e.aktion, e.akteur])).toEqual([["plan", "papierkorb_wiederhergestellt", SUB.geschaeftsfuehrung]]);
     expect((await korb(T)).length, "restaurer ne dépose rien").toBe(1);
   }, 120000);
 
@@ -273,6 +276,9 @@ describe("⑩ F4 A : le LN du Kasten suit le Kasten", () => {
     expect(JSON.parse(wert)[`${T}|2`]).toEqual({ ...E, baustelleKey: `${T}|2` });
     expect(JSON.parse(wert)[`${T}|1`]).toBeUndefined();
     expect(wert).toContain(JSON.stringify({ ...E, baustelleKey: `${T}|2` }));
+    const [ev] = await q("select * from public.event_log where ref_id = $1", [ln.id]);
+    expect(ev).toMatchObject({ domaene: "ln", aktion: "papierkorb_wiederhergestellt", grund: "Baustelle gelöscht" });
+    expect(ev.payload.umgeschluesselt).toEqual({ von: `${T}|1`, nach: `${T}|2` });
   }, 120000);
 });
 

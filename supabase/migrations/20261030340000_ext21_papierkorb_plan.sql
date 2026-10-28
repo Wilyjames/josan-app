@@ -38,6 +38,7 @@
 --   restauration). Un LN « <semaine>|<bi> » supprimé avec lui (±2 min) attend
 --   le Kasten (kasten_zuerst) puis revient sous le nouvel bi : seule cette
 --   clef change dans son texte (même travail que pipeKeyVerschieben côté client).
+-- ④ LA TRACE : une restauration réussie (toutes domaines) = une ligne event_log.
 --
 -- Rejouable : add column if not exists / drop … if exists / create or replace ;
 -- le renommage ne se fait qu'une fois (to_regprocedure).
@@ -47,7 +48,7 @@
 --   drop function public.plan_woche_schreiben(text, jsonb, jsonb);
 --   alter function public.plan_woche_schreiben_kern(text, jsonb, jsonb) rename to plan_woche_schreiben;
 --   + grant execute … to authenticated, service_role (comme 20261022130000) ;
---   drop function public.papierkorb_wiederherstellen(uuid);
+--   drop function public.papierkorb_wiederherstellen(uuid), public.papierkorb_wiederherstellen_innen(uuid);
 --   alter function public.papierkorb_wiederherstellen_listen(uuid) rename to papierkorb_wiederherstellen;
 --   + grant execute … to authenticated, service_role ;
 --   drop function papierkorb_plan_* ; colonne bezeichnung et contrainte : peuvent rester.
@@ -352,7 +353,7 @@ begin
 end $$;
 revoke all on function public.papierkorb_wiederherstellen_listen(uuid) from public, anon, authenticated;
 
-create or replace function public.papierkorb_wiederherstellen(p_id uuid)
+create or replace function public.papierkorb_wiederherstellen_innen(p_id uuid)
 returns jsonb
 language plpgsql volatile
 security definer set search_path = public, pg_temp
@@ -490,6 +491,50 @@ begin
    where id = p_id;
   return jsonb_build_object('ok', true, 'version', (v_r ->> 'version')::bigint, 'id', p.eintrag_id,
                             'tag', v_tag, 'teil', p.teil, 'bi', v_neu_bi);
+end $$;
+revoke all on function public.papierkorb_wiederherstellen_innen(uuid) from public, anon, authenticated;
+
+-- ④ LA TRACE (Koordinator #20 6478885382, FRAGE C) : la fiche reste à
+--   l'octet ; chaque restauration réussie écrit UNE ligne au Verlauf
+--   (event_log, aktion papierkorb_wiederhergestellt) : « wiederhergestellt von
+--   <Name> am <Zeit>, Grund … », en plus du Vermerk au Papierkorb.
+create or replace function public.papierkorb_wiederherstellen(p_id uuid)
+returns jsonb
+language plpgsql volatile
+security definer set search_path = public, pg_temp
+as $$
+declare
+  v_r     jsonb;
+  p       public.papierkorb%rowtype;
+  v_name  text;
+  v_rolle text;
+  v_text  text;
+begin
+  v_r := public.papierkorb_wiederherstellen_innen(p_id);
+  if not coalesce((v_r ->> 'ok')::boolean, false) then return v_r; end if;
+  select * into p from public.papierkorb where id = p_id;
+  select coalesce(nullif(btrim(m.name), ''), nullif(btrim(pr.name), ''), pr.email) into v_name
+    from public.profiles pr left join public.mitarbeiter m on m.id = pr.mitarbeiter_uuid
+   where pr.id = auth.uid();
+  v_rolle := case when coalesce(current_setting('request.jwt.claims', true), '') = '' then 'service'
+                  else array_to_string(public.aktuelle_rollen(), ',') end;
+  v_text := 'wiederhergestellt von ' || coalesce(v_name, v_rolle, 'System') || ' am '
+            || to_char(now() at time zone 'Europe/Berlin', 'DD.MM.YYYY HH24:MI')
+            || coalesce(', Grund: ' || nullif(btrim(p.grund), ''), '');
+  insert into public.event_log (am, typ, domaene, aktion, akteur, akteur_name, rolle, tabelle, ref_id, ref_text,
+                                nachher, grund, payload, demo)
+  values (now(), 'papierkorb.wiederhergestellt',
+          case p.domaene when 'plan' then 'plan' when 'ln' then 'ln'
+                         when 'antraege' then 'antraege' when 'sonstige_antraege' then 'antraege'
+                         else 'verwaltung' end,
+          'papierkorb_wiederhergestellt', auth.uid(), v_name, v_rolle, 'papierkorb', p.id,
+          p.schluessel || ' · ' || coalesce(v_r ->> 'id', p.eintrag_id, ''),
+          v_text, p.grund,
+          jsonb_strip_nulls(jsonb_build_object('papierkorb_id', p.id, 'domaene', p.domaene, 'teil', p.teil,
+            'schluessel', p.schluessel, 'eintrag_id', p.eintrag_id, 'version', v_r -> 'version',
+            'entfernt_am', p.entfernt_am, 'umgeschluesselt', v_r -> 'umgeschluesselt')),
+          p.schluessel like 'demo:%');
+  return v_r;
 end $$;
 revoke all on function public.papierkorb_wiederherstellen(uuid) from public, anon;
 grant execute on function public.papierkorb_wiederherstellen(uuid) to authenticated, service_role;

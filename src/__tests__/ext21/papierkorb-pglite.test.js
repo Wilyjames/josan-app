@@ -163,6 +163,27 @@ describe("② wiederherstellen : retour dans la liste et le miroir, à l'octet",
     const nochmal = await als("administrator", async () => (await q("select public.papierkorb_wiederherstellen($1) r", [z.id]))[0].r);
     expect(nochmal).toMatchObject({ ok: false, grund: "schon_wiederhergestellt" });
   });
+  // 28.10.2026 (3.5.5, Koordinator #20 6478885382, FRAGE C) : la fiche reste à
+  // l'octet ET une ligne au Verlauf, ET le Vermerk au Papierkorb.
+  it("la trace : exactement une ligne event_log, fiche à l'octet, Vermerk au Papierkorb", async () => {
+    const L = Array.from({ length: 3 }, (_, i) => fiche("e9", i));
+    await listeSetzen(L);
+    expect((await entfernenAls("administrator", ["e9-1"], "Dublette")).ok).toBe(true);
+    const [z] = await korb(["e9-1"]);
+    const vorher = Number((await q("select count(*)::int n from public.event_log"))[0].n);
+    expect((await als("geschaeftsfuehrung", async () => (await q("select public.papierkorb_wiederherstellen($1) r", [z.id]))[0].r)).ok).toBe(true);
+    const ev = await q("select * from public.event_log where ref_id = $1", [z.id]);
+    expect(ev.length, "une ligne, une seule").toBe(1);
+    expect(Number((await q("select count(*)::int n from public.event_log"))[0].n) - vorher).toBe(1);
+    expect(ev[0]).toMatchObject({ aktion: "papierkorb_wiederhergestellt", akteur: SUB.geschaeftsfuehrung, tabelle: "papierkorb", grund: "Dublette" });
+    expect(ev[0].nachher).toMatch(/^wiederhergestellt von .+ am \d\d\.\d\d\.\d{4} \d\d:\d\d, Grund: Dublette$/);
+    expect(await wert(), "la fiche, à l'octet").toContain(roh(L[1]));
+    const [z2] = await korb(["e9-1"]);
+    expect(z2.wiederhergestellt_von).toBe(SUB.geschaeftsfuehrung);
+    // un refus (déjà restauré) n'écrit rien
+    await als("geschaeftsfuehrung", async () => q("select public.papierkorb_wiederherstellen($1) r", [z.id]));
+    expect((await q("select count(*)::int n from public.event_log where ref_id = $1", [z.id]))[0].n).toBe(1);
+  });
   it("une fiche du même id déjà présente n'est jamais écrasée", async () => {
     const L = Array.from({ length: 3 }, (_, i) => fiche("e2b", i));
     await listeSetzen(L);
