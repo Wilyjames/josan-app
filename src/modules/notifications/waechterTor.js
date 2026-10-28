@@ -31,6 +31,12 @@ export const WAECHTER_NACHLAUF_MS = 15 * 60_000;
 // la plus récente : rien ne s'endort, rien ne bat.
 export const WAECHTER_PAUSE_MS = 30_000;
 
+/** Refus de droit (RLS, porte, banc) : rien que le même tour, rejoué, ne changerait. */
+export function istVerweigerung(e) {
+  const t = String((e && (e.code || "")) + " " + ((e && e.message) || e || ""));
+  return /42501|\b403\b|permission denied|Keine Berechtigung|bank: blockiert|nicht berechtigt/i.test(t);
+}
+
 /** Une porte par sentinelle (`useRef(waechterTor())`). `lauf(signatur, fn)`
  *  rend une promesse : `true` si `fn` a tourné, `false` si le tour a été
  *  sauté (identique) ou remplacé par une demande plus récente. Le refus de
@@ -64,6 +70,11 @@ export function waechterTor({ nachlaufMs = WAECHTER_NACHLAUF_MS, jetztMs = () =>
       .then(fn)
       .then(() => { erledigt = signatur; erledigtAm = jetztMs(); fehlschlaege = 0; pauseBis = -Infinity; ok(true); },
         (e) => {
+          // R3.4 (28.10.2026, ECRAN-TEST (4)) : un REFUS de droit (42501, 403, porte) n'est
+          // pas une panne — le rejouer, c'est réécrire sans geste dans la vue qui se trouve
+          // ouverte (8 → 4 → 3 → 1 glocke_senden mesurés). Le tour compte comme fait pour CETTE
+          // signature ; un soll changé ou le Nachlauf repartent comme avant.
+          if (istVerweigerung(e)) { erledigt = signatur; erledigtAm = jetztMs(); fehlschlaege = 0; pauseBis = -Infinity; nein(e); return; }
           if (erledigt === signatur) erledigt = null;
           fehlschlaege += 1;
           if (fehlschlaege >= 2) pauseBis = jetztMs() + Math.min(nachlaufMs, pauseMs * 2 ** (fehlschlaege - 2));

@@ -628,22 +628,22 @@ function mitfahrTextFuer(fg) {
     + (fg.kennzeichen ? ` · Fahrzeug ${fg.kennzeichen}` : "");
 }
 
-/** ⑦ — le conducteur, chaque passager, l'Einsatzleitung, le Fuhrpark
- *  (véhicule concerné). Personne d'autre (§21). */
-async function meldeTeilnehmer(fg, typ, titel, extra = "") {
-  const text = mitfahrTextFuer(fg) + (extra ? ` — ${extra}` : "");
-  if (fg.fahrer && fg.fahrer.maId)
+/** ⑦ — le conducteur, chaque passager, l'Einsatzleitung, le Fuhrpark (véhicule concerné). Personne d'autre (§21).
+ *  EXT-02 (28.10.2026) : `ausser` = l'auteur du geste n'a pas la cloche de son geste ; `ohneDispo` = la Dispo l'apprend par le cas. */
+async function meldeTeilnehmer(fg, typ, titel, extra = "", { ausser = null, ohneDispo = false } = {}) {
+  const text = mitfahrTextFuer(fg) + (extra ? ` — ${extra}` : ""); const nichtEr = (p) => !ausser || !p || !((ausser.maId && p.maId === ausser.maId) || (clean(ausser.name) && gleicherName(p.name, ausser.name)));
+  if (fg.fahrer && fg.fahrer.maId && nichtEr(fg.fahrer))
     await melde({ an: "ma:" + fg.fahrer.maId, typ, prioritaet: "wichtig",
       titel: `${titel} — du fährst`, ziel: { view: "plan" },
       text: `${text} · Mitfahrer: ${(fg.mitfahrer || []).map((m) => m.name).join(", ") || "—"}` });
   for (const m of fg.mitfahrer || [])
-    if (m.maId) await melde({ an: "ma:" + m.maId, typ, prioritaet: "wichtig",
+    if (m.maId && nichtEr(m)) await melde({ an: "ma:" + m.maId, typ, prioritaet: "wichtig",
       titel, ziel: { view: "plan" },
       text: `${text} · Fahrer: ${(fg.fahrer && fg.fahrer.name) || "—"}` });
   // n°60 : la confirmation d'un covoiturage ouvre `view: "fahrgemeinschaft"`
   // et n'allait qu'à l'Einsatzleitung. Le profil qui les propose et les
   // confirme n'apprenait pas que les siens partaient.
-  for (const drole of FG_BESTAETIGUNG_EMPFAENGER)
+  if (!ohneDispo) for (const drole of FG_BESTAETIGUNG_EMPFAENGER)
     await melde({ an: "dispo:" + drole, typ, prioritaet: "info", titel,
       text: `${text} · ${(fg.fahrer && fg.fahrer.name) || "?"} + ${(fg.mitfahrer || []).length} Mitfahrer`,
       ziel: { view: "fahrgemeinschaft" } });
@@ -1155,7 +1155,7 @@ const _fahrgemeinschaften = {
       throw new Error("Unbekannter Status.");
     const alt = await _fahrgemeinschaften.liste();
     const fg = alt.find((x) => x.id === id);
-    if (!fg) throw new Error("Fahrgemeinschaft nicht gefunden.");
+    if (!fg) throw new Error("Fahrgemeinschaft nicht gefunden."); if (fg.status === status) return fg; // EXT-02 (28.10.2026) : le même statut n'est pas un acte (ni écriture, ni « Problem → Problem »)
     await monatSperrePruefen(fg.datum, "Status setzen");
     // ============================================================
     //  BUGS-947 S133-4 — UN REFUS NE SE LEVE QUE PAR SA PORTE.
@@ -1275,7 +1275,7 @@ const _fahrgemeinschaften = {
     invalidiereAlles();
     // L'équipage l'apprend : le conducteur n'attend plus quelqu'un qui ne vient pas.
     await meldeTeilnehmer(neu, "fahrgemeinschaft_geaendert", "Zusage zurückgezogen",
-      `${clean(name) || wer} — ${clean(grund)}`);
+      `${clean(name) || wer} — ${clean(grund)}`, { ausser: { maId, name } }); // EXT-02 ②
     return neu;
   },
 
@@ -1329,9 +1329,9 @@ const _fahrgemeinschaften = {
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "mitfahrt_abgesagt",
       akteur, grund: clean(grund), ref: id, vorher: fg.status, nachher: "Problem",
       details: { wer: name || maId, datum: fg.datum, baustelle: fg.baustelle } });
-    invalidiereAlles();
+    invalidiereAlles(); await fgProblemRepository.melden({ fgId: id, typ: "passagier_offen", text: `${clean(name) || wer} (${fg.baustelle} ${fg.datum}): ${clean(grund)}` }, akteur); // EXT-02 (28.10.2026) : UNE GESTE, UN APPEL — la porte pose le cas (von = le MA, eigen name:von), la Dispo a UNE cloche (celle du cas), l'auteur aucune
     await meldeTeilnehmer(neu, "fahrgemeinschaft_geaendert", "Absage — Fahrgemeinschaft zu überarbeiten",
-      `${clean(name) || wer} kann nicht mitfahren — ${clean(grund)}`);
+      `${clean(name) || wer} kann nicht mitfahren — ${clean(grund)}`, { ausser: { maId, name }, ohneDispo: true });
     return neu;
   },
 

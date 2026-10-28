@@ -96,7 +96,7 @@ export const QUELLEN_REGISTER = Object.freeze({
         tables: { autoritativ: "rpc:plan_woche_lesen", version: "Empreintes `gelesen` je Kasten (plan_wochen)",
           schreiber: [{ wer: "wocheAblage.ablegen → plan_woche_schreiben", bedingung: "read_from=tables" }],
           kopie: "kv:plan:week:<tag> (kvKopie)", topic: [KV_RT],
-          gewinntBeiAbweichung: "kv", abgleich: "tabellenAbgleichen" },
+          gewinntBeiAbweichung: "tabellen", abgleich: "tabellenAbgleichen" },   // R3.4 : la lecture rend les tables, n écrit rien
         code: [{ datei: "src/data/repositories/planung.js", muster: "const \\[w, ausKv\\] = await Promise.all\\(\\[tabellenLesen\\(tag\\)" },
           { datei: "src/data/repositories/planung.js", muster: "abgleichBeimLesen\\(\"planung\"\\)" }],
       },
@@ -120,9 +120,20 @@ export const QUELLEN_REGISTER = Object.freeze({
     // S02 — la lecture rapproche : un KV différent des tables gagne et y
     // retourne. Tant qu'un écrivain du KV existe, couper ce rapprochement
     // perdrait son écriture.
-    abgleichBeimLesen: { aktiv: true, funktion: "tabellenAbgleichen",
-      kvSchreiber: ["kvKopie (planung.js, Kopie nach jedem Tabellen-Geste)",
-        "scripts/dispo/woche-ersetzen.mjs", "Tabs, die read_from vor der Bascule gelesen haben"],
+    // R3.4 · 27.10.2026 (Koordinator) : COUPÉ. Une lecture n'écrit plus (Prod
+    // 3.3 lesend : plan_woche_schreiben à l'ouverture ; Karlsruhe 27.10 : la
+    // copie KV oubliée réinsérait une Baustelle supprimée). Les écrivains KV
+    // seuls rejoignent les tables eux-mêmes (planung.js#rejeuInDieTabellen,
+    // scripts/dispo/woche-ersetzen.mjs) ; l'écart se mesure en lecture seule
+    // (scripts/r34/plan-divergenz.mjs).
+    abgleichBeimLesen: { aktiv: false, funktion: "tabellenAbgleichen",
+      // R3.4 : plus aucun écrivain du SEUL KV — chacun rejoint les tables lui-même.
+      kvSchreiber: [],
+      kvSchreiberNachgezogen: ["kvKopie (planung.js) — Kopie NACH plan_woche_schreiben, kein Alleinschreiber",
+        "vormerkenWeek → Warteschlange → planung.js#rejeuInDieTabellen (nur bei Abweichung)",
+        "scripts/dispo/woche-ersetzen.mjs und scripts/v10/balayage/excel-import-zuruecknehmen.mjs → scripts/dispo/plan-tabellen.mjs",
+        "Baustellen-Kaskade: Tabellen ALLER Wochen über baustelle_tabellen_loeschen; KV der Wochen außerhalb des Fensters bleibt bis zum Los „alles der Baustelle“ eine veraltete Kopie (nie mehr zurückgeschrieben)",
+        "Tabs vor der Bascule (10.10.2026): seit 3.3 nicht mehr in Betrieb"],
       gemessen: "Produktion 26.10.2026: 0 Abweichungen auf 11 gefüllten Wochen",
       // Kein Server-Spiegel : KASTEN-01 urteilt über die entpackte Form, und
       // plan_woche_schreiben gehört nicht in den Trigger von app_state
@@ -226,7 +237,7 @@ export const QUELLEN_REGISTER = Object.freeze({
           schreiber: [{ wer: "tables.tabelleSenden", bedingung: "read_from=tables" }],
           // Plan KV étape 3 : la copie tombe quand read_from["notifications:kv"] = "aus" (kvAus).
           kopie: "kv:state:notifv2 (kv.sende) — entfällt bei kvAus(\"notifications\")", topic: [KV_RT, "user:<id>"] },
-        code: [{ datei: "src/modules/notifications/repository.js", muster: "const srv = await tables\\.tabelleSenden\\(\\[n\\]\\);" },
+        code: [{ datei: "src/modules/notifications/repository.js", muster: "const srv = await senden\\(\\[n\\], \\(\\) => tables\\.tabelleSenden\\(\\[n\\]\\)\\);" },
           { datei: "src/modules/notifications/repository.js", muster: "if \\(kvAus\\(\"notifications\"\\)\\) \\{\\n        const m = ohneKvMeldung\\(n\\);" }],
       },
       // Les sentinelles se relisent au magasin (n°266) — sauf sous kvAus, où

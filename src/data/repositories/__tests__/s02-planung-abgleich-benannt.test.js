@@ -69,7 +69,8 @@ const bilanz = () => abgleichBilanz().domaenen.planung || {};
 
 describe("S02 · planung — le rapprochement de lecture, nommé et compté", () => {
   it("① interrupteur allumé (registre d'aujourd'hui) : le KV différent repart aux tables, comme avant", async () => {
-    expect(abgleichBeimLesen("planung")).toBe(true);
+    expect(abgleichBeimLesen("planung")).toBe(false);   // R3.4 : registre d'aujourd'hui = coupé ; l'interrupteur se joue ici
+    _abgleichFuerBank("planung", true);
     store["plan:week:" + TAG] = JSON.stringify(packWeek(woche(["KV A", "KV B"])));
     faux.antworten.plan_woche_lesen = { woche: packWeek(woche(["Tab A", "Tab B"])), gelesen: GELESEN };
     const w = await planungRepository.readWeek(TAG);
@@ -88,6 +89,7 @@ describe("S02 · planung — le rapprochement de lecture, nommé et compté", ()
   });
 
   it("① ter — le dépôt échoue : le KV est rendu (comme avant), compté « fehlgeschlagen »", async () => {
+    _abgleichFuerBank("planung", true);   // R3.4
     store["plan:week:" + TAG] = JSON.stringify(packWeek(woche(["KV A"])));
     faux.antworten.plan_woche_lesen = { woche: packWeek(woche(["Tab A"])), gelesen: GELESEN };
     faux.antworten.plan_woche_schreiben = () => ({ __fehler: { message: "statement timeout" } });
