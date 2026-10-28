@@ -40,6 +40,7 @@ const mitBert = (patch) => (v) => ({ ...v, mitarbeiter: v.mitarbeiter.map((m) =>
 
 let neu, alt, rechteZeilen;
 const urteil = { neu: {}, alt: {} };
+const erste = { neu: {}, alt: {} };   // erste Eingabe : la fiche n'a pas encore de clé datevPersonalnr
 beforeAll(async () => {
   neu = await r32Base();
   alt = await r32Base({ ohne: [MIGRATION] });
@@ -48,6 +49,9 @@ beforeAll(async () => {
       await setzen(db, KEY, BASIS);
       const r = await aendern(db, p, KEY, mitBert({ datevPersonalnr: "4711" }));
       urteil[tag][p] = { ok: r.ok, code: r.code || null, wert: (await bert(db)).datevPersonalnr };
+      await setzen(db, KEY, STAMMDATEN);
+      const e = await aendern(db, p, KEY, mitBert({ datevPersonalnr: "12345" }));
+      erste[tag][p] = { ok: e.ok, code: e.code || null, wert: (await bert(db)).datevPersonalnr ?? null };
     }
   }
   rechteZeilen = (await neu.query("select rolle::text as rolle, permission from public.role_permissions")).rows;
@@ -70,6 +74,25 @@ describe("① app:stammdaten · datevPersonalnr → feldgruppe lohn", () => {
     expect(form.teile.mitarbeiter.neu_streng.datevPersonalnr).toBe("lohn");
     expect((await neu.query("select rechte from public.app_state_feldgruppe where grundschluessel = $1 and gruppe = 'lohn'", [KEY])).rows[0].rechte)
       .toEqual([DATEV_PNR_RECHT]);
+  });
+});
+
+// 28.10.2026 · Koordinator #23 10:27Z — « erste Eingabe wird gespeichert ». En Prod AUCUNE fiche n'a
+// encore de clé `datevPersonalnr` : chaque première saisie AJOUTE la clé. Mesuré : ajoutée par un
+// porteur de lohn.write, elle est ÉCRITE (la part `element.teile.datevPersonalnr` la juge — pas
+// `still_ergaenzt`). Sans la migration, c'est la saisie de lohn qui « passait » sans rien écrire.
+describe("①b erste Eingabe : la clé n'existe pas encore", () => {
+  it("lohn, master, chefin : 12345 est ÉCRIT et se relit", () => {
+    for (const p of LOHN) expect(erste.neu[p], p).toEqual({ ok: true, code: null, wert: "12345" });
+  });
+  it("ROUGE sans la migration : la première saisie de lohn passait sans rien écrire", () => {
+    expect(erste.alt.lohn).toEqual({ ok: true, code: null, wert: null });
+  });
+  it("aucun autre profil ne pose la clé (refus 42501, ou ajout ignoré par la projection) — et l'écran ne leur offre pas la saisie", () => {
+    for (const p of SECHZEHN.filter((x) => !LOHN.includes(x))) {
+      expect(erste.neu[p].wert, p).toBeNull();
+      if (p !== "anna") expect(datevPnrSperre(p), p).toMatch(/lohn\.write/);
+    }
   });
 });
 
