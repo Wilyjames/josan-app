@@ -20,6 +20,8 @@ import { gleicherName } from "./format.js";
 import { lohnStamm } from "./lohn.js";
 import { ausgeschiedenerStamm, austritte } from "./stammdaten.js";
 import { tt } from "../i18n.js";
+import { hatRecht } from "./rechte.js";
+import { verlaufAkteur } from "./verlauf.js";
 
 /** Ce que le champ laisse entrer pendant la frappe : des chiffres, cinq au plus. */
 export function datevPnrEingabe(roh) {
@@ -119,4 +121,23 @@ export async function datevPnrVerweigern(liste, { frage = null, oeffne = null, t
     if (ja && typeof oeffne === "function") oeffne(liste[0].ziel);
   } else if (typeof toast === "function") toast(tt("DATEV-Export — keine Datei") + ": " + details, "warn");
   return false;
+}
+
+// ============================================================
+//  28.10.2026 · EXT-06 Nachzug 3.5 (Koordinator #20 09:42Z) — QUI ÉCRIT LE
+//  NUMÉRO. Au serveur, `datevPersonalnr` est une part du groupe « lohn » de
+//  app:stammdaten (20261030060000) : `lohn.write`. L'écran pose LA MÊME
+//  question à LA MÊME table (`role_permissions`, lue par `hatRecht`) ; le
+//  repli, tant que la table n'est pas lue, est le semis du serveur.
+//  Hors session (pas de profil), l'écran se tait et le serveur juge.
+// ============================================================
+export const DATEV_PNR_RECHT = "lohn.write";
+export const LOHN_WRITE_SERVER = ["master", "chefin", "lohn"];
+
+/** `null` si ce profil peut écrire le numéro, sinon la raison (champ en lecture). */
+export function datevPnrSperre(drole = (verlaufAkteur() || {}).drole) {
+  const d = String(drole ?? "").trim();
+  if (!d) return null;
+  return hatRecht(DATEV_PNR_RECHT, d, LOHN_WRITE_SERVER) ? null
+    : tt("Nur lesen — die DATEV-Personalnummer ist ein Lohn-Datum; ändern darf sie nur, wer das Recht „lohn.write“ hat (Lohnbuchhaltung, Geschäftsführung, Administrator).");
 }
