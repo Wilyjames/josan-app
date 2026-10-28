@@ -982,10 +982,10 @@ async function bueroZeilenFolgen(basis, neuSd) {
   const akt = verlaufAkteur() || {};
   if (!akt.drole || fichenServerLesbar(akt.drole, akt.droles) || !bueroZeilenRecht(akt.drole, akt.droles)) return;
   const neu = new Map(neuSd.mitarbeiter.filter((m) => m && m.id != null).map((m) => [String(m.id), m]));
-  const refs = stammdatenUnterschied(basis, neuSd).geaendert.map((z) => String(z.ref))
-    .filter((ref) => { const m = neu.get(ref); return m && m.einsatzbereich === "buero" && typeof m.name === "string" && m.name.trim(); });
-  if (!refs.length) return;
-  try { await bueroZeilenNachziehen(refs); abgleichZaehlen("verwaltung", "buero_nachgezogen"); }
+  const alt = new Map(((basis && basis.mitarbeiter) || []).filter((m) => m && m.id != null).map((m) => [String(m.id), m])); const hatName = (m) => m && typeof m.name === "string" && m.name.trim(); const geaendert = stammdatenUnterschied(basis, neuSd).geaendert.map((z) => String(z.ref));
+  const refs = geaendert.filter((ref) => { const m = neu.get(ref); return hatName(m) && m.einsatzbereich === "buero"; }); const zurBaustelle = geaendert.filter((ref) => { const m = neu.get(ref), a = alt.get(ref); return hatName(m) && m.einsatzbereich !== "buero" && a && a.einsatzbereich === "buero"; });   // R355 (Inhaber #20 6474324135) : auch Büro → Baustelle — in einem EIGENEN Aufruf, sein 42501 (nicht rein) verwirft nie die Büro-refs ; was nachgezogen wird, entscheidet der Server
+  for (const liste of [refs, zurBaustelle].filter((l) => l.length)) {
+  try { await bueroZeilenNachziehen(liste); abgleichZaehlen("verwaltung", "buero_nachgezogen"); }
   catch (e) { abgleichZaehlen("verwaltung", e && e.code === "kein_recht" ? "kein_recht" : "fehlgeschlagen");
-    console.warn("[stammdaten] Büro-Zeilen nicht nachgezogen — das KV gilt, der Abgleich zieht nach:", e && e.message); }
+    console.warn("[stammdaten] Büro-Zeilen nicht nachgezogen — das KV gilt, der Abgleich zieht nach:", e && e.message); } }
 }

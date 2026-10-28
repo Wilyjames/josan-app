@@ -93,11 +93,15 @@ describe(`R354 (a') · lohn legt eine Büro-Fiche an → KV und Zeile gleich${OH
     const BERT_ZEILE = { id: "bert-b", name: "Bert Brandt", email: "bert@test", tel: "2", eintritt: "2024-01-01" };
     const rohZeile = async () => (await db.query("select to_jsonb(m) - 'updated_at' as z from public.mitarbeiter m where m.source_key = 'bert-b'")).rows[0]?.z ?? null;
     beforeAll(async () => { await db.query("select public.sd_fiche_ablegen($1::jsonb, 'app')", [JSON.stringify(BERT_ZEILE)]); });
-    it("lohn kippt Baustelle → Büro (im KV erlaubt) : die Tür schreibt die Baustellen-Zeile NICHT", async () => {
+    // 28.10.2026 (R355, angepasst) : Inhaber #20 6474324135 / Koordinator #25 6476544541 (Q3) — der REINE
+    // Wechsel Baustelle → Büro darf die Zeile jetzt nachziehen (r355-einsatzbereich-zeile-pglite ①). Die Härtung
+    // bleibt bewiesen am Wechsel, wenn der KV AUCH ein anderes Feld trägt (tel ; die Zeile läuft hinterher — lohn
+    // selbst kann es nicht schreiben, die Feldprojektion verwirft es) : die Baustellen-Zeile bleibt bytegleich.
+    it("der KV kippt Baustelle → Büro UND trägt ein anderes tel : die Tür schreibt die Baustellen-Zeile NICHT", async () => {
       await setzen(db, KEY, SD());
       const vor = await rohZeile();
       expect(vor, "Baustellen-Zeile fehlt").not.toBeNull();
-      ok(await aendern(db, "lohn", KEY, (s) => ({ ...s, mitarbeiter: s.mitarbeiter.map((m) => (m.id === "bert-b" ? { ...m, einsatzbereich: "buero", einsatzbereichAb: "2026-11-01" } : m)) })), "lohn");
+      await setzen(db, KEY, ((s) => ({ ...s, mitarbeiter: s.mitarbeiter.map((m) => (m.id === "bert-b" ? { ...m, einsatzbereich: "buero", einsatzbereichAb: "2026-11-01", tel: "999" } : m)) }))(SD()));
       expect((await kvFiche("bert-b")).einsatzbereich).toBe("buero");
       const r = await nachziehen("lohn", ["bert-b"]);
       if (r.ok) expect(r.r.fichen.map((f) => f.ref)).not.toContain("bert-b");
