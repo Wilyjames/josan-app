@@ -40,7 +40,7 @@ const MA = "Max Mustermann";
 
 const SD = normSd({
   mitarbeiter: [
-    { id: "ma-1", name: MA, personalnr: "P-4711", steuerklasse: "1", vertrag: "vollzeit_168" },
+    { id: "ma-1", name: MA, personalnr: "P-4711", datevPersonalnr: "4711", steuerklasse: "1", vertrag: "vollzeit_168" },   // 28.10.2026 · EXT-06b (Koordinator #23) : le DATEV lit SEULEMENT datevPersonalnr
     { id: "ma-2", name: "Anna Berger", personalnr: "P-4712", steuerklasse: "3", vertrag: "vollzeit_168" },
   ],
   loehne: { "ma-1": { std: 20 }, "ma-2": { std: 20 } },
@@ -117,7 +117,7 @@ describe("LOHNKERN · le mois sans heures et la coupe qui le traverse", () => {
     const z = datevZeilen(monat(), SD).filter((x) => x.name === MA);
     expect(z.map((x) => x.lohnart)).toEqual([2000]);
     expect(z[0].betrag).toBe(-300);
-    expect(z[0].personalnr, "la Personalnummer se retrouve par le nom").toBe("P-4711");
+    expect(z[0].personalnr, "la Personalnummer se retrouve par le nom").toBe("4711");  // 28.10.2026 · EXT-06b (Koordinator #23) : le DATEV lit SEULEMENT datevPersonalnr
     expect(z[0].monat).toBe(MONAT);
     // La règle « la ligne 1000 à zéro ne s'écrit pas » n'a pas bougé.
     expect(z.some((x) => x.lohnart === 1000)).toBe(false);
@@ -141,7 +141,7 @@ describe("LOHNKERN · le mois sans heures et la coupe qui le traverse", () => {
     const A = zeileVon(res, "max MUSTERMANN");
     expect(A).toBeTruthy();
     expect(A.abzuege).toBe(300);
-    expect(datevZeilen(res, SD).find((x) => x.lohnart === 2000).personalnr).toBe("P-4711");
+    expect(datevZeilen(res, SD).find((x) => x.lohnart === 2000).personalnr).toBe("4711");  // 28.10.2026 · EXT-06b (Koordinator #23) : le DATEV lit SEULEMENT datevPersonalnr
   });
 
   it("SAIN · un homme QUI A des heures ne reçoit pas de seconde ligne", () => {

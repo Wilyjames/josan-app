@@ -26,6 +26,7 @@ import { funktionsCode, normFunktion } from "../../../lib/funktionen.js";
 import { kategorienAusDaten } from "../nachweis.js";
 import { bueroDatevZeilen } from "../buero.js";
 import { namensSchluessel } from "../../../lib/format.js";
+import { datevPnrPruefliste } from "../../../lib/datevPersonalnr.js";
 
 const MONAT = "2026-08";
 const NAME = "Max Mustermann";
@@ -202,7 +203,12 @@ describe("R01 · A10 — orphelins et cascades : ce qui est fige ne bouge pas", 
     // Et le fichier du Steuerberater le nomme quand meme, par son nom faute
     // de Personalnummer — jamais une ligne anonyme.
     const dz = datevZeilen(orph, vide);
-    expect(dz[0].personalnr).toBe(NAME);
+    // 28.10.2026 · EXT-06b (Koordinator #23) — la colonne ne retombe PLUS sur le nom (aucun repli :
+    // seule `datevPersonalnr` y entre). « Jamais une ligne anonyme » se tient autrement : la ligne
+    // porte son nom dans la colonne Name, et la Prüfliste refuse le fichier tant que le numéro manque.
+    expect(dz[0].name).toBe(NAME);
+    expect(dz[0].personalnr).toBe("");
+    expect(datevPnrPruefliste([NAME], vide)).toEqual([expect.objectContaining({ name: NAME, grund: "fehlt" })]);
     expect(dz[0].steuerklasse).toBe("");
   });
 });

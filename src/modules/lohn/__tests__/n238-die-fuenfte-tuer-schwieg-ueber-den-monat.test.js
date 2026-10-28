@@ -67,7 +67,7 @@ const MONAT = "2026-08";
 // Un homme de bureau, 10 h validées à 15 €/h = 150,00 € — vérifiable de tête.
 const SD = {
   mitarbeiter: [
-    { id: "b1", name: "P-T53-BUERO", personalnr: "PN-B1", steuerklasse: "3" },
+    { id: "b1", name: "P-T53-BUERO", personalnr: "PN-B1", datevPersonalnr: "5302", steuerklasse: "3" },   // 28.10.2026 · EXT-06b (Koordinator #23) : le DATEV lit SEULEMENT datevPersonalnr
     { id: "e1", name: "P-T53-BAU", vertrag: "vollzeit_168" },
   ],
   loehne: { b1: { std: 15 }, e1: { std: 20 } },
@@ -232,6 +232,6 @@ describe("n238 KETTE — la clôture parle, les DEUX portes du même mois répon
   it("la Steuerklasse continue de sortir (n°102) — le n°238 n'a rien décalé", () => {
     const csv = bueroCsvDatev(bueroLohn(), SD, MONAT, null);
     expect(feld(csv, 1, "Steuerklasse")).toBe("3");
-    expect(feld(csv, 1, "Personalnummer")).toBe("PN-B1");
+    expect(feld(csv, 1, "Personalnummer")).toBe("5302");   // 28.10.2026 · EXT-06b (Koordinator #23) : le DATEV lit SEULEMENT datevPersonalnr
   });
 });

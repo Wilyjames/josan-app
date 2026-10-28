@@ -1010,7 +1010,7 @@ export const AKTION_LABEL = {
   pausenregel_standard: "Pausenregel zurückgesetzt",
   pausenregel_stufe_entfernt: "Pausenstufe entfernt",
   pausenregel_stufe_hinzugefuegt: "Pausenstufe hinzugefügt",
-  steuerklasse_geaendert: "Steuerklasse geändert",
+  steuerklasse_geaendert: "Steuerklasse geändert", datev_personalnr_geaendert: "DATEV-Personalnummer geändert",
   vertragsart_geaendert: "Vertragsart geändert",
   verwaister_stundenlohn_entfernt: "Verwaister Stundenlohn entfernt",
   zuschlag_regel_geaendert: "Zuschlagsregel geändert",

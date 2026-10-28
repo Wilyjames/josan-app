@@ -39,7 +39,7 @@ const MONAT = "2026-08";
 const NAME = "Max Mustermann";
 
 const SD = {
-  mitarbeiter: [{ id: "ma-1", name: NAME, personalnr: "P-4711", steuerklasse: 1,
+  mitarbeiter: [{ id: "ma-1", name: NAME, personalnr: "P-4711", datevPersonalnr: "4711", steuerklasse: 1,   // 28.10.2026 · EXT-06b (Koordinator #23) : le DATEV lit SEULEMENT datevPersonalnr
     vertrag: "vollzeit_168" }],
   loehne: { "ma-1": { std: 11 } },   // 11,00 EUR/h — 8 h nettes = 88,00 EUR
 };
@@ -116,7 +116,7 @@ describe("R01 · A2 — le chiffre d'aout suivi de bout en bout", () => {
     expect(dz.map((z) => z.lohnart)).toEqual([1000, 2000]);
     expect(dz[0].betrag).toBe(88);
     expect(dz[1].betrag).toBe(-6.98);   // n°113 : la retenue part en NEGATIF
-    expect(csvDatev(res, SD, null)).toContain("P-4711");
+    expect(csvDatev(res, SD, null)).toContain("4711");  // 28.10.2026 · EXT-06b (Koordinator #23) : le DATEV lit SEULEMENT datevPersonalnr
   });
 
   it("③ la sixieme surface (ecran legacy) : le seul point de contact est la table des Lohnarten", async () => {

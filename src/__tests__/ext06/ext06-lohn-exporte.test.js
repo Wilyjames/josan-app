@@ -51,10 +51,14 @@ describe("① DATEV Lohn-Monat — Summe je MA = Lohn-Monat-Brutto (VT2609)", ()
   });
 
   it("le TEXTE du fichier dit la même somme, et chaque ligne porte la Personalnummer des Stammdaten", () => {
-    const pnr = new Map(DATENSATZ.mitarbeiter.map((m) => [W.sd.mitarbeiter.find((x) => x.id === m.id).name,
-      W.sd.mitarbeiter.find((x) => x.id === m.id).personalnr]));
+    // 28.10.2026 · EXT-06b (Koordinator #23) — la colonne lit SEULEMENT `datevPersonalnr` (1–5
+    // chiffres, aucun repli sur `personalnr`). Le monde VT2609 n'en porte pas : le banc pose un
+    // numéro DATEV distinct par fiche et exige ce numéro-là, ligne par ligne.
+    const sdD = { ...W.sd, mitarbeiter: W.sd.mitarbeiter.map((x, i) => ({ ...x, datevPersonalnr: String(2601 + i) })) };
+    const pnr = new Map(DATENSATZ.mitarbeiter.map((m) => [sdD.mitarbeiter.find((x) => x.id === m.id).name,
+      sdD.mitarbeiter.find((x) => x.id === m.id).datevPersonalnr]));
     for (const m of MONATE) {
-      const [kopf, ...zeilen] = csvDatev(W.monat[m], W.sd, null).trim().split(/\r?\n/);
+      const [kopf, ...zeilen] = csvDatev(W.monat[m], sdD, null).trim().split(/\r?\n/);
       expect(kopf.split(";").slice(0, 8)).toEqual(["Personalnummer", "Name", "Steuerklasse", "Monat", "Lohnart", "Bezeichnung", "Stunden", "Betrag"]);
       const breite = kopf.split(";").length;
       const je = {};
