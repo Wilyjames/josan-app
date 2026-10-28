@@ -92,7 +92,9 @@ describe("R3.3 P1 · la vague des états", () => {
     // la vague d'avant n'est plus là
     expect(app).not.toContain('sGet("state:antraege",[]),sGet("state:hinweise",{})');
     // le drapeau de lecture part avec le drapeau de démo
-    expect(app).toContain("planungBackendBereit().catch(()=>null);try{const gf=await globalDemoStatus();");
+    // 28.10.2026 · R3.5.5 EXT-27 H3 — Anker angepasst : read_from startet weiter mit der Flagge,
+    // die Flagge jetzt zusammen mit dem Index (lib/ladeplan.js#flaggeUndIndex).
+    expect(app).toContain("planungBackendBereit().catch(()=>null);const idxVorab=flaggeUndIndex({flagge:globalDemoStatus,");
   });
 
   it("④ les parts des clefs cachées partent ensemble", () => {

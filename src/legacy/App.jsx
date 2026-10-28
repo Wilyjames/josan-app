@@ -66,7 +66,7 @@ import { zeitWaechter, schichtAenderungsPlan } from "../modules/verlauf/schichtZ
 // par son TAG chaque fois que `data.weeks` change de longueur (voir le bloc
 // de commentaire de ladeplan.js). Sans elle, l'écran dérivait en silence.
 import { wochenFenster, inBloecken, ordneNachIndex, laufendeWocheFehlt, indexMitWoche,
-  wocheNeuVerankern, bootVorab, bootZustandLesen } from "../lib/ladeplan.js";
+  wocheNeuVerankern, bootVorab, bootZustandLesen, flaggeUndIndex } from "../lib/ladeplan.js";
 import { laufendeWocheAnlegen } from "../lib/laufendeWoche.js";
 import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import { ersterGesperrterMonat, gesperrterWochenMonat, wochenMonate } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";import { deMenge } from "../lib/bugs947/deZahl.js";import { frischerWert } from "../lib/bugs947/frischerWert.js";import { wocheDesTages } from "../lib/bugs947/wochenFinden.js";import { monatlicheAusgabeZaehlt, vorMonatSchluessel } from "../lib/bugs947/periode.js";import { seedStammdaten } from "../lib/bugs947/seedAusgabe.js";import { esc, sichereUrl } from "../lib/bugs947/htmlText.js";import { tempPasswort } from "../lib/bugs947/zufall.js";import { istHM } from "../lib/bugs947/zeit.js";import { geburtstagHeute } from "../lib/bugs947/geburtstag.js";import { wochenEinnahmen } from "../lib/bugs947/wochenGeld.js";import { umbenennenPlan, wocheUmbenennen } from "../lib/bugs947/umbenennen.js";import { lnLohnWirkungText, lnNachAbschlussText, useGeschlosseneMonate } from "../modules/ln/lnMonatSperre.js";   // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : le LN passe toujours, le mois clos se DIT (keine Lohnwirkung)
 import { kopieDurchDieTuer } from "../lib/kopieTuer.js";
@@ -607,7 +607,7 @@ import { baustellenLoeschplan, baustellenLoeschplanAlle, baustelleSidecarsLoesch
   DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER, nachZeilenLoeschungReindexieren } from "../lib/baustelleCascade.js"; import { duplikationSchreiben } from "../lib/duplikationSchreiben.js";
 import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel } from "../lib/vertrag.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
-import { setGlobalDemo, kuerzlichGeschrieben, antwortAnwenden, sGetViele } from "../lib/storage.js";   // W2 P03 : sGetViele (relecture groupée)
+import { setGlobalDemo, istGlobalDemo, kuerzlichGeschrieben, antwortAnwenden, sGetViele } from "../lib/storage.js";   // W2 P03 : sGetViele (relecture groupée)
 import TutorialHost, { TutorialLeiste } from "../modules/tutorial/TutorialHost.jsx";
 import { tutorialAuftrag, tutorialBeenden } from "../modules/tutorial/sitzung.js";
 import { demoRolle as tutorialRolle } from "../lib/tutorial/welt.js";
@@ -1498,8 +1498,8 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   useEffect(()=>{if(DEMO){setLoaded(true);return;}akteurErwarten();(async()=>{   // W3f : une session vient — les portes de droit attendent son profil (verlauf.js#akteurErwarten)
     // Wortlaut 42 : le drapeau de la démo globale se lit AVANT tout —
     // s'il est levé, chaque clé lue ensuite vient du monde parallèle.
-    planungBackendBereit().catch(()=>null);try{const gf=await globalDemoStatus();setGlobalDemo(!!gf.aktiv);setDemoGlobalS(!!gf.aktiv);}catch{/* boot */}   // R3.3 P1 : read_from part AVEC le drapeau (indépendant du monde) ; listWeeks l'attend déjà, il ne le relit pas
-    let idx=[];try{idx=await planungRepository.listWeeks();}catch(e){console.error("[boot] listWeeks",e);toast(tt("Keine Verbindung zum Server"),"err");}
+    planungBackendBereit().catch(()=>null);const idxVorab=flaggeUndIndex({flagge:globalDemoStatus,setzen:(an)=>{setGlobalDemo(an);setDemoGlobalS(an);},index:()=>planungRepository.listWeeks(),weltJetzt:istGlobalDemo});   // R3.3 P1 : read_from part AVEC le drapeau (indépendant du monde) ; listWeeks l'attend déjà, il ne le relit pas · R3.5.5 EXT-27 H3 : drapeau et index dans la même vague (index relu si le drapeau change le monde, lib/ladeplan.js#flaggeUndIndex)
+    let idx=[];try{idx=await idxVorab;}catch(e){console.error("[boot] listWeeks",e);toast(tt("Keine Verbindung zum Server"),"err");}
     if((!idx||!idx.length)&&typeof window!=="undefined"&&window.__SEED__){
       try{const S=window.__SEED__;
         const weeks=(S.weeks||[]).map(unpackWeek);

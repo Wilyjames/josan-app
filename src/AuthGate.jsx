@@ -48,6 +48,8 @@ import { kontoMelden } from "./lib/recht-gedaechtnis.js";
 // module, sans import, pour la meme raison que ses soeurs : un banc doit la
 // lire sans DOM, sans React et sans Supabase.
 import { anmeldeWartefrist, anmeldeStilleAusgang, anmeldeStilleFehler } from "./lib/anmelde-stille.js";
+import { imLeerlauf } from "./lib/imLeerlauf.js";
+import { maStartVorladen } from "./lib/maStartVorladen.js";
 
 /** 24.09.2026 (chaine push) : le push n est en jeu que dans un build qui porte
  *  une cle VAPID, dans un navigateur qui a un service worker. */
@@ -335,6 +337,10 @@ export default function AuthGate() {
   // pouvoir l eteindre depuis la meme passe synchrone que la reponse.
   const anmeldeUhr = useRef(null);
   useEffect(() => () => clearTimeout(anmeldeUhr.current), []);
+  // R3.5.5 · EXT-27 · H2 — die Maske steht, niemand ist angemeldet : der App-Chunk
+  // (390 KB gz) lädt im Leerlauf, statt erst mit dem Token (boot-zeit 390 : ≈ 0,7 s).
+  // Dasselbe import() wie appVorladen beim Token ; ein Fehler schweigt, der Rendu holt nach.
+  useEffect(() => { if (session !== null) return undefined; return imLeerlauf(appVorladen, 1500); }, [session]);
 
   // 03.09.2026, agents (rejeu « nicht-app-lib ») — CES DEUX BLOCS SE LISAIENT
   // À L INTÉRIEUR de `signOut`. Ils en sont sortis : le banc n°338 ⑧
@@ -583,6 +589,7 @@ export default function AuthGate() {
         // connexion dira l'expiration, comme au n°338.
         if (istSitzungTot(error, status)) { fertig(); sitzungTotMelden(); return; }
         const erg = profilLadeErgebnis({ error, data });
+        if (erg.zustand === "ok") maStartVorladen(data && data.role);   // R3.5.5 EXT-27 H6 : les écrans « Heute » du MA partent avec le profil (lib/maStartVorladen.js)
         if (erg.zustand !== "ok") {
           fertig();
           // S57 — SIX HEURES SOUS TERRE NE DOIVENT PAS TE METTRE DEHORS. Si

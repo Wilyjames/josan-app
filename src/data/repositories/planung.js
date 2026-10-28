@@ -606,6 +606,26 @@ function queueTablesWrite(tag, week) {
 }
 
 /** Les semaines connues des tables, dans l'ordre de leurs lundis. */
+// ============================================================
+//  R3.5.5 · EXT-27 · H3b (28.10.2026) — LE INDEX NE FAIT PLUS LA QUEUE DERRIÈRE read_from.
+//  Mesuré (scripts/r355/boot-zeit.mjs) : read_from, PUIS plan:index + plan_wochen —
+//  une vague entière au démarrage. La décision reste attendue (SIM5 T4) ; les deux
+//  lectures partent pendant l'attente, on garde celle que la décision demande.
+//  'tables' : UNION avec plan:index (ordre de plan:index, ajouts à la fin), comme avant.
+//  Banc : src/data/__tests__/r355-listweeks-parallel.test.js
+// ============================================================
+export async function indexMitEntscheidung({ entscheidung, kv: kvLesen, tabellen }) {
+  const ausKvP = Promise.resolve().then(kvLesen);
+  const ausTabP = Promise.resolve().then(tabellen).catch(() => null);
+  ausKvP.catch(() => {});   // gelesen, vielleicht verworfen : kein unbehandelter Fehler
+  if ((await entscheidung()) !== "tables") return ausKvP;
+  const [ausTabellen, ausKv] = await Promise.all([ausTabP, ausKvP.catch(() => null)]);
+  if (!ausKv || !ausKv.length) return ausTabellen;
+  const bekannt = new Set(ausKv);
+  const zusatz = (ausTabellen || []).filter((t) => !bekannt.has(t));
+  return zusatz.length ? [...ausKv, ...zusatz] : ausKv;
+}
+
 async function listWeeksTables() {
   const supabase = await sb();
   const { data, error } = await supabase.from("plan_wochen")
@@ -1117,15 +1137,8 @@ const _planungRepositoryRoh = {
    *  plan:index fait foi, les semaines vues seulement côté tables sont
    *  ajoutées à la fin. */
   async listWeeks() {
-    if ((await planungBackendBereit()) !== "tables") return kv.listWeeks();   // SIM5 T4 : la décision est attendue, pas devinée (relecture Kraftstoff eefdb78e9 ①)
-    const [ausTabellen, ausKv] = await Promise.all([
-      listWeeksTables().catch(() => null),
-      kv.listWeeks().catch(() => null),
-    ]);
-    if (!ausKv || !ausKv.length) return ausTabellen;
-    const bekannt = new Set(ausKv);
-    const zusatz = (ausTabellen || []).filter((t) => !bekannt.has(t));
-    return zusatz.length ? [...ausKv, ...zusatz] : ausKv;
+    // SIM5 T4 : la décision est attendue, pas devinée (relecture Kraftstoff eefdb78e9 ①) · R3.5.5 EXT-27 H3b : lue PENDANT l'attente (indexMitEntscheidung)
+    return indexMitEntscheidung({ entscheidung: async () => await planungBackendBereit(), kv: () => kv.listWeeks(), tabellen: () => listWeeksTables() });
   },
 
   /** plan:index : écrit AUSSI en 'tables' — c'est lui qui porte les semaines

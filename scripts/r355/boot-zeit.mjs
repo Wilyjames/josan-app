@@ -25,7 +25,7 @@
 //
 //    node scripts/r355/boot-zeit.mjs [--rollen master,lohn,chefin,mitarbeiter] [--geraete desktop,390]
 //        [--laeufe 3] [--rtt 150] [--bw 1.5e6] [--cpu 4] [--schwelle 5000] [--dist <dir>] [--neu-bauen]
-//        [--json <datei>] [--verbose] [--nachlauf 3000] [--gz-max 5] [--vorlauf master|nein]
+//        [--json <datei>] [--verbose] [--nachlauf 3000] [--gz-max 5] [--vorlauf master|nein] [--ansichten lohnmonat,kraftstoff]
 //  Ausgang 0 = alle Mediane ≤ Schwelle ; 1 = über der Schwelle (rot) ; 2 = Bank kaputt.
 //  DONNÉES INVENTÉES. Kein echtes Konto, kein Netz : alles außer localhost wird abgebrochen.
 // ============================================================
@@ -49,7 +49,8 @@ const VERB = Number(arg("verbindungen", 6));
 const CPU = Number(arg("cpu", 4));            // nur Gerät 390
 const SCHWELLE = Number(arg("schwelle", 5000));
 const GZ_MAX = Number(arg("gz-max", 5));
-const NACHLAUF = Number(arg("nachlauf", 0));   // ms nach « bedienbar » weiter mitschreiben (Ruhe-Fenster)
+const NACHLAUF = Number(arg("nachlauf", 0));
+const ANSICHTEN = String(arg("ansichten", "")).split(",").filter(Boolean);   // lohnmonat, kraftstoff (Koordinator #20, 18:4xZ)   // ms nach « bedienbar » weiter mitschreiben (Ruhe-Fenster)
 const ROOT = process.cwd();
 const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", "josan-bootzeit-dist")));
 const FAKE = "https://bank.supabase.co";
@@ -79,9 +80,13 @@ function ticken() {
   }, 5);
 }
 async function uebertragen(bytes, abbruch = null) {
+  // Der Abbruch zählt ab dem ersten Byte der Anfrage (auch während der RTT).
+  let weg = false; let stop = () => { weg = true; };
+  if (abbruch) abbruch(() => stop());
   await warten(RTT);
+  if (weg) return;
   await new Promise((fertig) => { const t = { rest: bytes, fertig }; aktiv.add(t); if (!takt) ticken();
-    if (abbruch) abbruch(() => { if (aktiv.delete(t)) fertig(); }); });
+    stop = () => { if (aktiv.delete(t)) fertig(); }; });
 }
 
 // --- statischer Server (SPA, gzip wie Cloudflare) ---
@@ -192,6 +197,8 @@ async function messen(drole, geraet, browser, nachlauf = NACHLAUF) {
   const lt = await page.evaluate(() => window.__lt || []).catch(() => []);
   if (nachlauf && ev.bedienbar != null) { const bisN = performance.now() + 60000; let n = -1; let seit = performance.now();
     while (performance.now() < bisN) { const m = reqs.length + statisch.length; if (m !== n) { n = m; seit = performance.now(); } else if (performance.now() - seit > nachlauf) break; await warten(100); } }
+  const ansichten = {};
+  for (const a of ANSICHTEN) ansichten[a] = ev.bedienbar != null ? await ansichtMessen(page, a, () => reqs.length + statisch.length) : null;
   const nach = [...statisch.filter((x) => x.s > (ev.bedienbar ?? 1e9)).map((x) => ({ ...x, typ: "S" })), ...reqs.filter((x) => x.s > (ev.bedienbar ?? 1e9)).map((x) => ({ ...x, typ: "R" }))]
     .sort((a, b) => a.s - b.s).map((x) => `${String(x.s).padStart(5)}-${String(x.e).padEnd(5)} ${x.typ} ${x.m && x.m !== "GET" ? x.m + " " : ""}${x.k} ${Math.round(x.b / 1024)}KB gz ${Math.round((x.roh || x.b) / 1024)}KB roh`);
   await ctx.close();
@@ -207,8 +214,41 @@ async function messen(drole, geraet, browser, nachlauf = NACHLAUF) {
     fremd: fremd.length, fehler: reqs.filter((x) => x.st >= 400).map((x) => `${x.st} ${x.m} ${x.k}`).slice(0, 8),
     ablauf: [...st.map((x) => ({ ...x, typ: "S" })), ...sb.map((x) => ({ ...x, typ: "R" }))].sort((a, b) => a.s - b.s)
       .map((x) => `${String(x.s).padStart(5)}-${String(x.e).padEnd(5)} ${x.typ} ${x.m && x.m !== "GET" ? x.m + " " : ""}${x.k} ${Math.round(x.b / 1024)}KB`),
-    nach,
+    nach, ansichten,
   };
+}
+
+/** Eine Ansicht öffnen (Menü wie die Scroll-Bank, .side button) und bis « bedienbar » messen ; dann die Geste. */
+async function ansichtMessen(page, name, zaehler) {
+  const ruhig = async (bis = 20000, still = 400) => { const ende = performance.now() + bis; let n = -1; let seit = performance.now();
+    while (performance.now() < ende) { const m = zaehler(); if (m !== n) { n = m; seit = performance.now(); } else if (performance.now() - seit > still) return true; await warten(25); } return false; };
+  const warteBis = async (fn, argu, ms = 20000) => page.waitForFunction(fn, argu, { timeout: ms, polling: 25 }).then(() => true).catch(() => false);
+  const laedtNicht = () => !/Lädt …|Lade …|wird geladen/i.test((document.querySelector("main, .main, .content") || document.body).innerText || "");
+  const menue = { lohnmonat: "Lohn-Monat", kraftstoff: "Kraftstoff" }[name];
+  await ruhig(8000);
+  const t0a = performance.now();
+  const ok = await page.evaluate((l) => { const b = [...document.querySelectorAll(".side button, nav.side-nav button")].find((x) => x.innerText.replace(/\s+\d+$/, "").trim() === l); if (b) b.click(); return !!b; }, menue);
+  if (!ok) return { fehlt: menue };
+  const aus = {};
+  if (name === "lohnmonat") {
+    if (!(await warteBis(`document.querySelector(".mp-l") && (${laedtNicht})()`))) return { kaputt: "kein .mp-l" };
+    aus.oeffnen = Math.round(performance.now() - t0a);
+    await ruhig(); aus.oeffnen_ruhig = Math.round(performance.now() - t0a - 400);
+    const vorher = await page.evaluate(() => document.querySelector(".mp-l").innerText);
+    const t1 = performance.now();
+    await page.evaluate(() => { const b = [...document.querySelectorAll(".mp button")].find((x) => !x.disabled); if (b) b.click(); });
+    if (!(await warteBis(`document.querySelector(".mp-l") && document.querySelector(".mp-l").innerText !== ${JSON.stringify(vorher)} && (${laedtNicht})()`))) return { ...aus, kaputt: "Monat wechselt nicht" };
+    aus.wechsel = Math.round(performance.now() - t1);
+    await ruhig(); aus.wechsel_ruhig = Math.round(performance.now() - t1 - 400);
+  } else if (name === "kraftstoff") {
+    if (!(await warteBis(`document.querySelector('[data-anker="kraftstoff.reiter-anfragen"]') && (${laedtNicht})()`))) return { kaputt: "kein Leitstand" };
+    aus.oeffnen = Math.round(performance.now() - t0a);
+    const liste = await warteBis(`document.querySelector('[data-anker="kraftstoff.anfrage"]')`, undefined, 8000);
+    aus.liste = liste ? Math.round(performance.now() - t0a) : null;
+    await ruhig(); aus.oeffnen_ruhig = Math.round(performance.now() - t0a - 400);
+    aus.anfragen = await page.evaluate(() => document.querySelectorAll('[data-anker="kraftstoff.anfrage"]').length);
+  }
+  return aus;
 }
 
 /** Wellen : wie viele Requests nacheinander warten (Start nach dem Ende eines früheren). */
@@ -235,9 +275,11 @@ for (const geraet of GERAETE) for (const rolle of ROLLEN) {
     l.push(e); alle.push(e);
     const { ablauf, nach, ...kurz } = e;
     console.error(JSON.stringify(kurz));
+    if (ANSICHTEN.length) console.log(`ANSICHT ${rolle}/${geraet} #${i + 1} ` + JSON.stringify(e.ansichten));
     if (flag("verbose") && i === 0) console.error(ablauf.join("\n") + (nach.length ? "\n  — nach bedienbar —\n" + nach.join("\n") : ""));
   }
-  zeilen.push({ rolle, geraet, maske: median(l.map((x) => x.maske)), bedienbar: median(l.map((x) => x.bedienbar)), login: median(l.map((x) => x.login_bis_bedienbar)),
+  zeilen.push({ rolle, geraet, maske: median(l.map((x) => x.maske)), bedienbar: median(l.map((x) => x.bedienbar)), login: median(l.map((x) => x.login_bis_bedienbar)), netto: median(l.map((x) => (x.login_bis_bedienbar != null ? x.maske + x.login_bis_bedienbar : null))),
+    ansichten: ANSICHTEN.length ? Object.fromEntries(ANSICHTEN.flatMap((a) => ["oeffnen", "oeffnen_ruhig", "liste", "wechsel", "wechsel_ruhig"].map((k) => [a + "." + k, median(l.map((x) => x.ansichten && x.ansichten[a] && x.ansichten[a][k]))]).filter(([, v]) => v != null))) : undefined,
     statisch_kb_gz: median(l.map((x) => x.statisch_kb_gz)), supabase_n: median(l.map((x) => x.supabase_n)), supabase_kb_gz: median(l.map((x) => x.supabase_kb_gz)),
     wellen: median(l.map((x) => x.wellen)), lt_summe: median(l.map((x) => x.lt_summe)), fremd: Math.max(...l.map((x) => x.fremd)) });
 }
@@ -246,8 +288,11 @@ server.close();
 await db.close();
 if (arg("json")) fs.writeFileSync(arg("json"), JSON.stringify({ rtt: RTT, bw: BW, verbindungen: VERB, cpu: CPU, laeufe: LAEUFE, zeilen, alle }, null, 1));
 console.log(`\nBOOT-ZEIT (Median aus ${LAEUFE}, RTT ${RTT} ms, ${BW / 1e6} MB/s, ${VERB} Verb., 390 = CPU ×${CPU}, Schwelle ${SCHWELLE} ms)`);
-console.log("Rolle".padEnd(12), "Gerät".padEnd(8), "Maske".padStart(6), "Login→".padStart(7), "Boot".padStart(6), "JS KB gz".padStart(9), "SB Req".padStart(7), "SB KB".padStart(6), "Wellen".padStart(7), "LT ms".padStart(6));
-for (const z of zeilen) console.log(z.rolle.padEnd(12), z.geraet.padEnd(8), String(z.maske).padStart(6), String(z.login).padStart(7), String(z.bedienbar).padStart(6), String(z.statisch_kb_gz).padStart(9), String(z.supabase_n).padStart(7), String(z.supabase_kb_gz).padStart(6), String(z.wellen).padStart(7), String(z.lt_summe).padStart(6));
+// Netto = Maske + Login→bedienbar : ohne die Zeit, die das sofortige Ausfüllen auf den Hauptthread wartet
+// (ein Mensch tippt Sekunden). Nur berichtet ; die Schwelle gilt für Boot (brutto, ab page.goto).
+console.log("Rolle".padEnd(12), "Gerät".padEnd(8), "Maske".padStart(6), "Login→".padStart(7), "Netto".padStart(6), "Boot".padStart(6), "JS KB gz".padStart(9), "SB Req".padStart(7), "SB KB".padStart(6), "Wellen".padStart(7), "LT ms".padStart(6));
+for (const z of zeilen) console.log(z.rolle.padEnd(12), z.geraet.padEnd(8), String(z.maske).padStart(6), String(z.login).padStart(7), String(z.netto).padStart(6), String(z.bedienbar).padStart(6), String(z.statisch_kb_gz).padStart(9), String(z.supabase_n).padStart(7), String(z.supabase_kb_gz).padStart(6), String(z.wellen).padStart(7), String(z.lt_summe).padStart(6));
+for (const z of zeilen) if (z.ansichten) console.log("ANSICHTEN", z.rolle, z.geraet, JSON.stringify(z.ansichten));
 if (zeilen.some((z) => z.fremd > 0)) { console.error("BANK KAPUTT: Anfragen nach außen."); process.exit(2); }
 if (zeilen.some((z) => z.bedienbar == null)) { console.error("ROT: eine Rolle wird nicht bedienbar."); process.exit(1); }
 const rot = zeilen.filter((z) => z.bedienbar > SCHWELLE);
