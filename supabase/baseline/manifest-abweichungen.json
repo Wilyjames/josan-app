@@ -1753,6 +1753,11 @@
       "spalte:kv_lese_teil.stand",
       "spalte:kv_lese_teil.wert",
       "tabelle:kv_lese_teil"
+    ],
+    "20261030250000": [
+      "funktion:app_state_dokumente_notbremse()",
+      "koerper:app_state_dokumente_notbremse()",
+      "trigger:app_state.trg_19_app_state_dokumente_notbremse"
     ]
   }
 }
