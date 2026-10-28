@@ -762,7 +762,7 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
     }
     if (!(echt && echt.has(row.baustelle))) {
       row.kraftstoffCt += ct(fuelBy[e.id]);
-      tagBuchen(row, eTag, ct(fuelBy[e.id]));
+      tagBuchen(row, eTag, ct(fuelBy[e.id])); if (ct(fuelBy[e.id])) (row._herkunft = row._herkunft || []).push({ id: "schaetzung:" + e.id, spalte: "kraftstoff", kategorie: "kraftstoff", label: "Kraftstoff-Schätzung (km × Verbrauch × Preis)", quelle: "schaetzung", datum: eTag || null, betrag: eur2(ct(fuelBy[e.id])) });   // EXT-01 : la cellule Kraftstoff nomme aussi son estimation (Herkunft = cellule)
     }
     // BEFUND LNS-001 : la part EXACTE de l'Einsatz s'accumule, elle ne
     // s'arrondit pas ici. L'arrondi tombe une seule fois, plus bas.
@@ -1032,7 +1032,7 @@ export function bucheKostenPosition(zeile, kategorie, betragCt, kp = null) {
     if (!zeile._herkunft) zeile._herkunft = [];
     zeile._herkunft.push({ id: kp.id || null, spalte: spalte.slice(0, -2), kategorie: kat,
       label: kostenPositionLabel(kp), quelle: clean(kp.quelle) || (kp.eigen ? "eigene" : null),
-      datum: clean(kp.datum).slice(0, 10) || null, betrag: eur2(betragCt) });
+      datum: clean(kp.datum).slice(0, 10) || null, betrag: eur2(betragCt), fahrzeug: (kp.fahrzeugAnteil && kp.fahrzeugAnteil.baustelle) ? kp.fahrzeugAnteil : null });   // EXT-01 : la part d'un véhicule dit son véhicule et ses jours (fuhrpark/kostenAnteil.js)
   }
 }
 
