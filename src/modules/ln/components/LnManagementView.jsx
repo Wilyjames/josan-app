@@ -22,7 +22,8 @@ import { frage } from "../../../lib/frage.js";
 import DokumentWaehler from "../../datencenter/components/DokumentWaehler.jsx";
 import { C } from "../../../styles.js";
 // `isoDay` (BUGS-947 S154-5) : retrouver l'index du jour d'une période stockée.
-import { DAYS_S, dateLabel, isoDay } from "../../../lib/dates.js";
+import { DAYS_S, dateLabel, isoDay, monthKey } from "../../../lib/dates.js";
+import { lnMonatSperrGrund, ersterZuMonat, useGeschlosseneMonate } from "../lnMonatSperre.js";   // R3.5.1 L-B1
 // 23.10.2026 · Wortlaut de Wilfrid — le bouton disait `öffnen` et TELECHARGEAIT.
 // Or ce clic-la GARDE la decision qui met une journee de travail en paiement :
 // « le juger sur la premiere page n est pas le juger » (commentaire de `oeffnen`
@@ -176,6 +177,12 @@ export default function LnManagementView(props) {
   const mgmt = useLnManagement(data, week, wi, { lnState, setLnState, updateWeek, msgs, setMsgs, akteur, toast, rechnreg });
   const { bilanz, arbeit, qualitaet, tankbelege, verlauf, boxen = [], boxArbeit = [], boxBilanz = {} } = mgmt;
   const rgBilanz = (mgmt.rechnung && mgmt.rechnung.bilanz) || {};
+  // R3.5.1 · L-B1 — le mois clos d'une box, lu une fois (même autorité que la
+  // porte `lnMonatVerriegelt`). Une remise déjà pendue dans un mois clos garde
+  // sa place et porte le mot qui dit qui peut rouvrir ; rien n'est effacé.
+  const boxMonate = (b) => [b && b.von, b && b.bis].map((d) => (d ? monthKey(d) : null));
+  const boxMonatZu = useGeschlosseneMonate(boxen.flatMap(boxMonate));
+  const boxZuGrund = (b) => lnMonatSperrGrund(ersterZuMonat(boxMonate(b), boxMonatZu));
   // Identité du membre courant pour le Sakra-Kanal (rôle Dispo → écrit comme rôle).
   const mich = { name: akteur, drole: drole || "lnb" };
 
@@ -946,6 +953,7 @@ export default function LnManagementView(props) {
           <div className="ln-panel" style={{ borderColor: C.prim }}>
             <div className="ln-panel-t">🗓 {tt("Vorschlag Leistungszeitraum")}: <b>{zr}</b>{!einTag ? ` · ${box.anzahlTage} ${tt("Tage")}` : ""}</div>
             <div className="fns">{tt("Ein LN je Baustellenbox über den ganzen Zeitraum. Vorschlag akzeptieren, Zeitraum manuell anpassen — oder einen Leistungszeitraum auf ALLE Baustellen der Periode anwenden.")}</div><LnEinreichungen box={box} lnState={lnState} onOeffnen={(id, name) => ansicht.oeffnen(id, name)} />
+            {boxZuGrund(box) && <div className="fns" data-anker="lnb-box-monat-zu" data-id={box.key} style={{ color: C.amber }}>🔒 {tt(boxZuGrund(box))}</div>}
             <div className="rowbtns no-print">
               {/* BUGS-947 S155-1 : le hook toaste déjà son propre refus, mais
                   la porte peut jeter avant lui — sans ce `.catch`, le rejet
