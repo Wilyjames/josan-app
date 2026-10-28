@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-28T01:13:42.611Z",
+ "erzeugtAm": "2026-10-28T01:42:12.496Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -5519,6 +5519,19 @@
      ]
     },
     {
+     "id": "2026-11-26|qm|falscher-akteur|koordinationRepository.zielSpeichern#kontrolle",
+     "tor": "koordinationRepository.zielSpeichern",
+     "akteur": "qm",
+     "deckt": [
+      "lien:koordinationRepository.zielSpeichern>kv:state:eventlog",
+      "lien:koordinationRepository.zielSpeichern>kv:state:koordination",
+      "lien:koordinationRepository.zielSpeichern>kv:state:notifv2",
+      "lien:koordinationRepository.zielSpeichern>lokal:verlauf:offen",
+      "lien:koordinationRepository.zielSpeichern>tabelle:event_log",
+      "lien:koordinationRepository.zielSpeichern>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-11-26|qm|falscher-akteur|kraftstoffRepository.ablehnen#kontrolle",
      "tor": "kraftstoffRepository.ablehnen",
      "akteur": "qm",
@@ -5624,6 +5637,17 @@
       "lien:lnDossierRepository.phaseZuruecknehmen>lokal:verlauf:offen",
       "lien:lnDossierRepository.phaseZuruecknehmen>tabelle:event_log",
       "lien:lnDossierRepository.phaseZuruecknehmen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-26|qm|falscher-akteur|lohnExportRepository.hinterlegen#kontrolle",
+     "tor": "lohnExportRepository.hinterlegen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:lohnExportRepository.hinterlegen>kv:state:eventlog",
+      "lien:lohnExportRepository.hinterlegen>kv:state:lohnexporte",
+      "lien:lohnExportRepository.hinterlegen>lokal:verlauf:offen",
+      "lien:lohnExportRepository.hinterlegen>tabelle:event_log"
      ]
     },
     {
@@ -5747,6 +5771,30 @@
       "lien:rechnungRepository.zeitraumZuordnen>lokal:verlauf:offen",
       "lien:rechnungRepository.zeitraumZuordnen>tabelle:event_log",
       "lien:rechnungRepository.zeitraumZuordnen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-26|qm|falscher-akteur|sonderfallRepository.aufheben#kontrolle",
+     "tor": "sonderfallRepository.aufheben",
+     "akteur": "qm",
+     "deckt": [
+      "lien:sonderfallRepository.aufheben>kv:state:eventlog",
+      "lien:sonderfallRepository.aufheben>kv:state:lohnsonderfall",
+      "lien:sonderfallRepository.aufheben>lokal:verlauf:offen",
+      "lien:sonderfallRepository.aufheben>tabelle:event_log"
+     ]
+    },
+    {
+     "id": "2026-11-26|qm|falscher-akteur|sonderfallRepository.setzen#kontrolle",
+     "tor": "sonderfallRepository.setzen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:sonderfallRepository.setzen>kv:state:eventlog",
+      "lien:sonderfallRepository.setzen>kv:state:lohnsonderfall",
+      "lien:sonderfallRepository.setzen>kv:state:notifv2",
+      "lien:sonderfallRepository.setzen>lokal:verlauf:offen",
+      "lien:sonderfallRepository.setzen>tabelle:event_log",
+      "lien:sonderfallRepository.setzen>tabelle:notifications"
      ]
     },
     {
@@ -6065,6 +6113,28 @@
      ]
     },
     {
+     "id": "2026-11-26|qm|falscher-akteur|verwaltungRepository.uebertragVerfallBuchen#kontrolle",
+     "tor": "verwaltungRepository.uebertragVerfallBuchen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:verwaltungRepository.uebertragVerfallBuchen>kv:state:eventlog",
+      "lien:verwaltungRepository.uebertragVerfallBuchen>kv:state:verwaltung",
+      "lien:verwaltungRepository.uebertragVerfallBuchen>lokal:verlauf:offen",
+      "lien:verwaltungRepository.uebertragVerfallBuchen>tabelle:event_log"
+     ]
+    },
+    {
+     "id": "2026-11-26|qm|falscher-akteur|verwaltungRepository.urlaubJahrUebernehmen#kontrolle",
+     "tor": "verwaltungRepository.urlaubJahrUebernehmen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:verwaltungRepository.urlaubJahrUebernehmen>kv:state:eventlog",
+      "lien:verwaltungRepository.urlaubJahrUebernehmen>kv:state:verwaltung",
+      "lien:verwaltungRepository.urlaubJahrUebernehmen>lokal:verlauf:offen",
+      "lien:verwaltungRepository.urlaubJahrUebernehmen>tabelle:event_log"
+     ]
+    },
+    {
      "id": "2026-11-26|qm|falscher-akteur|zeitbefundRepository.durchfuehrungSetzen#kontrolle",
      "tor": "zeitbefundRepository.durchfuehrungSetzen",
      "akteur": "qm",
@@ -6264,19 +6334,6 @@
      ]
     },
     {
-     "id": "2026-11-26|statistiker|falscher-akteur|koordinationRepository.zielSpeichern#kontrolle",
-     "tor": "koordinationRepository.zielSpeichern",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:koordinationRepository.zielSpeichern>kv:state:eventlog",
-      "lien:koordinationRepository.zielSpeichern>kv:state:koordination",
-      "lien:koordinationRepository.zielSpeichern>kv:state:notifv2",
-      "lien:koordinationRepository.zielSpeichern>lokal:verlauf:offen",
-      "lien:koordinationRepository.zielSpeichern>tabelle:event_log",
-      "lien:koordinationRepository.zielSpeichern>tabelle:notifications"
-     ]
-    },
-    {
      "id": "2026-11-26|statistiker|falscher-akteur|kraftstoffRepository.einreichen#kontrolle",
      "tor": "kraftstoffRepository.einreichen",
      "akteur": "statistiker",
@@ -6288,17 +6345,6 @@
       "lien:kraftstoffRepository.einreichen>tabelle:event_log",
       "lien:kraftstoffRepository.einreichen>tabelle:kraftstoff_anfragen",
       "lien:kraftstoffRepository.einreichen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-26|statistiker|falscher-akteur|lohnExportRepository.hinterlegen#kontrolle",
-     "tor": "lohnExportRepository.hinterlegen",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:lohnExportRepository.hinterlegen>kv:state:eventlog",
-      "lien:lohnExportRepository.hinterlegen>kv:state:lohnexporte",
-      "lien:lohnExportRepository.hinterlegen>lokal:verlauf:offen",
-      "lien:lohnExportRepository.hinterlegen>tabelle:event_log"
      ]
     },
     {
@@ -6425,30 +6471,6 @@
      ]
     },
     {
-     "id": "2026-11-26|statistiker|falscher-akteur|sonderfallRepository.aufheben#kontrolle",
-     "tor": "sonderfallRepository.aufheben",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:sonderfallRepository.aufheben>kv:state:eventlog",
-      "lien:sonderfallRepository.aufheben>kv:state:lohnsonderfall",
-      "lien:sonderfallRepository.aufheben>lokal:verlauf:offen",
-      "lien:sonderfallRepository.aufheben>tabelle:event_log"
-     ]
-    },
-    {
-     "id": "2026-11-26|statistiker|falscher-akteur|sonderfallRepository.setzen#kontrolle",
-     "tor": "sonderfallRepository.setzen",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:sonderfallRepository.setzen>kv:state:eventlog",
-      "lien:sonderfallRepository.setzen>kv:state:lohnsonderfall",
-      "lien:sonderfallRepository.setzen>kv:state:notifv2",
-      "lien:sonderfallRepository.setzen>lokal:verlauf:offen",
-      "lien:sonderfallRepository.setzen>tabelle:event_log",
-      "lien:sonderfallRepository.setzen>tabelle:notifications"
-     ]
-    },
-    {
      "id": "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.antragLoeschen#kontrolle",
      "tor": "sonstigeAntraegeRepository.antragLoeschen",
      "akteur": "statistiker",
@@ -6499,28 +6521,6 @@
       "lien:unterkunftRepository.tagSetzen>lokal:verlauf:offen",
       "lien:unterkunftRepository.tagSetzen>tabelle:event_log",
       "lien:unterkunftRepository.tagSetzen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-26|statistiker|falscher-akteur|verwaltungRepository.uebertragVerfallBuchen#kontrolle",
-     "tor": "verwaltungRepository.uebertragVerfallBuchen",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:verwaltungRepository.uebertragVerfallBuchen>kv:state:eventlog",
-      "lien:verwaltungRepository.uebertragVerfallBuchen>kv:state:verwaltung",
-      "lien:verwaltungRepository.uebertragVerfallBuchen>lokal:verlauf:offen",
-      "lien:verwaltungRepository.uebertragVerfallBuchen>tabelle:event_log"
-     ]
-    },
-    {
-     "id": "2026-11-26|statistiker|falscher-akteur|verwaltungRepository.urlaubJahrUebernehmen#kontrolle",
-     "tor": "verwaltungRepository.urlaubJahrUebernehmen",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:verwaltungRepository.urlaubJahrUebernehmen>kv:state:eventlog",
-      "lien:verwaltungRepository.urlaubJahrUebernehmen>kv:state:verwaltung",
-      "lien:verwaltungRepository.urlaubJahrUebernehmen>lokal:verlauf:offen",
-      "lien:verwaltungRepository.urlaubJahrUebernehmen>tabelle:event_log"
      ]
     },
     {
@@ -14073,6 +14073,19 @@
      ]
     },
     {
+     "id": "2026-11-27|qm|falscher-akteur|koordinationRepository.zielLoeschen#kontrolle",
+     "tor": "koordinationRepository.zielLoeschen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:koordinationRepository.zielLoeschen>kv:state:eventlog",
+      "lien:koordinationRepository.zielLoeschen>kv:state:koordination",
+      "lien:koordinationRepository.zielLoeschen>kv:state:notifv2",
+      "lien:koordinationRepository.zielLoeschen>lokal:verlauf:offen",
+      "lien:koordinationRepository.zielLoeschen>tabelle:event_log",
+      "lien:koordinationRepository.zielLoeschen>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-11-27|qm|falscher-akteur|materialRepository.verbrauchBuchen#kontrolle",
      "tor": "materialRepository.verbrauchBuchen",
      "akteur": "qm",
@@ -14202,6 +14215,43 @@
      ]
     },
     {
+     "id": "2026-11-27|qm|falscher-akteur|verwaltungRepository.kostenLoeschen#kontrolle",
+     "tor": "verwaltungRepository.kostenLoeschen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:verwaltungRepository.kostenLoeschen>kv:state:eventlog",
+      "lien:verwaltungRepository.kostenLoeschen>kv:state:statistik",
+      "lien:verwaltungRepository.kostenLoeschen>kv:state:verwaltung",
+      "lien:verwaltungRepository.kostenLoeschen>lokal:verlauf:offen",
+      "lien:verwaltungRepository.kostenLoeschen>tabelle:event_log"
+     ]
+    },
+    {
+     "id": "2026-11-27|qm|falscher-akteur|verwaltungRepository.kostenSpeichern#kontrolle",
+     "tor": "verwaltungRepository.kostenSpeichern",
+     "akteur": "qm",
+     "deckt": [
+      "lien:verwaltungRepository.kostenSpeichern>kv:state:eventlog",
+      "lien:verwaltungRepository.kostenSpeichern>kv:state:verwaltung",
+      "lien:verwaltungRepository.kostenSpeichern>lokal:verlauf:offen",
+      "lien:verwaltungRepository.kostenSpeichern>tabelle:event_log"
+     ]
+    },
+    {
+     "id": "2026-11-27|qm|falscher-akteur|verwaltungRepository.kostenWiederherstellen#kontrolle",
+     "tor": "verwaltungRepository.kostenWiederherstellen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:verwaltungRepository.kostenWiederherstellen>kv:state:eventlog",
+      "lien:verwaltungRepository.kostenWiederherstellen>kv:state:notifv2",
+      "lien:verwaltungRepository.kostenWiederherstellen>kv:state:statistik",
+      "lien:verwaltungRepository.kostenWiederherstellen>kv:state:verwaltung",
+      "lien:verwaltungRepository.kostenWiederherstellen>lokal:verlauf:offen",
+      "lien:verwaltungRepository.kostenWiederherstellen>tabelle:event_log",
+      "lien:verwaltungRepository.kostenWiederherstellen>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-11-27|qm|falscher-akteur|verwaltungRepository.schulungLoeschen#kontrolle",
      "tor": "verwaltungRepository.schulungLoeschen",
      "akteur": "qm",
@@ -14238,6 +14288,54 @@
       "lien:verwaltungRepository.schulungWiederherstellen>lokal:verlauf:offen",
       "lien:verwaltungRepository.schulungWiederherstellen>tabelle:event_log",
       "lien:verwaltungRepository.schulungWiederherstellen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-27|qm|falscher-akteur|verwaltungRepository.uebertragVerfallAufheben#kontrolle",
+     "tor": "verwaltungRepository.uebertragVerfallAufheben",
+     "akteur": "qm",
+     "deckt": [
+      "lien:verwaltungRepository.uebertragVerfallAufheben>kv:state:eventlog",
+      "lien:verwaltungRepository.uebertragVerfallAufheben>kv:state:notifv2",
+      "lien:verwaltungRepository.uebertragVerfallAufheben>kv:state:verwaltung",
+      "lien:verwaltungRepository.uebertragVerfallAufheben>lokal:verlauf:offen",
+      "lien:verwaltungRepository.uebertragVerfallAufheben>tabelle:event_log",
+      "lien:verwaltungRepository.uebertragVerfallAufheben>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-27|qm|falscher-akteur|verwaltungRepository.urlaubSpeichern#kontrolle",
+     "tor": "verwaltungRepository.urlaubSpeichern",
+     "akteur": "qm",
+     "deckt": [
+      "lien:verwaltungRepository.urlaubSpeichern>kv:state:eventlog",
+      "lien:verwaltungRepository.urlaubSpeichern>kv:state:verwaltung",
+      "lien:verwaltungRepository.urlaubSpeichern>lokal:verlauf:offen",
+      "lien:verwaltungRepository.urlaubSpeichern>tabelle:event_log"
+     ]
+    },
+    {
+     "id": "2026-11-27|qm|falscher-akteur|verwaltungRepository.urlaubVorlageEntfernen#kontrolle",
+     "tor": "verwaltungRepository.urlaubVorlageEntfernen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:verwaltungRepository.urlaubVorlageEntfernen>kv:file:*",
+      "lien:verwaltungRepository.urlaubVorlageEntfernen>kv:state:eventlog",
+      "lien:verwaltungRepository.urlaubVorlageEntfernen>kv:state:fileindex",
+      "lien:verwaltungRepository.urlaubVorlageEntfernen>kv:state:verwaltung",
+      "lien:verwaltungRepository.urlaubVorlageEntfernen>lokal:verlauf:offen",
+      "lien:verwaltungRepository.urlaubVorlageEntfernen>tabelle:event_log"
+     ]
+    },
+    {
+     "id": "2026-11-27|qm|falscher-akteur|verwaltungRepository.urlaubVorlageSetzen#kontrolle",
+     "tor": "verwaltungRepository.urlaubVorlageSetzen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:verwaltungRepository.urlaubVorlageSetzen>kv:state:eventlog",
+      "lien:verwaltungRepository.urlaubVorlageSetzen>kv:state:verwaltung",
+      "lien:verwaltungRepository.urlaubVorlageSetzen>lokal:verlauf:offen",
+      "lien:verwaltungRepository.urlaubVorlageSetzen>tabelle:event_log"
      ]
     },
     {
@@ -14422,19 +14520,6 @@
      ]
     },
     {
-     "id": "2026-11-27|statistiker|falscher-akteur|koordinationRepository.zielLoeschen#kontrolle",
-     "tor": "koordinationRepository.zielLoeschen",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:koordinationRepository.zielLoeschen>kv:state:eventlog",
-      "lien:koordinationRepository.zielLoeschen>kv:state:koordination",
-      "lien:koordinationRepository.zielLoeschen>kv:state:notifv2",
-      "lien:koordinationRepository.zielLoeschen>lokal:verlauf:offen",
-      "lien:koordinationRepository.zielLoeschen>tabelle:event_log",
-      "lien:koordinationRepository.zielLoeschen>tabelle:notifications"
-     ]
-    },
-    {
      "id": "2026-11-27|statistiker|falscher-akteur|kraftstoffRepository.belegEinreichen#kontrolle",
      "tor": "kraftstoffRepository.belegEinreichen",
      "akteur": "statistiker",
@@ -14474,91 +14559,6 @@
       "lien:sonstigeAntraegeRepository.tauschKollegeAntwort>lokal:verlauf:offen",
       "lien:sonstigeAntraegeRepository.tauschKollegeAntwort>tabelle:event_log",
       "lien:sonstigeAntraegeRepository.tauschKollegeAntwort>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.kostenLoeschen#kontrolle",
-     "tor": "verwaltungRepository.kostenLoeschen",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:verwaltungRepository.kostenLoeschen>kv:state:eventlog",
-      "lien:verwaltungRepository.kostenLoeschen>kv:state:statistik",
-      "lien:verwaltungRepository.kostenLoeschen>kv:state:verwaltung",
-      "lien:verwaltungRepository.kostenLoeschen>lokal:verlauf:offen",
-      "lien:verwaltungRepository.kostenLoeschen>tabelle:event_log"
-     ]
-    },
-    {
-     "id": "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.kostenSpeichern#kontrolle",
-     "tor": "verwaltungRepository.kostenSpeichern",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:verwaltungRepository.kostenSpeichern>kv:state:eventlog",
-      "lien:verwaltungRepository.kostenSpeichern>kv:state:verwaltung",
-      "lien:verwaltungRepository.kostenSpeichern>lokal:verlauf:offen",
-      "lien:verwaltungRepository.kostenSpeichern>tabelle:event_log"
-     ]
-    },
-    {
-     "id": "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.kostenWiederherstellen#kontrolle",
-     "tor": "verwaltungRepository.kostenWiederherstellen",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:verwaltungRepository.kostenWiederherstellen>kv:state:eventlog",
-      "lien:verwaltungRepository.kostenWiederherstellen>kv:state:notifv2",
-      "lien:verwaltungRepository.kostenWiederherstellen>kv:state:statistik",
-      "lien:verwaltungRepository.kostenWiederherstellen>kv:state:verwaltung",
-      "lien:verwaltungRepository.kostenWiederherstellen>lokal:verlauf:offen",
-      "lien:verwaltungRepository.kostenWiederherstellen>tabelle:event_log",
-      "lien:verwaltungRepository.kostenWiederherstellen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.uebertragVerfallAufheben#kontrolle",
-     "tor": "verwaltungRepository.uebertragVerfallAufheben",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:verwaltungRepository.uebertragVerfallAufheben>kv:state:eventlog",
-      "lien:verwaltungRepository.uebertragVerfallAufheben>kv:state:notifv2",
-      "lien:verwaltungRepository.uebertragVerfallAufheben>kv:state:verwaltung",
-      "lien:verwaltungRepository.uebertragVerfallAufheben>lokal:verlauf:offen",
-      "lien:verwaltungRepository.uebertragVerfallAufheben>tabelle:event_log",
-      "lien:verwaltungRepository.uebertragVerfallAufheben>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.urlaubSpeichern#kontrolle",
-     "tor": "verwaltungRepository.urlaubSpeichern",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:verwaltungRepository.urlaubSpeichern>kv:state:eventlog",
-      "lien:verwaltungRepository.urlaubSpeichern>kv:state:verwaltung",
-      "lien:verwaltungRepository.urlaubSpeichern>lokal:verlauf:offen",
-      "lien:verwaltungRepository.urlaubSpeichern>tabelle:event_log"
-     ]
-    },
-    {
-     "id": "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.urlaubVorlageEntfernen#kontrolle",
-     "tor": "verwaltungRepository.urlaubVorlageEntfernen",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:verwaltungRepository.urlaubVorlageEntfernen>kv:file:*",
-      "lien:verwaltungRepository.urlaubVorlageEntfernen>kv:state:eventlog",
-      "lien:verwaltungRepository.urlaubVorlageEntfernen>kv:state:fileindex",
-      "lien:verwaltungRepository.urlaubVorlageEntfernen>kv:state:verwaltung",
-      "lien:verwaltungRepository.urlaubVorlageEntfernen>lokal:verlauf:offen",
-      "lien:verwaltungRepository.urlaubVorlageEntfernen>tabelle:event_log"
-     ]
-    },
-    {
-     "id": "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.urlaubVorlageSetzen#kontrolle",
-     "tor": "verwaltungRepository.urlaubVorlageSetzen",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:verwaltungRepository.urlaubVorlageSetzen>kv:state:eventlog",
-      "lien:verwaltungRepository.urlaubVorlageSetzen>kv:state:verwaltung",
-      "lien:verwaltungRepository.urlaubVorlageSetzen>lokal:verlauf:offen",
-      "lien:verwaltungRepository.urlaubVorlageSetzen>tabelle:event_log"
      ]
     },
     {
@@ -31585,6 +31585,17 @@
      ]
     },
     {
+     "id": "2026-11-29|qm|falscher-akteur|verwaltungRepository.medizinischOeffnen#kontrolle",
+     "tor": "verwaltungRepository.medizinischOeffnen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:verwaltungRepository.medizinischOeffnen>kv:state:eventlog",
+      "lien:verwaltungRepository.medizinischOeffnen>kv:state:personalakte",
+      "lien:verwaltungRepository.medizinischOeffnen>lokal:verlauf:offen",
+      "lien:verwaltungRepository.medizinischOeffnen>tabelle:event_log"
+     ]
+    },
+    {
      "id": "2026-11-29|statistiker|falscher-akteur|dateienRepository.fotoHinzufuegen#kontrolle",
      "tor": "dateienRepository.fotoHinzufuegen",
      "akteur": "statistiker",
@@ -31786,17 +31797,6 @@
       "lien:lnRepository.entfernen>kv:state:ln",
       "lien:lnRepository.entfernen>lokal:verlauf:offen",
       "lien:lnRepository.entfernen>tabelle:event_log"
-     ]
-    },
-    {
-     "id": "2026-11-29|statistiker|falscher-akteur|verwaltungRepository.medizinischOeffnen#kontrolle",
-     "tor": "verwaltungRepository.medizinischOeffnen",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:verwaltungRepository.medizinischOeffnen>kv:state:eventlog",
-      "lien:verwaltungRepository.medizinischOeffnen>kv:state:personalakte",
-      "lien:verwaltungRepository.medizinischOeffnen>lokal:verlauf:offen",
-      "lien:verwaltungRepository.medizinischOeffnen>tabelle:event_log"
      ]
     },
     {
@@ -51171,6 +51171,32 @@
      ]
     },
     {
+     "id": "2026-12-03|qm|falscher-akteur|abschlussRepository.oeffnen#kontrolle",
+     "tor": "abschlussRepository.oeffnen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:abschlussRepository.oeffnen>kv:state:eventlog",
+      "lien:abschlussRepository.oeffnen>kv:state:monatsabschluss",
+      "lien:abschlussRepository.oeffnen>kv:state:notifv2",
+      "lien:abschlussRepository.oeffnen>lokal:verlauf:offen",
+      "lien:abschlussRepository.oeffnen>tabelle:event_log",
+      "lien:abschlussRepository.oeffnen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-12-03|qm|falscher-akteur|abschlussRepository.schliessen#kontrolle",
+     "tor": "abschlussRepository.schliessen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:abschlussRepository.schliessen>kv:state:eventlog",
+      "lien:abschlussRepository.schliessen>kv:state:monatsabschluss",
+      "lien:abschlussRepository.schliessen>kv:state:notifv2",
+      "lien:abschlussRepository.schliessen>lokal:verlauf:offen",
+      "lien:abschlussRepository.schliessen>tabelle:event_log",
+      "lien:abschlussRepository.schliessen>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-12-03|qm|falscher-akteur|lohnRepository.konditionenSetzen#kontrolle",
      "tor": "lohnRepository.konditionenSetzen",
      "akteur": "qm",
@@ -51194,6 +51220,19 @@
       "lien:lohnRepository.konditionenZuruecknehmen>lokal:verlauf:offen",
       "lien:lohnRepository.konditionenZuruecknehmen>tabelle:event_log",
       "lien:lohnRepository.konditionenZuruecknehmen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-12-03|qm|falscher-akteur|zeitbefundRepository.abrechnungSetzen#kontrolle",
+     "tor": "zeitbefundRepository.abrechnungSetzen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:zeitbefundRepository.abrechnungSetzen>kv:state:eventlog",
+      "lien:zeitbefundRepository.abrechnungSetzen>kv:state:notifv2",
+      "lien:zeitbefundRepository.abrechnungSetzen>kv:state:zeitbefunde",
+      "lien:zeitbefundRepository.abrechnungSetzen>lokal:verlauf:offen",
+      "lien:zeitbefundRepository.abrechnungSetzen>tabelle:event_log",
+      "lien:zeitbefundRepository.abrechnungSetzen>tabelle:notifications"
      ]
     },
     {
@@ -51245,32 +51284,6 @@
      ]
     },
     {
-     "id": "2026-12-03|statistiker|falscher-akteur|abschlussRepository.oeffnen#kontrolle",
-     "tor": "abschlussRepository.oeffnen",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:abschlussRepository.oeffnen>kv:state:eventlog",
-      "lien:abschlussRepository.oeffnen>kv:state:monatsabschluss",
-      "lien:abschlussRepository.oeffnen>kv:state:notifv2",
-      "lien:abschlussRepository.oeffnen>lokal:verlauf:offen",
-      "lien:abschlussRepository.oeffnen>tabelle:event_log",
-      "lien:abschlussRepository.oeffnen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-03|statistiker|falscher-akteur|abschlussRepository.schliessen#kontrolle",
-     "tor": "abschlussRepository.schliessen",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:abschlussRepository.schliessen>kv:state:eventlog",
-      "lien:abschlussRepository.schliessen>kv:state:monatsabschluss",
-      "lien:abschlussRepository.schliessen>kv:state:notifv2",
-      "lien:abschlussRepository.schliessen>lokal:verlauf:offen",
-      "lien:abschlussRepository.schliessen>tabelle:event_log",
-      "lien:abschlussRepository.schliessen>tabelle:notifications"
-     ]
-    },
-    {
      "id": "2026-12-03|statistiker|falscher-akteur|kraftstoffRepository.tuevAbweisen#kontrolle",
      "tor": "kraftstoffRepository.tuevAbweisen",
      "akteur": "statistiker",
@@ -51304,19 +51317,6 @@
       "lien:nichtkonformitaetenRepository.ursacheFesthalten>kv:state:notifv2",
       "lien:nichtkonformitaetenRepository.ursacheFesthalten>tabelle:event_log",
       "lien:nichtkonformitaetenRepository.ursacheFesthalten>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-03|statistiker|falscher-akteur|zeitbefundRepository.abrechnungSetzen#kontrolle",
-     "tor": "zeitbefundRepository.abrechnungSetzen",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:zeitbefundRepository.abrechnungSetzen>kv:state:eventlog",
-      "lien:zeitbefundRepository.abrechnungSetzen>kv:state:notifv2",
-      "lien:zeitbefundRepository.abrechnungSetzen>kv:state:zeitbefunde",
-      "lien:zeitbefundRepository.abrechnungSetzen>lokal:verlauf:offen",
-      "lien:zeitbefundRepository.abrechnungSetzen>tabelle:event_log",
-      "lien:zeitbefundRepository.abrechnungSetzen>tabelle:notifications"
      ]
     },
     {
@@ -59305,6 +59305,41 @@
      ]
     },
     {
+     "id": "2026-12-04|qm|falscher-akteur|zeitbefundRepository.abrechnungNachtragen#kontrolle",
+     "tor": "zeitbefundRepository.abrechnungNachtragen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:zeitbefundRepository.abrechnungNachtragen>kv:state:eventlog",
+      "lien:zeitbefundRepository.abrechnungNachtragen>kv:state:notifv2",
+      "lien:zeitbefundRepository.abrechnungNachtragen>kv:state:zeitbefunde",
+      "lien:zeitbefundRepository.abrechnungNachtragen>lokal:verlauf:offen",
+      "lien:zeitbefundRepository.abrechnungNachtragen>tabelle:event_log",
+      "lien:zeitbefundRepository.abrechnungNachtragen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-12-04|qm|falscher-akteur|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",
+     "tor": "zeitbefundRepository.abrechnungZuruecknehmen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:zeitbefundRepository.abrechnungZuruecknehmen>kv:state:eventlog",
+      "lien:zeitbefundRepository.abrechnungZuruecknehmen>kv:state:zeitbefunde",
+      "lien:zeitbefundRepository.abrechnungZuruecknehmen>lokal:verlauf:offen",
+      "lien:zeitbefundRepository.abrechnungZuruecknehmen>tabelle:event_log"
+     ]
+    },
+    {
+     "id": "2026-12-04|qm|falscher-akteur|zeitbefundRepository.korrekturAlsGelesen#kontrolle",
+     "tor": "zeitbefundRepository.korrekturAlsGelesen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:zeitbefundRepository.korrekturAlsGelesen>kv:state:eventlog",
+      "lien:zeitbefundRepository.korrekturAlsGelesen>kv:state:zeitbefunde",
+      "lien:zeitbefundRepository.korrekturAlsGelesen>lokal:verlauf:offen",
+      "lien:zeitbefundRepository.korrekturAlsGelesen>tabelle:event_log"
+     ]
+    },
+    {
      "id": "2026-12-04|qm|ohne-grund|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle",
      "tor": "nichtkonformitaetenRepository.erklaerungZurueckziehen",
      "akteur": "qm",
@@ -59504,41 +59539,6 @@
       "lien:nichtkonformitaetenRepository.massnahmeHinzufuegen>kv:state:notifv2",
       "lien:nichtkonformitaetenRepository.massnahmeHinzufuegen>tabelle:event_log",
       "lien:nichtkonformitaetenRepository.massnahmeHinzufuegen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-04|statistiker|falscher-akteur|zeitbefundRepository.abrechnungNachtragen#kontrolle",
-     "tor": "zeitbefundRepository.abrechnungNachtragen",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:zeitbefundRepository.abrechnungNachtragen>kv:state:eventlog",
-      "lien:zeitbefundRepository.abrechnungNachtragen>kv:state:notifv2",
-      "lien:zeitbefundRepository.abrechnungNachtragen>kv:state:zeitbefunde",
-      "lien:zeitbefundRepository.abrechnungNachtragen>lokal:verlauf:offen",
-      "lien:zeitbefundRepository.abrechnungNachtragen>tabelle:event_log",
-      "lien:zeitbefundRepository.abrechnungNachtragen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-04|statistiker|falscher-akteur|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",
-     "tor": "zeitbefundRepository.abrechnungZuruecknehmen",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:zeitbefundRepository.abrechnungZuruecknehmen>kv:state:eventlog",
-      "lien:zeitbefundRepository.abrechnungZuruecknehmen>kv:state:zeitbefunde",
-      "lien:zeitbefundRepository.abrechnungZuruecknehmen>lokal:verlauf:offen",
-      "lien:zeitbefundRepository.abrechnungZuruecknehmen>tabelle:event_log"
-     ]
-    },
-    {
-     "id": "2026-12-04|statistiker|falscher-akteur|zeitbefundRepository.korrekturAlsGelesen#kontrolle",
-     "tor": "zeitbefundRepository.korrekturAlsGelesen",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:zeitbefundRepository.korrekturAlsGelesen>kv:state:eventlog",
-      "lien:zeitbefundRepository.korrekturAlsGelesen>kv:state:zeitbefunde",
-      "lien:zeitbefundRepository.korrekturAlsGelesen>lokal:verlauf:offen",
-      "lien:zeitbefundRepository.korrekturAlsGelesen>tabelle:event_log"
      ]
     },
     {
@@ -82784,7 +82784,7 @@
    ],
    "gestesCompte": 2,
    "definiEn": [
-    "src/lib/backup.js:883"
+    "src/lib/backup.js:873"
    ],
    "appellePortes": [
     "notificationsRepository.sende"
@@ -83340,6 +83340,7 @@
     "AUSFALL_REGELN.includes",
     "LNW_TYPEN.includes",
     "PERIODIZITAETEN.includes",
+    "gross",
     "kundeSetzen",
     "melde",
     "normKundenStamm",
@@ -83396,7 +83397,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.setAbsenzRegel",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:2003"
+    "src/modules/lohn/components/LohnBereich.jsx:2038"
    ],
    "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (LohnBereich.setAbsenzRegel), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
@@ -83429,7 +83430,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.pauseSchreiben",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:1933"
+    "src/modules/lohn/components/LohnBereich.jsx:1968"
    ],
    "parCeQuElleAppelle": [
     "normPausen",
@@ -83466,7 +83467,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.setRegel",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:1918"
+    "src/modules/lohn/components/LohnBereich.jsx:1953"
    ],
    "parCeQuElleAppelle": [
     "lohnartFuerRegel",
@@ -83705,6 +83706,7 @@
     "src/lib/stammdaten.js:225"
    ],
    "parCeQuElleAppelle": [
+    "REV_PUFFER.set",
     "austritte",
     "isoDay",
     "revDate"
@@ -84859,7 +84861,7 @@
    ],
    "orte": [
     "src/lib/storage.js:720",
-    "src/modules/material/repository.js:3065"
+    "src/modules/material/repository.js:3051"
    ],
    "liensDuMemeFait": [
     "backup.adminProtokolleLoeschen>kv:state:material",
@@ -86744,7 +86746,7 @@
    "2026-12-03|lohn|recht-entzogen|abschlussRepository.oeffnen#kontrolle",
    "2026-12-03|master|ohne-grund|abschlussRepository.oeffnen#kontrolle",
    "2026-12-03|master|passage|abschlussRepository.oeffnen#kontrolle",
-   "2026-12-03|statistiker|falscher-akteur|abschlussRepository.oeffnen#kontrolle"
+   "2026-12-03|qm|falscher-akteur|abschlussRepository.oeffnen#kontrolle"
   ],
   "master-protokolle-leeren": [
    "2026-11-27|master|ohne-grund|backup.adminProtokolleLoeschen#kontrolle",
@@ -87676,7 +87678,7 @@
   ],
   "teamleiter-ziel-anlegen": [
    "2026-11-26|gf|passage|koordinationRepository.zielSpeichern#kontrolle",
-   "2026-11-26|statistiker|falscher-akteur|koordinationRepository.zielSpeichern#kontrolle",
+   "2026-11-26|qm|falscher-akteur|koordinationRepository.zielSpeichern#kontrolle",
    "2026-11-26|teamleiter|veraltet|koordinationRepository.zielSpeichern#kontrolle",
    "2026-11-26|teamleiter|veraltet|koordinationRepository.zielSpeichern#kontrolle",
    "2026-11-27|teamleiter|recht-entzogen|koordinationRepository.zielSpeichern#kontrolle",
@@ -87686,7 +87688,7 @@
    "2026-11-26|teamleiter|passage|koordinationRepository.zielLoeschen#kontrolle",
    "2026-11-27|gf|veraltet|koordinationRepository.zielLoeschen#kontrolle",
    "2026-11-27|gf|veraltet|koordinationRepository.zielLoeschen#kontrolle",
-   "2026-11-27|statistiker|falscher-akteur|koordinationRepository.zielLoeschen#kontrolle",
+   "2026-11-27|qm|falscher-akteur|koordinationRepository.zielLoeschen#kontrolle",
    "2026-11-27|teamleiter|ohne-grund|koordinationRepository.zielLoeschen#kontrolle",
    "2026-11-27|teamleiter|recht-entzogen|koordinationRepository.zielLoeschen#kontrolle"
   ],
@@ -87998,7 +88000,7 @@
   "verwaltung-urlaub-vorlage": [
    "2026-11-27|gf|veraltet|verwaltungRepository.urlaubVorlageSetzen#kontrolle",
    "2026-11-27|gf|veraltet|verwaltungRepository.urlaubVorlageSetzen#kontrolle",
-   "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.urlaubVorlageSetzen#kontrolle",
+   "2026-11-27|qm|falscher-akteur|verwaltungRepository.urlaubVorlageSetzen#kontrolle",
    "2026-11-27|verwaltung|ohne-grund|verwaltungRepository.urlaubVorlageEntfernen#kontrolle",
    "2026-11-27|verwaltung|passage|verwaltungRepository.urlaubVorlageEntfernen#kontrolle",
    "2026-11-27|verwaltung|passage|verwaltungRepository.urlaubVorlageSetzen#kontrolle"
