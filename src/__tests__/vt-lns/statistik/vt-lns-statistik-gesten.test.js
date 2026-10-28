@@ -200,15 +200,20 @@ describe("§16 · Kosten-Zuordnung — chaque geste, son effet et son Rückweg",
   // contrôlé portent désormais un SECOND mouvement chacune : treize positions
   // deviennent quinze, sans qu'un seul euro change de camp — les totaux, eux,
   // sont vérifiés inchangés aux assertions d'argent de ce même fichier.
-  it("au départ : quinze Vorschläge ouverts, tous « direkt », rien de pauschal", () => {
+  // R3.4 S3 (28.10.2026) : les sept positions Kraftstoff portent leur Baustelle
+  // à la source (l'Anfrage) — « automatisch zugeordnet », plus une proposition
+  // ouverte. Quinze positions, huit Vorschläge ouverts ; l'argent ne bouge pas.
+  it("au départ : quinze positions, huit Vorschläge ouverts + sept automatisch, tous « direkt », rien de pauschal", () => {
     const liste = kostenZuordnungListe({ kostenPositionen: W.kostenPositionen,
       decisions: W.stat.zuordnungen, einstellungen: W.stat.einstellungen,
       baustellen: W.rent.zeilen.map((z) => ({ baustelle: z.baustelle, anr: z.anr })) });
     expect(liste).toHaveLength(15);
-    expect([...new Set(liste.map((x) => x.status))]).toEqual(["vorschlag"]);
+    expect([...new Set(liste.map((x) => x.status))].sort()).toEqual(["automatisch", "vorschlag"]);
+    expect(liste.filter((x) => x.status === "automatisch").every((x) => x.kategorie === "kraftstoff")).toBe(true);
+    expect(liste.filter((x) => x.status === "vorschlag")).toHaveLength(8);
     expect([...new Set(liste.map((x) => x.wirkung))]).toEqual(["direkt"]);
     expect(liste.every((x) => x.zielBaustelle && !x.pauschal)).toBe(true);
-    expect(offeneVorschlaege(W.kostenPositionen, W.stat.zuordnungen)).toBe(15);
+    expect(offeneVorschlaege(W.kostenPositionen, W.stat.zuordnungen)).toBe(8);
   });
 
   it("① Vorschlag übernehmen — l'argent ne bouge pas, l'état devient « bestätigt »", async () => {
@@ -223,7 +228,7 @@ describe("§16 · Kosten-Zuordnung — chaque geste, son effet et son Rückweg",
       expect(E2(zeile(r, key).kosten), key).toBe(ORAKEL.statistik[key].kosten);
     // Une décision prise sur quinze — décision 33, deux mouvements par Anfrage
     // contrôlée ; le nombre change, pas l'euro (vérifié juste au-dessus).
-    expect(offeneVorschlaege(W.kostenPositionen, W.stat.zuordnungen)).toBe(14);
+    expect(offeneVorschlaege(W.kostenPositionen, W.stat.zuordnungen)).toBe(7);
   });
 
   it("② manuell zuordnen — 300,00 € quittent B01 pour B02, et B03 ne bouge pas", async () => {
@@ -283,7 +288,7 @@ describe("§16 · Kosten-Zuordnung — chaque geste, son effet et son Rückweg",
     for (const key of KEYS)
       expect(E2(zeile(res, key).kosten), key).toBe(ORAKEL.statistik[key].kosten);
     expect(res.pauschal.gesamt).toBe(0);
-    expect(offeneVorschlaege(W.kostenPositionen, W.stat.zuordnungen)).toBe(15);
+    expect(offeneVorschlaege(W.kostenPositionen, W.stat.zuordnungen)).toBe(8);
     // Le motif est OBLIGATOIRE : défaire une décision d'argent en est une.
     await expect(statistikRepository.zuordnungenZuruecksetzen({ kostenIds: [kp.id],
       akteur: AKTEURE.statistiker.name, drole: "statistiker", grund: "" }))
