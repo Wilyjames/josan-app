@@ -36,7 +36,7 @@ const LABEL = {
   offen: ["·", "offen"],
 }; /* W3 · 27.10.2026 — POURQUOI on ne peut pas répondre, dit SUR la carte (le code arrive par `status.sperre` : la ligne d'App.jsx et son `busy` sont épinglés) : un bouton gris sans un mot est un clic mort, un bouton actif que la porte refuse aussi. */ export const SPERRE = Object.freeze({ plan: "Noch nicht freigegeben — du kannst bestätigen, sobald die Einsatzplanung dir den Plan geschickt hat.", vorbei: "Vorbei — die Einsatzleitung bestätigt" });
 
-export default function SchichtBestaetigung({ e, status, onAntwort, busy }) {
+const IN_DIESER_OEFFNUNG = new Set(); /* R34 B5′ : les marques montrées depuis l'ouverture de l'app */ export default function SchichtBestaetigung({ e, status, onAntwort, busy }) {
   const [ablehnenOffen, setAblehnenOffen] = useState(false);
   const [grund, setGrund] = useState("");
   // R34 · B5 — « Uhrzeit geändert » sur une Schicht confirmée (ordre du 22.10 :
@@ -49,7 +49,7 @@ export default function SchichtBestaetigung({ e, status, onAntwort, busy }) {
   if (marke && !gesehen.current.has(marke.schluessel)) {
     let war = false;
     try { war = typeof localStorage !== "undefined" && localStorage.getItem(marke.schluessel) === "1"; } catch { /* stockage fermé */ }
-    gesehen.current.set(marke.schluessel, war);
+    if (war && IN_DIESER_OEFFNUNG.has(marke.schluessel)) war = false; else if (!war) IN_DIESER_OEFFNUNG.add(marke.schluessel); gesehen.current.set(marke.schluessel, war);   // R34 B5′ : un re-montage de la MÊME ouverture (connexion, chargements, onglet) la garde
   }
   const markeZeigen = !!marke && !gesehen.current.get(marke.schluessel);
   useEffect(() => {
