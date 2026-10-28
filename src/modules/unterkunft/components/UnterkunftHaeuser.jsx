@@ -14,7 +14,7 @@ import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
 // échéance (§5D) tient le mois, le versement entre par elle.
 import { unterkunftRepository, unterkunftZahlungRepository } from "../repository.js";
 import { aufenthaltRepository, aufenthaltKuenftig } from "../aufenthaltEntfernen.js";
-import { unterkunftMitVertragAnlegen, vertragZurFiche, lebenderVertrag, hausAenderungPatch } from "../anlegenMitVertrag.js";
+import { unterkunftMitVertragAnlegen, vertragZurFiche, lebenderVertrag, hausAenderungPatch, felderVon, aendernStart } from "../anlegenMitVertrag.js";
 import { unterkunftZuordnen } from "../../../lib/befehle.metier.js";
 // 03.09.2026, agents (R13 · batterie V10, axe A1) — LA MATRICE D'ECRITURE,
 // lue par l'ECRAN et non plus seulement par UNE commande sur six.
@@ -164,15 +164,6 @@ export function UkFelder({ werte, setzen, baustellen, kmBerechnen, toast, id, ve
     </>
   );
 }
-
-/** Les champs corrigeables d'un logement, tels qu'on les lui a saisis. */
-const felderVon = (u) => ({
-  name: u.name || "", typ: u.typ || "", adresse: u.adresse || "",
-  baustelle: u.baustelle || "", entfernungKm: u.entfernungKm ?? "",
-  plaetze: u.plaetze ?? "", kostenMonat: u.kostenMonat ?? "",
-  vertragsBeginn: u.vertragsBeginn || "", vertragsEnde: u.vertragsEnde || "",
-  kontakt: u.kontakt || "", eigentuemer: u.eigentuemer || "", notiz: u.notiz || "",
-});
 
 const STATUS_FARBE = { Aktiv: "green", Voll: "blue", "Nicht verfügbar": "amber", Beendet: "red" };
 
@@ -652,7 +643,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                 {/* n°176 : ce qu'on peut saisir, on doit pouvoir le corriger. */}
                 <button className="btn-ghost sm" data-anker="unterkunft.haeuser.karte.aendern"
                   title={tt("Adresse, Baustelle, Plätze, Miete … korrigieren")}
-                  onClick={() => setAendern(aendern && aendern.id === u.id ? null : { id: u.id, ...felderVon(u) })}>
+                  onClick={() => setAendern(aendern && aendern.id === u.id ? null : aendernStart(u, vertraege))}>
                   ✏️ {tt("Ändern")}</button>
                 <button className="btn-ghost sm" data-anker="unterkunft.haeuser.karte.einquartieren"
                   onClick={() => { belegRufRef.current = ""; setBeleg({ unterkunftId: u.id, wer: "", von: heute(), bis: "", bett: "" }); }}>

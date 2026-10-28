@@ -283,7 +283,7 @@ const _roh = {
   },
 
   /** Loger un Mitarbeiter sur une période — et, depuis le 04.09, SUR UN LIT. */
-  async belegen(id, { maId, name, von, bis = "", bett = "", clientRequestId = null }, akteur) {
+  async belegen(id, { maId, name, von, bis = "", bett = "", clientRequestId = null, grund = "" }, akteur) {   // RETEST 3.5 B1 : `grund` = la confirmation « trotzdem zuordnen », portée au Verlauf
     if (!von) throw new Error("Beginn (von) ist Pflicht.");
     // ============================================================
     //  BUGS-947 · S199-6 — UNE FIN AVANT SON DÉBUT N'EST PAS UN SÉJOUR.
@@ -358,7 +358,7 @@ const _roh = {
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "belegt", akteur, ref: id,
       details: { wer: name || maId, von, bis: bis || "offen", bett: b.bett || null,
-        bettKonflikt: konflikte.length || 0 } });
+        bettKonflikt: konflikte.length || 0 }, ...(clean(grund) ? { grund: clean(grund) } : {}) });
     if (warnung) {
       await logEreignis({ domaene: "unterkunft", aktion: "bett_doppelt_belegt", akteur, ref: id,
         vorher: null, nachher: warnung,
