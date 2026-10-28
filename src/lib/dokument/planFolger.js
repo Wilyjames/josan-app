@@ -340,7 +340,7 @@ export function planFolgerSatz(bilanz) {
 //  pendant lui : sinon le chargement suivant repasse (une fois). Version
 //  inconnue (démo, poste seul, porte absente) : on passe, comme avant.
 // ============================================================
-const PLANFOLGER_GERAET_KEY = "planfolger:geraet:";
+const PLANFOLGER_GERAET_KEY = "josan:planfolger:geraet:";
 /** Change quand la règle de dérivation change : un code neuf repasse une fois. */
 export const PLANFOLGER_REGEL = "r34-2026-10-28";
 
