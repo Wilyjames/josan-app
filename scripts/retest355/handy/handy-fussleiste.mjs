@@ -54,9 +54,14 @@ const SCHALTER = {
 const MA_TABS = [{ name: "MA › Heute", reiter: "ma-tab-heute" }, { name: "MA › Plan", reiter: "ma-tab-plan" }, { name: "MA › Stunden", reiter: "ma-tab-stunden" }, { name: "MA › Chat", reiter: "ma-tab-chat" }];
 
 // ---------- im Browser : misst, was das Auge über der Fußleiste sieht (übernommen aus EXT-24 design.scroll-ueberall-2, 486253912,
-// ergänzt um den J-Knopf und die Zeile selbst an Mitte/Ecken) ----------
+// ergänzt um den J-Knopf und die Zeile selbst an Mitte/Ecken ; EXT-24 28.10.2026 : sticky im Fluss = Inhalt, Entscheid B) ----------
 function messen(grenze) {
-  const fest = (e) => { for (let a = e; a && a !== document.body; a = a.parentElement) { const p = getComputedStyle(a).position; if (p === "fixed" || p === "sticky") return true; } return false; };
+  // EXT-24, 28.10.2026 (Leitstand-Entscheid B zu RETEST-355-5 Punkt 1) : ein sticky-Element, das am Scrollende an seinem
+  // natuerlichen Platz im Fluss steht (z. B. die Aktionsleiste .ze-unten der Zeiterfassung), ist Inhalt der Liste und
+  // verdeckt nichts ; es zaehlt nicht mehr als « fest ». Verschoben klebende sticky-Elemente und position:fixed zaehlen weiter.
+  // Dafuer zusaetzlich zugesichert (unten) : die Leiste ueberdeckt die letzte Karte nicht, die Fussleiste ueberdeckt die Leiste nicht.
+  const imFluss = (a) => { const vor = a.getBoundingClientRect().top; const alt = a.style.position; a.style.position = "static"; const nat = a.getBoundingClientRect().top; a.style.position = alt; return Math.abs(vor - nat) < 1; };
+  const fest = (e) => { for (let a = e; a && a !== document.body; a = a.parentElement) { const p = getComputedStyle(a).position; if (p === "fixed" || (p === "sticky" && !imFluss(a))) return true; } return false; };
   const leiste = [...document.querySelectorAll(".mobbar,.maapp>.tabbar")].find((e) => { const r = e.getBoundingClientRect(); return r.height > 0 && r.bottom >= innerHeight - 2 && getComputedStyle(e).position === "fixed"; });
   if (!leiste) return { fehlt: "keine Fußleiste" };
   const oben = leiste.getBoundingClientRect().top;
@@ -88,6 +93,20 @@ function messen(grenze) {
   for (const j of document.querySelectorAll(".jd-knopf")) {
     const q = j.getBoundingClientRect(); const cs = getComputedStyle(j);
     if (q.width > 0 && cs.display !== "none" && cs.visibility !== "hidden" && cs.opacity !== "0" && q.left < r.right && q.right > r.left && q.top < Math.min(r.bottom, oben) && q.bottom > Math.min(r.bottom, oben) - 24) verdeckt.push("J-Knopf (Rechteck)");
+  }
+  // Leisten im Fluss (sticky an ihrem Platz) nahe der Fussleiste : letzte Karte darueber voll sichtbar, Leiste selbst frei
+  for (const s of [...wurzel.querySelectorAll("*")].filter((a) => getComputedStyle(a).position === "sticky")) {
+    const q = s.getBoundingClientRect();
+    if (q.height === 0 || q.bottom < oben - 400 || q.top > oben || !imFluss(s)) continue;
+    if (q.bottom > oben + 1) verdeckt.push(`Fußleiste über Leiste ${beschr(s)} (${Math.round(q.bottom - oben)} px)`);
+    for (const x of [q.left + q.width / 2, q.left + 6, q.right - 6]) { const h = document.elementFromPoint(x, Math.min(q.bottom, oben) - 3); if (h && !s.contains(h)) verdeckt.push(`Leiste ${beschr(s)} verdeckt von ${h.closest(".jd-knopf") ? "J-Knopf" : beschr(h)}`); }
+    let karte = null;
+    for (let y = q.top - 1; y > q.top - 300 && !karte; y -= 2) { const h = document.elementFromPoint(innerWidth / 2, y); if (h && !flaeche(h) && !h.contains(s) && !fest(h)) karte = h; }
+    if (!karte) continue;
+    for (let a = karte.parentElement; a && a !== wurzel && !a.contains(s); a = a.parentElement) { if (Math.abs(a.getBoundingClientRect().bottom - karte.getBoundingClientRect().bottom) < 2) karte = a; }
+    const k = karte.getBoundingClientRect();
+    if (k.bottom > q.top + 1) verdeckt.push(`Leiste ${beschr(s)} über letzter Karte ${beschr(karte)} (${Math.round(k.bottom - q.top)} px)`);
+    for (const x of [k.left + k.width / 2, k.left + 6, k.right - 6]) { const h = document.elementFromPoint(x, Math.min(k.bottom, q.top) - 3); if (h && !karte.contains(h)) verdeckt.push(`letzte Karte ${beschr(karte)} verdeckt von ${beschr(h)}`); }
   }
   const scrollt = document.scrollingElement.scrollHeight > innerHeight + 2;
   return { name: beschr(kasten), abstand: Math.round(oben - Math.min(r.bottom, oben) - rand), scrollt, verdeckt: [...new Set(verdeckt)],
@@ -123,10 +142,26 @@ async function tafelMessen(page, ruhig, vp, z) {
     await ruhig(900);
   }
   await page.evaluate(() => window.scrollTo(0, 0));
+  // EXT-24, 28.10.2026 (Entscheid B) : unterwegs (oben, eine Rad-Raste) darf keine klebende Leiste unter der Fussleiste stecken
+  // (486253912 : .aktionen-unten klebte mit bottom:0 hinter der .mobbar).
+  await page.mouse.move(Math.round(vp.width / 2), Math.round(vp.height / 3)); await page.mouse.wheel(0, 300); await page.waitForTimeout(400);
+  const unterwegs = await page.evaluate(() => {
+    const leiste = [...document.querySelectorAll(".mobbar,.maapp>.tabbar")].find((e) => { const r = e.getBoundingClientRect(); return r.height > 0 && r.bottom >= innerHeight - 2 && getComputedStyle(e).position === "fixed"; });
+    const wurzel = document.querySelector(".macontent") || document.querySelector(".content");
+    if (!leiste || !wurzel) return [];
+    const oben = leiste.getBoundingClientRect().top; const aus = [];
+    for (const s of wurzel.querySelectorAll("*")) {
+      const cs = getComputedStyle(s); if (cs.position !== "sticky" || cs.bottom === "auto") continue;
+      const q = s.getBoundingClientRect(); if (q.height === 0 || q.top > innerHeight || q.bottom < oben - 200) continue;
+      const h = document.elementFromPoint(q.left + q.width / 2, Math.min(q.bottom, innerHeight) - 3);
+      if (q.bottom > oben + 1 || (h && !s.contains(h))) aus.push(`klebende Leiste ${s.tagName.toLowerCase()}.${String(s.className).trim().split(/\s+/).slice(0, 2).join(".")} unter der Fußleiste (${Math.round(q.bottom - oben)} px)`);
+    }
+    return aus;
+  });
   await ansEnde(page, vp);
   const m = await page.evaluate(messen, GRENZE);
   if (m.fehlt) return { nicht: m.fehlt };
-  const rot = [];
+  const rot = [...unterwegs];
   if (m.verdeckt.length) rot.push(`letzte Zeile ${m.name} verdeckt von ${m.verdeckt.join(", ")}`);
   if (!m.amEnde) rot.push(`Scrollende nicht erreicht (${m.name})`);
   if (m.scrollt && m.abstand > GRENZE) rot.push(`Abstand ${m.abstand} px über der Fußleiste (höchstens ${GRENZE})`);
