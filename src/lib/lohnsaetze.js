@@ -72,7 +72,7 @@ import { ansichtenVon, darfDokumentRegel, darfSchreiben, schreibRechteAktuell, f
 // choisit sa source et que l'écriture pose son miroir. `backendFuer` pour
 // lire, `dualSchreiben` pour écrire — le même couple que chat, kraftstoff,
 // ln et notifications.
-import { backendFuer } from "../data/backendFlag.js"; import { abgleichBeimLesen } from "../data/quellenRegister.js"; import { abgleichZaehlen, abgleichListeZaehlen, lohnAbweichungsArt } from "../data/abgleichBilanz.js";   // 26.10.2026 · S01/S02
+import { backendFuer } from "../data/backendFlag.js"; import { liveRollen, ROLLE_ZU_DROLE } from "./rechteSpeicher.js"; import { abgleichBeimLesen } from "../data/quellenRegister.js"; import { abgleichZaehlen, abgleichListeZaehlen, lohnAbweichungsArt } from "../data/abgleichBilanz.js";   // 26.10.2026 · S01/S02
 import { stammdatenTeilen, lohnsaetzeTeilen,
   stammdatenSatzSchreiben, ficheGleich, fichenZeilenLesen, fichenSchreiben,
   lohnZeilenLesen, lohnSchreiben, satzGerundet, lohnsatzQuelle, funktionszusatzQuelle }
@@ -180,7 +180,7 @@ export function lohnsaetzeVergessen() { letzteLohnsaetze = null; letzterBlob = n
 
 /** Lecture de la clé de paie seule (et mémorisation). */
 export async function lohnsaetzeLesen() {
-  return lohnsaetzeMerken(await sGet(LOHNSAETZE_KEY, null));
+  return lohnsaetzeMerken(saetzeLesbar() ? await sGet(LOHNSAETZE_KEY, null) : null);   // EXT-02b STAT-L : sans `lohn.saetze_lesen`, pas de demande (le serveur refusait)
 }
 
 // ============================================================
@@ -944,3 +944,18 @@ function lohnSchluesselWeg(sd, drole) {
 //  ecraser l'edition d'un autre serait une perte. Banc :
 //  `__tests__/sim5-stamm-austritt-zeile-anders.test.js`.
 // ============================================================
+
+// ============================================================
+//  EXT-02b · STAT-L · 28.10.2026 — QUI LIT LES TAUX. Depuis W4
+//  (20261027040600) `state:lohnsaetze` et `state:lohnkonditionen` exigent le
+//  droit nommé `lohn.saetze_lesen`. Sans lui le serveur refusait, et la page
+//  démarrait quand même les deux lectures (connexion du Statistiker, test
+//  d'écran 3.4). Le catalogue décide (`role_permissions`) ; tant qu'il n'est
+//  pas lu, la Saat du serveur. Hors session : comme avant. Aucun droit ne change.
+// ============================================================
+const SAETZE_LESEN_SAAT = ["administrator", "geschaeftsfuehrung", "lohn", "einsatzleiter", "qualitaetsmanagement"]
+  .map((r) => ROLLE_ZU_DROLE[r]).filter(Boolean);
+export function saetzeLesbar(drole = (verlaufAkteur() || {}).drole) {
+  if (!drole) return true;
+  return (liveRollen("lohn.saetze_lesen") || SAETZE_LESEN_SAAT).includes(String(drole));   // droit serveur : pas de standard au catalogue du code (rechteKatalog.js l.12)
+}

@@ -616,7 +616,7 @@ import { demoRolle as tutorialRolle } from "../lib/tutorial/welt.js";
 import TutorialAnstoss from "../modules/tutorial-integriert/TutorialAnstoss.jsx";
 // n°370 — les trois champs de PAIE ne vivent plus dans `app:stammdaten` :
 // les cinq lectures les re-fusionnent, les trois écritures les en séparent.
-import { useKonditionenVorladen } from "../modules/lohn/konditionenVorladen.js"; import SichtbarBlock from "../components/SichtbarBlock.jsx"; import TarifFeld from "../components/TarifFeld.jsx"; import { LOHNSAETZE_KEY, stammdatenLesen, stammdatenSchreiben, lohnsaetzeMerken, gemerkteLohnsaetze, verschmelzen } from "../lib/lohnsaetze.js"; import { useSchreibWache } from "../modules/verwaltung/components/schreibWache.js"; // J-LOHN-BLOCK : l'écran des Stundenlöhne demande la garde de la porte (même ligne : App.jsx est cité par numéro de ligne)
+import { useKonditionenVorladen } from "../modules/lohn/konditionenVorladen.js"; import SichtbarBlock from "../components/SichtbarBlock.jsx"; import TarifFeld from "../components/TarifFeld.jsx"; import { LOHNSAETZE_KEY, stammdatenLesen, stammdatenSchreiben, lohnsaetzeMerken, gemerkteLohnsaetze, verschmelzen, saetzeLesbar } from "../lib/lohnsaetze.js"; import { useSchreibWache } from "../modules/verwaltung/components/schreibWache.js"; // J-LOHN-BLOCK : l'écran des Stundenlöhne demande la garde de la porte (même ligne : App.jsx est cité par numéro de ligne)
 import { globalDemoStatus } from "../modules/demo/global.js";
 
 
@@ -731,7 +731,7 @@ const MaterialLageVerbrauch=faul(()=>import("../modules/material/components/Mate
 const MaterialVerbrauchsart=faul(()=>import("../modules/material/components/MaterialVerbrauchsart.jsx"));
 // §6.1/§6.5 : la prévision du besoin et la cascade d'une annulation — la
 // logique est pure et testée, elle s'appelle là où le geste a lieu.
-import { bedarfPrognose, stornoKaskade } from "../modules/material/bestandslage.js";
+import { bedarfPrognose, stornoKaskade, mitBestand } from "../modules/material/bestandslage.js"; import MatCodeWarnung from "../modules/material/components/MatCodeWarnung.jsx"; // EXT-02b M1 : codes en double, nommés (lecture seule)
 // Clause 459 : plus de liste NATIVE. Sur Android un <select> ouvre le
 // panneau du systeme, que nulle feuille ne dessine. JosanWahl prend les
 // memes accessoires et rend le meme evenement { target: { value } }.
@@ -1746,7 +1746,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       // répondre à cette question-là.
       const gebuendelt=leseBuendel(sGetViele);const lade=async(k,setter,fb,transform=x=>x)=>{   // W2 P03 : les ~30 clés d'une passe partent groupées (une lecture par repli)
         if(!(tout||keys.has(k))||kuerzlichGeschrieben(k))return;
-        const losAm=Date.now();
+        if((k===LOHNSAETZE_KEY||k===LOHN_KONDITIONEN_KEY)&&!saetzeLesbar())return;const losAm=Date.now();   // EXT-02b STAT-L : sans lohn.saetze_lesen, pas de demande
         const wert=await gebuendelt(k,fb);
         if(!antwortAnwenden(k,losAm))return;
         setter(transform(wert));};
@@ -15701,7 +15701,7 @@ function MaterialView({data,week,updateWeek,msgs,setMsgs,toast,account,dispoProf
           <button className="btn-ghost sm" onClick={()=>setBedarfBi(bedarfBi===bi?null:bi)}>
             📋 {tt("Bedarf aus der Historie")}</button>
         </div>
-        {bedarfBi===bi&&(()=>{const vs=bedarfVorschlag(b,title);
+        {bedarfBi===bi&&(()=>{const vs=mitBestand(bedarfVorschlag(b,title),inventar);/* EXT-02b M2 : le stock du Lager, ligne par ligne */
           const schon=new Set((b.mat||[]).map(m=>normName(m.name)).filter(Boolean));
           const neu=vs.filter(v=>!schon.has(normName(v.name)));
           return(<div className="kf-item blau" style={{marginTop:8}}>
@@ -15710,8 +15710,8 @@ function MaterialView({data,week,updateWeek,msgs,setMsgs,toast,account,dispoProf
               {/* La proposition se LIT sans droit ; la reprendre écrit dans le
                   plan, donc elle passe par la même porte que « + Material ».
                   Une porte à moitié fermée ne garde rien. */}
-              {kannMaterial&&neu.length>0&&<button className="btn-ghost sm" onClick={()=>{
-                mut(w=>{neu.forEach(v=>w.blocks[bi].mat.push({tag:0,artikelId:v.artikelId||"",
+              {kannMaterial&&neu.some(v=>!v.keinBestand)&&<button className="btn-ghost sm" onClick={()=>{
+                mut(w=>{neu.filter(v=>!v.keinBestand).forEach(v=>w.blocks[bi].mat.push({tag:0,artikelId:v.artikelId||"",
                   name:v.name,menge:String(v.menge),status:"",standort:""}));},0);
                 setBedarfBi(null);}}>{tt("alle übernehmen")}</button>}
             </div>
@@ -15720,7 +15720,7 @@ function MaterialView({data,week,updateWeek,msgs,setMsgs,toast,account,dispoProf
             {neu.map((v,i)=>(
               <div key={i} className="kf-item-z">
                 <span><b>{`${v.menge}×`}</b> {v.name}</span>{(()=>{const a=(mat.inventar||[]).find(x=>x.id===v.artikelId)||(mat.inventar||[]).find(x=>normName(x.name)===normName(v.name));return a?<LagerWarnung lager={artikelStand(a,mat.bewegungen).imLager} menge={v.menge} anker="mat.vorschlag.lager"/>:null;})()}
-                <span className="fns">{tt(v.quelle)}</span>
+                <span className="fns">{tt(v.quelle)}</span>{v.keinBestand&&<span className="wchip red">{tt("kein Bestand")}</span>}
                 <span className="grow" />
                 {kannMaterial&&<button className="linkbtn no-print" onClick={()=>mut(w=>{
                   w.blocks[bi].mat.push({tag:0,artikelId:v.artikelId||"",name:v.name,
@@ -15827,7 +15827,7 @@ function MaterialView({data,week,updateWeek,msgs,setMsgs,toast,account,dispoProf
     </div>
     <Sec anker="mat.inventar" n="📦" t={`INVENTAR — LAGERBESTAND (${inventar.length})`}
       sub="Alle Artikel des Lagers mit Bestand. Verfügbar = Gesamtbestand − aktuell auf Baustellen/bei Mitarbeitern − als defekt zurückgegeben (aus dem Verlauf, in Echtzeit). Defektes bleibt im Lager, zählt aber nicht als einsatzbereit. Fällt „Verfügbar“ unter den Mindestbestand, schlägt der Nachbestell-Radar an.">
-      <div className="kf-lt-akt no-print" style={{marginBottom:8}}>
+      <MatCodeWarnung inventar={inventar}/><div className="kf-lt-akt no-print" style={{marginBottom:8}}>
         {!invForm&&<button className="btn-addp" onClick={()=>setInvForm({name:"",kategorie:"sonstiges",gruppe:"Sonstiges",einheit:"Stück",bestand:"",mindest:"",preis:"",standort:"",notiz:"",lager:"baustelle",qrAnzahl:""})}>+ {tt("Artikel")}</button>}
         <div className="seg2" style={{marginLeft:"auto"}}>
           <button className={invLager==="alle"?"on":""} onClick={()=>setInvLager("alle")}>{tt("Alle")}</button>

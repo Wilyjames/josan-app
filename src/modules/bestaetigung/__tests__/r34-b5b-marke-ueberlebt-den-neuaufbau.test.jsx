@@ -7,6 +7,14 @@
 //  montage trouvait « vu » — la marque n'avait jamais été lue.
 //  RÈGLE : une marque montrée dans CETTE ouverture de l'app reste visible
 //  jusqu'à la fin de l'ouverture ; la suivante ne la remontre plus.
+//
+//  28.10.2026 · Koordinator (PR #24, EXT-02b B5) — RÈGLE REMPLACÉE : la marque
+//  reste, d'une ouverture à l'autre, jusqu'à « Verstanden » ; le montage
+//  n'écrit plus rien. `gesehenSchreiben` simulait l'écriture de l'effet de
+//  montage — cet effet n'existe plus : ① mesure donc directement qu'un montage
+//  n'écrit RIEN (plus strict), puis que le re-montage la montre toujours.
+//  ② est réécrit sur la règle nouvelle (« bleibt auch in der nächsten
+//  Öffnung, bis „Verstanden“ »). ③ inchangé.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -26,26 +34,32 @@ async function karte() {
   const { default: SchichtBestaetigung } = await import("../components/SchichtBestaetigung.jsx");
   const { uhrzeitMarke } = await import("../logic.js");
   const zeige = () => renderToStaticMarkup(createElement(SchichtBestaetigung, { e: E, status: ST, onAntwort: () => {}, busy: false }));
-  const gesehenSchreiben = () => store[uhrzeitMarke(ST, E).schluessel] = "1";   // ce que l'effet du montage écrit
-  return { zeige, gesehenSchreiben };
+  const { uhrzeitMarkeQuittieren } = await import("../logic.js");
+  const verstanden = () => uhrzeitMarkeQuittieren(uhrzeitMarke(ST, E));   // 28.10 : le SEUL geste qui écrit
+  return { zeige, verstanden };
 }
 
 describe("R34 · B5′ — la marque survit aux re-montages d'une même ouverture", () => {
   it("connexion fraîche : premier montage, puis re-montage — la marque reste", async () => {
     vi.resetModules();
-    const { zeige, gesehenSchreiben } = await karte();
+    const { zeige } = await karte();
     expect(zeige()).toContain(ANKER);
-    gesehenSchreiben();
+    expect(store, "28.10 : le montage n'écrit rien").toEqual({});
     expect(zeige(), "le second montage de la même ouverture").toContain(ANKER);
   });
 
-  it("l'ouverture suivante de l'app ne la remontre plus (ouvrir suffit)", async () => {
+  // 28.10.2026 · Koordinator (EXT-02b B5) : « ouvrir suffit » est remplacé.
+  it("bleibt auch in der nächsten Öffnung, bis „Verstanden“ (Koordinator 28.10, EXT-02b B5)", async () => {
     vi.resetModules();
-    const { zeige, gesehenSchreiben } = await karte();
-    zeige(); gesehenSchreiben();
+    const { zeige } = await karte();
+    zeige();
     vi.resetModules();
     const neu = await karte();
-    expect(neu.zeige()).not.toContain(ANKER);
+    expect(neu.zeige(), "l'ouverture suivante la montre encore").toContain(ANKER);
+    neu.verstanden();
+    vi.resetModules();
+    const danach = await karte();
+    expect(danach.zeige(), "après « Verstanden », plus jamais").not.toContain(ANKER);
   });
 
   it("un changement suivant (autre heure) se remontre", async () => {
