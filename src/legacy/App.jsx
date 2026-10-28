@@ -616,7 +616,7 @@ import { demoRolle as tutorialRolle } from "../lib/tutorial/welt.js";
 import TutorialAnstoss from "../modules/tutorial-integriert/TutorialAnstoss.jsx";
 // n°370 — les trois champs de PAIE ne vivent plus dans `app:stammdaten` :
 // les cinq lectures les re-fusionnent, les trois écritures les en séparent.
-import TarifFeld from "../components/TarifFeld.jsx"; import { LOHNSAETZE_KEY, stammdatenLesen, stammdatenSchreiben, lohnsaetzeMerken, gemerkteLohnsaetze, verschmelzen } from "../lib/lohnsaetze.js"; import { useSchreibWache } from "../modules/verwaltung/components/schreibWache.js"; // J-LOHN-BLOCK : l'écran des Stundenlöhne demande la garde de la porte (même ligne : App.jsx est cité par numéro de ligne)
+import SichtbarBlock from "../components/SichtbarBlock.jsx"; import TarifFeld from "../components/TarifFeld.jsx"; import { LOHNSAETZE_KEY, stammdatenLesen, stammdatenSchreiben, lohnsaetzeMerken, gemerkteLohnsaetze, verschmelzen } from "../lib/lohnsaetze.js"; import { useSchreibWache } from "../modules/verwaltung/components/schreibWache.js"; // J-LOHN-BLOCK : l'écran des Stundenlöhne demande la garde de la porte (même ligne : App.jsx est cité par numéro de ligne)
 import { globalDemoStatus } from "../modules/demo/global.js";
 
 
@@ -14107,7 +14107,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
         <button className="btn-ghost sm" onClick={()=>{setAlleZ(x=>!x);setZOffen(null);}}>
           ± {alleZ?tt("Zusätze einklappen"):tt("Zusätze aller Mitarbeiter einstellen")}</button>
       </div>
-      <div className="table-scroll tarif-matrix"><table className="tbl loehne">
+      <SichtbarBlock key={q?"mit":"ohne"} hoehe="62vh" sofort={!!q||!!(satzZiel&&satzZiel.name)}><div className="table-scroll tarif-matrix"><table className="tbl loehne">{/* EXT-08b : la table se pose quand la page l approche (racine = la fenetre) ; deep-link et recherche : tout de suite ; impression : tout */}
         <thead><tr><th>{tt("Mitarbeiter")}</th>
           <th title={tt("Vertragsart — Monatsstunden; Überschuss/Fehl geht in das AZK")}>{tt("Vertrag")}</th>
           <th className="r" title={tt("Lohnsteuerklasse 1–6")}>{tt("StKl.")}</th>
@@ -14197,7 +14197,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
                 {...spur(`zu|${m.id}|${code}`,"funktions_zusatz_geaendert",{mitarbeiter:m.name,funktion:f,einheit:"EUR/h"})}
                 onChange={e=>setMaZusatz(m.id,code,e.target.value)}/></td>);})}
           </tr>}
-          </SichtbarZeilen>);})}</tbody></table></div></Sec>
+          </SichtbarZeilen>);})}</tbody></table></div></SichtbarBlock></Sec>
     {/* R22 · A10 (03.09.2026) — la table du dessus se dessine en parcourant
         `sd.mitarbeiter` : ce qui n'a plus de porteur n'y a JAMAIS de ligne.
         Voici les lignes qu'elle ne peut pas montrer, et le bouton qui manquait. */}
@@ -14273,7 +14273,7 @@ function LohnSaetzeView(props){return(<div>
       dans le même fichier, et une ligne de routage non touchée est une ligne
       qui ne peut pas entrer en conflit.
       ============================================================ */}
-  <KonditionenGueltigAb sd={props.data.stammdaten} drole={props.drole} toast={props.toast}/></div>);}
+  <SichtbarBlock hoehe={320}><KonditionenGueltigAb sd={props.data.stammdaten} drole={props.drole} toast={props.toast}/></SichtbarBlock></div>);} // EXT-08b : en bas de page, chargé quand la page l approche (le morceau et state:lohnkonditionen ne retardent plus l ouverture)
 
 // ---------- LEISTUNGSNACHWEISE (Sakra lädt hoch · LN-Management prüft) ----------
 // 30.09.2026 · E3 (update 11) — LA SECONDE ÉCRITURE DE `lnKey` EST PARTIE.
