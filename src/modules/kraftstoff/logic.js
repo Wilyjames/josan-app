@@ -1483,7 +1483,7 @@ export function tankbelegeLeitstand({ anfragen = [], zuordnung = {}, kaesten = [
       herkunft: herkunftText(z),
       autoKey: auto ? auto.key : (vorschlag ? vorschlag.baustelleKey : null), autoBaustelle: auto ? auto.baustelle : (vorschlag ? vorschlag.baustelle || "" : ""),
       datum: anfrageZeitpunkt(a),   // R3.4 K2 : le jour de la Schicht, pas celui du dépôt
-      automatisch: status === "manuell" && !!z && z.modus === "automatisch",   // R3.4 K3 : rangée sans geste humain (dépôt qui reprend les Baustellen de la demande)
+      automatisch: status === "manuell" && !!z && (z.modus === "automatisch" || z.automatisch === true),   // R3.4 K3 : rangée sans geste humain (dépôt qui reprend les Baustellen de la demande) ; EXT-02b K3 : et la reconnaissance de la machine, une fois libérée — la source reste la machine
       status, baustelleKey, baustelle,
       createdAt: b.createdAt || a.createdAt || "",
     });
