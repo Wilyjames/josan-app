@@ -162,3 +162,37 @@ export function lohnDateiname(art, porte, monat, erstellt = null) {
       throw new Error(`lohnDateiname: unbekannte Export-Porte "${porte}"`);
   }
 }
+
+// ============================================================
+//  28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid) — DEZIMALKOMMA UND CRLF
+//  IN DEN LOHN-, BÜRO- UND DATEV-DATEIEN.
+//
+//  Mesuré sur VT2609 : les fichiers de paie écrivaient « 2732.56 » et des fins
+//  de ligne LF. Un Excel allemand lit « 2732.56 » comme du TEXTE (la colonne
+//  ne s'additionne plus) et « 1.50 » comme une DATE ; DATEV attend la virgule.
+//  Une seule règle pour tous les fichiers de paie, appliquée à leur sortie :
+//  un champ NON entre guillemets qui est un nombre décimal (« -12.50 »,
+//  « +3.00 ») prend la virgule ; les textes entre guillemets ne bougent pas ;
+//  chaque ligne finit par CRLF. Les colonnes, leur ordre et les montants ne
+//  changent pas — seule l'écriture du séparateur décimal change.
+// ============================================================
+const DEZIMAL = /^[+-]?\d+\.\d+$/;
+function felderMitQuote(zeile) {
+  const out = []; let cur = ""; let q = false;
+  for (let i = 0; i < zeile.length; i++) {
+    const c = zeile[i];
+    if (c === '"') { if (q && zeile[i + 1] === '"') { cur += '""'; i++; continue; } q = !q; cur += c; continue; }
+    if (c === ";" && !q) { out.push(cur); cur = ""; continue; }
+    cur += c;
+  }
+  out.push(cur);
+  return out;
+}
+/** Le texte d'un CSV de paie (« ; », LF ou CRLF) → décimales à virgule, fins de ligne CRLF. */
+export function csvDeutsch(text) {
+  const s = String(text == null ? "" : text).replace(/\r\n/g, "\n");
+  const ende = s.endsWith("\n");
+  const zeilen = (ende ? s.slice(0, -1) : s).split("\n")
+    .map((z) => felderMitQuote(z).map((f) => (DEZIMAL.test(f) ? f.replace(".", ",") : f)).join(";"));
+  return zeilen.join("\r\n") + (ende ? "\r\n" : "");
+}

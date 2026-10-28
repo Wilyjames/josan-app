@@ -17,7 +17,7 @@ import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
 import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
-import { buildGeld } from "../../../lib/geld.js"; import { mindestAusGeld } from "../../lohn/logic.js";
+import { buildGeld } from "../../../lib/geld.js";
 // n°108 : les Nachträge GENEHMIGT remontent chez le Statistiker — le pont.
 import { projekteRepository, PROJEKTE_QK } from "../../projekte/repository.js";
 import { clean, euro, prozent } from "../../../lib/format.js";
@@ -34,7 +34,7 @@ import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon, lohnkostenAblegen } fr
 // du Leistungszeitraum passent par la porte, pas par un geste d'écran.
 import { monatsWache, statistikRepository } from "../repository.js";
 import {
-  PERIODEN, datevLohnZeilenAusGeld, periodeLabel, periodenKey, periodenTitel, inPeriode,
+  PERIODEN, datevLohnZiel, periodeLabel, periodenKey, periodenTitel, inPeriode,
   // S76, bord (3) : la periode choisie se souvient (sessionStorage).
   periodeLesen, periodeSchreiben,
   zuordnungStatusInfo, kostenZuordnungListe, kostenPositionLabel,
@@ -73,7 +73,7 @@ import { herkunftText } from "../../../lib/herkunft.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { normFin, isRegStorno, registerNummern } from "../../../lib/geld.js";
 import {
-  datevLohnCsv, csvDownload,
+  csvDownload,
 } from "../../../lib/export/datev.js"; import { buchungsstapelExtf, extfSaetze } from "../../../lib/export/datevBuchungsstapel.js"; import DatevEinstellungen from "./DatevEinstellungen.jsx";   // EXT-06b · X1
 
 // « Erstellt von » (639) : traçabilité de l'auteur + horodatage sur les exports.
@@ -1182,24 +1182,24 @@ export function RentabilitaetTab({ ctx, goto }) {
   const lohnJePerson = siehtLohnJePerson(ctx.drole);   // W4 → hatRecht('sonder.verdienst_je_person')
   const datevLohn = () => {
     if (!lohnJePerson) return;
-    try {
-      const G = buildGeld(ctx.data, normFin(ctx.fin), { fuelwk: ctx.fuelwk || {}, rechnreg: ctx.rechnreg, ist: ctx.ist });
-      // EXT-06 · E06-1 : les lignes portent la Personalnummer (statistik/logic.js).
-      // Avant le 28.10, la boucle vivait ici et bâtissait `{ name, stunden,
-      // brutto }` sans numéro : le fichier sortait la colonne vide pour les
-      // quinze hommes du monde VT2609. Le calcul des montants est celui
-      // d'avant, déplacé tel quel hors du JSX pour être testable
-      // (src/__tests__/ext06). Les sept lignes de ce commentaire tiennent le
-      // fichier à sa longueur : le registre des liens (lauf4/liens) cite
-      // les lignes d'en dessous par leur numéro.
-      const rows = datevLohnZeilenAusGeld(G, (ctx.data && ctx.data.stammdaten) || {},
-        { imZeitraum: inP, mindest: mindestAusGeld(G, { imZeitraum: inP }).jeName });
-      if (!rows.length) { ctx.toast && ctx.toast(tt("Keine Lohn-Daten im Zeitraum.")); return; }
-      const g = periodeGrenzen();
-      csvDownload(datevLohnCsv(rows, { von: g.von, bis: g.bis }), `DATEV_Lohn_${res.ankerKey}.csv`);
-      ctx.toast && ctx.toast("✓ " + tt("DATEV-Lohn exportiert") + " (" + rows.length + ")");
-    } catch { ctx.toast && ctx.toast(tt("Export fehlgeschlagen"), "err"); }
+    // 28.10.2026 · EXT-06b · E06-3 (Inhaber-Entscheid, Koordinator #23) — UN SEUL DATEV-LOHN.
+    // Ce bouton calculait SA propre paie (le moteur d'argent), sans les absences payées : deux
+    // fichiers « DATEV_Lohn » pour le même mois, à deux Brutto différents (VT2609, Andrei
+    // Popescu, décembre : 3 832,00 € ici contre 5 012,80 € au Lohn-Monat). Il n'en fabrique
+    // plus aucun : il OUVRE Lohn › Monat sur le mois affiché, là où vit l'unique export
+    // (`csvDatev`, avec Freigabe, Abzüge et Abschluss). Hors période « Monat », il ne devine
+    // aucun mois : il le dit (`datevLohnZiel`, statistik/logic.js).
+    const ziel = datevLohnZiel(periode, periodeGrenzen().von);
+    if (!ziel) {
+      ctx.toast && ctx.toast(tt("DATEV Lohn gibt es je Monat — bitte oben die Periode „Monat“ wählen."), "warn");
+      return;
+    }
+    if (typeof goto === "function") goto(ziel.view, { tab: ziel.tab, monat: ziel.monat });
   };
+  // (EXT-06b : ligne laissée pour garder le fichier à sa longueur — registre lauf4/liens)
+  // (EXT-06b : ligne laissée pour garder le fichier à sa longueur — registre lauf4/liens)
+  // (EXT-06b : ligne laissée pour garder le fichier à sa longueur — registre lauf4/liens)
+  // (EXT-06b : ligne laissée pour garder le fichier à sa longueur — registre lauf4/liens)
   const datevBuchungen = () => {
     try {
       const fin2 = normFin(ctx.fin);
@@ -1248,13 +1248,13 @@ export function RentabilitaetTab({ ctx, goto }) {
             <button className="btn" onClick={pdf} title={tt("Premium-PDF (Navy/Gold, Kopf & Logo)")}>{tt("PDF")}</button>
             <button className="btn" onClick={excel} title={tt("Premium-Excel mit Summenformeln")}>{tt("Excel")}</button>
             <button className="btn" onClick={csv}>{tt("CSV")}</button>
-            <button className="btn" onClick={datevBuchungen} title={tt("DATEV Buchungsstapel (EXTF) — Umsätze & Kosten für den Steuerberater")}>{tt("DATEV Buchungen")}</button>
+            <button className="btn" onClick={datevBuchungen} title={tt("DATEV Buchungsstapel (EXTF) — Umsätze & Kosten für den Steuerberater")}>{tt("DATEV Buchungsstapel (FiBu)")}</button>
             {/* 11.09.2026 (audit de l'app, banc audit-sprache-schluessel) — « Récap »
                 est un mot FRANÇAIS dans une infobulle allemande. Une clef i18n EST
                 le texte allemand : c'est donc « Récap » que lisait le Statistiker.
                 Le mot de la maison pour la même chose est « Übersicht », employé
                 partout ailleurs. */}
-            {lohnJePerson && <button className="btn" onClick={datevLohn} title={tt("DATEV Lohn-Übersicht je Mitarbeiter (Stunden & Bruttolohn)")}>{tt("DATEV Lohn")}</button>}
+            {lohnJePerson && <button className="btn" onClick={datevLohn} disabled={periode !== "monat"} title={periode === "monat" ? tt("Öffnet Lohn › Monat für diesen Monat — dort entsteht die einzige DATEV-Lohn-Datei") : tt("DATEV Lohn gibt es je Monat — bitte oben die Periode „Monat“ wählen.")}>{tt("DATEV Lohn → Lohn-Monat")}</button>}
           </div>
         </div>
         <div className="sec-b">

@@ -1,3 +1,4 @@
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  05.09.2026 · SZENARIO S52 — « Rückzahlung, Lohnart 2000 und der
 //  geschlossene Monat » (docs/AUTOPILOT/SZENARIEN-100-TERRAIN.md).
@@ -140,9 +141,9 @@ describe("S52 · deux retenues a l'ecran, UNE ligne 2000 au DATEV (decision 2)",
 
   it("⑧ le CSV DATEV porte le total fondu, pas les deux montants separes", () => {
     const csv = csvDatev(lauf(KRAFTSTOFF()), SD, null);
-    expect(csv, "decision 2 : la somme, sous une seule Lohnart 2000").toContain("-28.37");
-    expect(csv).not.toContain("-12.57");
-    expect(csv).not.toContain("-15.80");
+    expect(csv, "decision 2 : la somme, sous une seule Lohnart 2000").toContain("-28,37");
+    expect(csv).not.toContain("-12,57");
+    expect(csv).not.toContain("-15,80");
   });
 
   it("⑨ le detail voyage sur la ligne du mois — l'ecran lit la meme chose", () => {

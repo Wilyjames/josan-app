@@ -1,3 +1,4 @@
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  06.09.2026 · CONFIRMATION KONF2 — ELEMENT S52
 //  « Rückzahlung, Lohnart 2000 und der geschlossene Monat »
@@ -115,9 +116,9 @@ describe("KONF2 · S52 — la colonne Abzüge porte les deux motifs, le DATEV un
     expect(lignes[0].betrag).toBe(-139.37);
     expect(lignes[0].bezeichnung).toBe("Abzuege (Vorschuss/Kraftstoff)");
     const csv = csvDatev(lauf(), SD, null);
-    expect(csv).toContain("-139.37");
-    expect(csv, "les deux montants ne se dispersent pas dans le fichier").not.toContain("-111.00");
-    expect(csv).not.toContain("-28.37");
+    expect(csv).toContain("-139,37");
+    expect(csv, "les deux montants ne se dispersent pas dans le fichier").not.toContain("-111,00");
+    expect(csv).not.toContain("-28,37");
   });
 
   it("④ le motif d'un Vorschuss vient de la porte de la COUPE, pas de la DEMANDE", () => {

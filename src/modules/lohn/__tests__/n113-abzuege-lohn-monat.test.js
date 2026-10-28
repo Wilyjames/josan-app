@@ -1,3 +1,4 @@
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  13.08 · DÉFAUT n°113 — LE MOIS DE PAIE S'ARRÊTAIT AU BRUTTO.
 //
@@ -123,16 +124,16 @@ describe("n°113 · ce qui a été coupé du mois se retrouve dans le mois", () 
 describe("n°113 bis · les cinq sorties disent la même chose", () => {
   it("⑨ le CSV du mois porte les colonnes Abzuege et Auszahlung", () => {
     const csv = csvMonat(lauf(), { mitarbeiter: [] });
-    expect(csv.split("\n")[0]).toContain("Brutto;Abzuege;Auszahlung");
-    const ligne = csv.split("\n").find((l) => l.includes("FINALTEST-MA-01"));
-    expect(ligne, "450,12 retenus").toContain("450.12");
-    expect(ligne, "et le reste dû, en négatif").toContain("-116.84");
+    expect(csv.split(/\r?\n/)[0]).toContain("Brutto;Abzuege;Auszahlung");
+    const ligne = csv.split(/\r?\n/).find((l) => l.includes("FINALTEST-MA-01"));
+    expect(ligne, "450,12 retenus").toContain("450,12");
+    expect(ligne, "et le reste dû, en négatif").toContain("-116,84");
   });
 
   it("⑩ le CSV se boucle aussi à la ligne Summe", () => {
     const somme = csvMonat(lauf(), { mitarbeiter: [] })
-      .split("\n").find((l) => l.includes("Summe"));
-    expect(somme).toContain("450.12");
+      .split(/\r?\n/).find((l) => l.includes("Summe"));
+    expect(somme).toContain("450,12");
   });
 
   // 06.09.2026 · S52 / DÉCISION 2 — LE n°113 EST REMIS DANS SA FORME.
@@ -151,10 +152,10 @@ describe("n°113 bis · les cinq sorties disent la même chose", () => {
     expect(zs[0].betrag, "un montant RETIRÉ est négatif").toBe(-450.12);
     expect(zs[0].bezeichnung).toBe("Abzuege (Vorschuss/Kraftstoff)");
     const csv = csvDatev(lauf(), { mitarbeiter: [] });
-    expect(csv, "sans cette ligne, le Steuerberater fait virer le brut entier").toContain("-450.12");
+    expect(csv, "sans cette ligne, le Steuerberater fait virer le brut entier").toContain("-450,12");
     // …et les trois décisions ne se dispersent PAS dans le fichier comptable.
-    expect(csv).not.toContain("-150.00");
-    expect(csv).not.toContain("-300.00");
+    expect(csv).not.toContain("-150,00");
+    expect(csv).not.toContain("-300,00");
   });
 
   it("⑫ aucune ligne DATEV pour qui n'a rien à rendre — pas de zéros à relire", () => {
@@ -167,8 +168,8 @@ describe("n°113 bis · les cinq sorties disent la même chose", () => {
     // Un appelant qui oublierait `mitAbzuegen` obtient un fichier cohérent
     // — jamais une colonne « Auszahlung » vide qu'on lirait comme un zéro dû.
     const csv = csvMonat(RES, { mitarbeiter: [] });
-    const ligne = csv.split("\n").find((l) => l.includes("FINALTEST-MA-01"));
-    expect(ligne).toContain("333.28;0.00;333.28");
+    const ligne = csv.split(/\r?\n/).find((l) => l.includes("FINALTEST-MA-01"));
+    expect(ligne).toContain("333,28;0,00;333,28");
   });
 
   it("⑭ un mois sans retenue du tout laisse chaque ligne intacte", () => {

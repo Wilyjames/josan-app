@@ -1,3 +1,4 @@
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  Wortlaut n°143 (09.08) — LE BÜRO EST UNE PAIE À PART ENTIÈRE.
 //
@@ -74,8 +75,8 @@ describe("① l'homme de bureau pur atteint enfin le Steuerberater", () => {
   it("le CSV porte l'en-tête du DATEV chantier — le comptable lit les deux pareil", () => {
     const csv = bueroCsvDatev(lohn, sd, "2026-08");
     const chantier = csvDatev(berechneLohnMonat({ einsaetze: [], sd, konfig: {}, monat: "2026-08" }), sd, null);
-    expect(csv.split("\n")[0]).toBe(chantier.split("\n")[0]);
-    expect(csv).toMatch(/P-100;Sabine Büro;1;2026-08;1010;Bürolohn;16\.00;320\.00/);
+    expect(csv.split(/\r?\n/)[0]).toBe(chantier.split(/\r?\n/)[0]);
+    expect(csv).toMatch(/P-100;Sabine Büro;1;2026-08;1010;Bürolohn;16,00;320,00/);
   });
 });
 

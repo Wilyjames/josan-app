@@ -21,13 +21,14 @@
 import { describe, it, expect, beforeAll, afterEach, vi } from "vitest";
 import { mondeMitLohn, MONATE } from "../vt2609/welt/messung.js";
 import { DATENSATZ } from "../vt2609/welt/welt.js";
-import { csvDatev, datevZeilen, mindestAusGeld } from "../../modules/lohn/logic.js";
-import { datevLohnCsv, csvDownload } from "../../lib/export/datev.js";
-import { datevLohnZeilenAusGeld } from "../../modules/statistik/logic.js";
-import { monthKey } from "../../lib/dates.js";
+import { csvDatev, datevZeilen } from "../../modules/lohn/logic.js";
+import { csvDownload } from "../../lib/export/datev.js";
+import { datevLohnZiel } from "../../modules/statistik/logic.js";
 import { readFileSync } from "node:fs";
 
-const cent = (x) => Math.round((+x || 0) * 100);
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid) : le fichier écrit Dezimalkomma + CRLF — `cent` lit
+// la virgule, la découpe accepte CRLF ; les zusicherungen ne changent pas.
+const cent = (x) => Math.round((+String(x ?? 0).replace(",", ".") || 0) * 100);
 let W;
 beforeAll(async () => { W = await mondeMitLohn(); }, 300000);
 
@@ -53,7 +54,7 @@ describe("① DATEV Lohn-Monat — Summe je MA = Lohn-Monat-Brutto (VT2609)", ()
     const pnr = new Map(DATENSATZ.mitarbeiter.map((m) => [W.sd.mitarbeiter.find((x) => x.id === m.id).name,
       W.sd.mitarbeiter.find((x) => x.id === m.id).personalnr]));
     for (const m of MONATE) {
-      const [kopf, ...zeilen] = csvDatev(W.monat[m], W.sd, null).trim().split("\n");
+      const [kopf, ...zeilen] = csvDatev(W.monat[m], W.sd, null).trim().split(/\r?\n/);
       expect(kopf.split(";").slice(0, 8)).toEqual(["Personalnummer", "Name", "Steuerklasse", "Monat", "Lohnart", "Bezeichnung", "Stunden", "Betrag"]);
       const breite = kopf.split(";").length;
       const je = {};
@@ -70,45 +71,29 @@ describe("① DATEV Lohn-Monat — Summe je MA = Lohn-Monat-Brutto (VT2609)", ()
   });
 });
 
-describe("② E06-1 · DATEV-Lohn de la Statistik — la Personalnummer n'est plus vide", () => {
-  for (const m of ["2026-11", "2026-12"]) {
-    it(`${m} : une ligne par homme, Personalnummer = celle du Lohn-Monat, montants en virgule`, () => {
-      const imZeitraum = (d) => !!d && monthKey(d) === m;
-      const mindest = mindestAusGeld(W.geld, { imZeitraum }).jeName;
-      const rows = datevLohnZeilenAusGeld(W.geld, W.sd, { imZeitraum, mindest });
-      expect(rows).toHaveLength(15);
-      const lohnPnr = new Map(datevZeilen(W.monat[m], W.sd).map((z) => [z.name, z.personalnr]));
-      for (const r of rows) {
-        expect(r.personalnummer).toBeTruthy();
-        expect([r.name, r.personalnummer]).toEqual([r.name, lohnPnr.get(r.name)]);
-      }
-      const [kopf, ...zeilen] = datevLohnCsv(rows, { von: `${m}-01`, bis: `${m}-28` }).split("\r\n");
-      expect(kopf).toBe("Personalnummer;Name;Zeitraum von;Zeitraum bis;Stunden;Bruttolohn");
-      for (const z of zeilen) {
-        const f = z.split(";");
-        expect(f).toHaveLength(6);
-        expect(f[0]).toMatch(/^P-VT2609-M\d\d$/);
-        expect(f[4]).toMatch(/^\d+,\d\d$/);
-        expect(f[5]).toMatch(/^\d+,\d\d$/);
-      }
-    });
-  }
-
-  it("le bouton « DATEV-Lohn » de la Statistik passe par cette porte, plus par des lignes bâties en ligne", () => {
-    const jsx = readFileSync(new URL("../../modules/statistik/components/StatistikBereich.jsx", import.meta.url), "utf8");
-    expect(jsx).toMatch(/const rows = datevLohnZeilenAusGeld\(G,/);
-    expect(jsx).not.toMatch(/perName\[n\] = \{ name: n, stunden: 0, brutto: 0 \}/);
+// 28.10.2026 · EXT-06b · E06-3 (Inhaber-Entscheid, Koordinator #23) — le bloc ② d'origine
+// (E06-1 : la Personalnummer du DATEV-Lohn de la STATISTIK) tenait un fichier qui n'existe plus :
+// la Statistik ne fabrique plus de DATEV-Lohn, elle ouvre le Lohn-Monat. Sa mesure — le Brutto
+// de la Statistik valait le Lohn-Monat MOINS les absences payées — est justement ce qui a fondé
+// la décision. Le bloc garde le même rôle : un seul DATEV-Lohn, et le bouton y mène.
+describe("② E06-3 · un seul DATEV-Lohn : le bouton de la Statistik ouvre le Lohn-Monat", () => {
+  it("période Monat : la cible est Lohn › Monat, sur le mois affiché", () => {
+    expect(datevLohnZiel("monat", "2026-12-01")).toEqual({ view: "lohnauto", tab: "monat", monat: "2026-12" });
   });
-
-  it("le Brutto de la Statistik = Grundlohn + Zuschläge + Aufstockung du Lohn-Monat (la part que le moteur d'argent connaît)", () => {
-    // Mesure qui fonde la FRAGE E06-3 : l'écart restant est EXACTEMENT
-    // l'argent des absences payées (`katBetrag`), que ce fichier ignore.
-    for (const m of MONATE) {
-      const imZeitraum = (d) => !!d && monthKey(d) === m;
-      const rows = datevLohnZeilenAusGeld(W.geld, W.sd, { imZeitraum, mindest: mindestAusGeld(W.geld, { imZeitraum }).jeName });
-      const je = new Map(rows.map((r) => [r.name, cent(r.brutto)]));
-      for (const A of W.monat[m].rows) expect([m, A.name, je.get(A.name)]).toEqual([m, A.name, cent(A.brutto) - cent(A.katBetrag)]);
-    }
+  it("hors période Monat : aucun mois deviné", () => {
+    for (const p of ["tag", "woche", "jahr"]) expect(datevLohnZiel(p, "2026-12-01"), p).toBeNull();
+    expect(datevLohnZiel("monat", "")).toBeNull();
+  });
+  it("le bouton ne fabrique plus de fichier : il appelle goto, et il est gesperrt hors Monat", () => {
+    const jsx = readFileSync(new URL("../../modules/statistik/components/StatistikBereich.jsx", import.meta.url), "utf8");
+    const i = jsx.indexOf("const datevLohn = () => {");
+    const body = jsx.slice(i, jsx.indexOf("const datevBuchungen = () => {"));
+    expect(body).toMatch(/datevLohnZiel\(periode, periodeGrenzen\(\)\.von\)/);
+    expect(body).toMatch(/goto\(ziel\.view, \{ tab: ziel\.tab, monat: ziel\.monat \}\)/);
+    expect(body).not.toMatch(/csvDownload|datevLohnCsv|buildGeld/);
+    expect(jsx).toMatch(/onClick=\{datevLohn\} disabled=\{periode !== "monat"\}/);
+    expect(jsx).toContain('{tt("DATEV Lohn → Lohn-Monat")}');
+    expect(jsx).toContain('{tt("DATEV Buchungsstapel (FiBu)")}');
   });
 });
 

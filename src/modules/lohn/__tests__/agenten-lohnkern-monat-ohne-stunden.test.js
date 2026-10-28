@@ -1,3 +1,4 @@
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  AGENT LOHNKERN · 03.09.2026 — LE MOIS SANS HEURES N'AVAIT PAS DE LIGNE
 //  OÙ POSER CE QU'ON LUI COUPAIT.
@@ -99,17 +100,17 @@ describe("LOHNKERN · le mois sans heures et la coupe qui le traverse", () => {
   });
 
   it("Q11 · le CSV du mois écrit la ligne — 0,00 € de brut, −300,00 € versés", () => {
-    const l = csvMonat(monat(), SD, null).split("\n").find((z) => z.includes(MA));
+    const l = csvMonat(monat(), SD, null).split(/\r?\n/).find((z) => z.includes(MA));
     expect(l, "aucune ligne pour Max au CSV du mois").toBeTruthy();
     const f = l.split(";");
     // Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;
     // AbwesenheitBezahlt;Brutto;Abzuege;Auszahlung;Rundung;…
     expect(f[1], "la Steuerklasse se retrouve par le nom").toBe("1");
     expect(f[2]).toBe("0");
-    expect(f[3]).toBe("0.00");
-    expect(f[7]).toBe("0.00");
-    expect(f[8]).toBe("300.00");
-    expect(f[9]).toBe("-300.00");
+    expect(f[3]).toBe("0,00");
+    expect(f[7]).toBe("0,00");
+    expect(f[8]).toBe("300,00");
+    expect(f[9]).toBe("-300,00");
   });
 
   it("Q11 · le DATEV porte la Lohnart 2000 à −300,00 € et AUCUNE ligne 1000", () => {
