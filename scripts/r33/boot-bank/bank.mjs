@@ -349,6 +349,10 @@ if (WAECHTER) {
   const ausn = ergebnisse.reduce((a, e) => a + (e.ausnahmen || []).length, 0);
   console.log(`Benannte Ausnahmen (src/lib/leseAufrufe.js, innerhalb ihrer Obergrenze): ${ausn}`);
   for (const e of ergebnisse) for (const a of e.ausnahmen || []) console.log(`  ${e.rolle} | ${a}`);
+  // R3.5.1 (RETEST B7) : `--kaskade` — offene Kaskaden : Öffnen = 0 Schreibungen der Reprise (auch nicht als benannte Ausnahme beim Boot).
+  if (flag("kaskade")) { const K = /state:kaskade_journal|state:baustelle_delete_audit|baustellen_loeschlauf|baustelle_tabellen_loeschen|divergenz_/;
+    const n = ergebnisse.reduce((a, e) => a + [...(e.versuche || []), ...(e.ausnahmen || [])].filter((x) => K.test(x)).length, 0);
+    console.log(`KASKADE — Schreibversuche der Reprise ohne Geste: ${n}`); if (n > 0) { console.error("KASKADE ROT: die Reprise schreibt beim Öffnen."); process.exit(3); } }
   if (summe > 0) { console.error("WÄCHTER ROT: eine Ansicht schreibt beim Öffnen."); process.exit(1); }
   console.log("WÄCHTER GRÜN: 0 Schreibversuche.");
 }
