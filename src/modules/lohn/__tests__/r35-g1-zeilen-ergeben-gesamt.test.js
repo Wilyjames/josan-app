@@ -8,6 +8,14 @@
 //  Brutto du Lohn-Monat. La ligne Grundlohn ne porte que les Einsätze ;
 //  chaque catégorie payée porte son euro. Fixtures inventées (monde e2b :
 //  Urlaub, Zusatz de fonction, Zuschlag de nuit/dimanche, Mindest).
+//
+//  28.10.2026 · train-r35 (Komposition G1, Koordinator (A)) : 3.4 a résolu le
+//  même constat autrement (Écran G1, `ecran-g1-urlaub-nicht-doppelt`) et part
+//  en Prod d'abord ; Prod ne doit pas sauter entre 3.4 et 3.5. La ligne
+//  Grundlohn porte donc TOUTES les heures payées (`n.lohnkosten.grundlohn`), et
+//  la ligne d'une catégorie payée dit « im Grundlohn », sans euro. L'INVARIANT
+//  DUR ne change pas : Σ lignes = Lohnkosten-Std. + Zulagen = Gesamt = Brutto.
+//  `grundlohnZeile` (ci-dessous ①②) n'est plus lu ni par l'écran ni par le PDF.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -58,10 +66,14 @@ describe("R35 G1 — invariant : Σ lignes = Gesamt = Brutto du Lohn-Monat (chaq
         expect(s.gesamt, "Σ lignes + Mindest + VMA versé = « Lohnkosten-Gesamt »").toBe(R2(n.lohnkosten.gesamt));
         const row = res.rows.find((r) => r.name === ma.name);
         expect(R2(n.lohnkosten.gesamt), "Gesamt = Brutto du Lohn-Monat").toBe(R2(row ? row.brutto : 0));
-        // la ligne Grundlohn imprimée ne contient pas les heures des catégories payées
+        // 28.10.2026 · train-r35 (Komposition G1) : la ligne Grundlohn imprimée porte toutes les
+        // heures payées ; chaque catégorie payée y renvoie (« im Grundlohn », sans euro) — une fois.
         const gz = d.lohnkosten.zeilen.find((z) => z.label === "Grundlohn");
-        const katBezahlt = Object.values(n.lohnkosten.kategorien).filter((x) => x.bezahlt).reduce((a, x) => a + x.stunden, 0);
-        expect(gz.total).toBe(R2(n.lohnkosten.grundlohn.stunden - katBezahlt));
+        expect([gz.total, gz.summe]).toEqual([n.lohnkosten.grundlohn.stunden, n.lohnkosten.grundlohn.summe]);
+        const bezahlt = ["up", "krank", "urlaub", "feiertag", "buero"].filter((id) => { const x = n.lohnkosten.kategorien[id]; return x && x.bezahlt && x.summe; });
+        const imGrundlohn = d.lohnkosten.zeilen.filter((z) => z.imGrundlohn);
+        expect(imGrundlohn).toHaveLength(bezahlt.length);
+        expect(imGrundlohn.every((z) => z.summe == null)).toBe(true);
       });
     }
   }
@@ -70,15 +82,18 @@ describe("R35 G1 — invariant : Σ lignes = Gesamt = Brutto du Lohn-Monat (chaq
       kategorien: KATEGORIEN_A.filter((k) => k.datum.slice(0, 7) === "2026-10") });
     expect(n.lohnkosten.kategorien.urlaub.bezahlt).toBe(true);
     expect(n.lohnkosten.kategorien.urlaub.summe).toBeGreaterThan(0);
+    expect(nachweisVorlageDaten(n).lohnkosten.zeilen.filter((z) => z.imGrundlohn).length).toBeGreaterThan(0);
   });
 });
 
 describe("R35 G1 — l'écran imprime la MÊME ligne que le PDF", () => {
-  it("NachweisTab lit la ligne Grundlohn par grundlohnZeile, comme nachweisVorlage", () => {
+  it("NachweisTab lit la ligne Grundlohn comme nachweisVorlage : `n.lohnkosten.grundlohn` (28.10.2026 · train-r35, Komposition G1)", () => {
     const tab = readFileSync(new URL("../components/NachweisTab.jsx", import.meta.url), "utf8");
     const vorlage = readFileSync(new URL("../nachweisVorlage.js", import.meta.url), "utf8");
-    expect(tab).toMatch(/\{fh\(grundlohnZeile\(n\.lohnkosten\)\.stunden\)\}/);
-    expect(tab).toMatch(/\{euro\(grundlohnZeile\(n\.lohnkosten\)\.summe\)\}/);
-    expect(vorlage).toMatch(/const gz = grundlohnZeile\(n\.lohnkosten\);/);
+    expect(tab).toMatch(/\{fh\(n\.lohnkosten\.grundlohn\.stunden\)\}/);
+    expect(tab).toMatch(/\{euro\(n\.lohnkosten\.grundlohn\.summe\)\}/);
+    expect(vorlage).toMatch(/lz\.push\(\{ label: "Grundlohn", total: n\.lohnkosten\.grundlohn\.stunden,/);
+    expect(tab + vorlage, "une seule représentation, celle de 3.4").not.toContain("grundlohnZeile");
+    expect(tab).toContain('tt("im Grundlohn")');
   });
 });

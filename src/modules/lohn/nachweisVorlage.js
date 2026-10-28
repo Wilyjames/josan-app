@@ -29,7 +29,7 @@
 //      porte une ligne PAR version (taux · heures · €). Le damier, lui,
 //      ne gagne aucune case.
 // ============================================================
-import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN } from "../../lib/funktionen.js"; import { grundlohnZeile } from "./nachweisGrundzeile.js";
+import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN } from "../../lib/funktionen.js";
 import { tt } from "../../i18n.js"; import { tageOhneIstzeit } from "./components/IstzeitFehltHinweis.jsx"; // T5 #13 : la MEME question que l'ecran (456df84a0), posee une fois — pose EN FIN DE LIGNE, ce fichier est cite par numero de ligne
 
 /** 05.09.2026 · BEFUND LNS-005 — L'ÉTIQUETTE DE LA LIGNE VMA DU PANNEAU.
@@ -171,8 +171,8 @@ export function nachweisVorlageDaten(n) {
 
   // ---------- 4. Le panneau Lohnkosten ----------
   const lz = [];
-  const gz = grundlohnZeile(n.lohnkosten);   // R35 G1 : la ligne ne porte que les Einsätze — les catégories payées ont la leur
-  lz.push({ label: "Grundlohn", total: gz.stunden, menge: gz.satz, summe: gz.summe,
+  lz.push({ label: "Grundlohn", total: n.lohnkosten.grundlohn.stunden,
+    menge: n.lohnkosten.grundlohn.satz, summe: n.lohnkosten.grundlohn.summe,
     farbe: VORLAGE_FARBEN.grundlohn });
   for (const f of FUNKTIONS_KATALOG) {
     const x = n.lohnkosten.funktionen[f.code] || { stunden: 0, zusatz: 0, summe: 0 };
