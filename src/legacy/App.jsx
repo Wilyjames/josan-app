@@ -18260,7 +18260,7 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
       </Sec>}
   </div>);
 }
-function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drole,onZiel=null,hinweise,toast,qualis,setQualis,clearWeeks,importSharePoint,demoOn,setDemoMode,updateWeek,mitarbeiterUmbenennen}){
+export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drole,onZiel=null,hinweise,toast,qualis,setQualis,clearWeeks,importSharePoint,demoOn,setDemoMode,updateWeek,mitarbeiterUmbenennen}){
   const sd=data.stammdaten;
   // 09.10.2026 : « dans la liste des Mitarbeiter on doit pouvoir faire la
   // recherche ». Le nom vit dans un champ de saisie, que Strg+F ne lit pas.
@@ -18401,7 +18401,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
   //  sans être passé par `schreibRechteFehler` — décocher la dernière rôle d'un
   //  domaine est refusé et DIT, au lieu de retomber en silence sur le standard.
   // ------------------------------------------------------------
-  const schreibRechte=(sd&&sd.schreibrechte)||null;
+  const schreibRechte=(sd&&sd.schreibrechte)||null; const importDarf=darfSchreiben("plan",drole,schreibRechte)||darfSchreiben("verwaltung",drole,schreibRechte);   // r35 Q4 : le lecteur (QM, Teamleiter) ne reçoit pas un import qui ne peut qu échouer
   // 05.09.2026 · S19 — LA LIGNE DE VERLAUF NE DISAIT QUE LA CLE TECHNIQUE.
   // `ref:bereich` (la chaine « lohn_abzuege ») : `bezugText` ne deplie
   // `details` que lorsque `ref` porte un IDENTIFIANT NU (n°136), donc le
@@ -18938,8 +18938,8 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
       {demoOn&&<div className="hint" style={{marginTop:8,color:C.prim,fontWeight:700}}>{tt("🎭 Demo-Modus ist aktiv.")}</div>}</Sec>}
     <Sec n="⇄" t="EXCEL · EXPORT / IMPORT · APP-WEITERGABE">
       <div className="rowbtns"><button className="btn-dark" onClick={onExport}>{I.excel}<span>{tt("Excel exportieren")}</span></button>
-        <button className="btn-ghost" onClick={onImport}>{tt("Excel importieren")}</button>
-        {importSharePoint&&<button className="btn-ghost" onClick={importSharePoint}>{tt("☁ SharePoint importieren")}</button>}
+        {importDarf&&<button className="btn-ghost" onClick={onImport}>{tt("Excel importieren")}</button>}{!importDarf&&<span className="fns" data-testid="stamm-import-nur-schreiber" style={{color:C.amber,alignSelf:"center"}}>· {tt("Import: nur mit Schreibrecht für die Einsatztabelle oder die Stammdaten.")}</span>}
+        {importSharePoint&&importDarf&&<button className="btn-ghost" onClick={importSharePoint}>{tt("☁ SharePoint importieren")}</button>}
         {/* 04.09.2026, ronde ABC — LE GESTE LE PLUS DESTRUCTEUR DE LA MAISON
             N'AVAIT AUCUNE GARDE DE RÔLE. `clearWeeks` efface TOUTES les
             semaines et toute la cascade des chantiers (Material/QR, Rückgaben,

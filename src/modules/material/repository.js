@@ -802,21 +802,7 @@ const kv = {
     const gleicherRuf = clientRequestId
       && S.inventar.find((x) => x && x.clientRequestId === clientRequestId);
     if (gleicherRuf) return gleicherRuf;
-    // r35 M1 (27.10.2026) — LE CODE DE L'ÉTIQUETTE EST UNIQUE. Il dérive de
-    // l'id (`matArtikelCode`) : une id frappée ici qui tomberait sur un code
-    // déjà porté est refrappée ; une id APPORTÉE par l'appelant (import,
-    // Stammdaten) qui le ferait est REFUSÉE en le nommant. Une modification ne
-    // change pas l'id, donc pas le code : les doublons d'avant restent
-    // modifiables (rapport : scripts/material-code-dubletten.mjs).
-    let neueId = artikel.id || uid();
-    for (let i = 0; !alt && !artikel.id && i < 5 && matCodeVergebenFehler({ id: neueId }, S.inventar); i++) neueId = uid();
-    // `altbestand` : la reprise d'un inventaire EXISTANT (le monde VT2609 des
-    // bancs, une restauration) porte ses ids telles qu'elles sont — une
-    // collision qui existe déjà n'est pas créée par la reprise. L'écran ne
-    // pose jamais ce drapeau ; le serveur juge de son côté (trg_18).
-    const codeFehler = !alt && !(_o.altbestand || _a.altbestand) ? matCodeVergebenFehler({ id: neueId }, S.inventar) : "";
-    if (codeFehler) throw new Error(codeFehler);
-    const neu = alt ? { ...alt, ...felder } : { id: neueId, ...felder, clientRequestId, createdAt: new Date().toISOString() };
+    const neu = alt ? { ...alt, ...felder } : { id: artikelIdMitEindeutigemCode(artikel, S.inventar, !!(_o.altbestand || _a.altbestand)), ...felder, clientRequestId, createdAt: new Date().toISOString() };   // r35 M1 : le code de l'étiquette est unique (fin du fichier)
     await sSet(MATERIAL_KEY, {
       ...S,
       inventar: alt ? S.inventar.map((a) => (a.id === neu.id ? neu : a)) : [...S.inventar, neu],
@@ -3064,4 +3050,25 @@ function ohneUnberuehrtenKatalog(v) {
 }
 function sSet(key, wert, ...rest) {
   return sSetRoh(key, key === MATERIAL_KEY ? ohneUnberuehrtenKatalog(wert) : wert, ...rest);
+}
+
+// ============================================================
+//  r35 M1 (27.10.2026) — LE CODE DE L'ÉTIQUETTE EST UNIQUE. Il dérive de
+//  l'id (`matArtikelCode`) : une id frappée ici qui tomberait sur un code
+//  déjà porté est refrappée ; une id APPORTÉE par l'appelant (import,
+//  Stammdaten) qui le ferait est REFUSÉE en le nommant. Une modification ne
+//  change pas l'id, donc pas le code : les doublons d'avant restent
+//  modifiables (rapport : scripts/material-code-dubletten.mjs).
+//  `altbestand` : la reprise d'un inventaire EXISTANT (le monde VT2609 des
+//  bancs, une restauration) porte ses ids telles qu'elles sont — une
+//  collision qui existe déjà n'est pas créée par la reprise. L'écran ne
+//  pose jamais ce drapeau ; le serveur juge de son côté (trg_18).
+//  En fin de fichier : ce fichier est cité par ligne (LAUF 4, kontrollen ⑦).
+// ============================================================
+function artikelIdMitEindeutigemCode(artikel, inventar, altbestand) {
+  let neueId = artikel.id || uid();
+  for (let i = 0; !artikel.id && i < 5 && matCodeVergebenFehler({ id: neueId }, inventar); i++) neueId = uid();
+  const codeFehler = altbestand ? "" : matCodeVergebenFehler({ id: neueId }, inventar);
+  if (codeFehler) throw new Error(codeFehler);
+  return neueId;
 }

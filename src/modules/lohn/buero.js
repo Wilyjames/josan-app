@@ -746,17 +746,7 @@ const _roh = {
     if (!DEMO && istTeamModus()
       && !eintraege.some((e) => String(e.datum || "").slice(0, 7) === monat)) {
       throw new Error(`${tt("Büro-Monat")} ${monat} ${tt("hat keine Einträge — nichts zu schließen.")}`);
-    }
-    // r35 W3 (27.10.2026, Écran-Tester ; décision de la coordination) —
-    // LE MOIS NE SE FERME PLUS EN SILENCE SUR DES HEURES QUE PERSONNE N'A JUGÉES.
-    // Mesuré : Burak Şahin, 07.10., 5,25 h restait « offen » dans un Büro-Monat
-    // fermé — la photo ne la comptait pas (`bueroLohnMonat` ne compte que le
-    // validé), sans un mot. Comme sur la Baustelle : le Prüfassistent de
-    // l'écran BLOQUE (BueroTab : « Monat schließen » désarmé, motif et compte),
-    // et la porte, si on la passe quand même, ÉCRIT ce qui restait ouvert
-    // (`offenBeimAbschluss`, au verrou et au Verlauf) — l'écran le montre
-    // ensuite : « offen nach Abschluss — Korrektur im Folgemonat ».
-    const offenBeimAbschluss = bueroOffeneEintraege(eintraege, monat).length;
+    } const offenBeimAbschluss = bueroOffeneEintraege(eintraege, monat).length;   // r35 W3 : ce qui reste non jugé s'écrit au verrou (voir bueroOffeneEintraege, fin du fichier)
     // 03.09.2026 (K-1675) : LE VERROU FIGE UNE VALEUR, PAS UN DRAPEAU. La
     // photo se prend ICI, au moment de fermer, avec le calcul FOI du bureau
     // (`bueroLohnMonat` — heures validées, Fixgehalt le cas échéant). Elle est
@@ -780,11 +770,9 @@ const _roh = {
       // celle d'un mois qu'on a justement rouvert pour le corriger.
       schnappschuss: foto,
       verlauf: [...((vorher && vorher.verlauf) || []),
-        { aktion: "geschlossen", akteur: akteur || "Lohnbüro", ts: jetzt, ...(offenBeimAbschluss ? { offen: offenBeimAbschluss } : {}) }],
-      ...(offenBeimAbschluss ? { offenBeimAbschluss } : {}),
+        { aktion: "geschlossen", akteur: akteur || "Lohnbüro", ts: jetzt, ...(offenBeimAbschluss ? { offen: offenBeimAbschluss } : {}) }], ...(offenBeimAbschluss ? { offenBeimAbschluss } : {}),
     };
-    if (!offenBeimAbschluss) delete rec.offenBeimAbschluss;   // r35 W3 : une pose propre n'hérite pas du compte d'avant
-    await sSet(BUERO_ABSCHLUSS_KEY, { ...alt, [monat]: rec });
+    if (!offenBeimAbschluss) delete rec.offenBeimAbschluss; await sSet(BUERO_ABSCHLUSS_KEY, { ...alt, [monat]: rec });   // r35 W3 : une pose propre n'hérite pas du compte d'avant
     // n°158 : la décision part au Verlauf AVEC ce qu'elle fige — un montant
     // gelé sans trace de sa valeur n'est pas vérifiable six mois plus tard.
     await logEreignis({ domaene: "lohn", aktion: "buero_monat_geschlossen", akteur: rec.von, ref: monat,
@@ -941,15 +929,6 @@ export function bueroMonat(eintraege, sd, monat) {
  *  les écritures VALIDÉES (geprueft). Modus « fix » : le salaire mensuel
  *  FIXE tombe tel quel (les heures restent affichées à titre de suivi) ;
  *  sinon : heures validées × Grundlohn individuel. */
-/** r35 W3 — les écritures d'un mois que personne n'a encore jugées
- *  (ni validées, ni rejetées : une écriture rejetée part à la corbeille). */
-export const BUERO_OFFEN_TEXT = "Einträge noch nicht geprüft — erst validieren oder ablehnen (Papierkorb), dann schließen.";
-export const BUERO_OFFEN_NACH_ABSCHLUSS = "offen nach Abschluss — Korrektur im Folgemonat";
-export function bueroOffeneEintraege(eintraege, monat) {
-  return (eintraege || []).filter((e) => e && !e.geloescht && !e.geprueft
-    && String(e.datum || "").slice(0, 7) === String(monat || ""));
-}
-
 export function bueroLohnMonat(eintraege, sd, monat, konfig = {}) {
   const je = {};
   for (const e of eintraege || []) {
@@ -1166,4 +1145,25 @@ export function bueroCsvDatev(lohn, sd, monat, vermerk = null) {
       esc(z.bezeichnung), z.stunden.toFixed(2), z.betrag.toFixed(2), vm].join(";") + "\n";
   }
   return out;
+}
+
+// ============================================================
+//  r35 W3 (27.10.2026, Écran-Tester ; décision de la coordination) —
+//  LE MOIS NE SE FERME PLUS EN SILENCE SUR DES HEURES QUE PERSONNE N'A JUGÉES.
+//  Mesuré : Burak Şahin, 07.10., 5,25 h restait « offen » dans un Büro-Monat
+//  fermé — la photo ne la comptait pas (`bueroLohnMonat` ne compte que le
+//  validé), sans un mot. Comme sur la Baustelle : le Prüfassistent de
+//  l'écran BLOQUE (BueroTab : « Monat schließen » désarmé, motif et compte),
+//  et la porte, si on la passe quand même, ÉCRIT ce qui restait ouvert
+//  (`offenBeimAbschluss`, au verrou et au Verlauf) — l'écran le montre
+//  ensuite : « offen nach Abschluss — Korrektur im Folgemonat ».
+//  En fin de fichier : ce fichier est cité par ligne (LAUF 4, kontrollen ⑦).
+// ============================================================
+/** Les écritures d'un mois que personne n'a encore jugées
+ *  (ni validées, ni rejetées : une écriture rejetée part à la corbeille). */
+export const BUERO_OFFEN_TEXT = "Einträge noch nicht geprüft — erst validieren oder ablehnen (Papierkorb), dann schließen.";
+export const BUERO_OFFEN_NACH_ABSCHLUSS = "offen nach Abschluss — Korrektur im Folgemonat";
+export function bueroOffeneEintraege(eintraege, monat) {
+  return (eintraege || []).filter((e) => e && !e.geloescht && !e.geprueft
+    && String(e.datum || "").slice(0, 7) === String(monat || ""));
 }

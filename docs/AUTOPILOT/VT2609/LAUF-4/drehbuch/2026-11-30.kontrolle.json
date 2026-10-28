@@ -5070,7 +5070,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/material/repository.js:858"
+      "clefQuelle": "src/modules/material/repository.js:844"
      },
      {
       "was": "état final",
@@ -5107,7 +5107,7 @@
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:858"
+      "clefQuelle": "src/modules/material/repository.js:844"
      },
      "endzustand": "la fiche porte les deux champs (mindest 5 et preis 900) ; la seconde écriture, rejouée sur l'état frais après la collision, relit la fiche du premier appel et n'en change que le prix"
     }
@@ -5413,7 +5413,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/material/repository.js:820"
+      "clefQuelle": "src/modules/material/repository.js:806"
      },
      {
       "was": "état final",
@@ -5450,7 +5450,7 @@
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:820"
+      "clefQuelle": "src/modules/material/repository.js:806"
      },
      "endzustand": "les deux fiches sont à l'inventaire ; la seconde écriture, rejouée sur l'état frais, ajoute la sienne à la liste du premier appel"
     }
@@ -5754,7 +5754,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/material/repository.js:1949"
+      "clefQuelle": "src/modules/material/repository.js:1935"
      },
      {
       "was": "état final",
@@ -5791,7 +5791,7 @@
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:1949"
+      "clefQuelle": "src/modules/material/repository.js:1935"
      },
      "endzustand": "la première décision gagne (akzeptiert, retour booké une seule fois) ; la seconde écriture, rejouée sur l'état frais, voit la Rückgabe déjà décidée et la rend sans rien écrire ; la révision passe par rueckgabeNeuEntscheiden"
     }
@@ -6183,7 +6183,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/material/repository.js:2101"
+      "clefQuelle": "src/modules/material/repository.js:2087"
      },
      {
       "was": "état final",
@@ -6220,7 +6220,7 @@
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:2101"
+      "clefQuelle": "src/modules/material/repository.js:2087"
      },
      "endzustand": "la Rückgabe est abgelehnt une seule fois, avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais, voit le statut déjà posé et rend la pièce sans rien écrire"
     }
@@ -6618,7 +6618,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/material/repository.js:1686"
+      "clefQuelle": "src/modules/material/repository.js:1672"
      },
      {
       "was": "état final",
@@ -6655,7 +6655,7 @@
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:1686"
+      "clefQuelle": "src/modules/material/repository.js:1672"
      },
      "endzustand": "les deux transferts sont au registre (quatre mouvements, deux transferId) ; la seconde écriture, rejouée sur l'état frais, ajoute ses deux mouvements à la liste du premier appel"
     }
@@ -6975,7 +6975,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/material/repository.js:1140"
+      "clefQuelle": "src/modules/material/repository.js:1126"
      },
      {
       "was": "état final",
@@ -7012,7 +7012,7 @@
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:1140"
+      "clefQuelle": "src/modules/material/repository.js:1126"
      },
      "endzustand": "la dernière décision gagne (abgelehnt) : le sidecar ne garde qu'une entrée par clé et le Verlauf porte les deux lignes (offen vers akzeptiert, akzeptiert vers abgelehnt) ; pour un Vorschlag ausgabe ou rueckgabe la première décision a déjà booké son mouvement et la seconde ne le retire pas"
     }
@@ -7711,7 +7711,7 @@
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "kosten"
     }
    ],
@@ -7725,7 +7725,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Qualitätsmanagement (sans le droit) tente befundRepository.aufgabeVerknuepfen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente befundRepository.aufgabeVerknuepfen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "defizit",
     "anker": [
@@ -8114,7 +8114,7 @@
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "kosten"
     }
    ],
@@ -8128,7 +8128,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Qualitätsmanagement (sans le droit) tente befundRepository.befundAbschliessen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente befundRepository.befundAbschliessen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "defizit",
     "anker": [
@@ -8459,7 +8459,7 @@
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "kosten"
     }
    ],
@@ -8473,7 +8473,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Qualitätsmanagement (sans le droit) tente befundRepository.befundAnlegen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente befundRepository.befundAnlegen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "defizit",
     "ankerVorschlag": [
@@ -8904,7 +8904,7 @@
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "kosten"
     }
    ],
@@ -8918,7 +8918,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Qualitätsmanagement (sans le droit) tente statistikRepository.zuordnungenEntscheiden : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente statistikRepository.zuordnungenEntscheiden : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "statzuord",
     "ankerVorschlag": [
@@ -9250,7 +9250,7 @@
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "kosten"
     }
    ],
@@ -9264,7 +9264,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Qualitätsmanagement (sans le droit) tente statistikRepository.zuordnungSetzen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente statistikRepository.zuordnungSetzen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "statzuord",
     "ankerVorschlag": [
@@ -30198,7 +30198,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/material/repository.js:1749"
+      "clefQuelle": "src/modules/material/repository.js:1735"
      },
      {
       "was": "état final",
@@ -30235,7 +30235,7 @@
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:1749"
+      "clefQuelle": "src/modules/material/repository.js:1735"
      },
      "endzustand": "l'Ausgabe est stornée une seule fois, avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit l'Ausgabe déjà storniert et la rend sans rien écrire"
     }
@@ -30629,7 +30629,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/material/repository.js:909"
+      "clefQuelle": "src/modules/material/repository.js:895"
      },
      {
       "was": "état final",
@@ -30666,7 +30666,7 @@
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:909"
+      "clefQuelle": "src/modules/material/repository.js:895"
      },
      "endzustand": "les deux articles sont supprimés ; la seconde écriture, rejouée sur l'état frais, filtre le sien dans l'inventaire déjà amputé du premier"
     }
@@ -32094,7 +32094,7 @@
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "kosten"
     }
    ],
@@ -32108,7 +32108,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Qualitätsmanagement (sans le droit) tente statistikRepository.zuordnungenZuruecksetzen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente statistikRepository.zuordnungenZuruecksetzen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "statzuord",
     "ankerVorschlag": [
@@ -35718,7 +35718,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/material/repository.js:2429"
+      "clefQuelle": "src/modules/material/repository.js:2415"
      },
      {
       "was": "état final",
@@ -35755,7 +35755,7 @@
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:2429"
+      "clefQuelle": "src/modules/material/repository.js:2415"
      },
      "endzustand": "l'Ausgabe est « auf Baustelle » une seule fois, la contre-écriture « storno » retirée une seule fois ; la seconde écriture, rejouée sur l'état frais, voit l'Ausgabe déjà libérée et la rend sans rien écrire"
     }

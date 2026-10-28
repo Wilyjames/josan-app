@@ -530,12 +530,12 @@ export const DISPO_ALLOW={
  //  demande a DISPO_ALLOW, un acte se demande a `darfSchreiben`, et les deux
  //  questions ne se repondent jamais l une par l autre.
  //
- //  CE QUI RESTE FERME, et pourquoi, pour que personne ne le rouvre par
- //  symetrie : `medizinisch` (clause 286 ⑨, le masque du medical s applique a
- //  lui), `diagnose` (exclusif a l Administrator), `stamm` (il porte le
- //  reglage des droits), et la paie. `lohnauto` et `loehne` sont dans sa
- //  liste depuis QM1 parce qu ils portent la REGLE de taux et non le salaire
- //  d une personne : rien ne change la.
+ //  CE QUI ETAIT FERME (medizinisch, diagnose, stamm, la paie) EST OUVERT EN
+ //  LECTURE depuis le 27.10.2026 — Inhaber : « QM sieht ALLE Menüs, aber nur
+ //  LESEND » (20261028030300_w4_qm_alles_lesend, la seule source : la matrice
+ //  role_permissions ; cette liste n en est que la copie quand elle n est pas
+ //  lue — r35 Q4, 28.10). Montants par personne et sante restent MASQUES
+ //  (projections RLS-Lesen) ; aucun `schreiben.*` de plus. `lohnauto`/`loehne` : la regle de taux.
  // ------------------------------------------------------------
  qm:["qmcockpit","postfach",...STATS_BASE.filter((v)=>v!=="postfach"),"projekte",
      "entscheidungen",
@@ -548,7 +548,7 @@ export const DISPO_ALLOW={
      // 08.10.2026 · clause 396 (lot Q6) : l Audit-Mappe, l outil que Wilfrid
      // lui donne pour « preparer un audit de la DB ». En fin de liste : son
      // atterrissage ne bouge pas.
-     "auditmappe","antr","abwesenheiten"]};  // §0 bis 23 h 20 (Wilfrid) : « acces au anfrage de tank et aux urlaub » — « fuel » y etait deja ; LECTURE seule (kraftstoff/tankbeleg_zuordnung/antraege/abwesenheit restent fermes)
+     "auditmappe","antr","abwesenheiten","cockpit","gfcockpit","koord","todosall","ziele","ueberwachung","finanzen","rentab","statzuord","statkosten","defizit","fzpostfach","matverfolgung","wa","unbest","lohn","lohnmonat","speicher","diagnose","stamm","urlaubverw","kosten","medizinisch","notation"]};  // r35 Q4 : die 24 Ansichten von 030300 (lesend, Inhaber 27.10), in der Reihenfolge der Matrix ;  // §0 bis 23 h 20 (Wilfrid) : « acces au anfrage de tank et aux urlaub » — « fuel » y etait deja ; LECTURE seule (kraftstoff/tankbeleg_zuordnung/antraege/abwesenheit restent fermes)
 
 // ------------------------------------------------------------
 //  R06 · « Le validateur des droits accepte des profils qui n'existent que

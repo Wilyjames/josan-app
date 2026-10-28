@@ -6940,12 +6940,12 @@
    ]
   },
   {
-   "id": "2026-11-26|statistiker|falscher-akteur|lohnExportRepository.hinterlegen#kontrolle",
+   "id": "2026-11-26|qm|falscher-akteur|lohnExportRepository.hinterlegen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T18:31",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lohnExportRepository.hinterlegen (src/modules/dateien/lohnexport.js:360)",
@@ -6966,8 +6966,8 @@
      "pruefsumme": "{somme FNV du CSV}-{longueur}",
      "summeQuelle": "inhalt"
     },
-    "akteur": "Jonas Reuter",
-    "drole": "statistiker",
+    "akteur": "Qualitätsmanagement",
+    "drole": "qm",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -6979,12 +6979,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Lohn-Export“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Export“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "lohnmonat",
      "anker": "lohn-export-datev",
      "ort": "Lohn-Monat › Export DATEV"
@@ -7001,9 +7001,9 @@
      "zeile": "src/modules/dateien/lohnexport.js:413",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Lohn-Export“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Export“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "lohn_export"
     }
    ],
@@ -7017,7 +7017,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente lohnExportRepository.hinterlegen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente lohnExportRepository.hinterlegen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
@@ -7038,7 +7038,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }
@@ -14255,12 +14255,12 @@
    ]
   },
   {
-   "id": "2026-11-26|statistiker|falscher-akteur|koordinationRepository.zielSpeichern#kontrolle",
+   "id": "2026-11-26|qm|falscher-akteur|koordinationRepository.zielSpeichern#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T19:03",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielSpeichern (src/modules/koordination/repository.js:1963)",
@@ -14284,12 +14284,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "ziele",
      "anker": "teamleiter-ziel-anlegen",
      "ort": "Ziele › ＋ Ziel anlegen"
@@ -14306,9 +14306,9 @@
      "zeile": "src/modules/koordination/repository.js:2008",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "ziele"
     }
    ],
@@ -14322,7 +14322,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente koordinationRepository.zielSpeichern : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente koordinationRepository.zielSpeichern : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "ziele",
     "ankerVorschlag": [
@@ -14339,7 +14339,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }
@@ -21099,7 +21099,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:bueroabschluss",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/lohn/buero.js:787"
+      "clefQuelle": "src/modules/lohn/buero.js:775"
      },
      {
       "was": "état final",
@@ -21138,7 +21138,7 @@
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:bueroabschluss",
-      "clefQuelle": "src/modules/lohn/buero.js:787"
+      "clefQuelle": "src/modules/lohn/buero.js:775"
      },
      "endzustand": "le mois est clos une seule fois, avec la photo du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit le mois déjà clos"
     }
@@ -22100,12 +22100,12 @@
    }
   },
   {
-   "id": "2026-11-26|statistiker|falscher-akteur|sonderfallRepository.setzen#kontrolle",
+   "id": "2026-11-26|qm|falscher-akteur|sonderfallRepository.setzen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T19:38",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#sonderfallRepository.setzen (src/modules/lohn/sonderfall.js:72)",
@@ -22116,7 +22116,7 @@
     "maId": "m01",
     "datum": "2026-11-26",
     "grund": "LAUF 4, essai : Kurzeinsatz vereinbart — Tag ohne 8-Stunden-Aufstockung",
-    "akteur": "Jonas Reuter",
+    "akteur": "Qualitätsmanagement",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -22128,12 +22128,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "lohnmonat",
      "anker": "lohn-monat-sonderfall",
      "ort": "Lohn-Monat › Mitarbeiter-Monat (détail du mois)"
@@ -22150,9 +22150,9 @@
      "zeile": "src/modules/lohn/sonderfall.js:144",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "lohn"
     }
    ],
@@ -22166,7 +22166,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente sonderfallRepository.setzen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente sonderfallRepository.setzen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
@@ -22180,7 +22180,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }
@@ -22659,7 +22659,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/material/repository.js:1027"
+      "clefQuelle": "src/modules/material/repository.js:1013"
      },
      {
       "was": "état final",
@@ -22696,7 +22696,7 @@
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:1027"
+      "clefQuelle": "src/modules/material/repository.js:1013"
      },
      "endzustand": "les deux Ausgaben sont au registre et le stock disponible a baissé de six ; la seconde écriture, rejouée sur l'état frais après la collision, relit les mouvements du premier appel et y ajoute le sien"
     }
@@ -23064,7 +23064,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/material/repository.js:1465"
+      "clefQuelle": "src/modules/material/repository.js:1451"
      },
      {
       "was": "état final",
@@ -23101,7 +23101,7 @@
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:1465"
+      "clefQuelle": "src/modules/material/repository.js:1451"
      },
      "endzustand": "un seul Fehlschlag, avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais, voit l'Ausgabe déjà fehlgeschlagen et la rend sans rien écrire"
     }
@@ -23766,7 +23766,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/material/repository.js:1805"
+      "clefQuelle": "src/modules/material/repository.js:1791"
      },
      {
       "was": "état final",
@@ -23803,7 +23803,7 @@
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:1805"
+      "clefQuelle": "src/modules/material/repository.js:1791"
      },
      "endzustand": "les deux catégories (werkzeug et atws) sont suivies pièce par pièce ; la seconde écriture, rejouée sur l'état frais, relit le réglage du premier appel et y ajoute le sien"
     }
@@ -24612,7 +24612,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/material/repository.js:2545"
+      "clefQuelle": "src/modules/material/repository.js:2531"
      },
      {
       "was": "état final",
@@ -24649,7 +24649,7 @@
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:2545"
+      "clefQuelle": "src/modules/material/repository.js:2531"
      },
      "endzustand": "le Verlust et le Schaden sont tous deux au registre ; la seconde écriture, rejouée sur l'état frais, relit l'inventaire et les mouvements du premier appel et y ajoute le sien"
     }
@@ -28626,7 +28626,7 @@
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "kosten"
     }
    ],
@@ -28640,7 +28640,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Qualitätsmanagement (sans le droit) tente statistikRepository.eigeneKostenSpeichern : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente statistikRepository.eigeneKostenSpeichern : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "statkosten",
     "ankerVorschlag": [
@@ -33559,12 +33559,12 @@
    }
   },
   {
-   "id": "2026-11-26|statistiker|falscher-akteur|verwaltungRepository.uebertragVerfallBuchen#kontrolle",
+   "id": "2026-11-26|qm|falscher-akteur|verwaltungRepository.uebertragVerfallBuchen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T20:30",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.uebertragVerfallBuchen (src/modules/verwaltung/repository.js:3548)",
@@ -33589,7 +33589,7 @@
      "Stefan Huber (1)",
      "Burak Şahin (1)"
     ],
-    "akteur": "Jonas Reuter",
+    "akteur": "Qualitätsmanagement",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -33601,12 +33601,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "urlaubverw",
      "anker": "urlaubverw",
      "ort": "Urlaub-Verwaltung (à l'ouverture de l'écran, sans bouton)"
@@ -33623,9 +33623,9 @@
      "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "verwaltung"
     }
    ],
@@ -33639,7 +33639,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente verwaltungRepository.uebertragVerfallBuchen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente verwaltungRepository.uebertragVerfallBuchen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "urlaubverw",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.uebertragVerfallBuchen : ansicht « urlaubverw », chemin « Urlaub-Verwaltung (à l'ouverture de l'écran, sans bouton) »"
@@ -33650,7 +33650,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }
@@ -33891,12 +33891,12 @@
    }
   },
   {
-   "id": "2026-11-26|statistiker|falscher-akteur|verwaltungRepository.urlaubJahrUebernehmen#kontrolle",
+   "id": "2026-11-26|qm|falscher-akteur|verwaltungRepository.urlaubJahrUebernehmen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T20:32",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubJahrUebernehmen (src/modules/verwaltung/repository.js:3532)",
@@ -33905,7 +33905,7 @@
    "eingabe": {
     "maId": "m03",
     "jahr": 2027,
-    "akteur": "Jonas Reuter",
+    "akteur": "Qualitätsmanagement",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -33917,12 +33917,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "urlaubverw",
      "anker": "urlaubverw",
      "ort": "Urlaub-Verwaltung (à l'ouverture d'un dossier, sans bouton)"
@@ -33939,9 +33939,9 @@
      "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "verwaltung"
     }
    ],
@@ -33955,7 +33955,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente verwaltungRepository.urlaubJahrUebernehmen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente verwaltungRepository.urlaubJahrUebernehmen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "urlaubverw",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubJahrUebernehmen : ansicht « urlaubverw », chemin « Urlaub-Verwaltung (à l'ouverture d'un dossier, sans bouton) »"
@@ -33966,7 +33966,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }
@@ -48312,7 +48312,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:bueroabschluss",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/lohn/buero.js:863"
+      "clefQuelle": "src/modules/lohn/buero.js:851"
      },
      {
       "was": "état final",
@@ -48351,7 +48351,7 @@
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:bueroabschluss",
-      "clefQuelle": "src/modules/lohn/buero.js:863"
+      "clefQuelle": "src/modules/lohn/buero.js:851"
      },
      "endzustand": "le mois est rouvert une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision, voit le mois déjà ouvert"
     }
@@ -49498,12 +49498,12 @@
    }
   },
   {
-   "id": "2026-11-26|statistiker|falscher-akteur|sonderfallRepository.aufheben#kontrolle",
+   "id": "2026-11-26|qm|falscher-akteur|sonderfallRepository.aufheben#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T21:47",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#sonderfallRepository.aufheben (src/modules/lohn/sonderfall.js:115)",
@@ -49513,7 +49513,7 @@
     "name": "Jonas Weber",
     "datum": "2026-11-26",
     "grund": "LAUF 4, essai : Sonderfall irrtümlich gesetzt",
-    "akteur": "Jonas Reuter",
+    "akteur": "Qualitätsmanagement",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -49525,12 +49525,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "lohnmonat",
      "anker": "lohn-monat-sonderfall",
      "ort": "Lohn-Monat › Mitarbeiter-Monat (détail du mois)"
@@ -49547,9 +49547,9 @@
      "zeile": "src/modules/lohn/sonderfall.js:144",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "lohn"
     }
    ],
@@ -49563,7 +49563,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente sonderfallRepository.aufheben : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente sonderfallRepository.aufheben : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
@@ -49577,7 +49577,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }
@@ -50180,7 +50180,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/material/repository.js:1217"
+      "clefQuelle": "src/modules/material/repository.js:1203"
      },
      {
       "was": "état final",
@@ -50217,7 +50217,7 @@
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:1217"
+      "clefQuelle": "src/modules/material/repository.js:1203"
      },
      "endzustand": "le tableau est vide et une seule ligne de remise à zéro est au journal ; la seconde écriture, rejouée sur l'état frais, trouve le tableau déjà vide et ne réécrit rien"
     }
@@ -50614,7 +50614,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/material/repository.js:1186"
+      "clefQuelle": "src/modules/material/repository.js:1172"
      },
      {
       "was": "état final",
@@ -50651,7 +50651,7 @@
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:1186"
+      "clefQuelle": "src/modules/material/repository.js:1172"
      },
      "endzustand": "les deux lignes sont supprimées du journal ; la seconde écriture, rejouée sur l'état frais, filtre la sienne dans la liste déjà amputée de la première"
     }
@@ -51047,7 +51047,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/material/repository.js:2210"
+      "clefQuelle": "src/modules/material/repository.js:2196"
      },
      {
       "was": "état final",
@@ -51084,7 +51084,7 @@
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:2210"
+      "clefQuelle": "src/modules/material/repository.js:2196"
      },
      "endzustand": "la Menge finale est 5, mengeVorher garde la première valeur (3), deux lignes bewegung_menge_korrigiert (3 vers 4, 4 vers 5) ; la seconde écriture, rejouée sur l'état frais, relit la Menge du premier onglet"
     }
@@ -51474,7 +51474,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/material/repository.js:1569"
+      "clefQuelle": "src/modules/material/repository.js:1555"
      },
      {
       "was": "état final",
@@ -51511,7 +51511,7 @@
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:1569"
+      "clefQuelle": "src/modules/material/repository.js:1555"
      },
      "endzustand": "l'Ausgabe est « unterwegs » une seule fois, la contre-écriture retirée une seule fois ; la seconde écriture, rejouée sur l'état frais, voit l'Ausgabe déjà libérée et la rend sans rien écrire"
     }
@@ -54282,7 +54282,7 @@
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "kosten"
     }
    ],
@@ -54296,7 +54296,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Qualitätsmanagement (sans le droit) tente statistikRepository.eigeneKostenLoeschen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente statistikRepository.eigeneKostenLoeschen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "statkosten",
     "ankerVorschlag": [
@@ -59837,7 +59837,7 @@
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "kosten"
     }
    ],
@@ -59851,7 +59851,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Qualitätsmanagement (sans le droit) tente statistikRepository.eigeneKostenWiederherstellen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente statistikRepository.eigeneKostenWiederherstellen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "statkosten",
     "ankerVorschlag": [

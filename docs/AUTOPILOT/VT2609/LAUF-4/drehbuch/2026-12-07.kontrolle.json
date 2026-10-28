@@ -7886,7 +7886,7 @@
      "filter": {
       "key": "eq.state:material"
      },
-     "quelle": "src/modules/material/repository.js:2692"
+     "quelle": "src/modules/material/repository.js:2678"
     }
    },
    "erwartet": {
@@ -9013,7 +9013,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/material/repository.js:2692"
+      "clefQuelle": "src/modules/material/repository.js:2678"
      },
      {
       "was": "état final",
@@ -9037,7 +9037,7 @@
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:2692"
+      "clefQuelle": "src/modules/material/repository.js:2678"
      },
      "endzustand": "les positions des deux hommes sont marquées austrittOffen, une cloche par homme (ids mat-austritt:m15 et mat-austritt:m05) ; la seconde écriture, rejouée sur l'état frais, marque les positions du second sans toucher à celles du premier"
     }
@@ -9091,7 +9091,7 @@
      "filter": {
       "key": "eq.state:material"
      },
-     "quelle": "src/modules/material/repository.js:2692"
+     "quelle": "src/modules/material/repository.js:2678"
     }
    },
    "erwartet": {
