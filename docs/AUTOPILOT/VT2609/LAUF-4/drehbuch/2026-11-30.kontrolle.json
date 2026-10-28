@@ -4826,9 +4826,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarFeld (src/modules/material/repository.js:2725)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarFeld (src/modules/material/repository.js:2739)",
    "tor": "materialRepository.inventarFeld",
-   "torOrt": "src/modules/material/repository.js:2725",
+   "torOrt": "src/modules/material/repository.js:2739",
    "eingabe": {
     "id": "vt2609-art-atws",
     "feld": "mindest",
@@ -4888,7 +4888,7 @@
      "porte": "materialRepository.inventarFeld",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -4896,7 +4896,7 @@
      "porte": "materialRepository.inventarFeld",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:841",
+     "zeile": "src/modules/material/repository.js:855",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -4906,7 +4906,7 @@
      "porte": "materialRepository.inventarFeld",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:832",
+     "zeile": "src/modules/material/repository.js:846",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec la même valeur, la porte réécrit la même valeur : l'état est identique (la valeur se pose, elle ne s'empile pas), mais une ligne artikel_geaendert de plus est écrite",
@@ -4916,7 +4916,7 @@
      "porte": "materialRepository.inventarFeld",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:853",
+     "zeile": "src/modules/material/repository.js:867",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "artikel_geaendert",
@@ -4971,9 +4971,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarFeld (src/modules/material/repository.js:2725)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarFeld (src/modules/material/repository.js:2739)",
    "tor": "materialRepository.inventarFeld",
-   "torOrt": "src/modules/material/repository.js:2725",
+   "torOrt": "src/modules/material/repository.js:2739",
    "eingabe": {
     "id": "vt2609-art-atws",
     "feld": "mindest",
@@ -5008,7 +5008,7 @@
      "porte": "materialRepository.inventarFeld",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Material“ nicht schreiben",
@@ -5052,9 +5052,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarFeld (src/modules/material/repository.js:2725)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarFeld (src/modules/material/repository.js:2739)",
    "tor": "materialRepository.inventarFeld",
-   "torOrt": "src/modules/material/repository.js:2725",
+   "torOrt": "src/modules/material/repository.js:2739",
    "eingabe": {
     "id": "vt2609-art-atws",
     "feld": "preis",
@@ -5070,7 +5070,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/material/repository.js:844"
+      "clefQuelle": "src/modules/material/repository.js:858"
      },
      {
       "was": "état final",
@@ -5100,14 +5100,14 @@
      "porte": "materialRepository.inventarFeld",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:844",
+     "zeile": "src/modules/material/repository.js:858",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:844"
+      "clefQuelle": "src/modules/material/repository.js:858"
      },
      "endzustand": "la fiche porte les deux champs (mindest 5 et preis 900) ; la seconde écriture, rejouée sur l'état frais après la collision, relit la fiche du premier appel et n'en change que le prix"
     }
@@ -5140,9 +5140,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarSpeichern (src/modules/material/repository.js:2724)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarSpeichern (src/modules/material/repository.js:2738)",
    "tor": "materialRepository.inventarSpeichern",
-   "torOrt": "src/modules/material/repository.js:2724",
+   "torOrt": "src/modules/material/repository.js:2738",
    "eingabe": {
     "name": "VT2609 Testartikel LAUF 4",
     "kategorie": "werkzeug",
@@ -5207,7 +5207,7 @@
      "porte": "materialRepository.inventarSpeichern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -5235,7 +5235,7 @@
      "porte": "materialRepository.inventarSpeichern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:820",
+     "zeile": "src/modules/material/repository.js:834",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "artikel_angelegt",
@@ -5297,9 +5297,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarSpeichern (src/modules/material/repository.js:2724)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarSpeichern (src/modules/material/repository.js:2738)",
    "tor": "materialRepository.inventarSpeichern",
-   "torOrt": "src/modules/material/repository.js:2724",
+   "torOrt": "src/modules/material/repository.js:2738",
    "eingabe": {
     "name": "VT2609 Testartikel LAUF 4",
     "kategorie": "werkzeug",
@@ -5339,7 +5339,7 @@
      "porte": "materialRepository.inventarSpeichern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Material“ nicht schreiben",
@@ -5390,9 +5390,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarSpeichern (src/modules/material/repository.js:2724)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarSpeichern (src/modules/material/repository.js:2738)",
    "tor": "materialRepository.inventarSpeichern",
-   "torOrt": "src/modules/material/repository.js:2724",
+   "torOrt": "src/modules/material/repository.js:2738",
    "eingabe": {
     "name": "VT2609 Testartikel LAUF 4 bis",
     "kategorie": "werkzeug",
@@ -5413,7 +5413,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/material/repository.js:806"
+      "clefQuelle": "src/modules/material/repository.js:820"
      },
      {
       "was": "état final",
@@ -5443,14 +5443,14 @@
      "porte": "materialRepository.inventarSpeichern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:806",
+     "zeile": "src/modules/material/repository.js:820",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:806"
+      "clefQuelle": "src/modules/material/repository.js:820"
      },
      "endzustand": "les deux fiches sont à l'inventaire ; la seconde écriture, rejouée sur l'état frais, ajoute la sienne à la liste du premier appel"
     }
@@ -5490,9 +5490,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEntscheiden (src/modules/material/repository.js:2792)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEntscheiden (src/modules/material/repository.js:2806)",
    "tor": "materialRepository.rueckgabeEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2792",
+   "torOrt": "src/modules/material/repository.js:2806",
    "eingabe": {
     "id": "{id de la Rückgabe en Prüfung de M03 (3 × VT2609 Absperrmaterial, B01)}",
     "status": "akzeptiert",
@@ -5554,7 +5554,7 @@
      "porte": "materialRepository.rueckgabeEntscheiden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -5562,7 +5562,7 @@
      "porte": "materialRepository.rueckgabeEntscheiden",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1871",
+     "zeile": "src/modules/material/repository.js:1885",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -5572,7 +5572,7 @@
      "porte": "materialRepository.rueckgabeEntscheiden",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1869",
+     "zeile": "src/modules/material/repository.js:1883",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une Rückgabe déjà décidée, la porte la rend telle quelle (« idempotent ») : pas de second mouvement de retour, pas de seconde ligne",
@@ -5582,7 +5582,7 @@
      "porte": "materialRepository.rueckgabeEntscheiden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1944",
+     "zeile": "src/modules/material/repository.js:1958",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "rueckgabe_freigegeben",
@@ -5592,7 +5592,7 @@
      "porte": "materialRepository.rueckgabeEntscheiden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1954",
+     "zeile": "src/modules/material/repository.js:1968",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -5646,9 +5646,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEntscheiden (src/modules/material/repository.js:2792)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEntscheiden (src/modules/material/repository.js:2806)",
    "tor": "materialRepository.rueckgabeEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2792",
+   "torOrt": "src/modules/material/repository.js:2806",
    "eingabe": {
     "id": "{id de la Rückgabe en Prüfung de M03 (3 × VT2609 Absperrmaterial, B01)}",
     "status": "akzeptiert",
@@ -5684,7 +5684,7 @@
      "porte": "materialRepository.rueckgabeEntscheiden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
@@ -5735,9 +5735,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEntscheiden (src/modules/material/repository.js:2792)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEntscheiden (src/modules/material/repository.js:2806)",
    "tor": "materialRepository.rueckgabeEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2792",
+   "torOrt": "src/modules/material/repository.js:2806",
    "eingabe": {
     "id": "{id de la Rückgabe}",
     "status": "abgelehnt",
@@ -5754,7 +5754,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/material/repository.js:1935"
+      "clefQuelle": "src/modules/material/repository.js:1949"
      },
      {
       "was": "état final",
@@ -5784,14 +5784,14 @@
      "porte": "materialRepository.rueckgabeEntscheiden",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1935",
+     "zeile": "src/modules/material/repository.js:1949",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:1935"
+      "clefQuelle": "src/modules/material/repository.js:1949"
      },
      "endzustand": "la première décision gagne (akzeptiert, retour booké une seule fois) ; la seconde écriture, rejouée sur l'état frais, voit la Rückgabe déjà décidée et la rend sans rien écrire ; la révision passe par rueckgabeNeuEntscheiden"
     }
@@ -5831,9 +5831,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeNeuEntscheiden (src/modules/material/repository.js:2774)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeNeuEntscheiden (src/modules/material/repository.js:2788)",
    "tor": "materialRepository.rueckgabeNeuEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2774",
+   "torOrt": "src/modules/material/repository.js:2788",
    "eingabe": {
     "id": "{id de la Rückgabe décidée akzeptiert}",
     "status": "abgelehnt",
@@ -5869,7 +5869,7 @@
      "porte": "materialRepository.rueckgabeNeuEntscheiden",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2012",
+     "zeile": "src/modules/material/repository.js:2026",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Der Grund der Aufhebung ist Pflicht",
@@ -5907,9 +5907,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeNeuEntscheiden (src/modules/material/repository.js:2774)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeNeuEntscheiden (src/modules/material/repository.js:2788)",
    "tor": "materialRepository.rueckgabeNeuEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2774",
+   "torOrt": "src/modules/material/repository.js:2788",
    "eingabe": {
     "id": "{id de la Rückgabe décidée akzeptiert}",
     "status": "abgelehnt",
@@ -5971,7 +5971,7 @@
      "porte": "materialRepository.rueckgabeNeuEntscheiden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -5979,7 +5979,7 @@
      "porte": "materialRepository.rueckgabeNeuEntscheiden",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2005",
+     "zeile": "src/modules/material/repository.js:2019",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -5989,7 +5989,7 @@
      "porte": "materialRepository.rueckgabeNeuEntscheiden",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1998",
+     "zeile": "src/modules/material/repository.js:2012",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "réviser vers le statut déjà posé ne réécrit rien et ne journalise rien (« idempotent, pas de trace pour un non-geste »)",
@@ -5999,7 +5999,7 @@
      "porte": "materialRepository.rueckgabeNeuEntscheiden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2089",
+     "zeile": "src/modules/material/repository.js:2103",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "rueckgabe_neu_entschieden",
@@ -6009,7 +6009,7 @@
      "porte": "materialRepository.rueckgabeNeuEntscheiden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2098",
+     "zeile": "src/modules/material/repository.js:2112",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -6076,9 +6076,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeNeuEntscheiden (src/modules/material/repository.js:2774)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeNeuEntscheiden (src/modules/material/repository.js:2788)",
    "tor": "materialRepository.rueckgabeNeuEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2774",
+   "torOrt": "src/modules/material/repository.js:2788",
    "eingabe": {
     "id": "{id de la Rückgabe décidée akzeptiert}",
     "status": "abgelehnt",
@@ -6114,7 +6114,7 @@
      "porte": "materialRepository.rueckgabeNeuEntscheiden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
@@ -6164,9 +6164,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeNeuEntscheiden (src/modules/material/repository.js:2774)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeNeuEntscheiden (src/modules/material/repository.js:2788)",
    "tor": "materialRepository.rueckgabeNeuEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2774",
+   "torOrt": "src/modules/material/repository.js:2788",
    "eingabe": {
     "id": "{id de la Rückgabe}",
     "status": "abgelehnt",
@@ -6183,7 +6183,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/material/repository.js:2087"
+      "clefQuelle": "src/modules/material/repository.js:2101"
      },
      {
       "was": "état final",
@@ -6213,14 +6213,14 @@
      "porte": "materialRepository.rueckgabeNeuEntscheiden",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2087",
+     "zeile": "src/modules/material/repository.js:2101",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:2087"
+      "clefQuelle": "src/modules/material/repository.js:2101"
      },
      "endzustand": "la Rückgabe est abgelehnt une seule fois, avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais, voit le statut déjà posé et rend la pièce sans rien écrire"
     }
@@ -6259,9 +6259,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.transferBuchen (src/modules/material/repository.js:2751)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.transferBuchen (src/modules/material/repository.js:2765)",
    "tor": "materialRepository.transferBuchen",
-   "torOrt": "src/modules/material/repository.js:2751",
+   "torOrt": "src/modules/material/repository.js:2765",
    "eingabe": {
     "artikelId": "vt2609-art-absperr",
     "vonBaustelle": "VT2609-B03 Karlsruhe",
@@ -6303,7 +6303,7 @@
      "porte": "materialRepository.transferBuchen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1618",
+     "zeile": "src/modules/material/repository.js:1632",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -6341,9 +6341,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.transferBuchen (src/modules/material/repository.js:2751)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.transferBuchen (src/modules/material/repository.js:2765)",
    "tor": "materialRepository.transferBuchen",
-   "torOrt": "src/modules/material/repository.js:2751",
+   "torOrt": "src/modules/material/repository.js:2765",
    "eingabe": {
     "artikelId": "vt2609-art-absperr",
     "vonBaustelle": "VT2609-B03 Karlsruhe",
@@ -6410,7 +6410,7 @@
      "porte": "materialRepository.transferBuchen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -6418,7 +6418,7 @@
      "porte": "materialRepository.transferBuchen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1615",
+     "zeile": "src/modules/material/repository.js:1629",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -6433,7 +6433,7 @@
      "porte": "materialRepository.transferBuchen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1612",
+     "zeile": "src/modules/material/repository.js:1626",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le plafond « draußen sur la Baustelle source » rend la répétition d'un transfert total impossible ; un transfert partiel répété est un second transfert réel, avec son propre transferId",
@@ -6443,7 +6443,7 @@
      "porte": "materialRepository.transferBuchen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1673",
+     "zeile": "src/modules/material/repository.js:1687",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "transfer",
@@ -6453,7 +6453,7 @@
      "porte": "materialRepository.transferBuchen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1684",
+     "zeile": "src/modules/material/repository.js:1698",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -6499,9 +6499,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.transferBuchen (src/modules/material/repository.js:2751)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.transferBuchen (src/modules/material/repository.js:2765)",
    "tor": "materialRepository.transferBuchen",
-   "torOrt": "src/modules/material/repository.js:2751",
+   "torOrt": "src/modules/material/repository.js:2765",
    "eingabe": {
     "artikelId": "vt2609-art-absperr",
     "vonBaustelle": "VT2609-B03 Karlsruhe",
@@ -6543,7 +6543,7 @@
      "porte": "materialRepository.transferBuchen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
@@ -6593,9 +6593,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.transferBuchen (src/modules/material/repository.js:2751)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.transferBuchen (src/modules/material/repository.js:2765)",
    "tor": "materialRepository.transferBuchen",
-   "torOrt": "src/modules/material/repository.js:2751",
+   "torOrt": "src/modules/material/repository.js:2765",
    "eingabe": {
     "artikelId": "vt2609-art-verbrauch",
     "vonBaustelle": "VT2609-B02 Mannheim",
@@ -6618,7 +6618,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/material/repository.js:1672"
+      "clefQuelle": "src/modules/material/repository.js:1686"
      },
      {
       "was": "état final",
@@ -6648,14 +6648,14 @@
      "porte": "materialRepository.transferBuchen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1672",
+     "zeile": "src/modules/material/repository.js:1686",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:1672"
+      "clefQuelle": "src/modules/material/repository.js:1686"
      },
      "endzustand": "les deux transferts sont au registre (quatre mouvements, deux transferId) ; la seconde écriture, rejouée sur l'état frais, ajoute ses deux mouvements à la liste du premier appel"
     }
@@ -6694,9 +6694,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.vorschlagEntscheiden (src/modules/material/repository.js:2763)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.vorschlagEntscheiden (src/modules/material/repository.js:2777)",
    "tor": "materialRepository.vorschlagEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2763",
+   "torOrt": "src/modules/material/repository.js:2777",
    "eingabe": {
     "vorschlag": {
      "key": "nachbestellen|vt2609-art-atws",
@@ -6764,7 +6764,7 @@
      "porte": "materialRepository.vorschlagEntscheiden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -6772,7 +6772,7 @@
      "porte": "materialRepository.vorschlagEntscheiden",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1076",
+     "zeile": "src/modules/material/repository.js:1090",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -6782,7 +6782,7 @@
      "porte": "materialRepository.vorschlagEntscheiden",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1132",
+     "zeile": "src/modules/material/repository.js:1146",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "attenduFehlt": "idempotenz"
@@ -6791,7 +6791,7 @@
      "porte": "materialRepository.vorschlagEntscheiden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1145",
+     "zeile": "src/modules/material/repository.js:1159",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "vorschlag_entschieden",
@@ -6801,7 +6801,7 @@
      "porte": "materialRepository.vorschlagEntscheiden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1154",
+     "zeile": "src/modules/material/repository.js:1168",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -6854,9 +6854,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.vorschlagEntscheiden (src/modules/material/repository.js:2763)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.vorschlagEntscheiden (src/modules/material/repository.js:2777)",
    "tor": "materialRepository.vorschlagEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2763",
+   "torOrt": "src/modules/material/repository.js:2777",
    "eingabe": {
     "vorschlag": {
      "key": "nachbestellen|vt2609-art-atws",
@@ -6899,7 +6899,7 @@
      "porte": "materialRepository.vorschlagEntscheiden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
@@ -6949,9 +6949,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.vorschlagEntscheiden (src/modules/material/repository.js:2763)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.vorschlagEntscheiden (src/modules/material/repository.js:2777)",
    "tor": "materialRepository.vorschlagEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2763",
+   "torOrt": "src/modules/material/repository.js:2777",
    "eingabe": {
     "vorschlag": {
      "key": "nachbestellen|vt2609-art-atws",
@@ -6975,7 +6975,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/material/repository.js:1126"
+      "clefQuelle": "src/modules/material/repository.js:1140"
      },
      {
       "was": "état final",
@@ -7005,14 +7005,14 @@
      "porte": "materialRepository.vorschlagEntscheiden",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1126",
+     "zeile": "src/modules/material/repository.js:1140",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:1126"
+      "clefQuelle": "src/modules/material/repository.js:1140"
      },
      "endzustand": "la dernière décision gagne (abgelehnt) : le sidecar ne garde qu'une entrée par clé et le Verlauf porte les deux lignes (offen vers akzeptiert, akzeptiert vers abgelehnt) ; pour un Vorschlag ausgabe ou rueckgabe la première décision a déjà booké son mouvement et la seconde ne le retire pas"
     }
@@ -23899,9 +23899,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.ausgabeStornieren (src/modules/material/repository.js:2758)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.ausgabeStornieren (src/modules/material/repository.js:2772)",
    "tor": "materialRepository.ausgabeStornieren",
-   "torOrt": "src/modules/material/repository.js:2758",
+   "torOrt": "src/modules/material/repository.js:2772",
    "eingabe": {
     "id": "{id de l'Ausgabe a08 : 3 × VT2609 Absperrmaterial → VT2609-B03 Karlsruhe, M08, 27.11}",
     "wer": "Tim Reuter",
@@ -23936,7 +23936,7 @@
      "porte": "materialRepository.ausgabeStornieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -23985,9 +23985,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungBuchen (src/modules/material/repository.js:2727)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungBuchen (src/modules/material/repository.js:2741)",
    "tor": "materialRepository.bewegungBuchen",
-   "torOrt": "src/modules/material/repository.js:2727",
+   "torOrt": "src/modules/material/repository.js:2741",
    "eingabe": {
     "artikelId": "vt2609-art-absperr",
     "typ": "ausgabe",
@@ -24029,7 +24029,7 @@
      "porte": "materialRepository.bewegungBuchen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -24081,9 +24081,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungenLeeren (src/modules/material/repository.js:2747)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungenLeeren (src/modules/material/repository.js:2761)",
    "tor": "materialRepository.bewegungenLeeren",
-   "torOrt": "src/modules/material/repository.js:2747",
+   "torOrt": "src/modules/material/repository.js:2761",
    "eingabe": {
     "wer": "Tim Reuter",
     "grund": "LAUF 4, essai : remise à zéro du tableau de bord Material",
@@ -24117,7 +24117,7 @@
      "porte": "materialRepository.bewegungenLeeren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -24166,9 +24166,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungLoeschen (src/modules/material/repository.js:2746)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungLoeschen (src/modules/material/repository.js:2760)",
    "tor": "materialRepository.bewegungLoeschen",
-   "torOrt": "src/modules/material/repository.js:2746",
+   "torOrt": "src/modules/material/repository.js:2760",
    "eingabe": {
     "id": "{id d'une Ausgabe saisie à tort le 26.11, rendue par materialRepository.bewegungBuchen}",
     "wer": "Tim Reuter",
@@ -24203,7 +24203,7 @@
      "porte": "materialRepository.bewegungLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -24253,9 +24253,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungMengeKorrigieren (src/modules/material/repository.js:2783)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungMengeKorrigieren (src/modules/material/repository.js:2797)",
    "tor": "materialRepository.bewegungMengeKorrigieren",
-   "torOrt": "src/modules/material/repository.js:2783",
+   "torOrt": "src/modules/material/repository.js:2797",
    "eingabe": {
     "id": "{id de l'Ausgabe a01 : 3 × VT2609 Absperrmaterial → VT2609-B01 Frankfurt, M03, 26.11}",
     "menge": 4,
@@ -24293,7 +24293,7 @@
      "porte": "materialRepository.bewegungMengeKorrigieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -24341,9 +24341,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagAufheben (src/modules/material/repository.js:2761)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagAufheben (src/modules/material/repository.js:2775)",
    "tor": "materialRepository.fehlschlagAufheben",
-   "torOrt": "src/modules/material/repository.js:2761",
+   "torOrt": "src/modules/material/repository.js:2775",
    "eingabe": {
     "id": "{id de l'Ausgabe a12 marquée fehlgeschlagen : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02}",
     "wer": "Tim Reuter",
@@ -24378,7 +24378,7 @@
      "porte": "materialRepository.fehlschlagAufheben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -24426,9 +24426,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagVerbuchen (src/modules/material/repository.js:2759)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagVerbuchen (src/modules/material/repository.js:2773)",
    "tor": "materialRepository.fehlschlagVerbuchen",
-   "torOrt": "src/modules/material/repository.js:2759",
+   "torOrt": "src/modules/material/repository.js:2773",
    "eingabe": {
     "id": "{id de l'Ausgabe a12 : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02, 26.11}",
     "wer": "Tim Reuter",
@@ -24463,7 +24463,7 @@
      "porte": "materialRepository.fehlschlagVerbuchen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -24511,9 +24511,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarFeld (src/modules/material/repository.js:2725)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarFeld (src/modules/material/repository.js:2739)",
    "tor": "materialRepository.inventarFeld",
-   "torOrt": "src/modules/material/repository.js:2725",
+   "torOrt": "src/modules/material/repository.js:2739",
    "eingabe": {
     "id": "vt2609-art-atws",
     "feld": "mindest",
@@ -24548,7 +24548,7 @@
      "porte": "materialRepository.inventarFeld",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -24590,9 +24590,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarLoeschen (src/modules/material/repository.js:2726)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarLoeschen (src/modules/material/repository.js:2740)",
    "tor": "materialRepository.inventarLoeschen",
-   "torOrt": "src/modules/material/repository.js:2726",
+   "torOrt": "src/modules/material/repository.js:2740",
    "eingabe": {
     "id": "{id de l'article de test créé par inventarSpeichern (jamais un article semé vt2609-art-*)}",
     "grund": "LAUF 4, essai : article de test supprimé",
@@ -24627,7 +24627,7 @@
      "porte": "materialRepository.inventarLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -24676,9 +24676,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarSpeichern (src/modules/material/repository.js:2724)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarSpeichern (src/modules/material/repository.js:2738)",
    "tor": "materialRepository.inventarSpeichern",
-   "torOrt": "src/modules/material/repository.js:2724",
+   "torOrt": "src/modules/material/repository.js:2738",
    "eingabe": {
     "name": "VT2609 Testartikel LAUF 4",
     "kategorie": "werkzeug",
@@ -24718,7 +24718,7 @@
      "porte": "materialRepository.inventarSpeichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -24767,9 +24767,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.nichtErhaltenMelden (src/modules/material/repository.js:2740)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.nichtErhaltenMelden (src/modules/material/repository.js:2754)",
    "tor": "materialRepository.nichtErhaltenMelden",
-   "torOrt": "src/modules/material/repository.js:2740",
+   "torOrt": "src/modules/material/repository.js:2754",
    "eingabe": {
     "weekTag": "23.11-29.11.26",
     "block": 0,
@@ -24812,7 +24812,7 @@
      "porte": "materialRepository.nichtErhaltenMelden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -24857,9 +24857,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.nichtErhaltenZuruecknehmen (src/modules/material/repository.js:2741)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.nichtErhaltenZuruecknehmen (src/modules/material/repository.js:2755)",
    "tor": "materialRepository.nichtErhaltenZuruecknehmen",
-   "torOrt": "src/modules/material/repository.js:2741",
+   "torOrt": "src/modules/material/repository.js:2755",
    "eingabe": {
     "id": "{id du signalement posé par nichtErhaltenMelden}",
     "grund": "LAUF 4, essai : méprise, l'équipement était là",
@@ -24888,7 +24888,7 @@
      "porte": "materialRepository.nichtErhaltenZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -24928,9 +24928,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.qrEinzelKategorieSetzen (src/modules/material/repository.js:2762)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.qrEinzelKategorieSetzen (src/modules/material/repository.js:2776)",
    "tor": "materialRepository.qrEinzelKategorieSetzen",
-   "torOrt": "src/modules/material/repository.js:2762",
+   "torOrt": "src/modules/material/repository.js:2776",
    "eingabe": {
     "kategorie": "werkzeug",
     "aktiv": true,
@@ -24965,7 +24965,7 @@
      "porte": "materialRepository.qrEinzelKategorieSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -25013,9 +25013,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEinreichen (src/modules/material/repository.js:2765)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEinreichen (src/modules/material/repository.js:2779)",
    "tor": "materialRepository.rueckgabeEinreichen",
-   "torOrt": "src/modules/material/repository.js:2765",
+   "torOrt": "src/modules/material/repository.js:2779",
    "eingabe": {
     "artikelId": "vt2609-art-absperr",
     "baustelle": "VT2609-B01 Frankfurt",
@@ -25056,7 +25056,7 @@
      "porte": "materialRepository.rueckgabeEinreichen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -25105,9 +25105,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEntscheiden (src/modules/material/repository.js:2792)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEntscheiden (src/modules/material/repository.js:2806)",
    "tor": "materialRepository.rueckgabeEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2792",
+   "torOrt": "src/modules/material/repository.js:2806",
    "eingabe": {
     "id": "{id de la Rückgabe en Prüfung de M03 (3 × VT2609 Absperrmaterial, B01)}",
     "status": "akzeptiert",
@@ -25143,7 +25143,7 @@
      "porte": "materialRepository.rueckgabeEntscheiden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -25192,9 +25192,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeNeuEntscheiden (src/modules/material/repository.js:2774)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeNeuEntscheiden (src/modules/material/repository.js:2788)",
    "tor": "materialRepository.rueckgabeNeuEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2774",
+   "torOrt": "src/modules/material/repository.js:2788",
    "eingabe": {
     "id": "{id de la Rückgabe décidée akzeptiert}",
     "status": "abgelehnt",
@@ -25230,7 +25230,7 @@
      "porte": "materialRepository.rueckgabeNeuEntscheiden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -25278,9 +25278,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.stornoAufheben (src/modules/material/repository.js:2785)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.stornoAufheben (src/modules/material/repository.js:2799)",
    "tor": "materialRepository.stornoAufheben",
-   "torOrt": "src/modules/material/repository.js:2785",
+   "torOrt": "src/modules/material/repository.js:2799",
    "eingabe": {
     "id": "{id de l'Ausgabe stornée (a08, stornée par ausgabeStornieren le 30.11)}",
     "grund": "LAUF 4, essai : mauvaise ligne stornée, la marchandise est bien sur le chantier",
@@ -25317,7 +25317,7 @@
      "porte": "materialRepository.stornoAufheben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -25365,9 +25365,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.transferBuchen (src/modules/material/repository.js:2751)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.transferBuchen (src/modules/material/repository.js:2765)",
    "tor": "materialRepository.transferBuchen",
-   "torOrt": "src/modules/material/repository.js:2751",
+   "torOrt": "src/modules/material/repository.js:2765",
    "eingabe": {
     "artikelId": "vt2609-art-absperr",
     "vonBaustelle": "VT2609-B03 Karlsruhe",
@@ -25409,7 +25409,7 @@
      "porte": "materialRepository.transferBuchen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -25457,9 +25457,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2749)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2763)",
    "tor": "materialRepository.uebergabeBestaetigen",
-   "torOrt": "src/modules/material/repository.js:2749",
+   "torOrt": "src/modules/material/repository.js:2763",
    "eingabe": {
     "id": "{id de l'Ausgabe en dépôt a19 : 2 × VT2609 Funkgerät → VT2609-B01 Frankfurt, M03, 28.11}",
     "maName": "Camille Perrin",
@@ -25495,7 +25495,7 @@
      "porte": "materialRepository.uebergabeBestaetigen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -25544,9 +25544,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchBuchen (src/modules/material/repository.js:2733)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchBuchen (src/modules/material/repository.js:2747)",
    "tor": "materialRepository.verbrauchBuchen",
-   "torOrt": "src/modules/material/repository.js:2733",
+   "torOrt": "src/modules/material/repository.js:2747",
    "eingabe": {
     "artikelId": "vt2609-art-verbrauch",
     "name": "VT2609 Verbrauchsmaterial",
@@ -25592,7 +25592,7 @@
      "porte": "materialRepository.verbrauchBuchen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -25637,9 +25637,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchsartSetzen (src/modules/material/repository.js:2745)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchsartSetzen (src/modules/material/repository.js:2759)",
    "tor": "materialRepository.verbrauchsartSetzen",
-   "torOrt": "src/modules/material/repository.js:2745",
+   "torOrt": "src/modules/material/repository.js:2759",
    "eingabe": {
     "id": "vt2609-art-verbrauch",
     "verbrauchsart": "verbrauchbar",
@@ -25677,7 +25677,7 @@
      "porte": "materialRepository.verbrauchsartSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -25719,9 +25719,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchZuruecknehmen (src/modules/material/repository.js:2734)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchZuruecknehmen (src/modules/material/repository.js:2748)",
    "tor": "materialRepository.verbrauchZuruecknehmen",
-   "torOrt": "src/modules/material/repository.js:2734",
+   "torOrt": "src/modules/material/repository.js:2748",
    "eingabe": {
     "id": "{id du Verbrauch confirmé par verbrauchBuchen}",
     "grund": "LAUF 4, essai : Verbrauch confirmé par erreur",
@@ -25758,7 +25758,7 @@
      "porte": "materialRepository.verbrauchZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -25800,9 +25800,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verlustBuchen (src/modules/material/repository.js:2787)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verlustBuchen (src/modules/material/repository.js:2801)",
    "tor": "materialRepository.verlustBuchen",
-   "torOrt": "src/modules/material/repository.js:2787",
+   "torOrt": "src/modules/material/repository.js:2801",
    "eingabe": {
     "artikelId": "vt2609-art-funk",
     "art": "verlust",
@@ -25844,7 +25844,7 @@
      "porte": "materialRepository.verlustBuchen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -25893,9 +25893,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.vorschlagEntscheiden (src/modules/material/repository.js:2763)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.vorschlagEntscheiden (src/modules/material/repository.js:2777)",
    "tor": "materialRepository.vorschlagEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2763",
+   "torOrt": "src/modules/material/repository.js:2777",
    "eingabe": {
     "vorschlag": {
      "key": "nachbestellen|vt2609-art-atws",
@@ -25938,7 +25938,7 @@
      "porte": "materialRepository.vorschlagEntscheiden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
@@ -30016,9 +30016,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.ausgabeStornieren (src/modules/material/repository.js:2758)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.ausgabeStornieren (src/modules/material/repository.js:2772)",
    "tor": "materialRepository.ausgabeStornieren",
-   "torOrt": "src/modules/material/repository.js:2758",
+   "torOrt": "src/modules/material/repository.js:2772",
    "eingabe": {
     "id": "{id de l'Ausgabe a08 : 3 × VT2609 Absperrmaterial → VT2609-B03 Karlsruhe, M08, 27.11}",
     "wer": "Tim Reuter",
@@ -30053,7 +30053,7 @@
      "porte": "materialRepository.ausgabeStornieren",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1716",
+     "zeile": "src/modules/material/repository.js:1730",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Der Grund des Stornos ist Pflicht",
@@ -30092,9 +30092,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.ausgabeStornieren (src/modules/material/repository.js:2758)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.ausgabeStornieren (src/modules/material/repository.js:2772)",
    "tor": "materialRepository.ausgabeStornieren",
-   "torOrt": "src/modules/material/repository.js:2758",
+   "torOrt": "src/modules/material/repository.js:2772",
    "eingabe": {
     "id": "{id de l'Ausgabe a08 : 3 × VT2609 Absperrmaterial → VT2609-B03 Karlsruhe, M08, 27.11}",
     "wer": "Marco Lenz",
@@ -30129,7 +30129,7 @@
      "porte": "materialRepository.ausgabeStornieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
@@ -30180,9 +30180,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.ausgabeStornieren (src/modules/material/repository.js:2758)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.ausgabeStornieren (src/modules/material/repository.js:2772)",
    "tor": "materialRepository.ausgabeStornieren",
-   "torOrt": "src/modules/material/repository.js:2758",
+   "torOrt": "src/modules/material/repository.js:2772",
    "eingabe": {
     "id": "{id de l'Ausgabe a08}",
     "wer": "Bettina Rau",
@@ -30198,7 +30198,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/material/repository.js:1735"
+      "clefQuelle": "src/modules/material/repository.js:1749"
      },
      {
       "was": "état final",
@@ -30228,14 +30228,14 @@
      "porte": "materialRepository.ausgabeStornieren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1735",
+     "zeile": "src/modules/material/repository.js:1749",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:1735"
+      "clefQuelle": "src/modules/material/repository.js:1749"
      },
      "endzustand": "l'Ausgabe est stornée une seule fois, avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit l'Ausgabe déjà storniert et la rend sans rien écrire"
     }
@@ -30275,9 +30275,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarLoeschen (src/modules/material/repository.js:2726)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarLoeschen (src/modules/material/repository.js:2740)",
    "tor": "materialRepository.inventarLoeschen",
-   "torOrt": "src/modules/material/repository.js:2726",
+   "torOrt": "src/modules/material/repository.js:2740",
    "eingabe": {
     "id": "{id de l'article de test créé par inventarSpeichern (jamais un article semé vt2609-art-*)}",
     "grund": "",
@@ -30312,7 +30312,7 @@
      "porte": "materialRepository.inventarLoeschen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:874",
+     "zeile": "src/modules/material/repository.js:888",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund der Löschung ist Pflicht",
@@ -30353,9 +30353,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarLoeschen (src/modules/material/repository.js:2726)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarLoeschen (src/modules/material/repository.js:2740)",
    "tor": "materialRepository.inventarLoeschen",
-   "torOrt": "src/modules/material/repository.js:2726",
+   "torOrt": "src/modules/material/repository.js:2740",
    "eingabe": {
     "id": "{id de l'article de test créé par inventarSpeichern (jamais un article semé vt2609-art-*)}",
     "grund": "LAUF 4, essai : article de test supprimé",
@@ -30415,7 +30415,7 @@
      "porte": "materialRepository.inventarLoeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -30423,7 +30423,7 @@
      "porte": "materialRepository.inventarLoeschen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:868",
+     "zeile": "src/modules/material/repository.js:882",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -30433,7 +30433,7 @@
      "porte": "materialRepository.inventarLoeschen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:864",
+     "zeile": "src/modules/material/repository.js:878",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un article déjà parti, la porte rend { id } sans réécrire le magasin ni poser une seconde pierre tombale",
@@ -30443,7 +30443,7 @@
      "porte": "materialRepository.inventarLoeschen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:904",
+     "zeile": "src/modules/material/repository.js:918",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "artikel_geloescht",
@@ -30523,9 +30523,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarLoeschen (src/modules/material/repository.js:2726)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarLoeschen (src/modules/material/repository.js:2740)",
    "tor": "materialRepository.inventarLoeschen",
-   "torOrt": "src/modules/material/repository.js:2726",
+   "torOrt": "src/modules/material/repository.js:2740",
    "eingabe": {
     "id": "{id de l'article de test créé par inventarSpeichern (jamais un article semé vt2609-art-*)}",
     "grund": "LAUF 4, essai : article de test supprimé",
@@ -30560,7 +30560,7 @@
      "porte": "materialRepository.inventarLoeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Material“ nicht schreiben",
@@ -30611,9 +30611,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarLoeschen (src/modules/material/repository.js:2726)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarLoeschen (src/modules/material/repository.js:2740)",
    "tor": "materialRepository.inventarLoeschen",
-   "torOrt": "src/modules/material/repository.js:2726",
+   "torOrt": "src/modules/material/repository.js:2740",
    "eingabe": {
     "id": "{id d'un second article de test}",
     "grund": "LAUF 4, essai : second onglet, second article",
@@ -30629,7 +30629,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/material/repository.js:895"
+      "clefQuelle": "src/modules/material/repository.js:909"
      },
      {
       "was": "état final",
@@ -30659,14 +30659,14 @@
      "porte": "materialRepository.inventarLoeschen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:895",
+     "zeile": "src/modules/material/repository.js:909",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:895"
+      "clefQuelle": "src/modules/material/repository.js:909"
      },
      "endzustand": "les deux articles sont supprimés ; la seconde écriture, rejouée sur l'état frais, filtre le sien dans l'inventaire déjà amputé du premier"
     }
@@ -35532,9 +35532,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.stornoAufheben (src/modules/material/repository.js:2785)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.stornoAufheben (src/modules/material/repository.js:2799)",
    "tor": "materialRepository.stornoAufheben",
-   "torOrt": "src/modules/material/repository.js:2785",
+   "torOrt": "src/modules/material/repository.js:2799",
    "eingabe": {
     "id": "{id de l'Ausgabe stornée (a08, stornée par ausgabeStornieren le 30.11)}",
     "grund": "",
@@ -35571,7 +35571,7 @@
      "porte": "materialRepository.stornoAufheben",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2388",
+     "zeile": "src/modules/material/repository.js:2402",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Der Grund der Aufhebung ist Pflicht",
@@ -35609,9 +35609,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.stornoAufheben (src/modules/material/repository.js:2785)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.stornoAufheben (src/modules/material/repository.js:2799)",
    "tor": "materialRepository.stornoAufheben",
-   "torOrt": "src/modules/material/repository.js:2785",
+   "torOrt": "src/modules/material/repository.js:2799",
    "eingabe": {
     "id": "{id de l'Ausgabe stornée (a08, stornée par ausgabeStornieren le 30.11)}",
     "grund": "LAUF 4, essai : mauvaise ligne stornée, la marchandise est bien sur le chantier",
@@ -35648,7 +35648,7 @@
      "porte": "materialRepository.stornoAufheben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2801",
+     "zeile": "src/modules/material/repository.js:2815",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
@@ -35698,9 +35698,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.stornoAufheben (src/modules/material/repository.js:2785)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.stornoAufheben (src/modules/material/repository.js:2799)",
    "tor": "materialRepository.stornoAufheben",
-   "torOrt": "src/modules/material/repository.js:2785",
+   "torOrt": "src/modules/material/repository.js:2799",
    "eingabe": {
     "id": "{id de l'Ausgabe stornée}",
     "grund": "LAUF 4, essai : second onglet, même levée",
@@ -35718,7 +35718,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/material/repository.js:2415"
+      "clefQuelle": "src/modules/material/repository.js:2429"
      },
      {
       "was": "état final",
@@ -35748,14 +35748,14 @@
      "porte": "materialRepository.stornoAufheben",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2415",
+     "zeile": "src/modules/material/repository.js:2429",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:2415"
+      "clefQuelle": "src/modules/material/repository.js:2429"
      },
      "endzustand": "l'Ausgabe est « auf Baustelle » une seule fois, la contre-écriture « storno » retirée une seule fois ; la seconde écriture, rejouée sur l'état frais, voit l'Ausgabe déjà libérée et la rend sans rien écrire"
     }
@@ -36710,9 +36710,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarFeld (src/modules/material/repository.js:2725)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarFeld (src/modules/material/repository.js:2739)",
    "tor": "materialRepository.inventarFeld",
-   "torOrt": "src/modules/material/repository.js:2725",
+   "torOrt": "src/modules/material/repository.js:2739",
    "eingabe": {
     "id": "vt2609-art-atws",
     "feld": "mindest",
@@ -36789,9 +36789,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.vorschlagEntscheiden (src/modules/material/repository.js:2763)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.vorschlagEntscheiden (src/modules/material/repository.js:2777)",
    "tor": "materialRepository.vorschlagEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2763",
+   "torOrt": "src/modules/material/repository.js:2777",
    "eingabe": {
     "vorschlag": {
      "key": "nachbestellen|vt2609-art-atws",
@@ -37723,9 +37723,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEntscheiden (src/modules/material/repository.js:2792)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEntscheiden (src/modules/material/repository.js:2806)",
    "tor": "materialRepository.rueckgabeNeuEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2792",
+   "torOrt": "src/modules/material/repository.js:2806",
    "eingabe": {
     "id": "{id de la Rückgabe}",
     "status": "abgelehnt",
@@ -37793,9 +37793,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.transferBuchen (src/modules/material/repository.js:2751)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.transferBuchen (src/modules/material/repository.js:2765)",
    "tor": "materialRepository.transferBuchen",
-   "torOrt": "src/modules/material/repository.js:2751",
+   "torOrt": "src/modules/material/repository.js:2765",
    "eingabe": {
     "artikelId": "vt2609-art-absperr",
     "vonBaustelle": "VT2609-B05 Darmstadt",

@@ -10270,9 +10270,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEntscheiden (src/modules/material/repository.js:2792)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEntscheiden (src/modules/material/repository.js:2806)",
    "tor": "materialRepository.rueckgabeEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2792",
+   "torOrt": "src/modules/material/repository.js:2806",
    "eingabe": {
     "id": "{id d'une Rückgabe de novembre TOUJOURS en Prüfung (3 × VT2609 Absperrmaterial, B01, M03)}",
     "status": "akzeptiert",
@@ -10302,7 +10302,7 @@
      "porte": "materialRepository.rueckgabeEntscheiden",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1876",
+     "zeile": "src/modules/material/repository.js:1890",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -10341,9 +10341,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeNeuEntscheiden (src/modules/material/repository.js:2774)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeNeuEntscheiden (src/modules/material/repository.js:2788)",
    "tor": "materialRepository.rueckgabeNeuEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2774",
+   "torOrt": "src/modules/material/repository.js:2788",
    "eingabe": {
     "id": "{id d'une Rückgabe de novembre déjà décidée akzeptiert}",
     "status": "abgelehnt",
@@ -10373,7 +10373,7 @@
      "porte": "materialRepository.rueckgabeNeuEntscheiden",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2010",
+     "zeile": "src/modules/material/repository.js:2024",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -10411,9 +10411,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchBuchen (src/modules/material/repository.js:2733)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchBuchen (src/modules/material/repository.js:2747)",
    "tor": "materialRepository.verbrauchBuchen",
-   "torOrt": "src/modules/material/repository.js:2733",
+   "torOrt": "src/modules/material/repository.js:2747",
    "eingabe": {
     "artikelId": "vt2609-art-verbrauch",
     "name": "VT2609 Verbrauchsmaterial",
@@ -15750,9 +15750,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatOeffnen (src/modules/lohn/buero.js:834)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatOeffnen (src/modules/lohn/buero.js:846)",
    "tor": "bueroRepository.monatOeffnen",
-   "torOrt": "src/modules/lohn/buero.js:834",
+   "torOrt": "src/modules/lohn/buero.js:846",
    "eingabe": {
     "monat": "2026-11",
     "grund": "LAUF 4, essai : réouverture de novembre avant sa clôture",
@@ -15780,7 +15780,7 @@
      "porte": "bueroRepository.monatOeffnen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:841",
+     "zeile": "src/modules/lohn/buero.js:853",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Büro-Monat {monat} ist nicht geschlossen.",
@@ -16231,9 +16231,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.ausgabeStornieren (src/modules/material/repository.js:2758)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.ausgabeStornieren (src/modules/material/repository.js:2772)",
    "tor": "materialRepository.ausgabeStornieren",
-   "torOrt": "src/modules/material/repository.js:2758",
+   "torOrt": "src/modules/material/repository.js:2772",
    "eingabe": {
     "id": "{id de l'Ausgabe a08 : 3 × VT2609 Absperrmaterial → VT2609-B03 Karlsruhe, M08, 27.11}",
     "wer": "Tim Reuter",
@@ -16262,7 +16262,7 @@
      "porte": "materialRepository.ausgabeStornieren",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1714",
+     "zeile": "src/modules/material/repository.js:1728",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -16301,9 +16301,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungenLeeren (src/modules/material/repository.js:2747)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungenLeeren (src/modules/material/repository.js:2761)",
    "tor": "materialRepository.bewegungenLeeren",
-   "torOrt": "src/modules/material/repository.js:2747",
+   "torOrt": "src/modules/material/repository.js:2761",
    "eingabe": {
     "grund": "LAUF 4, essai : journal remis à zéro après la clôture de novembre",
     "wer": "Tim Reuter"
@@ -16329,7 +16329,7 @@
      "porte": "materialRepository.bewegungenLeeren",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1198",
+     "zeile": "src/modules/material/repository.js:1212",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -16368,9 +16368,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungLoeschen (src/modules/material/repository.js:2746)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungLoeschen (src/modules/material/repository.js:2760)",
    "tor": "materialRepository.bewegungLoeschen",
-   "torOrt": "src/modules/material/repository.js:2746",
+   "torOrt": "src/modules/material/repository.js:2760",
    "eingabe": {
     "id": "{id d'une Bewegung de novembre}",
     "grund": "LAUF 4, essai : mouvement supprimé après la clôture de novembre",
@@ -16397,7 +16397,7 @@
      "porte": "materialRepository.bewegungLoeschen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1168",
+     "zeile": "src/modules/material/repository.js:1182",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -16436,9 +16436,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungMengeKorrigieren (src/modules/material/repository.js:2783)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungMengeKorrigieren (src/modules/material/repository.js:2797)",
    "tor": "materialRepository.bewegungMengeKorrigieren",
-   "torOrt": "src/modules/material/repository.js:2783",
+   "torOrt": "src/modules/material/repository.js:2797",
    "eingabe": {
     "id": "{id de l'Ausgabe a08 : 3 × VT2609 Absperrmaterial → VT2609-B03 Karlsruhe, M08, 27.11}",
     "menge": 4,
@@ -16468,7 +16468,7 @@
      "porte": "materialRepository.bewegungMengeKorrigieren",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2120",
+     "zeile": "src/modules/material/repository.js:2134",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -16506,9 +16506,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagAufheben (src/modules/material/repository.js:2761)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagAufheben (src/modules/material/repository.js:2775)",
    "tor": "materialRepository.fehlschlagAufheben",
-   "torOrt": "src/modules/material/repository.js:2761",
+   "torOrt": "src/modules/material/repository.js:2775",
    "eingabe": {
     "id": "{id de l'Ausgabe a12 marquée fehlgeschlagen en novembre : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02}",
     "wer": "Tim Reuter",
@@ -16537,7 +16537,7 @@
      "porte": "materialRepository.fehlschlagAufheben",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1505",
+     "zeile": "src/modules/material/repository.js:1519",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -16575,9 +16575,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarLoeschen (src/modules/material/repository.js:2726)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarLoeschen (src/modules/material/repository.js:2740)",
    "tor": "materialRepository.inventarLoeschen",
-   "torOrt": "src/modules/material/repository.js:2726",
+   "torOrt": "src/modules/material/repository.js:2740",
    "eingabe": {
     "id": "{id d'un article PORTANT au moins un mouvement ou une Rückgabe de novembre — jamais l'article de test neuf du GOOD ACTOR, qui n'en a aucun}",
     "grund": "LAUF 4, essai : article supprimé après la clôture de novembre",
@@ -16604,7 +16604,7 @@
      "porte": "materialRepository.inventarLoeschen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:891",
+     "zeile": "src/modules/material/repository.js:905",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -16642,9 +16642,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchZuruecknehmen (src/modules/material/repository.js:2734)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchZuruecknehmen (src/modules/material/repository.js:2748)",
    "tor": "materialRepository.verbrauchZuruecknehmen",
-   "torOrt": "src/modules/material/repository.js:2734",
+   "torOrt": "src/modules/material/repository.js:2748",
    "eingabe": {
     "id": "{id d'un Verbrauch confirmé en novembre (Schicht du 27.11)}",
     "grund": "LAUF 4, essai : Verbrauch de novembre retiré après la clôture",
@@ -19252,9 +19252,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.stornoAufheben (src/modules/material/repository.js:2785)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.stornoAufheben (src/modules/material/repository.js:2799)",
    "tor": "materialRepository.stornoAufheben",
-   "torOrt": "src/modules/material/repository.js:2785",
+   "torOrt": "src/modules/material/repository.js:2799",
    "eingabe": {
     "id": "{id d'une Ausgabe de novembre stornée en novembre}",
     "grund": "LAUF 4, essai : Storno de novembre levé après la clôture",
@@ -19283,7 +19283,7 @@
      "porte": "materialRepository.stornoAufheben",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2387",
+     "zeile": "src/modules/material/repository.js:2401",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",

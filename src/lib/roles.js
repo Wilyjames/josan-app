@@ -4,7 +4,7 @@
 // P5 (décision 18.07) : ROLLEN_DEF porte le code démo (PIN) de chaque profil
 // Dispo — les 3 nouveaux profils = teamleiter / verwaltung / fuhrpark.
 // n°108 : + « projektmanager » — le profil qui porte Projekte & Nachträge.
-export const ROLLEN_DEF={chefin:"",teamleiter:"",einsatzleiter:"",statistiker:"",kraftstoff:"",fuhrpark:"",verwaltung:"",lohn:"",material:"",lnb:"",projektmanager:"",unterkunft:"",fahrgemeinschaft:""};
+export const ROLLEN_DEF={chefin:"",teamleiter:"",einsatzleiter:"",statistiker:"",kraftstoff:"",fuhrpark:"",verwaltung:"",lohn:"",material:"",lnb:"",projektmanager:"",unterkunft:"",fahrgemeinschaft:"",qm:""};
 // DÉCISION 08.08 (Wilfrid) : « le unterkunft doit etre un profil a part … le
 // fahrgemeinschaft doit egalement etre un profil a part ». Ils étaient des
 // ÉCRANS partagés entre Einsatzleitung, Verwaltung et Fuhrpark ; ils

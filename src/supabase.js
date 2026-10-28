@@ -211,6 +211,9 @@ const SUPABASE_SPEICHER = {
    *  hors ligne de `storage.js` pour signer chaque saisie. Synchrone : une
    *  écriture ne peut pas attendre un aller-retour d'authentification. */
   kontoId() { return aktuellesKonto; },
+  /** r35 (27.10.2026) : la clé a-t-elle été lue EN PART (projection) par ce compte ? La sauvegarde
+   *  le note : une part restaurée écraserait la valeur entière (lib/backup.js#sammleBackup). */
+  alsTeilGelesen(key) { return eigenGelesen.hat(aktuellesKonto, key); }, teilSchluessel(key) { return eigenSchluessel(key); }, async teilVorlesen(key) { if (eigenSchluessel(key) && !eigenGelesen.hat(aktuellesKonto, key)) await SUPABASE_SPEICHER.get(key); },   // r35 : la file relit la part avant de rejouer (storage.js, fin du fichier)
   // Lire une clé -> { value, version, da } ou null
   async get(key, _frisch, opts) { const sig = opts && opts.signal; if (tabellenSchluessel([key], leseModus).length) { const ueber = await ueberTabellenLesen(supabase, [key], sig); if (ueber && ueber[key]) { const { eigen, ...z } = ueber[key]; if (eigen) eigenGelesen.merken(aktuellesKonto, key); else eigenGelesen.vergessen(aktuellesKonto, key); if (z.version != null && !eigen) versionSpalteDa = true; return z.da ? z : null; } }   // 26.10.2026 W2 S03 — la borne de lecture coupe aussi le fetch ; 27.10.2026 W4 : la porte remplace app_state (même requête, même forme, version du KV → le CAS de set() s'arme) ; refusée → la part (eigen : on écrira sur elle) ; sans réponse : app_state
     if (versionSpalteDa !== false) {

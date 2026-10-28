@@ -385,7 +385,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `verlauf.select` verlauf.select | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | ✓ | · |
 | `whatsapp.select` whatsapp.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · |
 | `zeitbefund.select` zeitbefund.select | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | ✓ | · | · | ✓ | · | ✓ | ✓ | · |
-| `fuhrpark.daten_lesen` Fuhrpark-Daten vollständig lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `fuhrpark.daten_lesen` Fuhrpark-Daten vollständig lesen | lesen | ✓ | ✓ | · | ✓ | · | ✓ | · | · | · | ✓ | ✓ | ✓ | · | · | ✓ | · |
 | `lesen.thema.allgemein` Mitteilungen: Thema „Allgemein“ | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | ✓ | · | · | ✓ | ✓ | · | · | ✓ | · |
 | `lesen.thema.kraftstoff` Mitteilungen: Thema „Kraftstoff“ | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | ✓ | · |
 | `lesen.thema.ln` Mitteilungen: Thema „LN“ | lesen | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | ✓ | · |
@@ -397,7 +397,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `lohn.betraege_lesen` Lohnbeträge je Person (Server) | lesen | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
 | `lohn.saetze_lesen` Stundensätze und Lohnkonditionen lesen | lesen | ✓ | ✓ | · | · | · | · | · | · | ✓ | · | · | · | · | · | · | · |
 | `personal.gesundheit_lesen` Gesundheitsunterlagen lesen | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | · | · |
-| `verwaltung.daten_lesen` Verwaltungs-Daten vollständig lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `verwaltung.daten_lesen` Verwaltungs-Daten vollständig lesen | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | ✓ | · | · | ✓ | · |
 | `lesen.bilanz.01` Wochenbilanz 01: Wochenübersicht | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `lesen.bilanz.02` Wochenbilanz 02: Stunden pro Funktion | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | `lesen.bilanz.03` Wochenbilanz 03: Mitarbeiter der Woche | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
@@ -407,10 +407,10 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `lesen.bilanz.07` Wochenbilanz 07: Ohne Leistungsnachweis | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | · | · | · | · | · | ✓ | ✓ | · |
 | `lesen.bilanz.08` Wochenbilanz 08: Ohne Rechnungsfreigabe | lesen | ✓ | ✓ | ✓ | ✓ | · | · | ✓ | · | · | · | · | · | · | ✓ | ✓ | · |
 | `lesen.bilanz.09` Wochenbilanz 09: Doppelschichten | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
-| `notation.daten_lesen` Notation vollständig lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
+| `notation.daten_lesen` Notation vollständig lesen | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · |
 | `verlauf.alle_lesen` Verlauf aller lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 
-Summe je Rolle: Admin 305 · GF 279 · TL 170 · EL 146 · UK 60 · FG 61 · Stat 80 · PM 60 · Lohn 96 · KS 74 · FP 74 · Verw 110 · Mat 60 · LN 76 · QM 149 · MA 0 (von 305).
+Summe je Rolle: Admin 305 · GF 279 · TL 169 · EL 146 · UK 57 · FG 59 · Stat 77 · PM 57 · Lohn 93 · KS 72 · FP 72 · Verw 109 · Mat 57 · LN 73 · QM 149 · MA 0 (von 305).
 <!-- <<< W4-ROLLEN-TABELLE -->
 
 ## 9. Smoke Staging 16 Rollen (27.10.2026): Menü sichtbar, Ansicht „Keine Berechtigung“
@@ -492,7 +492,7 @@ Inhaber (über die Koordination, 27.10.2026): Der Administrator stellt je Profil
 | Planung | Wochenbilanz (`bilanz`) | `plan.select` | — | — (nur Lesen) |
 | Planung | Datencenter (`datencenter`) | `dateien.select` | — | `schreiben.dateien` |
 | Planung | Baustellen-Postfach (`postfach`) | `dateien.select` | — | `schreiben.dateien`, `schreiben.tankbeleg_zuordnung` |
-| Planung | Notation & Stellungnahme (`notation`) | `stellungnahmen.select` | — | `schreiben.notation` |
+| Planung | Notation & Stellungnahme (`notation`) | `stellungnahmen.select`, `notation.daten_lesen` | — | `schreiben.notation` |
 | Steuerung | Cockpit (`cockpit`) | `plan.select` | — | — (nur Lesen) |
 | Geschäftsführung | Zahlen-Cockpit (`gfcockpit`) | `plan.select` | — | — (nur Lesen) |
 | Geschäftsführung | Berichte (`berichte`) | `berichte.select` | — | `schreiben.berichte_lesen` |
@@ -509,17 +509,17 @@ Inhaber (über die Koordination, 27.10.2026): Der Administrator stellt je Profil
 | Koordination | Überwachung (`ueberwachung`) | — | — | `schreiben.koordination` |
 | Koordination | Meine Aufgaben (`todos`) | — | — | `schreiben.koordination` |
 | Kraftstoff | Kraftstoff (`fuel`) | `kraftstoff.select` | — | `schreiben.kraftstoff` |
-| Fuhrpark | Fahrzeugliste (`fzliste`) | `fuhrpark.select` | — | `schreiben.fuhrpark` |
-| Fuhrpark | Auto ↔ Mitarbeiter (`fzzuord`) | `fuhrpark.select` | — | `schreiben.fuhrpark` |
-| Fuhrpark | Übergabe-Protokolle (`fzprotokoll`) | `fuhrpark.select` | — | `schreiben.fuhrpark` |
-| Fuhrpark | Fahrzeugpostfach (`fzpostfach`) | `fuhrpark.select` | — | `schreiben.fuhrpark` |
-| Fuhrpark | Führerscheine (`fzfuehrerschein`) | `fuhrpark.select` | — | `schreiben.fuhrpark` |
-| Fuhrpark | ADAC (`fzadac`) | `fuhrpark.select` | — | `schreiben.fuhrpark` |
-| Fuhrpark | TÜV & Wartung (`fzwartung`) | `fuhrpark.select` | — | `schreiben.fuhrpark` |
-| Fuhrpark | Ereignisse (`fzereignis`) | `fuhrpark.select` | — | `schreiben.fuhrpark` |
-| Fuhrpark | Fahrten je Fahrzeug (`fzfahrten`) | `fuhrpark.select` | — | `schreiben.fuhrpark` |
-| Fuhrpark | Versicherung (`fzversicherung`) | `fuhrpark.select` | — | `schreiben.fuhrpark` |
-| Fuhrpark | Kfz-Kosten (`fzkosten`) | `fuhrpark.select` | — | `schreiben.fuhrpark` |
+| Fuhrpark | Fahrzeugliste (`fzliste`) | `fuhrpark.select`, `fuhrpark.daten_lesen` | — | `schreiben.fuhrpark` |
+| Fuhrpark | Auto ↔ Mitarbeiter (`fzzuord`) | `fuhrpark.select`, `fuhrpark.daten_lesen` | — | `schreiben.fuhrpark` |
+| Fuhrpark | Übergabe-Protokolle (`fzprotokoll`) | `fuhrpark.select`, `fuhrpark.daten_lesen` | — | `schreiben.fuhrpark` |
+| Fuhrpark | Fahrzeugpostfach (`fzpostfach`) | `fuhrpark.select`, `fuhrpark.daten_lesen` | — | `schreiben.fuhrpark` |
+| Fuhrpark | Führerscheine (`fzfuehrerschein`) | `fuhrpark.select`, `fuhrpark.daten_lesen` | — | `schreiben.fuhrpark` |
+| Fuhrpark | ADAC (`fzadac`) | `fuhrpark.select`, `fuhrpark.daten_lesen` | — | `schreiben.fuhrpark` |
+| Fuhrpark | TÜV & Wartung (`fzwartung`) | `fuhrpark.select`, `fuhrpark.daten_lesen` | — | `schreiben.fuhrpark` |
+| Fuhrpark | Ereignisse (`fzereignis`) | `fuhrpark.select`, `fuhrpark.daten_lesen` | — | `schreiben.fuhrpark` |
+| Fuhrpark | Fahrten je Fahrzeug (`fzfahrten`) | `fuhrpark.select`, `fuhrpark.daten_lesen` | — | `schreiben.fuhrpark` |
+| Fuhrpark | Versicherung (`fzversicherung`) | `fuhrpark.select`, `fuhrpark.daten_lesen` | — | `schreiben.fuhrpark` |
+| Fuhrpark | Kfz-Kosten (`fzkosten`) | `fuhrpark.select`, `fuhrpark.daten_lesen` | — | `schreiben.fuhrpark` |
 | Material | Material (`material`) | `material.select` | — | `schreiben.material` |
 | Material | Material-QR (`matverfolgung`) | `material.select` | — | `schreiben.material` |
 | Leistungsnachweise | Leistungsnachweise (`ln`) | `ln.select` | — | `schreiben.ln`, `schreiben.ln_anforderung`, `schreiben.dokument_archivieren` |
@@ -538,14 +538,14 @@ Inhaber (über die Koordination, 27.10.2026): Der Administrator stellt je Profil
 | Protokoll | Verlauf (wer hat was getan) (`verlauf`) | `verlauf.select` | — | `schreiben.verlauf` |
 | Projekte | Projekte & Nachträge (`projekte`) | `projekte.select` | — | `schreiben.projekte`, `schreiben.nachtrag`, `schreiben.nachtrag_entscheiden` |
 | System | System-Health (`diagnose`) | — | — | — (nur Lesen) |
-| Verwaltung | Stammdaten (`stamm`) | `mitarbeiter.select` | — | `schreiben.verwaltung` |
-| Personal & Kosten | Dokumente & Scheine (`dokumente`) | `dokumente.select` | — | `schreiben.verwaltung` |
-| Personal & Kosten | Schulungen (`schulungen`) | `schulungen.select` | — | `schreiben.verwaltung` |
-| Personal & Kosten | Urlaub (`urlaubverw`) | `urlaub.select` | — | `schreiben.verwaltung`, `schreiben.abwesenheit` |
+| Verwaltung | Stammdaten (`stamm`) | `mitarbeiter.select`, `verwaltung.daten_lesen` | — | `schreiben.verwaltung` |
+| Personal & Kosten | Dokumente & Scheine (`dokumente`) | `dokumente.select`, `verwaltung.daten_lesen` | — | `schreiben.verwaltung` |
+| Personal & Kosten | Schulungen (`schulungen`) | `schulungen.select`, `verwaltung.daten_lesen` | — | `schreiben.verwaltung` |
+| Personal & Kosten | Urlaub (`urlaubverw`) | `urlaub.select`, `verwaltung.daten_lesen` | — | `schreiben.verwaltung`, `schreiben.abwesenheit` |
 | Personal & Kosten | Bestätigungen (Personal) (`bestaetigungen`) | `plan.select` | — | `schreiben.verwaltung` |
-| Personal & Kosten | Kosten (`kosten`) | `kosten.select` | — | `schreiben.verwaltung` |
-| Personal & Kosten | PSA & Kleidung (`psakleidung`) | `psa.select` | — | `schreiben.verwaltung` |
-| Personal & Kosten | Medizin. Unterlagen (`medizinisch`) | — | `personal.gesundheit_lesen` | `schreiben.verwaltung` |
+| Personal & Kosten | Kosten (`kosten`) | `kosten.select`, `verwaltung.daten_lesen` | — | `schreiben.verwaltung` |
+| Personal & Kosten | PSA & Kleidung (`psakleidung`) | `psa.select`, `verwaltung.daten_lesen` | — | `schreiben.verwaltung` |
+| Personal & Kosten | Medizin. Unterlagen (`medizinisch`) | `verwaltung.daten_lesen` | `personal.gesundheit_lesen` | `schreiben.verwaltung` |
 | Unterkunft & Fahrten | Unterkunft (`unterkunft`) | `unterkunft.select` | — | `schreiben.unterkunft` |
 | Unterkunft & Fahrten | Fahrgemeinschaft (`fahrgemeinschaft`) | `fahrgemeinschaft.select` | — | `schreiben.fahrgemeinschaft` |
 | Qualität | QM-Übersicht (`qmcockpit`) | — | — | `schreiben.qm_freigabe`, `schreiben.nachfassen` |

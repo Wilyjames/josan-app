@@ -152,7 +152,9 @@ export const ECHTZEIT_OHNE_LESER = [
   "demo:push",
   "state:dispoprofiles",
   "state:dokumentkatalog",
+  "state:msgs",
   "state:nachfassen",
+  "state:psaq",
   "state:sentinelle"
 ];
 
