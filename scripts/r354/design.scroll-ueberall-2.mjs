@@ -160,8 +160,15 @@ const amEnde = (page) => page.evaluate(() => Math.ceil(window.scrollY + innerHei
 // Mitte und unteren Ecken trifft die Zeile, nicht die Fußleiste (.mobbar) und nicht den J-Knopf — und der
 // Abstand von ihrer Unterkante bis zur Oberkante der Fußleiste ist am Scrollende höchstens 8 px (kein Puffer).
 function telefonEnde() {
+  // sichtbar = nicht in einem Vorfahren mit overflow abgeschnitten, nicht in einem zugeklappten details
+  const frei = (e, r) => { for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) {
+    if (a.tagName === "DETAILS" && !a.open && !(e.closest("summary"))) return false;
+    const oy = getComputedStyle(a).overflowY; if (oy === "visible") continue; const q = a.getBoundingClientRect();
+    if (r.bottom > q.bottom + 1 || r.top < q.top - 1) return false; } return true; };
   const fest = (e) => { for (let a = e; a && a !== document.body; a = a.parentElement) { const p = getComputedStyle(a).position; if (p === "fixed" || p === "sticky") return true; } return false; };
-  const leiste = [...document.querySelectorAll(".mobbar")].find((e) => e.getBoundingClientRect().height > 0);
+  // die Fußleiste : .mobbar (Dispo) oder die Reiterleiste der MA-Ansicht (.maapp > .tabbar) ; ohne Leiste nichts zu prüfen
+  const leiste = [...document.querySelectorAll(".mobbar,.maapp>.tabbar")].find((e) => { const r = e.getBoundingClientRect(); return r.height > 0 && r.bottom >= innerHeight - 2 && getComputedStyle(e).position === "fixed"; });
+  if (!leiste) return { fehlt: "keine Fußleiste" };
   const oben = leiste ? leiste.getBoundingClientRect().top : innerHeight;
   const wurzel = document.querySelector(".macontent") || document.querySelector(".content");
   if (!wurzel) return { fehlt: "kein Inhalt" };
@@ -172,14 +179,14 @@ function telefonEnde() {
     if (![...e.childNodes].some((n) => n.nodeType === 3 && n.nodeValue.trim()) && !/^(INPUT|BUTTON|SELECT|TEXTAREA)$/.test(e.tagName)) continue;
     const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue;
     const cs = getComputedStyle(e); if (cs.visibility === "hidden" || cs.opacity === "0") continue;
-    if (r.bottom > bestUnten) { bestUnten = r.bottom; best = e; }
+    if (r.bottom > bestUnten && frei(e, r)) { bestUnten = r.bottom; best = e; }
   }
   if (!best) return { fehlt: "keine Zeile" };
   const zeile = best.closest("tr,li,.drow,.card,.ln-card,.antrag-row,.kf-item,.psa-row,button,label,[class*=zeile],[class*=row],[class*=item]") || best;
   const r = zeile.getBoundingClientRect();
   // Unterkante des tiefsten sichtbaren Kastens im Inhalt (die Karte um die Zeile zählt mit)
   let unten = r.bottom;
-  for (const e of wurzel.querySelectorAll("*")) { if (e.closest("[aria-hidden=true],.mobbar-platz") || fest(e)) continue; const q = e.getBoundingClientRect(); if (q.height > 0 && q.width > 0 && q.bottom > unten && q.top < r.bottom + 400) unten = q.bottom; }
+  for (const e of wurzel.querySelectorAll("*")) { if (e.closest("[aria-hidden=true],.mobbar-platz") || fest(e)) continue; const q = e.getBoundingClientRect(); if (q.height > 0 && q.width > 0 && q.bottom > unten && q.top < r.bottom + 400 && frei(e, q)) unten = q.bottom; }
   const punkte = [[r.left + r.width / 2, (r.top + r.bottom) / 2], [r.left + 6, r.bottom - 3], [r.right - 6, r.bottom - 3]];
   const treffer = punkte.map(([x, y]) => { const h = document.elementFromPoint(Math.max(1, Math.min(innerWidth - 1, x)), Math.max(1, Math.min(innerHeight - 1, y)));
     return !h ? "nichts" : zeile.contains(h) ? "" : (h.tagName.toLowerCase() + "." + String(h.className).trim().split(/\s+/).slice(0, 2).join(".") + (h.dataset.anker ? `[${h.dataset.anker}]` : "")); });

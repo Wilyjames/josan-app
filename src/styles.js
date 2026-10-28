@@ -5493,7 +5493,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
      nommee (--mobbar-raum, bloc ANKER-P3-COQUE) et non recopiee, pour qu une
      barre plus haute ne laisse pas cette regle derriere elle. Le !important
      etait deja la et le reste : le bloc @media(max-width:1020px) en pose un. */
-  .content{padding:10px 10px calc(var(--mobbar-raum) + var(--sicher-unten))!important;min-width:0;max-width:100%;overflow-x:hidden;overflow-x:clip}/* W2 : clip, pas hidden — voir l.1792 */
+  .content{padding:10px 10px 0!important;min-width:0;max-width:100%;overflow-x:hidden;overflow-x:clip}/* W2 : clip, pas hidden — voir l.1792 */ /* EXT-24, 28.10.2026 (3.5.5, Inhaber Prod 3.5.4.1, Koordinator PR 33) : unten kein eigener Abstand mehr - die Fussleiste reserviert .mobbar-platz (Fussleistenhoehe plus Zone sure), sonst lagen 62 px Leere unter der letzten Zeile. Bank design.scroll-ueberall-2. */
   .sec{margin-bottom:12px;border-radius:14px;min-width:0}
   .sec-b{padding:11px 12px}
   .sec-sub{padding:9px 12px 0}
@@ -17976,7 +17976,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
  font-size:var(--t-mikro);font-weight:var(--fw-zahl);font-style:normal;
  display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
 @media (max-width:430px){
- .jd-knopf{right:var(--sp-3);bottom:calc(var(--mobbar-raum) + var(--sp-2))}
+ .jd-knopf{right:var(--sp-3);bottom:calc(var(--mobbar-raum) + var(--sp-2))} /* EXT-24, 28.10.2026 (3.5.5) : am Seitenende blendet sich der Knopf aus, er liegt nie ueber der letzten Zeile ; reines CSS, ohne Unterstuetzung bleibt er wie bisher. */ @supports (animation-timeline:scroll()){.jd-knopf{animation:jd-ende linear both;animation-timeline:scroll(root block);animation-range:calc(100% - 96px) 100%}} @keyframes jd-ende{to{opacity:0;visibility:hidden;pointer-events:none}}
  .jd-gesten .jd-g{flex:1 1 auto}
 }
 @media print{
