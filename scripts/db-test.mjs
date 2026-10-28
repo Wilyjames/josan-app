@@ -2998,6 +2998,62 @@ abschnitt("E01 — backfill_zuweisungen_ersetzen : atomique");
 }
 
 // ---------------------------------------------------------------------------
+// EXT-33 · E01 (28.10, Koordinator #20/6) — le backfill écrit UNE SEMAINE en
+// UNE transaction (20261030400000) : Schichten, Zuweisungen et sortie des
+// Schichten disparues — tout ou rien. Rouge sans la migration.
+// ---------------------------------------------------------------------------
+abschnitt("EXT-33 E01 — backfill_woche_ersetzen : une semaine, une transaction");
+{
+  await alsServer();
+  await erwarte("la RPC existe et service_role l'exécute",
+    `select coalesce((select has_function_privilege('service_role', p.oid, 'EXECUTE') from pg_proc p
+       join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'backfill_woche_ersetzen'), false)`, [], "true");
+  const T = "ext33w45";
+  const bst = await wert(`insert into public.baustellen (name) values ('EXT33 E01 Woche') returning id`);
+  const s0 = await wert(`insert into public.schichten (source_key, baustelle_id, datum, von) values ('plan:${T}:b0:t0', $1, date '2026-11-02', time '07:00') returning id`, [bst]);
+  const s6 = await wert(`insert into public.schichten (source_key, baustelle_id, datum) values ('plan:${T}:b0:t6', $1, date '2026-11-08') returning id`, [bst]);
+  await db.query(`insert into public.zuweisungen (schicht_id, mitarbeiter_id, funktion) values ($1, $2, 'SIPO')`, [s0, M1]);
+  const schicht = (d, von, z) => ({ source_key: `plan:${T}:b0:t${d}`, baustelle_id: bst, datum: `2026-11-0${2 + d}`,
+    von, bis: null, typ: null, status: "geplant", kritisch: false, notiz: null, zuweisungen: z });
+  const woche = (arr) => JSON.stringify(arr);
+  const stand = async () => wert(`select string_agg(s.source_key || '@' || coalesce(s.von::text, '-') || '#' || coalesce((select string_agg(z.mitarbeiter_id::text, '+' order by z.mitarbeiter_id) from public.zuweisungen z where z.schicht_id = s.id), ''), ',' order by s.source_key)
+    from public.schichten s where s.source_key like 'plan:${T}:%'`);
+  const vorher = await stand();
+
+  // Lundi : nouvel horaire + nouveau MA ; mardi : un MA inexistant → la semaine ENTIÈRE est annulée.
+  await erwarteFehler("une Zuweisung invalide le mardi → refus",
+    `select public.backfill_woche_ersetzen($1, $2::jsonb)`,
+    [T, woche([schicht(0, "06:00", [{ mitarbeiter_id: M2, funktion: "SAKRA" }]), schicht(1, "08:00", [{ mitarbeiter_id: "00000000-0000-4000-8000-0000000000ff" }])])]);
+  await erwarte("… lundi garde son horaire et ses Zuweisungen, mardi n'existe pas, dimanche n'est pas sorti (tout ou rien)",
+    `select $1::text = coalesce((select string_agg(s.source_key || '@' || coalesce(s.von::text, '-') || '#' || coalesce((select string_agg(z.mitarbeiter_id::text, '+' order by z.mitarbeiter_id) from public.zuweisungen z where z.schicht_id = s.id), ''), ',' order by s.source_key)
+       from public.schichten s where s.source_key like 'plan:${T}:%'), '')`, [vorher], "true");
+
+  await erwarteFehler("une clé d'une AUTRE semaine → refus",
+    `select public.backfill_woche_ersetzen($1, $2::jsonb)`,
+    [T, woche([{ ...schicht(0, "06:00", []), source_key: "plan:autre:b0:t0" }])], "hors de la semaine");
+
+  let r;
+  try {
+    r = js(await un(`select public.backfill_woche_ersetzen($1, $2::jsonb) as r`,
+      [T, woche([schicht(0, "06:00", [{ mitarbeiter_id: M2, funktion: "SAKRA" }]), schicht(1, "08:00", [{ mitarbeiter_id: M1 }])])]));
+  } catch (e) { r = { fehler: e.message }; }
+  if (r.schichten === 2 && r.zuweisungen === 2 && r.entfernt === 1 && r.bereinigung_fk === false) ok("semaine valide : bilan 2 Schichten, 2 Zuweisungen, 1 sortie");
+  else ko(`semaine valide : bilan inattendu ${JSON.stringify(r)}`);
+  await erwarte("… lundi : 06:00 et M2 seul ; mardi : M1 ; dimanche sorti",
+    `select count(*) from public.schichten s where s.source_key like 'plan:${T}:%'
+       and ((s.source_key = 'plan:${T}:b0:t0' and s.von = time '06:00' and (select array_agg(z.mitarbeiter_id) from public.zuweisungen z where z.schicht_id = s.id) = array[$1::uuid])
+         or (s.source_key = 'plan:${T}:b0:t1' and (select array_agg(z.mitarbeiter_id) from public.zuweisungen z where z.schicht_id = s.id) = array[$2::uuid]))`, [M2, M1], 2);
+  await erwarte("… dimanche n'existe plus", `select count(*) from public.schichten where id = $1`, [s6], 0);
+  await erwarte("… le même id pour lundi (upsert, pas de doublon)", `select count(*) from public.schichten where id = $1`, [s0], 1);
+  await erwarte("droit : authenticated n'exécute pas la RPC de semaine",
+    `select has_function_privilege('authenticated', 'public.backfill_woche_ersetzen(text, jsonb)', 'EXECUTE')`, [], "false");
+  await erwarte("droit : anon non plus",
+    `select has_function_privilege('anon', 'public.backfill_woche_ersetzen(text, jsonb)', 'EXECUTE')`, [], "false");
+  await db.query(`delete from public.schichten where source_key like 'plan:${T}:%'`);
+  await db.query(`delete from public.baustellen where id = $1`, [bst]);
+}
+
+// ---------------------------------------------------------------------------
 // D01 (26.10) — app_state_praefix_lesen : même famille que LIKE, même RLS,
 // mais l'index sert sous authenticated (LIKE n'est pas leakproof).
 // ---------------------------------------------------------------------------
