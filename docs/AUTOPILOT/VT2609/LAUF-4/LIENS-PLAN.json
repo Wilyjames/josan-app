@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-28T00:26:44.933Z",
+ "erzeugtAm": "2026-10-28T00:35:05.919Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -24,12 +24,12 @@
   ]
  },
  "summe": {
-  "liens": 2684,
+  "liens": 2685,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 7411,
   "gestesPorteurs": 5497,
-  "liensOuverts": 2684,
+  "liensOuverts": 2685,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
@@ -1856,6 +1856,7 @@
      "tor": "kontrolleRepository.setzen",
      "akteur": "gf",
      "deckt": [
+      "lien:kontrolleRepository.setzen>kv:state:elkontrolle",
       "lien:kontrolleRepository.setzen>kv:state:eventlog",
       "lien:kontrolleRepository.setzen>lokal:verlauf:offen",
       "lien:kontrolleRepository.setzen>tabelle:event_log"
@@ -5511,6 +5512,7 @@
      "tor": "kontrolleRepository.setzen",
      "akteur": "qm",
      "deckt": [
+      "lien:kontrolleRepository.setzen>kv:state:elkontrolle",
       "lien:kontrolleRepository.setzen>kv:state:eventlog",
       "lien:kontrolleRepository.setzen>lokal:verlauf:offen",
       "lien:kontrolleRepository.setzen>tabelle:event_log"
@@ -6860,6 +6862,7 @@
      "tor": "kontrolleRepository.setzen",
      "akteur": "teamleiter",
      "deckt": [
+      "lien:kontrolleRepository.setzen>kv:state:elkontrolle",
       "lien:kontrolleRepository.setzen>kv:state:eventlog",
       "lien:kontrolleRepository.setzen>lokal:verlauf:offen",
       "lien:kontrolleRepository.setzen>tabelle:event_log"
@@ -6924,6 +6927,7 @@
      "tor": "kontrolleRepository.setzen",
      "akteur": "teamleiter",
      "deckt": [
+      "lien:kontrolleRepository.setzen>kv:state:elkontrolle",
       "lien:kontrolleRepository.setzen>kv:state:eventlog",
       "lien:kontrolleRepository.setzen>lokal:verlauf:offen",
       "lien:kontrolleRepository.setzen>tabelle:event_log"
@@ -7006,6 +7010,7 @@
      "tor": "kontrolleRepository.setzen",
      "akteur": "teamleiter",
      "deckt": [
+      "lien:kontrolleRepository.setzen>kv:state:elkontrolle",
       "lien:kontrolleRepository.setzen>kv:state:eventlog",
       "lien:kontrolleRepository.setzen>lokal:verlauf:offen",
       "lien:kontrolleRepository.setzen>tabelle:event_log"
@@ -10408,6 +10413,7 @@
      "tor": "kontrolleRepository.setzen",
      "akteur": "teamleiter",
      "deckt": [
+      "lien:kontrolleRepository.setzen>kv:state:elkontrolle",
       "lien:kontrolleRepository.setzen>kv:state:eventlog",
       "lien:kontrolleRepository.setzen>lokal:verlauf:offen",
       "lien:kontrolleRepository.setzen>tabelle:event_log"
@@ -10970,6 +10976,7 @@
     "klaerungRepository.fragen>lokal:verlauf:offen",
     "klaerungRepository.fragen>tabelle:event_log",
     "klaerungRepository.fragen>tabelle:notifications",
+    "kontrolleRepository.setzen>kv:state:elkontrolle",
     "kontrolleRepository.setzen>kv:state:eventlog",
     "kontrolleRepository.setzen>lokal:verlauf:offen",
     "kontrolleRepository.setzen>tabelle:event_log",
@@ -28623,6 +28630,7 @@
      "tor": "kontrolleRepository.setzen",
      "akteur": "einsatzleiter",
      "deckt": [
+      "lien:kontrolleRepository.setzen>kv:state:elkontrolle",
       "lien:kontrolleRepository.setzen>kv:state:eventlog",
       "lien:kontrolleRepository.setzen>lokal:verlauf:offen",
       "lien:kontrolleRepository.setzen>tabelle:event_log"
@@ -35176,6 +35184,7 @@
     "klaerungRepository.antworten>lokal:verlauf:offen",
     "klaerungRepository.antworten>tabelle:event_log",
     "klaerungRepository.antworten>tabelle:notifications",
+    "kontrolleRepository.setzen>kv:state:elkontrolle",
     "kontrolleRepository.setzen>kv:state:eventlog",
     "kontrolleRepository.setzen>lokal:verlauf:offen",
     "kontrolleRepository.setzen>tabelle:event_log",
@@ -51523,6 +51532,7 @@
      "tor": "kontrolleRepository.setzen",
      "akteur": "teamleiter",
      "deckt": [
+      "lien:kontrolleRepository.setzen>kv:state:elkontrolle",
       "lien:kontrolleRepository.setzen>kv:state:eventlog",
       "lien:kontrolleRepository.setzen>lokal:verlauf:offen",
       "lien:kontrolleRepository.setzen>tabelle:event_log"
@@ -54214,6 +54224,7 @@
     "kettenRepository.abbrechen>kv:state:eventlog",
     "kettenRepository.abbrechen>kv:state:ketten",
     "kettenRepository.abbrechen>tabelle:event_log",
+    "kontrolleRepository.setzen>kv:state:elkontrolle",
     "kontrolleRepository.setzen>kv:state:eventlog",
     "kontrolleRepository.setzen>lokal:verlauf:offen",
     "kontrolleRepository.setzen>tabelle:event_log",
@@ -77034,6 +77045,7 @@
      "tor": "kontrolleRepository.setzen",
      "akteur": "einsatzleiter",
      "deckt": [
+      "lien:kontrolleRepository.setzen>kv:state:elkontrolle",
       "lien:kontrolleRepository.setzen>kv:state:eventlog",
       "lien:kontrolleRepository.setzen>lokal:verlauf:offen",
       "lien:kontrolleRepository.setzen>tabelle:event_log"
@@ -77385,6 +77397,7 @@
      "tor": "kontrolleRepository.setzen",
      "akteur": "qm",
      "deckt": [
+      "lien:kontrolleRepository.setzen>kv:state:elkontrolle",
       "lien:kontrolleRepository.setzen>kv:state:eventlog",
       "lien:kontrolleRepository.setzen>lokal:verlauf:offen",
       "lien:kontrolleRepository.setzen>tabelle:event_log"
@@ -77635,6 +77648,7 @@
     "klaerungRepository.fragen>lokal:verlauf:offen",
     "klaerungRepository.fragen>tabelle:event_log",
     "klaerungRepository.fragen>tabelle:notifications",
+    "kontrolleRepository.setzen>kv:state:elkontrolle",
     "kontrolleRepository.setzen>kv:state:eventlog",
     "kontrolleRepository.setzen>lokal:verlauf:offen",
     "kontrolleRepository.setzen>tabelle:event_log",
@@ -82930,6 +82944,7 @@
     "kettenRepository.schrittZurueckziehen>kv:state:ketten",
     "kettenRepository.starten>kv:state:ketten",
     "kettenRepository.vorbereiten>kv:state:ketten",
+    "kontrolleRepository.setzen>kv:state:elkontrolle",
     "koordinationRepository.berichtAlsGelesen>kv:state:koordination",
     "koordinationRepository.berichtAnlageEntfernen>kv:state:koordination",
     "koordinationRepository.berichtAnlageNachreichen>kv:state:koordination",
