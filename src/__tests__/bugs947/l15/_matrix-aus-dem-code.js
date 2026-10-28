@@ -111,7 +111,10 @@ function quellDateien(root) {
         aus.push(path.relative(root, q).split(path.sep).join("/"));
     }
   };
-  for (const w of ["src/modules", "src/lib", "src/legacy"]) {
+  // 28.10.2026 · EXT-03 — + src/data : `data/repositories/auditMappe.js` porte
+  // torWache("audit_mappe") sur state:auditmappen, et la dérivation ne le voyait
+  // pas ; la clé n'était donc semée nulle part et le serveur la laissait à tous.
+  for (const w of ["src/modules", "src/lib", "src/legacy", "src/data"]) {
     const p = path.join(root, w);
     if (fs.existsSync(p)) gehe(p);
   }
