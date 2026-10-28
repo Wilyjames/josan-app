@@ -35,6 +35,7 @@ import {
 import {
   nichtkonformitaetenRepository as REGISTER, NK_QK, NK_STATUS, NK_HERKUNFT,
   NK_MELDEN_AN, NK_ZIEL_VIEW, nkStatus, nkFehlendeSchritte, nkSichtbarFuer,
+  NK_STATUS_WORT, NK_FEHLT_WORT,
 } from "../../../lib/audit/nichtkonformitaeten.js";
 import { NK_BEREICH } from "../rechte.js";
 import NkRegister from "../components/NkRegister.jsx";
@@ -98,8 +99,12 @@ describe("QM2 · UNIT — l'écran ne tient aucune vérité à lui", () => {
   });
 
   it("③ chaque état que le module peut produire a son mot à l'écran", () => {
+    // 28.10.2026 · EXT-03 — la table des mots a quitté l'écran pour le module
+    // (NK_STATUS_WORT) : le livre Qualität la lit aussi (« Inhalt = Bildschirm »).
+    // Même exigence, sur la table que l'écran importe, et l'écran l'importe.
+    expect(SOURCE).toContain("const STATUS_WORT = NK_STATUS_WORT;");
     for (const s of NK_STATUS) {
-      expect(SOURCE, `l'état « ${s} » n'a pas de mot`).toContain(`${s}:`);
+      expect(String(NK_STATUS_WORT[s] || ""), `l'état « ${s} » n'a pas de mot`).not.toBe("");
     }
   });
 
@@ -107,11 +112,13 @@ describe("QM2 · UNIT — l'écran ne tient aucune vérité à lui", () => {
     // La liste n'est pas recopiée de mémoire : elle est PRODUITE par le
     // module sur un dossier nu, puis sur un dossier complet.
     const nu = { id: "x" };
+    // 28.10.2026 · EXT-03 — même déplacement que ③ (NK_FEHLT_WORT).
+    expect(SOURCE).toContain("const FEHLT_WORT = NK_FEHLT_WORT;");
     for (const f of nkFehlendeSchritte(nu)) {
-      expect(SOURCE, `l'étape manquante « ${f} » n'a pas de phrase`).toContain(`${f}:`);
+      expect(String(NK_FEHLT_WORT[f] || ""), `l'étape manquante « ${f} » n'a pas de phrase`).not.toBe("");
     }
-    expect(SOURCE, "l'analyse de cause incomplète a sa propre phrase")
-      .toContain("ursache_unvollstaendig:");
+    expect(String(NK_FEHLT_WORT.ursache_unvollstaendig || ""), "l'analyse de cause incomplète a sa propre phrase")
+      .not.toBe("");
   });
 
   it("⑤ les sept origines de la lettre sont offertes à la saisie", () => {

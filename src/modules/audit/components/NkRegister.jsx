@@ -40,20 +40,13 @@ import { darfSchreiben, SCHREIB_BEREICHE } from "../../../lib/roles.js";
 import {
   nichtkonformitaetenRepository as REGISTER, NK_QK, NK_HERKUNFT, NK_SCHWERE,
   NK_MASSNAHME_ART, nkStatus, nkSichtbarFuer, nkAlleMassnahmenGemeldet,
+  NK_STATUS_WORT, NK_FEHLT_WORT, NK_SCHWERE_WORT, NK_ART_WORT, nkSichtbareMassnahmen, nkWirksamkeitWort,
 } from "../../../lib/audit/nichtkonformitaeten.js";
 import { NK_BEREICH } from "../rechte.js";
 
 /** Le mot de chaque état. Le statut est DÉRIVÉ du dossier ; cette table ne
  *  fait que le dire en allemand, et `tt` le dit dans les cinq autres. */
-const STATUS_WORT = Object.freeze({
-  erfasst: "Erfasst",
-  bewertet: "Bewertet",
-  massnahmen: "Maßnahmen festgelegt",
-  korrektur_gemeldet: "Korrektur gemeldet",
-  wirksamkeit_geprueft: "Wirksamkeit bestätigt",
-  wirksamkeit_fehlgeschlagen: "Maßnahme nicht wirksam",
-  geschlossen: "Geschlossen",
-});
+const STATUS_WORT = NK_STATUS_WORT;   // EXT-03 : la table vit au registre, le livre Qualität la lit aussi
 
 /** La gravité de l'affichage, et elle ne commande rien : elle colore le
  *  liseré, comme dans la file de décision. Un statut vit dans sa pastille. */
@@ -66,19 +59,10 @@ const STATUS_TON = Object.freeze({
 
 /** Les étapes manquantes, mot à mot. `nkFehlendeSchritte` rend les codes ;
  *  ici ils reçoivent leur phrase, et aucune ne porte de nombre. */
-const FEHLT_WORT = Object.freeze({
-  bewertung: "Bewertung fehlt",
-  sofortmassnahme: "Sofortmaßnahme fehlt",
-  ursache: "Ursachenanalyse fehlt",
-  ursache_unvollstaendig: "Ursachenanalyse unvollständig",
-  massnahmen: "Maßnahme fehlt",
-  korrektur: "Korrektur noch nicht gemeldet",
-  wirksamkeit: "Wirksamkeit nicht geprüft",
-  abschluss: "Noch nicht geschlossen",
-});
+const FEHLT_WORT = NK_FEHLT_WORT;
 
-const SCHWERE_WORT = Object.freeze({ gering: "Gering", mittel: "Mittel", hoch: "Hoch" });
-const ART_WORT = Object.freeze({ korrektur: "Korrektur", vorbeugung: "Vorbeugung" });
+const SCHWERE_WORT = NK_SCHWERE_WORT;
+const ART_WORT = NK_ART_WORT;
 
 /** Les filtres de la file. Chacun dit CE QU'IL MONTRE, jamais un nombre dans
  *  sa phrase : le compte vit dans la pastille à côté. */
@@ -308,7 +292,7 @@ export default function NkRegister({
 function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitarbeiter }) {
   const stand = n.status || nkStatus(n);
   const fehlt = Array.isArray(n.fehlendeSchritte) ? n.fehlendeSchritte : [];
-  const massnahmen = Array.isArray(n.massnahmen) ? n.massnahmen.filter((m) => m && !m.zurueckgezogenAm) : [];
+  const massnahmen = nkSichtbareMassnahmen(n);
   const geschlossen = stand === "geschlossen";
   const p = (geste) => () => onPanel(panel && panel.geste === geste ? null : { geste });
 
@@ -368,7 +352,7 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
           <dd>
             {n.wirksamkeit
               ? <span className="nk-w" data-anker="nk.wirksamkeit">
-                {tt(n.wirksamkeit.wirksam === true ? "Bestätigt" : "Nicht wirksam")}
+                {tt(nkWirksamkeitWort(n))}
               </span>
               : <span className="nk-offen" data-anker="nk.wirksamkeit">{tt("Nicht geprüft")}</span>}
           </dd>
