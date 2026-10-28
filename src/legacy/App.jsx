@@ -13434,7 +13434,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
     // part une fois par décision. Toutes les natures de congé y passent : la
     // porte du compte sait qu'« Unbezahlt frei » ne se prend pas sur le solde.
     const neuA=(tor.antraege||[]).find(x=>x&&x.id===id)||(a?{...a,status}:null);
-    const w=await abwesenheitWirkung({vorher:tor.antrag||a,nachher:neuA,antraege:tor.antraege||antraege,...wirkungKontext(),grund:grund||"",korrektur:clean(grund)?{rolle:drole,grund}:null,label:(a&&ANTRAG_META[a.typ]&&ANTRAG_META[a.typ].label)||"Antrag",schluessel:status+":"+((neuA&&neuA.entschieden)||"")});
+    const w=await abwesenheitWirkung({vorher:tor.antrag||a,nachher:neuA,antraege:tor.antraege||antraege,...wirkungKontext(),grund:grund||"",nachricht:status!=="abgelehnt",/* EXT-09 : la Ablehnung a SON message (n°214, avec le motif) — un seul */korrektur:clean(grund)?{rolle:drole,grund}:null,label:(a&&ANTRAG_META[a.typ]&&ANTRAG_META[a.typ].label)||"Antrag",schluessel:status+":"+((neuA&&neuA.entschieden)||"")});
     if(w.storno)stornoSatz=w.storno.satz;
     // Mois clos : le verrou a été passé AVANT la porte (motif obligatoire, sinon
     // `frage` le demande) ; le storno du compte reçoit ce même motif comme
@@ -13453,7 +13453,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
     // meme doctrine que lnNotify pour le LN refuse.
     if(status==="abgelehnt"&&a){const m=maByName(data&&data.stammdaten,a.name);
       if(m){const L=m.sprache||"de";
-        setMsgs([...(msgs||[]),{id:uid(),maId:m.id,name:a.name,from:"dispo",topic:"antrag",
+        setMsgs(alt=>[...(alt||msgs||[]),{id:uid(),maId:m.id,name:a.name,from:"dispo",topic:"antrag",
           text:`❌ ${ttFor(L,"Dein Antrag wurde abgelehnt")} · ${a.von||""}${a.bis&&a.bis!==a.von?" → "+a.bis:""}${grund?`: ${grund}`:""}`,
           ts:new Date().toISOString(),rd:true,rm:false}]);}}
     // CORRECTION 25.07 : approuver un congé ne décomptait RIEN. Le compteur de
