@@ -198,10 +198,7 @@ function Eintrag({ n, now, onOeffnen, onAktion, onKorrigieren }) {
       className={"nc-item p-" + prioKlasse(n.prioritaet) + (offen ? "" : " erledigt")}
       role="button" tabIndex={0}
       onClick={() => onOeffnen(n)}
-      // EXT-04 · 28.10.2026 — seule la LIGNE s'ouvre au clavier : une touche
-      // tapée dans un champ (motif) ou sur un bouton de la ligne remonte
-      // jusqu'ici, et l'espace d'un motif ouvrait l'avis (lu + navigation).
-      onKeyDown={(e) => { if (e.target !== e.currentTarget) return; if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOeffnen(n); } }}>
+      onKeyDown={(e) => { if (e.target !== e.currentTarget) return; /* EXT-04 : une touche d'un champ (motif) ou d'un bouton de la ligne n'ouvre pas l'avis */ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOeffnen(n); } }}>
       <span className="nc-dot" aria-hidden="true" />
       <div className="nc-main">
         <div className="nc-t">
