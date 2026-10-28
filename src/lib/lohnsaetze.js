@@ -654,7 +654,7 @@ export async function stammdatenSchreiben(sd, { schreiben, drole }) {
       darfLohn: lohnSchreibrecht(drole), nameVon: (ref) => namen.get(String(ref)) || null,
     });
   }
-  const blob = ohneLohnTeil(sd);
+  const blob = ohneLohnTeil(sd); schreiben = ohneKonfigSchreiben(schreiben, drole);   // R355 (Ende-zu-Ende lohn) : rollen/dispoPin nur mit config.write — beim Schreiben selbst (siehe Dateiende)
   // Rien a deposer : le magasin porte DEJA exactement cela (n°429).
   // F3 (28.09.2026) : le miroir part quand meme. Ce chemin-ci est celui du
   // role `lohn` qui regle UN taux sans toucher aux fiches — la part paie a
@@ -999,7 +999,7 @@ async function bueroZeilenFolgen(basis, neuSd) {
 //  EINMAL nach und meldet je Fiche die Felder, die sie geändert hat und die
 //  der Server nicht übernahm. Profile mit `mitarbeiter.write` : kein Lesen.
 // ============================================================
-const _verworfenHoerer = new Set();
+const _verworfenHoerer = new Set(); const VERWORFEN_FELDER = Object.freeze(["name", "tel", "email", "start", "bueroFunktion", "geburtstag", "eintritt", "austritt", "datevPersonalnr", "urlaubTage", "nichtAbrechnen", "einsatzbereich", "einsatzbereichAb", "geloescht", "kontoId"]);
 /** Abonniert die Meldung `[{ ref, name, felder }]` ; gibt das Abbestellen zurück. */
 export function aufFelderVerworfen(fn) { if (typeof fn === "function") _verworfenHoerer.add(fn); return () => _verworfenHoerer.delete(fn); }
 
@@ -1017,7 +1017,7 @@ async function verworfeneFelderMelden(basis, geschrieben) {
   for (const ref of refs) {
     const soll = geschrieben.mitarbeiter.find((m) => m && String(m.id) === ref); const alt = vorher.get(ref); const da = jetzt.get(ref);
     if (!soll || !da) continue;
-    const felder = [...new Set([...Object.keys(soll), ...Object.keys(alt)])].filter((k) => !gleich(soll[k], alt[k]) && !gleich(soll[k], da[k])).sort();
+    const felder = [...new Set([...Object.keys(soll), ...Object.keys(alt)])].filter((k) => VERWORFEN_FELDER.includes(k) && !gleich(soll[k], alt[k]) && !gleich(soll[k], da[k])).sort();   // R355 (Ende-zu-Ende) : nur Felder, die ein Schirm von lohn bearbeitet — die Normalisierung (funktionen …) ist keine Geste
     if (felder.length) funde.push({ ref, name: soll.name || alt.name || "", felder });
   }
   if (!funde.length) return null;
@@ -1039,4 +1039,28 @@ export async function stammdatenAbgleichen() {
   if (lohnBackend() === "tables" && ls) await lohnAbgleichen(ls, true);
   const d = abgleichBilanz().domaenen || {};
   return { verwaltung: { ...(d.verwaltung || {}) }, lohn: { ...(d.lohn || {}) } };
+}
+
+// ============================================================
+//  R355 · 28.10.2026 — Ende-zu-Ende lohn (Koordinator #25 6479394856),
+//  Schritt ① rot : « Keine Berechtigung — rollen ändert nur, wer das Recht
+//  dazu hat ». `normSd` legt IMMER `rollen` (ROLLEN_DEF + Haus) in die
+//  Stammdaten ; der Server hält `rollen` und `dispoPin` « streng » unter
+//  config.write (20261028020700). Ein Profil OHNE config.write schreibt sie
+//  daher gar nicht mit : fehlt das Feld, behält der Server seinen Stand
+//  (app_state_pfad_ohne). Mit config.write : wie bisher. Kein Recht gelockert.
+//  Nur beim Schreiben selbst : der Vergleich mit `letzterBlob` (n°429) bleibt.
+// ============================================================
+const ohneKonfigSchreiben = (schreiben, drole) => (k, v, ...rest) => schreiben(k, k === STAMMDATEN_KEY ? ohneKonfigTeil(v, drole) : v, ...rest);
+export const KONFIG_FELDER_STRENG = Object.freeze(["rollen", "dispoPin"]);
+const CONFIG_WRITE_SERVER = ["master", "chefin"];   // config.write : Administrator, GF (rolle_aus_drole)
+function ohneKonfigTeil(blob, drole) {
+  if (!blob || typeof blob !== "object" || DEMO) return blob;   // ohne Server (Demo) behält niemand das Feld : dort bleibt der Blob ganz
+  const akt = verlaufAkteur() || {};
+  const rollen = [drole, akt.drole, ...(Array.isArray(akt.droles) ? akt.droles : [])].filter(Boolean).map(String);
+  if (!rollen.length || rollen.some((r) => hatRecht("config.write", r, CONFIG_WRITE_SERVER))) return blob;
+  if (!KONFIG_FELDER_STRENG.some((k) => Object.prototype.hasOwnProperty.call(blob, k))) return blob;
+  const out = { ...blob };
+  for (const k of KONFIG_FELDER_STRENG) delete out[k];
+  return out;
 }
