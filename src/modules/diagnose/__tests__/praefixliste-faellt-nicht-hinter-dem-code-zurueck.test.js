@@ -193,6 +193,11 @@ const DYNAMISCHE_STELLEN = [
   //  `zeitraumGemerkt` reçoivent la clé de `zeitraumMerkKey`, toujours sous
   //  « josan:checkliste:zeitraum| » (préfixe admis « josan:checkliste: ») — lu, sain.
   "lib/dokument/zeitraumKette.js  key",
+  // 28.10.2026 (EXT-31, Audit P06, Schalter `v2:outbox_idb`) : `hooks.key` vaut
+  //  AUSSTAND_KEY (« ausstand:schreiben »), `ziel` sa sauvegarde
+  //  « ausstand:schreiben:migriert[:<ms>] » — préfixe admis « ausstand: » — lu, sain.
+  "lib/outboxIdb.js  hooks.key",
+  "lib/outboxIdb.js  ziel",
   "lib/sitzungsmagazin.js  k",
   // 08.10.2026, arrivé avec le socle du jour : `lib/storage.js` balaie les
   // tranches « spiegel:<préfixe> » qu'une version d'avant un correctif

@@ -3,6 +3,7 @@
 // vivent dans ce fichier, et tous les trois nommaient « hors ligne » ce qui
 // était une session morte. Le fait est désormais LU. La règle de
 // reconnaissance vit à côté, sans import, pour rester relisible.
+import { outboxIdbAn, outboxSchreiben, outboxDepot, outboxStarten, outboxBereit } from "./outboxIdb.js";
 import { istSitzungTot, sitzungTotMelden, sitzungWiederDa } from "./sitzung-tot.js"; import { istSchrumpfRefus, schrumpfRefusMelden, SCHRUMPF_SCHLUESSEL, listenFormen, entfernenNehmen } from "./schrumpfRefus.js";   // EXT-19 (3.5.2) : sans import retour
 
 // 02.09.2026, agents — UN REFUS QUE LE TEMPS NE GUÉRIRA PAS. Le serveur a
@@ -745,7 +746,7 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);const ent
   if(DEMO){meldeSchreiben(key);return;}
   if(istTeamModus()){
     const json=JSON.stringify(val);
-    ausstandMerken(key,json,"netz",versionen.get(key)||spiegelStandLesen(key));if(ent)ausstandEntfernenMerken(key,ent);return seriellSchreiben(key,async()=>{   // SIM5 : DEPOSER AVANT D'ATTENDRE (doctrine B). Un geste retenu DEVANT le reseau n'existait que dans la memoire de l'onglet : le fermer perdait la saisie. C'est mot pour mot la doctrine de `schreibungVormerken` (plus bas) — `localStorage` est synchrone, il est ecrit avant que la page ne meure — et le depot ne fait jamais doublon : `ausstandErledigt(key)` le retire des que l'ecriture aboutit. Pose SUR CETTE LIGNE et non au-dessus : `storage.js` est cite par numero de ligne par le LAUF 4.
+    ausstandMerken(key,json,"netz",versionen.get(key)||spiegelStandLesen(key));if(ent)ausstandEntfernenMerken(key,ent);return seriellSchreiben(key,async()=>{if(outboxIdbAn())await outboxDepot();   // EXT-31 P06 : déposé en IndexedDB avant le réseau. SIM5 : DEPOSER AVANT D'ATTENDRE (doctrine B). Un geste retenu DEVANT le reseau n'existait que dans la memoire de l'onglet : le fermer perdait la saisie. C'est mot pour mot la doctrine de `schreibungVormerken` (plus bas) — `localStorage` est synchrone, il est ecrit avant que la page ne meure — et le depot ne fait jamais doublon : `ausstandErledigt(key)` le retire des que l'ecriture aboutit. Pose SUR CETTE LIGNE et non au-dessus : `storage.js` est cite par numero de ligne par le LAUF 4.
     // n°460 ① — LE REFUS D'UNE ÉCRITURE PRÉCÉDENTE DE CETTE MÊME CLÉ N'EST
     // CONNU QU'ICI. La garde du n°428 en tête de `sSet` se juge à l'entrée,
     // donc AVANT que celle qui nous précède dans la file ait répondu. On la
@@ -863,8 +864,15 @@ function ausstandLesen(){
   if(ausstandCache)return ausstandCache;
   try{const v=localStorage.getItem(AUSSTAND_KEY);ausstandCache=v?JSON.parse(v):{};}
   catch{ausstandCache={};}
+  outboxAnstossen();
   return ausstandCache;
 }
+// 28.10.2026 · EXT-31 P06 — Schalter `v2:outbox_idb` (éteint par défaut) : la file
+// vit en IndexedDB, une entrée par clé (lib/outboxIdb.js). Éteint, rien ne change.
+let outboxGestartet=false;
+function outboxAnstossen(){if(outboxGestartet)return;outboxGestartet=true;
+  outboxStarten({key:AUSSTAND_KEY,lesen:()=>ausstandLesen(),setzen:(o)=>{ausstandCache=o;},
+    lsSchreiben:(o)=>{try{localStorage.setItem(AUSSTAND_KEY,JSON.stringify(o));ausstandAufPlatte=true;return true;}catch{ausstandAufPlatte=false;return false;}}});}
 // 03.09.2026, agents — LE DISQUE A-T-IL PRIS LA FILE ? Le quota plein etait
 // avale ici en silence, et `ausstehendeSchreibungen()` annoncait quand meme
 // « en attente » : la copie memoire ne survit ni au rechargement ni a la
@@ -872,6 +880,7 @@ function ausstandLesen(){
 let ausstandAufPlatte=true;
 function ausstandSchreiben(o){
   ausstandCache=o;
+  if(outboxSchreiben()){ausstandAufPlatte=true;return true;}   // EXT-31 P06 : Schalter allumé, IndexedDB prend la file
   try{localStorage.setItem(AUSSTAND_KEY,JSON.stringify(o));ausstandAufPlatte=true;return true;}
   catch{ausstandAufPlatte=false;return false;/* quota : on garde au moins la copie mémoire */}
 }
@@ -1307,6 +1316,7 @@ let versandLaeuft=null;const UEBERHOLT=Symbol("ueberholt");
 /** Rejouer la file. Rendu : { gesendet, offen }. Un échec ne vide jamais la
  *  file — ce qui n'est pas parti reste, et repartira au prochain essai. */
 export async function ausstandSenden(){
+  if(outboxIdbAn()){ausstandLesen();await outboxBereit();}   // EXT-31 P06 : la file chargée de la base avant de compter
   if(versandLaeuft){
     const r=await versandLaeuft.catch(()=>null);
     return{gesendet:0,offen:r?r.offen:ausstehendeSchreibungen().length,
@@ -1526,6 +1536,7 @@ export function beimStartSenden({team=false,online=true,offen=0,schonGesendet=fa
 let startGesendet=false;
 /** À appeler une fois l'app montée. Rendu : { gesendet, offen }. */
 export async function ausstandBeimStart(){
+  if(outboxIdbAn()){ausstandLesen();await outboxBereit();}   // EXT-31 P06
   const noch=beimStartSenden({
     team:istTeamModus(),
     online:typeof navigator==="undefined"?true:navigator.onLine!==false,
