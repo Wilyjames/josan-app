@@ -38,8 +38,12 @@ describe("a) Kasten duplizieren", () => {
     expect(f.indexOf("kastenDuplikatZiel(")).toBeLessThan(f.indexOf("await frage("));
     expect(f).toMatch(/w\.blocks\.splice\(dupEnde\?w\.blocks\.length:bi\+1,0,/);
     expect(f).toMatch(/if\(dupEnde\)toast\(tt\(DUPLIKAT_ANS_ENDE_HINWEIS\)\);/);
-    expect(f).toMatch(/if\(!dupEnde\)chatRepository\.bloeckeVerschieben/);
-    expect(f).toMatch(/if\(!dupEnde\)bestaetigungRepository\.bloeckeVerschieben/);
+    // 28.10.2026 · Train 3.5.5 (EXT-14): EXT-26 d4742e910 schiebt Chat und Bestätigungen
+    // erst nach bestätigtem Speichern der Woche nach (dupGespeichert). Die Absicht bleibt:
+    // bei dupEnde rückt nichts nach — beide Verschiebungen stehen weiter hinter if(!dupEnde).
+    expect(f).toMatch(/const dupGespeichert=dupEnde\?null:/);
+    expect(f).toMatch(/if\(!dupEnde\)dupGespeichert\.then\(g=>g==="ok"\?chatRepository\.bloeckeVerschieben/);
+    expect(f).toMatch(/if\(!dupEnde\)dupGespeichert\.then\(g=>g==="ok"\?bestaetigungRepository\.bloeckeVerschieben/);
     expect(f).toMatch(/\(async\(\)=>\{if\(dupEnde\)return;/);
     expect(DUPLIKAT_ANS_ENDE_HINWEIS).toBe("Kopie ans Ende gesetzt, damit Leistungsnachweise ihrem Kasten zugeordnet bleiben");
   });
