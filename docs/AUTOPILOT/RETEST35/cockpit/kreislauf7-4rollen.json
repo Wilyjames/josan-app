@@ -1,0 +1,391 @@
+[
+ {
+  "rolle": "master",
+  "schritte": [],
+  "anmeldung": {
+   "lebt": false,
+   "zustand": "unentschieden",
+   "grund": "l'ecran n'a pas fini de se poser en 60 s (dernier etat lu : unentschieden)"
+  }
+ },
+ {
+  "rolle": "chefin",
+  "schritte": [
+   {
+    "schritt": "Cockpit HEUTE 1280",
+    "ok": true,
+    "menue": true,
+    "pruef": {
+     "zeilen": 25,
+     "name_x": true,
+     "fn_x": true,
+     "bst_x": true,
+     "marken_rechts": true,
+     "name_eine_zeile": true,
+     "hoehe_gleich": true,
+     "kein_ueberlauf": true
+    },
+    "shot": "chefin_cockpit_heute_1280.png"
+   },
+   {
+    "schritt": "Cockpit HEUTE 1700",
+    "ok": true,
+    "menue": true,
+    "pruef": {
+     "zeilen": 25,
+     "name_x": true,
+     "fn_x": true,
+     "bst_x": true,
+     "marken_rechts": true,
+     "name_eine_zeile": true,
+     "hoehe_gleich": true,
+     "kein_ueberlauf": true
+    },
+    "shot": "chefin_cockpit_heute_1700.png"
+   },
+   {
+    "schritt": "Cockpit HEUTE 390",
+    "ok": true,
+    "menue": true,
+    "pruef": {
+     "zeilen": 25,
+     "name_x": true,
+     "fn_x": true,
+     "bst_x": true,
+     "marken_rechts": true,
+     "name_eine_zeile": true,
+     "hoehe_gleich": true,
+     "kein_ueberlauf": true
+    },
+    "shot": "chefin_cockpit_heute_390.png"
+   },
+   {
+    "schritt": "Rentabilität öffnen",
+    "ok": true,
+    "menue": true,
+    "schreib": [],
+    "shot": "chefin_rentab_offen.png"
+   },
+   {
+    "schritt": "Rentabilität erste Geste",
+    "ok": true,
+    "glocken": 0,
+    "schreib": []
+   },
+   {
+    "schritt": "Rundgang aller Menüs",
+    "ok": true,
+    "menuepunkte": 187,
+    "pageerror": 0,
+    "c42501": 0,
+    "auffaellig": [
+     {
+      "ansicht": "FUHRPARK",
+      "schreib": [
+       "201 POST /rest/v1/app_state[geo:*]"
+      ],
+      "c42501": [],
+      "pageerror": []
+     },
+     {
+      "ansicht": "UD",
+      "schreib": [
+       "500 PATCH /rest/v1/app_state[state:dokumente]"
+      ],
+      "c42501": [],
+      "pageerror": []
+     },
+     {
+      "ansicht": "VN",
+      "schreib": [
+       "200 PATCH /rest/v1/app_state[state:dokumente]"
+      ],
+      "c42501": [],
+      "pageerror": []
+     }
+    ],
+    "shot": "chefin_rundgang_ende.png"
+   },
+   {
+    "schritt": "Geo-Cache",
+    "ok": true,
+    "versuche": 1,
+    "schluessel": 1,
+    "max_je_schluessel": 1
+   }
+  ],
+  "anmeldung": {
+   "lebt": true,
+   "zustand": "angemeldet",
+   "grund": "la barre laterale est rendue : l'app ne se rend pas sans session"
+  },
+  "version": {
+   "ziel_im_text": false,
+   "zeile": null
+  },
+  "pageerror_gesamt": [],
+  "netz": {
+   "anfragen": 710,
+   "schreib": 3,
+   "c42501": 0
+  }
+ },
+ {
+  "rolle": "teamleiter",
+  "schritte": [
+   {
+    "schritt": "Cockpit HEUTE 1280",
+    "ok": true,
+    "menue": true,
+    "pruef": {
+     "zeilen": 25,
+     "name_x": true,
+     "fn_x": true,
+     "bst_x": true,
+     "marken_rechts": true,
+     "name_eine_zeile": true,
+     "hoehe_gleich": true,
+     "kein_ueberlauf": true
+    },
+    "shot": "teamleiter_cockpit_heute_1280.png"
+   },
+   {
+    "schritt": "Cockpit HEUTE 1700",
+    "ok": true,
+    "menue": true,
+    "pruef": {
+     "zeilen": 25,
+     "name_x": true,
+     "fn_x": true,
+     "bst_x": true,
+     "marken_rechts": true,
+     "name_eine_zeile": true,
+     "hoehe_gleich": true,
+     "kein_ueberlauf": true
+    },
+    "shot": "teamleiter_cockpit_heute_1700.png"
+   },
+   {
+    "schritt": "Cockpit HEUTE 390",
+    "ok": true,
+    "menue": true,
+    "pruef": {
+     "zeilen": 25,
+     "name_x": true,
+     "fn_x": true,
+     "bst_x": true,
+     "marken_rechts": true,
+     "name_eine_zeile": true,
+     "hoehe_gleich": true,
+     "kein_ueberlauf": true
+    },
+    "shot": "teamleiter_cockpit_heute_390.png"
+   },
+   {
+    "schritt": "Rentabilität öffnen",
+    "ok": true,
+    "menue": true,
+    "schreib": [],
+    "shot": "teamleiter_rentab_offen.png"
+   },
+   {
+    "schritt": "Rentabilität erste Geste",
+    "ok": true,
+    "glocken": 0,
+    "schreib": []
+   },
+   {
+    "schritt": "Rundgang aller Menüs",
+    "ok": true,
+    "menuepunkte": 52,
+    "pageerror": 0,
+    "c42501": 0,
+    "auffaellig": [],
+    "shot": "teamleiter_rundgang_ende.png"
+   },
+   {
+    "schritt": "Geo-Cache",
+    "ok": true,
+    "versuche": 0,
+    "schluessel": 0,
+    "max_je_schluessel": 0
+   }
+  ],
+  "anmeldung": {
+   "lebt": true,
+   "zustand": "seitenleiste",
+   "grund": "session ouverte pour p-rolle-teamleiter@josan-test.invalid (barre laterale a l'ecran apres 38 s)"
+  },
+  "version": {
+   "ziel_im_text": false,
+   "zeile": null
+  },
+  "pageerror_gesamt": [],
+  "netz": {
+   "anfragen": 307,
+   "schreib": 0,
+   "c42501": 0
+  }
+ },
+ {
+  "rolle": "projektmanager",
+  "schritte": [
+   {
+    "schritt": "Cockpit HEUTE 1280",
+    "ok": null,
+    "menue": false,
+    "pruef": null,
+    "shot": "projektmanager_cockpit_heute_1280.png (Abschnitt fehlt)"
+   },
+   {
+    "schritt": "Cockpit HEUTE 1700",
+    "ok": null,
+    "menue": false,
+    "pruef": null,
+    "shot": "projektmanager_cockpit_heute_1700.png (Abschnitt fehlt)"
+   },
+   {
+    "schritt": "Cockpit HEUTE 390",
+    "ok": null,
+    "menue": false,
+    "pruef": null,
+    "shot": "projektmanager_cockpit_heute_390.png (Abschnitt fehlt)"
+   },
+   {
+    "schritt": "Rentabilität öffnen",
+    "ok": true,
+    "menue": true,
+    "schreib": [],
+    "shot": "projektmanager_rentab_offen.png"
+   },
+   {
+    "schritt": "Rentabilität erste Geste",
+    "ok": true,
+    "glocken": 0,
+    "schreib": []
+   },
+   {
+    "schritt": "Rundgang aller Menüs",
+    "ok": true,
+    "menuepunkte": 29,
+    "pageerror": 0,
+    "c42501": 0,
+    "auffaellig": [],
+    "shot": "projektmanager_rundgang_ende.png"
+   },
+   {
+    "schritt": "Geo-Cache",
+    "ok": true,
+    "versuche": 0,
+    "schluessel": 0,
+    "max_je_schluessel": 0
+   }
+  ],
+  "anmeldung": {
+   "lebt": true,
+   "zustand": "seitenleiste",
+   "grund": "session ouverte pour p-rolle-projektmanager@josan-test.invalid (barre laterale a l'ecran apres 17 s)"
+  },
+  "version": {
+   "ziel_im_text": false,
+   "zeile": null
+  },
+  "pageerror_gesamt": [],
+  "netz": {
+   "anfragen": 142,
+   "schreib": 0,
+   "c42501": 0
+  }
+ },
+ {
+  "rolle": "einsatzleiter",
+  "schritte": [
+   {
+    "schritt": "Cockpit HEUTE 1280",
+    "ok": true,
+    "menue": true,
+    "pruef": {
+     "zeilen": 25,
+     "name_x": true,
+     "fn_x": true,
+     "bst_x": true,
+     "marken_rechts": true,
+     "name_eine_zeile": true,
+     "hoehe_gleich": true,
+     "kein_ueberlauf": true
+    },
+    "shot": "einsatzleiter_cockpit_heute_1280.png"
+   },
+   {
+    "schritt": "Cockpit HEUTE 1700",
+    "ok": true,
+    "menue": true,
+    "pruef": {
+     "zeilen": 25,
+     "name_x": true,
+     "fn_x": true,
+     "bst_x": true,
+     "marken_rechts": true,
+     "name_eine_zeile": true,
+     "hoehe_gleich": true,
+     "kein_ueberlauf": true
+    },
+    "shot": "einsatzleiter_cockpit_heute_1700.png"
+   },
+   {
+    "schritt": "Cockpit HEUTE 390",
+    "ok": true,
+    "menue": true,
+    "pruef": {
+     "zeilen": 25,
+     "name_x": true,
+     "fn_x": true,
+     "bst_x": true,
+     "marken_rechts": true,
+     "name_eine_zeile": true,
+     "hoehe_gleich": true,
+     "kein_ueberlauf": true
+    },
+    "shot": "einsatzleiter_cockpit_heute_390.png"
+   },
+   {
+    "schritt": "Rentabilität öffnen",
+    "ok": null,
+    "menue": false,
+    "schreib": [],
+    "shot": "einsatzleiter_rentab_offen.png"
+   },
+   {
+    "schritt": "Rundgang aller Menüs",
+    "ok": true,
+    "menuepunkte": 50,
+    "pageerror": 0,
+    "c42501": 0,
+    "auffaellig": [],
+    "shot": "einsatzleiter_rundgang_ende.png"
+   },
+   {
+    "schritt": "Geo-Cache",
+    "ok": true,
+    "versuche": 0,
+    "schluessel": 0,
+    "max_je_schluessel": 0
+   }
+  ],
+  "anmeldung": {
+   "lebt": true,
+   "zustand": "seitenleiste",
+   "grund": "session ouverte pour p-rolle-einsatzleiter@josan-test.invalid (barre laterale a l'ecran apres 17 s)"
+  },
+  "version": {
+   "ziel_im_text": false,
+   "zeile": null
+  },
+  "pageerror_gesamt": [],
+  "netz": {
+   "anfragen": 293,
+   "schreib": 0,
+   "c42501": 0
+  }
+ }
+]
