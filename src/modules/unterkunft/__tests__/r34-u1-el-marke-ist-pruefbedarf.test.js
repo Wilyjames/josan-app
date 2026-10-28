@@ -69,6 +69,8 @@ describe("R34 · U1 — la case 🏠 de l'Einsatzleitung est un Prüfbedarf", ()
     const app = lies("../../../legacy/App.jsx");
     const zeile = app.split("\n").find((l) => l.includes('ankerName="kasten-adresse"'));
     expect(zeile).toContain('{adresseHinweis(b.addr)&&<span className="hint" data-anker="kasten-adresse-unvollstaendig"');
-    expect(zeile).toContain('pruefen={()=>""}');                     // ne bloque pas
+    // r35 (Zug 3.5, Merge mit W1) : l'adresse incomplète ne bloque pas — le juge du champ est
+    // celui du MOIS CLOS (kastenUrteil, W1 « chaque geste du plan passe par monatSperrt »), jamais adresseHinweis.
+    expect(zeile).toContain('pruefen={()=>kastenUrteil(bi)}'); expect(zeile).not.toMatch(/pruefen=\{\(\)=>[^}]*adresse(Hinweis|Genau)/);   // ne bloque pas
   });
 });
