@@ -5493,7 +5493,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
      nommee (--mobbar-raum, bloc ANKER-P3-COQUE) et non recopiee, pour qu une
      barre plus haute ne laisse pas cette regle derriere elle. Le !important
      etait deja la et le reste : le bloc @media(max-width:1020px) en pose un. */
-  .content{padding:10px 10px 0!important;min-width:0;max-width:100%;overflow-x:hidden;overflow-x:clip}/* W2 : clip, pas hidden — voir l.1792 */ /* EXT-24, 28.10.2026 (3.5.5, Inhaber Prod 3.5.4.1, Koordinator PR 33) : unten kein eigener Abstand mehr - die Fussleiste reserviert .mobbar-platz (Fussleistenhoehe plus Zone sure), sonst lagen 62 px Leere unter der letzten Zeile. Bank design.scroll-ueberall-2. */ .content>:last-child,.content>:last-child>:last-child,.content>:last-child>:last-child>:last-child{margin-bottom:0}
+  .content{padding:10px 10px 0!important;min-width:0;max-width:100%;overflow-x:hidden;overflow-x:clip}/* W2 : clip, pas hidden — voir l.1792 */ /* EXT-24, 28.10.2026 (3.5.5, Inhaber Prod 3.5.4.1, Koordinator PR 33) : unten kein eigener Abstand mehr - die Fussleiste reserviert .mobbar-platz (Fussleistenhoehe plus Zone sure), sonst lagen 62 px Leere unter der letzten Zeile. Bank design.scroll-ueberall-2. Die verborgene .print-title am Ende zaehlt nicht als letztes Kind (Wochenplan, 18 px). */ .content>:last-child,.content>:last-child>:last-child,.content>:last-child>:last-child>:last-child,.content>:last-child>:nth-last-child(1 of :not(.print-title)),.content>:last-child>:nth-last-child(1 of :not(.print-title))>:last-child{margin-bottom:0}
   .sec{margin-bottom:12px;border-radius:14px;min-width:0}
   .sec-b{padding:11px 12px}
   .sec-sub{padding:9px 12px 0}
