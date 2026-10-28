@@ -1907,6 +1907,10 @@
     "20261030390200": [
       "funktion:chat_faden_bilanz(p_gruppen jsonb, p_mich text, p_dedup boolean)",
       "koerper:chat_faden_bilanz(p_gruppen jsonb, p_mich text, p_dedup boolean)"
+    ],
+    "20261030391000": [
+      "funktion:chat_ungelesen_tabellen(p_konv uuid[])",
+      "koerper:chat_ungelesen_tabellen(p_konv uuid[])"
     ]
   }
 }
