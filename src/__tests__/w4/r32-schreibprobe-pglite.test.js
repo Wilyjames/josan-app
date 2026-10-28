@@ -31,7 +31,7 @@ describe("app_state_probe — juger sans écrire", () => {
   it("la cascade de l'Einsatzleitung (retirer le LN du Kasten 0) : refusée — rien n'est écrit", async () => {
     await setzen(db, "state:ln", LN());
     const vor = await lesen(db, "state:ln");
-    const { "KW43|0|1": _weg, ...rest } = LN();
+    const rest = { ...LN() }; delete rest["KW43|0|1"];
     const urteil = await probe("einsatzleiter", "state:ln", rest);
     expect(urteil).not.toBe("ok");
     expect(urteil).toMatch(/^(projiziert|abgelehnt: )/);
@@ -40,7 +40,7 @@ describe("app_state_probe — juger sans écrire", () => {
   it("la même cascade par le LN-Management : ok — et toujours rien d'écrit", async () => {
     await setzen(db, "state:ln", LN());
     const vor = await lesen(db, "state:ln");
-    const { "KW43|0|1": _weg, ...rest } = LN();
+    const rest = { ...LN() }; delete rest["KW43|0|1"];
     // 28.10.2026 (EXT-19 · 3.5.4, Listen-Wache) : sans annonce, la perte est refusée ; la cascade sonde AVEC
     // les retraits qu'elle annoncera (app_state_probe à trois arguments, 20261030290000) → « ok ».
     expect(await probe("lnb", "state:ln", rest)).toMatch(/^abgelehnt: schrumpfen_verboten/);
@@ -60,7 +60,7 @@ describe("app_state_probe — juger sans écrire", () => {
   });
   it("state:tankbelegzuordnung : la cascade du plan (retirer l'entrée du chantier) passe (phase 2, part plan)", async () => {
     await setzen(db, "state:tankbelegzuordnung", TBZ());
-    const { "bl-a": _a, ...rest } = TBZ();
+    const rest = { ...TBZ() }; delete rest["bl-a"];
     expect(await probe("einsatzleiter", "state:tankbelegzuordnung", rest)).toBe("ok");
     expect((await lesen(db, "state:tankbelegzuordnung")).value).toEqual(TBZ());
   });

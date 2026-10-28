@@ -9,6 +9,13 @@
 //  erklären », et le monde d'exercice fait le reste. Cette amorce ne joue
 //  rien elle-même, ne pose aucun ordre, n'écrit rien.
 //
+//  28.10.2026 · Wortlaut 346 : « chaque profil doit pouvoir avoir en haut un
+//  onglet tutorial où tout lui est expliqué, même avec les animations »,
+//  sur les données de démonstration. Wortlaut 347 : le concept du Tutorial,
+//  version 1, est accepté et se programme (docs/KONZEPT-TUTORIAL-V1.md).
+//  Wortlaut 363 : le point « Tutorial » du menu doit être mieux présenté.
+//  Citation seulement : aucune logique n'a bougé.
+//
 //  DRAPEAU FERMÉ, ELLE REND NULL : le rendu de chaque écran est inchangé
 //  tant que la phase 2 n'a pas ouvert la bascule (l'audit d'harmonie du
 //  lot M3 tourne pendant ce temps). Une vue sans chapitre rend null aussi :

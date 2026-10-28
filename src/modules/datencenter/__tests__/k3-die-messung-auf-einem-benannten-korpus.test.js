@@ -26,6 +26,7 @@
 import { describe, it, expect } from "vitest";
 import { writeFileSync, mkdirSync } from "node:fs";
 import process from "node:process";
+import { artefaktZiel } from "../../../__tests__/_artefakt.js";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { liste as leserListe, fuerObjekt } from "../../../lib/dokument/leser.js";
@@ -124,8 +125,9 @@ describe("K3 · la mesure sur le corpus « K3-Muster-2000 »", () => {
       aussage: "Gemessen, nicht beurteilt : dieser Banc behauptet keinen Gewinn.",
       erzeugtVon: "src/modules/datencenter/__tests__/k3-die-messung-auf-einem-benannten-korpus.test.js",
     };
-    mkdirSync(dirname(ZIEL), { recursive: true });
-    writeFileSync(ZIEL, JSON.stringify(ergebnis, null, 1) + "\n", "utf8");
+    const AUS = artefaktZiel(ZIEL);   // 28.10.2026 : fichier suivi seulement avec ERZEUGEN=1
+    mkdirSync(dirname(AUS), { recursive: true });
+    writeFileSync(AUS, JSON.stringify(ergebnis, null, 1) + "\n", "utf8");
 
     for (const k of ["erste_seite", "dossier_oeffnen", "deckung_neu_berechnen", "veille", "vorschlaege"]) {
       expect(typeof zeilen[k].kaltMs, k).toBe("number");

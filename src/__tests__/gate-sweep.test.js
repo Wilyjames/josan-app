@@ -60,6 +60,7 @@
 //  ce banc.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { artefaktZiel } from "./_artefakt.js";
 import { readFileSync, existsSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, statSync, utimesSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
@@ -1160,9 +1161,10 @@ describe("GATE SWEEP · la mémoire du fichier committé", () => {
     // salirait le dépôt d'un fichier « modifié » qui dit la même chose.
     const sansDatum = (o) => JSON.stringify({ ...o, erzeugtAm: null });
     if (ALT && sansDatum(ALT) === sansDatum(neu)) return expect(ALT.tore.length).toBe(TORE.length);
-    mkdirSync(dirname(ZIEL), { recursive: true });
-    writeFileSync(ZIEL, alsJson(neu, ["tore"]), "utf8");
-    expect(JSON.parse(readFileSync(ZIEL, "utf8")).tore.length).toBe(TORE.length);
+    const AUS = artefaktZiel(ZIEL);   // 28.10.2026 : fichier suivi seulement avec ERZEUGEN=1
+    mkdirSync(dirname(AUS), { recursive: true });
+    writeFileSync(AUS, alsJson(neu, ["tore"]), "utf8");
+    expect(JSON.parse(readFileSync(AUS, "utf8")).tore.length).toBe(TORE.length);
   });
 });
 
