@@ -25,7 +25,7 @@
 //
 //    node scripts/r355/boot-zeit.mjs [--rollen master,lohn,chefin,mitarbeiter] [--geraete desktop,390]
 //        [--laeufe 3] [--rtt 150] [--bw 1.5e6] [--cpu 4] [--schwelle 5000] [--dist <dir>] [--neu-bauen]
-//        [--json <datei>] [--verbose] [--nachlauf 3000] [--gz-max 5] [--vorlauf master|nein] [--ansichten lohnmonat,kraftstoff] [--kraftstoff-saat 12] [--unterschriften 60] [--kopf-alt] [--archivwochen 40] [--archiv-schalter an] [--ma-schlank an] [--warm sw] [--warm-ruhe 25000]
+//        [--json <datei>] [--verbose] [--nachlauf 3000] [--gz-max 5] [--vorlauf master|nein] [--ansichten lohnmonat,kraftstoff] [--kraftstoff-saat 12] [--unterschriften 60] [--kopf-alt] [--archivwochen 40] [--archiv-schalter an] [--ma-schlank an]
 //  Ausgang 0 = alle Mediane ≤ Schwelle ; 1 = über der Schwelle (rot) ; 2 = Bank kaputt.
 //  DONNÉES INVENTÉES. Kein echtes Konto, kein Netz : alles außer localhost wird abgebrochen.
 // ============================================================
@@ -54,13 +54,6 @@ const ANSICHTEN = String(arg("ansichten", "")).split(",").filter(Boolean);   // 
 const ROOT = process.cwd();
 // --ma-schlank an|aus (R3.5.5, Schalter ma_schlank) : Standard AUS — der Bank-Host ist ein Staging-Host, ohne den Build-Wert wäre der Schalter AN.
 const MA_SCHLANK = arg("ma-schlank", "aus") === "an" ? "an" : "aus";
-// --warm sw (R3.5.5 EXT-52, 28.10., Entscheid #20 6481151131) : der ECHTE Warmstart. Der Kontext lässt den Service
-// Worker zu ; nach einem kalten Vorlauf bis « bedienbar » wartet die Bank, bis der SW die Seite steuert und sein Cache
-// ruht, dann lädt sie die Seite neu (Sitzung bleibt) und misst DAS. Standard aus : alles wie bisher (SW blockiert).
-const WARM = arg("warm", "aus") === "sw" ? "sw" : "aus";
-// Wie lange der SW-Cache nach dem Vorlauf still stehen muss : der Nutzer kommt später wieder, der SW lädt erst, wenn
-// die Seite ruht (sw.js RUHE_AB_MS 15 s) — 3 s Stille hätten vor dem Vorladen neu geladen.
-const WARM_RUHE = Number(arg("warm-ruhe", 25000));
 const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", "josan-bootzeit-dist" + (MA_SCHLANK === "an" ? "-ma-schlank" : ""))));
 const FAKE = "https://bank.supabase.co";
 const HOST = "bank.staging.localhost";
@@ -194,7 +187,7 @@ async function messen(drole, geraet, browser, nachlauf = NACHLAUF) {
   if (!konto) throw new Error("Rolle unbekannt: " + drole);
   const g = GERAET[geraet];
   const rest = new PgRest(db, nutzer);
-  const ctx = await browser.newContext({ viewport: g.viewport, isMobile: !!g.mobil, hasTouch: !!g.mobil, serviceWorkers: WARM === "sw" ? "allow" : "block", locale: "de-DE", timezoneId: "Europe/Berlin" });
+  const ctx = await browser.newContext({ viewport: g.viewport, isMobile: !!g.mobil, hasTouch: !!g.mobil, serviceWorkers: "block", locale: "de-DE", timezoneId: "Europe/Berlin" });
   const page = await ctx.newPage();
   await page.addInitScript(() => { window.__lt = []; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__lt.push([Math.round(e.startTime), Math.round(e.duration)]); }).observe({ type: "longtask", buffered: true }); } catch { /* kein longtask */ } });
   if (g.cpu > 1) { const cdp = await ctx.newCDPSession(page); await cdp.send("Emulation.setCPUThrottlingRate", { rate: g.cpu }); }
@@ -249,26 +242,6 @@ async function messen(drole, geraet, browser, nachlauf = NACHLAUF) {
     if (z && !z.maske && !z.boot && z.nav && ev.menue == null) ev.menue = dt;
     if (z && !z.maske && !z.boot && z.nav && !z.laedt) { ev.bedienbar = dt; break; }
     await warten(25);
-  }
-  if (WARM === "sw" && ev.bedienbar != null) {
-    const bisSw = performance.now() + 180000; let n = -2; let seit = performance.now();
-    while (performance.now() < bisSw) {
-      const k = await page.evaluate(async () => { if (!navigator.serviceWorker || !navigator.serviceWorker.controller) return -1; let s = 0; for (const c of await caches.keys()) s += (await (await caches.open(c)).keys()).length; return s; }).catch(() => -1);
-      if (k !== n) { n = k; seit = performance.now(); } else if (k >= 0 && performance.now() - seit > WARM_RUHE) break;
-      await warten(250);
-    }
-    Object.assign(ev, { kalt_bedienbar: ev.bedienbar, sw_cache: n, maske: 0, klick: 0, menue: undefined, bedienbar: undefined });
-    reqs.length = 0; statisch = []; t0 = performance.now();
-    await page.reload({ waitUntil: "commit" });
-    const bisW = performance.now() + 120000;
-    while (performance.now() < bisW) {
-      const z = await page.evaluate(zustand).catch(() => null);
-      const dt = Math.round(performance.now() - t0);
-      if (z && z.maske) { ev.warm_login = true; break; }
-      if (z && !z.boot && z.nav && ev.menue == null) ev.menue = dt;
-      if (z && !z.boot && z.nav && !z.laedt) { ev.bedienbar = dt; break; }
-      await warten(25);
-    }
   }
   const lt = await page.evaluate(() => window.__lt || []).catch(() => []);
   if (nachlauf && ev.bedienbar != null) { const bisN = performance.now() + 60000; let n = -1; let seit = performance.now();

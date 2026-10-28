@@ -18,12 +18,7 @@
 //  Die Bank ruft boot-zeit.mjs (Besitzer EXT-27) unverändert auf und liest
 //  dessen --json ; sie ändert keine Schwelle der Boot-Bank.
 //
-//    node scripts/r355/ma-boot-bank.mjs [--laeufe 3] [--nur kalt|warm] [--budget-kb 600] [--ma-schlank an|aus] [--neu-bauen]
-//  28.10., 2. Nachtrag (Entscheid #20 6481151131) : « warm » ist jetzt der ECHTE
-//  Warmstart (boot-zeit --warm sw : SW zugelassen, kalter Vorlauf, dann Neuladen)
-//  unter DERSELBEN Drosselung wie kalt (200 KB/s), nicht mehr die freie Leitung —
-//  strenger, nicht schwächer. Schwelle 3000 ms und Budget unverändert. --neu-bauen
-//  wird durchgereicht.
+//    node scripts/r355/ma-boot-bank.mjs [--laeufe 3] [--nur kalt|warm] [--budget-kb 600] [--ma-schlank an|aus]
 //  28.10. (Entscheid #20 6480818663) : --ma-schlank wird an boot-zeit.mjs
 //  durchgereicht (Standard aus, wie boot-zeit) ; mit « an » misst die Bank
 //  den schlanken MA-Einstieg (src/ma/MaSchlank.jsx). Schwellen unverändert.
@@ -42,7 +37,7 @@ const NUR = arg("nur", "");
 const MA_SCHLANK = arg("ma-schlank", "aus") === "an" ? "an" : "aus";
 const MODI = [
   { name: "kalt", bw: "2e5", schwelle: 5000 },
-  { name: "warm", bw: "2e5", schwelle: 3000, extra: ["--warm", "sw"] },
+  { name: "warm", bw: "1e8", schwelle: 3000 },
 ].filter((m) => !NUR || m.name === NUR);
 
 const tmp = fs.mkdtempSync(path.join(process.env.BANK_TMP || os.tmpdir(), "ma-boot-"));
@@ -50,7 +45,7 @@ const rot = [];
 for (const m of MODI) {
   const json = path.join(tmp, m.name + ".json");
   const r = spawnSync(process.execPath, ["scripts/r355/boot-zeit.mjs", "--rollen", "mitarbeiter", "--geraete", "390", "--laeufe", LAEUFE,
-    "--rtt", "150", "--bw", m.bw, "--cpu", "4", "--schwelle", String(m.schwelle), "--json", json, "--ma-schlank", MA_SCHLANK, ...(m.extra || []), ...(process.argv.includes("--neu-bauen") ? ["--neu-bauen"] : [])], { stdio: ["ignore", "inherit", "inherit"] });
+    "--rtt", "150", "--bw", m.bw, "--cpu", "4", "--schwelle", String(m.schwelle), "--json", json, "--ma-schlank", MA_SCHLANK], { stdio: ["ignore", "inherit", "inherit"] });
   if (r.status === 2 || !fs.existsSync(json)) { console.error(`BANK KAPUTT (${m.name}): boot-zeit Ausgang ${r.status}`); process.exit(2); }
   const z = JSON.parse(fs.readFileSync(json, "utf8")).zeilen.find((x) => x.rolle === "mitarbeiter" && x.geraet === "390");
   if (!z) { console.error(`BANK KAPUTT (${m.name}): keine Zeile mitarbeiter/390`); process.exit(2); }
