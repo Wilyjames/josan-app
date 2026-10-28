@@ -62,7 +62,7 @@ create table if not exists public.papierkorb (
   entfernt_von            uuid,                          -- auth.uid() ; NULL = service
   rolle                   text,                          -- les rôles du compte, ou 'service'
   grund                   text,
-  quelle                  text not null,                 -- dokumente_entfernen | dienst | zeile_geloescht | schreiben | papierkorb_ablegen
+  quelle                  text not null,                 -- loeschgeste | dienst | zeile_geloescht | schreiben | papierkorb_ablegen
   kv_version_vorher       bigint,
   wiederhergestellt_am    timestamptz,
   wiederhergestellt_von   uuid,
@@ -261,7 +261,7 @@ begin
     v_ids := '{}';
   end;
   if coalesce(array_length(v_ids, 1), 0) > 0 and tg_op = 'UPDATE' then
-    v_quelle := 'dokumente_entfernen';
+    v_quelle := 'loeschgeste';
   else
     v_ids := null;
     v_quelle := case when tg_op = 'DELETE' then 'zeile_geloescht'

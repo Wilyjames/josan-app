@@ -23,7 +23,7 @@ export const darfPapierkorbWiederherstellen = (drole) =>
   hatRecht("sonder.vollzugriff", drole, VOLL) && hatRecht("schreiben.dateien", drole);
 
 const QUELLE = {
-  dokumente_entfernen: "gelöscht",
+  loeschgeste: "gelöscht",
   dienst: "Systemwartung",
   zeile_geloescht: "Liste gelöscht",
   schreiben: "überschrieben",

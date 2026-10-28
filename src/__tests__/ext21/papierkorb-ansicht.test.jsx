@@ -28,7 +28,7 @@ import { DROLE_ORDER } from "../../lib/roles.js";
 
 const ZEILEN = [
   { id: "p1", domaene: "dokumente", eintrag_id: "dok-1", vorlage: "LNW-FWD", akte: "AKTE-2026-0007", entfernt_am: "2026-10-28T11:40:00Z",
-    rolle: "administrator", grund: "Dublette", quelle: "dokumente_entfernen", wiederhergestellt_am: null },
+    rolle: "administrator", grund: "Dublette", quelle: "loeschgeste", wiederhergestellt_am: null },
   { id: "p2", domaene: "dokumente", eintrag_id: "dok-2", vorlage: "JOS-QM-CL-BAU-001", akte: null, entfernt_am: "2026-10-27T08:00:00Z",
     rolle: "service", grund: null, quelle: "dienst", wiederhergestellt_am: "2026-10-28T12:00:00Z" },
 ];

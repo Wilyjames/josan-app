@@ -121,7 +121,7 @@ describe("① la geste EXT-19 dépose au Papierkorb, à l'octet", () => {
       expect(z.entfernt_von).toBe(SUB.administrator);
       expect(z.rolle).toMatch(/administrator/);
       expect(z.grund).toBe("Dublette");
-      expect(z.quelle).toBe("dokumente_entfernen");
+      expect(z.quelle).toBe("loeschgeste");   // 28.10 12:47Z, Koordinator #30 : « quelle = loeschgeste »
       expect(z.domaene).toBe("dokumente");
       expect(z.schluessel).toBe(KEY);
       expect(Number(z.kv_version_vorher)).toBe(vorher.v);
