@@ -76,7 +76,7 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       expect(ansichtenVon(p)).toContain("konto");
     }
     const sehenDiagnose = PROFILE.filter((p) => ansichtenVon(p).includes("diagnose"));
-    expect(sehenDiagnose).toEqual(["master"]);
+    expect(sehenDiagnose).toEqual(["master", "qm"]);   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300
     expect(istAdmin("chefin")).toBe(true);           // 161 : voller Zugriff wie Master…
     expect(ansichtenVon("chefin")).not.toContain("diagnose"); // …sauf la limite nommee
   });

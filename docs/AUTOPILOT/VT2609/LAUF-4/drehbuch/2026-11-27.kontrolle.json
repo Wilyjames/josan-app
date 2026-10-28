@@ -12090,12 +12090,12 @@
    ]
   },
   {
-   "id": "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.kostenSpeichern#kontrolle",
+   "id": "2026-11-27|qm|falscher-akteur|verwaltungRepository.kostenSpeichern#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T19:50",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenSpeichern (src/modules/verwaltung/repository.js:3552)",
@@ -12122,12 +12122,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "kosten",
      "anker": "verwaltung-kosten-erfassen",
      "ort": "Kosten › ＋ Kostenposition / Verpflegung je Baustelle"
@@ -12144,9 +12144,9 @@
      "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "verwaltung"
     }
    ],
@@ -12160,7 +12160,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente verwaltungRepository.kostenSpeichern : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente verwaltungRepository.kostenSpeichern : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "kosten",
     "anker": [
@@ -12178,7 +12178,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }
@@ -12795,12 +12795,12 @@
    ]
   },
   {
-   "id": "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.urlaubSpeichern#kontrolle",
+   "id": "2026-11-27|qm|falscher-akteur|verwaltungRepository.urlaubSpeichern#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T19:56",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubSpeichern (src/modules/verwaltung/repository.js:3529)",
@@ -12819,7 +12819,7 @@
       "uebertrag": 1
      }
     },
-    "akteur": "Jonas Reuter",
+    "akteur": "Qualitätsmanagement",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -12831,12 +12831,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "urlaubverw",
      "anker": "verwaltung-urlaubskonto-bearbeiten",
      "ort": "Urlaub-Verwaltung › Urlaubs-Dossier › ✎ bearbeiten"
@@ -12853,9 +12853,9 @@
      "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "verwaltung"
     }
    ],
@@ -12869,7 +12869,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente verwaltungRepository.urlaubSpeichern : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente verwaltungRepository.urlaubSpeichern : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "urlaubverw",
     "anker": [
@@ -12886,7 +12886,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }
@@ -13142,12 +13142,12 @@
    ]
   },
   {
-   "id": "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.urlaubVorlageSetzen#kontrolle",
+   "id": "2026-11-27|qm|falscher-akteur|verwaltungRepository.urlaubVorlageSetzen#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T19:59",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageSetzen (src/modules/verwaltung/repository.js:3545)",
@@ -13156,7 +13156,7 @@
    "eingabe": {
     "fileId": "urlaubvorlage-vt2609-01",
     "fname": "Urlaubsantrag-Vorlage-2026.pdf",
-    "akteur": "Jonas Reuter",
+    "akteur": "Qualitätsmanagement",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -13168,12 +13168,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "urlaubverw",
      "anker": "verwaltung-urlaub-vorlage",
      "ort": "Urlaub-Verwaltung › 📤 Vorlage hochladen"
@@ -13190,9 +13190,9 @@
      "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "verwaltung"
     }
    ],
@@ -13206,7 +13206,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente verwaltungRepository.urlaubVorlageSetzen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente verwaltungRepository.urlaubVorlageSetzen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "urlaubverw",
     "ankerVorschlag": [
@@ -13223,7 +13223,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }
@@ -17312,12 +17312,12 @@
    ]
   },
   {
-   "id": "2026-11-27|statistiker|falscher-akteur|koordinationRepository.zielLoeschen#kontrolle",
+   "id": "2026-11-27|qm|falscher-akteur|koordinationRepository.zielLoeschen#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T20:45",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielLoeschen (src/modules/koordination/repository.js:1967)",
@@ -17337,12 +17337,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "ziele",
      "anker": "teamleiter-ziel-loeschen",
      "ort": "Ziele › 🗑 Ziel löschen"
@@ -17359,9 +17359,9 @@
      "zeile": "src/modules/koordination/repository.js:2008",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "ziele"
     }
    ],
@@ -17375,7 +17375,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente koordinationRepository.zielLoeschen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente koordinationRepository.zielLoeschen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "ziele",
     "ankerVorschlag": [
@@ -17392,7 +17392,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }
@@ -19598,12 +19598,12 @@
    }
   },
   {
-   "id": "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.kostenLoeschen#kontrolle",
+   "id": "2026-11-27|qm|falscher-akteur|verwaltungRepository.kostenLoeschen#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T21:06",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenLoeschen (src/modules/verwaltung/repository.js:3562)",
@@ -19612,16 +19612,16 @@
    "eingabe": {
     "id": "{kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai}",
     "grund": "LAUF 4, essai : saisie en double",
-    "akteur": "Jonas Reuter"
+    "akteur": "Qualitätsmanagement"
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "kosten",
      "anker": "verwaltung-kosten-loeschen-retour",
      "ort": "Kosten › 🗑 Kostenposition entfernen"
@@ -19638,9 +19638,9 @@
      "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "verwaltung"
     }
    ],
@@ -19654,7 +19654,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente verwaltungRepository.kostenLoeschen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente verwaltungRepository.kostenLoeschen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "kosten",
     "anker": [
@@ -19671,7 +19671,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }
@@ -20260,12 +20260,12 @@
    ]
   },
   {
-   "id": "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.uebertragVerfallAufheben#kontrolle",
+   "id": "2026-11-27|qm|falscher-akteur|verwaltungRepository.uebertragVerfallAufheben#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T21:13",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.uebertragVerfallAufheben (src/modules/verwaltung/repository.js:3550)",
@@ -20274,8 +20274,8 @@
    "eingabe": {
     "jahr": 2026,
     "grund": "LAUF 4, essai : Verfall auf das falsche Jahr gebucht",
-    "akteur": "Jonas Reuter",
-    "drole": "statistiker",
+    "akteur": "Qualitätsmanagement",
+    "drole": "qm",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -20287,12 +20287,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "urlaubverw",
      "anker": "verwaltung-verfall-aufheben",
      "ort": "Urlaub-Verwaltung › ↩ Verfall aufheben"
@@ -20309,9 +20309,9 @@
      "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "verwaltung"
     }
    ],
@@ -20325,7 +20325,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente verwaltungRepository.uebertragVerfallAufheben : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente verwaltungRepository.uebertragVerfallAufheben : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "urlaubverw",
     "anker": [
@@ -20342,7 +20342,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }
@@ -20644,12 +20644,12 @@
    ]
   },
   {
-   "id": "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.urlaubVorlageEntfernen#kontrolle",
+   "id": "2026-11-27|qm|falscher-akteur|verwaltungRepository.urlaubVorlageEntfernen#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T21:17",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageEntfernen (src/modules/verwaltung/repository.js:3547)",
@@ -20657,8 +20657,8 @@
    "torOrt": "src/modules/verwaltung/repository.js:3547",
    "eingabe": {
     "grund": "LAUF 4, essai : falsche Vorlage hochgeladen",
-    "akteur": "Jonas Reuter",
-    "drole": "statistiker",
+    "akteur": "Qualitätsmanagement",
+    "drole": "qm",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -20671,12 +20671,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "urlaubverw",
      "anker": "verwaltung-urlaub-vorlage",
      "ort": "Urlaub-Verwaltung › 🗑 Vorlage entfernen"
@@ -20693,9 +20693,9 @@
      "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "verwaltung"
     }
    ],
@@ -20709,7 +20709,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente verwaltungRepository.urlaubVorlageEntfernen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente verwaltungRepository.urlaubVorlageEntfernen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "urlaubverw",
     "ankerVorschlag": [
@@ -20726,7 +20726,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }
@@ -22028,12 +22028,12 @@
    }
   },
   {
-   "id": "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.kostenWiederherstellen#kontrolle",
+   "id": "2026-11-27|qm|falscher-akteur|verwaltungRepository.kostenWiederherstellen#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T21:31",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenWiederherstellen (src/modules/verwaltung/repository.js:3564)",
@@ -22043,17 +22043,17 @@
     "id": "{kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai, au Papierkorb}",
     "bezeichnung": "Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai",
     "grund": "LAUF 4, essai : position remise",
-    "akteur": "Jonas Reuter",
-    "drole": "statistiker"
+    "akteur": "Qualitätsmanagement",
+    "drole": "qm"
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "kosten",
      "anker": "verwaltung-kosten-loeschen-retour",
      "ort": "Kosten › Papierkorb › ↩ wiederherstellen"
@@ -22070,9 +22070,9 @@
      "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "verwaltung"
     }
    ],
@@ -22086,7 +22086,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente verwaltungRepository.kostenWiederherstellen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente verwaltungRepository.kostenWiederherstellen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "kosten",
     "anker": [
@@ -22103,7 +22103,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }

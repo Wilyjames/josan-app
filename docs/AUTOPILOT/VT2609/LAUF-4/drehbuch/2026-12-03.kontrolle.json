@@ -179,12 +179,12 @@
    ]
   },
   {
-   "id": "2026-12-03|statistiker|falscher-akteur|abschlussRepository.schliessen#kontrolle",
+   "id": "2026-12-03|qm|falscher-akteur|abschlussRepository.schliessen#kontrolle",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T18:01",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#abschlussRepository.schliessen (src/modules/abschluss/repository.js:197)",
@@ -192,8 +192,8 @@
    "torOrt": "src/modules/abschluss/repository.js:197",
    "eingabe": {
     "monat": "2026-11",
-    "akteur": "Jonas Reuter",
-    "rolle": "statistiker",
+    "akteur": "Qualitätsmanagement",
+    "rolle": "qm",
     "erzwungen": false,
     "schnappschuss": {
      "monat": "2026-11",
@@ -213,12 +213,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Monatsabschluss“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Monatsabschluss“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "lohnmonat",
      "anker": "lohn-abschluss-schliessen",
      "ort": "Lohn-Monat › Monatsabschluss (pied de page)"
@@ -235,9 +235,9 @@
      "zeile": "src/modules/abschluss/repository.js:406",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Monatsabschluss“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Monatsabschluss“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "abschluss"
     }
    ],
@@ -251,7 +251,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente abschlussRepository.schliessen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente abschlussRepository.schliessen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
@@ -270,7 +270,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }
@@ -1651,12 +1651,12 @@
    ]
   },
   {
-   "id": "2026-12-03|statistiker|falscher-akteur|zeitbefundRepository.abrechnungSetzen#kontrolle",
+   "id": "2026-12-03|qm|falscher-akteur|zeitbefundRepository.abrechnungSetzen#kontrolle",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T18:14",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abrechnungSetzen (src/modules/zeitbefund/repository.js:780)",
@@ -1681,8 +1681,8 @@
     "beleg": null,
     "vorschlagMinuten": 330,
     "satzCentProStunde": 1800,
-    "akteur": "Jonas Reuter",
-    "rolle": "statistiker",
+    "akteur": "Qualitätsmanagement",
+    "rolle": "qm",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -1694,12 +1694,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Zeiterfassung“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Zeiterfassung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "lohnmonat",
      "anker": "ze-abr-speichern",
      "ort": "Lohn-Monat › Zeiterfassung"
@@ -1716,9 +1716,9 @@
      "zeile": "src/modules/zeitbefund/repository.js:1341",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Zeiterfassung“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Zeiterfassung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "zeitbefund"
     }
    ],
@@ -1732,7 +1732,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente zeitbefundRepository.abrechnungSetzen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente zeitbefundRepository.abrechnungSetzen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
@@ -1746,7 +1746,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }
@@ -19975,12 +19975,12 @@
    }
   },
   {
-   "id": "2026-12-03|statistiker|falscher-akteur|abschlussRepository.oeffnen#kontrolle",
+   "id": "2026-12-03|qm|falscher-akteur|abschlussRepository.oeffnen#kontrolle",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T22:23",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#abschlussRepository.oeffnen (src/modules/abschluss/repository.js:302)",
@@ -19989,8 +19989,8 @@
    "eingabe": {
     "monat": "2026-10",
     "grund": "LAUF 4, essai : réouverture d'octobre, refermé le soir même",
-    "akteur": "Jonas Reuter",
-    "rolle": "statistiker",
+    "akteur": "Qualitätsmanagement",
+    "rolle": "qm",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -20003,12 +20003,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Monatsabschluss“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Monatsabschluss“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "lohnmonat",
      "anker": "master-mois-reouvrir",
      "ort": "Lohn-Monat"
@@ -20025,9 +20025,9 @@
      "zeile": "src/modules/abschluss/repository.js:406",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Monatsabschluss“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Monatsabschluss“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "abschluss"
     }
    ],
@@ -20041,7 +20041,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente abschlussRepository.oeffnen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente abschlussRepository.oeffnen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
@@ -20060,7 +20060,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }

@@ -18944,7 +18944,7 @@
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "kosten"
     }
    ],
@@ -18958,7 +18958,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Qualitätsmanagement (sans le droit) tente statistikRepository.kostenmodellSetzen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente statistikRepository.kostenmodellSetzen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "statzuord",
     "ankerVorschlag": [
@@ -20074,12 +20074,12 @@
    }
   },
   {
-   "id": "2026-11-29|statistiker|falscher-akteur|verwaltungRepository.medizinischOeffnen#kontrolle",
+   "id": "2026-11-29|qm|falscher-akteur|verwaltungRepository.medizinischOeffnen#kontrolle",
    "tag": "2026-11-29",
    "uhr": "2026-11-29T19:31",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.medizinischOeffnen (src/modules/verwaltung/repository.js:3515)",
@@ -20087,7 +20087,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3515",
    "eingabe": {
     "dokumentId": "{dokument:m12/Bahnarzt-Untersuchung}",
-    "akteur": "Jonas Reuter",
+    "akteur": "Qualitätsmanagement",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -20099,12 +20099,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "medizinisch",
      "anker": "verwaltung-medizinisch-oeffnen",
      "ort": "Medizinische Unterlagen › 🔓 Öffnen (protokolliert)"
@@ -20121,9 +20121,9 @@
      "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "verwaltung"
     }
    ],
@@ -20137,7 +20137,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente verwaltungRepository.medizinischOeffnen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente verwaltungRepository.medizinischOeffnen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "medizinisch",
     "anker": [
@@ -20154,7 +20154,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }
@@ -34025,7 +34025,7 @@
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "kosten"
     }
    ],
@@ -34039,7 +34039,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Qualitätsmanagement (sans le droit) tente statistikRepository.kostenmodellZuruecksetzen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente statistikRepository.kostenmodellZuruecksetzen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "statzuord",
     "ankerVorschlag": [

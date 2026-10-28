@@ -14395,7 +14395,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/material/repository.js:1852"
+      "clefQuelle": "src/modules/material/repository.js:1838"
      },
      {
       "was": "état final",
@@ -14432,7 +14432,7 @@
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:1852"
+      "clefQuelle": "src/modules/material/repository.js:1838"
      },
      "endzustand": "les deux Rückgaben sont en Prüfung (un article chacune) ; la seconde écriture, rejouée sur l'état frais, ajoute la sienne à la liste du premier appel"
     }
@@ -14806,7 +14806,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/material/repository.js:1357"
+      "clefQuelle": "src/modules/material/repository.js:1343"
      },
      {
       "was": "état final",
@@ -14843,7 +14843,7 @@
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:1357"
+      "clefQuelle": "src/modules/material/repository.js:1343"
      },
      "endzustand": "la première réponse gagne (voll, aucun reliquat) ; la seconde écriture, rejouée sur l'état frais, voit l'Übergabe déjà répondue et la rend sans rien écrire ; la correction passe par annahmeKorrigieren"
     }
