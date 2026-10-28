@@ -213,6 +213,30 @@ const kv = {
     return einstellungen;
   },
 
+  // 28.10.2026 · EXT-06b · X1 — LES RÉGLAGES DATEV DE LA MAISON (Berater,
+  // Mandant, WJ-Beginn, Sachkontenlänge, Kontenrahmen, comptes par catégorie).
+  // Le Buchungsstapel les LIT (`lib/export/datevBuchungsstapel.js`) et refuse
+  // de sortir sans eux. Un réglage, pas une donnée métier : aucun montant ne
+  // bouge, et le journal dit qui l'a posé et ce qu'il y avait avant.
+  async datevEinstellungenSetzen({ datev, akteur, drole }) {
+    await rollenWacheGeregelt(drole);
+    if (!datev || typeof datev !== "object") throw new Error("DATEV-Einstellungen fehlen");
+    const S = norm(await sGet(STATISTIK_KEY, null));
+    const vorher = S.einstellungen.datev || null;
+    const sauber = {
+      berater: clean(datev.berater), mandant: clean(datev.mandant),
+      wjBeginn: clean(datev.wjBeginn), sachkontenlaenge: +datev.sachkontenlaenge || null,
+      skr: clean(datev.skr), konten: Object.fromEntries(Object.entries(datev.konten || {})
+        .map(([k, v]) => [k, { konto: clean(v && v.konto), gegenkonto: clean(v && v.gegenkonto) }])),
+    };
+    const einstellungen = { ...S.einstellungen, datev: sauber, ...herkunftFelder(akteur) };
+    await sSet(STATISTIK_KEY, { ...S, einstellungen });
+    await logEreignis({ domaene: "statistik", aktion: "datev_einstellungen_gesetzt", akteur,
+      ref: "DATEV", vorher, nachher: sauber });
+    try { queryClient.invalidateQueries({ queryKey: ["statistik"] }); } catch { /* hors React */ }
+    return einstellungen;
+  },
+
   /** Revenir au standard de la maison pour une catégorie. */
   // 23.09.2026 (Gate Sweep ⑤) — LE RETOUR AU STANDARD DIT POURQUOI, comme ses
   // deux sœurs de ce module (`rechnungZeitraumZuruecksetzen` ici,
@@ -962,6 +986,8 @@ const _statistikRepositoryRoh = {
   // Le modèle de coûts — réglable, jamais écrit en dur (Wortlaut 25.07, 26-27).
   async kostenmodellSetzen(args) { return kv.kostenmodellSetzen(args); },
   async kostenmodellZuruecksetzen(args) { return kv.kostenmodellZuruecksetzen(args); },
+  // EXT-06b · X1 : les réglages DATEV (Buchungsstapel).
+  async datevEinstellungenSetzen(args) { return kv.datevEinstellungenSetzen(args); },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
