@@ -253,7 +253,7 @@ try {
   console.error("BANK KAPUTT :", (e && e.stack) || e); code = 2;
 } finally {
   if (browser) await browser.close().catch(() => {});
-  if (vite) vite.kind.kill("SIGTERM");
+  if (vite) vite.beenden();
   if (db) await db.close().catch(() => {});
 }
 process.exit(code);
