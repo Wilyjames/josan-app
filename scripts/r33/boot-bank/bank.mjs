@@ -257,6 +257,8 @@ async function messen(drole, { blockieren = BLOCK, vorlauf = false } = {}) {
   }
   { const je = {}; for (const x of reqs) if (x.schreibt && /(^|\[)(geo|route|geoadr):/.test(x.k)) je[x.k] = (je[x.k] || 0) + 1;   // R3.5 : Versuche je Cache-Schlüssel
     aus.geo = { fragen: geoFragen, schluessel: Object.keys(je).length, versuche: Object.values(je).reduce((a, n) => a + n, 0), max_je_schluessel: Math.max(0, ...Object.values(je)) }; }
+  // R3.5.5 (EXT-25 ↔ EXT-27) : `--zaehle-lesen <regex>` — GET-Lesungen der passenden Schlüssel über die GANZE Sitzung, je Aktion.
+  if (arg("zaehle-lesen")) { const re = new RegExp(arg("zaehle-lesen")); const je = {}; for (const x of reqs) if (x.m === "GET" && re.test(x.k)) je[x.aktion] = (je[x.aktion] || 0) + 1; aus.lesungen = je; }
   aus.ausnahmen = ausnahmen.map((x) => `${x.ausnahme} | ${x.aktion} | ${x.m} ${x.k.replace(/^(geo|route|geoadr):.*/, "$1:*")}`);
   aus.versuche = schreib.map((x) => `${x.aktion} | ${x.m} ${x.k.replace(/^(geo|route|plan:praesenz):.*/, "$1:*")}`);
   if (blockieren) { const je = {}; for (const x of geblockt) { const t = x.k.replace(/\[.*$/, "").replace(/^(geo|route|plan:praesenz):.*/, "$1:*"); je[t] = (je[t] || 0) + 1; } aus.geblockt = { gesamt: geblockt.length, je }; }

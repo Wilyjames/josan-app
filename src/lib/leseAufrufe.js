@@ -63,8 +63,7 @@ export function istLeseFunktion(name, body) {
 //  BENANNTE AUSNAHMEN DER WÄCHTER-BANK (Koordinator, 27.10.2026). Kein Lesen,
 //  aber auch keine Schreibung ohne Geste im Sinn des Inhabers — und jede mit
 //  einer OBERGRENZE je Seitenladung. Alles darüber zählt als Schreibversuch.
-//   · cache_fuellung: technischer Geo-/Routen-Cache (lib/geo.js), höchstens
-//     ein POST je neuer Adresse (GEO_VERSUCHT) ;
+//   · (cache_fuellung: gestrichen R3.5.5 — der Geo-Cache wartet auf eine Geste) ;
 //   · kaskade_wiederaufnahme: eine offene Baustellen-Löschung, die eine Geste
 //     begonnen hat, wird höchstens einmal je Seite fortgesetzt
 //     (lib/kaskade-journal.js), und nur vor der ersten Ansicht ;
@@ -75,7 +74,9 @@ export function istLeseFunktion(name, body) {
 //  (Trigger auf profiles, Migration 20261029165000), der Client schreibt ihn nicht.
 // ============================================================
 export const BENANNTE_AUSNAHMEN = Object.freeze([
-  Object.freeze({ name: "cache_fuellung", schluessel: /^(geo|route|geoadr):/, jeSchluessel: 1, nurBoot: false }),
+  // R3.5.5 (28.10.2026, Koordinator #34 19:36Z, EXT-25) — `cache_fuellung` GESTRICHEN : der Geo-Cache schreibt beim
+  // Öffnen nicht mehr (lib/geo.js `geoCacheGeste` : lokal bis zur ersten Geste im Inhalt). Jede geo:/route:/geoadr:-
+  // Schreibung ohne Geste zählt wieder als Versuch.
   Object.freeze({ name: "kaskade_wiederaufnahme",
     schluessel: /^(state:kaskade_journal|state:baustelle_delete_audit|rpc\/(baustellen_loeschlauf_oeffnen|baustelle_tabellen_loeschen|baustellen_loeschlauf_schliessen|divergenz_setzen|divergenz_quelle_aufheben)(\[.*\])?)$/,
     jeSchluessel: 1, nurBoot: true }),
