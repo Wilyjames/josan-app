@@ -32,7 +32,7 @@
 import { clean } from "../../lib/format.js"; import { berlinTag } from "../../lib/dates.js";
 import { artikelStand } from "../material/logic.js";
 import { istGenehmigt, betragDerAnfrage, zuordnungZieleFreigegeben } from "../kraftstoff/logic.js";
-import { monateVon as unterkunftMonate, aufteilungJeBaustelle, sollKostenMonat, naechteImMonat } from "../unterkunft/logic.js";
+import { monateVon as unterkunftMonate, aufteilungJeBaustelle, sollKostenMonat } from "../unterkunft/logic.js";
 
 const zahl = (x) => (x == null || x === "" || isNaN(+x) ? 0 : +x);
 const r2 = (x) => Math.round((+x || 0) * 100) / 100;
@@ -443,6 +443,9 @@ function monateImBereich(von, bis, bisMonat) {
   }
   return out;
 }
+
+// R3.4 S2 : import séparé, loin de la ligne 34 que le lot Kraftstoff touche.
+import { naechteImMonat } from "../unterkunft/logic.js";
 
 // ------------------------------------------------------------
 //  28.10.2026 · R3.4 S2 — LE LOYER DE NOVEMBRE N'EXISTAIT PAS.
