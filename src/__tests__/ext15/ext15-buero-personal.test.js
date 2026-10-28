@@ -154,9 +154,10 @@ describe("② Büro-Personal fehlt in den Baustellen-Abläufen — bestehende Ei
     expect(src("../../lib/planungsAssistent.js")).toContain("baustellenPersonal(sd.mitarbeiter || [])");
     expect(src("../../lib/assistent/faktenraum.js")).toContain("!istBuero(m)");
     const fg = src("../../modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx");
-    expect(fg).toContain("mitarbeiter: baustellenPersonal(mitarbeiter)");
-    expect(fg).toContain("baustellenAuswahl(mitarbeiter, bearbeiten.fahrerId)");
-    expect(fg).not.toMatch(/\{mitarbeiter\.map\(\(m\) => <option/);
+    // 28.10 (angepasst) : die Auswahl filtert EINMAL am Kopf (audit-fg-10 verlangt `mitarbeiter.filter(...)` wörtlich).
+    expect(fg).toContain("const mitarbeiter = baustellenPersonal(alleMitarbeiter);");
+    expect(fg).toContain("baustellenAuswahl(alleMitarbeiter, bearbeiten.fahrerId)");
+    expect(fg).not.toMatch(/\{alleMitarbeiter\.(map|filter)\(/);   // die volle Liste speist keine Auswahl
     expect(src("../../modules/unterkunft/components/UnterkunftBereich.jsx")).toContain("mitarbeiterNamen={baustellenPersonal(");
     expect(src("../../modules/unterkunft/components/UnterkunftHaeuser.jsx")).toContain("baustellenPersonal(mitarbeiter).map((m) => <option");
     expect(src("../../modules/antraege/components/MaSonstigeAntraege.jsx")).toContain("baustellenPersonal(mitarbeiter || []).filter((m) => m.id !== me.id)");
