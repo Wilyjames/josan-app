@@ -1854,8 +1854,6 @@
     "kontrolle.schon-da",
     "kontrolle.aktionen",
     "kontrolle.dokument",
-    "kontrolle.erfassung",
-    "kontrolle.erfassung-modus",
     "kontrolle.schliessen",
     "kontrolle.umfang-waehlen",
     "kontrolle.tag-waehlen",
@@ -4766,9 +4764,9 @@
     },
     {
      "id": "hoch474-dokumente",
-     "titel": "Dokumente & Befähigungen tient au téléphone en portrait",
+     "titel": "Dokumente & Scheine tient au téléphone en portrait",
      "gesten": [
-      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Dokumente & Befähigungen » (vue dokumente) par son entrée du menu ; schale-schirm-titel porte son titre."
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Dokumente & Scheine » (vue dokumente) par son entrée du menu ; schale-schirm-titel porte son titre."
      ],
      "lesen": [
       "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
