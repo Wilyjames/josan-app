@@ -1683,6 +1683,15 @@
       "funktion:app_state_dokumente_geaendert(p_alt text, p_neu text)",
       "koerper:app_state_dokumente_geaendert(p_alt text, p_neu text)"
     ],
+    "20261030250000": [
+      "funktion:app_state_dokumente_schrumpf_wache()",
+      "funktion:app_state_dokumente_weg(p_alt text, p_neu text)",
+      "funktion:dokumente_entfernen(p_key text, p_ids text[], p_version bigint)",
+      "koerper:app_state_dokumente_schrumpf_wache()",
+      "koerper:app_state_dokumente_weg(p_alt text, p_neu text)",
+      "koerper:dokumente_entfernen(p_key text, p_ids text[], p_version bigint)",
+      "trigger:app_state.trg_94_dokumente_schrumpf_wache"
+    ],
     "20261030040000": [
       "funktion:realtime_kanal_melden()",
       "funktion:realtime_thema_lesbar(p_topic text)",
