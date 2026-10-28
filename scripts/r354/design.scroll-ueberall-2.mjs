@@ -213,7 +213,10 @@ const bericht = [];
 try {
   db = await weltBauen([MASTER], WERTE, [papierkorb.join("\n")]);
   vite = await viteStarten();
-  browser = await chromium.launch({ args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
+  // 3.5.5 (Koordinator #20, Befund EXT-14 #19) : in Cloud-Containern fehlt die Headless-Shell, die Playwright
+  // standardmäßig sucht — ist /opt/pw-browsers/chromium vorhanden, wird er genommen, sonst der Standard.
+  const CHROME = process.env.CHROME_PATH || "/opt/pw-browsers/chromium";
+  browser = await chromium.launch({ ...(fs.existsSync(CHROME) ? { executablePath: CHROME } : {}), args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
   for (const [w, h] of VP) {
     const s = await anmelden(browser, db, vite.port, MASTER, [MASTER], { width: w, height: h }, papierkorbLesen);
     await s.page.waitForSelector(".side", { timeout: 120000, state: "attached" });
