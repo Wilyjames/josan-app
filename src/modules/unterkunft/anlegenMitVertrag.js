@@ -49,6 +49,19 @@ export async function vertragZurFiche(u, form, akteur, vertraege = null) {
   return unterkunftVertragRepository.anlegen({ ...v, unterkunftId: u.id, clientRequestId: `uk-anlage:${u.id}` }, akteur);
 }
 
+/** R35 · U4-Altbestand (Retest Staging S2) — LES MAISONS D'AVANT U4′. Une
+ *  maison créée avec un bail dans sa fiche, avant que la création pose aussi
+ *  la ligne de contrat, n'en a aucune ; « enregistrer sans changement » ne
+ *  l'écrit pas (0 écriture, et c'est juste). Rien ne se rattrape tout seul :
+ *  l'écran Verträge montre la ligne DÉDUITE de la fiche, et seul le geste
+ *  « Als Vertrag übernehmen » la pose (`vertragZurFiche`, clef
+ *  `uk-anlage:<id>`). Pur : `[{ unterkunft, vorschlag }]`. */
+export function vertraegeAusHausdaten(unterkuenfte = [], vertraege = []) {
+  const mitVertrag = new Set((vertraege || []).filter(Boolean).map((v) => v.unterkunftId));
+  return (unterkuenfte || []).filter((u) => u && u.id && !mitVertrag.has(u.id))
+    .map((u) => ({ unterkunft: u, vorschlag: vertragAusFiche(u) })).filter((x) => x.vorschlag);
+}
+
 /** Crée la maison, puis son contrat quand la fiche en décrit un. Un rejeu du
  *  même geste ne double ni l'un ni l'autre (la maison jumelle est rendue, le
  *  bail porte la clef de la maison). Rend `{ unterkunft, vertrag, vertragFehler }`. */

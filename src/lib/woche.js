@@ -8,7 +8,7 @@ import { psaFor, safeFor } from "./psa.js";
 // premier champ ajouté — c'est le motif exact de `leererTag` plus bas.
 import { neueSid, sidFuer } from "./schichtId.js";
 import { istAtws, boxenZahl } from "./atws.js";
-import { markenNormalisieren, tagGeplant, tagNachweisbar } from "./tagMarken.js";
+import { markenNormalisieren, tagGeplant, tagZaehltAlsBaustellentag } from "./tagMarken.js";
 // 07.10.2026 · Wortlaut 410 ① : la date du dernier changement de la Schicht.
 import { standNormalisieren } from "./schichtStand.js";
 import { sollNormalisieren } from "./sollBesetzung.js";
@@ -914,7 +914,7 @@ export function blockDays(week){const out=[];if(!week)return out;
 // ------------------------------------------------------------
 export function problemSchichten(week){
   return blockDays(week).filter(b=>clean(b.status)==="Problem");}
-export function computeWeek(week,nameOf,opts){const E0=weekEinsaetze(week),BD=blockDays(week);const BN=BD.filter(b=>tagNachweisbar(week.blocks[b.block],b.tag));const perMA={},perFn={},status={};
+export function computeWeek(week,nameOf,opts){const E0=weekEinsaetze(week),BD=blockDays(week);const BN=BD.filter(b=>tagZaehltAlsBaustellentag(week.blocks[b.block],b.tag));const perMA={},perFn={},status={};
   const nm=nameOf||((e)=>e.name); // Standard: Gemeldet-first · Wochenbilanz-Tabellen: Abgerechnet-first (Ausnahme Doppelschicht)   // R34 · W1 : BN = les jours À PROUVER (tagNachweisbar) — une ligne vide n'en est pas
   // n°190 — DEUX QUESTIONS, DEUX BASES. `zaehlend` (défaut) répond « combien
   // compte-t-on ? » : la paie, le Zahlen-Cockpit et le Verlauf gardent

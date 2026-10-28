@@ -22,7 +22,7 @@
 //  lecture (mapStatus) ; aucune écriture ne renomme un champ v1.
 //  Fonctions pures, testables sans React.
 // ============================================================
-import { tagNachweisbar } from "../../lib/tagMarken.js";
+import { tagNachweisbar, tagZaehltAlsBaustellentag } from "../../lib/tagMarken.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { statusWirkung, isSakraFn, maByName } from "../../lib/lohn.js";
 import { isX, clean, gleicherName } from "../../lib/format.js";
@@ -118,7 +118,7 @@ export function lnManagementListe(week, lnState = {}, sd = null, dokumente = nul
     }
     for (let d = 0; d < 7; d++) {
       const D = (b.days && b.days[d]) || {};
-      if (!(tagNachweisbar(b, d))) continue;
+      if (!(tagZaehltAlsBaustellentag(b, d) || (tagNachweisbar(b, d) && (lnState[lnKey(week.tag, bi, d)] || deckenderLn(lnState, { tag: week.tag, bi, dd: dayDate(week.monday, d), key: lnKey(week.tag, bi, d) }) || abgeleiteterLn(abgeleitete, sidFuer(D.sid, week.tag, bi, d)))))) continue;   // R35 W1-Rest : une personne posée, ou un LN/RE déjà là (plan, rec, Zeitraum, document)
       const team = eins.filter((e) => e.block === bi && e.tag === d);
       const sak = traegerVor(team);
       const sakM = sak && sd ? maByName(sd, sak.name) : null;
