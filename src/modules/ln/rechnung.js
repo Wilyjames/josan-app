@@ -20,7 +20,7 @@
 import { tagGeplant } from "../../lib/tagMarken.js";
 import { statusWirkung } from "../../lib/lohn.js";
 import { isRegStorno, istSammelZeile, doppelteZuordnung, doppeltMitFuer,
-  manuelleRechnungenFuer } from "../../lib/geld.js";
+  manuelleRechnungenFuer, nrmBst } from "../../lib/geld.js";
 import { clean } from "../../lib/format.js";
 import { revDate, dayDate, isoDay } from "../../lib/dates.js";
 
@@ -142,7 +142,13 @@ export function rechnungAbgleich(week, rechnreg, zuordnung = {}, data = null, fi
   rows.forEach((r) => { if (r && r.nr != null) regByNr[clean(r.nr)] = r; });
 
   // Combien de Baustellen distinctes chaque facture (par nr) touche → multi-chantier.
-  const nrTreffer = new Map(); // nr -> Set(bi)
+  // EXT-05 (28.10.2026) — des BAUSTELLEN, pas des Kästen. Le Set comptait `o.bi` :
+  // deux Kästen du MÊME chantier dans la semaine (deux équipes, VT2609-B05 en
+  // KW 23.11) faisaient de sa facture une « Sammelrechnung (mehrere Baustellen) » —
+  // file manuelle, et même attribuée à la main elle restait « manuell / multi »,
+  // jamais « zugeordnet ». La maison compare déjà des NOMS DE CHANTIER pour la
+  // même question (`lib/geld.js#doppelteZuordnung`, n°274) : même règle ici.
+  const nrTreffer = new Map(); // nr -> Set(nom de chantier normalisé)
   const matchtBaustelle = (r, o) =>
     rowAnrs(r).some((a) => o.anrs.includes(a)) ||
     (r.baustelle && clean(r.baustelle).toLowerCase() === clean(o.title).toLowerCase());
@@ -151,7 +157,7 @@ export function rechnungAbgleich(week, rechnreg, zuordnung = {}, data = null, fi
     if (!matchtBaustelle(r, o)) return;
     const nr = clean(r.nr);
     if (!nrTreffer.has(nr)) nrTreffer.set(nr, new Set());
-    nrTreffer.get(nr).add(o.bi);
+    nrTreffer.get(nr).add(nrmBst(o.title));
   }));
   const istMultiChantier = (r) =>
     istSammelZeile(r) || (nrTreffer.get(clean(r.nr)) || new Set()).size > 1;
