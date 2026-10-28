@@ -249,7 +249,9 @@ const gueltigAAAAMMJJ = (s) => /^\d{8}$/.test(s) && !!datevDatum8(`${s.slice(0, 
 /** Les écarts d'un fichier aux règles de champ EXTF 700 (Buchungsstapel). Vide = conforme. */
 export function pruefeExtf(text) {
   const f = [];
-  const zeilen = String(text || "").replace(/^﻿/, (m) => { f.push("BOM am Dateianfang"); return ""; })
+  const roh = String(text || "");
+  if (roh.charCodeAt(0) === 0xFEFF) f.push("BOM am Dateianfang");
+  const zeilen = roh.replace(/^\uFEFF/, "")
     .split("\r\n").filter((z, i, a) => z !== "" || i < a.length - 1);
   if (zeilen.length < 2) return ["Datei hat weniger als zwei Zeilen"];
   const k = felder(zeilen[0]);
