@@ -111,6 +111,23 @@ export const VERSAND_BEREICH = "dokument-senden";
 function invalidateDokumente() {
   try { queryClient.invalidateQueries({ queryKey: ["dokumente"] }); } catch { /* hors React */ }
 }
+// R3.5.5 · EXT-27 (28.10.2026, Befund EXT-25 #34 6479351448) — UNE invalidation
+// par passage du planFolger, pas une par naissance (mesuré : 23 sur le plan de
+// démonstration ; chacune refaisait le badge et les têtes du menu, ≈ 8,5 Mo sur
+// la bank). Seules les écritures DU passage (`nachfuehren(…, { gebuendelt:
+// true })`, planFolger.js) sont notées ; elles partent UNE fois à la fin
+// (succès ou erreur). Toute autre écriture invalide aussitôt, comme avant.
+// Bank : src/lib/dokument/__tests__/r355-geburten-eine-invalidierung.test.js
+let buendelTiefe = 0, buendelOffen = false;
+function invalidierenOderMerken(gebuendelt) {
+  if (gebuendelt && buendelTiefe > 0) { buendelOffen = true; return; }
+  invalidateDokumente();
+}
+export async function dokumenteInvalidierungBuendeln(fn) {
+  buendelTiefe += 1;
+  try { return await fn(); }
+  finally { buendelTiefe -= 1; if (buendelTiefe === 0 && buendelOffen) { buendelOffen = false; invalidateDokumente(); } }
+}
 
 // Toutes les portes sont jugées sous « dateien », SAUF l'envoi — dans l'app
 // (Wortlaut 251) et par la fenêtre de partage (Wortlaut 252) —, jugé sous le
@@ -152,7 +169,25 @@ const wache = torWache(DOKUMENTE_BEREICH, {
  *  aucun document, pas « on ne sait pas ». */
 const lies = async () => {
   const roh = await sGet(DOKUMENTE_KEY, []);
-  return Array.isArray(roh) ? roh.map(normDokument).filter(Boolean) : [];
+  const liste = Array.isArray(roh) ? roh.map(normDokument).filter(Boolean) : [];
+  schnappMerken(liste);
+  return liste;
+};
+// R3.5.5 · EXT-27 (28.10.2026, Koordinator #20 6480827831) — LE CLICHÉ DU TAB, POUR LE PASSAGE DU planFolger.
+// `nachfuehren(…, { gebuendelt: true })` reprend la liste que CE tab vient de lire ou d'écrire, tant que la
+// version connue de la clé est EXACTEMENT celle du cliché (toute autre lecture ou écriture la déplace) ; sinon
+// `lies()`. L'écriture reste CAS (dokument_setzen, p_version) : si quelqu'un est passé entre-temps, elle
+// collisionne, `mitWiederholung` oublie la version et rejoue — le cliché ne vaut plus, `lies()` relit, une fois.
+// Bank : src/__tests__/w4/r355-nachfuehren-schnappschuss-pglite.test.js
+let schnapp = null;   // { liste, v }
+function schnappMerken(liste) {
+  const gv = gelesenVersion(DOKUMENTE_KEY);
+  schnapp = gv && gv.da && gv.v != null ? { liste, v: gv.v } : null;
+}
+const liesSchnappschuss = () => {
+  if (!schnapp || ausstehendeSchreibungen().some((x) => x && x.key === DOKUMENTE_KEY)) return null;
+  const gv = gelesenVersion(DOKUMENTE_KEY);
+  return gv && gv.da && gv.v === schnapp.v ? schnapp.liste.slice() : null;
 };
 
 /** 30.09.2026 · Wortlaut 266 — LA PÉRIODE, SOUS SA SEULE FORME ADMISE.
@@ -518,11 +553,11 @@ const _ablageRoh = {
    *  de la clause 235 appellera à la naissance d'un chantier.
    *  @rueckweg archivieren  (Q-B1 : le retour d'une création est l'archivage)
    */
-  async nachfuehren({ vorlage, vorlageVersion = null, akte = null, anr = null, baustelle = null, baustellen = [], sids = null, zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null, von = null, grund = "", id = null, am = null } = {}) { // R3.4 · 27.10.2026 : `id`, `am` — le planFolger (planFolger.js) nomme une id déterministe et l'heure du changement du plan
+  async nachfuehren({ vorlage, vorlageVersion = null, akte = null, anr = null, baustelle = null, baustellen = [], sids = null, zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null, von = null, grund = "", id = null, am = null } = {}, { gebuendelt = false } = {}) { // R3.4 · 27.10.2026 : `id`, `am` — le planFolger (planFolger.js) nomme une id déterministe et l'heure du changement du plan
     const nein = wache("nachfuehren");
     if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     if (!vorlage) return { refus: refus("kein_feldname") };
-    const liste = await lies();
+    const liste = (gebuendelt && liesSchnappschuss()) || await lies();   // R3.5.5 : im Durchgang der Schnappschuss (CAS schützt)
     const nummer = String(akte || "").trim();
     // Wortlaut 246 : une Checkliste PAR A-NUMMER. Quand l'appelant nomme son
     // A-Nummer, seule la chaîne de CETTE A-Nummer est la sienne — l'AKTE et les
@@ -542,7 +577,8 @@ const _ablageRoh = {
         zeitraum, felder, tabellen, zuErgaenzen, jetzt, erstelltVon: von,
       });
       await sSet(DOKUMENTE_KEY, setze(liste, dok), nurDok(dok));
-      invalidateDokumente();
+      schnappMerken(setze(liste, dok));   // R3.5.5 : le cliché suit l'écriture de ce tab (version neuve)
+      invalidierenOderMerken(gebuendelt);
       dokumentSpur("ausgangsdokument_erzeugt", dok, { vorlage: dok.vorlage, akte: dok.akte, zustand: dok.zustand, ...zeitraumSpur(zeitraum) });
       return { art: "angelegt", dokument: dok };
     }
@@ -557,7 +593,8 @@ const _ablageRoh = {
     // neuve le porte, et la période suit le plan.
     const neu = { ...r.dokument, akte: nummer || r.dokument.akte || null, zeitraum: zeitraum || r.dokument.zeitraum || null };
     await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu));
-    invalidateDokumente();
+    schnappMerken(setze(liste, neu));
+    invalidierenOderMerken(gebuendelt);
     dokumentSpur("ausgangsdokument_version", neu, { vorgaenger: letzte.id, vorgaengerVersion: letzte.version, grund: grund || null, ...zeitraumSpur(zeitraum) });
     return { art: "neue_version", dokument: neu };
   },

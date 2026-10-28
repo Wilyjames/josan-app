@@ -11,8 +11,11 @@
 //      téléchargement s'arrête, le démarrage a le réseau pour lui.
 // ============================================================
 import { useEffect, useState } from "react";
+import { zugRef } from "./zugVideoLoesen.js";
 
 export const WARTE_MS = 1500;
+
+// R3.5.5 · EXT-27 · H1 : der Video-Abbruch beim Aushängen steht in zugVideoLoesen.js (Fast Refresh : hier nur die Komponente).
 
 function sparsam() {
   try {
@@ -31,7 +34,7 @@ export default function ZugVideo({ aus = false, warteMs = WARTE_MS, className = 
   }, [aus, warteMs]);
   if (aus || !bereit) return <img className={className} src="/rail-bg.jpg" alt="" aria-hidden="true" data-zug="poster" />;
   return (
-    <video className={className} autoPlay muted loop playsInline preload="none" poster="/rail-bg.jpg" aria-hidden="true" data-zug="video">
+    <video ref={zugRef} className={className} autoPlay muted loop playsInline preload="none" poster="/rail-bg.jpg" aria-hidden="true" data-zug="video">
       <source src="/rail-bg.mp4" type="video/mp4" />
     </video>
   );

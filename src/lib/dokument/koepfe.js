@@ -19,7 +19,7 @@ import { kopfStandLesen } from "./kopfStand.js";
 export const DOKUMENTE_KOEPFE_QK = ["dokumente", "koepfe"];
 export const KOPF_FELDER = Object.freeze(["anr", "lnNr", "baustelle"]);
 
-/** La tête d'UNE fiche brute (la règle de 20261029160610, mot pour mot). */
+/** La tête d'UNE fiche brute (la règle de 20261029160610, mot pour mot ; 20261030350100 : sans le trait des signatures). */
 export function dokumentKopf(d) {
   if (!d || typeof d !== "object" || Array.isArray(d)) return d;
   const { tabellen: _t, ...rest } = d;
@@ -29,7 +29,19 @@ export function dokumentKopf(d) {
     for (const k of KOPF_FELDER) if (Object.prototype.hasOwnProperty.call(rest.felder, k)) f[k] = rest.felder[k];
     rest.felder = f;
   }
+  if (Array.isArray(rest.unterschriften)) rest.unterschriften = rest.unterschriften.map(kopfUnterschrift);
   return rest;
+}
+
+// R3.5.5 · EXT-27 · H5 (28.10.2026, 20261030350100) — der Strich einer
+// Unterschrift (PNG als data URL) bleibt im Katalog ; im Kopf steht EIN festes
+// 1×1-GIF. Nicht `true` : `unterschriftEintrag` behält nur `data:image/…` —
+// der Platzhalter hält Menü, planFolger, inhaltGesperrt gleich. Jedes andere
+// Feld bleibt. Bank : src/__tests__/w4/r355-kopf-ohne-bild-pglite.test.js
+export const KOPF_BILD = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+function kopfUnterschrift(u) {
+  if (!u || typeof u !== "object" || Array.isArray(u) || typeof u.bild !== "string" || !u.bild.startsWith("data:image/")) return u;
+  return { ...u, bild: KOPF_BILD };
 }
 
 let tuerFehlt = false;

@@ -28,7 +28,9 @@ import { describe, it, expect } from "vitest";
 
 const APP = readFileSync(`${process.cwd()}/src/legacy/App.jsx`, "utf8");
 // le chargement initial : du drapeau de la demo globale jusqu'a setLoaded(true)
-const deb = APP.indexOf("const gf=await globalDemoStatus();setGlobalDemo(!!gf.aktiv);setDemoGlobalS(!!gf.aktiv);");
+// 28.10.2026 · R3.5.5 EXT-27 H3 — Anker angepasst : Flagge und Index lesen jetzt in EINER Welle
+// (lib/ladeplan.js#flaggeUndIndex, Banc r355-flagge-index-parallel). Der Boot beginnt weiter mit der Flagge.
+const deb = APP.indexOf("const idxVorab=flaggeUndIndex({flagge:globalDemoStatus,");
 const fin = APP.indexOf("setLoaded(true);", deb);
 const BOOT = APP.slice(deb, fin);
 
