@@ -50,7 +50,7 @@ import { normDokument, versionsKette, aktuelleVersion, offenePflicht,
 import { zonenVon, unterschriftenStand } from "../../lib/dokument/unterschrift.js";
 import { gruppieren } from "../../lib/dokument/leser.js";
 import { normZeiger, zeigerBeweisend, zeigerOffen } from "../../lib/dokument/register.js";
-import { ausKlassisch, klassischLesung } from "./postfachAdapter.js";
+import { ausKlassisch, klassischLesung } from "./postfachAdapter.js"; import { lnTafelStaende } from "./lnTafelStand.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
@@ -553,7 +553,7 @@ function dossierAusKlassisch(e) {
   const zeitraumQuelle = e.zeitraum ? "nachweis" : (zeitraum ? "plan" : null);
   const tage = zeitraum ? tageZwischen(zeitraum.von, zeitraum.bis) : null;
   const kontrolle = lesung.kontrolle === "klassisch_geprueft"
-    ? { stand: KONTROLLE_KLASSISCH, von: e.wer || null, am: e.empfangAm || null, version: null, grund: null }
+    ? { stand: KONTROLLE_KLASSISCH, von: e.tafelVon || e.wer || null, am: e.tafelAm || e.empfangAm || null, version: null, grund: null }
     : lesung.kontrolle === "abgelehnt"
       ? { stand: KONTROLLE_ABGELEHNT, von: e.wer || null, am: e.empfangAm || null, version: null, grund: e.motiv || null }
       : lesung.kontrolle === "unbekannt"
@@ -726,7 +726,7 @@ export function naechsteAktion(dossier) {
  *
  *  Rend `{ dossiers, quellen, gemessen, zaehler }`.
  */
-export function postfachLesen({ dokumente = null, klassisch = null, kaesten = null } = {}) {
+export function postfachLesen({ dokumente = null, klassisch = null, kaesten = null, weeks = null } = {}) {   // R35 PF1 : `weeks` → le statut de la tafel (lnTafelStand.js)
   const idx = Array.isArray(kaesten)
     ? new Map(kaesten.filter((k) => k && txt(k.key)).map((k) => [txt(k.key), k]))
     : null;
@@ -750,7 +750,7 @@ export function postfachLesen({ dokumente = null, klassisch = null, kaesten = nu
     }
   }
 
-  const kl = ausKlassisch(klassisch, { kaesten });
+  const kl = ausKlassisch(klassisch, { kaesten, tafel: weeks ? lnTafelStaende(weeks, klassisch, { dokumente }) : null });
   for (const e of kl.eintraege) dossiers.push(dossierAusKlassisch(e));
 
   for (const d of dossiers) {

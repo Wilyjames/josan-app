@@ -8889,7 +8889,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .ckl-hinweis{background:${C.lineSoft};border-radius:8px;padding:9px 12px;color:${C.body};font-size:var(--fs-sm)}
 .ckl-warn{border-left:3px solid ${C.amber};color:${C.amber}}
 .ckl-klein{font-size:var(--fs-xs);color:${C.slate}}
-.ckl-quelle{font-family:${FONT_MONO};font-size:var(--fs-xs)}
+/* R35 27.10.2026 : la source du bandeau Zwei Vorlagen a quitte l ecran de la Checkliste (Inhaber, Vorlage a) */
 .ckl-leer{font-size:var(--fs-sm)}
 .ckl-mini{margin-left:6px}
 /* La grille de l'en-tete : deux colonnes au bureau, une sous 430 px. */
@@ -10274,7 +10274,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .akt-kopf-sub,.ckl-kopf-sub,.dka-meta,.kvb-meta,.kst-hinweis,.lnwv-hinweis,
 .akt-klein,.ckl-klein,.akt-e-grund,.ckl-e-grund,.dka-e-grund,.kvb-e-grund,
 .akt-leer,.ckl-leer,.dka-leer,.kvb-leer,.kst-leer,.lnwv-leer,
-.akt-quelle,.ckl-quelle,.kst-quelle,.lnwv-quelle{color:var(--tx-muted)}
+.akt-quelle,.kst-quelle,.lnwv-quelle{color:var(--tx-muted)}
 .akt-paar dt,.ckl-paar dt,.dka-label,.kvb-label{
  color:var(--tx-muted);font-size:var(--t-mikro);font-weight:var(--fw-stark);
  text-transform:uppercase;letter-spacing:.06em;line-height:var(--lh-eng)}
