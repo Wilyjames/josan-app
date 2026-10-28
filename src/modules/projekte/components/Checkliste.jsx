@@ -108,6 +108,8 @@ const ABGLEICH_TEXT = {
 };
 /** « AAAA-MM-JJ » → « JJ.MM.AAAA », comme le reste de la fiche. */
 const tagText = (t) => (t ? String(t).split("-").reverse().join(".") : "");
+/** « AAAA-MM-JJ » → « JJ.MM. » : le choix des chaînes reste court. */
+const kurzTag = (t) => (t ? String(t).split("-").slice(1).reverse().join(".") + "." : "");
 
 /** R35 · 27.10.2026 (Inhaber) — LE ZEITRAUM DE CETTE CHECKLISTE.
  *  « on doit pouvoir mettre le temps, le Zeitraum de cette checklist-là. »
@@ -145,8 +147,9 @@ function ZeitraumWahl({ bund, zeitraum, ketten, darf, onZeitraum }) {
               className={"chip-pick" + (k.kennung === eigen ? " on" : "")}
               aria-pressed={k.kennung === eigen ? "true" : "false"}
               onClick={() => onZeitraum && onZeitraum(k.gewaehlt ? zeitraumWaehlen(k.tage.von, k.tage.bis) : null)}>
-              {k.tage ? `${tagText(k.tage.von)} – ${tagText(k.tage.bis)}` : tt("Ohne Zeitraum")}
-              {k.gewaehlt ? "" : ` · ${tt("Gearbeitete Tage")}`}
+              {/* R35 · 28.10.2026 (Koordinator) : « Standard · 26.10.–03.11. », « 01.11.–07.11. » */}
+              {k.gewaehlt ? "" : `${tt("Standard")} · `}
+              {k.tage ? `${kurzTag(k.tage.von)}–${kurzTag(k.tage.bis)}` : tt("Ohne Zeitraum")}
             </button>
           ))}
         </div>

@@ -39,7 +39,7 @@ import { AKTEN_KEY, aktenRegisterAus } from "../../lib/akte.js";
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
 import { dokumentAblage, DOKUMENTE_QK } from "../../lib/dokument/ablage.js";
 import { baustelleAusKey } from "../dateien/logic.js";
-import { checklisteAbgleich, checklisteAnrWahl, checklisteEntwurf, gruppenKaesten, postfachDerGruppe, CHECKLISTE_VORLAGE, pruefSchluessel, pruefungenDerAnr, verbrauchIndexFuer, istQuelle, checklisteNachfuehrBereit, checklistenZeitraeume, pruefAnr } from "../../lib/checkliste.js"; import { zeitraumKetteGleich, gewaehlterZeitraum } from "../../lib/dokument/zeitraumKette.js";
+import { checklisteAbgleich, checklisteAnrWahl, checklisteEntwurf, gruppenKaesten, postfachDerGruppe, CHECKLISTE_VORLAGE, pruefSchluessel, pruefungenDerAnr, verbrauchIndexFuer, istQuelle, checklisteNachfuehrBereit, checklistenZeitraeume, pruefAnr } from "../../lib/checkliste.js"; import { zeitraumKetteGleich, gewaehlterZeitraum, zeitraumMerkKey, zeitraumMerken, zeitraumGemerkt } from "../../lib/dokument/zeitraumKette.js";
 // Clause 236 — la Baustellenkontrolle : son modèle, et la période du chantier
 // par la porte de L1. `lnwPerioden` est la SEULE règle de l'Einsatzzeitraum :
 // la recalculer ici ferait dater deux documents différemment le même chantier.
@@ -367,7 +367,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
       .filter((d) => d && d.vorlage === CHECKLISTE_VORLAGE && ((nummer && d.akte === nummer) || kaesten.has(d.baustelle))
         && clean(d.anr).toLowerCase() === nr && zeitraumKetteGleich(d.zeitraum, checklistenGruppe && checklistenGruppe.zeitraum))
       .sort((x, y) => (x.version || 1) - (y.version || 1));
-  }, [gruppe, gewaehlteAnr, alleDok, aktenRegister, projekte, checklistenKaesten, checklistenGruppe]); const checklistenKetten = useMemo(() => (gruppe && gewaehlteAnr && alleDok !== null ? checklistenZeitraeume(alleDok, { nummer: (aktenRegister && checklisteAbgleich(aktenRegister, gruppe, projekte).akte || {}).nummer || "", kaesten: checklistenKaesten, anr: gewaehlteAnr }) : null), [gruppe, gewaehlteAnr, alleDok, aktenRegister, projekte, checklistenKaesten]); // R35 : toutes les Checklisten (une par Zeitraum) de cette A-Nummer
+  }, [gruppe, gewaehlteAnr, alleDok, aktenRegister, projekte, checklistenKaesten, checklistenGruppe]); const checklistenKetten = useMemo(() => (gruppe && gewaehlteAnr && alleDok !== null ? checklistenZeitraeume(alleDok, { nummer: (aktenRegister && checklisteAbgleich(aktenRegister, gruppe, projekte).akte || {}).nummer || "", kaesten: checklistenKaesten, anr: gewaehlteAnr }) : null), [gruppe, gewaehlteAnr, alleDok, aktenRegister, projekte, checklistenKaesten]); const zrMerkKey = zeitraumMerkKey({ nutzer: akteur, akte: (aktenRegister && gruppe && (checklisteAbgleich(aktenRegister, gruppe, projekte).akte || {}).nummer) || zielKennung, anr: gewaehlteAnr }); useEffect(() => { if (!checklistenKetten || !gewaehlteAnr || (zrWahl && zrWahl.fuer === zielKennung + "|" + gewaehlteAnr)) return; const z = zeitraumGemerkt(zrMerkKey, checklistenKetten); if (z) setZrWahl({ fuer: zielKennung + "|" + gewaehlteAnr, zeitraum: z }); }, [zrMerkKey, checklistenKetten]); // eslint-disable-line react-hooks/exhaustive-deps — R35 : toutes les Checklisten (une par Zeitraum) de cette A-Nummer — R35 28.10.2026 (Koordinator, décision 2) : la dernière chaîne de CETTE personne pour CETTE Akte se rouvre après un rechargement (zeitraumKette.js#zeitraumGemerkt) ; sinon la chaîne standard.
   const entwurfLaeuft = useRef(false);
   const entwurfLegen = (entwurf, akte) => {
     if (entwurfLaeuft.current || !entwurf) return;
@@ -941,7 +941,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
                « Akte anlegen » s'affiche pour les quatorze, et le dépôt au
                Postfach pour qui écrit les documents. */
             dokumente={checklistenKette} darfSchreiben={kannSchreiben || kannAkteAnlegen || kannPunktPruefen}
-            pruefungen={checklistenPruefungen} material={matQuelle} ketten={checklistenKetten} darfZeitraum={kannEntwurfLegen} onZeitraum={(z) => setZrWahl({ fuer: zielKennung + "|" + gewaehlteAnr, zeitraum: z })}
+            pruefungen={checklistenPruefungen} material={matQuelle} ketten={checklistenKetten} darfZeitraum={kannEntwurfLegen} onZeitraum={(z) => { setZrWahl({ fuer: zielKennung + "|" + gewaehlteAnr, zeitraum: z }); zeitraumMerken(zrMerkKey, z); }}
             onPunktGeprueft={kannPunktPruefen ? punktPruefen : undefined}
             onAkteAnlegen={kannAkteAnlegen ? akteAnlegen : undefined}
             onEntwurfSpeichern={kannEntwurfLegen ? entwurfLegen : undefined}

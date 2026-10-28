@@ -62,3 +62,48 @@ export function zeitraumTage(z) {
 }
 
 export const zeitraeumeUeberlappen = (a, b) => !!(a && b && a.von <= b.bis && b.von <= a.bis);
+
+// ============================================================
+//  R35 · 28.10.2026 (Koordinator, décision 2) — LE ZEITRAUM CHOISI SURVIT AU
+//  RECHARGEMENT. L'écran rouvre la DERNIÈRE chaîne que CETTE personne a
+//  utilisée pour CETTE Akte (et cette A-Nummer) ; une chaîne qui n'existe plus,
+//  ou un magasin du navigateur absent, rend la chaîne standard. Préférence de
+//  lecture, par appareil : `localStorage`, toujours sous try/catch.
+// ============================================================
+export const ZEITRAUM_MERK_PRAEFIX = "josan.checkliste.zeitraum";
+
+/** La clé de la préférence : personne · Akte · A-Nummer. `""` sans personne. */
+export function zeitraumMerkKey({ nutzer = "", akte = "", anr = "" } = {}) {
+  const n = String(nutzer || "").trim();
+  return n ? [ZEITRAUM_MERK_PRAEFIX, n, String(akte || "").trim(), String(anr || "").trim()].join("|") : "";
+}
+
+const lager = (speicher) => {
+  if (speicher !== undefined) return speicher;
+  try { return typeof localStorage === "undefined" ? null : localStorage; } catch { return null; }
+};
+
+/** Retient (ou oublie, pour la chaîne standard) le Zeitraum choisi. */
+export function zeitraumMerken(key, zeitraum, speicher = undefined) {
+  const s = lager(speicher);
+  if (!key || !s) return;
+  try {
+    const z = gewaehlterZeitraum(zeitraum);
+    if (z) s.setItem(key, JSON.stringify({ von: z.von, bis: z.bis }));
+    else s.removeItem(key);
+  } catch { /* navigation privée, magasin plein : la chaîne standard s'ouvre */ }
+}
+
+/** Le Zeitraum retenu, s'il est encore celui d'une chaîne de `ketten`
+ *  (`checklistenZeitraeume`) ; sinon `null` (la chaîne standard). */
+export function zeitraumGemerkt(key, ketten, speicher = undefined) {
+  const s = lager(speicher);
+  if (!key || !s) return null;
+  try {
+    const roh = JSON.parse(s.getItem(key) || "null");
+    const z = roh ? zeitraumWaehlen(roh.von, roh.bis) : null;
+    if (!z) return null;
+    const k = zeitraumKennung(z);
+    return (Array.isArray(ketten) ? ketten : []).some((x) => x && x.gewaehlt && x.kennung === k) ? z : null;
+  } catch { return null; }
+}

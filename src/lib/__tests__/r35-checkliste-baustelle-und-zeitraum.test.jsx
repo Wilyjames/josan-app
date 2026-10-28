@@ -17,6 +17,7 @@
 //  Fixtures inventées.
 // ============================================================
 import { describe, it, expect, vi, beforeEach } from "vitest";
+import fs from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { emptyBlock } from "../woche.js";
@@ -26,7 +27,7 @@ import {
   pruefungenDerAnr, CHECKLISTE_VORLAGE,
 } from "../checkliste.js";
 import { akteKonsolidieren, normAktenRegister } from "../akte.js";
-import { zeitraumWaehlen, zeitraumKennung } from "../dokument/zeitraumKette.js";
+import { zeitraumWaehlen, zeitraumKennung, zeitraumMerkKey, zeitraumMerken, zeitraumGemerkt } from "../dokument/zeitraumKette.js";
 import { neuesDokument, normDokument } from "../dokument/objekt.js";
 import { dokumentPdfBytes } from "../dokument/pdf.js";
 import Checkliste from "../../modules/projekte/components/Checkliste.jsx";
@@ -244,4 +245,59 @@ describe("R35 C1 — ouvrir n'écrit pas de version ; un vrai changement en écr
       expect(await versionen()).toBe(2);
     });
   }
+});
+
+// ============================================================
+//  R35 · 28.10.2026 (Koordinator, décision 2) — APRÈS UN RECHARGEMENT, LA
+//  DERNIÈRE CHAÎNE DE CETTE PERSONNE POUR CETTE AKTE SE ROUVRE, ses coches
+//  avec ; une chaîne disparue ou un magasin absent rend la chaîne standard.
+// ============================================================
+describe("R35 — le Zeitraum choisi survit au rechargement", () => {
+  const magasin = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), m }; };
+  const KETTEN = [{ kennung: "", gewaehlt: false, tage: { von: "2026-10-05", bis: "2026-11-03" } },
+    { kennung: "2026-10-01|2026-10-31", gewaehlt: true, tage: { von: "2026-10-01", bis: "2026-10-31" } }];
+  const KEY = zeitraumMerkKey({ nutzer: "P-Elke Muster", akte: "AKTE-2026-0001", anr: ANR });
+
+  it("choisi → rechargé → le même Zeitraum, et SES coches se lisent tout de suite", () => {
+    const s = magasin();
+    zeitraumMerken(KEY, OKTOBER, s);
+    const z = zeitraumGemerkt(KEY, KETTEN, s);   // le « rechargement » : une lecture à neuf
+    expect(z).toEqual(OKTOBER);
+    const k = pruefAnr(ANR, z);
+    const p = { [pruefSchluessel(k, "A.1.1")]: { geprueft: true }, [pruefSchluessel(ANR, "A.1.2")]: { geprueft: true } };
+    expect(Object.keys(pruefungenDerAnr(p, k))).toEqual(["A.1.1"]);
+  });
+
+  it("par personne et par Akte ; la chaîne standard choisie oublie la préférence", () => {
+    const s = magasin();
+    zeitraumMerken(KEY, OKTOBER, s);
+    expect(zeitraumGemerkt(zeitraumMerkKey({ nutzer: "P-Andere Muster", akte: "AKTE-2026-0001", anr: ANR }), KETTEN, s)).toBe(null);
+    expect(zeitraumGemerkt(zeitraumMerkKey({ nutzer: "P-Elke Muster", akte: "AKTE-2026-0002", anr: ANR }), KETTEN, s)).toBe(null);
+    zeitraumMerken(KEY, null, s);
+    expect(zeitraumGemerkt(KEY, KETTEN, s)).toBe(null);
+    expect(s.m.size).toBe(0);
+  });
+
+  it("une chaîne disparue, un magasin qui lève, pas de personne : la chaîne standard, sans erreur", () => {
+    const s = magasin();
+    zeitraumMerken(KEY, OKTOBER, s);
+    expect(zeitraumGemerkt(KEY, KETTEN.slice(0, 1), s)).toBe(null);
+    const kaputt = { getItem() { throw new Error("SecurityError"); }, setItem() { throw new Error("Quota"); }, removeItem() { throw new Error("x"); } };
+    expect(() => zeitraumMerken(KEY, OKTOBER, kaputt)).not.toThrow();
+    expect(zeitraumGemerkt(KEY, KETTEN, kaputt)).toBe(null);
+    expect(zeitraumMerkKey({ nutzer: "", akte: "A", anr: ANR })).toBe("");
+  });
+
+  it("le choix liste toutes les chaînes : « Standard · 05.10.–03.11. », « 01.10.–31.10. »", () => {
+    const html = schirm({ ...grappe(), zeitraum: OKTOBER }, { ketten: KETTEN, darfZeitraum: false, onZeitraum: () => {} });
+    expect(html).toContain("Standard · 05.10.–03.11.");
+    expect(html).toContain("01.10.–31.10.");
+  });
+
+  it("l'hôte rouvre la chaîne retenue et retient chaque choix", () => {
+    const src = fs.readFileSync("src/modules/phasec/PhaseCSchirme.jsx", "utf8");
+    expect(src).toMatch(/const z = zeitraumGemerkt\(zrMerkKey, checklistenKetten\); if \(z\) setZrWahl\(/);
+    expect(src).toMatch(/zeitraumMerken\(zrMerkKey, z\);/);
+    expect(src).toMatch(/zeitraumMerkKey\(\{ nutzer: akteur, akte:/);
+  });
 });
