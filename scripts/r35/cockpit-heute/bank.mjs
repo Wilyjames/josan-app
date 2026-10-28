@@ -13,9 +13,13 @@
 //  Sakra / présence / 🚗 / kritisch dans tous les mélanges (noms inventés) — en TEXTE et en
 //  pastilles (les classes de l'app), puis on MESURE :
 //    · x du nom, de la fonction et de la Baustelle identiques d'une ligne à l'autre (± 1 px),
-//      bord droit de chaque marque identique, rien ne déborde de la ligne ;
-//    · le nom tient sur UNE ligne, toutes les lignes ont la même hauteur.
-//  390 / 768 / 1280 px, clair et sombre ; captures dans <dossier>.
+//      bord droit du groupe des marques identique, marques dans l'ordre Sakra · présence ·
+//      🚗 · kritisch, sans trou (écart ≤ 8 px), rien ne déborde de la ligne ;
+//    · le nom tient sur UNE ligne, toutes les lignes ont la même hauteur ;
+//    · nombre de lignes visuelles : 1 si la carte offre ≥ 700 px, 2 dès 380 px, 3 en dessous
+//      (retour coordination 7510e72b4 : à 1280 px, deux lignes et pas trois) ;
+//    · aucune marque ni fonction sous le bouton flottant de l'assistant (.jd-knopf).
+//  390 / 768 / 1280 / 1700 px, clair et sombre ; captures dans <dossier>.
 //
 //    node scripts/r35/cockpit-heute/bank.mjs <dossier> [--url http://localhost:5173]
 //  Code de sortie 1 si une mesure échoue.
@@ -87,7 +91,20 @@ async function messen(page, breite) {
       const name = r.children[1];
       const lh = parseFloat(getComputedStyle(name).lineHeight) || 20;
       const marke = (sel) => { const el = r.querySelector(sel); return el ? rel(r, el).r : null; };
+      const sichtbar = [...r.querySelectorAll(".time-pill, .w150, .tagfn, .fns, .heute-marken > *")].filter((el) => el.getBoundingClientRect().width > 0);
+      const tops = [];
+      for (const el of sichtbar) { const t = el.getBoundingClientRect(), m = t.top + t.height / 2; if (!tops.some((x) => Math.abs(x - m) < 8)) tops.push(m); }
+      const mk = [...r.querySelectorAll(".heute-marken > *, .sakra-chip, .wchip, [title='Fahrzeug']")].filter((el, i, a) => a.indexOf(el) === i).map((el) => el.getBoundingClientRect());
+      const ordnung = ["sakra-chip", "green", "Fahrzeug", "red"];
+      const art = (el) => ordnung.findIndex((k) => el.classList.contains(k) || el.title === k);
+      const folge = [...r.querySelectorAll(".sakra-chip, .wchip, [title='Fahrzeug']")].sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left).map(art);
+      const knopf = document.querySelector(".jd-knopf"); const kr = knopf && getComputedStyle(knopf).display !== "none" ? knopf.getBoundingClientRect() : null;
+      const unterKnopf = !!kr && [...mk, ...[r.querySelector(".tagfn")].filter(Boolean).map((e) => e.getBoundingClientRect())].some((b) => b.width > 0 && b.right > kr.left && b.left < kr.right);
+      const luecke = mk.length < 2 ? 0 : Math.max(...mk.slice().sort((a, b) => a.left - b.left).map((b, i, a) => (i ? b.left - a[i - 1].right : 0)));
       return {
+        sichtzeilen: tops.length, karte_inhalt: Math.round(r.parentElement.clientWidth - parseFloat(getComputedStyle(r.parentElement).paddingLeft) - parseFloat(getComputedStyle(r.parentElement).paddingRight)),
+        marken_r: mk.length ? Math.round(Math.max(...mk.map((b) => b.right)) - r.getBoundingClientRect().left) : null,
+        marken_folge_ok: folge.every((x, i) => i === 0 || x > folge[i - 1]), luecke: Math.round(luecke), unter_knopf: unterKnopf,
         zeile_h: Math.round(r.getBoundingClientRect().height), zeile_w: Math.round(r.getBoundingClientRect().width),
         name: rel(r, name), name_zeilen: Math.round(name.getBoundingClientRect().height / lh),
         fn: rel(r, r.querySelector(".tagfn")), bst: rel(r, r.querySelector(".fns")),
@@ -100,7 +117,7 @@ async function messen(page, breite) {
 
 const ergebnis = []; let rot = 0;
 const browser = await chromium.launch();
-for (const breite of [390, 768, 1280]) for (const thema of ["light", "dark"]) {
+for (const breite of [390, 768, 1280, 1700]) for (const thema of ["light", "dark"]) {
   const page = await browser.newPage();
   await oeffnen(page, breite);
   await page.evaluate((t) => { document.documentElement.dataset.theme = t; }, thema);
@@ -115,8 +132,10 @@ for (const breite of [390, 768, 1280]) for (const thema of ["light", "dark"]) {
     name_x_gleich: gleich(m.map((z) => z.name && z.name.l)),
     fn_x_gleich: gleich(m.map((z) => z.fn && z.fn.l)),
     bst_x_gleich: gleich(m.map((z) => z.bst && z.bst.l)),
-    sakra_platz_gleich: gleich(m.map((z) => z.sakra)), anw_platz_gleich: gleich(m.map((z) => z.anw)),
-    auto_platz_gleich: gleich(m.map((z) => z.auto)), krit_platz_gleich: gleich(m.map((z) => z.krit)),
+    marken_rechts_gleich: gleich(m.map((z) => z.marken_r)),
+    marken_folge: m.every((z) => z.marken_folge_ok), marken_ohne_loch: m.every((z) => z.luecke <= 8),
+    zeilen_max: m.every((z) => z.sichtzeilen <= (z.karte_inhalt >= 700 ? 1 : z.karte_inhalt >= 380 ? 2 : 3)),
+    nichts_unter_knopf: m.every((z) => !z.unter_knopf),
     nichts_ueberlaeuft: m.every((z) => [z.name, z.fn, z.bst].every((x) => !x || x.r <= z.zeile_w + 1)),
   };
   const ok = n > 0 && Object.entries(pruef).every(([k, v]) => k === "zeilen" || v === true);

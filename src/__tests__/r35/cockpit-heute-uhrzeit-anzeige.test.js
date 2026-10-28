@@ -33,6 +33,11 @@ describe("R35 · Cockpit — une seule graphie de l'heure", () => {
     expect(app).toContain('<span className="heute-marken">');
     const css = readFileSync(new URL("../../styles.js", import.meta.url), "utf8");
     expect(css).toMatch(/\.drow\.heute-zeile\{display:grid;/);
-    expect(css).toMatch(/\.heute-marken\{display:grid;grid-template-columns:/);
+    // Retour coordination 7510e72b4 : UN groupe de marques a droite, sans trou ; Baustelle et marques
+    // sous le nom (deux lignes des 380 px de carte) ; marge sous 1020 px pour le bouton de l'assistant.
+    expect(app).toContain('<span className="heute-z2"><span className="grow fns" title={e.baustelle}>');
+    expect(css).toMatch(/\.heute-marken\{display:flex;align-items:center;gap:6px;/);
+    expect(css).toContain('grid-template-areas:"zeit name fn ." ". z2 z2 z2"');
+    expect(css).toMatch(/@media\(max-width:1020px\)\{\.drow\.heute-zeile\{padding-right:/);
   });
 });
