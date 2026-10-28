@@ -5703,11 +5703,11 @@
       "rattache": "DREHBUCH-14-TAGE.json#2026-11-28/verwaltung/2",
       "code": [
         "src/legacy/App.jsx:1816",
-        "src/modules/antraege/hooks.js:44"
+        "src/modules/antraege/aktionen.js:39"
       ],
       "symbole": [
         {
-          "datei": "src/modules/antraege/hooks.js",
+          "datei": "src/modules/antraege/aktionen.js",
           "symbol": "antragBearbeiten"
         }
       ],
