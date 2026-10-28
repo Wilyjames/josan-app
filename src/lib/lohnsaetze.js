@@ -667,7 +667,7 @@ export async function stammdatenSchreiben(sd, { schreiben, drole }) {
   const ok = await schreiben(STAMMDATEN_KEY, blob, { zeile: ersteFiche });
   // Un refus (`false`, n°119) ne devient jamais une memoire d'ecriture : le
   // geste refait doit repartir. Un jet, lui, n'arrive pas jusqu'ici.
-  if (ok !== false) { await bueroZeilenFolgen(fichenWeg ? letzterBlob : null, sd); letzterBlob = blob; }   // R354 (a') : lohn ohne mitarbeiter.write — die Zeilen seiner Büro-Fiches folgen dem KV (siehe Dateiende)
+  if (ok !== false) { await bueroZeilenFolgen(fichenWeg ? letzterBlob : null, sd); await verworfeneFelderMelden(letzterBlob, blob); letzterBlob = blob; }   // R354 (a') : lohn ohne mitarbeiter.write — die Zeilen seiner Büro-Fiches folgen dem KV (siehe Dateiende)
   if (ok !== false && !zeilenWeg) await tabellenSpiegel(sd, drole);
   return ok;
 }
@@ -988,4 +988,40 @@ async function bueroZeilenFolgen(basis, neuSd) {
   try { await bueroZeilenNachziehen(refs); abgleichZaehlen("verwaltung", "buero_nachgezogen"); }
   catch (e) { abgleichZaehlen("verwaltung", e && e.code === "kein_recht" ? "kein_recht" : "fehlgeschlagen");
     console.warn("[stammdaten] Büro-Zeilen nicht nachgezogen — das KV gilt, der Abgleich zieht nach:", e && e.message); }
+}
+
+// ============================================================
+//  R355 · 28.10.2026 — NIE STILL VERWORFEN (Randbefund 700a7f7f1 ;
+//  Koordinator #25 6478065667). Die Feldprojektion (trg_17) lässt ein Profil
+//  ohne `mitarbeiter.write` (lohn) an einer Baustellen-Fiche nur den
+//  Einsatzbereich schreiben und VERWIRFT den Rest still — die Geste meldete
+//  Erfolg. Für genau diese Profile liest die Tür den KV nach der Schreibung
+//  EINMAL nach und meldet je Fiche die Felder, die sie geändert hat und die
+//  der Server nicht übernahm. Profile mit `mitarbeiter.write` : kein Lesen.
+// ============================================================
+const _verworfenHoerer = new Set();
+/** Abonniert die Meldung `[{ ref, name, felder }]` ; gibt das Abbestellen zurück. */
+export function aufFelderVerworfen(fn) { if (typeof fn === "function") _verworfenHoerer.add(fn); return () => _verworfenHoerer.delete(fn); }
+
+async function verworfeneFelderMelden(basis, geschrieben) {
+  const akt = verlaufAkteur() || {};
+  if (!basis || !geschrieben || !Array.isArray(geschrieben.mitarbeiter) || !akt.drole || fichenServerLesbar(akt.drole, akt.droles)) return null;
+  const vorher = new Map(((basis && basis.mitarbeiter) || []).filter((m) => m && m.id != null).map((m) => [String(m.id), m]));
+  const refs = stammdatenUnterschied(basis, geschrieben).geaendert.map((z) => String(z.ref)).filter((ref) => vorher.has(ref));
+  if (!refs.length) return null;
+  let ist;
+  try { ist = await sGet(STAMMDATEN_KEY, null); } catch { return null; }
+  const jetzt = new Map(((ist && ist.mitarbeiter) || []).filter((m) => m && m.id != null).map((m) => [String(m.id), m]));
+  const gleich = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+  const funde = [];
+  for (const ref of refs) {
+    const soll = geschrieben.mitarbeiter.find((m) => m && String(m.id) === ref); const alt = vorher.get(ref); const da = jetzt.get(ref);
+    if (!soll || !da) continue;
+    const felder = [...new Set([...Object.keys(soll), ...Object.keys(alt)])].filter((k) => !gleich(soll[k], alt[k]) && !gleich(soll[k], da[k])).sort();
+    if (felder.length) funde.push({ ref, name: soll.name || alt.name || "", felder });
+  }
+  if (!funde.length) return null;
+  console.warn("[stammdaten] vom Server nicht übernommen (nur Verwaltung/Administrator):", funde);
+  for (const fn of _verworfenHoerer) { try { fn(funde); } catch { /* ein Hörer hält die Tür nie auf */ } }
+  return funde;
 }
