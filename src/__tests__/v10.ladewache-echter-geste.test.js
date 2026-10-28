@@ -562,6 +562,18 @@ describe("⑦ les ecouteurs globaux de l app sur le pointeur sont ceux qui ont e
       // preventDefault, aucun stopPropagation, rien n'est écrit à l'ouverture.
       // Fond neutre relu : src/lib/__tests__/r351-kaskade-nachholen-geste.test.js ⑥.
       "components/OfflineLeiste.jsx": ["pointerdown"],
+      // 28.10.2026 · train-r355 (EXT-14) — R3.5.5 EXT-25 f4cbd1a9b : le cache geo
+      // n ecrit plus a l ouverture, il attend le premier vrai geste DANS le contenu
+      // (lib/geo.js `gesteHorchen`). Capture sur `document`, pose a la premiere mise
+      // en attente ; `geoCacheGeste` LIT `isTrusted` et `closest("main.main")` (le
+      // menu ne compte pas), vide la file d attente et n en arrete aucun : aucun
+      // preventDefault, aucun stopPropagation — relu ci-dessous. Fond neutre relu :
+      // src/__tests__/r355-geo-cache-erst-mit-geste.test.js.
+      "lib/geo.js": ["pointerdown"],
     });
+    const geo = readFileSync(join(SRC, "lib", "geo.js"), "utf8");
+    const geste = geo.slice(geo.indexOf("export function geoCacheGeste("), geo.indexOf("return l.length; }", geo.indexOf("export function geoCacheGeste(")));
+    expect(geste).toMatch(/ev\.isTrusted === false/);
+    expect(geste).not.toMatch(/preventDefault|stopPropagation|stopImmediatePropagation/);
   });
 });
