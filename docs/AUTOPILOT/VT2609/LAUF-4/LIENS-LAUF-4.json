@@ -1,5 +1,5 @@
 {
-  "erzeugtAm": "2026-10-28T21:47:38.692Z",
+  "erzeugtAm": "2026-10-28T22:04:46.134Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -153,7 +153,8 @@
       "kv_dateien_stand",
       "papierkorb",
       "rechte_katalog",
-      "role_permissions"
+      "role_permissions",
+      "schreib_quittungen"
      ],
      "liest": [
       "ansicht_rechte",
@@ -215,7 +216,8 @@
       "kv_dateien_stand",
       "papierkorb",
       "rechte_katalog",
-      "role_permissions"
+      "role_permissions",
+      "schreib_quittungen"
      ],
      "liest": [
       "ansicht_rechte",
@@ -244,7 +246,8 @@
       "kv_dateien_stand",
       "papierkorb",
       "rechte_katalog",
-      "role_permissions"
+      "role_permissions",
+      "schreib_quittungen"
      ],
      "liest": [
       "ansicht_rechte",
@@ -374,7 +377,8 @@
       "kv_dateien_stand",
       "papierkorb",
       "rechte_katalog",
-      "role_permissions"
+      "role_permissions",
+      "schreib_quittungen"
      ],
      "liest": [
       "ansicht_rechte",
@@ -445,7 +449,8 @@
       "kv_dateien_stand",
       "papierkorb",
       "rechte_katalog",
-      "role_permissions"
+      "role_permissions",
+      "schreib_quittungen"
      ],
      "liest": [
       "ansicht_rechte",
@@ -474,7 +479,8 @@
       "kv_dateien_stand",
       "papierkorb",
       "rechte_katalog",
-      "role_permissions"
+      "role_permissions",
+      "schreib_quittungen"
      ],
      "liest": [
       "ansicht_rechte",
@@ -873,7 +879,8 @@
       "kv_dateien_stand",
       "papierkorb",
       "rechte_katalog",
-      "role_permissions"
+      "role_permissions",
+      "schreib_quittungen"
      ],
      "liest": [
       "ansicht_rechte",
@@ -912,6 +919,7 @@
       "role_permissions",
       "schicht_zeilen",
       "schichten",
+      "schreib_quittungen",
       "tankbelege",
       "zuweisungen"
      ],
@@ -1088,6 +1096,12 @@
       "schichten"
      ]
     },
+    "schreib_quittung": {
+     "schreibt": [
+      "schreib_quittungen"
+     ],
+     "liest": []
+    },
     "sicherung_ablegen": {
      "schreibt": [
       "sicherungen"
@@ -1126,6 +1140,7 @@
       "profiles",
       "rechte_katalog",
       "role_permissions",
+      "schreib_quittungen",
       "todos"
      ],
      "liest": [
@@ -1159,6 +1174,7 @@
       "profiles",
       "rechte_katalog",
       "role_permissions",
+      "schreib_quittungen",
       "todos"
      ],
      "liest": [
@@ -1299,8 +1315,8 @@
    },
    "serveur": {
     "migrations": "supabase/migrations/*.sql",
-    "fonctions": 644,
-    "triggers": 389,
+    "fonctions": 646,
+    "triggers": 390,
     "note": "les tables écrites par un rpc sont une borne haute statique : les branches et les clauses when des triggers ne sont pas évaluées ; ueberTrigger marque la table atteinte seulement par un trigger"
    },
    "regles": [
@@ -1345,9 +1361,9 @@
     "ouvert": 0,
     "regle": "une fonction à un côté vide reçoit son lien, son geste au Drehbuch, ou une ligne motivée dans EXCLUSIONS-PHASE-B.md ; ouvert = hors classe, ou classée trou-du-releve"
    },
-   "sites": 1811,
+   "sites": 1812,
    "sitesNonResolus": 49,
-   "ecrituresHorsPortes": 102,
+   "ecrituresHorsPortes": 103,
    "rayesSignes": 1,
    "liensSansEcran": 492,
    "liensSansEcranParHypothese": {
@@ -5724,7 +5740,7 @@
     "backup.backupWiederherstellen": {"modul":"lib","datei":"src/lib/backup.js","zeile":1654,"profile":[],"fakten":["kv:backup:rueckweg_verloren","kv:backup:vor_wiederherstellung:latest","kv:backup:vor_wiederherstellung:t:*","kv:backup:wiederherstellung_abbruch","kv:state:eventlog","kv:state:eventlog_stand","kv:state:notifv2","lokal:verlauf:offen","tabelle:divergenz_marken","tabelle:event_log","tabelle:notification_gelesen","tabelle:notifications","tabelle:papierkorb","tabelle:sicherung_tabellen","tabelle:sicherungen"],"liens":["backup.backupWiederherstellen>kv:state:eventlog","backup.backupWiederherstellen>kv:state:notifv2","backup.backupWiederherstellen>tabelle:event_log","backup.backupWiederherstellen>tabelle:notifications","backup.backupWiederherstellen>tabelle:papierkorb"],"offen":[{"ausdruck":"key","datei":"src/lib/dokument/loeschGeste.js","zeile":26}]},
     "backup.dashboardsZuruecksetzen": {"modul":"lib","datei":"src/lib/backup.js","zeile":1046,"profile":[],"fakten":["kv:backup:admin_reset:latest","kv:backup:vor_monat_oeffnen:latest","kv:state:abschluss","kv:state:admin_reset_audit","kv:state:anschlaege","kv:state:anschlag_lesungen","kv:state:antraege","kv:state:anwesen","kv:state:auditmappen","kv:state:baustelle_delete_audit","kv:state:baustellenfotos","kv:state:brett","kv:state:brettack","kv:state:chatindex","kv:state:conf","kv:state:conf2","kv:state:dateien_archiv","kv:state:dateien_status","kv:state:dispomsgs","kv:state:dispoprofiles","kv:state:dossiers","kv:state:elkontrolle","kv:state:erinner","kv:state:eventlog","kv:state:eventlog_archiv","kv:state:eventlog_stand","kv:state:fileindex","kv:state:finanzen","kv:state:fuelreq","kv:state:fuelwk","kv:state:fuhrpark","kv:state:hinweise","kv:state:ist","kv:state:kaskade_journal","kv:state:ketten","kv:state:koordination","kv:state:lehren","kv:state:ln","kv:state:lohn","kv:state:lohnabschluss","kv:state:lohnkonfig","kv:state:lohnkosten","kv:state:material","kv:state:msgs","kv:state:nachfassen","kv:state:nichtkonformitaeten","kv:state:notation","kv:state:notifstatus","kv:state:notifv2","kv:state:personalakte","kv:state:planungsfaelle","kv:state:psaq","kv:state:qualis","kv:state:rechnreg","kv:state:rechnungzuordnung","kv:state:sakrakanal","kv:state:showroom","kv:state:sonstige_antraege","kv:state:statistik","kv:state:statistik_befunde","kv:state:tankbelegzuordnung","kv:state:unterkunft_entscheidungen","kv:state:verf","kv:state:verwaltung","kv:state:wa","kv:state:warueck","kv:state:woerterbuch","lokal:verlauf:offen","tabelle:event_log","tabelle:notification_gelesen","tabelle:notifications","tabelle:papierkorb","tabelle:sicherung_tabellen","tabelle:sicherungen"],"liens":["backup.dashboardsZuruecksetzen>kv:state:abschluss","backup.dashboardsZuruecksetzen>kv:state:anschlaege","backup.dashboardsZuruecksetzen>kv:state:anschlag_lesungen","backup.dashboardsZuruecksetzen>kv:state:antraege","backup.dashboardsZuruecksetzen>kv:state:anwesen","backup.dashboardsZuruecksetzen>kv:state:auditmappen","backup.dashboardsZuruecksetzen>kv:state:baustelle_delete_audit","backup.dashboardsZuruecksetzen>kv:state:baustellenfotos","backup.dashboardsZuruecksetzen>kv:state:brett","backup.dashboardsZuruecksetzen>kv:state:brettack","backup.dashboardsZuruecksetzen>kv:state:chatindex","backup.dashboardsZuruecksetzen>kv:state:conf","backup.dashboardsZuruecksetzen>kv:state:conf2","backup.dashboardsZuruecksetzen>kv:state:dateien_archiv","backup.dashboardsZuruecksetzen>kv:state:dateien_status","backup.dashboardsZuruecksetzen>kv:state:dispomsgs","backup.dashboardsZuruecksetzen>kv:state:dispoprofiles","backup.dashboardsZuruecksetzen>kv:state:dossiers","backup.dashboardsZuruecksetzen>kv:state:elkontrolle","backup.dashboardsZuruecksetzen>kv:state:erinner","backup.dashboardsZuruecksetzen>kv:state:eventlog","backup.dashboardsZuruecksetzen>kv:state:eventlog_archiv","backup.dashboardsZuruecksetzen>kv:state:fileindex","backup.dashboardsZuruecksetzen>kv:state:finanzen","backup.dashboardsZuruecksetzen>kv:state:fuelreq","backup.dashboardsZuruecksetzen>kv:state:fuelwk","backup.dashboardsZuruecksetzen>kv:state:fuhrpark","backup.dashboardsZuruecksetzen>kv:state:hinweise","backup.dashboardsZuruecksetzen>kv:state:ist","backup.dashboardsZuruecksetzen>kv:state:ketten","backup.dashboardsZuruecksetzen>kv:state:koordination","backup.dashboardsZuruecksetzen>kv:state:lehren","backup.dashboardsZuruecksetzen>kv:state:ln","backup.dashboardsZuruecksetzen>kv:state:lohn","backup.dashboardsZuruecksetzen>kv:state:lohnabschluss","backup.dashboardsZuruecksetzen>kv:state:lohnkonfig","backup.dashboardsZuruecksetzen>kv:state:lohnkosten","backup.dashboardsZuruecksetzen>kv:state:material","backup.dashboardsZuruecksetzen>kv:state:msgs","backup.dashboardsZuruecksetzen>kv:state:nachfassen","backup.dashboardsZuruecksetzen>kv:state:nichtkonformitaeten","backup.dashboardsZuruecksetzen>kv:state:notation","backup.dashboardsZuruecksetzen>kv:state:notifstatus","backup.dashboardsZuruecksetzen>kv:state:notifv2","backup.dashboardsZuruecksetzen>kv:state:personalakte","backup.dashboardsZuruecksetzen>kv:state:planungsfaelle","backup.dashboardsZuruecksetzen>kv:state:qualis","backup.dashboardsZuruecksetzen>kv:state:rechnreg","backup.dashboardsZuruecksetzen>kv:state:rechnungzuordnung","backup.dashboardsZuruecksetzen>kv:state:sakrakanal","backup.dashboardsZuruecksetzen>kv:state:sonstige_antraege","backup.dashboardsZuruecksetzen>kv:state:statistik","backup.dashboardsZuruecksetzen>kv:state:statistik_befunde","backup.dashboardsZuruecksetzen>kv:state:tankbelegzuordnung","backup.dashboardsZuruecksetzen>kv:state:unterkunft_entscheidungen","backup.dashboardsZuruecksetzen>kv:state:verf","backup.dashboardsZuruecksetzen>kv:state:verwaltung","backup.dashboardsZuruecksetzen>kv:state:warueck","backup.dashboardsZuruecksetzen>kv:state:woerterbuch","backup.dashboardsZuruecksetzen>tabelle:event_log","backup.dashboardsZuruecksetzen>tabelle:notifications","backup.dashboardsZuruecksetzen>tabelle:papierkorb"],"offen":[{"ausdruck":"key","datei":"src/lib/dokument/loeschGeste.js","zeile":26}]},
     "baremRepository.wechseln": {"modul":"einsatzsteuerung","datei":"src/modules/einsatzsteuerung/repository.js","zeile":75,"profile":["master","gf","einsatzleiter"],"ecrans":[{"datei":"src/legacy/App.jsx","zeile":7709,"ecran":"PlanEdit","ansichten":["plan"],"ancres":["barem.feinjustierung","barem.satz","einsatzleiter-plan-material-auto","k2-abgerechnet","k2-eigentum","k2-einheit"]},{"datei":"src/legacy/App.jsx","zeile":11396,"ecran":"PlanEdit","ansichten":["plan"],"ancres":["barem.feinjustierung","barem.satz","einsatzleiter-plan-material-auto","k2-abgerechnet","k2-eigentum","k2-einheit"]}],"fakten":["kv:state:bareme","kv:state:eventlog","kv:state:eventlog_stand","lokal:verlauf:offen","tabelle:event_log","tabelle:papierkorb"],"liens":["baremRepository.wechseln>kv:state:bareme","baremRepository.wechseln>kv:state:eventlog","baremRepository.wechseln>lokal:verlauf:offen","baremRepository.wechseln>tabelle:event_log","baremRepository.wechseln>tabelle:papierkorb"],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":520}]},
-    "baustelleCascade.verwaisteBaustellendatenBereinigen": {"modul":"lib","datei":"src/lib/baustelleCascade.js","zeile":2448,"profile":[],"fakten":["kv:backup:admin_reset:latest","kv:chat:konv:*","kv:file:*","kv:plan:week:*","kv:state:baustelle_delete_audit","kv:state:dateien_archiv","kv:state:dateien_status","kv:state:eventlog","kv:state:eventlog_stand","kv:state:fileindex","kv:state:kaskade_journal","kv:state:notifv2","lokal:v2:planung:sync_fehler","lokal:verlauf:offen","tabelle:agg_ma_stunden","tabelle:app_state","tabelle:app_state_bereich_override","tabelle:app_state_ma_dateiautor","tabelle:app_state_signal","tabelle:baustellen","tabelle:baustellen_loeschlaeufe","tabelle:baustellen_loeschungen","tabelle:divergenz_marken","tabelle:dokumente_kopf_stand","tabelle:erinnerungen","tabelle:event_log","tabelle:eventlog_archiv_marken","tabelle:konversationen","tabelle:kv_dateien_stand","tabelle:notification_gelesen","tabelle:notifications","tabelle:papierkorb","tabelle:plan_bloecke","tabelle:plan_wochen","tabelle:rechte_katalog","tabelle:role_permissions","tabelle:schicht_zeilen","tabelle:schichten","tabelle:tankbelege","tabelle:zuweisungen"],"liens":["baustelleCascade.verwaisteBaustellendatenBereinigen>kv:chat:konv:*","baustelleCascade.verwaisteBaustellendatenBereinigen>kv:file:*","baustelleCascade.verwaisteBaustellendatenBereinigen>kv:plan:week:*","baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:baustelle_delete_audit","baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:dateien_archiv","baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:dateien_status","baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:eventlog","baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:fileindex","baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:app_state","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:eventlog_archiv_marken","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:papierkorb","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_wochen","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:role_permissions","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:schicht_zeilen","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:schichten","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:tankbelege","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:zuweisungen"],"offen":[{"ausdruck":"k","datei":"src/lib/baustelleCascade.js","zeile":745}]},
+    "baustelleCascade.verwaisteBaustellendatenBereinigen": {"modul":"lib","datei":"src/lib/baustelleCascade.js","zeile":2448,"profile":[],"fakten":["kv:backup:admin_reset:latest","kv:chat:konv:*","kv:file:*","kv:plan:week:*","kv:state:baustelle_delete_audit","kv:state:dateien_archiv","kv:state:dateien_status","kv:state:eventlog","kv:state:eventlog_stand","kv:state:fileindex","kv:state:kaskade_journal","kv:state:notifv2","lokal:v2:planung:sync_fehler","lokal:verlauf:offen","tabelle:agg_ma_stunden","tabelle:app_state","tabelle:app_state_bereich_override","tabelle:app_state_ma_dateiautor","tabelle:app_state_signal","tabelle:baustellen","tabelle:baustellen_loeschlaeufe","tabelle:baustellen_loeschungen","tabelle:divergenz_marken","tabelle:dokumente_kopf_stand","tabelle:erinnerungen","tabelle:event_log","tabelle:eventlog_archiv_marken","tabelle:konversationen","tabelle:kv_dateien_stand","tabelle:notification_gelesen","tabelle:notifications","tabelle:papierkorb","tabelle:plan_bloecke","tabelle:plan_wochen","tabelle:rechte_katalog","tabelle:role_permissions","tabelle:schicht_zeilen","tabelle:schichten","tabelle:schreib_quittungen","tabelle:tankbelege","tabelle:zuweisungen"],"liens":["baustelleCascade.verwaisteBaustellendatenBereinigen>kv:chat:konv:*","baustelleCascade.verwaisteBaustellendatenBereinigen>kv:file:*","baustelleCascade.verwaisteBaustellendatenBereinigen>kv:plan:week:*","baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:baustelle_delete_audit","baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:dateien_archiv","baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:dateien_status","baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:eventlog","baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:fileindex","baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:app_state","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:eventlog_archiv_marken","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:papierkorb","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_wochen","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:role_permissions","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:schicht_zeilen","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:schichten","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:tankbelege","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:zuweisungen"],"offen":[{"ausdruck":"k","datei":"src/lib/baustelleCascade.js","zeile":745}]},
     "befundRepository.aufgabeTrennen": {"modul":"statistik","datei":"src/modules/statistik/befunde.js","zeile":298,"profile":[],"fakten":["kv:state:eventlog","kv:state:eventlog_stand","kv:state:notifv2","kv:state:statistik_befunde","lokal:verlauf:offen","tabelle:event_log","tabelle:notification_gelesen","tabelle:notifications","tabelle:papierkorb"],"liens":["befundRepository.aufgabeTrennen>kv:state:eventlog","befundRepository.aufgabeTrennen>kv:state:notifv2","befundRepository.aufgabeTrennen>lokal:verlauf:offen","befundRepository.aufgabeTrennen>tabelle:event_log","befundRepository.aufgabeTrennen>tabelle:notifications","befundRepository.aufgabeTrennen>tabelle:papierkorb"],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":520}]},
     "befundRepository.aufgabeVerknuepfen": {"modul":"statistik","datei":"src/modules/statistik/befunde.js","zeile":262,"profile":["master","gf","statistiker"],"ecrans":[{"datei":"src/modules/statistik/components/Wirtschaft.jsx","zeile":681,"ecran":"WirtschaftInhalt","ansichten":["defizit","rentab","statkosten","statzuord"],"ancres":["wirtschaft.aktionen","wirtschaft.baustelle-wahl","wirtschaft.befund","wirtschaft.befund.abschliessen","wirtschaft.befund.anlegen","wirtschaft.befund.aufgabe"]}],"fakten":["kv:state:eventlog","kv:state:eventlog_stand","kv:state:koordination","kv:state:notifv2","kv:state:statistik_befunde","lokal:verlauf:offen","tabelle:event_log","tabelle:notification_gelesen","tabelle:notifications","tabelle:papierkorb"],"liens":["befundRepository.aufgabeVerknuepfen>kv:state:eventlog","befundRepository.aufgabeVerknuepfen>kv:state:koordination","befundRepository.aufgabeVerknuepfen>kv:state:notifv2","befundRepository.aufgabeVerknuepfen>lokal:verlauf:offen","befundRepository.aufgabeVerknuepfen>tabelle:event_log","befundRepository.aufgabeVerknuepfen>tabelle:notifications","befundRepository.aufgabeVerknuepfen>tabelle:papierkorb"],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":520}]},
     "befundRepository.befundAbschliessen": {"modul":"statistik","datei":"src/modules/statistik/befunde.js","zeile":195,"profile":["master","gf","statistiker"],"ecrans":[{"datei":"src/modules/statistik/components/Wirtschaft.jsx","zeile":708,"ecran":"WirtschaftInhalt","ansichten":["defizit","rentab","statkosten","statzuord"],"ancres":["wirtschaft.aktionen","wirtschaft.baustelle-wahl","wirtschaft.befund","wirtschaft.befund.abschliessen","wirtschaft.befund.anlegen","wirtschaft.befund.aufgabe"]}],"fakten":["kv:state:eventlog","kv:state:eventlog_stand","kv:state:notifv2","kv:state:statistik_befunde","lokal:verlauf:offen","tabelle:event_log","tabelle:notification_gelesen","tabelle:notifications","tabelle:papierkorb"],"liens":["befundRepository.befundAbschliessen>kv:state:eventlog","befundRepository.befundAbschliessen>kv:state:notifv2","befundRepository.befundAbschliessen>lokal:verlauf:offen","befundRepository.befundAbschliessen>tabelle:event_log","befundRepository.befundAbschliessen>tabelle:notifications","befundRepository.befundAbschliessen>tabelle:papierkorb"],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":520}]},
@@ -5864,7 +5880,7 @@
     "fuhrparkRepository.fahrzeugAnfrageStellen": {"modul":"fuhrpark","datei":"src/modules/fuhrpark/repository.js","zeile":1659,"profile":["master","gf","fuhrpark","mitarbeiter"],"ecrans":[{"datei":"src/legacy/App.jsx","zeile":7240,"ecran":"PlanEdit","ansichten":["plan"],"ancres":["barem.feinjustierung","barem.satz","einsatzleiter-plan-material-auto","k2-abgerechnet","k2-eigentum","k2-einheit"],"durch":"src/modules/fuhrpark/hooks.js#useFuhrpark"},{"datei":"src/legacy/App.jsx","zeile":20340,"ecran":"MaFahrzeugPanel","ansichten":["*ma"],"ancres":["fuhrpark-qr-selfservice-ma"],"durch":"src/modules/fuhrpark/hooks.js#useFuhrpark"},{"datei":"src/modules/diagnose/components/DiagnoseView.jsx","zeile":384,"ecran":"DiagnoseView","ansichten":["diagnose"],"ancres":["dg.master-schalter","dg.system-health","diagnose.echtzeit.kanal","diagnose.fehler.liste","diagnose.fehler.zahl"],"durch":"src/modules/fuhrpark/hooks.js#useFuhrpark"},{"datei":"src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx","zeile":58,"ecran":"FahrgemeinschaftBereich","ansichten":["fahrgemeinschaft"],"ancres":["fg.reiter-fahrten","fg.reiter-nichtoptimiert","fg.reiter-probleme","fg.reiter-statistik","fg.reiter-vorschlaege"],"durch":"src/modules/fuhrpark/hooks.js#useFuhrpark"}],"fakten":["kv:state:fuhrpark","kv:state:notifv2","tabelle:notification_gelesen","tabelle:notifications"],"liens":["fuhrparkRepository.fahrzeugAnfrageStellen>kv:state:fuhrpark","fuhrparkRepository.fahrzeugAnfrageStellen>kv:state:notifv2","fuhrparkRepository.fahrzeugAnfrageStellen>tabelle:notifications"],"offen":[]},
     "fuhrparkRepository.fahrzeugDokumentAnlegen": {"modul":"fuhrpark","datei":"src/modules/fuhrpark/repository.js","zeile":1658,"profile":["master","gf","fuhrpark","mitarbeiter"],"ecrans":[{"datei":"src/legacy/App.jsx","zeile":7240,"ecran":"PlanEdit","ansichten":["plan"],"ancres":["barem.feinjustierung","barem.satz","einsatzleiter-plan-material-auto","k2-abgerechnet","k2-eigentum","k2-einheit"],"durch":"src/modules/fuhrpark/hooks.js#useFuhrpark"},{"datei":"src/legacy/App.jsx","zeile":20340,"ecran":"MaFahrzeugPanel","ansichten":["*ma"],"ancres":["fuhrpark-qr-selfservice-ma"],"durch":"src/modules/fuhrpark/hooks.js#useFuhrpark"},{"datei":"src/modules/diagnose/components/DiagnoseView.jsx","zeile":384,"ecran":"DiagnoseView","ansichten":["diagnose"],"ancres":["dg.master-schalter","dg.system-health","diagnose.echtzeit.kanal","diagnose.fehler.liste","diagnose.fehler.zahl"],"durch":"src/modules/fuhrpark/hooks.js#useFuhrpark"},{"datei":"src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx","zeile":58,"ecran":"FahrgemeinschaftBereich","ansichten":["fahrgemeinschaft"],"ancres":["fg.reiter-fahrten","fg.reiter-nichtoptimiert","fg.reiter-probleme","fg.reiter-statistik","fg.reiter-vorschlaege"],"durch":"src/modules/fuhrpark/hooks.js#useFuhrpark"}],"fakten":["kv:state:fuhrpark"],"liens":["fuhrparkRepository.fahrzeugDokumentAnlegen>kv:state:fuhrpark"],"offen":[]},
     "fuhrparkRepository.fahrzeugDokumentLoeschen": {"modul":"fuhrpark","datei":"src/modules/fuhrpark/repository.js","zeile":1661,"profile":["master","gf","fuhrpark","mitarbeiter"],"ecrans":[{"datei":"src/legacy/App.jsx","zeile":7240,"ecran":"PlanEdit","ansichten":["plan"],"ancres":["barem.feinjustierung","barem.satz","einsatzleiter-plan-material-auto","k2-abgerechnet","k2-eigentum","k2-einheit"],"durch":"src/modules/fuhrpark/hooks.js#useFuhrpark"},{"datei":"src/legacy/App.jsx","zeile":20340,"ecran":"MaFahrzeugPanel","ansichten":["*ma"],"ancres":["fuhrpark-qr-selfservice-ma"],"durch":"src/modules/fuhrpark/hooks.js#useFuhrpark"},{"datei":"src/modules/diagnose/components/DiagnoseView.jsx","zeile":384,"ecran":"DiagnoseView","ansichten":["diagnose"],"ancres":["dg.master-schalter","dg.system-health","diagnose.echtzeit.kanal","diagnose.fehler.liste","diagnose.fehler.zahl"],"durch":"src/modules/fuhrpark/hooks.js#useFuhrpark"},{"datei":"src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx","zeile":58,"ecran":"FahrgemeinschaftBereich","ansichten":["fahrgemeinschaft"],"ancres":["fg.reiter-fahrten","fg.reiter-nichtoptimiert","fg.reiter-probleme","fg.reiter-statistik","fg.reiter-vorschlaege"],"durch":"src/modules/fuhrpark/hooks.js#useFuhrpark"}],"fakten":["kv:state:fuhrpark"],"liens":["fuhrparkRepository.fahrzeugDokumentLoeschen>kv:state:fuhrpark"],"offen":[]},
-    "fuhrparkRepository.fuehrerscheinSetzen": {"modul":"fuhrpark","datei":"src/modules/fuhrpark/repository.js","zeile":1657,"profile":["master","gf","fuhrpark","mitarbeiter"],"ecrans":[{"datei":"src/modules/einsatzsteuerung/components/SaatPanel.jsx","zeile":147,"ecran":"SaatPanel","ansichten":["plan"],"ancres":[]},{"datei":"src/modules/einsatzsteuerung/components/SaatPanel.jsx","zeile":297,"ecran":"SaatPanel","ansichten":["plan"],"ancres":[]}],"fakten":["kv:state:fuhrpark","kv:state:verwaltung","tabelle:app_state","tabelle:app_state_bereich_override","tabelle:app_state_ma_dateiautor","tabelle:app_state_signal","tabelle:dokumente_kopf_stand","tabelle:event_log","tabelle:eventlog_archiv_marken","tabelle:kv_dateien_stand","tabelle:papierkorb","tabelle:rechte_katalog","tabelle:role_permissions"],"liens":["fuhrparkRepository.fuehrerscheinSetzen>kv:state:fuhrpark","fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung","fuhrparkRepository.fuehrerscheinSetzen>tabelle:app_state","fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log","fuhrparkRepository.fuehrerscheinSetzen>tabelle:eventlog_archiv_marken","fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand","fuhrparkRepository.fuehrerscheinSetzen>tabelle:papierkorb","fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions"],"offen":[]},
+    "fuhrparkRepository.fuehrerscheinSetzen": {"modul":"fuhrpark","datei":"src/modules/fuhrpark/repository.js","zeile":1657,"profile":["master","gf","fuhrpark","mitarbeiter"],"ecrans":[{"datei":"src/modules/einsatzsteuerung/components/SaatPanel.jsx","zeile":147,"ecran":"SaatPanel","ansichten":["plan"],"ancres":[]},{"datei":"src/modules/einsatzsteuerung/components/SaatPanel.jsx","zeile":297,"ecran":"SaatPanel","ansichten":["plan"],"ancres":[]}],"fakten":["kv:state:fuhrpark","kv:state:verwaltung","tabelle:app_state","tabelle:app_state_bereich_override","tabelle:app_state_ma_dateiautor","tabelle:app_state_signal","tabelle:dokumente_kopf_stand","tabelle:event_log","tabelle:eventlog_archiv_marken","tabelle:kv_dateien_stand","tabelle:papierkorb","tabelle:rechte_katalog","tabelle:role_permissions","tabelle:schreib_quittungen"],"liens":["fuhrparkRepository.fuehrerscheinSetzen>kv:state:fuhrpark","fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung","fuhrparkRepository.fuehrerscheinSetzen>tabelle:app_state","fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log","fuhrparkRepository.fuehrerscheinSetzen>tabelle:eventlog_archiv_marken","fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand","fuhrparkRepository.fuehrerscheinSetzen>tabelle:papierkorb","fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions"],"offen":[]},
     "fuhrparkRepository.kfzKostenLoeschen": {"modul":"fuhrpark","datei":"src/modules/fuhrpark/repository.js","zeile":1652,"profile":["master","gf","fuhrpark","mitarbeiter"],"ecrans":[{"datei":"src/legacy/App.jsx","zeile":7240,"ecran":"PlanEdit","ansichten":["plan"],"ancres":["barem.feinjustierung","barem.satz","einsatzleiter-plan-material-auto","k2-abgerechnet","k2-eigentum","k2-einheit"],"durch":"src/modules/fuhrpark/hooks.js#useFuhrpark"},{"datei":"src/legacy/App.jsx","zeile":20340,"ecran":"MaFahrzeugPanel","ansichten":["*ma"],"ancres":["fuhrpark-qr-selfservice-ma"],"durch":"src/modules/fuhrpark/hooks.js#useFuhrpark"},{"datei":"src/modules/diagnose/components/DiagnoseView.jsx","zeile":384,"ecran":"DiagnoseView","ansichten":["diagnose"],"ancres":["dg.master-schalter","dg.system-health","diagnose.echtzeit.kanal","diagnose.fehler.liste","diagnose.fehler.zahl"],"durch":"src/modules/fuhrpark/hooks.js#useFuhrpark"},{"datei":"src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx","zeile":58,"ecran":"FahrgemeinschaftBereich","ansichten":["fahrgemeinschaft"],"ancres":["fg.reiter-fahrten","fg.reiter-nichtoptimiert","fg.reiter-probleme","fg.reiter-statistik","fg.reiter-vorschlaege"],"durch":"src/modules/fuhrpark/hooks.js#useFuhrpark"}],"fakten":["kv:state:fuhrpark"],"liens":["fuhrparkRepository.kfzKostenLoeschen>kv:state:fuhrpark"],"offen":[]},
     "fuhrparkRepository.kfzKostenSpeichern": {"modul":"fuhrpark","datei":"src/modules/fuhrpark/repository.js","zeile":1651,"profile":["master","gf","fuhrpark","mitarbeiter"],"ecrans":[{"datei":"src/legacy/App.jsx","zeile":7240,"ecran":"PlanEdit","ansichten":["plan"],"ancres":["barem.feinjustierung","barem.satz","einsatzleiter-plan-material-auto","k2-abgerechnet","k2-eigentum","k2-einheit"],"durch":"src/modules/fuhrpark/hooks.js#useFuhrpark"},{"datei":"src/legacy/App.jsx","zeile":20340,"ecran":"MaFahrzeugPanel","ansichten":["*ma"],"ancres":["fuhrpark-qr-selfservice-ma"],"durch":"src/modules/fuhrpark/hooks.js#useFuhrpark"},{"datei":"src/modules/diagnose/components/DiagnoseView.jsx","zeile":384,"ecran":"DiagnoseView","ansichten":["diagnose"],"ancres":["dg.master-schalter","dg.system-health","diagnose.echtzeit.kanal","diagnose.fehler.liste","diagnose.fehler.zahl"],"durch":"src/modules/fuhrpark/hooks.js#useFuhrpark"},{"datei":"src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx","zeile":58,"ecran":"FahrgemeinschaftBereich","ansichten":["fahrgemeinschaft"],"ancres":["fg.reiter-fahrten","fg.reiter-nichtoptimiert","fg.reiter-probleme","fg.reiter-statistik","fg.reiter-vorschlaege"],"durch":"src/modules/fuhrpark/hooks.js#useFuhrpark"}],"fakten":["kv:state:fuhrpark"],"liens":["fuhrparkRepository.kfzKostenSpeichern>kv:state:fuhrpark"],"offen":[]},
     "fuhrparkRepository.loeschen": {"modul":"fuhrpark","datei":"src/modules/fuhrpark/repository.js","zeile":1617,"profile":["master","gf","fuhrpark","mitarbeiter"],"ecrans":[{"datei":"src/modules/einsatzsteuerung/components/SaatPanel.jsx","zeile":293,"ecran":"SaatPanel","ansichten":["plan"],"ancres":[]}],"fakten":["kv:state:fuhrpark","kv:state:notifv2","tabelle:notification_gelesen","tabelle:notifications"],"liens":["fuhrparkRepository.loeschen>kv:state:fuhrpark","fuhrparkRepository.loeschen>kv:state:notifv2","fuhrparkRepository.loeschen>tabelle:notifications"],"offen":[]},
@@ -38319,6 +38335,16 @@
       "datei": "src/lib/rechte.js",
       "zeile": 98,
       "einheit": "rechteSetzen"
+     }
+    ]
+   },
+   {
+    "fait": "rpc:schreib_quittung",
+    "orte": [
+     {
+      "datei": "src/supabase.js",
+      "zeile": 941,
+      "einheit": "<module>"
      }
     ]
    },
