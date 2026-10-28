@@ -1,0 +1,98 @@
+# R3.5 · Perf — RENDU
+
+Branche `fix/r35-perf` (von `origin/integration/r34` @ `ef828f07d`). Kein PR, kein Deploy.
+
+## (1) planFolger nur mit Plan-Schreibrecht · planFolger und LN-Menü auf Köpfen
+
+| Commit | Inhalt | Test (rot ohne Korrektur) |
+|---|---|---|
+| `bd0aa6167` + Korrektur `698f84af8` | planFolger läuft nur, wenn das Profil `plan.write` hat (Tabelle `role_permissions`); ohne Recht weder Lauf noch Katalog-Lesung, und die Menü-Köpfe erfahren „springt“. Rechte noch nicht gelesen oder Profil unbekannt: wie bisher. **Korrektur:** `bd0aa6167` fragte `hatRecht` ohne Profil, das Profil-Standardwert von `rechte.js` wird von der App nie gesetzt (alle Profile hätten nicht mehr abgeleitet); das Profil kommt jetzt aus `wer` (`drole|konto`, App.jsx) | r35-planfolger-ohne-planrecht (①, ⑥) |
+| `698f84af8` | planFolger vergleicht auf den **Köpfen** (`koepfeAbgleich`): `nachfuehrenLetzte` und `letzterStand` lesen nur Kopffelder; die Abkürzung „Inhalt gleich“ (`pruefe`, liest `felder`/`tabellen`) ist abgeschaltet, die R3.4-Regel entscheidet (Plan nicht geändert → nichts geschrieben; geändert → die Tür `nachfuehren` mit Relecture/CAS wie bisher). Die erste Köpfe-Lesung des Menüs teilt die Lesung des planFolgers (eine RPC statt Köpfe + Katalog) | r35-planfolger-auf-koepfen (die 4 Fälle von r34-planfolger-nur-planaenderung auf Köpfen: gleiche Schreibungen, Autoren, Zeiten, IDs), r34-koepfe-teilen-mit-planfolger ① (eine RPC) |
+
+Ohne `plan.write` (Tabelle 20260912140000): statistiker, verwaltung, lohn, projektmanager, unterkunft, fahrgemeinschaft, qm (und mitarbeiter).
+
+### Bank (15-s-Ruhefenster, 1. und 2. Start; Menü s / Ruhe s / MB bis Ruhe; vorher = `e170fc895`)
+
+| Profil | vorher 1. Start | nachher 1. Start | vorher 2. Start | nachher 2. Start |
+|---|---|---|---|---|
+| master | 2.6 / 8.0 / 8.4 | 2.7 / 10.3 / 8.2 | 2.4 / 7.8 / 8.5 | 2.3 / 9.0 / 8.2 |
+| chefin | 2.6 / 8.0 / 8.4 | – | 2.3 / 7.7 / 8.5 | – |
+| teamleiter | 2.5 / 7.9 / 8.4 | – | 2.2 / 7.6 / 8.5 | – |
+| einsatzleiter | 2.6 / 8.0 / 8.4 | 2.7 / 10.0 / 8.2 | 2.3 / 7.7 / 8.5 | 2.3 / 4.5 / 0.4 |
+| statistiker | 2.6 / 8.0 / 8.4 | – | 2.4 / 7.7 / 8.5 | – |
+| kraftstoff | 2.6 / 7.9 / 8.4 | – | 2.2 / 7.6 / 8.5 | – |
+| fuhrpark | 2.5 / 7.9 / 8.4 | – | 2.2 / 7.6 / 8.5 | – |
+| verwaltung | 2.6 / 8.0 / 8.4 | 2.6 / 4.9 / 0.4 | 2.2 / 7.6 / 8.5 | 2.2 / 4.5 / 0.4 |
+| lohn | 2.4 / 7.8 / 8.4 | – | 2.3 / 7.7 / 8.5 | – |
+| material | 2.6 / 8.0 / 8.4 | – | 2.6 / 8.0 / 8.5 | – |
+| lnb | 2.9 / 8.6 / 8.4 | 2.7 / 10.0 / 8.2 | 2.4 / 7.8 / 8.5 | 2.3 / 9.0 / 8.2 |
+| projektmanager | 2.6 / 8.0 / 8.4 | – | 2.3 / 7.6 / 8.5 | – |
+| unterkunft | 2.6 / 8.0 / 8.4 | – | 2.5 / 7.9 / 8.5 | – |
+| fahrgemeinschaft | 2.8 / 8.2 / 8.4 | – | 2.6 / 7.9 / 8.5 | – |
+| qm | 2.7 / 8.1 / 8.4 | 2.7 / 9.1 / 8.2 | 2.5 / 7.9 / 8.5 | 2.4 / 8.8 / 8.2 |
+| mitarbeiter | 2.6 / 14.2 / 8.3 | – | 2.5 / 7.1 / 8.4 | – |
+
+- Kein Profil liest beim Start mehr den ganzen Katalog (`state:dokumente` 8,2 MB): beim 1. Start eine geteilte Köpfe-Lesung (planFolger + Menü), ohne planFolger nur die Köpfe des Menüs (LN-Profile) oder nichts.
+- Die Bank-Welt hat synthetische Dokumente **ohne `tabellen`**: dort sind Köpfe ≈ Katalog (8,0 statt 8,2 MB), der Gewinn zeigt sich erst in einer Welt in Prod-Größe — das ist Punkt (2). Staging (Deploy): Köpfe 4,52 statt 10,70 M Zeichen (−58 %) → Prod erwartet ≈ 1,9 statt 4,4 MB für master, chefin, teamleiter, lnb, qm, einsatzleiter, kraftstoff, fuhrpark, material beim 1. Start, und 0,4 MB ab dem 2. Start für alle ohne LN-Menü.
+- verwaltung (und die übrigen ohne `plan.write`): 0,4 MB, Ruhe 4,9 s schon beim 1. Start.
+- 0 Schreibungen ohne Geste bei allen gemessenen Profilen.
+
+## (2) Bank-Welt in Prod-Größe · Archiv des Journals nur auf Abruf
+
+Welt (lokale Bank-Kopie `--prodwelt`, nicht eingecheckt): `state:dokumente` auf **222 Dokumente / 4,41 MB** gekürzt,
+davon ≈ 58 % `tabellen` (Anteil wie Staging), plus **3 Tage `state:eventlog_archiv_tag_*` à 5 MB**. RTT 250 ms,
+2 MB/s, 15-s-Ruhefenster, 1. und 2. Start. **vorher** = `e170fc895` (vor 3.4), **nachher** = `fix/r35-perf` (1)
+(`698f84af8`). Je Zelle: **Menü s / Ruhe s / MB bis Ruhe**.
+
+| Profil | vorher 1. Start | nachher 1. Start | vorher 2. Start | nachher 2. Start |
+|---|---|---|---|---|
+| master | 2.6 / 6.2 / 5.1 | 2.7 / 6.8 / 2.2 | 2.2 / 5.8 / 5.2 | 2.4 / 6.1 / 2.2 |
+| chefin | 2.5 / 6.1 / 5.1 | 2.6 / 6.8 / 2.2 | 2.2 / 5.8 / 5.2 | 2.4 / 6.1 / 2.2 |
+| teamleiter | 2.5 / 6.2 / 5.1 | 2.7 / 6.7 / 2.2 | 2.1 / 5.8 / 5.2 | 2.3 / 5.8 / 2.2 |
+| einsatzleiter | 2.6 / 6.3 / 5.1 | 2.7 / 6.5 / 2.2 | 2.3 / 5.9 / 5.2 | 2.3 / 4.5 / 0.4 |
+| statistiker | 2.6 / 6.2 / 5.1 | 2.7 / 5.0 / 0.4 | 2.3 / 5.9 / 5.2 | 2.4 / 4.5 / 0.4 |
+| kraftstoff | 2.6 / 6.2 / 5.1 | 2.6 / 6.4 / 2.2 | 2.2 / 5.8 / 5.2 | 2.3 / 4.5 / 0.4 |
+| fuhrpark | 2.5 / 6.1 / 5.1 | 2.7 / 6.4 / 2.2 | 2.2 / 5.9 / 5.2 | 2.3 / 4.5 / 0.4 |
+| verwaltung | 2.5 / 6.2 / 5.1 | 2.7 / 5.0 / 0.4 | 2.2 / 5.8 / 5.2 | 2.3 / 4.5 / 0.4 |
+| lohn | 2.5 / 6.2 / 5.1 | 2.6 / 4.8 / 0.4 | 2.2 / 5.8 / 5.2 | 2.3 / 4.5 / 0.4 |
+| material | 2.6 / 6.2 / 5.1 | 2.6 / 4.9 / 0.4 | 2.3 / 5.9 / 5.2 | 2.3 / 4.5 / 0.4 |
+| lnb | 2.6 / 6.3 / 5.1 | 2.7 / 6.5 / 2.2 | 2.3 / 5.9 / 5.2 | 2.4 / 5.9 / 2.2 |
+| projektmanager | 2.6 / 6.2 / 5.1 | 2.7 / 5.0 / 0.4 | 2.3 / 5.8 / 5.2 | 2.3 / 4.5 / 0.4 |
+| unterkunft | 2.6 / 6.2 / 5.1 | 2.6 / 4.9 / 0.4 | 2.2 / 5.8 / 5.2 | 2.3 / 4.6 / 0.4 |
+| fahrgemeinschaft | 2.5 / 6.2 / 5.1 | 2.6 / 4.8 / 0.4 | 2.3 / 5.9 / 5.2 | 2.3 / 4.5 / 0.4 |
+| qm | 2.6 / 6.2 / 5.1 | 2.7 / 5.8 / 2.2 | 2.2 / 5.8 / 5.2 | 2.4 / 5.5 / 2.2 |
+| mitarbeiter | 2.4 / 14.1 / 5.0 | 2.4 / 14.1 / 0.3 | 2.3 / 5.1 / 5.2 | 2.2 / 3.3 / 0.3 |
+
+- **Budgets erreicht**: Dispo ≤ 3 MB → höchstens **2,2 MB** (vorher 5,1); MA ≤ 1 MB → **0,3 MB** (vorher 5,0;
+  `dokumente_ketten_lesen` 63 KB).
+- **Archiv**: kein Profil liest `eventlog_archiv*` bis zur Ruhe — **schon vorher nicht**. Neu ist die Wache
+  `r35-archiv-nur-auf-abruf` (`31980c67c`): geschlossenes Inventar der Archiv-Leser (Verlauf-Ansicht,
+  Dokumentation, Erfahrungs-Karte, Richtigstellungs-Marke), App.jsx importiert keinen. Kein Code geändert,
+  darum keine „rot ohne Korrektur“-Probe; der Test hält das Gemessene fest.
+- **Ruhe ≤ 5 s**: erreicht für alle Profile ohne LN-Menü ab dem 2. Start (4,5 s), ohne planFolger schon beim
+  1. Start (4,8–5,0 s); MA 2. Start 3,3 s. **Nicht erreicht**: LN-Profile (master, chefin, teamleiter, lnb, qm)
+  5,5–6,8 s und planFolger-Profile beim 1. Start (6,4–6,5 s): die Köpfe (1,8 MB ≈ 1,3 s) starten erst nach der
+  planFolger-Entscheidung (≈ 4,5 s; planFolger läuft 2 s nach dem Plan). Nächster Hebel: Entscheidung früher
+  (ohne 2-s-Pause beim Boot) oder Köpfe ohne Warten, wenn die Gerät-Signatur schon „springt“ sagt.
+- **MA 1. Start: Ruhe 14,1 s** wegen 3 Schreibungen ohne Geste (msgs, eventlog, eventlog_stand) — Sache von
+  ohne-Geste (Sentinelle dort behoben; diese drei stehen noch in dieser Messung).
+- 0 Schreibungen ohne Geste bei allen 15 Dispo-Profilen.
+
+## (3) lnb öffnet LNW-Vorbereitung → 0 Schreibungen
+
+Écran-Test auf Staging **3.3.1**: Öffnen der LNW-Vorbereitung (lnb) ändert „geändert am/von (00:19 · p-rolle-lnb)“,
+10 Schreibungen ohne Geste.
+
+- **Bank** (lokale Kopie mit `--klick "Leistungsnachweise>LNW-Vorbereitung"`: Ansicht öffnen, dann den Reiter;
+  Schreibungen je Schritt, 3 s Ruhe): **0 Schreibungen** beim Boot, beim Öffnen der Ansicht und beim Reiter, für lnb
+  und master, auf der Standard-Welt und auf der Prod-Welt, auf `fix/r35-perf` — und auch auf dem Stand **vor 3.4**
+  (`e170fc895`). Die Komponenten (`LnManagementView`, `LnwTab`, `LnwVorbereitung`) haben keinen schreibenden Effekt.
+- **Deutung**: Das Staging-Muster (Autor = wer schaut, Zeit = Öffnen, eine Version je Dokument) ist das des planFolgers
+  beim Laden (2 s nach dem Plan) vor 3.4: Er legte eine Version an, sobald die Ableitung vom gespeicherten Dokument
+  abwich, im Namen der schauenden Person. Die Bank-Dokumente weichen nicht ab, darum dort 0 auch vor 3.4.
+  Behoben in 3.4 (`64a8f131b`: nur nach echter Planänderung, Autor/Zeit der Änderung; „geöffnet“ einmal je Tab
+  `41057471d`), gehalten von r34-planfolger-nur-planaenderung ① (3 Öffnungen bei abweichender Ableitung: 0
+  Schreibungen, rot ohne Korrektur) und in 3.5 auf Köpfen von r35-planfolger-auf-koepfen ①.
+- **Offen**: Bestätigung auf Staging nach Deploy von 3.4 (Écran-Test: lnb öffnet LNW-Vorbereitung → 0 Nicht-GET).
+  Kein neuer Code in (3).
+

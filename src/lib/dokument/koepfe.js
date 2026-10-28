@@ -35,13 +35,18 @@ export function dokumentKopf(d) {
 let tuerFehlt = false;
 const standardRpc = async (name) => (await import("../../supabase.js")).supabase.rpc(name);
 
-/** Les têtes, sous la forme de `dokumentAblage.liste()` (normalisées). */
-export async function dokumenteKoepfe({ rpc = standardRpc, warteMs } = {}) {
+// R3.5 · 28.10.2026 (perf, coordination (1)) — UNE lecture des têtes au 1er
+// démarrage, partagée : le planFolger compare désormais sur les têtes
+// (`koepfeFuerPlanFolger`), et la PREMIÈRE lecture des têtes du menu, quand le
+// planFolger passe (planFolgerEntscheid.js), reçoit la même réponse au lieu de
+// relire. Avant (R3.4) : le menu dérivait ses têtes du catalogue ENTIER que le
+// planFolger lisait.
+let geteilt = null;
+
+async function lesen(rpc) {
   const ausServer = !DEMO && istTeamModus() && !tuerFehlt
     && !ausstehendeSchreibungen().some((x) => x && x.key === DOKUMENTE_KEY);
-  // R3.4 · 28.10.2026 : le planFolger de cette session lit le catalogue → la
-  // première lecture des têtes en dérive (même lecture, tampon partagé).
-  if (ausServer && !(await katalogFuerKoepfeTeilen(warteMs))) {
+  if (ausServer) {
     try {
       const { data, error, status } = await rpc("dokumente_koepfe_lesen");
       if (error) { if (status === 404 || /PGRST202|42883/.test(String(error.code || ""))) tuerFehlt = true; }
@@ -51,5 +56,20 @@ export async function dokumenteKoepfe({ rpc = standardRpc, warteMs } = {}) {
   return (await dokumentAblage.liste()).map((d) => normDokument(dokumentKopf(d))).filter(Boolean);
 }
 
+/** Les têtes, sous la forme de `dokumentAblage.liste()` (normalisées). */
+export async function dokumenteKoepfe({ rpc = standardRpc, warteMs } = {}) {
+  if (await katalogFuerKoepfeTeilen(warteMs) && geteilt) {
+    try { return await geteilt; } catch { /* lecture du planFolger tombée : la nôtre */ }
+  }
+  return lesen(rpc);
+}
+
+/** La lecture des têtes du planFolger : la même réponse sert la première lecture du menu. */
+export function koepfeFuerPlanFolger({ rpc = standardRpc } = {}) {
+  const p = lesen(rpc);
+  if (!geteilt) geteilt = p;
+  return p;
+}
+
 /** Pour les bancs. */
-export function _koepfeVergessen() { tuerFehlt = false; }
+export function _koepfeVergessen() { tuerFehlt = false; geteilt = null; }

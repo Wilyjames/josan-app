@@ -10,6 +10,7 @@
 import { describe, it, expect } from "vitest";
 import { nachfuehrenLetzte, nachfuehrenUnveraendert } from "../ablage.js";
 import { zeitraumWaehlen } from "../zeitraumKette.js";
+import { dokumentKopf } from "../koepfe.js";
 
 const gewaehlt = zeitraumWaehlen("2026-11-02", "2026-11-06");
 const plan = { von: "2026-11-02T00:00:00.000Z", bis: "2026-11-04T23:00:00.000Z" };
@@ -34,6 +35,13 @@ describe("train-r35 · nachfuehrenLetzte suit la chaîne du Zeitraum", () => {
 
   it("③ sans Zeitraum : la chaîne standard, comme avant R35", () => {
     expect(nachfuehrenLetzte(liste, auftrag(null)).id).toBe("std-2");
+  });
+
+  it("⑤ sur les TÊTES (fix/r35-perf : le planFolger compare sur dokumente_koepfe_lesen) : même chaîne", () => {
+    // 28.10.2026 · train-r35 : la tête garde `zeitraum` (20261029160610 : dok − tabellen, felder réduits).
+    const koepfe = liste.map((d) => dokumentKopf({ ...d, felder: { anr: null, lnNr: 1, intern: "x" }, tabellen: [{ t: 1 }] }));
+    expect(koepfe.every((k) => !("tabellen" in k) && !("intern" in k.felder))).toBe(true);
+    for (const z of [plan, gewaehlt, null]) expect(nachfuehrenLetzte(koepfe, auftrag(z)).id).toBe(nachfuehrenLetzte(liste, auftrag(z)).id);
   });
 
   it("④ même chaîne que le comparatif de la porte (nachfuehrenUnveraendert)", () => {

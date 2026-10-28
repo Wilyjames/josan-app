@@ -88,6 +88,10 @@ import { einmalJeTab } from "./einmalJeTab.js";
 import { isoDay } from "../dates.js";
 import { sKopf } from "../storage.js";
 import { planFolgerEntscheidMelden } from "./planFolgerEntscheid.js";
+import { hatRecht, rechteGeladen } from "../rechte.js";
+import { koepfeFuerPlanFolger } from "./koepfe.js";
+import { nachfuehrenLetzte } from "./ablage.js";
+import { normDokument } from "./objekt.js";
 
 
 
@@ -344,21 +348,61 @@ const geraetLager = () => { try { return typeof localStorage !== "undefined" ? l
 const kopfMarke = (k) => (k && typeof k === "object" && (k.v != null || k.am) ? `${k.v}|${k.am || ""}|${k.da ? 1 : 0}` : null);
 
 /** `planFolgen`, sauté quand cet appareil a déjà passé les mêmes entrées. */
-export async function planFolgenAufGeraet(data, { ablage, von = "Disposition", wer = "", kopf = () => sKopf("state:dokumente"), lager = geraetLager() } = {}) {
+/** R3.5 · 28.10.2026 (coordination) — qui ne peut pas écrire le plan (`plan.write`, table
+ *  role_permissions) ne dérive pas : ni passage, ni lecture du catalogue. Bank : qm, verwaltung,
+ *  lohn relisaient 8 Mo à chaque démarrage pour un passage refusé. Droits pas encore lus, ou profil
+ *  inconnu : comme avant. Le profil vient de `wer` (« drole|compte », App.jsx) — JAMAIS du profil par
+ *  défaut de rechte.js, que l'application ne pose pas (hatRecht sans profil = refus pour tous). */
+export const darfPlanFolgen = (drole) => !rechteGeladen() || !String(drole || "").trim() || hatRecht("plan.write", String(drole).trim());
+
+export async function planFolgenAufGeraet(data, { ablage, von = "Disposition", wer = "", kopf = () => sKopf("state:dokumente"), lager = geraetLager(), darf = darfPlanFolgen } = {}) {
+  if (!darf(String(wer || "").split("|")[0])) { planFolgerEntscheidMelden(false); return { ...leereBilanz(), ohneRecht: true }; }
   const weeks = data && Array.isArray(data.weeks) ? data.weeks : null;
   const inhalt = weeks ? ruhig(() => empreinte(JSON.stringify([weeks, (data && data.stammdaten) || null]))) : null;
   const schluessel = PLANFOLGER_GERAET_KEY + String(wer || "");
   const vorher = kopfMarke(await ruhigAsync(kopf));
   const sig = inhalt && vorher ? [PLANFOLGER_REGEL, inhalt, vorher].join("|") : null;
   if (sig && lager && ruhig(() => lager.getItem(schluessel)) === sig) { planFolgerEntscheidMelden(false); return { ...leereBilanz(), geraetUebersprungen: true }; }
-  planFolgerEntscheidMelden(true);   // il lira le catalogue : les têtes du menu en dérivent (planFolgerEntscheid.js)
-  const bilanz = await planFolgen(data, { ablage, von });
+  const aufKoepfen = koepfeAbgleich(ablage);   // lance la lecture des têtes AVANT d'annoncer : le menu la partage
+  planFolgerEntscheidMelden(true);
+  const bilanz = await planFolgen(data, { ablage: aufKoepfen || ablage, von });
   const sauber = !bilanz.nichtGemessen && !bilanz.ln.refus.length && !bilanz.checkliste.refus.length;
   const geschrieben = bilanz.ln.angelegt.length + bilanz.ln.neue_version.length + bilanz.checkliste.angelegt.length + bilanz.checkliste.neue_version.length;
   // Retenu seulement si propre, sans écriture, et le catalogue n'a pas bougé pendant le passage.
   const behalten = sig && lager && sauber && !geschrieben && kopfMarke(await ruhigAsync(kopf)) === vorher;
   if (lager) ruhig(() => (behalten ? lager.setItem(schluessel, sig) : lager.removeItem(schluessel)));   // stockage plein ou refusé : on repassera
   return bilanz;
+}
+
+// R3.5 · 28.10.2026 (perf, coordination (1)) — LE COMPARATIF SUR LES TÊTES.
+// Ce que le comparatif lit d'une fiche (`nachfuehrenLetzte` : vorlage, akte,
+// baustelle, anr, version, erstelltAm ; `letzterStand` : erstelltAm,
+// erstelltVon) est dans la tête ; seul le raccourci « contenu identique »
+// (`pruefe`) lit `felder`/`tabellen` — il est coupé ici (`null`), et la règle
+// R3.4 décide : chaîne présente, plan pas changé après elle → rien n'est écrit
+// (`gehalten`) ; plan changé → la porte `nachfuehren` (relecture, CAS) comme
+// avant. Une porte doublée (pas de comparatif) passe telle quelle.
+function koepfeAbgleich(ablage) {
+  if (!ablage || typeof ablage[PLANFOLGER_ABGLEICH] !== "function") return null;
+  const still = typeof ablage[PLANFOLGER_STILL] === "function" && ablage[PLANFOLGER_STILL]();
+  let erste = still ? null : koepfeFuerPlanFolger();
+  const abgleich = async () => {
+    if (typeof ablage[PLANFOLGER_STILL] === "function" && ablage[PLANFOLGER_STILL]()) return null;
+    const p = erste || koepfeFuerPlanFolger(); erste = null;   // relu à chaque nouveau comparatif
+    let liste = await p;
+    return {
+      pruefe: () => null,
+      letzte: (auftrag) => nachfuehrenLetzte(liste, auftrag),
+      gesehen: (dok) => {
+        const d = dok && dok.id ? normDokument(JSON.parse(JSON.stringify(dok))) : null;
+        if (d) liste = [...liste.filter((x) => x.id !== d.id), d];
+      },
+    };
+  };
+  const kopie = {};
+  for (const k of Reflect.ownKeys(ablage)) { const v = ablage[k]; kopie[k] = typeof v === "function" ? v.bind(ablage) : v; }
+  kopie[PLANFOLGER_ABGLEICH] = abgleich;
+  return kopie;
 }
 
 function ruhig(f) { try { return f(); } catch { return null; } }
