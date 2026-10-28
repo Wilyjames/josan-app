@@ -19,8 +19,9 @@
 //  ③ ce qui passe : dokument_setzen, ajout, réordre, fiche changée ; le
 //    service ; DELETE de la ligne refusé ; clé demo: gardée ; trg_19 AVANT,
 //    trg_95 APRÈS.
-//  ④ coût à 1 200 fiches (garde allumée − éteinte, minimum de 9) :
-//    dokument_setzen ≤ +30 ms ; PATCH entier mesuré et borné (< 150 ms).
+//  ④ coût à 1 200 fiches (garde allumée − éteinte ; 17 paires verschränkt,
+//    chaque côté = MINIMUM de 3 essais d'un bloc, puis MÉDIANE des 17 différences —
+//    29.10.2026, EXT-34 K3) : dokument_setzen ≤ +30 ms ; PATCH entier < +150 ms.
 //  ⑤ rejouable : la migration jouée deux fois, une seule garde.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -35,6 +36,7 @@ const GESTE = "20261030250100_ext19_dokumente_loesch_geste.sql";
 const KOLLISION = "20261030250200_ext19_dokumente_entfernen_kollision.sql";   // 3.5.1 : la collision rendue, pas levée
 const OHNE_KOLLISION = process.env.EXT19_OHNE_KOLLISION === "1";   // banc rouge sans 250200
 const OHNE = process.env.EXT19_OHNE === "1";
+const BREMSE = Number(process.env.EXT19_BREMSE || 0);   // 29.10.2026 (EXT-34 K3) : Gegenprobe ④ seulement, ms ajoutées à dokument_setzen garde allumée
 const KEY = "state:dokumente";
 const ROLLEN = ROLLEN_16.map(([r]) => r);
 const uid = (i) => `00000000-0000-4000-8000-0000000e19${String(i).padStart(2, "0")}`;
@@ -256,21 +258,35 @@ describe("③ ce qui passe, ce qui reste gardé", () => {
 
 const median = (l) => { const t = [...l].sort((a, b) => a - b); return t.length % 2 ? t[(t.length - 1) / 2] : (t[t.length / 2 - 1] + t[t.length / 2]) / 2; };
 describe("④ coût à 1 200 fiches (≈ 7 ko), garde allumée − éteinte", () => {
-  it("dokument_setzen ≤ +30 ms (médiane de 17 paires) ; PATCH entier < +150 ms", async () => {
+  it("dokument_setzen ≤ +30 ms (médiane de 17 paires, min de 3 par côté) ; PATCH entier < +150 ms", async () => {
     await db.query("update public.app_config set value = value - 'dokumente' where key = 'kv_spiegel'");
     const L = liste(1200, true);
     const mehr = { setzen: [], patch: [] };
+    // 29.10.2026 (EXT-34 K3, PRÜFER-4 #42 6483081756) : sous N=4 processus parallèles, un essai isolé de dokument_setzen
+    // (≈ 180 ms) prend des pauses d'ordonnanceur de plusieurs dizaines de ms ; la médiane de 17 différences d'essais
+    // UNIQUES flottait de −38 à +35 ms, plus que la Schwelle. Le bruit de charge est ADDITIF (il n'accélère jamais) :
+    // chaque côté d'une paire est donc un BLOC (garde posée, liste remise une fois) de 3 essais à zustand distincts,
+    // et on en garde le MINIMUM ; la médiane des 17 différences de minima est jugée. Même Schwelle, pas de retry.
+    const ESSAIS = 3;
+    let garde = true;
+    const BREMSE_AN = (fn) => (BREMSE > 0 && garde ? q("select pg_sleep($1)", [BREMSE / 1000]).then(fn) : fn());
     const messen = async (an, weg, k) => {
       await db.exec(`alter table public.app_state ${an ? "enable" : "disable"} trigger trg_19_app_state_dokumente_notbremse`);
+      garde = an;
       await setzen(db, KEY, L);
-      const t0 = performance.now();
-      const r = await fehler(weg(k));
-      const dt = performance.now() - t0;
-      expect(r, JSON.stringify(r)).toBeNull();
-      return dt;
+      let best = Infinity;
+      for (let e = 0; e < ESSAIS; e++) {
+        const t0 = performance.now();
+        const r = await fehler(weg(k * ESSAIS + e));
+        const dt = performance.now() - t0;
+        expect(r, JSON.stringify(r)).toBeNull();
+        best = Math.min(best, dt);
+      }
+      return best;
     };
     const wege = {
-      setzen: (k) => setzenAls("administrator", { ...L[(k * 37) % 1200], zustand: "z" + k }),
+      // 29.10.2026 (EXT-34 K3) : EXT19_BREMSE=<ms> = Gegenprobe seulement (pg_sleep dans l'appel, garde allumée) ; jamais en train.
+      setzen: (k) => BREMSE_AN(() => setzenAls("administrator", { ...L[(k * 37) % 1200], zustand: "z" + k })),
       patch: (k) => patchAls("administrator", L.map((d, i) => (i === (k * 37) % 1200 ? { ...d, zustand: "z" + k } : d))),
     };
     try {
@@ -288,7 +304,7 @@ describe("④ coût à 1 200 fiches (≈ 7 ko), garde allumée − éteinte", ()
       await db.query(`update public.app_config set value = coalesce(value, '{}'::jsonb) || '{"dokumente":"an"}' where key = 'kv_spiegel'`);
     }
     const bericht = { setzen: Math.round(median(mehr.setzen)), patch: Math.round(median(mehr.patch)) };
-    process.stderr.write(`EXT-19 Kosten 1200 Dokumente (ms Mehrkosten, Median de 17 paires) : ${JSON.stringify(bericht)}\n`);
+    process.stderr.write(`EXT-19 Kosten 1200 Dokumente (ms Mehrkosten, Median de 17 paires, min de ${ESSAIS}) : ${JSON.stringify(bericht)}\n`);
     expect(bericht.setzen).toBeLessThanOrEqual(30);
     expect(bericht.patch).toBeLessThan(150);
   }, 600000);
