@@ -80,7 +80,7 @@ describe("S089-5 · on n'inscrit que ce qui est parti", () => {
   it("la sentinelle inscrit apres l'envoi, et son garde de liste vide est intact", () => {
     expect(SRC).toContain("const lot = meldungen.filter((m) => !gesendet.current.has(m.id));");
     expect(SRC).toContain("for (const m of lot) gesendet.current.add(m.id);");
-    const iSende = SRC.indexOf("await notificationsRepository.sendeAlle(lot);");
+    const iSende = SRC.indexOf("await notificationsRepository.sendeAlle(lot, { nurNeue: true });");   // R3.4 : nurNeue
     const iMerke = SRC.indexOf("for (const m of lot) gesendet.current.add(m.id);");
     expect(iSende).toBeGreaterThan(-1);
     expect(iMerke).toBeGreaterThan(iSende);
