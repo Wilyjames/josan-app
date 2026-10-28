@@ -78,7 +78,7 @@ export default function DatencenterDossiers({ dossiers, onFiche }) {
                     ))}
                   </ul>}
                 {luecken && pruefung.length > 0 &&
-                  <ul className="dc-luecken" data-anker="datencenter.dossiers.pruefung-offen">
+                  <ul className="dc-luecken">
                     {pruefung.map((f) => (
                       <li key={`${f.maId}|${f.code}`} className="fns">
                         ● <b>{f.bezeichnung}</b> · {tt("Prüfung offen")} · {tt(DECKUNG_SATZ[f.ergebnis] || f.ergebnis)}
