@@ -11,7 +11,7 @@
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { QueryClient } from "@tanstack/react-query";
-import * as hooks from "../hooks.js";
+import * as hooks from "../aktionen.js";
 
 const KEY = ["sonstige_antraege", "uebersicht"];
 const ALT = { id: "S0", typ: "vorschuss", status: "genehmigt", mitarbeiterId: "P1", betrag: 50 };
@@ -25,7 +25,7 @@ const ids = () => qc.getQueryData(KEY).antraege.map((a) => `${a.id}:${a.status}`
 
 describe("EXT-09 · sonstige Anträge optimistisch mit Rücknahme", () => {
   it("① Stellen: der Antrag steht SOFORT als „beantragt“ in der Liste, die Tür wird genau einmal gerufen", async () => {
-    expect(typeof hooks.sonstigeAktionen, "sonstigeAktionen (hooks.js) fehlt").toBe("function");
+    expect(typeof hooks.sonstigeAktionen, "sonstigeAktionen (aktionen.js) fehlt").toBe("function");
     const d = verzoegert(); let rufe = 0;
     const repo = { antragStellen: () => { rufe++; return d.p; } };
     const akt = hooks.sonstigeAktionen({ qc, repo, refresh: async () => {} });
