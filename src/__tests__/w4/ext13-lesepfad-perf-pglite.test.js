@@ -19,12 +19,30 @@
 //   ② la part du Mitarbeiter (fuelreq, fuhrpark, notation, material) : la porte n'y
 //     ajoute rien — au plus le coût de la part elle-même (app_state_eigen_lesen,
 //     son chemin en mode kv) ; ses chiffres sont rapportés, le Los les traite à part ;
-//     material/ma (part depuis r35 A4/A8) : < 20 ms Ø, < 100 ms max (130300, 130400) ;
+//     material/ma (part depuis r35 A4/A8, 130300 + 130400) : voir R3.5 plus bas ;
 //   ③ la mesure du Deploy-Agent (kv_lese_messen, kv_lese_erklaeren) tourne
 //     dans une transaction en lecture seule, n'écrit rien, et dit « égal ».
 //  ROUGE SANS LE CORRECTIF : EXT13_OHNE_FIX=1 bâtit la base sans 20261030130*
 //  (material Ø ≈ 48 ms, fuelreq ≈ 33, conf2 ≈ 18, notation ≈ 18, fuhrpark ≈ 17,
 //  pour un KV à 2–7 ; train-r35 : material/ma Ø ≈ 110 ms, sans 130400 seule ≈ 24).
+//  R3.5 · 28.10.2026 (ordre de la coordination, PR #16, 08:37Z) — ② material/ma
+//  JUGE LA PROPRIÉTÉ, PLUS LA MACHINE. « material/ma Ø < 20 ms » tombait dans
+//  la suite complète sous la charge (Ø 23,1 ; seul, 4 fois sur 4 vert) : la
+//  charge, pas la porte. Même schéma que r332 ② et EXT-03 ② (cf40fcde) :
+//    · DÉTERMINISTE — les recompositions de la part (appels de
+//      app_state_ma_material_sicht) par lecture de la porte : après une
+//      écriture KV (une entrée changée) exactement 1, puis 0 (la part gardée) ;
+//    · RELATIF — la porte (part gardée) sous 0,3 × l'ancien chemin de la même
+//      base (app_state_lesbar + app_state_eigen_lesen : recomposer à chaque
+//      lecture), médiane de 5 paires alternées après un tour non compté
+//      (mesuré seul : 100,9 → 14,2 ms ; la porte gardée ≈ 0,2 × l'ancien) ;
+//    · ANCRE absolue large (Ø < 100 ms) seulement contre une catastrophe ;
+//    · SABOTAGE intégré — « l'ancien chemin au lieu de la mémoire » (la
+//      mémoire vidée avant chaque lecture) : les deux jugements ROUGISSENT.
+//  La borne 20 ms RESTE le Tor de la bascule en Production : le Deploy-Agent la
+//  mesure sur les vraies données (kv_lese_messen, SELECT seul). Ici, dans la
+//  suite complète, elle n'est pas un témoin fiable ; EXT13_TOR=1 (banc seul)
+//  la vérifie encore (Ø < 20, max < 100).
 //  EXT13_BERICHT=<fichier.json> écrit les
 //  chiffres avant/après (deux bases) pour le RENDU.
 // ============================================================
@@ -151,13 +169,79 @@ describe("EXT-13 · ② la part du Mitarbeiter", () => {
   });
 
   // 28.10.2026 · EXT-13 (coordination, PR #16, après A4/A8 : material/ma par la porte Ø 96 ms) : la part de
-  // material se lit sous le Tor des clés entières — la session MA en un appel des rôles (130300), la part gardée (130400).
-  it("material/ma : < 20 ms Ø, < 100 ms max", () => {
+  // material — la session MA en un appel des rôles (130300), la part gardée (130400).
+  // 28.10.2026 · R3.5 (coordination, 08:37Z) : jugée par la propriété, plus par la machine (voir l'en-tête) ;
+  // la borne absolue « Ø < 20 ms » tombait sous la charge de la suite complète (Ø 23,1, seul toujours vert).
+  it("material/ma : la part gardée — déterministe, relatif à l'ancien chemin (même base), ancre ; sabotage → rouge", async () => {
+    const key = SCHLUESSEL.material;
     const m = NACHHER["material/ma"];
     expect(m.quelle).toBe("eigen");
-    expect(m.avg, "material/ma Ø").toBeLessThan(20);
-    expect(m.max, "material/ma max").toBeLessThan(100);
-  });
+    // ancre absolue large : seulement contre une catastrophe
+    expect(m.avg, "material/ma Ø (ancre)").toBeLessThan(100);
+    // le Tor de la Production, banc seul (EXT13_TOR=1) : Ø < 20, max < 100
+    if (process.env.EXT13_TOR === "1") {
+      expect(m.avg, "material/ma Ø (Tor)").toBeLessThan(20);
+      expect(m.max, "material/ma max (Tor)").toBeLessThan(100);
+    }
+    const unter = async (fn) => {   // les claims du MA, sans changer de rôle (les deux chemins pareil)
+      await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: KONTEN.ma.id, role: "authenticated" })]);
+      try { return await fn(); } finally { await db.query("select set_config('request.jwt.claims', '', false)"); }
+    };
+    const merker = !!(await eins("select to_regclass('public.kv_lese_teil') t")).t;
+    const vergessen = async () => { if (merker) await db.query("delete from public.kv_lese_teil"); };   // le sabotage
+    const NEU = "select quelle, octet_length(value) b from public.kv_tabellen_lesen(array[$1])";
+    const ALT = "select public.app_state_lesbar($1) l, octet_length(public.app_state_eigen_lesen($1) ->> 'value') b";
+
+    // ① déterministe : les recompositions de la part par lecture de la porte
+    const ZAEHLER = "select coalesce(pg_stat_get_xact_function_calls('public.app_state_ma_material_sicht(jsonb, text, text)'::regprocedure), 0)::int n";
+    const zaehlen = (sabotage) => unter(async () => {
+      if (sabotage) await vergessen();
+      await db.exec("begin");
+      try {
+        await db.exec("set local track_functions = 'all'");
+        const vor = (await eins(ZAEHLER)).n;   // les compteurs en attente s'additionnent (PGlite) : la différence
+        const z = await eins(NEU, [key]);
+        const n = (await eins(ZAEHLER)).n - vor;
+        await db.exec("commit");
+        expect(z.quelle).toBe("eigen");
+        return n;
+      } catch (e) { await db.exec("rollback"); throw e; }
+    });
+    let runde = 900;
+    const folge = async (sabotage) => {
+      await kvSchreiben(db, { material: geaendert("material", PROD.material, ++runde) });   // une entrée change
+      const n = [];
+      for (let i = 0; i < 3; i++) n.push(await zaehlen(sabotage));
+      return n;
+    };
+    expect(await folge(false), "après une écriture : 1 recomposition, puis 0 (la part gardée)").toEqual([1, 0, 0]);
+    expect(await folge(false), "une seconde écriture : de nouveau 1, puis 0").toEqual([1, 0, 0]);
+    const sabotiertN = await folge(true);
+    expect(sabotiertN, "SABOTAGE (ancien chemin au lieu de la mémoire) : chaque lecture recompose").toEqual([1, 1, 1]);
+    expect(sabotiertN, "SABOTAGE : le jugement déterministe rougit").not.toEqual([1, 0, 0]);
+
+    // ② relatif : porte / ancien chemin, même base, médiane de 5 paires alternées (un tour non compté)
+    const zeit = (sql) => unter(async () => { const t0 = performance.now(); await db.query(sql, [key]); return performance.now() - t0; });
+    const median = (l) => { const x = [...l].sort((a, b) => a - b); return x.length % 2 ? x[(x.length - 1) / 2] : (x[x.length / 2 - 1] + x[x.length / 2]) / 2; };
+    const relativ = async (sabotage) => {
+      const neu = async () => { if (sabotage) await vergessen(); return zeit(NEU); };
+      await neu(); await zeit(ALT);
+      const q = [];
+      for (let i = 0; i < 5; i++) {
+        if (i % 2 === 0) { const a = await neu(); const b = await zeit(ALT); q.push(a / b); }
+        else { const b = await zeit(ALT); const a = await neu(); q.push(a / b); }
+      }
+      return +median(q).toFixed(3);
+    };
+    const r = await relativ(false);
+    const rSab = await relativ(true);
+    if (BERICHT) {
+      const b = JSON.parse(fs.readFileSync(BERICHT, "utf8"));
+      fs.writeFileSync(BERICHT, JSON.stringify({ ...b, lastfest: { relativ: r, relativ_sabotage: rSab, folge_sabotage: sabotiertN } }, null, 1));
+    }
+    expect(r, "porte (part gardée) / ancien chemin, médiane de 5 paires").toBeLessThan(0.3);
+    expect(rSab, "SABOTAGE : la porte recompose à chaque lecture — le jugement relatif rougit").toBeGreaterThanOrEqual(0.3);
+  }, 300000);
 });
 
 describe("EXT-13 · ③ la mesure du Deploy-Agent : lecture seule, égale", () => {
