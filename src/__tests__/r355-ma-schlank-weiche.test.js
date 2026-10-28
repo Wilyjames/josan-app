@@ -13,7 +13,7 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import { maSchlankEntscheid, maSchlankFuer, vorladenZiel, MA_SCHLANK_AN, letzteRolleMerken, letzteRolleLesen, LETZTE_ROLLE_KEY } from "../lib/maSchlank.js";
+import { maSchlankEntscheid, maSchlankFuer, vorladenZiel, MA_SCHLANK_AN, letzteRolleMerken, letzteRolleLesen, LETZTE_ROLLE_KEY, UEBERSTEUERUNG_KEY, uebersteuerungLesen } from "../lib/maSchlank.js";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 const lies = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
@@ -69,5 +69,39 @@ describe("R3.5.5 · Weiche ma_schlank", () => {
     const b = lies("scripts/r355/boot-zeit.mjs");
     expect(b).toMatch(/const MA_SCHLANK = arg\("ma-schlank", "aus"\) === "an" \? "an" : "aus";/);
     expect(b).toMatch(/VITE_MA_SCHLANK: MA_SCHLANK \}/);
+  });
+  // 28.10. (K3-BOOT, Auftrag Koordinator #20 6482436401) : Übersteuerung NUR auf dem
+  // Staging-Host, über localStorage["v2:ma_schlank"] (an/aus). Der Build-Wert hat Vorrang ;
+  // auf Prod, lokal und ohne Host ist der Merker wirkungslos (Prod bleibt AUS).
+  it("⑦ Übersteuerung v2:ma_schlank nur auf Staging, Build-Wert vor allem", () => {
+    expect(UEBERSTEUERUNG_KEY).toBe("v2:ma_schlank");
+    expect(maSchlankEntscheid({ umgebung: "staging", ueber: "aus" })).toBe(false);
+    expect(maSchlankEntscheid({ umgebung: "staging", ueber: " AN " })).toBe(true);
+    expect(maSchlankEntscheid({ umgebung: "staging", ueber: "vielleicht" })).toBe(true);
+    for (const u of ["produktion", "lokal", undefined]) expect(maSchlankEntscheid({ umgebung: u, ueber: "an" }), String(u)).toBe(false);
+    expect(maSchlankEntscheid({ env: "aus", umgebung: "staging", ueber: "an" })).toBe(false);
+    expect(maSchlankEntscheid({ env: "an", umgebung: "staging", ueber: "aus" })).toBe(true);
+    // der Merker wird nur auf Staging gelesen
+    expect(uebersteuerungLesen("produktion", { getItem: () => { throw new Error("gelesen"); } })).toBeNull();
+    expect(uebersteuerungLesen("staging", { getItem: (k) => (k === "v2:ma_schlank" ? "aus" : null) })).toBe("aus");
+    expect(uebersteuerungLesen("staging", { getItem: () => { throw new Error("gesperrt"); } })).toBeNull();
+    expect(lies("src/lib/maSchlank.js")).toMatch(/maSchlankEntscheid\(\{ env: import\.meta\.env\.VITE_MA_SCHLANK, umgebung: UMGEBUNG, ueber: uebersteuerungLesen\(UMGEBUNG\) \}\)/);
+  });
+
+  // 28.10. (K3-BOOT, Auftrag Koordinator #20) : ma-boot-bank maß « warm » als freie Leitung
+  // (1e8 B/s) im kalten Kontext — das falsche Messobjekt. Warm misst jetzt warm-zeit.mjs
+  // (K3-WARM abae207f3 : echter HTTP-Cache, kein route(), immutable Assets). Das Byte-Budget
+  // 600 KB br gilt nur kalt mit ma_schlank AN ; mit AUS gilt nur die Boot-Schwelle.
+  // Keine Schwelle gelockert : kalt 5000 ms, warm 3000 ms, Budget 600 KB.
+  it("⑧ ma-boot-bank : warm über warm-zeit, Budget nur kalt + AN", () => {
+    const b = lies("scripts/r355/ma-boot-bank.mjs");
+    expect(b).toMatch(/\{ name: "kalt", skript: "scripts\/r355\/boot-zeit\.mjs", schwelle: 5000 \}/);
+    expect(b).toMatch(/\{ name: "warm", skript: "scripts\/r355\/warm-zeit\.mjs", schwelle: 3000 \}/);
+    expect(b).toMatch(/const BUDGET_KB = Number\(arg\("budget-kb", 600\)\);/);
+    expect(b).toMatch(/const budgetGilt = m\.name === "kalt" && MA_SCHLANK === "an";/);
+    expect(b).not.toMatch(/"1e8"/);
+    const w = lies("scripts/r355/warm-zeit.mjs");
+    expect(w).not.toMatch(/\.route\(/);
+    expect(w).toMatch(/public, max-age=31536000, immutable/);
   });
 });

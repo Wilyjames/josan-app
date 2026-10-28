@@ -9,6 +9,9 @@
 //  Der Schalter : Build-Wert VITE_MA_SCHLANK (`an` / `aus`) vor allem ; sonst
 //  AN genau auf einem Staging-Host (`umgebungVonHost` = "staging"), sonst AUS
 //  (Prod, lokal, Bänke). Keine Lesung : entschieden vor dem Login.
+//  28.10. (K3-BOOT, #20 6482436401) : auf dem Staging-Host (und nur dort)
+//  übersteuert localStorage["v2:ma_schlank"] (`an` / `aus`) den Standard ;
+//  der Build-Wert hat Vorrang, auf Prod wird der Merker nicht gelesen.
 //  Vorladen bei AN : der Merker `josan:letzteRolle` (nach dem Profil) sagt,
 //  was die Maske vorlädt — App, den MA-Einstieg, oder (ohne Merker) nichts.
 //  Bank : src/__tests__/r355-ma-schlank-weiche.test.js
@@ -16,18 +19,27 @@
 import { umgebungVonHost } from "./umgebung.js";
 
 export const LETZTE_ROLLE_KEY = "josan:letzteRolle";
+export const UEBERSTEUERUNG_KEY = "v2:ma_schlank";
 
-/** Der Schalter, rein : `env` = VITE_MA_SCHLANK, `umgebung` = die Welt des Hosts. */
-export function maSchlankEntscheid({ env, umgebung } = {}) {
+/** Der Schalter, rein : `env` = VITE_MA_SCHLANK, `umgebung` = die Welt des Hosts, `ueber` = der Merker (nur Staging). */
+export function maSchlankEntscheid({ env, umgebung, ueber } = {}) {
   const e = String(env || "").trim().toLowerCase();
   if (e === "an") return true;
   if (e === "aus") return false;
-  return umgebung === "staging";
+  if (umgebung !== "staging") return false;
+  const u = String(ueber || "").trim().toLowerCase();
+  return u !== "aus";
+}
+
+/** Der Merker v2:ma_schlank — gelesen nur auf Staging, sonst null. */
+export function uebersteuerungLesen(umgebung, speicher = typeof localStorage !== "undefined" ? localStorage : null) {
+  if (umgebung !== "staging" || !speicher) return null;
+  try { return speicher.getItem(UEBERSTEUERUNG_KEY); } catch { return null; }
 }
 
 // dieselbe Weltwahl wie supabase.js (UMGEBUNG), ohne dessen Seiteneffekte
 const UMGEBUNG = umgebungVonHost(typeof location !== "undefined" ? location.hostname : "", { dev: !!import.meta.env.DEV, lokal: import.meta.env.VITE_UMGEBUNG });
-export const MA_SCHLANK_AN = maSchlankEntscheid({ env: import.meta.env.VITE_MA_SCHLANK, umgebung: UMGEBUNG });
+export const MA_SCHLANK_AN = maSchlankEntscheid({ env: import.meta.env.VITE_MA_SCHLANK, umgebung: UMGEBUNG, ueber: uebersteuerungLesen(UMGEBUNG) });
 
 /** Nimmt die Weiche den MA-Einstieg ? */
 export const maSchlankFuer = (role, an = MA_SCHLANK_AN) => !!an && role === "mitarbeiter";
