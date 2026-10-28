@@ -63,9 +63,12 @@ describe("R34 · U4 — créer la maison pose son bail", () => {
   });
 
   it("rejouer le même geste ne double pas le bail", async () => {
-    const a = await unterkunftMitVertragAnlegen(FICHE, "banc", { ruf: "r-1" });
-    const v2 = await unterkunftVertragRepository.anlegen({ ...vertragAusFiche(FICHE), unterkunftId: a.unterkunft.id,
-      clientRequestId: "r-1:vertrag" }, "banc");
-    expect(v2.id).toBe(a.vertrag.id);
+    // R34 · U4′ : le bail porte la clef de la MAISON (`uk-anlage:<id>`), et la
+    // maison jumelle est rendue — le second enregistrement rend le même bail.
+    const a = await unterkunftMitVertragAnlegen(FICHE, "banc");
+    const b = await unterkunftMitVertragAnlegen(FICHE, "banc");
+    expect(b.unterkunft.id).toBe(a.unterkunft.id);
+    expect(b.vertrag.id).toBe(a.vertrag.id);
+    expect((await unterkunftVertragRepository.liste()).length).toBe(1);
   });
 });

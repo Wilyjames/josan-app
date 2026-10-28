@@ -12,11 +12,11 @@ import { sGet, sGetViele, sSet, sSeriell, seriellesRepository } from "../../lib/
 import { queryClient } from "../../data/queryClient.js";
 import { isoDay } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
-import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
+import { logEreignis, verlaufAkteur, akteurWirdErwartet, aufAkteur } from "../../lib/verlauf.js";
 import { darfSchreiben, istProfil, schreibRechteAktuell } from "../../lib/roles.js";
 import { torWache } from "../../lib/torwache.js";
 import { dateienRepository } from "../dateien/repository.js";
-import { baueAnschlag, migriereBrett, lesungGueltig } from "./logic.js";
+import { baueAnschlag, migriereBrett, lesungGueltig, brettMigrationErlaubt } from "./logic.js";
 
 export const ANSCHLAEGE_KEY = "state:anschlaege";
 export const LESUNGEN_KEY = "state:anschlag_lesungen";
@@ -24,6 +24,7 @@ export const ANSCHLAEGE_QK = ["anschlaege", "state"];
 export const LESUNGEN_QK = ["anschlaege", "lesungen"];
 export const ANSCHLAEGE_TOPIC = "anschlaege";
 const MAX = 200; // borne de rétention KV
+let migrationWartet = false;   // R3.4 : une seule attente du profil par page (migriereVomLegacy)
 
 function invalidate() {
   try {
@@ -447,6 +448,23 @@ const _anschlaegeRepositoryRoh = {
     // Mitarbeiter, que torWache laisse passer, est refusé ici.
     const akteur = verlaufAkteur();
     const drole = clean(akteur && akteur.drole);
+    // R3.4 (27.10.2026, banc Wächter sans Vorlauf) : au démarrage le profil n'est pas
+    // encore là — « acteur inconnu » laissait migrer TOUT le monde, le Mitarbeiter et
+    // les profils sans `anschlaege` compris (POST state:anschlaege refusé à chaque boot
+    // d'un monde non migré). Session annoncée sans profil : la bascule attend le profil
+    // (même régime que lohnsaetze.js#fichenNachDemProfil), puis juge le droit comme avant.
+    if (!drole && akteurWirdErwartet()) {
+      if (!migrationWartet) {
+        migrationWartet = true;
+        // Nach dem Profil dieselbe STILLE Frage wie App.jsx#bootVorab : ein Profil ohne
+        // `anschlaege` (lohn …) fragt die Porte nicht — sonst schreibt ihr Refus eine
+        // `zugriff_verweigert`-Zeile ins eventlog (Wächter ohne Vorlauf, 28.10.2026).
+        const ab = aufAkteur(() => { ab(); migrationWartet = false;
+          if (!brettMigrationErlaubt(verlaufAkteur())) return;
+          anschlaegeRepository.migriereVomLegacy().catch((e) => console.warn("[anschlaege] Migration nach dem Profil", e && e.message)); });
+      }
+      return { migriert: 0, wartet: true };
+    }
     if (drole === "mitarbeiter")
       throw new Error("Keine Berechtigung — das Mitarbeiterkonto verwaltet keine Aushänge");
     if (istProfil(drole) && !darfSchreiben("anschlaege", drole, schreibRechteAktuell()))

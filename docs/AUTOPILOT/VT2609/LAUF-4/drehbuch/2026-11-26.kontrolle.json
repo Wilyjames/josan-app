@@ -83,9 +83,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.aendern (src/modules/anschlaege/repository.js:211)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.aendern (src/modules/anschlaege/repository.js:212)",
    "tor": "anschlaegeRepository.aendern",
-   "torOrt": "src/modules/anschlaege/repository.js:211",
+   "torOrt": "src/modules/anschlaege/repository.js:212",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
     "titel": "LAUF 4, essai : Betriebsversammlung am Freitag, 14:30 Uhr",
@@ -123,7 +123,7 @@
      "porte": "anschlaegeRepository.aendern",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:215",
+     "zeile": "src/modules/anschlaege/repository.js:216",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -165,9 +165,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.aendern (src/modules/anschlaege/repository.js:211)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.aendern (src/modules/anschlaege/repository.js:212)",
    "tor": "anschlaegeRepository.aendern",
-   "torOrt": "src/modules/anschlaege/repository.js:211",
+   "torOrt": "src/modules/anschlaege/repository.js:212",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
     "titel": "LAUF 4, essai : Betriebsversammlung am Freitag, 14:30 Uhr",
@@ -229,7 +229,7 @@
      "porte": "anschlaegeRepository.aendern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:518",
+     "zeile": "src/modules/anschlaege/repository.js:536",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -237,7 +237,7 @@
      "porte": "anschlaegeRepository.aendern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:227",
+     "zeile": "src/modules/anschlaege/repository.js:228",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -247,7 +247,7 @@
      "porte": "anschlaegeRepository.aendern",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:218",
+     "zeile": "src/modules/anschlaege/repository.js:219",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer la même correction ne remet les signatures à zéro qu'une fois (inhaltGeaendertAm inchangé au second passage) ; l'Aushang reste unique, geaendertAm est rafraîchi, une ligne anschlag_geaendert s'ajoute",
@@ -257,7 +257,7 @@
      "porte": "anschlaegeRepository.aendern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:271",
+     "zeile": "src/modules/anschlaege/repository.js:272",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "anschlag_geaendert",
@@ -313,9 +313,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.aendern (src/modules/anschlaege/repository.js:211)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.aendern (src/modules/anschlaege/repository.js:212)",
    "tor": "anschlaegeRepository.aendern",
-   "torOrt": "src/modules/anschlaege/repository.js:211",
+   "torOrt": "src/modules/anschlaege/repository.js:212",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
     "titel": "LAUF 4, essai : Betriebsversammlung am Freitag, 14:30 Uhr",
@@ -353,7 +353,7 @@
      "porte": "anschlaegeRepository.aendern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:518",
+     "zeile": "src/modules/anschlaege/repository.js:536",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
@@ -405,9 +405,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.aendern (src/modules/anschlaege/repository.js:211)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.aendern (src/modules/anschlaege/repository.js:212)",
    "tor": "anschlaegeRepository.aendern",
-   "torOrt": "src/modules/anschlaege/repository.js:211",
+   "torOrt": "src/modules/anschlaege/repository.js:212",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
     "gueltigBis": "2026-12-11",
@@ -425,7 +425,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:anschlaege",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/anschlaege/repository.js:262"
+      "clefQuelle": "src/modules/anschlaege/repository.js:263"
      },
      {
       "was": "état final",
@@ -455,14 +455,14 @@
      "porte": "anschlaegeRepository.aendern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:262",
+     "zeile": "src/modules/anschlaege/repository.js:263",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:anschlaege",
-      "clefQuelle": "src/modules/anschlaege/repository.js:262"
+      "clefQuelle": "src/modules/anschlaege/repository.js:263"
      },
      "endzustand": "l'Aushang porte le titre du premier onglet ET la validité du second (les champs non fournis gardent la valeur de l'état frais) ; deux lignes anschlag_geaendert, rien de perdu"
     }
@@ -503,9 +503,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.erstellen (src/modules/anschlaege/repository.js:72)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.erstellen (src/modules/anschlaege/repository.js:73)",
    "tor": "anschlaegeRepository.erstellen",
-   "torOrt": "src/modules/anschlaege/repository.js:72",
+   "torOrt": "src/modules/anschlaege/repository.js:73",
    "eingabe": {
     "titel": "LAUF 4, essai : Betriebsversammlung am Freitag",
     "text": "Liebe Kolleginnen und Kollegen, am Freitag um 15:00 Uhr findet die Betriebsversammlung im Lager statt. Bitte pünktlich erscheinen.",
@@ -562,7 +562,7 @@
      "porte": "anschlaegeRepository.erstellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:518",
+     "zeile": "src/modules/anschlaege/repository.js:536",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -570,7 +570,7 @@
      "porte": "anschlaegeRepository.erstellen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:91",
+     "zeile": "src/modules/anschlaege/repository.js:92",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -580,7 +580,7 @@
      "porte": "anschlaegeRepository.erstellen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:127",
+     "zeile": "src/modules/anschlaege/repository.js:128",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répéter la publication du même contenu sans clef dans la minute rend l'annonce déjà écrite (gleicherInhalt, wiederholung: true) ; deux publications voulues portent deux clefs ou plus d'une minute d'écart ; une saisie vide ne laisse rien ({ leer: true })",
@@ -590,7 +590,7 @@
      "porte": "anschlaegeRepository.erstellen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:152",
+     "zeile": "src/modules/anschlaege/repository.js:153",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "verdraengt",
@@ -655,9 +655,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.erstellen (src/modules/anschlaege/repository.js:72)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.erstellen (src/modules/anschlaege/repository.js:73)",
    "tor": "anschlaegeRepository.erstellen",
-   "torOrt": "src/modules/anschlaege/repository.js:72",
+   "torOrt": "src/modules/anschlaege/repository.js:73",
    "eingabe": {
     "titel": "LAUF 4, essai : Betriebsversammlung am Freitag",
     "text": "Liebe Kolleginnen und Kollegen, am Freitag um 15:00 Uhr findet die Betriebsversammlung im Lager statt. Bitte pünktlich erscheinen.",
@@ -689,7 +689,7 @@
      "porte": "anschlaegeRepository.erstellen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:518",
+     "zeile": "src/modules/anschlaege/repository.js:536",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
@@ -743,9 +743,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.erstellen (src/modules/anschlaege/repository.js:72)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.erstellen (src/modules/anschlaege/repository.js:73)",
    "tor": "anschlaegeRepository.erstellen",
-   "torOrt": "src/modules/anschlaege/repository.js:72",
+   "torOrt": "src/modules/anschlaege/repository.js:73",
    "eingabe": {
     "titel": "LAUF 4, essai : Parkplatz Nordseite gesperrt",
     "text": "Der Parkplatz an der Nordseite ist am Montag gesperrt.",
@@ -796,7 +796,7 @@
      "porte": "anschlaegeRepository.erstellen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:131",
+     "zeile": "src/modules/anschlaege/repository.js:132",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -846,9 +846,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.migriereVomLegacy (src/modules/anschlaege/repository.js:439)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.migriereVomLegacy (src/modules/anschlaege/repository.js:440)",
    "tor": "anschlaegeRepository.migriereVomLegacy",
-   "torOrt": "src/modules/anschlaege/repository.js:439",
+   "torOrt": "src/modules/anschlaege/repository.js:440",
    "eingabe": {},
    "erwartet": {
     "ergebnis": "ok",
@@ -886,7 +886,7 @@
      "porte": "anschlaegeRepository.migriereVomLegacy",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:448",
+     "zeile": "src/modules/anschlaege/repository.js:449",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -894,7 +894,7 @@
      "porte": "anschlaegeRepository.migriereVomLegacy",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:460",
+     "zeile": "src/modules/anschlaege/repository.js:478",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -904,7 +904,7 @@
      "porte": "anschlaegeRepository.migriereVomLegacy",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:478",
+     "zeile": "src/modules/anschlaege/repository.js:496",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "legacy_migriert",
@@ -965,9 +965,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.migriereVomLegacy (src/modules/anschlaege/repository.js:439)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.migriereVomLegacy (src/modules/anschlaege/repository.js:440)",
    "tor": "anschlaegeRepository.migriereVomLegacy",
-   "torOrt": "src/modules/anschlaege/repository.js:439",
+   "torOrt": "src/modules/anschlaege/repository.js:440",
    "eingabe": {},
    "erwartet": {
     "ergebnis": "refus",
@@ -983,7 +983,7 @@
      "porte": "anschlaegeRepository.migriereVomLegacy",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:452",
+     "zeile": "src/modules/anschlaege/repository.js:470",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
@@ -1024,9 +1024,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.migriereVomLegacy (src/modules/anschlaege/repository.js:439)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.migriereVomLegacy (src/modules/anschlaege/repository.js:440)",
    "tor": "anschlaegeRepository.migriereVomLegacy",
-   "torOrt": "src/modules/anschlaege/repository.js:439",
+   "torOrt": "src/modules/anschlaege/repository.js:440",
    "eingabe": {
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|master|passage|anschlaegeRepository.migriereVomLegacy#kontrolle"
@@ -1056,7 +1056,7 @@
      "porte": "anschlaegeRepository.migriereVomLegacy",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:466",
+     "zeile": "src/modules/anschlaege/repository.js:484",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -9466,7 +9466,7 @@
     "anker": [
      "fg.vorschlaege"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:229 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.aktualitaetPruefen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge (ouverture du jour) »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:232 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.aktualitaetPruefen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge (ouverture du jour) »"
    }
   },
   {
@@ -9554,7 +9554,7 @@
     "anker": [
      "fg.vorschlaege"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:229 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.aktualitaetPruefen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge (ouverture du jour) »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:232 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.aktualitaetPruefen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge (ouverture du jour) »"
    },
    "nach": [
     "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.aktualitaetPruefen#kontrolle"
@@ -9665,7 +9665,7 @@
     "anker": [
      "fg.vorschlaege"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:229 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.aktualitaetPruefen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge (ouverture du jour) »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:232 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.aktualitaetPruefen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge (ouverture du jour) »"
    },
    "nach": [
     "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.aktualitaetPruefen#kontrolle"
@@ -35889,9 +35889,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.aendern (src/modules/anschlaege/repository.js:211)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.aendern (src/modules/anschlaege/repository.js:212)",
    "tor": "anschlaegeRepository.aendern",
-   "torOrt": "src/modules/anschlaege/repository.js:211",
+   "torOrt": "src/modules/anschlaege/repository.js:212",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
     "titel": "LAUF 4, essai : Betriebsversammlung am Freitag, 14:30 Uhr",
@@ -35929,7 +35929,7 @@
      "porte": "anschlaegeRepository.aendern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:518",
+     "zeile": "src/modules/anschlaege/repository.js:536",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
@@ -35979,9 +35979,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.erstellen (src/modules/anschlaege/repository.js:72)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.erstellen (src/modules/anschlaege/repository.js:73)",
    "tor": "anschlaegeRepository.erstellen",
-   "torOrt": "src/modules/anschlaege/repository.js:72",
+   "torOrt": "src/modules/anschlaege/repository.js:73",
    "eingabe": {
     "titel": "LAUF 4, essai : Betriebsversammlung am Freitag",
     "text": "Liebe Kolleginnen und Kollegen, am Freitag um 15:00 Uhr findet die Betriebsversammlung im Lager statt. Bitte pünktlich erscheinen.",
@@ -36013,7 +36013,7 @@
      "porte": "anschlaegeRepository.erstellen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:518",
+     "zeile": "src/modules/anschlaege/repository.js:536",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
@@ -36065,9 +36065,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.loeschen (src/modules/anschlaege/repository.js:321)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.loeschen (src/modules/anschlaege/repository.js:322)",
    "tor": "anschlaegeRepository.loeschen",
-   "torOrt": "src/modules/anschlaege/repository.js:321",
+   "torOrt": "src/modules/anschlaege/repository.js:322",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
     "titel": "LAUF 4, essai : Betriebsversammlung am Freitag, 14:30 Uhr",
@@ -36096,7 +36096,7 @@
      "porte": "anschlaegeRepository.loeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:518",
+     "zeile": "src/modules/anschlaege/repository.js:536",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
@@ -36146,9 +36146,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.migriereVomLegacy (src/modules/anschlaege/repository.js:439)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.migriereVomLegacy (src/modules/anschlaege/repository.js:440)",
    "tor": "anschlaegeRepository.migriereVomLegacy",
-   "torOrt": "src/modules/anschlaege/repository.js:439",
+   "torOrt": "src/modules/anschlaege/repository.js:440",
    "eingabe": {},
    "erwartet": {
     "ergebnis": "refus",
@@ -36164,7 +36164,7 @@
      "porte": "anschlaegeRepository.migriereVomLegacy",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:452",
+     "zeile": "src/modules/anschlaege/repository.js:470",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
@@ -38488,9 +38488,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.loeschen (src/modules/anschlaege/repository.js:321)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.loeschen (src/modules/anschlaege/repository.js:322)",
    "tor": "anschlaegeRepository.loeschen",
-   "torOrt": "src/modules/anschlaege/repository.js:321",
+   "torOrt": "src/modules/anschlaege/repository.js:322",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
     "titel": "LAUF 4, essai : Betriebsversammlung am Freitag, 14:30 Uhr",
@@ -38519,7 +38519,7 @@
      "porte": "anschlaegeRepository.loeschen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:357",
+     "zeile": "src/modules/anschlaege/repository.js:358",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
@@ -38561,9 +38561,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.loeschen (src/modules/anschlaege/repository.js:321)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.loeschen (src/modules/anschlaege/repository.js:322)",
    "tor": "anschlaegeRepository.loeschen",
-   "torOrt": "src/modules/anschlaege/repository.js:321",
+   "torOrt": "src/modules/anschlaege/repository.js:322",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
     "titel": "LAUF 4, essai : Betriebsversammlung am Freitag, 14:30 Uhr",
@@ -38617,7 +38617,7 @@
      "porte": "anschlaegeRepository.loeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:518",
+     "zeile": "src/modules/anschlaege/repository.js:536",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -38625,7 +38625,7 @@
      "porte": "anschlaegeRepository.loeschen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:346",
+     "zeile": "src/modules/anschlaege/repository.js:347",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -38635,7 +38635,7 @@
      "porte": "anschlaegeRepository.loeschen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:347",
+     "zeile": "src/modules/anschlaege/repository.js:348",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un Aushang déjà retiré, la porte rend { ok: true, unterschriften: 0, unbekannt: true } : aucune écriture, aucune seconde ligne de Verlauf",
@@ -38645,7 +38645,7 @@
      "porte": "anschlaegeRepository.loeschen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:400",
+     "zeile": "src/modules/anschlaege/repository.js:401",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "geloescht",
@@ -38716,9 +38716,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.loeschen (src/modules/anschlaege/repository.js:321)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.loeschen (src/modules/anschlaege/repository.js:322)",
    "tor": "anschlaegeRepository.loeschen",
-   "torOrt": "src/modules/anschlaege/repository.js:321",
+   "torOrt": "src/modules/anschlaege/repository.js:322",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
     "titel": "LAUF 4, essai : Betriebsversammlung am Freitag, 14:30 Uhr",
@@ -38747,7 +38747,7 @@
      "porte": "anschlaegeRepository.loeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:518",
+     "zeile": "src/modules/anschlaege/repository.js:536",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
@@ -38799,9 +38799,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.loeschen (src/modules/anschlaege/repository.js:321)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.loeschen (src/modules/anschlaege/repository.js:322)",
    "tor": "anschlaegeRepository.loeschen",
-   "torOrt": "src/modules/anschlaege/repository.js:321",
+   "torOrt": "src/modules/anschlaege/repository.js:322",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
     "titel": "LAUF 4, essai : Betriebsversammlung am Freitag, 14:30 Uhr",
@@ -38849,7 +38849,7 @@
      "porte": "anschlaegeRepository.loeschen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/anschlaege/repository.js:359",
+     "zeile": "src/modules/anschlaege/repository.js:360",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -62276,9 +62276,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.aendern (src/modules/anschlaege/repository.js:211)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.aendern (src/modules/anschlaege/repository.js:212)",
    "tor": "anschlaegeRepository.aendern",
-   "torOrt": "src/modules/anschlaege/repository.js:211",
+   "torOrt": "src/modules/anschlaege/repository.js:212",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
     "titel": "LAUF 4, essai : Betriebsversammlung am Freitag, 14:30 Uhr",
@@ -62368,9 +62368,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.erstellen (src/modules/anschlaege/repository.js:72)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.erstellen (src/modules/anschlaege/repository.js:73)",
    "tor": "anschlaegeRepository.erstellen",
-   "torOrt": "src/modules/anschlaege/repository.js:72",
+   "torOrt": "src/modules/anschlaege/repository.js:73",
    "eingabe": {
     "titel": "LAUF 4, essai : Betriebsversammlung am Freitag",
     "text": "Liebe Kolleginnen und Kollegen, am Freitag um 15:00 Uhr findet die Betriebsversammlung im Lager statt. Bitte pünktlich erscheinen.",
@@ -62457,9 +62457,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.migriereVomLegacy (src/modules/anschlaege/repository.js:439)",
+   "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.migriereVomLegacy (src/modules/anschlaege/repository.js:440)",
    "tor": "anschlaegeRepository.migriereVomLegacy",
-   "torOrt": "src/modules/anschlaege/repository.js:439",
+   "torOrt": "src/modules/anschlaege/repository.js:440",
    "eingabe": {},
    "erwartet": {
     "ergebnis": "ok"
