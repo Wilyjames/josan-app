@@ -203,12 +203,23 @@ export const lohnkostenRepository = mitWache(_lohnkostenRepositoryRoh, torWache(
  *  et ne jette jamais : un refus (garde `kosten`, réseau) devient un MOT que
  *  l'écran affiche, au lieu d'un `.catch(() => {})` qui laissait la Statistik
  *  lire « Lohn fehlt » sans que personne sache pourquoi. Aucun droit ne change. */
+// R3.4 (28.10.2026, Koordinator) — benannte Ausnahme `lohnkosten_ablage` : der
+// Eröffnungs-Dépôt versucht HÖCHSTENS EINMAL je Periode und Seite und Inhalt
+// (Hash des Aggregats), auch wenn der Versuch scheiterte — die Rentabilität
+// rechnet bei jedem Rendern neu, ein gesperrter PATCH kam sonst immer wieder.
+const ABLAGE_VERSUCHT = new Map();
+const ablageHash = (agregat) => JSON.stringify(Object.entries(agregat || {}).filter(([k]) => k !== "_ts").sort(([x], [y]) => x.localeCompare(y)));
+export const _ablageVersuchtLeeren = () => ABLAGE_VERSUCHT.clear();
 export async function lohnkostenAblegen(periodeKey, agregat) {
+  const p = clean(periodeKey), h = ablageHash(agregat);
+  if (p && ABLAGE_VERSUCHT.get(p) === h) return { geschrieben: false, grund: "auf dieser Seite schon versucht", fehler: null };
   try {
     const r = await lohnkostenRepository.hinterlegen(periodeKey, agregat);
     if (r && r.still) return { geschrieben: false, fehler: "Keine Berechtigung (Lohnkosten-Ablage)" };   // 27.10.2026 R3.3 (Koordinator, Merge E+Perf) : pas de requête, mais le MOT reste
+    if (p) ABLAGE_VERSUCHT.set(p, h);
     return { ...(r || {}), geschrieben: !!(r && r.geschrieben), fehler: null };
   } catch (e) {
+    if (p) ABLAGE_VERSUCHT.set(p, h);
     return { geschrieben: false, fehler: String((e && e.message) || e) };
   }
 }

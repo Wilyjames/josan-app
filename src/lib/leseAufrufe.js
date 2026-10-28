@@ -63,7 +63,10 @@ export function istLeseFunktion(name, body) {
 //     ein POST je neuer Adresse (GEO_VERSUCHT) ;
 //   · kaskade_wiederaufnahme: eine offene Baustellen-Löschung, die eine Geste
 //     begonnen hat, wird höchstens einmal je Seite fortgesetzt
-//     (lib/kaskade-journal.js), und nur vor der ersten Ansicht.
+//     (lib/kaskade-journal.js), und nur vor der ersten Ansicht ;
+//   · erststart: Einmal-Nachzüge einer frischen Welt, nur im Vorlauf ;
+//   · wochenbild: die Wochen-Momentaufnahme der Lage, je Kalenderwoche ;
+//   · lohnkosten_ablage: das Lohn-Aggregat der Periode, nur bei Änderung.
 //  Das Dispo-Verzeichnis ist KEINE Ausnahme: der Eintrag entsteht serverseitig
 //  (Trigger auf profiles, Migration 20261029165000), der Client schreibt ihn nicht.
 // ============================================================
@@ -80,10 +83,16 @@ export const BENANNTE_AUSNAHMEN = Object.freeze([
   Object.freeze({ name: "erststart",
     schluessel: /^(state:anschlaege|state:anschlag_lesungen|state:unterkunft_entscheidungen|state:notifv2|state:eventlog|state:eventlog_stand|rpc\/dokument_setzen\[state:dokumente\])$/,
     jeSchluessel: 12, nurVorlauf: true }),
-  // R3.4 (27.10.2026) — ZUR BESTÄTIGUNG BEIM KOORDINATOR : la photo de la semaine (Wortlaut,
-  // App.jsx `bilanzGefragt`) naît à la première ouverture de la Lage dans la semaine, par l'un
-  // des quatre profils du bilan. Un POST par semaine (le premier qui ouvre), un essai par page.
+  // R3.4 — Koordinator 28.10.2026 BESTÄTIGT : la photo de la semaine (Wortlaut, App.jsx
+  // `bilanzGefragt`) naît à la première ouverture de la Lage dans la SEMAINE CIVILE, seulement
+  // pour les quatre profils du bilan qui ont le droit (`sonder.josan_bilanz`), seulement si la
+  // semaine n'a pas encore de photo (`wochenbildFaellig`). Un essai par page et semaine.
   Object.freeze({ name: "wochenbild", schluessel: /^state:smart-bilanz$/, jeSchluessel: 1, nurBoot: false }),
+  // R3.4 — Koordinator 28.10.2026 (Option A, Inhaber R3.3 « dépôt d'ouverture ») : l'agrégat de
+  // paie de la période regardée (statistik/lohnkosten.js `lohnkostenAblegen`). Seulement avec
+  // `schreiben.lohnkosten_ablage` (torWache, sinon pas de requête), seulement s'il a CHANGÉ
+  // (`gleich`, et le hash `ABLAGE_VERSUCHT` : un essai par période, contenu et page).
+  Object.freeze({ name: "lohnkosten_ablage", schluessel: /^state:lohnkosten$/, jeSchluessel: 1, nurBoot: false }),
 ]);
 
 /** Die Ausnahme, unter die dieser Versuch fällt — oder `null`. `zaehler` = Map je Seitenladung. */

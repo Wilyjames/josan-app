@@ -264,7 +264,7 @@ import { useWoerterbuch, useBilanzWochen, useDossiers } from "../modules/smart/h
 import { BILANZ_PROFILE } from "../modules/smart/bilanzRepository.js";
 import BilanzWoche from "../modules/smart/components/BilanzWoche.jsx";
 import JosanTiroir from "../modules/smart/components/JosanTiroir.jsx";
-import { wochenbildFaellig } from "../lib/smart/bilanzWoche.js";
+import { wochenbildFaellig, wocheVon } from "../lib/smart/bilanzWoche.js";
 import { josanZahlHier, tiroirKontext } from "../lib/smart/tiroir.js";
 import { planZuruecknehmenTuer } from "../lib/assistent/planZurueck.js";
 // Wortlaut 454 (08.10.2026) : le système des dossiers. Le registre (magasin,
@@ -4610,11 +4610,11 @@ function Dispo(props){
     if(!bilanzSichtbar||!Array.isArray(bilanzW.wochen)||!Array.isArray(bilanzFile))return;
     const jetztIso=new Date().toISOString();
     if(!wochenbildFaellig(bilanzW.wochen,{file:bilanzFile,jetzt:jetztIso}))return;
-    const schluessel=jetztIso.slice(0,10)+drole;
+    const schluessel=(wocheVon(jetztIso)||{}).woche||jetztIso.slice(0,10);
     if(bilanzGefragt.current===schluessel)return;
     bilanzGefragt.current=schluessel;
     bilanzW.vormerken({file:bilanzFile,jetzt:jetztIso,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole,rolle:drole})
-      .catch(()=>{/* R3.4 (27.10.2026) : UN essai par jour et par page, même raté — l'ancien « on réessaie » redemandait la photo à chaque rendu (banc Wächter : 3 POST state:smart-bilanz refusés au boot) */});
+      .catch(()=>{/* R3.4 (27.10.2026) : UN essai par semaine civile et par page, même raté (benannte Ausnahme `wochenbild`, Koordinator 28.10) — l'ancien « on réessaie » redemandait la photo à chaque rendu (banc Wächter : 3 POST state:smart-bilanz refusés au boot) */});
   },[bilanzSichtbar,bilanzW,bilanzFile,drole]);
   // LE TIROIR DE JOSAN (concept V2 §2.1) : ouvert sur l'écran courant.
   const[josanTiroir,setJosanTiroir]=useState(false);

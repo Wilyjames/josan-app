@@ -16,7 +16,7 @@ import { logEreignis, verlaufAkteur, akteurWirdErwartet, aufAkteur } from "../..
 import { darfSchreiben, istProfil, schreibRechteAktuell } from "../../lib/roles.js";
 import { torWache } from "../../lib/torwache.js";
 import { dateienRepository } from "../dateien/repository.js";
-import { baueAnschlag, migriereBrett, lesungGueltig } from "./logic.js";
+import { baueAnschlag, migriereBrett, lesungGueltig, brettMigrationErlaubt } from "./logic.js";
 
 export const ANSCHLAEGE_KEY = "state:anschlaege";
 export const LESUNGEN_KEY = "state:anschlag_lesungen";
@@ -456,7 +456,11 @@ const _anschlaegeRepositoryRoh = {
     if (!drole && akteurWirdErwartet()) {
       if (!migrationWartet) {
         migrationWartet = true;
+        // Nach dem Profil dieselbe STILLE Frage wie App.jsx#bootVorab : ein Profil ohne
+        // `anschlaege` (lohn …) fragt die Porte nicht — sonst schreibt ihr Refus eine
+        // `zugriff_verweigert`-Zeile ins eventlog (Wächter ohne Vorlauf, 28.10.2026).
         const ab = aufAkteur(() => { ab(); migrationWartet = false;
+          if (!brettMigrationErlaubt(verlaufAkteur())) return;
           anschlaegeRepository.migriereVomLegacy().catch((e) => console.warn("[anschlaege] Migration nach dem Profil", e && e.message)); });
       }
       return { migriert: 0, wartet: true };

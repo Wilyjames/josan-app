@@ -147,6 +147,7 @@ async function messen(drole, { blockieren = BLOCK, vorlauf = false } = {}) {
     if (process.env.BANK_DEBUG && antwort.status >= 400) console.error("[debug]", antwort.status, m, url.slice(0, 120), String(r.headers().authorization || "").slice(0, 30), String(antwort.body).slice(0, 200));
     const e = { k: (bodyKey && m !== "GET" ? k + "[" + bodyKey + "]" : k).slice(0, 90), m, s: Math.round(s), q: Math.round(q), e: t0 ? Math.round(performance.now() - t0) : -1, b: bytes, up: upBytes, db: Math.round(dbMs), st: antwort.status, schreibt, aktion, n: nKeys };
     reqs.push(e);
+    if (process.env.BANK_KOERPER && schreibt) console.error("[koerper]", aktion, m, e.k, String(r.postData() || "").slice(0, Number(process.env.BANK_KOERPER) || 400));   // R3.4 : was eine Ansicht schreiben will
     const ausnahme = WAECHTER && schreibt ? benannteAusnahme(u.pathname.startsWith("/rest/v1/rpc/") ? "rpc/" + u.pathname.slice(13) + (bodyKey ? "[" + bodyKey + "]" : "") : (bodyKey || k),
       { boot: aktion === "boot" || aktion === "neustart", vorlauf, zaehler: ladungsZaehler }) : null;
     if (ausnahme) ausnahmen.push({ ...e, ausnahme });

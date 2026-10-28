@@ -14,7 +14,7 @@ import * as lk from "../lohnkosten.js";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 
-beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); });
+beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); lk._ablageVersuchtLeeren(); });   // R3.4 : un essai par période et page
 
 describe("R3.3 E2 (1) — die verweigerte Lohn-Ablage wird gemeldet", () => {
   // 27.10.2026 R3.3 Inhaber-Entscheid (schreiben.lohnkosten_ablage) : die Rolle lohn legt jetzt ab ;
