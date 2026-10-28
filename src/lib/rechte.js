@@ -49,8 +49,11 @@ export function rechteVorschau(drole, katalog = rechteKatalog()) {
 //  Lecture + temps réel. Un échec garde l'état d'avant (jamais « personne »).
 // ------------------------------------------------------------
 export async function rechteLaden(supabase, seite = 1000) {   // 27.10.2026 (R3.2) : par pages — PostgREST coupe à max-rows=1000 (1833 lignes en 3.2 : menus et droits manquants)
-  const zeilen = []; for (let ab = 0; ; ab += seite) { const { data, error } = await supabase.from("role_permissions").select("rolle, permission").order("rolle").order("permission").range(ab, ab + seite - 1);
-    if (error) throw error; zeilen.push(...(data || [])); if (!data || data.length < seite) break; }
+  // R3.4 · 28.10.2026 (perf login, Staging 3.4) : les pages partent PAR DEUX, en parallèle — la 2e page
+  // (au-delà de 1000 lignes) attendait la 1re, un aller-retour de plus sur le chemin du menu (2676–3022 puis 3028–3513 ms).
+  const lies = async (ab) => { const { data, error } = await supabase.from("role_permissions").select("rolle, permission").order("rolle").order("permission").range(ab, ab + seite - 1); if (error) throw error; return data || []; };
+  const zeilen = []; for (let ab = 0; ; ab += 2 * seite) { const [a, b] = await Promise.all([lies(ab), lies(ab + seite)]);
+    zeilen.push(...a); if (a.length < seite) break; zeilen.push(...b); if (b.length < seite) break; }
   return setRechteZeilen(zeilen);
 }
 
