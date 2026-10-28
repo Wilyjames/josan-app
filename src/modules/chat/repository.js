@@ -1624,3 +1624,30 @@ async function posteingangAusBilanz({ zuLesen, imIndex, konflikte, michId, drole
   out.sort((a, b2) => String(b2.letzteTs || "").localeCompare(String(a.letzteTs || "")));
   return out;
 }
+
+// ============================================================
+//  EXT-38 · 28.10.2026 — Audit 26.10 P11, CÔTÉ `tables` : le badge de N fils
+//  en UNE requête (`chat_ungelesen_tabellen`, 20261030391000, SECURITY INVOKER,
+//  même RLS que les deux requêtes de `tables.bilanz`). Derrière le même
+//  interrupteur que le volet KV (`chatBilanzServer()`, ÉTEINT par défaut).
+//  Un fil sans uuid tables n'est pas rendu (l'appelant lit comme avant, par
+//  `bilanz`, qui retombe au KV) ; un appel tombé jette (l'appelant lit comme avant).
+// ============================================================
+/** P11 tables — `{ konvId: ungelesen }` des fils résolus en uuid. */
+export async function chatUngelesenTables(konvIds) {
+  const ids = [...new Set((konvIds || []).filter(Boolean))];
+  if (!ids.length) return {};
+  const kids = await Promise.all(ids.map((id) => konvUuid(id)));
+  const supabase = await sb();
+  const { data: auth } = await supabase.auth.getSession();
+  const uid = auth && auth.session && auth.session.user && auth.session.user.id;
+  const aus = {}, jeUuid = new Map();
+  ids.forEach((id, i) => { if (kids[i]) { if (!uid) aus[id] = 0; else jeUuid.set(kids[i], [...(jeUuid.get(kids[i]) || []), id]); } });   // sans session : 0, comme `bilanz`
+  const uuids = [...jeUuid.keys()];
+  for (let i = 0; i < uuids.length; i += 200) {
+    const { data, error } = await supabase.rpc("chat_ungelesen_tabellen", { p_konv: uuids.slice(i, i + 200) });
+    if (error) throw new Error("chat_ungelesen_tabellen: " + error.message);
+    for (const z of data || []) for (const id of jeUuid.get(z.konversation_id) || []) aus[id] = z.ungelesen || 0;
+  }
+  return aus;
+}

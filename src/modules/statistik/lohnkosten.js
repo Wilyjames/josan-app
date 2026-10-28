@@ -209,9 +209,19 @@ export const lohnkostenRepository = mitWache(_lohnkostenRepositoryRoh, torWache(
 // rechnet bei jedem Rendern neu, ein gesperrter PATCH kam sonst immer wieder.
 const ABLAGE_VERSUCHT = new Map();
 const ablageHash = (agregat) => JSON.stringify(Object.entries(agregat || {}).filter(([k]) => k !== "_ts").sort(([x], [y]) => x.localeCompare(y)));
-export const _ablageVersuchtLeeren = () => ABLAGE_VERSUCHT.clear();
-export async function lohnkostenAblegen(periodeKey, agregat) {
-  const p = clean(periodeKey), h = ablageHash(agregat);
+export const _ablageVersuchtLeeren = () => { ABLAGE_VERSUCHT.clear(); ABLAGE_IM_FLUG.clear(); };
+// EXT-38 · 28.10.2026 — « statzuord 2× » : la marque ci-dessus ne se pose qu'APRÈS l'écriture ; deux dépôts
+// simultanés du même agrégat (l'effet repart quand `roh.res` change d'identité) écrivaient donc deux fois
+// (2 × sSet + 2 × Verlauf). Le second attend le premier et reçoit sa réponse.
+const ABLAGE_IM_FLUG = new Map();
+export function lohnkostenAblegen(periodeKey, agregat) {
+  const p = clean(periodeKey), h = ablageHash(agregat), fl = p && ABLAGE_IM_FLUG.get(p);
+  if (fl && fl.h === h) return fl.lauf;
+  const lauf = lohnkostenAblegenEinmal(p, h, periodeKey, agregat);
+  if (p) { ABLAGE_IM_FLUG.set(p, { h, lauf }); lauf.finally(() => { if (ABLAGE_IM_FLUG.get(p)?.lauf === lauf) ABLAGE_IM_FLUG.delete(p); }); }
+  return lauf;
+}
+async function lohnkostenAblegenEinmal(p, h, periodeKey, agregat) {
   if (p && ABLAGE_VERSUCHT.get(p) === h) return { geschrieben: false, grund: "auf dieser Seite schon versucht", fehler: null };
   try {
     const r = await lohnkostenRepository.hinterlegen(periodeKey, agregat);
