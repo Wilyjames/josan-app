@@ -19,9 +19,13 @@
 //   ② die geliehene Ansicht selbst (viewAs) : « Heute » gleich ;
 //   ③ die Bank sieht eine zu enge Projektion : fehlt im Teil der Kollege
 //     derselben Schicht (E1), unterscheidet sich der Plan-Reiter.
-//  Grenze : Paneele, die ihren Schlüssel erst im Effekt laden (Material,
-//  Fahrgemeinschaft, Fuhrpark), rendern serverseitig ihren Ladezustand ;
-//  sie sind hier nicht verglichen (ihr Teil : r35-ma-nur-eigene-zeilen).
+//  Paneele, die im Effekt laden : die Fahrgemeinschaft (useQuery) bekommt
+//  ihren Cache aus der gelesenen Welt ; Material und Fuhrpark (und die
+//  Fahrgemeinschaft noch einmal, echt geladen) prüft die Browser-Bank
+//  scripts/r35/view-as-ma-browser-bank.mjs.
+//  Befund (28.10) : die geliehene Ansicht zeigte den GRUND einer fremden
+//  Absage (« Abgesagt: Carla Clever (Arzttermin) »), den der MA nie liest
+//  (E9) — der Schirm zeigt einen Grund jetzt nur beim eigenen Eintrag.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
@@ -38,6 +42,8 @@ const montag = (() => { const d = new Date(); const t = (d.getUTCDay() + 6) % 7;
 const tagIso = (n) => { const d = new Date(montag + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
 const WOCHE = "plan:week:KW44";
+// Fahrgemeinschaften : das Paneel zeigt nur Fahrten ab heute (Ortszeit) — morgen.
+const morgen = (() => { const d = new Date(); d.setDate(d.getDate() + 1); return d.toISOString().slice(0, 10); })();
 const WERTE = {
   "app:stammdaten": { mitarbeiter: [
     { id: "m-1", name: "Anna Muster", tel: "0151-1", email: "anna@r35c.test", pin: "1111", geburtstag: "1990-01-01", funktionen: ["150"] },
@@ -75,6 +81,13 @@ const WERTE = {
     { id: "a2", name: "Bert Beispiel", maId: "m-2", typ: "krank", von: tagIso(0), bis: tagIso(0), status: "genehmigt", grund: "Grippe", detail: "AU" },
     { id: "a3", name: "Bert Beispiel", maId: "m-2", typ: "urlaub", von: tagIso(5), bis: tagIso(6), status: "genehmigt" },
     { id: "a4", name: "Carla Clever", maId: "m-3", typ: "krank", von: tagIso(0), bis: tagIso(0), status: "genehmigt" }],
+  "state:fahrgemeinschaften": { fahrgemeinschaften: [
+    { id: "fg1", datum: morgen, baustelle: "Nord", status: "Bestätigt", plaetze: 3, treffpunkt: "Bahnhof Nord", abfahrtZeit: "06:15",
+      fahrer: { maId: "m-2", name: "Bert Beispiel" }, mitfahrer: [{ maId: "m-1", name: "Anna Muster" }],
+      absagen: { "m-3": { grund: "Arzttermin", name: "Carla Clever", ts: "2026-10-26T08:00:00Z" } },
+      empfangZurueckgezogen: { "m-1": { grund: "Kind krank", name: "Anna Muster", ts: "2026-10-26T09:00:00Z" } } },
+    { id: "fg2", datum: morgen, baustelle: "Süd", status: "Bestätigt", plaetze: 4, treffpunkt: "Bei Carla Clever", abfahrtZeit: "05:30",
+      fahrer: { maId: "m-3", name: "Carla Clever" }, mitfahrer: [{ maId: "m-2", name: "Bert Beispiel" }] }] },
 };
 // Was die App aus jedem Schlüssel in den Schirm reicht (App.jsx, Ladewelle « lade »).
 const PROPS_AUS = { "state:msgs": "msgs", "state:antraege": "antraege", "state:anwesen": "anwesen", "state:psaq": "psaq", "state:ln": "lnState" };
@@ -111,7 +124,10 @@ async function schirm(w, reiter, extra = {}) {
     onHome: noop, onTutorial: noop, setQualis: noop, setLnState: noop, setIst: noop, setPsaq: noop, setAnwesen: noop,
     mutiereAnwesen: noop, setVerf: noop, setUi: noop, setUiWieImHaus: noop, setWaState: noop, ...extra };
   for (const [k, p] of Object.entries(PROPS_AUS)) if (w[k] != null) props[p] = w[k];
-  const { prelude } = await prerenderToNodeStream(h(QueryClientProvider, { client: new QueryClient() }, h(MA, props)));
+  // Ein Paneel, das im Effekt lädt (MaFahrgemeinschaftPanel, useQuery) : sein Cache trägt die gelesene Welt.
+  const qc = new QueryClient();
+  if (w["state:fahrgemeinschaften"]) qc.setQueryData(["fahrgemeinschaft", "bestaetigt"], w["state:fahrgemeinschaften"].fahrgemeinschaften);
+  const { prelude } = await prerenderToNodeStream(h(QueryClientProvider, { client: qc }, h(MA, props)));
   let html = "";
   for await (const t of prelude) html += t;
   expect(html).not.toMatch(/<template data-dgst|\$\?-->|Suspense/);
@@ -186,6 +202,15 @@ describe("r35 A4/A8 · viewAsMa zeigt genau, was die MA-Sitzung zeigt", () => {
     const chat = (await schirm(EIGEN, "chat")).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
     expect(chat).toMatch(/Chat 1 Material/);
     expect(chat).toContain("Bert");
+  });
+
+  it("① Fahrgemeinschaft (Reiter Profil) : die eigene Fahrt ; der Grund einer fremden Absage nie, der eigene ja", async () => {
+    const t = (await schirm(DISPO, "profil")).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
+    expect(t).toContain("Bahnhof Nord");
+    expect(t).toContain("Carla Clever");          // wer abgesagt hat, steht da (E9)
+    expect(t).not.toContain("Arzttermin");        // warum, nicht — auch nicht in der Welt der Dispo
+    expect(t).toContain("Kind krank");            // der eigene Grund bleibt
+    expect(t).not.toContain("Bei Carla Clever");  // die fremde Fahrt nicht
   });
 
   it("② die geliehene Ansicht selbst (viewAs) : « Heute » mit der Welt der Dispo = mit dem Teil", async () => {

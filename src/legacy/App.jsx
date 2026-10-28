@@ -20246,8 +20246,8 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false}){
       // ============================================================
       const lebt=f.status==="Bestätigt"||f.status==="Problem";
       const abgesprungen=[
-        ...Object.values(f.absagen||{}).map(x=>({...x,art:"absage"})),
-        ...Object.values(f.empfangZurueckgezogen||{}).map(x=>({...x,art:"zurueck"})),
+        ...Object.entries(f.absagen||{}).map(([k,x])=>({...x,art:"absage",eigen:ich({maId:k,name:x&&x.name})})),   // r35 : der Grund nur beim eigenen Eintrag (E9, wie der Server dem MA liefert)
+        ...Object.entries(f.empfangZurueckgezogen||{}).map(([k,x])=>({...x,art:"zurueck",eigen:ich({maId:k,name:x&&x.name})})),
       ].filter(x=>x&&(x.name||x.grund));
       return(<div key={f.id} className="kf-item blau">
         <div className="kf-item-h"><b className="kf-item-t">🚗 {f.baustelle} · {f.datum}</b>
@@ -20270,7 +20270,7 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false}){
             écrits (`absagen`, `empfangZurueckgezogen`) — rien n'est deviné. */}
         {!!abgesprungen.length&&
           <div className="warnrow" data-anker="ma-fg-abgesprungen">
-            ↩ {tt("Abgesagt")}: {abgesprungen.map(x=>`${x.name||"—"}${x.grund?` (${x.grund})`:""}`).join(" · ")}
+            ↩ {tt("Abgesagt")}: {abgesprungen.map(x=>`${x.name||"—"}${x.grund&&x.eigen?` (${x.grund})`:""}`).join(" · ")}
             {" — "}{tt("Die Einsatzleitung organisiert neu; deine Zusage gilt weiter.")}</div>}
         <div className="kf-lt-akt" style={{marginTop:8,flexWrap:"wrap",gap:6}}>
           {/* §22 : confirmer la réception — « je sais, je viens ». */}
