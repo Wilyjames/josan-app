@@ -36,7 +36,7 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { logEreignis, ohneWarten, zugriffVerweigert } from "../../lib/verlauf.js";
-import { istProfil } from "../../lib/roles.js";
+import { istProfil } from "../../lib/roles.js"; import { torWache } from "../../lib/torwache.js";
 import { clean } from "../../lib/format.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { koordinationRepository } from "../koordination/repository.js";
@@ -287,4 +287,4 @@ const roh = {
 };
 
 export const _dossierRepositoryRoh = roh;
-export const dossierRepository = seriellesRepository(DOSSIER_KEY, roh, { nurLesen: ["liste"] });
+export const dossierRepository = seriellesRepository(DOSSIER_KEY, roh, { nurLesen: ["liste"], wache: torWache("dossier"), still: ["abgleichen"], verweigert: rechtRefus });   // R3.5.1 · 28.10.2026 : le domaine `dossier` (sans qm) ; le constat d ouverture `abgleichen` est sauté sans trace sans le droit (0 écriture, 0 Verlauf)

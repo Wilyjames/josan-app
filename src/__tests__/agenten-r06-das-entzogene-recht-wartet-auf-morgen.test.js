@@ -317,10 +317,13 @@ describe("R06 · A12 — ce qui est DÉJÀ acquis, et qu'il ne faut pas défaire
     // et leur absence est la preuve que le cloisonnement tient.
     // 27.10.2026 R3.3 Inhaber-Entscheid : + « lohnkosten_ablage » — le droit de DÉPOSER l agregat des
     // coûts salariaux par chantier (state:lohnkosten) lui est DONNÉ ; un domaine neuf, rien d autre ne bouge.
+    // 28.10.2026 · Koordinator 28.10, 13:3x (PR #18) : neue Domäne `dossier`, qm verpasst vier statt drei
+    // Schreibrechte — Lücke state:dossiers ohne Matrixzeile geschlossen. La Lohnbuchhaltung tenait DÉJÀ ses
+    // dossiers (dossierRepository, jugé « est-ce un profil ») : un droit déjà exercé entre dans le tableau.
     expect(schreibt).toEqual(["durchfuehrung", "zeitbefund", "abschluss", "buero", "dateien",
       "lohnkosten_ablage", "lohn", "lohn_abzuege", "lohn_export", "dokumentation",
       "antraege", "abwesenheit", "nachrichten", "koordination", "akte", "dokument-senden",
-      "nichtkonformitaet_melden", "meldungen", "lesequittung"]);
+      "nichtkonformitaet_melden", "dossier", "meldungen", "lesequittung"]);
     for (const eng of ["nichtkonformitaet", "nichtkonformitaet_abschluss"]) {
       expect(schreibt, `la Lohnbuchhaltung ne doit pas pouvoir « ${eng} »`).not.toContain(eng);
     }

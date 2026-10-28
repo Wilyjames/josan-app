@@ -306,7 +306,7 @@ const BEKANNT_A7 = { qm: [...A12_QM_LOHN, "diagnose", "medizinisch"] };
 // 27.10.2026 (R3.2, 3b7963886) — coordination : qm garde dokumentation/koordination (Audit-Probe, Nachfassen), pas
 // dokument-senden ; dokumentation.write est le droit de la TABLE miroir — qm écrit la clé KV (schreiben.dokumentation).
 // 27.10.2026 R3.3 Inhaber-Entscheid : + schreiben.akte (Migration 20261029144000) — trois, plus deux.
-const A6_QM_FEHLT = ["dokumentation.write", "schreiben.akte", "schreiben.dokument-senden"];
+const A6_QM_FEHLT = ["dokumentation.write", "schreiben.akte", "schreiben.dokument-senden", "schreiben.dossier"];   // 28.10.2026 · Koordinator 28.10, 13:3x (PR #18) : neue Domäne dossier, qm verpasst vier statt drei Schreibrechte — Lücke state:dossiers ohne Matrixzeile geschlossen (20261030280000)
 const A6_QM_LESEN = ["dokumentation.select", "mitarbeiter.select", "plan.select"];
 // 27.10.2026 (R3.2) — A11 : la Diagnose de qm (nurLesen) charge la sauvegarde ; le serveur la lui cache, VOULU
 // (€ je Person dedans). La vue le dit au lieu de « aucune sauvegarde » (30d8b12cb).
@@ -518,7 +518,7 @@ describe("W4 · les 16 rôles contre Release 3.2", () => {
     expect(dispoMit("state:lohnkonditionen")).toEqual(LOHN_JE_PERSON);
   });
 
-  it("A6 · mesuré : qm manque exactement trois ÉCRITURES que les 14 autres ont (voulu, coordination 27.10)", () => {
+  it("A6 · mesuré : qm manque exactement quatre ÉCRITURES que les 14 autres ont (voulu, coordination 27.10 ; + dossier, Koordinator 28.10 13:3x)", () => {
     const andere = ALLE_PROFILE.filter((d) => d !== "qm").map((d) => M.rechte[srv(d)]);
     const gemein = [...andere[0]].filter((p) => andere.every((s) => s.has(p)));
     expect(gemein.filter((p) => !hat("qm", p)).sort()).toEqual(A6_QM_FEHLT);
