@@ -1,0 +1,10 @@
+import { oeffnen } from "./tuer.mjs";
+import { kw48, kopieOeffnen, postfach } from "./gemein.mjs";
+const { browser, page, netz } = await oeffnen("master");
+await kw48(page); console.log("KOPIE bi", await kopieOeffnen(page)); await postfach(page);
+console.log("PF", await page.evaluate(() => { const i = document.querySelector("input[type=file][accept='image/*,application/pdf']"); let p = i; for (let k = 0; k < 6 && p; k++) p = p.parentElement; return p ? p.innerText.replace(/\n+/g, " | ").slice(0, 900) : "kein LN-Feld"; }));
+console.log("DATUM", await page.evaluate(() => [...document.querySelectorAll("input")].filter((i) => /date|text/.test(i.type) && /\d{2}\.\d{2}|\d{4}-/.test(i.value)).map((i) => i.value).slice(0, 6)));
+console.log("ZIEL", await page.evaluate(() => [...document.querySelectorAll(".wchip")].map((c) => c.innerText + " [" + c.title + "]").filter((x) => /🎯/.test(x))));
+console.log("LN-ENTF", await page.getByText("LN entfernen").count());
+console.log("NETZ", JSON.stringify(netz));
+await browser.close();
