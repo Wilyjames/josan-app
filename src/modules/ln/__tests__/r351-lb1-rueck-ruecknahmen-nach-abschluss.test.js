@@ -128,6 +128,22 @@ describe("R3.5.1 · L-B1-rück — les cinq reprises du LN-Management passent ap
     await expect(lnManagementRepository.boxZuordnungAufheben({ tag: TAG, bi: 0, grund: " ",
       akteur: "LN-Management", ...ROLLE, monat: "2026-10" })).rejects.toThrow(/Grund ist Pflicht/);
   });
+
+  // 28.10.2026 · ROT d'EXT-14 (Zug 3.5.4, gate-sweep DOUBLE CLICK) : le refus
+  // du mois clos était, par accident, la seule garde de second clic de
+  // `neuZuordnen`. Sans lui, un double clic dans un mois clos écrivait deux
+  // fois et loggait deux `ln_neu_zugeordnet`. La garde interroge maintenant ce
+  // que le premier clic a changé (la source partie, la cible `umgehaengtVon`).
+  it("neu zuordnen : le second clic ne réécrit rien et ne logge qu'une fois", async () => {
+    const args = { vonKey: `${TAG}|2|3`, zielKey: `${TAG}|3|3`, rec: MEM[LN_KEY][`${TAG}|2|3`],
+      akteur: "LN-Management", vonBaustelle: "KL West", zielBaustelle: "KL Ost", monat: "2026-10", zielMonat: "2026-10" };
+    await lnManagementRepository.neuZuordnen(args);
+    const nachErstem = JSON.stringify(MEM[LN_KEY]);
+    const zweiter = await lnManagementRepository.neuZuordnen(args);
+    expect(zweiter.unveraendert).toBe(true);
+    expect(JSON.stringify(MEM[LN_KEY])).toBe(nachErstem);
+    expect((await verlaufListe()).filter((x) => x.aktion === "ln_neu_zugeordnet")).toHaveLength(1);
+  });
 });
 
 /** Le bouton « entfernen » de la carte du Mitarbeiter (sa ligne d'action). */
