@@ -11,7 +11,7 @@ export async function oeffnen(rolle, { breite = 1280, hoehe = 900 } = {}) {
   const ctx = await browser.newContext({ viewport: { width: breite, height: hoehe }, colorScheme: "light", locale: "de-DE",
     isMobile: breite < 500, hasTouch: breite < 500 });
   const page = await ctx.newPage();
-  await page.goto(BASIS, { waitUntil: "domcontentloaded" });
+  await page.goto(BASIS, { waitUntil: "domcontentloaded", timeout: 90000 });
   await page.waitForSelector("form input[type=email]", { timeout: 30000 });
   const welt = page.locator('[data-welt="disposition"]');
   if (await welt.count()) await welt.first().click();

@@ -11,12 +11,12 @@ const out = { rolle, breite, schritte: [] };
 const shot = async (n) => { const p = `${SHOTS}${n}-${tag}.png`; await page.screenshot({ path: p, fullPage: false }); return p.replace(/^.*docs\//, "docs/"); };
 
 async function zuMaterial() {
-  const direkt = page.locator("nav button, aside button, .nav button, button").filter({ hasText: /^Material\s*\d*$/ });
-  if (await direkt.count() && await direkt.first().isVisible()) { await direkt.first().click(); }
-  else {
-    await page.locator("button", { hasText: "Mehr" }).first().click();
-    await page.waitForTimeout(800);
-    await page.locator("button, a").filter({ hasText: /^\s*\S*\s*Material\s*\d*$/ }).filter({ hasNotText: "QR" }).first().click();
+  // sichtbarer Eintrag: Seitenleiste (Desktop) oder untere Leiste (Telefon); sonst über „Mehr“
+  try { await page.locator('[data-view="material"]').locator("visible=true").first().click({ timeout: 5000 }); }
+  catch {
+    await page.locator('[data-anker="mobbar-mehr"]').first().click();
+    await page.waitForTimeout(1000);
+    await page.locator('#side-nav [data-view="material"]').first().click();
   }
   await page.waitForTimeout(2500);
 }
@@ -29,7 +29,11 @@ await page.waitForTimeout(1500);
 const wochen = [];
 let gefunden = null;
 for (let wsch = 0; wsch < wmax && !gefunden; wsch++) {
-  if (wsch) { await page.locator(`button[title="${richtung}"]`).first().click(); await page.waitForTimeout(2500); }
+  if (wsch) {
+    const nav = page.locator(`button[title="${richtung}"]`).first();
+    if (await nav.isDisabled()) { wochen.push({ kw: "Ende der Wochenliste", knoepfe: 0, mitZeilen: 0, vorschlaege: [] }); break; }
+    await nav.click(); await page.waitForTimeout(2500);
+  }
   const kw = await page.evaluate(() => (document.querySelector(".conf-pill") || {}).innerText || "");
   const knoepfe = page.locator("button", { hasText: "Bedarf aus der Historie" });
   const n = await knoepfe.count();
