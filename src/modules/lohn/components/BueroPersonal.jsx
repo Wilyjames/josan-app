@@ -95,7 +95,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
       if (!geaendert(f)) continue;
       if (f === "datevPersonalnr" && !pnr) continue;
       if (f === "email" && (ausProfil || !mail)) continue;
-      if (f === "name" && ausProfil) continue;
+      // R354 (Inhaber 28.10) : der Name geht auch bei Profil-Zeilen mit — er korrigiert die Fiche, nie das Profil.
       out[f] = form[f];
     }
     return out;
@@ -187,9 +187,9 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
 
         {offen && <div className="ln-panel no-print" style={{ marginTop: 12 }} data-anker="lohn.buero-personal.form">
           <div className="ln-panel-t">{offen === "neu" ? tt("Neuer Büro-Mitarbeiter") : `${tt("Büro-Mitarbeiter bearbeiten")} · ${form.name}`}</div>
-          {ausProfil && !fiche && <div className="hint">{tt("Name, E-Mail und Rolle kommen aus dem Konto. Die Fiche entsteht beim ersten Speichern.")}</div>}
+          {ausProfil && !fiche && <div className="hint">{tt("E-Mail und Rolle kommen aus dem Konto, der Name ist korrigierbar (nur in der Büro-Fiche). Die Fiche entsteht beim ersten Speichern.")}</div>}
           <div className="fgrid" style={{ marginTop: 8 }}>
-            <label>{tt("Name")} *<input className="inp" value={form.name} disabled={ficheGesperrt || ausProfil} onChange={set("name")} /></label>
+            <label>{tt("Name")} *<input className="inp" value={form.name} disabled={ficheGesperrt} title={tt("Pflichtfeld — eine Person entfernen heißt löschen, nicht den Namen leeren.")} onChange={set("name")} />{zeile && zeile.profil && zeile.profil.name && <span className="fns">{tt("Name im Profil:")} {zeile.profil.name}</span>}</label>
             <label>{tt("Funktion im Büro")}<input className="inp" list="bp-funktionen" value={form.bueroFunktion} disabled={ficheGesperrt} onChange={set("bueroFunktion")} /></label>
             <datalist id="bp-funktionen">{[...new Set([...(zeile && zeile.profil ? [DROLE_LABEL[zeile.profil.drole] || zeile.profil.drole] : []), ...FUNKTIONS_VORSCHLAEGE])].map((f) => <option key={f} value={f} />)}</datalist>
             <label>{tt("E-Mail")}<input className="inp" type="email" value={form.email} disabled={ficheGesperrt || ausProfil || !mail}
