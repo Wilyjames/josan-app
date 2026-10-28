@@ -59,6 +59,9 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
   const planSignatur = useMemo(() => JSON.stringify(tagEintraege), [tagEintraege]);
   useEffect(() => {
     if (!datum || !weeks.length || !fahrzeuge.length) return;
+    // R3.4 (28.10.2026) — benannte Ausnahme `fg_aktualitaet` (Koordinator) : nur mit Schreibrecht ;
+    // die Porte schreibt nur bei erkannter Änderung (`geaendert`) und ist idempotent.
+    if (!darfSchreiben("fahrgemeinschaft", drole, schreibRechte)) return;
     fahrgemeinschaftenRepository.aktualitaetPruefen({ datum,
       eintraege: tagEintraege, fahrzeuge, sperreFn: fahrzeugNutzungssperre,
       fuehrerscheine }, "System")

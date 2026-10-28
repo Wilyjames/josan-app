@@ -50,13 +50,13 @@ describe("R3.3 P2 · read_from et kv_spiegel en une lecture", () => {
   it("② production : lohn/verwaltung se taisent ; Staging : comme avant", async () => {
     faux.zeilen = [{ key: "read_from", value: { lohn: "tables" } }, { key: "kv_spiegel", value: { lohnsaetze: "an", stammdaten: "an" } }];
     let { reg } = await frisch();
-    expect(["lohn", "verwaltung", "planung"].map(reg.abgleichBeimLesen)).toEqual([false, false, true]);
+    expect(["lohn", "verwaltung", "planung"].map(reg.abgleichBeimLesen)).toEqual([false, false, false]);   // R3.4 : planung coupé, aucune lecture n écrit
     faux.zeilen = [{ key: "read_from", value: { lohn: "tables" } }, { key: "kv_spiegel", value: { lohnsaetze: "aus" } }];
     ({ reg } = await frisch());
-    expect(["lohn", "verwaltung", "planung"].map(reg.abgleichBeimLesen)).toEqual([true, true, true]);
+    expect(["lohn", "verwaltung", "planung"].map(reg.abgleichBeimLesen)).toEqual([true, true, false]);
     faux.zeilen = [{ key: "read_from", value: { lohn: "tables" } }];
     ({ reg } = await frisch());
-    expect(["lohn", "verwaltung", "planung"].map(reg.abgleichBeimLesen)).toEqual([true, true, true]);
+    expect(["lohn", "verwaltung", "planung"].map(reg.abgleichBeimLesen)).toEqual([true, true, false]);
   });
 
   it("③ lecture en erreur : 'kv', rapprochement d'aujourd'hui", async () => {

@@ -230,6 +230,13 @@ export function matrixAusDemCode(root) {
   // Les methodes EXCLUES de leur porte qui ecrivent : leur cle n'entre pas
   // dans la matrice (voir le bloc en bas de ce fichier).
   const ausnahmen = new Map();
+  // R3.4 (28.10.2026, ohne Geste) — `confGeladen`/`conf2Geladen` (App.jsx) schrieben die
+  // normalisierte Karte BEIM LADEN, ohne Garde : das machte state:conf/conf2 zu Ausnahmen.
+  // Die Lade-Schreibung ist weg ; die Server-Matrix bleibt unverändert (Auftrag : keine
+  // Rechte ändern). Ob conf/conf2 in die Matrix gehen, ist ein Rechte-Entscheid → 3.5.
+  for (const k of ["state:conf", "state:conf2"]) {
+    ausnahmen.set(k, new Set(["src/legacy/App.jsx · confGeladen/conf2Geladen (R3.4 : Lade-Schreibung entfernt, Matrix unverändert, Entscheid 3.5)"]));
+  }
 
   for (const f of dateien) {
     const t2 = quelle.get(f);

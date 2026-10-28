@@ -264,7 +264,7 @@ import { useWoerterbuch, useBilanzWochen, useDossiers } from "../modules/smart/h
 import { BILANZ_PROFILE } from "../modules/smart/bilanzRepository.js";
 import BilanzWoche from "../modules/smart/components/BilanzWoche.jsx";
 import JosanTiroir from "../modules/smart/components/JosanTiroir.jsx";
-import { wochenbildFaellig } from "../lib/smart/bilanzWoche.js";
+import { wochenbildFaellig, wocheVon } from "../lib/smart/bilanzWoche.js";
 import { josanZahlHier, tiroirKontext } from "../lib/smart/tiroir.js";
 import { planZuruecknehmenTuer } from "../lib/assistent/planZurueck.js";
 // Wortlaut 454 (08.10.2026) : le système des dossiers. Le registre (magasin,
@@ -603,7 +603,7 @@ import { FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelW
 // F1 (28.09.2026) — `nachDuplikationReindexieren` : la duplication réindexe
 // enfin, comme la suppression le fait depuis toujours. La fonction est PURE :
 // cet écran lui passe ce qu'il a lu, elle rend ce qu'il doit écrire.
-import { baustellenLoeschplan, baustelleSidecarsLoeschen, nachDuplikationReindexieren,
+import { baustellenLoeschplan, baustellenLoeschplanAlle, baustelleSidecarsLoeschen, nachDuplikationReindexieren,
   DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER, nachZeilenLoeschungReindexieren } from "../lib/baustelleCascade.js";
 import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel } from "../lib/vertrag.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
@@ -1133,10 +1133,10 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   // ============================================================
   const[durchfuehrung,setDurchfuehrungState]=useState(null);
   const[conf2,setConf2State]=useState(null);
-  const confGeladen=(v)=>{const n=schluesselKarteNormalisieren(v);if(n!==v)sSet("state:conf",n);setConfS(n);return n;};
-  const waGeladen=(v)=>{const n=schluesselKarteNormalisieren(v);if(n!==v)sSet("state:wa",n);setWaStateS(n);return n;};
-  const conf2Geladen=(v)=>{const n=schluesselKarteNormalisieren(v);if(n!==v)sSet("state:conf2",n);setConf2State(n);return n;};
-  const dfGeladen=(v)=>{const n=schluesselKarteNormalisieren(v);if(n!==v)sSet("state:durchfuehrung",n);setDurchfuehrung(n);setDurchfuehrungState(n);return n;};
+  const confGeladen=(v)=>{const n=schluesselKarteNormalisieren(v);setConfS(n);return n;};   // R3.4 (27.10.2026) : les quatre cartes se normalisent EN MÉMOIRE au chargement — plus de ré-écriture au chargement (banc Wächter : PATCH state:conf à chaque boot, MA compris) ; la clé normalisée part avec le prochain geste
+  const waGeladen=(v)=>{const n=schluesselKarteNormalisieren(v);setWaStateS(n);return n;};
+  const conf2Geladen=(v)=>{const n=schluesselKarteNormalisieren(v);setConf2State(n);return n;};
+  const dfGeladen=(v)=>{const n=schluesselKarteNormalisieren(v);setDurchfuehrung(n);setDurchfuehrungState(n);return n;};
   const[waState,setWaStateS]=useState({});
   const[msgs,setMsgsS]=useState([]);
   const[lohn,setLohnS]=useState([]);
@@ -4011,7 +4011,7 @@ function Dispo(props){
     const e=dispoEintragFaellig({email:props.account.email,drole,
       dispoProfiles:props.dispoProfiles,zuletzt:ref?ref.current:null});
     if(ref)ref.current=drole;
-    if(e.schreiben)props.setDispoProfiles({...(props.dispoProfiles||{}),[e.schluessel]:e.eintrag});
+    void e;/* R3.4 (27.10.2026, coordination) : l'entrée naît AU SERVEUR (trigger profiles, 20261029165000) — l'ouverture n'écrit plus (Prod 3.3 lesend : 137 ×). L'urteil reste lu pour dpEintragRef. */
   },[props.account?.email,drole,props.dispoProfiles]);
   // 02.09.2026 — décision de Wilfrid, les 245 : UN PROFIL QUE LA MATRICE NE
   // CONNAÎT PAS NE REÇOIT PAS LE TROUSSEAU DE L'ADMINISTRATOR. La ligne disait
@@ -4610,11 +4610,11 @@ function Dispo(props){
     if(!bilanzSichtbar||!Array.isArray(bilanzW.wochen)||!Array.isArray(bilanzFile))return;
     const jetztIso=new Date().toISOString();
     if(!wochenbildFaellig(bilanzW.wochen,{file:bilanzFile,jetzt:jetztIso}))return;
-    const schluessel=jetztIso.slice(0,10)+drole;
+    const schluessel=(wocheVon(jetztIso)||{}).woche||jetztIso.slice(0,10);
     if(bilanzGefragt.current===schluessel)return;
     bilanzGefragt.current=schluessel;
     bilanzW.vormerken({file:bilanzFile,jetzt:jetztIso,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole,rolle:drole})
-      .catch(()=>{bilanzGefragt.current="";});
+      .catch(()=>{/* R3.4 (27.10.2026) : UN essai par semaine civile et par page, même raté (benannte Ausnahme `wochenbild`, Koordinator 28.10) — l'ancien « on réessaie » redemandait la photo à chaque rendu (banc Wächter : 3 POST state:smart-bilanz refusés au boot) */});
   },[bilanzSichtbar,bilanzW,bilanzFile,drole]);
   // LE TIROIR DE JOSAN (concept V2 §2.1) : ouvert sur l'écran courant.
   const[josanTiroir,setJosanTiroir]=useState(false);
@@ -8640,14 +8640,14 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const zeileBis=nurZeile?((zeilenBilden(week).find(L=>L.kaesten.some(k=>k.bi===bi))||{kaesten:[{bi}]}).kaesten.map(k=>k.bi)):[];
     const plan=nurZeile
       ?baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,bis:zeileBis})
-      :baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,baustelle:originalTitel});const zuMonat=await planMonatsStopp(data.weeks,plan.refs);if(zuMonat){toast(zuMonat,"err");return;}
+      :await baustellenLoeschplanAlle(data.weeks,{weekTag:week.tag,bi,baustelle:originalTitel});if(plan.stopp){toast(plan.stopp,"err");return;}const zuMonat=await planMonatsStopp(plan.quellWochen,plan.refs);if(zuMonat){toast(zuMonat,"err");return;}
     // Cascade sur toute l'application, réparable seulement par un backup.
     if(nurZeile){
       if(!await frage({titel:tt("Diese Zeile wirklich löschen?"),text:`${titel} · ${weekLabel(week)}`,
         details:`${plan.refs.length} ${tt("Baustellenkasten")} · ${tt("nur diese Woche")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen\n\n${tt("Die Baustelle bleibt in den anderen Wochen bestehen.")}\n${tt("Dieser Schritt ist unwiderruflich.")}`,
         wort:tt("LÖSCHEN"),okLabel:tt("OK, Zeile löschen")}))return;
     }else if(!await frage({titel:tt("Baustelle wirklich vollständig löschen?"),text:titel,
-      details:`${plan.refs.length} ${tt("Baustellenkasten")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen\n\n${tt("Diese Löschung betrifft die ganze Anwendung und kann nur über ein Backup wiederhergestellt werden.")}\n${tt("Dieser Schritt ist unwiderruflich.")}\n${tt("Klassierte Dokumente werden nicht gelöscht: sie werden archiviert und bleiben im Datencenter lesbar.")}`,
+      details:`${plan.refs.length} ${tt("Baustellenkasten")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen${plan.zaehlung||""}\n\n${tt("Diese Löschung betrifft die ganze Anwendung und kann nur über ein Backup wiederhergestellt werden.")}\n${tt("Dieser Schritt ist unwiderruflich.")}\n${tt("Klassierte Dokumente werden nicht gelöscht: sie werden archiviert und bleiben im Datencenter lesbar.")}`,
       wort:tt("LÖSCHEN"),okLabel:tt("OK, löschen")}))return;
     // Le mot est écrit, la maison part : le verrou s'arme AVANT le premier
     // `await`, et l'écran le dit (bord (1) du récit : après un « Abbrechen »,
@@ -8660,7 +8660,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // remplaçant, lui, se présentait devant un chantier effacé.
     // Un identifiant PAR PERSONNE, jamais un nom qui peut en désigner deux.
     const maZiele=new Map();
-    plan.refs.forEach((r)=>{const w=data.weeks.find(x=>x.tag===r.weekTag);const b=w&&w.blocks[r.bi];
+    plan.refs.forEach((r)=>{const w=plan.quellWochen.find(x=>x.tag===r.weekTag);const b=w&&w.blocks[r.bi];
       (b&&b.pers||[]).forEach(p=>(p.perDay||[]).forEach(pd=>{
         const eff=effektivePerson(pd,data.stammdaten);
         if(eff.maId)maZiele.set(eff.maId,eff.name);}));});
@@ -19619,7 +19619,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
   useEffect(()=>{if(!fzDeepId)return;setTab("profil");
     try{const u=new URL(window.location.href);u.searchParams.delete("fz");window.history.replaceState({},"",u.pathname+u.search+u.hash);}catch{/* noop */}
   },[]);
-  const dispoUnread=msgs.filter(m=>m.maId===me?.id&&m.from==="dispo"&&!m.rm).length;
+  const dispoUnread=msgs.filter(m=>m.maId===me?.id&&m.from==="dispo"&&!m.rm).length+((me&&!nurLesen&&geburtstagHeute(me.geburtstag)&&!msgs.some(m=>m.id===("bday-"+me.id+"-"+new Date().getFullYear())))?1:0);
   // Badge « Mein Material » : matériel encore chez ce MA (à rapporter).
   const maMat=useMaterial();
   // décision 32 — la fonction de la Mappe se charge à la demande ; `null`
@@ -19766,17 +19766,17 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
   const bd=geburtstagHeute(me?.geburtstag);
   const bdId=(bd&&me)?("bday-"+me.id+"-"+new Date().getFullYear()):null;
   const bdNeu=!!bdId&&!(msgs||[]).some(m=>m.id===bdId);
-  // n°303 : le seul fait d'OUVRIR la vue empruntée un jour d'anniversaire
-  // déposait un message dans sa boîte. Même famille que le n°302 : une visite
-  // n'est pas un geste. Le vœu n'est pas perdu — il naîtra quand LUI ouvrira
-  // son app (la garde `msgs.some(idb)` le rend idempotent).
-  useEffect(()=>{if(!bdNeu||!me||nurLesen)return;
-    const idb=bdId;
-    if(!idb)return;
-    setMsgs(p=>{const a=p||[];if(a.some(m=>m.id===idb))return a;return[...a,{id:idb,maId:me.id,name:me.name,from:"dispo",von:"Josan-Bahnbetrieb",topic:"allgemein",
+  // R3.4 (27.10.2026, coordination) : le vœu ne s'écrit plus À L'OUVERTURE (banc Wächter :
+  // 468 PATCH state:msgs un jour d'anniversaire, rejoués à chaque relecture tant que
+  // l'écriture tombait). Il s'AFFICHE (msgsSicht) et naît au premier geste sur la boîte
+  // (setMsgsSicht ; garde DANS l'écriture : une seule fois). Vue empruntée : ni l'un ni l'autre (n°303).
+  const idb=(bdNeu&&me&&!nurLesen)?bdId:null;
+  const bdMsg=idb?{id:idb,maId:me.id,name:me.name,from:"dispo",von:"Josan-Bahnbetrieb",topic:"allgemein",
       text:"🎂 "+tt("Herzlichen Glückwunsch zum Geburtstag! Das ganze Josan-Team wünscht dir alles Gute, Gesundheit und einen wunderbaren Tag.")+" 🎉",
-      ts:new Date().toISOString(),rd:false,rm:false}];});
-  },[bdNeu,bdId,me?.id,nurLesen]);
+      ts:new Date(new Date().toDateString()).toISOString(),rd:false,rm:false}:null;
+  const msgsSicht=bdMsg?[...(msgs||[]),bdMsg]:msgs;
+  const setMsgsSicht=(v)=>setMsgs(p=>{const a=p||[];const b=(!bdMsg||a.some(m=>m.id===idb))?a:[...a,bdMsg];return typeof v==="function"?v(b):v;});
+  // (msgsSicht/setMsgsSicht : MaPlan et MaChat ci-dessous ; le compteur `dispoUnread` compte le vœu affiché.)
   return(<div className="maapp">
     {/* CLAUSE 395 — ET LE MITARBEITER D'ABORD. Le garde posé dans le pied du
         tiroir ne couvre que les profils de bureau : cet écran-ci n'a pas ce
@@ -20004,12 +20004,12 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
       {tab==="heute"&&!maDokId&&<MaGrosseWarnung data={data} name={name} me={me}/>}
       {tab==="plan"&&<MaGrosseWarnung data={data} name={name} me={me}/>}
       {tab==="plan"&&<MaPlan wocheFreigegeben={schichtFreigegeben({tag:week&&week.tag,monday:week&&week.monday,name,waState})} data={data} name={name} wi={wi} setWi={setWi} week={week} me={me}
-        hinweise={hinweise} conf={conf} setConf={setConf} abs={abs} toast={toast} msgs={msgs} setMsgs={setMsgs}
+        hinweise={hinweise} conf={conf} setConf={setConf} abs={abs} toast={toast} msgs={msgsSicht} setMsgs={setMsgsSicht}
         lnState={lnState} setLnState={setLnState} ist={ist} setIst={setIst} psaq={psaq} setPsaq={setPsaq}
         anwesen={anwesen} setAnwesen={setAnwesen} mutiereAnwesen={mutiereAnwesen} schichtZiel={schichtZiel} nurLesen={nurLesen}
         antraege={antraege} durchfuehrung={durchfuehrung} conf2={conf2} befund={befund}/>}
       {tab==="stunden"&&<MaStunden data={data} name={name} befund={befund}/>}
-      {tab==="chat"&&<MaChat data={data} name={name} me={me} msgs={msgs} setMsgs={setMsgs} toast={toast} viewAs={viewAs} nurLesen={nurLesen}/>}
+      {tab==="chat"&&<MaChat data={data} name={name} me={me} msgs={msgsSicht} setMsgs={setMsgsSicht} toast={toast} viewAs={viewAs} nurLesen={nurLesen}/>}
       {/* 12.09.2026 — LE LIVRE DU SALARIÉ N'EST PLUS CHEZ LE SALARIÉ.
           Deux ordres de Wilfrid le même jour. D'abord « Mein Buch ne doit pas
           être dans la nav pour les Mitarbeiter, c'est trop serré ; intègre ce

@@ -94,13 +94,13 @@ describe("R3.3 P2 · le rapprochement à la lecture suit app_config.kv_spiegel",
 
   it("③ un miroir à la fois ; planung n'a pas de miroir déclaré et ne bouge pas", async () => {
     spiegelStandSetzen({ lohnsaetze: "an" });
-    expect([abgleichBeimLesen("lohn"), abgleichBeimLesen("verwaltung"), abgleichBeimLesen("planung")]).toEqual([false, true, true]);
+    expect([abgleichBeimLesen("lohn"), abgleichBeimLesen("verwaltung"), abgleichBeimLesen("planung")]).toEqual([false, true, false]);   // R3.4 : planung coupé au registre
     await stammdatenLesen();
     expect(rpcs("lohnsatz_schreiben")).toHaveLength(0);
     expect(rpcs("stammdaten_fiche_schreiben")).toHaveLength(1);
     spiegelStandSetzen({ stammdaten: "an", lohnsaetze: true, planung: "an" });
     expect([abgleichBeimLesen("lohn"), abgleichBeimLesen("verwaltung"), abgleichBeimLesen("planung")],
-      "seule la valeur \"an\" compte, comme kv_spiegel_an()").toEqual([true, false, true]);
+      "seule la valeur \"an\" compte, comme kv_spiegel_an()").toEqual([true, false, false]);
   });
 
   it("④ registerPruefen : coupé avec écrivain KV = incohérent seulement si la copie serveur est coupée", () => {

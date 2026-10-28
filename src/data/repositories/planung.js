@@ -1311,3 +1311,30 @@ export function planGeschriebenAbonnieren(f) {
   _planGeschriebenHoerer.add(f);
   return () => { _planGeschriebenHoerer.delete(f); };
 }
+
+// ============================================================
+//  R3.4 · 27.10.2026 — LA SEMAINE REJOUÉE DE LA FILE REJOINT LES TABLES.
+//  Le rapprochement « le KV gagne » ne tourne plus à la LECTURE (quellenRegister,
+//  planung.abgleichBeimLesen : une vue qui s'ouvre n'écrit rien, et une
+//  Baustelle supprimée des tables ne revient plus par une copie KV oubliée).
+//  Le seul écrivain de l'app qui ne pose que le KV est le dépôt du dernier
+//  souffle (`vormerkenWeek`) : quand la file le renvoie, la semaine part ici
+//  aux tables — seulement si elle en diffère, jamais une copie plus pauvre
+//  (KASTEN-01). C'est le geste de la personne qui arrive, pas une réparation.
+// ============================================================
+import { aufRejeu } from "../../lib/storage.js";
+export async function rejeuInDieTabellen(key, json) {
+  const k = String(key || "");
+  if (!k.startsWith("plan:week:")) return false;
+  if ((await planungBackendBereit()) !== "tables") return false;
+  const tag = k.slice("plan:week:".length);
+  let woche;
+  try { woche = unpackWeek(typeof json === "string" ? JSON.parse(json) : json); } catch { return false; }
+  if (!woche) return false;
+  const w = await tabellenLesen(tag);
+  if (w && (gleichwertig(ohneStand(w), ohneStand(woche)) || kvKopieIstAermer(tag, w, woche))) return false;
+  const gespeichert = await tabellenSchreiben(tag, woche);
+  basisMerken(tag, gespeichert, { vomServer: true });
+  return true;
+}
+aufRejeu(rejeuInDieTabellen);

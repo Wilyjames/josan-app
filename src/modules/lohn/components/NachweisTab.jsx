@@ -427,7 +427,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                     const x = n.lohnkosten.kategorien[z.id];
                     return (<tr key={z.id}><td data-lbl={tt("Funktion")}>{z.kuerzel}</td>
                       <td className="r tnum" data-lbl={tt("Total (h)")}>{fh(x.stunden)}</td><td className="r tnum" data-lbl={tt("Menge (€)")}>{x.bezahlt ? euro(x.satz) : "—"}</td>
-                      <td className="r tnum" data-lbl={tt("Summe")}>{x.bezahlt ? euro(x.summe) : "—"}</td></tr>);
+                      <td className="r tnum" data-lbl={tt("Summe")} title={x.bezahlt && x.summe ? euro(x.summe) : undefined}>{x.bezahlt && x.summe ? tt("im Grundlohn") : "—"}</td></tr>);   /* ÉCRAN G1 : l'euro est déjà dans la ligne Grundlohn */
                   })}
                   {["uez", "nz", "sz", "fz"].map((k) => {
                     const x = n.lohnkosten.zuschlaege[k];

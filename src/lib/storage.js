@@ -1217,7 +1217,7 @@ export async function ausstandWiederherstellen(key,akteur){
  *  conditionnel : l'entree ne part que si elle porte encore la meme valeur.
  *  Sans argument, le comportement d'avant (pour les appelants qui retirent une
  *  entree quelle qu'elle soit). */
-function ausstandErledigt(key,gesendetJson=undefined){
+const REJEU_HOERER=new Set();export function aufRejeu(f){REJEU_HOERER.add(f);return()=>REJEU_HOERER.delete(f);}function rejeuMelden(key,json){for(const f of[...REJEU_HOERER]){try{Promise.resolve(f(key,json)).catch((e)=>console.warn("[storage] rejeu",key,e));}catch(e){console.warn("[storage] rejeu",key,e);}}}function ausstandErledigt(key,gesendetJson=undefined){   // R3.4 (27.10.2026) : aufRejeu, à gauche sur cette ligne (storage.js est cité par numéro de ligne)
   const o=ausstandLesen();
   if(!o[key])return;
   if(gesendetJson!==undefined&&o[key].json!==gesendetJson)return;
@@ -1411,7 +1411,7 @@ async function ausstandSendenIntern(){
       sitzungWiederDa();       // ce chemin ne passe PAS par sSet : sans ceci, une
                                // file repartie laissait le garde armé, et la mort
                                // SUIVANTE ne se serait plus dite (trouvé au banc).
-      ausstandErledigt(key,gesendetJson);
+      ausstandErledigt(key,gesendetJson);rejeuMelden(key,gesendetJson);   // R3.4 : ce qui repart de la file se dit (planung : la semaine rejouée rejoint les tables, sans lecture qui répare)
       gesendet++;
     }catch(e){
       // n°339 — marteler une session morte ne renvoie rien : chaque clé
@@ -2291,7 +2291,7 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
   spiegelStandMerken(key,versionen.get(key));
   nachKollision.delete(key);MEM[key]=wert;spiegel(key,json);
   sitzungWiederDa();
-  ausstandErledigt(key,eintrag.json);basisVergessen(key);
+  ausstandErledigt(key,eintrag.json);basisVergessen(key);if(!h.durch)rejeuMelden(key,json);
   meldeSchreiben(key);
   if(!imVerlauf)spurOhneWarten(zeile);   // le Verlauf ne retient plus la file (essai réel du 22.10)
   return"gesendet";

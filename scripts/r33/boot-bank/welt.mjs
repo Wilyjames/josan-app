@@ -63,7 +63,7 @@ export const LESETUER_STAGING = Object.freeze(("akten antraege bareme chat dispo
   "notifstatus personalakte praesenz psaq qualis rechnreg rechnungzuordnung route sonstige_antraege " +
   "unterkunft_entscheidungen verf wa warueck").split(" "));
 
-export async function weltBauen({ groessen = {}, log = () => {}, lesetuer = null, ma = 0 } = {}) {
+export async function weltBauen({ groessen = {}, log = () => {}, lesetuer = null, ma = 0, prodLage = false } = {}) {
   const t0 = performance.now();
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(SUPABASE_DEKOR);
@@ -127,7 +127,22 @@ export async function weltBauen({ groessen = {}, log = () => {}, lesetuer = null
   // d'une rôle ne s'y inscrit pas (dispoEintragFaellig « neu ») — l'état durable se mesure.
   const dp = { ...((d.demoStates || {}).dispoprofiles || {}) };
   for (const k of KONTEN) if (k.role === "disposition") dp[k.email.toLowerCase()] = { ...(dp[k.email.toLowerCase()] || {}), email: k.email, drole: k.drole };
+  // R3.4 · --prod-lage (Wächter) : deux faits mesurés au rundgang lesend de Prod 3.3,
+  // pour que la bank rougisse sur eux. ① un compte sans entrée d'annuaire (lohn) ;
+  // ② la semaine courante porte dans le KV une Baustelle que les tables n'ont plus
+  // (Karlsruhe, 27.10 : la copie KV oubliée par la cascade). ERFUNDEN.
+  if (prodLage) delete dp["p-rolle-lohn@bank.test"];
   await kv("state:dispoprofiles", dp);
+  if (prodLage) {
+    const tag = tags[15];
+    const w = JSON.parse((await db.query("select value from public.app_state where key = $1", ["plan:week:" + tag])).rows[0].value);
+    const extra = JSON.parse(JSON.stringify(w.blocks[0])); extra.t = ["( R34 ) Nur im KV", "", "", "", "", "", ""];
+    await kv("plan:week:" + tag, { ...w, blocks: [...w.blocks, extra] });
+    // ③ (28.10.2026, ECRAN-TEST (4)) : la cloche comme en Prod — read_from.notifications =
+    // tables, l'émission passe par `glocke_senden` (sinon la bank ne voyait que state:notifv2).
+    await db.query(`update public.app_config set value = value || '{"notifications":"tables"}'::jsonb where key = 'read_from'`);
+    log(`prod-lage: lohn ohne Verzeichniseintrag; ${tag}: Baustelle nur im KV; notifications = tables`);
+  }
   await kv("state:dokumente", dokumente());
   await kv("state:msgs", Array.from({ length: 160 }, (_, i) => ({ id: `m-${i}`, von: `ma-${i % 9}`, an: "dispo", text: fueller(360), ts: "2026-10-27T08:00:00Z" })));
   for (let i = 0; i < 85; i++) await kv(`geo:perf-${i}`, { lat: 49.4, lon: 8.6 });

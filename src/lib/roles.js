@@ -140,17 +140,17 @@ export function vornameVon(name){return String(name||"").trim().split(/\s+/)[0]|
 //  à nous de la corriger dans son dos, à son insu, en boucle.
 //
 //  `zuletzt` = le drole que cette session a déjà établi (null quand la
-//  session est neuve). L'ABSENCE de fiche, elle, s'écrit dans tous les cas et
-//  passe avant tout le reste : c'est la raison d'être de l'auto-inscription —
-//  chaque accès apparaît pour la messagerie & le Showroom, même sans être
-//  Master — et c'est aussi ce qui rattrape une inscription refusée.
+//  session est neuve). L'ABSENCE de fiche passe avant tout le reste (raison
+//  d'être de l'auto-inscription : messagerie & Showroom, même sans Master),
+//  mais UNE fois par session — R3.4 : refusée, elle repartait à chaque vue
+//  (Prod 3.3 lesend : 137 ×) ; elle se rattrape à la session suivante.
 // ============================================================
 export function dispoEintragFaellig({email,drole,dispoProfiles,zuletzt}={}){
   const em=emLow(email);
   if(!em)return{schreiben:false,grund:null,schluessel:"",eintrag:null};
   const cur=(dispoProfiles||{})[em];
   const eintrag={...(cur||{}),email,drole};
-  if(!cur)return{schreiben:true,grund:"neu",schluessel:em,eintrag};
+  if(!cur)return zuletzt===drole?{schreiben:false,grund:"versucht",schluessel:em,eintrag}:{schreiben:true,grund:"neu",schluessel:em,eintrag};
   if(cur.drole===drole)return{schreiben:false,grund:null,schluessel:em,eintrag};
   if(zuletzt===drole)return{schreiben:false,grund:"fremde_sitzung",schluessel:em,eintrag};
   return{schreiben:true,grund:"rollenwechsel",schluessel:em,eintrag};}
