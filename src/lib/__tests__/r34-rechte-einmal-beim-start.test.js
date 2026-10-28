@@ -14,7 +14,7 @@ const flush = async () => { for (let i = 0; i < 10; i++) await Promise.resolve()
 function faux(session = { user: { id: "u1" } }) {
   const f = { lesungen: 0, authCb: null, rtCb: null, sitzung: session };
   f.supabase = {
-    from: () => ({ select: () => ({ order: () => ({ order: () => ({ range: async () => { f.lesungen++; await flush(); return { data: [{ rolle: "disposition", permission: "x.y" }], error: null }; } }) }) }) }),
+    from: () => ({ select: () => ({ order: () => ({ order: () => ({ range: async (ab) => { if (ab === 0) f.lesungen++; /* R3.4 · 28.10.2026 (perf login) : les pages partent par deux — une lecture = la page 0 */ await flush(); return { data: [{ rolle: "disposition", permission: "x.y" }], error: null }; } }) }) }) }),
     auth: {
       onAuthStateChange: (cb) => { f.authCb = cb; },
       getSession: async () => ({ data: { session: f.sitzung } }),

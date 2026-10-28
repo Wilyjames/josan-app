@@ -93,9 +93,11 @@ export function istLadeSchreiben({ key, gestartetUm, jetzt, ersteGeste }) {
 let fenster = null;
 export function bewaffneLadewache(dokument = (typeof document !== "undefined" ? document : null)) {
   try {
-    fenster = { gestartetUm: Date.now(), ersteGeste: false };
+    fenster = { gestartetUm: Date.now(), ersteGeste: false, aufGeste: dokument ? [] : null };
     if (dokument) {
-      const geste = () => { if (fenster) fenster.ersteGeste = true; };
+      // R3.4 (28.10.2026, Perf : MA ~12 s, POST state:sentinelle sans geste) : le témoin d'une
+      // écriture au chargement NE S'ÉCRIT PAS lui-même au chargement — il attend le premier geste.
+      const geste = () => { if (fenster) { fenster.ersteGeste = true; const l = fenster.aufGeste.splice(0); for (const k of l) konstatiere(...k); } };
       dokument.addEventListener("pointerdown", geste, { once: true, capture: true });
       dokument.addEventListener("keydown", geste, { once: true, capture: true });
     }
@@ -110,9 +112,11 @@ export function beobachteSchreiben(key) {
   try {
     if (!fenster) return;
     if (!istLadeSchreiben({ key, gestartetUm: fenster.gestartetUm, jetzt: Date.now(), ersteGeste: fenster.ersteGeste })) return;
-    konstatiere("schreiben_beim_laden", String(key), {
+    const k = ["schreiben_beim_laden", String(key), {
       was: "une écriture de base est partie avant le premier geste de l'utilisateur (famille i)",
-    });
+    }];
+    if (Array.isArray(fenster.aufGeste) && !fenster.aufGeste.some((x) => x[1] === k[1])) fenster.aufGeste.push(k);
+    else if (!Array.isArray(fenster.aufGeste)) konstatiere(...k);
   } catch { /* témoin */ }
 }
 

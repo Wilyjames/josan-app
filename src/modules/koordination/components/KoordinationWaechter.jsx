@@ -39,7 +39,7 @@ import { eskalationsFaelligeAufgaben, aufgabePoseur, AUFGABE_ESKALATION_STUNDEN,
   naechsteEskalationsZeit } from "../logic.js";
 import { aufgabeEskalationNotifikationen, AUFGABE_ESKALATION_PRAEFIX,
   AUFGABE_ESKALATION_TYP } from "../../notifications/ereignisse.js";
-import { notificationsRepository } from "../../notifications/repository.js";
+import { notificationsRepository } from "../../notifications/repository.js"; import { istVerweigerung } from "../../notifications/waechterTor.js";
 
 export default function KoordinationWaechter({ stunden = AUFGABE_ESKALATION_STUNDEN }) {
   const ko = useKoordination();
@@ -107,7 +107,7 @@ export default function KoordinationWaechter({ stunden = AUFGABE_ESKALATION_STUN
       // On repose la signature a `null` : le prochain tour, sur le meme fait,
       // reessaie. (`null` et non `""` : une signature VIDE est un etat
       // legitime, voir plus haut.)
-      zuletzt.current = null;
+      if (!istVerweigerung(e)) zuletzt.current = null;   // R3.4 : un refus de droit ne se rejoue pas sans geste
       console.warn("[koordination] waechter", e);
     });
   }, [notifs, ko.gelesen]);

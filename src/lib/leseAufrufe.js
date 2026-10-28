@@ -1,0 +1,118 @@
+// ============================================================
+//  R3.4 · 27.10.2026 — WAS ALS POST LÄUFT UND DOCH NUR LIEST.
+//
+//  Der lesende Prod-Rundgang (16 Rollen, Prod 3.3) sperrt jeden Nicht-GET und
+//  zählt ihn als Schreibversuch. PostgREST ruft jede RPC per POST, die
+//  Edge-Funktionen ebenso: ohne Namen zählen Lesungen mit. Diese Liste ist
+//  die EINE Stelle, an der die Maison sagt, welcher POST nur liest. Die
+//  Wächter-Bank (scripts/r33/boot-bank/bank.mjs --waechter) liest sie; der
+//  Banc r34-lese-aufrufe-pglite.test.js prüft, dass jede genannte RPC im
+//  Schema STABLE oder IMMUTABLE ist — eine Schreib-RPC kann hier nicht
+//  hineinrutschen.
+//
+//  Die Hausregel für Namen bleibt: `*_lesen`, `*_lesbar`, `meine_*` sind
+//  Lese-RPCs. Aufgeführt wird nur, was dieser Regel nicht folgt.
+// ============================================================
+
+/** Lese-RPCs, deren Name die Hausregel nicht trägt. */
+export const LESE_RPCS = Object.freeze([
+  "app_speicher_statistik",     // Diagnose › Speicher
+  "app_state_praefix_marken",   // Plan, Unterkunft (Archiv-Marken, R3.2)
+  "verlauf_seite",
+  "glocke_meldungen",
+  "eigene_mitarbeiter_id",
+  "push_kette_bereit",
+  "baustelle_lohnmonate_gesperrt",   // Baustelle löschen: abgeschlossene Lohnmonate (R3.4 P2)
+  "baustelle_loeschen_vorschau",     // Baustelle löschen: Trockenlauf für den Dialog (R3.4 P4)
+  "dokumente_offene_pflicht_zaehlen",   // Perf (integration/r34): Zähler der offenen Pflicht-Dokumente, STABLE INVOKER
+]);
+
+/** Lese-Türen, die im Schema VOLATILE sind, weil der Server beim Lesen ein
+ *  eigenes Protokoll führt — keine Daten der App ändern sich. Der Banc
+ *  verlangt, dass diese Liste genau die volatilen Leser der App nennt. */
+export const VOLATILE_LESER = Object.freeze({
+  kv_tabellen_lesen: "protokolliert Abweichungen KV↔Tabelle in kv_lese_abweichungen (W4, 20261027110600)",
+});
+
+/** Edge-Funktionen: die Aktionen, die nur lesen. */
+export const LESE_FUNKTIONEN = Object.freeze({
+  "admin-accounts": Object.freeze(["list"]),
+});
+
+const HAUSREGEL = /(_lesen|_lesbar)$|^meine_/;
+
+/** Liest diese RPC nur? */
+export function istLeseRpc(name) {
+  const n = String(name || "");
+  return HAUSREGEL.test(n) || LESE_RPCS.includes(n);
+}
+
+/** Liest dieser Aufruf einer Edge-Funktion nur? `body` = der JSON-Körper. */
+export function istLeseFunktion(name, body) {
+  const aktionen = LESE_FUNKTIONEN[String(name || "")];
+  if (!aktionen) return false;
+  let b = body;
+  if (typeof b === "string") { try { b = JSON.parse(b); } catch { return false; } }
+  return !!(b && aktionen.includes(b.action));
+}
+
+// ============================================================
+//  BENANNTE AUSNAHMEN DER WÄCHTER-BANK (Koordinator, 27.10.2026). Kein Lesen,
+//  aber auch keine Schreibung ohne Geste im Sinn des Inhabers — und jede mit
+//  einer OBERGRENZE je Seitenladung. Alles darüber zählt als Schreibversuch.
+//   · cache_fuellung: technischer Geo-/Routen-Cache (lib/geo.js), höchstens
+//     ein POST je neuer Adresse (GEO_VERSUCHT) ;
+//   · kaskade_wiederaufnahme: eine offene Baustellen-Löschung, die eine Geste
+//     begonnen hat, wird höchstens einmal je Seite fortgesetzt
+//     (lib/kaskade-journal.js), und nur vor der ersten Ansicht ;
+//   · erststart: Einmal-Nachzüge einer frischen Welt, nur im Vorlauf ;
+//   · wochenbild: die Wochen-Momentaufnahme der Lage, je Kalenderwoche ;
+//   · lohnkosten_ablage: das Lohn-Aggregat der Periode, nur bei Änderung.
+//  Das Dispo-Verzeichnis ist KEINE Ausnahme: der Eintrag entsteht serverseitig
+//  (Trigger auf profiles, Migration 20261029165000), der Client schreibt ihn nicht.
+// ============================================================
+export const BENANNTE_AUSNAHMEN = Object.freeze([
+  Object.freeze({ name: "cache_fuellung", schluessel: /^(geo|route|geoadr):/, jeSchluessel: 1, nurBoot: false }),
+  Object.freeze({ name: "kaskade_wiederaufnahme",
+    schluessel: /^(state:kaskade_journal|state:baustelle_delete_audit|rpc\/(baustellen_loeschlauf_oeffnen|baustelle_tabellen_loeschen|baustellen_loeschlauf_schliessen|divergenz_setzen|divergenz_quelle_aufheben)(\[.*\])?)$/,
+    jeSchluessel: 1, nurBoot: true }),
+  // Koordinator (27.10.2026) : « Erststart » — les rattrapages uniques d'un monde NEUF (Brett →
+  // Anschläge, Lesungen, conf, Smart-Bilanz, Unterkunft-Entscheidungen, notifv2, naissance des
+  // documents du plan) et leurs traces. Ils ne tournent que si leur marque manque : le banc les
+  // lit au SEUL Vorlauf (session master, monde neuf) ; après lui — le monde de Prod, marques
+  // posées — chaque rôle doit rester à 0. Hors Vorlauf, cette exception ne couvre rien.
+  // R3.4 (28.10.2026) : + `state:verwaltung` (standardTypenSicherstellen, Dubletten, personalakteTrennen —
+  // marques de version) et `rpc/glocke_senden` (la PREMIÈRE émission d'un monde neuf : la table n'a pas
+  // encore la cloche ; après elle, `serverHatSchon` (glocke_unveraendert_lesen) ne renvoie rien — bank : 8 rôles à 0).
+  Object.freeze({ name: "erststart",
+    schluessel: /^(state:anschlaege|state:anschlag_lesungen|state:unterkunft_entscheidungen|state:notifv2|state:eventlog|state:eventlog_stand|state:verwaltung|rpc\/dokument_setzen\[state:dokumente\]|rpc\/glocke_senden)$/,
+    jeSchluessel: 12, nurVorlauf: true }),
+  // R3.4 — Koordinator 28.10.2026 BESTÄTIGT : la photo de la semaine (Wortlaut, App.jsx
+  // `bilanzGefragt`) naît à la première ouverture de la Lage dans la SEMAINE CIVILE, seulement
+  // pour les quatre profils du bilan qui ont le droit (`sonder.josan_bilanz`), seulement si la
+  // semaine n'a pas encore de photo (`wochenbildFaellig`). Un essai par page et semaine.
+  Object.freeze({ name: "wochenbild", schluessel: /^state:smart-bilanz$/, jeSchluessel: 1, nurBoot: false }),
+  // R3.4 — Koordinator 28.10.2026 (Option A, Inhaber R3.3 « dépôt d'ouverture ») : l'agrégat de
+  // paie de la période regardée (statistik/lohnkosten.js `lohnkostenAblegen`). Seulement avec
+  // `schreiben.lohnkosten_ablage` (torWache, sinon pas de requête), seulement s'il a CHANGÉ
+  // (`gleich`, et le hash `ABLAGE_VERSUCHT` : un essai par période, contenu et page).
+  Object.freeze({ name: "lohnkosten_ablage", schluessel: /^state:lohnkosten$/, jeSchluessel: 1, nurBoot: false }),
+  // R3.4 — Koordinator 28.10.2026 : la vérification d'actualité des FG confirmées à l'ouverture
+  // du reiter FG de la Dispo (FgVorschlaege.jsx, concept §14, Inhaber-Entscheid). Seulement avec
+  // `fahrgemeinschaft` en écriture, seulement si un problème est RÉELLEMENT constaté (`geaendert`),
+  // idempotente : une seconde ouverture n'écrit rien.
+  Object.freeze({ name: "fg_aktualitaet", schluessel: /^(state:fahrgemeinschaften|state:fahrgemeinschaft_probleme)$/, jeSchluessel: 1, nurBoot: false }),
+]);
+
+/** Die Ausnahme, unter die dieser Versuch fällt — oder `null`. `zaehler` = Map je Seitenladung. */
+export function benannteAusnahme(schluessel, { boot = false, vorlauf = false, zaehler = new Map() } = {}) {
+  const k = String(schluessel || "");
+  for (const a of BENANNTE_AUSNAHMEN) {
+    if (!a.schluessel.test(k) || (a.nurBoot && !boot) || (a.nurVorlauf && !vorlauf)) continue;
+    const n = (zaehler.get(a.name + "|" + k) || 0) + 1;
+    if (n > a.jeSchluessel) return null;
+    zaehler.set(a.name + "|" + k, n);
+    return a.name;
+  }
+  return null;
+}

@@ -301,7 +301,7 @@ function zeichneSeite(doc, autoTable, d) {
   const azkStart = lz.findIndex((z) => z.label === "AZK Auf");
   const panelBody = [
     ...lz.slice(0, azkStart).map((z) => [z.label, fh(z.total),
-      z.menge == null ? "" : eu(z.menge), z.summe == null ? "" : eu(z.summe)]),
+      z.menge == null ? "" : eu(z.menge), z.summe == null ? (z.imGrundlohn ? "im Grundlohn" : "") : eu(z.summe)]),   // ÉCRAN G1 : l'euro d'une catégorie payée est dans Grundlohn
     ["", "", "", ""], // la ligne vide du gabarit avant le bloc AZK
     ...lz.slice(azkStart).map((z) => [z.label, fh(z.total),
       z.menge == null ? "" : eu(z.menge), z.summe == null ? "" : eu(z.summe)]),

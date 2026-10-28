@@ -59,6 +59,7 @@ import { REGELN_STANDARD } from "../logic.js";
 import { baustellenAdresse } from "../../../lib/baustellen-adresse.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
+import { torWache } from "../../../lib/torwache.js";
 
 /** Le préfixe des cloches de ce veilleur : il émet ET il retire, et il ne
  *  touche qu'à ses propres avis (§11.1 de la maison). */
@@ -154,11 +155,15 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
     if (signatur === zuletzt.current) return;
     zuletzt.current = signatur;
 
+    // R3.4 (28.10.2026, Wächter ohne Vorlauf) : un profil SANS `unterkunft` (teamleiter, lohn …)
+    // ne tente ni inscription ni retrait — la porte refusait, et son refus écrivait une ligne
+    // `zugriff_verweigert` à chaque ouverture. Question SILENCIEUSE (`still`), sans trace.
+    const ohneRecht = !!torWache("unterkunft").still("kandidatHinzufuegen");
     (async () => {
       // ① LES INSCRIPTIONS. La porte refuse un doublon en levant : c'est son
       // droit, et ce refus n'est pas une panne. On le laisse passer en
       // silence, parce que l'autre onglet (ou le tour précédent) a raison.
-      for (const k of lauf.anlegen) {
+      for (const k of (ohneRecht ? [] : lauf.anlegen)) {
         const s = kandidatSchluessel(k);
         if (getan.current.has(s)) continue;
         getan.current.add(s);
@@ -166,7 +171,7 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
         catch { /* déjà inscrit, ou refusé par la porte : elle a le dernier mot */ }
       }
       // ② LES RETRAITS, et seulement les siens (la couche pure l'a déjà filtré).
-      for (const e of lauf.entfernen) {
+      for (const e of (ohneRecht ? [] : lauf.entfernen)) {
         const s = `weg:${e.id}`;
         if (getan.current.has(s)) continue;
         getan.current.add(s);
