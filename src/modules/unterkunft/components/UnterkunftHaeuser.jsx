@@ -165,6 +165,15 @@ export function UkFelder({ werte, setzen, baustellen, kmBerechnen, toast, id, ve
   );
 }
 
+// RETEST 3.5 · B2 (28.10) — `felderVon` (les champs corrigeables d'un
+// logement, tels qu'on les lui a saisis) vit désormais dans
+// anlegenMitVertrag.js, à côté de `aendernStart` : « Ändern » s'ouvre sur la
+// fiche ET, quand un bail vit, sur le loyer / von / bis du BAIL — ce que la
+// pastille de la carte affiche. Le verrou montrait 700 (la fiche, reste du
+// défaut U4″) quand le bail disait 650. Rien n'est réécrit : le patch saute
+// toujours ces champs. Ce bloc garde aussi les numéros de ligne cités par les
+// fichiers de jour du LAUF 4 (Gate Sweep) : aucun artefact n'est à refaire.
+
 const STATUS_FARBE = { Aktiv: "green", Voll: "blue", "Nicht verfügbar": "amber", Beendet: "red" };
 
 export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
