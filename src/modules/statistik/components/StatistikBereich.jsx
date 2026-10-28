@@ -23,7 +23,7 @@ import { projekteRepository, PROJEKTE_QK } from "../../projekte/repository.js";
 import { clean, euro, prozent } from "../../../lib/format.js";
 import { kostenZuordnen } from "../../../lib/befehle.metier.js";
 import { isoDay, dateLabel, berlinZeit } from "../../../lib/dates.js";
-import { allEinsaetze } from "../../../lib/woche.js";
+import { allEinsaetze } from "../../../lib/woche.js"; import { unterkunftBelegungenAufloesen } from "../sammler.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 // 26.10.2026 : `istGenehmigt`/`betragDerAnfrage` ne servaient qu'au second comptage des Besondere Fahrten (retiré, voir useRentabilitaet).
 import { kostenKategorieLabel } from "../../verwaltung/logic.js";
@@ -406,9 +406,9 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
     [data]
   );
   const liste = useMemo(() => kostenZuordnungListe({
-    kostenPositionen: st.alleKosten, decisions: st.zuordnungen,
+    kostenPositionen: unterkunftBelegungenAufloesen(st.alleKosten, allEinsaetze(data)), decisions: st.zuordnungen,   // R34 S3 : la même position que la Rentabilität
     einstellungen: st.einstellungen, baustellen,
-  }), [st.alleKosten, st.zuordnungen, st.einstellungen, baustellen]);
+  }), [st.alleKosten, st.zuordnungen, st.einstellungen, baustellen, data]);
   const offen = liste.filter((x) => x.status === "vorschlag");
   const erledigt = liste.filter((x) => x.status !== "vorschlag");
 
