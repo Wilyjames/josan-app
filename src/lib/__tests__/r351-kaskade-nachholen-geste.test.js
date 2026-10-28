@@ -67,4 +67,21 @@ describe("R3.5.1 · Kaskaden-Reprise erst mit Geste, einmal je Sitzung", () => {
     expect(def && def[1]).not.toMatch(/baustelleKaskadenWiederaufnehmen\(/);
     expect(quelle).toMatch(/addEventListener\("pointerdown", geste, true\)/);
   });
+
+  // 28.10.2026 — v10.ladewache-echter-geste ⑦ : un nouvel écouteur global sur le pointeur
+  // doit laisser le fond neutre (la Ladewache clique par un vrai geste).
+  it("⑥ fond neutre : l'écouteur lit le geste, ne l'arrête pas et ne lance rien sans reprise en attente", async () => {
+    const m = await laden(); const lauf = vi.fn(async () => []);
+    const ev = (isTrusted) => ({ isTrusted, preventDefault: vi.fn(), stopPropagation: vi.fn(), stopImmediatePropagation: vi.fn() });
+    const leer = ev(true); expect(m.kaskadenGeste(leer)).toBe(null);
+    m.kaskadenVormerken(lauf);
+    const skript = ev(false); expect(m.kaskadenGeste(skript)).toBe(null);
+    const echtEv = ev(true); await m.kaskadenGeste(echtEv);
+    for (const e of [leer, skript, echtEv]) { expect(e.preventDefault).not.toHaveBeenCalled(); expect(e.stopPropagation).not.toHaveBeenCalled(); expect(e.stopImmediatePropagation).not.toHaveBeenCalled(); }
+    expect(lauf).toHaveBeenCalledTimes(1);
+    const quelle = fs.readFileSync(new URL("../../components/OfflineLeiste.jsx", import.meta.url), "utf8");
+    expect(quelle).toMatch(/const geste = \(ev\) => \{ kaskadenGeste\(ev\); \};/);
+    const kern = fs.readFileSync(new URL("../kaskadeNachholen.js", import.meta.url), "utf8").replace(/\/\/.*$/gm, "");
+    expect(kern).not.toMatch(/preventDefault|stopPropagation|stopImmediatePropagation/);
+  });
 });
