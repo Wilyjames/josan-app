@@ -7,6 +7,10 @@
 //  Ablehnen (grund Pflicht).
 // ============================================================
 import { useState, useRef } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { fuhrparkRepository } from "../../fuhrpark/repository.js";
+import { queryClient } from "../../../data/queryClient.js";
+import { fahrerHinweise, hinweisNotiz } from "../fahrerHinweise.js";
 import { tt } from "../../../i18n.js";
 import { euro, clean, tsLabel } from "../../../lib/format.js";
 import { monthKey, berlinTag } from "../../../lib/dates.js";
@@ -65,9 +69,13 @@ function tuevHinweis(a, fahrzeuge) {
 function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = [], entfaellt = null,
   wiederOeffnen = null, korrigieren = null, darfRevidieren = false, darfEntscheiden = true,
   pruefung = null, schwelleProzent = null, schwelleBereit = true,
-  nachgefasst = null, onNachfassen = null, nachfassVerweigert = false }) {
+  nachgefasst = null, onNachfassen = null, nachfassVerweigert = false, fahrerDaten = null }) {
   const st = statusInfo(a.status);
   const offen = a.status === "eingereicht";
+  // R3.4 · F1 — darf er überhaupt fahren ? Avertir, ne pas bloquer : libérer
+  // malgré l'avertissement demande une courte note (`hinweisGrund`).
+  const hinweise = offen && fahrerDaten ? fahrerHinweise(a, { ...fahrerDaten, fahrzeuge }) : [];
+  const [hinweisGrund, setHinweisGrund] = useState("");
   // 04.09.2026 — LA CARTE TRANCHÉE N'AVAIT PLUS UN SEUL BOUTON (Wilfrid,
   // 02 h 40). `offen` commandait TOUT le bloc d'actions : un refus, une fois
   // posé, ne pouvait plus être ni relu ni repris, et le champ « Freigegeben »
@@ -122,9 +130,10 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
     if (!(b >= 0)) { toast && toast(tt("Freigegebenen Betrag angeben"), "warn"); return; }
     if (!clean(notiz)) { toast && toast(tt("Bearbeitungs-Notiz ist Pflicht"), "warn"); return; }
     if (ukFehlt) { toast && toast(tt(ukFehlt), "warn"); return; }
+    if (hinweise.length && !clean(hinweisGrund)) { toast && toast(tt("Trotz Hinweis freigeben: kurze Begründung ist Pflicht"), "warn"); return; }
     // La trace du contrôle voyage DANS la Notiz : elle entre au Verlauf avec
     // le nom de celui qui libère, par la porte qui existe déjà.
-    const notizMitPruefung = ukMussPruefen ? pruefungNotiz(ukErgebnis, notiz) : notiz;
+    const notizMitPruefung = hinweisNotiz(ukMussPruefen ? pruefungNotiz(ukErgebnis, notiz) : notiz, hinweise, hinweisGrund);   // R3.4 F1 : la note « trotz Hinweis » entre au Verlauf avec la Notiz
     // §F — la question vient APRÈS les gardes (on ne demande pas de confirmer
     // un acte qui n'aurait pas lieu) et AVANT le magasin. La Notiz est déjà
     // Pflicht à l'écran : on la RAPPELLE, on ne la redemande pas.
@@ -138,6 +147,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
           ? `${tt("Vorschlag")}: ${euro(a.betragVorschlag)} → ${tt("Freigegeben")}: ${euro(b)}` : "",
         `${tt("Notiz")}: „${clean(notiz)}“`,
         ukMussPruefen ? `${tt("Unterkunft-Prüfung")}: ${tt(pruefungLabel(ukErgebnis))}` : "",
+        ...hinweise.map((h) => `⚠ ${tt(h.text)}`),
         tt("Die Entscheidung kann später mit einem Grund zurückgenommen werden."),
       ].filter(Boolean).join("\n"),
       gefahr: true,
@@ -493,6 +503,12 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
               {tt("Keine Berechtigung: eine Erinnerung schickt nur, wer das Nachfassen schreiben darf.")}</span>}
         </div>
       )}
+      {offen && darfEntscheiden && hinweise.length > 0 && (
+        <div className="kf-abl" role="alert" data-anker="kraftstoff.anfrage.fahrer-hinweis"
+          style={{ background: "#FFF6E9", color: "#8A4B00" }}>
+          {hinweise.map((h) => <div key={h.code}>⚠ {tt(h.text)}</div>)}
+        </div>
+      )}
       {offen && darfEntscheiden && (
         <div className="kf-lt-akt no-print">
           {modus === null && <>
@@ -551,8 +567,13 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
                 ))}
               </fieldset>
             )}
+            {hinweise.length > 0 && <>
+              <label className="lbl">{tt("Trotz Hinweis freigeben — kurze Begründung (Pflicht)")}</label>
+              <input className="inp" value={hinweisGrund} data-anker="kraftstoff.anfrage.fahrer-hinweis.grund"
+                placeholder={tt("z. B. Beifahrer, Führerschein liegt vor")} onChange={(e) => setHinweisGrund(e.target.value)} />
+            </>}
             <div className="kf-lt-akt">
-              <button className="bst-ok" disabled={busy || !!ukFehlt} title={ukFehlt ? tt(ukFehlt) : ""}
+              <button className="bst-ok" disabled={busy || !!ukFehlt || (hinweise.length > 0 && !clean(hinweisGrund))} title={ukFehlt ? tt(ukFehlt) : ""}
                 onClick={tuAnnehmen}>
                 {busy ? <>⏳ {tt("Wird gesendet …")}</>
                   : <>✓ {tt("Annehmen & senden")} {(() => { const b = parseFloat(String(betrag).replace(",", ".")); return b >= 0 ? "· " + euro(b) : ""; })()}</>}
@@ -593,6 +614,12 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
   // depuis l'hôte (App → KraftstoffLeitstand → ici) et vaut pour la révision
   // ET pour les deux décisions d'argent.
   const rechte = schreibRechte || (lt && lt.schreibRechte) || null;
+  // R3.4 · F1 — le permis et les périodes du parc, par la MÊME requête (et le
+  // même cache) que l'écran Fuhrpark. Non lu ou refusé → `null` : la carte ne
+  // dit rien plutôt que « kein Führerschein » pour tout le monde.
+  const fpQ = useQuery({ queryKey: ["fuhrpark", "uebersicht"], queryFn: () => fuhrparkRepository.uebersicht() }, queryClient);   // le client de l'app nommé : la carte se rend aussi hors Provider (bancs SCHIRM)
+  const fahrerDaten = fpQ.isSuccess && fpQ.data
+    ? { fuehrerscheine: fpQ.data.fuehrerscheine || null, zuordnungen: fpQ.data.zuordnungen || null } : null;
   const darfEntscheiden = darfSchreiben("kraftstoff", drole, rechte);
   const darfRevidieren = darfEntscheiden;
   // TRAIN 5 — LE DROIT DE POINTER se demande a la MEME matrice, avec la MEME
@@ -787,7 +814,7 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
             <AnfrageKarte key={`${a.id}:${a.status}:${a.betragFreigegeben == null ? "-" : a.betragFreigegeben}`}
               a={a} fahrzeuge={fahrzeuge} alleAnfragen={sortiert}
               entfaellt={entfallen.get(a.id) || null}
-              annehmen={lt.annehmen} ablehnen={lt.ablehnen} toast={toast}
+              annehmen={lt.annehmen} ablehnen={lt.ablehnen} toast={toast} fahrerDaten={fahrerDaten}
               wiederOeffnen={lt.anfrageWiederOeffnen} korrigieren={lt.freigabeKorrigieren}
               darfRevidieren={darfRevidieren} darfEntscheiden={darfEntscheiden}
               nachgefasst={regarde[String(a.id)] || null}
