@@ -1,6 +1,7 @@
 import { clean, slug } from "./format.js";
 import { sGet, sSet, istKollision } from "./storage.js";
 import { verlaufAkteur } from "./verlauf.js";
+import { istProfil } from "./roles.js";
 
 // 24.09.2026 — L'ÉCRITURE D'UN CACHE NE LÈVE JAMAIS SUR LA PAGE. Mesuré sur
 // le staging (Diagnose › Fehler-Journal) : « Kollision: geo:04fe93c3… »,
@@ -16,9 +17,20 @@ import { verlaufAkteur } from "./verlauf.js";
 // avec la paie) : un cache écrit par le MA serait de l'argent. trg_15 le
 // refuse (403 mesuré au staging, route:<empreinte>) ; ici la session MA garde
 // la valeur en mémoire (GEO, ADRESSE_CACHE) et n'envoie rien.
+//
+// R3.4 · 27.10.2026 (Koordinator, Prod-3.3-Rundgang : 70 × POST geo:<empreinte>
+// sans geste) — UN ESSAI PAR ADRESSE ET PAR PAGE. Le cache se remplit en
+// lisant ; refusé ou coupé, il repartait à chaque vue. `GEO_VERSUCHT` est posé
+// AVANT l'envoi, que l'écriture réussisse ou non. Le droit suit la base
+// (geo:* = « qui lit écrit » pour un profil Dispo, trg_15 refuse le MA) :
+// une session dont le profil n'est pas un profil Dispo garde la valeur en
+// mémoire ; hors session, la garde se tait (même règle que torWache).
+export const GEO_VERSUCHT = new Set();
 function cacheSchreiben(key, wert) {
   const akteur = verlaufAkteur();
-  if (akteur && akteur.drole === "mitarbeiter") return;
+  if (akteur && akteur.drole && (akteur.drole === "mitarbeiter" || !istProfil(akteur.drole))) return;
+  if (GEO_VERSUCHT.has(key)) return;
+  GEO_VERSUCHT.add(key);
   sSet(key, wert).catch((e) => {
     if (!istKollision(e)) console.warn("[geo] cache", key, e && e.message);
   });

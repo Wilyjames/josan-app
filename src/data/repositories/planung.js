@@ -674,14 +674,14 @@ export function pfadeGeaendert(alt, neu, pfad = "", out = []) {
   for (const k of schluessel) pfadeGeaendert(alt[k], neu[k], pfad ? `${pfad}.${k}` : k, out);
   return out;
 }
-async function planRechtFehler(tag, week) {
+async function planRechtFehler(tag, week, basis = undefined) {   // R34 · R1′ : `basis` = la semaine SERVEUR qu'on fusionne/écrit ; "vorab" = le rôle seul (la colonne se juge après la lecture) ; "server" = la relire par le même chemin
   const a = verlaufAkteur();
   const drole = a && a.drole ? String(a.drole).trim() : "";
   if (!drole) return null;
   const rechte = schreibRechteAktuell();
   if (darfSchreiben("plan", drole, rechte)) return null;
   if (tag && week && (darfSchreiben("ln", drole, rechte) || darfSchreiben("material", drole, rechte))) {
-    const alt = await kv.readWeek(tag);
+    if (basis === "vorab") return null; const alt = basis === "server" ? await _planungRepositoryRoh.readWeek(tag, { basis: false }) : basis !== undefined ? basis : await kv.readWeek(tag);
     if (alt) {
       // Wortlaut 410 ① : la date d'une Schicht n'est pas une colonne écrite.
       const pfade = pfadeGeaendert(unpackWeek(packWeek(ohneStand(alt))), unpackWeek(packWeek(ohneStand(week))));
@@ -797,9 +797,9 @@ export function praesenzLebend(roh, jetzt = Date.now()) {
  *  tiennent) ; la porte qui fusionne lit la semaine datée et la rend à
  *  l'écran. Hors de l'objet, pour que la garde de domaine ne la voie pas
  *  comme une porte de plus. */
-async function wocheSchreiben(tag, roh) {
+async function wocheSchreiben(tag, roh, basis = undefined) {
   // VT10F-G1-003 — le droit AVANT le magasin, KV et tables confondus.
-  const rf = await planRechtFehler(tag, roh);
+  const rf = await planRechtFehler(tag, roh, basis);
   if (rf) throw new Error(rf);
   const r = await wocheAblage.ablegen(tag, roh); planGeschriebenMelden(tag); return r;   // R3.3 · Perf P2 : la semaine est ÉCRITE — ses documents suivent (planFolger), ici et nulle part ailleurs
 }
@@ -909,7 +909,7 @@ const _planungRepositoryRoh = {
     // Le droit AVANT tout, et c'est la MÊME serrure que `writeWeek` (elle
     // connaît la colonne LN et la colonne Material, qu'un domaine ne sait pas
     // dire) : une porte qui fusionne ne doit pas être une porte plus large.
-    const rf = await planRechtFehler(tag, week);
+    const rf = await planRechtFehler(tag, week, "vorab");   // R34 · R1′ : la colonne LN/Material se juge DANS la file, contre la semaine relue
     if (rf) throw new Error(rf);
     // LA BASE EST CAPTURÉE ICI, UNE FOIS, ET HORS DE LA FILE. `mitWiederholung`
     // rejoue la mutation entière à chaque collision ; si la base était relue à
@@ -920,7 +920,7 @@ const _planungRepositoryRoh = {
     // SANS BASE DE CONFIANCE, PAS DE FUSION. n°428 : une page périmée ne
     // réécrit pas sans condition — et la condition, c'est la base.
     if (!basis) {
-      const geschrieben = await wocheSchreiben(tag, week);
+      const geschrieben = await wocheSchreiben(tag, week, "server");
       return { gespeichert: true, zusammengefuehrt: false, woche: geschrieben || week, uebernommen: [], konflikte: [], hinweise: kvHinweise(tag) };
     }
     return sSeriell("plan:week:" + tag, async () => {
@@ -935,7 +935,7 @@ const _planungRepositoryRoh = {
       }
       const f = planZusammenfuehren(ohneStand(basis), ohneStand(week), ohneStand(server));
       let geschrieben;
-      try { geschrieben = await wocheSchreiben(tag, f.ergebnis); }
+      try { geschrieben = await wocheSchreiben(tag, f.ergebnis, server); }   // R34 · R1′ : le droit contre la MÊME semaine que la fusion
       catch (e) { basisZurueck(tag, basis); throw e; }
       _konflikte.set(tag, f.konflikte);
       // LA TRACE, seulement quand il s'est VRAIMENT passé quelque chose entre
@@ -1311,3 +1311,30 @@ export function planGeschriebenAbonnieren(f) {
   _planGeschriebenHoerer.add(f);
   return () => { _planGeschriebenHoerer.delete(f); };
 }
+
+// ============================================================
+//  R3.4 · 27.10.2026 — LA SEMAINE REJOUÉE DE LA FILE REJOINT LES TABLES.
+//  Le rapprochement « le KV gagne » ne tourne plus à la LECTURE (quellenRegister,
+//  planung.abgleichBeimLesen : une vue qui s'ouvre n'écrit rien, et une
+//  Baustelle supprimée des tables ne revient plus par une copie KV oubliée).
+//  Le seul écrivain de l'app qui ne pose que le KV est le dépôt du dernier
+//  souffle (`vormerkenWeek`) : quand la file le renvoie, la semaine part ici
+//  aux tables — seulement si elle en diffère, jamais une copie plus pauvre
+//  (KASTEN-01). C'est le geste de la personne qui arrive, pas une réparation.
+// ============================================================
+import { aufRejeu } from "../../lib/storage.js";
+export async function rejeuInDieTabellen(key, json) {
+  const k = String(key || "");
+  if (!k.startsWith("plan:week:")) return false;
+  if ((await planungBackendBereit()) !== "tables") return false;
+  const tag = k.slice("plan:week:".length);
+  let woche;
+  try { woche = unpackWeek(typeof json === "string" ? JSON.parse(json) : json); } catch { return false; }
+  if (!woche) return false;
+  const w = await tabellenLesen(tag);
+  if (w && (gleichwertig(ohneStand(w), ohneStand(woche)) || kvKopieIstAermer(tag, w, woche))) return false;
+  const gespeichert = await tabellenSchreiben(tag, woche);
+  basisMerken(tag, gespeichert, { vomServer: true });
+  return true;
+}
+aufRejeu(rejeuInDieTabellen);
