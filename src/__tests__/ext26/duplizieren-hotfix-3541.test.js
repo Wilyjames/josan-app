@@ -49,8 +49,11 @@ describe("EXT-26 · 3.5.4.1 · ② la chaîne dupB → enregistrement : chaque m
   it("chat et Bestätigungen : `dupB` décale à partir de bi+1 (+1), exactement la place que la fusion garde", () => {
     // chatRepository / bestaetigungRepository.bloeckeVerschieben(tag, abBi) : bi >= abBi → bi + 1
     const verschieben = (bi, abBi) => (bi >= abBi ? bi + 1 : bi);
-    expect(APP).toMatch(/if\(!dupEnde\)chatRepository\.bloeckeVerschieben\(week\.tag,bi\+1\)/);
-    expect(APP).toMatch(/if\(!dupEnde\)bestaetigungRepository\.bloeckeVerschieben\(week\.tag,bi\+1\)/);
+    // 28.10.2026 · EXT-26 3.5.5 — la forme change, pas la place : le décalage
+    // attend l'écriture confirmée (`dupGespeichert`, banc duplizieren-nach-
+    // speichern) ; il part toujours de bi+1, toujours seulement « daneben ».
+    expect(APP).toMatch(/if\(!dupEnde\)dupGespeichert\.then\(g=>g==="ok"\?chatRepository\.bloeckeVerschieben\(week\.tag,bi\+1\)/);
+    expect(APP).toMatch(/if\(!dupEnde\)dupGespeichert\.then\(g=>g==="ok"\?bestaetigungRepository\.bloeckeVerschieben\(week\.tag,bi\+1\)/);
     for (const [alt, name] of [[0, "Alpha"], [1, "Beta"], [2, "Gamma"], [3, "Delta"]]) expect(titelAn(verschieben(alt, BI + 1))).toBe(name);
     expect(titelAn(BI + 1)).toBe("Beta");   // la copie, là où le dialogue l'a annoncée
   });
@@ -86,7 +89,9 @@ describe("EXT-26 · 3.5.4.1 · ③ un autre poste a changé la semaine : on ne d
     expect(erste).toBeLessThan(f.indexOf("if(!await frage({titel:tt(\"Baustellenkasten duplizieren?\")"));
     expect(zweite).toBeGreaterThan(f.indexOf('okLabel:tt("Duplizieren")}))return;'));
     expect(zweite).toBeLessThan(f.indexOf("mut(w=>{const cp="));
-    expect(zweite).toBeLessThan(f.indexOf("if(!dupEnde)chatRepository.bloeckeVerschieben"));
+    // 28.10.2026 · EXT-26 3.5.5 — ancre suivie (même décalage, voir ②)
+    expect(zweite).toBeLessThan(f.indexOf("const dupGespeichert="));
+    expect(f.indexOf("const dupGespeichert=")).toBeGreaterThan(-1);
     expect(APP.split("\n").length - 1).toBe(22520);
   });
 });
