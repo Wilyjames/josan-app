@@ -177,7 +177,7 @@ describe("r35 Q4 · ④ der Schirm bietet QM keine Geste an, die nur scheitern k
 
   it("Diagnose : App.jsx gibt QM die Ansicht nur mit nurLesen, und DiagnoseView sperrt alles in einem fieldset", () => {
     const APP = fs.readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
-    expect(APP).toMatch(/view==="diagnose"&&drole!=="master"&&rechtOderStandard\("ansicht\.diagnose",drole,\["master"\]\)&&<DiagnoseView \{\.\.\.props\} week=\{week\} drole=\{drole\} nurLesen\/>/);
+    expect(APP).toMatch(/view==="diagnose"&&drole!=="master"&&rechtOderStandard\("ansicht\.diagnose",drole,\["master","qm"\]\)&&<DiagnoseView \{\.\.\.props\} week=\{week\} drole=\{drole\} nurLesen\/>/);
     const DV = fs.readFileSync(new URL("../../modules/diagnose/components/DiagnoseView.jsx", import.meta.url), "utf8");
     expect(DV).toMatch(/<fieldset className="diagnose" disabled=\{!!props\.nurLesen\}/);
   });
