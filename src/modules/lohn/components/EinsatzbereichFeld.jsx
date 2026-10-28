@@ -16,7 +16,7 @@ import { heuteIso } from "../../../lib/dates.js";
 import { einsatzbereich, EINSATZBEREICHE, EINSATZBEREICH_LABEL, bueroHinweisKandidaten } from "../../../lib/einsatzbereich.js";
 import { darfEinsatzbereich, einsatzbereichSetzen, FICHE_RECHT_FEHLT } from "../bueroPersonal.js";
 
-export default function EinsatzbereichFeld({ ma, sd, drole, mutiere, toast = null, className = "inp cell" }) {
+export default function EinsatzbereichFeld({ ma, sd, drole, mutiere, toast = null, className = "inp cell", nachher = null }) {   // R355 : `nachher(ziel)` nach erfolgreichem Umstellen (Büro-Personal schließt das Formular)
   const [ziel, setZiel] = useState(null);   // null = keine Frage offen
   const [ab, setAb] = useState(heuteIso());
   const [laeuft, setLaeuft] = useState(false);
@@ -29,7 +29,7 @@ export default function EinsatzbereichFeld({ ma, sd, drole, mutiere, toast = nul
       const r = await einsatzbereichSetzen({ sd, maId: ma.id, ziel, ab, mutiere, drole });
       if (!r.ok) { setFehler(r.fehler || ""); return; }
       toast && toast(`✓ ${ma.name} · ${tt("Einsatzbereich")}: ${tt(EINSATZBEREICH_LABEL[ziel])}`);
-      setZiel(null);
+      setZiel(null); if (nachher) nachher(ziel);
     } catch (e) { setFehler(e && e.message ? e.message : String(e)); }
     finally { setLaeuft(false); }
   };

@@ -20,6 +20,7 @@
 //  Rechte aus EINER Quelle : `bueroPersonal.js` (wie am Server).
 // ============================================================
 import { useEffect, useMemo, useState } from "react"; import { aufFelderVerworfen } from "../../../lib/lohnsaetze.js";   // R355 : nie still verworfen
+import EinsatzbereichFeld from "./EinsatzbereichFeld.jsx"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // R355 (RETEST R1, #25 6481659420) : lohn stellt Baustelle ↔ Büro HIER um — lohn hat keine Ansicht `stamm`
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
@@ -33,7 +34,7 @@ import { verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js";
 import { grundlohnAm } from "../../../lib/lohn.js";
 import { bueroRepository, bueroSoll, BUERO_QK } from "../buero.js";
 import {
-  siehtBueroPersonal, darfBueroAnlegen, darfFicheAendern, darfBueroKonditionen, darfDatevPnr, darfFicheEmail,
+  siehtBueroPersonal, darfBueroAnlegen, darfFicheAendern, darfEinsatzbereich, darfBueroKonditionen, darfDatevPnr, darfFicheEmail,
   bueroPersonAnlegen, bueroFicheAendern, bueroKonditionenSetzen, istAusgetreten, bueroPersonalListe, darfGeloeschteSehen,
   DISPO_VERZEICHNIS_KEY, FICHE_RECHT_FEHLT, KONDITION_RECHT_FEHLT, DATEV_PNR_RECHT_FEHLT, EMAIL_RECHT_FEHLT, darfBueroLoeschen, darfBueroWiederherstellen, bueroPersonLoeschen, bueroPersonWiederherstellen, LOESCH_GRUND_FEHLT, WIEDERHERSTELLEN_RECHT_FEHLT,
 } from "../bueroPersonal.js";
@@ -59,7 +60,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
   const [start, setStart] = useState(LEER);         // was beim Öffnen galt : nur Geändertes wird geschrieben
   const [fehler, setFehler] = useState("");
   const [laeuft, setLaeuft] = useState(false);
-  const [ehemalige, setEhemalige] = useState(false); const [loeschGrund, setLoeschGrund] = useState(null); useEffect(() => aufFelderVerworfen((funde) => { for (const f of funde || []) toast && toast(`${tt("Nicht übernommen")} · ${f.name || f.ref}: ${(f.felder || []).join(", ")} — ${tt("nur Verwaltung/Administrator")}`, "warn"); }), [toast]);   // R353 (b) : « Gelöschte anzeigen » ; null = keine Lösch-Frage offen
+  const [umWer, setUmWer] = useState(""); const [ehemalige, setEhemalige] = useState(false); const [loeschGrund, setLoeschGrund] = useState(null); useEffect(() => aufFelderVerworfen((funde) => { for (const f of funde || []) toast && toast(`${tt("Nicht übernommen")} · ${f.name || f.ref}: ${(f.felder || []).join(", ")} — ${tt("nur Verwaltung/Administrator")}`, "warn"); }), [toast]);   // R353 (b) : « Gelöschte anzeigen » ; null = keine Lösch-Frage offen
 
   if (!sieht) return null;
   const anlegen = darfBueroAnlegen(drole) && !!mutiere;
@@ -72,6 +73,9 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
   const zeile = offen && offen !== "neu" ? liste.find((z) => z.key === offen) || null : null;
   const fiche = zeile && zeile.fiche;
   const ausProfil = !!(zeile && zeile.profil);
+  const umstellen = darfEinsatzbereich(drole) && !!mutiere;   // dasselbe Recht wie am Server (mitarbeiter.write ∪ lohn.write) — nichts gelockert
+  const baustelle = umstellen ? (baustellenPersonal((sd && sd.mitarbeiter) || []) || []).filter((m) => m && m.id != null && m.name && !m.geloescht && !istAusgetreten(m, heute)) : [];
+  const umMa = baustelle.find((m) => String(m.id) === String(umWer)) || null;
 
   const oeffnen = (z) => {
     setFehler(""); setLoeschGrund(null);
@@ -181,6 +185,17 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
         {qv.isError && <div className="hint" role="alert">{tt("Die Dispositions-Konten konnten nicht gelesen werden — die Liste zeigt nur die Büro-Fiches.")}</div>}
         <label className="lbl no-print"><input type="checkbox" checked={ehemalige} onChange={(e) => setEhemalige(e.target.checked)} /> {tt("Ausgetretene zeigen")}</label>
         {darfGeloeschteSehen(drole) && <label className="lbl no-print"><input type="checkbox" checked={geloeschte} onChange={(e) => setGeloeschte(e.target.checked)} /> {tt("Gelöschte anzeigen")}</label>}
+        {umstellen && <div className="ln-panel no-print" style={{ marginTop: 8 }} data-anker="lohn.buero-personal.umstellen">
+          <div className="ln-panel-t">{tt("Baustelle → Büro umstellen")}</div>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+            <span data-anker="lohn.buero-personal.umstellen.wer"><JosanWahl className="inp" value={umMa ? String(umMa.id) : ""} aria-label={tt("Baustellen-Mitarbeiter")} onChange={(e) => setUmWer(e.target.value)}>
+              <option value="">{tt("Baustellen-Mitarbeiter wählen …")}</option>
+              {baustelle.map((m) => <option key={m.id} value={String(m.id)}>{m.name}</option>)}
+            </JosanWahl></span>
+            {umMa && <EinsatzbereichFeld key={umMa.id} ma={umMa} sd={sd} drole={drole} mutiere={mutiere} toast={toast} className="inp" nachher={() => setUmWer("")} />}
+          </div>
+          {umMa && !darfFicheAendern(drole, umMa) && <div className="hint" role="note" data-anker="lohn.buero-personal.umstellen.feldsperre">🔒 {tt("Hier nur der Einsatzbereich — die übrigen Felder einer Baustellen-Fiche ändert nur Verwaltung/Administrator.")}</div>}
+        </div>}
         {!sichtbar.length
           ? <div className="fns" data-anker="lohn.buero-personal.leer">{tt("Noch kein Büro-Personal.")}</div>
           : <div className="table-scroll ts-karten"><table className="tbl tbl-karten">
@@ -231,6 +246,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
               disabled={ficheGesperrt || !pnr} title={pnr ? tt("DATEV-Personalnummer: 1–5 Ziffern, eindeutig") : tt(DATEV_PNR_RECHT_FEHLT)} onChange={set("datevPersonalnr")} /></label>
             <label>{tt("Urlaubsanspruch (Tage/Jahr)")}<input className="inp" type="number" min="0" max="60" value={form.urlaubTage} disabled={ficheGesperrt} onChange={set("urlaubTage")} /></label>
           </div>
+          {fiche && umstellen && <div style={{ marginTop: 8 }}><span className="fns">{tt("Einsatzbereich")} </span><EinsatzbereichFeld key={fiche.id} ma={fiche} sd={sd} drole={drole} mutiere={mutiere} toast={toast} className="inp" nachher={() => setOffen(null)} /></div>}
           <label className="lbl" style={{ marginTop: 8 }}><input type="checkbox" checked={!!form.nichtAbrechnen} disabled={ficheGesperrt} onChange={set("nichtAbrechnen")} /> {tt("nicht über die App abrechnen (z. B. Test-, System- oder Inhaber-Konto)")}</label>
           <div className="fgrid" style={{ marginTop: 8 }}>
             <label>{tt("Modus")}
