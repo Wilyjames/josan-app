@@ -1573,6 +1573,10 @@
       "trigger:notification_gelesen.trg_10_nachfuehren",
       "trigger:notifications.trg_80_lesestand_folgt"
     ],
-    "20261029120200": []
+    "20261029120200": [],
+    "20261030030300": [
+      "funktion:app_state_dokumente_geaendert(p_alt text, p_neu text)",
+      "koerper:app_state_dokumente_geaendert(p_alt text, p_neu text)"
+    ]
   }
 }
