@@ -24,6 +24,7 @@ export const LESE_RPCS = Object.freeze([
   "push_kette_bereit",
   "baustelle_lohnmonate_gesperrt",   // Baustelle löschen: abgeschlossene Lohnmonate (R3.4 P2)
   "baustelle_loeschen_vorschau",     // Baustelle löschen: Trockenlauf für den Dialog (R3.4 P4)
+  "dokumente_offene_pflicht_zaehlen",   // Perf (integration/r34): Zähler der offenen Pflicht-Dokumente, STABLE INVOKER
 ]);
 
 /** Lese-Türen, die im Schema VOLATILE sind, weil der Server beim Lesen ein
