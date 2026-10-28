@@ -1,5 +1,6 @@
 // ============================================================
-//  EXT-11 · 28.10.2026 — LES ÉCRANS DU MITARBEITER AU TÉLÉPHONE (390 × 844).
+//  EXT-11 · 28.10.2026 — LES ÉCRANS DU MITARBEITER AU TÉLÉPHONE (390 × 844)
+//  ET À LA TABLETTE (EXT11_FENSTER=768x1024).
 //
 //    node scripts/ext11/ma-mobil-sonde.mjs <phase> [--base http://localhost:5311]
 //
@@ -16,21 +17,19 @@
 //  Captures et messung.json vont au dossier temporaire (ext11-ma-mobil-<phase>) :
 //  rien de fabriqué n'entre au dépôt ; les chiffres sortent sur la sortie standard.
 // ============================================================
-import { chromium } from "playwright";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, resolve, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import process from "node:process";
 import { tmpdir } from "node:os";
 
-const ICI = dirname(fileURLToPath(import.meta.url));
+import { telefon, maOeffnen, FENSTER } from "./lib.mjs";
+
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
 const PHASE = process.argv[2] && !process.argv[2].startsWith("--") ? process.argv[2] : "apres";
 const BASE = arg("--base", "http://localhost:5311");
-const OUT = join(tmpdir(), "ext11-ma-mobil-" + PHASE);
+const OUT = join(tmpdir(), `ext11-ma-mobil-${PHASE}-${FENSTER.join("x")}`);
 mkdirSync(OUT, { recursive: true });
 const warte = (ms) => new Promise((r) => setTimeout(r, ms));
-const demoMid = (() => { const m = readFileSync(resolve(ICI, "../../src/lib/demoData.js"), "utf8").match(/mitarbeiter:\[[\s\S]*?id:"([^"]+)"/); return m ? m[1] : ""; })();
 
 export function messen() {
   const W = innerWidth;
@@ -54,19 +53,14 @@ export function messen() {
 }
 
 const TABS = ["heute", "plan", "stunden", "chat", "material", "antr", "profil"];
-const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || "/opt/pw-browsers/chromium", args: ["--headless", "--no-sandbox"] });
-const ergebnis = { phase: PHASE, fenster: "390x844", zeilen: [] };
+const { browser, ctx } = await telefon();
+const ergebnis = { phase: PHASE, fenster: FENSTER.join("x"), zeilen: [] };
 try {
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
-  await ctx.route(/supabase\.(co|in)|workers\.dev|josan-cockpit\.de/, (r) => r.abort());
   await ctx.addInitScript(() => {
     window.__cls = 0;
     try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: "layout-shift", buffered: true }); } catch { /* sans CLS */ }
   });
-  const page = await ctx.newPage();
-  await page.goto(`${BASE}/?dev=ma&mid=${encodeURIComponent(demoMid)}`, { waitUntil: "domcontentloaded", timeout: 120000 });
-  await page.waitForSelector('[data-anker="ma-tab-heute"]', { timeout: 120000 });
-  await warte(2500);
+  const page = await maOeffnen(ctx, BASE);
   for (const t of TABS) {
     await page.evaluate(() => { window.__cls = 0; scrollTo(0, 0); });
     await page.tap(`[data-anker="ma-tab-${t}"]`);

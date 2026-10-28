@@ -168,7 +168,7 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
 /* Lot H3 (Wortlaut 473, U-ZE-04 et U-ZE-05) : au telephone le toast prend toute la largeur en bas
    et couvrait le bouton ze-ruecknahme, que le doigt ne pouvait plus atteindre. Un toast ne porte
    aucun geste : il laisse passer le doigt (pointer-events:none). */
-.toasts{position:fixed;bottom:18px;right:18px;display:flex;flex-direction:column;gap:8px;z-index:100;pointer-events:none}
+.toasts{position:fixed;bottom:18px;right:18px;display:flex;flex-direction:column;gap:8px;z-index:100;pointer-events:none}.app-bg:has(.maapp>.tabbar)>.toasts{bottom:calc(80px + env(safe-area-inset-bottom))/* EXT-11 28.10 : a la tablette aussi le toast tombait sur la barre d onglets du Mitarbeiter (banc ext11 2, 768 px) */}
 .toast{background:${C.shell};color:#fff;padding:11px 16px;border-radius:12px;font-size:var(--fs-md);font-weight:700;box-shadow:var(--sh2);animation:tin .18s ease}
 .toast.warn{background:${C.amber}}.toast.err{background:${C.red}}
 @keyframes tin{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
@@ -1305,7 +1305,7 @@ html{scroll-behavior:smooth}
 .modal>.lbl{margin-left:22px;margin-right:22px}
 /* Les champs pleine largeur (width:100%) enfants directs du modal débordaient
    du cadre : 100% + 44px de marges. On retranche les marges pour qu'ils tiennent. */
-.modal>.inp,.modal>.filebtn.full{width:calc(100% - 44px)}
+.modal>.inp,.modal>.jw.inp,.modal>.filebtn.full{width:calc(100% - 44px)/* EXT-11 28.10 : .jw.inp{width:100%} passait devant, la boite Art sortait de 22 px a 768 px (banc ext11 1) */}
 .modal>.m-actions{margin:18px 0 0;padding:14px 22px calc(16px + env(safe-area-inset-bottom));border-top:1px solid rgba(19,26,38,.07);background:linear-gradient(180deg,rgba(246,247,249,.6),rgba(241,243,246,.9))}
 .m-actions .btn-prim{background:var(--gold);min-width:150px}
 @media(min-width:720px){
@@ -19588,7 +19588,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 }
 @media (min-width:621px){
  .maapp .tabbar{gap:var(--sp-1)}
- .maapp .tabbar button{min-height:var(--tap);padding:0 var(--sp-4);border-radius:var(--r-s);font-size:var(--t-klein)}
+ .maapp .tabbar button{min-height:var(--tap);padding:0 var(--sp-1);border-radius:var(--r-s);font-size:var(--t-klein)/* EXT-11 28.10 : sp-4 de chaque cote laissait 39 px au mot dans une barre de 520 px (621 a 899 px) : Stun..., Mat..., Antr... (banc ext11 5) */}
  .maapp .tabbar button:hover{background:var(--flaeche-tief)}
  .maapp .tabbar button.on{background:none}
  /* Au bureau, la Mappe du jour s alignait 24 px en retrait de la bande
@@ -20226,7 +20226,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
     ses pareilles : une liste de faits dans un panneau. */
  .qmu-liste{max-height:min(52vh,520px)}
  .fnl-wahlliste{max-height:min(34vh,300px)}
- .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf{max-height:min(40vh,400px)}
+ .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf{max-height:min(40vh,400px)}.dka-liste:has(.dka-pad){max-height:none;overflow-y:visible;-webkit-mask-image:none;mask-image:none/* EXT-11 28.10 : la meme exception qu au telephone (Ausnahme genehmigt, Koordinator 28.10.2026), a la tablette Unterschrift speichern tombait a 779 sous une borne de 400 px (banc ext11 3, 768 px) */}
  .table-scroll.mv-journal-wrap{max-height:min(64vh,600px)}
  .tbl-wrap{max-height:min(64vh,600px);overflow-y:auto;overscroll-behavior:auto;
   scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}

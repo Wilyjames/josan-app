@@ -38,7 +38,7 @@
 //  squelette relevé sur l'écran réel (chaînes de classes de la sonde), et
 //  mesure les boîtes. Sans navigateur dans le conteneur, il le dit et se tait.
 // ============================================================
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeAll, beforeEach, afterAll } from "vitest";
 import { existsSync } from "node:fs";
 import process from "node:process";
 import { readFileSync } from "node:fs";
@@ -49,6 +49,8 @@ const PFAD = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => 
 let browser = null;
 let page = null;
 let grund = "";
+const FENSTER = [[390, 844], [768, 1024]];
+let fenster = { width: 390, height: 844 };
 
 beforeAll(async () => {
   try {
@@ -63,6 +65,7 @@ afterAll(async () => { if (browser) await browser.close(); });
 
 /** Pose la vraie feuille et un squelette, rend les boîtes demandées. */
 async function boites(html, sels) {
+  await page.setViewportSize(fenster);
   await page.setContent(`<!doctype html><html data-theme="light"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body><div>${html}</div></body></html>`);
   return page.evaluate((sels) => Object.fromEntries(Object.entries(sels).map(([k, s]) => {
     const e = document.querySelector(s); if (!e) return [k, null];
@@ -85,60 +88,79 @@ const MODAL = `<div class="app-bg"><div class="maapp"><div class="modal-bg"><div
 </div></div><nav class="tabbar"><button>Heute</button></nav></div>
 <div class="toasts"><div class="toast err">Bitte Von und Bis wählen</div></div></div>`;
 
-describe("EXT-11 ① — die Antrags-Modale bleibt in ihrem Rahmen (390 px)", () => {
-  it("Label, Auswahl und Textfeld enden vor dem rechten Rand der Modale", async () => {
-    if (ohne()) return;
-    const b = await boites(MODAL, { modal: ".modal", lbl: ".modal>label.lbl", jw: ".modal>.jw.inp", ta: ".modal>textarea.inp", file: ".modal>.filebtn" });
-    for (const k of ["lbl", "jw", "ta", "file"]) {
-      expect(b[k], k).not.toBeNull();
-      expect(b[k].right, `${k} rechts ${b[k].right} > Modale ${b.modal.right}`).toBeLessThanOrEqual(b.modal.right + 0.5);
-      expect(b[k].left, k).toBeGreaterThanOrEqual(b.modal.left - 0.5);
-    }
+// 28.10.2026 (Koordinator : « Dasselbe für 768 px prüfen ») — les mêmes mesures à la
+// tablette. Sonde à 768 × 1024 : ① la boîte « Art » sortait de 22 px (776 pour 754),
+// ② le toast tombait sur la barre d onglets, ③ « Unterschrift speichern » à 779 dans
+// une liste bornée à 400 px ; ⑤ les libellés des onglets coupés (« Stun… », « Antr… »).
+for (const [W, H] of FENSTER) describe(`${W} × ${H}`, () => {
+  beforeEach(() => { fenster = { width: W, height: H }; });
+  describe(`EXT-11 ① — die Antrags-Modale bleibt in ihrem Rahmen (${W} px)`, () => {
+    it("Label, Auswahl und Textfeld enden vor dem rechten Rand der Modale", async () => {
+      if (ohne()) return;
+      const b = await boites(MODAL, { modal: ".modal", lbl: ".modal>label.lbl", jw: ".modal>.jw.inp", ta: ".modal>textarea.inp", file: ".modal>.filebtn" });
+      for (const k of ["lbl", "jw", "ta", "file"]) {
+        expect(b[k], k).not.toBeNull();
+        expect(b[k].right, `${k} rechts ${b[k].right} > Modale ${b.modal.right}`).toBeLessThanOrEqual(b.modal.right + 0.5);
+        expect(b[k].left, k).toBeGreaterThanOrEqual(b.modal.left - 0.5);
+      }
+    });
   });
-});
 
-describe("EXT-11 ② — die Meldung verdeckt nicht den Geste, der sie ausgelöst hat", () => {
-  it("bei offener Modale überdeckt der Toast die Knöpfe der Modale nicht", async () => {
-    if (ohne()) return;
-    const b = await boites(MODAL, { toast: ".toast", akt: ".modal .m-actions" });
-    const deckt = b.toast.bottom > b.akt.top && b.toast.top < b.akt.bottom;
-    expect(deckt, `Toast ${b.toast.top}..${b.toast.bottom} über Knöpfen ${b.akt.top}..${b.akt.bottom}`).toBe(false);
-    expect(b.toast.top).toBeGreaterThanOrEqual(0);
-    expect(b.toast.bottom).toBeLessThanOrEqual(844);
+  describe(`EXT-11 ② — die Meldung verdeckt nicht den Geste, der sie ausgelöst hat (${W} px)`, () => {
+    it("bei offener Modale überdeckt der Toast die Knöpfe der Modale nicht", async () => {
+      if (ohne()) return;
+      const b = await boites(MODAL, { toast: ".toast", akt: ".modal .m-actions" });
+      const deckt = b.toast.bottom > b.akt.top && b.toast.top < b.akt.bottom;
+      expect(deckt, `Toast ${b.toast.top}..${b.toast.bottom} über Knöpfen ${b.akt.top}..${b.akt.bottom}`).toBe(false);
+      expect(b.toast.top).toBeGreaterThanOrEqual(0);
+      expect(b.toast.bottom).toBeLessThanOrEqual(H);
+    });
+    it("ohne Modale steht der Toast über der Tab-Leiste des Mitarbeiters, im Bild", async () => {
+      if (ohne()) return;
+      const ohneModal = MODAL.replace(/<div class="modal-bg">[\s\S]*?<\/div><\/div><nav/, "<nav");
+      const b = await boites(ohneModal, { toast: ".toast", tab: ".tabbar" });
+      expect(b.toast.bottom, `Toast endet ${b.toast.bottom}, Tab-Leiste beginnt ${b.tab.top}`).toBeLessThanOrEqual(b.tab.top + 0.5);
+      expect(b.toast.top).toBeGreaterThanOrEqual(0);
+    });
   });
-  it("ohne Modale steht der Toast über der Tab-Leiste des Mitarbeiters, im Bild", async () => {
-    if (ohne()) return;
-    const ohneModal = MODAL.replace(/<div class="modal-bg">[\s\S]*?<\/div><\/div><nav/, "<nav");
-    const b = await boites(ohneModal, { toast: ".toast", tab: ".tabbar" });
-    expect(b.toast.bottom, `Toast endet ${b.toast.bottom}, Tab-Leiste beginnt ${b.tab.top}`).toBeLessThanOrEqual(b.tab.top + 0.5);
-    expect(b.toast.top).toBeGreaterThanOrEqual(0);
-  });
-});
 
-describe("EXT-11 ③ — das LN-Pad und seine Knöpfe liegen in der Seite, nicht in einer Box in der Box", () => {
-  const zone = (pad) => `<li class="dka-zone"><span class="dka-e-label">Sachlich richtig durch SAKRA — Datum, Unterschrift</span><span class="wchip amber">offen</span>${pad}</li>`;
-  const PAD = `<div class="dka-pad"><div class="vu"><p class="hint">Vor dem Unterschreiben ganz lesen.</p><div style="height:260px">Blatt</div>
-    <label class="lbl">Unterschrift *</label><div class="vu-pad"><div class="signatur-wrap"><canvas class="signatur-pad" style="height:180px;touch-action:none"></canvas>
-    <div class="signatur-fuss"><span class="fns">Hier mit dem Finger unterschreiben</span><button class="linkbtn">Löschen</button></div></div></div>
-    <button class="btn-prim" id="speichern">Unterschrift speichern</button><button class="btn-ghost" id="abbrechen">Abbrechen</button></div></div>`;
-  const LISTE = (inhalt) => `<div class="app-bg"><div class="maapp"><div class="macontent"><div class="dka"><section class="dka-block"><h4>Unterschriften · 0 / 2</h4>
-    <ul class="dka-liste">${inhalt}</ul></section></div></div></div></div>`;
-  it("ein offenes Pad: die Liste schneidet nichts ab, Speichern ist ohne inneres Scrollen erreichbar", async () => {
-    if (ohne()) return;
-    const b = await boites(LISTE(zone("") + zone(PAD) + zone("") + zone("")), { liste: ".dka-liste", knopf: "#speichern", ab: "#abbrechen" });
-    expect(b.liste.sh, `Liste ${b.liste.sh} px Inhalt in ${b.liste.ch} px Box`).toBeLessThanOrEqual(b.liste.ch + 1);
-    expect(b.ab.bottom).toBeLessThanOrEqual(b.liste.bottom + 0.5);
+  describe(`EXT-11 ③ — das LN-Pad und seine Knöpfe liegen in der Seite, nicht in einer Box in der Box (${W} px)`, () => {
+    const zone = (pad) => `<li class="dka-zone"><span class="dka-e-label">Sachlich richtig durch SAKRA — Datum, Unterschrift</span><span class="wchip amber">offen</span>${pad}</li>`;
+    const PAD = `<div class="dka-pad"><div class="vu"><p class="hint">Vor dem Unterschreiben ganz lesen.</p><div style="height:260px">Blatt</div>
+      <label class="lbl">Unterschrift *</label><div class="vu-pad"><div class="signatur-wrap"><canvas class="signatur-pad" style="height:180px;touch-action:none"></canvas>
+      <div class="signatur-fuss"><span class="fns">Hier mit dem Finger unterschreiben</span><button class="linkbtn">Löschen</button></div></div></div>
+      <button class="btn-prim" id="speichern">Unterschrift speichern</button><button class="btn-ghost" id="abbrechen">Abbrechen</button></div></div>`;
+    const LISTE = (inhalt) => `<div class="app-bg"><div class="maapp"><div class="macontent"><div class="dka"><section class="dka-block"><h4>Unterschriften · 0 / 2</h4>
+      <ul class="dka-liste">${inhalt}</ul></section></div></div></div></div>`;
+    it("ein offenes Pad: die Liste schneidet nichts ab, Speichern ist ohne inneres Scrollen erreichbar", async () => {
+      if (ohne()) return;
+      const b = await boites(LISTE(zone("") + zone(PAD) + zone("") + zone("")), { liste: ".dka-liste", knopf: "#speichern", ab: "#abbrechen" });
+      expect(b.liste.sh, `Liste ${b.liste.sh} px Inhalt in ${b.liste.ch} px Box`).toBeLessThanOrEqual(b.liste.ch + 1);
+      expect(b.ab.bottom).toBeLessThanOrEqual(b.liste.bottom + 0.5);
+    });
+    it("Gegenprobe (Wortlaut 442 bleibt): ohne Pad behält eine lange Liste ihre Grenze", async () => {
+      if (ohne()) return;
+      const viele = Array.from({ length: 30 }, () => zone("")).join("");
+      const b = await boites(LISTE(viele), { liste: ".dka-liste" });
+      expect(b.liste.sh).toBeGreaterThan(b.liste.ch + 1);
+      expect(b.liste.ch).toBeLessThanOrEqual(480 + 1);
+      expect(b.liste.ch).toBeLessThan(H);
+    });
   });
-  it("Gegenprobe (Wortlaut 442 bleibt): ohne Pad behält eine lange Liste ihre Grenze", async () => {
-    if (ohne()) return;
-    const viele = Array.from({ length: 30 }, () => zone("")).join("");
-    const b = await boites(LISTE(viele), { liste: ".dka-liste" });
-    expect(b.liste.sh).toBeGreaterThan(b.liste.ch + 1);
-    expect(b.liste.ch).toBeLessThanOrEqual(480 + 1);
+
+  describe(`EXT-11 ⑤ — die Tab-Leiste des Mitarbeiters zeigt ihre Wörter ganz (${W} px)`, () => {
+    it("kein Tab-Name wird abgeschnitten", async () => {
+      if (ohne()) return;
+      const knopf = (w) => `<button><svg width="22" height="22"></svg><span>${w}</span></button>`;
+      await boites(`<div class="app-bg"><div class="maapp"><nav class="tabbar" data-anker="ma-tabbar">${["Heute", "Plan", "Stunden", "Chat", "Material", "Anträge", "Profil"].map(knopf).join("")}</nav></div></div>`, {});
+      const gekuerzt = await page.evaluate(() => [...document.querySelectorAll(".tabbar span")].filter((e) => e.scrollWidth > e.clientWidth + 0.5).map((e) => `${e.textContent} ${e.scrollWidth}/${e.clientWidth}`));
+      expect(gekuerzt).toEqual([]);
+    });
   });
 });
 
 describe("EXT-11 ④ — der Refus einer Modale kommt unter der klebenden Knopfreihe hervor", () => {
+  beforeEach(() => { fenster = { width: 390, height: 844 }; });
   const MIT_FEHLER = MODAL.replace('<div class="m-actions">', '<div class="hint" role="alert" id="fehler" style="margin-top:10px">⚠ Bitte Datum wählen.</div><div class="m-actions">');
   const lage = () => page.evaluate(() => { const f = document.querySelector("#fehler").getBoundingClientRect(); const a = document.querySelector(".modal>.m-actions").getBoundingClientRect();
     const m = document.querySelector(".modal").getBoundingClientRect(); return { fTop: f.top, fBot: f.bottom, aTop: a.top, mTop: m.top }; });
