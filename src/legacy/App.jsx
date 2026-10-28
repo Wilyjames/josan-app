@@ -20244,10 +20244,10 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false}){
       //  la pastille rouge « Problem » disait qu'il se passait quelque chose
       //  sans dire quoi, et c'est la moitié du constat qui restait ouverte.
       // ============================================================
-      const lebt=f.status==="Bestätigt"||f.status==="Problem";
+      const lebt=f.status==="Bestätigt"||f.status==="Problem";const eigenerKey=(k)=>!!k&&(k===me?.id||k===String(name||"").trim().toLowerCase());const eigen=(m)=>(Object.entries(m||{}).find(([k])=>eigenerKey(k))||[])[1]||null;const eigeneAbsage=eigen(f.absagen),eigenZurueck=eigen(f.empfangZurueckgezogen);
       const abgesprungen=[
-        ...Object.entries(f.absagen||{}).map(([k,x])=>({...x,art:"absage",eigen:ich({maId:k,name:x&&x.name})})),   // r35 : der Grund nur beim eigenen Eintrag (E9, wie der Server dem MA liefert)
-        ...Object.entries(f.empfangZurueckgezogen||{}).map(([k,x])=>({...x,art:"zurueck",eigen:ich({maId:k,name:x&&x.name})})),
+        ...Object.entries(f.absagen||{}).filter(([,x])=>x!==eigeneAbsage).map(([k,x])=>({...x,art:"absage",eigen:ich({maId:k,name:x&&x.name})})),   // r35 : der Grund nur beim eigenen Eintrag (E9, wie der Server dem MA liefert) ; EXT-02 (train-r35 28.10) : der eigene steht oben, nicht in der Liste
+        ...Object.entries(f.empfangZurueckgezogen||{}).filter(([,x])=>x!==eigenZurueck).map(([k,x])=>({...x,art:"zurueck",eigen:ich({maId:k,name:x&&x.name})})),
       ].filter(x=>x&&(x.name||x.grund));
       return(<div key={f.id} className="kf-item blau">
         <div className="kf-item-h"><b className="kf-item-t">🚗 {f.baustelle} · {f.datum}</b>
@@ -20265,16 +20265,16 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false}){
             ?<span>🧑‍🤝‍🧑 {tt("Mitfahrer")}: {(f.mitfahrer||[]).map(m=>m.name).join(", ")||"—"}</span>
             :<span>👤 {tt("Fahrer")}: {(f.fahrer||{}).name||"—"}</span>}
         </div>
-        {/* n°481 : la pastille rouge disait qu'il se passe quelque chose sans
-            dire quoi. Le nom et le motif viennent des portes qui les ont
-            écrits (`absagen`, `empfangZurueckgezogen`) — rien n'est deviné. */}
+        {/* n°481 : le nom et le motif viennent des portes (absagen, empfangZurueckgezogen) — rien n'est deviné. EXT-02 (28.10) : SON refus à lui, à part. */}
+        {eigeneAbsage&&<div className="warnrow">↩ {tt("Du hast abgesagt")}{eigeneAbsage.grund?` (${eigeneAbsage.grund})`:""} — {tt("Die Einsatzleitung organisiert neu.")}</div>}
+        {/* la liste ci-dessous ne le compte plus : « deine Zusage gilt weiter » ne s'adresse qu'aux autres. */}
         {!!abgesprungen.length&&
           <div className="warnrow" data-anker="ma-fg-abgesprungen">
             ↩ {tt("Abgesagt")}: {abgesprungen.map(x=>`${x.name||"—"}${x.grund&&x.eigen?` (${x.grund})`:""}`).join(" · ")}
             {" — "}{tt("Die Einsatzleitung organisiert neu; deine Zusage gilt weiter.")}</div>}
         <div className="kf-lt-akt" style={{marginTop:8,flexWrap:"wrap",gap:6}}>
           {/* §22 : confirmer la réception — « je sais, je viens ». */}
-          {!(f.empfangen||{})[me?.id||clean(name)]&&lebt&&
+          {!(f.empfangen||{})[me?.id||clean(name)]&&lebt&&!eigeneAbsage&&
             <button className="btn-ghost sm" {...gesperrt} onClick={async()=>{
               if(nurLesen)return toast&&toast(tt(MA_ANSICHT_SPERRWORT),"warn");
               try{await fahrgemeinschaftenRepository.empfangBestaetigen(f.id,{maId:me?.id,name},name);
@@ -20322,11 +20322,11 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false}){
             const text=a.text;
             try{
               await fahrgemeinschaftenRepository.mitfahrtAbsagen(f.id,{maId:me?.id,name},text,name);
-              await fgProblemRepository.melden({fgId:f.id,typ:"passagier_offen",
+              // EXT-02 (28.10.2026) : la porte pose AUSSI le cas de la Dispo (passagier_offen, von = lui) — un appel,
               // §13 : le refus met la FG « à revoir » — la Schicht, elle, ne bouge pas.
               // 11.09.2026 · VT2609 : par la porte qui PRÉVIENT l'équipage (le conducteur
               // n'attend plus quelqu'un qui ne vient pas), pas par le seul statut.
-                text:`${name} (${f.baustelle} ${f.datum}): ${text}`},name);
+                // une cloche par profil ; ici, avant, un second `melden` doublait l'avis et pouvait manquer seul.
               toast&&toast("✓ "+tt("Gemeldet — die Einsatzleitung organisiert neu"));
             }catch(e){toast&&toast(tt(e.message),"err");}}}>
             ✗ {tt("Kann nicht mitfahren")}</button>}

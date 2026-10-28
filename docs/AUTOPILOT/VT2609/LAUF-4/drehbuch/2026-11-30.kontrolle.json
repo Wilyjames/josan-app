@@ -1630,7 +1630,7 @@
      "porte": "fahrgemeinschaftenRepository.statusSetzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1169",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1158",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
