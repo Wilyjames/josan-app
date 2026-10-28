@@ -14,7 +14,7 @@
 // lecture a pu tomber en silence — le garde du verrou ne vaut que là.
 // `DEMO` est un `export let` : le lien ESM est vivant, la bascule de
 // `setDemo()` se voit ici sans relire le module.
-import { sGet, sSet, seriellesRepository, DEMO, istTeamModus } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository, DEMO, istTeamModus } from "../../lib/storage.js"; import { csvDeutsch } from "../../lib/export/brand.js";   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 // 05.09.2026 (16 h) · DÉCISION 29 — la clôture du bureau compte SES fichiers,
@@ -1144,5 +1144,5 @@ export function bueroCsvDatev(lohn, sd, monat, vermerk = null) {
     out += [esc(z.personalnr), esc(z.name), z.steuerklasse || "", z.monat, z.lohnart,
       esc(z.bezeichnung), z.stunden.toFixed(2), z.betrag.toFixed(2), vm].join(";") + "\n";
   }
-  return out;
+  return csvDeutsch(out);   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
 }
