@@ -37,6 +37,11 @@ export async function lauf() {
     await punkt(P, async () => {
       if (!(await gehErsten(page, ["plan", "wochenplan"]))) return nm(P, "Wochenplan öffnen", "kein Menüeintrag");
       await page.waitForTimeout(1500);
+      // Testwoche KW 45 (02.11.–08.11.26): Wochenwahl best effort (Auswahlfeld oder Knopf mit « KW 45 » / « 02.11. »)
+      await page.evaluate(() => { const re = /KW\s*45|02\.11\./; const sel = [...document.querySelectorAll("main.main select")].find((x) => [...x.options].some((o) => re.test(o.text)));
+        if (sel) { const o = [...sel.options].find((x) => re.test(x.text)); sel.value = o.value; sel.dispatchEvent(new Event("change", { bubbles: true })); return; }
+        const b = [...document.querySelectorAll("main.main button")].find((x) => re.test(x.innerText || "")); if (b) b.click(); });
+      await page.waitForTimeout(1500);
       if (!(await page.evaluate((m) => (document.body.innerText || "").includes(m), MARKE355))) return nm(P, `Testwoche « ${MARKE355} » sichtbar`, "keine Woche mit der Marke offen — nichts gelöscht");
       for (const g of GESTEN) {
         const G = `${P} · Geste ${g.name}`;
