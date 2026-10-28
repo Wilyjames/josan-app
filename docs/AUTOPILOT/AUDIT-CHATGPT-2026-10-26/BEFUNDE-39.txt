@@ -177,3 +177,18 @@ Preuve : Catalogues frais et nouvelle reproduction locale de RLS via vue
 Les six vues utilisent les privilèges du propriétaire. Quatre comportent un filtre explicite ; urlaub_stand et notation_regeln_stand en sont dépourvues. En fixture isolée neuve, un salarié voit sa seule ligne par SELECT direct sur urlaub_konto mais deux lignes, dont celle d’autrui, via urlaub_stand. 
  Conséquence et limites. Risque de lecture transversale reproduit pour urlaub_stand dès que ses sources seront alimentées. Les sources de cette vue sont vides en production au snapshot, donc aucune fuite de contenu passée n’est démontrée. Le contrat de partage de notation_regeln_stand reste à décider ; les six warnings ne sont pas six fuites établies. 
  Concept de correction. Valider l’accès attendu de chaque vue et son rôle lecteur. Utiliser security_invoker ou des filtres explicites adaptés, avec tests de résultats autorisés et interdits avant changement. 
+Preuve : Code déployé ; action non exécutée 
+Le backfill upsert un Schicht puis supprime ses zuweisungen et les réinsère dans deux requêtes REST distinctes. Les erreurs sont désormais remontées, mais le travail précédent n’est pas annulé comme une transaction unique. 
+ Conséquence et limites. Après erreur réseau ou insertion refusée, une reprise administrative peut laisser un état partiel. La fonction n’est pas le chemin normal de chaque écran ; aucun incident live n’est démontré ici. 
+ Concept de correction. Mutation transactionnelle par semaine/Schicht, versions attendues et bilan de reprise. Définir l’autorité avant de recopier un KV ancien sur les tables. Ne pas lancer le backfill pour « optimiser » sans bilan préalable. 
+ supabase/functions/backfill/index.ts:266 supabase/functions/backfill/index.ts:285 supabase/functions/backfill/index.ts:304 
+Preuve : Code et en-têtes publics 
+Le worker fait fetch puis caches.match en catch, sans délai explicite. Le cache HTTP immutable des assets peut toutefois satisfaire fetch sans aller-retour. Le cache du worker est borné à 120 assets, inférieur aux 128 imports directs du module App relevé. 
+ Conséquence et limites. Fragilité de reprise en réseau dégradé et couverture hors ligne à examiner. Cela ne prouve pas une requête réseau à chaque réouverture. 
+ Concept de correction. Cache prioritaire pour fichiers à empreinte ; document HTML contrôlé par réseau avec délai/repli. Maintenir la protection de mise à jour pendant saisie et le contrôle du type de contenu. 
+ public/sw.js:37 public/sw.js:250 public/sw.js:276 
+Preuve : Code ; blocage non reproduit 
+AuthGate démarre getSession().then sans catch ni délai propre et conserve l’attente tant que session est undefined. Le veilleur de profil n’est posé qu’après la session. Deux lectures de profil sont ensuite attendues l’une après l’autre. 
+ Conséquence et limites. Un problème du premier étage peut rester en attente avant les garde-fous du profil. La durée réelle dépend du SDK et du réseau et n’a pas été mesurée ici. 
+ Concept de correction. État explicite de session en chargement/erreur/à réessayer, échéance coordonnée au SDK, lecture de profil regroupée si compatible. Conserver les gardes contre réponses tardives et changement d’identité. 
+ src/AuthGate.jsx:444 src/AuthGate.jsx:636 src/AuthGate.jsx:669 src/AuthGate.jsx:1075 
