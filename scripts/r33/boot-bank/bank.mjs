@@ -315,7 +315,9 @@ if (flag("lohnkosten-veraltet")) {
   const r = (await db.query(`select value from public.app_state where key = 'state:lohnkosten'`)).rows[0];
   const alt = r ? (typeof r.value === "string" ? JSON.parse(r.value) : r.value) : {};
   const veraltet = Object.fromEntries(Object.entries(alt || {}).map(([p, ag]) => [p, { ...Object.fromEntries(Object.entries(ag || {}).map(([k, v]) => [k, Number.isFinite(v) ? v - 100 : v])), _ts: "2026-10-01T00:00:00.000Z" }]));
-  await db.query(`update public.app_state set value = $1, version = version + 1 where key = 'state:lohnkosten'`, [JSON.stringify(veraltet)]);
+  // Hat der Vorlauf nichts abgelegt (mit Fix: keine Geste, kein Dépôt), sät die Bank ein altes Aggregat des Jahres (Standard-Periode der Rentabilität).
+  if (!Object.keys(veraltet).length) veraltet[String(new Date().getFullYear())] = { "Bank-Altbaustelle": 100, _ts: "2026-10-01T00:00:00.000Z" };
+  await db.query(`insert into public.app_state (key, value, version) values ('state:lohnkosten', $1, 9000) on conflict (key) do update set value = excluded.value, version = public.app_state.version + 1`, [JSON.stringify(veraltet)]);
   console.error(`[lohnkosten-veraltet] ${Object.keys(veraltet).length} Perioden zurückgesetzt`);
 }
 const ergebnisse = [];
