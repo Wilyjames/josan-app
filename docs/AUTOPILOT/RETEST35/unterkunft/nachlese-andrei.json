@@ -1,0 +1,22 @@
+[
+  {
+    "name": "🏠 VT2609-U01 Mannheim · Pension",
+    "miete": "800,00 €/MONAT · 50,00 € JE KOPF",
+    "zeilen": [
+      "Andrei Popescu 🛏 M06 Do., 24.09.2026 📅 Mi., 07.10.2026 📅 ↺ Auszug zurücknehmen"
+    ]
+  },
+  {
+    "name": "🏠 ECRAN-TEST Haus",
+    "miete": "600,00 €/MONAT · AB 2026-11-01",
+    "zeilen": [
+      "Andrei Popescu⚠ AUCH RETEST35 HAUS — Mo., 02.11.2026 📅 Di., 03.11.2026 📅 ✕ Aufenthalt entfernen"
+    ]
+  },
+  {
+    "name": "🏠 RETEST35 Haus",
+    "zeilen": [
+      "Andrei Popescu⚠ AUCH ECRAN-TEST HAUS — Mo., 02.11.2026 📅 Di., 03.11.2026 📅 ✕ Aufenthalt entfernen"
+    ]
+  }
+]

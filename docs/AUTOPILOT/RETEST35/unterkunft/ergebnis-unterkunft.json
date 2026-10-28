@@ -1,0 +1,81 @@
+{
+  "rolle": "unterkunft",
+  "ansicht": "Desktop 1280",
+  "schritte": [
+    {
+      "nr": 1,
+      "rolle": "unterkunft",
+      "schritt": "SUCHEN-Zeile Andrei Popescu → Haus „RETEST35 Haus“ wählen → „Haus zuordnen“",
+      "gesehen": {
+        "knopfDa": true,
+        "gesperrtOhneWahl": true,
+        "toast": "Haus zugeordnet ✓ · 2026-11-02 → 2026-11-03",
+        "sucheVorher": "UNTERKUNFT SUCHEN (2)",
+        "sucheNachher": "UNTERKUNFT SUCHEN (2)",
+        "zeileWeg": false,
+        "belegungAmHaus": true
+      },
+      "ok": true,
+      "bilder": [
+        "docs/AUTOPILOT/RETEST35/unterkunft/unterkunft-1a-suchzeile-haus-gewaehlt.png",
+        "docs/AUTOPILOT/RETEST35/unterkunft/unterkunft-1b-nach-zuordnen.png",
+        "docs/AUTOPILOT/RETEST35/unterkunft/unterkunft-1c-retest35-haus-belegung.png"
+      ]
+    },
+    {
+      "nr": 2,
+      "rolle": "unterkunft",
+      "schritt": "„Ändern“ an ECRAN-TEST Haus 2 (lebender Vertrag 650 €); Gegenprobe RETEST35 Haus ohne Vertrag",
+      "gesehen": {
+        "mitVertrag": {
+          "gesperrt": {
+            "miete": true,
+            "von": true,
+            "bis": true
+          },
+          "hinweis": "🔒 Miete ändern → Verträge & Zahlungen (neuer Vertrag ab Datum) · 📄 Verträge & Zahlungen"
+        },
+        "ohneVertrag": {
+          "gesperrt": {
+            "miete": false,
+            "von": false,
+            "bis": false
+          },
+          "hinweis": null
+        }
+      },
+      "ok": true,
+      "bilder": [
+        "docs/AUTOPILOT/RETEST35/unterkunft/unterkunft-2a-aendern-lebender-vertrag-gesperrt.png",
+        "docs/AUTOPILOT/RETEST35/unterkunft/unterkunft-2b-aendern-ohne-vertrag-offen.png"
+      ]
+    },
+    {
+      "nr": 3,
+      "rolle": "unterkunft",
+      "schritt": "Verträge: Altbestand „ECRAN-TEST Haus“ (aus Hausdaten) → „Als Vertrag übernehmen“",
+      "gesehen": {
+        "altDa": true,
+        "altText": "🏠 ECRAN-TEST Haus AUS HAUSDATEN (KEIN VERTRAG ANGELEGT) 600,00 € / Monat · 2026-11-01 – 2026-11-30 · Test Vermieter Als Vertrag übernehmen",
+        "toast": "Vertrag angelegt ✓",
+        "altKarteWeg": true,
+        "neuerVertrag": "📄 ECRAN-TEST Haus · Test Vermieter AKTIV 600,00 €/MONAT 📆 2026-11-01 → 2026-11-30 📅 Zahlungsplan bis heute ✖ Vertrag stornieren",
+        "danachAendernGesperrt": {
+          "miete": true,
+          "von": true,
+          "bis": true
+        },
+        "hinweis": "🔒 Miete ändern → Verträge & Zahlungen (neuer Vertrag ab Datum) · 📄 Verträge & Zahlungen"
+      },
+      "ok": true,
+      "bilder": [
+        "docs/AUTOPILOT/RETEST35/unterkunft/unterkunft-3a-altbestand-vorher.png",
+        "docs/AUTOPILOT/RETEST35/unterkunft/unterkunft-3b-vertrag-uebernommen.png",
+        "docs/AUTOPILOT/RETEST35/unterkunft/unterkunft-3c-aendern-nach-uebernahme-gesperrt.png"
+      ]
+    }
+  ],
+  "bundle": "index-DJD5nVPU.js",
+  "hausAngelegt": true,
+  "ok": true
+}
