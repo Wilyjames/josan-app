@@ -157,7 +157,13 @@ async function zielMessen(page, ruhig, z) {
       const r = el.getBoundingClientRect(); return { x: r.left + Math.min(r.width / 2, 200), y: (Math.max(r.top, 0) + Math.min(r.bottom, eval(u))) / 2, sichtbar: Math.min(r.bottom, eval(u)) - Math.max(r.top, 0) > 30 && r.width > 0 }; }, { i: c.i, u: UNTEN });
     if (!p.sichtbar) continue;
     if (await amEnde(page)) continue;   // unter dieser Liste liegt keine Seite mehr : nichts zu prüfen
-    await rad(page, Math.min(Math.max(p.x, 5), vp.width - 5), p.y);
+    // Tafeln, die beim Scrollen nachrendern (Zeiterfassung : die Seite wächst), schieben ihr Ende vor sich her :
+    // weiterdrehen, solange sich die Seite noch bewegt (höchstens 6 Runden).
+    for (let runde = 0, y0 = -1; runde < 6 && !(await amEnde(page)); runde++) {
+      const y1 = await page.evaluate(() => window.scrollY);
+      if (y1 === y0) break; y0 = y1;
+      await rad(page, Math.min(Math.max(p.x, 5), vp.width - 5), p.y);
+    }
     if (!(await amEnde(page))) {
       // was steht JETZT unter der Maus (die Seite hat sich bewegt, eine andere Liste kann darunter gerutscht sein)
       const st = await page.evaluate(([x, y]) => { let e = document.elementFromPoint(x, y); let fest = "";
