@@ -19,10 +19,11 @@
 //  ③ ce qui passe : dokument_setzen, ajout, réordre, fiche changée ; le
 //    service ; DELETE de la ligne refusé ; clé demo: gardée ; trg_19 AVANT,
 //    trg_95 APRÈS.
-//  ④ coût à 1 200 fiches (garde allumée − éteinte, médiane de 5 paires) :
+//  ④ coût à 1 200 fiches (garde allumée − éteinte, médiane de 7 paires) :
 //    dokument_setzen ≤ +30 ms ; PATCH entier mesuré et borné (< 150 ms).
 //  ⑤ rejouable : la migration jouée deux fois, une seule garde.
 // ============================================================
+import { cpuMs, median } from "../_zeit.js";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { readFileSync } from "node:fs"; import process from "node:process";   // train-r351 28.10.2026 · Lint : process importé (no-undef, l.36–37)
 import { setzen, lesen } from "../w4/_ma-schreiben.js";
@@ -254,18 +255,18 @@ describe("③ ce qui passe, ce qui reste gardé", () => {
   });
 });
 
-const median = (l) => { const t = [...l].sort((a, b) => a - b); return t.length % 2 ? t[(t.length - 1) / 2] : (t[t.length / 2 - 1] + t[t.length / 2]) / 2; };
 describe("④ coût à 1 200 fiches (≈ 7 ko), garde allumée − éteinte", () => {
-  it("dokument_setzen ≤ +30 ms (médiane de 5 paires) ; PATCH entier < +150 ms", async () => {
+  it("dokument_setzen ≤ +30 ms (médiane de 7 paires) ; PATCH entier < +150 ms", async () => {
     await db.query("update public.app_config set value = value - 'dokumente' where key = 'kv_spiegel'");
     const L = liste(1200, true);
     const mehr = { setzen: [], patch: [] };
     const messen = async (an, weg, k) => {
       await db.exec(`alter table public.app_state ${an ? "enable" : "disable"} trigger trg_19_app_state_dokumente_notbremse`);
       await setzen(db, KEY, L);
-      const t0 = performance.now();
-      const r = await fehler(weg(k));
-      const dt = performance.now() - t0;
+      // 28.10.2026 (EXT-34, 3.5.5) : temps CPU du processus, plus l'horloge — sous charge (shards, suite
+      // complète) l'horloge de ④ montait à +55 ms (borne 30) alors que le chemin ne coûte pas plus ; seul,
+      // vert. Médiane de 7 paires (5 avant). Les bornes (30 / 150 ms) restent les mêmes.
+      const { ms: dt, r } = await cpuMs(() => fehler(weg(k)));
       expect(r, JSON.stringify(r)).toBeNull();
       return dt;
     };
@@ -275,7 +276,7 @@ describe("④ coût à 1 200 fiches (≈ 7 ko), garde allumée − éteinte", ()
     };
     try {
       for (const weg of Object.values(wege)) { await messen(true, weg, 0); await messen(false, weg, 0); }
-      for (let k = 1; k <= 5; k++) for (const [name, weg] of Object.entries(wege)) {
+      for (let k = 1; k <= 7; k++) for (const [name, weg] of Object.entries(wege)) {
         const aus = await messen(false, weg, k);
         const an = await messen(true, weg, k);
         mehr[name].push(an - aus);
