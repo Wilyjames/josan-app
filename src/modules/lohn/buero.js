@@ -24,7 +24,7 @@ import { logEreignis, verlaufListe } from "../../lib/verlauf.js";
 // 04.09.2026 — reprendre une validation d'heures de bureau, c'est retirer à un
 // homme des heures qui faisaient foi : il l'apprend par la cloche.
 import { notificationsRepository } from "../notifications/repository.js";
-import { netMinutes, grundlohnAm } from "../../lib/lohn.js";
+import { netMinutes, grundlohnAm, kategorienLohn } from "../../lib/lohn.js"; import { kategorienAusDaten } from "./nachweis.js"; import { istBuero } from "../../lib/einsatzbereich.js";   // F0 (R354) : die bezahlten Abwesenheiten des Büro-Personals (siehe Dateiende)
 import { isoDay } from "../../lib/dates.js";
 // n°238 : la porte du Büro écrit le vermerk de l'AUTORITÉ, elle n'en fabrique
 // aucun — mêmes colonnes, même source que les quatre portes du n°231.
@@ -756,8 +756,8 @@ const _roh = {
       await sGet(LOHNSAETZE_KEY, null)) || {};
     // La liste lue au-dessus sert AUSSI à la photo : une seule lecture, donc
     // aucune fenêtre entre ce qu'on a vérifié et ce qu'on grave.
-    const foto = bueroSchnappschuss(
-      bueroLohnMonat(eintraege, sd, monat, await _roh.konfigListe()), sd, monat);
+    const bk = await _roh.konfigListe(); const foto = bueroSchnappschuss(
+      bueroLohnMonat(eintraege, sd, monat, bk, await bueroKategorienGelesen(eintraege, sd, monat, bk)), sd, monat);   // F0 (R354) : die Photo trägt die bezahlten Abwesenheiten wie der Schirm
     const jetzt = new Date().toISOString();
     const rec = {
       // La clé garde son histoire d'une pose à l'autre : rouvrir n'efface pas
@@ -929,8 +929,8 @@ export function bueroMonat(eintraege, sd, monat) {
  *  les écritures VALIDÉES (geprueft). Modus « fix » : le salaire mensuel
  *  FIXE tombe tel quel (les heures restent affichées à titre de suivi) ;
  *  sinon : heures validées × Grundlohn individuel. */
-export function bueroLohnMonat(eintraege, sd, monat, konfig = {}) {
-  const je = {}; const aus = new Set(((sd && sd.mitarbeiter) || []).filter((m) => m && (m.nichtAbrechnen || (m.geloescht && typeof m.geloescht === "object" && String(m.geloescht.am || "").slice(0, 7) <= monat))).map((m) => m.id));   // EXT-15 (9′, Inhaber 09:33Z) : « nicht über die App abrechnen » — keine Büro-Lohnzeile, keine DATEV-Zeile ; ohne Schalter wie bisher. R353 (b) : gelöscht → ab dem Löschmonat nichts mehr, die Monate davor unverändert
+export function bueroLohnMonat(eintraege, sd, monat, konfig = {}, kategorienJeMa = null) {   // F0 (R354) : `kategorienJeMa` (maId → Tage, `bueroKategorienJeMa`) — die bezahlten Abwesenheiten im Modus Stundenlohn
+  const je = {}; const aus = bueroNichtAbrechnen(sd, monat);   // EXT-15 (9′, Inhaber 09:33Z) : « nicht über die App abrechnen » — keine Büro-Lohnzeile, keine DATEV-Zeile ; ohne Schalter wie bisher. R353 (b) : gelöscht → ab dem Löschmonat nichts mehr, die Monate davor unverändert
   for (const e of eintraege || []) {
     if (String(e.datum || "").slice(0, 7) !== monat || aus.has(e.maId)) continue;
     if (!je[e.maId]) je[e.maId] = { stunden: 0, erfasst: 0, betrag: 0, eintraege: 0, fix: false };
@@ -948,7 +948,7 @@ export function bueroLohnMonat(eintraege, sd, monat, konfig = {}) {
     je[maId].betrag = Math.round((+k.fixgehalt) * 100) / 100;
     je[maId].fix = true;
   }
-  return je;
+  return kategorienJeMa ? bueroAbwesenheitDazu(je, sd, monat, kategorienJeMa) : je;
 }
 
 // ============================================================
@@ -1096,7 +1096,7 @@ export function bueroDatevZeilen(lohn, sd, monat) {
       // viennent pas d'un chantier. 1000 = Grundlohn Baustelle, 1010 = Büro.
       lohnart: k.fix ? 1011 : 1010,
       bezeichnung: k.fix ? "Bürolohn (Fixgehalt)" : "Bürolohn",
-      stunden: k.fix ? 0 : Math.round((+k.stunden || 0) * 100) / 100,
+      stunden: k.fix ? 0 : Math.round(((+k.stunden || 0) + (+(k.abwesenheit && k.abwesenheit.stunden) || 0)) * 100) / 100,   // F0 (R354) : bezahlte Abwesenheitsstunden mit
       betrag: Math.round((+k.betrag || 0) * 100) / 100,
     });
   }
@@ -1166,4 +1166,93 @@ export const BUERO_OFFEN_NACH_ABSCHLUSS = "offen nach Abschluss — Korrektur im
 export function bueroOffeneEintraege(eintraege, monat) {
   return (eintraege || []).filter((e) => e && !e.geloescht && !e.geprueft
     && String(e.datum || "").slice(0, 7) === String(monat || ""));
+}
+
+// ============================================================
+//  F0 (R354) · 28.10.2026 — DIE BEZAHLTEN ABWESENHEITEN DES BÜRO-PERSONALS
+//  IM STUNDENLOHN (Befund #25 6473960876, Leitstand 16:01Z ; Inhaber-Entscheid
+//  #25 6474097090, 16:10Z : F1 = b, keine Zuschläge im Büro-Lohn).
+//
+//  SEIT EXT-15 (Entscheid 3) läuft das Büro-Personal nicht mehr durch den
+//  Baustellen-Lohn (`kategorienJeMaBauer`, `LohnMonatView`) ; `bueroLohnMonat`
+//  zählte nur validierte Büro-Einträge. Ein genehmigter Urlaub, ein Krank,
+//  ein Feiertag einer Büro-Person mit STUNDENLOHN wurde also nirgends mehr
+//  bezahlt (gemessen : 5 Urlaubstage, 20 €/h — vorher 800 €, danach 0 €).
+//
+//  DIE REGEL, aus den vorhandenen Autoritäten — keine neue :
+//   · die Tage : `nachweis.js#kategorienAusDaten` (genehmigte Anträge,
+//     Schulungen, Feiertage des Hauses ; der Büro-Feiertag nach n°272), mit
+//     den validierten Büro-Einträgen als Quelle — ein gearbeiteter Büro-Tag
+//     verdrängt die Abwesenheit (`einTagEineKategorie`), nichts doppelt ;
+//   · das Geld : `lib/lohn.js#kategorienLohn` — derselbe Satz, dieselben
+//     Absenz-Regeln (Krank nur Vollzeit, Unbezahlt nie) wie der Baustellen-Lohn ;
+//   · nur Modus STUNDENLOHN — das Fixgehalt deckt die Abwesenheit schon ;
+//   · Stunden je Tag (F1) : `BUERO_ABWESENHEIT_STUNDEN` — "soll_tag" = (b)
+//     das Soll/Tag des Büro-Vertrags (`bueroSoll` : Tag, sonst Woche/5),
+//     ohne Vertragsstunden 8 h ; "8h" = (a) wie Baustelle.
+//  Die Statistik (`firmenkosten.js`) zählt die Abwesenheiten schon über
+//  `kategorienAusDaten` und ruft `bueroLohnMonat` ohne Tage : unverändert.
+// ============================================================
+export const BUERO_ABWESENHEIT_STUNDEN = "soll_tag";   // F1 = (b), Inhaber 16:10Z ; "8h" = (a)
+
+/** Die Stunden eines bezahlten Abwesenheitstags dieses Büro-MA. */
+export function bueroStundenJeAbwesenheitstag(konfigMa, modus = BUERO_ABWESENHEIT_STUNDEN) {
+  if (modus !== "soll_tag") return 8;
+  const s = bueroSoll(konfigMa);
+  const t = s.tag != null ? s.tag : s.woche != null ? s.woche / 5 : null;
+  return t != null && t > 0 ? Math.round(t * 100) / 100 : 8;
+}
+
+/** maId → die Abwesenheitstage des Monats (ohne die Büro-Arbeitstage), für
+ *  jede Büro-Fiche im Modus Stundenlohn. Rein. */
+export function bueroKategorienJeMa({ sd, monat, eintraege = [], antraege = [], schulungen = [], konfig = {}, einsaetze = [], modus = BUERO_ABWESENHEIT_STUNDEN }) {
+  const map = new Map();
+  const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
+  for (const ma of (sd && sd.mitarbeiter) || []) {
+    if (!ma || !istBuero(ma) || !ma.name) continue;
+    const k = (konfig || {})[ma.id];
+    if (k && k.modus === "fix") continue;
+    const kats = kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen: schulungen || [], buero: eintraege || [],
+      stundenProTag: bueroStundenJeAbwesenheitstag(k, modus), feiertage, einsaetze: einsaetze || [], sd })
+      .filter((x) => x && x.kuerzel !== "Büro");
+    if (kats.length) map.set(ma.id, kats);
+  }
+  return map;
+}
+
+/** Wer in diesem Monat nicht abgerechnet wird : « nicht über die App abrechnen »
+ *  (EXT-15 9′) oder gelöscht ab dem Löschmonat (R353 b). */
+export function bueroNichtAbrechnen(sd, monat) {
+  return new Set(((sd && sd.mitarbeiter) || []).filter((m) => m && (m.nichtAbrechnen || (m.geloescht && typeof m.geloescht === "object" && String(m.geloescht.am || "").slice(0, 7) <= monat))).map((m) => m.id));
+}
+
+/** Legt die bezahlten Abwesenheiten (`bueroKategorienJeMa`) auf das Ergebnis
+ *  von `bueroLohnMonat` — nur Grundlohn des Tages, KEIN Zuschlag (Inhaber
+ *  16:10Z) ; das Fixgehalt bleibt, wie es ist. */
+export function bueroAbwesenheitDazu(je, sd, monat, kategorienJeMa) {
+  const mas = (sd && sd.mitarbeiter) || []; const aus = bueroNichtAbrechnen(sd, monat);
+  for (const [maId, kats] of (kategorienJeMa instanceof Map ? kategorienJeMa : new Map())) {
+    if (aus.has(maId) || (je[maId] && je[maId].fix)) continue;
+    const ma = mas.find((m) => m && m.id === maId);
+    if (!ma) continue;
+    const kl = kategorienLohn(sd, ma, kats || []);
+    if (!(+kl.stunden > 0) && !(+kl.betrag > 0)) continue;
+    if (!je[maId]) je[maId] = { stunden: 0, erfasst: 0, betrag: 0, eintraege: 0, fix: false };
+    je[maId].abwesenheit = { stunden: Math.round((+kl.stunden || 0) * 100) / 100, betrag: Math.round((+kl.betrag || 0) * 100) / 100, je: kl.je };
+    je[maId].betrag = Math.round((je[maId].betrag + (+kl.betrag || 0)) * 100) / 100;
+  }
+  return je;
+}
+
+/** Die Abwesenheitstage, aus dem Magasin gelesen (die Photo beim Schließen) :
+ *  dieselben Schlüssel wie der Schirm (`state:antraege`, die Schulungen aus
+ *  `state:verwaltung`). Schlägt eine Lesung fehl, wird nichts geschlossen. */
+export async function bueroKategorienGelesen(eintraege, sd, monat, konfig) {
+  const [antraege, vw] = await Promise.all([sGet("state:antraege", []), sGet("state:verwaltung", null)]);
+  return bueroKategorienJeMa({ sd, monat, eintraege, antraege: Array.isArray(antraege) ? antraege : [], schulungen: (vw && Array.isArray(vw.schulungen)) ? vw.schulungen : [], konfig });
+}
+
+/** `bueroLohnMonat` mit den gelesenen Abwesenheiten. */
+export async function bueroLohnMonatVoll(eintraege, sd, monat, konfig) {
+  return bueroLohnMonat(eintraege, sd, monat, konfig, await bueroKategorienGelesen(eintraege, sd, monat, konfig));
 }

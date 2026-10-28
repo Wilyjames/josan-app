@@ -3,7 +3,7 @@
 // ses occurrences hebdomadaires. Les index de Kasten restants sont reindexes,
 // afin que LN, fichiers, factures et notifications continuent de viser la bonne
 // carte. Un audit minimal est conserve, sans conserver les donnees supprimees.
-import { sGet, sSet, sSeriell, DEMO, istGlobalDemo } from "./storage.js"; import { mitLoeschGeste, loeschGesteSchreiben, LOESCH_IDS } from "./dokument/loeschGeste.js";   // EXT-19 (3.5.2)
+import { sGet, sSet, sSeriell, DEMO, istGlobalDemo } from "./storage.js"; import { mitLoeschGeste, loeschGesteSchreiben, LOESCH_IDS } from "./dokument/loeschGeste.js"; import { listenFormen, fehlendeEintraege } from "./schrumpfRefus.js";   // EXT-19 (3.5.2) · 3.5.4 : les clés de la Listen-Wache
 import { FILEINDEX_KEY } from "./fileindex.js";
 import { logEreignis, verlaufAkteur } from "./verlauf.js";
 import { clean, slug } from "./format.js";
@@ -867,7 +867,7 @@ export async function kaskadeVorpruefung(plan) {
     if (JSON.stringify(wert) === JSON.stringify(alt[k])) continue;
     let urteil = null;
     try {
-      const { data, error } = await supabase.rpc("app_state_probe", { p_key: k, p_wert: JSON.stringify(wert) });
+      const weg = listenFormen(k) ? fehlendeEintraege(k, alt[k], wert) : []; const { data, error } = await supabase.rpc("app_state_probe", weg.length ? { p_key: k, p_wert: JSON.stringify(wert), p_entfernen: weg } : { p_key: k, p_wert: JSON.stringify(wert) });   // 3.5.4 (Listen-Wache) : la sonde juge avec les retraits que la cascade annoncera
       urteil = error ? null : data;
     } catch { urteil = null; }
     if (typeof urteil === "string" && urteil !== "ok")
@@ -1114,7 +1114,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
   const geladen = new Map(await Promise.all(LESE_KEYS.map(async (k) => [k, await sGet(k, null)])));
   const lese = (k, def) => { const v = geladen.get(k); return (v === null || v === undefined) ? def : v; };
   const ausstehend = [];
-  const schreibe = (key, val) => { bereiche += 1; ausstehend.push([key, val]); };
+  const schreibe = (key, val) => { bereiche += 1; ausstehend.push([key, listenFormen(key) ? mitLoeschGeste(lese(key, null), val, key) : val]); };   // 3.5.4 (Listen-Wache) : une clé gardée annonce ce que la cascade retire, et rejoue ses changements sur la valeur relue
   // Semaines RÉELLEMENT affectées (un bloc supprimé) — le plan porte une entrée
   // maps pour TOUTES les semaines ; utiliser maps.keys() comme critère viderait
   // les confirmations/WhatsApp/rappels de toute l'application.

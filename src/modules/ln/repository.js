@@ -194,7 +194,7 @@ const kv = {
       return { ln, verweigert: true };
     const neu = { ...ln };
     delete neu[key];
-    await sSet(LN_KEY, neu);
+    await sSet(LN_KEY, neu, { entfernen: [key] });   // 3.5.4 (Listen-Wache) : le retrait est annoncé
     // 03.09.2026 — banc SPUR (A10). Retirer un LN déposé, c'est retirer la
     // preuve d'une journée de travail : la clé `tag|bi|d`, l'état d'où il
     // venait et le fichier joint sont nommés (n°129).

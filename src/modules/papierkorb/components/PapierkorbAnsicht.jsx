@@ -51,17 +51,18 @@ export default function PapierkorbAnsicht({ drole = "", toast = () => {}, lesen 
 
   return (
     <section className="card" data-testid="papierkorb">
-      <h3>🗑 {tt("Papierkorb")} <span className="muted">· {tt("Ausgangsdokumente")}</span></h3>
-      <p className="muted">{tt("Gelöschte Dokumente liegen hier zuerst. Endgültig entfernt werden sie nach 30 Tagen oder ausdrücklich durch den Administrator.")}</p>
+      <h3>🗑 {tt("Papierkorb")}</h3>
+      <p className="muted">{tt("Gelöschte Einträge liegen hier zuerst. Endgültig entfernt werden sie nach 30 Tagen oder ausdrücklich durch den Administrator.")}</p>
       {fehler && <div className="hint orange" role="status" data-testid="papierkorb-fehler">{fehler}</div>}
       {zeilen === null ? <div className="muted">{tt("Lädt …")}</div>
         : zeilen.length === 0 ? <div className="muted" data-testid="papierkorb-leer">{tt("Der Papierkorb ist leer.")}</div>
         : (
           <table className="tbl"><thead><tr>
-            <th>{tt("Was")}</th><th>{tt("Wer")}</th><th>{tt("Wann")}</th><th>{tt("Grund")}</th><th></th>
+            <th>{tt("Domäne")}</th><th>{tt("Was")}</th><th>{tt("Wer")}</th><th>{tt("Wann")}</th><th>{tt("Grund")}</th><th></th>
           </tr></thead><tbody>
             {zeilen.map((z) => (
               <tr key={z.id} data-testid="papierkorb-zeile" data-id={z.eintragId}>
+                <td data-testid="papierkorb-domaene">{tt(z.domaene)}{z.teil && <div className="muted">{z.teil}</div>}</td>
                 <td>{z.was}{z.art && <div className="muted">{tt(z.art)}</div>}</td>
                 <td>{z.wer === "System" ? tt("System") : z.wer}</td>
                 <td>{wannText(z.wann)}</td>

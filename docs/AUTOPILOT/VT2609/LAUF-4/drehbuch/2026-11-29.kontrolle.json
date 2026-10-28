@@ -14452,7 +14452,7 @@
      "porte": "lnManagementRepository.boxNeuZuordnen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:800",
+     "zeile": "src/modules/ln/managementRepository.js:819",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",

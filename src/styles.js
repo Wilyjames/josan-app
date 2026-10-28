@@ -19504,7 +19504,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    hors du defilement. Le tiroir du telephone garde sa propre hauteur.
    ============================================================ */
 @media (min-width:621px){
- .pa2-koerper{max-height:min(56vh,560px);overflow-y:auto;overscroll-behavior:contain;
+ .pa2-koerper{max-height:min(56vh,560px);overflow-y:auto;overscroll-behavior:auto;/* EXT-24, 28.10.2026 (Scrollen ueberall, Teil 2) : auto statt contain, wie die gemeinsame Regel (EXT-22) - am Ende des Assistenten dreht das Mausrad die Seite weiter. Bank design.scroll-ueberall-2. */
   padding-right:var(--sp-1);scrollbar-gutter:stable}
 }
 /* Sous 621 px, le corps est le TIROIR (.pa2-koerper.pa2-auf, 86vh, defile

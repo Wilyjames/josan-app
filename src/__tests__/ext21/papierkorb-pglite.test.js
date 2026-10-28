@@ -296,7 +296,9 @@ describe("⑦ rejouable", () => {
   it("la migration jouée deux fois : un seul déclencheur, le Papierkorb garde ses lignes et marche", async () => {
     const n0 = (await q("select count(*)::int n from public.papierkorb"))[0].n;
     await db.exec(readFileSync("supabase/migrations/" + MIGRATION, "utf8"));
-    expect((await q("select count(*)::int n from pg_trigger where tgrelid = 'public.app_state'::regclass and tgname like 'trg_93_%'"))[0].n).toBe(1);
+    // 28.10.2026 (EXT-21 Stufe 2, 20261030300000) : un second trg_93 (trg_93_app_state_listen_papierkorb) existe
+    // désormais ; la zusicherung reste « un seul déclencheur de la Stufe 1 », par son nom.
+    expect((await q("select count(*)::int n from pg_trigger where tgrelid = 'public.app_state'::regclass and tgname = 'trg_93_dokumente_papierkorb'"))[0].n).toBe(1);
     expect((await q("select count(*)::int n from public.papierkorb"))[0].n).toBe(n0);
     // la migration retire les GRANT d'écriture que Supabase pose par défaut
     expect((await q(`select has_table_privilege('authenticated', 'public.papierkorb', 'SELECT') s,

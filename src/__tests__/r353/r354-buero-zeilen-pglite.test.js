@@ -86,4 +86,31 @@ describe(`R354 (a') · lohn legt eine Büro-Fiche an → KV und Zeile gleich${OH
     const soll = Object.fromEntries([...PROFILE, "anna"].map((p) => [p, LOHN_WRITE.includes(p) ? "ok" : "42501"]));
     expect(tab).toEqual(soll);
   });
+
+  // Leitstand 15:59Z (Sicherheitsfrage) : lohn darf den Einsatzbereich JEDER Fiche umstellen (150000) — darf
+  // es damit über die Tür die bestehende Zeile einer Baustellen-Person überschreiben ? Nein : bytegleich.
+  describe("eine bestehende Baustellen-Zeile bleibt bytegleich", () => {
+    const BERT_ZEILE = { id: "bert-b", name: "Bert Brandt", email: "bert@test", tel: "2", eintritt: "2024-01-01" };
+    const rohZeile = async () => (await db.query("select to_jsonb(m) - 'updated_at' as z from public.mitarbeiter m where m.source_key = 'bert-b'")).rows[0]?.z ?? null;
+    beforeAll(async () => { await db.query("select public.sd_fiche_ablegen($1::jsonb, 'app')", [JSON.stringify(BERT_ZEILE)]); });
+    it("lohn kippt Baustelle → Büro (im KV erlaubt) : die Tür schreibt die Baustellen-Zeile NICHT", async () => {
+      await setzen(db, KEY, SD());
+      const vor = await rohZeile();
+      expect(vor, "Baustellen-Zeile fehlt").not.toBeNull();
+      ok(await aendern(db, "lohn", KEY, (s) => ({ ...s, mitarbeiter: s.mitarbeiter.map((m) => (m.id === "bert-b" ? { ...m, einsatzbereich: "buero", einsatzbereichAb: "2026-11-01" } : m)) })), "lohn");
+      expect((await kvFiche("bert-b")).einsatzbereich).toBe("buero");
+      const r = await nachziehen("lohn", ["bert-b"]);
+      if (r.ok) expect(r.r.fichen.map((f) => f.ref)).not.toContain("bert-b");
+      expect(await rohZeile()).toEqual(vor);
+    });
+    it("lohn legt eine Büro-Fiche mit der ref einer Baustellen-Zeile an : die Zeile bleibt bytegleich", async () => {
+      await setzen(db, KEY, SD());
+      const vor = await rohZeile();
+      await aendern(db, "lohn", KEY, (s) => ({ ...s, mitarbeiter: [{ ...OLGA, id: "bert-b", name: "Fremd" }, ...s.mitarbeiter] }));
+      const r = await nachziehen("lohn", ["bert-b"]);
+      if (r.ok) expect(r.r.fichen.map((f) => f.ref)).not.toContain("bert-b");
+      expect(await rohZeile()).toEqual(vor);
+    });
+  });
 });
+

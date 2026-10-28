@@ -630,11 +630,11 @@ const _lnManagementRepositoryRoh = {
   async neuZuordnen({ vonKey, zielKey, rec, akteur, vonBaustelle, zielBaustelle,
     monat = null, zielMonat = null }) {
     if (vonKey === zielKey) return { ln: await sGet(LN_KEY, {}), rec, unveraendert: true };
-    // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 14:5xZ) : une réaffectation après la
-    // clôture passe, sans Lohnwirkung ; les DEUX mois sont demandés, le premier
+    // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 14:5xZ) : passe après la clôture, sans Lohnwirkung ; les DEUX mois demandés, le premier
     const lz = (await lnLohnMonatFuer(monat, vonKey)) // clos se note (« nach Abschluss »)
       || (await lnLohnMonatFuer(zielMonat, zielKey));
     const ln = await sGet(LN_KEY, {});
+    if (!(vonKey in ln) && ln[zielKey] && ln[zielKey].umgehaengtVon === vonKey) return { ln, rec: ln[zielKey], unveraendert: true }; // R3.5.1 : le 2ᵉ clic trouve le LN déjà déplacé — rien n'est réécrit (gate-sweep DOUBLE CLICK)
     const neu = { ...ln };
     const moved = {
       ...(rec || {}),
@@ -646,7 +646,7 @@ const _lnManagementRepositoryRoh = {
     delete moved.verdachtFalschZugeordnet;
     delete neu[vonKey];
     neu[zielKey] = moved;
-    await sSet(LN_KEY, neu);
+    await sSet(LN_KEY, neu, vonKey !== zielKey ? { entfernen: [vonKey] } : undefined);   // 3.5.4 (Listen-Wache) : le déplacement retire vonKey, annoncé
     await logEreignis({
       aktion: "ln_neu_zugeordnet", akteur, ref: zielKey,
       details: { vonKey, zielKey, vonBaustelle, zielBaustelle, ...lohnVermerk(lz, true) },
@@ -827,7 +827,7 @@ const _lnManagementRepositoryRoh = {
     };
     delete neu[vonBoxKey];
     neu[zielBoxKey] = moved;
-    await sSet(LN_KEY, neu);
+    await sSet(LN_KEY, neu, vonBoxKey !== zielBoxKey ? { entfernen: [vonBoxKey] } : undefined);   // 3.5.4 (Listen-Wache)
     await logEreignis({ aktion: "ln_neu_zugeordnet", akteur, ref: zielBoxKey,
       details: { vonKey: vonBoxKey, zielKey: zielBoxKey, vonBaustelle, zielBaustelle, art: "box", ...lohnVermerk(lz, true) } });
     return { ln: neu, rec: moved, lohnMonatZu: lz || null, nachAbschluss: !!lz };
