@@ -42,3 +42,15 @@ describe("R3.5.5 · schlanker MA-Einstieg", () => {
     expect(schaleFuer(null)).toBe(false);
   });
 });
+
+// K3-MA (28.10.2026) : jede unbekannte Route, jeder Deep-Link (?…, #…) → sofort die volle App.
+describe("R3.5.5 · schlanker MA-Einstieg · Route", () => {
+  it("④ Schale nur auf /, /ma, /ma/<reiter> ohne Suche und Anker ; sonst volle App", async () => {
+    const { schaleFuer } = await import("../ma/maSchale.js");
+    const ma = { role: "mitarbeiter" };
+    for (const pathname of ["/", "", "/ma", "/ma/", "/ma/plan", "/ma/profil/"]) expect(schaleFuer(ma, { pathname, search: "", hash: "" })).toBe(true);
+    for (const ort of [{ pathname: "/dispo" }, { pathname: "/ma/unbekannt" }, { pathname: "/ln/12" }, { pathname: "/ma/plan", search: "?dok=7" }, { pathname: "/", hash: "#schicht" }])
+      expect(schaleFuer(ma, ort)).toBe(false);
+    expect(schaleFuer(ma)).toBe(true); // ohne Ort (Server, Bank) : wie bisher
+  });
+});

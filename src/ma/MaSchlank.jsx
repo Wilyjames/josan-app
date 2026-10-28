@@ -14,6 +14,7 @@
 //      `maAdresseLesen`), dann App ; App öffnet genau diesen Reiter.
 //    · App geladen → App übernimmt mit den vier Props, wie ohne Schalter.
 //    · zusätzliche Rolle (droles) → sofort App, ohne Schale.
+//    · K3-MA : unbekannte Route, ?Suche oder #Anker (Deep-Link) → sofort App.
 //  Sichtbar ist damit nichts, was der Mitarbeiter nicht heute sieht : sein
 //  Name und die Namen seiner Reiter. Keine Lesung, kein Recht.
 //
@@ -39,7 +40,7 @@ const S = {
 
 export default function MaSchlank(props) {
   const { account } = props;
-  const schale = schaleFuer(account);
+  const schale = schaleFuer(account, typeof window !== "undefined" ? window.location : null);   // K3-MA : unbekannte Route → App
   const [voll, setVoll] = useState(!schale);
   useEffect(() => {
     if (!schale) return undefined;
