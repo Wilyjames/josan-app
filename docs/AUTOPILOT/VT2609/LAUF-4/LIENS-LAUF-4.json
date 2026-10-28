@@ -1,5 +1,5 @@
 {
-  "erzeugtAm": "2026-10-28T16:33:30.372Z",
+  "erzeugtAm": "2026-10-28T16:45:45.031Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -159,6 +159,7 @@
       "app_state_eigen_spec",
       "app_state_feldgruppe",
       "app_state_feldprojektion",
+      "app_state_listen_wache",
       "app_state_ma_schalter",
       "app_state_ma_schreibregel",
       "app_state_matrix_schalter",
@@ -207,8 +208,41 @@
       "app_state_dispo_profil",
       "app_state_feldgruppe",
       "app_state_feldprojektion",
+      "app_state_listen_wache",
       "app_state_ma_schalter",
       "app_state_ma_schreibregel",
+      "app_state_teilrecht",
+      "ausgangsdokumente",
+      "mitarbeiter",
+      "profiles"
+     ]
+    },
+    "app_state_setzen_mit_entfernen": {
+     "schreibt": [
+      "app_state",
+      "app_state_bereich_override",
+      "app_state_ma_dateiautor",
+      "app_state_signal",
+      "dokumente_kopf_stand",
+      "event_idempotenz",
+      "event_log",
+      "eventlog_archiv_marken",
+      "kv_dateien_stand",
+      "papierkorb",
+      "rechte_katalog",
+      "role_permissions"
+     ],
+     "liest": [
+      "ansicht_rechte",
+      "app_state_dispo_profil",
+      "app_state_eigen_spec",
+      "app_state_feldgruppe",
+      "app_state_feldprojektion",
+      "app_state_listen_wache",
+      "app_state_ma_schalter",
+      "app_state_ma_schreibregel",
+      "app_state_matrix_schalter",
+      "app_state_schreibmatrix",
       "app_state_teilrecht",
       "ausgangsdokumente",
       "mitarbeiter",
@@ -330,6 +364,7 @@
       "app_state_dispo_profil",
       "app_state_feldgruppe",
       "app_state_feldprojektion",
+      "app_state_listen_wache",
       "app_state_ma_schalter",
       "app_state_ma_schreibregel",
       "app_state_teilrecht",
@@ -399,6 +434,7 @@
       "app_state_dispo_profil",
       "app_state_feldgruppe",
       "app_state_feldprojektion",
+      "app_state_listen_wache",
       "app_state_ma_schalter",
       "app_state_ma_schreibregel",
       "app_state_teilrecht",
@@ -427,6 +463,7 @@
       "app_state_dispo_profil",
       "app_state_feldgruppe",
       "app_state_feldprojektion",
+      "app_state_listen_wache",
       "app_state_ma_schalter",
       "app_state_ma_schreibregel",
       "app_state_teilrecht",
@@ -815,6 +852,7 @@
       "app_state_dispo_profil",
       "app_state_feldgruppe",
       "app_state_feldprojektion",
+      "app_state_listen_wache",
       "app_state_ma_schalter",
       "app_state_ma_schreibregel",
       "app_state_teilrecht",
@@ -843,6 +881,7 @@
       "app_state_dispo_profil",
       "app_state_feldgruppe",
       "app_state_feldprojektion",
+      "app_state_listen_wache",
       "app_state_ma_schalter",
       "app_state_ma_schreibregel",
       "app_state_teilrecht",
@@ -1047,6 +1086,7 @@
       "app_state_dispo_profil",
       "app_state_feldgruppe",
       "app_state_feldprojektion",
+      "app_state_listen_wache",
       "app_state_ma_schalter",
       "app_state_ma_schreibregel",
       "app_state_teilrecht",
@@ -1079,6 +1119,7 @@
       "app_state_dispo_profil",
       "app_state_feldgruppe",
       "app_state_feldprojektion",
+      "app_state_listen_wache",
       "app_state_ma_schalter",
       "app_state_ma_schreibregel",
       "app_state_teilrecht",
@@ -1206,8 +1247,8 @@
    },
    "serveur": {
     "migrations": "supabase/migrations/*.sql",
-    "fonctions": 621,
-    "triggers": 384,
+    "fonctions": 628,
+    "triggers": 386,
     "note": "les tables écrites par un rpc sont une borne haute statique : les branches et les clauses when des triggers ne sont pas évaluées ; ueberTrigger marque la table atteinte seulement par un trigger"
    },
    "regles": [
@@ -1252,9 +1293,9 @@
     "ouvert": 0,
     "regle": "une fonction à un côté vide reçoit son lien, son geste au Drehbuch, ou une ligne motivée dans EXCLUSIONS-PHASE-B.md ; ouvert = hors classe, ou classée trou-du-releve"
    },
-   "sites": 1794,
-   "sitesNonResolus": 40,
-   "ecrituresHorsPortes": 98,
+   "sites": 1799,
+   "sitesNonResolus": 46,
+   "ecrituresHorsPortes": 99,
    "rayesSignes": 1,
    "liensSansEcran": 493,
    "liensSansEcranParHypothese": {
@@ -5086,8 +5127,8 @@
     "azkKorrekturRepository.korrigieren": {"modul":"lohn","datei":"src/modules/lohn/azk.js","zeile":82,"profile":["master","gf","lohn"],"ecrans":[{"datei":"src/modules/lohn/components/NachweisTab.jsx","zeile":585,"ecran":"AzkKorrekturPanel","ansichten":["lohnauto"],"ancres":["lohn-nachweis-azk-korrektur"]}],"fakten":["kv:state:azkkorrektur","kv:state:eventlog","kv:state:eventlog_stand","kv:state:notifv2","lokal:verlauf:offen","tabelle:event_log","tabelle:notification_gelesen","tabelle:notifications"],"liens":["azkKorrekturRepository.korrigieren>kv:state:eventlog","azkKorrekturRepository.korrigieren>kv:state:notifv2","azkKorrekturRepository.korrigieren>lokal:verlauf:offen","azkKorrekturRepository.korrigieren>tabelle:event_log","azkKorrekturRepository.korrigieren>tabelle:notifications"],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":520}]},
     "azkKorrekturRepository.zuruecknehmen": {"modul":"lohn","datei":"src/modules/lohn/azk.js","zeile":144,"profile":["master","gf","lohn"],"ecrans":[{"datei":"src/modules/lohn/components/NachweisTab.jsx","zeile":600,"ecran":"AzkKorrekturPanel","ansichten":["lohnauto"],"ancres":["lohn-nachweis-azk-korrektur"]}],"fakten":["kv:state:azkkorrektur","kv:state:eventlog","kv:state:eventlog_stand","kv:state:notifv2","lokal:verlauf:offen","tabelle:event_log","tabelle:notification_gelesen","tabelle:notifications"],"liens":["azkKorrekturRepository.zuruecknehmen>kv:state:eventlog","azkKorrekturRepository.zuruecknehmen>kv:state:notifv2","azkKorrekturRepository.zuruecknehmen>lokal:verlauf:offen","azkKorrekturRepository.zuruecknehmen>tabelle:event_log","azkKorrekturRepository.zuruecknehmen>tabelle:notifications"],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":520}]},
     "backup.adminProtokolleLoeschen": {"modul":"lib","datei":"src/lib/backup.js","zeile":1326,"profile":[],"fakten":["kv:backup:admin_reset:latest","kv:backup:vor_monat_oeffnen:latest","kv:state:admin_reset_audit","kv:state:eventlog","kv:state:eventlog_archiv","kv:state:eventlog_archiv_stand","kv:state:eventlog_stand","kv:state:material","kv:state:notifv2","lokal:verlauf:offen","tabelle:event_log","tabelle:notification_gelesen","tabelle:notifications"],"liens":["backup.adminProtokolleLoeschen>kv:state:eventlog","backup.adminProtokolleLoeschen>kv:state:eventlog_archiv","backup.adminProtokolleLoeschen>kv:state:material","backup.adminProtokolleLoeschen>kv:state:notifv2","backup.adminProtokolleLoeschen>tabelle:event_log","backup.adminProtokolleLoeschen>tabelle:notifications"],"offen":[{"ausdruck":"z.key","datei":"src/lib/backup.js","zeile":1410}]},
-    "backup.backupWiederherstellen": {"modul":"lib","datei":"src/lib/backup.js","zeile":1654,"profile":[],"fakten":["kv:backup:rueckweg_verloren","kv:backup:vor_wiederherstellung:latest","kv:backup:vor_wiederherstellung:t:*","kv:backup:wiederherstellung_abbruch","kv:state:eventlog","kv:state:eventlog_stand","kv:state:notifv2","lokal:verlauf:offen","tabelle:divergenz_marken","tabelle:event_log","tabelle:notification_gelesen","tabelle:notifications","tabelle:sicherung_tabellen","tabelle:sicherungen"],"liens":["backup.backupWiederherstellen>kv:state:eventlog","backup.backupWiederherstellen>kv:state:notifv2","backup.backupWiederherstellen>tabelle:event_log","backup.backupWiederherstellen>tabelle:notifications"],"offen":[{"ausdruck":"key","datei":"src/lib/dokument/loeschGeste.js","zeile":30}]},
-    "backup.dashboardsZuruecksetzen": {"modul":"lib","datei":"src/lib/backup.js","zeile":1046,"profile":[],"fakten":["kv:backup:admin_reset:latest","kv:backup:vor_monat_oeffnen:latest","kv:state:abschluss","kv:state:admin_reset_audit","kv:state:anschlaege","kv:state:anschlag_lesungen","kv:state:antraege","kv:state:anwesen","kv:state:auditmappen","kv:state:baustelle_delete_audit","kv:state:baustellenfotos","kv:state:brett","kv:state:brettack","kv:state:chatindex","kv:state:conf","kv:state:conf2","kv:state:dateien_archiv","kv:state:dateien_status","kv:state:dispomsgs","kv:state:dispoprofiles","kv:state:dossiers","kv:state:elkontrolle","kv:state:erinner","kv:state:eventlog","kv:state:eventlog_archiv","kv:state:eventlog_stand","kv:state:fileindex","kv:state:finanzen","kv:state:fuelreq","kv:state:fuelwk","kv:state:fuhrpark","kv:state:hinweise","kv:state:ist","kv:state:kaskade_journal","kv:state:ketten","kv:state:koordination","kv:state:lehren","kv:state:ln","kv:state:lohn","kv:state:lohnabschluss","kv:state:lohnkonfig","kv:state:lohnkosten","kv:state:material","kv:state:msgs","kv:state:nachfassen","kv:state:nichtkonformitaeten","kv:state:notation","kv:state:notifstatus","kv:state:notifv2","kv:state:personalakte","kv:state:planungsfaelle","kv:state:psaq","kv:state:qualis","kv:state:rechnreg","kv:state:rechnungzuordnung","kv:state:sakrakanal","kv:state:showroom","kv:state:sonstige_antraege","kv:state:statistik","kv:state:statistik_befunde","kv:state:tankbelegzuordnung","kv:state:unterkunft_entscheidungen","kv:state:verf","kv:state:verwaltung","kv:state:wa","kv:state:warueck","kv:state:woerterbuch","lokal:verlauf:offen","tabelle:event_log","tabelle:notification_gelesen","tabelle:notifications","tabelle:sicherung_tabellen","tabelle:sicherungen"],"liens":["backup.dashboardsZuruecksetzen>kv:state:abschluss","backup.dashboardsZuruecksetzen>kv:state:anschlaege","backup.dashboardsZuruecksetzen>kv:state:anschlag_lesungen","backup.dashboardsZuruecksetzen>kv:state:antraege","backup.dashboardsZuruecksetzen>kv:state:anwesen","backup.dashboardsZuruecksetzen>kv:state:auditmappen","backup.dashboardsZuruecksetzen>kv:state:baustelle_delete_audit","backup.dashboardsZuruecksetzen>kv:state:baustellenfotos","backup.dashboardsZuruecksetzen>kv:state:brett","backup.dashboardsZuruecksetzen>kv:state:brettack","backup.dashboardsZuruecksetzen>kv:state:chatindex","backup.dashboardsZuruecksetzen>kv:state:conf","backup.dashboardsZuruecksetzen>kv:state:conf2","backup.dashboardsZuruecksetzen>kv:state:dateien_archiv","backup.dashboardsZuruecksetzen>kv:state:dateien_status","backup.dashboardsZuruecksetzen>kv:state:dispomsgs","backup.dashboardsZuruecksetzen>kv:state:dispoprofiles","backup.dashboardsZuruecksetzen>kv:state:dossiers","backup.dashboardsZuruecksetzen>kv:state:elkontrolle","backup.dashboardsZuruecksetzen>kv:state:erinner","backup.dashboardsZuruecksetzen>kv:state:eventlog","backup.dashboardsZuruecksetzen>kv:state:eventlog_archiv","backup.dashboardsZuruecksetzen>kv:state:fileindex","backup.dashboardsZuruecksetzen>kv:state:finanzen","backup.dashboardsZuruecksetzen>kv:state:fuelreq","backup.dashboardsZuruecksetzen>kv:state:fuelwk","backup.dashboardsZuruecksetzen>kv:state:fuhrpark","backup.dashboardsZuruecksetzen>kv:state:hinweise","backup.dashboardsZuruecksetzen>kv:state:ist","backup.dashboardsZuruecksetzen>kv:state:ketten","backup.dashboardsZuruecksetzen>kv:state:koordination","backup.dashboardsZuruecksetzen>kv:state:lehren","backup.dashboardsZuruecksetzen>kv:state:ln","backup.dashboardsZuruecksetzen>kv:state:lohn","backup.dashboardsZuruecksetzen>kv:state:lohnabschluss","backup.dashboardsZuruecksetzen>kv:state:lohnkonfig","backup.dashboardsZuruecksetzen>kv:state:lohnkosten","backup.dashboardsZuruecksetzen>kv:state:material","backup.dashboardsZuruecksetzen>kv:state:msgs","backup.dashboardsZuruecksetzen>kv:state:nachfassen","backup.dashboardsZuruecksetzen>kv:state:nichtkonformitaeten","backup.dashboardsZuruecksetzen>kv:state:notation","backup.dashboardsZuruecksetzen>kv:state:notifstatus","backup.dashboardsZuruecksetzen>kv:state:notifv2","backup.dashboardsZuruecksetzen>kv:state:personalakte","backup.dashboardsZuruecksetzen>kv:state:planungsfaelle","backup.dashboardsZuruecksetzen>kv:state:qualis","backup.dashboardsZuruecksetzen>kv:state:rechnreg","backup.dashboardsZuruecksetzen>kv:state:rechnungzuordnung","backup.dashboardsZuruecksetzen>kv:state:sakrakanal","backup.dashboardsZuruecksetzen>kv:state:sonstige_antraege","backup.dashboardsZuruecksetzen>kv:state:statistik","backup.dashboardsZuruecksetzen>kv:state:statistik_befunde","backup.dashboardsZuruecksetzen>kv:state:tankbelegzuordnung","backup.dashboardsZuruecksetzen>kv:state:unterkunft_entscheidungen","backup.dashboardsZuruecksetzen>kv:state:verf","backup.dashboardsZuruecksetzen>kv:state:verwaltung","backup.dashboardsZuruecksetzen>kv:state:warueck","backup.dashboardsZuruecksetzen>kv:state:woerterbuch","backup.dashboardsZuruecksetzen>tabelle:event_log","backup.dashboardsZuruecksetzen>tabelle:notifications"],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":520}]},
+    "backup.backupWiederherstellen": {"modul":"lib","datei":"src/lib/backup.js","zeile":1654,"profile":[],"fakten":["kv:backup:rueckweg_verloren","kv:backup:vor_wiederherstellung:latest","kv:backup:vor_wiederherstellung:t:*","kv:backup:wiederherstellung_abbruch","kv:state:eventlog","kv:state:eventlog_stand","kv:state:notifv2","lokal:verlauf:offen","tabelle:divergenz_marken","tabelle:event_log","tabelle:notification_gelesen","tabelle:notifications","tabelle:sicherung_tabellen","tabelle:sicherungen"],"liens":["backup.backupWiederherstellen>kv:state:eventlog","backup.backupWiederherstellen>kv:state:notifv2","backup.backupWiederherstellen>tabelle:event_log","backup.backupWiederherstellen>tabelle:notifications"],"offen":[{"ausdruck":"key","datei":"src/lib/dokument/loeschGeste.js","zeile":26}]},
+    "backup.dashboardsZuruecksetzen": {"modul":"lib","datei":"src/lib/backup.js","zeile":1046,"profile":[],"fakten":["kv:backup:admin_reset:latest","kv:backup:vor_monat_oeffnen:latest","kv:state:abschluss","kv:state:admin_reset_audit","kv:state:anschlaege","kv:state:anschlag_lesungen","kv:state:antraege","kv:state:anwesen","kv:state:auditmappen","kv:state:baustelle_delete_audit","kv:state:baustellenfotos","kv:state:brett","kv:state:brettack","kv:state:chatindex","kv:state:conf","kv:state:conf2","kv:state:dateien_archiv","kv:state:dateien_status","kv:state:dispomsgs","kv:state:dispoprofiles","kv:state:dossiers","kv:state:elkontrolle","kv:state:erinner","kv:state:eventlog","kv:state:eventlog_archiv","kv:state:eventlog_stand","kv:state:fileindex","kv:state:finanzen","kv:state:fuelreq","kv:state:fuelwk","kv:state:fuhrpark","kv:state:hinweise","kv:state:ist","kv:state:kaskade_journal","kv:state:ketten","kv:state:koordination","kv:state:lehren","kv:state:ln","kv:state:lohn","kv:state:lohnabschluss","kv:state:lohnkonfig","kv:state:lohnkosten","kv:state:material","kv:state:msgs","kv:state:nachfassen","kv:state:nichtkonformitaeten","kv:state:notation","kv:state:notifstatus","kv:state:notifv2","kv:state:personalakte","kv:state:planungsfaelle","kv:state:psaq","kv:state:qualis","kv:state:rechnreg","kv:state:rechnungzuordnung","kv:state:sakrakanal","kv:state:showroom","kv:state:sonstige_antraege","kv:state:statistik","kv:state:statistik_befunde","kv:state:tankbelegzuordnung","kv:state:unterkunft_entscheidungen","kv:state:verf","kv:state:verwaltung","kv:state:wa","kv:state:warueck","kv:state:woerterbuch","lokal:verlauf:offen","tabelle:event_log","tabelle:notification_gelesen","tabelle:notifications","tabelle:sicherung_tabellen","tabelle:sicherungen"],"liens":["backup.dashboardsZuruecksetzen>kv:state:abschluss","backup.dashboardsZuruecksetzen>kv:state:anschlaege","backup.dashboardsZuruecksetzen>kv:state:anschlag_lesungen","backup.dashboardsZuruecksetzen>kv:state:antraege","backup.dashboardsZuruecksetzen>kv:state:anwesen","backup.dashboardsZuruecksetzen>kv:state:auditmappen","backup.dashboardsZuruecksetzen>kv:state:baustelle_delete_audit","backup.dashboardsZuruecksetzen>kv:state:baustellenfotos","backup.dashboardsZuruecksetzen>kv:state:brett","backup.dashboardsZuruecksetzen>kv:state:brettack","backup.dashboardsZuruecksetzen>kv:state:chatindex","backup.dashboardsZuruecksetzen>kv:state:conf","backup.dashboardsZuruecksetzen>kv:state:conf2","backup.dashboardsZuruecksetzen>kv:state:dateien_archiv","backup.dashboardsZuruecksetzen>kv:state:dateien_status","backup.dashboardsZuruecksetzen>kv:state:dispomsgs","backup.dashboardsZuruecksetzen>kv:state:dispoprofiles","backup.dashboardsZuruecksetzen>kv:state:dossiers","backup.dashboardsZuruecksetzen>kv:state:elkontrolle","backup.dashboardsZuruecksetzen>kv:state:erinner","backup.dashboardsZuruecksetzen>kv:state:eventlog","backup.dashboardsZuruecksetzen>kv:state:eventlog_archiv","backup.dashboardsZuruecksetzen>kv:state:fileindex","backup.dashboardsZuruecksetzen>kv:state:finanzen","backup.dashboardsZuruecksetzen>kv:state:fuelreq","backup.dashboardsZuruecksetzen>kv:state:fuelwk","backup.dashboardsZuruecksetzen>kv:state:fuhrpark","backup.dashboardsZuruecksetzen>kv:state:hinweise","backup.dashboardsZuruecksetzen>kv:state:ist","backup.dashboardsZuruecksetzen>kv:state:ketten","backup.dashboardsZuruecksetzen>kv:state:koordination","backup.dashboardsZuruecksetzen>kv:state:lehren","backup.dashboardsZuruecksetzen>kv:state:ln","backup.dashboardsZuruecksetzen>kv:state:lohn","backup.dashboardsZuruecksetzen>kv:state:lohnabschluss","backup.dashboardsZuruecksetzen>kv:state:lohnkonfig","backup.dashboardsZuruecksetzen>kv:state:lohnkosten","backup.dashboardsZuruecksetzen>kv:state:material","backup.dashboardsZuruecksetzen>kv:state:msgs","backup.dashboardsZuruecksetzen>kv:state:nachfassen","backup.dashboardsZuruecksetzen>kv:state:nichtkonformitaeten","backup.dashboardsZuruecksetzen>kv:state:notation","backup.dashboardsZuruecksetzen>kv:state:notifstatus","backup.dashboardsZuruecksetzen>kv:state:notifv2","backup.dashboardsZuruecksetzen>kv:state:personalakte","backup.dashboardsZuruecksetzen>kv:state:planungsfaelle","backup.dashboardsZuruecksetzen>kv:state:qualis","backup.dashboardsZuruecksetzen>kv:state:rechnreg","backup.dashboardsZuruecksetzen>kv:state:rechnungzuordnung","backup.dashboardsZuruecksetzen>kv:state:sakrakanal","backup.dashboardsZuruecksetzen>kv:state:sonstige_antraege","backup.dashboardsZuruecksetzen>kv:state:statistik","backup.dashboardsZuruecksetzen>kv:state:statistik_befunde","backup.dashboardsZuruecksetzen>kv:state:tankbelegzuordnung","backup.dashboardsZuruecksetzen>kv:state:unterkunft_entscheidungen","backup.dashboardsZuruecksetzen>kv:state:verf","backup.dashboardsZuruecksetzen>kv:state:verwaltung","backup.dashboardsZuruecksetzen>kv:state:warueck","backup.dashboardsZuruecksetzen>kv:state:woerterbuch","backup.dashboardsZuruecksetzen>tabelle:event_log","backup.dashboardsZuruecksetzen>tabelle:notifications"],"offen":[{"ausdruck":"key","datei":"src/lib/dokument/loeschGeste.js","zeile":26}]},
     "baremRepository.wechseln": {"modul":"einsatzsteuerung","datei":"src/modules/einsatzsteuerung/repository.js","zeile":75,"profile":["master","gf","einsatzleiter"],"ecrans":[{"datei":"src/legacy/App.jsx","zeile":7709,"ecran":"PlanEdit","ansichten":["plan"],"ancres":["barem.feinjustierung","barem.satz","einsatzleiter-plan-material-auto","k2-abgerechnet","k2-eigentum","k2-einheit"]},{"datei":"src/legacy/App.jsx","zeile":11396,"ecran":"PlanEdit","ansichten":["plan"],"ancres":["barem.feinjustierung","barem.satz","einsatzleiter-plan-material-auto","k2-abgerechnet","k2-eigentum","k2-einheit"]}],"fakten":["kv:state:bareme","kv:state:eventlog","kv:state:eventlog_stand","lokal:verlauf:offen","tabelle:event_log"],"liens":["baremRepository.wechseln>kv:state:bareme","baremRepository.wechseln>kv:state:eventlog","baremRepository.wechseln>lokal:verlauf:offen","baremRepository.wechseln>tabelle:event_log"],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":520}]},
     "baustelleCascade.verwaisteBaustellendatenBereinigen": {"modul":"lib","datei":"src/lib/baustelleCascade.js","zeile":2448,"profile":[],"fakten":["kv:backup:admin_reset:latest","kv:chat:konv:*","kv:file:*","kv:plan:week:*","kv:state:baustelle_delete_audit","kv:state:dateien_archiv","kv:state:dateien_status","kv:state:eventlog","kv:state:eventlog_stand","kv:state:fileindex","kv:state:kaskade_journal","kv:state:notifv2","lokal:v2:planung:sync_fehler","lokal:verlauf:offen","tabelle:agg_ma_stunden","tabelle:app_state","tabelle:app_state_bereich_override","tabelle:app_state_ma_dateiautor","tabelle:app_state_signal","tabelle:baustellen","tabelle:baustellen_loeschlaeufe","tabelle:baustellen_loeschungen","tabelle:divergenz_marken","tabelle:dokumente_kopf_stand","tabelle:erinnerungen","tabelle:event_log","tabelle:eventlog_archiv_marken","tabelle:konversationen","tabelle:kv_dateien_stand","tabelle:notification_gelesen","tabelle:notifications","tabelle:papierkorb","tabelle:plan_bloecke","tabelle:plan_wochen","tabelle:rechte_katalog","tabelle:role_permissions","tabelle:schicht_zeilen","tabelle:schichten","tabelle:tankbelege","tabelle:zuweisungen"],"liens":["baustelleCascade.verwaisteBaustellendatenBereinigen>kv:chat:konv:*","baustelleCascade.verwaisteBaustellendatenBereinigen>kv:file:*","baustelleCascade.verwaisteBaustellendatenBereinigen>kv:plan:week:*","baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:baustelle_delete_audit","baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:dateien_archiv","baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:dateien_status","baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:eventlog","baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:fileindex","baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:app_state","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:eventlog_archiv_marken","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:papierkorb","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_wochen","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:role_permissions","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:schicht_zeilen","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:schichten","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:tankbelege","baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:zuweisungen"],"offen":[{"ausdruck":"k","datei":"src/lib/baustelleCascade.js","zeile":745}]},
     "befundRepository.aufgabeTrennen": {"modul":"statistik","datei":"src/modules/statistik/befunde.js","zeile":298,"profile":[],"fakten":["kv:state:eventlog","kv:state:eventlog_stand","kv:state:notifv2","kv:state:statistik_befunde","lokal:verlauf:offen","tabelle:event_log","tabelle:notification_gelesen","tabelle:notifications"],"liens":["befundRepository.aufgabeTrennen>kv:state:eventlog","befundRepository.aufgabeTrennen>kv:state:notifv2","befundRepository.aufgabeTrennen>lokal:verlauf:offen","befundRepository.aufgabeTrennen>tabelle:event_log","befundRepository.aufgabeTrennen>tabelle:notifications"],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":520}]},
@@ -5247,7 +5288,7 @@
     "fuhrparkRepository.zuordnungPeriodeSpeichern": {"modul":"fuhrpark","datei":"src/modules/fuhrpark/repository.js","zeile":1633,"profile":["master","gf","fuhrpark","mitarbeiter"],"ecrans":[{"datei":"src/legacy/App.jsx","zeile":7240,"ecran":"PlanEdit","ansichten":["plan"],"ancres":["barem.feinjustierung","barem.satz","einsatzleiter-plan-material-auto","k2-abgerechnet","k2-eigentum","k2-einheit"],"durch":"src/modules/fuhrpark/hooks.js#useFuhrpark"},{"datei":"src/legacy/App.jsx","zeile":20340,"ecran":"MaFahrzeugPanel","ansichten":["*ma"],"ancres":["fuhrpark-qr-selfservice-ma"],"durch":"src/modules/fuhrpark/hooks.js#useFuhrpark"},{"datei":"src/modules/diagnose/components/DiagnoseView.jsx","zeile":384,"ecran":"DiagnoseView","ansichten":["diagnose"],"ancres":["dg.master-schalter","dg.system-health","diagnose.echtzeit.kanal","diagnose.fehler.liste","diagnose.fehler.zahl"],"durch":"src/modules/fuhrpark/hooks.js#useFuhrpark"},{"datei":"src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx","zeile":58,"ecran":"FahrgemeinschaftBereich","ansichten":["fahrgemeinschaft"],"ancres":["fg.reiter-fahrten","fg.reiter-nichtoptimiert","fg.reiter-probleme","fg.reiter-statistik","fg.reiter-vorschlaege"],"durch":"src/modules/fuhrpark/hooks.js#useFuhrpark"}],"fakten":["kv:state:fuhrpark","kv:state:notifv2","tabelle:notification_gelesen","tabelle:notifications"],"liens":["fuhrparkRepository.zuordnungPeriodeSpeichern>kv:state:fuhrpark","fuhrparkRepository.zuordnungPeriodeSpeichern>kv:state:notifv2","fuhrparkRepository.zuordnungPeriodeSpeichern>tabelle:notifications"],"offen":[]},
     "funktionenRepository.funktionenBestaetigen": {"modul":"verwaltung","datei":"src/modules/verwaltung/funktionenRepository.js","zeile":103,"profile":["master","gf","verwaltung"],"ecrans":[{"datei":"src/legacy/App.jsx","zeile":19430,"ecran":"Stammdaten","ansichten":["stamm"],"ancres":["schreibrecht.","stamm.kraftstoff-parameter-lesend","stammdaten.alle_rechte","stammdaten.funktionen","stammdaten.kombinationen","stammdaten.kombinationen.aktiv"]}],"fakten":["kv:app:stammdaten","kv:state:eventlog","kv:state:eventlog_stand","kv:state:notifv2","kv:state:verwaltung","lokal:verlauf:offen","tabelle:event_log","tabelle:notification_gelesen","tabelle:notifications"],"liens":["funktionenRepository.funktionenBestaetigen>kv:app:stammdaten","funktionenRepository.funktionenBestaetigen>kv:state:eventlog","funktionenRepository.funktionenBestaetigen>kv:state:notifv2","funktionenRepository.funktionenBestaetigen>kv:state:verwaltung","funktionenRepository.funktionenBestaetigen>lokal:verlauf:offen","funktionenRepository.funktionenBestaetigen>tabelle:event_log","funktionenRepository.funktionenBestaetigen>tabelle:notifications"],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":520}]},
     "funktionenRepository.funktionenZuruecknehmen": {"modul":"verwaltung","datei":"src/modules/verwaltung/funktionenRepository.js","zeile":178,"profile":["master","gf","verwaltung"],"ecrans":[{"datei":"src/legacy/App.jsx","zeile":19432,"ecran":"Stammdaten","ansichten":["stamm"],"ancres":["schreibrecht.","stamm.kraftstoff-parameter-lesend","stammdaten.alle_rechte","stammdaten.funktionen","stammdaten.kombinationen","stammdaten.kombinationen.aktiv"]}],"fakten":["kv:app:stammdaten","kv:state:eventlog","kv:state:eventlog_stand","kv:state:notifv2","kv:state:verwaltung","lokal:verlauf:offen","tabelle:event_log","tabelle:notification_gelesen","tabelle:notifications"],"liens":["funktionenRepository.funktionenZuruecknehmen>kv:app:stammdaten","funktionenRepository.funktionenZuruecknehmen>kv:state:eventlog","funktionenRepository.funktionenZuruecknehmen>kv:state:notifv2","funktionenRepository.funktionenZuruecknehmen>kv:state:verwaltung","funktionenRepository.funktionenZuruecknehmen>lokal:verlauf:offen","funktionenRepository.funktionenZuruecknehmen>tabelle:event_log","funktionenRepository.funktionenZuruecknehmen>tabelle:notifications"],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":520}]},
-    "global.globalDemoAktivieren": {"modul":"demo","datei":"src/modules/demo/global.js","zeile":80,"profile":[],"fakten":["kv:app:demoglobal","kv:demo:*","kv:demo:app:stammdaten","kv:demo:chat:konv:*","kv:demo:file:*","kv:demo:foto:*","kv:demo:foto:d:*","kv:demo:plan:index","kv:demo:plan:week:*","kv:demo:state:eventlog_stand","kv:state:eventlog","kv:state:eventlog_stand","lokal:verlauf:offen","tabelle:event_log"],"liens":["global.globalDemoAktivieren>kv:state:eventlog","global.globalDemoAktivieren>lokal:verlauf:offen","global.globalDemoAktivieren>tabelle:event_log"],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":520}]},
+    "global.globalDemoAktivieren": {"modul":"demo","datei":"src/modules/demo/global.js","zeile":80,"profile":[],"fakten":["kv:app:demoglobal","kv:demo:*","kv:demo:app:stammdaten","kv:demo:chat:konv:*","kv:demo:file:*","kv:demo:foto:*","kv:demo:foto:d:*","kv:demo:plan:index","kv:demo:plan:week:*","kv:demo:state:eventlog_stand","kv:state:eventlog","kv:state:eventlog_stand","lokal:verlauf:offen","tabelle:event_log"],"liens":["global.globalDemoAktivieren>kv:state:eventlog","global.globalDemoAktivieren>lokal:verlauf:offen","global.globalDemoAktivieren>tabelle:event_log"],"offen":[{"ausdruck":"key","datei":"src/lib/dokument/loeschGeste.js","zeile":26}]},
     "global.globalDemoDeaktivieren": {"modul":"demo","datei":"src/modules/demo/global.js","zeile":273,"profile":[],"fakten":["kv:app:demoglobal","kv:state:eventlog","kv:state:eventlog_stand","lokal:verlauf:offen","tabelle:event_log"],"liens":["global.globalDemoDeaktivieren>kv:state:eventlog","global.globalDemoDeaktivieren>lokal:verlauf:offen","global.globalDemoDeaktivieren>tabelle:event_log"],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":520}]},
     "kanalRepository.alsGelesen": {"modul":"ln","datei":"src/modules/ln/kanalRepository.js","zeile":142,"profile":["master","gf","teamleiter","lnb","mitarbeiter"],"ecrans":[{"datei":"src/modules/ln/components/SakraKanal.jsx","zeile":37,"ecran":"SakraKanal","ansichten":["ln","ma:antr"],"ancres":[],"durch":"src/modules/ln/hooks.js#useSakraKanal"}],"fakten":["kv:state:sakrakanal"],"liens":["kanalRepository.alsGelesen>kv:state:sakrakanal"],"offen":[]},
     "kanalRepository.pinnen": {"modul":"ln","datei":"src/modules/ln/kanalRepository.js","zeile":114,"profile":["master","gf","teamleiter","lnb","mitarbeiter"],"ecrans":[{"datei":"src/modules/ln/components/SakraKanal.jsx","zeile":37,"ecran":"SakraKanal","ansichten":["ln","ma:antr"],"ancres":[],"durch":"src/modules/ln/hooks.js#useSakraKanal"}],"fakten":["kv:state:eventlog","kv:state:eventlog_stand","kv:state:sakrakanal","lokal:verlauf:offen","tabelle:event_log"],"liens":["kanalRepository.pinnen>kv:state:eventlog","kanalRepository.pinnen>kv:state:sakrakanal","kanalRepository.pinnen>lokal:verlauf:offen","kanalRepository.pinnen>tabelle:event_log"],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":520}]},
@@ -36477,11 +36518,6 @@
     "fait": "kv:?",
     "orte": [
      {
-      "datei": "src/legacy/App.jsx",
-      "zeile": 8605,
-      "einheit": "PlanEdit"
-     },
-     {
       "datei": "src/lib/baustelleCascade.js",
       "zeile": 2521,
       "einheit": "paarSchreiben"
@@ -36493,8 +36529,28 @@
      },
      {
       "datei": "src/lib/dokument/loeschGeste.js",
-      "zeile": 55,
+      "zeile": 35,
+      "einheit": "ersetzenMitLoeschGeste"
+     },
+     {
+      "datei": "src/lib/dokument/loeschGeste.js",
+      "zeile": 69,
       "einheit": "loeschGesteSchreiben"
+     },
+     {
+      "datei": "src/lib/dokument/loeschGeste.js",
+      "zeile": 72,
+      "einheit": "loeschGesteSchreiben"
+     },
+     {
+      "datei": "src/lib/duplikationSchreiben.js",
+      "zeile": 28,
+      "einheit": "duplikationSchreiben"
+     },
+     {
+      "datei": "src/lib/duplikationSchreiben.js",
+      "zeile": 28,
+      "einheit": "duplikationSchreiben"
      },
      {
       "datei": "src/lib/geo.js",
@@ -37479,6 +37535,16 @@
     ]
    },
    {
+    "fait": "rpc:app_state_setzen_mit_entfernen",
+    "orte": [
+     {
+      "datei": "src/supabase.js",
+      "zeile": 821,
+      "einheit": "<module>"
+     }
+    ]
+   },
+   {
     "fait": "rpc:baustelle_loeschen_vorschau",
     "orte": [
      {
@@ -37822,13 +37888,6 @@
     "ausdruck": "droleKey"
    },
    {
-    "art": "kv",
-    "modus": "schreibt",
-    "datei": "src/legacy/App.jsx",
-    "zeile": 8605,
-    "ausdruck": "k"
-   },
-   {
     "art": "lokal",
     "modus": "schreibt",
     "datei": "src/legacy/App.jsx",
@@ -37937,6 +37996,13 @@
     "art": "kv",
     "modus": "liest",
     "datei": "src/lib/dokument/loeschGeste.js",
+    "zeile": 25,
+    "ausdruck": "key"
+   },
+   {
+    "art": "kv",
+    "modus": "schreibt",
+    "datei": "src/lib/dokument/loeschGeste.js",
     "zeile": 26,
     "ausdruck": "key"
    },
@@ -37944,21 +38010,49 @@
     "art": "kv",
     "modus": "schreibt",
     "datei": "src/lib/dokument/loeschGeste.js",
-    "zeile": 30,
-    "ausdruck": "key"
-   },
-   {
-    "art": "kv",
-    "modus": "schreibt",
-    "datei": "src/lib/dokument/loeschGeste.js",
-    "zeile": 55,
+    "zeile": 26,
     "ausdruck": "key"
    },
    {
     "art": "kv",
     "modus": "liest",
     "datei": "src/lib/dokument/loeschGeste.js",
-    "zeile": 55,
+    "zeile": 31,
+    "ausdruck": "key"
+   },
+   {
+    "art": "kv",
+    "modus": "schreibt",
+    "datei": "src/lib/dokument/loeschGeste.js",
+    "zeile": 35,
+    "ausdruck": "key"
+   },
+   {
+    "art": "kv",
+    "modus": "schreibt",
+    "datei": "src/lib/dokument/loeschGeste.js",
+    "zeile": 69,
+    "ausdruck": "key"
+   },
+   {
+    "art": "kv",
+    "modus": "liest",
+    "datei": "src/lib/dokument/loeschGeste.js",
+    "zeile": 69,
+    "ausdruck": "key"
+   },
+   {
+    "art": "kv",
+    "modus": "schreibt",
+    "datei": "src/lib/dokument/loeschGeste.js",
+    "zeile": 72,
+    "ausdruck": "key"
+   },
+   {
+    "art": "kv",
+    "modus": "liest",
+    "datei": "src/lib/dokument/loeschGeste.js",
+    "zeile": 72,
     "ausdruck": "key"
    },
    {
@@ -37974,6 +38068,20 @@
     "datei": "src/lib/dokument/serverZaehler.js",
     "zeile": 22,
     "ausdruck": "name"
+   },
+   {
+    "art": "kv",
+    "modus": "schreibt",
+    "datei": "src/lib/duplikationSchreiben.js",
+    "zeile": 28,
+    "ausdruck": "k"
+   },
+   {
+    "art": "kv",
+    "modus": "schreibt",
+    "datei": "src/lib/duplikationSchreiben.js",
+    "zeile": 28,
+    "ausdruck": "k"
    },
    {
     "art": "kv",
