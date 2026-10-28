@@ -73,7 +73,7 @@ describe("R35 C2 ② — l'hôte n'avale plus de clic", () => {
   const src = readFileSync("src/modules/phasec/PhaseCSchirme.jsx", "utf8");
   it("plus de verrou qui rend sans rien dire ; chaque coche passe par la file", () => {
     expect(src).not.toMatch(/if \(punktLaeuft\.current\) return;/);
-    expect(src).toMatch(/punktKette\.current\.anstellen\(\(\) => aktenRepository\.punktGeprueft\(a\.nummer,/);
+    expect(src).toMatch(/punktKette\.anstellen\(\(\) => aktenRepository\.punktGeprueft\(a\.nummer,/);
   });
 });
 

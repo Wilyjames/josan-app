@@ -138,7 +138,7 @@ export default function MaDokument({
   // signe pas, ni par le Sakra ni par le client sur son appareil. Le refus dit
   // quand et par qui le plan a changé (fassungStand.js).
   const ueberholtRoh = useMemo(
-    () => (dokument ? fassungUeberholt(dokument, data && data.weeks, data ? data.stammdaten : undefined) : null), [data, dokument]); const [lnInformiert, setLnInformiert] = useState(""); useEffect(() => { /* R35 · 28.10.2026 (lnAktualisierung.js) : jamais d'impasse — une version plus récente non dépassée s'ouvre (c) ; sinon UNE cloche au LN-Management (b), puis la phrase (a) */ const w = nurLesen ? null : lnMaWeiter({ dokument, kette, ueberholt: ueberholtRoh, pruefe: (x) => fassungUeberholt(x, data && data.weeks, data ? data.stammdaten : undefined) }); if (!w) return undefined; if (w.art === "wechseln") { if (typeof onOeffnen === "function") onOeffnen(w.id); return undefined; } let weg = false; lnAktualisierungFordern(w.dokument, ueberholtRoh, { person, sende: (m) => notificationsRepository.sende(m) }).then((r) => { if (!weg && r && r.refus && r.refus.informiert) setLnInformiert(w.quelleId); }); return () => { weg = true; }; }, [ueberholtRoh, kette, nurLesen]); const ueberholt = ueberholtRoh && lnInformiert ? lnAktualisierungRefus(ueberholtRoh) : ueberholtRoh; // eslint-disable-line react-hooks/exhaustive-deps
+    () => (dokument ? fassungUeberholt(dokument, data && data.weeks, data ? data.stammdaten : undefined) : null), [data, dokument]); const [lnInformiert, setLnInformiert] = useState(""); const lnWeiter = () => (nurLesen ? null : lnMaWeiter({ dokument, kette, ueberholt: ueberholtRoh, pruefe: (x) => fassungUeberholt(x, data && data.weeks, data ? data.stammdaten : undefined) })); useEffect(() => { /* R35 · 28.10.2026 (c) : une version plus récente, non dépassée, s'ouvre d'elle-même — une navigation, ni écriture ni cloche */ const w = lnWeiter(); if (w && w.art === "wechseln" && typeof onOeffnen === "function") onOeffnen(w.id); }, [ueberholtRoh, kette, nurLesen]); const ueberholt = ueberholtRoh && lnInformiert ? lnAktualisierungRefus(ueberholtRoh) : ueberholtRoh; const lnMelden = () => { /* R35 (a)+(b) : AU GESTE « In der App unterschreiben » refusé (DokumentAnsicht#onGesteVerweigert) — UNE cloche (id stable), puis la phrase */ const w = lnWeiter(); if (!w || w.art !== "melden") return; lnAktualisierungFordern(w.dokument, ueberholtRoh, { person, sende: (m) => notificationsRepository.sende(m) }).then((r) => { if (r && r.refus && r.refus.informiert) { setLnInformiert(w.quelleId); sag(r.refus.text); } }); }; // eslint-disable-line react-hooks/exhaustive-deps -- lnWeiter et onOeffnen se relisent à chaque rendu ; seul un changement de version ou de plan relance le saut
   // 08.10.2026 · Wortlaut 513 — le nom proposé pour le Bauüberwacher : les
   // contacts du Zusatz et l'Ansprechpartner de la cellule du Kasten, des
   // Schichten de CE document. "" quand rien n'est connu : le champ se tape.
@@ -359,7 +359,7 @@ export default function MaDokument({
   // clic (pour que la zone dise pourquoi elle refuse), puis la porte le rejuge
   // au moment du geste. Aucun domaine de la matrice.
   const unterschriftFaeden = nurLesen ? {} : {
-    unterschriftPruefen: (zone, o) =>
+    onGesteVerweigert: () => lnMelden(), unterschriftPruefen: (zone, o) =>
       ueberholt || darfZoneUnterschreiben(zone, person, dokument, einsaetze || [], o),
     onUnterschreiben: async (dokId, { zone, bild, kundenName = "" } = {}) => {
       if (ueberholt) return { refus: ueberholt };

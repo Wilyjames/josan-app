@@ -13,7 +13,7 @@
 //  Zähler, dann die Einträge).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import fs from "node:fs";
+import fs from "node:fs"; import process from "node:process";
 import { baseAufbauen, setzen, lesen, aendern, U } from "../../../__tests__/w4/_ma-schreiben.js";
 import { aktenRegisterAus, aktenRegisterZurueck, akteKonsolidieren } from "../../../lib/akte.js";
 import { matrixAusDemCode } from "../../../__tests__/bugs947/l15/_matrix-aus-dem-code.js";

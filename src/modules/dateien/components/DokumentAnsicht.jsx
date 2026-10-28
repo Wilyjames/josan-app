@@ -260,7 +260,7 @@ export default function DokumentAnsicht({
   //   unterschriftPruefen(zone, { kundenName }) → refus | null — l'hôte y pose
   //   `darfZoneUnterschreiben` avec la personne connectée et les Einsätze du
   //   document. Sans eux, les zones se lisent, et ne se signent pas ici.
-  onUnterschreiben, unterschriftPruefen,
+  onUnterschreiben, unterschriftPruefen, onGesteVerweigert, // R35 · 28.10.2026 : `onGesteVerweigert()` — la zone a refusé AU GESTE ; l'hôte y attache sa suite (MaDokument : la cloche au LN-Management)
   // Wortlaut 263 ② — le Leistungsnachweis-Manager corrige à la main, AVANT
   // l'envoi :
   //   onKorrigieren(id, aenderungen, { von }) → { refus } | { geaendert: n }
@@ -532,7 +532,7 @@ export default function DokumentAnsicht({
   };
   const inDerAppUnterschreiben = () => {
     const m = meineZone();
-    if (!m.zone) { setMeinRefus(m.text); if (toast) toast(m.text, "warn"); return; }
+    if (!m.zone) { setMeinRefus(m.text); if (toast) toast(m.text, "warn"); if (typeof onGesteVerweigert === "function") onGesteVerweigert(); return; }
     setMeinRefus("");
     setRefusText("");
     // Wortlaut 475 : lire en pleine taille, puis le pad depuis le lecteur ;
