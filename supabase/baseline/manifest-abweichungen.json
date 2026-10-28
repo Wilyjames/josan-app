@@ -1679,6 +1679,10 @@
       "spalte:monatsabschluesse.daten",
       "spalte:monatsabschluesse.kv_version"
     ],
+    "20261030030300": [
+      "funktion:app_state_dokumente_geaendert(p_alt text, p_neu text)",
+      "koerper:app_state_dokumente_geaendert(p_alt text, p_neu text)"
+    ],
     "20261030040000": [
       "funktion:realtime_kanal_melden()",
       "funktion:realtime_thema_lesbar(p_topic text)",
