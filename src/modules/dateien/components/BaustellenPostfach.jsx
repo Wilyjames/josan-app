@@ -29,7 +29,7 @@ import { doppelteZuordnung, doppeltMitFuer, manuelleRechnungenFuer } from "../..
 import { DROLE_LABEL, schreibRechteAktuell } from "../../../lib/roles.js"; import { useSchreibWache } from "../../verwaltung/components/schreibWache.js"; import { darfDoppelbelegFreigeben } from "../../kraftstoff/logic.js";
 import ContactActions from "../../../components/ContactActions.jsx";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
-import { NOTATION_KEY } from "../../notation/repository.js";
+import { NOTATION_KEY } from "../../notation/repository.js"; import { nichtkonformitaetenRepository, NK_QK } from "../../../lib/audit/nichtkonformitaeten.js";   // EXT-04 · PF2
 import { stellungnahmenFuerBaustelle } from "../../notation/logic.js";
 import { ANSCHLAEGE_KEY, ANSCHLAEGE_QK } from "../../anschlaege/repository.js";
 // Bloc 8 — les messages du canal Sakra rattaches a cette Baustelle.
@@ -54,7 +54,7 @@ import { usePostfachSidecars } from "../hooks.js";
 import { dateienRepository, FOTOS_QK } from "../repository.js";
 import {
   postfachBaustellen, baustelleAusKey, postfachLn, postfachKraftstoff,
-  postfachMaterial, postfachEreignisse, postfachTeam, zielBefund,
+  postfachMaterial, postfachEreignisse, postfachTeam, zielBefund, postfachNks,
 } from "../logic.js";
 import { useMaterial } from "../../material/hooks.js";
 // PHASE C · 29.09.2026 (clause 219) — la porte des quatre écrans. Le module
@@ -717,7 +717,7 @@ export default function BaustellenPostfach(props) {
   const week = kasten ? weeks[kasten.wi] : null;
 
   const { fuelreq, tbZuordnung, fotos } = usePostfachSidecars();
-  const notationQ = useQuery({ queryKey: ["notation", "raw"], queryFn: () => sGet(NOTATION_KEY, { stellungnahmen: [] }) });
+  const notationQ = useQuery({ queryKey: ["notation", "raw"], queryFn: () => sGet(NOTATION_KEY, { stellungnahmen: [] }) }); const nkQ = useQuery({ queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste() });   // PF2 : lecture seule
   const anschlaegeQ = useQuery({ queryKey: ANSCHLAEGE_QK, queryFn: () => sGet(ANSCHLAEGE_KEY, { items: [] }) });
 
   const einsaetze = useMemo(() => (week ? weekEinsaetze(week) : []), [week]);
@@ -773,7 +773,7 @@ export default function BaustellenPostfach(props) {
       .filter((o) => matNormName(o.baustelle) === matNormName(kasten.title))),
     [matHook.inventar, matHook.bewegungen, weeks, kasten]);
   const stellung = useMemo(() => stellungnahmenFuerBaustelle((notationQ.data && notationQ.data.stellungnahmen) || [], kasten && kasten.title), [notationQ.data, kasten]);
-  const ereignisse = useMemo(() => (week && kasten ? postfachEreignisse(week, kasten.bi, stellung) : []), [week, kasten, stellung]);
+  const ereignisse = useMemo(() => (week && kasten ? postfachEreignisse(week, kasten.bi, stellung, postfachNks(nkQ.data, { titel: kasten.title, drole, person: verlaufAkteur(), schreibRechte: schreibRechteAktuell() })) : []), [week, kasten, stellung, nkQ.data, drole]);   // EXT-04 · PF2
   const team = useMemo(() => (kasten ? postfachTeam(week, kasten.bi, einsaetze) : []), [kasten, week, einsaetze]);
   // 11.09.2026 — la liste passe maintenant dans un `useMemo` (les pièces du
   // dossier, plus bas) : sans mémo propre, elle changeait d'identité à chaque
