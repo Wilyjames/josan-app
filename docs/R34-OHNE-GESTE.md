@@ -102,3 +102,9 @@ Die Ansichten je Rolle (Menüpunkte je Rundgang): teamleiter 64, chefin 107, mas
 - Zeitgetriebene Glocken (TÜV-Frist, Rückgabe fällig, AU fehlt …) entstehen weiter im Client-Wächter beim ERSTEN Öffnen nach Eintritt des Fakts (danach 0); die vollständige Lösung ist ein Server-Cron.
 - Bank-Double: `GET notifications` mit Einbettung `notification_gelesen(...)` → 400 im PGlite-Double (nur Lesen; Glocken-Liste im Double leer).
 
+
+## R3.5 · fix/r35-ohne-geste — Plankasten öffnen schreibt keinen Verlauf
+
+| Retest 3.4 Stufe 2 | Quelle | Fix | Bank |
+|---|---|---|---|
+| einsatzleiter › Schicht-Details › Checkliste öffnen → 1× `POST rpc/verlauf_anhaengen` „plan_kasten_uebernommen“, ref „02.11-08.11.26“ | `planungRepository.praesenzSetzen` (App.jsx, Präsenz-Effekt auf `offenerKasten`): ein GEÖFFNETER Kasten schrieb sofort das Akt „übernommen“ (und beim Schließen „freigegeben“). | Das Akt wird in der Porte FORMULIERT und beim ERSTEN Schreiben der Woche bei offenem Kasten gespielt (`planGeschriebenMelden` → `kastenUebernahmeNotieren`), einmal je geöffnetem Kasten; „freigegeben“ nur, wenn „übernommen“ notiert war. Öffnen/Schließen ohne Schreiben: 0 Verlauf. Die Präsenz-Pastille selbst bleibt (`plan:praesenz:<tag>`). | `src/__tests__/r33-praesenz-nur-mit-kasten.test.js` ② (ohne Fix rot) ③ ④; w2-zwei-planer ④ |
