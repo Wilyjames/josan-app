@@ -87,7 +87,7 @@ class Netz {
 const NAV = "nav.side-nav button, nav.side-nav a";
 const ZUSTAND = () => {
   const m = document.querySelector("main.main") || document.body;
-  const t = m.innerText || "";
+  const t = m.textContent || "";   // textContent : sans mise en page forcée (innerText la forçait à chaque sondage — l'instrument pesait sur la mesure)
   return { len: t.length, kopf: t.slice(0, 200), busy: m.querySelectorAll(".skel,[aria-busy=true]").length, zeilen: m.querySelectorAll("tr").length, platz: m.querySelectorAll("[data-platzhalter]").length, knoten: m.getElementsByTagName("*").length };
 };
 const norm = (t) => t.replace(/\b\d{1,2}:\d{2}(:\d{2})?\b/g, "hh:mm").replace(/vor \d+ (Sek|Min|Std)\.?\w*/g, "vor n").replace(/[ \t]+/g, " ");
@@ -99,6 +99,7 @@ async function messen(drole, texte, nurBoot = false) {
   const ctx = await browser.newContext({ viewport: { width: 1600, height: 1000 }, serviceWorkers: "block" });
   if (arg("uhr") !== "echt") await ctx.clock.install({ time: UHR });
   const page = await ctx.newPage();
+  await page.addInitScript(() => { window.__loaf = []; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__loaf.push({ d: Math.round(e.duration), stil: Math.round(e.startTime + e.duration - (e.styleAndLayoutStart || e.startTime + e.duration)), skript: Math.round((e.scripts || []).reduce((a, x) => a + x.duration, 0)), wer: (e.scripts || []).sort((a, b) => b.duration - a.duration).slice(0, 2).map((x) => `${x.invoker || ""}@${String(x.sourceURL || "").split("/").pop()}:${x.sourceFunctionName || ""} ${Math.round(x.duration)}`) }); }).observe({ type: "long-animation-frame", buffered: true }); } catch { /* */ } });
   await page.addInitScript(() => { window.__lt = []; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__lt.push(Math.round(e.duration)); }).observe({ type: "longtask", buffered: true }); } catch { /* */ } });
   const netz = new Netz();
   const reqs = []; let offen = 0; let letzteAntwort = 0; let aktion = "boot";
@@ -155,7 +156,7 @@ async function messen(drole, texte, nurBoot = false) {
   const eineAnsicht = async (name, tun) => {
     if (arg("ansichten") && !new RegExp(arg("ansichten"), "i").test(name)) return;
     const r0 = reqs.length;
-    await page.evaluate(() => { window.__lt = []; });
+    await page.evaluate(() => { window.__lt = []; window.__loaf = []; });
     const vor = await page.evaluate(ZUSTAND);
     aktion = name;
     if (arg("profil")) { await cdp.send("Profiler.enable"); await cdp.send("Profiler.start"); }
@@ -165,6 +166,8 @@ async function messen(drole, texte, nurBoot = false) {
     if (process.env.BANK_EVAL) { await page.waitForTimeout(Number(process.env.BANK_EVAL_MS || 200)); console.error("    [eval]", name, JSON.stringify(await page.evaluate(process.env.BANK_EVAL).catch((e) => String(e))).slice(0, 1500)); }
     const s = await stabil(page, () => offen, () => letzteAntwort, t0, 30000, vor);
     const lt = await page.evaluate(() => window.__lt || []);
+    if (flag("loaf")) { const lf = await page.evaluate(() => window.__loaf || []); console.error(`    [loaf] ${name}: ${lf.length} Bilder > 50 ms, Summe ${lf.reduce((a, x) => a + x.d, 0)} ms, davon Stil+Layout ${lf.reduce((a, x) => a + x.stil, 0)}, Skript ${lf.reduce((a, x) => a + x.skript, 0)}`);
+      for (const x of lf.sort((a, b) => b.d - a.d).slice(0, 4)) console.error(`      ${x.d} ms (Stil+Layout ${x.stil}, Skript ${x.skript}) ${x.wer.join(" · ")}`); }
     if (arg("profil")) { const { profile } = await cdp.send("Profiler.stop"); fs.mkdirSync(arg("profil"), { recursive: true });
       fs.writeFileSync(path.join(arg("profil"), (drole + "-" + name).replace(/[^\wäöüÄÖÜß-]+/g, "_") + ".cpuprofile"), JSON.stringify(profile)); }
     const neu = reqs.slice(r0);

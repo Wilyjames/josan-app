@@ -67,7 +67,7 @@ import { maPlanbarFuerEinsaetze } from "../../verwaltung/logic.js";
 // porte déjà cette réponse (le même catalogue de codes, posé par Verwaltung,
 // lu par `maPlanbar`/`nichtPlanbar`) ; il ne manquait qu'à l'écran de la lire.
 import { funktionenVon } from "../../verwaltung/logic.js";
-import { useLohnKonfig, useLohnVorschauQuellen, useLohnSonderfaelle } from "../hooks.js"; import { AZK_KORREKTUR_KEY } from "../azk.js"; import { aufstockungAn, aufstockungSumme, mitAufstockung } from "../aufstockungSpalte.js";
+import { useLohnKonfig, useLohnVorschauQuellen, useLohnSonderfaelle, LOHN_KONFIG_Q } from "../hooks.js"; import { AZK_KORREKTUR_KEY } from "../azk.js"; import { aufstockungAn, aufstockungSumme, mitAufstockung } from "../aufstockungSpalte.js";
 // Wortlaut 25.07 (24) : les coupures carburant remontent dans la paie et se
 // tranchent ici — la confirmation remet le compte du Mitarbeiter à zéro.
 import LohnabzuegeTab from "./LohnabzuegeTab.jsx";
@@ -98,7 +98,7 @@ import { sonstigeAntraegeRepository } from "../../antraege/repository.js";
 import { useLohnabzuege, useVerbrauchsWochen } from "../../kraftstoff/hooks.js";
 // Clause 419 ④ : la semaine payee au-dela du seuil sur son estimation entre au
 // Pruefassistent, lue par la meme porte que le Leitstand du Kraftstoff.
-import { verbrauchPruefPunkte } from "../../kraftstoff/verbrauchSchaetzung.js";
+import { verbrauchPruefPunkte, wochenTage } from "../../kraftstoff/verbrauchSchaetzung.js";
 // P8 : la clôture vit là où les chiffres du mois se forment.
 import { MonatsAbschluss, abschlussPruefung, abschlussRepository } from "../../abschluss/index.js";
 import {
@@ -311,6 +311,7 @@ const Q_SONSTIGE = { queryKey: ["sonstige_antraege", "pruef"], queryFn: () => so
 const Q_KLAERUNG = { queryKey: LOHN_KLAERUNG_QK, queryFn: () => lohnKlaerungRepository.liste() };
 const Q_FREIGABEN = { queryKey: LOHN_FREIGABE_QK, queryFn: () => lohnRepository.freigaben() };
 const MONAT_VORLADEN = [Q_VERWALTUNG, Q_ANTRAEGE, Q_SONSTIGE, Q_KLAERUNG, Q_FREIGABEN];
+const KEINE_WOCHEN = Object.freeze([]);
 
 // 27.10.2026 · R3.4 Lohn-Perf — LA CARTE DES CATÉGORIES, UNE FOIS PAR MOIS.
 // Lohn-Monat la demande pour le mois, le mois d'avant et celui d'avant encore
@@ -353,7 +354,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // unique par cette prop ; voir plus bas, après la clôture lue.
   onVorschau = null,
   // Clause 419 ④ : les semaines estimees du Kraftstoff (`null` tant que non lues).
-  verbrauchWochen = null }) {
+  alleWochen = null }) {
   // 02.09.2026 (décision de Wilfrid, K-1417) — LE MOIS OÙ L'ON VIT S'OUVRE
   // TOUJOURS, même vide : on doit pouvoir y lire le zéro, qui est la réponse
   // juste. `monateVerfuegbar` reste PURE (ses bancs ne dépendent d'aucune
@@ -498,6 +499,15 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // l'onglet Abzüge, jamais un second calcul.
   const az = useLohnabzuege({ monat: mk, bearbeiter: tt("Lohnbuchhaltung") });
   const kraftstoffOffen = useMemo(() => (az.offen || []), [az.offen]);
+  // Clause 419 ④ : les semaines estimees, lues seulement sur l onglet du mois.
+  // R3.4 Lohn-Perf : et seulement CELLES DU MOIS — `verbrauchPruefPunkte` ne
+  // garde que les semaines dont le lundi (wochenTage[0]) tombe dans `mk`, et
+  // chaque semaine s'estime seule : le même filtre AVANT l'estimation rend les
+  // mêmes points, sans estimer les 26 semaines du plan (270 ms à CPU×4).
+  const wochenDesMonats = useMemo(() => (alleWochen || []).filter((w) => w && String(wochenTage(w)[0] || "").slice(0, 7) === mk), [alleWochen, mk]);
+  const verbrauch = useVerbrauchsWochen({ weeks: wochenDesMonats, mitarbeiter: (sd && sd.mitarbeiter) || [],
+    preisEurL: +((sd && sd.preis) || 0) || null, enabled: true });
+  const verbrauchWochen = verbrauch.wochen;
   const kraftstoffVerbrauch = useMemo(() => verbrauchPruefPunkte(verbrauchWochen || [], mk),
     [verbrauchWochen, mk]);
 
@@ -2577,6 +2587,10 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
   // « In Konditionen bearbeiten » des écrans en lecture seule y mène.
   tabZiel = null }) {
   const sd = data.stammdaten;
+  // R3.4 Lohn-Perf : la Lohn-Konfig part la PREMIÈRE. Elle garde le squelette ;
+  // mesurée, elle partait 7e, derrière les lectures du mois, et attendait une
+  // connexion libre (6 par hôte) : 250 ms de squelette en plus.
+  const qcKonfig = useQueryClient(); useEffect(() => { qcKonfig.prefetchQuery(LOHN_KONFIG_Q); }, [qcKonfig]);
   const kf = useLohnKonfig(); const sfall = useLohnSonderfaelle(); const sonderfaelle = sfall.karte ?? undefined;   // R3.3 : la carte des Sonderfaelle du plancher de 8 h, lue ICI aussi — sans elle, Lohn-Monat, Verlauf, Nachweis et DATEV du module payaient le plancher les jours Sonderfall tant que l écran legacy n avait pas été ouvert
   // Bloc 15 : l'Einsatzleitung accède au SUIVI Büro/Baustelle — et à rien
   // d'autre du module Lohn (pas de Nachweis, Abzüge, Klärung, Konditionen).
@@ -2653,9 +2667,10 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
   //  « offen » et rien n'est payé. Un verrou sur de l'argent doit échouer
   //  fermé — mieux vaut un instant à zéro qu'un euro versé sans preuve.
   // ============================================================
-  // Clause 419 ④ : les semaines estimees, lues seulement sur l onglet du mois.
-  const verbrauch = useVerbrauchsWochen({ weeks: data.weeks || [], mitarbeiter: (sd && sd.mitarbeiter) || [],
-    preisEurL: +((sd && sd.preis) || 0) || null, enabled: seg === "monat" });
+  // R3.4 Lohn-Perf : l'estimation carburant se fait dans MonatTab, pour les
+  // seules semaines du mois ; ICI on n'en lit que les SOURCES (mêmes clés), pour
+  // qu'elles partent avec la Lohn-Konfig et non après le montage de l'onglet.
+  useVerbrauchsWochen({ weeks: KEINE_WOCHEN, mitarbeiter: KEINE_WOCHEN, enabled: seg === "monat" });
   const kfg = useMemo(() => normLohnKonfig(kf.konfig), [kf.konfig]);
   // R3.4 : les Abzüge recevaient `kategorienJeMaFuer`, qui n'existait qu'à
   // l'intérieur de MonatTab (ReferenceError, onglet planté : « Dieser Bereich
@@ -2664,7 +2679,10 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
   const abzVwQ = useQuery({ ...Q_VERWALTUNG, enabled: seg === "abzuege" });
   const abzAntraegeQ = useQuery({ ...Q_ANTRAEGE, enabled: seg === "abzuege" });
   const qc = useQueryClient();
-  useEffect(() => { if (seg === "monat") for (const q of MONAT_VORLADEN) qc.prefetchQuery(q); }, [qc, seg]);
+  // … dès que la Lohn-Konfig est LUE (pas après le rendu qu'elle déclenche) :
+  // parties avec elle, elle attendait une connexion libre (6 par hôte) ; parties
+  // après le premier rendu de MonatTab, elles faisaient une vague de plus.
+  useEffect(() => { if (seg === "monat") qc.prefetchQuery(LOHN_KONFIG_Q).then(() => { for (const q of MONAT_VORLADEN) qc.prefetchQuery(q); }); }, [qc, seg]);
   const kategorienJeMaFuer = useMemo(() => kategorienJeMaBauer({ antraege: abzAntraegeQ.data, verwaltung: abzVwQ.data, sd, einsaetze }),
     [abzAntraegeQ.data, abzVwQ.data, sd, einsaetze]);
   const confQ = useQuery({
@@ -2714,7 +2732,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
   };
 
   const gemein = { einsaetze, sd, konfig: kfg, ist, statusMap, toast, drole, suche,
-    goto, onZiel: zielOeffnen, lnState, nachweisTage, befund, sonderfaelle, verbrauchWochen: verbrauch.wochen, onVorschau };
+    goto, onZiel: zielOeffnen, lnState, nachweisTage, befund, sonderfaelle, alleWochen: data.weeks, onVorschau };
   /* 14.10.2026, ANC3 — la racine de l'écran porte le nom de la vue : `lohnauto`
      (7 cit., KONTROLLE) et `hoch474-lohnauto` (4 cit., V3) demandent la MÊME
      valeur, comme `BilanzSchirm.jsx:39`. Une seule pose. */
