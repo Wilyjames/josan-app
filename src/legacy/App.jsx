@@ -604,7 +604,7 @@ import { FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelW
 // enfin, comme la suppression le fait depuis toujours. La fonction est PURE :
 // cet écran lui passe ce qu'il a lu, elle rend ce qu'il doit écrire.
 import { baustellenLoeschplan, baustellenLoeschplanAlle, baustelleSidecarsLoeschen, nachDuplikationReindexieren,
-  DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER, nachZeilenLoeschungReindexieren } from "../lib/baustelleCascade.js"; import { duplikationSchreiben } from "../lib/duplikationSchreiben.js";
+  DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER, nachZeilenLoeschungReindexieren } from "../lib/baustelleCascade.js"; import { duplikationSchreiben } from "../lib/duplikationSchreiben.js"; import { wocheNochFrisch, DUPLIZIEREN_VERALTET } from "../lib/duplikationFrisch.js";
 import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel } from "../lib/vertrag.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
 import { setGlobalDemo, kuerzlichGeschrieben, antwortAnwenden, sGetViele } from "../lib/storage.js";   // W2 P03 : sGetViele (relecture groupée)
@@ -8503,7 +8503,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     //  revient sur un acte tranché).
     // ============================================================
     if(nurLesen)return;
-    const bTitel=clean(((week.blocks[bi]||{}).titles||[]).find(Boolean))||`${tt("Baustelle")} ${bi+1}`;const {ansEnde:dupEnde}=await kastenDuplikatZiel(week,bi);/* R3.3 a : LN/Checkliste mit Stand dahinter → Kopie ans Ende, nichts rückt */
+    const bTitel=clean(((week.blocks[bi]||{}).titles||[]).find(Boolean))||`${tt("Baustelle")} ${bi+1}`;const {ansEnde:dupEnde}=await kastenDuplikatZiel(week,bi);/* R3.3 a : LN/Checkliste mit Stand dahinter → Kopie ans Ende, nichts rückt */if(!await wocheNochFrisch(week)){toast(tt(DUPLIZIEREN_VERALTET),"warn");return;}/* EXT-26 3.5.4.1 : écran périmé → pas de décalage à côté */
     if(!await frage({titel:tt("Baustellenkasten duplizieren?"),gefahr:true,text:bTitel,
       // F1 · 28.09.2026 — LA BOÎTE NOMME CE QUI BOUGE VRAIMENT. Elle
       // n'annonçait que les fils de discussion et les confirmations ; depuis
@@ -8512,7 +8512,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       // les contrôles et les constats de Durchführung. Une boîte qui promet
       // moins que l'acte redevient l'étalon n°326 à l'envers.
       details:dupEnde?tt("Die Kopie wird ans Ende der Woche gesetzt: Leistungsnachweise und Checklisten der folgenden Kästen bleiben ihrem Kasten zugeordnet, nichts rückt nach."):tt("Die Kopie wird direkt daneben eingefügt. Leistungsnachweise, Rechnungszuordnungen, Baustellenfotos, Datei-Status, Kontrollen, Durchführungen, Chat-Threads und Bestätigungen der folgenden Kästen rücken mit — sie behalten ihre Baustelle, aber die Nummerierung ändert sich."),
-      okLabel:tt("Duplizieren")}))return;
+      okLabel:tt("Duplizieren")}))return;if(!await wocheNochFrisch(week)){toast(tt(DUPLIZIEREN_VERALTET),"warn");return;}/* EXT-26 3.5.4.1 : changée pendant la question → on ne fait pas autre chose en silence */
     let abgewiesen=[];
     mut(w=>{const cp=JSON.parse(JSON.stringify(w.blocks[bi]));
     cp.days.forEach(D=>{D.status="";D.kritisch="";D.ln="";D.lo="";D.re="";});
