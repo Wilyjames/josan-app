@@ -17,7 +17,7 @@
 //  la confirmation écrit rechnr + RE exactement comme le fait la vue v1.
 //  Fonctions pures, testables sans React.
 // ============================================================
-import { tagGeplant } from "../../lib/tagMarken.js";
+import { tagNachweisbar } from "../../lib/tagMarken.js";
 import { statusWirkung } from "../../lib/lohn.js";
 import { isRegStorno, istSammelZeile, doppelteZuordnung, doppeltMitFuer,
   manuelleRechnungenFuer } from "../../lib/geld.js";
@@ -77,7 +77,7 @@ export function baustellenDerWoche(week) {
     let hatContent = false;
     for (let d = 0; d < 7; d++) {
       const D = (b.days && b.days[d]) || {};
-      if (!(tagGeplant(D))) continue;
+      if (!(tagNachweisbar(b, d))) continue;
       hatContent = true;
       if (D.anr) anrs.add(clean(D.anr));
       if (D.kunde) kunden.add(clean(D.kunde));
@@ -424,7 +424,7 @@ function aktiveTageIndizes(week) {
   ((week && week.blocks) || []).forEach((b) => {
     for (let d = 0; d < 7; d++) {
       const D = (b.days && b.days[d]) || {};
-      if (tagGeplant(D)) set.add(d);
+      if (tagNachweisbar(b, d)) set.add(d);
     }
   });
   return [...set].sort((a, b) => a - b);

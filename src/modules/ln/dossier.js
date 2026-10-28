@@ -34,7 +34,7 @@
 //  journalières `week.tag|bi|d` restent LUES, sans être écrasées : elles sont
 //  les PIÈCES du dossier, plus son identité.
 // ============================================================
-import { tagGeplant } from "../../lib/tagMarken.js";
+import { tagNachweisbar } from "../../lib/tagMarken.js";
 import { clean, isX, slug } from "../../lib/format.js";
 import { dayDate, isoDay, revDate } from "../../lib/dates.js";
 import { weekEinsaetze } from "../../lib/woche.js";
@@ -271,7 +271,7 @@ function tageDesBlocks(week, bi) {
   if (!b) return out;
   for (let d = 0; d < 7; d += 1) {
     const D = (b.days && b.days[d]) || {};
-    if (!(tagGeplant(D))) continue;
+    if (!(tagNachweisbar(b, d))) continue;
     out.push({ d, D, datum: isoDay(dayDate(week.monday, d)) });
   }
   return out;
