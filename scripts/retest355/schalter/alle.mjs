@@ -16,6 +16,13 @@
 //  · chat_bilanz: app_config.read_from["chat:bilanz"]==="server" (EXT-32 fix/r355-audit-dateien, backendFlag.js:245-251). RETEST355_SCHALTER nennt ihn `chat_bilanz`.
 //    OFFEN: Chat-Menüpunkt der Chefin lokal nicht vorhanden → master/Mitarbeiter-VT2609-Konto; Vorschlag: Vergleichswert „aus“ per RETEST355_CHAT_AUS.
 //  · Schreibweg auf Staging: Büro-Geste « Test-Fiche umbenennen » (Marke RETEST 3.5.5) — Vorschlag, bestätigt START. Lokal: direkt über src/lib/storage.js.
+//  · K3-Ergänzung (Phase A, gegen ext/train-r355 @ 4bd9b4006): im Train-Kopf NICHT enthalten → NICHT MÖGLICH: schreib_quittung (EXT-33, nur fix/r355-audit-sicherheit),
+//    chat:bilanz (EXT-32, nur fix/r355-audit-dateien), ma_schlank (kein Treffer im Code). Die Punkte laufen nur, wenn START sie in RETEST355_SCHALTER nennt UND der Build sie trägt; sonst Zeile NICHT GEPRÜFT.
+//  · archive_auf_abruf: Abruf-Selektoren aus dem Code: button[aria-label="Vorherige Woche"] (App.jsx ~3411, ruft archivAbrufen bei wi<=1) und Plan-Knopf „Archiv" (btn-ghost sm, nur wenn grid.archivAnzahl>0).
+//  · VITE_DUPLIKAT_NACH_SPEICHERN: Build-Zeit-Flag (duplikationFrisch.js), nicht per Schalter; Prüfung = Staging-Build trägt es + Knopf [data-anker="kasten.duplizieren"] vorhanden (Punkt „duplikat").
+//  · AUS = bytegleich 3.5.4.1: nur vom Deploy-Agent mit Schalter AUS zu prüfen (Flag/app_config zurück, dann dieses Skript mit RETEST355_SCHALTER leer; Zeilen „Schalter aus" müssen OK sein, Bundle-Hash = 3.5.4.1-Build).
+//  · Trockenlauf lokal (K3): Flag wird je Tab gesetzt (Skript), aber die Schreibung landet im Double weiter in localStorage (ls=1 idb=0), Senden/Lesen/Plan-Wochen/Chat-Menü/upsert im Double nicht möglich
+//    → die NICHT-OK-Zeilen „IndexedDB", „gesendet", „am Server angekommen", Intent/Fehler-Toast sind lokal NICHT GEPRÜFT (Double-Grenze), erst auf Staging entscheidbar.
 //  · Lokales Double sendet die Warteschlange nicht → « gesendet / am Server angekommen » nur auf Staging entscheidbar.
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -99,6 +106,11 @@ async function outbox() {
   const sperre = (route) => route.abort("internetdisconnected");
   try {
     const v = await vorbereiten(page);
+    if (an("outbox_idb") && (await warteschlange(page)).flag !== "1") {   // Einschaltweg je Tab (nur Test-Browser, kein Staging-Schalter)
+      await page.evaluate(() => localStorage.setItem("v2:outbox_idb", "1"));
+      await ctx.addInitScript(() => { try { localStorage.setItem("v2:outbox_idb", "1"); } catch {} });
+      await page.reload({ waitUntil: "domcontentloaded", timeout: 90000 }); await page.waitForTimeout(3000);
+    }
     const q0 = await warteschlange(page);
     melde("INFO", P, `Schalter laut START: ${an("outbox_idb") ? "an" : "aus"} · localStorage-Flag: ${q0.flag ?? "—"} · Schreibweg: ${v.art}`, "master", `Warteschlange ls=${q0.ls.length} idb=${q0.idb.length} Sicherung=${q0.sicherung}`);
     const id = `${MARKE}-${Date.now()}`;
@@ -168,6 +180,7 @@ async function archiv() {
     await page.waitForTimeout(2500);
     const vor = zaehle(urls);
     // Abruf: Archiv-Knopf, sonst Wochen-Navigation zurück am Rand
+    for (let i = 0; i < 8; i++) { const ok = await page.evaluate(() => { const b = document.querySelector('button[aria-label="Vorherige Woche"]'); if (b && !b.disabled) { b.click(); return true; } return false; }); if (!ok) break; await page.waitForTimeout(250); }
     const abgerufen = await page.evaluate(() => {
       const bs = [...document.querySelectorAll("button")].filter((x) => !x.closest("nav, .side-nav, .side"));
       const a = bs.find((x) => /^\W*Archiv\b/i.test((x.innerText || "").trim())) || bs.find((x) => /(vorherige|zurück|‹|◀|←)/i.test((x.getAttribute("aria-label") || "") + (x.innerText || "")) && /woche|kw/i.test((x.getAttribute("aria-label") || "") + (x.title || "") + (x.innerText || "")));
@@ -211,6 +224,16 @@ async function chat() {
   } finally { await s.schliessen(); }
 }
 
+// ---------- Punkt 5 · Rest der Runde (nur wenn im Build) ----------
+async function rest() {
+  const s = await sitzung("chefin"); const { page } = s;
+  try {
+    const dup = await page.evaluate(() => !!document.querySelector('[data-anker="kasten.duplizieren"]'));
+    melde("INFO", "duplikat", "Knopf [data-anker=kasten.duplizieren] in der geöffneten Ansicht (VITE_DUPLIKAT_NACH_SPEICHERN ist Build-Flag; Duplizieren selbst erst im START an der Testwoche)", "chefin", String(dup));
+    for (const n of ["schreib_quittung", "chat_bilanz", "ma_schlank"]) if (an(n) && n !== "schreib_quittung" && n !== "chat_bilanz") melde("NICHT GEPRÜFT", n, "MA-Einstieg / Rechte gleich", "—", "NICHT MÖGLICH: im Train-Kopf nicht vorhanden (kein Treffer im Code)");
+  } finally { await s.schliessen(); }
+}
+
 // ---------- Lauf ----------
 console.log(`RETEST 3.5.5 · Schalter · Ziel ${ZIEL} · an laut START: ${[...AN].join(",") || "—"} · Start ${new Date().toISOString()}`);
 try {
@@ -220,6 +243,7 @@ try {
     await punkt("schreib_quittung", quittung);
     await punkt("archive_auf_abruf", archiv);
     await punkt("chat_bilanz", chat);
+    await punkt("rest", rest);
   }
 } finally { await ende(); }
 const z = (s) => ERGEBNIS.filter((e) => e.status === s).length;
