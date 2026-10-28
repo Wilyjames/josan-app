@@ -20059,7 +20059,7 @@ input[type=checkbox]:checked,.k2-days .daychip.on,[aria-pressed=true]{animation:
  .btn:active:not(:disabled),.btn-ghost:active:not(:disabled),.btn-prim:active:not(:disabled),.btn-addp:active:not(:disabled),
  .k2-mini:active:not(:disabled),.k2-chk:active,.k2-close:active,.k2-tag-dup:active,.k2-days .daychip:active,.k2-zusatz .linkbtn:active{transform:none}
 }
-/* ---- fin WORTLAUT 444 ---- */
+/* ---- fin WORTLAUT 444 ---- */ /* ============================================================ R3.5.5 EXT-27 : ouverture rendue (corps orphelin)
    CLAUSE 396 . 08.10.2026 - L AUDIT-MAPPE (lot Q6, avec Q7 branche).
    « il doi avoir tout les outils necessaires pour preparer un audit de la
    DB ». Quatre pas numerotes, une carte par chantier qui s ouvre sur ses
@@ -20421,7 +20421,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .jt-liste{max-height:min(52vh,440px)}
  .jah-neu .inp,.jah-neu .ja-btn{flex:1 1 100%}
 }
-/* ---- fin WORTLAUT 455 LOT C ---- */
+/* ---- fin WORTLAUT 455 LOT C ---- */ /* ============================================================ R3.5.5 EXT-27 : ouverture rendue (corps orphelin)
    WORTLAUT 454 . 08.10.2026 - LE SYSTEME DES DOSSIERS.
    « Le system des dossier doit etre programmer.. » : le dossier dure, il a
    un etat, des decisions, des gestes avec leur oui, et une liste en trois

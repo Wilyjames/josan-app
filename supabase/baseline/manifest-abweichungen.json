@@ -1890,6 +1890,10 @@
       "funktion:stammdaten_buero_zeilen_nachziehen(p_refs text[])",
       "koerper:stammdaten_buero_zeilen_nachziehen(p_refs text[])"
     ],
+    "20261030350000": [
+      "funktion:app_state_eigen_viele_lesen(p_keys text[])",
+      "koerper:app_state_eigen_viele_lesen(p_keys text[])"
+    ],
     "20261030300000": [
       "funktion:app_state_listen_papierkorb()",
       "funktion:papierkorb_listen_zurueck(p_wert text, p_pfad text, p_form text, p_id_feld text, p_id text, p_roh text)",

@@ -111,6 +111,23 @@ export const VERSAND_BEREICH = "dokument-senden";
 function invalidateDokumente() {
   try { queryClient.invalidateQueries({ queryKey: ["dokumente"] }); } catch { /* hors React */ }
 }
+// R3.5.5 · EXT-27 (28.10.2026, Befund EXT-25 #34 6479351448) — UNE invalidation
+// par passage du planFolger, pas une par naissance (mesuré : 23 sur le plan de
+// démonstration ; chacune refaisait le badge et les têtes du menu, ≈ 8,5 Mo sur
+// la bank). Seules les écritures DU passage (`nachfuehren(…, { gebuendelt:
+// true })`, planFolger.js) sont notées ; elles partent UNE fois à la fin
+// (succès ou erreur). Toute autre écriture invalide aussitôt, comme avant.
+// Bank : src/lib/dokument/__tests__/r355-geburten-eine-invalidierung.test.js
+let buendelTiefe = 0, buendelOffen = false;
+function invalidierenOderMerken(gebuendelt) {
+  if (gebuendelt && buendelTiefe > 0) { buendelOffen = true; return; }
+  invalidateDokumente();
+}
+export async function dokumenteInvalidierungBuendeln(fn) {
+  buendelTiefe += 1;
+  try { return await fn(); }
+  finally { buendelTiefe -= 1; if (buendelTiefe === 0 && buendelOffen) { buendelOffen = false; invalidateDokumente(); } }
+}
 
 // Toutes les portes sont jugées sous « dateien », SAUF l'envoi — dans l'app
 // (Wortlaut 251) et par la fenêtre de partage (Wortlaut 252) —, jugé sous le
@@ -518,7 +535,7 @@ const _ablageRoh = {
    *  de la clause 235 appellera à la naissance d'un chantier.
    *  @rueckweg archivieren  (Q-B1 : le retour d'une création est l'archivage)
    */
-  async nachfuehren({ vorlage, vorlageVersion = null, akte = null, anr = null, baustelle = null, baustellen = [], sids = null, zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null, von = null, grund = "", id = null, am = null, ohneGeste = false } = {}) { // R3.5.5 : `ohneGeste` (planFolger, Koordinator #34 18:50Z) ; R3.4 · 27.10.2026 : `id`, `am` — le planFolger (planFolger.js) nomme une id déterministe et l'heure du changement du plan
+  async nachfuehren({ vorlage, vorlageVersion = null, akte = null, anr = null, baustelle = null, baustellen = [], sids = null, zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null, von = null, grund = "", id = null, am = null, ohneGeste = false } = {}, { gebuendelt = false } = {}) { // R3.5.5 : `ohneGeste` (planFolger, Koordinator #34 18:50Z) ; R3.4 · 27.10.2026 : `id`, `am` — le planFolger (planFolger.js) nomme une id déterministe et l'heure du changement du plan
     const nein = wache("nachfuehren");
     if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     if (!vorlage) return { refus: refus("kein_feldname") };
@@ -542,7 +559,7 @@ const _ablageRoh = {
         zeitraum, felder, tabellen, zuErgaenzen, jetzt, erstelltVon: von,
       });
       await sSet(DOKUMENTE_KEY, setze(liste, dok), nurDok(dok, ohneGeste));
-      invalidateDokumente();
+      invalidierenOderMerken(gebuendelt);
       dokumentSpur("ausgangsdokument_erzeugt", dok, { vorlage: dok.vorlage, akte: dok.akte, zustand: dok.zustand, ...zeitraumSpur(zeitraum) });
       return { art: "angelegt", dokument: dok };
     }
@@ -557,7 +574,7 @@ const _ablageRoh = {
     // neuve le porte, et la période suit le plan.
     const neu = { ...r.dokument, akte: nummer || r.dokument.akte || null, zeitraum: zeitraum || r.dokument.zeitraum || null };
     await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu, ohneGeste));
-    invalidateDokumente();
+    invalidierenOderMerken(gebuendelt);
     dokumentSpur("ausgangsdokument_version", neu, { vorgaenger: letzte.id, vorgaengerVersion: letzte.version, grund: grund || null, ...zeitraumSpur(zeitraum) });
     return { art: "neue_version", dokument: neu };
   },

@@ -89,7 +89,7 @@ import { isoDay } from "../dates.js";
 import { sKopf } from "../storage.js";
 import { hatRecht, rechteGeladen } from "../rechte.js";
 import { koepfeFuerPlanFolger } from "./koepfe.js";
-import { nachfuehrenLetzte } from "./ablage.js";
+import { nachfuehrenLetzte, dokumenteInvalidierungBuendeln } from "./ablage.js";
 import { normDokument } from "./objekt.js";
 
 
@@ -167,7 +167,9 @@ export function planAbleiten(data, gruppe) {
  *    ablage  la porte (dokumentAblage ou une doublure) : `nachfuehren`
  *    von     l'acteur écrit au Verlauf
  */
-export async function planFolgen(data, { ablage, von = "Disposition" } = {}) {
+/** R3.5.5 · EXT-27 : un passage = UNE invalidation de ["dokumente"] (ablage.js, `dokumenteInvalidierungBuendeln`). */
+export function planFolgen(data, opts = {}) { return dokumenteInvalidierungBuendeln(() => planFolgenDurchgang(data, opts)); }
+async function planFolgenDurchgang(data, { ablage, von = "Disposition" } = {}) {
   const bilanz = { grappen: 0, ln: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] },
     checkliste: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] }, uebersprungen: [],
     // 516 : ce qui est né avec une Pflichtangabe ouverte, et sur quel gabarit.
@@ -235,7 +237,7 @@ export async function planFolgen(data, { ablage, von = "Disposition" } = {}) {
         auftrag = { ...auftrag, von: stand.von || PLANFOLGER_VON_PLAN, am: stand.am || null, id };
       }
     }
-    const r = await ablage.nachfuehren({ ...auftrag, ohneGeste: true });   // R3.5.5 (EXT-25 Nachtrag2, Koordinator #34 18:50Z) : naissance sans geste — refusée, jamais rejouée seule
+    const r = await ablage.nachfuehren({ ...auftrag, ohneGeste: true }, { gebuendelt: true });   // R3.5.5 (EXT-25 Nachtrag2, Koordinator #34 18:50Z) : naissance sans geste — refusée, jamais rejouée seule ; R3.5.5 (EXT-27) : une invalidation par passage (planFolgen)
     if (p && r && !r.refus) {
       if (r.art === "unveraendert" || !r.dokument) pruefer = undefined;
       else p.gesehen(r.dokument);

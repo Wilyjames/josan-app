@@ -58,10 +58,44 @@ export async function eigenLesen(client, key, { abbruch = (q) => q, mitStatus = 
   if (!eigenSchluessel(key) || !client || typeof client.rpc !== "function") return null;
   const { data, error, status } = await abbruch(client.rpc("app_state_eigen_lesen", { p_key: key }));
   if (error) { if (OHNE_RPC(error, status)) return null; throw mitStatus(error, status); }
+  return teilAusAntwort(key, data);
+}
+function teilAusAntwort(key, data) {
   if (!data || data.value == null) return null;
   if (data.quelle_fehlt) quelleFehltMelden(key); else quelleWiederDa(key);
   return { value: data.value, version: data.version == null ? null : Number(data.version), da: true };
 }
+
+// ============================================================
+//  R3.5.5 · EXT-27 · H4 (28.10.2026) — DIE PARTS GEBÜNDELT.
+//  Gemessen (scripts/r355/boot-zeit.mjs, mitarbeiter/390) : je Part ein
+//  `app_state_eigen_lesen` — 8 + 25 beim Boot, 10 Wellen. Hier EIN Aufruf
+//  `app_state_eigen_viele_lesen` je 64 Schlüssel (20261030350000) ; der
+//  Server ruft je Schlüssel das Original (keine zweite Prüfung). Je Schlüssel
+//  dieselbe Form wie eigenLesen. Server ohne die Tür : einzeln, wie vorher.
+//  Banc : src/__tests__/w4/r355-eigen-viele-client.test.js (+ -pglite).
+// ============================================================
+export const EIGEN_VIELE_MAX = 64;
+let vieleFehlt = false;
+export async function eigenVieleLesen(client, keys, { abbruch = (q) => q, mitStatus = (e) => e, einzeln = (k) => eigenLesen(client, k, { abbruch, mitStatus }) } = {}) {
+  const liste = [...new Set((Array.isArray(keys) ? keys : []).filter((k) => typeof k === "string" && eigenSchluessel(k)))];
+  const aus = {};
+  if (!liste.length || !client || typeof client.rpc !== "function") return aus;
+  const alleEinzeln = async (l) => { await Promise.all(l.map(async (k) => { aus[k] = await einzeln(k); })); return aus; };
+  if (vieleFehlt) return alleEinzeln(liste);
+  const teile = [];
+  for (let i = 0; i < liste.length; i += EIGEN_VIELE_MAX) teile.push(liste.slice(i, i + EIGEN_VIELE_MAX));
+  const rest = [];
+  await Promise.all(teile.map(async (teil) => {
+    const { data, error, status } = await abbruch(client.rpc("app_state_eigen_viele_lesen", { p_keys: teil }));
+    if (error) { if (OHNE_RPC(error, status)) { vieleFehlt = true; rest.push(...teil); return; } throw mitStatus(error, status); }
+    for (const k of teil) aus[k] = teilAusAntwort(k, data && typeof data === "object" ? data[k] : null);
+  }));
+  if (rest.length) await alleEinzeln(rest);
+  return aus;
+}
+/** Pour les bancs. */
+export function _eigenVieleVergessen() { vieleFehlt = false; }
 
 /** Écrit sur la part. `json` = la valeur sérialisée que l'écran a construite.
  *  Version périmée (PT409) → l'erreur porte `kollision` (la file relit et rejoue) ;

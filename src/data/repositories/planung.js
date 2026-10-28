@@ -59,6 +59,10 @@ const BACKENDS = ["kv", "dual", "tables"];
 let appConfigFlag = null;   // la décision d'ÉQUIPE (app_config read_from.planung), une fois lue
 let appConfigLaden = null;  // la lecture en cours, ou null
 let appConfigGrund = null;  // pourquoi la dernière lecture n'a rien rendu, ou null
+let archivSchalter = false; // R3.5.5 EXT-27 P17 : app_config read_from.archive_auf_abruf === true (absent, autre valeur, non lu : AUS)
+
+/** P17 (R3.5.5) : le Schalter `archive_auf_abruf` de l'équipe ; `false` tant qu'il n'est pas lu, en démo, hors équipe. */
+export function archiveAufAbruf() { return !DEMO && istTeamModus() && archivSchalter; }
 
 // ============================================================
 //  SIM5 · 23.10.2026 — ABW-PLAN-MAGAZIN-STANDARD-01 : UNE SAISIE PARTAIT AU
@@ -126,6 +130,7 @@ function ladeAppConfigFlag({ erzwingen = false, frist = 3000 } = {}) {
       const { data, error } = await supabase
         .from("app_config").select("value").eq("key", "read_from").maybeSingle();
       const v = data && data.value && data.value.planung;
+      archivSchalter = !!(data && data.value && data.value.archive_auf_abruf === true);   // R3.5.5 EXT-27 P17 : même ligne, aucune lecture de plus
       if (BACKENDS.includes(v)) { appConfigFlag = v; appConfigGrund = null; }
       else appConfigGrund = error ? String(error.message || error) : "read_from.planung nicht gesetzt";
     } catch (e) {
@@ -606,6 +611,26 @@ function queueTablesWrite(tag, week) {
 }
 
 /** Les semaines connues des tables, dans l'ordre de leurs lundis. */
+// ============================================================
+//  R3.5.5 · EXT-27 · H3b (28.10.2026) — LE INDEX NE FAIT PLUS LA QUEUE DERRIÈRE read_from.
+//  Mesuré (scripts/r355/boot-zeit.mjs) : read_from, PUIS plan:index + plan_wochen —
+//  une vague entière au démarrage. La décision reste attendue (SIM5 T4) ; les deux
+//  lectures partent pendant l'attente, on garde celle que la décision demande.
+//  'tables' : UNION avec plan:index (ordre de plan:index, ajouts à la fin), comme avant.
+//  Banc : src/data/__tests__/r355-listweeks-parallel.test.js
+// ============================================================
+export async function indexMitEntscheidung({ entscheidung, kv: kvLesen, tabellen }) {
+  const ausKvP = Promise.resolve().then(kvLesen);
+  const ausTabP = Promise.resolve().then(tabellen).catch(() => null);
+  ausKvP.catch(() => {});   // gelesen, vielleicht verworfen : kein unbehandelter Fehler
+  if ((await entscheidung()) !== "tables") return ausKvP;
+  const [ausTabellen, ausKv] = await Promise.all([ausTabP, ausKvP.catch(() => null)]);
+  if (!ausKv || !ausKv.length) return ausTabellen;
+  const bekannt = new Set(ausKv);
+  const zusatz = (ausTabellen || []).filter((t) => !bekannt.has(t));
+  return zusatz.length ? [...ausKv, ...zusatz] : ausKv;
+}
+
 async function listWeeksTables() {
   const supabase = await sb();
   const { data, error } = await supabase.from("plan_wochen")
@@ -1117,15 +1142,8 @@ const _planungRepositoryRoh = {
    *  plan:index fait foi, les semaines vues seulement côté tables sont
    *  ajoutées à la fin. */
   async listWeeks() {
-    if ((await planungBackendBereit()) !== "tables") return kv.listWeeks();   // SIM5 T4 : la décision est attendue, pas devinée (relecture Kraftstoff eefdb78e9 ①)
-    const [ausTabellen, ausKv] = await Promise.all([
-      listWeeksTables().catch(() => null),
-      kv.listWeeks().catch(() => null),
-    ]);
-    if (!ausKv || !ausKv.length) return ausTabellen;
-    const bekannt = new Set(ausKv);
-    const zusatz = (ausTabellen || []).filter((t) => !bekannt.has(t));
-    return zusatz.length ? [...ausKv, ...zusatz] : ausKv;
+    // SIM5 T4 : la décision est attendue, pas devinée (relecture Kraftstoff eefdb78e9 ①) · R3.5.5 EXT-27 H3b : lue PENDANT l'attente (indexMitEntscheidung)
+    return indexMitEntscheidung({ entscheidung: async () => await planungBackendBereit(), kv: () => kv.listWeeks(), tabellen: () => listWeeksTables() });
   },
 
   /** plan:index : écrit AUSSI en 'tables' — c'est lui qui porte les semaines
