@@ -1579,6 +1579,12 @@
       "spalte:kv_lese_wert.stand",
       "spalte:kv_lese_wert.wert",
       "tabelle:kv_lese_wert"
+    ],
+    "20261030130200": [
+      "funktion:kv_lese_erklaeren(p_domaene text, p_schluessel text)",
+      "funktion:kv_lese_messen(p_domaenen text[], p_runden integer, p_konten uuid[])",
+      "koerper:kv_lese_erklaeren(p_domaene text, p_schluessel text)",
+      "koerper:kv_lese_messen(p_domaenen text[], p_runden integer, p_konten uuid[])"
     ]
   }
 }
