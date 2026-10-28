@@ -1,6 +1,6 @@
 # Koordination Stand (geführt vom RELAIS, Konto 3)
 
-Letzter Lauf: 28.10.2026 22:36Z. Keine Secrets in dieser Datei.
+Letzter Lauf: 28.10.2026 22:52Z. Keine Secrets in dieser Datei.
 
 ## ⚠ Konto 2 nicht verfügbar (ab ~22:27Z, ca. 2 h 14 min)
 - Ersatz ist **alleiniger Leitstand**. Entscheide trifft weiter nur Koordinator-1 ([6482267301](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6482267301)).
@@ -44,6 +44,9 @@ Letzter Lauf: 28.10.2026 22:36Z. Keine Secrets in dieser Datei.
 - 22:10Z Keine halben MA-Inhalte in 3.5.5. In 3.5.5 kommen die Schale hinter `ma_schlank`, der Routen-Fix `d0667ecf3`, die Brotli-Bänke u. a. ([6481945654](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6481945654)).
 - 22:19Z **Inhaber:** Die MA-Oberfläche wird erst **nach 3.5.5** aus `App.jsx` herausgelöst. In 3.5.5 kommen die Schale hinter `ma_schlank` (Prod AUS), der Routen-Fix und die parallelen Lesewellen. Die Zeilenregel 22520 gilt weiter ([6482119818](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6482119818)).
 - 22:21Z K3-LUECKE P20 `fc76d0401` wird nur mit gemessenem Gewinn angenommen ([6482162846](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6482162846)). Die Gegenprobe macht PRÜFER-3 oder PRÜFER-4.
+- 22:35Z Parallele MA-Lesewellen (K3-MA): **nicht in 3.5.5**, Gewinn nur 0,3–0,6 s ([6482436401](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6482436401)).
+- 22:42Z Alle 7 Punkte von Konto 2 liegen bei Konto 3 ([6482574821](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6482574821)).
+- 22:49Z K3-LUECKE P20 `fc76d0401`: **nicht in 3.5.5**, kein Gewinn über das Rauschen hinaus ([6482704046](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6482704046)).
 - Ältere Entscheide: siehe `KOORDINATOR-UEBERGABE.md`.
 
 ## Angenommen (21:13Z)
@@ -52,22 +55,20 @@ Letzter Lauf: 28.10.2026 22:36Z. Keine Secrets in dieser Datei.
 - 21:50Z EXT-51 `ba0981fca` ANGENOMMEN, per Cherry-pick im Train.
 - 22:01Z EXT-33 S03 `9aa049c5c` ANGENOMMEN, gemergt als `b5b1d0429`. EXT-38 `17a835df3` ANGENOMMEN, Merge erst nach dem Fix von EXT-32.
 - 22:16Z EXT-15 `663673d78` ANGENOMMEN (PRÜFER-3 grün). EXT-15 ist archiviert.
+- 22:43Z EXT-24 `95500f029` ANGENOMMEN (PRÜFER-4 grün). K3-TRAIN mergt, EXT-51 ist schon per Cherry-pick drin ([6482604101](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6482604101)).
 - 21:38Z EXT-28 B1 `4eeef5384` ANGENOMMEN (PRÜFER-4 grün, 6481312763). EXT-28 ist archiviert.
 
 ## RENDUs (offen, warten auf Annahme, Merge durch K3-TRAIN)
 | Los | SHA | Prüfer | Link |
 |---|---|---|---|
-| EXT-24 | `95500f029` | PRÜFER-4 läuft | [#33 6481856262](https://github.com/Wilyjames/josan-app/pull/33#issuecomment-6481856262) |
 | EXT-27/52 | Endkopf nach K3-BOOT (Basis `651232438`), RENDU bis 23:15Z | danach PRÜFER-4 | #35 |
 | EXT-32 | `c4dbcd7c5` | PRÜFER-3, breit | [#39 6481969428](https://github.com/Wilyjames/josan-app/pull/39#issuecomment-6481969428) |
 | EXT-38 | `17a835df3` (angenommen, Merge nach EXT-32) | PRÜFER-3 | #39 |
 | EXT-34 | `1c3fd8d56` | PRÜFER-4, Last 2/3/4 | [#42 6482156546](https://github.com/Wilyjames/josan-app/pull/42#issuecomment-6482156546) |
 | K3-WARM | `abae207f3`, RENDU zu (b) fehlt noch | – | #35 |
-| K3-LUECKE | `fc76d0401` P20, nur mit Messgewinn | PRÜFER-3 oder 4 | [#41 6482137196](https://github.com/Wilyjames/josan-app/pull/41#issuecomment-6482137196) |
-| K3-MA | parallele Lesewellen | Integration durch K3-BOOT | #35 |
 
 ## Train
-- `ext/train-r355` @ `4b34efa37`, Besitzer jetzt **K3-TRAIN**. Danach 8 Shards auf Konto 3 („SHARD-355 i/8“ auf #19), dann „3.5.5 FERTIG <SHA>“ mit den Migrationen.
+- `ext/train-r355` @ `4b34efa37`, Besitzer jetzt **K3-TRAIN** (`session_01CJuqpnvc95xw76GMgc2drP`, seit 22:39Z). Bis 22:52Z gibt es keinen neuen Push, und von Konto 2 kommt keiner. Danach 8 Shards auf Konto 3 („SHARD-355 i/8“ auf #19), dann „3.5.5 FERTIG <SHA>“ mit den Migrationen.
 
 ## Zeitplan 3.5.5
 - **Neu** (6482267301): RENDU-Schluss 23:15Z · Schluss-Kopf von K3-TRAIN und 8 Shards ~23:30Z · FERTIG → Staging ~00:00Z · Retest R1–R8 automatisch bis ~00:30Z · Inhaber-OK → Prod ~01:15Z.
