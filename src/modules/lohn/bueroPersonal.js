@@ -212,7 +212,7 @@ export async function bueroKonditionenSetzen({ maId, k = {}, ab = heuteIso(), ak
   if (!darfBueroKonditionen(drole, schreibRechte)) throw new Error(tt(KONDITION_RECHT_FEHLT));
   const f = bueroKonditionFehler(k);
   if (f) throw new Error(f);
-  const modus = k.modus === "fix" ? "fix" : "stunden";
+  const modus = k.modus === "fix" ? "fix" : "stunden"; ab = await bueroKonditionAb(ab);   // R355 (6, Koordinator 6477917299) : auch beim Bearbeiten ab dem ersten offenen Lohnmonat — ein geschlossener Monat wird nie berührt
   const patch = { modus, fixgehalt: modus === "fix" ? zahl(k.fixgehalt) : null,
     stundenTag: zahl(k.stundenTag), stundenWoche: zahl(k.stundenWoche), stundenMonat: zahl(k.stundenMonat) };
   if (modus === "stunden" && zahl(k.stundenlohn))   // R355 : der Grundlohn ZUERST — er ist die Tür, die am geschlossenen Monat scheitert ; das Soll folgt erst, wenn er steht
