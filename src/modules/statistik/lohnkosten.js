@@ -177,7 +177,7 @@ const _lohnkostenRepositoryRoh = {
     if (!p) return { geschrieben: false, grund: "keine Periode" };
     const alt = await this.liste();
     if (gleich(alt[p], agregat)) return { geschrieben: false, grund: "unverändert" };
-    await sSet(LOHNKOSTEN_KEY, { ...alt, [p]: { ...agregat, _ts: new Date().toISOString() } });
+    await sSet(LOHNKOSTEN_KEY, { ...alt, [p]: { ...agregat, _ts: new Date().toISOString() } }, { ohneGeste: true });   // R3.5.4 (EXT-25, Zusatz B) : dépôt d'ouverture — refusé, il ne va pas en file (storage.js sSet)
     // 23.09.2026 (Gate Sweep ⑨) — LE DÉPÔT SE DIT. Cet agrégat franchit la
     // frontière de la paie (Q15) : il met les coûts salariaux d'une période à
     // la portée de la Statistik, qui ne lit pas les taux. Une publication
