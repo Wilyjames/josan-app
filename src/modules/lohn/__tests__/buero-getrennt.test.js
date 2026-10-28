@@ -19,8 +19,8 @@ import { berechneLohnMonat, csvDatev } from "../logic.js";
 
 const sd = normSd({
   mitarbeiter: [
-    { id: "b1", name: "Sabine Büro", vertrag: "vollzeit_168", personalnr: "P-100", steuerklasse: 1 },
-    { id: "m1", name: "Malick Beides", vertrag: "vollzeit_168", personalnr: "P-200" },
+    { id: "b1", name: "Sabine Büro", vertrag: "vollzeit_168", personalnr: "P-100", datevPersonalnr: "100", steuerklasse: 1 },   // 28.10.2026 · EXT-06b (Koordinator #23) : le DATEV lit SEULEMENT datevPersonalnr
+    { id: "m1", name: "Malick Beides", vertrag: "vollzeit_168", personalnr: "P-200", datevPersonalnr: "200" },   // 28.10.2026 · EXT-06b (Koordinator #23) : le DATEV lit SEULEMENT datevPersonalnr
   ],
   loehne: { b1: { std: 20 }, m1: { std: 18 } },
 });
@@ -52,7 +52,7 @@ describe("① l'homme de bureau pur atteint enfin le Steuerberater", () => {
     const z = bueroDatevZeilen(lohn, sd, "2026-08");
     const sabine = z.find((x) => x.name === "Sabine Büro");
     expect(sabine, "AVANT : la liste était vide, il n'existait pas").toBeTruthy();
-    expect(sabine.personalnr).toBe("P-100");
+    expect(sabine.personalnr).toBe("100");   // 28.10.2026 · EXT-06b (Koordinator #23) : le DATEV lit SEULEMENT datevPersonalnr
     expect(sabine.betrag).toBe(320);
     expect(sabine.lohnart, "1010 ≠ 1000 : le comptable voit que ce n'est pas un chantier").toBe(1010);
   });
@@ -76,7 +76,7 @@ describe("① l'homme de bureau pur atteint enfin le Steuerberater", () => {
     const csv = bueroCsvDatev(lohn, sd, "2026-08");
     const chantier = csvDatev(berechneLohnMonat({ einsaetze: [], sd, konfig: {}, monat: "2026-08" }), sd, null);
     expect(csv.split(/\r?\n/)[0]).toBe(chantier.split(/\r?\n/)[0]);
-    expect(csv).toMatch(/P-100;Sabine Büro;1;2026-08;1010;Bürolohn;16,00;320,00/);
+    expect(csv).toMatch(/100;Sabine Büro;1;2026-08;1010;Bürolohn;16,00;320,00/);   // 28.10.2026 · EXT-06b (Koordinator #23) : le DATEV lit SEULEMENT datevPersonalnr
   });
 });
 

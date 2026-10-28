@@ -140,13 +140,17 @@ describe("① DATEV · le fichier ne porte que le freigegeben, et il le dit", ()
 
   it("le CSV DATEV porte les deux colonnes de la décision 1", async () => {
     const istFrei = await istFreiFn("2026-09");
-    const txt = csvDatev(SEPT, Q.sd, await abschlussRepository.fuerMonat("2026-09"), { istFrei });
+    // 28.10.2026 · EXT-06b (Koordinator #23) — le DATEV lit SEULEMENT `datevPersonalnr` (aucun repli
+    // sur `personalnr`). Le monde n'en porte pas : on pose le numéro DATEV de NW03 et on l'exige.
+    const nw = DATENSATZ.mitarbeiter[2];
+    const sdD = { ...Q.sd, mitarbeiter: Q.sd.mitarbeiter.map((m) => (m.id === nw.id ? { ...m, datevPersonalnr: "903" } : m)) };
+    const txt = csvDatev(SEPT, sdD, await abschlussRepository.fuerMonat("2026-09"), { istFrei });
     const kopf = txt.split(/\r?\n/)[0];
     expect(kopf.endsWith(FREIGABE_SPALTEN), "« FreigabeGeprueft;OhneFreigabe » en queue").toBe(true);
     const zeilen = txt.trim().split(/\r?\n/).slice(1);
     expect(zeilen).toHaveLength(ORAKEL_LOHN.datev.zeilen);
     for (const l of zeilen) {
-      expect(l).toContain(DATENSATZ.mitarbeiter[2].personalnr);
+      expect(l.startsWith("903;")).toBe(true);   // EXT-06b 28.10 : datevPersonalnr
       expect(l.endsWith(ORAKEL_LOHN.datev.freigabe_felder),
         "« ja;2 » : la question a été posée, deux hommes sont restés dehors").toBe(true);
     }

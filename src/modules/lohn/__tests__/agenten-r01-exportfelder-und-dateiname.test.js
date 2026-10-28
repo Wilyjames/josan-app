@@ -139,7 +139,9 @@ describe("R01 · A5 · les bords d'un champ texte dans le fichier DATEV", () => 
     const nom = "=1+1";
     const datev = csvDatev(einMann(nom), { mitarbeiter: [] }, null);
     const monat = csvMonat(einMann(nom), { mitarbeiter: [] }, null);
-    expect(datev.split(/\r?\n/)[1].startsWith("'=1+1;")).toBe(true);
+    // 28.10.2026 · EXT-06b (Koordinator #23) : la Personalnummer ne retombe plus sur le nom — la
+    // colonne 1 est vide (Stammdaten vides), le nom désamorcé vit dans la colonne Name.
+    expect(datev.split(/\r?\n/)[1].startsWith(";'=1+1;")).toBe(true);
     expect(monat.split(/\r?\n/)[1].startsWith('"\'=1+1";')).toBe(true);
     expect(monat.split(/\r?\n/)[1].startsWith('"=')).toBe(false);
     // Un champ texte d'un fichier comptable ne doit jamais s'ouvrir en formule.

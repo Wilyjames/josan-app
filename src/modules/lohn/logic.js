@@ -47,7 +47,7 @@ import { karteOder } from "../zeitbefund/leser.js";
 // n°482 : une seule écriture de l'arrondi dans la maison (`lib/format.js`).
 // Pour un euro de LIGNE de paie, c'est `geldLinie` (lib/lohn.js) qui porte le
 // sens métier — elle délègue au même calcul.
-import { rund2 } from "../../lib/format.js"; import { csvDeutsch } from "../../lib/export/brand.js";   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
+import { rund2 } from "../../lib/format.js"; import { csvDeutsch } from "../../lib/export/brand.js"; import { datevPnr } from "../../lib/datevPersonalnr.js";   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
 export { rund2 };
 
 // ============================================================
@@ -1500,7 +1500,7 @@ export function datevZeilen(res, sd, { istFrei = null } = {}) {
     // range l'homme, et il en aurait ouvert un second. `lohnStamm` lit la
     // fiche vivante d'abord, le registre des départs ensuite.
     const ma = (lohnStamm(sd || {}, A.name) || {}).ma || {};
-    const pnr = ma.personalnr || ma.id || A.name;
+    const pnr = datevPnr(ma);   // EXT-06b (Koordinator #23) : NUR die DATEV-Personalnummer, kein Repli
     // n°102 : la Steuerklasse accompagne chaque ligne du Mitarbeiter.
     const stkl = ma.steuerklasse || "";
     // « Un mois sans Einsatz écrit tout de même sa ligne Grundlohn à 0,00 € »
