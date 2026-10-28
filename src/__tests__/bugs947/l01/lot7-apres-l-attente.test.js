@@ -69,8 +69,13 @@ describe("S024-6 — le televersement d'un LN n'ecrase plus les jours voisins", 
 });
 
 describe("S025-3 — un fichier orphelin ne passe plus pour un retrait reussi", () => {
+  // 28.10.2026 · R3.5.1 L-B1 — ANCRE DÉPLACÉE, PAS DÉSARMÉE (Inhaber-Entscheid
+  // 28.10 14:5xZ : Rücknahmen erlaubt, ohne Lohnwirkung). L'annonce dit
+  // désormais « nach Abschluss » dans un mois clos :
+  // `toast(zuE?…:tt("LN entfernt"))`. Avant : l'ancre `toast(tt("LN entfernt"))`.
+  const ENDE = "tt(\"LN entfernt\"));}}>";
   const i = APP.indexOf("Leistungsnachweis entfernen?");
-  const corps = APP.slice(i, APP.indexOf("toast(tt(\"LN entfernt\"))", i) + 24);
+  const corps = APP.slice(i, APP.indexOf(ENDE, i) + ENDE.length);
 
   it("l'effacement du fichier est ATTENDU", () => {
     const appel = "sSet(\"file:\"+rec.fileId,null)";
@@ -89,7 +94,8 @@ describe("S025-3 — un fichier orphelin ne passe plus pour un retrait reussi", 
 
   it("et « LN entfernt » ne s'annonce qu'apres l'ecriture", () => {
     expect(corps.indexOf("setLnState(p=>{const nn="))
-      .toBeLessThan(corps.indexOf("toast(tt(\"LN entfernt\"))"));
+      .toBeLessThan(corps.indexOf("toast(zuE?"));
+    expect(corps.indexOf("toast(zuE?")).toBeGreaterThan(-1);
   });
 });
 
@@ -101,10 +107,14 @@ describe("S025-4 — le LN d'un mois clos ne change plus d'etat", () => {
   // autorité), mais pour DIRE « Lohnmonat MM/JJJJ geschlossen — keine
   // Lohnwirkung », plus pour refuser. Seul « entfernen » refuse encore.
   // Avant : `expect(n).toBe(2)`.
+  // 28.10.2026 · Inhaber-Entscheid 14:5xZ (Rücknahmen erlaubt, ohne
+  // Lohnwirkung) : « entfernen » ne refuse plus non plus ; il consulte la
+  // clôture pour noter « nach Abschluss » (Verlauf + toast). Avant : `toBe(1)`.
   it("les DEUX gestes consultent la cloture du mois, comme saveIst", () => {
     const n = APP.split("if(mkL&&await abschlussRepository.istGeschlossen(mkL))return toast(").length - 1;
-    expect(n).toBe(1);
+    expect(n).toBe(0);
     expect(APP).toContain("const zuL=mkL&&await abschlussRepository.istGeschlossen(mkL).catch(()=>false);");
+    expect(APP).toContain("const zuE=mkL&&await abschlussRepository.istGeschlossen(mkL).catch(()=>false);");
   });
 
   it("le geste « digital erfasst » est devenu asynchrone pour pouvoir demander", () => {
